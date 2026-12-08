@@ -1,0 +1,278 @@
+rec  "Reconciliation - a Split Horizon module"  70 scenes, 25 encounters  -  119 ERROR, 158 NOTE
+ERROR line 59: effect "the queue is wiped and you start chapter 1 with -1 rec-tally-trust (it will know you were clumsy)": not an effect the contract lists
+ERROR line 107: effect "flag rec-c1-done   (chapter 2 opens with rec-c2-s01 or rec-c2-s02 by trigger)": needs one name
+ERROR line 127: effect "the alarm wakes Tessellate's building contract": not an effect the contract lists
+ERROR line 127: effect "and the next encounter runs with a Tracer added": not an effect the contract lists
+ERROR line 127: effect "flag rec-pump-access (later: the flood level can be lowered in c6)": needs one name
+ERROR line 127: effect "1 part": not an effect the contract lists
+ERROR line 153: encounter field "the shelving collapse" is not in the contract
+ERROR line 153: effect "you leave with a guess - set rec-ev-shelving-presumed": not an effect the contract lists
+ERROR line 153: effect "rec-ev-shelving-verified - the shelves were pulled": not an effect the contract lists
+ERROR line 153: effect "from the stairwell side": not an effect the contract lists
+ERROR line 184: effect "you get out but lose the photos or the bag (unflag rec-empty-evidence-bag": not an effect the contract lists
+ERROR line 203: effect "Mire's budget pays your clinic bill and he never mentions it": not an effect the contract lists
+ERROR line 219: effect "rec-ev-float-ledger-presumed": not an effect the contract lists
+ERROR line 224: effect "Tessellate traces you": not an effect the contract lists
+ERROR line 224: effect "and you must come back in c4 at tier 3": not an effect the contract lists
+ERROR line 224: effect "rec-ev-float-ledger-verified": not an effect the contract lists
+ERROR line 257: effect "you get out with a name you are not sure of: rec-ev-approver-presumed": not an effect the contract lists
+ERROR line 257: effect "rec-ev-approver-verified - approved by T. QUELL": not an effect the contract lists
+ERROR line 257: effect "Group Controller; co-signed by a service account with no human owner": not an effect the contract lists
+ERROR line 268: encounter field "the screenshot" is not in the contract
+ERROR line 268: effect "you believe it - flag rec-marginalia-believed": not an effect the contract lists
+ERROR line 268: effect "flag rec-marginalia-fake (the row height is 1 px off; it was drawn": needs one name
+ERROR line 268: effect "not captured)": not an effect the contract lists
+ERROR line 336: effect "rec-ev-suspense-presumed (you take Quell's word that it exists)": not an effect the contract lists
+ERROR line 336: effect "rec-ev-suspense-verified": not an effect the contract lists
+ERROR line 350: effect "rec-ev-mire-alibi-presumed": not an effect the contract lists
+ERROR line 350: effect "rec-ev-mire-alibi-verified - Mire was on shift at the harbour the whole night; the duty log is a real log": not an effect the contract lists
+ERROR line 407: encounter field "HANDSHAKE length 4, 6 guesses" has no name
+ERROR line 407: effect "flag rec-ev-page17-verified (verified as a FAKE)": needs one name
+ERROR line 428: effect "heat +2 (Pike notices you looking)": needs one whole number
+ERROR line 454: a placeholder must open and close on one line
+ERROR line 515: effect "the crew pull you out; continue by rec-c6-s03": not an effect the contract lists
+ERROR line 582: a placeholder must open and close on one line
+ERROR line 705: effect "flag rec-core-failed (endings still reachable; RECONCILED is not)": needs one name
+ERROR line 731: effect "ending PUBLISH": not an effect the contract lists
+ERROR line 731: effect "achievement rec-published": not an effect the contract lists
+ERROR line 742: effect "ending SELL": not an effect the contract lists
+ERROR line 742: effect "achievement rec-sold-out": not an effect the contract lists
+ERROR line 753: effect "ending WARRANT": not an effect the contract lists
+ERROR line 753: effect "achievement rec-admissible": not an effect the contract lists
+ERROR line 760: effect "flag rec-reconcile-failed -> the player falls back to the gate (rec-c8-s03) with choice 4 removed": needs one name
+ERROR line 767: effect "ending RECONCILED": not an effect the contract lists
+ERROR line 767: effect "achievement rec-reconciled": not an effect the contract lists
+ERROR line 780: effect "ending PRESUMED": not an effect the contract lists
+ERROR line 780: effect "achievement rec-did-not-check": not an effect the contract lists
+NOTE encounter rec-e06: effect "item rec-varga-closure-memo (used in c4)" is read but the engine does not apply it yet
+NOTE encounter rec-e22: effect "item rec-job-ticket" is read but the engine does not apply it yet
+NOTE scene rec-c2-s04: effect "item rec-empty-evidence-bag" is read but the engine does not apply it yet
+ERROR scene Chapter: the id must be rec-c<chapter>-<name>, lowercase
+NOTE scene rec-c3-s02: effect "item rec-float-rows" is read but the engine does not apply it yet
+NOTE scene rec-c5-s04: effect "item rec-forged-page" is read but the engine does not apply it yet
+NOTE scene rec-c5-s08: effect "rival-recruit rv-05" is read but the engine does not apply it yet
+NOTE scene rec-c5-s09: effect "market HKF -2" is read but the engine does not apply it yet
+ERROR scene Chapter: the id must be rec-c<chapter>-<name>, lowercase
+ERROR scene Chapter: the id is used twice
+NOTE scene rec-c7-s07: effect "item rec-page17-original" is read but the engine does not apply it yet
+NOTE scene rec-c8-s04: effect "market HKF -9" is read but the engine does not apply it yet
+NOTE scene rec-c8-s04: effect "passenger TALLY" is read but the engine does not apply it yet
+NOTE scene rec-c8-s06: effect "passenger TALLY" is read but the engine does not apply it yet
+NOTE scene rec-c8-s07: effect "passenger TALLY" is read but the engine does not apply it yet
+NOTE scene rec-c8-s10: effect "passenger TALLY" is read but the engine does not apply it yet
+ERROR scene rec-c8-s09: -> (none) is not a scene of this module
+NOTE scene rec-c1-s01: a line of 151 characters (the contract asks for under 120)
+NOTE scene rec-c1-s01: a line of 124 characters (the contract asks for under 120)
+NOTE scene rec-c1-s01: a line of 135 characters (the contract asks for under 120)
+ERROR scene rec-c1-s02: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c1-s02: a line of 143 characters (the contract asks for under 120)
+NOTE scene rec-c1-s02: a line of 175 characters (the contract asks for under 120)
+NOTE scene rec-c1-s02: a line of 148 characters (the contract asks for under 120)
+NOTE scene rec-c1-s03: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c1-s03: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c1-s03: a line of 154 characters (the contract asks for under 120)
+NOTE scene rec-c1-s03: a line of 132 characters (the contract asks for under 120)
+ERROR scene rec-c1-s04: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c1-s04: a line of 135 characters (the contract asks for under 120)
+NOTE scene rec-c1-s04: a line of 188 characters (the contract asks for under 120)
+ERROR scene rec-c1-s05: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c1-s05: a line of 140 characters (the contract asks for under 120)
+NOTE scene rec-c1-s05: a line of 128 characters (the contract asks for under 120)
+NOTE scene rec-c1-s05: a line of 131 characters (the contract asks for under 120)
+ERROR scene rec-c1-s06: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c1-s06: a line of 121 characters (the contract asks for under 120)
+NOTE scene rec-c1-s06: a line of 287 characters (the contract asks for under 120)
+ERROR scene rec-c1-s07: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c1-s07: a line of 132 characters (the contract asks for under 120)
+ERROR scene rec-c2-s01: reads flag rec-c1-done, which nothing in the module sets
+NOTE scene rec-c2-s01: a line of 212 characters (the contract asks for under 120)
+NOTE scene rec-c2-s02: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c2-s02: reads flag rec-c1-done, which nothing in the module sets
+NOTE scene rec-c2-s02: a line of 192 characters (the contract asks for under 120)
+NOTE scene rec-c2-s02: a line of 218 characters (the contract asks for under 120)
+ERROR scene rec-c2-s03: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c2-s03: a line of 190 characters (the contract asks for under 120)
+NOTE scene rec-c2-s03: a line of 129 characters (the contract asks for under 120)
+NOTE scene rec-c2-s03: a line of 218 characters (the contract asks for under 120)
+NOTE scene rec-c2-s04: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c2-s04: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c2-s04: a line of 161 characters (the contract asks for under 120)
+ERROR scene rec-c2-s05: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c2-s05: a line of 193 characters (the contract asks for under 120)
+NOTE scene rec-c2-s05: a line of 243 characters (the contract asks for under 120)
+ERROR scene rec-c2-s06: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c2-s06: a line of 180 characters (the contract asks for under 120)
+NOTE scene rec-c2-s06: a line of 145 characters (the contract asks for under 120)
+NOTE scene rec-c2-s07: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c2-s07: trigger "none (reached by ->)" is not in the contract
+ERROR scene rec-c2-s08: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c2-s08: a line of 319 characters (the contract asks for under 120)
+ERROR scene Chapter: no text
+ERROR scene Chapter: no trigger and no scene points at it, so it can never play
+ERROR scene rec-c3-s01: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c3-s01: a line of 194 characters (the contract asks for under 120)
+NOTE scene rec-c3-s01: a line of 184 characters (the contract asks for under 120)
+NOTE scene rec-c3-s01: a line of 213 characters (the contract asks for under 120)
+NOTE scene rec-c3-s02: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c3-s02: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c3-s02: a line of 280 characters (the contract asks for under 120)
+NOTE scene rec-c3-s02: a line of 133 characters (the contract asks for under 120)
+NOTE scene rec-c3-s02: a line of 129 characters (the contract asks for under 120)
+ERROR scene rec-c3-s03: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c3-s03: a line of 149 characters (the contract asks for under 120)
+ERROR scene rec-c3-s04: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c3-s04: a line of 139 characters (the contract asks for under 120)
+NOTE scene rec-c3-s04: a line of 197 characters (the contract asks for under 120)
+NOTE scene rec-c3-s05: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c3-s05: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c3-s05: a line of 121 characters (the contract asks for under 120)
+NOTE scene rec-c3-s06: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c3-s06: trigger "none (reached by ->)" is not in the contract
+ERROR scene rec-c3-s07: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c3-s07: a line of 298 characters (the contract asks for under 120)
+ERROR scene rec-c4-s01: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c4-s01: a line of 220 characters (the contract asks for under 120)
+NOTE scene rec-c4-s01: a line of 142 characters (the contract asks for under 120)
+ERROR scene rec-c4-s02: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c4-s02: a line of 267 characters (the contract asks for under 120)
+NOTE scene rec-c4-s02: a line of 216 characters (the contract asks for under 120)
+NOTE scene rec-c4-s02: a line of 178 characters (the contract asks for under 120)
+ERROR scene rec-c4-s03: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c4-s03: a line of 163 characters (the contract asks for under 120)
+NOTE scene rec-c4-s03: a line of 129 characters (the contract asks for under 120)
+ERROR scene rec-c4-s04: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c4-s04: a line of 228 characters (the contract asks for under 120)
+NOTE scene rec-c4-s04: a line of 126 characters (the contract asks for under 120)
+NOTE scene rec-c4-s04: a line of 125 characters (the contract asks for under 120)
+NOTE scene rec-c4-s05: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c4-s05: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c4-s05: a line of 188 characters (the contract asks for under 120)
+NOTE scene rec-c4-s05: a line of 142 characters (the contract asks for under 120)
+NOTE scene rec-c4-s05: a line of 140 characters (the contract asks for under 120)
+NOTE scene rec-c4-s06: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c4-s06: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c4-s06: a line of 170 characters (the contract asks for under 120)
+NOTE scene rec-c4-s06: a line of 174 characters (the contract asks for under 120)
+ERROR scene rec-c4-s07: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c4-s07: a line of 140 characters (the contract asks for under 120)
+ERROR scene rec-c5-s01: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c5-s01: a line of 154 characters (the contract asks for under 120)
+NOTE scene rec-c5-s01: a line of 166 characters (the contract asks for under 120)
+NOTE scene rec-c5-s01: a line of 150 characters (the contract asks for under 120)
+NOTE scene rec-c5-s02: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c5-s02: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c5-s02: a line of 152 characters (the contract asks for under 120)
+NOTE scene rec-c5-s02: a line of 204 characters (the contract asks for under 120)
+ERROR scene rec-c5-s03: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c5-s03: a line of 160 characters (the contract asks for under 120)
+NOTE scene rec-c5-s03: a line of 143 characters (the contract asks for under 120)
+NOTE scene rec-c5-s03: a line of 143 characters (the contract asks for under 120)
+NOTE scene rec-c5-s04: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c5-s04: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c5-s04: a line of 219 characters (the contract asks for under 120)
+NOTE scene rec-c5-s04: a line of 164 characters (the contract asks for under 120)
+ERROR scene rec-c5-s05: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c5-s05: a line of 155 characters (the contract asks for under 120)
+NOTE scene rec-c5-s06: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c5-s06: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c5-s06: a line of 172 characters (the contract asks for under 120)
+NOTE scene rec-c5-s06: a line of 169 characters (the contract asks for under 120)
+ERROR scene rec-c5-s07: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c5-s07: a line of 128 characters (the contract asks for under 120)
+ERROR scene rec-c5-s08: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c5-s08: a line of 225 characters (the contract asks for under 120)
+NOTE scene rec-c5-s08: a line of 164 characters (the contract asks for under 120)
+ERROR scene rec-c5-s09: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c5-s09: a line of 154 characters (the contract asks for under 120)
+NOTE scene rec-c5-s09: a line of 136 characters (the contract asks for under 120)
+NOTE scene rec-c5-s09: a line of 157 characters (the contract asks for under 120)
+ERROR scene rec-c5-s10: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c5-s10: a line of 176 characters (the contract asks for under 120)
+NOTE scene rec-c5-s10: a line of 134 characters (the contract asks for under 120)
+ERROR scene rec-c5-s11: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c5-s12: a line of 139 characters (the contract asks for under 120)
+ERROR scene rec-c6-s01: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c6-s01: a line of 169 characters (the contract asks for under 120)
+NOTE scene rec-c6-s01: a line of 213 characters (the contract asks for under 120)
+NOTE scene rec-c6-s01: a line of 148 characters (the contract asks for under 120)
+NOTE scene rec-c6-s02: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c6-s02: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c6-s02: a line of 167 characters (the contract asks for under 120)
+NOTE scene rec-c6-s03: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c6-s03: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c6-s04: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c6-s04: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c6-s04: a line of 131 characters (the contract asks for under 120)
+NOTE scene rec-c6-s04: a line of 215 characters (the contract asks for under 120)
+NOTE scene rec-c6-s04: a line of 173 characters (the contract asks for under 120)
+ERROR scene rec-c6-s05: trigger "none (reached by ->)" is not in the contract
+ERROR scene rec-c6-s06: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c6-s06: a line of 154 characters (the contract asks for under 120)
+NOTE scene rec-c6-s06: a line of 154 characters (the contract asks for under 120)
+ERROR scene rec-c6-s07: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c6-s07: a line of 140 characters (the contract asks for under 120)
+NOTE scene rec-c6-s07: a line of 191 characters (the contract asks for under 120)
+ERROR scene rec-c6-s08: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c6-s08: a line of 161 characters (the contract asks for under 120)
+NOTE scene rec-c6-s08: a line of 158 characters (the contract asks for under 120)
+ERROR scene Chapter: no text
+ERROR scene Chapter: no trigger and no scene points at it, so it can never play
+ERROR scene rec-c7-s01: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c7-s02: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c7-s02: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c7-s02: a line of 275 characters (the contract asks for under 120)
+NOTE scene rec-c7-s02: a line of 225 characters (the contract asks for under 120)
+ERROR scene rec-c7-s03: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c7-s03: a line of 259 characters (the contract asks for under 120)
+NOTE scene rec-c7-s03: a line of 143 characters (the contract asks for under 120)
+ERROR scene rec-c7-s04: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c7-s04: a line of 155 characters (the contract asks for under 120)
+NOTE scene rec-c7-s05: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c7-s05: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c7-s05: a line of 171 characters (the contract asks for under 120)
+NOTE scene rec-c7-s05: a line of 196 characters (the contract asks for under 120)
+NOTE scene rec-c7-s05: a line of 296 characters (the contract asks for under 120)
+NOTE scene rec-c7-s05: a line of 213 characters (the contract asks for under 120)
+NOTE scene rec-c7-s06: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c7-s06: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c7-s06: a line of 128 characters (the contract asks for under 120)
+ERROR scene rec-c7-s07: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c7-s07: a line of 136 characters (the contract asks for under 120)
+NOTE scene rec-c7-s07: a line of 203 characters (the contract asks for under 120)
+NOTE scene rec-c7-s07: a line of 142 characters (the contract asks for under 120)
+ERROR scene rec-c7-s08: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c7-s08: a line of 143 characters (the contract asks for under 120)
+NOTE scene rec-c7-s08: a line of 123 characters (the contract asks for under 120)
+ERROR scene rec-c8-s01: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c8-s01: a line of 229 characters (the contract asks for under 120)
+ERROR scene rec-c8-s01b: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c8-s01b: a line of 135 characters (the contract asks for under 120)
+NOTE scene rec-c8-s01b: a line of 182 characters (the contract asks for under 120)
+NOTE scene rec-c8-s02: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c8-s02: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c8-s02: a line of 348 characters (the contract asks for under 120)
+ERROR scene rec-c8-s03: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c8-s03: a line of 208 characters (the contract asks for under 120)
+ERROR scene rec-c8-s04: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c8-s04: a line of 164 characters (the contract asks for under 120)
+NOTE scene rec-c8-s04: a line of 179 characters (the contract asks for under 120)
+ERROR scene rec-c8-s05: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c8-s05: a line of 121 characters (the contract asks for under 120)
+NOTE scene rec-c8-s05: a line of 189 characters (the contract asks for under 120)
+ERROR scene rec-c8-s06: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c8-s06: a line of 178 characters (the contract asks for under 120)
+NOTE scene rec-c8-s06: a line of 255 characters (the contract asks for under 120)
+NOTE scene rec-c8-s07: has choices and an encounter; the encounter starts after the choice
+ERROR scene rec-c8-s07: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c8-s07: a line of 177 characters (the contract asks for under 120)
+NOTE scene rec-c8-s07: a line of 150 characters (the contract asks for under 120)
+NOTE scene rec-c8-s07: a line of 222 characters (the contract asks for under 120)
+ERROR scene rec-c8-s09: trigger "none (reached by ->)" is not in the contract
+NOTE scene rec-c8-s09: a line of 199 characters (the contract asks for under 120)
+NOTE scene rec-c8-s09: a line of 153 characters (the contract asks for under 120)
+NOTE scene rec-c8-s09: a line of 122 characters (the contract asks for under 120)
+ERROR scene rec-c8-s10: trigger "none - Netrunner: an optional epilogue shown right after the PUBLISH, WARRANT" is not in the contract
+ERROR scene rec-c8-s10: trigger "RECONCILED ending, if the engine can show one scene after `ending`; if not, drop it (the endings already carry `passenger TALLY`)." is not in the contract
+NOTE scene rec-c8-s10: a line of 178 characters (the contract asks for under 120)
+NOTE scene rec-c8-s10: a line of 151 characters (the contract asks for under 120)
+NOTE scene rec-c8-s10: a line of 184 characters (the contract asks for under 120)

@@ -1,0 +1,2107 @@
+{
+ "_about": "Shakespeare's 48 career event scenes (S2), converted by tools/events2json.py. Do not edit here; edit the scribe files.",
+ "agent": [
+  {
+   "Title": "The Handler",
+   "Text": [
+    "Your handler is a woman named Greer, who meets you on the same ferry at Saltmere every tenth day and never once looks at you. For two years she has told you where to go and what to carry, and she has paid on time. Today she is not on the ferry. On her seat is a folded paper with a berth number at Vantage and one word: tonight. It is not her handwriting. It is very like her handwriting."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I go to the berth.\"",
+     "Result": "It is a trap, and not a good one, and you are out of the window before it closes. The man who set it learns what you look like running.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Streetwise"
+      ],
+      [
+       "C-ENEMY",
+       "R06"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I go looking for Greer instead.\"",
+     "Result": "You find her in a locked room two barges over, and get her out. The service notes that you ignored a written instruction.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Greer, at Saltmere"
+      ],
+      [
+       "C-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I stay on the ferry to the end of the line.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Burned Asset",
+   "Text": [
+    "A clerk in the Combine's court at Culver has been passing you verdicts before they are read, for a year. His name is Idris Okoro, and he has two daughters. Tonight he comes to your door without a signal, grey in the face. They know. He thinks he has until morning. Your orders for exactly this case are short: an asset who is burned is no longer yours. There is a hauler leaving for Causeway in three hours, and you know her purser."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I get all three of them aboard the hauler.\"",
+     "Result": "The Combine's court tries an empty chair. It also makes a note about who rented your rooms.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Idris Okoro, at Causeway"
+      ],
+      [
+       "C-STANDING",
+       "Dolan Ore Combine"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I follow my orders and close the door.\"",
+     "Result": "The service is satisfied.",
+     "Codes": [
+      [
+       "G-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I give him the purser's name, and nothing else.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Sarai Archive",
+   "Text": [
+    "Vellum, under the libraries. You have six minutes in a reading room you are not supposed to know exists, and a list of three files to copy. The third file is not there. In its place on the shelf is a thin grey folder with no number, and on its cover, in an old hand, one word: Sorrow. It is not on your list. The lamp over the door is still white. When it goes amber, somebody is on the stairs."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I open the grey folder.\"",
+     "Result": "Two pages. A fleet's muster list, and an order to clear a world to make room for it. The lamp goes amber while you are reading.",
+     "Codes": [
+      [
+       "G-SECRET",
+       "sorrow-was-a-muster"
+      ],
+      [
+       "C-RECORD",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I copy the two files on my list and go.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "G-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I leave everything as it is and walk out on the white lamp.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Lie That Held",
+   "Text": [
+    "For eleven months you have been a wine factor from Vey's Landing, name of Wace. You have Wace's papers, Wace's laugh, and Wace's opinions about the vintage on Kettle. On the last night, at a Corrigan and Vey dinner, an old man two seats along says he knew the Waces of Vey's Landing, all of them, and he does not recall you. The table goes quiet. The woman you were sent to watch is watching you."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I tell him, kindly, that it was a long time ago. And I ask after his wife by name.\"",
+     "Result": "He blinks, and laughs, and remembers you perfectly for the rest of the evening.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Deceive"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I say he is right: I am a cousin by marriage. And I buy the table a bottle I cannot afford.\"",
+     "Result": "The house of Corrigan and Vey likes a cousin who pays. Wace's wine bill follows you home.",
+     "Codes": [
+      [
+       "G-STANDING",
+       "Corrigan and Vey"
+      ],
+      [
+       "C-DEBT",
+       "2,000"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I laugh, plead a ship to catch, and go.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Lie That Did Not",
+   "Text": [
+    "The story was simple: you were a customs clerk checking seals on Spindle. It lasted until a Varn sergeant counted the seals after you, which on Spindle they always do. Now you are in a room with a table, a lamp and the sergeant, and she is not unkind. She puts your false papers on the table and squares them with one finger. \"I can send you to Hollowell,\" she says. \"Or you can tell me who sent you, and I can send them a bill.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"I tell her who sent me.\"",
+     "Result": "Varn sends the bill, and thinks well of you. Your own service never uses you again.",
+     "Codes": [
+      [
+       "G-STANDING",
+       "Varn Compact"
+      ],
+      [
+       "C-TERM",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I say nothing, and I go to Hollowell.\"",
+     "Result": "A year breaking stone on a prison world. It is on your record, and it is in your shoulders.",
+     "Codes": [
+      [
+       "G-ABILITY",
+       "END"
+      ],
+      [
+       "C-RECORD",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I tell her I am a customs clerk, and I keep telling her.\"",
+     "Result": "A week in a cold cell, and then your service quietly buys you back.",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Charter Man Who Knew",
+   "Text": [
+    "He was a purser of the Home Fleet, he is ninety if he is a day, and he lives in one room over a chandler's at Anchorhold. Your service wants to know what he tells visitors. So you visit, with a bottle. He talks about pay. Forty-one years of it, he says, entered and never drawn, for two fleets of hands. \"You do not keep a book open for the dead,\" he says. \"Ask yourself who it is open for.\" Then he seems to hear himself, and stops."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I report every word.\"",
+     "Result": "Somebody above you reads it twice.",
+     "Codes": [
+      [
+       "G-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I report that he is old and wanders. Then I go back with another bottle.\"",
+     "Result": "Purser Lorne has not had a visitor come twice in years. Your service wonders why your report was so short.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Purser Lorne, at Anchorhold"
+      ],
+      [
+       "C-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I report that he talked about pay.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "navy": [
+  {
+   "Title": "The Withdrawal Order",
+   "Text": [
+    "The order comes at the end of the watch. The picket at Tessal is withdrawn, tonight, all hands. There are two hundred Charter families on the ground who were promised that picket for as long as they farmed there. The captain reads the order twice. Then he hands it to you, because you are the signals rating, and asks whether it could have been garbled in sending. It could not. You both know it could not. He is still holding out his hand for your answer."
+   ],
+   "Choices": [
+    {
+     "Text": "\"It may have been garbled, sir. I will ask for a repeat.\"",
+     "Result": "The repeat takes a day, and in that day the families are lifted off. The signals log shows what you did.",
+     "Codes": [
+      [
+       "G-STANDING",
+       "Halden Free Worlds"
+      ],
+      [
+       "C-RECORD",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"It is clean, sir, and I will say so to anyone who asks.\"",
+     "Result": "The picket leaves on time. Anchorhold notes a rating who can be relied on.",
+     "Codes": [
+      [
+       "G-RANK",
+       ""
+      ],
+      [
+       "C-STANDING",
+       "Halden Free Worlds"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I read him the time of receipt, and I let him decide.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Court-Martial",
+   "Text": [
+    "Three officers sit behind a green table at Anchorhold, and you are the junior of the three, so you vote first. The accused is a lieutenant who brought his cutter out of a long fall eleven days late, with two hands dead of the cold. The senior member has made it plain which way the Remnant needs this to go. The lieutenant's plot is on the table in front of you. You have worked it through twice. There is nothing wrong with it. The Long simply kept him."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Not guilty. The plot is clean, and I can show it.\"",
+     "Result": "You show it, line by line, and the court has to listen. The senior member does not forget.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Astrogation"
+      ],
+      [
+       "C-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"Guilty.\"",
+     "Result": "He does not wait for the sentence. He goes that night, and he takes a ship with him. He knows who voted first.",
+     "Codes": [
+      [
+       "G-RANK",
+       ""
+      ],
+      [
+       "C-ENEMY",
+       "R09"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I ask to be excused as too junior to judge a plot.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Boarding",
+   "Text": [
+    "You are first through the lock of a hauler that would not answer a hail. No gravity, no lights, your own breath loud in the helmet. In the hold are nine people in ice berths that are on nobody's manifest, and a tenth berth standing open, empty, and still cold. Something moves at the far end. It is a boy of about twelve, holding a cargo hook in both hands, between you and the sleepers. Your sergeant's voice in your ear asks what you have found."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Nine sleepers and a child, Sergeant. Give me ten minutes.\"",
+     "Result": "It takes twenty, and at the end of it he gives you the hook himself.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Persuade"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I take the hook away from him. Quickly.\"",
+     "Result": "He is faster than he looks, and the hook goes through your shoulder before you have it. The sergeant writes it up as resistance overcome.",
+     "Codes": [
+      [
+       "G-RANK",
+       ""
+      ],
+      [
+       "C-SCAR",
+       "STR"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I hold where I am and wait for the squad.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Mutiny You Saw",
+   "Text": [
+    "It lasts eleven minutes. The lower deck stops work all at once, over eight months of back pay, and stands in the main passage with its arms folded. The first lieutenant draws his sidearm. Chief Oram steps in front of it. Then the captain comes down, pays every hand out of his own chest, and it is over, and everybody goes back to work. That night the first lieutenant comes round the mess with a sheet of paper. He wants the names of the ones who stood in the passage. You saw them all."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I write the names.\"",
+     "Result": "Nine hands are put ashore. Most of them wash up on Causeway, where people keep lists too.",
+     "Codes": [
+      [
+       "G-RANK",
+       ""
+      ],
+      [
+       "C-STANDING",
+       "Free Hands"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I saw the Chief, sir. He was standing in front of your pistol.\"",
+     "Result": "The sheet goes away blank. The Chief buys you a drink and says nothing.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Chief Oram, at Anchorhold"
+      ],
+      [
+       "C-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I was at my station, sir. I saw a passage.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "A Posting At Lastlight",
+   "Text": [
+    "A year on a rock at the far edge, you and a keeper who talks to the beacon more than she talks to you. The work is to listen: outward, the orders say, for ships in trouble beyond the chart. In your fourth month you notice that the big dish is not pointed outward. It is pointed in, toward the Shoal, and by the wear on its bearing it has been for a long time. The keeper finds you looking. She does not seem angry. She seems to be deciding something."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I ask her what we are listening for.\"",
+     "Result": "She tells you part of it, and writes in the log that she did.",
+     "Codes": [
+      [
+       "G-SECRET",
+       "lastlight-listens-inward"
+      ],
+      [
+       "C-RECORD",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I say nothing. When no relief comes, I serve a second posting, and a third.\"",
+     "Result": "The Remnant has few people it can leave at Lastlight, and it knows who they are.",
+     "Codes": [
+      [
+       "G-STANDING",
+       "Charter Remnant"
+      ],
+      [
+       "C-TIME",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I go back to my own board.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Captain Who Taught You",
+   "Text": [
+    "Captain Imogen Thane runs her bridge like a school. She makes you plot every fall by hand before the ship's tables are allowed to check you. She makes you stand a watch at the guns, in the drive room, at the purser's desk. You hate it for a year. In the second year the Remnant offers you a berth on a newer ship, under a captain who is going places. Thane signs the transfer without a word and leaves it on the chart table, for you to pick up or not."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I leave it on the table.\"",
+     "Result": "The fast ship goes without you. Thane starts you on the helm the next morning.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Pilot"
+      ],
+      [
+       "C-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I pick it up.\"",
+     "Result": "She shakes your hand at the lock.",
+     "Codes": [
+      [
+       "G-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I ask her which she would do.\"",
+     "Result": "She says, \"I would ask somebody else,\" and the paper sits there until the offer lapses.",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "marines": [
+  {
+   "Title": "The Drop",
+   "Text": [
+    "The drop boat shakes like a tin in a dog's mouth. Forty of you, strapped in rows, going down onto a mining station at Slag that has stopped answering. Nobody knows why. The sergeant says raiders. The corporal says sickness. The green light comes on, and the ramp opens on a dock with no air in it and all the lights still burning. Halfway across, your suit alarm starts: a slow leak at the knee, where you caught it on the ramp. The squad is already moving. The boat is twenty steps behind you."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I patch it on the move and keep up.\"",
+     "Result": "The patch holds. The knee, which was cold for an hour, is never quite the same. You can cross a dead dock in your sleep now.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Zero-G"
+      ],
+      [
+       "C-SCAR",
+       "DEX"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I go back to the boat, seal it properly, and catch them up.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Prisoner",
+   "Text": [
+    "You are guarding one man in a storeroom on a Charter picket boat. He is a Lowlaner, about your age, taken off a raider that did not get away. In the morning he goes to the court at Anchorhold, and everybody knows how that court finds. He does not beg. He asks what the food is like, and whether you have family. Then he says, quite calmly, that the lock on this storeroom has been broken since before either of you was born."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I check the lock. Then I go and check something else.\"",
+     "Result": "In the morning the storeroom is empty and the report has your name in it. Years later a Lowlaner named Rafe Pruett still owes you one.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Rafe Pruett, at Lowlane"
+      ],
+      [
+       "C-RECORD",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I report the lock, and I stand in the doorway all night.\"",
+     "Result": "He goes to the court. The captain notes a Marine who can be left alone with a door.",
+     "Codes": [
+      [
+       "G-RANK",
+       ""
+      ],
+      [
+       "C-STANDING",
+       "Lowlane Raiders"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I tell him the food is bad, and I sit down with my back against the door.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Empty Bunk",
+   "Text": [
+    "Corporal Lindy Okonjo had the bunk under yours for three years. Now it is stripped to the frame, and her kit is in a grey bag at the foot of it, waiting for somebody to carry it to the quartermaster. In the bag is the pistol she won at cards and was never supposed to have, and a letter with her mother's address on Kettle. The quartermaster does not know about the pistol. The mail goes once a month, and letters from the dead go last."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I keep the pistol. She would have laughed.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "G-KIT",
+       "a sidearm from the gear list"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I ask for leave and carry the letter to Kettle myself.\"",
+     "Result": "Leave at the wrong time costs you the step. Her mother keeps a room for you whenever you are in port.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Mother Okonjo, at Kettle"
+      ],
+      [
+       "C-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I carry the bag to the quartermaster. All of it.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Medal",
+   "Text": [
+    "They give you a medal on the parade deck at Anchorhold, with the whole company standing in rows. The citation says you held a corridor alone for an hour. You did hold it. The citation does not say why you were alone, which is that the lieutenant took the rest of the squad the wrong way and lost four of them. The lieutenant is standing three places along, looking straight ahead. Afterwards a major with a kind face asks whether there is anything you would like to add to the record."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Yes, sir. All of it.\"",
+     "Result": "Major Selby writes for an hour. The lieutenant is invalided out within the year, quietly, and does not forget whose word it was.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Major Selby, at Anchorhold"
+      ],
+      [
+       "C-ENEMY",
+       "R02"
+      ]
+     ]
+    },
+    {
+     "Text": "\"No, sir. The citation is correct, and the lieutenant led us well.\"",
+     "Result": "The lieutenant's family has friends, and they hear what you said.",
+     "Codes": [
+      [
+       "G-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"Nothing to add, sir.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Riot On Ironholt",
+   "Text": [
+    "Ironholt, the lower yards, the third night of the riot. The yard owners have cut the wage, and the yard hands have come out with bars and chain. Your platoon is the line across Gantry Street: shields locked, forty against a thousand. Nobody has fired. Then a bottle breaks on the shield beside yours, and the lieutenant's voice in your ear says, very evenly, \"Front rank, load.\" The man in front of you is holding a length of pipe. He is somebody's grandfather, and he is crying."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I load.\"",
+     "Result": "The line holds and the street clears. Both sides remember which way you were facing.",
+     "Codes": [
+      [
+       "G-STANDING",
+       "Varn Compact"
+      ],
+      [
+       "C-STANDING",
+       "Free Hands"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I ground my weapon, and I say so on the open channel.\"",
+     "Result": "One other trooper grounds with you: Benno Varley, who will sign on with you one day for less than he is worth. Neither of you serves another term.",
+     "Codes": [
+      [
+       "G-ALLY",
+       "Benno Varley"
+      ],
+      [
+       "C-TERM",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I keep my shield up and my weapon as it is.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Commission Offer",
+   "Text": [
+    "Your term is nearly up. A woman in a good coat is waiting outside the barracks gate at Anchorhold, and she knows your name, your rank and your scores on the range. She runs a company: forty rifles and two drop boats, working commissions out past Causeway. She has a sergeant's place open, a signing sum in her pocket, and a paper for you to sign tonight. \"The Marines will give you a handshake and a pension you can count on one hand,\" she says. \"I pay on the day.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"I sign tonight.\"",
+     "Result": "You leave the Marines a term early with money in your coat.",
+     "Codes": [
+      [
+       "G-CASH",
+       "2,000"
+      ],
+      [
+       "C-TERM",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I ask what her last sergeant died of.\"",
+     "Result": "She laughs, and tells you the truth, and says the place will be open when you are ready.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Petra Gault, at Causeway"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I thank her and go in to supper.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "merchant": [
+  {
+   "Title": "The Manifest",
+   "Text": [
+    "You are third mate on an Ostrel Lines hauler, and you are counting crates at Kettle because the first mate is ashore. The manifest says seed grain, forty crates. The crates say seed grain too, in fresh paint. But the loader strains on every one, and grain does not weigh like that. One crate has a split corner. Through it you can see grey metal, greased and wrapped. The first mate comes back up the ramp, sees where you are standing, and takes an envelope out of his coat without a word."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I take the envelope and sign the count.\"",
+     "Result": "The crates are opened two ports later, and your name is on the count.",
+     "Codes": [
+      [
+       "G-CASH",
+       "2,000"
+      ],
+      [
+       "C-RECORD",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I take the split crate to the customs house.\"",
+     "Result": "The Charter thanks you. The Line does not.",
+     "Codes": [
+      [
+       "G-STANDING",
+       "Charter Remnant"
+      ],
+      [
+       "C-STANDING",
+       "Ostrel Lines"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I count forty crates of seed grain and go to supper.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Strike At Ostrel Hub",
+   "Text": [
+    "Ostrel Hub, and nothing is moving. The Free Hands have walked off every dock at once, and four hundred ships are sitting with their ramps down and their holds full. Your captain wants his cargo off before it spoils. The Line is paying triple to any crew who will carry their own crates through the pickets. The pickets are dockers you have drunk with, standing in the cold with their arms folded. One of them, a big woman called Brigid Stroud, sees you on the ramp and waits to see what you are."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I carry the crates through.\"",
+     "Result": "Triple pay, and a dock that knows your face.",
+     "Codes": [
+      [
+       "G-CASH",
+       "1,000"
+      ],
+      [
+       "C-STANDING",
+       "Free Hands"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I put the crate down and stand with them.\"",
+     "Result": "Brigid Stroud makes room for you at the brazier. Your captain makes a note.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Brigid Stroud, at Ostrel Hub"
+      ],
+      [
+       "C-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I stay aboard until it is over.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Captain's Widow",
+   "Text": [
+    "Captain Garrity dies in his bunk on the fourth day of a fall, and the mate brings the ship in to Saltmere. Somebody has to go and tell his wife, and the mate looks at you. She lives on a houseboat at the edge of the raft. She listens, and pours tea, and then asks a question you did not expect. \"He owned a tenth of that ship. The Line will offer me nothing for it and call it kindness. What is it worth?\" You know what it is worth. You also have some money saved."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I tell her the true price, and who will pay it.\"",
+     "Result": "She sells well, and she does not forget who told her.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Mistress Garrity, at Saltmere"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I offer her what I have saved. It is less.\"",
+     "Result": "She takes it, because it is more than the Line offered. The crew learn how you came by a piece of a ship, and you do not sail with them again.",
+     "Codes": [
+      [
+       "G-SHARE",
+       ""
+      ],
+      [
+       "C-TERM",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I drink the tea, say I am sorry, and go.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "A Mortgage Signed",
+   "Text": [
+    "The Greyline Trust has an office on Anchorhold with a brass rail and very good chairs. Your captain is buying a second ship, and he is one signature short: the Trust wants a second name on the paper, somebody with a clean record and a steady wage. He has asked you. \"It is a formality,\" he says, and he believes it. The clerk turns the page toward you. The number at the bottom is longer than any number you have ever been asked to stand behind."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I sign.\"",
+     "Result": "The captain gets his ship and you get your step. A year later the second ship is lost, and the Trust remembers both names.",
+     "Codes": [
+      [
+       "G-RANK",
+       ""
+      ],
+      [
+       "C-DEBT",
+       "4,000"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I ask the clerk to read me the clause about the second name. All of it.\"",
+     "Result": "It takes an hour, and you understand every word by the end. The captain finds another name, and remembers who made him wait.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Admin"
+      ],
+      [
+       "C-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I say I am not the right name for it.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Rival's Bribe",
+   "Text": [
+    "A bar on Saltmere, the kind with nets on the ceiling. The man across the table works for Corrigan and Vey, and he has bought every drink. He would like to know one thing: which day your ship sails for Kettle, and what she will pay for grain when she gets there. For that he will put three thousand marks on the table tonight. \"Nobody is hurt,\" he says. \"Somebody is merely second.\" Your captain has treated you fairly. He has also not raised your wage in three years."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I tell him the day and the price.\"",
+     "Result": "Your ship arrives at Kettle second, and the Line works out why. A betrayal.",
+     "Codes": [
+      [
+       "G-CASH",
+       "3,000"
+      ],
+      [
+       "C-STANDING",
+       "Ostrel Lines, at the betrayal rate"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I tell him a day and a price. Not the right ones.\"",
+     "Result": "The hauler he sells the tip to waits a week at Kettle for a ship that has already been and gone. Her captain learns your name.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Deceive"
+      ],
+      [
+       "C-ENEMY",
+       "R04"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I finish my drink and thank him for it.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "Widow's Lane",
+   "Text": [
+    "The cargo is late, and the penalty clause is cruel. The long way round is three falls. The short way is one, through Widow's Lane, where the Red Wake keeps a picket and charges what it likes. The captain is sick in his cabin and the plot is yours. On the edge of the chart table somebody, years ago, scratched a row of small crosses beside the Lane, one for each ship they knew. You count them for a while, and then you stop counting."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I plot the Lane, and we run it dark.\"",
+     "Result": "The plot is the best you have ever made. The Wake still puts one shot through the crew deck before you are clear.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Astrogation"
+      ],
+      [
+       "C-SCAR",
+       "END"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I plot the Lane, and I pay the Wake its tax out of my own pocket.\"",
+     "Result": "The cargo is on time and the Wake's picket notes a captain who pays without arguing.",
+     "Codes": [
+      [
+       "G-STANDING",
+       "Red Wake"
+      ],
+      [
+       "C-DEBT",
+       "2,000"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I plot the long way round and let the penalty fall.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "portside": [
+  {
+   "Title": "The Fence",
+   "Text": [
+    "Scuttle, where everything has a story and nothing has a receipt. You have a crate that fell off a lighter, more or less, and the only fence who will see you is a woman named Nance Whitlock, who weighs things in her hand and names a price as if she were doing you a favour. Today she turns your crate over and goes still. The seal on the underside is the Red Wake's own. \"You did not say whose it was,\" she says. \"So now we both have a problem, and only one of us can run.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"I carry it back to the Wake myself and say where I found it.\"",
+     "Result": "The Wake respects nerve, and charges for it.",
+     "Codes": [
+      [
+       "G-STANDING",
+       "Red Wake"
+      ],
+      [
+       "C-DEBT",
+       "2,000"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I sell it to her at half and leave on the next hull.\"",
+     "Result": "The Wake gets the crate back within the week, and a description of you with it.",
+     "Codes": [
+      [
+       "G-CASH",
+       "1,000"
+      ],
+      [
+       "C-STANDING",
+       "Red Wake"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I put it back where it fell.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Repo Crew",
+   "Text": [
+    "The Greyline Trust does not send clerks to take a ship back. It sends six people in grey coats at four in the morning, and for one winter on Brace you are the sixth. The work is simple: a lock, a tug, a signature. Tonight the ship is a small family hauler, three payments down. When the lock opens there is a man in the passage in his nightshirt, with a child on his hip. He does not shout. He asks whether he may fetch the child's shoes."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I help him pack, and I miss a locker on purpose.\"",
+     "Result": "What was in the locker gets him started again. The crew chief counts lockers.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Lucan Redfern, at Brace"
+      ],
+      [
+       "C-STANDING",
+       "Greyline Trust"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I do the job. Lock, tug, signature.\"",
+     "Result": "The Trust keeps a short list of people who do the job.",
+     "Codes": [
+      [
+       "G-STANDING",
+       "Greyline Trust"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I fetch the shoes.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "A Red Wake Offer",
+   "Text": [
+    "A man with a red thread sewn into his collar buys you a drink under the gantries at Derrick. He knows what you earn, which is embarrassing for both of you. The Wake needs somebody on the docks who can read a manifest and keep quiet: which hulls are sailing rich, and when, and by which lane. Nothing else. No gun, no mask. He puts a purse on the table and does not push it toward you. \"It is yours when you pick it up,\" he says."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I pick it up.\"",
+     "Result": "Three hulls that season are met in the lanes. A customs clerk at Derrick notices who was on shift each time.",
+     "Codes": [
+      [
+       "G-CASH",
+       "3,000"
+      ],
+      [
+       "C-RECORD",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I tell him I will send word when a Trust hull sails. Theirs, and nobody else's.\"",
+     "Result": "He laughs, and agrees. The Trust loses two repossessed ships in the low lanes and starts asking questions on the dock.",
+     "Codes": [
+      [
+       "G-STANDING",
+       "Red Wake"
+      ],
+      [
+       "C-STANDING",
+       "Greyline Trust"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I finish the drink and leave the purse.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "Under The Gantries",
+   "Text": [
+    "Friday night under the gantries at Ostrel Hub, and the ring is a chalk square between two cargo stacks. You have won three. The fourth is a Varn dockhand named Brom with a neck like a bollard, and the money on him is heavy. Between rounds a small man in a good hat leans on the stack beside you and says, without looking at you, that there is three thousand in it if you find the floor in the next round and stay there."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I find the floor.\"",
+     "Result": "The dockers who bet their wages on you watch you do it.",
+     "Codes": [
+      [
+       "G-CASH",
+       "3,000"
+      ],
+      [
+       "C-STANDING",
+       "Free Hands"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I fight it straight.\"",
+     "Result": "You put Brom down in the sixth, and break your right hand doing it. It mends crooked.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Melee"
+      ],
+      [
+       "C-SCAR",
+       "DEX"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I throw in the towel and keep my teeth.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "A Debt Carried",
+   "Text": [
+    "Your brother, or the man you call your brother, owes four thousand marks to a lender on Tidewater who keeps her accounts in a book with a lock on it. He has gone off on a hauler and will be back in a year, or will not. The lender is reasonable. A debt, she says, does not mind whose name is on it. She opens the book at his page and turns it toward you, with the pen lying across it."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I sign for it.\"",
+     "Result": "She closes the book, and tells you that in thirty years you are the fourth person who has.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Zofia Coombe, at Tidewater"
+      ],
+      [
+       "C-DEBT",
+       "4,000"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I tell her where his hauler is bound.\"",
+     "Result": "She pays a finder's fee, as she always does. He works out who was found.",
+     "Codes": [
+      [
+       "G-CASH",
+       "1,000"
+      ],
+      [
+       "C-ENEMY",
+       "R07"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I say it is his page, not mine.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Child",
+   "Text": [
+    "Tidewater floods on the spring tide, and this year it floods a week early, at night. You are on the last lighter off the low stilts, and it is full. On the walkway is a girl of six or seven with a label tied to her coat: a name, and a berth number on a ship that sailed yesterday. Nobody is with her. The lighter's master says one more and everybody swims. The water is at the second rail."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I give her my place, and I take my chances on the walkway.\"",
+     "Result": "You are in the water four hours before a boat finds you. The Hands on Tidewater tell the story for years.",
+     "Codes": [
+      [
+       "G-STANDING",
+       "Free Hands"
+      ],
+      [
+       "C-SCAR",
+       "END"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I take her on my knee and dare him to count again.\"",
+     "Result": "He does not count. It takes you a month and two fares to put her into her mother's hands.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Solveig Arden, at Causeway"
+      ],
+      [
+       "C-DEBT",
+       "2,000"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I shout for the harbour boat, and I hold her up on the high rail until it comes.\"",
+     "Result": "It comes.",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rockjack": [
+  {
+   "Title": "The Claim",
+   "Text": [
+    "You come back to your claim in the Pits after six weeks of selling ore, and there is a stranger's marker on it. A new one, bright orange, bolted over yours. Beside it is a hab bubble, and outside the bubble a woman is running a cutter along the seam you opened. She has a partner somewhere, because there are two sleds. There is no law in the Pits. There is one bar, and there is what the bar thinks."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I take it to the bar and let the claims table hear it.\"",
+     "Result": "The table finds for you, after you have made your case to forty jacks and paid for what they drank.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Persuade"
+      ],
+      [
+       "C-DEBT",
+       "2,000"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I cut her marker off, bolt mine back on, and wait beside it.\"",
+     "Result": "It is settled with fists in a hab lock, and you win. Her partner is not there that day. He hears about it.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Melee"
+      ],
+      [
+       "C-ENEMY",
+       "R05"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I file a new claim two rocks over.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Breach",
+   "Text": [
+    "A cutter kicks, a shard goes through your sleeve, and your suit begins to scream. You have done the drill a hundred times: clamp above the hole, patch, count. You clamp. The patch kit is on your left hip. Your left arm is the one that is leaking. Forty metres away your partner, Dabney, is inside a seam with his back to you and his radio full of drill noise. The count in your helmet says ninety seconds of air. It is an honest count."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I patch it one-handed.\"",
+     "Result": "It takes eighty of the ninety seconds. The arm was in the cold for all of them.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Zero-G"
+      ],
+      [
+       "C-SCAR",
+       "STR"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I kick off for Dabney and trust him to turn round.\"",
+     "Result": "He turns round. You are grey when he gets the patch on, and your lungs are never quite what they were. He never works with anybody else again if he can work with you.",
+     "Codes": [
+      [
+       "G-ALLY",
+       "Dabney"
+      ],
+      [
+       "C-SCAR",
+       "END"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I hit the beacon and go limp to save air.\"",
+     "Result": "A passing sled gets to you with nine seconds on the count.",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Strike At The Pits",
+   "Text": [
+    "The Combine drops the price it pays for ore by a fifth, one morning, without a word. Two days later there is not a cutter running in the Pits. Three thousand claims and, for once, one opinion. The Combine's answer is a tender full of new hands from Dolan, and a notice: any jack who sells this week is paid the old price, in cash, at the lock. You have a full sled. You also have a fuel bill, and the fuel bill is not on strike."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I sell.\"",
+     "Result": "Old price, cash, at the lock, with three thousand jacks watching you go in.",
+     "Codes": [
+      [
+       "G-CASH",
+       "2,000"
+      ],
+      [
+       "C-STANDING",
+       "Free Hands"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I park my sled across the Combine's lock.\"",
+     "Result": "Eleven other sleds park beside it. The tender goes home full.",
+     "Codes": [
+      [
+       "G-STANDING",
+       "Free Hands"
+      ],
+      [
+       "C-STANDING",
+       "Dolan Ore Combine"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I sit on my ore and wait.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Foreman",
+   "Text": [
+    "You sign a season with the Combine at Slag, breaking hull plate in a yard where the air tastes of pennies. The foreman is a quiet man named Henrik Stannard who has all his fingers, which in that yard means he is careful or lucky. In the third month he shows you a line in the tally book. The yard is being paid for more plate than it breaks. Somebody above him is keeping the difference. He wants a second pair of eyes before he does anything, and he has picked yours."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I check his sums and sign beside him.\"",
+     "Result": "The man above is moved, not sacked. Stannard is still foreman, and the Combine knows your name.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Henrik Stannard, at Slag"
+      ],
+      [
+       "C-STANDING",
+       "Dolan Ore Combine"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I go and tell the man above what silence is worth.\"",
+     "Result": "He pays. A year later a Combine court reads that tally book aloud, and your name is in the margin.",
+     "Codes": [
+      [
+       "G-CASH",
+       "3,000"
+      ],
+      [
+       "C-RECORD",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I tell him I break plate. I do not read books.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Stone That Sang",
+   "Text": [
+    "Deep in a seam in the Pits your cutter goes through into a hollow, and in the hollow is a stone the size of a fist that is nothing like the rock around it. It is smooth and dark. When your glove touches it you hear it: one clear note, inside the helmet, where no sound should be. It stops when you let go. Your partner cannot hear it at all. The scholars on Pale would pay nothing for it, and would ask a great many questions."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I take it to Pale and answer the questions.\"",
+     "Result": "They keep the stone. One of them keeps writing to you.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Doctor Ibbet Sprague, at Pale"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I keep it in my kit, wrapped in a sock.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "G-KIT",
+       "the singing stone"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I put it back and close the seam.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Rescue",
+   "Text": [
+    "The call comes on the common channel: a hab bubble holed, two jacks inside, air for an hour. You are the nearest sled by a long way. You are also carrying eleven weeks of ore, and with that mass aboard you will not be there in an hour. The ore is not netted for dumping. If you cut it loose it goes wherever it goes, and somebody else will be picking it up by the end of the week."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I cut the ore loose and burn.\"",
+     "Result": "You are there in fifty minutes. Eleven weeks are gone and the fuel is on credit. The younger of the two, Wessel, says he will work for you any day you ask.",
+     "Codes": [
+      [
+       "G-ALLY",
+       "Wessel"
+      ],
+      [
+       "C-DEBT",
+       "2,000"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I burn as I am, and I call every sled I know on the way.\"",
+     "Result": "A sled you called gets there first, with a minute in hand.",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "scholar": [
+  {
+   "Title": "The Thesis",
+   "Text": [
+    "Three years at Pale, and your thesis is one chapter short. The chapter that would finish it needs the old Charter fleet rolls, which are held at Vellum and are not lent. Your professor, who is kind and tired, says there is another way: a neat chapter on a safe subject, signed off by spring. Or you can write to Vellum and wait. People have waited for Vellum, he says. Some of them are still in the building."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I write to Vellum, and I wait.\"",
+     "Result": "Four years, and forty letters, each one better aimed than the last. The rolls come.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Admin"
+      ],
+      [
+       "C-TIME",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I write the neat chapter.\"",
+     "Result": "Signed off by spring.",
+     "Codes": [
+      [
+       "G-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I put the thesis in a drawer until next year.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Patient",
+   "Text": [
+    "The night ward at Pale, in your second year with a knife in your hand. A dock worker comes in crushed below the ribs, and the surgeon is forty minutes away. You do everything in the order you were taught. He dies at ten past four with his hand round your wrist. In the morning the surgeon reads your notes and says you made no mistake. The man's wife is in the corridor. Somebody must go out to her, and the surgeon is looking at his watch."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I go out and tell her everything, for as long as she wants to ask.\"",
+     "Result": "It takes the morning. She writes to you every year on that date.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Meryl Hadley, at Pale"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I go back over the case every night for a month.\"",
+     "Result": "There was no mistake. You find three things you would do faster. Everything else you owe that month is late.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Medic"
+      ],
+      [
+       "C-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I tell her we did all we could, and I go to bed.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Grant",
+   "Text": [
+    "The letter is on thick paper, with no crest. The Sarai Directorate will fund your work for four years: a room, an assistant, instruments you have only seen in catalogues. In return it asks very little. A copy of your notes each quarter. First sight of anything you publish. The name of anybody who writes to you about it. Your professor reads the letter, hands it back, and says only, \"They have never once asked for their money back. Think about why.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"I take the grant.\"",
+     "Result": "The instruments are as good as the catalogue said. At Anchorhold your name goes on a list of people who are paid from Vellum.",
+     "Codes": [
+      [
+       "G-CASH",
+       "3,000"
+      ],
+      [
+       "C-STANDING",
+       "Charter Remnant"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I take it, and I keep two sets of notes.\"",
+     "Result": "It works for three years. In the fourth, the assistant they gave you finds the second set.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Deceive"
+      ],
+      [
+       "C-STANDING",
+       "Sarai Directorate"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I write back, with thanks, and decline.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Relic",
+   "Text": [
+    "The crate comes up from Lanternfall with no label, as they all do, and it lands on your bench because nobody senior is in. Inside, in straw, is a plate of grey metal the size of a hand, older than the Charter, covered in fine lines. Under the lamp you see that the lines are a chart, and that one corner of it is the Tail. Where the Shoal is, there is a sign you cannot read. It is the only mark on the plate that was cut twice."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I take a rubbing before anyone senior comes in.\"",
+     "Result": "The rubbing is in your coat when the senior arrives. The straw is not how he packs straw.",
+     "Codes": [
+      [
+       "G-SECRET",
+       "shoal-cut-twice"
+      ],
+      [
+       "C-RECORD",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I spend the week working out how the lines were cut.\"",
+     "Result": "You do not find out. You do find out how to look at a thing for a week.",
+     "Codes": [
+      [
+       "G-ABILITY",
+       "INT"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I log it, repack the straw, and send it up.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Fever On Kindling",
+   "Text": [
+    "Kindling: four hundred people, no government, and a fever that has put ninety of them on their backs in a week. You came on the relief boat from Pale with six crates of medicine and a senior who has locked himself in his cabin with the same fever. The colony's own doctor, a blunt woman named Kirsten Rennick, looks at your crates, and then at you. \"That is enough for sixty,\" she says. \"So. You are the one from the school. Who gets it?\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"The ones most likely to live. I make the list myself, and I do the rounds myself.\"",
+     "Result": "Fifty-eight of your sixty live. On the ninth day you catch it, and it leaves its mark.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Medic"
+      ],
+      [
+       "C-SCAR",
+       "END"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I hand her the crates and work under her.\"",
+     "Result": "She makes the list in ten minutes, and it is a better list than yours would have been.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Kirsten Rennick, at Kindling"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I wait until my senior is well enough to decide.\"",
+     "Result": "He is well enough on the third day.",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Student",
+   "Text": [
+    "You teach one term at Pale to pay for the next, and in the back row is a dock child of sixteen named Noor Ellery, who should not be able to afford the fees, and cannot. She is the best mind you have met, your own included. At the end of term the bursar's list goes up, and her name has a line through it. She is at your door that evening with her bag packed, to return a book. She has not come to ask for anything."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I pay her fees.\"",
+     "Result": "You borrow to do it. Six years on she is a doctor, and says there is one ship she would sign aboard for less than she is worth.",
+     "Codes": [
+      [
+       "G-ALLY",
+       "Noor Ellery"
+      ],
+      [
+       "C-DEBT",
+       "2,000"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I write to everyone I know who has a berth for a clever hand.\"",
+     "Result": "The Free Hands take her on at Bellwether, and remember who sent her.",
+     "Codes": [
+      [
+       "G-STANDING",
+       "Free Hands"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I take the book and wish her well.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "survey": [
+  {
+   "Title": "The Signal That Was Not",
+   "Text": [
+    "Murkfield, at the edge of the cloud. For six days your scout has followed a signal that repeats: three tones, a gap, three tones. It is no code the tables have. The crew have stopped sleeping, and the pilot has started calling it \"them\". On the seventh day you find the source. It is a Charter distress buoy, forty years old, with half its voice burned out, still asking for help in the two thirds of a code it has left. The survey chief looks sick with disappointment. There is a serial plate on the buoy."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I read the plate, and I trace the ship it came from.\"",
+     "Result": "It takes the rest of the cruise and most of the scout's computer.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Computers"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I unbolt the buoy's core and keep it.\"",
+     "Result": "It is Charter property, and the stores clerk at Orrery can count.",
+     "Codes": [
+      [
+       "G-KIT",
+       "a sensor piece from the gear list"
+      ],
+      [
+       "C-RECORD",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I log it as a buoy, and we go home.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "A Long Fall",
+   "Text": [
+    "The plot was yours, and it was clean. You went Long for Orrery with seven days of margin on the air and came out with one. The clocks aboard say seven days. The beacon at Orrery says nineteen. Twelve days went somewhere, and nobody aboard felt them go. The service wants a report. The crew want somebody to blame. The astrogator who meets the ship at the lock, a thin woman named Saskia Inglis, wants only your plot, and she wants it before anybody else has seen it."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I give her the plot.\"",
+     "Result": "She reads it standing up, and says, \"It is not you. It is never the plot.\"",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Saskia Inglis, at Orrery"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I keep it, and I work it again myself until I find where the days went.\"",
+     "Result": "A month off the roster. You do not find the days, and you learn everything else there is to find.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Astrogation"
+      ],
+      [
+       "C-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I file the report and take what comes.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Chart You Kept",
+   "Text": [
+    "The survey of the low lanes takes two years. At the end of it the Ostrel Lines buy the whole chart from the service, sealed, for their own captains and nobody else's. Every copy is to be handed in. You drew a third of it with your own hand. The night before the hand-in you are alone in the chart room with the master sheets, a copying frame, and a door that locks from the inside."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I make one copy, for me.\"",
+     "Result": "The Lines find out that a copy exists. They do not find the copy.",
+     "Codes": [
+      [
+       "G-KIT",
+       "the low lanes chart"
+      ],
+      [
+       "C-STANDING",
+       "Ostrel Lines"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I make a copy and sell it on Causeway.\"",
+     "Result": "The Free Hands pay well and talk freely.",
+     "Codes": [
+      [
+       "G-CASH",
+       "3,000"
+      ],
+      [
+       "C-RECORD",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I hand in my sheets with the rest.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Derelict",
+   "Text": [
+    "Drowning: an ocean with no port, and one dead ship in orbit that everybody has been about to salvage for forty years. Your scout is the first to actually match locks with her. Inside, the air is good. That is the first wrong thing. The second is the galley, where a meal for one is laid on the table, and it is still warm. Somebody has been living here, and has heard you come aboard, and is being very quiet."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I call out that we are Survey, and unarmed, and I sit down at the table to wait.\"",
+     "Result": "After an hour an old man comes out of the vent space and asks what year it is.",
+     "Codes": [
+      [
+       "G-CONTACT",
+       "Ferris Quarles, at Drowning"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I search her deck by deck.\"",
+     "Result": "You learn a dead ship in the dark. On the fourth deck a hatch that should have been locked open is not.",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Zero-G"
+      ],
+      [
+       "C-SCAR",
+       "STR"
+      ]
+     ]
+    },
+    {
+     "Text": "\"I back out and log her as occupied.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "A Year Alone",
+   "Text": [
+    "A relay beacon, a rock with no name, and a hut the size of a ship's cabin. One keeper, one year: that is the posting. The supply boat comes twice. In between there is the beacon, the log, a shelf of books left by the last nine keepers, and a workshop full of instruments that nobody ever counted. By the third month you have read the books. By the fourth you are talking to the kettle. The year has to be filled with something."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I take every instrument apart and learn how it goes back.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "G-SKILL",
+       "Mechanic"
+      ]
+     ]
+    },
+    {
+     "Text": "\"When the boat comes, I sign for the long posting.\"",
+     "Result": "Four more years of the kettle. The service remembers who took the rock nobody wanted.",
+     "Codes": [
+      [
+       "G-STANDING",
+       "Charter Remnant"
+      ],
+      [
+       "C-TIME",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I keep the log and count the days.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Title": "The Shoal",
+   "Text": [
+    "The Survey is not supposed to go to the Shoal. Your captain goes anyway, for one hour, to settle an argument about how many wrecks are in it. The old chart says three hundred and twelve. You count twice on the long sensor. Three hundred and nineteen. Seven hulls that are on no chart, and they are cold, but their lamps are lit. The captain looks at the screen for a long moment. Then he says, \"We were never here,\" and reaches for the log."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I keep my own count, in my own book.\"",
+     "Result": "He sees you write it, and he writes that down.",
+     "Codes": [
+      [
+       "G-SECRET",
+       "shoal-count-wrong"
+      ],
+      [
+       "C-RECORD",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I ask him to log it, and I offer to sign beside him.\"",
+     "Result": "He will not. He does not want you on his bridge after that.",
+     "Codes": [
+      [
+       "C-RANK",
+       ""
+      ]
+     ]
+    },
+    {
+     "Text": "\"I watch him wipe the log, and I say nothing.\"",
+     "Result": "",
+     "Codes": [
+      [
+       "C-NOTHING",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

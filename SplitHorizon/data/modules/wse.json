@@ -1,0 +1,251 @@
+{
+ "Prefix": "wse",
+ "Title": "Marrow's Other Phone",
+ "MinAct": 2,
+ "Entry": "act:2 and rank:washline>=Known",
+ "EntryRaw": "act>=2 and rank:washline>=Known",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "wse-c1-s01",
+   "Act": 0,
+   "Module": "wse",
+   "Title": "The noodle stand",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "The noodle stand that has never served a noodle. Marrow is on the phone.",
+    "The other phone is on the counter, face down, buzzing.",
+    "MARROW> Do not touch that.",
+    "sYn3rgy> He said that to the phone, not to you. I think. Hard to tell with him."
+   ],
+   "Choices": [
+    {
+     "Text": "Do not touch it.",
+     "Next": "wse-c1-s03",
+     "Effects": {
+      "rep": {
+       "washline": 2
+      },
+      "flags": [
+       "wse-left-it"
+      ]
+     }
+    },
+    {
+     "Text": "Read the screen when it lights.",
+     "Next": "wse-c1-s02",
+     "Effects": {
+      "flags": [
+       "wse-looked"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 20
+  },
+  {
+   "Id": "wse-c1-s02",
+   "Act": 0,
+   "Module": "wse",
+   "Title": "The screen",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The screen says: BRIGHTWATER - CLAIMS. Then it goes dark. Marrow has not turned round.",
+    "sYn3rgy> Your fixer takes calls from the insurer. That is not a crime. It",
+    "sYn3rgy> is a fact, and I have filed it where facts go."
+   ],
+   "Choices": [
+    {
+     "Text": "Say nothing. Remember it.",
+     "Next": "wse-c1-s03",
+     "Effects": {
+      "xp": 10,
+      "flags": [
+       "wse-knows",
+       "wse-left-it"
+      ]
+     }
+    },
+    {
+     "Text": "Ask him.",
+     "Next": "wse-c1-s04",
+     "Effects": {
+      "flags": [
+       "wse-asked"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 31
+  },
+  {
+   "Id": "wse-c1-s03",
+   "Act": 0,
+   "Module": "wse",
+   "Title": "A job",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "MARROW> Good. There is a job. Small. The salvage yard's gate host lost its",
+    "MARROW> password and its owner. Open it, lock it, give me the key."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "wse-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 40
+  },
+  {
+   "Id": "wse-c1-s04",
+   "Act": 0,
+   "Module": "wse",
+   "Title": "Asked",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "MARROW> I take calls. People pay me to take calls. Some of them are about you. Most of them are about everyone.",
+    "MARROW> You can still have the job. You will think about it while you do it. Good."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the job anyway.",
+     "Next": "wse-c1-s03",
+     "Effects": {
+      "humanity": -1,
+      "flags": [
+       "wse-left-it",
+       "wse-knows"
+      ]
+     }
+    },
+    {
+     "Text": "Walk.",
+     "Next": "wse-c1-s05",
+     "Effects": {
+      "rep": {
+       "washline": -3
+      },
+      "flags": [
+       "wse-walked",
+       "wse-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 46
+  },
+  {
+   "Id": "wse-c1-s05",
+   "Act": 0,
+   "Module": "wse",
+   "Title": "Walked",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Marrow goes back to the phone. The other phone buzzes once more and stops. The noodle stand serves nothing, as ever.",
+    "sYn3rgy> You turned down a job on a feeling. I have logged the feeling as a feeling. The job as a job."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 54
+  },
+  {
+   "Id": "wse-c1-s06",
+   "Act": 0,
+   "Module": "wse",
+   "Title": "The key",
+   "Chapter": 0,
+   "Trigger": "encounter-done:wse-e01",
+   "Text": [
+    "You give Marrow the key. He gives it, in your sight, to a Washline",
+    "woman with a salvage hook, who does not pay him for it.",
+    "MARROW> See. Some calls are about everyone."
+   ],
+   "Choices": [
+    {
+     "Text": "Done.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "rep": {
+       "washline": 4
+      },
+      "flags": [
+       "wse-done",
+       "wse-saw-the-key"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 61
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "wse-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Barrier logic"
+   ],
+   "Objective": "reset the yard gate's password",
+   "Fail": {
+    "heat": 1,
+    "flags": [
+     "wse-locked-out"
+    ]
+   },
+   "Reward": {
+    "xp": 20,
+    "credits": 150,
+    "flags": [
+     "wse-gate-done"
+    ]
+   },
+   "Note": "one node; the gate is Washline's and the job is a kindness dressed as work",
+   "Scene": "wse-c1-s03",
+   "Line": 44
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

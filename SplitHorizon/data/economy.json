@@ -1,0 +1,1359 @@
+{
+ "_about": "The economy pass (owner 2026-11-25: 'all of it, your choices go'). economy.py reads this. Gandor owns the numbers; Scribe and ScreenPlay own the words (Fate cards and the fence lines are Doc's placeholder voice). Rule underneath it all: about half of what you earn is spoken for before you earn it.",
+ "Loan": {
+  "_about": "Canon (story a1-wake): the deck was Marrow's, 1,200 credits, payable from your first jobs. She takes Weekly on billing day. Missed: normal mode puts it on your debt (5% a week) and the Washline hears you do not pay; Hardcore: RepoAfter misses in a row and Marrow sends a collector to strip the deck.",
+  "Owed": 1200,
+  "Weekly": 150,
+  "MissStanding": -3,
+  "RepoAfter": 3,
+  "Paid": "Marrow takes her %d for the deck. You still owe her %d.",
+  "Clear": "The last payment to Marrow. The deck is yours now. sYn3rgy> Does that make me yours as well?",
+  "Missed": "You could not make Marrow's deck payment (%d). It goes on your debt. MARROW> Patient. Not stupid.",
+  "Repo": "Marrow sends a collector with two friends and a toolbag. They take every part out of the deck and every program you had not loaded. The deck is paid off. You are not."
+ },
+ "Homes": {
+  "_about": "Where you sleep. Rent is Rent + RentPerAct a week per act. Moving costs Deposit. Rest: extra heat off and humanity on when you rest a day. RaidLess: fewer raids (out of ten). Safe: a raid takes half. Beds: how many people sleep there (you and your crew); more crew than beds and they sleep on the floor.",
+  "capsule": {
+   "Name": "Capsule",
+   "Rent": 40,
+   "Deposit": 0,
+   "RestHeat": 0,
+   "RestHumanity": 0,
+   "RaidLess": 0,
+   "Safe": false,
+   "Text": "A capsule above the noodle stand. You can touch both walls. The rain is louder than the neighbours.",
+   "Beds": 1
+  },
+  "walkup": {
+   "Name": "Walk-up",
+   "Rent": 140,
+   "Deposit": 300,
+   "RestHeat": 0,
+   "RestHumanity": 1,
+   "RaidLess": 1,
+   "Safe": false,
+   "Text": "Two rooms over a laundromat in the Wash. A door that locks. A window that opens.",
+   "Beds": 3
+  },
+  "loft": {
+   "Name": "Loft",
+   "Rent": 320,
+   "Deposit": 700,
+   "RestHeat": 1,
+   "RestHumanity": 2,
+   "RaidLess": 2,
+   "Safe": true,
+   "Text": "A converted print shop on the rain line under the Spires. Brick, a safe in the floor, and a back stair nobody watches.",
+   "Beds": 5
+  }
+ },
+ "Life": {
+  "_about": "How you live, billed weekly. Humanity and heat move with it.",
+  "cheap": {
+   "Name": "Cheap",
+   "Cost": 30,
+   "Humanity": -2,
+   "Heat": 0,
+   "Text": "Vending-machine noodles and stims. You save money and lose something else."
+  },
+  "decent": {
+   "Name": "Decent",
+   "Cost": 80,
+   "Humanity": 0,
+   "Heat": 0,
+   "Text": "Real food some days. A laundromat card."
+  },
+  "good": {
+   "Name": "Good",
+   "Cost": 200,
+   "Humanity": 2,
+   "Heat": -1,
+   "Text": "Fresh food, a clean jacket, a doctor who knows your name. You look like nobody worth hunting."
+  }
+ },
+ "Fence": {
+  "_about": "Data you copy off a node is goods, not cash. The fence pays Value x mood (a hash of day and faction, MoodLow..MoodHigh percent) x freshness (minus FadePerDay percent a day, never below FadeFloor) x the cut (Cut, or FixerCut with a fixer on the crew).",
+  "Cut": 70,
+  "FixerCut": 85,
+  "MoodLow": 70,
+  "MoodHigh": 135,
+  "FadePerDay": 8,
+  "FadeFloor": 40,
+  "Open": "Kessel's back room, behind the pawn counter. Kessel buys data and never asks whose.",
+  "Hot": "Kessel> %s data is moving today. Good day to sell it.",
+  "Cold": "Kessel> Nobody wants %s data this week. Hold it or eat the loss.",
+  "Sold": "Kessel pays %d for %s."
+ },
+ "Clean": {
+  "_about": "On a job done: alarm 0 pays BonusPct more; alarm DirtyAlarm or more costs DirtyPct (the client calls it expenses).",
+  "BonusPct": 15,
+  "DirtyAlarm": 8,
+  "DirtyPct": 15,
+  "Bonus": "Clean work. The client adds %d.",
+  "Dirty": "The client docks %d for 'expenses'. Their security bill, they say."
+ },
+ "Retainer": {
+  "_about": "A faction where your standing is Standing or more pays Weekly on billing day to keep you available.",
+  "Standing": 30,
+  "Weekly": 75,
+  "Text": "Retainer from %s: %d."
+ },
+ "Patch": {
+  "_about": "ICE gets patched. A Breaker or Stealth program goes stale StaleDays after you bought or last patched it: strength -1 until you patch it (PatchPct of its price, at least PatchMin).",
+  "Categories": [
+   "Breaker",
+   "Stealth"
+  ],
+  "StaleDays": 14,
+  "PatchPct": 25,
+  "PatchMin": 25
+ },
+ "Work": {
+  "_about": "Day work at the Washline repair counter instead of a run: a day passes, Base + PerAct x act credits, no heat, a little xp. City rep +CityRep a day (the city, not a faction); Fen pays +1 for every 2 City rep, 50 at most.",
+  "Base": 50,
+  "PerAct": 15,
+  "Xp": 5,
+  "Text": "A day at the Washline repair counter: cracked decks, a dead phone, a grandmother's hearing aid. %d credits, cash.",
+  "CityRep": 2
+ },
+ "Fate": [
+  {
+   "Id": "fate-tip",
+   "Text": "Billing day. An envelope under the capsule door: an old client, a tip for work they liked.",
+   "Cond": "",
+   "Choices": [
+    {
+     "Text": "Count it.",
+     "Effects": {
+      "credits": 150
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-double",
+   "Text": "A job from last month pays twice. Somebody's accounts payable made a mistake.",
+   "Cond": "act>=2",
+   "Choices": [
+    {
+     "Text": "Keep it. Mistakes happen.",
+     "Effects": {
+      "credits": 400,
+      "heat": 1
+     }
+    },
+    {
+     "Text": "Send it back. Reputation is worth more.",
+     "Effects": {
+      "rep": {
+       "washline": 4
+      },
+      "xp": 20
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-chip",
+   "Text": "A lottery chip from the noodle stand comes up on the Port Authority draw.",
+   "Cond": "",
+   "Choices": [
+    {
+     "Text": "Cash it.",
+     "Effects": {
+      "credits": 250,
+      "companion": "sYn3rgy> The odds were one in forty. I did not touch it. This time."
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-landlord",
+   "Text": "The landlord has new paint on the stairs and a new number for the rent.",
+   "Cond": "",
+   "Choices": [
+    {
+     "Text": "Pay the hike for the month.",
+     "Effects": {
+      "credits": -120
+     }
+    },
+    {
+     "Text": "Argue. Loudly. In the hallway.",
+     "Effects": {
+      "heat": 2,
+      "humanity": -1
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-audit",
+   "Text": "A Port Authority audit letter. Unexplained income, it says, in the passive voice.",
+   "Cond": "credits>=2000",
+   "Choices": [
+    {
+     "Text": "Pay the 'settlement'.",
+     "Effects": {
+      "creditspct": 15
+     }
+    },
+    {
+     "Text": "Lose the paperwork in their own system.",
+     "Effects": {
+      "heat": 4,
+      "rep": {
+       "authority": -6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-stolen",
+   "Text": "Somebody lifted your spare cables and a cooling fan from the capsule while you slept.",
+   "Cond": "",
+   "Choices": [
+    {
+     "Text": "Buy new ones.",
+     "Effects": {
+      "credits": -90
+     }
+    },
+    {
+     "Text": "Go without. The deck runs hot.",
+     "Effects": {
+      "humanity": -1,
+      "heat": 1
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-wren-sister",
+   "Text": "Wren's sister needs a month's rent or she loses the room on Clinic Row.",
+   "Cond": "flag:met-wren",
+   "Choices": [
+    {
+     "Text": "Pay it. (300)",
+     "Effects": {
+      "credits": -300,
+      "crew": "pay-family",
+      "humanity": 2
+     }
+    },
+    {
+     "Text": "You cannot carry everyone.",
+     "Effects": {
+      "crew": "refuse-family"
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-cousin",
+   "Text": "A cousin you have not seen in years is in town, needs a loan, and swears it is for a week.",
+   "Cond": "",
+   "Choices": [
+    {
+     "Text": "Lend 200.",
+     "Effects": {
+      "credits": -200,
+      "humanity": 1,
+      "clocks": {
+       "cousin-pays": 14
+      }
+     }
+    },
+    {
+     "Text": "Say no and feel bad about it.",
+     "Effects": {
+      "humanity": -1
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-clinic-bill",
+   "Text": "Brightwater has found a bill from three years ago. With interest. With a smile.",
+   "Cond": "act>=2",
+   "Choices": [
+    {
+     "Text": "Pay it.",
+     "Effects": {
+      "credits": -180
+     }
+    },
+    {
+     "Text": "Put it on the debt.",
+     "Effects": {
+      "counters": {
+       "clinic-bill": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-shares",
+   "Text": "A Halvorsen-Kato rumour moves the market. The little you kept in the exchange jumps.",
+   "Cond": "act>=2",
+   "Choices": [
+    {
+     "Text": "Take the gain.",
+     "Effects": {
+      "credits": 350
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-shakedown",
+   "Text": "Two men from a collector you have never heard of say your name too many times.",
+   "Cond": "credits>=4000",
+   "Choices": [
+    {
+     "Text": "Pay them to go away.",
+     "Effects": {
+      "creditspct": 10
+     }
+    },
+    {
+     "Text": "Call someone who scares them more.",
+     "Effects": {
+      "heat": 3,
+      "rep": {
+       "washline": -4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-gift",
+   "Text": "The Commons send a box: a hot meal, a scarf, a note that says 'for the clinic roster'.",
+   "Cond": "act>=3",
+   "Choices": [
+    {
+     "Text": "Take it.",
+     "Effects": {
+      "humanity": 3
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-power",
+   "Text": "The block's power goes for two days. The deck needs a battery bank or a generator lease.",
+   "Cond": "",
+   "Choices": [
+    {
+     "Text": "Lease the generator. (110)",
+     "Effects": {
+      "credits": -110
+     }
+    },
+    {
+     "Text": "Sit in the dark. Rest is rest.",
+     "Effects": {
+      "heat": -1,
+      "humanity": -1
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-bonus",
+   "Text": "Odile calls. A client was so pleased they sent a bonus through her, minus her cut.",
+   "Cond": "hired:odile",
+   "Choices": [
+    {
+     "Text": "Thank her.",
+     "Effects": {
+      "credits": 220
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-rich-donation",
+   "Text": "Word is out that you have money. The Spinner's Yard asks for a roof for the winter.",
+   "Cond": "credits>=6000",
+   "Choices": [
+    {
+     "Text": "Fund the roof.",
+     "Effects": {
+      "creditspct": 12,
+      "humanity": 4,
+      "rep": {
+       "commons": 8
+      }
+     }
+    },
+    {
+     "Text": "Money is for the deck.",
+     "Effects": {
+      "humanity": -2,
+      "rep": {
+       "commons": -4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-fine",
+   "Text": "A Port Authority drone tags your face crossing the harbor cordon. A fine, automatically.",
+   "Cond": "",
+   "Choices": [
+    {
+     "Text": "Pay the fine.",
+     "Effects": {
+      "credits": -75
+     }
+    },
+    {
+     "Text": "Let it go to collections.",
+     "Effects": {
+      "heat": 2
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-den-invite",
+   "Text": "A card under the door, black with silver ink: the Undertow's back room is open to friends. Free first round.",
+   "Cond": "money:gambler",
+   "Choices": [
+    {
+     "Text": "Go. Just for the free round.",
+     "Effects": {
+      "credits": 60,
+      "humanity": -1
+     }
+    },
+    {
+     "Text": "Burn the card.",
+     "Effects": {
+      "humanity": 2
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-rook-rate",
+   "Text": "Rook sends word: a runner who pays on time gets the friends' rate.",
+   "Cond": "money:goodpayer",
+   "Choices": [
+    {
+     "Text": "Nod. Remember it.",
+     "Effects": {
+      "xp": 10,
+      "counters": {
+       "rook-friend": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-deadbeat-feed",
+   "Text": "Your handle is on a Washline debtors' board, chalked on a wall by the ferry. People read it.",
+   "Cond": "money:deadbeat",
+   "Choices": [
+    {
+     "Text": "Wipe it off at night.",
+     "Effects": {
+      "heat": 1,
+      "rep": {
+       "washline": -3
+      }
+     }
+    },
+    {
+     "Text": "Leave it. Pay later.",
+     "Effects": {
+      "humanity": -2
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-flash-mark",
+   "Text": "A pickpocket crew has noticed your suit and your shoes. You are a mark now.",
+   "Cond": "money:flash",
+   "Choices": [
+    {
+     "Text": "Dress down for a while.",
+     "Effects": {
+      "humanity": -1
+     }
+    },
+    {
+     "Text": "Let them try.",
+     "Effects": {
+      "creditspct": 5
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-saver-offer",
+   "Text": "Osric's people hear you keep money instead of spending it. They want to talk about an account.",
+   "Cond": "money:saver",
+   "Choices": [
+    {
+     "Text": "Listen.",
+     "Effects": {
+      "flags": [
+       "osric-account"
+      ],
+      "xp": 15
+     }
+    },
+    {
+     "Text": "Money under the mattress is fine.",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ]
+  },
+  {
+   "Id": "fate-dacey-tip",
+   "Text": "Mr. Dacey holds something back for good customers: a memory chip off a dead runner's deck. Half price, today only.",
+   "Cond": "money:hustler",
+   "Choices": [
+    {
+     "Text": "Take it. (300)",
+     "Effects": {
+      "credits": -300,
+      "memory": 1
+     }
+    },
+    {
+     "Text": "Not today.",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ]
+  }
+ ],
+ "Satisfaction": {
+  "_about": "Jones-style satisfaction, 0 to 100. On billing day it moves halfway toward a target: Base + your living + your home + the goods you own (each good's Sat). A luxury you use up adds Boost at once. Tiers set performance: at or above a tier's From, its PayPct changes every job's pay and its Trace changes your trace limit on a run. Base 40 (owner approved for Gandor 2026-11-25 15:43; was 35).",
+  "Start": 45,
+  "Base": 40,
+  "Life": {
+   "cheap": -15,
+   "decent": 0,
+   "good": 15
+  },
+  "Home": {
+   "capsule": 0,
+   "walkup": 10,
+   "loft": 20
+  },
+  "Tiers": [
+   {
+    "From": 0,
+    "Name": "burned out",
+    "PayPct": -10,
+    "Trace": -3,
+    "Text": "You are burned out. Clients hear it in your voice; your hands are slower on the deck."
+   },
+   {
+    "From": 25,
+    "Name": "getting by",
+    "PayPct": 0,
+    "Trace": 0,
+    "Text": "Getting by."
+   },
+   {
+    "From": 60,
+    "Name": "sharp",
+    "PayPct": 5,
+    "Trace": 2,
+    "Text": "Sharp. You walk in looking like a professional and clients pay like it."
+   },
+   {
+    "From": 80,
+    "Name": "on top of the world",
+    "PayPct": 10,
+    "Trace": 4,
+    "Text": "On top of the world. Rested, fed, dressed. You are the runner people ask for by name."
+   }
+  ]
+ },
+ "Goods": {
+  "_about": "Things to own (Jones in the Fast Lane, and the Sims: owner 2026-11-25 14:40 'they can buy happiness items, like instruments, games, all kinds of things'). Category groups them in the stores. Sat: satisfaction a week while you own it. Needs: the home it needs room in. Kind consumable: used at once, Boost now. Rest (optional): a day of rest at home with it also does this - Humanity, Heat, or Skill (a skill gets a day's use: it may rise, the same odds as using it on a job). A raid without a safe takes one luxury.",
+  "Items": [
+   {
+    "Id": "g-coffee",
+    "Name": "Coffee machine",
+    "Kind": "everyday",
+    "Price": 120,
+    "Sat": 4,
+    "Needs": "",
+    "Text": "Real coffee before a run instead of the vending machine's brown water.",
+    "Category": "Kitchen"
+   },
+   {
+    "Id": "g-mattress",
+    "Name": "Real mattress",
+    "Kind": "everyday",
+    "Price": 220,
+    "Sat": 6,
+    "Needs": "",
+    "Text": "Not foam on a shelf. Your back thanks you.",
+    "Category": "Comfort"
+   },
+   {
+    "Id": "g-jacket",
+    "Name": "Rainproof jacket",
+    "Kind": "everyday",
+    "Price": 160,
+    "Sat": 4,
+    "Needs": "",
+    "Text": "Meridian rains three hundred days a year. Now it rains on someone else.",
+    "Category": "Wardrobe"
+   },
+   {
+    "Id": "g-cooker",
+    "Name": "Hot plate and pans",
+    "Kind": "everyday",
+    "Price": 90,
+    "Sat": 3,
+    "Needs": "walkup",
+    "Text": "You can cook. Badly. It still counts.",
+    "Category": "Kitchen"
+   },
+   {
+    "Id": "g-screen",
+    "Name": "Wall screen",
+    "Kind": "everyday",
+    "Price": 300,
+    "Sat": 5,
+    "Needs": "walkup",
+    "Text": "Old films, the harbor cams, anything but the feed.",
+    "Category": "Entertainment"
+   },
+   {
+    "Id": "g-suit",
+    "Name": "Synth-silk suit",
+    "Kind": "luxury",
+    "Price": 900,
+    "Sat": 8,
+    "Needs": "",
+    "Text": "Corp-floor cut. Doors open a little faster when you wear it.",
+    "Category": "Wardrobe"
+   },
+   {
+    "Id": "g-vinyl",
+    "Name": "Vinyl player and records",
+    "Kind": "luxury",
+    "Price": 1100,
+    "Sat": 9,
+    "Needs": "walkup",
+    "Text": "Analog. Nobody can trace a record.",
+    "Category": "Music",
+    "Rest": {
+     "Humanity": 1
+    }
+   },
+   {
+    "Id": "g-fish",
+    "Name": "Aquarium with a real fish",
+    "Kind": "luxury",
+    "Price": 1500,
+    "Sat": 10,
+    "Needs": "loft",
+    "Text": "A real fish. Not a render. It does not care what you do for a living.",
+    "Category": "Pets",
+    "Rest": {
+     "Humanity": 1
+    }
+   },
+   {
+    "Id": "g-desk",
+    "Name": "Real-wood desk",
+    "Kind": "luxury",
+    "Price": 1800,
+    "Sat": 10,
+    "Needs": "loft",
+    "Text": "Oak from before the floods. The deck looks like it belongs on it.",
+    "Category": "Comfort",
+    "Rest": {
+     "Skill": "planning"
+    }
+   },
+   {
+    "Id": "g-spa",
+    "Name": "A night at the Aurelian spa",
+    "Kind": "consumable",
+    "Price": 400,
+    "Boost": 20,
+    "Needs": "",
+    "Text": "Hot water that does not smell of the harbor. A massage. Sleep.",
+    "Category": "Treats"
+   },
+   {
+    "Id": "g-dinner",
+    "Name": "Dinner in the Spires",
+    "Kind": "consumable",
+    "Price": 150,
+    "Boost": 8,
+    "Needs": "",
+    "Text": "Tablecloths. A view over the towers. Food that was alive recently.",
+    "Category": "Treats"
+   },
+   {
+    "Id": "g-guitar",
+    "Name": "Second-hand guitar",
+    "Kind": "everyday",
+    "Category": "Music",
+    "Price": 250,
+    "Needs": "",
+    "Text": "Three strings were new once. You know four chords. Four is enough for the rain.",
+    "Sat": 5,
+    "Rest": {
+     "Humanity": 1
+    }
+   },
+   {
+    "Id": "g-synth",
+    "Name": "Analog synthesiser",
+    "Kind": "luxury",
+    "Category": "Music",
+    "Price": 1400,
+    "Needs": "walkup",
+    "Text": "Patch cables everywhere. Sound design is just ICE that sings.",
+    "Sat": 9,
+    "Rest": {
+     "Humanity": 1,
+     "Skill": "deckcraft"
+    }
+   },
+   {
+    "Id": "g-drums",
+    "Name": "Practice drum pad",
+    "Kind": "everyday",
+    "Category": "Music",
+    "Price": 120,
+    "Needs": "",
+    "Text": "Hit something that does not hit back.",
+    "Sat": 3,
+    "Rest": {
+     "Heat": -1
+    }
+   },
+   {
+    "Id": "g-console",
+    "Name": "Retro game console",
+    "Kind": "everyday",
+    "Category": "Games",
+    "Price": 280,
+    "Needs": "",
+    "Text": "Cartridges from before the floods. Blowing on them still works.",
+    "Sat": 5,
+    "Rest": {
+     "Skill": "reflexes"
+    }
+   },
+   {
+    "Id": "g-vr",
+    "Name": "VR rig",
+    "Kind": "luxury",
+    "Category": "Games",
+    "Price": 1600,
+    "Needs": "walkup",
+    "Text": "Somebody else's world for an hour. It is cleaner than this one.",
+    "Sat": 8,
+    "Rest": {
+     "Skill": "surveillance"
+    }
+   },
+   {
+    "Id": "g-chess",
+    "Name": "Chess set and clock",
+    "Kind": "everyday",
+    "Category": "Games",
+    "Price": 90,
+    "Needs": "",
+    "Text": "Wooden pieces. The knight is chipped. Like yours.",
+    "Sat": 3,
+    "Rest": {
+     "Skill": "planning"
+    }
+   },
+   {
+    "Id": "g-cards",
+    "Name": "A deck of Split Horizons cards",
+    "Kind": "everyday",
+    "Category": "Games",
+    "Price": 60,
+    "Needs": "",
+    "Text": "The card game everyone in Meridian argues about. Your deck is mostly mages.",
+    "Sat": 3,
+    "Rest": {
+     "Skill": "negotiation"
+    }
+   },
+   {
+    "Id": "g-sofa",
+    "Name": "Real sofa",
+    "Kind": "everyday",
+    "Category": "Comfort",
+    "Price": 450,
+    "Needs": "walkup",
+    "Text": "Somewhere to sit that is not the floor or the bed.",
+    "Sat": 6,
+    "Rest": {
+     "Humanity": 1
+    }
+   },
+   {
+    "Id": "g-plants",
+    "Name": "Plants on the sill",
+    "Kind": "everyday",
+    "Category": "Comfort",
+    "Price": 70,
+    "Needs": "",
+    "Text": "Two cacti and something the vendor swore would not die.",
+    "Sat": 3
+   },
+   {
+    "Id": "g-neon",
+    "Name": "Neon sign",
+    "Kind": "everyday",
+    "Category": "Decor",
+    "Price": 200,
+    "Needs": "",
+    "Text": "It says OPEN in a language nobody reads. It is the right pink.",
+    "Sat": 4
+   },
+   {
+    "Id": "g-poster",
+    "Name": "Concert posters",
+    "Kind": "everyday",
+    "Category": "Decor",
+    "Price": 40,
+    "Needs": "",
+    "Text": "Bands from the Washline circuit. Two of them are dead now.",
+    "Sat": 2
+   },
+   {
+    "Id": "g-bag",
+    "Name": "Heavy bag",
+    "Kind": "everyday",
+    "Category": "Fitness",
+    "Price": 180,
+    "Needs": "walkup",
+    "Text": "The ceiling hook holds. Mostly.",
+    "Sat": 3,
+    "Rest": {
+     "Skill": "endurance"
+    }
+   },
+   {
+    "Id": "g-bike",
+    "Name": "Exercise bike",
+    "Kind": "everyday",
+    "Category": "Fitness",
+    "Price": 320,
+    "Needs": "walkup",
+    "Text": "Ride nowhere fast. The city goes by on the screen.",
+    "Sat": 4,
+    "Rest": {
+     "Skill": "endurance",
+     "Heat": -1
+    }
+   },
+   {
+    "Id": "g-books",
+    "Name": "Shelf of paper books",
+    "Kind": "everyday",
+    "Category": "Hobbies",
+    "Price": 150,
+    "Needs": "",
+    "Text": "Real paper. Nobody can scan what you read.",
+    "Sat": 4,
+    "Rest": {
+     "Skill": "streetwise"
+    }
+   },
+   {
+    "Id": "g-models",
+    "Name": "Model drone kit",
+    "Kind": "everyday",
+    "Category": "Hobbies",
+    "Price": 130,
+    "Needs": "",
+    "Text": "Tiny rotors, tiny screws, a soldering iron you should not leave on.",
+    "Sat": 3,
+    "Rest": {
+     "Skill": "chromework"
+    }
+   },
+   {
+    "Id": "g-telescope",
+    "Name": "Telescope",
+    "Kind": "luxury",
+    "Category": "Hobbies",
+    "Price": 1200,
+    "Needs": "loft",
+    "Text": "Above the towers there are still stars. You checked.",
+    "Sat": 7,
+    "Rest": {
+     "Humanity": 2
+    }
+   },
+   {
+    "Id": "g-cat",
+    "Name": "A cat from the Spinner's Yard",
+    "Kind": "luxury",
+    "Category": "Pets",
+    "Price": 300,
+    "Needs": "walkup",
+    "Text": "She came with the walk-up, she says. She is wrong, but you let her stay.",
+    "Sat": 8,
+    "Rest": {
+     "Humanity": 2
+    }
+   },
+   {
+    "Id": "g-bar",
+    "Name": "Home bar",
+    "Kind": "luxury",
+    "Category": "Kitchen",
+    "Price": 900,
+    "Needs": "walkup",
+    "Text": "Good glass, cheap gin, a shaker you learned to use.",
+    "Sat": 6,
+    "Rest": {
+     "Heat": -1
+    }
+   },
+   {
+    "Id": "g-karaoke",
+    "Name": "A night of karaoke on Neon Row",
+    "Kind": "consumable",
+    "Category": "Treats",
+    "Price": 80,
+    "Needs": "",
+    "Text": "You sang the one about the ferry. People clapped. Some of them meant it.",
+    "Boost": 6
+   },
+   {
+    "Id": "g-concert",
+    "Name": "Tickets to a Washline show",
+    "Kind": "consumable",
+    "Category": "Treats",
+    "Price": 220,
+    "Needs": "",
+    "Text": "Loud enough to forget your trace for three hours.",
+    "Boost": 12
+   }
+  ]
+ },
+ "Shark": {
+  "_about": "Rook, the loan shark at the back of the Undertow (the gambling den). Borrow up to Limit + PerAct x act (more for a good payer, less for a deadbeat). Interest Weekly percent is added on billing day. A billing day with money owed and nothing paid to Rook that week is a miss; the goons come by misses in a row. A Gun on the crew turns the goons away (the miss still counts).",
+  "Limit": 400,
+  "PerAct": 400,
+  "GoodPayerPct": 150,
+  "DeadbeatPct": 50,
+  "Weekly": 10,
+  "Goons": [
+   {
+    "Humanity": -1,
+    "TakePct": 0,
+    "Break": false,
+    "Standing": 0
+   },
+   {
+    "Humanity": -3,
+    "TakePct": 30,
+    "Break": false,
+    "Standing": 0
+   },
+   {
+    "Humanity": -3,
+    "TakePct": 30,
+    "Break": true,
+    "Standing": -5
+   }
+  ]
+ },
+ "Den": {
+  "_about": "The Undertow: a gambling den under the harbor fish market. Bets are a hash of seed, day and how many bets you have made (never the random stream). Each game: Win (chance in a hundred) and Pays (times the stake, stake included). Satisfaction moves a little with each bet. Max bet MaxBase + MaxPerAct x act.",
+  "MaxBase": 200,
+  "MaxPerAct": 300,
+  "WinSat": 2,
+  "LoseSat": -1,
+  "Games": {
+   "dice": {
+    "Name": "Harbor dice",
+    "Win": 47,
+    "Pays": 2
+   },
+   "cards": {
+    "Name": "Three-card tide",
+    "Win": 30,
+    "Pays": 3
+   },
+   "wheel": {
+    "Name": "The Wheel",
+    "Win": 15,
+    "Pays": 6
+   }
+  }
+ },
+ "Pawn": {
+  "_about": "Delta Pawn and Loan, Mr. Dacey's counter (Kessel the fence works the back room). Sell: SellPct of the price. Pawn: PawnPct now, redeem within Days for RedeemPct, after that it is Dacey's and goes on his shelf. His shelf sells second-hand at ShelfPct: what was forfeited, plus a few goods that turn over weekly. Second-hand programs come stale.",
+  "SellPct": 35,
+  "PawnPct": 50,
+  "RedeemPct": 60,
+  "Days": 14,
+  "ShelfPct": 60,
+  "ShelfWeekly": 3
+ },
+ "Profile": {
+  "_about": "How the city knows you, from how you handle money (every campaign different). All tags that fit count for Fate cards (Cond money:<tag>) and for what NPCs say; the first that fits is on the sheet. Thresholds are on the Ledger counters.",
+  "Tags": [
+   {
+    "Id": "deadbeat",
+    "Name": "a deadbeat",
+    "When": {
+     "missed": 3
+    }
+   },
+   {
+    "Id": "highroller",
+    "Name": "a high roller",
+    "When": {
+     "staked": 5000
+    }
+   },
+   {
+    "Id": "gambler",
+    "Name": "a gambler",
+    "When": {
+     "bets": 12
+    }
+   },
+   {
+    "Id": "flash",
+    "Name": "flash",
+    "When": {
+     "luxury": 3
+    }
+   },
+   {
+    "Id": "hustler",
+    "Name": "a hustler",
+    "When": {
+     "pawned": 4
+    }
+   },
+   {
+    "Id": "goodpayer",
+    "Name": "good for it",
+    "When": {
+     "paidweeks": 6
+    }
+   },
+   {
+    "Id": "saver",
+    "Name": "careful with money",
+    "When": {
+     "savedweeks": 4
+    }
+   }
+  ]
+ },
+ "Upkeep": {
+  "_about": "The rig: power, cooling, licences and the spares a working deck eats, billed weekly. PerAct x act: bigger systems need a bigger rig.",
+  "PerAct": 50
+ },
+ "Prep": {
+  "_about": "Bigger jobs take longer (Jones in the Fast Lane: time is money). A job of tier N costs Days[N] more days after the night itself: casing the place, waiting for the shift change. More billing days come round.",
+  "Days": [
+   0,
+   0,
+   1,
+   2,
+   2
+  ],
+  "Text": "Casing the job and lying low after took %d more day(s)."
+ },
+ "RentPerAct": 30,
+ "City": {
+  "_about": "Meridian's numbers (owner 2026-11-25 14:36: lotteries on things like break-ins today, snuff-outs this week). Each stat is a day's count: Base + PerAct x act, give or take Spread (a hash of seed, day and stat, never the random stream), plus what YOU did that day (Yours: which of your doings count). Weekly stats add up the days of the billing week. The Numbers (at the Undertow) and CALLIT (the betting app on your phone) both settle on them, so a runner can move a number by working.",
+  "Stats": {
+   "breakins": {
+    "Name": "Break-ins in Meridian",
+    "Period": "day",
+    "Base": 34,
+    "PerAct": 4,
+    "Spread": 9,
+    "Yours": "runs",
+    "Unit": "break-ins"
+   },
+   "alarms": {
+    "Name": "Alarms tripped in the Lattice",
+    "Period": "day",
+    "Base": 180,
+    "PerAct": 20,
+    "Spread": 45,
+    "Yours": "alarm",
+    "Unit": "alarms"
+   },
+   "flatlines": {
+    "Name": "Flatlines brought back on Clinic Row",
+    "Period": "day",
+    "Base": 5,
+    "PerAct": 1,
+    "Spread": 3,
+    "Yours": "flatlines",
+    "Unit": "flatlines"
+   },
+   "dronefines": {
+    "Name": "Drone fines on the harbor cordon",
+    "Period": "day",
+    "Base": 60,
+    "PerAct": 0,
+    "Spread": 20,
+    "Yours": "heat",
+    "Unit": "fines"
+   },
+   "snuffouts": {
+    "Name": "Snuff-outs in Meridian",
+    "Period": "week",
+    "Base": 3,
+    "PerAct": 1,
+    "Spread": 2,
+    "Yours": "traced",
+    "Unit": "snuff-outs"
+   },
+   "raids": {
+    "Name": "Corp raids on capsules",
+    "Period": "week",
+    "Base": 2,
+    "PerAct": 1,
+    "Spread": 2,
+    "Yours": "raids",
+    "Unit": "raids"
+   }
+  },
+  "Numbers": {
+   "_about": "The Numbers: Mother Tally's book at the Undertow. Two tickets on a number (Gandor 12-02 10:35, ruling A): an EXACT ticket pays Exact if the count is your number; a NEAR ticket pays NearPays if the count is within Near either side (your number counts). Over or under the line pays OverUnder. Every payout is in tenths (19 = 1.9 to 1) and comes back with the stake inside it, as the den's. Books: one per stat, priced from the spread (a week stat from the bell of its seven days) so every ticket returns 80 to 90 in 100 (NetRunner N32). Max bet as the den's.",
+   "OverUnder": 19,
+   "Books": {
+    "breakins": {"Exact": 160, "Near": 3, "NearPays": 23},
+    "alarms": {"Exact": 770, "Near": 3, "NearPays": 110},
+    "flatlines": {"Exact": 60, "Near": 1, "NearPays": 20},
+    "dronefines": {"Exact": 350, "Near": 3, "NearPays": 50},
+    "snuffouts": {"Exact": 80, "Near": 1, "NearPays": 28},
+    "raids": {"Exact": 80, "Near": 1, "NearPays": 28}
+   }
+  },
+  "Callit": {
+   "_about": "CALLIT, the betting app every phone in Meridian has (a mini prediction market). Contracts on this week's numbers: YES pays 100 a share if it happens, NO pays 100 if it does not. Price in credits (1-99) is the app's own odds, a little off (Edge). MaxShares per contract. Settles on billing day.",
+   "MaxShares": 50,
+   "Edge": 6,
+   "PerWeek": 5
+  }
+ },
+ "Flat": {
+  "_about": "Your crew use your flat (owner 2026-11-25 14:47). There is room for them when there is a bed for you and each of them (Homes Beds: capsule 1, walk-up 3, loft 5). On a day of rest, a mage resting at your place loses RestBurnout more burnout. On billing day each member who has something they like at your place (Likes: good ids) gains Loyalty; one who has nothing and no room grumbles (Cramped, from a capsule only). Lines are draft voice.",
+  "RoomFrom": "walkup",
+  "RestBurnout": 1,
+  "Loyalty": 1,
+  "Cramped": -1,
+  "Likes": {
+   "wren": [
+    "g-plants",
+    "g-guitar",
+    "g-cat",
+    "g-telescope"
+   ],
+   "juno": [
+    "g-vinyl",
+    "g-synth",
+    "g-bar",
+    "g-books"
+   ],
+   "brask": [
+    "g-bag",
+    "g-bike",
+    "g-console",
+    "g-sofa"
+   ],
+   "odile": [
+    "g-chess",
+    "g-cards",
+    "g-desk",
+    "g-coffee"
+   ]
+  },
+  "Says": {
+   "wren": "Wren is on your sill again, talking to the %s.",
+   "juno": "Juno has taken over the %s. She says it is research.",
+   "brask": "Brask spent the evening with the %s. He looks almost relaxed.",
+   "odile": "Odile beat you twice at the %s and wrote it down."
+  },
+  "CrampedText": "%s sleeps on your floor again: not enough beds. They do not thank you for it."
+ },
+ "Crew": {
+  "_about": "A team costs money between jobs too (owner 2026-11-25 14:52: costs go up with a team; food). Each crew member on the roster eats: Food[how you live] a week, and adds RigPerMember to the rig's upkeep (more gear, more power). Wages per job stay as they were.",
+  "Food": {
+   "cheap": 20,
+   "decent": 45,
+   "good": 90
+  },
+  "RigPerMember": 15
+ },
+ "StandingPrices": {
+  "_about": "Your standing changes prices where a faction runs the counter (owner 2026-11-25, approved: the ranks already promise 'prices doubled' when distrusted). Factor: from this standing up, percent of the list price you pay (or, at the fence, percent of what Kessel pays is the inverse: 100 x 100 / factor). Places: who runs it.",
+  "Places": {
+   "stores": "commons",
+   "fence": "washline",
+   "pawn": "washline",
+   "shop": "washline"
+  },
+  "Factor": {
+   "-100": 200,
+   "-39": 130,
+   "-9": 100,
+   "10": 95,
+   "30": 90,
+   "60": 85
+  }
+ },
+ "Team": {
+  "_about": "Your crew have lives (owner 2026-11-25 14:57: casualties, illness, winning the lottery and quitting, firing, messages). Every new day each member on the roster may (out of 1000, a hash of seed, day and member - never the random stream): fall Sick (out SickDays, the clinic bills you SickBill), win the Lottery and quit, or text you (TextChance out of 100) in a voice set by their loyalty. A run that ends badly (traced or flatlined) with crew along may cost a life: CasualtyChance out of 100 for one of them. Firing pays Severance (a week of food) and the others like it less (FireLoyalty). Lines are draft voice: ScreenPlay owns them.",
+  "Sick": 25,
+  "SickDays": 3,
+  "SickBill": 90,
+  "Lottery": 3,
+  "TextChance": 30,
+  "CasualtyChance": 12,
+  "CasualtyHumanity": -6,
+  "Severance": 100,
+  "FireLoyalty": -1,
+  "Texts": {
+   "high": {
+    "wren": [
+     "The Yard asked about you. I said you were one of the good ones. Do not make me a liar.",
+     "Found a stone today that hums in your key. Keeping it for you."
+    ],
+    "juno": [
+     "You owe me nothing. I hate that. Get into trouble so I can bill you.",
+     "Tonight the city smells like ozone. My favourite."
+    ],
+    "brask": [
+     "Quiet day. Cleaned the gun twice. Thinking of you, in a professional way.",
+     "If anyone bothers you, text me the address. Just the address."
+    ],
+    "odile": [
+     "Three offers came through for us. I took the best one off the table so you would not be tempted by the worst.",
+     "You pay on time. I told my mother. She was impressed."
+    ]
+   },
+   "low": {
+    "wren": [
+     "The ley does not lie. You burned too much. I am still thinking about it.",
+     "Are we still doing this for the Yard, or just for the money?"
+    ],
+    "juno": [
+     "You are boring me. Boring is how I leave people.",
+     "Someone else offered me double. I said no. Today."
+    ],
+    "brask": [
+     "Pay is late again. I do not do late.",
+     "I can work for people who sleep in beds, you know."
+    ],
+    "odile": [
+     "My other clients are asking why I still work with you. I do not have a good answer yet.",
+     "Cash flow is not a feeling. It is a number. Yours is bad."
+    ]
+   },
+   "sick": "Sick. The clinic says %d days. Do not send flowers, send money for the bill.",
+   "lottery": "I hit the Numbers. The actual Numbers. I am out. Do not call, I will be on a beach that does not exist yet. Thank you for everything. Mostly.",
+   "dead": "%s did not come back from %s. The clinic could not find enough of them to bring back.",
+   "fired": "%s takes the severance and the last word: '%s'",
+   "firedwords": {
+    "wren": "The Yard will hear about this.",
+    "juno": "Finally. You were holding me back.",
+    "brask": "Your stairwell is your problem now.",
+    "odile": "I keep the contacts. All of them."
+   }
+  }
+ },
+ "BlackMarket": {
+  "_about": "Kessel's other shelf (owner, approved 15:08): goods the corps would rather you did not have. Cheaper than the real thing, or nothing like it is sold at all; buying adds Heat. Effects: Item (an item you carry: keycard, stone, chip), HeatDown (heat off), Humanity, Boost (satisfaction now), Burnout (off every mage on your crew), Integrity (the deck, for good).",
+  "Items": [
+   {
+    "Id": "bm-keycard",
+    "Name": "A stolen corp keycard",
+    "Price": 260,
+    "Heat": 2,
+    "Effects": {
+     "Item": "keycard"
+    },
+    "Text": "Gets you past what is in the way on a job, once."
+   },
+   {
+    "Id": "bm-stone",
+    "Name": "A cut stone, no questions",
+    "Price": 300,
+    "Heat": 1,
+    "Effects": {
+     "Item": "stone"
+    },
+    "Text": "For a mage running hot."
+   },
+   {
+    "Id": "bm-clean-id",
+    "Name": "A clean ID chip",
+    "Price": 500,
+    "Heat": 0,
+    "Effects": {
+     "HeatDown": 6
+    },
+    "Text": "A new face on the cordon's cameras. Heat -6."
+   },
+   {
+    "Id": "bm-stims",
+    "Name": "Black-market stims",
+    "Price": 120,
+    "Heat": 1,
+    "Effects": {
+     "Boost": 12,
+     "Humanity": -3
+    },
+    "Text": "Feel great. Feel less like yourself."
+   },
+   {
+    "Id": "bm-mil-cell",
+    "Name": "A military power cell",
+    "Price": 900,
+    "Heat": 3,
+    "Effects": {
+     "Integrity": 1
+    },
+    "Text": "Off a Tessellate crate. Your deck takes one more hit, for good."
+   },
+   {
+    "Id": "bm-calm",
+    "Name": "Ley salts from the Yard",
+    "Price": 200,
+    "Heat": 1,
+    "Effects": {
+     "Burnout": -3
+    },
+    "Text": "Your mages breathe easier."
+   }
+  ]
+ }
+}

@@ -1,0 +1,1952 @@
+{
+ "_about": "STARFALL sector chart v1 (Dexter, track X3, 2026-11-30), on CANON 866d36af and Gandor's two rulings of 16:22 (the learning loop is Kettle and Saltmere, one reach from Anchorhold) and 16:27 (Danger is derived). Forty systems on a hex chart; one hex is one reach; a span drive rated N crosses up to N reaches in one seven-day transit. Names, holders and the Line are Gandor's (CANON 6). Port patterns marked 'G3 3b' are his; positions, profiles and the rest are mine. Hex is [q, r] in axial coordinates: distance = max(|dq|, |dr|, |dq + dr|).",
+ "_profile": "Size 1 (rock or station) to 5 (big world). Air: none, thin, good, foul, wet. Pop 0 (nobody) to 5 (crowded). Law 0 (none) to 5 (G3 9: customs DC is 10 + Law; arms are legal below Law 3). Tech 1 (salvage) to 5 (the best in the Tail). Our own short profile; no string code.",
+ "Holders": {
+  "CH": "the Charter Remnant",
+  "VA": "the Varn Compact",
+  "HA": "the Halden Free Worlds",
+  "SA": "the Sarai Directorate",
+  "OS": "Ostrel Lines",
+  "CV": "Corrigan & Vey",
+  "DO": "the Dolan Ore Combine",
+  "RW": "the Red Wake",
+  "LL": "nobody (low lane)",
+  "FH": "the Free Hands",
+  "-": "nobody"
+ },
+ "Systems": [
+  {
+   "Id": "S01",
+   "Name": "Anchorhold",
+   "Hex": [
+    5,
+    4
+   ],
+   "Holder": "CH",
+   "HolderName": "the Charter Remnant",
+   "Type": "rich",
+   "Profile": {
+    "Size": 3,
+    "Air": "good",
+    "Pop": 4,
+    "Law": 4,
+    "Tech": 4
+   },
+   "Port": "hub",
+   "PortSize": "large",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": 14,
+   "Hub": true,
+   "Danger": 0,
+   "Reaches": {
+    "1": [
+     "Hollowell",
+     "Kettle",
+     "Orrery",
+     "Saltmere",
+     "Tessal",
+     "Tollgate"
+    ],
+    "2": [
+     "Carrow Gap",
+     "Causeway",
+     "Culver",
+     "Ostrel Hub",
+     "Tidewater",
+     "Vantage"
+    ],
+    "3": [
+     "Bellwether",
+     "Brace",
+     "Derrick",
+     "Dolan",
+     "Galleon Deep",
+     "Ironholt",
+     "Kindling",
+     "Pale",
+     "Slag",
+     "Spindle"
+    ]
+   },
+   "Line": "The Charter's last real port in the Tail: customs house, a court, a dry dock, and a fleet of six."
+  },
+  {
+   "Id": "S02",
+   "Name": "Hollowell",
+   "Hex": [
+    5,
+    5
+   ],
+   "Holder": "CH",
+   "HolderName": "the Charter Remnant",
+   "Type": "fortress",
+   "Profile": {
+    "Size": 2,
+    "Air": "thin",
+    "Pop": 2,
+    "Law": 5,
+    "Tech": 3
+   },
+   "Port": "depot",
+   "PortSize": "small",
+   "PortSrc": "Dexter v0",
+   "GasGiant": false,
+   "CustomsDC": 15,
+   "Hub": false,
+   "Danger": 0,
+   "Reaches": {
+    "1": [
+     "Anchorhold",
+     "Culver",
+     "Kettle",
+     "Tollgate"
+    ],
+    "2": [
+     "Causeway",
+     "Derrick",
+     "Dolan",
+     "Orrery",
+     "Ostrel Hub",
+     "Saltmere",
+     "Slag",
+     "Tessal",
+     "Tidewater"
+    ],
+    "3": [
+     "Bellwether",
+     "Carrow Gap",
+     "Galleon Deep",
+     "Pale",
+     "Vantage",
+     "Vey's Landing",
+     "the Pits"
+    ]
+   },
+   "Line": "Prison world and depot. Half the Remnant's budget. Everyone who matters did a year here or owns someone who did."
+  },
+  {
+   "Id": "S03",
+   "Name": "Saltmere",
+   "Hex": [
+    4,
+    4
+   ],
+   "Holder": "HA",
+   "HolderName": "the Halden Free Worlds",
+   "Type": "rich",
+   "Profile": {
+    "Size": 4,
+    "Air": "wet",
+    "Pop": 5,
+    "Law": 3,
+    "Tech": 4
+   },
+   "Port": "market",
+   "PortSize": "large",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": 13,
+   "Hub": true,
+   "Danger": 0,
+   "Reaches": {
+    "1": [
+     "Anchorhold",
+     "Causeway",
+     "Kettle",
+     "Tessal",
+     "Vantage"
+    ],
+    "2": [
+     "Bellwether",
+     "Brace",
+     "Carrow Gap",
+     "Hollowell",
+     "Kindling",
+     "Orrery",
+     "Pale",
+     "Tidewater",
+     "Tollgate"
+    ],
+    "3": [
+     "Culver",
+     "Ironholt",
+     "Ostrel Hub",
+     "Redlamp",
+     "Slag",
+     "Vellum"
+    ]
+   },
+   "Line": "Halden's capital: a water world of floating markets. The free-port charter was signed on a barge."
+  },
+  {
+   "Id": "S04",
+   "Name": "Kettle",
+   "Hex": [
+    4,
+    5
+   ],
+   "Holder": "HA",
+   "HolderName": "the Halden Free Worlds",
+   "Type": "farm",
+   "Profile": {
+    "Size": 4,
+    "Air": "good",
+    "Pop": 3,
+    "Law": 2,
+    "Tech": 2
+   },
+   "Port": "farm",
+   "PortSize": "large",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": 12,
+   "Hub": false,
+   "Danger": 1,
+   "Reaches": {
+    "1": [
+     "Anchorhold",
+     "Causeway",
+     "Hollowell",
+     "Saltmere",
+     "Tidewater"
+    ],
+    "2": [
+     "Bellwether",
+     "Culver",
+     "Orrery",
+     "Pale",
+     "Slag",
+     "Tessal",
+     "Tollgate",
+     "Vantage"
+    ],
+    "3": [
+     "Brace",
+     "Carrow Gap",
+     "Derrick",
+     "Dolan",
+     "Kindling",
+     "Ostrel Hub",
+     "Vellum",
+     "the Pits"
+    ]
+   },
+   "Line": "Farm world, grain in towers. Feeds a third of the sector and never gets thanked."
+  },
+  {
+   "Id": "S05",
+   "Name": "Brace",
+   "Hex": [
+    3,
+    3
+   ],
+   "Holder": "HA",
+   "HolderName": "the Halden Free Worlds",
+   "Type": "industrial",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 2,
+    "Law": 3,
+    "Tech": 4
+   },
+   "Port": "yard",
+   "PortSize": "medium",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": 13,
+   "Hub": false,
+   "Danger": 1,
+   "Reaches": {
+    "1": [
+     "Kindling",
+     "Vantage"
+    ],
+    "2": [
+     "Bellwether",
+     "Causeway",
+     "Redlamp",
+     "Saltmere",
+     "Tessal"
+    ],
+    "3": [
+     "Anchorhold",
+     "Carrow Gap",
+     "Kettle",
+     "Orrery",
+     "Pale",
+     "Sorrow",
+     "Tidewater",
+     "Vellum"
+    ]
+   },
+   "Line": "Shipyard moon. The bird-class hulls come from here. The yard owes the Trust more than it is worth."
+  },
+  {
+   "Id": "S06",
+   "Name": "Vantage",
+   "Hex": [
+    4,
+    3
+   ],
+   "Holder": "HA",
+   "HolderName": "the Halden Free Worlds",
+   "Type": "orbital",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 3,
+    "Law": 4,
+    "Tech": 5
+   },
+   "Port": "market",
+   "PortSize": "medium",
+   "PortSrc": "G3 3b",
+   "GasGiant": true,
+   "CustomsDC": 14,
+   "Hub": false,
+   "Danger": 0,
+   "Reaches": {
+    "1": [
+     "Brace",
+     "Saltmere",
+     "Tessal"
+    ],
+    "2": [
+     "Anchorhold",
+     "Bellwether",
+     "Carrow Gap",
+     "Causeway",
+     "Kettle",
+     "Kindling",
+     "Orrery"
+    ],
+    "3": [
+     "Hollowell",
+     "Ironholt",
+     "Pale",
+     "Redlamp",
+     "Tidewater",
+     "Tollgate",
+     "Vellum"
+    ]
+   },
+   "Line": "Orbital habitat ring, high tech, thin air of money. Halden's bankers, Ostrel's offices, Sarai's listeners."
+  },
+  {
+   "Id": "S07",
+   "Name": "Ironholt",
+   "Hex": [
+    7,
+    1
+   ],
+   "Holder": "VA",
+   "HolderName": "the Varn Compact",
+   "Type": "fortress",
+   "Profile": {
+    "Size": 4,
+    "Air": "good",
+    "Pop": 4,
+    "Law": 5,
+    "Tech": 3
+   },
+   "Port": "market",
+   "PortSize": "medium",
+   "PortSrc": "Dexter v0",
+   "GasGiant": false,
+   "CustomsDC": 15,
+   "Hub": true,
+   "Danger": 0,
+   "Reaches": {
+    "1": [
+     "Carrow Gap",
+     "Redoubt",
+     "Spindle"
+    ],
+    "2": [
+     "Orrery",
+     "Tessal"
+    ],
+    "3": [
+     "Anchorhold",
+     "Ostrel Hub",
+     "Saltmere",
+     "Tollgate",
+     "Vantage"
+    ]
+   },
+   "Line": "Varn capital. Fortress world, conscription at sixteen, the best marines and the worst coffee in the Tail."
+  },
+  {
+   "Id": "S08",
+   "Name": "Spindle",
+   "Hex": [
+    8,
+    1
+   ],
+   "Holder": "VA",
+   "HolderName": "the Varn Compact",
+   "Type": "industrial",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 2,
+    "Law": 5,
+    "Tech": 4
+   },
+   "Port": "foundry",
+   "PortSize": "medium",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": 15,
+   "Hub": false,
+   "Danger": 1,
+   "Reaches": {
+    "1": [
+     "Ironholt",
+     "Redoubt"
+    ],
+    "2": [
+     "Carrow Gap",
+     "Orrery"
+    ],
+    "3": [
+     "Anchorhold",
+     "Galleon Deep",
+     "Lastlight",
+     "Lowlane",
+     "Ostrel Hub",
+     "Tessal",
+     "Tollgate",
+     "Widow's Lane"
+    ]
+   },
+   "Line": "Varn's munitions moon. Nothing leaves without a seal. Nothing arrives without being counted twice."
+  },
+  {
+   "Id": "S09",
+   "Name": "Carrow Gap",
+   "Hex": [
+    6,
+    2
+   ],
+   "Holder": "VA",
+   "HolderName": "the Varn Compact",
+   "Type": "fortress",
+   "Profile": {
+    "Size": 2,
+    "Air": "thin",
+    "Pop": 1,
+    "Law": 4,
+    "Tech": 3
+   },
+   "Port": "depot",
+   "PortSize": "small",
+   "PortSrc": "Dexter v0",
+   "GasGiant": true,
+   "CustomsDC": 14,
+   "Hub": false,
+   "Danger": 1,
+   "Reaches": {
+    "1": [
+     "Ironholt",
+     "Orrery",
+     "Tessal"
+    ],
+    "2": [
+     "Anchorhold",
+     "Redoubt",
+     "Saltmere",
+     "Spindle",
+     "Tollgate",
+     "Vantage"
+    ],
+    "3": [
+     "Brace",
+     "Causeway",
+     "Hollowell",
+     "Kettle",
+     "Ostrel Hub"
+    ]
+   },
+   "Line": "The border with Halden. Two pickets stare at each other across a reach. Commissions are posted here."
+  },
+  {
+   "Id": "S10",
+   "Name": "Redoubt",
+   "Hex": [
+    8,
+    0
+   ],
+   "Holder": "VA",
+   "HolderName": "the Varn Compact",
+   "Type": "fortress",
+   "Profile": {
+    "Size": 2,
+    "Air": "none",
+    "Pop": 1,
+    "Law": 3,
+    "Tech": 3
+   },
+   "Port": "depot",
+   "PortSize": "small",
+   "PortSrc": "Dexter v0",
+   "GasGiant": false,
+   "CustomsDC": 13,
+   "Hub": false,
+   "Danger": 2,
+   "Reaches": {
+    "1": [
+     "Ironholt",
+     "Spindle"
+    ],
+    "2": [
+     "Carrow Gap"
+    ],
+    "3": [
+     "Lastlight",
+     "Orrery",
+     "Tessal"
+    ]
+   },
+   "Line": "A dead Charter fortress Varn took and never finished repairing. The salvage is still warm."
+  },
+  {
+   "Id": "S11",
+   "Name": "Vellum",
+   "Hex": [
+    1,
+    6
+   ],
+   "Holder": "SA",
+   "HolderName": "the Sarai Directorate",
+   "Type": "rich",
+   "Profile": {
+    "Size": 3,
+    "Air": "good",
+    "Pop": 4,
+    "Law": 4,
+    "Tech": 5
+   },
+   "Port": "market",
+   "PortSize": "medium",
+   "PortSrc": "Dexter v0",
+   "GasGiant": false,
+   "CustomsDC": 14,
+   "Hub": false,
+   "Danger": 1,
+   "Reaches": {
+    "1": [
+     "Bellwether",
+     "Lanternfall",
+     "Pale",
+     "Sorrow"
+    ],
+    "2": [
+     "Causeway",
+     "Kindling",
+     "Redlamp",
+     "Tidewater"
+    ],
+    "3": [
+     "Brace",
+     "Kettle",
+     "Saltmere",
+     "Vantage"
+    ]
+   },
+   "Line": "Sarai's capital. Libraries, archives, people who know your mother's name. The Directorate lives under it."
+  },
+  {
+   "Id": "S12",
+   "Name": "Lanternfall",
+   "Hex": [
+    0,
+    7
+   ],
+   "Holder": "SA",
+   "HolderName": "the Sarai Directorate",
+   "Type": "research",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 1,
+    "Law": 4,
+    "Tech": 5
+   },
+   "Port": "depot",
+   "PortSize": "small",
+   "PortSrc": "Dexter v0",
+   "GasGiant": true,
+   "CustomsDC": 14,
+   "Hub": false,
+   "Danger": 1,
+   "Reaches": {
+    "1": [
+     "Sorrow",
+     "Vellum"
+    ],
+    "2": [
+     "Bellwether",
+     "Pale"
+    ],
+    "3": [
+     "Causeway",
+     "Kindling",
+     "Redlamp",
+     "Tidewater"
+    ]
+   },
+   "Line": "Research station around a brown dwarf. Old-empire relics come out of it crated and unlabelled."
+  },
+  {
+   "Id": "S13",
+   "Name": "Sorrow",
+   "Hex": [
+    0,
+    6
+   ],
+   "Holder": "SA",
+   "HolderName": "the Sarai Directorate",
+   "Type": "fringe",
+   "Profile": {
+    "Size": 3,
+    "Air": "good",
+    "Pop": 0,
+    "Law": 5,
+    "Tech": 1
+   },
+   "Port": null,
+   "PortSize": null,
+   "PortSrc": "Dexter v0",
+   "GasGiant": false,
+   "CustomsDC": null,
+   "Hub": false,
+   "Danger": 2,
+   "Reaches": {
+    "1": [
+     "Lanternfall",
+     "Vellum"
+    ],
+    "2": [
+     "Bellwether",
+     "Kindling",
+     "Pale",
+     "Redlamp"
+    ],
+    "3": [
+     "Brace",
+     "Causeway",
+     "Tidewater"
+    ]
+   },
+   "Line": "A world that was evacuated in the Charter's day and nobody will say why. Sarai keeps the lane closed.",
+   "Note": "Lane closed by the Directorate: arriving here is a stop by a Sarai patrol unless Sarai standing is +3 or better."
+  },
+  {
+   "Id": "S14",
+   "Name": "Pale",
+   "Hex": [
+    2,
+    6
+   ],
+   "Holder": "SA",
+   "HolderName": "the Sarai Directorate",
+   "Type": "research",
+   "Profile": {
+    "Size": 3,
+    "Air": "thin",
+    "Pop": 3,
+    "Law": 3,
+    "Tech": 5
+   },
+   "Port": "market",
+   "PortSize": "small",
+   "PortSrc": "Dexter v0",
+   "GasGiant": false,
+   "CustomsDC": 13,
+   "Hub": false,
+   "Danger": 2,
+   "Reaches": {
+    "1": [
+     "Bellwether",
+     "Causeway",
+     "Tidewater",
+     "Vellum"
+    ],
+    "2": [
+     "Kettle",
+     "Kindling",
+     "Lanternfall",
+     "Saltmere",
+     "Sorrow"
+    ],
+    "3": [
+     "Anchorhold",
+     "Brace",
+     "Culver",
+     "Hollowell",
+     "Redlamp",
+     "Slag",
+     "Tessal",
+     "Vantage"
+    ]
+   },
+   "Line": "Pale sky, pale people, a medical school older than the Charter. The sector's doctors trained here."
+  },
+  {
+   "Id": "S15",
+   "Name": "Ostrel Hub",
+   "Hex": [
+    7,
+    4
+   ],
+   "Holder": "OS",
+   "HolderName": "Ostrel Lines",
+   "Type": "orbital",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 4,
+    "Law": 3,
+    "Tech": 4
+   },
+   "Port": "hub",
+   "PortSize": "large",
+   "PortSrc": "G3 3b",
+   "GasGiant": true,
+   "CustomsDC": 13,
+   "Hub": true,
+   "Danger": 0,
+   "Reaches": {
+    "1": [
+     "Derrick",
+     "Galleon Deep",
+     "Tollgate"
+    ],
+    "2": [
+     "Anchorhold",
+     "Culver",
+     "Hollowell",
+     "Orrery",
+     "Vey's Landing",
+     "Widow's Lane"
+    ],
+    "3": [
+     "Carrow Gap",
+     "Coldberth",
+     "Dolan",
+     "Gallows",
+     "Ironholt",
+     "Kettle",
+     "Lowlane",
+     "Saltmere",
+     "Scuttle",
+     "Slag",
+     "Spindle",
+     "Tessal"
+    ]
+   },
+   "Line": "The Lines' home port: a station the size of a moon's shadow, with a dock for every hull and a fee for every dock."
+  },
+  {
+   "Id": "S16",
+   "Name": "Tollgate",
+   "Hex": [
+    6,
+    4
+   ],
+   "Holder": "OS",
+   "HolderName": "Ostrel Lines",
+   "Type": "orbital",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 2,
+    "Law": 3,
+    "Tech": 3
+   },
+   "Port": "depot",
+   "PortSize": "medium",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": 13,
+   "Hub": false,
+   "Danger": 1,
+   "Reaches": {
+    "1": [
+     "Anchorhold",
+     "Hollowell",
+     "Orrery",
+     "Ostrel Hub"
+    ],
+    "2": [
+     "Carrow Gap",
+     "Culver",
+     "Derrick",
+     "Galleon Deep",
+     "Kettle",
+     "Saltmere",
+     "Tessal"
+    ],
+    "3": [
+     "Causeway",
+     "Dolan",
+     "Ironholt",
+     "Slag",
+     "Spindle",
+     "Tidewater",
+     "Vantage",
+     "Vey's Landing",
+     "Widow's Lane"
+    ]
+   },
+   "Line": "Where Ostrel's route meets everyone else's. The name is honest."
+  },
+  {
+   "Id": "S17",
+   "Name": "Galleon Deep",
+   "Hex": [
+    8,
+    4
+   ],
+   "Holder": "OS",
+   "HolderName": "Ostrel Lines",
+   "Type": "industrial",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 1,
+    "Law": 3,
+    "Tech": 3
+   },
+   "Port": "depot",
+   "PortSize": "small",
+   "PortSrc": "Dexter v0",
+   "GasGiant": true,
+   "CustomsDC": 13,
+   "Hub": false,
+   "Danger": 1,
+   "Reaches": {
+    "1": [
+     "Derrick",
+     "Ostrel Hub",
+     "Vey's Landing",
+     "Widow's Lane"
+    ],
+    "2": [
+     "Coldberth",
+     "Gallows",
+     "Lowlane",
+     "Scuttle",
+     "Tollgate"
+    ],
+    "3": [
+     "Anchorhold",
+     "Blacktide",
+     "Culver",
+     "Dolan",
+     "Drowning",
+     "Hollowell",
+     "Murkfield",
+     "Orrery",
+     "Spindle"
+    ]
+   },
+   "Line": "Gas giant with Ostrel's fuel skimmers. \"Deep\" is the pressure, not the water. (Was Marrow Deep; renamed 18:0x on Shakespeare's ear: Marrow is heard in Split Horizon.)",
+   "Note": "Ostrel's skimmers: fuel at half price, or skim it yourself."
+  },
+  {
+   "Id": "S18",
+   "Name": "Vey's Landing",
+   "Hex": [
+    8,
+    5
+   ],
+   "Holder": "CV",
+   "HolderName": "Corrigan & Vey",
+   "Type": "industrial",
+   "Profile": {
+    "Size": 3,
+    "Air": "good",
+    "Pop": 3,
+    "Law": 3,
+    "Tech": 4
+   },
+   "Port": "yard",
+   "PortSize": "medium",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": 13,
+   "Hub": false,
+   "Danger": 1,
+   "Reaches": {
+    "1": [
+     "Coldberth",
+     "Derrick",
+     "Galleon Deep",
+     "Gallows"
+    ],
+    "2": [
+     "Drowning",
+     "Ostrel Hub",
+     "Scuttle",
+     "Widow's Lane"
+    ],
+    "3": [
+     "Blacktide",
+     "Culver",
+     "Dolan",
+     "Hollowell",
+     "Lowlane",
+     "Murkfield",
+     "Tollgate"
+    ]
+   },
+   "Line": "Corrigan & Vey's yard and home. Old money, old ships, long memories."
+  },
+  {
+   "Id": "S19",
+   "Name": "Gallows",
+   "Hex": [
+    9,
+    5
+   ],
+   "Holder": "CV",
+   "HolderName": "Corrigan & Vey",
+   "Type": "mining",
+   "Profile": {
+    "Size": 3,
+    "Air": "foul",
+    "Pop": 2,
+    "Law": 2,
+    "Tech": 2
+   },
+   "Port": "mine",
+   "PortSize": "medium",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": 12,
+   "Hub": false,
+   "Danger": 1,
+   "Reaches": {
+    "1": [
+     "Coldberth",
+     "Drowning",
+     "Vey's Landing"
+    ],
+    "2": [
+     "Blacktide",
+     "Derrick",
+     "Galleon Deep",
+     "Scuttle",
+     "Widow's Lane"
+    ],
+    "3": [
+     "Lowlane",
+     "Murkfield",
+     "Ostrel Hub",
+     "the Shoal"
+    ]
+   },
+   "Line": "A mining world C&V bought after the Combine stripped it. The name was there first."
+  },
+  {
+   "Id": "S20",
+   "Name": "Coldberth",
+   "Hex": [
+    8,
+    6
+   ],
+   "Holder": "CV",
+   "HolderName": "Corrigan & Vey",
+   "Type": "industrial",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 1,
+    "Law": 3,
+    "Tech": 3
+   },
+   "Port": "depot",
+   "PortSize": "medium",
+   "PortSrc": "G3 3b",
+   "GasGiant": true,
+   "CustomsDC": 13,
+   "Hub": false,
+   "Danger": 1,
+   "Reaches": {
+    "1": [
+     "Gallows",
+     "Vey's Landing"
+    ],
+    "2": [
+     "Derrick",
+     "Drowning",
+     "Galleon Deep"
+    ],
+    "3": [
+     "Blacktide",
+     "Culver",
+     "Dolan",
+     "Ostrel Hub",
+     "Scuttle",
+     "Widow's Lane"
+    ]
+   },
+   "Line": "Ice moon depot; the ice berths were invented here. Somebody is still frozen in the first one."
+  },
+  {
+   "Id": "S21",
+   "Name": "Dolan",
+   "Hex": [
+    5,
+    7
+   ],
+   "Holder": "DO",
+   "HolderName": "the Dolan Ore Combine",
+   "Type": "mining",
+   "Profile": {
+    "Size": 3,
+    "Air": "foul",
+    "Pop": 4,
+    "Law": 3,
+    "Tech": 3
+   },
+   "Port": "mine",
+   "PortSize": "large",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": 13,
+   "Hub": false,
+   "Danger": 2,
+   "Reaches": {
+    "1": [
+     "Culver",
+     "Slag",
+     "the Pits"
+    ],
+    "2": [
+     "Derrick",
+     "Hollowell"
+    ],
+    "3": [
+     "Anchorhold",
+     "Coldberth",
+     "Galleon Deep",
+     "Kettle",
+     "Ostrel Hub",
+     "Tidewater",
+     "Tollgate",
+     "Vey's Landing"
+    ]
+   },
+   "Line": "The Combine's company world. Every street is numbered and every number is owed."
+  },
+  {
+   "Id": "S22",
+   "Name": "Slag",
+   "Hex": [
+    4,
+    7
+   ],
+   "Holder": "DO",
+   "HolderName": "the Dolan Ore Combine",
+   "Type": "industrial",
+   "Profile": {
+    "Size": 3,
+    "Air": "foul",
+    "Pop": 3,
+    "Law": 3,
+    "Tech": 3
+   },
+   "Port": "foundry",
+   "PortSize": "medium",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": 13,
+   "Hub": false,
+   "Danger": 2,
+   "Reaches": {
+    "1": [
+     "Culver",
+     "Dolan",
+     "the Pits"
+    ],
+    "2": [
+     "Hollowell",
+     "Kettle",
+     "Tidewater"
+    ],
+    "3": [
+     "Anchorhold",
+     "Causeway",
+     "Derrick",
+     "Ostrel Hub",
+     "Pale",
+     "Saltmere",
+     "Tollgate"
+    ]
+   },
+   "Line": "Foundry world. Machinery goes out, lungs come in."
+  },
+  {
+   "Id": "S23",
+   "Name": "the Pits",
+   "Hex": [
+    4,
+    8
+   ],
+   "Holder": "DO",
+   "HolderName": "the Dolan Ore Combine",
+   "Type": "mining",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 2,
+    "Law": 0,
+    "Tech": 2
+   },
+   "Port": "mine",
+   "PortSize": "medium",
+   "PortSrc": "G3 3b",
+   "GasGiant": true,
+   "CustomsDC": null,
+   "Hub": false,
+   "Danger": 3,
+   "Reaches": {
+    "1": [
+     "Dolan",
+     "Slag"
+    ],
+    "2": [
+     "Culver"
+    ],
+    "3": [
+     "Derrick",
+     "Hollowell",
+     "Kettle",
+     "Tidewater"
+    ]
+   },
+   "Line": "A belt of broken rock and rockjacks. Three thousand claims, no law, one bar."
+  },
+  {
+   "Id": "S24",
+   "Name": "Culver",
+   "Hex": [
+    5,
+    6
+   ],
+   "Holder": "DO",
+   "HolderName": "the Dolan Ore Combine",
+   "Type": "industrial",
+   "Profile": {
+    "Size": 2,
+    "Air": "thin",
+    "Pop": 2,
+    "Law": 3,
+    "Tech": 3
+   },
+   "Port": "depot",
+   "PortSize": "medium",
+   "PortSrc": "G3 3b",
+   "GasGiant": true,
+   "CustomsDC": 13,
+   "Hub": false,
+   "Danger": 2,
+   "Reaches": {
+    "1": [
+     "Dolan",
+     "Hollowell",
+     "Slag"
+    ],
+    "2": [
+     "Anchorhold",
+     "Derrick",
+     "Kettle",
+     "Ostrel Hub",
+     "Tidewater",
+     "Tollgate",
+     "the Pits"
+    ],
+    "3": [
+     "Causeway",
+     "Coldberth",
+     "Galleon Deep",
+     "Orrery",
+     "Pale",
+     "Saltmere",
+     "Tessal",
+     "Vey's Landing"
+    ]
+   },
+   "Line": "Ore terminus, big orbit, cheap fuel, a Combine court that always finds for the Combine."
+  },
+  {
+   "Id": "S25",
+   "Name": "Blacktide",
+   "Hex": [
+    11,
+    3
+   ],
+   "Holder": "RW",
+   "HolderName": "the Red Wake",
+   "Type": "fringe",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 2,
+    "Law": 0,
+    "Tech": 3
+   },
+   "Port": "haven",
+   "PortSize": "medium",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": null,
+   "Hub": false,
+   "Danger": 5,
+   "Reaches": {
+    "1": [
+     "Murkfield",
+     "Scuttle"
+    ],
+    "2": [
+     "Drowning",
+     "Gallows",
+     "Lowlane",
+     "Widow's Lane"
+    ],
+    "3": [
+     "Coldberth",
+     "Galleon Deep",
+     "Lastlight",
+     "Vey's Landing",
+     "the Shoal"
+    ]
+   },
+   "Line": "The Red Wake's home. A dead star, a live fleet. You pay or you are towed."
+  },
+  {
+   "Id": "S26",
+   "Name": "Scuttle",
+   "Hex": [
+    10,
+    3
+   ],
+   "Holder": "RW",
+   "HolderName": "the Red Wake",
+   "Type": "fringe",
+   "Profile": {
+    "Size": 2,
+    "Air": "thin",
+    "Pop": 2,
+    "Law": 0,
+    "Tech": 2
+   },
+   "Port": "haven",
+   "PortSize": "medium",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": null,
+   "Hub": false,
+   "Danger": 5,
+   "Reaches": {
+    "1": [
+     "Blacktide",
+     "Lowlane",
+     "Murkfield",
+     "Widow's Lane"
+    ],
+    "2": [
+     "Drowning",
+     "Galleon Deep",
+     "Gallows",
+     "Vey's Landing"
+    ],
+    "3": [
+     "Coldberth",
+     "Derrick",
+     "Lastlight",
+     "Ostrel Hub"
+    ]
+   },
+   "Line": "Pirate fence port. Anything bought here has a story and no receipt."
+  },
+  {
+   "Id": "S27",
+   "Name": "Widow's Lane",
+   "Hex": [
+    9,
+    3
+   ],
+   "Holder": "RW",
+   "HolderName": "the Red Wake",
+   "Type": "fringe",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 0,
+    "Law": 0,
+    "Tech": 2
+   },
+   "Port": null,
+   "PortSize": null,
+   "PortSrc": "Dexter v0",
+   "GasGiant": true,
+   "CustomsDC": null,
+   "Hub": false,
+   "Danger": 5,
+   "Reaches": {
+    "1": [
+     "Galleon Deep",
+     "Lowlane",
+     "Scuttle"
+    ],
+    "2": [
+     "Blacktide",
+     "Derrick",
+     "Gallows",
+     "Murkfield",
+     "Ostrel Hub",
+     "Vey's Landing"
+    ],
+    "3": [
+     "Coldberth",
+     "Drowning",
+     "Lastlight",
+     "Orrery",
+     "Spindle",
+     "Tollgate"
+    ]
+   },
+   "Line": "A picket system the Wake taxes. Named for the women who waited at Anchorhold for ships that took this shortcut.",
+   "Note": "No port. The Red Wake's picket: pay 2,000, fight, or run (G3 4)."
+  },
+  {
+   "Id": "S28",
+   "Name": "Lowlane",
+   "Hex": [
+    10,
+    2
+   ],
+   "Holder": "LL",
+   "HolderName": "nobody (low lane)",
+   "Type": "fringe",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 1,
+    "Law": 0,
+    "Tech": 2
+   },
+   "Port": "haven",
+   "PortSize": "small",
+   "PortSrc": "G3 3b",
+   "GasGiant": true,
+   "CustomsDC": null,
+   "Hub": false,
+   "Danger": 5,
+   "Reaches": {
+    "1": [
+     "Murkfield",
+     "Scuttle",
+     "Widow's Lane"
+    ],
+    "2": [
+     "Blacktide",
+     "Galleon Deep",
+     "Lastlight"
+    ],
+    "3": [
+     "Derrick",
+     "Drowning",
+     "Gallows",
+     "Ostrel Hub",
+     "Spindle",
+     "Vey's Landing"
+    ]
+   },
+   "Line": "The first of the low lanes; a system with three names on three charts and a lowlaner nest in the belt."
+  },
+  {
+   "Id": "S29",
+   "Name": "Drowning",
+   "Hex": [
+    10,
+    5
+   ],
+   "Holder": "LL",
+   "HolderName": "nobody (low lane)",
+   "Type": "fringe",
+   "Profile": {
+    "Size": 4,
+    "Air": "wet",
+    "Pop": 0,
+    "Law": 0,
+    "Tech": 1
+   },
+   "Port": null,
+   "PortSize": null,
+   "PortSrc": "Dexter v0",
+   "GasGiant": false,
+   "CustomsDC": null,
+   "Hub": false,
+   "Danger": 5,
+   "Reaches": {
+    "1": [
+     "Gallows"
+    ],
+    "2": [
+     "Blacktide",
+     "Coldberth",
+     "Scuttle",
+     "Vey's Landing",
+     "the Shoal"
+    ],
+    "3": [
+     "Derrick",
+     "Galleon Deep",
+     "Lowlane",
+     "Murkfield",
+     "Widow's Lane"
+    ]
+   },
+   "Line": "Ocean world, no port, one derelict in orbit that has been \"about to be salvaged\" for forty years.",
+   "Note": "No port. The derelict in orbit is a site."
+  },
+  {
+   "Id": "S30",
+   "Name": "Murkfield",
+   "Hex": [
+    11,
+    2
+   ],
+   "Holder": "LL",
+   "HolderName": "nobody (low lane)",
+   "Type": "fringe",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 0,
+    "Law": 0,
+    "Tech": 1
+   },
+   "Port": null,
+   "PortSize": null,
+   "PortSrc": "Dexter v0",
+   "GasGiant": true,
+   "CustomsDC": null,
+   "Hub": false,
+   "Danger": 5,
+   "Reaches": {
+    "1": [
+     "Blacktide",
+     "Lowlane",
+     "Scuttle"
+    ],
+    "2": [
+     "Lastlight",
+     "Widow's Lane"
+    ],
+    "3": [
+     "Drowning",
+     "Galleon Deep",
+     "Gallows",
+     "Vey's Landing"
+    ]
+   },
+   "Line": "A system that eats sensors: a nebula fringe. Smugglers love it. So does whatever else is in there.",
+   "Note": "No port. Sensors checks here are at disadvantage, yours and theirs."
+  },
+  {
+   "Id": "S31",
+   "Name": "Kindling",
+   "Hex": [
+    2,
+    4
+   ],
+   "Holder": "LL",
+   "HolderName": "nobody (low lane)",
+   "Type": "farm",
+   "Profile": {
+    "Size": 3,
+    "Air": "good",
+    "Pop": 1,
+    "Law": 0,
+    "Tech": 2
+   },
+   "Port": "farm",
+   "PortSize": "small",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": null,
+   "Hub": false,
+   "Danger": 5,
+   "Reaches": {
+    "1": [
+     "Bellwether",
+     "Brace",
+     "Redlamp"
+    ],
+    "2": [
+     "Causeway",
+     "Pale",
+     "Saltmere",
+     "Sorrow",
+     "Vantage",
+     "Vellum"
+    ],
+    "3": [
+     "Anchorhold",
+     "Kettle",
+     "Lanternfall",
+     "Tessal",
+     "Tidewater"
+    ]
+   },
+   "Line": "Colony that failed, then did not. Four hundred people, no government, a very good doctor."
+  },
+  {
+   "Id": "S32",
+   "Name": "Redlamp",
+   "Hex": [
+    1,
+    4
+   ],
+   "Holder": "LL",
+   "HolderName": "nobody (low lane)",
+   "Type": "fringe",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 1,
+    "Law": 1,
+    "Tech": 2
+   },
+   "Port": "farm",
+   "PortSize": "small",
+   "PortSrc": "Dexter v0",
+   "GasGiant": false,
+   "CustomsDC": 11,
+   "Hub": false,
+   "Danger": 5,
+   "Reaches": {
+    "1": [
+     "Kindling"
+    ],
+    "2": [
+     "Bellwether",
+     "Brace",
+     "Sorrow",
+     "Vellum"
+    ],
+    "3": [
+     "Causeway",
+     "Lanternfall",
+     "Pale",
+     "Saltmere",
+     "Vantage"
+    ]
+   },
+   "Line": "Red dwarf, one hot rock, the best coffee in the Tail grown under glass by a religious order that does not talk."
+  },
+  {
+   "Id": "S33",
+   "Name": "Causeway",
+   "Hex": [
+    3,
+    5
+   ],
+   "Holder": "FH",
+   "HolderName": "the Free Hands",
+   "Type": "orbital",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 3,
+    "Law": 1,
+    "Tech": 3
+   },
+   "Port": "hub",
+   "PortSize": "medium",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": 11,
+   "Hub": true,
+   "Danger": 1,
+   "Reaches": {
+    "1": [
+     "Bellwether",
+     "Kettle",
+     "Pale",
+     "Saltmere",
+     "Tidewater"
+    ],
+    "2": [
+     "Anchorhold",
+     "Brace",
+     "Hollowell",
+     "Kindling",
+     "Tessal",
+     "Vantage",
+     "Vellum"
+    ],
+    "3": [
+     "Carrow Gap",
+     "Culver",
+     "Lanternfall",
+     "Orrery",
+     "Redlamp",
+     "Slag",
+     "Sorrow",
+     "Tollgate"
+    ]
+   },
+   "Line": "The Free Hands' port: a chain of linked hulks. Rumour, crew, and a fair price if you are known."
+  },
+  {
+   "Id": "S34",
+   "Name": "Tidewater",
+   "Hex": [
+    3,
+    6
+   ],
+   "Holder": "FH",
+   "HolderName": "the Free Hands",
+   "Type": "fringe",
+   "Profile": {
+    "Size": 2,
+    "Air": "wet",
+    "Pop": 2,
+    "Law": 1,
+    "Tech": 2
+   },
+   "Port": "market",
+   "PortSize": "small",
+   "PortSrc": "Dexter v0",
+   "GasGiant": false,
+   "CustomsDC": 11,
+   "Hub": false,
+   "Danger": 2,
+   "Reaches": {
+    "1": [
+     "Causeway",
+     "Kettle",
+     "Pale"
+    ],
+    "2": [
+     "Anchorhold",
+     "Bellwether",
+     "Culver",
+     "Hollowell",
+     "Saltmere",
+     "Slag",
+     "Vellum"
+    ],
+    "3": [
+     "Brace",
+     "Dolan",
+     "Kindling",
+     "Lanternfall",
+     "Orrery",
+     "Sorrow",
+     "Tessal",
+     "Tollgate",
+     "Vantage",
+     "the Pits"
+    ]
+   },
+   "Line": "A free port on a moon that floods. Everything is on stilts, including the law."
+  },
+  {
+   "Id": "S35",
+   "Name": "Bellwether",
+   "Hex": [
+    2,
+    5
+   ],
+   "Holder": "FH",
+   "HolderName": "the Free Hands",
+   "Type": "orbital",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 2,
+    "Law": 2,
+    "Tech": 3
+   },
+   "Port": "depot",
+   "PortSize": "small",
+   "PortSrc": "Dexter v0",
+   "GasGiant": false,
+   "CustomsDC": 12,
+   "Hub": false,
+   "Danger": 1,
+   "Reaches": {
+    "1": [
+     "Causeway",
+     "Kindling",
+     "Pale",
+     "Vellum"
+    ],
+    "2": [
+     "Brace",
+     "Kettle",
+     "Lanternfall",
+     "Redlamp",
+     "Saltmere",
+     "Sorrow",
+     "Tidewater",
+     "Vantage"
+    ],
+    "3": [
+     "Anchorhold",
+     "Hollowell",
+     "Tessal"
+    ]
+   },
+   "Line": "Where the Hands post the sector's prices. A clerk here knows more than the Trust's board."
+  },
+  {
+   "Id": "S36",
+   "Name": "Tessal",
+   "Hex": [
+    5,
+    3
+   ],
+   "Holder": "HA/VA",
+   "HolderName": "the Halden Free Worlds / the Varn Compact",
+   "Type": "farm",
+   "Profile": {
+    "Size": 4,
+    "Air": "good",
+    "Pop": 3,
+    "Law": 2,
+    "Tech": 2
+   },
+   "Port": "farm",
+   "PortSize": "medium",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": 12,
+   "Hub": false,
+   "Danger": 2,
+   "Reaches": {
+    "1": [
+     "Anchorhold",
+     "Carrow Gap",
+     "Orrery",
+     "Saltmere",
+     "Vantage"
+    ],
+    "2": [
+     "Brace",
+     "Causeway",
+     "Hollowell",
+     "Ironholt",
+     "Kettle",
+     "Tollgate"
+    ],
+    "3": [
+     "Bellwether",
+     "Culver",
+     "Kindling",
+     "Ostrel Hub",
+     "Pale",
+     "Redoubt",
+     "Spindle",
+     "Tidewater"
+    ]
+   },
+   "Line": "Contested farm world; the owner changes with the harvest. The commissions here pay best and last shortest.",
+   "DangerNote": "shared system: the higher of the two holders' bases was used (my reading; the rule does not say)"
+  },
+  {
+   "Id": "S37",
+   "Name": "Orrery",
+   "Hex": [
+    6,
+    3
+   ],
+   "Holder": "CH",
+   "HolderName": "the Charter Remnant",
+   "Type": "research",
+   "Profile": {
+    "Size": 2,
+    "Air": "thin",
+    "Pop": 1,
+    "Law": 4,
+    "Tech": 4
+   },
+   "Port": "depot",
+   "PortSize": "small",
+   "PortSrc": "Dexter v0",
+   "GasGiant": false,
+   "CustomsDC": 14,
+   "Hub": false,
+   "Danger": 0,
+   "Reaches": {
+    "1": [
+     "Anchorhold",
+     "Carrow Gap",
+     "Tessal",
+     "Tollgate"
+    ],
+    "2": [
+     "Hollowell",
+     "Ironholt",
+     "Kettle",
+     "Ostrel Hub",
+     "Saltmere",
+     "Spindle",
+     "Vantage"
+    ],
+    "3": [
+     "Brace",
+     "Causeway",
+     "Culver",
+     "Derrick",
+     "Galleon Deep",
+     "Redoubt",
+     "Tidewater",
+     "Widow's Lane"
+    ]
+   },
+   "Line": "The old Charter observatory, half-staffed. The only accurate sector chart lives here, and they will sell you a copy."
+  },
+  {
+   "Id": "S38",
+   "Name": "Derrick",
+   "Hex": [
+    7,
+    5
+   ],
+   "Holder": "OS/CV",
+   "HolderName": "Ostrel Lines / Corrigan & Vey",
+   "Type": "orbital",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 3,
+    "Law": 2,
+    "Tech": 3
+   },
+   "Port": "market",
+   "PortSize": "medium",
+   "PortSrc": "G3 3b",
+   "GasGiant": false,
+   "CustomsDC": 12,
+   "Hub": false,
+   "Danger": 1,
+   "Reaches": {
+    "1": [
+     "Galleon Deep",
+     "Ostrel Hub",
+     "Vey's Landing"
+    ],
+    "2": [
+     "Coldberth",
+     "Culver",
+     "Dolan",
+     "Gallows",
+     "Hollowell",
+     "Tollgate",
+     "Widow's Lane"
+    ],
+    "3": [
+     "Anchorhold",
+     "Drowning",
+     "Kettle",
+     "Lowlane",
+     "Orrery",
+     "Scuttle",
+     "Slag",
+     "the Pits"
+    ]
+   },
+   "Line": "The one port both houses use and neither owns. Fights in the docks weekly.",
+   "DangerNote": "shared system: the higher of the two holders' bases was used (my reading; the rule does not say)"
+  },
+  {
+   "Id": "S39",
+   "Name": "Lastlight",
+   "Hex": [
+    11,
+    0
+   ],
+   "Holder": "CH",
+   "HolderName": "the Charter Remnant",
+   "Type": "fringe",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 0,
+    "Law": 2,
+    "Tech": 2
+   },
+   "Port": "depot",
+   "PortSize": "small",
+   "PortSrc": "Dexter v0",
+   "GasGiant": false,
+   "CustomsDC": 12,
+   "Hub": false,
+   "Danger": 1,
+   "Reaches": {
+    "1": [],
+    "2": [
+     "Lowlane",
+     "Murkfield"
+    ],
+    "3": [
+     "Blacktide",
+     "Redoubt",
+     "Scuttle",
+     "Spindle",
+     "Widow's Lane"
+    ]
+   },
+   "Line": "The far edge: a Charter beacon on a rock, a keeper who has not been relieved in nine years. Beyond it, nothing charted.",
+   "Note": "Two reaches from anything: a one-span drive cannot get there."
+  },
+  {
+   "Id": "S40",
+   "Name": "the Shoal",
+   "Hex": [
+    12,
+    5
+   ],
+   "Holder": "-",
+   "HolderName": "nobody",
+   "Type": "fringe",
+   "Profile": {
+    "Size": 1,
+    "Air": "none",
+    "Pop": 0,
+    "Law": 0,
+    "Tech": 1
+   },
+   "Port": null,
+   "PortSize": null,
+   "PortSrc": "Dexter v0",
+   "GasGiant": false,
+   "CustomsDC": null,
+   "Hub": false,
+   "Danger": 5,
+   "Reaches": {
+    "1": [],
+    "2": [
+     "Drowning"
+    ],
+    "3": [
+     "Blacktide",
+     "Gallows"
+    ]
+   },
+   "Line": "A field of wrecks from the war nobody won. Salvage, and now and then a light that Lastlight logs and nobody explains.",
+   "Note": "No port. Two reaches from the nearest world: a one-span drive cannot get there."
+  }
+ ]
+}

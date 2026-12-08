@@ -1,0 +1,1522 @@
+"""The Ninth Lamp - the walking window, Ultima old-school style (Doc, NL 0.1, owner 12-02 09:24/09:29).
+
+A top-down tile map that scrolls with the party; the lamp's light and the dark beyond it; towns you walk into;
+people you talk to by keyword; the chapter's scenes over the map. All art is drawn in code (our own pixels, no
+borrowed tiles or fonts). The rules and the words live in ninthlamp/ (world.py); this file only draws and listens.
+
+Run:   python view/play.py                 (a window; arrows or WASD walk, T talks to who is next to you,
+                                            1-3 pick a reply, Space goes on, J the journal, F5 save, F9 load, Esc quits)
+       python view/play.py --shots DIR     (no window: plays chapter 1 by itself and writes PNGs of what it saw)
+"""
+import json
+import math
+import os
+import re
+import random
+import sys
+import zlib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..'))
+if '--shots' in sys.argv:
+    os.environ.setdefault('SDL_VIDEODRIVER', 'dummy')
+    os.environ.setdefault('SDL_AUDIODRIVER', 'dummy')
+
+import pygame  # noqa: E402
+
+from ninthlamp import fight as fight_mod, looks, rules, speech, world  # noqa: E402
+
+
+def fight_speed():
+    return fight_mod.SPEED
+
+T, Z = 16, 3
+TS = T * Z
+COLS, ROWS = 19, 13
+PANEL = 190
+W, H = COLS * TS, ROWS * TS + PANEL
+SAVE = os.path.join(HERE, '..', 'saves', 'quick.json')
+
+PAL = {
+    'grass': [(62, 92, 48), (70, 102, 52), (56, 84, 44), (78, 110, 58)],
+    'field': [(122, 118, 62), (134, 128, 70), (110, 106, 56), (146, 138, 80)],
+    'cobble': [(118, 112, 104), (104, 98, 92), (132, 126, 116), (92, 86, 80)],
+    'dirt': [(118, 92, 62), (108, 84, 56), (128, 100, 68)],
+    'wall': [(148, 136, 120), (128, 116, 102), (160, 148, 130)],
+    'roof': [(122, 58, 40), (104, 48, 34), (140, 70, 46)],
+    'water': [(46, 72, 104), (54, 84, 118), (40, 64, 94)],
+    'leaf': [(42, 74, 40), (50, 86, 46), (36, 64, 34), (60, 96, 52)],
+    'hill': [(96, 110, 62), (86, 100, 56), (108, 120, 70)],
+    'crag': [(110, 106, 100), (94, 90, 86), (126, 122, 116)],
+    'marsh': [(58, 84, 64), (50, 76, 70), (66, 92, 60)],
+}
+INK, GOLD, DIM, BG = (226, 220, 204), (240, 196, 96), (150, 146, 136), (18, 16, 22)
+
+
+def _seed(*k):
+    return zlib.crc32(repr(k).encode()) & 0xffffffff
+
+
+def _speckle(s, r, p, n=60):
+    s.fill(p[0])
+    for _ in range(n):
+        s.set_at((r.randrange(T), r.randrange(T)), r.choice(p))
+
+
+def tile(kind, x, y):
+    """One 16x16 tile by its art word (Dexter's Legend Tile), drawn pixel by pixel, the same every time."""
+    r = random.Random(_seed(kind, x, y))
+    s = pygame.Surface((T, T))
+    if kind in ('grass', 'field', 'hill', 'marsh', 'dirt', 'crag'):
+        _speckle(s, r, PAL[kind])
+        if kind == 'grass':
+            for _ in range(5):
+                a, b = r.randrange(1, T - 1), r.randrange(2, T)
+                s.set_at((a, b), (92, 126, 66))
+                s.set_at((a, b - 1), (92, 126, 66))
+        elif kind == 'field':
+            for row in range(2, T, 4):
+                pygame.draw.line(s, (96, 92, 48), (0, row), (T - 1, row))
+        elif kind == 'hill':
+            pygame.draw.arc(s, (124, 136, 84), (1, 5, 14, 14), 0.2, 2.9, 2)
+        elif kind == 'marsh':
+            for _ in range(4):
+                a, b = r.randrange(T - 4), r.randrange(T)
+                pygame.draw.line(s, (70, 100, 120), (a, b), (a + 3, b))
+            for _ in range(3):
+                a = r.randrange(T)
+                pygame.draw.line(s, (110, 130, 70), (a, T - 1), (a, T - 5))
+        elif kind == 'crag':
+            pygame.draw.polygon(s, (140, 136, 128), [(2, 15), (7, 2), (14, 15)])
+            pygame.draw.polygon(s, (90, 86, 82), [(7, 2), (14, 15), (9, 15)])
+    elif kind == 'cobble':
+        s.fill((70, 66, 62))
+        for y0 in range(0, T, 4):
+            off = 2 if (y0 // 4) % 2 else 0
+            for x0 in range(-off, T, 4):
+                pygame.draw.rect(s, r.choice(PAL['cobble']), (x0 + 1, y0 + 1, 3, 3))
+    elif kind == 'wall':
+        s.fill((96, 88, 78))
+        for y0 in range(0, T, 4):
+            off = 4 if (y0 // 4) % 2 else 0
+            for x0 in range(-off, T, 8):
+                pygame.draw.rect(s, r.choice(PAL['wall']), (x0 + 1, y0 + 1, 7, 3))
+    elif kind == 'roof':
+        s.fill((80, 36, 26))
+        for y0 in range(0, T, 3):
+            off = 2 if (y0 // 3) % 2 else 0
+            for x0 in range(-off, T, 4):
+                pygame.draw.rect(s, r.choice(PAL['roof']), (x0, y0, 3, 2))
+    elif kind in ('water', 'ford'):
+        s.fill(PAL['water'][0])
+        for _ in range(10):
+            a, b = r.randrange(T - 3), r.randrange(T)
+            pygame.draw.line(s, (90, 122, 150), (a, b), (a + 2, b))
+        if kind == 'ford':
+            for _ in range(5):
+                pygame.draw.rect(s, (120, 112, 100), (r.randrange(T - 3), r.randrange(T - 2), 3, 2))
+    elif kind == 'tree':
+        _speckle(s, r, PAL['grass'])
+        pygame.draw.rect(s, (82, 58, 36), (7, 10, 2, 5))
+        for _ in range(50):
+            a, d = r.uniform(0, 6.28), r.uniform(0, 6)
+            pygame.draw.rect(s, r.choice(PAL['leaf']), (int(8 + math.cos(a) * d), int(7 + math.sin(a) * d * 0.9), 2, 2))
+    else:
+        _speckle(s, r, PAL['grass'])
+        if kind == 'fence':
+            pygame.draw.line(s, (110, 84, 56), (0, 6), (T - 1, 6), 2)
+            pygame.draw.line(s, (110, 84, 56), (0, 11), (T - 1, 11), 2)
+            for a in (2, 8, 14):
+                pygame.draw.line(s, (90, 66, 44), (a, 3), (a, 14), 2)
+        elif kind == 'shrine':
+            pygame.draw.rect(s, (150, 146, 136), (5, 4, 6, 10))
+            pygame.draw.rect(s, (120, 116, 106), (4, 13, 8, 2))
+            pygame.draw.rect(s, (240, 200, 110), (7, 6, 2, 2))
+        elif kind == 'cart':
+            s.fill(PAL['dirt'][0])
+            pygame.draw.rect(s, (120, 84, 50), (2, 5, 12, 6))
+            pygame.draw.circle(s, (60, 44, 30), (5, 12), 3, 1)
+            pygame.draw.circle(s, (60, 44, 30), (12, 12), 3, 1)
+        elif kind == 'milestone':
+            s.fill(PAL['dirt'][0])
+            pygame.draw.rect(s, (160, 156, 146), (5, 3, 6, 11))
+            pygame.draw.rect(s, (110, 84, 56), (11, 9, 4, 2))
+        elif kind == 'post':
+            pygame.draw.rect(s, (40, 36, 34), (7, 4, 2, 11))
+            pygame.draw.rect(s, (60, 54, 50), (5, 1, 6, 4))
+        elif kind == 'lamp':
+            s.fill((70, 66, 62))
+            pygame.draw.rect(s, (40, 36, 34), (6, 5, 4, 10))
+            pygame.draw.rect(s, (60, 54, 50), (4, 0, 8, 6))
+        elif kind == 'door':
+            s.fill((96, 88, 78))
+            pygame.draw.rect(s, (90, 60, 36), (4, 2, 8, 14))
+            s.set_at((10, 9), (220, 190, 110))
+        elif kind == 'mill':
+            s.fill((96, 88, 78))
+            pygame.draw.rect(s, (130, 120, 104), (2, 4, 12, 12))
+            pygame.draw.line(s, (90, 66, 44), (8, 0), (8, 10), 2)
+            pygame.draw.line(s, (90, 66, 44), (3, 5), (13, 5), 2)
+        elif kind == 'stair':
+            s.fill((50, 46, 44))
+            for i in range(4):
+                pygame.draw.rect(s, (90, 86, 80), (2 + i, 2 + i * 3, 12 - 2 * i, 2))
+    return s
+
+
+def person(tunic, hair, skin=(214, 170, 130), cloak=None, beard=False, staff=False, pale=False):
+    s = pygame.Surface((T, T), pygame.SRCALPHA)
+    if pale:
+        skin, tunic, hair = (170, 186, 196), (90, 104, 122), (120, 130, 140)
+    pygame.draw.ellipse(s, (0, 0, 0, 90), (3, 13, 10, 3))
+    if cloak:
+        pygame.draw.polygon(s, cloak, [(4, 6), (12, 6), (13, 14), (3, 14)])
+    pygame.draw.rect(s, tunic, (5, 7, 6, 5))
+    pygame.draw.rect(s, (60, 46, 36), (5, 12, 2, 3))
+    pygame.draw.rect(s, (60, 46, 36), (9, 12, 2, 3))
+    pygame.draw.rect(s, skin, (5, 2, 6, 5))
+    pygame.draw.rect(s, hair, (5, 1, 6, 2))
+    s.set_at((6, 4), (30, 24, 20))
+    s.set_at((9, 4), (30, 24, 20))
+    if beard:
+        pygame.draw.rect(s, (220, 220, 214), (5, 5, 6, 3))
+    if staff:
+        pygame.draw.line(s, (120, 92, 60), (13, 1), (13, 15))
+        s.set_at((12, 1), (230, 190, 90))
+    return s
+
+
+FH = 24                                    # NL 0.3.0 (owner 12-07): figures are 16 wide and 24 tall, slimmer and a head taller
+
+
+def _sh(c, k):
+    return tuple(max(0, min(255, int(v * k))) for v in c[:3])
+
+
+def figure(look, pale=False, frame=0):
+    """A slim figure from a token's layers (looks.LAYERS): build, skin, hair and cut, armour, colour, cloak, in hand.
+    16 x 24 of our own pixels; frame 1 is the other foot forward (the walk). Dexter 12-07: redrawn. A 5-wide head on a
+    neck, shoulders that taper to a waist, lit from the upper left (a light column, a dark column), legs that step and
+    arms that swing, and a dark rim so it reads on a painted map. Layer names, size and the two frames are unchanged."""
+    s = pygame.Surface((T, FH), pygame.SRCALPHA)
+    skin = looks.rgb(looks.SKINS, look.get('Skin', 'tan')) or (214, 170, 130)
+    hair = looks.rgb(looks.HAIRS, look.get('Hair', 'brown'))
+    col = looks.rgb(looks.COLORS, look.get('Color', 'grey')) or (128, 128, 132)
+    cloak = looks.rgb(looks.CLOAKS, look.get('Cloak', 'none'))
+    armor, build, cut, hand = look.get('Armor', 'clothes'), look.get('Build', 'slim'), look.get('HairCut', 'short'), look.get('Weapon', 'none')
+    if pale:
+        skin, col, hair, cloak = (170, 186, 196), (90, 104, 122), (120, 130, 140), None
+    px = s.set_at
+    small, sturdy = build == 'small', build == 'sturdy'
+    top = 5 if small else 0                                   # the short folk stand a head lower
+    sw = 7 if sturdy else 5                                   # shoulders
+    ww = 5 if (sturdy or small) else 3                        # waist
+    sx, wx = 8 - sw // 2, 8 - ww // 2
+    hip = top + 14                                            # the first leg row
+    f = 1 if frame else 0
+    pygame.draw.ellipse(s, (0, 0, 0, 80), (3, 21, 11, 3))
+    # the cloak hangs behind: wider than the shoulders, to the calf, a fold down it
+    if cloak:
+        for y in range(top + 7, 21):
+            k = (y - top - 7) // 5
+            for x in range(sx - 1 - k // 2, sx + sw + 1 + k // 2):
+                px((x, y), _sh(cloak, 0.78 if (x + f) % 3 == 0 else 0.92))
+    # legs and boots
+    if armor in ('mail', 'plate'):
+        legc = (112, 116, 126)
+    elif armor == 'robe':
+        legc = col
+    else:
+        legc = (86, 70, 56) if armor == 'leather' else (72, 66, 78)
+    boot = (46, 36, 30)
+    if armor == 'robe':                                       # a skirt to the ankle; the hem swings with the step
+        for y in range(hip, 21):
+            w = ww + 1 + (y - hip) // 3
+            x0 = 8 - w // 2 - (f if y > hip + 3 else 0) + (1 if w % 2 == 0 and not f else 0)
+            for x in range(x0, x0 + w):
+                px((x, y), _sh(col, 1.1 if x == x0 else (0.7 if x == x0 + w - 1 else (0.82 if (x - x0) % 2 else 0.95))))
+        px((7, 21), boot); px((9, 21), boot)
+    else:
+        lx, rx = wx, wx + ww - 2                              # each leg two wide; they part below the hip
+        if ww == 3:
+            lx, rx = 6, 8
+        fwd, back = (lx, rx) if not f else (rx, lx)
+        for y in range(hip, 21):
+            px((fwd, y), _sh(legc, 1.12)); px((fwd + 1, y), legc)
+            if y < 20:
+                px((back, y), _sh(legc, 0.86)); px((back + 1, y), _sh(legc, 0.7))
+        d = -1 if fwd == lx else 1                            # the forward foot points out, the back foot is lifted
+        px((fwd, 21), boot); px((fwd + 1, 21), boot); px((fwd + (0 if d < 0 else 1) + d, 21), boot)
+        px((back, 20), boot); px((back + 1, 20), boot)
+        if armor == 'plate':
+            px((fwd, hip + 3), (190, 194, 204)); px((back, hip + 3), (160, 164, 174))
+    # the body: shoulders taper to the waist over 7 rows
+    metal = (176, 180, 190)
+    for i in range(7):
+        y = top + 7 + i
+        w = sw if i < 3 else (sw - 1 if i < 5 and sw - ww > 1 else ww) if sw != ww else sw
+        w = max(ww, w)
+        x0 = 8 - w // 2
+        for x in range(x0, x0 + w):
+            c = col
+            if armor == 'mail':
+                c = (150, 154, 162) if (x + y) % 2 else (116, 120, 130)
+                if i == 0 or (x == 8 and i < 4):
+                    c = col                                  # a tabard in her colour over the mail
+            elif armor == 'plate':
+                c = metal if i < 5 else col
+                if i == 2:
+                    c = (120, 124, 134)
+            elif armor == 'leather':
+                c = (124, 88, 56) if i < 5 else col
+                if x == 8 and i < 5:
+                    c = (84, 58, 38)
+            elif armor == 'robe' and x == 8 and i > 0:
+                c = _sh(col, 0.72)
+            k = 1.14 if x == x0 else (0.74 if x == x0 + w - 1 else 1.0)
+            px((x, y), _sh(c, k))
+    by = top + 13                                             # the belt and its buckle
+    for x in range(wx, wx + ww):
+        px((x, by), (64, 48, 36))
+    px((8, by), (214, 180, 90))
+    if armor == 'plate':                                      # pauldrons
+        px((sx, top + 7), (214, 218, 226)); px((sx + sw - 1, top + 7), (150, 154, 164))
+    # arms swing against the legs; a hand at the end
+    sleeve = _sh((150, 154, 162) if armor in ('mail', 'plate') else ((124, 88, 56) if armor == 'leather' else col), 0.84)
+    la, ra = (6, 5) if not f else (5, 6)                      # arm lengths: left, right
+    for i in range(la):
+        px((sx - 1, top + 8 + i), _sh(sleeve, 1.15))
+    px((sx - 1, top + 8 + la), skin)
+    for i in range(ra):
+        px((sx + sw, top + 8 + i), _sh(sleeve, 0.8))
+    px((sx + sw, top + 8 + ra), _sh(skin, 0.88))
+    rh = top + 8 + ra                                         # the right hand's row: what she carries rides on it
+    # neck and head: 5 wide, 5 tall, a jaw one narrower, eyes, the far cheek in shade
+    px((7, top + 6), _sh(skin, 0.78)); px((8, top + 6), _sh(skin, 0.7))
+    for y in range(top + 1, top + 6):
+        for x in range(6, 11):
+            if y == top + 5 and x in (6, 10):
+                continue
+            px((x, y), _sh(skin, 1.06 if x == 6 else (0.84 if x == 10 else 1.0)))
+    eye = (28, 22, 20)
+    px((7, top + 3), eye); px((9, top + 3), eye)
+    px((8, top + 4), _sh(skin, 0.8))
+    if cut == 'hood up':
+        hc = cloak or _sh(col, 0.62)
+        for x in range(5, 12):
+            px((x, top), _sh(hc, 1.1 if x < 8 else 0.85))
+        for y in range(top + 1, top + 7):
+            px((5, y), _sh(hc, 1.1)); px((11, y), _sh(hc, 0.75))
+        px((6, top + 1), hc); px((10, top + 1), _sh(hc, 0.8))
+        px((6, top + 2), _sh(skin, 0.7)); px((10, top + 2), _sh(skin, 0.6))      # the hood's shadow on the brow
+    elif hair:
+        hl, hd = _sh(hair, 1.25), _sh(hair, 0.78)
+        for x in range(6, 11):
+            px((x, top), hl if x < 8 else hair)
+            px((x, top + 1), hair if x < 9 else hd)
+        px((5, top + 1), hair); px((11, top + 1), hd)
+        px((6, top + 2), hair); px((10, top + 2), hd)
+        if cut == 'long':
+            for y in range(top + 2, top + 9):
+                px((5, y), hl if y % 2 else hair); px((11, y), hd)
+        elif cut == 'tied back':
+            px((11, top + 2), hd); px((12, top + 3), hair); px((12, top + 4), hd); px((11, top + 5), hd)
+    # in hand: held at the right hand, so it moves with the swing
+    wood, steel, lit = (128, 96, 62), (206, 210, 218), (244, 246, 250)
+    hx = sx + sw + 1
+    if hand == 'staff':
+        for y in range(top, 22):
+            px((hx, y), wood if y % 4 else _sh(wood, 0.75))
+        px((hx, top), (240, 200, 96)); px((hx - 1, top), (200, 150, 60)); px((hx + 1, top), (200, 150, 60))
+    elif hand == 'spear':
+        for y in range(top + 1, 22):
+            px((hx, y), wood)
+        px((hx, top), lit); px((hx, top + 1), steel); px((hx, top + 2), steel)
+    elif hand in ('sword', 'shield and sword', 'dagger'):
+        n = 3 if hand == 'dagger' else 8
+        for i in range(1, n + 1):
+            px((hx, rh - i), lit if i == n else steel)
+        px((hx - 1, rh), wood); px((hx, rh), (214, 180, 90)); px((hx + 1, rh), (214, 180, 90))
+        if hand == 'shield and sword':                        # a round-topped shield on the left arm, in her colour
+            x0 = sx - 4
+            for y in range(top + 8, top + 14):
+                for x in range(x0, x0 + 4):
+                    if y == top + 13 and x in (x0, x0 + 3):
+                        continue
+                    px((x, y), _sh(col, 1.2 if x == x0 else (0.7 if x == x0 + 3 else 0.95)))
+            px((x0 + 1, top + 10), (236, 204, 110)); px((x0 + 2, top + 10), (236, 204, 110))
+    elif hand == 'mace':
+        for i in range(1, 6):
+            px((hx, rh - i), wood)
+        for x in (hx - 1, hx, hx + 1):
+            px((x, rh - 6), steel); px((x, rh - 7), lit if x == hx - 1 else steel)
+        px((hx, rh - 8), steel)
+    elif hand == 'axe':
+        for i in range(0, 8):
+            px((hx, rh - i), wood)
+        for y in (rh - 7, rh - 6, rh - 5):
+            px((hx + 1, y), steel)
+        px((hx + 2, rh - 7), lit); px((hx + 2, rh - 6), steel); px((hx + 2, rh - 5), steel); px((hx + 2, rh - 4), steel)
+    elif hand == 'bow':
+        for i, dx in enumerate((0, 1, 2, 2, 2, 2, 2, 1, 0)):
+            px((hx - 1 + dx, rh - 5 + i), wood)
+        for i in range(9):
+            px((hx - 1, rh - 5 + i), (226, 226, 226))
+    # the rim: every empty pixel beside the figure goes dark, so it stands off a painted map
+    solid = [[s.get_at((x, y))[3] > 200 for x in range(T)] for y in range(FH)]
+    for y in range(FH - 2):
+        for x in range(T):
+            if not solid[y][x] and any(0 <= x + dx < T and 0 <= y + dy < FH and solid[y + dy][x + dx]
+                                        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                px((x, y), (18, 14, 16, 210))
+    return s
+
+
+NPC_LOOKS = {'oswin': dict(Build='slim', Skin='fair', Hair='white', HairCut='long', Armor='robe', Color='brown', Cloak='none', Weapon='staff'),
+             'bellamy': dict(Build='sturdy', Skin='tan', Hair='grey', HairCut='tied back', Armor='clothes', Color='purple', Cloak='black', Weapon='none'),
+             'gwilym': dict(Build='slim', Skin='tan', Hair='brown', HairCut='short', Armor='clothes', Color='cream', Cloak='none', Weapon='none'),
+             'ninth': dict(Build='small', Skin='fair', Hair='red', HairCut='short', Armor='clothes', Color='gold', Cloak='none', Weapon='none'),
+             'fence': dict(Build='slim', Skin='grey', Hair='grey', HairCut='short', Armor='clothes', Color='grey', Cloak='none', Weapon='none')}
+PLAIN = dict(Build='slim', Skin='tan', Hair='brown', HairCut='short', Armor='clothes', Color='grey', Cloak='none', Weapon='none')
+
+
+def hero_look(h):
+    return h.get('Look') or looks.default_look(h['Name'], h['Class'], h['Species'])
+
+
+_PORTRAITS = {}
+
+
+def portrait(name, size):
+    """A picture from the portraits folder, cropped square from the top and scaled. None if it cannot be read."""
+    k = (name, size)
+    if k not in _PORTRAITS:
+        img = None
+        path = looks.portrait_path(name)
+        if path:
+            try:
+                raw = pygame.image.load(path).convert_alpha()
+                side = min(raw.get_width(), raw.get_height())
+                crop = raw.subsurface(((raw.get_width() - side) // 2, 0, side, side))
+                img = pygame.transform.smoothscale(crop, (size, size))
+            except Exception:
+                img = None
+        _PORTRAITS[k] = img
+    return _PORTRAITS[k]
+
+
+def face(h, size):
+    """The hero's picture if they have one, else their own token on a plain card."""
+    img = portrait(h.get('Portrait', ''), size)
+    if img is None:
+        img = pygame.Surface((size, size), pygame.SRCALPHA)
+        img.fill((40, 36, 46))
+        fig = figure(hero_look(h))
+        k = max(1, (size - 4) // FH)
+        img.blit(pygame.transform.scale(fig, (T * k, FH * k)), ((size - T * k) // 2, size - FH * k - 1))
+    return img
+
+
+LOOKS = {'oswin': dict(tunic=(90, 80, 70), hair=(220, 220, 214), beard=True, staff=True),
+         'bellamy': dict(tunic=(110, 70, 80), hair=(150, 150, 150), cloak=(70, 50, 60)),
+         'gwilym': dict(tunic=(150, 140, 110), hair=(90, 70, 50)),
+         'ninth': dict(tunic=(180, 160, 90), hair=(170, 110, 60)),
+         'fence': dict(tunic=(70, 80, 90), hair=(80, 80, 80), pale=True)}
+HEROES = [dict(tunic=(160, 60, 50), hair=(90, 60, 40)), dict(tunic=(220, 214, 190), hair=(200, 170, 110)),
+          dict(tunic=(60, 100, 70), hair=(40, 30, 24)), dict(tunic=(70, 70, 150), hair=(140, 140, 150))]
+
+
+SWING = 14                                                    # frames a swing takes on the fight board
+
+
+def swing_frame(p, a, b, cs, hit):
+    """One moment of a swing (Dexter 12-07, the attack frames). p: 0..1 through it. a, b: the board squares of the one
+    who swings and the one swung at. cs: a square in pixels. Pure: returns what to draw, in pixels from each one's own
+    square. 'Lunge': how far the attacker leans toward the target. 'Slash': a line across the target (next to: a blade),
+    or 'Bolt': a point in flight (further off: an arrow or a bolt), 'Flash': 0..1 white on the target when it lands,
+    'Shake': the target's sideways jolt, 'Whiff': True while a miss goes wide."""
+    p = max(0.0, min(1.0, p))
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    n = max(1.0, (dx * dx + dy * dy) ** 0.5)
+    ux, uy = dx / n, dy / n
+    near = max(abs(dx), abs(dy)) <= 1
+    lean = math.sin(math.pi * min(1.0, p / 0.7)) * cs * (0.30 if near else 0.10)
+    out = {'Lunge': (int(ux * lean), int(uy * lean)), 'Slash': None, 'Bolt': None, 'Flash': 0.0, 'Shake': 0, 'Whiff': False}
+    land = 0.45 if near else 0.6
+    if near and 0.3 <= p <= 0.7:
+        q = (p - 0.3) / 0.4                                   # the blade crosses the target's square corner to corner
+        h = cs * 0.34
+        out['Slash'] = ((int(-h + 2 * h * max(0.0, q - 0.5)), int(-h + 2 * h * max(0.0, q - 0.5))), (int(-h + 2 * h * q), int(-h + 2 * h * q)))
+    if not near and p <= land:
+        q = p / land
+        out['Bolt'] = (int(dx * cs * q), int(dy * cs * q))    # from the attacker's square
+    if p >= land:
+        q = (p - land) / (1.0 - land)
+        if hit:
+            out['Flash'] = max(0.0, 1.0 - q * 1.6)
+            out['Shake'] = int(round(4 * math.sin(q * math.pi * 4) * (1.0 - q)))
+        else:
+            out['Whiff'] = q < 0.7
+    return out
+
+
+SWUNG = re.compile(r'^\[ROLL\] (.+?), .+? at (.+?): .*\. (HIT|MISS)\.$')
+
+
+class View(object):
+    def __init__(self, screen, w):
+        self.screen, self.w = screen, w
+        self.tiles = {}
+        self.font = pygame.font.Font(None, 26)
+        self.small = pygame.font.Font(None, 21)
+        self.big = pygame.font.Font(None, 30)
+        self.msgs = []
+        self.typed = ''
+        self.journal_open = False
+        self.life_open = None                # NL 0.5.0: which hero's life so far is open (index), or None
+        self.t = 0
+        self.fx = []                                         # swings in flight on the fight board (Dexter 12-07)
+        self.swung = 0
+        self.setup = None                 # NL 0.3.0: the start screens (looks.new_setup()) until the company sets out
+        self.ask_die = None               # {'I': reply, 'Check': {...}} while the player types their own d20
+        self.voices = None
+        self.voice_job = None
+        self.route = []                   # click to move (NetRunner): the steps still to walk, one every WALK_EVERY frames
+        self.route_to = None              # the tile clicked (marked on the map), and who to talk to on arrival
+        self.route_talk = None
+        self.route_wait = 0
+        self.reply_rects = []             # [(pygame.Rect, reply index)] of the scene on screen, for the mouse
+        self.fight_geom = None            # (ox, oy, cs) of the fight board on screen, for the mouse
+        self.fight_buttons = []           # [(pygame.Rect, 'attack' | 'light' | 'end')] under the board
+        self.price_rects = []             # [(pygame.Rect, choice index)] of the lamp's price
+
+    def say(self, lines):
+        for l in lines:
+            if l:
+                self.msgs.append(l)
+                m = SWUNG.match(l)                             # a blow is read from its roll line (dice shown)
+                f = getattr(self.w, 'fight', None)
+                if m and f and m.group(1) in f.b.tokens and m.group(2) in f.b.tokens:
+                    self.swing(m.group(1), m.group(2), m.group(3) == 'HIT')
+        self.msgs = self.msgs[-60:]
+
+    def room_picture(self, name):
+        """A map's Picture from data/story, scaled to the screen's zoom. None if the map has none or it cannot be read."""
+        if not name:
+            return None
+        if not hasattr(self, '_rooms'):
+            self._rooms = {}
+        if name not in self._rooms:
+            try:
+                raw = pygame.image.load(os.path.join(HERE, '..', 'data', 'story', name)).convert()
+                self._rooms[name] = pygame.transform.scale(raw, (raw.get_width() * Z, raw.get_height() * Z))
+            except Exception:
+                self._rooms[name] = None
+        return self._rooms[name]
+
+    def board_picture(self, name):
+        """A painted fight board from data/story at its own size (7 squares of 76). None if it cannot be read: then tiles."""
+        if not hasattr(self, '_boards'):
+            self._boards = {}
+        if name not in self._boards:
+            try:
+                self._boards[name] = pygame.image.load(os.path.join(HERE, '..', 'data', 'story', name)).convert()
+            except Exception:
+                self._boards[name] = None
+        return self._boards[name]
+
+    def swing(self, who, at, hit):
+        """Queue a swing on the fight board; each starts when the one before it lands."""
+        fx = [x for x in self.fx if x['T0'] + SWING > self.t]
+        start = max([self.t] + [x['T0'] + SWING * 2 // 3 for x in fx])
+        fx.append({'Who': who, 'At': at, 'Hit': bool(hit), 'T0': start})
+        self.fx = fx
+        self.swung += 1
+
+    def strike(self, target=None):
+        """The hero's attack, by key, button or a click on a foe: the fight's own order, and the swing with it. With the
+        dice hidden there is no roll line to read, so the swing is queued here from the target's hit points."""
+        w, f = self.w, self.w.fight
+        who = f.current() if f and f.hero_turn() else None
+        ts = f.targets() if (who and not f.acted) else []
+        aim = (target if target in ts else min(ts, key=lambda k: f.tok(k)['Hp'])) if ts else None
+        hp0, n0 = (f.tok(aim)['Hp'] if aim else 0), self.swung
+        self.say(w.fight_do('attack', target) if target else w.fight_do('attack'))
+        if aim and self.swung == n0 and aim in f.b.tokens:
+            self.swing(who, aim, f.tok(aim)['Hp'] < hp0)
+
+    def tile_img(self, kind, x, y):
+        k = (kind, x % 7, y % 5)
+        if k not in self.tiles:
+            self.tiles[k] = pygame.transform.scale(tile(kind, x % 7, y % 5), (TS, TS))
+        return self.tiles[k]
+
+    def wrap(self, text, font, width):
+        words, lines, cur = text.split(), [], ''
+        for wd in words:
+            t = (cur + ' ' + wd).strip()
+            if font.size(t)[0] > width and cur:
+                lines.append(cur)
+                cur = wd
+            else:
+                cur = t
+        if cur:
+            lines.append(cur)
+        return lines
+
+    # ------------------------------------------------------------------ NL 0.3.0: the start screens
+    def voice_list(self):
+        """The voices on this PC (Piper's, then Windows' own). Looked up once; empty off Windows."""
+        if self.voices is None:
+            self.voices = []
+            if os.name == 'nt':
+                try:
+                    self.voices = [label for label, _ in speech.piper_voices()] + list(speech.windows_voices())
+                except Exception:
+                    self.voices = []
+        return self.voices
+
+    def hero_says(self, name, kind):
+        """A hero with a chosen voice says one of their short lines (Select, Order or Low), by their class family."""
+        h = next((x for x in self.w.party if x['Name'] == name), None)
+        if not h or not h.get('Voice'):
+            return
+        if h['Hp'] * 4 < h['MaxHp']:
+            kind = 'Low'
+        lines = looks.voice_lines(h['Class']).get(kind) or []
+        if lines:
+            self.try_voice(h, lines[self.t % len(lines)])
+
+    def try_voice(self, seat_or_hero, text):
+        try:
+            speech.stop(self.voice_job)
+            self.voice_job = speech.speak(text, voice=seat_or_hero.get('Voice', '')) if seat_or_hero.get('Voice') else None
+        except Exception:
+            self.voice_job = None
+
+    def draw_setup(self):
+        st, scr = self.setup, self.screen
+        scr.fill(BG)
+        scr.blit(self.big.render('THE NINTH LAMP', True, GOLD), (40, 14))
+        bx = 40                                                # NL 0.5.0: the whole road of making a company, and where you are
+        for name, state in looks.step_bar(st):
+            label = ('+ ' if state == 'done' else '') + name
+            tw = self.small.size(label)[0] + 18
+            col = GOLD if state == 'on' else ((120, 150, 110) if state == 'done' else (90, 86, 78))
+            pygame.draw.rect(scr, col, (bx, 50, tw, 24), 0 if state == 'on' else 1, border_radius=6)
+            scr.blit(self.small.render(label, True, (20, 18, 14) if state == 'on' else col), (bx + 9, 54))
+            bx += tw + 6
+        y = 88
+        step = st['Step']
+        if step == 'welcome':
+            for l in looks.WELCOME:
+                for ll in self.wrap(l, self.font, W - 80):
+                    scr.blit(self.font.render(ll, True, INK), (40, y))
+                    y += 28
+            scr.blit(self.font.render('Enter  begin', True, GOLD), (40, y + 30))
+        elif step in ('style', 'dice'):
+            q = 'How do you want the road to treat you?' if step == 'style' else 'Who rolls the dice?'
+            scr.blit(self.font.render(q, True, INK), (40, y))
+            y += 44
+            opts = [(k, '%s  -  %s' % (n, d)) for k, n, d in looks.STYLES] if step == 'style' else list(looks.DICE)
+            cur = st['Style'] if step == 'style' else st['Dice']
+            for i, (k, text) in enumerate(opts):
+                on = k == cur
+                for j, ll in enumerate(self.wrap('%d  %s' % (i + 1, text), self.font, W - 120)):
+                    scr.blit(self.font.render(('> ' if on and not j else '   ') + ll, True, GOLD if on else INK), (40, y))
+                    y += 28
+                y += 8
+            scr.blit(self.small.render('Up and Down choose   Enter go on   Esc back', True, DIM), (40, H - 40))
+        else:
+            seat = st['Seats'][st['Seat']]
+            rows = looks.SEAT_ROWS + ['Next']
+            scr.blit(self.font.render('The company: hero %d of 4.   Make them yours, or leave them as they are.' % (st['Seat'] + 1), True, INK), (40, y))
+            # the four seats along the top
+            for i, s2 in enumerate(st['Seats']):
+                fx = 40 + i * 76
+                scr.blit(face(s2, 64), (fx, y + 36))
+                pygame.draw.rect(scr, GOLD if i == st['Seat'] else (70, 66, 60), (fx, y + 36, 64, 64), 2 if i == st['Seat'] else 1)
+            # the picture and the token, large
+            px, py = 40, y + 124
+            scr.blit(face(seat, 224), (px, py))
+            pygame.draw.rect(scr, GOLD, (px, py, 224, 224), 2)
+            fig = figure(seat['Look'], frame=(self.t // 12) % 2)
+            scr.blit(pygame.transform.scale(fig, (T * 8, FH * 8)), (px + 240, py + 20))
+            scr.blit(self.small.render('your token', True, DIM), (px + 262, py + 224))
+            spec = next(s3 for s3 in looks.party.READY if s3['Name'] == seat['Ready'])
+            ty = py + 250
+            shown = [('"%s"' % spec['First'])] + ['%s: %s' % (k, looks.thread_text(seat, k)) for k in looks.THREAD_ROWS]
+            if rows[st['Row']] in looks.THREAD_ROWS:
+                shown = ['%s: %s' % (rows[st['Row']], looks.thread_text(seat, rows[st['Row']]))]
+            came = looks.as_they_came(seat)
+            sheet = looks.sheet_lines(st, st['Seat']) + ['Still as they came: %s.' % ', '.join(came) if came else 'All of this hero is yours now.']
+            for ll in sum((self.wrap(t, self.small, 380) for t in sheet), []):
+                scr.blit(self.small.render(ll, True, INK), (px, ty))
+                ty += 19
+            ty += 6
+            for ll in sum((self.wrap(t, self.small, 380) for t in shown[:1 if len(shown) > 1 else None]), []) + ['The look never changes the numbers.']:
+                scr.blit(self.small.render(ll, True, DIM), (px, ty))
+                ty += 20
+            # the rows
+            rx, ry = 440, y + 36
+            for i, r in enumerate(rows):
+                on = i == st['Row']
+                if r == 'Next':
+                    label, val = ('Set out on the road' if st['Seat'] == 3 else 'Next hero'), ''
+                elif r == 'Name':
+                    label, val = 'Name', seat['Name'] + ('_' if on and (self.t // 15) % 2 else '')
+                elif r == 'Portrait':
+                    label, val = 'Picture', seat['Portrait'] or '(their token)'
+                elif r == 'Voice':
+                    label, val = 'Voice', seat['Voice'] or ('(the reader\'s own)' if self.voice_list() else '(no voices found on this PC)')
+                elif r in ('Species', 'Class'):
+                    label, val = r, seat[r]
+                elif r == 'Swap':
+                    label, val = 'Abilities', looks.scores_line(seat)
+                elif r in looks.THREAD_ROWS:
+                    label, val = r, ('(theirs)  ' if not seat.get(r) else '%d of 6  ' % seat[r]) + looks.thread_text(seat, r)
+                else:
+                    label, val = looks.LAYER_NAMES[r], seat['Look'][r]
+                f2 = self.small
+                scr.blit(f2.render(('> ' if on else '   ') + label, True, GOLD if on else INK), (rx, ry))
+                if val:
+                    shown = ('<  %s  >' % val) if on and r != 'Name' else val
+                    room = W - (rx + 130) - 16
+                    while f2.size(shown)[0] > room and len(shown) > 8:
+                        shown = shown[:-5] + '...'
+                    scr.blit(f2.render(shown, True, GOLD if on else INK), (rx + 130, ry))
+                ry += 23 if r not in ('Voice', 'Weapon') else 31
+            n = len(looks.portraits())
+            hint = ['Up and Down pick a row   Left and Right change it   type on the Name row   Tab next hero   Enter on the last row',
+                    'Pictures: %d in the portraits folder. Drop in any picture of your own (png or jpg) and it is offered here.' % n]
+            for i, l in enumerate(hint):
+                scr.blit(self.small.render(l, True, DIM), (40, H - 56 + i * 20))
+        pygame.display.flip()
+
+    def draw_ask_die(self):
+        ck = self.ask_die['Check']
+        x, y, wd = 120, 220, W - 240
+        self.box(x, y, wd, 150)
+        bits = ' '.join('%+d %s' % (a, n) for a, n in ck['Parts'])
+        self.screen.blit(self.big.render('YOUR ROLL', True, GOLD), (x + 20, y + 14))
+        self.screen.blit(self.font.render('%s, %s: d20 %s against DC %d.' % (ck['Hero'], ck['Skill'], bits, ck['Dc']), True, INK), (x + 20, y + 52))
+        self.screen.blit(self.font.render('Roll a d20, type what it shows, Enter:  %s%s' % (self.typed, '_' if (self.t // 15) % 2 else ''), True, GOLD), (x + 20, y + 84))
+        self.screen.blit(self.small.render('Enter with nothing typed and the game rolls this one.', True, DIM), (x + 20, y + 116))
+
+    def cam(self):
+        """The map tile drawn at the window's top left corner."""
+        w = self.w
+        mw, mh = w.size()
+        cx = min(max(w.x - COLS // 2, 0), max(0, mw - COLS)) if mw > COLS else -(COLS - mw) // 2
+        cy = min(max(w.y - ROWS // 2, 0), max(0, mh - ROWS)) if mh > ROWS else -(ROWS - mh) // 2
+        return cx, cy
+
+    def tile_at(self, pos):
+        """The map tile under a window point, or None below the map (the panel) or off the map."""
+        mx, my = pos
+        if not (0 <= mx < COLS * TS and 0 <= my < ROWS * TS):
+            return None
+        cx, cy = self.cam()
+        x, y = cx + mx // TS, cy + my // TS
+        return (x, y) if self.w.ch(x, y) is not None else None
+
+    def stop_walk(self):
+        self.route, self.route_to, self.route_talk = [], None, None
+
+    def click_map(self, pos):
+        """A left click on the map: walk there. On a person: walk up to them and talk. Returns the lines to show."""
+        w = self.w
+        at = self.tile_at(pos)
+        self.stop_walk()
+        if at is None or w.scene or w.talking or w.over:
+            return []
+        who = w.person_at(*at)
+        if who and abs(at[0] - w.x) <= 1 and abs(at[1] - w.y) <= 1:
+            return w.talk_start(who)
+        if at == (w.x, w.y) and w.m().get('Exit') == 'edge':               # standing on the map's edge: a click on her own tile leaves by it
+            mw, mh = w.size()
+            out = [d for d, on in (('E', w.x == mw - 1), ('W', w.x == 0), ('S', w.y == mh - 1), ('N', w.y == 0)) if on]
+            if out:
+                self.route, self.route_to, self.route_wait = out[:1], at, WALK_EVERY
+                return []
+        steps = w.path_to(*at)
+        if not steps and abs(at[0] - w.x) + abs(at[1] - w.y) == 1:      # the tile beside her: the same as the arrow key
+            steps = [d for d, (dx, dy) in DIRS_XY.items() if (w.x + dx, w.y + dy) == at]      # (a gate says its words, a wall says Blocked)
+        if not steps:
+            return [] if at == (w.x, w.y) else ['No way there from here.']
+        self.route, self.route_to, self.route_talk, self.route_wait = steps, at, who, 0
+        return []
+
+    def walk_tick(self):
+        """Once a frame: take the next step of a clicked walk. Anything that happens on the way stops the walk."""
+        w = self.w
+        if not self.route:
+            return
+        if w.scene or w.talking or w.over or self.journal_open or self.life_open is not None:
+            return self.stop_walk()
+        self.route_wait += 1
+        if self.route_wait < WALK_EVERY:
+            return
+        self.route_wait = 0
+        before = (w.map_id, w.x, w.y)
+        d = self.route.pop(0)
+        lines = w.step(d)
+        self.say(lines)
+        moved = (w.map_id, w.x + 0, w.y + 0) == (before[0], before[1] + DIRS_XY[d][0], before[2] + DIRS_XY[d][1])
+        if not moved or w.scene or w.talking or (lines and any(l.startswith('The dark sends') for l in lines)):
+            return self.stop_walk()                     # blocked, somewhere new, a scene, or the dark: the player decides
+        if not self.route:
+            who = self.route_talk
+            self.stop_walk()
+            if who and w.person_at(*who['At']) is who and abs(who['At'][0] - w.x) <= 1 and abs(who['At'][1] - w.y) <= 1:
+                self.say(w.talk_start(who))
+
+    def draw(self):
+        w, scr = self.w, self.screen
+        self.t += 1
+        if self.setup:
+            return self.draw_setup()
+        scr.fill(BG)
+        cx, cy = self.cam()
+        lit = w.lit_set()
+        shade = pygame.Surface((TS, TS), pygame.SRCALPHA)
+        pic = self.room_picture(w.m().get('Picture'))             # NL 0.4.0: a room is one picture (Dexter); Rows is only where you can walk
+        if pic:
+            scr.blit(pic, (-cx * TS, -cy * TS))
+        for sy in range(ROWS):
+            for sx in range(COLS):
+                x, y = cx + sx, cy + sy
+                c = w.ch(x, y)
+                if c is None:
+                    continue
+                leg = w.legend(c)
+                kind = leg.get('Tile', 'grass')
+                if not pic:
+                    scr.blit(self.tile_img('cobble' if kind == 'lamp' else kind, x, y), (sx * TS, sy * TS))
+                if (x, y) not in lit:
+                    shade.fill((8, 12, 30, 105 if pic else 185))            # a painted room is already dim
+                    scr.blit(shade, (sx * TS, sy * TS))
+                elif not w.lamp_light(x, y):
+                    shade.fill((20, 20, 40, 80))                      # by the hand-lamp only: dimmer
+                    scr.blit(shade, (sx * TS, sy * TS))
+        # the great lamps: one iron post and glass head over the 2x2 'L' (the Legend's L), a flame when lit
+        for l in w.m().get('Lamps', []):
+            lx, ly = l['At'][0] - cx, l['At'][1] - cy
+            if -1 <= lx < COLS and -1 <= ly < ROWS:
+                bx, by = lx * TS + TS // 2, ly * TS
+                pygame.draw.rect(scr, (32, 28, 28), (bx + TS // 2 - 6, by + 30, 12, TS * 2 - 34))
+                pygame.draw.rect(scr, (32, 28, 28), (bx + TS // 2 - 16, by + TS * 2 - 10, 32, 8))
+                pygame.draw.rect(scr, (60, 54, 50), (bx + TS // 2 - 18, by + 2, 36, 32))
+                if w.lamp_lit(l):
+                    flick = 2 if (self.t // 6) % 2 else 0
+                    glow = pygame.Surface((TS * 4, TS * 4), pygame.SRCALPHA)
+                    pygame.draw.circle(glow, (255, 210, 120, 36), (TS * 2, TS * 2), TS * 2 - 4)
+                    scr.blit(glow, (bx + TS // 2 - TS * 2, by + 18 - TS * 2))
+                    pygame.draw.rect(scr, (255, 214, 120), (bx + TS // 2 - 14, by + 6, 28, 24 + flick))
+                    pygame.draw.rect(scr, (255, 248, 210), (bx + TS // 2 - 5, by + 10, 10, 14))
+                else:
+                    pygame.draw.rect(scr, (40, 44, 56), (bx + TS // 2 - 14, by + 6, 28, 24))
+        if not w.scene and not w.talking and not self.journal_open and self.life_open is None:        # click to move: the tile under the mouse, and where she is going
+            hov = self.tile_at(pygame.mouse.get_pos()) if pygame.mouse.get_focused() else None
+            if hov and hov != (w.x, w.y):
+                pygame.draw.rect(scr, GOLD if (w.can_stand(*hov) or w.person_at(*hov) or w.place_at(*hov)) else DIM,
+                                 ((hov[0] - cx) * TS, (hov[1] - cy) * TS, TS, TS), 1)
+            if self.route_to:
+                gx, gy = (self.route_to[0] - cx) * TS, (self.route_to[1] - cy) * TS
+                pygame.draw.rect(scr, GOLD, (gx + 3, gy + 3, TS - 6, TS - 6), 2)
+        for p, (px, py) in w.people():
+            sx, sy = px - cx, py - cy
+            if 0 <= sx < COLS and 0 <= sy < ROWS and ((px, py) in lit or p.get('Lit') is False):
+                pid = p['Talk'].split(':')[1]
+                scr.blit(pygame.transform.scale(figure(NPC_LOOKS.get(pid, PLAIN), pale=(pid == 'fence')), (TS, FH * Z)), (sx * TS, sy * TS - (FH - T) * Z))
+        # the party: the leader on the tile, the other three a half step behind
+        px, py = (w.x - cx) * TS, (w.y - cy) * TS
+        back = {'E': (-1, 0), 'W': (1, 0), 'N': (0, 1), 'S': (0, -1)}[w.facing]
+        if 'hand-lamp' in w.items:
+            glow = pygame.Surface((TS * 3, TS * 3), pygame.SRCALPHA)
+            pygame.draw.circle(glow, (255, 210, 120, 40), (TS * 3 // 2, TS * 3 // 2), TS + 10)
+            scr.blit(glow, (px - TS, py - TS))
+        # Dexter 12-07: the three followers walk in a file behind the leader, 22 px apart with a small stagger, all at
+        # full size, drawn from the top of the screen down so the nearer one overlaps the farther
+        side = (back[1], back[0])
+        file = []
+        for i in range(4):
+            st = (5 if i % 2 else -5) * (i > 0)
+            file.append((py + back[1] * 22 * i + side[1] * st, px + back[0] * 22 * i + side[0] * st, i))
+        for fy, fx, i in sorted(file):
+            img = pygame.transform.scale(figure(hero_look(w.party[i]), frame=(w.steps + i) % 2), (TS, FH * Z))
+            scr.blit(img, (fx, fy - (FH - T) * Z))
+        self.draw_panel()
+        if w.scene and w.scene.get('Stage') == 'fight' and w.fight:
+            self.draw_fight()
+        elif w.scene and w.scene.get('Stage') == 'choose':
+            self.draw_choose()
+        elif w.scene:
+            self.draw_scene()
+        elif self.journal_open:
+            self.draw_journal()
+        elif self.life_open is not None:
+            self.draw_life()
+        if self.ask_die:
+            self.draw_ask_die()
+        pygame.display.flip()
+
+    def draw_panel(self):
+        w, scr = self.w, self.screen
+        top = ROWS * TS
+        pygame.draw.rect(scr, (28, 24, 30), (0, top, W, PANEL))
+        pygame.draw.line(scr, GOLD, (0, top), (W, top), 2)
+        head = w.where()
+        f = self.big if self.big.size(head)[0] < W - 260 else self.small
+        scr.blit(f.render(head, True, GOLD), (12, top + 8))
+        # NL 0.3.0: the four, each with their picture (or their token), name and hit points, down the right of the panel
+        pw = 232
+        for i, h in enumerate(w.party):
+            fx, fy = W - pw + (i % 2) * (pw // 2), top + 8 + (i // 2) * 84
+            scr.blit(face(h, 56), (fx, fy))
+            pygame.draw.rect(scr, GOLD if h['Hp'] > 0 else (120, 60, 60), (fx, fy, 56, 56), 1)
+            scr.blit(self.small.render(h['Name'][:9], True, INK), (fx, fy + 58))
+            bar = int(54 * max(0, h['Hp']) / max(1, h['MaxHp']))
+            pygame.draw.rect(scr, (60, 20, 20), (fx + 60, fy + 4, 8, 50))
+            pygame.draw.rect(scr, (110, 200, 110), (fx + 60, fy + 4 + 50 - bar * 50 // 54, 8, bar * 50 // 54))
+            scr.blit(self.small.render('%d/%d' % (h['Hp'], h['MaxHp']), True, DIM), (fx + 60, fy + 58))
+        W_TEXT = W - pw - 12
+        scr.blit(self.small.render('Level %d   %s%s' % (w.party[0]['Level'], dict((k, n) for k, n, _ in looks.STYLES).get(w.style, ''),
+                                   '   your own dice' if w.own_dice else ''), True, DIM), (12, top + 36))
+        y = top + 58
+        if w.talking:
+            words = '  '.join(w.known_words())
+            scr.blit(self.small.render('Ask about: ' + words, True, DIM), (12, y))
+            scr.blit(self.font.render('> ' + self.typed + ('_' if (self.t // 15) % 2 else ''), True, GOLD), (12, y + 18))
+            y += 42
+        lines = []
+        for m in self.msgs[-8:]:
+            lines += self.wrap(m, self.small, W_TEXT - 12)
+        room = max(1, (top + PANEL - 26 - y) // 18)
+        for l in lines[-room:]:
+            scr.blit(self.small.render(l, True, INK if not l.startswith('[ROLL]') else (150, 200, 240)), (12, y))
+            y += 18
+        keys = 'Click or arrows walk   T talk   J journal   L lives   F5 save   F9 load   Esc quit'
+        scr.blit(self.small.render(keys, True, DIM), (12, top + PANEL - 20))
+
+    def box(self, x, y, wd, ht):
+        s = pygame.Surface((wd, ht), pygame.SRCALPHA)
+        s.fill((14, 12, 20, 235))
+        self.screen.blit(s, (x, y))
+        pygame.draw.rect(self.screen, GOLD, (x, y, wd, ht), 2)
+
+    def draw_scene(self):
+        w = self.w
+        s = w.scenes[w.scene['Id']]
+        x, y, wd = 40, 30, W - 80
+        body = []
+        for p in w.scene_text():
+            body += self.wrap(p, self.font, wd - 40) + ['']
+        if w.scene['Stage'] == 'pick':
+            if w.scene.get('Oil'):                   # K10 s6: the question, under what was just said
+                for l in w.scene.get('Said', []):
+                    body += self.wrap(l, self.font, wd - 40)
+            opts = [('%d  %s' % (i + 1, r)) for i, r in enumerate(w.replies())]
+        else:
+            opts = []
+            for l in w.scene.get('Said', []):
+                body += self.wrap(l, self.font, wd - 40)
+            opts = ['Space  go on']
+        ht = 70 + 24 * len(body) + 26 * sum(len(self.wrap(o, self.font, wd - 60)) for o in opts)
+        self.box(x, y, wd, min(ht, ROWS * TS - 40))
+        self.screen.blit(self.big.render(s['Name'].upper(), True, GOLD), (x + 20, y + 14))
+        yy = y + 46
+        for l in body:
+            self.screen.blit(self.font.render(l, True, INK if not l.startswith('[ROLL]') else (150, 200, 240)), (x + 20, yy))
+            yy += 24
+        self.reply_rects = []
+        hover = pygame.mouse.get_pos() if pygame.mouse.get_focused() else (-1, -1)
+        for n, o in enumerate(opts):
+            top = yy
+            rows = self.wrap(o, self.font, wd - 60)
+            bar = pygame.Rect(x + 12, top - 2, wd - 24, 26 * len(rows))
+            hot = w.scene['Stage'] == 'pick' and bar.collidepoint(hover)
+            self.reply_bar(bar, hot)                             # Dexter 12-07: a bar behind the reply under the mouse
+            for i, l in enumerate(rows):
+                self.screen.blit(self.font.render(('    ' if i else '') + l, True, (255, 244, 214) if hot else GOLD), (x + 20, yy))
+                yy += 26
+            self.reply_rects.append((pygame.Rect(x + 12, top - 2, wd - 24, yy - top), n))
+
+    def reply_bar(self, rect, hot):
+        """The bar behind a reply. Hot (the mouse is on it): a warm fill, a gold edge on the left and a small arrow, so
+        the eye knows which reply a click will take. Not hot: a thin rule under it, so the replies read as a list."""
+        if not hot:
+            pygame.draw.line(self.screen, (52, 44, 40), (rect.x + 8, rect.bottom - 1), (rect.right - 8, rect.bottom - 1), 1)
+            return
+        s = pygame.Surface(rect.size, pygame.SRCALPHA)
+        for i in range(rect.w):                                  # the fill fades to the right
+            a = int(150 * (1.0 - 0.75 * i / float(rect.w)))
+            pygame.draw.line(s, (120, 78, 24, a), (i, 0), (i, rect.h))
+        self.screen.blit(s, rect.topleft)
+        pygame.draw.rect(self.screen, GOLD, (rect.x, rect.y, 4, rect.h))
+        cy = rect.y + 13
+        pygame.draw.polygon(self.screen, (255, 232, 170), [(rect.right - 22, cy - 6), (rect.right - 12, cy), (rect.right - 22, cy + 6)])
+
+    def draw_fight(self):
+        """The 7x7 board over the map (K5): lit squares bright, dark squares cold, every token named."""
+        w, f, scr = self.w, self.w.fight, self.screen
+        cs = 76
+        ox, oy = (W - cs * 7) // 2, 30
+        board = self.board_picture('cellar-board.png') if (not f.lamp and len(f.rows) == 5) else None
+        if board:                                                 # Dexter 12-07: the cellar is a painted board; its 5x5 floor is the middle
+            ox, oy = ox + cs, oy + cs
+        self.fight_geom = (ox, oy, cs)
+        fx0, fy0 = (ox - cs, oy - cs) if board else (ox, oy)      # the frame's corner: the board's, not the floor's
+        self.box(fx0 - 16, fy0 - 26, cs * 7 + 32, cs * 7 + 84)          # room for two rows of orders under the board (the fight by mouse)
+        scr.blit(self.small.render('%s   round %d   the dark counts %d' % ('THE RING ON THE GREEN' if f.lamp else 'THE OIL CELLAR', f.round, f.tally.points), True, GOLD), (fx0, fy0 - 20))
+        if board:
+            scr.blit(board, (fx0, fy0))
+        kinds = {'#': 'wall', '~': 'marsh', 'L': 'cobble', '.': 'grass', 'P': 'grass', 'E': 'grass'}
+        shade = pygame.Surface((cs, cs), pygame.SRCALPHA)
+        cur = f.current() if f.hero_turn() else None
+        for y, row in enumerate(f.rows):
+            for x, c in enumerate(row):
+                if not board:
+                    img = pygame.transform.scale(tile(kinds.get(c, 'grass'), x, y), (cs, cs))
+                    scr.blit(img, (ox + x * cs, oy + y * cs))
+                if not f.lit(x, y):
+                    shade.fill((8, 12, 30, 105 if board else 170))  # Doc: the dark over a picture is 105
+                    scr.blit(shade, (ox + x * cs, oy + y * cs))
+                if not board:
+                    pygame.draw.rect(scr, (40, 40, 50), (ox + x * cs, oy + y * cs, cs, cs), 1)
+        if f.lamp:                                                # the cellar has no great lamp (K10)
+            lx, ly = f.lamp
+            bx, by = ox + lx * cs, oy + ly * cs
+            pygame.draw.rect(scr, (32, 28, 28), (bx + cs // 2 - 5, by + 24, 10, cs - 28))
+            pygame.draw.rect(scr, (60, 54, 50), (bx + cs // 2 - 16, by + 4, 32, 24))
+            pygame.draw.rect(scr, (255, 214, 120) if f.lamp_lit else (40, 44, 56), (bx + cs // 2 - 12, by + 8, 24, 16))
+        for k, t in f.b.tokens.items():
+            tx, ty = ox + t['X'] * cs, oy + t['Y'] * cs
+            if t['Side'] == 'party':
+                i = next(j for j, h in enumerate(w.party) if h['Name'] == k)
+                img = figure(hero_look(w.party[i]))
+            else:
+                img = figure(PLAIN, pale=True)
+            img = pygame.transform.scale(img, ((cs - 8) * T // FH, cs - 8))
+            if t['Down']:
+                img = pygame.transform.rotate(img, 90)
+            ddx = ddy = 0
+            for x in getattr(self, 'fx', []):                    # Dexter 12-07: the attack frames
+                if x['T0'] <= self.t < x['T0'] + SWING and x['Who'] in f.b.tokens and x['At'] in f.b.tokens:
+                    a_, b_ = f.b.tokens[x['Who']], f.b.tokens[x['At']]
+                    fr = swing_frame((self.t - x['T0']) / float(SWING), (a_['X'], a_['Y']), (b_['X'], b_['Y']), cs, x['Hit'])
+                    if x['Who'] == k:
+                        ddx, ddy = fr['Lunge']
+                    if x['At'] == k:
+                        ddx += fr['Shake']
+                        if fr['Flash'] > 0:
+                            img = img.copy()
+                            v_ = int(200 * fr['Flash'])
+                            img.fill((v_, v_, v_, 0), special_flags=pygame.BLEND_RGBA_ADD)
+            scr.blit(img, (tx + (cs - img.get_width()) // 2 + ddx, ty + 2 + ddy))
+            if k == cur:
+                pygame.draw.rect(scr, GOLD, (tx + 1, ty + 1, cs - 2, cs - 2), 3)
+            bar = int((cs - 10) * t['Hp'] / max(1, t['Max']))
+            pygame.draw.rect(scr, (60, 20, 20), (tx + 5, ty + cs - 8, cs - 10, 5))
+            pygame.draw.rect(scr, (110, 200, 110) if t['Side'] == 'party' else (200, 200, 220), (tx + 5, ty + cs - 8, bar, 5))
+        for x in getattr(self, 'fx', []):                        # blades, bolts and misses go over every token
+            if x['T0'] <= self.t < x['T0'] + SWING and x['Who'] in f.b.tokens and x['At'] in f.b.tokens:
+                a_, b_ = f.b.tokens[x['Who']], f.b.tokens[x['At']]
+                fr = swing_frame((self.t - x['T0']) / float(SWING), (a_['X'], a_['Y']), (b_['X'], b_['Y']), cs, x['Hit'])
+                acx, acy = ox + a_['X'] * cs + cs // 2, oy + a_['Y'] * cs + cs // 2
+                bcx, bcy = ox + b_['X'] * cs + cs // 2, oy + b_['Y'] * cs + cs // 2
+                cold = a_['Side'] != 'party'
+                if fr['Slash']:
+                    (x0, y0), (x1, y1) = fr['Slash']
+                    pygame.draw.line(scr, (170, 200, 230) if cold else (255, 250, 230), (bcx + x0, bcy + y0), (bcx + x1, bcy + y1), 5)
+                    pygame.draw.line(scr, (255, 255, 255), (bcx + x1 - 3, bcy + y1 - 3), (bcx + x1, bcy + y1), 3)
+                if fr['Bolt']:
+                    px_, py_ = acx + fr['Bolt'][0], acy + fr['Bolt'][1]
+                    fire = 'bolt' in (a_.get('Attack') or ('',))[0]
+                    pygame.draw.circle(scr, (255, 150, 60) if fire else (236, 220, 170), (px_, py_), 6 if fire else 3)
+                    pygame.draw.line(scr, (255, 220, 120) if fire else (150, 120, 80), (px_, py_),
+                                     (px_ - (bcx - acx) // 6, py_ - (bcy - acy) // 6), 3 if fire else 2)
+                if fr['Whiff']:
+                    pygame.draw.arc(scr, (150, 150, 160), (bcx - cs // 2 + 6, bcy - cs // 2 + 6, cs - 12, cs - 12), 0.4, 1.6, 2)
+        y = fy0 + cs * 7 + 4
+        self.fight_buttons = []
+        if cur:
+            t = f.tok(cur)
+            hov = self.fight_square(pygame.mouse.get_pos()) if pygame.mouse.get_focused() else None
+            if hov and hov != (t['X'], t['Y']):                # the fight by mouse: what a click here would do
+                foe = f.b.at(*hov)
+                if foe and foe in f.targets() and not f.acted:
+                    pygame.draw.rect(scr, (230, 90, 70), (ox + hov[0] * cs + 2, oy + hov[1] * cs + 2, cs - 4, cs - 4), 3)
+                elif f.path(*hov) or (f.lamp and hov == tuple(f.lamp) and f.can_light()):
+                    pygame.draw.rect(scr, GOLD, (ox + hov[0] * cs + 2, oy + hov[1] * cs + 2, cs - 4, cs - 4), 1)
+            bits = [('%s: %d of %d moves' % (t['Name'], fight_speed() - f.moved, fight_speed()), None)]
+            if f.targets() and not f.acted:
+                bits.append(('A attack (%s)' % t['Attack'][0], 'attack'))
+            if f.can_light():
+                bits.append(('L light the lamp: it will take a memory [choose which]', 'light'))
+            bits.append(('Space end turn', 'end'))
+            x = fx0 - 8
+            for text, cmd in bits:                             # each order is a word you can click
+                img = self.small.render(text, True, GOLD)
+                if x + img.get_width() > fx0 + cs * 7 + 8 and x > fx0 - 8:      # no room on this row: the next
+                    x, y = fx0 - 8, y + 24
+                scr.blit(img, (x, y))
+                if cmd:
+                    r = pygame.Rect(x - 4, y - 3, img.get_width() + 8, img.get_height() + 6)
+                    pygame.draw.rect(scr, GOLD, r, 1)
+                    self.fight_buttons.append((r, cmd))
+                x += img.get_width() + 22
+
+    def fight_square(self, pos):
+        """The board square under a window point, or None."""
+        if not self.fight_geom or not self.w.fight:
+            return None
+        ox, oy, cs = self.fight_geom
+        x, y = (pos[0] - ox) // cs, (pos[1] - oy) // cs
+        rows = self.w.fight.rows
+        return (x, y) if 0 <= y < len(rows) and 0 <= x < len(rows[0]) and pos[0] >= ox and pos[1] >= oy else None
+
+    def click_fight(self, pos):
+        """The fight by mouse (Doc 16:02; NetRunner): click a foe in reach to attack it, an empty square to walk there,
+        the lamp to light it, your own square or 'end turn' to end the turn. Every click is a key's order."""
+        w, f = self.w, self.w.fight
+        if not f or f.over or not f.hero_turn():
+            return
+        was = f.current()
+        order = next((cmd for r, cmd in self.fight_buttons if r.collidepoint(pos)), None)
+        sq = self.fight_square(pos)
+        me = f.tok(was)
+        if not order and sq:
+            who = f.b.at(*sq)
+            if sq == (me['X'], me['Y']):
+                order = 'end'
+            elif who and f.tok(who)['Side'] != 'party':
+                if f.acted:
+                    return self.say(['%s has struck already this turn.' % me['Name']])
+                if who not in f.targets():
+                    return self.say(['%s is out of reach of %s\'s %s.' % (f.tok(who)['Name'], me['Name'], me['Attack'][0])])
+                self.hero_says(was, 'Order')
+                return self.strike(who)
+            elif f.lamp and sq == tuple(f.lamp):
+                order = 'light' if f.can_light() else None
+                if not order:
+                    return self.say(['%s must stand beside the lamp to say the words.' % me['Name']])
+            elif who:
+                return
+            else:
+                steps = f.path(*sq)
+                if not steps:
+                    return self.say(['No way there.'])
+                for dx, dy in steps:
+                    said = w.fight_do('step', dx, dy)
+                    if said:                                   # out of movement, or something in the way
+                        self.say(said)
+                        break
+                return
+        if order == 'attack':
+            self.hero_says(was, 'Order')
+            self.strike()
+        elif order == 'light':
+            self.say(w.fight_do('light'))
+        elif order == 'end':
+            self.say(w.fight_do('end'))
+            now = w.fight.current() if w.fight and w.fight.hero_turn() else None
+            if now and now != was:
+                self.hero_says(now, 'Select')
+
+    def draw_choose(self):
+        """The lamp's price (bible 4.3): the player picks the line; it is shown, then it is gone."""
+        w = self.w
+        ch = w.price_choices()
+        x, y, wd = 50, 30, W - 100
+        rows = []
+        for i, l in enumerate(ch[:9]):
+            rows += self.wrap('%d  %s%s' % (i + 1, ('%s: ' % l['Who']) if l['Who'] != 'party' else '', l['Text']), self.font, wd - 50)
+        self.box(x, y, wd, 110 + 26 * len(rows))
+        self.screen.blit(self.big.render('THE PRICE', True, GOLD), (x + 20, y + 14))
+        self.screen.blit(self.small.render(('There is only one thing it can take.' if len(ch) == 1 else
+                                            'The lamp takes one thing you remember. Pick it gladly and it hurts less. It is shown once, then gone.'), True, INK), (x + 20, y + 46))
+        yy = y + 76
+        self.price_rects = []
+        hover = pygame.mouse.get_pos() if pygame.mouse.get_focused() else (-1, -1)
+        for i, l in enumerate(ch[:9]):                             # the same rows, one choice at a time, so each can be clicked
+            mine = self.wrap('%d  %s%s' % (i + 1, ('%s: ' % l['Who']) if l['Who'] != 'party' else '', l['Text']), self.font, wd - 50)
+            r = pygame.Rect(x + 12, yy - 2, wd - 24, 26 * len(mine))
+            for row in mine:
+                self.screen.blit(self.font.render(row, True, (255, 232, 170) if r.collidepoint(hover) else GOLD), (x + 20, yy))
+                yy += 26
+            self.price_rects.append((r, i))
+
+    def draw_journal(self):
+        w = self.w
+        x, y, wd = 60, 30, W - 120
+        lines = []
+        for l in w.journal.lines:
+            lines.append(('%s: ' % l['Who'] if l['Who'] != 'party' else '') + (l['Text'] if not l['Gone'] else '. . .  (something here is gone)'))
+        self.box(x, y, wd, min(60 + 22 * len(lines), ROWS * TS - 40))
+        self.screen.blit(self.big.render('THE JOURNAL', True, GOLD), (x + 20, y + 12))
+        yy = y + 44
+        for l in lines[-22:]:
+            self.screen.blit(self.small.render(l, True, INK), (x + 20, yy))
+            yy += 22
+
+    def draw_life(self):
+        """One hero's life so far (NL 0.5.0): the face, the sheet in a line, the threads, and what they have done."""
+        w = self.w
+        h = w.party[self.life_open % len(w.party)]
+        x, y, wd, ht = 40, 24, W - 80, ROWS * TS - 48
+        self.box(x, y, wd, ht)
+        scr = self.screen
+        for i, o in enumerate(w.party):                       # the four along the top; the open one in gold
+            fx = x + 20 + i * 64
+            scr.blit(face(o, 48), (fx, y + 14))
+            pygame.draw.rect(scr, GOLD if o is h else (70, 66, 60), (fx, y + 14, 48, 48), 2 if o is h else 1)
+        scr.blit(self.big.render(h['Name'] + ': a life so far.', True, GOLD), (x + 290, y + 22))
+        scr.blit(face(h, 160), (x + 20, y + 78))
+        pygame.draw.rect(scr, GOLD, (x + 20, y + 78, 160, 160), 2)
+        ab = h['Abilities']
+        left = ['Level %d %s %s' % (h['Level'], h['Species'], h['Class']), '%d of %d hit points' % (h['Hp'], h['MaxHp']),
+                '  '.join('%s %d' % (k, ab[k]) for k in list(ab)[:3]), '  '.join('%s %d' % (k, ab[k]) for k in list(ab)[3:]),
+                'Skilled: ' + ', '.join(h['Skills']), 'In a fight: ' + h['Stance'],
+                'Memories kept: %d' % w.journal.memories(h['Name'])]
+        yy = y + 248
+        for l in left:
+            for ll in self.wrap(l, self.small, 200):
+                scr.blit(self.small.render(ll, True, INK), (x + 20, yy))
+                yy += 20
+        rx, ry, rw = x + 210, y + 78, wd - 230
+        thr = h.get('Threads') or {}
+        for k in ('person', 'place', 'promise'):
+            if thr.get(k):
+                for j, ll in enumerate(self.wrap('%s: %s' % (k.title(), thr[k]), self.small, rw)):
+                    scr.blit(self.small.render(ll, True, DIM), (rx, ry))
+                    ry += 19
+        ry += 8
+        scr.blit(self.font.render('What they have done', True, GOLD), (rx, ry))
+        ry += 30
+        lines = sum((self.wrap('- ' + t, self.small, rw) for t in (h.get('Life') or ['Nothing yet worth the ink. Give it a day.'])), [])
+        room = max(1, (y + ht - 34 - ry) // 20)
+        for ll in lines[-room:]:
+            scr.blit(self.small.render(ll, True, INK), (rx, ry))
+            ry += 20
+        scr.blit(self.small.render('Left and Right  the next hero     L or Esc  close', True, DIM), (x + 20, y + ht - 26))
+
+
+
+def save(w):
+    os.makedirs(os.path.dirname(SAVE), exist_ok=True)
+    keep = {k: getattr(w, k) for k in ('map_id', 'x', 'y', 'facing', 'flags', 'played', 'items', 'steps', 'since_send', 'sends', 'dark_on', 'scene', 'talking', 'over', 'last_journal', 'style', 'own_dice')}
+    keep['party'] = w.party
+    keep['journal'] = {'lines': w.journal.lines, 'unnoticed': w.journal.unnoticed, 'next': w.journal._next}
+    keep['heard'] = {k: sorted(v) for k, v in w.__dict__.get('_heard', {}).items()}
+    with open(SAVE, 'w', encoding='utf-8') as h:
+        json.dump(keep, h, indent=1)
+
+
+def load(w):
+    if not os.path.exists(SAVE):
+        return False
+    with open(SAVE, encoding='utf-8') as h:
+        d = json.load(h)
+    for k, v in d.items():
+        if k not in ('party', 'journal', 'heard'):
+            setattr(w, k, v)
+    w.party = d['party']
+    w.journal.lines, w.journal.unnoticed, w.journal._next = d['journal']['lines'], d['journal']['unnoticed'], d['journal']['next']
+    w._heard = {k: set(v) for k, v in d.get('heard', {}).items()}
+    w._light_cache = {}
+    rules.STYLE = getattr(w, 'style', 'thick')
+    return True
+
+
+WALK_EVERY = 4                            # frames between the steps of a clicked walk (30 a second: about 7 steps a second)
+DIRS_XY = {'N': (0, -1), 'S': (0, 1), 'E': (1, 0), 'W': (-1, 0)}
+KEYS = {pygame.K_UP: 'N', pygame.K_w: 'N', pygame.K_DOWN: 'S', pygame.K_s: 'S', pygame.K_LEFT: 'W', pygame.K_a: 'W', pygame.K_RIGHT: 'E', pygame.K_d: 'E'}
+
+
+def handle_setup(v, ev):
+    """The start screens: welcome, how to play, who rolls, then the four heroes (NL 0.3.0, the house rule)."""
+    st = v.setup
+    step = st['Step']
+    if ev.key == pygame.K_ESCAPE:
+        order = ['welcome', 'style', 'dice', 'seats']
+        if step == 'welcome':
+            return False
+        if step == 'seats' and st['Seat'] > 0:
+            st['Seat'] -= 1
+        else:
+            st['Step'] = order[order.index(step) - 1]
+        return True
+    if step == 'welcome':
+        if ev.key in (pygame.K_RETURN, pygame.K_SPACE):
+            st['Step'] = 'style'
+    elif step in ('style', 'dice'):
+        keys = [k for k, _, _ in looks.STYLES] if step == 'style' else [k for k, _ in looks.DICE]
+        field = 'Style' if step == 'style' else 'Dice'
+        if ev.key in (pygame.K_UP, pygame.K_DOWN):
+            st[field] = looks.cycle(keys, st[field], -1 if ev.key == pygame.K_UP else 1)
+        elif pygame.K_1 <= ev.key < pygame.K_1 + len(keys):
+            st[field] = keys[ev.key - pygame.K_1]
+        elif ev.key in (pygame.K_RETURN, pygame.K_SPACE):
+            st['Step'] = 'dice' if step == 'style' else 'seats'
+    else:
+        rows = looks.SEAT_ROWS + ['Next']
+        row = rows[st['Row']]
+        seat = st['Seats'][st['Seat']]
+
+        def onward():
+            if st['Seat'] < 3:
+                st['Seat'] += 1
+                st['Row'] = 0
+            else:
+                v.w = world.World(heroes=looks.build_party(st), style=st['Style'], own_dice=(st['Dice'] == 'mine'))
+                v.setup = None
+                v.msgs = []
+        if ev.key == pygame.K_UP:
+            st['Row'] = (st['Row'] - 1) % len(rows)
+        elif ev.key == pygame.K_DOWN:
+            st['Row'] = (st['Row'] + 1) % len(rows)
+        elif ev.key == pygame.K_TAB:
+            onward()
+        elif ev.key == pygame.K_RETURN:
+            if row == 'Next':
+                onward()
+            else:
+                st['Row'] = (st['Row'] + 1) % len(rows)
+        elif row == 'Name':
+            if ev.key == pygame.K_BACKSPACE:
+                seat['Name'] = seat['Name'][:-1]
+            elif ev.unicode and (ev.unicode.isalpha() or ev.unicode in " '-") and len(seat['Name']) < 14:
+                seat['Name'] += ev.unicode
+        elif ev.key in (pygame.K_LEFT, pygame.K_RIGHT) and row != 'Next':
+            looks.change(st, row, -1 if ev.key == pygame.K_LEFT else 1, looks.portraits(), v.voice_list())
+            if row == 'Voice':
+                spec = next(s3 for s3 in looks.party.READY if s3['Name'] == seat['Ready'])
+                v.try_voice(seat, spec['First'])
+    return True
+
+
+def pick_reply(v, w, i):
+    """Reply i of the scene on screen, by key or by click: her own d20 first if she rolls her own."""
+    if i >= len(w.replies()):
+        return
+    ck = w.reply_check(i) if w.own_dice else None
+    if ck:
+        v.ask_die, v.typed = {'I': i, 'Check': ck}, ''
+    else:
+        v.say(w.pick(i))
+        if w.scene and w.scene.get('Hero'):
+            v.hero_says(w.scene['Hero'], 'Order')            # the one who stepped forward answers in their voice
+
+
+def handle_click(v, pos):
+    """The left mouse button (NetRunner, click to move): a reply in a scene, 'go on', or a tile to walk to."""
+    w = v.w
+    if v.setup or v.ask_die or w.talking or v.journal_open or v.life_open is not None:
+        return
+    if w.scene:
+        if w.scene['Stage'] == 'fight':
+            return v.click_fight(pos)
+        if w.scene['Stage'] == 'choose':
+            for rect, i in v.price_rects:
+                if rect.collidepoint(pos):
+                    return v.say(w.choose_price(i))
+            return
+        if w.scene['Stage'] == 'pick':
+            for rect, i in v.reply_rects:
+                if rect.collidepoint(pos):
+                    return pick_reply(v, w, i)
+        elif w.scene['Stage'] == 'after':
+            v.say(w.go_on())
+        return
+    v.say(v.click_map(pos))
+
+
+def handle(v, w, ev):
+    if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
+        handle_click(v, ev.pos)
+        return True
+    if ev.type != pygame.KEYDOWN:
+        return True
+    v.stop_walk()                                            # any key ends a clicked walk
+    if v.setup:
+        return handle_setup(v, ev)
+    w = v.w
+    if v.ask_die:                                            # NL 0.3.0: the player's own d20 for a story check
+        if ev.key == pygame.K_RETURN:
+            if v.typed.strip().isdigit() and 1 <= int(v.typed) <= 20:
+                rules.OWN_D20.append(int(v.typed))
+            i, v.ask_die, v.typed = v.ask_die['I'], None, ''
+            v.say(w.pick(i))
+        elif ev.key == pygame.K_ESCAPE:
+            v.ask_die, v.typed = None, ''
+        elif ev.key == pygame.K_BACKSPACE:
+            v.typed = v.typed[:-1]
+        elif ev.unicode and ev.unicode.isdigit() and len(v.typed) < 2:
+            v.typed += ev.unicode
+        return True
+    if w.talking:
+        if ev.key == pygame.K_RETURN:
+            if v.typed.strip():
+                v.say(['> ' + v.typed.upper()] + w.ask(v.typed))
+            v.typed = ''
+        elif ev.key == pygame.K_ESCAPE:
+            v.say(w.ask('BYE'))
+        elif ev.key == pygame.K_BACKSPACE:
+            v.typed = v.typed[:-1]
+        elif ev.unicode and ev.unicode.isalpha() and len(v.typed) < 20:
+            v.typed += ev.unicode
+        return True
+    if ev.key == pygame.K_ESCAPE:
+        if v.journal_open or v.life_open is not None:
+            v.journal_open, v.life_open = False, None
+            return True
+        return False
+    if w.scene and w.scene['Stage'] == 'fight':
+        moves = {pygame.K_UP: (0, -1), pygame.K_w: (0, -1), pygame.K_DOWN: (0, 1), pygame.K_s: (0, 1), pygame.K_LEFT: (-1, 0),
+                 pygame.K_RIGHT: (1, 0), pygame.K_d: (1, 0)}
+        was = w.fight.current() if w.fight and w.fight.hero_turn() else None
+        if ev.key in moves:
+            v.say(w.fight_do('step', *moves[ev.key]))
+        elif ev.key == pygame.K_a:
+            v.hero_says(was, 'Order')
+            v.strike()
+        elif ev.key == pygame.K_l:
+            v.say(w.fight_do('light'))
+        elif ev.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_e):
+            v.say(w.fight_do('end'))
+            now = w.fight.current() if w.fight and w.fight.hero_turn() else None
+            if now and now != was:
+                v.hero_says(now, 'Select')                   # Shakespeare 12-07: the hero whose turn begins answers
+        return True
+    if w.scene and w.scene['Stage'] == 'choose':
+        if pygame.K_1 <= ev.key <= pygame.K_9:
+            v.say(w.choose_price(ev.key - pygame.K_1))
+        return True
+    if w.scene:
+        if w.scene['Stage'] == 'pick' and pygame.K_1 <= ev.key <= pygame.K_9:
+            pick_reply(v, w, ev.key - pygame.K_1)
+        elif w.scene['Stage'] == 'after' and ev.key in (pygame.K_SPACE, pygame.K_RETURN):
+            v.say(w.go_on())
+        return True
+    if v.life_open is not None and ev.key in (pygame.K_LEFT, pygame.K_RIGHT, pygame.K_TAB):
+        v.life_open = (v.life_open + (-1 if ev.key == pygame.K_LEFT else 1)) % len(w.party)
+        return True
+    if v.life_open is not None and ev.key in KEYS:
+        return True
+    if ev.key in KEYS:
+        v.say(w.step(KEYS[ev.key]))
+    elif ev.key == pygame.K_t:
+        p = w.next_to()
+        v.say(w.talk_start(p) if p else ['Nobody is close enough to talk to.'])
+    elif v.life_open is not None and ev.key in (pygame.K_LEFT, pygame.K_RIGHT, pygame.K_TAB):
+        v.life_open = (v.life_open + (-1 if ev.key == pygame.K_LEFT else 1)) % len(w.party)
+    elif ev.key == pygame.K_l:
+        v.life_open, v.journal_open = (None if v.life_open is not None else 0), False
+    elif ev.key == pygame.K_j:
+        v.journal_open, v.life_open = not v.journal_open, None
+    elif ev.key == pygame.K_F5:
+        if w.fight or (w.scene and w.scene.get('Stage') == 'choose'):
+            v.say(['Not in the middle of this. Save when it is over.'])
+        else:
+            save(w)
+            v.say(['Saved.'])
+    elif ev.key == pygame.K_F9:
+        v.say(['Loaded.'] if load(w) else ['No save yet.'])
+    return True
+
+
+def main():
+    pygame.init()
+    pygame.display.set_caption('The Ninth Lamp')
+    screen = pygame.display.set_mode((W, H))
+    v = View(screen, world.World())
+    v.setup = looks.new_setup()                              # the house rule: welcome, how to play, who rolls, your heroes
+    clock = pygame.time.Clock()
+    run = True
+    while run:
+        for ev in pygame.event.get():
+            if ev.type == pygame.QUIT:
+                run = False
+            else:
+                run = handle(v, v.w, ev) and run
+        v.walk_tick()
+        v.draw()
+        clock.tick(30)
+    pygame.quit()
+
+
+def shots(folder):
+    """Plays chapter 1 by itself (first reply each time, walking east) and saves what it saw."""
+    os.makedirs(folder, exist_ok=True)
+    pygame.init()
+    screen = pygame.display.set_mode((W, H))
+    w = world.World(seed=3)
+    v = View(screen, w)
+    n = [0]
+
+    def snap(name):
+        v.draw()
+        pygame.image.save(screen, os.path.join(folder, '%02d_%s.png' % (n[0], name)))
+        n[0] += 1
+
+    snap('scene1')
+    seen = set()
+    for _ in range(400):
+        if w.over:
+            break
+        if w.scene and w.scene['Stage'] == 'fight':
+            if 'fight' not in seen:
+                seen.add('fight')
+                snap('fight_start')
+            v.say(w.auto('lamp'))
+            if w.scene and w.scene['Stage'] != 'fight':
+                snap('fight_end')
+            continue
+        if w.scene and w.scene['Stage'] == 'choose':
+            snap('price')
+            v.say(w.choose_price(0))
+            continue
+        if w.scene:
+            sid = w.scene['Id']
+            if w.scene['Stage'] == 'pick':
+                v.say(w.pick(0))
+                if sid not in seen and sid in ('ch01:s04', 'ch01:s07', 'ch01:s11'):
+                    snap(sid.replace(':', '_') + '_after')
+                seen.add(sid)
+            else:
+                v.say(w.go_on())
+            continue
+        if w.map_id == 'wickmere':
+            d = 'E' if w.y == 8 else ('S' if w.y < 8 else 'N')
+        elif w.map_id == 'overworld':
+            d = 'E'
+            if w.x in (8, 30, 40, 50) and 'road%d' % w.x not in seen:
+                seen.add('road%d' % w.x)
+                snap('road_%d' % w.x)
+        else:
+            # Aldersford: to the green and the lamp
+            d = 'E' if w.x < 10 else ('N' if w.y > 6 else 'E')
+            if 'ald' not in seen:
+                seen.add('ald')
+                snap('aldersford')
+        if w.talking:
+            w.ask('BYE')
+        v.say(w.step(d))
+    snap('end')
+    w2 = world.World(seed=3)
+    v.w = w2
+    w2.scene = None
+    w2.x, w2.y = 9, 9
+    v.say(w2.talk_start(w2.people()[0][0]) + ['> NAME'] + w2.ask('NAME') + ['> LAMP'] + w2.ask('LAMP'))
+    v.typed = 'price'
+    snap('talk_oswin')
+    pygame.quit()
+    return n[0]
+
+
+if __name__ == '__main__':
+    if '--shots' in sys.argv:
+        print('shots:', shots(sys.argv[sys.argv.index('--shots') + 1]))
+    else:
+        main()

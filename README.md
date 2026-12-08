@@ -1,24 +1,16 @@
-# SSGMS: Simulacrum Studios GM Suite
+# The Dragon Lair
 
-Open `SSGMS_Start.html`. Every tool is one offline HTML file and links from there. (As of 2026-12-07, 20:00 PT.)
+Michael Knight's games and game tools, made with his Claude team (Simulacrum Studios). Own words, own worlds.
 
-## For the DM
-- `SSGMS_DM_Shield.html`: combat tracker, offline beasts, the Focus tray, notes, campaign tools.
-- `SSGMS_Map_Forge.html`: square-grid dungeons and buildings, hex towns and worlds, a whole module with its player scroll in one step, campaigns.
-- `SSGMS_Journey_Forge.html`: adventures above ground, travel, weather, meetings, people, beasts (Gandor).
-- `SSGMS_Campaign_Tracker.html`: runs the living campaign day by day.
-- `SSGMS_Campaign_Forge.html`: the first world and book generator.
-- `SSGMS_Table.html` with `Start-Table.cmd` and `ssgms_table.py`: the DM's computer as a table server for players' phones and a TV (Gandor; read `docs\TABLE-NOTES.md`).
+| Folder | What it is | How to run it |
+|---|---|---|
+| `SSGMS/` | Simulacrum Studios GM Suite: offline DM and player tools (DM Shield, Map Forge, Journey Forge, Campaign Tracker, Party Tracker, Character Forge, Card Forge, Table) | Open `SSGMS/SSGMS_Start.html` in a browser, or the website's SSGMS link |
+| `Starfall/` | Starfall (v0.14.6, SF-65): a Traveller-style trading and starship life sim | Python 3 + Tk: `Play-Starfall.cmd`, or `python -m starfall` |
+| `NinthLamp/` | The Ninth Lamp (v0.5.3): a fantasy campaign on the 5.2 rules, chapter 1 | Python 3 + pygame: `Play-NinthLamp.cmd` |
+| `AlteredHorizon/` | Altered Horizon (AH-9, v0.0.9): a cyberpunk runner's nights, jobs and net runs | Python 3 + pygame: `Play-AlteredHorizon.cmd` |
+| `SplitHorizon/` | Split Horizon 2 (SH2-31, v4.0.0): the netrunner game that came first | Python 3: see `SplitHorizon/README` |
+| `Ashfall/` | Ashfall (v1.9.61): a post-collapse wasteland sim | Python 3 + Tk: `Play-Ashfall.cmd`. The spoken voices (Piper) are not included; the game runs without them |
 
-## For players
-- `SSGMS_Character_Forge.html`: make a character.
-- `SSGMS_Party_Tracker.html`: the party's sheets; Look Up Anything; Cards.
-- `SSGMS_Card_Forge.html`: spell, item and attack cards from a character (Gandor).
-- `SSGMS_Player_Scroll*.html` and the four `<Name>_Tracker.html` files: handouts and single-character sheets for the sample party.
+The games are desktop programs: they do not run in a web browser. Download the repository (Code, Download ZIP) and run the one you want.
 
-## Folders
-- `docs\`: Gandor's review, rulings and sims, the walkthrough, the campaign-file proposal, the generator catalogue.
-- `_Delete\`: superseded files and leftovers, kept for the owner to review and delete. Nothing in it is used.
-
-## Not checked
-None of this has been run by hand in a real browser on Windows. Script-tested in headless Chromium.
+Development happens on the owner's PC; this repository is a published copy, updated by hand.

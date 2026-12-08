@@ -1,0 +1,251 @@
+{
+ "Prefix": "wsb",
+ "Title": "Dry Socks",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "wsb-c1-s01",
+   "Act": 0,
+   "Module": "wsb",
+   "Title": "The planks",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "Between the capsule hotel and the noodle stand there are nine planks over the water. This morning there are six.",
+    "A kid with a bag of somebody's shopping is standing at the first gap, working it out.",
+    "sYn3rgy> Three planks. Not stolen for the wood. Stolen so somebody has to pay to cross."
+   ],
+   "Choices": [
+    {
+     "Text": "Find out who took them.",
+     "Next": "wsb-c1-s02",
+     "Effects": {
+      "flags": [
+       "wsb-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Carry the kid across.",
+     "Next": "wsb-c1-s04",
+     "Effects": {
+      "humanity": 2,
+      "flags": [
+       "wsb-carried",
+       "wsb-done"
+      ]
+     }
+    },
+    {
+     "Text": "Not your planks.",
+     "Next": "wsb-c1-s05",
+     "Effects": {
+      "humanity": -1,
+      "flags": [
+       "wsb-walked",
+       "wsb-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 20
+  },
+  {
+   "Id": "wsb-c1-s02",
+   "Act": 0,
+   "Module": "wsb",
+   "Title": "The toll",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Two blocks down, the three planks are a toll bridge. A man you do not know",
+    "is charging 5 credits a crossing and calling it maintenance.",
+    "He is not Washline. Washline would have charged 10 and fixed the planks."
+   ],
+   "Choices": [
+    {
+     "Text": "Pay the 5 and walk on.",
+     "Next": "wsb-c1-s05",
+     "Effects": {
+      "credits": -5,
+      "flags": [
+       "wsb-walked",
+       "wsb-done"
+      ]
+     }
+    },
+    {
+     "Text": "Tell Dredge.",
+     "Next": "wsb-c1-s03",
+     "Effects": {
+      "flags": [
+       "wsb-told-dredge"
+      ]
+     }
+    },
+    {
+     "Text": "Take the planks back yourself, tonight.",
+     "Next": "wsb-c1-s03",
+     "Effects": {
+      "flags": [
+       "wsb-yourself"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 31
+  },
+  {
+   "Id": "wsb-c1-s03",
+   "Act": 0,
+   "Module": "wsb",
+   "Title": "Nine again",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Dredge sends two of Tideworks with a crowbar and no conversation. By noon there are nine planks and no toll.",
+    "DREDGE> He was not ours. Now he is nobody's. You did right to say."
+   ],
+   "Choices": [
+    {
+     "Text": "Say nothing more.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "rep": {
+       "washline": 5
+      },
+      "flags": [
+       "wsb-done",
+       "wsb-planks-back"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 41
+  },
+  {
+   "Id": "wsb-c1-s04",
+   "Act": 0,
+   "Module": "wsb",
+   "Title": "Across",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The kid weighs nothing and the shopping weighs a great deal. On the far",
+    "side the kid says thanks without looking up and runs.",
+    "sYn3rgy> Dry socks. That is the whole of what you did, and it is not nothing."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 48
+  },
+  {
+   "Id": "wsb-c1-s05",
+   "Act": 0,
+   "Module": "wsb",
+   "Title": "Walked",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The kid finds a way round. The kid always does. That is not the point and you know it."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 56
+  },
+  {
+   "Id": "wsb-c1-s06",
+   "Act": 0,
+   "Module": "wsb",
+   "Title": "Yourself",
+   "Chapter": 0,
+   "Trigger": "flag:wsb-yourself",
+   "Text": [
+    "At 02:00 the toll man is asleep in a chair. The planks are heavy, wet, and loud."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "wsb-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 62
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "wsb-e01",
+   "Reuse": "",
+   "Kind": "chase",
+   "Tier": "1",
+   "Ice": [],
+   "Objective": "get three planks two blocks without waking him",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "wsb-caught"
+    ]
+   },
+   "Reward": {
+    "xp": 20,
+    "rep": {
+     "washline": 3
+    },
+    "flags": [
+     "wsb-planks-back",
+     "wsb-done"
+    ]
+   },
+   "Note": "jackless; the only encounter in the Wash where sYn3rgy is no help and says so: \"I cannot carry a plank. Mind the third one.\"",
+   "Scene": "wsb-c1-s06",
+   "Line": 66
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

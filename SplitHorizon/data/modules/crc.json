@@ -1,0 +1,234 @@
+{
+ "Prefix": "crc",
+ "Title": "The Second Policy",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "crc-c1-s01",
+   "Act": 0,
+   "Module": "crc",
+   "Title": "Two cards",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "A diver at the walk-in counter has two Brightwater cards. The nurse is holding both and not giving either back.",
+    "DIVER> One is mine. One was my brother's. He is in the rows. The premium is still being taken out of my pay.",
+    "sYn3rgy> Clause 19. The policy outlives the person and the person outlives the policy. Everybody pays."
+   ],
+   "Choices": [
+    {
+     "Text": "Offer to look at the account.",
+     "Next": "crc-c1-s02",
+     "Effects": {
+      "rep": {
+       "washline": 1
+      },
+      "flags": [
+       "crc-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Not your business.",
+     "Next": "crc-c1-s04",
+     "Effects": {
+      "humanity": -1,
+      "flags": [
+       "crc-walked",
+       "crc-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 19
+  },
+  {
+   "Id": "crc-c1-s02",
+   "Act": 0,
+   "Module": "crc",
+   "Title": "Claims",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The claims host is slow on purpose. Every screen asks if you are sure."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "crc-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 29
+  },
+  {
+   "Id": "crc-c1-s03",
+   "Act": 0,
+   "Module": "crc",
+   "Title": "The row",
+   "Chapter": 0,
+   "Trigger": "encounter-done:crc-e01",
+   "Text": [
+    "The brother's policy is active. The restore point is dated three weeks ago. Somebody has been restoring him.",
+    "sYn3rgy> That is a licence, not a resurrection. Read the counterparty. It is Tessellate."
+   ],
+   "Choices": [
+    {
+     "Text": "Stop the premium. Say nothing about the rest.",
+     "Next": "crc-c1-s05",
+     "Effects": {
+      "humanity": 1,
+      "rep": {
+       "washline": 4
+      },
+      "flags": [
+       "crc-stopped"
+      ]
+     }
+    },
+    {
+     "Text": "Stop the premium and tell the diver.",
+     "Next": "crc-c1-s05",
+     "Effects": {
+      "humanity": 2,
+      "rep": {
+       "washline": 6,
+       "brightwater": -4
+      },
+      "flags": [
+       "crc-stopped",
+       "crc-told-him"
+      ]
+     }
+    },
+    {
+     "Text": "Leave it running. Copy the row address for the Commons.",
+     "Next": "crc-c1-s05",
+     "Effects": {
+      "humanity": -2,
+      "rep": {
+       "commons": 4,
+       "washline": -3
+      },
+      "flags": [
+       "crc-copied"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 34
+  },
+  {
+   "Id": "crc-c1-s04",
+   "Act": 0,
+   "Module": "crc",
+   "Title": "Not your business",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The diver gets one card back. The nurse keeps the other. Nobody says which."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 44
+  },
+  {
+   "Id": "crc-c1-s05",
+   "Act": 0,
+   "Module": "crc",
+   "Title": "One card",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "DIVER> It stopped. The pay slip says so. He would have hated the paperwork.",
+    "He gives you the second card. It has a photograph on it. It does not look like anybody in particular."
+   ],
+   "Choices": [
+    {
+     "Text": "Keep the card.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "flags": [
+       "crc-done",
+       "crc-has-card"
+      ]
+     }
+    },
+    {
+     "Text": "Give it back.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "humanity": 1,
+      "flags": [
+       "crc-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 50
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "crc-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Barrier logic",
+    "Tracer"
+   ],
+   "Objective": "stop the brother's premium",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "crc-traced"
+    ]
+   },
+   "Reward": {
+    "xp": 30,
+    "flags": [
+     "crc-in"
+    ]
+   },
+   "Note": "five nodes; the Tracer is on the exit, not the entry",
+   "Scene": "crc-c1-s02",
+   "Line": 32
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

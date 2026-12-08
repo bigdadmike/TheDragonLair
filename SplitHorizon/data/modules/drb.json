@@ -1,0 +1,209 @@
+{
+ "Prefix": "drb",
+ "Title": "Bring Your Own Fan",
+ "MinAct": 2,
+ "Entry": "rank:commons>=Known",
+ "EntryRaw": "rank:commons>=Known",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "drb-c1-s01",
+   "Act": 0,
+   "Module": "drb",
+   "Title": "Row seven",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "Row seven is hot enough to smell. Spare is fanning a rack with a clipboard.",
+    "SPARE> Aurelian meters this feed. They think it is a billing error. In a week they send a person."
+   ],
+   "Choices": [
+    {
+     "Text": "Offer to fix the meter.",
+     "Next": "drb-c1-s02",
+     "Effects": {
+      "flags": [
+       "drb-meter"
+      ]
+     }
+    },
+    {
+     "Text": "Offer to fix the heat.",
+     "Next": "drb-c1-s03",
+     "Effects": {
+      "flags": [
+       "drb-heat"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 17
+  },
+  {
+   "Id": "drb-c1-s02",
+   "Act": 0,
+   "Module": "drb",
+   "Title": "The billing host",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Aurelian's billing host is polite and slow. The Racks are one line item: \"unallocated, legacy\"."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "drb-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 26
+  },
+  {
+   "Id": "drb-c1-s03",
+   "Act": 0,
+   "Module": "drb",
+   "Title": "The fan",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "You carry a pump-room fan down three flights. It starts on the third try.",
+    "sYn3rgy> Third try. That is in the specification, if you read far enough."
+   ],
+   "Choices": [
+    {
+     "Text": "Wire it to the Racks' own power.",
+     "Next": "drb-c1-s04",
+     "Effects": {
+      "credits": -200,
+      "rep": {
+       "commons": 3
+      },
+      "flags": [
+       "drb-fan-in"
+      ]
+     }
+    },
+    {
+     "Text": "Wire it to Aurelian's feed. They are paying anyway.",
+     "Next": "drb-c1-s04",
+     "Effects": {
+      "heat": 1,
+      "rep": {
+       "aurelian": -3,
+       "commons": 2
+      },
+      "flags": [
+       "drb-fan-in"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 31
+  },
+  {
+   "Id": "drb-c1-s04",
+   "Act": 0,
+   "Module": "drb",
+   "Title": "Cooler",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Row seven drops four degrees. Spare writes it on the clipboard.",
+    "SPARE> Row seven owes you. I will tell it."
+   ],
+   "Choices": [
+    {
+     "Text": "Done.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "flags": [
+       "drb-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 39
+  },
+  {
+   "Id": "drb-c1-s05",
+   "Act": 0,
+   "Module": "drb",
+   "Title": "A billing error, corrected",
+   "Chapter": 0,
+   "Trigger": "encounter-done:drb-e01",
+   "Text": [
+    "The line item now reads \"decommissioned\". The meter keeps counting. Nobody is sent the bill.",
+    "sYn3rgy> You closed a ticket in Aurelian's name. They will give somebody a bonus for it."
+   ],
+   "Choices": [
+    {
+     "Text": "Done.",
+     "Next": "",
+     "Effects": {
+      "xp": 20,
+      "rep": {
+       "aurelian": 5,
+       "commons": 3
+      },
+      "flags": [
+       "drb-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 46
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "drb-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Barrier logic",
+    "Sentry brute"
+   ],
+   "Objective": "edit the legacy line item",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "drb-meter-noticed"
+    ]
+   },
+   "Reward": {
+    "xp": 30,
+    "flags": [
+     "drb-meter-fixed"
+    ]
+   },
+   "Note": "jackless, five nodes",
+   "Scene": "drb-c1-s02",
+   "Line": 29
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

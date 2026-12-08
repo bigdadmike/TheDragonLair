@@ -1,0 +1,225 @@
+{
+ "Prefix": "spc",
+ "Title": "The Generator Test",
+ "MinAct": 2,
+ "Entry": "rank:aurelian>=Known or rank:authority>=Known",
+ "EntryRaw": "rank:aurelian>=Known or rank:authority>=Known",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "spc-c1-s01",
+   "Act": 0,
+   "Module": "spc",
+   "Title": "The engineer",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "An Aurelian engineer in the lobby at 01:30 with a tablet and the face of someone who has lost an argument upstairs.",
+    "ENGINEER> The generator test can run on the Spires' own load.",
+    "ENGINEER> It does not need sectors 4 to 9 cut. Somebody wants it to look like it does.",
+    "sYn3rgy> Same plan as the switching host's.",
+    "sYn3rgy> Different building, same signature. This is the person who drafted the second plan and did not dare."
+   ],
+   "Choices": [
+    {
+     "Text": "Help them prove it.",
+     "Next": "spc-c1-s02",
+     "Effects": {
+      "flags": [
+       "spc-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Not your generator.",
+     "Next": "spc-c1-s05",
+     "Effects": {
+      "humanity": -1,
+      "flags": [
+       "spc-walked",
+       "spc-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "spc-c1-s02",
+   "Act": 0,
+   "Module": "spc",
+   "Title": "The load host",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The building's load host knows what every floor draws.",
+    "It also knows which floors are empty at 02:00, which is most of them."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "spc-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 30
+  },
+  {
+   "Id": "spc-c1-s03",
+   "Act": 0,
+   "Module": "spc",
+   "Title": "The figures",
+   "Chapter": 0,
+   "Trigger": "encounter-done:spc-e01",
+   "Text": [
+    "The Spires draw less at 02:00 than one pump station.",
+    "The test could run on floors 30 to 40 alone. The engineer already knew; now there is a log line.",
+    "ENGINEER> I can take this upstairs. If I take it upstairs with my name on it, I am looking for work by Friday."
+   ],
+   "Choices": [
+    {
+     "Text": "Put your handle on it instead.",
+     "Next": "spc-c1-s04",
+     "Effects": {
+      "heat": 2,
+      "humanity": 2,
+      "rep": {
+       "aurelian": -4,
+       "washline": 6
+      },
+      "flags": [
+       "spc-your-name"
+      ]
+     }
+    },
+    {
+     "Text": "Put nobody's name on it. Leave it in the right inbox.",
+     "Next": "spc-c1-s04",
+     "Effects": {
+      "rep": {
+       "aurelian": 2,
+       "washline": 3
+      },
+      "flags": [
+       "spc-anonymous"
+      ]
+     }
+    },
+    {
+     "Text": "Give it to the newsnet.",
+     "Next": "spc-c1-s04",
+     "Effects": {
+      "heat": 3,
+      "rep": {
+       "aurelian": -7,
+       "commons": 4
+      },
+      "flags": [
+       "spc-published"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 36
+  },
+  {
+   "Id": "spc-c1-s04",
+   "Act": 0,
+   "Module": "spc",
+   "Title": "Floors 30 to 40",
+   "Chapter": 0,
+   "Trigger": "flag:spc-figures",
+   "Text": [
+    "The test runs on floors 30 to 40. The Wash stays lit. The boardroom's",
+    "lights flicker once, which is the point of a test.",
+    "ENGINEER> It flickered. They noticed. Good."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 20,
+      "flags": [
+       "spc-done",
+       "spc-wash-lit"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 47
+  },
+  {
+   "Id": "spc-c1-s05",
+   "Act": 0,
+   "Module": "spc",
+   "Title": "Not yours",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The test runs as planned. Sectors 4 to 9 are dark from 02:00 to 06:00. The generator works."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 56
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "spc-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Sentry logic",
+    "Tracer"
+   ],
+   "Objective": "pull the real load figures",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "spc-traced"
+    ]
+   },
+   "Reward": {
+    "xp": 30,
+    "flags": [
+     "spc-figures"
+    ]
+   },
+   "Note": "three nodes; the figures are numbers and the log must carry them, not the prose",
+   "Scene": "spc-c1-s02",
+   "Line": 34
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

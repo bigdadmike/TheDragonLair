@@ -1,0 +1,196 @@
+{
+ "Prefix": "rok",
+ "Title": "Rook's Ledger",
+ "MinAct": 3,
+ "MinLevel": 4,
+ "Entry": "act:3",
+ "EntryRaw": "act>=3",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "rok-c1-s01",
+   "Act": 0,
+   "Module": "rok",
+   "Title": "The black book",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "The Undertow. 02:00. Rook is not at his table. Rook is standing, which nobody has seen.",
+    "ROOK> My book is gone. Every loan, every friend, every week. Someone took it to Portside's office. Bring it back.",
+    "ROOK> Do this and we are friends in the way that matters."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the job.",
+     "Next": "rok-c1-s02",
+     "Effects": {
+      "flags": [
+       "rok-on-it"
+      ]
+     }
+    },
+    {
+     "Text": "Ask what is in it about you.",
+     "Next": "rok-c1-s02",
+     "Effects": {
+      "xp": 10,
+      "flags": [
+       "rok-on-it",
+       "rok-asked"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  },
+  {
+   "Id": "rok-c1-s02",
+   "Act": 0,
+   "Module": "rok",
+   "Title": "Portside's office system",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Portside Leisure's office system sits behind the fish market.",
+    "Somebody scanned Rook's book into it, page by page, and left the scanner on."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "rok-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  },
+  {
+   "Id": "rok-c1-s03",
+   "Act": 0,
+   "Module": "rok",
+   "Title": "Every name in Meridian",
+   "Chapter": 0,
+   "Trigger": "encounter-done:rok-e01",
+   "Text": [
+    "The scans are all there. Half the Washline owes Rook.",
+    "So do two council members, a Brightwater claims adjuster, and Mrs. Varga's son.",
+    "sYn3rgy> Whoever holds this owns the Washline. For a while. Until someone takes it from them."
+   ],
+   "Choices": [
+    {
+     "Text": "Bring it back to Rook, untouched.",
+     "Next": "rok-c1-s04",
+     "Effects": {
+      "rep": {
+       "washline": 10
+      },
+      "counters": {
+       "rook-friend": 1
+      },
+      "flags": [
+       "rok-returned"
+      ]
+     }
+    },
+    {
+     "Text": "Delete the debts of the poor before you bring it back.",
+     "Next": "rok-c1-s04",
+     "Effects": {
+      "humanity": 5,
+      "rep": {
+       "commons": 10,
+       "washline": -4
+      },
+      "flags": [
+       "rok-forgave"
+      ]
+     }
+    },
+    {
+     "Text": "Keep the scans. Bring Rook the paper.",
+     "Next": "rok-c1-s04",
+     "Effects": {
+      "xp": 40,
+      "heat": 3,
+      "humanity": -4,
+      "flags": [
+       "rok-kept-scans"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  },
+  {
+   "Id": "rok-c1-s04",
+   "Act": 0,
+   "Module": "rok",
+   "Title": "Friends",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Rook turns the pages slowly, the way a man reads a letter from home.",
+    "ROOK> You read it. Everyone would. What matters is what you did after. I will know, eventually. I always do."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave him with his book.",
+     "Next": "",
+     "Effects": {
+      "xp": 30,
+      "credits": 500,
+      "flags": [
+       "rok-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "rok-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "3",
+   "Ice": [
+    "Barrier logic",
+    "Sentry phantom",
+    "Tracer brute"
+   ],
+   "Objective": "pull the scans of Rook's book",
+   "Fail": {
+    "heat": 3,
+    "flags": [
+     "rok-tripped"
+    ]
+   },
+   "Reward": {
+    "xp": 60,
+    "flags": [
+     "rok-pulled"
+    ]
+   },
+   "Note": "",
+   "Scene": "rok-c1-s02",
+   "Line": 0
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": []
+}

@@ -1,0 +1,287 @@
+{
+ "_about": "Wasteland pass 2 (owner 2026-11-25): who the runner was before the deck. Picked at the start; sets starting skills, money and how the factions see you. Numbers approved by the owner in Gandor's stead. Life paths pass (owner 2026-11-26 00:08: 'the life path they chose should really matter, make 4 more choices also and enhance all of them'): every background now carries Perks that last the whole game (perks.py reads them) and a Contact who texts you.",
+ "Default": "wash",
+ "Backgrounds": [
+  {
+   "Id": "wash",
+   "Name": "Wash kid",
+   "Line": "You grew up in the Wash. Nothing extra, nothing owed.",
+   "Skills": {},
+   "Credits": 0,
+   "Standing": {
+    "washline": 5
+   },
+   "Perks": {
+    "GoodsPct": {
+     "water": 15,
+     "protein": 15,
+     "relief": 15
+    },
+    "StopPct": -3
+   },
+   "PerkText": [
+    "Water filters, synth-protein and relief crates sell 15% higher for you: you know who is short.",
+    "Sniffers on the trade net look past one more Washline face."
+   ],
+   "Contact": "Mother Tally",
+   "Attr": {
+    "BODY": 1,
+    "NERVE": 1
+   }
+  },
+  {
+   "Id": "street",
+   "Name": "Street runner",
+   "Line": "You ran packages and favours on the Commons before you ever ran a host.",
+   "Skills": {
+    "streetwise": 1,
+    "fencing": 1
+   },
+   "Credits": 0,
+   "Standing": {
+    "commons": 10
+   },
+   "Perks": {
+    "FencePct": 10,
+    "TalkBonus": 5,
+    "StopPct": -5
+   },
+   "PerkText": [
+    "10% more for paydata at the fence.",
+    "+5 to talk past trouble on a job.",
+    "Sniffers on the trade net look past you a little more often."
+   ],
+   "Contact": "Barnacle",
+   "Attr": {
+    "REFLEX": 2,
+    "INTUITION": 1,
+    "LOGIC": -1
+   }
+  },
+  {
+   "Id": "corp",
+   "Name": "Ex-corp",
+   "Line": "You had a desk at Halvorsen-Kato until you did not. You kept the suit and some savings.",
+   "Skills": {
+    "negotiation": 1,
+    "planning": 1
+   },
+   "Credits": 400,
+   "Standing": {
+    "halvorsen": 15,
+    "commons": -10
+   },
+   "Perks": {
+    "JobPayPct": 8,
+    "SpecialChance": 10,
+    "ClientPct": {
+     "halvorsen": 10
+    }
+   },
+   "PerkText": [
+    "Job pay +8%: you still invoice like a corp.",
+    "Old colleagues text you special jobs more often.",
+    "Halvorsen-Kato pays you 10% more as a client."
+   ],
+   "Contact": "Ursel Draycott",
+   "Attr": {
+    "PRESENCE": 2,
+    "LOGIC": 1,
+    "BODY": -1
+   }
+  },
+  {
+   "Id": "clinic",
+   "Name": "Clinic Row kid",
+   "Line": "You were raised on Clinic Row, between the queues. You know how bodies and chrome fit.",
+   "Skills": {
+    "endurance": 1,
+    "chromework": 1
+   },
+   "Credits": 0,
+   "Standing": {
+    "brightwater": 10
+   },
+   "Perks": {
+    "ClinicPct": -30,
+    "CrewHeal": 1,
+    "GoodsPct": {
+     "medgel": 15
+    }
+   },
+   "PerkText": [
+    "The clinic bill is 30% lower: they remember you.",
+    "A crew member in the clinic is out a day less.",
+    "Med-gel sells 15% higher for you on the trade net."
+   ],
+   "Contact": "Sister Anwen",
+   "Attr": {
+    "BODY": 1,
+    "TECH": 1,
+    "INTUITION": 1
+   }
+  },
+  {
+   "Id": "tinker",
+   "Name": "Deck tinker",
+   "Line": "You fixed other people's decks in a salvage stall. Yours holds together better than most.",
+   "Skills": {
+    "deckcraft": 1,
+    "lockwork": 1
+   },
+   "Credits": 0,
+   "Integrity": 1,
+   "Standing": {
+    "washline": 10
+   },
+   "Perks": {
+    "RepairPct": -30,
+    "TunePct": -20,
+    "GoodsPct": {
+     "chips": 10,
+     "scrap": 20
+    },
+    "PuzzleHints": 1
+   },
+   "PerkText": [
+    "Deck repairs cost 30% less.",
+    "Tuning a program costs 20% less.",
+    "Chips and scrap sell higher for you.",
+    "One more hint in every ICE puzzle: you have taken worse apart."
+   ],
+   "Contact": "Pell",
+   "Attr": {
+    "TECH": 2,
+    "LOGIC": 1,
+    "PRESENCE": -1
+   }
+  },
+  {
+   "Id": "smuggler",
+   "Name": "Docks smuggler",
+   "Line": "You moved crates off Corvid boats before you moved data. You know which customs officer drinks.",
+   "Skills": {
+    "streetwise": 1,
+    "negotiation": 1
+   },
+   "Credits": 150,
+   "Standing": {
+    "corvid": 10,
+    "authority": -10
+   },
+   "Perks": {
+    "StopPct": -12,
+    "GreyPct": 10,
+    "WarehousePct": -25,
+    "StartWarehouse": "locker"
+   },
+   "PerkText": [
+    "Sniffers stop you 12 points less often.",
+    "Contraband sells 10% higher for you on the grey boards.",
+    "Warehouse rent is 25% less, and you start with a locker."
+   ],
+   "Contact": "Sallow Jack",
+   "Attr": {
+    "NERVE": 2,
+    "INTUITION": 1,
+    "LOGIC": -1
+   }
+  },
+  {
+   "Id": "apprentice",
+   "Name": "Fixer's apprentice",
+   "Line": "You carried Odile's phone for three years. You know everybody's price, including your own.",
+   "Skills": {
+    "negotiation": 2
+   },
+   "Credits": 0,
+   "Standing": {
+    "commons": 5,
+    "washline": 5
+   },
+   "Perks": {
+    "SpecialChance": 25,
+    "JobPayPct": 5,
+    "HaggleRounds": 1
+   },
+   "PerkText": [
+    "Fixers text you special jobs far more often.",
+    "Job pay +5%.",
+    "One more round when you haggle a contract."
+   ],
+   "Contact": "Odile",
+   "Attr": {
+    "PRESENCE": 2,
+    "INTUITION": 1,
+    "BODY": -1
+   }
+  },
+  {
+   "id_note": "",
+   "Id": "ganger",
+   "Name": "Undertow ganger",
+   "Line": "You wore the Undertow's colours at fourteen. You still know who to call and who to never call.",
+   "Skills": {
+    "endurance": 1,
+    "streetwise": 1
+   },
+   "Credits": 0,
+   "Standing": {
+    "authority": -15,
+    "commons": 5
+   },
+   "Heat": 2,
+   "Perks": {
+    "CrewHit": 2,
+    "LoanPct": -2,
+    "TalkBonus": 5,
+    "StreetStart": 10
+   },
+   "PerkText": [
+    "Your crew's Gun shoots +2 better. If the Gun is you, the colours taught you.",
+    "Rook charges you 2 points less interest.",
+    "+5 to talk past trouble: people know the colours.",
+    "You start with street rep 10 (and a little heat)."
+   ],
+   "Contact": "Mother Nine",
+   "Attr": {
+    "BODY": 2,
+    "REFLEX": 1,
+    "PRESENCE": -1,
+    "LOGIC": -1
+   }
+  },
+  {
+   "Id": "dropout",
+   "Name": "Polytechnic dropout",
+   "Line": "Two years of ICE theory at the Polytechnic, then the fees went up. You kept the books and the debt.",
+   "Skills": {
+    "icebreaking": 1,
+    "tracecraft": 1
+   },
+   "Credits": 0,
+   "Debt": 300,
+   "Standing": {
+    "brightwater": 5
+   },
+   "Perks": {
+    "IntelPct": 25,
+    "SchoolPct": -40,
+    "XpPct": 10,
+    "ScanBonus": 2
+   },
+   "PerkText": [
+    "Brokers pay you 25% more for intel: you know what is worth knowing.",
+    "School costs 40% less: the Polytechnic wants you back.",
+    "+10% experience from jobs.",
+    "+2 when a scan looks for traps: the Polytechnic taught you where people hide things."
+   ],
+   "Contact": "Professor Hale",
+   "Attr": {
+    "LOGIC": 3,
+    "BODY": -1,
+    "PRESENCE": -1
+   }
+  }
+ ]
+}

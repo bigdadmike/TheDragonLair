@@ -1,0 +1,263 @@
+{
+ "Prefix": "wsa",
+ "Title": "The Bill",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "wsa-c1-s01",
+   "Act": 0,
+   "Module": "wsa",
+   "Title": "The clerk",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "The capsule hotel, 03:15. The night clerk has your bill and a pump-crew cough.",
+    "CLERK> Four nights. Marrow said you were good for it. Marrow says that about everyone until he does not.",
+    "sYn3rgy> The number is 160. I checked it. He has not padded it. That is rarer than you think."
+   ],
+   "Choices": [
+    {
+     "Text": "Pay the 160.",
+     "Next": "wsa-c1-s04",
+     "Effects": {
+      "credits": -160,
+      "flags": [
+       "wsa-paid",
+       "wsa-done"
+      ]
+     }
+    },
+    {
+     "Text": "Ask if there is work instead.",
+     "Next": "wsa-c1-s02",
+     "Effects": {
+      "flags": [
+       "wsa-asked"
+      ]
+     }
+    },
+    {
+     "Text": "Walk out on it.",
+     "Next": "wsa-c1-s05",
+     "Effects": {
+      "heat": 1,
+      "rep": {
+       "washline": -4
+      },
+      "flags": [
+       "wsa-skipped",
+       "wsa-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 20
+  },
+  {
+   "Id": "wsa-c1-s02",
+   "Act": 0,
+   "Module": "wsa",
+   "Title": "The pump",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "CLERK> Capsule 9 floods every high tide. The sump pump is on a timer nobody can reach. It is on the building's host.",
+    "CLERK> Fix the timer and we are square. Break it and we are not."
+   ],
+   "Choices": [
+    {
+     "Text": "Take it.",
+     "Next": "wsa-c1-s03",
+     "Effects": {
+      "flags": [
+       "wsa-took-it"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 31
+  },
+  {
+   "Id": "wsa-c1-s03",
+   "Act": 0,
+   "Module": "wsa",
+   "Title": "The building host",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The hotel's host is one node and a password on a sticky note behind",
+    "the desk. You do not need the note. You look anyway."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "wsa-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 38
+  },
+  {
+   "Id": "wsa-c1-s04",
+   "Act": 0,
+   "Module": "wsa",
+   "Title": "Square",
+   "Chapter": 0,
+   "Trigger": "flag:wsa-fixed",
+   "Text": [
+    "Capsule 9 is dry at the next tide. The clerk writes PAID across the bill and underlines it twice.",
+    "CLERK> Square. Take 9 if you want it. Nobody else will, out of habit.",
+    "sYn3rgy> You fixed a pump and got a room. In my day that was called a job. It still is."
+   ],
+   "Choices": [
+    {
+     "Text": "Take capsule 9.",
+     "Next": "",
+     "Effects": {
+      "xp": 10,
+      "rep": {
+       "washline": 3
+      },
+      "flags": [
+       "wsa-done",
+       "wsa-capsule-nine"
+      ]
+     }
+    },
+    {
+     "Text": "Keep your old one.",
+     "Next": "",
+     "Effects": {
+      "xp": 10,
+      "rep": {
+       "washline": 2
+      },
+      "flags": [
+       "wsa-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 44
+  },
+  {
+   "Id": "wsa-c1-s05",
+   "Act": 0,
+   "Module": "wsa",
+   "Title": "Not square",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The clerk does not chase you. He writes something in a book. The Wash has one book and everybody is in it.",
+    "sYn3rgy> 160 credits. You will pay more than that to be let back in. I have the arithmetic if you want it."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 54
+  },
+  {
+   "Id": "wsa-c1-s06",
+   "Act": 0,
+   "Module": "wsa",
+   "Title": "Broke it",
+   "Chapter": 0,
+   "Trigger": "flag:wsa-broke-it",
+   "Text": [
+    "The pump runs backwards for an hour. Capsule 9 is a pool. The clerk says nothing, which is worse.",
+    "CLERK> We are not square. Pay the 160 and another 40 for the mop."
+   ],
+   "Choices": [
+    {
+     "Text": "Pay 200.",
+     "Next": "",
+     "Effects": {
+      "credits": -200,
+      "flags": [
+       "wsa-done",
+       "wsa-paid"
+      ]
+     }
+    },
+    {
+     "Text": "Owe it.",
+     "Next": "",
+     "Effects": {
+      "rep": {
+       "washline": -2
+      },
+      "flags": [
+       "wsa-done",
+       "wsa-owes"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 61
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "wsa-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Barrier brute"
+   ],
+   "Objective": "set the sump timer to the tide table",
+   "Fail": {
+    "heat": 1,
+    "flags": [
+     "wsa-broke-it"
+    ]
+   },
+   "Reward": {
+    "xp": 20,
+    "flags": [
+     "wsa-fixed"
+    ]
+   },
+   "Note": "one node; the first run many players will do outside the story; the Barrier is tier 1 and says so",
+   "Scene": "wsa-c1-s03",
+   "Line": 42
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

@@ -1,0 +1,74 @@
+[
+ {
+  "Id": "aurelian",
+  "Name": "Aurelian Compute",
+  "Kind": "corp",
+  "Ticker": "AUR",
+  "Price": 120,
+  "Rival": "tessellate",
+  "Blurb": "Runs the Lattice. Cloud, compute, and the machines that think."
+ },
+ {
+  "Id": "brightwater",
+  "Name": "Brightwater Assurance",
+  "Kind": "corp",
+  "Ticker": "BWA",
+  "Price": 88,
+  "Rival": "washline",
+  "Blurb": "Insurance, clinics, implants. Your underwriter."
+ },
+ {
+  "Id": "halvorsen",
+  "Name": "Halvorsen-Kato Financial",
+  "Kind": "corp",
+  "Ticker": "HKF",
+  "Price": 240,
+  "Rival": "authority",
+  "Blurb": "Banking and the exchange."
+ },
+ {
+  "Id": "corvid",
+  "Name": "Corvid Logistics",
+  "Kind": "corp",
+  "Ticker": "CRV",
+  "Price": 64,
+  "Rival": "commons",
+  "Blurb": "The port, the ships, the drones."
+ },
+ {
+  "Id": "tessellate",
+  "Name": "Tessellate Security",
+  "Kind": "corp",
+  "Ticker": "TSL",
+  "Price": 150,
+  "Rival": "aurelian",
+  "Blurb": "Guards, ICE, and the people who hunt runners."
+ },
+ {
+  "Id": "washline",
+  "Name": "The Washline",
+  "Kind": "street",
+  "Ticker": "",
+  "Price": 0,
+  "Rival": "brightwater",
+  "Blurb": "Gangs and salvage crews of the flooded districts."
+ },
+ {
+  "Id": "commons",
+  "Name": "The Commons",
+  "Kind": "runners",
+  "Ticker": "",
+  "Price": 0,
+  "Rival": "corvid",
+  "Blurb": "The runner collective. The boards, the leaderboard, the code."
+ },
+ {
+  "Id": "authority",
+  "Name": "Meridian Port Authority",
+  "Kind": "law",
+  "Ticker": "",
+  "Price": 0,
+  "Rival": "halvorsen",
+  "Blurb": "Police and regulators. Underfunded and for sale."
+ }
+]

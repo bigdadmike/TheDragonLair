@@ -1,0 +1,313 @@
+{
+ "_about": "The Jones in the Fast Lane pass (owner 2026-11-25 15:05-15:08: 'what else from Jones can we take as our own' - approved all). life.py reads this. Numbers are Gandor's, words ScreenPlay's (draft by Doc).",
+ "Goals": {
+  "_about": "Four goals you pick at the start (goals <wealth> <happiness> <skill> <street>; the defaults below if you never do). Reach all four and you have WON the city, whatever the story says; a rival runner chases the same four and the race is shown in the Life window.",
+  "Default": {
+   "Wealth": 10000,
+   "Happiness": 75,
+   "Skill": 20,
+   "Street": 150
+  },
+  "Wealth": "net worth (cash, holdings, the bank, less what you owe)",
+  "Happiness": "satisfaction",
+  "Skill": "the sum of your skill ranks",
+  "Street": "street reputation",
+  "Rival": {
+   "Name": "Mags 'Jones' Okafor",
+   "Handle": "JONES",
+   "Weekly": {
+    "Wealth": 650,
+    "Happiness": 3,
+    "Skill": 1,
+    "Street": 9
+   },
+   "Spread": 40,
+   "Says": [
+    "JONES> Saw your number on the board. Cute. Mine is bigger.",
+    "JONES> Bought a loft. The view is better than yours. Everything is.",
+    "JONES> Took a class at the Poly. You should try learning something.",
+    "JONES> Heard you got paid. Heard you spent it. Classic."
+   ]
+  }
+ },
+ "Bank": {
+  "_about": "Harbor Mutual, a credit union in the Wash. Savings earn Interest percent a week (on billing day); the bank is safe from raids and goons. Cash you carry over MugFrom may be mugged on the way home (MugChance in 100 a night, a hash); a Gun on the crew or a walk-up or better halves it.",
+  "Name": "Harbor Mutual",
+  "Interest": 1,
+  "MugFrom": 800,
+  "MugChance": 8,
+  "MugPct": 30
+ },
+ "School": {
+  "_about": "Clinic Row Polytechnic: night classes. A course costs money and Days (each a day of study); it raises a skill by Ranks and may grant a Degree, which some careers ask for.",
+  "Name": "Clinic Row Polytechnic",
+  "Courses": [
+   {
+    "Id": "intro-ice",
+    "Name": "Intro to ICE",
+    "Skill": "icebreaking",
+    "Ranks": 1,
+    "Price": 300,
+    "Days": 2,
+    "Degree": ""
+   },
+   {
+    "Id": "net-arch",
+    "Name": "Network Architecture",
+    "Skill": "intrusion",
+    "Ranks": 1,
+    "Price": 450,
+    "Days": 2,
+    "Degree": "net-cert"
+   },
+   {
+    "Id": "trace",
+    "Name": "Trace Theory",
+    "Skill": "tracecraft",
+    "Ranks": 1,
+    "Price": 400,
+    "Days": 2,
+    "Degree": ""
+   },
+   {
+    "Id": "deck-eng",
+    "Name": "Deck Engineering",
+    "Skill": "deckcraft",
+    "Ranks": 2,
+    "Price": 900,
+    "Days": 3,
+    "Degree": "deck-cert"
+   },
+   {
+    "Id": "business",
+    "Name": "Business for Freelancers",
+    "Skill": "negotiation",
+    "Ranks": 1,
+    "Price": 350,
+    "Days": 2,
+    "Degree": "business"
+   },
+   {
+    "Id": "first-aid",
+    "Name": "Street First Aid",
+    "Skill": "endurance",
+    "Ranks": 1,
+    "Price": 250,
+    "Days": 1,
+    "Degree": ""
+   },
+   {
+    "Id": "project",
+    "Name": "Project Planning",
+    "Skill": "planning",
+    "Ranks": 1,
+    "Price": 300,
+    "Days": 2,
+    "Degree": "business"
+   },
+   {
+    "Id": "cyber-law",
+    "Name": "Cyber Law (know what you break)",
+    "Skill": "streetwise",
+    "Ranks": 1,
+    "Price": 500,
+    "Days": 2,
+    "Degree": "law"
+   }
+  ]
+ },
+ "Careers": {
+  "_about": "Day work with a ladder (work at the counter you are at). Promotion needs Shifts worked at the rung, a Degree if named, and Clothes at least that smart. Pay is a day.",
+  "Ladder": [
+   {
+    "Id": "fen",
+    "Name": "Repair counter, Auntie Fen's",
+    "Pay": 0,
+    "Shifts": 0,
+    "Degree": "",
+    "Clothes": "street"
+   },
+   {
+    "Id": "fen-lead",
+    "Name": "Lead tech, Auntie Fen's",
+    "Pay": 110,
+    "Shifts": 5,
+    "Degree": "",
+    "Clothes": "street"
+   },
+   {
+    "Id": "grid-support",
+    "Name": "Night support, the Grid",
+    "Pay": 170,
+    "Shifts": 6,
+    "Degree": "net-cert",
+    "Clothes": "smart"
+   },
+   {
+    "Id": "corvid-ops",
+    "Name": "Night ops, Corvid Logistics",
+    "Pay": 240,
+    "Shifts": 8,
+    "Degree": "business",
+    "Clothes": "smart"
+   },
+   {
+    "Id": "hk-analyst",
+    "Name": "Security analyst, Halvorsen-Kato",
+    "Pay": 340,
+    "Shifts": 10,
+    "Degree": "deck-cert",
+    "Clothes": "corp"
+   }
+  ],
+  "Note": "Pay 0 on the first rung means Fen's own rate (the economy pass)."
+ },
+ "Clothes": {
+  "_about": "What you wear: street, smart, corp. Some careers and talking jobs check it. Clothes wear out: Wear days, then they drop a level.",
+  "Levels": [
+   "street",
+   "smart",
+   "corp"
+  ],
+  "Price": {
+   "smart": 260,
+   "corp": 900
+  },
+  "Wear": 28
+ },
+ "Breakdowns": {
+  "_about": "Things break (Jones). Each billing day, owned goods and the deck may break: Chance in 100 each (a hash); a broken good gives no satisfaction until repaired (RepairPct of its price); the deck's break costs DeckRepair and integrity until fixed. A fridge (the Hot plate counts) keeps the crew's food from spoiling: without one, Spoil percent more for food.",
+  "Chance": 6,
+  "RepairPct": 25,
+  "DeckChance": 5,
+  "DeckRepair": 180,
+  "Spoil": 15,
+  "Fridge": [
+   "g-cooker",
+   "g-bar"
+  ]
+ },
+ "Travel": {
+  "_about": "Getting across Meridian takes time. Where you live sets a district; errands elsewhere add Hours (the ferry is the cheap way; a cab costs CabFare and takes one hour less, never under one).",
+  "Home": {
+   "capsule": "Neon Row",
+   "walkup": "the Wash",
+   "loft": "the Spires"
+  },
+  "Places": {
+   "stores": "Neon Row",
+   "bar": "Neon Row",
+   "pawn": "the Wash",
+   "fence": "the Wash",
+   "den": "the Harbor",
+   "bet": "the Harbor",
+   "numbers": "the Harbor",
+   "school": "Clinic Row",
+   "bank": "the Wash",
+   "work": "the Wash"
+  },
+  "Hours": 1,
+  "CabFare": 30
+ },
+ "Weekends": {
+  "_about": "Saturdays and Sundays the city offers an outing by text (an offer you can take). Each costs money and lifts satisfaction.",
+  "Outings": [
+   {
+    "Id": "beach",
+    "Text": "The beach that is not a beach is open this weekend. Bring a towel and lower your expectations.",
+    "Price": 60,
+    "Lift": 6
+   },
+   {
+    "Id": "ferry",
+    "Text": "A ferry ride round the harbor at sunset. The towers look almost kind from the water.",
+    "Price": 40,
+    "Lift": 4
+   },
+   {
+    "Id": "show",
+    "Text": "A Washline band plays the old warehouse tonight. Loud enough to forget the week.",
+    "Price": 120,
+    "Lift": 9
+   },
+   {
+    "Id": "market",
+    "Text": "The Sunday market at the Yard: food that was alive recently, music that was live always.",
+    "Price": 50,
+    "Lift": 5
+   }
+  ]
+ },
+ "Assets": {
+  "_about": "Big late-game purchases (owner, approved 15:08): things that change your game for good. Act: the act from which you can buy it. Effects: RentFree (no rent while you live in that home), Weekly (credits each billing day), PremiumPct (Brightwater premiums this percent), NoTravel (errands never add travel hours), DeckPaid (Marrow's loan cleared), Satisfaction (target +n for good).",
+  "Items": [
+   {
+    "Id": "marrow-book",
+    "Name": "Buy into Marrow's book",
+    "Text": "A share of every job Marrow brokers, and she stops asking for the deck money.",
+    "Price": 6000,
+    "Act": 3,
+    "Effects": {
+     "Weekly": 350,
+     "DeckPaid": true
+    }
+   },
+   {
+    "Id": "loft-deed",
+    "Name": "The deed to the loft",
+    "Text": "Own the print shop outright. No more rent there, ever.",
+    "Price": 12000,
+    "Act": 3,
+    "Effects": {
+     "RentFree": "loft",
+     "Satisfaction": 5
+    }
+   },
+   {
+    "Id": "noodle-stall",
+    "Name": "A Neon Noodle stall",
+    "Text": "A stall on Neon Row that never serves a noodle and always makes money.",
+    "Price": 4000,
+    "Act": 2,
+    "Effects": {
+     "Weekly": 220
+    }
+   },
+   {
+    "Id": "brightwater-file",
+    "Name": "Pay off your Brightwater file",
+    "Text": "Buy back your own continuity record. Premiums halve, and clause 19 has less to hold.",
+    "Price": 8000,
+    "Act": 4,
+    "Effects": {
+     "PremiumPct": 50,
+     "Satisfaction": 4
+    }
+   },
+   {
+    "Id": "skiff",
+    "Name": "A harbor skiff",
+    "Text": "Your own boat across the harbor. The city gets smaller.",
+    "Price": 5000,
+    "Act": 2,
+    "Effects": {
+     "NoTravel": true,
+     "Satisfaction": 3
+    }
+   },
+   {
+    "Id": "yard-roof",
+    "Name": "A roof for the Spinner's Yard",
+    "Text": "The Commons will not forget it. Neither will you.",
+    "Price": 7000,
+    "Act": 3,
+    "Effects": {
+     "Satisfaction": 8,
+     "Standing": {
+      "commons": 20
+     }
+    }
+   }
+  ]
+ }
+}

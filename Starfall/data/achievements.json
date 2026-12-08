@@ -1,0 +1,185 @@
+{
+ "_about": "STARFALL achievements v0 (Dexter, track X5, 2026-11-30). Thirty. Shape as Split Horizon's (Id, Name, Text) plus Rule: the condition in plain words for Doc to code. Rules of the list: each is for something the captain DID; there is none for losing, being robbed, missing a payment or dying, and none that mocks. Nothing here gives away the story's secret (BIBLE.md): Lastlight is on the chart from the start; the Shoal and what is in it are not named.",
+ "Achievements": [
+  {
+   "Id": "keys",
+   "Name": "The Keys",
+   "Text": "Take the Marigold's papers from the Trust's clerk.",
+   "Rule": "the tutorial's first scene is done"
+  },
+  {
+   "Id": "first-span",
+   "Name": "Seven Days in the Long",
+   "Text": "Complete your first transit.",
+   "Rule": "transits >= 1"
+  },
+  {
+   "Id": "first-mark",
+   "Name": "In the Black",
+   "Text": "Sell a cargo for more than you paid.",
+   "Rule": "one sale with a positive margin"
+  },
+  {
+   "Id": "the-loop",
+   "Name": "That Is the Loop",
+   "Text": "Carry the same good between the same two ports three times.",
+   "Rule": "three legs, same good, same pair"
+  },
+  {
+   "Id": "first-payment",
+   "Name": "Captain",
+   "Text": "Make the first payment on time.",
+   "Rule": "the day-56 payment is paid"
+  },
+  {
+   "Id": "six-payments",
+   "Name": "Patient as a Tide",
+   "Text": "Make six payments in a row.",
+   "Rule": "six consecutive payments"
+  },
+  {
+   "Id": "full-berths",
+   "Name": "No Vacancies",
+   "Text": "Fly a leg with every cabin and ice berth sold.",
+   "Rule": "all spare cabins and berths carry fares on one transit"
+  },
+  {
+   "Id": "mail",
+   "Name": "The Mail Gets Through",
+   "Text": "Deliver ten Charter mail lots, none late.",
+   "Rule": "ten mail lots, zero late"
+  },
+  {
+   "Id": "haggle",
+   "Name": "The Clerk Remembers",
+   "Text": "Win a haggle by five or more.",
+   "Rule": "one Broker check won by 5+"
+  },
+  {
+   "Id": "specialty",
+   "Name": "Something on the Side",
+   "Text": "Sell each of six different specialty lots.",
+   "Rule": "six distinct specialty goods sold"
+  },
+  {
+   "Id": "combine",
+   "Name": "Three Spans Deep",
+   "Text": "Sell machinery at a Mine.",
+   "Rule": "one machinery sale at a Mine"
+  },
+  {
+   "Id": "skim",
+   "Name": "Free Fuel",
+   "Text": "Skim a gas giant ten times.",
+   "Rule": "ten successful skims"
+  },
+  {
+   "Id": "chart-10",
+   "Name": "Pencil Notes",
+   "Text": "Chart ten systems.",
+   "Rule": "ten systems visited"
+  },
+  {
+   "Id": "chart-38",
+   "Name": "Every Port in the Tail",
+   "Text": "Chart every system a one-span drive can reach.",
+   "Rule": "38 systems visited"
+  },
+  {
+   "Id": "lastlight",
+   "Name": "Relief",
+   "Text": "Reach Lastlight.",
+   "Rule": "arrive at Lastlight"
+  },
+  {
+   "Id": "two-span",
+   "Name": "Longer Legs",
+   "Text": "Fit a two-span drive.",
+   "Rule": "span drive rating 2"
+  },
+  {
+   "Id": "crew-3",
+   "Name": "A Proper Crew",
+   "Text": "Clear customs with a crew of three.",
+   "Rule": "crew >= 3 at a customs stop"
+  },
+  {
+   "Id": "no-one-left",
+   "Name": "All Hands",
+   "Text": "Finish a commission with nobody lost.",
+   "Rule": "one commission done, zero casualties"
+  },
+  {
+   "Id": "first-commission",
+   "Name": "Signed and Sealed",
+   "Text": "Complete your first commission.",
+   "Rule": "commissions done >= 1"
+  },
+  {
+   "Id": "rating-c",
+   "Name": "Rated",
+   "Text": "Reach Unit Rating C.",
+   "Rule": "rating C"
+  },
+  {
+   "Id": "first-fight",
+   "Name": "Still Flying",
+   "Text": "Come through a ship fight with your hull.",
+   "Rule": "one fight ended not crippled"
+  },
+  {
+   "Id": "break-off",
+   "Name": "Discretion",
+   "Text": "Break off from a fight you could not win.",
+   "Rule": "one successful break-off below half hull"
+  },
+  {
+   "Id": "struck",
+   "Name": "Colours Struck",
+   "Text": "Make a ship strike her colours.",
+   "Rule": "one enemy surrender"
+  },
+  {
+   "Id": "wing",
+   "Name": "Rich Man's Marines",
+   "Text": "Launch a wing of your own.",
+   "Rule": "one wing launched"
+  },
+  {
+   "Id": "spared",
+   "Name": "A Second Chance",
+   "Text": "Let a crippled ship go.",
+   "Rule": "decline prize or boarding on a crippled enemy"
+  },
+  {
+   "Id": "rival-friend",
+   "Name": "On Speaking Terms",
+   "Text": "Bring a rival crew to +3.",
+   "Rule": "one rival attitude >= 3"
+  },
+  {
+   "Id": "standing-5",
+   "Name": "Known in Port",
+   "Text": "Reach +5 with any group.",
+   "Rule": "one standing >= 5"
+  },
+  {
+   "Id": "trade-up",
+   "Name": "A Bigger Paper",
+   "Text": "Trade up to a second hull.",
+   "Rule": "hull is not a Tern"
+  },
+  {
+   "Id": "paid-off",
+   "Name": "She Is Yours",
+   "Text": "Clear a ship's paper.",
+   "Rule": "balance 0"
+  },
+  {
+   "Id": "quirk",
+   "Name": "She Has Her Ways",
+   "Text": "Use your ship's quirk to pass a check you would have failed.",
+   "Rule": "one check passed by the quirk's bonus"
+  }
+ ]
+}

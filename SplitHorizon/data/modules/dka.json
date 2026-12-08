@@ -1,0 +1,263 @@
+{
+ "Prefix": "dka",
+ "Title": "The Roster",
+ "MinAct": 2,
+ "Entry": "rank:corvid>=Known and flag:corvid-chip",
+ "EntryRaw": "rank:corvid>=Known and flag:corvid-chip",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "dka-c1-s01",
+   "Act": 0,
+   "Module": "dka",
+   "Title": "The roster",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "The chip again, on your deck. Shift roster, Dockside gate 3, Thursday night, and the door codes for the bonded shed.",
+    "sYn3rgy> The codes are good until Friday.",
+    "sYn3rgy> Whoever gave you this wants you in that shed on Thursday, or wants you blamed for whoever is."
+   ],
+   "Choices": [
+    {
+     "Text": "Be in the shed on Thursday, early.",
+     "Next": "dka-c1-s02",
+     "Effects": {
+      "flags": [
+       "dka-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Give the chip to Corvid.",
+     "Next": "dka-c1-s05",
+     "Effects": {
+      "rep": {
+       "corvid": 5,
+       "washline": -2
+      },
+      "flags": [
+       "dka-gave-it",
+       "dka-done"
+      ]
+     }
+    },
+    {
+     "Text": "Wipe the chip.",
+     "Next": "dka-c1-s06",
+     "Effects": {
+      "humanity": 1,
+      "flags": [
+       "dka-wiped",
+       "dka-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "dka-c1-s02",
+   "Act": 0,
+   "Module": "dka",
+   "Title": "Gate 3",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Thursday, 23:40.",
+    "Gate 3 is on the codes. The bonded shed is on the codes. The shed's host is not; the chip did not come with that."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "dka-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 29
+  },
+  {
+   "Id": "dka-c1-s03",
+   "Act": 0,
+   "Module": "dka",
+   "Title": "Thursday's manifest",
+   "Chapter": 0,
+   "Trigger": "encounter-done:dka-e01",
+   "Text": [
+    "One container on Thursday's manifest is listed twice: once as machine parts,",
+    "once, on a line somebody tried to delete, as Brightwater medical.",
+    "At 00:10 a Manifest skiff ties up outside. Keel gets out. He has the same codes you have.",
+    "sYn3rgy> Two sets of books on one crate, and two runners with one key. Somebody wanted you both here. Decide fast."
+   ],
+   "Choices": [
+    {
+     "Text": "Let Keel take the crate. Watch.",
+     "Next": "dka-c1-s04",
+     "Effects": {
+      "rep": {
+       "corvid": -2
+      },
+      "flags": [
+       "dka-watched"
+      ]
+     }
+    },
+    {
+     "Text": "Take the crate first.",
+     "Next": "dka-c1-s04",
+     "Effects": {
+      "credits": 500,
+      "heat": 3,
+      "rep": {
+       "corvid": -5
+      },
+      "flags": [
+       "dka-took-crate"
+      ]
+     }
+    },
+    {
+     "Text": "Tell Keel what the second line says. Leave it together.",
+     "Next": "dka-c1-s04",
+     "Effects": {
+      "humanity": 2,
+      "rep": {
+       "washline": 4,
+       "commons": 3
+      },
+      "flags": [
+       "dka-told-keel"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 35
+  },
+  {
+   "Id": "dka-c1-s04",
+   "Act": 0,
+   "Module": "dka",
+   "Title": "Friday",
+   "Chapter": 0,
+   "Trigger": "flag:dka-read-it",
+   "Text": [
+    "Friday the codes stop working.",
+    "The newsnet says nothing about gate 3. Corvid says nothing about a crate. That is how you know it was real.",
+    "KEEL> Somebody set a table for two and did not come to dinner. I would like to know who. So, I think, would you."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 20,
+      "flags": [
+       "dka-done",
+       "dka-table-for-two"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 47
+  },
+  {
+   "Id": "dka-c1-s05",
+   "Act": 0,
+   "Module": "dka",
+   "Title": "Gave it",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Corvid's dispatcher takes the chip without looking at it and gives you a receipt without looking at you.",
+    "sYn3rgy> They knew. The codes were theirs. You handed a company its own key and they thanked you with a form."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 56
+  },
+  {
+   "Id": "dka-c1-s06",
+   "Act": 0,
+   "Module": "dka",
+   "Title": "Wiped",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The chip is blank. Thursday happens to somebody else, or to nobody."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 63
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "dka-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Sentry logic",
+    "Barrier brute"
+   ],
+   "Objective": "read the shed's Thursday manifest",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "dka-seen"
+    ]
+   },
+   "Reward": {
+    "xp": 30,
+    "flags": [
+     "dka-read-it"
+    ]
+   },
+   "Note": "three nodes; the clock matters - the log should show the time",
+   "Scene": "dka-c1-s02",
+   "Line": 33
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

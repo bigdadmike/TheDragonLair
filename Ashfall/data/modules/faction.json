@@ -1,0 +1,3141 @@
+{
+ "Id": "faction",
+ "Title": "Faction errands",
+ "Scenes": {
+  "seed-start": {
+   "Text": [
+    "Cinder Hollow's morning market smells of smoke and wet cloth. A young woman in a green-stitched cloak waits by the water barrels, a pruning hook across her shoulder. Sorrel Tillow, the Seed-Keeper scout, nods like an old friend. \"I need hands I can trust,\" she says. \"There is a dead orchard in the glass hills. One tree there still lives.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Tell me where it is. I will go.",
+     "Goto": "seed-orchard",
+     "Do": {
+      "quest": {
+       "the-keepers-errand": "open"
+      }
+     }
+    },
+    {
+     "Text": "A living tree in a dead place? Show me.",
+     "Goto": "seed-orchard",
+     "Do": {
+      "quest": {
+       "the-keepers-errand": "open"
+      }
+     }
+    }
+   ]
+  },
+  "seed-orchard": {
+   "Text": [
+    "The orchard is rows of black stumps in grey dust, and the air ticks like a clock. One tree stands apart, bent and silver-barked, with three green leaves. A stooped old woman sits under it, a rake across her knees. \"That is mine,\" she says, tired and kind. \"My mother planted it. The vines guard it. They always did.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I step closer and speak gently, to ask what she needs.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "seed-cutting",
+      "Fail": "seed-vine",
+      "What": "step closer and speak gently, to ask",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I read the ground. The vines wait under the dust.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "seed-cutting",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I walk to the tree, and take my chances.",
+     "Goto": "seed-vine"
+    }
+   ],
+   "Glow": 2
+  },
+  "seed-vine": {
+   "Text": [
+    "The dust heaves. A bloomvine tears up out of the ground, red-flowered and thorned, its tendrils whipping the air. The old woman does not even flinch. She has seen it before. Behind it, the silver tree shivers. The Glow ticks harder, and the vine swings its head like a snake at your throat."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "bloomvine",
+        1
+       ]
+      ],
+      "Win": "seed-cutting",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I light a scrap-lamp, and the vine shrinks from the heat.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "seed-cutting",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "seed-cutting": {
+   "Text": [
+    "The old woman is Maud Ferrow, last of her family's orchard. She is sick with the Glow, and she knows it. \"Sorrel's people want a cutting. I would give it, for the right reason.\" She holds up a small sharp knife. \"There is wood enough for two slips. One for the Vault. One for my grandson, in the Hollow, who has nothing to plant.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I take both slips, and weigh what to do.",
+     "Goto": "seed-choice",
+     "Do": {
+      "give": {
+       "Seeds": 1
+      }
+     }
+    },
+    {
+     "Text": "I guard her while she works, and carry the slips myself.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "seed-choice",
+     "Do": {
+      "give": {
+       "Seeds": 1
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "seed-choice": {
+   "Text": [
+    "Two slips lie wrapped in damp cloth, in your hands. Sorrel's order was plain: the cutting goes to the Vault, sealed, kept for all. But the Vault has a thousand cuttings, and one boy has none. A Clean Line buyer in Cinder Hollow has also asked, politely, for any living silver wood. He pays in Purge tabs. The choice is yours."
+   ],
+   "Choices": [
+    {
+     "Text": "Both slips go to the Vault, as the Keepers asked.",
+     "Goto": "seed-bank"
+    },
+    {
+     "Text": "One slip goes to Maud's grandson. The Vault gets the other.",
+     "Goto": "seed-share"
+    },
+    {
+     "Text": "I sell the cutting to the Clean Line buyer, and take the tabs.",
+     "Goto": "seed-bank",
+     "Do": {
+      "give": {
+       "Purge tab": 2
+      },
+      "rep": {
+       "pure-human-enclave": 2,
+       "seed-keepers": -2
+      }
+     }
+    }
+   ]
+  },
+  "seed-bank": {
+   "Text": [
+    "Sorrel meets you at the water barrels, and takes the slips as if they were eggs. \"Honest work,\" she says. If she knows what you did, her face does not say. The Keepers will seal the wood in cold clay, and it will live a hundred years. Maud's cabin stays quiet. It is a good thing, and a cold thing."
+   ],
+   "Choices": [
+    {
+     "Text": "I nod, and walk on.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-keepers-errand": "done"
+      },
+      "xp": 200,
+      "rep": {
+       "seed-keepers": 3
+      },
+      "give": {
+       "Seeds": 3,
+       "Healing herbs": 2
+      }
+     }
+    }
+   ]
+  },
+  "seed-share": {
+   "Text": [
+    "Maud's grandson is eleven, with ash on his cheeks and mud on his knees. He plants the slip behind the water tower in Cinder Hollow and does not say thank you, only stares. Sorrel watches you for a long moment. \"Keepers do not break rules for love,\" she says. \"But I did not see anything.\" She almost smiles."
+   ],
+   "Choices": [
+    {
+     "Text": "I clap the boy on the shoulder, and leave.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-keepers-errand": "done"
+      },
+      "xp": 250,
+      "rep": {
+       "seed-keepers": 2
+      },
+      "give": {
+       "Seeds": 3,
+       "Silver ring with a button": 1
+      }
+     }
+    }
+   ]
+  },
+  "church-start": {
+   "Text": [
+    "A hum fills the air near the old shrine stall, a low drone from copper wire and tin bells. Brother Tuning stands among the pilgrims, blue rags, braids full of wire. He turns, eyes bright. \"Traveler. Do you hear it? The relay tower at Dim Ford has gone quiet. We must wake it. I will not send a child. I will send you.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I will go and listen to the tower.",
+     "Goto": "church-tower",
+     "Do": {
+      "quest": {
+       "the-signal-errand": "open"
+      }
+     }
+    },
+    {
+     "Text": "What does the signal say?",
+     "Goto": "church-tower",
+     "Do": {
+      "quest": {
+       "the-signal-errand": "open"
+      }
+     }
+    }
+   ]
+  },
+  "church-tower": {
+   "Text": [
+    "Dim Ford's tower rises out of a field of broken glass, a skeleton of old steel. A rusted sentry drone stands at its foot, red eye dark, one arm raised. It has not moved in a hundred years. The door behind it is open a hand's width. The wind sings through the ribs of the tower, and your ears ring."
+   ],
+   "Choices": [
+    {
+     "Text": "I creep past the drone, light on my feet.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "church-core",
+      "Fail": "church-core",
+      "What": "creep past the drone, light on your",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "The drone wakes. Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "church-core",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I raise my hand and give it my own chime. It bows.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "church-core",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "church-core": {
+   "Text": [
+    "In the tower's heart sits a glass core the size of a bucket, dull and silent. A panel of six worn symbols glows faintly beside it. You can hear something inside, faint and patient, like breathing. A few dead wires hang loose. If you wake it, you will hear what the Old World last said."
+   ],
+   "Choices": [
+    {
+     "Text": "I work out the panel, and listen.",
+     "Puzzle": {
+      "Item": "Humming cylinder",
+      "Then": "church-choice"
+     }
+    },
+    {
+     "Text": "I splice the dead wires by hand, and the core warms.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "church-choice",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I touch the core with my mind, and let it speak.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "church-choice",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "church-choice": {
+   "Text": [
+    "The core speaks. A calm voice, old and tired. \"Evacuation is cancelled. No help will come. Shelter where you are. Plant. Do not wait. This message repeats.\" It is not a god. It is a clerk, saying sorry. Brother Tuning and his pilgrims wait for a miracle. An Open Hand trader at the ford has already offered three Power cells for the core."
+   ],
+   "Choices": [
+    {
+     "Text": "I carry the truth to Brother Tuning.",
+     "Goto": "church-truth"
+    },
+    {
+     "Text": "I tell him the Signal says: be patient, help comes.",
+     "Goto": "church-lie"
+    },
+    {
+     "Text": "I sell the core to the trader, and keep the cells.",
+     "Goto": "church-sold",
+     "Do": {
+      "give": {
+       "Power cell": 2
+      }
+     }
+    }
+   ]
+  },
+  "church-truth": {
+   "Text": [
+    "Brother Tuning listens to the whole message twice. His hands shake. For a long moment, the wire in his braid chimes and nothing else. \"Then we have been waiting for a ghost,\" he says. \"And the ghost says plant.\" He lets out a long breath, and, slowly, he laughs. \"Then plant. We will tune our hands, not our ears.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I stay with him a while.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-signal-errand": "done"
+      },
+      "xp": 250,
+      "rep": {
+       "machine-cult": 2
+      },
+      "give": {
+       "Humming cylinder": 1
+      }
+     }
+    }
+   ]
+  },
+  "church-lie": {
+   "Text": [
+    "Brother Tuning's face lights like a lamp. \"Patience,\" he says. \"Of course. The Signal asks patience.\" The pilgrims weep with joy, and sing. You hear the words go from mouth to mouth. Help is coming. Help is coming. It is a warm lie, and it will hold a hundred people up for a year. And then it will not."
+   ],
+   "Choices": [
+    {
+     "Text": "I leave the singing behind me.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-signal-errand": "done"
+      },
+      "xp": 150,
+      "rep": {
+       "machine-cult": 3
+      },
+      "give": {
+       "Humming cylinder": 1
+      }
+     }
+    }
+   ]
+  },
+  "church-sold": {
+   "Text": [
+    "The trader weighs the core, taps it, and pays out two Power cells with a smile. By evening the tower is quiet again, and the pilgrims at Dim Ford find only an empty case and bare wire. Brother Tuning does not shout. He only says, softly, \"The alarm was taken from us.\" Then he turns his back. It is a quiet kind of anger."
+   ],
+   "Choices": [
+    {
+     "Text": "I carry my cells away.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-signal-errand": "done"
+      },
+      "xp": 150,
+      "rep": {
+       "free-traders-league": 2,
+       "machine-cult": -2
+      },
+      "give": {
+       "Warm black box": 1
+      }
+     }
+    }
+   ]
+  },
+  "clan-start": {
+   "Text": [
+    "At the edge of the Hollow, a woman sits by a small fire with a cleaver across her knees. Her coat is scorched, and a child's wooden horse hangs from her belt. \"Marda Kell, of the Ember Clans,\" she says. \"I do not want a fight. I want a favour. Our well at Black Ridge went bitter. Our little ones are sick. Come to the fire and hear me.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I sit, and listen to her.",
+     "Goto": "clan-fire",
+     "Do": {
+      "quest": {
+       "the-clan-errand": "open"
+      }
+     }
+    },
+    {
+     "Text": "I am wary, but I will hear it.",
+     "Goto": "clan-fire",
+     "Do": {
+      "quest": {
+       "the-clan-errand": "open"
+      }
+     }
+    }
+   ]
+  },
+  "clan-fire": {
+   "Text": [
+    "Marda feeds the fire with scrap wood. The clan has forty people, and eleven are children. The old well gave bitter water two moons ago. Thistle Camp, a day east, has a sweet one. \"We asked to trade. They said no. We asked to share. They said no.\" Her jaw works. \"Some of ours want to burn them out. I want a better word, and you carry words well.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I will go to Thistle Camp and talk.",
+     "Goto": "clan-ford"
+    },
+    {
+     "Text": "Maybe I will join your fire, and lead the raid myself.",
+     "Goto": "clan-ford",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "clan-ford": {
+   "Text": [
+    "Thistle Camp's ford is a rope bridge over a muddy stream. Two lookouts in patched coats wave you down. Behind you, on the ridge, three of Marda's emberblades watch, hands on cleavers. A young lookout, hardly sixteen, shakes. \"Turn back,\" he says. \"Or one of us dies, and then all of us.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I raise open hands, and ask to be taken to the camp elders.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "clan-well",
+      "Fail": "clan-well",
+      "What": "raise open hands, and ask to be taken",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "emberblade",
+        2
+       ]
+      ],
+      "Win": "clan-well",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I step between the lookouts and the ridge, and speak to both.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "clan-well",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "clan-well": {
+   "Text": [
+    "Thistle Camp is small, and tired. Twenty people, a goat, a deep stone well with clean water. The elder, Hobb Thistle, is a lean man with a bad leg. He has buried three children this year, to bandits. \"Your clan broke our wall last winter,\" he says. \"We cannot share. If we share, we die.\" He is not wrong. Marda's clan is not wrong either."
+   ],
+   "Choices": [
+    {
+     "Text": "I carry this to Marda. She must hear Hobb.",
+     "Goto": "clan-choice"
+    },
+    {
+     "Text": "I look at the well. It could serve both, if dug right.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 13,
+      "Pass": "clan-choice",
+      "Fail": "clan-choice",
+      "What": "look at the well. It could serve",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "clan-choice": {
+   "Text": [
+    "Marda waits on the ridge, with her fighters, and her sick. Hobb waits at the well, with his people. Both have the same water in their eyes. You could ride in with the clan, and take the well. You could broker a share, trade labour for water, and risk both sides hating you. Or you could warn Hobb to run, and leave Marda's children thirsty."
+   ],
+   "Choices": [
+    {
+     "Text": "I ride with the clan, and take the well.",
+     "Goto": "clan-raid"
+    },
+    {
+     "Text": "I broker a share. They dig a second shaft, and both drink.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "clan-share",
+      "Fail": "clan-raid",
+      "What": "broker a share. They dig a second"
+     }
+    },
+    {
+     "Text": "I warn Thistle Camp, and walk away.",
+     "Goto": "clan-share"
+    }
+   ]
+  },
+  "clan-raid": {
+   "Text": [
+    "It is not a battle, only a quick, ugly morning. Hobb's people hold the well with garden tools, and lose. The clan fills its barrels. Marda does not cheer. Afterwards she sits by the dead goat, and says, \"I wanted the word, not the blade.\" But her children are drinking. She puts the wooden horse in your hand. \"A war-name for you,\" she says. \"Ashgiver.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I take the horse, and a heavy heart.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-clan-errand": "done"
+      },
+      "xp": 150,
+      "rep": {
+       "raider-clans": 3,
+       "free-traders-league": -2
+      },
+      "give": {
+       "Ammo": 4
+      }
+     }
+    }
+   ]
+  },
+  "clan-share": {
+   "Text": [
+    "Marda comes down to the well alone. Hobb meets her halfway, the old bad leg dragging. They talk for an hour, and then another. In the end it is dull: a second shaft, dug by clan hands, and a barrel for every child. Thistle Camp keeps the well, and the clan keeps its children. Neither side thanks you. But both sides eat."
+   ],
+   "Choices": [
+    {
+     "Text": "I shake each hand, and leave them to it.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-clan-errand": "done"
+      },
+      "xp": 250,
+      "rep": {
+       "raider-clans": 2
+      },
+      "give": {
+       "Ammo": 3,
+       "Silver ring with a button": 1
+      }
+     }
+    }
+   ]
+  },
+  "clean-start": {
+   "Text": [
+    "A man in a bone-white coat and filter mask waits in the Hollow's square, hands folded. He bows. \"Assessor Halvard Copley, of Limewash Gate. I am told you are honest. I am told you are clean.\" His voice is soft, and warm, and very polite. \"A family on the east fence may be hiding a child with a Glow-mark. I would value your eye.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I will come and see.",
+     "Goto": "clean-shed",
+     "Do": {
+      "quest": {
+       "the-clean-errand": "open"
+      }
+     }
+    },
+    {
+     "Text": "Why me, and not your own guards?",
+     "Goto": "clean-shed",
+     "Do": {
+      "quest": {
+       "the-clean-errand": "open"
+      }
+     }
+    }
+   ]
+  },
+  "clean-shed": {
+   "Text": [
+    "The Ostleys live in a lean-to by the east fence. The mother holds a girl of seven by the shoulder. Her sleeve rides up: green scales along the wrist, shimmering like a lizard in sun. She is not sick. She plays with a button on a string. Copley stays at the door, smiling. \"We do not hurt anyone,\" he says. \"We only keep the line whole.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I ask the girl, kindly, to show me her arm.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "clean-choice",
+      "Fail": "clean-choice",
+      "What": "ask the girl, kindly, to show you her",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I stand between Copley and the girl, and wait.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "clean-choice",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I look closely, and judge for myself.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 12,
+      "Pass": "clean-choice",
+      "Fail": "clean-choice",
+      "What": "look closely, and judge for myself",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "clean-choice": {
+   "Text": [
+    "Copley believes every word. Limewash Gate truly does feed its sealed children. It also never lets them out. The father says nothing. The mother's eyes ask. If you say she is Glow-marked, the Clean Line wins a child, and thanks you with Purge tabs. If you lie, they might leave. If you refuse, Copley has two palewardens at the gate."
+   ],
+   "Choices": [
+    {
+     "Text": "She is marked. Limewash Gate may take her.",
+     "Goto": "clean-handover"
+    },
+    {
+     "Text": "She is clean. Just a rash, and nothing more.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "clean-bluff",
+      "Fail": "clean-stand",
+      "What": "she is clean. Just a rash"
+     }
+    },
+    {
+     "Text": "No. You will not take her.",
+     "Goto": "clean-stand"
+    }
+   ]
+  },
+  "clean-handover": {
+   "Text": [
+    "Copley thanks you with both hands. The mother does not look at you. The girl waves goodbye, still holding her button, and a paleward lifts her gently into a white wagon. The door closes with a soft click. Copley hands you a pouch, bowing. \"You have done a kind thing,\" he says. He believes it. Perhaps it is true. It sits in your chest like a stone."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the pouch, and go.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-clean-errand": "done"
+      },
+      "xp": 150,
+      "rep": {
+       "pure-human-enclave": 3,
+       "seed-keepers": -2
+      },
+      "give": {
+       "Purge tab": 3
+      }
+     }
+    }
+   ]
+  },
+  "clean-bluff": {
+   "Text": [
+    "Copley studies the girl for a long breath. Then he smiles, thinly. \"A rash,\" he says. \"Yes. I am sorry to have troubled you.\" He bows to the mother, and goes. You know he will be back, with a better excuse. But not today. The mother weeps into her daughter's hair. The father grips your hand, and cannot speak."
+   ],
+   "Choices": [
+    {
+     "Text": "I tell them to be ready, and leave.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-clean-errand": "done"
+      },
+      "xp": 200,
+      "rep": {
+       "pure-human-enclave": 2
+      },
+      "give": {
+       "Purge tab": 1,
+       "Silver ring with a button": 1
+      }
+     }
+    }
+   ]
+  },
+  "clean-stand": {
+   "Text": [
+    "Copley does not raise his voice. He only sighs, and nods to the door. Two palewardens step in, hooked staves lowered, eyes calm. \"I am sorry,\" he says. \"This is the law of the Gate.\" The father, small and frightened, picks up a wrench. The girl hides her face. There is no way to do this politely now."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "palewarden",
+        2
+       ]
+      ],
+      "Win": "clean-after",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I speak in a voice that carries, and shame them in front of the Hollow.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 14,
+      "Pass": "clean-after",
+      "Fail": "clean-after",
+      "What": "speak in a voice that carries",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "clean-after": {
+   "Text": [
+    "Copley takes his hat off. He is bleeding, or bruised, and still polite. \"You think us cruel,\" he says. \"We are afraid. We buried a thousand children.\" He gathers his people and goes. The Ostleys pack in an hour. A Seed-Keeper wagon will carry them west. The girl presses her button into your palm. The Clean Line will remember your face."
+   ],
+   "Choices": [
+    {
+     "Text": "I wish them well, and let them go.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-clean-errand": "done"
+      },
+      "xp": 200,
+      "rep": {
+       "pure-human-enclave": -2,
+       "seed-keepers": 2
+      },
+      "give": {
+       "Silver ring with a button": 1
+      }
+     }
+    }
+   ]
+  },
+  "hand-start": {
+   "Text": [
+    "A woman in a bright coat with a ring of keys and a brass scale on her belt sets a stool beside you. \"Wen Ostrava, Open Hand League. Everything has a price, and yours is usually fair.\" She smiles. \"I need a guard for one wagon, from the Hollow to Tallow Cross. Two days. Sealed crates. No questions. Pay is good, and the League remembers.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I will guard the wagon.",
+     "Goto": "hand-road",
+     "Do": {
+      "quest": {
+       "the-hand-errand": "open"
+      }
+     }
+    },
+    {
+     "Text": "What is in the crates?",
+     "Goto": "hand-road",
+     "Do": {
+      "quest": {
+       "the-hand-errand": "open"
+      }
+     }
+    }
+   ]
+  },
+  "hand-road": {
+   "Text": [
+    "The wagon rolls out at dawn, drawn by two grey mules. Wen drives. The road is rutted clay, and the sky threatens rain. By noon the clouds break, and a wind whips the dust. A pipe-and-wire bridge looms over a dry creek. The mules slow. The air smells of old oil, and something that skitters."
+   ],
+   "Choices": [
+    {
+     "Text": "I read the road, and watch the bridge.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "hand-ambush",
+      "Fail": "hand-ambush",
+      "What": "read the road, and watch the bridge",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I scout ahead, and find the ambush before it springs.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "hand-ambush",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "hand-ambush": {
+   "Text": [
+    "Something drops from the bridge, a swarm of pipe scuttlers, tin legs flashing. Behind them, two Clean Line toll thugs step out from the reeds, hooks drawn. \"Pull up,\" one says. \"Inspection.\" They want the crates, and they do not look like they want a deal. The mules shy. Wen has gone very quiet."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        2
+       ]
+      ],
+      "Win": "hand-crate",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I whip the mules, and drive the wagon straight through.",
+     "Check": {
+      "Skill": "Driving",
+      "Dc": 14,
+      "Pass": "hand-crate",
+      "Fail": "hand-crate",
+      "What": "whip the mules, and drive the wagon",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I tell the toll thugs we are only League traders, and show our seal.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "hand-crate",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "hand-crate": {
+   "Text": [
+    "That night, a wheel cracks, and a crate falls open in the dust. Rows of Purge tabs, hundreds, packed in straw. Wen does not look surprised. \"Cinder Hollow's clinic ran out last month,\" she says. \"People are Glow-sick. I am holding this for the price to climb. It is only business.\" She is not smiling now. She is waiting to see what you do."
+   ],
+   "Choices": [
+    {
+     "Text": "I think about it, and the sick in the Hollow.",
+     "Goto": "hand-choice"
+    }
+   ]
+  },
+  "hand-choice": {
+   "Text": [
+    "A fair deal is a bridge, the League says. A League house built this road. It also builds on hard hands. The crates are sealed, and the pay is a great deal. The clinic needs the tabs now. A Clean Line scout, watching from a ridge, has already offered triple. Wen waits, her hand on the scale at her belt."
+   ],
+   "Choices": [
+    {
+     "Text": "I deliver the crates as promised.",
+     "Goto": "hand-deliver"
+    },
+    {
+     "Text": "I tell Wen the clinic gets half, at fair price, or I walk.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "hand-clinic",
+      "Fail": "hand-deliver",
+      "What": "tell Wen the clinic gets half"
+     }
+    },
+    {
+     "Text": "I sell the crates to the Clean Line scout, and keep the cut.",
+     "Goto": "hand-deliver",
+     "Do": {
+      "give": {
+       "Purge tab": 3
+      },
+      "rep": {
+       "pure-human-enclave": 2,
+       "free-traders-league": -2
+      }
+     }
+    }
+   ]
+  },
+  "hand-deliver": {
+   "Text": [
+    "Tallow Cross buys the crates at the price Wen wanted. She pays you in good coin-goods, and a seal of the League stamped in brass. \"Honest work,\" she says, and means it. It is. Back in the Hollow, the clinic's cupboard stays empty a little longer, and a few more people sit on cots, grey in the face. Nobody says a word to you."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the seal and go.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-hand-errand": "done"
+      },
+      "xp": 150,
+      "rep": {
+       "free-traders-league": 3
+      },
+      "give": {
+       "Warm black box": 1
+      }
+     }
+    }
+   ]
+  },
+  "hand-clinic": {
+   "Text": [
+    "Wen looks at you for a long time. Then she laughs, and shakes your hand, hard. \"A bridge goes both ways,\" she says. Half the crates go to the Hollow clinic at a fair price, and the nurse cries when she sees them. Wen loses a little. She gains a good name, and a guard who tells the truth. The League will remember both."
+   ],
+   "Choices": [
+    {
+     "Text": "I help unload the crates, and go.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-hand-errand": "done"
+      },
+      "xp": 250,
+      "rep": {
+       "free-traders-league": 2
+      },
+      "give": {
+       "Purge tab": 2,
+       "Humming cylinder": 1
+      }
+     }
+    }
+   ]
+  },
+  "seed2-start": {
+   "Text": [
+    "Hesper Dunn, an elder of the Seed-Keepers, finds you at the water barrels. Her cloak is mended in six shades of green. \"You have earned our trust,\" she says. \"So I will tell you what we fear. The Vault's wheat is failing. One sealed silo in the salt hills may hold the old strain, clean and whole. Will you fetch it?\""
+   ],
+   "Choices": [
+    {
+     "Text": "I will bring it home.",
+     "Goto": "seed2-hills",
+     "Do": {
+      "quest": {
+       "the-keepers-errand-2": "open"
+      }
+     }
+    },
+    {
+     "Text": "What waits at the silo?",
+     "Goto": "seed2-hills",
+     "Do": {
+      "quest": {
+       "the-keepers-errand-2": "open"
+      }
+     }
+    }
+   ]
+  },
+  "seed2-hills": {
+   "Text": [
+    "The salt hills are white and quiet, and the wind tastes of old tears. The silo rises ahead, a rusted tower with its door welded shut. Fresh boot prints circle it. Something has been feeding on the grain dust here, and it has left a trail of flour-grey handprints up the ladder."
+   ],
+   "Choices": [
+    {
+     "Text": "I read the prints, and find the quiet way in.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 13,
+      "Pass": "seed2-grain",
+      "Fail": "seed2-ghoul",
+      "What": "read the prints, and find the quiet",
+      "PassDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "I cut the weld with a scrap torch.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "seed2-grain",
+     "Do": {
+      "xp": 30
+     }
+    },
+    {
+     "Text": "I pry the door and take what comes.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "seed2-grain",
+      "Fail": "seed2-ghoul",
+      "What": "pry the door and take what comes"
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "seed2-ghoul": {
+   "Text": [
+    "The door screams open and the dust moves. Two grey shapes rise from the grain heaps, pale as flour, eyes like wet pearls. They are Changed folk, gone strange from hunger, and they have guarded this hoard for years. They do not mean to give it up. They make a soft, sad, hungry sound."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "siloghoul",
+        2
+       ]
+      ],
+      "Win": "seed2-grain",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 60
+      }
+     }
+    },
+    {
+     "Text": "I speak soft and offer Jerky. They back away.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "seed2-grain",
+     "Do": {
+      "xp": 60,
+      "take": {
+       "Jerky": 1
+      }
+     }
+    }
+   ]
+  },
+  "seed2-grain": {
+   "Text": [
+    "Behind the heaps, a steel drum stands sealed with wax. Inside, wrapped in oilcloth, lies the old wheat, gold and whole, enough for a hundred fields. A scratched note is taped to the lid. \"For whoever comes after. Plant it where people are hungry.\" You carry the drum out into the white wind, and think hard."
+   ],
+   "Choices": [
+    {
+     "Text": "I weigh who is hungriest.",
+     "Goto": "seed2-choice",
+     "Do": {
+      "give": {
+       "Seeds": 3
+      }
+     }
+    }
+   ]
+  },
+  "seed2-choice": {
+   "Text": [
+    "Three roads lie open. The Keepers want the wheat sealed in the Vault, safe for a hundred years. Word has also come that an Ember Clan camp nearby is starving, with children among them. And Open Hand traders would pay richly for even a handful. The note says plant it where people are hungry."
+   ],
+   "Choices": [
+    {
+     "Text": "It goes to the Vault, as promised.",
+     "Goto": "seed2-vault",
+     "Do": {
+      "rep": {
+       "seed-keepers": 3,
+       "raider-clans": -1
+      }
+     }
+    },
+    {
+     "Text": "Half to the starving Clan camp. Half to the Vault.",
+     "Goto": "seed2-camp",
+     "Do": {
+      "rep": {
+       "raider-clans": 3,
+       "seed-keepers": 1,
+       "free-traders-league": -1
+      }
+     }
+    },
+    {
+     "Text": "I sell a share to the League for hard goods.",
+     "Goto": "seed2-camp",
+     "Do": {
+      "give": {
+       "Ammo": 4
+      },
+      "rep": {
+       "free-traders-league": 3,
+       "seed-keepers": -3
+      }
+     }
+    }
+   ]
+  },
+  "seed2-vault": {
+   "Text": [
+    "Hesper takes the drum and weeps, quietly, into her sleeve. The Vault will seal the wheat in cold clay, and the strain will outlive us all. \"You kept faith,\" she says. She gives you a ring of woven silver bark, cool and humming. It will turn aside a blow, once or twice."
+   ],
+   "Choices": [
+    {
+     "Text": "I nod and walk on.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-keepers-errand-2": "done"
+      },
+      "xp": 400,
+      "give": {
+       "Shield ring": 1
+      }
+     }
+    }
+   ]
+  },
+  "seed2-camp": {
+   "Text": [
+    "The Clan camp is a ring of patched tents and thin children. They bake flatbread that night from the first grain, and the whole camp smells of home. Hesper hears of it later and says little. The Keepers will remember. So will the Clans. Someone leaves a gift at your tent, wrapped in a clean grey rag."
+   ],
+   "Choices": [
+    {
+     "Text": "I accept it, and walk on.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-keepers-errand-2": "done"
+      },
+      "xp": 400,
+      "give": {
+       "Medi-cube": 1
+      }
+     }
+    }
+   ]
+  },
+  "church2-start": {
+   "Text": [
+    "Brother Tuning's superior, a calm priestess named Sister Amaris Veld, meets you at the gate of Signal Hill's outpost in Cinder Hollow. Her voice has a faint hum in it. \"You have been kind to our made ones,\" she says. \"One of them has gone missing. A woken hauler called Ferro. He walked into the Glow, singing.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I will find him.",
+     "Goto": "church2-trail",
+     "Do": {
+      "quest": {
+       "the-signal-errand-2": "open"
+      }
+     }
+    },
+    {
+     "Text": "Why would he walk into the Glow?",
+     "Goto": "church2-trail",
+     "Do": {
+      "quest": {
+       "the-signal-errand-2": "open"
+      }
+     }
+    }
+   ]
+  },
+  "church2-trail": {
+   "Text": [
+    "Ferro's tracks are deep ruts in black glass, ending at a dead relay tower. The air tingles. A faint tone rises from the base, a single hum that makes your teeth ache. Two rusted sentries stand guard, but their heads are tilted, as if listening to the same song."
+   ],
+   "Choices": [
+    {
+     "Text": "I creep past while they listen.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "church2-tower",
+      "Fail": "church2-sentry",
+      "What": "creep past while they listen",
+      "PassDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "I hum the tone back. They let me by.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "church2-tower",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "I break their circuit.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 14,
+      "Pass": "church2-tower",
+      "Fail": "church2-sentry",
+      "What": "break their circuit",
+      "PassDo": {
+       "xp": 30
+      }
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "church2-sentry": {
+   "Text": [
+    "The tone cracks. Both sentries snap upright, eyes blazing red. The song has been holding them still, and you broke it. They raise their arms. Behind them, the tower door hangs open. The sentries do not speak. They only know the shape of a threat, and you are standing in it."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        2
+       ]
+      ],
+      "Win": "church2-tower",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 70
+      }
+     }
+    }
+   ]
+  },
+  "church2-tower": {
+   "Text": [
+    "Inside, Ferro sits with his back to a humming core, eyes dim, patient. He is a big hauler, scarred, with old Church sigils scraped off his chest. \"I am not broken,\" he says. \"I am listening. Something below the forge woke me, and it asked a question. It asked if I was free.\" He looks up. \"I do not know.\""
+   ],
+   "Choices": [
+    {
+     "Text": "What did you answer?",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "church2-choice",
+      "Fail": "church2-choice",
+      "What": "what did you answer",
+      "PassDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "I listen to the hum, and hear what he hears.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "church2-choice",
+     "Do": {
+      "xp": 40,
+      "flag": [
+       "heard-the-deep"
+      ]
+     }
+    }
+   ]
+  },
+  "church2-choice": {
+   "Text": [
+    "Sister Amaris waits at the tower mouth with a binding cord, a blessing, and a hard eye. The Church would take Ferro back for repair, wiped and calm. The Open Hand offers him a free contract, no prayers. Or he could go with you, unclaimed. Ferro looks at you. He says nothing. He is waiting for your word."
+   ],
+   "Choices": [
+    {
+     "Text": "He goes home to the Church, as is right.",
+     "Goto": "church2-home",
+     "Do": {
+      "rep": {
+       "machine-cult": 3,
+       "free-traders-league": -1
+      }
+     }
+    },
+    {
+     "Text": "He is free. I will vouch for him to the League.",
+     "Goto": "church2-free",
+     "Do": {
+      "rep": {
+       "free-traders-league": 3,
+       "machine-cult": -2
+      }
+     }
+    },
+    {
+     "Text": "He walks beside me, and answers to no one.",
+     "Goto": "church2-free",
+     "Do": {
+      "rep": {
+       "machine-cult": -1,
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "church2-home": {
+   "Text": [
+    "Amaris lays a hand on Ferro's shoulder, and he bows. The Church takes him back with gentle care. His voice is calmer when he leaves, and a little less his own. Amaris presses a cold bright blade into your hand. \"The forge made this for a faithful friend,\" she says. \"It burns like noon.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I take it, and go.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-signal-errand-2": "done"
+      },
+      "xp": 400,
+      "give": {
+       "Sun-lance": 1
+      }
+     }
+    }
+   ]
+  },
+  "church2-free": {
+   "Text": [
+    "Ferro stands straighter than you have ever seen a machine stand. He bows to you, once. Amaris watches, her face hard, then softer. \"The Church will say you stole him,\" she says. \"I will say he chose.\" A League trader slips you a small humming box, thanks in cool plastic. Ferro walks into the dusk, whistling."
+   ],
+   "Choices": [
+    {
+     "Text": "I wave him on.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-signal-errand-2": "done"
+      },
+      "xp": 400,
+      "give": {
+       "Medi-cube": 1
+      }
+     }
+    }
+   ]
+  },
+  "clan2-start": {
+   "Text": [
+    "A Clan elder named Dagny Cask, with a face like a burnt walnut and a laugh like a rock slide, finds you at the Last Lamp. \"You ride clean for us,\" she says. \"So hear this. A claimant to the Salt Throne has stolen our sacred drum. Bring it back, and no blood is owed. Fail, and the wind-wagons will roll.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Where do I find this thief?",
+     "Goto": "clan2-camp",
+     "Do": {
+      "quest": {
+       "the-clan-errand-2": "open"
+      }
+     }
+    },
+    {
+     "Text": "I will get it back.",
+     "Goto": "clan2-camp",
+     "Do": {
+      "quest": {
+       "the-clan-errand-2": "open"
+      }
+     }
+    }
+   ]
+  },
+  "clan2-camp": {
+   "Text": [
+    "The thief's camp is a ring of wagons on a dry lakebed, banners snapping in the wind. A young claimant named Torvald Rusk stands on a crate, shouting to a crowd. The sacred drum sits behind him, taller than a child, painted red. Two emberblades watch you walk in, hands on their cleavers."
+   ],
+   "Choices": [
+    {
+     "Text": "I speak to the crowd, and shame him.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "clan2-drum",
+      "Fail": "clan2-brawl",
+      "What": "speak to the crowd, and shame him",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "I slip in at night and take the drum.",
+     "If": {
+      "role": "rover"
+     },
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "clan2-drum",
+      "Fail": "clan2-brawl",
+      "What": "slip in at night and take the drum",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "I demand the drum, hard and loud.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 13,
+      "Pass": "clan2-drum",
+      "Fail": "clan2-brawl",
+      "What": "demand the drum, hard and loud"
+     }
+    }
+   ]
+  },
+  "clan2-brawl": {
+   "Text": [
+    "The crowd roars. The emberblades step out, grins wide. Rusk laughs from his crate. \"Take her!\" he shouts. Dust lifts, wind snaps the banners, and a ring of cheering raiders closes in. It is a fair fight, loud and ugly, and everyone wants to watch it."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "emberblade",
+        2
+       ]
+      ],
+      "Win": "clan2-drum",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 70
+      }
+     }
+    }
+   ]
+  },
+  "clan2-drum": {
+   "Text": [
+    "The drum sounds like a heartbeat when you lift it. Rusk, sulking, mutters the truth. \"My uncle sat the Throne once. I only wanted his drum to sit it too.\" Then he says, quieter, that the true heir is his sister, who hides in a wagon, afraid. Dagny's people will want blood either way. You decide who gets the drum."
+   ],
+   "Choices": [
+    {
+     "Text": "I carry it to Dagny, as I promised.",
+     "Goto": "clan2-choice"
+    }
+   ]
+  },
+  "clan2-choice": {
+   "Text": [
+    "The sister, Ysolde, steps out, thin and scared. Dagny's wagon rolls up behind you, drums rattling. Dagny wants the drum home and the thief punished. Ysolde asks for peace and a place at the fire. A Clean Line scout watches from far ridge, notebook in hand, eager to see the clans bleed."
+   ],
+   "Choices": [
+    {
+     "Text": "The drum goes home. Rusk answers for it.",
+     "Goto": "clan2-honor",
+     "Do": {
+      "rep": {
+       "raider-clans": 3,
+       "pure-human-enclave": 1
+      }
+     }
+    },
+    {
+     "Text": "I give the drum to Ysolde. Let the clans choose.",
+     "Goto": "clan2-peace",
+     "Do": {
+      "rep": {
+       "raider-clans": 2,
+       "free-traders-league": 2
+      }
+     }
+    },
+    {
+     "Text": "I trade the drum to the Clean Line scout for goods.",
+     "Goto": "clan2-peace",
+     "Do": {
+      "give": {
+       "Purge tab": 3
+      },
+      "rep": {
+       "pure-human-enclave": 3,
+       "raider-clans": -4
+      }
+     }
+    }
+   ]
+  },
+  "clan2-honor": {
+   "Text": [
+    "Dagny beats the drum once, and the wind-wagons answer from across the flats. Rusk walks into exile with a bundle on his back, head high, as the law demands. \"Fair,\" Dagny says. She hands you a long, bright spear that hums in the dry air, a gift from the old clan forges. It hums like summer."
+   ],
+   "Choices": [
+    {
+     "Text": "I accept it with both hands.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-clan-errand-2": "done"
+      },
+      "xp": 400,
+      "give": {
+       "Sun-lance": 1
+      }
+     }
+    }
+   ]
+  },
+  "clan2-peace": {
+   "Text": [
+    "The clans argue until dark, and then, at last, they sit. It is not peace. It is better than that: it is talk. Ysolde thanks you with a ring cut from wagon steel, still warm from her hand. Someone is already roasting something over the fire. It smells very good, and very dangerous."
+   ],
+   "Choices": [
+    {
+     "Text": "I nod, and leave them to it.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-clan-errand-2": "done"
+      },
+      "xp": 400,
+      "give": {
+       "Shield ring": 1
+      }
+     }
+    }
+   ]
+  },
+  "clean2-start": {
+   "Text": [
+    "Under a white awning in Cinder Hollow, Warden-Marshal Edda Holloway, tall and polite, waits with a cup of clean water. The Clean Line's face in the Hollow. \"You have been a friend,\" she says. \"I need a favor, quietly. A lost census crate was taken by scavengers. It lists our people by name. In the wrong hands, it is a hunting list.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I will find it.",
+     "Goto": "clean2-ruin",
+     "Do": {
+      "quest": {
+       "the-clean-errand-2": "open"
+      }
+     }
+    },
+    {
+     "Text": "Who would want a list of names?",
+     "Goto": "clean2-ruin",
+     "Do": {
+      "quest": {
+       "the-clean-errand-2": "open"
+      }
+     }
+    }
+   ]
+  },
+  "clean2-ruin": {
+   "Text": [
+    "The scavengers' den is a collapsed pharmacy, shelves flat, floors slick with old rain. A tallyman stands at the door, ledger strapped to his chest, staff in hand. He looks up, and he remembers your face, though you have never met. \"Visitors must sign,\" he says. His voice is calm. His eyes are not."
+   ],
+   "Choices": [
+    {
+     "Text": "I sign a false name, and smile.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 13,
+      "Pass": "clean2-crate",
+      "Fail": "clean2-guard",
+      "What": "sign a false name, and smile",
+      "PassDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "I fake his ledger with a scrap forgery.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "clean2-crate",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "I walk past him.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 14,
+      "Pass": "clean2-crate",
+      "Fail": "clean2-guard",
+      "What": "walk past him"
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "clean2-guard": {
+   "Text": [
+    "The tallyman raises his staff. \"No name, no passage.\" Another guard drops from the shelves, white coat flapping. The Clean Line trains its people to be polite, and then to be thorough. The fight is brief, ordered, and exact. You are being counted. You would rather not be counted."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tallyman",
+        2
+       ]
+      ],
+      "Win": "clean2-crate",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 70
+      }
+     }
+    }
+   ]
+  },
+  "clean2-crate": {
+   "Text": [
+    "Behind the counter, the crate lies cracked open. Inside are paper rolls tied with white string, names in tidy ink. Not just Clean Line names. Rootfolk, Changed, beast-kin, all marked with small grey boxes. Notes beside each: \"unfit,\" \"watch,\" \"remove.\" Edda has not told you the whole truth. She has not told you all of it."
+   ],
+   "Choices": [
+    {
+     "Text": "I read every page, slowly.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "clean2-choice",
+      "Fail": "clean2-choice",
+      "What": "read every page, slowly",
+      "PassDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "I bundle it up, and say nothing.",
+     "Goto": "clean2-choice"
+    }
+   ]
+  },
+  "clean2-choice": {
+   "Text": [
+    "Edda waits in the rain outside the pharmacy, hands folded. \"Burn the grey boxes, if you must,\" she says softly, \"but the census is our order. Without it, we fail.\" The Seed-Keepers would take the crate and warn the targeted. A Hollow rumor says the League would pay well to hear the list."
+   ],
+   "Choices": [
+    {
+     "Text": "I return it to Edda, grey boxes and all.",
+     "Goto": "clean2-return",
+     "Do": {
+      "rep": {
+       "pure-human-enclave": 3,
+       "seed-keepers": -2
+      }
+     }
+    },
+    {
+     "Text": "I tear out the grey pages and burn them.",
+     "Goto": "clean2-burn",
+     "Do": {
+      "rep": {
+       "pure-human-enclave": -1,
+       "seed-keepers": 2,
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I give the whole crate to the Seed-Keepers.",
+     "Goto": "clean2-burn",
+     "Do": {
+      "rep": {
+       "seed-keepers": 3,
+       "pure-human-enclave": -4
+      }
+     }
+    }
+   ]
+  },
+  "clean2-return": {
+   "Text": [
+    "Edda takes the crate with gentle hands, and thanks you with a tight, correct smile. She does not mention the grey boxes. You do not either. She opens a case and lays a gleaming ring in your palm, white as a bone. \"Clean Line craft,\" she says. \"It will keep you safe from harm.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I take it, and leave.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-clean-errand-2": "done"
+      },
+      "xp": 400,
+      "give": {
+       "Shield ring": 1
+      }
+     }
+    }
+   ]
+  },
+  "clean2-burn": {
+   "Text": [
+    "The grey pages curl and go black. Somewhere across the Hollow, a few people will sleep easier tonight, and never know why. Edda will know, soon. A Keeper slips you a small cube of green glass, cool and humming with some old medicine. \"For the quiet kindness,\" she says. \"May you never be counted.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I pocket the cube, and walk on.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-clean-errand-2": "done"
+      },
+      "xp": 400,
+      "give": {
+       "Medi-cube": 1
+      }
+     }
+    }
+   ]
+  },
+  "hand2-start": {
+   "Text": [
+    "At the Open Hand's stall in Trader Clem's market, a broad, cheerful woman named Quill Aberfoy waves you over. She wears fourteen rings and a patched coat. \"Friend of the League,\" she says, grinning. \"I have a problem that pays. A convoy of ours sits stuck in the Drowned Mall flats, tolls unpaid, drivers frightened. Help me clear it, and the League remembers.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I will sort it.",
+     "Goto": "hand2-convoy",
+     "Do": {
+      "quest": {
+       "the-hand-errand-2": "open"
+      }
+     }
+    },
+    {
+     "Text": "What kind of tolls?",
+     "Goto": "hand2-convoy",
+     "Do": {
+      "quest": {
+       "the-hand-errand-2": "open"
+      }
+     }
+    }
+   ]
+  },
+  "hand2-convoy": {
+   "Text": [
+    "The convoy squats on a cracked highway, six wagons nose to tail, drivers hiding underneath. Across the road, a toll gate of welded junk and a tollboss, huge and bored, flicking a coin. His thugs lounge on the barrier. \"Ten wagons of goods, ten shares of everything,\" he says. \"Or you can turn around.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I talk him down, trader to trader.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "hand2-wagon",
+      "Fail": "hand2-fight",
+      "What": "talk him down, trader to trader",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "I speak the old toll law, word for word.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "hand2-wagon",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "I shove through the gate.",
+     "Goto": "hand2-fight"
+    }
+   ],
+   "Glow": 1
+  },
+  "hand2-fight": {
+   "Text": [
+    "The tollboss laughs, and the thugs hop down. The gate groans. Behind you, the drivers cheer weakly from under their wagons. It is a rough fight, a boss with a club and two grinning thugs, in the middle of a ruined highway, with a very large audience of frightened traders."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollboss",
+        1
+       ]
+      ],
+      "Win": "hand2-wagon",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 80
+      }
+     }
+    }
+   ]
+  },
+  "hand2-wagon": {
+   "Text": [
+    "In the last wagon, under a tarp, is the real trouble. Quill's convoy is carrying something she has not mentioned: a crate of Old World medicine, forty vials, rare. The drivers whisper that Quill means to sell it dear, only to those who can pay. Meanwhile, a fever runs through the Hollow's poorest quarter."
+   ],
+   "Choices": [
+    {
+     "Text": "I read the manifest closely.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "hand2-choice",
+      "Fail": "hand2-choice",
+      "What": "read the manifest closely",
+      "PassDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "I say nothing, and drive the wagon on.",
+     "Goto": "hand2-choice"
+    }
+   ]
+  },
+  "hand2-choice": {
+   "Text": [
+    "Quill meets you in the Hollow, hands wide, smile steady. The League's rule is simple: goods go to buyers. But Doc Sallow's clinic is full, and children cough in the Hollow's lower lanes. The Clean Line would buy the crate and keep it sealed for their own. Everyone is watching what you do."
+   ],
+   "Choices": [
+    {
+     "Text": "It goes to Quill, as the contract says.",
+     "Goto": "hand2-sold",
+     "Do": {
+      "rep": {
+       "free-traders-league": 3,
+       "seed-keepers": -1
+      }
+     }
+    },
+    {
+     "Text": "Half to Doc Sallow's clinic, the rest to Quill.",
+     "Goto": "hand2-shared",
+     "Do": {
+      "rep": {
+       "free-traders-league": 1,
+       "seed-keepers": 2
+      }
+     }
+    },
+    {
+     "Text": "The Clean Line gets it. They pay in full.",
+     "Goto": "hand2-sold",
+     "Do": {
+      "give": {
+       "Ammo": 6
+      },
+      "rep": {
+       "pure-human-enclave": 3,
+       "free-traders-league": -3
+      }
+     }
+    }
+   ]
+  },
+  "hand2-sold": {
+   "Text": [
+    "Quill counts coin-goods with practiced fingers, and slides a heavy sun-bright spear across the table. \"League gift,\" she says. \"The best we have.\" The Hollow's lower lanes stay sick a while longer. You tell yourself it was the contract. The spear is warm in your hand, and does not argue."
+   ],
+   "Choices": [
+    {
+     "Text": "I take it, and go.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-hand-errand-2": "done"
+      },
+      "xp": 400,
+      "give": {
+       "Sun-lance": 1
+      }
+     }
+    }
+   ]
+  },
+  "hand2-shared": {
+   "Text": [
+    "Doc Sallow takes her half with shaking hands, and by dark the lower lanes smell of boiled herbs and hope. Quill watches from the market, rings clicking, then shrugs. \"Business is not everything,\" she says. She tosses you a green glass cube, still cold from the crate. \"On the house.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I catch it, and thank her.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-hand-errand-2": "done"
+      },
+      "xp": 400,
+      "give": {
+       "Medi-cube": 1
+      }
+     }
+    }
+   ]
+  },
+  "unw1-start": {
+   "Text": [
+    "Cinder Hollow's square is quiet this morning. A lean woman in a patched grey coat sits on an upturned bucket, a sledgehammer across her knees. Unmaker Ila Brenn does not look up. \"There is a radio mast on the ridge,\" she says. \"It still hums at night. It keeps the old world awake. Help me put it to sleep.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Tell me the way. I will help.",
+     "Goto": "unw1-road",
+     "Do": {
+      "quest": {
+       "unwound-errand-1": "open"
+      }
+     }
+    },
+    {
+     "Text": "Why does a hum bother you so?",
+     "Goto": "unw1-road",
+     "Do": {
+      "quest": {
+       "unwound-errand-1": "open"
+      }
+     }
+    }
+   ]
+  },
+  "unw1-road": {
+   "Text": [
+    "The ridge path is steep and strewn with cable. Somewhere above, a thin song rises and falls. Ila walks ahead, never breathing hard. \"Things that sing at night are not resting,\" she says. \"They are calling. I would like to know who answers.\" The cables hang like vines, and one of them is warm to the touch."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb the wet rock to the ridge.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "unw1-yard",
+      "Fail": "unw1-yard",
+      "What": "climb the wet rock to the ridge",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "I trace the warm cable to the yard.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "unw1-yard",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Follow Ila quietly and keep your eyes open.",
+     "Goto": "unw1-yard"
+    }
+   ]
+  },
+  "unw1-yard": {
+   "Text": [
+    "At the top stands the mast, white and tall, wrapped in rust. Around its foot a squat machine on stilt legs turns its head toward you and sings a thin alarm. A hand-lettered sign hangs from it: PLEASE WAIT. Ila lifts her hammer. \"It will not wait,\" she says. \"It never has.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "mastwarden",
+        1
+       ]
+      ],
+      "Win": "unw1-mast",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 60
+      }
+     }
+    },
+    {
+     "Text": "I speak to it in its own old tongue and ask it to stand down.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "unw1-mast",
+     "Do": {
+      "xp": 60
+     }
+    },
+    {
+     "Text": "Talk past it. Say we are here to repair the mast.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "unw1-mast",
+      "Fail": "unw1-yard",
+      "What": "talk past it. Say we are here",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    }
+   ]
+  },
+  "unw1-mast": {
+   "Text": [
+    "The mast door hangs open. Inside, a dusty console glows green. A voice crackles, faint and polite: \"Day nine thousand, four hundred. No callers. I am still here.\" Ila's jaw works. Under the console sits a small box, warm and humming, wired to a hundred dead lines. The voice asks, almost shyly, if you would like to leave a message."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask the voice who it has been calling.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "unw1-choice",
+      "Fail": "unw1-choice",
+      "What": "ask the voice who it has been calling",
+      "PassDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Say nothing. Ask Ila what she wants done.",
+     "Goto": "unw1-choice"
+    }
+   ]
+  },
+  "unw1-choice": {
+   "Text": [
+    "Ila sets down the hammer for a moment. \"It is only a voice,\" she says, and her own voice is not steady. \"But if we leave it, it keeps the old signal alive, and the signal keeps the Church fed.\" The box hums. A message light blinks. It might be the last call from somewhere very far away. You hold the hammer, or the box."
+   ],
+   "Choices": [
+    {
+     "Text": "Smash the mast. It sleeps, as the Unwound ask.",
+     "Goto": "unw1-smash"
+    },
+    {
+     "Text": "Pull the box, leave the mast, and carry the voice out.",
+     "Goto": "unw1-spare"
+    },
+    {
+     "Text": "I ask the voice if it wants to be unmade.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "unw1-spare",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "unw1-smash": {
+   "Text": [
+    "The mast comes down in three long strokes, and the hum ends like a held breath let go. Ila sorts every part into piles: iron, copper, glass. She works without speaking, then lays a hand flat on the dead console. \"Rest well,\" she says. At the bottom of the hill she gives you her thanks, and a bundle of cable."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk back to the square.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "unwound-errand-1": "done"
+      },
+      "xp": 250,
+      "give": {
+       "Scrap": 4
+      },
+      "rep": {
+       "unwound": 3,
+       "machine-cult": -2
+      }
+     }
+    }
+   ]
+  },
+  "unw1-spare": {
+   "Text": [
+    "You lift the humming box free. The mast goes silent, but the voice, smaller now, keeps talking from your hands: \"Day nine thousand, four hundred and one.\" Ila stares, then laughs once, short and wet. \"A cripple in a box. Fine. It does not call anyone now.\" She tears the cables down herself, and lets you keep the thing."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk back to the square.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "unwound-errand-1": "done"
+      },
+      "xp": 250,
+      "give": {
+       "Power cell": 1
+      },
+      "rep": {
+       "unwound": 2
+      }
+     }
+    }
+   ]
+  },
+  "unw2-start": {
+   "Text": [
+    "A cart creaks into Cinder Hollow loaded with broken bells, pipes and fan blades. Unmaker Ila Brenn walks beside it, thinner than before. \"The hearth-house at Cold Ford has a boiler engine still turning,\" she says. \"Thirty people eat bread because of it. I must unmake it, or let it spread. I need someone who can look at the whole thing.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Show me the engine. I will look first.",
+     "Goto": "unw2-ford",
+     "Do": {
+      "quest": {
+       "unwound-errand-2": "open"
+      }
+     }
+    },
+    {
+     "Text": "Thirty people eat from it? Why unmake it?",
+     "Goto": "unw2-ford",
+     "Do": {
+      "quest": {
+       "unwound-errand-2": "open"
+      }
+     }
+    }
+   ]
+  },
+  "unw2-ford": {
+   "Text": [
+    "Cold Ford is a huddle of tin roofs around a squat stone house. Inside, an old boiler engine turns a millstone, steady and warm. The miller, a broad man named Gorran Tove, wipes flour from his hands. \"It saved us all winter,\" he says. \"Ila says the engine will rot the ground. Does it?\" Everyone watches you."
+   ],
+   "Choices": [
+    {
+     "Text": "Examine the engine for leaks and poison.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 13,
+      "Pass": "unw2-truth",
+      "Fail": "unw2-truth",
+      "What": "examine the engine for leaks",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "I open the casing and check the burn.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "unw2-truth",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Ask Gorran what the engine has cost him.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "unw2-truth",
+      "Fail": "unw2-truth",
+      "What": "ask Gorran what the engine has cost",
+      "PassDo": {
+       "xp": 20
+      }
+     }
+    }
+   ]
+  },
+  "unw2-truth": {
+   "Text": [
+    "The boiler is clean, but its stack leaks a faint violet smoke that makes the dust ring pale. Where it drifts, grass has gone grey. It is not the engine alone; it is its fuel, old fluid from a drum Gorran found, and the drum is nearly empty. Ila watches your face. Gorran watches too. Both want an answer, and neither will like all of it."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell them the truth: the engine works, but the fuel poisons.",
+     "Goto": "unw2-choice",
+     "Do": {
+      "xp": 30
+     }
+    },
+    {
+     "Text": "Tell Ila it is safe enough, and Gorran it is nearly done.",
+     "Goto": "unw2-choice"
+    },
+    {
+     "Text": "Say nothing yet. Walk the field and think.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "unw2-choice",
+      "Fail": "unw2-choice",
+      "What": "say nothing yet. Walk the field",
+      "PassDo": {
+       "xp": 20
+      }
+     }
+    }
+   ]
+  },
+  "unw2-choice": {
+   "Text": [
+    "Ila steps in front of the millstone. \"Unmake it now, and thirty people go hungry until spring. Or the grey spreads,\" she says. Gorran folds his arms. \"Let it run until the drum is gone. Then we will unwind it ourselves.\" Outside, a rumble. Four raiders in Hollow colors come down the road, drawn by the smoke. They want the engine too."
+   ],
+   "Choices": [
+    {
+     "Text": "Stand with Ila and Gorran against the raiders.",
+     "Goto": "unw2-fight"
+    },
+    {
+     "Text": "Let the raiders have the engine. Keep the people safe.",
+     "Goto": "unw2-raid"
+    },
+    {
+     "Text": "Pull down the stack and save the bread.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "unw2-bread",
+      "Fail": "unw2-fight",
+      "What": "pull down the stack and save the bread",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    }
+   ]
+  },
+  "unw2-fight": {
+   "Text": [
+    "The raiders do not stop to talk. One swings a chain; Gorran drops behind the mill. Ila's hammer comes down on a bad knee, and the raider shrieks. Behind you, the engine keeps turning, steady and warm, as if nothing at all were wrong. Four more shadows crawl over the fence."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "emberblade",
+        2
+       ]
+      ],
+      "Win": "unw2-bread",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 80
+      }
+     }
+    }
+   ]
+  },
+  "unw2-bread": {
+   "Text": [
+    "The raiders are gone. Gorran leans against the millstone, breathing hard. Ila says nothing for a long time. Then she kneels and turns the fuel valve closed. \"We unwind it in spring,\" she says. \"When the grain is stored. Not before.\" She hands you a folded cloth of old cable-twine. \"This is the first time I have ever waited.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Take the twine and go home.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "unwound-errand-2": "done"
+      },
+      "xp": 400,
+      "give": {
+       "Rope": 2,
+       "Medi-cube": 1
+      },
+      "rep": {
+       "unwound": 3,
+       "machine-cult": -2
+      }
+     }
+    }
+   ]
+  },
+  "unw2-raid": {
+   "Text": [
+    "The raiders swarm the stone house, laughing, and Gorran hands over the keys with shaking fingers. The engine is torn from its bed and chained to a wagon. It coughs once, then stops. Ila does not cry out; she watches it go, hands clenched. \"Well,\" she says. \"It is unmade. Not how I wanted. Thirty people will eat poorly.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Walk back to the square, ashamed.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "unwound-errand-2": "done"
+      },
+      "xp": 200,
+      "give": {
+       "Scrap": 3
+      },
+      "rep": {
+       "unwound": 2,
+       "raider-clans": -1
+      }
+     }
+    }
+   ]
+  },
+  "cnt1-start": {
+   "Text": [
+    "The Last Lamp's back room smells of hot oil and old paper. A thin man with ink on his cuffs sets a brass clock on the table. Archivist Teodor Vance blinks as if daylight has startled him. \"I keep the Long Count,\" he says. \"Our ledgers say the day. The town says another. I need a witness who will count, truly, and not guess.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I will count for you. Where do we begin?",
+     "Goto": "cnt1-road",
+     "Do": {
+      "quest": {
+       "count-errand-1": "open"
+      }
+     }
+    },
+    {
+     "Text": "What is wrong with the clock?",
+     "Goto": "cnt1-road",
+     "Do": {
+      "quest": {
+       "count-errand-1": "open"
+      }
+     }
+    }
+   ]
+  },
+  "cnt1-road": {
+   "Text": [
+    "Teodor leads you to a rail depot, its roof half gone, its platform scattered with bird bones. Three clocks hang on the far wall, each frozen at a different hour. \"Every one of these was set by someone who was sure,\" he says. \"A day is a kind of promise. I want to find out who broke it first.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Search the depot for dated papers.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "cnt1-ledger",
+      "Fail": "cnt1-wyrm",
+      "What": "search the depot for dated papers",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I wind the clocks one by one and listen.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "cnt1-ledger",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Wait and watch what the birds do.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "cnt1-ledger",
+      "Fail": "cnt1-wyrm",
+      "What": "wait and watch what the birds do"
+     }
+    }
+   ]
+  },
+  "cnt1-wyrm": {
+   "Text": [
+    "A tick behind the wall, then another. A long coil of gear and spring slides from a broken vent, chewing a ledger spine as it comes. It does not look at you. It looks at the clocks, and hates them. Teodor backs away, clutching a notebook. \"A clockwyrm,\" he whispers. \"It eats the hours. Please, do not let it eat mine.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "clockwyrm",
+        1
+       ]
+      ],
+      "Win": "cnt1-ledger",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 80
+      }
+     }
+    },
+    {
+     "Text": "I toss a Power cell and wind it down.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "cnt1-ledger",
+     "Do": {
+      "xp": 60
+     }
+    }
+   ]
+  },
+  "cnt1-ledger": {
+   "Text": [
+    "Under the platform boards you find a tin box, dry and sealed. Inside lies a station ledger, every line dated, every entry in the same careful hand. The last page ends mid-word, with three days circled in red. Teodor reads in silence, his lips moving. \"Two of these days are false,\" he says. \"Someone changed the count.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Compare the pages and find the false days.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 13,
+      "Pass": "cnt1-choice",
+      "Fail": "cnt1-choice",
+      "What": "compare the pages and find the false",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "Ask Teodor what he will do with it.",
+     "Goto": "cnt1-choice"
+    }
+   ]
+  },
+  "cnt1-choice": {
+   "Text": [
+    "Teodor holds the ledger like a sleeping child. The false days were changed by the Long Count's own founder, to hide a bad harvest and the people he let starve. \"The Count is our faith,\" he says. \"If I publish it, we may lose what we are.\" The town wants its calendar settled. The founder's grave is two streets away."
+   ],
+   "Choices": [
+    {
+     "Text": "Publish it. The truth should be kept dated.",
+     "Goto": "cnt1-truth"
+    },
+    {
+     "Text": "Seal the ledger, and tell only the senior archivists.",
+     "Goto": "cnt1-quiet"
+    },
+    {
+     "Text": "I help him write it as a lesson, not a scandal.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "cnt1-truth",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "cnt1-truth": {
+   "Text": [
+    "Teodor reads the ledger aloud at the Noon Table. No one speaks when he finishes. Then an old woman with bad eyes stands, slowly, and strikes two lines through the founder's name with her own pen. \"Better late than hidden,\" she says. The Count loses an idol, and gains a correction. Teodor presses a clean map scrap into your hand."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave them to their long work.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "count-errand-1": "done"
+      },
+      "xp": 250,
+      "give": {
+       "Map scrap": 1
+      },
+      "rep": {
+       "long-count": 3,
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "cnt1-quiet": {
+   "Text": [
+    "Teodor locks the ledger in the deep archive, beside the three clocks. The false days stay false, and the Count stays whole. He thanks you quietly, but his hands tremble when he does, and he does not look at the wall of dates. \"I will carry it,\" he says. \"Someone must.\" He gives you a small wrapped lamp-oil."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave him with his burden.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "count-errand-1": "done"
+      },
+      "xp": 220,
+      "give": {
+       "Power cell": 1
+      },
+      "rep": {
+       "long-count": 2
+      }
+     }
+    }
+   ]
+  },
+  "cnt2-start": {
+   "Text": [
+    "Archivist Teodor Vance finds you at the market, out of breath and carrying a blanket-wrapped bundle. \"The Long Count has a Great Clock at Mercer Hall,\" he says. \"It has stopped. Someone is using the hour to hide something. A caravan comes tonight, and three archivists have vanished. Will you come?\""
+   ],
+   "Choices": [
+    {
+     "Text": "I will come. Lead on.",
+     "Goto": "cnt2-hall",
+     "Do": {
+      "quest": {
+       "count-errand-2": "open"
+      }
+     }
+    },
+    {
+     "Text": "Vanished? Tell me more first.",
+     "Goto": "cnt2-hall",
+     "Do": {
+      "quest": {
+       "count-errand-2": "open"
+      }
+     }
+    }
+   ]
+  },
+  "cnt2-hall": {
+   "Text": [
+    "Mercer Hall is a tall stone barn, its great clock-face dark and still. A few archivists huddle in a side chamber, whispering. An old keeper named Imre Calloway wrings his hands. \"Hours go missing,\" he says. \"A bell rings and nobody agrees which. And Pia, our youngest, went into the clock-room at dusk and has not come out.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Search the hall for signs of the missing.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 13,
+      "Pass": "cnt2-gears",
+      "Fail": "cnt2-gears",
+      "What": "search the hall for signs",
+      "PassDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "I follow the sound of the gears.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "cnt2-gears",
+     "Do": {
+      "xp": 30
+     }
+    },
+    {
+     "Text": "I post myself at the clock-room door.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "cnt2-gears",
+     "Do": {
+      "xp": 20
+     }
+    }
+   ]
+  },
+  "cnt2-gears": {
+   "Text": [
+    "The clock-room is a forest of brass and iron, stairs spiraling into the dark. The big wheel turns, but wrongly: backward, then forward, a drunken lurch. Between the teeth a small white face peeks out. Pia, caught in a rope of cable, looks cheerful and terrified. \"Hello,\" she says. \"Do not touch the green wheel. It is thinking.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Free her with steady hands.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "cnt2-green",
+      "Fail": "cnt2-green",
+      "What": "free her with steady hands",
+      "PassDo": {
+       "xp": 40
+      },
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    },
+    {
+     "Text": "I reroute the cable and set her loose.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "cnt2-green",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Ask Pia what the green wheel is doing.",
+     "Goto": "cnt2-green"
+    }
+   ]
+  },
+  "cnt2-green": {
+   "Text": [
+    "Pia, free at last, points to a wheel of green glass at the top of the stair. Behind it, a seam of pale light glows, narrow as a blade. \"It sends hours somewhere else,\" she says. \"Every hour, a little. The clock is not broken. It is bleeding.\" Imre goes pale. A clockwyrm uncoils from the shadows beside it, hungry."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "clockwyrm",
+        1
+       ]
+      ],
+      "Win": "cnt2-choice",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 90
+      }
+     }
+    },
+    {
+     "Text": "I touch the glass and feel the thread. I hold it still.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "cnt2-choice",
+     "Do": {
+      "xp": 70
+     }
+    }
+   ]
+  },
+  "cnt2-choice": {
+   "Text": [
+    "The seam hums. A voice in the glass murmurs a date no archivist has ever written: a day far ahead, or far behind. Imre whispers, \"If we close it, we lose our best proof that time is wide. If we leave it, the hours bleed out.\" Pia looks at you, small and certain. The clock waits, ticking, undecided."
+   ],
+   "Choices": [
+    {
+     "Text": "Close the seam. Save the hours.",
+     "Goto": "cnt2-close"
+    },
+    {
+     "Text": "Leave it open, and let the Count learn from it.",
+     "Goto": "cnt2-open"
+    },
+    {
+     "Text": "Ask the clock for the true date.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 14,
+      "Pass": "cnt2-close",
+      "Fail": "cnt2-open",
+      "What": "ask the clock for the true date",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    }
+   ]
+  },
+  "cnt2-close": {
+   "Text": [
+    "The glass dims, the seam narrows, and the great wheel settles into a slow, honest turn. The bell tolls, and every archivist in the hall nods at once: same hour, same bell. Imre weeps without shame. Pia hands you a brass token, stamped with a single day. \"That is today,\" she says. \"Now we are sure. Thank you.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Take the token and go.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "count-errand-2": "done"
+      },
+      "xp": 450,
+      "give": {
+       "Shield ring": 1
+      },
+      "rep": {
+       "long-count": 3,
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "cnt2-open": {
+   "Text": [
+    "The seam stays open, a thin pale thread above the green wheel. The clock keeps its drunken beat, but the archivists begin to write, fast, in many hands: every odd hour, every voice from beyond. \"A window,\" Imre says. \"Not a wound.\" Pia tucks a sheet of notes into your pack. \"For the records. For luck.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Take the notes and go.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "count-errand-2": "done"
+      },
+      "xp": 400,
+      "give": {
+       "Map scrap": 2
+      },
+      "rep": {
+       "long-count": 2
+      }
+     }
+    }
+   ]
+  },
+  "grn1-start": {
+   "Text": [
+    "At the quarry's edge, a young man with bark-grey skin and vine-wrapped arms waits beside a cart of seedlings. Fernwarden Yarrow Tull taps his staff. \"Cinder Hollow's road is broken stone,\" he says. \"Under it are roots, waiting. I need hands to open the way. No one stands in my road, or my seedlings die.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I will help. Where do we start?",
+     "Goto": "grn1-road",
+     "Do": {
+      "quest": {
+       "green-errand-1": "open"
+      }
+     }
+    },
+    {
+     "Text": "You want me to tear up the road?",
+     "Goto": "grn1-road",
+     "Do": {
+      "quest": {
+       "green-errand-1": "open"
+      }
+     }
+    }
+   ]
+  },
+  "grn1-road": {
+   "Text": [
+    "The old road runs north, cracked and sunk. In the gaps, thin green threads strain upward: grass, creepers, small trees. Yarrow kneels, strokes a shoot, and murmurs to it. \"Every pot that cracked saved one seed,\" he says. \"Every road that breaks gives a tree a chance. I ask only that we help them along.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Haul the broken slabs aside.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "grn1-trader",
+      "Fail": "grn1-trader",
+      "What": "haul the broken slabs aside",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "I rig a lever from scrap and the slabs lift easily.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "grn1-trader",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Plant what Yarrow hands me, one by one.",
+     "Goto": "grn1-trader"
+    }
+   ]
+  },
+  "grn1-trader": {
+   "Text": [
+    "A string of mules halts at the cleared gap, and a stern woman in Open Hand colors steps down. \"This is a trade road,\" she says. \"You are tearing it up for weeds?\" Behind her, two guards put hands to clubs. Yarrow does not move. His arms tighten; his staff creaks. The seedlings in the cart rustle, as if listening."
+   ],
+   "Choices": [
+    {
+     "Text": "Calm both sides.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "grn1-peace",
+      "Fail": "grn1-fight",
+      "What": "calm both sides",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "I speak for the road, and for the roots both.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "grn1-peace",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Stand with Yarrow.",
+     "Goto": "grn1-fight"
+    }
+   ]
+  },
+  "grn1-fight": {
+   "Text": [
+    "The guards charge. Yarrow's staff cracks a shin; vines burst from the broken stone and wrap an ankle. The trader stumbles back, shouting. You step in as the fight rolls over the road, seedlings trembling in their pots. Dust rises, and a red root splits the stone behind you, hungry and sudden."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "grn1-peace",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 70
+      }
+     }
+    }
+   ]
+  },
+  "grn1-peace": {
+   "Text": [
+    "The road lies open, a green seam through grey stone. The trader sits on a slab, rubbing her shin. \"Fine,\" she says. \"Leave a path wide enough for a mule, and I will not burn it.\" Yarrow nods. One by one, the seedlings go into the ground. By evening there are thirty, small and upright, and the broken road looks almost kind."
+   ],
+   "Choices": [
+    {
+     "Text": "Help finish the planting.",
+     "Goto": "grn1-choice"
+    }
+   ]
+  },
+  "grn1-choice": {
+   "Text": [
+    "Yarrow holds out a last seedling, its roots bare. \"One more place,\" he says. \"A hearth-garden behind Clem's stall. The owner is old and may say no. I can plant it in the dark, and no one will know, or I can ask.\" The sapling shivers. Planting it by night is easy. Asking might fail."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask Clem, with respect.",
+     "Goto": "grn1-ask"
+    },
+    {
+     "Text": "Plant it by night. Roots do not wait for permission.",
+     "Goto": "grn1-night"
+    }
+   ]
+  },
+  "grn1-ask": {
+   "Text": [
+    "Trader Clem listens, arms folded, then snorts. \"A tree behind my stall? Fine. It can shade the barrels.\" He even fetches a bucket. Yarrow plants it, beaming. When the last handful of dirt is pressed down, he gives you a pouch of seeds and a green knot of cord. \"A patient root,\" he says, \"does not break the stone.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Thank him and go.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "green-errand-1": "done"
+      },
+      "xp": 250,
+      "give": {
+       "Seeds": 2
+      },
+      "rep": {
+       "greenblood": 3,
+       "free-traders-league": -1
+      }
+     }
+    }
+   ]
+  },
+  "grn1-night": {
+   "Text": [
+    "You plant the sapling in the dark, behind the barrels, and no one sees. Yarrow whispers a blessing over the soil. By morning, a thin green stem stands in the crack of the stone. Clem will be angry when he finds it. Yarrow presses a seed pouch into your hand, grinning like a boy. \"We are quick,\" he says. \"Even when we should be slow.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Slip away before sunrise.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "green-errand-1": "done"
+      },
+      "xp": 250,
+      "give": {
+       "Seeds": 2
+      },
+      "rep": {
+       "greenblood": 3,
+       "free-traders-league": -2
+      }
+     }
+    }
+   ]
+  },
+  "grn2-start": {
+   "Text": [
+    "Fernwarden Yarrow Tull arrives at dusk, smelling of crushed leaves. His bark skin looks grey and tired. \"The Greenblood are split,\" he says. \"Oakmother Jessamy Reeve wants patience. A hothead named Brack wants a war on the Rivermouth tollhouse. Both say they speak for the green. I need you to carry a message.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I will carry it. To whom?",
+     "Goto": "grn2-camp",
+     "Do": {
+      "quest": {
+       "green-errand-2": "open"
+      }
+     }
+    },
+    {
+     "Text": "A war over a toll? Tell me everything.",
+     "Goto": "grn2-camp",
+     "Do": {
+      "quest": {
+       "green-errand-2": "open"
+      }
+     }
+    }
+   ]
+  },
+  "grn2-camp": {
+   "Text": [
+    "Brack's camp sits on a ridge, fifty tents of bark and green canvas. Thornreavers drill with root-clubs, shouting. A big woman sits on a stump, sharpening a cleaver. \"Words from Yarrow?\" she says. \"Say them quick.\" Behind her, a heap of crates stamped with Open Hand marks. The camp smells of smoke and sap."
+   ],
+   "Choices": [
+    {
+     "Text": "Speak plainly. Ask her to wait for the Oakmother.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "grn2-sable",
+      "Fail": "grn2-fight",
+      "What": "speak plainly. Ask her to wait",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "I challenge her to a fair duel to hear me out.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "grn2-fight"
+    },
+    {
+     "Text": "Look at the crates before you speak.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "grn2-sable",
+      "Fail": "grn2-fight",
+      "What": "look at the crates before you speak",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "grn2-fight": {
+   "Text": [
+    "Brack's cleaver bites the stump. \"Words are cheap!\" she snarls, and her reavers close in, root-clubs raised. They are not cruel, only hot and certain. Yarrow's message flutters from your hand. A long bruise of green runs along the ridge, and somewhere below, a mule screams."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "thornreaver",
+        2
+       ]
+      ],
+      "Win": "grn2-sable",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 90
+      }
+     }
+    }
+   ]
+  },
+  "grn2-sable": {
+   "Text": [
+    "Oakmother Jessamy Reeve waits in a hollow of ancient roots, silver-haired, quiet as a pond. She listens to your report without a word. At the end she says: \"Brack is not wrong. The tollhouse starves the river-folk. But burning is quick, and seeds are slow. We have always been slow, and we have always won.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Tell her what you saw in Brack's camp.",
+     "Goto": "grn2-choice",
+     "Do": {
+      "xp": 20
+     }
+    },
+    {
+     "Text": "Ask her what she wants done.",
+     "Goto": "grn2-choice"
+    }
+   ]
+  },
+  "grn2-choice": {
+   "Text": [
+    "Jessamy lays a hand on a root. \"The tollhouse has four hundred sacks of grain inside. The river-folk starve beside it. Brack wants it burned. I want it opened, and shared. Both are hard. Tell me which path you will help.\" Outside, wind rattles the leaves. The ridge is already marching."
+   ],
+   "Choices": [
+    {
+     "Text": "Help Brack burn the tollhouse.",
+     "Goto": "grn2-war"
+    },
+    {
+     "Text": "Help Jessamy open it with talk and a witness.",
+     "Goto": "grn2-talk"
+    },
+    {
+     "Text": "I carry Jessamy's offer to the tollmaster myself.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "grn2-talk",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "grn2-war": {
+   "Text": [
+    "The tollhouse burns by noon. Grain pours into the river, half rescued, half lost. Brack stands in the smoke, laughing and weeping at once. The Open Hand riders ride away swearing vengeance. Yarrow finds you afterward, ash in his hair. \"We got what we asked for,\" he says. \"I am not sure it is what we wanted.\" He gives you a green-wood club."
+   ],
+   "Choices": [
+    {
+     "Text": "Take it and go.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "green-errand-2": "done"
+      },
+      "xp": 450,
+      "give": {
+       "Ammo": 3
+      },
+      "rep": {
+       "greenblood": 3,
+       "free-traders-league": -2
+      }
+     }
+    }
+   ]
+  },
+  "grn2-talk": {
+   "Text": [
+    "The tollmaster, a gaunt man named Edric Pale, meets you at the gate with a ledger and a glare. By dusk he has opened the doors, grumbling, and the river-folk file in with sacks. Brack watches from the ridge, fists tight, and does not strike. Jessamy plants a seed in the old toll-post. Yarrow bows to you. \"Slow,\" he says. \"And right.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Take the grafted cutting and go.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "green-errand-2": "done"
+      },
+      "xp": 500,
+      "artifact": 1,
+      "give": {
+       "Healing herbs": 3
+      },
+      "rep": {
+       "greenblood": 3,
+       "free-traders-league": -1
+      }
+     }
+    }
+   ]
+  }
+ }
+}

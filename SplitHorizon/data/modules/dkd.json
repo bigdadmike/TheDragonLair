@@ -1,0 +1,253 @@
+{
+ "Prefix": "dkd",
+ "Title": "Bonded",
+ "MinAct": 2,
+ "Entry": "rank:corvid>=Known or rank:washline>=Known",
+ "EntryRaw": "rank:corvid>=Known or rank:washline>=Known",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "dkd-c1-s01",
+   "Act": 0,
+   "Module": "dkd",
+   "Title": "Eleven years",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "The bonded shed, the back row. A container with a Surge-year stamp and a current",
+    "storage receipt, paid monthly, in cash, by nobody the dispatcher has met.",
+    "DISPATCHER> It is not my job to open it.",
+    "DISPATCHER> It is my job to keep taking the money. Somebody should know what we are keeping.",
+    "sYn3rgy> Eleven years of cash and a container nobody opens.",
+    "sYn3rgy> Either it is empty and somebody is sentimental, or it is full and somebody is patient."
+   ],
+   "Choices": [
+    {
+     "Text": "Find out who pays.",
+     "Next": "dkd-c1-s02",
+     "Effects": {
+      "flags": [
+       "dkd-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Open it.",
+     "Next": "dkd-c1-s03",
+     "Effects": {
+      "flags": [
+       "dkd-opening"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "dkd-c1-s02",
+   "Act": 0,
+   "Module": "dkd",
+   "Title": "The receipts",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The shed's ledger host keeps every receipt.",
+    "The payer's line is a name that stopped appearing in Port Meridian the year the water came."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "dkd-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 31
+  },
+  {
+   "Id": "dkd-c1-s03",
+   "Act": 0,
+   "Module": "dkd",
+   "Title": "The seal",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The seal is a customs seal, eleven years on. It comes off like it has been waiting.",
+    "Inside: furniture, wrapped. A child's bed, a kitchen table, four chairs, a box marked PHOTOS.",
+    "Somebody's whole flat, packed the week before the Surge, never collected.",
+    "sYn3rgy> Not contraband. A life.",
+    "sYn3rgy> Somebody left this to be collected and then could not. The",
+    "sYn3rgy> receipts kept coming so that it would still be here."
+   ],
+   "Choices": [
+    {
+     "Text": "Reseal it. Keep paying the fee yourself.",
+     "Next": "dkd-c1-s05",
+     "Effects": {
+      "credits": -120,
+      "humanity": 4,
+      "rep": {
+       "corvid": 2
+      },
+      "flags": [
+       "dkd-kept",
+       "dkd-done"
+      ]
+     }
+    },
+    {
+     "Text": "Give the photos to the Commons' lost-and-found board. Reseal the rest.",
+     "Next": "dkd-c1-s05",
+     "Effects": {
+      "humanity": 2,
+      "rep": {
+       "commons": 5
+      },
+      "flags": [
+       "dkd-photos",
+       "dkd-done"
+      ]
+     }
+    },
+    {
+     "Text": "Let Corvid auction it. It has been long enough.",
+     "Next": "dkd-c1-s05",
+     "Effects": {
+      "credits": 200,
+      "humanity": -3,
+      "rep": {
+       "corvid": 4
+      },
+      "flags": [
+       "dkd-auctioned",
+       "dkd-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 37
+  },
+  {
+   "Id": "dkd-c1-s04",
+   "Act": 0,
+   "Module": "dkd",
+   "Title": "Who pays",
+   "Chapter": 0,
+   "Trigger": "encounter-done:dkd-e01",
+   "Text": [
+    "The payer is dead.",
+    "The payments are a standing order from an account that outlived its",
+    "owner, at a bank in the Spires that has never asked.",
+    "sYn3rgy> A dead man's standing order keeps a container of furniture dry.",
+    "sYn3rgy> There are worse monuments in this city. Most of them are taller."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave the order running. Tell nobody.",
+     "Next": "dkd-c1-s05",
+     "Effects": {
+      "humanity": 2,
+      "flags": [
+       "dkd-kept",
+       "dkd-done"
+      ]
+     }
+    },
+    {
+     "Text": "Tell the dispatcher. Let her decide.",
+     "Next": "dkd-c1-s05",
+     "Effects": {
+      "rep": {
+       "corvid": 3
+      },
+      "flags": [
+       "dkd-told",
+       "dkd-done"
+      ]
+     }
+    },
+    {
+     "Text": "Open it, now that you know.",
+     "Next": "dkd-c1-s03",
+     "Effects": {
+      "flags": [
+       "dkd-opening"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 50
+  },
+  {
+   "Id": "dkd-c1-s05",
+   "Act": 0,
+   "Module": "dkd",
+   "Title": "The back row",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The container is where it was, or it is not. The back row of the bonded shed is one box emptier or exactly the same."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 15
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 63
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "dkd-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Barrier logic",
+    "Tracer"
+   ],
+   "Objective": "read the payer's record",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "dkd-traced"
+    ]
+   },
+   "Reward": {
+    "xp": 30,
+    "flags": [
+     "dkd-read-it"
+    ]
+   },
+   "Note": "three nodes; the Tracer is Corvid's and slow, and the payer's name should be generated from the Surge names list if one exists, else left as \"a name the city stopped using\"",
+   "Scene": "dkd-c1-s02",
+   "Line": 35
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

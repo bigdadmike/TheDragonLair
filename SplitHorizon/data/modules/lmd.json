@@ -1,0 +1,228 @@
+{
+ "Prefix": "lmd",
+ "Title": "The Blanket",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "lmd-c1-s01",
+   "Act": 0,
+   "Module": "lmd",
+   "Title": "His spot",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "A blanket where Old Teru's crate goes. A kettle, six cups, a radio, a drive in a zip bag. Everything has been dried.",
+    "Teru is standing beside it with his crate under his arm, saying nothing.",
+    "sYn3rgy> He has had that spot since before the overpass leaked. He is not moving."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask her about the drive.",
+     "Next": "lmd-c1-s02",
+     "Effects": {
+      "flags": [
+       "lmd-asked-drive"
+      ]
+     }
+    },
+    {
+     "Text": "Ask Teru if he wants her moved.",
+     "Next": "lmd-c1-s03",
+     "Effects": {
+      "flags": [
+       "lmd-asked-teru"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 15
+  },
+  {
+   "Id": "lmd-c1-s02",
+   "Act": 0,
+   "Module": "lmd",
+   "Title": "The drive",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "WOMAN> It was my husband's. He kept the building's accounts. I do not know what is on it. Thirty credits."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "lmd-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 25
+  },
+  {
+   "Id": "lmd-c1-s03",
+   "Act": 0,
+   "Module": "lmd",
+   "Title": "What Teru does",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "TERU> Moved. No. She was flooded. I was only rained on.",
+    "He puts his crate down next to her blanket and starts laying out his stock one row short."
+   ],
+   "Choices": [
+    {
+     "Text": "Buy the drive from her.",
+     "Next": "lmd-c1-s02",
+     "Effects": {
+      "credits": -30,
+      "flags": [
+       "lmd-asked-drive",
+       "lmd-paid-her"
+      ]
+     }
+    },
+    {
+     "Text": "Buy the kettle.",
+     "Next": "",
+     "Effects": {
+      "credits": -15,
+      "xp": 10,
+      "rep": {
+       "washline": 3
+      },
+      "flags": [
+       "lmd-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 30
+  },
+  {
+   "Id": "lmd-c1-s04",
+   "Act": 0,
+   "Module": "lmd",
+   "Title": "The building's accounts",
+   "Chapter": 0,
+   "Trigger": "encounter-done:lmd-e01",
+   "Text": [
+    "Rent ledgers for forty flats in the Wash. The last entry is a week before the water. Every tenant paid.",
+    "A second file: the landlord's insurance claim, dated the week after. It lists all forty as vacant."
+   ],
+   "Choices": [
+    {
+     "Text": "Give the drive back and tell her what is on it.",
+     "Next": "lmd-c1-s05",
+     "Effects": {
+      "rep": {
+       "washline": 6
+      },
+      "flags": [
+       "lmd-told-her"
+      ]
+     }
+    },
+    {
+     "Text": "Copy it to the Commons board.",
+     "Next": "lmd-c1-s05",
+     "Effects": {
+      "rep": {
+       "commons": 4,
+       "washline": 3
+      },
+      "flags": [
+       "lmd-copied"
+      ]
+     }
+    },
+    {
+     "Text": "Sell the claim file to Brightwater.",
+     "Next": "lmd-c1-s05",
+     "Effects": {
+      "credits": 400,
+      "rep": {
+       "brightwater": 4,
+       "washline": -6
+      },
+      "flags": [
+       "lmd-sold-it"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 38
+  },
+  {
+   "Id": "lmd-c1-s05",
+   "Act": 0,
+   "Module": "lmd",
+   "Title": "One row short",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The woman folds the blanket at dawn. Teru's crate is still one row short. He has not moved it back."
+   ],
+   "Choices": [
+    {
+     "Text": "Go home.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "flags": [
+       "lmd-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 48
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "lmd-e01",
+   "Reuse": "",
+   "Kind": "puzzle",
+   "Tier": "1",
+   "Ice": [],
+   "Objective": "read a drive that was under water",
+   "Fail": {
+    "flags": [
+     "lmd-drive-dead"
+    ]
+   },
+   "Reward": {
+    "xp": 20,
+    "flags": [
+     "lmd-read-drive"
+    ]
+   },
+   "Note": "jackless, handshake length 4",
+   "Scene": "lmd-c1-s02",
+   "Line": 28
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

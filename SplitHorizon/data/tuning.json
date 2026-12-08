@@ -1,0 +1,51 @@
+{
+ "_about": "SH2 tuning (owner 2026-11-26: 'I want to look at and tweek this'). Every number of the role layer in one place: change a value here, start the game again, and it is in force. Delete a line and the built-in value comes back. Doc's first pass; GM's to set.",
+ "Pay": {
+  "_about": "Percent of a job's pay: a crew Decker's cut (Sable, Kit), the freelancer's (Nyx), and the Face's bonus for talking the client up.",
+  "NetCut": 25,
+  "FreelanceCut": 40,
+  "FaceBonus": 15
+ },
+ "Legwork": {
+  "_about": "The Face cases a job: what it costs and the trace limit it buys.",
+  "Cost": 50,
+  "Trace": 5
+ },
+ "Street": {
+  "_about": "Once a run each while the Decker is under: the Face's stall (trace set back) and the Rigger's drone on a door panel (its time).",
+  "StallTrace": 4,
+  "DroneTicks": 2
+ },
+ "Desk": {
+  "_about": "The Face's talk game: suspicion at which the desk calls it in, the alarm that costs, the bribe per tier.",
+  "Limit": 3,
+  "Alarm": 3,
+  "BribePerTier": 60
+ },
+ "Getaway": {
+  "_about": "The Rigger's van: the legs, each route's DC (pursuit is added), and the heat of each ending.",
+  "Legs": 3,
+  "RoadDc": 10,
+  "AlleysDc": 12,
+  "DecoyDc": 13,
+  "CleanHeat": -1,
+  "HotHeat": 2,
+  "CaughtHeat": 4
+ },
+ "Crossing": {
+  "_about": "The Mage's ward at the crossing: alarm off and hunter held, by what is under the node (crossing, line, bare); the burnout it costs.",
+  "CrossingAlarm": 3, "CrossingHold": 12,
+  "LineAlarm": 2, "LineHold": 8,
+  "BareAlarm": 1, "BareHold": 4,
+  "Burnout": 2
+ },
+ "Gun": {
+  "_about": "The way out: the alarm at the end of a run that brings company.",
+  "ExitAlarm": 7
+ },
+ "Bots": {
+  "_about": "How a crew Decker's bot plays: the share of the trace limit at which she jacks out (on the plan, on judgement).",
+  "PlanJackout": 0.75,
+  "JudgementJackout": 0.85
+ }
+}

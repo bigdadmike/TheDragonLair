@@ -1,0 +1,221 @@
+{
+ "Prefix": "sfa",
+ "Title": "The Hour",
+ "MinAct": 2,
+ "Entry": "rank:authority>=Known",
+ "EntryRaw": "rank:authority>=Known",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "sfa-c1-s01",
+   "Act": 0,
+   "Module": "sfa",
+   "Title": "Pump four",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "The pump station. Rain on the roof, water on the floor, a foreman called Sump looking at a gauge that is not moving.",
+    "SUMP> Pump four is not broken.",
+    "SUMP> Pump four is off. Somebody upstairs turned it off to make the numbers for pump six look better.",
+    "sYn3rgy> He is right about the numbers. I can see pump six from here. It is working very hard to look adequate."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask who upstairs.",
+     "Next": "sfa-c1-s02",
+     "Effects": {
+      "flags": [
+       "sfa-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Not your pump.",
+     "Next": "sfa-c1-s05",
+     "Effects": {
+      "humanity": -1,
+      "flags": [
+       "sfa-walked",
+       "sfa-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "sfa-c1-s02",
+   "Act": 0,
+   "Module": "sfa",
+   "Title": "The dispatch host",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The Authority's dispatch host keeps the pump schedule and the press line in the same folder."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "sfa-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 29
+  },
+  {
+   "Id": "sfa-c1-s03",
+   "Act": 0,
+   "Module": "sfa",
+   "Title": "The order",
+   "Chapter": 0,
+   "Trigger": "encounter-done:sfa-e01",
+   "Text": [
+    "The order is signed. The reason field says BUDGET. The press line, same folder, same minute, says AN HOUR.",
+    "sYn3rgy> Two sentences about one pump, written by one hand. That is the whole city in a folder."
+   ],
+   "Choices": [
+    {
+     "Text": "Give Sump the order.",
+     "Next": "sfa-c1-s04",
+     "Effects": {
+      "humanity": 2,
+      "rep": {
+       "authority": -4,
+       "washline": 4
+      },
+      "flags": [
+       "sfa-gave-it"
+      ]
+     }
+    },
+    {
+     "Text": "Give the newsnet the order.",
+     "Next": "sfa-c1-s04",
+     "Effects": {
+      "heat": 2,
+      "rep": {
+       "authority": -8,
+       "commons": 4
+      },
+      "flags": [
+       "sfa-published"
+      ]
+     }
+    },
+    {
+     "Text": "Give the Authority a chance: send it back to the signer, from the signer's own account.",
+     "Next": "sfa-c1-s04",
+     "Effects": {
+      "xp": 15,
+      "rep": {
+       "authority": 3
+      },
+      "flags": [
+       "sfa-returned"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 34
+  },
+  {
+   "Id": "sfa-c1-s04",
+   "Act": 0,
+   "Module": "sfa",
+   "Title": "Pump four, on",
+   "Chapter": 0,
+   "Trigger": "flag:sfa-read-it",
+   "Text": [
+    "Pump four comes on at 05:10.",
+    "The gauge moves. Sump does not say thank you; he writes the time in a book that has every time in it.",
+    "SUMP> An hour. Took six. That is about right for this place."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "flags": [
+       "sfa-done",
+       "sfa-sump-knows"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 44
+  },
+  {
+   "Id": "sfa-c1-s05",
+   "Act": 0,
+   "Module": "sfa",
+   "Title": "Not your pump",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "You leave. Pump four comes on at some point. Neon Row dries. Nobody writes down when."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 53
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "sfa-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Barrier brute",
+    "Sentry logic"
+   ],
+   "Objective": "read pump four's shutdown order",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "sfa-seen"
+    ]
+   },
+   "Reward": {
+    "xp": 25,
+    "flags": [
+     "sfa-read-it"
+    ]
+   },
+   "Note": "three nodes; the Authority's ICE is municipal - old, patched, loud",
+   "Scene": "sfa-c1-s02",
+   "Line": 32
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

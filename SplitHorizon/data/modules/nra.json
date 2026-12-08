@@ -1,0 +1,178 @@
+{
+ "Prefix": "nra",
+ "Title": "The Long Bowl",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "nra-c1-s01",
+   "Act": 0,
+   "Module": "nra",
+   "Title": "Someone paid",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "The noodle stall under the monorail. The Vendor pushes a bowl at you before you order.",
+    "VENDOR> Sumimasen. Paid already. Three days running, for you. I do not know the face.",
+    "sYn3rgy> Somebody is feeding you. In my experience that is either kindness or a tab."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask her to describe the hands, not the face.",
+     "Next": "nra-c1-s02",
+     "Effects": {
+      "xp": 10,
+      "flags": [
+       "nra-asked"
+      ]
+     }
+    },
+    {
+     "Text": "Eat and let it be.",
+     "Next": "",
+     "Effects": {
+      "humanity": 1,
+      "flags": [
+       "nra-let-be",
+       "nra-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 19
+  },
+  {
+   "Id": "nra-c1-s02",
+   "Act": 0,
+   "Module": "nra",
+   "Title": "The hands",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Burn scars on the knuckles. A dock ring on the thumb. Pays in old Corvid scrip, exact change.",
+    "The stall's till keeps a log. The till is on the Lattice, like everything."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "nra-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 29
+  },
+  {
+   "Id": "nra-c1-s03",
+   "Act": 0,
+   "Module": "nra",
+   "Title": "The tab",
+   "Chapter": 0,
+   "Trigger": "flag:nra-name",
+   "Text": [
+    "A crane driver from Dockside. You pulled a manifest once that kept his crew from being blamed",
+    "for a missing crate. He never knew your handle. He knew the stall.",
+    "The Vendor is watching you read. She already knew."
+   ],
+   "Choices": [
+    {
+     "Text": "Pay for his next ten bowls. Say nothing.",
+     "Next": "",
+     "Effects": {
+      "credits": -60,
+      "humanity": 3,
+      "rep": {
+       "washline": 6
+      },
+      "flags": [
+       "nra-done"
+      ]
+     }
+    },
+    {
+     "Text": "Find him. Tell him it is square.",
+     "Next": "",
+     "Effects": {
+      "rep": {
+       "washline": 4,
+       "corvid": -2
+      },
+      "flags": [
+       "nra-done"
+      ]
+     }
+    },
+    {
+     "Text": "Keep eating free.",
+     "Next": "",
+     "Effects": {
+      "humanity": -2,
+      "flags": [
+       "nra-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 35
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "nra-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Sentry logic",
+    "Barrier brute"
+   ],
+   "Objective": "copy the stall's payment log",
+   "Fail": {
+    "heat": 1
+   },
+   "Reward": {
+    "flags": [
+     "nra-name"
+    ]
+   },
+   "Note": "a noodle stall's till. The ICE is the till's own.",
+   "Scene": "nra-c1-s02",
+   "Line": 33
+  }
+ ],
+ "Placeholders": [
+  {
+   "Kind": "NPC",
+   "Text": "Mama Ozu | short, about money, remembers everything | commons",
+   "Line": 10
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Old Teru | never smiles, counts twice | washline",
+   "Line": 11
+  },
+  {
+   "Kind": "NPC",
+   "Text": "the Vendor | feeds everyone, tells nobody | washline",
+   "Line": 12
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Razor Ichi | polite, expensive, loyal to the invoice | commons",
+   "Line": 13
+  }
+ ],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

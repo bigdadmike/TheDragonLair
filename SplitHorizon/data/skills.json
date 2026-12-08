@@ -1,0 +1,155 @@
+{
+ "_about": "C2 - Split Horizon skill list (Gandor, 2026-11-23). 14 skills in four families. Each says what it changes in play (one system, one number), how it is used (improves by use), and how it is trained (trainer / chip / side quest). Attributes are five (C1, names Netrunner's); each skill names the one it leans on so the sheet can show it. Ranks 0-10. ASCII.",
+ "_rules": [
+  "A skill moves by USE: every log line that names it rolls for +1 at rank < 5 (one per run), slower above (one per three runs). The sheet shows the log line that moved it (C3).",
+  "A skill moves by TRAINING: a trainer (faction rank Connected, K4) teaches to rank 6; a skill CHIP sets a floor (rank 4 or 6) while slotted and costs humanity (K6); a side quest grants one rank once.",
+  "Rank 0 = cannot attempt the thing that needs it (the game says so, dry). Rank 3 = a working runner. Rank 6 = a professional. Rank 9-10 = the city has heard of you for it.",
+  "No skill does two things. If a card or perk wants a second effect, that is a PERK (C4), three per skill at ranks 3, 6, 9."
+ ],
+ "_use": {
+  "_about": "Rank by use (Gandor's ruling 2026-11-23 15:44): on a day the skill was used, at most once that day, a roll for +1. Chance in 100 by the rank it has.",
+  "BelowRank5": 34,
+  "Rank5To8": 12,
+  "AboveRank8": 4
+ },
+ "_start": {
+  "_about": "Starting ranks until roles are picked at the start (Gandor 2026-11-23 15:44): the minimum a person who has survived the Wash has.",
+  "intrusion": 1,
+  "streetwise": 1,
+  "endurance": 1
+ },
+ "Families": [
+  "Deck",
+  "Street",
+  "Body",
+  "Crew"
+ ],
+ "Skills": [
+  {
+   "Id": "intrusion",
+   "Name": "Intrusion",
+   "Family": "Deck",
+   "Attribute": "Mind",
+   "Changes": "Your base chance to pass a node unseen; each rank lowers the alarm a node adds by 1 per 2 ranks.",
+   "UsedWhen": "every node entered",
+   "Trained": "trainer: the Commons; chip: Ghostwalk (floor 4); quest: the Deep Racks"
+  },
+  {
+   "Id": "icebreaking",
+   "Name": "Icebreaking",
+   "Family": "Deck",
+   "Attribute": "Mind",
+   "Changes": "Program strength against Attack and Barrier ICE: +1 per 2 ranks to the program you run.",
+   "UsedWhen": "a program meets ICE",
+   "Trained": "trainer: Tessellate (yes, they teach it); chip: Crowbar (floor 4)"
+  },
+  {
+   "Id": "tracecraft",
+   "Name": "Tracecraft",
+   "Family": "Deck",
+   "Attribute": "Mind",
+   "Changes": "How long a Tracer takes to finish on you: +1 tick per rank before trace completes; at 6+, you see the tracer's progress.",
+   "UsedWhen": "a Tracer is live",
+   "Trained": "trainer: Aurelian; chip: Shadow (floor 4); quest: Dead Letter Queue"
+  },
+  {
+   "Id": "lockwork",
+   "Name": "Lockwork",
+   "Family": "Deck",
+   "Attribute": "Mind",
+   "Changes": "Extra tries on Jedi's handshake puzzle and the protocol triangle: +1 try per 3 ranks; rank 6+ shows one correct mark.",
+   "UsedWhen": "a lock is attempted",
+   "Trained": "trainer: the Commons; quest: Errata"
+  },
+  {
+   "Id": "deckcraft",
+   "Name": "Deckcraft",
+   "Family": "Deck",
+   "Attribute": "Tech",
+   "Changes": "Deck integrity lost per hit -1 per 3 ranks; rank 4+ can field-repair one part between runs; rank 8+ installs parts without the clinic.",
+   "UsedWhen": "deck takes damage; a part is installed",
+   "Trained": "trainer: Old Teru (Lantern Market); chip: Solder (floor 4)"
+  },
+  {
+   "Id": "streetwise",
+   "Name": "Streetwise",
+   "Family": "Street",
+   "Attribute": "Cool",
+   "Changes": "Heat decays 1 extra per day per 3 ranks; rank 5+ reads a job's real risk on the board before you take it.",
+   "UsedWhen": "heat ticks; a job is read",
+   "Trained": "use only, and one quest: the Wash (Mama Ozu)"
+  },
+  {
+   "Id": "negotiation",
+   "Name": "Negotiation",
+   "Family": "Street",
+   "Attribute": "Cool",
+   "Changes": "Job pay +3% per rank (cap 30%); dealer prices -2% per rank; rank 7+ can renegotiate once after a job goes wrong.",
+   "UsedWhen": "a job is accepted; a deal is struck",
+   "Trained": "trainer: Halvorsen-Kato; chip: Silvertongue (floor 4)"
+  },
+  {
+   "Id": "fencing",
+   "Name": "Fencing",
+   "Family": "Street",
+   "Attribute": "Cool",
+   "Changes": "Salvage and stolen goods sell for +5% per rank at Lantern Market; rank 6+ opens the back-room list.",
+   "UsedWhen": "loot is sold",
+   "Trained": "trainer: Old Teru; quest: The Float (Lantern Market lma)"
+  },
+  {
+   "Id": "surveillance",
+   "Name": "Surveillance",
+   "Family": "Street",
+   "Attribute": "Mind",
+   "Changes": "Rival movements appear on your feed one day early per 3 ranks; rank 6+ names the host a rival is heading for.",
+   "UsedWhen": "the world turns",
+   "Trained": "trainer: the Authority (badly); chip: Watchman (floor 4)"
+  },
+  {
+   "Id": "endurance",
+   "Name": "Endurance",
+   "Family": "Body",
+   "Attribute": "Body",
+   "Changes": "Flatline cost in humanity and credits -10% per 2 ranks; rank 6+ wakes one tick earlier at the clinic.",
+   "UsedWhen": "a flatline",
+   "Trained": "use only (every flatline teaches), and one quest: Clinic Row"
+  },
+  {
+   "Id": "reflexes",
+   "Name": "Reflexes",
+   "Family": "Body",
+   "Attribute": "Body",
+   "Changes": "First move on a node when a rival is present (ties go to the higher rank); +1 tick of warning before Black ICE fires per 3 ranks.",
+   "UsedWhen": "rival_on_node; Black ICE",
+   "Trained": "implant: Reflex splice (floor 5, humanity); chip: Twitch (floor 3)"
+  },
+  {
+   "Id": "chromework",
+   "Name": "Chromework",
+   "Family": "Body",
+   "Attribute": "Tech",
+   "Changes": "Humanity cost of each implant -1 per 3 ranks (never below 1); rank 6+ swaps an implant without the clinic.",
+   "UsedWhen": "an implant is installed",
+   "Trained": "trainer: Brightwater (the back room); quest: Reconciliation"
+  },
+  {
+   "Id": "leadership",
+   "Name": "Leadership",
+   "Family": "Crew",
+   "Attribute": "Cool",
+   "Changes": "Crew loyalty decay -1 per week per 3 ranks; crew size cap +1 at ranks 3, 6, 9 (K5 tiers still gate the first); rank 6+ a merc stays one job past the money.",
+   "UsedWhen": "payroll; a crew job",
+   "Trained": "use only: every crew job teaches; quest: the outfit gets a name"
+  },
+  {
+   "Id": "planning",
+   "Name": "Planning",
+   "Family": "Crew",
+   "Attribute": "Mind",
+   "Changes": "On a crew job, one assigned part may be rerolled per 3 ranks; rank 6+ shows each part's odds before you commit.",
+   "UsedWhen": "a crew job is planned (R3)",
+   "Trained": "trainer: Corvid Logistics; chip: Gantt (floor 4) - the one IT joke in this file"
+  }
+ ]
+}

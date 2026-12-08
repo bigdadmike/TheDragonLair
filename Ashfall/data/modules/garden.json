@@ -1,0 +1,150 @@
+{
+ "Id": "garden",
+ "Title": "Side quest: Wenna's Garden",
+ "Scenes": {
+  "start": {
+   "Text": [
+    "Old Wenna is a Rootfolk woman, mossy and bent. \"My bloomvine was a hedge. A nice hedge. Then the Glow storm came and now it eats goats. Don't burn it if you can help it. It's still my hedge.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Go and look at the hedge.",
+     "Goto": "hedge"
+    }
+   ],
+   "Act": "Wenna's Garden"
+  },
+  "hedge": {
+   "Text": [
+    "The bloomvine fills the garden's east corner, flowers opening and closing like mouths. A goat bell lies on the path. The goat does not."
+   ],
+   "Choices": [
+    {
+     "Text": "Calm the vine the way you'd calm a beast.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 14,
+      "Pass": "calmed",
+      "Fail": "vine-fight",
+      "What": "soothe the bloomvine"
+     }
+    },
+    {
+     "Text": "Find what changed it: look for the Glow source.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "source",
+      "Fail": "vine-fight",
+      "What": "spot the source"
+     }
+    },
+    {
+     "Text": "Cut it down.",
+     "Goto": "vine-fight"
+    }
+   ],
+   "Glow": 1
+  },
+  "source": {
+   "Text": [
+    "Under the roots, half buried, a cracked canister leaks a slow green light. The vine has been drinking it."
+   ],
+   "Choices": [
+    {
+     "Text": "Dig the canister out and seal it (takes rope).",
+     "If": {
+      "item": "Rope"
+     },
+     "Goto": "calmed",
+     "Do": {
+      "take": {
+       "Rope": 1
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "Dig it out bare-handed.",
+     "Check": {
+      "Skill": "CON",
+      "Dc": 12,
+      "Pass": "calmed",
+      "Fail": "vine-fight",
+      "What": "hold on through the burn"
+     }
+    }
+   ]
+  },
+  "vine-fight": {
+   "Text": [
+    "The bloomvine lashes out, thorny and hungry."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "bloomvine",
+        1
+       ]
+      ],
+      "Win": "cut",
+      "Lose": "hollow:clinic",
+      "Flee": "hollow:square"
+     }
+    }
+   ]
+  },
+  "calmed": {
+   "Text": [
+    "The bloomvine sighs, folds its flowers, and settles back into being a hedge. A goat climbs out of it, offended but alive."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell Wenna.",
+     "Goto": "reward",
+     "Do": {
+      "xp": 150,
+      "flag": "vine-saved"
+     }
+    }
+   ]
+  },
+  "cut": {
+   "Text": [
+    "The vine lies in pieces. Wenna weeps a little, then hands you a cutting. \"It'll grow back nicer. Maybe.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Take her thanks.",
+     "Goto": "reward",
+     "Do": {
+      "xp": 100
+     }
+    }
+   ]
+  },
+  "reward": {
+   "Text": [
+    "Wenna presses a pouch into your hands: seeds from before the fall, and a jar of her healing herbs."
+   ],
+   "Choices": [
+    {
+     "Text": "Back to the square.",
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Seeds": 3,
+       "Healing herbs": 3
+      },
+      "quest": {
+       "wennas-garden": "done"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

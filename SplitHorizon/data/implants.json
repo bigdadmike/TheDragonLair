@@ -1,0 +1,38 @@
+[
+ {
+  "Id": "imp-reflex",
+  "Name": "Reflex splice",
+  "Kind": "Reflex",
+  "Value": 1,
+  "Price": 2500,
+  "Humanity": 12,
+  "Description": "Every action one tick cheaper when alarm is 6 or more. Costs 12 humanity."
+ },
+ {
+  "Id": "imp-buffer",
+  "Name": "Neural buffer",
+  "Kind": "Buffer",
+  "Value": 1,
+  "Price": 3500,
+  "Humanity": 15,
+  "Description": "Absorbs the first Black ICE hit of each run. Costs 15 humanity."
+ },
+ {
+  "Id": "imp-jack",
+  "Name": "Broadband jack",
+  "Kind": "Jack",
+  "Value": 1,
+  "Price": 1800,
+  "Humanity": 8,
+  "Description": "Required for tier 3 systems. +1 memory. Costs 8 humanity."
+ },
+ {
+  "Id": "imp-eyes",
+  "Name": "Dockside optics",
+  "Kind": "Eyes",
+  "Value": 1,
+  "Price": 2200,
+  "Humanity": 10,
+  "Description": "Linked nodes are scanned for free when you enter a node. Costs 10 humanity."
+ }
+]

@@ -1,0 +1,257 @@
+{
+ "Id": "boat",
+ "Title": "The Lifeboat",
+ "_about": "act1-the-lifeboat.md (54d761f7), act I beat 6, the hook. Fires on a span arrival, day 60+, after the first payment, in a system with no port or held by the Lowlane (or the Shoal). Doc SF-30.",
+ "Scenes": {
+  "boat-1": {
+   "Text": [
+    "You come out of the Long into a quiet system and the comms board is lit before the drive has stopped ticking. A distress call on an old band nobody listens to, in a voice that is calm because it has been trained to be: hull breach, crew to boats, one boat away, please respond. The call carries its own timestamp, the way warships used to. It is forty-one years old. By your own board, it was sent nine minutes ago.",
+    "{ship}> The log has this call sign. The log does not have when."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Find the boat.\"",
+     "Goto": "boat-2"
+    },
+    {
+     "Text": "\"Play it again.\"",
+     "Goto": "boat-2",
+     "Do": {
+      "say": [
+       "It is the same both times, to the word, including the breath before \"please\"."
+      ]
+     }
+    },
+    {
+     "Text": "Log it and jump out.",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "The call keeps on behind you all the way to the drive. It plays again at the next berth's bar, on somebody else's board."
+      ],
+      "flag": "boat-left"
+     }
+    }
+   ]
+  },
+  "boat-2": {
+   "Text": [
+    "The lifeboat is small and very still, tumbling slowly end over end, her running lights on, her paint the dark grey and white of a fleet nobody has seen since your grandparents were young. Her hull number is painted large, the way they did it in the war, so friendly guns would know. Her one hatch has a seal you have only seen in museums. Nothing on her is broken. She looks exactly as if she left her ship nine minutes ago.",
+    "{ship}> The log has this paint. Charter Home Fleet, ship's boat. The log has the hull number of her ship: the Constant."
+   ],
+   "Choices": [
+    {
+     "Text": "Match her spin and dock.",
+     "Check": {
+      "Skill": "Pilot",
+      "Dc": 12,
+      "Pass": "boat-3",
+      "Fail": "boat-2b",
+      "What": "matching her spin"
+     }
+    },
+    {
+     "Text": "Send a hand across on a line.",
+     "Check": {
+      "Skill": "Zero-G",
+      "Dc": 12,
+      "Pass": "boat-3",
+      "Fail": "boat-2c",
+      "What": "a hand across on a line"
+     }
+    }
+   ]
+  },
+  "boat-2b": {
+   "On": {
+    "hull": 1
+   },
+   "Text": [
+    "You touch her harder than you meant to. One damage to the hull, logged."
+   ],
+   "Choices": [
+    {
+     "Text": "Go aboard.",
+     "Goto": "boat-3"
+    }
+   ]
+  },
+  "boat-2c": {
+   "Text": [
+    "The hand gets across, and back, and is shaken, and wants a drink."
+   ],
+   "Choices": [
+    {
+     "Text": "Go aboard.",
+     "Goto": "boat-3"
+    }
+   ]
+  },
+  "boat-3": {
+   "On": {
+    "flag": "boat-found"
+   },
+   "Text": [
+    "Inside the boat there are eight seats and one ice berth, and the berth is occupied. Behind the frost is a woman of about thirty in a fleet uniform nobody has issued in your lifetime, with a lieutenant's bars, sleeping the deep sleep of the ice. The berth's panel says she went under seven days ago. The panel's own clock says forty-one years. On the empty seats are seven sets of harness, all cut, and one paper notebook with a pencil tied to it.",
+    "{ship}> The berth is sound. Power, thirty days. The log has the berth's make. It was ours."
+   ],
+   "Choices": [
+    {
+     "Text": "Bring the berth aboard, and her with it. (a lot of hold)",
+     "Goto": "boat-4",
+     "Do": {
+      "flag": "boat-survivor-aboard",
+      "mark": "BerthDay"
+     },
+     "If": {
+      "room": 1
+     }
+    },
+    {
+     "Text": "The hold is full. Put a lot over the side and bring the berth aboard.",
+     "Goto": "boat-4",
+     "Do": {
+      "dumpone": 1,
+      "flag": "boat-survivor-aboard",
+      "mark": "BerthDay"
+     },
+     "If": {
+      "noroom": 1
+     }
+    },
+    {
+     "Text": "Read the notebook first.",
+     "Goto": "boat-3",
+     "Do": {
+      "say": [
+       "The last page, in pencil: \"Day 7. Breach. Boats away. Captain says the fleet will come for us. Going under. If you find this, tell them who won.\""
+      ],
+      "flag": "read-her-notebook"
+     },
+     "If": {
+      "noflag": "read-her-notebook"
+     }
+    }
+   ]
+  },
+  "boat-4": {
+   "Text": [
+    "You are not the only ones who heard the call. By the time the berth is lashed down in your hold, three ships have come out of the Long into the same quiet system: a Varn picket, a Trust cutter with its brass on show, and a hull in red with no transponder at all. All three hail you at once. All three ask the same thing in three different ways: where did you find it, and what did you take off it.",
+    "{ship}> Three hails. The log has all three. The log does not have an answer for any of them, {title}."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Salvage. A boat, empty. Nothing aboard worth your time.\"",
+     "Check": {
+      "Skill": "Deceive",
+      "Dc": 12,
+      "Pass": "boat-lied",
+      "Fail": "boat-caught",
+      "What": "the empty-boat story"
+     }
+    },
+    {
+     "Text": "Tell them the truth, and that she is yours to deliver.",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "Every one of them will want a word."
+      ],
+      "flag": "boat-told-all",
+      "rep": [
+       [
+        "VA",
+        1
+       ],
+       [
+        "TR",
+        1
+       ],
+       [
+        "RW",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "Text": "Run.",
+     "Check": {
+      "Skill": "Pilot",
+      "Dc": 12,
+      "Pass": "boat-clear",
+      "Fail": "boat-chased",
+      "What": "a clean span out"
+     }
+    }
+   ]
+  },
+  "boat-lied": {
+   "Text": [
+    "Two of the three break off."
+   ],
+   "Choices": [
+    {
+     "Text": "On.",
+     "Goto": "end",
+     "Do": {
+      "flag": "boat-lied"
+     }
+    }
+   ]
+  },
+  "boat-caught": {
+   "Text": [
+    "All three follow you to your next port and wait at the berth."
+   ],
+   "Choices": [
+    {
+     "Text": "On.",
+     "Goto": "end",
+     "Do": {
+      "flag": [
+       "boat-lied",
+       "boat-followed"
+      ]
+     }
+    }
+   ]
+  },
+  "boat-clear": {
+   "Text": [
+    "The drive is ready and you are gone before any of them can match you."
+   ],
+   "Choices": [
+    {
+     "Text": "On.",
+     "Goto": "end",
+     "Do": {
+      "flag": "boat-ran"
+     }
+    }
+   ]
+  },
+  "boat-chased": {
+   "Text": [
+    "The Varn picket is faster off the mark than you hoped."
+   ],
+   "Choices": [
+    {
+     "Text": "Battle stations.",
+     "Goto": "end",
+     "Do": {
+      "flag": "boat-ran",
+      "fight": {
+       "Foe": "picket",
+       "Faction": "VA",
+       "Then": "boat:end",
+       "Text": [
+        "A Varn picket closes, guns out."
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "_about": "Fixers who text you special jobs (owner 2026-11-25 23:59: 'jobs and such came through messages, say a fixer somewhere else has a special job'; 23:53: 'jobs that use their skills'). A special pays more, stays open a few days, and some need a crew member of a class to be taken. Doc's first pass for ScreenPlay and Gandor.",
+ "Chance": 35,
+ "Bonus": 40,
+ "Days": 3,
+ "Fixers": [
+  {
+   "Name": "Mirelle",
+   "From": "the Washline",
+   "Lines": [
+    "Got one with your name on it. %(name)s, tier %(tier)d, %(pay)d. Open till day %(due)d.",
+    "Quiet job, loud money. %(name)s. %(pay)d."
+   ]
+  },
+  {
+   "Name": "Odile",
+   "From": "the Commons",
+   "Lines": [
+    "A client asked for you by handle. %(name)s, %(pay)d, and they do not haggle.",
+    "%(name)s. Tier %(tier)d. They want it done before day %(due)d."
+   ]
+  },
+  {
+   "Name": "Mother Nine",
+   "From": "the Undertow",
+   "Lines": [
+    "Darling. %(name)s needs opening and my people can't. %(pay)d.",
+    "%(pay)d for %(name)s. Don't be precious about it."
+   ]
+  },
+  {
+   "Name": "Sallow Jack",
+   "From": "Dockside",
+   "Lines": [
+    "Boat came in with a problem. %(name)s. %(pay)d if it's sorted by day %(due)d.",
+    "%(name)s. Tier %(tier)d. Cash on the dock."
+   ]
+  },
+  {
+   "Name": "Ozzie",
+   "From": "the brokers",
+   "Lines": [
+    "I sold a client a promise. You keep it: %(name)s, %(pay)d.",
+    "%(name)s. %(pay)d. I take nothing, you owe me a favour."
+   ]
+  }
+ ],
+ "Needs": [
+  {
+   "Class": "",
+   "Weight": 3
+  },
+  {
+   "Class": "Gun",
+   "Weight": 1,
+   "Line": "There's a guard on the floor. Bring your Gun or don't come.",
+   "Bonus": 25
+  },
+  {
+   "Class": "Mage",
+   "Weight": 1,
+   "Line": "The place sits on a crossing. You'll want a mage.",
+   "Bonus": 25
+  },
+  {
+   "Class": "Fixer",
+   "Weight": 1,
+   "Line": "The client only talks through a fixer. Bring yours.",
+   "Bonus": 20
+  }
+ ]
+}

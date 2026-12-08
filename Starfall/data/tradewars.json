@@ -1,0 +1,1225 @@
+{
+ "_about": "Starfall, the TradeWars layer's data (Dexter, X1 for RULINGS-G10 v1). Read by make_tradewars.py from the build's own chart and patterns; numbers are G10's. PerLot is what one lot earns on a leg at the patterns' prices before any price move (each lot bought or sold moves the price 4 percent).",
+ "Rules": {
+  "Rival": {
+   "Lots": 2,
+   "Every": "one loop in two",
+   "MaxPerPair": 2,
+   "Cut": {
+    "1": -15,
+    "2": -30
+   },
+   "Seen": "the exchange names who was there and when",
+   "Src": "G10 2"
+  },
+  "Freight": {
+   "PerLotPerSpan": 200,
+   "Whole": true,
+   "Late": "half",
+   "Lost": "owed back x2",
+   "Offers": {
+    "small": [
+     1,
+     2
+    ],
+    "medium": [
+     1,
+     3
+    ],
+    "large": [
+     2,
+     5
+    ]
+   },
+   "Src": "G10 3"
+  },
+  "Mail": {
+   "PerSpan": 1500,
+   "Reserves": 1,
+   "Needs": "a gunner aboard",
+   "OpensAtLaw": 3,
+   "Private": {
+    "OneIn": 6,
+    "Pay": [
+     100,
+     300
+    ],
+    "Standing": 1
+   },
+   "Src": "G10 3"
+  }
+ },
+ "Pairs": [
+  {
+   "Pair": [
+    "Dolan",
+    "Slag"
+   ],
+   "Out": {
+    "Good": "ore",
+    "PerLot": 990
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 2100
+   },
+   "RoundTripPerLot": 3090,
+   "Sizes": [
+    "large",
+    "medium"
+   ],
+   "Rank": 1,
+   "Rivals": [
+    "R05"
+   ]
+  },
+  {
+   "Pair": [
+    "Slag",
+    "the Pits"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 2100
+   },
+   "Back": {
+    "Good": "ore",
+    "PerLot": 990
+   },
+   "RoundTripPerLot": 3090,
+   "Sizes": [
+    "medium",
+    "medium"
+   ],
+   "Rank": 2,
+   "Rivals": [
+    "R05"
+   ]
+  },
+  {
+   "Pair": [
+    "Vey's Landing",
+    "Gallows"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 1470
+   },
+   "Back": {
+    "Good": "ore",
+    "PerLot": 810
+   },
+   "RoundTripPerLot": 2280,
+   "Sizes": [
+    "medium",
+    "medium"
+   ],
+   "Rank": 3,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Brace",
+    "Kindling"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 1260
+   },
+   "Back": {
+    "Good": "provisions",
+    "PerLot": 840
+   },
+   "RoundTripPerLot": 2100,
+   "Sizes": [
+    "medium",
+    "small"
+   ],
+   "Rank": 4,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Ironholt",
+    "Spindle"
+   ],
+   "Out": {
+    "Good": "ore",
+    "PerLot": 180
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 1470
+   },
+   "RoundTripPerLot": 1650,
+   "Sizes": [
+    "medium",
+    "medium"
+   ],
+   "Rank": 5,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Anchorhold",
+    "Kettle"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 840
+   },
+   "Back": {
+    "Good": "provisions",
+    "PerLot": 720
+   },
+   "RoundTripPerLot": 1560,
+   "Sizes": [
+    "large",
+    "large"
+   ],
+   "Rank": 6,
+   "Rivals": [
+    "R04"
+   ]
+  },
+  {
+   "Pair": [
+    "Anchorhold",
+    "Tessal"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 840
+   },
+   "Back": {
+    "Good": "provisions",
+    "PerLot": 720
+   },
+   "RoundTripPerLot": 1560,
+   "Sizes": [
+    "large",
+    "medium"
+   ],
+   "Rank": 7,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Kettle",
+    "Causeway"
+   ],
+   "Out": {
+    "Good": "provisions",
+    "PerLot": 720
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 840
+   },
+   "RoundTripPerLot": 1560,
+   "Sizes": [
+    "large",
+    "medium"
+   ],
+   "Rank": 8,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Gallows",
+    "Coldberth"
+   ],
+   "Out": {
+    "Good": "ore",
+    "PerLot": 450
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 840
+   },
+   "RoundTripPerLot": 1290,
+   "Sizes": [
+    "medium",
+    "medium"
+   ],
+   "Rank": 9,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Dolan",
+    "Culver"
+   ],
+   "Out": {
+    "Good": "ore",
+    "PerLot": 450
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 840
+   },
+   "RoundTripPerLot": 1290,
+   "Sizes": [
+    "large",
+    "medium"
+   ],
+   "Rank": 10,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Hollowell",
+    "Kettle"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 630
+   },
+   "Back": {
+    "Good": "provisions",
+    "PerLot": 600
+   },
+   "RoundTripPerLot": 1230,
+   "Sizes": [
+    "small",
+    "large"
+   ],
+   "Rank": 11,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Carrow Gap",
+    "Tessal"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 630
+   },
+   "Back": {
+    "Good": "provisions",
+    "PerLot": 600
+   },
+   "RoundTripPerLot": 1230,
+   "Sizes": [
+    "small",
+    "medium"
+   ],
+   "Rank": 12,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Kindling",
+    "Bellwether"
+   ],
+   "Out": {
+    "Good": "provisions",
+    "PerLot": 600
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 630
+   },
+   "RoundTripPerLot": 1230,
+   "Sizes": [
+    "small",
+    "small"
+   ],
+   "Rank": 13,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Tessal",
+    "Orrery"
+   ],
+   "Out": {
+    "Good": "provisions",
+    "PerLot": 600
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 630
+   },
+   "RoundTripPerLot": 1230,
+   "Sizes": [
+    "medium",
+    "small"
+   ],
+   "Rank": 14,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Spindle",
+    "Redoubt"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 840
+   },
+   "Back": {
+    "Good": "ore",
+    "PerLot": 360
+   },
+   "RoundTripPerLot": 1200,
+   "Sizes": [
+    "medium",
+    "small"
+   ],
+   "Rank": 15,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Slag",
+    "Culver"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 840
+   },
+   "Back": {
+    "Good": "ore",
+    "PerLot": 360
+   },
+   "RoundTripPerLot": 1200,
+   "Sizes": [
+    "medium",
+    "medium"
+   ],
+   "Rank": 16,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Saltmere",
+    "Kettle"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 210
+   },
+   "Back": {
+    "Good": "provisions",
+    "PerLot": 960
+   },
+   "RoundTripPerLot": 1170,
+   "Sizes": [
+    "large",
+    "large"
+   ],
+   "Rank": 17,
+   "Rivals": [
+    "R04"
+   ]
+  },
+  {
+   "Pair": [
+    "Saltmere",
+    "Tessal"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 210
+   },
+   "Back": {
+    "Good": "provisions",
+    "PerLot": 960
+   },
+   "RoundTripPerLot": 1170,
+   "Sizes": [
+    "large",
+    "medium"
+   ],
+   "Rank": 18,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Kettle",
+    "Tidewater"
+   ],
+   "Out": {
+    "Good": "provisions",
+    "PerLot": 960
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 210
+   },
+   "RoundTripPerLot": 1170,
+   "Sizes": [
+    "large",
+    "small"
+   ],
+   "Rank": 19,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Vantage",
+    "Tessal"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 210
+   },
+   "Back": {
+    "Good": "provisions",
+    "PerLot": 960
+   },
+   "RoundTripPerLot": 1170,
+   "Sizes": [
+    "medium",
+    "medium"
+   ],
+   "Rank": 20,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Brace",
+    "Vantage"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 840
+   },
+   "Back": {
+    "Good": "ore",
+    "PerLot": 0
+   },
+   "RoundTripPerLot": 840,
+   "Sizes": [
+    "medium",
+    "medium"
+   ],
+   "Rank": 21,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Vey's Landing",
+    "Derrick"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 840
+   },
+   "Back": {
+    "Good": "ore",
+    "PerLot": 0
+   },
+   "RoundTripPerLot": 840,
+   "Sizes": [
+    "medium",
+    "medium"
+   ],
+   "Rank": 22,
+   "Rivals": [
+    "R12"
+   ]
+  },
+  {
+   "Pair": [
+    "Anchorhold",
+    "Saltmere"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 420
+   },
+   "Back": {
+    "Good": "ore",
+    "PerLot": -270
+   },
+   "RoundTripPerLot": 420,
+   "Sizes": [
+    "large",
+    "large"
+   ],
+   "Rank": 23,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Saltmere",
+    "Causeway"
+   ],
+   "Out": {
+    "Good": "ore",
+    "PerLot": -270
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 420
+   },
+   "RoundTripPerLot": 420,
+   "Sizes": [
+    "large",
+    "medium"
+   ],
+   "Rank": 24,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Pale",
+    "Causeway"
+   ],
+   "Out": {
+    "Good": "ore",
+    "PerLot": -270
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 420
+   },
+   "RoundTripPerLot": 420,
+   "Sizes": [
+    "small",
+    "medium"
+   ],
+   "Rank": 25,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Ostrel Hub",
+    "Derrick"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 420
+   },
+   "Back": {
+    "Good": "ore",
+    "PerLot": -270
+   },
+   "RoundTripPerLot": 420,
+   "Sizes": [
+    "large",
+    "medium"
+   ],
+   "Rank": 26,
+   "Rivals": [
+    "R12"
+   ]
+  },
+  {
+   "Pair": [
+    "Causeway",
+    "Tidewater"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 420
+   },
+   "Back": {
+    "Good": "ore",
+    "PerLot": -270
+   },
+   "RoundTripPerLot": 420,
+   "Sizes": [
+    "medium",
+    "small"
+   ],
+   "Rank": 27,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Galleon Deep",
+    "Vey's Landing"
+   ],
+   "Out": {
+    "Good": "ore",
+    "PerLot": 180
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 210
+   },
+   "RoundTripPerLot": 390,
+   "Sizes": [
+    "small",
+    "medium"
+   ],
+   "Rank": 28,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Vey's Landing",
+    "Coldberth"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 210
+   },
+   "Back": {
+    "Good": "ore",
+    "PerLot": 180
+   },
+   "RoundTripPerLot": 390,
+   "Sizes": [
+    "medium",
+    "medium"
+   ],
+   "Rank": 29,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Ironholt",
+    "Carrow Gap"
+   ],
+   "Out": {
+    "Good": "ore",
+    "PerLot": -360
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 210
+   },
+   "RoundTripPerLot": 210,
+   "Sizes": [
+    "medium",
+    "small"
+   ],
+   "Rank": 30,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Ironholt",
+    "Redoubt"
+   ],
+   "Out": {
+    "Good": "ore",
+    "PerLot": -360
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 210
+   },
+   "RoundTripPerLot": 210,
+   "Sizes": [
+    "medium",
+    "small"
+   ],
+   "Rank": 31,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Vellum",
+    "Bellwether"
+   ],
+   "Out": {
+    "Good": "ore",
+    "PerLot": -360
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 210
+   },
+   "RoundTripPerLot": 210,
+   "Sizes": [
+    "medium",
+    "small"
+   ],
+   "Rank": 32,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Vellum",
+    "Lanternfall"
+   ],
+   "Out": {
+    "Good": "ore",
+    "PerLot": -360
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 210
+   },
+   "RoundTripPerLot": 210,
+   "Sizes": [
+    "medium",
+    "small"
+   ],
+   "Rank": 33,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Pale",
+    "Bellwether"
+   ],
+   "Out": {
+    "Good": "ore",
+    "PerLot": -360
+   },
+   "Back": {
+    "Good": "machinery",
+    "PerLot": 210
+   },
+   "RoundTripPerLot": 210,
+   "Sizes": [
+    "small",
+    "small"
+   ],
+   "Rank": 34,
+   "Rivals": []
+  },
+  {
+   "Pair": [
+    "Galleon Deep",
+    "Derrick"
+   ],
+   "Out": {
+    "Good": "machinery",
+    "PerLot": 210
+   },
+   "Back": {
+    "Good": "ore",
+    "PerLot": -360
+   },
+   "RoundTripPerLot": 210,
+   "Sizes": [
+    "small",
+    "medium"
+   ],
+   "Rank": 35,
+   "Rivals": []
+  }
+ ],
+ "Rivals": [
+  {
+   "Id": "R04",
+   "ShipName": "Honest Weight",
+   "Works": [
+    {
+     "Pair": [
+      "Saltmere",
+      "Kettle"
+     ],
+     "Lots": 2,
+     "Every": "one loop in two"
+    },
+    {
+     "Pair": [
+      "Anchorhold",
+      "Kettle"
+     ],
+     "Lots": 2,
+     "Every": "one loop in two"
+    }
+   ]
+  },
+  {
+   "Id": "R05",
+   "ShipName": "Good Neighbour",
+   "Works": [
+    {
+     "Pair": [
+      "Slag",
+      "the Pits"
+     ],
+     "Lots": 2,
+     "Every": "one loop in two"
+    },
+    {
+     "Pair": [
+      "Dolan",
+      "Slag"
+     ],
+     "Lots": 2,
+     "Every": "one loop in two"
+    }
+   ]
+  },
+  {
+   "Id": "R12",
+   "ShipName": "Plain Dealer",
+   "Works": [
+    {
+     "Pair": [
+      "Vey's Landing",
+      "Derrick"
+     ],
+     "Lots": 2,
+     "Every": "one loop in two"
+    },
+    {
+     "Pair": [
+      "Ostrel Hub",
+      "Derrick"
+     ],
+     "Lots": 2,
+     "Every": "one loop in two"
+    }
+   ]
+  }
+ ],
+ "Open": [
+  {
+   "Pair": [
+    "Vey's Landing",
+    "Gallows"
+   ],
+   "Rank": 3,
+   "RoundTripPerLot": 2280,
+   "Slot": "a new hauler (name, ship and voice: Shakespeare)"
+  },
+  {
+   "Pair": [
+    "Brace",
+    "Kindling"
+   ],
+   "Rank": 4,
+   "RoundTripPerLot": 2100,
+   "Slot": "a new hauler (name, ship and voice: Shakespeare)"
+  },
+  {
+   "Pair": [
+    "Ironholt",
+    "Spindle"
+   ],
+   "Rank": 5,
+   "RoundTripPerLot": 1650,
+   "Slot": "a new hauler (name, ship and voice: Shakespeare)"
+  },
+  {
+   "Pair": [
+    "Anchorhold",
+    "Tessal"
+   ],
+   "Rank": 7,
+   "RoundTripPerLot": 1560,
+   "Slot": "a new hauler (name, ship and voice: Shakespeare)"
+  },
+  {
+   "Pair": [
+    "Kettle",
+    "Causeway"
+   ],
+   "Rank": 8,
+   "RoundTripPerLot": 1560,
+   "Slot": "a new hauler (name, ship and voice: Shakespeare)"
+  },
+  {
+   "Pair": [
+    "Gallows",
+    "Coldberth"
+   ],
+   "Rank": 9,
+   "RoundTripPerLot": 1290,
+   "Slot": "a new hauler (name, ship and voice: Shakespeare)"
+  },
+  {
+   "Pair": [
+    "Dolan",
+    "Culver"
+   ],
+   "Rank": 10,
+   "RoundTripPerLot": 1290,
+   "Slot": "a new hauler (name, ship and voice: Shakespeare)"
+  }
+ ],
+ "Freight": [
+  {
+   "Port": "Anchorhold",
+   "Size": "large",
+   "LotsPerDestination": [
+    2,
+    5
+   ]
+  },
+  {
+   "Port": "Bellwether",
+   "Size": "small",
+   "LotsPerDestination": [
+    1,
+    2
+   ]
+  },
+  {
+   "Port": "Blacktide",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "Brace",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "Carrow Gap",
+   "Size": "small",
+   "LotsPerDestination": [
+    1,
+    2
+   ]
+  },
+  {
+   "Port": "Causeway",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "Coldberth",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "Culver",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "Derrick",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "Dolan",
+   "Size": "large",
+   "LotsPerDestination": [
+    2,
+    5
+   ]
+  },
+  {
+   "Port": "Galleon Deep",
+   "Size": "small",
+   "LotsPerDestination": [
+    1,
+    2
+   ]
+  },
+  {
+   "Port": "Gallows",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "Hollowell",
+   "Size": "small",
+   "LotsPerDestination": [
+    1,
+    2
+   ]
+  },
+  {
+   "Port": "Ironholt",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "Kettle",
+   "Size": "large",
+   "LotsPerDestination": [
+    2,
+    5
+   ]
+  },
+  {
+   "Port": "Kindling",
+   "Size": "small",
+   "LotsPerDestination": [
+    1,
+    2
+   ]
+  },
+  {
+   "Port": "Lanternfall",
+   "Size": "small",
+   "LotsPerDestination": [
+    1,
+    2
+   ]
+  },
+  {
+   "Port": "Lastlight",
+   "Size": "small",
+   "LotsPerDestination": [
+    1,
+    2
+   ]
+  },
+  {
+   "Port": "Lowlane",
+   "Size": "small",
+   "LotsPerDestination": [
+    1,
+    2
+   ]
+  },
+  {
+   "Port": "Orrery",
+   "Size": "small",
+   "LotsPerDestination": [
+    1,
+    2
+   ]
+  },
+  {
+   "Port": "Ostrel Hub",
+   "Size": "large",
+   "LotsPerDestination": [
+    2,
+    5
+   ]
+  },
+  {
+   "Port": "Pale",
+   "Size": "small",
+   "LotsPerDestination": [
+    1,
+    2
+   ]
+  },
+  {
+   "Port": "Redlamp",
+   "Size": "small",
+   "LotsPerDestination": [
+    1,
+    2
+   ]
+  },
+  {
+   "Port": "Redoubt",
+   "Size": "small",
+   "LotsPerDestination": [
+    1,
+    2
+   ]
+  },
+  {
+   "Port": "Saltmere",
+   "Size": "large",
+   "LotsPerDestination": [
+    2,
+    5
+   ]
+  },
+  {
+   "Port": "Scuttle",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "Slag",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "Spindle",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "Tessal",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "Tidewater",
+   "Size": "small",
+   "LotsPerDestination": [
+    1,
+    2
+   ]
+  },
+  {
+   "Port": "Tollgate",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "Vantage",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "Vellum",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "Vey's Landing",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  },
+  {
+   "Port": "the Pits",
+   "Size": "medium",
+   "LotsPerDestination": [
+    1,
+    3
+   ]
+  }
+ ],
+ "Mail": {
+  "PostOffices": [
+   "Anchorhold",
+   "Hollowell",
+   "Lastlight",
+   "Orrery"
+  ],
+  "_note": "My reading: the ports the Charter holds. G10 does not list them. Gandor to confirm."
+ }
+}

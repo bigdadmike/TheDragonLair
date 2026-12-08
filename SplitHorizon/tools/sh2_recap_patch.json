@@ -1,0 +1,104 @@
+{
+ "_about": "SH2 Recap voice pass (Shakespeare, 2026-11-30) against story.json e83a1ab6. Seven scenes of 24; the other seventeen read well aloud and are left alone. Each entry replaces the scene's whole Recap list. No new fact, no new flag, no name changed. 'Was' is the game's text today so a reader can compare.",
+ "Entries": [
+  {
+   "Scene": "a1-wake",
+   "Was": [
+    "You woke in a capsule hotel in Port Meridian, with a second-hand deck, a debt to Marrow, and a program called sYn3rgy that came with the deck.",
+    "[if flag:bg-street] Before that, you ran packages and favours on the Commons.",
+    "[if flag:bg-corp] Before that, you had a desk at Halvorsen-Kato.",
+    "[if flag:bg-clinic] You grew up on Clinic Row, between the queues.",
+    "[if flag:bg-tinker] Before that, you fixed other people's decks in a salvage stall."
+   ],
+   "Recap": [
+    "You woke in a capsule hotel in Port Meridian.",
+    "You had a second-hand deck, a debt to Marrow, and a program called sYn3rgy that came with the deck.",
+    "[if flag:bg-street] Before that, you ran packages and favours on the Commons.",
+    "[if flag:bg-corp] Before that, you had a desk at Halvorsen-Kato.",
+    "[if flag:bg-clinic] You grew up on Clinic Row, between the queues.",
+    "[if flag:bg-tinker] Before that, you fixed other people's decks in a salvage stall."
+   ],
+   "Why": "The opening line carried the place and three belongings in one breath. Split after the place."
+  },
+  {
+   "Scene": "a2-roster",
+   "Was": [
+    "The roster showed that the clinics restore runners from backups held at places on a map, and your own handle was on it.",
+    "[if flag:sold-roster] You sold it to Saltwire and stopped reading."
+   ],
+   "Recap": [
+    "The roster showed how the clinics bring runners back. They restore them from backups.",
+    "The backups are not on a drive. They are held at places on a map.",
+    "Your own handle was on the list.",
+    "[if flag:sold-roster] You sold it to Saltwire and stopped reading."
+   ],
+   "Why": "Three facts in one sentence; the third (your handle) is the one that matters and was heard last and fastest. It now has its own line."
+  },
+  {
+   "Scene": "a2-clause",
+   "Was": [
+    "Clause nineteen said that if you defaulted, Brightwater would keep your copy and could license it to Tessellate, as ICE."
+   ],
+   "Recap": [
+    "Clause nineteen of your cover said what happens if you stop paying.",
+    "Brightwater keeps your copy, and may rent it to Tessellate as ICE."
+   ],
+   "Why": "Heard aloud, 'if you defaulted ... would keep ... and could license' is a contract read at speed. Two plain lines; 'rent' for 'license'."
+  },
+  {
+   "Scene": "a3-wren",
+   "Was": [
+    "At the Spinner's Yard, Wren put your hand on a well cap and showed you the ley, the old power under the city that the corps poured concrete over.",
+    "[if flag:met-wren] You told her about the coordinates, and she said she would ride with you.",
+    "[if flag:met-wren-later] You kept the clinic to yourself, for now."
+   ],
+   "Recap": [
+    "At the Spinner's Yard, Wren put your hand on a well cap.",
+    "She showed you the ley. It is the old power under the city, and the corps poured concrete over it.",
+    "[if flag:met-wren] You told her about the coordinates, and she said she would ride with you.",
+    "[if flag:met-wren-later] You kept the clinic to yourself, for now."
+   ],
+   "Why": "The first line ran to thirty words with the definition of the ley hung on the end. The hand on the cap is the picture; it gets the line to itself."
+  },
+  {
+   "Scene": "a3-nemesis",
+   "Was": [
+    "Your copy wrote to you from inside a run. It knew your habits because it was you, three weeks before.",
+    "[if flag:defied-copy] You told it you would not quit.",
+    "[if flag:changed-habits] You changed your habits."
+   ],
+   "Recap": [
+    "Your copy wrote to you from inside a run.",
+    "It knew your habits because it was you, three weeks before.",
+    "[if flag:defied-copy] You told it you would not quit.",
+    "[if flag:changed-habits] You changed your habits."
+   ],
+   "Why": "Two sentences on one line become two lines; nothing reworded."
+  },
+  {
+   "Scene": "a4-open",
+   "Was": [
+    "Tessellate opened a file on you, and the Remainder, copies who got out, asked to talk.",
+    "[if flag:took-soc] You took the Tessellate job first."
+   ],
+   "Recap": [
+    "Tessellate opened a file on you.",
+    "The Remainder asked to talk. They are copies who got out.",
+    "[if flag:took-soc] You took the Tessellate job first."
+   ],
+   "Why": "'the Remainder, copies who got out, asked to talk' has the definition in the middle of the sentence, where the ear loses the verb."
+  },
+  {
+   "Scene": "a4-wells",
+   "Was": [
+    "They told you where they were kept: not in a vault, but in the floor, held at the crossings.",
+    "[if burned>=1] They had counted every crossing you burned."
+   ],
+   "Recap": [
+    "They told you where the copies are kept. Not in a vault. In the floor, at the crossings.",
+    "[if burned>=1] They had counted every crossing you burned."
+   ],
+   "Why": "'not in a vault, but in the floor, held at the crossings' read as one clause. Three short beats land it."
+  }
+ ]
+}

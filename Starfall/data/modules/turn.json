@@ -1,0 +1,204 @@
+{
+ "Id": "turn",
+ "Title": "The Second Arrival",
+ "_about": "act2-the-second-arrival.md (7849403a), act II beat 6, the midpoint. Fires at Anchorhold, day 150+, with has-the-book or knows-the-date, or from day 200 regardless. Gandor G8: the midpoint KEPT; prices on secret-out. Doc SF-30.",
+ "Scenes": {
+  "turn-1": {
+   "Text": [
+    "You are in the queue for Anchorhold's dock with forty other hulls when the sky beside the station tears. Something comes out of the Long close in, far too close, the way no sane pilot would plot it: a cruiser in Home Fleet grey and white, her guns run out, her shields up, her running lights at battle stations. Every board in the queue lights at once. Every hand on every hull in the queue sees her. The Remnant's six old ships, at their moorings, do not move at all.",
+    "{ship}> The log has her call sign. The Resolute, Home Fleet. The log has her as forty-one years late."
+   ],
+   "Choices": [
+    {
+     "Text": "Hold your place and watch.",
+     "Goto": "turn-2"
+    },
+    {
+     "Text": "Get between her guns and the station.",
+     "Check": {
+      "Skill": "Pilot",
+      "Dc": 15,
+      "Pass": "turn-1b",
+      "Fail": "turn-2",
+      "What": "between her guns and the station"
+     }
+    },
+    {
+     "Text": "Get out of the queue and run.",
+     "Goto": "turn-5",
+     "Do": {
+      "flag": "turn-ran",
+      "say": [
+       "You see the rest on the news at the next port."
+      ]
+     }
+    }
+   ]
+  },
+  "turn-1b": {
+   "On": {
+    "flag": "turn-stood-between"
+   },
+   "Text": [
+    "You are where she can see you, and nobody else is."
+   ],
+   "Choices": [
+    {
+     "Text": "Hold there.",
+     "Goto": "turn-2"
+    }
+   ]
+  },
+  "turn-2": {
+   "Text": [
+    "The Resolute hails the station on the old fleet band, a voice calm because it was trained to be: identify yourselves, state your fleet, stand by to be boarded. The station answers on the modern band, which she cannot hear. She hails again, a little less calm. Her guns track the nearest Remnant ship, which is older than her and in worse repair and flies the same flag, faded. On the docks, people have come out onto the gantries to look. Nobody in the Tail has seen a ship like her outside a museum."
+   ],
+   "Choices": [
+    {
+     "Text": "Lieutenant Ada Corwen is on your bridge. Let her answer.",
+     "Goto": "turn-3a",
+     "Do": {
+      "flag": "ada-spoke"
+     },
+     "If": {
+      "flag": "told-nobody"
+     }
+    },
+    {
+     "Text": "Answer on the old band yourself. The ship has it.",
+     "Goto": "turn-3b"
+    },
+    {
+     "Text": "Leave it to the Remnant.",
+     "Goto": "turn-4",
+     "Do": {
+      "say": [
+       "The commodore takes nine minutes to find somebody who remembers how to transmit on the old band. Nine minutes is long."
+      ],
+      "flag": "turn-waited"
+     }
+    }
+   ]
+  },
+  "turn-3a": {
+   "Text": [
+    "She gives her name, rank and ship, the way she was taught, and the cruiser's captain knows the name of her ship, and is silent a long moment. \"The Constant was beside us,\" he says. \"Lieutenant, who won?\"",
+    "{ship}> The log does not have the second day. The log has eleven sacks in the forward hold, Home Fleet seal, on the manifest as ship's stores since before the Captain."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Nobody. Stand down, and come in, and we will tell you everything.\"",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "Pass": "turn-3t",
+      "Fail": "turn-3h",
+      "What": "standing her down (the Lieutenant spoke)"
+     }
+    },
+    {
+     "Text": "\"The war is over. Your government does not exist. You are owed forty-one years.\"",
+     "Goto": "turn-3s"
+    }
+   ]
+  },
+  "turn-3b": {
+   "Text": [
+    "You give the Marigold's name, and the cruiser's comms officer says, \"Fleet packet Marigold. You were with us on the second day. You have our mail.\" Then: \"Who won?\"",
+    "{ship}> The log does not have the second day. The log has eleven sacks in the forward hold, Home Fleet seal, on the manifest as ship's stores since before the Captain."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Nobody. Stand down, and come in, and we will tell you everything.\"",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "turn-3t",
+      "Fail": "turn-3h",
+      "What": "standing her down"
+     }
+    },
+    {
+     "Text": "\"The war is over. Your government does not exist. You are owed forty-one years.\"",
+     "Goto": "turn-3s"
+    }
+   ]
+  },
+  "turn-3t": {
+   "On": {
+    "flag": "turn-talked-down"
+   },
+   "Text": [
+    "She powers down her guns."
+   ],
+   "Choices": [
+    {
+     "Text": "On.",
+     "Goto": "turn-4"
+    }
+   ]
+  },
+  "turn-3h": {
+   "Text": [
+    "She holds her guns, but does not fire."
+   ],
+   "Choices": [
+    {
+     "Text": "On.",
+     "Goto": "turn-4"
+    }
+   ]
+  },
+  "turn-3s": {
+   "On": {
+    "flag": "turn-told-straight"
+   },
+   "Text": [
+    "There is a very long silence on the old band. Then, very quietly, the cruiser's guns go in."
+   ],
+   "Choices": [
+    {
+     "Text": "On.",
+     "Goto": "turn-4"
+    }
+   ]
+  },
+  "turn-4": {
+   "Text": [
+    "It is over in an hour, and it is not over at all. The Resolute sits off Anchorhold with her guns in and her crew at the rail, looking at a station their grandchildren built. The Remnant's commodore sends a cutter across with a flag of truce and a doctor. The Trust's office sends a clerk with a ledger. A Varn picket comes out of the Long in time to see the end of it. And forty hulls in the dock queue, and every hand on every gantry, have seen a ship from the war come out of the Long.",
+    "{ship}> The log has forty-one witnesses with transponders, {title}. The log has the queue."
+   ],
+   "Choices": [
+    {
+     "Text": "Dock, and go to the bar.",
+     "Goto": "turn-5"
+    }
+   ]
+  },
+  "turn-5": {
+   "On": {
+    "flag": "secret-out"
+   },
+   "Text": [
+    "By the time you reach the bar it has a name for her, and by morning it has a name for all of them: the Unpaid. Prices move before you have finished your drink. The board behind the counter is wiped and rewritten, and every commission on it is about the Shoal. A Varn officer is buying drinks for anyone who has been there. A Wake captain in red is sitting very still in the corner, looking at you.",
+    "(Near the Shoal, the exchange now pays more: provisions +20 percent, machinery +15, arms +25. \"The Shoal is buying.\")"
+   ],
+   "Choices": [
+    {
+     "Text": "Go and sit with the Wake captain.",
+     "Goto": "end",
+     "Do": {
+      "flag": "met-tresham",
+      "say": [
+       "The Wake's captain is Commander Edwin Tresham. (His offer is the next piece to build.)"
+      ]
+     }
+    },
+    {
+     "Text": "Go back to the ship.",
+     "Goto": "end"
+    }
+   ]
+  }
+ }
+}

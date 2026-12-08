@@ -1,0 +1,74 @@
+{
+ "seed-keepers": {
+  "Id": "seed-keepers",
+  "Name": "The Seed-Keepers of the Green Vault",
+  "Creed": "Every seed is a promise to the next world, and we keep it.",
+  "Wants": "Rare seeds, clean soil samples, and escorts for their wagons across the glass hills.",
+  "Liked": "Healing herbs, Seeds, and a safe night in their greenhouse.",
+  "Honored": "A grafted fruit-tree cutting, a Purge tab cure for crops, and the right to plant at their gates.",
+  "Greeting": "Walk gently, friend. The ground is listening."
+ },
+ "machine-cult": {
+  "Id": "machine-cult",
+  "Name": "The Church of the Last Signal",
+  "Creed": "The Old World did not die, it fell asleep, and we are its alarm.",
+  "Wants": "Unknown tech, working Power cells, and every humming relic the party can carry to the altar.",
+  "Liked": "Scrap, Power cells, and a respectful hand on the shrine.",
+  "Honored": "Humming cylinder repairs, a blessed sentry's escort, and a reading of the old frequencies.",
+  "Greeting": "The signal is strong tonight. Will you be tuned, traveler?"
+ },
+ "raider-clans": {
+  "Id": "raider-clans",
+  "Name": "The Ember Clans",
+  "Creed": "Take what is loose, and honor the strong, and leave the weak a fire to sit by.",
+  "Wants": "Ammo, loud stories of victory, and fighters who will march against rival camps.",
+  "Liked": "Ammo, Jerky, and a duel won fair.",
+  "Honored": "A seat at the clan fire, a safe road through their territory, and a war-name.",
+  "Greeting": "Well, look. Fresh feet on our ground. Show us your teeth, or your goods."
+ },
+ "pure-human-enclave": {
+  "Id": "pure-human-enclave",
+  "Name": "The Clean Line of Limewash Gate",
+  "Creed": "What was made whole must stay whole, and the Glow shall not take another child.",
+  "Wants": "Purge tab, proof of clean blood, and help driving mutant herds from their walls.",
+  "Liked": "Purge tab, Water, and a calm voice at the gate.",
+  "Honored": "A bed in the infirmary, a pass through their walls, and a guarded caravan for a day.",
+  "Greeting": "Hands where we can see them. Are you clean, stranger? Speak truly."
+ },
+ "free-traders-league": {
+  "Id": "free-traders-league",
+  "Name": "The Open Hand League",
+  "Creed": "A fair deal is a bridge, and every road is a market if you carry the right goods.",
+  "Wants": "Steady routes, news of rich finds, and honest hands to guard their caravans.",
+  "Liked": "Scrap, Water, Map scraps, and a bargain well made.",
+  "Honored": "Better prices, a league seal that opens any stall, and a standing offer of work.",
+  "Greeting": "Come in, come in! Everything has a price, and yours is usually fair."
+ },
+ "unwound": {
+  "Id": "unwound",
+  "Name": "The Unwound",
+  "Creed": "What was wound up must be unwound, one gear at a time, and then the world can breathe.",
+  "Wants": "Hands to pull down old machines, Scrap to melt for plowshares, and word of any engine still running.",
+  "Liked": "Scrap, Rope, and a hammer swung with respect.",
+  "Honored": "A dead machine buried with its parts sorted, a salvaged mast brought down, and a place at the quiet hearth.",
+  "Greeting": "Put down the clever things, friend. Sit. Let your hands rest."
+ },
+ "long-count": {
+  "Id": "long-count",
+  "Name": "The Long Count",
+  "Creed": "Someone must remember what day it is, even when no one agrees.",
+  "Wants": "Clocks, calendars, dated records, and honest witnesses who will say when they saw a thing.",
+  "Liked": "Map scraps, Power cells for the clock-room, and a good story told with its date.",
+  "Honored": "A recovered ledger, a new tally-mark on the Great Wall, and a seat at the Noon Table.",
+  "Greeting": "Welcome. By our count it is Tuesday, though three of us disagree."
+ },
+ "greenblood": {
+  "Id": "greenblood",
+  "Name": "The Greenblood",
+  "Creed": "The ruins are a seedbed. Be patient, or be sharp, but the green is coming back.",
+  "Wants": "Seeds, strong arms for clearing concrete, and every road torn up for roots.",
+  "Liked": "Seeds, Healing herbs, and a boot that steps around young shoots.",
+  "Honored": "A grafted limb for your pack, the right to plant at their circles, and a leaf-name.",
+  "Greeting": "Sap runs slow, stranger. Say your piece before the frost."
+ }
+}

@@ -1,0 +1,355 @@
+{
+ "_about": "The window's words (Shakespeare, 2026-11-23): every title, label, button and empty-state line per screen of D1_screen-map.md, as data. House style: the screen is a deck program, so a title is the program's name in capitals; labels are lower case; buttons are one verb; an empty state says what is true and what to do next, in the deck's voice, never 'No data'. ASCII, no exclamation marks. {braces} are filled from the save, the tables or the logs.",
+ "Common": {
+  "Prompt": "sYn3rgy> ",
+  "Ok": "ok",
+  "Cancel": "cancel",
+  "Back": "back",
+  "Yes": "yes",
+  "No": "no",
+  "Close": "close",
+  "More": "more",
+  "Help": "help",
+  "UnknownCommand": "No such word: {word}. Type help.",
+  "NotNow": "Not during a run.",
+  "NeedCredits": "You are {n} credits short.",
+  "Saved": "Saved. {file}",
+  "LoadFailed": "That save will not load. It is not changed. {why}",
+  "ConfirmQuit": "Jack out of the deck? Your game is saved first.",
+  "Day": "day {n}",
+  "Credits": "credits",
+  "Heat": "heat",
+  "Humanity": "humanity",
+  "Level": "level"
+ },
+ "Screens": [
+  {
+   "Program": "boot",
+   "Title": "SPLIT HORIZON",
+   "Labels": [
+    "version {v}",
+    "seed {seed}"
+   ],
+   "Buttons": [
+    "new runner",
+    "continue",
+    "load",
+    "config",
+    "quit"
+   ],
+   "Empty": "No saved runner yet. Start one.",
+   "Hint": "Any key."
+  },
+  {
+   "Program": "shell",
+   "Title": "SHELL",
+   "Labels": [
+    "board>",
+    "day {n}",
+    "{credits} credits",
+    "heat {heat}"
+   ],
+   "Buttons": [
+    "send"
+   ],
+   "Empty": "Nothing typed. Try board, feed, sheet or help.",
+   "Hint": "Type a word. help lists them."
+  },
+  {
+   "Program": "board",
+   "Title": "BOARD",
+   "Labels": [
+    "job",
+    "fixer",
+    "pays",
+    "tier",
+    "district",
+    "taken by"
+   ],
+   "Buttons": [
+    "take",
+    "details",
+    "refresh"
+   ],
+   "Empty": "The board is empty today. Rest a day, or read the feed for why.",
+   "Hint": "A number takes the job."
+  },
+  {
+   "Program": "scanner",
+   "Title": "NET-SCANNER",
+   "Labels": [
+    "host",
+    "node",
+    "here",
+    "ICE",
+    "seen",
+    "unseen"
+   ],
+   "Buttons": [
+    "scan",
+    "move"
+   ],
+   "Empty": "Nothing scanned yet. This host is dark until you look.",
+   "Hint": "scan shows what is next to you."
+  },
+  {
+   "Program": "run",
+   "Title": "RUN",
+   "Labels": [
+    "alarm",
+    "trace",
+    "deck",
+    "loaded",
+    "objective",
+    "node {n} of {m}"
+   ],
+   "Buttons": [
+    "scan",
+    "run",
+    "copy",
+    "escalate",
+    "jack out"
+   ],
+   "Empty": "You are not connected. Take a job from the board.",
+   "Hint": "jack out always works. It may cost you the job."
+  },
+  {
+   "Program": "loader",
+   "Title": "LOADER",
+   "Labels": [
+    "owned",
+    "loaded",
+    "memory {used} of {max}"
+   ],
+   "Buttons": [
+    "load",
+    "unload"
+   ],
+   "Empty": "You own no programs. The market sells them.",
+   "Hint": "Memory is small. Choosing is the game."
+  },
+  {
+   "Program": "feed",
+   "Title": "NEWSNET",
+   "Labels": [
+    "today",
+    "earlier",
+    "retold from the world log"
+   ],
+   "Buttons": [
+    "older",
+    "newer"
+   ],
+   "Empty": "No news yet. The city has not had a day.",
+   "Hint": "The feed is retold. The log is the source."
+  },
+  {
+   "Program": "market",
+   "Title": "BLACK MARKET",
+   "Labels": [
+    "item",
+    "price",
+    "effect",
+    "condition",
+    "hot"
+   ],
+   "Buttons": [
+    "buy",
+    "sell",
+    "inspect"
+   ],
+   "Empty": "No dealers answering today. Somebody got raided; the feed will say who.",
+   "Hint": "Prices move with the world."
+  },
+  {
+   "Program": "ticker",
+   "Title": "EXCHANGE",
+   "Labels": [
+    "ticker",
+    "price",
+    "change",
+    "held"
+   ],
+   "Buttons": [
+    "buy",
+    "sell"
+   ],
+   "Empty": "The exchange is closed until your deck can read the tape. Tier 2.",
+   "Hint": "Hit a corp and its line moves."
+  },
+  {
+   "Program": "comm",
+   "Title": "COMM",
+   "Labels": [
+    "from",
+    "day",
+    "unread {n}"
+   ],
+   "Buttons": [
+    "read",
+    "reply",
+    "archive"
+   ],
+   "Empty": "No messages. Nobody wants anything from you. Enjoy it.",
+   "Hint": "Fixers, rivals and the clinic write here."
+  },
+  {
+   "Program": "vitals",
+   "Title": "BIOMONITOR",
+   "Labels": [
+    "health",
+    "humanity",
+    "implants",
+    "cover",
+    "premium due"
+   ],
+   "Buttons": [
+    "insure",
+    "claims"
+   ],
+   "Empty": "No implants. All original parts.",
+   "Hint": "Cover is cheaper before you need it."
+  },
+  {
+   "Program": "deck",
+   "Title": "DECK",
+   "Labels": [
+    "model",
+    "tier",
+    "integrity",
+    "memory",
+    "parts",
+    "uptime {days} days"
+   ],
+   "Buttons": [
+    "repair",
+    "install"
+   ],
+   "Empty": "Stock deck. Nothing installed that it did not come with.",
+   "Hint": "A deck at zero integrity is a brick."
+  },
+  {
+   "Program": "ledger",
+   "Title": "LEDGER",
+   "Labels": [
+    "faction",
+    "rank",
+    "standing",
+    "last moved by"
+   ],
+   "Buttons": [
+    "show log line"
+   ],
+   "Empty": "Nobody has an opinion of you yet. Take a job.",
+   "Hint": "Every bar names the log line that moved it."
+  },
+  {
+   "Program": "roster",
+   "Title": "ROSTER",
+   "Labels": [
+    "name",
+    "role",
+    "pay due",
+    "condition",
+    "loyalty"
+   ],
+   "Buttons": [
+    "assign",
+    "pay",
+    "dismiss"
+   ],
+   "Empty": "You work alone. The merc board can change that.",
+   "Hint": "Unpaid people leave. Some leave loudly."
+  },
+  {
+   "Program": "rolodex",
+   "Title": "ROLODEX",
+   "Labels": [
+    "name",
+    "what they are",
+    "faction",
+    "last seen",
+    "grudge"
+   ],
+   "Buttons": [
+    "message",
+    "history"
+   ],
+   "Empty": "You know nobody. Marrow is a start.",
+   "Hint": "Who you know."
+  },
+  {
+   "Program": "log",
+   "Title": "LOG",
+   "Labels": [
+    "runs",
+    "world",
+    "day",
+    "seed {seed}"
+   ],
+   "Buttons": [
+    "older",
+    "newer",
+    "find"
+   ],
+   "Empty": "The log is empty. Nothing has happened that it could hold.",
+   "Hint": "The only source. Everything else is retold from here."
+  },
+  {
+   "Program": "ask",
+   "Title": "ASK",
+   "Labels": [
+    "you",
+    "sYn3rgy",
+    "read from"
+   ],
+   "Buttons": [
+    "ask"
+   ],
+   "Empty": "Ask what is. I answer from the logs and the tables. What to do is yours.",
+   "Hint": "Try: what beats this ICE"
+  },
+  {
+   "Program": "",
+   "Title": "BRIGHTWATER",
+   "Labels": [
+    "patient",
+    "interruption",
+    "restored",
+    "bill",
+    "cover applied"
+   ],
+   "Buttons": [
+    "sign"
+   ],
+   "Empty": "",
+   "Hint": "The deck is off. This screen is the clinic's."
+  },
+  {
+   "Program": "config",
+   "Title": "CONFIG",
+   "Labels": [
+    "look",
+    "scanlines",
+    "voice",
+    "speed",
+    "skip splash",
+    "text size"
+   ],
+   "Buttons": [
+    "apply",
+    "defaults"
+   ],
+   "Empty": "",
+   "Hint": "Changes apply now. Nothing here affects the save."
+  },
+  {
+   "Program": "window",
+   "Title": "WINDOW",
+   "Labels": [],
+   "Buttons": [],
+   "Empty": "",
+   "Hint": "No title is shown. One ambient line at a time, at the edge of the screen."
+  }
+ ]
+}

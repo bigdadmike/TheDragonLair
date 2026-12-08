@@ -1,0 +1,1151 @@
+{
+ "Id": "tut",
+ "Title": "The first fifty-six days",
+ "_about": "Shakespeare's S3 (scribe/tutorial-module.md), wired by Doc: Act I scenes 1-6 and scene 16 on rails; Acts II and III (scenes 7-15) fire where the ship is (game.TUT_PORT, game.TUT_ARRIVE). His words; the wiring and the bridging edits are Doc's and are listed in the D-mails.",
+ "Scenes": {
+  "counter": {
+   "Text": [
+    "Anchorhold, the counting hall of the Greyline Trust, day one. A clerk named Averill slides three things across the counter: a key card, a folder as thick as your wrist, and a will. The will is from a Captain Olwen Kerr, and it leaves you a ship. You have never heard of Captain Kerr.",
+    "\"The Marigold,\" says Averill. \"A packet, forty years old, with {owed} still owed on her. You have fifty-six days.{payplan} The Trust is patient the way a tide is patient.\" He holds out a pen."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I sign.\"",
+     "Goto": "pad"
+    },
+    {
+     "Text": "\"Who was Captain Kerr, and why me?\"",
+     "Goto": "counter-kerr",
+     "Do": {
+      "flag": "asked-kerr"
+     }
+    },
+    {
+     "Text": "\"What happens if I miss a payment?\"",
+     "Goto": "counter-miss"
+    }
+   ]
+  },
+  "counter-kerr": {
+   "Text": [
+    "Averill says, \"The will has your name on it and two witnesses. The Trust does not ask why. The Trust asks when.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Sign.",
+     "Goto": "pad"
+    }
+   ]
+  },
+  "counter-miss": {
+   "Text": [
+    "Averill says, \"Miss one and we write to you. Miss two and we call on you. Miss three and we come for her.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Sign.",
+     "Goto": "pad"
+    }
+   ]
+  },
+  "pad": {
+   "Text": [
+    "Pad nine is cold and smells of rain on hot metal. The ship sits on it like a kettle somebody forgot: two hundred tons of second-hand packet, patched in three colours. You climb the ramp. The lights come on one at a time. Then a voice, dry and careful, from everywhere at once.",
+    "{ship}> Good morning, Acting-Captain {name}. I am the {ship}. I keep the books.",
+    "{ship}> Item one. The paper. {owed}, owed to the Greyline Trust. First payment, {firstpay}, due day fifty-six.{graceline}",
+    "{ship}> Item two. You are Acting-Captain until that payment is made. It is not an insult. It is the entry.",
+    "{firstday}"
+   ],
+   "Choices": [
+    {
+     "Text": "\"Good morning. What is item three?\"",
+     "Goto": "ore"
+    },
+    {
+     "Text": "\"What happened to Captain Kerr?\"",
+     "Goto": "pad-kerr"
+    },
+    {
+     "Text": "\"I know ships. Skip the briefing and open the hold.\"",
+     "Goto": "ore",
+     "Do": {
+      "flag": "skipped-brief"
+     }
+    }
+   ]
+  },
+  "pad-kerr": {
+   "Text": [
+    "{ship}> The log has Captain Kerr going ashore here, forty days ago. The log does not have her coming back."
+   ],
+   "Choices": [
+    {
+     "Text": "\"What is item three?\"",
+     "Goto": "ore"
+    }
+   ]
+  },
+  "ore": {
+   "Text": [
+    "{ship}> Item three. The hold. Four lots of ore, left by Captain Kerr, yours by the will. Worth about seven thousand here. Not due anywhere.",
+    "The hold is eight lots long, and half of it is grey rock in nets. Through the open ramp you can see the exchange floor: a hall of boards and shouting, where every price on the wall moves while you watch.",
+    "{ship}> A port sells what it makes and buys what it lacks. Anchorhold makes nothing and lacks nothing, so it pays the plain price. Every lot you sell pushes the price down a little. The fourth lot never gets the first lot's price."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Sell all four here.\"",
+     "Goto": "crew",
+     "Do": {
+      "sell": [
+       "ore",
+       4
+      ]
+     }
+    },
+    {
+     "Text": "\"Ask the floor for a better price first.\"",
+     "Check": {
+      "Skill": "Broker",
+      "Dc": 12,
+      "Pass": "ore-good",
+      "Fail": "ore-plain",
+      "What": "working the exchange floor"
+     }
+    },
+    {
+     "Text": "\"Sell two and keep two. Ore may be worth more somewhere else.\"",
+     "Goto": "ore-keep",
+     "Do": {
+      "sell": [
+       "ore",
+       2
+      ]
+     }
+    }
+   ]
+  },
+  "ore-good": {
+   "On": {
+    "haggle": [
+     "ore",
+     5
+    ],
+    "sell": [
+     "ore",
+     4
+    ]
+   },
+   "Text": [
+    "A dealer with ink on his cuffs takes all four at five percent over the board."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "crew"
+    }
+   ]
+  },
+  "ore-plain": {
+   "On": {
+    "sell": [
+     "ore",
+     4
+    ]
+   },
+   "Text": [
+    "The plain price, and a dealer who remembers your face."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "crew"
+    }
+   ]
+  },
+  "ore-keep": {
+   "Text": [
+    "{ship}> Kettle is a farm. Saltmere is a market. The log does not have either paying over the plain price for ore."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "crew"
+    }
+   ]
+  },
+  "crew": {
+   "Text": [
+    "In the engine space a woman in a patched coverall is lying under the drive with one boot showing. She slides out, wipes her hand, and does not offer it. \"Prew. Engineer. I came with the ship.\" She does not say why, and her face says not to ask twice.",
+    "{ship}> Item four. Crew. Customs wants three aboard anywhere the Charter still counts. We have two. Engineer Prew is twelve hundred a cycle. A steward is six hundred. A pilot is twelve hundred, or you fly me yourself and keep it.",
+    "Out on the dock, a small brisk woman with a carpet bag is reading your pad number off a hiring slip."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Hire the steward, and I will fly her myself.\"",
+     "Goto": "board",
+     "Do": {
+      "hire": [
+       {
+        "Name": "Elke Prew",
+        "Role": "Engineer",
+        "Level": 2
+       },
+       {
+        "Name": "Nettie Halloran",
+        "Role": "Steward",
+        "Level": 2
+       }
+      ]
+     }
+    },
+    {
+     "Text": "\"Hire the steward and a pilot.\"",
+     "Goto": "board",
+     "Do": {
+      "hire": [
+       {
+        "Name": "Elke Prew",
+        "Role": "Engineer",
+        "Level": 2
+       },
+       {
+        "Name": "Nettie Halloran",
+        "Role": "Steward",
+        "Level": 2
+       },
+       {
+        "Name": "Corin Vane",
+        "Role": "Pilot",
+        "Level": 1
+       }
+      ]
+     }
+    },
+    {
+     "Text": "\"Prew, why did you come with the ship?\"",
+     "If": {
+      "noflag": "asked-prew"
+     },
+     "Do": {
+      "flag": "asked-prew"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "prew-yes",
+      "Fail": "prew-no",
+      "What": "asking Prew twice"
+     }
+    }
+   ]
+  },
+  "prew-yes": {
+   "On": {
+    "flag": "prew-sleep"
+   },
+   "Text": [
+    "\"Because somebody ought to be here when she talks in her sleep.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Back to the hiring.",
+     "Goto": "crew"
+    }
+   ]
+  },
+  "prew-no": {
+   "Text": [
+    "\"I came with the ship.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Back to the hiring.",
+     "Goto": "crew"
+    }
+   ]
+  },
+  "board": {
+   "Text": [
+    "Halloran has the galley stove lit before her bag is unpacked. She reads the port board off her slate standing up, like a woman reading a menu she does not think much of. \"Charter mail for Kettle, two thousand, and the Charter always pays. One cabin passenger for Kettle, twelve hundred. And every dealer on the floor wants to sell you provisions.\" She looks at you over the slate. \"Kettle is a farm, Captain. You do not carry bread to the baker.\"",
+    "{ship}> Fuel for two spans, one thousand. Berth, two hundred and fifty. Both due before the ramp closes."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Take the mail and the passenger. Buy fuel. Buy no cargo.\"",
+     "Goto": "fall",
+     "Do": {
+      "mail": [
+       "Kettle",
+       2000
+      ],
+      "passenger": 1,
+      "mk": -1250,
+      "fuel": 2,
+      "for": "Kettle"
+     }
+    },
+    {
+     "Text": "\"Take the mail only. I do not want a stranger aboard yet.\"",
+     "Goto": "board-empty",
+     "Do": {
+      "mail": [
+       "Kettle",
+       2000
+      ],
+      "mk": -1250,
+      "fuel": 2,
+      "flag": "no-strangers"
+     }
+    },
+    {
+     "Text": "\"Buy two lots of provisions anyway.\"",
+     "Goto": "fall",
+     "Do": {
+      "mail": [
+       "Kettle",
+       2000
+      ],
+      "passenger": 1,
+      "mk": -1250,
+      "fuel": 2,
+      "buy": [
+       "provisions",
+       2
+      ],
+      "for": "Kettle"
+     }
+    }
+   ]
+  },
+  "board-empty": {
+   "Text": [
+    "{ship}> One cabin empty. Twelve hundred not earned. Entered."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "fall"
+    }
+   ]
+  },
+  "fall": {
+   "Text": [
+    "Anchorhold drops away behind. Ahead is the mark where ships go Long: a patch of nothing with a buoy beside it. Plotting the fall is your work, or your pilot's. Seven days aboard, whatever the distance, if the plot is clean.",
+    "{ship}> Kettle. One span. Seven days. Fuel is paid.",
+    "Below, something knocks twice in the drive, and Prew knocks back with a spanner, as if she is answering it. \"She does that,\" Prew says up the pipe. \"Every time. Do not let it worry you. Let it worry me.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"Plot it carefully and go.\"",
+     "Goto": "end",
+     "Do": {
+      "go": "Kettle"
+     }
+    },
+    {
+     "Text": "\"{ship}, check my plot.\"",
+     "Goto": "fall-check",
+     "Do": {
+      "flag": "plot-checked"
+     }
+    },
+    {
+     "Text": "\"I go below and ask Prew about the knocking.\"",
+     "Goto": "fall-knock"
+    }
+   ]
+  },
+  "fall-check": {
+   "Text": [
+    "{ship}> I keep the books, Acting-Captain. I do not hold the pen. The log has a great many clean plots to Kettle. Yours matches them."
+   ],
+   "Choices": [
+    {
+     "Text": "Go Long.",
+     "Goto": "end",
+     "Do": {
+      "go": "Kettle"
+     }
+    }
+   ]
+  },
+  "fall-knock": {
+   "Text": [
+    "Prew does not look up. \"Every ship has a thing she does. This is hers. The day she stops, come and find me quickly.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Go back up and go Long.",
+     "Goto": "end",
+     "Do": {
+      "go": "Kettle"
+     }
+    }
+   ]
+  },
+  "day56": {
+   "Text": [
+    "The Trust keeps an office on every port worth the name. This one has a brass door. Inside, a clerk who could be Averill's cousin takes {firstpay} and stamps the paper once.",
+    "{ship}> Payment one. {firstpay}. Received. Next payment due day {due}.",
+    "{ship}> Good evening, Captain {name}.",
+    "It is the first time she has left a word out."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Good evening, {ship}.\"",
+     "Goto": "end",
+     "Do": {
+      "xp": 500
+     }
+    },
+    {
+     "Text": "\"Why did Kerr leave you to me?\"",
+     "Goto": "day56-why",
+     "Do": {
+      "flag": "old-lien-known",
+      "xp": 500
+     }
+    },
+    {
+     "Text": "\"What do we owe now?\"",
+     "Goto": "day56-owe",
+     "Do": {
+      "xp": 500
+     }
+    }
+   ]
+  },
+  "day56-why": {
+   "Text": [
+    "{ship}> The log has the will. The log does not have the reason.",
+    "{ship}> The log has one more thing. An old claim on me that the Trust never wrote down. I found it the week you signed."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "end"
+    }
+   ]
+  },
+  "day56-owe": {
+   "Text": [
+    "{ship}> Owed, {owed}. Next payment due day {due}. In hand, {marks}."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "end"
+    }
+   ]
+  },
+  "day56-missed": {
+   "Text": [
+    "The Trust keeps an office on every port worth the name. This one has a brass door. Inside, a clerk who could be Averill's cousin waits for {firstpay}, and then writes something down instead.",
+    "{ship}> Payment one. {firstpay}. Not received. Entered.",
+    "{ship}> Good evening, Acting-Captain {name}."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "end"
+    }
+   ]
+  },
+  "customs": {
+   "Text": [
+    "Kettle is yellow from orbit, and up close it is towers: grain towers as tall as a dock crane, row behind row to the edge of the sky. The customs boat is alongside before your drive is cool. An officer with a wet coat and a dry voice wants your crew list, your manifest and the ship's papers, in that order.",
+    "{ship}> Crew list, manifest, paper. Paper current. Nothing owing here."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Hand it over, in order, and wait.\"",
+     "Check": {
+      "Skill": "Admin",
+      "Dc": 10,
+      "What": "Kettle customs",
+      "Pass": "uncle-lots",
+      "Fail": "customs-slow"
+     }
+    },
+    {
+     "Text": "\"Offer the officer something hot from the galley.\"",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "What": "a hot cup for the officer",
+      "Pass": "customs-tip",
+      "Fail": "customs-slow"
+     }
+    },
+    {
+     "Text": "\"Halloran, this is yours.\"",
+     "Goto": "customs-hall",
+     "If": {
+      "crew": "Halloran"
+     }
+    }
+   ],
+   "_acts23": true
+  },
+  "customs-slow": {
+   "On": {
+    "mk": -100
+   },
+   "Text": [
+    "Half a day on the pad, and a fee for a form nobody has heard of."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "uncle-lots"
+    }
+   ],
+   "_acts23": true
+  },
+  "customs-tip": {
+   "On": {
+    "haggle": [
+     "provisions",
+     5
+    ]
+   },
+   "Text": [
+    "Cleared inside the hour. The officer drinks the cup standing, and tells you which dealer weighs fairly."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "uncle-lots"
+    }
+   ],
+   "_acts23": true
+  },
+  "customs-hall": {
+   "Text": [
+    "Cleared. Halloran says, \"That is what you pay me for, Captain.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "uncle-lots"
+    }
+   ],
+   "_acts23": true
+  },
+  "uncle-lots": {
+   "Text": [
+    "{ship}> Item. The uncle's {uncle-lots} lots of {uncle-good}. They cost {uncle-home} a lot at home. Kettle pays {uncle-here}. The log has that as a profit of {uncle-profit}.",
+    {
+     "Text": "Halloran: \"Your uncle bought well. Sell them here, Captain. You do not carry a gift past the port that pays for it.\"",
+     "If": {
+      "crew": "Halloran"
+     }
+    }
+   ],
+   "Choices": [
+    {
+     "Text": "\"Sell the uncle's {uncle-lots} here.\"",
+     "Do": {
+      "sell-uncle": 1
+     },
+     "Goto": "uncle-sold"
+    },
+    {
+     "Text": "\"Keep them. I have somewhere better in mind.\"",
+     "Goto": "farm"
+    }
+   ],
+   "_acts23": true,
+   "_note": "Gandor 12-07 16:35, the Tutorial table: at Kettle the first trade step is the uncle's lots. Words: Shakespeare, scribe\\uncle-letter.md."
+  },
+  "uncle-sold": {
+   "Text": [
+    "{ship}> Sold. The log has the first entry in the right column."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "farm"
+    }
+   ],
+   "_acts23": true
+  },
+  "farm": {
+   "Text": [
+    "Kettle's exchange is a shed with a tin roof, and its board has one line that matters: provisions, well under the plain price, because here they grow them.",
+    "{ship}> Provisions. {buy:provisions} a lot, first lot. Each lot bought moves the next one up. Cash, {marks}.",
+    "Halloran is already counting on her fingers. \"Six,\" she says. \"Leave two. An empty lot is not a mistake if you chose it.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"Buy six lots.\"",
+     "Goto": "ask",
+     "Do": {
+      "buy": [
+       "provisions",
+       6
+      ]
+     }
+    },
+    {
+     "Text": "\"Buy eight. Fill her.\"",
+     "Goto": "ask",
+     "Do": {
+      "buy": [
+       "provisions",
+       8
+      ]
+     }
+    },
+    {
+     "Text": "\"Buy four, and keep cash in hand.\"",
+     "Goto": "ask",
+     "Do": {
+      "buy": [
+       "provisions",
+       4
+      ]
+     }
+    },
+    {
+     "Text": "\"I will walk the floor myself.\"",
+     "Goto": "ask"
+    }
+   ],
+   "_acts23": true
+  },
+  "ask": {
+   "Text": [
+    "The board at Kettle is a chalk wall outside a grain office. A cabin passenger for Saltmere, twelve hundred. An ice berth for Saltmere, three hundred: a sleeper in a cold box, who pays less and eats nothing. And in the bar across the road are haulers who have just come from where you are going.",
+    "{ship}> Asking around costs one day. One day is two hundred and eighty-six marks of the next payment."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Take both fares, then spend the day in the bar.\"",
+     "Do": {
+      "passenger": 1,
+      "ice": 1,
+      "flag": "t9-cabin",
+      "days": 1,
+      "for": "Saltmere"
+     },
+     "Check": {
+      "Skill": "Streetwise",
+      "Dc": 12,
+      "What": "asking around",
+      "Pass": "ask-good",
+      "Fail": "ask-bad"
+     }
+    },
+    {
+     "Text": "\"Take both fares.\"",
+     "Goto": "ask-go",
+     "Do": {
+      "passenger": 1,
+      "ice": 1,
+      "flag": "t9-cabin",
+      "for": "Saltmere"
+     }
+    },
+    {
+     "Text": "\"Take the cabin passenger only. Leave the cold box.\"",
+     "Goto": "ask-go",
+     "Do": {
+      "passenger": 1,
+      "flag": "t9-cabin",
+      "for": "Saltmere"
+     }
+    }
+   ],
+   "_acts23": true
+  },
+  "ask-good": {
+   "On": {
+    "flag": "salt-short"
+   },
+   "Text": [
+    "A hauler with a split thumbnail says Saltmere is short of provisions this week. The first sale there will go better for it.",
+    "{ship}> Saltmere is one span. The fares are booked for her. Entered."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "end"
+    }
+   ],
+   "_acts23": true
+  },
+  "ask-bad": {
+   "Text": [
+    "You learn that the beer is good and that haulers lie.",
+    "{ship}> Saltmere is one span. The fares are booked for her. Entered."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "end"
+    }
+   ],
+   "_acts23": true
+  },
+  "ask-go": {
+   "Text": [
+    "{ship}> Saltmere is one span. The fares are booked for her. Entered."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "end"
+    }
+   ],
+   "_acts23": true
+  },
+  "brandis": {
+   "Text": [
+    "The cabin passenger is a tall woman named Brandis, with ink on her cuffs and a case she will not let anybody carry. On the third day of the fall she finds the chart table, and she stays there. \"Your tables have been corrected by hand,\" she says. \"For years. By somebody who knew one corner of the Tail better than the Orrery does. Do you know which corner?\"",
+    "{ship}> The log has the corrections. The log does not have who made them.",
+    "Brandis looks at the ceiling for a moment, as people do. \"I make charts,\" she says. \"I would pay to copy these.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"Copy them. What do you pay?\"",
+     "Goto": "brandis-yes",
+     "Do": {
+      "mk": 500,
+      "contact": "Brandis",
+      "flag": "brandis-copied"
+     }
+    },
+    {
+     "Text": "\"Not until I know what they are.\"",
+     "Goto": "brandis-no",
+     "Do": {
+      "contact": "Brandis",
+      "flag": "brandis-waiting"
+     }
+    },
+    {
+     "Text": "\"Which corner is it?\"",
+     "Goto": "brandis-shoal",
+     "Do": {
+      "flag": "heard-shoal"
+     },
+     "If": {
+      "noflag": "heard-shoal"
+     }
+    }
+   ],
+   "_acts23": true
+  },
+  "brandis-shoal": {
+   "Text": [
+    "Brandis says, \"The Shoal. Where nobody goes, and somebody went, often.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "brandis"
+    }
+   ],
+   "_acts23": true
+  },
+  "brandis-yes": {
+   "Text": [
+    "She copies for two days, in a small square hand, and pays in clean notes."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "end"
+    }
+   ],
+   "_acts23": true
+  },
+  "brandis-no": {
+   "Text": [
+    "Brandis nods, and leaves her card on the chart table."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "end"
+    }
+   ],
+   "_acts23": true
+  },
+  "saltmere": {
+   "Text": [
+    "Saltmere has no ground. The port is a raft of barges a mile across, lashed together, and the exchange is the biggest barge, with the prices flown on flags. Provisions fly high today: a market eats what it cannot grow. Halloran reads the flags once and puts her slate away.",
+    {
+     "Text": "{ship}> Provisions. {sell:provisions} a lot, first lot. Each lot sold moves the next one down.",
+     "If": {
+      "holds": "provisions"
+     }
+    },
+    {
+     "_by": "Shakespeare 12-02 (lines_1202.json), replacing Doc SF-12 stand-in",
+     "Text": "{ship}> Provisions, {sell:provisions} a lot. Our hold, none. Entered.",
+     "If": {
+      "noholds": "provisions"
+     }
+    },
+    {
+     "Text": "Halloran looks up at the flags, then down at the empty nets. \"Next time we come in full, Captain,\" she says.",
+     "If": {
+      "noholds": "provisions"
+     }
+    }
+   ],
+   "Choices": [
+    {
+     "Text": "\"Sell the provisions at the flags.\"",
+     "Goto": "loop",
+     "Do": {
+      "sell": [
+       "provisions",
+       99
+      ]
+     },
+     "If": {
+      "holds": "provisions",
+      "noflag": "salt-short"
+     }
+    },
+    {
+     "Text": "\"Sell the provisions. The hauler said they are short.\"",
+     "Goto": "loop",
+     "Do": {
+      "haggle": [
+       "provisions",
+       10
+      ],
+      "sell": [
+       "provisions",
+       99
+      ]
+     },
+     "If": {
+      "holds": "provisions",
+      "flag": "salt-short"
+     }
+    },
+    {
+     "Text": "\"Haggle.\"",
+     "Goto": "saltmere-sell",
+     "Do": {
+      "hagglefor": "provisions"
+     },
+     "If": {
+      "holds": "provisions",
+      "noflag": "salt-short"
+     }
+    },
+    {
+     "Text": "\"I will sell on the floor myself.\"",
+     "Goto": "end",
+     "If": {
+      "holds": "provisions"
+     }
+    },
+    {
+     "Text": "\"Then let us see what Saltmere sells.\"",
+     "Goto": "empty",
+     "If": {
+      "noholds": "provisions"
+     }
+    }
+   ],
+   "_acts23": true
+  },
+  "saltmere-sell": {
+   "Text": [
+    "The flagman runs your price up the pole and waits."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Sell.\"",
+     "Goto": "loop",
+     "Do": {
+      "sell": [
+       "provisions",
+       99
+      ]
+     }
+    }
+   ],
+   "_acts23": true
+  },
+  "loop": {
+   "Text": [
+    "\"In at the farm, out at the market,\" says Halloran. \"That is the loop, Captain. It wears out if you run it hard.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "empty"
+    }
+   ],
+   "_acts23": true
+  },
+  "empty": {
+   "Text": [
+    "The hold echoes when you walk in it. You have {marks} and a choice. Kettle is a week away and wants nothing that Saltmere sells cheaply. The only cargo on the flags is machinery, at a market's price, which is dear.",
+    "{ship}> Empty to Kettle: seven days, nothing earned, wages running. Or four lots of machinery: bought dear here, sold a little dearer there. One part in twenty.",
+    "Halloran shrugs. \"Machinery wants a foundry, Captain. The nearest is {foundry}. That is next year's lesson.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"We go empty. I want to know what it costs.\"",
+     "Goto": "end",
+     "Do": {
+      "flag": "went-empty"
+     }
+    },
+    {
+     "Text": "\"Four lots of machinery.\"",
+     "Goto": "end",
+     "Do": {
+      "buy": [
+       "machinery",
+       4
+      ]
+     }
+    },
+    {
+     "Text": "\"Then at least fill the cabins.\"",
+     "Goto": "end",
+     "Do": {
+      "passenger": 1,
+      "for": "Kettle"
+     }
+    }
+   ],
+   "_acts23": true
+  },
+  "fullhold": {
+   "Text": [
+    "Kettle again, and this time you know the shed, the tin roof and the line on the board. The eighth lot costs a good deal more than the first. Prew comes up from the drive to watch the nets go in, which she has not done before. \"Full hold,\" she says. \"She sits better full. She was built to carry.\"",
+    "{ship}> Provisions. {buy:provisions} a lot, first lot. Cash, {marks}. A full hold is everything we own."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Load all eight and go.\"",
+     "Goto": "end",
+     "Do": {
+      "buy": [
+       "provisions",
+       8
+      ]
+     }
+    },
+    {
+     "Text": "\"Load six and keep some cash.\"",
+     "Goto": "end",
+     "Do": {
+      "buy": [
+       "provisions",
+       6
+      ]
+     }
+    },
+    {
+     "Text": "\"I will load her my own way.\"",
+     "Goto": "end"
+    }
+   ],
+   "_acts23": true
+  },
+  "lowlaners": {
+   "Text": [
+    "You come out of the Long at Saltmere's mark, and the screen is wrong. Three ships are sitting where no ship should be: two small fast ones, and a packet like yours with her name painted over. Lowlaners. They have been waiting for somebody exactly your size.",
+    "{ship}> Three contacts. Two Wasps and a Tern. Long range. They are hailing.",
+    "The voice on the hail is cheerful. \"Morning, {ship}. Two thousand marks and you are on your way. Or we come over and count your hold ourselves.\"",
+    "{ship}> Cash, {marks}. Long range is the only range we can break off from."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Pay them.\"",
+     "Goto": "paid",
+     "Do": {
+      "mk": -2000,
+      "flag": "paid-lowlaners"
+     },
+     "If": {
+      "marks": 2000
+     }
+    },
+    {
+     "Text": "\"Talk them down.\"",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "What": "talking the Lowlaners down",
+      "Pass": "talked",
+      "Fail": "lowlaners-more"
+     }
+    },
+    {
+     "Text": "\"Run for the port.\"",
+     "Do": {
+      "fight": {
+       "Foe": "wasps",
+       "Faction": "LL",
+       "Band": "long",
+       "Then": "made-port",
+       "Flag": "fought-lowlaners",
+       "Text": [
+        "A ship fight goes by rounds, and in each round every station does one thing. The pilot holds the range or changes it. The gunner fires. The engineer keeps the screens up or mends what broke. The captain gives one order. The Wasps come in fast, and the painted Tern hangs back, because she wants your cargo whole.",
+        "{ship}> I will show every roll. One turret. To break off: two wins at the helm, at long range.",
+        "Prew's voice comes up the pipe. \"She has been shot at before, Captain. She did not like it then either.\""
+       ]
+      }
+     }
+    },
+    {
+     "Text": "\"Guns up. Stations.\"",
+     "Do": {
+      "fight": {
+       "Foe": "wasps",
+       "Faction": "LL",
+       "Band": "long",
+       "Then": "made-port",
+       "Flag": "fought-lowlaners",
+       "Text": [
+        "A ship fight goes by rounds, and in each round every station does one thing. The pilot holds the range or changes it. The gunner fires. The engineer keeps the screens up or mends what broke. The captain gives one order. The Wasps come in fast, and the painted Tern hangs back, because she wants your cargo whole.",
+        "{ship}> I will show every roll. One turret. To break off: two wins at the helm, at long range.",
+        "Prew's voice comes up the pipe. \"She has been shot at before, Captain. She did not like it then either.\""
+       ]
+      }
+     }
+    },
+    {
+     "Text": "\"Strike. Let them count the hold.\"",
+     "Goto": "struck",
+     "Do": {
+      "lose": [
+       "provisions",
+       2
+      ]
+     }
+    }
+   ],
+   "_acts23": true
+  },
+  "lowlaners-more": {
+   "Text": [
+    "The cheerful voice stops being cheerful. \"Twenty-five hundred, now. For my time.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"Pay them.\"",
+     "Goto": "paid",
+     "Do": {
+      "mk": -2500,
+      "flag": "paid-lowlaners"
+     },
+     "If": {
+      "marks": 2500
+     }
+    },
+    {
+     "Text": "\"Run for the port.\"",
+     "Do": {
+      "fight": {
+       "Foe": "wasps",
+       "Faction": "LL",
+       "Band": "long",
+       "Then": "made-port",
+       "Flag": "fought-lowlaners",
+       "Text": [
+        "A ship fight goes by rounds, and in each round every station does one thing. The pilot holds the range or changes it. The gunner fires. The engineer keeps the screens up or mends what broke. The captain gives one order. The Wasps come in fast, and the painted Tern hangs back, because she wants your cargo whole.",
+        "{ship}> I will show every roll. One turret. To break off: two wins at the helm, at long range.",
+        "Prew's voice comes up the pipe. \"She has been shot at before, Captain. She did not like it then either.\""
+       ]
+      }
+     }
+    },
+    {
+     "Text": "\"Guns up. Stations.\"",
+     "Do": {
+      "fight": {
+       "Foe": "wasps",
+       "Faction": "LL",
+       "Band": "long",
+       "Then": "made-port",
+       "Flag": "fought-lowlaners",
+       "Text": [
+        "A ship fight goes by rounds, and in each round every station does one thing. The pilot holds the range or changes it. The gunner fires. The engineer keeps the screens up or mends what broke. The captain gives one order. The Wasps come in fast, and the painted Tern hangs back, because she wants your cargo whole.",
+        "{ship}> I will show every roll. One turret. To break off: two wins at the helm, at long range.",
+        "Prew's voice comes up the pipe. \"She has been shot at before, Captain. She did not like it then either.\""
+       ]
+      }
+     }
+    },
+    {
+     "Text": "\"Strike. Let them count the hold.\"",
+     "Goto": "struck",
+     "Do": {
+      "lose": [
+       "provisions",
+       2
+      ]
+     }
+    }
+   ],
+   "_acts23": true
+  },
+  "talked": {
+   "On": {
+    "mk": -1000,
+    "flag": "paid-lowlaners"
+   },
+   "Text": [
+    "They take a thousand and a joke at your expense."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "made-port"
+    }
+   ],
+   "_acts23": true
+  },
+  "paid": {
+   "Text": [
+    "They keep their word. The Lowlane Raiders remember a captain who pays."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "made-port"
+    }
+   ],
+   "_acts23": true
+  },
+  "struck": {
+   "Text": [
+    "They take two lots and leave, politely."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "made-port"
+    }
+   ],
+   "_acts23": true
+  },
+  "made-port": {
+   "Text": [
+    "Saltmere's flags again, a mile of barges, and nobody on them who knows what the morning cost.",
+    "{ship}> Saltmere. Entered."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "end"
+    }
+   ],
+   "_acts23": true
+  }
+ }
+}

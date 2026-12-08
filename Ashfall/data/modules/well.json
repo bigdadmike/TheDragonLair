@@ -1,0 +1,150 @@
+{
+ "Id": "well",
+ "Title": "Side quest: The Well",
+ "Scenes": {
+  "start": {
+   "Text": [
+    "Mayor Brannoch is a big man with a small voice. \"The pump's quit, and the drains under it are full of pipe scuttlers. Fix the pump and the Hollow drinks. I'll pay twenty water.\"",
+    "The pump house is a brick hut by the well. A ladder goes down into the dark."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb down into the drains.",
+     "Goto": "drains"
+    },
+    {
+     "Text": "Look at the pump first.",
+     "Goto": "pump"
+    }
+   ],
+   "Act": "The Well"
+  },
+  "pump": {
+   "Text": [
+    "The pump's motor is dead. On its side, a sealed black box is wired in, warm, with six strange marks on its face. Whoever built this knew things you don't."
+   ],
+   "Choices": [
+    {
+     "Text": "Work out the black box (the Old World tech puzzle).",
+     "Puzzle": {
+      "Item": "Warm black box",
+      "Then": "pump-solved"
+     }
+    },
+    {
+     "Text": "Go down into the drains instead.",
+     "Goto": "drains"
+    }
+   ]
+  },
+  "pump-solved": {
+   "Text": [
+    "The box clicks open. Inside is no motor part at all, but a Medi-cube: Old World medicine. The real problem must be in the pipes below."
+   ],
+   "Choices": [
+    {
+     "Text": "Go down into the drains.",
+     "Goto": "drains",
+     "Do": {
+      "flag": "well-box"
+     }
+    }
+   ]
+  },
+  "drains": {
+   "Text": [
+    "The drains are knee-deep in black water and loud with clicking. Two pipe scuttlers, crabs as wide as cart wheels, have jammed the intake with their nest."
+   ],
+   "Choices": [
+    {
+     "Text": "Clear them out.",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        2
+       ]
+      ],
+      "Win": "drains-clear",
+      "Lose": "hollow:clinic",
+      "Flee": "start"
+     }
+    },
+    {
+     "Text": "Lure them off with food and a light.",
+     "If": {
+      "item": "Jerky"
+     },
+     "Do": {
+      "take": {
+       "Jerky": 1
+      }
+     },
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 13,
+      "Pass": "drains-clear",
+      "Fail": "drains-fight",
+      "What": "lure the scuttlers"
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "drains-fight": {
+   "Text": [
+    "The scuttlers are not interested in jerky. They are interested in you."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        2
+       ]
+      ],
+      "Win": "drains-clear",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "drains-clear": {
+   "Text": [
+    "With the nest gone, water rushes back through the intake. Above, the pump coughs and starts to thump."
+   ],
+   "Choices": [
+    {
+     "Text": "Go tell the mayor.",
+     "Goto": "reward",
+     "Do": {
+      "xp": 150
+     }
+    }
+   ]
+  },
+  "reward": {
+   "Text": [
+    "Brannoch pumps your hand. \"The Hollow owes you.\" He hands over twenty water and a power cell from his own stores."
+   ],
+   "Choices": [
+    {
+     "Text": "Back to the square.",
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Water": 20,
+       "Power cell": 1
+      },
+      "quest": {
+       "the-well": "done"
+      },
+      "flag": "hollow-friend"
+     }
+    }
+   ]
+  }
+ }
+}

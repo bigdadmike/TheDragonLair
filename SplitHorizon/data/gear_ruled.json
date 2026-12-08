@@ -1,0 +1,137 @@
+{
+ "_about": "What Gandor ruled on Dexter's 60 effect items (data/gear.json, bf8ab87e, kept exactly as Dexter filed it), for the engine to read: Fun\\Starfall\\review\\GM-RULINGS-G6_SH2_items_v1.md. NetRunner, N11, 2026-11-30. gear.json is not edited; a line here wins over the same line there. Delete this file and the game sells nothing from gear.json's hook rows and reads Dexter's lines as written.",
+ "HooksBuilt": [
+  "RunUse",
+  "FirstTicks",
+  "DealerPct",
+  "DealerTrust",
+  "DeckMemory",
+  "RunPerk",
+  "HotScan",
+  "HotHide",
+  "FirstNoise",
+  "Guesses",
+  "AutoJackOut",
+  "StopPass",
+  "PremiumWeek",
+  "ChipSocket",
+  "FlatlineNoHumanity",
+  "HumanityWeekly",
+  "GetawayRetry",
+  "Cooldown"
+ ],
+ "_HooksBuilt": "G6 section 2: 'Every item with a hook not yet built is NOT on any shelf until its hook is in.' Add a hook's name here (the names are gear.json HooksWanted, plus YouGear below) the day its code is in, and its items come onto the shelves. YouGear: a weapon or armour the PLAYER carries counts in a floor fight (crewlife._you_bonus reads it only when YouGear is here); until then weapons and armour are crew gear only.",
+ "SellHalfBuilt": false,
+ "_SellHalfBuilt": "Five items have one row that works today and one that waits for a hook (cyb-08, wet-07, wet-10, chip-05, chip-09). false: they stay off the shelves (G6 section 2 as written). true: they are sold now for the half that works. Doc's 20:39 says 40 rows; the strict reading gives 35. One word, Gandor's or Doc's.",
+ "Held": [
+  "gad-04"
+ ],
+ "_Held": "G6 change 1: gad-04 (Pump-station pass) is all wait: held out until the Shelf has locked doors.",
+ "Reads": {
+  "cyb-06": "dealer mark-up -5: percent, everywhere",
+  "gad-08": "the scanner looks away once",
+  "wet-10": "integrity +2: always; humanity +1: every day you run, while it is in",
+  "wet-03": "ticks -1: every action while the alarm is 6 or more",
+  "wet-04": "the first Black ICE hit of a run does nothing",
+  "gad-10": "xp +50: once, when read",
+  "wpn-02": "street damage +1: per hit",
+  "wpn-04": "street damage +2: per hit",
+  "wpn-05": "street damage +2: per hit",
+  "wpn-06": "street damage +1: per hit",
+  "arm-02": "street armour -1: per hit",
+  "arm-03": "street armour -2: per hit",
+  "arm-04": "street armour -1: per hit",
+  "cyb-01": "stops -3: percent; one more face the sniffers look past",
+  "cyb-02": "integrity +1: deck integrity, always",
+  "cyb-03": "stops -6: percent; a stop is easier to walk out of",
+  "cyb-05": "clinic bill -10: percent, every visit",
+  "wet-05": "heat -1: one more point gone at the end of every week",
+  "wet-06": "stops -3: percent; you come up where nobody is checking",
+  "wet-07": "memory +2: always; stealth +1: every Stealth program you run",
+  "wet-08": "trace +2: ticks added to every trace clock",
+  "wet-09": "scan +1: every scan check",
+  "chip-01": "strength +1: Breaker programs, against any ICE",
+  "chip-02": "strength +1: Stealth programs",
+  "chip-03": "scan +1: every scan check",
+  "chip-04": "talk +1: every time you talk your way through",
+  "chip-06": "stops -3: percent; you know which corner is watched today",
+  "chip-07": "clinic bill -15: percent, for you; crew +1: a hurt crew member is back a day sooner",
+  "chip-08": "repairs -10: percent, every deck repair",
+  "gad-01": "stops -3: percent; the quiet way round is on the chart",
+  "gad-02": "scan +1: every scan check",
+  "gad-06": "handshake +1: one symbol shown at every handshake",
+  "gad-09": "stops -6: percent; you are on the monorail and not on the street",
+  "wpn-03": "stops -3: percent; everybody looks up"
+ },
+ "_Reads": "G6 change 1 (a Reads line loses the half that waits): gad-10, wpn-02, wpn-05, wpn-06, arm-04, and cyb-06 from N15 (G6 names it: 'cyb-06 scan'). G6 change 3: gad-08, Gandor's own words. G6 change 4 (the line says the number the row gives): wpn-02, wpn-04, wpn-05, arm-02, arm-03. Only numbers changed and waiting halves cut; no new words but Gandor's. The 24 'near' lines are Shakespeare's to rewrite (G6 change 2); until his land, Dexter's stand (Doc 20:39). His lines go here, by Id.",
+ "Drawback": {
+  "wpn-05": "Hot: counts against you when scanned.",
+  "cyb-04": ""
+ },
+ "_Drawback": "G6 change 1 again: wpn-05's second sentence (+2 heat when scanned by Tessellate) waits on a scan that does not exist. cyb-04 (N22): G6 change 5 ruled that both jacks may be installed (the Second jack is a socket, the Broadband jack a line; different slots), so Dexter's 'replaces Broadband jack unless G2 allows both' comes off.",
+ "SaidOnlyWhenBuilt": {
+  "HotScan": "Hot: counts against you when scanned."
+ },
+ "_SaidOnlyWhenBuilt": "Gandor 2026-11-30 21:13: thirteen rows say this and nothing in SH2 scans what you carry, so the WORDS come off until the hook exists. The Hot flag stays in gear.json. The hook is HotScan (an Authority stop adds +3 StopPct for each hot item carried; the Faraday bag's HotHide skips one): the day it is built, add HotScan to HooksBuilt and the words come back by themselves.",
+ "RunUse": {
+  "con-02": {
+   "Cooldown": -1,
+   "OncePerRun": true
+  },
+  "con-05": {
+   "Trace": 4,
+   "OncePerRun": true
+  },
+  "con-06": {
+   "Integrity": 1,
+   "Ticks": 2
+  },
+  "con-07": {
+   "ActionTicks": -1,
+   "NextRunActionTicks": 1,
+   "OncePerRun": true
+  }
+ },
+ "_RunUse": "N13 (NetRunner, 2026-12-01), the RunUse hook: the four one-shots used from inside a run. The numbers are Dexter's Value words in gear.json as numbers the engine reads (a test holds the two together). Cooldown: every program's cooldown this run, and the ones already counting. Trace: added to the trace limit. Integrity: mended, never above the deck's full integrity; Ticks is what the use costs on the clock. ActionTicks: every action this run (never below 1 tick); NextRunActionTicks: the same on the next run you take. OncePerRun is my reading, for Gandor: one can, one flare, one dose a run; fuses as many as you carry.",
+ "DealerPct": {
+  "chip-05": {
+   "TrustAtLeast": 30
+  }
+ },
+ "_DealerPct": "N15 (NetRunner, 2026-12-01), the DealerPct hook. The percent is the row's own Value in gear.json (cyb-06 -5, chip-05 -10). This block holds only where a row's words narrow it: chip-05, 'at any dealer who trusts you 30 or more'. cyb-06 is 'everywhere' and needs no line. The percents add; a price never goes below 1.",
+ "DealerTrust": {
+  "gad-07": {
+   "District": "Lantern Market"
+  },
+  "con-10": {
+   "Dealer": "dl-spare",
+   "Once": true
+  }
+ },
+ "_DealerTrust": "N16 (NetRunner, 2026-12-01), the DealerTrust hook. The amount is the row's own Value in gear.json (gad-07 +2, con-10 +10). This block holds where each row's words point it: gad-07 at every dealer of one district while carried; con-10 at one dealer, for good, when used on the board, and only once ever. The amount is added to your standing with the dealer's faction AT THAT DEALER ONLY: it opens that dealer's shelves and counts for the Market Ear there. It does not change your standing with the faction, and it does not stop a faction that is hunting you.",
+ "RunPerk": {
+  "reflex": "imp-reflex",
+  "buffer": "imp-buffer"
+ },
+ "_RunPerk": "N18 (NetRunner, 2026-12-01), the RunPerk hook, Gandor 08:12: THE ROW. wet-03 gives SH2's reflex and wet-04 SH2's buffer as the game has them; the two Reads lines above say so in Dexter's shape with Gandor's numbers (alarm 6; the first Black ICE hit) until Shakespeare writes his. NO STACKING: the wetware and the implant of the same perk are the same perk. This block names the implant that gives each perk, so that neither is sold to a body that has the other; the shelf says '(you have this)'.",
+ "_PremiumWeek": "N21 (NetRunner, 2026-12-02), the PremiumWeek hook: the Premium voucher (con-09) is used on the board (gear use con-09) and the next billing day's Brightwater premium is not taken. Vouchers stack, a week each. Refused, and kept, with no cover: there is no premium to pay.",
+ "_ChipSocket": "N22 (NetRunner, 2026-12-02), the ChipSocket hook: the Second jack (cyb-04, installed) adds one prism socket to your neural processor (G6 change 5: a socket, and both jacks allowed). No processor, no extra socket. The socket bonus is judged on the processor's own sockets only, so the extra socket never switches a bonus off by being empty; a chip in it works like any socketed chip.",
+ "_FlatlineNoHumanity": "N23 (NetRunner, 2026-12-02), the FlatlineNoHumanity hook: with the Black-box cortex shunt (cyb-10) installed, a flatline takes no humanity, once a week (a week is the billing week, day 0-6, 7-13, ...). Only the flatline's own -4; a lapsed cover's -2 is not a flatline and still lands. The bill, the dead sector and the third-flatline integrity loss are not humanity and are not touched.",
+ "_HumanityWeekly": "N24, changed by N27 (Gandor 12-02 09:54): the Old Shelf marrow (wet-10, installed) gives back its row's humanity once on each day you run a job while it is in (it was every billing day; that was noise beside rest). 'To the K6 cap' is read as the game's own humanity ceiling, 100 (K6: humanity is the one chrome limit): it never takes you above 100. Gandor: if the cap was meant to be the humanity you had before it went in, it is one number in the state.",
+ "_GetawayRetry": "N25 (NetRunner, 2026-12-02), the GetawayRetry hook: with the Drone leash (gad-03) carried, the first missed leg of a getaway may be driven again: the miss does not count (no pursuit added, the leg is not used up) and the next roll is that leg's. Once per getaway, whoever drives (it is your van's drone). The rigger's other part, the drone pass, never rolls, so it has nothing to try twice.",
+ "_Cooldown": "N26 (NetRunner, 2026-12-02), the Cooldown hook: the Fan that starts first try (gad-05, carried) takes its row's tick off ONE program's cooldown, never below 0. The player chooses which, between runs: 'gear tune <program>' (or the Programs screen's 'Tune the fan to ...' moves). Until chosen it does nothing, and gear says so. The choice stays until changed; it holds for a program you own whether or not it is loaded. It adds to a coolant can's -1 on the same run.",
+ "Trust": "the dealer's faction",
+ "_Trust": "NetRunner's reading, for Gandor: SH2 has no trust-with-a-dealer number. A dealer's TrustAtLeast (0, 30, 60) is read against your standing with the dealer's Faction; a quartermaster's RankAtLeast against your rank with theirs (ranks.json).",
+ "Sh2Rows": {
+  "gad-08": [
+   {
+    "Kind": "H",
+    "Key": "HotHide",
+    "Value": 1,
+    "Fit": "exact",
+    "Differs": "SH2-29 (Doc acting for Gandor and NetRunner, 12-02): HotScan is built, so the bag does what it says - one hot item you carry is not counted when you are scanned. Dexter's row was a stand-in, StopPct -9."
+   }
+  ]
+ },
+ "_Sh2Rows": "An item's Sh2 rows as ruled, in place of gear.json's (gear.json stays as Dexter filed it). SH2-29: the Faraday bag."
+}

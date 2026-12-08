@@ -1,0 +1,420 @@
+{
+ "_about": "The Meridian exchange (owner 2026-11-25 14:52: 'our stock market should run like the old game Bulls and Bears: an interactive stock market in text, buy and sell shares, an index of about 25 companies with bios, and events'). exchange.py. Prices move every day: a drift back toward the base price, a wobble of Vol percent (a hash of seed, day and ticker, never the random stream), and the day's news event if there is one (EventChance in a hundred). The five faction tickers live in the world's own market and move with it; events still move them. A broker fee of FeePct unless you have Osric's account. Your runs move a target's ticker too.",
+ "EventChance": 40,
+ "FeePct": 3,
+ "TipChance": 30,
+ "TipTrue": 75,
+ "History": 30,
+ "IndexName": "Meridian 25",
+ "Companies": [
+  {
+   "Ticker": "AUR",
+   "Name": "Aurelian Compute",
+   "Sector": "Compute",
+   "Base": 120,
+   "Vol": 3,
+   "Faction": true,
+   "Bio": "Runs the Lattice: cloud, compute, and the machines that think. The bluest chip in Meridian; when it sneezes, the index catches cold."
+  },
+  {
+   "Ticker": "BWA",
+   "Name": "Brightwater Assurance",
+   "Sector": "Insurance",
+   "Base": 88,
+   "Vol": 3,
+   "Faction": true,
+   "Bio": "Insurance, clinics, and clause 19. Brightwater brings runners back from flatlines and bills them for the privilege."
+  },
+  {
+   "Ticker": "HKF",
+   "Name": "Halvorsen-Kato Financial",
+   "Sector": "Finance",
+   "Base": 240,
+   "Vol": 3,
+   "Faction": true,
+   "Bio": "The clearing house. Every credit in Meridian passes through Halvorsen-Kato's books at least once."
+  },
+  {
+   "Ticker": "CRV",
+   "Name": "Corvid Logistics",
+   "Sector": "Logistics",
+   "Base": 64,
+   "Vol": 4,
+   "Faction": true,
+   "Bio": "Freight, warehouses and the bonded-cargo trade. Cheap, busy, and always one strike from chaos."
+  },
+  {
+   "Ticker": "TSL",
+   "Name": "Tessellate Security",
+   "Sector": "Security",
+   "Base": 150,
+   "Vol": 3,
+   "Faction": true,
+   "Bio": "Hunters, SOCs and ICE contracts. Business is good whenever the city is afraid."
+  },
+  {
+   "Ticker": "NDL",
+   "Name": "Neon Noodle Co",
+   "Sector": "Food",
+   "Base": 22,
+   "Vol": 4,
+   "Faction": false,
+   "Bio": "Three hundred stalls that never serve a noodle and always make money. Nobody knows what is in the broth; investors do not ask."
+  },
+  {
+   "Ticker": "FRY",
+   "Name": "Harbor Ferry Lines",
+   "Sector": "Transport",
+   "Base": 35,
+   "Vol": 5,
+   "Faction": false,
+   "Bio": "The ferries across the harbor. Late, wet, essential. Strikes hit it twice a year like weather."
+  },
+  {
+   "Ticker": "SPK",
+   "Name": "Sparkline Power",
+   "Sector": "Energy",
+   "Base": 95,
+   "Vol": 2,
+   "Faction": false,
+   "Bio": "The grid under the Grid. Boring, steady, and the first thing to fail in a storm."
+  },
+  {
+   "Ticker": "KLP",
+   "Name": "Kelp and Brine Farms",
+   "Sector": "Food",
+   "Base": 18,
+   "Vol": 6,
+   "Faction": false,
+   "Bio": "Seaweed protein from the outer flats. Feeds half the Wash. One bad algae bloom from ruin."
+  },
+  {
+   "Ticker": "CHR",
+   "Name": "Chromeworks Ripper Supply",
+   "Sector": "Chrome",
+   "Base": 140,
+   "Vol": 5,
+   "Faction": false,
+   "Bio": "Wholesale cyberware for every ripperdoc on Clinic Row. Sells the jack, the eyes and the buffer you put in your head."
+  },
+  {
+   "Ticker": "GRD",
+   "Name": "The Grid",
+   "Sector": "Media",
+   "Base": 180,
+   "Vol": 4,
+   "Faction": false,
+   "Bio": "The app store every deck and phone in Meridian buys from. Takes thirty percent of everything, including yours."
+  },
+  {
+   "Ticker": "CLT",
+   "Name": "CALLIT Holdings",
+   "Sector": "Entertainment",
+   "Base": 42,
+   "Vol": 7,
+   "Faction": false,
+   "Bio": "The betting app with too many exclamation marks. Grows when the city is bored and frightened, which is always."
+  },
+  {
+   "Ticker": "VRG",
+   "Name": "Varga Properties",
+   "Sector": "Housing",
+   "Base": 55,
+   "Vol": 2,
+   "Faction": false,
+   "Bio": "Mrs. Varga's buildings in the Wash, and a few she will not talk about. Pays a dividend in sensible shoes."
+  },
+  {
+   "Ticker": "PEL",
+   "Name": "Pell Night Markets",
+   "Sector": "Retail",
+   "Base": 30,
+   "Vol": 5,
+   "Faction": false,
+   "Bio": "Neon Row's night markets, run by a family of born salesmen. Everything from coffee machines to real fish."
+  },
+  {
+   "Ticker": "DRN",
+   "Name": "Cordon Drone Systems",
+   "Sector": "Security",
+   "Base": 110,
+   "Vol": 5,
+   "Faction": false,
+   "Bio": "The drones that fine you on the harbor cordon. Every drone fine in the city is revenue."
+  },
+  {
+   "Ticker": "SKY",
+   "Name": "Skyline Towers",
+   "Sector": "Housing",
+   "Base": 210,
+   "Vol": 3,
+   "Faction": false,
+   "Bio": "The Towers: apartments above the rain for people who never take the ferry."
+  },
+  {
+   "Ticker": "BYT",
+   "Name": "Meridian Byte Media",
+   "Sector": "Media",
+   "Base": 48,
+   "Vol": 5,
+   "Faction": false,
+   "Bio": "The feed you read every morning. Headlines move markets; sometimes it is the other way round."
+  },
+  {
+   "Ticker": "RNR",
+   "Name": "Runner's Rest Hotels",
+   "Sector": "Housing",
+   "Base": 16,
+   "Vol": 6,
+   "Faction": false,
+   "Bio": "Capsule hotels for people who sleep with their deck. You have probably lived in one."
+  },
+  {
+   "Ticker": "OSR",
+   "Name": "Osric Clearing",
+   "Sector": "Finance",
+   "Base": 75,
+   "Vol": 4,
+   "Faction": false,
+   "Bio": "A small, quiet broker that clears trades nobody else will touch. Its founder offers accounts to friends of friends."
+  },
+  {
+   "Ticker": "GLS",
+   "Name": "Glasshouse Biolabs",
+   "Sector": "Biotech",
+   "Base": 160,
+   "Vol": 6,
+   "Faction": false,
+   "Bio": "Synthetic organs and things that are not quite organs. FDA-equivalent approvals swing it by a third."
+  },
+  {
+   "Ticker": "WLD",
+   "Name": "Wellspring Water",
+   "Sector": "Utilities",
+   "Base": 60,
+   "Vol": 2,
+   "Faction": false,
+   "Bio": "Clean water in a city surrounded by dirty water. The safest stock in Meridian; the dullest too."
+  },
+  {
+   "Ticker": "TDL",
+   "Name": "Tidal Freight Robotics",
+   "Sector": "Logistics",
+   "Base": 85,
+   "Vol": 5,
+   "Faction": false,
+   "Bio": "The cranes and crawlers that unload the harbor. Corvid's favourite supplier and least favourite rival."
+  },
+  {
+   "Ticker": "SNC",
+   "Name": "Synapse Neural",
+   "Sector": "Chrome",
+   "Base": 230,
+   "Vol": 7,
+   "Faction": false,
+   "Bio": "Neural implants at the high end. Their jacks are better than yours. Their lawsuits are worse."
+  },
+  {
+   "Ticker": "PRT",
+   "Name": "Portside Leisure",
+   "Sector": "Entertainment",
+   "Base": 38,
+   "Vol": 5,
+   "Faction": false,
+   "Bio": "Bars, arcades and a fish market that is suspiciously profitable after midnight."
+  },
+  {
+   "Ticker": "LMN",
+   "Name": "Lumen Holo Ads",
+   "Sector": "Media",
+   "Base": 27,
+   "Vol": 6,
+   "Faction": false,
+   "Bio": "The holograms on every tower. If you can see it from the ferry, Lumen sold it."
+  }
+ ],
+ "Events": [
+  {
+   "Text": "Tessellate wins the Port Authority's security contract.",
+   "Effects": {
+    "TSL": 12,
+    "DRN": 5
+   }
+  },
+  {
+   "Text": "A Lattice outage takes half the city offline for an afternoon. It was DNS.",
+   "Effects": {
+    "AUR": -8,
+    "GRD": -6,
+    "sector:Media": -3
+   }
+  },
+  {
+   "Text": "Brightwater raises premiums across Clinic Row.",
+   "Effects": {
+    "BWA": 9,
+    "sector:Chrome": -3
+   }
+  },
+  {
+   "Text": "Ferry workers walk out. The harbor stops.",
+   "Effects": {
+    "FRY": -14,
+    "CRV": -6,
+    "TDL": -5
+   }
+  },
+  {
+   "Text": "A storm takes the grid down in the Wash for a night.",
+   "Effects": {
+    "SPK": -9,
+    "WLD": -3,
+    "sector:Housing": -2
+   }
+  },
+  {
+   "Text": "An algae bloom on the outer flats.",
+   "Effects": {
+    "KLP": -18,
+    "NDL": -5
+   }
+  },
+  {
+   "Text": "Neon Noodle opens fifty new stalls. None of them sell noodles either.",
+   "Effects": {
+    "NDL": 11
+   }
+  },
+  {
+   "Text": "Synapse Neural recalls a jack. Clinic Row is busy.",
+   "Effects": {
+    "SNC": -16,
+    "CHR": 8,
+    "BWA": 3
+   }
+  },
+  {
+   "Text": "Glasshouse Biolabs gets its new kidney approved.",
+   "Effects": {
+    "GLS": 20
+   }
+  },
+  {
+   "Text": "Glasshouse Biolabs fails a trial. The kidney was not a kidney.",
+   "Effects": {
+    "GLS": -22
+   }
+  },
+  {
+   "Text": "The Grid cuts its store fee for a month to fight a rival.",
+   "Effects": {
+    "GRD": -7,
+    "sector:Entertainment": 3
+   }
+  },
+  {
+   "Text": "CALLIT posts record growth. Nobody is surprised.",
+   "Effects": {
+    "CLT": 13
+   }
+  },
+  {
+   "Text": "A city council vote on gambling apps.",
+   "Effects": {
+    "CLT": -15,
+    "PRT": -6
+   }
+  },
+  {
+   "Text": "Rents in the Wash rise again.",
+   "Effects": {
+    "VRG": 6,
+    "RNR": 4,
+    "SKY": 2
+   }
+  },
+  {
+   "Text": "A rumour that Halvorsen-Kato's books do not balance.",
+   "Effects": {
+    "HKF": -10,
+    "OSR": 5,
+    "sector:Finance": -3
+   }
+  },
+  {
+   "Text": "Halvorsen-Kato beats its quarter. The rumour was wrong.",
+   "Effects": {
+    "HKF": 8,
+    "sector:Finance": 2
+   }
+  },
+  {
+   "Text": "Corvid Logistics buys a fleet of Tidal crawlers.",
+   "Effects": {
+    "CRV": 4,
+    "TDL": 12
+   }
+  },
+  {
+   "Text": "Drone fines are doubled on the harbor cordon.",
+   "Effects": {
+    "DRN": 10
+   }
+  },
+  {
+   "Text": "Pell Night Markets declares a Tide Day sale.",
+   "Effects": {
+    "PEL": 7,
+    "sector:Retail": 3
+   }
+  },
+  {
+   "Text": "Lumen puts an ad on the moon. Well, on a satellite.",
+   "Effects": {
+    "LMN": 15
+   }
+  },
+  {
+   "Text": "Meridian Byte gets sued for a headline.",
+   "Effects": {
+    "BYT": -12
+   }
+  },
+  {
+   "Text": "A heatwave. Everyone buys water and nobody goes out.",
+   "Effects": {
+    "WLD": 6,
+    "sector:Entertainment": -4,
+    "NDL": -2
+   }
+  },
+  {
+   "Text": "Aurelian announces a new compute tower above the Spires.",
+   "Effects": {
+    "AUR": 9,
+    "SKY": 4,
+    "SPK": 3
+   }
+  },
+  {
+   "Text": "The whole market has a bad day for no reason anyone can name.",
+   "Effects": {
+    "all": -6
+   }
+  },
+  {
+   "Text": "The whole market has a good day. Money is cheap again.",
+   "Effects": {
+    "all": 5
+   }
+  },
+  {
+   "Text": "A bank run on a Wash credit union spreads panic.",
+   "Effects": {
+    "sector:Finance": -9,
+    "WLD": 2,
+    "all": -2
+   }
+  }
+ ]
+}

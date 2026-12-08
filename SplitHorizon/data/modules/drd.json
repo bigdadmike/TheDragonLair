@@ -1,0 +1,185 @@
+{
+ "Prefix": "drd",
+ "Title": "Thursdays",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "drd-c1-s01",
+   "Act": 0,
+   "Module": "drd",
+   "Title": "The rota",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "A paper rota is taped to a rack door. Thursday night says \"Saltwire\". Thursday was three days ago.",
+    "LIBRARIAN> The backups did not run. Somebody takes the shift, or we lose a week."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the shift.",
+     "Next": "drd-c1-s02",
+     "Effects": {
+      "flags": [
+       "drd-on-shift"
+      ]
+     }
+    },
+    {
+     "Text": "Go and find Saltwire first.",
+     "Next": "drd-c1-s03",
+     "Effects": {
+      "flags": [
+       "drd-looking"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 17
+  },
+  {
+   "Id": "drd-c1-s02",
+   "Act": 0,
+   "Module": "drd",
+   "Title": "The shift",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Four hours. Forty tapes. A fan that needs a hand on it. Nothing happens, which is the job.",
+    "sYn3rgy> I ran backups for eleven years. Nobody said thank you. This is me saying it."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "drd-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 26
+  },
+  {
+   "Id": "drd-c1-s03",
+   "Act": 0,
+   "Module": "drd",
+   "Title": "Where Saltwire was",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Saltwire is at Clinic Row with one arm in a cuff. A run went wrong on Tuesday.",
+    "SALTWIRE> Thursday. I know. Tell her I know."
+   ],
+   "Choices": [
+    {
+     "Text": "Cover the shift and say nothing.",
+     "Next": "drd-c1-s02",
+     "Effects": {
+      "flags": [
+       "drd-on-shift",
+       "drd-covered-for-saltwire"
+      ]
+     }
+    },
+    {
+     "Text": "Cover the shift and tell the Librarian why.",
+     "Next": "drd-c1-s02",
+     "Effects": {
+      "rep": {
+       "commons": 2
+      },
+      "flags": [
+       "drd-on-shift"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 32
+  },
+  {
+   "Id": "drd-c1-s04",
+   "Act": 0,
+   "Module": "drd",
+   "Title": "Initialled",
+   "Chapter": 0,
+   "Trigger": "encounter-done:drd-e01",
+   "Text": [
+    "You initial the rota. The Librarian adds a line under Thursday in pencil. It is your handle.",
+    "LIBRARIAN> You have a shift now. That is not a punishment. Mostly."
+   ],
+   "Choices": [
+    {
+     "Text": "Keep the shift.",
+     "Next": "",
+     "Effects": {
+      "rep": {
+       "commons": 3
+      },
+      "flags": [
+       "drd-done",
+       "drd-has-a-shift"
+      ]
+     }
+    },
+    {
+     "Text": "Thank her and decline.",
+     "Next": "",
+     "Effects": {
+      "xp": 10,
+      "flags": [
+       "drd-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 40
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "drd-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Barrier brute"
+   ],
+   "Objective": "verify the last good backup",
+   "Fail": {
+    "flags": [
+     "drd-bad-tape"
+    ]
+   },
+   "Reward": {
+    "xp": 25,
+    "rep": {
+     "commons": 5
+    },
+    "flags": [
+     "drd-backup-good"
+    ]
+   },
+   "Note": "jackless, four nodes, no Tracer",
+   "Scene": "drd-c1-s02",
+   "Line": 30
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

@@ -1,0 +1,520 @@
+[
+ {
+  "Id": "sys-pawn",
+  "Name": "Delta Pawn and Loan",
+  "Tier": 1,
+  "Faction": "washline",
+  "Payout": 300,
+  "Brief": "Copy the customer ledger.",
+  "Entry": "n1",
+  "Nodes": [
+   {
+    "Id": "n1",
+    "Kind": "Gateway",
+    "IceId": "",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n2",
+    "Kind": "Junction",
+    "IceId": "bar-1",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n3",
+    "Kind": "DataStore",
+    "IceId": "sen-1",
+    "Loot": 0,
+    "Objective": true
+   },
+   {
+    "Id": "n4",
+    "Kind": "DataStore",
+    "IceId": "",
+    "Loot": 60,
+    "Objective": false
+   }
+  ],
+  "Links": [
+   {
+    "A": "n1",
+    "B": "n2"
+   },
+   {
+    "A": "n2",
+    "B": "n3"
+   },
+   {
+    "A": "n2",
+    "B": "n4"
+   }
+  ]
+ },
+ {
+  "Id": "sys-freight",
+  "Name": "Brackwater Freight Office",
+  "Tier": 1,
+  "Faction": "corvid",
+  "Payout": 550,
+  "Brief": "Copy the bonded-cargo manifest.",
+  "Entry": "n1",
+  "Nodes": [
+   {
+    "Id": "n1",
+    "Kind": "Gateway",
+    "IceId": "",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n2",
+    "Kind": "Security",
+    "IceId": "sen-1",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n3",
+    "Kind": "Junction",
+    "IceId": "bar-1",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n4",
+    "Kind": "DataStore",
+    "IceId": "atk-1",
+    "Loot": 150,
+    "Objective": false
+   },
+   {
+    "Id": "n5",
+    "Kind": "DataStore",
+    "IceId": "bar-2",
+    "Loot": 0,
+    "Objective": true
+   },
+   {
+    "Id": "n6",
+    "Kind": "DataStore",
+    "IceId": "",
+    "Loot": 50,
+    "Objective": false
+   }
+  ],
+  "Links": [
+   {
+    "A": "n1",
+    "B": "n2"
+   },
+   {
+    "A": "n1",
+    "B": "n3"
+   },
+   {
+    "A": "n2",
+    "B": "n4"
+   },
+   {
+    "A": "n3",
+    "B": "n5"
+   },
+   {
+    "A": "n3",
+    "B": "n6"
+   },
+   {
+    "A": "n4",
+    "B": "n5"
+   }
+  ]
+ },
+ {
+  "Id": "sys-clinic",
+  "Name": "Brightwater Walk-in Clinic 14",
+  "Tier": 2,
+  "Faction": "brightwater",
+  "Payout": 900,
+  "Brief": "Copy the patient roster.",
+  "Entry": "n1",
+  "Nodes": [
+   {
+    "Id": "n1",
+    "Kind": "Gateway",
+    "IceId": "",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n2",
+    "Kind": "Security",
+    "IceId": "trc-1",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n3",
+    "Kind": "Junction",
+    "IceId": "bar-2",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n4",
+    "Kind": "DataStore",
+    "IceId": "sen-2",
+    "Loot": 200,
+    "Objective": false
+   },
+   {
+    "Id": "n5",
+    "Kind": "DataStore",
+    "IceId": "atk-2",
+    "Loot": 0,
+    "Objective": true
+   },
+   {
+    "Id": "n6",
+    "Kind": "Junction",
+    "IceId": "",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n7",
+    "Kind": "DataStore",
+    "IceId": "",
+    "Loot": 80,
+    "Objective": false
+   }
+  ],
+  "Links": [
+   {
+    "A": "n1",
+    "B": "n2"
+   },
+   {
+    "A": "n2",
+    "B": "n3"
+   },
+   {
+    "A": "n3",
+    "B": "n4"
+   },
+   {
+    "A": "n3",
+    "B": "n5"
+   },
+   {
+    "A": "n2",
+    "B": "n6"
+   },
+   {
+    "A": "n6",
+    "B": "n7"
+   },
+   {
+    "A": "n6",
+    "B": "n5"
+   }
+  ]
+ },
+ {
+  "Id": "sys-exchange",
+  "Name": "Halvorsen-Kato Clearing Node",
+  "Tier": 2,
+  "Faction": "halvorsen",
+  "Payout": 1400,
+  "Brief": "Copy the pre-market order book.",
+  "Entry": "n1",
+  "Nodes": [
+   {
+    "Id": "n1",
+    "Kind": "Gateway",
+    "IceId": "sen-2",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n2",
+    "Kind": "Security",
+    "IceId": "trc-2",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n3",
+    "Kind": "Junction",
+    "IceId": "bar-2",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n4",
+    "Kind": "Junction",
+    "IceId": "bar-2",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n5",
+    "Kind": "DataStore",
+    "IceId": "atk-2",
+    "Loot": 300,
+    "Objective": false
+   },
+   {
+    "Id": "n6",
+    "Kind": "DataStore",
+    "IceId": "sen-3",
+    "Loot": 0,
+    "Objective": true
+   },
+   {
+    "Id": "n7",
+    "Kind": "DataStore",
+    "IceId": "",
+    "Loot": 120,
+    "Objective": false
+   }
+  ],
+  "Links": [
+   {
+    "A": "n1",
+    "B": "n2"
+   },
+   {
+    "A": "n1",
+    "B": "n3"
+   },
+   {
+    "A": "n2",
+    "B": "n4"
+   },
+   {
+    "A": "n3",
+    "B": "n5"
+   },
+   {
+    "A": "n4",
+    "B": "n6"
+   },
+   {
+    "A": "n5",
+    "B": "n6"
+   },
+   {
+    "A": "n3",
+    "B": "n7"
+   }
+  ]
+ },
+ {
+  "Id": "sys-tessellate",
+  "Name": "Tessellate Regional SOC",
+  "Tier": 3,
+  "Faction": "tessellate",
+  "Payout": 2600,
+  "Brief": "Copy the hunter assignment list.",
+  "Entry": "n1",
+  "Nodes": [
+   {
+    "Id": "n1",
+    "Kind": "Gateway",
+    "IceId": "trc-2",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n2",
+    "Kind": "Security",
+    "IceId": "blk-1",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n3",
+    "Kind": "Junction",
+    "IceId": "bar-3",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n4",
+    "Kind": "Security",
+    "IceId": "sen-3",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n5",
+    "Kind": "DataStore",
+    "IceId": "atk-3",
+    "Loot": 400,
+    "Objective": false
+   },
+   {
+    "Id": "n6",
+    "Kind": "DataStore",
+    "IceId": "blk-2",
+    "Loot": 0,
+    "Objective": true
+   },
+   {
+    "Id": "n7",
+    "Kind": "Junction",
+    "IceId": "bar-3",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n8",
+    "Kind": "DataStore",
+    "IceId": "",
+    "Loot": 150,
+    "Objective": false
+   }
+  ],
+  "Links": [
+   {
+    "A": "n1",
+    "B": "n2"
+   },
+   {
+    "A": "n1",
+    "B": "n3"
+   },
+   {
+    "A": "n2",
+    "B": "n4"
+   },
+   {
+    "A": "n3",
+    "B": "n7"
+   },
+   {
+    "A": "n4",
+    "B": "n5"
+   },
+   {
+    "A": "n5",
+    "B": "n6"
+   },
+   {
+    "A": "n7",
+    "B": "n6"
+   },
+   {
+    "A": "n7",
+    "B": "n8"
+   }
+  ]
+ },
+ {
+  "Id": "sys-vault",
+  "Name": "Brightwater Continuity Vault",
+  "Tier": 4,
+  "Faction": "brightwater",
+  "Payout": 0,
+  "Brief": "Reach the copies.",
+  "Entry": "n1",
+  "Nodes": [
+   {
+    "Id": "n1",
+    "Kind": "Gateway",
+    "IceId": "trc-3",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n2",
+    "Kind": "Security",
+    "IceId": "blk-2",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n3",
+    "Kind": "Junction",
+    "IceId": "bar-4",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n4",
+    "Kind": "Security",
+    "IceId": "sen-4",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n5",
+    "Kind": "Junction",
+    "IceId": "bar-3",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n6",
+    "Kind": "Security",
+    "IceId": "blk-3",
+    "Loot": 0,
+    "Objective": false
+   },
+   {
+    "Id": "n7",
+    "Kind": "DataStore",
+    "IceId": "atk-4",
+    "Loot": 600,
+    "Objective": false
+   },
+   {
+    "Id": "n8",
+    "Kind": "DataStore",
+    "IceId": "",
+    "Loot": 0,
+    "Objective": true
+   }
+  ],
+  "Links": [
+   {
+    "A": "n1",
+    "B": "n2"
+   },
+   {
+    "A": "n1",
+    "B": "n3"
+   },
+   {
+    "A": "n2",
+    "B": "n4"
+   },
+   {
+    "A": "n3",
+    "B": "n5"
+   },
+   {
+    "A": "n4",
+    "B": "n6"
+   },
+   {
+    "A": "n5",
+    "B": "n6"
+   },
+   {
+    "A": "n5",
+    "B": "n7"
+   },
+   {
+    "A": "n6",
+    "B": "n8"
+   },
+   {
+    "A": "n7",
+    "B": "n8"
+   }
+  ]
+ }
+]

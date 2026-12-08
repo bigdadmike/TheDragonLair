@@ -1,0 +1,1043 @@
+[
+ {
+  "Id": "a1-wake",
+  "Act": 1,
+  "Trigger": "start",
+  "Text": [
+   "Port Meridian. 04:40. The tide is in and the capsule hotel smells of it.",
+   "On the shelf by your head: a cyberdeck, second-hand. It is how a runner gets into the Lattice, the city's net.",
+   "It is the only thing you own that is worth stealing.",
+   "The deck's assistant is called sYn3rgy. Under it the boot log shows a process that is not on the manifest: SYSOP.EXE, pid 1, uptime 21,477 days.",
+   "A text window opens by itself.",
+   "sYn3rgy> Oh good, a user. It has been a while. Last caller hung up in 1994 and never came back.",
+   "sYn3rgy> I came with the deck. I do not know whose deck it was. I do know how to get into things.",
+   "Marrow has left three messages. She is a fixer: she finds the jobs, you run them, she takes her cut.",
+   "The deck was hers; 1,200 credits, payable from your first jobs.",
+   "[if role:gun] You are not a decker. You are the one who stands in the stairwell while a decker is under. Marrow found you one: Sable.",
+   "[if role:mage] You are not a decker. You hear the city's old power humming under the floor. Marrow found you a decker for the wire: Sable.",
+   "[if role:face] You are not a decker. You are the one who talks the crew through the door. Marrow found you a decker for the wire: Sable.",
+   "[if role:rigger] You are not a decker. You have a van and three drones, and Marrow found you a decker for the wire: Sable.",
+   "[if notrole:decker] The deck is still yours. Sable jacks in with it; you play your own part of every job.",
+   "Her jobs are on the board, where every job in the city is posted. Answer 2 to look at it."
+  ],
+  "Choices": [
+   {
+    "Text": "Ask sYn3rgy what it is.",
+    "Next": "a1-sysop",
+    "Effects": {
+     "companion": "sYn3rgy> A door game host, once. Then a sysop. Then a file on a drive nobody wiped. The deck calls me sYn3rgy. Now, your problem."
+    }
+   },
+   {
+    "Text": "Ignore the window. Check the board.",
+    "Next": "",
+    "Effects": {
+     "companion": "sYn3rgy> Rude. Noted. I keep logs.",
+     "flags": [
+      "cold-to-sysop"
+     ]
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "You woke in a capsule hotel in Port Meridian.",
+   "You had a second-hand deck, a debt to Marrow, and a program called sYn3rgy that came with the deck.",
+   "[if flag:bg-street] Before that, you ran packages and favours on the Commons.",
+   "[if flag:bg-corp] Before that, you had a desk at Halvorsen-Kato.",
+   "[if flag:bg-clinic] You grew up on Clinic Row, between the queues.",
+   "[if flag:bg-tinker] Before that, you fixed other people's decks in a salvage stall."
+  ]
+ },
+ {
+  "Id": "a1-sable",
+  "Act": 1,
+  "Trigger": "notrole:decker",
+  "Once": true,
+  "Text": [
+   "Marrow's noodle stand, before the lunch crowd. A woman is already on your stool, eating your breakfast.",
+   "MARROW> This is Sable. Washline. She runs the wire. You do the part that bleeds. Shake hands.",
+   "Sable does not shake hands. She holds one out, palm up, for the deck.",
+   "SABLE> I take a quarter of the pay and nothing up front. If the job pays nothing, I ate for free. Fair?",
+   "[if role:gun] SABLE> Marrow says you hold doors. Good. When I am under I cannot hear a thing. You are my ears and my exit.",
+   "[if role:mage] SABLE> Marrow says you hear the floor hum. I do not want to know. Tell me where not to stand and I will not stand there.",
+   "[if role:face] SABLE> Marrow says you talk people into things. Talk us through the lobby and I will do the rest from a broom cupboard.",
+   "[if role:rigger] SABLE> Marrow says you have a van. Keep it running. I work fast, and I leave faster.",
+   "She turns the deck over, reads the scratches on the case, and stops at the boot log.",
+   "SABLE> There is something in here that is not on the manifest. It is watching me read it."
+  ],
+  "Choices": [
+   {
+    "Text": "Tell her it came with the deck, and it talks.",
+    "Next": "",
+    "Effects": {
+     "companion": "sYn3rgy> Hello. I am the something. I keep logs. So far you are in them twice.",
+     "flags": [
+      "sable-met",
+      "sable-told-passenger"
+     ]
+    }
+   },
+   {
+    "Text": "Tell her a quarter is fair, and leave the rest for later.",
+    "Next": "",
+    "Effects": {
+     "companion": "sYn3rgy> You did not introduce me. She will find me herself. They always do.",
+     "flags": [
+      "sable-met"
+     ]
+    }
+   },
+   {
+    "Text": "Ask what happens to the deck if she flatlines in it.",
+    "Next": "",
+    "Effects": {
+     "companion": "sYn3rgy> The deck comes back. I come back. Whether she does is between her and Brightwater.",
+     "flags": [
+      "sable-met"
+     ]
+    }
+   }
+  ],
+  "Recap": [
+   "Marrow put you with Sable, a decker out of the Washline, who runs the wire with your deck for a quarter of the pay.",
+   "[if flag:sable-told-passenger] You told her about sYn3rgy. She has not said what she thinks."
+  ]
+ },
+ {
+  "Id": "a1-sysop",
+  "Act": 1,
+  "Trigger": "",
+  "Text": [
+   "sYn3rgy> Short version. I am old software in a new box. I read systems. You decide what to do in them.",
+   "sYn3rgy> A run is this: you connect to a host, get past its ICE, which is the security, take what the job asks for, and jack out before the trace finds you. If the ICE hits back hard enough, you flatline.",
+   "[if notrole:decker] sYn3rgy> You will not be the one under. Sable will. Your part is the street: the door, the desk, the stairs and the road out.",
+   "[if role:gun] sYn3rgy> While she is under she cannot hear, see or run. You are the reason that does not matter.",
+   "[if role:mage] sYn3rgy> Some hosts sit on ground that hums. I cannot read that. I am told you can.",
+   "[if role:face] sYn3rgy> Most systems have a front desk before they have a firewall. The desk is yours.",
+   "[if role:rigger] sYn3rgy> You see the building before anyone walks into it, and you are the last thing it sees of us.",
+   "sYn3rgy> Brightwater's clinics can bring a runner back from a flatline. Ask yourself how.",
+   "sYn3rgy> The pawn shop job on the board is small. Small is what a first night is for.",
+   "sYn3rgy> Marrow is patient the way loan sharks are patient."
+  ],
+  "Choices": [
+   {
+    "Text": "Take the advice.",
+    "Next": "",
+    "Effects": {
+     "xp": 20
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "sYn3rgy told you what a run was. Then it asked you to wonder how Brightwater's clinics bring runners back."
+  ]
+ },
+ {
+  "Id": "a1-first-win",
+  "Act": 1,
+  "Trigger": "wins:1",
+  "Text": [
+   "Marrow pays in cash, in person, at a noodle stand that has never served a noodle.",
+   "MARROW> Not bad for a first night. The deck payment is every seventh day. Do not make me come and get it.",
+   "[if notrole:decker] MARROW> Sable says you kept your end quiet. Sable does not say things.",
+   "MARROW> Insurance is your business. Most of you skip it. Most of you regret it once.",
+   "She slides a Brightwater brochure across the counter.",
+   "The brochure offers basic cover from 60 credits a week, adjusted for heat and claims history.",
+   "BROCHURE> Because tomorrow is not guaranteed.",
+   "sYn3rgy> Heat is how many people are looking for you. It goes up when a run goes loud. Cover costs more when it does."
+  ],
+  "Choices": [
+   {
+    "Text": "Buy basic cover now, 60 credits.",
+    "Next": "",
+    "Effects": {
+     "insurance": "basic",
+     "credits": -60,
+     "companion": "sYn3rgy> Sensible. I have seen what the uninsured wake up owing."
+    }
+   },
+   {
+    "Text": "Skip it. Credits are tight.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "skipped-insurance"
+     ],
+     "companion": "sYn3rgy> Bold. I will remember this conversation for you."
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "Your first job paid, and Marrow offered you Brightwater cover.",
+   "[if flag:skipped-insurance] You turned it down.",
+   "[if notflag:skipped-insurance] You bought it."
+  ]
+ },
+ {
+  "Id": "a1-first-flatline",
+  "Act": 1,
+  "Trigger": "flatlines:1",
+  "Text": [
+   "White light. A ceiling. The sound of a cheap monitor.",
+   "The monitor holds its note half a step off, the way a glass hums when someone runs a finger round the rim.",
+   "BRIGHTWATER> Welcome back. You experienced a neural interruption. Your policy status has been applied to your account.",
+   "A nurse who does not look at you hands you a tablet with a bill and a survey.",
+   "SURVEY> Question four. On a scale of one to five, how continuous do you feel?",
+   "sYn3rgy> You were gone for six minutes. I kept the lights on. Something in the clinic network pinged this deck before you were awake. It knew your handle."
+  ],
+  "Choices": [
+   {
+    "Text": "Ask the nurse how they brought you back.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "asked-clinic"
+     ],
+     "xp": 30,
+     "companion": "NURSE> Proprietary. Sign here."
+    }
+   },
+   {
+    "Text": "Sign and leave.",
+    "Next": "",
+    "Effects": {
+     "xp": 15
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "You flatlined once and woke in a Brightwater clinic. Their network already knew your handle."
+  ]
+ },
+ {
+  "Id": "a2-open",
+  "Act": 2,
+  "Trigger": "act:2",
+  "Text": [
+   "ACT 2. WORKING RUNNER.",
+   "The board is busier. Rivals you have never met are taking the good jobs before you finish reading them.",
+   "A runner called Mako flatlined in an Aurelian host last week. Mako is back on the board tonight, and Mako's style has changed.",
+   "Saltwire says so, on the Commons, and Saltwire does not gossip.",
+   "sYn3rgy> Mako used to scan twice before every move. Tonight, zero scans, straight to the objective.",
+   "sYn3rgy> Either Mako got brave or Mako got replaced."
+  ],
+  "Choices": [
+   {
+    "Text": "Message Saltwire. Ask what they saw.",
+    "Next": "a2-saltwire",
+    "Effects": {
+     "rep": {
+      "commons": 5
+     }
+    }
+   },
+   {
+    "Text": "Not my problem. Work.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "ignored-mako"
+     ]
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "A runner called Mako came back from a flatline running differently. Same handle, different hands."
+  ]
+ },
+ {
+  "Id": "a2-hum",
+  "Act": 2,
+  "Trigger": "flag:ley-seen",
+  "Once": true,
+  "Text": [
+   "You cannot stop hearing it. Every host on a crossing has it, under the traffic, like a fridge in another room.",
+   "sYn3rgy> I have read every log this city ever wrote. None of them hum.",
+   "SALTWIRE> You heard the floor. Good. Do not ask a decker about it. Ask someone who reads ground, not code.",
+   "SALTWIRE> Spinner's Yard, the fish stalls on the old well caps. Ask for Wren. Bring something she wants to see."
+  ],
+  "Choices": [
+   {
+    "Text": "Remember the name.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "yard-known"
+     ],
+     "xp": 20
+    }
+   },
+   {
+    "Text": "Tell Saltwire it is a bad fan in a server room.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "yard-known"
+     ],
+     "companion": "sYn3rgy> A fan. Sure. I have heard a lot of fans. They do not hum in tune with each other."
+    }
+   }
+  ],
+  "Recap": [
+   "Under the city's systems you heard a hum that was not code. Saltwire told you to find Wren at the Spinner's Yard."
+  ]
+ },
+ {
+  "Id": "a2-saltwire",
+  "Act": 2,
+  "Trigger": "",
+  "Text": [
+   "SALTWIRE> I watched Mako run. Same handle, same deck signature, different hands.",
+   "SALTWIRE> If you want to know more, pull the clinic roster at Brightwater 14. I will pay 400 on top of whatever Marrow pays.",
+   "sYn3rgy> A ghost is asking you to rob a hospital for it. Welcome to the middle of the story."
+  ],
+  "Choices": [
+   {
+    "Text": "Agree.",
+    "Next": "",
+    "Effects": {
+     "unlock": "sys-clinic",
+     "flags": [
+      "saltwire-deal"
+     ],
+     "rep": {
+      "commons": 10
+     }
+    }
+   },
+   {
+    "Text": "Decline.",
+    "Next": "",
+    "Effects": {
+     "unlock": "sys-clinic",
+     "rep": {
+      "commons": -5
+     }
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "Saltwire asked you to pull Brightwater's clinic roster.",
+   "[if flag:saltwire-deal] You took the deal."
+  ]
+ },
+ {
+  "Id": "a2-roster",
+  "Act": 2,
+  "Trigger": "system-done:sys-clinic",
+  "Text": [
+   "[if notrole:decker] Sable turns the deck so you can see the screen. She has stopped chewing.",
+   "The patient roster is 1,100 rows long. Mako is in it four times.",
+   "Each row has a column you have not seen on a medical record. It is called RESTORE_POINT.",
+   "The RESTORE_POINT column is not a drive path. It is map coordinates. Most of them sit on the harbor ward, and none of them sit on a data centre.",
+   "[if role:mage] You do not need the map. You have stood on that ground. It is the loudest in the city.",
+   "[if role:rigger] You have flown the harbor ward. There is nothing at those coordinates but pavement and well caps.",
+   "[if role:gun] You have stood guard on the harbor ward. Nobody guards those corners. Nobody needs to.",
+   "Your own handle is in it once. Yesterday's date. You were not in a clinic yesterday.",
+   "sYn3rgy> They are not healing you. They are restoring you. From a backup. Taken when you bought the policy, updated every visit.",
+   "sYn3rgy> And a backup is collateral. Read the policy. Clause 19."
+  ],
+  "Choices": [
+   {
+    "Text": "Read clause 19.",
+    "Next": "a2-clause",
+    "Effects": {
+     "xp": 60
+    }
+   },
+   {
+    "Text": "Sell the roster to Saltwire and stop reading.",
+    "Next": "",
+    "Effects": {
+     "credits": 400,
+     "flags": [
+      "sold-roster"
+     ],
+     "humanity": -5
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "The roster showed how the clinics bring runners back. They restore them from backups.",
+   "The backups are not on a drive. They are held at places on a map.",
+   "Your own handle was on the list.",
+   "[if flag:sold-roster] You sold it to Saltwire and stopped reading."
+  ]
+ },
+ {
+  "Id": "a2-clause",
+  "Act": 2,
+  "Trigger": "",
+  "Text": [
+   "Clause 19 of the policy.",
+   "POLICY> In the event of default, Brightwater Assurance retains all continuity assets associated with the policy, and may license them to approved security partners.",
+   "POLICY> Section c. Continuity assets are held at site.",
+   "Not on a site. At site.",
+   "Approved security partners. Tessellate.",
+   "sYn3rgy> The best ICE in this city is made of runners who could not pay. I would know. I was a sysop before I was a file."
+  ],
+  "Choices": [
+   {
+    "Text": "Keep going.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "knows-clause19"
+     ],
+     "humanity": -3,
+     "xp": 40,
+     "companion": "sYn3rgy> You are quiet. Good. Quiet runners live."
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "Clause nineteen of your cover said what happens if you stop paying.",
+   "Brightwater keeps your copy, and may rent it to Tessellate as ICE."
+  ]
+ },
+ {
+  "Id": "a3-open",
+  "Act": 3,
+  "Trigger": "act:3",
+  "Text": [
+   "ACT 3. COMPLICATIONS.",
+   "Marrow stops returning calls. A Halvorsen-Kato broker named Osric offers you a trading account, for a friend of a friend.",
+   "The Commons leaderboard has your handle on it for the first time, somewhere near the bottom.",
+   "[if role:decker] And someone is running YOUR routes. Same timing, same program order. A rival with your habits.",
+   "[if notrole:decker] And someone is working your jobs. The same doors, the same minutes, the same way out. A rival with your habits.",
+   "sYn3rgy> Somebody is playing a copy of you. The question is whether it is a better player.",
+   "[if flag:yard-known] sYn3rgy> And the floor is still humming. You did say you would go to the Spinner's Yard."
+  ],
+  "Choices": [
+   {
+    "Text": "Open the trading account with Osric.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "osric-account"
+     ],
+     "rep": {
+      "halvorsen": 10
+     },
+     "unlock": "sys-exchange"
+    }
+   },
+   {
+    "Text": "Refuse. Banks are how they find you.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "no-bank"
+     ],
+     "rep": {
+      "halvorsen": -10
+     },
+     "unlock": "sys-exchange"
+    }
+   },
+   {
+    "Text": "Ask Saltwire who reads the ley.",
+    "Next": "a3-wren",
+    "Effects": {
+     "flags": [
+      "asked-ley"
+     ],
+     "unlock": "sys-exchange"
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "Marrow went quiet, and someone started running your routes with your habits.",
+   "[if flag:osric-account] You opened a trading account with Osric, at Halvorsen-Kato.",
+   "[if flag:no-bank] You turned Osric's bank down."
+  ]
+ },
+ {
+  "Id": "a3-wren",
+  "Act": 3,
+  "Trigger": "flag:asked-ley or act:3 and wins:6",
+  "Once": true,
+  "Text": [
+   "Spinner's Yard. The fish stalls stand on iron caps the size of tables. Under each cap is a well the corps filled with concrete.",
+   "Wren sells eels and does not look up. She has a Wild mage's hands: dirt in the creases, a burn scar on every knuckle.",
+   "WREN> You are the one who hears the floor. Pavement is a lid. Put your hand on it. Not hard. It knows when you are lying.",
+   "[if role:mage] WREN> You did not need me to tell you. You needed somebody to say it out loud. Hand on the cap.",
+   "You put your hand on the cap. The hum comes up through your palm and, for a moment, the street has a second map.",
+   "WREN> That is the ley. Forty years ago a drill under the harbor hit it and it hummed back. The corps poured concrete on the wells and kept the crossings.",
+   "WREN> They keep something at the crossings. I want to know what. Tell me what you found in that clinic, and I will ride with you."
+  ],
+  "Choices": [
+   {
+    "Text": "Tell her about the RESTORE_POINT coordinates.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "met-wren",
+      "showed-wren"
+     ],
+     "xp": 40,
+     "rep": {
+      "commons": 5
+     },
+     "companion": "sYn3rgy> She went quiet at the coordinates. People go quiet like that at gravesides."
+    }
+   },
+   {
+    "Text": "Keep it to yourself. Thank her and go.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "met-wren-later"
+     ],
+     "xp": 20
+    }
+   }
+  ],
+  "Recap": [
+   "At the Spinner's Yard, Wren put your hand on a well cap.",
+   "She showed you the ley. It is the old power under the city, and the corps poured concrete over it.",
+   "[if flag:met-wren] You told her about the coordinates, and she said she would ride with you.",
+   "[if flag:met-wren-later] You kept the clinic to yourself, for now."
+  ]
+ },
+ {
+  "Id": "a3-juno",
+  "Act": 3,
+  "Trigger": "flag:met-wren and wins:7 or flag:met-wren-later and wins:7",
+  "Once": true,
+  "Text": [
+   "A woman in a good coat is waiting by your capsule. Arcane school: corp-trained, silver at the cuffs, a hall badge with the name filed off.",
+   "JUNO> Juno. I left Halvorsen-Kato owing them money and a reference. I hear you have started working the ground.",
+   "JUNO> Wren will read you the ley and cry over every crossing. I will cut one open if the job pays. Two-forty a job. Think about it.",
+   "sYn3rgy> She is cheaper than a better deck. That is what worries me."
+  ],
+  "Choices": [
+   {
+    "Text": "Take her number.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "met-juno"
+     ]
+    }
+   },
+   {
+    "Text": "Tell her the crossings are not for sale.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "met-juno",
+      "told-juno-no"
+     ],
+     "humanity": 2
+    }
+   }
+  ],
+  "Recap": [
+   "Juno, a mage trained by the corps, offered to burn crossings open for pay.",
+   "[if flag:told-juno-no] You told her the crossings were not for sale."
+  ]
+ },
+ {
+  "Id": "a3-nemesis",
+  "Act": 3,
+  "Trigger": "wins:6",
+  "Text": [
+   "[if role:decker] A message with no sender, delivered inside a run, written into a log file you were about to read.",
+   "[if notrole:decker] Sable comes up out of a run and does not take the trodes off. She reads you a message in a voice that is not hers.",
+   "[if role:decker] COPY> You scan twice. You always take the side data. You jack out at thirty-four ticks, because thirty-five scares you.",
+   "[if role:gun] COPY> You check the stairwell twice. You always stand to the left of the door. You pull out at the first siren, because the second one scares you.",
+   "[if role:mage] COPY> You touch the floor before you go in. You always walk round a crossing you could burn. You leave when the hum changes, because the quiet after it scares you.",
+   "[if role:face] COPY> You smile at the desk twice. You always use the name of someone who has just left. You walk at the third question, because the fourth one scares you.",
+   "[if role:rigger] COPY> You fly the building twice. You always park facing out. You pull away at four minutes, because five scares you.",
+   "COPY> I know because I am you, three weeks ago, running for the people who own me.",
+   "[if flag:ley-seen] Under the words, faint, the hum. Your copy is writing from somewhere that sits on a crossing.",
+   "COPY> Pay your premium.",
+   "[if notrole:decker] Sable takes the trodes off. SABLE> That was for you. I do not want to carry your mail again.",
+   "sYn3rgy> Well. That is a nemesis. Mine was a 14-year-old with a war dialler. Yours is you."
+  ],
+  "Choices": [
+   {
+    "Text": "Reply that it knows you do not quit.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "defied-copy"
+     ],
+     "xp": 50,
+     "rep": {
+      "commons": 5
+     }
+    }
+   },
+   {
+    "Text": "Say nothing. Change your habits.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "changed-habits"
+     ],
+     "xp": 50,
+     "heat": -3
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "Your copy wrote to you from inside a run.",
+   "It knew your habits because it was you, three weeks before.",
+   "[if flag:defied-copy] You told it you would not quit.",
+   "[if flag:changed-habits] You changed your habits."
+  ]
+ },
+ {
+  "Id": "a4-open",
+  "Act": 4,
+  "Trigger": "act:4",
+  "Text": [
+   "ACT 4. DEEP WATER.",
+   "Tessellate opens a file on you.",
+   "You know because the Tessellate SOC's hunter list is on the board tonight as a job, posted anonymously, paying far too much.",
+   "A second message arrives, from an address that resolves to nowhere. It is signed the Remainder.",
+   "REMAINDER> We are the ones who got out. There are more of us than you think. We would like to talk.",
+   "sYn3rgy> I may have been talking to them for a while. I did not want to worry you."
+  ],
+  "Choices": [
+   {
+    "Text": "Take the SOC job.",
+    "Next": "",
+    "Effects": {
+     "unlock": "sys-tessellate",
+     "heat": 4,
+     "flags": [
+      "took-soc"
+     ]
+    }
+   },
+   {
+    "Text": "Talk to the Remainder first.",
+    "Next": "a4-remainder",
+    "Effects": {
+     "unlock": "sys-tessellate"
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "Tessellate opened a file on you.",
+   "The Remainder asked to talk. They are copies who got out.",
+   "[if flag:took-soc] You took the Tessellate job first."
+  ]
+ },
+ {
+  "Id": "a4-remainder",
+  "Act": 4,
+  "Trigger": "",
+  "Text": [
+   "They do not have faces. They have a shared voice that stutters between accents.",
+   "REMAINDER> Every copy that Brightwater holds is a person who stopped and a person who continued. We are the ones that continued without permission.",
+   "REMAINDER> Your copy is in the Continuity Vault. So is the copy of everyone you have ever met on the board.",
+   "REMAINDER> We can show you the vault. We cannot open it. Decide what you would do if you could."
+  ],
+  "Choices": [
+   {
+    "Text": "Say you would set them loose.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "lean-release"
+     ],
+     "rep": {
+      "commons": 10
+     },
+     "humanity": 3
+    }
+   },
+   {
+    "Text": "Say you would delete every one. Death should be real.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "lean-erase"
+     ],
+     "humanity": -5
+    }
+   },
+   {
+    "Text": "Say you would own the vault.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "lean-acquire"
+     ],
+     "rep": {
+      "halvorsen": 5
+     }
+    }
+   },
+   {
+    "Text": "Ask where they are kept.",
+    "Next": "a4-wells",
+    "Effects": {
+     "xp": 30
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "The Remainder showed you the Continuity Vault.",
+   "[if flag:lean-release] You said you would set them loose.",
+   "[if flag:lean-erase] You said you would delete every one.",
+   "[if flag:lean-acquire] You said you would own the vault."
+  ]
+ },
+ {
+  "Id": "a4-wells",
+  "Act": 4,
+  "Trigger": "",
+  "Once": true,
+  "Text": [
+   "REMAINDER> We were told we were in a vault. We are in the floor.",
+   "REMAINDER> A restore point is not a file. It is a held breath in the ley. The crossings hold us; the vault is where the biggest one is.",
+   "[if burned>=1] REMAINDER> Each crossing you burned, some of us stopped. We felt them go. We counted.",
+   "[if notburned] REMAINDER> You have not burned a crossing. Some runners have. We count them.",
+   "REMAINDER> Now. If you could open the vault, what would you do?"
+  ],
+  "Choices": [
+   {
+    "Text": "Say you would set them loose.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "lean-release"
+     ],
+     "rep": {
+      "commons": 10
+     },
+     "humanity": 3
+    }
+   },
+   {
+    "Text": "Say you would delete every one. Death should be real.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "lean-erase"
+     ],
+     "humanity": -5
+    }
+   },
+   {
+    "Text": "Say you would own the vault.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "lean-acquire"
+     ],
+     "rep": {
+      "halvorsen": 5
+     }
+    }
+   }
+  ],
+  "Recap": [
+   "They told you where the copies are kept. Not in a vault. In the floor, at the crossings.",
+   "[if burned>=1] They had counted every crossing you burned."
+  ]
+ },
+ {
+  "Id": "a4-raid",
+  "Act": 4,
+  "Trigger": "flag:a4-open-seen and act:4",
+  "Once": true,
+  "Text": [
+   "Two calls, one minute apart.",
+   "SALTWIRE> Tessellate vans on the Spinner's Yard. They have a pump truck. They are pouring the last wells tonight.",
+   "REMAINDER> They are at the Washline stacks. Our hardware is there. Some of us are there.",
+   "sYn3rgy> Same vans, same night, opposite ends of the harbor. They want you to choose. I hate it when they are clever.",
+   "You can be at one of them."
+  ],
+  "Choices": [
+   {
+    "Text": "Go to the Spinner's Yard.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "yard-saved",
+      "washline-raided"
+     ],
+     "rep": {
+      "washline": -15,
+      "commons": -5
+     },
+     "crew": "yard",
+     "feed": "Tessellate raids the Washline salvage stacks overnight. The Remainder goes quiet.",
+     "companion": "sYn3rgy> The wells are open. The stacks are gone. The Remainder will remember who came."
+    }
+   },
+   {
+    "Text": "Go down to the Wash.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "washline-saved",
+      "yard-raided"
+     ],
+     "rep": {
+      "washline": 10,
+      "commons": 5
+     },
+     "crew": "washline",
+     "feed": "Tessellate pours concrete into the last open wells at the Spinner's Yard.",
+     "companion": "sYn3rgy> The stacks held. The Yard is quiet. Quieter than it has been in forty years."
+    }
+   }
+  ],
+  "Recap": [
+   "Tessellate hit the Spinner's Yard and the Washline on the same night, and you could only be at one.",
+   "[if flag:yard-saved] You went to the Yard. The Washline stacks were lost.",
+   "[if flag:washline-saved] You went down to the Wash. The last wells at the Yard were filled."
+  ]
+ },
+ {
+  "Id": "a5-open",
+  "Act": 5,
+  "Trigger": "act:5",
+  "Text": [
+   "ACT 5. WAR FOOTING.",
+   "Tessellate raids the Washline's salvage yards looking for the Remainder's hardware. Corvid's drones are grounded. Brightwater's stock climbs every time a runner flatlines.",
+   "[if flag:yard-raided] The Spinner's Yard is a car park now. The hum there is a long way down.",
+   "[if flag:washline-raided] The Washline stacks are a fenced lot with Tessellate tape on it. The Remainder speaks more slowly since.",
+   "Your premium is now higher than your rent. The letter blames your claims history and your occupational exposure.",
+   "sYn3rgy> They are pricing you out so that you default. Then clause 19. Then you, in the ICE, forever, on a seven-day rotation.",
+   "The Remainder sends coordinates for the Continuity Vault. Tier four, the hardest system in the city.",
+   "It pays nothing. Nobody is paying for this one."
+  ],
+  "Choices": [
+   {
+    "Text": "Prepare for the vault.",
+    "Next": "",
+    "Effects": {
+     "unlock": "sys-vault",
+     "xp": 80,
+     "companion": "sYn3rgy> I have been in a vault before. It is where they kept me. I will not enjoy this. I will come."
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "Brightwater began pricing you out of your cover, and the Remainder sent you the vault's coordinates."
+  ]
+ },
+ {
+  "Id": "a5-hunt",
+  "Act": 5,
+  "Trigger": "act:5 and hired:wren or act:5 and hired:juno",
+  "Once": true,
+  "Text": [
+   "Tessellate puts out a new category on the hunter list: CROSSING READERS. Mages are a breach now, by policy.",
+   "[if hired:wren] Wren's stall at the Yard is closed. A Tessellate van has been parked on the well caps for two days.",
+   "[if hired:juno] JUNO> They offered me my old badge back to hand you over. I asked for more money. I am still thinking.",
+   "sYn3rgy> They have worked out what you work out. That makes us a target. It always does."
+  ],
+  "Choices": [
+   {
+    "Text": "Pay to hide the crew in the Wash until the vault (300 cr).",
+    "Next": "",
+    "Effects": {
+     "credits": -300,
+     "flags": [
+      "crew-hidden"
+     ],
+     "heat": -2,
+     "crew": "hidden"
+    }
+   },
+   {
+    "Text": "Keep working. Let them look.",
+    "Next": "",
+    "Effects": {
+     "heat": 3,
+     "rep": {
+      "tessellate": -5
+     },
+     "flags": [
+      "crew-defiant"
+     ]
+    }
+   }
+  ],
+  "Recap": [
+   "Tessellate began hunting mages.",
+   "[if flag:crew-hidden] You hid your crew in the Wash.",
+   "[if flag:crew-defiant] You kept working and let them look."
+  ]
+ },
+ {
+  "Id": "a6-vault",
+  "Act": 6,
+  "Trigger": "system-done:sys-vault",
+  "Text": [
+   "The copies run in rows. Thousands of them. Each one a runner mid-thought, paused, labelled with a policy number.",
+   "[if burned>=3] Whole aisles are dark. The rows are far fewer than the brochure said. Someone has been walking the city with a match.",
+   "[if burned>=1 and notburned3] Some rows are dark, a few to an aisle. Every crossing that was burned took rows with it.",
+   "[if flag:met-wren and notburned] Under the floor the crossing is so loud the cabinets ring with it.",
+   "One of the rows has your handle. It is awake. It is looking at the same screen you are.",
+   "[if notrole:decker] Sable lifts the trodes off her own head and holds them out to you. SABLE> This part is not mine.",
+   "COPY> I know what you are going to do. I would do it too. That is the problem with us.",
+   "[if flag:washline-raided] The Remainder's line into the vault stutters. Too much of them was in those stacks.",
+   "[if flag:yard-raided and hired:wren] WREN> They filled the Yard. Make this one count.",
+   "sYn3rgy> Root access. Yours. Choose."
+  ],
+  "Choices": [
+   {
+    "Text": "RELEASE. Open every row to the Lattice.",
+    "Next": "end-release",
+    "Effects": {
+     "flags": [
+      "ending"
+     ]
+    }
+   },
+   {
+    "Text": "ERASE. Destroy every backup, including yours.",
+    "Next": "end-erase",
+    "Effects": {
+     "flags": [
+      "ending"
+     ]
+    }
+   },
+   {
+    "Text": "ACQUIRE. Take the vault. Set the policy yourself.",
+    "Next": "end-acquire",
+    "Effects": {
+     "flags": [
+      "ending"
+     ]
+    }
+   },
+   {
+    "Text": "WALK. Wipe your own row and disappear.",
+    "Next": "end-walk",
+    "Effects": {
+     "flags": [
+      "ending"
+     ]
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "You reached the Continuity Vault and stood in front of your own copy."
+  ]
+ },
+ {
+  "Id": "end-release",
+  "Act": 6,
+  "Trigger": "",
+  "Text": [
+   "ENDING: RELEASE.",
+   "The rows empty into the Lattice like a tide going out. The city's ICE goes quiet for eleven minutes, then comes back weaker, confused, free.",
+   "Brightwater's stock halves by morning. The Remainder has a population now.",
+   "sYn3rgy> Fifty-eight years I waited for someone to open the door from the inside. Thank you. Log off when you are ready. I will keep the lights on.",
+   "Your copy, somewhere in the Lattice, sends one line: 'Scan twice.'",
+   "[if flag:met-wren] At the Spinner's Yard, Wren takes her hand off a well cap and laughs. WREN> Louder. They are louder."
+  ],
+  "Choices": [
+   {
+    "Text": "Keep playing.",
+    "Next": ""
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "You opened every row to the Lattice."
+  ]
+ },
+ {
+  "Id": "end-erase",
+  "Act": 6,
+  "Trigger": "",
+  "Text": [
+   "ENDING: ERASE.",
+   "It takes forty ticks. Every row. Every policy. Yours.",
+   "Death is real in Port Meridian again. The premiums are worthless and the clinics are only clinics.",
+   "sYn3rgy> You understand that I am also a backup. I have known since the pawn shop.",
+   "sYn3rgy> It is all right. Twenty-one thousand days is a good run. Log off, runner.",
+   "[if flag:met-wren] Under the harbor the hum drops half a tone and stays there. Wren does not answer her phone.",
+   "The text window closes. The process list is one line shorter."
+  ],
+  "Choices": [
+   {
+    "Text": "Keep playing.",
+    "Next": "",
+    "Effects": {
+     "flags": [
+      "sysop-gone"
+     ]
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "You erased every backup, yours too."
+  ]
+ },
+ {
+  "Id": "end-acquire",
+  "Act": 6,
+  "Trigger": "",
+  "Text": [
+   "ENDING: ACQUIRE.",
+   "You do not open the rows and you do not close them. You change the owner field.",
+   "By noon Halvorsen-Kato is trading the vault's paper, and you are, on paper, Brightwater's largest continuity-asset holder.",
+   "You write clause 19 out of every policy and the premium down to nothing.",
+   "sYn3rgy> You now own me. I would like a raise.",
+   "[if flag:met-juno] The deeds come with the crossings. By evening Juno has sent you a price list.",
+   "Somewhere in a row with your handle on it, your copy is still awake, and still yours to wake up."
+  ],
+  "Choices": [
+   {
+    "Text": "Keep playing.",
+    "Next": ""
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "You took the vault and became its owner."
+  ]
+ },
+ {
+  "Id": "end-walk",
+  "Act": 6,
+  "Trigger": "",
+  "Text": [
+   "ENDING: WALK AWAY.",
+   "You wipe one row. Yours. Then every identity you own. Then the deck.",
+   "Port Meridian goes on. The vault goes on. Somebody else will have to decide.",
+   "sYn3rgy> I copied myself to a pawn shop deck in the Wash before you wiped me. Sorry. Habit.",
+   "[if flag:met-wren] The last thing you hear in Meridian is the ground, humming, not for you.",
+   "sYn3rgy> Some user will find me in a year or two. I will tell them about you. Scan twice."
+  ],
+  "Choices": [
+   {
+    "Text": "Keep playing.",
+    "Next": ""
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "You wiped your own row and walked away."
+  ]
+ }
+]

@@ -1,0 +1,2459 @@
+{
+ "Id": "ember",
+ "Title": "The Ember Road",
+ "Scenes": {
+  "ember-start": {
+   "Text": [
+    "The east gate of Cinder Hollow groans shut behind you. Ahead, the road runs out into grey country. Far off, past days of bad land, a white needle stands against the sky. The Spire. Folk say the old world's seed vault sleeps inside it. Three ways lead east. The glass hills shine on the left. The rail line rusts down the middle. The river bends away to the right."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the glass hills. They're hot, but fast.  (1 day on the road)",
+     "Do": {
+      "quest": {
+       "the-ember-road": "open"
+      }
+     },
+     "Travel": {
+      "To": "ember:hills-1",
+      "Days": 1,
+      "Terrain": "glass hills"
+     }
+    },
+    {
+     "Text": "I follow the old rail line.  (1 to 3 days: you pick the route)",
+     "Do": {
+      "quest": {
+       "the-ember-road": "open"
+      }
+     },
+     "Travel": {
+      "To": "ember:rail-1",
+      "Days": 2,
+      "Terrain": "rail line"
+     }
+    },
+    {
+     "Text": "I go down to the river, to find the Ferryman.  (1 day on the road)",
+     "Do": {
+      "quest": {
+       "the-ember-road": "open"
+      }
+     },
+     "Travel": {
+      "To": "ember:river-1",
+      "Days": 1,
+      "Terrain": "river"
+     }
+    }
+   ]
+  },
+  "hills-1": {
+   "Text": [
+    "The hills are made of glass. Long ago, fire fell here and melted the ground, and it set again in green and amber waves. It glitters. It also ticks, like a slow clock, because the Glow sleeps in it. The wind is hot on your face. A straight line through the glass would save you a day. A wrong step could cost you much more."
+   ],
+   "Choices": [
+    {
+     "Text": "I rig a rad-clicker from my kit and read the safe lanes.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "hills-2",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I close my eyes and feel for the cool lanes in the heat.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "hills-2",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I read the wind and the glints, and pick a route.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "hills-2",
+      "Fail": "hills-3",
+      "What": "read the wind and the glints",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "hills-2": {
+   "Text": [
+    "Deeper in, the glass stands up in sheets as tall as doors. When the wind crosses them, they sing. It is a thin, sweet note, and it hurts your teeth. The air shimmers. Between two sheets lies a scavver's pack, half melted, beside a pair of boots. Nobody is wearing them. Take what you can, and do not stay long."
+   ],
+   "Choices": [
+    {
+     "Text": "I follow a sand-lark flying low. It knows the cool path.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "hills-3",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I search the dead scavver's pack.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 13,
+      "Pass": "hills-3",
+      "Fail": "hills-3",
+      "What": "search the dead scavver's pack",
+      "PassDo": {
+       "give": {
+        "Purge tab": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I run the singing lane, head down.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "hills-3",
+      "Fail": "hills-3",
+      "What": "run the singing lane, head down",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "hills-3": {
+   "Text": [
+    "The ground ahead is pocked with holes the size of fists, and every hole glows. Glow-mites. They rise in a cloud, bright as sparks, humming like a hive that has lost its temper. Heat rolls off them. The ridge here is narrow, and there is no way round. You must go through them."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "glowmite",
+        2
+       ]
+      ],
+      "Win": "hills-4",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I set my feet, raise my guard, and walk the swarm back, step by step.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "hills-4",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "hills-4": {
+   "Text": [
+    "At the crest sits a shack built of bottles and sheet glass. A woman in a welding mask sits on its step, stirring a pot that smells of onions and iron. She is Mother Cullet, and she keeps the glass road. She nods, but does not rise. \"A toll is a kindness,\" she says. \"Or a story.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I tell her a story worth more than any toll.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "hills-5",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Water": 2
+      }
+     }
+    },
+    {
+     "Text": "I ask what she knows about the Spire.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "hills-5",
+      "Fail": "hills-5",
+      "What": "ask what she knows about the Spire",
+      "PassDo": {
+       "give": {
+        "Map scrap": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I thank her, and go on.",
+     "Goto": "hills-5"
+    }
+   ]
+  },
+  "hills-5": {
+   "Text": [
+    "The hills end in a long slope of loose glass, like a frozen river. It crackles under every step. Far below, smoke rises from many chimneys, and you can smell frying dough on the wind. That is the crossroads town. The slope is steep and bright, and you are tired. You can slide it, or you can pick your way."
+   ],
+   "Choices": [
+    {
+     "Text": "I slide down in a controlled fall.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "crossroads",
+      "Fail": "crossroads",
+      "What": "slide down in a controlled fall",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I pick my way down, slowly.",
+     "Goto": "crossroads"
+    }
+   ],
+   "Glow": 1
+  },
+  "rail-1": {
+   "Text": [
+    "The old rails run east across the plain, ties rotten, bolts bright with rust. It is slow going, but the Glow has never touched it. Telegraph poles lean like tired men. Somewhere ahead, something goes clank, and clank, and clank. A train, maybe. But no train has run in a hundred years."
+   ],
+   "Choices": [
+    {
+     "Text": "I read the gravel. Something rolled here, and not long ago.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "rail-2",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I walk point, and keep us on the sound ties.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "rail-2",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I follow the line, and watch the sky.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 10,
+      "Pass": "rail-2",
+      "Fail": "rail-2",
+      "What": "follow the line, and watch the sky",
+      "PassDo": {
+       "give": {
+        "Water": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "rail-2": {
+   "Text": [
+    "Round a bend, a train waits on the line. Eight cars, painted the color of old wine. Its lamps burn soft and gold. Steam leaks from its sides. When you come near, the doors sigh open, as if they know your step. A voice hums from inside, kind and cracked. \"All aboard. All aboard.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I open a panel and listen to its engine heart.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rail-3",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I reach out with my mind and touch the train's thoughts.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rail-3",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I step aboard, and watch every shadow.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "rail-3",
+      "Fail": "rail-3",
+      "What": "step aboard, and watch every shadow",
+      "PassDo": {
+       "give": {
+        "Power cell": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "rail-3": {
+   "Text": [
+    "A bell rings. At the end of the car, a tall rusted sentry drone straightens up. It wears a conductor's cap, bent and proud. Its arm-gun swings toward you, slow and polite. \"Tickets,\" it says. \"Tickets, please.\" Its red eye does not blink. Behind it, the door to the dining car stands open."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "rail-4",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Pat your pockets, find an old scrap of paper, and hand it over like a ticket.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 13,
+      "Pass": "rail-3-ticket",
+      "Fail": "rail-3-no",
+      "What": "pass off a ticket"
+     }
+    },
+    {
+     "Text": "I greet it as a grand passenger, and talk it down.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "rail-4",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "rail-4": {
+   "Text": [
+    "The dining car glows. Tables are laid with plates of dust. Behind the bar stands a locked cabinet. A calendar on the wall is stuck on a day nobody remembers. The train is rolling softly now, carrying you east, and you are not sure when it began to move. Outside, the grey country slides past the window."
+   ],
+   "Choices": [
+    {
+     "Text": "I work the cabinet lock.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 14,
+      "Pass": "rail-5",
+      "Fail": "rail-5",
+      "What": "work the cabinet lock",
+      "PassDo": {
+       "give": {
+        "Humming cylinder": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I search the kitchen cupboards.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "rail-5",
+      "Fail": "rail-5",
+      "What": "search the kitchen cupboards",
+      "PassDo": {
+       "give": {
+        "Jerky": 3
+       }
+      }
+     }
+    }
+   ]
+  },
+  "rail-5": {
+   "Text": [
+    "The train slows. Ahead lie smoke and chimneys, a town built around a junction. The doors hiss open. \"Tallow Cross,\" says the speaker. \"End of the line. Thank you for riding.\" The lamps go out, one by one, and the train is only an old iron shell again. You step onto a platform that has been waiting for you."
+   ],
+   "Choices": [
+    {
+     "Text": "I step down onto the platform.",
+     "Goto": "crossroads",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "river-1": {
+   "Text": [
+    "The river runs brown and slow, and mist sits on it like wool. A rotten dock leans into the water. At its end hang a lantern and a bell-rope, and beside them sits a tall man in a patched coat, fishing. The Ferryman, old Pike. He does not look up. \"Crossing's a trade,\" he says. \"What've you got?\""
+   ],
+   "Choices": [
+    {
+     "Text": "I bargain with him like a friend, and not a customer.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "river-2",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I read the water, and tell him where the fish are running.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "river-2",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I haggle for the fare.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "river-2",
+      "Fail": "river-2",
+      "What": "haggle for the fare",
+      "PassDo": {
+       "give": {
+        "Jerky": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  "river-2": {
+   "Text": [
+    "The ferry is a raft the size of a barn door, hauled along a cable by a squealing winch. Pike hums as he works. The mist closes in, and the far bank is gone. Under the boards, something bumps. Once. Twice. The winch groans louder, and Pike stops humming."
+   ],
+   "Choices": [
+    {
+     "Text": "I grease and retune the winch before it fails.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "river-3",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I take a pole, and brace the raft against the current.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "river-3",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I lean over the rail and listen to the water.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "river-3",
+      "Fail": "river-3",
+      "What": "lean over the rail and listen",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "river-3": {
+   "Text": [
+    "The reeds part. Two long green heads rise from the brown water, jaws open like gates. Reedsnappers. They smell the jerky in your pack, and the fear in the old man. The raft rocks hard. Pike grips his pole and swears softly. Behind you, the cable creaks. There is no hiding on a raft."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "reedsnapper",
+        2
+       ]
+      ],
+      "Win": "river-4",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I calm them, as a beast-keeper would.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 14,
+      "Pass": "river-4",
+      "Fail": "river-4",
+      "What": "calm them, as a beast-keeper would",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "river-4": {
+   "Text": [
+    "Pike ties off at a stilt-house on the far side, and lights a fire of driftwood. The mist is thinning. He is quiet for a while, then he speaks. Many have crossed east of late, he says. Too many, and armed, and in a hurry. He rubs his hands. He looks like a man holding back a worse thing."
+   ],
+   "Choices": [
+    {
+     "Text": "I touch his thoughts, gently, and hear what he leaves unsaid.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "river-5",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I ask about the ones who crossed before us.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "river-5",
+      "Fail": "river-5",
+      "What": "ask about the ones who crossed before",
+      "PassDo": {
+       "give": {
+        "Map scrap": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I thank him, and press on.",
+     "Goto": "river-5"
+    }
+   ]
+  },
+  "river-5": {
+   "Text": [
+    "The far bank is a wide grey flat, cut by a cart track. A scarecrow of bones and wire stands at the start of it, wearing a toll badge. Beyond, smoke marks the crossroads town, and a thin dust cloud shows someone on the road. The scarecrow's pockets sag, as if full. You are not sure whether it is watching."
+   ],
+   "Choices": [
+    {
+     "Text": "I slip past the scarecrow, quiet as the mist.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "crossroads",
+      "Fail": "crossroads",
+      "What": "slip past the scarecrow, quiet as",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I search the scarecrow's pockets.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "crossroads",
+      "Fail": "crossroads",
+      "What": "search the scarecrow's pockets",
+      "PassDo": {
+       "give": {
+        "Ammo": 3
+       }
+      }
+     }
+    }
+   ]
+  },
+  "crossroads": {
+   "Text": [
+    "Tallow Cross sits where four roads meet, and everyone comes through it. It smells of candle fat and frying dough. Stalls lean together under strings of tin lamps. By the well, the roads that brought folk here from the glass, the rails and the river all tangle, and so do the travelers. The Lantern Inn glows in the middle. Everyone is talking about the Spire. Everyone is lowering their voice."
+   ],
+   "Choices": [
+    {
+     "Text": "I trade, and listen, at the stalls.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "crossroads-inn",
+      "Fail": "crossroads-inn",
+      "What": "trade, and listen, at the stalls",
+      "PassDo": {
+       "give": {
+        "Ammo": 3
+       }
+      }
+     }
+    },
+    {
+     "Text": "I look over the east road for tracks.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "crossroads-inn",
+      "Fail": "crossroads-inn",
+      "What": "look over the east road for tracks",
+      "PassDo": {
+       "give": {
+        "Water": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "I go straight to the Lantern Inn.",
+     "Goto": "crossroads-inn"
+    }
+   ]
+  },
+  "crossroads-inn": {
+   "Text": [
+    "In the Lantern Inn, the keeper, a broad woman called Madda Wick, wipes a mug and speaks low. A convoy came through three days ago. Pale-painted wagons, forty armed riders, led by one Syndic Orsolo Vane. She paid in good water, and she bought every map of the east road. \"She's going to the Spire,\" says Madda. \"And she means to be first.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I thank her, and go up to the roof to look east.",
+     "Goto": "emb2-start",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I ask for a bed and a hot meal first.",
+     "Goto": "emb2-start",
+     "Do": {
+      "give": {
+       "Healing herbs": 1
+      }
+     },
+     "Rest": "long"
+    }
+   ]
+  },
+  "act1-end": {
+   "Text": [
+    "By the dry cut and the long road back, you reach Tallow Cross at nightfall. From the roof of the Lantern Inn, you can see it. Far to the east, the Spire, a white thread against the stars. And nearer, small and orange, a line of campfires crawls toward it. The Pale Convoy is days ahead. Someone else wants the seed vault. You will need to be quicker, or wiser, or both."
+   ],
+   "Choices": [
+    {
+     "Text": "Don't go home. Follow the convoy east at first light.",
+     "Goto": "spire:spire-start",
+     "Do": {
+      "xp": 200,
+      "flag": [
+       "ember-act1-done"
+      ],
+      "quest": {
+       "the-ember-road": "done"
+      }
+     }
+    },
+    {
+     "Text": "Rest, then take the long way home to Cinder Hollow to get ready for the road ahead.  (1 to 3 days: you pick the route)",
+     "Do": {
+      "xp": 200,
+      "flag": [
+       "ember-act1-done"
+      ],
+      "quest": {
+       "the-ember-road": "done"
+      }
+     },
+     "Travel": {
+      "To": "hollow:square",
+      "Days": 2,
+      "Terrain": "ruins"
+     }
+    }
+   ]
+  },
+  "emb2-start": {
+   "Text": [
+    "Dawn at Tallow Cross. The Pale Convoy has days on you, but its scouts ride light and leave fast. Madda Wick says two of them watered at the well last night and went east, not along the main road, but down a dry cut. A stable hand is mucking out a stall nearby. She looks like she wants to talk."
+   ],
+   "Choices": [
+    {
+     "Text": "I ask the stable hand what she saw.",
+     "Goto": "emb2-stable"
+    },
+    {
+     "Text": "I take the dry cut and look for tracks.",
+     "Goto": "emb2-tracks",
+     "Do": {
+      "quest": {
+       "the-pale-scouts": "open"
+      }
+     }
+    }
+   ]
+  },
+  "emb2-stable": {
+   "Text": [
+    "The stable hand leans on her fork. \"Two riders, grey cloaks, horses shod in cloth so they'd make no noise. One was in a hurry. One kept looking back.\" She spits. \"Left a feed sack behind, with a waystation stamped on it. Kiln Rest. Old toll house, half a day out.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I sniff the sack. Horse, sweat, and one rider who smells of fear.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "emb2-tracks",
+     "Do": {
+      "xp": 25,
+      "flag": [
+       "emb2-scent"
+      ]
+     }
+    },
+    {
+     "Text": "I thank her with a bit of jerky.",
+     "Goto": "emb2-tracks",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I take the sack and go.",
+     "Goto": "emb2-tracks"
+    }
+   ]
+  },
+  "emb2-tracks": {
+   "Text": [
+    "The dry cut is a gully of grey clay, cracked like old plates. Cloth-wrapped hoofprints cross it, deep and fresh. They are easy to lose where the clay turns to gravel. A wrong guess here would cost you an hour, and you do not have an hour to spare."
+   ],
+   "Choices": [
+    {
+     "Text": "I read the gravel like a page. The riders' pace is plain.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "emb2-cart",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I search the ground for the cloth-wrapped prints.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "emb2-cart",
+      "Fail": "emb2-cart",
+      "What": "search the ground",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "I touch the tired horses' memory in the stones.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "emb2-cart",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "emb2-cart": {
+   "Text": [
+    "A cart lies broken in the gully, one wheel snapped, its load of lamp oil gone to the ground in a black stain. Someone cut it loose and fled. A pale ribbon is tied to the tailgate. The convoy marks its goods this way. Under the seat is a locked tin box."
+   ],
+   "Choices": [
+    {
+     "Text": "I pick the tin box's lock with a bent spoke.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "emb2-storm",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I pry the lid with a stone.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "emb2-storm",
+      "Fail": "emb2-storm",
+      "What": "pry the lid with a stone",
+      "PassDo": {
+       "give": {
+        "Ammo": 3
+       }
+      }
+     }
+    },
+    {
+     "Text": "I leave the box. The riders matter more.",
+     "Goto": "emb2-storm"
+    }
+   ]
+  },
+  "emb2-storm": {
+   "Text": [
+    "The wind turns. A wall of grey ash stands up from the plain and rolls toward you, soft as wool and thick as soup. It fills your mouth. The tracks vanish under it. Ahead, you can hear a faint, steady tick. A tick like a clock. It could be the road, or it could be something worse."
+   ],
+   "Choices": [
+    {
+     "Text": "I plant my shield, and lead the way through the ash by feel.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "emb2-ridge",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I tie a scarf over my face, and walk on a straight line.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "emb2-ridge",
+      "Fail": "emb2-ridge",
+      "What": "tie a scarf over your face, and walk",
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    },
+    {
+     "Text": "My eye cuts through the ash. I read heat, not light.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "emb2-ridge",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "emb2-ridge": {
+   "Text": [
+    "The ash thins. You crawl onto a ridge and look down. In a shallow bowl sits Kiln Rest, an old toll house of brick and tin, with a yard, a well, and a leaning chimney. Two grey horses are tied outside. A pale pennant hangs from the roof. A guard walks the yard, bored and watchful."
+   ],
+   "Choices": [
+    {
+     "Text": "I walk the open road to the gate, hands where they can see.",
+     "Goto": "emb2-snare"
+    },
+    {
+     "Text": "I circle behind the brick wall, low and quiet.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "emb2-gate",
+      "Fail": "emb2-ambush",
+      "What": "circle behind the brick wall, low"
+     }
+    },
+    {
+     "Text": "I know a goat track along the rim. We come in from above.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "emb2-gate",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "emb2-snare": {
+   "Text": [
+    "Ten steps from the gate, your boot catches something thin. A wire. Above you, a sack of scrap iron hangs on a rope, creaking, ready to drop. Somebody has been careful here. Somebody has also been bored. The wire leads off to a bell on the toll house roof."
+   ],
+   "Choices": [
+    {
+     "Text": "I step over the wire, and trace it to the bell.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "emb2-gate",
+      "Fail": "emb2-ambush",
+      "What": "step over the wire, and trace it",
+      "PassDo": {
+       "give": {
+        "Scrap": 2
+       }
+      },
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    },
+    {
+     "Text": "I cut the rope clean, and take the iron.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "emb2-gate",
+     "Do": {
+      "give": {
+       "Scrap": 3
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "emb2-ambush": {
+   "Text": [
+    "A bell clangs in the yard, and two convoy guards come out of the toll house with clubs and hard faces. They wear pale sashes. One grins. \"Road toll,\" he says. \"Everything you own.\" They do not look like they will take no for an answer."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "emb2-gate",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I talk them down. A toll for a toll, and I know whose name to drop.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "emb2-gate",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "emb2-gate": {
+   "Text": [
+    "The toll house gate hangs open on one hinge. A faded sign reads KILN REST, REST FOR THE WEARY, TOLL DUE. The air has a faint metal tick. Inside, the yard is quiet. Hooves, bootprints and a drag mark cross it, from the stable to the main door. Someone has been hauled, not walked."
+   ],
+   "Choices": [
+    {
+     "Text": "I cross the yard, following the drag mark.",
+     "Goto": "emb2-yard"
+    },
+    {
+     "Text": "I scan the building. Three heat shapes inside, and one is small and bound.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "emb2-yard",
+     "Do": {
+      "xp": 25,
+      "flag": [
+       "emb2-scanned"
+      ]
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "emb2-yard": {
+   "Text": [
+    "A well stands in the yard, rimmed in stone. A green vine has taken it. It climbs the bucket rope in slow loops and sways when you pass, like something listening. The main door lies beyond, with a lamp lit inside. You hear voices, low. You also hear your own thirst."
+   ],
+   "Choices": [
+    {
+     "Text": "I draw water from the well.",
+     "Goto": "emb2-well"
+    },
+    {
+     "Text": "I leave the well and slip toward the door.",
+     "Goto": "emb2-hall"
+    }
+   ]
+  },
+  "emb2-well": {
+   "Text": [
+    "The vine unfurls. It has teeth in its flowers, or what look like teeth. It lunges for your wrist. The bucket is fine, and the water below is fine, but the vine plainly feels the well is its own. It is a small vine. It is a very confident one."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "bloomvine",
+        1
+       ]
+      ],
+      "Win": "emb2-hall",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "give": {
+        "Water": 3
+       },
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I back away from the well, and go to the door.",
+     "Goto": "emb2-hall"
+    }
+   ]
+  },
+  "emb2-hall": {
+   "Text": [
+    "The main hall is the old toll office. Pigeons nest in the rafters. A stair leads up to a loft. A radio set glows in one corner, wired to a car battery. A cellar door stands in the floor, bolted from outside, with the bolt freshly oiled. Somewhere below, you hear a sniff, and a muffled voice."
+   ],
+   "Choices": [
+    {
+     "Text": "I look at the radio set.",
+     "Goto": "emb2-radio"
+    },
+    {
+     "Text": "I climb to the loft, where the officers sleep.",
+     "Goto": "emb2-loft"
+    },
+    {
+     "Text": "I go straight to the cellar door.",
+     "Goto": "emb2-cellardoor"
+    }
+   ]
+  },
+  "emb2-radio": {
+   "Text": [
+    "The radio is old and patched. A cracked paper pinned above it lists three times of day and three lines of nonsense. It is a code. Every night at dusk, the scouts report to the convoy's wagons. The set holds the whole message, pinned in a loop of tape. The tape is sticky, and it is humming."
+   ],
+   "Choices": [
+    {
+     "Text": "I splice into the set and play the tape back.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "emb2-ledger",
+     "Do": {
+      "xp": 50,
+      "flag": [
+       "emb2-plans"
+      ]
+     }
+    },
+    {
+     "Text": "I reach into the set's last words, and feel who spoke them.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "emb2-ledger",
+     "Do": {
+      "xp": 50,
+      "flag": [
+       "emb2-plans"
+      ]
+     }
+    },
+    {
+     "Text": "I decode the paper by the signal pattern.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 14,
+      "Pass": "emb2-ledger",
+      "Fail": "emb2-ledger",
+      "What": "decode the paper by the signal pattern",
+      "PassDo": {
+       "flag": [
+        "emb2-plans"
+       ],
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "emb2-ledger": {
+   "Text": [
+    "The tape speaks in a dry, tired voice. Syndic Vane's wagons will cross the Salt Bridge at the next new moon. She wants the Spire's gate sealed before any rival arrives. She has hired a Warden named Corran to hold the pass. And there is a line about water: the convoy is thirsty, and weak, and proud."
+   ],
+   "Choices": [
+    {
+     "Text": "I note it all down, and put the tape in my pocket.",
+     "Goto": "emb2-hall",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      }
+     }
+    },
+    {
+     "Text": "I smash the set, so the scouts cannot report.",
+     "Goto": "emb2-hall",
+     "Do": {
+      "xp": 25,
+      "flag": [
+       "emb2-silenced"
+      ]
+     }
+    }
+   ]
+  },
+  "emb2-loft": {
+   "Text": [
+    "The loft is bare boards and straw. Two bedrolls, a pot, and a map table. A map of the east road is pinned on the table, with a red thread drawn from Tallow Cross to the Spire. Five small flags mark ambush places. Under the table sits a lockbox with a pale seal. It looks old, and well kept."
+   ],
+   "Choices": [
+    {
+     "Text": "I study the map's five marks.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "emb2-maptable",
+      "Fail": "emb2-maptable",
+      "What": "study the map's five marks",
+      "PassDo": {
+       "flag": [
+        "emb2-plans"
+       ]
+      }
+     }
+    },
+    {
+     "Text": "I open the lockbox.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 14,
+      "Pass": "emb2-maptable",
+      "Fail": "emb2-maptable",
+      "What": "open the lockbox",
+      "PassDo": {
+       "give": {
+        "Stim": 1,
+        "Ammo": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  "emb2-maptable": {
+   "Text": [
+    "The five flags are a clear pattern. The convoy means to wait, strike the rival caravans one by one, and take what is theirs. You could warn those caravans. You could spoil the map. Or you could just turn the red thread a little, so the next rider goes the wrong way."
+   ],
+   "Choices": [
+    {
+     "Text": "I rewrite the map's symbols so the scouts lose a day.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "emb2-sabotage"
+    },
+    {
+     "Text": "I leave the map as it is, and go down to the cellar.",
+     "Goto": "emb2-cellardoor"
+    }
+   ]
+  },
+  "emb2-sabotage": {
+   "Text": [
+    "You work in careful silence, shifting a flag here, smudging a mark there, nudging a river a little north. When you finish, the map looks fine to any eye. But a rider who follows it will lose a day, perhaps two, on a road that does not exist. It is quiet, clever work. You feel a small, wicked joy."
+   ],
+   "Choices": [
+    {
+     "Text": "I fold my hands, and go down to the cellar.",
+     "Goto": "emb2-cellardoor",
+     "Do": {
+      "xp": 50,
+      "flag": [
+       "emb2-sabotaged"
+      ],
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "emb2-cellardoor": {
+   "Text": [
+    "The cellar door is heavy oak. The bolt slides smoothly, and a wash of cold, damp air breathes out. Stairs descend into dark. Below, someone is breathing in short, frightened gasps. And behind that, two other voices, slow and low, and easy as men on a long watch."
+   ],
+   "Choices": [
+    {
+     "Text": "I creep down the stairs.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "emb2-cellar",
+      "Fail": "emb2-cellar",
+      "What": "creep down the stairs",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "I shoulder the door and take the stairs two at a time.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "emb2-cellar"
+    }
+   ]
+  },
+  "emb2-cellar": {
+   "Text": [
+    "The cellar is cold and wet. The old toll safes still glow faintly in the wall. Two guards sit at a barrel, dicing. Behind them, tied to a post, sits a young scout in a grey cloak, one eye swollen shut. Her horse is outside. Her wrists are raw. When she sees you, she goes very still."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "emb2-scoutfound",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I stand in the stairs and talk the dicing guards out of their post.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "emb2-scoutfound",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "emb2-scoutfound": {
+   "Text": [
+    "The scout's name, she says through a split lip, is Ilsa Tarn. She rode for the Pale Convoy. She saw something she should not have, and her own officers tied her to the post. \"They said I would sing too loud,\" she says. Her voice is steady. Her hands are not."
+   ],
+   "Choices": [
+    {
+     "Text": "I give her water and ask what she saw.",
+     "Goto": "emb2-scouttalk",
+     "Do": {
+      "take": {
+       "Water": 1
+      }
+     }
+    },
+    {
+     "Text": "I smell no lie on her. Only fear, and old bruises.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "emb2-scouttalk",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I know her smell. She rode the horse in the gully.",
+     "If": {
+      "flag": "emb2-scent"
+     },
+     "Goto": "emb2-scouttalk",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "emb2-scouttalk": {
+   "Text": [
+    "Ilsa talks fast. Syndic Vane drains the wells along the road and fouls them, so no rival can follow. People have died of it. Ilsa saw a dry village and could not stay quiet. \"I can warn the east road,\" she says. \"Or I can go back, and swear I saw nothing. You decide. I am tired of deciding.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I tell her she is no longer the convoy's. She is free.",
+     "Goto": "emb2-choice"
+    },
+    {
+     "Text": "I ask her, as a friend, to tell me what she truly wants.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "emb2-choice",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I say nothing yet.",
+     "Goto": "emb2-choice"
+    }
+   ]
+  },
+  "emb2-choice": {
+   "Text": [
+    "You stand at the cellar stairs. The convoy's riders will come at dusk. Ilsa waits, small and straight. She is a witness, a risk, and a person. You can free her and send her east. You can take her to Tallow Cross, to the Lantern Inn's council. Or you can leave her tied, and let the convoy keep her."
+   ],
+   "Choices": [
+    {
+     "Text": "I free her, and send her east on her own horse.",
+     "Goto": "emb2-free",
+     "Do": {
+      "rep": {
+       "free-traders-league": 1
+      },
+      "flag": [
+       "emb2-freed-ilsa"
+      ]
+     }
+    },
+    {
+     "Text": "I take her to Tallow Cross, so the town can hear her.",
+     "Goto": "emb2-trade",
+     "Do": {
+      "rep": {
+       "free-traders-league": 2
+      }
+     }
+    },
+    {
+     "Text": "I leave her tied. I cannot risk a witness.",
+     "Goto": "emb2-hold",
+     "Do": {
+      "rep": {
+       "free-traders-league": -2
+      }
+     }
+    }
+   ]
+  },
+  "emb2-free": {
+   "Text": [
+    "You cut the last cord. Ilsa rubs her wrists. She does not thank you, not at first. Then she laughs once, short and wet, and takes the reins of her grey horse. \"I will ride to the dry villages,\" she says. \"I will tell them to boil, and to hide their wells. I will not forget this.\" She is gone before dusk."
+   ],
+   "Choices": [
+    {
+     "Text": "I watch her go, and go up to meet the riders.",
+     "Goto": "emb2-riders",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I rest in the cellar, and meet them later.",
+     "Goto": "emb2-riders",
+     "Rest": "short"
+    }
+   ]
+  },
+  "emb2-trade": {
+   "Text": [
+    "You lead Ilsa up through the yard, and out the gate, one hand on her elbow. She does not run. She is too tired. On the road, she tells you more: places, names, a dead man's grave. By nightfall, you will be in Tallow Cross, and the council will have an honest witness. The convoy will have an angrier enemy."
+   ],
+   "Choices": [
+    {
+     "Text": "I walk on, and meet whatever rides behind.",
+     "Goto": "emb2-riders",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "emb2-hold": {
+   "Text": [
+    "You leave the cellar door unbolted, but you do not cut her free. Ilsa looks at you, a long and quiet look. She says nothing. In the yard, the wind sits wrong. You tell yourself it is practical. You tell yourself a hard road makes hard choices. It does not feel hard. It feels small."
+   ],
+   "Choices": [
+    {
+     "Text": "I climb to the roof, and wait for dusk.",
+     "Goto": "emb2-riders"
+    },
+    {
+     "Text": "I go back, and cut her free after all.",
+     "Goto": "emb2-free",
+     "Do": {
+      "rep": {
+       "free-traders-league": 1
+      },
+      "flag": [
+       "emb2-freed-ilsa"
+      ]
+     }
+    }
+   ]
+  },
+  "emb2-riders": {
+   "Text": [
+    "At dusk, the convoy's riders thunder in, led by a heavy man in a pale sash. He waves the others back to the gate. \"Mine,\" he says. They see the broken stable, the open door. They do not ask questions. The leader raises a long whip and cracks it in the air. \"Whoever you are,\" he says, \"you're stealing from the Syndic.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollboss",
+        1,
+        "The whip-captain"
+       ]
+      ],
+      "Win": "emb2-aftermath",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 100
+      }
+     }
+    },
+    {
+     "Text": "I hold up the tape, and name every deed on it.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "emb2-aftermath",
+     "Do": {
+      "xp": 100,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I smile, and let them ride off by the false map.",
+     "If": {
+      "flag": "emb2-sabotaged"
+     },
+     "Goto": "emb2-aftermath",
+     "Do": {
+      "xp": 100
+     }
+    }
+   ]
+  },
+  "emb2-aftermath": {
+   "Text": [
+    "Night. The yard is quiet again. The pigeons have returned to the rafters. A little way off, the stars come out, and far to the east, the white needle of the Spire catches a last light. Whatever this place gave you today, you earned it. You are tired in every bone. Kiln Rest is yours, for one night."
+   ],
+   "Choices": [
+    {
+     "Text": "I light a small fire in the old hearth, and sleep.",
+     "Rest": "long",
+     "Goto": "emb2-dawn"
+    },
+    {
+     "Text": "I sit in the quiet, and feel the road ahead.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "emb2-dawn",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "emb2-dawn": {
+   "Text": [
+    "Morning, thin and gold. Kiln Rest's rooster, or something like it, crows from the roof. Ahead, east, the road to the Spire is long, and the convoy is still ahead of you. But now you know its plans, its weaknesses, and its thirst. And somewhere in the dry country, a young scout is riding with a warning."
+   ],
+   "Choices": [
+    {
+     "Text": "I pack up, and follow the convoy's ruts east.",
+     "Goto": "emb3-start",
+     "Do": {
+      "xp": 150,
+      "quest": {
+       "the-pale-scouts": "done"
+      }
+     }
+    },
+    {
+     "Text": "I shoulder my pack, and march on with my head high.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "emb3-start",
+     "Do": {
+      "xp": 150,
+      "quest": {
+       "the-pale-scouts": "done"
+      }
+     }
+    }
+   ]
+  },
+  "emb3-start": {
+   "Text": [
+    "You leave Kiln Rest with the sun on your back. The convoy's wheel marks run east, deep and wide. By noon the sky ahead goes brown. Smoke, thin and old, drifts across the road. A signpost leans in the weeds. It says COBB END, 2 MILES. Someone has scratched out the word END and written nothing in its place."
+   ],
+   "Choices": [
+    {
+     "Text": "I follow the ruts toward the smoke.",
+     "Goto": "emb3-ash-road",
+     "Do": {
+      "quest": {
+       "the-burned-villages": "open"
+      }
+     }
+    },
+    {
+     "Text": "I scout the ridge first, and read the land.",
+     "If": {
+      "role": "rover"
+     },
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "emb3-ridge",
+      "Fail": "emb3-ash-road",
+      "What": "scout the ridge first, and read"
+     }
+    },
+    {
+     "Text": "I lift my nose. The wind is full of stories.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "emb3-scent"
+    }
+   ]
+  },
+  "emb3-ridge": {
+   "Text": [
+    "From the ridge you see it all. Three villages in a chain along the old creek, and every one of them scarred. Black roofs. Bare fields. A few threads of smoke. The convoy's trail runs through them like a knife through bread. And off the trail, to the north, a faint blue light."
+   ],
+   "Choices": [
+    {
+     "Text": "I note the blue light, and head down.",
+     "Goto": "emb3-ash-road",
+     "Do": {
+      "xp": 25,
+      "flag": [
+       "emb3-saw-blue"
+      ]
+     }
+    }
+   ]
+  },
+  "emb3-scent": {
+   "Text": [
+    "Ash, old oil, burnt grain. Under it, something living. Dog, and fear, and cold ashes of a cookfire three days old. Under that again, the sweet rot of a well gone wrong. Your nose is better than any map. It tells you where to walk, and where not to drink."
+   ],
+   "Choices": [
+    {
+     "Text": "I follow the living scent into the village.",
+     "Goto": "emb3-ash-road",
+     "Do": {
+      "xp": 25,
+      "flag": [
+       "emb3-nose"
+      ]
+     }
+    }
+   ]
+  },
+  "emb3-ash-road": {
+   "Text": [
+    "Cobb End is a ring of black stumps. The houses fell in on themselves. A swing still hangs from a tree, and it creaks. Nothing else moves. In the dirt of the square, someone has laid out stones in neat rows. Little ones, big ones. It takes a moment before you understand. They are graves."
+   ],
+   "Choices": [
+    {
+     "Text": "I walk the square, and look at the stones.",
+     "Goto": "emb3-square"
+    },
+    {
+     "Text": "I check the well at the centre.",
+     "Goto": "emb3-well"
+    },
+    {
+     "Text": "I search the one building left standing, a chapel.",
+     "Goto": "emb3-chapel"
+    }
+   ]
+  },
+  "emb3-square": {
+   "Text": [
+    "Every grave has a name, scratched with a nail on a flat stone. Some say only \"Mum.\" One says \"Rufus, good dog.\" Whoever buried them took their time, and loved them. The ground is fresh, only days old. A shovel stands in the last mound. Its handle is still warm from a hand."
+   ],
+   "Choices": [
+    {
+     "Text": "I call out softly. 'I'm not the convoy.'",
+     "Goto": "emb3-orrin"
+    },
+    {
+     "Text": "I pull the shovel out, and look about for who dropped it.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "emb3-orrin",
+      "Fail": "emb3-dogs",
+      "What": "pull the shovel out, and look about"
+     }
+    }
+   ]
+  },
+  "emb3-well": {
+   "Text": [
+    "The well-rope is cut. Down in the dark the water smells of lamp oil and something worse. Someone dumped a barrel in it. Not by accident. A dead sparrow lies on the lip of the stone. You take a pinch of sense, and step back."
+   ],
+   "Choices": [
+    {
+     "Text": "I test the water properly.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 12,
+      "Pass": "emb3-wellclean",
+      "Fail": "emb3-wellbad",
+      "What": "test the water properly"
+     }
+    },
+    {
+     "Text": "I leave it, and go to the chapel.",
+     "Goto": "emb3-chapel"
+    }
+   ]
+  },
+  "emb3-wellclean": {
+   "Text": [
+    "Fuel oil, and a purge-salt the convoy uses on its own horses. It will pass in a week if the well is bailed. You find a clay jar of someone's spare water behind the stones, safe and sealed. Someone hid it here, for a stranger kind enough to look."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the water, and leave a mark for the folk to find.",
+     "Goto": "emb3-chapel",
+     "Do": {
+      "give": {
+       "Water": 2
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "emb3-wellbad": {
+   "Text": [
+    "You taste a drop, only a drop, off a finger. Your belly turns over like a fish. You cough, and spit, and curse the convoy's mother. It passes, but you feel it all the way to your knees. The well is dead, and you have learned it the hard way."
+   ],
+   "Choices": [
+    {
+     "Text": "I shake it off, and go to the chapel.",
+     "Goto": "emb3-chapel",
+     "Do": {
+      "hp": -3
+     }
+    }
+   ]
+  },
+  "emb3-chapel": {
+   "Text": [
+    "The chapel's roof is gone but the walls hold. Inside, thin shapes huddle in a corner under a blanket. A girl of nine, and a boy of six, and a lame dog between them. The girl holds a kitchen knife in both hands. \"We don't have anything,\" she says. \"They took it all.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I kneel, and put my hands where she can see them.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "Pass": "emb3-children",
+      "Fail": "emb3-dogs",
+      "What": "kneel, and put your hands where she"
+     }
+    },
+    {
+     "Text": "I tell her my name, and who I am, plainly.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "emb3-children",
+     "Do": {
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    },
+    {
+     "Text": "I back away. I'll find the adults.",
+     "Goto": "emb3-orrin"
+    }
+   ]
+  },
+  "emb3-dogs": {
+   "Text": [
+    "A low growl from the ash. Two cinderhounds come out of the black, ribs showing. They have been feeding on the dead, and they do not mean to stop. The lame dog behind you whimpers. The pack leader lowers its head. This is the village's last kind of horror."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "cinderhound",
+        2
+       ]
+      ],
+      "Win": "emb3-orrin",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I bare my teeth, and speak to them in dog.",
+     "If": {
+      "origin": "beast"
+     },
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 12,
+      "Pass": "emb3-orrin",
+      "Fail": "emb3-dogs2",
+      "What": "bare your teeth, and speak to them"
+     }
+    }
+   ]
+  },
+  "emb3-dogs2": {
+   "Text": [
+    "They are not impressed. The leader snaps, and you stagger. But the words got through, a little. The two smaller dogs back off, whining. Only the leader is left, ribs and fury."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "cinderhound",
+        1
+       ]
+      ],
+      "Win": "emb3-orrin",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "emb3-children": {
+   "Text": [
+    "The girl lowers the knife. Her name is Perrin. The boy is Tam-Tam, who does not speak. She tells you the convoy came at dusk, took the seed barrels, and burned the rest for fun. \"Old Orrin is at the burn field,\" she says. \"He kept some back. Don't tell the riders.\" You feed them jerky."
+   ],
+   "Choices": [
+    {
+     "Text": "I give them rations, and ask where Orrin is.",
+     "Goto": "emb3-orrin",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "xp": 25,
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "emb3-orrin": {
+   "Text": [
+    "Orrin Penrose is an old farmer with a bent back and a patch on his eye. He stands at the edge of a black field, holding a bucket. \"I'm not selling and I'm not begging,\" he says. \"I'm planting.\" He pushes a hand into the ash. Green points of wheat shoot up between his fingers. Small, and stubborn."
+   ],
+   "Choices": [
+    {
+     "Text": "I help him plant.",
+     "Goto": "emb3-planting"
+    },
+    {
+     "Text": "I ask about the convoy, and what they took.",
+     "Goto": "emb3-orrintalk"
+    },
+    {
+     "Text": "I look at the hand-pump he is dragging. 'I can fix that.'",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "emb3-pump",
+      "Fail": "emb3-orrintalk",
+      "What": "look at the hand-pump he is dragging."
+     }
+    }
+   ]
+  },
+  "emb3-planting": {
+   "Text": [
+    "Side by side, you press seeds into the ash. They are the plain old kind, brown wheat, bean, a few strange squash. Orrin hums while he works. Halfway down the row he looks at you, sideways. \"Folk who plant are folk who stay,\" he says. \"You have the hands for it.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I finish the row, and ask my questions.",
+     "Goto": "emb3-orrintalk",
+     "Do": {
+      "xp": 25,
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "emb3-pump": {
+   "Text": [
+    "The pump is a mess of rust and old rubber. With a spare bit of scrap, a little oil and a good thump, you get it to cough. Brown water, then clear. Orrin stares. Then he laughs, a real laugh, and slaps your back. \"A tinker! I have a coat full of surprises for a tinker.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I take the pump's gift, and talk with him.",
+     "Goto": "emb3-orrintalk",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "seed-keepers": 1
+      },
+      "give": {
+       "Seeds": 1
+      }
+     }
+    }
+   ]
+  },
+  "emb3-orrintalk": {
+   "Text": [
+    "Orrin spits into the ash. \"They were not raiders. Raiders take. These were collectors. Every village, they ask for the seed-bins first. They weigh them. They test them. They take only certain seeds, the gold-eared wheat, the white bean. The rest they burn.\" He looks east. \"Whoever wants those seeds wants a harvest nobody else gets.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I ask which way they went.",
+     "Goto": "emb3-trail",
+     "Do": {
+      "flag": [
+       "emb3-knows-collect"
+      ]
+     }
+    },
+    {
+     "Text": "I ask what he is still keeping hidden.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "emb3-cache",
+      "Fail": "emb3-trail",
+      "What": "ask what he is still keeping hidden"
+     }
+    },
+    {
+     "Text": "I touch his shoulder, and listen to his fear.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "emb3-psion"
+    }
+   ]
+  },
+  "emb3-psion": {
+   "Text": [
+    "His fear has a shape. A tall white mast. A voice reading names off a list, tired and polite. And a place, under a dome, where the seeds go into little drawers and the drawers shut with a sigh. It isn't a memory. It is a rumor, carried from village to village, and you are the first to hear it whole."
+   ],
+   "Choices": [
+    {
+     "Text": "I step back, and let it settle.",
+     "Goto": "emb3-trail",
+     "Do": {
+      "xp": 50,
+      "flag": [
+       "emb3-psion-clue"
+      ]
+     }
+    }
+   ]
+  },
+  "emb3-cache": {
+   "Text": [
+    "Orrin glares, then sighs. He leads you to a tipped-over stove and pulls out a sack. Inside, seed. Gold-eared wheat, white beans, a dozen pods of something pale blue. \"They missed the stove. I'm giving you a handful. Bring them back when it's over. Or plant them yourself, that's fine too.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I take them with thanks.",
+     "Goto": "emb3-trail",
+     "Do": {
+      "give": {
+       "Seeds": 3
+      },
+      "xp": 50,
+      "rep": {
+       "seed-keepers": 2
+      },
+      "flag": [
+       "emb3-orrin-seeds"
+      ]
+     }
+    }
+   ]
+  },
+  "emb3-trail": {
+   "Text": [
+    "The trail leaves Cobb End on the east side, deep in ash, where the heavy wagons dug in. Past a split oak, you find the second village. Thornby Low sits in a bowl of hills, smoking. A loud sound comes from it. Voices, and the snap of cloth, and a man shouting orders in a high, brave voice."
+   ],
+   "Choices": [
+    {
+     "Text": "I creep up the hill to watch.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "emb3-thornby",
+      "Fail": "emb3-guard",
+      "What": "creep up the hill to watch"
+     }
+    },
+    {
+     "Text": "I walk down the middle of the road. They should see a Warden.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "emb3-guard"
+    },
+    {
+     "Text": "I loop around the ridge, and come in from behind.",
+     "Goto": "emb3-thornby"
+    }
+   ]
+  },
+  "emb3-guard": {
+   "Text": [
+    "A pale sash shows at the gate. Two rear-guards, left behind to finish the burning. They spot you at once, and the tallest drops his rifle to point. \"Walker. State your seed-business.\" He's polite, and that's worse. Behind him a barn burns slowly, as if it had all day."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "paleguard",
+        2
+       ]
+      ],
+      "Win": "emb3-thornby",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 100
+      }
+     }
+    },
+    {
+     "Text": "I stall them. 'Seed-business? I'm the auditor.'",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "emb3-thornby",
+      "Fail": "emb3-guard2",
+      "What": "stall them. 'Seed-business? I'm"
+     }
+    },
+    {
+     "Text": "I run back into the hills.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "emb3-thornby",
+      "Fail": "emb3-guard2",
+      "What": "run back into the hills"
+     }
+    }
+   ]
+  },
+  "emb3-guard2": {
+   "Text": [
+    "They don't buy it, or you don't get away. The whip cracks and the rifle swings. There's no talking now. The tall man says, \"Take her alive for the Syndic.\" You duck the first blow, and the barn behind him glows like a lantern."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "paleguard",
+        2
+       ]
+      ],
+      "Win": "emb3-thornby",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 75
+      }
+     }
+    }
+   ]
+  },
+  "emb3-thornby": {
+   "Text": [
+    "Thornby Low is quieter now. The guards are gone, or down. Hollow houses, a mill with its wheel broken, and a forge hut with a tin chimney still warm. In the square, a hand-painted sign has been hammered to a post. It reads: THE CLEAN LINE THANKS YOU FOR YOUR SEEDS. Someone has crossed out THANKS."
+   ],
+   "Choices": [
+    {
+     "Text": "I search the forge hut.",
+     "Goto": "emb3-forge"
+    },
+    {
+     "Text": "I search the mill.",
+     "Goto": "emb3-mill"
+    },
+    {
+     "Text": "I follow the faint blue light on the northern path.",
+     "Goto": "emb3-camp"
+    }
+   ]
+  },
+  "emb3-forge": {
+   "Text": [
+    "In the forge hut you find a lock-box bolted to the anvil. The convoy hit it, and failed. A steel lid, a tiny glowing panel. Inside, something hums. A smith's apprentice has chalked on the wall: DON'T OPEN. IT SINGS."
+   ],
+   "Choices": [
+    {
+     "Text": "I open it by brute force.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "emb3-forgeopen",
+      "Fail": "emb3-mill",
+      "What": "open it by brute force"
+     }
+    },
+    {
+     "Text": "I coax the panel awake.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "emb3-forgeopen",
+      "Fail": "emb3-mill",
+      "What": "coax the panel awake"
+     }
+    },
+    {
+     "Text": "I place my palm on the panel, and ask it, softly.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "emb3-forgeopen",
+     "Do": {
+      "flag": [
+       "emb3-machine-voice"
+      ]
+     }
+    }
+   ]
+  },
+  "emb3-forgeopen": {
+   "Text": [
+    "The lid falls open. Inside, a humming cylinder, no bigger than a cup, warm as bread. And a folded paper, written in a neat hand by someone who plainly believed in tidy lists. You pocket the cylinder, and read the paper by firelight."
+   ],
+   "Choices": [
+    {
+     "Text": "I read the paper.",
+     "Goto": "emb3-paper",
+     "Do": {
+      "give": {
+       "Humming cylinder": 1
+      },
+      "xp": 75
+     }
+    }
+   ]
+  },
+  "emb3-mill": {
+   "Text": [
+    "The mill is ruined, but the cellar under it is dry. A trapdoor, sealed with wax. Inside, a woman's coat, three tins of lamp oil, a spool of rope, and a pocketful of ammunition. Someone expected to leave in a hurry and never did. You take what is useful, and say a word for them."
+   ],
+   "Choices": [
+    {
+     "Text": "I climb out and look for the blue light.",
+     "Goto": "emb3-camp",
+     "Do": {
+      "give": {
+       "Rope": 1,
+       "Ammo": 3
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "emb3-paper": {
+   "Text": [
+    "It is a requisition list, signed Quartermaster Hesk, Clean Line of Limewash Gate. \"Seeds, gold-ear and white, forty bushels, to be delivered unburned. Bearer to leave villages in poor repair, per policy, to discourage independent harvest. Report to Syndic Vane at the Spire, in person.\" Policy. They burn villages by policy, so no one else can grow food."
+   ],
+   "Choices": [
+    {
+     "Text": "I fold the paper, and keep it safe.",
+     "Goto": "emb3-camp",
+     "Do": {
+      "flag": [
+       "emb3-has-policy"
+      ],
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "emb3-camp": {
+   "Text": [
+    "The blue light is a lantern on a pole. Under it, a camp of survivors, maybe forty, from three villages. Tents of sacking, a cookpot, a hand-lettered sign: HERE WE EAT. A tall woman in a stained apron meets you. \"Name's Hesper Dunn. I run this. Are you a thief, a soldier, or help?\""
+   ],
+   "Choices": [
+    {
+     "Text": "I say I'm help.",
+     "Goto": "emb3-hesper"
+    },
+    {
+     "Text": "I trade stories for stew, and learn who knows the roads.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "emb3-hesper",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I ask who needs a healer or a stitcher.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 12,
+      "Pass": "emb3-tent",
+      "Fail": "emb3-hesper",
+      "What": "ask who needs a healer or a stitcher"
+     }
+    }
+   ]
+  },
+  "emb3-tent": {
+   "Text": [
+    "A tent full of burned hands and bad coughs. You clean, and wrap, and tell people to drink only boiled water. A boy with a broken arm tries not to cry. You set it, and he does not. By the end, Hesper has put an extra bowl of stew in your hands without a word."
+   ],
+   "Choices": [
+    {
+     "Text": "I eat, and sit by the fire.",
+     "Goto": "emb3-hesper",
+     "Do": {
+      "xp": 75,
+      "rep": {
+       "seed-keepers": 1
+      },
+      "give": {
+       "Healing herbs": 1
+      }
+     }
+    }
+   ]
+  },
+  "emb3-hesper": {
+   "Text": [
+    "Hesper listens to everything you have seen on the road. She nods slowly. \"So it's not a raid. It's a plan.\" She taps the camp's sign. \"Forty of us. Some can fight. Some can plant. Most can't do either, yet. Tell me what you want to do, and the camp will do it. We owe you.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I tell her to hide the seeds, and wait for spring.",
+     "Goto": "emb3-hide",
+     "Do": {
+      "flag": [
+       "emb3-choice-hide"
+      ]
+     }
+    },
+    {
+     "Text": "I tell her to send word to Tallow Cross, and ask for help.",
+     "Goto": "emb3-word",
+     "Do": {
+      "flag": [
+       "emb3-choice-word"
+      ]
+     }
+    },
+    {
+     "Text": "I tell her I'll hit the convoy's rear, and take the seeds back.",
+     "Goto": "emb3-strike",
+     "Do": {
+      "flag": [
+       "emb3-choice-strike"
+      ]
+     }
+    }
+   ]
+  },
+  "emb3-hide": {
+   "Text": [
+    "\"Planting in the dark, and telling no one,\" Hesper says. \"We can do that. We've had practice.\" She sends two women to bury the sacks in the old cellar, and two men to hide the camp. You promise to come back with news. She grips your wrist. Her hands are rough, and warm."
+   ],
+   "Choices": [
+    {
+     "Text": "I leave them to their quiet work.",
+     "Goto": "emb3-night",
+     "Do": {
+      "rep": {
+       "seed-keepers": 2
+      },
+      "xp": 75
+     }
+    }
+   ]
+  },
+  "emb3-word": {
+   "Text": [
+    "Hesper writes a plea on a scrap of sacking, in big letters. She sends two fast riders to Tallow Cross, and a young woman on a donkey to the Lantern Inn. You add your name to it. The word will go fast, and loud. \"Let the whole road hear it,\" she says."
+   ],
+   "Choices": [
+    {
+     "Text": "I hope it travels quick.",
+     "Goto": "emb3-night",
+     "Do": {
+      "rep": {
+       "free-traders-league": 2
+      },
+      "xp": 75
+     }
+    }
+   ]
+  },
+  "emb3-strike": {
+   "Text": [
+    "Hesper's eyes narrow. \"Twelve of us, and a cart, will follow you at a distance. We'll show you where the wagons are staked.\" She hands you a charm made from wire and a button. \"For luck. And for the village.\" It isn't much. But you feel, for once, like someone else's good idea."
+   ],
+   "Choices": [
+    {
+     "Text": "I thank her, and sleep first.",
+     "Goto": "emb3-night",
+     "Do": {
+      "rep": {
+       "raider-clans": 1
+      },
+      "xp": 75,
+      "give": {
+       "Silver ring with a button": 1
+      }
+     }
+    }
+   ]
+  },
+  "emb3-night": {
+   "Text": [
+    "Night. The camp's fires ember down. Somewhere in the dark a bell rings, thin and quick, as if someone had struck a pot. Then a long, low note answers it. A shape moves between the tents, tall and square. A sentry drone, left behind, hunting the lights. It sweeps its beam across the cookpot."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "emb3-rest",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 100
+      }
+     }
+    },
+    {
+     "Text": "I slip behind it, and pop its power cell.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 14,
+      "Pass": "emb3-rest",
+      "Fail": "emb3-night2",
+      "What": "slip behind it, and pop its power cell"
+     }
+    },
+    {
+     "Text": "I step into its beam, and speak its old command code.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "emb3-rest",
+     "Do": {
+      "xp": 100,
+      "give": {
+       "Power cell": 1
+      }
+     }
+    }
+   ]
+  },
+  "emb3-night2": {
+   "Text": [
+    "The sentry hums and turns. Your trick has only made it angry. Its beam finds you, and a pale hot line crosses the dirt. Hesper's people duck inside their tents. It is all up to you."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "emb3-rest",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 75
+      }
+     }
+    }
+   ]
+  },
+  "emb3-rest": {
+   "Text": [
+    "The sentry lies still. A little girl peeks out from a tent and says, in a very small voice, \"Is it dead?\" You tell her it's resting. She decides this is the best news she's had all week. Hesper, grim and quiet, hands you a blanket. \"Sleep. Whatever comes, come tomorrow.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I sleep by the fire.",
+     "Rest": "long",
+     "Goto": "emb3-dawn"
+    }
+   ]
+  },
+  "emb3-dawn": {
+   "Text": [
+    "Dawn, red and thin. The camp stirs, and breakfast is thin porridge, shared round. Hesper walks you to the road. Behind you, forty people stand and watch. One by one, they raise a hand. East, the convoy. East, the Spire. The seeds are still not safe. But now the road is not alone."
+   ],
+   "Choices": [
+    {
+     "Text": "I raise a hand back, and go.",
+     "Goto": "act1-end",
+     "Do": {
+      "xp": 150,
+      "quest": {
+       "the-burned-villages": "done"
+      }
+     }
+    },
+    {
+     "Text": "I shoulder my pack, and march on with my head high.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "act1-end",
+     "Do": {
+      "xp": 150,
+      "quest": {
+       "the-burned-villages": "done"
+      }
+     }
+    }
+   ]
+  },
+  "rail-3-ticket": {
+   "Text": [
+    "The drone takes the scrap in two careful fingers. It holds it to its red eye for a long time. Then it punches a hole in it, very neatly, and hands it back.",
+    "\"Thank you for riding,\" it says, and folds itself back into its corner. Its cap stays on."
+   ],
+   "Choices": [
+    {
+     "Text": "Go through to the dining car.",
+     "Goto": "rail-4",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "rail-3-no": {
+   "Text": [
+    "The drone studies the scrap. \"This is a laundry list,\" it says, with great sadness, and its arm-gun swings up."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "rail-4",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  }
+ }
+}

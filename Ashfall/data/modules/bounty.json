@@ -1,0 +1,108 @@
+{
+  "Id": "bounty",
+  "Title": "A bounty",
+  "Scenes": {
+    "found": {
+      "Text": [
+        "The trail ends here. {bounty_text}",
+        "The notice in your pack says it plainly: {bounty_name}. Bring proof."
+      ],
+      "Choices": [
+        {
+          "Text": "Go in and finish the job.",
+          "Fight": {
+            "Bounty": true,
+            "Win": "paid",
+            "Lose": "hollow:clinic",
+            "Flee": "away"
+          }
+        },
+        {
+          "Text": "Watch them first, then strike when they settle.",
+          "Check": {
+            "Skill": "Stealth",
+            "Dc": 13,
+            "Pass": "ambush",
+            "Fail": "spotted",
+            "What": "creep up"
+          }
+        },
+        {
+          "Text": "Leave it. Not today.",
+          "Goto": "away"
+        }
+      ]
+    },
+    "ambush": {
+      "Text": [
+        "You wait in the ash until they settle. Then you move, quiet and quick, and the first blow lands before they know you are there."
+      ],
+      "Choices": [
+        {
+          "Text": "Strike!",
+          "Fight": {
+            "Bounty": true,
+            "Win": "paid",
+            "Lose": "hollow:clinic",
+            "Flee": "away"
+          },
+          "Do": {
+            "hp": 3
+          }
+        }
+      ]
+    },
+    "spotted": {
+      "Text": [
+        "A stone turns under your foot. Heads come up. So much for surprise."
+      ],
+      "Choices": [
+        {
+          "Text": "Fight!",
+          "Fight": {
+            "Bounty": true,
+            "Win": "paid",
+            "Lose": "hollow:clinic",
+            "Flee": "away"
+          }
+        }
+      ]
+    },
+    "paid": {
+      "Text": [
+        "It is done. You take what proof you can carry and start the long walk back to the Hollow, where the bounty board is waiting."
+      ],
+      "Choices": [
+        {
+          "Text": "Walk home and collect.  (1 to 3 days: you pick the route)",
+          "Travel": {
+            "To": "hollow:board",
+            "Days": 2,
+            "Terrain": "ruins"
+          },
+          "Do": {
+            "bountypay": 1
+          }
+        }
+      ]
+    },
+    "away": {
+      "Text": [
+        "You leave the quarry for someone else. The notice goes back on the board when you get home."
+      ],
+      "Choices": [
+        {
+          "Text": "Head home.  (1 to 3 days: you pick the route)",
+          "Travel": {
+            "To": "hollow:square",
+            "Days": 2,
+            "Terrain": "ruins"
+          },
+          "Do": {
+            "bountydrop": 1
+          }
+        }
+      ]
+    }
+  }
+}

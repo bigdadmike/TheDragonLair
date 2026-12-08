@@ -1,0 +1,275 @@
+{
+ "Prefix": "sfc",
+ "Title": "The Deck With No Case",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "sfc-c1-s01",
+   "Act": 0,
+   "Module": "sfc",
+   "Title": "The tune",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "The busker is where he always is, key clicks through a speaker, the pumps keeping time. People have stopped to listen.",
+    "Up close, the deck is not a deck.",
+    "It is a Tessellate interface board, pre-production, with the serial",
+    "filed off and a speaker soldered where the jack was.",
+    "sYn3rgy> That is a tier-3 interface being used as a drum. I am not sure whether to weep or applaud."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell him what it is.",
+     "Next": "sfc-c1-s02",
+     "Effects": {
+      "flags": [
+       "sfc-told"
+      ]
+     }
+    },
+    {
+     "Text": "Offer to buy it.",
+     "Next": "sfc-c1-s03",
+     "Effects": {
+      "flags": [
+       "sfc-offered"
+      ]
+     }
+    },
+    {
+     "Text": "Listen to the end and go.",
+     "Next": "sfc-c1-s05",
+     "Effects": {
+      "humanity": 2,
+      "flags": [
+       "sfc-listened",
+       "sfc-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "sfc-c1-s02",
+   "Act": 0,
+   "Module": "sfc",
+   "Title": "Told",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "BUSKER> I know what it is. Found it in a skip behind the Spires. It plays in tune. That is what it is now.",
+    "BUSKER> If you want to know where it came from, read it. I never did. I did not want it to stop being a drum."
+   ],
+   "Choices": [
+    {
+     "Text": "Read it, with his leave.",
+     "Next": "sfc-c1-s04",
+     "Effects": {
+      "flags": [
+       "sfc-reading"
+      ]
+     }
+    },
+    {
+     "Text": "Leave it a drum.",
+     "Next": "sfc-c1-s05",
+     "Effects": {
+      "humanity": 2,
+      "rep": {
+       "commons": 2
+      },
+      "flags": [
+       "sfc-listened",
+       "sfc-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 31
+  },
+  {
+   "Id": "sfc-c1-s03",
+   "Act": 0,
+   "Module": "sfc",
+   "Title": "Offered",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "BUSKER> Not for sale. Everything else I own is for sale. Not this.",
+    "sYn3rgy> He said no. Some things are not a negotiation. Go back and listen, or go."
+   ],
+   "Choices": [
+    {
+     "Text": "Listen instead.",
+     "Next": "sfc-c1-s05",
+     "Effects": {
+      "humanity": 1,
+      "flags": [
+       "sfc-listened",
+       "sfc-done"
+      ]
+     }
+    },
+    {
+     "Text": "Offer more.",
+     "Next": "sfc-c1-s05",
+     "Effects": {
+      "humanity": -2,
+      "rep": {
+       "commons": -2
+      },
+      "flags": [
+       "sfc-listened",
+       "sfc-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 39
+  },
+  {
+   "Id": "sfc-c1-s04",
+   "Act": 0,
+   "Module": "sfc",
+   "Title": "The board",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The board's firmware still boots. The last thing it did before the skip was fail a test called CONSENT_PROMPT_v0."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "sfc-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 47
+  },
+  {
+   "Id": "sfc-c1-s05",
+   "Act": 0,
+   "Module": "sfc",
+   "Title": "To the end",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The tune ends. The pumps keep going. He nods to nobody in particular and starts again."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 10
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 52
+  },
+  {
+   "Id": "sfc-c1-s06",
+   "Act": 0,
+   "Module": "sfc",
+   "Title": "v0",
+   "Chapter": 0,
+   "Trigger": "encounter-done:sfc-e01",
+   "Text": [
+    "The test log is short. CONSENT_PROMPT_v0: prompt shown; answer NO;",
+    "handler: none; result: FAIL. Then a date, and a skip.",
+    "sYn3rgy> Somebody built the question first and the answer never.",
+    "sYn3rgy> Then they threw it away and a man made it sing. Give it back to him."
+   ],
+   "Choices": [
+    {
+     "Text": "Give it back. Say nothing.",
+     "Next": "",
+     "Effects": {
+      "humanity": 2,
+      "xp": 15,
+      "rep": {
+       "commons": 3
+      },
+      "flags": [
+       "sfc-done",
+       "sfc-knows-v0"
+      ]
+     }
+    },
+    {
+     "Text": "Give it back. Tell him what it tried to ask.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "rep": {
+       "commons": 4
+      },
+      "flags": [
+       "sfc-done",
+       "sfc-knows-v0",
+       "sfc-told-him"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 58
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "sfc-e01",
+   "Reuse": "",
+   "Kind": "puzzle",
+   "Tier": "1",
+   "Ice": [],
+   "Objective": "read the board's last test log",
+   "Fail": {
+    "flags": [
+     "sfc-locked"
+    ]
+   },
+   "Reward": {
+    "xp": 25,
+    "flags": [
+     "sfc-read-it",
+     "sfc-consent-v0"
+    ]
+   },
+   "Note": "jackless; handshake length 3; the board is the drum and must not be damaged - a fail only locks it",
+   "Scene": "sfc-c1-s04",
+   "Line": 50
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

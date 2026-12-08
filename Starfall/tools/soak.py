@@ -1,0 +1,193 @@
+"""soak.py - bots play Starfall to shake out crashes and to measure the money. python -m tools.soak [games] [turns] [bot]
+Bots: random (anything legal), trader (buys cheap, flies to where it sells, pays the bank), merc (takes commissions and fights)."""
+import random
+import sys
+
+from starfall import game, sector, trade
+
+
+def pick(state, view, bot, R):
+    opts = view['Options']
+    cmds = [o['Cmd'] for o in opts]
+    if bot != 'random' and state['Screen'] == 'scene':
+        return cmds[0]
+    if bot == 'random' or state['Screen'] in ('create', 'scene'):
+        if state['Screen'] == 'create' and bot != 'random':          # Gandor 20:05 1: measure In the thick of it, the game's dice, the charted Tail
+            for want in ('style:thick', 'dice:game', 'tail:charted'):
+                if want in cmds:
+                    return want
+        if state['Screen'] == 'create' and bot != 'random' and 'ready:0' in cmds:
+            return {'trader': 'ready:0', 'merc': 'ready:1'}.get(bot, 'ready:2')
+        if state['Screen'] == 'create' and 'term' in cmds and len(state['Pc']['Terms']) < 3:
+            return 'term'
+        return R.choice(cmds)
+    if state['Screen'] == 'fight':
+        ship = state['Ship']
+        if 'launch' in cmds:
+            return 'launch'
+        if ship['Hp'] < ship['MaxHp'] * 0.5:
+            return 'run' if 'run' in cmds else ('open' if 'open' in cmds else 'yield')
+        if bot == 'trader':
+            return 'run' if 'run' in cmds else ('open' if 'open' in cmds else 'evade')
+        return 'close' if 'close' in cmds and state['Fight']['Band'] == 'long' else ('fire' if 'fire' in cmds else cmds[0])
+    if state['Screen'] in ('arrive', 'boarding'):
+        return cmds[0]
+    if state['Screen'] == 'portcard':                  # Gandor 18:15 4: a port card; the bots take the first answer (catch, pay, drink, talk)
+        return cmds[0]
+    if state['Screen'] == 'shark':                     # Gandor 18:00 4: bargain the cut while it can, then take his hand
+        return 'shark:cut' if 'shark:cut' in cmds else 'shark:yes'
+    if state['Screen'] == 'over':
+        return None
+    # port
+    here = sector.here(state)
+    sub = state.get('Sub', '')
+    ship = state['Ship']
+    pc = state['Pc']
+    if (pc.get('Picks') or pc.get('AbilityPicks')):
+        if sub != 'train':
+            return 'sub:train' if not sub else 'sub:'
+        if pc.get('AbilityPicks'):
+            return 'ability:INT'
+        want = 'Broker' if bot == 'trader' else 'Gunnery'
+        return 'train:' + want if 'train:' + want in cmds else [c for c in cmds if c.startswith('train:')][0]
+    if sub == 'train':
+        return 'sub:'
+    step = state.setdefault('_bot', {'Port': None, 'Done': []})
+    if step['Port'] != [state['At'], state['Day']]:
+        step.update({'Port': [state['At'], state['Day']], 'Done': []})
+    done = step['Done']
+    if 'yard' not in done:
+        if sub != 'yard':
+            return 'sub:yard' if not sub else 'sub:'
+        for c in ('repair', 'fuel', 'skim', 'advance'):
+            if c in cmds and c not in done and not (c == 'skim' and 'fuel' in done):
+                done.append(c)
+                return c
+        done.append('yard')
+        return 'sub:'
+    if 'trade' not in done and here['Pattern']:
+        if sub != 'trade':
+            return 'sub:trade' if not sub else 'sub:'
+        for c in cmds:
+            if c.startswith('sub:qty:sell:'):                     # SF-52: the how-many picker; the bot sells all it can
+                g = c.split(':')[3]
+                return 'sell:%s:%d' % (g, trade.can_sell(state, here, g))
+            if c.startswith('sell:') or (c.startswith('haggle:') and c not in done and ship['Cargo'].get(c[7:])):
+                if c.startswith('haggle:'):
+                    done.append(c)
+                return c
+        for g in sorted(ship['Cargo']):                    # SF-52's how-many picker took the sell:g:n buttons away; the
+            n = trade.can_sell(state, here, g) if ship['Cargo'].get(g) else 0   # command still works (NetRunner)
+            if n > 0:
+                return 'sell:%s:%d' % (g, n)
+        done.append('trade')
+    if bot == 'merc' and 'hall' not in done and here['Hall'] and not state.get('Job'):
+        if sub == 'hall':
+            done.append('hall')
+            tix = [c for c in cmds if c.startswith('sub:job:')]
+            if tix:
+                return R.choice(tix)
+        elif sub.startswith('job:'):
+            done.append('hall')
+            return 'sign:' + sub[4:]
+        else:
+            return 'sub:hall' if not sub else 'sub:'
+    if sub.startswith('job:'):
+        return 'sign:' + sub[4:] if not state.get('Job') else 'sub:'
+    # choose where to go, then buy for it
+    reach = sector.reach(state, ship['Span'])
+    t = state.get('Job')
+    best, plan = None, None
+    pot = potential(state)
+    top = max(pot, key=pot.get)
+    rich = state['Marks'] > 30000
+    for i, n in reach.items():
+        there = sector.get(state, i)
+        gain, good, lots = 0, None, 0
+        if here['Pattern'] and there['Pattern']:
+            for g in trade.GOODS:
+                if trade.sells(here, g) and trade.buys(there, g):
+                    most = min(trade.can_buy(state, here, g), there['Port'][g]['Room'])
+                    for k in range(1, most + 1):
+                        if trade.cost_of(state, here, g, k) > state['Marks'] - 1500:
+                            break
+                        d = trade.take_of(state, there, g, k) - trade.cost_of(state, here, g, k)
+                        if d > gain:
+                            gain, good, lots = d, g, k
+        score = gain + (300 if there['Pattern'] else -3000) - there['Danger'] * (400 if bot == 'trader' else 50) + R.randint(0, 200)
+        score += 0.5 * pot[i]                                   # what the next leg out of there could earn
+        if rich or gain < 800:
+            score -= 1500 * sector.distance(state, i, top)       # with a stake, or nothing here, head for the good loop
+        if t and i == t['Target']:
+            score += 100000
+        elif t:
+            score -= 400 * sector.distance(state, i, t['Target'])
+        if best is None or score > best[0]:
+            best, plan = (score, i), (good, lots)
+    if ship['Fuel'] < 1 or best is None:
+        return 'wait' if 'wait' in cmds else ('sub:' if sub else cmds[0])
+    if plan and plan[0] and 'bought' not in done:
+        if sub != 'trade':
+            return 'sub:trade' if not sub else 'sub:'
+        done.append('bought')
+        return 'buy:%s:%d' % plan
+    if sub != 'chart':
+        return 'sub:chart' if not sub else 'sub:'
+    return 'go:' + best[1]
+
+
+_POT = {}
+_TAIL = [None]
+
+
+def potential(state):
+    """What a full, well-funded hold could earn leaving each system for its best neighbour (pattern prices only)."""
+    tail = state['Sector'].get('Tail')
+    if _POT and _TAIL[0] == tail:                          # SF-34: a new Tail has its own lanes
+        return _POT
+    _POT.clear()
+    _TAIL[0] = tail
+    from starfall import core
+    for a in state['Sector']['Systems']:
+        best = 0
+        for j in a['Links']:
+            b = sector.get(state, j)
+            if not (a['Pattern'] and b['Pattern']):
+                continue
+            for g in trade.GOODS:
+                if trade.sells(a, g) and trade.buys(b, g):
+                    pa, pb = sector.pattern(a['Pattern']), sector.pattern(b['Pattern'])
+                    spread = trade.good(g)['Base'] * (pb['Buys'][g] - pa['Sells'][g] - 28) / 100.0 * 8
+                    best = max(best, spread - 400 * b['Danger'])
+        _POT[a['Id']] = best
+    return _POT
+
+
+def play(seed, turns, bot):
+    R = random.Random(seed)
+    state = game.new_game(seed)
+    for _ in range(turns):
+        view = game.view(state)
+        cmd = pick(state, view, bot, R)
+        if cmd is None:
+            break
+        game.command(state, cmd)
+    return state
+
+
+def main():
+    games = int(sys.argv[1]) if len(sys.argv) > 1 else 50
+    turns = int(sys.argv[2]) if len(sys.argv) > 2 else 600
+    for bot in ([sys.argv[3]] if len(sys.argv) > 3 else ['random', 'trader', 'merc']):
+        rows = [play(seed, turns, bot) for seed in range(1, games + 1)]
+        live = [s for s in rows if s.get('Ship')]
+        n = float(len(live) or 1)
+        print('%-7s %d games x %d turns: Trust took the ship %d (Selwood saved %d); avg day %d; avg marks %s; paper paid off %s avg; won %.1f, commissions %.1f, towed %.1f, rating %s' % (
+            bot, games, turns, sum(s['Screen'] == 'over' for s in rows), sum('selwood-bailout' in s.get('Flags', []) for s in rows), sum(s['Day'] for s in rows) // games, '{:,}'.format(int(sum(s['Marks'] for s in live) / n)),
+            '{:,}'.format(int(sum(400000 - s['Ship']['Balance'] for s in live) / n)), sum(s['Stats'].get('Wins', 0) for s in live) / n,
+            sum(s['Stats'].get('Jobs', 0) for s in live) / n, sum(s['Stats'].get('Towed', 0) for s in live) / n,
+            ''.join(sorted(__import__('starfall.commissions').commissions.rating(s) for s in live))[:40]))
+
+
+if __name__ == '__main__':
+    main()

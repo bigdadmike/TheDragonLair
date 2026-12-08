@@ -1,0 +1,189 @@
+{
+ "Prefix": "dre",
+ "Title": "Errata",
+ "MinAct": 2,
+ "Entry": "rank:commons>=Known",
+ "EntryRaw": "rank:commons>=Known",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "dre-c1-s01",
+   "Act": 0,
+   "Module": "dre",
+   "Title": "Page 212",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "Fid has the manual open on a dead server. Pages 211 and 213 are there. He is not happy.",
+    "FID> It goes from \"see overleaf\" to \"as shown above\". Somebody at Corvid has page 212. I want to read it.",
+    "sYn3rgy> He wants one page. I have known people start wars for less."
+   ],
+   "Choices": [
+    {
+     "Text": "Get the page.",
+     "Next": "dre-c1-s02",
+     "Effects": {
+      "flags": [
+       "dre-after-212"
+      ]
+     }
+    },
+    {
+     "Text": "Ask why it matters.",
+     "Next": "dre-c1-s02",
+     "Effects": {
+      "xp": 5,
+      "flags": [
+       "dre-after-212",
+       "dre-knows-why"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 17
+  },
+  {
+   "Id": "dre-c1-s02",
+   "Act": 0,
+   "Module": "dre",
+   "Title": "Corvid's document store",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The document store is at Dockside. Every file is a scan. Half of them are upside down."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "dre-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 27
+  },
+  {
+   "Id": "dre-c1-s03",
+   "Act": 0,
+   "Module": "dre",
+   "Title": "What page 212 says",
+   "Chapter": 0,
+   "Trigger": "encounter-done:dre-e01",
+   "Text": [
+    "Page 212 is a correction. The override in chapter 9 does not do what chapter 9 says. It never did.",
+    "FID> Every crane on the port has run the wrong procedure for ten years. And it worked. I need to sit down."
+   ],
+   "Choices": [
+    {
+     "Text": "Give Fid the page.",
+     "Next": "dre-c1-s04",
+     "Effects": {
+      "rep": {
+       "commons": 3
+      },
+      "flags": [
+       "dre-fid-has-it"
+      ]
+     }
+    },
+    {
+     "Text": "Send Corvid their own correction, unsigned.",
+     "Next": "dre-c1-s04",
+     "Effects": {
+      "rep": {
+       "corvid": 6,
+       "commons": -2
+      },
+      "flags": [
+       "dre-corvid-told"
+      ]
+     }
+    },
+    {
+     "Text": "Sell it to the Manifest. They work those cranes.",
+     "Next": "dre-c1-s04",
+     "Effects": {
+      "credits": 500,
+      "rep": {
+       "corvid": -3
+      },
+      "flags": [
+       "dre-manifest-has-it"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 32
+  },
+  {
+   "Id": "dre-c1-s04",
+   "Act": 0,
+   "Module": "dre",
+   "Title": "Overleaf",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Fid tapes a copy into the manual, between 211 and 213. He writes the date in the margin.",
+    "sYn3rgy> The manual is complete. He will find the next gap by morning."
+   ],
+   "Choices": [
+    {
+     "Text": "Done.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "flags": [
+       "dre-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 42
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "dre-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Barrier logic",
+    "Sentry phantom"
+   ],
+   "Objective": "find the scan of page 212",
+   "Fail": {
+    "heat": 1,
+    "flags": [
+     "dre-wrong-page"
+    ]
+   },
+   "Reward": {
+    "xp": 30,
+    "flags": [
+     "dre-has-212"
+    ]
+   },
+   "Note": "jackless, five nodes",
+   "Scene": "dre-c1-s02",
+   "Line": 30
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

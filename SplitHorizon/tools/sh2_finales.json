@@ -1,0 +1,179 @@
+{
+ "_about": "SH2 voice, batch 3 (Shakespeare, 2026-11-30): a heist as each act's finale. Five entries, acts 1 to 5. Each USES AN EXISTING crewjobs.json record (convoy, frontdoor, heist) so no new part or number is needed; Parts is copied here from that record only so a reader can see the shape. From is one of the five fixers. Line takes the same four fields as every crew-job Line. Brief is a short scene shown when the offer arrives or is taken (one line per role, all five covered, checked). Won and Blown are the two lines after. Each finale is hung on something the act's own story has just shown: the pawn shop, clause 19, the copy, the hunter list, the vault.",
+ "_needs_engine": [
+  "Today crewjobs.offer() sends the one 'heist' record on the first day of each act from act 3. To use these it picks the entry whose Act is the current act, takes Line and From from it, and shows Brief; acts 1 and 2 get a finale too, on the same once-an-act flag.",
+  "Won and Blown print after the debrief (the job's own win or fail).",
+  "Nothing else changes: parts, bonus, days and the heist achievement stay as they are."
+ ],
+ "_facts_to_check": [
+  "Act 1 Won says Marrow is in the ledger 'eleven times' and Act 2 Won says the index is 'four hundred names long'. Both are story numbers nobody rolls; Gandor rules them in or out.",
+  "Act 3 Won says the copy's wage is paid by Tessellate into an account at Brightwater. That follows clause 19 (approved security partners) but it is a new fact. Gandor.",
+  "Act 4: sYn3rgy says it is on the hunter list as SYSOP. New, small, and K3-consistent (SYSOP is the old name). Gandor."
+ ],
+ "Finales": [
+  {
+   "Act": 1,
+   "UsesJob": "convoy",
+   "From": "Mirelle",
+   "Title": "The Pawn Shop's Other Book",
+   "Line": "Finale: %(name)s, tier %(tier)d, %(pay)d cr, open to day %(due)d. The pawn shop you robbed keeps a second book, and it moves by van tonight. Drone, deck, drive.",
+   "Brief": [
+    "Mirelle does not text twice. This one she sends twice.",
+    "MIRELLE> The pawn shop you opened last week had a second ledger. Who really owns what in the Wash. It is being moved tonight.",
+    "MIRELLE> One van, one driver, one terminal bolted in the back. Marrow does not know I am asking you. Keep it that way.",
+    "[if role:rigger] It is a job for a drone and a wheel. For once the whole thing is shaped like you.",
+    "[if role:gun] One driver. You have never been so overqualified. Stay in the van and try to look bored.",
+    "[if role:mage] The route crosses the old well caps twice. You will feel them go by under the tyres.",
+    "[if role:face] There is nobody to talk to tonight. You ride along and learn what the others do when you are not there.",
+    "[if role:decker] The terminal is in a moving van. You have ninety seconds of signal each time it stops at a light.",
+    "sYn3rgy> That ledger and Marrow's bill for this deck were written in the same hand. It is in the scan."
+   ],
+   "Won": [
+    "The ledger is yours before the van reaches the bridge. Mirelle pays in full and asks for nothing else. That is new.",
+    "sYn3rgy> One book copied. Marrow is in it eleven times."
+   ],
+   "Blown": [
+    "The van makes the bridge with the book still in it. Mirelle's last text is one word: unfortunate.",
+    "sYn3rgy> They saw a drone. They did not see whose."
+   ],
+   "Parts": [
+    "scout",
+    "run",
+    "getaway"
+   ]
+  },
+  {
+   "Act": 2,
+   "UsesJob": "frontdoor",
+   "From": "Ozzie",
+   "Title": "Brightwater Fourteen, By The Front",
+   "Line": "Finale: %(name)s, tier %(tier)d, %(pay)d cr, open to day %(due)d. Brightwater 14 keeps the paper copy of clause 19 in a records room behind the desk. Talk in, clear the room, pull the index.",
+   "Brief": [
+    "Ozzie buys you a coffee, which Ozzie does not do.",
+    "OZZIE> You have read clause 19 on a screen. A screen can be changed by morning. The signed originals are paper, in a room behind the desk at Brightwater 14.",
+    "OZZIE> I have a client who will pay for the index to that room. I have a second client who will pay more. I have not told either about the other.",
+    "[if role:face] A clinic front desk at shift change. You have talked your way past worse with less.",
+    "[if role:gun] One guard, in the records room, sitting down. He will stand up when the door opens.",
+    "[if role:decker] The index is on a terminal that has never been on the Lattice. You will be plugging into the wall.",
+    "[if role:mage] The records room is in the basement. The floor down there hums like the monitor did.",
+    "[if role:rigger] You cannot fly indoors at a clinic. You hold the kerb and count the minutes.",
+    "sYn3rgy> A clinic that keeps its promises on paper has thought about who might edit them."
+   ],
+   "Won": [
+    "The index is four hundred names long. Yours is on it, with a date you were not there.",
+    "OZZIE> Both clients are happy. Neither should be. Pleasure."
+   ],
+   "Blown": [
+    "The desk has your face now, and the records room has a new lock by morning.",
+    "OZZIE> I told them it was not my people. They believed me, which should worry you."
+   ],
+   "Parts": [
+    "talk",
+    "fight",
+    "run"
+   ]
+  },
+  {
+   "Act": 3,
+   "UsesJob": "heist",
+   "From": "Odile",
+   "Title": "The Copy's Paymaster",
+   "Line": "Finale: %(name)s, tier %(tier)d, %(pay)d cr, open to day %(due)d. Somebody pays the runner who works your routes. The payroll is at %(name)s. All five of you, or do not come.",
+   "Brief": [
+    "Odile lays six photographs on the table like a hand of cards. Five are of your crew. The sixth is the building.",
+    "ODILE> Something is working your jobs with your habits. Things like that draw a wage. The wage is paid from this building.",
+    "ODILE> Drone first. Then I talk us past the desk. The crossing under the lobby wants warding, the payroll floor has a man on it, and the ledger is behind him.",
+    "[if role:decker] The payroll host is the kind you scan twice. Somebody on the other side knows that about you.",
+    "[if role:gun] The man on the payroll floor stands to the left of the door. You have seen that before, in a mirror.",
+    "[if role:mage] The crossing under that lobby is awake. Someone has been leaning on it from the other side.",
+    "[if role:face] Odile will do the desk if you let her. It is your name on the visitor log either way.",
+    "[if role:rigger] Six parts, one van. If any of them runs long, you are the one who decides how long is too long.",
+    "sYn3rgy> If the payroll has your handle on it twice, one of those is drawing your wage. That is all I can read from here."
+   ],
+   "Won": [
+    "The payroll has your handle on it twice. One line is paid by Marrow. The other is paid by Tessellate, weekly, to an account at Brightwater.",
+    "ODILE> So now you know who signs for it. Knowing is the cheap part."
+   ],
+   "Blown": [
+    "You are out, all five, with nothing. Somewhere a copy of you learns what you tried, and how.",
+    "ODILE> We do not get a second go at that building. I will find the wage another way."
+   ],
+   "Parts": [
+    "scout",
+    "talk",
+    "ward",
+    "fight",
+    "run",
+    "getaway"
+   ]
+  },
+  {
+   "Act": 4,
+   "UsesJob": "heist",
+   "From": "Sallow Jack",
+   "Title": "The Hunter List",
+   "Line": "Finale: %(name)s, tier %(tier)d, %(pay)d cr, open to day %(due)d. Tessellate's hunter list has your crew on it. The list lives at %(name)s. Go and take your names off, all five.",
+   "Brief": [
+    "Sallow Jack sends a photograph of a screen. It is a list. You are fourth. Sable is ninth.",
+    "SALLOW JACK> That is the hunter list. I get it a day late from a man who drinks. Tomorrow's will have your crew's faces.",
+    "SALLOW JACK> The master copy is in a Tessellate office that calls itself a records annex. It is not an annex and those are not records.",
+    "[if role:decker] You cannot delete the list. You can change five lines, if the others buy you the time.",
+    "[if role:gun] Tessellate floors are run by people who do your job for a wage. They will not be surprised to see you.",
+    "[if role:mage] They have a category for you now. Crossing readers. The ward on that lobby was put there to feel for you.",
+    "[if role:face] The desk at a hunter office has heard every story. Tell it a boring one.",
+    "[if role:rigger] They watch the sky over that building. You fly low or you do not fly.",
+    "sYn3rgy> There is a sixth name on that list that is not crew. It is mine. They spelled it SYSOP."
+   ],
+   "Won": [
+    "Five lines changed. For a week the hunters look for five people who do not exist.",
+    "SALLOW JACK> A week. Use it. Lists grow back."
+   ],
+   "Blown": [
+    "The list is updated before you are home. Your crew's faces are on it by morning, and good likenesses.",
+    "SALLOW JACK> I never sent you that picture. Stay off the docks a while."
+   ],
+   "Parts": [
+    "scout",
+    "talk",
+    "ward",
+    "fight",
+    "run",
+    "getaway"
+   ]
+  },
+  {
+   "Act": 5,
+   "UsesJob": "heist",
+   "From": "Mother Nine",
+   "Title": "The Key To The Floor",
+   "Line": "Finale: %(name)s, tier %(tier)d, %(pay)d cr, open to day %(due)d. The Continuity Vault opens for one maintenance window a month and the schedule is kept at %(name)s. Last job before the vault, darling.",
+   "Brief": [
+    "Mother Nine comes up out of the Undertow in person. Nobody at the stand has seen that happen.",
+    "MOTHER NINE> Darling. The vault you want has no door my people can find. It has a maintenance window. Once a month the floor is opened so a man can check it is still holding.",
+    "MOTHER NINE> The schedule is in a Brightwater facilities office. Dull building. Dull desk. A crossing under it that is not dull at all.",
+    "[if role:mage] You heard that crossing from the street. It is holding something, the way a hand holds a breath.",
+    "[if role:decker] A facilities host. Door schedules, lift logs, one calendar entry worth a city.",
+    "[if role:gun] The guard on that floor has not drawn in years. Tonight is a bad night for him to remember how.",
+    "[if role:face] Nobody lies to a facilities desk. That is why it will work once.",
+    "[if role:rigger] After this there is one more drive, to the vault, and you already know you are making it.",
+    "sYn3rgy> A window is a time and a place. With both, the vault is a system like any other. I have been in one before."
+   ],
+   "Won": [
+    "One calendar entry. A date, an hour, a door code that changes at midnight. The Remainder has been waiting years for someone to read it out.",
+    "MOTHER NINE> There. Now go and do the thing nobody is paying for."
+   ],
+   "Blown": [
+    "The window moves. It will open again next month, on a date you do not have.",
+    "MOTHER NINE> Then we do it the long way, darling. The vault will keep. It keeps everything."
+   ],
+   "Parts": [
+    "scout",
+    "talk",
+    "ward",
+    "fight",
+    "run",
+    "getaway"
+   ]
+  }
+ ]
+}

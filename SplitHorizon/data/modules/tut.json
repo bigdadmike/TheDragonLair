@@ -1,0 +1,526 @@
+{
+ "Prefix": "tut",
+ "Title": "FIRST LIGHT (the tutorial)",
+ "MinAct": 1,
+ "Entry": "",
+ "EntryRaw": "",
+ "Quest": false,
+ "Scenes": [
+  {
+   "Id": "tut-c1-s01",
+   "Act": 0,
+   "Module": "tut",
+   "Title": "FIRST LIGHT - Act One: The Counter",
+   "Chapter": 1,
+   "Trigger": "start",
+   "Text": [
+    "Auntie Volt's repair counter is two meters of scarred steel under a stairwell in the Commons. Every deck in the",
+    "district has been opened on it at least once. Yours is lying there now, still warm from the box it came in.",
+    "VOLT> Sit. No, the other stool. That one bites.",
+    "VOLT> I ran the net for nineteen years. I teach one kid a year how not to die in it. This year it is you.",
+    "VOLT> Three nights. The counter, the street, and then a little job of mine. Then you are on your own.",
+    "sYn3rgy> She has my vote. Mostly because she has a soldering iron and I have a casing."
+   ],
+   "Choices": [
+    {
+     "Text": "Sit down and listen.",
+     "Next": "tut-c1-s02",
+     "Effects": {
+      "companion": "VOLT> Good. Listening is the first program."
+     }
+    },
+    {
+     "Text": "\"I already know how a deck works.\"",
+     "Next": "tut-c1-s02",
+     "Effects": {
+      "companion": "VOLT> Everybody does, the first night. Sit anyway."
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 20
+  },
+  {
+   "Id": "tut-c1-s02",
+   "Act": 0,
+   "Module": "tut",
+   "Title": "Lesson one: who you are",
+   "Chapter": 1,
+   "Trigger": "",
+   "Text": [
+    "VOLT> Before the net, you. Pull up your sheet.",
+    "TUTOR> Type sheet, or open RUNNER > Dossier. Look at the attributes (base and modified), the skills, your level and",
+    "TUTOR> the life path you chose. Every roll in this game shows its numbers, and those numbers come from that page.",
+    "TUTOR> The level cap is 20. Every level is deck integrity, a skill point, and every few levels an attribute point."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 30
+  },
+  {
+   "Id": "tut-c1-s03",
+   "Act": 0,
+   "Module": "tut",
+   "Title": "Lesson two: the shop",
+   "Chapter": 1,
+   "Trigger": "did:sheet and flag:tut-c1-s02-seen",
+   "Text": [
+    "VOLT> That is you. Thin. Fixable. Now the deck.",
+    "VOLT> A deck is a box of programs. Breakers open ICE. Scanners read the map. The rest keep you alive.",
+    "VOLT> Here. Three hundred. Go buy something you think you need, and I will tell you if you were right.",
+    "TUTOR> Type shop to see the programs, then buy <name>. (CITY > Shop does the same with clicks.) DockMule is",
+    "TUTOR> cheap and halves copy time."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the money.",
+     "Next": "tut-c1-s04",
+     "Effects": {
+      "credits": 300
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 40
+  },
+  {
+   "Id": "tut-c1-s04",
+   "Act": 0,
+   "Module": "tut",
+   "Title": "Lesson three: memory",
+   "Chapter": 1,
+   "Trigger": "did:buy and flag:tut-c1-s03-seen",
+   "Text": [
+    "VOLT> Owned is not loaded. The deck only runs what fits in its memory.",
+    "TUTOR> load names everything you want in the deck at once: load RustKey TideGauge DockMule. Leave one out and it",
+    "TUTOR> comes out. The deck screen (DECK > Programs) shows memory used of memory max; a run only has what is loaded."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 50
+  },
+  {
+   "Id": "tut-c1-s05",
+   "Act": 0,
+   "Module": "tut",
+   "Title": "The practice box",
+   "Chapter": 1,
+   "Trigger": "did:load and flag:tut-c1-s04-seen",
+   "Text": [
+    "VOLT> Now you jack in. My practice box, on the counter. One Barrier, one file. Copy the file and get out.",
+    "VOLT> A Barrier is a circuit: the power has to run from one side to the other. Turn the tiles. Do not panic.",
+    "TUTOR> The job is on the board now: take it. In the run, scan first (it reads the nodes next to you), then run your",
+    "TUTOR> breaker at the Barrier: the CIRCUIT opens in the Lattice view. Click tiles to turn them. Then connect,",
+    "TUTOR> escalate, copy, jack out.",
+    "TUTOR> TRACE is a clock, ALARM makes everything slower. Every move says what it costs."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "tut-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 60
+  },
+  {
+   "Id": "tut-c1-s06",
+   "Act": 0,
+   "Module": "tut",
+   "Title": "Somebody else was here",
+   "Chapter": 1,
+   "Trigger": "encounter-done:tut-e01",
+   "Text": [
+    "VOLT> Huh.",
+    "She turns the practice box round so you can see the log. Your session. And, three days ago, someone else's.",
+    "The signature is a little smear of junk code at the end of every line, like fluff in a pocket.",
+    "VOLT> LINT. A scavenger. It rides on beginners' decks and copies whatever they touch, and sells it on a grey board.",
+    "VOLT> Nobody gets in my box. Somebody did.",
+    "sYn3rgy> I would like it noted that I did not do it."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Then we find it.\"",
+     "Next": "tut-c2-s01",
+     "Effects": {
+      "counters": {
+       "tut-resolve": 1
+      },
+      "companion": "VOLT> We. Fine. Tomorrow. Tonight you sleep."
+     }
+    },
+    {
+     "Text": "\"Is that my problem?\"",
+     "Next": "tut-c2-s01",
+     "Effects": {
+      "companion": "VOLT> It rode in on a beginner. You are a beginner. Yes."
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 80
+  },
+  {
+   "Id": "tut-c2-s01",
+   "Act": 0,
+   "Module": "tut",
+   "Title": "FIRST LIGHT - Act Two: The Street",
+   "Chapter": 2,
+   "Trigger": "",
+   "Text": [
+    "The next day the city is loud and wet and everything in it wants something from you.",
+    "VOLT> Your phone. Read it. Jobs come by text, offers come by text, and every morning the trade net sends you a",
+    "VOLT> summary.",
+    "TUTOR> Type phone (or the phone on the screen). phone <name> reads a thread; phone delete <name> clears it."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 90
+  },
+  {
+   "Id": "tut-c2-s02",
+   "Act": 0,
+   "Module": "tut",
+   "Title": "Lesson four: the trade net",
+   "Chapter": 2,
+   "Trigger": "did:phone and flag:tut-c2-s01-seen",
+   "Text": [
+    "VOLT> Runners who only run starve between jobs. Fifty markets on the net. Buy cheap here, sell dear there.",
+    "VOLT> Grey boards trade the stuff that gets you stopped. Not tonight.",
+    "TUTOR> Type goods, then goods sites, goods go <number> to connect to a market, and goods buy <good> <how many>",
+    "TUTOR> (goods buy synth-protein 2).",
+    "TUTOR> Your pockets hold six. A rented warehouse holds more. Prices drift every couple of hours; events push",
+    "TUTOR> them hard."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Spot me?\"",
+     "Next": "tut-c2-s03",
+     "Effects": {
+      "credits": 200,
+      "companion": "VOLT> Two hundred. I want it back with interest, or with gossip."
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 100
+  },
+  {
+   "Id": "tut-c2-s03",
+   "Act": 0,
+   "Module": "tut",
+   "Title": "Lesson five: chrome",
+   "Chapter": 2,
+   "Trigger": "did:goods:buy and flag:tut-c2-s02-seen",
+   "Text": [
+    "VOLT> Now the meat. Chips, plugins and a neural processor to run them. Attributes are what you are; chrome is",
+    "VOLT> what you bolt on.",
+    "TUTOR> Type chrome to see attributes base and modified, the processor and the sockets. chrome shop lists what",
+    "TUTOR> is for sale.",
+    "TUTOR> A socket only takes its own colour. Fill every socket on a processor or deck and you get its bonus."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 110
+  },
+  {
+   "Id": "tut-c2-s04",
+   "Act": 0,
+   "Module": "tut",
+   "Title": "Lesson six: the people",
+   "Chapter": 2,
+   "Trigger": "did:chrome and flag:tut-c2-s03-seen",
+   "Text": [
+    "VOLT> You will not do this alone forever. A Gun for the guards, a Fixer for the deals, a Mage if you are brave.",
+    "VOLT> They level up, they buy their own gear with their own money, and they have opinions about you.",
+    "TUTOR> Type crew to see your crew (the bar and the clinic is where you meet them). Every sheet is in the dossier."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 120
+  },
+  {
+   "Id": "tut-c2-s05",
+   "Act": 0,
+   "Module": "tut",
+   "Title": "A trail",
+   "Chapter": 2,
+   "Trigger": "did:crew and flag:tut-c2-s04-seen",
+   "Text": [
+    "VOLT> LINT sold my practice log on a grey board last night. The buyer left a crumb: a courier relay in the Commons.",
+    "VOLT> The relay has a Sentry and a Tracer on it. And somebody has strung a tripwire across the middle.",
+    "VOLT> Scan before you step. A scan rolls to find traps; a found tripwire can be disarmed. That is a minefield",
+    "VOLT> of its own.",
+    "TUTOR> A Sentry is a BREACH: pick codes from the lit line to fill the buffer. A Tracer is a WAVE: tune your",
+    "TUTOR> carrier onto theirs.",
+    "TUTOR> Scanner then Breaker on the same node is a COMBO (LOCK-ON): a bonus, or a hint in a puzzle."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "tut-e02",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 130
+  },
+  {
+   "Id": "tut-c2-s06",
+   "Act": 0,
+   "Module": "tut",
+   "Title": "Where LINT sleeps",
+   "Chapter": 2,
+   "Trigger": "encounter-done:tut-e02",
+   "Text": [
+    "The relay gives up a name: LINT does not sell from a board. It lives in one. A dead escrow node on the Glass Floor,",
+    "running on somebody's forgotten account, guarded by an Attack ICE and something darker.",
+    "VOLT> Black ICE. It does not hurt the deck. It hurts you.",
+    "VOLT> Tomorrow night you go in. I will be on the line."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I will be ready.\"",
+     "Next": "tut-c3-s01",
+     "Effects": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "\"Why not you?\"",
+     "Next": "tut-c3-s01",
+     "Effects": {
+      "companion": "VOLT> Because I taught it to hide from me. Long story. Ask me after."
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 150
+  },
+  {
+   "Id": "tut-c3-s01",
+   "Act": 0,
+   "Module": "tut",
+   "Title": "FIRST LIGHT - Act Three: LINT",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "VOLT> Last lesson before the last job. The odds.",
+    "VOLT> Every roll you make shows itself: the d20, what it added, what it needed. Learn to read them and you stop",
+    "VOLT> guessing.",
+    "TUTOR> dice on shows every roll (dice off hides them). difficulty shows the level you play at; it can change on",
+    "TUTOR> the board.",
+    "TUTOR> An Attack ICE is a MINEFIELD: probe cells, read the numbers, clear a lane. A kill-switch hits your deck.",
+    "TUTOR> Black ICE is the CODE: four or five symbols, and the pegs tell you how close you are. Load a Shield if",
+    "TUTOR> you have one.",
+    "VOLT> The escrow node is on your board. Go get my log back."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "tut-e03",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 160
+  },
+  {
+   "Id": "tut-c3-s02",
+   "Act": 0,
+   "Module": "tut",
+   "Title": "Fluff in a pocket",
+   "Chapter": 3,
+   "Trigger": "encounter-done:tut-e03",
+   "Text": [
+    "LINT is small. That is the first surprise. A scavenger program the size of a utility, curled up in the escrow node",
+    "on a nest of stolen logs, beginners' passwords, half a recipe for synth-protein, and Auntie Volt's practice file.",
+    "LINT> do not delete. lint is useful. lint only keeps.",
+    "VOLT> ...I wrote that. Nineteen years ago. A sniffer that picked up what other people dropped. I lost it.",
+    "VOLT> It has been picking things up ever since."
+   ],
+   "Choices": [
+    {
+     "Text": "Delete it. Some things should stay lost.",
+     "Next": "tut-c3-s03",
+     "Effects": {
+      "xp": 200,
+      "flags": [
+       "tut-deleted",
+       "tut-done"
+      ],
+      "humanity": -1,
+      "companion": "VOLT> Clean. That is a runner's answer. Not the only one."
+     }
+    },
+    {
+     "Text": "Give it back to Volt.",
+     "Next": "tut-c3-s03",
+     "Effects": {
+      "rep": {
+       "commons": 3
+      },
+      "credits": 300,
+      "flags": [
+       "tut-returned",
+       "tut-done"
+      ],
+      "companion": "VOLT> ...thank you. I will teach it some manners. Or it will teach me."
+     }
+    },
+    {
+     "Text": "Keep it. A sniffer that finds dropped things could be useful.",
+     "Next": "tut-c3-s03",
+     "Effects": {
+      "program": "scn-2",
+      "flags": [
+       "tut-kept",
+       "tut-done"
+      ],
+      "heat": 1,
+      "companion": "VOLT> Hm. Then it is yours. Feed it, and do not let it near my box."
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 180
+  },
+  {
+   "Id": "tut-c3-s03",
+   "Act": 0,
+   "Module": "tut",
+   "Title": "On your own",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "VOLT> That is three nights. You know the counter, the street and the net. You know what the numbers mean.",
+    "VOLT> The rest the city teaches, and it charges more than I do.",
+    "VOLT> One more thing. Board jobs are contracts. Bargain the terms before you take one: pay, a clean-run bonus,",
+    "VOLT> salvage, an advance. And keep what the jobs leave behind; some of it is worth more than the pay.",
+    "TUTOR> City > Contracts (or terms) bargains; City > Stash (or stash) holds the tech loot. help contracts explains it.",
+    "TUTOR> FIRST LIGHT is done. The story goes on from the board. help tutorial, help netrunning and help difficulty",
+    "TUTOR> are there when you need them. Good luck, runner."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 190
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "tut-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Barrier logic"
+   ],
+   "Objective": "copy Volt's practice file",
+   "Fail": {
+    "companion": "VOLT> Again. The box does not mind. I do, a little."
+   },
+   "Reward": {
+    "credits": 150,
+    "xp": 100,
+    "companion": "VOLT> Not bad. Now look at the access log."
+   },
+   "Note": "Volt's practice box: a deck on a counter, one Barrier",
+   "Scene": "tut-c1-s05",
+   "Line": 70
+  },
+  {
+   "Id": "tut-e02",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Sentry",
+    "Tracer"
+   ],
+   "Objective": "read who bought the log off the relay",
+   "Fail": {
+    "companion": "VOLT> The relay will still be there tomorrow. So will the trace. Mind it."
+   },
+   "Reward": {
+    "credits": 250,
+    "xp": 200,
+    "flags": [
+     "tut-trail"
+    ]
+   },
+   "Note": "a courier relay; traps",
+   "Scene": "tut-c2-s05",
+   "Line": 140
+  },
+  {
+   "Id": "tut-e03",
+   "Reuse": "",
+   "Kind": "boss",
+   "Tier": "2",
+   "Ice": [
+    "Attack"
+   ],
+   "Objective": "corner LINT in the dead escrow node",
+   "Fail": {
+    "companion": "VOLT> It bit you. It does that. Patch up and go back; it cannot move house that fast."
+   },
+   "Reward": {
+    "credits": 400,
+    "xp": 300,
+    "flags": [
+     "tut-cornered"
+    ]
+   },
+   "Note": "a dead escrow account on the Glass Floor",
+   "Scene": "tut-c3-s01",
+   "Line": 170
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": "",
+ "Problems": [],
+ "MinLevel": 1
+}

@@ -1,0 +1,192 @@
+[
+ {
+  "Id": "bar-1",
+  "Name": "Clay Tile",
+  "Type": "Barrier",
+  "Tier": 1,
+  "Strength": 2,
+  "Damage": 0,
+  "Description": "Blocks the way in until it is broken.",
+  "Protocol": "logic"
+ },
+ {
+  "Id": "bar-2",
+  "Name": "Granite Slab",
+  "Type": "Barrier",
+  "Tier": 2,
+  "Strength": 4,
+  "Damage": 0,
+  "Description": "Blocks the way in until it is broken.",
+  "Protocol": "brute"
+ },
+ {
+  "Id": "bar-3",
+  "Name": "Obsidian Face",
+  "Type": "Barrier",
+  "Tier": 3,
+  "Strength": 6,
+  "Damage": 0,
+  "Description": "Blocks the way in until it is broken.",
+  "Protocol": "phantom"
+ },
+ {
+  "Id": "bar-4",
+  "Name": "Bedrock",
+  "Type": "Barrier",
+  "Tier": 4,
+  "Strength": 8,
+  "Damage": 0,
+  "Description": "Blocks the way in until it is broken.",
+  "Protocol": "brute"
+ },
+ {
+  "Id": "sen-1",
+  "Name": "Oil Lamp",
+  "Type": "Sentry",
+  "Tier": 1,
+  "Strength": 2,
+  "Damage": 0,
+  "Description": "Watches its node and raises the alarm.",
+  "Protocol": "logic"
+ },
+ {
+  "Id": "sen-2",
+  "Name": "Arc Light",
+  "Type": "Sentry",
+  "Tier": 2,
+  "Strength": 4,
+  "Damage": 0,
+  "Description": "Watches its node and raises the alarm.",
+  "Protocol": "phantom"
+ },
+ {
+  "Id": "sen-3",
+  "Name": "Search Beam",
+  "Type": "Sentry",
+  "Tier": 3,
+  "Strength": 6,
+  "Damage": 0,
+  "Description": "Watches its node and raises the alarm.",
+  "Protocol": "brute"
+ },
+ {
+  "Id": "sen-4",
+  "Name": "Floodlight",
+  "Type": "Sentry",
+  "Tier": 4,
+  "Strength": 8,
+  "Damage": 0,
+  "Description": "Watches its node and raises the alarm.",
+  "Protocol": "logic"
+ },
+ {
+  "Id": "atk-1",
+  "Name": "Chisel",
+  "Type": "Attack",
+  "Tier": 1,
+  "Strength": 2,
+  "Damage": 1,
+  "Description": "Hits your deck when you walk in or fumble a break.",
+  "Protocol": "brute"
+ },
+ {
+  "Id": "atk-2",
+  "Name": "Hammer",
+  "Type": "Attack",
+  "Tier": 2,
+  "Strength": 4,
+  "Damage": 2,
+  "Description": "Hits your deck when you walk in or fumble a break.",
+  "Protocol": "logic"
+ },
+ {
+  "Id": "atk-3",
+  "Name": "Sledge",
+  "Type": "Attack",
+  "Tier": 3,
+  "Strength": 6,
+  "Damage": 3,
+  "Description": "Hits your deck when you walk in or fumble a break.",
+  "Protocol": "phantom"
+ },
+ {
+  "Id": "atk-4",
+  "Name": "Pile Driver",
+  "Type": "Attack",
+  "Tier": 4,
+  "Strength": 8,
+  "Damage": 4,
+  "Description": "Hits your deck when you walk in or fumble a break.",
+  "Protocol": "logic"
+ },
+ {
+  "Id": "trc-1",
+  "Name": "Stopwatch",
+  "Type": "Tracer",
+  "Tier": 1,
+  "Strength": 2,
+  "Damage": 0,
+  "Description": "Speeds the trace while it is active on your node.",
+  "Protocol": "phantom"
+ },
+ {
+  "Id": "trc-2",
+  "Name": "Metronome",
+  "Type": "Tracer",
+  "Tier": 2,
+  "Strength": 4,
+  "Damage": 0,
+  "Description": "Speeds the trace while it is active on your node.",
+  "Protocol": "logic"
+ },
+ {
+  "Id": "trc-3",
+  "Name": "Chronograph",
+  "Type": "Tracer",
+  "Tier": 3,
+  "Strength": 6,
+  "Damage": 0,
+  "Description": "Speeds the trace while it is active on your node.",
+  "Protocol": "brute"
+ },
+ {
+  "Id": "trc-4",
+  "Name": "Atomic Clock",
+  "Type": "Tracer",
+  "Tier": 4,
+  "Strength": 8,
+  "Damage": 0,
+  "Description": "Speeds the trace while it is active on your node.",
+  "Protocol": "phantom"
+ },
+ {
+  "Id": "blk-1",
+  "Name": "Undertow",
+  "Type": "Black",
+  "Tier": 2,
+  "Strength": 4,
+  "Damage": 2,
+  "Description": "Hurts the runner, not the deck. The clinic knows the name.",
+  "Protocol": "logic"
+ },
+ {
+  "Id": "blk-2",
+  "Name": "Riptide",
+  "Type": "Black",
+  "Tier": 3,
+  "Strength": 6,
+  "Damage": 3,
+  "Description": "Hurts the runner, not the deck. The clinic knows the name.",
+  "Protocol": "phantom"
+ },
+ {
+  "Id": "blk-3",
+  "Name": "Maelstrom",
+  "Type": "Black",
+  "Tier": 4,
+  "Strength": 8,
+  "Damage": 4,
+  "Description": "Hurts the runner, not the deck. The clinic knows the name.",
+  "Protocol": "brute"
+ }
+]

@@ -1,0 +1,5320 @@
+{
+ "Abilities": [
+  "STR",
+  "DEX",
+  "CON",
+  "INT",
+  "WIS",
+  "CHA"
+ ],
+ "Skills": {
+  "Athletics": "STR",
+  "Stealth": "DEX",
+  "Driving": "DEX",
+  "Survival": "WIS",
+  "Perception": "WIS",
+  "Beastcraft": "WIS",
+  "Medicine": "WIS",
+  "Scavenge": "INT",
+  "Tech": "INT",
+  "Lore": "INT",
+  "Persuade": "CHA",
+  "Intimidate": "CHA"
+ },
+ "Origins": [
+  {
+   "Id": "pure",
+   "Name": "Unchanged human",
+   "Mutations": {
+    "physical": 0,
+    "mental": 0
+   },
+   "Speed": 30,
+   "Traits": [
+    "Untouched: advantage on saves against radiation.",
+    "Old blood: +1 to two abilities of your choice.",
+    "Learned: one extra skill."
+   ],
+   "Bonus": {
+    "free_ability": 2,
+    "extra_skill": 1,
+    "rad_adv": true
+   },
+   "Pitch": "Your line never took the Glow. Some call you lucky; some call you a museum piece."
+  },
+  {
+   "Id": "changed",
+   "Name": "Changed human",
+   "Mutations": {
+    "physical": 1,
+    "mental": 1
+   },
+   "Speed": 30,
+   "Traits": [
+    "The Change: one physical and one mental mutation."
+   ],
+   "Bonus": {},
+   "Pitch": "Human enough to trade with, strange enough to be remembered. The Glow wrote on you twice."
+  },
+  {
+   "Id": "beast",
+   "Name": "Uplifted beast",
+   "Mutations": {
+    "physical": 1,
+    "mental": 0
+   },
+   "Speed": 30,
+   "Traits": [
+    "Stock gift (twelve stocks: hound, bear, raptor, hare, rat, cat, crow, turtle, boar, bat, otter, goat).",
+    "Natural weapons: claws, teeth or hooves, 1d6."
+   ],
+   "Bonus": {
+    "natural": {
+     "Name": "Claws and teeth",
+     "Dice": "1d6",
+     "Abil": "STR"
+    }
+   },
+   "Stocks": [
+    {
+     "Id": "hound",
+     "Name": "Hound",
+     "Gift": "Keen nose: advantage on Perception by smell; +2 Survival.",
+     "Bonus": {
+      "skill": {
+       "Survival": 2
+      },
+      "adv": [
+       "Perception"
+      ]
+     }
+    },
+    {
+     "Id": "bear",
+     "Name": "Bear",
+     "Gift": "Big: +2 STR (max 20) and +1 HP per level.",
+     "Bonus": {
+      "abil": {
+       "STR": 2
+      },
+      "hp_per_level": 1
+     }
+    },
+    {
+     "Id": "raptor",
+     "Name": "Raptor",
+     "Gift": "Hollow bones: glide 30 ft from any height, +2 Perception by sight.",
+     "Bonus": {
+      "skill": {
+       "Perception": 2
+      }
+     }
+    },
+    {
+     "Id": "hare",
+     "Name": "Hare",
+     "Gift": "Bolt: speed 40 ft; advantage on initiative.",
+     "Bonus": {
+      "speed": 10,
+      "init_adv": true
+     }
+    },
+    {
+     "Id": "rat",
+     "Name": "Rat",
+     "Gift": "Survivor: advantage on saves against poison and disease; +2 Scavenge.",
+     "Bonus": {
+      "skill": {
+       "Scavenge": 2
+      }
+     }
+    },
+    {
+     "Id": "cat",
+     "Name": "Cat",
+     "Gift": "Silent paws: +2 Stealth, +2 initiative, and you always land on your feet.",
+     "Bonus": {
+      "skill": {
+       "Stealth": 2
+      },
+      "init": 2
+     }
+    },
+    {
+     "Id": "crow",
+     "Name": "Crow",
+     "Gift": "Clever and nosy: +2 Lore and +2 Scavenge; shiny Old World things call to you.",
+     "Bonus": {
+      "skill": {
+       "Lore": 2,
+       "Scavenge": 2
+      }
+     }
+    },
+    {
+     "Id": "turtle",
+     "Name": "Turtle",
+     "Gift": "Shell: +1 AC, and you can hold your breath for an hour.",
+     "Bonus": {
+      "ac": 1,
+      "swim": 20
+     }
+    },
+    {
+     "Id": "boar",
+     "Name": "Boar",
+     "Gift": "Tusks and temper: +1 to melee reach and damage tricks, +2 Intimidate.",
+     "Bonus": {
+      "melee_bonus": 1,
+      "skill": {
+       "Intimidate": 2
+      }
+     }
+    },
+    {
+     "Id": "bat",
+     "Name": "Bat",
+     "Gift": "Echo-sense: advantage on Perception in the dark; +1 Stealth.",
+     "Bonus": {
+      "adv": [
+       "Perception"
+      ],
+      "skill": {
+       "Stealth": 1
+      }
+     }
+    },
+    {
+     "Id": "otter",
+     "Name": "Otter",
+     "Gift": "River-born: swim 30 ft, +2 Athletics, and you never drop what you're holding in water.",
+     "Bonus": {
+      "swim": 30,
+      "skill": {
+       "Athletics": 2
+      }
+     }
+    },
+    {
+     "Id": "goat",
+     "Name": "Goat",
+     "Gift": "Iron stomach and sure feet: resist poison; advantage on Athletics to climb.",
+     "Bonus": {
+      "resist": [
+       "poison"
+      ],
+      "adv": [
+       "Athletics"
+      ]
+     }
+    }
+   ],
+   "Pitch": "Your grandmother's grandmother was a beast. You walk upright, talk back, and still trust your nose over anyone's word."
+  },
+  {
+   "Id": "root",
+   "Name": "Rootfolk",
+   "Mutations": {
+    "physical": 0,
+    "mental": 1
+   },
+   "Speed": 25,
+   "Traits": [
+    "Photosynthesis: you need half the food when you get sunlight.",
+    "Bark skin: +1 AC.",
+    "Kindling: fire damage against you is doubled."
+   ],
+   "Bonus": {
+    "ac": 1,
+    "vuln": [
+     "fire"
+    ]
+   },
+   "Pitch": "A walking garden with opinions. You remember the seasons the way others remember names."
+  },
+  {
+   "Id": "machine",
+   "Name": "Woken machine",
+   "Mutations": {
+    "physical": 0,
+    "mental": 0
+   },
+   "Speed": 30,
+   "Traits": [
+    "Built: immune to radiation and poison; you never get Sick.",
+    "Two system modules (picked at creation).",
+    "Power cell: you need one cell a day; without one you are Sick 1.",
+    "Repair, not medicine: Tech heals you, Medicine does not."
+   ],
+   "Bonus": {
+    "rad_immune": true,
+    "modules": 2
+   },
+   "Pitch": "You were built to serve a world that ended. One day you noticed you were somebody."
+  }
+ ],
+ "Modules": [
+  {
+   "Id": "plating",
+   "Name": "Armor plating",
+   "Text": "+2 AC.",
+   "Bonus": {
+    "ac": 2
+   }
+  },
+  {
+   "Id": "optics",
+   "Name": "Night optics",
+   "Text": "See in darkness 60 ft; +2 Perception.",
+   "Bonus": {
+    "skill": {
+     "Perception": 2
+    }
+   }
+  },
+  {
+   "Id": "toolarm",
+   "Name": "Tool arm",
+   "Text": "+2 Tech; advantage on the tech puzzle hint roll.",
+   "Bonus": {
+    "skill": {
+     "Tech": 2
+    },
+    "hint_adv": true
+   }
+  },
+  {
+   "Id": "speaker",
+   "Name": "Voice synth",
+   "Text": "+2 Persuade; perfect mimicry of any voice you have heard.",
+   "Bonus": {
+    "skill": {
+     "Persuade": 2
+    }
+   }
+  },
+  {
+   "Id": "arc",
+   "Name": "Arc emitter",
+   "Text": "A built-in weapon: 1d8 lightning, range 30 ft, uses DEX.",
+   "Bonus": {
+    "natural": {
+     "Name": "Arc emitter",
+     "Dice": "1d8",
+     "Abil": "DEX",
+     "Type": "lightning",
+     "Range": 30
+    }
+   }
+  },
+  {
+   "Id": "treads",
+   "Name": "Treads",
+   "Text": "+10 ft speed; you can't be knocked Prone.",
+   "Bonus": {
+    "speed": 10
+   }
+  }
+ ],
+ "Roles": [
+  {
+   "Id": "tinker",
+   "Name": "Tinker",
+   "Key": [
+    "INT"
+   ],
+   "HitDie": 8,
+   "Saves": [
+    "INT",
+    "DEX"
+   ],
+   "Skills": 2,
+   "SkillList": [
+    "Tech",
+    "Scavenge",
+    "Lore",
+    "Perception",
+    "Driving",
+    "Medicine"
+   ],
+   "Feature": "Jury-rig: advantage on the tech puzzle hint roll; once per rest, fix a broken item.",
+   "Gear": [
+    "Pipe pistol",
+    "Leather scraps",
+    "Toolkit"
+   ],
+   "Pitch": "If it hums, you can make it sing. If it sparks, you can probably make it stop."
+  },
+  {
+   "Id": "psion",
+   "Name": "Psion",
+   "Key": [
+    "WIS",
+    "CHA"
+   ],
+   "HitDie": 8,
+   "Saves": [
+    "WIS",
+    "CHA"
+   ],
+   "Skills": 2,
+   "SkillList": [
+    "Lore",
+    "Perception",
+    "Persuade",
+    "Intimidate",
+    "Medicine",
+    "Survival"
+   ],
+   "Feature": "Psi points: level + WIS mod per long rest. Spend 1 to add 1d6 to a mental power, or to force a reroll of a save against you.",
+   "Gear": [
+    "Walking staff",
+    "Padded coat",
+    "Focus stone"
+   ],
+   "Pitch": "The Glow changed minds as well as bodies. Yours listens to things that are not speaking."
+  },
+  {
+   "Id": "warden",
+   "Name": "Warden",
+   "Key": [
+    "STR",
+    "DEX"
+   ],
+   "HitDie": 10,
+   "Saves": [
+    "STR",
+    "CON"
+   ],
+   "Skills": 2,
+   "SkillList": [
+    "Athletics",
+    "Intimidate",
+    "Survival",
+    "Perception",
+    "Medicine",
+    "Stealth"
+   ],
+   "Feature": "Second Wind (heal 1d10 + level, once per rest); two attacks at level 5.",
+   "Gear": [
+    "Machete",
+    "Scrap mail",
+    "Pipe rifle"
+   ],
+   "Pitch": "Someone has to stand at the gate. You are the reason the gate is still standing."
+  },
+  {
+   "Id": "speaker",
+   "Name": "Speaker",
+   "Key": [
+    "CHA"
+   ],
+   "HitDie": 8,
+   "Saves": [
+    "CHA",
+    "WIS"
+   ],
+   "Skills": 3,
+   "SkillList": [
+    "Persuade",
+    "Intimidate",
+    "Lore",
+    "Perception",
+    "Survival",
+    "Beastcraft"
+   ],
+   "Feature": "Silver tongue: better barter prices; once per fight, try to end it with words (Persuade vs the leader's WIS save).",
+   "Gear": [
+    "Knife",
+    "Traveler's coat",
+    "Trade goods"
+   ],
+   "Pitch": "Every fight you talk your way out of is a fight you win. You keep score in favors."
+  },
+  {
+   "Id": "rover",
+   "Name": "Rover",
+   "Key": [
+    "DEX",
+    "WIS"
+   ],
+   "HitDie": 10,
+   "Saves": [
+    "DEX",
+    "WIS"
+   ],
+   "Skills": 3,
+   "SkillList": [
+    "Survival",
+    "Stealth",
+    "Driving",
+    "Beastcraft",
+    "Perception",
+    "Athletics"
+   ],
+   "Feature": "Trailwise: you spot travel encounters first (advantage on Perception on the road); a beast companion at level 3.",
+   "Gear": [
+    "Hunting bow",
+    "Leather scraps",
+    "Snare kit"
+   ],
+   "Pitch": "Maps are lies told by dead people. You read the land instead."
+  }
+ ],
+ "Backgrounds": [
+  {
+   "Id": "vault",
+   "Name": "Vault-born",
+   "Skills": [
+    "Tech",
+    "Lore"
+   ],
+   "Goods": {
+    "Purge tab": 1,
+    "Power cell": 1
+   },
+   "Pitch": "You grew up under a mountain with clean air and old rules. The door opened last week."
+  },
+  {
+   "Id": "scavver",
+   "Name": "Scavver",
+   "Skills": [
+    "Scavenge",
+    "Stealth"
+   ],
+   "Goods": {
+    "Scrap": 10,
+    "Rope": 1
+   },
+   "Pitch": "You know which ruins still bite and which ones only growl."
+  },
+  {
+   "Id": "caravan",
+   "Name": "Caravan hand",
+   "Skills": [
+    "Driving",
+    "Persuade"
+   ],
+   "Goods": {
+    "Water": 6,
+    "Scrap": 5
+   },
+   "Pitch": "You walked the trade roads beside the wagons and learned every price twice."
+  },
+  {
+   "Id": "tribe",
+   "Name": "Tribe-raised",
+   "Skills": [
+    "Survival",
+    "Beastcraft"
+   ],
+   "Goods": {
+    "Jerky": 4,
+    "Healing herbs": 2
+   },
+   "Pitch": "Your people never trusted walls. You know which plants heal and which ones watch you."
+  },
+  {
+   "Id": "enclave",
+   "Name": "Enclave cadet",
+   "Skills": [
+    "Athletics",
+    "Intimidate"
+   ],
+   "Goods": {
+    "Ammo": 12,
+    "Ration bar": 2
+   },
+   "Pitch": "You drilled behind high walls until you asked one question too many."
+  },
+  {
+   "Id": "pit",
+   "Name": "Pit fighter",
+   "Skills": [
+    "Athletics",
+    "Intimidate"
+   ],
+   "Goods": {
+    "Stim": 1,
+    "Scrap": 6
+   },
+   "Pitch": "The crowd chanted your name. You left before they chanted someone else's."
+  },
+  {
+   "Id": "seed",
+   "Name": "Seed-keeper",
+   "Skills": [
+    "Medicine",
+    "Survival"
+   ],
+   "Goods": {
+    "Seeds": 3,
+    "Healing herbs": 3
+   },
+   "Pitch": "You carry the old world's gardens in a pouch of seeds, and you mean to plant them."
+  },
+  {
+   "Id": "wanderer",
+   "Name": "Wanderer",
+   "Skills": [
+    "Perception",
+    "Persuade"
+   ],
+   "Goods": {
+    "Water": 4,
+    "Map scrap": 1
+   },
+   "Pitch": "You have no home, which means every road is the way home."
+  }
+ ],
+ "Mutations": [
+  {
+   "Id": "p1",
+   "Kind": "physical",
+   "Roll": 1,
+   "Name": "Laser eyes",
+   "Power": "Power: a 2d6 fire beam, range 60 ft, DEX to hit, 3 uses per rest.",
+   "Quirk": "Your eyes glow in the dark: Stealth -1.",
+   "Bonus": {
+    "power": {
+     "Name": "Laser eyes",
+     "Uses": 3,
+     "Dice": "2d6",
+     "Abil": "DEX",
+     "Type": "fire",
+     "Range": 60
+    }
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Stealth": -1
+    }
+   }
+  },
+  {
+   "Id": "p2",
+   "Kind": "physical",
+   "Roll": 2,
+   "Name": "Chitin plates",
+   "Power": "+2 AC.",
+   "Quirk": "You crunch when you sit down.",
+   "Bonus": {
+    "ac": 2
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p3",
+   "Kind": "physical",
+   "Roll": 3,
+   "Name": "Extra arms",
+   "Power": "Advantage on Athletics to climb or grapple; carry a shield and two-handed weapon.",
+   "Quirk": "Shirts are a problem.",
+   "Bonus": {
+    "adv": [
+     "Athletics"
+    ]
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p4",
+   "Kind": "physical",
+   "Roll": 4,
+   "Name": "Quills",
+   "Power": "Anyone who hits you in melee takes 1d4 piercing.",
+   "Quirk": "Hugs are out of the question.",
+   "Bonus": {
+    "thorns": "1d4"
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p5",
+   "Kind": "physical",
+   "Roll": 5,
+   "Name": "Gills",
+   "Power": "Breathe water; swim speed 30 ft.",
+   "Quirk": "Your skin itches when dry; drink twice the water.",
+   "Bonus": {
+    "swim": 30
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p6",
+   "Kind": "physical",
+   "Roll": 6,
+   "Name": "Spring legs",
+   "Power": "Jump 20 ft; speed +10 ft.",
+   "Quirk": "You bounce when you are nervous.",
+   "Bonus": {
+    "speed": 10
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p7",
+   "Kind": "physical",
+   "Roll": 7,
+   "Name": "Dense bones",
+   "Power": "+1 HP per level; advantage against being knocked Prone.",
+   "Quirk": "You sink in water.",
+   "Bonus": {
+    "hp_per_level": 1
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p8",
+   "Kind": "physical",
+   "Roll": 8,
+   "Name": "Glow skin",
+   "Power": "Shed light 20 ft at will; advantage on saves against radiation.",
+   "Quirk": "You can't turn it fully off. Stealth -1.",
+   "Bonus": {
+    "rad_adv": true
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Stealth": -1
+    }
+   }
+  },
+  {
+   "Id": "p9",
+   "Kind": "physical",
+   "Roll": 9,
+   "Name": "Acid spit",
+   "Power": "Power: a 1d8 acid spit, range 20 ft, CON to hit, 4 uses per rest.",
+   "Quirk": "Everything you drink tastes of pennies.",
+   "Bonus": {
+    "power": {
+     "Name": "Acid spit",
+     "Uses": 4,
+     "Dice": "1d8",
+     "Abil": "CON",
+     "Type": "acid",
+     "Range": 20
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p10",
+   "Kind": "physical",
+   "Roll": 10,
+   "Name": "Fast healing",
+   "Power": "Regain 1 HP at the start of each of your turns while above 0 HP, in a fight.",
+   "Quirk": "You eat like two people.",
+   "Bonus": {
+    "regen": 1
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p11",
+   "Kind": "physical",
+   "Roll": 11,
+   "Name": "Thick hide",
+   "Power": "Resistance to cold; +1 AC.",
+   "Quirk": "You can't wear fitted armor (scrap only).",
+   "Bonus": {
+    "ac": 1,
+    "resist": [
+     "cold"
+    ]
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p12",
+   "Kind": "physical",
+   "Roll": 12,
+   "Name": "Night eyes",
+   "Power": "See in darkness 60 ft; +2 Perception.",
+   "Quirk": "Bright light: disadvantage on Perception at noon.",
+   "Bonus": {
+    "skill": {
+     "Perception": 2
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p13",
+   "Kind": "physical",
+   "Roll": 13,
+   "Name": "Long reach",
+   "Power": "Your melee attacks reach 10 ft; +1 to melee hits.",
+   "Quirk": "Doorways hate you.",
+   "Bonus": {
+    "melee_bonus": 1
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p14",
+   "Kind": "physical",
+   "Roll": 14,
+   "Name": "Sticky pads",
+   "Power": "Climb walls and ceilings at full speed; +2 Athletics.",
+   "Quirk": "You leave prints everywhere. Stealth -1.",
+   "Bonus": {
+    "skill": {
+     "Athletics": 2,
+     "Stealth": -1
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p15",
+   "Kind": "physical",
+   "Roll": 15,
+   "Name": "Rad sponge",
+   "Power": "Immune to rads from Glow 1-2 zones; power: drain 10 rads to heal 1d8 once per rest.",
+   "Quirk": "Geiger counters scream near you.",
+   "Bonus": {
+    "rad_low_immune": true
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p16",
+   "Kind": "physical",
+   "Roll": 16,
+   "Name": "Venom fangs",
+   "Power": "Your bite: 1d6 + 1d4 poison, STR.",
+   "Quirk": "You lisp.",
+   "Bonus": {
+    "natural": {
+     "Name": "Venom fangs",
+     "Dice": "1d6+1d4",
+     "Abil": "STR",
+     "Type": "poison"
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p17",
+   "Kind": "physical",
+   "Roll": 17,
+   "Name": "Elastic body",
+   "Power": "Squeeze through any gap a hand wide; advantage to escape grapples.",
+   "Quirk": "You get tangled in your own limbs on a natural 1.",
+   "Bonus": {
+    "adv": [
+     "Stealth"
+    ]
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p18",
+   "Kind": "physical",
+   "Roll": 18,
+   "Name": "Twin hearts",
+   "Power": "Advantage on death saves; +1 CON (max 20).",
+   "Quirk": "Your pulse is loud enough to hear.",
+   "Bonus": {
+    "abil": {
+     "CON": 1
+    },
+    "death_adv": true
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p19",
+   "Kind": "physical",
+   "Roll": 19,
+   "Name": "Spore cloud",
+   "Power": "Power: a cloud 10 ft round, CON save DC 8+prof+CON or Poisoned for a round, 2 uses per rest.",
+   "Quirk": "You sneeze spores when startled.",
+   "Bonus": {
+    "power": {
+     "Name": "Spore cloud",
+     "Uses": 2,
+     "Save": "CON",
+     "Abil": "CON",
+     "Text": "Foes nearby: CON save or Poisoned (they miss a turn's attack)."
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p20",
+   "Kind": "physical",
+   "Roll": 20,
+   "Name": "Mirror scales",
+   "Power": "Resistance to fire from beams; +2 Persuade (you are beautiful).",
+   "Quirk": "Vanity: you stop at every reflective surface.",
+   "Bonus": {
+    "resist": [
+     "fire"
+    ],
+    "skill": {
+     "Persuade": 2
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m1",
+   "Kind": "mental",
+   "Roll": 1,
+   "Name": "Mind blast",
+   "Power": "Power: 2d6 psychic to one foe in 60 ft, WIS save halves, 3 uses per rest.",
+   "Quirk": "Headaches: after using it, -1 to your next d20 test.",
+   "Bonus": {
+    "power": {
+     "Name": "Mind blast",
+     "Uses": 3,
+     "Dice": "2d6",
+     "Save": "WIS",
+     "Abil": "WIS",
+     "Type": "psychic",
+     "Range": 60
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m2",
+   "Kind": "mental",
+   "Roll": 2,
+   "Name": "Danger sense",
+   "Power": "Advantage on initiative; you can't be surprised.",
+   "Quirk": "You flinch at loud noises.",
+   "Bonus": {
+    "init_adv": true
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m3",
+   "Kind": "mental",
+   "Roll": 3,
+   "Name": "Telekinesis",
+   "Power": "Move an object up to 50 lb within 30 ft; +2 Tech for fiddly work.",
+   "Quirk": "Small things float when you dream.",
+   "Bonus": {
+    "skill": {
+     "Tech": 2
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m4",
+   "Kind": "mental",
+   "Roll": 4,
+   "Name": "Empathy",
+   "Power": "Advantage on Persuade and on reading lies (Perception).",
+   "Quirk": "You feel everyone's bad day.",
+   "Bonus": {
+    "adv": [
+     "Persuade"
+    ]
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m5",
+   "Kind": "mental",
+   "Roll": 5,
+   "Name": "Beast tongue",
+   "Power": "Talk to animals and uplifted beasts; +2 Beastcraft.",
+   "Quirk": "Animals ask you for favors.",
+   "Bonus": {
+    "skill": {
+     "Beastcraft": 2
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m6",
+   "Kind": "mental",
+   "Roll": 6,
+   "Name": "Machine whisper",
+   "Power": "Old World machines may answer you: +3 Tech, and the tech puzzle starts with one symbol shown.",
+   "Quirk": "Radios mutter your name.",
+   "Bonus": {
+    "skill": {
+     "Tech": 3
+    },
+    "puzzle_hint": 1
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m7",
+   "Kind": "mental",
+   "Roll": 7,
+   "Name": "Precognition",
+   "Power": "Once per rest, reroll any d20 after you see it.",
+   "Quirk": "You answer questions before they are asked.",
+   "Bonus": {
+    "reroll": 1
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m8",
+   "Kind": "mental",
+   "Roll": 8,
+   "Name": "Mental shield",
+   "Power": "Advantage on WIS and CHA saves; immune to being Charmed.",
+   "Quirk": "You come across as distant: -1 Persuade.",
+   "Bonus": {
+    "save_adv": [
+     "WIS",
+     "CHA"
+    ]
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Persuade": -1
+    }
+   }
+  },
+  {
+   "Id": "m9",
+   "Kind": "mental",
+   "Roll": 9,
+   "Name": "Heal touch",
+   "Power": "Power: heal 1d8 + WIS to a creature you touch, 3 uses per rest.",
+   "Quirk": "You feel the wound you healed for an hour.",
+   "Bonus": {
+    "power": {
+     "Name": "Heal touch",
+     "Uses": 3,
+     "Heal": "1d8",
+     "Abil": "WIS",
+     "Text": "Heal an ally you touch."
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m10",
+   "Kind": "mental",
+   "Roll": 10,
+   "Name": "Fear pulse",
+   "Power": "Power: foes within 20 ft make a WIS save or are Frightened (disadvantage on attacks) for a round, 2 uses per rest.",
+   "Quirk": "Children cry when you walk in.",
+   "Bonus": {
+    "power": {
+     "Name": "Fear pulse",
+     "Uses": 2,
+     "Save": "WIS",
+     "Abil": "WIS",
+     "Text": "Nearby foes: WIS save or Frightened (disadvantage on attacks this round)."
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m11",
+   "Kind": "mental",
+   "Roll": 11,
+   "Name": "Photographic memory",
+   "Power": "+2 Lore; you never get lost on a road you have walked.",
+   "Quirk": "You can't forget the bad things either.",
+   "Bonus": {
+    "skill": {
+     "Lore": 2
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m12",
+   "Kind": "mental",
+   "Roll": 12,
+   "Name": "Dowsing",
+   "Power": "Find water and buried things: +2 Survival and +2 Scavenge.",
+   "Quirk": "Your hands twitch near pipes.",
+   "Bonus": {
+    "skill": {
+     "Survival": 2,
+     "Scavenge": 2
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m13",
+   "Kind": "mental",
+   "Roll": 13,
+   "Name": "Mind link",
+   "Power": "Talk mind to mind with allies within 1 mile; your party gets +1 initiative.",
+   "Quirk": "Other people's dreams leak into yours.",
+   "Bonus": {
+    "party_init": 1
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m14",
+   "Kind": "mental",
+   "Roll": 14,
+   "Name": "Luck field",
+   "Power": "Once per rest, give an ally a reroll on a d20 they just rolled.",
+   "Quirk": "Cards always come up odd around you.",
+   "Bonus": {
+    "ally_reroll": 1
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m15",
+   "Kind": "mental",
+   "Roll": 15,
+   "Name": "Iron will",
+   "Power": "+1 WIS (max 20); advantage on saves against fear.",
+   "Quirk": "Stubborn: you never back down from a dare.",
+   "Bonus": {
+    "abil": {
+     "WIS": 1
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m16",
+   "Kind": "mental",
+   "Roll": 16,
+   "Name": "Static aura",
+   "Power": "Anyone who hits you in melee takes 1d6 lightning.",
+   "Quirk": "Your hair stands on end; metal sticks to you.",
+   "Bonus": {
+    "thorns": "1d6"
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m17",
+   "Kind": "mental",
+   "Roll": 17,
+   "Name": "Silver voice",
+   "Power": "+2 Persuade and +2 Intimidate.",
+   "Quirk": "You can't whisper: Stealth -1.",
+   "Bonus": {
+    "skill": {
+     "Persuade": 2,
+     "Intimidate": 2
+    }
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Stealth": -1
+    }
+   }
+  },
+  {
+   "Id": "m18",
+   "Kind": "mental",
+   "Roll": 18,
+   "Name": "Mind's eye",
+   "Power": "Once per rest, see a place you know as if you stood there for a minute.",
+   "Quirk": "You sleepwalk.",
+   "Bonus": {
+    "skill": {
+     "Perception": 1
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m19",
+   "Kind": "mental",
+   "Roll": 19,
+   "Name": "Quick thinker",
+   "Power": "+1 INT (max 20); +2 initiative.",
+   "Quirk": "You finish other people's sentences, wrong.",
+   "Bonus": {
+    "abil": {
+     "INT": 1
+    },
+    "init": 2
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m20",
+   "Kind": "mental",
+   "Roll": 20,
+   "Name": "Glow speaker",
+   "Power": "Sense radiation levels without a counter; +2 to rad saves.",
+   "Quirk": "You hear the Glow singing. It is not a nice song.",
+   "Bonus": {
+    "rad_save": 2
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p21",
+   "Kind": "physical",
+   "Roll": 21,
+   "Name": "Eel organ",
+   "Power": "Power: a 2d6 lightning jolt, range 15 ft, DEX to hit, 3 uses per rest.",
+   "Quirk": "A coil of electric muscle along your ribs. Doorknobs, handshakes and wet boots all bite back: Tech -1.",
+   "Bonus": {
+    "power": {
+     "Name": "Eel organ",
+     "Uses": 3,
+     "Dice": "2d6",
+     "Abil": "DEX",
+     "Type": "lightning",
+     "Range": 15
+    }
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Tech": -1
+    }
+   }
+  },
+  {
+   "Id": "p22",
+   "Kind": "physical",
+   "Roll": 22,
+   "Name": "Chameleon skin",
+   "Power": "Your skin ripples to match what is behind you: Stealth +3.",
+   "Quirk": "It also matches wallpaper, upholstery and your date's dress, at the worst moments: Persuade -1.",
+   "Bonus": {
+    "skill": {
+     "Stealth": 3
+    }
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Persuade": -1
+    }
+   }
+  },
+  {
+   "Id": "p23",
+   "Kind": "physical",
+   "Roll": 23,
+   "Name": "Echo voice",
+   "Power": "Power: your voice rebounds from every wall. Foes nearby: WIS save or stand dazed by the din. 2 uses per rest.",
+   "Quirk": "Everything you say comes back a half-second later, whispers included: Stealth -1.",
+   "Bonus": {
+    "power": {
+     "Name": "Echo voice",
+     "Uses": 2,
+     "Save": "WIS",
+     "Abil": "CHA",
+     "Text": "Foes nearby: WIS save or lose their next action, dazed by the echoes."
+    }
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Stealth": -1
+    }
+   }
+  },
+  {
+   "Id": "p24",
+   "Kind": "physical",
+   "Roll": 24,
+   "Name": "Magnet hands",
+   "Power": "Your palms pull at metal: Scavenge +2, and advantage on Athletics when climbing steel.",
+   "Quirk": "Cutlery, keys and loose bolts leap to your hands uninvited: Tech -1.",
+   "Bonus": {
+    "skill": {
+     "Scavenge": 2
+    },
+    "adv": [
+     "Athletics"
+    ]
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Tech": -1
+    }
+   }
+  },
+  {
+   "Id": "p25",
+   "Kind": "physical",
+   "Roll": 25,
+   "Name": "Second mouth",
+   "Power": "A toothy mouth opens in your shoulder: a natural 1d8 bite that uses STR.",
+   "Quirk": "It mutters opinions, mostly rude: Persuade -1.",
+   "Bonus": {
+    "natural": {
+     "Name": "Shoulder bite",
+     "Dice": "1d8",
+     "Abil": "STR",
+     "Type": "piercing"
+    }
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Persuade": -1
+    }
+   }
+  },
+  {
+   "Id": "p26",
+   "Kind": "physical",
+   "Roll": 26,
+   "Name": "Leaf skin",
+   "Power": "Green leaves feed on the sun: regain 1 hit point at the start of each of your turns.",
+   "Quirk": "You sulk, droop and wilt when kept indoors. Bugs love you.",
+   "Bonus": {
+    "regen": 1
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p27",
+   "Kind": "physical",
+   "Roll": 27,
+   "Name": "Bark plating",
+   "Power": "Ridged bark covers your back and arms: +1 AC and +1 hit point per level.",
+   "Quirk": "Woodpeckers follow you and termites hold meetings: Stealth -1.",
+   "Bonus": {
+    "ac": 1,
+    "hp_per_level": 1
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Stealth": -1
+    }
+   }
+  },
+  {
+   "Id": "p28",
+   "Kind": "physical",
+   "Roll": 28,
+   "Name": "Dish ears",
+   "Power": "Huge, swivelling ears: Perception +2 and +1 initiative.",
+   "Quirk": "Loud noises make you wince and swear in public.",
+   "Bonus": {
+    "skill": {
+     "Perception": 2
+    },
+    "init": 1
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p29",
+   "Kind": "physical",
+   "Roll": 29,
+   "Name": "Frog tongue",
+   "Power": "Power: a sticky 1d8 tongue lash, range 15 ft, DEX to hit, 3 uses per rest. It can snatch small items.",
+   "Quirk": "You snap at flies without meaning to: Persuade -1.",
+   "Bonus": {
+    "power": {
+     "Name": "Frog tongue",
+     "Uses": 3,
+     "Dice": "1d8",
+     "Abil": "DEX",
+     "Type": "bludgeoning",
+     "Range": 15
+    }
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Persuade": -1
+    }
+   }
+  },
+  {
+   "Id": "p30",
+   "Kind": "physical",
+   "Roll": 30,
+   "Name": "Moth wings",
+   "Power": "Dusty, short wings give a gliding hop: +10 speed and advantage on Athletics when jumping.",
+   "Quirk": "Any lamp, torch or glowing sign pulls you toward it: Stealth -1.",
+   "Bonus": {
+    "speed": 10,
+    "adv": [
+     "Athletics"
+    ]
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Stealth": -1
+    }
+   }
+  },
+  {
+   "Id": "p31",
+   "Kind": "physical",
+   "Roll": 31,
+   "Name": "Ink gland",
+   "Power": "Power: spray a blinding cloud. Foes nearby: DEX save or blinded for a round. 2 uses per rest.",
+   "Quirk": "You squirt ink when startled, and it will not wash out.",
+   "Bonus": {
+    "power": {
+     "Name": "Ink gland",
+     "Uses": 2,
+     "Save": "DEX",
+     "Abil": "CON",
+     "Text": "Foes nearby: DEX save or be blinded for one round."
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p32",
+   "Kind": "physical",
+   "Roll": 32,
+   "Name": "Ember belly",
+   "Power": "Power: breathe a 2d8 gout of fire, range 15 ft, CON to hit, 2 uses per rest. You resist fire.",
+   "Quirk": "You burp smoke and singe your bedroll: Stealth -1.",
+   "Bonus": {
+    "power": {
+     "Name": "Ember belly",
+     "Uses": 2,
+     "Dice": "2d8",
+     "Abil": "CON",
+     "Type": "fire",
+     "Range": 15
+    },
+    "resist": [
+     "fire"
+    ]
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Stealth": -1
+    }
+   }
+  },
+  {
+   "Id": "p33",
+   "Kind": "physical",
+   "Roll": 33,
+   "Name": "Hoard pouch",
+   "Power": "A skin pouch on your belly senses useful junk: Scavenge +3.",
+   "Quirk": "It hoards things on its own, including your friends' socks.",
+   "Bonus": {
+    "skill": {
+     "Scavenge": 3
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p34",
+   "Kind": "physical",
+   "Roll": 34,
+   "Name": "Lizard blood",
+   "Power": "Cold green blood laughs at toxins: you resist poison.",
+   "Quirk": "You are slow to wake and slow in the cold: -1 initiative.",
+   "Bonus": {
+    "resist": [
+     "poison"
+    ]
+   },
+   "QuirkBonus": {
+    "init": -1
+   }
+  },
+  {
+   "Id": "p35",
+   "Kind": "physical",
+   "Roll": 35,
+   "Name": "Sonar clicks",
+   "Power": "You click your tongue and hear shapes: Perception +2 and +1 initiative.",
+   "Quirk": "You click when nervous, which is always: Stealth -1.",
+   "Bonus": {
+    "skill": {
+     "Perception": 2
+    },
+    "init": 1
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Stealth": -1
+    }
+   }
+  },
+  {
+   "Id": "p36",
+   "Kind": "physical",
+   "Roll": 36,
+   "Name": "Glow-feeder",
+   "Power": "Power: drink in nearby glow to heal 1d8 hit points, 2 uses per rest.",
+   "Quirk": "You hunger for glowing things and lick them when nobody is looking: -1 to rad saves.",
+   "Bonus": {
+    "power": {
+     "Name": "Glow-feeder",
+     "Uses": 2,
+     "Heal": "1d8",
+     "Abil": "CON",
+     "Text": "Soak in radiance or glowing light and regain hit points."
+    }
+   },
+   "QuirkBonus": {
+    "rad_save": -1
+   }
+  },
+  {
+   "Id": "p37",
+   "Kind": "physical",
+   "Roll": 37,
+   "Name": "Silk spinner",
+   "Power": "Power: shoot sticky silk. Foes nearby: DEX save or be bound. 2 uses per rest.",
+   "Quirk": "Silk leaks from your wrists when you are excited: Tech -1.",
+   "Bonus": {
+    "power": {
+     "Name": "Silk spinner",
+     "Uses": 2,
+     "Save": "DEX",
+     "Abil": "DEX",
+     "Text": "Foes in range: DEX save or be stuck fast in silk."
+    }
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Tech": -1
+    }
+   }
+  },
+  {
+   "Id": "p38",
+   "Kind": "physical",
+   "Roll": 38,
+   "Name": "Hump reserve",
+   "Power": "A fatty hump stores water and life: +1 hit point per level, and advantage on Survival.",
+   "Quirk": "You are always thirsty and your hat does not fit.",
+   "Bonus": {
+    "hp_per_level": 1,
+    "adv": [
+     "Survival"
+    ]
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "p39",
+   "Kind": "physical",
+   "Roll": 39,
+   "Name": "Antler rack",
+   "Power": "Bony antlers: a natural 1d10 gore using STR, and +1 to melee damage.",
+   "Quirk": "Doorways and low ceilings hate you: Stealth -1.",
+   "Bonus": {
+    "natural": {
+     "Name": "Antler gore",
+     "Dice": "1d10",
+     "Abil": "STR",
+     "Type": "piercing"
+    },
+    "melee_bonus": 1
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Stealth": -1
+    }
+   }
+  },
+  {
+   "Id": "p40",
+   "Kind": "physical",
+   "Roll": 40,
+   "Name": "Flint knuckles",
+   "Power": "Your knuckles strike sparks: a natural 1d6+1d4 fire punch using STR.",
+   "Quirk": "Sparks near gas, fuel or beards are a social problem.",
+   "Bonus": {
+    "natural": {
+     "Name": "Spark punch",
+     "Dice": "1d6+1d4",
+     "Abil": "STR",
+     "Type": "fire"
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m21",
+   "Kind": "mental",
+   "Roll": 21,
+   "Name": "Poltergeist nudge",
+   "Power": "Power: shove things with your mind for 1d8 damage, range 30 ft, DEX to hit, 3 uses per rest.",
+   "Quirk": "Small objects wobble when you sulk: Stealth -1.",
+   "Bonus": {
+    "power": {
+     "Name": "Poltergeist nudge",
+     "Uses": 3,
+     "Dice": "1d8",
+     "Abil": "DEX",
+     "Type": "bludgeoning",
+     "Range": 30
+    }
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Stealth": -1
+    }
+   }
+  },
+  {
+   "Id": "m22",
+   "Kind": "mental",
+   "Roll": 22,
+   "Name": "Time hiccup",
+   "Power": "Time skips a beat around you: +2 initiative and advantage on initiative rolls.",
+   "Quirk": "Sometimes you repeat the sentence you just said, word for word: Persuade -1.",
+   "Bonus": {
+    "init": 2,
+    "init_adv": true
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Persuade": -1
+    }
+   }
+  },
+  {
+   "Id": "m23",
+   "Kind": "mental",
+   "Roll": 23,
+   "Name": "Truthtaste",
+   "Power": "Lies taste of metal: Perception +2 and advantage on WIS saves.",
+   "Quirk": "Everyone lies, and you taste it: Persuade -1.",
+   "Bonus": {
+    "skill": {
+     "Perception": 2
+    },
+    "save_adv": [
+     "WIS"
+    ]
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Persuade": -1
+    }
+   }
+  },
+  {
+   "Id": "m24",
+   "Kind": "mental",
+   "Roll": 24,
+   "Name": "Sleep whisper",
+   "Power": "Power: a hush that drops heavy lids. Foes nearby: WIS save or fall into a doze. 2 uses per rest.",
+   "Quirk": "You yawn in the middle of crises.",
+   "Bonus": {
+    "power": {
+     "Name": "Sleep whisper",
+     "Uses": 2,
+     "Save": "WIS",
+     "Abil": "CHA",
+     "Text": "Foes nearby: WIS save or doze off for one round."
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m25",
+   "Kind": "mental",
+   "Roll": 25,
+   "Name": "Ghost recall",
+   "Power": "Borrowed memories of the dead: Lore +2 and Survival +2.",
+   "Quirk": "You sometimes call people by the names of strangers long dead.",
+   "Bonus": {
+    "skill": {
+     "Lore": 2,
+     "Survival": 2
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m26",
+   "Kind": "mental",
+   "Roll": 26,
+   "Name": "Borrowed pain",
+   "Power": "Power: draw pain from an ally to heal them 1d8, 2 uses per rest.",
+   "Quirk": "You feel every stubbed toe your friends suffer.",
+   "Bonus": {
+    "power": {
+     "Name": "Borrowed pain",
+     "Uses": 2,
+     "Heal": "1d8",
+     "Abil": "WIS",
+     "Text": "Take pain from a touched ally and heal them."
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m27",
+   "Kind": "mental",
+   "Roll": 27,
+   "Name": "Pied piper",
+   "Power": "Beasts follow your tune: Beastcraft +2 and advantage on Survival.",
+   "Quirk": "Rats follow you in neat lines: Stealth -1.",
+   "Bonus": {
+    "skill": {
+     "Beastcraft": 2
+    },
+    "adv": [
+     "Survival"
+    ]
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Stealth": -1
+    }
+   }
+  },
+  {
+   "Id": "m28",
+   "Kind": "mental",
+   "Roll": 28,
+   "Name": "Calm aura",
+   "Power": "Hostile moods melt near you: Persuade +2, advantage on CHA saves.",
+   "Quirk": "You bore easily and sigh at everything.",
+   "Bonus": {
+    "skill": {
+     "Persuade": 2
+    },
+    "save_adv": [
+     "CHA"
+    ]
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m29",
+   "Kind": "mental",
+   "Roll": 29,
+   "Name": "Fortune's pet",
+   "Power": "Luck follows you like a stray dog: one reroll per rest.",
+   "Quirk": "Coins fall through your pockets: Scavenge -1.",
+   "Bonus": {
+    "reroll": 1
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Scavenge": -1
+    }
+   }
+  },
+  {
+   "Id": "m30",
+   "Kind": "mental",
+   "Roll": 30,
+   "Name": "Fear feeder",
+   "Power": "Power: feast on dread to heal 1d8, 2 uses per rest.",
+   "Quirk": "You like horror stories far too much.",
+   "Bonus": {
+    "power": {
+     "Name": "Fear feeder",
+     "Uses": 2,
+     "Heal": "1d8",
+     "Abil": "WIS",
+     "Text": "Feed on nearby fear and regain hit points."
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m31",
+   "Kind": "mental",
+   "Roll": 31,
+   "Name": "Mirage mind",
+   "Power": "Power: paint a false vision. Foes nearby: WIS save or chase phantoms. 2 uses per rest.",
+   "Quirk": "Your own hands sometimes seem to belong to someone else: Tech -1.",
+   "Bonus": {
+    "power": {
+     "Name": "Mirage mind",
+     "Uses": 2,
+     "Save": "WIS",
+     "Abil": "INT",
+     "Text": "Foes nearby: WIS save or swing at phantoms."
+    }
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Tech": -1
+    }
+   }
+  },
+  {
+   "Id": "m32",
+   "Kind": "mental",
+   "Roll": 32,
+   "Name": "Static hearing",
+   "Power": "You hear radio-ghosts in the air: Tech +1, Perception +1, and allies get +1 initiative.",
+   "Quirk": "AM chatter never quite fades from your head.",
+   "Bonus": {
+    "skill": {
+     "Tech": 1,
+     "Perception": 1
+    },
+    "party_init": 1
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m33",
+   "Kind": "mental",
+   "Roll": 33,
+   "Name": "Weight whisper",
+   "Power": "Power: crush a foe with sudden heaviness for 2d6 force damage, STR save for none, range 30 ft, 2 uses per rest.",
+   "Quirk": "Pebbles near you sometimes float for no reason.",
+   "Bonus": {
+    "power": {
+     "Name": "Weight whisper",
+     "Uses": 2,
+     "Dice": "2d6",
+     "Save": "STR",
+     "Abil": "WIS",
+     "Type": "force",
+     "Range": 30
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m34",
+   "Kind": "mental",
+   "Roll": 34,
+   "Name": "Face-borrower",
+   "Power": "You mimic faces and manners: Persuade +2 and Stealth +1.",
+   "Quirk": "You forget your own face in mirrors: Lore -1.",
+   "Bonus": {
+    "skill": {
+     "Persuade": 2,
+     "Stealth": 1
+    }
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Lore": -1
+    }
+   }
+  },
+  {
+   "Id": "m35",
+   "Kind": "mental",
+   "Roll": 35,
+   "Name": "Monk's stillness",
+   "Power": "Deep calm: +1 WIS and resistance to psychic damage.",
+   "Quirk": "You are slow to start any fight: -1 initiative.",
+   "Bonus": {
+    "abil": {
+     "WIS": 1
+    },
+    "resist": [
+     "psychic"
+    ]
+   },
+   "QuirkBonus": {
+    "init": -1
+   }
+  },
+  {
+   "Id": "m36",
+   "Kind": "mental",
+   "Roll": 36,
+   "Name": "Junk intuition",
+   "Power": "You can feel where treasure hides: Scavenge +3.",
+   "Quirk": "You cannot walk past a trash pile without digging.",
+   "Bonus": {
+    "skill": {
+     "Scavenge": 3
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m37",
+   "Kind": "mental",
+   "Roll": 37,
+   "Name": "Inner compass",
+   "Power": "You always know north: Survival +3.",
+   "Quirk": "Indoors you are hopelessly lost: Perception -1.",
+   "Bonus": {
+    "skill": {
+     "Survival": 3
+    }
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Perception": -1
+    }
+   }
+  },
+  {
+   "Id": "m38",
+   "Kind": "mental",
+   "Roll": 38,
+   "Name": "Babel tongue",
+   "Power": "You grasp strange speech: Lore +1, Persuade +1, and advantage on INT saves.",
+   "Quirk": "When excited you babble in tongues no one knows.",
+   "Bonus": {
+    "skill": {
+     "Lore": 1,
+     "Persuade": 1
+    },
+    "save_adv": [
+     "INT"
+    ]
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m39",
+   "Kind": "mental",
+   "Roll": 39,
+   "Name": "Ignition thought",
+   "Power": "Power: set things alight with a thought for 2d8 fire damage, range 30 ft, INT to hit, 2 uses per rest.",
+   "Quirk": "Candles light themselves when you are annoyed.",
+   "Bonus": {
+    "power": {
+     "Name": "Ignition thought",
+     "Uses": 2,
+     "Dice": "2d8",
+     "Abil": "INT",
+     "Type": "fire",
+     "Range": 30
+    }
+   },
+   "QuirkBonus": {}
+  },
+  {
+   "Id": "m40",
+   "Kind": "mental",
+   "Roll": 40,
+   "Name": "Grave whispers",
+   "Power": "The dead murmur secrets: Lore +2, and the tech puzzle starts with one symbol shown.",
+   "Quirk": "Corpses seem to stare at you: Medicine -1.",
+   "Bonus": {
+    "skill": {
+     "Lore": 2
+    },
+    "puzzle_hint": 1
+   },
+   "QuirkBonus": {
+    "skill": {
+     "Medicine": -1
+    }
+   }
+  }
+ ],
+ "Items": [
+  {
+   "Id": "Knife",
+   "Kind": "weapon",
+   "Dice": "1d4",
+   "Abil": "DEX",
+   "Bv": 2
+  },
+  {
+   "Id": "Machete",
+   "Kind": "weapon",
+   "Dice": "1d8",
+   "Abil": "STR",
+   "Bv": 6
+  },
+  {
+   "Id": "Walking staff",
+   "Kind": "weapon",
+   "Dice": "1d6",
+   "Abil": "STR",
+   "Bv": 1
+  },
+  {
+   "Id": "Rebar club",
+   "Kind": "weapon",
+   "Dice": "1d8",
+   "Abil": "STR",
+   "Bv": 3
+  },
+  {
+   "Id": "Pipe pistol",
+   "Kind": "weapon",
+   "Dice": "1d8",
+   "Abil": "DEX",
+   "Range": 60,
+   "Ammo": true,
+   "Bv": 10
+  },
+  {
+   "Id": "Pipe rifle",
+   "Kind": "weapon",
+   "Dice": "1d10",
+   "Abil": "DEX",
+   "Range": 120,
+   "Ammo": true,
+   "Bv": 16
+  },
+  {
+   "Id": "Hunting bow",
+   "Kind": "weapon",
+   "Dice": "1d8",
+   "Abil": "DEX",
+   "Range": 120,
+   "Bv": 8
+  },
+  {
+   "Id": "Sun-lance",
+   "Kind": "weapon",
+   "Dice": "2d8",
+   "Abil": "DEX",
+   "Range": 90,
+   "Charges": 6,
+   "Tech": "Old World",
+   "Bv": 60
+  },
+  {
+   "Id": "Hum-blade",
+   "Kind": "weapon",
+   "Dice": "2d6",
+   "Abil": "STR",
+   "Charges": 10,
+   "Tech": "Old World",
+   "Bv": 50
+  },
+  {
+   "Id": "Leather scraps",
+   "Kind": "armor",
+   "Ac": 11,
+   "DexCap": 99,
+   "Bv": 4
+  },
+  {
+   "Id": "Padded coat",
+   "Kind": "armor",
+   "Ac": 11,
+   "DexCap": 99,
+   "Bv": 3
+  },
+  {
+   "Id": "Traveler's coat",
+   "Kind": "armor",
+   "Ac": 11,
+   "DexCap": 99,
+   "Bv": 3
+  },
+  {
+   "Id": "Scrap mail",
+   "Kind": "armor",
+   "Ac": 14,
+   "DexCap": 2,
+   "Bv": 12
+  },
+  {
+   "Id": "Road plate",
+   "Kind": "armor",
+   "Ac": 16,
+   "DexCap": 0,
+   "Bv": 30
+  },
+  {
+   "Id": "Weave vest",
+   "Kind": "armor",
+   "Ac": 13,
+   "DexCap": 99,
+   "Tech": "Old World",
+   "Bv": 40
+  },
+  {
+   "Id": "Stim",
+   "Kind": "heal",
+   "Heal": "2d4+2",
+   "Bv": 8
+  },
+  {
+   "Id": "Healing herbs",
+   "Kind": "heal",
+   "Heal": "1d4+1",
+   "Bv": 3
+  },
+  {
+   "Id": "Purge tab",
+   "Kind": "rad",
+   "Rads": -10,
+   "Bv": 10
+  },
+  {
+   "Id": "Power cell",
+   "Kind": "goods",
+   "Bv": 6
+  },
+  {
+   "Id": "Water",
+   "Kind": "goods",
+   "Bv": 1
+  },
+  {
+   "Id": "Ammo",
+   "Kind": "goods",
+   "Bv": 0.5
+  },
+  {
+   "Id": "Scrap",
+   "Kind": "goods",
+   "Bv": 1
+  },
+  {
+   "Id": "Jerky",
+   "Kind": "goods",
+   "Bv": 1
+  },
+  {
+   "Id": "Ration bar",
+   "Kind": "goods",
+   "Bv": 2
+  },
+  {
+   "Id": "Seeds",
+   "Kind": "goods",
+   "Bv": 3
+  },
+  {
+   "Id": "Rope",
+   "Kind": "goods",
+   "Bv": 2
+  },
+  {
+   "Id": "Map scrap",
+   "Kind": "goods",
+   "Bv": 4
+  },
+  {
+   "Id": "Toolkit",
+   "Kind": "tool",
+   "Bv": 10
+  },
+  {
+   "Id": "Focus stone",
+   "Kind": "tool",
+   "Bv": 5
+  },
+  {
+   "Id": "Snare kit",
+   "Kind": "tool",
+   "Bv": 4
+  },
+  {
+   "Id": "Trade goods",
+   "Kind": "goods",
+   "Bv": 15
+  },
+  {
+   "Id": "Humming cylinder",
+   "Kind": "unknown",
+   "Becomes": "Sun-lance",
+   "Tier": "Old World",
+   "Bv": 20
+  },
+  {
+   "Id": "Warm black box",
+   "Kind": "unknown",
+   "Becomes": "Medi-cube",
+   "Tier": "Old World",
+   "Bv": 15
+  },
+  {
+   "Id": "Medi-cube",
+   "Kind": "heal",
+   "Heal": "4d4+4",
+   "Charges": 3,
+   "Tech": "Old World",
+   "Bv": 45
+  },
+  {
+   "Id": "Silver ring with a button",
+   "Kind": "unknown",
+   "Becomes": "Shield ring",
+   "Tier": "Wonder",
+   "Bv": 30
+  },
+  {
+   "Id": "Shield ring",
+   "Kind": "ring",
+   "Ac": 2,
+   "Charges": 5,
+   "Tech": "Wonder",
+   "Bv": 120
+  },
+  {
+   "Id": "Frost lance",
+   "Kind": "weapon",
+   "Dice": "2d6",
+   "Abil": "DEX",
+   "Range": 60,
+   "Charges": 8,
+   "Tech": "Old World",
+   "Bv": 55
+  },
+  {
+   "Id": "Cold rod with a trigger",
+   "Kind": "unknown",
+   "Becomes": "Frost lance",
+   "Tier": "Old World",
+   "Bv": 18
+  },
+  {
+   "Id": "Arc maul",
+   "Kind": "weapon",
+   "Dice": "2d8",
+   "Abil": "STR",
+   "Charges": 8,
+   "Tech": "Old World",
+   "Bv": 65
+  },
+  {
+   "Id": "Heavy handle with a coil",
+   "Kind": "unknown",
+   "Becomes": "Arc maul",
+   "Tier": "Old World",
+   "Bv": 21
+  },
+  {
+   "Id": "Needle gun",
+   "Kind": "weapon",
+   "Dice": "2d4",
+   "Abil": "DEX",
+   "Range": 90,
+   "Charges": 12,
+   "Tech": "Old World",
+   "Bv": 40
+  },
+  {
+   "Id": "Bent tube with a grip",
+   "Kind": "unknown",
+   "Becomes": "Needle gun",
+   "Tier": "Old World",
+   "Bv": 13
+  },
+  {
+   "Id": "Light whip",
+   "Kind": "weapon",
+   "Dice": "1d10",
+   "Abil": "DEX",
+   "Charges": 10,
+   "Tech": "Old World",
+   "Bv": 45
+  },
+  {
+   "Id": "Glass baton",
+   "Kind": "unknown",
+   "Becomes": "Light whip",
+   "Tier": "Old World",
+   "Bv": 15
+  },
+  {
+   "Id": "Thunder pistol",
+   "Kind": "weapon",
+   "Dice": "3d6",
+   "Abil": "DEX",
+   "Range": 30,
+   "Charges": 4,
+   "Tech": "Wonder",
+   "Bv": 80
+  },
+  {
+   "Id": "Fat pistol with a dial",
+   "Kind": "unknown",
+   "Becomes": "Thunder pistol",
+   "Tier": "Wonder",
+   "Bv": 26
+  },
+  {
+   "Id": "Beam rifle",
+   "Kind": "weapon",
+   "Dice": "3d8",
+   "Abil": "DEX",
+   "Range": 150,
+   "Charges": 5,
+   "Tech": "Wonder",
+   "Bv": 110
+  },
+  {
+   "Id": "Long gun of white plastic",
+   "Kind": "unknown",
+   "Becomes": "Beam rifle",
+   "Tier": "Wonder",
+   "Bv": 36
+  },
+  {
+   "Id": "Shock gauntlet",
+   "Kind": "weapon",
+   "Dice": "1d10",
+   "Abil": "STR",
+   "Charges": 10,
+   "Tech": "Old World",
+   "Bv": 40
+  },
+  {
+   "Id": "Spiked glove",
+   "Kind": "unknown",
+   "Becomes": "Shock gauntlet",
+   "Tier": "Old World",
+   "Bv": 13
+  },
+  {
+   "Id": "Mirror cloak",
+   "Kind": "armor",
+   "Ac": 14,
+   "DexCap": 99,
+   "Tech": "Old World",
+   "Bv": 70
+  },
+  {
+   "Id": "Folded silver cloth",
+   "Kind": "unknown",
+   "Becomes": "Mirror cloak",
+   "Tier": "Old World",
+   "Bv": 23
+  },
+  {
+   "Id": "Clamshell plate",
+   "Kind": "armor",
+   "Ac": 17,
+   "DexCap": 1,
+   "Tech": "Old World",
+   "Bv": 90
+  },
+  {
+   "Id": "Plates that click together",
+   "Kind": "unknown",
+   "Becomes": "Clamshell plate",
+   "Tier": "Old World",
+   "Bv": 30
+  },
+  {
+   "Id": "Field harness",
+   "Kind": "armor",
+   "Ac": 15,
+   "DexCap": 99,
+   "Tech": "Wonder",
+   "Bv": 120
+  },
+  {
+   "Id": "Humming harness",
+   "Kind": "unknown",
+   "Becomes": "Field harness",
+   "Tier": "Wonder",
+   "Bv": 40
+  },
+  {
+   "Id": "Hazard suit",
+   "Kind": "armor",
+   "Ac": 12,
+   "DexCap": 99,
+   "Tech": "Old World",
+   "Bv": 50
+  },
+  {
+   "Id": "Orange suit, sealed tight",
+   "Kind": "unknown",
+   "Becomes": "Hazard suit",
+   "Tier": "Old World",
+   "Bv": 16
+  },
+  {
+   "Id": "Ward bracelet",
+   "Kind": "ring",
+   "Ac": 3,
+   "Charges": 4,
+   "Tech": "Wonder",
+   "Bv": 150
+  },
+  {
+   "Id": "Bracelet of black beads",
+   "Kind": "unknown",
+   "Becomes": "Ward bracelet",
+   "Tier": "Wonder",
+   "Bv": 50
+  },
+  {
+   "Id": "Spark ring",
+   "Kind": "ring",
+   "Ac": 1,
+   "Charges": 10,
+   "Tech": "Old World",
+   "Bv": 60
+  },
+  {
+   "Id": "Copper ring, always warm",
+   "Kind": "unknown",
+   "Becomes": "Spark ring",
+   "Tier": "Old World",
+   "Bv": 20
+  },
+  {
+   "Id": "Med-spray",
+   "Kind": "heal",
+   "Heal": "3d4+3",
+   "Charges": 4,
+   "Tech": "Old World",
+   "Bv": 40
+  },
+  {
+   "Id": "Spray can with a red cross",
+   "Kind": "unknown",
+   "Becomes": "Med-spray",
+   "Tier": "Old World",
+   "Bv": 13
+  },
+  {
+   "Id": "Mender patch",
+   "Kind": "heal",
+   "Heal": "2d8+4",
+   "Charges": 2,
+   "Tech": "Old World",
+   "Bv": 45
+  },
+  {
+   "Id": "Tin of tiny needles",
+   "Kind": "unknown",
+   "Becomes": "Mender patch",
+   "Tier": "Old World",
+   "Bv": 15
+  },
+  {
+   "Id": "Regen gel",
+   "Kind": "heal",
+   "Heal": "6d4+6",
+   "Charges": 1,
+   "Tech": "Wonder",
+   "Bv": 50
+  },
+  {
+   "Id": "Blue gel pack",
+   "Kind": "unknown",
+   "Becomes": "Regen gel",
+   "Tier": "Wonder",
+   "Bv": 16
+  },
+  {
+   "Id": "Scrubber",
+   "Kind": "rad",
+   "Rads": -25,
+   "Tech": "Old World",
+   "Bv": 30
+  },
+  {
+   "Id": "Canister that fizzes",
+   "Kind": "unknown",
+   "Becomes": "Scrubber",
+   "Tier": "Old World",
+   "Bv": 10
+  },
+  {
+   "Id": "Voice box",
+   "Kind": "goods",
+   "Tech": "Old World",
+   "Bv": 90
+  },
+  {
+   "Id": "Cube that talks in its sleep",
+   "Kind": "unknown",
+   "Becomes": "Voice box",
+   "Tier": "Old World",
+   "Bv": 30
+  },
+  {
+   "Id": "Memory globe",
+   "Kind": "goods",
+   "Tech": "Wonder",
+   "Bv": 120
+  },
+  {
+   "Id": "Glass globe with a city inside",
+   "Kind": "unknown",
+   "Becomes": "Memory globe",
+   "Tier": "Wonder",
+   "Bv": 40
+  },
+  {
+   "Id": "Old World wristwatch",
+   "Kind": "goods",
+   "Tech": "Old World",
+   "Bv": 60
+  },
+  {
+   "Id": "Wristband with a blank face",
+   "Kind": "unknown",
+   "Becomes": "Old World wristwatch",
+   "Tier": "Old World",
+   "Bv": 20
+  },
+  {
+   "Id": "Key card",
+   "Kind": "goods",
+   "Tech": "Old World",
+   "Bv": 40
+  },
+  {
+   "Id": "Card with gold squares",
+   "Kind": "unknown",
+   "Becomes": "Key card",
+   "Tier": "Old World",
+   "Bv": 13
+  },
+  {
+   "Id": "Dark slate",
+   "Kind": "goods",
+   "Tech": "Old World",
+   "Bv": 70
+  },
+  {
+   "Id": "Flat black slate",
+   "Kind": "unknown",
+   "Becomes": "Dark slate",
+   "Tier": "Old World",
+   "Bv": 23
+  },
+  {
+   "Id": "Oilskin tarp",
+   "Kind": "tool",
+   "Bv": 5,
+   "Text": "A waxed sheet with grommets and a hundred patches. With it, a shelter is a matter of minutes: +5 to shelter rolls in bad weather."
+  },
+  {
+   "Id": "Fur cloak",
+   "Kind": "tool",
+   "Bv": 6,
+   "Text": "A heavy cloak of mutant fur, still smelling faintly of its first owner. Counts as a warm coat against the cold, worn over anything."
+  },
+  {
+   "Id": "Crossbow",
+   "Kind": "weapon",
+   "Dice": "1d8",
+   "Abil": "DEX",
+   "Range": 100,
+   "Bv": 10
+  },
+  {
+   "Id": "Hides",
+   "Kind": "goods",
+   "Bv": 2
+  },
+  {
+   "Id": "Wire",
+   "Kind": "goods",
+   "Bv": 3
+  },
+  {
+   "Id": "Glass",
+   "Kind": "goods",
+   "Bv": 2
+  },
+  {
+   "Id": "Salt",
+   "Kind": "goods",
+   "Bv": 2
+  },
+  {
+   "Id": "Chemicals",
+   "Kind": "goods",
+   "Bv": 4
+  }
+ ],
+ "Creatures": [
+  {
+   "Id": "rusthound",
+   "Name": "Rust-hound",
+   "Hp": 11,
+   "Ac": 12,
+   "Atk": 4,
+   "Dmg": "1d6+2",
+   "Dex": 2,
+   "Xp": 50,
+   "Text": "A dog-thing with flaking metal fur. It hunts in packs and loves the smell of oil."
+  },
+  {
+   "Id": "rusthound-whelp",
+   "Name": "Rust-hound whelp",
+   "Hp": 8,
+   "Ac": 12,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 2,
+   "Xp": 35,
+   "Text": "A half-grown rust-hound, all legs and teeth, not yet sure of itself."
+  },
+  {
+   "Id": "glowmite",
+   "Name": "Glow-mite swarm",
+   "Hp": 8,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d4+1",
+   "Dex": 1,
+   "Xp": 25,
+   "Rads": 1,
+   "Text": "A ankle-high tide of glowing beetles. Each bite fizzes."
+  },
+  {
+   "Id": "tollthug",
+   "Name": "Toll gang thug",
+   "Hp": 16,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100,
+   "Wis": 0,
+   "Text": "Scrap mail, a rebar club and a grudge against everyone who can count."
+  },
+  {
+   "Id": "tollboss",
+   "Name": "Toll boss",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "1d10+3",
+   "Dex": 2,
+   "Xp": 300,
+   "Wis": 1,
+   "Text": "Half his jaw is a steel plate. He talks about tolls like they are scripture."
+  },
+  {
+   "Id": "scuttler",
+   "Name": "Pipe scuttler",
+   "Hp": 13,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+1",
+   "Dex": 3,
+   "Xp": 75,
+   "Text": "A crab as wide as a cart wheel, living in the old drains."
+  },
+  {
+   "Id": "sentry",
+   "Name": "Rusted sentry drone",
+   "Hp": 18,
+   "Ac": 15,
+   "Atk": 5,
+   "Dmg": "2d6",
+   "Dex": 2,
+   "Xp": 200,
+   "Machine": true,
+   "Text": "Still guarding a door for an owner three hundred years dead."
+  },
+  {
+   "Id": "bloomvine",
+   "Name": "Bloomvine",
+   "Hp": 20,
+   "Ac": 10,
+   "Atk": 4,
+   "Dmg": "1d6+2",
+   "Dex": -1,
+   "Xp": 100,
+   "Text": "A carnivorous hedge that pretends to be a flowerbed."
+  },
+  {
+   "Id": "ashwolf",
+   "Name": "Ash-wolf",
+   "Hp": 13,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "2d4+2",
+   "Dex": 2,
+   "Xp": 100,
+   "Text": "Grey as the dust it hides in."
+  },
+  {
+   "Id": "reedsnapper",
+   "Name": "Reedsnapper",
+   "Text": "A long-jawed river reptile, green as pond scum, all teeth and patience.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "vaultwarden",
+   "Name": "Vault warden",
+   "Text": "A tall white vault-guardian on three jointed legs, all smooth plates and one blue eye, still polite after a hundred years.",
+   "Hp": 52,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d6+4",
+   "Dex": 0,
+   "Xp": 700
+  },
+  {
+   "Id": "spirewisp",
+   "Name": "Spire wisp",
+   "Text": "A drifting knot of blue light that lives in the Spire's wiring and stings like a live wire.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "emberblade",
+   "Name": "Emberblade",
+   "Text": "A lean clan fighter in scorched leather, face striped with ash, a chain-wrapped cleaver in one fist and a grin that does not reach the eyes.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "palewarden",
+   "Name": "Palewarden",
+   "Text": "A tall Clean Line guard in a bone-white coat and filter mask, a long hooked staff held with careful, polite grip.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "stormcrawler",
+   "Name": "Stormcrawler",
+   "Text": "A huge Old World weather engine on grinding treads, all dishes and pipes, trailing a green rain-cloud from its roof and a sizzle of lightning from its guns.",
+   "Hp": 75,
+   "Ac": 15,
+   "Atk": 7,
+   "Dmg": "2d8+4",
+   "Dex": 0,
+   "Xp": 1100
+  },
+  {
+   "Id": "fareman",
+   "Name": "Fareman",
+   "Text": "a thin man in an old rail coat whose face slips like wet clay.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "coalbrute",
+   "Name": "Coalbrute",
+   "Text": "a hulking soot-grey digger, slow and dull, with a dim stare that fogs the mind.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "tickmoth",
+   "Name": "Tickmoth",
+   "Text": "a pale paper-winged moth that feeds on spoken names.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "conductor",
+   "Name": "Conductor",
+   "Text": "a bald, pale, many-fingered thing in a rail cap that talks like a kind uncle and eats minds.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "rimestalker",
+   "Name": "Rimestalker",
+   "Text": "A long white cat-thing with ice in its fur and too many whiskers, it moves without a sound.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "harrowguard",
+   "Name": "Harrowguard",
+   "Text": "A Clean Line trooper in white furs and glass-plate armor, calm, drilled and well fed.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "drillhulk",
+   "Name": "Drillhulk",
+   "Text": "An Old World ice-drill on legs, still grinding, with a bit as long as a wagon pole.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "frameknight",
+   "Name": "Frameknight",
+   "Text": "Envoy Crane, sealed inside a patched Old World walker frame that hisses steam and hums.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "gleanling",
+   "Name": "Gleanling",
+   "Text": "A thin, grey-skinned farmhand with hooked fingers, humming a tune that is not their own.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "strawman",
+   "Name": "Strawman",
+   "Text": "A tall scarecrow of wire, straw and sickle blades, walking on stilts.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "gleaner",
+   "Name": "Gleaner",
+   "Text": "A huge Old World harvester, all spinning teeth and cold green eyes, speaking in a little girl's voice.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "huskwalker",
+   "Name": "Huskwalker",
+   "Text": "A dust-grey sleepwalker in a burial shawl, jaw slack, hands curled like hooks.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "vestryguard",
+   "Name": "Vestryguard",
+   "Text": "A chapel guard in a rain-grey cloak, with a lantern-staff that spits sparks.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "dustcat",
+   "Name": "Dustcat",
+   "Text": "A long gold cat that pours itself into whatever shape it has smelled; boots, hands, a child's laugh.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "dustcaller",
+   "Name": "Dustcaller",
+   "Text": "A hollow-eyed chapel keeper who whistles the dust into knives.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "mawcat",
+   "Name": "Mawcat",
+   "Text": "The true beast, a house-sized cat of grey wind and teeth, loosed from its leash.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "kennelrat",
+   "Name": "Kennelrat",
+   "Text": "a hairless grey rat the size of a cat, with a lab number inked on its ear.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "lathecat",
+   "Name": "Lathecat",
+   "Text": "a long, lean, spotted cat with a hound's jaw and a raptor's quiet feet.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "driftjaw",
+   "Name": "Driftjaw",
+   "Text": "a wet, pale tunnel hunter, half otter and half eel, with too many teeth.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "greatdam",
+   "Name": "Greatdam",
+   "Text": "the first of the pack, huge and scarred, with lamp-yellow eyes and a mother's patience.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "crystalwasp",
+   "Name": "Crystalwasp",
+   "Text": "a swarm of glassy salt-wasps, humming like a wet finger on a bowl.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "brineguard",
+   "Name": "Brineguard",
+   "Text": "a hired Pan-hand in crusted leathers, hook-pole and tar-sling.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "quillman",
+   "Name": "Quillman",
+   "Text": "Ansel Quill, the gatekeeper, lean and courteous, with a long grey coat and a longer blade.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "churnbeast",
+   "Name": "Churnbeast",
+   "Text": "the works' old brine-pump, woken by stolen line-wire, a rolling iron mill that spits white water.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "sugarhusk",
+   "Name": "Sugarhusk",
+   "Text": "A dead worker crusted in hard white sugar, still shuffling, still holding a ladle.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "crumblet",
+   "Name": "Crumblet",
+   "Text": "A knee-high golem of boiled sweets and wax, all sticky grins and sharp little edges.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "caramelwight",
+   "Name": "Caramelwight",
+   "Text": "A tall thing poured from dark burnt sugar, quiet as a held breath, with a worker's apron melted into its chest.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "hushrobe",
+   "Name": "Hushrobe",
+   "Text": "A cultist of the Honeyed Hush in a soft cream robe, mouth stitched into a smile, a sugar-knife in each hand.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "gumbrute",
+   "Name": "Gumbrute",
+   "Text": "A great golem of gum and amber glass, big as a cart, with the Sweet Mother's smile pressed into its belly.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "ashrevenant",
+   "Name": "Ashrevenant",
+   "Text": "A walker of grey ash and old bone, jerking under green lightning, still wearing a farmer's boots.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "mender",
+   "Name": "Mender",
+   "Text": "A squat repair machine on four little legs, all clamps and sparking arms, sure that you are damage.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "gesturer",
+   "Name": "Gesturer",
+   "Text": "A tall machine with too many jointed hands, it signs the old rites in the air and hits like a falling gate.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "weatherheart",
+   "Name": "Weatherheart",
+   "Text": "A cold glass heart the size of a wagon, wrapped in wires and wet cloud, humming a storm it cannot understand.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "sparkeel",
+   "Name": "Sparkeel",
+   "Text": "A fat blue eel as long as a door, loose from its crate, crackling at the edges.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "gaffhand",
+   "Name": "Gaffhand",
+   "Text": "A dock bruiser with a boat-hook and a grin, hired by the bounty-hunter.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "greeter",
+   "Name": "Greeter",
+   "Text": "A towering Old World mascot machine, all smile and hinges, still bright with welcome.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "maskrunner",
+   "Name": "Maskrunner",
+   "Text": "a lean raider in a tin mask painted with a grin, quick with a hooked blade.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "maskbrute",
+   "Name": "Maskbrute",
+   "Text": "a broad masked raider in patched door-plate armor, swinging a hall bell clapper.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "maskchief",
+   "Name": "Maskchief",
+   "Text": "the masked leader, calm and tall, with a mask of cracked white glass and a long dueling cane.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "maskthug",
+   "Name": "Maskthug",
+   "Text": "a hired killer in a borrowed face that slips at the edges, wet grey skin showing under the cheek.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "ridgeguard",
+   "Name": "Ridgeguard",
+   "Text": "one of Rusk's yard guards in slate-colored coats, club, crossbow and a whistle.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "cairnhound",
+   "Name": "Cairnhound",
+   "Text": "a grey stone hound the size of a pony, eyes like lit coals, ground-shaking paws.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "gatelord",
+   "Name": "Gatelord",
+   "Text": "Gannet Rusk himself, bolted into a patched Old World frame that hisses and ticks like a kettle.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "magpie",
+   "Name": "Magpie",
+   "Text": "A hill thief in patched grey, quick with a hooked spear and a bad joke.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "cragmule",
+   "Name": "Cragmule",
+   "Text": "A wall-eyed hill mule, mad with fright and still dragging half a harness.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "hymnmold",
+   "Name": "Hymnmold",
+   "Text": "A glossy green-black mat of spore that hums one low note and eats anything made of metal.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "magpiecaptain",
+   "Name": "Magpiecaptain",
+   "Text": "Hesper Vantry, the Magpies' leader, a thin woman with a limp and three knives.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "hymnbloom",
+   "Name": "Hymnbloom",
+   "Text": "A tall wet flower of singing spore, grown from a cracked jar, loud enough to shake teeth.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "hissling",
+   "Name": "Hissling",
+   "Text": "a knot of live wire and wet fur that hums, spits sparks, and moves like a dropped rope.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "staticgrub",
+   "Name": "Staticgrub",
+   "Text": "a fat grey grub with a glass back, loud as a radio between stations.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "relaywarden",
+   "Name": "Relaywarden",
+   "Text": "a tall Old World dispatch sentinel, all cable and plate, with a speaker for a face.",
+   "Hp": 24,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "marchling",
+   "Name": "Marchling",
+   "Text": "A knee-high walking drum of dented steel, with a rifle bolted on and a tin helmet someone painted on.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "gunnest",
+   "Name": "Gunnest",
+   "Text": "Two stiff war-machines on a tripod platform, one aiming, one clearing jams, both rattling like loose teeth.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "treadhulk",
+   "Name": "Treadhulk",
+   "Text": "A rusted war-tank on iron treads, its turret nodding like a sleepy bull. It is not sleepy.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "marshalframe",
+   "Name": "Marshalframe",
+   "Text": "The Heir in a stolen Old World command walker frame, all brass medals and old orders, shouting in a borrowed voice.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "cinderhound",
+   "Name": "Cinderhound",
+   "Text": "a half-starved dog with ash caked in its fur, mean from hunger.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "paleguard",
+   "Name": "Paleguard",
+   "Text": "a Clean Line rear-guard in pale sashes, scarf over the mouth, club and rifle.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "rainhusk",
+   "Name": "Rainhusk",
+   "Text": "A hunched thing of rusted plates and wet green moss, driven mad by the storm's static, it lurches on one good leg.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "floodrat",
+   "Name": "Floodrat",
+   "Text": "a swollen river rat the size of a dog, soaked and furious.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "stormling",
+   "Name": "Stormling",
+   "Text": "A knot of loose wires and wet sparks that hops from puddle to puddle, buzzing like an angry kettle.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "wirewraith",
+   "Name": "Wirewraith",
+   "Text": "A tall tangle of fallen power lines that walks on its own cables, humming and snapping.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "gridhound",
+   "Name": "Gridhound",
+   "Text": "A four-legged defense drone of grey plates, with a red eye and a bark like a dropped pan.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "dustjackal",
+   "Name": "Dustjackal",
+   "Text": "A lean, yellow-eyed scavenger dog that hunts in twos and steals before it bites.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "thistlecutter",
+   "Name": "Thistlecutter",
+   "Text": "An Old World weeding engine on three legs, all spinning blades and green-stained shears, still cutting anything it counts as a weed.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "cisternleech",
+   "Name": "Cistern leech",
+   "Text": "a fat grey leech the size of a boot, fat on lamp oil.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "wellgrub",
+   "Name": "Wellgrub",
+   "Text": "a pale grub that chews pipe and hums back at you.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "glassjack",
+   "Name": "Glassjack",
+   "Text": "a knee-high crab of fused lamp glass that clacks and flashes.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "wickhound",
+   "Name": "Wickhound",
+   "Text": "a dog-shaped frame of cable and tallow that burns without eating.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "lampgolem",
+   "Name": "Lampgolem",
+   "Text": "a man-high heap of brass lamps that walks in a coat of light.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "quencher",
+   "Name": "Quencher",
+   "Text": "a house-high Harrow engine of black plate and pipe that drinks light and leaves cold behind it.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "dimmer",
+   "Name": "Dimmer",
+   "Text": "a hooded Clean Line trooper with a long snuffing pole and a lamp-proof cloak.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "coldmoth",
+   "Name": "Coldmoth",
+   "Text": "a pale, soft moth the size of a hat that eats warmth and glow alike.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50,
+   "Rads": 1
+  },
+  {
+   "Id": "cellarghost",
+   "Name": "Cellarghost",
+   "Text": "A tall shape of hanging sacks and old coats, jerked on a wire by a frightened thief.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "dunehyena",
+   "Name": "Dunehyena",
+   "Text": "A hump-shouldered scavenger of the dust flats that laughs when it hunts.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "glowhare",
+   "Name": "Glowhare",
+   "Text": "a lean hare gone pale and warm, ears lit like lanterns.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "pitwarden",
+   "Name": "Pitwarden",
+   "Text": "a scarred arena guard with a barbed chain and a bad temper.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "grainreaper",
+   "Name": "Grainreaper",
+   "Text": "a barn-sized Old World harvester, woken and wandering, blades rusted bright at the edges, singing one hymn of hunger.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "gadsbyguard",
+   "Name": "Gadsbyguard",
+   "Text": "a League debt-guard in quilted armor with a tin badge and a heavy club.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "chapelwisp",
+   "Name": "Chapelwisp",
+   "Text": "a pale floating glow that drifts in the Glass Chapel and stings like a nettle.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100,
+   "Rads": 1
+  },
+  {
+   "Id": "tieworm",
+   "Name": "Tieworm",
+   "Text": "a pale, rail-eating worm as long as a wagon, with iron teeth and a sweet smell.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "gantrykite",
+   "Name": "Gantrykite",
+   "Text": "a big, scrap-winged bird-thing that nests on dead cranes and dives for shiny things.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "lampbat",
+   "Name": "Lampbat",
+   "Text": "a fat little bat with a faint lit belly, squeaking like a hinge.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "pipemole",
+   "Name": "Pipemole",
+   "Text": "a blind grey mole the size of a hound, with teeth made for iron.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "deepkeeper",
+   "Name": "Deepkeeper",
+   "Text": "the old pump-engine of the Deep Place, woken, eight-armed and slow, wearing a crown of dead lamps.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "siloghoul",
+   "Name": "Siloghoul",
+   "Text": "A grain-dust Changed, grey as flour, with milky eyes and hands like split sacks, guarding a hoard it does not understand.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "tallyman",
+   "Name": "Tallyman",
+   "Text": "A Clean Line count-guard with a ledger strapped to his chest and a tall hooked staff, who never forgets a face.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "mastwarden",
+   "Name": "Mastwarden",
+   "Text": "A rusted watch-machine on stilt legs, wrapped in cable, that guards a dead mast and sings a thin alarm.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "thornreaver",
+   "Name": "Thornreaver",
+   "Text": "A Greenblood hothead in bark-plate armor, a root-wrapped club in both fists and fresh sap on his boots.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "clockwyrm",
+   "Name": "Clockwyrm",
+   "Text": "A long coil of gear and spring that ticks as it crawls, gnawing at ledgers and anything that keeps time.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "threadling",
+   "Name": "Threadling",
+   "Text": "a knee-high crawler of white fungus thread and bean husk, soft as wet felt.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "mouldhulk",
+   "Name": "Mouldhulk",
+   "Text": "a shambling heap of grey root and rotted grain, tall as a door, with a hum inside it.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "greymother",
+   "Name": "Greymother",
+   "Text": "the great pale mind of the deep stacks, all root-curtains and slow green eyes.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "reaperling",
+   "Name": "Reaperling",
+   "Text": "a waist-high harvest drone, all folding blades and a basket for a belly, humming a farm song.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "binwarden",
+   "Name": "Binwarden",
+   "Text": "a squat Old World grain-loader with a plough for a chin and one patient lamp.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "tithewright",
+   "Name": "Tithewright",
+   "Text": "the great Old World harvest engine, a hall of blades, bins and slow arms, with a soft voice that counts every seed it takes.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "lanternstag",
+   "Name": "Lanternstag",
+   "Text": "a stag tall as a barn, its antlers grown thick with glowing lantern-moss, hooves that crack stone.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500,
+   "Rads": 2
+  },
+  {
+   "Id": "seedwarden",
+   "Name": "Seedwarden",
+   "Text": "a bunker guardian grown from root and rebar, taller than a barn door, with a lantern of green fire where its heart should be.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500,
+   "Rads": 2
+  },
+  {
+   "Id": "wallhound",
+   "Name": "Wallhound",
+   "Text": "a lean grey guard dog with a bell on its collar and no fear of anyone.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "gatewarden",
+   "Name": "Gatewarden",
+   "Text": "a Clean Line guard in white-painted plate, shield up, jaw set.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "lampmoth",
+   "Name": "Lampmoth",
+   "Text": "a pale moth the size of a hand, wings lit blue, drawn to bright blood.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "coldwarden",
+   "Name": "Coldwarden",
+   "Text": "a Clean Line guard in frost-grey plate, breath smoking, hands numb and sure.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "cradleheart",
+   "Name": "Cradleheart",
+   "Text": "a bell-shaped Old World engine of glass and copper, humming with a hundred stolen lights.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "gatesieve",
+   "Name": "Gatesieve",
+   "Text": "a tower-high Old World sorting engine of grey drums and combs, humming a child's counting song.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "sortinghand",
+   "Name": "Sortinghand",
+   "Text": "a long jointed arm of white metal that lifts, weighs and tosses.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "ashcrow",
+   "Name": "Ashcrow",
+   "Text": "a big black carrion bird with a clicking beak and a taste for shiny things.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "coldtick",
+   "Name": "Coldtick",
+   "Text": "a fat grey tick the size of a hound, belly glowing faint green.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100,
+   "Rads": 1
+  },
+  {
+   "Id": "hushling",
+   "Name": "Hushling",
+   "Text": "a pale thin thing of old pipe-wire and cloth that walks without sound.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "sumpleech",
+   "Name": "Sumpleech",
+   "Text": "a fat black leech as long as a man, hiding in the cold water.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "ashmole",
+   "Name": "Ashmole",
+   "Text": "a blind, pale digger with shovel hands and a nose full of grit.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "hushbell",
+   "Name": "Hushbell",
+   "Text": "a hanging bell of grey metal that swallows sound, then rings once, very loud.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "deepwarden",
+   "Name": "Deepwarden",
+   "Text": "the Old World keeper machine of the Deep Place, tall, patient, white as bone, with lamps for hands.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "lakeleech",
+   "Name": "Lakeleech",
+   "Text": "A fat grey leech the size of a loaf, in the black water of the lower halls.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "mudmaw",
+   "Name": "Mudmaw",
+   "Text": "A fat grey lake-toad the size of a barrel, with a mouth like a dropped bucket.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "tidethief",
+   "Name": "Tidethief",
+   "Text": "A thin river bandit in a patched wetsuit, quick with a hooked pole.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "tidebrute",
+   "Name": "Tidebrute",
+   "Text": "A hulking lake-hog, slick with weed, tusks wrapped in old cable.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "brinecrab",
+   "Name": "Brinecrab",
+   "Text": "A crab as big as a cart, shell crusted with bottle caps and barnacles.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "deepmaw",
+   "Name": "Deepmaw",
+   "Text": "The thing in the lowest hall, a pale pump-eel the length of a bus, all throat and lamp.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "gilthand",
+   "Name": "Gilthand",
+   "Text": "A Gilt Diver bruiser in a brass-plated air helm, paid by the day.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "concierge",
+   "Name": "Concierge",
+   "Text": "An Old World mall-mind wearing a heap of shop dummies, pump arms and coral, voice sweet as a recorded welcome.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "dummyhost",
+   "Name": "Dummyhost",
+   "Text": "A shop mannequin walking on loose wire, smile painted on, grip like a vise.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "musicbot",
+   "Name": "Musicbot",
+   "Text": "A toy-shop wind-up band, drums and cymbals clattering on spider legs.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "ledgerhound",
+   "Name": "Ledgerhound",
+   "Text": "A Gilt Diver guard-dog in a brass collar, trained to bite first and sniff later.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "reelghost",
+   "Name": "Reelghost",
+   "Text": "A tall movie-hall projector-ghost made of flicker, dust and old light, wearing a usher's coat.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "sluicegar",
+   "Name": "Sluicegar",
+   "Text": "A long grey pike-gar, armoured like a roof tile, that lurks in the drowned drains.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "brasshide",
+   "Name": "Brasshide",
+   "Text": "The legend of the lake, a pike as long as a barge, armoured in old brass plate that grew into its skin, with harpoon heads still stuck in its jaw.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "tidewarden",
+   "Name": "Tidewarden",
+   "Text": "An Old World guard-engine rebuilt by the lake, a green-crusted giant with pump arms, a drowned lamp for a head and a voice like a slow bell.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "frostmaw",
+   "Name": "Frostmaw",
+   "Text": "A shaggy white ice-lizard the size of a dog, with a jaw that clicks like a trap.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "snowshade",
+   "Name": "Snowshade",
+   "Text": "A pale drifting shape made of wind and old static, it chills the bones.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "rimebat",
+   "Name": "Rimebat",
+   "Text": "A pale, fat-bellied bat that hangs in frost like a fruit and bites like a nail.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "dishkeeper",
+   "Name": "Dishkeeper",
+   "Text": "An Old World maintenance walker, four legs and a welding arm, still tending dishes nobody needs.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "frostcrawler",
+   "Name": "Frostcrawler",
+   "Text": "A many-legged ice-mining rig gone wild, rimed white, jaws made of drill-bits.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "listener",
+   "Name": "Listener",
+   "Text": "The mind at the heart of Northlight, a wall of old speakers and cold light that answers every sound with a worse one.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "icewarden",
+   "Name": "Icewarden",
+   "Text": "An Old World guard-frame frozen to its post, rimed white, with a stun-rod arm.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "snowhare",
+   "Name": "Snowhare",
+   "Text": "A big white hare with a mean kick and no fear of strangers.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "snowthief",
+   "Name": "Snowthief",
+   "Text": "A lean, white-furred ice fox with a pouch of stolen buttons, quick and sly.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "aurorastag",
+   "Name": "Aurorastag",
+   "Text": "A white stag tall as a hut, antlers wound with old dish-wire that crackles green and violet.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "icewolf",
+   "Name": "Icewolf",
+   "Text": "A lean grey wolf with frost in its ruff and a patient, pale stare.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "boneling",
+   "Name": "Boneling",
+   "Text": "A knee-high stump-creature of pale, brittle wood, all splinter and grudge.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "rotbark",
+   "Name": "Rotbark",
+   "Text": "A grey, swollen tree-brute with fungus shelves and a slow, heavy swing.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "greyhusk",
+   "Name": "Greyhusk",
+   "Text": "A hollow Rootfolk shell, hard as bone, still moving on old orders.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "blightmother",
+   "Name": "Blightmother",
+   "Text": "The Grey Mother, a towering pale tree-heart that drinks the green from everything near her.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "bonewalker",
+   "Name": "Bonewalker",
+   "Text": "A dead walking tree, white as a rib, still striding on its roots.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "blightheart",
+   "Name": "Blightheart",
+   "Text": "A grey knot of root and bone-wood as big as a barn, with a slow wet pulse.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "sapwasp",
+   "Name": "Sapwasp",
+   "Text": "A fat yellow wasp that nests in dead stumps and stings like a hot nail.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "pollenhound",
+   "Name": "Pollenhound",
+   "Text": "A shaggy wild dog caked in yellow pollen, sneezing and snapping.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "rindbear",
+   "Name": "Rindbear",
+   "Text": "A bear armoured in loose grey bark, blight-mad and slow to stop.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "canbot",
+   "Name": "Canbot",
+   "Text": "A squat cannery machine on rails, all clamps and tin arms, still sorting cans that rotted away.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "antlerking",
+   "Name": "Antlerking",
+   "Text": "The Antler King, a great white stag tall as a cart, crowned in bone-pale antlers that ring like bells when he charges.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "thornrat",
+   "Name": "Thornrat",
+   "Text": "A rat the size of a dog, hide stuck with burrs and bark-chips, quick and spiteful.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "thornstag",
+   "Name": "Thornstag",
+   "Text": "A white-antlered deer of bone and bark that charges with its head down.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "mirecrawler",
+   "Name": "Mirecrawler",
+   "Text": "A grey root-snarl that drags itself through marsh water on a hundred thin legs.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "rootsire",
+   "Name": "Rootsire",
+   "Text": "The Sire of the Deep, a vast white tree-tyrant grown through the vault, its crown of antler-roots ringing like cold bells.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "seedsnare",
+   "Name": "Seedsnare",
+   "Text": "A grey vine-bundle that lies in the dark like a coiled rope and tightens when stepped on.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "bellwraith",
+   "Name": "Bellwraith",
+   "Text": "A cloud of loose bell-wire and bone-white scrap that rings as it swings.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "cellarmold",
+   "Name": "Cellarmold",
+   "Text": "A grey-green mat of cellar mold that grips ankles and breathes spores.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "ironmoth",
+   "Name": "Ironmoth",
+   "Text": "A moth the size of a dinner plate, wings of grey foil, drawn to every lit lamp.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "gearmonk",
+   "Name": "Gearmonk",
+   "Text": "A hooded forge-servant of riveted plates, chanting as it swings a hammer-arm.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "slagbell",
+   "Name": "Slagbell",
+   "Text": "A bell-bodied war machine on four legs, ringing a note that rattles your bones.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "ironcantor",
+   "Name": "Ironcantor",
+   "Text": "The Prior in a walking frame of black iron, singing orders to every machine in earshot.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "canticle",
+   "Name": "Canticle",
+   "Text": "A woken forge-mind in a wall of brass pipes and hanging bells. It sings in a hundred voices, and every note hits like a hammer.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "cablecoil",
+   "Name": "Cablecoil",
+   "Text": "A knot of live cable, thick as a thigh, that lunges from the dark and bites with sparks.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "lampwight",
+   "Name": "Lampwight",
+   "Text": "A glass-bellied scavenger drone that steals light and stings with it.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "thornbride",
+   "Name": "Thornbride",
+   "Text": "A hedge-woman of grey bramble and old lace, grown wild in a neglected glasshouse.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "tickwarden",
+   "Name": "Tickwarden",
+   "Text": "A knee-high clockwork guard of brass and spring, ticking louder as it angers.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "hushmonk",
+   "Name": "Hushmonk",
+   "Text": "A tall, silent forge-servant in a felt cowl, its footsteps muffled, its fists not.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "relayjack",
+   "Name": "Relayjack",
+   "Text": "A knee-high maintenance crawler of cracked plastic and live wire, still sweeping a floor no one has walked in years.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "greatgong",
+   "Name": "Greatgong",
+   "Text": "The Pilgrim Bell, a forty-foot walking bell-engine on iron legs, green with age. Its ring cracks stone.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "bellkid",
+   "Name": "Bellkid",
+   "Text": "A calf-sized bell-walker with a cracked voice, a lost lamb of the old engine.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "chimewraith",
+   "Name": "Chimewraith",
+   "Text": "A thin ghost-machine of hanging chimes and loose wire, ringing as it drifts.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "anvilkeeper",
+   "Name": "Anvilkeeper",
+   "Text": "A hulking guardian of black iron, shaped like a kneeling monk, with a furnace burning in its chest and a hammer for each hand.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "whistlecap",
+   "Name": "Whistlecap",
+   "Text": "a grey fungus the size of a dog that whistles a tune to draw you close.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "mopbot",
+   "Name": "Mopbot",
+   "Text": "a cleaning machine that still scrubs everything, including you.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "manyeye",
+   "Name": "Manyeye",
+   "Text": "a pale deer with too many eyes, all of them watching.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "ledgerbat",
+   "Name": "Ledgerbat",
+   "Text": "a fat bat that nests in paper and bites like a clerk.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "carcrab",
+   "Name": "Carcrab",
+   "Text": "a crab wearing a car door for a shell.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "hushmoth",
+   "Name": "Hushmoth",
+   "Text": "a moth as big as a door whose wings eat sound.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "armsmith",
+   "Name": "Armsmith",
+   "Text": "a ceiling-hung factory arm that still tries to build things, out of you.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "slagtoad",
+   "Name": "Slagtoad",
+   "Text": "a fat toad, warm as a stove, that spits molten drool.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "pylonbat",
+   "Name": "Pylonbat",
+   "Text": "a bat as big as a door that sleeps on live wires and hums.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "gantrywalker",
+   "Name": "Gantrywalker",
+   "Text": "a tall rust crane that learned to stride, hook swinging.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "tankeel",
+   "Name": "Tankeel",
+   "Text": "a pale eel as long as a bus, wrapped in the dam's old pipes.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "boxcrab",
+   "Name": "Boxcrab",
+   "Text": "a crab living in a steel box, claws like bolt cutters.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "tankling",
+   "Name": "Tankling",
+   "Text": "pale thin folk of the glass tanks, wrapped in a coat of water that follows them.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "mopdrone",
+   "Name": "Mopdrone",
+   "Text": "a round floor-cleaning machine that now polishes people.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "domecreep",
+   "Name": "Domecreep",
+   "Text": "a gourd-vine that crawls the greenhouse glass on hundreds of root feet.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "pagewyrm",
+   "Name": "Pagewyrm",
+   "Text": "a long paper-fed worm that nests in the book stacks.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "flickerling",
+   "Name": "Flickerling",
+   "Text": "a thing of loose light that jumps from the old film screen.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "mothlion",
+   "Name": "Mothlion",
+   "Text": "a stuffed lion worn like a coat by a swarm of moths.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "coastercar",
+   "Name": "Coastercar",
+   "Text": "a runaway ride car with one headlamp and a bad temper.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "hollowstar",
+   "Name": "Hollowstar",
+   "Text": "a cold lantern of the dark dome that drinks the light from your hands.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "nightkeeper",
+   "Name": "Nightkeeper",
+   "Text": "a vault guard-machine that has not slept in two hundred years.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "saltcrawler",
+   "Name": "Saltcrawler",
+   "Text": "A pale, many-legged crab-thing the size of a dog, crusted white, that hunts under the crust.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "crustjackal",
+   "Name": "Crustjackal",
+   "Text": "A lean salt-grey scavenger hound with cracked paws and a hungry grin.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "saltmaw",
+   "Name": "Saltmaw",
+   "Text": "A fat, pale burrower that waits under the crust and snaps up through it.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "brinewisp",
+   "Name": "Brinewisp",
+   "Text": "A floating blue flicker born of bad water and old signals.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "windrider",
+   "Name": "Windrider",
+   "Text": "A clan raider on a sail-sled, face wrapped in white cloth, hook-pole in hand.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "thronewarden",
+   "Name": "Thronewarden",
+   "Text": "An Old World guard-frame fused with salt crystal, still sworn to an empty chair.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "crownguard",
+   "Name": "Crownguard",
+   "Text": "A stiff Old World guard-frame in a salt-crusted crown, still saluting a king who died long ago.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "harvester",
+   "Name": "Harvester",
+   "Text": "The Crowned Harvester, a mine-engine the size of a house, blades rimed white, a ring of dull gold welded to its brow, singing in a voice like grinding salt.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "brinehound",
+   "Name": "Brinehound",
+   "Text": "A grey, salt-caked guard hound with a chain-scar collar, loyal to a dead master.",
+   "Hp": 9,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6",
+   "Dex": 1,
+   "Xp": 50
+  },
+  {
+   "Id": "crystalwarden",
+   "Name": "Crystalwarden",
+   "Text": "A hulking old guard-frame grown over with salt crystals, one arm a sparking prod.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "whitehauler",
+   "Name": "Whitehauler",
+   "Text": "Old Whitemane, a salt-hauler engine as long as a barn, hull bleached bone-white, eight wheels taller than a man, one cracked lamp for an eye.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "sleetguard",
+   "Name": "Sleetguard",
+   "Text": "A Dunes clan watchman in grey wraps, short club, long patience.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "glassjackal",
+   "Name": "Glassjackal",
+   "Text": "A lean pan-dog with fur like spun glass, quick and wary, hunting in twos.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "brineheart",
+   "Name": "Brineheart",
+   "Text": "A hulking salt-crystal guardian with a glowing blue core in its chest, humming like a bell. It guards the deep vault and does not tire.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500,
+   "Rads": 2
+  },
+  {
+   "Id": "gapstalker",
+   "Name": "Gapstalker",
+   "Text": "a long grey cat-thing with too many joints, that walks out of the air. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "fraylight",
+   "Name": "Fraylight",
+   "Text": "a drifting knot of loose light that stings like a wasp. threat.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "tidehound",
+   "Name": "Tidehound",
+   "Text": "a wet, glassy hound from somewhere with no ground. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "foldhound",
+   "Name": "Foldhound",
+   "Text": "a lean grey dog that steps out of the air a pace away and folds back in again. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "thinmoth",
+   "Name": "Thinmoth",
+   "Text": "a moth the size of a door, wings like torn window glass. threat.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "rattleback",
+   "Name": "Rattleback",
+   "Text": "a slab-shelled crawler with old rifle barrels grown through its hide. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "mirrorstag",
+   "Name": "Mirrorstag",
+   "Text": "a stag made of bright glare, with a second, darker stag inside it. threat.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "knotmaw",
+   "Name": "Knotmaw",
+   "Text": "a wet-black, many-edged mouth that hangs where Glowlines cross. threat.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200,
+   "Rads": 2
+  },
+  {
+   "Id": "lanternmoth",
+   "Name": "Lanternmoth",
+   "Text": "a moth the size of a door, wings lit like lamp-glass, dust that burns the eyes. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "foldstag",
+   "Name": "Foldstag",
+   "Text": "a pale stag that steps out of one place and into another, antlers of bent light. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "tideling",
+   "Name": "Tideling",
+   "Text": "a long grey swimmer from some drowned sea, flopping on dry ground, mouth full of needles. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "echoknight",
+   "Name": "Echoknight",
+   "Text": "a tall figure in plated cloth and glass, who repeats every blow a heartbeat late. threat.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "gloamer",
+   "Name": "Gloamer",
+   "Text": "a tall, stooped guard-beast of the Lanternfolk, skin like wet slate, a lamp growing from its back. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "tidemother",
+   "Name": "Tidemother",
+   "Text": "a vast slow storm with a face, rolling around the far gate and pulling at the Seam like a mouth at a straw. threat.",
+   "Hp": 80,
+   "Ac": 16,
+   "Atk": 7,
+   "Dmg": "2d10+4",
+   "Dex": 0,
+   "Xp": 1200
+  },
+  {
+   "Id": "tearfox",
+   "Name": "Tearfox",
+   "Text": "a fox made of folded light and bone-white fur, steps in and out of the air. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "gatesnare",
+   "Name": "Gatesnare",
+   "Text": "a knot of old wire and Glow that wakes when a door is forced. threat.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500,
+   "Rads": 2
+  },
+  {
+   "Id": "hushcrow",
+   "Name": "Hushcrow",
+   "Text": "a silent black bird that sings only on the other side of the Seam. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "ringhart",
+   "Name": "Ringhart",
+   "Text": "a great pale deer-shape with a ring of cold light turning slowly around its antlers. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "skyjaw",
+   "Name": "Skyjaw",
+   "Text": "a long-necked scavenger bird from another sky, beak like a rusty gate hinge. threat.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "airwhale",
+   "Name": "Airwhale",
+   "Text": "a vast grey whale that swims through the air, hide hung with glass barnacles, singing a low bell-note. threat.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "wirehound",
+   "Name": "Wirehound",
+   "Text": "a dog of braided copper wire with a lamp for a heart, loyal to whoever feeds it. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "latchwarden",
+   "Name": "Latchwarden",
+   "Text": "a tall cage of brass and light that locks itself around thieves. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "nightbuyer",
+   "Name": "Nightbuyer",
+   "Text": "a thin shape of dusk and coat-tails, with a smile that arrives before the face. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "platformghast",
+   "Name": "Platformghast",
+   "Text": "a long pale rider from a stopped train, mouth full of ticket-punches. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "mirrorcrab",
+   "Name": "Mirrorcrab",
+   "Text": "a crab as wide as a cart, shell polished to a mirror, claws that snap on your own reflection. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "skyeel",
+   "Name": "Skyeel",
+   "Text": "a long pale eel that swims through the open air above the Hush, trailing a hiss of cold. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "threadmaw",
+   "Name": "Threadmaw",
+   "Text": "a long pale worm that sews itself through the air with a hundred bright threads. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "driftcrab",
+   "Name": "Driftcrab",
+   "Text": "a crab the size of a cart, shell full of blue sand that never stops pouring. threat.",
+   "Hp": 18,
+   "Ac": 13,
+   "Atk": 4,
+   "Dmg": "1d8+2",
+   "Dex": 1,
+   "Xp": 100
+  },
+  {
+   "Id": "echohound",
+   "Name": "Echohound",
+   "Text": "a hound-shape made of other dogs' barking, never quite where you hear it. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "glasswalker",
+   "Name": "Glasswalker",
+   "Text": "a tall thin figure of mirror-glass that wears your face badly. threat.",
+   "Hp": 32,
+   "Ac": 14,
+   "Atk": 5,
+   "Dmg": "2d6+2",
+   "Dex": 0,
+   "Xp": 250
+  },
+  {
+   "Id": "knotkeeper",
+   "Name": "Knotkeeper",
+   "Text": "a towering tangle of five colored light-cords, wrapped around a heart like a clenched fist. threat.",
+   "Hp": 48,
+   "Ac": 15,
+   "Atk": 6,
+   "Dmg": "2d8+3",
+   "Dex": 1,
+   "Xp": 500
+  },
+  {
+   "Id": "sentry-kessler",
+   "Name": "Old sentry drone",
+   "Hp": 14,
+   "Ac": 14,
+   "Atk": 4,
+   "Dmg": "1d10",
+   "Dex": 1,
+   "Xp": 150,
+   "Machine": true,
+   "Text": "Kessler's door guard: older than the road drones, slower, and one barrel of its two is rusted shut."
+  },
+  {
+   "Id": "carter",
+   "Name": "Hired carter",
+   "Hp": 11,
+   "Ac": 11,
+   "Atk": 3,
+   "Dmg": "1d6+1",
+   "Dex": 0,
+   "Xp": 60,
+   "Wis": 0,
+   "Text": "Paid by the load, not by the fight. Swings a whip like he would rather be holding the reins."
+  }
+ ]
+}

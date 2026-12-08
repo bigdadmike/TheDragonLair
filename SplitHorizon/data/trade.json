@@ -1,0 +1,656 @@
+{
+ "_about": "The trade network (owner 2026-11-25 23:41-23:46): commodities bought and sold across fifty market sites on the net, a rented warehouse that sets how much you can hold, contraband that moves your reputation, market events that push some goods up and others down, interdictions you can bribe, hack or talk your way out of, and intel of four rarities from your runs for the brokers. Numbers are Doc's first pass for Gandor.",
+ "Commodities": [
+  {
+   "Id": "protein",
+   "Name": "Synth-protein",
+   "Base": 40,
+   "Swing": 30,
+   "Size": 1,
+   "Kind": "Food"
+  },
+  {
+   "Id": "vatcoffee",
+   "Name": "Vat coffee",
+   "Base": 65,
+   "Swing": 35,
+   "Size": 1,
+   "Kind": "Food"
+  },
+  {
+   "Id": "water",
+   "Name": "Water filters",
+   "Base": 90,
+   "Swing": 40,
+   "Size": 1,
+   "Kind": "Utility"
+  },
+  {
+   "Id": "coolant",
+   "Name": "Rig coolant",
+   "Base": 120,
+   "Swing": 45,
+   "Size": 2,
+   "Kind": "Utility"
+  },
+  {
+   "Id": "medgel",
+   "Name": "Med-gel",
+   "Base": 180,
+   "Swing": 40,
+   "Size": 1,
+   "Kind": "Medical"
+  },
+  {
+   "Id": "chips",
+   "Name": "Blank data chips",
+   "Base": 70,
+   "Swing": 30,
+   "Size": 1,
+   "Kind": "Tech"
+  },
+  {
+   "Id": "scrap",
+   "Name": "Scrap chrome",
+   "Base": 55,
+   "Swing": 50,
+   "Size": 3,
+   "Kind": "Salvage"
+  },
+  {
+   "Id": "rare",
+   "Name": "Rare-earth pellets",
+   "Base": 320,
+   "Swing": 55,
+   "Size": 2,
+   "Kind": "Industrial"
+  },
+  {
+   "Id": "holosilk",
+   "Name": "Holo-silk",
+   "Base": 260,
+   "Swing": 50,
+   "Size": 1,
+   "Kind": "Luxury"
+  },
+  {
+   "Id": "optics",
+   "Name": "Optic lenses",
+   "Base": 410,
+   "Swing": 45,
+   "Size": 1,
+   "Kind": "Tech"
+  },
+  {
+   "Id": "glow",
+   "Name": "Glow (street stim)",
+   "Base": 150,
+   "Swing": 70,
+   "Size": 1,
+   "Kind": "Contraband",
+   "Illegal": true,
+   "Heat": 1,
+   "Street": 1,
+   "Standing": {
+    "authority": -2
+   }
+  },
+  {
+   "Id": "wipetabs",
+   "Name": "Wipe-tabs",
+   "Base": 230,
+   "Swing": 60,
+   "Size": 1,
+   "Kind": "Contraband",
+   "Illegal": true,
+   "Heat": 1,
+   "Street": 1,
+   "Standing": {
+    "authority": -2
+   }
+  },
+  {
+   "Id": "rawware",
+   "Name": "Unlicensed cyberware",
+   "Base": 700,
+   "Swing": 60,
+   "Size": 2,
+   "Kind": "Contraband",
+   "Illegal": true,
+   "Heat": 2,
+   "Street": 2,
+   "Standing": {
+    "authority": -3,
+    "brightwater": -2
+   }
+  },
+  {
+   "Id": "gunparts",
+   "Name": "Gun parts",
+   "Base": 480,
+   "Swing": 55,
+   "Size": 2,
+   "Kind": "Contraband",
+   "Illegal": true,
+   "Heat": 2,
+   "Street": 2,
+   "Standing": {
+    "authority": -3
+   }
+  },
+  {
+   "Id": "blackice",
+   "Name": "Black ICE samples",
+   "Base": 900,
+   "Swing": 75,
+   "Size": 1,
+   "Kind": "Contraband",
+   "Illegal": true,
+   "Heat": 3,
+   "Street": 3,
+   "Standing": {
+    "authority": -4,
+    "halvorsen": -2
+   }
+  },
+  {
+   "Id": "relief",
+   "Name": "Relief crates (charity)",
+   "Base": 100,
+   "Swing": 20,
+   "Size": 3,
+   "Kind": "Relief",
+   "Humanity": 1,
+   "Standing": {
+    "commons": 1
+   }
+  }
+ ],
+ "Districts": [
+  [
+   "aurelian",
+   "The Spires"
+  ],
+  [
+   "brightwater",
+   "Clinic Row"
+  ],
+  [
+   "halvorsen",
+   "The Spires Floor"
+  ],
+  [
+   "corvid",
+   "Dockside"
+  ],
+  [
+   "tessellate",
+   "The Deep Racks"
+  ],
+  [
+   "washline",
+   "The Wash"
+  ],
+  [
+   "commons",
+   "Lantern Market"
+  ],
+  [
+   "authority",
+   "The Shelf"
+  ],
+  [
+   "yard",
+   "The Spinner's Yard"
+  ],
+  [
+   "undertow",
+   "The Undertow"
+  ]
+ ],
+ "Places": {
+  "_about": "NetRunner N29 (Gandor RULINGS 1 A1): trade districts that are a place inside one of the eight, not a district of their own. The glossary card reads these.",
+  "halvorsen": "The exchange floor, in the Spires.",
+  "yard": "A place in the Wash.",
+  "undertow": "Under the fish market, Dockside."
+ },
+ "SiteKinds": [
+  {
+   "Id": "exchange",
+   "Name": "Exchange",
+   "Fee": 20,
+   "Hours": 1,
+   "Black": false,
+   "Broker": false,
+   "Security": 3
+  },
+  {
+   "Id": "bazaar",
+   "Name": "Bazaar",
+   "Fee": 5,
+   "Hours": 1,
+   "Black": false,
+   "Broker": false,
+   "Security": 1
+  },
+  {
+   "Id": "depot",
+   "Name": "Freight depot",
+   "Fee": 15,
+   "Hours": 2,
+   "Black": false,
+   "Broker": false,
+   "Security": 2
+  },
+  {
+   "Id": "grey",
+   "Name": "Grey board",
+   "Fee": 30,
+   "Hours": 2,
+   "Black": true,
+   "Broker": true,
+   "Security": 1
+  },
+  {
+   "Id": "broker",
+   "Name": "Data broker",
+   "Fee": 40,
+   "Hours": 1,
+   "Black": false,
+   "Broker": true,
+   "Security": 2
+  }
+ ],
+ "Warehouses": [
+  {
+   "Id": "none",
+   "Name": "No storage (your pockets)",
+   "Space": 6,
+   "Rent": 0
+  },
+  {
+   "Id": "locker",
+   "Name": "Locker in the Wash",
+   "Space": 20,
+   "Rent": 40,
+   "Deposit": 80
+  },
+  {
+   "Id": "lockup",
+   "Name": "Lockup under the Docks",
+   "Space": 60,
+   "Rent": 120,
+   "Deposit": 240
+  },
+  {
+   "Id": "bay",
+   "Name": "Loading bay, Corvid",
+   "Space": 150,
+   "Rent": 260,
+   "Deposit": 600
+  },
+  {
+   "Id": "hangar",
+   "Name": "Hangar under the Spires",
+   "Space": 400,
+   "Rent": 600,
+   "Deposit": 1500
+  }
+ ],
+ "Upgrades": [
+  {
+   "Id": "locks",
+   "Name": "Better locks",
+   "Price": 300,
+   "Rent": 10,
+   "What": "Thieves take nothing. Break-ins at a warehouse without them take a tenth of one stack."
+  },
+  {
+   "Id": "shielded",
+   "Name": "Shielded hold",
+   "Price": 900,
+   "Rent": 30,
+   "What": "Contraband in it does not show on a scan: interdictions come half as often."
+  },
+  {
+   "Id": "climate",
+   "Name": "Climate control",
+   "Price": 500,
+   "Rent": 20,
+   "What": "Food and medical goods do not spoil (without it, a tenth goes off each week)."
+  },
+  {
+   "Id": "dock",
+   "Name": "Freight dock",
+   "Price": 1200,
+   "Rent": 40,
+   "What": "+50 percent space."
+  }
+ ],
+ "Events": [
+  {
+   "Text": "Corvid dockworkers strike. Nothing moves off the boats.",
+   "Up": {
+    "coolant": 60,
+    "rare": 40,
+    "scrap": 30
+   },
+   "Down": {
+    "vatcoffee": -20
+   }
+  },
+  {
+   "Text": "A heatwave in the Wash. Every filter in the city sells.",
+   "Up": {
+    "water": 80,
+    "coolant": 30
+   },
+   "Down": {
+    "holosilk": -25
+   }
+  },
+  {
+   "Text": "Clinic Row recalls a batch of med-gel.",
+   "Up": {
+    "medgel": 70
+   },
+   "Down": {
+    "rawware": -20
+   }
+  },
+  {
+   "text_alias": "",
+   "Text": "The Port Authority sweeps the grey boards.",
+   "Up": {
+    "glow": 50,
+    "wipetabs": 40,
+    "gunparts": 40
+   },
+   "Down": {
+    "scrap": -20
+   }
+  },
+  {
+   "Text": "Aurelian opens its compute tower. Chips and optics fly.",
+   "Up": {
+    "chips": 50,
+    "optics": 40
+   },
+   "Down": {
+    "protein": -15
+   }
+  },
+  {
+   "Text": "A glut of salvage after the Spires' refit.",
+   "Up": {
+    "protein": 10
+   },
+   "Down": {
+    "scrap": -45,
+    "rare": -25
+   }
+  },
+  {
+   "Text": "Fashion week on Neon Row.",
+   "Up": {
+    "holosilk": 70
+   },
+   "Down": {
+    "water": -15
+   }
+  },
+  {
+   "Text": "A black ICE leak on the grey boards. Everyone wants a sample, nobody wants to hold one.",
+   "Up": {
+    "blackice": 60
+   },
+   "Down": {
+    "wipetabs": -30
+   }
+  },
+  {
+   "Text": "A food convoy is hijacked on the causeway.",
+   "Up": {
+    "protein": 60,
+    "vatcoffee": 40,
+    "relief": 40
+   },
+   "Down": {
+    "optics": -20
+   }
+  },
+  {
+   "Text": "Halvorsen-Kato dumps old stock to make room.",
+   "Up": {
+    "relief": 10
+   },
+   "Down": {
+    "optics": -35,
+    "chips": -30
+   }
+  },
+  {
+   "Text": "A gang war in the Undertow. Iron is worth its weight.",
+   "Up": {
+    "gunparts": 70,
+    "medgel": 40
+   },
+   "Down": {
+    "holosilk": -20
+   }
+  },
+  {
+   "Text": "The clinics flood the market with cheap grafts.",
+   "Up": {
+    "medgel": 10
+   },
+   "Down": {
+    "rawware": -40
+   }
+  }
+ ],
+ "Interdiction": {
+  "Base": 18,
+  "PerHeat": 2,
+  "PerSecurity": 6,
+  "Shielded": 50,
+  "Fine": 25,
+  "Heat": 3,
+  "Bribe": {
+   "Base": 60,
+   "PerSecurity": 10,
+   "CostPct": 15
+  },
+  "Hack": {
+   "Base": 35,
+   "Skill": "intrusion",
+   "PerRank": 8,
+   "PerSecurity": -5,
+   "Trace": 0
+  },
+  "Talk": {
+   "Base": 30,
+   "Skill": "negotiation",
+   "PerRank": 8,
+   "PerSecurity": -4
+  }
+ },
+ "Intel": {
+  "Rarities": [
+   [
+    "common",
+    60,
+    80
+   ],
+   [
+    "uncommon",
+    25,
+    220
+   ],
+   [
+    "rare",
+    12,
+    650
+   ],
+   [
+    "legendary",
+    3,
+    2200
+   ]
+  ],
+  "Topics": [
+   "shift rosters",
+   "a vault's access log",
+   "a board member's calendar",
+   "the ICE schedule",
+   "a shipping manifest",
+   "a payroll file",
+   "an affair in the minutes",
+   "a backdoor password",
+   "a merger draft",
+   "a black-budget ledger"
+  ],
+  "BrokerSwing": 40
+ },
+ "Names": {
+  "undertow-grey": "Neon Cairo",
+  "corvid-bazaar": "The Salt Market",
+  "washline-bazaar": "Rinse Row",
+  "yard-grey": "The Spinner's Loom",
+  "aurelian-exchange": "The Glass Floor",
+  "halvorsen-broker": "Kato Quiet Room",
+  "commons-bazaar": "The Long Table",
+  "authority-exchange": "Customs House",
+  "tessellate-broker": "The Tessellate Whisper",
+  "brightwater-depot": "Cold Chain Twelve",
+  "corvid-grey": "Bilge",
+  "washline-grey": "The Drain"
+ },
+ "Encounters": {
+  "_about": "Side quests and random encounters on the trade net (owner 23:49: 'a fixer approaches you when you hit Neon Cairo... we are only as good as our quests, events and random encounters'). One may fire when you connect to a site. Kinds: deliver (bring goods to a site by a day), courier (carry a package; it takes space and may draw a stop), tip (pay for a look at the next market event), scam (Streetwise spots it), gift (a file for free), buyer (a buyer pays over the odds for one good right now).",
+  "Chance": 22,
+  "List": [
+   {
+    "Id": "fixer-water",
+    "Kind": "deliver",
+    "Who": "Mirelle, a fixer in a paper-white suit",
+    "Line": "The Washline is dry and my people are thirsty. Bring %(qty)d water filters to %(site)s inside %(days)d days. I pay %(reward)d over market.",
+    "Good": "water",
+    "Qty": 10,
+    "Days": 4,
+    "Reward": 600,
+    "Standing": {
+     "washline": 4
+    }
+   },
+   {
+    "Id": "fixer-medgel",
+    "Kind": "deliver",
+    "Who": "Sister Anwen from the free clinic",
+    "Line": "Clinic Row cannot buy what it needs at Clinic Row prices. %(qty)d med-gel at %(site)s in %(days)d days and you have a friend in Brightwater.",
+    "Good": "medgel",
+    "Qty": 6,
+    "Days": 5,
+    "Reward": 500,
+    "Standing": {
+     "brightwater": 5
+    },
+    "Humanity": 2
+   },
+   {
+    "Id": "fixer-guns",
+    "Kind": "deliver",
+    "Who": "a voice with no face, from the Undertow",
+    "Line": "%(qty)d gun parts to %(site)s in %(days)d days. Don't ask what for. %(reward)d on top.",
+    "Good": "gunparts",
+    "Qty": 4,
+    "Days": 3,
+    "Reward": 1400,
+    "Standing": {
+     "authority": -3
+    },
+    "Street": 3
+   },
+   {
+    "Id": "fixer-silk",
+    "Kind": "deliver",
+    "Who": "Tess Varga, a designer with a deadline",
+    "Line": "The show opens in %(days)d days and my silk is stuck in customs. %(qty)d holo-silk to %(site)s. %(reward)d, and my thanks.",
+    "Good": "holosilk",
+    "Qty": 5,
+    "Days": 3,
+    "Reward": 700,
+    "Standing": {
+     "tessellate": 3
+    }
+   },
+   {
+    "Id": "courier-drive",
+    "Kind": "courier",
+    "Who": "a nervous man in a Corvid jacket",
+    "Line": "Take this drive to %(site)s. Don't plug it in. %(reward)d when it arrives, and it has to arrive in %(days)d days.",
+    "Days": 3,
+    "Reward": 450,
+    "Risk": 25
+   },
+   {
+    "Id": "courier-heart",
+    "Kind": "courier",
+    "Who": "a clinic orderly",
+    "Line": "A cold-box. It is exactly what you think it is. %(site)s, %(days)d days, %(reward)d. Nobody stops a cold-box. Usually.",
+    "Days": 2,
+    "Reward": 800,
+    "Risk": 40,
+    "Humanity": -2
+   },
+   {
+    "Id": "tip-broker",
+    "Kind": "tip",
+    "Who": "Ozzie, a broker who sells tomorrow",
+    "Line": "For %(cost)d I'll tell you what the market does next.",
+    "Cost": 120
+   },
+   {
+    "Id": "scam-fake",
+    "Kind": "scam",
+    "Who": "a smiling seller with a great price",
+    "Line": "Optic lenses, half price, today only. Cash first.",
+    "Skill": "streetwise",
+    "Base": 35,
+    "PerRank": 12,
+    "Cost": 300
+   },
+   {
+    "Id": "gift-drop",
+    "Kind": "gift",
+    "Who": "an encrypted drop with your handle on it",
+    "Line": "Somebody left you a file and no name. Maybe a thank-you. Maybe a test."
+   },
+   {
+    "Id": "buyer-rare",
+    "Kind": "buyer",
+    "Who": "a Halvorsen buyer in a hurry",
+    "Line": "I'll take any %(good)s you have right now at %(pct)d percent of the best price in the city.",
+    "Good": "rare",
+    "Pct": 140
+   },
+   {
+    "Id": "buyer-coolant",
+    "Kind": "buyer",
+    "Who": "a tower tech whose rig is cooking",
+    "Line": "Coolant. Now. %(pct)d percent of the best price, cash.",
+    "Good": "coolant",
+    "Pct": 150
+   },
+   {
+    "Id": "buyer-glow",
+    "Kind": "buyer",
+    "Who": "a dealer called Mother Nine",
+    "Line": "Glow. All of it. %(pct)d percent of the best price, and I never saw you.",
+    "Good": "glow",
+    "Pct": 160,
+    "Street": 1
+   }
+  ]
+ }
+}

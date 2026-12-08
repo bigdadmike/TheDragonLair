@@ -1,0 +1,223 @@
+{
+ "Prefix": "drc",
+ "Title": "The Twin",
+ "MinAct": 2,
+ "Entry": "rank:commons>=Known",
+ "EntryRaw": "rank:commons>=Known",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "drc-c1-s01",
+   "Act": 0,
+   "Module": "drc",
+   "Title": "Clean shoes",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "A man in dry shoes is waiting at the top of the stairs. He does not come down.",
+    "CONTRACTOR> My client bought a chip from the woman below. There is a twin. We would like the twin.",
+    "sYn3rgy> Dry shoes, down here. He was carried, or he is new."
+   ],
+   "Choices": [
+    {
+     "Text": "Hear the offer.",
+     "Next": "drc-c1-s02",
+     "Effects": {
+      "flags": [
+       "drc-heard"
+      ]
+     }
+    },
+    {
+     "Text": "Go and tell Spare.",
+     "Next": "drc-c1-s03",
+     "Effects": {
+      "rep": {
+       "commons": 3
+      },
+      "flags": [
+       "drc-warned"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "drc-c1-s02",
+   "Act": 0,
+   "Module": "drc",
+   "Title": "The offer",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "CONTRACTOR> 900 credits and a note on your Tessellate file that says \"useful\"."
+   ],
+   "Choices": [
+    {
+     "Text": "Take it.",
+     "Next": "drc-c1-s04",
+     "Effects": {
+      "flags": [
+       "drc-working-for-them"
+      ]
+     }
+    },
+    {
+     "Text": "Refuse, and tell Spare.",
+     "Next": "drc-c1-s03",
+     "Effects": {
+      "rep": {
+       "commons": 3
+      },
+      "flags": [
+       "drc-warned"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 28
+  },
+  {
+   "Id": "drc-c1-s03",
+   "Act": 0,
+   "Module": "drc",
+   "Title": "Row seven, again",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "SPARE> I never sell the one. He can have a third. I will make him a third.",
+    "She hands you a chip. It is warm."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "drc-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 35
+  },
+  {
+   "Id": "drc-c1-s04",
+   "Act": 0,
+   "Module": "drc",
+   "Title": "The cold aisle",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The twin is in the cold aisle, in a drawer with a paper label. The label says \"mine\"."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "drc-e02",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 41
+  },
+  {
+   "Id": "drc-c1-s05",
+   "Act": 0,
+   "Module": "drc",
+   "Title": "Three of a kind",
+   "Chapter": 0,
+   "Trigger": "encounter-done:drc-e01",
+   "Text": [
+    "The man in dry shoes takes the chip, checks it, nods once.",
+    "sYn3rgy> He has a copy. She has two. Everyone believes they hold the original. Leave it there."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave it there.",
+     "Next": "",
+     "Effects": {
+      "credits": 300,
+      "rep": {
+       "tessellate": 2,
+       "commons": 4
+      },
+      "flags": [
+       "drc-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 46
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "drc-e01",
+   "Reuse": "",
+   "Kind": "chase",
+   "Tier": "1",
+   "Ice": [],
+   "Objective": "carry the third copy up the stairs",
+   "Fail": {
+    "heat": 1,
+    "flags": [
+     "drc-dropped-it"
+    ]
+   },
+   "Reward": {
+    "xp": 20,
+    "flags": [
+     "drc-third-delivered"
+    ]
+   },
+   "Note": "jackless",
+   "Scene": "drc-c1-s03",
+   "Line": 39
+  },
+  {
+   "Id": "drc-e02",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Sentry logic",
+    "Tracer"
+   ],
+   "Objective": "take the twin from the cold aisle",
+   "Fail": {
+    "heat": 2,
+    "rep": {
+     "commons": -4
+    }
+   },
+   "Reward": {
+    "credits": 900,
+    "rep": {
+     "tessellate": 6,
+     "commons": -8
+    },
+    "flags": [
+     "drc-took-the-twin",
+     "drc-done"
+    ]
+   },
+   "Note": "jackless, six nodes",
+   "Scene": "drc-c1-s04",
+   "Line": 44
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

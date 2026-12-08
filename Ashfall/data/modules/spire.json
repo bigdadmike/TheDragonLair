@@ -1,0 +1,4212 @@
+{
+ "Id": "spire",
+ "Title": "The Spire",
+ "Scenes": {
+  "spire-start": {
+   "Text": [
+    "Tallow Cross shrinks behind you, and the east road opens into the ruined plain. The Spire stands white and thin against the morning. Somewhere out there, forty riders in pale paint are days ahead, carrying Syndic Vane's orders. You have water, a road, and a long walk. The wind brings the smell of old ash, and something sweeter, like turned soil."
+   ],
+   "Choices": [
+    {
+     "Text": "I set out along the east road.",
+     "Goto": "spr2-start",
+     "Do": {
+      "quest": {
+       "the-spire": "open"
+      }
+     }
+    },
+    {
+     "Text": "I check my pack, and take a moment to plan.",
+     "Goto": "spr2-start",
+     "Do": {
+      "quest": {
+       "the-spire": "open"
+      }
+     }
+    }
+   ]
+  },
+  "plain-1": {
+   "Text": [
+    "The plain is a graveyard of the old world. Rusted cars sit in rows, doors open like tired mouths. Cracked roads run to nowhere. The ground ticks faintly, a thin Glow rising from the dirt. Dust hangs behind the Pale Convoy's wheel ruts, still fresh. Ahead, a thin cry carries on the wind. A woman's voice, and a hungry growl."
+   ],
+   "Choices": [
+    {
+     "Text": "I read the ruts and the paw prints. Something hunts a lone walker.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "plain-2",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I walk faster toward the cry.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 10,
+      "Pass": "plain-2",
+      "Fail": "plain-2",
+      "What": "walk faster toward the cry",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "plain-2": {
+   "Text": [
+    "A young woman in a green-stitched cloak is backed against a rusted bus. Three ashwolves circle her, lean and grey, tongues lolling. She holds a pruning hook like a spear. A satchel of small cloth packets lies at her feet. When she sees you, she does not beg. She only says, \"Please. The seeds must not be spilled.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "ashwolf",
+        2
+       ]
+      ],
+      "Win": "scout-talk",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I step forward and speak to the wolves in their own old tongue.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "scout-talk",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I draw their eyes to me, and make myself the bigger threat.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 12,
+      "Pass": "scout-talk",
+      "Fail": "scout-talk",
+      "What": "draw their eyes to you, and make",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "scout-talk": {
+   "Text": [
+    "Her name is Sorrel Tillow, a scout of the Seed-Keepers. She has walked ahead of her people for nine days. \"The Clean Line wants the vault locked for pure folk only,\" she says. \"We want the seeds in every field, for every hand.\" She holds out a small packet. \"Help me reach the Spire, and I will not forget it.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I promise to help her, and give her water.",
+     "Goto": "plain-3",
+     "Do": {
+      "rep": {
+       "seed-keepers": 2
+      },
+      "take": {
+       "Water": 1
+      }
+     }
+    },
+    {
+     "Text": "I touch her thoughts, gently, to see if she tells the truth.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "plain-3",
+     "Do": {
+      "rep": {
+       "seed-keepers": 2
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I wish her luck, and go on alone.",
+     "Goto": "plain-3"
+    }
+   ]
+  },
+  "plain-3": {
+   "Text": [
+    "A long scar of glass crosses the plain, where something fell from the sky and burned. The air ticks hard here. Sorrel says the old road runs along the edge, but the edge is hot. Through the middle is shorter, and cooler, if you know where to step. A broken tower leans over it, its stairs half gone."
+   ],
+   "Choices": [
+    {
+     "Text": "I rig a clicker from scrap, and map the cool path.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "plain-4",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I read the ground, and find the safe line.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "plain-4",
+      "Fail": "plain-4",
+      "What": "read the ground, and find the safe",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I climb the tower to spot a better route.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "plain-4",
+      "Fail": "plain-4",
+      "What": "climb the tower to spot a better route",
+      "PassDo": {
+       "give": {
+        "Map scrap": 1
+       }
+      }
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "plain-4": {
+   "Text": [
+    "Dusk. You camp inside a rusted tram car, where the wind cannot find you. Sorrel, if she came, sleeps with her seed satchel under her head. Out on the plain, small orange lights flicker. The Pale Convoy's night fires. Closer still, a chain rattles. A single rider walks his horse in slow circles, watching the road."
+   ],
+   "Choices": [
+    {
+     "Text": "I creep up to the rider and listen.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "plain-5",
+      "Fail": "plain-5",
+      "What": "creep up to the rider and listen",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I sleep, and plan to take the rider at dawn.",
+     "Goto": "plain-5"
+    }
+   ]
+  },
+  "plain-5": {
+   "Text": [
+    "In the grey dawn, two of Vane's riders sit on the road, eating cold beans. Their coats are bone white. One carries a long hook. Their pennant shows a closed gate. They are not looking east. They are watching the road behind them, and they are bored. You could go round them. You could also teach them a lesson."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "spr4-start",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I circle wide, and slip past them.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "spr4-start",
+      "Fail": "spr4-start",
+      "What": "circle wide, and slip past them",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "spire-base": {
+   "Text": [
+    "The Spire is bigger than a hill. Smooth white walls climb out of sight, seamless and cold. At its foot sits a ring of rubble, and three ways in. A dead lift shaft yawns on the north side, cables hanging. At the front, a crowd of pilgrims in blue rags sings before a great gate. And low, near the old river, a flooded tunnel breathes cold air."
+   ],
+   "Choices": [
+    {
+     "Text": "I climb the broken lift shaft.",
+     "Goto": "lift-1"
+    },
+    {
+     "Text": "I join the pilgrims at the front gate.",
+     "Goto": "gate-1"
+    },
+    {
+     "Text": "I wade into the flooded service tunnel.",
+     "Goto": "tunnel-1"
+    }
+   ]
+  },
+  "lift-1": {
+   "Text": [
+    "The lift shaft is a black throat, forty paces up. Rusted cables hang down it like vines. A single cage hangs crooked halfway, held by a cable that sings in the wind. High above, a grey square of light shows where the door might be. It is a long climb, and every handhold is old metal."
+   ],
+   "Choices": [
+    {
+     "Text": "I test each cable, and carry the way up.",
+     "If": {
+      "role": "warden"
+     },
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "lift-4",
+      "Fail": "lift-4",
+      "What": "test each cable, and carry the way up",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I climb the cables hand over hand.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "lift-4",
+      "Fail": "lift-4",
+      "What": "climb the cables hand over hand",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I wire the lift motor, and hope it still has life.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 14,
+      "Pass": "lift-4",
+      "Fail": "lift-3",
+      "What": "wire the lift motor, and hope it",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "lift-3": {
+   "Text": [
+    "The motor wakes with a cough, and a spark leaps across the cage. Blue light pours from the shaft wall. A spirewisp rises, buzzing, a knot of live wire and cold flame. It has lived here since the lights went out. It does not like visitors. It lunges, and the cage sways."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "spirewisp",
+        1
+       ]
+      ],
+      "Win": "lift-4",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I cut the power to the shaft, and starve it of light.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "lift-4",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "lift-4": {
+   "Text": [
+    "At the top of the shaft, a hatch of white metal gives onto a gleaming hall. The air is dry and cool. Dust lies on the floor in a thin skin, and across it run fresh bootprints, many of them. Vane's riders have been here. You pull yourself over the lip and stand, breathing, in the heart of the old world."
+   ],
+   "Choices": [
+    {
+     "Text": "I follow the bootprints, quietly.",
+     "Goto": "inside-hall"
+    }
+   ]
+  },
+  "gate-1": {
+   "Text": [
+    "The pilgrims of the Church of the Last Signal sing in a low drone, hands on the great white gate. They wear blue rags and wires braided in their hair. Their leader, a thin man called Brother Tuning, turns to you with shining eyes. \"The Spire sleeps,\" he says. \"It will wake for those who hear it. Do you hear it, traveler?\""
+   ],
+   "Choices": [
+    {
+     "Text": "I answer with my own signal, a soft chime from my chest.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "gate-3",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "machine-cult": 2
+      }
+     }
+    },
+    {
+     "Text": "I speak of the old world, and its sleeping machines.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 13,
+      "Pass": "gate-3",
+      "Fail": "gate-2",
+      "What": "speak of the old world, and its",
+      "PassDo": {
+       "rep": {
+        "machine-cult": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "I speak softly, and ask to be tuned.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "gate-3",
+      "Fail": "gate-2",
+      "What": "speak softly, and ask to be tuned",
+      "PassDo": {
+       "rep": {
+        "machine-cult": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  "gate-2": {
+   "Text": [
+    "Brother Tuning shakes his head. \"You have not the ear.\" The pilgrims close ranks. A younger pilgrim, a girl with a copper wire in her braid, whispers that Vane's riders paid for a way in last night, and were refused. Brother Tuning wants a gift. Scrap, or a humming relic. Without it, the gate stays shut."
+   ],
+   "Choices": [
+    {
+     "Text": "I give him a handful of Scrap.",
+     "Goto": "gate-3",
+     "Do": {
+      "take": {
+       "Scrap": 3
+      },
+      "rep": {
+       "machine-cult": 1
+      }
+     }
+    },
+    {
+     "Text": "I touch the Brother's thoughts, and find the song he loves.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "gate-3",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I turn away, and try the flooded tunnel instead.",
+     "Goto": "tunnel-1"
+    }
+   ]
+  },
+  "gate-3": {
+   "Text": [
+    "The gate sings open on a white corridor lit by pale blue lamps. Brother Tuning bows. \"Go gently. The Spire listens.\" The pilgrims chant behind you. A girl with a copper wire presses a small silver tag into your palm. \"For luck,\" she whispers. Then the gate closes. Ahead, a hall of white arches waits, and the sound of boots."
+   ],
+   "Choices": [
+    {
+     "Text": "I walk in, and keep my hand on my weapon.",
+     "Goto": "inside-hall",
+     "Do": {
+      "give": {
+       "Humming cylinder": 1
+      }
+     }
+    }
+   ]
+  },
+  "tunnel-1": {
+   "Text": [
+    "The service tunnel is half underwater. Black water laps at your knees, and the walls drip. Pipes run overhead, thick as trees. The air smells of mud and iron. Far ahead, a faint light shows where the tunnel climbs. Something moves in the water, long and slow. Something else clicks in the pipes above."
+   ],
+   "Choices": [
+    {
+     "Text": "I smell the water. Something big, and something small, and neither is friendly.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "tunnel-2",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I wade slowly, and read the ripples ahead.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "tunnel-2",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I watch the water, and wade on.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "tunnel-2",
+      "Fail": "tunnel-2",
+      "What": "watch the water, and wade",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "tunnel-2": {
+   "Text": [
+    "A reedsnapper rises from the black water, and then a second. Their jaws are as wide as your arm. They have lived on the Spire's runoff, and they do not like strangers in the dark. The tunnel is narrow, and the water is cold, and you will have to fight where you stand, or calm them."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "reedsnapper",
+        2
+       ]
+      ],
+      "Win": "tunnel-3",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I calm them, as a beast-keeper would.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 14,
+      "Pass": "tunnel-3",
+      "Fail": "tunnel-3",
+      "What": "calm them, as a beast-keeper would",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "tunnel-3": {
+   "Text": [
+    "A ladder rises from the water, wet and bright. The clicking above is closer now. Pipe scuttlers, a nest of them, clinging to the ceiling pipes, their legs like tin knives. They have not noticed you yet. The ladder is behind them. The light at the top is gold and warm. It is a very narrow place for a fight."
+   ],
+   "Choices": [
+    {
+     "Text": "I slip along the pipes, quiet as the water.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "inside-hall",
+      "Fail": "inside-hall",
+      "What": "slip along the pipes, quiet as",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        2
+       ]
+      ],
+      "Win": "inside-hall",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "inside-hall": {
+   "Text": [
+    "The great hall of the Spire is a white cathedral of arches and lamps, and the air is dry as paper. In niches stand statues of old people, smooth and faceless. Far down the hall, a great round door shines like a mirror. Before it, six of Vane's riders in pale coats stand guard, and a woman in a white cloak stands among them."
+   ],
+   "Choices": [
+    {
+     "Text": "I walk out into the light, and ask to speak to Syndic Vane.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "inside-riders",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I take the pillar, and prepare to strike.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "inside-riders",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I hide behind a statue, and watch.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "inside-riders",
+      "Fail": "inside-riders",
+      "What": "hide behind a statue, and watch",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "inside-riders": {
+   "Text": [
+    "Syndic Orsolo Vane is small, grey and calm. She wears the Clean Line's closed-gate pin. She has the vault's door in front of her, and no key. \"I will not lie,\" she says. \"The seeds are for Limewash Gate. For the clean, and the whole. If you help, you eat well. If you do not, you are in the way.\" Her riders shift."
+   ],
+   "Choices": [
+    {
+     "Text": "I refuse, and strike first.",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "vault-lock",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50,
+       "rep": {
+        "pure-human-enclave": -3
+       }
+      }
+     }
+    },
+    {
+     "Text": "I say nothing, and slip past her guards.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 14,
+      "Pass": "vault-lock",
+      "Fail": "hollow:clinic",
+      "What": "say nothing, and slip past her guards",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I take the high gallery above, and drop onto the door side.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "vault-lock",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "vault-lock": {
+   "Text": [
+    "The vault door is a perfect round of white metal, and in its center sits a plate of six glowing symbols. A slot below it holds nothing. A whisper of cold air leaks from the seam. Something inside, deep in the Spire, hums and waits. This is the lock. Vane did not have the key. Perhaps you do."
+   ],
+   "Choices": [
+    {
+     "Text": "I study the vault's lock.",
+     "Puzzle": {
+      "Item": "Warm black box",
+      "Then": "vault-guardian"
+     }
+    },
+    {
+     "Text": "I open the plate and trace the circuit by hand.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "vault-guardian",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I press my palm to the plate and speak the old words, in my own voice.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "vault-guardian",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "vault-guardian": {
+   "Text": [
+    "The door swings open on a dim chamber, and a voice speaks in warm, polite tones. \"Welcome. Please state your authority.\" A white vaultwarden unfolds from the dark, three legs, a blue eye, and a body like a tall, smooth egg. It does not believe you have any. It raises one arm, and the arm is a gun."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "vaultwarden",
+        1
+       ]
+      ],
+      "Win": "vault-choice",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 100
+      }
+     }
+    },
+    {
+     "Text": "I answer it in the old formal speech, and plead our case.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 16,
+      "Pass": "vault-choice",
+      "Fail": "hollow:clinic",
+      "What": "answer it in the old formal speech",
+      "PassDo": {
+       "xp": 100
+      }
+     }
+    }
+   ]
+  },
+  "vault-choice": {
+   "Text": [
+    "The vault is cold and quiet. Rows of silver cases stretch into the dark, humming faintly. A console in the center glows with three open options. Sorrel stands at one end, hands clasped. Brother Tuning's pilgrims chant faintly through the walls. Vane waits at the door, hand on her pin. What the world does next is up to you."
+   ],
+   "Choices": [
+    {
+     "Text": "I give the seeds to the Seed-Keepers, for every field.",
+     "Goto": "end-seeds",
+     "Do": {
+      "rep": {
+       "seed-keepers": 3,
+       "pure-human-enclave": -3
+      }
+     }
+    },
+    {
+     "Text": "I let the Church wake the Spire.",
+     "Goto": "end-woken",
+     "Do": {
+      "rep": {
+       "machine-cult": 3,
+       "seed-keepers": -3
+      }
+     }
+    },
+    {
+     "Text": "I make a deal with Vane, and share the vault.",
+     "Goto": "end-deal",
+     "Do": {
+      "rep": {
+       "pure-human-enclave": 3,
+       "machine-cult": -3
+      }
+     }
+    }
+   ]
+  },
+  "end-seeds": {
+   "Text": [
+    "You break the seal on a hundred silver cases. Sorrel weeps and laughs and runs her fingers through the seed. Seed-Keepers wagons wait outside, and in hours they are loaded. Vane stands stiff and silent. \"This will not end well,\" she says. But she does not stop you. The seeds go out to every field, every hand, in every settlement."
+   ],
+   "Choices": [
+    {
+     "Text": "I walk out into the light with the wagons.",
+     "Goto": "spr3-start",
+     "Do": {
+      "flag": [
+       "spire-seeds-shared"
+      ],
+      "xp": 100
+     }
+    }
+   ]
+  },
+  "end-woken": {
+   "Text": [
+    "You press the old command, and the Spire wakes. Lights race up its walls. A deep hum rolls across the plain. The pilgrims fall to their knees outside, singing. Brother Tuning laughs, tears on his cheeks. Sorrel shouts in anger. The seeds are still here, but the Spire is now awake, and watching, and no one is sure what it wants."
+   ],
+   "Choices": [
+    {
+     "Text": "I stand in the glow of the waking machine.",
+     "Goto": "spr3-start",
+     "Do": {
+      "flag": [
+       "spire-woken"
+      ],
+      "xp": 100
+     }
+    }
+   ]
+  },
+  "end-deal": {
+   "Text": [
+    "Vane offers her hand, small and dry. \"Half the vault goes to Limewash Gate,\" she says. \"Half to your hands, to do with as you like. No blood spilled. No more riders.\" It is not a clean peace, but it is a peace. Her riders carry out the first cases. Sorrel does not speak to you, and will not for a long while."
+   ],
+   "Choices": [
+    {
+     "Text": "I shake her hand, and take my half.",
+     "Goto": "spr3-start",
+     "Do": {
+      "flag": [
+       "spire-vane-deal"
+      ],
+      "xp": 100
+     }
+    }
+   ]
+  },
+  "act2-end": {
+   "Text": [
+    "The Spire fades behind you, white and silent, and the plain unrolls toward home. The seeds are moving, one way or another. The old world has been opened, and nothing will be quite as it was. Somewhere ahead, Cinder Hollow waits, and the folk there will want to know what you did, and why."
+   ],
+   "Choices": [
+    {
+     "Text": "Go home to Cinder Hollow, and tell them what you found.  (2 to 4 days: you pick the route)",
+     "Do": {
+      "xp": 300,
+      "flag": [
+       "ember-act2-done"
+      ],
+      "quest": {
+       "the-spire": "done"
+      }
+     },
+     "Travel": {
+      "To": "hollow:square",
+      "Days": 3,
+      "Terrain": "ruins"
+     }
+    }
+   ]
+  },
+  "spr2-start": {
+   "Text": [
+    "The east road runs out of Tallow Cross and then simply gives up. Beyond it lies the deep plain, flat as a plate, grey as a cold hearth. Wind pushes dust along in long, slow sheets. The Spire is a white pin on the edge of the sky. Somewhere ahead, the Pale Convoy is raising its own dust. You settle your pack, and your feet remember how to walk."
+   ],
+   "Choices": [
+    {
+     "Text": "I keep to the old road.",
+     "Goto": "spr2-road"
+    },
+    {
+     "Text": "I cut across the field of rusted cars.",
+     "Goto": "spr2-cars"
+    }
+   ]
+  },
+  "spr2-road": {
+   "Text": [
+    "Mile posts lean along the road like drunk old men. Most numbers have rusted away. On one post, a strip of green thread is tied in a neat knot. It is fresh. Not a week old. Beyond it, a pale rut curves off the road, where wagon wheels have chewed the crust. The wind brings a smell of horse and cooked beans."
+   ],
+   "Choices": [
+    {
+     "Text": "I read the ruts. Forty riders, a day ahead, not hurrying.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "spr2-thread",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I untie the thread and follow where it points.",
+     "Goto": "spr2-thread"
+    },
+    {
+     "Text": "I ignore it and watch the sky.",
+     "Goto": "spr2-sky"
+    }
+   ]
+  },
+  "spr2-cars": {
+   "Text": [
+    "The cars sit in rows, ten wide, a hundred deep. Doors hang open. Seats have turned to dust, and the dust has turned to dirt, and in the dirt, small grey flowers grow. Something chirrs underfoot. The old world parked here and never came back. It is a good place to look for things, and a quiet place to be looked at."
+   ],
+   "Choices": [
+    {
+     "Text": "I search the cars.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "spr2-cache",
+      "Fail": "spr2-thread",
+      "What": "search the cars"
+     }
+    },
+    {
+     "Text": "I sniff the wind. Fresh leather, and green sap.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "spr2-thread",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I weave through quickly, and rejoin the road.",
+     "Goto": "spr2-road"
+    }
+   ]
+  },
+  "spr2-cache": {
+   "Text": [
+    "In the trunk of a long white car, somebody has stacked a tidy nest. A tin of Jerky. A coil of Rope. A water flask, still sealed. Under it all lies a child's drawing of a green leaf. This is a drop-box, a Seed-Keeper trick, left for friends. A note says only: \"Take what you need. Leave a little. Follow the thread.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I take the supplies, and leave a scrap in thanks.",
+     "Goto": "spr2-thread",
+     "Do": {
+      "give": {
+       "Jerky": 2,
+       "Rope": 1,
+       "Water": 1
+      },
+      "take": {
+       "Scrap": 1
+      },
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    },
+    {
+     "Text": "I take it all and go.",
+     "Goto": "spr2-sky",
+     "Do": {
+      "give": {
+       "Jerky": 2,
+       "Rope": 1,
+       "Water": 1
+      }
+     }
+    }
+   ]
+  },
+  "spr2-thread": {
+   "Text": [
+    "Green threads mark the way, one every hundred paces. Knotted to a bumper. Tied to a wire. Looped on a skull that grins up from the ash. Sorrel Tillow has passed this way, alone, and wants someone to find her. The trail is careful. Whoever follows it will be careful too. Ahead, the horizon has gone the colour of an old bruise."
+   ],
+   "Choices": [
+    {
+     "Text": "I touch a thread, and feel her tiredness, and her stubbornness.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "spr2-sky",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I follow the threads quickly.",
+     "Goto": "spr2-sky"
+    }
+   ]
+  },
+  "spr2-sky": {
+   "Text": [
+    "The bruise grows. Dust devils walk across the plain like thin tall ghosts. The air tastes of pennies. The wind drops dead, and the quiet that follows is worse than noise. A storm is coming, a proper plain storm, with ash in its teeth. You see no cover, only a few leaning rooftops, far out to the left. Their chimneys poke from the ground."
+   ],
+   "Choices": [
+    {
+     "Text": "I run for the rooftops.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "spr2-rooftops",
+      "Fail": "spr2-rooftops",
+      "What": "run for the rooftops",
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "I walk steady and save my breath.",
+     "Goto": "spr2-rooftops",
+     "Do": {
+      "take": {
+       "Water": 1
+      }
+     }
+    }
+   ]
+  },
+  "spr2-rooftops": {
+   "Text": [
+    "There is a town here, and the plain has swallowed most of it. Rooftops stick up like the backs of sleeping animals. A church spire leans. A water tower wears a collar of ash. Between the roofs, a street runs down in a long ramp, into shadow. The first fat grey flakes begin to fall. Whatever you do, do it now."
+   ],
+   "Choices": [
+    {
+     "Text": "I dig toward a door under the nearest eave.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "spr2-street",
+      "Fail": "spr2-hatch",
+      "What": "dig toward a door under the nearest"
+     }
+    },
+    {
+     "Text": "I look for another way in.",
+     "Goto": "spr2-hatch"
+    }
+   ]
+  },
+  "spr2-hatch": {
+   "Text": [
+    "Beside the church, an iron hatch sits half open, ringed with old paint. A sign says STORM CELLAR - TOWN USE. The bolts are rusted in a ring. Someone, long ago, sealed this on purpose. Behind it comes a faint hum, steady as a cat purring in the dark. The flakes sting your cheeks. Time to choose."
+   ],
+   "Choices": [
+    {
+     "Text": "I read the lock, and click the old bolts free.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "spr2-street",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I haul at the hatch with all my weight.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "spr2-street",
+      "Fail": "spr2-street",
+      "What": "haul at the hatch with all your weight",
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    }
+   ]
+  },
+  "spr2-street": {
+   "Text": [
+    "Under the plain, the town is still a town. A street of packed ash runs between shopfronts, their signs wearing beards of dust. A pharmacy. A hardware store. At the far end, a wide-doored meeting hall with a clock stopped at ten past four. The storm's roar is faint up here. Down here, the air is warm, and strangely tidy."
+   ],
+   "Choices": [
+    {
+     "Text": "I try the hardware store.",
+     "Goto": "spr2-shop"
+    },
+    {
+     "Text": "I try the pharmacy.",
+     "Goto": "spr2-pharmacy"
+    },
+    {
+     "Text": "I head for the meeting hall, and shelter.",
+     "Goto": "spr2-hall"
+    }
+   ]
+  },
+  "spr2-shop": {
+   "Text": [
+    "The shelves still hold things. Bolts in jars. Wire on spools. A long yellow level with a bubble that still floats. Dust lies on everything like flour. A hand-lettered card says, PLEASE PAY AT COUNTER. You leave the counter alone. Or you do not. Nobody has opened this shop in a hundred years, and its owner is not watching."
+   ],
+   "Choices": [
+    {
+     "Text": "I search the shelves with care.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "spr2-street",
+      "Fail": "spr2-street",
+      "What": "search the shelves with care",
+      "PassDo": {
+       "give": {
+        "Scrap": 3,
+        "Power cell": 1
+       }
+      },
+      "FailDo": {
+       "give": {
+        "Scrap": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I leave a little Scrap on the counter, for luck.",
+     "Goto": "spr2-street",
+     "Do": {
+      "take": {
+       "Scrap": 1
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "spr2-pharmacy": {
+   "Text": [
+    "Cabinets, glass doors, a counter with a bell. The bell still works. It rings once, a sweet small sound. Then something answers, scraping, from behind the counter. Two pipe scuttlers climb over the edge, bright-eyed and hungry, and very fond of the sound. They look at you the way a cat looks at a bird."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        2
+       ]
+      ],
+      "Win": "spr2-street",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "give": {
+        "Healing herbs": 2,
+        "Purge tab": 1
+       },
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I back away slowly and ease the door shut.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "spr2-street",
+      "Fail": "spr2-street",
+      "What": "back away slowly and ease the door",
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ]
+  },
+  "spr2-hall": {
+   "Text": [
+    "The meeting hall is round, with benches in rings. A faded mural covers the dome: farmers, a river, children holding bowls. The wind howls somewhere high above, but here the air is calm. A small speaker on a pole above the stage clicks, once. Then again. It seems to be clearing its throat. It seems to have been waiting for company."
+   ],
+   "Choices": [
+    {
+     "Text": "I answer the clicks with a clean, careful tone.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "spr2-voice"
+    },
+    {
+     "Text": "I settle on a bench, and wait out the storm.",
+     "Goto": "spr2-storm"
+    }
+   ]
+  },
+  "spr2-voice": {
+   "Text": [
+    "The speaker crackles, and a gentle recorded voice says, \"Welcome, neighbour. If you can hear me, the winter has been long.\" It is a town-keeper, a simple mind, left running. It knows your kind. It asks if you need anything. A cupboard under the stage opens with a sigh. Inside lie power cells, neatly stacked, labelled in cheerful chalk."
+   ],
+   "Choices": [
+    {
+     "Text": "I thank the keeper, and take two cells.",
+     "Goto": "spr2-storm",
+     "Do": {
+      "give": {
+       "Power cell": 2
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I thank the keeper, and take only one.",
+     "Goto": "spr2-storm",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      },
+      "rep": {
+       "seed-keepers": 1
+      },
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "spr2-storm": {
+   "Text": [
+    "The storm breaks over the town like a drum solo. Ash hisses at the hatch. Thunder rolls through the floor. The mural seems to move in the lantern light. Hours go by. You hold your breath, and then your tea, and then your tongue. Outside, a long rattle sweeps by, the sound of ten thousand dry leaves running home."
+   ],
+   "Choices": [
+    {
+     "Text": "I sleep, and let the storm pass.",
+     "Rest": "long",
+     "Goto": "spr2-calm"
+    },
+    {
+     "Text": "I reach out, and feel the plain's wind-mind turning.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "spr2-calm",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "spr2-calm": {
+   "Text": [
+    "Morning. The hatch lets in a thin, clean light. The storm has scoured the plain bare. Dunes of fresh ash sit where the road was. Old bones have been unearthed, and old cars buried. In the wind's wake, a line of green stitches runs across the dune. A single thread on a stick. Sorrel has passed since the storm, and she is not far."
+   ],
+   "Choices": [
+    {
+     "Text": "I climb out, and follow the line.",
+     "Goto": "spr2-trailtwo"
+    },
+    {
+     "Text": "I gather myself first, and drink something.",
+     "Goto": "spr2-trailtwo",
+     "Do": {
+      "take": {
+       "Water": 1
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "spr2-trailtwo": {
+   "Text": [
+    "Sorrel's footprints are small and quick, with a drag on the left heel. She is hurt. A smear of red marks a stone. Then another. The trail leaves the plain and climbs toward a low ridge. Off to the north, smoke rises, a thin brown braid. Cooked meat, and boot polish. The Pale Convoy has made camp, and she is walking toward it."
+   ],
+   "Choices": [
+    {
+     "Text": "I smell her trail. Sap, blood, and fear. She is close.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "spr2-smoke",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I follow the footprints, quietly.",
+     "Goto": "spr2-smoke"
+    }
+   ]
+  },
+  "spr2-smoke": {
+   "Text": [
+    "From the ridge's edge, you see them. Wagons in a ring. White awnings, with the closed gate painted on each flank. Thirty riders, sitting in the sun, drinking from tin cups, cleaning hooks. A cook roasts a fat pale bird. A horse stamps. It looks almost friendly. A boy in a green cloak sits tied to a wagon wheel, head down."
+   ],
+   "Choices": [
+    {
+     "Text": "I watch and learn their rhythms.",
+     "Goto": "spr2-ridge"
+    },
+    {
+     "Text": "I creep down the slope at once.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "spr2-sneak",
+      "Fail": "spr2-gate",
+      "What": "creep down the slope at once"
+     }
+    }
+   ]
+  },
+  "spr2-ridge": {
+   "Text": [
+    "An hour of watching teaches you things. Two guards walk the south edge, bored. The cook leaves her bird to see to a horse. The captain's tent, tall and white, sits in the centre, with a flap that never stays shut. And the boy tied to the wheel is not a captive of the fire. He is one of Sorrel's friends. He looks right at you, and winks."
+   ],
+   "Choices": [
+    {
+     "Text": "I slip in through the south edge.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "spr2-sneak",
+      "Fail": "spr2-gate",
+      "What": "slip in through the south edge"
+     }
+    },
+    {
+     "Text": "I walk down openly, and ask to be seen.",
+     "Goto": "spr2-gate"
+    }
+   ]
+  },
+  "spr2-sneak": {
+   "Text": [
+    "You are small as a shadow, and quiet as one. Past the water barrels. Past a cook's sleeping dog. Past a coil of rope that, in the dark, almost sat up. At the wagon wheel, the boy in green sees you and mouths one word. \"Sorrel.\" Then he nods at the captain's tent, three wagons over, and mouths one more. \"Orders.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I cut the boy free.",
+     "Goto": "spr2-cage"
+    },
+    {
+     "Text": "I go for the captain's tent first.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "spr2-tent",
+      "Fail": "spr2-gate",
+      "What": "go for the captain's tent first"
+     }
+    }
+   ]
+  },
+  "spr2-gate": {
+   "Text": [
+    "A pale rider steps out in front of you, hand on his hook. \"Walkers get a toll,\" he says. \"Everybody gets a toll.\" His friends drift closer, easy, smiling, in a way that makes your teeth feel loose. The camp's cooking smells wonderful. The camp's people do not smell nearly as nice."
+   ],
+   "Choices": [
+    {
+     "Text": "I talk toll, and make it a bargain that sounds like theirs.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 13,
+      "Pass": "spr2-tent",
+      "Fail": "spr2-fight",
+      "What": "talk toll, and make it a bargain that",
+      "PassDo": {
+       "rep": {
+        "pure-human-enclave": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I plant my feet, and let my weapon say hello.",
+     "If": {
+      "role": "warden"
+     },
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 13,
+      "Pass": "spr2-tent",
+      "Fail": "spr2-fight",
+      "What": "plant your feet, and let your weapon"
+     }
+    },
+    {
+     "Text": "Fine. Let us do this the loud way.",
+     "Goto": "spr2-fight"
+    }
+   ]
+  },
+  "spr2-fight": {
+   "Text": [
+    "Hooks come out. Boots scrape. The cook drops her bird. The pale riders are well fed, well drilled, and sure of themselves. Their paint is fresh. Their grins are older. Behind them, the boy at the wheel starts to laugh, a nervous, delighted, hiccuping laugh. \"Oh, now it is going to get good,\" he says."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "palewarden",
+        2
+       ]
+      ],
+      "Win": "spr2-tent",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 100,
+       "rep": {
+        "pure-human-enclave": -2
+       }
+      }
+     }
+    },
+    {
+     "Text": "I give ground and run for the ridge.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "spr2-calm",
+      "Fail": "spr2-tent",
+      "What": "give ground and run for the ridge",
+      "FailDo": {
+       "hp": -4
+      }
+     }
+    }
+   ]
+  },
+  "spr2-tent": {
+   "Text": [
+    "The captain's tent smells of oil and bergamot. A table holds maps, cups, and a pigeon in a little wicker box. On the maps, red lines run to the Spire in three arrows. A closed leather folder lies open. In it, orders in Vane's tight hand: Take the vault by the third dawn. Hold the Keepers back, by any means. Burn the seed, if it will not obey."
+   ],
+   "Choices": [
+    {
+     "Text": "I copy the map, and pocket the pigeon's little ring.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "spr2-orders",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I take the orders, folded small.",
+     "Goto": "spr2-orders",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      }
+     }
+    }
+   ]
+  },
+  "spr2-cage": {
+   "Text": [
+    "The boy gives his name as Ivo Brandle, a runner for the Keepers. \"They caught me yesterday,\" he says, rubbing his wrists. \"Sorrel got away. I told them nothing. I told them a lot of nothing, actually, for hours, which is harder.\" He grins, then looks ill. \"She was shot. In the leg. She is hiding in the old rail cut. Please.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I help him walk, and head for the rail cut.",
+     "Goto": "spr2-free",
+     "Do": {
+      "rep": {
+       "seed-keepers": 2
+      }
+     }
+    },
+    {
+     "Text": "I give him water first.",
+     "Goto": "spr2-free",
+     "Do": {
+      "take": {
+       "Water": 1
+      },
+      "rep": {
+       "seed-keepers": 2
+      }
+     }
+    }
+   ]
+  },
+  "spr2-free": {
+   "Text": [
+    "The rail cut is a trench of old iron, half drowned in ash. Sorrel Tillow sits in a shadow, her leg bound in her own green cloak. She sees Ivo, and her face breaks open. She sees you, and manages a crooked bow. \"I told you I would not forget,\" she says. \"You are early. Good.\" She is thin, and hurting, and alive."
+   ],
+   "Choices": [
+    {
+     "Text": "I carry her, and she is lighter than a hare.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "spr2-leave",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I tend the wound with what I have.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 12,
+      "Pass": "spr2-leave",
+      "Fail": "spr2-leave",
+      "What": "tend the wound with what I have",
+      "PassDo": {
+       "take": {
+        "Healing herbs": 1
+       },
+       "rep": {
+        "seed-keepers": 2
+       }
+      },
+      "FailDo": {
+       "rep": {
+        "seed-keepers": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "spr2-orders": {
+   "Text": [
+    "The orders change things. Vane means to hit the Spire in three days. Not one day, three. He wants the Keepers cut off, and he wants the vault door burned. You hear boots outside the tent, and the flap rattles. The camp is waking up. If you want to leave unseen, now is the time. The ridge is a hundred paces away."
+   ],
+   "Choices": [
+    {
+     "Text": "I slip out the back, and slide under the awning.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "spr2-leave",
+      "Fail": "spr2-leave",
+      "What": "slip out the back, and slide under",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "I hold the orders high, and walk out like I own them.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "spr2-leave",
+      "Fail": "spr2-fight",
+      "What": "hold the orders high, and walk out",
+      "PassDo": {
+       "rep": {
+        "pure-human-enclave": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "spr2-leave": {
+   "Text": [
+    "Dust. Distance. The Spire stands white on the horizon, and for the first time it looks reachable. Whatever the Pale Convoy has planned, you know a part of it now. In your pack, a folded page. In your head, a timeline. And somewhere, a lone scout, hurt but moving, going the same way you are. The wind turns, and carries you east."
+   ],
+   "Choices": [
+    {
+     "Text": "I press on toward the Spire.",
+     "Goto": "plain-1",
+     "Do": {
+      "xp": 150
+     }
+    },
+    {
+     "Text": "I rest an hour, and then go on.",
+     "Rest": "long",
+     "Goto": "plain-1",
+     "Do": {
+      "xp": 150
+     }
+    }
+   ]
+  },
+  "spr3-start": {
+   "Text": [
+    "The floor jumps under your boots. Dust rains from the white arches. Somewhere deep in the Spire, something old shrugs and wakes. Lamps flicker, then blaze. A calm voice says, \"Please remain calm. Exits are being reconsidered.\" You have made your choice at the vault. Now the tower has opinions about it. Time to leave, and fast."
+   ],
+   "Choices": [
+    {
+     "Text": "Sorrel and the wagon folk are still inside. I go to them.",
+     "If": {
+      "flag": "spire-seeds-shared"
+     },
+     "Goto": "spr3-seeds-1"
+    },
+    {
+     "Text": "The pilgrims are singing in the halls. I go to them.",
+     "If": {
+      "flag": "spire-woken"
+     },
+     "Goto": "spr3-woken-1"
+    },
+    {
+     "Text": "Vane's riders are hauling cases. I go find them.",
+     "If": {
+      "flag": "spire-vane-deal"
+     },
+     "Goto": "spr3-deal-1"
+    }
+   ],
+   "Glow": 1
+  },
+  "spr3-seeds-1": {
+   "Text": [
+    "In the lower hall, Sorrel Tillow drags a cart of silver seed cases, and her Seed-Keeper helpers heave beside her. A crack runs across the floor behind them. \"The big door is jammed,\" she shouts. \"Something is holding it shut!\" A tall white vaultwarden stands before it, arm raised, still polite. \"Theft is discouraged,\" it says."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "vaultwarden",
+        1
+       ]
+      ],
+      "Win": "spr3-seeds-2",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I say the seeds are a gift to the world, and the Spire's own makers would approve.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "spr3-seeds-2",
+      "Fail": "spr3-seeds-2",
+      "What": "say the seeds are a gift",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I spoof its eye with a flash of scrap-light.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "spr3-seeds-2",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "spr3-seeds-2": {
+   "Text": [
+    "The big door grinds open. Sorrel hugs her satchel and laughs, short and shaky. \"The wagons will go ahead down the old ramp. I will hold the back with the last cart.\" She presses a packet of seeds into your hand. \"Take care of these. The Spire is coming apart, and I think it is sad about it.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I take the seeds, and go down into the hall.",
+     "Goto": "spr3-hall",
+     "Do": {
+      "give": {
+       "Seeds": 2
+      },
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "spr3-woken-1": {
+   "Text": [
+    "Brother Tuning kneels in the great hall, hands raised, while pilgrims chant around him. Walls glow. Pipes sing. \"She is awake,\" he whispers. \"She is so old, and so tired.\" But a ceiling panel splits, and a vaultwarden steps out, sorting the crowd like a nurse with a list. It has not decided that anyone here is hurt yet."
+   ],
+   "Choices": [
+    {
+     "Text": "I step between, and chime the old greeting.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "spr3-woken-2",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I ask the pilgrims to stand back, and the guardian to stand down.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "spr3-woken-2",
+      "Fail": "spr3-woken-2",
+      "What": "ask the pilgrims to stand back",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "vaultwarden",
+        1
+       ]
+      ],
+      "Win": "spr3-woken-2",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "spr3-woken-2": {
+   "Text": [
+    "The guardian folds itself away. Brother Tuning bows his head to you. \"She is not angry,\" he says, \"only waking from a long dream. But she cannot tell friend from thief yet. Please lead my people out.\" Pilgrims gather close, blue rags and wire braids, shaking. The girl with the copper wire holds your sleeve. The Spire hums, a worried sound."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the pilgrims in tow, and head down.",
+     "Goto": "spr3-hall",
+     "Do": {
+      "rep": {
+       "machine-cult": 1
+      }
+     }
+    }
+   ]
+  },
+  "spr3-deal-1": {
+   "Text": [
+    "Vane's riders in pale coats shuffle crates down the white corridor, faces tight. The floor shudders. A crate tips and a silver case cracks open, spilling grain across the tiles. Syndic Vane stands over it, small and grey and steady. \"Shall we leave the ground before it leaves us?\" she says. Behind her, a vaultwarden has chosen the riders as its problem."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "vaultwarden",
+        1
+       ]
+      ],
+      "Win": "spr3-deal-2",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I speak to the guardian in the old formal way, and vouch for the riders.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 15,
+      "Pass": "spr3-deal-2",
+      "Fail": "spr3-deal-2",
+      "What": "speak to the guardian in the old",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I put myself between the guardian and the riders, shield up.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "spr3-deal-2",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "spr3-deal-2": {
+   "Text": [
+    "The guardian backs away, blue eye dimming. Vane gives you a short nod. \"I keep my deals,\" she says. \"Get my people out, and half the cases are yours, as promised.\" One rider, a boy with a bandaged hand, looks at you as if you are very tall. Vane lowers her voice. \"The tower is not finished with us.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I help the riders carry their crates.",
+     "Goto": "spr3-hall",
+     "Do": {
+      "rep": {
+       "pure-human-enclave": 1
+      }
+     }
+    }
+   ]
+  },
+  "spr3-hall": {
+   "Text": [
+    "The great hall is coming apart. Arches crack, and white dust rolls like fog. The faceless statues sway on their plinths. At the far end, stairs wind down. Between you and them, a vaultwarden has waked, one blue eye turning slowly. \"Please stay in the designated area,\" it says, and tries to shut a wall on you."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "vaultwarden",
+        1
+       ]
+      ],
+      "Win": "spr3-statues",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I take the high gallery, and drop in behind it.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "spr3-gallery"
+    },
+    {
+     "Text": "I dash between the falling arches.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "spr3-statues",
+      "Fail": "spr3-statues",
+      "What": "dash between the falling arches",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "spr3-gallery": {
+   "Text": [
+    "Up on the narrow gallery, the stone is cold under your hands. From here you see the whole hall, and the guardian walking in a slow circle, knowing nothing of you. A crack opens just ahead, and a long stretch of rail falls away. There is a chain, still tied to a pillar. A loose panel hides a little pack of old things."
+   ],
+   "Choices": [
+    {
+     "Text": "I swing down on the chain.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "spr3-statues",
+      "Fail": "spr3-statues",
+      "What": "swing down on the chain",
+      "PassDo": {
+       "xp": 25,
+       "give": {
+        "Ammo": 2
+       }
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "I search the panel, then climb down quietly.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "spr3-statues",
+      "Fail": "spr3-statues",
+      "What": "search the panel, then climb down",
+      "PassDo": {
+       "give": {
+        "Stim": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "spr3-statues": {
+   "Text": [
+    "The faceless statues, one by one, turn their heads toward you. Their stone shoulders crack. They are not alive. The Spire is only moving them, the way a sleeper twitches, to see who is there. Between two of them, a plaque of old words glints. It might name the way down. It might be a warning. It says very little, and says it politely."
+   ],
+   "Choices": [
+    {
+     "Text": "I read the plaque with care.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "spr3-stairs",
+      "Fail": "spr3-stairs",
+      "What": "read the plaque with care",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I do not wait. I take the stairs.",
+     "Goto": "spr3-stairs"
+    }
+   ]
+  },
+  "spr3-stairs": {
+   "Text": [
+    "Three ways go down. A service stair, narrow and lit with blinking blue. A vent passage, dark and warm, with a faint ticking. And, to a nose that knows, a thin trickle of clean air, sweet with soil and water, coming from a crack in a side wall. The Spire shakes again. Dust sifts from the roof."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the service stair.",
+     "Goto": "spr3-wisp"
+    },
+    {
+     "Text": "I take the vent passage.",
+     "Goto": "spr3-vent"
+    },
+    {
+     "Text": "I follow the clean air through the crack.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "spr3-cold-room",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "spr3-wisp": {
+   "Text": [
+    "A spirewisp rolls out of a wall socket, a knot of blue sparks and old wire, fat with stored light. It smells your fear, or your power cells, and bobs closer. It is not evil. It is hungry, and the Spire has shaken it loose. It lunges for the lamp over your head, and the stair rattles."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "spirewisp",
+        1
+       ]
+      ],
+      "Win": "spr3-bridge",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I pull the panel, and feed it a clean line of current.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "spr3-bridge",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I hum to it, a soft, steady note, until it drifts down.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "spr3-bridge",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "spr3-vent": {
+   "Text": [
+    "The vent is warm and ticking. Every breath tastes of coins. A broken coolant line leaks bright slush across the floor, and the Glow hangs thick. The tunnel is short, but the heat is mean. A heavy grate has fallen across the way, half blocking it. You hear the Spire groan above you, like a very old tin roof."
+   ],
+   "Choices": [
+    {
+     "Text": "I brace my shoulder, and heave the grate out of the way.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "spr3-vent-cross",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I squeeze through the gap, and hold my breath.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "spr3-vent-cross",
+      "Fail": "spr3-vent-cross",
+      "What": "squeeze through the gap, and hold",
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    },
+    {
+     "Text": "I dose myself with a Purge tab first.",
+     "Goto": "spr3-vent-cross",
+     "Do": {
+      "take": {
+       "Purge tab": 1
+      }
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "spr3-vent-cross": {
+   "Text": [
+    "The vent opens onto a cool white ledge, and you sag against it, shaking off the heat. Below, the Spire's guts are a maze of pipes, hatches and cables. A narrow cat-walk leads to a side door, and the door is open a hand's width. Warm light spills out. It smells like a clean, closed room."
+   ],
+   "Choices": [
+    {
+     "Text": "I slip through the door.",
+     "Goto": "spr3-cold-room"
+    }
+   ]
+  },
+  "spr3-cold-room": {
+   "Text": [
+    "This is a cool white room, long forgotten. Racks of sleeping seed trays stand in neat rows, all unlit. A table holds a thermos, a dead cup, a note in old script. The shaking has stopped here, as if the tower holds its breath. A narrow door leads on toward the great bridge. A little alcove, with a bench, offers a breath of rest."
+   ],
+   "Choices": [
+    {
+     "Text": "I plug a finger into the Spire's wall, and ask it for the shortest road.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "spr3-bridge",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I search the racks and shelves.",
+     "Goto": "spr3-armory"
+    },
+    {
+     "Text": "I rest on the bench a moment.",
+     "Goto": "spr3-rest"
+    }
+   ]
+  },
+  "spr3-armory": {
+   "Text": [
+    "A locker bolted to the wall, shut tight, with a code plate. Inside, some old kindness: boxes of rounds, a cell gleaming green, and a sealed red tube. The code is a short riddle on the lid, a rhyme about a seed that will not sleep. You think you know it. It is not hard. It is just old."
+   ],
+   "Choices": [
+    {
+     "Text": "I work the rhyme and open the locker.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "spr3-bridge",
+      "Fail": "spr3-bridge",
+      "What": "work the rhyme and open the locker",
+      "PassDo": {
+       "give": {
+        "Ammo": 3,
+        "Power cell": 1,
+        "Stim": 1
+       }
+      },
+      "FailDo": {
+       "give": {
+        "Ammo": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I jam it open with a bar.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "spr3-bridge",
+      "Fail": "spr3-bridge",
+      "What": "jam it open with a bar",
+      "PassDo": {
+       "give": {
+        "Ammo": 3,
+        "Power cell": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "spr3-rest": {
+   "Text": [
+    "You sit on the old bench, and the white room holds still. A small lamp ticks, the way a clock might. You wash your face with a little water, and eat a bite. Far off, the Spire groans, but here there is a pocket of quiet. Your breath slows. The next hall, you think, will want you fresh."
+   ],
+   "Choices": [
+    {
+     "Text": "[REST]",
+     "Rest": "long",
+     "Goto": "spr3-bridge"
+    }
+   ],
+   "Glow": 1
+  },
+  "spr3-bridge": {
+   "Text": [
+    "The great bridge crosses an open shaft, a white span as long as a street. Below, a hundred pipes, a fall of mist, and a pale light very far down. The bridge is cracking, plate by plate. On the far side, a door shows daylight at last. The span sways. Plates fall away with a soft chime, one after another."
+   ],
+   "Choices": [
+    {
+     "Text": "I run for it.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "spr3-trapped",
+      "Fail": "spr3-bridge-fall",
+      "What": "run for it",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I read the sway, and pick my steps by feel.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "spr3-trapped",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "spr3-bridge-fall": {
+   "Text": [
+    "A plate drops under your feet. You slide, scrabbling, and catch a rail with one hand. The shaft yawns below. Your pack thumps your back. You hang there a long breath, boots swinging, and then haul yourself up, bruised, and breathing, and a little annoyed with old architecture. The far door is still there."
+   ],
+   "Choices": [
+    {
+     "Text": "I climb up, and cross at a crawl.",
+     "Goto": "spr3-trapped",
+     "Do": {
+      "hp": -3
+     }
+    }
+   ]
+  },
+  "spr3-trapped": {
+   "Text": [
+    "Past the bridge, a long white arch has come down across a corridor. A voice calls from under it, thin, and brave. Someone is pinned there, one leg trapped by a slab. Blue light flickers. You can lift the slab with enough hands, or a good lever, or a good word to keep them calm while the Spire rumbles."
+   ],
+   "Choices": [
+    {
+     "Text": "It is one of Sorrel's wagon folk. I get down beside him.",
+     "If": {
+      "flag": "spire-seeds-shared"
+     },
+     "Goto": "spr3-trapped-free",
+     "Do": {
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    },
+    {
+     "Text": "It is a pilgrim, lost from the song. I kneel beside her.",
+     "If": {
+      "flag": "spire-woken"
+     },
+     "Goto": "spr3-trapped-free",
+     "Do": {
+      "rep": {
+       "machine-cult": 1
+      }
+     }
+    },
+    {
+     "Text": "It is a young rider, lost from Vane's line. I kneel beside him.",
+     "If": {
+      "flag": "spire-vane-deal"
+     },
+     "Goto": "spr3-trapped-free",
+     "Do": {
+      "rep": {
+       "pure-human-enclave": 1
+      }
+     }
+    }
+   ]
+  },
+  "spr3-trapped-free": {
+   "Text": [
+    "The slab is heavy. The person pinned is shaking and trying to be brave. They need help, and the Spire is not waiting."
+   ],
+   "Choices": [
+    {
+     "Text": "I keep them calm and talking, while I think.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "spr3-lift-ride",
+      "Fail": "spr3-lift-ride",
+      "What": "keep them calm and talking, while I",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I build a lever from a pipe and a wedge of scrap.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "spr3-lift-ride",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I heave the slab, and haul them out.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "spr3-lift-ride",
+      "Fail": "spr3-lift-ride",
+      "What": "heave the slab, and haul them out",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25,
+       "hp": -2
+      }
+     }
+    }
+   ]
+  },
+  "spr3-lift-ride": {
+   "Text": [
+    "At the end of the corridor, a lift cage waits, dusty and humming. It still works. Barely. The ceiling groans above. With the saved one leaning on you, you step in. A voice from a panel says, \"Please state destination.\" The Spire has a fine sense of humour, or no sense of humour at all. Either way, it asks."
+   ],
+   "Choices": [
+    {
+     "Text": "I say, 'Out.'",
+     "Goto": "spr3-lower-door"
+    },
+    {
+     "Text": "I answer in the old speech, and ask for the sunlit door.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "spr3-lower-door",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "spr3-lower-door": {
+   "Text": [
+    "The cage lets you off at a lower hall, a wide white vestibule with a sealed door and a rim of daylight under it. The door is a heavy slab, locked fast. A control plate glows red beside it. Behind you, a rumble builds. Dust boils across the floor. The seal on this door wants a good push, or a clever hand, or a very polite word."
+   ],
+   "Choices": [
+    {
+     "Text": "I work the plate.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "spr3-exit",
+      "Fail": "spr3-exit",
+      "What": "work the plate",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "I pry the seal with whatever comes to hand.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "spr3-exit",
+      "Fail": "spr3-exit",
+      "What": "pry the seal with whatever comes",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ]
+  },
+  "spr3-exit": {
+   "Text": [
+    "The great door grinds open on a flood of sunlight. Dust and wind pour in, and you stumble out onto the bright, cracked steps of the Spire. Behind you the white tower shakes itself, shivers, and goes still. The roar fades. It is only a building again, or something like one. Down on the plain, folk look up."
+   ],
+   "Choices": [
+    {
+     "Text": "I find the Seed-Keeper wagons.",
+     "If": {
+      "flag": "spire-seeds-shared"
+     },
+     "Goto": "spr3-out-seeds"
+    },
+    {
+     "Text": "I find the pilgrims at the foot of the stair.",
+     "If": {
+      "flag": "spire-woken"
+     },
+     "Goto": "spr3-out-woken"
+    },
+    {
+     "Text": "I find Vane and her riders by the road.",
+     "If": {
+      "flag": "spire-vane-deal"
+     },
+     "Goto": "spr3-out-deal"
+    }
+   ]
+  },
+  "spr3-out-seeds": {
+   "Text": [
+    "Sorrel is there, dusty, hands full of silver cases, laughing and crying at once. The wagons stand ready, seeds loaded, oxen stamping. \"You made it,\" she says. \"The Spire let us go.\" She presses a green token into your palm, a stitched leaf. \"When the seeds grow, you will be fed first.\" The wagons roll off toward every field."
+   ],
+   "Choices": [
+    {
+     "Text": "I wave her on, and turn toward home.",
+     "Goto": "act2-end",
+     "Do": {
+      "xp": 150,
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "spr3-out-woken": {
+   "Text": [
+    "Brother Tuning sits on the steps with his pilgrims, all of them alive, all of them singing quietly. The Spire's lamps burn steady and blue above them. \"She thanked us,\" Tuning says, wiping his face. \"She said goodbye, and welcome.\" The girl with the copper wire grins at you. The Church will keep watch here now."
+   ],
+   "Choices": [
+    {
+     "Text": "I nod to them, and turn toward home.",
+     "Goto": "act2-end",
+     "Do": {
+      "xp": 150,
+      "rep": {
+       "machine-cult": 1
+      }
+     }
+    }
+   ]
+  },
+  "spr3-out-deal": {
+   "Text": [
+    "Syndic Vane stands by the road, grey and straight, as her riders load the last of the shared cases onto their wagons. She does not smile. But she says, \"You kept your word, and so did I. That is rarer than seeds.\" Her riders ride off in a long pale line toward Limewash Gate, and no one is hurt."
+   ],
+   "Choices": [
+    {
+     "Text": "I tip my hat, and turn toward home.",
+     "Goto": "act2-end",
+     "Do": {
+      "xp": 150,
+      "rep": {
+       "pure-human-enclave": 1
+      }
+     }
+    }
+   ]
+  },
+  "spr0-start": {
+   "Text": [
+    "Tallow Cross falls behind you in a haze of lantern smoke. The Hollow's wagons creak in a line, six of them, drawn by patient mules. Dessa Orrin's spears march on both flanks. Wagon-master Tobe Harrel walks at the front, counting barrels under his breath. Ahead, the east road runs flat and pale toward a sky the color of old bone."
+   ],
+   "Choices": [
+    {
+     "Text": "I fall in beside the lead wagon.",
+     "Goto": "spr0-column",
+     "Do": {
+      "quest": {
+       "the-long-march": "open"
+      }
+     }
+    },
+    {
+     "Text": "I climb a wagon and survey the whole line.",
+     "Goto": "spr0-column",
+     "Do": {
+      "quest": {
+       "the-long-march": "open"
+      }
+     }
+    }
+   ]
+  },
+  "spr0-column": {
+   "Text": [
+    "Tobe Harrel is a round, careful man with a limp and a very big hat. \"Three days to the river,\" he says. \"Five more to the Spire, if the river lets us. Mind the mules. They have opinions.\" Behind him the drovers sing a rough marching song, off key and cheerful. Dust rises. The Glow ticks faintly in the ground."
+   ],
+   "Choices": [
+    {
+     "Text": "I ride ahead to scout the road.",
+     "Goto": "spr0-scout"
+    },
+    {
+     "Text": "I check the wagons and the load.",
+     "Goto": "spr0-wagon"
+    },
+    {
+     "Text": "I keep walking and talk with the drovers.",
+     "Goto": "spr0-talk"
+    }
+   ]
+  },
+  "spr0-scout": {
+   "Text": [
+    "The road ahead bends around a heap of rusted cars. Something has been through here. The dust is torn in a dozen small tracks, and a smell hangs in the air, like wet fur and old meat. Dessa's lead spear lifts a hand and the line slows. Everyone looks at you."
+   ],
+   "Choices": [
+    {
+     "Text": "I read the tracks. Dustjackals, a pack of them, circling wide.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "spr0-jackals",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I creep closer and look.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "spr0-jackals",
+      "Fail": "spr0-jackals",
+      "What": "creep closer and look",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I sniff the wind. I know that smell, and it is hungry.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "spr0-jackals",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "spr0-jackals": {
+   "Text": [
+    "The jackals come in twos, lean and yellow-eyed, low to the ground. They do not want a fight. They want the jerky barrels. One darts under the lead wagon and the mules scream. Dessa draws her blade. \"Guard the cargo!\" she bellows. \"I will not lose a day's food to dogs!\""
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "dustjackal",
+        2
+       ]
+      ],
+      "Win": "spr0-after-jackals",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I bark a command so sharp the jackals freeze.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 12,
+      "Pass": "spr0-after-jackals",
+      "Fail": "spr0-after-jackals",
+      "What": "bark a command so sharp the jackals",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "take": {
+        "Jerky": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "spr0-after-jackals": {
+   "Text": [
+    "The jackals slink off, tails low. Tobe counts barrels twice, then once more. Nothing is lost but a strip of jerky and a little pride. Dessa wipes her blade on her sleeve. \"Good,\" she says. \"That is the first day, and it is already a story.\" The column rolls on beneath a white hot sun."
+   ],
+   "Choices": [
+    {
+     "Text": "We make camp early. Everyone is tired.",
+     "Goto": "spr0-camp"
+    },
+    {
+     "Text": "We push on while the light holds.",
+     "Goto": "spr0-ruin"
+    }
+   ]
+  },
+  "spr0-wagon": {
+   "Text": [
+    "The third wagon is limping. A back axle has a hairline crack that wanders like a small river. Tobe wrings his hat. \"If that goes, we lose the Seed-Keepers' crates,\" he says. \"And I will have to explain to Madda Wick.\" The mules shift and watch you with calm, doubtful eyes."
+   ],
+   "Choices": [
+    {
+     "Text": "I pull my toolkit and brace the axle with scrap.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "spr0-fixed",
+     "Do": {
+      "xp": 25,
+      "take": {
+       "Scrap": 1
+      }
+     }
+    },
+    {
+     "Text": "I try to patch it with rope and sense.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "spr0-fixed",
+      "Fail": "spr0-bad-axle",
+      "What": "try to patch it with rope and sense",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I scan the wood and the iron. I can tell exactly where it will fail.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "spr0-fixed",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "spr0-bad-axle": {
+   "Text": [
+    "The patch holds for an hour, then slips. The wagon lurches. A crate tips and spills a dozen small cloth packets into the dust. Everyone dives to catch them. Seeds, seeds, seeds. Tobe weeps a little, quietly, and gathers them in his hat. \"We are slower now,\" he says. \"But we are not beaten.\""
+   ],
+   "Choices": [
+    {
+     "Text": "We keep going, slower.",
+     "Goto": "spr0-camp",
+     "Do": {
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "spr0-fixed": {
+   "Text": [
+    "The brace sings under the weight, solid as a bone. Tobe lets out a breath like a bellows and claps you on the shoulder. \"I will tell the whole Hollow,\" he says. \"The axle is yours.\" One of the drovers hands you a stick of jerky and does not meet your eye, which is how drovers say thank you."
+   ],
+   "Choices": [
+    {
+     "Text": "We press on toward the ruined truck stop.",
+     "Goto": "spr0-ruin",
+     "Do": {
+      "give": {
+       "Jerky": 1
+      }
+     }
+    }
+   ]
+  },
+  "spr0-talk": {
+   "Text": [
+    "A young drover named Lio Marsh walks at your side. He is nineteen and wants to be brave. \"My mother says the Spire will eat us,\" he says. \"My uncle says it will make us rich. Which is it?\" Behind him, a thin man in a patched coat watches you, saying nothing, with the look of someone counting."
+   ],
+   "Choices": [
+    {
+     "Text": "I tell him the truth. I do not know, but we go together.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "Pass": "spr0-column2",
+      "Fail": "spr0-column2",
+      "What": "tell him the truth. I do not know",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I touch his mind. Under the fear he is steady as a post.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "spr0-column2",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "spr0-column2": {
+   "Text": [
+    "Lio brightens, a little. The thin man, Haskell Wyatt, falls back and mutters to two others. You note it and say nothing. The road dips into a long flat basin where the ground is cracked like a plate. Heat shimmers above it. Far off, something metal glints, a wide roof of old red tin."
+   ],
+   "Choices": [
+    {
+     "Text": "I head for the roof. A truck stop, maybe.",
+     "Goto": "spr0-ruin"
+    }
+   ]
+  },
+  "spr0-ruin": {
+   "Text": [
+    "The truck stop is a skeleton. Pumps stand in a crooked row. A sign that once said something cheerful hangs by one hook. The Glow ticks in the cracked pavement, a thin and steady tick. Inside, shelves lean like drunks. Dessa sets guards. \"Quick looks only,\" she says. \"No heroes.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I search the shelves for anything useful.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "spr0-ruin-find",
+      "Fail": "spr0-camp",
+      "What": "search the shelves for anything useful"
+     }
+    },
+    {
+     "Text": "I open the dead pump panel and trace the wires.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "spr0-ruin-find",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I skip it and make for camp.",
+     "Goto": "spr0-camp"
+    }
+   ],
+   "Glow": 1
+  },
+  "spr0-ruin-find": {
+   "Text": [
+    "Under a counter, wrapped in a faded rag, sits a small humming cylinder, warm to the touch. Beside it lies a tin of old bandages and a half sealed pack of purge tabs. The cylinder purrs like a cat. You do not know what it does, but it likes you. Outside, Dessa whistles. Time to go."
+   ],
+   "Choices": [
+    {
+     "Text": "I pack it all and head for camp.",
+     "Goto": "spr0-camp",
+     "Do": {
+      "give": {
+       "Humming cylinder": 1,
+       "Purge tab": 1
+      },
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "spr0-camp": {
+   "Text": [
+    "Dusk settles purple on the plain. The wagons circle and the mules are hobbled. Cook Ragna Crane stirs a pot of bean and jerky stew and shouts at anyone who comes near the lid. Tamsin sharpens a bolt by the fire. Cog stands at the edge of the light, his green eye turned up to the first stars."
+   ],
+   "Choices": [
+    {
+     "Text": "I sit with the fire and rest.",
+     "Rest": "long",
+     "Goto": "spr0-whisper"
+    },
+    {
+     "Text": "I walk the camp and listen.",
+     "Goto": "spr0-whisper"
+    },
+    {
+     "Text": "I reach out and feel the mood of the camp.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "spr0-whisper",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "spr0-whisper": {
+   "Text": [
+    "Late in the night, you hear it. Low voices behind the water wagon. Haskell Wyatt, and two drovers. \"We are walking into a war,\" he says. \"The Pale Convoy has forty riders. We have farmers. Turn the wagons. Sell the Seed-Keepers' crates at Tallow Cross. We would be rich.\" Someone else says, \"Aye.\" Someone else says, \"Tomorrow.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I step out and face them now.",
+     "Goto": "spr0-mutiny"
+    },
+    {
+     "Text": "I wake Dessa and Tobe quietly.",
+     "Goto": "spr0-mutiny-warn"
+    },
+    {
+     "Text": "I slip close and hear every name.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "spr0-mutiny-warn",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "spr0-mutiny-warn": {
+   "Text": [
+    "Dessa listens with her jaw tight. Tobe sits down heavily in the dust. \"I hired Haskell myself,\" he says. \"He has a hard road behind him. He is not a bad man. He is a frightened one.\" Dessa grunts. \"Frightened men do foolish things,\" she says. \"Your call. I will back whatever you choose.\""
+   ],
+   "Choices": [
+    {
+     "Text": "We confront them at dawn, together.",
+     "Goto": "spr0-mutiny"
+    }
+   ]
+  },
+  "spr0-mutiny": {
+   "Text": [
+    "Dawn comes grey. The wagons are half turned. Haskell Wyatt stands on a crate, five drovers at his back, hands on their knives. \"We are not soldiers,\" he says. \"We are people who want to see our children. Turn back, and no one is hurt.\" Tobe's hat shakes in his hands. The whole camp holds its breath."
+   ],
+   "Choices": [
+    {
+     "Text": "I speak to them. All of them. By name.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 13,
+      "Pass": "spr0-mutiny-won",
+      "Fail": "spr0-mutiny-fight",
+      "What": "speak to them. All of them. By name",
+      "PassDo": {
+       "xp": 75,
+       "rep": {
+        "free-traders-league": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I promise them a share, and my own word.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "spr0-mutiny-won",
+      "Fail": "spr0-mutiny-fight",
+      "What": "promise them a share, and your own",
+      "PassDo": {
+       "xp": 75
+      }
+     }
+    },
+    {
+     "Text": "I draw steel and stand on the wagon tongue.",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "spr0-mutiny-end",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "spr0-mutiny-fight": {
+   "Text": [
+    "Words have failed. Haskell's face goes white, then hard. \"Then we take what we are owed,\" he says, and the knives come out. A drover swings at Dessa. A mule bolts. Lio Marsh stands frozen with a pot in his hands, then throws it, hard, at the nearest mutineer. It is not a bad throw."
+   ],
+   "Choices": [
+    {
+     "Text": "I fight to end it fast.",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "spr0-mutiny-end",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "spr0-mutiny-won": {
+   "Text": [
+    "Silence. Then, slowly, one knife drops. Then another. Haskell Wyatt climbs down off the crate and stands with his hands open. \"I am afraid,\" he says to no one. Tobe takes his arm. \"So am I,\" he says. \"Walk with me.\" By midmorning the wagons point east again, and nobody speaks of it, which is how it heals."
+   ],
+   "Choices": [
+    {
+     "Text": "We roll on, together.",
+     "Goto": "spr0-march2",
+     "Do": {
+      "flag": [
+       "long-march-united"
+      ]
+     }
+    }
+   ]
+  },
+  "spr0-mutiny-end": {
+   "Text": [
+    "The mutiny ends in dust and groaning. Two of the five run for Tallow Cross. Haskell Wyatt sits in the road, bleeding from the lip, staring at nothing. Tobe binds his hands with his own belt. \"I will carry him to the Spire as a prisoner,\" he says. \"If he lives, he can explain himself to the Keepers.\" Dessa spits. \"Seems fair.\""
+   ],
+   "Choices": [
+    {
+     "Text": "We roll on, a little smaller.",
+     "Goto": "spr0-march2",
+     "Do": {
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "spr0-march2": {
+   "Text": [
+    "Day three. The land tilts toward the river. The grass is green here, wet and tall, and the air smells of mud and rain. The mules lift their heads and bray. On the horizon, a silver line widens, then widens again. The Slow River is up. Much further up than anyone has ever seen."
+   ],
+   "Choices": [
+    {
+     "Text": "I ride ahead to see the crossing.",
+     "Goto": "spr0-river"
+    },
+    {
+     "Text": "We water the mules and hold the line.",
+     "Goto": "spr0-pale"
+    }
+   ]
+  },
+  "spr0-pale": {
+   "Text": [
+    "A rider comes in fast on a lathered horse. She wears pale paint on her face, and a white scarf, and she drops her rein in front of Dessa without a word. A courier from the Pale Convoy. \"Syndic Vane sends greetings,\" she says, dry as dust. \"She suggests you turn around. It would be a pity for your wagons to burn.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I answer her with a smile and a message for Vane.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 12,
+      "Pass": "spr0-river",
+      "Fail": "spr0-pale-fight",
+      "What": "answer her with a smile and a message",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "pure-human-enclave": -1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I trade barbs until she leaves with a worse mood than she came with.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "spr0-river",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I let her go. She is only a messenger.",
+     "Goto": "spr0-river"
+    }
+   ]
+  },
+  "spr0-pale-fight": {
+   "Text": [
+    "The courier does not ride away. Two more riders appear on the ridge behind her, sabers bright, and the mules go wild. Dessa shouts for shields. Tamsin has her crossbow up before anyone else has moved. \"Down!\" she barks. The courier grins, a hard white grin, and spurs her horse straight at the lead wagon."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "emberblade",
+        2
+       ]
+      ],
+      "Win": "spr0-river",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 75
+      }
+     }
+    }
+   ]
+  },
+  "spr0-river": {
+   "Text": [
+    "The Slow River is a brown flood, wide as a lake, with whole trees sliding by like drowned giants. The old bridge is gone but for two stone piers. A rope line, the Hollow's, trails in the water from the far bank, where a dozen floodrats are fighting over a drowned goat. Tobe takes off his hat. \"Well,\" he says. \"That is not a ford.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I study the flood for a safe line.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "spr0-plan",
+      "Fail": "spr0-plan",
+      "What": "study the flood for a safe line",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I rig a pulley system from the wagon gear.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "spr0-plan",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I read the current and find the slowest water.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "spr0-plan",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "spr0-plan": {
+   "Text": [
+    "Everyone gathers at the water. Dessa wants to cross at the piers. Tobe wants to wait a day. Lio wants to build a raft. Cog studies the flow. \"I calculate,\" says Cog, slowly, \"a sixty percent chance of survival for the mules and a forty percent chance for the wagons. I would prefer better odds.\""
+   ],
+   "Choices": [
+    {
+     "Text": "We build a rope ferry, and cross in stages.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "spr0-cross",
+      "Fail": "spr0-cross-hard",
+      "What": "build a rope ferry, and cross",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "We cross at the piers, fast and now.",
+     "Check": {
+      "Skill": "Driving",
+      "Dc": 13,
+      "Pass": "spr0-cross",
+      "Fail": "spr0-cross-hard",
+      "What": "cross at the piers, fast and now",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I swim the line over myself and anchor it.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "spr0-cross",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "spr0-cross-hard": {
+   "Text": [
+    "The first wagon slides. The line sings and one mule goes under, kicking, and then up again, shaking itself. A barrel of water bobs away downstream. Floodrats pour over the nearest pier. Dessa shouts. Everyone grabs a rope. For a long, long moment, nobody breathes, and then the wagon thumps onto the stones."
+   ],
+   "Choices": [
+    {
+     "Text": "I fight off the rats and haul it in.",
+     "Fight": {
+      "Foes": [
+       [
+        "floodrat",
+        2
+       ]
+      ],
+      "Win": "spr0-cross",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 25,
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "spr0-cross": {
+   "Text": [
+    "One by one the wagons cross, hand over hand, rope over rope. The mules go in with a bray and come out grumbling. Lio Marsh holds a line with both fists and a very serious face. Dessa's spears cheer from the far bank. When the last wagon thumps onto dry land, Tobe Harrel sits down in the mud and laughs until he cannot breathe."
+   ],
+   "Choices": [
+    {
+     "Text": "I check for damage and take a head count.",
+     "Goto": "spr0-far-bank",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "spr0-far-bank": {
+   "Text": [
+    "The far bank is all reeds and wet mud. Tamsin shakes herself like a wet dog, which she is, and gives Cog a disgusted look. \"Do not say it,\" she says. Cog says nothing. His eye flickers. In the reeds, something long and green slides toward the nearest mule. A reedsnapper, mouth open."
+   ],
+   "Choices": [
+    {
+     "Text": "I move to save the mule.",
+     "Fight": {
+      "Foes": [
+       [
+        "reedsnapper",
+        1
+       ]
+      ],
+      "Win": "spr0-camp2",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I whisper to the snapper in its own slow tongue. It sinks away.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "spr0-camp2",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "spr0-camp2": {
+   "Text": [
+    "The wagons dry out by the fire. Someone has found a dry bottle and a tune, and the drovers sing, off key and happy. Ragna Crane serves stew. Dessa passes her flask to Haskell Wyatt, or to Tobe, depending on who you ask. Tamsin leans on your shoulder. \"We are further than I thought we would get,\" she says."
+   ],
+   "Choices": [
+    {
+     "Text": "I rest by the fire and let the night go.",
+     "Rest": "long",
+     "Goto": "spr0-sight"
+    },
+    {
+     "Text": "I take first watch alone.",
+     "Goto": "spr0-sight",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "spr0-sight": {
+   "Text": [
+    "Dawn, and the mist burns off the plain. There, far ahead, rising out of the flat gold light: the Spire. White. Thin as a needle. Taller than any tree. Light moves in it, a slow blue pulse. Behind you the column goes quiet. Lio Marsh takes off his cap. Even the mules lift their heads. Tobe whispers, \"Well. There it is.\""
+   ],
+   "Choices": [
+    {
+     "Text": "We march on, toward the vault.",
+     "Goto": "spr0-end"
+    },
+    {
+     "Text": "I feel it. Something up there is calling, very low, in my own old tongue.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "spr0-end",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "spr0-end": {
+   "Text": [
+    "The caravan forms up. Dessa's spears. Tobe's mules. The Seed-Keepers' crates, safe. Lio, Ragna, Haskell, a hundred small faces turned east. Cog taps your shoulder with a cool finger. \"I believe,\" he says, \"that this is what hope looks like. It is dusty, and slightly rude, but it has wagons.\" Tamsin laughs. You step forward. The road runs on."
+   ],
+   "Choices": [
+    {
+     "Text": "Onward. To the Spire.",
+     "Goto": "spire-start",
+     "Do": {
+      "xp": 150,
+      "quest": {
+       "the-long-march": "done"
+      }
+     }
+    }
+   ]
+  },
+  "spr4-start": {
+   "Text": [
+    "The Spire stands closer now, white and patient. Around it, the old world laid a ring of towns, and the ring is dead. Roofs sag. Doors hang open. The road splits. One branch runs through Thresh End, a farm town with a great water tower. The other runs through Copper Wake, a mill town with a chimney like a raised finger."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the road through Thresh End.",
+     "Goto": "spr4-thresh",
+     "Do": {
+      "quest": {
+       "the-spires-shadow": "open"
+      }
+     }
+    },
+    {
+     "Text": "I take the road through Copper Wake.",
+     "Goto": "spr4-copper",
+     "Do": {
+      "quest": {
+       "the-spires-shadow": "open"
+      }
+     }
+    }
+   ]
+  },
+  "spr4-thresh": {
+   "Text": [
+    "Thresh End is quiet in a way that feels polite. Tables are still laid in the diner. A faded sign promises pie. The wind turns a weather vane, creak, creak. The water tower stands over the square, its ladder bright with fresh scratches. Something has been climbing it. Something small, with many feet. From the tower comes a thin, hollow clatter."
+   ],
+   "Choices": [
+    {
+     "Text": "I check the tower's well pump first.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 10,
+      "Pass": "spr4-thresh-well",
+      "Fail": "spr4-thresh-well",
+      "What": "check the tower's well pump first",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I follow the clatter up the ladder.",
+     "Goto": "spr4-thresh-scuttlers"
+    },
+    {
+     "Text": "I skip the town and press on to Dunmere.",
+     "Goto": "spr4-dunmere"
+    }
+   ]
+  },
+  "spr4-thresh-well": {
+   "Text": [
+    "The pump is stiff, but the water under it is clear. Someone has kept this well, and kept it clean. A tin cup hangs on a string, and beside it, a note scratched on a board. It says, Drink, rest, leave it better. Under the board, a hidden cache holds a coil of rope. You fill what you can and feel oddly looked after by a stranger."
+   ],
+   "Choices": [
+    {
+     "Text": "I fill my flasks, take the rope, and leave a little scrap in thanks.",
+     "Goto": "spr4-thresh-scuttlers",
+     "Do": {
+      "give": {
+       "Water": 3,
+       "Rope": 1
+      },
+      "take": {
+       "Scrap": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I fill up and go straight to the dunmere road.",
+     "Goto": "spr4-dunmere",
+     "Do": {
+      "give": {
+       "Water": 3
+      }
+     }
+    }
+   ]
+  },
+  "spr4-thresh-scuttlers": {
+   "Text": [
+    "Up on the tower's catwalk, a nest of pipe scuttlers has made a home in the old tank hatch. They are all legs and clicking jaws, each as big as a cat. They have been eating the brass from the rails. They see you and rise together, in a rattling wave. Behind them, something shiny glints in the nest."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        2
+       ]
+      ],
+      "Win": "spr4-dunmere",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50,
+       "give": {
+        "Jerky": 2,
+        "Power cell": 1,
+        "Humming cylinder": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I chitter and growl in an old tongue. They back away.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "spr4-dunmere",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Jerky": 1
+      }
+     }
+    },
+    {
+     "Text": "I drop down the ladder and head for Dunmere.",
+     "Goto": "spr4-dunmere"
+    }
+   ]
+  },
+  "spr4-copper": {
+   "Text": [
+    "Copper Wake smells of old oil and rust. The mill stands at the end of the street, its great wheel locked still over a dry race. Painted on the wall in blue is a pilgrim's mark, an open eye with a lightning bolt. Church folk passed here. A cart sits half-loaded outside the mill door, and the mill's shutters rattle, though the wind is calm."
+   ],
+   "Choices": [
+    {
+     "Text": "I look inside the mill.",
+     "Goto": "spr4-copper-mill"
+    },
+    {
+     "Text": "I read the pilgrim's mark for where they went.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 11,
+      "Pass": "spr4-copper-sentry",
+      "Fail": "spr4-copper-sentry",
+      "What": "read the pilgrim's mark for where",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I skip the mill and press on to Dunmere.",
+     "Goto": "spr4-dunmere"
+    }
+   ]
+  },
+  "spr4-copper-mill": {
+   "Text": [
+    "Inside, gears the size of tables sit in perfect rows. A control board hangs on the wall, half its dials cracked. It still has a little life in it. One lever is marked in faded paint: SLUICE. If the board woke, the wheel might turn, and the mill might grind again. Something heavy shifts in the dark behind the board."
+   ],
+   "Choices": [
+    {
+     "Text": "I patch the board with scrap, and bring the wheel to life.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "spr4-copper-sentry",
+     "Do": {
+      "take": {
+       "Scrap": 2
+      },
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I pull the lever and hope.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "spr4-copper-sentry",
+      "Fail": "spr4-copper-sentry",
+      "What": "pull the lever and hope",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "I back out quietly.",
+     "Goto": "spr4-copper-sentry"
+    }
+   ]
+  },
+  "spr4-copper-sentry": {
+   "Text": [
+    "At the end of the street, a rusted sentry drone wakes with a groan. Its eye flickers amber. It was posted here to guard the mill, a hundred years ago, and nobody told it to stop. It lifts its arm, and a little shutter opens on its wrist. \"Halt,\" it says in a worn voice. \"This district is closed.\" It is, to be fair, quite dead."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "spr4-dunmere",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I speak its old code: Shift is over. Stand down.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "spr4-dunmere",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Scrap": 2
+      }
+     }
+    },
+    {
+     "Text": "I slip along the wall and around it.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "spr4-dunmere",
+      "Fail": "spr4-dunmere",
+      "What": "slip along the wall and around it",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    }
+   ]
+  },
+  "spr4-dunmere": {
+   "Text": [
+    "Dunmere sits where both roads meet, a small town with a bell tower and a cracked square. A hundred years of dust lie over everything. In the bell tower, a cracked bell still hangs. In the square, a cellar door stands open, with steps leading down. Beyond the town, the ring road runs on toward the Spire, and the air along it begins to hum."
+   ],
+   "Choices": [
+    {
+     "Text": "I climb down the cellar steps.",
+     "Goto": "spr4-dunmere-cellar"
+    },
+    {
+     "Text": "I take the ring road toward the humming.",
+     "Goto": "spr4-grid-edge"
+    }
+   ]
+  },
+  "spr4-dunmere-cellar": {
+   "Text": [
+    "The cellar was a shelter, and it is neat as a pin. Cots in rows. Shelves of sealed tins. A child's drawing on the wall, of a white tower under a yellow sun. A first-aid chest sits unopened on a table. On top of it lies a silver ring, with a tiny button on its face. It looks like it wants to be pressed."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the chest and the ring, and leave the drawing.",
+     "Goto": "spr4-grid-edge",
+     "Do": {
+      "give": {
+       "Healing herbs": 2,
+       "Stim": 1,
+       "Silver ring with a button": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I take only the chest, and leave the ring where it lies.",
+     "Goto": "spr4-grid-edge",
+     "Do": {
+      "give": {
+       "Healing herbs": 2,
+       "Stim": 1
+      }
+     }
+    }
+   ]
+  },
+  "spr4-grid-edge": {
+   "Text": [
+    "The ground ticks softly. Old pylons stand in a ring around the Spire, each as tall as a house, and they glow faintly blue at the tips. The defense grid is waking. Blue light crawls along the cables like ants. A dead gridhound lies in the road, rusted open, and its sister, not so dead, shifts her head toward you."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "gridhound",
+        1
+       ]
+      ],
+      "Win": "spr4-grid-pylons",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I sneak between the pylons, away from her eye.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "spr4-grid-pylons",
+      "Fail": "spr4-grid-pylons",
+      "What": "sneak between the pylons, away from",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    },
+    {
+     "Text": "I let a spark touch my frame, and listen to what it says.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "spr4-grid-machine"
+    }
+   ],
+   "Glow": 2
+  },
+  "spr4-grid-pylons": {
+   "Text": [
+    "Now the pylons crowd close, and the air hums in your teeth. Arcs of blue light snap between them, forming a bright, shifting net. The road runs straight through it. A control box sits at the base of the nearest pylon, its panel open and its wires blinking. Beyond the net, you can see smoke, and a pale roof of tents."
+   ],
+   "Choices": [
+    {
+     "Text": "I time the arcs and dash through the gaps.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "spr4-grid-camp-view",
+      "Fail": "spr4-grid-camp-view",
+      "What": "time the arcs and dash through",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "hp": -4
+      }
+     }
+    },
+    {
+     "Text": "I cut the box's feed, and the net goes dim.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "spr4-grid-camp-view",
+     "Do": {
+      "xp": 50,
+      "take": {
+       "Scrap": 1
+      }
+     }
+    },
+    {
+     "Text": "I reach out, and ask the grid to let me through.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "spr4-grid-psion"
+    }
+   ],
+   "Glow": 3
+  },
+  "spr4-grid-psion": {
+   "Text": [
+    "The grid is not a machine thinking. It is a machine dreaming. In your mind, it speaks in long, slow pictures. A town. A siren. People running to a shelter that will not open. It is afraid, and it has been afraid for a hundred years. You offer it one picture back, of a morning, and open fields, and children outside. The arcs slow, and part like curtains."
+   ],
+   "Choices": [
+    {
+     "Text": "I walk through the parted light, and thank it.",
+     "Goto": "spr4-grid-camp-view",
+     "Do": {
+      "xp": 75,
+      "flag": [
+       "spr4-grid-calmed"
+      ]
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "spr4-grid-machine": {
+   "Text": [
+    "A blue spark touches your frame, and something inside you answers. Cold numbers cross your thoughts, a handshake from another century. The grid knows what you are. It does not fear you. It sends a thin line of light down the road, a little guide-lamp. You follow it. The arcs bend around you, polite and slow, as if you were an old friend."
+   ],
+   "Choices": [
+    {
+     "Text": "I follow the light through.",
+     "Goto": "spr4-grid-camp-view",
+     "Do": {
+      "xp": 75,
+      "flag": [
+       "spr4-grid-calmed"
+      ]
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "spr4-grid-camp-view": {
+   "Text": [
+    "The net falls behind you. The air is cool again. Ahead, a camp spreads over a low hill, rows of blue-and-white tents, cookfires, hung lanterns, and a hundred voices singing low. Beyond the hill, to the east, you see a darker line. Long ditches, wagons, and pale banners. Syndic Vane's siege lines. Two worlds, and you are standing between."
+   ],
+   "Choices": [
+    {
+     "Text": "I walk into the pilgrim camp.",
+     "Goto": "spr4-camp"
+    },
+    {
+     "Text": "I go look at the siege lines first.",
+     "Goto": "spr4-lines"
+    }
+   ]
+  },
+  "spr4-camp": {
+   "Text": [
+    "The Church pilgrim camp is a city of rags and kindness. Pilgrims carry water in tin cups. A boy mends a cracked speaker with tape. A woman tends a pot the size of a bathtub, stirring with an oar. Over it all rises a low chant, three notes, again and again. Nobody asks what you carry. A young man waves and says, \"Soup. Bread. And the Elder asks for travellers.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I find the camp healer's tent.",
+     "Goto": "spr4-camp-healer"
+    },
+    {
+     "Text": "I go to the Elder's fire.",
+     "Goto": "spr4-camp-elder"
+    },
+    {
+     "Text": "I look over the little market under the awning.",
+     "Goto": "spr4-camp-trade"
+    }
+   ]
+  },
+  "spr4-camp-healer": {
+   "Text": [
+    "The healer is a stooped woman named Hesper Quill, with ink-black fingers and a calm, dry voice. Her tent smells of vinegar and mint. A line of tired pilgrims waits outside. Some have burns from the grid. Some have the grey cough. She is short of herbs, and short of hands. She does not ask, but her eyes say plainly what she needs."
+   ],
+   "Choices": [
+    {
+     "Text": "I give her healing herbs and help dress the burns.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 11,
+      "Pass": "spr4-camp",
+      "Fail": "spr4-camp",
+      "What": "give her healing herbs and help dress",
+      "PassDo": {
+       "rep": {
+        "machine-cult": 2
+       },
+       "take": {
+        "Healing herbs": 1
+       },
+       "give": {
+        "Stim": 1
+       },
+       "xp": 50
+      },
+      "FailDo": {
+       "take": {
+        "Healing herbs": 1
+       },
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I ease the coughs with a quiet touch of mind.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "spr4-camp",
+     "Do": {
+      "rep": {
+       "machine-cult": 2
+      },
+      "give": {
+       "Purge tab": 1
+      },
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "spr4-camp-elder": {
+   "Text": [
+    "Elder Sister Oloway sits on a drum by the fire, a thin woman in a patched blue shawl. She has the calm of someone who has lost a lot, and kept her kindness anyway. \"The Syndic cuts the road to the gate,\" she says. \"We need a messenger who can cross his lines, and carry our petition to the Spire. Will you carry it?\""
+   ],
+   "Choices": [
+    {
+     "Text": "I will speak for you. Give me the petition.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "spr4-camp-trade",
+     "Do": {
+      "rep": {
+       "machine-cult": 3
+      },
+      "flag": [
+       "spr4-petition"
+      ],
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I will carry it. Hand it over.",
+     "Goto": "spr4-camp-trade",
+     "Do": {
+      "flag": [
+       "spr4-petition"
+      ],
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I will think about it. Show me the lines first.",
+     "Goto": "spr4-lines"
+    }
+   ]
+  },
+  "spr4-camp-trade": {
+   "Text": [
+    "Under a patched awning, a trader named Dov Harrick sells what pilgrims can spare. Boots. Tin lamps. A few sealed rations. He is not a believer, he says, only a man who follows crowds. He hums when he haggles. He has water, rope, and a little ammo, and he would dearly love to know what a stranger will give for it."
+   ],
+   "Choices": [
+    {
+     "Text": "I haggle for ammo and water.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "spr4-camp-night",
+      "Fail": "spr4-camp-night",
+      "What": "haggle for ammo and water",
+      "PassDo": {
+       "give": {
+        "Ammo": 3,
+        "Water": 2
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "give": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I read the road in his eyes, and trade him a road tale for a fair deal.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "spr4-camp-night",
+     "Do": {
+      "give": {
+       "Ammo": 2,
+       "Water": 2,
+       "Map scrap": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I pay him in scrap and take the water.",
+     "Goto": "spr4-camp-night",
+     "Do": {
+      "take": {
+       "Scrap": 1
+      },
+      "give": {
+       "Water": 3
+      }
+     }
+    }
+   ]
+  },
+  "spr4-camp-night": {
+   "Text": [
+    "Dusk falls blue over the hill. The pilgrims light a hundred little lamps, and the chant swells. Down in the valley, the siege fires wink on, red and orange. Sorrel's old advice rings in your head. Never sleep near a fire you do not know. The Elder's boy offers a place by the soup pot. The lines wait to the east, and the night will not wait long."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the camp's tent, and rest.",
+     "Rest": "long",
+     "Goto": "spr4-night"
+    },
+    {
+     "Text": "I scout the siege lines before bed.",
+     "Goto": "spr4-lines"
+    }
+   ]
+  },
+  "spr4-lines": {
+   "Text": [
+    "Vane's siege lines are a scar of ditches, wagons and rough tents. Pale-coated riders sit in rows, sharpening hooks and playing dice. A tall lieutenant in a bone-white cloak paces by the largest tent, and a banner behind him shows a closed gate. The riders are bored and spoiling for something. Between the lines and the Spire, a cleared strip lies open as a plate."
+   ],
+   "Choices": [
+    {
+     "Text": "I walk up to the lieutenant, and ask for parley.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "spr4-lines-parley"
+    },
+    {
+     "Text": "I creep along the ditches and look for a gap.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "spr4-lines-sneak",
+      "Fail": "spr4-lines-fight",
+      "What": "creep along the ditches and look",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I march straight at the guards, shield up, and let them look at me.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "spr4-lines-fight"
+    }
+   ]
+  },
+  "spr4-lines-parley": {
+   "Text": [
+    "Lieutenant Cade Vollmer has a face like an unlit lamp. He is tired, and polite in the way tired men are. \"I do not like this,\" he says, low. \"The Syndic says the vault is for pure folk. I say a man with a hungry child will not ask about blood.\" He looks over your shoulder. \"Show me a reason to look away.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I show him the petition.",
+     "Goto": "spr4-lines-pass",
+     "Do": {
+      "rep": {
+       "pure-human-enclave": -1,
+       "machine-cult": 1
+      },
+      "flag": [
+       "spr4-vollmer-owes"
+      ],
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I offer jerky and a hard, honest word.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 13,
+      "Pass": "spr4-lines-pass",
+      "Fail": "spr4-lines-fight",
+      "What": "offer jerky and a hard, honest word",
+      "PassDo": {
+       "flag": [
+        "spr4-vollmer-owes"
+       ],
+       "take": {
+        "Jerky": 1
+       },
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I tell him there is a gap by the river road, and let him decide.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "spr4-lines-pass",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "spr4-lines-sneak": {
+   "Text": [
+    "You crawl along the ditch with your belly in the dust. Overhead, voices drift. A rider complains about beans. Another is losing at dice. A cookfire throws a fat orange light across the trench, and you wait for it to flutter. Then you slip across, and into the dead ground beyond. A crate of spare supplies sits unwatched by a wagon wheel."
+   ],
+   "Choices": [
+    {
+     "Text": "I take what I can carry, and go.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 11,
+      "Pass": "spr4-lines-pass",
+      "Fail": "spr4-lines-pass",
+      "What": "take what I can carry, and go",
+      "PassDo": {
+       "give": {
+        "Ammo": 2,
+        "Rope": 1
+       },
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I leave it alone, and go quiet.",
+     "Goto": "spr4-lines-pass",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "spr4-lines-fight": {
+   "Text": [
+    "A shout goes up. Hooks ring on shield-rims. Three of Vane's pale wardens come running along the ditch, big men in bone-white plate, each with a hook and a short club. They do not look cruel. They look worried, and a worried man hits hard. The lieutenant's voice cries, \"Take them quick, before they wake the camp!\""
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "palewarden",
+        2
+       ]
+      ],
+      "Win": "spr4-lines-pass",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 75,
+       "rep": {
+        "pure-human-enclave": -2
+       }
+      }
+     }
+    },
+    {
+     "Text": "I drop a smoke bomb of ash, and bolt for the gap.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "spr4-lines-pass",
+      "Fail": "spr4-lines-pass",
+      "What": "drop a smoke bomb of ash, and bolt",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -4
+      }
+     }
+    }
+   ]
+  },
+  "spr4-lines-pass": {
+   "Text": [
+    "Beyond the ditches, a flat quiet falls. The Spire rises over you, a white wall in the dusk. A cold wind blows off it. Behind you, the siege fires burn. Ahead, the pilgrim camp, all its lamps lit, small and bright on its hill. The night is coming, and with it something you can feel in the sky, like the bone-deep hush before a storm."
+   ],
+   "Choices": [
+    {
+     "Text": "I go back to the pilgrim camp, and wait.",
+     "Goto": "spr4-night"
+    },
+    {
+     "Text": "I wait here in the dark, watching the lines.",
+     "Goto": "spr4-night"
+    }
+   ]
+  },
+  "spr4-night": {
+   "Text": [
+    "The camp sleeps in a heap of blankets. Fires burn low. The chant has thinned to one voice, and then to none. You sit by a banked fire, with the stars pricking out. Then, from the east, a sound. Hoofbeats. Many of them, hard, and not slowing. A pilgrim wakes screaming. A lamp falls over. Vane's riders are coming down the hill."
+   ],
+   "Choices": [
+    {
+     "Text": "I shout the alarm and rush to the camp's edge.",
+     "Goto": "spr4-raid"
+    },
+    {
+     "Text": "I have already smelled them. I wake the camp's dogs and warn the Elder.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "spr4-raid",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I felt the riders' fear before the hooves. I wake the Elder in her own mind.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "spr4-raid",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "spr4-raid": {
+   "Text": [
+    "Torches stream down the slope. Riders in bone-white coats swing hooks at tents and lamps, not to kill, only to scatter. Pilgrims run in every direction. A little girl stands frozen in the middle of the lane, a cup in her hand, as a horse thunders toward her. You have a heartbeat to choose what you will do."
+   ],
+   "Choices": [
+    {
+     "Text": "I snatch the girl out of the way.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "spr4-raid-fight",
+      "Fail": "spr4-raid-fight",
+      "What": "snatch the girl out of the way",
+      "PassDo": {
+       "rep": {
+        "machine-cult": 3
+       },
+       "xp": 50
+      },
+      "FailDo": {
+       "hp": -3,
+       "rep": {
+        "machine-cult": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "I rally the camp and meet the riders head on.",
+     "Goto": "spr4-raid-fight"
+    },
+    {
+     "Text": "I rig a trip-line of rope between two cart posts.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "spr4-raid-fight",
+     "Do": {
+      "take": {
+       "Rope": 1
+      },
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "spr4-raid-fight": {
+   "Text": [
+    "The riders turn on you. Horses stamp, hooks swing, and a rough circle forms on the trampled lawn. They are not a mob now. They are a squad. If you break them here, the raid is over. If not, the camp burns. Behind you, the pilgrims have stopped running. They are watching, with eyes like lamps."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        3
+       ]
+      ],
+      "Win": "spr4-raid-after",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 100,
+       "rep": {
+        "machine-cult": 3
+       }
+      }
+     }
+    },
+    {
+     "Text": "I stand in the lane and call out the lieutenant's name, loud.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 14,
+      "Pass": "spr4-raid-after",
+      "Fail": "spr4-raid-fight2",
+      "What": "stand in the lane and call out",
+      "PassDo": {
+       "xp": 100,
+       "rep": {
+        "machine-cult": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "I shout, 'Vollmer! You owe me this!'",
+     "If": {
+      "flag": "spr4-vollmer-owes"
+     },
+     "Goto": "spr4-raid-after",
+     "Do": {
+      "xp": 100
+     }
+    }
+   ]
+  },
+  "spr4-raid-fight2": {
+   "Text": [
+    "The shout was brave, but not wise. The riders only laugh, and close in. A hook swings for your head. You duck, roll, and come up swinging beside a fallen cart. There is nothing for it now but the hard way. One of them, taller than the rest, raises a long hook, and grins. His coat is the oldest, and the cleanest. A captain."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollboss",
+        1,
+        "The tall rider"
+       ]
+      ],
+      "Win": "spr4-raid-after",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 125,
+       "rep": {
+        "machine-cult": 3
+       }
+      }
+     }
+    }
+   ]
+  },
+  "spr4-raid-after": {
+   "Text": [
+    "Silence, and then breath. The last rider rides off east, coat flapping, leaving a dropped hook in the mud. Smoke lies over the camp. Pilgrims creep out of their tents to count one another. No one is gone. Elder Oloway leans on a drum, and laughs and cries together. She looks at you, and her face is steady. \"The gate will open for you,\" she says. \"I will see to it.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I thank her, and tend the hurt for an hour.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 11,
+      "Pass": "spr4-dawn",
+      "Fail": "spr4-dawn",
+      "What": "thank her, and tend the hurt",
+      "PassDo": {
+       "give": {
+        "Stim": 1
+       },
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I take what's earned, and go quiet to the Spire.",
+     "Goto": "spr4-dawn"
+    }
+   ]
+  },
+  "spr4-dawn": {
+   "Text": [
+    "Grey light creeps over the hill. The pilgrims sing again, soft and low. Vane's lines have fallen back, and the road to the Spire lies clear as a swept floor. The tower is waiting, white and bright. Elder Oloway presses a blue thread around your wrist. \"A token,\" she says. \"So the gate remembers who helped.\" You shoulder your pack and walk toward it."
+   ],
+   "Choices": [
+    {
+     "Text": "I walk to the Spire.",
+     "Goto": "spire-base",
+     "Do": {
+      "xp": 150
+     }
+    },
+    {
+     "Text": "I give the petition one last glance, and go on.",
+     "Goto": "spire-base",
+     "Do": {
+      "xp": 150
+     }
+    }
+   ]
+  }
+ }
+}

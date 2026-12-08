@@ -1,0 +1,280 @@
+{
+ "Prefix": "cre",
+ "Title": "The Wake-Up Screen",
+ "MinAct": 3,
+ "Entry": "act:3",
+ "EntryRaw": "act>=3",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "cre-c1-s01",
+   "Act": 0,
+   "Module": "cre",
+   "Title": "Six minutes",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "Razor Ichi is in the recovery chair next to yours. You are not sure why you",
+    "are in a recovery chair. You have not flatlined this week.",
+    "RAZOR ICHI> The screen is different. When you come back. It used to say WELCOME",
+    "RAZOR ICHI> BACK and your handle. Now it asks a question first.",
+    "sYn3rgy> You are here because I booked you. I wanted a second reader. Do not be angry yet."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask what the question is.",
+     "Next": "cre-c1-s02",
+     "Effects": {
+      "flags": [
+       "cre-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Be angry now.",
+     "Next": "cre-c1-s02",
+     "Effects": {
+      "humanity": -1,
+      "flags": [
+       "cre-took-it",
+       "cre-angry"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 19
+  },
+  {
+   "Id": "cre-c1-s02",
+   "Act": 0,
+   "Module": "cre",
+   "Title": "The question",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "RAZOR ICHI> It asks: DO YOU CONSENT TO CONTINUE. Yes or no. Nobody has pressed no. Nobody knows what no does.",
+    "sYn3rgy> That is not a Brightwater screen. Brightwater does not ask. That",
+    "sYn3rgy> is Tessellate testing something on the way in."
+   ],
+   "Choices": [
+    {
+     "Text": "Find the screen's host.",
+     "Next": "cre-c1-s03",
+     "Effects": {
+      "flags": [
+       "cre-looking"
+      ]
+     }
+    },
+    {
+     "Text": "Press no, next time. Find out.",
+     "Next": "cre-c1-s05",
+     "Effects": {
+      "xp": 10,
+      "flags": [
+       "cre-will-press-no"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 31
+  },
+  {
+   "Id": "cre-c1-s03",
+   "Act": 0,
+   "Module": "cre",
+   "Title": "The restore host",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The restore host sits between the clinic and the rows. It is where you are, for six minutes, every time."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "cre-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 40
+  },
+  {
+   "Id": "cre-c1-s04",
+   "Act": 0,
+   "Module": "cre",
+   "Title": "The handler",
+   "Chapter": 0,
+   "Trigger": "encounter-done:cre-e01",
+   "Text": [
+    "The handler logs the answer and the time taken to answer. YES is forwarded to",
+    "Tessellate as a signed licence. NO is logged. Nothing else happens on NO. Yet.",
+    "sYn3rgy> They are collecting consent in advance. For the rows. You have",
+    "sYn3rgy> signed it every time you woke up, by waking up."
+   ],
+   "Choices": [
+    {
+     "Text": "Change the handler: NO means no restore to Tessellate.",
+     "Next": "cre-c1-s06",
+     "Effects": {
+      "heat": 2,
+      "humanity": 2,
+      "rep": {
+       "tessellate": -8,
+       "commons": 6
+      },
+      "flags": [
+       "cre-changed"
+      ]
+     }
+    },
+    {
+     "Text": "Copy the handler for the Commons. Leave it running.",
+     "Next": "cre-c1-s06",
+     "Effects": {
+      "humanity": -1,
+      "rep": {
+       "commons": 4
+      },
+      "flags": [
+       "cre-copied"
+      ]
+     }
+    },
+    {
+     "Text": "Leave it. Knowing is enough.",
+     "Next": "cre-c1-s06",
+     "Effects": {
+      "humanity": -2,
+      "flags": [
+       "cre-left-it"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 45
+  },
+  {
+   "Id": "cre-c1-s05",
+   "Act": 0,
+   "Module": "cre",
+   "Title": "No",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "You do not flatline for nine days. On the tenth you do, and you press NO.",
+    "The screen says: NOTED. Then WELCOME BACK, and your handle, like before.",
+    "sYn3rgy> Noted. They wrote that word for the first person who pressed it. That was you. I have the timestamp."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell Razor Ichi.",
+     "Next": "",
+     "Effects": {
+      "rep": {
+       "commons": 3
+      },
+      "flags": [
+       "cre-done",
+       "cre-pressed-no"
+      ]
+     }
+    },
+    {
+     "Text": "Tell nobody.",
+     "Next": "",
+     "Effects": {
+      "humanity": -1,
+      "flags": [
+       "cre-done",
+       "cre-pressed-no"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 57
+  },
+  {
+   "Id": "cre-c1-s06",
+   "Act": 0,
+   "Module": "cre",
+   "Title": "Second reader",
+   "Chapter": 0,
+   "Trigger": "flag:cre-read-it",
+   "Text": [
+    "Razor Ichi is discharged before you. He stops at the door.",
+    "RAZOR ICHI> Next time it asks, I know what I am answering. That is more than I had.",
+    "sYn3rgy> That is why I wanted a second reader. One person who knows is a secret. Two is a rumour. Rumours survive."
+   ],
+   "Choices": [
+    {
+     "Text": "Go home.",
+     "Next": "",
+     "Effects": {
+      "xp": 20,
+      "flags": [
+       "cre-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 66
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "cre-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "3",
+   "Ice": [
+    "Sentry brute",
+    "Black",
+    "Tracer"
+   ],
+   "Objective": "read the consent screen's handler",
+   "Fail": {
+    "heat": 3,
+    "flags": [
+     "cre-seen"
+    ]
+   },
+   "Reward": {
+    "xp": 50,
+    "flags": [
+     "cre-read-it"
+    ]
+   },
+   "Note": "six nodes; Black ICE on node four; this is the hardest run on the Row",
+   "Scene": "cre-c1-s03",
+   "Line": 43
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 3
+}

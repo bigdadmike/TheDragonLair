@@ -1,0 +1,86 @@
+{
+ "Cards": {
+  "Unchanged human": {
+   "Pitch": "You are the old stock, unchanged by the Glow, and you have been told your whole life that it makes you rare. The world looks at you the way it looks at clean water.",
+   "Good": "a steady start, with advantage against radiation and one extra skill."
+  },
+  "Changed human": {
+   "Pitch": "The Glow got into your blood and left something behind. You are still you, but your body and your mind both do things no one taught them.",
+   "Good": "a first game with a bit of everything, one physical and one mental mutation."
+  },
+  "Uplifted beast": {
+   "Pitch": "Someone, long ago, made your kind think. Now you have a hound's nose, a bear's weight, a raptor's eyes, a hare's legs or a rat's cunning, and a mind to use it.",
+   "Good": "a strong physical start, with one mutation and a gift from your stock."
+  },
+  "Rootfolk": {
+   "Pitch": "You grew up in the sun, and you are not sure you were ever a seed. You are patient, hard to starve, and wary of anything with a spark.",
+   "Good": "long trips in daylight, and a mental mutation to lean on."
+  },
+  "Woken machine": {
+   "Pitch": "You were built to open doors and carry loads, and one day you noticed that you wanted to. Radiation and poison pass through you, but you need a cell of power every day.",
+   "Good": "dangerous places, and a Tinker's friends who can repair you."
+  },
+  "Tinker": {
+   "Pitch": "You take Old World things apart to see how they think. Locks and lamps and strange boxes all open for you in the end.",
+   "Good": "tech puzzles, and anyone who likes a clever answer."
+  },
+  "Psion": {
+   "Pitch": "Your mind reaches where your hands cannot. You pay for each reach with Psi points, so you pick your moments.",
+   "Good": "a thoughtful game, and a mental mutation that gets better."
+  },
+  "Warden": {
+   "Pitch": "You stand in front, and you hold the line. You know a weapon and a piece of armor better than most know their own family.",
+   "Good": "fights, and keeping your friends on their feet."
+  },
+  "Speaker": {
+   "Pitch": "You talk, trade and lead. A good word from you has ended more fights than any gun.",
+   "Good": "barter, bargains and getting past guards without a shot."
+  },
+  "Rover": {
+   "Pitch": "You walk ahead of the group and see the trouble first. Beasts trust you, and the crawler hums when you drive it.",
+   "Good": "travel, scouting and a beast companion at level 3."
+  },
+  "Vault-born": {
+   "Pitch": "You grew up behind a sealed door, safe and a little strange. The outside is new to you.",
+   "Good": "a fresh start, and a story about stepping into the world."
+  },
+  "Scavver": {
+   "Pitch": "You live on what other people left behind. You know which ruin is empty and which one is only quiet.",
+   "Good": "finding things, and knowing what they are worth."
+  },
+  "Caravan hand": {
+   "Pitch": "You walked beside the wagons, and heard every road story twice. You can haggle, and you can run.",
+   "Good": "barter and long roads."
+  },
+  "Tribe-raised": {
+   "Pitch": "You come from people who know the land and the old songs. They did not always like outsiders, and you know why.",
+   "Good": "survival, and loyalty."
+  },
+  "Enclave cadet": {
+   "Pitch": "You trained inside the walls of a safe place, with rules and rank. Now you are outside them, with the rules in your head.",
+   "Good": "discipline, and knowing how a settlement thinks."
+  },
+  "Pit fighter": {
+   "Pitch": "You fought for a crowd, and you are still here. You have scars, and a name that people say quietly.",
+   "Good": "fights, and a reputation to live up to."
+  },
+  "Seed-keeper": {
+   "Pitch": "You tended what grows, and you protected it. Fruit, grain and green things are your old friends.",
+   "Good": "patience, healing and a calm group."
+  },
+  "Wanderer": {
+   "Pitch": "You were never from one place. You pick up what you need and say little about where you were.",
+   "Good": "a mix of everything, and a story you write yourself."
+  }
+ },
+ "Steps": {
+  "1": "Pick the one you would like to play, not the strongest. You can come back and change it.",
+  "2": "Pick what you want to do in a scene. Think of what you will click most often.",
+  "3": "This is where you came from. Pick a story you like, and the skills will follow.",
+  "4": "Put your best score in your role's main ability. Do not let any score fall too low.",
+  "5": "Read the Power and the Quirk. You get one reroll, so use it when you really mean to.",
+  "6": "Pick skills that fit your role and your story. Twelve is a lot, so start with what you will use.",
+  "7": "Pick a name you will like hearing aloud. Piper will say it often.",
+  "look": "Choose how you look. Your origin decides your body, and your role decides your kit. The rest is yours. Nothing here changes the rules: it is the face the world sees."
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "_about": "SH2 voice, batch 2 (Shakespeare, 2026-11-30): role lines INTO the existing main-story scenes, per Gandor's 16:15 ruling. Each entry names a scene, an exact anchor line that occurs once in that scene's Text, and either replaces it (Op Replace) or adds lines after it (Op After). Only [if role:x] and [if notrole:x] are used, the forms story.py already reads. Where a line is split by role, the script proves all five roles still get a line. The decker's game does not change by one word, except the two fixes below.",
+ "_two_fixes_for_every_role": [
+  "a1-wake: the last line tells the player to answer 2, not to type a word the waiting scene refuses.",
+  "a1-first-win: Marrow's deck-payment line re-aimed to billing day (Gandor 16:49)."
+ ],
+ "Patch": [
+  {
+   "Scene": "a1-wake",
+   "Op": "Replace",
+   "Anchor": "Her jobs are on the board, where every job in the city is posted. Type board to see it.",
+   "Lines": [
+    "Her jobs are on the board, where every job in the city is posted. Answer 2 to look at it."
+   ],
+   "Why": "the scene waits for a number and refuses the word board (fixed in the main game 11-23)"
+  },
+  {
+   "Scene": "a1-sysop",
+   "Op": "After",
+   "Anchor": "sYn3rgy> A run is this: you connect to a host, get past its ICE, which is the security, take what the job asks for, and jack out before the trace finds you. If the ICE hits back hard enough, you flatline.",
+   "Lines": [
+    "[if notrole:decker] sYn3rgy> You will not be the one under. Sable will. Your part is the street: the door, the desk, the stairs and the road out.",
+    "[if role:gun] sYn3rgy> While she is under she cannot hear, see or run. You are the reason that does not matter.",
+    "[if role:mage] sYn3rgy> Some hosts sit on ground that hums. I cannot read that. I am told you can.",
+    "[if role:face] sYn3rgy> Most systems have a front desk before they have a firewall. The desk is yours.",
+    "[if role:rigger] sYn3rgy> You see the building before anyone walks into it, and you are the last thing it sees of us."
+   ],
+   "Why": "the run explained to someone who will not be in it"
+  },
+  {
+   "Scene": "a1-first-win",
+   "Op": "Replace",
+   "Anchor": "MARROW> Not bad for a first night. The deck payment comes off the top.",
+   "Lines": [
+    "MARROW> Not bad for a first night. The deck payment is every seventh day. Do not make me come and get it.",
+    "[if notrole:decker] MARROW> Sable says you kept your end quiet. Sable does not say things."
+   ],
+   "Why": "Gandor 16:49 item 4: since RC11 the payment comes out on billing day, not off a job"
+  },
+  {
+   "Scene": "a2-roster",
+   "Op": "Replace",
+   "Anchor": "The patient roster is 1,100 rows long. Mako is in it four times.",
+   "Lines": [
+    "[if notrole:decker] Sable turns the deck so you can see the screen. She has stopped chewing.",
+    "The patient roster is 1,100 rows long. Mako is in it four times."
+   ],
+   "Why": "a non-decker sees it over Sable's shoulder"
+  },
+  {
+   "Scene": "a2-roster",
+   "Op": "After",
+   "Anchor": "The RESTORE_POINT column is not a drive path. It is map coordinates. Most of them sit on the harbor ward, and none of them sit on a data centre.",
+   "Lines": [
+    "[if role:mage] You do not need the map. You have stood on that ground. It is the loudest in the city.",
+    "[if role:rigger] You have flown the harbor ward. There is nothing at those coordinates but pavement and well caps.",
+    "[if role:gun] You have stood guard on the harbor ward. Nobody guards those corners. Nobody needs to."
+   ],
+   "Why": "what each role already has in its own hands about that place"
+  },
+  {
+   "Scene": "a3-open",
+   "Op": "Replace",
+   "Anchor": "And someone is running YOUR routes. Same timing, same program order. A rival with your habits.",
+   "Lines": [
+    "[if role:decker] And someone is running YOUR routes. Same timing, same program order. A rival with your habits.",
+    "[if notrole:decker] And someone is working your jobs. The same doors, the same minutes, the same way out. A rival with your habits."
+   ],
+   "Why": "routes and program order are a decker's habits"
+  },
+  {
+   "Scene": "a3-wren",
+   "Op": "After",
+   "Anchor": "WREN> You are the one who hears the floor. Pavement is a lid. Put your hand on it. Not hard. It knows when you are lying.",
+   "Lines": [
+    "[if role:mage] WREN> You did not need me to tell you. You needed somebody to say it out loud. Hand on the cap."
+   ],
+   "Why": "a mage has heard it since the first morning"
+  },
+  {
+   "Scene": "a3-nemesis",
+   "Op": "Replace",
+   "Anchor": "A message with no sender, delivered inside a run, written into a log file you were about to read.",
+   "Lines": [
+    "[if role:decker] A message with no sender, delivered inside a run, written into a log file you were about to read.",
+    "[if notrole:decker] Sable comes up out of a run and does not take the trodes off. She reads you a message in a voice that is not hers."
+   ],
+   "Why": "a non-decker hears it from Sable"
+  },
+  {
+   "Scene": "a3-nemesis",
+   "Op": "Replace",
+   "Anchor": "COPY> You scan twice. You always take the side data. You jack out at thirty-four ticks, because thirty-five scares you.",
+   "Lines": [
+    "[if role:decker] COPY> You scan twice. You always take the side data. You jack out at thirty-four ticks, because thirty-five scares you.",
+    "[if role:gun] COPY> You check the stairwell twice. You always stand to the left of the door. You pull out at the first siren, because the second one scares you.",
+    "[if role:mage] COPY> You touch the floor before you go in. You always walk round a crossing you could burn. You leave when the hum changes, because the quiet after it scares you.",
+    "[if role:face] COPY> You smile at the desk twice. You always use the name of someone who has just left. You walk at the third question, because the fourth one scares you.",
+    "[if role:rigger] COPY> You fly the building twice. You always park facing out. You pull away at four minutes, because five scares you."
+   ],
+   "Why": "the copy knows the habits of whoever you are"
+  },
+  {
+   "Scene": "a3-nemesis",
+   "Op": "After",
+   "Anchor": "COPY> Pay your premium.",
+   "Lines": [
+    "[if notrole:decker] Sable takes the trodes off. SABLE> That was for you. I do not want to carry your mail again."
+   ],
+   "Why": "the hand-back"
+  },
+  {
+   "Scene": "a6-vault",
+   "Op": "After",
+   "Anchor": "One of the rows has your handle. It is awake. It is looking at the same screen you are.",
+   "Lines": [
+    "[if notrole:decker] Sable lifts the trodes off her own head and holds them out to you. SABLE> This part is not mine."
+   ],
+   "Why": "the last choice is the runner's, whoever jacked in"
+  }
+ ]
+}

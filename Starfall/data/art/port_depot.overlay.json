@@ -1,0 +1,798 @@
+{
+ "Size": [
+  1600,
+  172
+ ],
+ "Pad": [
+  470,
+  130,
+  650,
+  130
+ ],
+ "Lights": [
+  {
+   "X": 605,
+   "Y": 15,
+   "Colour": "#dfe8ff",
+   "Kind": "star",
+   "Period": 3.0,
+   "Phase": 0.76
+  },
+  {
+   "X": 1566,
+   "Y": 1,
+   "Colour": "#dfe8ff",
+   "Kind": "star",
+   "Period": 3.6,
+   "Phase": 0.15
+  },
+  {
+   "X": 612,
+   "Y": 3,
+   "Colour": "#dfe8ff",
+   "Kind": "star",
+   "Period": 3.0,
+   "Phase": 0.74
+  },
+  {
+   "X": 1056,
+   "Y": 14,
+   "Colour": "#dfe8ff",
+   "Kind": "star",
+   "Period": 4.4,
+   "Phase": 0.41
+  },
+  {
+   "X": 15,
+   "Y": 93,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 6.5,
+   "Phase": 0.29
+  },
+  {
+   "X": 55,
+   "Y": 103,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 7.0,
+   "Phase": 0.03
+  },
+  {
+   "X": 95,
+   "Y": 103,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 7.6,
+   "Phase": 0.5
+  },
+  {
+   "X": 135,
+   "Y": 93,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 5.7,
+   "Phase": 0.08
+  },
+  {
+   "X": 175,
+   "Y": 103,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 5.2,
+   "Phase": 0.68
+  },
+  {
+   "X": 215,
+   "Y": 103,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 5.6,
+   "Phase": 0.17
+  },
+  {
+   "X": 255,
+   "Y": 93,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 4.4,
+   "Phase": 0.56
+  },
+  {
+   "X": 295,
+   "Y": 103,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 4.1,
+   "Phase": 0.56
+  },
+  {
+   "X": 335,
+   "Y": 103,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 5.9,
+   "Phase": 0.58
+  },
+  {
+   "X": 375,
+   "Y": 93,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 4.4,
+   "Phase": 0.83
+  },
+  {
+   "X": 415,
+   "Y": 103,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 4.6,
+   "Phase": 0.71
+  },
+  {
+   "X": 455,
+   "Y": 103,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 6.8,
+   "Phase": 0.86
+  },
+  {
+   "X": 495,
+   "Y": 93,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 6.4,
+   "Phase": 0.63
+  },
+  {
+   "X": 535,
+   "Y": 103,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 6.5,
+   "Phase": 0.34
+  },
+  {
+   "X": 575,
+   "Y": 103,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 5.0,
+   "Phase": 0.23
+  },
+  {
+   "X": 615,
+   "Y": 93,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 7.4,
+   "Phase": 0.53
+  },
+  {
+   "X": 655,
+   "Y": 103,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 5.9,
+   "Phase": 0.97
+  },
+  {
+   "X": 695,
+   "Y": 103,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 7.1,
+   "Phase": 0.67
+  },
+  {
+   "X": 735,
+   "Y": 93,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 6.7,
+   "Phase": 0.19
+  },
+  {
+   "X": 775,
+   "Y": 103,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 6.2,
+   "Phase": 0.2
+  },
+  {
+   "X": 815,
+   "Y": 103,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 7.1,
+   "Phase": 0.57
+  },
+  {
+   "X": 855,
+   "Y": 93,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 5.0,
+   "Phase": 0.39
+  },
+  {
+   "X": 895,
+   "Y": 103,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 7.9,
+   "Phase": 0.87
+  },
+  {
+   "X": 935,
+   "Y": 103,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 6.0,
+   "Phase": 0.27
+  },
+  {
+   "X": 975,
+   "Y": 93,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 4.9,
+   "Phase": 0.53
+  },
+  {
+   "X": 1015,
+   "Y": 103,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 4.4,
+   "Phase": 0.56
+  },
+  {
+   "X": 1055,
+   "Y": 103,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 6.0,
+   "Phase": 0.46
+  },
+  {
+   "X": 1095,
+   "Y": 93,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 7.2,
+   "Phase": 0.38
+  },
+  {
+   "X": 1135,
+   "Y": 103,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 7.2,
+   "Phase": 0.24
+  },
+  {
+   "X": 1175,
+   "Y": 103,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 7.1,
+   "Phase": 0.46
+  },
+  {
+   "X": 1215,
+   "Y": 93,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 5.7,
+   "Phase": 0.38
+  },
+  {
+   "X": 1255,
+   "Y": 103,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 4.7,
+   "Phase": 0.34
+  },
+  {
+   "X": 1295,
+   "Y": 103,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 4.1,
+   "Phase": 0.4
+  },
+  {
+   "X": 1335,
+   "Y": 93,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 6.3,
+   "Phase": 0.17
+  },
+  {
+   "X": 1375,
+   "Y": 103,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 5.4,
+   "Phase": 0.25
+  },
+  {
+   "X": 1415,
+   "Y": 103,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 4.6,
+   "Phase": 1.0
+  },
+  {
+   "X": 1455,
+   "Y": 93,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 7.9,
+   "Phase": 0.74
+  },
+  {
+   "X": 1495,
+   "Y": 103,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 5.2,
+   "Phase": 0.97
+  },
+  {
+   "X": 1535,
+   "Y": 103,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 4.8,
+   "Phase": 0.38
+  },
+  {
+   "X": 1575,
+   "Y": 93,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 4.1,
+   "Phase": 0.99
+  },
+  {
+   "X": 24,
+   "Y": 72,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 4.6,
+   "Phase": 0.88
+  },
+  {
+   "X": 86,
+   "Y": 90,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 7.2,
+   "Phase": 0.76
+  },
+  {
+   "X": 148,
+   "Y": 90,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 7.6,
+   "Phase": 0.96
+  },
+  {
+   "X": 210,
+   "Y": 72,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 6.0,
+   "Phase": 0.7
+  },
+  {
+   "X": 272,
+   "Y": 90,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 6.0,
+   "Phase": 0.35
+  },
+  {
+   "X": 334,
+   "Y": 90,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 5.5,
+   "Phase": 0.86
+  },
+  {
+   "X": 396,
+   "Y": 72,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 7.4,
+   "Phase": 0.3
+  },
+  {
+   "X": 706,
+   "Y": 90,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 5.7,
+   "Phase": 0.52
+  },
+  {
+   "X": 892,
+   "Y": 90,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 5.6,
+   "Phase": 0.18
+  },
+  {
+   "X": 954,
+   "Y": 72,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 6.3,
+   "Phase": 0.01
+  },
+  {
+   "X": 1016,
+   "Y": 90,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 8.0,
+   "Phase": 0.28
+  },
+  {
+   "X": 1078,
+   "Y": 90,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 6.7,
+   "Phase": 0.49
+  },
+  {
+   "X": 1140,
+   "Y": 72,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 6.9,
+   "Phase": 0.84
+  },
+  {
+   "X": 1202,
+   "Y": 90,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 4.3,
+   "Phase": 0.14
+  },
+  {
+   "X": 1264,
+   "Y": 90,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 7.8,
+   "Phase": 0.89
+  },
+  {
+   "X": 1326,
+   "Y": 72,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 5.1,
+   "Phase": 0.64
+  },
+  {
+   "X": 1388,
+   "Y": 90,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 4.7,
+   "Phase": 0.44
+  },
+  {
+   "X": 1450,
+   "Y": 90,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 6.0,
+   "Phase": 0.73
+  },
+  {
+   "X": 1512,
+   "Y": 72,
+   "Colour": "#ffffff",
+   "Kind": "window",
+   "Period": 5.6,
+   "Phase": 0.52
+  },
+  {
+   "X": 1574,
+   "Y": 90,
+   "Colour": "#60d0ff",
+   "Kind": "window",
+   "Period": 5.4,
+   "Phase": 0.3
+  },
+  {
+   "X": 800,
+   "Y": 21,
+   "Colour": "#ff4040",
+   "Kind": "beacon",
+   "Period": 1.4,
+   "Phase": 0.0
+  },
+  {
+   "X": 20,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.0
+  },
+  {
+   "X": 77,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.08
+  },
+  {
+   "X": 134,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.15
+  },
+  {
+   "X": 191,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.23
+  },
+  {
+   "X": 248,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.31
+  },
+  {
+   "X": 305,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.38
+  },
+  {
+   "X": 362,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.46
+  },
+  {
+   "X": 419,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.54
+  },
+  {
+   "X": 476,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.62
+  },
+  {
+   "X": 533,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.69
+  },
+  {
+   "X": 590,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.77
+  },
+  {
+   "X": 647,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.85
+  },
+  {
+   "X": 704,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.92
+  },
+  {
+   "X": 761,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.0
+  },
+  {
+   "X": 818,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.08
+  },
+  {
+   "X": 875,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.15
+  },
+  {
+   "X": 932,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.23
+  },
+  {
+   "X": 989,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.31
+  },
+  {
+   "X": 1046,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.38
+  },
+  {
+   "X": 1103,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.46
+  },
+  {
+   "X": 1160,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.54
+  },
+  {
+   "X": 1217,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.62
+  },
+  {
+   "X": 1274,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.69
+  },
+  {
+   "X": 1331,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.77
+  },
+  {
+   "X": 1388,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.85
+  },
+  {
+   "X": 1445,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.92
+  },
+  {
+   "X": 1502,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.0
+  },
+  {
+   "X": 1559,
+   "Y": 136,
+   "Colour": "#60d0ff",
+   "Kind": "pad",
+   "Period": 2.6,
+   "Phase": 0.08
+  }
+ ],
+ "Glows": [
+  {
+   "X": 800,
+   "Y": 45,
+   "R": 16,
+   "Colour": "#aae6ff",
+   "Kind": "tower",
+   "Period": 6.0,
+   "Low": 0.12,
+   "High": 0.25
+  },
+  {
+   "X": 800,
+   "Y": 45,
+   "R": 60,
+   "Colour": "#ffffff",
+   "Kind": "sweep",
+   "Period": 4.0,
+   "Low": 0.0,
+   "High": 0.1
+  }
+ ],
+ "Movers": [
+  {
+   "Kind": "hauler",
+   "From": [
+    280,
+    22
+   ],
+   "To": [
+    1320,
+    22
+   ],
+   "Seconds": 12,
+   "Every": 18,
+   "Colour": "#d8e4f0",
+   "Light": "#60d0ff"
+  }
+ ],
+ "Rain": null
+}

@@ -1,0 +1,226 @@
+{
+ "Prefix": "wsc",
+ "Title": "Salvage Rights",
+ "MinAct": 2,
+ "Entry": "rank:washline>=Known",
+ "EntryRaw": "rank:washline>=Known",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "wsc-c1-s01",
+   "Act": 0,
+   "Module": "wsc",
+   "Title": "The basement",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "A Tideworks skiff is tied up outside a basement that used to be a",
+    "bank. Nightsoil is sitting on a crate, not opening it.",
+    "NIGHTSOIL> We pulled this out of the water. Barnacle says sell it. I say read it first. You read things.",
+    "sYn3rgy> It is a server. Pre-Surge. Still sealed. I would very much like",
+    "sYn3rgy> to know what is on it, and I am not the only one."
+   ],
+   "Choices": [
+    {
+     "Text": "Read it.",
+     "Next": "wsc-c1-s02",
+     "Effects": {
+      "flags": [
+       "wsc-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Tell them to sell it unread.",
+     "Next": "wsc-c1-s05",
+     "Effects": {
+      "credits": 100,
+      "rep": {
+       "washline": 1
+      },
+      "flags": [
+       "wsc-sold-unread",
+       "wsc-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 20
+  },
+  {
+   "Id": "wsc-c1-s02",
+   "Act": 0,
+   "Module": "wsc",
+   "Title": "Sealed",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The server takes power like it has been waiting. The login is from before passwords had rules."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "wsc-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 32
+  },
+  {
+   "Id": "wsc-c1-s03",
+   "Act": 0,
+   "Module": "wsc",
+   "Title": "The index",
+   "Chapter": 0,
+   "Trigger": "encounter-done:wsc-e01",
+   "Text": [
+    "Safe-deposit records. Names, box numbers, and what was declared in each. Half the",
+    "names are Washline families. The bank was theirs before it was anyone's.",
+    "sYn3rgy> That is not salvage. That is a list of who owned what, the night the water came. It",
+    "sYn3rgy> is worth more than money to some people and exactly money to others."
+   ],
+   "Choices": [
+    {
+     "Text": "Give it to Nightsoil for the families.",
+     "Next": "wsc-c1-s04",
+     "Effects": {
+      "humanity": 2,
+      "rep": {
+       "washline": 7
+      },
+      "flags": [
+       "wsc-to-families"
+      ]
+     }
+    },
+    {
+     "Text": "Let Barnacle sell it. Take a cut.",
+     "Next": "wsc-c1-s04",
+     "Effects": {
+      "credits": 400,
+      "humanity": -2,
+      "rep": {
+       "washline": -3
+      },
+      "flags": [
+       "wsc-sold-it"
+      ]
+     }
+    },
+    {
+     "Text": "Copy the index for the Commons, then give it to Nightsoil.",
+     "Next": "wsc-c1-s04",
+     "Effects": {
+      "rep": {
+       "washline": 5,
+       "commons": 3
+      },
+      "flags": [
+       "wsc-to-families",
+       "wsc-copied"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 37
+  },
+  {
+   "Id": "wsc-c1-s04",
+   "Act": 0,
+   "Module": "wsc",
+   "Title": "Rights",
+   "Chapter": 0,
+   "Trigger": "flag:wsc-read-it",
+   "Text": [
+    "Nightsoil closes the crate. Barnacle shrugs the way a man shrugs when he was going to be outvoted anyway.",
+    "NIGHTSOIL> Salvage rights. We pulled it up, we say where it goes. It goes where you said."
+   ],
+   "Choices": [
+    {
+     "Text": "Done.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "flags": [
+       "wsc-done",
+       "wsc-nightsoil-knows"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 49
+  },
+  {
+   "Id": "wsc-c1-s05",
+   "Act": 0,
+   "Module": "wsc",
+   "Title": "Unread",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The crate goes to Lantern Market on the next skiff. You never learn what it was. Neither does anyone who should have.",
+    "sYn3rgy> I could have read it in nine ticks. I am noting that I was not asked."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 57
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "wsc-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Sentry logic"
+   ],
+   "Objective": "read the server's index",
+   "Fail": {
+    "heat": 1,
+    "flags": [
+     "wsc-tripped"
+    ]
+   },
+   "Reward": {
+    "xp": 25,
+    "flags": [
+     "wsc-read-it"
+    ]
+   },
+   "Note": "two nodes; the Sentry is old and slow and the log should say so",
+   "Scene": "wsc-c1-s02",
+   "Line": 35
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

@@ -1,0 +1,816 @@
+{
+ "_about": "Things to read inside the systems (files.py). Written by Scribe (TechWriter), DRAFT 1, 2026-11-25, installed by Doc. Systems: story system id -> files; Factions: faction id -> a pool for generated jobs (two are placed a run). Node: objective or any. Act: not before this act.",
+ "Systems": {
+  "sys-pawn": [
+   {
+    "Id": "pawn-ledger-note",
+    "Name": "note_to_self.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Ledger copies go to the drawer, not the cloud.",
+     "Mr. Dacey says the cloud is a fad.",
+     "The customer ledger is in plain text. I did not set that up."
+    ]
+   },
+   {
+    "Id": "pawn-hold",
+    "Name": "holds_april.txt",
+    "Node": "objective",
+    "Act": 1,
+    "Text": [
+     "Held items past ninety days: forty-one.",
+     "Forty-one is a lot of wedding rings.",
+     "PS the safe code is the shop's phone number, backwards."
+    ]
+   },
+   {
+    "Id": "pawn-brochure",
+    "Name": "brochure_draft.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "BRIGHTWATER> Pawn what you can. Insure what you cannot.",
+     "Policy cover from sixty credits a week.",
+     "Because tomorrow is not guaranteed.",
+     "Mr. Dacey would like to know why his name is on this."
+    ]
+   }
+  ],
+  "sys-freight": [
+   {
+    "Id": "freight-manifest-memo",
+    "Name": "memo_0412.txt",
+    "Node": "objective",
+    "Act": 1,
+    "Text": [
+     "To: dock office. Re: the bonded cargo.",
+     "Crate nine is not on the manifest. Crate nine is also not on the dock.",
+     "Please stop asking me where crate nine is."
+    ]
+   },
+   {
+    "Id": "freight-shift",
+    "Name": "shift_swap.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Priya: can you cover Thursday?",
+     "Olek: only if you stop leaving the forklift on the Corvid side.",
+     "Priya: it likes it there."
+    ]
+   },
+   {
+    "Id": "freight-checkin",
+    "Name": "night_checkin.txt",
+    "Node": "any",
+    "Act": 2,
+    "Text": [
+     "Night desk log. Nothing moved. Nothing moved again.",
+     "The gantry hums at the same pitch as the old pumping station.",
+     "I wrote that down because it was funny. It was not funny at three a.m."
+    ]
+   }
+  ],
+  "sys-clinic": [
+   {
+    "Id": "clinic-restore",
+    "Name": "restore_policy_notes.txt",
+    "Node": "objective",
+    "Act": 2,
+    "Text": [
+     "Restore points are updated at every visit.",
+     "Do not tell patients where the points are held.",
+     "Held at site. Say only: at site.",
+     "PS who wrote clause nineteen? It was not legal."
+    ]
+   },
+   {
+    "Id": "clinic-coords",
+    "Name": "site_map_draft.txt",
+    "Node": "any",
+    "Act": 2,
+    "Text": [
+     "Draft map for the continuity team.",
+     "The points sit along the harbor ward. Not on a data centre. On the ground.",
+     "Someone asked why we pay for ground rent. Nobody answered."
+    ]
+   },
+   {
+    "Id": "clinic-nurse",
+    "Name": "nurse_chat.txt",
+    "Node": "any",
+    "Act": 2,
+    "Text": [
+     "Nurse Ibe: the survey asks how continuous you feel. What do I tell them?",
+     "Nurse Ibe: they never ask me how continuous I feel.",
+     "Desk: do not put that in the survey."
+    ]
+   }
+  ],
+  "sys-exchange": [
+   {
+    "Id": "exchange-book",
+    "Name": "premarket_note.txt",
+    "Node": "objective",
+    "Act": 2,
+    "Text": [
+     "Order book clean. Spreads tight. Someone is buying Brightwater quietly.",
+     "Quietly is not our word. It is theirs.",
+     "Brightwater is buying its own debtors' paper."
+    ]
+   },
+   {
+    "Id": "exchange-sysadmin",
+    "Name": "rant_to_it.txt",
+    "Node": "any",
+    "Act": 2,
+    "Text": [
+     "To IT: the cameras on floor four point at the coffee machine.",
+     "It is not a security feature. It is a reason to stand near it."
+    ]
+   },
+   {
+    "Id": "exchange-osric",
+    "Name": "osric_intro.txt",
+    "Node": "any",
+    "Act": 2,
+    "Text": [
+     "Osric, to desk: a friend of a friend may open an account.",
+     "Say yes. Do not ask whose friend.",
+     "The friend's handle is a runner's. We do not hire runners. We rent them."
+    ]
+   }
+  ],
+  "sys-tessellate": [
+   {
+    "Id": "tess-assign",
+    "Name": "hunter_roster.txt",
+    "Node": "objective",
+    "Act": 3,
+    "Text": [
+     "Hunters on contract this week: eleven.",
+     "Eleven used to be six.",
+     "Several are former runners who could not pay. They are good. They are cheap."
+    ]
+   },
+   {
+    "Id": "tess-ice",
+    "Name": "ice_budget.txt",
+    "Node": "objective",
+    "Act": 3,
+    "Text": [
+     "Black ICE is built on runner profiles from the clinic network.",
+     "The profile fields are RESTORE_POINT and last handle.",
+     "Procurement says the supply is steady. Nobody asks what the supply is."
+    ]
+   },
+   {
+    "Id": "tess-van",
+    "Name": "van_log.txt",
+    "Node": "any",
+    "Act": 3,
+    "Text": [
+     "Vans parked on the Yard two nights running.",
+     "The pump truck is booked for the wells.",
+     "Concrete, not drones. The client prefers it quiet."
+    ]
+   }
+  ],
+  "sys-vault": [
+   {
+    "Id": "vault-aisle",
+    "Name": "aisle_note.txt",
+    "Node": "any",
+    "Act": 4,
+    "Text": [
+     "Aisle one of three hundred. Rows hold what they hold.",
+     "Maintenance: some rows run warm. Do not touch.",
+     "Two of them answered the diagnostic. We do not run a diagnostic on the rows."
+    ]
+   },
+   {
+    "Id": "vault-visitor",
+    "Name": "visitor_book.txt",
+    "Node": "any",
+    "Act": 4,
+    "Text": [
+     "Visitor log. Mostly auditors. One nurse.",
+     "One entry reads: came to look at my own row. Left without looking.",
+     "Signed with a handle that is also in the roster."
+    ]
+   }
+  ]
+ },
+ "Factions": {
+  "aurelian": [
+   {
+    "Id": "aurelian-1",
+    "Name": "rack_policy.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Rack doors stay shut. This is not a suggestion.",
+     "Last week someone propped one open with a sandwich."
+    ]
+   },
+   {
+    "Id": "aurelian-2",
+    "Name": "patch_window.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Patch window is Tuesday, two a.m.",
+     "Tuesday, two a.m. is also when the compute bill spikes.",
+     "Nobody connects these. Nobody has to."
+    ]
+   },
+   {
+    "Id": "aurelian-3",
+    "Name": "sticky.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Password on a sticky note, under the keyboard: spring2019!",
+     "PS the keyboard is under the other keyboard."
+    ]
+   },
+   {
+    "Id": "aurelian-4",
+    "Name": "cooling_complaint.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "It is nineteen degrees in aisle six.",
+     "It is thirty in my office.",
+     "I am not sorry about the memo."
+    ]
+   },
+   {
+    "Id": "aurelian-5",
+    "Name": "ops_chat.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Dara: did the job finish?",
+     "Mo: it finished. It said it finished.",
+     "Dara: it also said it finished yesterday."
+    ]
+   },
+   {
+    "Id": "aurelian-6",
+    "Name": "quiet_node.txt",
+    "Node": "any",
+    "Act": 2,
+    "Text": [
+     "Node forty-four logs read, not write.",
+     "It has been reading for eleven days.",
+     "No one owns it. It is very polite."
+    ]
+   },
+   {
+    "Id": "aurelian-7",
+    "Name": "lunch_poll.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Lunch poll. Noodles, noodles, or noodles.",
+     "Noodles wins again."
+    ]
+   }
+  ],
+  "brightwater": [
+   {
+    "Id": "brightwater-1",
+    "Name": "cover_letter.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Dear member, your premium has been adjusted for heat.",
+     "If you do not know your heat, call us.",
+     "We already know."
+    ]
+   },
+   {
+    "Id": "brightwater-2",
+    "Name": "queue_notice.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Clinic Row queue is at three a.m. again.",
+     "Nobody in it is sick."
+    ]
+   },
+   {
+    "Id": "brightwater-3",
+    "Name": "sticky.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Door code for the records room is 4471.",
+     "PS it has been 4471 since the building opened."
+    ]
+   },
+   {
+    "Id": "brightwater-4",
+    "Name": "training_slide.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Slide nine: say neural interruption, not death.",
+     "Slide ten: say continuity, not copy."
+    ]
+   },
+   {
+    "Id": "brightwater-5",
+    "Name": "survey_results.txt",
+    "Node": "any",
+    "Act": 2,
+    "Text": [
+     "How continuous do you feel? Average: three point eight.",
+     "Question four had a free text box. We removed it."
+    ]
+   },
+   {
+    "Id": "brightwater-6",
+    "Name": "hr_note.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Reminder: restore specialists do not discuss restore points over lunch.",
+     "Reminder: the cafeteria has ears."
+    ]
+   },
+   {
+    "Id": "brightwater-7",
+    "Name": "parking.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Visitor spaces are for visitors.",
+     "Patients are not visitors. Patients are, however, regular."
+    ]
+   },
+   {
+    "Id": "brightwater-8",
+    "Name": "night_nurse.txt",
+    "Node": "any",
+    "Act": 2,
+    "Text": [
+     "Some patients wake and ask for a name that is not on the chart.",
+     "Their own handle, they say. It is not the name they were admitted under."
+    ]
+   }
+  ],
+  "halvorsen": [
+   {
+    "Id": "halvorsen-1",
+    "Name": "dress_code.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Smart casual means a tie in the lift, no tie on the floor.",
+     "The floor does not know."
+    ]
+   },
+   {
+    "Id": "halvorsen-2",
+    "Name": "bonus_email.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Bonuses are discretionary. Discretion has been exercised.",
+     "Please do not forward this to the people who exercised it."
+    ]
+   },
+   {
+    "Id": "halvorsen-3",
+    "Name": "sticky.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Trading desk terminal password: Rosebud1.",
+     "PS the desk is also on camera. Rosebud is not."
+    ]
+   },
+   {
+    "Id": "halvorsen-4",
+    "Name": "camera_rant.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "The cameras on floor four were installed to watch the coffee machine.",
+     "Compliance asked who was stealing the coffee.",
+     "It was compliance."
+    ]
+   },
+   {
+    "Id": "halvorsen-5",
+    "Name": "quiet_account.txt",
+    "Node": "any",
+    "Act": 2,
+    "Text": [
+     "New account opened for a friend of a friend. No name on the ticket.",
+     "Approved in four minutes. Approved is not how we usually say it."
+    ]
+   },
+   {
+    "Id": "halvorsen-6",
+    "Name": "pto.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Leave request denied. The clearing node does not take leave.",
+     "Neither does the person who runs it."
+    ]
+   },
+   {
+    "Id": "halvorsen-7",
+    "Name": "desk_plant.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Please stop watering the fern on the order desk.",
+     "It is not our fern. It is the client's."
+    ]
+   }
+  ],
+  "corvid": [
+   {
+    "Id": "corvid-1",
+    "Name": "dock_roster.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Gate three opens at five. Gate three has not opened at five since March.",
+     "Gate three is not a gate. It is a rumour."
+    ]
+   },
+   {
+    "Id": "corvid-2",
+    "Name": "sticky.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Billing host password is the crane operator's dog's name.",
+     "PS the dog is called Bishop."
+    ]
+   },
+   {
+    "Id": "corvid-3",
+    "Name": "damage_claim.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Claim: one pallet of dumplings. Condition: warm.",
+     "Dispute: dumplings do not arrive cold.",
+     "Resolved: they arrive angry."
+    ]
+   },
+   {
+    "Id": "corvid-4",
+    "Name": "drone_memo.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Drones may not fly during fog.",
+     "Drones flew during fog.",
+     "Drones are not sorry."
+    ]
+   },
+   {
+    "Id": "corvid-5",
+    "Name": "night_desk.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Night desk: please stop naming the cats.",
+     "Night desk: the cats were here first."
+    ]
+   },
+   {
+    "Id": "corvid-6",
+    "Name": "odile_note.txt",
+    "Node": "any",
+    "Act": 2,
+    "Text": [
+     "Odile asks again: who authorised the late fee?",
+     "Nobody authorised the late fee.",
+     "It has been charged for two years."
+    ]
+   },
+   {
+    "Id": "corvid-7",
+    "Name": "forklift.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "The forklift has opinions.",
+     "So does the man who drives it."
+    ]
+   }
+  ],
+  "tessellate": [
+   {
+    "Id": "tessellate-1",
+    "Name": "badge_policy.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Badges are worn on the left.",
+     "Left is the side the cameras prefer."
+    ]
+   },
+   {
+    "Id": "tessellate-2",
+    "Name": "sticky.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "SOC floor wifi password: guest. It was not meant to be guest.",
+     "PS change it before the audit."
+    ]
+   },
+   {
+    "Id": "tessellate-3",
+    "Name": "on_call.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "On call this week: Rhea. Next week: Rhea.",
+     "Rhea has asked for a different week. It is also Rhea's."
+    ]
+   },
+   {
+    "Id": "tessellate-4",
+    "Name": "ice_naming.txt",
+    "Node": "any",
+    "Act": 3,
+    "Text": [
+     "Naming convention for the new ICE is animals.",
+     "The previous convention was people.",
+     "We changed it after the meeting."
+    ]
+   },
+   {
+    "Id": "tessellate-5",
+    "Name": "coffee.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "The SOC coffee machine is the only equipment with a one hundred percent uptime.",
+     "This is on a slide."
+    ]
+   },
+   {
+    "Id": "tessellate-6",
+    "Name": "hunter_pay.txt",
+    "Node": "any",
+    "Act": 3,
+    "Text": [
+     "Hunter pay is per recovered handle.",
+     "Recovered is not defined.",
+     "Please do not define it."
+    ]
+   },
+   {
+    "Id": "tessellate-7",
+    "Name": "range_day.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Range day is cancelled. The range is flooded.",
+     "The harbor has opinions too."
+    ]
+   }
+  ],
+  "washline": [
+   {
+    "Id": "washline-1",
+    "Name": "stall_rent.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Stall rent is due at the first.",
+     "The first is when the tide is in.",
+     "Pay what you can. Pay in fish if you must."
+    ]
+   },
+   {
+    "Id": "washline-2",
+    "Name": "sticky.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Ledger password: the name of my first boat.",
+     "PS do not ask which boat."
+    ]
+   },
+   {
+    "Id": "washline-3",
+    "Name": "salvage_list.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Salvage tonight: two fans, a rack, and a chair that talks.",
+     "The chair is not for sale."
+    ]
+   },
+   {
+    "Id": "washline-4",
+    "Name": "noodle_tab.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Tab at the noodle stand: eleven bowls.",
+     "The stand has never served a noodle.",
+     "It is a very polite stand."
+    ]
+   },
+   {
+    "Id": "washline-5",
+    "Name": "tide_note.txt",
+    "Node": "any",
+    "Act": 2,
+    "Text": [
+     "The water is higher. The yard is the same.",
+     "Someone has been leaving little stones on the grates."
+    ]
+   },
+   {
+    "Id": "washline-6",
+    "Name": "kid_scrawl.txt",
+    "Node": "any",
+    "Act": 2,
+    "Text": [
+     "Dont go on the roof.",
+     "Its listening."
+    ]
+   },
+   {
+    "Id": "washline-7",
+    "Name": "repair_ad.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Decks fixed while you wait.",
+     "Waiting is on the house."
+    ]
+   }
+  ],
+  "commons": [
+   {
+    "Id": "commons-1",
+    "Name": "board_rules.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Rule one: no names.",
+     "Rule two: no real names.",
+     "Rule three: Saltwire is not a real name either."
+    ]
+   },
+   {
+    "Id": "commons-2",
+    "Name": "sticky.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Moderator password: hunter2.",
+     "PS this is a joke. The real one is longer."
+    ]
+   },
+   {
+    "Id": "commons-3",
+    "Name": "leaderboard_gripe.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Why is my handle at the bottom again?",
+     "Because you jack out at thirty-four ticks.",
+     "That is not a reason.",
+     "It is the reason."
+    ]
+   },
+   {
+    "Id": "commons-4",
+    "Name": "fence_ad.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Chips bought. Chips sold. No questions.",
+     "Some questions."
+    ]
+   },
+   {
+    "Id": "commons-5",
+    "Name": "mako_post.txt",
+    "Node": "any",
+    "Act": 2,
+    "Text": [
+     "Mako: I do not scan twice any more.",
+     "Saltwire: you used to.",
+     "Mako: I used to a lot of things."
+    ]
+   },
+   {
+    "Id": "commons-6",
+    "Name": "newbie_thread.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "New runner: how do I get past the first ICE?",
+     "Reply: read the scan.",
+     "Reply two: read the scan again."
+    ]
+   },
+   {
+    "Id": "commons-7",
+    "Name": "mod_note.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "The Commons is a place. It is also a rumour.",
+     "Please stop asking which."
+    ]
+   }
+  ],
+  "authority": [
+   {
+    "Id": "authority-1",
+    "Name": "berth_schedule.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Berth four: occupied.",
+     "Berth four was occupied last week.",
+     "Berth four is a mood."
+    ]
+   },
+   {
+    "Id": "authority-2",
+    "Name": "sticky.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Harbor master terminal password is the harbor master's birthday.",
+     "PS everyone knows the birthday. There is a cake."
+    ]
+   },
+   {
+    "Id": "authority-3",
+    "Name": "fog_notice.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "In fog, do not sound the horn.",
+     "In fog, sound the horn.",
+     "Pick one."
+    ]
+   },
+   {
+    "Id": "authority-4",
+    "Name": "customs_memo.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Inspect crate nine.",
+     "There is no crate nine.",
+     "Inspect it anyway."
+    ]
+   },
+   {
+    "Id": "authority-5",
+    "Name": "camera_log.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Camera three faces the water.",
+     "Camera four faces camera three.",
+     "Please stop moving camera four."
+    ]
+   },
+   {
+    "Id": "authority-6",
+    "Name": "pump_order.txt",
+    "Node": "any",
+    "Act": 3,
+    "Text": [
+     "Pump order approved for the harbor wells.",
+     "Concrete, forty tonnes.",
+     "Who approved it? The form is blank."
+    ]
+   },
+   {
+    "Id": "authority-7",
+    "Name": "tug_roster.txt",
+    "Node": "any",
+    "Act": 1,
+    "Text": [
+     "Tug two is out of service.",
+     "Tug two has been out of service since before the roster."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "Id": "shipper",
+ "Title": "The Shipper's Office",
+ "_about": "Shakespeare, Fun\\Starfall\\scribe\\push-G10-scenes.md (98e1f526) scene G1; JSON by NetRunner (G10 3). One change: the ship's line says the real free lots ({free}) where the scene had 'three'.",
+ "Scenes": {
+  "g1": {
+   "Text": [
+    "Every port of any size has one: a narrow office by the berth gate, a chalkboard, and a shipper with a pencil behind each ear. The board is a list of destinations and how many lots are waiting for each. \"Two hundred a lot a span, paid when it lands,\" says the shipper, without looking up. \"Late, half. Lose it, you owe me double. Whole lots only. Nobody takes half a shipment of somebody's grandmother's furniture.\"",
+    "{ship}> The log has {free} lots of hold free, Captain. The log has the board."
+   ],
+   "Choices": [
+    {
+     "Text": "Take a shipment.",
+     "Goto": "end",
+     "Do": {
+      "freight": true
+     }
+    },
+    {
+     "Text": "\"Not this call.\"",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "\"It'll be here,\" says the shipper. \"Or somebody else will have it.\""
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

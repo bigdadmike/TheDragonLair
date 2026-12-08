@@ -1,0 +1,29 @@
+{
+ "_about": "Meridian's papers (owner 2026-11-25 15:03: a news feed of what is going on in Meridian; events that pick up on jobs done, corp stocks, the Underground Report, a Deckers' Journal on new tech). news.py writes the day's stories from what happened. Headline templates use {} fields filled by the game. DRAFT voice by Doc; ScreenPlay owns it.",
+ "Outlets": {
+  "byte": {"Name": "Meridian Byte", "About": "The city's paper. Markets, the council, the numbers, and whose systems got opened last night."},
+  "underground": {"Name": "The Underground Report", "About": "Passed hand to hand in the Wash. Runners, raids, debts, and who did not come home."},
+  "journal": {"Name": "The Deckers' Journal", "About": "New programs, new ICE, new chrome, and what is selling on the Grid. Reviews by people who run."}},
+ "Byte": {
+  "job_done": ["BREACH AT {target}: {name} confirms an intrusion overnight. '{brief}' Shares in {ticker} under pressure.", "{name} ({faction}) admits 'a security event'. Sources say {brief_lower}"],
+  "job_loud": ["ALARMS ACROSS {faction}: an intrusion at {name} set off {alarm} alarms. Port Authority is 'aware'."],
+  "job_traced": ["{faction} security traces a runner at {name}. A spokesman promises 'consequences'."],
+  "numbers": ["THE CITY IN NUMBERS: {numbers}."],
+  "index_up": ["MARKETS: the Meridian 25 climbs to {index}. {best} leads."],
+  "index_down": ["MARKETS: the Meridian 25 slips to {index}. {worst} drags."]},
+ "Underground": {
+  "rival": ["{line}"],
+  "heat_high": ["Word in the Wash: somebody is running hot. Tessellate has a name on a whiteboard. Could be yours.", "Someone's heat is up past the comfortable line. Their friends are finding other places to drink."],
+  "debt": ["The chalk board by the ferry has a new name on it. Rook's book does not forget.", "Rook's boys were seen on three stairwells this week. One of them was in your building."],
+  "casualty": ["A runner did not come home from {job}. The crew they ran with is not talking."],
+  "lottery": ["Somebody's crew just lost a member to Mother Tally's book. Lucky them. Unlucky you."],
+  "raid": ["A corp team kicked in a capsule in the Wash. They knew which door. Somebody talked."],
+  "quiet": ["Quiet night under the Wash. The kind of quiet that makes old runners nervous.", "Kessel is paying over for {faction} data this week. You did not read it here."]},
+ "Journal": {
+  "new_tier": ["NEW ON THE SHELVES: tier {tier} programs are at the fence. Expect ICE to catch up within the month."],
+  "patch": ["ICE PATCH TUESDAY: the big corps rolled their quarterly ICE updates. Breakers older than two weeks are running behind."],
+  "release": ["REVIEW: {name}, a {what} by an independent dev, scores {score}. '{verdict}'"],
+  "hot": ["ON THE GRID: {genres} apps are what Meridian is buying this week."],
+  "chrome": ["CHROME WATCH: {company} stock moves on clinic gossip. Ripperdocs are quoting new prices for jacks.", "Synapse Neural teases a jack that 'thinks before you do'. Nobody on Clinic Row can afford it."],
+  "tip": ["DECKCRAFT: phantom protocols are getting past brute ICE more often than the manuals admit. Your mileage may vary.", "DECKCRAFT: a quiet breaker and a patient runner beat a loud breaker every time. Every time."]}
+}

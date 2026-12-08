@@ -1,0 +1,250 @@
+{
+ "_about": "Where each side-campaign and side quest is met, and its one-line pitch, for the modules list (Dexter SH2 item 4). District is one of Gandor's eight (RULINGS 1, 2026-11-30) or empty. Pitch is the author's own PITCH line, word for word, or empty: nobody's words are invented here. Src says where each line came from. The giver is not in this file: the list reads it from the module (the first person who speaks in its first scene).",
+ "Districts": [
+  "Neon Row",
+  "Lantern Market",
+  "the Wash",
+  "Dockside",
+  "Clinic Row",
+  "the Shelf",
+  "the Spires",
+  "the Deep Racks"
+ ],
+ "Modules": {
+  "cra": {
+   "District": "Clinic Row",
+   "Pitch": "The clinic's intake form has a box nobody can see. A nurse wants to know what it says.",
+   "Src": "SIDEQUESTS_ClinicRow.md 55cd3d89"
+  },
+  "crb": {
+   "District": "Clinic Row",
+   "Pitch": "Nurse Ledger keeps one piece of wetware nobody on paper makes. The Commons wants to know who made it.",
+   "Src": "SIDEQUESTS_ClinicRow.md 55cd3d89"
+  },
+  "crc": {
+   "District": "Clinic Row",
+   "Pitch": "A Washline diver has two policies in two names. One of them is about to pay out.",
+   "Src": "SIDEQUESTS_ClinicRow.md 55cd3d89"
+  },
+  "crd": {
+   "District": "Clinic Row",
+   "Pitch": "The tout's offer from the street was real. Reflex splices at cost, off the books, for the right patients. Find out what makes a patient right.",
+   "Src": "SIDEQUESTS_ClinicRow.md 55cd3d89"
+  },
+  "cre": {
+   "District": "Clinic Row",
+   "Pitch": "Every runner who flatlines sees the same screen coming back. Somebody changed what it says.",
+   "Src": "SIDEQUESTS_ClinicRow.md 55cd3d89"
+  },
+  "crk": {
+   "District": "the Wash",
+   "Pitch": "",
+   "Src": "read from the module's own first scene by NetRunner 2026-11-30; no author has named a district or written a pitch for it; Gandor to confirm (\"an address in the Wash\")"
+  },
+  "dka": {
+   "District": "Dockside",
+   "Pitch": "The chip in your noodles was a shift roster with door codes. Somebody wants a thing to happen at the port. Find out what, before it does.",
+   "Src": "SIDEQUESTS_Dockside.md 104c663c"
+  },
+  "dkb": {
+   "District": "Dockside",
+   "Pitch": "A Corvid drone has come down in the Wash with a package it was not carrying on paper. Corvid wants the drone. Everybody else wants the package.",
+   "Src": "SIDEQUESTS_Dockside.md 104c663c"
+  },
+  "dkc": {
+   "District": "Dockside",
+   "Pitch": "The crane crews have walked off. Corvid's drones are doing the work, badly. The strike fund is short and the pickets are cold.",
+   "Src": "SIDEQUESTS_Dockside.md 104c663c"
+  },
+  "dkd": {
+   "District": "Dockside",
+   "Pitch": "A container has sat in the bonded shed for eleven years. Nobody claims it, nobody destroys it, and the fee keeps being paid.",
+   "Src": "SIDEQUESTS_Dockside.md 104c663c"
+  },
+  "dke": {
+   "District": "Dockside",
+   "Pitch": "Keel of the Manifest owes Corvid for a job that went wrong. Corvid will take payment in a runner instead of credits.",
+   "Src": "SIDEQUESTS_Dockside.md 104c663c"
+  },
+  "dra": {
+   "District": "the Deep Racks",
+   "Pitch": "The Librarian lent a program to a runner who has not brought it back. She wants the program, not the runner.",
+   "Src": "SIDEQUESTS_DeepRacks.md 6729b06b"
+  },
+  "drb": {
+   "District": "the Deep Racks",
+   "Pitch": "A row of the Racks is overheating. The power is Aurelian's, metered, and somebody upstairs has noticed the bill.",
+   "Src": "SIDEQUESTS_DeepRacks.md 6729b06b"
+  },
+  "drc": {
+   "District": "the Deep Racks",
+   "Pitch": "Spare sells everything in pairs and keeps one. A buyer wants the one she kept.",
+   "Src": "SIDEQUESTS_DeepRacks.md 6729b06b"
+  },
+  "drd": {
+   "District": "the Deep Racks",
+   "Pitch": "The Racks run on shifts. Somebody did not turn up for theirs, and the backups have not run in three days.",
+   "Src": "SIDEQUESTS_DeepRacks.md 6729b06b"
+  },
+  "dre": {
+   "District": "the Deep Racks",
+   "Pitch": "Fid has a manual for a Corvid crane controller with a page missing. The missing page is on a Corvid host.",
+   "Src": "SIDEQUESTS_DeepRacks.md 6729b06b"
+  },
+  "he": {
+   "District": "",
+   "Pitch": "",
+   "Src": "no district: it opens at the noodle stand and plays at Beacon Pier, which is not one of the eight; Gandor to place it"
+  },
+  "kes": {
+   "District": "",
+   "Pitch": "",
+   "Src": "no district named in the module (\"Kessel's back room\"); Gandor or Doc to place it"
+  },
+  "lma": {
+   "District": "Lantern Market",
+   "Pitch": "The market keeps one shared till, the float. It has been short for nine nights, by the same small amount.",
+   "Src": "SIDEQUESTS_LanternMarket.md 037cc257"
+  },
+  "lmb": {
+   "District": "Lantern Market",
+   "Pitch": "An inspector needs one receipt from Lantern Market to close a file. The market has never written one.",
+   "Src": "SIDEQUESTS_LanternMarket.md 037cc257"
+  },
+  "lmc": {
+   "District": "Lantern Market",
+   "Pitch": "Three lamps on the overpass mean the Paper Lanterns are working. Tonight there are four.",
+   "Src": "SIDEQUESTS_LanternMarket.md 037cc257"
+  },
+  "lmd": {
+   "District": "Lantern Market",
+   "Pitch": "A woman from the Wash has laid a blanket in Old Teru's spot. She is selling what came out of her flat.",
+   "Src": "SIDEQUESTS_LanternMarket.md 037cc257"
+  },
+  "lme": {
+   "District": "Lantern Market",
+   "Pitch": "Somebody from the Spires bought a prototype at the market. It is a brick. The market does not do refunds.",
+   "Src": "SIDEQUESTS_LanternMarket.md 037cc257"
+  },
+  "nra": {
+   "District": "Neon Row",
+   "Pitch": "Somebody has been paying for your noodles for three days. The Vendor will not say who.",
+   "Src": "J7_neon-row_side-quests.md c2c614d2"
+  },
+  "nrb": {
+   "District": "Neon Row",
+   "Pitch": "One pachinko machine on the Row pays every fourth night, to the same old man. Two people will pay to know why.",
+   "Src": "J7_neon-row_side-quests.md c2c614d2"
+  },
+  "nrc": {
+   "District": "Neon Row",
+   "Pitch": "A crew has lost a runner inside an Aurelian host. Not flatlined. Still in there. They cannot ask the board.",
+   "Src": "J7_neon-row_side-quests.md c2c614d2"
+  },
+  "nrd": {
+   "District": "Neon Row",
+   "Pitch": "Razor Ichi was hired for a week and paid for three days. He does not want revenge. He wants the other four.",
+   "Src": "J7_neon-row_side-quests.md c2c614d2"
+  },
+  "nre": {
+   "District": "Neon Row",
+   "Pitch": "The tide sign over the Row has read low for a week. Somebody is paying for that.",
+   "Src": "J7_neon-row_side-quests.md c2c614d2"
+  },
+  "rok": {
+   "District": "Dockside",
+   "Pitch": "",
+   "Src": "read from the module's own first scene by NetRunner 2026-11-30; no author has named a district or written a pitch for it; Gandor to confirm (\"The Undertow\"; Gandor RULINGS 1: the Undertow is under the fish market, Dockside)"
+  },
+  "sfa": {
+   "District": "the Shelf",
+   "Pitch": "The Authority has said \"an hour\" about pump four for six hours. Sump knows why. He wants someone else to be the one who says it.",
+   "Src": "SIDEQUESTS_TheShelf.md 8b1dbce2"
+  },
+  "sfb": {
+   "District": "the Shelf",
+   "Pitch": "A blackout is scheduled. The Authority calls it maintenance. The Wash calls it Tuesday. One switch decides which.",
+   "Src": "SIDEQUESTS_TheShelf.md 8b1dbce2"
+  },
+  "sfc": {
+   "District": "the Shelf",
+   "Pitch": "The busker by the seawall plays a deck with no case. It is a better deck than yours. He does not know what it is.",
+   "Src": "SIDEQUESTS_TheShelf.md 8b1dbce2"
+  },
+  "sfd": {
+   "District": "the Shelf",
+   "Pitch": "A Port Authority inspector is doing the seawall on foot with a paper logbook. She has lost a page. Everybody wants to be the one who finds it.",
+   "Src": "SIDEQUESTS_TheShelf.md 8b1dbce2"
+  },
+  "sfe": {
+   "District": "the Shelf",
+   "Pitch": "The flood siren on the seawall has not been tested since the Surge. The Authority has to test it. The Wash does not want to hear it.",
+   "Src": "SIDEQUESTS_TheShelf.md 8b1dbce2"
+  },
+  "spa": {
+   "District": "the Spires",
+   "Pitch": "You collected what the corps threw out during the audit. One bag is from a floor that does not exist on the directory.",
+   "Src": "SIDEQUESTS_TheSpires.md 263d036f"
+  },
+  "spb": {
+   "District": "the Spires",
+   "Pitch": "A standing order from a dead man has run for eleven years at a Halvorsen-Kato branch. A clerk has finally asked. She wants to know whether to stop it.",
+   "Src": "SIDEQUESTS_TheSpires.md 263d036f"
+  },
+  "spc": {
+   "District": "the Spires",
+   "Pitch": "The Spires are testing a backup generator. The test needs the Wash dark for four hours. An Aurelian engineer thinks it does not.",
+   "Src": "SIDEQUESTS_TheSpires.md 263d036f"
+  },
+  "spd": {
+   "District": "the Spires",
+   "Pitch": "Cinder of Clean Hands offers you a counter-run: find who is in Tessellate's host tonight and put them out. The someone is a runner you know.",
+   "Src": "SIDEQUESTS_TheSpires.md 263d036f"
+  },
+  "spe": {
+   "District": "the Spires",
+   "Pitch": "Osric wants a man walked out of a building he is not allowed to leave. The man wants to leave. The building has other ideas.",
+   "Src": "SIDEQUESTS_TheSpires.md 263d036f"
+  },
+  "tly": {
+   "District": "",
+   "Pitch": "",
+   "Src": "no district named in the module (\"Mother Tally's chalkboard\"); Gandor or Doc to place it"
+  },
+  "tut": {
+   "District": "Lantern Market",
+   "Pitch": "",
+   "Src": "read from the module's own first scene by NetRunner 2026-11-30; no author has named a district or written a pitch for it; Gandor to confirm (\"a stairwell in the Commons\"; Gandor RULINGS 1: commons -> Lantern Market)"
+  },
+  "wf": {
+   "District": "the Shelf",
+   "Pitch": "",
+   "Src": "read from the module's own first scene by NetRunner 2026-11-30; no author has named a district or written a pitch for it; Gandor to confirm (\"The capsule hotel on the Shelf\")"
+  },
+  "wsa": {
+   "District": "the Wash",
+   "Pitch": "Marrow's bill for the deck is 1,200 credits. The capsule hotel's night clerk has a smaller one, and a way to make it smaller still.",
+   "Src": "SIDEQUESTS_TheWash.md 99a2468f"
+  },
+  "wsb": {
+   "District": "the Wash",
+   "Pitch": "The kid from the Wash runs errands across the flooded blocks. Somebody has taken the planks.",
+   "Src": "SIDEQUESTS_TheWash.md 99a2468f"
+  },
+  "wsc": {
+   "District": "the Wash",
+   "Pitch": "Tideworks has pulled something out of a flooded basement that is not theirs to sell. Nightsoil wants a second opinion before Barnacle sells it anyway.",
+   "Src": "SIDEQUESTS_TheWash.md 99a2468f"
+  },
+  "wsd": {
+   "District": "the Wash",
+   "Pitch": "You went out with the ferryman once. He wants you to go again, further, where the Wash stops being streets.",
+   "Src": "SIDEQUESTS_TheWash.md 99a2468f"
+  },
+  "wse": {
+   "District": "the Wash",
+   "Pitch": "Marrow has two phones. You have only ever seen her answer one.",
+   "Src": "SIDEQUESTS_TheWash.md 99a2468f"
+  }
+ }
+}

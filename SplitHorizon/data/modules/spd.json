@@ -1,0 +1,229 @@
+{
+ "Prefix": "spd",
+ "Title": "Clean Hands",
+ "MinAct": 2,
+ "Entry": "rank:tessellate>=Known",
+ "EntryRaw": "rank:tessellate>=Known",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "spd-c1-s01",
+   "Act": 0,
+   "Module": "spd",
+   "Title": "The offer",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "Cinder, in a lobby where runners are not supposed to be, dressed like someone who is supposed to be.",
+    "CINDER> Tessellate has a guest in its host right now.",
+    "CINDER> They want the guest shown out. Clean work, good money, and your name goes on a list of people who are useful.",
+    "sYn3rgy> \"Useful.\" The word again. Tessellate keeps that list the way Brightwater keeps policies."
+   ],
+   "Choices": [
+    {
+     "Text": "Take it.",
+     "Next": "spd-c1-s02",
+     "Effects": {
+      "flags": [
+       "spd-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Decline.",
+     "Next": "spd-c1-s05",
+     "Effects": {
+      "rep": {
+       "tessellate": -2
+      },
+      "flags": [
+       "spd-declined",
+       "spd-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "spd-c1-s02",
+   "Act": 0,
+   "Module": "spd",
+   "Title": "The host",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Tessellate's host is the cleanest thing you have ever been inside. The guest is three nodes in and not hurrying."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "spd-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 29
+  },
+  {
+   "Id": "spd-c1-s03",
+   "Act": 0,
+   "Module": "spd",
+   "Title": "The guest",
+   "Chapter": 0,
+   "Trigger": "encounter-done:spd-e01",
+   "Text": [
+    "The guest is Saltwire.",
+    "He is reading the clinic roster, the same one he paid you to pull once. He sees you. He does not run.",
+    "SALTWIRE> They sent you. Of course they did. You know what is in this",
+    "SALTWIRE> file. Decide whether you are their hands tonight."
+   ],
+   "Choices": [
+    {
+     "Text": "Put him out, as paid.",
+     "Next": "spd-c1-s04",
+     "Effects": {
+      "credits": 900,
+      "humanity": -3,
+      "rep": {
+       "tessellate": 8,
+       "commons": -8
+      },
+      "flags": [
+       "spd-put-him-out"
+      ]
+     }
+    },
+    {
+     "Text": "Let him finish. Report the host clean.",
+     "Next": "spd-c1-s04",
+     "Effects": {
+      "heat": 2,
+      "humanity": 2,
+      "rep": {
+       "commons": 6,
+       "tessellate": -6
+      },
+      "flags": [
+       "spd-let-him"
+      ]
+     }
+    },
+    {
+     "Text": "Put him out, and copy the file first.",
+     "Next": "spd-c1-s04",
+     "Effects": {
+      "credits": 900,
+      "humanity": -1,
+      "rep": {
+       "tessellate": 6,
+       "commons": -4
+      },
+      "flags": [
+       "spd-put-him-out",
+       "spd-copied-roster"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 34
+  },
+  {
+   "Id": "spd-c1-s04",
+   "Act": 0,
+   "Module": "spd",
+   "Title": "Shown out",
+   "Chapter": 0,
+   "Trigger": "flag:spd-found",
+   "Text": [
+    "Cinder is in the lobby when you come down, or is not. Clean Hands does not wait for people who report a host clean.",
+    "sYn3rgy> Whatever you did in there, Tessellate has a log of it and so do I. Only one of us will show you."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 20,
+      "flags": [
+       "spd-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 46
+  },
+  {
+   "Id": "spd-c1-s05",
+   "Act": 0,
+   "Module": "spd",
+   "Title": "Declined",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "CINDER> Suit yourself. Somebody will. Somebody always will.",
+    "Somebody does. You read about it on the feed the next morning and do not know the name."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 54
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "spd-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "3",
+   "Ice": [
+    "Sentry brute",
+    "Black"
+   ],
+   "Objective": "find the guest",
+   "Fail": {
+    "heat": 3,
+    "flags": [
+     "spd-caught"
+    ]
+   },
+   "Reward": {
+    "xp": 40,
+    "flags": [
+     "spd-found"
+    ]
+   },
+   "Note": "five nodes; the Black ICE is Tessellate's own and does not care that you were invited",
+   "Scene": "spd-c1-s02",
+   "Line": 32
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

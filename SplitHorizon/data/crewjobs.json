@@ -1,0 +1,123 @@
+{
+ "_about": "SH2 crew jobs (owner 2026-11-26 13:36: 'jobs that even require them to play each role for something, or one or two roles - the non focused characters are played by our bots'). A fixer texts a crew job: a generated system with PARTS, each played by a role, in order. talk = the Face, ward = the Mage, fight = the Gun (a floor fight), run = the Decker. You play your role's part; the crew's bots play theirs (click a face to take one over). Every part needs someone in that role on the next job: you, or a seated, fit crew member. Doc's first pass; numbers are Gandor's to tune. Spotlight: the part that is yours to play whoever plays that role (control comes to you when it starts; Settings > 'Let the bots take spotlight parts' turns that off).",
+ "Chance": 30,
+ "Days": 3,
+ "TalkFailAlarm": 3,
+ "WardFailTrace": -10,
+ "FightLostAlarm": 3,
+ "Jobs": [
+  {
+   "Id": "lobby",
+   "Act": 1,
+   "Parts": [
+    "talk",
+    "run"
+   ],
+   "Bonus": 60,
+   "From": "Mirelle",
+   "Line": "Crew job: %(name)s, tier %(tier)d, %(pay)d cr, open to day %(due)d. The terminal is behind a front desk. Your Face gets you to it, your Decker does the rest.",
+   "Spotlight": "talk"
+  },
+  {
+   "Id": "nightshift",
+   "Act": 1,
+   "Parts": [
+    "fight",
+    "run"
+   ],
+   "Bonus": 60,
+   "From": "Sallow Jack",
+   "Line": "Crew job: %(name)s, tier %(tier)d, %(pay)d cr, open to day %(due)d. Two on the floor over the server. Gun first, then the net.",
+   "Spotlight": "fight"
+  },
+  {
+   "Id": "crossing",
+   "Act": 1,
+   "Parts": [
+    "ward",
+    "run"
+   ],
+   "Bonus": 60,
+   "From": "Mother Nine",
+   "Line": "Crew job: %(name)s, tier %(tier)d, %(pay)d cr, open to day %(due)d. It sits on a crossing and the ICE can feel you coming. Ward it from the street, then go in."
+  },
+  {
+   "Id": "frontdoor",
+   "Act": 2,
+   "Parts": [
+    "talk",
+    "fight",
+    "run"
+   ],
+   "Bonus": 100,
+   "From": "Ozzie",
+   "Line": "Crew job: %(name)s, tier %(tier)d, %(pay)d cr, open to day %(due)d. Talk past the desk, deal with the guard behind it, then the net.",
+   "Spotlight": "talk"
+  },
+  {
+   "Id": "fullcrew",
+   "Act": 3,
+   "Parts": [
+    "talk",
+    "ward",
+    "fight",
+    "run"
+   ],
+   "Bonus": 150,
+   "From": "Odile",
+   "Line": "Crew job: %(name)s, tier %(tier)d, %(pay)d cr, open to day %(due)d. Everybody works tonight: the desk, the crossing, the floor and the net. It pays like it.",
+   "Spotlight": "fight"
+  },
+  {
+   "Id": "convoy",
+   "Act": 1,
+   "Parts": [
+    "scout",
+    "run",
+    "getaway"
+   ],
+   "Bonus": 60,
+   "From": "Ozzie",
+   "Line": "Crew job: %(name)s, tier %(tier)d, %(pay)d cr, open to day %(due)d. In and out under the patrol schedule. Bring someone who can fly a drone and drive a van.",
+   "Spotlight": "getaway"
+  },
+  {
+   "Id": "heist",
+   "Act": 3,
+   "Parts": [
+    "scout",
+    "talk",
+    "ward",
+    "fight",
+    "run",
+    "getaway"
+   ],
+   "Bonus": 200,
+   "From": "Odile",
+   "Line": "Crew job: %(name)s, tier %(tier)d, %(pay)d cr, open to day %(due)d. The big one: the drone, the desk, the crossing, the floor, the net and the van. All five of you, or don't come.",
+   "Spotlight": "run"
+  },
+  {
+   "Id": "gala",
+   "Act": 1,
+   "Parts": [
+    "talk"
+   ],
+   "Bonus": 30,
+   "Spotlight": "talk",
+   "From": "Mirelle",
+   "Line": "Spotlight job: the gala at %(name)s, %(pay)d cr, open to day %(due)d. No deck tonight. The CFO has five minutes for whoever can make them count. Send your Face, and be your Face."
+  },
+  {
+   "Id": "warehouse",
+   "Act": 1,
+   "Parts": [
+    "fight"
+   ],
+   "Bonus": 10,
+   "Spotlight": "fight",
+   "From": "Sallow Jack",
+   "Line": "Spotlight job: a warehouse floor behind %(name)s, %(pay)d cr, open to day %(due)d. No deck tonight. Somebody's crew is sitting on our cargo. Clear the floor."
+  }
+ ]
+}

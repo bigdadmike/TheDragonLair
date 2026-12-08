@@ -1,0 +1,167 @@
+[
+ {
+  "Id": "rv-01",
+  "Name": "Mako",
+  "Style": "breaker",
+  "Skill": 4,
+  "Faction": "aurelian",
+  "Rep": 480,
+  "Alive": true,
+  "Jailed": false,
+  "Grudge": 0
+ },
+ {
+  "Id": "rv-02",
+  "Name": "Saltwire",
+  "Style": "ghost",
+  "Skill": 5,
+  "Faction": "commons",
+  "Rep": 600,
+  "Alive": true,
+  "Jailed": false,
+  "Grudge": 0
+ },
+ {
+  "Id": "rv-03",
+  "Name": "Dredge",
+  "Style": "breaker",
+  "Skill": 2,
+  "Faction": "washline",
+  "Rep": 240,
+  "Alive": true,
+  "Jailed": false,
+  "Grudge": 0
+ },
+ {
+  "Id": "rv-04",
+  "Name": "Halyard",
+  "Style": "ghost",
+  "Skill": 3,
+  "Faction": "commons",
+  "Rep": 360,
+  "Alive": true,
+  "Jailed": false,
+  "Grudge": 0
+ },
+ {
+  "Id": "rv-05",
+  "Name": "Pike",
+  "Style": "social",
+  "Skill": 3,
+  "Faction": "halvorsen",
+  "Rep": 360,
+  "Alive": true,
+  "Jailed": false,
+  "Grudge": 0
+ },
+ {
+  "Id": "rv-06",
+  "Name": "Nightsoil",
+  "Style": "breaker",
+  "Skill": 6,
+  "Faction": "washline",
+  "Rep": 720,
+  "Alive": true,
+  "Jailed": false,
+  "Grudge": 0
+ },
+ {
+  "Id": "rv-07",
+  "Name": "Cinder",
+  "Style": "ghost",
+  "Skill": 6,
+  "Faction": "tessellate",
+  "Rep": 720,
+  "Alive": true,
+  "Jailed": false,
+  "Grudge": 0
+ },
+ {
+  "Id": "rv-08",
+  "Name": "Lantern",
+  "Style": "engineer",
+  "Skill": 4,
+  "Faction": "aurelian",
+  "Rep": 480,
+  "Alive": true,
+  "Jailed": false,
+  "Grudge": 0
+ },
+ {
+  "Id": "rv-09",
+  "Name": "Barnacle",
+  "Style": "breaker",
+  "Skill": 1,
+  "Faction": "washline",
+  "Rep": 120,
+  "Alive": true,
+  "Jailed": false,
+  "Grudge": 0
+ },
+ {
+  "Id": "rv-10",
+  "Name": "Vesper",
+  "Style": "ghost",
+  "Skill": 7,
+  "Faction": "commons",
+  "Rep": 840,
+  "Alive": true,
+  "Jailed": false,
+  "Grudge": 0
+ },
+ {
+  "Id": "rv-11",
+  "Name": "Keel",
+  "Style": "engineer",
+  "Skill": 5,
+  "Faction": "corvid",
+  "Rep": 600,
+  "Alive": true,
+  "Jailed": false,
+  "Grudge": 0
+ },
+ {
+  "Id": "rv-12",
+  "Name": "Tallow",
+  "Style": "social",
+  "Skill": 2,
+  "Faction": "brightwater",
+  "Rep": 240,
+  "Alive": true,
+  "Jailed": false,
+  "Grudge": 0
+ },
+ {
+  "Id": "rv-13",
+  "Name": "Scrimshaw",
+  "Style": "ghost",
+  "Skill": 4,
+  "Faction": "washline",
+  "Rep": 480,
+  "Alive": true,
+  "Jailed": false,
+  "Grudge": 0
+ },
+ {
+  "Id": "rv-14",
+  "Name": "Flux",
+  "Style": "breaker",
+  "Skill": 5,
+  "Faction": "commons",
+  "Rep": 600,
+  "Alive": true,
+  "Jailed": false,
+  "Grudge": 0
+ },
+ {
+  "Id": "rv-15",
+  "Name": "Ballast",
+  "Style": "engineer",
+  "Skill": 3,
+  "Faction": "corvid",
+  "Rep": 360,
+  "Alive": true,
+  "Jailed": false,
+  "Grudge": 0
+ }
+]

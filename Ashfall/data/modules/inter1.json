@@ -1,0 +1,699 @@
+{
+ "Id": "inter1",
+ "Title": "Gathering Strength",
+ "Scenes": {
+  "inter1-start": {
+   "Text": [
+    "Cinder Hollow is loud with worry. Word from Tallow Cross has run through the quarry like a spark in dry grass. Syndic Vane's Pale Convoy races for the Spire. Mayor Brannoch waits on the steps of the town hall, chewing a cold pipe. \"We cannot walk in with empty hands,\" she says. \"We need friends. We need a map. And we need water for the road.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Tell me where to start.",
+     "Goto": "inter1-plan",
+     "Do": {
+      "quest": {
+       "the-hollow-prepares": "open"
+      }
+     }
+    },
+    {
+     "Text": "Why us? Why the Hollow?",
+     "Goto": "inter1-why"
+    }
+   ]
+  },
+  "inter1-why": {
+   "Text": [
+    "Brannoch laughs, short and tired. \"Because the Hollow is small, and small towns hear things first. The Spire's vault holds seed for every field in Ashfall. Whoever opens it, owns the next harvest. I would rather it were someone who knows our names.\" She taps the job board. \"Three errands. Any order. I will wait.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Fair enough. Let's plan it.",
+     "Goto": "inter1-plan"
+    }
+   ]
+  },
+  "inter1-plan": {
+   "Text": [
+    "The job board is covered in Brannoch's rough chalk. Three lines, three errands. Allies from Tallow Cross. A map from the old library in the glass hills. Water rights from the Open Hand League. Tamsin leans on the post, sharpening a bolt. Cog's green eye blinks slowly. \"Pick one,\" says Cog. \"Or all. I am told I am very patient.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Allies first. Back to Tallow Cross.",
+     "Goto": "inter1-ally-1"
+    },
+    {
+     "Text": "A map from the library in the glass hills.",
+     "Goto": "inter1-map-1"
+    },
+    {
+     "Text": "Something else. Water, or leaving.",
+     "Goto": "inter1-plan2"
+    }
+   ]
+  },
+  "inter1-plan2": {
+   "Text": [
+    "Brannoch looks up from her chalk. \"Water rights are with the Open Hand League, at the edge of Tallow Cross. Hesper Drum keeps their ledger. Or, if you think we are ready, there is the road.\" Tamsin shoulders her crossbow. \"I can go either way,\" she says. \"I am a dog of simple wants.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Water rights. I will find the Open Hand.",
+     "Goto": "inter1-water-1"
+    },
+    {
+     "Text": "Back to the board.",
+     "Goto": "inter1-plan"
+    },
+    {
+     "Text": "Enough preparing. We go.",
+     "Goto": "inter1-end"
+    }
+   ]
+  },
+  "inter1-ally-1": {
+   "Text": [
+    "The Ember Road is kinder going back. You know its bends now. Tallow Cross rises out of the haze, chimneys smoking, lanterns lit though it is still daylight. The Lantern Inn is full of drovers, guards and gossip. Madda Wick sees you at the door and raises a ladle like a flag. \"Back already? Sit. I will find you the right people.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I sit, and listen to the room.",
+     "Goto": "inter1-ally-2"
+    },
+    {
+     "Text": "I stand on a bench and ask who will stand with the Hollow.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "inter1-ally-3",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "inter1-ally-2": {
+   "Text": [
+    "Three tables matter. A caravan guard, Dessa Orrin, scarred and proud, runs a company of hired spears. A pair of Seed-Keeper wardens in green cloaks eat in silence. A knot of young drovers argues over who is brave. Madda leans in. \"Dessa wants a cause. The Keepers want proof. The drovers just want a story.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I go to Dessa Orrin.",
+     "Goto": "inter1-ally-3"
+    },
+    {
+     "Text": "I sit with the Seed-Keeper wardens.",
+     "Goto": "inter1-ally-4"
+    }
+   ]
+  },
+  "inter1-ally-3": {
+   "Text": [
+    "Dessa Orrin does not stand. She looks you up and down, boots to hat. \"Pale Convoy took my brother's wagon at the crossing,\" she says. \"Took it, and left him the road. I do not love Syndic Vane. What can the Hollow pay?\" Her spears have gone quiet behind her."
+   ],
+   "Choices": [
+    {
+     "Text": "I promise shares of whatever the vault gives.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 13,
+      "Pass": "inter1-ally-5",
+      "Fail": "inter1-ally-5",
+      "What": "promise shares of whatever the vault",
+      "PassDo": {
+       "rep": {
+        "free-traders-league": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I show her the Syndic's seal we took on the road.",
+     "Goto": "inter1-ally-5",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I name her brother's company, and tell her I fought beside it.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "inter1-ally-5",
+     "Do": {
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "inter1-ally-4": {
+   "Text": [
+    "The wardens look up together, like birds. The older one says only, \"We guard seed, not squabbles.\" But her eyes follow the green sprig on your pack. \"Prove you carry the vault's cause, not your own.\" She pushes a bowl of roots toward you. It is a test, and it is also lunch."
+   ],
+   "Choices": [
+    {
+     "Text": "I eat, and tell them of the road, plainly.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "inter1-ally-5",
+      "Fail": "inter1-ally-5",
+      "What": "eat, and tell them of the road",
+      "PassDo": {
+       "rep": {
+        "seed-keepers": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I let them feel that I mean it.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "inter1-ally-5",
+     "Do": {
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "inter1-ally-5": {
+   "Text": [
+    "Outside, the dusk smells of woodsmoke. Dessa's company is not the only one that wants you gone. Three Pale Convoy tollthugs lean on the post, watching the inn. One of them whistles. \"Hollow folk,\" he says. \"Road tax is double tonight.\" They spread out, slow, to cut you off from the lane."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "inter1-ally-6",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 75
+      }
+     }
+    },
+    {
+     "Text": "I bluff them into thinking my friends are close.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 13,
+      "Pass": "inter1-ally-6",
+      "Fail": "inter1-ally-7",
+      "What": "bluff them into thinking your friends",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "inter1-ally-6": {
+   "Text": [
+    "The thugs are gone, and the lane is quiet. Dessa Orrin steps out of the inn, wiping her hands. \"Good,\" she says. \"I like a person who does not need me to do it for them.\" She tips her hat. Behind her, her spears are already strapping on packs. Madda Wick winks over the lantern light."
+   ],
+   "Choices": [
+    {
+     "Text": "Welcome to the Hollow. Let's go home.",
+     "Goto": "inter1-ally-8",
+     "Do": {
+      "rep": {
+       "free-traders-league": 1
+      },
+      "xp": 50,
+      "flag": [
+       "inter1-allies"
+      ]
+     }
+    }
+   ]
+  },
+  "inter1-ally-7": {
+   "Text": [
+    "Your bluff falls flat, and the thugs close in. Then a crossbow bolt thuds into the post between them. Dessa Orrin, on the inn roof, nocks another. \"Road tax is closed,\" she calls. The thugs run, cursing. You are bruised, but not broken. She climbs down with a lazy grin. \"Now you owe me a story.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I owe you three. Come to the Hollow.",
+     "Goto": "inter1-ally-8",
+     "Do": {
+      "flag": [
+       "inter1-allies"
+      ],
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "inter1-ally-8": {
+   "Text": [
+    "By dawn, Dessa's company stands in a ragged line on the Ember Road, forty spears and four wagons. The Seed-Keeper wardens will follow at their own pace. Madda Wick presses a loaf of hard bread into your hands. \"Bring them home alive,\" she says. \"And bring me gossip.\" The road to the Hollow stretches west."
+   ],
+   "Choices": [
+    {
+     "Text": "Back to the town hall.",
+     "Goto": "inter1-plan",
+     "Do": {
+      "give": {
+       "Jerky": 2
+      }
+     }
+    }
+   ]
+  },
+  "inter1-map-1": {
+   "Text": [
+    "The glass hills ring with their slow ticking. A lane of old road, half melted, leads up to a long grey building with a fallen sign. Letters still show. A library, once. Its roof is gone. Its door is a heavy steel hatch, rusted shut. Sand-lark chicks scatter in front of you, and the wind hums through the broken glass."
+   ],
+   "Choices": [
+    {
+     "Text": "I scout around the building for another way in.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "inter1-map-2",
+      "Fail": "inter1-map-2",
+      "What": "scout around the building for another",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I study the hatch lock.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "inter1-map-2",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "inter1-map-2": {
+   "Text": [
+    "Inside is a hall of toppled shelves, bright with ticking glass dust. The Glow is thicker here. Between the shelves, a hundred yellow eyes blink in the dark. Dustjackals. They have made a den of the old books, and they do not like company. Pages crunch under their paws like dry leaves."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "dustjackal",
+        3
+       ]
+      ],
+      "Win": "inter1-map-3",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I toss them jerky and slip past while they eat.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "inter1-map-3",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I speak to them in the old low tongue.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "inter1-map-3",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "inter1-map-3": {
+   "Text": [
+    "Past the den, a desk sits in a pool of light. Dust lies thick on a brass plate that says \"Reference\". On the wall hangs a great map, brittle and cracked, of the whole region. Half of it has flaked away. There is a cabinet behind it, and the cabinet hums. Something inside is still awake."
+   ],
+   "Choices": [
+    {
+     "Text": "I try to peel the map from the wall.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 13,
+      "Pass": "inter1-map-4",
+      "Fail": "inter1-map-4",
+      "What": "try to peel the map from the wall",
+      "PassDo": {
+       "give": {
+        "Map scrap": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I follow the hum to its source.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "inter1-map-4",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "inter1-map-4": {
+   "Text": [
+    "The cabinet is a card-catalogue machine, a Woken one, thin and long as a heron. Its screen glows pale blue. \"Welcome,\" it says, in a whisper like turning pages. \"I am Index. No one has asked for anything in sixty years. May I help?\" Its voice cracks with joy. It has been waiting a very long time."
+   ],
+   "Choices": [
+    {
+     "Text": "I ask for a map of the Spire and the roads to it.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "inter1-map-5",
+      "Fail": "inter1-map-5",
+      "What": "ask for a map of the Spire",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I greet it, one made mind to another.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "inter1-map-5",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I offer to carry Index out of the Glow.",
+     "Goto": "inter1-map-6"
+    }
+   ]
+  },
+  "inter1-map-5": {
+   "Text": [
+    "Index tries. It prints a long strip of thin paper, then stops. \"My printer is old,\" it says. \"Half the sheet will smudge. I would need a power cell, or a quieter hand to finish.\" Its screen flickers. Outside, a loose shelf groans. Something large is moving in the den, drawn by the light."
+   ],
+   "Choices": [
+    {
+     "Text": "I tell it to hold on, and keep watch.",
+     "Goto": "inter1-map-6",
+     "Do": {
+      "xp": 10
+     }
+    },
+    {
+     "Text": "I help it print, and stay on guard.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "inter1-map-6",
+      "Fail": "inter1-map-6",
+      "What": "help it print, and stay on guard",
+      "PassDo": {
+       "give": {
+        "Map scrap": 2
+       }
+      },
+      "FailDo": {
+       "give": {
+        "Map scrap": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "inter1-map-6": {
+   "Text": [
+    "A pipe scuttler drops from the roof beam and lands on the desk, all pincers and rust. Papers fly. Index yelps in its quiet way. The scuttler hisses, a long steam-kettle sound, and its eyes find the blue screen. It wants the light. You cannot let it have it."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        2
+       ]
+      ],
+      "Win": "inter1-map-7",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I smash a lamp and lure it away.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "inter1-map-7",
+      "Fail": "inter1-map-7",
+      "What": "smash a lamp and lure it away",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "inter1-map-7": {
+   "Text": [
+    "The Glow has dimmed, or maybe you have simply stopped noticing. Index folds its screen shut with a click. \"I will come,\" it says. \"Carry me, please. Gently. I have so much to tell.\" You wrap it in your cloak. The map strips sit warm against your ribs. Mother Cullet's glass road will be easy going down."
+   ],
+   "Choices": [
+    {
+     "Text": "Back to the Hollow.",
+     "Goto": "inter1-plan",
+     "Do": {
+      "flag": [
+       "inter1-map"
+      ],
+      "xp": 50,
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "inter1-water-1": {
+   "Text": [
+    "The Open Hand League keeps a trading post at the edge of Tallow Cross, a long shed with a blue hand painted over the door. Inside, a tall woman called Hesper Drum is arguing with a rat-kin clerk about the weight of a barrel. She sees you, and sighs. \"Water,\" she says. \"Everybody wants water. Sit.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I sit, and ask for the Hollow's cut.",
+     "Goto": "inter1-water-2"
+    },
+    {
+     "Text": "I open with an offer she cannot ignore.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "inter1-water-2",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "inter1-water-2": {
+   "Text": [
+    "Hesper Drum taps a ledger. \"Three wells on the east side belong to the League. The Hollow wants rights to one. The League wants something back. A way into the Hollow's quarry market. A road kept clear of Pale Convoy tolls. And a favour I will name later.\" She smiles with only half her mouth."
+   ],
+   "Choices": [
+    {
+     "Text": "We can offer all three.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 13,
+      "Pass": "inter1-water-3",
+      "Fail": "inter1-water-3",
+      "What": "can offer all three",
+      "PassDo": {
+       "rep": {
+        "free-traders-league": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I ask which well, and why that one.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "inter1-water-3",
+      "Fail": "inter1-water-3",
+      "What": "ask which well, and why that one",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "inter1-water-3": {
+   "Text": [
+    "The well Hesper offers sits beneath an old cistern, one day south. \"Cold and clean,\" she says. \"Unless the Convoy has fouled it. Go look. If it is good, the rights are yours.\" She hands you a brass key. Her clerk, a rat-kin called Fennick, scurries to open the ledger and write your name with a flourish."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the key and go.",
+     "Goto": "inter1-water-4",
+     "Do": {
+      "give": {
+       "Rope": 1
+      }
+     }
+    }
+   ]
+  },
+  "inter1-water-4": {
+   "Text": [
+    "The cistern is a squat stone dome sunk in a dry field. The stair down is wet, and cold air breathes up from it. Fennick hops along beside you, scribbling. At the bottom, the water is black and still. Something has been at the walls. There are deep scratches and a smell of mud and fish."
+   ],
+   "Choices": [
+    {
+     "Text": "I listen, and test the water.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "inter1-water-5",
+      "Fail": "inter1-water-5",
+      "What": "listen, and test the water",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I sniff the air for what hunts here.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "inter1-water-5",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "inter1-water-5": {
+   "Text": [
+    "Water ripples. A reedsnapper has made its home in the cistern, and it does not share. It rises, long-jawed and green as scum, and the ripples slap the stone. Fennick squeaks and hides behind your boots. The key in your hand is suddenly very small. Behind the beast, a clean spring bubbles up."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "reedsnapper",
+        1
+       ]
+      ],
+      "Win": "inter1-water-6",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 75
+      }
+     }
+    },
+    {
+     "Text": "I drop a haunch of jerky on the far stair, and slip by.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "inter1-water-6",
+      "Fail": "inter1-water-6",
+      "What": "drop a haunch of jerky on the far",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "inter1-water-6": {
+   "Text": [
+    "The spring is cold and clean. You taste it, and your tongue sings. Fennick fills a flask, holds it to a lamp, and nods hard. He stamps the ledger with a little blue hand. \"The League keeps its word,\" he says. \"You have water rights to the south well. Bring buckets.\" He grins, all whiskers."
+   ],
+   "Choices": [
+    {
+     "Text": "I fill every flask I carry.",
+     "Goto": "inter1-water-7",
+     "Do": {
+      "give": {
+       "Water": 4
+      },
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "inter1-water-7": {
+   "Text": [
+    "Back at the post, Hesper Drum reads Fennick's note, and her smile finally reaches both sides of her face. \"Good,\" she says. \"A well that was dying now has a keeper. When I name my favour, I hope you remember this day kindly.\" She shakes your hand once, firmly. The road home waits."
+   ],
+   "Choices": [
+    {
+     "Text": "Home to the Hollow.",
+     "Goto": "inter1-plan",
+     "Do": {
+      "flag": [
+       "inter1-water"
+      ],
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "inter1-end": {
+   "Text": [
+    "The Hollow is busy as a hive. Wagons are packed. Index hums on the town hall table beside Brannoch's pipe. Dessa Orrin's spears drill in the quarry. Water barrels line the lane. Brannoch looks at the sky, then at you. \"I have done what a mayor can,\" she says. \"The rest is your road. Make us proud, and make it back.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Ready. Make for the Spire.",
+     "Goto": "spire:spr0-start",
+     "Do": {
+      "xp": 300,
+      "flag": [
+       "inter1-done"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

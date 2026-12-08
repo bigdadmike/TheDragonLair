@@ -1,0 +1,5 @@
+lma  "The Float"  4 scenes, 1 encounters  -  0 ERROR, 0 NOTE
+lmb  "No Receipts"  5 scenes, 1 encounters  -  0 ERROR, 0 NOTE
+lmc  "A Fourth Lantern"  5 scenes, 1 encounters  -  0 ERROR, 0 NOTE
+lmd  "The Blanket"  5 scenes, 1 encounters  -  0 ERROR, 0 NOTE
+lme  "Sold As Seen"  4 scenes, 1 encounters  -  0 ERROR, 0 NOTE

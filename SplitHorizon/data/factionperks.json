@@ -1,0 +1,146 @@
+{
+ "_about": "Faction reputation with teeth (owner 2026-11-26 00:08: 'faction, reputation should mean something, special vendors, special things, bonuses on their jobs'). For each faction, perks at each rank of standing: Liked (30+), Trusted (60+), and what Hostile (-40 or less) costs you. perks.py reads these; vendors are the programs, parts and implants marked Faction/Standing in their own files.",
+ "Tiers": {
+  "Liked": 30,
+  "Trusted": 60,
+  "Hostile": -40
+ },
+ "Factions": {
+  "aurelian": {
+   "Liked": {
+    "ClientPct": {
+     "aurelian": 10
+    },
+    "Text": "Aurelian contracts pay 10% more."
+   },
+   "Trusted": {
+    "ClientPct": {
+     "aurelian": 20
+    },
+    "Vendor": true,
+    "Text": "Aurelian pays 20% more and sells you the Aurelian Lattice Key (shop)."
+   },
+   "Hostile": {
+    "TargetIce": {
+     "aurelian": 1
+    },
+    "Text": "Aurelian systems run their ICE a point harder for you."
+   }
+  },
+  "brightwater": {
+   "Liked": {
+    "ClinicPct": -20,
+    "Text": "The clinic bill is 20% lower."
+   },
+   "Trusted": {
+    "ClinicPct": -40,
+    "Vendor": true,
+    "Text": "The clinic bill is 40% lower; Brightwater fits your chrome 20% cheaper and kinder (4 less humanity).",
+    "ImplantPct": -20,
+    "ImplantHumanity": -4
+   },
+   "Hostile": {
+    "ClinicPct": 50,
+    "Text": "The clinic bill is 50% higher."
+   }
+  },
+  "halvorsen": {
+   "Liked": {
+    "SpecialChance": 10,
+    "Text": "Halvorsen-Kato's people text you special jobs more often."
+   },
+   "Trusted": {
+    "ClientPct": {
+     "halvorsen": 15
+    },
+    "Vendor": true,
+    "Text": "Halvorsen-Kato pays 15% more and sells you the Kato memory lattice (parts)."
+   },
+   "Hostile": {
+    "TargetIce": {
+     "halvorsen": 1
+    },
+    "Text": "Halvorsen-Kato systems run their ICE a point harder for you."
+   }
+  },
+  "corvid": {
+   "Liked": {
+    "StopPct": -8,
+    "Text": "Customs at the docks look the other way more often."
+   },
+   "Trusted": {
+    "WarehousePct": -25,
+    "ClientPct": {
+     "corvid": 10
+    },
+    "Text": "Warehouse rent is 25% less; Corvid pays 10% more and sells you the Corvid Crowbar (shop).",
+    "Vendor": true
+   },
+   "Hostile": {
+    "StopPct": 10,
+    "Text": "Corvid customs flag you more often."
+   }
+  },
+  "tessellate": {
+   "Liked": {
+    "TalkBonus": 5,
+    "Text": "+5 to talk past security: you know their scripts."
+   },
+   "Trusted": {
+    "Vendor": true,
+    "TalkBonus": 10,
+    "Text": "+10 to talk past security; Tessellate sells you Blindspot (shop)."
+   },
+   "Hostile": {
+    "TalkBonus": -10,
+    "Text": "-10 to talk past security: they know your face."
+   }
+  },
+  "washline": {
+   "Liked": {
+    "RentPct": -10,
+    "Text": "Washline rooms cost 10% less."
+   },
+   "Trusted": {
+    "FencePct": 10,
+    "HeatDecay": 1,
+    "Text": "Kessel pays 10% more; heat fades faster; Washline patch-armour (parts).",
+    "Vendor": true
+   },
+   "Hostile": {
+    "FencePct": -20,
+    "Text": "Kessel pays you 20% less."
+   }
+  },
+  "commons": {
+   "Liked": {
+    "HeatDecay": 1,
+    "Text": "The Commons hide you: heat fades a point faster each week."
+   },
+   "Trusted": {
+    "JobPayPct": 5,
+    "SpecialChance": 10,
+    "Text": "Job pay +5%; the Commons send work your way."
+   },
+   "Hostile": {
+    "HeatDecay": -1,
+    "Text": "The Commons talk: heat fades slower."
+   }
+  },
+  "authority": {
+   "Liked": {
+    "StopPct": -10,
+    "Text": "Port Authority sniffers stop you less often."
+   },
+   "Trusted": {
+    "StopPct": -20,
+    "HeatDecay": 1,
+    "Text": "Sniffers rarely stop you; heat fades faster."
+   },
+   "Hostile": {
+    "StopPct": 15,
+    "Text": "Port Authority sniffers stop you far more often."
+   }
+  }
+ }
+}

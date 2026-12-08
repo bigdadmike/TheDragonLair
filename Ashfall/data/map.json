@@ -1,0 +1,243 @@
+{
+ "_about": "The world map. A place shows once its Seen scene has been visited, or faintly once its Rumor flag is set.",
+ "Places": [
+  {
+   "Id": "vault",
+   "Name": "Your vault",
+   "X": 60,
+   "Y": 330,
+   "Seen": "tut:wake"
+  },
+  {
+   "Id": "ashfield",
+   "Name": "Ashfield",
+   "X": 140,
+   "Y": 365,
+   "Seen": "tut:ashfield"
+  },
+  {
+   "Id": "bridge",
+   "Name": "The Toll Bridge",
+   "X": 225,
+   "Y": 335,
+   "Seen": "tut:bridge"
+  },
+  {
+   "Id": "hollow",
+   "Name": "Cinder Hollow",
+   "X": 320,
+   "Y": 300,
+   "Seen": "hollow:square",
+   "Town": true
+  },
+  {
+   "Id": "well",
+   "Name": "The old pumphouse",
+   "X": 270,
+   "Y": 410,
+   "Seen": "well:start"
+  },
+  {
+   "Id": "garden",
+   "Name": "Wenna's garden",
+   "X": 395,
+   "Y": 365,
+   "Seen": "garden:start"
+  },
+  {
+   "Id": "kessler",
+   "Name": "Kessler's Vault",
+   "X": 285,
+   "Y": 205,
+   "Seen": "kessler:start"
+  },
+  {
+   "Id": "hills",
+   "Name": "The glass hills",
+   "X": 470,
+   "Y": 205,
+   "Seen": "ember:hills-1",
+   "Rumor": "seen:ember:ember-start",
+   "Glow": true
+  },
+  {
+   "Id": "rail",
+   "Name": "The old rail line",
+   "X": 480,
+   "Y": 300,
+   "Seen": "ember:rail-1",
+   "Rumor": "seen:ember:ember-start"
+  },
+  {
+   "Id": "river",
+   "Name": "Pike's ferry",
+   "X": 470,
+   "Y": 420,
+   "Seen": "ember:river-1",
+   "Rumor": "seen:ember:ember-start"
+  },
+  {
+   "Id": "spire",
+   "Name": "The Spire",
+   "X": 790,
+   "Y": 245,
+   "Seen": "spire:spire-start",
+   "Rumor": "seen:ember:ember-start"
+  },
+  {
+   "Id": "cross",
+   "Name": "Tallow Cross",
+   "X": 620,
+   "Y": 300,
+   "Seen": "ember:crossroads",
+   "Rumor": "seen:hollow:roads",
+   "Town": true
+  },
+  {
+   "Id": "mall",
+   "Name": "Rivermouth",
+   "X": 340,
+   "Y": 470,
+   "Seen": "mall:mall-arrive",
+   "Rumor": "seen:hollow:roads",
+   "Town": true
+  },
+  {
+   "Id": "orchard",
+   "Name": "Greenhollow",
+   "X": 90,
+   "Y": 145,
+   "Seen": "orchard:orchard-arrive",
+   "Rumor": "seen:hollow:roads",
+   "Town": true
+  },
+  {
+   "Id": "psalm",
+   "Name": "Signal Hill",
+   "X": 720,
+   "Y": 95,
+   "Seen": "psalm:psalm-arrive",
+   "Rumor": "seen:hollow:roads",
+   "Town": true
+  },
+  {
+   "Id": "salt",
+   "Name": "the White Pan",
+   "X": 800,
+   "Y": 440,
+   "Seen": "salt:salt-arrive",
+   "Rumor": "seen:hollow:roads",
+   "Town": true
+  },
+  {
+   "Id": "north",
+   "Name": "Cold Reach",
+   "X": 430,
+   "Y": 45,
+   "Seen": "north:north-arrive",
+   "Rumor": "seen:hollow:roads",
+   "Town": true
+  },
+  {
+   "Id": "seams",
+   "Name": "Hinge",
+   "X": 860,
+   "Y": 340,
+   "Seen": "seams:seams-arrive",
+   "Rumor": "seen:hollow:roads",
+   "Town": true
+  },
+  {
+   "Id": "gvault",
+   "Name": "the Green Vault",
+   "X": 175,
+   "Y": 250,
+   "Seen": "gvault:gvault-arrive",
+   "Rumor": "seen:hollow:roads",
+   "Town": true
+  },
+  {
+   "Id": "harrow",
+   "Name": "Limewash Gate",
+   "X": 640,
+   "Y": 170,
+   "Seen": "harrow:harrow-arrive",
+   "Rumor": "seen:hollow:roads",
+   "Town": true
+  }
+ ],
+ "Roads": [
+  [
+   "vault",
+   "ashfield"
+  ],
+  [
+   "ashfield",
+   "bridge"
+  ],
+  [
+   "bridge",
+   "hollow"
+  ],
+  [
+   "hollow",
+   "well"
+  ],
+  [
+   "hollow",
+   "garden"
+  ],
+  [
+   "hollow",
+   "kessler"
+  ],
+  [
+   "hollow",
+   "hills"
+  ],
+  [
+   "hollow",
+   "rail"
+  ],
+  [
+   "hollow",
+   "river"
+  ],
+  [
+   "rail",
+   "cross"
+  ],
+  [
+   "hollow",
+   "mall"
+  ],
+  [
+   "hollow",
+   "orchard"
+  ],
+  [
+   "hollow",
+   "psalm"
+  ],
+  [
+   "hollow",
+   "salt"
+  ],
+  [
+   "hollow",
+   "north"
+  ],
+  [
+   "hollow",
+   "seams"
+  ],
+  [
+   "hollow",
+   "gvault"
+  ],
+  [
+   "hollow",
+   "harrow"
+  ]
+ ]
+}

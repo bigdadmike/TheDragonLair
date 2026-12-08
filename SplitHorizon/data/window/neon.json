@@ -1,0 +1,164 @@
+{
+ "_about": "D2 palette for the Python window (Shakespeare, 2026-11-23). Built from SH.Neon.xaml by make_neon_json.py; edit the XAML or this file, not code. Contrast is the WCAG ratio, computed. NOT seen on a screen by me. tkinter cannot blur: Glow is a note for a window that can, and the fallback is the plain colour.",
+ "Font": {
+  "Family": [
+   "Cascadia Mono",
+   "Consolas",
+   "Lucida Console"
+  ],
+  "Body": 13.0,
+  "Title": 18.0,
+  "Splash": 44.0
+ },
+ "Decks": {
+  "Deck1": {
+   "Name": "Tier 1 - the old terminal (green phosphor, amber)",
+   "Colors": {
+    "Back": "#0B0F0C",
+    "Panel": "#0E1410",
+    "Text": "#7CFFB2",
+    "Dim": "#9FB8A8",
+    "Accent": "#FFB000",
+    "Accent2": "#FFB000",
+    "Line": "#2E6B4A",
+    "Alarm": "#FF5555"
+   },
+   "Contrast": {
+    "Text": {
+     "onBack": 15.4,
+     "onPanel": 14.9
+    },
+    "Dim": {
+     "onBack": 9.1,
+     "onPanel": 8.8
+    },
+    "Accent": {
+     "onBack": 10.5,
+     "onPanel": 10.2
+    },
+    "Accent2": {
+     "onBack": 10.5,
+     "onPanel": 10.2
+    },
+    "Alarm": {
+     "onBack": 6.1,
+     "onPanel": 5.9
+    }
+   }
+  },
+  "Deck2": {
+   "Name": "Tier 2 - the working deck (cyan on blue-black)",
+   "Colors": {
+    "Back": "#080C12",
+    "Panel": "#0D141C",
+    "Text": "#C9F2FF",
+    "Dim": "#7F9BAA",
+    "Accent": "#28E0FF",
+    "Accent2": "#FFB000",
+    "Line": "#1E5566",
+    "Alarm": "#FF4D6D"
+   },
+   "Contrast": {
+    "Text": {
+     "onBack": 16.4,
+     "onPanel": 15.5
+    },
+    "Dim": {
+     "onBack": 6.7,
+     "onPanel": 6.3
+    },
+    "Accent": {
+     "onBack": 12.3,
+     "onPanel": 11.6
+    },
+    "Accent2": {
+     "onBack": 10.7,
+     "onPanel": 10.1
+    },
+    "Alarm": {
+     "onBack": 6.1,
+     "onPanel": 5.8
+    }
+   }
+  },
+  "Deck3": {
+   "Name": "Tier 3 - the Lattice (magenta and cyan on violet-black)",
+   "Colors": {
+    "Back": "#07060D",
+    "Panel": "#0F0C1A",
+    "Text": "#E8E6FF",
+    "Dim": "#A8A3CC",
+    "Accent": "#FF2BD6",
+    "Accent2": "#28E0FF",
+    "Line": "#4B2A7A",
+    "Alarm": "#FF4D6D",
+    "Money": "#FFB000"
+   },
+   "Contrast": {
+    "Text": {
+     "onBack": 16.5,
+     "onPanel": 15.8
+    },
+    "Dim": {
+     "onBack": 8.4,
+     "onPanel": 8.1
+    },
+    "Accent": {
+     "onBack": 6.3,
+     "onPanel": 6.0
+    },
+    "Accent2": {
+     "onBack": 12.7,
+     "onPanel": 12.1
+    },
+    "Alarm": {
+     "onBack": 6.3,
+     "onPanel": 6.0
+    },
+    "Money": {
+     "onBack": 11.0,
+     "onPanel": 10.5
+    }
+   }
+  }
+ },
+ "Scanlines": {
+  "Default": false,
+  "EveryPx": 3,
+  "LinePx": 1,
+  "Alpha": 0.2,
+  "Note": "One dark line every EveryPx pixels over the whole window. Off by default; a setting, never forced."
+ },
+ "Glow": {
+  "Cyan": {
+   "Color": "#28E0FF",
+   "Blur": 14,
+   "Opacity": 0.75
+  },
+  "Magenta": {
+   "Color": "#FF2BD6",
+   "Blur": 18,
+   "Opacity": 0.8
+  }
+ },
+ "Splash": {
+  "Title": {
+   "Text": "SPLIT HORIZON",
+   "Color": "Deck3.Accent",
+   "Size": "Splash",
+   "Glow": "Magenta"
+  },
+  "City": {
+   "Text": "PORT MERIDIAN  //  THE LATTICE  //  02:00",
+   "Color": "Deck3.Accent2",
+   "Size": "Title",
+   "Glow": "Cyan"
+  },
+  "Boot": {
+   "Text": "sYn3rgy online. Rain on the window: yes.",
+   "Color": "Deck1.Text",
+   "Size": "Body"
+  },
+  "Back": "Deck3.Back"
+ }
+}

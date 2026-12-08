@@ -1,0 +1,757 @@
+{
+ "_about": "Roadmap phase 1 (owner approved 2026-11-25 10:21): the crew and the mages. Names are working names, not canon until Shakespeare and Gandor's campaign plan says so. Ready: false = the class screen is a later phase, so the runner cannot hire them yet. Story (2026-11-25, Scribe's plan, owner approved in Gandor's stead): Wren is met in scene a3-wren (flag met-wren), Juno in a3-juno (met-juno); each Unlock has a later act as a fallback. Wren leaves the crew at LeavesAtBurns burned crossings (flag wren-left). SH2 (owner 2026-11-26, Every Role Playable): Sable, a Decker, runs the net for a runner whose primary role is not Decker; Brask and Odile can be hired from act 1 (Wren still waits for her scene). SH2: four seats, so a heist can field all five roles (you and four crew).",
+ "Unlock": {
+  "Flag": "ley-seen",
+  "Act": 3
+ },
+ "HumAct": 2,
+ "HumFirst": [
+  "sYn3rgy> That is not mine. That is not anyone's. Something under this system is humming back."
+ ],
+ "Seats": 4,
+ "BurnoutMax": 10,
+ "RestBurnout": 3,
+ "ClinicDays": 2,
+ "Members": [
+  {
+   "Id": "wren",
+   "Name": "Wren",
+   "Class": "Mage",
+   "School": "Wild",
+   "Wage": 180,
+   "Burns": false,
+   "Ready": true,
+   "Line": "Wren is a Wild mage from the Spinner's Yard. She reads the ley like you read a node map.",
+   "Hired": "Wren> Your systems sit on top of something older. I'll show you.",
+   "Refuses": "Wren> No. A dead crossing stays dead. Find another way.",
+   "Unlock": {
+    "Flag": "met-wren",
+    "Act": 4
+   },
+   "LeavesAtBurns": 2,
+   "Leaves": "Wren> Two dead crossings. I said I would ride with you, not dig graves with you. Do not come to the Yard.",
+   "Likes": {
+    "won": 1,
+    "burned": -2,
+    "unpaid": -1,
+    "hidden": 2,
+    "yard": 2,
+    "washline": -3,
+    "pay-family": 3,
+    "refuse-family": -2
+   },
+   "Says": {
+    "up": "Wren> You are better at this than I thought. Do not let it go to your head.",
+    "down": "Wren> Every one of those crossings had someone in it."
+   },
+   "Gender": "f",
+   "Barks": {
+    "crossing": "Wren> It is quiet now. Do not make it loud again."
+   }
+  },
+  {
+   "Id": "juno",
+   "Name": "Juno",
+   "Class": "Mage",
+   "School": "Arcane",
+   "Wage": 240,
+   "Burns": true,
+   "Ready": true,
+   "Line": "Juno is an Arcane mage, expensive and blunt. She will burn a crossing if the job pays for it.",
+   "Hired": "Juno> Pay on time and point me at the problem.",
+   "Refuses": "",
+   "Unlock": {
+    "Flag": "met-juno",
+    "Act": 5
+   },
+   "Likes": {
+    "won": 1,
+    "burned": 1,
+    "unpaid": -2,
+    "hidden": -1,
+    "yard": -1
+   },
+   "Says": {
+    "up": "Juno> Paid, on time. I could get used to you.",
+    "down": "Juno> I do not work for free, and I do not work for the nervous."
+   },
+   "Leaves": "Juno> We are done. Find someone cheaper. You will.",
+   "Gender": "f",
+   "Barks": {
+    "crossing": "Juno> Warded. You owe me a coffee and an explanation."
+   }
+  },
+  {
+   "Id": "brask",
+   "Name": "Brask",
+   "Class": "Gun",
+   "School": "",
+   "Wage": 220,
+   "Burns": false,
+   "Ready": true,
+   "Line": "Brask holds doors. On a job with a guard in the way, he goes in first.",
+   "Hired": "Brask> Point me at the door. I will be the reason nobody comes through it.",
+   "Refuses": "",
+   "Likes": {
+    "won": 1,
+    "unpaid": -2,
+    "hidden": 1
+   },
+   "Says": {
+    "up": "Brask> You plan well. I like that in a client.",
+    "down": "Brask> I am starting to think you do not need me."
+   },
+   "Unlock": {
+    "Act": 1
+   },
+   "Leaves": "Brask> I do not work for people who do not pay. Good luck with the doors.",
+   "Gender": "m",
+   "Barks": {
+    "floor": "Brask> Clear.",
+    "floor-fail": "Brask> Too many. We go another way."
+   }
+  },
+  {
+   "Id": "odile",
+   "Name": "Odile",
+   "Class": "Fixer",
+   "School": "",
+   "Wage": 150,
+   "Burns": false,
+   "Ready": true,
+   "Line": "Odile is a fixer with Corvid contacts. On a talking job you can let her do the talking.",
+   "Hired": "Odile> You break things. I make people agree it was their idea.",
+   "Refuses": "",
+   "Talk": 20,
+   "Unlock": {
+    "Act": 1
+   },
+   "Talks": "Odile does the talking ({wage} cr): +{bonus} to the odds.",
+   "Likes": {
+    "won": 1,
+    "unpaid": -1,
+    "hidden": 1,
+    "washline": 1
+   },
+   "Says": {
+    "up": "Odile> Good work. People are starting to say your name nicely.",
+    "down": "Odile> You make my job harder."
+   },
+   "Leaves": "Odile> I have a reputation. You are costing me it. Goodbye.",
+   "Gender": "f",
+   "Barks": {
+    "desk": "Odile> After you. Smile at the nice man.",
+    "desk-fail": "Odile> He had a cousin in security. Nobody told me about the cousin."
+   }
+  },
+  {
+   "Id": "sable",
+   "Name": "Sable",
+   "Class": "Decker",
+   "School": "",
+   "Wage": 0,
+   "Burns": false,
+   "Ready": true,
+   "Line": "Sable is a decker out of the Washline. She runs the net for a cut of the pay (25%), nothing up front.",
+   "Hired": "Sable> You keep them busy out here. I'll be in and out before the coffee's cold.",
+   "Refuses": "",
+   "Unlock": {
+    "Act": 1
+   },
+   "Likes": {
+    "won": 1,
+    "unpaid": -1,
+    "hidden": 1
+   },
+   "Says": {
+    "up": "Sable> You make the street easy. I like working for you.",
+    "down": "Sable> I can hear the guards from in the net. Do your part."
+   },
+   "Leaves": "Sable> I'm a decker, not a target. Find another one.",
+   "Gender": "f",
+   "Barks": {
+    "net": "Sable> In and out. Your deck runs warm, by the way."
+   }
+  },
+  {
+   "Id": "kit",
+   "Name": "Kit",
+   "Class": "Decker",
+   "School": "",
+   "Wage": 0,
+   "Burns": false,
+   "Ready": true,
+   "Line": "Kit is a decker who needs the work. He runs the net for a cut of the pay (25%), nothing up front.",
+   "Hired": "Kit> I'm cheaper than I look and faster than I sound. Point me at it.",
+   "Refuses": "",
+   "Unlock": {
+    "Act": 1
+   },
+   "Likes": {
+    "won": 1,
+    "hidden": 1
+   },
+   "Says": {
+    "up": "Kit> Best crew I've run with. Don't tell Sable.",
+    "down": "Kit> I keep getting traced on your jobs. That's on the street, not me."
+   },
+   "Leaves": "Kit> I'm going to go be poor somewhere safer.",
+   "Gender": "m",
+   "Barks": {
+    "net": "Kit> Done. Did you see that? Tell me you saw that."
+   }
+  },
+  {
+   "Id": "dutch",
+   "Name": "Dutch",
+   "Class": "Rigger",
+   "School": "",
+   "Wage": 120,
+   "Burns": false,
+   "Ready": true,
+   "Line": "Dutch is a rigger with a van, three drones and no questions. He flies the building before you go in and drives you out after.",
+   "Hired": "Dutch> I don't come inside. I fly, I drive, I wait with the engine running.",
+   "Refuses": "",
+   "Unlock": {
+    "Act": 1
+   },
+   "Likes": {
+    "won": 1,
+    "unpaid": -1,
+    "hidden": 1
+   },
+   "Says": {
+    "up": "Dutch> You're the first crew in a year that comes out the door I'm parked at.",
+    "down": "Dutch> Every job you come out hot. My van is on too many cameras."
+   },
+   "Leaves": "Dutch> Van's sold. So am I. Somewhere else.",
+   "Gender": "m",
+   "Barks": {
+    "van": "Dutch> Nobody behind us. Seatbelts are optional, apparently.",
+    "van-fail": "Dutch> They have the plates. I have other plates."
+   }
+  },
+  {
+   "Id": "nyx",
+   "Name": "Nyx",
+   "Class": "Decker",
+   "School": "",
+   "Wage": 0,
+   "Burns": false,
+   "Ready": false,
+   "Freelance": true,
+   "Line": "Nyx is a freelance decker. She takes any job nobody else on your crew can run, for 40% of the pay.",
+   "Hired": "",
+   "Refuses": "",
+   "Unlock": {
+    "Act": 1
+   },
+   "Likes": {},
+   "Says": {},
+   "Leaves": "",
+   "Gender": "f",
+   "Barks": {
+    "net": "Nyx> Paid in full when it clears. Pleasure."
+   }
+  }
+ ],
+ "Spells": [
+  {
+   "Id": "look",
+   "Name": "Read the ley",
+   "Burnout": 1,
+   "Ticks": 1,
+   "Move": "read the ley under this system",
+   "Text": "{who} closes her eyes. The ley lines under {system} come up like a second map."
+  },
+  {
+   "Id": "ward",
+   "Name": "Quiet ward",
+   "Burnout": 1,
+   "Ticks": 1,
+   "Alarm": -2,
+   "Move": "lay a quiet ward, alarm -2",
+   "Text": "{who} lays a ward. The system's alarms go soft for a while."
+  },
+  {
+   "Id": "call",
+   "Name": "Call a spirit",
+   "Burnout": 2,
+   "Ticks": 1,
+   "Move": "call a spirit to walk the system",
+   "Text": "{who} calls something small and quick. It walks the whole system and comes back with the shape of it."
+  },
+  {
+   "Id": "mend",
+   "Name": "Mend",
+   "Burnout": 1,
+   "Ticks": 1,
+   "Integrity": 2,
+   "Move": "mend the deck, integrity +2",
+   "Text": "{who} puts a hand on your deck. The cracked boards hold again."
+  },
+  {
+   "Id": "burn",
+   "Name": "Burn the crossing",
+   "Burnout": 4,
+   "Ticks": 1,
+   "Move": "burn the crossing under {node} to drop its ICE",
+   "Text": "{who} burns the crossing under {node}. The ICE there goes dark, and so does the hum. It will not come back."
+  }
+ ],
+ "Talk": {
+  "_about": "Roadmap phase 2, first step: a talking job is played by picking how. Gandor's talk_chance is the base; these move it. Gandor rules the numbers.",
+  "Approaches": [
+   {
+    "Id": "straight",
+    "Move": "play it straight",
+    "Bonus": 0
+   },
+   {
+    "Id": "press",
+    "Move": "lean on them",
+    "Bonus": 10,
+    "HeatOnFail": 2,
+    "Says": "You lean on them."
+   },
+   {
+    "Id": "offer",
+    "Move": "offer a cut",
+    "Bonus": 15,
+    "CostPerTier": 100,
+    "Says": "You slide {cost} cr across the table."
+   },
+   {
+    "Id": "fixer",
+    "Move": "let {name} talk",
+    "Fixer": true
+   }
+  ]
+ },
+ "Obstacles": {
+  "_about": "Wasteland pass 1 (owner 11-25): from act 2 some jobs have something in the way on the street, and each class gets past it its own way. Picked by a hash of seed, job and day (never the random stream). Gandor's numbers by the owner's leave.",
+  "Act": 2,
+  "OutOfTen": 4,
+  "Kinds": [
+   {
+    "Id": "guard",
+    "Tag": "a guard on the door",
+    "Text": "A guard sits on the server room door.",
+    "Alarm": 3,
+    "AsIs": "You walk past the guard. He reaches for his radio. Alarm +3."
+   },
+   {
+    "Id": "lock",
+    "Tag": "a sealed room",
+    "Text": "The server room is sealed. You will have to work from the stairwell, with a weak signal.",
+    "TraceMax": -10,
+    "AsIs": "You jack in from the stairwell. The signal is thin. Trace limit -10."
+   },
+   {
+    "Id": "camera",
+    "Tag": "cameras on the lobby",
+    "Text": "Cameras watch the lobby and every corridor to the terminal.",
+    "Heat": 2,
+    "AsIs": "The cameras get a good look at you. Heat +2 when the job is done."
+   }
+  ],
+  "Ways": [
+   {
+    "Id": "fight",
+    "Move": "let {gun} deal with the guard (a fight on the floor)",
+    "Needs": "gun",
+    "Kinds": [
+     "guard"
+    ],
+    "YouMove": "deal with the guard yourself (a fight on the floor)"
+   },
+   {
+    "Id": "loop",
+    "Move": "loop it from the net first",
+    "Needs": "",
+    "Ticks": 4,
+    "Says": "You spend the first minutes in their building systems, putting it to sleep. Trace +4."
+   },
+   {
+    "Id": "ward",
+    "Move": "let {mage} lay a quiet ward",
+    "Needs": "mage",
+    "Burnout": 2,
+    "Says": "{mage} lays a ward on it from the street. Nobody notices a thing.",
+    "YouMove": "lay a quiet ward yourself",
+    "YouSays": "You lay a ward on it from the street. Nobody notices a thing."
+   },
+   {
+    "Id": "talk",
+    "Move": "let {fixer} talk you past",
+    "Needs": "fixer",
+    "Bonus": 20,
+    "Says": "{fixer} does the talking.",
+    "Fails": "{fixer} gets nowhere.",
+    "YouMove": "talk your way past",
+    "YouSays": "You do the talking.",
+    "YouFails": "You get nowhere."
+   },
+   {
+    "Id": "drone",
+    "Move": "let {rigger} put a drone on it (cameras looped, the door's panel cracked)",
+    "YouMove": "put a drone on it yourself (cameras looped, the door's panel cracked)",
+    "Needs": "rigger",
+    "Kinds": [
+     "camera",
+     "lock"
+    ],
+    "Says": "{rigger}'s drone sits on the wall outside. The cameras show an empty corridor; the door's panel blinks green.",
+    "YouSays": "Your drone sits on the wall outside. The cameras show an empty corridor; the door's panel blinks green."
+   },
+   {
+    "Id": "bribe",
+    "Move": "pay it to go away",
+    "Needs": "",
+    "CostPerTier": 100,
+    "Says": "Money changes hands. The problem looks the other way."
+   },
+   {
+    "Id": "asis",
+    "Move": "go in anyway",
+    "Needs": ""
+   }
+  ]
+ },
+ "Loyalty": {
+  "_about": "Wasteland pass 3 (owner 2026-11-25): crew with minds of their own. 0 to 10, starts at Start; at 0 they leave for good. Per member Likes: won (rode on a job that succeeded), burned (a crossing burned by anyone), unpaid (sat out because you could not pay), hidden (you hid the crew in act 5).",
+  "Start": 5,
+  "Max": 10
+ },
+ "Finds": {
+  "_about": "Wasteland pass 5 (owner 2026-11-25): things you find. From act 2, a job that succeeds sometimes leaves something worth keeping. Picked by a hash of seed, job and day, never the random stream.",
+  "Act": 2,
+  "OutOfTen": 3,
+  "Items": [
+   {
+    "Id": "keycard",
+    "Name": "a corp keycard",
+    "Found": "In a desk drawer by the terminal: a corp keycard nobody has cancelled yet.",
+    "Use": "obstacle",
+    "Move": "use the corp keycard (it is used up)"
+   },
+   {
+    "Id": "stone",
+    "Name": "a cut stone",
+    "Found": "Under the server rack, wedged in the floor: a cut stone, warm, humming.",
+    "Use": "burnout",
+    "Burnout": -4,
+    "Move": "draw on the cut stone, burnout -4 (it is used up)"
+   },
+   {
+    "Id": "chip",
+    "Name": "a dead runner's chip",
+    "Found": "Taped under the desk: a dead runner's memory chip. Someone will pay for what is on it.",
+    "Use": "sell",
+    "Value": 300,
+    "Move": "sell the dead runner's chip to a fence (300 cr)"
+   }
+  ]
+ },
+ "Fight": {
+  "_about": "The Gun's tactical floor (fight.py). Gandor's numbers by the owner's leave.",
+  "Guards": 2,
+  "GuardHp": 4,
+  "GunHp": 10,
+  "Ap": 4,
+  "FireAp": 2,
+  "MoveAp": 1,
+  "Cover": 6,
+  "Base": 80,
+  "Range": 5,
+  "CoverCut": 25,
+  "GunDamage": 3,
+  "GuardBase": 45,
+  "GuardDamage": 2,
+  "ClinicDays": 3
+ },
+ "Hunter": {
+  "_about": "ICE that hunts you (hunter.py). From Act on, once the alarm reaches Alarm, a hunter comes in at the entry and walks toward you one node every Every ticks. Caught: trace +Trace, deck -Bite, and it starts over from the entry. A mage's ward holds it for WardHold ticks.",
+  "Act": 2,
+  "Alarm": 5,
+  "Every": 3,
+  "Trace": 5,
+  "Bite": 2,
+  "WardHold": 4,
+  "Comes": "Something has come in behind you at %s. It is not ICE. It is looking for you.",
+  "Moves": "The hunter moves to %s. %d link(s) behind you.",
+  "Finds": "The hunter finds you. It takes a bite out of the deck and calls it in. Trace +5, deck -2. It drops back to the entry.",
+  "Warded": "It finds the ward first. It is held there %d ticks."
+ },
+ "RivalRun": {
+  "_about": "Rival runners in the net (rivalrun.py). From Act, OutOfTen runs in ten have a rival after the same objective. They step every Every ticks (less a step for every 3 points of Skill, at least 2). Jam once: back to the entry, JamTicks of trace.",
+  "Act": 2,
+  "OutOfTen": 2,
+  "Every": 5,
+  "JamTicks": 2,
+  "Enters": "%s is in here too. Same system, same objective. Race them.",
+  "Moves": "%s is at %s, %d link(s) from the objective.",
+  "Wins": "%s copies the objective and jacks out. The job is gone.",
+  "Late": "%s reaches the objective and finds it empty. They will swear at you on the Commons tomorrow.",
+  "Jammed": "You jam %s's link. They drop back to the entry, swearing. Trace +2."
+ },
+ "Raid": {
+  "_about": "Heat with teeth (crew.raid). At or above Heat, on a new day, OutOfTen days in ten (a hash of seed and day), a corp team kicks in your capsule door. You lose Share percent of your credits and one program you own but have not loaded, and heat drops by Cools. A Gun on the crew holds the door: no loss.",
+  "Heat": 15,
+  "OutOfTen": 3,
+  "Share": 20,
+  "Cools": 6,
+  "Text": "A corp team kicks in the capsule door at four in the morning.",
+  "Held": "%s is sleeping in the corridor. The team takes one look at him and leaves. Heat is down anyway: they know where you live now."
+ },
+ "Tune": {
+  "_about": "Tuning your programs (crew.tune): a Washline tinker rewrites a breaker or stealth program you own. Strength +1 each time, Max times; price is PricePct of the program's price, times the tune it is.",
+  "Categories": [
+   "Breaker",
+   "Stealth"
+  ],
+  "Max": 2,
+  "PricePct": 50
+ },
+ "Bar": {
+  "_about": "The noodle stand (bar.py). Rumours: two a day from the pool by act; buying a round hears one. A drink for a rival at the counter: they will not race you in the net (flag drank-<rival id>). Scribe: the rumours are yours to rewrite and add to.",
+  "RoundPrice": 20,
+  "DrinkPrice": 40,
+  "DrinkCommons": 2,
+  "Open": "The noodle stand on Neon Row. It has never served a noodle. It serves everything else.",
+  "Drink": "You buy %s a drink. Runners who drink together do not race each other. That is the rule on the Row.",
+  "Rumours": [
+   {
+    "Id": "r-hunter",
+    "Act": 1,
+    "Text": [
+     "COOK> Tessellate's hunters wake up when a system gets loud. Five alarms and something comes in behind you.",
+     "COOK> Keep moving and it has to follow. A mage's ward holds it. So I hear."
+    ]
+   },
+   {
+    "Id": "r-cameras",
+    "Act": 1,
+    "Text": [
+     "REGULAR> Aurelian's cameras reboot every time it rains. Every time. Loop them from the net first and nobody sees a thing."
+    ]
+   },
+   {
+    "Id": "r-files",
+    "Act": 1,
+    "Text": [
+     "REGULAR> Read the mail on the boxes you hit. Half the passwords in this city are on sticky notes in somebody's memo.",
+     "REGULAR> The other half are the dog's name."
+    ]
+   },
+   {
+    "Id": "r-tinker",
+    "Act": 1,
+    "Text": [
+     "COOK> There is a tinker in the Wash who will rewrite a breaker for half its price. Twice. After that it will not take any more."
+    ]
+   },
+   {
+    "Id": "r-stale",
+    "Act": 1,
+    "Text": [
+     "COOK> A breaker goes stale two weeks after you buy it. The corps patch their ICE, you do not patch your deck, you lose a point. Ask me how I know."
+    ]
+   },
+   {
+    "Id": "r-billing",
+    "Act": 1,
+    "Text": [
+     "REGULAR> Every seventh day, the rent, the food, the rig and Marrow's cut. Half of what you earn is spoken for before you earn it.",
+     "REGULAR> Do not count your credits on the sixth day."
+    ]
+   },
+   {
+    "Id": "r-kessel",
+    "Act": 1,
+    "Text": [
+     "COOK> Kessel pays for data and never asks whose. But data goes off like fish. Sell it the day you copy it."
+    ]
+   },
+   {
+    "Id": "r-dacey",
+    "Act": 1,
+    "Text": [
+     "REGULAR> Dacey will pawn anything. You get half now, sixty back if you redeem inside two weeks. After that it is on his shelf. His shelf is where I bought my boots."
+    ]
+   },
+   {
+    "Id": "r-clean",
+    "Act": 1,
+    "Text": [
+     "REGULAR> Clean work pays extra. Quiet in, quiet out. Loud, and the client calls it expenses and docks you."
+    ]
+   },
+   {
+    "Id": "r-fen",
+    "Act": 1,
+    "Text": [
+     "COOK> Auntie Fen needs hands at the repair counter. Fifty credits, cash, no heat. Slow week, you could do worse."
+    ]
+   },
+   {
+    "Id": "r-undertow",
+    "Act": 1,
+    "Text": [
+     "REGULAR> The Undertow runs three games. The dice are nearly fair. The Wheel pays six to one and you will not see it. I have not seen it."
+    ]
+   },
+   {
+    "Id": "r-rook",
+    "Act": 1,
+    "Text": [
+     "COOK> Rook lends at ten a week. Pay on the day or his friends come to your door. They are polite the first time."
+    ]
+   },
+   {
+    "Id": "r-numbers",
+    "Act": 2,
+    "Text": [
+     "REGULAR> Mother Tally's Numbers run on the city's own counts. Every job you pull is a break-in. So a busy week moves the line.",
+     "REGULAR> I am not saying work more to win. I am saying it is not luck."
+    ]
+   },
+   {
+    "Id": "r-callit",
+    "Act": 2,
+    "Text": [
+     "COOK> CALLIT is on your phone. YES, NO, one to ninety-nine. The price moves as the week gets counted. Watch the price, not the news."
+    ]
+   },
+   {
+    "Id": "r-tips",
+    "Act": 2,
+    "Text": [
+     "REGULAR> Somebody at this counter texts people tomorrow's news. Usually right. Usually is not always."
+    ]
+   },
+   {
+    "Id": "r-ferry",
+    "Act": 2,
+    "Text": [
+     "COOK> Harbor Ferry Lines had a bad week. The strike kept the boats in. The shares went down, then up. Somebody got rich."
+    ]
+   },
+   {
+    "Id": "r-rivals",
+    "Act": 2,
+    "Text": [
+     "SALTWIRE> If you find somebody else in your system, jam their link. Once. After that they know your signature.",
+     "SALTWIRE> Or buy them a drink first. Runners who drink together do not race each other."
+    ]
+   },
+   {
+    "Id": "r-body",
+    "Act": 2,
+    "Text": [
+     "REGULAR> Runners die in the meat, not the net. Somebody comes up the stairwell while you are under. Jack out when you hear the door."
+    ]
+   },
+   {
+    "Id": "r-raid",
+    "Act": 2,
+    "Text": [
+     "REGULAR> Get too hot and they come to your door at four in the morning. Unless somebody big is sleeping in your corridor."
+    ]
+   },
+   {
+    "Id": "r-flat",
+    "Act": 2,
+    "Text": [
+     "COOK> A runner who has a place with a bed for everyone keeps a crew. A runner with a capsule keeps nobody for long."
+    ]
+   },
+   {
+    "Id": "r-crew",
+    "Act": 2,
+    "Text": [
+     "REGULAR> Pay your crew on the day. Wren will not forgive a burned crossing. Juno will not forgive a late one."
+    ]
+   },
+   {
+    "Id": "r-studio",
+    "Act": 2,
+    "Text": [
+     "COOK> Kid down the Wash built her own decoy and sold it on the Grid. Thirty percent to the store. She still bought a loft."
+    ]
+   },
+   {
+    "Id": "r-clinic",
+    "Act": 2,
+    "Text": [
+     "REGULAR> My sister works nights at Brightwater 14. She says the restores hum. She says it like that is normal."
+    ]
+   },
+   {
+    "Id": "r-yard",
+    "Act": 2,
+    "Text": [
+     "COOK> The old wells at the Spinner's Yard. Tessellate keeps pouring concrete in them. Why would you fill a well nobody uses?"
+    ]
+   },
+   {
+    "Id": "r-mako",
+    "Act": 2,
+    "Text": [
+     "SALTWIRE> Mako used to scan twice before every move. Tonight, no scans at all. Ask yourself who is wearing the handle."
+    ]
+   },
+   {
+    "Id": "r-jones",
+    "Act": 2,
+    "Text": [
+     "REGULAR> There is a runner on the Row with a loft and a better number than yours. Everybody here knows her name. Nobody says it twice."
+    ]
+   },
+   {
+    "Id": "r-ice",
+    "Act": 3,
+    "Text": [
+     "SALTWIRE> The good ICE at Tessellate learns. It is not software. Ask yourself who it used to be."
+    ]
+   },
+   {
+    "Id": "r-burn",
+    "Act": 3,
+    "Text": [
+     "REGULAR> Somebody burned a crossing under the Docks last week. The whole block's lights went out for a minute. Felt like a funeral."
+    ]
+   },
+   {
+    "Id": "r-hum",
+    "Act": 3,
+    "Text": [
+     "COOK> You hear it, do you. Under the noise, like a fridge in another room. Do not ask a decker. Ask someone who reads ground."
+    ]
+   },
+   {
+    "Id": "r-gun",
+    "Act": 3,
+    "Text": [
+     "REGULAR> There is a man with a heavy bag in his bag. He holds doors. If a guard is in your way, that is his job, not yours."
+    ]
+   }
+  ]
+ },
+ "Meatside": {
+  "_about": "Danger to the body while jacked in (meatside.py). From Act, OutOfTen runs in ten: footsteps at tick From (plus up to Spread), the door ToDoor ticks later, in ToIn ticks after that: the cable is pulled (deck -Damage, heat +Heat, the run ends). A Gun on the job holds the door; a ward on the door adds WardTicks.",
+  "Act": 3,
+  "OutOfTen": 2,
+  "From": 6,
+  "Spread": 8,
+  "ToDoor": 5,
+  "ToIn": 4,
+  "Damage": 2,
+  "Heat": 2,
+  "WardTicks": 5,
+  "Steps": "Out in the meat: footsteps on the stairwell. Somebody is coming up.",
+  "Held": "%s gets up from the step without a word and goes to the door. Whatever is out there stops coming.",
+  "Door": "Out in the meat: a hand on the stairwell door. Jack out now, or they come in.",
+  "In": "The door opens. Somebody pulls the cable out of your neck. The net goes white, then black. Deck -2, heat +2."
+ }
+}

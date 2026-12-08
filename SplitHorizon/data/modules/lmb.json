@@ -1,0 +1,208 @@
+{
+ "Prefix": "lmb",
+ "Title": "No Receipts",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "lmb-c1-s01",
+   "Act": 0,
+   "Module": "lmb",
+   "Title": "The clipboard",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "A Port Authority inspector stands at the edge of the market with a clipboard, in the rain, not under the overpass.",
+    "INSPECTOR> One receipt. Any stall. Then this file closes and I never come back.",
+    "sYn3rgy> He will not step under the roof. Somebody told him where the line is."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask what the file is.",
+     "Next": "lmb-c1-s02",
+     "Effects": {
+      "flags": [
+       "lmb-asked"
+      ]
+     }
+    },
+    {
+     "Text": "Walk past.",
+     "Next": "",
+     "Effects": {
+      "xp": 5,
+      "flags": [
+       "lmb-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 15
+  },
+  {
+   "Id": "lmb-c1-s02",
+   "Act": 0,
+   "Module": "lmb",
+   "Title": "The file",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "INSPECTOR> \"Unlicensed market, no evidence of trade.\" Eleven years open. I inherited it. I retire in a month."
+   ],
+   "Choices": [
+    {
+     "Text": "Write him a receipt yourself.",
+     "Next": "lmb-c1-s03",
+     "Effects": {
+      "flags": [
+       "lmb-forging"
+      ]
+     }
+    },
+    {
+     "Text": "Ask Old Teru for a real one.",
+     "Next": "lmb-c1-s04",
+     "Effects": {
+      "flags": [
+       "lmb-asking-teru"
+      ]
+     }
+    },
+    {
+     "Text": "Tell him no evidence is the right answer.",
+     "Next": "lmb-c1-s05",
+     "Effects": {
+      "rep": {
+       "commons": 3
+      },
+      "flags": [
+       "lmb-no-evidence"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 25
+  },
+  {
+   "Id": "lmb-c1-s03",
+   "Act": 0,
+   "Module": "lmb",
+   "Title": "A receipt",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The Authority's forms host has a receipt template. It wants a stall number. The market has no stall numbers."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "lmb-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 33
+  },
+  {
+   "Id": "lmb-c1-s04",
+   "Act": 0,
+   "Module": "lmb",
+   "Title": "Teru's answer",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "TERU> A receipt says a thing was sold. Then somebody asks where it came from. No.",
+    "He tears a corner off a noodle menu and writes on it: \"One bowl. Paid.\" He signs it with a thumbprint in broth."
+   ],
+   "Choices": [
+    {
+     "Text": "Take it to the inspector.",
+     "Next": "lmb-c1-s05",
+     "Effects": {
+      "flags": [
+       "lmb-noodle-receipt"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 38
+  },
+  {
+   "Id": "lmb-c1-s05",
+   "Act": 0,
+   "Module": "lmb",
+   "Title": "Closed",
+   "Chapter": 0,
+   "Trigger": "encounter-done:lmb-e01",
+   "Text": [
+    "The inspector reads what you give him, or what you tell him. He writes one line and closes the clipboard.",
+    "INSPECTOR> Eleven years. Thank you. I am going to stand somewhere dry."
+   ],
+   "Choices": [
+    {
+     "Text": "Watch him go.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "rep": {
+       "authority": 5
+      },
+      "flags": [
+       "lmb-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 45
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "lmb-e01",
+   "Reuse": "",
+   "Kind": "puzzle",
+   "Tier": "1",
+   "Ice": [],
+   "Objective": "make the form accept a stall with no number",
+   "Fail": {
+    "heat": 1,
+    "flags": [
+     "lmb-form-rejected"
+    ]
+   },
+   "Reward": {
+    "xp": 20,
+    "flags": [
+     "lmb-receipt-made"
+    ]
+   },
+   "Note": "jackless, handshake length 3",
+   "Scene": "lmb-c1-s03",
+   "Line": 36
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

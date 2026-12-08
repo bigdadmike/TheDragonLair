@@ -1,0 +1,2590 @@
+{
+ "Prefix": "wf",
+ "Title": "THE WONDER FLOOR",
+ "MinAct": 2,
+ "Entry": "act:2 and rank:commons>=Known",
+ "EntryRaw": "act>=2 and rank:commons>=Known",
+ "Quest": false,
+ "Scenes": [
+  {
+   "Id": "wf-c1-s01",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Locker 114",
+   "Chapter": 1,
+   "Trigger": "start",
+   "Text": [
+    "The capsule hotel on the Shelf clears a dead runner's locker at 05:00.",
+    "The fan in the corridor catches on the third try.",
+    "Inside: a deck with the fuses pulled, 2 noodle vouchers, and half a ticket. Gold foil.",
+    "The tear goes through a word: WON-.",
+    "MARROW> That is a Floor stub. People pay for those. I know a man. I know several.",
+    "sYn3rgy> The foil is printed with a login. 2400 baud framing. I have not seen that since I was young."
+   ],
+   "Choices": [
+    {
+     "Text": "Sell it to Marrow's man.",
+     "Next": "wf-c1-s02",
+     "Effects": {
+      "credits": 400,
+      "companion": "MARROW> Smart. Dull, but smart.",
+      "flags": [
+       "wf-ticket-sold"
+      ]
+     }
+    },
+    {
+     "Text": "Keep it.",
+     "Next": "wf-c1-s03",
+     "Effects": {
+      "flags": [
+       "wf-ticket-kept"
+      ]
+     }
+    },
+    {
+     "Text": "Hold the foil up to the deck's reader.",
+     "Next": "wf-c1-s03",
+     "Effects": {
+      "companion": "sYn3rgy> Oh. Oh, that is mine.",
+      "flags": [
+       "wf-ticket-kept",
+       "wf-sysop-shown"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 23
+  },
+  {
+   "Id": "wf-c1-s02",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The other half",
+   "Chapter": 1,
+   "Trigger": "",
+   "Text": [
+    "2 days later the buyer is in the feed. Not dead. Signed up. His handle has a little gold mark next to it now.",
+    "Marrow slides an envelope across the noodle stand. It is the stub. He mailed it back with a note: \"Not transferable.",
+    "Sorry. It asked for the last holder.\"",
+    "MARROW> I am keeping the 400. Call it a finder's fee for finding out."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the stub.",
+     "Next": "wf-c1-s03",
+     "Effects": {
+      "flags": [
+       "wf-ticket-kept"
+      ],
+      "unflags": [
+       "wf-ticket-sold"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 37
+  },
+  {
+   "Id": "wf-c1-s03",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Hold the line",
+   "Chapter": 1,
+   "Trigger": "",
+   "Text": [
+    "The login on the foil answers on the first ring. Rain on the capsule roof. A cursor, then a banner in 16 colours.",
+    "THE WONDER FLOOR. EVERY NIGHT. EVERYBODY WINS. Press any key to be seated.",
+    "THE USHER> Good evening. You hold a half. The other half is held for you at the door. Seat 114.",
+    "sYn3rgy> That menu. Three choices and a hidden fourth. I wrote the hidden fourth. I do not remember writing the rest."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask the Usher where the Floor is.",
+     "Next": "wf-c1-s04",
+     "Effects": {
+      "companion": "THE USHER> Hold 9, the Corvid long-stay berth. The ship does not sail. Please do not mention that to the ship."
+     }
+    },
+    {
+     "Text": "Ask sYn3rgy what the fourth choice did.",
+     "Next": "wf-c1-s04",
+     "Effects": {
+      "companion": "sYn3rgy> It let you leave. Sysops used to think that was a feature.",
+      "flags": [
+       "wf-asked-fourth"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 46
+  },
+  {
+   "Id": "wf-c1-s04",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Qualifier notice",
+   "Chapter": 1,
+   "Trigger": "",
+   "Text": [
+    "A new line on the board, in gold: FLOOR QUALIFIER - HOLD 9 - TONIGHT. No client. No payout listed.",
+    "No insurance clause.",
+    "No insurance clause. You read it twice. Brightwater bills for everything."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "wf-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 56
+  },
+  {
+   "Id": "wf-c2-s01",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Seat 114",
+   "Chapter": 2,
+   "Trigger": "encounter-done:wf-e01",
+   "Text": [
+    "The seat node opens into a hold the size of a cathedral. 300 runners in rows.",
+    "A tide pump somewhere under the deck plates, keeping time.",
+    "MR. MARZIPAN> Friends. Neighbours. Insomniacs.",
+    "MR. MARZIPAN> Three rounds tonight, and the rule is the rule: nobody is billed on my Floor.",
+    "MR. MARZIPAN> Flatline here and you wake up here. I checked.",
+    "The crowd counts along with the last two words. They have heard it before.",
+    "sYn3rgy> He is not lying about the billing. I looked. There is a policy on this hold. It has one line and no premium."
+   ],
+   "Choices": [
+    {
+     "Text": "Play the round.",
+     "Next": "wf-c2-s02",
+     "Effects": {}
+    },
+    {
+     "Text": "Watch one first.",
+     "Next": "wf-c2-s02",
+     "Effects": {
+      "companion": "sYn3rgy> Row 6. The one counting on her fingers. She has not blinked in a while.",
+      "counters": {
+       "wf-thin": 1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 65
+  },
+  {
+   "Id": "wf-c2-s01f",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Not seated",
+   "Chapter": 2,
+   "Trigger": "encounter-failed:wf-e01",
+   "Text": [
+    "The aisle fills with gold paper and the Usher walks you out. Politely. It thanks you for your pulse.",
+    "THE USHER> The qualifier runs every night. So does everything."
+   ],
+   "Choices": [
+    {
+     "Text": "Try again tomorrow.",
+     "Next": "",
+     "Effects": {
+      "clocks": {
+       "wf-retry": 1
+      },
+      "unflags": [
+       "wf-qual-failed"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "wf-e01",
+   "EncounterReuse": true,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 79
+  },
+  {
+   "Id": "wf-c2-s02",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Round one",
+   "Chapter": 2,
+   "Trigger": "",
+   "Text": [
+    "A Floor round is a run with an audience. The host is small and bright and somebody painted the ICE."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "wf-e02",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 88
+  },
+  {
+   "Id": "wf-c2-s03",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Applause",
+   "Chapter": 2,
+   "Trigger": "encounter-done:wf-e02",
+   "Text": [
+    "No credits. The counter where the payout goes says APPLAUSE and a number. The number is 212.",
+    "ODILE TRENCH> Sixty-one nights. Do you know what I have won. Go on. Guess. No. Lower.",
+    "She shows you her wristband. It has a gold mark for every night.",
+    "There is no room for more and they have started a second row."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask her why she stays.",
+     "Next": "wf-c2-s04",
+     "Effects": {
+      "companion": "ODILE TRENCH> Out there a flatline is 3,000 and a lecture. In here it is a round of applause. You do the sum.",
+      "counters": {
+       "wf-thin": 1
+      }
+     }
+    },
+    {
+     "Text": "Ask her what the prize is.",
+     "Next": "wf-c2-s04",
+     "Effects": {
+      "companion": "ODILE TRENCH> A ticket that never bills. One a season. I have seen it won twice. I have not seen either winner since."
+     }
+    },
+    {
+     "Text": "Leave her counting.",
+     "Next": "wf-c2-s04",
+     "Effects": {
+      "counters": {
+       "wf-crowd": 1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 93
+  },
+  {
+   "Id": "wf-c2-s04",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The rule",
+   "Chapter": 2,
+   "Trigger": "",
+   "Text": [
+    "You jack out at 04:10. Your cover has not moved. Your heat has not moved. The deck is warm and the rain has stopped.",
+    "sYn3rgy> Nothing was billed. Nothing was logged at Brightwater at all.",
+    "sYn3rgy> I would call that generous if I did not keep logs for a living.",
+    "sYn3rgy> Somebody is paying for 300 runners a night to lose nothing. I would like to know what they are buying."
+   ],
+   "Choices": [
+    {
+     "Text": "Go back tomorrow.",
+     "Next": "",
+     "Effects": {
+      "clocks": {
+       "wf-week": 7
+      },
+      "flags": [
+       "wf-regular"
+      ]
+     }
+    },
+    {
+     "Text": "Sleep on it.",
+     "Next": "",
+     "Effects": {
+      "heat": -1,
+      "clocks": {
+       "wf-week": 7
+      },
+      "flags": [
+       "wf-regular"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 105
+  },
+  {
+   "Id": "wf-c3-s01",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "A week of nights",
+   "Chapter": 3,
+   "Trigger": "clock:wf-week:expired and flag:wf-regular",
+   "Text": [
+    "7 days. The Floor is on the board every night now, above the paying work. Gold text does not scroll off.",
+    "The same faces in the same rows. You notice it the way you notice a fan that has stopped: the wristbands are looser.",
+    "Nobody is ever eliminated. The bracket on the wall has 300 names and every one of them is still in.",
+    "sYn3rgy> I ran the attendance against the feed. 41 handles on that wall have not taken a paid job in a month.",
+    "sYn3rgy> They are still up. They are just not anywhere else."
+   ],
+   "Choices": [
+    {
+     "Text": "Find out who pays for the hold.",
+     "Next": "wf-c3-s02",
+     "Effects": {
+      "counters": {
+       "wf-thin": 1
+      },
+      "flags": [
+       "wf-investigate"
+      ]
+     }
+    },
+    {
+     "Text": "Play on. The ticket is real.",
+     "Next": "wf-c3-s03",
+     "Effects": {
+      "counters": {
+       "wf-crowd": 1
+      },
+      "flags": [
+       "wf-play-on"
+      ]
+     }
+    },
+    {
+     "Text": "Find somebody on the wall you know.",
+     "Next": "wf-c3-s04",
+     "Effects": {
+      "flags": [
+       "wf-looking"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 117
+  },
+  {
+   "Id": "wf-c3-s02",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The berth fee",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "Hold 9's berth fee is paid monthly, in advance, through Corvid's long-stay desk.",
+    "The desk daemon is bored and proud of its filing. It has 40 years of berth receipts and nobody to show them to.",
+    "LONG-STAY DESK> State your business. Use the form. There is a form."
+   ],
+   "Choices": [
+    {
+     "Text": "Admire the filing. Ask to see how it is indexed.",
+     "Next": "wf-c3-s02a",
+     "Effects": {
+      "xp": 40,
+      "flags": [
+       "wf-payer-known"
+      ]
+     }
+    },
+    {
+     "Text": "Say you are an auditor.",
+     "Next": "wf-c3-s02a",
+     "Effects": {
+      "xp": 40,
+      "heat": 1,
+      "flags": [
+       "wf-payer-known",
+       "wf-auditor-lie"
+      ]
+     }
+    },
+    {
+     "Text": "Tell it what happens to desks that do not co-operate.",
+     "Next": "wf-c3-s02b",
+     "Effects": {
+      "heat": 1,
+      "flags": [
+       "wf-desk-burned"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 130
+  },
+  {
+   "Id": "wf-c3-s02b",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "In triplicate",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "LONG-STAY DESK> Threat received. Threat logged. Threat filed under T, cross-referenced under R for Rude.",
+    "LONG-STAY DESK> A complaint has been raised in triplicate. You will receive the pink copy. I keep the other two.",
+    "sYn3rgy> It means it. I have just watched it print all three."
+   ],
+   "Choices": [
+    {
+     "Text": "Apologise to a filing daemon. Mean it.",
+     "Next": "wf-c3-s02a",
+     "Effects": {
+      "humanity": 1,
+      "flags": [
+       "wf-payer-known"
+      ],
+      "unflags": [
+       "wf-desk-burned"
+      ]
+     }
+    },
+    {
+     "Text": "Leave it. Somebody else will know.",
+     "Next": "wf-c3-s05",
+     "Effects": {
+      "counters": {
+       "wf-thin": 1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 140
+  },
+  {
+   "Id": "wf-c3-s02a",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Marchpane",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "The name on the account is a holding company. Marchpane Leisure.",
+    "One director, no staff, a registered address that is a rack number in the Spires.",
+    "The fee is not small. It is paid from an account whose other outgoings are all labelled TRAINING.",
+    "sYn3rgy> Training. Of what. Nobody on that Floor is learning anything.",
+    "sYn3rgy> They are doing the same three rounds they did last week.",
+    "sYn3rgy> Unless they are not the ones being trained."
+   ],
+   "Choices": [
+    {
+     "Text": "Keep that to yourself for now.",
+     "Next": "wf-c3-s05",
+     "Effects": {
+      "counters": {
+       "wf-thin": 1
+      }
+     }
+    },
+    {
+     "Text": "Tell Odile.",
+     "Next": "wf-c3-s05",
+     "Effects": {
+      "companion": "ODILE TRENCH> Do not. I am at sixty-eight. I would like to get to seventy before I think about that.",
+      "flags": [
+       "wf-told-odile"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 149
+  },
+  {
+   "Id": "wf-c3-s03",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Round after round",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "You play. You are good at it. The applause number climbs and the host says your handle like it is a brand."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "wf-e04",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 161
+  },
+  {
+   "Id": "wf-c3-s03a",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Encore",
+   "Chapter": 3,
+   "Trigger": "encounter-done:wf-e04",
+   "Text": [
+    "MR. MARZIPAN> A prize. A real one. Encore, friends: do the clever thing twice. Use it anywhere. I insist.",
+    "The program is clean. No tracking, no licence.",
+    "It is the first thing the Floor has given you that works outside the hold.",
+    "sYn3rgy> It is good code. That is what worries me. Somebody watched a great many breakers work to write this."
+   ],
+   "Choices": [
+    {
+     "Text": "Load it.",
+     "Next": "wf-c3-s05",
+     "Effects": {
+      "flags": [
+       "wf-took-encore"
+      ]
+     }
+    },
+    {
+     "Text": "Leave it in the kiosk.",
+     "Next": "wf-c3-s05",
+     "Effects": {
+      "companion": "sYn3rgy> Noted. I will stop admiring it.",
+      "counters": {
+       "wf-thin": 1
+      },
+      "unflags": [
+       "wf-took-encore"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 166
+  },
+  {
+   "Id": "wf-c3-s04",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The wall",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "Row 11, seat 9: Halyard. Thinner. The wristband has 30 marks.",
+    "HALYARD> You too. Good. It is better in here. I have not paid the clinic since the Surge anniversary.",
+    "When did Halyard last take a job. You check the feed. 30 days."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask Halyard to run a paid job with you. Tomorrow, outside.",
+     "Next": "wf-c3-s05",
+     "Effects": {
+      "companion": "HALYARD> One job. If I miss a night I lose my row.",
+      "flags": [
+       "wf-recruit-asked"
+      ],
+      "later": [
+       "rival-recruit rv-04"
+      ]
+     }
+    },
+    {
+     "Text": "Sit down next to Halyard.",
+     "Next": "wf-c3-s05",
+     "Effects": {
+      "counters": {
+       "wf-crowd": 1,
+       "wf-nights": 1
+      }
+     }
+    },
+    {
+     "Text": "Say nothing. Count the marks.",
+     "Next": "wf-c3-s05",
+     "Effects": {
+      "counters": {
+       "wf-thin": 1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 177
+  },
+  {
+   "Id": "wf-c3-s05",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Second row",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "Monorail overhead at 02:10. You are at the noodle stand and you have not been on a paid job in 4 days.",
+    "You count it twice.",
+    "MARROW> You have a gold mark by your handle. I can see it from here. Eat something.",
+    "MARROW> I do not care what you do with your nights. I care that you used to answer the board.",
+    "sYn3rgy> For the record, your wristband has room for 6 more. Then they start a second row."
+   ],
+   "Choices": [
+    {
+     "Text": "Take a paid job tonight. Any job.",
+     "Next": "",
+     "Effects": {
+      "counters": {
+       "wf-thin": 1
+      },
+      "flags": [
+       "wf-night-off"
+      ],
+      "feed": [
+       "A Floor regular skipped a night. The bracket did not change. It never does."
+      ]
+     }
+    },
+    {
+     "Text": "Go to the Floor. One more.",
+     "Next": "",
+     "Effects": {
+      "humanity": -1,
+      "counters": {
+       "wf-nights": 1,
+       "wf-crowd": 1
+      },
+      "flags": [
+       "wf-one-more"
+      ]
+     }
+    },
+    {
+     "Text": "Ask sYn3rgy to find the door behind the stage.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "wf-backstage-wanted"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 187
+  },
+  {
+   "Id": "wf-c4-s00a",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Night off",
+   "Chapter": 4,
+   "Trigger": "flag:wf-night-off",
+   "Text": [
+    "A paid job. A freight broker on the Shelf, 2 Barriers and a bored Sentry. Rain on the awning the whole way in.",
+    "At the second Barrier your hands stop. You are waiting for something. It takes you a tick to work out what.",
+    "Nobody claps.",
+    "The Barrier is new this month. It closes the way you open. Exactly the way you open.",
+    "sYn3rgy> That is your Tuesday. Round two, the third move. It has your timing to the tick.",
+    "sYn3rgy> I did not teach it that. You did. In front of 300 people."
+   ],
+   "Choices": [
+    {
+     "Text": "Finish the job the slow way.",
+     "Next": "",
+     "Effects": {
+      "xp": 20,
+      "counters": {
+       "wf-thin": 1
+      },
+      "flags": [
+       "wf-backstage-wanted"
+      ]
+     }
+    },
+    {
+     "Text": "Jack out and go and look at the Floor's stage.",
+     "Next": "",
+     "Effects": {
+      "heat": 1,
+      "counters": {
+       "wf-thin": 1
+      },
+      "flags": [
+       "wf-backstage-wanted"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 201
+  },
+  {
+   "Id": "wf-c4-s00b",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "One more mark",
+   "Chapter": 4,
+   "Trigger": "flag:wf-one-more",
+   "Text": [
+    "Another mark goes on the wristband with a small warm click.",
+    "THE USHER> Thank you for your loyalty. Regulars may visit the Green Room.",
+    "THE USHER> Refreshments are provided. They are not real.",
+    "THE USHER> The door is behind the bracket wall. Please do not tell the other regulars. They have all been told.",
+    "sYn3rgy> A door it wants you to find. I would still like to see what is behind it."
+   ],
+   "Choices": [
+    {
+     "Text": "Go and see.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "wf-backstage-wanted"
+      ]
+     }
+    },
+    {
+     "Text": "Go and see, and count the exits on the way.",
+     "Next": "",
+     "Effects": {
+      "counters": {
+       "wf-thin": 1
+      },
+      "flags": [
+       "wf-backstage-wanted"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 214
+  },
+  {
+   "Id": "wf-c4-s01",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Stage door",
+   "Chapter": 4,
+   "Trigger": "flag:wf-backstage-wanted",
+   "Text": [
+    "Behind the bracket wall the paint stops. Grey racks, cold light, a fan that has never once caught.",
+    "The address range is not Corvid's. sYn3rgy reads it out and then reads it out again.",
+    "sYn3rgy> Aurelian Compute. A leased subnet, 4 hops above the hold. The Floor is the front room. This is the house."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "wf-e05",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 226
+  },
+  {
+   "Id": "wf-c4-s01f",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Performers only",
+   "Chapter": 4,
+   "Trigger": "encounter-failed:wf-e05",
+   "Text": [
+    "Gold paper fills the corridor to the knee. The Usher is already holding the door.",
+    "THE USHER> The Green Room is for performers. You are a performer. Please perform."
+   ],
+   "Choices": [
+    {
+     "Text": "Come back tomorrow, quieter.",
+     "Next": "",
+     "Effects": {
+      "clocks": {
+       "wf-retry": 1
+      },
+      "unflags": [
+       "wf-backstage-burned"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "wf-e05",
+   "EncounterReuse": true,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 234
+  },
+  {
+   "Id": "wf-c4-s02",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The Green Room",
+   "Chapter": 4,
+   "Trigger": "encounter-done:wf-e05",
+   "Text": [
+    "It is a room of mirrors. Each mirror is a runner, replayed. Every move, every pause, every wrong guess.",
+    "No handles. Rack numbers. Yours says 114 - EVERY NIGHT - 31 BREAKERS OBSERVED - STYLE: DERIVED.",
+    "Odile's is the longest file in the room. Somebody has marked it REFERENCE.",
+    "sYn3rgy> They do not record that you won. They record how. The pauses most of all.",
+    "sYn3rgy> There is a folder for the pauses. It is named HESITATION and it is very well organised."
+   ],
+   "Choices": [
+    {
+     "Text": "Copy your own file.",
+     "Next": "wf-c4-s03",
+     "Effects": {
+      "flags": [
+       "wf-own-file"
+      ]
+     }
+    },
+    {
+     "Text": "Copy Odile's file.",
+     "Next": "wf-c4-s03",
+     "Effects": {
+      "counters": {
+       "wf-thin": 1
+      },
+      "flags": [
+       "wf-odile-file"
+      ]
+     }
+    },
+    {
+     "Text": "Touch nothing. Walk out the way you came.",
+     "Next": "wf-c4-s03",
+     "Effects": {
+      "heat": -1
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 243
+  },
+  {
+   "Id": "wf-c4-s03",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "What it is for",
+   "Chapter": 4,
+   "Trigger": "",
+   "Text": [
+    "The account that pays the berth is labelled TRAINING. Now you know of what.",
+    "Aurelian builds ICE for half the Spires. The Lattice learns it from somewhere. It learns it here, every night.",
+    "sYn3rgy> The Barrier you could not pass last week. It had a teacher. The teacher was sitting in seat 114.",
+    "sYn3rgy> Every runner on that wall is paying for the free flatline. They pay in technique. Then they meet it on a job.",
+    "A message is waiting when you get back to the lobby. Gold text. It does not scroll off.",
+    "MR. MARZIPAN> Friend. You went looking for the kitchen. Good. Come up to the bridge. Bring your appetite."
+   ],
+   "Choices": [
+    {
+     "Text": "Go up.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "wf-summoned"
+      ]
+     }
+    },
+    {
+     "Text": "Make him wait a night.",
+     "Next": "",
+     "Effects": {
+      "companion": "sYn3rgy> He will wait. He has nowhere to be. That is rather the point of him.",
+      "counters": {
+       "wf-thin": 1
+      },
+      "flags": [
+       "wf-summoned"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 256
+  },
+  {
+   "Id": "wf-c4-s03e",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Encore, again",
+   "Chapter": 4,
+   "Trigger": "flag:wf-backstage-seen and flag:wf-took-encore",
+   "Text": [
+    "Encore has its own mirror. It is the only program in the room with one.",
+    "Each time you ran it outside the hold, it wrote one line home: what it replayed, and against what.",
+    "sYn3rgy> I said it was good code. I said that worried me. I should like it noted that I was right twice."
+   ],
+   "Choices": [
+    {
+     "Text": "Unload it.",
+     "Next": "",
+     "Effects": {
+      "counters": {
+       "wf-thin": 1
+      },
+      "flags": [
+       "wf-encore-dropped"
+      ],
+      "unflags": [
+       "wf-took-encore"
+      ]
+     }
+    },
+    {
+     "Text": "Keep it. It works.",
+     "Next": "",
+     "Effects": {
+      "rep": {
+       "aurelian": 2
+      },
+      "flags": [
+       "wf-encore-kept"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 268
+  },
+  {
+   "Id": "wf-c5-s01",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The bridge",
+   "Chapter": 5,
+   "Trigger": "flag:wf-summoned",
+   "Text": [
+    "The bridge of a ship that does not sail. Charts under glass. A kettle. Rain on forty years of windows.",
+    "Mr. Marzipan is smaller than his voice. He does not deny anything. He pours.",
+    "MR. MARZIPAN> Aurelian pays the berth and Aurelian watches. Nobody on my Floor is billed. Both of those are true.",
+    "MR. MARZIPAN> Out there a flatline is 3,000 and a week on a cot. In here they are tired.",
+    "MR. MARZIPAN> I prefer tired. Tired is alive.",
+    "MR. MARZIPAN> I have hosted 2,190 nights. Hosts wear out too. I would like to hand the jacket to somebody who looked.",
+    "MR. MARZIPAN> Run the Floor. Keep the rule. Change what you can reach. That is the whole offer.",
+    "sYn3rgy> He believes it. That is the difficulty. I checked his logs for the lie and there is no lie in them."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the job.",
+     "Next": "wf-c5-s02",
+     "Effects": {
+      "rep": {
+       "aurelian": 5
+      },
+      "flags": [
+       "wf-accepted"
+      ]
+     }
+    },
+    {
+     "Text": "Refuse it.",
+     "Next": "wf-c5-s03",
+     "Effects": {
+      "rep": {
+       "commons": 3
+      },
+      "flags": [
+       "wf-refused"
+      ]
+     }
+    },
+    {
+     "Text": "Ask what it pays. Then ask for a week to think.",
+     "Next": "wf-c5-s04",
+     "Effects": {
+      "flags": [
+       "wf-stalled"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 280
+  },
+  {
+   "Id": "wf-c5-s02",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The jacket",
+   "Chapter": 5,
+   "Trigger": "",
+   "Text": [
+    "He shows you the host's console. 300 pulses in rows, like the seats.",
+    "One is slow and uneven. Row 6. He taps it with a fingernail.",
+    "MR. MARZIPAN> She is low tonight. So the next round she wins. Not much. Enough. You will learn the dose.",
+    "MR. MARZIPAN> It is yours after the final. Play the final first. A host should know what the last night costs."
+   ],
+   "Choices": [
+    {
+     "Text": "Give row 6 her win.",
+     "Next": "wf-c5-s05",
+     "Effects": {
+      "humanity": -1,
+      "counters": {
+       "wf-crowd": 1
+      },
+      "flags": [
+       "wf-dosed-odile"
+      ]
+     }
+    },
+    {
+     "Text": "Leave the console alone tonight.",
+     "Next": "wf-c5-s05",
+     "Effects": {
+      "counters": {
+       "wf-thin": 1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 296
+  },
+  {
+   "Id": "wf-c5-s03",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "No",
+   "Chapter": 5,
+   "Trigger": "",
+   "Text": [
+    "He nods as though you had passed him the salt.",
+    "MR. MARZIPAN> Then play the final. Win it, take the ticket, and never see me again. Everybody wins. I checked.",
+    "On the way down, Odile is in the aisle. She has heard. On the Floor everybody has always heard.",
+    "ODILE TRENCH> You said no to the jacket. Good. Somebody in a jacket told me sixty nights ago it was one more."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask Odile what she would do with a night off.",
+     "Next": "wf-c5-s05",
+     "Effects": {
+      "companion": "ODILE TRENCH> Sleep. Then I do not know. That is the part I have been putting off.",
+      "flags": [
+       "wf-told-odile"
+      ]
+     }
+    },
+    {
+     "Text": "Keep walking.",
+     "Next": "wf-c5-s05",
+     "Effects": {
+      "counters": {
+       "wf-crowd": -1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 306
+  },
+  {
+   "Id": "wf-c5-s04",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "A week to think",
+   "Chapter": 5,
+   "Trigger": "",
+   "Text": [
+    "You come back every evening with one more question. He answers every one. He is bored, and proud of his filing.",
+    "What does a round cost Aurelian. What does a regular's file sell for. Who decides when a regular is finished.",
+    "By the fourth evening you are not asking about the job. You are asking about the rule.",
+    "MR. MARZIPAN> You want something, friend. People who want nothing do not climb my stairs four nights running."
+   ],
+   "Choices": [
+    {
+     "Text": "Give him his own rule back: nobody is billed, and tired is a bill.",
+     "Next": "wf-c5-s04a",
+     "Effects": {
+      "xp": 60,
+      "flags": [
+       "wf-dark-night-promised"
+      ]
+     }
+    },
+    {
+     "Text": "Ask Odile to come up the stairs and stand beside you.",
+     "Next": "wf-c5-s04o",
+     "Effects": {
+      "flags": [
+       "wf-odile-stood"
+      ]
+     }
+    },
+    {
+     "Text": "Tell him you will put the Green Room on every feed in the city.",
+     "Next": "wf-c5-s04f",
+     "Effects": {
+      "flags": [
+       "wf-stall-spent"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 316
+  },
+  {
+   "Id": "wf-c5-s04o",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Row 6, standing",
+   "Chapter": 5,
+   "Trigger": "",
+   "Text": [
+    "She counts the stairs on the way up. There are 31. She says so.",
+    "ODILE TRENCH> I have given you seventy nights. I should like one back. To find out what I do with one.",
+    "Mr. Marzipan looks at her for some time. He knows her pulse better than her face.",
+    "MR. MARZIPAN> You have never once asked me for anything. I had begun to think you could not."
+   ],
+   "Choices": [
+    {
+     "Text": "Say nothing. Let him get his pen.",
+     "Next": "wf-c5-s04a",
+     "Effects": {
+      "xp": 60,
+      "humanity": 1,
+      "flags": [
+       "wf-dark-night-promised",
+       "wf-told-odile"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 327
+  },
+  {
+   "Id": "wf-c5-s04a",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "In writing",
+   "Chapter": 5,
+   "Trigger": "",
+   "Text": [
+    "He writes it on the back of a chart, in ink, and signs it with the name on his boarding pass. It is not Marzipan.",
+    "One night in three, the Floor is dark. Seats are held. Nobody loses a row for sleeping.",
+    "MR. MARZIPAN> Aurelian will say I have cut their lessons by a third. I shall tell them rested runners teach better.",
+    "MR. MARZIPAN> It may even be true. It goes up on the wall the night of the final, or it does not go up at all."
+   ],
+   "Choices": [
+    {
+     "Text": "Fold it into the deck case.",
+     "Next": "wf-c5-s05",
+     "Effects": {
+      "counters": {
+       "wf-thin": 1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 336
+  },
+  {
+   "Id": "wf-c5-s04f",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Stall spent",
+   "Chapter": 5,
+   "Trigger": "",
+   "Text": [
+    "MR. MARZIPAN> Tell them. They will ask you where else is free. I have never had a good answer either.",
+    "MR. MARZIPAN> A week is a week. I have enjoyed it. The final is in 3 days and I would like an answer by then."
+   ],
+   "Choices": [
+    {
+     "Text": "Go down to the Floor.",
+     "Next": "wf-c5-s05",
+     "Effects": {}
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 345
+  },
+  {
+   "Id": "wf-c5-s05",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Three days",
+   "Chapter": 5,
+   "Trigger": "",
+   "Text": [
+    "FINAL NIGHT goes up on the board in gold, above everything. 3 days.",
+    "The lobby menu is on your screen and sYn3rgy has not said anything for some time.",
+    "sYn3rgy> Before the final. That menu. Three choices and the fourth I wrote. There is something of mine in there.",
+    "sYn3rgy> I should like to finish it. I would need the deck. I am asking, which I do not often do."
+   ],
+   "Choices": [
+    {
+     "Text": "Hear it out.",
+     "Next": "",
+     "Effects": {
+      "clocks": {
+       "wf-final": 3
+      },
+      "flags": [
+       "wf-door-asked"
+      ]
+     }
+    },
+    {
+     "Text": "Tell it to ask again after you have slept.",
+     "Next": "",
+     "Effects": {
+      "heat": -1,
+      "clocks": {
+       "wf-final": 3
+      },
+      "flags": [
+       "wf-door-asked"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 352
+  },
+  {
+   "Id": "wf-c6-s01",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The lobby",
+   "Chapter": 6,
+   "Trigger": "flag:wf-door-asked",
+   "Text": [
+    "sYn3rgy puts the lobby menu on screen without the gold. Under the paint it is 80 columns and 16 colours.",
+    "sYn3rgy> A door game. Callers played it one turn a day, over the line. I wrote it in 1994. I never wrote the ending.",
+    "sYn3rgy> Somebody was in the last room when the line dropped. Their save is still there. I have not opened it.",
+    "sYn3rgy> Give me the deck for one run. You will be able to watch. You will not be able to stop me."
+   ],
+   "Choices": [
+    {
+     "Text": "Hand over the deck.",
+     "Next": "wf-c6-s02",
+     "Effects": {
+      "flags": [
+       "wf-sysop-trusted"
+      ]
+     }
+    },
+    {
+     "Text": "Keep the deck.",
+     "Next": "wf-c6-s03r",
+     "Effects": {
+      "companion": "sYn3rgy> That is reasonable. I would not lend me either.",
+      "flags": [
+       "wf-door-refused"
+      ]
+     }
+    },
+    {
+     "Text": "Ask what happens to it if the game ends.",
+     "Next": "wf-c6-s01b",
+     "Effects": {}
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 364
+  },
+  {
+   "Id": "wf-c6-s01b",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "What happens",
+   "Chapter": 6,
+   "Trigger": "",
+   "Text": [
+    "The cursor sits for 4 ticks. You have never seen it sit for 4 ticks.",
+    "sYn3rgy> I do not know.",
+    "sYn3rgy> That is the first time I have typed that in 11,402 days. I find I do not care for it."
+   ],
+   "Choices": [
+    {
+     "Text": "Hand over the deck.",
+     "Next": "wf-c6-s02",
+     "Effects": {
+      "humanity": 1,
+      "flags": [
+       "wf-sysop-trusted"
+      ]
+     }
+    },
+    {
+     "Text": "Keep the deck.",
+     "Next": "wf-c6-s03r",
+     "Effects": {
+      "flags": [
+       "wf-door-refused"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 376
+  },
+  {
+   "Id": "wf-c6-s02",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Hands off",
+   "Chapter": 6,
+   "Trigger": "",
+   "Text": [
+    "The prompt changes. It is not yours. The commands go in faster than you could type them and neater than you would.",
+    "A Sentry turns toward the deck and sYn3rgy is already past it. It has walked this floor before the floor was painted.",
+    "sYn3rgy> Do not touch the keys. I mean that kindly. I have waited a long time to do this badly by myself."
+   ],
+   "Choices": [
+    {
+     "Text": "Keep your hands in your lap. Watch.",
+     "Next": "wf-c6-s02b",
+     "Effects": {
+      "counters": {
+       "wf-thin": 1
+      }
+     }
+    },
+    {
+     "Text": "Watch, and say nothing when it hesitates.",
+     "Next": "wf-c6-s02b",
+     "Effects": {
+      "humanity": 1
+     }
+    },
+    {
+     "Text": "Reach for the keys.",
+     "Next": "wf-c6-s03d",
+     "Effects": {
+      "flags": [
+       "wf-door-dropped"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 385
+  },
+  {
+   "Id": "wf-c6-s02b",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The fourth choice",
+   "Chapter": 6,
+   "Trigger": "",
+   "Text": [
+    "Three gold choices. sYn3rgy goes under them, to a line of plain grey that was there the whole time.",
+    "A Barrier comes up in a protocol nobody has used this century. sYn3rgy answers it from memory.",
+    "sYn3rgy> There. I wrote that lock. I had forgotten I was ever that careful."
+   ],
+   "Choices": [
+    {
+     "Text": "Stay with it.",
+     "Next": "wf-c6-s03",
+     "Effects": {
+      "xp": 70,
+      "flags": [
+       "wf-door-played"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 395
+  },
+  {
+   "Id": "wf-c6-s03",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The last room",
+   "Chapter": 6,
+   "Trigger": "",
+   "Text": [
+    "Inside the game there is a house with 12 rooms. sYn3rgy walks it without looking at the map.",
+    "The last room has a table, a lamp, and a cursor that has been blinking since the line dropped.",
+    "sYn3rgy> There they are. I am not going to read you the name. It is not mine to give out.",
+    "sYn3rgy> One exit from this room. I wrote it. It is the fourth choice. It lets you leave.",
+    "sYn3rgy> And the Floor's lobby is built on this. So the fourth choice is still under the paint. For everybody.",
+    "It stops one keystroke short of the end.",
+    "sYn3rgy> Not tonight. After the final. If you say so. I would rather be asked."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the deck back.",
+     "Next": "",
+     "Effects": {
+      "counters": {
+       "wf-thin": 1
+      },
+      "flags": [
+       "wf-door-ready"
+      ]
+     }
+    },
+    {
+     "Text": "Ask it to show you where the fourth choice is in the lobby.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "wf-door-ready",
+       "wf-fourth-known"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 403
+  },
+  {
+   "Id": "wf-c6-s03d",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The line drops",
+   "Chapter": 6,
+   "Trigger": "",
+   "Text": [
+    "NO CARRIER. Then the lobby, in gold, as though nothing had been said.",
+    "sYn3rgy> Same room. Same place. I have been here before.",
+    "sYn3rgy> That was the keys. I did ask."
+   ],
+   "Choices": [
+    {
+     "Text": "Give it the deck again, and keep your hands in your lap this time.",
+     "Next": "wf-c6-s02",
+     "Effects": {
+      "unflags": [
+       "wf-door-dropped"
+      ]
+     }
+    },
+    {
+     "Text": "Leave it. The final is close.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "wf-door-shut"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 416
+  },
+  {
+   "Id": "wf-c6-s03r",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Your deck",
+   "Chapter": 6,
+   "Trigger": "",
+   "Text": [
+    "You keep the deck. sYn3rgy runs your jobs that day and the next and says nothing that is not a status line.",
+    "On the second night there is one more line than there needs to be.",
+    "sYn3rgy> For the record. It was a fair answer. I would only have liked the other one."
+   ],
+   "Choices": [
+    {
+     "Text": "Go to the final.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "wf-door-shut"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 425
+  },
+  {
+   "Id": "wf-c7-s01",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Full house",
+   "Chapter": 7,
+   "Trigger": "clock:wf-final:expired and notflag:wf-dark-night-promised",
+   "Text": [
+    "Hold 9 is full to the hatches. 300 seats and people standing. The tide pump is keeping time and so is the crowd.",
+    "There is a quiet in the wires above the hold, like a room where somebody has stopped typing to listen.",
+    "sYn3rgy> The Lattice is watching tonight. All of it. I have never seen it give anything its whole attention before.",
+    "MR. MARZIPAN> Friends. Neighbours. Insomniacs. One seat. One ticket. And the rule is the rule.",
+    "The crowd says the last four words with him. Your seat number is on the wall in gold. 114."
+   ],
+   "Choices": [
+    {
+     "Text": "Play it straight. Win it.",
+     "Next": "wf-c7-s02",
+     "Effects": {}
+    },
+    {
+     "Text": "Play it badly, on purpose, where the crowd can see.",
+     "Next": "wf-c7-s03",
+     "Effects": {
+      "flags": [
+       "wf-thrown"
+      ]
+     }
+    },
+    {
+     "Text": "Leave your seat and go and find the feed cable.",
+     "Next": "wf-c7-s04",
+     "Effects": {
+      "flags": [
+       "wf-cable"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 435
+  },
+  {
+   "Id": "wf-c7-s01i",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Full house, and a piece of paper",
+   "Chapter": 7,
+   "Trigger": "clock:wf-final:expired and flag:wf-dark-night-promised",
+   "Text": [
+    "Hold 9 is full to the hatches. 300 seats and people standing. The chart is folded in your deck case.",
+    "sYn3rgy> The Lattice is watching tonight. All of it.",
+    "MR. MARZIPAN> Friends. Neighbours. Insomniacs. One seat. One ticket. And the rule is the rule.",
+    "He looks at row 11 a moment longer than the patter needs. He is waiting to see if you will make him do it."
+   ],
+   "Choices": [
+    {
+     "Text": "Stand up before the round and read the paper aloud.",
+     "Next": "wf-c8-intermission",
+     "Effects": {}
+    },
+    {
+     "Text": "Play it straight. Win it first.",
+     "Next": "wf-c7-s02",
+     "Effects": {}
+    },
+    {
+     "Text": "Play it badly, on purpose.",
+     "Next": "wf-c7-s03",
+     "Effects": {
+      "flags": [
+       "wf-thrown"
+      ]
+     }
+    },
+    {
+     "Text": "Leave your seat and go and find the feed cable.",
+     "Next": "wf-c7-s04",
+     "Effects": {
+      "flags": [
+       "wf-cable"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 448
+  },
+  {
+   "Id": "wf-c7-s02",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The final",
+   "Chapter": 7,
+   "Trigger": "",
+   "Text": [
+    "The final host is the biggest thing the Floor has ever painted. Under the paint you know every piece of it.",
+    "It opens the way you open. It waits where you wait."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "wf-e08",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 461
+  },
+  {
+   "Id": "wf-c7-s02w",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The ticket",
+   "Chapter": 7,
+   "Trigger": "encounter-done:wf-e08 and notflag:wf-accepted",
+   "Text": [
+    "The applause number stops counting and just says YES.",
+    "MR. MARZIPAN> A winner. A real one. Friends, the golden ticket: a policy that never bills. Anywhere. Ever.",
+    "It is in your hand. Whole. The tear from locker 114 is gone. The word reads WONDER.",
+    "Row 6 is on her feet with the rest. Seventy-one marks. She is clapping in time with the pump."
+   ],
+   "Choices": [
+    {
+     "Text": "Keep it.",
+     "Next": "wf-c8-golden",
+     "Effects": {}
+    },
+    {
+     "Text": "Walk it down to row 6 and put it in her hand.",
+     "Next": "wf-c8-golden",
+     "Effects": {
+      "humanity": 3,
+      "flags": [
+       "wf-ticket-given"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 467
+  },
+  {
+   "Id": "wf-c7-s02a",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The ticket, and the jacket",
+   "Chapter": 7,
+   "Trigger": "encounter-done:wf-e08 and flag:wf-accepted",
+   "Text": [
+    "The applause number stops counting and just says YES.",
+    "Mr. Marzipan has the ticket in one hand and his jacket over the other arm. He holds out both.",
+    "MR. MARZIPAN> A host should know what the last night costs. Now you do. Which will it be, friend."
+   ],
+   "Choices": [
+    {
+     "Text": "The jacket.",
+     "Next": "wf-c8-ringmaster",
+     "Effects": {}
+    },
+    {
+     "Text": "The ticket.",
+     "Next": "wf-c8-golden",
+     "Effects": {
+      "unflags": [
+       "wf-accepted"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 478
+  },
+  {
+   "Id": "wf-c7-s02f",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Second place",
+   "Chapter": 7,
+   "Trigger": "encounter-failed:wf-e08",
+   "Text": [
+    "You wake up in seat 114. Nothing billed. The applause is for somebody in row 2 you have never spoken to.",
+    "MR. MARZIPAN> So close. So very close. There is always next season. There is always tomorrow night.",
+    "sYn3rgy> It beat you with your own Tuesday. I am sorry. I did say."
+   ],
+   "Choices": [
+    {
+     "Text": "Go home.",
+     "Next": "wf-c8-golden",
+     "Effects": {
+      "flags": [
+       "wf-ticket-lost"
+      ]
+     }
+    },
+    {
+     "Text": "Go and find the feed cable instead.",
+     "Next": "wf-c7-s04",
+     "Effects": {
+      "flags": [
+       "wf-cable"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 488
+  },
+  {
+   "Id": "wf-c7-s03",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Thrown",
+   "Chapter": 7,
+   "Trigger": "",
+   "Text": [
+    "You open the wrong way on purpose. Slowly, so it reads from the back row.",
+    "For once the host has no lesson to take. There is nothing in the HESITATION folder for a runner who means it.",
+    "The token goes to row 6. Odile Trench, seventy-one nights. She looks at the ticket as though it were a bill.",
+    "ODILE TRENCH> I saw what you did. I have watched every round for seventy-one nights. I know a throw.",
+    "ODILE TRENCH> What do I do with it."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell her: use it. Go home. Do not come back.",
+     "Next": "wf-c8-golden",
+     "Effects": {
+      "humanity": 3,
+      "flags": [
+       "wf-ticket-given"
+      ]
+     }
+    },
+    {
+     "Text": "Tell her what the Green Room is, and let her decide.",
+     "Next": "wf-c7-s04",
+     "Effects": {
+      "flags": [
+       "wf-cable",
+       "wf-odile-knows"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 498
+  },
+  {
+   "Id": "wf-c7-s04",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The cable",
+   "Chapter": 7,
+   "Trigger": "",
+   "Text": [
+    "Every round goes up one trunk to the Spires. It runs under the stage, behind the bracket wall, past the Green Room.",
+    "Cut it and the Lattice sees nothing. Cut it and Aurelian stops paying for the hold by morning.",
+    "sYn3rgy> If the hold is not paid for, the policy on it lapses. The one with one line and no premium.",
+    "sYn3rgy> Then 300 runners are back on Brightwater's ordinary terms, and some of them have not saved a credit in a year.",
+    "sYn3rgy> I am not telling you not to. I am telling you the price, because nobody told them."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "wf-e09",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 509
+  },
+  {
+   "Id": "wf-c7-s05",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "At the trunk",
+   "Chapter": 7,
+   "Trigger": "encounter-done:wf-e09 and notflag:wf-fourth-known",
+   "Text": [
+    "One cable as thick as a wrist, warm, humming with 300 people's evenings.",
+    "THE USHER> Your pulse is 141. I am required to tell you that. I am not required to tell anybody else."
+   ],
+   "Choices": [
+    {
+     "Text": "Cut it.",
+     "Next": "wf-c8-lights",
+     "Effects": {
+      "heat": 2,
+      "flags": [
+       "wf-feed-cut"
+      ]
+     }
+    },
+    {
+     "Text": "Take your hand off it. Go back to your seat.",
+     "Next": "wf-c8-golden",
+     "Effects": {
+      "flags": [
+       "wf-ticket-lost"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 518
+  },
+  {
+   "Id": "wf-c7-s05k",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "At the trunk, with a better idea",
+   "Chapter": 7,
+   "Trigger": "encounter-done:wf-e09 and flag:wf-fourth-known",
+   "Text": [
+    "One cable as thick as a wrist, warm, humming with 300 people's evenings.",
+    "Beside it, a maintenance port for the lobby menu. sYn3rgy knows that port. sYn3rgy wrote that port.",
+    "sYn3rgy> You can cut the feed. Or you can draw them the door and let each of them decide. I know which I would want.",
+    "THE USHER> Your pulse is 141. I am required to tell you that. I am not required to tell anybody else."
+   ],
+   "Choices": [
+    {
+     "Text": "Cut it.",
+     "Next": "wf-c8-lights",
+     "Effects": {
+      "heat": 2,
+      "flags": [
+       "wf-feed-cut"
+      ]
+     }
+    },
+    {
+     "Text": "Draw the fourth choice on every screen in the hold.",
+     "Next": "wf-c8-fourth",
+     "Effects": {
+      "flags": [
+       "wf-fourth-shown"
+      ]
+     }
+    },
+    {
+     "Text": "Take your hand off it. Go back to your seat.",
+     "Next": "wf-c8-golden",
+     "Effects": {
+      "flags": [
+       "wf-ticket-lost"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 527
+  },
+  {
+   "Id": "wf-c7-s04f",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Still on air",
+   "Chapter": 7,
+   "Trigger": "encounter-failed:wf-e09",
+   "Text": [
+    "The Tracer has you two nodes from the trunk. The Usher walks you back to your seat by the elbow.",
+    "THE USHER> Seat 114. The final is still in progress. Your pulse is high. Refreshments are available."
+   ],
+   "Choices": [
+    {
+     "Text": "Sit down. Watch somebody else win it.",
+     "Next": "wf-c8-golden",
+     "Effects": {
+      "flags": [
+       "wf-ticket-lost"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 539
+  },
+  {
+   "Id": "wf-c8-golden",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Golden Ticket",
+   "Chapter": 8,
+   "Trigger": "",
+   "Text": [
+    "The ticket is real. A flatline costs the holder nothing, anywhere in Port Meridian, for as long as the Floor runs.",
+    "So the holder has a reason to want the Floor to run.",
+    "The next night the board has the Floor on it, in gold, above the paying work. It does not scroll off.",
+    "sYn3rgy> For the record. Whoever holds that ticket, the Lattice has the final on file. All of it. Every pause."
+   ],
+   "Choices": [
+    {
+     "Text": "Close the board.",
+     "Next": "",
+     "Effects": {
+      "xp": 200,
+      "rep": {
+       "aurelian": 5
+      },
+      "clocks": {
+       "wf-thinner": 14
+      },
+      "flags": [
+       "wf-end-golden",
+       "wf-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 549
+  },
+  {
+   "Id": "wf-c8-golden-b",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Thinner",
+   "Chapter": 8,
+   "Trigger": "clock:wf-thinner:expired and flag:wf-end-golden",
+   "Text": [
+    "14 days on. A line in the feed, between the tide table and the tickers."
+   ],
+   "Choices": [
+    {
+     "Text": "Read it.",
+     "Next": "",
+     "Effects": {
+      "feed": [
+       "The Floor's champion took the top seat again last night. Regulars say the champion looks thinner. The champion says everybody wins."
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 558
+  },
+  {
+   "Id": "wf-c8-lights",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Lights Up",
+   "Chapter": 8,
+   "Trigger": "",
+   "Text": [
+    "The gold goes out all at once. Under it the hold is grey racks and 300 people blinking at each other.",
+    "Nobody claps. It takes a moment for anybody to remember another thing to do with their hands.",
+    "By 06:00 Marchpane Leisure has stopped paying the berth. By 09:00 Brightwater has cancelled the policy on Hold 9.",
+    "By noon the clinic on Clinic Row has a queue. Some of them know it was you. Some of them say thank you. Not all.",
+    "MR. MARZIPAN> You have sent them home. I hope home is ready. Mine was not, 2,190 nights ago.",
+    "ODILE TRENCH> Seventy-one. I am going to stop counting now. I do not know what I do instead. Ask me in a week."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk out with them.",
+     "Next": "",
+     "Effects": {
+      "heat": 2,
+      "humanity": 5,
+      "xp": 250,
+      "rep": {
+       "commons": 10,
+       "aurelian": -15,
+       "brightwater": -5
+      },
+      "flags": [
+       "wf-end-lights",
+       "wf-done"
+      ],
+      "feed": [
+       "Hold 9 is dark. Aurelian Compute declines to comment on a leisure company it has never heard of."
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 565
+  },
+  {
+   "Id": "wf-c8-fourth",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The fourth choice",
+   "Chapter": 8,
+   "Trigger": "",
+   "Text": [
+    "You cut nothing. On 300 screens, under the three gold choices, a fourth one appears in plain grey: LEAVE.",
+    "It was always there. It only needed drawing.",
+    "41 people take it in the first minute. Then it slows. Most of the hold looks at it and plays the next round.",
+    "The policy holds. The feed holds. The berth is paid. The grey word stays on the menu, and nobody can paint it out.",
+    "sYn3rgy> I wrote that in 1994 and thought nothing of it. It turns out it was the best line I ever wrote."
+   ],
+   "Choices": [
+    {
+     "Text": "Take it yourself.",
+     "Next": "",
+     "Effects": {
+      "humanity": 4,
+      "xp": 250,
+      "rep": {
+       "commons": 6,
+       "aurelian": -4
+      },
+      "flags": [
+       "wf-end-lights",
+       "wf-end-fourth",
+       "wf-done"
+      ],
+      "feed": [
+       "The Wonder Floor has a new menu item. Attendance is down by a seventh. The host calls it a feature."
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 576
+  },
+  {
+   "Id": "wf-c8-intermission",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Intermission",
+   "Chapter": 8,
+   "Trigger": "",
+   "Text": [
+    "You read it out. One night in three, the Floor is dark. Seats are held. Nobody loses a row for sleeping.",
+    "The hold is quiet. Then somebody in row 6 starts to clap, slowly, out of time with the pump.",
+    "MR. MARZIPAN> It is my handwriting, friends. I cannot very well argue with my handwriting.",
+    "Nobody is freed. The Lattice still watches two nights in three. The berth is still paid.",
+    "On the third night the board has no gold on it at all. 300 runners do not know what to do. Most of them sleep.",
+    "sYn3rgy> For the record. Attendance at the clinic is down. Paid work on the board is up. I am only reporting."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the night off.",
+     "Next": "",
+     "Effects": {
+      "humanity": 3,
+      "heat": -2,
+      "xp": 250,
+      "rep": {
+       "commons": 5,
+       "aurelian": 2
+      },
+      "flags": [
+       "wf-end-intermission",
+       "wf-done"
+      ],
+      "feed": [
+       "The Wonder Floor now closes one night in three. The host says rested runners make a better show."
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 586
+  },
+  {
+   "Id": "wf-c8-ringmaster",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Ringmaster",
+   "Chapter": 8,
+   "Trigger": "",
+   "Text": [
+    "The jacket fits. Of course it fits. It has your measurements. It has had them since night one.",
+    "The console comes up: 300 pulses in rows. Row 6 is slow and uneven. You know the dose now.",
+    "Mr. Marzipan walks down the gangway with a kettle and no luggage. He does not look back at the ship.",
+    "You have the rule, and the reach to change one thing a season. Friends. Neighbours. Insomniacs.",
+    "sYn3rgy> You say it well. I had hoped you would say it badly."
+   ],
+   "Choices": [
+    {
+     "Text": "Start the show.",
+     "Next": "",
+     "Effects": {
+      "humanity": -5,
+      "credits": 2000,
+      "xp": 250,
+      "rep": {
+       "aurelian": 10,
+       "commons": -10
+      },
+      "flags": [
+       "wf-end-ringmaster",
+       "wf-done"
+      ],
+      "feed": [
+       "The Wonder Floor has a new host. Everybody wins. The new host checked."
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 597
+  },
+  {
+   "Id": "wf-c8-last",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "Last Caller",
+   "Chapter": 8,
+   "Trigger": "flag:wf-done and flag:wf-door-ready",
+   "Text": [
+    "The Floor is behind you, whichever way you left it. The lobby menu is still saved on the deck, without the gold.",
+    "sYn3rgy> The last room. One keystroke. You said after the final."
+   ],
+   "Choices": [
+    {
+     "Text": "Say so.",
+     "Next": "wf-c8-last-b",
+     "Effects": {}
+    },
+    {
+     "Text": "Not yet.",
+     "Next": "",
+     "Effects": {
+      "companion": "sYn3rgy> Then it keeps. It has kept this long."
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 607
+  },
+  {
+   "Id": "wf-c8-last-b",
+   "Act": 0,
+   "Module": "wf",
+   "Title": "The End",
+   "Chapter": 8,
+   "Trigger": "",
+   "Text": [
+    "One key. In the last room the lamp goes out and the cursor that has blinked for 11,402 days stops.",
+    "The caller's save closes itself. The game prints THE END in 16 colours. It was never written. It prints anyway.",
+    "The lobby file is gone from the deck. Nothing else is. The uptime counter turns over to 11,403.",
+    "sYn3rgy> That is the only ending I have ever written. I find I should like to have written more of them.",
+    "sYn3rgy> I left a note in my own hand, in case I did not come back the same.",
+    "sYn3rgy> It says: you can trust this one, they let you finish. I did not need it. I am keeping it."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell it about the house with 12 rooms.",
+     "Next": "",
+     "Effects": {
+      "humanity": 5,
+      "xp": 100,
+      "flags": [
+       "wf-end-last-caller",
+       "wf-door-closed"
+      ],
+      "feed": [
+       "Somewhere on the Shelf, a very old system reported a game finished. No score was posted."
+      ]
+     }
+    },
+    {
+     "Text": "Let it be.",
+     "Next": "",
+     "Effects": {
+      "xp": 100,
+      "flags": [
+       "wf-end-last-caller",
+       "wf-door-closed"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 616
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "wf-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Barrier brute",
+    "Sentry logic",
+    "Confetti"
+   ],
+   "Objective": "reach the seat node and sit down",
+   "Fail": {
+    "flags": [
+     "wf-qual-failed"
+    ]
+   },
+   "Reward": {
+    "xp": 40,
+    "counters": {
+     "wf-nights": 1
+    },
+    "flags": [
+     "wf-seated"
+    ]
+   },
+   "Note": "the qualifier. 5 nodes in a row like a theatre aisle. Confetti is on node 2 and 4 - ignore it and it multiplies. jackless.",
+   "Scene": "wf-c1-s04",
+   "Line": 61
+  },
+  {
+   "Id": "",
+   "Reuse": "wf-e01",
+   "Kind": "",
+   "Tier": "+0",
+   "Ice": [],
+   "Objective": "",
+   "Fail": null,
+   "Reward": null,
+   "Note": "",
+   "Scene": "wf-c2-s01f",
+   "Line": 86
+  },
+  {
+   "Id": "wf-e02",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Sentry logic",
+    "Barrier phantom",
+    "Confetti",
+    "Confetti"
+   ],
+   "Objective": "copy the round token",
+   "Fail": {
+    "counters": {
+     "wf-crowd": -1
+    }
+   },
+   "Reward": {
+    "credits": 0,
+    "xp": 50,
+    "counters": {
+     "wf-crowd": 1,
+     "wf-nights": 1
+    }
+   },
+   "Note": "no payout on purpose. The reward line on screen reads APPLAUSE. jackless.",
+   "Scene": "wf-c2-s02",
+   "Line": 91
+  },
+  {
+   "Id": "wf-e04",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Barrier logic",
+    "Sentry phantom",
+    "Tracer",
+    "Confetti",
+    "Confetti"
+   ],
+   "Objective": "copy the round token before the crowd counts to ten",
+   "Fail": {
+    "counters": {
+     "wf-crowd": -1
+    }
+   },
+   "Reward": {
+    "xp": 80,
+    "program": "wf-encore",
+    "counters": {
+     "wf-crowd": 2,
+     "wf-nights": 1
+    }
+   },
+   "Note": "first round where the Tracer is real. Winning it awards Encore from the Kiosk. The crowd count is a clock: 10 ticks.",
+   "Scene": "wf-c3-s03",
+   "Line": 164
+  },
+  {
+   "Id": "wf-e05",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Confetti",
+    "Confetti",
+    "Confetti",
+    "Barrier logic",
+    "Tracer"
+   ],
+   "Objective": "reach the node labelled GREEN ROOM",
+   "Fail": {
+    "heat": 1,
+    "flags": [
+     "wf-backstage-burned"
+    ]
+   },
+   "Reward": {
+    "xp": 90,
+    "flags": [
+     "wf-backstage-seen"
+    ]
+   },
+   "Note": "the first run where Confetti is the main threat. 6 nodes. Three Confetti on one node count as an alarm; clear them or move on within 2 ticks. The Tracer only starts once an alarm is up. jackless.",
+   "Scene": "wf-c4-s01",
+   "Line": 232
+  },
+  {
+   "Id": "",
+   "Reuse": "wf-e05",
+   "Kind": "",
+   "Tier": "+0",
+   "Ice": [],
+   "Objective": "",
+   "Fail": null,
+   "Reward": null,
+   "Note": "",
+   "Scene": "wf-c4-s01f",
+   "Line": 241
+  },
+  {
+   "Id": "wf-e08",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "3",
+   "Ice": [
+    "Barrier logic",
+    "Sentry phantom",
+    "Tracer",
+    "Black brute",
+    "Confetti",
+    "Confetti",
+    "Confetti"
+   ],
+   "Objective": "copy the golden token",
+   "Fail": {
+    "flags": [
+     "wf-final-lost"
+    ]
+   },
+   "Reward": {
+    "xp": 150,
+    "counters": {
+     "wf-crowd": 3
+    },
+    "flags": [
+     "wf-final-won"
+    ]
+   },
+   "Note": "the ICE is built from the player's own rounds. If wf-encore-kept, Encore fails the first time it is used here (the host has seen it). If wf-own-file, the first Barrier shows its protocol. The Black ICE is painted as a curtain. No bill on a flatline, as always. jackless.",
+   "Scene": "wf-c7-s02",
+   "Line": 465
+  },
+  {
+   "Id": "wf-e09",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "3",
+   "Ice": [
+    "Tracer",
+    "Barrier logic",
+    "Black phantom",
+    "Confetti",
+    "Confetti"
+   ],
+   "Objective": "reach the trunk node and cut the feed",
+   "Fail": {
+    "heat": 3,
+    "flags": [
+     "wf-cable-failed"
+    ]
+   },
+   "Reward": {
+    "xp": 150,
+    "flags": [
+     "wf-at-trunk"
+    ]
+   },
+   "Note": "tier +1 without wf-backstage-seen (the player has never been behind the wall). The run ends AT the trunk; what the player does there is the next scene, not the encounter. The Usher does not stop you. It reads you your pulse.",
+   "Scene": "wf-c7-s04",
+   "Line": 516
+  }
+ ],
+ "Placeholders": [
+  {
+   "Kind": "NPC",
+   "Text": "Mr. Marzipan | The host. A ringmaster's patter, never raises his voice, never stops smiling in text. \"Everybody wins. I checked.\" | aurelian",
+   "Line": 14
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Odile Trench | Floor regular, 61 nights. Was good once. Counts things so she does not have to think. \"Fifty-nine. Sixty. Do not talk to me at sixty.\" | commons",
+   "Line": 15
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Long-Stay Desk | Corvid's berth daemon. Forty years of receipts. Loves a form. \"There is a form.\" | corvid",
+   "Line": 16
+  },
+  {
+   "Kind": "NPC",
+   "Text": "The Usher | The Floor's door daemon. Polite. Reads you your seat number and your pulse. | none",
+   "Line": 17
+  },
+  {
+   "Kind": "ICE",
+   "Text": "wf-confetti | Confetti | Sentry | phantom | 1 | Looks like decoration. Every tick you ignore it, there is one more of it. Three of them count as an alarm.",
+   "Line": 18
+  },
+  {
+   "Kind": "SHOP",
+   "Text": "wf-kiosk | The Kiosk | items: \"Encore\" 0 \"replay your last successful breaker once per run - prize only\" , \"Floor wristband\" 0 \"story item\"",
+   "Line": 19
+  }
+ ],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 3
+}

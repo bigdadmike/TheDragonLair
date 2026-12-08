@@ -1,0 +1,255 @@
+{
+ "Prefix": "crd",
+ "Title": "At Cost",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "crd-c1-s01",
+   "Act": 0,
+   "Module": "crd",
+   "Title": "The right patients",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "The man in the clean coat is at the clinic's side door, where he said he would be.",
+    "TOUT> At cost. Tonight. We do six a week. You are number six. There is a form.",
+    "sYn3rgy> At cost to whom. You asked that on the street. Ask it here."
+   ],
+   "Choices": [
+    {
+     "Text": "Sign the form.",
+     "Next": "crd-c1-s03",
+     "Effects": {
+      "flags": [
+       "crd-signed"
+      ]
+     }
+    },
+    {
+     "Text": "Read the form first.",
+     "Next": "crd-c1-s02",
+     "Effects": {
+      "xp": 5,
+      "flags": [
+       "crd-reading"
+      ]
+     }
+    },
+    {
+     "Text": "Walk.",
+     "Next": "crd-c1-s05",
+     "Effects": {
+      "humanity": 1,
+      "flags": [
+       "crd-walked",
+       "crd-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 19
+  },
+  {
+   "Id": "crd-c1-s02",
+   "Act": 0,
+   "Module": "crd",
+   "Title": "The form",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Page three, small print: the recipient consents to telemetry. The splice reports.",
+    "Brightwater's actuaries would like to know how fast you really are.",
+    "sYn3rgy> A reflex splice that phones home. The discount is you."
+   ],
+   "Choices": [
+    {
+     "Text": "Sign anyway. The chrome is good.",
+     "Next": "crd-c1-s03",
+     "Effects": {
+      "flags": [
+       "crd-signed",
+       "crd-knows"
+      ]
+     }
+    },
+    {
+     "Text": "Do not sign. Tell the next number five.",
+     "Next": "crd-c1-s04",
+     "Effects": {
+      "humanity": 2,
+      "rep": {
+       "brightwater": -3,
+       "washline": 3
+      },
+      "flags": [
+       "crd-warned"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 30
+  },
+  {
+   "Id": "crd-c1-s03",
+   "Act": 0,
+   "Module": "crd",
+   "Title": "Theatre two",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Theatre two has no window. The surgeon is good. You can tell because you do not remember it."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "crd-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 39
+  },
+  {
+   "Id": "crd-c1-s04",
+   "Act": 0,
+   "Module": "crd",
+   "Title": "Number five",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Number five is a Washline kid with the pump-crew cough. She reads page",
+    "three with her lips moving, then folds the form very small.",
+    "KID> Thanks. I will take the slow one."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk her out the front.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "flags": [
+       "crd-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 44
+  },
+  {
+   "Id": "crd-c1-s05",
+   "Act": 0,
+   "Module": "crd",
+   "Title": "Walk",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The side door shuts. Clinic Row goes on being bright. You are exactly as fast as you were."
+   ],
+   "Choices": [
+    {
+     "Text": "Fine.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 52
+  },
+  {
+   "Id": "crd-c1-s06",
+   "Act": 0,
+   "Module": "crd",
+   "Title": "Telemetry",
+   "Chapter": 0,
+   "Trigger": "encounter-done:crd-e01",
+   "Text": [
+    "You are faster. You can feel it in the stairs. Somewhere an actuary can feel it too.",
+    "sYn3rgy> It reports every forty ticks. I can see the packets. I cannot stop them. I can tell you when they go."
+   ],
+   "Choices": [
+    {
+     "Text": "Live with it.",
+     "Next": "",
+     "Effects": {
+      "rep": {
+       "brightwater": 4
+      },
+      "flags": [
+       "crd-done",
+       "crd-reports"
+      ]
+     }
+    },
+    {
+     "Text": "Have the reporting cut, later, somewhere cheaper.",
+     "Next": "",
+     "Effects": {
+      "credits": -600,
+      "humanity": -2,
+      "flags": [
+       "crd-done",
+       "crd-cut"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 58
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "crd-e01",
+   "Reuse": "",
+   "Kind": "chase",
+   "Tier": "1",
+   "Ice": [],
+   "Objective": "install the splice",
+   "Fail": {
+    "humanity": -4,
+    "flags": [
+     "crd-botched"
+    ]
+   },
+   "Reward": {
+    "implant": "imp-reflex",
+    "flags": [
+     "crd-spliced"
+    ]
+   },
+   "Note": "jackless; the encounter is the install itself - the chase is staying under while the splice takes; humanity cost per K6 applies on top, logged",
+   "Scene": "crd-c1-s03",
+   "Line": 42
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

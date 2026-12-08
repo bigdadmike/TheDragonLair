@@ -1,0 +1,307 @@
+[
+ {
+  "Id": "ev-dns",
+  "Text": "The Lattice is down across the Shelf. Every corp is blaming every other corp. Nobody can run anything today.",
+  "Weight": 3,
+  "Cond": "",
+  "Choices": [
+   {
+    "Text": "Take the day. (It was DNS.)",
+    "Effects": {
+     "heat": -2,
+     "xp": 10,
+     "companion": "sYn3rgy> It is always DNS. It was DNS in 1993."
+    }
+   }
+  ]
+ },
+ {
+  "Id": "ev-cert",
+  "Text": "A Corvid host let its certificate expire. For one day its Barriers are a tier weaker.",
+  "Weight": 3,
+  "Cond": "",
+  "Choices": [
+   {
+    "Text": "Noted.",
+    "Effects": {
+     "flags": [
+      "cert-day"
+     ],
+     "companion": "sYn3rgy> Someone forgot a calendar reminder. Bless them."
+    }
+   }
+  ]
+ },
+ {
+  "Id": "ev-pager",
+  "Text": "03:12. Marrow. 'Rush job. Double pay. Now.' You are awake anyway.",
+  "Weight": 4,
+  "Cond": "",
+  "Choices": [
+   {
+    "Text": "Take it: next job pays double, trace clock 10 shorter.",
+    "Effects": {
+     "flags": [
+      "rush-job"
+     ]
+    }
+   },
+   {
+    "Text": "Go back to sleep.",
+    "Effects": {
+     "humanity": 2,
+     "rep": {
+      "washline": -3
+     }
+    }
+   }
+  ]
+ },
+ {
+  "Id": "ev-raid",
+  "Text": "Tessellate sweeps your block. They do not have your door yet. They have the building.",
+  "Weight": 2,
+  "Cond": "heat>=8",
+  "Choices": [
+   {
+    "Text": "Bribe the landlord (300 cr).",
+    "Effects": {
+     "credits": -300,
+     "heat": -4
+    }
+   },
+   {
+    "Text": "Sit tight in the dark.",
+    "Effects": {
+     "heat": -1,
+     "humanity": -2
+    }
+   }
+  ]
+ },
+ {
+  "Id": "ev-vendor",
+  "Text": "A Washline fence has a QuietCrowbar that fell off a Tessellate van. 2,000, tonight only, no questions.",
+  "Weight": 2,
+  "Cond": "credits>=2000",
+  "Choices": [
+   {
+    "Text": "Buy it.",
+    "Effects": {
+     "credits": -2000,
+     "program": "brk-4",
+     "rep": {
+      "washline": 5
+     },
+     "heat": 1
+    }
+   },
+   {
+    "Text": "Too hot.",
+    "Effects": {}
+   }
+  ]
+ },
+ {
+  "Id": "ev-rival-tip",
+  "Text": "Halyard pings you: 'Exchange node rotates its Tracer at 02:00. Go then.' No charge. This time.",
+  "Weight": 3,
+  "Cond": "",
+  "Choices": [
+   {
+    "Text": "Thank them.",
+    "Effects": {
+     "rep": {
+      "commons": 4
+     },
+     "flags": [
+      "halyard-tip"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "Id": "ev-premium",
+  "Text": "Brightwater raises your premium 'in line with occupational exposure'.",
+  "Weight": 3,
+  "Cond": "insured",
+  "Choices": [
+   {
+    "Text": "Pay it.",
+    "Effects": {
+     "premium": 15
+    }
+   },
+   {
+    "Text": "Cancel the policy.",
+    "Effects": {
+     "insurance": "none",
+     "companion": "sYn3rgy> I would not have. But I am a file."
+    }
+   }
+  ]
+ },
+ {
+  "Id": "ev-reboot",
+  "Text": "Your deck hangs on boot. sYn3rgy suggests the traditional remedy.",
+  "Weight": 3,
+  "Cond": "",
+  "Choices": [
+   {
+    "Text": "Turn it off and on again.",
+    "Effects": {
+     "xp": 5,
+     "achievement": "reboot",
+     "companion": "sYn3rgy> Fixed. Do not tell anyone that worked."
+    }
+   }
+  ]
+ },
+ {
+  "Id": "ev-backup",
+  "Text": "You find a dead runner's backup deck in a flooded locker. The deck is scrap. The memory bank is not.",
+  "Weight": 1,
+  "Cond": "",
+  "Choices": [
+   {
+    "Text": "Salvage the memory (+1 memory).",
+    "Effects": {
+     "memory": 1,
+     "humanity": -2
+    }
+   }
+  ]
+ },
+ {
+  "Id": "ev-kid",
+  "Text": "A kid from the Wash wants to learn to run. They have a deck older than yours and a handle that is just their name.",
+  "Weight": 2,
+  "Cond": "",
+  "Choices": [
+   {
+    "Text": "Teach them to scan twice.",
+    "Effects": {
+     "humanity": 4,
+     "rep": {
+      "washline": 5
+     },
+     "xp": 15
+    }
+   },
+   {
+    "Text": "Tell them to go home.",
+    "Effects": {
+     "humanity": -1
+    }
+   }
+  ]
+ },
+ {
+  "Id": "ev-audit",
+  "Text": "Halvorsen-Kato flags your account. Too many good trades.",
+  "Weight": 2,
+  "Cond": "flag:osric-account",
+  "Choices": [
+   {
+    "Text": "Launder through Osric (10 percent of credits).",
+    "Effects": {
+     "creditspct": -10,
+     "heat": -2
+    }
+   },
+   {
+    "Text": "Let them look.",
+    "Effects": {
+     "heat": 3
+    }
+   }
+  ]
+ },
+ {
+  "Id": "ev-friday",
+  "Text": "It is Friday. Every corp has a change freeze, which means every sysop is at the pub.",
+  "Weight": 3,
+  "Cond": "day%7==5",
+  "Choices": [
+   {
+    "Text": "Deploy on a Friday: next job alarm penalty halved.",
+    "Effects": {
+     "flags": [
+      "friday-deploy"
+     ],
+     "achievement": "friday"
+    }
+   }
+  ]
+ },
+ {
+  "Id": "ev-copy-run",
+  "Text": "Someone ran your last route again tonight. Faster. The sysop logs call them by your handle.",
+  "Weight": 2,
+  "Cond": "act>=3",
+  "Choices": [
+   {
+    "Text": "Read the logs.",
+    "Effects": {
+     "heat": 1,
+     "xp": 20,
+     "companion": "sYn3rgy> Better than you by four ticks. Learn from yourself."
+    }
+   }
+  ]
+ },
+ {
+  "Id": "ev-oncall",
+  "Text": "You fall asleep at the deck. sYn3rgy runs a job for you. sYn3rgy is not insured.",
+  "Weight": 1,
+  "Cond": "flag:cold-to-sysop",
+  "Choices": [
+   {
+    "Text": "Check the damage.",
+    "Effects": {
+     "credits": 150,
+     "heat": 2,
+     "companion": "sYn3rgy> I did fine. Do not make a habit of it."
+    }
+   }
+  ]
+ },
+ {
+  "Id": "ev-legacy",
+  "Text": "A tier 1 system is still running an OS older than sYn3rgy. sYn3rgy has every hole in it on file.",
+  "Weight": 2,
+  "Cond": "",
+  "Choices": [
+   {
+    "Text": "Next tier 1 job: Barriers ignored.",
+    "Effects": {
+     "flags": [
+      "legacy-day"
+     ],
+     "companion": "sYn3rgy> Ah. Home."
+    }
+   }
+  ]
+ },
+ {
+  "Id": "ev-ex",
+  "Text": "A message from someone you used to know. Not about running. Just asking if you are eating.",
+  "Weight": 2,
+  "Cond": "",
+  "Choices": [
+   {
+    "Text": "Reply.",
+    "Effects": {
+     "humanity": 5
+    }
+   },
+   {
+    "Text": "Archive it.",
+    "Effects": {
+     "humanity": -2
+    }
+   }
+  ]
+ }
+]

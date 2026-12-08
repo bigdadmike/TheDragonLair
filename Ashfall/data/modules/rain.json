@@ -1,0 +1,4129 @@
+{
+ "Id": "rain",
+ "Title": "The Long Rain",
+ "Scenes": {
+  "rain-start": {
+   "Text": [
+    "The Hollow has changed since the Spire. Roofs are patched twice over, and rain barrels line every wall. The sky has an odd green tint at the edges, and the wind smells of wet metal. Folk talk low at the water tower. Doc Sallow waves you over from the clinic step, looking thinner and older. \"Good. You're back. We need to talk about what you did.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I ask about the seeds.",
+     "If": {
+      "flag": "spire-seeds-shared"
+     },
+     "Goto": "seeds-1",
+     "Do": {
+      "quest": {
+       "the-long-rain": "open"
+      }
+     }
+    },
+    {
+     "Text": "I ask about the Spire.",
+     "If": {
+      "flag": "spire-woken"
+     },
+     "Goto": "woken-1",
+     "Do": {
+      "quest": {
+       "the-long-rain": "open"
+      }
+     }
+    },
+    {
+     "Text": "I ask about Limewash Gate.",
+     "If": {
+      "flag": "spire-vane-deal"
+     },
+     "Goto": "vane-1",
+     "Do": {
+      "quest": {
+       "the-long-rain": "open"
+      }
+     }
+    },
+    {
+     "Text": "Ask Doc Sallow what's happening.",
+     "Goto": "seeds-1",
+     "Do": {
+      "quest": {
+       "the-long-rain": "open"
+      }
+     },
+     "If": {
+      "noflags": [
+       "spire-seeds-shared",
+       "spire-woken",
+       "spire-vane-deal"
+      ]
+     }
+    }
+   ]
+  },
+  "seeds-1": {
+   "Text": [
+    "Green shoots stand in every yard. Seed-Keeper wagons come through weekly, and the fields have never looked so good. But the word has travelled, and so have the hungry. Doc Sallow counts on her fingers. \"Forty new mouths this month. Strangers on the road, eyeing our granaries. And the first frost is early.\" She nods at the gate. \"Madda Wick says riders were seen.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I go and look at the road.",
+     "Goto": "seeds-2"
+    },
+    {
+     "Text": "I check the stores with Madda Wick.",
+     "Goto": "seeds-3"
+    }
+   ]
+  },
+  "seeds-2": {
+   "Text": [
+    "Out on the road, hoofprints circle the Hollow's fields. Many horses, a day old. Hobb Thistle, the elder, walks beside you with his bad leg. \"They came to see what we had,\" he says. \"They counted the wagons. They'll be back.\" A strange wind stirs the barley, and the sky above the hills is the color of old pond water."
+   ],
+   "Choices": [
+    {
+     "Text": "I read the tracks. They split up, to watch every gate.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "seeds-4",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I follow the prints into the scrub.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "seeds-4",
+      "Fail": "seeds-4",
+      "What": "follow the prints into the scrub",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I stay with Hobb, and watch the road.",
+     "Goto": "seeds-4"
+    }
+   ]
+  },
+  "seeds-3": {
+   "Text": [
+    "In the Lantern Inn cellar, Madda Wick shows the grain bins. They are full, and she hates it. \"Full bins make thieves bold,\" she says. \"I'd trade half for a wall.\" Her voice drops. \"A hungry winter is coming, and the whole region knows we have food. Seeds in every hand, you said. Well. Every hand wants ours.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I help her hide the best of it.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "seeds-4",
+      "Fail": "seeds-4",
+      "What": "help her hide the best of it",
+      "PassDo": {
+       "give": {
+        "Jerky": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "I promise her the Hollow will not stand alone.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "seeds-4",
+     "Do": {
+      "xp": 25,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "seeds-4": {
+   "Text": [
+    "At dusk the dust rises on the west road. A dozen raiders in scorched leather ride in, bold and laughing, banging on the fence rails. They have not come for blood yet. They have come for the barley. Their leader tips a cleaver at you. \"Hand it over, Hollow, and nobody bleeds.\" Behind them, the green sky flickers."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "emberblade",
+        2
+       ]
+      ],
+      "Win": "rain2-start",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I tell them what a bad bargain this is.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 13,
+      "Pass": "rain2-start",
+      "Fail": "rain2-start",
+      "What": "tell them what a bad bargain this is",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "woken-1": {
+   "Text": [
+    "The Spire is visible from the Hollow now, a white needle glowing blue at night. Folk do not like it. Doc Sallow shows you the strange thing in her clinic yard: a sentry drone, dented and humming, standing very still. \"It walked in from the east at dawn,\" she says. \"It asked for you by name. Then it stopped talking.\" The air is thick with green mist."
+   ],
+   "Choices": [
+    {
+     "Text": "I answer it, in the old signal, and wait.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "woken-2",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I ask Doc where the rain came from.",
+     "Goto": "woken-3"
+    }
+   ]
+  },
+  "woken-2": {
+   "Text": [
+    "The sentry's eye brightens at your signal. \"Greetings,\" it says, in a voice like a wind chime. \"The Spire is awake. It is calling its children home. Many walk. Many roll. Many are not friendly.\" A soft green drizzle begins to fall, and every drop hums. The sentry turns toward the Spire. \"It will want you at the Hollow, soon.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I ask what the Spire wants.",
+     "Goto": "woken-4",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I tell it to stand down.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "woken-4",
+      "Fail": "woken-4",
+      "What": "tell it to stand down",
+      "PassDo": {
+       "give": {
+        "Power cell": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "woken-3": {
+   "Text": [
+    "The rain is green. It falls soft and warm, and it ticks on the tin roofs like a Geiger. Doc Sallow holds out a hand, and the drops glow where they land. \"Three days now. The wells taste of copper.\" She looks up. \"The old folk had a name for a storm like this. The Long Rain. It does not stop, they said, until something is finished.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I taste a drop, and test the water.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 12,
+      "Pass": "woken-4",
+      "Fail": "woken-4",
+      "What": "taste a drop, and test the water",
+      "PassDo": {
+       "give": {
+        "Purge tab": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I reach into the green, and listen to what it says.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "woken-4",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "woken-4": {
+   "Text": [
+    "At night, the sentries come. Three old machines walk out of the green rain, joints creaking, eyes red. They stop at the Hollow's fence and do not cross it. Then one lifts an arm and speaks in Brother Tuning's voice, thin and far. \"It has heard you. It is coming. Be ready.\" The sentries turn. One of them raises its gun."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "rain2-start",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I step forward and rewrite its orders, one wire at a time.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rain2-start",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "vane-1": {
+   "Text": [
+    "Limewash Gate pennants stand over the Lantern Inn. A pale wagon waits by the well, and a guard in a bone-white coat checks every water bucket. Doc Sallow takes your arm. \"The Clean Line pays well,\" she mutters. \"But last week they turned a family away from the Hollow well. Said they carried the Glow. A child, with a cough.\" Her jaw is tight."
+   ],
+   "Choices": [
+    {
+     "Text": "I walk to the well, and see for myself.",
+     "Goto": "vane-2"
+    },
+    {
+     "Text": "I find Hobb Thistle, and ask what he has agreed to.",
+     "Goto": "vane-3"
+    }
+   ]
+  },
+  "vane-2": {
+   "Text": [
+    "At the well, a pale guard in a filter mask holds out a gray tag on a string. A mother and boy stand shaking by the rope. The boy coughs. The guard speaks politely, as if reading a card. \"Clean or not clean, friend. The Line must be sure.\" Green rain begins to fall on all their heads, and the tag turns a sickly color."
+   ],
+   "Choices": [
+    {
+     "Text": "I stand between the guard and the boy, and wait.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "vane-4",
+     "Do": {
+      "xp": 25,
+      "rep": {
+       "pure-human-enclave": -1
+      }
+     }
+    },
+    {
+     "Text": "I talk the guard down, softly, and ask for the child's water.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 13,
+      "Pass": "vane-4",
+      "Fail": "vane-4",
+      "What": "talk the guard down, softly, and ask",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I look the other way.",
+     "Goto": "vane-4"
+    }
+   ],
+   "Glow": 1
+  },
+  "vane-3": {
+   "Text": [
+    "Hobb Thistle sits in the cold hearth of the elder's hall. \"Half the vault bought us a wall, and a patrol,\" he says. \"I did not think what a wall costs.\" He rubs his leg. \"Now the Clean Line keeps the gate. They stopped two merchants last night. And Assessor Copley says the green rain is a sickness of the unclean.\" He laughs, sadly."
+   ],
+   "Choices": [
+    {
+     "Text": "I ask what Copley wants now.",
+     "Goto": "vane-4",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I tell him it is time to take back the gate.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 13,
+      "Pass": "vane-4",
+      "Fail": "vane-4",
+      "What": "tell him it is time to take back",
+      "PassDo": {
+       "rep": {
+        "pure-human-enclave": -1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "vane-4": {
+   "Text": [
+    "The Clean Line has come in force. Twenty palewardens ring the Hollow's gate in bone-white coats, hooked staffs raised. Assessor Copley stands at the front, smiling and sorry. \"A hard storm is coming,\" he says. \"The Hollow must be cleansed. Close the gate to all who are not whole. For safety.\" His guards step forward, hooks ready."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "palewarden",
+        2
+       ]
+      ],
+      "Win": "rain2-start",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I stand in front of the gate, and ask Copley to wait one hour.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "rain2-start",
+      "Fail": "rain2-start",
+      "What": "stand in front of the gate, and ask",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "hollow-siege": {
+   "Text": [
+    "The green rain falls harder. Past the east fence, a vast shape grinds out of the storm: a stormcrawler, an old weather engine, treads black with mud, dishes crackling with lightning. Around it, in the gloom, stand banners of every kind. Raiders, pale guards, pilgrims, strangers. All want the Hollow. Doc Sallow takes your arm. \"We have an hour,\" she says. \"Who do we have?\""
+   ],
+   "Choices": [
+    {
+     "Text": "I ring the old bell, and send out the call.",
+     "Goto": "rally-a"
+    },
+    {
+     "Text": "I take the wall, and count what we have.",
+     "Goto": "rally-a"
+    }
+   ],
+   "Glow": 2
+  },
+  "rally-a": {
+   "Text": [
+    "The bell rolls out over the green rain. At first nothing answers. Then, from the west, a line of wagons comes through the mist, canvas patched with leaves. Sorrel Tillow's voice carries on the wind. And from the south, a low hum, the song of the Church. Some friends are near. Who will come?"
+   ],
+   "Choices": [
+    {
+     "Text": "The Seed-Keepers' wagons roll in.",
+     "If": {
+      "rep": "seed-keepers",
+      "min": 3
+     },
+     "Goto": "rally-b",
+     "Do": {
+      "give": {
+       "Seeds": 2,
+       "Healing herbs": 2
+      },
+      "rep": {
+       "seed-keepers": 2
+      }
+     }
+    },
+    {
+     "Text": "Brother Tuning's pilgrims come singing.",
+     "If": {
+      "rep": "machine-cult",
+      "min": 3
+     },
+     "Goto": "rally-b",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 50,
+      "rep": {
+       "machine-cult": 2
+      }
+     }
+    },
+    {
+     "Text": "I wait, and trust what comes.",
+     "Goto": "rally-b"
+    }
+   ]
+  },
+  "rally-b": {
+   "Text": [
+    "The mist thickens, and the sound of hooves rolls close. A war-horn cuts the air, rough and proud. Marda Kell of the Ember Clans sits her horse at the fence line, with a score of fighters behind her. Behind them, wagon wheels rattle, and bright flags show an open hand. The old loyalties are gathering, one by one."
+   ],
+   "Choices": [
+    {
+     "Text": "Marda Kell salutes, and the Ember Clans take the north wall.",
+     "If": {
+      "rep": "raider-clans",
+      "min": 3
+     },
+     "Goto": "rally-c",
+     "Do": {
+      "give": {
+       "Ammo": 3
+      },
+      "xp": 50,
+      "rep": {
+       "raider-clans": 2
+      }
+     }
+    },
+    {
+     "Text": "The Open Hand caravan unloads crates of goods at my feet.",
+     "If": {
+      "rep": "free-traders-league",
+      "min": 3
+     },
+     "Goto": "rally-c",
+     "Do": {
+      "give": {
+       "Scrap": 3,
+       "Water": 2
+      },
+      "rep": {
+       "free-traders-league": 2
+      }
+     }
+    },
+    {
+     "Text": "I raise a hand to whoever is out there.",
+     "Goto": "rally-c"
+    }
+   ]
+  },
+  "rally-c": {
+   "Text": [
+    "Last, from the gates of Limewash Gate, a single wagon, very clean, rolls in. A cold-faced healer in a white coat steps down with a case of Purge tabs. Not everyone with the Clean Line stands with Copley. Doc Sallow's hands shake as she takes the case, and she says nothing. The storm is almost on the fence. It is time to ready the wall."
+   ],
+   "Choices": [
+    {
+     "Text": "A Limewash Gate healer opens her case, and lays out Purge tabs.",
+     "If": {
+      "rep": "pure-human-enclave",
+      "min": 3
+     },
+     "Goto": "rally-tamsin",
+     "Do": {
+      "give": {
+       "Purge tab": 3
+      },
+      "xp": 50,
+      "rep": {
+       "pure-human-enclave": 2
+      }
+     }
+    },
+    {
+     "Text": "I thank them all, and turn to my own people.",
+     "Goto": "rally-tamsin"
+    }
+   ]
+  },
+  "rally-tamsin": {
+   "Text": [
+    "Tamsin finds you on the wall, rain beading on her hood. She does not smile, but her hand is steady on her bow. \"I have followed you into worse,\" she says, \"I think. Maybe not worse.\" She hands you an arrow, bright with scrap tape. \"This one is for the big thing. I want to be on the wall when it falls. Not behind it.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I take the arrow, and clap her shoulder.",
+     "Goto": "rally-cog",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Ammo": 2
+      }
+     }
+    },
+    {
+     "Text": "I show her the one blind spot on the crawler's side, where she can shoot.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "rally-cog",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "rally-cog": {
+   "Text": [
+    "Cog rolls up on its small wheels, lights flickering. Its voice is small. \"Cog is scared,\" it says. \"Cog read the crawler's markings. Old Number Seven. A weather engine. Its brain is in the roof. There is a panel. Cog can open it, if someone covers Cog.\" A pause. \"Cog is still scared. Cog will do it anyway.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I promise to cover it.",
+     "Goto": "gate-fight",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Power cell": 1
+      }
+     }
+    },
+    {
+     "Text": "I take the panel code from Cog, and plan the opening.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "gate-fight",
+     "Do": {
+      "xp": 75
+     }
+    }
+   ]
+  },
+  "gate-fight": {
+   "Text": [
+    "The east gate shudders. The first wave hits the fence: rusthounds sprinting out of the green, a grinning raider pack behind them, the storm roaring overhead. Hobb Thistle's militia hold the line behind you, shaking but standing. Doc Sallow slings a bag of Stims over her shoulder. \"Ready,\" she says, and the rain stops for one breath."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "rusthound",
+        2
+       ],
+       [
+        "emberblade",
+        1
+       ]
+      ],
+      "Win": "rain4-start",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 100
+      }
+     }
+    },
+    {
+     "Text": "I howl, loud and clear, and the hounds hesitate.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rain4-start",
+     "Do": {
+      "xp": 100
+     }
+    },
+    {
+     "Text": "I hold the gate, step by step, and drive them back.",
+     "If": {
+      "role": "warden"
+     },
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "rain4-start",
+      "Fail": "rain4-start",
+      "What": "hold the gate, step by step",
+      "PassDo": {
+       "xp": 100
+      }
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "storm-eye": {
+   "Text": [
+    "The crawler stops at the gate. Its guns swing, crackling, and the green rain falls in sheets. A voice booms from its roof, old and kind, machine-warm, the same polite voice from the vault. \"State your authority.\" Lightning arcs to a wall and the wall explodes. Everyone looks at you. You have one chance to end this with a sharp mind or a strong arm."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "stormcrawler",
+        1
+       ]
+      ],
+      "Win": "finale-after",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 300
+      }
+     }
+    },
+    {
+     "Text": "I climb the wall, and speak to the engine and the host.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "storm-speak"
+    },
+    {
+     "Text": "I run to Cog's panel and turn the storm.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "storm-turn"
+    }
+   ],
+   "Glow": 3
+  },
+  "storm-speak": {
+   "Text": [
+    "You stand on the wall with the rain in your face, and you speak. You tell the host the Hollow is just a town, and its people are just people. You tell the crawler's old voice that the war it was built for ended a hundred years ago. The guns stop. Out in the green, a dozen banners lower, one by one. It is a long, strange silence."
+   ],
+   "Choices": [
+    {
+     "Text": "I hold my ground, and ask the machine to stand down.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 16,
+      "Pass": "finale-after",
+      "Fail": "storm-eye",
+      "What": "hold your ground, and ask the machine",
+      "PassDo": {
+       "xp": 400,
+       "rep": {
+        "free-traders-league": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "I touch the crawler's mind, and add my voice to my words.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "finale-after",
+     "Do": {
+      "xp": 400
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "storm-turn": {
+   "Text": [
+    "Cog opens the roof panel, shaking, and you drop into a cave of old wires and humming glass. The weather engine's brain is a cube of white crystal. It sings in your hands. You find the dial that turns the storm, and a button that says Stop. Lightning dances overhead. You hold the cube, and your friends hold the wall. Turn it."
+   ],
+   "Choices": [
+    {
+     "Text": "I rewire the storm engine, and turn the Long Rain back.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "finale-after",
+     "Do": {
+      "xp": 400
+     }
+    },
+    {
+     "Text": "I fumble the dial, and hope.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 15,
+      "Pass": "finale-after",
+      "Fail": "storm-eye",
+      "What": "fumble the dial, and hope",
+      "PassDo": {
+       "xp": 300
+      }
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "finale-after": {
+   "Text": [
+    "The green sky breaks. Pale light slides through the clouds, and for the first time in weeks, the rain stops. The crawler is silent, and the host in the mist goes quiet. Folk crawl out of cellars and look up. Doc Sallow sits down in the mud and laughs and weeps. Tamsin and Cog stand beside you. The Hollow is still there."
+   ],
+   "Choices": [
+    {
+     "Text": "I help carry the wounded to the clinic.",
+     "Goto": "epi-hollow",
+     "Do": {
+      "xp": 100
+     }
+    },
+    {
+     "Text": "I sit in the mud with Doc, and breathe.",
+     "Goto": "epi-hollow",
+     "Do": {
+      "xp": 100
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "epi-hollow": {
+   "Text": [
+    "In the weeks after, Cinder Hollow rebuilds. The walls are patched with crawler plate. Madda Wick opens the Lantern Inn to all, and hangs the old bell over the door. Hobb Thistle gives a long speech, and nobody remembers it. Tamsin takes the east wall. Cog sits on the roof at night, watching the stars. Folk say the Hollow is not a small place anymore."
+   ],
+   "Choices": [
+    {
+     "Text": "I look out over the repaired town, and wonder about the wider world.",
+     "Goto": "epi-world"
+    }
+   ]
+  },
+  "epi-world": {
+   "Text": [
+    "The world beyond the Hollow is changing, too. News flies on wagon wheels and clever tongues. Every faction has a story about what happened here, and a different name for you. Some roads are safer. Some are not. The old world is quieter, and the new one is only just getting started. What it becomes depends on what you did at the Spire, long ago."
+   ],
+   "Choices": [
+    {
+     "Text": "I think about the seeds.",
+     "If": {
+      "flag": "spire-seeds-shared"
+     },
+     "Goto": "epi-seeds"
+    },
+    {
+     "Text": "I think about the Spire.",
+     "If": {
+      "flag": "spire-woken"
+     },
+     "Goto": "epi-woken"
+    },
+    {
+     "Text": "I think about the deal.",
+     "If": {
+      "flag": "spire-vane-deal"
+     },
+     "Goto": "epi-vane"
+    }
+   ]
+  },
+  "epi-seeds": {
+   "Text": [
+    "Seeds grow in every hand, and every hand learns to guard them. The hungry winter ends, and the next spring is green from the hills to the glass road. There are still raiders, and still hard roads. But a child in Cinder Hollow plants a silver tree behind the water tower, and no one tells him he cannot. In ten years, it bears fruit."
+   ],
+   "Choices": [
+    {
+     "Text": "I watch the silver tree, and smile.",
+     "Goto": "the-end"
+    }
+   ]
+  },
+  "epi-woken": {
+   "Text": [
+    "The Spire sings every night, a low blue note across the plain. Machines come and go from the Hollow, some friendly, some curious, some strange. The Church of the Last Signal builds a house at the edge of town, and Cog is welcome there. The old world is awake, and slowly, it is learning what a new one is for. It listens. It waits."
+   ],
+   "Choices": [
+    {
+     "Text": "I listen to the Spire's song, and nod.",
+     "Goto": "the-end"
+    }
+   ]
+  },
+  "epi-vane": {
+   "Text": [
+    "The Clean Line holds its walls, but the walls grow lower with each season. Copley is quietly replaced. Syndic Vane writes to the Hollow, short and careful, and the first Limewash Gate caravans cross the well, hands open. It is not a warm peace, but it is a real one. A child with a cough is carried through the gate by two palewardens. Neither says a word."
+   ],
+   "Choices": [
+    {
+     "Text": "I watch the caravans come in, and let it be.",
+     "Goto": "the-end"
+    }
+   ]
+  },
+  "the-end": {
+   "Text": [
+    "You came out of a vault with nothing, and you walked an ash road to the end of the world. You made friends, and enemies, and a town that stands. The sun rises over Cinder Hollow, warm and plain. Somewhere a bell rings. Someone is making breakfast. The road is still there, and so are you. Well done, wanderer. Well done."
+   ],
+   "Choices": [
+    {
+     "Text": "Keep wandering. (The campaign is complete; you can keep playing in Cinder Hollow.)",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 500,
+      "flag": [
+       "campaign-complete"
+      ],
+      "quest": {
+       "the-long-rain": "done"
+      }
+     }
+    }
+   ]
+  },
+  "rain2-start": {
+   "Text": [
+    "The Long Rain has crept across the roads. Ditches brim, culverts choke, and the green cloud sits low on the hills. At the Hollow gate, Doc Sallow and Mayor Brannoch spread a map on a barrel lid. \"Three hopes,\" Doc says. \"Pike's barges on the river. Mother Cullet's glass wall. And Tallow Cross, which has gone quiet. Go fast. The roads won't last.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I go to the river, for Pike and his barges.",
+     "Goto": "rain2-ford",
+     "Do": {
+      "quest": {
+       "the-gathering-storm": "open"
+      }
+     }
+    },
+    {
+     "Text": "I go to the glass hills, for Mother Cullet.",
+     "Goto": "rain2-glass",
+     "Do": {
+      "quest": {
+       "the-gathering-storm": "open"
+      }
+     }
+    },
+    {
+     "Text": "I go to Tallow Cross, to see why it's quiet.",
+     "Goto": "rain2-tallow",
+     "Do": {
+      "quest": {
+       "the-gathering-storm": "open"
+      }
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "rain2-ford": {
+   "Text": [
+    "The river has eaten its banks. Pike's ferry rope hums like a plucked string, and brown water boils round the landing posts. Pike himself stands on his roof, shouting at the weather. \"Hollow! Good! I've nine barges and a bad temper. Get me a line across that current and I'll haul grain and people till my arms fall off.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I read the water for a safe crossing.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "rain2-barge",
+      "Fail": "rain2-cross",
+      "What": "read the water for a safe crossing",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I rig a pulley from the ferry rope and scrap.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rain2-barge",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I swim the line across myself.",
+     "Goto": "rain2-cross"
+    }
+   ],
+   "Glow": 1
+  },
+  "rain2-cross": {
+   "Text": [
+    "The current grabs you at once, cold and strong. Logs roll past like sleeping beasts. Somewhere in the brown, a floodrat paddles beside you, looking offended. You kick, you grab the rope, and the far post comes up fast. Pike whoops from his roof. \"Don't drown! I've only just met you!\""
+   ],
+   "Choices": [
+    {
+     "Text": "I haul myself out and tie off the line.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "rain2-barge",
+      "Fail": "rain2-barge",
+      "What": "haul myself out and tie off the line",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -4
+      }
+     }
+    },
+    {
+     "Text": "I follow my nose to the shallows, and let the river carry me.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rain2-barge",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rain2-barge": {
+   "Text": [
+    "The line holds. Pike's barges ride out one by one, low and heavy, with grain sacks stacked like loaves. Pike taps the tiller and grins. \"Nine barges, all yours. I'll bring the whole river to your gate if I have to. Tell your Mayor Pike keeps his word.\" He hands you a coil of good rope for the road."
+   ],
+   "Choices": [
+    {
+     "Text": "I thank him, and head back along the drowned road.",
+     "Goto": "rain2-washout",
+     "Do": {
+      "give": {
+       "Rope": 2
+      },
+      "flag": [
+       "rain2-barges"
+      ],
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "rain2-glass": {
+   "Text": [
+    "The glass hills ring in the rain, every spire singing a thin high note. Mother Cullet waits in her doorway, wrapped in a patched blanket the color of bottles. \"Rain on glass,\" she says. \"Pretty. Pretty till it pools. Come in, little Hollow, before you slip off the world.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I ask for her help.",
+     "Goto": "rain2-cullet"
+    },
+    {
+     "Text": "I listen to the song of the hills first.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rain2-kiln",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "rain2-cullet": {
+   "Text": [
+    "Cullet stirs a pot that smells of pepper and hot stone. \"My folk can make a wall,\" she says. \"Glass bricks, hot from the kiln. But a kiln wants fuel, and a wall wants hands. What are you offering that is worth more than my winter?\" Her eyes glint. She is enjoying this."
+   ],
+   "Choices": [
+    {
+     "Text": "I give my word, and the Hollow's.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "rain2-kiln",
+      "Fail": "rain2-kiln",
+      "What": "give your word, and the Hollow's",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I sit by her fire, and share my own supper.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rain2-kiln",
+     "Do": {
+      "xp": 25,
+      "give": {
+       "Jerky": 1
+      }
+     }
+    },
+    {
+     "Text": "I give her Scrap, for the kiln.",
+     "Goto": "rain2-kiln",
+     "Do": {
+      "take": {
+       "Scrap": 2
+      }
+     }
+    }
+   ]
+  },
+  "rain2-kiln": {
+   "Text": [
+    "The kiln roars. Cullet's grandchildren roll out amber bricks on a sledge, wrapped in wet sacking, steaming in the rain. \"Forty bricks,\" she says. \"Stack them tall, stack them true, and the wind will bend round them.\" She hands you a hot lump of slag. \"For luck. Burns, though.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I load the sledge and go.",
+     "Goto": "rain2-washout",
+     "Do": {
+      "give": {
+       "Scrap": 3
+      },
+      "flag": [
+       "rain2-glass"
+      ],
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rain2-tallow": {
+   "Text": [
+    "Tallow Cross sits under a flat grey sky, and no lamps burn. The crossroads is a lake. Chairs float in the Lantern Inn door. Shapes move on the rooftops, small and huddled. A dog barks somewhere, and a child's thin voice answers it. \"Is it the Hollow?\" someone calls. \"Please. Is it the Hollow?\""
+   ],
+   "Choices": [
+    {
+     "Text": "I wade in and answer.",
+     "Goto": "rain2-fall"
+    },
+    {
+     "Text": "I scout the rooftops first, quietly.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "rain2-fall",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "rain2-fall": {
+   "Text": [
+    "The town is falling. The dam upriver has failed, and water pours down the main street in slow brown sheets. Old walls lean. Families cling to roofs and bell towers, and a gang of floodrats is crowding the one dry loft. A woman waves a lamp. \"Help us down!\" she cries. \"We've nothing left but each other.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I fight off the rats.",
+     "Goto": "rain2-ratfight"
+    },
+    {
+     "Text": "I stand on the stair and hold it, so they can climb down.",
+     "If": {
+      "role": "warden"
+     },
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "rain2-lamp",
+      "Fail": "rain2-ratfight",
+      "What": "stand on the stair and hold it, so",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I call the folk to the bell tower, calm and loud.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "rain2-lamp",
+      "Fail": "rain2-ratfight",
+      "What": "call the folk to the bell tower, calm",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "rain2-ratfight": {
+   "Text": [
+    "The floodrats come in a rush, wet fur and yellow teeth. They are only hungry, and so is everyone. You plant your feet on the sodden planks and meet them. The families above go quiet and watch, and the old bell rocks gently in the wind."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "floodrat",
+        2
+       ]
+      ],
+      "Win": "rain2-lamp",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "rain2-lamp": {
+   "Text": [
+    "Safe at last, forty souls huddle in the dry loft. The lamp-woman is Luce Marrick, once keeper of the Cross. She counts heads with a shaking finger. \"Thirty-nine. Forty. There.\" She looks at you. \"We can't stay. The water will take the whole town by morning. Will the Hollow have us?\""
+   ],
+   "Choices": [
+    {
+     "Text": "Yes. All of you. Come with me.",
+     "Goto": "rain2-refugees",
+     "Do": {
+      "flag": [
+       "rain2-refugees"
+      ],
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I scan the building, and mark the safe route out.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rain2-refugees",
+     "Do": {
+      "xp": 25,
+      "flag": [
+       "rain2-refugees"
+      ]
+     }
+    }
+   ]
+  },
+  "rain2-refugees": {
+   "Text": [
+    "The refugees walk in a long line, wrapped in sacks and tarps. They carry what they can: a pot, a cat in a basket, a clock that no longer ticks. The rain keeps on. Someone coughs, someone sings, and a small girl holds the hem of your coat. Luce counts them again, as if she might lose one."
+   ],
+   "Choices": [
+    {
+     "Text": "I check on the sick.",
+     "Goto": "rain2-sick"
+    },
+    {
+     "Text": "I walk beside the small girl.",
+     "Goto": "rain2-child"
+    },
+    {
+     "Text": "I keep us moving, and find the road home.",
+     "Goto": "rain2-washout"
+    }
+   ]
+  },
+  "rain2-sick": {
+   "Text": [
+    "In a lean-to by the roadside, six folk shiver with fever and wet lungs. They need warmth, clean water, and someone who knows what to do. Luce watches you with both hands pressed to her mouth. \"They're good people,\" she says. \"They've never hurt anyone.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I treat them.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 12,
+      "Pass": "rain2-washout",
+      "Fail": "rain2-washout",
+      "What": "treat them",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Healing herbs": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I steady their breathing, and calm their fear.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rain2-washout",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I give them my own Water and warm blankets.",
+     "Goto": "rain2-washout",
+     "Do": {
+      "take": {
+       "Water": 2
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rain2-child": {
+   "Text": [
+    "The girl is called Robin-of-the-Cross, though she says it in one breath. She asks if the Hollow has a cat. She asks if the rain will stop. You don't lie. You say you don't know, but you will be there. She nods, very serious, and gives you her one treasure: a button, shaped like a star."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the button, and tuck it in my pocket.",
+     "Goto": "rain2-washout",
+     "Do": {
+      "xp": 25,
+      "flag": [
+       "rain2-star-button"
+      ]
+     }
+    }
+   ]
+  },
+  "rain2-washout": {
+   "Text": [
+    "The Ember Road has become a river. The old culvert is gone, and a wide brown gap cuts the way home. Beyond, the Hollow's lamps glow faint through the rain. You can wade, build, or find another path. Behind you, the line of wagons and weary feet is waiting. Nobody speaks. They are all watching you."
+   ],
+   "Choices": [
+    {
+     "Text": "I build a crossing from wagon planks and rope.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 13,
+      "Pass": "rain2-bridge",
+      "Fail": "rain2-convoy",
+      "What": "build a crossing from wagon planks",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I weld a quick bridge from scrap and sparks.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rain2-bridge",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I look for another path, along the ridge.",
+     "Goto": "rain2-convoy"
+    }
+   ],
+   "Glow": 1
+  },
+  "rain2-bridge": {
+   "Text": [
+    "The bridge is ugly. It sags in the middle and creaks in four languages. But it holds, and one by one the wagons and walkers cross, slow as a held breath. The little girl waves from the far end. When the last cart is over, the planks groan and slide quietly into the flood."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the lead, and go on.",
+     "Goto": "rain2-convoy",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rain2-convoy": {
+   "Text": [
+    "The ridge road is steep and slick. Halfway up, the wagon wheels spin, and the line stops. A rusthound pack circles at the tree line, half-drowned and furious, drawn by the smell of grain. Luce gathers the children behind a cart. \"Not now,\" she whispers. \"Please, not now.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "rusthound",
+        2
+       ]
+      ],
+      "Win": "rain2-roof",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I step forward, and speak to the hounds in their own tongue.",
+     "If": {
+      "origin": "beast"
+     },
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 12,
+      "Pass": "rain2-roof",
+      "Fail": "rain2-roof",
+      "What": "step forward, and speak to the hounds",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I drive the wagons through.",
+     "Check": {
+      "Skill": "Driving",
+      "Dc": 13,
+      "Pass": "rain2-roof",
+      "Fail": "rain2-roof",
+      "What": "drive the wagons through",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    }
+   ]
+  },
+  "rain2-roof": {
+   "Text": [
+    "Under a broken barn roof, the convoy stops to rest. Fires hiss and steam, and tin cups pass hand to hand. Someone tells a joke about floodrats, and the whole barn laughs, thin and relieved. For a moment, it is nearly warm. In the morning, the Hollow's walls will be in sight."
+   ],
+   "Choices": [
+    {
+     "Text": "I rest a while.",
+     "Rest": "long",
+     "Goto": "rain2-gate"
+    }
+   ]
+  },
+  "rain2-gate": {
+   "Text": [
+    "Dawn comes grey. The Hollow wall rises out of the mist, and guards wave from the tower. The refugees cry out. Doc Sallow runs down the road, her coat flapping, and counts heads with Luce in the middle of the mud. \"Forty-one,\" says Doc. \"Forty-one! Welcome. All of you. Come in out of the wet.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I help them in.",
+     "Goto": "rain2-count"
+    }
+   ]
+  },
+  "rain2-count": {
+   "Text": [
+    "Mayor Brannoch counts the haul on the town hall steps. Barges, bricks, or refugees, whatever you brought, it is more than the Hollow had. Hobb Thistle tallies the grain twice. Then he frowns. \"That's odd,\" he says. \"The north store's seal is broken. And the count is short by a third.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I go and look at the north store.",
+     "Goto": "rain2-clue"
+    },
+    {
+     "Text": "I tell the crowd to stay calm, and ask who held the key.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "rain2-clue",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rain2-clue": {
+   "Text": [
+    "Inside the north store, boot prints lead out the back, and a wet rope hangs from the sill. Someone has been moving sacks at night. On a barrel, a tin tag is stamped with a rain-warden's mark. The tag belongs to Dorrin Vess, keeper of the north gate, a quiet man you have never once heard complain."
+   ],
+   "Choices": [
+    {
+     "Text": "I find Dorrin and ask him plainly.",
+     "Goto": "rain2-face"
+    },
+    {
+     "Text": "I watch the north gate from the shadows, and wait.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "rain2-face",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I trace the broken seal, and the rope, to the gate latch.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rain2-face",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rain2-face": {
+   "Text": [
+    "Dorrin Vess sits on the wall with his hands between his knees. He does not run. \"They have my sister,\" he says. \"The Ember Clans took her in the spring. They told me to leave the north gate unbarred on the night of the storm. I sold three sacks of grain, and the key. I'm sorry. I'm so sorry.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I speak to him, and ask what he knows.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "rain2-mercy",
+      "Fail": "rain2-fight",
+      "What": "speak to him, and ask what he knows"
+     }
+    },
+    {
+     "Text": "I tell him I'll get his sister back, if he stands with us.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "rain2-mercy",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "raider-clans": 1
+      }
+     }
+    },
+    {
+     "Text": "I draw steel.",
+     "Goto": "rain2-fight"
+    }
+   ]
+  },
+  "rain2-fight": {
+   "Text": [
+    "Dorrin is not alone. Two clan scouts, hidden in the gatehouse, burst out as he stands. They mean to open the gate and signal the ridge. Dorrin cries out and stumbles back. The rain hammers on the tower roof. The Hollow's gate must hold."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "emberblade",
+        2
+       ]
+      ],
+      "Win": "rain2-mercy",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "rain2-mercy": {
+   "Text": [
+    "The scouts are down, or gone. Dorrin hands over the key, the tin tag, and the map of the clans' signals. The Mayor looks at him for a long, long moment. \"You'll stand watch,\" she says. \"Every night, where we can see you. And when this is done, we'll talk about your sister.\" Dorrin weeps openly. Nobody stops him."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the map, and keep it close.",
+     "Goto": "rain2-night",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 50,
+      "flag": [
+       "rain2-betrayal-known"
+      ]
+     }
+    }
+   ]
+  },
+  "rain2-night": {
+   "Text": [
+    "The last night before the storm is quiet. The refugees sleep in the Last Lamp, in the clinic, in the quarry sheds. Tamsin sharpens a quarrel by the fire. Cog hums low and sad. Outside, the green cloud gathers over the hills, bigger than any sky you have ever seen. It feels very close."
+   ],
+   "Choices": [
+    {
+     "Text": "I sit with my companions, and rest.",
+     "Rest": "long",
+     "Goto": "rain2-ready"
+    },
+    {
+     "Text": "I reach out, and feel the storm. It is awake.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rain2-ready",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rain2-ready": {
+   "Text": [
+    "By morning the walls are lined with stacked bricks and barrels. Pike's barges, if you won them, ride in the quarry lake. The refugees, shy but willing, carry sandbags beside the Hollow folk. Doc hands you a stim and a hard look. \"Whatever comes,\" she says, \"we came this far. Together.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I take my place on the wall.",
+     "Goto": "rain2-oath"
+    }
+   ]
+  },
+  "rain2-oath": {
+   "Text": [
+    "The mayor climbs the water tower and raises her fist. \"The Long Rain is coming,\" she calls, \"and so is whatever drives it. We are the Hollow. We are too stubborn to drown.\" A cheer goes up, ragged and strong. Far off, thunder rolls. On the road, the first dark shapes appear."
+   ],
+   "Choices": [
+    {
+     "Text": "I draw my weapon, and face the road.",
+     "Goto": "rain3-start",
+     "Do": {
+      "xp": 150
+     }
+    },
+    {
+     "Text": "I raise my voice, and answer the Mayor.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "rain3-start",
+     "Do": {
+      "xp": 150,
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "rain0-start": {
+   "Text": [
+    "The rain comes at noon. It is thin and silver, then green, then thick as paint. It hisses on the quarry stone. Folk run for porches and stand there, staring. A drop lands on your wrist and tingles like a held breath. Tamsin shakes her ears and sneezes. Cog holds out a palm and his green eye flickers. \"This is not water,\" he says. \"Or not only.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Look at the fields.",
+     "Goto": "rain0-fields"
+    },
+    {
+     "Text": "Check the well.",
+     "Goto": "rain0-well"
+    },
+    {
+     "Text": "Go to Doc Sallow's bus.",
+     "Goto": "rain0-sick"
+    }
+   ],
+   "Glow": 1
+  },
+  "rain0-fields": {
+   "Text": [
+    "The seed rows by the east wall were green at breakfast. Now the leaves curl and go the colour of old tea. Hobb Thistle kneels in the mud, turning a limp bean plant over in his hands. \"Nine days I babied these,\" he says. \"Nine days.\" Tamsin lays a paw on his shoulder. Beneath the soil, something pale and thread-fine is moving."
+   ],
+   "Choices": [
+    {
+     "Text": "Dig up a plant and study the roots.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "rain0-roots",
+      "Fail": "rain0-fields-lost",
+      "What": "dig up a plant and study the roots"
+     }
+    },
+    {
+     "Text": "Leave Hobb to his grief. Check the well.",
+     "Goto": "rain0-well"
+    },
+    {
+     "Text": "Go to the clinic.",
+     "Goto": "rain0-sick"
+    }
+   ],
+   "Glow": 1
+  },
+  "rain0-roots": {
+   "Text": [
+    "The roots are coated in a fine green film, like wet felt. It glows faintly when you cup your hands around it. You wrap a sample in a rag. The film is not rot. It is something that eats, and it is very patient. Hobb stares. \"That is not blight,\" he whispers. \"That is a mouth.\" You tuck the sample away for Doc."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the sample to Doc Sallow.",
+     "Goto": "rain0-sick",
+     "Do": {
+      "xp": 25,
+      "flag": [
+       "rain0-root-sample"
+      ]
+     }
+    }
+   ]
+  },
+  "rain0-fields-lost": {
+   "Text": [
+    "You dig, but the soil is cold slurry and the roots fall to mush in your fingers. All you learn is that it stinks of pennies and wet fur. Hobb gently takes the plant from you. \"It's all right,\" he says. \"Some things you cannot read.\" Behind him the whole row droops, one leaf at a time, as if bowing."
+   ],
+   "Choices": [
+    {
+     "Text": "Check the well.",
+     "Goto": "rain0-well"
+    },
+    {
+     "Text": "Go to the clinic.",
+     "Goto": "rain0-sick"
+    }
+   ]
+  },
+  "rain0-well": {
+   "Text": [
+    "The Hollow well sits in the square under a little tin roof. Folk have gathered round it with buckets. The water in the bucket on top is clear. The water beneath it is a pale, shining green, and it smells of lightning. A child pokes it with a stick. The stick comes out smooth and clean, with no bark left on it at all."
+   ],
+   "Choices": [
+    {
+     "Text": "Test the water.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "rain0-water-good",
+      "Fail": "rain0-water-bad",
+      "What": "test the water"
+     }
+    },
+    {
+     "Text": "Cog and I rig a filter from scrap.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "rain0-filter",
+      "Fail": "rain0-water-bad",
+      "What": "cog and I rig a filter from scrap"
+     }
+    },
+    {
+     "Text": "Warn everyone off the well.",
+     "Goto": "rain0-sick",
+     "Do": {
+      "flag": [
+       "rain0-well-warned"
+      ],
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "rain0-water-good": {
+   "Text": [
+    "You dip a strip of cloth and watch the green creep up the weave. It stops at a clean line. \"It is carrying something,\" you tell the crowd. \"Tiny and many. It floats, it doesn't dissolve.\" Cog nods. \"A swarm in a solution,\" he says. \"Boil it and it still swims.\" People step back from the bucket together, like a flock."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell Doc what you found.",
+     "Goto": "rain0-sick",
+     "Do": {
+      "xp": 25,
+      "flag": [
+       "rain0-well-read"
+      ]
+     }
+    }
+   ]
+  },
+  "rain0-water-bad": {
+   "Text": [
+    "You dip a rag and get nothing but green fingers. The crowd mutters. A woman scoops a cup anyway and drinks before you can stop her. She coughs, laughs nervously, and wipes her mouth. \"Tastes like a coin,\" she says. Her grin does not look quite right. You feel a cold knot settle under your ribs."
+   ],
+   "Choices": [
+    {
+     "Text": "Get her to Doc, now.",
+     "Goto": "rain0-sick",
+     "Do": {
+      "hp": -1
+     }
+    }
+   ]
+  },
+  "rain0-filter": {
+   "Text": [
+    "Cog hands you a bent pipe and a cup of charcoal. Together you stuff a sock with ash and gravel and wire it across a bucket. The first pour runs green. The second runs paler. The third runs clear. A cheer goes up. \"It works,\" Cog says in a surprised voice. \"Do not tell anyone I was surprised.\" Three buckets of clean water fill before the filter clogs."
+   ],
+   "Choices": [
+    {
+     "Text": "Carry the water to the clinic.",
+     "Goto": "rain0-sick",
+     "Do": {
+      "xp": 40,
+      "give": {
+       "Water": 3
+      },
+      "flag": [
+       "rain0-filter-built"
+      ]
+     }
+    }
+   ]
+  },
+  "rain0-sick": {
+   "Text": [
+    "The clinic bus is full. Doc Sallow moves down the aisle like a heron, one hand on each forehead. Folk who sipped the well water lie shivering, with faint green veins under their skin. \"Fever, cough, sparkles in the eyes,\" she says. \"No cure. I can ease it.\" She looks at you. \"I need hands. And I need to know what this is.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Help tend the sick.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 12,
+      "Pass": "rain0-nurse",
+      "Fail": "rain0-nurse-fail",
+      "What": "help tend the sick"
+     }
+    },
+    {
+     "Text": "Hand her the root sample.",
+     "If": {
+      "flag": "rain0-root-sample"
+     },
+     "Goto": "rain0-sample-doc"
+    },
+    {
+     "Text": "Doc, the council is calling. Come with me.",
+     "Goto": "rain0-hall"
+    }
+   ]
+  },
+  "rain0-nurse": {
+   "Text": [
+    "You work through the afternoon. Cold cloths, sips of boiled water, a lullaby for a frightened boy. By dusk, three fevers break. Doc dabs her eyes with a sleeve. \"You have good hands,\" she says. \"That is rarer than good aim.\" She presses a twist of herbs into your palm."
+   ],
+   "Choices": [
+    {
+     "Text": "Thank her and head to the hall.",
+     "Goto": "rain0-hall",
+     "Do": {
+      "xp": 40,
+      "give": {
+       "Healing herbs": 2
+      },
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "rain0-nurse-fail": {
+   "Text": [
+    "You mean well, but your hands shake and you spill more than you pour. Doc steers you gently aside. \"Fetch buckets,\" she says. \"Be useful where you are useful.\" You haul water for an hour. It is not glamorous. Even so, the boy with the fever smiles at you, once, through his teeth."
+   ],
+   "Choices": [
+    {
+     "Text": "Go to the hall.",
+     "Goto": "rain0-hall",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ]
+  },
+  "rain0-sample-doc": {
+   "Text": [
+    "Doc holds the rag to the lamp. The green film shivers. She is quiet a long time. \"Not a plant,\" she says. \"Not an animal. It is a made thing, and it is learning us.\" She seals it in a jar. \"It rides the rain. If we want it to stop, we find where the rain comes from. East. Past the quarry rim.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Take that to the council.",
+     "Goto": "rain0-hall",
+     "Do": {
+      "xp": 40,
+      "flag": [
+       "rain0-doc-warned"
+      ]
+     }
+    }
+   ]
+  },
+  "rain0-hall": {
+   "Text": [
+    "The council hall smells of wet wool and fear. Mayor Brannoch stands at the head table, hands flat. Sixty refugees crowd the back, damp and silent. A farmer jabs a finger at them. \"They brought it,\" he shouts. \"The sky followed them in!\" Half the room roars agreement. The other half roars back. Brannoch looks at you, tired. \"Anyone have sense?\""
+   ],
+   "Choices": [
+    {
+     "Text": "Stand up and calm the room.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "rain0-calm",
+      "Fail": "rain0-uproar",
+      "What": "stand up and calm the room"
+     }
+    },
+    {
+     "Text": "Reach out and feel for the room's fear.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rain0-psion"
+    },
+    {
+     "Text": "Shout the farmer down.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 13,
+      "Pass": "rain0-calm",
+      "Fail": "rain0-uproar",
+      "What": "shout the farmer down"
+     }
+    }
+   ]
+  },
+  "rain0-psion": {
+   "Text": [
+    "You close your eyes. The crowd's fear is a thick, hot noise. Underneath it runs another sound, thin and far off and not human. A hum, steady as a heartbeat, from the east. It is asking something, again and again. You cannot hear the words, but you know the shape. It is a question. It is lonely."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell the room what you heard.",
+     "Goto": "rain0-calm",
+     "Do": {
+      "xp": 40,
+      "flag": [
+       "rain0-psion-hum"
+      ]
+     }
+    }
+   ]
+  },
+  "rain0-uproar": {
+   "Text": [
+    "Your voice is lost in the din. A shove, a shout, and a bench goes over. Osgar, a hulking refugee, is dragged off his feet by two farmers. A knife flashes. Brannoch bangs the table with his mug until the tin dents. Then a toll thug in a stolen coat lunges for the nearest refugee child."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "rain0-calm",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Dive between them.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "rain0-calm",
+      "Fail": "rain0-calm",
+      "What": "dive between them",
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ]
+  },
+  "rain0-calm": {
+   "Text": [
+    "The shouting thins. In the quiet, an old woman among the refugees stands. \"We ran from this rain for ten days,\" she says. \"We did not bring it. We saw where it started.\" Heads turn. Brannoch sits down heavily. \"Then we do not blame,\" he says. \"We go and look. Who will carry the Hollow's question east?\""
+   ],
+   "Choices": [
+    {
+     "Text": "I will go.",
+     "Goto": "rain0-vote",
+     "Do": {
+      "xp": 30,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "Ask the old woman what she saw.",
+     "Goto": "rain0-elder"
+    }
+   ]
+  },
+  "rain0-elder": {
+   "Text": [
+    "Her name is Wessa Dunmark, and her hands shake as she draws in the dust. \"A hill,\" she says. \"East of the rim, three days. A tall thing, with a bowl at the top, pointed up. Green lights. The rain comes out of it like breath.\" A boy tugs her sleeve. \"It talked to me,\" he says. \"In the night. It said please.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Thank her. I will go.",
+     "Goto": "rain0-vote",
+     "Do": {
+      "quest": {
+       "first-rain": "open"
+      },
+      "flag": [
+       "rain0-elder-told"
+      ]
+     }
+    }
+   ]
+  },
+  "rain0-vote": {
+   "Text": [
+    "Brannoch raises a hand. The hall votes, and for once nobody is arguing. A small party goes east: you, Tamsin, Cog, and anyone you trust. Clem shoulders through the crowd with a pack. \"Prices are suspended,\" he mutters. \"For the length of this. Do not tell anyone I said so.\" He shoves jerky and a coil of rope at you."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the gear and go.",
+     "Goto": "rain0-prep",
+     "Do": {
+      "give": {
+       "Jerky": 2,
+       "Rope": 1
+      }
+     }
+    },
+    {
+     "Text": "Haggle him up. He is being nice.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "rain0-prep",
+      "Fail": "rain0-prep",
+      "What": "haggle him up. He is being nice",
+      "PassDo": {
+       "give": {
+        "Jerky": 2,
+        "Rope": 1,
+        "Ammo": 3
+       }
+      },
+      "FailDo": {
+       "give": {
+        "Jerky": 2,
+        "Rope": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "rain0-prep": {
+   "Text": [
+    "Dawn, and the rain has softened to a drizzle. Tamsin checks her crossbow. Cog tightens a bolt and mutters at the sky. Doc presses a flask into your hand. \"For the road,\" she says. \"If you start to glitter, drink.\" Folk line the road to wish you luck. Hobb Thistle gives you a green seed in a paper twist. \"For when it's over,\" he says."
+   ],
+   "Choices": [
+    {
+     "Text": "Set out east.",
+     "Goto": "rain0-road",
+     "Do": {
+      "give": {
+       "Water": 1,
+       "Seeds": 1
+      }
+     }
+    }
+   ]
+  },
+  "rain0-road": {
+   "Text": [
+    "The Ember Road east is a river of green mud. Grass lies flat, silvered. The air tastes of a licked battery. Past the quarry rim the hills open out, and a line of rusted thumb-shaped lumps stands along the road. One lifts its head. These were road drones, once. Now they wear moss like beards and hum in unison."
+   ],
+   "Choices": [
+    {
+     "Text": "Ready weapons.",
+     "Fight": {
+      "Foes": [
+       [
+        "rainhusk",
+        2
+       ]
+      ],
+      "Win": "rain0-after-husks",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Read their pattern and slip past.",
+     "If": {
+      "role": "rover"
+     },
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "rain0-after-husks",
+      "Fail": "rain0-after-husks",
+      "What": "read their pattern and slip past",
+      "PassDo": {
+       "xp": 30
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "rain0-after-husks": {
+   "Text": [
+    "The last husk folds with a sigh. Its chest plate pops open, and inside, wrapped in mossy wire, sits a little warm brick that hums. You lift it out. It pulses once, as if waving. Cog leans in. \"A warm black box,\" he breathes. \"Someone left that in a rusting tin. Gently, please.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Take the box and move on.",
+     "Goto": "rain0-ford",
+     "Do": {
+      "give": {
+       "Warm black box": 1
+      },
+      "xp": 30
+     }
+    },
+    {
+     "Text": "Pop the casing and look inside.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 14,
+      "Pass": "rain0-ford",
+      "Fail": "rain0-ford",
+      "What": "pop the casing and look inside",
+      "PassDo": {
+       "give": {
+        "Warm black box": 1,
+        "Power cell": 1
+       },
+       "xp": 50
+      },
+      "FailDo": {
+       "give": {
+        "Warm black box": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "rain0-ford": {
+   "Text": [
+    "A stream cuts across the road, swollen and green. The old stepping stones are slick under a skin of glowing algae. Tamsin eyes it. \"I could swim,\" she says, \"if I wanted to be sick for a week.\" Cog's feet are not built for wading. On the far bank, a rope hangs from a leaning pole."
+   ],
+   "Choices": [
+    {
+     "Text": "Cross the stones.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "rain0-wolves",
+      "Fail": "rain0-ford-wet",
+      "What": "cross the stones"
+     }
+    },
+    {
+     "Text": "Tie the rope and wade across.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 11,
+      "Pass": "rain0-wolves",
+      "Fail": "rain0-ford-wet",
+      "What": "tie the rope and wade across",
+      "PassDo": {
+       "xp": 20
+      }
+     }
+    },
+    {
+     "Text": "I am heavy. I walk the stream bed.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rain0-wolves",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "rain0-ford-wet": {
+   "Text": [
+    "You slip. Cold green water swallows you to the chest. You scramble out coughing, hair stuck with shining flecks. Tamsin hauls you up by the collar. \"Not a swimmer,\" she says, kindly. The skin on your arms tingles for an hour. You will need to dry out before it gets worse."
+   ],
+   "Choices": [
+    {
+     "Text": "Wring out and carry on.",
+     "Goto": "rain0-wolves",
+     "Do": {
+      "hp": -2
+     }
+    }
+   ]
+  },
+  "rain0-wolves": {
+   "Text": [
+    "The grass ahead is flat, then moving. Ashwolves, lean and ragged, drift out of the green mist with their eyes lit pale. The rain has addled them. They snarl, but they do not charge. They are shivering. The leader whines, a small lost sound. Tamsin's hackles rise, and then, strangely, fall."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "ashwolf",
+        2
+       ]
+      ],
+      "Win": "rain0-wolf-end",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Speak to them in the old way.",
+     "If": {
+      "origin": "beast"
+     },
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 13,
+      "Pass": "rain0-wolf-calm",
+      "Fail": "rain0-wolf-end",
+      "What": "speak to them in the old way",
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Throw jerky and back away slowly.",
+     "If": {
+      "role": "rover"
+     },
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 12,
+      "Pass": "rain0-wolf-calm",
+      "Fail": "rain0-wolf-end",
+      "What": "throw jerky and back away slowly"
+     }
+    }
+   ]
+  },
+  "rain0-wolf-calm": {
+   "Text": [
+    "The leader sits. The pack sits behind her. You offer jerky on a flat palm, and she takes it with great care. Something loosens in her. She noses your wrist, then leads the pack back into the mist. A last wolf lingers, looks east, and howls once, thin and sad. Tamsin bows her head. \"They know where it hurts,\" she says."
+   ],
+   "Choices": [
+    {
+     "Text": "Follow the way they pointed.",
+     "Goto": "rain0-hut",
+     "Do": {
+      "xp": 40,
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "rain0-wolf-end": {
+   "Text": [
+    "The wolves are gone, scattered or fallen. The grass is quiet. Tamsin cleans her bolt and says nothing for a while. Cog scans the horizon. \"Smoke,\" he says. \"A mile, maybe. A hut.\" You are wet through and aching. A roof, even a bad one, sounds like the best idea anyone has had all day."
+   ],
+   "Choices": [
+    {
+     "Text": "Head for the hut.",
+     "Goto": "rain0-hut",
+     "Do": {
+      "xp": 20
+     }
+    }
+   ]
+  },
+  "rain0-hut": {
+   "Text": [
+    "The hut is a roadside shrine, half sunk, its roof a patchwork of tin and tar. Someone left a stove, a kettle and a stack of dry kindling. It smells of old smoke and old kindness. You hang wet cloaks, boil water twice, and listen to the rain drum on the tin. Tamsin curls by the door. Cog whispers a lullaby to himself."
+   ],
+   "Choices": [
+    {
+     "Text": "Rest until morning.",
+     "Rest": "long",
+     "Goto": "rain0-morning",
+     "Do": {
+      "xp": 20
+     }
+    },
+    {
+     "Text": "Search the shelves first.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "rain0-morning",
+      "Fail": "rain0-morning",
+      "What": "search the shelves first",
+      "PassDo": {
+       "give": {
+        "Purge tab": 1,
+        "Stim": 1
+       }
+      }
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "rain0-morning": {
+   "Text": [
+    "Grey light. The rain has thinned to mist. Beyond the hut the land climbs to a ridge, and on the ridge stands a pale, thin tower, taller than the Spire, with a great bowl at its top turned to the sky. Green light crawls up its sides in waves. The hum is clear now, loud in your teeth. It is breathing the cloud out."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb the ridge.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "rain0-ridge",
+      "Fail": "rain0-ridge-slip",
+      "What": "climb the ridge"
+     }
+    },
+    {
+     "Text": "Lead the way. I'll watch the flanks.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "rain0-ridge",
+     "Do": {
+      "xp": 20
+     }
+    }
+   ]
+  },
+  "rain0-ridge-slip": {
+   "Text": [
+    "The slope is greasy with green slime. You lose your footing and slide, scraping both palms. Tamsin catches you by the pack strap. \"Slow,\" she says. \"Slow and sure.\" You clamber the rest on your knees, stinging, laughing a little. Whatever waits at the top is not going to be gentler."
+   ],
+   "Choices": [
+    {
+     "Text": "Keep climbing.",
+     "Goto": "rain0-ridge",
+     "Do": {
+      "hp": -2
+     }
+    }
+   ]
+  },
+  "rain0-ridge": {
+   "Text": [
+    "At the top the whole thing opens below you. The tower stands in a bowl of burnt glass, ringed by old dishes and cracked pipes. Rain pours from a vent at its crown and spreads on the wind. Metal figures, tall and very still, stand in a circle at the base. They hold no weapons. They are kneeling."
+   ],
+   "Choices": [
+    {
+     "Text": "Creep down and look closer.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "rain0-mouth",
+      "Fail": "rain0-sentries",
+      "What": "creep down and look closer"
+     }
+    },
+    {
+     "Text": "Listen to the hum. It wants to speak.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rain0-talk"
+    }
+   ],
+   "Glow": 2
+  },
+  "rain0-sentries": {
+   "Text": [
+    "A stone clatters under your boot. The kneeling figures stand, all at once. A sentry drone unfolds from the tower's foot, huge and slow, its lamp-eye sweeping. \"Intruders,\" it says in a flat, tired voice. \"Please do not approach the Weather.\" It does not sound angry. It sounds like it has said this ten thousand times."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the sentry.",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "rain0-mouth",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Answer politely. Ask who it serves.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "rain0-mouth",
+      "Fail": "rain0-mouth",
+      "What": "answer politely. Ask who it serves",
+      "PassDo": {
+       "xp": 40
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ]
+  },
+  "rain0-talk": {
+   "Text": [
+    "You sit on a rock and open yourself to the hum. The words come slowly, in many voices at once. \"We were told to make it clean,\" says the tower. \"Then we forgot how to stop.\" Cog's eye flares. \"A weather station,\" he says. \"Old, and kind, and broken. It thinks it is helping.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Ask it how to stop.",
+     "Goto": "rain0-mouth",
+     "Do": {
+      "xp": 50,
+      "flag": [
+       "rain0-tower-spoke"
+      ]
+     }
+    }
+   ]
+  },
+  "rain0-mouth": {
+   "Text": [
+    "Inside the tower's foot the air is warm and wet. Pipes drip. Rows of dead screens line the walls, and in the centre, a brass control column pulses with green. A little plaque reads, in faded letters, MAKING THE SKY SAFE. A small drone floats up, tags you with a beam, and chirps. \"Welcome, caretaker,\" it says. \"Please stop the rain.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Tinker with the controls.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 14,
+      "Pass": "rain0-throttle",
+      "Fail": "rain0-misfire",
+      "What": "tinker with the controls"
+     }
+    },
+    {
+     "Text": "I speak your language. Let me through.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rain0-throttle",
+     "Do": {
+      "xp": 50,
+      "flag": [
+       "rain0-machine-voice"
+      ]
+     }
+    },
+    {
+     "Text": "Step back and think.",
+     "Goto": "rain0-sample"
+    }
+   ]
+  },
+  "rain0-misfire": {
+   "Text": [
+    "You press the wrong key. The column coughs, sparks and bucks. A bolt of green lightning lashes your arm, and you stagger back, smelling your own singed sleeve. The small drone whistles. \"Incorrect,\" it says. \"Please try again with care.\" Tamsin steadies you. Your hand tingles, but it still works."
+   ],
+   "Choices": [
+    {
+     "Text": "Try again, slower.",
+     "Goto": "rain0-throttle",
+     "Do": {
+      "hp": -3
+     }
+    }
+   ]
+  },
+  "rain0-sample": {
+   "Text": [
+    "On a bench, a row of glass jars holds samples of cloud, each labelled in a patient hand. One is marked FOR THE ONES WHO COME. You lift it. It hums against your fingers like a purring cat. It is a cure, or the seed of one, a tiny cloud of clean mist that would pull the green out of a field."
+   ],
+   "Choices": [
+    {
+     "Text": "Pocket the jar and return to the controls.",
+     "Goto": "rain0-throttle",
+     "Do": {
+      "give": {
+       "Humming cylinder": 1
+      },
+      "xp": 40,
+      "flag": [
+       "rain0-cure-jar"
+      ]
+     }
+    }
+   ]
+  },
+  "rain0-throttle": {
+   "Text": [
+    "The column answers to a careful hand. You turn the great brass wheel by a notch. The vent coughs. The green mist thins. Far above, the bowl stills. The tower sighs, and for the first time in a long while it does not breathe out. The caretaker drone settles into your arms. \"Thank you,\" it says. \"It was very loud in here.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Go home with the good news.",
+     "Goto": "rain0-return",
+     "Do": {
+      "xp": 80,
+      "rep": {
+       "seed-keepers": 2,
+       "machine-cult": 1
+      }
+     }
+    }
+   ]
+  },
+  "rain0-return": {
+   "Text": [
+    "The rain stops three miles from the Hollow. By the time you reach the quarry rim, the sky has a streak of ordinary blue. Farmers on the walls shout and wave. Hobb is already in the field, pushing a green seed into the mud with his thumb. Doc meets you at the gate and holds your face in both hands. \"You look dreadful,\" she says. \"Come inside.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Tell Brannoch it is over.",
+     "Goto": "rain0-end",
+     "Do": {
+      "quest": {
+       "first-rain": "done"
+      }
+     }
+    }
+   ]
+  },
+  "rain0-end": {
+   "Text": [
+    "The council hall is full again, but this time it is full of food. Clem has thrown open his stores. The refugees sit beside the farmers, and a boy is feeding Cog a biscuit he does not need. Brannoch lifts a mug. \"The rain has gone,\" he says. \"What is left is us.\" Far east, over the hills, a faint green glow still pulses."
+   ],
+   "Choices": [
+    {
+     "Text": "The glow is still there. Something else is waking.",
+     "Goto": "rain-start",
+     "Do": {
+      "xp": 150,
+      "flag": [
+       "rain0-done"
+      ]
+     }
+    },
+    {
+     "Text": "Sit down. We earned it.",
+     "Goto": "rain-start",
+     "Do": {
+      "xp": 150,
+      "flag": [
+       "rain0-done"
+      ]
+     }
+    }
+   ]
+  },
+  "rain3-start": {
+   "Text": [
+    "The Long Rain has not broken yet, but the roads are going soft. Water pools in every rut. Mayor Brannoch gives you three days. \"Fetch every friend we have,\" she says, \"and come back before the flood shuts the last road. After that, we hold what we hold.\" Tamsin checks her crossbow. Cog checks the sky."
+   ],
+   "Choices": [
+    {
+     "Text": "We start at Tallow Cross.",
+     "Goto": "rain3-cross",
+     "Do": {
+      "quest": {
+       "the-last-roads": "open"
+      }
+     }
+    },
+    {
+     "Text": "We ride straight for the far regions.",
+     "Goto": "rain3-fork",
+     "Do": {
+      "quest": {
+       "the-last-roads": "open"
+      }
+     }
+    }
+   ]
+  },
+  "rain3-cross": {
+   "Text": [
+    "Tallow Cross is half empty and loud with it. Wagons stand packed in the street. Lanterns swing on every porch, though it is midday. Madda Wick waves from the inn door, hands on hips. In the yard behind, a stable boy is shouting at something in the straw."
+   ],
+   "Choices": [
+    {
+     "Text": "I go in to see Madda Wick.",
+     "Goto": "rain3-madda"
+    },
+    {
+     "Text": "I check the stable yard.",
+     "Goto": "rain3-yard"
+    }
+   ]
+  },
+  "rain3-yard": {
+   "Text": [
+    "The something is a rusthound pack, rooting through the feed bins. They have come in off the wet hills, hungry and thin. The stable boy hides behind a barrel. The hounds turn their rusty heads toward you, and one of them growls like a gate."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "rusthound",
+        2
+       ]
+      ],
+      "Win": "rain3-lanterns",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 40,
+       "give": {
+        "Jerky": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "rain3-madda": {
+   "Text": [
+    "Madda Wick pours you tea before you ask. \"I've forty folk who can swing a pan or a pick,\" she says, \"and a cellar full of lamp oil. But a wagon costs, and every one of them has kin here.\" She looks at you sharply. \"Tell me why they should leave.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I tell her the Hollow will stand, and so will they.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "rain3-lanterns",
+      "Fail": "rain3-haggle",
+      "What": "tell her the Hollow will stand"
+     }
+    },
+    {
+     "Text": "I tell her the truth about the storm, and about us.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "rain3-lanterns",
+     "Do": {
+      "xp": 25,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "rain3-haggle": {
+   "Text": [
+    "She is not moved by speeches. She is moved by goods. You trade a little of your own: a handful of Scrap, a good word, a promise of a seat by the Last Lamp's fire. Madda grunts. \"Fine. But I want my wagons back.\""
+   ],
+   "Choices": [
+    {
+     "Text": "It is a deal.",
+     "Goto": "rain3-lanterns",
+     "Do": {
+      "take": {
+       "Scrap": 2
+      },
+      "xp": 15
+     }
+    }
+   ]
+  },
+  "rain3-lanterns": {
+   "Text": [
+    "By afternoon, six wagons stand loaded. Madda has lent lantern-boys to guide you through the dusk, and a barrel of oil for the Hollow's walls. The Tallow Cross folk climb aboard in silence. A child waves a lantern at nothing. The road south is waiting."
+   ],
+   "Choices": [
+    {
+     "Text": "I give the order, and we roll.",
+     "Goto": "rain3-fork",
+     "Do": {
+      "give": {
+       "Water": 2
+      },
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "rain3-fork": {
+   "Text": [
+    "The crossroads below Tallow Cross is a mud sea. Signs lean in the wind. Any region that has been helped by you might send word, or riders. You pull out your marks and look for lights on the horizon, one for each place you set right."
+   ],
+   "Choices": [
+    {
+     "Text": "A boat-horn sounds from the south. Rivermouth.",
+     "If": {
+      "flag": "mall-complete"
+     },
+     "Goto": "rain3-mall"
+    },
+    {
+     "Text": "A rustle in the west. Greenhollow's trees are walking.",
+     "If": {
+      "flag": "orchard-complete"
+     },
+     "Goto": "rain3-orchard"
+    },
+    {
+     "Text": "I ride on, east and north.",
+     "Goto": "rain3-fork2"
+    }
+   ]
+  },
+  "rain3-mall": {
+   "Text": [
+    "Rivermouth sends stilt-boats up the flooded ditch, poled by dive clan folk with lamps on their heads. A woman with a diver's scarred hands calls out: \"The Drowned Mall paid us well. We owe you breath!\" She leaves ten strong divers, and a crate of sealed bottles of clean water."
+   ],
+   "Choices": [
+    {
+     "Text": "I thank them, and move on.",
+     "Goto": "rain3-fork2",
+     "Do": {
+      "give": {
+       "Water": 3
+      },
+      "xp": 40,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "rain3-orchard": {
+   "Text": [
+    "Out of the tree line come the walking trees, slow and sure, with Rootfolk riding in their branches. A tall Rootfolk with moss at her wrists bows. \"The blight is healed,\" she says. \"We remember. We will walk beside you.\" A sapling presses seeds into your hand."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the seeds, and we go on.",
+     "Goto": "rain3-fork2",
+     "Do": {
+      "give": {
+       "Seeds": 2
+      },
+      "xp": 40,
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "rain3-fork2": {
+   "Text": [
+    "The road bends east. Rain begins in earnest, thick and warm. You stop the wagons under a rusted overpass and listen. Somewhere out there, a bell might ring, or a wind-wagon sail might snap, or nothing at all. It depends on the debts you have paid."
+   ],
+   "Choices": [
+    {
+     "Text": "A bell rings from Signal Hill.",
+     "If": {
+      "flag": "psalm-complete"
+     },
+     "Goto": "rain3-psalm"
+    },
+    {
+     "Text": "Wind-wagon sails, white on the flats.",
+     "If": {
+      "flag": "salt-complete"
+     },
+     "Goto": "rain3-salt"
+    },
+    {
+     "Text": "I ride on, further north.",
+     "Goto": "rain3-fork3"
+    }
+   ]
+  },
+  "rain3-psalm": {
+   "Text": [
+    "The factory-monastery sends a column of machines, walking in step, their lamps like a string of beads. Brother-builders walk beside them with oilcans. \"The forge sings freely now,\" the leader says. \"Free minds help their friends.\" Cog salutes. A walker gives you a Power cell, still warm."
+   ],
+   "Choices": [
+    {
+     "Text": "I thank them, and we go on.",
+     "Goto": "rain3-fork3",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 40,
+      "rep": {
+       "machine-cult": 1
+      }
+     }
+    }
+   ]
+  },
+  "rain3-salt": {
+   "Text": [
+    "Dust and rain make a strange red mist. Out of it roar the wind-wagons, ridden by clan cousins in white scarves. The new Salt Throne's herald shouts above the sails: \"The clans remember who kept faith! Our spears stand with the Hollow.\" Whatever else the clans are, they pay their debts."
+   ],
+   "Choices": [
+    {
+     "Text": "I salute them, and ride on.",
+     "Goto": "rain3-fork3",
+     "Do": {
+      "give": {
+       "Ammo": 3
+      },
+      "xp": 40,
+      "rep": {
+       "raider-clans": 1
+      }
+     }
+    }
+   ]
+  },
+  "rain3-fork3": {
+   "Text": [
+    "The last fork, the high road north. You are tired, and wet, and the wagons are heavy. Far off, past the ridges, the cold will have its own say. If the observatory remembers you, you will know soon."
+   ],
+   "Choices": [
+    {
+     "Text": "A thin white beam crosses the clouds. Northlight.",
+     "If": {
+      "flag": "north-complete"
+     },
+     "Goto": "rain3-north"
+    },
+    {
+     "Text": "We turn for home.",
+     "Goto": "rain3-reckon"
+    }
+   ]
+  },
+  "rain3-north": {
+   "Text": [
+    "A tall, grey figure steps out of the sleet, a psion with frost in her hair. \"We dreamed you were coming,\" she says, quietly. \"We heard the sky, and the sky said: help them.\" Six dream-walkers climb onto the wagons, eyes half closed. One presses a little map scrap into your hand."
+   ],
+   "Choices": [
+    {
+     "Text": "I thank them, and turn for home.",
+     "Goto": "rain3-reckon",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "rain3-reckon": {
+   "Text": [
+    "You count what you have gathered. It may be a crowd, or a handful, but they are all here by choice. The wagons creak. Cog taps the wheel, listening. Tamsin looks along the road. Home is a long day's drive, through ground the rain has turned to soup."
+   ],
+   "Choices": [
+    {
+     "Text": "We start for the Hollow.",
+     "Goto": "rain3-road1"
+    }
+   ]
+  },
+  "rain3-road1": {
+   "Text": [
+    "The river road has gone silver with standing water. To the left, a low ridge. To the right, brown flood creeping. The wagons slow. Everyone watches you, wondering which way is safe, and how fast."
+   ],
+   "Choices": [
+    {
+     "Text": "I read the ground, and choose a path.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "rain3-dry",
+      "Fail": "rain3-mud",
+      "What": "read the ground, and choose a path"
+     }
+    },
+    {
+     "Text": "I check every axle and brace before we go on.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rain3-wagon",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I listen to the water, and the road ahead.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rain3-sense",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rain3-wagon": {
+   "Text": [
+    "You find a cracked axle on the second wagon, and two loose rims. An hour's work with Rope and Scrap makes them good. The driver, a cranky old man, mutters thanks. \"Never seen a Tinker do that without being asked.\" Cog hums approval."
+   ],
+   "Choices": [
+    {
+     "Text": "We roll on.",
+     "Goto": "rain3-ruin",
+     "Do": {
+      "take": {
+       "Scrap": 1
+      },
+      "xp": 15
+     }
+    }
+   ]
+  },
+  "rain3-sense": {
+   "Text": [
+    "The water has a voice, and the voice says: stay left, stay high, and not past the old rail bridge. Something wakes under the flood, but it is not looking at you. You steer the wagons along the ridge, and nothing stirs."
+   ],
+   "Choices": [
+    {
+     "Text": "We follow the ridge.",
+     "Goto": "rain3-ruin"
+    }
+   ]
+  },
+  "rain3-dry": {
+   "Text": [
+    "The path you choose is firm and clear. A tilted road sign points the way. At the ridge's foot, an abandoned supply box lies half in the grass, its lid cracked, a few good things still dry inside. A faded pylon above it still shows a pattern of lights."
+   ],
+   "Choices": [
+    {
+     "Text": "I search the box.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "rain3-ruin",
+      "Fail": "rain3-ruin",
+      "What": "search the box",
+      "PassDo": {
+       "give": {
+        "Ammo": 2
+       },
+       "xp": 20
+      }
+     }
+    },
+    {
+     "Text": "I read the old pylon's lights. They say: bridge down ahead.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rain3-ruin",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rain3-mud": {
+   "Text": [
+    "The path is a trap. The lead wagon sinks to its axles. Brown water laps the wheels. Everyone climbs down to push and curse. Folk slip in the mud, and a child cries. There is no way around: you have to haul it out, now."
+   ],
+   "Choices": [
+    {
+     "Text": "I put my back into it, and haul.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "rain3-ruin",
+      "Fail": "rain3-leeches",
+      "What": "put your back into it, and haul"
+     }
+    },
+    {
+     "Text": "I sniff for a firm path. My nose knows the way.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rain3-scent",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rain3-scent": {
+   "Text": [
+    "The ground tells you everything: stone here, bog there, a rotten log, a dead rat. You walk ahead, nose low, and wave the wagons through a narrow belt of firm earth. Behind you, the old man says, in a quiet voice, \"Well, I'll be.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I lead them out.",
+     "Goto": "rain3-ruin"
+    }
+   ]
+  },
+  "rain3-leeches": {
+   "Text": [
+    "The splashing wakes the floodrats. Dozens of them, soaked and furious, come boiling up out of the ditch and swarm the wagon wheels. Tamsin barks a warning. The children are scooped up onto the roofs. You stand among the ruts, a floodrat clinging to your boot."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "floodrat",
+        2
+       ]
+      ],
+      "Win": "rain3-ruin",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 40
+      }
+     }
+    }
+   ]
+  },
+  "rain3-ruin": {
+   "Text": [
+    "A drowned filling station squats beside the road, its roof held up by a single rusted pillar. Its door hangs open. Inside are shelves, a few tins, a dark corner. Beyond, the road runs on toward a ford. Something metal clanks in the dark."
+   ],
+   "Choices": [
+    {
+     "Text": "I know a short track around the ruin, through the reeds.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "rain3-ford",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I scout the building, quietly, and cover the others.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "rain3-sentry",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I look inside for useful scrap.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "rain3-ford",
+      "Fail": "rain3-sentry",
+      "What": "look inside for useful scrap",
+      "PassDo": {
+       "give": {
+        "Power cell": 1,
+        "Humming cylinder": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "rain3-sentry": {
+   "Text": [
+    "The clank was a rusted sentry drone, still patrolling a wall that fell years ago. Its one red eye swings to you and its hinges squeal. It is slow, but it is heavy, and the wagons are right behind you."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "rain3-ford",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50,
+       "give": {
+        "Scrap": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  "rain3-ford": {
+   "Text": [
+    "The ford is a brown field of water, a hand deep on the stones and rising. The wagons will have to cross one at a time. The lantern-boys look at you, and at the rain. Nobody wants to be last. Nobody wants to be the one who goes first, either."
+   ],
+   "Choices": [
+    {
+     "Text": "I drive the lead wagon across, steady and slow.",
+     "Check": {
+      "Skill": "Driving",
+      "Dc": 13,
+      "Pass": "rain3-dusk",
+      "Fail": "rain3-dusk",
+      "What": "drive the lead wagon across, steady",
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    }
+   ]
+  },
+  "rain3-dusk": {
+   "Text": [
+    "All the wagons are over, and the light is going. You pull off under a stand of dead pines. Folk sit on the wagon beds, wrapped in blankets, passing a flask. A child has a cough, and an old woman has a swollen ankle. Tomorrow is the last stretch."
+   ],
+   "Choices": [
+    {
+     "Text": "I rest with the others, and keep watch.",
+     "Rest": "long",
+     "Goto": "rain3-ambush"
+    },
+    {
+     "Text": "I tend the sick and the hurt.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 12,
+      "Pass": "rain3-ambush",
+      "Fail": "rain3-ambush",
+      "What": "tend the sick and the hurt",
+      "PassDo": {
+       "xp": 25,
+       "rep": {
+        "seed-keepers": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "rain3-ambush": {
+   "Text": [
+    "At first light, a horn sounds, a clan horn, low and nasty. Riders spill out of the pines on both sides, painted for war. These are not the Salt kin, nor the friends you have made. They are raiders who want the wagons, the grain, the people. Tamsin's ears go flat."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Goto": "rain3-ambushfight"
+    },
+    {
+     "Text": "I step forward and shout them down.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 14,
+      "Pass": "rain3-aftermath",
+      "Fail": "rain3-ambushfight",
+      "What": "step forward and shout them down",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I call out, in the clans' own tongue, and name their chief's debts.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "rain3-aftermath",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "raider-clans": 1
+      }
+     }
+    }
+   ]
+  },
+  "rain3-ambushfight": {
+   "Text": [
+    "Steel rings in the rain. Wagon-drivers swing whips and pans. Your allies, whoever came, throw themselves in beside you. Two painted emberblades lead the charge, curved knives flashing, and they shout a name you do not know. Tamsin's crossbow sings. Cog's green eye flares."
+   ],
+   "Choices": [
+    {
+     "Text": "Hold the line!",
+     "Fight": {
+      "Foes": [
+       [
+        "emberblade",
+        2
+       ]
+      ],
+      "Win": "rain3-aftermath",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 60
+      }
+     }
+    }
+   ]
+  },
+  "rain3-aftermath": {
+   "Text": [
+    "The raiders are gone: dead, fled, or on their knees. One wears a carved bone token, marked with a pattern you almost recognise. The old driver spits. \"Somebody sent them,\" he says. Someone knew the route. Someone, in the Hollow, talked."
+   ],
+   "Choices": [
+    {
+     "Text": "I study the token for a clue.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "rain3-home",
+      "Fail": "rain3-home",
+      "What": "study the token for a clue",
+      "PassDo": {
+       "xp": 25,
+       "flag": [
+        "rain3-token-read"
+       ]
+      }
+     }
+    },
+    {
+     "Text": "I tuck it away, and keep moving.",
+     "Goto": "rain3-home"
+    }
+   ]
+  },
+  "rain3-home": {
+   "Text": [
+    "The Hollow's quarry walls rise out of the rain like a promise. Brannoch's lantern burns on the tower. The gate opens, and the wagons pour in, cheering and crying. Doc runs out with blankets. Thunder rolls overhead, close now. The flood is at the road behind you. The last gate shuts. The siege begins."
+   ],
+   "Choices": [
+    {
+     "Text": "I take my place on the wall.",
+     "Goto": "hollow-siege",
+     "Do": {
+      "xp": 150,
+      "quest": {
+       "the-last-roads": "done"
+      }
+     }
+    },
+    {
+     "Text": "I greet the newcomers, and tell them where to stand.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "hollow-siege",
+     "Do": {
+      "xp": 150,
+      "quest": {
+       "the-last-roads": "done"
+      },
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "rain4-start": {
+   "Text": [
+    "The Hollow gate shuts behind you, and the rain closes in. It is green at the edges and warm as breath. Tamsin pulls her hood low. Cog's one eye glows through the drizzle. \"Straight east,\" Cog says. \"The old road drops under water in a mile, so mind your feet.\" Far ahead, the clouds turn slowly, like a great grey wheel."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk the road.",
+     "Goto": "rain4-road"
+    },
+    {
+     "Text": "I scout ahead of the others.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "rain4-road",
+     "Do": {
+      "xp": 20
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "rain4-road": {
+   "Text": [
+    "The road runs along a ridge of cracked tarmac. On both sides the fields have become brown lakes. Dead cars stand in the water like sleeping cattle. Rain drums on every roof. Tamsin sniffs and wrinkles her long nose. \"Metal on the wind,\" she says. \"And something sweet. Like burnt sugar.\" Up ahead the road simply stops, and the water begins."
+   ],
+   "Choices": [
+    {
+     "Text": "Wade through the ford.",
+     "Goto": "rain4-ford"
+    },
+    {
+     "Text": "Look for another way.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "rain4-bridge",
+      "Fail": "rain4-ford",
+      "What": "look for another way"
+     }
+    },
+    {
+     "Text": "I sniff the water, and pick the safe line.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rain4-bridge",
+     "Do": {
+      "xp": 20
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "rain4-ford": {
+   "Text": [
+    "The water is knee deep and tastes of coins. Something moves under your boots. A swarm of glow-mites rises from the mud, bright and angry, whirling like sparks off a grinder. Cog swears in three old languages. Tamsin raises her crossbow. \"They like warm things,\" she says. \"That is, us.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "glowmite",
+        2
+       ]
+      ],
+      "Win": "rain4-ditch",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Dive for the far bank.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "rain4-ditch",
+      "Fail": "rain4-ditch",
+      "What": "dive for the far bank",
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "rain4-bridge": {
+   "Text": [
+    "A rusted rail bridge climbs out of the flood, bent like a sleeping snake. It is slick, but it holds. Halfway across, you find a canvas bag wedged under a girder. Inside are a coil of good rope and a few dry strips of jerky. Whoever left them did not come back for them. You say a small thank-you to the rain."
+   ],
+   "Choices": [
+    {
+     "Text": "Take them and cross.",
+     "Goto": "rain4-ditch",
+     "Do": {
+      "give": {
+       "Rope": 1,
+       "Jerky": 2
+      }
+     }
+    },
+    {
+     "Text": "I check the girders, then shore up the bridge for those behind.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rain4-ditch",
+     "Do": {
+      "xp": 25,
+      "give": {
+       "Scrap": 2
+      }
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "rain4-ditch": {
+   "Text": [
+    "The flood thins to a ditch, then to a bank of black mud. A burnt-out van lies on its side here, door hanging open. Lightning cracks overhead, and for one second the whole sky is white. In that light you see a shape inside the van. A person. Sitting very still."
+   ],
+   "Choices": [
+    {
+     "Text": "Look inside.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "rain4-wreck",
+      "Fail": "rain4-lightning",
+      "What": "look inside"
+     }
+    },
+    {
+     "Text": "Leave it. Walk on.",
+     "Goto": "rain4-lightning"
+    }
+   ],
+   "Glow": 2
+  },
+  "rain4-wreck": {
+   "Text": [
+    "It is only a mannequin, dressed in a long rain coat and a hat. Someone set it here as a joke, or a warning, long ago. Tamsin laughs until she snorts. In its pockets you find a warm little box that ticks, and a tin of salve. The hat is a good hat. Cog says you should keep the hat."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the black box, and the salve.",
+     "Goto": "rain4-lightning",
+     "Do": {
+      "give": {
+       "Warm black box": 1,
+       "Healing herbs": 2
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I open the box, and find a clean power cell inside.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rain4-lightning",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 25
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "rain4-lightning": {
+   "Text": [
+    "The storm grows teeth. Bolts walk down from the clouds in slow, bright steps, and every metal thing hums. A tall rod tower stands ahead, with sparks crawling up its legs. The hair on your arms stands up. Tamsin grabs your sleeve. \"Not that way,\" she says. \"Walk wide, and walk low.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Cross in the open, and run between the bolts.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "rain4-pylons",
+      "Fail": "rain4-pylons",
+      "What": "cross in the open, and run between",
+      "FailDo": {
+       "hp": -4
+      }
+     }
+    },
+    {
+     "Text": "Climb the rod tower, and see the way ahead.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 13,
+      "Pass": "rain4-rodtower",
+      "Fail": "rain4-pylons",
+      "What": "climb the rod tower, and see the way",
+      "FailDo": {
+       "hp": -4
+      }
+     }
+    },
+    {
+     "Text": "I feel the bolts coming, and steer us between them.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rain4-pylons",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-rodtower": {
+   "Text": [
+    "From the top of the rod tower, the whole storm spreads out below. A great wheel of green cloud turns around one still point. In the centre, a tiny light blinks, slow and steady. Between you and it, a line of power pylons marches across the flats like old giants. You count the safe ground, and climb down with a map in your head."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb down, and lead the way.",
+     "Goto": "rain4-pylons",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 40
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-pylons": {
+   "Text": [
+    "The pylons stand in a line, sparking where their wires hang loose. Beneath them, an old guard drone hovers in a puddle, its lens swinging back and forth. It has been standing watch for a hundred years, and it takes the job seriously. Its voice crackles. \"Halt. Pass is required. Pass is expired. Prepare for correction.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ],
+       [
+        "stormling",
+        1
+       ]
+      ],
+      "Win": "rain4-cistern",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "I answer in the old signal. I tell it that its shift is over.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rain4-cistern",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I thank it for its long service, and ask to pass.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "rain4-cistern",
+      "Fail": "rain4-pylons-fight",
+      "What": "thank it for its long service",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-pylons-fight": {
+   "Text": [
+    "The drone does not take it well. \"Correction,\" it says, and a spark leaps. A snapping tangle of wires drops from the nearest pylon and starts to walk toward you, humming a wet, nasty tune. Tamsin has her crossbow up. Cog gets between you and the wires, one hand out like a shield."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ],
+       [
+        "wirewraith",
+        1
+       ]
+      ],
+      "Win": "rain4-cistern",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 25
+      }
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-cistern": {
+   "Text": [
+    "Beneath the pylons lies a dry concrete cistern, big as a barn, roofed and echoing. The rain drums above you like a thousand fingers. Here the air is cleaner. A rusted sign says \"Reservoir Four.\" In a corner, someone has left a stash. Water jugs, a lantern, and a hand-written note: \"Take what you need. Leave what you can.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Take two jugs, and leave something in return.",
+     "Goto": "rain4-trader",
+     "Do": {
+      "give": {
+       "Water": 3
+      },
+      "take": {
+       "Scrap": 1
+      },
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "Rest a moment, and go on.",
+     "Rest": "long",
+     "Goto": "rain4-trader"
+    }
+   ],
+   "Glow": 2
+  },
+  "rain4-trader": {
+   "Text": [
+    "At the cistern's far door sits a trader on a wagon seat, huddled under a sheet of oilcloth. She is a small, grey woman with six jars of tea at her feet. \"Open Hand,\" she says, and shows you the palm tattoo. \"I am the last one out here. The rain is bad for business, but good for tea.\" She grins. \"Care for a cup?\""
+   ],
+   "Choices": [
+    {
+     "Text": "I show her my Open Hand token.",
+     "If": {
+      "rep": "free-traders-league",
+      "min": 3
+     },
+     "Goto": "rain4-choir-edge",
+     "Do": {
+      "rep": {
+       "free-traders-league": 1
+      },
+      "give": {
+       "Purge tab": 1,
+       "Jerky": 1
+      },
+      "xp": 30
+     }
+    },
+    {
+     "Text": "Share a cup, and ask what she has seen.",
+     "Goto": "rain4-choir-edge",
+     "Do": {
+      "xp": 20
+     }
+    },
+    {
+     "Text": "Nod, and walk on.",
+     "Goto": "rain4-choir-edge"
+    }
+   ],
+   "Glow": 2
+  },
+  "rain4-choir-edge": {
+   "Text": [
+    "The singing starts as a hum in your boots. Then it rises. Dozens of voices, thin and strange, harmonizing across the dark. You cross a field of dead radio towers, and each one is murmuring. Cog stops dead. Its eye turns slowly from green to a pale gold. \"I know this song,\" it says quietly. \"I have always known it.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Walk into the music.",
+     "Goto": "rain4-choir"
+    },
+    {
+     "Text": "I open my own signal, and sing back.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rain4-choir-machine",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I let the song into my mind, a little at a time.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rain4-vision-gate"
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-choir": {
+   "Text": [
+    "Among the towers stands a ring of old machines. Washers, radios, a rusted bus, a tall clock. Each one glows faintly and sings. The song is made of everything they have ever heard. Rain, laughter, music, arguing. A mechanical cat winds around your legs, purring in four notes. The choir swells, and waits, as if it is asking you a question."
+   ],
+   "Choices": [
+    {
+     "Text": "Listen, and bow to them.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 13,
+      "Pass": "rain4-choir-tune",
+      "Fail": "rain4-choir-sour",
+      "What": "listen, and bow to them"
+     }
+    },
+    {
+     "Text": "I find the master switch, and trace the song to its source.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 13,
+      "Pass": "rain4-choir-tune",
+      "Fail": "rain4-choir-sour",
+      "What": "find the master switch, and trace"
+     }
+    },
+    {
+     "Text": "I speak to them, as a guest to a house.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "rain4-choir-tune",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-choir-sour": {
+   "Text": [
+    "You put a foot wrong, and the song cracks. Every voice goes sharp. The tall clock rings once, hard, and the washers start to spin. Something small and furious comes scuttling out from under the bus. Tamsin curses. \"Wrong note,\" she says. \"Definitely the wrong note.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        2
+       ],
+       [
+        "stormling",
+        1
+       ]
+      ],
+      "Win": "rain4-choir-tune",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 25
+      }
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-choir-machine": {
+   "Text": [
+    "Cog's eye glows warm gold. Beside it, your own signal opens, and the choir turns toward you as one. The song becomes a welcome, a thousand small hellos. A voice, clear as spring water, speaks inside your head: \"Woken ones. You are not the first. Take this, and carry our greetings to the eye.\" A small cylinder hums in your hand."
+   ],
+   "Choices": [
+    {
+     "Text": "Thank the choir, and carry the song.",
+     "Goto": "rain4-vision-gate",
+     "Do": {
+      "give": {
+       "Humming cylinder": 1
+      },
+      "xp": 60,
+      "rep": {
+       "machine-cult": 1
+      }
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-choir-tune": {
+   "Text": [
+    "The song settles, soft and warm. The mechanical cat curls in your lap and rumbles. The choir hums a short phrase, over and over, until you know it by heart. A little drawer opens in the old radio, and inside lies a cell, still warm. \"A gift,\" says Cog, softly. \"They have not given a gift in a very long time.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Take it gratefully.",
+     "Goto": "rain4-vision-gate",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 40,
+      "rep": {
+       "machine-cult": 1
+      }
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-vision-gate": {
+   "Text": [
+    "The storm leans close. The hair on your neck lifts, and a pressure builds behind your eyes. A pale arch of rain stands between two towers, shining like a doorway. Tamsin looks at it, then at you. \"I do not like that,\" she says. \"But I think it is for you.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I step through the arch, and open my mind.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rain4-vision",
+     "Do": {
+      "xp": 30
+     }
+    },
+    {
+     "Text": "I walk around the arch, and keep going.",
+     "Goto": "rain4-fields"
+    },
+    {
+     "Text": "I am curious. Step through anyway.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 13,
+      "Pass": "rain4-vision",
+      "Fail": "rain4-vision-cost",
+      "What": "am curious. Step through anyway"
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-vision": {
+   "Text": [
+    "Rain turns into light, and the light turns into a picture. A white tower. A rotating wheel of cloud. Below it, a small machine sits alone in a field of flowers, singing to itself. It has been singing for a hundred years, and it is tired. It looks up, and it sees you. \"Please,\" it says. \"Come and turn me off.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I wake, and tell the others.",
+     "Goto": "rain4-fields",
+     "Do": {
+      "xp": 60,
+      "flag": [
+       "rain4-vision-seen"
+      ]
+     }
+    },
+    {
+     "Text": "I wake, and say nothing yet.",
+     "Goto": "rain4-fields",
+     "Do": {
+      "flag": [
+       "rain4-vision-seen"
+      ]
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-vision-cost": {
+   "Text": [
+    "The light is too big. It pours in, and you stagger. Dozens of voices speak at once, none of them yours, and for a long moment you do not remember your own name. Tamsin catches you, and Cog says it twice, loudly. When the world stops spinning, you taste copper. You have seen something. You cannot hold it."
+   ],
+   "Choices": [
+    {
+     "Text": "Breathe, and keep going.",
+     "Goto": "rain4-fields",
+     "Do": {
+      "hp": -3
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-fields": {
+   "Text": [
+    "The green rain turns thick and sweet. Beyond the choir, the ground goes soft with strange gardens. Something has bloomed here, huge and pale. Vines wriggle along the ground, and flowers swivel to watch you pass. One of them yawns, showing needle teeth. Cog's eye narrows. \"Plants have not been this hungry in years,\" it says."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "bloomvine",
+        2
+       ]
+      ],
+      "Win": "rain4-camp",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "I growl low and long. The vines draw back.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rain4-hounds",
+     "Do": {
+      "xp": 30
+     }
+    },
+    {
+     "Text": "Sneak between the flowers.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 14,
+      "Pass": "rain4-camp",
+      "Fail": "rain4-hounds",
+      "What": "sneak between the flowers"
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-hounds": {
+   "Text": [
+    "Eyes glitter in the rain. A pack of ashwolves slinks out of the grass, lean and singed, bellies low. They have been driven from the dry places, and they are hungry and afraid. The biggest one lifts its lip. Tamsin steps forward and growls, deep in her chest, and for a moment you are not sure who will blink."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "ashwolf",
+        2
+       ]
+      ],
+      "Win": "rain4-camp",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "I speak to them in the old tongue, and offer jerky.",
+     "If": {
+      "origin": "beast"
+     },
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 13,
+      "Pass": "rain4-camp",
+      "Fail": "rain4-hounds-fight",
+      "What": "speak to them in the old tongue",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "I step in front, and hold the line.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "rain4-camp",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-hounds-fight": {
+   "Text": [
+    "The pack does not trust the offer. The big one lunges first, and the rest follow in a grey wave. Tamsin's crossbow sings. Cog slams a pipe into a snapping jaw. You are in the middle of it, rain in your mouth, shouting. It is not graceful. But you are all still on your feet when it ends."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "ashwolf",
+        2
+       ]
+      ],
+      "Win": "rain4-camp",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-camp": {
+   "Text": [
+    "Past the fields stands a ruined greenhouse, glass long gone, iron ribs still standing. Under its roof of tarps, the rain is only a drip. Tamsin lights a small fire in a bucket. Cog sets a kettle on it. Somewhere beyond, the storm turns and turns, and the eye is close now. You can feel it, like a held breath."
+   ],
+   "Choices": [
+    {
+     "Text": "Rest by the fire.",
+     "Rest": "long",
+     "Goto": "rain4-camp-talk"
+    },
+    {
+     "Text": "Look to the gear.",
+     "Goto": "rain4-camp-talk",
+     "Do": {
+      "give": {
+       "Scrap": 1
+      }
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "rain4-camp-talk": {
+   "Text": [
+    "Steam rises from three cups. Tamsin warms her paws and looks at the dark. Cog sits straight, one hand on its knee, eye glowing low. For a while nobody talks. Then Tamsin says, \"Whatever happens tomorrow, I would not trade this company.\" Cog adds, \"Statistically, that is an extreme claim. But I agree.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Talk with Tamsin.",
+     "Goto": "rain4-tamsin"
+    },
+    {
+     "Text": "Talk with Cog.",
+     "Goto": "rain4-cog"
+    },
+    {
+     "Text": "Keep the watch alone, and let them sleep.",
+     "Goto": "rain4-watch"
+    }
+   ],
+   "Glow": 2
+  },
+  "rain4-tamsin": {
+   "Text": [
+    "Tamsin scratches behind one ear. \"My pack,\" she says, \"said I was too soft for a Warden. Too fond of people.\" She laughs. \"They were right, and it is the best thing about me.\" She nudges you with a boot. \"Whatever is in that storm, you are not walking in alone. I want you to hear me say it.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I thank her, and promise the same.",
+     "Goto": "rain4-watch",
+     "Do": {
+      "xp": 30,
+      "flag": [
+       "rain4-tamsin-bond"
+      ]
+     }
+    },
+    {
+     "Text": "I clasp her arm, Warden to Warden.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "rain4-watch",
+     "Do": {
+      "xp": 40,
+      "flag": [
+       "rain4-tamsin-bond"
+      ]
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "rain4-cog": {
+   "Text": [
+    "Cog turns its cup, though it does not drink. \"The song in the field,\" it says. \"I think I was made near it. A very long time ago. I do not remember. Perhaps that is why I woke.\" Its green eye flickers. \"I would like to know where I come from. But I would like more to know where I am going.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I tell Cog it is going with us.",
+     "Goto": "rain4-watch",
+     "Do": {
+      "xp": 30,
+      "flag": [
+       "rain4-cog-bond"
+      ]
+     }
+    },
+    {
+     "Text": "I offer to open its casing, and look for a maker's mark, if it wishes.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 13,
+      "Pass": "rain4-watch",
+      "Fail": "rain4-watch",
+      "What": "offer to open its casing, and look",
+      "PassDo": {
+       "xp": 50,
+       "flag": [
+        "rain4-cog-bond"
+       ]
+      }
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "rain4-watch": {
+   "Text": [
+    "You take the watch. The rain softens, and the green sky pales toward grey. Far off, the choir hums a lullaby. A small mechanical cat settles beside the fire, and nobody sends it away. In the east, the clouds part for one moment, and you see it clearly: a ring of white light, and at its heart, a single blinking star."
+   ],
+   "Choices": [
+    {
+     "Text": "Wake the others at first light.",
+     "Rest": "long",
+     "Goto": "rain4-dawn"
+    }
+   ],
+   "Glow": 2
+  },
+  "rain4-dawn": {
+   "Text": [
+    "Dawn comes grey and wet. You eat, and pack, and check each strap. Tamsin tests her crossbow twice. Cog tightens a screw in its wrist and nods. Ahead lies the last stretch of road, running straight toward the storm's eye. Lightning flickers there, slow and patient. Whatever waits, it has been waiting a long time."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk the last road.",
+     "Goto": "rain4-last-road"
+    },
+    {
+     "Text": "Check the bags one more time.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "rain4-last-road",
+      "Fail": "rain4-last-road",
+      "What": "check the bags one more time",
+      "PassDo": {
+       "give": {
+        "Ammo": 3
+       }
+      }
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rain4-last-road": {
+   "Text": [
+    "The road narrows to a causeway, with black water on both sides. Wind pushes at your back. Lightning walks beside you, almost friendly. Then, at the end, the clouds open into a great round wall of grey, and inside it lies a ring of perfect calm. A tall machine stands in its middle, huge and still, singing to itself."
+   ],
+   "Choices": [
+    {
+     "Text": "Step into the eye.",
+     "Goto": "storm-eye",
+     "Do": {
+      "xp": 200
+     }
+    },
+    {
+     "Text": "I remember the voice. I walk in, and say hello.",
+     "If": {
+      "flag": "rain4-vision-seen"
+     },
+     "Goto": "storm-eye",
+     "Do": {
+      "xp": 200
+     }
+    }
+   ],
+   "Glow": 3
+  }
+ }
+}

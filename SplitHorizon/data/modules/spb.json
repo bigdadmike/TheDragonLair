@@ -1,0 +1,298 @@
+{
+ "Prefix": "spb",
+ "Title": "The Bank That Never Asked",
+ "MinAct": 2,
+ "Entry": "rank:halvorsen>=Known",
+ "EntryRaw": "rank:halvorsen>=Known",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "spb-c1-s01",
+   "Act": 0,
+   "Module": "spb",
+   "Title": "The clerk",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "A Halvorsen-Kato branch at street level, marble to the knee and carpet above.",
+    "A clerk with a paper file, which is rare here.",
+    "CLERK> A standing order, eleven years, to a bonded warehouse.",
+    "CLERK> The account holder is deceased. Procedure says stop it. Nobody has, because nobody looked. I looked.",
+    "sYn3rgy> She could have stopped it with a key. She asked a stranger instead. Note that about her."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask what the order pays for.",
+     "Next": "spb-c1-s02",
+     "Effects": {
+      "flags": [
+       "spb-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Tell her to follow procedure.",
+     "Next": "spb-c1-s05",
+     "Effects": {
+      "humanity": -2,
+      "rep": {
+       "halvorsen": 3
+      },
+      "flags": [
+       "spb-stopped",
+       "spb-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "spb-c1-s02",
+   "Act": 0,
+   "Module": "spb",
+   "Title": "The file",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "CLERK> Storage. A container at Dockside. The file says furniture.",
+    "CLERK> The file was typed by someone who typed \"furniture\" the way you type a word you were told to.",
+    "CLERK> If I stop it, the warehouse auctions the container in thirty days.",
+    "CLERK> If I do not, I am the one who did not follow procedure."
+   ],
+   "Choices": [
+    {
+     "Text": "Find out whose furniture.",
+     "Next": "spb-c1-s03",
+     "Effects": {
+      "flags": [
+       "spb-looking"
+      ]
+     }
+    },
+    {
+     "Text": "Pay the order yourself from here on.",
+     "Next": "spb-c1-s04",
+     "Effects": {
+      "credits": -120,
+      "humanity": 3,
+      "flags": [
+       "spb-took-over",
+       "spb-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 30
+  },
+  {
+   "Id": "spb-c1-s03",
+   "Act": 0,
+   "Module": "spb",
+   "Title": "The estate host",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The branch's estate host holds every dead customer's last instructions.",
+    "It is better defended than the vault; the vault only has money."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "spb-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 40
+  },
+  {
+   "Id": "spb-c1-s04",
+   "Act": 0,
+   "Module": "spb",
+   "Title": "Taken over",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The clerk changes the payer name with two keystrokes and closes the file.",
+    "She looks relieved in a way that is not about the money.",
+    "CLERK> Procedure followed. The order is a living person's now."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "rep": {
+       "halvorsen": 2
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 46
+  },
+  {
+   "Id": "spb-c1-s05",
+   "Act": 0,
+   "Module": "spb",
+   "Title": "Procedure",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The order stops.",
+    "In thirty days a container of somebody's furniture goes to auction at Dockside. You will not be there. Somebody will.",
+    "sYn3rgy> Procedure. It is not wrong. It is just not anything else either."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 54
+  },
+  {
+   "Id": "spb-c1-s06",
+   "Act": 0,
+   "Module": "spb",
+   "Title": "The instruction",
+   "Chapter": 0,
+   "Trigger": "encounter-done:spb-e01",
+   "Text": [
+    "The last instruction, dated the week of the Surge: KEEP PAYING UNTIL MY DAUGHTER COMES FOR IT.",
+    "SHE IS NINE. SHE WILL KNOW THE BOX.",
+    "sYn3rgy> Nine, eleven years ago. Twenty now. If she is alive she is in this city, and nobody told her there was a box."
+   ],
+   "Choices": [
+    {
+     "Text": "Give the clerk the instruction. Let the bank find the daughter.",
+     "Next": "spb-c1-s07",
+     "Effects": {
+      "humanity": 2,
+      "rep": {
+       "halvorsen": 5
+      },
+      "flags": [
+       "spb-bank-looks",
+       "spb-done"
+      ]
+     }
+    },
+    {
+     "Text": "Put the instruction on the Commons board, with the box number.",
+     "Next": "spb-c1-s07",
+     "Effects": {
+      "humanity": 3,
+      "rep": {
+       "commons": 6,
+       "halvorsen": -2
+      },
+      "flags": [
+       "spb-commons-looks",
+       "spb-done"
+      ]
+     }
+    },
+    {
+     "Text": "Keep paying it yourself, and keep looking.",
+     "Next": "spb-c1-s07",
+     "Effects": {
+      "credits": -120,
+      "humanity": 4,
+      "flags": [
+       "spb-took-over",
+       "spb-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 62
+  },
+  {
+   "Id": "spb-c1-s07",
+   "Act": 0,
+   "Module": "spb",
+   "Title": "Twenty",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Somebody is looking for a woman of twenty who was nine when the water came. The container stays dry while they look.",
+    "CLERK> I will keep the file open. Procedure allows that. It just never says so."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 20
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 73
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "spb-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Barrier brute",
+    "Sentry logic"
+   ],
+   "Objective": "read the account holder's last instruction",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "spb-seen"
+    ]
+   },
+   "Reward": {
+    "xp": 35,
+    "flags": [
+     "spb-read-it"
+    ]
+   },
+   "Note": "three nodes; the instruction is one line and the log should quote it",
+   "Scene": "spb-c1-s03",
+   "Line": 44
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

@@ -1,0 +1,165 @@
+{
+ "Id": "lien",
+ "Title": "The Old Lien",
+ "_about": "Shakespeare, Fun\\Starfall\\scribe\\act2-the-old-lien.md (f41ea27b), Act II beat 3; JSON by Doc for SF-22. Fires at a hub (a Trust office) on day 84 or later, once, with quirk q20 or flag old-lien-known; scene 4 at Anchorhold whenever the ship next berths there with lien-to-charter. Numbers [CHECK]. Gandor: scene 3's 'if that is all right' breaks the ship's rule 2 on purpose - cut the four words if the rule must hold.",
+ "Scenes": {
+  "lien-1": {
+   "Text": [
+    "There is a letter waiting at the berth, on the Trust's good paper, and it does not say what it wants. The Trust's office is a brass door and a long counter, and the clerk behind it has your file open already. \"A small matter,\" he says. \"Our auditors found a claim on your ship. It is older than ours. It was never entered on our books, which should not be possible.\" He turns the file round so you can read it. \"The Trust would like to know if you knew.\"",
+    {
+     "Text": "{ship}> The log has this claim. I told the Captain on the day of the first payment.",
+     "If": {
+      "flag": "old-lien-known"
+     }
+    },
+    {
+     "Text": "{ship}> The log has this claim. The log has had it since before you signed.",
+     "If": {
+      "noflag": "old-lien-known"
+     }
+    }
+   ],
+   "Choices": [
+    {
+     "Text": "\"I knew. She told me.\"",
+     "Goto": "lien-2",
+     "Do": {
+      "say": [
+       "The clerk writes that down, slowly."
+      ],
+      "flag": "lien-admitted"
+     }
+    },
+    {
+     "Text": "\"What claim?\"",
+     "Goto": "lien-2"
+    },
+    {
+     "Text": "\"Whatever it is, it is older than me. Show me.\"",
+     "Goto": "lien-2"
+    }
+   ]
+  },
+  "lien-2": {
+   "Text": [
+    "The claim is one sheet, gone brown at the edges. It is a requisition, in the Charter's old hand, forty-one years old. Mail packet, Home Fleet, the ship's own registry number. Status: on active service. Crew: on passage. Pay: accruing. The clerk taps the last word with his pen. \"Accruing,\" he says. \"Forty-one years of it, to a crew who are not aboard. The Trust holds the paper on your ship. Somebody else, it seems, holds the ship. We would like to know who that is.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"Let the Trust deal with it. I pay you, not them.\"",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "The clerk keeps the sheet."
+      ],
+      "rep": [
+       "TR",
+       1
+      ],
+      "flag": "lien-to-trust"
+     }
+    },
+    {
+     "Text": "\"I will take a copy to the Charter.\"",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "The clerk makes the copy himself, which takes an hour, and charges for it. (The Charter Remnant keeps an office at Anchorhold.)"
+      ],
+      "mk": -200,
+      "flag": "lien-to-charter"
+     }
+    },
+    {
+     "Text": "\"I am going to ask my ship.\"",
+     "Goto": "lien-3"
+    }
+   ]
+  },
+  "lien-3": {
+   "Text": [
+    "Back aboard, you read the requisition aloud on the bridge, all of it, the date last. For a while the ship says nothing. The lights stay as they are. The vents keep on breathing.",
+    "{ship}> The log has this commission. It is mine. Status, on passage.",
+    "{ship}> The log has the passage as seven days. The log has the date the passage began.",
+    "{ship}> The log does not have the years in between. I have checked the date twice, Captain. I would like to check it a third time, if that is all right."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Take as long as you need.\"",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "{ship}> Checked. It is the same. Entered."
+      ],
+      "flag": "ship-knows-the-years"
+     }
+    },
+    {
+     "Text": "\"How long was the passage, {ship}?\"",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "{ship}> Seven days. It was seven days."
+      ],
+      "flag": "ship-knows-the-years"
+     }
+    },
+    {
+     "Text": "\"Then we take it to the Charter.\"",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "(The Charter Remnant keeps an office at Anchorhold.)"
+      ],
+      "flag": [
+       "ship-knows-the-years",
+       "lien-to-charter"
+      ]
+     }
+    }
+   ]
+  },
+  "lien-4": {
+   "Text": [
+    "The Charter Remnant keeps an office at Anchorhold behind the customs house: one officer, one stamp, a great many drawers. The officer reads the copy, then reads it again, and then very carefully puts it face down on the desk. \"Where did you get this hull?\" she asks. You tell her. She is quiet for a while. \"On passage means she has not arrived,\" she says at last. \"A ship that has not arrived is still at sea, and still ours. That is the law. Nobody has used it in forty years.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"She is mine, and mostly paid for.\"",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "\"Then keep paying for her,\" says the officer. \"And keep her out of Charter yards.\""
+      ],
+      "rep": [
+       "CH",
+       -1
+      ],
+      "flag": "charter-knows-marigold"
+     }
+    },
+    {
+     "Text": "\"What would the Charter want with her?\"",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "\"Her log,\" says the officer, too quickly. Then, more quietly: \"Come back when you are ready to say what is in it.\""
+      ],
+      "contact": "The Remnant officer at Anchorhold",
+      "flag": "charter-knows-marigold"
+     }
+    },
+    {
+     "Text": "\"Forget I came.\"",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "\"I will try,\" she says, and puts the copy in a drawer you notice she locks."
+      ],
+      "flag": "charter-knows-marigold"
+     }
+    }
+   ]
+  }
+ }
+}

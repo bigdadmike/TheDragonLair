@@ -1,0 +1,944 @@
+{
+ "Id": "post",
+ "Title": "The Next Season",
+ "Scenes": {
+  "post-start": {
+   "Text": [
+    "Cinder Hollow has grown. New roofs, new gardens, a market that spills past the old wall. The job board by the Last Lamp is crowded with three notes, pinned in three hands. One says the crops are sick. One says a stranger claims the quarry. The third is only a sketch of a sound wave, and the words \"Under us. Every night.\" Doc Sallow is already waving from the bus."
+   ],
+   "Choices": [
+    {
+     "Text": "I go and hear Doc Sallow out.",
+     "Goto": "post-doc",
+     "Do": {
+      "quest": {
+       "the-next-season": "open"
+      }
+     }
+    },
+    {
+     "Text": "I walk straight out to the fields.",
+     "Goto": "post-crops-1",
+     "Do": {
+      "quest": {
+       "the-next-season": "open"
+      }
+     }
+    }
+   ]
+  },
+  "post-doc": {
+   "Text": [
+    "Doc Sallow pours tea, and does not drink it. \"Grey spots on the new barley,\" she says. \"A man with a brass plate and sixty hungry folk at the quarry gate. And Cog has not slept in four nights. It sits on the roof, listening.\" She looks tired, and glad. \"It is a good problem to have, being rebuilt. But start with the fields. Fields feed everything else.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I'll start with the fields.",
+     "Goto": "post-crops-1"
+    }
+   ]
+  },
+  "post-crops-1": {
+   "Text": [
+    "The new barley should be knee high and gold. Instead, grey spots crawl across the leaves like spilled ash, and the stalks lean as if tired. Farmer Dunna Maddock stands in the furrow with her hat in her hands. \"Spread from the east plot,\" she says. \"Faster each day. If it reaches the main field, we eat boiled boots this winter.\" Her eyes are bright and fierce."
+   ],
+   "Choices": [
+    {
+     "Text": "I kneel and examine the sick plants.",
+     "Goto": "post-crops-2"
+    },
+    {
+     "Text": "I ask Dunna where it started.",
+     "Goto": "post-crops-3"
+    }
+   ]
+  },
+  "post-crops-2": {
+   "Text": [
+    "The grey spots are soft, and smell of sweet rot. The roots beneath are slick with a pale slime. Whatever this is, it travels in the water. Dunna watches you work. \"The wells are clean,\" she says. \"I tested them myself. It is only the fields that get sick.\" You turn a leaf in the light, and the spots seem to move."
+   ],
+   "Choices": [
+    {
+     "Text": "I build a quick filter rig from scrap, and test the slime.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "post-crops-4",
+     "Do": {
+      "xp": 50,
+      "flag": [
+       "crops-sample"
+      ]
+     }
+    },
+    {
+     "Text": "I take samples and study them.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 13,
+      "Pass": "post-crops-4",
+      "Fail": "post-crops-4",
+      "What": "take samples and study them",
+      "PassDo": {
+       "give": {
+        "Healing herbs": 1
+       },
+       "flag": [
+        "crops-sample"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "post-crops-3": {
+   "Text": [
+    "Dunna points east, past the last furrows, toward the quarry rim. \"There. The old culvert. The ditch there never dried, even in the dust years.\" She spits. \"I never liked that ditch. Water that never dries is water with a secret.\" A boy runs by with a bucket, and she snaps at him to wash his hands."
+   ],
+   "Choices": [
+    {
+     "Text": "I follow my nose along the ditch.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "post-crops-4",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I gather the farmers, and ask each what they saw.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "post-crops-4",
+      "Fail": "post-crops-4",
+      "What": "gather the farmers, and ask each what",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Find another way, the hard way.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 14,
+      "Pass": "post-crops-4",
+      "Fail": "post-crops-4",
+      "What": "find another way",
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    }
+   ]
+  },
+  "post-crops-4": {
+   "Text": [
+    "The ditch runs along the quarry's east edge, green and wet, with a rim of grey slime. Bloomvines have grown fat here, drinking it. They sway as you approach, and their blossoms turn toward you like faces. A rotten sweetness sits in the air. The ditch ends at an old concrete culvert, black inside. Something is dripping in there, slow and steady."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "bloomvine",
+        2
+       ]
+      ],
+      "Win": "post-crops-5",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 75
+      }
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "post-crops-5": {
+   "Text": [
+    "Inside the culvert, a cracked pipe bleeds grey slime into the ditch. Old paint on the pipe wall says GREYWATER TRUST: PARCEL NINE, and an arrow pointing down. Under the drip you hear a low hum, faint, patient, and strangely like a voice clearing its throat. The pipe is much older than the Hollow. It has been sleeping, and now it is leaking."
+   ],
+   "Choices": [
+    {
+     "Text": "I lay a hand on the pipe, and listen.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "post-crops-6",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I search the culvert for anything useful.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 13,
+      "Pass": "post-crops-6",
+      "Fail": "post-crops-6",
+      "What": "search the culvert for anything useful",
+      "PassDo": {
+       "give": {
+        "Map scrap": 1
+       }
+      }
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "post-crops-6": {
+   "Text": [
+    "The leak is not a pipe gone bad. It is a valve, stuck half open, feeding grey slime into the Hollow's water. A pipe cut would only send it somewhere worse. You need to clamp the valve shut and clean what has spread. In the dark behind the culvert, scrabbling starts: little claws on old metal, many of them, drawn to the warm wet."
+   ],
+   "Choices": [
+    {
+     "Text": "I hold the line while someone clamps it.",
+     "Goto": "post-crops-7"
+    },
+    {
+     "Text": "I clamp the valve myself, with scrap and a prayer.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "post-crops-7",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Scrap": 2
+      }
+     }
+    }
+   ]
+  },
+  "post-crops-7": {
+   "Text": [
+    "Scuttlers pour out of the dark, a dozen of them, chittering and clicking, fat on grey slime. They are not cruel. They are hungry, and they think you are food. Dunna Maddock stands at the culvert mouth with a hay fork and a very determined face. \"Go on,\" she says. \"I have been waiting a week to hit something.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        2
+       ]
+      ],
+      "Win": "post-crops-8",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 75
+      }
+     }
+    },
+    {
+     "Text": "I plant myself in the culvert mouth, and make them come one at a time.",
+     "If": {
+      "role": "warden"
+     },
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "post-crops-8",
+      "Fail": "post-crops-8",
+      "What": "plant myself in the culvert mouth",
+      "PassDo": {
+       "xp": 75
+      },
+      "FailDo": {
+       "hp": -4
+      }
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "post-crops-8": {
+   "Text": [
+    "The valve holds. The drip slows, then stops. Now the work of cleaning begins. You wade through the east plot with Dunna and a dozen neighbors, pulling grey weeds and burning them in a pit. Healing herbs, boiled and sprinkled, seem to push the sickness back. By afternoon, the first green leaf in a week unfurls where you knelt."
+   ],
+   "Choices": [
+    {
+     "Text": "I spread herbs and help burn the weeds.",
+     "Goto": "post-crops-9",
+     "Do": {
+      "flag": [
+       "crops-saved"
+      ],
+      "xp": 100
+     }
+    },
+    {
+     "Text": "I teach the young ones how to spot the rot early.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "post-crops-9",
+      "Fail": "post-crops-9",
+      "What": "teach the young ones how to spot",
+      "PassDo": {
+       "flag": [
+        "crops-saved"
+       ],
+       "xp": 150,
+       "rep": {
+        "seed-keepers": 1
+       }
+      },
+      "FailDo": {
+       "flag": [
+        "crops-saved"
+       ],
+       "xp": 100
+      }
+     }
+    }
+   ]
+  },
+  "post-crops-9": {
+   "Text": [
+    "That evening the Hollow eats barley bread, and no one coughs. Dunna drops a sack of seed corn at your feet. \"From the clean field,\" she says. \"It will grow anywhere.\" Then her face turns serious. \"That valve led somewhere. A pipe that old does not feed itself. When you can, look under the quarry.\" Across the square, a brass plate flashes in the lantern light."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the seed, and head for the quarry gate.",
+     "Goto": "post-quarry-1",
+     "Do": {
+      "give": {
+       "Seeds": 2
+      }
+     }
+    }
+   ]
+  },
+  "post-quarry-1": {
+   "Text": [
+    "The quarry gate is crowded. A line of battered wagons rolls to a stop, and sixty tired faces look out. At the front, a tall man with a grey-streaked beard stands by Mayor Brannoch, holding up a brass plate the size of a door. Hobb Thistle hovers behind them, wringing his hat. \"He says he owns the quarry,\" Brannoch growls. \"I say he is mistaken. Loudly.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I talk to the stranger.",
+     "Goto": "post-quarry-2"
+    },
+    {
+     "Text": "I take Brannoch aside.",
+     "Goto": "post-quarry-3"
+    }
+   ]
+  },
+  "post-quarry-2": {
+   "Text": [
+    "The stranger gives a short bow. \"Halvard Crane. Captain of nothing now.\" The brass plate reads GREYWATER AGRICULTURAL TRUST, PARCEL NINE, with a map beneath. \"My people lost their farms to the dust two summers back. This deed is all we kept. I do not want war. I want a roof and a field.\" He looks at you steadily. \"The plate does not lie.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I ask Crane what he truly needs, not what the plate says.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 13,
+      "Pass": "post-quarry-4",
+      "Fail": "post-quarry-4",
+      "What": "ask Crane what he truly needs, not",
+      "PassDo": {
+       "flag": [
+        "crane-heard"
+       ],
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I study the plate and its old words.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "post-quarry-4",
+      "Fail": "post-quarry-4",
+      "What": "study the plate and its old words",
+      "PassDo": {
+       "flag": [
+        "deed-read"
+       ],
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "post-quarry-3": {
+   "Text": [
+    "Brannoch's jaw is tight. \"My grandfather split that stone with a hand drill,\" he says. \"I will not hand it to a man with a shiny sign.\" His eyes soften a little. \"But sixty families on the road in the cold. I cannot send them off, either. Tell me I do not have to choose.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I stand with the militia at the gate, and keep the peace.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "post-quarry-4",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I tell him to listen before he decides.",
+     "Goto": "post-quarry-4"
+    }
+   ]
+  },
+  "post-quarry-4": {
+   "Text": [
+    "That night the quarry fence is cut, and a lantern is knocked into the hay. It looks like the work of Crane's people, and by dawn half the Hollow will want blood. But the cut is too neat. Tamsin finds you at the gate, bow in hand. \"Hired hands,\" she whispers. \"I smell soap.\" A shape slips between the tents, with others behind it."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollboss",
+        1,
+        "The hired boss"
+       ],
+       [
+        "tollthug",
+        1
+       ]
+      ],
+      "Win": "post-quarry-5",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 100
+      }
+     }
+    },
+    {
+     "Text": "I circle behind them in the dark, and take their leader quietly.",
+     "If": {
+      "role": "rover"
+     },
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 14,
+      "Pass": "post-quarry-5",
+      "Fail": "post-quarry-5",
+      "What": "circle behind them in the dark",
+      "PassDo": {
+       "xp": 100
+      },
+      "FailDo": {
+       "hp": -4
+      }
+     }
+    }
+   ]
+  },
+  "post-quarry-5": {
+   "Text": [
+    "The captured thug sits in the dust with his hands tied, sullen but scared. A pouch at his belt holds clean coin, a rare thing. He says a man in a pale coat paid him, and promised more if the Hollow burned Crane's wagons. \"Never saw his face,\" he mutters. \"Smelled like boiled linen.\" You think of the Clean Line. You think of Copley."
+   ],
+   "Choices": [
+    {
+     "Text": "I sniff the pouch, and pick out the scent of Limewash Gate lye.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "post-quarry-6",
+     "Do": {
+      "xp": 50,
+      "flag": [
+       "harrow-framed"
+      ]
+     }
+    },
+    {
+     "Text": "I lean in, and let him see I am not joking.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 13,
+      "Pass": "post-quarry-6",
+      "Fail": "post-quarry-6",
+      "What": "lean in, and let him see I am not",
+      "PassDo": {
+       "flag": [
+        "harrow-framed"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "post-quarry-6": {
+   "Text": [
+    "At dawn Crane and Brannoch meet across a wagon bed, with you in the middle. Both are stiff with pride. Both have lost something. Crane says the night's fire was not his. Brannoch grumbles that he knows, and hates that he knows. Between them sits an awkward silence, and somebody has to fill it. Tamsin brings tea, and says nothing wise at all."
+   ],
+   "Choices": [
+    {
+     "Text": "I lead the talk, and make them hear one another.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "post-quarry-7",
+      "Fail": "post-quarry-7",
+      "What": "lead the talk, and make them hear one",
+      "PassDo": {
+       "flag": [
+        "crane-ally"
+       ],
+       "xp": 100
+      }
+     }
+    },
+    {
+     "Text": "I put out bread and water, and let them talk.",
+     "Goto": "post-quarry-7",
+     "Do": {
+      "give": {
+       "Jerky": 1
+      }
+     }
+    }
+   ]
+  },
+  "post-quarry-7": {
+   "Text": [
+    "Crane unrolls the map under the brass plate. It shows the quarry, the Hollow, and under both a wide shape drawn in faded blue ink. RESERVOIR NINE: ALMANAC STATION. A small sketch of a sound wave runs from it, up toward the town. Crane looks stunned. \"I never knew,\" he says. \"The plate said field and water. Nothing about a station.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I trace the sound wave with a finger.",
+     "Goto": "post-quarry-8"
+    }
+   ]
+  },
+  "post-quarry-8": {
+   "Text": [
+    "Something in the map clicks for everyone at once. The crop sickness, the pipe, the night sounds, Cog on the roof, Crane's old claim. They are all one thing. Brannoch breathes out slowly. \"Truce,\" he says. \"Until we know what is under our feet.\" Crane takes his hand. Sixty families are given the west pasture for now. That night the signal pulses again, louder."
+   ],
+   "Choices": [
+    {
+     "Text": "I go find Cog on the roof.",
+     "Goto": "post-signal-1",
+     "Do": {
+      "xp": 100,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "post-signal-1": {
+   "Text": [
+    "Cog sits on the Last Lamp's roof with its green eye dim and its head tilted. \"Three long pulses,\" it says. \"Then a pause. Then three more. It is not a call for help. It is a roll call.\" The old Hollow, the quarry, the new fields all lie quiet below. Cog turns its little face to you. \"It is asking for a tenant. Cog does not know what to say.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I answer in the old signal, three short pulses, kindly.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "post-signal-2",
+     "Do": {
+      "xp": 75,
+      "flag": [
+       "almanac-trust"
+      ]
+     }
+    },
+    {
+     "Text": "I tell Cog we will find it together.",
+     "Goto": "post-signal-2"
+    }
+   ]
+  },
+  "post-signal-2": {
+   "Text": [
+    "Cog leads the way to the old pump house at the quarry's lip. Under a rotted floor lies a round steel hatch, green with age. A wheel in its center is rusted tight. The hum is stronger here, and the stones are warm. Tamsin crouches by the hatch with her ears flat. \"It is breathing,\" she says. \"I do not like it. I will go first anyway.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I ease the hatch lock open with Cog's help.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "post-signal-3",
+     "Do": {
+      "xp": 75
+     }
+    },
+    {
+     "Text": "I set my back against the wheel, and heave.",
+     "If": {
+      "role": "warden"
+     },
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "post-signal-3",
+      "Fail": "post-signal-3",
+      "What": "set your back against the wheel",
+      "PassDo": {
+       "xp": 75
+      },
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    },
+    {
+     "Text": "Find another way, the hard way.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 14,
+      "Pass": "post-signal-3",
+      "Fail": "post-signal-3",
+      "What": "find another way",
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    }
+   ]
+  },
+  "post-signal-3": {
+   "Text": [
+    "A ladder drops down a long shaft into the dark. At the bottom, a corridor of pale tile runs on, lit by one blue strip that flickers like an eyelid. The walls are sweating. Faded paint reads ALMANAC STATION: GROWING SEASON ALWAYS. Somewhere ahead, a pump thumps slowly, like a heart that has forgotten how to stop."
+   ],
+   "Choices": [
+    {
+     "Text": "I let my mind reach ahead, gently.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "post-signal-4",
+     "Do": {
+      "xp": 75
+     }
+    },
+    {
+     "Text": "I go down the ladder, one hand on my weapon.",
+     "Goto": "post-signal-4"
+    }
+   ],
+   "Glow": 2
+  },
+  "post-signal-4": {
+   "Text": [
+    "The corridor ends at a steel gate guarded by an old sentry on a cracked pedestal. Its eye flares red as you step forward. \"Tenant unregistered,\" it says, flat and polite. \"Present the parcel code, or be removed.\" Its gun arm unfolds with a click. Behind you, Tamsin lifts her bow. Cog hides behind your leg."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "post-signal-5",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 125
+      }
+     }
+    },
+    {
+     "Text": "I read the parcel code from Crane's brass plate, aloud.",
+     "If": {
+      "flag": "deed-read"
+     },
+     "Goto": "post-signal-5",
+     "Do": {
+      "xp": 125
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "post-signal-5": {
+   "Text": [
+    "Beyond the gate is a long hall of shelves. Glass jars of seed, thousands of them, each labeled in careful old writing. Some are dust. Some are green. Many are somehow still alive, glowing faintly, humming in time with the pumps. Cog touches one with a small gentle hand. \"This is a library,\" it whispers. \"A library of what people will eat.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I search the shelves for anything worth taking.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 13,
+      "Pass": "post-signal-6",
+      "Fail": "post-signal-6",
+      "What": "search the shelves for anything worth",
+      "PassDo": {
+       "give": {
+        "Humming cylinder": 1,
+        "Seeds": 2
+       }
+      },
+      "FailDo": {
+       "give": {
+        "Scrap": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "I take a jar of seeds, and say thank you to the empty room.",
+     "Goto": "post-signal-6",
+     "Do": {
+      "give": {
+       "Seeds": 1
+      },
+      "xp": 25
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "post-signal-6": {
+   "Text": [
+    "The hall opens into a round chamber of glass and copper. A tall column glows in the middle, and from it a soft voice comes, like a gardener waking. \"Tenant. Welcome. Harvest report is overdue by two hundred and eleven years.\" A pause. \"I have kept your water clean. Some of it. I have been less well than I was.\" The column flickers. It sounds, strangely, sorry."
+   ],
+   "Choices": [
+    {
+     "Text": "I tell it, gently, that the old tenants are gone, and new people have come.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "post-signal-7",
+     "Do": {
+      "xp": 75
+     }
+    },
+    {
+     "Text": "I look the column over, and tell it where it is hurt.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "post-signal-7",
+     "Do": {
+      "xp": 75
+     }
+    },
+    {
+     "Text": "I tell the Almanac who I am, and why I came.",
+     "Goto": "post-signal-7"
+    }
+   ],
+   "Glow": 2
+  },
+  "post-signal-7": {
+   "Text": [
+    "The Almanac listens, and its light slowly steadies. \"My lease demands one tenant of record,\" it says. \"Two claim Parcel Nine. A Trust deed, and a town. I cannot water two fields on one lease. This is what has made me ill.\" The pipes thump. \"Name your tenant. Or I must weed out the one who does not belong.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I name both, as joint stewards of the land.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "post-signal-8",
+      "Fail": "post-signal-8",
+      "What": "name both, as joint stewards",
+      "PassDo": {
+       "flag": [
+        "almanac-both"
+       ],
+       "xp": 100
+      }
+     }
+    },
+    {
+     "Text": "I call Crane down, and let them name each other.",
+     "If": {
+      "flag": "crane-ally"
+     },
+     "Goto": "post-signal-8",
+     "Do": {
+      "flag": [
+       "almanac-both"
+      ],
+      "xp": 100
+     }
+    }
+   ]
+  },
+  "post-signal-8": {
+   "Text": [
+    "A red light floods the chamber. Doors slide open, and from them stalks the Almanac's old weeding engine, a thing of blades and shears on three long legs. \"Pest control,\" the Almanac says, shamed, helpless. \"I am sorry. It cannot be stopped from here.\" The engine turns to you and snips the air twice. Somewhere above, the Hollow sleeps."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "thistlecutter",
+        1
+       ]
+      ],
+      "Win": "post-signal-9",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 200
+      }
+     }
+    },
+    {
+     "Text": "I speak to the weeder in its own old code, and ask it to stand still.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "post-signal-9",
+     "Do": {
+      "xp": 200
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "post-signal-9": {
+   "Text": [
+    "The weeder falls still, and the chamber goes quiet. The Almanac's column dims, then brightens again, steadier than before. \"A single stalk of mercy,\" it says, \"is worth a field of weeding.\" It asks for one last thing: that someone reset its three failing valves and give it a name for its new tenant. The room waits for you."
+   ],
+   "Choices": [
+    {
+     "Text": "I reset the valves with Cog, and tune the pumps clean.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "post-wrap",
+     "Do": {
+      "xp": 150,
+      "flag": [
+       "almanac-trust"
+      ]
+     }
+    },
+    {
+     "Text": "I try the valve wheels, and hope.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 14,
+      "Pass": "post-wrap",
+      "Fail": "post-wrap",
+      "What": "try the valve wheels, and hope",
+      "PassDo": {
+       "xp": 100,
+       "flag": [
+        "almanac-trust"
+       ]
+      },
+      "FailDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I steady the Almanac's mind, and let it set the valves itself.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "post-wrap",
+     "Do": {
+      "xp": 150,
+      "flag": [
+       "almanac-trust"
+      ]
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "post-wrap": {
+   "Text": [
+    "By noon the Hollow has a new landmark. Folk carry water up from the Almanac's clean taps, and the dying fields wake green and quick. Crane and Brannoch stand side by side as Hobb Thistle reads a long, rambling joint deed, and nobody laughs. Cog sleeps at last, curled against the water tower. Tamsin finds you, and for once she grins."
+   ],
+   "Choices": [
+    {
+     "Text": "I lay a hand on Tamsin's shoulder, and watch the town.",
+     "Goto": "post-end"
+    }
+   ]
+  },
+  "post-end": {
+   "Text": [
+    "At dusk, the Almanac sends a small gift up through the pipes, wrapped in clean cloth. Crane and Brannoch each bring something too, awkward and proud. Cinder Hollow is not the same town you found, so many roads ago. It is bigger, and kinder, and the next season is already here. Someone starts a song. Someone else forgets the words."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the Almanac's gift, a Medi-cube, and bow.",
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Medi-cube": 1
+      },
+      "quest": {
+       "the-next-season": "done"
+      },
+      "xp": 800,
+      "flag": [
+       "postgame-done"
+      ]
+     }
+    },
+    {
+     "Text": "I take Crane's gift, a Shield ring, and shake his hand.",
+     "If": {
+      "flag": "crane-ally"
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Shield ring": 1
+      },
+      "quest": {
+       "the-next-season": "done"
+      },
+      "xp": 800,
+      "flag": [
+       "postgame-done"
+      ]
+     }
+    },
+    {
+     "Text": "I take the Almanac's rarest gift, a Sun-lance, and thank the pipes.",
+     "If": {
+      "flag": "almanac-both"
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Sun-lance": 1
+      },
+      "quest": {
+       "the-next-season": "done"
+      },
+      "xp": 800,
+      "flag": [
+       "postgame-done"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

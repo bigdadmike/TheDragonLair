@@ -1,0 +1,226 @@
+{
+ "Prefix": "sfe",
+ "Title": "The Siren",
+ "MinAct": 3,
+ "Entry": "act:3",
+ "EntryRaw": "act>=3",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "sfe-c1-s01",
+   "Act": 0,
+   "Module": "sfe",
+   "Title": "The test",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "A notice, and under it a smaller one somebody wrote by hand: SIREN TEST FRIDAY 06:00.",
+    "The hand-written one says PLEASE NOT.",
+    "SUMP> Last time that siren went, it meant it.",
+    "SUMP> Half the Wash still wakes up at the pitch. The Authority wants a tick in a box.",
+    "sYn3rgy> A siren that has not sounded in years is either broken or waiting. I would like to know which before Friday."
+   ],
+   "Choices": [
+    {
+     "Text": "Check the siren before Friday.",
+     "Next": "sfe-c1-s02",
+     "Effects": {
+      "flags": [
+       "sfe-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Let the test run.",
+     "Next": "sfe-c1-s05",
+     "Effects": {
+      "flags": [
+       "sfe-let-it",
+       "sfe-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "sfe-c1-s02",
+   "Act": 0,
+   "Module": "sfe",
+   "Title": "The siren host",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The siren's controller is a box on the wall older than the wall's paint,",
+    "with a host behind it nobody has logged into since the Surge."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "sfe-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 30
+  },
+  {
+   "Id": "sfe-c1-s03",
+   "Act": 0,
+   "Module": "sfe",
+   "Title": "The last event",
+   "Chapter": 0,
+   "Trigger": "encounter-done:sfe-e01",
+   "Text": [
+    "The last event is the Surge. The siren fired.",
+    "Then a command, eleven minutes later, from an Authority account: SILENCE. Reason field: PANIC MANAGEMENT.",
+    "sYn3rgy> They turned it off while the water was still coming.",
+    "sYn3rgy> That is in the log. It is not in any newsnet archive I can reach. Now it is in yours."
+   ],
+   "Choices": [
+    {
+     "Text": "Run Friday's test, and tell the Wash why the siren matters.",
+     "Next": "sfe-c1-s04",
+     "Effects": {
+      "humanity": 2,
+      "rep": {
+       "washline": 4,
+       "authority": 2
+      },
+      "flags": [
+       "sfe-test-runs",
+       "sfe-told-wash"
+      ]
+     }
+    },
+    {
+     "Text": "Copy the log for the Commons. A Surge record.",
+     "Next": "sfe-c1-s04",
+     "Effects": {
+      "rep": {
+       "commons": 6,
+       "authority": -4
+      },
+      "flags": [
+       "sfe-copied",
+       "sfe-test-runs"
+      ]
+     }
+    },
+    {
+     "Text": "Disable the test. Let the siren stay silent.",
+     "Next": "sfe-c1-s04",
+     "Effects": {
+      "humanity": -2,
+      "rep": {
+       "washline": 3,
+       "authority": -6
+      },
+      "flags": [
+       "sfe-silenced"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 36
+  },
+  {
+   "Id": "sfe-c1-s04",
+   "Act": 0,
+   "Module": "sfe",
+   "Title": "Friday",
+   "Chapter": 0,
+   "Trigger": "flag:sfe-read-it",
+   "Text": [
+    "Friday, 06:00. Either the siren sounds for thirty seconds and the Wash stands",
+    "very still, or it does not, and the Authority writes \"deferred\".",
+    "SUMP> Either way, it works. Now we know. I would rather know."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 20,
+      "flags": [
+       "sfe-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 48
+  },
+  {
+   "Id": "sfe-c1-s05",
+   "Act": 0,
+   "Module": "sfe",
+   "Title": "Let it",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Friday, 06:00. The siren works. Thirty seconds. Nobody in the Wash goes back to sleep.",
+    "sYn3rgy> A tick in a box. Several hundred people awake. The box does not have a column for that."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 57
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "sfe-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Sentry brute",
+    "Barrier logic"
+   ],
+   "Objective": "read the siren's last event",
+   "Fail": {
+    "heat": 1,
+    "flags": [
+     "sfe-tripped"
+    ]
+   },
+   "Reward": {
+    "xp": 35,
+    "flags": [
+     "sfe-read-it"
+    ]
+   },
+   "Note": "three nodes; the host's clock is still set to the night of the Surge",
+   "Scene": "sfe-c1-s02",
+   "Line": 34
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 3
+}

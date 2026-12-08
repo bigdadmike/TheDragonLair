@@ -1,0 +1,235 @@
+{
+ "Prefix": "nrb",
+ "Title": "Exact Change",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "nrb-c1-s01",
+   "Act": 0,
+   "Module": "nrb",
+   "Title": "The machine that pays out",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "A pachinko parlour on the Row has one machine that pays every fourth night.",
+    "Always the same seat. Always the same old man.",
+    "MAMA OZU> The parlour thinks it is luck. The bank that owns the parlour thinks it is theft.",
+    "MAMA OZU> They will pay to know which. So will the old man, to not know."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the bank's side of it.",
+     "Next": "nrb-c1-s02",
+     "Effects": {
+      "flags": [
+       "nrb-bank"
+      ]
+     }
+    },
+    {
+     "Text": "Take the old man's.",
+     "Next": "nrb-c1-s02",
+     "Effects": {
+      "flags": [
+       "nrb-oldman"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 19
+  },
+  {
+   "Id": "nrb-c1-s02",
+   "Act": 0,
+   "Module": "nrb",
+   "Title": "Inside the machine",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The machine's firmware is older than you are. It still wants a handshake."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "nrb-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 30
+  },
+  {
+   "Id": "nrb-c1-s03",
+   "Act": 0,
+   "Module": "nrb",
+   "Title": "The line nobody wrote",
+   "Chapter": 0,
+   "Trigger": "flag:nrb-table",
+   "Text": [
+    "The payout table has a line nobody at the bank wrote. It is a pension.",
+    "Somebody set it up the week of the Surge and signed it with a teller's id.",
+    "sYn3rgy> That is not a bug. That is a decision somebody made at a desk and never told anyone."
+   ],
+   "Choices": [
+    {
+     "Text": "Give the bank the table.",
+     "Next": "",
+     "Effects": {
+      "credits": 500,
+      "humanity": -3,
+      "rep": {
+       "halvorsen": 8
+      },
+      "flags": [
+       "nrb-told"
+      ]
+     }
+    },
+    {
+     "Text": "Tell the bank it is a firmware fault.",
+     "Next": "",
+     "Effects": {
+      "credits": 150,
+      "humanity": 2,
+      "rep": {
+       "halvorsen": 3
+      },
+      "flags": [
+       "nrb-kept"
+      ]
+     }
+    },
+    {
+     "Text": "Move the line where no audit will look.",
+     "Next": "",
+     "Effects": {
+      "heat": 2,
+      "humanity": 4,
+      "rep": {
+       "halvorsen": -4
+      },
+      "flags": [
+       "nrb-kept"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 35
+  },
+  {
+   "Id": "nrb-c1-s04",
+   "Act": 0,
+   "Module": "nrb",
+   "Title": "Fourth night, empty seat",
+   "Chapter": 0,
+   "Trigger": "flag:nrb-told",
+   "Text": [
+    "Four nights later you walk past the parlour. You look at the seat.",
+    "It is empty. The machine has a new front panel."
+   ],
+   "Choices": [
+    {
+     "Text": "Keep walking.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "nrb-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 46
+  },
+  {
+   "Id": "nrb-c1-s05",
+   "Act": 0,
+   "Module": "nrb",
+   "Title": "Fourth night",
+   "Chapter": 0,
+   "Trigger": "flag:nrb-kept",
+   "Text": [
+    "Four nights later you walk past the parlour. You look at the seat.",
+    "He is there. He does not look up. The machine pays."
+   ],
+   "Choices": [
+    {
+     "Text": "Keep walking.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "nrb-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 54
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "nrb-e01",
+   "Reuse": "",
+   "Kind": "puzzle",
+   "Tier": "2",
+   "Ice": [],
+   "Objective": "read the payout table",
+   "Fail": {
+    "heat": 2
+   },
+   "Reward": {
+    "flags": [
+     "nrb-table"
+    ]
+   },
+   "Note": "a HANDSHAKE of length 4; the machine's firmware is older than you are.",
+   "Scene": "nrb-c1-s02",
+   "Line": 33
+  }
+ ],
+ "Placeholders": [
+  {
+   "Kind": "NPC",
+   "Text": "Mama Ozu | short, about money, remembers everything | commons",
+   "Line": 10
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Old Teru | never smiles, counts twice | washline",
+   "Line": 11
+  },
+  {
+   "Kind": "NPC",
+   "Text": "the Vendor | feeds everyone, tells nobody | washline",
+   "Line": 12
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Razor Ichi | polite, expensive, loyal to the invoice | commons",
+   "Line": 13
+  }
+ ],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

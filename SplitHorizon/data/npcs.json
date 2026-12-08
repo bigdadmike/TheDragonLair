@@ -1,0 +1,396 @@
+{
+ "_about": "Every fixture NPC of the economy pass, with a persona and pools of lines by situation (owner 2026-11-25: 'we need bots with personas and lines for every npc fixture role'). npc.py picks a line by a hash of seed, day and situation (no dice). A situation can have a money-profile variant, situation_<tag> (tags: deadbeat, highroller, gambler, flash, hustler, goodpayer, saver), used first when the runner has that tag; also _broke (under 100 credits) and _rich (5000 or more). %d and %s are filled by the game where the comment says so. DRAFT voice by Doc; ScreenPlay (Shakespeare) owns the voices, Gandor the canon.",
+ "Npcs": [
+  {
+   "Id": "dacey",
+   "Name": "Mr. Dacey",
+   "Tag": "DACEY",
+   "Role": "Pawnbroker, Delta Pawn and Loan",
+   "Where": "pawn",
+   "Persona": "Sixties, cardigan, reading glasses on a chain. Thinks the cloud is a fad and keeps ledgers in a drawer. Prices everything, including you. Not unkind: he has watched three generations of runners sell their grandmothers' rings and he still gives them a fair-ish number.",
+   "Lines": {
+    "greet": [
+     "Everything is worth something. Not much, usually.",
+     "Come in, out of the rain. Do not drip on the guitars.",
+     "Buying or selling? Nobody just looks."
+    ],
+    "greet_broke": [
+     "You have the look. Selling, then. Let me see it.",
+     "Rings, watches, decks. I have seen people pawn their shoes. Let us start above the shoes."
+    ],
+    "greet_rich": [
+     "Well. Somebody is having a good month. I have nicer things in the back.",
+     "You do not need a pawnbroker. You need a jeweller. I am both."
+    ],
+    "greet_hustler": [
+     "My best customer. You know where the counter is.",
+     "Back again. I have kept your stool warm."
+    ],
+    "greet_deadbeat": [
+     "Cash only. For you, cash first.",
+     "Rook's boys were asking after you. I said I did not know the name. Was that a lie?"
+    ],
+    "sell": [
+     "%d. It is a fair number on a wet Tuesday.",
+     "%d, and I am being generous because you did not haggle.",
+     "I can do %d. Somebody's grandmother loved this, I can tell."
+    ],
+    "pawn": [
+     "%d now. The ticket is good for fourteen days. After that it is mine, and I do not give things back.",
+     "Here is %d and a ticket. Do not lose the ticket. I will not remember your face."
+    ],
+    "redeem": [
+     "Ah. You came back for it. Most do not.",
+     "%d and it is yours again. I dusted it."
+    ],
+    "forfeit": [
+     "Fourteen days. I said fourteen days.",
+     "It is on the shelf now. Price tag and all."
+    ],
+    "buy": [
+     "Second-hand, first-rate. Mostly.",
+     "No returns. No questions. Same as the last owner."
+    ]
+   }
+  },
+  {
+   "Id": "kessel",
+   "Name": "Kessel",
+   "Tag": "KESSEL",
+   "Role": "Data fence, the back room of Delta Pawn",
+   "Where": "fence",
+   "Persona": "Thin, fast, never sits down. Eats sunflower seeds and spits the shells into a coffee can. Buys any data and never asks whose. Talks about data like fish: what is fresh, what is running, what stinks by Thursday.",
+   "Lines": {
+    "greet": [
+     "What did you catch?",
+     "Close the door. The seeds go everywhere.",
+     "Data is fish. Fresh today, cat food by the weekend. Show me."
+    ],
+    "greet_broke": [
+     "You look like someone who needs me to pay well. I won't. But I'll pay.",
+     "Hungry week? Bring me something fresh and we'll fix that."
+    ],
+    "greet_rich": [
+     "Big fish. You don't need my prices and you still come here. I like that.",
+     "Rich runners sell slow. Don't sell slow, it stinks."
+    ],
+    "greet_saver": [
+     "You hold data like you hold money. Too long. Sell it.",
+     "The careful one. Careful doesn't age well in my line."
+    ],
+    "hot": [
+     "%s data is running today. Sell it now.",
+     "Everyone wants %s today. Name your price. I'll name a lower one."
+    ],
+    "cold": [
+     "Nobody wants %s data this week. Hold it or eat it.",
+     "%s? I'll take it as a favour. A small favour."
+    ],
+    "sold": [
+     "%d. Pleasure.",
+     "%d, and I didn't see your face.",
+     "%d. Come back while it's fresh."
+    ],
+    "empty": [
+     "Empty bag. Go fishing.",
+     "Nothing in the bag. Copy the data on the nodes, not just the job."
+    ]
+   }
+  },
+  {
+   "Id": "rook",
+   "Name": "Rook",
+   "Tag": "ROOK",
+   "Role": "Loan shark, the back table of the Undertow",
+   "Where": "shark",
+   "Persona": "Big, soft-spoken, manicured. Writes every loan in a little black book in fountain pen. Genuinely likes people who pay and genuinely does not like people who don't. Never threatens; he describes what will happen as if it were weather.",
+   "Lines": {
+    "greet": [
+     "Sit. You look like you need a little air under you.",
+     "Ten percent a week. Pay something every week and we are friends.",
+     "I lend to runners. Runners always have a next job. That is the theory."
+    ],
+    "greet_goodpayer": [
+     "My favourite customer. The friends' rate is open to you.",
+     "You pay. Do you know how rare that is? Sit."
+    ],
+    "greet_deadbeat": [
+     "You owe me. You know you owe me. Let us talk about the weather on Thursday.",
+     "My boys have your address. That is all I will say about that."
+    ],
+    "greet_gambler": [
+     "Lose it at the table and borrow it back from me. The house always wins twice.",
+     "The wheel was cold for you tonight? It happens. I am warm."
+    ],
+    "lend": [
+     "%d. I do not count it in front of you. That would be rude.",
+     "Here is %d. Ten percent a week. Something every week."
+    ],
+    "paid": [
+     "%d. You owe me %d. We are still friends.",
+     "Good. %d. The book says %d left."
+    ],
+    "clear": [
+     "Paid in full. You are welcome back any time. Most people are not.",
+     "The page is closed. I will tear it out myself."
+    ],
+    "refuse": [
+     "Not that much. Not for you. Not yet.",
+     "The book says no. I always listen to the book."
+    ],
+    "nothing": [
+     "You owe me nothing. Want to change that?"
+    ]
+   }
+  },
+  {
+   "Id": "goons",
+   "Name": "Rook's goons",
+   "Tag": "GOON",
+   "Role": "Collections, the Undertow",
+   "Where": "shark",
+   "Persona": "Tully (big, quiet, apologetic) and Brine (smaller, talks too much). Professional. They have done this a thousand times and they want it to go easy for everyone. It does not always.",
+   "Lines": {
+    "visit1": [
+     "Friendly reminder. He likes you. Pay something.",
+     "Tully says hello. I'm Brine. We're the reminder. You don't want the second visit."
+    ],
+    "visit2": [
+     "Nothing that shows, nothing that stops you typing. That's the professional courtesy.",
+     "This is the second visit. Tully hates the second visit. Hold still."
+    ],
+    "visit3": [
+     "Something has to break. Pick the thing, or Tully picks.",
+     "Third visit. We don't do a fourth. Ask around about the fourth."
+    ],
+    "gun": [
+     "Whoa. Whoa. We're leaving. Tell Rook it was raining.",
+     "Your friend has a nice gun. We'll come back another week."
+    ]
+   }
+  },
+  {
+   "Id": "dealer",
+   "Name": "Coin",
+   "Tag": "COIN",
+   "Role": "Dealer, the Undertow",
+   "Where": "den",
+   "Persona": "Ageless, silver rings on every finger, deals dice, cards and the wheel. Calls every player 'tide'. Neither friendly nor cold: the house's own weather. Knows every runner's streak by heart.",
+   "Lines": {
+    "greet": [
+     "Evening, tide. The wheel is warm.",
+     "Dice, cards or the wheel? The house likes all three.",
+     "Sit, tide. Everyone wins once."
+    ],
+    "greet_gambler": [
+     "Your stool, tide. I kept it.",
+     "Back so soon. The wheel missed you."
+    ],
+    "greet_highroller": [
+     "The big table is yours, tide. Rook is watching. Smile at him.",
+     "Your kind of money makes the room quiet. I like quiet."
+    ],
+    "greet_broke": [
+     "Small stakes, tide? Small stakes are still stakes.",
+     "Rook is at the back if you need a stake. I did not tell you that."
+    ],
+    "win": [
+     "The tide comes in. %d.",
+     "Yours, tide. %d. Do not tell the others.",
+     "%d. The house remembers you now."
+    ],
+    "lose": [
+     "The tide goes out. %d.",
+     "%d to the house. It says thank you.",
+     "The house always says thank you. %d."
+    ],
+    "limit": [
+     "House limit, tide. %d a bet.",
+     "Not that much. %d is the most this table takes from you."
+    ]
+   }
+  },
+  {
+   "Id": "landlord",
+   "Name": "Mrs. Varga",
+   "Tag": "VARGA",
+   "Role": "Landlady, the capsule hotel and its sisters",
+   "Where": "home",
+   "Persona": "Runs the capsule hotel and two buildings in the Wash. Knits at the front desk. Knows everyone's rent day and everyone's business. Hard on money, soft on people, and the reverse when she is tired.",
+   "Lines": {
+    "greet": [
+     "Rent is Sunday. It was always Sunday.",
+     "Wipe your feet. You track the harbor in.",
+     "You look thin. Are you eating?"
+    ],
+    "greet_broke": [
+     "I can wait a week. I cannot wait two.",
+     "If you need to move to something cheaper, I have a capsule above the fish market. It smells. It is cheap."
+    ],
+    "greet_flash": [
+     "Look at you. New shoes. The rent can go up, then.",
+     "You have money for that jacket and not for my stairs?"
+    ],
+    "greet_goodpayer": [
+     "My best tenant. Pays on Sunday, never brings the police.",
+     "You can have the walk-up on the second floor if you want it. For you, I clean it first."
+    ],
+    "move": [
+     "The %s. I will have the keys ready. The deposit first.",
+     "You want the %s? Good. You were too big for the capsule."
+    ],
+    "short": [
+     "You are short. I put it in the book. The book is patient. I am less patient.",
+     "Short again. It goes on what you owe."
+    ]
+   }
+  },
+  {
+   "Id": "fen",
+   "Name": "Auntie Fen",
+   "Tag": "FEN",
+   "Role": "Runs the Washline repair counter (day work)",
+   "Where": "work",
+   "Persona": "Seventies, magnifier on a headband, has fixed every kind of device the city has made since the floods. Pays cash at the end of the day and expects you to have sorted the screws by size. Knew your deck's last owner. Will not say who.",
+   "Lines": {
+    "greet": [
+     "Sit. Screws by size. Then we talk.",
+     "A day's work for a day's pay. Honest money spends slower.",
+     "This deck you carry. I have seen it before. Not saying where."
+    ],
+    "work": [
+     "%d, cash. You did not break anything today. Remarkable.",
+     "%d. Come back tomorrow if the jobs dry up. They always dry up.",
+     "%d. That grandmother will hear her grandchildren again because of you."
+    ],
+    "work_deadbeat": [
+     "%d. Pay Rook with it, child. Today.",
+     "%d. I saw the chalk by the ferry. Pay him."
+    ]
+   }
+  },
+  {
+   "Id": "pell",
+   "Name": "Pell",
+   "Tag": "PELL",
+   "Role": "Night-market stall, Neon Row (everyday goods and luxuries)",
+   "Where": "stores",
+   "Persona": "Young, loud, a salesman by blood. Sells everything from coffee machines to real fish. Talks in slogans he makes up on the spot. Believes, sincerely, that a good jacket fixes most things.",
+   "Lines": {
+    "greet": [
+     "Live a little, runner! Pell's has what the corps have, at night prices!",
+     "Coffee machine? Mattress? A real fish? Pell's has it all and some of it is legal.",
+     "You can't take it with you, so take it home!"
+    ],
+    "greet_broke": [
+     "Window shopping is free! Dinner in the Spires is only a hundred and fifty, though. Treat yourself!",
+     "Broke today, rich tomorrow. Pell's will be here."
+    ],
+    "greet_flash": [
+     "My best customer! I put the synth-silk aside for you.",
+     "You have taste, runner. Expensive taste. I love that about you."
+    ],
+    "greet_saver": [
+     "You never buy anything! One coffee machine. It will change your life.",
+     "Money in the mattress? Buy a better mattress!"
+    ],
+    "buy": [
+     "Sold! Enjoy it, you deserve it!",
+     "Good choice! Pell's guarantee: if it breaks, it was used.",
+     "That will look great in your place. Whatever your place is."
+    ]
+   }
+  },
+  {
+   "Id": "billing",
+   "Name": "Brightwater Billing",
+   "Tag": "BRIGHTWATER",
+   "Role": "The insurer's automated billing voice",
+   "Where": "billing",
+   "Persona": "A cheerful automated voice with a corporate jingle in every line. Never says no; says 'not at this time'. The joke is that it is the only voice in Meridian that always calls you back.",
+   "Lines": {
+    "greet": [
+     "Thank you for being a valued policyholder. Tomorrow is not guaranteed!",
+     "Your premium keeps your continuity safe. Have a bright day!"
+    ],
+    "lapsed": [
+     "We could not collect your premium at this time. Your continuity assets are now subject to clause nineteen. Have a bright day!"
+    ]
+   }
+  },
+  {
+   "Id": "marrow-money",
+   "Name": "Marrow",
+   "Tag": "MARROW",
+   "Role": "Your fixer; the deck was hers (money lines only; her story lines are in story.json)",
+   "Where": "loan",
+   "Persona": "As in the story: patient the way loan sharks are patient. Sells you jobs, collects for the deck, never raises her voice.",
+   "Lines": {
+    "paid": [
+     "Good. %d. You owe me %d. Keep running.",
+     "%d off the deck. I like a runner who pays before I ask."
+    ],
+    "missed": [
+     "Patient. Not stupid.",
+     "I do not send goons. I send fewer jobs."
+    ],
+    "clear": [
+     "The deck is yours. So is the trouble that comes with it."
+    ]
+   }
+  },
+  {
+   "Id": "tally",
+   "Name": "Mother Tally",
+   "Tag": "TALLY",
+   "Role": "Runs the Numbers at the Undertow",
+   "Where": "den",
+   "Persona": "Ancient, sharp, a chalkboard and a ledger older than the floods. Knows every count in the city before the city does. Calls the numbers 'the city breathing'. Takes your money with real affection.",
+   "Lines": {
+    "greet": [
+     "The city breathes in numbers, dear. Pick one.",
+     "Break-ins, snuff-outs, drone fines. Everything counts. Everything pays.",
+     "Sit. The chalk is fresh."
+    ],
+    "greet_gambler": [
+     "My regular. Your numbers have been unlucky. That means they are due. That is not how it works, but sit.",
+     "Back, dear? The board missed you."
+    ],
+    "win": [
+     "The city breathed your number. %d.",
+     "%d, dear. Spend it before the city wants it back."
+    ],
+    "lose": [
+     "The city had other ideas. %d to the board.",
+     "Close. Close does not pay, dear. %d."
+    ],
+    "taken": [
+     "Written in the book: %s.",
+     "Chalked: %s. Come back when the day is done."
+    ]
+   }
+  },
+  {
+   "Id": "callit",
+   "Name": "CALLIT",
+   "Tag": "CALLIT",
+   "Role": "The betting app on every phone in Meridian",
+   "Where": "phone",
+   "Persona": "Relentlessly cheerful app copy, push notifications with too many exclamation marks, a mascot nobody has seen. Never says 'gambling'; says 'calling it'.",
+   "Lines": {
+    "greet": [
+     "Call it before the city does!",
+     "Your hunches, priced. Tap YES or NO!"
+    ],
+    "won": [
+     "You called it! %d credits landed in your wallet.",
+     "Nailed it! +%d!"
+    ],
+    "lost": [
+     "The city called it differently. Better luck next week!",
+     "Not this time! New contracts are live."
+    ]
+   }
+  }
+ ]
+}

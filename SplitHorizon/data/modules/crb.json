@@ -1,0 +1,267 @@
+{
+ "Prefix": "crb",
+ "Title": "The Cold Drawer",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "crb-c1-s01",
+   "Act": 0,
+   "Module": "crb",
+   "Title": "Back room",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "The back room has no sign. The front room has three signs pointing away from it.",
+    "LEDGER> You have been asking about the drawer. People who ask about the",
+    "LEDGER> drawer want it. You do not look like you can afford it.",
+    "sYn3rgy> She is right. I have seen the wallet."
+   ],
+   "Choices": [
+    {
+     "Text": "Say the Commons sent you.",
+     "Next": "crb-c1-s02",
+     "Effects": {
+      "rep": {
+       "commons": 1
+      },
+      "flags": [
+       "crb-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Say nothing. Look at the drawer.",
+     "Next": "crb-c1-s02",
+     "Effects": {
+      "humanity": -1,
+      "flags": [
+       "crb-took-it"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 19
+  },
+  {
+   "Id": "crb-c1-s02",
+   "Act": 0,
+   "Module": "crb",
+   "Title": "The label",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The drawer is cold enough to fog. The label is handwritten: OLD SHELF. Under it, a date from before the Surge.",
+    "LEDGER> It was grown on the Shelf, in the pump rooms, when the pump rooms",
+    "LEDGER> grew things. The records went under with the rest.",
+    "LEDGER> Find me who grew it and I will tell the Commons myself. Find me nothing and you leave the way you came."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the job.",
+     "Next": "crb-c1-s03",
+     "Effects": {
+      "flags": [
+       "crb-looking"
+      ]
+     }
+    },
+    {
+     "Text": "Ask what it does.",
+     "Next": "crb-c1-s03",
+     "Effects": {
+      "xp": 5,
+      "flags": [
+       "crb-looking",
+       "crb-asked"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 30
+  },
+  {
+   "Id": "crb-c1-s03",
+   "Act": 0,
+   "Module": "crb",
+   "Title": "Pump room four",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The Shelf's pump room four has a door that has not been opened since the",
+    "water came. The lock is older than the lock on the deck."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "crb-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 40
+  },
+  {
+   "Id": "crb-c1-s04",
+   "Act": 0,
+   "Module": "crb",
+   "Title": "The grower",
+   "Chapter": 0,
+   "Trigger": "encounter-done:crb-e01",
+   "Text": [
+    "Tanks, drained. A logbook, legible. One name on every page, and a Brightwater stamp over the last six months of it.",
+    "sYn3rgy> Brightwater did not make it. Brightwater bought the person who",
+    "sYn3rgy> did, and then the water came, and then nobody asked."
+   ],
+   "Choices": [
+    {
+     "Text": "Bring Ledger the logbook.",
+     "Next": "crb-c1-s05",
+     "Effects": {
+      "rep": {
+       "commons": 6
+      },
+      "flags": [
+       "crb-brought-it"
+      ]
+     }
+    },
+    {
+     "Text": "Bring Ledger the name only. Keep the book.",
+     "Next": "crb-c1-s05",
+     "Effects": {
+      "rep": {
+       "commons": 3
+      },
+      "flags": [
+       "crb-kept-book",
+       "crb-brought-it"
+      ]
+     }
+    },
+    {
+     "Text": "Sell the book to Brightwater.",
+     "Next": "crb-c1-s05",
+     "Effects": {
+      "credits": 800,
+      "humanity": -3,
+      "rep": {
+       "brightwater": 5,
+       "commons": -6
+      },
+      "flags": [
+       "crb-sold-it"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 46
+  },
+  {
+   "Id": "crb-c1-s05",
+   "Act": 0,
+   "Module": "crb",
+   "Title": "Receipt",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "LEDGER> A name. Good. I will put it on the drawer, where it should have been.",
+    "She writes it on the label, under OLD SHELF, in the same hand. The drawer goes back in the cold."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave it in the cold.",
+     "Next": "",
+     "Effects": {
+      "xp": 20,
+      "flags": [
+       "crb-done",
+       "crb-ledger-trusts"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 57
+  },
+  {
+   "Id": "crb-c1-s06",
+   "Act": 0,
+   "Module": "crb",
+   "Title": "Receipt, the other kind",
+   "Chapter": 0,
+   "Trigger": "flag:crb-sold-it",
+   "Text": [
+    "Brightwater pays by transfer and sends a form letter. The drawer is",
+    "empty the next time you pass. The label is gone too.",
+    "sYn3rgy> They did not want the piece. They wanted the page with the name on it. You sold a person twice."
+   ],
+   "Choices": [
+    {
+     "Text": "Keep walking.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "crb-done",
+       "crb-ledger-burned"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 64
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "crb-e01",
+   "Reuse": "",
+   "Kind": "puzzle",
+   "Tier": "2",
+   "Ice": [],
+   "Objective": "open pump room four",
+   "Fail": {
+    "heat": 1,
+    "flags": [
+     "crb-jammed"
+    ]
+   },
+   "Reward": {
+    "xp": 30,
+    "flags": [
+     "crb-opened"
+    ]
+   },
+   "Note": "jackless; handshake length 4; the room is dry inside, which is the point",
+   "Scene": "crb-c1-s03",
+   "Line": 44
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

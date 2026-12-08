@@ -1,0 +1,221 @@
+{
+ "Prefix": "nrc",
+ "Title": "Paper Lanterns",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "nrc-c1-s01",
+   "Act": 0,
+   "Module": "nrc",
+   "Title": "A job they will not post",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "Lantern-4 of the Paper Lanterns finds you at the monorail stairs. No handshake.",
+    "A folded paper lantern, the kind kids sell, with an address inside.",
+    "LANTERN-4> We lost one of ours in an Aurelian host. Not flatlined. Still in there.",
+    "LANTERN-4> We cannot ask the board. You are not us. Go and look."
+   ],
+   "Choices": [
+    {
+     "Text": "Go and look.",
+     "Next": "nrc-c1-s02",
+     "Effects": {
+      "flags": [
+       "nrc-in"
+      ]
+     }
+    },
+    {
+     "Text": "Not your crew, not your problem.",
+     "Next": "",
+     "Effects": {
+      "rep": {
+       "commons": -3
+      },
+      "flags": [
+       "nrc-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 19
+  },
+  {
+   "Id": "nrc-c1-s02",
+   "Act": 0,
+   "Module": "nrc",
+   "Title": "Still in there",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The address is a host with one session that has been open far too long."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "nrc-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 30
+  },
+  {
+   "Id": "nrc-c1-s03",
+   "Act": 0,
+   "Module": "nrc",
+   "Title": "The reader",
+   "Chapter": 0,
+   "Trigger": "flag:nrc-found",
+   "Text": [
+    "Their runner is alive and jacked in, held by a Tracer that never finishes.",
+    "Somebody at Aurelian is keeping the session open on purpose and reading it."
+   ],
+   "Choices": [
+    {
+     "Text": "Cut the session. They wake up with nothing.",
+     "Next": "nrc-c1-s04",
+     "Effects": {
+      "heat": 2,
+      "rep": {
+       "commons": 8
+      },
+      "flags": [
+       "nrc-cut"
+      ]
+     }
+    },
+    {
+     "Text": "Feed the reader a false trail first, then cut.",
+     "Next": "nrc-c1-s04",
+     "Effects": {
+      "heat": 4,
+      "xp": 30,
+      "rep": {
+       "commons": 10
+      },
+      "flags": [
+       "nrc-cut"
+      ]
+     }
+    },
+    {
+     "Text": "Copy what Aurelian has read so far. Then cut.",
+     "Next": "nrc-c1-s04",
+     "Effects": {
+      "credits": 300,
+      "rep": {
+       "commons": 4
+      },
+      "flags": [
+       "nrc-cut",
+       "nrc-copied"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 35
+  },
+  {
+   "Id": "nrc-c1-s04",
+   "Act": 0,
+   "Module": "nrc",
+   "Title": "A lantern on your door",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "A paper lantern is hanging on your capsule door in the morning. Lit. No note.",
+    "sYn3rgy> That is either thanks or a marker. With crews it is usually both."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave it lit.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "nrc-lanterns-owe-you",
+       "nrc-done"
+      ]
+     }
+    },
+    {
+     "Text": "Take it down.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "nrc-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 45
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "nrc-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Sentry phantom",
+    "Tracer logic",
+    "Barrier logic"
+   ],
+   "Objective": "reach the held session",
+   "Fail": {
+    "heat": 3
+   },
+   "Reward": {
+    "flags": [
+     "nrc-found"
+    ]
+   },
+   "Note": "one node shows a second runner who does not move.",
+   "Scene": "nrc-c1-s02",
+   "Line": 33
+  }
+ ],
+ "Placeholders": [
+  {
+   "Kind": "NPC",
+   "Text": "Mama Ozu | short, about money, remembers everything | commons",
+   "Line": 10
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Old Teru | never smiles, counts twice | washline",
+   "Line": 11
+  },
+  {
+   "Kind": "NPC",
+   "Text": "the Vendor | feeds everyone, tells nobody | washline",
+   "Line": 12
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Razor Ichi | polite, expensive, loyal to the invoice | commons",
+   "Line": 13
+  }
+ ],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

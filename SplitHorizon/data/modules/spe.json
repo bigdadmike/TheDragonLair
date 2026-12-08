@@ -1,0 +1,245 @@
+{
+ "Prefix": "spe",
+ "Title": "The Lobby",
+ "MinAct": 3,
+ "Entry": "act:3 and rank:halvorsen>=Trusted",
+ "EntryRaw": "act>=3 and rank:halvorsen>=Trusted",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "spe-c1-s01",
+   "Act": 0,
+   "Module": "spe",
+   "Title": "Osric",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "Osric, who offered you a trading account once, in a bar on Neon Row that serves the Spires its drinks.",
+    "OSRIC> A colleague wishes to resign. His employer regards his memory as company property.",
+    "OSRIC> He will be in the lobby of the Aurelian tower at 03:00 with a",
+    "OSRIC> coat and no badge. He needs to be outside by 03:05.",
+    "sYn3rgy> An extraction.",
+    "sYn3rgy> The polite kind, where the only weapon is the lift schedule. I like this kind. It still goes wrong."
+   ],
+   "Choices": [
+    {
+     "Text": "Take it.",
+     "Next": "spe-c1-s02",
+     "Effects": {
+      "flags": [
+       "spe-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Ask what is in his memory.",
+     "Next": "spe-c1-s02",
+     "Effects": {
+      "xp": 10,
+      "flags": [
+       "spe-took-it",
+       "spe-asked"
+      ]
+     }
+    },
+    {
+     "Text": "No.",
+     "Next": "spe-c1-s05",
+     "Effects": {
+      "rep": {
+       "halvorsen": -3
+      },
+      "flags": [
+       "spe-declined",
+       "spe-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "spe-c1-s02",
+   "Act": 0,
+   "Module": "spe",
+   "Title": "The lift schedule",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The tower's access host runs the lifts, the doors, and a list of people who are not to reach the lobby. He is on it."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "spe-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 32
+  },
+  {
+   "Id": "spe-c1-s03",
+   "Act": 0,
+   "Module": "spe",
+   "Title": "03:00",
+   "Chapter": 0,
+   "Trigger": "encounter-done:spe-e01",
+   "Text": [
+    "03:00. A man in a coat crosses a marble lobby at walking pace.",
+    "The guard looks at his screen, which says nothing, and at the man, who says nothing.",
+    "At 03:04 he is on the pavement.",
+    "He does not look back at the building. He looks at the rain as if he had not seen it in years.",
+    "sYn3rgy> Five minutes. Nobody ran. That is how you can tell it worked."
+   ],
+   "Choices": [
+    {
+     "Text": "Hand him to Osric.",
+     "Next": "spe-c1-s04",
+     "Effects": {
+      "credits": 1500,
+      "rep": {
+       "halvorsen": 8,
+       "aurelian": -8
+      },
+      "flags": [
+       "spe-delivered"
+      ]
+     }
+    },
+    {
+     "Text": "Ask him where he wants to go, and take him there instead.",
+     "Next": "spe-c1-s04",
+     "Effects": {
+      "humanity": 3,
+      "rep": {
+       "halvorsen": -4,
+       "commons": 5
+      },
+      "flags": [
+       "spe-his-choice"
+      ]
+     }
+    },
+    {
+     "Text": "Hand him to Osric, and tell him what Osric is.",
+     "Next": "spe-c1-s04",
+     "Effects": {
+      "credits": 1500,
+      "humanity": 1,
+      "rep": {
+       "halvorsen": 4,
+       "aurelian": -8
+      },
+      "flags": [
+       "spe-delivered",
+       "spe-warned-him"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 37
+  },
+  {
+   "Id": "spe-c1-s04",
+   "Act": 0,
+   "Module": "spe",
+   "Title": "Outside",
+   "Chapter": 0,
+   "Trigger": "flag:spe-cleared",
+   "Text": [
+    "The man goes where he goes. Aurelian's lobby screen, at 03:06, puts",
+    "his name back on the list, which no longer matters.",
+    "OSRIC> Tidy. You will find I pay on time. You will also find I keep in touch."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 25,
+      "flags": [
+       "spe-done",
+       "spe-osric-owes"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 50
+  },
+  {
+   "Id": "spe-c1-s05",
+   "Act": 0,
+   "Module": "spe",
+   "Title": "No",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "OSRIC> A pity. He will be in the lobby at 03:00 regardless. I hope somebody is.",
+    "sYn3rgy> He said that so you would think about it until 03:00. You will. I would."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 59
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "spe-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "3",
+   "Ice": [
+    "Barrier logic",
+    "Sentry brute",
+    "Tracer",
+    "Black"
+   ],
+   "Objective": "clear one name from the hold list for five minutes",
+   "Fail": {
+    "heat": 3,
+    "flags": [
+     "spe-held"
+    ]
+   },
+   "Reward": {
+    "xp": 50,
+    "flags": [
+     "spe-cleared"
+    ]
+   },
+   "Note": "six nodes; the hardest run in the Spires; a fail means he is held, not hurt",
+   "Scene": "spe-c1-s02",
+   "Line": 35
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 3
+}

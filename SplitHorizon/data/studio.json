@@ -1,0 +1,195 @@
+{
+ "_about": "The studio (owner 2026-11-25 14:43: 'a crafting system, like a video game tycoon system, to build your own apps for your deck, and sell them through the app store you buy from; crafting jobs from factions - those go to the faction'). studio.py reads this. A project is three days: Design, Code, Test, one choice a day. Points a day = Base + deckcraft rank / 2 + a hash (0..Luck) + 1 for each owned good in Gear. Gandor owns the numbers, ScreenPlay the words.",
+ "Base": 2,
+ "Luck": 2,
+ "Gear": [
+  "g-desk",
+  "g-synth",
+  "g-coffee",
+  "g-console",
+  "g-models"
+ ],
+ "Phases": [
+  {
+   "Id": "design",
+   "Name": "Design",
+   "Choices": [
+    {
+     "Id": "power",
+     "Label": "Raw power (strength; for an app: features)",
+     "Axis": "power"
+    },
+    {
+     "Id": "light",
+     "Label": "Light footprint (memory; for an app: runs on any phone)",
+     "Axis": "light"
+    },
+    {
+     "Id": "quiet",
+     "Label": "Quiet (noise; for an app: looks good)",
+     "Axis": "quiet"
+    }
+   ]
+  },
+  {
+   "Id": "code",
+   "Name": "Code",
+   "Choices": [
+    {
+     "Id": "fast",
+     "Label": "Fast (fewer ticks; for an app: snappy)",
+     "Axis": "fast"
+    },
+    {
+     "Id": "solid",
+     "Label": "Solid (strength; for an app: stable)",
+     "Axis": "power"
+    },
+    {
+     "Id": "clean",
+     "Label": "Clean code (fewer bugs)",
+     "Axis": "clean"
+    }
+   ]
+  },
+  {
+   "Id": "test",
+   "Name": "Test",
+   "Choices": [
+    {
+     "Id": "polish",
+     "Label": "Polish it (fewer bugs, better reviews)",
+     "Axis": "polish"
+    },
+    {
+     "Id": "ship",
+     "Label": "Ship it (bugs stay; but it is out today)",
+     "Axis": "ship"
+    }
+   ]
+  }
+ ],
+ "Programs": {
+  "_about": "What your own deck programs can be, and their starting shape (the tier is your act, at most 3). Strength, MemoryCost, Ticks, Noise are the tier 1 base; each tier adds Strength 2. Price is the store price at tier 1 (x tier).",
+  "Breaker": {
+   "Strength": 3,
+   "MemoryCost": 3,
+   "Ticks": 5,
+   "Noise": 3,
+   "Price": 500,
+   "Protocols": [
+    "brute",
+    "logic",
+    "phantom"
+   ]
+  },
+  "Stealth": {
+   "Strength": 3,
+   "MemoryCost": 3,
+   "Ticks": 6,
+   "Noise": 0,
+   "Price": 550,
+   "Protocols": [
+    "brute",
+    "logic",
+    "phantom"
+   ]
+  },
+  "Scanner": {
+   "Strength": 2,
+   "MemoryCost": 2,
+   "Ticks": 3,
+   "Noise": 0,
+   "Price": 400,
+   "Protocols": [
+    ""
+   ]
+  },
+  "Decoy": {
+   "Strength": 2,
+   "MemoryCost": 2,
+   "Ticks": 4,
+   "Noise": 1,
+   "Price": 350,
+   "Protocols": [
+    ""
+   ]
+  }
+ },
+ "Apps": {
+  "_about": "Phone apps for Meridian: they do nothing in a run, they sell. Price a copy; Market is how many phones want one at best, a week.",
+  "Messaging": {
+   "Price": 3,
+   "Market": 900
+  },
+  "Fitness": {
+   "Price": 4,
+   "Market": 500
+  },
+  "Dating": {
+   "Price": 6,
+   "Market": 600
+  },
+  "Games": {
+   "Price": 5,
+   "Market": 800
+  },
+  "Security": {
+   "Price": 9,
+   "Market": 300
+  },
+  "Finance": {
+   "Price": 8,
+   "Market": 350
+  },
+  "Music": {
+   "Price": 4,
+   "Market": 550
+  },
+  "Maps": {
+   "Price": 3,
+   "Market": 700
+  }
+ },
+ "Store": {
+  "_about": "The Grid, the app store where you buy programs. It keeps Cut percent. A release sells each billing week: Market x demand (60-140%, a hash of week and genre) x (score/10)^2 x a decay (Decay percent a week).",
+  "Name": "the Grid",
+  "Cut": 30,
+  "Decay": 50,
+  "_rule": "Gandor RULINGS 2 C9 (11-30): Decay 70 -> 50, and a second release in the same genre inside SameGenreWeeks weeks sells to SameGenrePct percent of the market (the Grid is small). SH2-27.",
+  "SameGenreWeeks": 4,
+  "SameGenrePct": 50,
+  "ProgramMarket": 12
+ },
+ "Reviews": [
+  "Lattice Weekly",
+  "Deck and Dagger",
+  "Wash Tech",
+  "Meridian Byte"
+ ],
+ "Commissions": {
+  "_about": "Factions commission work: PerWeek offers a billing week. Pay x tier; MinScore the review average they want; the product is theirs (not yours to use or sell). Below MinScore: half pay, little standing.",
+  "PerWeek": 2,
+  "Pay": 450,
+  "Standing": 6,
+  "MinScore": [
+   5,
+   7
+  ]
+ },
+ "Sequels": {
+  "_about": "Sequels and updates (owner, approved 15:08). craft sequel <release>: a new project in the same category; a hit (reviews 7+) gives FanPoints a day and the sequel sells x FanSales/100. update <release>: two days (Code, Test) on something you released; a program gets strength +1, an app's reviews +1, and its sales start fresh (as a new week one). Piracy: each billing week a release two weeks old or more may be cracked (CrackChance in 100, more for a hit); a cracked release sells CrackedPct percent until you update it.",
+  "FanPoints": 2,
+  "FanSales": 130,
+  "CrackChance": 15,
+  "HitCrack": 10,
+  "CrackedPct": 40
+ },
+ "Costs": {
+  "_about": "What making things costs (owner 2026-11-26 00:33: 'the crafting should have costs as well'): a program's start-up is ProgramPct percent of its store price at your tier (licences, a compiler farm); an app's is App; every working day is Day (cloud time, coffee) plus DayPerAct for each act. A commission pays the start-up for you.",
+  "ProgramPct": 25,
+  "App": 150,
+  "Day": 30,
+  "DayPerAct": 10
+ }
+}

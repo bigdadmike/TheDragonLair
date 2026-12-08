@@ -1,0 +1,4 @@
+wf  "THE WONDER FLOOR"  58 scenes, 8 encounters  -  0 ERROR, 3 NOTE
+NOTE scene wf-c3-s04: effect "rival-recruit rv-04" is read but the engine does not apply it yet
+NOTE scene wf-c2-s01f: has choices and an encounter; the encounter starts after the choice
+NOTE scene wf-c4-s01f: has choices and an encounter; the encounter starts after the choice

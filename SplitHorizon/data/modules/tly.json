@@ -1,0 +1,192 @@
+{
+ "Prefix": "tly",
+ "Title": "Tally's Last Count",
+ "MinAct": 3,
+ "MinLevel": 5,
+ "Entry": "act:3",
+ "EntryRaw": "act>=3",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "tly-c1-s01",
+   "Act": 0,
+   "Module": "tly",
+   "Title": "The numbers are wrong",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "Mother Tally's chalkboard. The break-ins came in at 41 for three nights running. The city does not breathe that evenly.",
+    "TALLY> Someone is counting for the city, dear, and they are not counting honestly. My book pays on the truth.",
+    "TALLY> Find out who is lying."
+   ],
+   "Choices": [
+    {
+     "Text": "Take it.",
+     "Next": "tly-c1-s02",
+     "Effects": {
+      "flags": [
+       "tly-on-it"
+      ]
+     }
+    },
+    {
+     "Text": "Ask how long she has known.",
+     "Next": "tly-c1-s02",
+     "Effects": {
+      "xp": 10,
+      "flags": [
+       "tly-on-it",
+       "tly-asked"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  },
+  {
+   "Id": "tly-c1-s02",
+   "Act": 0,
+   "Module": "tly",
+   "Title": "CALLIT's settlement engine",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The city's numbers reach the Port Authority feed through one aggregator. CALLIT Holdings owns it. Of course it does."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "tly-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  },
+  {
+   "Id": "tly-c1-s03",
+   "Act": 0,
+   "Module": "tly",
+   "Title": "Settled in advance",
+   "Chapter": 0,
+   "Trigger": "encounter-done:tly-e01",
+   "Text": [
+    "The aggregator rounds every count toward the side where CALLIT's users lose most. It has done it for a year.",
+    "Mother Tally's book paid out on the lie.",
+    "sYn3rgy> They do not need to cheat at the table. They cheat at the scoreboard."
+   ],
+   "Choices": [
+    {
+     "Text": "Publish it on Meridian Byte.",
+     "Next": "tly-c1-s04",
+     "Effects": {
+      "rep": {
+       "authority": 8,
+       "commons": 6
+      },
+      "feed": [
+       "CALLIT HOLDINGS RIGGED CITY COUNTS, leak shows. Shares halted."
+      ],
+      "flags": [
+       "tly-published"
+      ]
+     }
+    },
+    {
+     "Text": "Sell the proof to CALLIT's rivals at Portside.",
+     "Next": "tly-c1-s04",
+     "Effects": {
+      "credits": 2000,
+      "humanity": -3,
+      "flags": [
+       "tly-sold"
+      ]
+     }
+    },
+    {
+     "Text": "Fix the count quietly and tell only Tally.",
+     "Next": "tly-c1-s04",
+     "Effects": {
+      "xp": 50,
+      "humanity": 3,
+      "flags": [
+       "tly-fixed"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  },
+  {
+   "Id": "tly-c1-s04",
+   "Act": 0,
+   "Module": "tly",
+   "Title": "The last count",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "TALLY> Forty-one, forty-one, forty-one. I should have seen it the first night. I am getting old, dear.",
+    "She rubs out the chalk and writes a new number. It is not a round one. The city breathes again."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave her the chalk.",
+     "Next": "",
+     "Effects": {
+      "xp": 40,
+      "credits": 800,
+      "flags": [
+       "tly-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "tly-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "3",
+   "Ice": [
+    "Black logic",
+    "Barrier phantom",
+    "Sentry brute"
+   ],
+   "Objective": "read the aggregator's rounding rule",
+   "Fail": {
+    "heat": 4,
+    "flags": [
+     "tly-tripped"
+    ]
+   },
+   "Reward": {
+    "xp": 80,
+    "flags": [
+     "tly-read"
+    ]
+   },
+   "Note": "",
+   "Scene": "tly-c1-s02",
+   "Line": 0
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": []
+}

@@ -1,0 +1,222 @@
+{
+ "Prefix": "sfb",
+ "Title": "Half the City's Power",
+ "MinAct": 2,
+ "Entry": "rank:authority>=Known",
+ "EntryRaw": "rank:authority>=Known",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "sfb-c1-s01",
+   "Act": 0,
+   "Module": "sfb",
+   "Title": "The notice",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "A notice on the seawall gate: PLANNED OUTAGE, SECTORS 4-9, 02:00 TO 06:00.",
+    "Sectors 4 to 9 are the Wash. Sector 1 is the Spires. Sector 1 is not on the notice.",
+    "sYn3rgy> Planned by whom, for whom. The notice does not say. Notices never do."
+   ],
+   "Choices": [
+    {
+     "Text": "Find the switching plan.",
+     "Next": "sfb-c1-s02",
+     "Effects": {
+      "flags": [
+       "sfb-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Warn the Wash and let it happen.",
+     "Next": "sfb-c1-s05",
+     "Effects": {
+      "rep": {
+       "washline": 3
+      },
+      "flags": [
+       "sfb-warned",
+       "sfb-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "sfb-c1-s02",
+   "Act": 0,
+   "Module": "sfb",
+   "Title": "The switching host",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The switching host is the only thing on the Shelf with new ICE. Somebody cares about this one."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "sfb-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 28
+  },
+  {
+   "Id": "sfb-c1-s03",
+   "Act": 0,
+   "Module": "sfb",
+   "Title": "The plan",
+   "Chapter": 0,
+   "Trigger": "encounter-done:sfb-e01",
+   "Text": [
+    "The plan cuts the Wash so the Spires can test a backup generator without the lights flickering in a boardroom.",
+    "There is a second plan in the same file, unsigned: cut sector 1 instead. Somebody drafted it and did not dare.",
+    "sYn3rgy> One switch. Four hours of dark for nine sectors, or four hours of dark for one.",
+    "sYn3rgy> I am not going to say which. You know what I think."
+   ],
+   "Choices": [
+    {
+     "Text": "Sign the second plan with the first plan's signature.",
+     "Next": "sfb-c1-s04",
+     "Effects": {
+      "heat": 3,
+      "humanity": 1,
+      "rep": {
+       "authority": -7,
+       "washline": 7
+      },
+      "flags": [
+       "sfb-swapped"
+      ]
+     }
+    },
+    {
+     "Text": "Leave the plan. Tell Tideworks the hour so the pumps are hand-run.",
+     "Next": "sfb-c1-s04",
+     "Effects": {
+      "rep": {
+       "washline": 5,
+       "authority": -1
+      },
+      "flags": [
+       "sfb-told-tideworks"
+      ]
+     }
+    },
+    {
+     "Text": "Leave it all as it is.",
+     "Next": "sfb-c1-s04",
+     "Effects": {
+      "humanity": -2,
+      "flags": [
+       "sfb-left-it"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 33
+  },
+  {
+   "Id": "sfb-c1-s04",
+   "Act": 0,
+   "Module": "sfb",
+   "Title": "02:00",
+   "Chapter": 0,
+   "Trigger": "flag:sfb-read-it",
+   "Text": [
+    "At 02:00 something goes dark.",
+    "Which thing depends on what you did. The pumps keep time either way; Tideworks sees to that.",
+    "SCRIMSHAW> Lights or no lights, the tide does not read notices."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "flags": [
+       "sfb-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 45
+  },
+  {
+   "Id": "sfb-c1-s05",
+   "Act": 0,
+   "Module": "sfb",
+   "Title": "Warned",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The Wash puts candles out at 01:50. The dark comes at 02:00 as promised. The Spires' windows do not flicker.",
+    "sYn3rgy> You told them. That is worth something. It is not worth four hours of light."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 54
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "sfb-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Barrier logic",
+    "Sentry brute",
+    "Tracer"
+   ],
+   "Objective": "read the outage plan",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "sfb-traced"
+    ]
+   },
+   "Reward": {
+    "xp": 30,
+    "flags": [
+     "sfb-read-it"
+    ]
+   },
+   "Note": "four nodes; the first time most players meet three ICE types in one host",
+   "Scene": "sfb-c1-s02",
+   "Line": 31
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

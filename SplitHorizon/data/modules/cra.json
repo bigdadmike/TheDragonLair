@@ -1,0 +1,220 @@
+{
+ "Prefix": "cra",
+ "Title": "Intake",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "cra-c1-s01",
+   "Act": 0,
+   "Module": "cra",
+   "Title": "The form",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "Clinic Row. 01:50. The walk-in has eleven chairs and one person in them. It is you. You are not hurt.",
+    "NURSE> You are on the roster for tonight. You did not book. Somebody",
+    "NURSE> booked you. There is a box on your form I cannot open.",
+    "sYn3rgy> A field with no label and a value. I have seen that before. It was never good news."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask her to print the form.",
+     "Next": "cra-c1-s02",
+     "Effects": {
+      "flags": [
+       "cra-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Leave. Nobody books you.",
+     "Next": "cra-c1-s04",
+     "Effects": {
+      "heat": 1,
+      "flags": [
+       "cra-walked",
+       "cra-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 19
+  },
+  {
+   "Id": "cra-c1-s02",
+   "Act": 0,
+   "Module": "cra",
+   "Title": "The intake host",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The intake host is the friendliest system on the Row. It greets you by handle before you are in."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "cra-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 30
+  },
+  {
+   "Id": "cra-c1-s03",
+   "Act": 0,
+   "Module": "cra",
+   "Title": "The box",
+   "Chapter": 0,
+   "Trigger": "encounter-done:cra-e01",
+   "Text": [
+    "The box is a policy flag. It reads: CONTINUITY ASSET - PRE-AUTHORISED. Dated the night you skipped the insurance.",
+    "sYn3rgy> You did not buy cover. Somebody bought it for you. That is not a gift. It is a lien."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell the nurse what it says.",
+     "Next": "cra-c1-s05",
+     "Effects": {
+      "humanity": 2,
+      "rep": {
+       "brightwater": -3
+      },
+      "flags": [
+       "cra-told-her"
+      ]
+     }
+    },
+    {
+     "Text": "Say it was blank. Keep it.",
+     "Next": "cra-c1-s05",
+     "Effects": {
+      "humanity": -1,
+      "rep": {
+       "brightwater": 2
+      },
+      "flags": [
+       "cra-kept-it"
+      ]
+     }
+    },
+    {
+     "Text": "Clear the flag.",
+     "Next": "cra-c1-s05",
+     "Effects": {
+      "heat": 2,
+      "xp": 20,
+      "rep": {
+       "brightwater": -6
+      },
+      "flags": [
+       "cra-cleared-it"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 35
+  },
+  {
+   "Id": "cra-c1-s04",
+   "Act": 0,
+   "Module": "cra",
+   "Title": "Eleven chairs",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "You walk. The door chimes behind you the way it chimes for everyone.",
+    "sYn3rgy> Noted. Whoever booked you will book you again. Next time you may be bleeding."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 45
+  },
+  {
+   "Id": "cra-c1-s05",
+   "Act": 0,
+   "Module": "cra",
+   "Title": "Discharged",
+   "Chapter": 0,
+   "Trigger": "flag:cra-read-it",
+   "Text": [
+    "The nurse signs you out. She does not ask again. She has worked here long enough to hear an answer in a pause.",
+    "NURSE> Mind the step. The water is on the floor again."
+   ],
+   "Choices": [
+    {
+     "Text": "Mind the step.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "flags": [
+       "cra-done",
+       "cra-nurse-knows"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 52
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "cra-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Sentry logic",
+    "Barrier brute"
+   ],
+   "Objective": "read your own intake record",
+   "Fail": {
+    "heat": 1,
+    "flags": [
+     "cra-seen"
+    ]
+   },
+   "Reward": {
+    "xp": 25,
+    "flags": [
+     "cra-read-it"
+    ]
+   },
+   "Note": "four nodes; the host does not raise alarm, it raises a ticket",
+   "Scene": "cra-c1-s02",
+   "Line": 33
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

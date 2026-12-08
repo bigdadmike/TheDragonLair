@@ -1,0 +1,1118 @@
+{
+ "_about": "STARFALL trade data v2 (Dexter, track X1, 2026-11-30), on Gandor's RULINGS-G3 v1.3 and CANON 866d36af (Saltmere, Vellum, Murkfield, Redlamp, Derrick). Src says who set each number: 'G3 3a' and the like are rulings; 'Dexter v0' is mine and waits for one. Rule (G3 3b): a port never pays more for a good than it sells it for. Money is marks (mk). One lot is 10 tons. Earlier cuts are in _v0_before-G3 and _v1_on-G3-v1.",
+ "Bulk": [
+  {
+   "Id": "ore",
+   "Name": "Ore",
+   "Base": 1800,
+   "DailySwing": 0.08,
+   "Src": "G3 v1.3 3a",
+   "Note": "heavy, cheap, everywhere"
+  },
+  {
+   "Id": "provisions",
+   "Name": "Provisions",
+   "Base": 2400,
+   "DailySwing": 0.1,
+   "Src": "G3 v1.3 3a",
+   "Note": "spoils: 10 percent of the lots each cycle without a climate hold"
+  },
+  {
+   "Id": "machinery",
+   "Name": "Machinery",
+   "Base": 4200,
+   "DailySwing": 0.06,
+   "Src": "G3 v1.3 3a",
+   "Note": "the profit good; bought cheap only at a Foundry or a Yard"
+  },
+  {
+   "Id": "textiles",
+   "Name": "Textiles",
+   "Base": 2600,
+   "DailySwing": 0.06,
+   "Src": "Gandor s18.1 (2026-12-02 16:02, research\\sim_goods.py)",
+   "Note": "cloth, rope and filters; made at farms, wanted at hubs",
+   "Law": "legal"
+  },
+  {
+   "Id": "chemicals",
+   "Name": "Chemicals",
+   "Base": 3400,
+   "DailySwing": 0.08,
+   "Src": "Gandor s18.1 (2026-12-02 16:02, research\\sim_goods.py)",
+   "Note": "solvents and fertiliser; made at mines and foundries, wanted at farms",
+   "Law": "legal; customs DC +2 at Law 4+ (papers)",
+   "Rules": {
+    "PapersDcAtLaw": [
+     4,
+     2
+    ]
+   }
+  },
+  {
+   "Id": "electronics",
+   "Name": "Electronics",
+   "Base": 6500,
+   "DailySwing": 0.1,
+   "Src": "Gandor s18.1 (2026-12-02 16:02, research\\sim_goods.py)",
+   "Note": "made only at a hub of Tech 4 or better; walks off the pad at Scuttle",
+   "Law": "legal; theft: Scuttle's 1 in 6",
+   "Rules": {
+    "SellsNeedTech": {
+     "hub": 4
+    },
+    "Theft": {
+     "At": [
+      "Scuttle"
+     ],
+     "ChanceIn6": 1
+    }
+   }
+  },
+  {
+   "Id": "water",
+   "Name": "Water and ice",
+   "Base": 1000,
+   "DailySwing": 0.05,
+   "Src": "Gandor s18.1 (2026-12-02 16:02, research\\sim_goods.py)",
+   "Note": "cut by the ice haulers at the depots; cheap to fill a hold with",
+   "Law": "legal; the starter's good",
+   "Rules": {
+    "NotBuilt": "HARD-band ports +25 (s15) waits for the s15 bands"
+   }
+  },
+  {
+   "Id": "munitions",
+   "Name": "Munitions",
+   "Base": 5000,
+   "DailySwing": 0.12,
+   "Src": "Gandor s18.1 (2026-12-02 16:02, research\\sim_goods.py)",
+   "Note": "the war good: made at foundries, wanted at havens",
+   "Law": "GREY: legal at Law 0-2; at Law 3 customs DC 14, seized on a fail; at Law 4+ seized, and no port there buys it",
+   "Rules": {
+    "Grey": {
+     "AtLaw": 3,
+     "Dc": 14,
+     "SeizedAtLaw": 4,
+     "NoBuyerAtLaw": 4,
+     "Src": "Gandor 16:54 item 5: legal at Law 0-2, grey (customs DC 14) at Law 3, seized at 4+"
+    },
+    "NotBuilt": "a war's FRONT +50 (s16) waits for s16's fronts"
+   }
+  }
+ ],
+ "PortPatterns": [
+  {
+   "Id": "mine",
+   "Name": "Mine",
+   "Sells": {
+    "ore": -36,
+    "provisions": null,
+    "machinery": null,
+    "textiles": null,
+    "chemicals": -26,
+    "electronics": null,
+    "water": null,
+    "munitions": null
+   },
+   "Buys": {
+    "ore": null,
+    "provisions": 21,
+    "machinery": 31,
+    "textiles": 21,
+    "chemicals": null,
+    "electronics": 26,
+    "water": 31,
+    "munitions": null
+   },
+   "StockCap": {
+    "small": 20,
+    "medium": 40,
+    "large": 80
+   },
+   "Where": [
+    "the Pits",
+    "Gallows",
+    "Dolan"
+   ],
+   "Src": "G3 v1.3 3b; new bulk: Gandor s18.1"
+  },
+  {
+   "Id": "farm",
+   "Name": "Farm",
+   "Sells": {
+    "ore": null,
+    "provisions": -36,
+    "machinery": null,
+    "textiles": -31,
+    "chemicals": null,
+    "electronics": null,
+    "water": null,
+    "munitions": null
+   },
+   "Buys": {
+    "ore": 16,
+    "provisions": null,
+    "machinery": 26,
+    "textiles": null,
+    "chemicals": 26,
+    "electronics": 16,
+    "water": 16,
+    "munitions": null
+   },
+   "StockCap": {
+    "small": 20,
+    "medium": 40,
+    "large": 80
+   },
+   "Where": [
+    "Kettle",
+    "Tessal",
+    "Kindling"
+   ],
+   "Src": "G3 v1.3 3b; new bulk: Gandor s18.1"
+  },
+  {
+   "Id": "foundry",
+   "Name": "Foundry",
+   "Sells": {
+    "ore": null,
+    "provisions": null,
+    "machinery": -31,
+    "textiles": null,
+    "chemicals": -16,
+    "electronics": null,
+    "water": null,
+    "munitions": -21
+   },
+   "Buys": {
+    "ore": 31,
+    "provisions": 16,
+    "machinery": null,
+    "textiles": 11,
+    "chemicals": null,
+    "electronics": null,
+    "water": 16,
+    "munitions": null
+   },
+   "StockCap": {
+    "small": 20,
+    "medium": 40,
+    "large": 80
+   },
+   "Where": [
+    "Slag",
+    "Spindle"
+   ],
+   "Src": "G3 v1.3 3b; new bulk: Gandor s18.1"
+  },
+  {
+   "Id": "depot",
+   "Name": "Depot",
+   "Sells": {
+    "ore": -1,
+    "provisions": -1,
+    "machinery": -1,
+    "textiles": -1,
+    "chemicals": -1,
+    "electronics": -1,
+    "water": -36,
+    "munitions": null
+   },
+   "Buys": {
+    "ore": 1,
+    "provisions": 1,
+    "machinery": 1,
+    "textiles": 1,
+    "chemicals": 1,
+    "electronics": 1,
+    "water": null,
+    "munitions": null
+   },
+   "StockCap": {
+    "small": 30,
+    "medium": 60,
+    "large": 120
+   },
+   "Where": [
+    "Culver",
+    "Tollgate",
+    "Coldberth"
+   ],
+   "Src": "G3 v1.3 3b; new bulk: Gandor s18.1"
+  },
+  {
+   "Id": "market",
+   "Name": "Market",
+   "Sells": {
+    "ore": 9,
+    "provisions": 9,
+    "machinery": 9,
+    "textiles": 9,
+    "chemicals": 9,
+    "electronics": 9,
+    "water": 9,
+    "munitions": null
+   },
+   "Buys": {
+    "ore": 16,
+    "provisions": 16,
+    "machinery": 16,
+    "textiles": 16,
+    "chemicals": 16,
+    "electronics": 16,
+    "water": 16,
+    "munitions": null
+   },
+   "StockCap": {
+    "small": 40,
+    "medium": 80,
+    "large": 160
+   },
+   "Where": [
+    "Saltmere",
+    "Vantage",
+    "Derrick"
+   ],
+   "Src": "G3 v1.3 3b; new bulk: Gandor s18.1"
+  },
+  {
+   "Id": "yard",
+   "Name": "Yard",
+   "Sells": {
+    "ore": null,
+    "provisions": null,
+    "machinery": -16,
+    "textiles": null,
+    "chemicals": null,
+    "electronics": null,
+    "water": null,
+    "munitions": null
+   },
+   "Buys": {
+    "ore": 21,
+    "provisions": 11,
+    "machinery": null,
+    "textiles": 11,
+    "chemicals": 21,
+    "electronics": 21,
+    "water": null,
+    "munitions": 16
+   },
+   "StockCap": {
+    "small": 20,
+    "medium": 40,
+    "large": 80
+   },
+   "Where": [
+    "Brace",
+    "Vey's Landing"
+   ],
+   "Src": "G3 v1.3 3b; new bulk: Gandor s18.1"
+  },
+  {
+   "Id": "haven",
+   "Name": "Haven",
+   "Sells": {
+    "ore": null,
+    "provisions": null,
+    "machinery": null,
+    "textiles": null,
+    "chemicals": null,
+    "electronics": null,
+    "water": null,
+    "munitions": null
+   },
+   "Buys": {
+    "ore": 26,
+    "provisions": 26,
+    "machinery": 21,
+    "textiles": 21,
+    "chemicals": null,
+    "electronics": 31,
+    "water": 26,
+    "munitions": 36
+   },
+   "StockCap": {
+    "small": 10,
+    "medium": 20,
+    "large": 40
+   },
+   "Where": [
+    "Scuttle",
+    "Blacktide",
+    "Lowlane"
+   ],
+   "Src": "G3 v1.3 3b; new bulk: Gandor s18.1"
+  },
+  {
+   "Id": "hub",
+   "Name": "Hub",
+   "Sells": {
+    "ore": -6,
+    "provisions": -6,
+    "machinery": -6,
+    "textiles": null,
+    "chemicals": -6,
+    "electronics": -16,
+    "water": -6,
+    "munitions": null
+   },
+   "Buys": {
+    "ore": 6,
+    "provisions": 6,
+    "machinery": 6,
+    "textiles": 26,
+    "chemicals": 6,
+    "electronics": 6,
+    "water": 6,
+    "munitions": null
+   },
+   "StockCap": {
+    "small": 80,
+    "medium": 160,
+    "large": 320
+   },
+   "Where": [
+    "Anchorhold",
+    "Ostrel Hub",
+    "Causeway"
+   ],
+   "Src": "G3 v1.3 3b; new bulk: Gandor s18.1"
+  }
+ ],
+ "Price": {
+  "Src": "G3 v1.3 3b",
+  "_how": "price = Base x (1 + the pattern's percent) x the move. Each lot you BUY at a port moves that good's price there up 4 percent; each lot you SELL moves it down 4 percent. Lot by lot: the first lot is at the pattern's price, the eighth at +28 percent. The port moves back toward the pattern's price as its stock refills.",
+  "move_per_lot": 0.04,
+  "move_per_lot_by_port_size": {
+   "small": 0.04,
+   "medium": 0.03,
+   "large": 0.02
+  },
+  "move_note": "G3 v1.3 3b: the move is by the PORT'S SIZE (sector.json PortSize). move_per_lot is kept only so an older reader does not break; by_port_size is the rule.",
+  "refill_share_of_cap_per_day": 0.1,
+  "_refill": "Each day 10 percent of the StockCap comes back (lots to sell, or room to buy), and the move shrinks by 4 percent for each lot that came back.",
+  "_swing": "DailySwing is a random daily wobble on top (ore 8, provisions 10, machinery 6 percent). The check beside this file leaves it out: it averages to nothing.",
+  "bot_knob": "If the trader bot clears 30,000 a cycle on bulk alone by day 56, move_per_lot goes to 0.05. If it banks 100,000 by day 84, to 0.06, then stock caps are halved."
+ },
+ "Haggle": {
+  "Src": "G3 v1.3 3d",
+  "Skill": "Broker",
+  "DC": 12,
+  "DC_at": {
+   "hub": 15,
+   "Vantage": 15,
+   "haven": 10
+  },
+  "per_3_over": 0.05,
+  "most": 0.15,
+  "fail_by_5_refused_days": 3,
+  "natural_20": {
+   "move": 0.2,
+   "also": "a rumour"
+  },
+  "steward_bonus": 1,
+  "_how": "One offer-and-counter per deal. Each 3 points over the DC moves the price 5 percent your way, 15 at most. Fail by 5 or more: that port will not deal with you for 3 days."
+ },
+ "Fares": {
+  "Src": "G3 v1.3 3e",
+  "cabin_passenger_per_transit": 1200,
+  "ice_berth_per_transit": 300,
+  "thaw": {
+   "Skill": "Medic",
+   "DC": 8,
+   "fail": "a bill"
+  },
+  "charter_mail_lot_per_span": 2000,
+  "mail_late": "Charter standing -1",
+  "charter": {
+   "flat": 8000,
+   "per_span": 3000,
+   "_how": "the whole ship for a route; Shakespeare's scenes"
+  }
+ },
+ "Specialty": [
+  {
+   "Id": "medicine",
+   "Name": "Medicine",
+   "Buy": 6000,
+   "LotSize": 1.0,
+   "Source": [
+    "Pale"
+   ],
+   "SellsAt": [
+    {
+     "Where": [
+      "Kindling",
+      "Slag",
+      "the Pits"
+     ],
+     "Percent": 40
+    }
+   ],
+   "Elsewhere": 15,
+   "Risk": "none",
+   "Src": "G3 v1.3 3c",
+   "Rules": {
+    "StockPerVisit": 1
+   },
+   "SellWhere": [
+    {
+     "System": "Kindling",
+     "Percent": 40
+    },
+    {
+     "System": "Slag",
+     "Percent": 40
+    },
+    {
+     "System": "the Pits",
+     "Percent": 40
+    }
+   ]
+  },
+  {
+   "Id": "luxuries",
+   "Name": "Luxuries",
+   "Buy": 8000,
+   "LotSize": 1.0,
+   "Source": [
+    "Vantage"
+   ],
+   "SellsAt": [
+    {
+     "Where": [
+      "Ironholt",
+      "Dolan"
+     ],
+     "Percent": 50
+    }
+   ],
+   "Elsewhere": 20,
+   "Risk": "Scuttle: one lot in six walks off the dock",
+   "Src": "G3 v1.3 3c",
+   "Rules": {
+    "StockPerVisit": 1,
+    "Theft": {
+     "At": [
+      "Scuttle"
+     ],
+     "ChanceIn6": 1,
+     "Src": "Gandor 12-02 09:36: stands, one lot in six a port call; say it before landing"
+    }
+   },
+   "SellWhere": [
+    {
+     "System": "Ironholt",
+     "Percent": 50
+    },
+    {
+     "System": "Dolan",
+     "Percent": 50
+    }
+   ]
+  },
+  {
+   "Id": "data",
+   "Name": "Data",
+   "Buy": 3000,
+   "LotSize": 0.5,
+   "Source": [
+    "Vellum",
+    "Lanternfall"
+   ],
+   "SellsAt": [
+    {
+     "Where": [
+      "Vantage",
+      "Anchorhold"
+     ],
+     "Percent": 60
+    }
+   ],
+   "Elsewhere": 0,
+   "Risk": "Sarai asks questions",
+   "Src": "G3 v1.3 3c",
+   "_note": "Half a lot. Worthless 28 days after it was bought. Elsewhere 0: the ruling names only the two buyers.",
+   "Rules": {
+    "StockPerVisit": 1,
+    "ExpiresDays": 28,
+    "Contact": {
+     "Holder": "SA",
+     "When": "once per port call at a Sarai-held port with data aboard",
+     "Skill": [
+      "Deceive",
+      "Admin"
+     ],
+     "Dc": 12,
+     "OnFail": {
+      "Standing": [
+       "SA",
+       -1
+      ]
+     },
+     "Seized": false,
+     "Src": "Gandor 12-02 09:36: stands; data is legal, no seizure, only the standing"
+    }
+   },
+   "SellWhere": [
+    {
+     "System": "Vantage",
+     "Percent": 60
+    },
+    {
+     "System": "Anchorhold",
+     "Percent": 60
+    }
+   ]
+  },
+  {
+   "Id": "livecargo",
+   "Name": "Live cargo",
+   "Buy": 5000,
+   "LotSize": 1.0,
+   "Source": [
+    "Kettle",
+    "Redlamp"
+   ],
+   "SellsAt": [
+    {
+     "Where": [
+      "Vantage",
+      "Ostrel Hub"
+     ],
+     "Percent": 40
+    }
+   ],
+   "Elsewhere": 0,
+   "Risk": "one lot lost per span without a steward",
+   "Src": "G3 v1.3 3c",
+   "_note": "Elsewhere 0: the ruling names only the two buyers.",
+   "Rules": {
+    "StockPerVisit": 2,
+    "Spoils": {
+     "LotsPerSpan": 1,
+     "UnlessCrew": "steward"
+    }
+   },
+   "SellWhere": [
+    {
+     "System": "Vantage",
+     "Percent": 40
+    },
+    {
+     "System": "Ostrel Hub",
+     "Percent": 40
+    }
+   ]
+  },
+  {
+   "Id": "arms",
+   "Name": "Arms",
+   "Buy": 7000,
+   "LotSize": 1.0,
+   "Source": [
+    "Spindle"
+   ],
+   "SellsAt": [
+    {
+     "Where": [
+      "Carrow Gap",
+      "Tessal",
+      "Redoubt"
+     ],
+     "Percent": 35
+    }
+   ],
+   "Elsewhere": 0,
+   "Risk": "illegal in Halden: customs DC 15 or seized and Halden -2",
+   "Src": "G3 v1.3 3c",
+   "Rules": {
+    "StockPerVisit": 2,
+    "Customs": {
+     "When": "holder:HA",
+     "Dc": 15,
+     "OnFail": {
+      "Seized": true,
+      "Standing": [
+       "HA",
+       -2
+      ]
+     }
+    }
+   },
+   "SellWhere": [
+    {
+     "System": "Carrow Gap",
+     "Percent": 35
+    },
+    {
+     "System": "Tessal",
+     "Percent": 35
+    },
+    {
+     "System": "Redoubt",
+     "Percent": 35
+    }
+   ]
+  },
+  {
+   "Id": "contraband",
+   "Name": "Contraband",
+   "Buy": 9000,
+   "LotSize": 1.0,
+   "Source": [
+    "Scuttle"
+   ],
+   "SellsAt": [
+    {
+     "Where": [
+      "any Market or Hub"
+     ],
+     "Percent": 50
+    }
+   ],
+   "Elsewhere": 0,
+   "Risk": "customs DC 18 (12 with a Haven stamp); seized and Charter -3",
+   "Src": "G3 v1.3 3c",
+   "Rules": {
+    "StockPerVisit": 1,
+    "Customs": {
+     "When": "always",
+     "Dc": 18,
+     "DcWithHavenStamp": 12,
+     "OnFail": {
+      "Seized": true,
+      "Standing": [
+       "CH",
+       -3
+      ]
+     }
+    }
+   },
+   "SellWhere": [
+    {
+     "System": "Anchorhold",
+     "Percent": 50
+    },
+    {
+     "System": "Causeway",
+     "Percent": 50
+    },
+    {
+     "System": "Derrick",
+     "Percent": 50
+    },
+    {
+     "System": "Ironholt",
+     "Percent": 50
+    },
+    {
+     "System": "Ostrel Hub",
+     "Percent": 50
+    },
+    {
+     "System": "Pale",
+     "Percent": 50
+    },
+    {
+     "System": "Saltmere",
+     "Percent": 50
+    },
+    {
+     "System": "Tidewater",
+     "Percent": 50
+    },
+    {
+     "System": "Vantage",
+     "Percent": 50
+    },
+    {
+     "System": "Vellum",
+     "Percent": 50
+    }
+   ]
+  },
+  {
+   "Id": "shipparts",
+   "Name": "Ship parts",
+   "Buy": 6000,
+   "LotSize": 1.0,
+   "Source": [
+    "Brace",
+    "Vey's Landing"
+   ],
+   "SellsAt": [
+    {
+     "Where": [
+      "the Pits",
+      "Kindling",
+      "Lastlight",
+      "Redoubt"
+     ],
+     "Percent": 40
+    }
+   ],
+   "Elsewhere": 10,
+   "Risk": "none",
+   "Src": "Dexter (taken as filed, G3 mail 16:22)",
+   "_note": "Yard-made spares. The further from a yard, the better the price.",
+   "Rules": {
+    "StockPerVisit": 2
+   },
+   "SellWhere": [
+    {
+     "System": "the Pits",
+     "Percent": 40
+    },
+    {
+     "System": "Kindling",
+     "Percent": 40
+    },
+    {
+     "System": "Lastlight",
+     "Percent": 40
+    },
+    {
+     "System": "Redoubt",
+     "Percent": 40
+    }
+   ]
+  },
+  {
+   "Id": "raremetals",
+   "Name": "Rare metals",
+   "Buy": 10000,
+   "LotSize": 1.0,
+   "Source": [
+    "the Pits",
+    "Gallows"
+   ],
+   "SellsAt": [
+    {
+     "Where": [
+      "Slag",
+      "Lanternfall",
+      "Vantage"
+     ],
+     "Percent": 30
+    }
+   ],
+   "Elsewhere": 10,
+   "Risk": "the assay: Sensors DC 12 at the source or one lot in four is short weight",
+   "Src": "Dexter (taken as filed, G3 mail 16:22)",
+   "Rules": {
+    "StockPerVisit": 1,
+    "AtBuy": {
+     "Skill": "Sensors",
+     "Dc": 12,
+     "OnFail": {
+      "ShortWeightChanceIn4": 1,
+      "ShortWeightSellsAtPercent": -30
+     },
+     "Src": "Gandor 12-02 09:36: stands; the odds are shown at the buy"
+    }
+   },
+   "SellWhere": [
+    {
+     "System": "Slag",
+     "Percent": 30
+    },
+    {
+     "System": "Lanternfall",
+     "Percent": 30
+    },
+    {
+     "System": "Vantage",
+     "Percent": 30
+    }
+   ]
+  },
+  {
+   "Id": "salvage",
+   "Name": "Salvage",
+   "Buy": 2500,
+   "LotSize": 1.0,
+   "Source": [
+    "Redoubt",
+    "Drowning",
+    "the Shoal"
+   ],
+   "SellsAt": [
+    {
+     "Where": [
+      "Slag",
+      "Brace",
+      "Vey's Landing"
+     ],
+     "Percent": 45
+    }
+   ],
+   "Elsewhere": 0,
+   "Risk": "bought unseen: Mechanic DC 15 per lot finds a part worth 1,500 more",
+   "Src": "Dexter (taken as filed, G3 mail 16:22)",
+   "Rules": {
+    "StockPerVisit": 3,
+    "AtSell": {
+     "Skill": "Mechanic",
+     "Dc": 15,
+     "OnPass": {
+      "BonusMk": 1500
+     },
+     "Src": "Gandor 12-02 09:36: cut from 3,000 to 1,500"
+    }
+   },
+   "SellWhere": [
+    {
+     "System": "Slag",
+     "Percent": 45
+    },
+    {
+     "System": "Brace",
+     "Percent": 45
+    },
+    {
+     "System": "Vey's Landing",
+     "Percent": 45
+    }
+   ]
+  },
+  {
+   "Id": "relics",
+   "Name": "Relics",
+   "Buy": 15000,
+   "LotSize": 1.0,
+   "Source": [
+    "Lanternfall"
+   ],
+   "SellsAt": [
+    {
+     "Where": [
+      "Vantage",
+      "Orrery"
+     ],
+     "Percent": 60
+    },
+    {
+     "Where": [
+      "Vellum"
+     ],
+     "Percent": 35
+    }
+   ],
+   "Elsewhere": 0,
+   "Risk": "needs a Sarai seal (Sarai +3 or Admin DC 18); without it customs DC 18 or seized and Sarai -3",
+   "Src": "Dexter (taken as filed, G3 mail 16:22); Vellum cut to +35 by Gandor 11-30 20:11 (the scholars pay fair; +60 belongs to the far buyers)",
+   "_note": "One lot on offer a cycle. A good year or a long sentence.",
+   "Rules": {
+    "StockPerCycle": 1,
+    "Seal": {
+     "Group": "SA",
+     "StandingAtLeast": 3,
+     "OrSkill": "Admin",
+     "OrDc": 18
+    },
+    "Customs": {
+     "When": "always",
+     "UnlessSeal": true,
+     "Dc": 18,
+     "OnFail": {
+      "Seized": true,
+      "Standing": [
+       "SA",
+       -3
+      ]
+     }
+    }
+   },
+   "SellWhere": [
+    {
+     "System": "Vantage",
+     "Percent": 60
+    },
+    {
+     "System": "Orrery",
+     "Percent": 60
+    },
+    {
+     "System": "Vellum",
+     "Percent": 35
+    }
+   ]
+  },
+  {
+   "Id": "coffee",
+   "Name": "Glasshouse coffee",
+   "Buy": 4000,
+   "LotSize": 1.0,
+   "Source": [
+    "Redlamp"
+   ],
+   "SellsAt": [
+    {
+     "Where": [
+      "Ironholt",
+      "Vantage",
+      "Ostrel Hub"
+     ],
+     "Percent": 45
+    }
+   ],
+   "Elsewhere": 20,
+   "Risk": "none",
+   "Src": "Dexter (taken as filed, G3 mail 16:22)",
+   "_note": "Gandor's own line for Redlamp and Ironholt: the best coffee and the worst.",
+   "Rules": {
+    "StockPerVisit": 2
+   },
+   "SellWhere": [
+    {
+     "System": "Ironholt",
+     "Percent": 45
+    },
+    {
+     "System": "Vantage",
+     "Percent": 45
+    },
+    {
+     "System": "Ostrel Hub",
+     "Percent": 45
+    }
+   ]
+  },
+  {
+   "Id": "dreamleaf",
+   "Name": "Dreamleaf",
+   "Buy": 7000,
+   "LotSize": 1.0,
+   "Source": [
+    "Lowlane",
+    "Scuttle"
+   ],
+   "SellsAt": [
+    {
+     "Where": [
+      "the Pits",
+      "Dolan",
+      "Vantage"
+     ],
+     "Percent": 50
+    }
+   ],
+   "Elsewhere": 0,
+   "Risk": "banned wherever law is 2 or more: customs DC 10 + law, or seized and standing -2 with the holder",
+   "Src": "Dexter (taken as filed, G3 mail 16:22); source Murkfield replaced by Scuttle 11-30: Murkfield has no port on the chart, and R07 hauls it out of Scuttle",
+   "Rules": {
+    "StockPerVisit": 2,
+    "Customs": {
+     "When": "law>=2",
+     "Dc": "10+law",
+     "OnFail": {
+      "Seized": true,
+      "Standing": [
+       "holder",
+       -2
+      ]
+     }
+    }
+   },
+   "SellWhere": [
+    {
+     "System": "the Pits",
+     "Percent": 50
+    },
+    {
+     "System": "Dolan",
+     "Percent": 50
+    },
+    {
+     "System": "Vantage",
+     "Percent": 50
+    }
+   ]
+  },
+  {
+   "Id": "stillwort",
+   "Name": "Stillwort",
+   "Buy": 12000,
+   "LotSize": 0.5,
+   "Swing": 0.15,
+   "Source": [
+    "Lowlane"
+   ],
+   "SellsAt": [],
+   "Elsewhere": 0,
+   "Risk": "spoils warm without a climate hold; seized in the Compact (DC 18); grey at Law 4+ (DC 14)",
+   "Src": "Gandor s19 (2026-12-02 16:02; Shakespeare's the-spice-and-the-goods.md e2867b88): NetRunner",
+   "Note": "a blue lichen from dark ice moons; a pinch makes the Long's seven days pass like one night",
+   "Rules": {
+    "StockPerVisit": 1,
+    "SellBy": [
+     {
+      "Holder": "HA",
+      "Pattern": "market",
+      "Percent": 40,
+      "Tax": 20
+     },
+     {
+      "Systems": [
+       "Vellum",
+       "Lanternfall"
+      ],
+      "Percent": 60
+     },
+     {
+      "Pattern": "haven",
+      "Percent": 80
+     }
+    ],
+    "Refuse": [
+     "Scuttle"
+    ],
+    "NeverAt": [
+     "Anchorhold",
+     "Saltmere",
+     "Kettle"
+    ],
+    "SpoilsIn4": 1,
+    "CustomsAll": [
+     {
+      "When": "holder:VA",
+      "Dc": 18,
+      "OnFail": {
+       "Seized": true,
+       "Standing": [
+        "VA",
+        -5
+       ],
+       "HeldDays": 14,
+       "WantedOn": 2
+      }
+     },
+     {
+      "When": "law>=4",
+      "NotHolders": [
+       "VA",
+       "HA"
+      ],
+      "Dc": 14,
+      "OnFail": {
+       "Seized": true
+      }
+     }
+    ],
+    "RefuseLine": "the Free Exchange will not take it: the one thing it refuses"
+   },
+   "SellWhere": []
+  }
+ ],
+ "_specialty_how": "SellWhere lists every named buyer with its percent over Buy. Anywhere else that is not a Source and has a port pays Elsewhere percent; Elsewhere 0 means nobody else buys it. Risk is the line the player reads on the buy button. Rules is what the engine tests. Src says who set each number; _note is for the team and is never shown.",
+ "Customs": {
+  "Src": "G3 v1.3 9",
+  "DC": "10 + the world's LAW (0 to 5)",
+  "arms_legal_below_law": 3,
+  "_how": "LAW is a field of each system in sector.json (X3). The lots above that name their own DC use it instead."
+ },
+ "_sf54": "Gandor G11 AMENDED (12-07 17:57): every pattern sells 6 points cheaper and buys 6 points dearer than G3 v1.3 (SF-57 to SF-59 had 5; SF-54 had 10)."
+}

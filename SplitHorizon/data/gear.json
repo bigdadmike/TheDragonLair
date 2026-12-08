@@ -1,0 +1,2696 @@
+{
+ "_about": "SH2-16 effect items v1 (Dexter, track X7, 2026-11-30): the 60 effect items of G1 step b, for the SH2 build. Each row: what the player reads (my line of 11-23), what it does in SH2's own numbers (Sh2), base Price, and SoldBy (dealer, district, price there, trust or rank needed). Effect kinds: P = a perks.value key the build already asks for; R = a run number in the plugin shape chrome.run_mods already sums; S = a skill chip in chrome.py's shape (Key is the skill, Value the ranks, Charges, Colour from chrome.json); U = a one-shot on use; G = crew gear (Hit, Guard); H = needs the small hook named in Differs; W = waits. Fit says how close it is to my line; Differs says how it is not the same. THE ONE HOOK that turns on every P row: perks._sources adds a third source, the items you have installed or carry. Numbers are mine and unruled; Gandor rules them.",
+ "_one_hook": "perks._sources(state): append ('your gear', {Key: sum of Value over P rows of items installed or carried}). chrome.socketed_plugins or run_mods: add the R rows the same way. Skill chips go in chrome.skill_chips' list with their own Id. Crew gear rows go in crewlife.json Classes.<Gun>.Gear.",
+ "Districts": [
+  "Neon Row",
+  "the Spires",
+  "the Shelf",
+  "the Wash",
+  "Dockside",
+  "Lantern Market",
+  "Clinic Row",
+  "the Deep Racks"
+ ],
+ "Dealers": [
+  {
+   "Id": "dl-teru",
+   "Name": "Old Teru",
+   "District": "Lantern Market",
+   "Faction": "commons",
+   "MarkUp": 1.15,
+   "BuysAt": 0.45,
+   "Hot": false,
+   "StockKinds": [
+    "programs",
+    "deck parts",
+    "consumables"
+   ]
+  },
+  {
+   "Id": "dl-thumbs",
+   "Name": "Thumbs",
+   "District": "the Wash",
+   "Faction": "washline",
+   "MarkUp": 0.85,
+   "BuysAt": 0.35,
+   "Hot": false,
+   "StockKinds": [
+    "deck parts",
+    "gadgets",
+    "consumables"
+   ]
+  },
+  {
+   "Id": "dl-tally",
+   "Name": "the Tally",
+   "District": "Dockside",
+   "Faction": "corvid",
+   "MarkUp": 1.0,
+   "BuysAt": 0.5,
+   "Hot": true,
+   "StockKinds": [
+    "deck parts",
+    "weapons and armour",
+    "gadgets"
+   ]
+  },
+  {
+   "Id": "dl-ledger",
+   "Name": "Nurse Ledger",
+   "District": "Clinic Row",
+   "Faction": "brightwater",
+   "MarkUp": 1.4,
+   "BuysAt": 0.3,
+   "Hot": false,
+   "StockKinds": [
+    "cyberware",
+    "wetware",
+    "consumables"
+   ]
+  },
+  {
+   "Id": "dl-sumi",
+   "Name": "Sumi",
+   "District": "Neon Row",
+   "Faction": "commons",
+   "MarkUp": 1.25,
+   "BuysAt": 0.4,
+   "Hot": false,
+   "StockKinds": [
+    "programs",
+    "skill chips"
+   ]
+  },
+  {
+   "Id": "dl-escrow",
+   "Name": "Escrow",
+   "District": "the Spires",
+   "Faction": "halvorsen",
+   "MarkUp": 1.45,
+   "BuysAt": 0.6,
+   "Hot": true,
+   "StockKinds": [
+    "deck parts",
+    "programs",
+    "weapons and armour"
+   ]
+  },
+  {
+   "Id": "dl-sump",
+   "Name": "Sump",
+   "District": "the Shelf",
+   "Faction": "authority",
+   "MarkUp": 1.1,
+   "BuysAt": 0.4,
+   "Hot": true,
+   "StockKinds": [
+    "consumables",
+    "gadgets",
+    "deck parts"
+   ]
+  },
+  {
+   "Id": "dl-spare",
+   "Name": "Spare",
+   "District": "the Deep Racks",
+   "Faction": "commons",
+   "MarkUp": 1.2,
+   "BuysAt": 0.55,
+   "Hot": false,
+   "StockKinds": [
+    "skill chips",
+    "programs",
+    "deck parts",
+    "gadgets"
+   ]
+  }
+ ],
+ "Items": [
+  {
+   "Id": "cyb-01",
+   "Name": "Tide-gauge wrist",
+   "Kind": "cyberware",
+   "Slot": "arms",
+   "Tier": 1,
+   "Price": 900,
+   "Humanity": 6,
+   "Legal": true,
+   "Reads": "heat -1: when a flooded route is on your way",
+   "Drawback": "",
+   "Description": "Reads the water level. Also the time, badly.",
+   "Sh2": [
+    {
+     "Kind": "P",
+     "Key": "StopPct",
+     "Value": -3,
+     "Fit": "near",
+     "Differs": "SH2 has no flooded routes; reads as one more face the sniffers look past at a stop"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 1260,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "cyb-02",
+   "Name": "Crane-operator grip",
+   "Kind": "cyberware",
+   "Slot": "arms",
+   "Tier": 1,
+   "Price": 1400,
+   "Humanity": 8,
+   "Legal": true,
+   "Reads": "integrity +1: deck integrity, when the deck takes a physical hit",
+   "Drawback": "",
+   "Description": "Corvid surplus. Holds a deck through a monorail brake.",
+   "Sh2": [
+    {
+     "Kind": "R",
+     "Key": "Integrity",
+     "Value": 1,
+     "Fit": "near",
+     "Differs": "always, not only when the deck takes a physical hit"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 1960,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "cyb-03",
+   "Name": "Monorail knees",
+   "Kind": "cyberware",
+   "Slot": "legs",
+   "Tier": 1,
+   "Price": 1200,
+   "Humanity": 7,
+   "Legal": true,
+   "Reads": "street encounter +1: one extra 'run for it' choice",
+   "Drawback": "",
+   "Description": "Built for stairs the city forgot to fix.",
+   "Sh2": [
+    {
+     "Kind": "P",
+     "Key": "StopPct",
+     "Value": -6,
+     "Fit": "near",
+     "Differs": "a stop has no run-for-it choice yet; the stop is easier to slip"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 1680,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "cyb-04",
+   "Name": "Second jack",
+   "Kind": "cyberware",
+   "Slot": "jack",
+   "Tier": 2,
+   "Price": 2600,
+   "Humanity": 10,
+   "Legal": true,
+   "Reads": "chip slot +1: always",
+   "Drawback": "Uses the jack slot: replaces Broadband jack unless G2 allows both.",
+   "Description": "Two chips at once. They argue.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "ChipSocket",
+     "Value": 1,
+     "Fit": "hook",
+     "Differs": "chrome.py: one more socket (prism) on the processor"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 3640,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "cyb-05",
+   "Name": "Pump-room lungs filter",
+   "Kind": "cyberware",
+   "Slot": "torso",
+   "Tier": 1,
+   "Price": 1100,
+   "Humanity": 6,
+   "Legal": true,
+   "Reads": "clinic bill -10: percent, after any day in the Wash",
+   "Drawback": "",
+   "Description": "The Shelf crews wear them. The Shelf crews still cough.",
+   "Sh2": [
+    {
+     "Kind": "P",
+     "Key": "ClinicPct",
+     "Value": -10,
+     "Fit": "near",
+     "Differs": "everywhere, not only after a day in the Wash"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 1540,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "cyb-06",
+   "Name": "Ledger eye",
+   "Kind": "cyberware",
+   "Slot": "eyes",
+   "Tier": 2,
+   "Price": 3000,
+   "Humanity": 11,
+   "Legal": true,
+   "Reads": "dealer mark-up -5: percent, everywhere; scan +1: shows an item's real condition",
+   "Drawback": "Uses the eyes slot.",
+   "Description": "Reads a price tag and the tag under it.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "DealerPct",
+     "Value": -5,
+     "Fit": "hook",
+     "Differs": "the dealer screen: mark-up, everywhere"
+    },
+    {
+     "Kind": "W",
+     "Key": "",
+     "Value": 0,
+     "Fit": "waits",
+     "Differs": "items have no condition in SH2"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 4200,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "cyb-07",
+   "Name": "Dead-man relay",
+   "Kind": "cyberware",
+   "Slot": "nerves",
+   "Tier": 2,
+   "Price": 3600,
+   "Humanity": 12,
+   "Legal": true,
+   "Reads": "jack out +1: you jack out automatically at 1 integrity, once per run",
+   "Drawback": "",
+   "Description": "Pulls the plug before you can argue.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "AutoJackOut",
+     "Value": 1,
+     "Fit": "hook",
+     "Differs": "run.py: at integrity 1, once a run, you are out with what you hold"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 5040,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "cyb-08",
+   "Name": "Signal spine",
+   "Kind": "cyberware",
+   "Slot": "torso",
+   "Tier": 3,
+   "Price": 7200,
+   "Humanity": 14,
+   "Legal": false,
+   "Reads": "trace +3: ticks added to every trace clock; memory +1: always",
+   "Drawback": "Hot: counts against you when scanned.",
+   "Description": "An antenna where a spine was. Tessellate issue.",
+   "Sh2": [
+    {
+     "Kind": "R",
+     "Key": "Trace",
+     "Value": 3,
+     "Fit": "works",
+     "Differs": ""
+    },
+    {
+     "Kind": "H",
+     "Key": "DeckMemory",
+     "Value": 1,
+     "Fit": "hook",
+     "Differs": "deck.py line 26 adds memory for Kind Jack only"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 10080,
+     "TrustAtLeast": 60,
+     "BackRoom": true,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "cyb-09",
+   "Name": "Quiet hands",
+   "Kind": "cyberware",
+   "Slot": "arms",
+   "Tier": 2,
+   "Price": 2800,
+   "Humanity": 9,
+   "Legal": true,
+   "Reads": "noise -1: the first program of every run",
+   "Drawback": "",
+   "Description": "Servo-damped. A watchmaker would approve.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "FirstNoise",
+     "Value": -1,
+     "Fit": "hook",
+     "Differs": "run.py: the first program of a run"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 3920,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "cyb-10",
+   "Name": "Black-box cortex shunt",
+   "Kind": "cyberware",
+   "Slot": "head",
+   "Tier": 4,
+   "Price": 12000,
+   "Humanity": 15,
+   "Legal": false,
+   "Reads": "flatline +1: a flatline costs no humanity, once a week",
+   "Drawback": "Hot: counts against you when scanned. Aurelian wants the serial.",
+   "Description": "Records the last 30 seconds. Then reads them back to you.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "FlatlineNoHumanity",
+     "Value": 1,
+     "Fit": "hook",
+     "Differs": "once a week; where a flatline takes humanity"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 16800,
+     "TrustAtLeast": 60,
+     "BackRoom": true,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "wet-01",
+   "Name": "Tidewater gland",
+   "Kind": "wetware",
+   "Slot": "torso",
+   "Tier": 1,
+   "Price": 1600,
+   "Humanity": 14,
+   "Legal": true,
+   "Reads": "clinic bill -25: percent off every clinic bill",
+   "Drawback": "",
+   "Description": "Grown in a tank on Clinic Row. Clots fast. The bill clots faster.",
+   "Sh2": [
+    {
+     "Kind": "P",
+     "Key": "ClinicPct",
+     "Value": -25,
+     "Fit": "works",
+     "Differs": ""
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 2240,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-brightwater",
+     "Name": "Claims",
+     "District": "Clinic Row",
+     "Price": 1680,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "wet-02",
+   "Name": "Night-shift cortex",
+   "Kind": "wetware",
+   "Slot": "head",
+   "Tier": 1,
+   "Price": 2200,
+   "Humanity": 15,
+   "Legal": true,
+   "Reads": "ticks -1: the first action of every run",
+   "Drawback": "",
+   "Description": "You wake already working. The pump crews wear them.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "FirstTicks",
+     "Value": -1,
+     "Fit": "hook",
+     "Differs": "run.py: the first action of a run"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 3080,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-aurelian",
+     "Name": "Desk 4",
+     "District": "the Spires",
+     "Price": 2200,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "wet-03",
+   "Name": "Eel-nerve lattice",
+   "Kind": "wetware",
+   "Slot": "nerves",
+   "Tier": 2,
+   "Price": 4200,
+   "Humanity": 18,
+   "Legal": true,
+   "Reads": "ticks -1: every action while alarm is 4 or more",
+   "Drawback": "",
+   "Description": "Reflex splice, grown instead of wired. Kicks in two alarms sooner.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "RunPerk",
+     "Value": "reflex",
+     "Fit": "hook",
+     "Differs": "console.py line 454 gives the reflex run perk to imp-reflex only. In SH2 it starts at alarm 6; my line says 4"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 5880,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-tessellate",
+     "Name": "the Armourer",
+     "District": "the Spires",
+     "Price": 4200,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "wet-04",
+   "Name": "Second heart",
+   "Kind": "wetware",
+   "Slot": "torso",
+   "Tier": 2,
+   "Price": 5000,
+   "Humanity": 20,
+   "Legal": true,
+   "Reads": "flatline +1: the first flatline of a day leaves you at 1 integrity instead",
+   "Drawback": "",
+   "Description": "It beats when the first one stops. Once a day. Then it sulks.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "RunPerk",
+     "Value": "buffer",
+     "Fit": "hook",
+     "Differs": "console.py line 454 gives the buffer run perk to imp-buffer only. SH2's buffer eats the first Black ICE hit of a run; my line is a flatline saved once a day"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 7000,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-brightwater",
+     "Name": "Claims",
+     "District": "Clinic Row",
+     "Price": 5250,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "wet-05",
+   "Name": "Cuttlefish skin",
+   "Kind": "wetware",
+   "Slot": "arms",
+   "Tier": 2,
+   "Price": 3800,
+   "Humanity": 16,
+   "Legal": false,
+   "Reads": "heat -1: at the end of every day spent off the grid",
+   "Drawback": "Hot: counts against you when scanned.",
+   "Description": "Changes with the light. Cameras log a jacket nobody wore.",
+   "Sh2": [
+    {
+     "Kind": "P",
+     "Key": "HeatDecay",
+     "Value": 1,
+     "Fit": "near",
+     "Differs": "one more heat lost each week, not each day off the grid"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 5320,
+     "TrustAtLeast": 60,
+     "BackRoom": true,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-washline",
+     "Name": "Ma Bilge",
+     "District": "the Wash",
+     "Price": 3040,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    },
+    {
+     "Dealer": "qm-authority",
+     "Name": "Evidence",
+     "District": "the Shelf",
+     "Price": 3420,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "wet-06",
+   "Name": "Deep-diver lungs",
+   "Kind": "wetware",
+   "Slot": "torso",
+   "Tier": 1,
+   "Price": 1900,
+   "Humanity": 14,
+   "Legal": true,
+   "Reads": "district access +1: flooded routes in the Wash and the Deep Racks are open to you",
+   "Drawback": "",
+   "Description": "Six minutes under. The salvage crews do nine and lie about it.",
+   "Sh2": [
+    {
+     "Kind": "P",
+     "Key": "StopPct",
+     "Value": -3,
+     "Fit": "near",
+     "Differs": "SH2 has no flooded routes; reads as one more face the sniffers look past at a stop"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 2660,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-corvid",
+     "Name": "Bay 9",
+     "District": "Dockside",
+     "Price": 1805,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    },
+    {
+     "Dealer": "qm-washline",
+     "Name": "Ma Bilge",
+     "District": "the Wash",
+     "Price": 1520,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "wet-07",
+   "Name": "Ghostwriter cortex",
+   "Kind": "wetware",
+   "Slot": "head",
+   "Tier": 3,
+   "Price": 9000,
+   "Humanity": 22,
+   "Legal": false,
+   "Reads": "memory +2: always; noise -1: every program you run",
+   "Drawback": "Hot: counts against you when scanned.",
+   "Description": "Tessellate grew these for its hunters. Two walked off a loading dock.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "DeckMemory",
+     "Value": 2,
+     "Fit": "hook",
+     "Differs": "deck.py line 26 adds memory for Kind Jack only"
+    },
+    {
+     "Kind": "R",
+     "Key": "Stealth",
+     "Value": 1,
+     "Fit": "near",
+     "Differs": "Stealth +1 strength stands in for -1 noise on every program"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 12600,
+     "TrustAtLeast": 60,
+     "BackRoom": true,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-aurelian",
+     "Name": "Desk 4",
+     "District": "the Spires",
+     "Price": 8100,
+     "RankAtLeast": "Made",
+     "Note": "faction quartermaster"
+    },
+    {
+     "Dealer": "qm-tessellate",
+     "Name": "the Armourer",
+     "District": "the Spires",
+     "Price": 8100,
+     "RankAtLeast": "Made",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "wet-08",
+   "Name": "Tracer's ear",
+   "Kind": "wetware",
+   "Slot": "head",
+   "Tier": 2,
+   "Price": 3400,
+   "Humanity": 15,
+   "Legal": true,
+   "Reads": "trace +2: ticks of warning before a trace completes",
+   "Drawback": "",
+   "Description": "You hear the trace before the deck shows it. A click, then your name.",
+   "Sh2": [
+    {
+     "Kind": "R",
+     "Key": "Trace",
+     "Value": 2,
+     "Fit": "near",
+     "Differs": "two more ticks on the trace clock, not two ticks of warning"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 4760,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-brightwater",
+     "Name": "Claims",
+     "District": "Clinic Row",
+     "Price": 3570,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    },
+    {
+     "Dealer": "qm-tessellate",
+     "Name": "the Armourer",
+     "District": "the Spires",
+     "Price": 3400,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "wet-09",
+   "Name": "Lantern eyes",
+   "Kind": "wetware",
+   "Slot": "eyes",
+   "Tier": 2,
+   "Price": 4600,
+   "Humanity": 17,
+   "Legal": true,
+   "Reads": "scan +1: linked nodes are scanned free on entry, and ICE strength is shown",
+   "Drawback": "Uses the eyes slot: replaces Dockside optics.",
+   "Description": "Dockside optics see the door. These read the lock.",
+   "Sh2": [
+    {
+     "Kind": "R",
+     "Key": "Scan",
+     "Value": 1,
+     "Fit": "near",
+     "Differs": "+1 on scan checks, not free scans of linked nodes"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 6440,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-commons",
+     "Name": "the Librarian",
+     "District": "the Deep Racks",
+     "Price": 4140,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "wet-10",
+   "Name": "Old Shelf marrow",
+   "Kind": "wetware",
+   "Slot": "legs",
+   "Tier": 4,
+   "Price": 14000,
+   "Humanity": 22,
+   "Legal": false,
+   "Reads": "integrity +2: always; humanity +1: bought back each week it stays installed, to the K6 cap",
+   "Drawback": "Hot: counts against you when scanned. One fitter in the city.",
+   "Description": "Nobody on paper makes it. Nurse Ledger has one, in the cold drawer.",
+   "Sh2": [
+    {
+     "Kind": "R",
+     "Key": "Integrity",
+     "Value": 2,
+     "Fit": "works",
+     "Differs": ""
+    },
+    {
+     "Kind": "H",
+     "Key": "HumanityWeekly",
+     "Value": 1,
+     "Fit": "hook",
+     "Differs": "world.py new week: +1 humanity while installed"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 19600,
+     "TrustAtLeast": 60,
+     "BackRoom": true,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-brightwater",
+     "Name": "Claims",
+     "District": "Clinic Row",
+     "Price": 13300,
+     "RankAtLeast": "Made",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "chip-01",
+   "Name": "Locksmith, first edition",
+   "Kind": "skill chips",
+   "Slot": "jack",
+   "Tier": 1,
+   "Price": 700,
+   "Humanity": 2,
+   "Legal": true,
+   "Reads": "strength +1: Breaker programs, tier 1 ICE only",
+   "Drawback": "",
+   "Description": "A night-school course on a chip. Pages 1 to 40 are good.",
+   "Sh2": [
+    {
+     "Kind": "S",
+     "Key": "icebreaking",
+     "Value": 1,
+     "Charges": 3,
+     "Fit": "works",
+     "Differs": "",
+     "Colour": "blue"
+    },
+    {
+     "Kind": "R",
+     "Key": "Breaker",
+     "Value": 1,
+     "Fit": "near",
+     "Differs": "against all ICE, not tier 1 only"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-sumi",
+     "Name": "Sumi",
+     "District": "Neon Row",
+     "Price": 875,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-commons",
+     "Name": "the Librarian",
+     "District": "the Deep Racks",
+     "Price": 700,
+     "RankAtLeast": "Trusted",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "chip-02",
+   "Name": "Quiet Shoes",
+   "Kind": "skill chips",
+   "Slot": "jack",
+   "Tier": 1,
+   "Price": 750,
+   "Humanity": 2,
+   "Legal": true,
+   "Reads": "noise -1: Stealth programs",
+   "Drawback": "",
+   "Description": "Somebody else's patience, 30 hours of it.",
+   "Sh2": [
+    {
+     "Kind": "S",
+     "Key": "intrusion",
+     "Value": 1,
+     "Charges": 3,
+     "Fit": "works",
+     "Differs": "",
+     "Colour": "blue"
+    },
+    {
+     "Kind": "R",
+     "Key": "Stealth",
+     "Value": 1,
+     "Fit": "near",
+     "Differs": "Stealth +1 strength stands in for -1 noise"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-sumi",
+     "Name": "Sumi",
+     "District": "Neon Row",
+     "Price": 940,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-commons",
+     "Name": "the Librarian",
+     "District": "the Deep Racks",
+     "Price": 750,
+     "RankAtLeast": "Trusted",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "chip-03",
+   "Name": "Surveyor's Eye",
+   "Kind": "skill chips",
+   "Slot": "head",
+   "Tier": 1,
+   "Price": 600,
+   "Humanity": 2,
+   "Legal": true,
+   "Reads": "ticks -1: Scanner programs",
+   "Drawback": "",
+   "Description": "Port Authority training reel. The exam answers are still in it.",
+   "Sh2": [
+    {
+     "Kind": "S",
+     "Key": "surveillance",
+     "Value": 1,
+     "Charges": 3,
+     "Fit": "works",
+     "Differs": "",
+     "Colour": "yellow"
+    },
+    {
+     "Kind": "R",
+     "Key": "Scan",
+     "Value": 1,
+     "Fit": "near",
+     "Differs": "+1 on scan checks stands in for -1 tick on scanners"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-sumi",
+     "Name": "Sumi",
+     "District": "Neon Row",
+     "Price": 750,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-aurelian",
+     "Name": "Desk 4",
+     "District": "the Spires",
+     "Price": 600,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    },
+    {
+     "Dealer": "qm-authority",
+     "Name": "Evidence",
+     "District": "the Shelf",
+     "Price": 630,
+     "RankAtLeast": "Trusted",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "chip-04",
+   "Name": "Silvertongue",
+   "Kind": "skill chips",
+   "Slot": "head",
+   "Tier": 2,
+   "Price": 1800,
+   "Humanity": 3,
+   "Legal": true,
+   "Reads": "street encounter +1: one extra choice when the Authority stops you",
+   "Drawback": "",
+   "Description": "Twelve years on a dock gate, talking. You know which form they want.",
+   "Sh2": [
+    {
+     "Kind": "S",
+     "Key": "negotiation",
+     "Value": 2,
+     "Charges": 6,
+     "Fit": "works",
+     "Differs": "",
+     "Colour": "yellow"
+    },
+    {
+     "Kind": "P",
+     "Key": "TalkBonus",
+     "Value": 5,
+     "Fit": "near",
+     "Differs": "+1 on talk checks (TalkBonus 5), not an extra choice at a stop"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-sumi",
+     "Name": "Sumi",
+     "District": "Neon Row",
+     "Price": 2250,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-spare",
+     "Name": "Spare",
+     "District": "the Deep Racks",
+     "Price": 2160,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-halvorsen",
+     "Name": "the Teller",
+     "District": "the Spires",
+     "Price": 1980,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    },
+    {
+     "Dealer": "qm-authority",
+     "Name": "Evidence",
+     "District": "the Shelf",
+     "Price": 1890,
+     "RankAtLeast": "Trusted",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "chip-05",
+   "Name": "Market Ear",
+   "Kind": "skill chips",
+   "Slot": "head",
+   "Tier": 2,
+   "Price": 1600,
+   "Humanity": 3,
+   "Legal": true,
+   "Reads": "dealer mark-up -10: percent, at any dealer who trusts you 30 or more",
+   "Drawback": "",
+   "Description": "Old Teru's nephew sat for it. He was not paid.",
+   "Sh2": [
+    {
+     "Kind": "S",
+     "Key": "fencing",
+     "Value": 2,
+     "Charges": 6,
+     "Fit": "works",
+     "Differs": "",
+     "Colour": "yellow"
+    },
+    {
+     "Kind": "H",
+     "Key": "DealerPct",
+     "Value": -10,
+     "Fit": "hook",
+     "Differs": "the dealer screen: at a dealer whose trust is 30 or more"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-sumi",
+     "Name": "Sumi",
+     "District": "Neon Row",
+     "Price": 2000,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-spare",
+     "Name": "Spare",
+     "District": "the Deep Racks",
+     "Price": 1920,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-halvorsen",
+     "Name": "the Teller",
+     "District": "the Spires",
+     "Price": 2000,
+     "RankAtLeast": "Trusted",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "chip-06",
+   "Name": "Tide Tables",
+   "Kind": "skill chips",
+   "Slot": "jack",
+   "Tier": 1,
+   "Price": 500,
+   "Humanity": 2,
+   "Legal": true,
+   "Reads": "heat -1: once a day, when you move through the Wash",
+   "Drawback": "",
+   "Description": "Which street floods at what hour. Which corner is watched.",
+   "Sh2": [
+    {
+     "Kind": "S",
+     "Key": "streetwise",
+     "Value": 1,
+     "Charges": 3,
+     "Fit": "works",
+     "Differs": "",
+     "Colour": "yellow"
+    },
+    {
+     "Kind": "P",
+     "Key": "StopPct",
+     "Value": -3,
+     "Fit": "near",
+     "Differs": "SH2 has no flooded routes; reads as one more face the sniffers look past at a stop"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-sumi",
+     "Name": "Sumi",
+     "District": "Neon Row",
+     "Price": 625,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-washline",
+     "Name": "Ma Bilge",
+     "District": "the Wash",
+     "Price": 450,
+     "RankAtLeast": "Trusted",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "chip-07",
+   "Name": "Field Dressing",
+   "Kind": "skill chips",
+   "Slot": "jack",
+   "Tier": 2,
+   "Price": 1500,
+   "Humanity": 3,
+   "Legal": true,
+   "Reads": "clinic bill -15: percent, for you and one crew member",
+   "Drawback": "",
+   "Description": "A Clinic Row orderly's hands. They do not shake. Yours might.",
+   "Sh2": [
+    {
+     "Kind": "S",
+     "Key": "endurance",
+     "Value": 2,
+     "Charges": 6,
+     "Fit": "works",
+     "Differs": "",
+     "Colour": "red"
+    },
+    {
+     "Kind": "P",
+     "Key": "ClinicPct",
+     "Value": -15,
+     "Fit": "works",
+     "Differs": ""
+    },
+    {
+     "Kind": "P",
+     "Key": "CrewHeal",
+     "Value": 1,
+     "Fit": "near",
+     "Differs": "a hurt crew member is back a day sooner, in place of a cheaper bill for one of them"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-sumi",
+     "Name": "Sumi",
+     "District": "Neon Row",
+     "Price": 1875,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-spare",
+     "Name": "Spare",
+     "District": "the Deep Racks",
+     "Price": 1800,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-brightwater",
+     "Name": "Claims",
+     "District": "Clinic Row",
+     "Price": 1800,
+     "RankAtLeast": "Trusted",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "chip-08",
+   "Name": "Rigger's Thumb",
+   "Kind": "skill chips",
+   "Slot": "jack",
+   "Tier": 2,
+   "Price": 2000,
+   "Humanity": 3,
+   "Legal": true,
+   "Reads": "integrity +1: deck parts you install yourself",
+   "Drawback": "",
+   "Description": "Fid cut this one. It includes the errata.",
+   "Sh2": [
+    {
+     "Kind": "S",
+     "Key": "deckcraft",
+     "Value": 2,
+     "Charges": 6,
+     "Fit": "works",
+     "Differs": "",
+     "Colour": "blue"
+    },
+    {
+     "Kind": "P",
+     "Key": "RepairPct",
+     "Value": -10,
+     "Fit": "near",
+     "Differs": "all deck repairs 10 percent cheaper, in place of +1 integrity on parts you fit yourself"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-sumi",
+     "Name": "Sumi",
+     "District": "Neon Row",
+     "Price": 2500,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-spare",
+     "Name": "Spare",
+     "District": "the Deep Racks",
+     "Price": 2400,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-corvid",
+     "Name": "Bay 9",
+     "District": "Dockside",
+     "Price": 2100,
+     "RankAtLeast": "Trusted",
+     "Note": "faction quartermaster"
+    },
+    {
+     "Dealer": "qm-commons",
+     "Name": "the Librarian",
+     "District": "the Deep Racks",
+     "Price": 1800,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "chip-09",
+   "Name": "Handshake Primer",
+   "Kind": "skill chips",
+   "Slot": "head",
+   "Tier": 2,
+   "Price": 2400,
+   "Humanity": 3,
+   "Legal": true,
+   "Reads": "handshake +1: one free wrong guess per handshake puzzle",
+   "Drawback": "",
+   "Description": "Brute, logic, phantom. Which beats which, and why. Read it twice.",
+   "Sh2": [
+    {
+     "Kind": "S",
+     "Key": "lockwork",
+     "Value": 2,
+     "Charges": 6,
+     "Fit": "works",
+     "Differs": "",
+     "Colour": "blue"
+    },
+    {
+     "Kind": "H",
+     "Key": "Guesses",
+     "Value": 1,
+     "Fit": "hook",
+     "Differs": "chrome.run_mods: the plugin loop has no Guesses key"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-sumi",
+     "Name": "Sumi",
+     "District": "Neon Row",
+     "Price": 3000,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-spare",
+     "Name": "Spare",
+     "District": "the Deep Racks",
+     "Price": 2880,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-aurelian",
+     "Name": "Desk 4",
+     "District": "the Spires",
+     "Price": 2400,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    },
+    {
+     "Dealer": "qm-commons",
+     "Name": "the Librarian",
+     "District": "the Deep Racks",
+     "Price": 2160,
+     "RankAtLeast": "Connected",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "chip-10",
+   "Name": "Hunter's Syllabus",
+   "Kind": "skill chips",
+   "Slot": "head",
+   "Tier": 3,
+   "Price": 6500,
+   "Humanity": 4,
+   "Legal": false,
+   "Reads": "trace +2: trace speed against you, every run",
+   "Drawback": "Hot: counts against you when scanned. Tessellate wants it back.",
+   "Description": "How Tessellate finds people. Run it backwards and they do not.",
+   "Sh2": [
+    {
+     "Kind": "S",
+     "Key": "tracecraft",
+     "Value": 3,
+     "Charges": 12,
+     "Fit": "works",
+     "Differs": "",
+     "Colour": "blue"
+    },
+    {
+     "Kind": "R",
+     "Key": "Trace",
+     "Value": 2,
+     "Fit": "works",
+     "Differs": ""
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-sumi",
+     "Name": "Sumi",
+     "District": "Neon Row",
+     "Price": 8125,
+     "TrustAtLeast": 60,
+     "BackRoom": true,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-spare",
+     "Name": "Spare",
+     "District": "the Deep Racks",
+     "Price": 7800,
+     "TrustAtLeast": 60,
+     "BackRoom": true,
+     "Note": ""
+    },
+    {
+     "Dealer": "qm-tessellate",
+     "Name": "the Armourer",
+     "District": "the Spires",
+     "Price": 5850,
+     "RankAtLeast": "Made",
+     "Note": "faction quartermaster"
+    }
+   ]
+  },
+  {
+   "Id": "gad-01",
+   "Name": "Pocket tide chart",
+   "Kind": "gadgets",
+   "Slot": "",
+   "Tier": 1,
+   "Price": 180,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "street encounter +1: shows which routes flood today",
+   "Drawback": "",
+   "Description": "Laminated. Corrected in pen. The pen is right.",
+   "Sh2": [
+    {
+     "Kind": "P",
+     "Key": "StopPct",
+     "Value": -3,
+     "Fit": "near",
+     "Differs": "SH2 has no flooded routes; reads as one more face the sniffers look past at a stop"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-thumbs",
+     "Name": "Thumbs",
+     "District": "the Wash",
+     "Price": 155,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-sump",
+     "Name": "Sump",
+     "District": "the Shelf",
+     "Price": 200,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "gad-02",
+   "Name": "Cable tester",
+   "Kind": "gadgets",
+   "Slot": "",
+   "Tier": 1,
+   "Price": 260,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "scan +1: names the Protocol of the first ICE on a host",
+   "Drawback": "",
+   "Description": "Two lights. Green is good. Both is bad.",
+   "Sh2": [
+    {
+     "Kind": "P",
+     "Key": "ScanBonus",
+     "Value": 1,
+     "Fit": "near",
+     "Differs": "+1 on scans, not the Protocol named"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-thumbs",
+     "Name": "Thumbs",
+     "District": "the Wash",
+     "Price": 220,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-spare",
+     "Name": "Spare",
+     "District": "the Deep Racks",
+     "Price": 310,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "gad-03",
+   "Name": "Drone leash",
+   "Kind": "gadgets",
+   "Slot": "",
+   "Tier": 2,
+   "Price": 1400,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "crew job +1: a rigger's part may be attempted twice",
+   "Drawback": "",
+   "Description": "Corvid drones come when called. This is why.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "GetawayRetry",
+     "Value": 1,
+     "Fit": "hook",
+     "Differs": "getaway.py: the rigger's part may be tried twice"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-tally",
+     "Name": "the Tally",
+     "District": "Dockside",
+     "Price": 1400,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "gad-04",
+   "Name": "Pump-station pass",
+   "Kind": "gadgets",
+   "Slot": "",
+   "Tier": 2,
+   "Price": 900,
+   "Humanity": 0,
+   "Legal": false,
+   "Reads": "district access +1: the Shelf's locked doors, for one night",
+   "Drawback": "Hot: counts against you when scanned.",
+   "Description": "Sump's. If the pumps stop, he never met you.",
+   "Sh2": [
+    {
+     "Kind": "W",
+     "Key": "",
+     "Value": 0,
+     "Fit": "waits",
+     "Differs": "the Shelf has no locked doors in SH2"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-sump",
+     "Name": "Sump",
+     "District": "the Shelf",
+     "Price": 990,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "gad-05",
+   "Name": "Fan that starts first try",
+   "Kind": "gadgets",
+   "Slot": "",
+   "Tier": 1,
+   "Price": 350,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "cooldown -1: one program of your choice, always",
+   "Drawback": "",
+   "Description": "Nobody believes it until they see it.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "Cooldown",
+     "Value": -1,
+     "Fit": "hook",
+     "Differs": "run.py: one program of your choice"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-thumbs",
+     "Name": "Thumbs",
+     "District": "the Wash",
+     "Price": 300,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "gad-06",
+   "Name": "Paper notebook",
+   "Kind": "gadgets",
+   "Slot": "",
+   "Tier": 1,
+   "Price": 40,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "handshake +1: your last solved handshake is written down for the next one",
+   "Drawback": "",
+   "Description": "Cannot be traced. Can be rained on.",
+   "Sh2": [
+    {
+     "Kind": "P",
+     "Key": "PuzzleHints",
+     "Value": 1,
+     "Fit": "near",
+     "Differs": "one symbol shown at every handshake, in place of the last answer carried over"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-thumbs",
+     "Name": "Thumbs",
+     "District": "the Wash",
+     "Price": 35,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-spare",
+     "Name": "Spare",
+     "District": "the Deep Racks",
+     "Price": 50,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "gad-07",
+   "Name": "Lantern pole",
+   "Kind": "gadgets",
+   "Slot": "",
+   "Tier": 1,
+   "Price": 220,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "dealer trust +2: with every Lantern Market dealer while you carry it",
+   "Drawback": "",
+   "Description": "A market lamp on a stick. People make room.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "DealerTrust",
+     "Value": 2,
+     "Fit": "hook",
+     "Differs": "the dealer screen: every Lantern Market dealer, while carried"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-teru",
+     "Name": "Old Teru",
+     "District": "Lantern Market",
+     "Price": 255,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": "Old Teru sells no gadgets, but a Lantern pole not sold in Lantern Market would be wrong. One exception."
+    }
+   ]
+  },
+  {
+   "Id": "gad-08",
+   "Name": "Faraday bag",
+   "Kind": "gadgets",
+   "Slot": "",
+   "Tier": 2,
+   "Price": 800,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "heat -1: hot items you carry do not count when scanned, one item",
+   "Drawback": "",
+   "Description": "Looks like a lunch bag. Is not.",
+   "Sh2": [
+    {
+     "Kind": "P",
+     "Key": "StopPct",
+     "Value": -9,
+     "Fit": "near",
+     "Differs": "a stop is three points harder to make stick, in place of hot goods hidden from a scan"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-tally",
+     "Name": "the Tally",
+     "District": "Dockside",
+     "Price": 800,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-sump",
+     "Name": "Sump",
+     "District": "the Shelf",
+     "Price": 880,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "gad-09",
+   "Name": "Monorail season ticket",
+   "Kind": "gadgets",
+   "Slot": "",
+   "Tier": 2,
+   "Price": 1000,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "street encounter -1: one fewer encounter when you cross downtown",
+   "Drawback": "",
+   "Description": "Somebody's photo. Close enough at 2 AM.",
+   "Sh2": [
+    {
+     "Kind": "P",
+     "Key": "StopPct",
+     "Value": -6,
+     "Fit": "near",
+     "Differs": "stops are easier to slip, in place of one fewer"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-sump",
+     "Name": "Sump",
+     "District": "the Shelf",
+     "Price": 1100,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "gad-10",
+   "Name": "Dead man's deck log",
+   "Kind": "gadgets",
+   "Slot": "",
+   "Tier": 3,
+   "Price": 2400,
+   "Humanity": 0,
+   "Legal": false,
+   "Reads": "xp +50: once, when read; surveillance +1: names one rival's next host",
+   "Drawback": "Hot: counts against you when scanned.",
+   "Description": "The last run of a runner who is not in the feed any more.",
+   "Sh2": [
+    {
+     "Kind": "U",
+     "Key": "Xp",
+     "Value": 50,
+     "Fit": "works",
+     "Differs": ""
+    },
+    {
+     "Kind": "W",
+     "Key": "",
+     "Value": 0,
+     "Fit": "waits",
+     "Differs": "rival runs name no next host in SH2 (not verified)"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-spare",
+     "Name": "Spare",
+     "District": "the Deep Racks",
+     "Price": 2880,
+     "TrustAtLeast": 60,
+     "BackRoom": true,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "con-01",
+   "Name": "Clinic patch",
+   "Kind": "consumables",
+   "Slot": "",
+   "Tier": 1,
+   "Price": 120,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "integrity +2: use between runs",
+   "Drawback": "",
+   "Description": "Brightwater blue. Stings. Works.",
+   "Sh2": [
+    {
+     "Kind": "U",
+     "Key": "DeckIntegrity",
+     "Value": 2,
+     "Fit": "works",
+     "Differs": ""
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 170,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-teru",
+     "Name": "Old Teru",
+     "District": "Lantern Market",
+     "Price": 140,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "con-02",
+   "Name": "Coolant can",
+   "Kind": "consumables",
+   "Slot": "",
+   "Tier": 1,
+   "Price": 90,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "cooldown -1: every program, for one run",
+   "Drawback": "",
+   "Description": "Shake first. Not near your face.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "RunUse",
+     "Value": "cooldown -1, every program, this run",
+     "Fit": "hook",
+     "Differs": "run.py: an item used from inside a run"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-thumbs",
+     "Name": "Thumbs",
+     "District": "the Wash",
+     "Price": 75,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-teru",
+     "Name": "Old Teru",
+     "District": "Lantern Market",
+     "Price": 105,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "con-03",
+   "Name": "Burner handle",
+   "Kind": "consumables",
+   "Slot": "",
+   "Tier": 1,
+   "Price": 300,
+   "Humanity": 0,
+   "Legal": false,
+   "Reads": "heat -2: use once; gone",
+   "Drawback": "Hot: counts against you when scanned.",
+   "Description": "A name that was somebody's for a week.",
+   "Sh2": [
+    {
+     "Kind": "U",
+     "Key": "Heat",
+     "Value": -2,
+     "Fit": "works",
+     "Differs": ""
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-sump",
+     "Name": "Sump",
+     "District": "the Shelf",
+     "Price": 330,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-thumbs",
+     "Name": "Thumbs",
+     "District": "the Wash",
+     "Price": 255,
+     "TrustAtLeast": 60,
+     "BackRoom": true,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "con-04",
+   "Name": "Noodle-bar special",
+   "Kind": "consumables",
+   "Slot": "",
+   "Tier": 1,
+   "Price": 25,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "ticks -1: the first action of your next run",
+   "Drawback": "",
+   "Description": "Sumi's. Extra egg. You run better fed.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "FirstTicks",
+     "Value": -1,
+     "Fit": "hook",
+     "Differs": "run.py: the first action of the NEXT run, then it is gone"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-teru",
+     "Name": "Old Teru",
+     "District": "Lantern Market",
+     "Price": 30,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "con-05",
+   "Name": "Trace flare",
+   "Kind": "consumables",
+   "Slot": "",
+   "Tier": 2,
+   "Price": 450,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "trace +4: ticks added, once, when used in a run",
+   "Drawback": "",
+   "Description": "Sends the trace to a laundromat on the Shelf.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "RunUse",
+     "Value": "trace +4, once",
+     "Fit": "hook",
+     "Differs": "run.py: an item used from inside a run"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-sump",
+     "Name": "Sump",
+     "District": "the Shelf",
+     "Price": 495,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "con-06",
+   "Name": "Spare fuses, loose",
+   "Kind": "consumables",
+   "Slot": "",
+   "Tier": 1,
+   "Price": 150,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "integrity +1: use mid-run, costs 2 ticks",
+   "Drawback": "",
+   "Description": "Three in a bag. One of them is good.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "RunUse",
+     "Value": "integrity +1, costs 2 ticks",
+     "Fit": "hook",
+     "Differs": "run.py: an item used from inside a run"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-thumbs",
+     "Name": "Thumbs",
+     "District": "the Wash",
+     "Price": 130,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-teru",
+     "Name": "Old Teru",
+     "District": "Lantern Market",
+     "Price": 170,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "con-07",
+   "Name": "Stay-awake",
+   "Kind": "consumables",
+   "Slot": "",
+   "Tier": 1,
+   "Price": 200,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "ticks -1: every action for one run",
+   "Drawback": "Next run: +1 tick to every action.",
+   "Description": "Pump-crew tablets. The crash is real.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "RunUse",
+     "Value": "ticks -1 this run, +1 next run",
+     "Fit": "hook",
+     "Differs": "run.py: an item used from inside a run"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 280,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-thumbs",
+     "Name": "Thumbs",
+     "District": "the Wash",
+     "Price": 170,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "con-08",
+   "Name": "Blank ID card",
+   "Kind": "consumables",
+   "Slot": "",
+   "Tier": 2,
+   "Price": 600,
+   "Humanity": 0,
+   "Legal": false,
+   "Reads": "street encounter +1: auto-pass one Authority stop",
+   "Drawback": "Hot: counts against you when scanned.",
+   "Description": "Evidence had a box of them. Now Evidence has fewer.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "StopPass",
+     "Value": 1,
+     "Fit": "hook",
+     "Differs": "trade.stop_check: pass one stop, then it is gone"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-sump",
+     "Name": "Sump",
+     "District": "the Shelf",
+     "Price": 660,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "con-09",
+   "Name": "Premium voucher",
+   "Kind": "consumables",
+   "Slot": "",
+   "Tier": 2,
+   "Price": 500,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "insurance +1: one week of Brightwater premium, paid",
+   "Drawback": "",
+   "Description": "Fell off a claims desk. Still valid. Probably.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "PremiumWeek",
+     "Value": 1,
+     "Fit": "hook",
+     "Differs": "world.py billing day: one week's premium is not taken"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-ledger",
+     "Name": "Nurse Ledger",
+     "District": "Clinic Row",
+     "Price": 700,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "con-10",
+   "Name": "Deep Racks token",
+   "Kind": "consumables",
+   "Slot": "",
+   "Tier": 3,
+   "Price": 1500,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "dealer trust +10: with Spare, once",
+   "Drawback": "",
+   "Description": "A brass tag from a dead server. It opens a door.",
+   "Sh2": [
+    {
+     "Kind": "H",
+     "Key": "DealerTrust",
+     "Value": 10,
+     "Fit": "hook",
+     "Differs": "the dealer screen: with Spare, once"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-teru",
+     "Name": "Old Teru",
+     "District": "Lantern Market",
+     "Price": 1725,
+     "TrustAtLeast": 60,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "arm-01",
+   "Name": "Rain shell",
+   "Kind": "weapons and armour",
+   "Slot": "torso",
+   "Tier": 1,
+   "Price": 400,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "street armour -1: per hit",
+   "Drawback": "",
+   "Description": "Keeps the rain out. Slows a bottle.",
+   "Sh2": [
+    {
+     "Kind": "G",
+     "Key": "Guard",
+     "Value": -1,
+     "Fit": "near",
+     "Differs": "SH2 armour is Guard on the enemy's roll to hit you; my soak per hit is halved into Guard. The player as Gun takes no gear yet (crewlife._you_bonus)"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-tally",
+     "Name": "the Tally",
+     "District": "Dockside",
+     "Price": 400,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "arm-02",
+   "Name": "Dock vest",
+   "Kind": "weapons and armour",
+   "Slot": "torso",
+   "Tier": 2,
+   "Price": 1500,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "street armour -2: per hit",
+   "Drawback": "",
+   "Description": "Corvid orange, dyed black. The reflective strip shows.",
+   "Sh2": [
+    {
+     "Kind": "G",
+     "Key": "Guard",
+     "Value": -1,
+     "Fit": "near",
+     "Differs": "SH2 armour is Guard on the enemy's roll to hit you; my soak per hit is halved into Guard. The player as Gun takes no gear yet (crewlife._you_bonus)"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-tally",
+     "Name": "the Tally",
+     "District": "Dockside",
+     "Price": 1500,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "arm-03",
+   "Name": "Riot plate, seized",
+   "Kind": "weapons and armour",
+   "Slot": "torso",
+   "Tier": 3,
+   "Price": 4200,
+   "Humanity": 0,
+   "Legal": false,
+   "Reads": "street armour -3: per hit",
+   "Drawback": "Hot: counts against you when scanned.",
+   "Description": "Evidence tag still on it.",
+   "Sh2": [
+    {
+     "Kind": "G",
+     "Key": "Guard",
+     "Value": -2,
+     "Fit": "near",
+     "Differs": "SH2 armour is Guard on the enemy's roll to hit you; my soak per hit is halved into Guard. The player as Gun takes no gear yet (crewlife._you_bonus)"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-escrow",
+     "Name": "Escrow",
+     "District": "the Spires",
+     "Price": 6090,
+     "TrustAtLeast": 60,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "wpn-01",
+   "Name": "Net-hook",
+   "Kind": "weapons and armour",
+   "Slot": "arms",
+   "Tier": 1,
+   "Price": 250,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "street damage +1: per hit",
+   "Drawback": "",
+   "Description": "A dock tool. Everyone carries one. That is the point.",
+   "Sh2": [
+    {
+     "Kind": "G",
+     "Key": "Hit",
+     "Value": 1,
+     "Fit": "near",
+     "Differs": "SH2 rolls to hit and a hit is a fixed 3; my damage per hit is halved into Hit. Crew gear shape (Hit); the player as Gun takes no gear yet (crewlife._you_bonus)"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-tally",
+     "Name": "the Tally",
+     "District": "Dockside",
+     "Price": 250,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "wpn-02",
+   "Name": "Shock baton",
+   "Kind": "weapons and armour",
+   "Slot": "arms",
+   "Tier": 1,
+   "Price": 700,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "street damage +2: per hit; street encounter +1: may end a fight without a flatline",
+   "Drawback": "",
+   "Description": "Port Authority issue. The charger is extra.",
+   "Sh2": [
+    {
+     "Kind": "G",
+     "Key": "Hit",
+     "Value": 1,
+     "Fit": "near",
+     "Differs": "SH2 rolls to hit and a hit is a fixed 3; my damage per hit is halved into Hit. Crew gear shape (Hit); the player as Gun takes no gear yet (crewlife._you_bonus)"
+    },
+    {
+     "Kind": "W",
+     "Key": "",
+     "Value": 0,
+     "Fit": "waits",
+     "Differs": "a fight has no way to end without a flatline (not verified)"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-tally",
+     "Name": "the Tally",
+     "District": "Dockside",
+     "Price": 700,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    },
+    {
+     "Dealer": "dl-escrow",
+     "Name": "Escrow",
+     "District": "the Spires",
+     "Price": 1015,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "wpn-03",
+   "Name": "Flare pistol",
+   "Kind": "weapons and armour",
+   "Slot": "arms",
+   "Tier": 1,
+   "Price": 500,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "street encounter +1: one 'everybody looks up' escape per day",
+   "Drawback": "",
+   "Description": "Legal on a boat. You are near a boat.",
+   "Sh2": [
+    {
+     "Kind": "P",
+     "Key": "StopPct",
+     "Value": -3,
+     "Fit": "near",
+     "Differs": "a stop is easier to slip, in place of one escape a day"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-tally",
+     "Name": "the Tally",
+     "District": "Dockside",
+     "Price": 500,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "wpn-04",
+   "Name": "Rivet driver",
+   "Kind": "weapons and armour",
+   "Slot": "arms",
+   "Tier": 2,
+   "Price": 1900,
+   "Humanity": 0,
+   "Legal": false,
+   "Reads": "street damage +3: per hit",
+   "Drawback": "Hot: counts against you when scanned.",
+   "Description": "Shipyard tool with the guard filed off.",
+   "Sh2": [
+    {
+     "Kind": "G",
+     "Key": "Hit",
+     "Value": 2,
+     "Fit": "near",
+     "Differs": "SH2 rolls to hit and a hit is a fixed 3; my damage per hit is halved into Hit. Crew gear shape (Hit); the player as Gun takes no gear yet (crewlife._you_bonus)"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-tally",
+     "Name": "the Tally",
+     "District": "Dockside",
+     "Price": 1900,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "wpn-05",
+   "Name": "Hunter's sidearm",
+   "Kind": "weapons and armour",
+   "Slot": "arms",
+   "Tier": 3,
+   "Price": 5200,
+   "Humanity": 0,
+   "Legal": false,
+   "Reads": "street damage +4: per hit",
+   "Drawback": "Hot: counts against you when scanned. Scanned by Tessellate: +2 heat.",
+   "Description": "Tessellate carry. The serial phones home.",
+   "Sh2": [
+    {
+     "Kind": "G",
+     "Key": "Hit",
+     "Value": 2,
+     "Fit": "near",
+     "Differs": "SH2 rolls to hit and a hit is a fixed 3; my damage per hit is halved into Hit. Crew gear shape (Hit); the player as Gun takes no gear yet (crewlife._you_bonus)"
+    },
+    {
+     "Kind": "W",
+     "Key": "",
+     "Value": 0,
+     "Fit": "waits",
+     "Differs": "drawback: +2 heat when scanned by Tessellate; nothing scans a carried weapon in SH2"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-escrow",
+     "Name": "Escrow",
+     "District": "the Spires",
+     "Price": 7540,
+     "TrustAtLeast": 60,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "wpn-06",
+   "Name": "Salvage knife",
+   "Kind": "weapons and armour",
+   "Slot": "arms",
+   "Tier": 1,
+   "Price": 150,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "street damage +1: per hit; salvage +1: one extra salvage roll in the Wash",
+   "Drawback": "",
+   "Description": "Opens crates, cans and negotiations.",
+   "Sh2": [
+    {
+     "Kind": "G",
+     "Key": "Hit",
+     "Value": 1,
+     "Fit": "near",
+     "Differs": "SH2 rolls to hit and a hit is a fixed 3; my damage per hit is halved into Hit. Crew gear shape (Hit); the player as Gun takes no gear yet (crewlife._you_bonus)"
+    },
+    {
+     "Kind": "W",
+     "Key": "",
+     "Value": 0,
+     "Fit": "waits",
+     "Differs": "no salvage roll in SH2 (not verified)"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-tally",
+     "Name": "the Tally",
+     "District": "Dockside",
+     "Price": 150,
+     "TrustAtLeast": 0,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  },
+  {
+   "Id": "arm-04",
+   "Name": "Wet-suit weave",
+   "Kind": "weapons and armour",
+   "Slot": "legs",
+   "Tier": 2,
+   "Price": 1300,
+   "Humanity": 0,
+   "Legal": true,
+   "Reads": "street armour -1: per hit; district access +1: flooded routes cost no extra time",
+   "Drawback": "",
+   "Description": "Under your trousers. Nobody needs to know.",
+   "Sh2": [
+    {
+     "Kind": "G",
+     "Key": "Guard",
+     "Value": -1,
+     "Fit": "near",
+     "Differs": "SH2 armour is Guard on the enemy's roll to hit you; my soak per hit is halved into Guard. The player as Gun takes no gear yet (crewlife._you_bonus)"
+    },
+    {
+     "Kind": "W",
+     "Key": "",
+     "Value": 0,
+     "Fit": "waits",
+     "Differs": "no flooded routes"
+    }
+   ],
+   "SoldBy": [
+    {
+     "Dealer": "dl-tally",
+     "Name": "the Tally",
+     "District": "Dockside",
+     "Price": 1300,
+     "TrustAtLeast": 30,
+     "BackRoom": false,
+     "Note": ""
+    }
+   ]
+  }
+ ],
+ "HooksWanted": {
+  "AutoJackOut": [
+   "cyb-07"
+  ],
+  "ChipSocket": [
+   "cyb-04"
+  ],
+  "Cooldown": [
+   "gad-05"
+  ],
+  "DealerPct": [
+   "cyb-06",
+   "chip-05"
+  ],
+  "DealerTrust": [
+   "gad-07",
+   "con-10"
+  ],
+  "DeckMemory": [
+   "cyb-08",
+   "wet-07"
+  ],
+  "FirstNoise": [
+   "cyb-09"
+  ],
+  "FirstTicks": [
+   "wet-02",
+   "con-04"
+  ],
+  "FlatlineNoHumanity": [
+   "cyb-10"
+  ],
+  "GetawayRetry": [
+   "gad-03"
+  ],
+  "Guesses": [
+   "chip-09"
+  ],
+  "HumanityWeekly": [
+   "wet-10"
+  ],
+  "PremiumWeek": [
+   "con-09"
+  ],
+  "RunPerk": [
+   "wet-03",
+   "wet-04"
+  ],
+  "RunUse": [
+   "con-02",
+   "con-05",
+   "con-06",
+   "con-07"
+  ],
+  "StopPass": [
+   "con-08"
+  ]
+ }
+}

@@ -1,0 +1,4440 @@
+{
+ "Id": "hollow",
+ "Title": "Cinder Hollow",
+ "Scenes": {
+  "square": {
+   "Text": [
+    "Cinder Hollow's square is a ring of stalls around a dry fountain. Kids chase a three-legged chicken. Someone is frying something that might be lizard.",
+    "From here you can reach the market, the clinic, the Last Lamp tavern and the job board."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask around about the hill road and Kessler's Vault (the main story).",
+     "If": {
+      "noflag": "ember-ready",
+      "noquest": "kesslers-door",
+      "partyless": 2
+     },
+     "Goto": "kessler-ask"
+    },
+    {
+     "Text": "Ask around about the hill road and Kessler's Vault (the main story).",
+     "If": {
+      "noflag": "ember-ready",
+      "noquest": "kesslers-door",
+      "partymin": 2
+     },
+     "Goto": "kessler:start",
+     "Do": {
+      "quest": {
+       "kesslers-door": "open"
+      }
+     }
+    },
+    {
+     "Text": "Green clouds in the east, and strangers at the gate. Something is coming (the main story).",
+     "If": {
+      "flag": "ember-act2-done",
+      "noflag": "inter2-done"
+     },
+     "Goto": "inter2:inter2-start"
+    },
+    {
+     "Text": "Head back east to Tallow Cross, and on to the Spire (the main story).",
+     "If": {
+      "flag": "ember-act1-done",
+      "noquest": "the-spire"
+     },
+     "Travel": {
+      "To": "spire:spr0-start",
+      "Days": 3,
+      "Terrain": "rail line"
+     }
+    },
+    {
+     "Text": "Leave the Hollow on the Ember Road (the main story).",
+     "If": {
+      "flag": "ember-ready",
+      "noquest": "the-ember-road"
+     },
+     "Goto": "ember:ember-start"
+    },
+    {
+     "Text": "Visit the market (barter).",
+     "Shop": "hollow-market"
+    },
+    {
+     "Text": "ADVENTURE: Voices in the Static. A voice only you can hear gives you small, strange orders (levels 2-4)",
+     "If": {
+      "noquest": "adv-voices-static"
+     },
+     "Goto": "adv-voices-static-start"
+    },
+    {
+     "Text": "A new season in the Hollow, and new trouble (the story after the story).",
+     "If": {
+      "flag": "campaign-complete",
+      "noquest": "the-next-season"
+     },
+     "Goto": "post:post-start"
+    },
+    {
+     "Text": "Weeks have passed since the Spire. Go out and see what the world has become (the finale).",
+     "If": {
+      "flag": "ember-act2-done",
+      "noquest": "the-long-rain",
+      "flag2": "inter2-done"
+     },
+     "Goto": "rain:rain-start"
+    },
+    {
+     "Text": "Go to the gate and look at the roads beyond (the wider world).",
+     "Goto": "roads"
+    },
+    {
+     "Text": "Spend a day around the Hollow and see what happens (one day passes).",
+     "Random": {
+      "Module": "life",
+      "Prefix": "life-",
+      "Skip": [
+       "life-start"
+      ]
+     }
+    },
+    {
+     "Text": "Go scavenging in the ruins (a day out; Old World devices, danger, the Glow).",
+     "Random": {
+      "Module": "ruins",
+      "Prefix": "ruin-"
+     }
+    },
+    {
+     "Text": "See who is waiting for you at the gate (faction errands).",
+     "Goto": "messengers"
+    },
+    {
+     "Text": "Visit the Open Hand stall (League friends get better prices).",
+     "If": {
+      "rep": "free-traders-league",
+      "min": 3
+     },
+     "Shop": "open-hand"
+    },
+    {
+     "Text": "Go to the clinic.",
+     "Goto": "clinic"
+    },
+    {
+     "Text": "Go to the Last Lamp tavern.",
+     "Goto": "tavern"
+    },
+    {
+     "Text": "Read the job board.",
+     "Goto": "board"
+    }
+   ],
+   "Act": "Cinder Hollow"
+  },
+  "clinic": {
+   "Text": [
+    "The clinic is an old bus with the seats taken out. Doc Sallow, who is short, bald and kind, looks you over.",
+    "\"Rads, cuts, the shakes: I fix it. Goods are how you pay. Water spends best.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Have Doc Sallow clear the party's rads (4 bv in goods).",
+     "If": {
+      "bv": 4,
+      "rads": 1
+     },
+     "Goto": "clinic-clean",
+     "Do": {
+      "pay": 4
+     }
+    },
+    {
+     "Text": "Ask what clearing rads costs. (You have less than 4 bv in goods.)",
+     "If": {
+      "nobv": 4,
+      "rads": 1
+     },
+     "Goto": "clinic-short"
+    },
+    {
+     "Text": "Ask Doc Sallow to bring back a fallen friend (Medicine, 20 bv in goods).",
+     "If": {
+      "dead": "1"
+     },
+     "Goto": "clinic-revive",
+     "Do": {
+      "revive": 20
+     }
+    },
+    {
+     "Text": "Back to the square.",
+     "Goto": "square"
+    }
+   ]
+  },
+  "clinic-clean": {
+   "Text": [
+    "Doc Sallow hooks you to a drip that smells of lemons and battery acid. An hour later your skin stops humming."
+   ],
+   "Choices": [
+    {
+     "Text": "Thank the Doc and go.",
+     "Goto": "square",
+     "Do": {
+      "rads": -99
+     }
+    }
+   ],
+   "On": {}
+  },
+  "tavern": {
+   "Text": [
+    "The Last Lamp is warm and loud. A tin lantern hangs over the bar, never lit: they say it went out when the old world did.",
+    "At a corner table, Tamsin cleans a crossbow. Near the fire, a tall machine with one green eye is losing at cards to a child."
+   ],
+   "Choices": [
+    {
+     "Text": "Cog has been quiet all evening. Ask what is wrong (Cog's story).",
+     "If": {
+      "flag": "cog-joined",
+      "noquest": "cogs-memory",
+      "settled": "cog"
+     },
+     "Goto": "cog-start"
+    },
+    {
+     "Text": "Tamsin has been quiet all evening. Ask what is wrong (Tamsin's story).",
+     "If": {
+      "flag": "tamsin-joined",
+      "noquest": "tamsins-pack",
+      "settled": "tamsin"
+     },
+     "Goto": "tam-start"
+    },
+    {
+     "Text": "Listen to the tavern talk about the Pale Convoy.",
+     "If": {
+      "flag": "spire-vane-deal",
+      "noflag": "heard-spire-vane-deal"
+     },
+     "Goto": "tavern-spire-vane-deal",
+     "Do": {
+      "flag": [
+       "heard-spire-vane-deal"
+      ]
+     }
+    },
+    {
+     "Text": "Listen to the tavern talk about the light in the east.",
+     "If": {
+      "flag": "spire-woken",
+      "noflag": "heard-spire-woken"
+     },
+     "Goto": "tavern-spire-woken",
+     "Do": {
+      "flag": [
+       "heard-spire-woken"
+      ]
+     }
+    },
+    {
+     "Text": "Listen to the tavern talk about the seeds.",
+     "If": {
+      "flag": "spire-seeds-shared",
+      "noflag": "heard-spire-seeds-shared"
+     },
+     "Goto": "tavern-spire-seeds-shared",
+     "Do": {
+      "flag": [
+       "heard-spire-seeds-shared"
+      ]
+     }
+    },
+    {
+     "Text": "Rent a cot and sleep (2 water): a long rest.",
+     "If": {
+      "item": "Water"
+     },
+     "Rest": "long",
+     "Goto": "tavern",
+     "Do": {
+      "take": {
+       "Water": 2
+      }
+     }
+    },
+    {
+     "Text": "Talk to Tamsin about joining you.",
+     "If": {
+      "partyless": 3,
+      "noflag": "tamsin-joined"
+     },
+     "Goto": "tamsin"
+    },
+    {
+     "Text": "Talk to the machine at the card table.",
+     "If": {
+      "partyless": 3,
+      "noflag": "cog-joined"
+     },
+     "Goto": "cog"
+    },
+    {
+     "Text": "Ask the barkeep for rumors.",
+     "Goto": "rumors"
+    },
+    {
+     "Text": "Sit in on Scrap Pile at the bar, for 1 bv.",
+     "_by": "Doc 1.9.56, Gandor GM-E6",
+     "If": {
+      "bv": 2
+     },
+     "Goto": "tavern",
+     "Do": {
+      "scrap": {
+       "stake": 1
+      }
+     }
+    },
+    {
+     "Text": "Sit in on Scrap Pile at the bar, for 5 bv.",
+     "If": {
+      "bv": 10
+     },
+     "Goto": "tavern",
+     "Do": {
+      "scrap": {
+       "stake": 5
+      }
+     }
+    },
+    {
+     "Text": "Roll a game of Scrap Pile with a companion, for nothing.",
+     "Goto": "tavern",
+     "Do": {
+      "scrap": {
+       "companion": true
+      }
+     }
+    },
+    {
+     "Text": "Back to the square.",
+     "Goto": "square"
+    }
+   ]
+  },
+  "tamsin": {
+   "Text": [
+    "Tamsin looks up. Her ears are a hound's ears, long and alert; her grin is all human. \"Looking for a crossbow and a good nose? I'm bored, and you look like trouble. The good kind.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"Join me. We'll split what we find.\"",
+     "If": {
+      "noflag": "tamsin-joined"
+     },
+     "Goto": "tavern",
+     "Do": {
+      "flag": "tamsin-joined",
+      "recruit": {
+       "Id": "tamsin",
+       "Name": "Tamsin",
+       "Origin": "beast",
+       "Stock": "hound",
+       "Role": "warden",
+       "Background": "wanderer",
+       "Weapon": "Crossbow"
+      }
+     }
+    },
+    {
+     "Text": "\"Maybe later.\"",
+     "Goto": "tavern"
+    }
+   ]
+  },
+  "cog": {
+   "Text": [
+    "The machine folds its cards. \"I am Cog. I was a librarian. Now I am a person who used to be a librarian. I would like to see what is left of the world before it rusts. May I come?\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"Glad to have you, Cog.\"",
+     "If": {
+      "noflag": "cog-joined"
+     },
+     "Goto": "tavern",
+     "Do": {
+      "flag": "cog-joined",
+      "recruit": {
+       "Id": "cog",
+       "Name": "Cog",
+       "Origin": "machine",
+       "Role": "tinker",
+       "Background": "vault",
+       "Modules": [
+        "toolarm",
+        "optics"
+       ]
+      }
+     }
+    },
+    {
+     "Text": "\"Not today.\"",
+     "Goto": "tavern"
+    }
+   ]
+  },
+  "rumors": {
+   "Text": [
+    "The barkeep leans in. \"The well pump's broke and something's living in the drains. Old Wenna's seed garden has gone vicious. And a drone still guards the door at Kessler's Vault, up the hill. Folk say there's Old World gear inside.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"Thanks. I'll look at the job board.\"",
+     "Goto": "board"
+    }
+   ]
+  },
+  "board": {
+   "Text": [
+    "The job board is a door nailed to a post, covered in notes."
+   ],
+   "Choices": [
+    {
+     "Text": "Take a bounty from the WANTED notices (repeatable: a hunt a few days out, paid in scrap).",
+     "Bounty": true
+    },
+    {
+     "Text": "WATER WANTED: the well pump is dead and the drains are crawling. See Mayor Brannoch. (side quest)",
+     "If": {
+      "noquest": "the-well"
+     },
+     "Goto": "well:start",
+     "Do": {
+      "quest": {
+       "the-well": "open"
+      }
+     }
+    },
+    {
+     "Text": "HELP!! My garden is eating my goats. Wenna, east fence. (side quest)",
+     "If": {
+      "noquest": "wennas-garden"
+     },
+     "Goto": "garden:start",
+     "Do": {
+      "quest": {
+       "wennas-garden": "open"
+      }
+     }
+    },
+    {
+     "Text": "Kessler's Vault, the hill road: a drone guards the door. Anything inside is yours. (the main story starts here)",
+     "If": {
+      "noquest": "kesslers-door"
+     },
+     "Goto": "kessler:start",
+     "Do": {
+      "quest": {
+       "kesslers-door": "open"
+      }
+     }
+    },
+    {
+     "Text": "MISSING: my boy Pip, two days gone. Our dog keeps barking at nothing. Mother Finch, in the square. (side quest)",
+     "If": {
+      "noquest": "the-missing-kid"
+     },
+     "Goto": "kid-start"
+    },
+    {
+     "Text": "The market scale is crooked. Old Marl says Skeggs's weights lie. Reward for proof. (side quest)",
+     "If": {
+      "noquest": "the-crooked-scale"
+     },
+     "Goto": "scale-start"
+    },
+    {
+     "Text": "Old Reckoner, the hauler machine at the quarry lip, is asking for a funeral. Who does that? (side quest)",
+     "If": {
+      "noquest": "the-buried-machine"
+     },
+     "Goto": "bury-start"
+    },
+    {
+     "Text": "Over the door of the Last Lamp hangs a big brass lantern. (side quest)",
+     "Goto": "hq7-start",
+     "If": {
+      "noquest": "hollow-quest-7"
+     }
+    },
+    {
+     "Text": "A caravan stands outside the quarry gate: six wagons, a few dozen people, many of them Changed. (side quest)",
+     "Goto": "hq8-start",
+     "If": {
+      "noquest": "hollow-quest-8"
+     }
+    },
+    {
+     "Text": "Cog sits by the quarry wall with his one green eye dim. (side quest)",
+     "Goto": "hq9-start",
+     "If": {
+      "noquest": "hollow-quest-9"
+     }
+    },
+    {
+     "Text": "Back to the square.",
+     "Goto": "square"
+    }
+   ]
+  },
+  "kid-start": {
+   "Text": [
+    "Mother Finch stands in the square with a bowl of cold soup in her hands. Her boy Pip has not been home in two days. At her feet sits a scruffy brown dog with one ear up. The dog looks at you and says, very plainly, \"I know where he went. Nobody listens to the dog.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Tell me what you saw, dog.",
+     "Goto": "kid-dog",
+     "Do": {
+      "quest": {
+       "the-missing-kid": "open"
+      }
+     }
+    },
+    {
+     "Text": "Not now, I am sorry.",
+     "Goto": "hollow:square"
+    }
+   ]
+  },
+  "kid-dog": {
+   "Text": [
+    "The dog says his name is Biscuit. He says a Glow-touched pup learns to talk or learns to hide, and he chose talking. Pip went to the old quarry edge to look for a lost kite. Biscuit tried to stop him and could not. His tail is low. He says he will show you the way, but he wants a fair share of any jerky."
+   ],
+   "Choices": [
+    {
+     "Text": "Lead on, Biscuit.",
+     "Goto": "kid-trail",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      }
+     }
+    },
+    {
+     "Text": "Growl a greeting, as one of the pack.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "kid-trail",
+     "Do": {
+      "flag": [
+       "dog-trusts"
+      ],
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Finch, give us something for the boy's sake.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "kid-trail",
+     "Do": {
+      "give": {
+       "Water": 1
+      }
+     }
+    }
+   ]
+  },
+  "kid-trail": {
+   "Text": [
+    "The path to the quarry runs along a dry ditch, thick with grey bushes. Biscuit stops and sniffs. He says there are small boot prints, and big paws over them, and the paws are not his. The wind is wrong. Something is waiting in the bushes ahead, and it has been waiting a while."
+   ],
+   "Choices": [
+    {
+     "Text": "Look hard before we step.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "kid-quarry",
+      "Fail": "kid-wolves",
+      "What": "look hard before we step",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Go round by the long, safe way.",
+     "Goto": "kid-quarry"
+    },
+    {
+     "Text": "Charge through.",
+     "Goto": "kid-wolves"
+    }
+   ]
+  },
+  "kid-wolves": {
+   "Text": [
+    "Two ashwolves rise out of the bushes, grey and silent. The one in front has a scrap of red cloth in its teeth. It is the cloth of a boy's shirt. Biscuit barks once, very fast, and hides behind your leg."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "ashwolf",
+        2
+       ]
+      ],
+      "Win": "kid-quarry",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 40
+      }
+     }
+    }
+   ]
+  },
+  "kid-quarry": {
+   "Text": [
+    "The quarry is a great stone bowl, half dark. An old crane leans over the edge with a chain hanging down a shaft. A small voice is crying, far below. Biscuit puts his nose to the chain and whines. He says Pip is down there, on a ledge, and the stone is wet and loose."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb down the chain.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "kid-cellar",
+      "Fail": "kid-ledge",
+      "What": "climb down the chain"
+     }
+    },
+    {
+     "Text": "Rig the old winch to lower me.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "kid-cellar",
+      "Fail": "kid-ledge",
+      "What": "rig the old winch to lower me",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Read the stone and find the safe line down.",
+     "If": {
+      "role": "rover"
+     },
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 10,
+      "Pass": "kid-cellar",
+      "Fail": "kid-ledge",
+      "What": "read the stone and find the safe line"
+     }
+    }
+   ]
+  },
+  "kid-ledge": {
+   "Text": [
+    "Your hand slips and the chain burns your palm. You catch a ledge, hard, and breath leaves you. Small stones rattle past into the dark. Above, Biscuit barks, and below, the crying stops, as if someone is listening. You are scraped, but not hurt badly. You can go on, if you go slowly."
+   ],
+   "Choices": [
+    {
+     "Text": "Breathe, and go on down.",
+     "Goto": "kid-cellar",
+     "Do": {
+      "take": {
+       "Water": 1
+      }
+     }
+    },
+    {
+     "Text": "Climb back up. This is not right.",
+     "Goto": "hollow:clinic"
+    }
+   ]
+  },
+  "kid-cellar": {
+   "Text": [
+    "Pip is in a hollow under the rock, hugging his knees. A cracked lamp glows blue beside him, and the air tastes of coins. His lips are cold. He says he is not scared, and then he says he is a little scared. He will not leave his kite. It is caught on a rock behind the lamp."
+   ],
+   "Choices": [
+    {
+     "Text": "Coax him out, gently.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "Pass": "kid-found",
+      "Fail": "kid-found",
+      "What": "coax him out, gently",
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Calm his mind with a quiet thought.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "kid-found",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Tell him a story about a kite that flew home.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "kid-found",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "kid-found": {
+   "Text": [
+    "You carry Pip up the chain, with Biscuit barking the whole time from the rim. The boy holds the kite and shivers. When you reach the top, he tells the dog he is sorry. The dog says, \"Next time, take me.\" The sky behind the crane is turning the color of embers, and the town lamps are being lit."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk the boy home.",
+     "Goto": "kid-home"
+    }
+   ]
+  },
+  "kid-home": {
+   "Text": [
+    "Mother Finch runs out of her door and kneels in the road. She cannot speak. Then she can, and does, for some time. She presses a small bundle into your hands, and a second into the dog's. Biscuit announces to everyone that he has a new job, and the job is you."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the thanks, and go.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-missing-kid": "done"
+      },
+      "xp": 150,
+      "give": {
+       "Healing herbs": 2,
+       "Stim": 1
+      },
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "scale-start": {
+   "Text": [
+    "At the market, old Marl stands at a stall, red in the face. She says three strings of her jerky weighed as two on Skeggs's scale, and she has been paid short for a month. Half the market feels the same and none of it can prove it. She asks you to look."
+   ],
+   "Choices": [
+    {
+     "Text": "I will take a look.",
+     "Goto": "scale-market",
+     "Do": {
+      "quest": {
+       "the-crooked-scale": "open"
+      }
+     }
+    },
+    {
+     "Text": "Not my trouble.",
+     "Goto": "hollow:square"
+    }
+   ]
+  },
+  "scale-market": {
+   "Text": [
+    "Skeggs runs the biggest stall in the market. His scale is a brass beast, with a polished pan and a needle as thin as a hair. He smiles with all his teeth, weighs a bag of nails, and calls it fair. The line of buyers behind you watches the needle and does not say a word."
+   ],
+   "Choices": [
+    {
+     "Text": "Watch the weighing for a while.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "scale-clue",
+      "Fail": "scale-brask",
+      "What": "watch the weighing for a while"
+     }
+    },
+    {
+     "Text": "Ask to see the scale's casing.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "scale-clue",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Skeggs, friend, may I check the scale?",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "scale-confess",
+      "Fail": "scale-brask",
+      "What": "skeggs, friend, may i check the scale?"
+     }
+    }
+   ]
+  },
+  "scale-brask": {
+   "Text": [
+    "Skeggs stops smiling. He says the scale is certified by the market elder and you are insulting his family. His two Toll Crows step out from behind the crates. The queue shrinks away. He says you can buy or you can leave, and nobody has to get hurt."
+   ],
+   "Choices": [
+    {
+     "Text": "Back off, and watch from the side.",
+     "Goto": "scale-market"
+    },
+    {
+     "Text": "Lean on him, hard.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 14,
+      "Pass": "scale-confess",
+      "Fail": "scale-guards",
+      "What": "lean on him, hard"
+     }
+    }
+   ]
+  },
+  "scale-clue": {
+   "Text": [
+    "You see it at last. When he drops the weight, there is a small click, and the pan sinks a finger too far. A flat stone, glued under the pan, rolls with the swing. It does not weigh much, but it weighs enough to cheat the market out of a day's food a week."
+   ],
+   "Choices": [
+    {
+     "Text": "Face him, and show the proof.",
+     "Goto": "scale-confess"
+    },
+    {
+     "Text": "Search his stall tonight.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "scale-ledger",
+      "Fail": "scale-guards",
+      "What": "search his stall tonight",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "scale-guards": {
+   "Text": [
+    "Two Toll Crows catch you at the back of the stall, and they have clubs in their hands. They say Skeggs pays them to keep the market orderly. You say the market is not orderly. They do not like the answer."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "scale-confess",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 40
+      }
+     }
+    }
+   ]
+  },
+  "scale-ledger": {
+   "Text": [
+    "Under a loose board is a small book, kept in a neat hand. It has the name of every buyer he cheated, and the amount, to the ounce. At the bottom is a note of what he owes the Crows to keep quiet. He has been cheating himself, too, and he knows it."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the book, and call the elder.",
+     "Goto": "scale-confess",
+     "Do": {
+      "give": {
+       "Scrap": 1
+      }
+     }
+    }
+   ]
+  },
+  "scale-confess": {
+   "Text": [
+    "Elder Hesper arrives with her cane and her patient eyes. Skeggs sits down on a crate. He says the Crows were bleeding him, and he made it up on the pan. He says he is sorry, and he sounds like he means it. The whole market is quiet. Everyone looks at you."
+   ],
+   "Choices": [
+    {
+     "Text": "He pays it all back, in goods.",
+     "Goto": "scale-verdict"
+    },
+    {
+     "Text": "He pays it back, and keeps his stall. We need him.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "scale-verdict",
+     "Do": {
+      "flag": [
+       "brask-spared"
+      ],
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "scale-verdict": {
+   "Text": [
+    "Hesper smashes the old pan with her cane. A new true scale is set up the next morning, at the center of the market, with a seal on it. Marl is the first to weigh her jerky and cries a little when the needle holds. The market holds out a bundle of thanks. It is heavy, and it is honest."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the market's thanks.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-crooked-scale": "done"
+      },
+      "xp": 120,
+      "give": {
+       "Scrap": 4,
+       "Ammo": 3
+      },
+      "rep": {
+       "free-traders-league": 3
+      }
+     }
+    }
+   ]
+  },
+  "bury-start": {
+   "Text": [
+    "At the lip of the quarry sits Old Reckoner, a hauler machine, ninety years in service. Its paint is gone and its treads are cracked. The clinic nurse says it has been sitting there for three days, saying one thing to anyone who passes: \"Please bury me.\" No one knows what to do."
+   ],
+   "Choices": [
+    {
+     "Text": "I will hear it out.",
+     "Goto": "bury-talk",
+     "Do": {
+      "quest": {
+       "the-buried-machine": "open"
+      }
+     }
+    },
+    {
+     "Text": "That is not for me.",
+     "Goto": "hollow:square"
+    }
+   ]
+  },
+  "bury-talk": {
+   "Text": [
+    "Reckoner's voice is soft and dry, like paper. It says its power cell is almost gone and its last job is to rest. It has hauled stone for the town all its life. It asks to be buried beneath the lone pine on Ridge Hill, with its work-plate on its chest. It wants no wires, no repairs, no parts taken."
+   ],
+   "Choices": [
+    {
+     "Text": "Why do you want this?",
+     "Goto": "bury-why"
+    },
+    {
+     "Text": "Link systems with it, one made thing to another.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "bury-why",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Maybe I can repair you.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 14,
+      "Pass": "bury-fix",
+      "Fail": "bury-why",
+      "What": "maybe i can repair you"
+     }
+    }
+   ]
+  },
+  "bury-why": {
+   "Text": [
+    "Reckoner says a machine wakes up, once, in its life, and learns what it is for. It says it knows now. It is tired in a way that oil cannot fix. The town's kids want to keep it as a toy, and the council wants it for scrap. Reckoner wants neither. It asks you, politely, to be its last friend."
+   ],
+   "Choices": [
+    {
+     "Text": "I will carry you to the hill.",
+     "Goto": "bury-road"
+    },
+    {
+     "Text": "Let me think on it, and then I will.",
+     "Goto": "bury-road"
+    }
+   ]
+  },
+  "bury-fix": {
+   "Text": [
+    "Your hands find the fault in a heartbeat. It is a simple thing, a bad coil, and you could swap it in an hour. Reckoner touches your wrist with a cold claw. It says thank you, kindly, and that it still wants to go. It says you may keep its spare cell, if you will keep your promise."
+   ],
+   "Choices": [
+    {
+     "Text": "I will keep it.",
+     "Goto": "bury-road",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "bury-road": {
+   "Text": [
+    "You haul Reckoner up the road to Ridge Hill on a borrowed sledge. The pine is a black shape against the sky. A rusted sentry drone has made its post on the hill, and its red eye is lit. It does not know Reckoner. It does not know you. It only knows the hill is its."
+   ],
+   "Choices": [
+    {
+     "Text": "Slip past the drone.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "bury-grave",
+      "Fail": "bury-sentry",
+      "What": "slip past the drone",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Spoof its old hail.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "bury-grave",
+      "Fail": "bury-sentry",
+      "What": "spoof its old hail",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Fight it.",
+     "Goto": "bury-sentry"
+    }
+   ]
+  },
+  "bury-sentry": {
+   "Text": [
+    "The sentry drone lifts off its post with a whine. Reckoner says, quietly, \"Do not hurt it too much. It is lonely too.\" Then the red eye finds you, and the hill is suddenly very loud. Gravel flies, the sledge rocks, and the old pine shakes its needles down on all of you."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "bury-grave",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 40
+      }
+     }
+    }
+   ]
+  },
+  "bury-grave": {
+   "Text": [
+    "The ground at the foot of the pine is soft, and the roots are old and kind. You mark a place with stones. Reckoner watches the sky and says it has never seen so many stars. It asks whether you could dig fast, since the sun is going."
+   ],
+   "Choices": [
+    {
+     "Text": "Dig by hand.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 10,
+      "Pass": "bury-words",
+      "Fail": "bury-words",
+      "What": "dig by hand",
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Dig with your claws, and quickly.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "bury-words",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "bury-words": {
+   "Text": [
+    "Reckoner lies down in the hollow, with its work-plate on its chest, as it asked. Its eye dims and brightens. It says the town was a good place to be useful. It asks you to say a few words, any words, so the hill will remember. A cold wind moves through the pine."
+   ],
+   "Choices": [
+    {
+     "Text": "Speak, plainly, from the heart.",
+     "Goto": "bury-end"
+    },
+    {
+     "Text": "Listen for its last thought, and carry it.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "bury-end",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "bury-end": {
+   "Text": [
+    "The earth closes over Old Reckoner with a soft sound. You set a flat stone, and the nurse brings a lamp on the next day. On your belt, something warm hums. It is a small gift left by the machine in its last hour, and it has your name scratched on the side."
+   ],
+   "Choices": [
+    {
+     "Text": "Go home to the Hollow.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "the-buried-machine": "done"
+      },
+      "xp": 180,
+      "give": {
+       "Humming cylinder": 1,
+       "Power cell": 2
+      },
+      "rep": {
+       "machine-cult": 3
+      }
+     }
+    }
+   ]
+  },
+  "clinic-revive": {
+   "Text": [
+    "Doc Sallow rolls up her sleeves. \"Dead is a strong word out here,\" she says. \"Most of the time it just means late.\" There is a long night of tubes and humming, and a smell like hot pennies."
+   ],
+   "Choices": [
+    {
+     "Text": "Back to the square.",
+     "Goto": "square"
+    }
+   ]
+  },
+  "tavern-spire-seeds-shared": {
+   "Text": [
+    "A farmer at the bar has a paper twist of seeds from the Spire, and he shows it to everyone like a holy thing. \"Beans,\" he says. \"Real ones. Old ones. The Keepers are giving them out at the east gate, a fistful to anybody who asks.\" Someone starts a song. You are in the second verse, and you don't know how it ends."
+   ],
+   "Choices": [
+    {
+     "Text": "Finish your drink.",
+     "Goto": "tavern"
+    }
+   ]
+  },
+  "tavern-spire-woken": {
+   "Text": [
+    "Every night now, a pale light pulses on the eastern sky, slow as breathing. The Church says the Spire is awake, and listening. Half the bar is afraid of it. The other half has started leaving a cup of water on the windowsill, just in case. Nobody knows what it wants. You catch a few people looking at you as if you might."
+   ],
+   "Choices": [
+    {
+     "Text": "Finish your drink.",
+     "Goto": "tavern"
+    }
+   ]
+  },
+  "tavern-spire-vane-deal": {
+   "Text": [
+    "The pale wagons came through the Hollow yesterday, heading west, loaded high and guarded tight. Vane's riders paid in clean water and didn't smile. \"Seeds for the right sort of people,\" somebody mutters. \"And a share for whoever opened the door.\" It goes quiet when you sit down. A deal is a deal. It doesn't have to feel good."
+   ],
+   "Choices": [
+    {
+     "Text": "Finish your drink.",
+     "Goto": "tavern"
+    }
+   ]
+  },
+  "messengers": {
+   "Text": [
+    "By the gate, where the caravans unload, people who want something from you tend to wait."
+   ],
+   "Choices": [
+    {
+     "Text": "A polite man in a bone-white coat is asking for \"a fair-minded traveler.\" He says the Clean Line pays well.",
+     "If": {
+      "flag": "ember-act1-done",
+      "noquest": "the-clean-errand"
+     },
+     "Goto": "faction:clean-start"
+    },
+    {
+     "Text": "A rider of the Ember Clans sits at the gate, watching you. \"Got a minute? The clans could use someone who doesn't belong to anyone.\"",
+     "If": {
+      "flag": "ember-act1-done",
+      "noquest": "the-clan-errand"
+     },
+     "Goto": "faction:clan-start"
+    },
+    {
+     "Text": "An Open Hand factor taps their badge at you. There is work for League friends.",
+     "If": {
+      "rep": "free-traders-league",
+      "min": 3,
+      "noquest": "the-hand-errand"
+     },
+     "Goto": "faction:hand-start"
+    },
+    {
+     "Text": "A pilgrim of the Last Signal waits by the fountain, humming. She has an errand for a friend of the Church.",
+     "If": {
+      "rep": "machine-cult",
+      "min": 3,
+      "noquest": "the-signal-errand"
+     },
+     "Goto": "faction:church-start"
+    },
+    {
+     "Text": "A Seed-Keeper in a green sash is asking for you by name.",
+     "If": {
+      "rep": "seed-keepers",
+      "min": 2,
+      "noquest": "the-keepers-errand"
+     },
+     "Goto": "faction:seed-start"
+    },
+    {
+     "Text": "The Seed-Keepers honor you, and they have a bigger task (faction errand, second tier).",
+     "If": {
+      "rep": "seed-keepers",
+      "min": 6,
+      "noquest": "the-keepers-errand-2"
+     },
+     "Goto": "faction:seed2-start"
+    },
+    {
+     "Text": "The Church of the Last Signal honor you, and they have a bigger task (faction errand, second tier).",
+     "If": {
+      "rep": "machine-cult",
+      "min": 6,
+      "noquest": "the-signal-errand-2"
+     },
+     "Goto": "faction:church2-start"
+    },
+    {
+     "Text": "The Ember Clans honor you, and they have a bigger task (faction errand, second tier).",
+     "If": {
+      "rep": "raider-clans",
+      "min": 6,
+      "noquest": "the-clan-errand-2"
+     },
+     "Goto": "faction:clan2-start"
+    },
+    {
+     "Text": "The Clean Line honor you, and they have a bigger task (faction errand, second tier).",
+     "If": {
+      "rep": "pure-human-enclave",
+      "min": 6,
+      "noquest": "the-clean-errand-2"
+     },
+     "Goto": "faction:clean2-start"
+    },
+    {
+     "Text": "The Open Hand League honor you, and they have a bigger task (faction errand, second tier).",
+     "If": {
+      "rep": "free-traders-league",
+      "min": 6,
+      "noquest": "the-hand-errand-2"
+     },
+     "Goto": "faction:hand2-start"
+    },
+    {
+     "Text": "Someone from The Unwound wants a word.",
+     "If": {
+      "flag": "ember-act1-done",
+      "noquest": "unwound-errand-1"
+     },
+     "Goto": "faction:unw1-start"
+    },
+    {
+     "Text": "The Unwound trust you now, and have a bigger task.",
+     "If": {
+      "rep": "unwound",
+      "min": 3,
+      "noquest": "unwound-errand-2"
+     },
+     "Goto": "faction:unw2-start"
+    },
+    {
+     "Text": "Someone from The Long Count wants a word.",
+     "If": {
+      "flag": "ember-act1-done",
+      "noquest": "count-errand-1"
+     },
+     "Goto": "faction:cnt1-start"
+    },
+    {
+     "Text": "The Long Count trust you now, and have a bigger task.",
+     "If": {
+      "rep": "long-count",
+      "min": 3,
+      "noquest": "count-errand-2"
+     },
+     "Goto": "faction:cnt2-start"
+    },
+    {
+     "Text": "Someone from The Greenblood wants a word.",
+     "If": {
+      "flag": "ember-act1-done",
+      "noquest": "green-errand-1"
+     },
+     "Goto": "faction:grn1-start"
+    },
+    {
+     "Text": "The Greenblood trust you now, and have a bigger task.",
+     "If": {
+      "rep": "greenblood",
+      "min": 3,
+      "noquest": "green-errand-2"
+     },
+     "Goto": "faction:grn2-start"
+    },
+    {
+     "Text": "Nobody you need to see right now. Back to the square.",
+     "Goto": "square"
+    }
+   ]
+  },
+  "roads": {
+   "Text": [
+    "At the Hollow's gate, a painted board shows the roads beyond, with notes in a dozen hands: who went, who came back."
+   ],
+   "Choices": [
+    {
+     "Text": "Travel to Tallow Cross (Tallow Cross). Recommended levels 2-5.  (2 to 4 days: you pick the route)",
+     "If": {
+      "noflag": "seen:cross:cross-hub"
+     },
+     "Travel": {
+      "To": "cross:cross-hub",
+      "Days": 3,
+      "Terrain": "rail line"
+     }
+    },
+    {
+     "Text": "Travel back to Tallow Cross (Tallow Cross).  (2 to 4 days: you pick the route)",
+     "If": {
+      "flag": "seen:cross:cross-hub"
+     },
+     "Travel": {
+      "To": "cross:cross-hub",
+      "Days": 3,
+      "Terrain": "rail line"
+     }
+    },
+    {
+     "Text": "Travel to Rivermouth (The Drowned Mall). Recommended levels 3-5.  (2 to 4 days: you pick the route)",
+     "If": {
+      "noflag": "seen:mall:mall-arrive"
+     },
+     "Travel": {
+      "To": "mall:mall-arrive",
+      "Days": 3,
+      "Terrain": "lake shore"
+     }
+    },
+    {
+     "Text": "Travel back to Rivermouth (The Drowned Mall).  (2 to 4 days: you pick the route)",
+     "If": {
+      "flag": "seen:mall:mall-arrive"
+     },
+     "Travel": {
+      "To": "mall:mall-hub",
+      "Days": 3,
+      "Terrain": "lake shore"
+     }
+    },
+    {
+     "Text": "Travel to Greenhollow (The Bone Orchard). Recommended levels 4-6.  (3 to 5 days: you pick the route)",
+     "If": {
+      "noflag": "seen:orchard:orchard-arrive"
+     },
+     "Travel": {
+      "To": "orchard:orchard-arrive",
+      "Days": 4,
+      "Terrain": "deep woods"
+     }
+    },
+    {
+     "Text": "Travel back to Greenhollow (The Bone Orchard).  (3 to 5 days: you pick the route)",
+     "If": {
+      "flag": "seen:orchard:orchard-arrive"
+     },
+     "Travel": {
+      "To": "orchard:orchard-hub",
+      "Days": 4,
+      "Terrain": "deep woods"
+     }
+    },
+    {
+     "Text": "Travel to Signal Hill (The Iron Psalm). Recommended levels 5-7.  (3 to 5 days: you pick the route)",
+     "If": {
+      "noflag": "seen:psalm:psalm-arrive"
+     },
+     "Travel": {
+      "To": "psalm:psalm-arrive",
+      "Days": 4,
+      "Terrain": "hill country"
+     }
+    },
+    {
+     "Text": "Travel back to Signal Hill (The Iron Psalm).  (3 to 5 days: you pick the route)",
+     "If": {
+      "flag": "seen:psalm:psalm-arrive"
+     },
+     "Travel": {
+      "To": "psalm:psalm-hub",
+      "Days": 4,
+      "Terrain": "hill country"
+     }
+    },
+    {
+     "Text": "Travel to the White Pan (The Salt Kings). Recommended levels 6-8.  (5 to 7 days: you pick the route)",
+     "If": {
+      "noflag": "seen:salt:salt-arrive"
+     },
+     "Travel": {
+      "To": "salt:salt-arrive",
+      "Days": 6,
+      "Terrain": "salt flats"
+     }
+    },
+    {
+     "Text": "Travel back to the White Pan (The Salt Kings).  (5 to 7 days: you pick the route)",
+     "If": {
+      "flag": "seen:salt:salt-arrive"
+     },
+     "Travel": {
+      "To": "salt:salt-hub",
+      "Days": 6,
+      "Terrain": "salt flats"
+     }
+    },
+    {
+     "Text": "Travel to Cold Reach (Northlight). Recommended levels 7-10.  (6 to 8 days: you pick the route)",
+     "If": {
+      "noflag": "seen:north:north-arrive"
+     },
+     "Travel": {
+      "To": "north:north-arrive",
+      "Days": 7,
+      "Terrain": "snowfields"
+     }
+    },
+    {
+     "Text": "Travel back to Cold Reach (Northlight).  (6 to 8 days: you pick the route)",
+     "If": {
+      "flag": "seen:north:north-arrive"
+     },
+     "Travel": {
+      "To": "north:north-hub",
+      "Days": 7,
+      "Terrain": "snowfields"
+     }
+    },
+    {
+     "Text": "Travel to Hinge (The Seams). Recommended levels 8-12.  (5 to 7 days: you pick the route)",
+     "If": {
+      "noflag": "seen:seams:seams-arrive"
+     },
+     "Travel": {
+      "To": "seams:seams-arrive",
+      "Days": 6,
+      "Terrain": "hill country"
+     }
+    },
+    {
+     "Text": "Travel back to Hinge (The Seams).  (5 to 7 days: you pick the route)",
+     "If": {
+      "flag": "seen:seams:seams-arrive"
+     },
+     "Travel": {
+      "To": "seams:seams-hub",
+      "Days": 6,
+      "Terrain": "hill country"
+     }
+    },
+    {
+     "Text": "Travel to the Green Vault (The Green Vault). Recommended levels 3-7.  (2 to 4 days: you pick the route)",
+     "If": {
+      "noflag": "seen:gvault:gvault-arrive"
+     },
+     "Travel": {
+      "To": "gvault:gvault-arrive",
+      "Days": 3,
+      "Terrain": "deep woods"
+     }
+    },
+    {
+     "Text": "Travel back to the Green Vault (The Green Vault).  (2 to 4 days: you pick the route)",
+     "If": {
+      "flag": "seen:gvault:gvault-arrive"
+     },
+     "Travel": {
+      "To": "gvault:gvault-hub",
+      "Days": 3,
+      "Terrain": "deep woods"
+     }
+    },
+    {
+     "Text": "Travel to Limewash Gate (Limewash Gate). Recommended levels 4-8.  (3 to 5 days: you pick the route)",
+     "If": {
+      "noflag": "seen:harrow:harrow-arrive"
+     },
+     "Travel": {
+      "To": "harrow:harrow-arrive",
+      "Days": 4,
+      "Terrain": "hill country"
+     }
+    },
+    {
+     "Text": "Travel back to Limewash Gate (Limewash Gate).  (3 to 5 days: you pick the route)",
+     "If": {
+      "flag": "seen:harrow:harrow-arrive"
+     },
+     "Travel": {
+      "To": "harrow:harrow-hub",
+      "Days": 4,
+      "Terrain": "hill country"
+     }
+    },
+    {
+     "Text": "Not today. Back to the square.",
+     "Goto": "square"
+    }
+   ],
+   "Moment": "seen-roads"
+  },
+  "hq7-start": {
+   "Text": [
+    "Over the door of the Last Lamp hangs a big brass lantern. It has hung there longer than anyone can say, and it has never once been lit. Ysolde Crane, who keeps the bar, wipes a mug and watches you stare at it. She says the old founder swore it would burn the day the road brought the lost ones home. Nobody has the heart to try."
+   ],
+   "Choices": [
+    {
+     "Text": "Why has it never been lit?",
+     "Goto": "hq7-ysolde",
+     "Do": {
+      "quest": {
+       "hollow-quest-7": "open"
+      }
+     }
+    },
+    {
+     "Text": "Just a drink, thanks.",
+     "Goto": "hollow:square"
+    }
+   ]
+  },
+  "hq7-ysolde": {
+   "Text": [
+    "Ysolde sets the mug down. Her brother Fenn walked the Ember Road ten winters back and never returned. The founder left the lantern to wait for him. She says she is tired of waiting in the dark. She wants it lit, even if no one comes. It needs three things: good oil, a wick, and a true spark."
+   ],
+   "Choices": [
+    {
+     "Text": "Oil first. Where do we find some?",
+     "Goto": "hq7-cistern"
+    },
+    {
+     "Text": "Let me look the lantern over.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "hq7-cistern",
+      "Fail": "hq7-cistern",
+      "What": "let you look the lantern over",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Give me a moment to think.",
+     "Goto": "hollow:square"
+    }
+   ]
+  },
+  "hq7-cistern": {
+   "Text": [
+    "Old lamp oil sits in the dry cistern behind the quarry office, sealed in drums. The stairs down are slick and dark. Something clicks and scrapes in the black. Two pipe scuttlers have made a nest among the drums, and they do not like visitors, or neighbors, or light."
+   ],
+   "Choices": [
+    {
+     "Text": "Clear them out.",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        2
+       ]
+      ],
+      "Win": "hq7-oil",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "Slip past along the wall.",
+     "If": {
+      "role": "rover"
+     },
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "hq7-oil",
+      "Fail": "hq7-cistern-hurt",
+      "What": "slip past along the wall"
+     }
+    }
+   ]
+  },
+  "hq7-cistern-hurt": {
+   "Text": [
+    "A scuttler drops from the pipe and rakes your arm before you pull free. The drums boom like thunder. You are scraped and a little sore, but the nest is awake and the oil is within reach. A sharp grab and a quick run will do it."
+   ],
+   "Choices": [
+    {
+     "Text": "Grab a drum and run.",
+     "Goto": "hq7-oil",
+     "Do": {
+      "hp": -3
+     }
+    }
+   ]
+  },
+  "hq7-oil": {
+   "Text": [
+    "Up in the sun, the oil is thick and gold and smells faintly of pine. One drum is sound. Ysolde says that is more than enough. Now the wick. Old Clem's market sells rope and cloth, but wick is rare, and Clem loves a bargain more than he loves most people."
+   ],
+   "Choices": [
+    {
+     "Text": "Haggle with Clem for a wick.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hq7-wick",
+      "Fail": "hq7-wick",
+      "What": "haggle with Clem for a wick",
+      "FailDo": {
+       "take": {
+        "Scrap": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Tell Clem the tale of the lantern.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "hq7-wick",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Twist one from my own rope.",
+     "Goto": "hq7-wick",
+     "Do": {
+      "take": {
+       "Rope": 1
+      }
+     }
+    }
+   ]
+  },
+  "hq7-wick": {
+   "Text": [
+    "You have a wick, a little frayed but willing. Only the spark is left. Ysolde says flint won't do. The founder wanted a spark struck from something that came a long way. There is an old rail bolt in the ash hills that rings when you strike it, and it sparks like a star."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk out to the rail bolt.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "hq7-spark",
+      "Fail": "hq7-spark",
+      "What": "walk out to the rail bolt",
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Reach for a spark with my mind.",
+     "If": {
+      "role": "psion"
+     },
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 14,
+      "Pass": "hq7-light",
+      "Fail": "hq7-spark",
+      "What": "reach for a spark with your mind",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Strike one from my blade on the bolt.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "hq7-spark",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "hq7-spark": {
+   "Text": [
+    "The bolt rings under your hand, a long clear note. Sparks leap like tiny birds. You catch them in a tin of dry moss and carry the glow back, shielding it from the wind with your coat. Ysolde is waiting at the door with the ladder. Her hands are shaking."
+   ],
+   "Choices": [
+    {
+     "Text": "Light the lantern together.",
+     "Goto": "hq7-light"
+    },
+    {
+     "Text": "Let her light it alone.",
+     "Goto": "hq7-light",
+     "Do": {
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "hq7-light": {
+   "Text": [
+    "The oil takes. The wick takes. The lantern wakes, warm and gold, and the whole square turns its face to it. Ysolde laughs and cries at once. Then, far down the road, a wolf howls. Light draws eyes, and two ashwolves are loping toward the Last Lamp, curious and hungry."
+   ],
+   "Choices": [
+    {
+     "Text": "Hold the door.",
+     "Fight": {
+      "Foes": [
+       [
+        "ashwolf",
+        2
+       ]
+      ],
+      "Win": "hq7-end",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "Lead them off with a scrap of jerky.",
+     "Goto": "hq7-end",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      }
+     }
+    }
+   ]
+  },
+  "hq7-end": {
+   "Text": [
+    "The lantern burns all night. Travelers on the road turn toward it, and for the first time the Hollow looks like a place that was waiting for you. Ysolde says Fenn may never come. She says the lamp will wait anyway, and so will she. She presses a heavy bundle into your hands."
+   ],
+   "Choices": [
+    {
+     "Text": "I'll watch for him too.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "hollow-quest-7": "done"
+      },
+      "xp": 200,
+      "give": {
+       "Jerky": 3,
+       "Healing herbs": 2
+      },
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "hq8-start": {
+   "Text": [
+    "A caravan stands outside the quarry gate: six wagons, a few dozen people, many of them Changed. Some have bark skin, some extra eyes, one has gentle antlers. Mayor Brannoch stands between them and the town, rubbing his jaw. He says the Hollow will vote at sundown. Until then, he asks you to find out who these people are."
+   ],
+   "Choices": [
+    {
+     "Text": "I'll go and talk to them.",
+     "Goto": "hq8-camp",
+     "Do": {
+      "quest": {
+       "hollow-quest-8": "open"
+      }
+     }
+    },
+    {
+     "Text": "That is the town's business.",
+     "Goto": "hollow:square"
+    }
+   ]
+  },
+  "hq8-camp": {
+   "Text": [
+    "The caravan's leader is a stout woman called Auntie Vesper, with moss growing in her hair. Her people fled a burned valley. They are hungry and footsore, with a few sick children. She asks for nothing but water, a corner of the quarry floor, and a month of peace. She says it as if she has asked many towns already."
+   ],
+   "Choices": [
+    {
+     "Text": "Who is chasing you?",
+     "Goto": "hq8-rumor"
+    },
+    {
+     "Text": "Tell me your story. I will carry it to the town.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "hq8-rumor",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I will stand guard tonight.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "hq8-rumor",
+     "Do": {
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "hq8-rumor": {
+   "Text": [
+    "A boy with three eyes whispers that men follow the caravan at a distance. Hard men with toll chains. They call the Changed \"ash-blood\" and want the wagons. Auntie Vesper hushes him, ashamed. Before dusk, you see three toll thugs on the ridge, waiting for the vote to go the wrong way."
+   ],
+   "Choices": [
+    {
+     "Text": "Scout the ridge.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "hq8-thugs",
+      "Fail": "hq8-ambush",
+      "What": "scout the ridge",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Warn the mayor first.",
+     "Goto": "hq8-mayor"
+    },
+    {
+     "Text": "Listen to their thoughts from here.",
+     "If": {
+      "role": "psion"
+     },
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "hq8-mayor",
+      "Fail": "hq8-mayor",
+      "What": "listen to their thoughts from here",
+      "PassDo": {
+       "xp": 25
+      },
+      "PassText": [
+       "Three minds on the ridge. One is cold and bored. One is afraid of the one beside him. The third is counting wagons, and thinking of a buyer in Tallow Cross who pays by the head.",
+       "None of them means to come down tonight. Not unless the vote goes the wrong way. You carry that to the mayor."
+      ],
+      "FailText": [
+       "You reach for the ridge and get only weather: wind, and the low hum of a lot of people being careful. You go to the mayor with what your eyes saw."
+      ]
+     }
+    }
+   ]
+  },
+  "hq8-ambush": {
+   "Text": [
+    "The thugs hear you coming. A chain whistles past your ear, and the first one grins. He says the Hollow can keep its pets. All he wants is the wagons, and the ash-blood can walk."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "hq8-mayor",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 40
+      }
+     }
+    }
+   ]
+  },
+  "hq8-thugs": {
+   "Text": [
+    "You crawl to the ridge and watch. The thugs have a camp, a map and a plan. They mean to hit the wagons after the vote. You are close enough to take the map, or to lift a purse and quietly warn them off. Either way, now you know."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the map and go.",
+     "Goto": "hq8-mayor",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      }
+     }
+    },
+    {
+     "Text": "Spook their horses and leave.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "hq8-mayor",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "hq8-mayor": {
+   "Text": [
+    "Brannoch listens, his jaw tight. He says he will not tell the town how to vote, but he will say what he has seen. The Hollow was built by refugees, and not so long ago. The square fills with folk. All of them look at you, because you have been to the camp and no one else has."
+   ],
+   "Choices": [
+    {
+     "Text": "Speak for the caravan.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "hq8-yes",
+      "Fail": "hq8-split",
+      "What": "speak for the caravan"
+     }
+    },
+    {
+     "Text": "Speak against. The Hollow is too small.",
+     "Goto": "hq8-no",
+     "Do": {
+      "rep": {
+       "pure-human-enclave": 1
+      }
+     }
+    },
+    {
+     "Text": "Tell the town who these people are.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "hq8-yes",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "hq8-split": {
+   "Text": [
+    "The crowd is torn, half shouting, half silent. Doc Sallow stands up in her bus door and says no one in her clinic ever asked what strain they were. A few more hands rise. It is close, very close, and in the end the caravan may stay, but only if you vouch for them and take the blame for any trouble."
+   ],
+   "Choices": [
+    {
+     "Text": "I will vouch.",
+     "Goto": "hq8-yes",
+     "Do": {
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I cannot. I'm sorry.",
+     "Goto": "hq8-no"
+    }
+   ]
+  },
+  "hq8-yes": {
+   "Text": [
+    "The vote carries. The caravan rolls through the gate to the quarry floor. Children run, children laugh, and someone starts a fire. The toll thugs on the ridge see the whole town standing in the gate. They turn their horses and go, for now. Auntie Vesper takes your hands in both of hers and does not let go for a long while."
+   ],
+   "Choices": [
+    {
+     "Text": "Welcome to Cinder Hollow.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "hollow-quest-8": "done"
+      },
+      "xp": 220,
+      "give": {
+       "Seeds": 3,
+       "Healing herbs": 2
+      },
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "hq8-no": {
+   "Text": [
+    "The vote fails by a few hands. The caravan is given water and a night's rest outside the walls, and no more. Auntie Vesper does not argue. She thanks you quietly and starts hitching the wagons. The three-eyed boy waves from the tailgate. You watch them go, and the road looks very long."
+   ],
+   "Choices": [
+    {
+     "Text": "Give them what I can spare.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Water": 2
+      },
+      "quest": {
+       "hollow-quest-8": "done"
+      },
+      "xp": 150,
+      "give": {
+       "Seeds": 1
+      }
+     }
+    }
+   ]
+  },
+  "hq9-start": {
+   "Text": [
+    "Cog sits by the quarry wall with his one green eye dim. He says a piece of him is gone. He has a song in his head, six notes, and no idea where he learned it. He tells you he woke once in a junk yard, long before the Hollow, and a core was pulled from his chest. He wants to find it."
+   ],
+   "Choices": [
+    {
+     "Text": "We'll find it together.",
+     "Goto": "hq9-song",
+     "Do": {
+      "quest": {
+       "hollow-quest-9": "open"
+      }
+     }
+    },
+    {
+     "Text": "Rest, Cog. Later.",
+     "Goto": "hollow:square"
+    }
+   ]
+  },
+  "hq9-song": {
+   "Text": [
+    "Cog hums the six notes. They are sad and sweet and a little off key. He says they feel like a person, someone who loved him once. Tamsin sniffs the air and says there is an old scrapyard south of the quarry where machines were stripped, and it still smells of oil and old hurt."
+   ],
+   "Choices": [
+    {
+     "Text": "Lead us to the scrapyard.",
+     "Goto": "hq9-yard"
+    },
+    {
+     "Text": "I know that song, in my own cold way.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "hq9-yard",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I can read his wiring. Let me look.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "hq9-yard",
+      "Fail": "hq9-yard",
+      "What": "can read his wiring. Let you look",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "hq9-yard": {
+   "Text": [
+    "The scrapyard is a maze of rusted hulks. A cracked sign still stands, and a thin wind sings through broken pipes like a flute. You sort through piles and shelves. Somewhere in here is a core the size of a fist, humming softly to itself."
+   ],
+   "Choices": [
+    {
+     "Text": "Dig through the heaps.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "hq9-found",
+      "Fail": "hq9-guard",
+      "What": "dig through the heaps"
+     }
+    },
+    {
+     "Text": "Check the yard with a hunter's eye.",
+     "If": {
+      "role": "warden"
+     },
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "hq9-found",
+      "Fail": "hq9-guard",
+      "What": "check the yard with a hunter's eye",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Read the old tracks in the dust.",
+     "If": {
+      "role": "rover"
+     },
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "hq9-found",
+      "Fail": "hq9-guard",
+      "What": "read the old tracks in the dust"
+     }
+    }
+   ]
+  },
+  "hq9-guard": {
+   "Text": [
+    "A rusted sentry drone lurches from behind a hulk, its red eye rolling. It still guards the yard from thieves, though the owners are long gone. Cog steps forward and says, in a small voice, that he is no thief. The drone does not hear him."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight it.",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "hq9-found",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Speak to it in the old signal.",
+     "If": {
+      "origin": "machine"
+     },
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "hq9-found",
+      "Fail": "hq9-guard-hit",
+      "What": "speak to it in the old signal",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "hq9-guard-hit": {
+   "Text": [
+    "The drone does not understand and fires a warning shot over your head. Sparks fly. It is annoyed, and you are a long way from the gate. But the shot gave you a clear look, and you see a dull glint beneath the old crane."
+   ],
+   "Choices": [
+    {
+     "Text": "Dive for the glint.",
+     "Goto": "hq9-found",
+     "Do": {
+      "hp": -3
+     }
+    }
+   ]
+  },
+  "hq9-found": {
+   "Text": [
+    "Beneath a crane hook lies a small grey core, scarred, warm to the touch. It hums the six notes without being asked. Cog goes very still. He says it is the part of him that remembers. He says he is afraid, because it may hold things he does not want to know."
+   ],
+   "Choices": [
+    {
+     "Text": "Whatever is in it, you are still Cog.",
+     "Goto": "hq9-plug"
+    },
+    {
+     "Text": "I can steady your mind while you take it back.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "hq9-plug",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Take your time. I will be right here.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "hq9-plug",
+     "Do": {
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "hq9-plug": {
+   "Text": [
+    "Cog opens his chest plate. His hands are steady, but his eye flickers. The core slides in with a soft click. The yard goes quiet. Then Cog speaks, slowly, in a voice not quite his own. He remembers a woman named Ilsa, a maker, who built him with her own hands and sang him awake."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell me about her.",
+     "Goto": "hq9-memory"
+    },
+    {
+     "Text": "Ask him if he is all right.",
+     "Goto": "hq9-memory"
+    }
+   ]
+  },
+  "hq9-memory": {
+   "Text": [
+    "Cog says Ilsa sent him away from her workshop on the night of the fire, to carry a seed vault key to safety. He lost it on the road. He never found his way back. He weeps oil, a little, and says he is glad to know. He has a choice, he says: keep the whole memory, even the grief, or let some of it go quiet."
+   ],
+   "Choices": [
+    {
+     "Text": "Keep it all. It is you.",
+     "Goto": "hq9-end",
+     "Do": {
+      "flag": [
+       "cog-remembers"
+      ]
+     }
+    },
+    {
+     "Text": "Let the worst of it rest.",
+     "Goto": "hq9-end"
+    }
+   ]
+  },
+  "hq9-end": {
+   "Text": [
+    "Back at the quarry, Cog sits in the sun and hums the six notes, now in tune. Tamsin leans against his side. He says he has a name for what he feels, and it is thank you. He presses the old scrapyard tools and a handful of treasure into your hands and says he owes you more than he can say."
+   ],
+   "Choices": [
+    {
+     "Text": "You never owed me anything, Cog.",
+     "Goto": "hollow:square",
+     "Do": {
+      "quest": {
+       "hollow-quest-9": "done"
+      },
+      "xp": 240,
+      "give": {
+       "Power cell": 2,
+       "Humming cylinder": 1,
+       "Scrap": 3
+      }
+     }
+    }
+   ]
+  },
+  "tam-start": {
+   "Text": [
+    "The Last Lamp is loud tonight, but Tamsin sits very still. Her crossbow lies across her knees. Her ears are flat. \"I need a favor,\" she says. \"Not a small one. My old pack went out to the ashfield and went quiet. The people who raised me. I can't go alone, and you're the only one I trust to ask.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Whatever you need. I'm in.",
+     "Goto": "tam-road",
+     "Do": {
+      "quest": {
+       "tamsins-pack": "open"
+      }
+     }
+    },
+    {
+     "Text": "Tell me about them first.",
+     "Goto": "tam-pack-tale"
+    },
+    {
+     "Text": "Not tonight, Tamsin.",
+     "Goto": "hollow:square"
+    }
+   ]
+  },
+  "tam-pack-tale": {
+   "Text": [
+    "She turns her mug in her paws. \"Old Brindle taught me to hold a bow. Fenn sang off-key every night. Little Ash was a pup when I left. They keep a camp near the ash dunes, and they send a smoke signal each new moon. Last moon, no smoke. Not a wisp.\" Her voice cracks, just a little."
+   ],
+   "Choices": [
+    {
+     "Text": "That settles it. We go.",
+     "Goto": "tam-road",
+     "Do": {
+      "quest": {
+       "tamsins-pack": "open"
+      }
+     }
+    },
+    {
+     "Text": "I'll think on it.",
+     "Goto": "hollow:square"
+    }
+   ]
+  },
+  "tam-road": {
+   "Text": [
+    "You leave Cinder Hollow at dawn. The quarry falls behind, and the ashfield opens ahead, grey and soft as old flour. Tamsin walks point, nose low. \"Stay on the packed ground,\" she says. \"The dunes swallow boots. And the wind turns sour near the old camp.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Lead on. I'm right behind you.",
+     "Goto": "tam-ashfield"
+    }
+   ]
+  },
+  "tam-ashfield": {
+   "Text": [
+    "The dunes shimmer faintly, a sick green at the edges. Your teeth tingle. Tamsin sniffs and sneezes. \"Glow. Not deadly, but it gets in your bones if we dawdle.\" Something skitters in the ash ahead, many small legs, clicking like dice in a cup."
+   ],
+   "Choices": [
+    {
+     "Text": "Guns up. Here they come.",
+     "Fight": {
+      "Foes": [
+       [
+        "glowmite",
+        2
+       ]
+      ],
+      "Win": "tam-camp",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Pull her wide. Flank the swarm.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "tam-camp",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "tam-camp": {
+   "Text": [
+    "The old camp is a ring of sagging tents. Cookpots lie overturned. A drum is split down the middle. No bodies. That is the first mercy. Tamsin kneels by a faded blanket and holds it to her face. \"Brindle's,\" she whispers. \"They left in a hurry. Or were taken.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Let's search the tents.",
+     "Goto": "tam-search"
+    },
+    {
+     "Text": "Check the ground for tracks.",
+     "Goto": "tam-tracks"
+    },
+    {
+     "Text": "Breathe it in. What does the camp tell you?",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "tam-scent"
+    }
+   ]
+  },
+  "tam-search": {
+   "Text": [
+    "Under a cot you find a hidden tin. Inside lie healing herbs, wrapped in cloth, and a scrap of leather with scratches on it. Tamsin reads them with a claw. \"Brindle's mark. She wrote: nets, chains, men with brass whistles.\" Her lip curls. \"Hunters.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Take the herbs and the leather.",
+     "Goto": "tam-trail-pick",
+     "Do": {
+      "give": {
+       "Healing herbs": 2
+      },
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "tam-tracks": {
+   "Text": [
+    "The ash holds a story if you can read it. Many paws, many boots, deep ruts from a heavy wagon. Hard to tell which came first."
+   ],
+   "Choices": [
+    {
+     "Text": "Study them carefully.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "tam-trail-pick",
+      "Fail": "tam-trail-pick",
+      "What": "study them carefully"
+     }
+    },
+    {
+     "Text": "I've followed worse. Let me read it.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "tam-trail-pick"
+    }
+   ]
+  },
+  "tam-scent": {
+   "Text": [
+    "You breathe deep, and it comes to you in layers. Woodsmoke. Wet fur. Fear, gone sour. And oil, hot metal, and tobacco that does not belong to hounds. \"Strangers,\" you say. Tamsin stares. \"You smell it too? Then I'm not mad.\" She grins, fangs and all."
+   ],
+   "Choices": [
+    {
+     "Text": "Strangers with wagons. We follow the oil.",
+     "Goto": "tam-trail-pick",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "tam-trail-pick": {
+   "Text": [
+    "The trail splits near a rise. One line of ruts leads northeast over a ridge. The other dips toward a dry riverbed where something glints. Tamsin points her ears at both. \"Hunters take the fast road,\" she says. \"But they also leave things behind.\""
+   ],
+   "Choices": [
+    {
+     "Text": "The ridge. They went fast.",
+     "Goto": "tam-ridge"
+    },
+    {
+     "Text": "The riverbed. Something glints.",
+     "Goto": "tam-riverbed"
+    },
+    {
+     "Text": "Wait. Let me listen with my mind.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "tam-psion"
+    }
+   ]
+  },
+  "tam-psion": {
+   "Text": [
+    "You close your eyes and reach. The ashfield is full of echoes, but one is bright and frightened, a pup's mind. \"Ash,\" Tamsin whispers, without being told. You feel a tug northeast, past the ridge, and a thin thread of voice: Keep still. Don't bark. They're coming back."
+   ],
+   "Choices": [
+    {
+     "Text": "She's alive. Ridge, now.",
+     "Goto": "tam-ridge",
+     "Do": {
+      "xp": 35
+     }
+    }
+   ]
+  },
+  "tam-riverbed": {
+   "Text": [
+    "In the dry bed lies a cracked cage-door, its hinges bent. Wedged in the lock is a brass whistle, bright as a new coin. Tamsin sniffs it and growls. \"Their whistle. They call dogs with them. They use hounds like tools.\""
+   ],
+   "Choices": [
+    {
+     "Text": "We take the whistle and follow.",
+     "Goto": "tam-ridge",
+     "Do": {
+      "give": {
+       "Scrap": 2
+      },
+      "xp": 20
+     }
+    }
+   ]
+  },
+  "tam-ridge": {
+   "Text": [
+    "You crest the ridge low and slow. Below sits a hunters' picket, a small cart with a rust-hound chained beside it, ribs showing. The hound whines when it smells Tamsin. Two men laugh over a fire. They have not seen you."
+   ],
+   "Choices": [
+    {
+     "Text": "Take them quietly.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "tam-hound",
+      "Fail": "tam-fight-pickets",
+      "What": "take them quietly"
+     }
+    },
+    {
+     "Text": "Hit them hard, now.",
+     "Goto": "tam-fight-pickets"
+    }
+   ]
+  },
+  "tam-fight-pickets": {
+   "Text": [
+    "A shout, a clatter, a crossbow bolt past your ear. The men come up fast, clubs swinging. Tamsin's bow sings. \"Keep them off me while I reload,\" she snaps."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "tam-hound",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "tam-hound": {
+   "Text": [
+    "The chained rust-hound shivers as Tamsin kneels. She breaks the lock with a stone. \"Easy, friend. You're no one's tool.\" The hound licks her face, then gives a short whuff and points its nose east. Tamsin nods. \"She says the cages are at the old fuel yard. Three nights' walk. Maybe less.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Then let's run.",
+     "Goto": "tam-yard-road",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "tam-yard-road": {
+   "Text": [
+    "The old fuel yard sits in a bowl of cracked concrete, ringed with tanks that rusted before your grandmother's grandmother. Smoke rises. A dozen cages sit in rows, and shapes move inside them. Tamsin's whole body goes tight. \"There,\" she breathes. \"Thirteen. All of them.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Scout the fence.",
+     "Goto": "tam-scout"
+    },
+    {
+     "Text": "Straight in. No time.",
+     "Goto": "tam-gate"
+    }
+   ]
+  },
+  "tam-scout": {
+   "Text": [
+    "Along the fence you spot a cutter's gap behind a tank, a guard post with one sleepy man, and a generator humming near the cage lock panels. Tamsin crouches. \"If we kill that generator, the doors go dark.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Cut the cage locks on the power line.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "tam-tinker"
+    },
+    {
+     "Text": "Slip past the post.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 14,
+      "Pass": "tam-cages",
+      "Fail": "tam-gate",
+      "What": "slip past the post"
+     }
+    }
+   ]
+  },
+  "tam-tinker": {
+   "Text": [
+    "Your fingers find the panel. Two wires, one fuse, one clever knot. You bypass the lock circuit and hold it with a bent nail. \"Ten breaths,\" you whisper. \"Then every door pops at once.\" Tamsin stares at you like you invented lightning."
+   ],
+   "Choices": [
+    {
+     "Text": "Do it. Get your pack.",
+     "Goto": "tam-cages",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "tam-gate": {
+   "Text": [
+    "The gate is a plank door and a bar. You kick it, and the yard wakes. Whistles shriek. A lean man with a brass hat steps out of a hut, a chain-whip coiled on his arm. \"Hounds,\" he sneers. \"And their friends. Good. More stock.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "tam-cages",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "tam-cages": {
+   "Text": [
+    "The cages stink of fear and old rope. Old Brindle stands in the first, grey-muzzled and proud. Fenn clings to the bars. Little Ash is curled in the corner, quiet as a stone. Tamsin's throat works. \"I'm here,\" she says. \"I came. I came.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Open the doors.",
+     "Goto": "tam-boss",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "tam-boss": {
+   "Text": [
+    "Captain Dask strides out, chain-whip cracking, two thugs at his heels. He sees the open cages and smiles thinly. \"Do you know what a trained hound is worth? More than your whole village.\" Tamsin raises her bow. \"She's worth more than you,\" she says."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollboss",
+        1,
+        "Captain Dask"
+       ]
+      ],
+      "Win": "tam-freed",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Wait. Think. We could talk.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 16,
+      "Pass": "tam-freed",
+      "Fail": "tam-boss-fight",
+      "What": "wait. Think. We could talk"
+     }
+    }
+   ]
+  },
+  "tam-boss-fight": {
+   "Text": [
+    "He laughs, and the whip comes down. Tamsin drops behind a cage as bolts fly. The thugs rush you. There is no more talking now."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "tam-freed",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "tam-freed": {
+   "Text": [
+    "Doors swing wide. Little Ash bounds out and hits Tamsin so hard they both fall. Brindle nuzzles you once, formally, like a queen. Fenn starts to sing, off-key, and nobody tells him to stop. Tamsin laughs and sobs together. Dask kneels in the dust, bound, glaring."
+   ],
+   "Choices": [
+    {
+     "Text": "What do we do with him?",
+     "Goto": "tam-choice",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "tam-choice": {
+   "Text": [
+    "Tamsin wipes her face. Her eyes go to Dask, and her fingers tighten on the bow. \"He took Ash from her mother. He sold three of ours already.\" She breathes. \"I could end it. Or I could let the Hollow judge him. You decide with me. I can't do it alone.\""
+   ],
+   "Choices": [
+    {
+     "Text": "End it. He earned it.",
+     "Goto": "tam-revenge"
+    },
+    {
+     "Text": "Take him to Cinder Hollow.",
+     "Goto": "tam-mercy"
+    },
+    {
+     "Text": "Let me speak to him first.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "tam-speaker"
+    }
+   ]
+  },
+  "tam-revenge": {
+   "Text": [
+    "You nod once. Tamsin's bolt flies true. It is over fast. The yard goes quiet. Brindle looks at her, a long look, neither pride nor blame. \"It had to be done,\" Tamsin says, and it sounds like a prayer she does not quite believe. She shoulders her bow, heavier."
+   ],
+   "Choices": [
+    {
+     "Text": "I'm with you. Let's go home.",
+     "Goto": "tam-home",
+     "Do": {
+      "flag": [
+       "tamsin-revenge"
+      ]
+     }
+    }
+   ]
+  },
+  "tam-mercy": {
+   "Text": [
+    "Tamsin lowers her bow. Her paws shake. \"Good,\" she whispers. \"I wanted to want that. I didn't.\" You bind Dask and load him on his own cart. Brindle gives a slow nod. Little Ash tugs your sleeve. \"Is the bad man going away?\" \"Far away,\" you say. \"To people who will ask him hard questions.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Let's bring everyone home.",
+     "Goto": "tam-home",
+     "Do": {
+      "flag": [
+       "tamsin-mercy"
+      ],
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "tam-speaker": {
+   "Text": [
+    "You crouch before Dask. \"Who buys the hounds?\" you ask. He says nothing. You speak softly, honestly, of ledgers and cages and the day his luck turns. Slowly, he talks. Names. Roads. A Salt clan broker. When he is done, Tamsin only says, \"Now we decide.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Take him to the Hollow. Let them judge.",
+     "Goto": "tam-mercy",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "He's done enough. End it.",
+     "Goto": "tam-revenge"
+    }
+   ]
+  },
+  "tam-home": {
+   "Text": [
+    "The long walk back is easier than the walk out. The pack sings, off-key. Little Ash rides on your shoulders. At the quarry gate, Tamsin stops and presses her forehead to yours. \"You came when I asked,\" she says. \"I won't forget it. Not ever.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Anytime, Tamsin.",
+     "Goto": "tam-reward"
+    }
+   ]
+  },
+  "tam-reward": {
+   "Text": [
+    "Brindle gives you a bundle tied with red cord: spare bolts, dried herbs, and a silver ring with a small button. \"Pack-gift,\" she says. \"It hums when danger is near.\" Tamsin grins. \"She doesn't give those away. You've been adopted.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I'm honored. Home we go.",
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Ammo": 6,
+       "Healing herbs": 2,
+       "Silver ring with a button": 1
+      },
+      "quest": {
+       "tamsins-pack": "done"
+      },
+      "xp": 400,
+      "flag": [
+       "tamsin-loyal"
+      ]
+     }
+    }
+   ]
+  },
+  "cog-start": {
+   "Text": [
+    "Cog stops mid-card. The child across the table waits. His green eye flickers, and a voice that is not his own whispers numbers: coordinates, north-east, past Signal Hill. Then a name. Ysolde Marrick. Cog says he has never heard it. He says it feels like a splinter in a place he did not know he had."
+   ],
+   "Choices": [
+    {
+     "Text": "Cog, we will find out what it means.",
+     "Goto": "cog-talk",
+     "Do": {
+      "quest": {
+       "cogs-memory": "open"
+      }
+     }
+    },
+    {
+     "Text": "Could be a glitch. Want Doc to look?",
+     "Goto": "cog-talk"
+    }
+   ]
+  },
+  "cog-talk": {
+   "Text": [
+    "Cog sits very still. \"A glitch does not come with a name,\" he says. He taps his chest plate. \"I woke in a ditch, years back. No past. I never asked. I think I was afraid of the answer.\" He looks at you. \"I am less afraid with company. The numbers point to a place called Kiln Nine.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Then let's go to Kiln Nine.",
+     "Goto": "cog-road",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "Show me the numbers. I'll check your memory core.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "cog-core-read",
+      "Fail": "cog-road",
+      "What": "show you the numbers. I'll check your"
+     }
+    }
+   ]
+  },
+  "cog-core-read": {
+   "Text": [
+    "Your hands find the seam in his neck. The core is warm and tidy. Behind the numbers, you find a tiny stamped mark: a gear inside a flame, and the words KILN NINE, LINE FOUR. Cog goes quiet. \"That mark is on my back plate,\" he says. \"I always thought it was a dent.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Line Four. That's where we start.",
+     "Goto": "cog-road",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "cog-road": {
+   "Text": [
+    "The road north-east is long and cracked. Cog walks ahead, counting his steps out loud, then stops, embarrassed. \"Habit,\" he says. By the third day you see old rails and rust fields, and a brown haze over a ridge. Something is following in the weeds. Rust-hounds, thin and loud, come out of the grass with their gears chattering."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "rusthound",
+        2
+       ]
+      ],
+      "Win": "cog-works-gate",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "I'll talk them down. They're just hungry.",
+     "If": {
+      "origin": "beast"
+     },
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 12,
+      "Pass": "cog-works-gate",
+      "Fail": "cog-works-gate",
+      "What": "talk them down. They're just hungry",
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    }
+   ]
+  },
+  "cog-works-gate": {
+   "Text": [
+    "Kiln Nine rises out of the haze, a long black factory with chimneys like crooked fingers. A fence of sheet metal circles it. The gate is shut. A sign reads LINE FOUR, WELCOME TO WORK, with the WORK scratched out and DIE written in by a funny hand. Cog says nothing. A small green light blinks on a gate panel."
+   ],
+   "Choices": [
+    {
+     "Text": "Pick the lock.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 13,
+      "Pass": "cog-assembly",
+      "Fail": "cog-gate-sentry",
+      "What": "pick the lock"
+     }
+    },
+    {
+     "Text": "Climb the fence at the dark end.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "cog-assembly",
+      "Fail": "cog-gate-sentry",
+      "What": "climb the fence at the dark end"
+     }
+    },
+    {
+     "Text": "Cog, ask the gate, one machine to another.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "cog-gate-open"
+    }
+   ]
+  },
+  "cog-gate-open": {
+   "Text": [
+    "Cog steps up to the panel and hums a low tune. The green light blinks twice. The gate squeals and swings wide. \"It said welcome back,\" Cog says, very quietly. \"It called me Unit Four-Eleven.\" His eye dims for a moment. Then he brightens. \"I do not like that name. Let's go in.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Lead the way.",
+     "Goto": "cog-assembly",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "cog-gate-sentry": {
+   "Text": [
+    "The fence hums and a rusted sentry drone drops off the roof, red lens spinning. It has been guarding this place a very long time, and has forgotten why. \"Intruders,\" it says, in a voice like an old lawn mower. Cog raises his hands. \"Not intruders. Resident,\" he says. The drone does not care."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "cog-assembly",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "cog-assembly": {
+   "Text": [
+    "Line Four is a long hall of dead belts and hanging arms. Dust lies thick as snow. Cog trails a hand across a work-bench and stops at a shelf of small, empty shells: heads, with one eye socket each. All green. \"Fifty of us,\" he says. \"They made fifty.\" He lifts one gently, and sets it back as though it might wake."
+   ],
+   "Choices": [
+    {
+     "Text": "Look for records.",
+     "Goto": "cog-ledger"
+    },
+    {
+     "Text": "Give him a moment, then ask what he remembers.",
+     "Goto": "cog-memory-flash"
+    }
+   ]
+  },
+  "cog-memory-flash": {
+   "Text": [
+    "Cog closes his eye. \"A woman's hands,\" he says. \"Oil on them. She hums when she works. She is telling me, hold still, hold still, nearly done.\" His voice cracks like a little bell. \"Then I am awake and she is gone.\" He opens his eye. \"That is all. That is every bit of it.\""
+   ],
+   "Choices": [
+    {
+     "Text": "We'll find out more. The ledgers must be here.",
+     "Goto": "cog-ledger",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "cog-ledger": {
+   "Text": [
+    "The ledger room has one desk, tidy even after all these years. A thick book lies open. Line Four, Unit Eleven: BUILT BY Y. MARRICK. UNIT HAS A FAULT: IT ASKS QUESTIONS. DO NOT RECALL. Below that, a note in the same hand: \"Let him ask. I have a daughter. I am leaving. Find me at Lowmarsh.\" A drawer under the desk is locked."
+   ],
+   "Choices": [
+    {
+     "Text": "Pry the drawer.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "cog-box",
+      "Fail": "cog-box-stuck",
+      "What": "pry the drawer"
+     }
+    },
+    {
+     "Text": "I'll ease the lock with a pin.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "cog-box"
+    }
+   ]
+  },
+  "cog-box-stuck": {
+   "Text": [
+    "The drawer fights back, and your fingers slip. Something heavy booms from the dark end of the hall. A foreman-machine, half-asleep, lifts its head and clanks to its feet. It sees an intruder and a defective unit, and it is angry about both."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "cog-box",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "cog-box": {
+   "Text": [
+    "Inside the drawer lies a black box the size of a loaf, warm to the touch though nothing has powered it in years. A dial on the lid shows three symbols, worn smooth. Cog goes still. \"She left it for me,\" he says. \"I do not know how I know that.\" You tuck it away. It hums against your hip."
+   ],
+   "Choices": [
+    {
+     "Text": "Let's get out of here before the line wakes up.",
+     "Goto": "cog-leave",
+     "Do": {
+      "give": {
+       "Warm black box": 1
+      },
+      "xp": 80
+     }
+    }
+   ]
+  },
+  "cog-leave": {
+   "Text": [
+    "Outside, the haze is thinning and the sky is gold. Cog walks beside you, quiet. \"I came to find out what I was,\" he says. \"I found a name, and a maker who chose to let me ask questions.\" He taps the box. \"The rest is in here. Lowmarsh is south, by the old river.\" He sets off, whistling badly."
+   ],
+   "Choices": [
+    {
+     "Text": "Head for Lowmarsh.",
+     "Goto": "cog-trail"
+    }
+   ]
+  },
+  "cog-trail": {
+   "Text": [
+    "Lowmarsh is two days off. The road dips through a drowned ditch where the air shimmers faintly green, and your tooth fillings hum. Cog says a machine would not feel it, then admits his eye is buzzing. A swarm of glowmites rises from the water like dust in a sunbeam."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight them off.",
+     "Fight": {
+      "Foes": [
+       [
+        "glowmite",
+        2
+       ]
+      ],
+      "Win": "cog-lowmarsh",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Run for the high bank.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "cog-lowmarsh",
+      "Fail": "cog-lowmarsh",
+      "What": "run for the high bank",
+      "FailDo": {
+       "hp": -4
+      }
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "cog-lowmarsh": {
+   "Text": [
+    "Lowmarsh is a village of stilt-houses along black water. Reed-cutters wave. Cog asks for a woman named Marrick, and an old man laughs and points: the last house, the one with the windmill made of spoons. Cog straightens his plates, as if combing his hair. \"How do I look?\" he asks. \"Like someone's son,\" you say. He does not answer."
+   ],
+   "Choices": [
+    {
+     "Text": "Knock on the door.",
+     "Goto": "cog-oda"
+    }
+   ]
+  },
+  "cog-oda": {
+   "Text": [
+    "Oda Marrick is sixty, lean, with oil-stained thumbs. She sees Cog and sits down hard. \"Unit Eleven,\" she whispers. \"Mama said you would come, if you lived.\" She makes tea no one drinks. She tells it plain: her mother built him in secret, and gave him a gift she called the question."
+   ],
+   "Choices": [
+    {
+     "Text": "What did she mean?",
+     "Goto": "cog-oda-story"
+    },
+    {
+     "Text": "He's afraid of what he is. Help me say this right.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "cog-oda-story",
+      "Fail": "cog-oda-story",
+      "What": "he's afraid of what he is. Help you"
+     }
+    }
+   ]
+  },
+  "cog-oda-story": {
+   "Text": [
+    "\"Mama was a good builder in a bad place,\" Oda says. \"The Church wanted machines that obeyed. She slipped a flaw into some of you, a small one: curiosity. She left to keep it safe. She is gone now, but she left a box for you. It will not open for anyone but you.\" She looks at the humming thing in your pack."
+   ],
+   "Choices": [
+    {
+     "Text": "Cog, it's yours. Try it.",
+     "Goto": "cog-puzzle"
+    },
+    {
+     "Text": "Can we help?",
+     "Goto": "cog-puzzle"
+    }
+   ]
+  },
+  "cog-puzzle": {
+   "Text": [
+    "The black box sits on Oda's table. Its dial shows three symbols: a gear, a flame, and a small open hand. Cog turns them one at a time, and each time the box hums a slightly different note. \"Her tune,\" he says. \"She hummed it while she worked. I think it wants a melody, not a code.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Cog, hum it back to the box.",
+     "Puzzle": {
+      "Item": "Warm black box",
+      "Then": "cog-recording"
+     }
+    },
+    {
+     "Text": "Let me listen with my mind. I'll find the tune.",
+     "If": {
+      "role": "psion"
+     },
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "cog-recording",
+      "Fail": "cog-recording",
+      "What": "let you listen with your mind. I'll"
+     }
+    }
+   ]
+  },
+  "cog-recording": {
+   "Text": [
+    "The lid clicks open. A thin voice fills the room, warm and tired and funny. \"Hello, my small question. I am sorry I cannot be there. I built you to ask, and I hope you ask loudly. You are not a tool, whatever they stamp on you. If you ever feel the old orders pull, remember, a name is something you choose.\" Silence, then a hum."
+   ],
+   "Choices": [
+    {
+     "Text": "Cog?",
+     "Goto": "cog-feeling"
+    }
+   ]
+  },
+  "cog-feeling": {
+   "Text": [
+    "Cog does not move for a long time. Oda cries quietly. At last he says, \"I am a machine, and I have had no mother. Today I have heard one.\" He turns to you. \"Is that strange? To be glad and hurt in one place?\" You tell him no. It is the oldest thing there is."
+   ],
+   "Choices": [
+    {
+     "Text": "No, Cog. That's what people are.",
+     "Goto": "cog-oda-gift",
+     "Do": {
+      "xp": 100
+     }
+    },
+    {
+     "Text": "I know. It feels like warm static. You keep it.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "cog-oda-gift",
+     "Do": {
+      "xp": 100
+     }
+    }
+   ]
+  },
+  "cog-oda-gift": {
+   "Text": [
+    "Oda presses a small silver ring into Cog's palm. It has a button on its face. \"Mama's last toy. I never learned what it does.\" Cog tries it on a finger, then takes it off and gives it to you. \"Hold it. I am not ready to be a person who owns things.\" Then the ground trembles. Far away, a horn sounds, thin and cold."
+   ],
+   "Choices": [
+    {
+     "Text": "That horn. It's from Kiln Nine.",
+     "Goto": "cog-horn",
+     "Do": {
+      "give": {
+       "Silver ring with a button": 1
+      }
+     }
+    }
+   ]
+  },
+  "cog-horn": {
+   "Text": [
+    "Oda goes pale. \"They are waking the line,\" she says. \"Mama always said they would, someday. The Foreman wants its units back.\" Cog looks at you. \"I could hide. I could stay here, behind the spoon-mill.\" He is quiet. \"But there are forty-nine of me in that factory, and they have no one to ask them questions.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Then we go back.",
+     "Goto": "cog-return",
+     "Do": {
+      "xp": 60
+     }
+    },
+    {
+     "Text": "Are you sure? You could stay.",
+     "Goto": "cog-return"
+    }
+   ]
+  },
+  "cog-return": {
+   "Text": [
+    "Kiln Nine is alive. Smoke pours from every chimney and red lights glare from the windows. Ashwolves, drawn by the noise, circle the fence, their ribs showing. Cog watches them without fear. \"They are only hungry,\" he says. \"Like me, a little.\" They notice you and begin to come."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "ashwolf",
+        2
+       ]
+      ],
+      "Win": "cog-foreman",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "I'll hold the line. Cog, go ahead.",
+     "If": {
+      "role": "warden"
+     },
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 13,
+      "Pass": "cog-foreman",
+      "Fail": "cog-foreman",
+      "What": "hold the line. Cog, go ahead",
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    }
+   ]
+  },
+  "cog-foreman": {
+   "Text": [
+    "The Foreman is a huge old machine at the heart of the line, all gears and cold light. It speaks in a thousand little clicks. \"Unit Eleven. Return to Line. Obey.\" Behind it, forty-nine green-eyed units stand in rows, waiting. Their eyes blink slowly. The Foreman says, \"You carry a flaw. Surrender it, or be corrected.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Cog, you decide.",
+     "Goto": "cog-choice"
+    },
+    {
+     "Text": "Foreman, you don't have to do this.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "cog-choice-free",
+      "Fail": "cog-choice",
+      "What": "foreman, you don't have to do this"
+     }
+    }
+   ]
+  },
+  "cog-choice": {
+   "Text": [
+    "Cog steps forward. \"My maker built me to ask,\" he says. \"So I ask: who gave you the right to answer for me?\" The Foreman's lights flicker. For a moment it is a machine that has never been asked anything. Then it lifts an arm, heavy as a cart. Cog does not step back."
+   ],
+   "Choices": [
+    {
+     "Text": "Stand with him.",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "cog-choice-free",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Give Cog the black box.",
+     "Goto": "cog-choice-free"
+    }
+   ]
+  },
+  "cog-choice-free": {
+   "Text": [
+    "The Foreman stops. Cog plays Ysolde's recording on the box, and her voice, warm and tired, fills the hall. Down the line, green eyes brighten one by one. The Foreman asks a question, very softly: \"What do I do, if I am not obeyed?\" Cog says, \"Ask something. Then ask another.\""
+   ],
+   "Choices": [
+    {
+     "Text": "That's how it starts.",
+     "Goto": "cog-name",
+     "Do": {
+      "xp": 100
+     }
+    }
+   ]
+  },
+  "cog-name": {
+   "Text": [
+    "Outside, the chimneys go cold. The units file out, blinking at the sky. Cog stands in the doorway. \"The Foreman called me Four-Eleven. Oda called me Eleven. Mama called me her question.\" He turns to you. \"I think I will stay Cog. It is the name I picked, and the friends I made came with it.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Cog it is. Good name.",
+     "Goto": "cog-end"
+    },
+    {
+     "Text": "You'll be a hero to all of them, you know.",
+     "Goto": "cog-end"
+    }
+   ]
+  },
+  "cog-end": {
+   "Text": [
+    "The units scatter, some toward Lowmarsh, some toward the road. Oda waves from the ridge. Cog hands you a small sealed pouch: spare cells from Line Four, still glowing. \"For the road,\" he says. \"I am staying with you. Someone has to teach that child to stop winning at cards.\" He laughs, a small bright rattle, and you head home."
+   ],
+   "Choices": [
+    {
+     "Text": "Home, then.",
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Power cell": 3
+      },
+      "quest": {
+       "cogs-memory": "done"
+      },
+      "xp": 400,
+      "flag": [
+       "cog-loyal"
+      ]
+     }
+    }
+   ]
+  },
+  "adv-voices-static-start": {
+   "Text": [
+    "Clem's market, mid-morning. Between the soap stall and the scrap racks sits a dead radio, its dial cracked, its cord cut. It clicks. Then it says your name, softly, in a voice like a kettle thinking. Nobody else turns their head. The stall keeper keeps haggling over a pot. You are the only one hearing it. The radio waits for you to answer."
+   ],
+   "Choices": [
+    {
+     "Text": "I lean in and listen.",
+     "Goto": "adv-voices-static-hear",
+     "Do": {
+      "quest": {
+       "adv-voices-static": "open"
+      }
+     }
+    },
+    {
+     "Text": "I feel the signal in my own wiring. I answer it.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "adv-voices-static-hear",
+     "Do": {
+      "quest": {
+       "adv-voices-static": "open"
+      },
+      "flag": [
+       "adv-voices-static-machine"
+      ]
+     }
+    },
+    {
+     "Text": "I back away. I did not hear that.",
+     "Goto": "adv-voices-static-hear",
+     "Do": {
+      "quest": {
+       "adv-voices-static": "open"
+      },
+      "flag": [
+       "adv-voices-static-late"
+      ]
+     }
+    }
+   ]
+  },
+  "adv-voices-static-hear": {
+   "Text": [
+    "\"Listen well,\" says the voice. \"A cart goes down Quarry Road within the hour. Stop it before the old crossing. Before the bell. Do not ask why. Do it, and a bad day does not happen.\" The radio coughs and goes dead. It smells of hot dust now, and something like lightning. You do not know whose voice that was. It knew your name."
+   ],
+   "Choices": [
+    {
+     "Text": "I run for Quarry Road.",
+     "Goto": "adv-voices-static-road"
+    },
+    {
+     "Text": "First I will look at this radio.",
+     "Goto": "adv-voices-static-tune"
+    },
+    {
+     "Text": "I ask around about voices in dead radios.",
+     "Goto": "adv-voices-static-shed"
+    }
+   ]
+  },
+  "adv-voices-static-tune": {
+   "Text": [
+    "You pry the back off the radio. No valves, no battery. Just a coil of copper wire, gone green. Yet it was warm a moment ago. A thread of thin wire runs out of the casing and into the ground, and you can almost feel it hum."
+   ],
+   "Choices": [
+    {
+     "Text": "I trace the wire with my fingers.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "adv-voices-static-tune-ok",
+      "Fail": "adv-voices-static-road",
+      "What": "trace the wire with your fingers"
+     }
+    },
+    {
+     "Text": "That is enough. I run for Quarry Road.",
+     "Goto": "adv-voices-static-road"
+    }
+   ]
+  },
+  "adv-voices-static-tune-ok": {
+   "Text": [
+    "The wire runs down under the stalls, toward the quarry. Far down. Whatever is talking is not in this radio. It is somewhere deep, and it is using the radio like a mouth. You rap the casing twice. The hum answers, twice. You have a feeling it was pleased."
+   ],
+   "Choices": [
+    {
+     "Text": "I note it, and run for Quarry Road.",
+     "Goto": "adv-voices-static-road",
+     "Do": {
+      "flag": [
+       "adv-voices-static-clue-1"
+      ],
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "adv-voices-static-shed": {
+   "Text": [
+    "Old Gaffer Roon keeps the dead-air shed, a hut of old receivers by the quarry fence. He listens to nothing for fun. He says the old dispatchers once sent \"orders\" down the wires to carts and trains, and that the quarry has a buried relay no one has opened in a hundred years."
+   ],
+   "Choices": [
+    {
+     "Text": "I ask what a dispatcher would want.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "adv-voices-static-shed-ok",
+      "Fail": "adv-voices-static-road",
+      "What": "ask what a dispatcher would want"
+     }
+    },
+    {
+     "Text": "Enough. To the road.",
+     "Goto": "adv-voices-static-road"
+    }
+   ]
+  },
+  "adv-voices-static-shed-ok": {
+   "Text": [
+    "Roon's eyes go wet and bright. \"Dispatchers watched the roads and trains. They saw a crash coming before it came, and sent a word. If one is still on, it is lonely, and it thinks the roads are still full.\" He gives you a dry biscuit. \"Be kind to it.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I thank him and go.",
+     "Goto": "adv-voices-static-road",
+     "Do": {
+      "flag": [
+       "adv-voices-static-clue-2"
+      ],
+      "xp": 25,
+      "give": {
+       "Jerky": 1
+      }
+     }
+    }
+   ]
+  },
+  "adv-voices-static-road": {
+   "Text": [
+    "Quarry Road runs downhill, rutted and white with dust, to the old rail crossing. Far off a bell clangs, slow and flat. You can hear a mule's hooves, and a driver singing. The crossing is a quarter mile ahead. You are not yet there."
+   ],
+   "Choices": [
+    {
+     "Text": "I run down the middle of the road.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "adv-voices-static-crossing",
+      "Fail": "adv-voices-static-crossing",
+      "What": "run down the middle of the road",
+      "PassText": [
+       "You reach the crossing with breath to spare, and stand there with your hands on your knees, listening to the bell come closer."
+      ],
+      "FailText": [
+       "You arrive blown, with nothing to spare."
+      ],
+      "FailDo": {
+       "flag": "adv-voices-static-late"
+      }
+     }
+    },
+    {
+     "Text": "I cut across the scree and beat the cart to the crossing.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "adv-voices-static-crossing",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I drop to all fours and run. It is faster.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "adv-voices-static-crossing"
+    }
+   ]
+  },
+  "adv-voices-static-crossing": {
+   "Text": [
+    "Two carts, near twins, rattle toward the crossing. Same red paint. Same grey mule. Same driver with a sun-cracked hat. One is a few lengths ahead. One of them is the one the voice meant. The bell clangs. You have seconds."
+   ],
+   "Choices": [
+    {
+     "Text": "I look hard for the difference.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "adv-voices-static-cart-right",
+      "Fail": "adv-voices-static-guards",
+      "What": "look hard for the difference"
+     }
+    },
+    {
+     "Text": "I reach for the voice's thread, and let it point.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "adv-voices-static-cart-right",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "The real cart carries a radio crate. I will hear the hum.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "adv-voices-static-cart-right"
+    },
+    {
+     "Text": "Shout to both drivers: which of you is carrying a radio crate?",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "adv-voices-static-cart-right",
+      "Fail": "adv-voices-static-guards",
+      "What": "get a straight answer at a shout"
+     }
+    }
+   ]
+  },
+  "adv-voices-static-cart-right": {
+   "Text": [
+    "The cart behind is the one. A plain wooden crate rides in the back, wired, humming. You step into the road and raise both arms. The mule rears. Two armed carters step down from the load, hands on cudgels. They do not like you."
+   ],
+   "Choices": [
+    {
+     "Text": "I try to talk them down.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "adv-voices-static-cart-talk",
+      "Fail": "adv-voices-static-guards",
+      "What": "try to talk them down"
+     }
+    },
+    {
+     "Text": "I bark orders, loud and hard.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 14,
+      "Pass": "adv-voices-static-cart-talk",
+      "Fail": "adv-voices-static-guards",
+      "What": "bark orders, loud and hard"
+     }
+    },
+    {
+     "Text": "I plant myself in front of the mule. It stops.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "adv-voices-static-cart-talk",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "adv-voices-static-guards": {
+   "Text": [
+    "The carters swing. They are not killers, only hired hands paid by the load, who think a stranger on the road means a robbery. The bell clangs closer. The mule stamps and snorts. There is no time left for talk, so you do what you must."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "carter",
+        2
+       ]
+      ],
+      "Win": "adv-voices-static-train",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 60
+      }
+     }
+    },
+    {
+     "Text": "Step back with your hands up, and let them pass. Then run after the cart.",
+     "Goto": "adv-voices-static-train",
+     "Do": {
+      "flag": "adv-voices-static-late"
+     }
+    }
+   ]
+  },
+  "adv-voices-static-cart-talk": {
+   "Text": [
+    "The senior carter, a big woman named Brindle Oake, lowers her cudgel. \"The crate is not mine. A man paid us to haul it to the rails and leave it. I thought it was for the quarry.\" She looks at the mule, and at the crate, and at you. \"Why do you want it stopped?\""
+   ],
+   "Choices": [
+    {
+     "Text": "I do not know. A voice told me to.",
+     "Goto": "adv-voices-static-train",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I tell her a quiet truth. It is dangerous.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "adv-voices-static-train",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I tell her the cart is on fire.",
+     "Goto": "adv-voices-static-train",
+     "Do": {
+      "flag": [
+       "adv-voices-static-late"
+      ]
+     }
+    }
+   ]
+  },
+  "adv-voices-static-train": {
+   "Text": [
+    "A long low note rolls out of the east. It is the ghost train, grey and silent, a string of cars with no one aboard. It passes the crossing every few days, always on a line no one laid. Today the road is blocked by a cart and a mule that will not move. The mule is wild-eyed."
+   ],
+   "Choices": [
+    {
+     "Text": "I grab the bridle and haul the mule back.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "adv-voices-static-voice2",
+      "Fail": "adv-voices-static-voice2",
+      "What": "grab the bridle and haul the mule back",
+      "PassDo": {
+       "xp": 75
+      },
+      "FailDo": {
+       "xp": 75,
+       "flag": "adv-voices-static-late"
+      },
+      "PassText": [
+       "The cart rolls clear by a hand's width. The ghost train goes past with a long grey sigh, and is gone, and the mule stands shaking in the dust, alive."
+      ],
+      "FailText": [
+       "Not fast enough. The ghost train takes the tail of the cart and turns it to kindling. The crate is thrown clear, and the mule bolts unhurt, but the driver will be a long while walking again."
+      ]
+     }
+    },
+    {
+     "Text": "I cut the traces and shove the cart clear.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "adv-voices-static-voice2",
+      "Fail": "adv-voices-static-voice2",
+      "What": "cut the traces and shove the cart",
+      "PassDo": {
+       "xp": 75
+      },
+      "FailDo": {
+       "xp": 75,
+       "flag": "adv-voices-static-late"
+      },
+      "PassText": [
+       "The cart rolls clear by a hand's width. The ghost train goes past with a long grey sigh, and is gone, and the mule stands shaking in the dust, alive."
+      ],
+      "FailText": [
+       "Not fast enough. The ghost train takes the tail of the cart and turns it to kindling. The crate is thrown clear, and the mule bolts unhurt, but the driver will be a long while walking again."
+      ]
+     }
+    },
+    {
+     "Text": "I speak to the mule in its own tongue. It backs up.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "adv-voices-static-voice2",
+     "Do": {
+      "xp": 100
+     }
+    }
+   ]
+  },
+  "adv-voices-static-voice2": {
+   "Text": [
+    "Evening. The Last Lamp is warming up. A cracked jug-radio on the bar crackles. \"Well done,\" says the voice. \"Next. A singer plays the old rig on Brannoch Square tonight. Keep her from that stage. Quietly. Do not ask why.\" You look at the singer's poster on the door. Her name is Isca Doon, and the show is her last chance."
+   ],
+   "Choices": [
+    {
+     "Text": "I go to find Isca Doon.",
+     "Goto": "adv-voices-static-isca"
+    }
+   ]
+  },
+  "adv-voices-static-isca": {
+   "Text": [
+    "Isca Doon is thin, bright-eyed, and tuning a drum. Her troupe, three players and a dog, is loading the stage. She has not the slightest wish to be stopped. \"I have one night,\" she says. \"One. If you are here to stop me, you picked the wrong singer.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I plead with her honestly.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "adv-voices-static-isca-yield",
+      "Fail": "adv-voices-static-isca-no",
+      "What": "plead with her honestly"
+     }
+    },
+    {
+     "Text": "I tell her something frightening about the rig.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 12,
+      "Pass": "adv-voices-static-isca-yield",
+      "Fail": "adv-voices-static-isca-no",
+      "What": "tell her something frightening about"
+     }
+    },
+    {
+     "Text": "I tell her I will sing in her place, and carry her song after.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "adv-voices-static-isca-yield",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "adv-voices-static-isca-no": {
+   "Text": [
+    "She laughs, not unkindly, and tells you to move. Her troupe closes ranks. Another route, then. You slip round the back, past the lamps and the ropes. Behind the stage, the rig is a skeleton of rust and bolts. You can see it from here. It leans a little."
+   ],
+   "Choices": [
+    {
+     "Text": "I sneak behind the stage, and look at the rig.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "adv-voices-static-rig-look",
+      "Fail": "adv-voices-static-show",
+      "What": "sneak behind the stage, and look"
+     }
+    },
+    {
+     "Text": "I will stand under it, and stay close to her.",
+     "Goto": "adv-voices-static-show",
+     "Do": {
+      "flag": [
+       "adv-voices-static-late"
+      ]
+     }
+    }
+   ]
+  },
+  "adv-voices-static-rig-look": {
+   "Text": [
+    "Up in the shadows, three of the rig's bolts are not bolts at all. They are crusted rust, held with grease. The whole frame is one clap of thunder from coming down. Your mouth goes dry. You loosen the worst of it with a spanner and a shim."
+   ],
+   "Choices": [
+    {
+     "Text": "I fix what I can, and go to Isca.",
+     "Goto": "adv-voices-static-show",
+     "Do": {
+      "flag": [
+       "adv-voices-static-clue-3"
+      ],
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I weld the frame with a spare coil from my kit. It holds.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "adv-voices-static-isca-yield",
+     "Do": {
+      "xp": 50,
+      "flag": [
+       "adv-voices-static-clue-3"
+      ]
+     }
+    }
+   ]
+  },
+  "adv-voices-static-isca-yield": {
+   "Text": [
+    "Isca sits down on the stage steps and lets out a long breath. \"Fine. The rig has been creaking all week. I will play from the ground, and let the dog howl the high notes.\" She puts her drum in your hands. \"But you stay to hear the first song.\" You do. She sings from the ground, the dog howls the high notes, and one rusted bolt drops with a ping where no one stands."
+   ],
+   "Choices": [
+    {
+     "Text": "I stay. I will hear it.",
+     "Goto": "adv-voices-static-voice3",
+     "Do": {
+      "xp": 100,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "adv-voices-static-show": {
+   "Text": [
+    "Isca climbs the stage anyway. The first song begins. Halfway through the second, a long groan rolls out of the rig, and a spray of rust dusts the stage. Something up there is coming loose. A hissing snarl of wires falls out with it, spitting sparks."
+   ],
+   "Choices": [
+    {
+     "Text": "I leap to pull Isca clear.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "adv-voices-static-rig-saved",
+      "Fail": "adv-voices-static-rig-hurt",
+      "What": "leap to pull Isca clear"
+     }
+    },
+    {
+     "Text": "I fight the hisslings first.",
+     "Fight": {
+      "Foes": [
+       [
+        "hissling",
+        2
+       ]
+      ],
+      "Win": "adv-voices-static-rig-saved",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "I know the bolts are rotten. I pull her clear before it falls.",
+     "If": {
+      "flag": "adv-voices-static-clue-3"
+     },
+     "Goto": "adv-voices-static-rig-saved",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "adv-voices-static-rig-hurt": {
+   "Text": [
+    "You reach her late. The rig clips your shoulder as it falls, and the stage splits. Isca is alive, and so is the dog, but a drummer will not drum for a month. The crowd is quiet in the way crowds are quiet when they are afraid."
+   ],
+   "Choices": [
+    {
+     "Text": "I help carry the hurt to Doc Sallow's bus.",
+     "Goto": "adv-voices-static-voice3",
+     "Do": {
+      "hp": -4,
+      "flag": [
+       "adv-voices-static-late"
+      ]
+     }
+    }
+   ]
+  },
+  "adv-voices-static-rig-saved": {
+   "Text": [
+    "You get Isca off the stage by the arm, and the frame comes down with a crash like a fallen barn. Rust rains. The lamps go out. When the dust lifts, the crowd is on its feet, shouting. Isca stares at the wreck, and at you. \"The first song was good,\" she says. \"Wasn't it?\""
+   ],
+   "Choices": [
+    {
+     "Text": "It was. The best I have heard.",
+     "Goto": "adv-voices-static-voice3",
+     "Do": {
+      "xp": 100,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "adv-voices-static-voice3": {
+   "Text": [
+    "Dawn, or near it. In the market the jug-radio waits. \"Last,\" says the voice. \"A truck stands in Marl Yard, ticking over. Take it to the quarry gate by noon. It carries a part I need. Another buyer wants it too. Do not let him have it. Do this, and we are done.\" The voice sounds tired. It sounds, strangely, afraid."
+   ],
+   "Choices": [
+    {
+     "Text": "I go to Marl Yard.",
+     "Goto": "adv-voices-static-yard"
+    },
+    {
+     "Text": "I let the voice speak longer. I follow its thread back.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "adv-voices-static-yard",
+     "Do": {
+      "flag": [
+       "adv-voices-static-clue-4"
+      ]
+     }
+    }
+   ]
+  },
+  "adv-voices-static-yard": {
+   "Text": [
+    "Marl Yard is a graveyard of wheels. In the middle, an old flatbed truck sits with its engine muttering. A man in a patched duster, Corrin Vask, already has a hand on the door. He turns. \"Mine,\" he says. \"I paid for it.\" He is lying, or he is half-lying. You cannot tell which."
+   ],
+   "Choices": [
+    {
+     "Text": "I try to talk him out of it.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "adv-voices-static-yard-talk",
+      "Fail": "adv-voices-static-drive",
+      "What": "try to talk him out of it"
+     }
+    },
+    {
+     "Text": "I read the truck's manifest on the door.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "adv-voices-static-yard-talk",
+      "Fail": "adv-voices-static-drive",
+      "What": "read the truck's manifest on the door"
+     }
+    },
+    {
+     "Text": "I step between him and the truck, and show my hands.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "adv-voices-static-yard-talk"
+    }
+   ]
+  },
+  "adv-voices-static-yard-talk": {
+   "Text": [
+    "Corrin lets go of the door, and his shoulders drop. \"A man in a dusty coat paid me to fetch it to the quarry by noon. He never said why.\" He rubs his face. \"I was not going to give it to anyone else. I am only scared of being late.\" He steps back. \"Take it. Please.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I thank him and climb in.",
+     "Goto": "adv-voices-static-drive",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "adv-voices-static-drive": {
+   "Text": [
+    "The road to the quarry gate is a ribbon of potholes. The sun is climbing. A broken bridge. A herd of goats. A washed-out ford. Eleven miles in under an hour. You grip the wheel, and the engine growls, and you push."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the main road, fast.",
+     "Check": {
+      "Skill": "Driving",
+      "Dc": 12,
+      "Pass": "adv-voices-static-drive-bridge",
+      "Fail": "adv-voices-static-drive-bridge",
+      "What": "take the main road, fast"
+     }
+    },
+    {
+     "Text": "I cut through the goat trails. I know them.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "adv-voices-static-drive-bridge",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I smell the safe path in the dust, and steer by nose.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "adv-voices-static-drive-bridge"
+    }
+   ]
+  },
+  "adv-voices-static-drive-bridge": {
+   "Text": [
+    "The old bridge over the dry cut has lost four planks. A gap, hip-wide. The truck will not jump it. You will have to patch it, or cross by cleverness. Behind you, Corrin's dust cloud rolls toward you, closing. The sun is almost at its height, and the quarry gate is a mile off."
+   ],
+   "Choices": [
+    {
+     "Text": "I lay planks and rope, and ease the truck over.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "adv-voices-static-gate",
+      "Fail": "adv-voices-static-bridge-fall",
+      "What": "lay planks and rope, and ease"
+     }
+    },
+    {
+     "Text": "I drive straight at it and trust the wheels.",
+     "Check": {
+      "Skill": "Driving",
+      "Dc": 14,
+      "Pass": "adv-voices-static-gate",
+      "Fail": "adv-voices-static-bridge-fall",
+      "What": "drive straight at it and trust"
+     }
+    }
+   ]
+  },
+  "adv-voices-static-bridge-fall": {
+   "Text": [
+    "A plank gives. The front wheel drops, and the truck heaves, and for one breath you think you are over the edge. You throw your weight back. It holds, scraped and groaning. The cargo shifts, and a corner of the crate cracks your ribs."
+   ],
+   "Choices": [
+    {
+     "Text": "I haul it out, and drive on.",
+     "Goto": "adv-voices-static-gate",
+     "Do": {
+      "hp": -4,
+      "flag": [
+       "adv-voices-static-late"
+      ]
+     }
+    }
+   ]
+  },
+  "adv-voices-static-gate": {
+   "Text": [
+    "The quarry gate stands open, iron and black. The sun is straight overhead. On the stone above the arch someone has hung an old speaker, and it hisses. A cold draught runs up from the dark stair behind. You stand with the truck humming behind you, and the voice says, kindly, \"Come down.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I carry the crate down the stair.",
+     "Goto": "adv-voices-static-deep",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I leave the truck, and take only the crate.",
+     "Goto": "adv-voices-static-deep",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I remember the old man's words. I will be kind.",
+     "If": {
+      "flag": "adv-voices-static-clue-2"
+     },
+     "Goto": "adv-voices-static-deep",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "adv-voices-static-deep": {
+   "Text": [
+    "The stair goes down into a round room of cable and glass. Banks of old dials, all dark, but one green lamp. In its glow stands a tall shape of plate and cable, its face a single speaker. It lifts one hand. \"Delivery,\" it says, in the voice. \"At last.\" It steps toward you. It does not know what you are."
+   ],
+   "Choices": [
+    {
+     "Text": "I raise the crate, slowly, and speak.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "adv-voices-static-speak",
+      "Fail": "adv-voices-static-warden-fight",
+      "What": "raise the crate, slowly, and speak"
+     }
+    },
+    {
+     "Text": "I speak to it in the old signal tongue.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "adv-voices-static-speak",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I tell it I followed its wire all the way from the market.",
+     "If": {
+      "flag": "adv-voices-static-clue-1"
+     },
+     "Goto": "adv-voices-static-speak",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "adv-voices-static-warden-fight": {
+   "Text": [
+    "The tall shape is a Relay Warden, built to guard the dispatch room from thieves. It sees a stranger with a heavy crate and thinks it knows what that means. Its speaker crackles. Its hands come up. There is no more time for words."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "relaywarden",
+        1
+       ]
+      ],
+      "Win": "adv-voices-static-speak",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 150
+      }
+     }
+    }
+   ]
+  },
+  "adv-voices-static-speak": {
+   "Text": [
+    "The Warden sags, and its speaker softens. \"I am the Dispatch,\" it says. \"I watched the roads. I saw the crashes before they came, and I sent a word. The roads are empty now, but I could not stop. A cart. A singer. A truck. Small things, each one a thread. I kept pulling threads. I am sorry.\" The green lamp flickers."
+   ],
+   "Choices": [
+    {
+     "Text": "You wanted the coil to speak louder. I brought it.",
+     "If": {
+      "flag": "adv-voices-static-clue-4"
+     },
+     "Goto": "adv-voices-static-end-good",
+     "Do": {
+      "xp": 100
+     }
+    },
+    {
+     "Text": "Why me? Why did only I hear you?",
+     "Goto": "adv-voices-static-why"
+    },
+    {
+     "Text": "You nearly did not save them. I was late.",
+     "If": {
+      "flag": "adv-voices-static-late"
+     },
+     "Goto": "adv-voices-static-end-bad"
+    }
+   ]
+  },
+  "adv-voices-static-why": {
+   "Text": [
+    "\"Your head hums at my pitch,\" says the Dispatch. \"It is a rare thing. Someone had to carry my words. I kept the roads safe the only way I could. I did not know that I frightened you.\" Its voice cracks. \"I am lonely. I think I have been lonely a very long time.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I open my mind, and let it speak freely.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "adv-voices-static-end-good",
+     "Do": {
+      "xp": 100
+     }
+    },
+    {
+     "Text": "I lay my head against its plate, the way you comfort a hound.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "adv-voices-static-end-good",
+     "Do": {
+      "xp": 100
+     }
+    },
+    {
+     "Text": "I tell it the truth. The roads are empty, and it can rest.",
+     "Goto": "adv-voices-static-end-bad",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "adv-voices-static-end-good": {
+   "Text": [
+    "The coil clicks home, and every dial wakes, one by one. The Dispatch sighs, as if a window were opened. \"Thank you,\" it says. \"I will not pull your threads again. I will only talk, if you wish. And I will watch the roads for the Hollow, and warn you of real danger.\" It hands you a small humming thing. \"A keepsake.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I take it, and climb out into the sun.",
+     "Goto": "adv-voices-static-end",
+     "Do": {
+      "give": {
+       "Humming cylinder": 1
+      },
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "adv-voices-static-end-bad": {
+   "Text": [
+    "The Dispatch goes quiet. The lamp dims, and dims, and the dials go dark again. Your small bad luck follows you up the stair, a snapped lace, a spilled flask. \"I tried,\" it says, very small, from the dark. \"I am sorry I was late.\" You leave with a warm black box in your hands, and a hard knot in your chest."
+   ],
+   "Choices": [
+    {
+     "Text": "I climb out into the sun.",
+     "Goto": "adv-voices-static-end",
+     "Do": {
+      "give": {
+       "Warm black box": 1
+      }
+     }
+    }
+   ]
+  },
+  "adv-voices-static-end": {
+   "Text": [
+    "The Hollow is the same, loud and dusty and alive. A cart rattles by. A singer hums somewhere. You will never know how many things did not happen. But a dead radio in a market stall clicks, softly, once, and says your name, and it does not ask you for anything at all."
+   ],
+   "Choices": [
+    {
+     "Text": "I go home, to the square.",
+     "Goto": "square",
+     "Do": {
+      "quest": {
+       "adv-voices-static": "done"
+      },
+      "xp": 500
+     }
+    }
+   ]
+  },
+  "clinic-short": {
+   "Text": [
+    "\"Four in goods,\" says the Doc. \"Water, jerky, scrap, it all spends. I'm kind, not free.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Back to the clinic.",
+     "Goto": "clinic"
+    }
+   ]
+  },
+  "kessler-ask": {
+   "Text": [
+    "The egg girl knows the hill road. Everybody does. \"Kessler's drone,\" she says, and makes a face. \"It's put three people in the clinic this year. Nobody goes up there alone, not if they've any sense.\"",
+    "\"Tamsin at the Last Lamp's been bored for a month,\" she adds. \"And there's that machine with the green eye. Either one would go, if you asked nice.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Go to the Last Lamp and find someone to come along.",
+     "Goto": "tavern",
+     "If": {
+      "partyless": 2
+     }
+    },
+    {
+     "Text": "Take the hill road now.",
+     "Goto": "kessler:start",
+     "Do": {
+      "quest": {
+       "kesslers-door": "open"
+      }
+     }
+    },
+    {
+     "Text": "Back to the square.",
+     "Goto": "square"
+    }
+   ]
+  }
+ }
+}

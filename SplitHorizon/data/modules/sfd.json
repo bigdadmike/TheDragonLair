@@ -1,0 +1,237 @@
+{
+ "Prefix": "sfd",
+ "Title": "The Inspection",
+ "MinAct": 2,
+ "Entry": "rank:authority>=Known",
+ "EntryRaw": "rank:authority>=Known",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "sfd-c1-s01",
+   "Act": 0,
+   "Module": "sfd",
+   "Title": "Page nine",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "An inspector in Authority grey, walking the seawall with a clipboard in the rain.",
+    "She stops at every third bolt. She is one page short.",
+    "INSPECTOR> Page nine. Bolts 400 to 450.",
+    "INSPECTOR> It blew off at the gate. If it is in the water, I walk it",
+    "INSPECTOR> again. If it is in a pocket, I want to know whose.",
+    "sYn3rgy> A paper log. Blown into a city where everyone keeps copies of everything. Somebody has it."
+   ],
+   "Choices": [
+    {
+     "Text": "Help her find it.",
+     "Next": "sfd-c1-s02",
+     "Effects": {
+      "flags": [
+       "sfd-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Walk it again with her.",
+     "Next": "sfd-c1-s04",
+     "Effects": {
+      "humanity": 1,
+      "xp": 10,
+      "rep": {
+       "authority": 4
+      },
+      "flags": [
+       "sfd-walked-it",
+       "sfd-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "sfd-c1-s02",
+   "Act": 0,
+   "Module": "sfd",
+   "Title": "Pockets",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Page nine is in Tideworks' skiff, drying on the engine cover.",
+    "Scrimshaw found it and read it. Bolts 412 to 419 are marked FAIL.",
+    "SCRIMSHAW> Eight bad bolts in our stretch of wall.",
+    "SCRIMSHAW> She writes it, the Authority files it, nothing moves. We keep the page, they have to come and look."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the page back to her.",
+     "Next": "sfd-c1-s03",
+     "Effects": {
+      "rep": {
+       "washline": -3
+      },
+      "flags": [
+       "sfd-returned"
+      ]
+     }
+    },
+    {
+     "Text": "Leave it with Tideworks. Tell her where it is.",
+     "Next": "sfd-c1-s03",
+     "Effects": {
+      "rep": {
+       "washline": 3
+      },
+      "flags": [
+       "sfd-told-her"
+      ]
+     }
+    },
+    {
+     "Text": "Copy the page to the Commons board, then return it.",
+     "Next": "sfd-c1-s03",
+     "Effects": {
+      "rep": {
+       "commons": 4,
+       "washline": 1
+      },
+      "flags": [
+       "sfd-returned",
+       "sfd-copied"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 31
+  },
+  {
+   "Id": "sfd-c1-s03",
+   "Act": 0,
+   "Module": "sfd",
+   "Title": "Bolt 412",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The inspector reads page nine twice.",
+    "Then she walks to bolt 412 and puts her hand flat on the wall, the way you would on a horse.",
+    "INSPECTOR> Eight. I will file it. Then I will come back Thursday and look at them with somebody",
+    "INSPECTOR> from the Wash standing next to me. That is the only way it moves."
+   ],
+   "Choices": [
+    {
+     "Text": "Say you will be there.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "rep": {
+       "authority": 3,
+       "washline": 2
+      },
+      "flags": [
+       "sfd-done",
+       "sfd-thursday"
+      ]
+     }
+    },
+    {
+     "Text": "Say nothing.",
+     "Next": "",
+     "Effects": {
+      "xp": 10,
+      "rep": {
+       "authority": 2
+      },
+      "flags": [
+       "sfd-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 42
+  },
+  {
+   "Id": "sfd-c1-s04",
+   "Act": 0,
+   "Module": "sfd",
+   "Title": "Walked it",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Fifty bolts in the rain.",
+    "She finds the eight herself. She writes them down on a new page nine and signs it with wet hands.",
+    "sYn3rgy> You walked a wall. I logged every bolt. One of us had the better evening and I am not certain it was me."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 52
+  },
+  {
+   "Id": "sfd-c1-s05",
+   "Act": 0,
+   "Module": "sfd",
+   "Title": "Told her",
+   "Chapter": 0,
+   "Trigger": "flag:sfd-told-her",
+   "Text": [
+    "The inspector goes to the skiff herself.",
+    "She and Scrimshaw talk for eleven minutes in the rain. She leaves with the page and he leaves with a date.",
+    "SCRIMSHAW> Thursday. She is coming to look. Bring a hook."
+   ],
+   "Choices": [
+    {
+     "Text": "Thursday, then.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "rep": {
+       "authority": 2,
+       "washline": 3
+      },
+      "flags": [
+       "sfd-done",
+       "sfd-thursday"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 60
+  }
+ ],
+ "Encounters": [],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

@@ -1,0 +1,174 @@
+{
+ "_about": "Shakespeare, 2026-11-30. Ticker: one line at a time across the foot of the bridge; lines starting {ship}> are the ship and follow her rules (ledger order, entered not judged). The kind 'starfall' is act one's slow drip of the secret: at most one a cycle, never before day 28. Homeworlds: Voice is for the creation screen under Doc's Pitch; FirstDay is one line the ship says in the tutorial's Scene 2, after 'I keep the books'.",
+ "Ticker": {
+  "_fields": "{port} {good} {lots} {days} {sum} {rival} {rivalship} {ship} {faction}. A kind uses only the fields listed for it. One line shows at a time; pick at random within the kind, never the same line twice running.",
+  "wake": {
+   "Fields": [
+    "port",
+    "good",
+    "lots",
+    "rivalship"
+   ],
+   "Lines": [
+    "{port}: {lots} lots of {good} sold in ahead of you, off the {rivalship}.",
+    "The {rivalship} was at {port} two days ago. {good} is down.",
+    "{port} exchange: {good} soft after the {rivalship} unloaded.",
+    "Somebody filled {port} with {good} this week. The flags say the {rivalship}."
+   ]
+  },
+  "bought_out": {
+   "Fields": [
+    "port",
+    "good",
+    "rivalship"
+   ],
+   "Lines": [
+    "{port}: {good} bought out. The {rivalship} cleared the floor.",
+    "No {good} at {port} till the stock comes back. Thank the {rivalship}.",
+    "{port} is short of {good} today. The {rivalship} loaded first."
+   ]
+  },
+  "price_up": {
+   "Fields": [
+    "port",
+    "good"
+   ],
+   "Lines": [
+    "{port} is paying over the plain price for {good}.",
+    "{good} is flying high at {port}.",
+    "Short at {port}: {good}. First hull in gets the price."
+   ]
+  },
+  "price_down": {
+   "Fields": [
+    "port",
+    "good"
+   ],
+   "Lines": [
+    "{good} is cheap at {port} this week.",
+    "{port} has more {good} than it wants.",
+    "Glut at {port}: {good}. Buyers are in no hurry."
+   ]
+  },
+  "due_7": {
+   "Fields": [
+    "sum",
+    "days"
+   ],
+   "Lines": [
+    "{ship}> Payment, {sum}, due in {days} days.",
+    "{ship}> {days} days to the next payment. {sum}."
+   ]
+  },
+  "due_3": {
+   "Fields": [
+    "sum",
+    "days"
+   ],
+   "Lines": [
+    "{ship}> Payment, {sum}, due in {days} days. Cash in hand is below it.",
+    "{ship}> {days} days. {sum}. We do not have it yet."
+   ]
+  },
+  "due_1": {
+   "Fields": [
+    "sum"
+   ],
+   "Lines": [
+    "{ship}> Payment, {sum}, due tomorrow.",
+    "{ship}> Tomorrow. {sum}. Entered as due."
+   ]
+  },
+  "paid": {
+   "Fields": [
+    "sum"
+   ],
+   "Lines": [
+    "{ship}> Payment, {sum}, received. Entered.",
+    "{ship}> Paid. {sum}. The paper is current."
+   ]
+  },
+  "missed": {
+   "Fields": [
+    "sum"
+   ],
+   "Lines": [
+    "{ship}> Payment, {sum}, not received. Entered.",
+    "{ship}> Missed. {sum}. The Trust will write."
+   ]
+  },
+  "rival_near": {
+   "Fields": [
+    "rival",
+    "rivalship",
+    "port"
+   ],
+   "Lines": [
+    "The {rivalship} is berthed at {port}. Captain {rival} is ashore.",
+    "Captain {rival} is in {port}, and has been asking who else is.",
+    "Pad list at {port}: the {rivalship}, in yesterday."
+   ]
+  },
+  "board_new": {
+   "Fields": [
+    "port"
+   ],
+   "Lines": [
+    "New paper on the board at {port}.",
+    "{port}: the board has changed since morning.",
+    "A commission went up at {port} an hour ago."
+   ]
+  },
+  "lane": {
+   "Fields": [
+    "port"
+   ],
+   "Lines": [
+    "Haulers out of {port} report a picket on the lane.",
+    "Two ships overdue at {port}. Nobody is saying pirates yet.",
+    "The lane to {port} was quiet this week. Haulers do not trust it."
+   ]
+  },
+  "news": {
+   "Fields": [
+    "faction"
+   ],
+   "Lines": [
+    "{faction} has raised its berth fees again.",
+    "{faction} is hiring hulls, and not saying what for.",
+    "Talk on the docks: {faction} is short of cash this quarter."
+   ]
+  },
+  "starfall": {
+   "Fields": [],
+   "Lines": [
+    "A hauler in from the edge says she saw a light over the Shoal. Nobody believes haulers.",
+    "Lastlight missed its weekly signal. It has done that before.",
+    "The Trust has sent a second clerk to Anchorhold. They have never sent two.",
+    "Old hands on the dock are talking about back pay again."
+   ]
+  }
+ },
+ "Homeworlds": {
+  "core": {
+   "Voice": "You say please to clerks and mean it as a weapon.",
+   "FirstDay": "{ship}> Homeworld, a core world. The log has you filling in the berth form correctly the first time. Entered as unusual."
+  },
+  "frontier": {
+   "Voice": "You say what a thing costs in days of work, not marks.",
+   "FirstDay": "{ship}> Homeworld, a frontier colony. The log has you checking the tool locker before the cabin."
+  },
+  "orbital": {
+   "Voice": "You listen to a room before you walk into it.",
+   "FirstDay": "{ship}> Homeworld, an orbital habitat. The log has you testing the hatch seal with your hand. It held."
+  },
+  "shipborn": {
+   "Voice": "You call every port ashore, and you never stay the night.",
+   "FirstDay": "{ship}> Homeworld, none. Ship-born. The log has you finding the galley without asking."
+  },
+  "belt": {
+   "Voice": "You count the air before you count the money.",
+   "FirstDay": "{ship}> Homeworld, a belt rock. The log has you reading the air gauge before the fuel gauge."
+  }
+ }
+}

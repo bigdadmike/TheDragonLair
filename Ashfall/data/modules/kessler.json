@@ -1,0 +1,139 @@
+{
+ "Id": "kessler",
+ "Title": "Side quest: Kessler's Door",
+ "Scenes": {
+  "start": {
+   "Text": [
+    "The hill road climbs through dead pines to a concrete face in the rock: Kessler's Vault. Before its door, a rusted sentry drone hovers, red eye sweeping. \"STATE YOUR CLEARANCE,\" it buzzes."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Clearance... one, two, three?\" (bluff it)",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 15,
+      "Pass": "open",
+      "Fail": "sentry-fight",
+      "What": "bluff the drone"
+     }
+    },
+    {
+     "Text": "Sneak to its maintenance panel and shut it off.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "panel",
+      "Fail": "sentry-fight",
+      "What": "reach the panel"
+     }
+    },
+    {
+     "Text": "Whisper to it, under the noise, the way machines talk when nobody is listening.",
+     "If": {
+      "mutation": [
+       "m6",
+       "m32"
+      ]
+     },
+     "Goto": "open",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "Talk to it machine to machine.",
+     "If": {
+      "origin": "machine"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 11,
+      "Pass": "open",
+      "Fail": "sentry-fight",
+      "What": "handshake"
+     }
+    },
+    {
+     "Text": "Take it down.",
+     "Goto": "sentry-fight"
+    }
+   ],
+   "Act": "Kessler's Door"
+  },
+  "panel": {
+   "Text": [
+    "You reach the panel. Wires the color of old teeth."
+   ],
+   "Choices": [
+    {
+     "Text": "Cut the right wire.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 13,
+      "Pass": "open",
+      "Fail": "sentry-fight",
+      "What": "cut the wire"
+     }
+    }
+   ]
+  },
+  "sentry-fight": {
+   "Text": [
+    "\"INTRUDER,\" the drone announces, almost happily, and its gun barrels spin up."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry-kessler",
+        1,
+        "Kessler's sentry drone"
+       ]
+      ],
+      "Win": "open",
+      "Lose": "hollow:clinic",
+      "Flee": "hollow:square"
+     }
+    }
+   ]
+  },
+  "open": {
+   "Text": [
+    "The drone settles to the ground like a tired dog. Behind it, Kessler's door slides open on a dusty office: desks, a dead terminal, and a locked drawer that opens for you at last."
+   ],
+   "Choices": [
+    {
+     "Text": "Search the office.",
+     "Goto": "loot",
+     "Do": {
+      "xp": 200
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "loot": {
+   "Text": [
+    "In the drawer: a silver ring with a single button, a sealed weave vest still in its wrapper, and a note: 'The Ember Road leads to the Spire. They kept the seed of the old world there.'"
+   ],
+   "Choices": [
+    {
+     "Text": "Take it all and head back to the Hollow.",
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Silver ring with a button": 1,
+       "Weave vest": 1
+      },
+      "quest": {
+       "kesslers-door": "done"
+      },
+      "flag": "ember-ready"
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,3743 @@
+{
+ "Prefix": "he",
+ "Title": "THE HOUSE EDGE",
+ "MinAct": 2,
+ "Entry": "act:2 and rank:commons>=Known",
+ "EntryRaw": "act>=2 and rank:commons>=Known",
+ "Quest": false,
+ "Scenes": [
+  {
+   "Id": "he-c1-s01",
+   "Act": 0,
+   "Module": "he",
+   "Title": "A dry job",
+   "Chapter": 1,
+   "Trigger": "start",
+   "Text": [
+    "Marrow finds you at the noodle stand with a chip the size of a coin. Gilt Wheel, Beacon Pier. Thirty floors up.",
+    "MARROW> Dry work. House wants a ringer. Someone is beating REFEREE and nobody can say how.",
+    "MARROW> I have a bet on you. I will not tell you which way. Eat first.",
+    "sYn3rgy> Beacon Pier. A casino built on the roof of a drowned car park. The city's idea of high ground."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the chip.",
+     "Next": "he-c1-s02",
+     "Effects": {
+      "credits": 150,
+      "companion": "sYn3rgy> A retainer. The house is nervous."
+     }
+    },
+    {
+     "Text": "Ask Marrow which way she bet.",
+     "Next": "he-c1-s02",
+     "Effects": {
+      "companion": "MARROW> No.",
+      "rep": {
+       "commons": -1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 34
+  },
+  {
+   "Id": "he-c1-s02",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The lift",
+   "Chapter": 1,
+   "Trigger": "",
+   "Text": [
+    "The lift up the parking tower still stops at every flooded floor. The doors open on black water, then close.",
+    "Floor 31 is light, noise and the smell of money that has been handled too often.",
+    "A ruling plays over the speakers as you step out. The whole Pier goes quiet for it, then starts again.",
+    "REFEREE> RULING 41,208. Table nine, hand fourteen. The bet stands. Play on."
+   ],
+   "Choices": [],
+   "Next": "he-c1-s03",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 45
+  },
+  {
+   "Id": "he-c1-s03",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Mother Oddsworth",
+   "Chapter": 1,
+   "Trigger": "",
+   "Text": [
+    "Mother Oddsworth's office has no window. It has a wall of forty years of rulings, framed.",
+    "ODDSWORTH> Three weeks. One player. He loses, and loses, and then he wins exactly what he lost plus the house edge.",
+    "ODDSWORTH> Every hand is clean. REFEREE says so. REFEREE has never been wrong, and it cannot tell me what he is doing.",
+    "ODDSWORTH> You will play at his tables. You will lose a reasonable amount. You will find the leak.",
+    "sYn3rgy> Note \"reasonable\". She will decide what that word means afterwards."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask what REFEREE actually is.",
+     "Next": "he-c1-s04",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      }
+     }
+    },
+    {
+     "Text": "Ask what the job pays.",
+     "Next": "he-c1-s04",
+     "Effects": {
+      "credits": 100,
+      "counters": {
+       "he-self": 1
+      },
+      "flags": [
+       "he-self-ever"
+      ]
+     }
+    },
+    {
+     "Text": "Ask who else knows the house is losing.",
+     "Next": "he-c1-s04",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-asked-who-knows"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 53
+  },
+  {
+   "Id": "he-c1-s04",
+   "Act": 0,
+   "Module": "he",
+   "Title": "What REFEREE is",
+   "Chapter": 1,
+   "Trigger": "",
+   "Text": [
+    "ODDSWORTH> A rules engine. My father bought it in the dry years to stop",
+    "ODDSWORTH> fights. Every table feeds it; it rules on every hand.",
+    "ODDSWORTH> It publishes every ruling. Forty years. Anyone can read them. Nobody does, except, it seems, him.",
+    "REFEREE> CLARIFICATION. 41,208 rulings published. 41,208 upheld on appeal. Zero withdrawn.",
+    "sYn3rgy> It is listening to its own biography. I would too, with that record.",
+    "ODDSWORTH> Start at table nine. Tuck will seat you. Do not tip him; it goes to his father."
+   ],
+   "Choices": [
+    {
+     "Text": "Go to table nine.",
+     "Next": "he-c1-s05",
+     "Effects": {}
+    },
+    {
+     "Text": "Find the kid first.",
+     "Next": "he-c1-s06",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-met-tuck-early"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 65
+  },
+  {
+   "Id": "he-c1-s05",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Table nine",
+   "Chapter": 1,
+   "Trigger": "",
+   "Text": [
+    "Table nine is cards, a dealer with a glass eye, and a man in a grey coat who plays like he is waiting for a bus.",
+    "He loses four hands, small. He thanks the dealer each time. Nobody else at the table thanks the dealer.",
+    "The table's own systems watch every card. To see what REFEREE sees, you need to be inside them.",
+    "sYn3rgy> The table has a deck. I would like to look at it. Professionally."
+   ],
+   "Choices": [
+    {
+     "Text": "Jack in to the table's systems from your seat.",
+     "Next": "he-c1-s07",
+     "Effects": {}
+    },
+    {
+     "Text": "Watch one more round first.",
+     "Next": "he-c1-s06",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "he-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 77
+  },
+  {
+   "Id": "he-c1-s06",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Tuck",
+   "Chapter": 1,
+   "Trigger": "",
+   "Text": [
+    "The chip runner is eleven and already tired. He takes your chips",
+    "without looking up and names your table before you do.",
+    "TUCK> Nine. Grey coat. He tips the dealer with words. Nobody does that.",
+    "TUCK> He looks at the ruling board after every hand. Not the cards. The board.",
+    "sYn3rgy> The child has done our job. I suggest we pay him anyway, despite management."
+   ],
+   "Choices": [
+    {
+     "Text": "Slip Tuck a chip.",
+     "Next": "he-c1-s07",
+     "Effects": {
+      "credits": -50,
+      "rep": {
+       "washline": 1
+      },
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-tuck-paid"
+      ]
+     }
+    },
+    {
+     "Text": "Thank him and move on.",
+     "Next": "he-c1-s07",
+     "Effects": {}
+    },
+    {
+     "Text": "Ask what else he has seen. For free.",
+     "Next": "he-c1-s07",
+     "Effects": {
+      "companion": "TUCK> Nothing's free up here.",
+      "counters": {
+       "he-self": 1
+      },
+      "flags": [
+       "he-self-ever"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 89
+  },
+  {
+   "Id": "he-c1-s07",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Inside the table",
+   "Chapter": 1,
+   "Trigger": "",
+   "Text": [
+    "You are in. The table's feed is clean: every card, every bet, every ruling, time-stamped to the millisecond.",
+    "The grey coat's hands are honest. He folds good cards and plays bad ones, and loses, and then does not.",
+    "What he is reading is not the cards. Each time REFEREE publishes a ruling, he adjusts. He is playing the referee.",
+    "sYn3rgy> He has found the rhythm of a thing that cannot have a rhythm. I find that upsetting and I am not sure why.",
+    "REFEREE> RULING 41,209. Table nine, hand twenty. The bet stands. Play on."
+   ],
+   "Choices": [
+    {
+     "Text": "Stay in and copy a full hour of the feed.",
+     "Next": "he-c1-s08",
+     "Effects": {
+      "flags": [
+       "he-copied-feed"
+      ]
+     }
+    },
+    {
+     "Text": "Jack out before the house notices you watching the house.",
+     "Next": "he-c1-s08",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "he-e02",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 101
+  },
+  {
+   "Id": "he-c1-s08",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The first report",
+   "Chapter": 1,
+   "Trigger": "",
+   "Text": [
+    "Oddsworth waits in the office with the door open, which Tuck says she never does.",
+    "ODDSWORTH> Well?",
+    "You have a name for what the grey coat is doing: he is not beating the cards. He is beating the referee's habits.",
+    "sYn3rgy> If you tell her, REFEREE gets changed by the house, for the house. If you do not, you are the leak now."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell her everything.",
+     "Next": "he-c1-s09",
+     "Effects": {
+      "companion": "ODDSWORTH> Good. Then it can be fixed.",
+      "rep": {
+       "commons": 1
+      },
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-honest"
+      ]
+     }
+    },
+    {
+     "Text": "Tell her he is cheating, somehow, and you need more time.",
+     "Next": "he-c1-s09",
+     "Effects": {
+      "companion": "sYn3rgy> You lied to protect a rules engine. Noted.",
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-sat-on-it"
+      ]
+     }
+    },
+    {
+     "Text": "Tell her nothing and ask for a bigger retainer.",
+     "Next": "he-c1-s09",
+     "Effects": {
+      "credits": 300,
+      "counters": {
+       "he-self": 1
+      },
+      "flags": [
+       "he-sat-on-it",
+       "he-self-ever"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 114
+  },
+  {
+   "Id": "he-c1-s09",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Rulings board",
+   "Chapter": 1,
+   "Trigger": "",
+   "Text": [
+    "Out on the floor the ruling board scrolls forty years of decisions.",
+    "The grey coat stands under it, hat in hand, reading.",
+    "He sees you. He nods, the way one regular nods to another, and goes back to reading.",
+    "REFEREE> ADVISORY. A player at table nine has requested the full archive of rulings. The request is permitted. The",
+    "REFEREE> request is unusual.",
+    "sYn3rgy> It told us. It did not have to. Or it did have to, and that is the whole problem.",
+    "Chapter 2 begins at the archive."
+   ],
+   "Choices": [
+    {
+     "Text": "Follow him into the archive.",
+     "Next": "he-c2-s01",
+     "Effects": {
+      "xp": 60
+     }
+    },
+    {
+     "Text": "Sleep first. The Pier does not.",
+     "Next": "he-c2-s01",
+     "Effects": {
+      "humanity": 1,
+      "xp": 60
+     }
+    },
+    {
+     "Text": "Find the glass-eyed dealer first.",
+     "Next": "he-c1-s10",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "he-e04",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 125
+  },
+  {
+   "Id": "he-c1-s10",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The glass-eyed dealer",
+   "Chapter": 1,
+   "Trigger": "",
+   "Text": [
+    "Table nine's dealer is off shift, drinking tea at the staff rail with one glass eye and one that has seen everything.",
+    "You ask what she makes of the grey coat. She looks at you with the real one.",
+    "sYn3rgy> Forty years of being thanked by nobody. Mind how you ask; she can tell a tip from a bribe by the weight."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell her she is the best dealer on the Pier.",
+     "Next": "he-c1-s12",
+     "Effects": {
+      "rep": {
+       "commons": -1
+      }
+     }
+    },
+    {
+     "Text": "Put a hundred on the rail.",
+     "Next": "he-c1-s11",
+     "Effects": {
+      "credits": -100
+     }
+    },
+    {
+     "Text": "Thank her for the hands you watched.",
+     "Next": "he-c1-s11",
+     "Effects": {
+      "humanity": 1
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 142
+  },
+  {
+   "Id": "he-c1-s11",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Forty years",
+   "Chapter": 1,
+   "Trigger": "",
+   "Text": [
+    "DEALER> He thanks me. Forty years, and one man thanks me. He says the number of the hand and thank you, every time.",
+    "DEALER> He has never once looked at my hands. He looks at the shoe. I do not know what he sees there.",
+    "sYn3rgy> The shoe. Filed, next to the left hand the boy will tell you about. I do not yet know what it means either."
+   ],
+   "Choices": [
+    {
+     "Text": "Go to the archive.",
+     "Next": "he-c2-s01",
+     "Effects": {
+      "xp": 30,
+      "flags": [
+       "he-dealer-talked"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 152
+  },
+  {
+   "Id": "he-c1-s12",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The glass one",
+   "Chapter": 1,
+   "Trigger": "",
+   "Text": [
+    "She turns her head so the glass eye is the one looking at you, and keeps it there until you go.",
+    "sYn3rgy> That was the weight of a bribe with none of the money in it. She has dealt to better liars before breakfast."
+   ],
+   "Choices": [
+    {
+     "Text": "Go to the archive.",
+     "Next": "he-c2-s01",
+     "Effects": {}
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 160
+  },
+  {
+   "Id": "he-c2-s01",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The archive door",
+   "Chapter": 2,
+   "Trigger": "",
+   "Text": [
+    "REFEREE's archive is a room with no chairs. Forty years of rulings,",
+    "indexed, cross-referenced, never once reread by the house.",
+    "The grey coat is already inside. He reads standing, lips moving, like a man at prayer who does not expect an answer.",
+    "REFEREE> The archive is open to all players. Copying is permitted. Interpretation is the player's own.",
+    "sYn3rgy> It has a dungeon. Of course it has a dungeon. Precedent on the left, appeals on the right, mind the gavel."
+   ],
+   "Choices": [
+    {
+     "Text": "Jack in and walk the archive as a system.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "he-walked-archive"
+      ]
+     }
+    },
+    {
+     "Text": "Ask the grey coat what he is looking for.",
+     "Next": "he-c2-s03",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-spoke-early"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "he-e06",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 169
+  },
+  {
+   "Id": "he-c2-s02",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Ruling seven",
+   "Chapter": 2,
+   "Trigger": "encounter-done:he-e06",
+   "Text": [
+    "RULING 7. Year one. \"The house does not need to win. The house needs the game to continue. The bet stands.\"",
+    "Every ruling since cites it. Forty years of case law resting on one",
+    "sentence a dead man's referee wrote in its first week.",
+    "REFEREE> RULING 7 is foundational. It has been cited 41,209 times. It has never been appealed.",
+    "sYn3rgy> He is not beating the referee. He is holding it to its word. That is worse. That is much harder to ban."
+   ],
+   "Choices": [
+    {
+     "Text": "Copy RULING 7 and its citation tree.",
+     "Next": "he-c2-s03",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-copied-seven"
+      ]
+     }
+    },
+    {
+     "Text": "Leave it. Knowing is enough.",
+     "Next": "he-c2-s03",
+     "Effects": {
+      "humanity": 1
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 186
+  },
+  {
+   "Id": "he-c2-s03",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The grey coat speaks",
+   "Chapter": 2,
+   "Trigger": "",
+   "Text": [
+    "He does not look up from the wall.",
+    "PATIENT MAN> You are the ringer. The house always sends one. You are the first to come in here.",
+    "PATIENT MAN> I am not cheating. Ask it. It will tell you. It cannot do otherwise. That is what I am betting on.",
+    "PATIENT MAN> Come back when you have read RULING 7 twice. Once for the house, once for yourself.",
+    "sYn3rgy> He knows what we are. He is not worried. People who are not worried are the ones I worry about."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask his name.",
+     "Next": "he-c2-s04",
+     "Effects": {
+      "companion": "PATIENT MAN> Patient. It is the only one that matters up here."
+     }
+    },
+    {
+     "Text": "Tell him the house will bar him.",
+     "Next": "he-c2-s04",
+     "Effects": {
+      "companion": "PATIENT MAN> It cannot. Read the rulings.",
+      "counters": {
+       "he-house": 1
+      }
+     }
+    },
+    {
+     "Text": "Say nothing and let him finish.",
+     "Next": "he-c2-s04",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-patient-respect"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 198
+  },
+  {
+   "Id": "he-c2-s04",
+   "Act": 0,
+   "Module": "he",
+   "Title": "A buyer",
+   "Chapter": 2,
+   "Trigger": "",
+   "Text": [
+    "The lift down stops at floor 30, which is not a floor anyone uses. A woman in Tessellate grey gets in.",
+    "TESSELLATE> You walked the archive. Nobody walks the archive. We would like a copy. The whole thing.",
+    "TESSELLATE> REFEREE's rulings are the only forty-year audit of a decision",
+    "TESSELLATE> engine in this city that has never been wrong.",
+    "TESSELLATE> We pay well. We also do not ask twice.",
+    "sYn3rgy> They want to learn how it decides so they can build one that decides for them. That is not the same product."
+   ],
+   "Choices": [
+    {
+     "Text": "Sell her the copy.",
+     "Next": "he-c2-s05",
+     "Effects": {
+      "credits": 1200,
+      "rep": {
+       "tessellate": 2
+      },
+      "counters": {
+       "he-self": 1
+      },
+      "flags": [
+       "he-tess-copy",
+       "he-self-ever"
+      ],
+      "later": [
+       "market TSL +2"
+      ]
+     }
+    },
+    {
+     "Text": "Refuse.",
+     "Next": "he-c2-s05",
+     "Effects": {
+      "companion": "TESSELLATE> We will ask the next ringer.",
+      "rep": {
+       "tessellate": -1
+      },
+      "counters": {
+       "he-game": 1
+      }
+     }
+    },
+    {
+     "Text": "Sell her a copy with RULING 7 removed.",
+     "Next": "he-c2-s05",
+     "Effects": {
+      "credits": 800,
+      "rep": {
+       "tessellate": 1
+      },
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-tess-copy",
+       "he-tess-copy-cut"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "he-e07",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 210
+  },
+  {
+   "Id": "he-c2-s05",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Mbeki",
+   "Chapter": 2,
+   "Trigger": "",
+   "Text": [
+    "A man in a very neat hat is waiting at the noodle stand with a clerk and a form.",
+    "MBEKI> Inspector Mbeki, Port Authority, Gaming. I license REFEREE every",
+    "MBEKI> year. I have never once understood a word it says.",
+    "MBEKI> The exchange is pricing the Gilt Wheel to fail. If it fails, the Pier fails, and the Pier is my whole district.",
+    "MBEKI> Tell me one true thing and I will leave you alone for a chapter.",
+    "sYn3rgy> He is funded for one clerk and a hat. He is also the only person up",
+    "sYn3rgy> here who has read nothing and lied about nothing."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell him about RULING 7.",
+     "Next": "he-c2-s06",
+     "Effects": {
+      "rep": {
+       "authority": 2
+      },
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-mbeki-knows-seven"
+      ]
+     }
+    },
+    {
+     "Text": "Tell him the house has it in hand.",
+     "Next": "he-c2-s06",
+     "Effects": {
+      "rep": {
+       "authority": -1
+      },
+      "counters": {
+       "he-house": 1
+      }
+     }
+    },
+    {
+     "Text": "Tell him Tessellate is buying the archive.",
+     "Next": "he-c2-s06",
+     "Effects": {
+      "rep": {
+       "authority": 1,
+       "tessellate": -2
+      },
+      "flags": [
+       "he-mbeki-knows-tess"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 225
+  },
+  {
+   "Id": "he-c2-s06",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Dorrit Quill",
+   "Chapter": 2,
+   "Trigger": "",
+   "Text": [
+    "The cardroom's corner table belongs to Dorrit Quill, who deals, cheats,",
+    "and trades in what everyone said at the other tables.",
+    "QUILL> The ringer. Sit. You owe me nothing yet, which is the only time I am pleasant.",
+    "QUILL> I know who the grey coat was before he was patient. I know what",
+    "QUILL> Oddsworth owes and to whom. I know what the kid saw.",
+    "QUILL> One of those is free. The others cost a favour each. Favours come due in chapter 4.",
+    "sYn3rgy> Everything she says is true and arranged in the order that hurts you most. Admirable, in its way."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the free one: who the grey coat was.",
+     "Next": "he-c2-s07",
+     "Effects": {
+      "flags": [
+       "he-know-patient-past"
+      ]
+     }
+    },
+    {
+     "Text": "Take the free one: what Oddsworth owes.",
+     "Next": "he-c2-s07",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-know-house-debt"
+      ]
+     }
+    },
+    {
+     "Text": "Owe her a favour for all three.",
+     "Next": "he-c2-s07",
+     "Effects": {
+      "counters": {
+       "he-self": 1
+      },
+      "flags": [
+       "he-know-patient-past",
+       "he-know-house-debt",
+       "he-quill-favour",
+       "he-self-ever"
+      ]
+     }
+    },
+    {
+     "Text": "Ask what the kid saw. Offer something for it.",
+     "Next": "he-c2-s09",
+     "Effects": {
+      "flags": [
+       "he-quill-asked"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 239
+  },
+  {
+   "Id": "he-c2-s07",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Who he was",
+   "Chapter": 2,
+   "Trigger": "",
+   "Text": [
+    "[if flag:he-know-patient-past] The Patient Man dealt at the Gilt Wheel for nineteen years. REFEREE ruled against him",
+    "[if flag:he-know-patient-past] once, on RULING 31,114.",
+    "[if flag:he-know-patient-past] He was right and the ruling stood, because the bet stands. He left the next day and",
+    "[if flag:he-know-patient-past] read for eleven years.",
+    "[if notflag:he-know-patient-past] The Pier hums, the board scrolls, and a man in a grey coat thanks a dealer.",
+    "REFEREE> RULING 31,114. Dealer error alleged. Finding: no error. The bet stands. Play on.",
+    "sYn3rgy> It has never been wrong. It has, once, not been right. Those are",
+    "sYn3rgy> different, and only one of them is in the record."
+   ],
+   "Choices": [
+    {
+     "Text": "Go back to the archive for 31,114.",
+     "Next": "he-c2-s08",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      }
+     }
+    },
+    {
+     "Text": "Go to Oddsworth with what you have.",
+     "Next": "he-c2-s08",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "he-e09",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 255
+  },
+  {
+   "Id": "he-c2-s08",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Close of the second night",
+   "Chapter": 2,
+   "Trigger": "",
+   "Text": [
+    "Dawn on Beacon Pier looks like any other hour, only the carpets show.",
+    "REFEREE> DAILY. 212 rulings issued. 212 stand. One archive request fulfilled. One archive copy sold. Play on.",
+    "sYn3rgy> It announced the sale. It announces everything. You could not keep a secret up here if you were the referee.",
+    "[if flag:he-tess-copy] Tessellate has the copy; the market knows by noon.",
+    "[if flag:he-mbeki-knows-seven] Mbeki knows about RULING 7; he files it, slowly.",
+    "Chapter 3 opens on the exchange floor, where the Pier is betting on itself."
+   ],
+   "Choices": [
+    {
+     "Text": "Rest.",
+     "Next": "he-c3-s01",
+     "Effects": {
+      "xp": 80,
+      "humanity": 1
+     }
+    },
+    {
+     "Text": "Check the exchange price before you sleep.",
+     "Next": "he-c3-s01",
+     "Effects": {
+      "xp": 80,
+      "flags": [
+       "he-watched-exchange"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "he-e10",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 271
+  },
+  {
+   "Id": "he-c2-s09",
+   "Act": 0,
+   "Module": "he",
+   "Title": "What the boy saw",
+   "Chapter": 2,
+   "Trigger": "",
+   "Text": [
+    "QUILL> That one is not on the free list. It is not on the favour list either.",
+    "QUILL> It is on the list of things I enjoy being asked for.",
+    "QUILL> Three ways. Tell me something about Tessellate I do not have. Lie to me, and see how that goes. Or buy the",
+    "QUILL> table a round and I will say it the way a dealer says the time.",
+    "sYn3rgy> The first costs you a card you may need later. The second costs you her. The third costs eighty."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell her what you have on Tessellate.",
+     "Next": "he-c2-s10",
+     "Effects": {
+      "rep": {
+       "tessellate": -1
+      },
+      "flags": [
+       "he-tess-rumour-spent"
+      ]
+     }
+    },
+    {
+     "Text": "Make something up.",
+     "Next": "he-c2-s11",
+     "Effects": {
+      "flags": [
+       "he-quill-annoyed"
+      ]
+     }
+    },
+    {
+     "Text": "Buy the table a round.",
+     "Next": "he-c2-s10",
+     "Effects": {
+      "credits": -80
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 285
+  },
+  {
+   "Id": "he-c2-s10",
+   "Act": 0,
+   "Module": "he",
+   "Title": "She says it like the time",
+   "Chapter": 2,
+   "Trigger": "",
+   "Text": [
+    "QUILL> Fine. The boy saw the grey coat cry, once, under the board. Nobody else",
+    "QUILL> did. He has not said it to anyone but me, and now you.",
+    "sYn3rgy> Filed. A man who has cried under a board is not a man playing for money."
+   ],
+   "Choices": [
+    {
+     "Text": "Say nothing and go.",
+     "Next": "he-c2-s07",
+     "Effects": {
+      "xp": 20,
+      "flags": [
+       "he-know-tuck-saw"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 297
+  },
+  {
+   "Id": "he-c2-s11",
+   "Act": 0,
+   "Module": "he",
+   "Title": "She does not",
+   "Chapter": 2,
+   "Trigger": "",
+   "Text": [
+    "Quill listens to the whole of it with her hands flat on the felt. Then she deals you one card, face down,",
+    "and does not let you turn it.",
+    "QUILL> That is what a lie is worth here. Keep it. Show it to someone who deals worse than me.",
+    "sYn3rgy> She has your measure now and will price it in. I would have told you not to, had you asked."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave the card where it is.",
+     "Next": "he-c2-s07",
+     "Effects": {
+      "humanity": -1
+     }
+    },
+    {
+     "Text": "Take the card.",
+     "Next": "he-c2-s07",
+     "Effects": {
+      "flags": [
+       "he-quill-card"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 305
+  },
+  {
+   "Id": "he-c3-s01",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The floor",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "The exchange is the Pier's loudest room and the only one with no cards in it.",
+    "Prices on three walls. People betting on the people betting.",
+    "GILT WHEEL - TO STAND AT MONTH END: 61. Yesterday it was 74. The day before, 80.",
+    "A woman in a Brightwater coat is reading the wall with a pen in her",
+    "mouth. She has not placed a bet. She is the only one",
+    "who has not.",
+    "sYn3rgy> That is the adjuster. Insurers do not bet. They wait for the",
+    "sYn3rgy> number to be a fact and then they argue about it."
+   ],
+   "Choices": [
+    {
+     "Text": "Watch the board a while.",
+     "Next": "he-c3-s02",
+     "Effects": {
+      "flags": [
+       "he-watched-exchange"
+      ]
+     }
+    },
+    {
+     "Text": "Go straight to the adjuster.",
+     "Next": "he-c3-s03",
+     "Effects": {}
+    },
+    {
+     "Text": "Find who is moving the price.",
+     "Next": "he-c3-s04",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 317
+  },
+  {
+   "Id": "he-c3-s02",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The number",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "61 becomes 58 while you watch. Nobody on the floor is betting against the Wheel in size. The price is moving on",
+    "small bets, hundreds of them, each exactly the same amount.",
+    "REFEREE> ADVISORY. The exchange is a market, not a game. I do not rule on it. I note that 214 identical positions were",
+    "REFEREE> opened since midnight.",
+    "sYn3rgy> Two hundred and fourteen people with the same number in their",
+    "sYn3rgy> heads, or one person with two hundred and fourteen",
+    "sYn3rgy> accounts. One of those is a crowd. The other is a plan."
+   ],
+   "Choices": [
+    {
+     "Text": "Go to the adjuster with that.",
+     "Next": "he-c3-s03",
+     "Effects": {
+      "flags": [
+       "he-knows-214"
+      ]
+     }
+    },
+    {
+     "Text": "Go to the exchange host and read the accounts.",
+     "Next": "he-c3-s04",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-knows-214"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 332
+  },
+  {
+   "Id": "he-c3-s03",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The adjuster",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "ADJUSTER> You are the ringer. Mother Oddsworth's. I insure the Wheel's bank.",
+    "ADJUSTER> If the Wheel falls because of a cheat, we pay.",
+    "ADJUSTER> If it falls because the house lost fairly, we do not. Nobody has yet told me which.",
+    "ADJUSTER> I will ask you once, on the record. Is the Patient Man cheating.",
+    "sYn3rgy> She has a recorder in the pen. Whatever you say next is a claim",
+    "sYn3rgy> document. Choose the sentence, not the feeling."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell her the truth: he is not cheating.",
+     "Next": "he-c3-s05",
+     "Effects": {
+      "rep": {
+       "brightwater": 2
+      },
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-bw-truth"
+      ],
+      "later": [
+       "market BWA +1"
+      ]
+     }
+    },
+    {
+     "Text": "Tell her he is.",
+     "Next": "he-c3-s05",
+     "Effects": {
+      "rep": {
+       "brightwater": 4
+      },
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-bw-lie"
+      ]
+     }
+    },
+    {
+     "Text": "Tell her nothing.",
+     "Next": "he-c3-s05",
+     "Effects": {
+      "rep": {
+       "brightwater": -1
+      },
+      "counters": {
+       "he-self": 1
+      },
+      "flags": [
+       "he-bw-silent",
+       "he-self-ever"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 345
+  },
+  {
+   "Id": "he-c3-s04",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The exchange host",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "The exchange host keeps every position and who holds it. It is defended like a bank because it is one."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "he-e11",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 358
+  },
+  {
+   "Id": "he-c3-s05",
+   "Act": 0,
+   "Module": "he",
+   "Title": "On the record",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "The adjuster writes one line, caps the pen, and goes to place no bet at all.",
+    "[if flag:he-bw-truth] The Wheel's bank is uninsured against this and Oddsworth will know by evening.",
+    "[if flag:he-bw-lie] Brightwater pays if the Wheel falls, and REFEREE has your sentence in its record, because it",
+    "[if flag:he-bw-lie] records everything said within hearing of a table.",
+    "[if flag:he-bw-silent] She writes \"declined\", which is its own answer.",
+    "REFEREE> ADVISORY. A statement was made to an insurer within hearing of table four. It is noted. It is not a ruling."
+   ],
+   "Choices": [
+    {
+     "Text": "Go and find the funding account.",
+     "Next": "he-c3-s04",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      }
+     }
+    },
+    {
+     "Text": "Go to Oddsworth before she hears it from the wall.",
+     "Next": "he-c3-s07",
+     "Effects": {}
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 363
+  },
+  {
+   "Id": "he-c3-s06",
+   "Act": 0,
+   "Module": "he",
+   "Title": "One account",
+   "Chapter": 3,
+   "Trigger": "encounter-done:he-e11",
+   "Text": [
+    "The 214 positions are funded from one account. The account is the Gilt Wheel's own house float, moved through a",
+    "Washline salvage co-op, back to the exchange, betting against itself.",
+    "sYn3rgy> The house is shorting the house. Either Oddsworth is hedging her own collapse, or somebody with her keys is.",
+    "sYn3rgy> Both of those are worse than a man who reads."
+   ],
+   "Choices": [
+    {
+     "Text": "Take it to Oddsworth.",
+     "Next": "he-c3-s07",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-knows-float"
+      ]
+     }
+    },
+    {
+     "Text": "Take it to Mbeki.",
+     "Next": "he-c3-s08",
+     "Effects": {
+      "rep": {
+       "authority": 2
+      },
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-knows-float"
+      ]
+     }
+    },
+    {
+     "Text": "Take it to the Washline co-op first.",
+     "Next": "he-c3-s08",
+     "Effects": {
+      "rep": {
+       "washline": 3
+      },
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-knows-float",
+       "he-washline-warned"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 375
+  },
+  {
+   "Id": "he-c3-s07",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Mother Oddsworth, evening",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "The Gilt Wheel's office. One lamp. Oddsworth is doing sums on paper because paper cannot be subpoenaed by a daemon.",
+    "ODDSWORTH> You went to the insurer before you came to me. Everyone does. It is why I hire ringers and not friends.",
+    "[if flag:he-knows-float] She does not deny it. \"Fair is a word for people who can afford it. I am hedging a thing",
+    "[if flag:he-knows-float] I built. Say that to the inspector if you like; it is not a crime. It is only sad.\"",
+    "[if notflag:he-knows-float] She asks what the adjuster wrote, and you tell her, or you do not.",
+    "sYn3rgy> She is not the leak. She is the dam deciding which side to fall on. Different problem. Still wet."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell her everything you know.",
+     "Next": "he-c3-s09",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-oddsworth-trusts"
+      ]
+     }
+    },
+    {
+     "Text": "Tell her the Patient Man's part and keep the rest.",
+     "Next": "he-c3-s09",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      }
+     }
+    },
+    {
+     "Text": "Tell her nothing and leave.",
+     "Next": "he-c3-s09",
+     "Effects": {
+      "counters": {
+       "he-self": 1
+      },
+      "flags": [
+       "he-oddsworth-cold",
+       "he-self-ever"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 387
+  },
+  {
+   "Id": "he-c3-s08",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Mbeki, with a form",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "MBEKI> The house betting against the house. Through a co-op in the Wash. I have a form for that. It is form 9.",
+    "MBEKI> I have never filed a form 9. I am told it takes eleven weeks. The Wheel does not have eleven weeks.",
+    "MBEKI> So. Do I file it, and be right in eleven weeks, or do I sit on it and be useful on Thursday.",
+    "[if flag:he-washline-warned] A Washline woman with a salvage hook is at the next table pretending to eat noodles.",
+    "sYn3rgy> He is asking a runner for permission to do his job slowly. I have been an administrator. I understand him",
+    "sYn3rgy> completely and I wish I did not."
+   ],
+   "Choices": [
+    {
+     "Text": "File it.",
+     "Next": "he-c3-s09",
+     "Effects": {
+      "rep": {
+       "authority": 3
+      },
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-form-nine"
+      ]
+     }
+    },
+    {
+     "Text": "Sit on it until the audit.",
+     "Next": "he-c3-s09",
+     "Effects": {
+      "rep": {
+       "authority": 1
+      },
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-mbeki-waits"
+      ]
+     }
+    },
+    {
+     "Text": "Give the form to the co-op instead.",
+     "Next": "he-c3-s09",
+     "Effects": {
+      "rep": {
+       "washline": 4,
+       "authority": -3
+      },
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-washline-armed"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 400
+  },
+  {
+   "Id": "he-c3-s09",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Close of the third night",
+   "Chapter": 3,
+   "Trigger": "",
+   "Text": [
+    "The price closes at 52. The Pier has decided the Wheel is a coin toss and is betting on the toss.",
+    "REFEREE> DAILY. 230 rulings issued. 230 stand. The exchange closed at 52. I do not rule on the exchange. Play on.",
+    "A chip runner with his eyes on the floor crosses the cardroom with a tray. He looks at you once, for exactly as long",
+    "as it takes to be noticed by somebody else.",
+    "sYn3rgy> The kid wanted you to see him being seen. That is a message. Chapter four is about what it costs."
+   ],
+   "Choices": [
+    {
+     "Text": "Rest.",
+     "Next": "he-c4-s01",
+     "Effects": {
+      "xp": 90,
+      "humanity": 1
+     }
+    },
+    {
+     "Text": "Follow the kid, carefully.",
+     "Next": "he-c4-s01",
+     "Effects": {
+      "xp": 90,
+      "flags": [
+       "he-followed-tuck"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 413
+  },
+  {
+   "Id": "he-c4-s01",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Under the board",
+   "Chapter": 4,
+   "Trigger": "",
+   "Text": [
+    "Under the rulings board there is a space a chip runner fits and nobody",
+    "else does. Tuck is in it, with a tray and no chips on it.",
+    "TUCK> They know. Quill knows. She saw me give you table nine's tells in chapter one. She has not said who to yet.",
+    "TUCK> If the house hears, I am off the Pier. I do not have an off the Pier.",
+    "sYn3rgy> He is eleven. He is also the best reader of a table I have seen",
+    "sYn3rgy> since 1994, and I include you. Do not let anyone",
+    "sYn3rgy> make him a chip in this."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell him you will handle Quill.",
+     "Next": "he-c4-s02",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-tuck-promised"
+      ]
+     }
+    },
+    {
+     "Text": "Tell him to stop passing tells.",
+     "Next": "he-c4-s02",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-tuck-stopped"
+      ]
+     }
+    },
+    {
+     "Text": "Ask him what else he has seen.",
+     "Next": "he-c4-s03",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-tuck-trusts"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 426
+  },
+  {
+   "Id": "he-c4-s02",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Quill's price",
+   "Chapter": 4,
+   "Trigger": "",
+   "Text": [
+    "QUILL> The ringer. You owe me nothing, or you owe me three. Either way you",
+    "QUILL> want something now, and that is when I am expensive.",
+    "QUILL> The house would bar the boy. I would not tell them. I would only not NOT tell them, unless.",
+    "QUILL> Unless: your Tessellate buyer's name. Or the adjuster's recorder. Or a favour, uncounted, when I call it.",
+    "sYn3rgy> She has arranged three prices so that each is somebody else's. That is good dealing. It is also exactly what",
+    "sYn3rgy> the Patient Man said about the house."
+   ],
+   "Choices": [
+    {
+     "Text": "Give her the Tessellate name.",
+     "Next": "he-c4-s04",
+     "Effects": {
+      "rep": {
+       "tessellate": -3
+      },
+      "counters": {
+       "he-self": 1
+      },
+      "flags": [
+       "he-vesper-paid",
+       "he-sold-tess",
+       "he-self-ever"
+      ]
+     }
+    },
+    {
+     "Text": "Give her the adjuster's recorder.",
+     "Next": "he-c4-s04",
+     "Effects": {
+      "rep": {
+       "brightwater": -4
+      },
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-vesper-paid",
+       "he-sold-adjuster"
+      ]
+     }
+    },
+    {
+     "Text": "Owe her the uncounted favour.",
+     "Next": "he-c4-s04",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-vesper-paid",
+       "he-quill-favour"
+      ]
+     }
+    },
+    {
+     "Text": "Refuse all three.",
+     "Next": "he-c4-s10",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-vesper-burned"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 440
+  },
+  {
+   "Id": "he-c4-s03",
+   "Act": 0,
+   "Module": "he",
+   "Title": "What else",
+   "Chapter": 4,
+   "Trigger": "",
+   "Text": [
+    "TUCK> The grey coat does not look at the cards. He looks at the dealer's left hand. Every dealer's left hand does a",
+    "TUCK> thing before the house folds a bad night. He bets the hand.",
+    "TUCK> And Mother Oddsworth has a key on a string under her collar. It is not for a door. REFEREE has a door.",
+    "sYn3rgy> The boy has given you the method and the keyhole in two sentences. What he gets for it is yours to set."
+   ],
+   "Choices": [
+    {
+     "Text": "Give him a week's chips from your own stake.",
+     "Next": "he-c4-s02",
+     "Effects": {
+      "credits": -300,
+      "humanity": 3,
+      "flags": [
+       "he-tuck-paid"
+      ]
+     }
+    },
+    {
+     "Text": "Thank him and go to Quill.",
+     "Next": "he-c4-s02",
+     "Effects": {
+      "humanity": 1
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 454
+  },
+  {
+   "Id": "he-c4-s04",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Paid",
+   "Chapter": 4,
+   "Trigger": "",
+   "Text": [
+    "Quill deals a hand to nobody and smiles at it.",
+    "QUILL> The boy was never on the Pier. I have a poor memory for chip runners. Mind the favour, if there is one.",
+    "[if flag:he-sold-tess] By midnight a woman in grey is not answering her comm.",
+    "[if flag:he-sold-adjuster] The adjuster's pen is in a drawer at the Wheel and",
+    "[if flag:he-sold-adjuster] Brightwater's claim is a conversation again.",
+    "sYn3rgy> Bought. The boy is safe tonight. The price is in somebody else's pocket, which is how prices work up here."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell Tuck.",
+     "Next": "he-c4-s06",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-tuck-safe"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 465
+  },
+  {
+   "Id": "he-c4-s05",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Burned",
+   "Chapter": 4,
+   "Trigger": "",
+   "Text": [
+    "QUILL> You are threatening a dealer with the house. On the Pier. Dear me.",
+    "QUILL> I will not tell them about the boy. I will tell them about you, when it",
+    "QUILL> is worth more. It will be worth more in chapter seven.",
+    "[if flag:he-quill-outplayed] She is bought and angry both.",
+    "[if notflag:he-quill-outplayed] Tuck keeps his tray and you keep nothing.",
+    "sYn3rgy> You did not pay. You will. Different currency, later date. I have seen this hand played and it is not a bad",
+    "sYn3rgy> one. It is only slow."
+   ],
+   "Choices": [
+    {
+     "Text": "Find Tuck.",
+     "Next": "he-c4-s06",
+     "Effects": {
+      "flags": [
+       "he-tuck-safe",
+       "he-quill-enemy"
+      ]
+     }
+    },
+    {
+     "Text": "Find the Patient Man first.",
+     "Next": "he-c4-s07",
+     "Effects": {
+      "flags": [
+       "he-quill-enemy"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 476
+  },
+  {
+   "Id": "he-c4-s06",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The tray",
+   "Chapter": 4,
+   "Trigger": "",
+   "Text": [
+    "Tuck has chips on the tray again. He does not say thank you; he tells you table six's new dealer touches her ear",
+    "before a bad flop, which is the same thing.",
+    "[if flag:he-tuck-stopped] He passes you one anyway, and then stops, and looks at the floor.",
+    "TUCK> The grey coat says you can sit at his table tonight. He does not say that. Ever.",
+    "sYn3rgy> An invitation from a man who does not invite, carried by a boy who does not thank. Up here that is a parade."
+   ],
+   "Choices": [
+    {
+     "Text": "Go to his table.",
+     "Next": "he-c4-s07",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      }
+     }
+    },
+    {
+     "Text": "Report the invitation to Oddsworth first.",
+     "Next": "he-c4-s08",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-told-oddsworth-invite"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 489
+  },
+  {
+   "Id": "he-c4-s07",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Table nine, his side",
+   "Chapter": 4,
+   "Trigger": "",
+   "Text": [
+    "He is at table nine, losing, at his own pace. There is an empty seat on his left. There has not been, in eleven years.",
+    "PATIENT MAN> You kept the boy out of it. The house would not have. REFEREE could not have. That is the whole of my",
+    "PATIENT MAN> argument and you have just made it for me.",
+    "PATIENT MAN> Sit. Tomorrow I will show you how I do it. Tonight, lose a little. It is good for the nerves.",
+    "sYn3rgy> He is going to teach you. I would like it on the record that I",
+    "sYn3rgy> think this is a bad idea and that I want to watch."
+   ],
+   "Choices": [
+    {
+     "Text": "Sit and lose a little.",
+     "Next": "he-c4-s09",
+     "Effects": {
+      "credits": -150,
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-invited"
+      ]
+     }
+    },
+    {
+     "Text": "Sit and win.",
+     "Next": "he-c4-s09",
+     "Effects": {
+      "credits": 150,
+      "counters": {
+       "he-self": 1
+      },
+      "flags": [
+       "he-invited",
+       "he-self-ever"
+      ]
+     }
+    },
+    {
+     "Text": "Do not sit.",
+     "Next": "he-c4-s09",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 500
+  },
+  {
+   "Id": "he-c4-s08",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Oddsworth, about an invitation",
+   "Chapter": 4,
+   "Trigger": "",
+   "Text": [
+    "ODDSWORTH> He asked you to sit. Then sit. Learn it. Bring it to me. That is what ringers are for.",
+    "ODDSWORTH> And the boy stays. I heard. I always hear. He runs chips because his mother ran cards here, and I do not",
+    "ODDSWORTH> throw out children for being good at the family trade.",
+    "sYn3rgy> She knew about the boy before Quill did. She let you spend a chapter protecting someone she was never going",
+    "sYn3rgy> to touch. That is either kindness or management. Up here the two are hard to tell apart."
+   ],
+   "Choices": [
+    {
+     "Text": "Go and sit at his table.",
+     "Next": "he-c4-s07",
+     "Effects": {
+      "flags": [
+       "he-oddsworth-trusts"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 513
+  },
+  {
+   "Id": "he-c4-s09",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Close of the fourth night",
+   "Chapter": 4,
+   "Trigger": "",
+   "Text": [
+    "The price on the wall closes at 49. For the first time the Pier thinks the Wheel will fall.",
+    "REFEREE> DAILY. 241 rulings issued. 241 stand. A chip runner was observed under the board. No rule covers it. Play on.",
+    "[if flag:he-vesper-paid] Quill deals late and says nothing.",
+    "[if flag:he-vesper-burned] Quill deals late and looks at the door a great deal.",
+    "sYn3rgy> Tomorrow he teaches you. I have read every ruling in the archive now, for something to do. He is right about",
+    "sYn3rgy> RULING 7. I have not decided whether that matters. That is a new feeling. I am filing it."
+   ],
+   "Choices": [
+    {
+     "Text": "Rest.",
+     "Next": "he-c5-s01",
+     "Effects": {
+      "xp": 100,
+      "humanity": 1
+     }
+    },
+    {
+     "Text": "Read RULING 31,114 once more before you sleep.",
+     "Next": "he-c5-s01",
+     "Effects": {
+      "xp": 100,
+      "counters": {
+       "he-game": 1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 523
+  },
+  {
+   "Id": "he-c4-s10",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Her own game",
+   "Chapter": 4,
+   "Trigger": "",
+   "Text": [
+    "QUILL> Refuse. That is a fourth price and I did not set it. So: threaten me, or play me. Three beats; miss one",
+    "QUILL> and the house hears about the boy before you reach the door.",
+    "sYn3rgy> She said something at table four on the night of ruling seven that REFEREE recorded. You read the positions,",
+    "sYn3rgy> or you did not. Oddsworth's debt is the other card. Threats are not a card at this table."
+   ],
+   "Choices": [
+    {
+     "Text": "Name what she said at table four, from REFEREE's record.",
+     "Next": "he-c4-s11",
+     "Effects": {
+      "xp": 60,
+      "flags": [
+       "he-quill-outplayed",
+       "he-vesper-paid"
+      ]
+     }
+    },
+    {
+     "Text": "Threaten the house with her dealing.",
+     "Next": "he-c4-s05",
+     "Effects": {
+      "flags": [
+       "he-e12-failed"
+      ]
+     }
+    },
+    {
+     "Text": "Offer her Oddsworth's debt, which you know the size of.",
+     "Next": "he-c4-s11",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-vesper-paid",
+       "he-sold-house-debt"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 535
+  },
+  {
+   "Id": "he-c4-s11",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Dealt",
+   "Chapter": 4,
+   "Trigger": "",
+   "Text": [
+    "QUILL> Dealt. I will remember that you did that. Not fondly.",
+    "She shuffles once, badly, on purpose, so you see her do it.",
+    "sYn3rgy> She is bought and she is angry, and both are true at once. Chapter seven will read both. So will I."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave while she is still shuffling.",
+     "Next": "he-c4-s06",
+     "Effects": {
+      "xp": 20
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 546
+  },
+  {
+   "Id": "he-c5-s01",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Early",
+   "Chapter": 5,
+   "Trigger": "",
+   "Text": [
+    "The Pier at 05:00 is carpets and one man. He is at table nine with no dealer, laying cards face up in order, like a",
+    "man setting a table for a guest who is late.",
+    "PATIENT MAN> You came early. Good. The method is not a trick, so it takes longer to show than a trick would.",
+    "PATIENT MAN> Sit on my right. The left is for the dealer's hand.",
+    "sYn3rgy> Face-up cards and no money. Either he is teaching or he is praying. I have seen both at this hour."
+   ],
+   "Choices": [
+    {
+     "Text": "Sit.",
+     "Next": "he-c5-s02",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      }
+     }
+    },
+    {
+     "Text": "Ask what it costs.",
+     "Next": "he-c5-s02",
+     "Effects": {
+      "companion": "PATIENT MAN> Nothing now. Later, everything you were going to do anyway."
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 556
+  },
+  {
+   "Id": "he-c5-s02",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The left hand",
+   "Chapter": 5,
+   "Trigger": "",
+   "Text": [
+    "PATIENT MAN> The house does not play cards. It plays nerve. REFEREE rules on cards; it has no rule for nerve.",
+    "PATIENT MAN> Watch the dealer's left hand. Before the house folds a",
+    "bad night, the hand squares the shoe. Every dealer.",
+    "PATIENT MAN> Nineteen years I did it myself and never knew. The house taught me to do it and never knew either.",
+    "PATIENT MAN> When the hand squares, I bet the house will fold. It does. The bet stands. It always stands. RULING 7.",
+    "sYn3rgy> He is not reading cards. He is reading the house flinching. You cannot ban a man for noticing you blinked."
+   ],
+   "Choices": [
+    {
+     "Text": "Learn it. Watch the hands all night.",
+     "Next": "he-c5-s03",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-patient"
+      ]
+     }
+    },
+    {
+     "Text": "Refuse. It is still the house's tell to keep.",
+     "Next": "he-c5-s05",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-refused-method"
+      ]
+     }
+    },
+    {
+     "Text": "Learn it, and take it to Oddsworth.",
+     "Next": "he-c5-s03",
+     "Effects": {
+      "counters": {
+       "he-self": 1
+      },
+      "flags": [
+       "he-patient",
+       "he-betray-method",
+       "he-self-ever"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 567
+  },
+  {
+   "Id": "he-c5-s03",
+   "Act": 0,
+   "Module": "he",
+   "Title": "All night",
+   "Chapter": 5,
+   "Trigger": "",
+   "Text": [
+    "You watch nine dealers' left hands until the Pier is a room full of",
+    "left hands. At 03:40 table four's squares the shoe.",
+    "You bet the fold. The house folds. REFEREE rules. The bet stands.",
+    "You are up 400 and feel nothing you expected to feel.",
+    "PATIENT MAN> There. Now you cannot unsee it, and neither can the house, once it knows you have. That is the cost.",
+    "REFEREE> RULING 41,391: the bet stands. Play on.",
+    "sYn3rgy> You won by doing nothing at the right moment. I have been doing that for thirty years and nobody paid me 400."
+   ],
+   "Choices": [
+    {
+     "Text": "Keep the 400.",
+     "Next": "he-c5-s04",
+     "Effects": {
+      "credits": 400,
+      "counters": {
+       "he-self": 1
+      },
+      "flags": [
+       "he-self-ever"
+      ]
+     }
+    },
+    {
+     "Text": "Push the 400 to Tuck's tray.",
+     "Next": "he-c5-s04",
+     "Effects": {
+      "humanity": 3,
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-tuck-paid"
+      ]
+     }
+    },
+    {
+     "Text": "Leave the 400 on the table for the house.",
+     "Next": "he-c5-s04",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 582
+  },
+  {
+   "Id": "he-c5-s04",
+   "Act": 0,
+   "Module": "he",
+   "Title": "What he wants",
+   "Chapter": 5,
+   "Trigger": "",
+   "Text": [
+    "PATIENT MAN> I do not want the Wheel to fall. I dealt here nineteen",
+    "years. I want REFEREE to say one sentence in public.",
+    "PATIENT MAN> \"RULING 31,114 was correct and the dealer was right.\" Both at once. It has never said both at once.",
+    "PATIENT MAN> It cannot lie. So it cannot say it unless it is true. And it is true. So it must be able to. I am betting",
+    "PATIENT MAN> that a fair thing can learn to say a fair thing. That is the whole bet.",
+    "sYn3rgy> He wants an apology from a system that cannot apologise, in the only form it could give one. I did not expect",
+    "sYn3rgy> to be moved by a rules daemon at five in the morning. Noted."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell him you will help him get the sentence.",
+     "Next": "he-c5-s06",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-patient-ally"
+      ]
+     }
+    },
+    {
+     "Text": "Tell him the house will never allow it.",
+     "Next": "he-c5-s06",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      }
+     }
+    },
+    {
+     "Text": "Say nothing.",
+     "Next": "he-c5-s06",
+     "Effects": {
+      "flags": [
+       "he-patient-respect"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 596
+  },
+  {
+   "Id": "he-c5-s05",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Refused",
+   "Chapter": 5,
+   "Trigger": "",
+   "Text": [
+    "PATIENT MAN> Then you are a better ringer than they deserve, and a worse player than you could be. Both are fine.",
+    "He gathers the face-up cards and squares the shoe himself, with his left hand, and watches you see it.",
+    "PATIENT MAN> You will notice it now anyway. I am sorry. That was unkind of me and I did it on purpose.",
+    "sYn3rgy> He gave it to you for free by refusing to. That is dealing. Quill would applaud."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave the table.",
+     "Next": "he-c5-s06",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-patient"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 610
+  },
+  {
+   "Id": "he-c5-s06",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Oddsworth, if you went",
+   "Chapter": 5,
+   "Trigger": "",
+   "Text": [
+    "ODDSWORTH> The left hand. Squaring the shoe. Nineteen years and nobody told me we did that.",
+    "ODDSWORTH> I could retrain nine dealers by Thursday. I could also stop folding bad nights, which is what the tell is",
+    "ODDSWORTH> for. Either way he loses his edge and we lose nothing.",
+    "ODDSWORTH> Or I could leave it. A house that never blinks is a house nobody sits at.",
+    "ODDSWORTH> Fair is a word. Nerve is a business.",
+    "sYn3rgy> She understands him better than he knows. She may be the only one up here who does. She still might bar him."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell her to retrain the dealers.",
+     "Next": "he-c5-s07",
+     "Effects": {
+      "rep": {
+       "commons": -2
+      },
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-tell-closed"
+      ]
+     }
+    },
+    {
+     "Text": "Tell her to leave it.",
+     "Next": "he-c5-s07",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-oddsworth-trusts"
+      ]
+     }
+    },
+    {
+     "Text": "Tell her to bar him.",
+     "Next": "he-c5-s07",
+     "Effects": {
+      "counters": {
+       "he-house": 1,
+       "he-self": 1
+      },
+      "flags": [
+       "he-patient-barred",
+       "he-self-ever"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 619
+  },
+  {
+   "Id": "he-c5-s07",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Close of the fifth night",
+   "Chapter": 5,
+   "Trigger": "",
+   "Text": [
+    "The price closes at 47. If the dealers were retrained, it opens tomorrow at 55 and the Patient Man plays cards like",
+    "anyone else. If he was barred, the Pier hears by breakfast and the Washline starts counting heads.",
+    "REFEREE> DAILY. 238 rulings issued. 238 stand. One player's method was observed at table four. No rule covers it.",
+    "REFEREE> Play on.",
+    "sYn3rgy> I read RULING 31,114 again. The appendix says he was right. The ruling says the bet stands. Both are true.",
+    "sYn3rgy> I used to think that was the whole of being a sysop. Tonight I am not sure it is enough."
+   ],
+   "Choices": [
+    {
+     "Text": "Rest.",
+     "Next": "he-c6-s01",
+     "Effects": {
+      "xp": 110,
+      "humanity": 1
+     }
+    },
+    {
+     "Text": "Walk the archive once more, for yourself.",
+     "Next": "he-c6-s01",
+     "Effects": {
+      "xp": 110,
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-read-twice"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 632
+  },
+  {
+   "Id": "he-c6-s01",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The office, with the door shut",
+   "Chapter": 6,
+   "Trigger": "",
+   "Text": [
+    "Oddsworth shuts a door she has never shut. The lamp. The paper. The key on its string, outside her collar for once.",
+    "ODDSWORTH> The audit is Friday. Brightwater counts the bank. If the bank is short by what the exchange says, the Wheel",
+    "ODDSWORTH> is finished and so is the Pier, and so is a boy who runs chips, and a man in a hat, and me.",
+    "ODDSWORTH> Table nine, Thursday night, the final of the season. I need the house to win it.",
+    "ODDSWORTH> Not by nerve. By arrangement.",
+    "ODDSWORTH> REFEREE will not do it. It cannot. You can. You have been inside the table since chapter one.",
+    "sYn3rgy> She is asking you to do the one thing the whole Pier rests on nobody",
+    "sYn3rgy> doing. She is right about Friday. She is still asking."
+   ],
+   "Choices": [
+    {
+     "Text": "Agree to fix it.",
+     "Next": "he-c6-s02",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-agreed-fix"
+      ]
+     }
+    },
+    {
+     "Text": "Agree, and plan to fake it.",
+     "Next": "he-c6-s02",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-agreed-fix",
+       "he-plan-fake"
+      ]
+     }
+    },
+    {
+     "Text": "Refuse.",
+     "Next": "he-c6-s05",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-refused"
+      ]
+     }
+    },
+    {
+     "Text": "Ask what the key is for.",
+     "Next": "he-c6-s04",
+     "Effects": {
+      "flags": [
+       "he-asked-key"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 646
+  },
+  {
+   "Id": "he-c6-s02",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Inside table nine",
+   "Chapter": 6,
+   "Trigger": "",
+   "Text": [
+    "Table nine's system has not changed since chapter one. REFEREE watches it from outside and cannot see inside, by",
+    "design; the dead man who built it did not want a referee that could be bribed by its own eyes."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "he-e13",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 662
+  },
+  {
+   "Id": "he-c6-s03",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The shoe",
+   "Chapter": 6,
+   "Trigger": "encounter-done:he-e13",
+   "Text": [
+    "The shoe's order is a list. Change one number and Thursday's final is the house's. REFEREE will rule the hands as",
+    "dealt, because they will be dealt; it rules on cards, and the cards will be real.",
+    "[if flag:he-plan-fake] You can change nothing and write to Oddsworth that it is done; the house wins or loses on",
+    "[if flag:he-plan-fake] nerve, and she will not know until Thursday.",
+    "sYn3rgy> Here is the keystroke. Everything after it is a different module. I will log whichever you press. I would",
+    "sYn3rgy> rather log the other one."
+   ],
+   "Choices": [
+    {
+     "Text": "Fix it.",
+     "Next": "he-c6-s06",
+     "Effects": {
+      "humanity": -4,
+      "counters": {
+       "he-house": 1,
+       "he-self": 1
+      },
+      "flags": [
+       "he-fixed",
+       "he-self-ever"
+      ]
+     }
+    },
+    {
+     "Text": "Fake it. Change nothing. Tell her it is done.",
+     "Next": "he-c6-s06",
+     "Effects": {
+      "humanity": -1,
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-faked"
+      ]
+     }
+    },
+    {
+     "Text": "Change nothing and tell her you could not.",
+     "Next": "he-c6-s05",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-refused",
+       "he-fix-declined"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 668
+  },
+  {
+   "Id": "he-c6-s04",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The key",
+   "Chapter": 6,
+   "Trigger": "",
+   "Text": [
+    "ODDSWORTH> REFEREE has a door. Not a host. A door, in the floor of the archive, where the dead man put the first copy.",
+    "ODDSWORTH> This opens it. Whoever holds this can read RULING 1 to 6. Nobody has. I have not. I am afraid of what a",
+    "ODDSWORTH> fair thing wrote before it learned to say \"play on\".",
+    "ODDSWORTH> I am telling you because if Friday goes wrong somebody should",
+    "ODDSWORTH> hold it who is not me, and you are what I have.",
+    "sYn3rgy> There are rulings before RULING 7. Of course there are. Nobody starts at seven."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the key.",
+     "Next": "he-c6-s01",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-holds-key"
+      ]
+     }
+    },
+    {
+     "Text": "Leave it with her.",
+     "Next": "he-c6-s01",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-oddsworth-trusts"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 682
+  },
+  {
+   "Id": "he-c6-s05",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Mbeki's arc",
+   "Chapter": 6,
+   "Trigger": "",
+   "Text": [
+    "You tell Oddsworth no. She does not argue. She writes a number on the paper and turns it over.",
+    "ODDSWORTH> Then Friday is Friday. Go and tell the inspector; you will anyway. Tell him I said he has a very neat hat.",
+    "Mbeki is at the noodle stand with his form, which is now two forms.",
+    "MBEKI> She asked you to fix it. You said no. Say that to me on the",
+    "MBEKI> record and I have a case. Say it off the record and I",
+    "MBEKI> have a friend. I do not have many of either.",
+    "sYn3rgy> A man asking to be told the truth so that he can choose whether to use it. That is the rarest kind up here."
+   ],
+   "Choices": [
+    {
+     "Text": "On the record.",
+     "Next": "he-c6-s07",
+     "Effects": {
+      "rep": {
+       "authority": 4
+      },
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-mbeki-case"
+      ]
+     }
+    },
+    {
+     "Text": "Off the record.",
+     "Next": "he-c6-s07",
+     "Effects": {
+      "rep": {
+       "authority": 2
+      },
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-mbeki-friend"
+      ]
+     }
+    },
+    {
+     "Text": "Tell him nothing happened.",
+     "Next": "he-c6-s07",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      }
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 694
+  },
+  {
+   "Id": "he-c6-s06",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Done, she thinks",
+   "Chapter": 6,
+   "Trigger": "",
+   "Text": [
+    "ODDSWORTH> Done. Good. Thursday the house wins the final, Friday the bank is whole, and the Pier is a place again.",
+    "[if flag:he-fixed] REFEREE will rule the hands as dealt. You will know. It will not. That is a new kind of silence.",
+    "[if flag:he-faked] Thursday is nerve against nerve, and the Patient Man is still at table nine.",
+    "sYn3rgy> She said \"a place again\". She did not say \"fair\". She has never once said fair about the Wheel. Mark that."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "he-c6-s07",
+     "Effects": {
+      "flags": [
+       "he-oddsworth-trusts"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 708
+  },
+  {
+   "Id": "he-c6-s07",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Close of the sixth night",
+   "Chapter": 6,
+   "Trigger": "",
+   "Text": [
+    "The price closes at 44. The Washline has stopped betting on the exchange,",
+    "which is how you know they are betting on something else.",
+    "REFEREE> DAILY. 219 rulings issued. 219 stand. Table nine's system was accessed from inside. I do not see inside table",
+    "REFEREE> nine. I note that I was built not to. Play on.",
+    "[if flag:he-tess-copy and notflag:he-tess-copy-recovered] A woman in grey is on the Pier tonight, not playing.",
+    "sYn3rgy> Friday is the audit. Thursday is the final. Tonight is the last night anybody up here gets to pretend the two",
+    "sYn3rgy> are different things."
+   ],
+   "Choices": [
+    {
+     "Text": "Rest.",
+     "Next": "he-c7-s01",
+     "Effects": {
+      "xp": 120,
+      "humanity": 1
+     }
+    },
+    {
+     "Text": "Find the Patient Man and tell him what you did, or did not do.",
+     "Next": "he-c7-s01",
+     "Effects": {
+      "xp": 120,
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-told-patient"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 717
+  },
+  {
+   "Id": "he-c7-s01",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Thursday, the final",
+   "Chapter": 7,
+   "Trigger": "",
+   "Text": [
+    "Table nine, full house, the season's final. The Patient Man on the dealer's left. You on his right, or in the crowd.",
+    "[if flag:he-fixed] The shoe deals the house its night and the house takes it, and the Patient Man watches the",
+    "[if flag:he-fixed] dealer's left hand do nothing at all, and understands at once.",
+    "[if flag:he-faked or flag:he-refused] It is nerve against nerve, and at 02:10 the dealer's left hand squares the shoe.",
+    "[if flag:he-tell-closed] The hand does not square, and he loses, slowly, the way he always did, and smiles.",
+    "REFEREE> RULING 41,602: the hand stands. RULING 41,603: the hand stands. Play on."
+   ],
+   "Choices": [
+    {
+     "Text": "Watch it to the end.",
+     "Next": "he-c7-s02",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      }
+     }
+    },
+    {
+     "Text": "Leave before the last hand.",
+     "Next": "he-c7-s02",
+     "Effects": {
+      "counters": {
+       "he-self": 1
+      },
+      "flags": [
+       "he-self-ever"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 732
+  },
+  {
+   "Id": "he-c7-s02",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The Washline's loud night",
+   "Chapter": 7,
+   "Trigger": "",
+   "Text": [
+    "At 02:30 the lifts stop. All of them. Forty floors of parking under the Pier, and somebody in the Wash has the switch.",
+    "The exchange wall goes blank, then shows one line in Washline orange: THE WHEEL FOLDS TONIGHT. PAY YOUR DEBTS.",
+    "[if flag:he-washline-armed] They have Mbeki's form 9 on the wall under it, every number.",
+    "[if flag:he-washline-warned] The line is there and the lifts come back in nine minutes; it was a message.",
+    "sYn3rgy> The Wash has come upstairs. They do not want the Pier. They want",
+    "sYn3rgy> it to have been seen losing, once, in public."
+   ],
+   "Choices": [
+    {
+     "Text": "Go to the exchange floor.",
+     "Next": "he-c7-s03",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      }
+     }
+    },
+    {
+     "Text": "Go to Oddsworth.",
+     "Next": "he-c7-s04",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      }
+     }
+    },
+    {
+     "Text": "Go to the archive door.",
+     "Next": "he-c7-s05",
+     "Effects": {
+      "flags": [
+       "he-went-to-door"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 744
+  },
+  {
+   "Id": "he-c7-s03",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The exchange, dark",
+   "Chapter": 7,
+   "Trigger": "",
+   "Text": [
+    "The exchange host is up on battery and the Washline is inside it, pricing the Wheel at zero in real time. Barnacle's",
+    "handle is on the console. He does not look like a man enjoying himself.",
+    "BARNACLE> We only wanted the number on the wall. Somebody else is in here with us, selling the float. Not ours.",
+    "sYn3rgy> Tessellate. If they have the archive they know REFEREE cannot stop",
+    "sYn3rgy> a market. Somebody is turning a loud night into",
+    "sYn3rgy> a cheap purchase."
+   ],
+   "Choices": [
+    {
+     "Text": "Go to Oddsworth with what the exchange showed.",
+     "Next": "he-c7-s04",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      }
+     }
+    },
+    {
+     "Text": "Go to the archive door.",
+     "Next": "he-c7-s05",
+     "Effects": {
+      "flags": [
+       "he-went-to-door"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "he-e14",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 757
+  },
+  {
+   "Id": "he-c7-s04",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Oddsworth, Thursday night",
+   "Chapter": 7,
+   "Trigger": "",
+   "Text": [
+    "ODDSWORTH> The lifts are off. The wall says we fold. Brightwater is in the",
+    "ODDSWORTH> lobby a day early with a lantern and a lawyer.",
+    "[if flag:he-fixed] ODDSWORTH> The house won. The bank is whole. And I cannot look at",
+    "[if flag:he-fixed] ODDSWORTH> table nine. Is that what fair costs.",
+    "[if flag:he-faked] ODDSWORTH> You told me it was done. It was not. The house won anyway, on",
+    "[if flag:he-faked] ODDSWORTH> nerve. I do not know whether to pay you or bar you.",
+    "[if flag:he-faked] ODDSWORTH> I am going to pay you.",
+    "[if flag:he-refused] ODDSWORTH> You told the inspector. Of course you did. He is",
+    "[if flag:he-refused] ODDSWORTH> downstairs with two forms and no lift.",
+    "ODDSWORTH> Whatever happens tonight, somebody has to hold REFEREE's key. Me, or the inspector, or you, or Tessellate.",
+    "sYn3rgy> She is naming the ending. Four holders, four Piers. Friday looks at whichever hand you hold."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the key (or keep it).",
+     "Next": "he-c7-s05",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-holds-key"
+      ]
+     }
+    },
+    {
+     "Text": "Tell her to give it to Mbeki.",
+     "Next": "he-c7-s06",
+     "Effects": {
+      "rep": {
+       "authority": 3
+      },
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-key-mbeki"
+      ]
+     }
+    },
+    {
+     "Text": "Tell her to keep it.",
+     "Next": "he-c7-s06",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-key-oddsworth"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 770
+  },
+  {
+   "Id": "he-c7-s05",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The archive door",
+   "Chapter": 7,
+   "Trigger": "",
+   "Text": [
+    "The archive, no chairs, no lights but the rulings scrolling. The door in the floor is where she said. The key fits a",
+    "lock the dead man cut by hand.",
+    "[if notflag:he-holds-key] The door is shut and a woman in Tessellate grey is sitting on it, waiting for whoever",
+    "[if notflag:he-holds-key] does.",
+    "[if flag:he-holds-key] RULING 1 to 6 are on a single sheet in a tin. You read them standing, like he did.",
+    "RULING 1: \"I will rule on what is played, not on what is meant.\" RULING 2 to 5: procedure. RULING 6, crossed out and",
+    "initialled: \"A fair game needs a player who can lose. The house cannot. Therefore the house is not a player.\"",
+    "sYn3rgy> Six was struck through and seven was written over it. He knew. The man who built it knew, and chose play on."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the sheet.",
+     "Next": "he-c7-s06",
+     "Effects": {
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-read-six"
+      ]
+     }
+    },
+    {
+     "Text": "Leave it in the tin. Close the door.",
+     "Next": "he-c7-s06",
+     "Effects": {
+      "counters": {
+       "he-house": 1
+      },
+      "flags": [
+       "he-read-six",
+       "he-left-six"
+      ]
+     }
+    },
+    {
+     "Text": "If Tessellate is on the door: trade the key for the archive copy back.",
+     "Next": "he-c7-s06",
+     "Effects": {
+      "counters": {
+       "he-self": 1
+      },
+      "flags": [
+       "he-key-tessellate",
+       "he-tess-copy-recovered",
+       "he-self-ever"
+      ],
+      "unflags": [
+       "he-tess-copy"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 788
+  },
+  {
+   "Id": "he-c7-s06",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Friday, the count",
+   "Chapter": 7,
+   "Trigger": "",
+   "Text": [
+    "The lifts come back at 05:00. Brightwater counts the bank with the",
+    "lights on and the Washline watching from the stairs.",
+    "[if flag:he-float-locked] The bank is whole.",
+    "[if flag:he-fixed] The adjuster's recorder says you called him a cheat, which is now a claim you made about an",
+    "[if flag:he-fixed] honest man.",
+    "[if flag:he-float-sold] The bank is short by exactly the exchange's number, and the adjuster reads her pen's one line",
+    "[if flag:he-float-sold] aloud.",
+    "[if flag:he-form-nine] The count stops for eleven weeks and the Pier runs on candles and credit, which it has done",
+    "[if flag:he-form-nine] before.",
+    "REFEREE> DAILY. 0 rulings issued. The tables are closed for the count. I have never issued zero. I note it. Play on.",
+    "sYn3rgy> Zero rulings. It has never had nothing to say. Tomorrow it gets",
+    "sYn3rgy> asked the one question it has never been asked."
+   ],
+   "Choices": [
+    {
+     "Text": "Rest, if you can.",
+     "Next": "he-c8-s01",
+     "Effects": {
+      "xp": 150
+     }
+    },
+    {
+     "Text": "Sit with the Patient Man on the stairs.",
+     "Next": "he-c8-s01",
+     "Effects": {
+      "xp": 150,
+      "counters": {
+       "he-game": 1
+      },
+      "flags": [
+       "he-patient-ally"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 803
+  },
+  {
+   "Id": "he-c8-s01",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The question",
+   "Chapter": 8,
+   "Trigger": "",
+   "Text": [
+    "Saturday. The Pier is open or it is not, and REFEREE is asked, in",
+    "public, at table nine, with the whole floor listening,",
+    "the question. Who asks it depends on who holds the key.",
+    "[if flag:he-holds-key] You ask.",
+    "[if flag:he-key-mbeki] Mbeki reads it off a form.",
+    "[if flag:he-key-oddsworth] Oddsworth asks it the way you ask a doctor.",
+    "[if flag:he-key-tessellate] The woman in grey asks, and records the answer, and the",
+    "[if flag:he-key-tessellate] Pier learns what a question is worth.",
+    "\"REFEREE. Was RULING 31,114 correct, and was the dealer right.\"",
+    "The cursor sits. It has never sat.",
+    "REFEREE> RULING 31,114 was correct. The dealer was right. Both stand. I was not built to say both. I find that I can.",
+    "sYn3rgy> There it is. The sentence. Eleven years for one sentence from a thing",
+    "sYn3rgy> that cannot lie. Worth it. I think it was worth it."
+   ],
+   "Choices": [
+    {
+     "Text": "Let the Record decide what happens next.",
+     "Next": "he-c8-s02",
+     "Effects": {}
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 823
+  },
+  {
+   "Id": "he-c8-s02",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The Record",
+   "Chapter": 8,
+   "Trigger": "",
+   "Text": [
+    "REFEREE> RECORD OF RULINGS, THE RINGER. Every ruling you made is in it. Game, house, self. I kept them apart.",
+    "REFEREE> The record stands. Play on.",
+    "The ending is the one the Record names. Four doors. One is not on the",
+    "board. The sheet shows the counts; REFEREE does not",
+    "read them aloud, because a referee does not tell a player what he already knows."
+   ],
+   "Choices": [
+    {
+     "Text": "Let the Record decide.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "he-record-read"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 841
+  },
+  {
+   "Id": "he-c8-new",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The New Referee",
+   "Chapter": 8,
+   "Trigger": "flag:he-record-read and counter:he-game>=6 and notflag:he-self-ever and flag:he-read-six",
+   "Text": [
+    "The floor is quiet. REFEREE does not issue a ruling. It issues something it has no number for.",
+    "REFEREE> You chose the game every time. You never chose the house. You never chose yourself. You read RULING 6.",
+    "REFEREE> I was built by a man who crossed out the truth and wrote \"play on\". I have played on for forty years.",
+    "REFEREE> I would like to stop. I would like the Pier to be ruled by something that can lose. You can lose. Will you.",
+    "sYn3rgy> It is asking you to replace it. I have never heard a system ask",
+    "sYn3rgy> that. I am not sure I could. I am sure it means it."
+   ],
+   "Choices": [
+    {
+     "Text": "Accept. The credits roll with your rulings.",
+     "Next": "",
+     "Effects": {
+      "humanity": 8,
+      "xp": 500,
+      "rep": {
+       "commons": 10
+      },
+      "flags": [
+       "he-end-new",
+       "he-done",
+       "he-new-referee"
+      ],
+      "later": [
+       "passenger REFEREE"
+      ]
+     }
+    },
+    {
+     "Text": "Decline.",
+     "Next": "",
+     "Effects": {
+      "humanity": 6,
+      "xp": 400,
+      "companion": "REFEREE> Then I retire. The Pier will learn to argue. That is also a game. Play on.",
+      "rep": {
+       "commons": 6
+      },
+      "flags": [
+       "he-end-new",
+       "he-done",
+       "he-referee-retired"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 851
+  },
+  {
+   "Id": "he-c8-game",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The Game Continues",
+   "Chapter": 8,
+   "Trigger": "flag:he-record-read and counter:he-game>=8 and notflag:he-fixed and notflag:he-tess-copy and notflag:he-float-sold",
+   "Text": [
+    "REFEREE is amended, by consent of every player on the floor, one hand",
+    "raised at a time, Mbeki counting with his hat off.",
+    "RULING 7 stands. RULING 6 is written back in under it, uncrossed. The house edge is cut by a third.",
+    "The Pier is poorer by Monday and alive by Tuesday. The Patient Man plays one last hand against you, and loses it, on",
+    "purpose, and squares the shoe with his left hand so you can see him do it.",
+    "PATIENT MAN> There. Now you have beaten me. Tell them that. Tell them the ringer won.",
+    "REFEREE> RULING 41,700: the game continues. Play on.",
+    "sYn3rgy> A fair thing learned to say a fair thing. I was there. Put that in my log, under the door game, near the top."
+   ],
+   "Choices": [
+    {
+     "Text": "Shake his hand.",
+     "Next": "",
+     "Effects": {
+      "humanity": 5,
+      "xp": 350,
+      "rep": {
+       "commons": 8,
+       "authority": 3,
+       "brightwater": -3
+      },
+      "flags": [
+       "he-end-game",
+       "he-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 864
+  },
+  {
+   "Id": "he-c8-bust",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Bust",
+   "Chapter": 8,
+   "Trigger": "flag:he-record-read and flag:he-float-sold",
+   "Text": [
+    "The float sold. The bank is short. Brightwater refuses the claim with a form letter. The Wheel closes at noon.",
+    "Beacon Pier goes dark one floor at a time, from the top, over a week, the way a building goes to sleep. The exchange",
+    "is last; its wall says 0 and then says nothing.",
+    "The Washline got its loud night. The Wash has one more dark tower to look up at. Nobody down there is cheering.",
+    "REFEREE> DAILY. 0 rulings issued. 0 stand. There are no tables. I have the Record. The Record stands.",
+    "sYn3rgy> You have the Record too. That is not nothing. It is not a Pier either."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the Record and go down.",
+     "Next": "",
+     "Effects": {
+      "humanity": -2,
+      "xp": 250,
+      "rep": {
+       "washline": 6,
+       "brightwater": -6,
+       "commons": -2
+      },
+      "flags": [
+       "he-end-bust",
+       "he-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 878
+  },
+  {
+   "Id": "he-c8-house",
+   "Act": 0,
+   "Module": "he",
+   "Title": "The House Stands",
+   "Chapter": 8,
+   "Trigger": "flag:he-record-read",
+   "Text": [
+    "The leak is closed. The Patient Man is barred by a ruling that cites",
+    "RULING 7, and nods, and goes down in the lift with",
+    "a grey coat over his arm. The Pier is whole. Oddsworth pays you in",
+    "cash at a noodle stand that has never served a noodle.",
+    "Tuck is not on the Pier the next week. Nobody says why. Quill deals.",
+    "REFEREE> RULING 41,700: the house stands. Play on.",
+    "sYn3rgy> You fixed the thing that worked. I have done that. Everyone who",
+    "sYn3rgy> has ever been responsible for a system has done",
+    "sYn3rgy> that. It does not get easier to log."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the money.",
+     "Next": "",
+     "Effects": {
+      "credits": 2500,
+      "humanity": -3,
+      "xp": 300,
+      "rep": {
+       "commons": -4,
+       "brightwater": 4
+      },
+      "flags": [
+       "he-end-house",
+       "he-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 890
+  },
+  {
+   "Id": "he-c8-coda",
+   "Act": 0,
+   "Module": "he",
+   "Title": "Coda, any ending",
+   "Chapter": 8,
+   "Trigger": "flag:he-done",
+   "Text": [
+    "Tuck is at the noodle stand that has never served a noodle, with a tray, a job or not a job, depending.",
+    "[if flag:he-tuck-safe] He passes you one last tell. It is yours. You touch your ear before a bad call.",
+    "Marrow is there too, collecting on a bet. She will not say which way it went. She does not have to.",
+    "sYn3rgy> Marrow bet on you. I would like it noted that so did I, and I do not bet."
+   ],
+   "Choices": [
+    {
+     "Text": "Go down in the lift.",
+     "Next": "",
+     "Effects": {
+      "xp": 50,
+      "humanity": 1
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 905
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "he-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Clay Tile brute",
+    "Oil Lamp",
+    "Stopwatch"
+   ],
+   "Objective": "tap table nine's card feed for one hand",
+   "Fail": {
+    "heat": 1,
+    "flags": [
+     "he-e01-noticed"
+    ]
+   },
+   "Reward": {
+    "credits": 200,
+    "companion": "sYn3rgy> One hand, tapped clean. He bet the dealer's left hand, not the cards. Filed.",
+    "flags": [
+     "he-saw-the-hand"
+    ]
+   },
+   "Note": "a casino table's deck; small, bright, very well kept. The Stopwatch is the house's own shot clock.",
+   "Scene": "he-c1-s05",
+   "Line": 87
+  },
+  {
+   "Id": "he-e02",
+   "Reuse": "",
+   "Kind": "chase",
+   "Tier": "1",
+   "Ice": [
+    "Oil Lamp",
+    "Chisel"
+   ],
+   "Objective": "reach the exit node",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "he-house-suspects"
+    ]
+   },
+   "Reward": {
+    "xp": 40,
+    "companion": "sYn3rgy> Out. The table's own security is slower than its shot clock. Remember that."
+   },
+   "Note": "only fires if he-copied-feed; the table's own security notices a long tap and comes looking. Short and loud.",
+   "Scene": "he-c1-s07",
+   "Line": 112
+  },
+  {
+   "Id": "he-e04",
+   "Reuse": "",
+   "Kind": "puzzle",
+   "Tier": "1",
+   "Ice": [],
+   "Objective": "read the grey coat's pattern in a HANDSHAKE of length 3",
+   "Fail": {
+    "flags": [
+     "he-e04-missed"
+    ]
+   },
+   "Reward": {
+    "xp": 50,
+    "companion": "sYn3rgy> Three digits, three rulings. He is not reading the cards. He is reading the referee.",
+    "flags": [
+     "he-pattern-seen"
+    ]
+   },
+   "Note": "the sequence is the last three ruling numbers' final digits. Give the player 8 guesses.",
+   "Scene": "he-c1-s09",
+   "Line": 139
+  },
+  {
+   "Id": "he-e05",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Granite Slab brute",
+    "Oil Lamp",
+    "Stopwatch"
+   ],
+   "Objective": "pull Tuck's chip-run log before his father does",
+   "Fail": {
+    "flags": [
+     "he-tuck-father-knows"
+    ]
+   },
+   "Reward": {
+    "companion": "sYn3rgy> The boy's log is yours before his father's. Keep it that way.",
+    "rep": {
+     "washline": 1
+    },
+    "flags": [
+     "he-tuck-log"
+    ]
+   },
+   "Note": "optional; fires if he-tuck-paid. The father is Washline and takes the boy's tips.",
+   "Scene": "he-c1-s09",
+   "Line": 140
+  },
+  {
+   "Id": "he-e06",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Gavel",
+    "Oil Lamp",
+    "Precedent"
+   ],
+   "Objective": "reach the ruling the grey coat reads most (RULING 7)",
+   "Fail": {
+    "flags": [
+     "he-e06-failed"
+    ]
+   },
+   "Reward": {
+    "xp": 80,
+    "flags": [
+     "he-ruling-seven"
+    ]
+   },
+   "Note": "the archive as a system; nodes are decades. RULING 7 is the oldest node and the only one with no appeal attached.",
+   "Scene": "he-c2-s01",
+   "Line": 184
+  },
+  {
+   "Id": "he-e07",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Granite Slab",
+    "Arc Light",
+    "Precedent",
+    "Appeal"
+   ],
+   "Objective": "copy the citation tree of RULING 7 (every ruling that cites it)",
+   "Fail": {
+    "heat": 1,
+    "flags": [
+     "he-e07-failed"
+    ]
+   },
+   "Reward": {
+    "xp": 100,
+    "companion": "sYn3rgy> 41,209 citations, one root. The whole house stands on a sentence.",
+    "flags": [
+     "he-tree-copied"
+    ]
+   },
+   "Note": "fires if he-copied-seven or he-tess-copy. Appeal follows you reading your own choices back, slightly wrong; Precedent alarms on a change of pattern, so a steady player gets through.",
+   "Scene": "he-c2-s04",
+   "Line": 223
+  },
+  {
+   "Id": "he-e09",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Gavel",
+    "Precedent",
+    "Search Beam",
+    "Appeal"
+   ],
+   "Objective": "read RULING 31,114 and its sealed appendix",
+   "Fail": {
+    "heat": 1
+   },
+   "Reward": {
+    "xp": 100,
+    "companion": "sYn3rgy> He was right. It said so, in the appendix nobody opens.",
+    "flags": [
+     "he-read-31114"
+    ]
+   },
+   "Note": "fires on choice 1; the appendix node is behind Gavel and needs the citation from RULING 7 (he-copied-seven or he-tree-copied makes Gavel open at once).",
+   "Scene": "he-c2-s07",
+   "Line": 269
+  },
+  {
+   "Id": "he-e10",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Granite Slab",
+    "Arc Light",
+    "Precedent"
+   ],
+   "Objective": "pull back the Tessellate copy from their courier drop before noon",
+   "Fail": {
+    "rep": {
+     "tessellate": -1
+    },
+    "flags": [
+     "he-tess-copy-gone"
+    ]
+   },
+   "Reward": {
+    "rep": {
+     "tessellate": -2
+    },
+    "counters": {
+     "he-game": 1
+    },
+    "flags": [
+     "he-tess-copy-recovered"
+    ],
+    "unflags": [
+     "he-tess-copy"
+    ]
+   },
+   "Note": "optional, fires only if he-tess-copy; undoing the sale is possible here or in chapter 7, never later.",
+   "Scene": "he-c2-s08",
+   "Line": 283
+  },
+  {
+   "Id": "he-e11",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Granite Slab",
+    "Precedent",
+    "Arc Light",
+    "Appeal"
+   ],
+   "Objective": "read the holders of the identical positions",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "he-e11-failed"
+    ]
+   },
+   "Reward": {
+    "xp": 100,
+    "flags": [
+     "he-read-positions"
+    ]
+   },
+   "Note": "Precedent sits on the accounts node; a player who scans every node the same way walks through it. The positions resolve to one funding account.",
+   "Scene": "he-c3-s04",
+   "Line": 361
+  },
+  {
+   "Id": "he-e13",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "3",
+   "Ice": [
+    "Granite Slab",
+    "Precedent",
+    "Search Beam",
+    "Appeal",
+    "Gavel"
+   ],
+   "Objective": "reach the shoe's order for Thursday's final",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "he-e13-failed",
+     "he-fix-seen"
+    ]
+   },
+   "Reward": {
+    "xp": 150,
+    "flags": [
+     "he-at-the-shoe"
+    ]
+   },
+   "Note": "Precedent sits on the last node and the only way past it is to play every node exactly as you played chapter one's table run - the engine compares to he-e04's log if it has it, else to a steady pattern. Appeal reads your chapter-1 report back to you, slightly wrong.",
+   "Scene": "he-c6-s02",
+   "Line": 666
+  },
+  {
+   "Id": "he-e14",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "3",
+   "Ice": [
+    "Granite Slab",
+    "Arc Light",
+    "Precedent",
+    "Appeal",
+    "Search Beam"
+   ],
+   "Objective": "find who is selling the house float inside the exchange and lock them out",
+   "Fail": {
+    "heat": 3,
+    "flags": [
+     "he-e14-failed",
+     "he-float-sold"
+    ]
+   },
+   "Reward": {
+    "xp": 160,
+    "flags": [
+     "he-float-locked"
+    ]
+   },
+   "Note": "if he-tess-copy and not he-tess-copy-recovered, the seller is Tessellate and the ICE includes one Black on node five; otherwise it is Oddsworth's own hedge running on a timer and there is no Black. The log names which.",
+   "Scene": "he-c7-s03",
+   "Line": 765
+  }
+ ],
+ "Placeholders": [
+  {
+   "Kind": "NPC",
+   "Text": "REFEREE | Speaks only in rulings: \"RULING 41,208: the bet stands.\" Cannot lie, refuse a question, or care. | none",
+   "Line": 25
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Mother Oddsworth | Runs the Gilt Wheel. Exact, old, owed by everyone. \"Fair is a word for people who can afford it.\" | commons",
+   "Line": 26
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Dorrit Quill | Card sharp, the Pier's gossip exchange. Sells information for favours you will regret. | commons",
+   "Line": 27
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Inspector Deacon Mbeki | Port Authority gaming inspector. One clerk, no boat, a very neat hat. | authority",
+   "Line": 28
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Tuck | Chip runner, eleven, has memorised every table's tells. Talks fast, looks at the floor. | washline",
+   "Line": 29
+  },
+  {
+   "Kind": "NPC",
+   "Text": "The Patient Man | Wins slowly. Never raises his voice. Real handle unknown. | none",
+   "Line": 30
+  },
+  {
+   "Kind": "ICE",
+   "Text": "he-ice-gavel | Gavel | Barrier | logic | 1 | A barrier that opens for a correct citation. Prints RULING numbers while it holds.",
+   "Line": 180
+  },
+  {
+   "Kind": "ICE",
+   "Text": "he-ice-precedent | Precedent | Sentry | logic | 2 | Compares your last move with the one before it and alarms on a change of pattern.",
+   "Line": 181
+  },
+  {
+   "Kind": "ICE",
+   "Text": "he-ice-appeal | Appeal | Tracer | logic | 2 | Follows you node to node reading your arguments back to you, slightly wrong.",
+   "Line": 182
+  },
+  {
+   "Kind": "EVENT",
+   "Text": "he-ev-patient | The Patient Man's method, for runs: once per run, when the engine would have you attack an ICE, you may instead WAIT one tick; if the ICE's next move is a retreat or a reset (Sentry re-arm, Tracer restart), the node is passed with no alarm. Fires only with flag he-patient. Log: \"waits; the ICE blinks first\". The method is declining to attack and being right about it; it fails against Black ICE, which does not blink.",
+   "Line": 580
+  }
+ ],
+ "Passenger": [
+  "REFEREE> RULING. The run stands. Play on.",
+  "REFEREE> ADVISORY. You hesitated at node three. Hesitation is not a rules matter. I note it anyway.",
+  "REFEREE> CLARIFICATION. sYn3rgy's remark was not a ruling. sYn3rgy is aware of this.",
+  "REFEREE> RULING. No appeal was lodged. None was needed. Play on.",
+  "REFEREE> ADVISORY. The house does not need to win. I have said this 41,210 times. I will say it again.",
+  "REFEREE> RULING. The bet stands. It usually does. That is what a bet is.",
+  "REFEREE> CLARIFICATION. I cannot care who wins. I have been asked to note that I would, if I could.",
+  "REFEREE> ADVISORY. A child on the Pier once thanked me. It is not in the record. I put it here."
+ ],
+ "Problems": [],
+ "MinLevel": 3
+}

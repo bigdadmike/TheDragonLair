@@ -1,0 +1,241 @@
+{
+ "Prefix": "nrd",
+ "Title": "The Invoice",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "nrd-c1-s01",
+   "Act": 0,
+   "Module": "nrd",
+   "Title": "Razor Ichi is owed",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "Razor Ichi is eating alone, which he does not do.",
+    "A Tessellate subcontractor hired him for a week and paid for three days.",
+    "RAZOR ICHI> I do not want revenge. I want four days at my rate.",
+    "RAZOR ICHI> It is on their books as 'pending review'. I would like it to stop pending."
+   ],
+   "Choices": [
+    {
+     "Text": "Take it. A tenth of what you recover.",
+     "Next": "nrd-c1-s02",
+     "Effects": {
+      "flags": [
+       "nrd-in"
+      ]
+     }
+    },
+    {
+     "Text": "Tell him to hire a lawyer.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "nrd-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 19
+  },
+  {
+   "Id": "nrd-c1-s02",
+   "Act": 0,
+   "Module": "nrd",
+   "Title": "Accounts payable",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "An accounts system. Nothing in it is secret. Everything in it is slow."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "nrd-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 30
+  },
+  {
+   "Id": "nrd-c1-s03",
+   "Act": 0,
+   "Module": "nrd",
+   "Title": "Pending review",
+   "Chapter": 0,
+   "Trigger": "flag:nrd-queue",
+   "Text": [
+    "The invoice is in a queue with a great many others. All mercs. All 'pending review'.",
+    "It is not an error. It is the policy."
+   ],
+   "Choices": [
+    {
+     "Text": "Approve his and get out.",
+     "Next": "nrd-c1-s04",
+     "Effects": {
+      "credits": 160,
+      "rep": {
+       "tessellate": -3
+      },
+      "flags": [
+       "nrd-paid"
+      ]
+     }
+    },
+    {
+     "Text": "Approve the whole queue.",
+     "Next": "nrd-c1-s05",
+     "Effects": {
+      "heat": 5,
+      "humanity": 3,
+      "rep": {
+       "tessellate": -10,
+       "commons": 6
+      },
+      "flags": [
+       "nrd-all"
+      ]
+     }
+    },
+    {
+     "Text": "Approve his, and sell Tessellate the hole you used.",
+     "Next": "nrd-c1-s04",
+     "Effects": {
+      "credits": 560,
+      "humanity": -2,
+      "rep": {
+       "tessellate": 8
+      },
+      "flags": [
+       "nrd-paid"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 35
+  },
+  {
+   "Id": "nrd-c1-s04",
+   "Act": 0,
+   "Module": "nrd",
+   "Title": "Paid",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Razor Ichi counts it twice.",
+    "RAZOR ICHI> Next job you need hands, I come at the old rate. Once."
+   ],
+   "Choices": [
+    {
+     "Text": "Shake on it.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "nrd-ichi-owes-one",
+       "nrd-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 45
+  },
+  {
+   "Id": "nrd-c1-s05",
+   "Act": 0,
+   "Module": "nrd",
+   "Title": "Paid, all of them",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Razor Ichi counts it twice.",
+    "RAZOR ICHI> Next job you need hands, I come at the old rate. Once.",
+    "Every merc on the Row has your handle by nightfall. Nobody says how."
+   ],
+   "Choices": [
+    {
+     "Text": "Shake on it.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "nrd-ichi-owes-one",
+       "nrd-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 52
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "nrd-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Barrier logic",
+    "Sentry brute",
+    "Attack logic"
+   ],
+   "Objective": "reach the invoice queue",
+   "Fail": {
+    "heat": 2
+   },
+   "Reward": {
+    "flags": [
+     "nrd-queue"
+    ]
+   },
+   "Note": "an accounts system. Nothing here is secret. Everything is slow.",
+   "Scene": "nrd-c1-s02",
+   "Line": 33
+  }
+ ],
+ "Placeholders": [
+  {
+   "Kind": "NPC",
+   "Text": "Mama Ozu | short, about money, remembers everything | commons",
+   "Line": 10
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Old Teru | never smiles, counts twice | washline",
+   "Line": 11
+  },
+  {
+   "Kind": "NPC",
+   "Text": "the Vendor | feeds everyone, tells nobody | washline",
+   "Line": 12
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Razor Ichi | polite, expensive, loyal to the invoice | commons",
+   "Line": 13
+  }
+ ],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

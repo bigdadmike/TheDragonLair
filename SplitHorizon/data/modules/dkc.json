@@ -1,0 +1,254 @@
+{
+ "Prefix": "dkc",
+ "Title": "The Picket Line",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "dkc-c1-s01",
+   "Act": 0,
+   "Module": "dkc",
+   "Title": "The gate",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "Dockside gate 1. A brazier, nine people, a hand-painted sign.",
+    "Behind them, Corvid drones stacking containers where containers should not be.",
+    "A woman with a salvage hook is the one they look at when you walk up. She does not give a name and you do not ask.",
+    "sYn3rgy> Nine people and a fire.",
+    "sYn3rgy> Corvid has forty drones and a schedule. I know which one the city will remember and which one will win."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask what they need.",
+     "Next": "dkc-c1-s02",
+     "Effects": {
+      "flags": [
+       "dkc-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Walk through the line. Corvid pays for crossings.",
+     "Next": "dkc-c1-s05",
+     "Effects": {
+      "credits": 300,
+      "humanity": -3,
+      "rep": {
+       "corvid": 4,
+       "washline": -8
+      },
+      "flags": [
+       "dkc-crossed",
+       "dkc-done"
+      ]
+     }
+    },
+    {
+     "Text": "Stand with them an hour, then go.",
+     "Next": "dkc-c1-s04",
+     "Effects": {
+      "humanity": 2,
+      "rep": {
+       "washline": 3
+      },
+      "flags": [
+       "dkc-stood",
+       "dkc-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "dkc-c1-s02",
+   "Act": 0,
+   "Module": "dkc",
+   "Title": "What they need",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "HOOK> The drones are doing it wrong.",
+    "HOOK> Stack 14 is leaning. If it comes down on the gate, Corvid calls it our fault and the strike is over.",
+    "HOOK> Somebody with a deck could tell the drones to stack it right. We would rather win than be right."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell the drones.",
+     "Next": "dkc-c1-s03",
+     "Effects": {
+      "flags": [
+       "dkc-fixing"
+      ]
+     }
+    },
+    {
+     "Text": "Let stack 14 lean.",
+     "Next": "dkc-c1-s04",
+     "Effects": {
+      "humanity": -2,
+      "flags": [
+       "dkc-stood",
+       "dkc-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 31
+  },
+  {
+   "Id": "dkc-c1-s03",
+   "Act": 0,
+   "Module": "dkc",
+   "Title": "Stack 14",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The drone dispatcher host is open to anyone with a Corvid badge. You do not have a badge. You have a deck."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "dkc-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 40
+  },
+  {
+   "Id": "dkc-c1-s04",
+   "Act": 0,
+   "Module": "dkc",
+   "Title": "An hour",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The brazier does what braziers do. Somebody passes you tea in a cut-down can. Nobody asks what you do.",
+    "sYn3rgy> You stood in the cold with people who are losing. That is a thing to have done. It is in no log but mine."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 10
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 45
+  },
+  {
+   "Id": "dkc-c1-s05",
+   "Act": 0,
+   "Module": "dkc",
+   "Title": "Crossed",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Corvid pays by transfer before you are through the gate.",
+    "The woman with the hook watches you go. She does not say anything. She does not have to.",
+    "sYn3rgy> Three hundred credits. The Wash has a book. You are in it now, in a different column."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 52
+  },
+  {
+   "Id": "dkc-c1-s06",
+   "Act": 0,
+   "Module": "dkc",
+   "Title": "Stacked",
+   "Chapter": 0,
+   "Trigger": "encounter-done:dkc-e01",
+   "Text": [
+    "Stack 14 comes down - onto the quay, not the gate, in a neat line, as if a crane crew had done it.",
+    "Corvid's drones stand back from it looking surprised.",
+    "HOOK> Nobody saw you do that. Everybody saw it done. That is the best kind of help."
+   ],
+   "Choices": [
+    {
+     "Text": "Go, before the dispatcher counts drones.",
+     "Next": "",
+     "Effects": {
+      "humanity": 2,
+      "xp": 20,
+      "rep": {
+       "washline": 7,
+       "corvid": -3
+      },
+      "flags": [
+       "dkc-done",
+       "dkc-hook-knows"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 60
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "dkc-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Sentry brute"
+   ],
+   "Objective": "re-plan stack 14",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "dkc-noticed"
+    ]
+   },
+   "Reward": {
+    "xp": 30,
+    "flags": [
+     "dkc-stacked"
+    ]
+   },
+   "Note": "two nodes; the Sentry is a drone's own watchdog and is confused by a human",
+   "Scene": "dkc-c1-s03",
+   "Line": 43
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

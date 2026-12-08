@@ -1,0 +1,189 @@
+{
+ "Prefix": "lme",
+ "Title": "Sold As Seen",
+ "MinAct": 2,
+ "Entry": "act:2",
+ "EntryRaw": "act>=2",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "lme-c1-s01",
+   "Act": 0,
+   "Module": "lme",
+   "Title": "Dry shoes, again",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "A buyer in a good coat is holding a sealed box at arm's length. Thumbs is not looking at him.",
+    "BUYER> It does not power on. I paid 4,000. I would like to speak to whoever is responsible.",
+    "THUMBS> Sold as seen. You saw it."
+   ],
+   "Choices": [
+    {
+     "Text": "Offer to look at the box.",
+     "Next": "lme-c1-s02",
+     "Effects": {
+      "flags": [
+       "lme-looking"
+      ]
+     }
+    },
+    {
+     "Text": "Stay out of it.",
+     "Next": "",
+     "Effects": {
+      "xp": 5,
+      "flags": [
+       "lme-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 15
+  },
+  {
+   "Id": "lme-c1-s02",
+   "Act": 0,
+   "Module": "lme",
+   "Title": "The brick",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "It is a Halvorsen-Kato prototype case with a paving stone inside. The serial on the case is real.",
+    "sYn3rgy> The case is worth more than he paid. Neither of them knows. My favourite kind of evening."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "lme-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 25
+  },
+  {
+   "Id": "lme-c1-s03",
+   "Act": 0,
+   "Module": "lme",
+   "Title": "Misplaced Tuesday",
+   "Chapter": 0,
+   "Trigger": "encounter-done:lme-e01",
+   "Text": [
+    "The stock list says the prototype was \"misplaced\" on Tuesday, on the 12th floor. The clerk who signed is Escrow.",
+    "The case left the Spires full. It reached the market empty. Somebody in between owns a prototype."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell the buyer the case alone is worth his 4,000.",
+     "Next": "lme-c1-s04",
+     "Effects": {
+      "rep": {
+       "halvorsen": 3
+      },
+      "flags": [
+       "lme-told-buyer"
+      ]
+     }
+    },
+    {
+     "Text": "Tell Thumbs, and let him buy the case back cheap.",
+     "Next": "lme-c1-s04",
+     "Effects": {
+      "credits": 200,
+      "rep": {
+       "washline": 4
+      },
+      "flags": [
+       "lme-told-thumbs"
+      ]
+     }
+    },
+    {
+     "Text": "Go and ask Escrow who carried it down.",
+     "Next": "lme-c1-s04",
+     "Effects": {
+      "heat": 1,
+      "rep": {
+       "halvorsen": 5
+      },
+      "flags": [
+       "lme-asked-escrow"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 31
+  },
+  {
+   "Id": "lme-c1-s04",
+   "Act": 0,
+   "Module": "lme",
+   "Title": "As seen",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "By 04:00 the box has changed hands again and nobody is shouting. The paving stone is on Thumbs's shelf, priced.",
+    "THUMBS> Sold as seen. Somebody will want it. It has been in a prototype."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave it there.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "flags": [
+       "lme-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 41
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "lme-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Barrier logic",
+    "Sentry brute"
+   ],
+   "Objective": "look the serial up in Halvorsen-Kato's stock list",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "lme-serial-flagged"
+    ]
+   },
+   "Reward": {
+    "xp": 30,
+    "flags": [
+     "lme-knows-serial"
+    ]
+   },
+   "Note": "jackless, five nodes",
+   "Scene": "lme-c1-s02",
+   "Line": 29
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

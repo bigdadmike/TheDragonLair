@@ -1,0 +1,111 @@
+{
+ "Scenes": {
+  "a1-wake": "capsule",
+  "a1-sysop": "capsule",
+  "a1-first-win": "noodle",
+  "a1-first-flatline": "clinic",
+  "a2-open": "commons",
+  "a2-hum": "yard",
+  "a2-saltwire": "commons",
+  "a2-roster": "clinic",
+  "a2-clause": "clinic",
+  "a3-open": "commons",
+  "a3-wren": "yard",
+  "a3-juno": "juno",
+  "a3-nemesis": "copy",
+  "a4-open": "remainder",
+  "a4-remainder": "remainder",
+  "a4-wells": "remainder",
+  "a4-raid": "raid",
+  "a5-open": "raid",
+  "a5-hunt": "raid",
+  "a6-vault": "vault",
+  "end-release": "vault",
+  "end-erase": "vault",
+  "end-acquire": "vault",
+  "end-walk": "vault",
+  "a1-sable": "noodle"
+ },
+ "Run": "lattice",
+ "Board": "meridian",
+ "Districts": {
+  "tessellate": [
+   "The Deep Racks",
+   160,
+   70
+  ],
+  "aurelian": [
+   "The Spires",
+   330,
+   45
+  ],
+  "halvorsen": [
+   "The Spires",
+   330,
+   45
+  ],
+  "brightwater": [
+   "Clinic Row",
+   210,
+   150
+  ],
+  "commons": [
+   "Lantern Market",
+   400,
+   200
+  ],
+  "": [
+   "Neon Row",
+   500,
+   110
+  ],
+  "washline": [
+   "The Wash",
+   590,
+   200
+  ],
+  "corvid": [
+   "Dockside",
+   690,
+   145
+  ],
+  "authority": [
+   "The Shelf",
+   790,
+   190
+  ]
+ },
+ "Portraits": {
+  "MARROW": "p_marrow",
+  "SALTWIRE": "p_saltwire",
+  "WREN": "p_wren",
+  "JUNO": "p_juno",
+  "ODILE": "p_odile",
+  "COPY": "p_copy",
+  "REMAINDER": "p_remainder",
+  "sYn3rgy": "p_synergy"
+ },
+ "_about": "Scene pictures (tools/make_art.py draws them). Scenes: scene id -> picture. Run: the picture while jacked in. Board: the map of Meridian; Districts: faction -> [district name, x, y] for the job pins. Portraits: speaker tag -> a 240x240 talking head, shown at the right of the strip when that speaker talks.",
+ "Files": [
+  "capsule.png",
+  "noodle.png",
+  "clinic.png",
+  "commons.png",
+  "yard.png",
+  "juno.png",
+  "copy.png",
+  "remainder.png",
+  "raid.png",
+  "vault.png",
+  "lattice.png",
+  "meridian.png",
+  "p_marrow.png",
+  "p_saltwire.png",
+  "p_wren.png",
+  "p_juno.png",
+  "p_odile.png",
+  "p_copy.png",
+  "p_remainder.png",
+  "p_synergy.png"
+ ]
+}

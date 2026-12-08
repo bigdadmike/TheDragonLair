@@ -1,0 +1,265 @@
+{
+ "_about": "Crew progression (owner 2026-11-26 00:02: 'everyone should level, and have skills improve, equipment etc. NPC team members should do all of that themselves, based on their income and the money they have'). Each member earns their wage into their own wallet, pays their own living, earns experience on the jobs they ride, levels, raises a skill of their class at each level, and buys their own gear when they can afford it. Their skills and gear change real rolls: the Gun's shots and armour on the floor, the Mage's help on the net and at a stop, the Fixer's talk and bribes. Doc's first pass for Gandor. d20 pass (00:22): every bonus here is a d20 modifier. SH2: Decker (Sable, Kit) and Rigger (Dutch) classes.",
+ "Living": 60,
+ "XpPerTier": 30,
+ "WinBonus": 20,
+ "LevelXp": 100,
+ "LevelMax": 20,
+ "SkillMax": 6,
+ "Classes": {
+  "Gun": {
+   "Skills": [
+    [
+     "firearms",
+     "Firearms",
+     "+1 to hit a rank."
+    ],
+    [
+     "tactics",
+     "Tactics",
+     "+1 to his AC a rank: guards hit him less."
+    ],
+    [
+     "toughness",
+     "Toughness",
+     "+1 HP on the floor a rank."
+    ]
+   ],
+   "Gear": [
+    {
+     "Id": "g-sidearm",
+     "Name": "Kessler sidearm",
+     "Price": 300,
+     "What": "+1 to hit.",
+     "Hit": 1
+    },
+    {
+     "Id": "g-vest",
+     "Name": "Armour vest",
+     "Price": 500,
+     "What": "+2 AC.",
+     "Guard": -2
+    },
+    {
+     "Id": "g-smart",
+     "Name": "Smartlink",
+     "Price": 900,
+     "What": "+2 to hit.",
+     "Hit": 2
+    },
+    {
+     "Id": "g-dermal",
+     "Name": "Dermal plating",
+     "Price": 1600,
+     "What": "+3 HP, +1 AC.",
+     "Guard": -1,
+     "Hp": 3
+    },
+    {
+     "Id": "g-reflex",
+     "Name": "Reflex splice",
+     "Price": 2400,
+     "Implant": true,
+     "Attr": {
+      "REFLEX": 2
+     },
+     "What": "An implant: Reflex +2."
+    }
+   ]
+  },
+  "Mage": {
+   "Skills": [
+    [
+     "leyreading",
+     "Ley-reading",
+     "+1 a rank when she clouds a sniffer on the trade net."
+    ],
+    [
+     "warding",
+     "Warding",
+     "Every 2 ranks: a ward holds the hunter a tick longer."
+    ],
+    [
+     "glamour",
+     "Glamour",
+     "+1 a rank to your talk checks when she rides along."
+    ]
+   ],
+   "Gear": [
+    {
+     "Id": "m-chalk",
+     "Name": "Ley chalk",
+     "Price": 200,
+     "Help": 1,
+     "What": "+1 to her help."
+    },
+    {
+     "Id": "m-lens",
+     "Name": "Ley lens",
+     "Price": 600,
+     "Help": 2,
+     "What": "+2 to her help."
+    },
+    {
+     "Id": "m-focus",
+     "Name": "Bone focus",
+     "Price": 1200,
+     "Help": 3,
+     "What": "+3 to her help."
+    },
+    {
+     "Id": "m-socket",
+     "Name": "Ley socket",
+     "Price": 2000,
+     "Implant": true,
+     "Attr": {
+      "MAGIC": 2
+     },
+     "What": "An implant: Magic +2."
+    }
+   ]
+  },
+  "Fixer": {
+   "Skills": [
+    [
+     "haggling",
+     "Haggling",
+     "+1 a rank to bribes she brokers."
+    ],
+    [
+     "contacts",
+     "Contacts",
+     "+1 a rank to talk your way past an obstacle."
+    ],
+    [
+     "streetwise",
+     "Street sense",
+     "+1 a rank to spot a scam."
+    ]
+   ],
+   "Gear": [
+    {
+     "Id": "f-burners",
+     "Name": "Burner phones",
+     "Price": 250,
+     "Help": 1,
+     "What": "+1 to her help."
+    },
+    {
+     "Id": "f-ledger",
+     "Name": "Favour ledger",
+     "Price": 700,
+     "Help": 2,
+     "What": "+2 to her help."
+    },
+    {
+     "Id": "f-suit",
+     "Name": "A good suit",
+     "Price": 1100,
+     "Help": 3,
+     "What": "+3 to her help."
+    },
+    {
+     "Id": "f-voice",
+     "Name": "Voice modulator",
+     "Price": 1800,
+     "Implant": true,
+     "Attr": {
+      "PRESENCE": 2
+     },
+     "What": "An implant: Presence +2."
+    }
+   ]
+  },
+  "Decker": {
+   "Skills": [
+    [
+     "netrunning",
+     "Netrunning",
+     "+2 to the trace limit a rank when she runs your deck."
+    ],
+    [
+     "ghosting",
+     "Ghosting",
+     "+1 to the trace limit a rank: she leaves less behind."
+    ],
+    [
+     "hardware",
+     "Hardware",
+     "Every two ranks, +1 deck integrity on her runs."
+    ]
+   ],
+   "Gear": [
+    {
+     "Id": "d-trode",
+     "Name": "Trode net",
+     "Price": 400,
+     "What": "+2 trace limit on her runs.",
+     "Net": 2
+    },
+    {
+     "Id": "d-cooler",
+     "Name": "Cold-plate cooler",
+     "Price": 900,
+     "What": "+3 trace limit on her runs.",
+     "Net": 3
+    },
+    {
+     "Id": "d-logic",
+     "Name": "Logic splice",
+     "Price": 2200,
+     "Implant": true,
+     "Attr": {
+      "LOGIC": 2
+     },
+     "What": "An implant: Logic +2."
+    }
+   ]
+  },
+  "Rigger": {
+   "Skills": [
+    [
+     "driving",
+     "Driving",
+     "+1 to every leg of the getaway a rank."
+    ],
+    [
+     "drones",
+     "Drones",
+     "+1 node mapped on the drone pass a rank."
+    ],
+    [
+     "mechanic",
+     "Mechanic",
+     "Every two ranks, the van shrugs off a miss (pursuit -1 at the end)."
+    ]
+   ],
+   "Gear": [
+    {
+     "Id": "r-tyres",
+     "Name": "Run-flat tyres",
+     "Price": 350,
+     "What": "+1 to every leg of the getaway.",
+     "Drive": 1
+    },
+    {
+     "Id": "r-quad",
+     "Name": "Quad drone",
+     "Price": 800,
+     "What": "+2 nodes on the drone pass.",
+     "Drones": 2
+    },
+    {
+     "Id": "r-jack",
+     "Name": "Vehicle jack",
+     "Price": 2000,
+     "Implant": true,
+     "Attr": {
+      "REFLEX": 2
+     },
+     "What": "An implant: Reflex +2, the van is his body."
+    }
+   ]
+  }
+ }
+}

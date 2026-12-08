@@ -1,0 +1,6113 @@
+{
+ "Id": "road",
+ "Title": "On the road",
+ "Scenes": {
+  "day": {
+   "Text": [
+    "You make camp where you can. The fire is small. The dark is big."
+   ],
+   "Choices": [
+    {
+     "Text": "Sleep, and keep going in the morning.",
+     "Goto": "road"
+    },
+    {
+     "Text": "Stay put a whole day and rest properly (a long rest, but one more day of water).",
+     "Rest": "long",
+     "Goto": "day",
+     "Do": {
+      "take": {
+       "Water": 1
+      }
+     }
+    }
+   ]
+  },
+  "enc-singing-glass": {
+   "Text": [
+    "The wind finds the glass spires and they sing. It is one long, low note, then a second, then a third, like a choir that forgot the words. Your ears ache. Your feet slow down. Something in the song wants you to sit and stay. A shard on the ground flashes like a coin, right at the edge of the sound."
+   ],
+   "Choices": [
+    {
+     "Text": "Plug your ears and walk on.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "plug your ears and walk",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Listen for the words in the song.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Grab the bright shard.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "grab the bright shard",
+      "PassDo": {
+       "give": {
+        "Scrap": 2
+       }
+      }
+     }
+    }
+   ],
+   "Terrain": "glass hills"
+  },
+  "enc-glass-fox": {
+   "Text": [
+    "A fox sits on a glass ridge, and its fur glitters like frost. It watches you without fear. Its left front paw is caught in a loop of old wire, and it has been pulling at it for a long time. Its eyes are very old for such a small face."
+   ],
+   "Choices": [
+    {
+     "Text": "Free the fox.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "free the fox",
+      "PassDo": {
+       "xp": 25,
+       "give": {
+        "Seeds": 1
+       }
+      },
+      "FailDo": {
+       "take": {
+        "Jerky": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Speak to it softly, one animal to another.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40,
+      "flag": [
+       "fox-friend"
+      ]
+     }
+    },
+    {
+     "Text": "Leave it and keep walking.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "glass hills"
+  },
+  "enc-ashwolf-glint": {
+   "Text": [
+    "Two ashwolves come down the slope, grey as the dust and quiet as breath. They have followed your scent since the last ridge. Light from the glass makes their eyes burn white. The bigger one stops, and the smaller one circles behind you."
+   ],
+   "Choices": [
+    {
+     "Text": "Stand and fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "ashwolf",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Read their pack and slip away.",
+     "If": {
+      "role": "rover"
+     },
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "read their pack and slip away",
+      "PassDo": {
+       "xp": 30
+      },
+      "FailDo": {
+       "take": {
+        "Jerky": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Throw them your Jerky and back off.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      }
+     }
+    }
+   ],
+   "Terrain": "glass hills"
+  },
+  "enc-glass-pool": {
+   "Text": [
+    "A pool of melted sand has cooled into a perfect green mirror. It is cool to the touch and very still. Your own face looks back, a little older. Down in the glass, you can see a shape, like a cup or a box, held tight in the green."
+   ],
+   "Choices": [
+    {
+     "Text": "Chip the shape out.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "chip the shape out",
+      "PassDo": {
+       "give": {
+        "Scrap": 3
+       }
+      },
+      "FailDo": {
+       "take": {
+        "Ammo": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Test the glass with a scrap wire.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      }
+     }
+    },
+    {
+     "Text": "Drink nothing, touch nothing, go on.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "glass hills"
+  },
+  "enc-heat-shimmer": {
+   "Text": [
+    "Ahead, a town shimmers over the glass. You see roofs, a well, a smoke thread, and people waving. It is not there. The air bends, and the hills lie to you. But the water you are carrying feels very light, and the road you should take has gone missing."
+   ],
+   "Choices": [
+    {
+     "Text": "Find the true road by the sun.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "find the true road by the sun",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Walk toward the town anyway, just to see.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Water": 1
+      }
+     }
+    },
+    {
+     "Text": "Follow the old wind marks on the stone.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ],
+   "Terrain": "glass hills"
+  },
+  "enc-glass-hermit": {
+   "Text": [
+    "A hermit has built a hut of glass shards and sleeps in its shade. He wakes slowly and smiles with half his teeth. He says he sells maps, and the maps are all of places that do not exist yet. He wants a drink and a story. He will not take scrap."
+   ],
+   "Choices": [
+    {
+     "Text": "Share your water.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Water": 1
+      },
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Trade him a story for a map.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "trade him a story for a map",
+      "PassDo": {
+       "give": {
+        "Map scrap": 1
+       },
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Wave and walk on.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "glass hills"
+  },
+  "enc-rusted-railcar": {
+   "Text": [
+    "A railcar lies on its side by the track, its roof peeled back like a tin. Inside it is dark, and it smells of old oil and mice. Under a seat you can see a strongbox with the lid half gone. Something clanks inside the car, once, and is still."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb in and search.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "climb in and search",
+      "PassDo": {
+       "give": {
+        "Scrap": 3
+       },
+       "xp": 25,
+       "artifact": 1
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Listen first, then step in.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Ammo": 2
+      },
+      "artifact": 1
+     }
+    },
+    {
+     "Text": "Leave it. Old cars bite.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "rail line"
+  },
+  "enc-toll-crows": {
+   "Text": [
+    "Three Toll Crows stand on the track with a rope strung across it. The tall one taps a club on his palm. He says the rail is his and the price is a day of water each. His friends are bored, and bored people hit things."
+   ],
+   "Choices": [
+    {
+     "Text": "Pay the toll.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Water": 2
+      }
+     }
+    },
+    {
+     "Text": "Fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50,
+       "give": {
+        "Ammo": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "Talk the price down.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "talk the price down",
+      "PassDo": {
+       "xp": 30
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    }
+   ],
+   "Terrain": "rail line"
+  },
+  "enc-handcar-girl": {
+   "Text": [
+    "A girl pumps a handcar toward you, red-faced and laughing. Her brakes are gone. She yells a name, and then yells it again, because it is not her name. She says she will give a whole day of rest to anyone who stops her before the bend."
+   ],
+   "Choices": [
+    {
+     "Text": "Jump on and haul the brake.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "jump on and haul the brake",
+      "PassDo": {
+       "xp": 25,
+       "give": {
+        "Jerky": 2
+       }
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Jam a wrench in the wheel.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40,
+      "give": {
+       "Scrap": 2
+      }
+     }
+    },
+    {
+     "Text": "Step off the track and let her go.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "rail line"
+  },
+  "enc-bent-rail": {
+   "Text": [
+    "The rail ahead is bent into a smile. Something heavy lay on it, long ago, and left a hollow under the stones. You hear a scritch, scritch, scritch. Pipe scuttlers have made a nest in the gap, and they do not like feet."
+   ],
+   "Choices": [
+    {
+     "Text": "Clear the nest.",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "Sneak by on the far bank.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "sneak by on the far bank",
+      "PassDo": {
+       "xp": 20
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Lure them off with a tossed ration.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "xp": 30
+     }
+    }
+   ],
+   "Terrain": "rail line"
+  },
+  "enc-signal-lamp": {
+   "Text": [
+    "A signal lamp still blinks at the side of the line, green, green, red. Nothing has come down this rail in forty years. It is patient, and it is counting. Behind the lamp is a little steel box with a thumb-sized slot, humming faintly."
+   ],
+   "Choices": [
+    {
+     "Text": "Pick the box open.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "pick the box open",
+      "PassDo": {
+       "give": {
+        "Power cell": 1
+       },
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Read the blink code.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Smash the lamp and go.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Scrap": 1
+      }
+     }
+    }
+   ],
+   "Terrain": "rail line"
+  },
+  "enc-lost-caravan": {
+   "Text": [
+    "A wagon sits dead in the middle of the line, its mule long gone, its canvas flapping. The drivers lie in a row, rested and still. A tin cup is clutched in one hand. The Glow has been here, but not much. The wagon bed has a lid that is not quite shut."
+   ],
+   "Choices": [
+    {
+     "Text": "Search the wagon.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "search the wagon",
+      "PassDo": {
+       "give": {
+        "Water": 2,
+        "Jerky": 1
+       }
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Say a few words and dig a shallow bed.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Pass quietly.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "rail line"
+  },
+  "enc-green-water": {
+   "Text": [
+    "The river runs green today, and a little too warm. Fish float belly up in the reeds. Your boots feel wet through. A pale mist hangs over the stones, and it smells like a struck match. You need to cross, and the bridge is gone."
+   ],
+   "Choices": [
+    {
+     "Text": "Find a safe ford.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "find a safe ford",
+      "PassDo": {
+       "xp": 30
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Wade straight across, fast.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "wade straight across, fast",
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Follow the heron. It knows the ford.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ],
+   "Terrain": "river"
+  },
+  "enc-ferry-woman": {
+   "Text": [
+    "A woman with a flat boat and a long pole sits on the far bank. She calls the price across the water: one Ammo, or one honest favor. She has nice teeth and cold eyes. A rope across the river is her whole business, and it is old."
+   ],
+   "Choices": [
+    {
+     "Text": "Pay one Ammo.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Ammo": 1
+      }
+     }
+    },
+    {
+     "Text": "Offer her a favor instead.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "offer her a favor instead",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Ammo": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Swim.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "swim",
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    }
+   ],
+   "Terrain": "river"
+  },
+  "enc-bloomvine-bank": {
+   "Text": [
+    "The riverbank is covered in a bright, handsome vine with open red flowers. The flowers lean toward you. A bird lies still in the leaves, and the vine is easing it down. The path you need goes straight through the green."
+   ],
+   "Choices": [
+    {
+     "Text": "Cut a path.",
+     "Fight": {
+      "Foes": [
+       [
+        "bloomvine",
+        1
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "Go around.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "go around",
+      "PassDo": {
+       "xp": 20
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Calm the flowers with a hum.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 35
+     }
+    }
+   ],
+   "Terrain": "river"
+  },
+  "enc-drowned-statue": {
+   "Text": [
+    "A great stone woman wades in the river, up to her waist. One arm is raised and holds a lamp that does not burn. Water breaks around her like a promise. At her feet, something shines: a tin case, bolted to a stone, its latch green with age."
+   ],
+   "Choices": [
+    {
+     "Text": "Dive for the case.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "dive for the case",
+      "PassDo": {
+       "give": {
+        "Purge tab": 1
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Read the words on her base.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "read the words on her base",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "Salute and go on.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "river"
+  },
+  "enc-fish-singer": {
+   "Text": [
+    "A fat silver fish pokes its head from the shallows and sings. It has a very sweet voice and no idea what the words mean. It sings an old song about tomorrow's rain. It stops when you look at it, and blinks, offended."
+   ],
+   "Choices": [
+    {
+     "Text": "Applaud.",
+     "Goto": "road",
+     "Do": {
+      "xp": 20
+     }
+    },
+    {
+     "Text": "Ask it where the fast water runs.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Catch it for dinner.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "catch it for dinner",
+      "PassDo": {
+       "give": {
+        "Jerky": 2
+       }
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    }
+   ],
+   "Terrain": "river"
+  },
+  "enc-washed-crates": {
+   "Text": [
+    "Three crates have jammed in a snag of branches, still sealed with wax. The river is pulling them slowly loose. The first has a hairy rope on it. The second has a name stamped in black. The third has teeth marks. Someone, or something, got here first."
+   ],
+   "Choices": [
+    {
+     "Text": "Wade in and grab one.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "wade in and grab one",
+      "PassDo": {
+       "give": {
+        "Scrap": 2,
+        "Ammo": 2
+       }
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Check the seals for traps.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      }
+     }
+    },
+    {
+     "Text": "Leave them for the river.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "river"
+  },
+  "enc-glowmite-cellar": {
+   "Text": [
+    "A cellar mouth yawns in the rubble, and the air coming out is warm and faintly blue. Glow-mites crawl the stairs in a slow carpet. Below them, a shelf of sealed jars glints in the light. The mites click. They are guarding the shelf."
+   ],
+   "Choices": [
+    {
+     "Text": "Clear the stairs.",
+     "Fight": {
+      "Foes": [
+       [
+        "glowmite",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "give": {
+        "Purge tab": 1
+       },
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "Skip it. Not worth the rads.",
+     "Goto": "road"
+    },
+    {
+     "Text": "Distract them with a spark.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Healing herbs": 2
+      },
+      "xp": 30,
+      "artifact": 1
+     }
+    }
+   ],
+   "Glow": 2,
+   "Terrain": "ruins"
+  },
+  "enc-sentry-yard": {
+   "Text": [
+    "A rusted sentry drone hangs in a yard of broken tiles. One red eye turns, finds you, and holds. It rasps a warning in a voice like a dropped tray. You are inside a line the Old World drew. Behind it, a doorway shows a flicker of something metal."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight it.",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50,
+       "give": {
+        "Scrap": 3
+       }
+      }
+     }
+    },
+    {
+     "Text": "Say the old hail code.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "say the old hail code",
+      "PassDo": {
+       "xp": 40
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Back out slowly.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "back out slowly",
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    }
+   ],
+   "Terrain": "ruins"
+  },
+  "enc-radio-man": {
+   "Text": [
+    "An old man sits in a broken shop and sings to a radio that has no battery. He knows every word of every song. He says the songs are a map, and that the town lies at the end of the last verse. His eyes are bright and a little wrong."
+   ],
+   "Choices": [
+    {
+     "Text": "Sit and listen.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25,
+      "give": {
+       "Map scrap": 1
+      }
+     }
+    },
+    {
+     "Text": "Listen to the radio, not the man.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Give him a drink and move on.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Water": 1
+      },
+      "xp": 20
+     }
+    }
+   ],
+   "Terrain": "ruins"
+  },
+  "enc-rusthound-den": {
+   "Text": [
+    "The smell hits first, then the noise. Rusthounds are in the basement of a tumbled bank, and they have pups. The low growl is a warning, and you can see three pairs of eyes in the dark. A collapsed counter blocks the way around."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "rusthound",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Show your open hands and back away.",
+     "If": {
+      "role": "rover"
+     },
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "show your open hands and back away",
+      "PassDo": {
+       "xp": 30
+      },
+      "FailDo": {
+       "take": {
+        "Jerky": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Go around through the next street.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "ruins"
+  },
+  "enc-ash-storm": {
+   "Text": [
+    "The sky goes the color of old tin. A wall of ash rolls over the ruins, and the wind pulls at your cloak. You cannot see the next wall. Somewhere a sign bangs like a bell. You have a minute, maybe two, to find a roof."
+   ],
+   "Choices": [
+    {
+     "Text": "Find shelter.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "find shelter",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Duck into the nearest doorway and wait it out.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Water": 1
+      }
+     }
+    },
+    {
+     "Text": "Lead the party to the old cistern.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 30,
+      "give": {
+       "Water": 1
+      }
+     }
+    }
+   ],
+   "Terrain": "ruins"
+  },
+  "enc-collapsed-shop": {
+   "Text": [
+    "Half a shop still stands. The roof is gone, but the shelves are still there, full of dust and surprises. A vending machine leans against the wall, one glass eye cracked, its coin slot empty. A cat watches you from the counter, quite sure you are late."
+   ],
+   "Choices": [
+    {
+     "Text": "Search the shelves.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "search the shelves",
+      "PassDo": {
+       "give": {
+        "Scrap": 2,
+        "Jerky": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Coax the vending machine awake.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "coax the vending machine awake",
+      "PassDo": {
+       "give": {
+        "Stim": 1
+       },
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Pet the cat and go.",
+     "Goto": "road",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ],
+   "Terrain": "ruins"
+  },
+  "enc2-reed-drummer": {
+   "Text": [
+    "A heron-tall man stands knee deep in the reeds, beating a hollow log with two sticks. Fish leap at every beat and flop onto the mud. He grins at you. He says the lake pays him in suppers, and he has more supper than hands. He is not asking. He is just very pleased."
+   ],
+   "Choices": [
+    {
+     "Text": "Help him gather the fish.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "help him gather the fish",
+      "PassDo": {
+       "give": {
+        "Jerky": 2
+       },
+       "xp": 25,
+       "artifact": 1
+      }
+     }
+    },
+    {
+     "Text": "Ask him to teach you the beat.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Wave and walk on.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "lake shore"
+  },
+  "enc2-sunk-rowboat": {
+   "Text": [
+    "A rowboat sits in the shallows, full of lake water and one boot. Under the boot, tied to the seat, is an oilcloth bundle. The knot is wet and tight. Small waves lick at it. Something pale turns over, down in the weeds, and then does not."
+   ],
+   "Choices": [
+    {
+     "Text": "Wade in and fetch the bundle.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "wade in and fetch the bundle",
+      "PassDo": {
+       "give": {
+        "Ammo": 2
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Hook it with a bent wire from the shore.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      }
+     }
+    },
+    {
+     "Text": "Leave the boat to the lake.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "lake shore"
+  },
+  "enc2-reedsnapper-nest": {
+   "Text": [
+    "The path runs through a bed of reeds that is far too quiet. Eggs the size of fists sit in a mud scoop, warm and speckled. Two long shadows slide in the water on either side of you. A mother reedsnapper opens her jaws and hisses like a kettle."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "reedsnapper",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50,
+       "give": {
+        "Jerky": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Back out slowly.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "back out slowly",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Ammo": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Show her you mean no harm to the eggs.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ],
+   "Terrain": "lake shore"
+  },
+  "enc2-fog-bell": {
+   "Text": [
+    "Fog rolls off the lake and swallows the road. Somewhere ahead a bell rings, slow and sweet. You cannot tell where. Each ring seems closer to the water. The ground goes soft. A voice, very kind, says come this way, it is safe here. It is not a voice you know."
+   ],
+   "Choices": [
+    {
+     "Text": "Keep to the dry ground.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "keep to the dry ground",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Reach out and feel what is ringing.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40,
+      "give": {
+       "Silver ring with a button": 1
+      }
+     }
+    },
+    {
+     "Text": "Follow the bell.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      }
+     }
+    }
+   ],
+   "Terrain": "lake shore"
+  },
+  "enc2-fisher-folk": {
+   "Text": [
+    "Open Hand traders pull a long net up the shingle, singing off key. Their cart is heaped with smoked perch and blue glass floats. A woman waves a fish at you like a flag. They are in a hurry to sell before the weather turns, and they like to talk."
+   ],
+   "Choices": [
+    {
+     "Text": "Buy smoked perch with a little water.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Water": 1
+      },
+      "give": {
+       "Jerky": 3
+      }
+     }
+    },
+    {
+     "Text": "Ask for the shore news.",
+     "If": {
+      "rep": "free-traders-league",
+      "min": 3
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 30,
+      "give": {
+       "Map scrap": 1
+      }
+     }
+    },
+    {
+     "Text": "Haggle for a better price.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "haggle for a better price",
+      "PassDo": {
+       "give": {
+        "Jerky": 3
+       },
+       "rep": {
+        "free-traders-league": 1
+       }
+      }
+     }
+    }
+   ],
+   "Terrain": "lake shore"
+  },
+  "enc2-drowned-lantern": {
+   "Text": [
+    "A street lamp stands in the shallows, its glass whole and its light on. It has no wire. It burns a steady yellow, and fish gather under it in a ring. A small plaque on the post is full of numbers. A humming comes from the base."
+   ],
+   "Choices": [
+    {
+     "Text": "Open the base and take what hums.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Humming cylinder": 1
+      },
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Pry the plaque loose.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "pry the plaque loose",
+      "PassDo": {
+       "give": {
+        "Scrap": 3
+       }
+      },
+      "FailDo": {
+       "take": {
+        "Ammo": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Warm your hands and go on.",
+     "Goto": "road",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ],
+   "Terrain": "lake shore"
+  },
+  "enc2-walking-stump": {
+   "Text": [
+    "A stump the size of a wagon shifts its roots and steps across your path, slow as a sigh. Moss hangs on it like a beard. A tiny door in its side opens, and a squirrel in a tin hat peers out. She says the stump has right of way. She says it with great dignity."
+   ],
+   "Choices": [
+    {
+     "Text": "Bow and wait it out.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Chatter back at the squirrel.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40,
+      "give": {
+       "Seeds": 2
+      }
+     }
+    },
+    {
+     "Text": "Climb over the stump.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "climb over the stump",
+      "PassDo": {
+       "xp": 10
+      },
+      "FailDo": {
+       "take": {
+        "Jerky": 1
+       }
+      }
+     }
+    }
+   ],
+   "Terrain": "deep woods"
+  },
+  "enc2-ashwolf-hollow": {
+   "Text": [
+    "The trees close in and the light goes green. In a hollow log, three shapes shift. Ashwolves, grey and lean, lift their heads. They have been waiting for something to wander by. The old one yawns to show you all her teeth."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "ashwolf",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Sneak around the hollow.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "sneak around the hollow",
+      "PassDo": {
+       "xp": 30
+      },
+      "FailDo": {
+       "take": {
+        "Jerky": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Hold the line and stare them down.",
+     "If": {
+      "role": "warden"
+     },
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "hold the line and stare them down",
+      "PassDo": {
+       "xp": 40
+      },
+      "FailDo": {
+       "take": {
+        "Ammo": 1
+       }
+      }
+     }
+    }
+   ],
+   "Terrain": "deep woods"
+  },
+  "enc2-seed-keeper-pair": {
+   "Text": [
+    "Two Seed-Keepers in green cloaks kneel at a sapling, tying a splint to it with soft cord. One looks up and nods. They are carrying a vault seed north and the tree is in their way. The elder asks if you can spare a steady hand."
+   ],
+   "Choices": [
+    {
+     "Text": "Help them set the splint.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "help them set the splint",
+      "PassDo": {
+       "rep": {
+        "seed-keepers": 1
+       },
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Accept a gift of seeds.",
+     "If": {
+      "rep": "seed-keepers",
+      "min": 3
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Seeds": 2
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Nod and walk on.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "deep woods"
+  },
+  "enc2-spore-cloud": {
+   "Text": [
+    "A grey puffball the size of a barrel sits in the road. A boot print ends at its edge and does not come out. It breathes in, very slowly. When it breathes out, the air sparkles. Your eyes water. You begin to feel that you ought to lie down."
+   ],
+   "Choices": [
+    {
+     "Text": "Hold your breath and go around.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "hold your breath and go around",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Use a Purge tab on yourself.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Purge tab": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Rig a rag filter and clear the path.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Scrap": 2
+      },
+      "xp": 30,
+      "artifact": 1
+     }
+    }
+   ],
+   "Terrain": "deep woods"
+  },
+  "enc2-hanging-bones": {
+   "Text": [
+    "Old bottles and bits of bone hang from the branches on strings, clicking in the wind. Someone made a warning, and it is a good one. A sign says in chalk: MIND THE SNARES, I MEAN IT. A muttering comes from a tree hide above."
+   ],
+   "Choices": [
+    {
+     "Text": "Call up and ask for safe passage.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "call up and ask for safe passage",
+      "PassDo": {
+       "xp": 25,
+       "give": {
+        "Healing herbs": 1
+       }
+      },
+      "FailDo": {
+       "take": {
+        "Ammo": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Search for the snares.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "search for the snares",
+      "PassDo": {
+       "give": {
+        "Rope": 1
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Walk the trail like it is yours.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ],
+   "Terrain": "deep woods"
+  },
+  "enc2-moth-lantern": {
+   "Text": [
+    "Moths as big as hands drift between the trunks, each one lit from inside like a paper lantern. They gather around you and lead you off the path, politely. The way they lead is pretty. It is also, you notice, downhill and away from everything."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk on and ignore them.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "walk on and ignore them",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Jerky": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Ask what they want.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40,
+      "give": {
+       "Healing herbs": 2
+      }
+     }
+    },
+    {
+     "Text": "Follow them a little way.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      },
+      "take": {
+       "Water": 1
+      }
+     }
+    }
+   ],
+   "Terrain": "deep woods"
+  },
+  "enc2-salt-wagon": {
+   "Text": [
+    "A wind-wagon sits dead on the flats, its great sail hanging slack. Three Ember Clan riders argue beside it in loud, tired voices. Their mast is cracked. One sees you and waves a crowbar by way of greeting. Perhaps it is friendly. Perhaps it is just a crowbar."
+   ],
+   "Choices": [
+    {
+     "Text": "Offer Rope to mend the mast.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Rope": 1
+      },
+      "rep": {
+       "raider-clans": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Share a drink with them.",
+     "If": {
+      "rep": "raider-clans",
+      "min": 3
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Ammo": 2
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Pass wide and keep walking.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "salt flats"
+  },
+  "enc2-mirror-flat": {
+   "Text": [
+    "A skin of water lies on the salt, a hand deep and flat as a plate. The sky sits in it upside down. You walk, and you seem to walk on clouds. After an hour you cannot tell which way is up, and your feet have forgotten the way."
+   ],
+   "Choices": [
+    {
+     "Text": "Find your bearings by the sun.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "find your bearings by the sun",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Follow the old wagon ruts under the water.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 30
+     }
+    },
+    {
+     "Text": "Stop and rest until it clears.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Water": 1
+      }
+     }
+    }
+   ],
+   "Terrain": "salt flats"
+  },
+  "enc2-salt-crawler": {
+   "Text": [
+    "The crust cracks and something rises, white as bone, many legged and very hungry. It is made of salt and old shell, and it clatters like dropped dishes. It has smelled your water. It is the only thing out here that is not thirsty."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50,
+       "give": {
+        "Scrap": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "Drop a little water as a decoy and run.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Water": 1
+      }
+     }
+    },
+    {
+     "Text": "Growl it off.",
+     "If": {
+      "origin": "beast"
+     },
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "growl it off",
+      "PassDo": {
+       "xp": 30
+      },
+      "FailDo": {
+       "take": {
+        "Jerky": 1
+       }
+      }
+     }
+    }
+   ],
+   "Terrain": "salt flats"
+  },
+  "enc2-bone-tower": {
+   "Text": [
+    "A tower of stacked salt bricks stands alone, taller than a house. Someone has carved a face into it, and the face is laughing. At its foot, a trader's chest sits half sunk in the crust. A ring of dry footprints circles it twice and then goes away."
+   ],
+   "Choices": [
+    {
+     "Text": "Dig out the chest.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "dig out the chest",
+      "PassDo": {
+       "give": {
+        "Water": 2,
+        "Scrap": 2
+       },
+       "artifact": 1
+      },
+      "FailDo": {
+       "take": {
+        "Ammo": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Check the chest for a trap.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 30,
+      "artifact": 1
+     }
+    },
+    {
+     "Text": "Leave it. The tower knows something.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "salt flats"
+  },
+  "enc2-tollboss-salt": {
+   "Text": [
+    "A scarred tollboss squats on a salt block with his crew behind him. He announces a throne tax. There is no throne. There is no road. He is charging anyway, and his crew applauds. It is the most confident thing you have seen all week."
+   ],
+   "Choices": [
+    {
+     "Text": "Pay the tax.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Water": 2
+      }
+     }
+    },
+    {
+     "Text": "Fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "tollboss",
+        1
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 75,
+       "give": {
+        "Ammo": 3
+       }
+      }
+     }
+    },
+    {
+     "Text": "Tell him you are the throne's cousin.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "tell him you are the throne's cousin",
+      "PassDo": {
+       "xp": 40
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    }
+   ],
+   "Terrain": "salt flats"
+  },
+  "enc2-clan-rider": {
+   "Text": [
+    "A lone Ember Clan rider on a wind-board skims alongside you, whooping. She circles you three times, shows off a jump, and tosses you a dried date. She wants a race to the next white rock. The prize is bragging and, if you lose, your shoes."
+   ],
+   "Choices": [
+    {
+     "Text": "Race her.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "race her",
+      "PassDo": {
+       "xp": 40,
+       "rep": {
+        "raider-clans": 1
+       }
+      },
+      "FailDo": {
+       "take": {
+        "Jerky": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Overclock your legs for the dash.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40,
+      "rep": {
+       "raider-clans": 1
+      }
+     }
+    },
+    {
+     "Text": "Decline and wave.",
+     "Goto": "road",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ],
+   "Terrain": "salt flats"
+  },
+  "enc2-whiteout": {
+   "Text": [
+    "Snow comes sideways. In three steps the world is gone and the only thing left is your own breath, loud as a bellows. The wind howls. It might be words. It is probably only wind. It certainly wants you to turn left, which is wrong."
+   ],
+   "Choices": [
+    {
+     "Text": "Hold course by the wind and compass of memory.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "hold course by the wind and compass",
+      "PassDo": {
+       "xp": 30
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1,
+        "Jerky": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Rope up with your friends and shuffle on.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Rope": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Read the drift and steer by it.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ],
+   "Terrain": "snowfields"
+  },
+  "enc2-frozen-sled": {
+   "Text": [
+    "A dog sled stands in the drift, frozen as it ran. The dogs are long gone, but the driver is still upright, hands on the rail, a scarf over her face. A pack hangs on the back. The scarf, you notice, is knitted with great care."
+   ],
+   "Choices": [
+    {
+     "Text": "Search the sled.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "search the sled",
+      "PassDo": {
+       "give": {
+        "Jerky": 2,
+        "Rope": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Bury her under snow and say a word.",
+     "Goto": "road",
+     "Do": {
+      "xp": 30
+     }
+    },
+    {
+     "Text": "Salute and take only what you need.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Healing herbs": 1
+      },
+      "xp": 30
+     }
+    }
+   ],
+   "Terrain": "snowfields"
+  },
+  "enc2-rime-hounds": {
+   "Text": [
+    "White hounds trot out of the blizzard with frost on their whiskers. Three of them, lean and patient. They are not ashwolves, quite, but they have the same plans. The leader sits down in front of you and waits for the others to get in position."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "ashwolf",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Toss Jerky and back away.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      }
+     }
+    },
+    {
+     "Text": "Speak to the leader as an equal.",
+     "If": {
+      "origin": "beast"
+     },
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "speak to the leader as an equal",
+      "PassDo": {
+       "xp": 40
+      },
+      "FailDo": {
+       "take": {
+        "Jerky": 1
+       }
+      }
+     }
+    }
+   ],
+   "Terrain": "snowfields"
+  },
+  "enc2-ice-fisher": {
+   "Text": [
+    "A little woman sits by a hole in the ice with a line, a pipe, and a very large hat. She says the fish are slow today and so is the conversation. Her fire is a single coal in a can. She offers you tea, if you tell her something she has not heard."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell her a good story.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Healing herbs": 1,
+       "Jerky": 1
+      },
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Share your news plainly.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "share your news plainly",
+      "PassDo": {
+       "give": {
+        "Jerky": 1
+       },
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Drink the tea and go on.",
+     "Goto": "road",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ],
+   "Terrain": "snowfields"
+  },
+  "enc2-aurora-sign": {
+   "Text": [
+    "The sky above the snow turns green, then red, then green again. It folds like a curtain. A pattern shows in it, a ring, a bar, a ring. It looks like a message for someone. It looks, a little, like it is waiting on your answer."
+   ],
+   "Choices": [
+    {
+     "Text": "Answer the lights.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "Study the pattern and write it down.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "study the pattern and write it down",
+      "PassDo": {
+       "give": {
+        "Map scrap": 1
+       },
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Look away. It makes your eyes ache.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "snowfields"
+  },
+  "enc2-pale-warden": {
+   "Text": [
+    "A figure in a white coat strides out of the drift and lifts a hand. A Clean Line palewarden, rifle at his shoulder, patrol badge on his cap. He says you are far from your folk. He says it very politely, and he does not lower the rifle."
+   ],
+   "Choices": [
+    {
+     "Text": "Show your papers and pass.",
+     "If": {
+      "rep": "pure-human-enclave",
+      "min": 3
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 25,
+      "rep": {
+       "pure-human-enclave": 1
+      }
+     }
+    },
+    {
+     "Text": "Fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "palewarden",
+        1
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Talk your way past.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "talk your way past",
+      "PassDo": {
+       "xp": 30
+      },
+      "FailDo": {
+       "take": {
+        "Ammo": 1
+       }
+      }
+     }
+    }
+   ],
+   "Terrain": "snowfields"
+  },
+  "enc2-goat-herder": {
+   "Text": [
+    "A boy of about nine drives a herd of shaggy goats across the hill road with a stick and great authority. One goat has a bell and a tiny hat. The boy says it is a captain. He asks if you have seen his other captain, who has run off."
+   ],
+   "Choices": [
+    {
+     "Text": "Help look for the lost goat.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "help look for the lost goat",
+      "PassDo": {
+       "give": {
+        "Jerky": 2
+       },
+       "xp": 25,
+       "artifact": 1
+      }
+     }
+    },
+    {
+     "Text": "Call the goat back yourself.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40,
+      "give": {
+       "Seeds": 1
+      },
+      "artifact": 1
+     }
+    },
+    {
+     "Text": "Wave and move on.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "hill country"
+  },
+  "enc2-landslide": {
+   "Text": [
+    "Above the road, a shelf of loose stone creaks and lets go. Rock pours down like thunder with legs. You have maybe three heartbeats. Behind you is a little cave, and ahead is a long dash, and neither of them is a good idea."
+   ],
+   "Choices": [
+    {
+     "Text": "Dash across.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "dash across",
+      "PassDo": {
+       "xp": 30
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1,
+        "Ammo": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Duck into the cave.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "duck into the cave",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Jerky": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Spot the weak point and brace a shield of scrap.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40,
+      "take": {
+       "Scrap": 1
+      }
+     }
+    }
+   ],
+   "Terrain": "hill country"
+  },
+  "enc2-sentry-ridge": {
+   "Text": [
+    "A rusted sentry stands on the ridge, one arm long gone, its single eye a cold amber. It was told to guard something a very long time ago. It still means to. It rolls a few paces down the slope and says, in a thin voice, HALT."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 60,
+       "give": {
+        "Scrap": 3
+       }
+      }
+     }
+    },
+    {
+     "Text": "Give it the old stand-down words.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Power cell": 1
+      }
+     }
+    },
+    {
+     "Text": "Find the off switch.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "find the off switch",
+      "PassDo": {
+       "xp": 40,
+       "give": {
+        "Scrap": 2
+       }
+      },
+      "FailDo": {
+       "take": {
+        "Ammo": 1
+       }
+      }
+     }
+    }
+   ],
+   "Terrain": "hill country"
+  },
+  "enc2-hill-shrine": {
+   "Text": [
+    "A little cairn stands at the top of the pass, hung with ribbons and tin spoons. Offerings sit in its niches: a button, a seed, half a candle. A card says LEAVE ONE, TAKE ONE. The wind is gentle here. Whoever made it wanted you to be kind."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave a Jerky, take a Seed.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "give": {
+       "Seeds": 1
+      },
+      "xp": 25,
+      "artifact": 1
+     }
+    },
+    {
+     "Text": "Take two and say nothing.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Seeds": 2,
+       "Healing herbs": 1
+      },
+      "artifact": 1
+     }
+    },
+    {
+     "Text": "Add a ribbon and keep walking.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Terrain": "hill country"
+  },
+  "enc2-wind-wagon-merchant": {
+   "Text": [
+    "A wagon with a patched sail creaks up the road, a skinny man in a long coat driving. His goods hang in clinking bundles. He says he is Open Hand, he says it twice, and he looks over his shoulder both times. He sells in a whisper."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask for the League price.",
+     "If": {
+      "rep": "free-traders-league",
+      "min": 3
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Ammo": 2,
+       "Stim": 1
+      },
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "Buy a Stim with Scrap.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Scrap": 2
+      },
+      "give": {
+       "Stim": 1
+      }
+     }
+    },
+    {
+     "Text": "Say no thanks.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "hill country"
+  },
+  "enc2-ember-ambush": {
+   "Text": [
+    "Four riders in red scarves come down off the ridge with a whoop. Ember Clan, young ones, out to prove something. Their leader says it is a custom: you give a gift, or you give a fight. His voice cracks on the last word."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "emberblade",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50,
+       "rep": {
+        "raider-clans": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Offer a gift and a story.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "offer a gift and a story",
+      "PassDo": {
+       "xp": 30,
+       "rep": {
+        "raider-clans": 1
+       }
+      },
+      "FailDo": {
+       "take": {
+        "Jerky": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Give a gift of Jerky.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      }
+     }
+    }
+   ],
+   "Terrain": "hill country"
+  },
+  "enc3-glass-chimes": {
+   "Text": [
+    "Someone has hung shards of green glass from a dead pole, and the wind plays them. It is almost a tune. Beneath the pole sits a small tin box with a ribbon on it. A note says, in crooked letters, \"Take one, leave one.\" The box rattles. The shards seem to listen to you."
+   ],
+   "Choices": [
+    {
+     "Text": "Take what is in the box.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "take what is in the box",
+      "PassDo": {
+       "give": {
+        "Scrap": 2
+       },
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Leave a scrap and add a shard.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Scrap": 1
+      },
+      "xp": 25
+     }
+    }
+   ],
+   "Terrain": "glass hills"
+  },
+  "enc3-cullet-kiln-boy": {
+   "Text": [
+    "A boy with a soot-black face pushes a barrow of cooling glass beads along the slope. He says Mother Cullet sent him to sell, and he is terrible at it. He has never once been robbed, he says, because nobody believes he is that sad. He looks hopeful and hungry."
+   ],
+   "Choices": [
+    {
+     "Text": "Buy a bead string with jerky.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Teach him to haggle properly.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40,
+      "rep": {
+       "free-traders-league": 5
+      }
+     }
+    }
+   ],
+   "Terrain": "glass hills"
+  },
+  "enc3-hot-vent": {
+   "Text": [
+    "A crack in the hillside breathes out hot air that smells of old pennies. The glass around it has melted into fat drops. In the heat shimmer something dark sits half buried, square and metal. It would be a good find. It would also be a good way to lose eyebrows."
+   ],
+   "Choices": [
+    {
+     "Text": "Hook it out with a long pole.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "hook it out with a long pole",
+      "PassDo": {
+       "give": {
+        "Power cell": 1
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Go around the vent.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "glass hills"
+  },
+  "enc3-glass-ashwolves": {
+   "Text": [
+    "Two ashwolves pad along the ridge above, their grey coats flashing like knives against the glass. They are not hungry yet, just curious. Curious is how it begins. One sits down. The other keeps walking, and it keeps walking in a circle."
+   ],
+   "Choices": [
+    {
+     "Text": "Stand and fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "ashwolf",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Stare them down.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ],
+   "Terrain": "glass hills"
+  },
+  "enc3-rail-bell-keeper": {
+   "Text": [
+    "An old woman sits on a rail cart, ringing a brass bell once a minute. She says it keeps the ghost train honest. When it hears the bell it slows, and nobody gets flattened. She has not been flattened yet. She offers you tea that tastes like hot pennies and kindness."
+   ],
+   "Choices": [
+    {
+     "Text": "Sit and take the tea.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Water": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Ring the bell for her for a while.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "ring the bell for her for a while",
+      "PassDo": {
+       "give": {
+        "Jerky": 1
+       },
+       "xp": 25
+      }
+     }
+    }
+   ],
+   "Terrain": "rail line"
+  },
+  "enc3-switch-box": {
+   "Text": [
+    "A grey switch box stands by the rail, door hanging. Inside are colored wires and a blinking light that has blinked since before your grandmother. Something in it still thinks it has trains to route. It clicks hopefully at you. The light goes from red to amber."
+   ],
+   "Choices": [
+    {
+     "Text": "Reroute it and take its spare cells.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Power cell": 2
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Pull the wires out for scrap.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "pull the wires out for scrap",
+      "PassDo": {
+       "give": {
+        "Scrap": 3
+       }
+      },
+      "FailDo": {
+       "hp": -1
+      }
+     }
+    },
+    {
+     "Text": "Say goodbye and move on.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "rail line"
+  },
+  "enc3-tollgate-cart": {
+   "Text": [
+    "Three toughs have dragged a boxcar door across the track and call it a gate. Their leader chews a rail spike like jerky. He says the toll is something shiny, something useful, or something painful. He says it with a smile. The smile does not reach the spike."
+   ],
+   "Choices": [
+    {
+     "Text": "Pay the toll.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Scrap": 2
+      }
+     }
+    },
+    {
+     "Text": "Fight them.",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50,
+       "give": {
+        "Ammo": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Talk them down to a joke.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "talk them down to a joke",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "take": {
+        "Scrap": 1
+       }
+      }
+     }
+    }
+   ],
+   "Terrain": "rail line"
+  },
+  "enc3-ghost-schedule": {
+   "Text": [
+    "A board still hangs at a dead platform, its letters ghost-lit in pale blue. They spell arrivals you will never see. A voice from nowhere says the 4:15 is delayed. You are the only passenger. You wait, because it seems rude not to, and in the quiet you find a ticket stub."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the stub as a keepsake.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Listen to the voice a while longer.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ],
+   "Terrain": "rail line"
+  },
+  "enc3-eel-crossing": {
+   "Text": [
+    "The river is shallow here, and full of long dark shapes that hum. Electric eels, fat as your arm. Stepping stones cross the water, slick with moss. A heron watches you from the far bank, as if taking bets. It does not seem to be betting on you."
+   ],
+   "Choices": [
+    {
+     "Text": "Hop the stones.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "hop the stones",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Go upstream to find a dry crossing.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "go upstream to find a dry crossing",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    }
+   ],
+   "Terrain": "river"
+  },
+  "enc3-pike-lost-pole": {
+   "Text": [
+    "A ferry pole floats by, carved with the letters P and K. It is a long way from any ferry. Further on, a raft turns slowly in an eddy with nobody aboard, a jar of pickled eggs tied to its post. Pike will want his pole. He will pay, in his way, which is mostly insults and fish."
+   ],
+   "Choices": [
+    {
+     "Text": "Haul the pole out and carry it.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "haul the pole out and carry it",
+      "PassDo": {
+       "xp": 25,
+       "give": {
+        "Jerky": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "Grab the pickled eggs.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Jerky": 1
+      }
+     }
+    }
+   ],
+   "Terrain": "river"
+  },
+  "enc3-snapper-shallows": {
+   "Text": [
+    "The water here has the flat look of a held breath. Two reedsnappers lie in it like logs, only their eyes up. A carved bone totem warns of them, but someone has scratched it out, as a joke. Your boots are already wet."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight them.",
+     "Fight": {
+      "Foes": [
+       [
+        "reedsnapper",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Slip around the pool.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "slip around the pool",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ],
+   "Terrain": "river"
+  },
+  "enc3-washed-radio": {
+   "Text": [
+    "A radio sits on the bank, soaked and dented, and yet it is playing. A slow old song, a woman singing about rain on a roof. It cuts out when you step close and starts again when you step away. You wonder who is on the other end, and whether they have been dead long."
+   ],
+   "Choices": [
+    {
+     "Text": "Crack it open.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Sit and hear the song to the end.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Terrain": "river"
+  },
+  "enc3-hanging-garden": {
+   "Text": [
+    "A tower of stairs rises beside the road, and each landing is lush with weeds, ferns, tomato vines gone wild. The old world's rooftop garden has survived its gardeners by a century. Red fruit hangs within reach. Wasps bob near it, lazy and large, like small drunk bombers."
+   ],
+   "Choices": [
+    {
+     "Text": "Pick the fruit.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "pick the fruit",
+      "PassDo": {
+       "give": {
+        "Seeds": 2
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -1
+      }
+     }
+    },
+    {
+     "Text": "Climb up and take the best from the top.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Healing herbs": 2
+      }
+     }
+    }
+   ],
+   "Terrain": "ruins"
+  },
+  "enc3-mannequin-store": {
+   "Text": [
+    "Dozens of mannequins stand in a collapsed shop, posed in clothes that were last fashionable before the sky fell. Their faces are blank, their arms still out for a hug. Something has been arranging them, because they all face the door now. Something is polite about it."
+   ],
+   "Choices": [
+    {
+     "Text": "Search the stockroom.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "search the stockroom",
+      "PassDo": {
+       "give": {
+        "Scrap": 2,
+        "Rope": 1
+       },
+       "artifact": 1
+      },
+      "FailDo": {
+       "hp": -1
+      }
+     }
+    },
+    {
+     "Text": "Walk out backwards.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "ruins"
+  },
+  "enc3-rusthound-pack": {
+   "Text": [
+    "Four rusthounds trot out from an alley, tin ribs clattering. They are cheerful, as machines are, until they are not. One carries a stuffed toy in its teeth. It drops the toy at your feet and waits. Then the others smile in their way, with all their teeth."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "rusthound",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50,
+       "give": {
+        "Scrap": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Speak to them in hound.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ],
+   "Terrain": "ruins"
+  },
+  "enc3-lift-voice": {
+   "Text": [
+    "An elevator door stands open in a field of rubble, its little floor light still dim. A pleasant voice asks which floor you would like. There is only rubble above and below. The voice says it will take you anywhere, if you will just press a button."
+   ],
+   "Choices": [
+    {
+     "Text": "Press the top button.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Answer in its own language.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Leave it to its work.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "ruins"
+  },
+  "enc3-drift-wreck": {
+   "Text": [
+    "A small steamer lies half in the lake, its paddle wheel frozen mid-turn. Bottles rattle in its hold. A boy sits on the deck, fishing with a bent fork, and waves at you like you are late. He says the boat does not leak, it just isn't finished."
+   ],
+   "Choices": [
+    {
+     "Text": "Swap goods for a bottle.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Scrap": 1
+      },
+      "give": {
+       "Water": 2
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Help him fix the paddle wheel.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "help him fix the paddle wheel",
+      "PassDo": {
+       "give": {
+        "Jerky": 2
+       },
+       "xp": 25
+      }
+     }
+    }
+   ],
+   "Terrain": "lake shore"
+  },
+  "enc3-gull-gathering": {
+   "Text": [
+    "Gulls cover the beach, thousands, standing in neat rows all facing the water. None cry. None move. A large gull at the front turns its head and looks at you with something like worry. Then the whole flock rises, and the sky goes white with wings, and somewhere out there a storm wakes."
+   ],
+   "Choices": [
+    {
+     "Text": "Take cover in the dunes.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "take cover in the dunes",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Ask the big gull what it knows.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 40
+     }
+    }
+   ],
+   "Terrain": "lake shore"
+  },
+  "enc3-sand-dollar-fair": {
+   "Text": [
+    "A merchant of the Open Hand sets up a trading blanket on the sand with a parasol and a cheerful lie. She sells shells, hooks, and plain good rope. She says the lake is rising a finger a year and the prices with it. She would like to sell you the future, and the past, if the rate is fair."
+   ],
+   "Choices": [
+    {
+     "Text": "Buy Rope for jerky.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "give": {
+       "Rope": 1
+      }
+     }
+    },
+    {
+     "Text": "Ask for a friend's price.",
+     "If": {
+      "rep": "free-traders-league",
+      "min": 3
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Ammo": 2
+      },
+      "xp": 25
+     }
+    }
+   ],
+   "Terrain": "lake shore"
+  },
+  "enc3-drowned-bell": {
+   "Text": [
+    "Out past the shallows a church bell hangs from a drowned steeple, and when the waves lift it, it rings. Nobody built this to be heard. It sounds like someone knocking to come in. At low tide the steeple window shows a flash of pale metal."
+   ],
+   "Choices": [
+    {
+     "Text": "Wade out to the steeple.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "wade out to the steeple",
+      "PassDo": {
+       "give": {
+        "Scrap": 3
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    },
+    {
+     "Text": "Listen from the shore, then go.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Terrain": "lake shore"
+  },
+  "enc3-root-walkers": {
+   "Text": [
+    "Three walking trees amble across the path with the slow dignity of aunts. Birds ride their shoulders. A small one stops, creaking, to ask which way is the sun. You tell it. It thanks you in sap and leaves a gift of twigs behind, tied in a bow."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the twigs.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Healing herbs": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Walk with them a while.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ],
+   "Terrain": "deep woods"
+  },
+  "enc3-bloomvine-clearing": {
+   "Text": [
+    "A clearing is full of purple flowers the size of dinner plates. They smell like cake. Every one of them turns to face you at once. Bones lie at the roots, neatly arranged, in the shape of a welcome mat. The vines are already on the move, very politely."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the vines.",
+     "Fight": {
+      "Foes": [
+       [
+        "bloomvine",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50,
+       "give": {
+        "Healing herbs": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Backtrack through your own steps.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "backtrack through your own steps",
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ],
+   "Terrain": "deep woods"
+  },
+  "enc3-hermit-hut": {
+   "Text": [
+    "Smoke curls from a hut with a roof of moss. A voice inside says he does not want visitors, then asks if you have salt. He is a thin man named nothing, with a beard full of leaves. He will trade a poultice for a pinch, and a story for a seat by the fire."
+   ],
+   "Choices": [
+    {
+     "Text": "Trade a story for herbs.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "trade a story for herbs",
+      "PassDo": {
+       "give": {
+        "Healing herbs": 2
+       },
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Share the watch with him tonight.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Stim": 1
+      },
+      "xp": 25
+     }
+    }
+   ],
+   "Terrain": "deep woods"
+  },
+  "enc3-eyes-in-trees": {
+   "Text": [
+    "Pairs of eyes shine from the branches, dozens of them, small and steady. You freeze. A chorus of tiny voices says, all together, \"Is it a cat.\" You say no. Another says, \"Is it a good person.\" You say you try. The eyes blink, and the branches empty, and a nut lands in your hand."
+   ],
+   "Choices": [
+    {
+     "Text": "Eat the nut.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Seeds": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Offer a trade of jerky.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 40
+     }
+    }
+   ],
+   "Terrain": "deep woods"
+  },
+  "enc3-salt-ghost-wagon": {
+   "Text": [
+    "A wind-wagon stands on the flats with its sail slack, no clan banner, no crew. Salt has frosted every rope. On the deck a table is set for six, each plate still holding a pale lump of bread. It looks like they stepped away to answer a call. The call never ended."
+   ],
+   "Choices": [
+    {
+     "Text": "Search the hold.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "search the hold",
+      "PassDo": {
+       "give": {
+        "Water": 2,
+        "Ammo": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Bow your head and leave.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Terrain": "salt flats"
+  },
+  "enc3-white-glare": {
+   "Text": [
+    "The sun on the salt is a white hammer. Your eyes water, and the horizon shakes into three horizons, none of them true. A line of dark specks moves out there. They might be riders. They might be your own eyes giving up. You cannot tell."
+   ],
+   "Choices": [
+    {
+     "Text": "Wrap your eyes and press on.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "wrap your eyes and press",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Wait it out in the shadow of your pack.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Water": 1
+      }
+     }
+    }
+   ],
+   "Terrain": "salt flats"
+  },
+  "enc3-clan-courier": {
+   "Text": [
+    "A raider courier idles beside his sled-board, a black ribbon braided in his hair. He is not looking for a fight. He wants to know if the Throne has been taken. He says the clans are racing, and the winner will need friends. He says it as a warning, and as a bargain."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask him to pass word of you.",
+     "If": {
+      "rep": "raider-clans",
+      "min": 3
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40,
+      "rep": {
+       "raider-clans": 5
+      }
+     }
+    },
+    {
+     "Text": "Share news from the road.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Ammo": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Walk on.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "salt flats"
+  },
+  "enc3-salt-crawler-pit": {
+   "Text": [
+    "The crust cracks, and the ground opens like a mouth. Something many-legged and white rises from beneath, salt-crusted, hissing. A scuttler, huge for its kind, its shell sparkling with crystals. It is not angry. It is hungry, which on the flats counts for much the same."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50,
+       "give": {
+        "Scrap": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "Run for hard ground.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "run for hard ground",
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ],
+   "Terrain": "salt flats"
+  },
+  "enc3-snow-singer": {
+   "Text": [
+    "A woman in furs stands on a ridge of snow and sings low into the wind, and the wind answers. She says she is teaching the storm a lullaby. It has been very naughty lately. She does not stop singing as she talks. It is, in fact, quite soothing, and slightly alarming."
+   ],
+   "Choices": [
+    {
+     "Text": "Listen until the tune ends.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Join the song.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Stim": 1
+      },
+      "xp": 40
+     }
+    }
+   ],
+   "Terrain": "snowfields"
+  },
+  "enc3-snowdrift-car": {
+   "Text": [
+    "Under a drift sits an old-world car, its windows frosted like cake. Inside, a frozen traveler sits upright, hands on the wheel, a bag of canned goods beside him. He looks peaceful. The door is welded by ice. You may not want his cans. You may want them very much."
+   ],
+   "Choices": [
+    {
+     "Text": "Chip the door open.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "chip the door open",
+      "PassDo": {
+       "give": {
+        "Jerky": 2,
+        "Scrap": 1
+       }
+      },
+      "FailDo": {
+       "hp": -1
+      }
+     }
+    },
+    {
+     "Text": "Leave him his drive.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Terrain": "snowfields"
+  },
+  "enc3-rime-wolves": {
+   "Text": [
+    "Two ashwolves, grey as the snow itself, lope out of the storm. Frost clings to their whiskers. They look thin, and the snow behind them is red in places. They are not afraid of you, and that is the problem. One tests the air, and finds you interesting."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "ashwolf",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Stand your ground and calm them.",
+     "If": {
+      "role": "warden"
+     },
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "stand your ground and calm them",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ],
+   "Terrain": "snowfields"
+  },
+  "enc3-hollow-ice-lamp": {
+   "Text": [
+    "A lantern burns beneath clear ice, unmoving, green flame, no fuel in sight. It has burned since before the freeze. Beside it someone has stacked stones in a small cairn. You can warm your hands, or cut it free, though it might not like that."
+   ],
+   "Choices": [
+    {
+     "Text": "Warm your hands and rest.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Stim": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Cut it free.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Power cell": 2
+      }
+     }
+    }
+   ],
+   "Terrain": "snowfields"
+  },
+  "enc3-goat-bridge": {
+   "Text": [
+    "A rope bridge crosses a gully, and in the middle stands a very large goat, chewing. It will not move. A sign says toll is one bite of anything. The goat has a long beard and a longer opinion of you. It looks at your pack."
+   ],
+   "Choices": [
+    {
+     "Text": "Pay a bite of jerky.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Push past.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "push past",
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ],
+   "Terrain": "hill country"
+  },
+  "enc3-hill-signal-fire": {
+   "Text": [
+    "A beacon is lit on the next ridge, then another, a chain of fire running over the hills. Someone is passing news faster than any rider. A boy beside the nearest pyre says it means a trader is coming, a good one. Or a bad one. He lost the code book."
+   ],
+   "Choices": [
+    {
+     "Text": "Wait and meet the trader.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Ammo": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Join the watch for a night.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "join the watch for a night",
+      "PassDo": {
+       "give": {
+        "Map scrap": 1
+       },
+       "xp": 25
+      }
+     }
+    }
+   ],
+   "Terrain": "hill country"
+  },
+  "enc3-pale-patrol": {
+   "Text": [
+    "A palewarden in clean grey stands on the track, cloak spotless in all this dust. He asks your lineage, politely. His eyes say he already knows and dislikes it. Behind him the Clean Line banner snaps in the wind. He does not draw his blade. He is waiting for you to give him a reason."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight him.",
+     "Fight": {
+      "Foes": [
+       [
+        "palewarden",
+        1
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Talk your way past.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "talk your way past",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "take": {
+        "Scrap": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Turn aside and take another path.",
+     "Goto": "road"
+    }
+   ],
+   "Terrain": "hill country"
+  },
+  "enc3-orchard-orphan": {
+   "Text": [
+    "A tiny feral apple tree grows alone on a slope, hung with one hundred tiny apples. A girl sits beneath it with a sack, counting. She says she is taking them to Greenhollow, a week away, and she is not lost. She is looking out for lost people. She finds you, as it happens."
+   ],
+   "Choices": [
+    {
+     "Text": "Share water and walk with her a mile.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Water": 1
+      },
+      "give": {
+       "Seeds": 2
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Wish her luck.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Terrain": "hill country"
+  },
+  "wx-fog-lost-lanternman": {
+   "Text": [
+    "The fog is thick as wool. A yellow light bobs toward you, and a man appears behind it, holding a lantern in both hands like a baby. He says he has been walking to Tallow Cross since spring. He is sure it is just ahead. He has been sure for months. He looks at you with great hope."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk him to the nearest road marker.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "walk him to the nearest road marker",
+      "PassDo": {
+       "xp": 40,
+       "give": {
+        "Jerky": 1
+       }
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Share water and point him east.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Water": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Lead him by the fog-line, the way you read it.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Map scrap": 1
+      }
+     }
+    }
+   ],
+   "Weather": "fog"
+  },
+  "wx-fog-borrowed-voice": {
+   "Text": [
+    "Somebody calls your name from the gray. It is a voice you know, or nearly. It sounds like a friend who is trying very hard to sound like your friend. It calls again, from a different place. The fog is good at this. It has had practice. Your feet want to turn toward it."
+   ],
+   "Choices": [
+    {
+     "Text": "Do not answer. Walk on.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "do not answer. Walk",
+      "PassDo": {
+       "xp": 40
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Reach out and feel what is calling.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Stim": 1
+      }
+     }
+    },
+    {
+     "Text": "Call back something rude.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Weather": "fog"
+  },
+  "wx-fog-pale-shapes": {
+   "Text": [
+    "Tall pale shapes stand along the road, still as fence posts, and then one of them is a palewarden, and the rest are his friends. Fog makes soldiers of everything. They have not seen you yet. Their breath is a small cloud among the bigger cloud. One of them coughs, and sounds embarrassed."
+   ],
+   "Choices": [
+    {
+     "Text": "Ambush them in the mist.",
+     "Fight": {
+      "Foes": [
+       [
+        "palewarden",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 60
+      }
+     }
+    },
+    {
+     "Text": "Creep past in the fog.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "creep past in the fog",
+      "PassDo": {
+       "xp": 40
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Walk out and say you are lost. It is almost true.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "walk out and say you are lost. It is",
+      "PassDo": {
+       "xp": 40
+      },
+      "FailDo": {
+       "take": {
+        "Scrap": 1
+       }
+      }
+     }
+    }
+   ],
+   "Weather": "fog"
+  },
+  "wx-rain-roadside-pool": {
+   "Text": [
+    "The rain has filled a dip in the road with clean water, and in it dozens of tiny silver fish flick about. Where did they come from? Nobody knows. Fish fall with the rain sometimes, the old folk say, or hatch from the puddles of the sky. They taste of cold lightning. They are very quick."
+   ],
+   "Choices": [
+    {
+     "Text": "Scoop a few with your hands.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "scoop a few with your hands",
+      "PassDo": {
+       "give": {
+        "Jerky": 2
+       },
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Fill your flasks from the clean pool.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Water": 2
+      }
+     }
+    }
+   ],
+   "Weather": "rain"
+  },
+  "wx-rain-mud-singer": {
+   "Text": [
+    "A cart is stuck to its axles in the mud, and a woman sits on its roof singing to the rain to stop. It does not stop. She has been at it all morning. Her mule looks on with deep disapproval. She asks if you can push, or sing, and she is not picky about which."
+   ],
+   "Choices": [
+    {
+     "Text": "Put your back into the cart.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "put your back into the cart",
+      "PassDo": {
+       "xp": 40,
+       "give": {
+        "Scrap": 2
+       },
+       "artifact": 1
+      },
+      "FailDo": {
+       "hp": -1
+      }
+     }
+    },
+    {
+     "Text": "Rig a lever from her spare pole.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40,
+      "give": {
+       "Power cell": 1
+      },
+      "artifact": 1
+     }
+    },
+    {
+     "Text": "Sing a verse for luck.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Weather": "rain"
+  },
+  "wx-rain-washed-up-box": {
+   "Text": [
+    "The rain has cut a gully, and out of the clay comes a rusty metal box, handle up, like a loaf from an oven. It has been buried since before the sky burned. Water streams from its lid. Something inside clunks softly when you tap it. It sounds a little bit alive."
+   ],
+   "Choices": [
+    {
+     "Text": "Pry it open.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "pry it open",
+      "PassDo": {
+       "give": {
+        "Warm black box": 1
+       },
+       "xp": 40
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Leave it for the next flood.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Weather": "rain"
+  },
+  "wx-storm-lightning-pylon": {
+   "Text": [
+    "A skeleton of old steel stands on the ridge, a power pylon with its arms spread. Lightning loves it. Each bolt strikes it with a crack like the sky clearing its throat, and the metal sings. Between bolts it glows blue. The hair on your arms stands up and waves. Down at its foot lie fused glass and shining things."
+   ],
+   "Choices": [
+    {
+     "Text": "Dash in between strikes to grab what you can.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "dash in between strikes to grab what",
+      "PassDo": {
+       "give": {
+        "Power cell": 2
+       },
+       "xp": 40
+      },
+      "FailDo": {
+       "hp": -4
+      }
+     }
+    },
+    {
+     "Text": "Ground yourself and draw the charge off the wires.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "ground yourself and draw the charge",
+      "PassDo": {
+       "give": {
+        "Power cell": 3
+       },
+       "xp": 50
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Give the pylon a wide berth.",
+     "Goto": "road"
+    }
+   ],
+   "Weather": "storm"
+  },
+  "wx-storm-struck-sentry": {
+   "Text": [
+    "A rusted sentry stands in a field, dead for a century, until the lightning finds it. It jerks upright, smoking, eyes burning amber. It turns its head in a slow circle and finds you. Its voice crackles like frying bacon. It says, \"Intruder,\" as if it has been saving it for years."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight it.",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 60,
+       "give": {
+        "Scrap": 3
+       }
+      }
+     }
+    },
+    {
+     "Text": "Tell it the war is over.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Power cell": 1
+      }
+     }
+    },
+    {
+     "Text": "Run for the ditch.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "run for the ditch",
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ],
+   "Weather": "storm"
+  },
+  "wx-storm-glass-bloom": {
+   "Text": [
+    "Where the bolt hit the sand, it left a tree of glass, branching, clear, as fine as breath. It is still warm. Rain taps on it and it chimes. You could break off a branch. You could also stand and look. Somebody told you once that lightning leaves a gift if you are polite about it."
+   ],
+   "Choices": [
+    {
+     "Text": "Break off a glass branch.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "break off a glass branch",
+      "PassDo": {
+       "give": {
+        "Scrap": 2
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -1
+      }
+     }
+    },
+    {
+     "Text": "Stand and watch the storm for a while.",
+     "Goto": "road",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ],
+   "Weather": "storm"
+  },
+  "wx-heat-mirage-oasis": {
+   "Text": [
+    "There is a lake ahead, silver and trembling, with palms along its edge and a boat on it. You have seen this lake before, and it was a lie then. Still, your mouth wants it. The shimmer has little figures in it, waving. They look very friendly. The ground under them is plain cracked clay."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk on and ignore it.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "walk on and ignore it",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Follow the lake.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "follow the lake",
+      "PassDo": {
+       "give": {
+        "Water": 2
+       },
+       "xp": 40,
+       "artifact": 1
+      },
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    },
+    {
+     "Text": "Reach into the shimmer for what is real.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Map scrap": 1
+      },
+      "artifact": 1
+     }
+    }
+   ],
+   "Weather": "heat"
+  },
+  "wx-heat-sun-mad-trader": {
+   "Text": [
+    "A trader in a long coat sits in the road wearing three hats and no shoes. He sells shade by the hour, he says, and he has a good price on tomorrow. The sun has cooked something in his head, but he is happy. He holds up a flask and says it is cold. It is, in fact, cold."
+   ],
+   "Choices": [
+    {
+     "Text": "Trade jerky for the cold flask.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "give": {
+       "Water": 2
+      },
+      "xp": 25,
+      "artifact": 1
+     }
+    },
+    {
+     "Text": "Talk him into some sense, and some shade.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "talk him into some sense, and some",
+      "PassDo": {
+       "give": {
+        "Water": 2,
+        "Stim": 1
+       },
+       "xp": 40,
+       "artifact": 1
+      },
+      "FailDo": {
+       "take": {
+        "Scrap": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Leave him his shade.",
+     "Goto": "road"
+    }
+   ],
+   "Weather": "heat"
+  },
+  "wx-heat-shimmer-hounds": {
+   "Text": [
+    "Rusthounds lie in the road in a panting row, tin tongues out, too hot to move. Their coats are warped by the shimmer. When they see you they struggle up, steaming, and wag. Heat has made them slow and strange and cross. They are still hungry, and you are shaped like a meal."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight them while they are slow.",
+     "Fight": {
+      "Foes": [
+       [
+        "rusthound",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50,
+       "give": {
+        "Scrap": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Share water with them and move on.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Water": 1
+      },
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Go around the long way.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "go around the long way",
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ],
+   "Weather": "heat"
+  },
+  "wx-scorch-glass-road": {
+   "Text": [
+    "The sun is so fierce that the road itself has begun to melt and shine like a river of glass. Your boots stick, and then slide. Along the edge, fat droplets of gold-green glass have cooled into beads. They are too hot to hold, but a gloved hand might manage."
+   ],
+   "Choices": [
+    {
+     "Text": "Gather beads with your sleeve wrapped around your hand.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "gather beads with your sleeve wrapped",
+      "PassDo": {
+       "give": {
+        "Scrap": 3
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    },
+    {
+     "Text": "Pick your way along the shade side.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "pick your way along the shade side",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ],
+   "Weather": "scorch"
+  },
+  "wx-scorch-cooked-wagon": {
+   "Text": [
+    "A caravan wagon sits abandoned, its canvas blackened, its mules gone. Someone has painted a sun on the side, with a face, and the face is grinning. Inside, a keg of water has boiled itself quiet. A strongbox beneath the seat is too hot to touch and is the only thing worth touching."
+   ],
+   "Choices": [
+    {
+     "Text": "Fish the strongbox out with a stick.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "fish the strongbox out with a stick",
+      "PassDo": {
+       "give": {
+        "Ammo": 2,
+        "Jerky": 1
+       },
+       "artifact": 1
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Check the keg for water gone to steam.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "check the keg for water gone to steam",
+      "PassDo": {
+       "give": {
+        "Water": 1
+       },
+       "artifact": 1
+      }
+     }
+    },
+    {
+     "Text": "Read the mule tracks to where they fled.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40,
+      "give": {
+       "Healing herbs": 1
+      },
+      "artifact": 1
+     }
+    }
+   ],
+   "Weather": "scorch"
+  },
+  "wx-scorch-ember-sprite": {
+   "Text": [
+    "A bright thing dances over the road, a flame without a candle, no bigger than a crow. It is a spirewisp, drawn out by the heat, curious and not at all kind. It hums as it circles. It sets small things alight just to see what happens. Your hat is, at the moment, one of those things."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight it.",
+     "Fight": {
+      "Foes": [
+       [
+        "spirewisp",
+        1
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 60
+      }
+     }
+    },
+    {
+     "Text": "Soothe it and let it drift away.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Stim": 1
+      }
+     }
+    },
+    {
+     "Text": "Run for the shade of the rocks.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "run for the shade of the rocks",
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    }
+   ],
+   "Weather": "scorch"
+  },
+  "wx-wind-tailwind-letters": {
+   "Text": [
+    "A strong tailwind has you almost running, and with it come papers, hundreds of them, whirling past like pale birds. They are letters, old and new, dropped from some wrecked post house. Names and addresses and little hopes. You catch a few. One of them has your name on it. Or very nearly."
+   ],
+   "Choices": [
+    {
+     "Text": "Read the letter with your name.",
+     "Goto": "road",
+     "Do": {
+      "xp": 40,
+      "give": {
+       "Map scrap": 1
+      }
+     }
+    },
+    {
+     "Text": "Gather armfuls of letters to deliver.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "gather armfuls of letters to deliver",
+      "PassDo": {
+       "xp": 40,
+       "rep": {
+        "free-traders-league": 5
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Let the letters fly.",
+     "Goto": "road"
+    }
+   ],
+   "Weather": "wind"
+  },
+  "wx-wind-singing-pipes": {
+   "Text": [
+    "Someone has strung a field of pipes across a hillside, tall and short, glass and iron, and the wind plays them all at once. The sound is huge and sad and joyful. At the center sits a gray old man with his eyes closed, tuning by ear. He says it is his song to the sky. He is sure the sky is listening."
+   ],
+   "Choices": [
+    {
+     "Text": "Sit and listen to the whole song.",
+     "Goto": "road",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Help him retune the broken pipes.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "help him retune the broken pipes",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Scrap": 2
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Leave a small gift and move on.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "xp": 25
+     }
+    }
+   ],
+   "Weather": "wind"
+  },
+  "wx-wind-blown-raft": {
+   "Text": [
+    "A fat gust drives a flat-bottomed boat along the road, a raft on wheels, with a sail of stitched sacks and a skinny girl hauling the rope. She is a tinker's daughter. She has a spare seat and a map to somewhere fine. She asks if you want a ride. The raft hums with joy. It also hums with doom."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the ride.",
+     "Check": {
+      "Skill": "Driving",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "take the ride",
+      "PassDo": {
+       "xp": 40,
+       "give": {
+        "Map scrap": 1
+       }
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Wave and keep walking.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Weather": "wind"
+  },
+  "wx-dust-buried-sign": {
+   "Text": [
+    "Dust scours the road and, as it moves, a sign comes out of the ground: a tall tin signpost, lettered in an old script, with arrows pointing at nothing. Beneath it the wind has bared a hatch. It is padlocked, rusty and patient. A skeleton hand sticks up beside it, holding a key. It is most likely a joke."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the key and open the hatch.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "take the key and open the hatch",
+      "PassDo": {
+       "give": {
+        "Scrap": 2,
+        "Stim": 1
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -1
+      }
+     }
+    },
+    {
+     "Text": "Pick the padlock.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "pick the padlock",
+      "PassDo": {
+       "give": {
+        "Power cell": 1,
+        "Scrap": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "Leave it buried.",
+     "Goto": "road"
+    }
+   ],
+   "Weather": "dust"
+  },
+  "wx-dust-scuttler-wave": {
+   "Text": [
+    "The dust is a brown wall, and out of it comes a skittering tide of scuttlers, driven by the storm, climbing over each other. They are not hunting you. They are just very scared and very many. Some of them are already on your boots. Their little legs make a sound like rain on a tin roof."
+   ],
+   "Choices": [
+    {
+     "Text": "Stand and fight the swarm.",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50,
+       "give": {
+        "Scrap": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "Climb onto a high rock and wait.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "climb onto a high rock and wait",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Tell them the way out of the storm.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ],
+   "Weather": "dust"
+  },
+  "wx-dust-lost-caravan": {
+   "Text": [
+    "A bell tolls somewhere in the brown. You follow it and find a caravan huddled in a ring, mules blindfolded, drivers coughing, a girl banging a pot with a spoon to keep them together. They are out of water and nearly out of hope. A little of either from you would go a long way."
+   ],
+   "Choices": [
+    {
+     "Text": "Share water and guide them to the road.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "share water and guide them to the road",
+      "PassDo": {
+       "take": {
+        "Water": 1
+       },
+       "xp": 50,
+       "rep": {
+        "free-traders-league": 5
+       }
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       },
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Calm the drivers and organize the ring.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Ammo": 1
+      }
+     }
+    },
+    {
+     "Text": "Trade a few goods and push on.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Scrap": 1
+      },
+      "give": {
+       "Jerky": 2
+      }
+     }
+    }
+   ],
+   "Weather": "dust"
+  },
+  "wx-saltstorm-uncovered-hull": {
+   "Text": [
+    "The salt wind tears the crust off the flats like a scab, and under it, hull plates. An old ship lies buried here, a thousand miles from any sea, its bell and rails and cargo doors scoured clean and stark white. A door gapes, black inside. The storm will cover it again by evening. Whatever you take, take it now."
+   ],
+   "Choices": [
+    {
+     "Text": "Dash into the hold.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "dash into the hold",
+      "PassDo": {
+       "give": {
+        "Scrap": 3,
+        "Ammo": 2
+       },
+       "xp": 40
+      },
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    },
+    {
+     "Text": "Cut the best machinery free.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "cut the best machinery free",
+      "PassDo": {
+       "give": {
+        "Power cell": 2,
+        "Humming cylinder": 1
+       },
+       "xp": 50
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Look in from the door and leave.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Weather": "saltstorm"
+  },
+  "wx-saltstorm-salted-rider": {
+   "Text": [
+    "A rider comes out of the white storm on a wind-sled, white from head to boot, and the salt has dried on him like frost. He is alive. He is shouting that a clan chief is behind him and the Throne race is on and the whole flat is moving. He pushes a leather bag at you. Then he is gone."
+   ],
+   "Choices": [
+    {
+     "Text": "Open the bag.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Ammo": 2,
+       "Map scrap": 1
+      },
+      "xp": 25,
+      "artifact": 1
+     }
+    },
+    {
+     "Text": "Keep the bag for him and mark the spot.",
+     "If": {
+      "rep": "raider-clans",
+      "min": 3
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "raider-clans": 5
+      }
+     }
+    },
+    {
+     "Text": "Throw the bag after him.",
+     "Goto": "road"
+    }
+   ],
+   "Weather": "saltstorm"
+  },
+  "wx-saltstorm-bone-bloom": {
+   "Text": [
+    "When the storm eases, the flats are strewn with white things that look like flowers: coral spires, shells, and old bones, all crusted with salt, all lovely. A small herd of salt-camels' skeletons stands in a ring. Amid them sits a clear glass jar, in perfect shape. Something shifts in it. It might be a seed. It might be a spirit."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the jar.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "take the jar",
+      "PassDo": {
+       "give": {
+        "Seeds": 3
+       },
+       "xp": 40
+      },
+      "FailDo": {
+       "give": {
+        "Seeds": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Ask the jar what it holds.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "road",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Stim": 1
+      }
+     }
+    },
+    {
+     "Text": "Leave the white garden as it is.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Weather": "saltstorm"
+  },
+  "wx-ash-buried-cart": {
+   "Text": [
+    "The ash has fallen all night, soft as flour. Where the road dips, a drift has humped up into the shape of a cart. A wheel pokes out, and a hand-painted board that says FRESH EGGS, in letters that are very sure of themselves. Nobody answers when you call. The ash does not mind being dug."
+   ],
+   "Choices": [
+    {
+     "Text": "Dig it out with your hands.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "dig it out with your hands",
+      "PassDo": {
+       "give": {
+        "Jerky": 2,
+        "Scrap": 1
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -1
+      }
+     }
+    },
+    {
+     "Text": "Brush the board clean and read the rest.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 25
+     }
+    }
+   ],
+   "Weather": "ash"
+  },
+  "wx-ash-footprints": {
+   "Text": [
+    "Fresh ash lies smooth as paper, and across it run footprints. Bare feet, very small, going the same way as you. They stop at a rock, and start again on the far side, as if whoever made them simply stepped over the air. At the rock, a pile of pebbles has been stacked into a tiny door."
+   ],
+   "Choices": [
+    {
+     "Text": "Follow the prints a while.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "follow the prints a while",
+      "PassDo": {
+       "give": {
+        "Healing herbs": 1
+       },
+       "xp": 25,
+       "artifact": 1
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Read the trail properly.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Seeds": 2
+      },
+      "xp": 40,
+      "artifact": 1
+     }
+    },
+    {
+     "Text": "Knock on the pebble door and leave a crumb.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "xp": 25
+     }
+    }
+   ],
+   "Weather": "ash"
+  },
+  "wx-ash-ashwolf-blind": {
+   "Text": [
+    "You cannot see ten steps. The ash hangs in the air like grey fog and tastes of old fires. Then something breathes beside you, slow and warm. An ashwolf, its coat the exact colour of the weather, has been walking with you for a mile. It has only now decided to say so."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "ashwolf",
+        1
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Greet it as kin and share your jerky.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Hold your blade low and walk on.",
+     "If": {
+      "role": "warden"
+     },
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "hold your blade low and walk",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ],
+   "Weather": "ash"
+  },
+  "wx-hotash-kiln-lizard": {
+   "Text": [
+    "The ash is falling hot, and every flake stings like a tiny coal. You pull your collar up. In the road a lizard as long as a bench lies basking, its scales glowing dull orange. It purrs. It has been born for this weather, and it has never been so happy."
+   ],
+   "Choices": [
+    {
+     "Text": "Gently take a warm scale it has shed.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "gently take a warm scale it has shed",
+      "PassDo": {
+       "give": {
+        "Scrap": 2
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Shelter in its shadow and wait it out.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Water": 1
+      },
+      "xp": 25
+     }
+    }
+   ],
+   "Weather": "hotash"
+  },
+  "wx-hotash-melted-wagon": {
+   "Text": [
+    "A trader's wagon has sat out the hot ash and sagged like candle wax. The tin roof has run down over the crates. Something inside is still ticking, patient as a heart. The metal is far too hot to touch, but the cooling air is making it sing."
+   ],
+   "Choices": [
+    {
+     "Text": "Pry a crate loose with a long pole.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "pry a crate loose with a long pole",
+      "PassDo": {
+       "give": {
+        "Ammo": 2,
+        "Water": 1
+       }
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Listen to the ticking and cut the right wire.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Leave it to cool.",
+     "Goto": "road"
+    }
+   ],
+   "Weather": "hotash"
+  },
+  "wx-hotash-ember-moths": {
+   "Text": [
+    "Where the hot ash lands, tiny red moths rise out of it, as if the ash were seed. Hundreds, then thousands, each one with a spark for a body. They circle your head like a crown of bad ideas. One lands on your sleeve and begins, very gently, to eat the cloth."
+   ],
+   "Choices": [
+    {
+     "Text": "Swat and run.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "swat and run",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Stand still and let them settle.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "stand still and let them settle",
+      "PassDo": {
+       "give": {
+        "Healing herbs": 1
+       },
+       "xp": 40
+      },
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    }
+   ],
+   "Weather": "hotash"
+  },
+  "wx-acid-singing-rain": {
+   "Text": [
+    "The rain turns sour on your tongue, and everything hisses. Rust blooms on your buckles while you watch. Beside the road a row of old fence posts has eaten itself into thin, whistling reeds. The rain plays them. It is almost a hymn, and it is eating you as it plays."
+   ],
+   "Choices": [
+    {
+     "Text": "Run for the culvert and wait.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "run for the culvert and wait",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Cover your pack and walk on.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Scrap": 1
+      }
+     }
+    }
+   ],
+   "Weather": "acid"
+  },
+  "wx-acid-pitted-tank": {
+   "Text": [
+    "The acid rain has chewed a hole in the roof of an Old World tank, and the hatch beneath it has finally given way. It stands open, steaming. Inside, dry and untouched, sits a crate. The rain is still falling, hungry for the crate too. You would have to be quick."
+   ],
+   "Choices": [
+    {
+     "Text": "Dash in and grab the crate.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "dash in and grab the crate",
+      "PassDo": {
+       "give": {
+        "Ammo": 2,
+        "Power cell": 1
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    },
+    {
+     "Text": "Rig a rag shield and take your time.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Ammo": 2,
+       "Scrap": 2
+      },
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Let the weather have it.",
+     "Goto": "road"
+    }
+   ],
+   "Weather": "acid"
+  },
+  "wx-acid-green-puddles": {
+   "Text": [
+    "Puddles stand across the road, bright green and bubbling. Something has built a bridge of flat stones across the worst of them, and a small tin sign says PLEASE DO NOT SWIM. A scuttler waits at the end of the bridge, wearing a crust of salt like a tiny cloak. It looks offended on the bridge's behalf."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight it.",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        1
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Cross the stones carefully.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "cross the stones carefully",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ],
+   "Weather": "acid"
+  },
+  "wx-glowstorm-green-sheets": {
+   "Text": [
+    "The sky turns the green of old bottles, and curtains of light roll down over the road. Your hair lifts. The teeth in your head hum. You can almost see the bones of your hand through the skin. It is horrible, and it is also, you must admit, the best light show in a hundred miles."
+   ],
+   "Choices": [
+    {
+     "Text": "Dive for the lee of a rock.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "dive for the lee of a rock",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Open your mind and ride it.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Stim": 1
+      },
+      "xp": 40
+     }
+    }
+   ],
+   "Weather": "glowstorm",
+   "Glow": 2
+  },
+  "wx-glowstorm-waking-weeds": {
+   "Text": [
+    "The storm has woken something in the ditch. Pale weeds, thick as ropes, stand up on their roots and sway in time with the thunder. They glow from the inside, like lanterns of bad news. Glowmites boil up out of the soil to feed. The weeds are not hostile. The mites are."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the mites.",
+     "Fight": {
+      "Foes": [
+       [
+        "glowmite",
+        2
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50,
+       "give": {
+        "Seeds": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Pick your way along the far verge.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "pick your way along the far verge",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ],
+   "Weather": "glowstorm",
+   "Glow": 3
+  },
+  "wx-glowstorm-lit-skeleton": {
+   "Text": [
+    "In the green storm light a skeleton sits against a signpost, every bone lit up like a lamp. It wears a pack that has outlived the rest of the traveller. A hand rests on its knee, and in the hand there is a silver ring with a small button. The storm hums louder when you look at it."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the ring and the pack.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "take the ring and the pack",
+      "PassDo": {
+       "give": {
+        "Silver ring with a button": 1,
+        "Water": 1
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Bury the bones in the ash and go on.",
+     "Goto": "road",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ],
+   "Weather": "glowstorm",
+   "Glow": 2
+  },
+  "wx-cold-frozen-well": {
+   "Text": [
+    "The cold is the kind that makes your breath rattle. A village well stands by the road, its rope frozen stiff as a bone. Something below is knocking, very politely, on the ice. A thin voice says it will give you something warm if you will only break the lid."
+   ],
+   "Choices": [
+    {
+     "Text": "Break the ice and pull up the bucket.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "break the ice and pull up the bucket",
+      "PassDo": {
+       "give": {
+        "Water": 2,
+        "Stim": 1
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Say sorry and walk on.",
+     "Goto": "road"
+    }
+   ],
+   "Weather": "cold"
+  },
+  "wx-cold-sleeping-herd": {
+   "Text": [
+    "A herd of woolly beasts has lain down in the road, tucked up flank to flank for the warmth. Their breath makes one cloud. They do not mind you stepping among them. An old bull opens one eye and moves over a little, as if making room, which is the kindest thing anyone has done all week."
+   ],
+   "Choices": [
+    {
+     "Text": "Sit with them and warm up.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Stim": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Ask the old bull the way.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Quietly shear a handful of wool.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 10,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "quietly shear a handful of wool",
+      "PassDo": {
+       "give": {
+        "Rope": 1
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -1
+      }
+     }
+    }
+   ],
+   "Weather": "cold"
+  },
+  "wx-cold-icicle-caravan": {
+   "Text": [
+    "A caravan has frozen where it stood. Icicles hang from every wagon like glass beards. The drivers are alive, just slow, sitting in their furs and blinking at one another every minute. They would pay well for a fire, or for a joke to pass the time. They have run out of both."
+   ],
+   "Choices": [
+    {
+     "Text": "Light a fire for them.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Scrap": 1
+      },
+      "xp": 40,
+      "give": {
+       "Jerky": 2
+      }
+     }
+    },
+    {
+     "Text": "Tell the story of the goat on the bridge.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Ammo": 1
+      },
+      "xp": 50
+     }
+    }
+   ],
+   "Weather": "cold"
+  },
+  "wx-snow-white-door": {
+   "Text": [
+    "The snow has fallen thick and soft, and all the tracks are gone. In the middle of it stands a door, upright, painted white, with no house behind it. The knocker is a brass hand. When you step closer it knocks twice on its own, as if you were the one expected."
+   ],
+   "Choices": [
+    {
+     "Text": "Open it.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "open it",
+      "PassDo": {
+       "give": {
+        "Healing herbs": 2
+       },
+       "xp": 25,
+       "artifact": 1
+      },
+      "FailDo": {
+       "hp": -1
+      }
+     }
+    },
+    {
+     "Text": "Knock back and wait.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Weather": "snow"
+  },
+  "wx-snow-snow-hounds": {
+   "Text": [
+    "Four hounds, snow-white and eager, pull a sled across the drifts. The driver is a girl in a bearskin hat, and she is lost, and she is cheerful about it. Her sled is full of jars. She asks if you know a place called Tallow Cross, in the tone of someone asking for a sin."
+   ],
+   "Choices": [
+    {
+     "Text": "Point the way and take a jar.",
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Jerky": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Talk to the lead hound.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Walk her there yourself.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "walk her there yourself",
+      "PassDo": {
+       "give": {
+        "Ammo": 2
+       },
+       "xp": 40
+      },
+      "FailDo": {
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    }
+   ],
+   "Weather": "snow"
+  },
+  "wx-snow-buried-beacon": {
+   "Text": [
+    "Under a fresh blanket of snow, something is humming. You scrape it with a boot, and a red lamp lights up, deep inside the drift. An Old World beacon, still faithful, still calling for someone who will never come. The snow wants it back, and is quietly filling the hole again."
+   ],
+   "Choices": [
+    {
+     "Text": "Dig it out.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "dig it out",
+      "PassDo": {
+       "give": {
+        "Power cell": 1
+       },
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -1
+      }
+     }
+    },
+    {
+     "Text": "Switch it off and take its cell.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Power cell": 2
+      },
+      "xp": 40
+     }
+    }
+   ],
+   "Weather": "snow"
+  },
+  "wx-blizzard-lost-lantern": {
+   "Text": [
+    "The blizzard is a white wall. You cannot find your own feet. A lantern bobs ahead of you, then behind, then ahead. It never gets closer. It is trying, you realise, to lead someone. It is trying very hard. You do not know if it knows where it is going."
+   ],
+   "Choices": [
+    {
+     "Text": "Follow the lantern.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 14,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "follow the lantern",
+      "PassDo": {
+       "give": {
+        "Water": 1
+       },
+       "xp": 50
+      },
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    },
+    {
+     "Text": "Dig a hole and wait for the storm to pass.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "dig a hole and wait for the storm",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ],
+   "Weather": "blizzard"
+  },
+  "wx-blizzard-huddle": {
+   "Text": [
+    "Six strangers have dug into a drift and are sharing one fire, one pot, and no names. They shuffle over and make room, because that is how it is in a blizzard. A tinker snores. A child counts the sparks. Someone hands you a bowl without asking what you are."
+   ],
+   "Choices": [
+    {
+     "Text": "Sit and share the pot.",
+     "Goto": "road",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "give": {
+       "Stim": 1
+      },
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Keep the group's spirits up until dawn.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Healing herbs": 1,
+       "Ammo": 1
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "Move on when the wind drops.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "move on when the wind drops",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ],
+   "Weather": "blizzard"
+  },
+  "wx-hail-stone-rain": {
+   "Text": [
+    "The hail comes down in stones the size of eggs, and it rings on every roof and rock like a bad drum solo. One bounces off your shoulder and you swear at it. A rusted sentry stands in the road, dented all over, and it keeps trying to shelter under its own hat."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the sentry.",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "road",
+      "Lose": "road",
+      "WinDo": {
+       "xp": 50,
+       "give": {
+        "Power cell": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Duck under a wrecked truck and wait.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Weather": "hail"
+  },
+  "wx-hail-crystal-harvest": {
+   "Text": [
+    "The hail has stopped, and the road is covered in clear ice stones, each with a tiny green star in its heart. They are melting fast. Somebody should gather them, quickly. A woman in a leather coat is already on her knees doing just that, and she glares at you like you are late to the harvest."
+   ],
+   "Choices": [
+    {
+     "Text": "Gather a handful before they melt.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "road",
+      "Fail": "road",
+      "What": "gather a handful before they melt",
+      "PassDo": {
+       "give": {
+        "Scrap": 2,
+        "Seeds": 1
+       },
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Show her what the stars are good for.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 40
+     }
+    }
+   ],
+   "Weather": "hail"
+  },
+  "wx-aurora-talking-radio": {
+   "Text": [
+    "The sky is ribboned green and pink, and the old radio in your pack, the one that has been dead for years, begins to murmur. A voice reads a list of numbers. Then a list of names. One of them is yours, and a place where you have not yet been. The static laughs, softly."
+   ],
+   "Choices": [
+    {
+     "Text": "Tune it and write down the numbers.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "Turn it off. Some doors should stay shut.",
+     "Goto": "road",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Answer it, in kind.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 40
+     }
+    }
+   ],
+   "Weather": "aurora"
+  },
+  "wx-aurora-dancing-light": {
+   "Text": [
+    "The lights come down low and walk across the road like tall people in long coats. They do not speak. They bow. Where their hems touch the ground, small flowers open for a moment, then fold again. You find you are bowing back. It feels like manners with the sky."
+   ],
+   "Choices": [
+    {
+     "Text": "Bow and watch them pass.",
+     "Goto": "road",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Follow them for a moment, in your mind.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "road",
+     "Do": {
+      "give": {
+       "Stim": 1
+      },
+      "xp": 60,
+      "artifact": 1
+     }
+    }
+   ],
+   "Weather": "aurora"
+  }
+ }
+}

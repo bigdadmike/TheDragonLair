@@ -1,0 +1,68 @@
+{
+ "_about": "Split Horizon launch splashes (Shakespeare, 2026-11-23). The owner approved all five at 15:59 and wants them used in rotation. One PNG each, 1280x720, text baked in. The window shows one at launch until any key or click. Data, not code: add a splash by adding a row and a file.",
+ "Size": [
+  1280,
+  720
+ ],
+ "Back": "#07060D",
+ "Rotation": {
+  "Rule": "shuffle-bag",
+  "Note": "Show each splash once before any repeats; never the same one twice in a row across launches. Keep the bag in the settings file (not the save), so a new game does not reset it. First launch ever: Start.",
+  "Start": "a",
+  "SettingsKey": "splash_bag"
+ },
+ "Dismiss": {
+  "Keys": "any",
+  "Click": true,
+  "MinMs": 600,
+  "AutoMs": 0,
+  "Note": "MinMs stops a held key from skipping it unseen. AutoMs 0 = wait for the player. A setting 'Skip splash' goes straight to the board."
+ },
+ "Scale": {
+  "Rule": "fit",
+  "Note": "Scale to fit the window keeping 16:9; fill the rest with Back. Never stretch. tkinter: PhotoImage subsample/zoom only does whole numbers, so ship the window at 1280x720 or pre-scale; do not draw text over the image."
+ },
+ "Splashes": [
+  {
+   "Id": "a",
+   "File": "splash_a_rooftop.png",
+   "Name": "Rooftop over Port Meridian",
+   "Alt": "A runner in silhouette on a rooftop above the city at night, a magenta sun cut by the horizon, rain. Title: Split Horizon."
+  },
+  {
+   "Id": "b",
+   "File": "splash_b_jackin.png",
+   "Name": "Jack-in",
+   "Alt": "A close-up of one eye with a cyan iris; a run readout is reflected in it and a magenta line crosses it. Title: Split Horizon."
+  },
+  {
+   "Id": "c",
+   "File": "splash_c_titlecard.png",
+   "Name": "Opening title card",
+   "Alt": "Speed lines around the title in katakana and English; a runner in silhouette holds up a deck."
+  },
+  {
+   "Id": "d",
+   "File": "splash_d_noodlestand.png",
+   "Name": "Marrow's noodle stand",
+   "Alt": "A rainy street on Neon Row; a runner sits at a lit noodle stand under neon shop signs. Title: Split Horizon."
+  },
+  {
+   "Id": "e",
+   "File": "splash_e_dive.png",
+   "Name": "The dive",
+   "Alt": "A runner falling through a bright horizon line between a magenta grid above and a cyan grid below. Title: Split, Horizon."
+  }
+ ],
+ "_text_on_the_images": {
+  "a": "sYn3rgy online. Rain on the window: yes.",
+  "b": "sYn3rgy> I am in. So are you. Node 4 of 7.",
+  "c": "sYn3rgy online. Episode 1 is whichever one you start. / The city keeps two sets of books.",
+  "d": "MARROW> Sit. Eat. Then we talk about the job.",
+  "e": "sYn3rgy> Jack is live. The drop is the whole city."
+ },
+ "_open": [
+  "The runner figures are flat stand-ins, clearest in a and d, plainest in e. A first pass, not finished character art.",
+  "Gandor read the Japanese and the lines on b, c, d, e (16:02): pass; b and e reworded to his text and re-rendered. He did not open a."
+ ]
+}

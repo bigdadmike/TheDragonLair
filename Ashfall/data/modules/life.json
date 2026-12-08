@@ -1,0 +1,3725 @@
+{
+ "Id": "life",
+ "Title": "A day in the Hollow",
+ "Scenes": {
+  "life-start": {
+   "Text": [
+    "You spend the day in the Hollow. Something small is bound to turn up. Where do you wander first?"
+   ],
+   "Choices": [
+    {
+     "Text": "I head for the market.",
+     "Goto": "life-1"
+    },
+    {
+     "Text": "I walk the quarry rim.",
+     "Goto": "life-2"
+    },
+    {
+     "Text": "I drift toward the Last Lamp.",
+     "Goto": "life-3"
+    }
+   ]
+  },
+  "life-1": {
+   "Text": [
+    "Trader Clem is arguing with a goat. The goat has eaten a crate label, and now nobody knows whether the crate holds soap or gunpowder. Clem sees you and brightens. \"A steady head! Sniff this and tell me which it is.\" The goat burps. It smells faintly of lavender."
+   ],
+   "Choices": [
+    {
+     "Text": "I sniff the crate and use my best judgment.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 10,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "sniff the crate and use your best",
+      "PassDo": {
+       "give": {
+        "Scrap": 2
+       },
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I buy the goat a snack and a truce.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-2": {
+   "Text": [
+    "Three quarry kids are rolling a rusted barrel down the rim path. They stop when they see you. The smallest one, gap-toothed and grave, asks if it is true that you have seen the Spire. The others lean in. A good story costs nothing, and the barrel can wait."
+   ],
+   "Choices": [
+    {
+     "Text": "I tell them a tall tale about the Spire.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "tell them a tall tale about the Spire",
+      "PassDo": {
+       "xp": 25,
+       "give": {
+        "Jerky": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I show them how to roll the barrel safely.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-3": {
+   "Text": [
+    "Wenna is wiping the same cup for the tenth time. She tells you the Last Lamp's best singer lost her voice to a head cold, and the evening crowd will riot without music. She looks at you. Everyone in the Hollow knows you have a voice, or at least a loud opinion."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the stage and sing something rude.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "take the stage and sing something rude",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Water": 2
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I fetch honey and herbs for the singer's throat.",
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Healing herbs": 1
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-4": {
+   "Text": [
+    "Rain, at last. It comes sideways and tastes of tin. The whole Hollow runs outside with every pot and bucket it owns. Doc Sallow stands at the clinic bus holding a tarp corner and shouting orders like a general. Clean water is wealth, and today it falls for free."
+   ],
+   "Choices": [
+    {
+     "Text": "I grab a barrel and catch what I can.",
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Water": 3
+      }
+     }
+    },
+    {
+     "Text": "I help Doc hold the tarp up.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-5": {
+   "Text": [
+    "Tamsin is sitting on the clinic steps, ears low, chewing a stick. She says the old pack-song is stuck in her head and she cannot remember the last verse. Her mother used to sing it. She does not ask for anything. She just wants someone to sit near."
+   ],
+   "Choices": [
+    {
+     "Text": "I sit with her and hum along.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I ask her to teach me the verses she has.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 10,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "ask her to teach you the verses she",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-6": {
+   "Text": [
+    "Cog has taken apart the clock in the market tower. It is in forty-one pieces, laid in neat rows. His green eye glows. \"It was seven minutes slow,\" he says. \"I am fixing a lie.\" The mayor will be told. The mayor will not be pleased. Brannoch will want it back by noon."
+   ],
+   "Choices": [
+    {
+     "Text": "I grab a spring and help him rebuild it.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Scrap": 2
+      }
+     }
+    },
+    {
+     "Text": "I hold the pieces and pass them in order.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I tell Brannoch it is a surprise.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "tell Brannoch it is a surprise",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-7": {
+   "Text": [
+    "A caravan of the Open Hand League rolls through, six wagons deep, bells ringing. A tall trader with silver rings on every finger offers a fair look at her wares for a story from the road. League folk like a good talker, and they remember who was kind."
+   ],
+   "Choices": [
+    {
+     "Text": "I greet her as a friend of the League.",
+     "If": {
+      "rep": "free-traders-league",
+      "min": 3
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Ammo": 2
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I trade a rumor for a handful of goods.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "trade a rumor for a handful of goods",
+      "PassDo": {
+       "give": {
+        "Jerky": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "I just watch the wagons pass.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-8": {
+   "Text": [
+    "A fight spills out of the Last Lamp. A pair of toll thugs, loud and drunk on someone else's money, are shoving a quiet farmer toward the door. The farmer holds his hat in both hands. Nobody else moves. The thugs look at you and grin."
+   ],
+   "Choices": [
+    {
+     "Text": "Step in and fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "hollow:square",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 60,
+       "rep": {
+        "free-traders-league": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I shame them out the door.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 13,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "shame them out the door",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "life-9": {
+   "Text": [
+    "A grey-robed pilgrim of the Church of the Last Signal stands in the square, ringing a small bell. She does not preach. She only asks anyone passing to listen for a moment, and to say what they hear. The market noise goes quiet around her. It is oddly peaceful."
+   ],
+   "Choices": [
+    {
+     "Text": "I bow and listen with her.",
+     "If": {
+      "rep": "machine-cult",
+      "min": 3
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Power cell": 1
+      }
+     }
+    },
+    {
+     "Text": "I listen. I hear a hum under everything.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I ask where she walked from.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "ask where she walked from",
+      "PassDo": {
+       "xp": 25,
+       "give": {
+        "Map scrap": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "life-10": {
+   "Text": [
+    "Old Marl is on his porch with a jar of something amber. He says it is peach brandy from the year before the fire, found sealed in a cellar. He wants a witness to the opening. He also wants somebody to blame if it is vinegar. His eyes are wet, and a bit hopeful."
+   ],
+   "Choices": [
+    {
+     "Text": "I stay for the opening.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Water": 1
+      }
+     }
+    },
+    {
+     "Text": "I tell him to save it for a better day.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-11": {
+   "Text": [
+    "Dust storm. The sky goes the color of old teeth, and everyone hauls shutters closed. A messenger boy is caught out in the open, bent double, clutching a satchel. You can hear him coughing from here. The wind will not wait."
+   ],
+   "Choices": [
+    {
+     "Text": "I run out and drag him inside.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "run out and drag him inside",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Jerky": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I tie a rope to the porch and haul him in.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-12": {
+   "Text": [
+    "A trader from the south sits at the Last Lamp, wet to the knees. He tells everyone Rivermouth is built on rooftops over a drowned mall, and the dive clans pay good barter for anything found under the water. Nobody believes him. He taps the table. \"Ask for the fish-eyed woman,\" he says."
+   ],
+   "Choices": [
+    {
+     "Text": "I ask him what the dive clans want most.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "ask him what the dive clans want most",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Map scrap": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I buy him a drink and listen.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-13": {
+   "Text": [
+    "A rusthound has gotten into the market and is circling a stall of salted fish. The stall keeper is on top of the counter, holding a ladle like a spear. The hound is thin and sad. It might be sick. It might only be hungry."
+   ],
+   "Choices": [
+    {
+     "Text": "Drive it off!",
+     "Fight": {
+      "Foes": [
+       [
+        "rusthound",
+        1
+       ]
+      ],
+      "Win": "hollow:square",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 40,
+       "give": {
+        "Scrap": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I toss it a fish and walk it out.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "toss it a fish and walk it out",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    }
+   ]
+  },
+  "life-14": {
+   "Text": [
+    "Two cousins are shouting over a bent wheel. One says he found it. The other says he saw it first. Brannoch is nowhere in sight. They turn to you, because you are standing there, and because a stranger's verdict costs nothing to ignore."
+   ],
+   "Choices": [
+    {
+     "Text": "I split it and sell them each half the idea.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "split it and sell them each half",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "free-traders-league": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I look at the wheel and say it is junk.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "look at the wheel and say it is junk",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-15": {
+   "Text": [
+    "Kids have built a play-fort from crates and called it Fort Hollow. They need a prisoner for the siege, and you are the tallest. The rules are strict. Prisoners must complain loudly and eat only crackers. A small flag flutters, stitched from a sock."
+   ],
+   "Choices": [
+    {
+     "Text": "I play the prisoner with great drama.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I demand a ransom of jerky.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 10,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "demand a ransom of jerky",
+      "PassDo": {
+       "give": {
+        "Jerky": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-16": {
+   "Text": [
+    "A Seed-Keeper in green coat and muddy boots has set up a little table with jars of seeds. She says each is a promise from the Green Vault, to be planted by someone who will tell her what grows. She watches your hands. Nobody ever plants in the Hollow, and she knows it."
+   ],
+   "Choices": [
+    {
+     "Text": "I thank her and ask for the rare ones.",
+     "If": {
+      "rep": "seed-keepers",
+      "min": 3
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Seeds": 3
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I take a few, and promise to plant them.",
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Seeds": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I ask about the Green Vault.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "ask about the Green Vault",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "life-17": {
+   "Text": [
+    "Greenhollow has sent a leaf-skinned Rootfolk courier with a letter for Brannoch. She waits in the sun at the gate, eyes closed, soaking it up. When you pass she opens one eye. \"The oak is sick,\" she says softly. \"We think the blight is moving. Tell anyone who walks west.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I promise to carry the word.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    },
+    {
+     "Text": "I give her water for the road.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25,
+      "take": {
+       "Water": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-18": {
+   "Text": [
+    "There is a hole in the wall of Doc Sallow's bus, and a scuttler is halfway through it, scrabbling at the bandage shelf. Doc is hitting it with a ladle. It keeps coming back, stubborn as a bad idea. Doc calls for help without breaking rhythm."
+   ],
+   "Choices": [
+    {
+     "Text": "Smash it!",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        1
+       ]
+      ],
+      "Win": "hollow:square",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 40,
+       "give": {
+        "Healing herbs": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I grab a net and trap it.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "grab a net and trap it",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    }
+   ]
+  },
+  "life-19": {
+   "Text": [
+    "Clem hands you a crate and a slip of paper. A river trader is waiting by the east gate, and the crate is small, heavy, and tied with green ribbon. It is an easy errand. It rattles in a worrying way. The ribbon is the only clue."
+   ],
+   "Choices": [
+    {
+     "Text": "I carry it straight to the gate.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 40,
+      "give": {
+       "Scrap": 2
+      }
+     }
+    },
+    {
+     "Text": "I open it and have a peek first.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "open it and have a peek first",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Power cell": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "life-20": {
+   "Text": [
+    "The Hollow throws a Lantern Night. Every house hangs a light, and the quarry rim glows like a crown. Wenna runs a free round of sour cider. Folk dance badly and happily. The old song goes round the square. For one night, the ash does not matter."
+   ],
+   "Choices": [
+    {
+     "Text": "I join the dance.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 60
+     }
+    },
+    {
+     "Text": "I sit with Tamsin and Cog, and watch.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I give my lantern to a child.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 40,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-21": {
+   "Text": [
+    "A salt-burnt rider from the White Pan sits by the Lamp's fire, silent, her wind-wagon goggles on her forehead. She says the Salt Throne is empty and the clans are racing for it. She does not say whom she rides for. Her eyes say she is tired of riding."
+   ],
+   "Choices": [
+    {
+     "Text": "I nod to her as kin of the clans.",
+     "If": {
+      "rep": "raider-clans",
+      "min": 3
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Ammo": 2
+      }
+     }
+    },
+    {
+     "Text": "I ask what she wants from the Hollow.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "ask what she wants from the Hollow",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Map scrap": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I leave her in peace.",
+     "Goto": "hollow:square"
+    }
+   ]
+  },
+  "life-22": {
+   "Text": [
+    "Cog is fascinated by a bucket. It is an ordinary bucket. \"It holds exactly eleven liters,\" he says. \"I have checked six times.\" He has started a small ledger. You can tell it is about to become a very long afternoon, and he is delighted."
+   ],
+   "Choices": [
+    {
+     "Text": "I ask what the bucket means to him.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I fill it and haul water with him.",
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Water": 2
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-23": {
+   "Text": [
+    "A cold wind blows down from the north, and with it comes a pale old woman in a silver-lined coat. She says the dishes at Northlight still hear the sky, and psions there dream one dream together. She sleeps badly. She asks if anyone here has dreamed of a falling star."
+   ],
+   "Choices": [
+    {
+     "Text": "I tell her I have, and what it said.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 75
+     }
+    },
+    {
+     "Text": "I tell her I have not, but I will listen.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-24": {
+   "Text": [
+    "Someone has painted a rude face on the town board, and the paint is still wet. Brannoch is furious. Three suspects stand in a row, each pointing at the other two. A small blue handprint on the hall wall might settle it."
+   ],
+   "Choices": [
+    {
+     "Text": "I check the handprints against the hands.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "check the handprints against the hands",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "free-traders-league": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I say the face is an improvement.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-25": {
+   "Text": [
+    "A woman at the Last Lamp is selling a humming cylinder. She swears it is clean, and she swears it hums on its own. It is warm and a little unsettling. She wants goods for it, or an honest opinion of what it is."
+   ],
+   "Choices": [
+    {
+     "Text": "I turn it over and read the maker's marks.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Humming cylinder": 1
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I buy it for a few scraps.",
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Humming cylinder": 1
+      }
+     }
+    },
+    {
+     "Text": "I let it go. It hums too much.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-26": {
+   "Text": [
+    "Hobb Thistle is in the lane, trying to teach a mule to walk backward. The mule has other ideas. A small crowd has gathered. Bets are being made. Hobb looks at you pleadingly, and the mule rolls one large dark eye."
+   ],
+   "Choices": [
+    {
+     "Text": "I whisper to the mule.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "whisper to the mule",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Jerky": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I bet on the mule.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-27": {
+   "Text": [
+    "A glow-mite swarm has drifted over the east wall, bright and humming. It is hot and it is mean. Folk scatter and shutter their windows. The swarm is circling the well, and nobody will drink from that well until it is gone."
+   ],
+   "Choices": [
+    {
+     "Text": "Clear it out!",
+     "Fight": {
+      "Foes": [
+       [
+        "glowmite",
+        1
+       ]
+      ],
+      "Win": "hollow:square",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50,
+       "rep": {
+        "free-traders-league": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I lure it away with a lantern.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "lure it away with a lantern",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    }
+   ]
+  },
+  "life-28": {
+   "Text": [
+    "Doc Sallow beckons you into the bus. A patient lies in the back, a quiet man with an old scar and a younger man's eyes. Doc says he walked in from the east with a story nobody believes. She asks if you will sit with him, for the good of his sleep."
+   ],
+   "Choices": [
+    {
+     "Text": "I listen to his whole story.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "listen to his whole story",
+      "PassDo": {
+       "xp": 60
+      },
+      "FailDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "I bring him a cup of hot broth.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-29": {
+   "Text": [
+    "At dusk a Clean Line envoy in a white-and-grey coat stops at the gate. He is polite, which somehow makes it worse. He asks whether the Hollow keeps a list of Changed folk, and if so, whether it might be shared. The square goes cold and quiet."
+   ],
+   "Choices": [
+    {
+     "Text": "I tell him the Hollow keeps no such list.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 13,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "tell him the Hollow keeps no such list",
+      "PassDo": {
+       "xp": 60
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I speak quietly with him, and turn him around.",
+     "If": {
+      "rep": "pure-human-enclave",
+      "min": 3
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "pure-human-enclave": 1
+      }
+     }
+    },
+    {
+     "Text": "I walk him out the gate myself.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "life-30": {
+   "Text": [
+    "A hunter brings in an ashwolf, tied to a pole, alive and furious. Folk gather to gawk. The hunter wants the bounty. The wolf's eyes find yours, and something odd passes. It does not look wild so much as lost. The ropes are fraying."
+   ],
+   "Choices": [
+    {
+     "Text": "I ask the hunter to hand it over.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "ask the hunter to hand it over",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Scrap": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I cut the rope and fight what follows.",
+     "Fight": {
+      "Foes": [
+       [
+        "ashwolf",
+        1
+       ]
+      ],
+      "Win": "hollow:square",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 60
+      }
+     }
+    }
+   ]
+  },
+  "life-31": {
+   "Text": [
+    "Cog and Tamsin are having an argument. It is about whether a hound can be said to own a bone. Cog says ownership is a human invention. Tamsin says it is a bone. They both turn to you. This is clearly a test, and you do not know which answer passes."
+   ],
+   "Choices": [
+    {
+     "Text": "I side with Tamsin. It is her bone.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I side with Cog, and make a joke of it.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "side with Cog, and make a joke of it",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I give them each a bone, and keep the peace.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "life-32": {
+   "Text": [
+    "A tinker's cart parks by the market, hung with scrap and wire. The owner drops a handful of parts at your feet and says he cannot sell them, because he cannot tell what they do. If you can name even one, you may keep the lot."
+   ],
+   "Choices": [
+    {
+     "Text": "I know what that is. It is a power coupler.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Power cell": 1,
+       "Scrap": 3
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I guess, and wave my hands.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 13,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "guess, and wave your hands",
+      "PassDo": {
+       "give": {
+        "Scrap": 2
+       },
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "life-33": {
+   "Text": [
+    "A gust brings a smell of smoke over the east wall, and the whole Hollow stops. A cook fire has caught a roof. Folk form a bucket line without a word. Brannoch is passing buckets with her sleeves rolled. It takes everyone, and it is over in a quarter hour."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the middle of the line, and pass.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 40,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I climb up and tear the burning thatch free.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "climb up and tear the burning thatch",
+      "PassDo": {
+       "xp": 60
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-34": {
+   "Text": [
+    "A Warden of the old school sits in the Lamp, a gray woman with a scarred shield. She has watched you in the square. She says anyone who fights should learn to stand still, and offers a lesson, free, if you bring her a mug of water."
+   ],
+   "Choices": [
+    {
+     "Text": "I take her lesson with my shield up.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 75
+     }
+    },
+    {
+     "Text": "I fetch the water and listen.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "I decline politely.",
+     "Goto": "hollow:square"
+    }
+   ]
+  },
+  "life-35": {
+   "Text": [
+    "A boy with a missing front tooth sells maps from a tray. They are drawn on the backs of old labels, each marked with a place that cannot be real. Rivermouth, Signal Hill, the White Pan, the Cold Reach. He swears each is true. Each costs only a little."
+   ],
+   "Choices": [
+    {
+     "Text": "I buy one and look it over.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "buy one and look it over",
+      "PassDo": {
+       "give": {
+        "Map scrap": 1
+       },
+       "xp": 50
+      },
+      "FailDo": {
+       "give": {
+        "Map scrap": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I tell him he draws well, and give him a snack.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "life-36": {
+   "Text": [
+    "Night. The quarry is quiet. You sit at the rim and watch the stars, which are too many and too bright. Somewhere a song starts, thin and low. Tamsin joins. Cog hums a counter-note. For a moment the whole Hollow is one long breath. Then it passes, and the day is done."
+   ],
+   "Choices": [
+    {
+     "Text": "I stay a while longer.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I go to bed, content.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-37": {
+   "Text": [
+    "First frost of the year. The quarry pools wear thin glass, and every breath smokes. The goat from the market is standing in one, offended, one hoof stuck. Clem is laughing too hard to help. The goat looks at you with deep betrayal. It is a very small emergency, and it is yours."
+   ],
+   "Choices": [
+    {
+     "Text": "I crack the ice and lift the goat out.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 10,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "crack the ice and lift the goat out",
+      "PassDo": {
+       "xp": 25,
+       "give": {
+        "Jerky": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I fetch Clem a blanket for the goat.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-38": {
+   "Text": [
+    "A Rivermouth diver sits on the Lamp's step, hair still damp, wearing a belt of tiny brass bells. She says the bells keep her from singing underwater, which is bad luck. She is selling a net bag of lake-polished glass. Wenna eyes it hungrily. The diver eyes you, and waits."
+   ],
+   "Choices": [
+    {
+     "Text": "I trade a little Scrap for the glass.",
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Scrap": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I ask what she sees down in the dark.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "ask what she sees down in the dark",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Map scrap": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-39": {
+   "Text": [
+    "Spring thaw. The lane turns to soup, and Hobb Thistle's mule has sunk to its knees in it and looks philosophical. Hobb is pulling the tail. Three children are cheering for the mud. The mule seems to be thinking about staying. Everyone agrees something must be done, and nobody wants to be first."
+   ],
+   "Choices": [
+    {
+     "Text": "I tie a rope to the mule and pull.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "tie a rope to the mule and pull",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "free-traders-league": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I lay planks and coax it out.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "lay planks and coax it out",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-40": {
+   "Text": [
+    "Cog has built a small cart for the three quarry kids, with real wheels and a green lamp on the front. He is nervous. He says he has never made a thing for fun. The kids are silent, which is awful. Then the smallest one whoops. Cog's eye flickers like a candle."
+   ],
+   "Choices": [
+    {
+     "Text": "I tell Cog it is the best cart in the Hollow.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I take a turn pushing the kids around.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Scrap": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-41": {
+   "Text": [
+    "A pale stargazer from the Cold Reach stands on the quarry rim every night this week, writing in a book with a silver pen. Tonight she hands you a page. It is a drawing of the sky, with one dot circled. \"That one is new,\" she whispers. \"And it is looking back.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I close my eyes and reach toward the dot.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 75
+     }
+    },
+    {
+     "Text": "I thank her and keep the page.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25,
+      "give": {
+       "Map scrap": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-42": {
+   "Text": [
+    "Someone has stolen Old Marl's last bottle of peach brandy from his window sill. Marl is pacing, red-faced, saying he knows it was the Dray boy. He does not know. A trail of sticky drops leads toward the water trough, and a faint hiccup comes from behind it."
+   ],
+   "Choices": [
+    {
+     "Text": "I follow the drops and find the culprit.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "follow the drops and find the culprit",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "free-traders-league": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I tell Marl I will cover the loss myself.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25,
+      "take": {
+       "Jerky": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-43": {
+   "Text": [
+    "Summer heat, and the whole Hollow wilts. Dogs lie flat in the lanes. Wenna drags a tub of water onto the Last Lamp porch and tells everyone to sit in it. Nobody argues. Doc Sallow sits in it fully dressed, hat on, eyes shut, sighing like a happy kettle."
+   ],
+   "Choices": [
+    {
+     "Text": "I carry buckets from the well for the tub.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I join Doc in the tub.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "life-44": {
+   "Text": [
+    "A Greenhollow Rootfolk elder has planted herself in the middle of the square and refuses to move. She says the soil here is lonely. Clem wants her gone, because she is blocking his cart. She is smiling, and her toes are already spreading. A small green shoot is curling up through the cobbles."
+   ],
+   "Choices": [
+    {
+     "Text": "I ask Clem to take another road today.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "ask Clem to take another road today",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "seed-keepers": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I water her and wish her well.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25,
+      "take": {
+       "Water": 1
+      },
+      "give": {
+       "Seeds": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-45": {
+   "Text": [
+    "Tamsin has found a lame crow in the quarry and is carrying it in her hat. She is gruff about it. She says it is not a pet, it is a patient. She asks you for something to splint the wing, without looking at you. Her tail is wagging anyway."
+   ],
+   "Choices": [
+    {
+     "Text": "I hand her a splint and some herbs.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "take": {
+       "Healing herbs": 1
+      }
+     }
+    },
+    {
+     "Text": "I help her hold the crow while she wraps it.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 10,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "help her hold the crow while she",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-46": {
+   "Text": [
+    "Harvest Fair. The Hollow has no harvest, so folk bring whatever they have. There are crooked pumpkins from the trader caravans, a pickled something in a jar, and a pie contest with three entrants. Wenna's is on fire. Clem's is mostly gravel. Doc's is somehow perfect. You have been named judge."
+   ],
+   "Choices": [
+    {
+     "Text": "I praise Doc's pie, and mean it.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I call it a three-way tie to keep the peace.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "call it a three-way tie to keep",
+      "PassDo": {
+       "xp": 60,
+       "give": {
+        "Jerky": 2
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-47": {
+   "Text": [
+    "A Signal Hill pilgrim sits at the well, pressing her ear to the stone. She says the water hums a note a half-step flat. She asks if you could hold one end of a thin brass rod while she listens. It seems harmless. The rod hums back. So, faintly, does the well."
+   ],
+   "Choices": [
+    {
+     "Text": "I tune the rod against the well wall.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 60,
+      "give": {
+       "Power cell": 1
+      }
+     }
+    },
+    {
+     "Text": "I hold the rod and listen.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 30,
+      "rep": {
+       "machine-cult": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-48": {
+   "Text": [
+    "Brannoch stands on a crate, reading a decree. The new rule is that all dogs must wear bells, so goats can hear them coming. Tamsin, who is hound-kin, takes this personally. She stands at the back, ears flat, quietly growling. Brannoch has not noticed. The crowd has."
+   ],
+   "Choices": [
+    {
+     "Text": "I whisper to Brannoch that Tamsin is not a dog.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "whisper to Brannoch that Tamsin is",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I buy Tamsin a bell as a joke.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25,
+      "give": {
+       "Scrap": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-49": {
+   "Text": [
+    "A White Pan rider walks a limping wind-wagon horse into the market. The beast has a cracked hoof, and the rider has no goods. She asks only for a rag and an hour. Folk watch her coldly. The horse leans on her shoulder like a tired child."
+   ],
+   "Choices": [
+    {
+     "Text": "I help her pack the hoof with clay.",
+     "If": {
+      "rep": "raider-clans",
+      "min": 3
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 60,
+      "give": {
+       "Ammo": 2
+      }
+     }
+    },
+    {
+     "Text": "I hand over a rag and a drink of water.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 40,
+      "take": {
+       "Water": 1
+      }
+     }
+    },
+    {
+     "Text": "I stay out of it.",
+     "Goto": "hollow:square"
+    }
+   ]
+  },
+  "life-50": {
+   "Text": [
+    "A pickpocket works the market, quick and cheerful. The kids call him Fingers. This time he has lifted Clem's weighing stones. Clem is bellowing. You catch the boy's eye across the square. He grins, shrugs, and starts to run toward the quarry path."
+   ],
+   "Choices": [
+    {
+     "Text": "I chase him down.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "chase him down",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "free-traders-league": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I let him go and cover the loss.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25,
+      "take": {
+       "Scrap": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-51": {
+   "Text": [
+    "Cog stands in the lane at dawn, motionless, face turned east. His green eye is dim. He says he is \"listening for the sunrise.\" He has read that machines once did this. He asks quietly if it is silly. The sun lifts over the quarry rim, and gold spills over his shoulders."
+   ],
+   "Choices": [
+    {
+     "Text": "I stand with him and watch it come.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I tell him it is not silly at all.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 40,
+      "give": {
+       "Power cell": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-52": {
+   "Text": [
+    "Wenna has run out of cider and the evening crowd is mutinous. The good barrels are in the cellar of the old foundry, where a nest of glow-mites has set up house. She offers a free week of stew if someone will go down. Her hands shake, but her jaw is set."
+   ],
+   "Choices": [
+    {
+     "Text": "I go down and clear them out.",
+     "Fight": {
+      "Foes": [
+       [
+        "glowmite",
+        1
+       ]
+      ],
+      "Win": "hollow:square",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 60,
+       "give": {
+        "Water": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "I sneak past and roll out one barrel.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "sneak past and roll out one barrel",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Jerky": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-53": {
+   "Text": [
+    "A small band of Rivermouth divers hold a funeral on the quarry rim for one who did not surface. They sing low, with no words, and pour lake water on the stones. They did not ask for a crowd. Several townsfolk have gathered anyway, hats off, standing a respectful way back."
+   ],
+   "Choices": [
+    {
+     "Text": "I stand quietly with them.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I bring them water and bread.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 40,
+      "take": {
+       "Water": 1
+      },
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-54": {
+   "Text": [
+    "Snow, and it settles over everything. The Hollow looks clean, almost new. Kids build a snow-hound the size of a wagon, and want Tamsin to inspect it. She circles it, sniffs, and gives a long stern look. Then she sits down beside it and howls. All the children howl too."
+   ],
+   "Choices": [
+    {
+     "Text": "I howl with them.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I add a snow-crossbow to the sculpture.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "life-55": {
+   "Text": [
+    "Doc Sallow is out of clean thread, and a woodcutter is bleeding on her table. She snaps her fingers at you. \"Clem has fishing line. Hurry.\" Clem has fishing line, and a price. The woodcutter groans. Time is slipping away in small red drops."
+   ],
+   "Choices": [
+    {
+     "Text": "I haggle Clem down, fast.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "haggle Clem down, fast",
+      "PassDo": {
+       "xp": 60,
+       "give": {
+        "Healing herbs": 1
+       }
+      },
+      "FailDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "I pay what he asks.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 40,
+      "take": {
+       "Scrap": 2
+      }
+     }
+    }
+   ]
+  },
+  "life-56": {
+   "Text": [
+    "A Cold Reach dreamer wanders into the Lamp, sees you, and stops. She says she dreamed your face last night, standing in a field of white flowers. She does not know what it means. Wenna rolls her eyes. The dreamer does not. She asks if you would like to hear the rest."
+   ],
+   "Choices": [
+    {
+     "Text": "I ask her to share the dream with me.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 75
+     }
+    },
+    {
+     "Text": "I laugh, and buy her a warm drink.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "life-57": {
+   "Text": [
+    "Clem's goat has learned to open the market latch. Every morning the stalls are in ruin and the goat is serene. Clem, red-eyed, has finally had enough. He asks for something clever. He will pay in goods, and he will not ask how it is done."
+   ],
+   "Choices": [
+    {
+     "Text": "I rig a latch the goat cannot work.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Scrap": 3
+      }
+     }
+    },
+    {
+     "Text": "I offer the goat a better gate to open.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "offer the goat a better gate to open",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Jerky": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-58": {
+   "Text": [
+    "Spring rains turn the quarry into a lake, and the clinic bus tilts a little. Doc Sallow stands on its roof with a bucket. She says it is fine. It is not fine. A line of folk forms to haul water out, with grim cheer and bad songs."
+   ],
+   "Choices": [
+    {
+     "Text": "I take a bucket and join the line.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 40,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I dig a ditch to drain the pool.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "dig a ditch to drain the pool",
+      "PassDo": {
+       "xp": 60,
+       "give": {
+        "Water": 2
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-59": {
+   "Text": [
+    "A Signal Hill pilgrim has painted a bright blue eye on the wall of the old pump house. The Hollow is split. Some say it is holy. Some say it is vandalism. Brannoch says it is hers to decide, and she has not decided. The pilgrim waits, hands folded, serene."
+   ],
+   "Choices": [
+    {
+     "Text": "I speak for the eye and for the pilgrim.",
+     "If": {
+      "rep": "machine-cult",
+      "min": 3
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Power cell": 1
+      }
+     }
+    },
+    {
+     "Text": "I suggest the town keep it, and add a bench.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "suggest the town keep it, and add",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-60": {
+   "Text": [
+    "A rusthound pack has been circling the Hollow for three nights, yipping at the moon. The sentry on the east wall begs for help. The hounds are thin and clever, and one carries a stolen ribbon. They are testing the gate. Tonight, they will push it."
+   ],
+   "Choices": [
+    {
+     "Text": "Hold the gate.",
+     "Fight": {
+      "Foes": [
+       [
+        "rusthound",
+        2
+       ]
+      ],
+      "Win": "hollow:square",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 60,
+       "give": {
+        "Scrap": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "I leave a pot of scraps beyond the wall.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "leave a pot of scraps beyond the wall",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-61": {
+   "Text": [
+    "Old Marl is teaching the quarry kids how to whittle, badly. He keeps losing his own knife in his own sleeve. A child hands it back, solemnly. Marl blinks at the blade, then at the children. His hands tremble. He says it is the first time anyone has asked him for anything in years."
+   ],
+   "Choices": [
+    {
+     "Text": "I sit and carve something small beside him.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I bring him a better knife.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 40,
+      "take": {
+       "Scrap": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-62": {
+   "Text": [
+    "A White Pan rider has been wagered in a card game at the Lamp. Not her wagon, not her horse. Herself. She sits at the table, bored and dangerous, and the man who won her holds her contract like a trophy. The room has gone very quiet."
+   ],
+   "Choices": [
+    {
+     "Text": "I challenge him to a hand for her freedom.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 13,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "challenge him to a hand for her",
+      "PassDo": {
+       "xp": 60,
+       "rep": {
+        "raider-clans": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I rip the paper up.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "rip the paper up",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "raider-clans": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "life-63": {
+   "Text": [
+    "Tamsin and Cog have rigged a trap for the kid who has been stealing jerky from the market. They set a trail of crumbs, hid behind a barrel, and waited. At dawn, the trap springs. The thief is a very small hare-kin girl, hungry and sorry. Tamsin's ears go flat. Cog's eye dims. They look at you."
+   ],
+   "Choices": [
+    {
+     "Text": "I give her a share of my jerky.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "take": {
+       "Jerky": 1
+      },
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I take her to Wenna for a hot meal.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "life-64": {
+   "Text": [
+    "Summer thunder rolls over the Hollow. No rain, just noise and flashes. Folk hide under tables. A little cart of glass bottles in the square starts to sing, all on its own, a thin and eerie chord. Cog lays one hand on it, delighted. It is the lightning, he says. It is talking."
+   ],
+   "Choices": [
+    {
+     "Text": "I listen to the chord with him.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I wire a bottle to hold the charge.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 60,
+      "give": {
+       "Power cell": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-65": {
+   "Text": [
+    "A Greenhollow Rootfolk gardener sets up beside the Seed-Keeper's old table, and the two bicker like cousins. One wants compost. The other wants rain. Each says the other's seeds will rot. A small crowd has gathered for the show. You are asked to settle it."
+   ],
+   "Choices": [
+    {
+     "Text": "I carry the compost to the bed, and the rain follows.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    },
+    {
+     "Text": "I buy seeds from both and call it fair.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 30,
+      "give": {
+       "Seeds": 2
+      },
+      "take": {
+       "Scrap": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-66": {
+   "Text": [
+    "Harvest Moon. The Hollow throws a little feast under a huge orange face. Wenna brings stew, Clem brings bread, and Doc brings a suspicious cake. There is a toast. Brannoch makes it short. Tamsin sits close, Cog sits closer. Someone starts a clumsy song, and soon every voice is in it."
+   ],
+   "Choices": [
+    {
+     "Text": "I sing along, off key.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 60
+     }
+    },
+    {
+     "Text": "I propose a toast to the folks who are missing.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 60
+     }
+    }
+   ]
+  },
+  "life-67": {
+   "Text": [
+    "Two Signal Hill pilgrims and a Cold Reach stargazer are arguing at the Lamp about whether the sky listens. Wenna has run out of patience. The pilgrims say it prays. The stargazer says it hums. Both look to you. The stew is getting cold, and so is the room."
+   ],
+   "Choices": [
+    {
+     "Text": "I say it listens to both.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "say it listens to both",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "machine-cult": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I buy a round, and the argument fades.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 30,
+      "take": {
+       "Scrap": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-68": {
+   "Text": [
+    "Clem's scale is wrong. Everyone knows it, and nobody says it. Barter has been drifting in his favor for months. A woman from a caravan shows you the proof: her grain should weigh more. She asks, quietly, if you would help. The market is watching without seeming to."
+   ],
+   "Choices": [
+    {
+     "Text": "I take the scale apart and show the crowd.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 60,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I check the weights with my own hands.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "check the weights with your own hands",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Scrap": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-69": {
+   "Text": [
+    "Winter dark. The Hollow is quiet, and the stars are hard and bright. Doc, Wenna, and Clem gather in the clinic bus to share one lamp and a pot of tea. Brannoch arrives with blankets. Tamsin curls up at the door. Cog stands guard, whistling something he made up. There is room for one more."
+   ],
+   "Choices": [
+    {
+     "Text": "I sit down and share the tea.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I fetch more wood for the stove.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 40,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-70": {
+   "Text": [
+    "A Rivermouth diver has come to town with a bad cough, and the air from the Hollow quarry does not help. She wheezes, pale, and says the lake-dwellers never learned to breathe dust. Doc is busy. The diver looks apologetic, and ashamed to ask."
+   ],
+   "Choices": [
+    {
+     "Text": "I take her to Doc and wait with her.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I make her a tea of Healing herbs.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "make her a tea of Healing herbs",
+      "PassDo": {
+       "xp": 60,
+       "take": {
+        "Healing herbs": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-71": {
+   "Text": [
+    "Cog has begun a ledger of every kindness he has seen in the Hollow. He reads it aloud, one afternoon, and it is long. Wenna's free stew is there. Doc's tarp. A boy's cart. Tamsin's crow. At the bottom he adds a new line, in careful letters, and shows it to you. It has your name."
+   ],
+   "Choices": [
+    {
+     "Text": "I thank him, and try not to look moved.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 60
+     }
+    },
+    {
+     "Text": "I add a line for him.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 60,
+      "give": {
+       "Scrap": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-72": {
+   "Text": [
+    "Spring again. Green sprouts push through the cracks in the quarry road, though nobody planted them. Tamsin sniffs one and sneezes. Cog counts them: forty-one. Children are already naming each one. Old Marl sits on his porch, peach-brandy cup in hand, watching the whole Hollow turn gently, impossibly green."
+   ],
+   "Choices": [
+    {
+     "Text": "I kneel and tend the nearest sprout.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Seeds": 1
+      }
+     }
+    },
+    {
+     "Text": "I sit with Marl and watch the Hollow wake.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "life-73": {
+   "Text": [
+    "A wedding on the quarry rim. The bride is a mason, the groom a cart-driver, and both are shaking. Nobody has a ring. Old Marl offers a bolt, Clem offers a washer, and the two of them glare. The crowd turns to you, because you are standing nearest the Scrap pouch. Everyone waits, and the bride is starting to giggle."
+   ],
+   "Choices": [
+    {
+     "Text": "I hand over a bright bit of Scrap.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Scrap": 1
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I bend a ring from a wire, quick and neat.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 75,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I stand with the guests and cheer.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-74": {
+   "Text": [
+    "A baby is born in the bus before dawn. Doc Sallow comes out gray with tiredness and happy as a lamp. The mother is a woodcutter's wife, and the child has a full head of black hair. Doc says the Hollow needs water, warm cloth, and a quiet lane. She asks if you can help. You can."
+   ],
+   "Choices": [
+    {
+     "Text": "I haul water and keep the lane quiet.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "haul water and keep the lane quiet",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Healing herbs": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I bring Jerky for the new mother.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "life-75": {
+   "Text": [
+    "Old Keziah's funeral. She kept the Hollow's tide of small debts in her head for forty years. Brannoch speaks, badly. Wenna sings, well. Then folk start naming what Keziah lent them: a spoon, a rope, a kind word. The list grows long. Someone says she is owed a toast. Wenna pours."
+   ],
+   "Choices": [
+    {
+     "Text": "I raise a cup and name what she gave me.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I lay a small thing on her grave.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Seeds": 1
+      },
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "life-76": {
+   "Text": [
+    "A traveling theatre rolls in, four painted wagons and a drum. Their banner reads THE PATCHWORK PLAYERS. The lead actor, a lanky man named Orrin Fesk, bows to the goat by mistake. He needs a place to set the stage and a few hands to carry boards. The kids are already climbing the wagons."
+   ],
+   "Choices": [
+    {
+     "Text": "I help carry boards and raise the stage.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "help carry boards and raise the stage",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Jerky": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I help Orrin ask Brannoch for the square.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "help Orrin ask Brannoch for the square",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "free-traders-league": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-77": {
+   "Text": [
+    "The Patchwork Players give their play. It is about a hound who becomes mayor. Everyone knows who it is about. Tamsin sits very still, ears flat, while the crowd roars. Then the hound on stage trips over its own sash, and Tamsin laughs so hard she snorts. She looks at you, daring you to say a word."
+   ],
+   "Choices": [
+    {
+     "Text": "I say nothing and clap.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I tell her the hound was very handsome.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "flag": [
+       "tamsin-laughed"
+      ]
+     }
+    }
+   ]
+  },
+  "life-78": {
+   "Text": [
+    "One of the Players has gone missing, a young woman named Ilse Dray who plays the ghost. Her costume hangs on the wagon but her boots are gone. Orrin is pale. The play is tomorrow. Tracks lead out toward the old rail cut, small and neat, and then they stop beside a puddle."
+   ],
+   "Choices": [
+    {
+     "Text": "I read the tracks and follow them.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "read the tracks and follow them",
+      "PassDo": {
+       "xp": 75,
+       "flag": [
+        "found-ilse"
+       ]
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I ask the kids who saw her last.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "ask the kids who saw her last",
+      "PassDo": {
+       "xp": 50,
+       "flag": [
+        "found-ilse"
+       ]
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-79": {
+   "Text": [
+    "Ilse Dray is found asleep in the old rail car, boots on, a stolen pie in her lap. She says she wanted one quiet night before a ghost's big scene. She is mortified. Orrin is both furious and relieved. The pie belongs to Clem, who now stands in the doorway, arms folded, saying nothing loudly."
+   ],
+   "Choices": [
+    {
+     "Text": "I pay Clem for the pie.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Scrap": 1
+      },
+      "xp": 50,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I talk Clem down to a fair swap.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "talk Clem down to a fair swap",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25,
+       "take": {
+        "Scrap": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "life-80": {
+   "Text": [
+    "Two stall-holders have come to blows over a sack of salt. One says it was weighed fair, the other says the scale lies. Clem pretends not to hear. Brannoch wants it settled by dinner. A crowd has formed. Nobody wants the salt now, only to win."
+   ],
+   "Choices": [
+    {
+     "Text": "I weigh the sack on a clean scale.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "weigh the sack on a clean scale",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "free-traders-league": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I split the salt and the quarrel.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 13,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "split the salt and the quarrel",
+      "PassDo": {
+       "xp": 75
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I stand between them and glower.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "stand between them and glower",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25,
+       "hp": -1
+      }
+     }
+    }
+   ]
+  },
+  "life-81": {
+   "Text": [
+    "A boy brings Cog a dead sparrow and asks if Cog can fix it. Cog is quiet a long time. He explains, carefully, that he can fix wheels and clocks, but not this. The boy nods. Then Cog asks if he would like to help bury it. His green eye glows soft. The boy says yes."
+   ],
+   "Choices": [
+    {
+     "Text": "I dig the small grave with them.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I tell the boy Cog was kind to say so.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "flag": [
+       "cog-kindness"
+      ]
+     }
+    }
+   ]
+  },
+  "life-82": {
+   "Text": [
+    "A Greenhollow Rootfolk girl, bark-cheeked and shy, has come to the Hollow to see snow. There is none. She stands in the quarry looking so disappointed that her leaves curl. Clem, of all people, offers her a bowl of shaved ice from the cold cellar. She tastes it and goes pale green with joy."
+   ],
+   "Choices": [
+    {
+     "Text": "I show her the frost on the quarry stones.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 10,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "show her the frost on the quarry",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "seed-keepers": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I give her a handful of Seeds to plant at home.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Seeds": 1
+      },
+      "xp": 50,
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-83": {
+   "Text": [
+    "A new family has built a hut at the west edge of town. Folk are not sure about them. They keep their window shut and their dog close. The mother comes to the market once, buys nothing, and leaves. Doc says they have a sick child. Wenna says they are shy. The lane stays quiet around that hut."
+   ],
+   "Choices": [
+    {
+     "Text": "I leave a basket of food at their door.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "leave a basket of food at their door",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Healing herbs": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I knock and say welcome.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "life-84": {
+   "Text": [
+    "Brannoch has decided the Hollow needs a name for its second lane. It has no name. It has a smell. Folk bring suggestions to the board: Goat Row, Long Mud, Mother Wenna's Way. The board is crowded with scribbles. Brannoch holds out a chalk stub to you and says, \"Vote, and be brave.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I vote for Goat Row.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25,
+      "flag": [
+       "goat-row"
+      ]
+     }
+    },
+    {
+     "Text": "I vote for Wenna's Way.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I write a new name no one expected.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "write a new name no one expected",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-85": {
+   "Text": [
+    "A caravan guard of the Clean Line passes through, polite, with a clipboard. He is counting. Folk, wells, doors. He says it is for a friendly record. Marl spits. The guard ignores it, and then turns to you. He asks, lightly, how many of the Hollow are Changed. His pen is ready."
+   ],
+   "Choices": [
+    {
+     "Text": "I tell him the Hollow does not count its neighbors.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 13,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "tell him the Hollow does not count",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "pure-human-enclave": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I tell him to walk on.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "tell him to walk",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "pure-human-enclave": -1
+       }
+      },
+      "FailDo": {
+       "xp": 25,
+       "hp": -1
+      }
+     }
+    }
+   ]
+  },
+  "life-86": {
+   "Text": [
+    "The old tower clock chimes thirteen. Nobody has heard it chime at all in years, not since Cog took it to pieces. Folk stand in the square looking up. Cog is nowhere. A small tin hand, fresh-greased, has been left on the clock-face. Someone has been fixing the tower in the night."
+   ],
+   "Choices": [
+    {
+     "Text": "I climb the tower to look.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "climb the tower to look",
+      "PassDo": {
+       "xp": 50,
+       "flag": [
+        "clock-mystery"
+       ]
+      },
+      "FailDo": {
+       "xp": 25,
+       "hp": -1
+      }
+     }
+    },
+    {
+     "Text": "I ask Cog if it was him.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25,
+      "flag": [
+       "clock-mystery"
+      ]
+     }
+    }
+   ]
+  },
+  "life-87": {
+   "Text": [
+    "The clock-mystery is solved. It was Skeggs, an old widower who used to wind it every dusk. He cannot sleep, so he climbs in the dark and tends the gears. He is ashamed to be caught. Cog, quietly, offers him a stool and a fresh oil can. They begin to talk about springs."
+   ],
+   "Choices": [
+    {
+     "Text": "I thank Skeggs for the Hollow's time.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I tell Skeggs the tower needs him.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "life-88": {
+   "Text": [
+    "A Signal Hill pilgrim in grey, thin and sunburnt, begs for a spare Power cell. She says a small machine in her care, no bigger than a lantern, has begun to hum a hymn. She cannot let it sleep. She asks if you will help her keep its song alive."
+   ],
+   "Choices": [
+    {
+     "Text": "I give her a Power cell.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Power cell": 1
+      },
+      "xp": 50,
+      "rep": {
+       "machine-cult": 1
+      }
+     }
+    },
+    {
+     "Text": "I look over the little machine.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 75,
+      "rep": {
+       "machine-cult": 1
+      }
+     }
+    },
+    {
+     "Text": "I tell her to bargain with Clem instead.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-89": {
+   "Text": [
+    "A hungry hare-kin stands at the market, long ears flat, begging for a day's work. She is quick and honest and nobody will trust her. Clem says no. Wenna looks uncertain. She tells you she can run a message to the Rivermouth road and back by dark, if someone will vouch for her."
+   ],
+   "Choices": [
+    {
+     "Text": "I vouch for her.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "vouch for her",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "free-traders-league": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I give her Jerky and a place by the fire.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I speak to her as one of her own.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 75,
+      "give": {
+       "Map scrap": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-90": {
+   "Text": [
+    "Tamsin is teaching a quarry pup to sit. The pup, a rusty-eared mongrel, has decided sitting is a fine idea as long as it is in someone else's lap. Tamsin growls in frustration. The pup growls back, tail wagging. Cog watches with scientific care. He says the pup is winning, and writes it down."
+   ],
+   "Choices": [
+    {
+     "Text": "I offer Tamsin some Jerky for the lesson.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I show the pup who the Warden is.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 75
+     }
+    },
+    {
+     "Text": "I just sit on the step and laugh.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-91": {
+   "Text": [
+    "A fever comes to the lower lane. Three households, then five. Doc Sallow is run ragged. She wants boiled water, clean cloths, and a runner to ask the Greenhollow herbalists for bark. She says the fever is not the Glow. It is only a season, and a bad one. It will pass if folk are patient."
+   ],
+   "Choices": [
+    {
+     "Text": "I tend the sick and boil water all day.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "tend the sick and boil water all day",
+      "PassDo": {
+       "xp": 75,
+       "give": {
+        "Healing herbs": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I give Doc a Purge tab for the worst case.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Purge tab": 1
+      },
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "life-92": {
+   "Text": [
+    "A Salt King's herald walks into the Lamp. She wears white powder in her hair and speaks to no one. She leaves a small leather pouch on the bar, with a note: for the one who treated my brother kindly. Wenna says no one knows whose brother. The pouch is yours, or maybe it is the Hollow's."
+   ],
+   "Choices": [
+    {
+     "Text": "I open the pouch.",
+     "Goto": "hollow:square",
+     "Do": {
+      "give": {
+       "Scrap": 2
+      },
+      "xp": 50,
+      "rep": {
+       "raider-clans": 1
+      }
+     }
+    },
+    {
+     "Text": "I give the pouch to Doc for the sick.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 75,
+      "rep": {
+       "raider-clans": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-93": {
+   "Text": [
+    "A traveling tinker has sold half the Hollow a lamp that never needs oil. It works for a day, then goes dark. Folk are furious. The tinker is gone before dawn. A child holds a dead lamp up to you, eyes wide, and asks if it can be mended. The base is a trick of paint and mirror."
+   ],
+   "Choices": [
+    {
+     "Text": "I rig a working wick into the shell.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 75,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "I explain the trick and tell folk to be careful.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "explain the trick and tell folk to be",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I give the child a fresh Power cell.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Power cell": 1
+      },
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "life-94": {
+   "Text": [
+    "A Cold Reach dreamer arrives in the Hollow, hands shaking. She says the dream has changed. It is no longer cold. It is a green field, and a woman standing in it, waving. The Hollow's psions gather. They are all quiet. The dreamer asks if anyone else has seen it."
+   ],
+   "Choices": [
+    {
+     "Text": "I tell her I have seen it too.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 75,
+      "flag": [
+       "green-field-dream"
+      ]
+     }
+    },
+    {
+     "Text": "I sit with her and listen.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I give her a cup of Water.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Water": 1
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-95": {
+   "Text": [
+    "A baby goat is lost in the quarry. The children are searching, but the quarry is deep and the stones are loose. Clem's wife weeps. Brannoch looks away. A small bleat echoes from somewhere below the east ledge. The ground there is very bad, and the light is going."
+   ],
+   "Choices": [
+    {
+     "Text": "I climb down on a rope to find it.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "climb down on a rope to find it",
+      "PassDo": {
+       "xp": 75,
+       "give": {
+        "Jerky": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25,
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "I call it softly and wait.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "call it softly and wait",
+      "PassDo": {
+       "xp": 75
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-96": {
+   "Text": [
+    "Two old rivals, Hobb Thistle and a stout widow named Gresa Lund, have both brought a goat cart to the market. They have the same lane. They have the same stall. Neither will move. A crowd gathers. Cart wheels clash. A tray of eggs goes over, and nobody says a word."
+   ],
+   "Choices": [
+    {
+     "Text": "I help clean the eggs and calm both.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "help clean the eggs and calm both",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "free-traders-league": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I move one cart myself, grinning.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "move one cart myself, grinning",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "life-97": {
+   "Text": [
+    "A tollboss of the roads, who was once a hard man, turns up at the Lamp alone and sober. He wants to know if anyone will hear a confession. He says he took the toll from a family, and the family did not survive the winter. He does not ask forgiveness. He only asks for listening."
+   ],
+   "Choices": [
+    {
+     "Text": "I sit and hear him out.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 75
+     }
+    },
+    {
+     "Text": "I tell him he can pay it forward here.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "tell him he can pay it forward here",
+      "PassDo": {
+       "xp": 75,
+       "rep": {
+        "free-traders-league": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I tell him I am no priest.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-98": {
+   "Text": [
+    "Cog and Tamsin come to you with a quarrel written down. Tamsin says Cog stays up too late. Cog says Tamsin sleeps too little. They want a ruling. They are both very serious. Behind them a quarry pup peeks out of Tamsin's coat, chewing a strap. Nobody has asked the pup."
+   ],
+   "Choices": [
+    {
+     "Text": "I rule they both nap, together, in the sun.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "rule they both nap, together",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I tell them they are both right.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-99": {
+   "Text": [
+    "A Rivermouth diver brings a sealed jar from the flooded mall. Inside is an Old World doll, or a small machine shaped like one. It blinks. It says one word, over and over, in a language no one speaks. Folk gather in awe and fear. The diver asks what it means."
+   ],
+   "Choices": [
+    {
+     "Text": "I try to understand the word.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 75,
+      "give": {
+       "Map scrap": 1
+      }
+     }
+    },
+    {
+     "Text": "I study the jar and the doll.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 13,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "study the jar and the doll",
+      "PassDo": {
+       "xp": 75
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I tell her to leave it sealed.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-100": {
+   "Text": [
+    "The Hollow has a hundred and one names carved on the board now, and a few more each season. Brannoch calls a gathering. He stands on the crate and says the Hollow is more than a quarry, more than a market. It is a place where a lost goat is a crisis and a stranger gets a bowl. He is crying. He says he is not."
+   ],
+   "Choices": [
+    {
+     "Text": "I raise a cup to the Hollow.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 75
+     }
+    },
+    {
+     "Text": "I clap Brannoch on the shoulder.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "flag": [
+       "brannoch-friend"
+      ]
+     }
+    }
+   ]
+  },
+  "life-101": {
+   "Text": [
+    "A Seed-Keeper arrives, tired, with a locked chest. She says the Green Vault has a new seed, a gift for the Hollow's quarry. She asks for a plot of ground and a small guard. She says the seed may not take. She has planted a hundred failures. She would like to plant one more here."
+   ],
+   "Choices": [
+    {
+     "Text": "I help her till a plot by the rim.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 11,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "help her till a plot by the rim",
+      "PassDo": {
+       "xp": 75,
+       "rep": {
+        "seed-keepers": 1
+       },
+       "give": {
+        "Seeds": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25,
+       "rep": {
+        "seed-keepers": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I stand watch over the chest.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "life-102": {
+   "Text": [
+    "A wind-wagon rider arrives with a wounded sister. They are of the raider clans, but not the same clan, and they have run from their own. The Hollow does not know whether to shelter them. Brannoch frowns. The wounded rider's wound is a bad one, and it is already weeping."
+   ],
+   "Choices": [
+    {
+     "Text": "I bind the wound and vouch for them.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 13,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "bind the wound and vouch for them",
+      "PassDo": {
+       "xp": 75,
+       "rep": {
+        "raider-clans": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I give them a Stim.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Stim": 1
+      },
+      "xp": 50,
+      "rep": {
+       "raider-clans": 1
+      }
+     }
+    },
+    {
+     "Text": "I tell them to keep moving.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25,
+      "rep": {
+       "raider-clans": -1
+      }
+     }
+    }
+   ]
+  },
+  "life-103": {
+   "Text": [
+    "A drunk toll thug, big and sad, sits in the middle of the lane and sings. Folk step around him. His voice is sweet. He weeps at the end of every verse. A child asks if he is a monster. Wenna says he is a man who has had a bad week, and gives him a cup of water."
+   ],
+   "Choices": [
+    {
+     "Text": "I sit with him until he sobers.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I haul him up and walk him out of the lane.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "haul him up and walk him out",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 25,
+       "hp": -1
+      }
+     }
+    },
+    {
+     "Text": "I tell him to stop, or else.",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        1
+       ]
+      ],
+      "Win": "hollow:square",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "life-104": {
+   "Text": [
+    "Clem has a new apprentice, a nervous girl called Nessa who counts everything twice. She is honest to a fault. She says out loud that the scale is off, and that the price of salt is a lie. Clem goes red, then white. The market goes still. She looks to you."
+   ],
+   "Choices": [
+    {
+     "Text": "I back her up with a quiet word.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "back her up with a quiet word",
+      "PassDo": {
+       "xp": 75,
+       "rep": {
+        "free-traders-league": 1
+       }
+      },
+      "FailDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "I tell Nessa that honesty is a long road.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "life-105": {
+   "Text": [
+    "Orrin Fesk and the Patchwork Players pack their wagons. They have given eleven plays, one fight, and a proposal of marriage in the square. Ilse Dray stays behind, with a bundle and a shy smile. She says the Hollow needs a ghost. Orrin waves from the road. The kids chase the wagons until the dust takes them."
+   ],
+   "Choices": [
+    {
+     "Text": "I wave them off.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I give Ilse a bit of Jerky and welcome her.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "xp": 50,
+      "flag": [
+       "ilse-stays"
+      ]
+     }
+    }
+   ]
+  },
+  "life-106": {
+   "Text": [
+    "A wedding feast, two days after the wedding, because the cook was late. The bride and groom are now tired and still happy. The groom gives a speech about carts. The bride gives a better one about the Hollow. Wenna cries into the stew. Tamsin sneaks two bowls."
+   ],
+   "Choices": [
+    {
+     "Text": "I give the couple a small gift.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Seeds": 1
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "I help serve and listen to the speeches.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "life-107": {
+   "Text": [
+    "A cold and clear night. Tamsin sits on the rim with you, tail curled round her feet. She says she was afraid of the Hollow once, of staying anywhere. She says the pack-song is quieter now. She says she is glad for it. Her ears are up. She asks if you will stay a while."
+   ],
+   "Choices": [
+    {
+     "Text": "I stay, and say nothing.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 50,
+      "flag": [
+       "tamsin-trust"
+      ]
+     }
+    },
+    {
+     "Text": "I tell her she is home.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "tell her she is home",
+      "PassDo": {
+       "xp": 75,
+       "flag": [
+        "tamsin-trust"
+       ]
+      },
+      "FailDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "life-108": {
+   "Text": [
+    "Dawn. Cog stands at the quarry rim holding a very small seedling in a tin cup. He says he planted it in the night. He says he does not know why. He says it is the first living thing he has made, and he is afraid it will die. He looks at you with his one green eye."
+   ],
+   "Choices": [
+    {
+     "Text": "I help him water it, and promise to check daily.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 10,
+      "Pass": "hollow:square",
+      "Fail": "hollow:square",
+      "What": "help him water it, and promise",
+      "PassDo": {
+       "xp": 75,
+       "flag": [
+        "cog-seedling"
+       ]
+      },
+      "FailDo": {
+       "xp": 50,
+       "flag": [
+        "cog-seedling"
+       ]
+      }
+     }
+    },
+    {
+     "Text": "I give him a few Seeds to keep it company.",
+     "Goto": "hollow:square",
+     "Do": {
+      "take": {
+       "Seeds": 1
+      },
+      "xp": 50,
+      "flag": [
+       "cog-seedling"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

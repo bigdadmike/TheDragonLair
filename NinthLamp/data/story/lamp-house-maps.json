@@ -1,0 +1,260 @@
+{
+ "_about": "Dexter 12-07, for K10. Four rooms of Aldersford's lamp house in the chapter-map format, each with a Picture drawn instead of tiles. Rows is the walk mask: '#' no, ',' floor, '/' door, 'D' a way up or down. Spots are [x, y] tiles for K10's things; the scenes and flags are Doc's and NetRunner's.",
+ "Start": {
+  "Map": "lamphouse-watch",
+  "At": [
+   9,
+   11
+  ],
+  "Facing": "N"
+ },
+ "Maps": {
+  "lamphouse-watch": {
+   "Kind": "house",
+   "Name": "the watch room",
+   "Picture": "lamphouse-watch.png",
+   "Rows": [
+    "#########/#########",
+    "#,,,,,,,,,,,,,,,,,#",
+    "#,,,,,,,,,,,####,,#",
+    "#,,,,,,,,,,,####,,#",
+    "#,,,,,,,,,,,,,#,,,#",
+    "##,,,,,,,,,,,,,,,,#",
+    "##,,,,,,,,,,,,,,,,#",
+    "#,,,,,,,,,,,,,,,,,#",
+    "#,,,,,,,,,,,,,,,,,#",
+    "#,,,,,,,,,,,,,,,,D#",
+    "#,###,,,,,,,,,,,,,#",
+    "#,,,,,,,,,,,,,,,,,#",
+    "#########/#########"
+   ],
+   "Places": [
+    {
+     "Name": "the door to the green",
+     "At": [
+      9,
+      12
+     ],
+     "Goes": "aldersford"
+    },
+    {
+     "Name": "the door to the wick room",
+     "At": [
+      9,
+      0
+     ],
+     "Goes": "lamphouse-wick",
+     "ArriveAt": [
+      9,
+      11
+     ]
+    },
+    {
+     "Name": "the stairs up",
+     "At": [
+      17,
+      9
+     ],
+     "Goes": "lamphouse-loft",
+     "ArriveAt": [
+      3,
+      9
+     ]
+    }
+   ],
+   "Spots": {
+    "day-book": [
+     13,
+     4
+    ],
+    "window": [
+     4,
+     1
+    ],
+    "hearth": [
+     2,
+     5
+    ]
+   },
+   "Lamps": [],
+   "Dark": "K10: no great light inside; the hand-lamp is the only light"
+  },
+  "lamphouse-wick": {
+   "Kind": "house",
+   "Name": "the wick room",
+   "Picture": "lamphouse-wick.png",
+   "Rows": [
+    "###################",
+    "###################",
+    "#,,,,,,,,,,,,,,,,,#",
+    "##,,,,,,,,,,,,,,,,#",
+    "##,,,,,,,,,,,,,,,,#",
+    "##,,####,,,,,,,,,,#",
+    "##,,####,,,,,,,,,,#",
+    "##,,#,,,,,,,,D,,,,#",
+    "##,,,,,,,,,,,,,,,,#",
+    "##,,,,,,,,,,,,,##,#",
+    "##,,,,,,,,,,,,,##,#",
+    "#,,,,,,,,,,,,,,,,,#",
+    "#########/#########"
+   ],
+   "Places": [
+    {
+     "Name": "the door to the watch room",
+     "At": [
+      9,
+      12
+     ],
+     "Goes": "lamphouse-watch",
+     "ArriveAt": [
+      9,
+      1
+     ]
+    },
+    {
+     "Name": "the ladder down",
+     "At": [
+      13,
+      7
+     ],
+     "Goes": "lamphouse-cellar",
+     "ArriveAt": [
+      8,
+      5
+     ],
+     "If": "flag:trapdoor-open"
+    }
+   ],
+   "Spots": {
+    "lamp-oil": [
+     5,
+     8
+    ],
+    "trapdoor": [
+     13,
+     7
+    ],
+    "shelves": [
+     9,
+     2
+    ]
+   },
+   "Lamps": [],
+   "Dark": "K10: no great light inside; the hand-lamp is the only light"
+  },
+  "lamphouse-loft": {
+   "Kind": "house",
+   "Name": "the loft",
+   "Picture": "lamphouse-loft.png",
+   "Rows": [
+    "###################",
+    "###################",
+    "###################",
+    "###,,##,,,,,,,,,###",
+    "###,,,,,,,,###,,###",
+    "###,,,,,,,,###,,###",
+    "###,,,,,,,,,,,,,###",
+    "###,,,,,,,,,,,,,###",
+    "###,,,,,,,,,,,#,###",
+    "###D,,,,,,,,,,,,###",
+    "###,,,,,,,,,,,,,###",
+    "###################",
+    "###################"
+   ],
+   "Places": [
+    {
+     "Name": "the stairs down",
+     "At": [
+      3,
+      9
+     ],
+     "Goes": "lamphouse-watch",
+     "ArriveAt": [
+      16,
+      9
+     ]
+    }
+   ],
+   "Spots": {
+    "bed": [
+     12,
+     6
+    ],
+    "the boy": [
+     12,
+     5
+    ],
+    "chest": [
+     5,
+     4
+    ],
+    "round window": [
+     9,
+     3
+    ]
+   },
+   "Lamps": [],
+   "Dark": "K10: no great light inside; the hand-lamp is the only light"
+  },
+  "lamphouse-cellar": {
+   "Kind": "house",
+   "Name": "the oil cellar",
+   "Picture": "lamphouse-cellar.png",
+   "Rows": [
+    "###################",
+    "###################",
+    "###################",
+    "###################",
+    "#######D,,,,#######",
+    "#######,,,,,#######",
+    "#######,,,,,#######",
+    "#######,,,,,#######",
+    "#######,,,,,#######",
+    "###################",
+    "###################",
+    "###################",
+    "###################"
+   ],
+   "Places": [
+    {
+     "Name": "the ladder up",
+     "At": [
+      7,
+      4
+     ],
+     "Goes": "lamphouse-wick",
+     "ArriveAt": [
+      13,
+      8
+     ]
+    }
+   ],
+   "Spots": {
+    "the man in the cellar": [
+     10,
+     8
+    ],
+    "stool": [
+     11,
+     8
+    ],
+    "oil jars": [
+     7,
+     6
+    ],
+    "board": [
+     [
+      7,
+      4
+     ],
+     [
+      11,
+      8
+     ]
+    ]
+   },
+   "Lamps": [],
+   "Dark": "K10: no great light inside; the hand-lamp is the only light"
+  }
+ }
+}

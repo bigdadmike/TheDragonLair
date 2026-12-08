@@ -1,0 +1,142 @@
+{
+ "_about": "The tutorial coach (owner 2026-11-25 14:19: 'a tutorial, that explains a run through, what the numbers or tasks they complete'). Each tip shows once, the first time its moment comes, while the tutorial is on (a new runner starts with it on; 'tutorial off' or Help > Tutorial turns it off). The full walk-through is help tutorial (data/help/00_tutorial.md). DRAFT words by Doc; Scribe owns them.",
+ "Tips": [
+  {
+   "Id": "sh2-crossing",
+   "When": "crossing",
+   "Text": [
+    "THE CROSSING: your part as the Mage. The ley map shows the old power under the building.",
+    "Anchor your ward on a crossing (the purple rings) for the quietest run; a line (teal) does less. Click a node, or pick it under YOUR MOVE."
+   ]
+  },
+  {
+   "Id": "sh2-party",
+   "When": "party",
+   "Text": [
+    "You are not the decker on this crew. The faces on the ribbon, right of Phone, Life, Sheet and Team, are your party: you, and the crew on the next job.",
+    "Your crew's bots play their parts. Sable runs the net for you. Click her face to play the run yourself; click your own face to hand it back.",
+    "Every job has a part for you: your role's part. F1 > Every role says what each one does."
+   ]
+  },
+  {
+   "Id": "sh2-botrun",
+   "When": "botrun",
+   "Text": [
+    "Sable is in the net with your deck. Her bot plays the run a move at a time: watch the Lattice, or click her face on the ribbon to take over.",
+    "Settings > Crew bots sets how fast she moves, and her orders: Follow the plan, Use judgement, or Ask me."
+   ]
+  },
+  {
+   "Id": "sh2-desk",
+   "When": "desk",
+   "Text": [
+    "THE DESK: your part as the Face. Charm, bluff, drop a name, or slide some credits across.",
+    "Every miss raises the desk's suspicion. At 3 they pick up the phone. A bribe always works, if you can pay it."
+   ]
+  },
+  {
+   "Id": "sh2-floor",
+   "When": "floor",
+   "Text": [
+    "THE FLOOR: your part as the Gun. Fire costs 2 AP, moving costs 1. Cover makes you harder to hit.",
+    "End the turn and the guards shoot back. Clear the floor and the decker jacks in clean."
+   ]
+  },
+  {
+   "Id": "sh2-van",
+   "When": "van",
+   "Text": [
+    "THE GETAWAY: your part as the Rigger. Three legs, a route each leg.",
+    "Every miss raises the pursuit, and the pursuit makes the next leg harder. A clean getaway takes heat off you."
+   ]
+  },
+  {
+   "Id": "board",
+   "When": "board",
+   "Text": [
+    "This is the board: every job in the city you can take today. Each job is a button under YOUR MOVE.",
+    "Hover over a job for the short version. Click Details for the whole picture: who pays, who you are hitting, the pay, what it does to your standing and heat, and how risky it is.",
+    "The panel on the right is you. Heat is how many people are looking for you (twenty is the top). Humanity is what is left of you after the chrome. Satisfied is how well you live; it changes your pay. Credits is your money.",
+    "Story jobs (amber pins on the map) move the story. Start with job 1, the pawn shop: small is what a first night is for."
+   ]
+  },
+  {
+   "Id": "run",
+   "When": "run",
+   "Text": [
+    "You are jacked in, standing on the gateway node. The picture shows the system: one tower for each node, amber is you.",
+    "Three numbers matter. TRACE is a clock: every action adds to it, and when it is full the system has found you. ALARM is how awake the system is: noisy programs raise it, and a loud run costs you heat and pay. DECK is your deck's health: ICE that hits you takes it down.",
+    "Each move under YOUR MOVE says what it costs: 'trace +2' means two ticks of the clock. First, scan: it shows what is linked to where you stand."
+   ]
+  },
+  {
+   "Id": "ice",
+   "When": "ice",
+   "Text": [
+    "A node with ICE on it is guarded. ICE is the system's security.",
+    "Run a breaker on it (RustKey is a breaker) to get past. The ICE answers with its puzzle: a Barrier is a circuit, a Sentry a breach, a Tracer a wave, an Attack ICE a minefield, Black ICE a code. A tick of trace every second move.",
+    "Protocols: brute beats logic, logic beats phantom, phantom beats brute. When your breaker has the edge you get more moves; a breaker well above the ICE gets hints."
+   ]
+  },
+  {
+   "Id": "handshake",
+   "When": "handshake",
+   "Text": [
+    "The puzzle is open: click it in the Lattice (or use the buttons under YOUR MOVE). Its title says what to do and how many moves are left.",
+    "In a code, each guess tells you how many symbols are in the right place ('placed') and how many are right but elsewhere ('present'). In a minefield, the numbers count the kill-switches touching a cell.",
+    "Run out of moves and the ICE hits back. Hint spends a hint if you have one; Abort drops the puzzle."
+   ]
+  },
+  {
+   "Id": "objective",
+   "When": "objective",
+   "Text": [
+    "You are on the objective: the node the job is about.",
+    "Escalate raises your access here, then Copy takes what the job asks for. When the objective is done, the job pays when you jack out."
+   ]
+  },
+  {
+   "Id": "done",
+   "When": "done",
+   "Text": [
+    "The objective is copied. The job is done the moment you jack out.",
+    "Other nodes may hold data worth money ('data 60'): copy it too and sell it to Kessel the fence. But every move is more trace. If the clock is past halfway, jack out now."
+   ]
+  },
+  {
+   "Id": "hunter",
+   "When": "hunter",
+   "Text": [
+    "A hunter has come in at the entry. It is not ICE. It walks the links toward you, one link every few ticks. The top of the screen says where it is and when it moves next.",
+    "While you stand still (breaking ICE, copying, waiting) it keeps its pace, and a slow job can let it cover two or three links. While you move, it takes one link at most for each of your moves.",
+    "If it reaches you: deck -2, trace +5, and it goes back to the entry. Those five ticks can end a run near the trace limit. A move into its reach says so on the button and asks first. A mage's ward holds it in place."
+   ]
+  },
+  {
+   "Id": "trace",
+   "When": "trace",
+   "Text": [
+    "Trace is past halfway. If it fills, you are traced: no pay, heat +4, and the client is not pleased.",
+    "Jack out is always the last button. Leaving with the job half done is better than being found."
+   ]
+  },
+  {
+   "Id": "after",
+   "When": "after",
+   "Text": [
+    "That was a run. The DEBRIEF card says how it ended and what it did to your credits, experience and heat. A job done pays (more for a quiet run, less for a loud one), raises your street reputation, and the target faction likes you less while the client likes you more; out early or traced pays nothing.",
+    "Alarm turns into heat. Heat comes down a little each day you rest and each week.",
+    "Data you copied is in your bag: sell it to Kessel (City > Fence) while it is fresh. Every 7th day is billing day: rent, living, the rig, and Marrow's payment on the deck. The Life window, on the Runner tab, shows what a week costs."
+   ]
+  },
+  {
+   "Id": "billing",
+   "When": "billing",
+   "Text": [
+    "Billing day came round: rent, living, the rig's upkeep and Marrow's deck payment came out. What you could not pay went on your debt.",
+    "A Fate card comes with every billing day. Some are luck, some are bills. Most bad ones let you pay with money, standing or heat.",
+    "Live better and own nicer things (City > Stores) and you get more satisfied: clients pay more and you hold your nerve longer on a run."
+   ]
+  }
+ ]
+}

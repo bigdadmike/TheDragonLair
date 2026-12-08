@@ -1,0 +1,234 @@
+{
+ "_about": "The world's pulse (owner 2026-11-25 14:55: an active time sim; the world is always moving; the text messages are where updates and offers come, so the world seems live). Every new day: Ambient texts (news, gossip, crew, rivals) and maybe one Offer you can take or leave (reply on the phone, or 'reply <n> yes|no' typed). Picked by a hash of seed and day, never the random stream. Cond as Fate cards (act>=, credits>=, heat>=, flag:, hired:, money:). Effects: Rush (the next job pays double), FenceBonus (Kessel pays more today, percent), StoreSale (Pell's prices off today, percent), WorkBonus (Fen pays more tomorrow, percent), Credits, Standing {faction: n}, Heat, Humanity, Loan (Rook lends this at the friends' rate). DRAFT voice by Doc: ScreenPlay owns it.",
+ "AmbientPerDay": 2,
+ "OfferChance": 60,
+ "Hours": {
+  "_about": "The day has hours (08:00 to midnight). Errands take hours; past midnight you sleep where you fall and the next day starts. A job, a day of work, a studio day or a rest take the day.",
+  "Start": 8,
+  "End": 24,
+  "shop": 1,
+  "buy": 1,
+  "stores": 1,
+  "pawn": 1,
+  "sell": 1,
+  "fence": 1,
+  "bet": 1,
+  "numbers": 1,
+  "callit": 0,
+  "trade": 0,
+  "bar": 1,
+  "drink": 1,
+  "rumour": 1,
+  "move": 3,
+  "tune": 2,
+  "patch": 1,
+  "hire": 1,
+  "borrow": 1,
+  "redeem": 1,
+  "secondhand": 1,
+  "live": 0,
+  "tradego": 1
+ },
+ "Ambient": [
+  {
+   "From": "Meridian Byte",
+   "Text": "BREAKING: %feed%",
+   "Cond": ""
+  },
+  {
+   "From": "Meridian Byte",
+   "Text": "Markets: the Meridian 25 closed at %index%.",
+   "Cond": ""
+  },
+  {
+   "From": "Marrow",
+   "Text": "Board's fresh. Some of it is even worth your time.",
+   "Cond": ""
+  },
+  {
+   "From": "Marrow",
+   "Text": "Heard you were loud last night. Loud gets noticed. Noticed gets expensive.",
+   "Cond": "heat>=6"
+  },
+  {
+   "From": "Odile",
+   "Text": "Two clients asked for you by name this week. I said you were busy. Be busy.",
+   "Cond": "hired:odile"
+  },
+  {
+   "From": "Wren",
+   "Text": "The ley under the Yard is humming different today. Could be nothing. It is never nothing.",
+   "Cond": "hired:wren"
+  },
+  {
+   "From": "Juno",
+   "Text": "If you are not running tonight, I am burning something anyway. Call me.",
+   "Cond": "hired:juno"
+  },
+  {
+   "From": "Brask",
+   "Text": "Stairwell at your place has a new lock. You are welcome.",
+   "Cond": "hired:brask"
+  },
+  {
+   "From": "Unknown number",
+   "Text": "Saw your handle on a board at the ferry. Thought you should know who is reading it.",
+   "Cond": "money:deadbeat"
+  },
+  {
+   "From": "Lantern",
+   "Text": "Race you to the next one, slowpoke.",
+   "Cond": "act>=2"
+  },
+  {
+   "From": "Barnacle",
+   "Text": "You took my job on Tuesday. I am keeping score.",
+   "Cond": "act>=2"
+  },
+  {
+   "From": "Brightwater Assurance",
+   "Text": "Tomorrow is not guaranteed! Ask about our Continuity Plus plan today.",
+   "Cond": ""
+  },
+  {
+   "From": "Pell",
+   "Text": "New stock at the night market! Real fish! Real drums! Real nice!",
+   "Cond": ""
+  },
+  {
+   "From": "Mrs. Varga",
+   "Text": "The boiler is fixed. Do not ask how. Do not touch the pipe by the stairs.",
+   "Cond": ""
+  },
+  {
+   "From": "Auntie Fen",
+   "Text": "A box of dead decks came in. If you want a day's work, the screws need sorting.",
+   "Cond": ""
+  },
+  {
+   "From": "CALLIT",
+   "Text": "New contracts are LIVE! Call it before the city does!",
+   "Cond": ""
+  },
+  {
+   "From": "sYn3rgy",
+   "Text": "I read the city's traffic while you slept. Nothing you need. Some things you would like.",
+   "Cond": ""
+  }
+ ],
+ "Offers": [
+  {
+   "Id": "rush",
+   "From": "Marrow",
+   "Text": "Got one that pays double if you take a job tonight. Yes or no.",
+   "Cond": "",
+   "Effects": {
+    "Rush": true
+   },
+   "Yes": "Double on your next job. Do not waste it.",
+   "No": "Somebody else will."
+  },
+  {
+   "Id": "kessel",
+   "From": "Kessel",
+   "Text": "A buyer from out of town wants data, any data. I pay 30 percent over today. Today.",
+   "Cond": "",
+   "Effects": {
+    "FenceBonus": 30
+   },
+   "Yes": "Bring it before midnight.",
+   "No": "Your loss. Literally."
+  },
+  {
+   "Id": "pell",
+   "From": "Pell",
+   "Text": "Tide Day sale! 20 percent off everything at the night market, today only! Reply YES for the code!",
+   "Cond": "",
+   "Effects": {
+    "StoreSale": 20
+   },
+   "Yes": "Your code is TIDE20! It works today! Go go go!",
+   "No": "Your loss, runner!"
+  },
+  {
+   "Id": "fen",
+   "From": "Auntie Fen",
+   "Text": "Big repair order tomorrow. A full day pays half again. Coming?",
+   "Cond": "",
+   "Effects": {
+    "WorkBonus": 50
+   },
+   "Yes": "Seven o'clock. Bring coffee.",
+   "No": "Suit yourself, child."
+  },
+  {
+   "Id": "rook",
+   "From": "Rook",
+   "Text": "A friend's loan, this week only: 500, and I forget the first week's ten percent.",
+   "Cond": "",
+   "Effects": {
+    "Loan": 500
+   },
+   "Yes": "Done. It is in your account. We are friends.",
+   "No": "The offer was a compliment. Remember that."
+  },
+  {
+   "Id": "corvid",
+   "From": "Corvid Logistics",
+   "Text": "Corvid is looking for discreet contractors. A courtesy fee for your availability: 150. Accept?",
+   "Cond": "act>=2",
+   "Effects": {
+    "Credits": 150,
+    "Standing": {
+     "corvid": 4,
+     "commons": -2
+    }
+   },
+   "Yes": "Payment sent. We will be in touch.",
+   "No": "Understood."
+  },
+  {
+   "Id": "commons",
+   "From": "The Commons",
+   "Text": "The Yard needs a hand moving a generator tonight. No pay. People will remember.",
+   "Cond": "",
+   "Effects": {
+    "Humanity": 2,
+    "Standing": {
+     "commons": 4
+    },
+    "Heat": -1
+   },
+   "Yes": "Thank you. Bring gloves.",
+   "No": "Another time."
+  },
+  {
+   "id_note": "",
+   "Id": "tip",
+   "From": "Osric Clearing",
+   "Text": "A client fee rebate for your account: 5 percent back on this week's trades. Opt in?",
+   "Cond": "flag:osric-account",
+   "Effects": {
+    "Credits": 80
+   },
+   "Yes": "Rebate applied.",
+   "No": "As you like."
+  },
+  {
+   "Id": "tessellate",
+   "From": "Tessellate Security",
+   "Text": "Tessellate pays for information on runner activity. 300 for a name. Any name.",
+   "Cond": "act>=3",
+   "Effects": {
+    "Credits": 300,
+    "Humanity": -4,
+    "Standing": {
+     "tessellate": 6,
+     "washline": -6
+    }
+   },
+   "Yes": "Received. A pleasure doing business.",
+   "No": "Our offer stands. It always stands."
+  }
+ ]
+}

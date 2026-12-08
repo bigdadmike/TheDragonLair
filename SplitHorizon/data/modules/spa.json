@@ -1,0 +1,280 @@
+{
+ "Prefix": "spa",
+ "Title": "The Shredders",
+ "MinAct": 2,
+ "Entry": "rank:authority>=Known and flag:audit-scraps",
+ "EntryRaw": "rank:authority>=Known and flag:audit-scraps",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "spa-c1-s01",
+   "Act": 0,
+   "Module": "spa",
+   "Title": "The bag",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "The audit scraps, sorted on a capsule floor: receipts, memos, a lanyard.",
+    "One bag is different. Cross-cut, not strip. Somebody paid for a better shredder.",
+    "sYn3rgy> Floor 41. The directory in the lobby stops at 40.",
+    "sYn3rgy> A floor that is not there paid extra to be unreadable. I can read about a third of it."
+   ],
+   "Choices": [
+    {
+     "Text": "Reassemble what you can.",
+     "Next": "spa-c1-s02",
+     "Effects": {
+      "flags": [
+       "spa-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Sell the bag to the auditors unread.",
+     "Next": "spa-c1-s05",
+     "Effects": {
+      "credits": 250,
+      "rep": {
+       "authority": 3
+      },
+      "flags": [
+       "spa-sold-unread",
+       "spa-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "spa-c1-s02",
+   "Act": 0,
+   "Module": "spa",
+   "Title": "A third",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "A third is enough for a shape: Halvorsen-Kato letterhead, a list of policy numbers, a column headed RECOVERABLE.",
+    "sYn3rgy> Policy numbers are Brightwater's.",
+    "sYn3rgy> The letterhead is a bank's. \"Recoverable\" is a word banks use about debts. Not about people."
+   ],
+   "Choices": [
+    {
+     "Text": "Get the rest from floor 41's own bin.",
+     "Next": "spa-c1-s03",
+     "Effects": {
+      "flags": [
+       "spa-going-up"
+      ]
+     }
+    },
+    {
+     "Text": "Take the third to the auditors.",
+     "Next": "spa-c1-s04",
+     "Effects": {
+      "rep": {
+       "authority": 5,
+       "halvorsen": -4
+      },
+      "flags": [
+       "spa-gave-third",
+       "spa-done"
+      ]
+     }
+    },
+    {
+     "Text": "Take the third to the Commons.",
+     "Next": "spa-c1-s04",
+     "Effects": {
+      "rep": {
+       "commons": 5,
+       "halvorsen": -3
+      },
+      "flags": [
+       "spa-gave-commons",
+       "spa-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 29
+  },
+  {
+   "Id": "spa-c1-s03",
+   "Act": 0,
+   "Module": "spa",
+   "Title": "Floor 41",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The lift has no button for 41. The night cleaner's cart does."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "spa-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 39
+  },
+  {
+   "Id": "spa-c1-s04",
+   "Act": 0,
+   "Module": "spa",
+   "Title": "Filed",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Whatever you gave, and to whom, is filed. The audit goes on for a week and then stops, the way audits do."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 10
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 44
+  },
+  {
+   "Id": "spa-c1-s05",
+   "Act": 0,
+   "Module": "spa",
+   "Title": "Unread",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The auditors pay cash for a bag of paper and do not ask which floor. They never ask which floor.",
+    "sYn3rgy> You sold them a third of a shape. They will not put it together. I would have."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 50
+  },
+  {
+   "Id": "spa-c1-s06",
+   "Act": 0,
+   "Module": "spa",
+   "Title": "The queue",
+   "Chapter": 0,
+   "Trigger": "encounter-done:spa-e01",
+   "Text": [
+    "The print queue holds the whole list. RECOVERABLE is a column of names with policy",
+    "numbers: runners whose restore points are collateral on Halvorsen-Kato loans.",
+    "sYn3rgy> A bank is holding people as security. That is Clause 19 with a ledger under it.",
+    "sYn3rgy> Your handle is not on the list. Yet. Osric's offer in act three will be."
+   ],
+   "Choices": [
+    {
+     "Text": "Give the list to the auditors.",
+     "Next": "spa-c1-s04",
+     "Effects": {
+      "heat": 2,
+      "rep": {
+       "authority": 8,
+       "halvorsen": -8
+      },
+      "flags": [
+       "spa-done",
+       "spa-list-out"
+      ]
+     }
+    },
+    {
+     "Text": "Give it to the Commons.",
+     "Next": "spa-c1-s04",
+     "Effects": {
+      "rep": {
+       "commons": 7,
+       "halvorsen": -6
+      },
+      "flags": [
+       "spa-done",
+       "spa-list-out"
+      ]
+     }
+    },
+    {
+     "Text": "Keep it. Leverage is leverage.",
+     "Next": "spa-c1-s04",
+     "Effects": {
+      "humanity": -3,
+      "xp": 20,
+      "flags": [
+       "spa-done",
+       "spa-kept-list"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 57
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "spa-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Barrier logic",
+    "Sentry brute",
+    "Tracer"
+   ],
+   "Objective": "read floor 41's print queue",
+   "Fail": {
+    "heat": 3,
+    "flags": [
+     "spa-seen"
+    ]
+   },
+   "Reward": {
+    "xp": 35,
+    "flags": [
+     "spa-read-it"
+    ]
+   },
+   "Note": "four nodes; the print queue is the only host on the floor that keeps history - the rest is wiped nightly",
+   "Scene": "spa-c1-s03",
+   "Line": 42
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

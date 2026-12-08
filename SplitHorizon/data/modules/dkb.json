@@ -1,0 +1,228 @@
+{
+ "Prefix": "dkb",
+ "Title": "Drone Down",
+ "MinAct": 2,
+ "Entry": "rank:corvid>=Known",
+ "EntryRaw": "rank:corvid>=Known",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "dkb-c1-s01",
+   "Act": 0,
+   "Module": "dkb",
+   "Title": "The gull",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "A Corvid freight drone is in the water off the capsule hotel, one rotor up, blinking.",
+    "A Corvid dispatcher is on the pier with a clipboard and no boat.",
+    "DISPATCHER> Recover the airframe. Do not open the hold. There is nothing in the hold. Recover the airframe.",
+    "sYn3rgy> She said the hold three times. There is something in the hold."
+   ],
+   "Choices": [
+    {
+     "Text": "Recover it as asked.",
+     "Next": "dkb-c1-s02",
+     "Effects": {
+      "flags": [
+       "dkb-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Walk. Corvid can get its own drone.",
+     "Next": "dkb-c1-s05",
+     "Effects": {
+      "flags": [
+       "dkb-walked",
+       "dkb-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "dkb-c1-s02",
+   "Act": 0,
+   "Module": "dkb",
+   "Title": "The hold",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The drone's lock is a Corvid field handshake. The hold is heavier than empty."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "dkb-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 29
+  },
+  {
+   "Id": "dkb-c1-s03",
+   "Act": 0,
+   "Module": "dkb",
+   "Title": "Not nothing",
+   "Chapter": 0,
+   "Trigger": "encounter-done:dkb-e01",
+   "Text": [
+    "In the hold: a sealed Brightwater cold-case, the kind the clinic uses for things that must not warm up.",
+    "The label is a policy number, not a name.",
+    "sYn3rgy> A restore point in a box. Flying over the Wash at night in a drone that officially carried nothing.",
+    "sYn3rgy> Put it back or do not, but know what it is."
+   ],
+   "Choices": [
+    {
+     "Text": "Put it back. Hand over the drone sealed.",
+     "Next": "dkb-c1-s04",
+     "Effects": {
+      "humanity": -1,
+      "rep": {
+       "corvid": 6
+      },
+      "flags": [
+       "dkb-sealed"
+      ]
+     }
+    },
+    {
+     "Text": "Hand over the drone. Keep the case for the Commons.",
+     "Next": "dkb-c1-s04",
+     "Effects": {
+      "heat": 2,
+      "rep": {
+       "corvid": -6,
+       "commons": 6
+      },
+      "flags": [
+       "dkb-kept-case"
+      ]
+     }
+    },
+    {
+     "Text": "Open the case.",
+     "Next": "dkb-c1-s04",
+     "Effects": {
+      "humanity": -3,
+      "xp": 20,
+      "flags": [
+       "dkb-opened-case",
+       "dkb-sealed"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 34
+  },
+  {
+   "Id": "dkb-c1-s04",
+   "Act": 0,
+   "Module": "dkb",
+   "Title": "The airframe",
+   "Chapter": 0,
+   "Trigger": "flag:dkb-open",
+   "Text": [
+    "The dispatcher takes the drone and does not open the hold in front of you. She signs for an airframe.",
+    "DISPATCHER> Airframe recovered. Thank you. There was nothing in the hold."
+   ],
+   "Choices": [
+    {
+     "Text": "Agree.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "credits": 200,
+      "flags": [
+       "dkb-done"
+      ]
+     }
+    },
+    {
+     "Text": "Say nothing.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "credits": 200,
+      "flags": [
+       "dkb-done",
+       "dkb-said-nothing"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 46
+  },
+  {
+   "Id": "dkb-c1-s05",
+   "Act": 0,
+   "Module": "dkb",
+   "Title": "Walked",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Tideworks has the drone out of the water by dawn. Corvid pays them. Nobody mentions a hold."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 55
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "dkb-e01",
+   "Reuse": "",
+   "Kind": "puzzle",
+   "Tier": "1",
+   "Ice": [],
+   "Objective": "open the drone",
+   "Fail": {
+    "heat": 1,
+    "flags": [
+     "dkb-jammed"
+    ]
+   },
+   "Reward": {
+    "xp": 25,
+    "flags": [
+     "dkb-open"
+    ]
+   },
+   "Note": "jackless; handshake length 3; the drone is half in the water and the log should say the clock is the tide",
+   "Scene": "dkb-c1-s02",
+   "Line": 32
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

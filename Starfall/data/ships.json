@@ -1,0 +1,645 @@
+{
+ "_about": "STARFALL ships and hardware v2 (Dexter, track X2, 2026-11-30), on Gandor's RULINGS-G3 v1.3 and CANON 866d36af (Puffin and Harrier). Src says who set each block. Money is marks. One lot is 10 tons. Earlier cuts are in _v0_before-G3 and _v1_on-G3-v1.",
+ "Hulls": [
+  {
+   "Id": "tern",
+   "Name": "Tern",
+   "Role": "packet (the starter)",
+   "Tons": 200,
+   "CargoLots": 8,
+   "Cabins": 4,
+   "IceBerths": 4,
+   "Hardpoints": 1,
+   "Wings": 0,
+   "HullPoints": 20,
+   "Agility": 1,
+   "Crew": 3,
+   "SpanStock": 1,
+   "SpanMax": 2,
+   "ShieldMax": 1,
+   "PriceNew": 800000,
+   "Fighters": 0,
+   "PriceUsed": 400000,
+   "Src": "table: Dexter, ruled to stand (G3 v1.3 2a); PriceNew, the Osprey's one wing and the names Puffin and Harrier: Gandor"
+  },
+  {
+   "Id": "puffin",
+   "Name": "Puffin",
+   "Role": "fat packet",
+   "Tons": 300,
+   "CargoLots": 16,
+   "Cabins": 4,
+   "IceBerths": 6,
+   "Hardpoints": 1,
+   "Wings": 0,
+   "HullPoints": 26,
+   "Agility": 0,
+   "Crew": 4,
+   "SpanStock": 1,
+   "SpanMax": 2,
+   "ShieldMax": 1,
+   "PriceNew": 1100000,
+   "Fighters": 0,
+   "PriceUsed": 550000,
+   "Src": "table: Dexter, ruled to stand (G3 v1.3 2a); PriceNew, the Osprey's one wing and the names Puffin and Harrier: Gandor"
+  },
+  {
+   "Id": "skua",
+   "Name": "Skua",
+   "Role": "armed trader",
+   "Tons": 400,
+   "CargoLots": 14,
+   "Cabins": 6,
+   "IceBerths": 4,
+   "Hardpoints": 3,
+   "Wings": 0,
+   "HullPoints": 40,
+   "Agility": 0,
+   "Crew": 6,
+   "SpanStock": 1,
+   "SpanMax": 2,
+   "ShieldMax": 2,
+   "PriceNew": 1800000,
+   "Fighters": 0,
+   "PriceUsed": 900000,
+   "Src": "table: Dexter, ruled to stand (G3 v1.3 2a); PriceNew, the Osprey's one wing and the names Puffin and Harrier: Gandor"
+  },
+  {
+   "Id": "petrel",
+   "Name": "Petrel",
+   "Role": "fast courier",
+   "Tons": 400,
+   "CargoLots": 6,
+   "Cabins": 6,
+   "IceBerths": 0,
+   "Hardpoints": 2,
+   "Wings": 0,
+   "HullPoints": 30,
+   "Agility": 3,
+   "Crew": 4,
+   "SpanStock": 2,
+   "SpanMax": 3,
+   "ShieldMax": 2,
+   "PriceNew": 2200000,
+   "Fighters": 0,
+   "PriceUsed": 1100000,
+   "Src": "table: Dexter, ruled to stand (G3 v1.3 2a); PriceNew, the Osprey's one wing and the names Puffin and Harrier: Gandor"
+  },
+  {
+   "Id": "curlew",
+   "Name": "Curlew",
+   "Role": "liner",
+   "Tons": 600,
+   "CargoLots": 10,
+   "Cabins": 20,
+   "IceBerths": 20,
+   "Hardpoints": 2,
+   "Wings": 0,
+   "HullPoints": 44,
+   "Agility": -1,
+   "Crew": 9,
+   "SpanStock": 1,
+   "SpanMax": 2,
+   "ShieldMax": 2,
+   "PriceNew": 2900000,
+   "Fighters": 0,
+   "PriceUsed": 1450000,
+   "Src": "table: Dexter, ruled to stand (G3 v1.3 2a); PriceNew, the Osprey's one wing and the names Puffin and Harrier: Gandor"
+  },
+  {
+   "Id": "osprey",
+   "Name": "Osprey",
+   "Role": "escort",
+   "Tons": 600,
+   "CargoLots": 6,
+   "Cabins": 8,
+   "IceBerths": 0,
+   "Hardpoints": 6,
+   "Wings": 1,
+   "HullPoints": 70,
+   "Agility": 2,
+   "Crew": 10,
+   "SpanStock": 2,
+   "SpanMax": 3,
+   "ShieldMax": 3,
+   "PriceNew": 4000000,
+   "Fighters": 4,
+   "PriceUsed": 2000000,
+   "Src": "table: Dexter, ruled to stand (G3 v1.3 2a); PriceNew, the Osprey's one wing and the names Puffin and Harrier: Gandor"
+  },
+  {
+   "Id": "shrike",
+   "Name": "Shrike",
+   "Role": "raider / merc carrier",
+   "Tons": 800,
+   "CargoLots": 10,
+   "Cabins": 10,
+   "IceBerths": 8,
+   "Hardpoints": 5,
+   "Wings": 1,
+   "HullPoints": 80,
+   "Agility": 1,
+   "Crew": 14,
+   "SpanStock": 2,
+   "SpanMax": 3,
+   "ShieldMax": 3,
+   "PriceNew": 4600000,
+   "Fighters": 4,
+   "PriceUsed": 2300000,
+   "Src": "table: Dexter, ruled to stand (G3 v1.3 2a); PriceNew, the Osprey's one wing and the names Puffin and Harrier: Gandor"
+  },
+  {
+   "Id": "heron",
+   "Name": "Heron",
+   "Role": "bulk hauler",
+   "Tons": 1000,
+   "CargoLots": 60,
+   "Cabins": 6,
+   "IceBerths": 0,
+   "Hardpoints": 2,
+   "Wings": 0,
+   "HullPoints": 70,
+   "Agility": -2,
+   "Crew": 8,
+   "SpanStock": 1,
+   "SpanMax": 2,
+   "ShieldMax": 2,
+   "PriceNew": 3750000,
+   "Fighters": 0,
+   "PriceUsed": 1875000,
+   "Src": "table: Dexter, ruled to stand (G3 v1.3 2a); PriceNew, the Osprey's one wing and the names Puffin and Harrier: Gandor"
+  },
+  {
+   "Id": "harrier",
+   "Name": "Harrier",
+   "Role": "light carrier",
+   "Tons": 1200,
+   "CargoLots": 14,
+   "Cabins": 16,
+   "IceBerths": 8,
+   "Hardpoints": 5,
+   "Wings": 2,
+   "HullPoints": 110,
+   "Agility": 0,
+   "Crew": 24,
+   "SpanStock": 2,
+   "SpanMax": 3,
+   "ShieldMax": 3,
+   "PriceNew": 7500000,
+   "Fighters": 8,
+   "PriceUsed": 3750000,
+   "Src": "table: Dexter, ruled to stand (G3 v1.3 2a); PriceNew, the Osprey's one wing and the names Puffin and Harrier: Gandor"
+  },
+  {
+   "Id": "albatross",
+   "Name": "Albatross",
+   "Role": "carrier",
+   "Tons": 2000,
+   "CargoLots": 24,
+   "Cabins": 24,
+   "IceBerths": 12,
+   "Hardpoints": 8,
+   "Wings": 3,
+   "HullPoints": 170,
+   "Agility": -1,
+   "Crew": 40,
+   "SpanStock": 2,
+   "SpanMax": 3,
+   "ShieldMax": 4,
+   "PriceNew": 13500000,
+   "Fighters": 12,
+   "PriceUsed": 6750000,
+   "Src": "table: Dexter, ruled to stand (G3 v1.3 2a); PriceNew, the Osprey's one wing and the names Puffin and Harrier: Gandor"
+  }
+ ],
+ "Used": {
+  "Src": "G3 v1.3 2a",
+  "factor": 0.5,
+  "quirks": 1,
+  "_how": "A used hull is half the new price and has one quirk."
+ },
+ "Paper": {
+  "Src": "G3 v1.3 2b",
+  "Holder": "the Greyline Trust",
+  "Ship": "the Marigold, an old Tern",
+  "balance_start": 400000,
+  "per_share_off": 50000,
+  "payment": 8000,
+  "every_days": 28,
+  "first_due_day": 56,
+  "payments_to_clear": 50,
+  "_due": "Due at the first port call after day 56, 84, 112 and so on: the clock, not the calendar. The balance falls by the payment; no interest while you pay on time. The first two cycles are the shakedown clause.",
+  "missed_1": {
+   "balance": "+5 percent",
+   "Trust": -2,
+   "also": "a Trust letter"
+  },
+  "missed_2_in_a_row": {
+   "Trust": -4,
+   "flagged": "every Charter customs stop becomes a check: Admin DC 12 or a 2,000 mk fine"
+  },
+  "missed_3_in_a_row": {
+   "scene": "the repo scene at your next docking",
+   "pay_now": 24000,
+   "or": [
+    "lose her",
+    "fight and be a pirate to the Charter at standing -6"
+   ]
+  },
+  "refinance": {
+   "needs_Trust": 4,
+   "payment": 7000,
+   "balance": "+10 percent",
+   "times": 1
+  },
+  "paid_off": "She is yours, and the Trust offers you a bigger paper the same day.",
+  "bigger_hulls": {
+   "needs": "50 percent down, or three completed commissions at rating C with the Trust at +2",
+   "payment": "the price on paper divided by fifty, every 28 days",
+   "ceiling": "A Harrier is the top of the commission ladder (rating C, six squads). An Albatross is paid by a rating-A commission's salvage or by owning a port, never by hauling."
+  },
+  "port_call_days": 1,
+  "_call": "A port call is one day by default (dock, sell, buy, undock). Haggling, a patron or a scene adds days."
+ },
+ "Upkeep": {
+  "Src": "G3 v1.3 2c",
+  "per": "28-day cycle unless said",
+  "wages": {
+   "pilot": 1200,
+   "engineer": 1200,
+   "gunner": 1000,
+   "medic": 1000,
+   "steward": 600,
+   "marine": 800,
+   "_note": "the captain is unpaid"
+  },
+  "life_support_per_head": 150,
+  "life_support_on_ice": 20,
+  "berthing_per_day": 100,
+  "berthing_per_day_at": {
+   "Anchorhold": 250,
+   "Ostrel Hub": 250,
+   "Vantage": 250
+  },
+  "berthing_free_at": {
+   "Causeway": "Hands +2"
+  },
+  "fuel_mk_per_ton": 25,
+  "fuel_share_of_hull_per_span": 0.1,
+  "_fuel": "A span burns 10 percent of hull tons: a Tern burns 20 tons, 500 mk.",
+  "skim": {
+   "Skill": "Pilot",
+   "DC": 10,
+   "fail": "a day lost",
+   "fail_by_5": "Engineer DC 12 or a drive fault"
+  },
+  "overhaul": {
+   "share_of_new": 0.02,
+   "every_cycles": 13,
+   "skipped": "every span after: Engineer DC 10, +1 a cycle; fail is a fault"
+  },
+  "repair_per_hull_point": 600,
+  "repair_per_hull_point_at": {
+   "Brace": 500,
+   "Vey's Landing": 500,
+   "Ostrel Hub": 500
+  },
+  "shields": "do not come back in a fight; free with time in port",
+  "tern_example": "Three crew, one passenger, three spans a cycle: wages 3,400 + life 600 + berthing about 1,200 + fuel 1,500 + overhaul reserve 1,250 = about 8,000 to run her, + the paper 8,000 = about 16,000 a cycle."
+ },
+ "Fight": {
+  "Src": "G3 v1.3 5 (the soak model, ruled after research\\sim_fight.py)",
+  "ranges": {
+   "long": -4,
+   "medium": 0,
+   "close": 2
+  },
+  "attack": "d20 + Gunnery + the turret grade's ToHit vs Defence",
+  "defence": "10 + their Pilot rank + the hull's Agility (+2 if the pilot evades)",
+  "turret_grades": [
+   {
+    "Grade": "I",
+    "ToHit": 0,
+    "Damage": "2d6"
+   },
+   {
+    "Grade": "II",
+    "ToHit": 1,
+    "Damage": "2d6+2"
+   },
+   {
+    "Grade": "III",
+    "ToHit": 2,
+    "Damage": "3d6"
+   }
+  ],
+  "shield_soak_by_generator": {
+   "0": 0,
+   "1": 2,
+   "2": 4,
+   "3": 6,
+   "4": 8
+  },
+  "_soak": "A shield takes its soak off every hit. It is not a pool and does not refill in a fight. A natural 20 on a gun: the shield does not soak.",
+  "stations": {
+   "pilot": [
+    "evade: +2 Defence",
+    "close or open one range band: Pilot DC 10, opposed if they refuse",
+    "break off, from long only: opposed Pilot, +2 per point of span-drive advantage; two wins and you are gone"
+   ],
+   "gunner": [
+    "fire, once per hardpoint"
+   ],
+   "engineer": [
+    "brace: +2 soak for one round",
+    "repair 1 hull point: DC 12"
+   ],
+   "captain": [
+    "order: one station rerolls",
+    "hail",
+    "surrender",
+    "launch or recall a wing",
+    "drop mines at close"
+   ]
+  },
+  "crippled_at": 0.25,
+  "_crippled": "At a quarter of her HullPoints: no span drive, Agility -2, and surrender may be demanded. At 0 she is a wreck and the crew take to the boats. Nobody dies of it. Death only on Master, and only if the crew fights a boarding to the end.",
+  "losing": {
+   "surrender": "all cargo and 10 percent of cash",
+   "stripped": "one hardpoint's gun or the shield generator",
+   "ransom": "20 percent of cash, or a crew member held (a scene)",
+   "towed": "to the nearest yard, bill 5 percent of hull price",
+   "pirates": "standing 0 or better: they rob you politely. At -3 they take the ship."
+  },
+  "boarding": "A personal fight on their deck, as Ashfall. Marines matter here and nowhere else.",
+  "measured_by_Gandor": "Green Tern against a lowlane Tern: wins 41, crippled 36, breaks off 21 in 100. Fitted (Gunnery 2, Pilot 2, soak 4): 60 / 8 / 30. A Wasp wing cripples a green Tern 80 times in 100."
+ },
+ "Fighters": {
+  "Src": "G3 v1.3 2a and 5",
+  "wing_size": 4,
+  "_how": "A wing of four is one station. A wing dies one fighter at a time.",
+  "Craft": [
+   {
+    "Id": "wasp",
+    "Name": "Wasp",
+    "Role": "interceptor",
+    "Price": 75000,
+    "Attack": 4,
+    "Damage": "2d6",
+    "Defence": 16,
+    "WingPoints": 4
+   },
+   {
+    "Id": "hornet",
+    "Name": "Hornet",
+    "Role": "gunboat",
+    "Price": 110000,
+    "Attack": 2,
+    "Damage": "3d6",
+    "Defence": 14,
+    "WingPoints": 6
+   },
+   {
+    "Id": "drone",
+    "Name": "Drone",
+    "Role": "picket, no pilot",
+    "Price": 25000,
+    "Attack": 0,
+    "Damage": "2d6",
+    "Defence": 12,
+    "WingPoints": 3,
+    "Picket": "engages anything that arrives while you are away; two wings tax a lane: 2,000 a ship, 1 ship in 3 pays"
+   }
+  ],
+  "upkeep": {
+   "Src": "Dexter (taken as filed, G3 mail 16:22)",
+   "wasp": 1500,
+   "hornet": 1800,
+   "drone": 300,
+   "_how": "Per craft per cycle: a pilot at the ruled 1,200 plus parts (Wasp 300, Hornet 600); a Drone has no pilot."
+  }
+ },
+ "Mines": {
+  "Src": "G3 v1.3 2a and 5",
+  "Price": 3000,
+  "laid_in": 6,
+  "field": {
+   "Attack": 6,
+   "Damage": "3d6",
+   "_how": "A field of six is one attack against the first hull that closes without the code."
+  }
+ },
+ "YardPrices": {
+  "Src": "Dexter (taken as filed, G3 mail 16:22; re-scaled here to v1.2 hull prices)",
+  "_how": "What a Yard charges.",
+  "turret": {
+   "I": 60000,
+   "II": 160000,
+   "III": 360000,
+   "_note": "Each hardpoint comes with a grade I gun in the hull price. Refit takes 7 days."
+  },
+  "shield_generator": {
+   "1": 60000,
+   "2": 150000,
+   "3": 300000,
+   "4": 520000,
+   "_note": "A hull is sold with generator class 1 if its ShieldMax is 1 or more; nothing goes past the hull's ShieldMax."
+  },
+  "span_drive_step_per_ton": 900,
+  "_drive": "One step up the span drive costs 900 mk a ton of hull and 14 days in dock, and takes one cargo lot per 200 tons. Nothing goes past the hull's SpanMax.",
+  "climate_hold_per_lot": 1500,
+  "_climate": "Stops provisions spoiling (G3 3a) in the lots so fitted.",
+  "extras": [
+   {
+    "Id": "pd",
+    "Name": "Point defence",
+    "Price": 100000,
+    "Effect": "+2 Defence against fighter wings and mine fields. Takes a hardpoint."
+   },
+   {
+    "Id": "chaff",
+    "Name": "Chaff thrower",
+    "Price": 30000,
+    "Effect": "Captain's action: every gun aimed at you is at -2 this round. 300 mk a throw. No hardpoint."
+   },
+   {
+    "Id": "grapple",
+    "Name": "Grapple and lock",
+    "Price": 50000,
+    "Effect": "Needed to board a ship that has not surrendered: at close, opposed Pilot to hold on. No hardpoint."
+   }
+  ]
+ },
+ "Quirks": {
+  "Src": "Dexter (G3 9: Shakespeare writes the words, Dexter prices each at a check or a mk cost, Gandor checks)",
+  "_how": "Twenty slots. Id, Tag and Effect are mine; Name and Text are Shakespeare's (story\\QUIRKS-text.json), read in by Id. No Effect is worth more than one skill rank or 3,000 mk.",
+  "Slots": [
+   {
+    "Id": "q01",
+    "Tag": "cold-start",
+    "Effect": "Leaving port: Engineer DC 10 or lose a day.",
+    "Name": "Cold Starter",
+    "Text": "She will not wake on the first try. Leave an hour for it, and somebody below with a spanner.",
+    "EffectAsShakespeareSawIt": "Leaving port: Engineer DC 10 or lose a day."
+   },
+   {
+    "Id": "q02",
+    "Tag": "thirsty",
+    "Effect": "A span burns 12 percent of hull tons, not 10.",
+    "Name": "Thirsty",
+    "Text": "Her drive drinks. Every span costs you more fuel than the yard book says it will.",
+    "EffectAsShakespeareSawIt": "A span burns 12 percent of hull tons, not 10."
+   },
+   {
+    "Id": "q03",
+    "Tag": "sips-fuel",
+    "Effect": "A span burns 8 percent of hull tons, not 10.",
+    "Name": "Sips",
+    "Text": "Whoever tuned her drive knew what they were doing. She crosses a span on less than her class has any right to.",
+    "EffectAsShakespeareSawIt": "A span burns 8 percent of hull tons, not 10."
+   },
+   {
+    "Id": "q04",
+    "Tag": "false-bulkhead",
+    "Effect": "One of her lots is hidden: customs checks on goods in it are made at DC -4.",
+    "Name": "A Bulkhead Too Many",
+    "Text": "Count her frames from inside and from outside and you get two different numbers. Customs usually count from inside.",
+    "EffectAsShakespeareSawIt": "One of her lots is hidden: customs checks on goods in it are made at DC -4."
+   },
+   {
+    "Id": "q05",
+    "Tag": "loud-drive",
+    "Effect": "Arrival roll +1: she is heard coming.",
+    "Name": "Sings Coming In",
+    "Text": "Her drive rings like a struck pan when she comes out of the Long. Everyone in the system hears her arrive.",
+    "EffectAsShakespeareSawIt": "Arrival roll +1: she is heard coming."
+   },
+   {
+    "Id": "q06",
+    "Tag": "quiet-drive",
+    "Effect": "Arrival roll -1.",
+    "Name": "Soft-Footed",
+    "Text": "She comes out of the Long without a sound. Port control has asked her to announce herself, twice.",
+    "EffectAsShakespeareSawIt": "Arrival roll -1."
+   },
+   {
+    "Id": "q07",
+    "Tag": "sticky-turret",
+    "Effect": "Hardpoint 1: the first shot of every fight is at -2.",
+    "Name": "The Sticky Mount",
+    "Text": "Her first turret binds on its ring until it has fired once. After that it is as good as any.",
+    "EffectAsShakespeareSawIt": "Hardpoint 1: the first shot of every fight is at -2."
+   },
+   {
+    "Id": "q08",
+    "Tag": "good-bones",
+    "Effect": "HullPoints +3.",
+    "Name": "Good Bones",
+    "Text": "Laid down in a year when Brace had steel to spare. She has taken hits that would have opened a newer hull.",
+    "EffectAsShakespeareSawIt": "HullPoints +3."
+   },
+   {
+    "Id": "q09",
+    "Tag": "tired-frame",
+    "Effect": "HullPoints -3. A hull point costs 400 mk to repair, not 600: everything on her has been off before.",
+    "Name": "Everything Has Been Off Before",
+    "Text": "There is not a plate on her that has not been unbolted. She breaks sooner, and every yard hand knows how to put her back.",
+    "EffectAsShakespeareSawIt": "HullPoints -3. A hull point costs 400 mk to repair, not 600: everything on her has been off before."
+   },
+   {
+    "Id": "q10",
+    "Tag": "old-charts",
+    "Effect": "Astrogation +2 in one named group's systems, -1 in everyone else's.",
+    "Name": "Somebody's Old Charts",
+    "Text": "Her astrogation tables were corrected by hand, for years, by someone who flew one corner of the Tail and no other.",
+    "EffectAsShakespeareSawIt": "Astrogation +2 in one named group's systems, -1 in everyone else's."
+   },
+   {
+    "Id": "q11",
+    "Tag": "prior-owner",
+    "Effect": "Standing -1 with one group and +1 with another until she is renamed at a Yard (2,000 mk).",
+    "Name": "A Name With History",
+    "Text": "People remember her. Some stand you a drink for it and some turn their backs. A yard can give her a new name.",
+    "EffectAsShakespeareSawIt": "Standing -1 with one group and +1 with another until she is renamed at a Yard (2,000 mk)."
+   },
+   {
+    "Id": "q12",
+    "Tag": "lucky-ship",
+    "Effect": "Once a cycle, reroll one check made at a ship station.",
+    "Name": "Lucky",
+    "Text": "Crews say so, and crews are not sentimental. Once in a while a thing that should have gone wrong aboard her does not.",
+    "EffectAsShakespeareSawIt": "Once a cycle, reroll one check made at a ship station."
+   },
+   {
+    "Id": "q13",
+    "Tag": "hard-luck-ship",
+    "Effect": "Crew ask 10 percent more to sign.",
+    "Name": "Hard-Luck Ship",
+    "Text": "Hands touch the hatch frame before they sign, and then they ask for more money.",
+    "EffectAsShakespeareSawIt": "Crew ask 10 percent more to sign."
+   },
+   {
+    "Id": "q14",
+    "Tag": "proper-galley",
+    "Effect": "Morale +1. Life support 170 a head, not 150.",
+    "Name": "A Proper Galley",
+    "Text": "A real stove, a real oven, a table everyone fits round. It costs more to keep, and nobody aboard minds.",
+    "EffectAsShakespeareSawIt": "Morale +1. Life support 170 a head, not 150."
+   },
+   {
+    "Id": "q15",
+    "Tag": "leaky-seals",
+    "Effect": "Life support 180 a head until 3,000 mk is spent at a Yard.",
+    "Name": "Weeps At The Seals",
+    "Text": "She loses a little air at every hatch. You pay for it in life support until a yard has had her seals out.",
+    "EffectAsShakespeareSawIt": "Life support 180 a head until 3,000 mk is spent at a Yard."
+   },
+   {
+    "Id": "q16",
+    "Tag": "fast-loader",
+    "Effect": "A port call that would take two days takes one.",
+    "Name": "Quick Hold",
+    "Text": "Wide doors, a flat deck and a crane that works. She turns round in a day where her sisters take two.",
+    "EffectAsShakespeareSawIt": "A port call that would take two days takes one."
+   },
+   {
+    "Id": "q17",
+    "Tag": "stubborn-computer",
+    "Effect": "Computers DC +2 for the crew, -2 for the captain.",
+    "Name": "Stubborn Computer",
+    "Text": "She answers her captain and argues with everyone else. The crew have opinions about this.",
+    "EffectAsShakespeareSawIt": "Computers DC +2 for the crew, -2 for the captain."
+   },
+   {
+    "Id": "q18",
+    "Tag": "extra-mount",
+    "Effect": "One hardpoint more than her class. Agility -1.",
+    "Name": "One Gun More",
+    "Text": "Somebody welded on a mount her class was never meant to carry. She has not turned as well since.",
+    "EffectAsShakespeareSawIt": "One hardpoint more than her class. Agility -1."
+   },
+   {
+    "Id": "q19",
+    "Tag": "long-legs",
+    "Effect": "Astrogation to plot is rolled with advantage.",
+    "Name": "Long Legs",
+    "Text": "Her plots come out clean more often than they should. Navigators trust her, and then get lazy.",
+    "EffectAsShakespeareSawIt": "Astrogation to plot is rolled with advantage."
+   },
+   {
+    "Id": "q20",
+    "Tag": "old-lien",
+    "Effect": "Once, at a Trust port, a clerk finds a lien nobody recorded: a scene, worth at most 3,000 mk either way.",
+    "Name": "An Old Lien",
+    "Text": "Somewhere in the Trust's files is a claim on her that nobody ever recorded. One day a clerk will find it.",
+    "EffectAsShakespeareSawIt": "Once, at a Trust port, a clerk finds a lien nobody recorded: a scene, worth at most 3,000 mk either way."
+   }
+  ],
+  "TextSrc": "Shakespeare, story\\QUIRKS-text.json",
+  "TheMarigoldsOwn": [
+   "q17",
+   "q10",
+   "q20"
+  ]
+ }
+}

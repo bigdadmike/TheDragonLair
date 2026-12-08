@@ -1,0 +1,231 @@
+{
+ "_about": "SH2 voice, batch 1 (Shakespeare, 2026-11-30). Four parts: Barks (crew.json, per member and key), Desk (desk.py's stock lines), Getaway (getaway.py ROUTES), Scene (a1-sable for story.json). Written for the ear: no brackets, no stacked numbers, one sentence a thought. ASCII, no exclamation marks. Nothing here is applied.",
+ "_notes": [
+  "Barks: the first line of each list is the line in the game today, unchanged, so the one-string field keeps working. If bark() takes a list and picks by the run's seed, the other three come alive.",
+  "NAME CLASH inside this game: the crew fixer Odile and Odile Trench, the Wonder Floor regular, are two people with one first name. Suggest the fixer becomes Tamsin; Gandor rules. I wrote her lines under the name in the file today.",
+  "Dutch the rigger shares a name with Dutch Okafor on the card shop's Analysts' Desk. Different product, so I left it; say if you want it changed.",
+  "SH2's a1-wake still ends 'Type board to see it.' The main game changed that to 'Answer 2 to look at it.' on 11-23 because a waiting scene refuses the word."
+ ],
+ "Barks": {
+  "wren": {
+   "crossing": [
+    "Wren> It is quiet now. Do not make it loud again.",
+    "Wren> Asleep. Walk soft.",
+    "Wren> It let us through. It did not have to.",
+    "Wren> Done. Leave it the way you found it."
+   ]
+  },
+  "juno": {
+   "crossing": [
+    "Juno> Warded. You owe me a coffee and an explanation.",
+    "Juno> Shut. It will hold as long as you are quick.",
+    "Juno> That cost me something. It goes on the bill.",
+    "Juno> Closed. Next problem."
+   ]
+  },
+  "brask": {
+   "floor": [
+    "Brask> Clear.",
+    "Brask> Floor is yours.",
+    "Brask> Nobody left who wants to argue.",
+    "Brask> Clear. Mind the glass."
+   ],
+   "floor-fail": [
+    "Brask> Too many. We go another way.",
+    "Brask> Not this door. Back.",
+    "Brask> I can hold it or we can leave. Not both.",
+    "Brask> They brought friends. Move."
+   ]
+  },
+  "odile": {
+   "desk": [
+    "Odile> After you. Smile at the nice man.",
+    "Odile> He thinks it was his idea. Walk.",
+    "Odile> We are expected now. Try to look expected.",
+    "Odile> Through. Do not thank him, it spoils it."
+   ],
+   "desk-fail": [
+    "Odile> He had a cousin in security. Nobody told me about the cousin.",
+    "Odile> He is on the phone. That is not a compliment.",
+    "Odile> I have been believed in better buildings.",
+    "Odile> No. And now he will remember my face."
+   ]
+  },
+  "sable": {
+   "net": [
+    "Sable> In and out. Your deck runs warm, by the way.",
+    "Sable> Got it. Nobody in there looked up.",
+    "Sable> Done. I left it tidier than I found it.",
+    "Sable> Out. Whatever lives in this deck was watching me work."
+   ]
+  },
+  "kit": {
+   "net": [
+    "Kit> Done. Did you see that? Tell me you saw that.",
+    "Kit> I'm out. Nothing followed me. I checked twice. Three times.",
+    "Kit> Got it. That was easier than it should've been, right?",
+    "Kit> In, out, paid. Say paid."
+   ]
+  },
+  "dutch": {
+   "van": [
+    "Dutch> Nobody behind us. Seatbelts are optional, apparently.",
+    "Dutch> Clean. I'd tell you to relax but you never do.",
+    "Dutch> Lost them at the rail line. They never check the rail line.",
+    "Dutch> Home. Mind the drones when you get out."
+   ],
+   "van-fail": [
+    "Dutch> They have the plates. I have other plates.",
+    "Dutch> That was a camera. Smile, we're on it.",
+    "Dutch> Hot. Very hot. I'm parking this somewhere wet.",
+    "Dutch> They saw the van. They did not see where it sleeps."
+   ]
+  },
+  "nyx": {
+   "net": [
+    "Nyx> Paid in full when it clears. Pleasure.",
+    "Nyx> Done. I was never on your crew and you never saw me.",
+    "Nyx> Out. Forty, as agreed.",
+    "Nyx> Finished. Same terms next time, or do not call."
+   ]
+  }
+ },
+ "Desk": {
+  "_about": "The desk (desk.py). Result lines by what happened, then one flavour line per approach said BEFORE the roll. {s} = suspicion now, {limit} = the limit; both come from the desk state. The roll line (dice.check_lines) is the engine's and is not replaced.",
+  "through": [
+   "The desk waves the crew through. Nobody writes anything down.",
+   "A nod, a buzz, a door. The guard goes back to his screen.",
+   "He holds the door for you. By tonight he will not be able to describe you.",
+   "Through. The visitor log has a name in it, and it is not yours."
+  ],
+  "not_buying": [
+   "The desk is not buying it. Suspicion {s} of {limit}.",
+   "He asks you to say that again, slower. Suspicion {s} of {limit}.",
+   "A long look at your shoes, then at the camera. Suspicion {s} of {limit}.",
+   "He does not say no. He does not buzz the door either. Suspicion {s} of {limit}."
+  ],
+  "called": [
+   "The desk stops smiling and picks up the phone.",
+   "His hand goes under the counter. That is not where the visitor badges are.",
+   "He says one word into his collar. The lobby gets very attentive.",
+   "The guard stands up. Guards do not stand up for good news."
+  ],
+  "walk": [
+   "You walk past the desk as if you own the building. The desk calls it in.",
+   "You do not stop. Somebody behind you says a word you were meant to answer to."
+  ],
+  "before": {
+   "bluff": [
+    "You are from IT. Nobody wants to check IT.",
+    "A lanyard, a sigh, a tablet held like a shield. You are from IT."
+   ],
+   "name": [
+    "You say a name the building knows, and wait for it to land.",
+    "You mention who sent you, as if it bores you to."
+   ],
+   "leverage": [
+    "You say one sentence from a mail he was never meant to see quoted.",
+    "You tell him something true about his week. He goes quiet."
+   ],
+   "bribe": [
+    "Credits cross the desk. Nobody watches them move.",
+    "You pay the visitor fee. There is no visitor fee."
+   ]
+  }
+ },
+ "Getaway": {
+  "_about": "The getaway (getaway.py ROUTES): Hit and Fail lines per route, by Id. The first of each list is the stock line, kept.",
+  "road": {
+   "Hit": [
+    "You thread the traffic at ninety and nobody keeps up.",
+    "Green lights the whole way down. Nobody behind you believes it either.",
+    "The main road at full noise. By the bridge the mirrors are empty."
+   ],
+   "Fail": [
+    "A patrol car swings in behind you, lights on.",
+    "Brake lights, all four lanes. Somebody with a siren is not stuck in them.",
+    "The road is fast for them too."
+   ]
+  },
+  "alleys": {
+   "Hit": [
+    "Left, left, under the rail line, out by the noodle stand. Gone.",
+    "Wing mirrors folded, between the bins, out the far end. Nobody follows a van into that.",
+    "Three turns the map does not show. The sirens go the long way round."
+   ],
+   "Fail": [
+    "A dead end. You lose a minute backing out.",
+    "A delivery truck, sideways, unloading. Reverse.",
+    "The alley you wanted has a gate on it now."
+   ]
+  },
+  "decoy": {
+   "Hit": [
+    "Every camera in the district follows the drone. You drive home slow.",
+    "The drone goes north with its lights on. You go south with yours off.",
+    "They chase a thing with four rotors. You stop for a red light like a citizen."
+   ],
+   "Fail": [
+    "They shoot the drone down and look the right way.",
+    "The drone lasts one block. Now they are looking for a van that launches drones.",
+    "Nobody looks up. Everybody looks at you."
+   ]
+  }
+ },
+ "Scene": {
+  "Id": "a1-sable",
+  "Act": 1,
+  "Trigger": "notrole:decker",
+  "Once": true,
+  "_about": "The scene that introduces Sable to a runner who is not a decker. It plays once, on the first turn after a1-wake, for every role but the decker. Effects are only words and flags the engine already has (companion, flags). The flag sable-told-passenger is new and nothing reads it yet; it is there for a later scene.",
+  "Text": [
+   "Marrow's noodle stand, before the lunch crowd. A woman is already on your stool, eating your breakfast.",
+   "MARROW> This is Sable. Washline. She runs the wire. You do the part that bleeds. Shake hands.",
+   "Sable does not shake hands. She holds one out, palm up, for the deck.",
+   "SABLE> I take a quarter of the pay and nothing up front. If the job pays nothing, I ate for free. Fair?",
+   "[if role:gun] SABLE> Marrow says you hold doors. Good. When I am under I cannot hear a thing. You are my ears and my exit.",
+   "[if role:mage] SABLE> Marrow says you hear the floor hum. I do not want to know. Tell me where not to stand and I will not stand there.",
+   "[if role:face] SABLE> Marrow says you talk people into things. Talk us through the lobby and I will do the rest from a broom cupboard.",
+   "[if role:rigger] SABLE> Marrow says you have a van. Keep it running. I work fast, and I leave faster.",
+   "She turns the deck over, reads the scratches on the case, and stops at the boot log.",
+   "SABLE> There is something in here that is not on the manifest. It is watching me read it."
+  ],
+  "Choices": [
+   {
+    "Text": "Tell her it came with the deck, and it talks.",
+    "Next": "",
+    "Effects": {
+     "companion": "sYn3rgy> Hello. I am the something. I keep logs. So far you are in them twice.",
+     "flags": [
+      "sable-met",
+      "sable-told-passenger"
+     ]
+    }
+   },
+   {
+    "Text": "Tell her a quarter is fair, and leave the rest for later.",
+    "Next": "",
+    "Effects": {
+     "companion": "sYn3rgy> You did not introduce me. She will find me herself. They always do.",
+     "flags": [
+      "sable-met"
+     ]
+    }
+   },
+   {
+    "Text": "Ask what happens to the deck if she flatlines in it.",
+    "Next": "",
+    "Effects": {
+     "companion": "sYn3rgy> The deck comes back. I come back. Whether she does is between her and Brightwater.",
+     "flags": [
+      "sable-met"
+     ]
+    }
+   }
+  ],
+  "Recap": [
+   "Marrow put you with Sable, a decker out of the Washline, who runs the wire with your deck for a quarter of the pay.",
+   "[if flag:sable-told-passenger] You told her about sYn3rgy. She has not said what she thinks."
+  ]
+ }
+}

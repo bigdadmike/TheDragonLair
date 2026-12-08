@@ -1,0 +1,41 @@
+nr  "J7 - Neon Row: five side quests (Shakespeare, 2026-11-23)"  15 scenes, 5 encounters  -  19 ERROR, 21 NOTE
+NOTE the Entry line "any act, offered on Neon Row's board or by walking in" is not in the grammar (act>=N, flag:x, rank:<faction>>=<Rank>, joined by and/or); act>=2 is used
+ERROR scene nr-q1-s01: the id must be nr-c<chapter>-<name>, lowercase
+ERROR scene nr-q1-s02: the id must be nr-c<chapter>-<name>, lowercase
+ERROR scene nr-q1-s03: the id must be nr-c<chapter>-<name>, lowercase
+ERROR scene nr-q2-s01: the id must be nr-c<chapter>-<name>, lowercase
+ERROR scene nr-q2-s02: the id must be nr-c<chapter>-<name>, lowercase
+ERROR scene nr-q2-s03: the id must be nr-c<chapter>-<name>, lowercase
+ERROR scene nr-q3-s01: the id must be nr-c<chapter>-<name>, lowercase
+ERROR scene nr-q3-s02: the id must be nr-c<chapter>-<name>, lowercase
+ERROR scene nr-q3-s03: the id must be nr-c<chapter>-<name>, lowercase
+ERROR scene nr-q3-s03: flag lanterns-owe-you is set without the prefix
+ERROR scene nr-q4-s01: the id must be nr-c<chapter>-<name>, lowercase
+ERROR scene nr-q4-s02: the id must be nr-c<chapter>-<name>, lowercase
+ERROR scene nr-q4-s03: the id must be nr-c<chapter>-<name>, lowercase
+ERROR scene nr-q4-s03: flag ichi-owes-one is set without the prefix
+ERROR scene nr-q5-s01: the id must be nr-c<chapter>-<name>, lowercase
+ERROR scene nr-q5-s02: the id must be nr-c<chapter>-<name>, lowercase
+ERROR scene nr-q5-s03: the id must be nr-c<chapter>-<name>, lowercase
+ERROR scene nr-q5-s03: -> end is not a scene of this module
+NOTE scene nr-q1-s02: has choices and an encounter; the encounter starts after the choice
+NOTE scene nr-q1-s03: a line of 160 characters (the contract asks for under 120)
+NOTE scene nr-q2-s01: a line of 122 characters (the contract asks for under 120)
+NOTE scene nr-q2-s01: a line of 154 characters (the contract asks for under 120)
+NOTE scene nr-q2-s02: has choices and an encounter; the encounter starts after the choice
+NOTE scene nr-q2-s02: a line of 164 characters (the contract asks for under 120)
+NOTE scene nr-q2-s03: a line of 148 characters (the contract asks for under 120)
+NOTE scene nr-q3-s01: a line of 147 characters (the contract asks for under 120)
+NOTE scene nr-q3-s01: a line of 136 characters (the contract asks for under 120)
+NOTE scene nr-q3-s02: has choices and an encounter; the encounter starts after the choice
+NOTE scene nr-q3-s02: a line of 150 characters (the contract asks for under 120)
+NOTE scene nr-q4-s01: a line of 122 characters (the contract asks for under 120)
+NOTE scene nr-q4-s01: a line of 138 characters (the contract asks for under 120)
+NOTE scene nr-q4-s02: has choices and an encounter; the encounter starts after the choice
+NOTE scene nr-q4-s02: a line of 121 characters (the contract asks for under 120)
+NOTE scene nr-q5-s01: a line of 144 characters (the contract asks for under 120)
+NOTE scene nr-q5-s01: a line of 123 characters (the contract asks for under 120)
+NOTE scene nr-q5-s02: has choices and an encounter; the encounter starts after the choice
+NOTE scene nr-q5-s02: a line of 143 characters (the contract asks for under 120)
+NOTE scene nr-q5-s03: a line of 165 characters (the contract asks for under 120)
+ERROR the module has 5 scenes with "Trigger: start"; it needs exactly one

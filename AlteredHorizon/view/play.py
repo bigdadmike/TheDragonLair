@@ -1,0 +1,535 @@
+"""Altered Horizon - the window (AH-2, Doc 12-07). The house rule opens it (welcome, how to play, who rolls, make your
+person), then the city: a map of districts and routes, your token on it, the board of work, the journal.
+
+Run:   python view/play.py            keys: 1-9 pick, Up/Down and Enter on the start screens, J the journal, Esc quits
+       python view/play.py --shots DIR   (no window: makes a person, plays, and saves pictures of what it saw)
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..'))
+sys.path.insert(0, HERE)
+if '--shots' in sys.argv:
+    os.environ.setdefault('SDL_VIDEODRIVER', 'dummy')
+    os.environ.setdefault('SDL_AUDIODRIVER', 'dummy')
+
+import pygame  # noqa: E402
+
+from altered import career, dice, game, looks, fight  # noqa: E402
+import figures  # noqa: E402
+import fightmat  # noqa: E402
+import jobscene  # noqa: E402
+import marks  # noqa: E402
+import tiles  # noqa: E402
+
+W, H = 1040, 760
+MAP = pygame.Rect(16, 56, 660, 420)
+INK, DIM, BG, PANEL = (222, 226, 236), (130, 140, 160), (10, 10, 18), (20, 20, 34)
+NEON, HOT, GOLD, ROLL = (60, 220, 230), (240, 80, 170), (240, 200, 90), (150, 200, 250)
+MOOD_COL = {'curfewed': (110, 120, 160), 'festive': (240, 170, 70), 'starving': (150, 130, 100), 'booming': (90, 220, 150),
+            'flooded': (70, 140, 220), 'watched': (200, 90, 90), 'feuding': (220, 110, 60), 'quiet - too quiet': (130, 130, 150)}
+
+
+class View(object):
+    def __init__(self, screen, seed=None):
+        self.screen = screen
+        self.font = pygame.font.Font(None, 24)
+        self.small = pygame.font.Font(None, 20)
+        self.big = pygame.font.Font(None, 34)
+        self.c = career.new(seed)
+        self.st = None
+        self.sel, self.row, self.typed = 0, 0, ''
+        self.msgs = []
+        self.journal_open = False
+        self.life_open = False          # L: a life so far (the face, the sheet, what she has done)
+        self.ask = None                 # {'Cmd', 'Check'} while the player types their own d20
+        self.t = 0
+        self.hot = []                   # [(rect, command)] for the mouse
+
+    # ------------------------------------------------------------------ helpers
+    def wrap(self, text, font, width):
+        words, lines, cur = text.split(), [], ''
+        for wd in words:
+            t = (cur + ' ' + wd).strip()
+            if font.size(t)[0] > width and cur:
+                lines.append(cur)
+                cur = wd
+            else:
+                cur = t
+        return lines + ([cur] if cur else [])
+
+    def text(self, s, font, col, x, y, width=None):
+        for l in (self.wrap(s, font, width) if width else [s]):
+            self.screen.blit(font.render(l, True, col), (x, y))
+            y += font.get_height() + 2
+        return y
+
+    def rain(self):
+        for i in range(70):
+            x = (i * 97 + self.t * 3) % W
+            y = (i * 53 + self.t * 9) % H
+            pygame.draw.line(self.screen, (26, 30, 48), (x, y), (x - 2, y + 9))
+
+    # ------------------------------------------------------------------ the start screens
+    def look_rows(self):
+        return ['Portrait'] + [k for k, _ in looks.LAYERS] + ['Go']
+
+    def draw_setup(self):
+        scr, c = self.screen, self.c
+        self.rain()
+        self.text('ALTERED HORIZON', self.big, NEON, 40, 28)
+        self.draw_road(40, 66)
+        y = 108
+        self.hot = []
+        if c['Step'] == 'look':
+            self.text('Last thing: what the street sees. Your picture and your token.', self.font, INK, 40, y)
+            scr.blit(figures.face(c, 224), (40, y + 40))
+            pygame.draw.rect(scr, NEON, (40, y + 40, 224, 224), 2)
+            fig = figures.figure(c['Look'], frame=(self.t // 12) % 2)
+            scr.blit(pygame.transform.scale(fig, (16 * 8, 24 * 8)), (290, y + 60))
+            self.text('your token', self.small, DIM, 312, y + 262)
+            yy = y + 290
+            for l in career.sheet(c):
+                yy = self.text(l, self.small, DIM, 40, yy, 400)
+            ry = y + 40
+            for i, r in enumerate(self.look_rows()):
+                on = i == self.row
+                if r == 'Go':
+                    label, val = 'Step off the train', ''
+                elif r == 'Portrait':
+                    label, val = 'Picture', c['Portrait'] or '(your token)'
+                else:
+                    label, val = looks.LAYER_NAMES[r], c['Look'][r]
+                scr.blit(self.font.render(('> ' if on else '   ') + label, True, HOT if on else INK), (470, ry))
+                if val:
+                    scr.blit(self.font.render(('<  %s  >' % val) if on else val, True, HOT if on else INK), (640, ry))
+                ry += 32
+            self.text('Up and Down pick a row   Left and Right change it   Enter on the last row', self.small, DIM, 40, H - 56)
+            self.text('Pictures: %d in the portraits folder. Drop in any picture of your own (png or jpg) and it is offered here.' % len(looks.portraits()), self.small, DIM, 40, H - 34)
+            return
+        self.draw_sheet()
+        lines, opts = career.prompt(c)
+        for l in lines:
+            if l == 'ALTERED HORIZON':
+                continue
+            y = self.text(l, self.font, INK, 40, y, W - 80) + 4
+        y += 16
+        if c['Step'] == 'name':
+            self.text('> ' + self.typed + ('_' if (self.t // 15) % 2 else ''), self.big, HOT, 40, y)
+            self.text('Type it, then Enter.', self.small, DIM, 40, H - 34)
+            return
+        self.sel = min(self.sel, max(0, len(opts) - 1))
+        for i, (t, cmd) in enumerate(opts):
+            on = i == self.sel
+            y0 = y
+            y = self.text(('> ' if on else '   ') + '%d  %s' % (i + 1, t), self.font, HOT if on else INK, 40, y, W - 100) + 10
+            self.hot.append((pygame.Rect(30, y0 - 2, W - 60, y - y0), ('opt', i)))
+        self.text('Up and Down choose   Enter go on   (or click)', self.small, DIM, 40, H - 34)
+
+    def draw_road(self, x, y):
+        """THE ROAD IS SHOWN (Doc 18:00): every step of making her, along the top. Done steps are ticked, this one is hot."""
+        for name, state in career.step_bar(self.c):
+            col = {'done': DIM, 'on': HOT, 'todo': (70, 76, 96)}[state]
+            label = ('+ ' if state == 'done' else '') + name
+            w = self.small.size(label)[0] + 18
+            pygame.draw.rect(self.screen, col, (x, y, w, 24), 2 if state == 'on' else 1)
+            self.screen.blit(self.small.render(label, True, GOLD if state == 'on' else col), (x + 9, y + 5))
+            x += w + 6
+
+    def draw_sheet(self):
+        """THE SHEET AS YOU CHOOSE: what the choices so far have made, under the choices, growing a line at a time."""
+        lines = career.sheet_so_far(self.c)
+        if not lines:
+            return
+        y = H - 62 - 21 * len(lines) - 26
+        pygame.draw.line(self.screen, (40, 44, 70), (40, y - 8), (W - 40, y - 8))
+        self.text('YOUR SHEET SO FAR', self.small, NEON, 40, y)
+        y += 24
+        for l in lines:
+            self.text(l, self.small, GOLD if l.startswith('Still to choose') else INK, 40, y)
+            y += 21
+
+    def draw_life(self):
+        """A LIFE SO FAR (key L): her face, her sheet, and what she has done, from game.life_page."""
+        scr, st = self.screen, self.st
+        s = pygame.Surface((W - 160, H - 140), pygame.SRCALPHA)
+        s.fill((8, 8, 16, 255))
+        scr.blit(s, (80, 70))
+        pygame.draw.rect(scr, NEON, (80, 70, W - 160, H - 140), 2)
+        self.text('A LIFE SO FAR', self.big, NEON, 100, 84)
+        scr.blit(figures.face(st['C'], 128), (100, 126))
+        pygame.draw.rect(scr, NEON, (100, 126, 128, 128), 1)
+        head, lines = game.life_page(st)
+        yy = 126
+        for i, l in enumerate(head):
+            yy = self.text(l, self.font if i == 0 else self.small, GOLD if i == 0 else INK, 246, yy, W - 360) + (6 if i == 0 else 0)
+        yy = max(yy, 262) + 10
+        pygame.draw.line(scr, (40, 44, 70), (100, yy - 6), (W - 100, yy - 6))
+        room = (H - 110 - yy) // 20
+        if len(lines) > room:
+            self.text('(the last %d of %d)' % (room - 1, len(lines)), self.small, DIM, 100, yy)
+            yy += 20
+            lines = lines[-(room - 1):]
+        for l in lines:
+            yy = self.text(l, self.small, INK, 100, yy, W - 210)
+        self.text('L or Esc closes', self.small, DIM, 100, H - 96)
+
+    def setup_key(self, ev):
+        c = self.c
+        if c['Step'] == 'look':
+            rows = self.look_rows()
+            r = rows[self.row]
+            if ev.key == pygame.K_UP:
+                self.row = (self.row - 1) % len(rows)
+            elif ev.key == pygame.K_DOWN:
+                self.row = (self.row + 1) % len(rows)
+            elif ev.key in (pygame.K_LEFT, pygame.K_RIGHT) and r != 'Go':
+                step = -1 if ev.key == pygame.K_LEFT else 1
+                if r == 'Portrait':
+                    c['Portrait'] = looks.cycle([''] + looks.portraits(), c['Portrait'], step)
+                else:
+                    c['Look'][r] = looks.cycle(dict(looks.LAYERS)[r], c['Look'][r], step)
+            elif ev.key == pygame.K_RETURN:
+                if r == 'Go':
+                    self.begin()
+                else:
+                    self.row = (self.row + 1) % len(rows)
+            return
+        lines, opts = career.prompt(c)
+        if c['Step'] == 'name':
+            if ev.key == pygame.K_RETURN and self.typed.strip():
+                career.answer(c, self.typed)
+                self.typed = ''
+            elif ev.key == pygame.K_BACKSPACE:
+                self.typed = self.typed[:-1]
+            elif ev.unicode and (ev.unicode.isalnum() or ev.unicode in " '-") and len(self.typed) < 16:
+                self.typed += ev.unicode
+            return
+        if ev.key == pygame.K_UP:
+            self.sel = (self.sel - 1) % len(opts)
+        elif ev.key == pygame.K_DOWN:
+            self.sel = (self.sel + 1) % len(opts)
+        elif pygame.K_1 <= ev.key < pygame.K_1 + len(opts):
+            self.sel = ev.key - pygame.K_1
+            self.setup_pick()
+        elif ev.key in (pygame.K_RETURN, pygame.K_SPACE):
+            self.setup_pick()
+
+    def setup_pick(self):
+        c = self.c
+        lines, opts = career.prompt(c)
+        if opts:
+            career.answer(c, opts[self.sel][1])
+            self.sel = 0
+        if c['Step'] == 'done':                    # the choices are made: now the look, then the city
+            c['Look'] = looks.default_look(c)
+            c['Step'] = 'look'
+            self.row = 0
+
+    def begin(self):
+        self.c['Step'] = 'done'
+        self.st = game.new(self.c)
+        self.msgs = list(self.st['Out'])
+
+    # ------------------------------------------------------------------ the city
+    def pos(self, d):
+        return (MAP.x + 40 + int(d['Pos'][0] * (MAP.w - 80)), MAP.y + 30 + int(d['Pos'][1] * (MAP.h - 60)))
+
+    def draw_city(self):
+        scr, st = self.screen, self.st
+        town, d = st['City'], game.here(st)
+        self.text(town['Name'].upper(), self.big, NEON, 16, 14)
+        self.text(game.status(st), self.font, GOLD, 300, 22)
+        pygame.draw.rect(scr, PANEL, MAP)
+        tiles.ground(scr, MAP, [self.pos(a) + ((MOOD_COL[a['Mood']] if a['Id'] in st['Seen'] else None),) for a in town['Districts']],
+                     [(self.pos(a), self.pos(town['Districts'][n])) for a in town['Districts'] for n in a['Links'] if n > a['Id']],
+                     (town['Name'], tuple(sorted(st['Seen']))))          # Dexter: the city under the districts
+        self.rain()
+        pygame.draw.rect(scr, (40, 44, 70), MAP, 1)
+        for a in town['Districts']:
+            for n in a['Links']:
+                if n > a['Id']:
+                    b = town['Districts'][n]
+                    live = st['At'] in (a['Id'], n)
+                    if live:                                 # the roads are on the ground; only the ways out of here are lit
+                        pygame.draw.line(scr, NEON, self.pos(a), self.pos(b), 2)
+        for a in town['Districts']:
+            x, y = self.pos(a)
+            seen = a['Id'] in st['Seen']
+            col = MOOD_COL[a['Mood']] if seen else (112, 120, 160)
+            tiles.district(scr, a['Name'], x, y, col, a['Danger'], a['Id'], self.t / 30.0, seen)     # Dexter: a picture by its kind
+            if not seen:
+                marks.fog(scr, x, y - 12, 26, self.t / 30.0)
+            name = a['Name'] if seen else '?'
+            lab = (self.small if seen else self.font).render(name, True, INK if (a['Id'] == st['At'] or not seen) else DIM)
+            scr.blit(lab, (x - lab.get_width() // 2, y + 4))
+            if a['Id'] in d['Links'] and st['Screen'] != 'job':
+                self.hot.append((pygame.Rect(x - 30, y - 40, 60, 62), ('cmd', 'go:%d' % a['Id'])))
+        x, y = self.pos(d)
+        fig = figures.figure(figures.hero_look(st['C']), frame=(self.t // 14) % 2)
+        off = tiles.size(d['Danger']) + 22                                        # Dexter: clear of the tile, whatever its size
+        scr.blit(pygame.transform.scale(fig, (32, 48)), (x - off - 16, y - 46))
+        top = y - tiles.size(d['Danger']) - 16 - (self.t // 10) % 2 * 2
+        pygame.draw.polygon(scr, HOT, [(x - 6, top), (x + 6, top), (x, top + 8)])           # you are here: a mark that bobs
+        if fight.on(st):                                          # H3 3: the fight mat takes the map's place (Dexter 12-07)
+            self.hot = [h for h in self.hot if not (h[1][0] == 'cmd' and h[1][1].startswith('go:'))]
+            m = fight.mat(st)
+            for p_ in m['people']:
+                p_['Look'] = p_.get('Look') or figures.hero_look(st['C'])
+            cards = fightmat.draw(scr, MAP, m['people'], m['threat'], m['start'], m['dealt'], self.small, self.t / 30.0)
+            for r, (way, _) in zip(cards, m['dealt']):
+                self.hot.append((r, ('cmd', 'fight:%s' % way)))
+        elif st['Job'] and st['Screen'] == 'job':                 # Dexter 12-07: the job, seen, where the map was
+            j = st['Job']
+            jobscene.draw(scr, MAP, figures.hero_look(st['C']), j['Beat'], game.beat_marks(st), MOOD_COL[d['Mood']], j['Text'], self.t / 30.0)
+        # the right panel: who you are, where you are
+        px = MAP.right + 16
+        scr.blit(figures.face(st['C'], 128), (px, 56))
+        pygame.draw.rect(scr, NEON, (px, 56, 128, 128), 1)
+        c = st['C']
+        yy = self.text(c['Name'], self.big, INK, px + 140, 56)
+        yy = self.text('%s, %s' % (career.EDGES[c['Edge']][0], career.ROOTS[c['Root']][0].lower()), self.small, DIM, px + 140, yy, 190)
+        yy = self.text('%s. %s' % (career.STYLES[c['Style']][0], 'Your own dice.' if c['Dice'] == 'mine' else 'The game rolls.'), self.small, DIM, px + 140, yy + 4, 190)
+        yy = 196
+        for i, a in enumerate(career.ABILITIES):
+            self.text('%-6s %2d (%+d)' % (a, c['Scores'][a], career.mod(c['Scores'][a])), self.small, INK, px + (i % 2) * 160, yy + (i // 2) * 22)
+        yy += 76
+        yy = self.text(d['Name'], self.font, MOOD_COL[d['Mood']], px, yy)
+        yy = self.text('%s. %s runs it.' % (d['Mood'].capitalize(), d['Power'][0].upper() + d['Power'][1:]), self.small, DIM, px, yy, 330)
+        for i in range(5):                                        # five danger pips (H1 12)
+            pygame.draw.rect(scr, HOT if i < d['Danger'] else (50, 54, 80), (px + 70 + i * 14, yy + 6, 10, 10))
+        self.text('Danger', self.small, DIM, px, yy + 2)
+        h = game.heat(st)
+        self.text('Heat', self.small, DIM, px, yy + 24)
+        hx = marks.heat(scr, px + 70, yy + 23, h, self.t / 30.0)                # Dexter: five flames, and the game's word
+        self.text(game.heat_word(h), self.small, (HOT if h >= 5 else (GOLD if h >= 3 else DIM)), hx + 8, yy + 24)
+        yy += 50
+        hot_with = sorted(((n, p) for p, n in st['Heat'].items() if n and p != d['Power']), reverse=True)[:3]
+        for n, p in hot_with:
+            yy = self.text('%s: %s' % (p[0].upper() + p[1:], game.heat_word(n)), self.small, DIM, px, yy)
+        if st['Job']:                                             # the three beat marks
+            j = st['Job']
+            yy = self.text('THE JOB: %s' % j['Text'], self.small, NEON, px, yy + 8, 330)
+            got = game.beat_marks(st)
+            for i, name in enumerate(game.BEATS):                # Dexter: drawn marks, joined left to right
+                marks.beat(scr, px + i * 112, yy + 6, 104, name, got[i], (not got[i]) and i == j['Beat'], self.small, self.t / 30.0)
+                if i:
+                    marks.link(scr, px + i * 112 - 8, px + i * 112, yy + 28, bool(got[i - 1]))
+        else:
+            self.text('A night is three watches. A job takes two. The bill is %d every seventh night.' % game.BILL, self.small, DIM, px, yy + 8, 330)
+        # the words
+        y = MAP.bottom + 10
+        lines = []
+        for m in self.msgs[-6:]:
+            lines += [(l, ROLL if dice.is_roll(m) else INK) for l in self.wrap(m, self.small, MAP.w)]
+        for l, col in lines[-5:]:
+            self.screen.blit(self.small.render(l, True, col), (16, y))
+            y += 21
+        # the options
+        y = MAP.bottom + 118
+        opts = game.options(st)[:9]
+        f = self.font if all(self.font.size('9  ' + t)[0] < W - 30 for t, _ in opts) else self.small
+        rows = [self.wrap('%d  %s' % (i + 1, t), f, W - 40) for i, (t, _) in enumerate(opts)]     # Dexter: a long line wraps, never runs off
+        step = 23 if y + 23 * sum(len(r) for r in rows) <= H - 22 else max(17, (H - 22 - y) // max(1, sum(len(r) for r in rows)))
+        for i, (t, cmd) in enumerate(opts):
+            r = pygame.Rect(12, y - 2, W - 24, step * len(rows[i]))
+            if cmd != 'no' and r.collidepoint(pygame.mouse.get_pos()):
+                pygame.draw.rect(scr, (30, 34, 60), r)
+            col = DIM if cmd == 'no' else (NEON if cmd.startswith(('take', 'beat', 'board')) else INK)
+            for k, line in enumerate(rows[i]):
+                scr.blit(f.render(('    ' if k else '') + line, True, col), (16, y))
+                y += step
+            if cmd != 'no':
+                self.hot.append((r, ('cmd', cmd)))
+        self.text('1-9 or click   click a joined district to go there   J journal   L a life so far   Esc quit', self.small, DIM, 16, H - 17)
+        if self.journal_open:
+            s = pygame.Surface((W - 160, H - 140), pygame.SRCALPHA)
+            s.fill((8, 8, 16, 240))
+            scr.blit(s, (80, 70))
+            pygame.draw.rect(scr, GOLD, (80, 70, W - 160, H - 140), 2)
+            self.text('THE JOURNAL', self.big, GOLD, 100, 84)
+            yy = 126
+            for e in st['Journal'][-22:]:
+                yy = self.text(e, self.small, INK, 100, yy, W - 210)
+        if self.life_open:
+            self.draw_life()
+        if self.ask:
+            ck = self.ask['Check']
+            s = pygame.Surface((W - 300, 150), pygame.SRCALPHA)
+            s.fill((8, 8, 16, 255))
+            scr.blit(s, (150, 240))
+            pygame.draw.rect(scr, HOT, (150, 240, W - 300, 150), 2)
+            self.text('YOUR ROLL', self.big, HOT, 170, 252)
+            self.text('%s, %s: d20 %s against DC %d.' % (ck['Who'], ck['What'], dice.bonus_text(ck['Parts']), ck['Dc']), self.font, INK, 170, 292)
+            self.text('Roll a d20, type what it shows, Enter:  %s%s' % (self.typed, '_' if (self.t // 15) % 2 else ''), self.font, GOLD, 170, 322)
+            self.text('Enter with nothing typed and the game rolls this one.', self.small, DIM, 170, 354)
+
+    def do(self, cmd):
+        st = self.st
+        if cmd == 'new':
+            self.__init__(self.screen)
+            return
+        ck = game.needs_roll(st, cmd) if st['C']['Dice'] == 'mine' else None
+        if ck and not self.ask:
+            self.ask, self.typed = {'Cmd': cmd, 'Check': ck}, ''
+            return
+        self.msgs += game.command(st, cmd)
+        self.msgs = self.msgs[-40:]
+
+    # ------------------------------------------------------------------ in and out
+    def draw(self):
+        self.t += 1
+        self.screen.fill(BG)
+        self.hot = []
+        if self.st is None:
+            self.draw_setup()
+        else:
+            self.draw_city()
+        pygame.display.flip()
+
+    def key(self, ev):
+        if ev.key == pygame.K_ESCAPE:
+            if self.journal_open or self.ask or self.life_open:
+                self.journal_open, self.ask, self.life_open = False, None, False
+                return True
+            return False
+        if self.st is None:
+            self.setup_key(ev)
+            return True
+        if self.ask:
+            if ev.key == pygame.K_RETURN:
+                if self.typed.isdigit() and 1 <= int(self.typed) <= 20:
+                    self.st['Own'].append(int(self.typed))
+                cmd, self.ask, self.typed = self.ask['Cmd'], None, ''
+                self.msgs += game.command(self.st, cmd)
+            elif ev.key == pygame.K_BACKSPACE:
+                self.typed = self.typed[:-1]
+            elif ev.unicode and ev.unicode.isdigit() and len(self.typed) < 2:
+                self.typed += ev.unicode
+            return True
+        if ev.key == pygame.K_j:
+            self.journal_open, self.life_open = not self.journal_open, False
+        elif ev.key == pygame.K_l:
+            self.life_open, self.journal_open = not self.life_open, False
+        elif pygame.K_1 <= ev.key <= pygame.K_9:
+            o = game.options(self.st)
+            if ev.key - pygame.K_1 < len(o):
+                self.do(o[ev.key - pygame.K_1][1])
+        return True
+
+    def click(self, pos):
+        if self.ask or self.journal_open or self.life_open:
+            return
+        for r, (kind, what) in reversed(self.hot):
+            if r.collidepoint(pos):
+                if kind == 'cmd':
+                    self.do(what)
+                else:
+                    self.sel = what
+                    self.setup_pick()
+                return
+
+
+def main():
+    pygame.init()
+    pygame.display.set_caption('Altered Horizon')
+    v = View(pygame.display.set_mode((W, H)))
+    clock = pygame.time.Clock()
+    run = True
+    while run:
+        for ev in pygame.event.get():
+            if ev.type == pygame.QUIT:
+                run = False
+            elif ev.type == pygame.KEYDOWN:
+                run = v.key(ev) and run
+            elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
+                v.click(ev.pos)
+        v.draw()
+        clock.tick(30)
+    pygame.quit()
+
+
+def shots(folder, seed=7):
+    """Makes a person by the window's own keys, plays to the end, and saves what it saw."""
+    os.makedirs(folder, exist_ok=True)
+    pygame.init()
+    screen = pygame.display.set_mode((W, H))
+    v = View(screen, seed)
+    n = [0]
+
+    def snap(name):
+        v.draw()
+        pygame.image.save(screen, os.path.join(folder, '%02d_%s.png' % (n[0], name)))
+        n[0] += 1
+
+    def key(k, u=''):
+        v.key(pygame.event.Event(pygame.KEYDOWN, key=k, unicode=u))
+    K = pygame
+    snap('welcome')
+    key(K.K_RETURN)
+    snap('style')
+    key(K.K_RETURN)                      # story
+    key(K.K_DOWN)
+    snap('dice')
+    key(K.K_RETURN)                      # my own dice
+    for ch in 'Vex':
+        key(K.K_v, ch)
+    snap('name')
+    key(K.K_RETURN)
+    snap('root')
+    key(K.K_RETURN)
+    snap('roll')
+    key(K.K_RETURN)
+    key(K.K_DOWN)
+    key(K.K_DOWN)
+    snap('work')
+    key(K.K_RETURN)                      # splicer
+    key(K.K_RIGHT)
+    key(K.K_RIGHT)
+    key(K.K_DOWN)
+    key(K.K_DOWN)
+    key(K.K_DOWN)
+    key(K.K_RIGHT)
+    key(K.K_RIGHT)
+    key(K.K_RIGHT)
+    key(K.K_RIGHT)
+    snap('look')
+    while v.look_rows()[v.row] != 'Go':
+        key(K.K_DOWN)
+    key(K.K_RETURN)
+    snap('city')
+    sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+    import bot
+    asked, seen = 0, set()
+    for i in range(3000):
+        if v.st['Over'] or v.st['Night'] > 40:
+            break
+        if v.ask:
+            if not asked:
+                snap('your_roll')
+            asked += 1
+            key(K.K_1, '1')
+            key(K.K_3, '3')
+            key(K.K_RETURN)
+            continue
+        scr0 = v.st['Screen']
+        if scr0 not in seen:
+            seen.add(scr0)
+            snap(scr0)
+        cmd = bot.pick(v.st)
+        o = [c for _, c in game.options(v.st)]
+        key(K.K_1 + o.index(cmd), str(o.index(cmd) + 1))
+    key(K.K_j, 'j')
+    snap('journal')
+    key(K.K_l, 'l')
+    snap('life')
+    pygame.quit()
+    return n[0], v.st['Over'], v.st['Night'], v.st['Creds'], asked
+
+
+if __name__ == '__main__':
+    if '--shots' in sys.argv:
+        print('shots:', shots(sys.argv[sys.argv.index('--shots') + 1]))
+    else:
+        main()

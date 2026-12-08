@@ -1,0 +1,257 @@
+{
+ "_about": "Tutorial coach tips: words by Scribe (TechWriter), 2026-11-26. A tip shows once, the first time its moment comes, while the tutorial is on.",
+ "Tips": [
+  {
+   "Id": "chargen-start",
+   "When": "chargen-start",
+   "Text": [
+    "You are making a wanderer in eight steps. Click a card to pick it, and Next to go on. You can always go back."
+   ]
+  },
+  {
+   "Id": "origin",
+   "When": "origin",
+   "Text": [
+    "Your origin is who you are. It decides your mutations and a few gifts. Pick the one you would like to play."
+   ]
+  },
+  {
+   "Id": "role",
+   "When": "role",
+   "Text": [
+    "Your role is what you do best. Think of what you want to click most. A Tinker works tech. A Speaker talks. A Warden fights."
+   ]
+  },
+  {
+   "Id": "abilities",
+   "When": "abilities",
+   "Text": [
+    "You have six scores. A ten is average. Put your best score in the ability your role uses most."
+   ]
+  },
+  {
+   "Id": "mutations",
+   "When": "mutations",
+   "Text": [
+    "The game rolled your mutations. Each has a Power that helps and a Quirk that costs. Read both before you go on."
+   ]
+  },
+  {
+   "Id": "reroll",
+   "When": "reroll",
+   "Text": [
+    "You have one free reroll, called Second Chance. Use it once if you really dislike a result. The new roll stands."
+   ]
+  },
+  {
+   "Id": "done-creating",
+   "When": "done-creating",
+   "Text": [
+    "Your wanderer is ready. Check the sheet. If anything looks wrong, click Back. When you are happy, click Begin."
+   ]
+  },
+  {
+   "Id": "first-scene",
+   "When": "first-scene",
+   "Text": [
+    "Read the scene, or have it read aloud (Ctrl+R). Then pick a reply, or click one of the buttons below. Nothing is wasted. You can always look around first."
+   ]
+  },
+  {
+   "Id": "first-check",
+   "When": "first-check",
+   "Text": [
+    "A button with a skill name means a check. The game rolls a twenty-sided die and adds your numbers. Meet the DC and it works. A natural twenty always works."
+   ]
+  },
+  {
+   "Id": "first-reply",
+   "When": "first-reply",
+   "Text": [
+    "Your replies are full lines. Pick the one you would say. The story answers, and different replies lead to different places."
+   ]
+  },
+  {
+   "Id": "first-fight",
+   "When": "first-fight",
+   "Text": [
+    "A fight goes in turns. Everyone rolls initiative. On your turn, pick a command: Fight, Skill, Item, or Talk / Run, then pick from its list. Each attack names the target, the weapon and your chance to hit. You can also click a foe to see only what you can do to it."
+   ]
+  },
+  {
+   "Id": "first-down",
+   "When": "first-down",
+   "Text": [
+    "You are down. Each turn you roll a death save. Ten or more is a success. Three and you are stable. Three failures, and you wake in a clinic with a debt."
+   ]
+  },
+  {
+   "Id": "first-loot",
+   "When": "first-loot",
+   "Text": [
+    "You found something, and it went into your pack (a line starting with + says so). Everything has a barter value, so nothing here is only junk."
+   ]
+  },
+  {
+   "Id": "unknown-tech",
+   "When": "unknown-tech",
+   "Text": [
+    "This is Old World tech, and you do not know what it does. Pick the reply \"Work out the ...\". A puzzle opens. Find the hidden code of four symbols in six guesses."
+   ]
+  },
+  {
+   "Id": "first-puzzle",
+   "When": "first-puzzle",
+   "Text": [
+    "This is the face of the device. Click four keys (or press 1 to 6) and Try it. Each try gets a row of lamps: green LIT is a right mark in the right place, amber WARM is a right mark in the wrong place. A Lore or Tech check first can show you one mark."
+   ]
+  },
+  {
+   "Id": "rads",
+   "When": "rads",
+   "Text": [
+    "You are in the Glow. Each hour here can add rads. Watch your count. At ten you are sick. At thirty you mutate."
+   ]
+  },
+  {
+   "Id": "sick",
+   "When": "sick",
+   "Text": [
+    "You are sick, and every d20 test is lower. A Purge tab takes off ten rads. A clinic takes off all of them."
+   ]
+  },
+  {
+   "Id": "mutate",
+   "When": "mutate",
+   "Text": [
+    "The Glow changed you again. The game rolled a new mutation, and your rads fell back to fifteen. Read the Power and the Quirk."
+   ]
+  },
+  {
+   "Id": "barter",
+   "When": "barter",
+   "Text": [
+    "There are no coins. Everything has a barter value. The trader's goods are on the left, yours on the right: click a tile to buy or sell. A good Persuade roll moves the price."
+   ]
+  },
+  {
+   "Id": "level-up",
+   "When": "level-up",
+   "Text": [
+    "You gained a level. Your hit points went up. At levels four, eight, twelve, sixteen and nineteen you also get two ability points, or a mutation roll."
+   ]
+  },
+  {
+   "Id": "save",
+   "When": "save",
+   "Text": [
+    "Press Ctrl+S, or Save on the Game tab. Your wanderer stays in the saves folder. Save before a hard choice, and you can try it again."
+   ]
+  },
+  {
+   "Id": "first-travel",
+   "When": "first-travel",
+   "Text": [
+    "A journey takes days. Each day the weather rolls on a d20, and everyone but a machine drinks one water (two in heat). With no water, you get hurt. Keep an eye on the water count, and buy more before you go."
+   ]
+  },
+  {
+   "Id": "faction",
+   "When": "faction",
+   "Text": [
+    "Factions remember what you do. Help them and they come to like you; at Liked and at Honored they offer more. Your standing shows in the side panel."
+   ]
+  },
+  {
+   "Id": "seen-roads",
+   "When": "seen-roads",
+   "Text": [
+    "These are the roads to the regions: whole towns with their own stories. The levels are a guide. Every region has an inn, a hub to come back to, and many people who need help. Help (F1), page 13, tells you more."
+   ]
+  },
+  {
+   "Id": "scavenge",
+   "When": "scavenge",
+   "Text": [
+    "A day in the ruins. The Old World left strange things lying around, and some of them still work. Hot zones are marked by the Glow: watch your rads. Whatever you find comes home with you."
+   ]
+  },
+  {
+   "Id": "bounty",
+   "When": "bounty",
+   "Text": [
+    "A bounty: the quarry is picked to suit your level. Travel to it, fight or sneak, then bring proof back to the job board. You can take as many as you like."
+   ]
+  },
+  {
+   "Id": "field-guide",
+   "When": "first-fight",
+   "Text": [
+    "Every creature you fight goes into your field guide (Ctrl+F), with what it can do. So does every Old World device you work out."
+   ]
+  },
+  {
+   "Id": "gm-encounter",
+   "When": "gm-encounter",
+   "Text": [
+    "The dice met something on the road. Out here the world runs like a tabletop game: an encounter check each day and a watch each night, then rolls for who sees whom first and what mood they are in. Not every meeting has to be a fight."
+   ]
+  },
+  {
+   "Id": "gm-board",
+   "When": "gm-board",
+   "Text": [
+    "Odd jobs are made fresh each day from the people of the town: who needs help, what with, and where. Take one, go, come back for the pay. Rumours from travellers can be true, half true, or wrong."
+   ]
+  },
+  {
+   "Id": "weather",
+   "When": "weather",
+   "Text": [
+    "The sky matters out here. Weather rolls in by season and land, and it changes your water, your speed, your way, your fights and your food. The side panel shows the season and today's weather. At camp, someone can read the sky for tomorrow."
+   ]
+  },
+  {
+   "Id": "forage",
+   "When": "forage",
+   "Text": [
+    "Living off the land: hunting feeds everyone but the prey bites back; gathering is safer. Beat the DC well and it costs you nothing."
+   ]
+  },
+  {
+   "Id": "gm-pulse",
+   "When": "gm-pulse",
+   "Text": [
+    "Towns are alive: their mood, stores, leaders and quarrels move day by day with luck, season and weather, and with what you do. Watch for warning signs and crises: that is where a town needs you."
+   ]
+  },
+  {
+   "Id": "ui-street",
+   "When": "ui-street",
+   "Text": [
+    "This town is drawn as a street. Rest the mouse on a place to see where it goes, and click it to go there. The gate leads out, and the house with the amber ring is the trouble at the heart of town."
+   ]
+  },
+  {
+   "Id": "ui-deep",
+   "When": "ui-deep",
+   "Text": [
+    "You see a Deep Place from inside. Click an opening, the door ahead, or the stair to go that way. Eyes in the dark mean something waits to be fought."
+   ]
+  },
+  {
+   "Id": "ui-dice",
+   "When": "ui-dice",
+   "Text": [
+    "Every d20 lands in the dice tray, beside WHAT DO YOU DO? Your dice are your own colour; foes roll bone. To roll your own dice, turn it on in Settings."
+   ]
+  },
+  {
+   "Id": "ui-hover",
+   "When": "ui-hover",
+   "Text": [
+    "Underlined words are links. Rest the mouse on one for a card about it, and click to keep the card open."
+   ]
+  }
+ ]
+}

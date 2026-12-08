@@ -1,0 +1,1454 @@
+{
+ "Id": "season",
+ "Title": "The season",
+ "Scenes": {
+  "season-thaw-1": {
+   "Text": [
+    "The first thaw day, and the whole town is out in the mud. Meltwater runs down every lane, brown and loud and cold. Children sail bottle-cap boats. Old men stand in doorways and say the water is later than last year, or earlier, or just wrong. Someone has hung a banner that reads WELCOME BACK, SOIL. It is crooked. Everybody loves it."
+   ],
+   "Choices": [
+    {
+     "Text": "Race a bottle-cap boat with the children.",
+     "Goto": "back",
+     "Do": {
+      "xp": 30
+     }
+    },
+    {
+     "Text": "Dig a ditch to steer the flow off the lane.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "dig a ditch to steer the flow off",
+      "PassDo": {
+       "xp": 40,
+       "give": {
+        "Seeds": 1
+       }
+      },
+      "FailDo": {
+       "hp": -1
+      }
+     }
+    },
+    {
+     "Text": "Stand and enjoy the banner.",
+     "Goto": "back",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "season-thaw-2": {
+   "Text": [
+    "It is the First-Planting Dance. The planters have tied ribbons on their hoes, and a fiddler with three fingers saws out a tune that sounds like a gate swinging. Everyone dances in a ring, stamping the seed down into the earth with their heels. A woman grabs your hand and does not let go. The steps are simple. The rule is not to stop."
+   ],
+   "Choices": [
+    {
+     "Text": "Join the dance.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 10,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "join the dance",
+      "PassDo": {
+       "xp": 40,
+       "give": {
+        "Seeds": 2
+       }
+      },
+      "FailDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Call the steps for the whole ring.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "seed-keepers": 5
+      }
+     }
+    },
+    {
+     "Text": "Dance on four feet and steal the show.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "season-thaw-3": {
+   "Text": [
+    "The river is up. Brown water laps at the doorsteps of the low houses, and a line of people passes sacks of grain hand to hand toward the high ground. A sandbag wall has a gap in it the size of a cart. A girl keeps stuffing it with her own coat. She is not winning, and she is not stopping."
+   ],
+   "Choices": [
+    {
+     "Text": "Haul sacks with the line.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "haul sacks with the line",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Jerky": 1
+       }
+      },
+      "FailDo": {
+       "hp": -1,
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Rig a pump from scrap and a hose.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 60,
+      "give": {
+       "Scrap": 1
+      }
+     }
+    },
+    {
+     "Text": "Give the girl your coat as well.",
+     "Goto": "back",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "season-thaw-4": {
+   "Text": [
+    "A peddler wheels a cart through the mud, selling \"thaw tonic\" in green bottles. He swears it cures cold feet, cold hearts and cold soup. The label is in three kinds of handwriting. A small crowd has formed, half to buy and half to see what happens next. The peddler winks at you as if you and he shared a secret."
+   ],
+   "Choices": [
+    {
+     "Text": "Buy a bottle and drink it.",
+     "Goto": "back",
+     "Do": {
+      "take": {
+       "Water": 1
+      },
+      "give": {
+       "Healing herbs": 1
+      }
+     }
+    },
+    {
+     "Text": "Ask what is truly in it.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 12,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "ask what is truly in it",
+      "PassDo": {
+       "xp": 40,
+       "give": {
+        "Healing herbs": 2
+       }
+      },
+      "FailDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Haggle him down to a fair price.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "haggle him down to a fair price",
+      "PassDo": {
+       "xp": 40,
+       "give": {
+        "Stim": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "season-thaw-5": {
+   "Text": [
+    "Someone has found a drowned door under the melting ice behind the barns. It is Old World steel with a wheel for a handle. The whole town stands around it with tea. Nobody wants to open it first. A little boy says it is probably full of cake. A grandmother says that is exactly what she is afraid of."
+   ],
+   "Choices": [
+    {
+     "Text": "Spin the wheel and look.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "spin the wheel and look",
+      "PassDo": {
+       "xp": 60,
+       "give": {
+        "Power cell": 1
+       }
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Check the hinges for traps first.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 50,
+      "give": {
+       "Scrap": 2
+      }
+     }
+    },
+    {
+     "Text": "Leave it. Door, cake and all.",
+     "Goto": "back",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "season-thaw-6": {
+   "Text": [
+    "The ice-melt has washed a cart axle loose from the bank, and with it a nest of baby rusthounds, blinking and bald. The town argues about them. Some say drown them. Some say sell them. A woman with a baby on her hip says they are cold and she will take one. The pups yawn and lick the mud."
+   ],
+   "Choices": [
+    {
+     "Text": "Take a pup in and warm it.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 10,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "take a pup in and warm it",
+      "PassDo": {
+       "xp": 50,
+       "rep": {
+        "seed-keepers": 3
+       }
+      },
+      "FailDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Speak for the pups to the whole town.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 60
+     }
+    },
+    {
+     "Text": "Keep out of it.",
+     "Goto": "back"
+    }
+   ]
+  },
+  "season-thaw-7": {
+   "Text": [
+    "The Mud Wrestle is the town's oldest contest. Two champions in a pit, a bucket of water over the loser, a pot of stew for the winner. Today the champion is a boy of fifteen who looks ready to cry. The crowd stamps their feet. A grinning farmer waves you toward the pit. His boots are very clean. That should have warned you."
+   ],
+   "Choices": [
+    {
+     "Text": "Step into the pit.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "step into the pit",
+      "PassDo": {
+       "xp": 60,
+       "give": {
+        "Jerky": 2
+       }
+      },
+      "FailDo": {
+       "hp": -2,
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Take the boy's place and let him win in style.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 60
+     }
+    },
+    {
+     "Text": "Cheer from the rail.",
+     "Goto": "back",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "season-thaw-8": {
+   "Text": [
+    "Rain on a tin roof, and a quiet that smells of earth. A woman sits on her step sorting seed, one grain at a time, into small cloth bags. She says they are not for sale. They are for whoever needs a start. She looks up. She says you look like somebody who is starting something. Her hands never stop."
+   ],
+   "Choices": [
+    {
+     "Text": "Take a bag and say thank you.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Seeds": 3
+      },
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Sit and help her sort.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Seeds": 1
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "Trade stories of far fields for a bag.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Seeds": 2
+      },
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "season-sun-1": {
+   "Text": [
+    "High Sun, day one, and the town wakes before dawn to beat the heat. By noon the dogs lie like dropped coats in the shade. The air wobbles over the road. A boy sells cups of shade for a scrap each, and holds up a rag on two sticks to prove it. It is the best shade you have ever bought."
+   ],
+   "Choices": [
+    {
+     "Text": "Pay for the shade.",
+     "Goto": "back",
+     "Do": {
+      "xp": 30
+     }
+    },
+    {
+     "Text": "Fan the old folk with a palm leaf.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 10,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "fan the old folk with a palm leaf",
+      "PassDo": {
+       "xp": 40,
+       "give": {
+        "Water": 1
+       }
+      },
+      "FailDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Stand guard in the sun so others can sit in your shadow.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "season-sun-2": {
+   "Text": [
+    "Two families are shouting at the well. One has a drought-bent field, the other a full cistern, and a feud as old as the well. A rope lies on the stones between them like a challenge. A little girl holds a bucket and wants only to drink. Everyone has forgotten her. Everyone is very sure they are right."
+   ],
+   "Choices": [
+    {
+     "Text": "Broker a share of the water.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "broker a share of the water",
+      "PassDo": {
+       "xp": 80,
+       "rep": {
+        "free-traders-league": 5
+       }
+      },
+      "FailDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Draw a bucket for the girl and say nothing.",
+     "Goto": "back",
+     "Do": {
+      "xp": 40,
+      "take": {
+       "Water": 1
+      }
+     }
+    },
+    {
+     "Text": "Step between them and look stern.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 12,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "step between them and look stern",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "hp": -1
+      }
+     }
+    }
+   ]
+  },
+  "season-sun-3": {
+   "Text": [
+    "The Dust Derby. Wind-carts of every shape line up on the flat, sails patched with old banners and one with a bedsheet. A starter in a top hat fires a rusted pistol into the sky. It is not loaded. He yells bang. The carts jolt away in a cloud, and the crowd screams, and a hat goes bouncing off toward the horizon."
+   ],
+   "Choices": [
+    {
+     "Text": "Join in with a borrowed cart.",
+     "Check": {
+      "Skill": "Driving",
+      "Dc": 12,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "join in with a borrowed cart",
+      "PassDo": {
+       "xp": 60,
+       "give": {
+        "Jerky": 2
+       }
+      },
+      "FailDo": {
+       "hp": -1,
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Offer to be the cart's engine for one lap.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 60
+     }
+    },
+    {
+     "Text": "Bet a scrap on the cart with the bedsheet.",
+     "Goto": "back",
+     "Do": {
+      "take": {
+       "Scrap": 1
+      },
+      "give": {
+       "Scrap": 3
+      }
+     }
+    }
+   ]
+  },
+  "season-sun-4": {
+   "Text": [
+    "A heat sickness has taken three field hands. They lie in a barn in the dark, flushed and muttering. The healer is out of salt and half out of patience. A man at the door asks if you know a cure. His voice cracks on the word know. The barn smells of damp straw and fear."
+   ],
+   "Choices": [
+    {
+     "Text": "Treat them with cool cloths and water.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 12,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "treat them with cool cloths and water",
+      "PassDo": {
+       "xp": 60,
+       "rep": {
+        "seed-keepers": 5
+       }
+      },
+      "FailDo": {
+       "xp": 30,
+       "take": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Give some of your own water.",
+     "Goto": "back",
+     "Do": {
+      "take": {
+       "Water": 2
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "Calm their fever with a quiet thought.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 60
+     }
+    }
+   ]
+  },
+  "season-sun-5": {
+   "Text": [
+    "A caravan of ice-sellers has come in at last, with great blue blocks sweating under straw. The whole town lines up with bowls. Ice is not for sale in bv today. The ice-master wants stories, one each, true or not. Your turn comes. The queue goes quiet and leans toward you. A child eats a splinter of ice as if it were treasure."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell a true story.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "tell a true story",
+      "PassDo": {
+       "xp": 40,
+       "give": {
+        "Water": 2
+       }
+      },
+      "FailDo": {
+       "give": {
+        "Water": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Tell a big lie, and a good one.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "tell a big lie, and a good one",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Water": 2
+       }
+      },
+      "FailDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Tell the best one yet.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 60,
+      "give": {
+       "Water": 3
+      }
+     }
+    }
+   ]
+  },
+  "season-sun-6": {
+   "Text": [
+    "A dust storm is coming, a wall of brown on the horizon. The town ties down everything: hens, washing, small children. The sky goes copper. People shout across the lanes to share rope and shutters. A shopkeeper has no shutters and is crying quietly into her apron. You have maybe a quarter hour."
+   ],
+   "Choices": [
+    {
+     "Text": "Help shutter windows against the storm.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 10,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "help shutter windows against the storm",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "hp": -1,
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Lash up a windbreak from scrap and rope.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 60,
+      "take": {
+       "Rope": 1
+      }
+     }
+    },
+    {
+     "Text": "Herd the hens and children indoors.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "season-sun-7": {
+   "Text": [
+    "Under the one big tree, a fortune-teller sells weather. She says she can read the next three days in a bowl of goat-water. She charges a scrap. She has been wrong for years, and this makes her very reliable, because you simply do the opposite. She bows. A hen watches from her shoulder, unimpressed."
+   ],
+   "Choices": [
+    {
+     "Text": "Have your weather read.",
+     "Goto": "back",
+     "Do": {
+      "take": {
+       "Scrap": 1
+      },
+      "xp": 30
+     }
+    },
+    {
+     "Text": "Say the hen is the real expert.",
+     "Goto": "back",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Gently show her what she is truly seeing.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 60,
+      "give": {
+       "Map scrap": 1
+      }
+     }
+    }
+   ]
+  },
+  "season-sun-8": {
+   "Text": [
+    "At dusk the heat breaks and the whole town drags its beds to the roofs. Lamps are lit low. Somebody plays a slow stringed thing. A woman passes round a cold watermelon cut in rounds. Stars come out one at a time, shy at first. You can hear the town breathe. For one hour nothing needs fixing, and nobody knows what to do with that."
+   ],
+   "Choices": [
+    {
+     "Text": "Take a slice and lie back.",
+     "Goto": "back",
+     "Do": {
+      "xp": 40,
+      "give": {
+       "Jerky": 1
+      }
+     }
+    },
+    {
+     "Text": "Name the stars with a child.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 10,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "name the stars with a child",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "Keep watch over the sleepers.",
+     "Goto": "back",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "season-ash-1": {
+   "Text": [
+    "The Ashfall begins. A grey flake lands on your sleeve, light as a moth. Then another, and then the sky is full of them, falling slow and silent, and the town goes out into the lanes to stand in it with open mouths. Children catch it on their tongues. Old women hold out their palms. Nobody speaks. It tastes of old fires and rain."
+   ],
+   "Choices": [
+    {
+     "Text": "Stand in the ash and remember.",
+     "Goto": "back",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Sweep a step clear for the old ones.",
+     "Goto": "back",
+     "Do": {
+      "xp": 30,
+      "give": {
+       "Jerky": 1
+      }
+     }
+    },
+    {
+     "Text": "Listen. The ash has a thin sound under it.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 60
+     }
+    }
+   ]
+  },
+  "season-ash-2": {
+   "Text": [
+    "Lantern Night. Every house hangs a paper lantern and every lantern carries a name written in soot: someone lost to the old world, or the Glow, or last winter. The street is a slow river of small lights. A girl hands you a blank lantern and a stick of charcoal. She says you must write a name. Anyone will do. It has to be true."
+   ],
+   "Choices": [
+    {
+     "Text": "Write a name and hang it.",
+     "Goto": "back",
+     "Do": {
+      "xp": 60
+     }
+    },
+    {
+     "Text": "Write a name for someone who has none.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 10,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "write a name for someone who has none",
+      "PassDo": {
+       "xp": 70
+      },
+      "FailDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Write the name of your first maker.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 70
+     }
+    }
+   ]
+  },
+  "season-ash-3": {
+   "Text": [
+    "A woman sits by the lamplit well and asks who remembers the world before. Nobody does, and so everyone tells her what their grandmother said. A ship that flew. Rivers of light. A box that held a whole song. You hear a story you have never heard, and it feels truer than a fact. She writes it down."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell what you know of the old world.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "tell what you know of the old world",
+      "PassDo": {
+       "xp": 60,
+       "give": {
+        "Map scrap": 1
+       }
+      },
+      "FailDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "Just listen, and pass the tea.",
+     "Goto": "back",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Weave the stories into one.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 70,
+      "rep": {
+       "free-traders-league": 3
+      }
+     }
+    }
+   ]
+  },
+  "season-ash-4": {
+   "Text": [
+    "Ash has choked the town cisterns. The water is grey and gritty and good for nothing but regret. A line of people holds buckets and watches a boy skim the top with a ladle. It will take all day. The town has no skimmers to spare. A man mutters that this is the cost of remembering things."
+   ],
+   "Choices": [
+    {
+     "Text": "Skim and filter water with the boy.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "skim and filter water with the boy",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Water": 2
+       }
+      },
+      "FailDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Build a sieve from scrap and cloth.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 60,
+      "give": {
+       "Water": 2
+      }
+     }
+    },
+    {
+     "Text": "Share your clean water with the line.",
+     "Goto": "back",
+     "Do": {
+      "take": {
+       "Water": 2
+      },
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "season-ash-5": {
+   "Text": [
+    "The Hush Parade. Everyone walks the lanes in grey cloaks and masks of white paper, carrying a bowl of ash. No one speaks, no one smiles, because this is the day the world is mourned. A drum beats once. A small boy at your side whispers, are we nearly done, and a hundred masks turn to hush him, and he vanishes into his hood."
+   ],
+   "Choices": [
+    {
+     "Text": "Join the silent parade.",
+     "Goto": "back",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "Smile at the boy and walk beside him.",
+     "Goto": "back",
+     "Do": {
+      "xp": 60
+     }
+    },
+    {
+     "Text": "Walk the whole way without a sound, tail low.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 60
+     }
+    }
+   ]
+  },
+  "season-ash-6": {
+   "Text": [
+    "The ash has buried a cart at the crossing, and a family sits on its roof with a goat. They are patient, and a little embarrassed. The goat is not. A line of neighbors comes with shovels. The work is tedious and easy to skip. The goat watches your hands. You feel judged."
+   ],
+   "Choices": [
+    {
+     "Text": "Shovel the cart free.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 10,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "shovel the cart free",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Jerky": 1
+       }
+      },
+      "FailDo": {
+       "hp": -1,
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Lift the cart yourself in one steady heave.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 60
+     }
+    },
+    {
+     "Text": "Offer rope to haul the cart.",
+     "Goto": "back",
+     "Do": {
+      "take": {
+       "Rope": 1
+      },
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "season-ash-7": {
+   "Text": [
+    "Someone sells ash candles: tall grey tapers that burn slow and smell of cedar. They are made with ash from the first fall of the season, rolled in tallow by a woman whose hands are black to the elbow. Each candle is supposed to hold a wish. You are assured the wish is not included. It has to be brought."
+   ],
+   "Choices": [
+    {
+     "Text": "Buy a candle and light it.",
+     "Goto": "back",
+     "Do": {
+      "take": {
+       "Scrap": 1
+      },
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Help her roll candles for the evening.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 10,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "help her roll candles for the evening",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Scrap": 2
+       }
+      },
+      "FailDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Light one and watch what the flame shows.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 60
+     }
+    }
+   ]
+  },
+  "season-ash-8": {
+   "Text": [
+    "The last night of the Ashfall. The lanterns come down, one by one, and the town gathers around a bonfire built of every broken thing: chair legs, cracked plates, a door. Each person throws in something they are ready to lose. An old man throws his cane, and stands. The crowd cheers as if he had thrown a medal."
+   ],
+   "Choices": [
+    {
+     "Text": "Throw in something small and let it go.",
+     "Goto": "back",
+     "Do": {
+      "take": {
+       "Scrap": 1
+      },
+      "xp": 60
+     }
+    },
+    {
+     "Text": "Say a word for the one you lost.",
+     "Goto": "back",
+     "Do": {
+      "xp": 70
+     }
+    },
+    {
+     "Text": "Lead the town in the last song.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 80,
+      "rep": {
+       "free-traders-league": 3
+      }
+     }
+    }
+   ]
+  },
+  "season-dark-1": {
+   "Text": [
+    "The Long Dark begins, and the sun forgets to rise until the morning is half gone. The town wakes in its coats. Breath hangs in the air like small ghosts. Doors are stuffed with rags, and a hundred chimneys breathe up together. Someone has painted LONG DARK, BE KIND on the well in letters of white. It will last longer than the soup."
+   ],
+   "Choices": [
+    {
+     "Text": "Chop wood for the old ones.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 10,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "chop wood for the old ones",
+      "PassDo": {
+       "xp": 40,
+       "give": {
+        "Jerky": 1
+       }
+      },
+      "FailDo": {
+       "hp": -1,
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Help patch a drafty door.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 10,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "help patch a drafty door",
+      "PassDo": {
+       "xp": 40,
+       "give": {
+        "Scrap": 1
+       }
+      },
+      "FailDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Share your fire with a stranger.",
+     "Goto": "back",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "season-dark-2": {
+   "Text": [
+    "The Midwinter Story-Fire. All the town sits in a ring, wrapped in blankets, while a tall fire eats a stack of juniper. One by one, people stand and tell a tale, always the same few, always a little different. Today the town's best teller has a cold and no voice. The ring turns and looks hopefully at the nearest stranger."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the teller's place and spin a long tale.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 80,
+      "rep": {
+       "free-traders-league": 5
+      }
+     }
+    },
+    {
+     "Text": "Tell a short and honest story.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "tell a short and honest story",
+      "PassDo": {
+       "xp": 60
+      },
+      "FailDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "Pass round the tea and keep the fire fed.",
+     "Goto": "back",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "season-dark-3": {
+   "Text": [
+    "It is a hunger month. The pantry shelves are bare to the wall and the hens have gone quiet. A woman asks for nothing and stands very straight. Her children are thin. The town has a soup pot that is mostly water, and a ladle that is mostly sorrow. Everyone gives a little. Everyone is ashamed it is so little."
+   ],
+   "Choices": [
+    {
+     "Text": "Give a share of jerky to the pot.",
+     "Goto": "back",
+     "Do": {
+      "take": {
+       "Jerky": 2
+      },
+      "xp": 60,
+      "rep": {
+       "seed-keepers": 3
+      }
+     }
+    },
+    {
+     "Text": "Go foraging for roots.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 14,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "go foraging for roots",
+      "PassDo": {
+       "xp": 60,
+       "give": {
+        "Healing herbs": 2
+       }
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Run a night snare line for rabbits.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 60,
+      "give": {
+       "Jerky": 2
+      }
+     }
+    }
+   ]
+  },
+  "season-dark-4": {
+   "Text": [
+    "A cold sickness is going round, the coughing sort that starts in the chest and ends in the whole family. A boy lies with a fever and a stack of blankets and a toy ember-hound. His mother hovers. She says the clinic is three days off, and the weather will not allow it. Her hands do not stop fretting at his hair."
+   ],
+   "Choices": [
+    {
+     "Text": "Treat the boy yourself.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 14,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "treat the boy yourself",
+      "PassDo": {
+       "xp": 80,
+       "rep": {
+        "seed-keepers": 5
+       }
+      },
+      "FailDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Leave a Stim with the mother.",
+     "Goto": "back",
+     "Do": {
+      "take": {
+       "Stim": 1
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "Offer healing herbs for a tea.",
+     "Goto": "back",
+     "Do": {
+      "take": {
+       "Healing herbs": 1
+      },
+      "xp": 50
+     }
+    }
+   ]
+  },
+  "season-dark-5": {
+   "Text": [
+    "Ice has frozen the pump, and the town's one water source is a stone block. Men with torches stand about it arguing. A boy says to just wait for spring. A very old woman says that is what the last pump said. Behind them, a tall pipe leaks a slow, bright thread of steam, and the whole thing smells of hot iron and old mistakes."
+   ],
+   "Choices": [
+    {
+     "Text": "Thaw and repair the pump.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 80,
+      "give": {
+       "Scrap": 2
+      }
+     }
+    },
+    {
+     "Text": "Break the ice with a heavy pole.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "break the ice with a heavy pole",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Water": 2
+       }
+      },
+      "FailDo": {
+       "hp": -1
+      }
+     }
+    },
+    {
+     "Text": "Melt snow in a pot and hand it round.",
+     "Goto": "back",
+     "Do": {
+      "xp": 40,
+      "give": {
+       "Water": 1
+      }
+     }
+    }
+   ]
+  },
+  "season-dark-6": {
+   "Text": [
+    "A snow-wolf has come to the edge of town, thin as a sketch. It circles the fence and howls once, a long and lovely sound. The children are afraid and thrilled. The wolf is hungry, not wicked. It watches the smoke from the kitchens as if it were a door. Someone fetches a gun."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk out and speak to it kindly.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 70,
+      "rep": {
+       "seed-keepers": 3
+      }
+     }
+    },
+    {
+     "Text": "Leave out meat at the fence.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 12,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "leave out meat at the fence",
+      "PassDo": {
+       "xp": 60,
+       "take": {
+        "Jerky": 1
+       }
+      },
+      "FailDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Fight it off.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 12,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "fight it off",
+      "PassDo": {
+       "xp": 50
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ]
+  },
+  "season-dark-7": {
+   "Text": [
+    "The Candle Auction. The town sells off its spare light on the longest night, one candle at a time, to be burned in a window for whoever needs a lamp. The auctioneer wears three scarves and no shoes. He is selling a stub no taller than a thumb. A child bids a scrap. Another bids her mitten. Another bids a song."
+   ],
+   "Choices": [
+    {
+     "Text": "Bid scrap for the little stub.",
+     "Goto": "back",
+     "Do": {
+      "take": {
+       "Scrap": 2
+      },
+      "xp": 50
+     }
+    },
+    {
+     "Text": "Bid a song, and sing it badly.",
+     "Goto": "back",
+     "Do": {
+      "xp": 60
+     }
+    },
+    {
+     "Text": "Raise the bidding for the town's poorest window.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "back",
+      "Fail": "back",
+      "What": "raise the bidding for the town's",
+      "PassDo": {
+       "xp": 70,
+       "rep": {
+        "free-traders-league": 3
+       }
+      },
+      "FailDo": {
+       "xp": 40
+      }
+     }
+    }
+   ]
+  },
+  "season-dark-8": {
+   "Text": [
+    "The last night of the Long Dark. The town gathers on the east hill before dawn, stamping and shivering, to watch for the first thin line of light. No one speaks. A thermos goes round. At last the sky goes pink, then gold, and the whole crowd lets out one slow breath, like a sigh from a single large animal."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb to the hill with the others.",
+     "Goto": "back",
+     "Do": {
+      "xp": 50
+     }
+    },
+    {
+     "Text": "Hold a stranger's hand as the sun comes.",
+     "Goto": "back",
+     "Do": {
+      "xp": 60
+     }
+    },
+    {
+     "Text": "Feel the town's relief wash through you.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "back",
+     "Do": {
+      "xp": 70
+     }
+    }
+   ]
+  }
+ }
+}

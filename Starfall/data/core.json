@@ -1,0 +1,820 @@
+{
+ "_about": "Starfall rules data v2 (Doc, 2026-11-30). Names: CANON (Gandor). Numbers: RULINGS-G3 v1.3 (Gandor) unless marked 'Doc v0'. The chart, hulls, trade tables and rivals are Dexter's files beside this one, read as delivered. Career events, rival words and bridge lines are Shakespeare's.",
+ "Abilities": [
+  "STR",
+  "DEX",
+  "END",
+  "INT",
+  "EDU",
+  "SOC"
+ ],
+ "Skills": {
+  "Pilot": "DEX",
+  "Astrogation": "EDU",
+  "Engineer": "INT",
+  "Gunnery": "DEX",
+  "Sensors": "INT",
+  "Tactics": "INT",
+  "Broker": "INT",
+  "Streetwise": "SOC",
+  "Admin": "EDU",
+  "Persuade": "SOC",
+  "Deceive": "INT",
+  "Leadership": "SOC",
+  "Medic": "EDU",
+  "Mechanic": "INT",
+  "Computers": "EDU",
+  "Gun Combat": "DEX",
+  "Melee": "STR",
+  "Survival": "END",
+  "Zero-G": "DEX"
+ },
+ "Homeworlds": [
+  {
+   "Id": "core",
+   "Name": "Core world",
+   "Skills": [
+    "Admin",
+    "Computers"
+   ],
+   "Pitch": "Towers, queues and forms in triplicate. You learned early that the person behind the desk decides everything."
+  },
+  {
+   "Id": "frontier",
+   "Name": "Frontier colony",
+   "Skills": [
+    "Survival",
+    "Mechanic"
+   ],
+   "Pitch": "Nine hundred people and one tractor. If it broke, you fixed it or you went hungry."
+  },
+  {
+   "Id": "orbital",
+   "Name": "Orbital habitat",
+   "Skills": [
+    "Zero-G",
+    "Engineer"
+   ],
+   "Pitch": "A spinning can full of people. You could patch a seal before you could read."
+  },
+  {
+   "Id": "shipborn",
+   "Name": "Ship-born",
+   "Skills": [
+    "Pilot",
+    "Broker"
+   ],
+   "Pitch": "Your cradle was a cargo net. Ports were just places the deck went quiet."
+  },
+  {
+   "Id": "belt",
+   "Name": "Belt rock",
+   "Skills": [
+    "Zero-G",
+    "Streetwise"
+   ],
+   "Pitch": "A claim, a suit and a debt to the company store. Everybody owed somebody."
+  }
+ ],
+ "Groups": [
+  {
+   "Id": "CH",
+   "Name": "the Charter Remnant",
+   "Short": "the Charter",
+   "Kind": "state",
+   "Pitch": "The Charter chartered the frontier a century ago. Now it is a piece of paper with a thin fleet behind it."
+  },
+  {
+   "Id": "VA",
+   "Name": "the Varn Compact",
+   "Short": "the Varn",
+   "Kind": "state",
+   "Pitch": "Fortress worlds, conscription at sixteen. They pay well and lie about the odds."
+  },
+  {
+   "Id": "HA",
+   "Name": "the Halden Free Worlds",
+   "Short": "Halden",
+   "Kind": "state",
+   "Pitch": "Loud, proud, and never agreeing on anything twice."
+  },
+  {
+   "Id": "SA",
+   "Name": "the Sarai Directorate",
+   "Short": "the Directorate",
+   "Kind": "state",
+   "Pitch": "Libraries, archives, and people who know your mother's name."
+  },
+  {
+   "Id": "OS",
+   "Name": "Ostrel Lines",
+   "Short": "Ostrel",
+   "Kind": "house",
+   "Pitch": "The bigger shipping house: newer, smoother, a fee for every dock."
+  },
+  {
+   "Id": "CV",
+   "Name": "Corrigan & Vey",
+   "Short": "C&V",
+   "Kind": "house",
+   "Pitch": "The smaller house: old money, old ships, long memories."
+  },
+  {
+   "Id": "DO",
+   "Name": "the Dolan Ore Combine",
+   "Short": "the Combine",
+   "Kind": "house",
+   "Pitch": "They own the rock, the drill and the store."
+  },
+  {
+   "Id": "TR",
+   "Name": "the Greyline Trust",
+   "Short": "the Trust",
+   "Kind": "bank",
+   "Pitch": "The Trust holds the paper. It has no world of its own, and an office on every one."
+  },
+  {
+   "Id": "RW",
+   "Name": "the Red Wake",
+   "Short": "the Wake",
+   "Kind": "pirate",
+   "Pitch": "An organised pirate fleet. You pay or you are towed."
+  },
+  {
+   "Id": "LL",
+   "Name": "the Lowlane Raiders",
+   "Short": "lowlaners",
+   "Kind": "pirate",
+   "Pitch": "They work the routes no patrol flies."
+  },
+  {
+   "Id": "FH",
+   "Name": "the Free Hands",
+   "Short": "the Hands",
+   "Kind": "hands",
+   "Pitch": "Independent crews. A fair price if you are known."
+  }
+ ],
+ "Careers": [
+  {
+   "Id": "navy",
+   "Name": "Charter Navy",
+   "Survive": [
+    "END",
+    3
+   ],
+   "Advance": "SOC",
+   "Skills": [
+    "Pilot",
+    "Gunnery",
+    "Sensors",
+    "Tactics",
+    "Astrogation",
+    "Leadership",
+    "Zero-G",
+    "Admin"
+   ],
+   "Ranks": [
+    "Rating",
+    "Able",
+    "Petty Officer",
+    "Ensign",
+    "Lieutenant",
+    "Commander",
+    "Captain"
+   ],
+   "Pitch": "Grey ships on long patrols for a government that is leaving."
+  },
+  {
+   "Id": "marines",
+   "Name": "Marines",
+   "Survive": [
+    "END",
+    4
+   ],
+   "Advance": "STR",
+   "Skills": [
+    "Gun Combat",
+    "Melee",
+    "Tactics",
+    "Survival",
+    "Leadership",
+    "Zero-G",
+    "Medic",
+    "Mechanic"
+   ],
+   "Ranks": [
+    "Private",
+    "Lance",
+    "Corporal",
+    "Sergeant",
+    "Lieutenant",
+    "Captain",
+    "Major"
+   ],
+   "Pitch": "First through the lock, last to be thanked."
+  },
+  {
+   "Id": "survey",
+   "Name": "Survey Service",
+   "Survive": [
+    "INT",
+    4
+   ],
+   "Advance": "EDU",
+   "Skills": [
+    "Astrogation",
+    "Pilot",
+    "Sensors",
+    "Survival",
+    "Computers",
+    "Engineer",
+    "Medic",
+    "Zero-G"
+   ],
+   "Ranks": [
+    "Probationer",
+    "Surveyor",
+    "Senior",
+    "Chief",
+    "Director",
+    "Director",
+    "Director"
+   ],
+   "Pitch": "Small boats, long silences, and stars nobody has named yet."
+  },
+  {
+   "Id": "merchant",
+   "Name": "Merchant Line",
+   "Survive": [
+    "INT",
+    2
+   ],
+   "Advance": "SOC",
+   "Skills": [
+    "Broker",
+    "Pilot",
+    "Astrogation",
+    "Admin",
+    "Persuade",
+    "Engineer",
+    "Streetwise",
+    "Computers"
+   ],
+   "Ranks": [
+    "Deckhand",
+    "Able",
+    "Third",
+    "Second",
+    "First",
+    "Master",
+    "Line Captain"
+   ],
+   "Pitch": "Somebody has to carry the Tail's groceries."
+  },
+  {
+   "Id": "rockjack",
+   "Name": "Rockjack",
+   "Survive": [
+    "END",
+    4
+   ],
+   "Advance": "DEX",
+   "Skills": [
+    "Zero-G",
+    "Mechanic",
+    "Engineer",
+    "Sensors",
+    "Pilot",
+    "Survival",
+    "Gun Combat",
+    "Broker"
+   ],
+   "Ranks": [
+    "Jack",
+    "Lead",
+    "Shift Boss",
+    "Claim Holder",
+    "Foreman",
+    "Syndic",
+    "Belt Chief"
+   ],
+   "Pitch": "A rock, a drill, and the dream of one rich seam."
+  },
+  {
+   "Id": "agent",
+   "Name": "Agent",
+   "Survive": [
+    "INT",
+    3
+   ],
+   "Advance": "INT",
+   "Skills": [
+    "Deceive",
+    "Streetwise",
+    "Persuade",
+    "Computers",
+    "Gun Combat",
+    "Sensors",
+    "Admin",
+    "Melee"
+   ],
+   "Ranks": [
+    "Asset",
+    "Field",
+    "Handler",
+    "Case Officer",
+    "Station Chief",
+    "Deputy",
+    "Director"
+   ],
+   "Pitch": "You worked for an office with no name on the door."
+  },
+  {
+   "Id": "portside",
+   "Name": "Portside",
+   "Survive": [
+    "DEX",
+    3
+   ],
+   "Advance": "SOC",
+   "Skills": [
+    "Streetwise",
+    "Broker",
+    "Deceive",
+    "Melee",
+    "Gun Combat",
+    "Mechanic",
+    "Persuade",
+    "Pilot"
+   ],
+   "Ranks": [
+    "Dockhand",
+    "Fence",
+    "Broker",
+    "Boss",
+    "Factor",
+    "Syndic",
+    "Harbourmaster"
+   ],
+   "Pitch": "You came up under the gantries. Everybody needs something, and you know where it is."
+  },
+  {
+   "Id": "scholar",
+   "Name": "Scholar",
+   "Survive": [
+    "EDU",
+    2
+   ],
+   "Advance": "EDU",
+   "Skills": [
+    "Medic",
+    "Computers",
+    "Admin",
+    "Persuade",
+    "Sensors",
+    "Engineer",
+    "Astrogation",
+    "Leadership"
+   ],
+   "Ranks": [
+    "Student",
+    "Graduate",
+    "Fellow",
+    "Doctor",
+    "Professor",
+    "Dean",
+    "Chancellor"
+   ],
+   "Pitch": "You wanted to know how things work. That turned out to be dangerous."
+  }
+ ],
+ "Creation": {
+  "Src": "G3 1, v1.2 (survival DCs, the scar is a choice, floor 3)",
+  "MaxTerms": 7,
+  "SkillCap": 4,
+  "Untrained": -3,
+  "AdvanceDC": 12,
+  "AgingDC": {
+   "4": 10,
+   "5": 12,
+   "6": 14,
+   "7": 16
+  },
+  "Cash": [
+   [
+    5,
+    1000
+   ],
+   [
+    10,
+    3000
+   ],
+   [
+    15,
+    6000
+   ],
+   [
+    19,
+    10000
+   ],
+   [
+    99,
+    20000
+   ]
+  ],
+  "MaxCash": 3,
+  "MaxCashFor": {
+   "merchant": 4,
+   "portside": 4
+  },
+  "Benefits": [
+   [
+    4,
+    "kit"
+   ],
+   [
+    8,
+    "contact"
+   ],
+   [
+    11,
+    "skill"
+   ],
+   [
+    14,
+    "debt"
+   ],
+   [
+    17,
+    "ability"
+   ],
+   [
+    19,
+    "share"
+   ],
+   [
+    99,
+    "share2"
+   ]
+  ],
+  "Debt": 6000,
+  "Kits": {
+   "navy": "your service kit, still stencilled with your old ship's name",
+   "marines": "your field kit, packed the way the sergeant taught you",
+   "survey": "a surveyor's bag that has been further out than most ships",
+   "merchant": "a third mate's bag, the kind everybody carries and nobody admits to",
+   "rockjack": "a rockjack's roll, every tool in it bought second-hand and kept",
+   "agent": "a travelling case with a false bottom you have never needed",
+   "portside": "a dock bag nobody on the gantries would rob, because they know whose it is",
+   "scholar": "a doctor's bag with a university crest"
+  },
+  "Floor": 3,
+  "ReadyCash": 10000
+ },
+ "Paper": {
+  "Src": "G3 2b v1.3; hull prices are read from ships.json",
+  "Holder": "TR",
+  "Balance": 400000,
+  "PerShare": 50000,
+  "Payment": 8000,
+  "Every": 28,
+  "FirstDue": 56,
+  "MissedRise": 5,
+  "RepoPay": 24000,
+  "UsedFactor": 0.5,
+  "Payments": 50,
+  "Down": 0.5
+ },
+ "Upkeep": {
+  "Src": "G3 2c",
+  "Wages": {
+   "Pilot": 1200,
+   "Engineer": 1200,
+   "Gunner": 1000,
+   "Medic": 1000,
+   "Steward": 600,
+   "Marine": 800
+  },
+  "LifeHead": 150,
+  "Berth": 100,
+  "BerthAt": {
+   "Anchorhold": 250,
+   "Ostrel Hub": 250,
+   "Vantage": 250
+  },
+  "FuelPerTon": 25,
+  "SpanBurn": 0.1,
+  "OverhaulShare": 0.02,
+  "OverhaulCycles": 13,
+  "Repair": 600,
+  "RepairAt": {
+   "Brace": 500,
+   "Vey's Landing": 500,
+   "Ostrel Hub": 500
+  },
+  "TankSpans": 4,
+  "TankSrc": "Doc v0: tank size is not ruled; four spans"
+ },
+ "Fighters": {
+  "Src": "G3 2a",
+  "Wasp": 75000,
+  "Hornet": 110000,
+  "Drone": 25000
+ },
+ "Danger": {
+  "Src": "Gandor 16:27; used only where sector.json has no Danger field",
+  "Base": {
+   "CH": 1,
+   "HA": 1,
+   "OS": 1,
+   "CV": 1,
+   "FH": 1,
+   "VA": 2,
+   "SA": 2,
+   "DO": 2,
+   "-": 3,
+   "LL": 4,
+   "RW": 5
+  },
+  "Set": {
+   "the Shoal": 5
+  }
+ },
+ "Commissions": {
+  "Src": "G3 6",
+  "SquadWeek": {
+   "F": 1500,
+   "E": 2000,
+   "D": 2500,
+   "C": 3000,
+   "B": 4000,
+   "A": 5000
+  },
+  "Kind": {
+   "courier": 1.0,
+   "escort": 1.5,
+   "picket": 1.5,
+   "raid": 2.0
+  },
+  "CourierSrc": "Doc v0: a courier run is not in G3 6; paid as garrison x1",
+  "Bonus": 0.25,
+  "SliderDC": 12,
+  "PerThree": 3,
+  "Employers": {
+   "F": [
+    "DO",
+    "FH"
+   ],
+   "E": [
+    "DO",
+    "FH"
+   ],
+   "D": [
+    "DO",
+    "FH",
+    "HA"
+   ],
+   "C": [
+    "DO",
+    "FH",
+    "HA",
+    "VA",
+    "OS"
+   ],
+   "B": [
+    "DO",
+    "FH",
+    "HA",
+    "VA",
+    "OS",
+    "CH"
+   ],
+   "A": [
+    "DO",
+    "FH",
+    "HA",
+    "VA",
+    "OS",
+    "CH",
+    "SA"
+   ]
+  },
+  "PostAlso": [
+   "VA",
+   "CH"
+  ],
+  "PostSrc": "G3 v1.3 10a g"
+ },
+ "Xp": {
+  "Src": "G3 7",
+  "Cycle": 100,
+  "Commission": 300,
+  "FightWon": 200,
+  "FightSurvived": 50,
+  "System": 50,
+  "SystemSurvey": 100,
+  "PerLevel": 100,
+  "PerLevelSrc": "Doc v0",
+  "AbilityAt": [
+   4,
+   8,
+   12,
+   16,
+   19
+  ]
+ },
+ "Crew": {
+  "Roles": {
+   "Pilot": "Pilot",
+   "Gunner": "Gunnery",
+   "Engineer": "Engineer",
+   "Medic": "Medic",
+   "Steward": "Broker",
+   "Marine": "Gun Combat"
+  },
+  "First": [
+   "Arlen",
+   "Bess",
+   "Corin",
+   "Daro",
+   "Emre",
+   "Fenna",
+   "Gus",
+   "Hugh",
+   "Isla",
+   "Jory",
+   "Kiri",
+   "Lorne",
+   "Mirza",
+   "Nina",
+   "Oskar",
+   "Petra",
+   "Quentin",
+   "Ruby",
+   "Stella",
+   "Tegan",
+   "Una",
+   "Wes",
+   "Yara",
+   "Zed"
+  ],
+  "Last": [
+   "Abara",
+   "Brand",
+   "Cole",
+   "Delacroix",
+   "Ekwe",
+   "Fairweather",
+   "Garza",
+   "Holm",
+   "Iwata",
+   "Joubert",
+   "Kincaid",
+   "Lindqvist",
+   "Mallory",
+   "Nakai",
+   "Ormsby",
+   "Prentice",
+   "Quaid",
+   "Rao",
+   "Stroud",
+   "Tamm",
+   "Usk",
+   "Valk",
+   "Whit",
+   "Yoon"
+  ]
+ },
+ "ShipNames": [
+  "Marigold",
+  "Long Shot",
+  "Patient Anna",
+  "Tin Whistle",
+  "Lucky Penny",
+  "Good Hope",
+  "Kettle Black",
+  "Wayward Sun",
+  "Dusty Halo",
+  "Thimble"
+ ],
+ "Names": [
+  "Cato Thackeray",
+  "Hester Pennock",
+  "Clemency Tregarth",
+  "Idris Lowe",
+  "Ambrose Haverford",
+  "Bram Okafor",
+  "Lyra Quince",
+  "Soren Aldane"
+ ],
+ "Ready": [
+  {
+   "Name": "Juno Vale",
+   "Career": "merchant",
+   "Terms": 4,
+   "Rank": 3,
+   "Home": "shipborn",
+   "Age": 34,
+   "Abilities": {
+    "STR": 6,
+    "DEX": 8,
+    "END": 7,
+    "INT": 10,
+    "EDU": 8,
+    "SOC": 9
+   },
+   "Skills": {
+    "Pilot": 2,
+    "Broker": 3,
+    "Astrogation": 2,
+    "Admin": 1,
+    "Persuade": 2,
+    "Engineer": 1,
+    "Streetwise": 1
+   },
+   "Line": "Four terms on the Line, a Second's book of favours, and a head for prices."
+  },
+  {
+   "Name": "Bram Okafor",
+   "Career": "marines",
+   "Terms": 3,
+   "Rank": 2,
+   "Home": "frontier",
+   "Age": 30,
+   "Abilities": {
+    "STR": 10,
+    "DEX": 9,
+    "END": 10,
+    "INT": 7,
+    "EDU": 6,
+    "SOC": 6
+   },
+   "Skills": {
+    "Gun Combat": 3,
+    "Melee": 2,
+    "Tactics": 2,
+    "Survival": 1,
+    "Mechanic": 1,
+    "Leadership": 2,
+    "Gunnery": 1
+   },
+   "Line": "Paid-off infantry. He has been shot at by better people than pirates."
+  },
+  {
+   "Name": "Lyra Quince",
+   "Career": "survey",
+   "Terms": 5,
+   "Rank": 3,
+   "Home": "orbital",
+   "Age": 38,
+   "Abilities": {
+    "STR": 6,
+    "DEX": 8,
+    "END": 8,
+    "INT": 10,
+    "EDU": 10,
+    "SOC": 6
+   },
+   "Skills": {
+    "Astrogation": 3,
+    "Pilot": 3,
+    "Sensors": 2,
+    "Engineer": 2,
+    "Zero-G": 1,
+    "Computers": 1
+   },
+   "Line": "Five terms of small boats and long silences. She reads a chart the way other people read faces."
+  }
+ ],
+ "Renames": {
+  "Src": "Gandor G3 v1.3 10e; applied on load until the files carry it",
+  "Systems": {
+   "Marrow Deep": "Galleon Deep"
+  },
+  "Hulls": {}
+ },
+ "Trade": {
+  "Src": "G3 v1.3 3b",
+  "MoveBySize": {"small": 0.03, "medium": 0.02, "large": 0.015, "_why": "Gandor G11 (12-07): a lot moves the price 3/2/1.5 percent (G3 had 4/3/2; SF-54 had 1.5/1/0.75)"}
+ },
+ "Fight": {
+  "Src": "G3 v1.3 10a c-e and 10c",
+  "PrizeShare": 0.01,
+  "RobbedKeeps": 500,
+  "HitlessRounds": 3
+ },
+ "GroupNames": {
+  "Charter Remnant": "CH",
+  "Varn Compact": "VA",
+  "Halden Free Worlds": "HA",
+  "Sarai Directorate": "SA",
+  "Ostrel Lines": "OS",
+  "Corrigan and Vey": "CV",
+  "Dolan Ore Combine": "DO",
+  "Greyline Trust": "TR",
+  "Red Wake": "RW",
+  "Lowlane Raiders": "LL",
+  "Free Hands": "FH"
+ }
+}

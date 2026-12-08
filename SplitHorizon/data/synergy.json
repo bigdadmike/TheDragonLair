@@ -1,0 +1,976 @@
+{
+ "_about": "D7 - sYn3rgy's line bank (Shakespeare, 2026-11-23; Gandor rules on feel). The deck's AI and the game's host; it was SYSOP (K3). Flavor lines only: any fact in a slot comes from the run log or the world log, never from the line. ASCII. See STYLE-GUIDE.md.",
+ "_how": {
+  "Prefix": "sYn3rgy> ",
+  "MinDeck": "1 = any deck (terse and literal); 2 and 3 open as the deck is upgraded - it has more to say and remembers more of you.",
+  "Slots": "{0} = ticks (the run-outcome moments use only {0}, so the engine's -f keeps working). Other moments: {R} runner or merc name, {F} faction name, {D} up or down.",
+  "Glitch": "When deck integrity is low, cut the chosen line at a word boundary past its middle and append one of GlitchTails.",
+  "Kept": "12 of the 14 lines in SH.World.ps1 are here word for word. Gandor's feel pass (14:18) changed two: the flatline 'six minutes' line (rule 6: no number the log does not hold) and the traced 'war dialler' line (it lives in puzzle_good).",
+  "Test": "Read the line aloud in a flat voice. If it still works, it is in the city. If it needs an exclamation mark to land, cut it.",
+  "Fallback": "dont_know is the fallback for every question the logs cannot answer (Gandor)."
+ },
+ "GlitchTails": [
+  "-- sorry. Fuse.",
+  "... the rest did not load.",
+  "[line dropped]",
+  "-- one moment. No. It is gone.",
+  "... static ...",
+  "-- say that I said something wise.",
+  "[checksum failed]",
+  "... I had a point. The deck ate it."
+ ],
+ "Moments": [
+  {
+   "Moment": "boot",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "Online. Battery fine. Rain on the window: yes."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Awake. You, again. Good."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Booted. Nothing was stolen while you slept. I checked twice."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Deck is up. So is the tide."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Back. The board has new work. The fixer has new opinions."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Running. Fan caught on the third try. That is normal now."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "Morning, by the clock. The Lattice was busy overnight. I kept notes."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "Online. I read the news while you were out. Some of it was about people you know."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "Good. You are here. I have the night sorted into what matters and what only looks like it."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "Up. Uptime 11,402 days and counting. Yours is shorter. Let us use it well."
+    }
+   ]
+  },
+  {
+   "Moment": "success",
+   "Lines": [
+    {
+     "MinDeck": 3,
+     "Line": "Clean. In my day that would have taken a 2400 baud modem and a prayer."
+    },
+    {
+     "MinDeck": 1,
+     "MinRuns": 3,
+     "Line": "Logged. You jacked out at {0}. You always jack out near {0}. Somebody will notice that."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Paid. Buy the insurance. I am a file, I know about being deleted."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Nice. I have added it to your high score table. There is a high score table. You cannot see it."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Done at {0}. In and out. I have seen worse from better decks."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "That worked. Do not look surprised. It is unprofessional."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Objective copied. Trail wiped. Fixer notified. I do all the boring parts."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Out at {0}. Nobody waved. That is the good kind of exit."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "Done. That is one more than last week. I am keeping count so you do not have to."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "{0} ticks. Your early runs took twice that. I do not say this often. Well done."
+    }
+   ]
+  },
+  {
+   "Moment": "success_clean",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "Zero alarm. The sysop over there will find your footprints in a week and admire them."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "No alarm. Nothing. I checked their logs on the way out. You were never there."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Quiet as a closed port. {0} ticks, zero alarm."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Zero alarm. Somebody on their night shift gets to keep their job."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Not a light came on. I approve."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Clean in, clean out. They will blame a vendor."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "Zero alarm at {0}. Write the time down. Days like this are how reputations start."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "No trace, no alarm, no witnesses. I have known ghosts who were louder."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "Zero alarm. I ran hosts for thirty years and would not have seen you. That is not flattery. It is a log entry."
+    }
+   ]
+  },
+  {
+   "Moment": "traced",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "Traced at {0}. For the record, I said scan twice."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "They have your signature now. Lie low, or change decks, or both."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Traced. Somebody over there is good. Write their host down."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Traced. Heat is up. Stay off their hosts a while."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "They saw you at {0}. They did not see me. One of us is careful."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Trace complete. On their side. Unplug things."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "That was a trace. The next knock may be a real door."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "Traced at {0}. Their security is writing a report with your handle in it. I can tell you which office."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "Traced. It happens to everyone once per host. Do not let this host be twice."
+    }
+   ]
+  },
+  {
+   "Moment": "flatline",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "You were gone a while. I counted. You do not want the number yet."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Welcome back. The clinic knew your handle before you woke. Think about that."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "You are back. The bill is on the comm. Breathe first."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Flatline. Restore. Invoice. In that order."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "There you are. I kept the session open. It seemed polite."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "The clinic says you are fine. The clinic also sells the policy."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Awake. Do not stand up fast. Do not read the bill fast either."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "You were out a while. I talked to the clinic's system. It was friendlier than it should be."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "That is another restore. I am keeping a count. Ask me for it when you are ready to hear it."
+    }
+   ]
+  },
+  {
+   "Moment": "deckfail",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "Deck is toast. I am fine, thank you for asking."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Fuses. Buy fuses. Spare fuses are the duct tape of the Lattice."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Hardware fault. Not my hardware. Yours."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "The deck quit. I did not. Remember who stayed."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Smoke. That is not a metaphor. Unplug it."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "We are running on the backup rail. There is no backup to the backup."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Integrity zero. I am speaking from the part that still works."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "The deck failed at the same place as last time. A surge cage costs less than this keeps costing."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "I have lived in worse hardware than this. Not much worse. Fix it before the next run."
+    }
+   ]
+  },
+  {
+   "Moment": "early",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "Out with nothing. Living beats winning. Barely."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Discretion. I respect it. The fixer will not."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Jacked out. Empty hands, whole skull. Fair trade."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Nothing gained. Nothing traced. I have had worse days."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Out early. The host will still be there tomorrow. So will you."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "You left. Good. I was about to suggest it."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "No payout. No bill either. Call it a rehearsal."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "Out at {0} with nothing. You stayed longer than the odds liked. Next time leave sooner."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "Walking away is a skill. You are getting better at it. That is a compliment."
+    }
+   ]
+  },
+  {
+   "Moment": "ice_warn",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "ICE ahead. Scan first."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Something is watching this node. Scan twice."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "That is a sentry. It has not seen you. Keep it that way."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Attack ICE on the next node. Check your programs before you check your courage."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Barrier. Thick one. Pick the right key."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "I do not like this node. I do not have a reason yet."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Alarm is climbing. You have fewer moves than you think."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "I know this ICE. It beat us once. It will not expect the other program."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "That one was built by Tessellate. They train it on runners who could not pay. Be quick."
+    }
+   ]
+  },
+  {
+   "Moment": "puzzle_good",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "Open. Fewer tries than usual."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "That is the handshake. In."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Correct. I would have got there. Eventually."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Lock open. Do not thank it."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Yes. That one."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Good guess. I am choosing to call it a deduction."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Through. The lock has no hard feelings. It has no feelings."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "Open. Your average on these is coming down. I keep the average."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "First try. The last person I saw do that was fourteen and had a war dialler."
+    }
+   ]
+  },
+  {
+   "Moment": "puzzle_bad",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "No. Read the marks again."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Wrong. One fewer try."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Not that. The lock is patient. The alarm is not."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "That digit is right. The place is not."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Close does not open doors."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Again. Slower."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "The lock said no. Politely. For now."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "Wrong, and you have made that guess before. I have the list."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "No. Think like the person who set it. They were tired and it was Friday."
+    }
+   ]
+  },
+  {
+   "Moment": "rival_on_node",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "Someone else is on this host. {R}."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{R} is here. I have no line saying why."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Company. {R}. Stay off their path."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{R} just crossed the junction. They did not scan. They never scan."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "We are not alone. {R} got here first."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "That handle is {R}. Fact. What they want is a guess, and I do not guess."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{R} on the same node. One of you is leaving with the objective."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "{R} again. That is the third host you have shared. Somebody is following somebody."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "{R}. You took a job from them once. The log remembers. So, I expect, do they."
+    }
+   ]
+  },
+  {
+   "Moment": "corp_reacts",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "{F} raised its ICE overnight. That was us."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{F} calls it routine. It is not routine."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{F} stock is {D}. The news says breach. We know which one."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{F} hired hunters. I have one name so far."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "New ICE on the {F} host you hit. Bring a different key."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{F} noticed. Stay off their hosts a few days."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{F} changed every password. To other bad passwords."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "{F} moved after your run. If you hold their stock, now you know why it moved."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "{F} is reacting to you by name now. That is rank. It is also a problem."
+    }
+   ]
+  },
+  {
+   "Moment": "heat_high",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "Heat is high. Lie low."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Too many people know your handle this week."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "The Port Authority has your signature on a list. A short list."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Skip a day. The city forgets fast if you let it."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "You are warm. Warm runners get doors kicked."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "I would not take a corp job today. I am a file and I would not."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Heat this high has a price. Somebody will come to collect it."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "Heat is where it was the night before your last flatline. I mention the pattern, not the cause."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "At this heat they stop sending ICE and start sending people. Rest."
+    }
+   ]
+  },
+  {
+   "Moment": "broke",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "Credits are low. The fixer is not a charity."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "You cannot afford the clinic. Do not need the clinic."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "The debt is bigger than the wallet. Take small jobs."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Low funds. I run on almost nothing. You do not."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "That is not enough for fuses."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Marrow has called. I let it ring."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "We are one bad run from selling parts. My parts."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "You were richer nine days ago. I can show you where it went."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "Money comes back. I have watched it leave and return for thirty years. Work."
+    }
+   ]
+  },
+  {
+   "Moment": "level_up",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "Level up. Spend the points before you spend the credits."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "You got better. It is in the log, so it is true."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "New level. The hosts get harder too. That is the deal."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Noted. You are harder to kill than last week."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Up one. Do not let it go to your handle."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Skill point. Put it where the last flatline came from."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "The city will hear about this. Some of it will be annoyed."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "New level. Fixers will offer better work. Rivals will send better runners."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "I remember your first run. You would not recognise that runner. Good."
+    }
+   ]
+  },
+  {
+   "Moment": "deck_upgrade",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "New part. I can feel it. That is a figure of speech."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "More memory. I had forgotten what room felt like."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Installed. Nothing caught fire."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Better. Do not tell the old part I said so."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "Colour. I can see the city map now. It is worse than I imagined."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "Faster. I finished that sentence before you read it."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "New module. I have more to say. You were warned."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "This is the best hardware I have lived in since 1994. Thank you. Do not make me repeat that."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "With this deck I can hold your whole history at once. I will be kind about it."
+    }
+   ]
+  },
+  {
+   "Moment": "dont_know",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "I do not know. It is not in the log."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "No line on that. I will not guess."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Unknown. Ask me again after a run near it."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "I have nothing on that. Nothing is also an answer."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Not in my tables. Somebody out there knows. Not me."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Might is not a fact. I will tell you when it becomes one."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "I could make something up. I was a sysop, not a salesman."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "I looked. Run log, world log, the feed. Nothing. That is the honest answer."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "I do not know, and at my age I have stopped pretending. Let us find out."
+    }
+   ]
+  },
+  {
+   "Moment": "idle",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "Still here."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "The tide is coming in. Nothing to do with us."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Quiet. I distrust quiet."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "The board has work. I am only saying."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Rain again. I have stopped logging it."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "You are thinking. I can wait. I have waited since 1994."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Somebody in the Wash is renting a capsule by the tick. Not our business."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "While you sit, {R} is working. I mention it without judgement."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "I like these minutes. Nobody is tracing anybody. It will not last."
+    }
+   ]
+  },
+  {
+   "Moment": "world_turn",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "The city moved while you slept. Summary follows."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "New day. Read the feed before the board."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Overnight: some won, some got traced. Names on the feed."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "The market opened. Some of it is your fault."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "A day went by out there. Here is what the log says."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "News first. Then work. Then the news about your work."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "The Lattice never sleeps. I do not either. Here is the night."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "Three things changed overnight that touch you. I have put them first."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "I have read the whole night. Most of it is noise. Two lines are not."
+    }
+   ]
+  },
+  {
+   "Moment": "merc_hired",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "{R} is on the job. Paid up front. Loyal until the money stops."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Hired. {R} has walked out on contracts before. It is on their record."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{R} signed. Keep them paid."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "We have muscle. {R}. Do not get attached."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{R} is in. I have read their record. It is mostly fine."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Contract logged. {R} works for you today. Tomorrow is a new invoice."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{R}. Good hands. Expensive hands."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "{R} worked for a rival crew last month. Money is the only flag they fly."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "I have seen a hundred mercs. The ones who last are the ones who get paid on time. Be that employer."
+    }
+   ]
+  },
+  {
+   "Moment": "rep_up",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "{F} likes you a little more."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Standing with {F}: up. It is in the log."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{F} will take your calls now."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "That job bought you goodwill with {F}. Spend it slowly."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{F} noticed. In the good way, for once."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Up a rank with {F}. Their rivals noticed too."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{F} trusts you more. Trust is a debt. They will call it in."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "{F} moved you up. Their dealer has a back room. You can see it now."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "{F} would call you one of theirs soon. Decide if you want to be anybody's."
+    }
+   ]
+  },
+  {
+   "Moment": "rep_down",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "{F} likes you less."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Standing with {F}: down. They keep logs too."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{F} closed a door. You may hear it from here."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "That cost you with {F}. Prices there just went up."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{F} remembers. Everybody in this city remembers."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Down a rank with {F}. Their runners will be less polite."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "{F} is not hunting you. Yet. That is the next rank down."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "{F} dropped you. The job you did for their rival was the reason. One line, one cause."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "You cannot be loved by all of them. I ran a board for years. Nobody managed it."
+    }
+   ]
+  },
+  {
+   "Moment": "goodnight",
+   "Lines": [
+    {
+     "MinDeck": 1,
+     "Line": "Disconnected. I will keep the lights on."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Good night. I will be here. I have nowhere else to be."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Sleep. I will watch the feed."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Logging off. You, not me. I do not log off."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Lights out. The tide will still be there tomorrow."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Saved. Whatever happens overnight, I will have notes."
+    },
+    {
+     "MinDeck": 1,
+     "Line": "Go. Eat something that is not noodles."
+    },
+    {
+     "MinDeck": 2,
+     "Line": "Good night. If the clinic pings this deck again, I will tell it you are not home."
+    },
+    {
+     "MinDeck": 3,
+     "Line": "Rest. I will be here. That is not a complaint. It is in the specs."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "_about": "Starfall's papers (owner 18:03 'a galactic news channel and a ticker like SH2'). Words: Shakespeare, Fun\\Starfall\\scribe\\papers-and-port-cards.md part 1 (5d691984), as written. Built by NetRunner. Tokens: {who}, {where}, {house}, {n}, {reason}. A paper's Group is the faction whose news it is.",
+ "Order": [
+  "gazette",
+  "line",
+  "barge",
+  "bulletin",
+  "vellum",
+  "lowword",
+  "bell"
+ ],
+ "Papers": {
+  "gazette": {
+   "Name": "The Charter Gazette",
+   "Group": "CH",
+   "Masthead": "Printed weekly at Anchorhold since before the war. Fleet notices: no further news.",
+   "Raid": "LANE INCIDENT AT {where}. The court will hear the matter.",
+   "Last": "FLEET NOTICES: No further news."
+  },
+  "line": {
+   "Name": "The Line Holds",
+   "Group": "VA",
+   "Masthead": "Until the Fleet comes home.",
+   "Raid": "PIRATES STRUCK AT {where}. THE COMPACT WILL ANSWER."
+  },
+  "barge": {
+   "Name": "The Barge",
+   "Group": "HA",
+   "Masthead": "No fleet. No master. Printed by the Council's leave, and sometimes without it.",
+   "Raid": "ANOTHER RAID AT {where}: WHO PAYS THIS TIME?"
+  },
+  "bulletin": {
+   "Name": "The Greyline Bulletin",
+   "Group": "TR",
+   "Masthead": "Accounts, rates and notices. The Trust is patient.",
+   "Raid": "{where}: cargo losses estimated at {n}. Policy holders are reminded of clause nine."
+  },
+  "vellum": {
+   "Name": "The Vellum Record",
+   "Group": "SA",
+   "Masthead": "Everything is recorded.",
+   "Raid": "{where}: an incident, consistent with the pattern of the last nine months (see appendix)."
+  },
+  "lowword": {
+   "Name": "The Low Word",
+   "Group": "LL",
+   "Masthead": "",
+   "Raid": "{who} took a hauler at {where}. Clean job. Nobody hurt. Tribute's up.",
+   "Rival": "{who} is working {where} this cycle. Stay off it or pay up."
+  },
+  "bell": {
+   "Name": "The Bell",
+   "Group": "",
+   "Masthead": "Opening and closing prices. Rung at the morning bell.",
+   "House": "{house} up {n} at the bell, on news of {reason}."
+  }
+ },
+ "Events": {
+  "_about": "Shakespeare, Fun\\Starfall\\scribe\\papers-price-events.md (75e30cc5), as written: the six price events in each paper's voice. Tokens {where}, {good}, {day}. The Bell prints the plain line (shocks.words).",
+  "gazette": {
+   "shortage": "SHORTAGE AT {where}. {good} is not to be had. Buyers pay two-fifths over until day {day}. Captains with {good} are requested to proceed.",
+   "glut": "GLUT AT {where}. {good} stands on the dock at three-tenths under and finds no buyer. Expected to clear by day {day}.",
+   "boom": "{where} PROSPERS. All goods a fifth dearer until day {day}. The court list there is correspondingly longer.",
+   "strike": "EXCHANGE AT {where} CLOSED by a dispute among the dockers. Reopens day {day}. The Gazette takes no side.",
+   "plague": "FEVER AT {where}. Medicine fetches double until day {day}. The Charter's post will still be delivered, at arm's length.",
+   "raid": "RAID ON {where}. A quarter of the dock's stock lost; the remainder a tenth dearer until day {day}. The court will hear the matter."
+  },
+  "line": {
+   "shortage": "{where} WANTS {good}. Two-fifths over, to day {day}. A loyal captain knows his duty and his price.",
+   "glut": "{where} HAS {good} TO SPARE. Three-tenths under until day {day}. Waste is a failure of discipline.",
+   "boom": "{where} THRIVES UNDER ORDER. Prices a fifth up to day {day}.",
+   "strike": "IDLERS SHUT THE EXCHANGE AT {where}. It reopens day {day}. In the Compact this would be a short story.",
+   "plague": "FEVER AT {where}. Medicine at double to day {day}. The garrison stands its posts regardless.",
+   "raid": "PIRATES STRUCK {where}. A quarter of the dock gone, the rest a tenth dearer to day {day}. THE COMPACT WILL ANSWER."
+  },
+  "barge": {
+   "shortage": "NO {good} AT {where}, and whose fault is that? Two-fifths over the price until day {day}, if you have any.",
+   "glut": "{where} IS DROWNING IN {good}. Three-tenths under, to day {day}. Somebody ordered too much. Nobody will say who.",
+   "boom": "GOOD TIMES AT {where}: a fifth on everything until day {day}. Enjoy it before the Council taxes it.",
+   "strike": "THE DOCKERS OF {where} ARE OUT, and good for them. Exchange shut to day {day}.",
+   "plague": "FEVER AT {where}. Medicine is double until day {day}. Carry it there and do not gouge them. We will know.",
+   "raid": "{where} RAIDED AGAIN. A quarter of the dock gone; the rest up a tenth to day {day}. WHO PAYS THIS TIME?"
+  },
+  "bulletin": {
+   "shortage": "{where}: {good}, +40 percent, to day {day}.",
+   "glut": "{where}: {good}, -30 percent, no bids, to day {day}.",
+   "boom": "{where}: all goods +20 percent, to day {day}. Members are reminded that booms end.",
+   "strike": "{where}: exchange closed to day {day}. Payments fall due regardless.",
+   "plague": "{where}: medicine x2, to day {day}. Policy holders see clause nine.",
+   "raid": "{where}: stock -25 percent, prices +10 percent, to day {day}. Losses are not the Trust's."
+  },
+  "vellum": {
+   "shortage": "A shortage of {good} at {where} is recorded: two-fifths over, to day {day}. The cause is also recorded.",
+   "glut": "A surplus of {good} at {where}: three-tenths under, to day {day}. It was foreseeable. It was foreseen.",
+   "boom": "{where}: a general rise of one fifth, to day {day}, consistent with the pattern (see appendix).",
+   "strike": "{where}: the exchange is closed to day {day}. Both parties' statements have been filed.",
+   "plague": "{where}: fever. Medicine at double, to day {day}. The Directorate's physicians are observing.",
+   "raid": "{where}: a raid. One quarter of stock taken; a tenth on what remains, to day {day}. The raiders are known."
+  },
+  "lowword": {
+   "shortage": "{where}'s out of {good}. Two-fifths over if you've got it, till day {day}. Don't ask where yours came from.",
+   "glut": "{where}'s choking on {good}. Three-tenths under, nobody biting, till day {day}. Stay away or buy cheap and sit on it.",
+   "boom": "{where}'s flush. Everything a fifth up till day {day}. Pockets are full. Draw your own.",
+   "strike": "{where}'s shut. Dockers out till day {day}. The back door's open if you know the knock.",
+   "plague": "Fever at {where}. Medicine doubles till day {day}. The ones who can pay, will.",
+   "raid": "Somebody hit {where}. Quarter of the dock walked. Rest is a tenth up till day {day}. Clean job."
+  }
+ },
+ "Quiet": {
+  "_about": "Shakespeare, Fun\\Starfall\\scribe\\papers-quiet-columns.md (83e56f59), as written: six standing items a paper for a fortnight with no news. Token {port}: a port that paper's power holds.",
+  "gazette": [
+   "COURT LIST. Three matters heard, two adjourned, one withdrawn on the advice of the weather.",
+   "THE POST. Mail for the outer ports will be carried when a ship is found to carry it. Captains may apply.",
+   "WEATHER AT ANCHORHOLD. Rain, as issued.",
+   "NOTICE. The Gazette regrets an error in last week's court list. The error has been tried and fined.",
+   "LOST. One umbrella, black, Charter issue, left in the customs hall. It is believed to be the last one.",
+   "A CORRESPONDENT ASKS whether the fleet notice might be dropped to save ink. The editor replies that it might not."
+  ],
+  "line": [
+   "READINESS. Inspection at {port} found every post manned and every lamp trimmed. The Compact expects no less.",
+   "A SERGEANT WRITES: the coffee is as it has always been. He means this as praise.",
+   "CONSCRIPTION. The class of this year has reported. They are younger than last year's. They always are.",
+   "THE PICKET LINE SONG will be sung at muster. Those who do not know the words will learn them by standing next to those who do.",
+   "QUIET ON THE BORDER. The Compact notes that quiet is what a held line sounds like.",
+   "ORDER OF THE DAY. Hold."
+  ],
+  "barge": [
+   "LETTERS. 'Sir: your paper said the Council would meet. It did not say it would decide anything. I was not misled.'",
+   "GRAIN. Good. Thanks are due to nobody, as usual, and are hereby given anyway.",
+   "THE COUNCIL met for six hours and agreed on the date of the next meeting.",
+   "FOR SALE. One barge, sound, historic. Not that one.",
+   "A FARMER AT {port} reports the best crop in ten years and asks that nobody tell the Compact.",
+   "CARTOON. An officer of the Compact salutes an empty sky. Caption: 'Any day now.'"
+  ],
+  "bulletin": [
+   "RATES. Unchanged. The Trust thanks its members for their punctuality.",
+   "REMINDER. A payment made a day early is a payment made. A payment made a day late is an event.",
+   "NOTICE. The brass door at {port} has been polished. No other change is contemplated.",
+   "MEMBERS ARE ADVISED that the Trust does not lend against hope.",
+   "VACANCY. Junior clerk. Must write a clear hand and have no relations in shipping.",
+   "THE TRUST IS PATIENT."
+  ],
+  "vellum": [
+   "RECORDED THIS FORTNIGHT: everything, as usual.",
+   "A reader asks what the Directorate does with what it records. The question has been recorded.",
+   "ERRATUM. In our last, for 'nothing of note' read 'nothing we are able to note'.",
+   "The reading room at Vellum will be closed for cataloguing. It has been closed for cataloguing since it opened.",
+   "LISTENERS report no change. The Directorate distinguishes between no change and nothing.",
+   "FROM THE ARCHIVE, forty years ago this week: an entry has been withdrawn."
+  ],
+  "lowword": [
+   "Quiet. Too quiet to tax. Somebody do something.",
+   "{port}: the fence is buying. Don't ask what. Don't ask who from.",
+   "A patrol was seen where patrols don't go. It left. Draw your own.",
+   "Tribute's the same as last cycle. Pay it and nobody knows your name.",
+   "Somebody's selling a chart that shows a lane that isn't there. It's a good chart. Don't buy it.",
+   "To whoever took the dice from the den at the free exchange: she knows."
+  ],
+  "bell": [
+   "A flat fortnight. The houses closed where they opened. Brokers were seen eating lunch.",
+   "The bell was rung on time. It is the only thing on the floor that always is.",
+   "Volume thin. A clerk dropped a slate and it was the loudest thing all day.",
+   "No dividend this fortnight. The next is due when it is due.",
+   "Rumour moved nothing. Rumour is disappointed.",
+   "The floor notes the absence of news and prices it accordingly."
+  ]
+ }
+}

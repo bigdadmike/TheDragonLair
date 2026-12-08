@@ -1,0 +1,142 @@
+[
+ {
+  "Id": "first-blood",
+  "Name": "First Paycheck",
+  "Text": "Finish your first job."
+ },
+ {
+  "Id": "reboot",
+  "Name": "Have You Tried Turning It Off And On Again",
+  "Text": "The traditional remedy."
+ },
+ {
+  "Id": "rtfm",
+  "Name": "RTFM",
+  "Text": "Read a manual page."
+ },
+ {
+  "Id": "friday",
+  "Name": "Friday Deploy",
+  "Text": "Shipped on a Friday. Nothing broke. Probably."
+ },
+ {
+  "Id": "clean-ten",
+  "Name": "Ghost",
+  "Text": "Finish a job without raising the alarm."
+ },
+ {
+  "Id": "flatline",
+  "Name": "Continuity Customer",
+  "Text": "Wake up in the clinic."
+ },
+ {
+  "Id": "sudo",
+  "Name": "Nice Try",
+  "Text": "Typed sudo in someone else's system."
+ },
+ {
+  "Id": "tier3",
+  "Name": "Not A Tier 1 Anymore",
+  "Text": "Clear a tier 3 system."
+ },
+ {
+  "Id": "ending",
+  "Name": "Split Horizon",
+  "Text": "Reach an ending."
+ },
+ {
+  "Id": "uptime",
+  "Name": "99.9 Percent",
+  "Text": "Ten days alive without a flatline."
+ },
+ {
+  "Id": "rich",
+  "Name": "Liquidity Event",
+  "Text": "Hold 10,000 credits."
+ },
+ {
+  "Id": "puzzle-box",
+  "Name": "Puzzle Box",
+  "Text": "Break ICE with every puzzle: circuit, breach, wave, minefield and code."
+ },
+ {
+  "Id": "defuser",
+  "Name": "Cut The Green Wire",
+  "Text": "Disarm a tripwire."
+ },
+ {
+  "Id": "first-light",
+  "Name": "First Light",
+  "Text": "Finish Auntie Volt's tutorial."
+ },
+ {
+  "Id": "legendary",
+  "Name": "Legendary",
+  "Text": "Earn a Legendary rating on the contract board."
+ },
+ {
+  "Id": "master-class",
+  "Name": "Master Class",
+  "Text": "Finish a job on Master difficulty."
+ },
+ {
+  "Id": "top-of-the-board",
+  "Name": "Top Of The Board",
+  "Text": "Reach level 20."
+ },
+ {
+  "Id": "smooth-talker",
+  "Name": "Smooth Talker",
+  "Text": "Talk past a desk on the first try."
+ },
+ {
+  "Id": "wheelman",
+  "Name": "Wheelman",
+  "Text": "A clean getaway: nobody followed you home."
+ },
+ {
+  "Id": "door-held",
+  "Name": "Hold The Door",
+  "Text": "Clear the stairwell while your decker was under."
+ },
+ {
+  "Id": "the-crew",
+  "Name": "The Crew",
+  "Text": "Finish a crew job."
+ },
+ {
+  "Id": "heist",
+  "Name": "The Big One",
+  "Text": "Finish a heist: all five roles on one job."
+ },
+ {
+  "Id": "stepped-in",
+  "Name": "I'll Do It Myself",
+  "Text": "Take over a crew member's part mid-job."
+ },
+ {
+  "Id": "role-gun",
+  "Name": "Gun For Hire",
+  "Text": "Finish a job as a Gun."
+ },
+ {
+  "Id": "role-mage",
+  "Name": "Hedge Witch",
+  "Text": "Finish a job as a Mage."
+ },
+ {
+  "Id": "role-face",
+  "Name": "The Face",
+  "Text": "Finish a job as a Face."
+ },
+ {
+  "Id": "role-rigger",
+  "Name": "Wheels",
+  "Text": "Finish a job as a Rigger."
+ },
+ {
+  "Id": "every-hat",
+  "Name": "Every Hat",
+  "Text": "Finish a job in all five roles with one runner (Settings > Your role)."
+ }
+]

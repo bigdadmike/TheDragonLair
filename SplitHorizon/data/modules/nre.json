@@ -1,0 +1,236 @@
+{
+ "Prefix": "nre",
+ "Title": "Sign Language",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "nre-c1-s01",
+   "Act": 0,
+   "Module": "nre",
+   "Title": "The sign that lies",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "The big sign over the Row's east end shows the tide height. People set their sandbags by it.",
+    "For a week it has read a hand lower than the water.",
+    "A Port Authority clerk, off duty, out of uniform, buys you a drink she cannot afford.",
+    "CLERK> It is not broken. Somebody pays to have it read low.",
+    "CLERK> I cannot prove it and I cannot fix it. You can do one of those."
+   ],
+   "Choices": [
+    {
+     "Text": "Find who pays.",
+     "Next": "nre-c1-s02",
+     "Effects": {
+      "flags": [
+       "nre-prove"
+      ]
+     }
+    },
+    {
+     "Text": "Just fix the sign.",
+     "Next": "nre-c1-s02",
+     "Effects": {
+      "flags": [
+       "nre-fix"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 19
+  },
+  {
+   "Id": "nre-c1-s02",
+   "Act": 0,
+   "Module": "nre",
+   "Title": "Who owns a number",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The sign is an advertising host. The tide reading is sold as a slot like any other."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "nre-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 31
+  },
+  {
+   "Id": "nre-c1-s03",
+   "Act": 0,
+   "Module": "nre",
+   "Title": "The slot",
+   "Chapter": 0,
+   "Trigger": "flag:nre-source",
+   "Text": [
+    "The tide slot is rented by an insurer's agent.",
+    "Flood claims on the Row are denied when the sign read 'safe'. The sign has read safe for a week."
+   ],
+   "Choices": [
+    {
+     "Text": "Give the clerk the proof.",
+     "Next": "",
+     "Effects": {
+      "rep": {
+       "authority": 8,
+       "halvorsen": -4
+      },
+      "flags": [
+       "nre-true"
+      ]
+     }
+    },
+    {
+     "Text": "Point the sign at the real gauge and say nothing.",
+     "Next": "",
+     "Effects": {
+      "humanity": 3,
+      "rep": {
+       "authority": 3
+      },
+      "flags": [
+       "nre-true"
+      ]
+     }
+    },
+    {
+     "Text": "Sell the agent your silence.",
+     "Next": "",
+     "Effects": {
+      "credits": 700,
+      "humanity": -5,
+      "rep": {
+       "authority": -6
+      },
+      "flags": [
+       "nre-sold"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 36
+  },
+  {
+   "Id": "nre-c1-s04",
+   "Act": 0,
+   "Module": "nre",
+   "Title": "High water",
+   "Chapter": 0,
+   "Trigger": "flag:nre-true",
+   "Text": [
+    "The next spring tide comes in on a Thursday.",
+    "The sign reads true. The Row is sandbagged by dusk."
+   ],
+   "Choices": [
+    {
+     "Text": "Watch the water.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "nre-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 46
+  },
+  {
+   "Id": "nre-c1-s05",
+   "Act": 0,
+   "Module": "nre",
+   "Title": "High water, safe",
+   "Chapter": 0,
+   "Trigger": "flag:nre-sold",
+   "Text": [
+    "The next spring tide comes in on a Thursday.",
+    "The sign reads safe. The Vendor's stall is a hand deep by nine."
+   ],
+   "Choices": [
+    {
+     "Text": "Watch the water.",
+     "Next": "",
+     "Effects": {
+      "flags": [
+       "nre-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 54
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "nre-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Barrier phantom",
+    "Sentry logic"
+   ],
+   "Objective": "read the sign's feed source",
+   "Fail": {
+    "heat": 1
+   },
+   "Reward": {
+    "flags": [
+     "nre-source"
+    ]
+   },
+   "Note": "an advertising host. The tide reading is sold as a slot like any other.",
+   "Scene": "nre-c1-s02",
+   "Line": 34
+  }
+ ],
+ "Placeholders": [
+  {
+   "Kind": "NPC",
+   "Text": "Mama Ozu | short, about money, remembers everything | commons",
+   "Line": 10
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Old Teru | never smiles, counts twice | washline",
+   "Line": 11
+  },
+  {
+   "Kind": "NPC",
+   "Text": "the Vendor | feeds everyone, tells nobody | washline",
+   "Line": 12
+  },
+  {
+   "Kind": "NPC",
+   "Text": "Razor Ichi | polite, expensive, loyal to the invoice | commons",
+   "Line": 13
+  }
+ ],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

@@ -1,0 +1,30 @@
+{
+ "_about": "THE TECH TREE, from Gandor's GM-DESIGN section 3.3 (2026-12-02 14:02; sim research\\sim_tech.py). Doc typed it in for SF-36 while Dexter is on the overlays; Dexter owns this file from here. Names and lines are placeholders until Shakespeare's.",
+ "Where": ["research"],
+ "OrreryOnly": ["dish"],
+ "ComputersPerLevel": 10, "ScientistPct": 20, "ScholarRank": 3, "Floor": 50,
+ "Nodes": [
+  {"Id": "racks",   "Branch": "ship",    "Tier": 1, "Cost": 15000,  "Days": 14, "Name": "Cargo racks",        "Does": "+1 lot of hold."},
+  {"Id": "drill",   "Branch": "ship",    "Tier": 1, "Cost": 15000,  "Days": 14, "Name": "Drill and refinery", "Does": "mine ore at rocks and belts, 2 days a try; it takes a lot of the hold.", "Src": "Gandor RULINGS 18:20 1 / 19:00; NetRunner"},
+  {"Id": "scoops",  "Branch": "ship",    "Tier": 1, "Cost": 12000,  "Days": 14, "Name": "Fuel scoops",        "Does": "skim a gas giant with no roll."},
+  {"Id": "autopilot", "Branch": "ship", "Tier": 1, "Cost": 10000, "Days": 14, "Name": "Autopilot II", "Does": "the autopilot flies up to four spans (every ship flies two).", "Stand_in": "Doc SF-39; Gandor to rule"},
+  {"Id": "mast",    "Branch": "ship",    "Tier": 2, "Cost": 30000,  "Days": 28, "Name": "Sensor mast",        "Does": "a port's stock seen from orbit: its prices go in the Ledger as you arrive."},
+  {"Id": "quiet",   "Branch": "ship",    "Tier": 2, "Cost": 30000,  "Days": 28, "Name": "Quiet running",      "Does": "arrival events halved."},
+  {"Id": "fire",    "Branch": "ship",    "Tier": 2, "Cost": 35000,  "Days": 28, "Name": "Fire control",       "Does": "+1 to every turret's shot."},
+  {"Id": "autopilot2", "Branch": "ship", "Tier": 2, "Cost": 25000, "Days": 28, "Name": "Autopilot III", "Does": "the autopilot flies up to six spans.", "Needs": "autopilot", "Stand_in": "Doc SF-39; Gandor to rule"},
+  {"Id": "drive",   "Branch": "ship",    "Tier": 3, "Cost": 80000,  "Days": 56, "Name": "Drive tuning",       "Does": "span +1, to the hull's best."},
+  {"Id": "lattice", "Branch": "ship",    "Tier": 3, "Cost": 70000,  "Days": 56, "Name": "Shield lattice",     "Does": "+1 shield, to the hull's best."},
+  {"Id": "racks2",  "Branch": "ship",    "Tier": 3, "Cost": 60000,  "Days": 42, "Name": "Racks II",           "Does": "+2 lots of hold."},
+  {"Id": "cold",    "Branch": "outpost", "Tier": 1, "Cost": 10000,  "Days": 14, "Name": "Cold store",         "Does": "the pile and the depot never spoil."},
+  {"Id": "pad",     "Branch": "outpost", "Tier": 1, "Cost": 20000,  "Days": 28, "Name": "Pad and exchange",   "Does": "opens outpost level 2: passing traders buy from your pile."},
+  {"Id": "battery", "Branch": "outpost", "Tier": 2, "Cost": 40000,  "Days": 28, "Name": "Battery",            "Does": "opens outpost level 3: guns; raids to a quarter."},
+  {"Id": "shop",    "Branch": "outpost", "Tier": 2, "Cost": 40000,  "Days": 42, "Name": "Machine shop",       "Does": "at level 3, two lots of ore into one of machinery."},
+  {"Id": "halls",   "Branch": "outpost", "Tier": 2, "Cost": 30000,  "Days": 28, "Name": "Settler halls",      "Does": "settler cap x1.5."},
+  {"Id": "berth",   "Branch": "outpost", "Tier": 3, "Cost": 70000,  "Days": 56, "Name": "Yard berth",         "Does": "opens outpost level 4: fuel at cost, repairs, a free berth."},
+  {"Id": "dish",    "Branch": "outpost", "Tier": 3, "Cost": 90000,  "Days": 56, "Name": "The listening dish", "Does": "opens outpost level 5; researched only at Orrery."},
+  {"Id": "network", "Branch": "trade",   "Tier": 1, "Cost": 20000,  "Days": 28, "Name": "Broker's network",   "Does": "the Ledger keeps fresh prices for ports within reach 2 you saw in the last 14 days."},
+  {"Id": "futures", "Branch": "trade",   "Tier": 2, "Cost": 45000,  "Days": 42, "Name": "Futures",            "Does": "book a sale at today's price for delivery inside 14 days.", "Later": true},
+  {"Id": "second",  "Branch": "trade",   "Tier": 2, "Cost": 60000,  "Days": 56, "Name": "A second outpost",   "Does": "a second claim.", "Later": true},
+  {"Id": "house",   "Branch": "trade",   "Tier": 3, "Cost": 100000, "Days": 56, "Name": "The Trading House",  "Does": "a second research slot, and a factor who sells your pile at a hub.", "Later": true}
+ ]
+}

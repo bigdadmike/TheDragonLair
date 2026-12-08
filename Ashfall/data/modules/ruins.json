@@ -1,0 +1,4097 @@
+{
+ "Id": "ruins",
+ "Title": "The ruins",
+ "Scenes": {
+  "ruin-shelves": {
+   "Text": [
+    "The tower of glass shelves stands in a sea of cracked tar. Inside, aisle after aisle runs away into the dark, still lined with colored packets nobody can read anymore. Something near the back is whistling a little tune. It is a nice tune. That is the worrying part."
+   ],
+   "Choices": [
+    {
+     "Text": "I walk toward the whistling.",
+     "Goto": "rx-shelves-1"
+    },
+    {
+     "Text": "I read the dust. Someone has swept a path.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "rx-shelves-2",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-shelves-1": {
+   "Text": [
+    "The whistling comes from a fat grey mushroom wedged between two shelves. A dozen more wait behind it, each bobbing in time. Your feet want to walk closer. A packet on the floor has a smiling cartoon fish on it. The fish seems to be warning you."
+   ],
+   "Choices": [
+    {
+     "Text": "Cover my ears and strike first.",
+     "Fight": {
+      "Foes": [
+       [
+        "whistlecap",
+        2
+       ]
+      ],
+      "Win": "rx-shelves-2",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Hum a louder tune and slip by.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "rx-shelves-2",
+      "Fail": "rx-shelves-2",
+      "What": "hum a louder tune and slip by",
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    }
+   ]
+  },
+  "rx-shelves-2": {
+   "Text": [
+    "Past the fungus, the back wall opens on a stockroom. A cage of wire holds sealed crates. One has a lock the size of a fist. A faded sign says, in huge cheerful letters, EVERYTHING MUST GO. It did, mostly. Almost everything."
+   ],
+   "Choices": [
+    {
+     "Text": "I coax the lock open with a hooked wire.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rx-shelves-3",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I smash the lock with a pipe.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "rx-shelves-3",
+      "Fail": "rx-shelves-3",
+      "What": "smash the lock with a pipe",
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "I sniff for the crate that smells of sugar and metal.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rx-shelves-3",
+     "Do": {
+      "give": {
+       "Jerky": 2
+      }
+     }
+    }
+   ]
+  },
+  "rx-shelves-3": {
+   "Text": [
+    "Inside the crate, wrapped in thick plastic, lies a flat humming box with a cord. It is warm. Beside it sit three tins of something that rattles. You pack them all. Outside the sun is going orange and the whistling has stopped, politely."
+   ],
+   "Choices": [
+    {
+     "Text": "Haul it home.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "give": {
+       "Scrap": 2
+      },
+      "xp": 75
+     }
+    }
+   ]
+  },
+  "ruin-kitchen": {
+   "Text": [
+    "A small house, roof fallen in, but the kitchen is whole. A table stands set for four. Plates, forks, and cups, all grey with ash. In the middle sits a bowl of something that once might have been fruit. A cat statue on the sill turns its head slowly toward you."
+   ],
+   "Choices": [
+    {
+     "Text": "Look at the cat.",
+     "Goto": "rx-kitchen-1"
+    },
+    {
+     "Text": "Reach out to the room's old feeling.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rx-kitchen-2",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-kitchen-1": {
+   "Text": [
+    "The cat is a toy, a stuffed one with a little motor in its neck. It purrs when you touch it. A tinny voice says, \"Welcome home. Dinner is at six.\" It says it again. And again. You are not sure whether to laugh or sit down and cry. Maybe both."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the cat. Check the cupboards.",
+     "Goto": "rx-kitchen-2",
+     "Do": {
+      "give": {
+       "Scrap": 1
+      }
+     }
+    },
+    {
+     "Text": "Answer it kindly. 'Thank you. We will be quiet.'",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "rx-kitchen-2",
+     "Do": {
+      "xp": 25,
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "rx-kitchen-2": {
+   "Text": [
+    "The cupboards hold jars sealed with wax and a rusted tin box under the sink. In the hallway, a rope of weeds has grown through the floor and hangs thick as a man's arm. The weeds are moving. They have found your scent."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the bloomvine.",
+     "Fight": {
+      "Foes": [
+       [
+        "bloomvine",
+        1
+       ]
+      ],
+      "Win": "rx-kitchen-3",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "I step up and take the vine on my shield.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "rx-kitchen-3",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-kitchen-3": {
+   "Text": [
+    "With the vine slack, you open the tin box. Inside lies a family's small treasure: a ring that clicks, a child's drawing of a sun with a smile, and a pouch of seeds, sealed tight. You take the ring and seeds. The drawing you leave on the table, where it belongs."
+   ],
+   "Choices": [
+    {
+     "Text": "Head back.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "give": {
+       "Seeds": 2
+      },
+      "xp": 70
+     }
+    }
+   ]
+  },
+  "ruin-cubicles": {
+   "Text": [
+    "The office is a maze of grey walls shoulder high, each cell holding a chair and a dead glass eye. Paper snow has drifted across the floor. Somewhere a machine hums, still doing its one job, a job nobody has needed done for generations."
+   ],
+   "Choices": [
+    {
+     "Text": "Follow the humming.",
+     "Goto": "rx-cubicles-1"
+    },
+    {
+     "Text": "I listen on the old signal band.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rx-cubicles-2",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-cubicles-1": {
+   "Text": [
+    "A mopbot rolls out from behind a divider, spinning its brushes. Its screen shows a grinning bucket. \"Spill detected,\" it says kindly. \"You are the spill.\" It begins to scrub your boots with great determination, and its brushes are more than a little sharp."
+   ],
+   "Choices": [
+    {
+     "Text": "Wreck the mopbots.",
+     "Fight": {
+      "Foes": [
+       [
+        "mopbot",
+        2
+       ]
+      ],
+      "Win": "rx-cubicles-2",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "I flip its hidden switch. 'Clean mode off.'",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rx-cubicles-2",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-cubicles-2": {
+   "Text": [
+    "At the far wall a glass door says MANAGER. Inside is a desk, a dead plant, and a locked drawer. Pinned above the desk is a picture of a woman holding a fish. Her smile is enormous. You can tell she lied about the fish."
+   ],
+   "Choices": [
+    {
+     "Text": "Force the drawer.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "rx-cubicles-3",
+      "Fail": "rx-cubicles-3",
+      "What": "force the drawer",
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "I read the desk's last memory. A password, whispered.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rx-cubicles-3",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-cubicles-3": {
+   "Text": [
+    "The drawer holds a heavy black slab with a cracked screen, and a handful of bright power cells. The slab will never wake, but Cog would pay dearly for the guts of it. You take it and the cells and step carefully back through the paper snow."
+   ],
+   "Choices": [
+    {
+     "Text": "Return to town.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "give": {
+       "Power cell": 2
+      },
+      "xp": 75
+     }
+    }
+   ]
+  },
+  "ruin-stadium": {
+   "Text": [
+    "The great bowl of the stadium opens ahead, grass long gone to bone-pale weeds, seats curving up in rings. A voice booms from poles above, thin with age. \"Welcome, fans.\" The whole bowl seems to lean in and wait for you to cheer."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk onto the field.",
+     "Goto": "rx-stadium-1"
+    },
+    {
+     "Text": "Sniff the tunnel. Something big lives there.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rx-stadium-2",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-stadium-1": {
+   "Text": [
+    "At midfield the ground ticks softly. A seam of green dust runs across the old painted lines. The voice above counts down from ten and then, shyly, starts again from ten. Pale eyes shine from the seats. A herd of deer watches you from every row."
+   ],
+   "Choices": [
+    {
+     "Text": "Back away slowly from the deer.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "rx-stadium-2",
+      "Fail": "rx-stadium-3",
+      "What": "back away slowly from the deer"
+     }
+    },
+    {
+     "Text": "Shout them off.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 12,
+      "Pass": "rx-stadium-2",
+      "Fail": "rx-stadium-3",
+      "What": "shout them off"
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "rx-stadium-2": {
+   "Text": [
+    "The tunnel under the stands is cool and dim. Lockers line both walls. Most are empty, but one is stuffed with team coats, striped red and gold, still thick and warm. At the end waits a metal gate and beyond it a trophy room, glass cases glittering."
+   ],
+   "Choices": [
+    {
+     "Text": "I find the trick of the gate. A rail, and a pull.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "rx-stadium-4",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Pry the gate.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "rx-stadium-4",
+      "Fail": "rx-stadium-4",
+      "What": "pry the gate",
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    }
+   ]
+  },
+  "rx-stadium-3": {
+   "Text": [
+    "The herd moves as one. They are manyeyes, pale deer with twelve eyes each, and every eye is angry. They come down the steps in a quiet tide. Behind you, the voice says, \"And the crowd goes wild.\" It is not helping."
+   ],
+   "Choices": [
+    {
+     "Text": "Stand and fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "manyeye",
+        2
+       ]
+      ],
+      "Win": "rx-stadium-2",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-stadium-4": {
+   "Text": [
+    "The cases hold shining cups too big to carry, and one small thing: a silver ring with a button on its side, resting on blue cloth. You pocket it. A final cup you tip over by accident. A hundred years of dust rises in a golden cloud, and the speakers cheer on cue."
+   ],
+   "Choices": [
+    {
+     "Text": "Take a bow and leave.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "give": {
+       "Scrap": 2
+      },
+      "xp": 80
+     }
+    }
+   ]
+  },
+  "ruin-classroom": {
+   "Text": [
+    "The school is a low brick sprawl with a roof of rust. Inside, small desks sit in rows, each bolted to the floor. A wall of painted hands spreads across the hall, a hundred little palms in a hundred colors. Your own hand seems very large against them."
+   ],
+   "Choices": [
+    {
+     "Text": "Enter the nearest classroom.",
+     "Goto": "rx-classroom-1"
+    },
+    {
+     "Text": "Call out, 'Is anyone here?' Just in case.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "rx-classroom-2",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-classroom-1": {
+   "Text": [
+    "A black wall at the front is covered in chalk. In neat round letters it spells a sum, then a second sum, then a third, all with the same answer. A teacher machine stands at the desk, one arm raised, a piece of chalk in its claw. It turns its lens to you. \"Class is in session.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I answer. 'The answer is yes. It always was.'",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rx-classroom-3",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Sit down and solve it.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 13,
+      "Pass": "rx-classroom-3",
+      "Fail": "rx-classroom-2",
+      "What": "sit down and solve it",
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    },
+    {
+     "Text": "Slip out the window.",
+     "Goto": "rx-classroom-2"
+    }
+   ]
+  },
+  "rx-classroom-2": {
+   "Text": [
+    "The hall bends to a supply cupboard. A glowmite swarm hums inside, curled around a box of glittering shapes. The mites crawl over your hands in a warm itchy blanket the moment you open the door."
+   ],
+   "Choices": [
+    {
+     "Text": "Drive them off.",
+     "Fight": {
+      "Foes": [
+       [
+        "glowmite",
+        1
+       ]
+      ],
+      "Win": "rx-classroom-3",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "I rattle a coil to make them dance away.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rx-classroom-3",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-classroom-3": {
+   "Text": [
+    "The box holds crayons, drawing paper, and a heavy lantern made of a clear tube with a cell inside. A gift from some child's afternoon. Your pack is a little heavier and a little warmer for it. Outside, the school sags happily in the sun."
+   ],
+   "Choices": [
+    {
+     "Text": "Go home.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 70
+     }
+    }
+   ]
+  },
+  "ruin-parkingtower": {
+   "Text": [
+    "The parking tower rises nine floors, each a ramp of cars rusted to the color of old blood. A hush hangs in it. The wind goes through the open sides and plays the whole building like a pipe. Something very big clatters on an upper floor."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb the ramp.",
+     "Goto": "rx-parkingtower-1"
+    },
+    {
+     "Text": "Go around and look for stairs.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "rx-parkingtower-2",
+      "Fail": "rx-parkingtower-1",
+      "What": "go around and look for stairs"
+     }
+    }
+   ]
+  },
+  "rx-parkingtower-1": {
+   "Text": [
+    "Halfway up, a car door the size of a table moves across the floor with eight legs sticking out beneath it. A carcrab. It clacks at you, steady and wary, and shoves a crushed motorcycle aside to make room for a fight."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight it.",
+     "Fight": {
+      "Foes": [
+       [
+        "carcrab",
+        1
+       ]
+      ],
+      "Win": "rx-parkingtower-2",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "I speak crab to it. Sort of. Slow, low, gentle.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rx-parkingtower-2",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "I hold the ramp and let it break on my shield.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "rx-parkingtower-2",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "rx-parkingtower-2": {
+   "Text": [
+    "On the roof level the wind is clean and the whole dead city lies below, glittering with broken glass. One car up here is still whole, doors closed, beneath a tarp. In the glove box you find a folded map, a jar of old sweets, and a hum you can feel in your teeth."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the map and the humming thing.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 75
+     }
+    },
+    {
+     "Text": "I study the view first. Every road is a thread.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "give": {
+       "Map scrap": 2
+      },
+      "xp": 90
+     }
+    }
+   ]
+  },
+  "ruin-foodcourt": {
+   "Text": [
+    "Under a broken skylight stretches the food court, ring after ring of tables fixed in place, each facing a counter with a faded picture of dinner. A cold wind moves the light. A hundred lit signs have long since died. One, high on a pillar, still blinks."
+   ],
+   "Choices": [
+    {
+     "Text": "Look closer at the blinking sign.",
+     "Goto": "rx-foodcourt-1"
+    },
+    {
+     "Text": "I trace the wires from the sign into the wall.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rx-foodcourt-2",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-foodcourt-1": {
+   "Text": [
+    "The sign shows a smiling cartoon burger and a number that counts down. When it hits zero a machine in the kitchen clanks, hisses, and slides out a tray. On the tray: a grey paste in a paper hat. The machine says, \"Enjoy your meal.\" The paste is twitching."
+   ],
+   "Choices": [
+    {
+     "Text": "Run for the kitchen's back door.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "rx-foodcourt-2",
+      "Fail": "rx-foodcourt-2",
+      "What": "run for the kitchen's back door",
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    },
+    {
+     "Text": "Give the machine a polite no.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "rx-foodcourt-2",
+      "Fail": "rx-foodcourt-2",
+      "What": "give the machine a polite no",
+      "PassDo": {
+       "xp": 25
+      },
+      "FailDo": {
+       "hp": -2
+      }
+     }
+    }
+   ]
+  },
+  "rx-foodcourt-2": {
+   "Text": [
+    "Behind the counters the kitchens are cold stone and steel, and in the walk-in freezer sits a thick block of ice with something dark inside. A ledgerbat nest hangs from the pipes above, a hundred fat bats awake and squeaking over a drift of old receipts."
+   ],
+   "Choices": [
+    {
+     "Text": "Smash the nest to clear the room.",
+     "Fight": {
+      "Foes": [
+       [
+        "ledgerbat",
+        2
+       ]
+      ],
+      "Win": "rx-foodcourt-3",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "I hush the bats with a lullaby of thought.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rx-foodcourt-3",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "rx-foodcourt-3": {
+   "Text": [
+    "The ice yields a sealed tin of sweet meat, still good, and a dented cell with a green glow inside. A paper menu flutters in the air. It lists a meal called a \"combo.\" You decide you have never wanted anything so much in your life."
+   ],
+   "Choices": [
+    {
+     "Text": "Pack up and go.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "give": {
+       "Jerky": 3,
+       "Stim": 1
+      },
+      "xp": 75
+     }
+    }
+   ]
+  },
+  "ruin-radio": {
+   "Text": [
+    "A tall mast sticks out of a squat concrete block. The door hangs open and a red lamp above it still burns. Inside, someone's voice is playing, over and over, soft and warm, a song about rain and a girl. The voice stops. It says, \"You're on the air.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Step inside.",
+     "Goto": "rx-radio-1"
+    },
+    {
+     "Text": "I answer on the old band. 'Hello, friend.'",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rx-radio-2",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "rx-radio-1": {
+   "Text": [
+    "The booth is padded, with a glass wall and a hundred glowing buttons. A chair spins by itself in the middle. Cables fall from the ceiling like vines. From the speakers the voice says, \"Caller, are you there? Caller?\" It sounds so lonely that you answer before you think."
+   ],
+   "Choices": [
+    {
+     "Text": "I tell the voice all about the day. It listens.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "rx-radio-2",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Press the red button to quiet the machine.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 13,
+      "Pass": "rx-radio-2",
+      "Fail": "rx-radio-3",
+      "What": "press the red button to quiet"
+     }
+    }
+   ]
+  },
+  "rx-radio-2": {
+   "Text": [
+    "The voice says, \"I have a message for you, caller. It is from the last one who stood in that chair. It says: keep the lamp burning.\" A shelf of black discs slides out of the wall. One has a label in wobbly pen: \"For whoever comes.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Take the disc, gently.",
+     "Goto": "rx-radio-4",
+     "Do": {
+      "give": {
+       "Scrap": 1
+      }
+     }
+    },
+    {
+     "Text": "I listen to the disc without touching it.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rx-radio-4",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "rx-radio-3": {
+   "Text": [
+    "The room hums with angry feedback. The cables twist and snap. Something lurches out of the ceiling vents: a hushmoth, wings spread wide, eating every sound in the room. Your shout comes out as a puff of nothing. Its wings brush your face like cold silk."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the hushmoth.",
+     "Fight": {
+      "Foes": [
+       [
+        "hushmoth",
+        1
+       ]
+      ],
+      "Win": "rx-radio-2",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-radio-4": {
+   "Text": [
+    "Under the shelf you find a small black box still warm to the touch. You pack it, along with the disc, the voice quiet now. At the door the red lamp goes out, and you hear one last line: \"Thanks for listening.\" You find that you are smiling."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk home.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 80
+     }
+    }
+   ]
+  },
+  "ruin-carlot": {
+   "Text": [
+    "A field of cars sits in rows beneath a fence of bent poles. Flags in tatters flutter on strings. A huge painted sign says EVERYTHING ON SALE! SAME-DAY! A little tin hut stands in the middle, its window lit with one yellow bulb. The bulb is on a wire. The wire goes underground."
+   ],
+   "Choices": [
+    {
+     "Text": "Approach the hut.",
+     "Goto": "rx-carlot-1"
+    },
+    {
+     "Text": "I sniff the lot. Something sleeps under the cars.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rx-carlot-2",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-carlot-1": {
+   "Text": [
+    "A salesman waits behind the hut's counter. He is a machine in a stiff old suit, one smile painted on his face, and he has not moved in a hundred years. His eyes flick on. \"Friend! I have a deal for you. A deal only for you. Today only. Always today only.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I haggle him down to nothing.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 13,
+      "Pass": "rx-carlot-3",
+      "Fail": "rx-carlot-2",
+      "What": "haggle him down to nothing"
+     }
+    },
+    {
+     "Text": "I flatter his oil. 'Friend, you are the best.'",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rx-carlot-3",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Walk past him to the back lot.",
+     "Goto": "rx-carlot-2"
+    }
+   ]
+  },
+  "rx-carlot-2": {
+   "Text": [
+    "Behind the hut the cars are stacked three high. Carcrabs scuttle across them, shells flashing. One rolls off the stack and lands in front of you with a bang. Another follows. They have found a new customer."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "carcrab",
+        2
+       ]
+      ],
+      "Win": "rx-carlot-3",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "I wedge myself in the lane and block them one at a time.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "rx-carlot-3",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "rx-carlot-3": {
+   "Text": [
+    "The salesman slides a thin metal key across the counter. \"This opens the grand prize,\" he says, and winks, which is hard when your face is metal. In the far corner sits a car with its hood bolted shut. You use the key. Inside, a single golden cell glows, and a rope coiled for towing."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the cell and the rope.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "give": {
+       "Power cell": 1,
+       "Rope": 1
+      },
+      "xp": 75
+     }
+    }
+   ]
+  },
+  "ruin-church": {
+   "Text": [
+    "The old church has a crooked tower and a roof of green glass, half of it broken. Rows of wooden benches face a long table, and a great painted window shows people with rings of light around their heads, looking at something just out of sight. Doves nest in the rafters. The doves are very large."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk down the aisle.",
+     "Goto": "rx-church-1"
+    },
+    {
+     "Text": "I sit and listen to the quiet.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rx-church-2",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "rx-church-1": {
+   "Text": [
+    "Halfway down, the floor stones glow green between your feet. A hum fills the air, high and sweet, and the doves above go very still. Someone had built a vault under the altar, and the glow comes from there. The altar stone slides if you push it."
+   ],
+   "Choices": [
+    {
+     "Text": "Push the altar stone.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "rx-church-2",
+      "Fail": "rx-church-2",
+      "What": "push the altar stone",
+      "FailDo": {
+       "hp": -3
+      }
+     }
+    },
+    {
+     "Text": "I find the hinge in the stone. One tap and it swings.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rx-church-2",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "rx-church-2": {
+   "Text": [
+    "Stairs lead down into a small cool chamber lit by one hanging lamp that burns without oil. A shelf holds candles, cloth, and a wooden box with a latch. Something stirs in the dark. A hushmoth drifts from the ceiling, and the lamp's light bends away from its wings."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the hushmoth.",
+     "Fight": {
+      "Foes": [
+       [
+        "hushmoth",
+        1
+       ]
+      ],
+      "Win": "rx-church-3",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "I raise my shield and face it down.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "rx-church-3",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "I growl low. It flinches. It has smelled hounds before.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rx-church-3",
+     "Do": {
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "rx-church-3": {
+   "Text": [
+    "The wooden box holds a small bronze bell and a glass jar of golden seed. Under them lies a note: \"If you are reading this, the world did not end. Plant these.\" You take the bell, the seed, and the note. You do not take the lamp. It seems to belong where it is."
+   ],
+   "Choices": [
+    {
+     "Text": "Carry the seeds home.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "give": {
+       "Seeds": 3
+      },
+      "rep": {
+       "seed-keepers": 1
+      },
+      "xp": 80
+     }
+    }
+   ]
+  },
+  "ruin-laundry": {
+   "Text": [
+    "A long low shop with a window full of dusty machines, each with a round glass door, each a little porthole into a tub of nothing. A sign says OPEN, and the sign is blinking, and the sign is right. A wet clean smell drifts from the door."
+   ],
+   "Choices": [
+    {
+     "Text": "Go inside.",
+     "Goto": "rx-laundry-1"
+    },
+    {
+     "Text": "I check the roof and the alley first.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "rx-laundry-2",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-laundry-1": {
+   "Text": [
+    "The machines at the back are running. They spin full of bubbles, humming a happy tune, though nothing has gone into them for a hundred years. Pale water seeps across the floor from underneath. A mopbot trundles out of the suds, brushes ready, ruler of its little kingdom."
+   ],
+   "Choices": [
+    {
+     "Text": "Beat it down.",
+     "Fight": {
+      "Foes": [
+       [
+        "mopbot",
+        2
+       ]
+      ],
+      "Win": "rx-laundry-2",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "I tap the control panel. 'Cycle complete.'",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rx-laundry-2",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "rx-laundry-2": {
+   "Text": [
+    "A back door leads to a small room stacked with folded bundles, each tied in brown string, each marked with a ticket. A faded sign reads \"Not collected in 90 days will be sold.\" Some owner never came back. You find a coat, wool socks, and a tin of soap."
+   ],
+   "Choices": [
+    {
+     "Text": "Check the pockets.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "rx-laundry-3",
+      "Fail": "rx-laundry-3",
+      "What": "check the pockets",
+      "FailDo": {
+       "hp": -1
+      }
+     }
+    },
+    {
+     "Text": "I thank the owners aloud, politely, before I take.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "rx-laundry-3",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-laundry-3": {
+   "Text": [
+    "In the pocket of a grey coat you find a small humming cylinder tied up in a handkerchief. Beneath it sit three folded notes, each in a different hand. They are all love letters. You pack the cylinder. The letters you tuck back where they were, with care."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk home, smelling clean.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "give": {
+       "Healing herbs": 2,
+       "Stim": 1
+      },
+      "xp": 70
+     }
+    }
+   ]
+  },
+  "ruin-vault": {
+   "Text": [
+    "The bank is a stone box with columns and a door of brass. Past the broken glass, a hall of desks leads to a great round door of steel, thick as a barn wall, still locked tight. A guard machine stands in front, polished, upright, unblinking. It turns its head."
+   ],
+   "Choices": [
+    {
+     "Text": "Approach the guard.",
+     "Goto": "rx-vault-1"
+    },
+    {
+     "Text": "I sniff for another way in. Air moves behind the walls.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rx-vault-2",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "rx-vault-1": {
+   "Text": [
+    "The guard says, in a voice smooth as a sliding drawer, \"The vault is closed. Please take a number.\" It holds out a paper slip. The number says 4,000,000. Behind it the round door gleams, patient. Behind you, the dust shifts, and something sniffs."
+   ],
+   "Choices": [
+    {
+     "Text": "I persuade it. 'The queue has been cleared, friend.'",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "rx-vault-3",
+      "Fail": "rx-vault-2",
+      "What": "persuade it. 'The queue has been"
+     }
+    },
+    {
+     "Text": "I show it my own number. 'Machines first.'",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rx-vault-3",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Smash the guard.",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        1
+       ]
+      ],
+      "Win": "rx-vault-3",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-vault-2": {
+   "Text": [
+    "A service duct runs beside the vault, big enough to crawl through. Inside waits a nest of ledgerbats, hanging in clumps from the pipes, each with fat cheeks and sleepy eyes. They are not sleepy when you crawl through. The whole nest wakes up complaining."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the swarm.",
+     "Fight": {
+      "Foes": [
+       [
+        "ledgerbat",
+        2
+       ]
+      ],
+      "Win": "rx-vault-3",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "I spark my coil to scatter them.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rx-vault-3",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "rx-vault-3": {
+   "Text": [
+    "Past the great round door the vault is cold and dry. Rows of narrow steel drawers fill the walls. Most are empty, picked clean. But a few, in the far corner, are still shut. They hold a warm black box, a dented lance of gold glass, a shining ring, and a handful of seeds. You take all you can carry."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the black box and ring.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 2,
+      "give": {
+       "Seeds": 2
+      },
+      "xp": 120
+     }
+    },
+    {
+     "Text": "I wake the box with my mind and hear its first words.",
+     "If": {
+      "role": "psion"
+     },
+     "Puzzle": {
+      "Item": "Warm black box",
+      "Then": "back"
+     },
+     "Do": {
+      "artifact": 2,
+      "xp": 140
+     }
+    }
+   ]
+  },
+  "ruin-cooling": {
+   "Text": [
+    "Two huge concrete hourglasses lean over the plain, one cracked down the side. Moss grows on the glow side. Your counter ticks like a nervous cricket. Inside, the old power hall still hums, very faintly, as if it remembers its job. A swarm of bright specks drifts across the doorway."
+   ],
+   "Choices": [
+    {
+     "Text": "Wave the swarm off and slip in.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "rx-cooling-1",
+      "Fail": "rx-cooling-fight",
+      "What": "wave the swarm off and slip"
+     }
+    },
+    {
+     "Text": "Burn them out.",
+     "Fight": {
+      "Foes": [
+       [
+        "glowmite",
+        2
+       ]
+      ],
+      "Win": "rx-cooling-1",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Throw the old breaker to cut the hum.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rx-cooling-1",
+     "Do": {
+      "xp": 20
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rx-cooling-fight": {
+   "Text": [
+    "The swarm finds you anyway. They sting like tiny sparks and sing in your teeth. You flap your coat and stumble through the door, scorched but moving. The sting is hot, then cold, then itchy. You hold your breath, keep your eyes shut and run straight for the dark doorway like a fool with good luck."
+   ],
+   "Choices": [
+    {
+     "Text": "Shake them off and go on.",
+     "Goto": "rx-cooling-1",
+     "Do": {
+      "hp": -2
+     }
+    }
+   ]
+  },
+  "rx-cooling-1": {
+   "Text": [
+    "The control room is a wall of dead dials. One dial still glows green, and a faded sign says DO NOT TOUCH THE BIG RED. Below it sits the big red, shiny from being touched by a hundred hands. Behind a glass door waits a locked cabinet."
+   ],
+   "Choices": [
+    {
+     "Text": "Touch the big red.",
+     "Goto": "rx-cooling-2",
+     "Do": {
+      "xp": 15
+     }
+    },
+    {
+     "Text": "Pick the cabinet lock.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 13,
+      "Pass": "rx-cooling-2",
+      "Fail": "rx-cooling-2",
+      "What": "pick the cabinet lock",
+      "PassDo": {
+       "give": {
+        "Power cell": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Plug a finger into the dial socket and listen.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rx-cooling-2",
+     "Do": {
+      "flag": [
+       "cooling-heard"
+      ]
+     }
+    }
+   ]
+  },
+  "rx-cooling-2": {
+   "Text": [
+    "The floor shakes. Somewhere below, a great machine coughs awake. A hatch slides open, showing a cold shaft and a case humming on a hook. Everything in here wants you to take it and run. Dust falls from the ceiling in neat little sheets. A voice from a speaker says, in a pleasant tone, Please remain calm. You find that very hard."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb down and take the case.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "rx-cooling-3",
+      "Fail": "rx-cooling-3",
+      "What": "climb down and take the case"
+     }
+    },
+    {
+     "Text": "Listen. The hum is asking for something.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rx-cooling-3",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "rx-cooling-3": {
+   "Text": [
+    "You haul the case up. It is warm, and it hums a tune from before the fire. Behind you the plant sighs and goes quiet, like a dog finally allowed to sleep. The long walk home is easy. You hold it close the whole way, and it keeps tapping a little rhythm against your ribs. By dusk you are almost humming along, and the Glow lies far behind."
+   ],
+   "Choices": [
+    {
+     "Text": "Carry it home.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 80
+     }
+    }
+   ]
+  },
+  "ruin-dam": {
+   "Text": [
+    "The dam stands across the valley like a giant gray tooth. Water pours down one side in a thin silver curtain. A maintenance stair winds up inside, and a painted sign says WELCOME, VISITORS! with a smiling fish. The fish has been painted over with a skull by someone with a sense of humor."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the inside stair.",
+     "Goto": "rx-dam-1"
+    },
+    {
+     "Text": "Climb the outside wall.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "rx-dam-2",
+      "Fail": "rx-dam-1",
+      "What": "climb the outside wall"
+     }
+    },
+    {
+     "Text": "Sniff the air. Something big lives here.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rx-dam-1",
+     "Do": {
+      "flag": [
+       "dam-warned"
+      ]
+     }
+    }
+   ]
+  },
+  "rx-dam-1": {
+   "Text": [
+    "Halfway up, the stair goes under water. A pale shape moves in the green dark, long and slow. Pipes run along the wall, wrapped by something that is not a pipe. Your light touches an eye the size of a plate."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the eel.",
+     "Fight": {
+      "Foes": [
+       [
+        "tankeel",
+        1
+       ]
+      ],
+      "Win": "rx-dam-2",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Hum low and calm it. It is only guarding the stair.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "rx-dam-2",
+      "Fail": "rx-dam-hurt",
+      "What": "hum low and calm it. It is only",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "Back away along the dry rail.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "rx-dam-2",
+      "Fail": "rx-dam-hurt",
+      "What": "back away along the dry rail"
+     }
+    }
+   ]
+  },
+  "rx-dam-hurt": {
+   "Text": [
+    "The tail whips out of the water and sweeps you off your feet. You catch the rail, bruised and soaked, and the eel loses interest in you, in the way a cat loses interest in a bad mouse. Water runs out of your boots and your pride. Somewhere below, the pipes boom a slow, satisfied laugh. You are fairly sure it is only the dam settling."
+   ],
+   "Choices": [
+    {
+     "Text": "Crawl on up.",
+     "Goto": "rx-dam-2",
+     "Do": {
+      "hp": -3
+     }
+    }
+   ]
+  },
+  "rx-dam-2": {
+   "Text": [
+    "At the top, the whole lake lies still as a mirror, full of sky. A little hut holds a dusty desk and a wall of keys. One key has a tag: SPILLWAY. A plain box on the desk has no label at all."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the box and leave the keys.",
+     "Goto": "rx-dam-3"
+    },
+    {
+     "Text": "Take a key and open the spillway.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "rx-dam-3",
+      "Fail": "rx-dam-3",
+      "What": "take a key and open the spillway",
+      "PassDo": {
+       "give": {
+        "Water": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  "rx-dam-3": {
+   "Text": [
+    "You stand at the edge and look down at the water that nobody has drunk in a hundred years. It is clean, cold and very beautiful. You fill your skins and wave once to the smiling fish. The wind smells of cold stone and green things. For a moment the whole valley belongs to you alone, and you let yourself stand there and simply be glad of it."
+   ],
+   "Choices": [
+    {
+     "Text": "Head home.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 70
+     }
+    }
+   ]
+  },
+  "ruin-tank": {
+   "Text": [
+    "A water tower stands on four tall legs, rust red, with a name painted on its belly that has run down into a long weeping streak. A rope ladder hangs from the bottom, swaying though there is no wind. A child's shoe sits on the first rung."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb the ladder.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "rx-tank-1",
+      "Fail": "rx-tank-fall",
+      "What": "climb the ladder"
+     }
+    },
+    {
+     "Text": "Read the ground. Who has been here?",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "rx-tank-1",
+     "Do": {
+      "xp": 15
+     }
+    }
+   ]
+  },
+  "rx-tank-fall": {
+   "Text": [
+    "A rung snaps. You drop onto the packed dirt with a grunt. Above you something laughs, a squeaky giggle, and a handful of dust sifts down. Your ribs ache and your dignity is elsewhere. The shoe on the rung stares down at you. Whoever left it climbed this ladder and made it, and so will you."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb again, slower.",
+     "Goto": "rx-tank-1",
+     "Do": {
+      "hp": -2
+     }
+    }
+   ]
+  },
+  "rx-tank-1": {
+   "Text": [
+    "Up top, the catwalk circles the great tank. A rope of rusty bells hangs from the rail, and under it sits a nest of pink hairless rats, wearing bottlecaps like hats. They are very serious about it. The bells ring in a nervous chorus. The biggest rat steps forward, straightens its cap and clears its throat, as if about to give a speech to a council."
+   ],
+   "Choices": [
+    {
+     "Text": "Offer Jerky for passage.",
+     "Goto": "rx-tank-2",
+     "Do": {
+      "take": {
+       "Jerky": 1
+      },
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Scare them off.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 12,
+      "Pass": "rx-tank-2",
+      "Fail": "rx-tank-fight",
+      "What": "scare them off"
+     }
+    },
+    {
+     "Text": "Squeak a greeting in rat.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rx-tank-2",
+     "Do": {
+      "xp": 35
+     }
+    }
+   ]
+  },
+  "rx-tank-fight": {
+   "Text": [
+    "The bells go off. A wave of tiny teeth and bottlecaps pours over you. Fighting rats in hats is somehow worse than fighting plain rats. You swing, they squeak, and the bells clang like a mad wedding. A cap rolls across the catwalk and over the edge, and a very small voice screams in anguish."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight them off.",
+     "Fight": {
+      "Foes": [
+       [
+        "scuttler",
+        2
+       ]
+      ],
+      "Win": "rx-tank-2",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-tank-2": {
+   "Text": [
+    "Inside the tank, the water is still sweet. The rat chief shoves a shiny, warm thing at you with both paws and bows. It is plainly a very fair trade, in rat terms. Water laps inside the great tank, cool and sweet and clear as glass. The chief pats the thing again, then points at the ladder, a polite and firm goodbye."
+   ],
+   "Choices": [
+    {
+     "Text": "Accept the gift and bow back.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 60,
+      "give": {
+       "Water": 3
+      }
+     }
+    }
+   ]
+  },
+  "ruin-railyard": {
+   "Text": [
+    "Rails run in every direction here, a great iron web, with long dead trains rusting in rows. A signal light turns green over your head, then red, then green again, for no one. The air smells of oil and old rain."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk the tracks.",
+     "Goto": "rx-railyard-1"
+    },
+    {
+     "Text": "Follow the signal light to its source.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 13,
+      "Pass": "rx-railyard-2",
+      "Fail": "rx-railyard-1",
+      "What": "follow the signal light to its source"
+     }
+    }
+   ]
+  },
+  "rx-railyard-1": {
+   "Text": [
+    "A pack of rusthounds bursts out of an open boxcar, chains clinking, hunting a smell they should have forgotten. They are not mean. They are just very busy being a pack. Their paws ring on the rails. Their eyes glow dull red, like old signal lamps, and their ears turn toward you together, as if a single dog had many bodies."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight them.",
+     "Fight": {
+      "Foes": [
+       [
+        "rusthound",
+        2
+       ]
+      ],
+      "Win": "rx-railyard-2",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Plant your feet and send them back with a shout.",
+     "If": {
+      "role": "warden"
+     },
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 13,
+      "Pass": "rx-railyard-2",
+      "Fail": "rx-railyard-1h",
+      "What": "plant your feet and send them back",
+      "PassDo": {
+       "xp": 30
+      }
+     }
+    }
+   ]
+  },
+  "rx-railyard-1h": {
+   "Text": [
+    "They hit you like a bag of bolts. You shove one off and kick another, and then they scatter, panting, offended. A strip of your sleeve is gone, and one of them is wearing it like a trophy. They lope off down the line, tails high, discussing the whole thing loudly."
+   ],
+   "Choices": [
+    {
+     "Text": "Straighten your coat and go on.",
+     "Goto": "rx-railyard-2",
+     "Do": {
+      "hp": -2
+     }
+    }
+   ]
+  },
+  "rx-railyard-2": {
+   "Text": [
+    "At the far end sits a single car with a door welded shut and a sign: LOCOMOTIVE PARTS, FRAGILE. A strange slot, shaped like a small box, sits in the lock plate. It looks like it was never meant to open without that key, a warm black box, just the sort of thing the ashland hands out."
+   ],
+   "Choices": [
+    {
+     "Text": "Rig the lock with a wire and a prayer.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "rx-railyard-3",
+      "Fail": "rx-railyard-3",
+      "What": "rig the lock with a wire and a prayer"
+     }
+    },
+    {
+     "Text": "Try the Warm black box in the slot.",
+     "Puzzle": {
+      "Item": "Warm black box",
+      "Then": "rx-railyard-3"
+     },
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Force it.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "rx-railyard-3",
+      "Fail": "rx-railyard-3",
+      "What": "force it"
+     }
+    }
+   ]
+  },
+  "rx-railyard-3": {
+   "Text": [
+    "Inside, rows of tidy shelves hold gleaming parts. Someone cared for this car, once. A little cap and a note lie on the counter: BACK IN FIVE MINUTES. They never came back. You take what is useful, and leave the note where it was."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the parts and go.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 70
+     }
+    }
+   ]
+  },
+  "ruin-airstrip": {
+   "Text": [
+    "A wide, flat ribbon of cracked stone, with big yellow numbers and dead grass poking through. A wind sock hangs from a pole, ragged, pointing east, always east. Silver planes lie in rows, wings sunk in weeds. Far off, a dark line of low hills waits at the edge of the sky. Between you and the planes lies a long stretch of grass that seems to breathe a little."
+   ],
+   "Choices": [
+    {
+     "Text": "Cross the open strip.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "rx-airstrip-1",
+      "Fail": "rx-airstrip-h",
+      "What": "cross the open strip"
+     }
+    },
+    {
+     "Text": "Reach out. Something here is singing to you.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rx-airstrip-1",
+     "Do": {
+      "xp": 20
+     }
+    }
+   ]
+  },
+  "rx-airstrip-h": {
+   "Text": [
+    "A sleeping whistlecap, hiding in the grass like a lump of grey cheese, squeals when you step on it. Pale spores puff into your eyes. The little thing then goes quiet and sulks. Your eyes sting and water for a minute, and you can taste a green, mushroomy sweetness in the back of your throat."
+   ],
+   "Choices": [
+    {
+     "Text": "Cough and move on.",
+     "Goto": "rx-airstrip-1",
+     "Do": {
+      "hp": -1
+     }
+    }
+   ]
+  },
+  "rx-airstrip-1": {
+   "Text": [
+    "In the nose of one plane, behind a spider-cracked window, sits a skeleton in a pilot's seat, hands on the stick, a pair of dark glasses still on its face. A mouldy map is stuck in the dash. Whistlecaps ring the plane, whispering one note."
+   ],
+   "Choices": [
+    {
+     "Text": "Burn the whistlecaps.",
+     "Fight": {
+      "Foes": [
+       [
+        "whistlecap",
+        2
+       ]
+      ],
+      "Win": "rx-airstrip-2",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Answer the old radio tone. The plane might talk.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rx-airstrip-2",
+     "Do": {
+      "flag": [
+       "airstrip-radio"
+      ]
+     }
+    }
+   ]
+  },
+  "rx-airstrip-2": {
+   "Text": [
+    "In the cockpit, a small black recorder blinks. You press it and a tinny voice says, This is flight one-oh-seven, we are starting our descent, please keep your belts fastened. Then there is a long, soft silence. The pilot is a gentleman about it all."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the recorder and the map.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "give": {
+       "Map scrap": 1
+      },
+      "xp": 60
+     }
+    }
+   ]
+  },
+  "ruin-depot": {
+   "Text": [
+    "A fence of rusted wire circles low concrete buildings, all painted the same sad green. A sign reads AUTHORIZED PERSONS ONLY, in several languages. Two sentry drones stand at the gate, still on duty, still checking each other's papers. The drones turn their square heads to you in perfect unison and say, together, Halt. State your business. They have clearly been practising for a hundred years."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight your way in.",
+     "Fight": {
+      "Foes": [
+       [
+        "sentry",
+        2
+       ]
+      ],
+      "Win": "rx-depot-1",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Show a stack of papers and sound bored.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "rx-depot-1",
+      "Fail": "rx-depot-1f",
+      "What": "show a stack of papers and sound bored",
+      "PassDo": {
+       "xp": 40
+      }
+     }
+    },
+    {
+     "Text": "Give the gate drones the old handshake.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rx-depot-1",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "rx-depot-1f": {
+   "Text": [
+    "The drones buzz, confused, then fire off a warning shot of foam, which is somehow worse. You are covered in sticky white goo and have to scrape your way through. The goo smells of mint and glue. It sets on your coat like a second skin. Behind you the drones salute each other, pleased with the whole thing and a little smug."
+   ],
+   "Choices": [
+    {
+     "Text": "Scrape it off and go in.",
+     "Goto": "rx-depot-1",
+     "Do": {
+      "hp": -1
+     }
+    }
+   ]
+  },
+  "rx-depot-1": {
+   "Text": [
+    "Inside, long halls hold shelf after shelf of grey crates, every one stamped with a number and a smiling face. The face is a cartoon soldier. His eyes follow you a little. Half the crates are empty. A few are not."
+   ],
+   "Choices": [
+    {
+     "Text": "Search the crates.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 13,
+      "Pass": "rx-depot-2",
+      "Fail": "rx-depot-2",
+      "What": "search the crates",
+      "PassDo": {
+       "give": {
+        "Ammo": 3
+       }
+      }
+     }
+    },
+    {
+     "Text": "Check the loading rig for a working lift.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rx-depot-2",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-depot-2": {
+   "Text": [
+    "At the back, a steel vault door stands ajar. Inside is a single table, a single chair, a dead terminal and a polished case marked EYES ONLY. Somebody left in a hurry and forgot to lock one thing. A faded poster on the wall shows a hand holding a key, with the words, KEEP IT SECRET, KEEP IT SAFE. Nobody did either, and the dust agrees with you on that."
+   ],
+   "Choices": [
+    {
+     "Text": "Open the case.",
+     "Goto": "rx-depot-3",
+     "Do": {
+      "xp": 20
+     }
+    }
+   ]
+  },
+  "rx-depot-3": {
+   "Text": [
+    "The case holds a strange device in foam, cold as a stone. A sticker on the lid reads, in friendly letters, HAVE A NICE DAY. You will. Somewhere in the walls, a quiet motor winds down and stops, as if the depot had waited all this time to hand it over, and could finally rest its tired old head."
+   ],
+   "Choices": [
+    {
+     "Text": "Bag it and go.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 70
+     }
+    }
+   ]
+  },
+  "ruin-overpass": {
+   "Text": [
+    "A tall tangle of concrete roads piled on roads, with a whole village crowded among the pillars. Laundry hangs from the ramps. Rival scavengers have claimed it and painted a ring of eyes on every pillar. Someone shouts a warning from above."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk in with open hands.",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "rx-overpass-1",
+      "Fail": "rx-overpass-fight",
+      "What": "walk in with open hands"
+     }
+    },
+    {
+     "Text": "Slip through the underpass unseen.",
+     "If": {
+      "role": "rover"
+     },
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "rx-overpass-2",
+      "Fail": "rx-overpass-fight",
+      "What": "slip through the underpass unseen"
+     }
+    }
+   ]
+  },
+  "rx-overpass-fight": {
+   "Text": [
+    "They are rough, not evil, and they want what you carry. A few lunge from the ramp with clubs of pipe. You are outnumbered but not outclassed. Pipes ring on stone and somebody screams something rude about your mother, which is how you know the locals are having a lovely time."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight them.",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        2
+       ]
+      ],
+      "Win": "rx-overpass-1",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-overpass-1": {
+   "Text": [
+    "Their boss, a woman with a bell on her belt and one very large eyebrow, says she has a trade. A thing is stuck in the upper lanes, a machine on wheels that sings. Free it, and you can have what is inside."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the job.",
+     "Goto": "rx-overpass-2",
+     "Do": {
+      "xp": 10,
+      "flag": [
+       "overpass-job"
+      ]
+     }
+    },
+    {
+     "Text": "Not today.",
+     "Goto": "back"
+    }
+   ]
+  },
+  "rx-overpass-2": {
+   "Text": [
+    "Up on the highest road, a wrecked bus rests nose-down, and from its engine comes a gentle tune. A vine has grown around it. Cut it, or leave it; the song is nice either way. From here the whole sprawl lies below, a ring of smoke and laundry. The song from the bus is slow and low and has no words, but you know exactly what it means."
+   ],
+   "Choices": [
+    {
+     "Text": "Cut the vine and open the hood.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 13,
+      "Pass": "rx-overpass-3",
+      "Fail": "rx-overpass-3",
+      "What": "cut the vine and open the hood"
+     }
+    },
+    {
+     "Text": "Hold the bus steady while they work.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "rx-overpass-3",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-overpass-3": {
+   "Text": [
+    "A small, humming cylinder pops loose and rolls into your hand. The scavengers cheer, and the bell-woman presses a bundle of Jerky on you for the trouble. The ring of eyes on the pillar seems to blink. It hums warm in your palm and quiets as you close your fingers. Below you, the whole village stops what it is doing, and then, all at once, begins to clap."
+   ],
+   "Choices": [
+    {
+     "Text": "Wave and walk home.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "give": {
+       "Jerky": 2
+      },
+      "xp": 70,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    }
+   ]
+  },
+  "ruin-armworks": {
+   "Text": [
+    "The factory is a long, windowless box. Inside, thousands of metal arms hang from rails in the ceiling, motionless, a forest of elbows. A faded banner: SAFETY FIRST, 4,000 DAYS WITHOUT INCIDENT. Today is the day it ends. Cold air breathes out of the open door. Far inside, something clicks, then clicks again, a patient tick, like an old clock tapping its foot."
+   ],
+   "Choices": [
+    {
+     "Text": "Step in softly.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "rx-armworks-1",
+      "Fail": "rx-armworks-fight",
+      "What": "step in softly"
+     }
+    },
+    {
+     "Text": "Find the main switch and keep them sleeping.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "rx-armworks-1",
+      "Fail": "rx-armworks-fight",
+      "What": "find the main switch and keep them",
+      "PassDo": {
+       "xp": 30
+      }
+     }
+    }
+   ]
+  },
+  "rx-armworks-fight": {
+   "Text": [
+    "One arm lowers, tilts its head, then reaches for you with a tiny welder. The whole ceiling begins to rattle. Metal shrieks on metal. A spark falls like a tiny star past your ear, and every arm in the room swings your way, all at once, in a dreadful, hopeful way."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the arms.",
+     "Fight": {
+      "Foes": [
+       [
+        "armsmith",
+        2
+       ]
+      ],
+      "Win": "rx-armworks-1",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-armworks-1": {
+   "Text": [
+    "Along the belt line, half-built robots sit in rows, heads missing, waiting for a thing that never came. One works anyway. A lone arm builds a perfect little wind-up bird, again and again, and a hundred of them stand on the floor, wings folded."
+   ],
+   "Choices": [
+    {
+     "Text": "Take one of the birds.",
+     "Goto": "rx-armworks-2",
+     "Do": {
+      "xp": 15
+     }
+    },
+    {
+     "Text": "Greet the arm in its own old language.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rx-armworks-2",
+     "Do": {
+      "xp": 35
+     }
+    }
+   ]
+  },
+  "rx-armworks-2": {
+   "Text": [
+    "In the office, a safe is open and empty except for a box wrapped in ribbon. Under it a card reads, TO THE NIGHT SHIFT, WITH THANKS. You feel like a guest at a dinner that ended long ago. A faded calendar on the wall still shows the last month, with one square circled in red and the words, GO HOME EARLY. Everyone did. The arms alone stayed."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the box, and thank the night shift.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 70
+     }
+    }
+   ]
+  },
+  "ruin-dishfield": {
+   "Text": [
+    "A hundred white dishes stand in a field, all pointed at the same patch of sky, all rusted to the same angle. The grass between them is tall and silver. The wind makes a low humming through them, like a choir clearing its throat."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk the rows toward the hut.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "rx-dishfield-1",
+      "Fail": "rx-dishfield-h",
+      "What": "walk the rows toward the hut"
+     }
+    },
+    {
+     "Text": "Close your eyes. Listen to what they listen to.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rx-dishfield-1",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "rx-dishfield-h": {
+   "Text": [
+    "A big shape drops from a dish rim and clamps onto your hair. A pylonbat, sleepy and warm, hums a deep note. It is not dangerous, only rude. You pry it off, gently, and it clings by one claw before flopping into the grass with a sleepy chirp. Your hair stands up in a wild crest all the rest of the day."
+   ],
+   "Choices": [
+    {
+     "Text": "Peel it off.",
+     "Goto": "rx-dishfield-1",
+     "Do": {
+      "hp": -1
+     }
+    }
+   ]
+  },
+  "rx-dishfield-1": {
+   "Text": [
+    "The hut holds a bank of dead screens and one live one. Green letters crawl across it, over and over: ARE YOU THERE. ARE YOU THERE. ARE YOU THERE. Bats cluster in the rafters, watching you the way a crowd watches a stage."
+   ],
+   "Choices": [
+    {
+     "Text": "Type a reply on the keyboard.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "rx-dishfield-2",
+      "Fail": "rx-dishfield-2",
+      "What": "type a reply on the keyboard",
+      "PassDo": {
+       "xp": 30
+      }
+     }
+    },
+    {
+     "Text": "Say, out loud, I am here.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "rx-dishfield-2",
+     "Do": {
+      "xp": 40
+     }
+    },
+    {
+     "Text": "Fight the bats.",
+     "Fight": {
+      "Foes": [
+       [
+        "pylonbat",
+        2
+       ]
+      ],
+      "Win": "rx-dishfield-2",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-dishfield-2": {
+   "Text": [
+    "The screen goes dark, then shows a single line: THANK YOU. A slot beside it clicks, and a warm black wedge slides out into your hand. You are not sure who you spoke to. You are very glad you did."
+   ],
+   "Choices": [
+    {
+     "Text": "Take it and go gently.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "give": {
+       "Warm black box": 1
+      },
+      "xp": 70
+     }
+    }
+   ]
+  },
+  "ruin-fuelfarm": {
+   "Text": [
+    "Round steel tanks as big as houses sit in rows, each painted with a letter. The ground is black and oily, and puddles shimmer in rainbows. Something warm and wet moves in the shadows, and the air smells like a candle left too long."
+   ],
+   "Choices": [
+    {
+     "Text": "Cross the black ground carefully.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 13,
+      "Pass": "rx-fuelfarm-1",
+      "Fail": "rx-fuelfarm-fight",
+      "What": "cross the black ground carefully"
+     }
+    },
+    {
+     "Text": "Follow your nose around the worst puddles.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rx-fuelfarm-1",
+     "Do": {
+      "xp": 20
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "rx-fuelfarm-fight": {
+   "Text": [
+    "Two slagtoads leap from behind a tank and spit a hot line of drool. The ground glitters and starts to smoke. The heat hits like a kiln door opening. Steam rises from your boots. The toads blink slowly, with heavy lids, then take a deep breath that bodes nothing good at all."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the toads.",
+     "Fight": {
+      "Foes": [
+       [
+        "slagtoad",
+        2
+       ]
+      ],
+      "Win": "rx-fuelfarm-1",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-fuelfarm-1": {
+   "Text": [
+    "Letter F is open. Inside, the tank is clean and dry, and on a platform sits a long crate with a stencil: SPARE PARTS FOR OTHER PEOPLE'S TROUBLES. Someone had a sense of humor, once. The inside smells clean, like cold metal and rain. A single beam of light falls through a hole in the roof, and the crate sits in it as if on a stage."
+   ],
+   "Choices": [
+    {
+     "Text": "Open the crate.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 12,
+      "Pass": "rx-fuelfarm-2",
+      "Fail": "rx-fuelfarm-2",
+      "What": "open the crate",
+      "PassDo": {
+       "give": {
+        "Power cell": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "Drain the pipes into a flask.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rx-fuelfarm-2",
+     "Do": {
+      "give": {
+       "Scrap": 2
+      },
+      "xp": 20
+     }
+    }
+   ]
+  },
+  "rx-fuelfarm-2": {
+   "Text": [
+    "Deep in the crate, wrapped in a greasy rag, lies a slim device with no buttons. It is cool even here. You tuck it inside your coat, and tread out the way you came, light as a cat. Outside, the oil puddles glitter like a thousand tiny rainbows. A toad watches you go from a tank-top, sulky, one eye closed, as if sorry it never got to say goodbye."
+   ],
+   "Choices": [
+    {
+     "Text": "Go home.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 70
+     }
+    }
+   ]
+  },
+  "ruin-bridge": {
+   "Text": [
+    "A huge bridge on red cables stretches over a gap, half of it fallen into the water. Doors and signs stand open in the sky. A flock of manyeye deer grazes calmly on the road, all of their eyes watching you at once."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk the deck slowly.",
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 12,
+      "Pass": "rx-bridge-1",
+      "Fail": "rx-bridge-fight",
+      "What": "walk the deck slowly"
+     }
+    },
+    {
+     "Text": "Walk ahead of the group and stand firm.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "rx-bridge-1",
+     "Do": {
+      "xp": 20
+     }
+    }
+   ]
+  },
+  "rx-bridge-fight": {
+   "Text": [
+    "The herd spooks and bolts, and the whole bridge shakes. One of them tries to go through you. Hooves ring on the deck. A hundred eyes roll and blink out of time, and you feel watched by a whole jury of oddly kind and very frightened judges all at once."
+   ],
+   "Choices": [
+    {
+     "Text": "Hold your ground.",
+     "Fight": {
+      "Foes": [
+       [
+        "manyeye",
+        2
+       ]
+      ],
+      "Win": "rx-bridge-1",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-bridge-1": {
+   "Text": [
+    "At the tower, a ladder climbs up the cable to a little glass room at the very top. The wind sings through the wires, and the whole land lies open below you, green and gray. It is the best view in the world."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb up.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "rx-bridge-2",
+      "Fail": "rx-bridge-h",
+      "What": "climb up"
+     }
+    },
+    {
+     "Text": "Race up the cable like a squirrel.",
+     "If": {
+      "role": "rover"
+     },
+     "Goto": "rx-bridge-2",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "rx-bridge-h": {
+   "Text": [
+    "Your foot slips on a frosty rung, and you swing out over the water for one long, quiet moment. Then you catch a cable and climb on. Your heart hammers like a drum in a small room. Far below, a gull drifts past, level with your face, and gives you a long and judging look before it sails off."
+   ],
+   "Choices": [
+    {
+     "Text": "Pull yourself up.",
+     "Goto": "rx-bridge-2",
+     "Do": {
+      "hp": -2
+     }
+    }
+   ]
+  },
+  "rx-bridge-2": {
+   "Text": [
+    "In the glass room, a lock-box sits on a chair, facing the view. Inside is a pair of old binoculars, a thermos, and a strange little device. A card says, FOR WHOEVER GETS THIS FAR. You are glad to be that person."
+   ],
+   "Choices": [
+    {
+     "Text": "Take it all and breathe deep.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 70
+     }
+    }
+   ]
+  },
+  "ruin-boxyard": {
+   "Text": [
+    "Great steel boxes stand stacked a dozen high, red, blue, rust, towering over narrow lanes. Gulls scream from the tops. A tall crane stands over it all, one arm raised, a hook swinging in the wind like a slow pendulum."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the lane to the middle.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 13,
+      "Pass": "rx-boxyard-1",
+      "Fail": "rx-boxyard-fight",
+      "What": "take the lane to the middle"
+     }
+    },
+    {
+     "Text": "Hail the crane in the shipping tongue.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rx-boxyard-2",
+     "Do": {
+      "xp": 30
+     }
+    }
+   ]
+  },
+  "rx-boxyard-fight": {
+   "Text": [
+    "A boxcrab scuttles out of a container and clacks its claws, daring you to try something clever. The lane is very narrow. The claws snap shut an inch from your knee with a clang that echoes through every box in the yard, and a flock of gulls takes off, screaming, in an angry white cloud."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the crab.",
+     "Fight": {
+      "Foes": [
+       [
+        "boxcrab",
+        1
+       ]
+      ],
+      "Win": "rx-boxyard-1",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-boxyard-1": {
+   "Text": [
+    "One box is open, lit by a hanging bulb that should not be lit. Inside lies a neat home, a bed, a table, a toy boat, a dusty photograph of strangers. Whoever lived here sailed away. A handwritten sign on the wall says, WE FOUND A BETTER PLACE."
+   ],
+   "Choices": [
+    {
+     "Text": "Take only what you need.",
+     "Goto": "rx-boxyard-2",
+     "Do": {
+      "xp": 20,
+      "give": {
+       "Water": 1
+      }
+     }
+    },
+    {
+     "Text": "Say a few kind words for the ones who left.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "rx-boxyard-2",
+     "Do": {
+      "xp": 35
+     }
+    }
+   ]
+  },
+  "rx-boxyard-2": {
+   "Text": [
+    "The crane groans and swings its hook toward you, slow as a tired greeting. A sealed crate hangs on it, label peeling, a bundle of ropes around it. It wants to hand it to somebody. It sways in front of you, patient and large, and dips a little lower, as though it were bowing. A rusty bell rings somewhere above, and the wind carries the sound away."
+   ],
+   "Choices": [
+    {
+     "Text": "Cut it down.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "rx-boxyard-3",
+      "Fail": "rx-boxyard-3",
+      "What": "cut it down"
+     }
+    },
+    {
+     "Text": "Work the crane's old controls.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "rx-boxyard-3",
+      "Fail": "rx-boxyard-3",
+      "What": "work the crane's old controls",
+      "PassDo": {
+       "xp": 30
+      }
+     }
+    }
+   ]
+  },
+  "rx-boxyard-3": {
+   "Text": [
+    "The crate opens with a pop. Inside is a small device, packed in a nest of paper, with a printed card: HANDLE WITH LOVE. You do. The crane lifts its hook in a salute as you go. The paper smells faintly of salt and of some far-off port. For a long moment you stand under the swaying hook with the whole yard silent, and feel very small and very lucky."
+   ],
+   "Choices": [
+    {
+     "Text": "Salute back and leave.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 2,
+      "xp": 90
+     }
+    }
+   ]
+  },
+  "ruin-lab": {
+   "Text": [
+    "A long hall of glass tanks, each tall as a barn door. The water went green long ago and never left. Something pale drifts in the nearest one and seems to watch you back. A panel by the door hums, still awake after all this time."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk the aisle between the tanks.",
+     "Goto": "rx-lab-1"
+    },
+    {
+     "Text": "Wake the humming panel and read what it says.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rx-lab-3",
+     "Do": {
+      "xp": 10
+     }
+    },
+    {
+     "Text": "Answer the panel in its own old tongue.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rx-lab-3",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ]
+  },
+  "rx-lab-1": {
+   "Text": [
+    "The tanks are cracked in places. Water sits on the floor in neat round pools, and each pool has a footprint at its edge. The footprints go toward you. Somebody wet and quiet is already close."
+   ],
+   "Choices": [
+    {
+     "Text": "Hold still and listen for them.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "rx-lab-3",
+      "Fail": "rx-lab-2",
+      "What": "hold still and listen for them"
+     }
+    },
+    {
+     "Text": "Smash a tank to flush the aisle.",
+     "Goto": "rx-lab-2"
+    }
+   ]
+  },
+  "rx-lab-2": {
+   "Text": [
+    "The tanklings step out, pale and thin, each wrapped in a coat of water that follows like a loyal dog. One offers you a wet hand to shake. Then it bites the hand you gave back."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tankling",
+        2
+       ]
+      ],
+      "Win": "rx-lab-3",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-lab-3": {
+   "Text": [
+    "At the end of the hall, a steel drawer sits open and glowing a faint blue. Inside lies a small humming device wrapped in rubber tubing, and beside it a crate marked with a drawing of a dropper. The drawer is cold as a well."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the device and leave quietly.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 75
+     }
+    },
+    {
+     "Text": "Take the crate of tubes and tabs instead.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Purge tab": 2,
+       "Stim": 1
+      },
+      "xp": 75
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "ruin-hospital": {
+   "Text": [
+    "The white hospital stands whole, which is stranger than a ruin. The doors slide open as you come near and a pleasant voice says, welcome, please take a number. There is nobody here but a long row of chairs and one wheeled bed rolling slowly in circles."
+   ],
+   "Choices": [
+    {
+     "Text": "Take a number and sit.",
+     "Goto": "rx-hospital-1"
+    },
+    {
+     "Text": "Tell the voice you are here for the supplies.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "rx-hospital-2",
+     "Do": {
+      "xp": 10
+     }
+    },
+    {
+     "Text": "Sweep the halls with your eyes before you go in.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "rx-hospital-1"
+    }
+   ]
+  },
+  "rx-hospital-1": {
+   "Text": [
+    "The waiting room has a screen that counts down and never reaches zero. Behind the desk a round machine rolls out to scrub the floor, then scrubs your boots. Then your ankles. It does not like mud."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the thing off.",
+     "Fight": {
+      "Foes": [
+       [
+        "mopdrone",
+        2
+       ]
+      ],
+      "Win": "rx-hospital-2",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Sniff out where the clean air comes from and follow it.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rx-hospital-2"
+    }
+   ]
+  },
+  "rx-hospital-2": {
+   "Text": [
+    "A long ward, beds in neat rows, every sheet still folded square. A recorded voice says, rest now, you are in good hands. The hands are on a shelf, a row of plastic hands, waving. Down the end sits a locked cabinet with a green light."
+   ],
+   "Choices": [
+    {
+     "Text": "Pick the cabinet lock.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 14,
+      "Pass": "rx-hospital-3",
+      "Fail": "rx-hospital-4",
+      "What": "pick the cabinet lock"
+     }
+    },
+    {
+     "Text": "Reach into the hum of the cabinet and ask it to open.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rx-hospital-3",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ]
+  },
+  "rx-hospital-3": {
+   "Text": [
+    "The cabinet swings wide on cold white shelves. There is a rolled blanket that does not feel like cloth, a handful of Stim vials sealed in foil, and a small box that hums and stays warm. A voice says, thank you for your patience."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the humming box.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 100
+     }
+    },
+    {
+     "Text": "Take the Stim vials and the herbs by the window.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Stim": 2,
+       "Healing herbs": 2
+      },
+      "xp": 100
+     }
+    }
+   ]
+  },
+  "rx-hospital-4": {
+   "Text": [
+    "The cabinet shrieks. Every bed lamp lights at once and the plastic hands go rigid. Down the ward the wheeled beds start rolling toward you, fast now, and a mopdrone tags along for luck."
+   ],
+   "Choices": [
+    {
+     "Text": "Brace and fight them off.",
+     "Fight": {
+      "Foes": [
+       [
+        "mopdrone",
+        1
+       ]
+      ],
+      "Win": "rx-hospital-3",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "ruin-museum": {
+   "Text": [
+    "Behind the cracked glass doors, a hall of stuffed animals stands in dusty poses, a lion, a bear, a long-necked thing, all of them mid-pounce. Their glass eyes follow you. Something rustles. The lion's mane is moving, though there is no wind."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk the hall of animals.",
+     "Goto": "rx-museum-1"
+    },
+    {
+     "Text": "Go along the rafters, quiet as a cat.",
+     "If": {
+      "role": "rover"
+     },
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "rx-museum-3",
+      "Fail": "rx-museum-2",
+      "What": "go along the rafters, quiet as a cat"
+     }
+    },
+    {
+     "Text": "Bow to the old beasts, then pass.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rx-museum-1",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ]
+  },
+  "rx-museum-1": {
+   "Text": [
+    "A sign says, please do not touch, and then, in smaller writing, they bite. The lion's mane trembles. Hundreds of small pale moths rise out of it and settle again, like breath."
+   ],
+   "Choices": [
+    {
+     "Text": "Slip past the lion without a sound.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 14,
+      "Pass": "rx-museum-3",
+      "Fail": "rx-museum-2",
+      "What": "slip past the lion without a sound"
+     }
+    },
+    {
+     "Text": "Wave a torch and drive the moths off.",
+     "Goto": "rx-museum-2"
+    }
+   ]
+  },
+  "rx-museum-2": {
+   "Text": [
+    "The lion stands. The moths hold its shape together, wings clapping, a hundred small hands pushing it forward on stuffed paws. It is huge, patient and very dusty. You get the feeling it has been waiting for this for years."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the moth lion!",
+     "Fight": {
+      "Foes": [
+       [
+        "mothlion",
+        1
+       ]
+      ],
+      "Win": "rx-museum-3",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-museum-3": {
+   "Text": [
+    "The back hall holds a case marked with a drawing of a bright egg. Inside sits a glass dome with a small clockwork bird that has never sung. Under it lies a pouch of old amber beads, each with a tiny beetle inside."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the clockwork bird.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 90
+     }
+    },
+    {
+     "Text": "Take the pouch of amber beads and a sack of dried moth-wings.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Scrap": 3,
+       "Jerky": 1
+      },
+      "xp": 90
+     }
+    }
+   ]
+  },
+  "ruin-zoo": {
+   "Text": [
+    "The zoo gate is bent open by something big. Beyond it, cages have gone to green and the paths are fat with vines. Far off, a creature laughs like a person, and then it stops, like it remembered it was not one."
+   ],
+   "Choices": [
+    {
+     "Text": "Follow the main path.",
+     "Goto": "rx-zoo-1"
+    },
+    {
+     "Text": "Call out in a friendly voice, then wait.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "rx-zoo-3",
+      "Fail": "rx-zoo-2",
+      "What": "call out in a friendly voice"
+     }
+    },
+    {
+     "Text": "Speak to the beasts in the old growl and ask passage.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rx-zoo-3",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ]
+  },
+  "rx-zoo-1": {
+   "Text": [
+    "A wide pond has a sign that says, please feed the ducks. The ducks are the size of dogs and hold the sign in their beaks. In the trees above, a deer with far too many eyes watches you without blinking. A second eye opens. Then a third."
+   ],
+   "Choices": [
+    {
+     "Text": "Stare back and walk slowly past.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "rx-zoo-3",
+      "Fail": "rx-zoo-2",
+      "What": "stare back and walk slowly past"
+     }
+    },
+    {
+     "Text": "Back away from the deer toward the cages.",
+     "Goto": "rx-zoo-2"
+    }
+   ]
+  },
+  "rx-zoo-2": {
+   "Text": [
+    "The deer blinks, and every eye does it at once. The ground shakes as the manyeye bolts at you on springy legs, antlers lowered, a dozen eyes all rolling the same direction. It does not seem angry. It seems startled, which is worse."
+   ],
+   "Choices": [
+    {
+     "Text": "Stand and fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "manyeye",
+        1
+       ]
+      ],
+      "Win": "rx-zoo-3",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-zoo-3": {
+   "Text": [
+    "In the keeper's hut a wall of keys hangs above a desk. A silver whistle and a small round device sit among the keys, still wrapped in a keeper's coat. Outside the ducks quack a very slow, very polite song."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the round device.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 80
+     }
+    },
+    {
+     "Text": "Take the keeper's supplies and the dried feed.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Jerky": 2,
+       "Rope": 1,
+       "Seeds": 2
+      },
+      "xp": 80
+     }
+    }
+   ]
+  },
+  "ruin-dome": {
+   "Text": [
+    "The greenhouse dome is a hill of glass, and something inside is growing against the panes. Vines fat as your arm press out in the shape of hands, then pull back. The air smells of wet leaves, honey and old rain. A door ajar hums a lullaby."
+   ],
+   "Choices": [
+    {
+     "Text": "Slip through the door ajar.",
+     "Goto": "rx-dome-1"
+    },
+    {
+     "Text": "Cut a clean way in with your blade.",
+     "If": {
+      "role": "warden"
+     },
+     "Goto": "rx-dome-2",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "rx-dome-1": {
+   "Text": [
+    "Rows of tall plants line a gravel path. Some are fruit, some are flowers, and some are both. A whistlecap on the path sings a flat note, and the vines lean to listen. They seem to like it."
+   ],
+   "Choices": [
+    {
+     "Text": "Quiet the whistlecap before it calls the vines.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "rx-dome-3",
+      "Fail": "rx-dome-2",
+      "What": "quiet the whistlecap before it calls"
+     }
+    },
+    {
+     "Text": "Reach out to the dome-mind and ask it to be calm.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rx-dome-3",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ]
+  },
+  "rx-dome-2": {
+   "Text": [
+    "The vines drop all at once, and the domecreep unfolds on a hundred small root feet, a gourd the size of a wagon with a smile cut into it by the years. It does not understand the word no. It understands the word dinner."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the domecreep!",
+     "Fight": {
+      "Foes": [
+       [
+        "domecreep",
+        2
+       ]
+      ],
+      "Win": "rx-dome-3",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-dome-3": {
+   "Text": [
+    "At the heart of the dome stands a single tree, covered in fruit that glows faintly. Under its roots sits a brass seed-box, locked with a tiny wheel. Light falls through the glass in golden slants. It is the loveliest place you have seen in weeks."
+   ],
+   "Choices": [
+    {
+     "Text": "Pick the seed-box lock.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "rx-dome-4",
+      "Fail": "rx-dome-4",
+      "What": "pick the seed-box lock"
+     }
+    },
+    {
+     "Text": "Take the glowing fruit and leave the box.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Healing herbs": 3,
+       "Seeds": 3
+      },
+      "xp": 90
+     }
+    }
+   ]
+  },
+  "rx-dome-4": {
+   "Text": [
+    "The brass box clicks. Inside nestle sealed packets of seed, a coil of green wire and a small cube that feels warm as a sleeping cat. Somewhere, the tree sighs, as if it knew you would ask politely."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the cube.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 100
+     }
+    },
+    {
+     "Text": "Take the seed packets for Greenhollow.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Seeds": 4
+      },
+      "rep": {
+       "seed-keepers": 5
+      },
+      "xp": 100
+     }
+    }
+   ]
+  },
+  "ruin-seedroom": {
+   "Text": [
+    "A stair goes down behind a steel door half-buried in ash. Below, the cold-storage seed room stretches away in shelves of silver tins. Frost clings to the walls. Your breath hangs in front of you like a ghost, though you know the last winter was years ago."
+   ],
+   "Choices": [
+    {
+     "Text": "Go down the stair.",
+     "Goto": "rx-seedroom-1"
+    },
+    {
+     "Text": "Check the old cooler plant by the door.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rx-seedroom-1",
+     "Do": {
+      "xp": 10
+     }
+    },
+    {
+     "Text": "Wake the shelf-counter with a chirp.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rx-seedroom-2"
+    }
+   ]
+  },
+  "rx-seedroom-1": {
+   "Text": [
+    "Frost-creatures of white fur and long claws cling to the ceiling, curled like bats. They are called frostjacks by the folk who knew them. They do not like warm things. You are warm."
+   ],
+   "Choices": [
+    {
+     "Text": "Move slow, keep your lamp low.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "rx-seedroom-2",
+      "Fail": "rx-seedroom-3",
+      "What": "move slow, keep your lamp low"
+     }
+    },
+    {
+     "Text": "Light a flare and fight through.",
+     "Goto": "rx-seedroom-3"
+    }
+   ],
+   "Glow": 1
+  },
+  "rx-seedroom-2": {
+   "Text": [
+    "The shelves rise ten tins tall, each labelled in neat old script. The labels say things like blue corn and sweetpea and long melon, and one that just says, in case. A small door at the end hums with its own light."
+   ],
+   "Choices": [
+    {
+     "Text": "Open the small door.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 12,
+      "Pass": "rx-seedroom-4",
+      "Fail": "rx-seedroom-3",
+      "What": "open the small door"
+     }
+    },
+    {
+     "Text": "Fill your pack from the nearest shelf and leave.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Seeds": 4
+      },
+      "xp": 60
+     }
+    }
+   ]
+  },
+  "rx-seedroom-3": {
+   "Text": [
+    "The frostjacks drop. They land in a ring, white and hissing, steam coming off their fur as it meets your heat. Not many of them, but each one is mean and fast and no one has given them a name."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight them off!",
+     "Fight": {
+      "Foes": [
+       [
+        "ashwolf",
+        2
+       ]
+      ],
+      "Win": "rx-seedroom-4",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-seedroom-4": {
+   "Text": [
+    "Behind the small door is a locker of black boxes, one of them warm. A label says, for the ones who come after. Under it, a jar of seeds pressed in wax, green as spring, as if someone wanted them to wait a very long time for you."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the warm box.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Warm black box": 1
+      },
+      "xp": 90
+     }
+    },
+    {
+     "Text": "Take the wax jar of seeds.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Seeds": 5
+      },
+      "rep": {
+       "seed-keepers": 5
+      },
+      "xp": 90
+     }
+    }
+   ]
+  },
+  "ruin-library": {
+   "Text": [
+    "The library is a tower of glass shelves, each one fat with books. Pages fall like snow when you step inside, and the whole building smells of dust and old glue. Someone has taped a sign to the desk, in a shaking hand, that says, shh."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb the stacks.",
+     "Goto": "rx-library-1"
+    },
+    {
+     "Text": "Read the sign aloud and ask the room politely for help.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "rx-library-3",
+      "Fail": "rx-library-1",
+      "What": "read the sign aloud and ask the room"
+     }
+    },
+    {
+     "Text": "Listen for the thought-hum of a reader still here.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rx-library-2",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ]
+  },
+  "rx-library-1": {
+   "Text": [
+    "The pagewyrm is fat and slow, sleeping in a nest of its own chewed paper. It breathes in time with the old fan. Beyond it, a shelf of maps shines in the dust. It would take only a minute to get past, if it stays asleep."
+   ],
+   "Choices": [
+    {
+     "Text": "Tiptoe along the wall.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "rx-library-2",
+      "Fail": "rx-library-3",
+      "What": "tiptoe along the wall"
+     }
+    },
+    {
+     "Text": "Poke it and see what happens.",
+     "Goto": "rx-library-3"
+    }
+   ]
+  },
+  "rx-library-2": {
+   "Text": [
+    "Between two stacks you find a reading nook with a chair, a lamp and a pile of picture books. Under the lamp lies a small black box, warm, with a page folded beside it. The page says, what you seek is not the book, it is the reading."
+   ],
+   "Choices": [
+    {
+     "Text": "Try the puzzle of the box.",
+     "Puzzle": {
+      "Item": "Warm black box",
+      "Then": "rx-library-4"
+     }
+    },
+    {
+     "Text": "Take the books for the kids and go.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Map scrap": 2
+      },
+      "xp": 70
+     }
+    }
+   ]
+  },
+  "rx-library-3": {
+   "Text": [
+    "The pagewyrm wakes with a papery cough. It uncurls, ream after ream, shedding a blizzard of old words. It does not want to eat you. It wants to read you, which is somehow worse."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight it off!",
+     "Fight": {
+      "Foes": [
+       [
+        "pagewyrm",
+        1
+       ]
+      ],
+      "Win": "rx-library-2",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-library-4": {
+   "Text": [
+    "The box opens like a flower and a voice reads aloud the first page of a story no one living has heard. Then it clicks shut. A cord of fine silver wire spills out, with a tiny reader that hums when you hold it."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the tiny reader.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 100
+     }
+    },
+    {
+     "Text": "Take the story and leave the reader to its dreaming.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Map scrap": 2
+      },
+      "rep": {
+       "seed-keepers": 2
+      },
+      "xp": 100
+     }
+    }
+   ]
+  },
+  "ruin-observatory": {
+   "Text": [
+    "A white dome sits on a hill, and a long slit in its roof opens on the sky. Inside, a great tube of brass points at nothing. At night, they say, it points at something. The door is unlocked. It was always unlocked, says the note."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb the stair to the dome.",
+     "Goto": "rx-observatory-1"
+    },
+    {
+     "Text": "Check the winch that turns the dome.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "rx-observatory-2",
+      "Fail": "rx-observatory-1",
+      "What": "check the winch that turns the dome"
+     }
+    },
+    {
+     "Text": "Listen for what the tube is listening for.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rx-observatory-2",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "rx-observatory-1": {
+   "Text": [
+    "The great tube turns by itself, a finger's width at a time. It follows something. You look where it points and see only blue day, but the hairs on your arms stand up all the same."
+   ],
+   "Choices": [
+    {
+     "Text": "Look through the eyepiece.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 14,
+      "Pass": "rx-observatory-2",
+      "Fail": "rx-observatory-3",
+      "What": "look through the eyepiece"
+     }
+    },
+    {
+     "Text": "Link to the old scope and ask what it follows.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rx-observatory-2",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ]
+  },
+  "rx-observatory-2": {
+   "Text": [
+    "Through the glass, you see a bright spot, no bigger than a seed, drifting. It is not a star. It moves in a patient circle. It blinks, then blinks again, in a pattern you almost understand. Behind you, the stair creaks."
+   ],
+   "Choices": [
+    {
+     "Text": "Copy the pattern onto your map scrap.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 14,
+      "Pass": "rx-observatory-4",
+      "Fail": "rx-observatory-3",
+      "What": "copy the pattern onto your map scrap"
+     }
+    },
+    {
+     "Text": "Take the star-charts from the desk and run.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Map scrap": 2
+      },
+      "xp": 70
+     }
+    }
+   ]
+  },
+  "rx-observatory-3": {
+   "Text": [
+    "A lantern of cold light rises out of the dark corner and hangs at the end of the tube. A hollowstar. It drinks the light from your lamp, your hands and your eyes until the room is dim as a grave."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the hollowstar!",
+     "Fight": {
+      "Foes": [
+       [
+        "hollowstar",
+        1
+       ]
+      ],
+      "Win": "rx-observatory-4",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "rx-observatory-4": {
+   "Text": [
+    "The pattern repeats, and when you hold up the warm box it answers, quiet and kind, with a tone like a distant bell. A hatch slides open in the floor, with a small case inside. The sky winks again, as if pleased with you."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the case of old star-glass.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 110
+     }
+    },
+    {
+     "Text": "Take the charts and leave the case closed.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Map scrap": 3,
+       "Power cell": 1
+      },
+      "xp": 110
+     }
+    }
+   ]
+  },
+  "ruin-cinema": {
+   "Text": [
+    "The cinema marquee is cracked, but the bulbs still glow in a slow chase, one after another, around the edge. Inside it is dark and smells of old popcorn and warm dust. A screen as wide as a barn wall sits at the far end, and it is on."
+   ],
+   "Choices": [
+    {
+     "Text": "Take a seat in the dark.",
+     "Goto": "rx-cinema-1"
+    },
+    {
+     "Text": "Find the projection room.",
+     "If": {
+      "role": "tinker"
+     },
+     "Goto": "rx-cinema-2",
+     "Do": {
+      "xp": 10
+     }
+    },
+    {
+     "Text": "Climb the balcony and watch from above.",
+     "If": {
+      "role": "rover"
+     },
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "rx-cinema-2",
+      "Fail": "rx-cinema-1",
+      "What": "climb the balcony and watch from above"
+     }
+    }
+   ]
+  },
+  "rx-cinema-1": {
+   "Text": [
+    "The film shows a laughing family at a table, passing a bowl, in colors so bright they hurt. As you watch, someone on the screen turns and waves at you. The wave is a little too real. Then the light leans out of the screen."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the loose light!",
+     "Fight": {
+      "Foes": [
+       [
+        "flickerling",
+        2
+       ]
+      ],
+      "Win": "rx-cinema-2",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Talk to them kindly and tell them the show is over.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "rx-cinema-3",
+      "Fail": "rx-cinema-2",
+      "What": "talk to them kindly and tell them"
+     }
+    }
+   ]
+  },
+  "rx-cinema-2": {
+   "Text": [
+    "The projection room is a small cave of reels and old brass. A machine ticks, patient, throwing the film. Beside it a ticket stub sits in a tin with a note, for the one who stays to the end. A lever on the wall is marked, stop."
+   ],
+   "Choices": [
+    {
+     "Text": "Pull the lever and let the film end.",
+     "Goto": "rx-cinema-3"
+    },
+    {
+     "Text": "Take the reels and run.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Scrap": 3
+      },
+      "xp": 60
+     }
+    }
+   ]
+  },
+  "rx-cinema-3": {
+   "Text": [
+    "The screen goes white, then softly dark. In the quiet you hear the room settle, like people getting up to leave. Something warm lands in your hand, a small silver ring with a button, and a paper bag of old, strange, perfectly good salt."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the silver ring.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 85
+     }
+    },
+    {
+     "Text": "Take the salt, the bag and the lamp oil.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Jerky": 2,
+       "Power cell": 1
+      },
+      "xp": 85
+     }
+    }
+   ]
+  },
+  "ruin-park": {
+   "Text": [
+    "The theme park rises out of the ash like a tooth. A great wheel, a tall slide, a castle of faded paint. A small cart waits at the gate and chimes, please keep your hands inside the ride at all times. The chime is the loveliest sound you have heard all week."
+   ],
+   "Choices": [
+    {
+     "Text": "Pay the gate, walk in.",
+     "Goto": "rx-park-1"
+    },
+    {
+     "Text": "Hop the fence and take the back road.",
+     "If": {
+      "role": "rover"
+     },
+     "Check": {
+      "Skill": "Driving",
+      "Dc": 12,
+      "Pass": "rx-park-2",
+      "Fail": "rx-park-1",
+      "What": "hop the fence and take the back road"
+     }
+    },
+    {
+     "Text": "Follow the sweet smell of old sugar.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rx-park-2"
+    }
+   ],
+   "Glow": 2
+  },
+  "rx-park-1": {
+   "Text": [
+    "The rail of the big coaster runs overhead, bent and shining. A coastercar waits at the platform, its single lamp blinking. It has been waiting for a rider for two hundred years. It is very excited."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the coastercar!",
+     "Fight": {
+      "Foes": [
+       [
+        "coastercar",
+        1
+       ]
+      ],
+      "Win": "rx-park-2",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Plant your feet and turn its rush aside.",
+     "If": {
+      "role": "warden"
+     },
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 14,
+      "Pass": "rx-park-2",
+      "Fail": "rx-park-1",
+      "What": "plant your feet and turn its rush"
+     }
+    }
+   ]
+  },
+  "rx-park-2": {
+   "Text": [
+    "The castle at the top is hollow, and in its hall sits a figure in a faded costume, a giant mouse or bear, nobody can say. Its head is off and sits beside it on the throne. Behind it, a door says, staff only. The head says, welcome, friend."
+   ],
+   "Choices": [
+    {
+     "Text": "Open the staff door.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 14,
+      "Pass": "rx-park-3",
+      "Fail": "rx-park-4",
+      "What": "open the staff door"
+     }
+    },
+    {
+     "Text": "Thank the head and ask what it guards.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "rx-park-3",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ]
+  },
+  "rx-park-3": {
+   "Text": [
+    "The back room holds crates of prizes, a chest with a light blinking, and a flat grey case labelled in curls, for the best rider. The head says from the hall, you have earned it. You did not know you were competing."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the grey case and the humming prize.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 2,
+      "xp": 130
+     }
+    },
+    {
+     "Text": "Take the crate of toys and lamp oil.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Power cell": 2,
+       "Scrap": 3
+      },
+      "xp": 90
+     }
+    }
+   ]
+  },
+  "rx-park-4": {
+   "Text": [
+    "The door screams, and the park wakes. All the rides start at once, wheel turning, music playing, a laugh track wheezing out of the dark. A second coastercar rolls down the rail, headlamp bright, and an old guard bot rolls out of the castle behind it."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight your way through!",
+     "Fight": {
+      "Foes": [
+       [
+        "coastercar",
+        1
+       ]
+      ],
+      "Win": "rx-park-3",
+      "Lose": "hollow:clinic"
+     }
+    }
+   ]
+  },
+  "ruin-planetarium": {
+   "Text": [
+    "Inside the round hall, the ceiling is a black bowl, and the old projector turns on as you enter. Stars bloom across the dome in a sky that no one living has seen, so many of them that you laugh before you can stop yourself. A voice says, lie back and look up."
+   ],
+   "Choices": [
+    {
+     "Text": "Lie back and look up.",
+     "Goto": "rx-planetarium-1"
+    },
+    {
+     "Text": "Reach for the voice and ask what it wants.",
+     "If": {
+      "role": "psion"
+     },
+     "Goto": "rx-planetarium-2",
+     "Do": {
+      "xp": 10
+     }
+    },
+    {
+     "Text": "Link to the projector and take the star-names.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rx-planetarium-2"
+    }
+   ]
+  },
+  "rx-planetarium-1": {
+   "Text": [
+    "The stars wheel slowly. One of them drifts lower than the rest. It is not painted. It is cold and round and drinks the light off your hands. Another follows, then another. The hollowstars have come to see the show."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the hollowstars!",
+     "Fight": {
+      "Foes": [
+       [
+        "hollowstar",
+        1
+       ]
+      ],
+      "Win": "rx-planetarium-2",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Snuff the projector to starve them of light.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 14,
+      "Pass": "rx-planetarium-3",
+      "Fail": "rx-planetarium-2",
+      "What": "snuff the projector to starve them"
+     }
+    }
+   ],
+   "Glow": 1
+  },
+  "rx-planetarium-2": {
+   "Text": [
+    "The projector pauses. A single star shines on the floor at your feet, bright and warm. A panel opens in the wall behind it with a small tray holding a thing like a crystal. The voice says, now name one star, and keep it."
+   ],
+   "Choices": [
+    {
+     "Text": "Name a star and say it aloud.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 12,
+      "Pass": "rx-planetarium-3",
+      "Fail": "rx-planetarium-3",
+      "What": "name a star and say it aloud"
+     }
+    },
+    {
+     "Text": "Take the crystal without naming anything.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Power cell": 1
+      },
+      "xp": 70
+     }
+    }
+   ]
+  },
+  "rx-planetarium-3": {
+   "Text": [
+    "The star you named takes its place in the dome and glows. The panel opens a little wider, and the voice says, thank you for visiting. Something heavy and humming drops into your hand, a small brass ball with a seam of light."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the brass ball.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 1,
+      "xp": 95
+     }
+    },
+    {
+     "Text": "Take the star-chart and leave the ball for another.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Map scrap": 3
+      },
+      "xp": 95
+     }
+    }
+   ]
+  },
+  "ruin-bunker": {
+   "Text": [
+    "A round steel door sits in the hillside, half open, and a lamp burns over it. Below it, a stair spirals down. At the bottom, a chair, and in it, a guard, asleep for two hundred years with a rifle across his knees. He snores. A tune plays softly from his chest."
+   ],
+   "Choices": [
+    {
+     "Text": "Creep past the sleeping guard.",
+     "Goto": "rx-bunker-1"
+    },
+    {
+     "Text": "Wake him gently and explain things.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "rx-bunker-3",
+      "Fail": "rx-bunker-2",
+      "What": "wake him gently and explain things"
+     }
+    },
+    {
+     "Text": "Take the rifle from his hands without a sound.",
+     "If": {
+      "role": "warden"
+     },
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 14,
+      "Pass": "rx-bunker-3",
+      "Fail": "rx-bunker-2",
+      "What": "take the rifle from his hands without"
+     }
+    }
+   ],
+   "Glow": 3
+  },
+  "rx-bunker-1": {
+   "Text": [
+    "Past the chair, a long corridor runs into the hill. Each door has a number and a small green light. One light is red. One door stands slightly ajar, and the guard's snore falters. You freeze. He does not wake. Not yet."
+   ],
+   "Choices": [
+    {
+     "Text": "Slip through the open door.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 14,
+      "Pass": "rx-bunker-3",
+      "Fail": "rx-bunker-2",
+      "What": "slip through the open door"
+     }
+    },
+    {
+     "Text": "Cut the guard's alarm tune, wire by wire.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 14,
+      "Pass": "rx-bunker-3",
+      "Fail": "rx-bunker-2",
+      "What": "cut the guard's alarm tune, wire by"
+     }
+    },
+    {
+     "Text": "Move like a shadow along the wall.",
+     "If": {
+      "origin": "beast"
+     },
+     "Goto": "rx-bunker-3"
+    }
+   ]
+  },
+  "rx-bunker-2": {
+   "Text": [
+    "The guard opens his eyes. They are clear and blank and kind. He says, you are not on the list. His rifle lifts, a chair-wheeled nightkeeper machine rises from the floor behind him, and the lamp over the door starts to flash."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight the nightkeeper!",
+     "Fight": {
+      "Foes": [
+       [
+        "nightkeeper",
+        1
+       ]
+      ],
+      "Win": "rx-bunker-3",
+      "Lose": "hollow:clinic"
+     }
+    },
+    {
+     "Text": "Give it the old stand-down code.",
+     "If": {
+      "origin": "machine"
+     },
+     "Goto": "rx-bunker-3",
+     "Do": {
+      "xp": 20
+     }
+    }
+   ]
+  },
+  "rx-bunker-3": {
+   "Text": [
+    "The vault room is cold and still. Racks of cases, boxes and sealed packs, a map of the old world on one wall with small pins gone to rust. A note on the table says, if you can read this, you are the list. The guard sighs and goes back to sleep."
+   ],
+   "Choices": [
+    {
+     "Text": "Take two of the humming cases.",
+     "Goto": "back",
+     "Do": {
+      "artifact": 2,
+      "xp": 150
+     }
+    },
+    {
+     "Text": "Take the packs, the rope and the old map.",
+     "Goto": "back",
+     "Do": {
+      "give": {
+       "Ammo": 3,
+       "Rope": 1,
+       "Map scrap": 2,
+       "Power cell": 1
+      },
+      "xp": 120
+     }
+    }
+   ]
+  }
+ }
+}

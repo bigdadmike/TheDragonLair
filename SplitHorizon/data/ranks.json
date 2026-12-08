@@ -1,0 +1,50 @@
+[
+ {
+  "Name": "Burned",
+  "From": -100,
+  "To": -75,
+  "Means": "their runners and ICE hunt you on sight; their systems run one ICE tier hotter for you"
+ },
+ {
+  "Name": "Hunted",
+  "From": -74,
+  "To": -40,
+  "Means": "a price on you in their turf; their dealer will not sell to you"
+ },
+ {
+  "Name": "Distrusted",
+  "From": -39,
+  "To": -10,
+  "Means": "doors closed; prices doubled"
+ },
+ {
+  "Name": "Unknown",
+  "From": -9,
+  "To": 9,
+  "Means": "where everyone starts"
+ },
+ {
+  "Name": "Known",
+  "From": 10,
+  "To": 29,
+  "Means": "small jobs; their dealer's front counter; their module's door opens"
+ },
+ {
+  "Name": "Trusted",
+  "From": 30,
+  "To": 59,
+  "Means": "real jobs; the back room; their safehouse"
+ },
+ {
+  "Name": "Connected",
+  "From": 60,
+  "To": 84,
+  "Means": "rare gear, cyberware, trainers and skills only they teach"
+ },
+ {
+  "Name": "Made",
+  "From": 85,
+  "To": 100,
+  "Means": "one of theirs: recruits, their crews back you up, a say in their moves"
+ }
+]

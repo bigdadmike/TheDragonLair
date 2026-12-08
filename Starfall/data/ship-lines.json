@@ -1,0 +1,159 @@
+{
+ "_about": "Shakespeare, 2026-11-30, S6. Port: one line the ship says on arrival, by the port's pattern Id from trade.json (two each; alternate). Fight: her lines by event, to replace Doc's stand-ins. Her rules hold: ledger order, the log and never an opinion, no advice. She never says what to do in a fight; she says what is so. No rank word is in any line, so the engine may put Acting-Captain or Captain in front where it wants.",
+ "Port": {
+  "mine": [
+   "{ship}> A mine. Ore is cheap here. Provisions and machinery are wanted.",
+   "{ship}> Mine port. It sells rock and buys everything else."
+  ],
+  "farm": [
+   "{ship}> A farm. Provisions are cheap here. Machinery is wanted, and ore a little.",
+   "{ship}> Farm port. It sells food and pays for tools."
+  ],
+  "foundry": [
+   "{ship}> A foundry. Machinery is cheap here. Ore is wanted most.",
+   "{ship}> Foundry port. Ore goes in. Machinery comes out, at the lowest price on the chart."
+  ],
+  "depot": [
+   "{ship}> A depot. Everything is sold a little dear and bought a little cheap.",
+   "{ship}> Depot. Fuel and a berth. The log does not have a good trade made here."
+  ],
+  "market": [
+   "{ship}> A market. It pays over the plain price for all three, and charges more than that to buy.",
+   "{ship}> Market port. It pays well. The log has few captains who bought here twice."
+  ],
+  "yard": [
+   "{ship}> A yard. Machinery is a little cheap. Ore is wanted. The slips are open for work on me.",
+   "{ship}> Yard port. Repairs and refits are done here, and billed here."
+  ],
+  "hub": [
+   "{ship}> A hub. Plain prices for all three. The board is the longest in the region.",
+   "{ship}> Hub port. Nothing is cheap and nothing is dear. The Trust keeps an office here."
+  ],
+  "haven": [
+   "{ship}> A haven. No customs house. It sells nothing and pays well for all three. The log does not have receipts.",
+   "{ship}> Haven port. Nobody here will ask what is in the hold. Nobody will vouch for it either."
+  ]
+ },
+ "Fight": {
+  "_fields": "{n} contacts, {hull} a hull class, {range} long|medium|close, {hp} {max} hull points, {sum} marks, {lots}, {port}, {days}. A kind uses only its own fields.",
+  "contact": {
+   "Fields": [
+    "n",
+    "hull",
+    "range"
+   ],
+   "Lines": [
+    "{ship}> Contacts, {n}. {hull}. {range} range.",
+    "{ship}> {n} on the screen. {hull}, at {range} range. They have seen us."
+   ]
+  },
+  "hailed": {
+   "Fields": [],
+   "Lines": [
+    "{ship}> They are hailing.",
+    "{ship}> A hail. Open channel."
+   ]
+  },
+  "hit_taken": {
+   "Fields": [
+    "hp",
+    "max"
+   ],
+   "Lines": [
+    "{ship}> Hit. Hull, {hp} of {max}.",
+    "{ship}> That one came through. Hull, {hp} of {max}. Entered."
+   ]
+  },
+  "soaked": {
+   "Fields": [],
+   "Lines": [
+    "{ship}> Hit. The screens took it.",
+    "{ship}> A hit, on the screens. Nothing to enter."
+   ]
+  },
+  "we_hit": {
+   "Fields": [],
+   "Lines": [
+    "{ship}> Our shot is home.",
+    "{ship}> A hit on them. Entered."
+   ]
+  },
+  "we_missed": {
+   "Fields": [],
+   "Lines": [
+    "{ship}> A miss. One round spent.",
+    "{ship}> Wide. The log has it as a warning shot."
+   ]
+  },
+  "crippled": {
+   "Fields": [
+    "hp",
+    "max"
+   ],
+   "Lines": [
+    "{ship}> Hull, {hp} of {max}. I cannot break off like this.",
+    "{ship}> A quarter of the hull left. The helm is slow. Breaking off is closed to us."
+   ]
+  },
+  "broke_off": {
+   "Fields": [],
+   "Lines": [
+    "{ship}> We are clear. No contacts.",
+    "{ship}> Clear. They are not following. Damage entered."
+   ]
+  },
+  "won": {
+   "Fields": [
+    "sum"
+   ],
+   "Lines": [
+    "{ship}> They have struck. Prize money, {sum}.",
+    "{ship}> It is over. {sum} to the account. Repairs will come out of it."
+   ]
+  },
+  "they_ran": {
+   "Fields": [],
+   "Lines": [
+    "{ship}> Contacts leaving.",
+    "{ship}> They have had enough. The log has it as a win."
+   ]
+  },
+  "robbed": {
+   "Fields": [
+    "lots",
+    "sum"
+   ],
+   "Lines": [
+    "{ship}> They took {lots} lots and {sum}. They left the strongbox floor. Entered.",
+    "{ship}> Hold, empty. Cash, less {sum}. Nobody hurt. Entered."
+   ]
+  },
+  "paid_toll": {
+   "Fields": [
+    "sum"
+   ],
+   "Lines": [
+    "{ship}> Toll paid, {sum}. They are standing off.",
+    "{ship}> {sum}, paid. The log has it under fees."
+   ]
+  },
+  "towed": {
+   "Fields": [
+    "port",
+    "sum",
+    "days"
+   ],
+   "Lines": [
+    "{ship}> A tug has us. {port}, {days} days. The tow is {sum}, due on arrival.",
+    "{ship}> We are under tow to {port}. {sum}. It is expensive and it is entered."
+   ]
+  },
+  "ship_lost": {
+   "Fields": [],
+   "Lines": [
+    "{ship}> They are taking me. The log closes here. Last entry: all hands alive.",
+    "{ship}> I am a prize now. The paper goes with me. You owe nothing more on it."
+   ]
+  }
+ }
+}

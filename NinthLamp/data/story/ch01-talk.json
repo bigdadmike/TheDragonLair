@@ -1,0 +1,82 @@
+{
+ "_about": "The Ninth Lamp, chapter 1: what the townsfolk say, in the keyword shape Doc asked for (Ultima style, not Ultima's words). Shakespeare, 2026-12-02. Every person answers NAME, JOB and BYE. Any other word they use in an answer that is written in CAPITALS is a word the player can ask about next; every capital word has an entry. An entry the player has not been told about can still be asked if typed or picked. UNKNOWN is said to anything else. Do keys are the chapter script's (JOURNAL-LINE, FLAG). One sentence a line, for the reader.",
+ "People": {
+  "oswin": {
+   "Where": "Wickmere Cross, the lamp house",
+   "Look": "An old man with shaking hands and a coat too big for him.",
+   "Words": {
+    "NAME": ["Oswin. I light the LAMP here. Lit it, I should say."],
+    "JOB": ["Lamplighter, the same as you. Eleven THOUSAND nights."],
+    "LAMP": ["The Eighth lamp, from the sea. You speak to it, and it listens, and it takes its PRICE."],
+    "PRICE": ["Something you remember. Pick it gladly and it hurts less. I picked my WIFE, a little at a time, and never knew."],
+    "WIFE": ["I know I had one. I know I would say it was worth it. I cannot tell you her name."],
+    "THOUSAND": ["Eleven thousand lightings. A breakfast each, mostly. I am made of the breakfasts I do not remember."],
+    "DARK": ["Out there it takes a tenth, and it does not ask. That is the old saying. I never knew what it meant until tonight."],
+    "ALDERSFORD": ["The NINTH lamp. Four hundred people. Somebody put it out."],
+    "NINTH": ["The next lamp east. Its light and mine meet on the hill. They have met every night for three hundred years."],
+    "WORDS": ["One for the road, and one for the door, and one for whoever comes after. Nobody ever told any of us why."],
+    "BYE": ["Come back. I would like to tell somebody about tonight, while I still remember it."],
+    "UNKNOWN": ["I do not know that. Or I did, once."]
+   },
+   "Do": {"DARK": {"JOURNAL-LINE": "Oswin: the dark takes a tenth, and does not ask."}}
+  },
+  "bellamy": {
+   "Where": "Aldersford, the green",
+   "Look": "A broad woman in a reeve's chain, with a voice used to being listened to.",
+   "Words": {
+    "NAME": ["Mother Bellamy. I am the reeve. I did not think anyone would COME."],
+    "JOB": ["I keep the village. Tonight I am counting the CHILDREN."],
+    "COME": ["We sent a boy west for Wickmere when the light went. He came back in an hour and could not say where he had been."],
+    "CHILDREN": ["One house in ten. One child in ten. Counted, like a TITHE."],
+    "TITHE": ["A tenth, for the lord. My grandmother said that. I never asked her which lord."],
+    "LAMP": ["Somebody wrapped it. Somebody careful. Ask the MILLER what he saw; he was up all night."],
+    "MILLER": ["Gwilym. He will not talk to anyone. His daughter kept her name, and he does not know why."],
+    "CORD": ["Nobody here ties a knot like that. Nobody here uses grey cord. Try the RIVER road."],
+    "RIVER": ["The drowned mill road, down past the ford. Things wash up there that nobody can account for."],
+    "BYE": ["Mind the edge of the light."],
+    "UNKNOWN": ["Ask me in the morning. Tonight I have children to count."]
+   },
+   "Do": {"MILLER": {"FLAG": "ask-gwilym"}}
+  },
+  "gwilym": {
+   "Where": "Aldersford, the mill (from scene 12, if ask-gwilym)",
+   "Look": "A floury man who has not slept, and does not want to.",
+   "Words": {
+    "NAME": ["Gwilym. The mill is MINE."],
+    "JOB": ["I grind. The WHEEL stopped last night. First time in nineteen years."],
+    "MINE": ["Mine and my DAUGHTER's."],
+    "DAUGHTER": ["She kept her name. The girl next door did not. I do not know why. I said hers over and over, all night."],
+    "WHEEL": ["It stopped before the light went out. As if it knew."],
+    "WOMAN": ["I did not say I saw anybody."],
+    "BYE": ["Shut the door after you."],
+    "UNKNOWN": ["I grind corn. I do not know about that."]
+   },
+   "_note": "Gwilym will not say WOMAN's real answer in chapter 1: what he saw is the interlude, played after this chapter. In chapter 2 his WOMAN entry changes by the interlude's FACT."
+  },
+  "ninth": {
+   "Where": "Aldersford, after scene 12",
+   "Look": "A girl of about eight, very sure of herself, with a dog that is not hers.",
+   "Words": {
+    "NAME": ["Ninth. I was born again when it came on. So I am Ninth."],
+    "JOB": ["I am teaching the DOG to sit."],
+    "DOG": ["He is not mine. He came with you. I think he is yours. He likes me better."],
+    "OLD": ["My old name? I do not know it. Papa does. He says it is pretty. I like Ninth."],
+    "BYE": ["Bye. Come back and see the dog."],
+    "UNKNOWN": ["I do not know. Ask Papa."]
+   }
+  },
+  "fence": {
+   "Where": "the dark road, scene 5",
+   "Look": "A man mending a fence with no light, soaked through, very polite.",
+   "Words": {
+    "NAME": ["I had one. It will come to me."],
+    "JOB": ["I OWE a fence. I said I would mend it, and I did not, and here I am."],
+    "OWE": ["Everything owed is owed to the CROWN, after."],
+    "CROWN": ["Which crown? I knew a moment ago."],
+    "BYE": ["Mind how you go. It is all owing, out here."],
+    "UNKNOWN": ["I would not know. I only owe a fence."]
+   },
+   "Do": {"OWE": {"JOURNAL-LINE": "A dead man mending a fence said every debt is owed to the crown, after."}}
+  }
+ }
+}

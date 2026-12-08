@@ -1,0 +1,187 @@
+{
+ "Prefix": "dra",
+ "Title": "The Late Fee",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "dra-c1-s01",
+   "Act": 0,
+   "Module": "dra",
+   "Title": "The lending desk",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "The Deep Racks. 02:10. The lending desk is four server doors on trestles. A fan turns behind it.",
+    "LIBRARIAN> Wet Ink, one copy, out nine weeks. Borrower: Flux. I do not want an apology. I want the copy.",
+    "sYn3rgy> A library with a late fee. I approve of the whole arrangement."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the job.",
+     "Next": "dra-c1-s02",
+     "Effects": {
+      "flags": [
+       "dra-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Ask what the fee is.",
+     "Next": "dra-c1-s02",
+     "Effects": {
+      "xp": 5,
+      "flags": [
+       "dra-took-it",
+       "dra-asked-fee"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 17
+  },
+  {
+   "Id": "dra-c1-s02",
+   "Act": 0,
+   "Module": "dra",
+   "Title": "Where Flux keeps things",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Flux keeps a locker on a host nobody owns, three racks down. The lock is a handshake."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "dra-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 27
+  },
+  {
+   "Id": "dra-c1-s03",
+   "Act": 0,
+   "Module": "dra",
+   "Title": "The copy",
+   "Chapter": 0,
+   "Trigger": "encounter-done:dra-e01",
+   "Text": [
+    "The copy is there. So is a second copy, and a third. Flux has been lending it out.",
+    "sYn3rgy> One borrowed. Three on the shelf. He has opened a branch."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the one copy back.",
+     "Next": "dra-c1-s04",
+     "Effects": {
+      "rep": {
+       "commons": 4
+      },
+      "flags": [
+       "dra-returned-one"
+      ]
+     }
+    },
+    {
+     "Text": "Take all three to the Librarian.",
+     "Next": "dra-c1-s04",
+     "Effects": {
+      "rep": {
+       "commons": 7
+      },
+      "flags": [
+       "dra-returned-all",
+       "dra-flux-knows"
+      ]
+     }
+    },
+    {
+     "Text": "Take one back and keep one.",
+     "Next": "dra-c1-s04",
+     "Effects": {
+      "program": "msk-3",
+      "rep": {
+       "commons": 2
+      },
+      "flags": [
+       "dra-kept-a-copy"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 32
+  },
+  {
+   "Id": "dra-c1-s04",
+   "Act": 0,
+   "Module": "dra",
+   "Title": "Stamped",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "LIBRARIAN> Returned. Nine weeks. The fee is one favour, and it is his, not yours.",
+    "She stamps a card and slides it across. It has your handle on it."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the card.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "flags": [
+       "dra-done",
+       "dra-library-card"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 42
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "dra-e01",
+   "Reuse": "",
+   "Kind": "puzzle",
+   "Tier": "1",
+   "Ice": [],
+   "Objective": "open Flux's locker",
+   "Fail": {
+    "heat": 1,
+    "flags": [
+     "dra-locker-jammed"
+    ]
+   },
+   "Reward": {
+    "xp": 20,
+    "flags": [
+     "dra-has-copy"
+    ]
+   },
+   "Note": "jackless, handshake length 3",
+   "Scene": "dra-c1-s02",
+   "Line": 30
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}

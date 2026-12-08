@@ -1,0 +1,103 @@
+{
+ "_about": "Starfall's exchange (Gandor GM-DESIGN s22, 2026-12-02 16:11; ruled 16:54 #10 as a PORT of SH2's exchange.py, the Meridian 25). Six houses; each 28 days (the paper's clock) a price moves by its Drift, a Noise swing and sometimes a Shock (the news), and pays its Dividend. The numbers are Gandor's research\\sim_exchange.py; s22.3's year returns are their targets. Prices move by a hash of the game's seed and the day, never the dice stream (SH2's way). NetRunner.",
+ "Floors": [
+  "Anchorhold",
+  "Saltmere",
+  "Vellum",
+  "Redoubt"
+ ],
+ "FloorPatterns": [
+  "hub"
+ ],
+ "Block": 1000,
+ "FeePct": 1,
+ "Period": 28,
+ "ReadDc": 12,
+ "ReadKnows": 3,
+ "Houses": [
+  {
+   "Id": "TR",
+   "Name": "Greyline Trust",
+   "Drift": 0.4,
+   "Noise": 3,
+   "Shock": 10,
+   "Size": 12,
+   "Dividend": 0.6,
+   "Bio": "Steady: it banks on everyone's paper, yours included."
+  },
+  {
+   "Id": "OS",
+   "Name": "Ostrel Lines",
+   "Drift": 0.5,
+   "Noise": 5,
+   "Shock": 15,
+   "Size": 15,
+   "Dividend": 0.5,
+   "Bio": "Liners and mail on the long lanes."
+  },
+  {
+   "Id": "CV",
+   "Name": "Corrigan & Vey",
+   "Drift": 1.2,
+   "Noise": 6,
+   "Shock": 20,
+   "Size": 18,
+   "Dividend": 0.4,
+   "Bio": "Yards and hulls; they built half the ships in the Tail."
+  },
+  {
+   "Id": "DO",
+   "Name": "Dolan Ore Combine",
+   "Drift": 1.5,
+   "Noise": 7,
+   "Shock": 20,
+   "Size": 20,
+   "Dividend": 0.3,
+   "Bio": "Ore, and the war that eats it."
+  },
+  {
+   "Id": "HC",
+   "Name": "Halden Charter Company",
+   "Holder": "HA",
+   "Drift": 1.4,
+   "Noise": 6,
+   "Shock": 20,
+   "Size": 22,
+   "Dividend": 0.4,
+   "Bio": "The Free Worlds' fortunes, in one share."
+  },
+  {
+   "Id": "CA",
+   "Name": "Compact Arms Board",
+   "Holder": "VA",
+   "Drift": 2.0,
+   "Noise": 9,
+   "Shock": 25,
+   "Size": 25,
+   "Dividend": 0.2,
+   "Bio": "The empire's growth. War is good for it."
+  }
+ ],
+ "UpChance": 45,
+ "Ticker": {
+  "Open": "The exchange is open. Prices as of the morning bell.",
+  "Up": "{house}, up {n}. On news of {reason}.",
+  "Down": "{house}, down {n}. On news of {reason}.",
+  "Dividend": "{house} pays its dividend: {n} a share, to holders of record.",
+  "Insider": "Your contact's word on {house} is a day ahead of the board.",
+  "Close": "The exchange is closed. The board will be chalked again at the morning bell.",
+  "Ship": "The log has the shares, Captain. The log does not have an opinion of them."
+ },
+ "Reasons": {
+  "up": [
+   "a good cycle on its lanes",
+   "a contract signed",
+   "a boom at its ports"
+  ],
+  "down": [
+   "a raid on its lanes",
+   "a strike at its yards",
+   "a bad cycle on its lanes"
+  ]
+ }
+}

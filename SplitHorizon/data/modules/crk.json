@@ -1,0 +1,190 @@
+{
+ "Prefix": "crk",
+ "Title": "The Crack",
+ "MinAct": 2,
+ "MinLevel": 3,
+ "Entry": "act:2",
+ "EntryRaw": "act>=2",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "crk-c1-s01",
+   "Act": 0,
+   "Module": "crk",
+   "Title": "The Undernet Choir",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "THE GRID> We regret to inform you that a cracked build is circulating. Again.",
+    "A text from an unknown number: a picture of a choir robe, and an address in the Wash.",
+    "sYn3rgy> The Undernet Choir. They crack everything that sells and sing about it. Badly."
+   ],
+   "Choices": [
+    {
+     "Text": "Go to the address.",
+     "Next": "crk-c1-s02",
+     "Effects": {
+      "flags": [
+       "crk-on-it"
+      ]
+     }
+    },
+    {
+     "Text": "Trace the number first.",
+     "Next": "crk-c1-s02",
+     "Effects": {
+      "xp": 10,
+      "flags": [
+       "crk-on-it",
+       "crk-traced-number"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  },
+  {
+   "Id": "crk-c1-s02",
+   "Act": 0,
+   "Module": "crk",
+   "Title": "The choir's server",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "A rack in a laundromat basement hums under the dryers. Every cracked app on the Grid passed through it."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "crk-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  },
+  {
+   "Id": "crk-c1-s03",
+   "Act": 0,
+   "Module": "crk",
+   "Title": "The choirmaster",
+   "Chapter": 0,
+   "Trigger": "encounter-done:crk-e01",
+   "Text": [
+    "The choirmaster is a girl of nineteen called Hymn.",
+    "She cracks apps because the Grid takes thirty percent from people who cannot afford it.",
+    "HYMN> I crack corp apps for free and indie apps by accident. Yours was an accident. Mostly."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask her to protect your releases instead.",
+     "Next": "crk-c1-s04",
+     "Effects": {
+      "rep": {
+       "commons": 4
+      },
+      "flags": [
+       "crk-deal"
+      ],
+      "crew": "won"
+     }
+    },
+    {
+     "Text": "Hand the server to the Grid's lawyers.",
+     "Next": "crk-c1-s04",
+     "Effects": {
+      "credits": 800,
+      "rep": {
+       "aurelian": 6,
+       "commons": -6
+      },
+      "flags": [
+       "crk-reported"
+      ]
+     }
+    },
+    {
+     "Text": "Join the choir for a night. Crack a corp app.",
+     "Next": "crk-c1-s04",
+     "Effects": {
+      "xp": 30,
+      "heat": 3,
+      "flags": [
+       "crk-sang"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  },
+  {
+   "Id": "crk-c1-s04",
+   "Act": 0,
+   "Module": "crk",
+   "Title": "The last verse",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The dryers stop. Somebody upstairs is singing about a runner who came to the basement and left with a story.",
+    "sYn3rgy> You are in a song now. It does not scan."
+   ],
+   "Choices": [
+    {
+     "Text": "Go home.",
+     "Next": "",
+     "Effects": {
+      "xp": 25,
+      "flags": [
+       "crk-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "crk-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Barrier phantom",
+    "Sentry logic"
+   ],
+   "Objective": "get into the choir's build server",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "crk-tripped"
+    ]
+   },
+   "Reward": {
+    "xp": 40,
+    "flags": [
+     "crk-in"
+    ]
+   },
+   "Note": "",
+   "Scene": "crk-c1-s02",
+   "Line": 0
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": []
+}

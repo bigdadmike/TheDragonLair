@@ -1,0 +1,274 @@
+{
+ "Prefix": "wsd",
+ "Title": "The Ninth Ward",
+ "MinAct": 2,
+ "Entry": "rank:washline>=Known and flag:ninth-ward-seen",
+ "EntryRaw": "rank:washline>=Known and flag:ninth-ward-seen",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "wsd-c1-s01",
+   "Act": 0,
+   "Module": "wsd",
+   "Title": "Further",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "The ferryman is where he was, with the same look at your hands.",
+    "FERRYMAN> You held a line. Hold one further out. There is a house in the Ninth",
+    "FERRYMAN> Ward that still has a light on. Nobody lives there.",
+    "sYn3rgy> A light with no grid under it. Either a battery with ambitions or somebody is paying for it."
+   ],
+   "Choices": [
+    {
+     "Text": "Go out with him.",
+     "Next": "wsd-c1-s02",
+     "Effects": {
+      "flags": [
+       "wsd-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Not that far.",
+     "Next": "wsd-c1-s05",
+     "Effects": {
+      "flags": [
+       "wsd-walked",
+       "wsd-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 20
+  },
+  {
+   "Id": "wsd-c1-s02",
+   "Act": 0,
+   "Module": "wsd",
+   "Title": "The light",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The Ninth Ward is roofs. The house with the light is a third floor and an attic, the water up to the sill.",
+    "Inside, a router on a car battery, and a lamp, and a note in a child's hand: LEAVE IT ON."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave it on. Swap the battery for your spare.",
+     "Next": "wsd-c1-s04",
+     "Effects": {
+      "credits": -60,
+      "humanity": 3,
+      "flags": [
+       "wsd-left-it",
+       "wsd-lamp"
+      ]
+     }
+    },
+    {
+     "Text": "Read the router.",
+     "Next": "wsd-c1-s03",
+     "Effects": {
+      "flags": [
+       "wsd-reading"
+      ]
+     }
+    },
+    {
+     "Text": "Take the battery. Batteries are credits.",
+     "Next": "wsd-c1-s04",
+     "Effects": {
+      "credits": 80,
+      "humanity": -4,
+      "rep": {
+       "washline": -5
+      },
+      "flags": [
+       "wsd-took-battery"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 31
+  },
+  {
+   "Id": "wsd-c1-s03",
+   "Act": 0,
+   "Module": "wsd",
+   "Title": "The router",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The router is a relay. Someone in the Wash has been bouncing their",
+    "traffic through a drowned house so the trace ends at a lamp."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "wsd-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 40
+  },
+  {
+   "Id": "wsd-c1-s04",
+   "Act": 0,
+   "Module": "wsd",
+   "Title": "Back",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The ferryman does not ask what was in the house. He asks if the light is still on. It is.",
+    "FERRYMAN> Good. Some of us steer by it."
+   ],
+   "Choices": [
+    {
+     "Text": "Say nothing.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "rep": {
+       "washline": 5
+      },
+      "flags": [
+       "wsd-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 46
+  },
+  {
+   "Id": "wsd-c1-s05",
+   "Act": 0,
+   "Module": "wsd",
+   "Title": "Not that far",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "He nods and goes alone. He is back by dawn. He does not mention it again, and neither does the light."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 53
+  },
+  {
+   "Id": "wsd-c1-s06",
+   "Act": 0,
+   "Module": "wsd",
+   "Title": "Whose",
+   "Chapter": 0,
+   "Trigger": "encounter-done:wsd-e01",
+   "Text": [
+    "The relay belongs to a handle you know from the feed: Barnacle. He runs his traces out to a lamp a child left on.",
+    "sYn3rgy> He is not a bad man. He is a man with a very good idea and nobody to ask if it was his to use."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave it on, and say nothing to Barnacle.",
+     "Next": "wsd-c1-s04",
+     "Effects": {
+      "humanity": 1,
+      "flags": [
+       "wsd-left-it",
+       "wsd-knows-barnacle"
+      ]
+     }
+    },
+    {
+     "Text": "Leave it on, and tell Barnacle you know.",
+     "Next": "wsd-c1-s04",
+     "Effects": {
+      "rep": {
+       "washline": 2
+      },
+      "flags": [
+       "wsd-left-it",
+       "wsd-told-barnacle"
+      ]
+     }
+    },
+    {
+     "Text": "Cut the relay.",
+     "Next": "wsd-c1-s04",
+     "Effects": {
+      "heat": -1,
+      "humanity": -2,
+      "rep": {
+       "washline": -6
+      },
+      "flags": [
+       "wsd-left-it",
+       "wsd-cut-relay"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 59
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "wsd-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Tracer"
+   ],
+   "Objective": "read who the relay belongs to",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "wsd-traced-back"
+    ]
+   },
+   "Reward": {
+    "xp": 25,
+    "flags": [
+     "wsd-knows"
+    ]
+   },
+   "Note": "one node; the Tracer here is the lesson about Tracers - it is slow, and it is pointed the other way",
+   "Scene": "wsd-c1-s03",
+   "Line": 44
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

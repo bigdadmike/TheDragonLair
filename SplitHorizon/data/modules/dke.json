@@ -1,0 +1,288 @@
+{
+ "Prefix": "dke",
+ "Title": "Keel's Debt",
+ "MinAct": 3,
+ "Entry": "act:3 and rank:corvid>=Known",
+ "EntryRaw": "act>=3 and rank:corvid>=Known",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "dke-c1-s01",
+   "Act": 0,
+   "Module": "dke",
+   "Title": "The offer",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "Keel finds you, which is not how it usually goes. He is not armed and he is not calm.",
+    "KEEL> I owe Corvid for the Thursday crate. They will clear it if I bring them a runner for a job nobody",
+    "KEEL> comes back from clean. I am asking you to come, and I am telling you what it is.",
+    "sYn3rgy> He told you the terms first. In this city that is almost a kindness. Almost."
+   ],
+   "Choices": [
+    {
+     "Text": "Go with him.",
+     "Next": "dke-c1-s02",
+     "Effects": {
+      "flags": [
+       "dke-took-it"
+      ]
+     }
+    },
+    {
+     "Text": "Pay his debt instead.",
+     "Next": "dke-c1-s05",
+     "Effects": {
+      "credits": -1200,
+      "humanity": 3,
+      "rep": {
+       "washline": 6
+      },
+      "flags": [
+       "dke-paid",
+       "dke-done"
+      ]
+     }
+    },
+    {
+     "Text": "No.",
+     "Next": "dke-c1-s06",
+     "Effects": {
+      "flags": [
+       "dke-refused",
+       "dke-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 18
+  },
+  {
+   "Id": "dke-c1-s02",
+   "Act": 0,
+   "Module": "dke",
+   "Title": "The job",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The job is Corvid's own drone-control host. Corvid wants a record wiped from it: the flight that",
+    "carried the cold-case over the Wash. It wants a runner's signature on the wipe, not its own.",
+    "sYn3rgy> They want it to have been you.",
+    "sYn3rgy> If this ever surfaces, the log says a runner did it. That is the job. Not the wipe. The signature."
+   ],
+   "Choices": [
+    {
+     "Text": "Do the wipe. Sign it.",
+     "Next": "dke-c1-s03",
+     "Effects": {
+      "flags": [
+       "dke-signing"
+      ]
+     }
+    },
+    {
+     "Text": "Do the wipe. Sign it with Corvid's dispatcher's key instead.",
+     "Next": "dke-c1-s03",
+     "Effects": {
+      "heat": 2,
+      "flags": [
+       "dke-signing",
+       "dke-their-key"
+      ]
+     }
+    },
+    {
+     "Text": "Walk out and take Keel with you.",
+     "Next": "dke-c1-s06",
+     "Effects": {
+      "rep": {
+       "corvid": -5,
+       "washline": 4
+      },
+      "flags": [
+       "dke-refused",
+       "dke-took-keel",
+       "dke-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 30
+  },
+  {
+   "Id": "dke-c1-s03",
+   "Act": 0,
+   "Module": "dke",
+   "Title": "Drone control",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Corvid's drone-control host is the best-defended thing on Dockside,",
+    "and tonight the back door is propped open by its owner."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "dke-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 41
+  },
+  {
+   "Id": "dke-c1-s04",
+   "Act": 0,
+   "Module": "dke",
+   "Title": "Clear",
+   "Chapter": 0,
+   "Trigger": "encounter-done:dke-e01",
+   "Text": [
+    "Keel's debt clears. The flight record is gone. Your signature, or someone's, is on the wipe.",
+    "KEEL> I owe you now instead. That is a better creditor. I will not forget it; the Manifest keeps books.",
+    "sYn3rgy> One record fewer in the city. I kept a copy. I did not sign it.",
+    "sYn3rgy> I am not telling you where it is until you ask."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask where.",
+     "Next": "",
+     "Effects": {
+      "xp": 20,
+      "rep": {
+       "corvid": 4,
+       "washline": 5
+      },
+      "flags": [
+       "dke-done",
+       "dke-keel-owes",
+       "dke-copy-kept"
+      ]
+     }
+    },
+    {
+     "Text": "Do not ask.",
+     "Next": "",
+     "Effects": {
+      "xp": 20,
+      "humanity": -1,
+      "rep": {
+       "corvid": 4,
+       "washline": 5
+      },
+      "flags": [
+       "dke-done",
+       "dke-keel-owes"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 47
+  },
+  {
+   "Id": "dke-c1-s05",
+   "Act": 0,
+   "Module": "dke",
+   "Title": "Paid",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Twelve hundred credits. Keel does not know what to do with his hands.",
+    "KEEL> Nobody has ever done that. I do not know what it costs me yet. It costs something.",
+    "sYn3rgy> You bought a man out of a bad job with money you needed.",
+    "sYn3rgy> I have moved it from the credits column to the other one."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 20,
+      "flags": [
+       "dke-keel-owes"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 58
+  },
+  {
+   "Id": "dke-c1-s06",
+   "Act": 0,
+   "Module": "dke",
+   "Title": "No",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Keel nods. He does not argue; he expected it. He goes to find somebody else, or to do it himself.",
+    "sYn3rgy> You said no to a job that was a frame. That was right. It will not feel right for a week."
+   ],
+   "Choices": [
+    {
+     "Text": "Go.",
+     "Next": "",
+     "Effects": {
+      "xp": 5
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 67
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "dke-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Sentry logic",
+    "Tracer",
+    "Black"
+   ],
+   "Objective": "wipe the flight record and sign",
+   "Fail": {
+    "heat": 3,
+    "flags": [
+     "dke-caught"
+    ]
+   },
+   "Reward": {
+    "xp": 45,
+    "flags": [
+     "dke-wiped"
+    ]
+   },
+   "Note": "five nodes; Black ICE on node four is real even with the door open - Corvid did not promise safe",
+   "Scene": "dke-c1-s03",
+   "Line": 45
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 3
+}

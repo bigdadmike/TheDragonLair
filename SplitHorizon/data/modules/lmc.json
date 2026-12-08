@@ -1,0 +1,242 @@
+{
+ "Prefix": "lmc",
+ "Title": "A Fourth Lantern",
+ "MinAct": 2,
+ "Entry": "rank:commons>=Known",
+ "EntryRaw": "rank:commons>=Known",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "lmc-c1-s01",
+   "Act": 0,
+   "Module": "lmc",
+   "Title": "Count them",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "Three lanterns on the overpass rail, as always. And a fourth, a little apart, a little too white.",
+    "VESPER> We lit three. Somebody wants the market to think we are four. Or wants us to count."
+   ],
+   "Choices": [
+    {
+     "Text": "Go up and look at it.",
+     "Next": "lmc-c1-s02",
+     "Effects": {
+      "flags": [
+       "lmc-up"
+      ]
+     }
+    },
+    {
+     "Text": "Watch who looks at it.",
+     "Next": "lmc-c1-s03",
+     "Effects": {
+      "flags": [
+       "lmc-watching"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 15
+  },
+  {
+   "Id": "lmc-c1-s02",
+   "Act": 0,
+   "Module": "lmc",
+   "Title": "The lamp",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "It is not a lantern. It is a camera in a paper shade, on a Tessellate bracket, pointed at the market.",
+    "sYn3rgy> It has been recording for six hours. I can see its light. It cannot see mine."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "lmc-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 24
+  },
+  {
+   "Id": "lmc-c1-s03",
+   "Act": 0,
+   "Module": "lmc",
+   "Title": "Who looks up",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "Most people do not look up. One does, every ten minutes, from a stall that sells nothing.",
+    "HALYARD> That stall was empty last week. Leave him. Now we know which stall."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave him, as Halyard says.",
+     "Next": "lmc-c1-s05",
+     "Effects": {
+      "rep": {
+       "commons": 4
+      },
+      "flags": [
+       "lmc-left-the-watcher"
+      ]
+     }
+    },
+    {
+     "Text": "Go up and deal with the lamp anyway.",
+     "Next": "lmc-c1-s02",
+     "Effects": {
+      "flags": [
+       "lmc-up"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 30
+  },
+  {
+   "Id": "lmc-c1-s04",
+   "Act": 0,
+   "Module": "lmc",
+   "Title": "Six hours of market",
+   "Chapter": 0,
+   "Trigger": "encounter-done:lmc-e01",
+   "Text": [
+    "Six hours of blankets and crates. Every face that bought from Old Teru. Yours, at 01:30."
+   ],
+   "Choices": [
+    {
+     "Text": "Wipe it and leave the lamp burning.",
+     "Next": "lmc-c1-s05",
+     "Effects": {
+      "heat": -1,
+      "rep": {
+       "commons": 6
+      },
+      "flags": [
+       "lmc-wiped"
+      ]
+     }
+    },
+    {
+     "Text": "Loop the first hour and leave it running.",
+     "Next": "lmc-c1-s05",
+     "Effects": {
+      "rep": {
+       "commons": 5,
+       "tessellate": -3
+      },
+      "flags": [
+       "lmc-looped"
+      ]
+     }
+    },
+    {
+     "Text": "Take the lamp down.",
+     "Next": "lmc-c1-s05",
+     "Effects": {
+      "heat": 1,
+      "rep": {
+       "commons": 3,
+       "tessellate": -5
+      },
+      "flags": [
+       "lmc-took-it-down"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 38
+  },
+  {
+   "Id": "lmc-c1-s05",
+   "Act": 0,
+   "Module": "lmc",
+   "Title": "Four",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "VESPER> Then we are four tonight. Light yours, or do not. The market will count either way."
+   ],
+   "Choices": [
+    {
+     "Text": "Light one.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "rep": {
+       "commons": 2
+      },
+      "flags": [
+       "lmc-done",
+       "lmc-lit-a-lantern"
+      ]
+     }
+    },
+    {
+     "Text": "Leave it at three.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "flags": [
+       "lmc-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 47
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "lmc-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "2",
+   "Ice": [
+    "Sentry phantom",
+    "Tracer"
+   ],
+   "Objective": "read what the fourth lantern has recorded",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "lmc-seen-on-camera"
+    ]
+   },
+   "Reward": {
+    "xp": 30,
+    "flags": [
+     "lmc-has-footage"
+    ]
+   },
+   "Note": "jackless, four nodes",
+   "Scene": "lmc-c1-s02",
+   "Line": 28
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 2
+}

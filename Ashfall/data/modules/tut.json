@@ -1,0 +1,1093 @@
+{
+ "Id": "tut",
+ "Title": "The Waking (tutorial)",
+ "Scenes": {
+  "wake": {
+   "Text": [
+    "A cold light wakes you. You are lying on a narrow slab in a room full of dust and old lamps. Somewhere a pipe drips, slowly, like a clock that remembers.",
+    "A cracked screen above you blinks: SLEEP CYCLE ENDED. ERROR. ERROR. Your mouth tastes of metal, and your hands feel like they belong to someone else. Your body remembers being {name}. Your head is still catching up.",
+    "Somewhere far off, metal groans."
+   ],
+   "Choices": [
+    {
+     "Text": "Sit up slowly and look around the chamber.",
+     "Goto": "chamber"
+    },
+    {
+     "Text": "Call out: \"Hello? Is anyone else awake?\"",
+     "Goto": "call"
+    }
+   ],
+   "Act": "Act I: The Sealed Door",
+   "Moment": "first-scene"
+  },
+  "call": {
+   "Text": [
+    "Your voice rolls down a long corridor and comes back to you, alone. Then a small mechanical voice answers from the wall:",
+    "\"Good morning, resident. Breakfast service is delayed by two hundred and ninety one years. We apologize for the inconvenience.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"Where is everyone?\"",
+     "Goto": "chamber",
+     "Do": {
+      "flag": "talked-to-vault"
+     }
+    },
+    {
+     "Text": "Ignore the voice and get moving.",
+     "Goto": "chamber"
+    }
+   ]
+  },
+  "chamber": {
+   "Text": [
+    "The chamber is a place where people lived: a row of sleep pods, a table, a shelf of tins gone soft with age. Every other pod is open and empty.",
+    "A board by the door holds names. A locker stands beside it, dented but shut. Beyond them, the great round door of the vault, its warning lamp glowing a tired orange."
+   ],
+   "Choices": [
+    {
+     "Text": "Force the locker open with your bare hands.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 10,
+      "Pass": "locker",
+      "Fail": "locker-stuck",
+      "What": "force the locker"
+     }
+    },
+    {
+     "Text": "Look the locker over for a release catch.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 10,
+      "Pass": "locker-catch",
+      "Fail": "locker-stuck",
+      "What": "find the catch"
+     }
+    },
+    {
+     "Text": "Work the catch from outside, the way only you can.",
+     "If": {
+      "mutation": [
+       "m3",
+       "p24",
+       "p17",
+       "m21"
+      ]
+     },
+     "Goto": "locker-reach",
+     "Do": {
+      "xp": 10
+     }
+    },
+    {
+     "Text": "Read the names on the board.",
+     "Goto": "names",
+     "If": {
+      "noflag": "read-names"
+     }
+    },
+    {
+     "Text": "Leave it. Go straight to the vault door.",
+     "Goto": "door"
+    }
+   ]
+  },
+  "locker": {
+   "Text": [
+    "The locker gives with a bang. Inside: a scuffed Stim, a coil of rope, and a strange humming cylinder that is warm to the touch."
+   ],
+   "Choices": [
+    {
+     "Text": "Take everything and head for the door.",
+     "Goto": "door",
+     "Do": {
+      "give": {
+       "Stim": 1,
+       "Rope": 1,
+       "Humming cylinder": 1
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "locker-stuck": {
+   "Text": [
+    "The locker groans and stays shut. Your hands sting. Some days the world wins the first round.",
+    "Through the gap you can see something round and faintly glowing."
+   ],
+   "Choices": [
+    {
+     "Text": "Try once more, harder.",
+     "Check": {
+      "Skill": "STR",
+      "Dc": 12,
+      "Pass": "locker",
+      "Fail": "door",
+      "What": "one more heave"
+     }
+    },
+    {
+     "Text": "Stop pulling. Look it over for a catch instead.",
+     "Check": {
+      "Skill": "Perception",
+      "Dc": 10,
+      "Pass": "locker-catch",
+      "Fail": "locker-stuck",
+      "What": "find the catch"
+     }
+    },
+    {
+     "Text": "Work the catch from outside, the way only you can.",
+     "If": {
+      "mutation": [
+       "m3",
+       "p24",
+       "p17",
+       "m21"
+      ]
+     },
+     "Goto": "locker-reach",
+     "Do": {
+      "xp": 10
+     }
+    },
+    {
+     "Text": "Give up on it. Go to the door.",
+     "Goto": "door"
+    }
+   ]
+  },
+  "door": {
+   "Text": [
+    "The vault door is taller than three people. The control panel beside it is dead except for one blinking key: MANUAL OVERRIDE.",
+    "Its cover is rusted shut, and a tangle of cables hangs out of a torn panel below it."
+   ],
+   "Choices": [
+    {
+     "Text": "Reroute the cables to wake the panel.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "door-open",
+      "Fail": "door-zap",
+      "What": "reroute the panel"
+     }
+    },
+    {
+     "Text": "Pry the override cover open and press the key.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 13,
+      "Pass": "door-open",
+      "Fail": "door-zap",
+      "What": "pry the cover"
+     }
+    },
+    {
+     "Text": "Ask the vault voice to open the door.",
+     "If": {
+      "flag": "talked-to-vault"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 10,
+      "Pass": "door-open",
+      "Fail": "door-voice-no",
+      "What": "convince the vault"
+     }
+    },
+    {
+     "Text": "Listen to the panel, and answer it.",
+     "If": {
+      "mutation": [
+       "m6",
+       "m32"
+      ]
+     },
+     "Goto": "door-whisper"
+    },
+    {
+     "Text": "Wake the dead panel with the charge in your own body.",
+     "If": {
+      "mutation": [
+       "p21",
+       "m16"
+      ]
+     },
+     "Goto": "door-jolt"
+    },
+    {
+     "Text": "Feed your arm into the torn panel and press the key from behind.",
+     "If": {
+      "mutation": [
+       "m3",
+       "p17",
+       "m21"
+      ]
+     },
+     "Goto": "door-reach"
+    }
+   ]
+  },
+  "door-zap": {
+   "Text": [
+    "Sparks spit. Your arm buzzes to the elbow. But the panel flickers awake and the lamp turns green.",
+    "Sometimes failing still opens doors. It just costs more: 1 HP, and a hand that tingles for an hour."
+   ],
+   "Choices": [
+    {
+     "Text": "Step back as the door rolls aside.",
+     "Goto": "door-open",
+     "Do": {
+      "xp": 10,
+      "hp": -1
+     }
+    }
+   ],
+   "On": {
+    "flag": "zapped"
+   }
+  },
+  "door-open": {
+   "Text": [
+    "Deep in the wall something turns with a long groan, then a clank, and the vault door rolls aside with a rush of air that smells of rain and old fire.",
+    "Grey daylight spills in. Beyond it: a slope of ash and broken road, and a sky the color of a bruise. The room behind you has been safe for a very long time. The sky ahead has not.",
+    "You tell yourself that going out was always the plan."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk out into the world.",
+     "Goto": "ashfield",
+     "Do": {
+      "xp": 50,
+      "flag": "left-vault"
+     }
+    }
+   ]
+  },
+  "ashfield": {
+   "Text": [
+    "The road below the vault runs through Ashfield. The ash is soft and deep, and it moves in the wind like slow water. Hollow houses lean together, and cars have rusted into the ground.",
+    "Somewhere a bird, or something like a bird, cries once. Something glints in the ruins of a shop: a faded sign reads CORNER STORE. A low growl drifts from the next street."
+   ],
+   "Choices": [
+    {
+     "Text": "Search the corner store for supplies.",
+     "Check": {
+      "Skill": "Scavenge",
+      "Dc": 11,
+      "Pass": "store-good",
+      "Fail": "store-poor",
+      "What": "scavenge the store"
+     }
+    },
+    {
+     "Text": "Creep toward the growling to see what it is.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "hounds-ambush",
+      "Fail": "hounds",
+      "What": "sneak up"
+     }
+    },
+    {
+     "Text": "Stay on the road and keep moving.",
+     "Goto": "hounds"
+    }
+   ],
+   "Act": "Act II: Ashfield"
+  },
+  "store-good": {
+   "Text": [
+    "Behind the counter, under a fallen shelf: two water flasks, a bag of scrap and a sealed tin of jerky that has somehow lasted three centuries."
+   ],
+   "Choices": [
+    {
+     "Text": "Pack it all and go see what is growling.",
+     "Goto": "hounds",
+     "Do": {
+      "give": {
+       "Water": 2,
+       "Scrap": 6,
+       "Jerky": 2
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "store-poor": {
+   "Text": [
+    "Rats got here first. You find a handful of scrap and a lot of droppings."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the scrap and move on.",
+     "Goto": "hounds",
+     "Do": {
+      "give": {
+       "Scrap": 2
+      }
+     }
+    }
+   ]
+  },
+  "hounds-ambush": {
+   "Text": [
+    "You find {whelp_them} first: {whelps} tearing at an old tire, metal fur flaking in the wind. Nothing has smelled you yet."
+   ],
+   "Choices": [
+    {
+     "Text": "Strike first while {whelp_they} {whelp_is_are} busy.",
+     "Fight": {
+      "Ambush": true,
+      "Foes": [
+       [
+        "rusthound-whelp",
+        1
+       ]
+      ],
+      "Win": "after-hounds",
+      "Lose": "tut:down",
+      "Flee": "glowpatch",
+      "FoesByRole": {
+       "warden": [
+        [
+         "rusthound-whelp",
+         2
+        ]
+       ]
+      }
+     },
+     "Do": {
+      "flag": "ambush"
+     }
+    },
+    {
+     "Text": "Show them what you are.",
+     "If": {
+      "mutation": [
+       "m10",
+       "m24",
+       "m31",
+       "p23",
+       "p31"
+      ]
+     },
+     "Goto": "hounds-fear"
+    },
+    {
+     "Text": "Talk to them. They are only hungry.",
+     "If": {
+      "mutation": [
+       "m5",
+       "m27"
+      ]
+     },
+     "Goto": "hounds-talk"
+    },
+    {
+     "Text": "Set the old tire alight between you.",
+     "If": {
+      "mutation": [
+       "p1",
+       "m39",
+       "p32",
+       "p40"
+      ]
+     },
+     "Goto": "hounds-fire"
+    },
+    {
+     "Text": "Back away quietly and go around.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 11,
+      "Pass": "glowpatch",
+      "Fail": "hounds",
+      "What": "slip past"
+     }
+    }
+   ]
+  },
+  "hounds": {
+   "Text": [
+    "Out of an alley, sniffing: {whelps}. Teeth like broken saw blades. You have been chosen as lunch."
+   ],
+   "Choices": [
+    {
+     "Text": "Stand your ground and fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "rusthound-whelp",
+        1
+       ]
+      ],
+      "Win": "after-hounds",
+      "Lose": "tut:down",
+      "Flee": "glowpatch",
+      "FoesByRole": {
+       "warden": [
+        [
+         "rusthound-whelp",
+         2
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "Text": "Crouch, go quiet, and hold out the jerky.",
+     "_by": "Gandor 12-02 10:00 (ruled), Shakespeare 10:01 (outcomes); Doc 1.9.50",
+     "If": {
+      "item": "Jerky"
+     },
+     "Do": {
+      "take": {
+       "Jerky": 1
+      }
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "hounds-jerky",
+      "Fail": "hounds-jerky-fail",
+      "What": "hold out the jerky"
+     }
+    },
+    {
+     "Text": "Show {whelp_them} what you are.",
+     "If": {
+      "mutation": [
+       "m10",
+       "m24",
+       "m31",
+       "p23",
+       "p31"
+      ]
+     },
+     "Goto": "hounds-fear"
+    },
+    {
+     "Text": "Talk to {whelp_them}. {whelp_they_cap} {whelp_is_are} only hungry.",
+     "If": {
+      "mutation": [
+       "m5",
+       "m27"
+      ]
+     },
+     "Goto": "hounds-talk"
+    },
+    {
+     "Text": "Throw fire on the ground between you.",
+     "If": {
+      "mutation": [
+       "p1",
+       "m39",
+       "p32",
+       "p40"
+      ]
+     },
+     "Goto": "hounds-fire2"
+    },
+    {
+     "Text": "Toss {whelp_them} your jerky and back away.",
+     "If": {
+      "item": "Jerky"
+     },
+     "Do": {
+      "take": {
+       "Jerky": 1
+      }
+     },
+     "Check": {
+      "Skill": "Beastcraft",
+      "Dc": 10,
+      "Pass": "glowpatch",
+      "Fail": "hounds-angry",
+      "What": "calm the hounds"
+     }
+    },
+    {
+     "Text": "Back off down the road, slow, never turning your back.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "glowpatch",
+      "Fail": "hounds-angry",
+      "What": "back off"
+     }
+    }
+   ]
+  },
+  "hounds-angry": {
+   "Text": [
+    "The jerky is gone in one bite, and {whelp_they} {whelp_comes} for seconds. Seconds is you."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "rusthound-whelp",
+        1
+       ]
+      ],
+      "Win": "after-hounds",
+      "Lose": "tut:down",
+      "FoesByRole": {
+       "warden": [
+        [
+         "rusthound-whelp",
+         2
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "down": {
+   "Text": [
+    "You wake to the smell of smoke and somebody humming. A woman with a patched coat and a crossbow on her back is tying a bandage around your arm.",
+    "\"Rust-hounds,\" she says. \"They don't eat you right away. You were lucky. I'm Tamsin. Come on, the Hollow isn't far.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"Thank you. Lead the way.\"",
+     "Goto": "bridge",
+     "Do": {
+      "heal": true,
+      "flag": "saved-by-tamsin"
+     }
+    }
+   ]
+  },
+  "after-hounds": {
+   "Text": [
+    "What is left of the fight limps off yelping. In the alley behind, where {whelp_them_was} feeding, you find a dead traveler's pack, half chewed."
+   ],
+   "Choices": [
+    {
+     "Text": "Search the pack.",
+     "Goto": "glowpatch",
+     "Do": {
+      "give": {
+       "Purge tab": 1,
+       "Ammo": 6,
+       "Healing herbs": 1
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "glowpatch": {
+   "Text": [
+    "The road dips through a crater lined with green glass. Your skin prickles. The air hums faintly, like a radio between stations.",
+    "This is the Glow: radiation. Spend too long in it and it makes you sick, or changes you."
+   ],
+   "Choices": [
+    {
+     "Text": "Ask the weeds at the rim which way is clean.",
+     "If": {
+      "origin": "root"
+     },
+     "Goto": "bridge",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Walk straight across. The Glow does not frighten you.",
+     "If": {
+      "mutation": [
+       "p15",
+       "p36",
+       "p8",
+       "m20"
+      ]
+     },
+     "Goto": "glowpatch-drink"
+    },
+    {
+     "Text": "Hurry straight across the crater.",
+     "Goto": "glowpatch-out"
+    },
+    {
+     "Text": "Find a way around the rim.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "bridge",
+      "Fail": "glowpatch-out",
+      "What": "find a safe path"
+     }
+    }
+   ],
+   "Glow": 2,
+   "Moment": "rads"
+  },
+  "glowpatch-out": {
+   "Text": [
+    "You go straight across, through the worst of it, and climb out the far side with a metal taste in your mouth. The road runs on toward a river, and a bridge with a gate across it."
+   ],
+   "Choices": [
+    {
+     "Text": "Head for the bridge.",
+     "Goto": "bridge"
+    }
+   ],
+   "Glow": 2
+  },
+  "bridge": {
+   "Text": [
+    "The Toll Bridge spans a river the color of strong tea. A barricade of car doors blocks the near end.",
+    "Three thugs in scrap mail lounge there. The biggest has a steel plate where half his jaw should be. \"Toll's half your water,\" he calls. \"Or your boots. Or your teeth. Gristle's not fussy.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Pay the toll: hand over half your water.",
+     "If": {
+      "item": "Water"
+     },
+     "Goto": "bridge-paid"
+    },
+    {
+     "Text": "\"The road belongs to everyone. Let us through.\"",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "bridge-talked",
+      "Fail": "bridge-fight-scene",
+      "What": "talk past Gristle"
+     }
+    },
+    {
+     "Text": "\"Move, or I'll move you.\"",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 15,
+      "Pass": "bridge-talked",
+      "Fail": "bridge-fight-scene",
+      "What": "stare them down"
+     }
+    },
+    {
+     "Text": "Slip down the bank and cross on the old cables under the bridge.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 13,
+      "Pass": "bridge-sneak",
+      "Fail": "bridge-fight-scene",
+      "What": "sneak under"
+     }
+    },
+    {
+     "Text": "Go under the bridge on the cables, the way your body likes to move.",
+     "If": {
+      "mutation": [
+       "p14",
+       "p30",
+       "p6",
+       "p17",
+       "p3"
+      ]
+     },
+     "Goto": "bridge-sneak"
+    },
+    {
+     "Text": "Fight your way through.",
+     "Goto": "bridge-fight-scene"
+    }
+   ],
+   "Act": "Act III: The Toll Bridge"
+  },
+  "bridge-paid": {
+   "Text": [
+    "Gristle weighs your water with a bored face and waves you on. \"Pleasure doing business.\" The bridge is yours, and lighter."
+   ],
+   "Choices": [
+    {
+     "Text": "Cross the bridge.",
+     "Goto": "hollow-gate",
+     "Do": {
+      "take_half": "Water",
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "bridge-talked": {
+   "Text": [
+    "Gristle studies you a long moment, then laughs, a sound like gravel in a bucket. \"Got nerve. Go on, then. Tell them in the Hollow Gristle's a reasonable man.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Cross the bridge with your head high.",
+     "Goto": "hollow-gate",
+     "Do": {
+      "xp": 75,
+      "flag": "marrow-respects"
+     }
+    }
+   ]
+  },
+  "bridge-sneak": {
+   "Text": [
+    "You hand-over-hand along a rusted cable above the brown water. Halfway across, you hear Gristle complaining about the weather. He never looks down."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb up on the far bank.",
+     "Goto": "hollow-gate",
+     "Do": {
+      "xp": 75
+     }
+    }
+   ]
+  },
+  "bridge-fight-scene": {
+   "Text": [
+    "Gristle sighs like a man asked to do chores. \"Fine. The hard way.\" His thugs heft their clubs, and the bigger one steps up first. The other waits to see how it goes."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "tollthug",
+        1
+       ]
+      ],
+      "Win": "bridge-won",
+      "Lose": "tut:bridge-lost",
+      "Flee": "bridge"
+     }
+    },
+    {
+     "Text": "\"All right. Half the water.\" Pay the toll after all.",
+     "If": {
+      "item": "Water"
+     },
+     "Goto": "bridge-paid"
+    }
+   ]
+  },
+  "bridge-won": {
+   "Text": [
+    "The thugs scatter. Gristle backs off, hands up. \"All right! All right. Free crossing. This once.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Cross the bridge.",
+     "Goto": "hollow-gate",
+     "Do": {
+      "xp": 50,
+      "flag": "beat-marrow"
+     }
+    }
+   ]
+  },
+  "bridge-lost": {
+   "Text": [
+    "You wake on the far bank, boots gone, pride further gone. Gristle kept his word: he took the toll. A passing caravan points you toward the Hollow."
+   ],
+   "Choices": [
+    {
+     "Text": "Limp to the Hollow.",
+     "Goto": "hollow-gate",
+     "Do": {
+      "take": {
+       "Water": 4
+      }
+     }
+    }
+   ]
+  },
+  "hollow-gate": {
+   "Text": [
+    "Cinder Hollow sits in a quarry: tin roofs, a hundred chimneys, a windmill turning slow. The street beyond the gate smells of bread, and soap, and fried onions.",
+    "A painted sign says WELCOME. NO RAIDERS. NO EXCEPTIONS. A girl runs by with a basket of eggs. Over a low door hangs a red cross and the word CLINIC.",
+    "A guard waves you through. For the first time since the sealed door, you are among people. This is where your story begins."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk into Cinder Hollow.",
+     "Goto": "hollow:square",
+     "Do": {
+      "xp": 100,
+      "flag": "tutorial-done"
+     }
+    }
+   ],
+   "Moment": "done-tutorial"
+  },
+  "names": {
+   "Text": [
+    "There are a hundred names, written in a neat hand. Most are crossed out. Your own name is there, and it is not crossed out.",
+    "Nobody wrote down where the others went. Somebody did write, very small, at the bottom: WAIT UNTIL IT IS SAFE."
+   ],
+   "Choices": [
+    {
+     "Text": "Wonder how long safe is, and turn back to the locker.",
+     "Goto": "chamber",
+     "Do": {
+      "flag": "read-names"
+     }
+    },
+    {
+     "Text": "Go to the vault door.",
+     "Goto": "door",
+     "Do": {
+      "flag": "read-names"
+     }
+    }
+   ]
+  },
+  "door-voice-no": {
+   "Text": [
+    "The voice thinks about it for a long time. \"Request logged, resident. Estimated response: ninety-one years.\"",
+    "Then, very quietly, something in the wall clicks, and the lamp turns green. Somebody in there is kinder than the rules.",
+    "Sometimes failing still opens doors. It just takes longer."
+   ],
+   "Choices": [
+    {
+     "Text": "Step back as the door rolls aside.",
+     "Goto": "door-open",
+     "Do": {
+      "xp": 10
+     }
+    }
+   ]
+  },
+  "door-whisper": {
+   "Text": [
+    "You do not touch the panel. You listen to it. Under the dust it is still counting, very slowly, and it is lonely.",
+    "You tell it, in the small language machines use with each other, that it has done well, and that it may rest now. The lamp turns green."
+   ],
+   "Choices": [
+    {
+     "Text": "Step back as the door rolls aside.",
+     "Goto": "door-open",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "door-jolt": {
+   "Text": [
+    "You lay a palm on the dead panel and let the charge out of you. The cables jump. Every lamp in the chamber flares at once, and the override key lights up green under its rusted cover."
+   ],
+   "Choices": [
+    {
+     "Text": "Step back as the door rolls aside.",
+     "Goto": "door-open",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "hounds-fire": {
+   "Text": [
+    "You set the old tire alight between you and {whelp_them}. Black smoke, a stink like a burning road, and a wall of heat.",
+    "{whelps_cap} {whelp_was_were} brave right up until the fire. Then the only thing left of {whelp_them} is a yelp, going away fast."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk on through the smoke.",
+     "Goto": "after-hounds-quiet",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "hounds-talk": {
+   "Text": [
+    "You crouch, and you growl, low and long, in the language under all the others. The fur on {whelp_them} settles.",
+    "It is a short talk. You tell {whelp_them} you are not lunch, and where the rats are fat. {whelps_cap} {whelp_was_were} only ever hungry. {whelp_they_cap} trot{whelp_s_verb} off."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "after-hounds-quiet",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "hounds-fear": {
+   "Text": [
+    "You let them see what you are, all at once.",
+    "{whelps_cap} {whelp_was_were} brave. Now {whelp_they} {whelp_is_are} gone, and the alley smells of wet fur and regret."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "after-hounds-quiet",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "glowpatch-drink": {
+   "Text": [
+    "The Glow comes up off the crater like heat off a road. To most people it is poison. To you it is something closer to a meal.",
+    "You walk straight across, slow, and let it soak into you. Nothing in it sticks."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb out on the far side.",
+     "Goto": "bridge",
+     "Do": {
+      "xp": 25,
+      "heal": true
+     }
+    }
+   ]
+  },
+  "locker-catch": {
+   "Text": [
+    "Low on the hinge side, under a skin of rust, a small lever. You press it, and the door swings open with a sigh. Inside: a scuffed Stim, a coil of rope, and a strange humming cylinder that is warm to the touch."
+   ],
+   "Choices": [
+    {
+     "Text": "Take everything and head for the door.",
+     "Goto": "door",
+     "Do": {
+      "give": {
+       "Stim": 1,
+       "Rope": 1,
+       "Humming cylinder": 1
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "locker-reach": {
+   "Text": [
+    "You slide a hand into the dent, and your arm goes thin and long the way it does now, and finds the catch from the inside. Click. Inside: a scuffed Stim, a coil of rope, and a strange humming cylinder that is warm to the touch."
+   ],
+   "Choices": [
+    {
+     "Text": "Take everything and head for the door.",
+     "Goto": "door",
+     "Do": {
+      "give": {
+       "Stim": 1,
+       "Rope": 1,
+       "Humming cylinder": 1
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "door-reach": {
+   "Text": [
+    "The torn panel is a hand wide. Your hand is, when you need it to be, a good deal less. You feed your arm in among the cables, past the rust, and find the back of the override key with one fingertip.",
+    "Click. The lamp turns green."
+   ],
+   "Choices": [
+    {
+     "Text": "Step back as the door rolls aside.",
+     "Goto": "door-open",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "hounds-fire2": {
+   "Text": [
+    "Fire blooms out of the ash between you and {whelp_them}: oily, loud and very sudden.",
+    "{whelps_cap} {whelp_was_were} brave right up until the fire. Then the only thing left of {whelp_them} is a yelp, going away fast."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk on.",
+     "Goto": "after-hounds-quiet",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "after-hounds-quiet": {
+   "Text": [
+    "In the alley behind, where {whelp_they} had been feeding, you find a dead traveler's pack, half chewed."
+   ],
+   "Choices": [
+    {
+     "Text": "Search the pack.",
+     "Goto": "glowpatch",
+     "Do": {
+      "give": {
+       "Purge tab": 1,
+       "Ammo": 6,
+       "Healing herbs": 1
+      },
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "hounds-jerky": {
+   "Text": [
+    "{whelp_they_cap} take{whelp_s_verb} the jerky from your fingers, gently for something with those teeth, and back{whelp_s_verb} off into the alley. Nothing comes back for the rest."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "after-hounds-quiet",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "hounds-jerky-fail": {
+   "Text": [
+    "{whelp_they_cap} take{whelp_s_verb} the jerky and want{whelp_s_verb} the hand that held it. The fight is on, and {whelp_they} {whelp_is_are} first."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight.",
+     "Fight": {
+      "Foes": [
+       [
+        "rusthound-whelp",
+        1
+       ]
+      ],
+      "Win": "after-hounds",
+      "Lose": "tut:down",
+      "Flee": "glowpatch",
+      "FoesByRole": {
+       "warden": [
+        [
+         "rusthound-whelp",
+         2
+        ]
+       ]
+      },
+      "TheyFirst": true
+     }
+    }
+   ]
+  }
+ }
+}

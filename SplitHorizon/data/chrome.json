@@ -1,0 +1,442 @@
+{
+ "_about": "Attributes, the neural processor, sockets and chips (owner 2026-11-26 00:14-00:20: chips with charges; a neural processor whose quality sets its sockets and gives inherent decking bonuses; decks with sockets too, socket colours like gems in WoW; CP/SR-style ability stats for everyone, base and modified; skills base and modified). Doc's first pass for Gandor. d20 overhaul (owner 00:22): attributes are scores 3-18, 10 is average; the modifier is (score - 10) / 2 rounded down, the d20 way. Checks are d20 + modifiers against a DC. Handshake reads (owner 00:25): the top chassis, a Mk III or IV processor and the Pattern sniffer plugin each show one symbol of the code before the first guess (never the whole code).",
+ "Attributes": [
+  {
+   "Id": "BODY",
+   "Name": "Body",
+   "What": "Toughness. Its modifier: the clinic bill -5% a point; +1 Health in the net at +1 or more; for a Gun, more HP on the floor."
+  },
+  {
+   "Id": "REFLEX",
+   "Name": "Reflex",
+   "What": "Speed. At +2 the hunter is a step slower to catch you. For a Gun: added to every shot."
+  },
+  {
+   "Id": "LOGIC",
+   "Name": "Logic",
+   "What": "Deck work. Added to every break by the dice; every +2 is one more handshake guess."
+  },
+  {
+   "Id": "INTUITION",
+   "Name": "Intuition",
+   "What": "Reading people and systems. Added to Stealth checks against a Sentry and to spotting a scam."
+  },
+  {
+   "Id": "NERVE",
+   "Name": "Nerve",
+   "What": "Cool under pressure. Added to hacking your way out of a stop and to every check made with the alarm up."
+  },
+  {
+   "Id": "PRESENCE",
+   "Name": "Presence",
+   "What": "Charisma. Added to every talk check and to a bribe."
+  },
+  {
+   "Id": "TECH",
+   "Name": "Tech",
+   "What": "Hands and tools. Repairs and tuning 5% cheaper a point; added to deckcraft."
+  },
+  {
+   "Id": "EDGE",
+   "Name": "Edge",
+   "What": "Luck. At +1, one free retry a run on a failed break; at +2, two. A natural 20 always succeeds, a natural 1 always fails."
+  },
+  {
+   "Id": "MAGIC",
+   "Name": "Magic",
+   "What": "The ley. Mages only: added to the help a mage gives."
+  }
+ ],
+ "Implants": {
+  "imp-reflex": {
+   "REFLEX": 2
+  },
+  "imp-eyes": {
+   "INTUITION": 2
+  },
+  "imp-jack": {
+   "LOGIC": 2
+  },
+  "imp-buffer": {
+   "NERVE": 2
+  }
+ },
+ "Processors": [
+  {
+   "Id": "np-1",
+   "Name": "Neural processor Mk I",
+   "Price": 900,
+   "Humanity": 4,
+   "Sockets": [
+    "blue"
+   ],
+   "Attr": {},
+   "Trace": 0,
+   "What": "One socket. Lets you run a chip."
+  },
+  {
+   "Id": "np-2",
+   "Name": "Neural processor Mk II",
+   "Price": 2200,
+   "Humanity": 6,
+   "Sockets": [
+    "blue",
+    "yellow"
+   ],
+   "Attr": {
+    "LOGIC": 2
+   },
+   "Trace": 2,
+   "What": "Two sockets, Logic +2, trace +2."
+  },
+  {
+   "Id": "np-3",
+   "Name": "Neural processor Mk III",
+   "Price": 4800,
+   "Humanity": 8,
+   "Sockets": [
+    "blue",
+    "yellow",
+    "red"
+   ],
+   "Attr": {
+    "LOGIC": 2,
+    "INTUITION": 2
+   },
+   "Trace": 4,
+   "What": "Three sockets, Logic +2, Intuition +2, trace +4. Reads one symbol of every handshake code.",
+   "Reveal": 1
+  },
+  {
+   "Id": "np-4",
+   "Name": "Neural processor Mk IV (Aurelian)",
+   "Price": 9000,
+   "Humanity": 10,
+   "Sockets": [
+    "blue",
+    "yellow",
+    "red",
+    "prism"
+   ],
+   "Attr": {
+    "LOGIC": 4,
+    "INTUITION": 2
+   },
+   "Trace": 6,
+   "What": "Four sockets (one prismatic), Logic +4, Intuition +2, trace +6. Reads one symbol of every handshake code. Auto-break one level higher.",
+   "Faction": "aurelian",
+   "Reveal": 1,
+   "Auto": 1
+  }
+ ],
+ "SocketBonus": {
+  "Processor": {
+   "EDGE": 2
+  },
+  "ProcessorText": "Every socket filled with its own colour (a prism takes any): Edge +2.",
+  "Deck": {
+   "Trace": 3
+  },
+  "DeckText": "Every deck socket filled with its own colour: trace +3."
+ },
+ "DeckSockets": {
+  "street": [
+   "blue"
+  ],
+  "pro": [
+   "blue",
+   "yellow"
+  ],
+  "top": [
+   "blue",
+   "red",
+   "prism"
+  ]
+ },
+ "Qualities": [
+  [
+   "scratch",
+   "Scratch",
+   1,
+   3,
+   1.0
+  ],
+  [
+   "retail",
+   "Retail",
+   2,
+   6,
+   2.2
+  ],
+  [
+   "milspec",
+   "Mil-spec",
+   3,
+   12,
+   4.5
+  ]
+ ],
+ "SkillChips": [
+  {
+   "Skill": "intrusion",
+   "Colour": "blue",
+   "Base": 150
+  },
+  {
+   "Skill": "icebreaking",
+   "Colour": "blue",
+   "Base": 180
+  },
+  {
+   "Skill": "tracecraft",
+   "Colour": "blue",
+   "Base": 150
+  },
+  {
+   "Skill": "lockwork",
+   "Colour": "blue",
+   "Base": 160
+  },
+  {
+   "Skill": "deckcraft",
+   "Colour": "blue",
+   "Base": 120
+  },
+  {
+   "Skill": "negotiation",
+   "Colour": "yellow",
+   "Base": 160
+  },
+  {
+   "Skill": "streetwise",
+   "Colour": "yellow",
+   "Base": 120
+  },
+  {
+   "Skill": "fencing",
+   "Colour": "yellow",
+   "Base": 120
+  },
+  {
+   "Skill": "surveillance",
+   "Colour": "yellow",
+   "Base": 110
+  },
+  {
+   "Skill": "endurance",
+   "Colour": "red",
+   "Base": 110
+  },
+  {
+   "Skill": "reflexes",
+   "Colour": "red",
+   "Base": 140
+  },
+  {
+   "Skill": "chromework",
+   "Colour": "red",
+   "Base": 120
+  },
+  {
+   "Skill": "leadership",
+   "Colour": "yellow",
+   "Base": 130
+  },
+  {
+   "Skill": "planning",
+   "Colour": "blue",
+   "Base": 130
+  }
+ ],
+ "Boosters": [
+  {
+   "Id": "bst-logic",
+   "Name": "Cortex booster (Logic +2)",
+   "Colour": "blue",
+   "Attr": {
+    "LOGIC": 2
+   },
+   "Price": 2400
+  },
+  {
+   "Id": "bst-presence",
+   "Name": "Pheromone driver (Presence +2)",
+   "Colour": "yellow",
+   "Attr": {
+    "PRESENCE": 2
+   },
+   "Price": 1800
+  },
+  {
+   "Id": "bst-reflex",
+   "Name": "Twitch booster (Reflex +2)",
+   "Colour": "red",
+   "Attr": {
+    "REFLEX": 2
+   },
+   "Price": 2200
+  },
+  {
+   "Id": "bst-edge",
+   "Name": "Lucky charm firmware (Edge +2)",
+   "Colour": "prism",
+   "Attr": {
+    "EDGE": 2
+   },
+   "Price": 3000
+  }
+ ],
+ "Plugins": [
+  {
+   "Id": "plg-lens",
+   "Name": "ICE lens",
+   "Colour": "blue",
+   "Price": 900,
+   "Breaker": 1,
+   "What": "Breakers +1 strength."
+  },
+  {
+   "Id": "plg-ghost",
+   "Name": "Ghost relay",
+   "Colour": "yellow",
+   "Price": 800,
+   "Stealth": 1,
+   "What": "Stealth +1 strength."
+  },
+  {
+   "Id": "plg-bus",
+   "Name": "Hardened bus",
+   "Colour": "red",
+   "Price": 700,
+   "Integrity": 1,
+   "What": "Deck integrity +1 on a run."
+  },
+  {
+   "Id": "plg-clock",
+   "Name": "Overclock",
+   "Colour": "prism",
+   "Price": 1500,
+   "Trace": 3,
+   "What": "Trace +3."
+  },
+  {
+   "Id": "plg-sniff",
+   "Name": "Pattern sniffer",
+   "Colour": "blue",
+   "Price": 1300,
+   "Reveal": 1,
+   "What": "Reads one symbol of every handshake code, or gives a hint in any other ICE puzzle."
+  },
+  {
+   "Id": "plg-reflex",
+   "Name": "Reflex coprocessor",
+   "Colour": "red",
+   "Price": 1600,
+   "Auto": 1,
+   "What": "Auto-break one level higher: weaker ICE folds without a puzzle."
+  },
+  {
+   "Id": "plg-eye",
+   "Name": "Trap eye",
+   "Colour": "yellow",
+   "Price": 1100,
+   "Scan": 3,
+   "What": "+3 when a scan looks for tripwires, honeypots and mirrors."
+  }
+ ],
+ "Base": 10,
+ "Classes": {
+  "Runner": {
+   "BODY": 10,
+   "REFLEX": 10,
+   "LOGIC": 10,
+   "INTUITION": 10,
+   "NERVE": 10,
+   "PRESENCE": 10,
+   "TECH": 10,
+   "EDGE": 10,
+   "MAGIC": 0
+  },
+  "Gun": {
+   "BODY": 14,
+   "REFLEX": 14,
+   "LOGIC": 8,
+   "INTUITION": 11,
+   "NERVE": 13,
+   "PRESENCE": 9,
+   "TECH": 10,
+   "EDGE": 10,
+   "MAGIC": 0,
+   "Primary": [
+    "REFLEX",
+    "BODY"
+   ]
+  },
+  "Mage": {
+   "BODY": 9,
+   "REFLEX": 10,
+   "LOGIC": 12,
+   "INTUITION": 14,
+   "NERVE": 12,
+   "PRESENCE": 11,
+   "TECH": 8,
+   "EDGE": 10,
+   "MAGIC": 14,
+   "Primary": [
+    "MAGIC",
+    "INTUITION"
+   ]
+  },
+  "Fixer": {
+   "BODY": 9,
+   "REFLEX": 10,
+   "LOGIC": 12,
+   "INTUITION": 13,
+   "NERVE": 12,
+   "PRESENCE": 15,
+   "TECH": 9,
+   "EDGE": 11,
+   "MAGIC": 0,
+   "Primary": [
+    "PRESENCE",
+    "INTUITION"
+   ]
+  },
+  "Decker": {
+   "BODY": 9,
+   "REFLEX": 11,
+   "LOGIC": 14,
+   "INTUITION": 13,
+   "NERVE": 11,
+   "PRESENCE": 9,
+   "TECH": 13,
+   "EDGE": 10,
+   "MAGIC": 0,
+   "Primary": [
+    "LOGIC",
+    "TECH"
+   ]
+  },
+  "Rigger": {
+   "BODY": 10,
+   "REFLEX": 14,
+   "LOGIC": 12,
+   "INTUITION": 11,
+   "NERVE": 11,
+   "PRESENCE": 9,
+   "TECH": 14,
+   "EDGE": 10,
+   "MAGIC": 0,
+   "Primary": [
+    "REFLEX",
+    "TECH"
+   ]
+  }
+ },
+ "AttrPointEvery": 4,
+ "DeckReveal": {
+  "street": 0,
+  "pro": 0,
+  "top": 1
+ }
+}

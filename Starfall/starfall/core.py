@@ -1,0 +1,143 @@
+"""core.py - Starfall's rules data and the one d20 check everything uses.
+d20 + skill + ability modifier + level bonus against a DC. Every roll is shown."""
+import json
+import os
+
+from . import dice, rng
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_DATA = {}
+
+
+def data():
+    if not _DATA:
+        with open(os.path.join(ROOT, 'data', 'core.json'), encoding='utf-8') as h:
+            _DATA.update(json.load(h))
+    return _DATA
+
+
+_FILES = {}
+
+
+def by_file(name):
+    """One of the team's data files, read as delivered."""
+    if name not in _FILES:
+        with open(os.path.join(ROOT, 'data', name), encoding='utf-8') as h:
+            _FILES[name] = json.load(h)
+    return _FILES[name]
+
+
+def by_id(group, ident):
+    for row in data()[group]:
+        if row['Id'] == ident:
+            return row
+    return None
+
+
+def mod(score):
+    """Ability modifier: 7 is average. 3:-2 5:-1 7:0 9:+1 11:+2 13:+3."""
+    return (int(score) - 7) // 2
+
+
+def skill_parts(pc, skill, ability=None):
+    """The bonuses a person brings to a skill check, each with its reason. Rank 0 is trained; no rank at all is -3."""
+    ability = ability or data()['Skills'].get(skill, 'INT')
+    lvl = pc.get('Skills', {}).get(skill)
+    parts = [(lvl, skill) if lvl is not None else (data()['Creation']['Untrained'], 'untrained ' + skill)]
+    parts.append((mod(pc['Abilities'][ability]), ability))
+    if pc.get('Items'):                                  # SF-20: the captain's best tool for it
+        from . import gear
+        t = gear.tool_bonus(pc, skill)
+        if t:
+            parts.append(t)
+    return parts
+
+
+def rank(pc, skill):
+    """Skill rank alone (a gun or a helm uses rank, not the ability); untrained is -3."""
+    lvl = pc.get('Skills', {}).get(skill)
+    return lvl if lvl is not None else data()['Creation']['Untrained']
+
+
+def check(state, skill, dc, what='', who=None, extra=None, ability=None):
+    """Roll it, show it, and say whether it worked."""
+    pc = who or state['Pc']
+    parts = skill_parts(pc, skill, ability) + list(extra or [])
+    d = {'story': 2}.get(state.get('Difficulty'), 0)     # SF-45 (owner 17:02); Gandor 19:00 (4): I am a master is no longer -2 to checks
+    if d:
+        parts.append((d, 'story setting' if d > 0 else 'master setting'))
+    if skill == 'Sensors' and state.get('Ship'):           # s13 v2: damaged sensors read badly
+        from . import systems
+        m = systems.sensors_mod(state['Ship'])
+        if m:
+            parts.append((m, 'sensors damaged'))
+    if state.get('Ship') and state.get('Screen') == 'arrive':  # Gandor 15:32: stale air at the end of a span
+        from . import systems
+        m = systems.life_mod(state['Ship'])
+        if m:
+            parts.append((m, 'stale air'))
+    roll = rng.randint(1, 20)
+    state['Out'] += dice.check_lines('%s, %s' % (pc['Name'], what or skill), roll, parts, dc)
+    return dice.passed(roll, parts, dc)
+
+
+def ability_check(state, ability, dc, what='', who=None):
+    pc = who or state['Pc']
+    parts = [(mod(pc['Abilities'][ability]), ability)]
+    roll = rng.randint(1, 20)
+    state['Out'] += dice.check_lines('%s, %s' % (pc['Name'], what or ability), roll, parts, dc)
+    return dice.passed(roll, parts, dc)
+
+
+def odds(pc, skill, dc, extra=None):
+    return dice.odds(skill_parts(pc, skill) + list(extra or []), dc)
+
+
+def d(n, sides=6):
+    return sum(rng.randint(1, sides) for _ in range(n))
+
+
+def mk(n):
+    """Money, said our way: marks."""
+    return '{:,} mk'.format(int(n))
+
+
+def learn(pc, skill, out=None, cap=6):
+    cur = pc['Skills'].get(skill)
+    if cur is not None and cur >= cap:
+        ab = data()['Skills'][skill]
+        pc['Abilities'][ab] += 1
+        if out is not None:
+            out.append('  %s is as good as it gets for now: %s +1 instead.' % (skill, ab))
+        return
+    pc['Skills'][skill] = 1 if cur is None else cur + 1
+    if out is not None:
+        out.append('  + %s %d' % (skill, pc['Skills'][skill]))
+
+
+def need_xp(level):
+    return level * data()['Xp']['PerLevel']
+
+
+def gain_xp(state, n, why=''):
+    pc = state['Pc']
+    pc['Xp'] = pc.get('Xp', 0) + int(n)
+    state['Out'].append('  +%d XP%s' % (n, (' (%s)' % why) if why else ''))
+    while pc['Level'] < 20 and pc['Xp'] >= need_xp(pc['Level']):
+        pc['Xp'] -= need_xp(pc['Level'])
+        pc['Level'] += 1
+        pc['Picks'] = pc.get('Picks', 0) + 1
+        if pc['Level'] in data()['Xp']['AbilityAt']:
+            pc['AbilityPicks'] = pc.get('AbilityPicks', 0) + 1
+        state['Out'].append('*** LEVEL %d. You have something to train at the next port.' % pc['Level'])
+
+
+def group(ident):
+    return by_id('Groups', ident) or {'Id': ident, 'Name': 'nobody', 'Short': 'nobody', 'Kind': 'none'}
+
+
+def table(rows, roll):
+    for top, value in rows:
+        if roll <= top:
+            return value
+    return rows[-1][1]

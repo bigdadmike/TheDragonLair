@@ -1,0 +1,763 @@
+{
+ "Id": "inter2",
+ "Title": "Clouds in the East",
+ "Scenes": {
+  "inter2-start": {
+   "Text": [
+    "Cinder Hollow wakes under a strange sky. In the east, far past the quarry rim, a bank of green cloud sits on the hills like a lid. It does not move. It hums, very faintly. Brannoch's folk stare at it over their porridge. On the road, a line of small dark figures is walking toward the gate. Tamsin sniffs the wind. \"Wet metal,\" she says. \"And a lot of strangers.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Walk down to the gate.",
+     "Goto": "inter2-gate"
+    },
+    {
+     "Text": "Climb the water tower and look at the cloud.",
+     "Goto": "inter2-tower"
+    },
+    {
+     "Text": "Find Doc Sallow first.",
+     "Goto": "inter2-doc"
+    }
+   ]
+  },
+  "inter2-tower": {
+   "Text": [
+    "From the top of the water tower you can see all the way to the rim. The green cloud rolls slowly, and inside it, lightning crawls without any thunder. Cog's green eye whirs. \"Pressure is wrong,\" he says. \"That is not weather. That is a machine's idea of weather.\" Below, the refugee line is longer than you thought. Maybe sixty people, with carts and children."
+   ],
+   "Choices": [
+    {
+     "Text": "Climb down and meet them.",
+     "Goto": "inter2-gate"
+    },
+    {
+     "Text": "I study the cloud with Cog's help.",
+     "If": {
+      "role": "tinker"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "inter2-gate",
+      "Fail": "inter2-gate",
+      "What": "study the cloud with Cog's help",
+      "PassDo": {
+       "xp": 25,
+       "flag": [
+        "inter2-cloud-read"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "inter2-doc": {
+   "Text": [
+    "Doc Sallow sits on the bus step with a mug of bitter tea. She looks at the green sky, then at you. \"Your choice at the Spire has made the rounds,\" she says. \"Everyone has an opinion. Some are grateful. Some are not.\" She sips. \"And the road is bringing us people who do not care about opinions. They just want a roof.\""
+   ],
+   "Choices": [
+    {
+     "Text": "The seeds were the right call.",
+     "If": {
+      "flag": "spire-seeds-shared"
+     },
+     "Goto": "inter2-seeds"
+    },
+    {
+     "Text": "The Spire needed to wake.",
+     "If": {
+      "flag": "spire-woken"
+     },
+     "Goto": "inter2-woken"
+    },
+    {
+     "Text": "The deal with Vane bought us time.",
+     "If": {
+      "flag": "spire-vane-deal"
+     },
+     "Goto": "inter2-vane"
+    }
+   ]
+  },
+  "inter2-seeds": {
+   "Text": [
+    "Doc nods at the green shoots in every yard. \"The seeds did good work. Folk eat better. The Seed-Keepers are fond of us.\" Her face tightens. \"But Limewash Gate is not. Orsolo Vane thinks you gave away what was his to guard. Expect a letter, or a visitor. Probably both.\" She tops up her mug. \"Meanwhile, the refugees are at the gate.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Go to the gate.",
+     "Goto": "inter2-gate",
+     "Do": {
+      "rep": {
+       "seed-keepers": 1
+      }
+     }
+    }
+   ]
+  },
+  "inter2-woken": {
+   "Text": [
+    "Doc speaks softly. \"The tower woke, and the old machines hear it. The Church of the Last Signal sends thanks. Brother Tuning wrote a blessing. It is very long.\" A small smile, then gone. \"The Seed-Keepers are sulking, though. They wanted the vault closed, and you did not close it. Someone will come to talk. Go see the gate first.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Go to the gate.",
+     "Goto": "inter2-gate",
+     "Do": {
+      "rep": {
+       "machine-cult": 1
+      }
+     }
+    }
+   ]
+  },
+  "inter2-vane": {
+   "Text": [
+    "Doc will not quite meet your eye. \"Vane keeps his word, which is more than I expected. Limewash Gate has sent two wagons of grain and a guard to watch the road.\" She lowers her voice. \"But the Seed-Keepers feel cheated, and they say so loudly. Mother Finch is angry, and she is rarely angry. Someone will come. Gate first.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Go to the gate.",
+     "Goto": "inter2-gate",
+     "Do": {
+      "rep": {
+       "pure-human-enclave": 1
+      }
+     }
+    }
+   ]
+  },
+  "inter2-gate": {
+   "Text": [
+    "The refugees stop at the rope across the road, and nobody dares step over it. Mothers hold babies. An old man leans on a cane made of pipe. Their leader is a thin woman with ash-gray braids and a patched coat. \"We are from the Low Marsh,\" she says. \"The sky turned green last week. The water turned sour. We have nothing to trade but our hands.\" Behind her, a child coughs."
+   ],
+   "Choices": [
+    {
+     "Text": "Welcome them in.",
+     "Goto": "inter2-hall",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I speak for the Hollow and open the gate.",
+     "If": {
+      "role": "speaker"
+     },
+     "Goto": "inter2-hall",
+     "Do": {
+      "xp": 50,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "Ask what they saw out there.",
+     "Goto": "inter2-tale"
+    }
+   ]
+  },
+  "inter2-tale": {
+   "Text": [
+    "Her name is Ketra Doyle. She tells it plainly. A green cloud walked across the marsh, slowly, and where it passed the reeds died and the water boiled with little blue sparks. Metal things woke in the mud and wandered. Her husband went to look and did not come back. \"It is moving this way,\" she says. \"Not fast. But it does not stop.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Welcome them in. Then I will scout it.",
+     "Goto": "inter2-hall",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "I read her fear for what she is not saying.",
+     "If": {
+      "role": "psion"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 12,
+      "Pass": "inter2-hall",
+      "Fail": "inter2-hall",
+      "What": "read her fear for what she is not",
+      "PassDo": {
+       "xp": 50,
+       "flag": [
+        "inter2-ketra-trust"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "inter2-hall": {
+   "Text": [
+    "The old quarry hall is big, dry and cold. Mayor Brannoch and Hobb Thistle argue about blankets. Sixty people sit on the stone floor, quiet as mice. Everyone needs something. The stove is cold. The water is low. Three people look feverish. Madda Wick arrives with two sacks of flour and a face like thunder. \"Well? Who decides?\" she asks. They all look at you."
+   ],
+   "Choices": [
+    {
+     "Text": "Tend the sick first.",
+     "Goto": "inter2-sick"
+    },
+    {
+     "Text": "See to food and water.",
+     "Goto": "inter2-food"
+    },
+    {
+     "Text": "Find them beds and warmth.",
+     "Goto": "inter2-beds"
+    }
+   ]
+  },
+  "inter2-sick": {
+   "Text": [
+    "Three folk lie wrapped in coats, flushed and shivering. Doc Sallow kneels beside them. \"Marsh fever,\" she says. \"Bad water. I can treat it, but I am short on hands and herbs.\" A girl of about ten watches you with huge eyes. She clutches a cracked toy lantern. \"Is my mum going to be okay?\""
+   ],
+   "Choices": [
+    {
+     "Text": "Treat them.",
+     "Check": {
+      "Skill": "Medicine",
+      "Dc": 12,
+      "Pass": "inter2-food",
+      "Fail": "inter2-food",
+      "What": "treat them",
+      "PassDo": {
+       "xp": 50,
+       "flag": [
+        "inter2-sick-saved"
+       ]
+      }
+     }
+    },
+    {
+     "Text": "Give healing herbs.",
+     "Goto": "inter2-food",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Give a Purge tab to the worst case.",
+     "Goto": "inter2-food",
+     "Do": {
+      "xp": 25
+     }
+    }
+   ]
+  },
+  "inter2-food": {
+   "Text": [
+    "Madda Wick opens her cellar, grumbling the whole time. Sixty extra mouths will eat a lot in a month. Hobb counts the barrels again. \"We can stretch it,\" he says. \"If we hunt. If we fish. If the quarry spring holds.\" The refugees stir porridge in the big pots and nobody complains of the taste."
+   ],
+   "Choices": [
+    {
+     "Text": "Go hunting for the pot.",
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "inter2-pell",
+      "Fail": "inter2-pell",
+      "What": "go hunting for the pot",
+      "PassDo": {
+       "give": {
+        "Jerky": 3
+       },
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Offer my own supplies.",
+     "Goto": "inter2-pell",
+     "Do": {
+      "xp": 25,
+      "rep": {
+       "free-traders-league": 1
+      }
+     }
+    },
+    {
+     "Text": "Ask Clem what the market can spare.",
+     "Goto": "inter2-pell"
+    }
+   ]
+  },
+  "inter2-beds": {
+   "Text": [
+    "Cog and Tamsin help you sort out the hall. Hay bales make walls. Old tarps become tents. The stove coughs, then roars. A boy of seven teaches Tamsin a clapping game, and she, the great hound Warden, loses badly and laughs. For a minute, the hall sounds like a fair. The cold outside does not feel like so much."
+   ],
+   "Choices": [
+    {
+     "Text": "Rig better warmth.",
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "inter2-pell",
+      "Fail": "inter2-pell",
+      "What": "rig better warmth",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Go and speak to Trader Clem.",
+     "Goto": "inter2-pell"
+    }
+   ]
+  },
+  "inter2-pell": {
+   "Text": [
+    "Trader Clem leans on his stall, thinking hard about money that does not exist. \"Blankets. Boots. Lamp oil. I have some.\" He shrugs. \"I also have the Open Hand League on my shoulder, asking what the Hollow pays for charity. I would like to be remembered as a kind man, not a cheap one.\" He looks at you. \"Help me be kind.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I bargain him into a fair deal.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "inter2-night",
+      "Fail": "inter2-night",
+      "What": "bargain him into a fair deal",
+      "PassDo": {
+       "xp": 50,
+       "give": {
+        "Rope": 1
+       },
+       "rep": {
+        "free-traders-league": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "Trade Scrap for blankets.",
+     "Goto": "inter2-night",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Thank him and move on.",
+     "Goto": "inter2-night"
+    }
+   ]
+  },
+  "inter2-night": {
+   "Text": [
+    "Night falls, and the green cloud glows. Not the pretty green of leaves. A sick green, like the inside of an old bottle. People gather at the quarry rim to watch it. Brannoch speaks low. \"Someone should find out what that thing is, and how fast it moves.\" Cog looks at you. \"I volunteer us,\" he says. \"I have always wanted to see a storm from the inside.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Scout the storm's edge at dawn.",
+     "Goto": "inter2-road"
+    },
+    {
+     "Text": "Rest first.",
+     "Rest": "long",
+     "Goto": "inter2-road"
+    }
+   ]
+  },
+  "inter2-road": {
+   "Text": [
+    "At dawn, you leave by the east road with Cog and Tamsin. The land gets quiet. Birds are gone. The grass bends all one way, toward the cloud, as if drawn on a string. By midmorning, the air tastes of coins. A rusted road sign flickers with blue sparks, though nothing powers it. Tamsin's ears lie flat. \"I do not like this,\" she says."
+   ],
+   "Choices": [
+    {
+     "Text": "Press on to the edge.",
+     "Goto": "inter2-edge"
+    },
+    {
+     "Text": "I find a safe ridge to approach from.",
+     "If": {
+      "role": "rover"
+     },
+     "Check": {
+      "Skill": "Survival",
+      "Dc": 12,
+      "Pass": "inter2-edge",
+      "Fail": "inter2-edge",
+      "What": "find a safe ridge to approach from",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ]
+  },
+  "inter2-edge": {
+   "Text": [
+    "The edge of the storm is a wall of green fog, taller than the Spire. Rain falls inside it in thin glittering threads, but not one drop crosses the line. Grass inside is silver and dead. Your counter ticks softly, like a cricket. Far in, something huge grinds on tracks. Cog sets down his pack. \"Let us look carefully,\" he says. \"And touch nothing.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Study the cloud.",
+     "Check": {
+      "Skill": "Lore",
+      "Dc": 14,
+      "Pass": "inter2-cloud",
+      "Fail": "inter2-cloud",
+      "What": "study the cloud",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Creep to the rim and look in.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "inter2-cloud",
+      "Fail": "inter2-husks",
+      "What": "creep to the rim and look",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    },
+    {
+     "Text": "Fall back, this is too hot.",
+     "Goto": "inter2-return"
+    }
+   ],
+   "Glow": 2
+  },
+  "inter2-cloud": {
+   "Text": [
+    "You watch from a rock. The storm is not weather at all. It rolls forward on tall, grinding legs, a ring of old dishes turning on its back. Green cloud boils from pipes on its roof. Cog speaks in a hush. \"An Old World weather engine. It was built to bring rain. It has forgotten how to stop.\" Then, between the pipes, a hatch opens."
+   ],
+   "Choices": [
+    {
+     "Text": "I listen to its signal.",
+     "If": {
+      "origin": "machine"
+     },
+     "Check": {
+      "Skill": "Tech",
+      "Dc": 12,
+      "Pass": "inter2-signal",
+      "Fail": "inter2-husks",
+      "What": "listen to its signal",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "Throw a rock and see what answers.",
+     "Goto": "inter2-husks"
+    },
+    {
+     "Text": "Slip away before it sees us.",
+     "Check": {
+      "Skill": "Stealth",
+      "Dc": 12,
+      "Pass": "inter2-return",
+      "Fail": "inter2-husks",
+      "What": "slip away before it sees us",
+      "PassDo": {
+       "xp": 25
+      }
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "inter2-signal": {
+   "Text": [
+    "Inside you, a faint pulse ticks. It is a call, repeated and tired, like a night watchman reading a list. Words form, slow and strange. \"Bring rain. Bring rain. Bring rain. Fields are dry. Fields are dry.\" Cog is silent. \"It thinks it is helping,\" he says. \"It is following orders no one has cancelled for centuries.\" You carry that thought back with you."
+   ],
+   "Choices": [
+    {
+     "Text": "Record what I heard and retreat.",
+     "Goto": "inter2-return",
+     "Do": {
+      "xp": 50,
+      "flag": [
+       "inter2-engine-signal"
+      ]
+     }
+    }
+   ]
+  },
+  "inter2-husks": {
+   "Text": [
+    "Something stirs in the green fog. Rusted shapes lurch out, moss growing over their plates, dragging one leg each. Rainhusks, the storm's leftovers, driven by its static. They do not talk. They only keep walking toward the warmth of the living. Tamsin draws her crossbow. \"Three, maybe four,\" she says. \"Let us not make friends.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "rainhusk",
+        3
+       ]
+      ],
+      "Win": "inter2-loot",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 75
+      }
+     }
+    },
+    {
+     "Text": "Run for the road.",
+     "Check": {
+      "Skill": "Athletics",
+      "Dc": 12,
+      "Pass": "inter2-return",
+      "Fail": "inter2-husks",
+      "What": "run for the road"
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "inter2-loot": {
+   "Text": [
+    "Among the broken plates, something hums. Cog digs it out of the mud, small and cold, a cylinder the length of your hand. It glows faintly when you hold it near the storm. \"Part of the engine,\" he says. \"A little piece it shed. Take it home, and be careful. It likes the cloud.\" You wrap it in a rag and leave while your counter still ticks softly."
+   ],
+   "Choices": [
+    {
+     "Text": "Head home.",
+     "Goto": "inter2-return",
+     "Do": {
+      "give": {
+       "Humming cylinder": 1
+      },
+      "xp": 50
+     }
+    }
+   ],
+   "Glow": 2
+  },
+  "inter2-return": {
+   "Text": [
+    "The road home feels shorter. Hobb meets you at the gate and walks beside you to the hall, listening, nodding, and chewing his lip. You tell him what you saw. The engine, the cloud, how it moves, and how long it has. \"Four days,\" he says. \"Maybe five.\" He rubs his bad leg. \"That is not long enough. But it is not nothing.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Tell the whole Hollow.",
+     "Goto": "inter2-parley",
+     "Do": {
+      "xp": 50,
+      "flag": [
+       "inter2-scouted"
+      ]
+     }
+    },
+    {
+     "Text": "Tell them it can be stopped.",
+     "If": {
+      "flag": "inter2-engine-signal"
+     },
+     "Goto": "inter2-parley",
+     "Do": {
+      "xp": 75
+     }
+    }
+   ]
+  },
+  "inter2-parley": {
+   "Text": [
+    "On the road in, a rider arrives under a flag of truce, a person in a good cloak with a tired horse. The Hollow waits to see which faction sent them. You think you can guess. Everyone has an opinion about what you did at the Spire, and now one of them has come to speak it aloud. The rider dismounts, bows stiffly, and says, \"I speak for those you crossed.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Greet the envoy from Limewash Gate.",
+     "If": {
+      "flag": "spire-seeds-shared"
+     },
+     "Goto": "inter2-vane-envoy"
+    },
+    {
+     "Text": "Greet the envoy from the Seed-Keepers.",
+     "If": {
+      "flag": "spire-woken"
+     },
+     "Goto": "inter2-wren-envoy"
+    },
+    {
+     "Text": "Greet the envoy from Mother Finch.",
+     "If": {
+      "flag": "spire-vane-deal"
+     },
+     "Goto": "inter2-wren-envoy"
+    }
+   ]
+  },
+  "inter2-vane-envoy": {
+   "Text": [
+    "The envoy is a Clean Line clerk named Dessa Orrin, with ink on her cuffs and iron in her voice. \"Syndic Vane is displeased,\" she says. \"You shared what the Gate would have kept, and he lost face. He will not threaten you. He is a gentleman. But he wishes you to know that his road is closed, and that the Gate keeps its own.\" Her eyes flick to the refugees. \"Unchanged folk first, he says.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I answer for the Hollow, and for everyone in it.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "inter2-envoy-end",
+      "Fail": "inter2-envoy-fight",
+      "What": "answer for the Hollow",
+      "PassDo": {
+       "xp": 75,
+       "rep": {
+        "pure-human-enclave": 1
+       }
+      }
+     }
+    },
+    {
+     "Text": "I refuse her offer.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 12,
+      "Pass": "inter2-envoy-end",
+      "Fail": "inter2-envoy-fight",
+      "What": "refuse her offer",
+      "PassDo": {
+       "xp": 50
+      }
+     }
+    },
+    {
+     "Text": "I listen and say nothing.",
+     "Goto": "inter2-envoy-end"
+    }
+   ]
+  },
+  "inter2-wren-envoy": {
+   "Text": [
+    "The envoy is a young Seed-Keeper named Linnet Ashcroft, green stain on her fingers, her voice raw. \"Mother Finch sends me,\" she says. \"She feels cheated. She says the seeds were meant to grow slowly, and under watch. You took that from us.\" She holds out a small bundle. \"She also sends this, for the children. She is angry. She is not cruel.\""
+   ],
+   "Choices": [
+    {
+     "Text": "I answer for what I chose, and why.",
+     "If": {
+      "role": "speaker"
+     },
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "inter2-envoy-end",
+      "Fail": "inter2-envoy-fight",
+      "What": "answer for what I chose, and why",
+      "PassDo": {
+       "xp": 75,
+       "rep": {
+        "seed-keepers": 1
+       },
+       "give": {
+        "Seeds": 2
+       }
+      }
+     }
+    },
+    {
+     "Text": "I take the bundle and thank her.",
+     "Goto": "inter2-envoy-end",
+     "Do": {
+      "give": {
+       "Seeds": 1
+      }
+     }
+    },
+    {
+     "Text": "I tell her to leave.",
+     "Check": {
+      "Skill": "Intimidate",
+      "Dc": 12,
+      "Pass": "inter2-envoy-end",
+      "Fail": "inter2-envoy-fight",
+      "What": "tell her to leave"
+     }
+    }
+   ]
+  },
+  "inter2-envoy-fight": {
+   "Text": [
+    "The talk goes wrong. A rider behind the envoy shouts, a hand moves toward a hilt, and the whole crowd flinches. Two hired blades from the escort charge the gate. Tamsin barks a warning. The refugees scream and scatter. The envoy yells for them to stop, too late. Cog steps in front of the children, and the fight is on."
+   ],
+   "Choices": [
+    {
+     "Text": "Fight!",
+     "Fight": {
+      "Foes": [
+       [
+        "emberblade",
+        2
+       ]
+      ],
+      "Win": "inter2-envoy-end",
+      "Lose": "hollow:clinic",
+      "WinDo": {
+       "xp": 50
+      }
+     }
+    }
+   ]
+  },
+  "inter2-envoy-end": {
+   "Text": [
+    "The dust settles. The envoy stands very still, looking at the hall, at the sick girl with her toy lantern, at the stove glowing through the door. Her shoulders drop. \"I will tell them what I saw,\" she says. \"That you took in strangers while the sky turned green. That might be worth a letter.\" She rides out slowly. Brannoch lets out a breath. \"Well,\" he says. \"That was a good day's work.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Share a stew at the Last Lamp, then walk the wall.",
+     "Goto": "inter2-wall",
+     "Do": {
+      "xp": 25
+     }
+    },
+    {
+     "Text": "Walk the wall with Tamsin.",
+     "Goto": "inter2-wall"
+    }
+   ]
+  },
+  "inter2-wall": {
+   "Text": [
+    "You walk the wall at dusk with Tamsin. Beyond the fields, the green cloud has grown. It fills the east now, all the way to the horizon, its inner lightning slow as breathing. The refugees' fires glow below you, one for each family. Tamsin leans on the rail. \"We have a hall full of people, a month of grain, and four days,\" she says. \"I have had worse odds.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Go and sleep. The work starts at dawn.",
+     "Rest": "long",
+     "Goto": "inter2-end"
+    },
+    {
+     "Text": "Stay awake and watch the cloud.",
+     "Goto": "inter2-end"
+    }
+   ]
+  },
+  "inter2-end": {
+   "Text": [
+    "Dawn comes grey and green. The whole Hollow is up. Barrels are filled, walls are mended, and lanterns hang from every door. Brannoch rings the quarry bell, and the sound rolls out over the fields. The first line of rain, thin and silver, shows on the horizon. Doc Sallow squeezes your shoulder. \"Whatever comes,\" she says, \"it will not find us asleep.\""
+   ],
+   "Choices": [
+    {
+     "Text": "The rain is coming. Get ready.",
+     "Goto": "rain:rain0-start",
+     "Do": {
+      "xp": 300,
+      "flag": [
+       "inter2-done"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

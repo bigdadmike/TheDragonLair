@@ -1,0 +1,191 @@
+{
+ "Prefix": "kes",
+ "Title": "Kessel's Buyer",
+ "MinAct": 1,
+ "MinLevel": 2,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "kes-c1-s01",
+   "Act": 0,
+   "Module": "kes",
+   "Title": "The buyer from out of town",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "Kessel's back room. 23:10. The sunflower shells are piled higher than usual.",
+    "KESSEL> A buyer from out of town. Pays thirty over for anything. Too much. Nobody pays thirty over for anything.",
+    "KESSEL> Find out who is buying. I will owe you, and I hate owing."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the job.",
+     "Next": "kes-c1-s02",
+     "Effects": {
+      "flags": [
+       "kes-on-it"
+      ]
+     }
+    },
+    {
+     "Text": "Ask what Kessel thinks it is.",
+     "Next": "kes-c1-s02",
+     "Effects": {
+      "xp": 5,
+      "flags": [
+       "kes-on-it",
+       "kes-asked"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  },
+  {
+   "Id": "kes-c1-s02",
+   "Act": 0,
+   "Module": "kes",
+   "Title": "A courier node under the ferry",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The buyer pays through a courier node bolted under the ferry dock. It keeps a log it should not keep."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "kes-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  },
+  {
+   "Id": "kes-c1-s03",
+   "Act": 0,
+   "Module": "kes",
+   "Title": "Who is buying",
+   "Chapter": 0,
+   "Trigger": "encounter-done:kes-e01",
+   "Text": [
+    "The log says the buyer is not a person.",
+    "It is Tessellate's own data desk, buying back what was stolen from them, at thirty over, to learn who stole it.",
+    "sYn3rgy> They are not buying data. They are buying names. Every seller left one."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell Kessel, and burn the log.",
+     "Next": "kes-c1-s04",
+     "Effects": {
+      "rep": {
+       "washline": 6
+      },
+      "flags": [
+       "kes-burned-log"
+      ]
+     }
+    },
+    {
+     "Text": "Sell the log to Tessellate yourself.",
+     "Next": "kes-c1-s04",
+     "Effects": {
+      "credits": 600,
+      "rep": {
+       "tessellate": 5,
+       "washline": -8
+      },
+      "humanity": -3,
+      "flags": [
+       "kes-sold-log"
+      ]
+     }
+    },
+    {
+     "Text": "Keep a copy. Names are worth something.",
+     "Next": "kes-c1-s04",
+     "Effects": {
+      "xp": 15,
+      "heat": 1,
+      "flags": [
+       "kes-kept-copy"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  },
+  {
+   "Id": "kes-c1-s04",
+   "Act": 0,
+   "Module": "kes",
+   "Title": "Even",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "KESSEL> So. Thirty over was the price of a name. Mine was in there. Twice.",
+    "He spits a shell into the can and pushes a stack of credits across the table without counting it."
+   ],
+   "Choices": [
+    {
+     "Text": "Take it.",
+     "Next": "",
+     "Effects": {
+      "credits": 250,
+      "xp": 20,
+      "flags": [
+       "kes-done"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 0
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "kes-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Sentry logic",
+    "Barrier brute"
+   ],
+   "Objective": "read the courier node's log",
+   "Fail": {
+    "heat": 2,
+    "flags": [
+     "kes-tripped"
+    ]
+   },
+   "Reward": {
+    "xp": 25,
+    "flags": [
+     "kes-read-log"
+    ]
+   },
+   "Note": "",
+   "Scene": "kes-c1-s02",
+   "Line": 0
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": []
+}

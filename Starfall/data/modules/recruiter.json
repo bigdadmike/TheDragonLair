@@ -1,0 +1,34 @@
+{
+ "Id": "recruiter",
+ "Title": "The Recruiter",
+ "_about": "Shakespeare, push-G10-scenes.md (a0b5b842) scene G5; JSON by NetRunner (G10 4). The ship's second sentence ('the paper's interest at [CHECK] a cycle') waits for Gandor's number and is left out. The card sets the flag navy-card; Navy commissions are not built.",
+ "Scenes": {
+  "g5": {
+   "Text": [
+    "The Charter Navy recruiter has a table by the customs gate, a flag, and a jar of sweets nobody takes. He is old for the job and does it well. \"You keep your word, the post office says. The Remnant buys hulls and captains who know the lanes. A commission: we fuel you, we pay the paper's interest, you fly where we say, and you do not ask what is in the hold.\" He slides a card across. \"The Charter remembers its friends.\"",
+    "{ship}> The log has the law standing at {lawword}."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the card.",
+     "Goto": "end",
+     "Do": {
+      "flag": "navy-card",
+      "say": [
+       "You put the card in your coat."
+      ]
+     }
+    },
+    {
+     "Text": "\"Does it remember its debts?\"",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "He smiles for the first time. \"Not as well,\" he says."
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

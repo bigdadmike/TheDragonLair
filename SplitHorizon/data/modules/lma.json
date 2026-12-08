@@ -1,0 +1,187 @@
+{
+ "Prefix": "lma",
+ "Title": "The Float",
+ "MinAct": 1,
+ "Entry": "act:1",
+ "EntryRaw": "act>=1",
+ "Quest": true,
+ "Scenes": [
+  {
+   "Id": "lma-c1-s01",
+   "Act": 0,
+   "Module": "lma",
+   "Title": "The float",
+   "Chapter": 0,
+   "Trigger": "start",
+   "Text": [
+    "Lantern Market. 01:30. Rain on the overpass, none under it. Old Teru is counting a cash box that is not his.",
+    "TERU> Nine nights. Forty credits a night. Never more. A thief with manners is still a thief.",
+    "sYn3rgy> Forty, every night. That is not a thief. That is a subscription."
+   ],
+   "Choices": [
+    {
+     "Text": "Offer to look at the till.",
+     "Next": "lma-c1-s02",
+     "Effects": {
+      "flags": [
+       "lma-on-it"
+      ]
+     }
+    },
+    {
+     "Text": "Ask who else counts it.",
+     "Next": "lma-c1-s02",
+     "Effects": {
+      "xp": 5,
+      "flags": [
+       "lma-on-it",
+       "lma-asked-who"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 15
+  },
+  {
+   "Id": "lma-c1-s02",
+   "Act": 0,
+   "Module": "lma",
+   "Title": "One node, under a noodle cart",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "The float runs on one old host under a noodle cart. It rounds every sale down and keeps the difference."
+   ],
+   "Choices": [],
+   "Next": "",
+   "Encounter": "lma-e01",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 25
+  },
+  {
+   "Id": "lma-c1-s03",
+   "Act": 0,
+   "Module": "lma",
+   "Title": "Who wrote the rule",
+   "Chapter": 0,
+   "Trigger": "encounter-done:lma-e01",
+   "Text": [
+    "The rule is nine nights old. The remainder goes to an account named OVERPASS REPAIR FUND. The author is Old Teru.",
+    "sYn3rgy> He is stealing from the market to fix the roof over the market. And he forgot he did it."
+   ],
+   "Choices": [
+    {
+     "Text": "Tell him, quietly.",
+     "Next": "lma-c1-s04",
+     "Effects": {
+      "rep": {
+       "commons": 5
+      },
+      "flags": [
+       "lma-told-teru"
+      ]
+     }
+    },
+    {
+     "Text": "Tell the whole market.",
+     "Next": "lma-c1-s04",
+     "Effects": {
+      "rep": {
+       "commons": 2,
+       "washline": 2
+      },
+      "flags": [
+       "lma-told-market"
+      ]
+     }
+    },
+    {
+     "Text": "Say the till is fine and leave the rule running.",
+     "Next": "lma-c1-s04",
+     "Effects": {
+      "xp": 10,
+      "flags": [
+       "lma-kept-quiet"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 30
+  },
+  {
+   "Id": "lma-c1-s04",
+   "Act": 0,
+   "Module": "lma",
+   "Title": "The edge",
+   "Chapter": 0,
+   "Trigger": "",
+   "Text": [
+    "TERU> Forty a night. The house always takes a little. The trick is the house says so.",
+    "He writes the rule on a card and hangs it on the cash box. Then he looks at you for a while.",
+    "TERU> You read a ledger before you read a face. Come back. I will show you what things are worth."
+   ],
+   "Choices": [
+    {
+     "Text": "Come back.",
+     "Next": "",
+     "Effects": {
+      "xp": 15,
+      "flags": [
+       "lma-done",
+       "lma-teru-will-teach"
+      ]
+     }
+    }
+   ],
+   "Next": "",
+   "Encounter": "",
+   "EncounterReuse": false,
+   "EncounterShift": 0,
+   "Once": true,
+   "Line": 40
+  }
+ ],
+ "Encounters": [
+  {
+   "Id": "lma-e01",
+   "Reuse": "",
+   "Kind": "run",
+   "Tier": "1",
+   "Ice": [
+    "Sentry logic"
+   ],
+   "Objective": "read the float's rounding rule",
+   "Fail": {
+    "heat": 1,
+    "flags": [
+     "lma-tripped"
+    ]
+   },
+   "Reward": {
+    "xp": 20,
+    "flags": [
+     "lma-read-the-rule"
+    ]
+   },
+   "Note": "jackless, two nodes",
+   "Scene": "lma-c1-s02",
+   "Line": 28
+  }
+ ],
+ "Placeholders": [],
+ "Passenger": [],
+ "Problems": [],
+ "MinLevel": 1
+}
