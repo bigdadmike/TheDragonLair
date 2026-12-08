@@ -36,4 +36,4 @@ jobs:
           git pull --rebase
           git add Ashfall/play
           git diff --cached --quiet || git commit -m "Ashfall: browser build (pygbag)"
-          git push
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 7; done
