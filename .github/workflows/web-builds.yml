@@ -1,0 +1,55 @@
+name: Browser builds
+# One job builds every game's browser copy and commits them together (Doc 12-08: five separate builds raced each other).
+on:
+  push:
+    branches: [main]
+    paths: ['Starfall/starfall/**', 'Starfall/data/**', 'Starfall/web/**',
+            'Ashfall/ashfall/**', 'Ashfall/data/**', 'Ashfall/web/**',
+            'SplitHorizon/splithorizon/**', 'SplitHorizon/data/**', 'SplitHorizon/web/**',
+            'NinthLamp/ninthlamp/**', 'NinthLamp/view/**', 'NinthLamp/data/**', 'NinthLamp/portraits/**', 'NinthLamp/web/**',
+            'AlteredHorizon/altered/**', 'AlteredHorizon/view/**', 'AlteredHorizon/data/**', 'AlteredHorizon/portraits/**', 'AlteredHorizon/web/**',
+            '.github/workflows/web-builds.yml']
+  workflow_dispatch:
+concurrency:
+  group: dragonlair-web-builds
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build every game
+        run: |
+          pip install pygbag==0.9.3
+          build() {   # build <Game folder> <title> <dirs to copy...>
+            game="$1"; title="$2"; shift 2
+            app="/tmp/app_$game"; rm -rf "$app"; mkdir -p "$app"
+            for d in "$@"; do cp -r "$game/$d" "$app/"; done
+            cp "$game/web/main.py" "$app/main.py"
+            cp -r "$game/web" "$app/web"
+            cp "$game/web/websave.py" "$app/websave.py"
+            find "$app" -name __pycache__ -prune -exec rm -rf {} +
+            rm -rf "$app/data/sound" "$app/data/music" "$app/view/shots"
+            find "$app" \( -name '*.wav' -o -name '*.ogg' -o -name '*.mp3' -o -name '*.onnx' \) -delete
+            pygbag --build --title "$title" "$app"
+            rm -rf "$game/play"; mkdir -p "$game/play"; cp -r "$app/build/web/"* "$game/play/"
+            echo "$game: $(du -sh $game/play | cut -f1)"
+          }
+          build Starfall "Starfall" starfall data
+          build Ashfall "Ashfall" ashfall data
+          build SplitHorizon "Split Horizon" splithorizon data
+          build NinthLamp "The Ninth Lamp" ninthlamp view data portraits
+          build AlteredHorizon "Altered Horizon" altered view data portraits
+      - name: Commit the builds
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add Starfall/play Ashfall/play SplitHorizon/play NinthLamp/play AlteredHorizon/play
+          git diff --cached --quiet && exit 0
+          git commit -m "Browser builds (pygbag)"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 7; done
