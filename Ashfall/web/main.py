@@ -1,0 +1,120 @@
+# Ashfall - browser build (pygbag): the game's own engine under a tablet-first window (web/textfront.py).
+# Doc 12-08: the page scales the canvas, and clicks landed on the wrong tile. The mouse is read from the page here,
+# in the canvas's own pixels, and handed to the game as if pygame had said it.
+import asyncio, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, 'web'))
+import pygame
+import textfront
+from ashfall import chargen, game, rng
+
+try:
+    import platform
+    WIN = platform.window
+    WIN.eval("""(function(){
+      function hook(){
+        const c = document.querySelector('canvas');
+        if (!c) { setTimeout(hook, 200); return; }
+        function h(e){ const r = c.getBoundingClientRect();
+          window.__nlm = [Math.round((e.clientX - r.left) * c.width / r.width), Math.round((e.clientY - r.top) * c.height / r.height)]; }
+        ['mousedown','mousemove','mouseup'].forEach(function(t){ c.addEventListener(t, h, true); });
+      }
+      hook();
+    })()""")
+except Exception as e:                       # not in a browser: the game's own mouse
+    WIN = None
+    print('web mouse: off', e)
+
+_get_pos = pygame.mouse.get_pos
+
+
+def page_pos():
+    try:
+        p = WIN.__nlm
+        return (int(p[0]), int(p[1]))
+    except Exception:
+        return None
+
+
+def mouse_pos():
+    return page_pos() or _get_pos()
+
+
+pygame.mouse.get_pos = mouse_pos
+SHOWN = [0]
+
+
+def fix(ev):
+    if WIN is not None and ev.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP, pygame.MOUSEMOTION):
+        p = page_pos()
+        if p:
+            if ev.type == pygame.MOUSEBUTTONDOWN and SHOWN[0] < 5:
+                SHOWN[0] += 1
+                print('web mouse: pygame said %s, the page says %s' % (ev.pos, p))
+            d = dict(ev.dict)
+            d['pos'] = p
+            return pygame.event.Event(ev.type, d)
+    return ev
+
+
+STYLES = (('For the story', 'easy', 'You are here for the people, the places and the tale. The road is kinder.'),
+          ('In the thick of it', 'normal', 'The fallen world as the rules write it. Hard, fair, every roll shown.'),
+          ('I am a master', 'master', 'You have walked this road before. The ash does not forgive.'))
+
+
+class Web(object):
+    """The welcome (how you like to play), a ready wanderer, then the game's own view()/command()."""
+    def __init__(self):
+        self.st, self.diff, self.step = None, 'normal', 'welcome'
+        if not rng.started():
+            rng.init(int.from_bytes(os.urandom(3), 'big') + 1)
+        self.who = [(p, chargen.finish(chargen.premade_draft(p), 'preview')) for p in chargen.PREMADES]
+
+    def view(self):
+        if self.step == 'welcome':
+            return {'Title': 'Welcome, wanderer', 'Text': ['WELCOME, WANDERER.', '', 'Before we meet your character, one question, so the game fits the way you like to play.',
+                                                           'Every roll is shown, whichever you choose. (In the browser the game rolls the dice.)'],
+                    'Options': [{'Text': '%s: %s' % (t, line), 'Cmd': 'diff:' + d} for t, d, line in STYLES]}
+        if self.step == 'who':
+            text = ['PICK A WANDERER', '', 'One ready-made character for each role. (Making your own is in the PC version for now.)', '']
+            opts = []
+            for i, (p, ch) in enumerate(self.who):
+                text += [chargen.summary(ch), '  ' + p['Plays'], '']
+                opts.append({'Text': 'Play %s, the %s.' % (p['Name'], p['Role']), 'Cmd': 'who:%d' % i})
+            return {'Title': 'Quick play', 'Text': text, 'Options': opts}
+        v = game.view(self.st)
+        lead = self.st['Party'][0]
+        rib = [('Day', str(self.st['Day']))] + [(m['Name'], 'HP %d/%d' % (m['Hp']['cur'], m['Hp']['max'])) for m in self.st['Party']]
+        return {'Title': v['Title'], 'Text': list(self.st.get('Log') or [])[-300:], 'Ribbon': rib,
+                'Options': [{'Text': l, 'Cmd': c} for l, c in v['Options'] if c != 'bot']}
+
+    def command(self, cmd):
+        if cmd.startswith('diff:'):
+            self.diff, self.step = cmd[5:], 'who'
+        elif cmd.startswith('who:'):
+            ch = chargen.finish(chargen.premade_draft(chargen.PREMADES[int(cmd[4:])]))
+            self.st, lines = game.new_game(ch, self.diff, seed=rng.seed(), tutor=True)
+            self.st['Log'] = list(lines)
+            self.step = 'game'
+        else:
+            game.command(self.st, cmd)
+        return self.view()
+
+
+async def main():
+    pygame.init()
+    pygame.display.set_caption('Ashfall')
+    screen = pygame.display.set_mode((textfront.W, textfront.H))
+    w = Web()
+    front = textfront.TextFront(screen, w.view, w.command, 'Ashfall', accent=(230, 120, 70))
+    clock = pygame.time.Clock()
+    while True:
+        for ev in pygame.event.get():
+            textfront.handle(front, fix(ev))
+        front.draw()
+        clock.tick(30)
+        await asyncio.sleep(0)
+
+
+asyncio.run(main())
