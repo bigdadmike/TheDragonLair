@@ -14,6 +14,7 @@ def at(name, marks=500000):
     st['Out'], st['Marks'], st['Sub'], st['Screen'] = [], marks, '', 'port'
     st['At'] = next(s['Id'] for s in st['Sector']['Systems'] if s['Name'] == name)
     st['Seen'] = [s['Id'] for s in st['Sector']['Systems']]
+    st['ChartroomDay'] = st['Day']                                   # SF-67: the chart room has had its say today
     return st
 
 

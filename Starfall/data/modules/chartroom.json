@@ -1,0 +1,47 @@
+{
+ "Id": "chartroom",
+ "Title": "The Chart Room",
+ "_about": "Shakespeare 12-08 14:18, AAA seventh sitting, BAD 13: the charts lead sent her to the Orrery and nothing was there. A chart counter, once read it closes the lead. Doc SF-67.",
+ "Scenes": {
+  "cr-1": {
+   "Text": [
+    "The chart room is cold on purpose. A clerk in fingerless gloves unrolls the Tail for you on a table as long as the {ship}'s hold, and puts a weight on each corner.",
+    "{ship}> The log has this chart. The log has had it for years. Somebody copied it into me by hand, a line at a time.",
+    "The clerk looks at the grille, and then at you. \"Then you do not need to buy it,\" she says. \"You need to ask who did the copying. We keep a book of everyone who ever bought this chart. It is short.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Read the book. (500 mk)",
+     "Goto": "cr-read",
+     "Do": {
+      "mk": -500,
+      "flag": [
+       "chart-book-read",
+       "heard-shoal"
+      ]
+     },
+     "If": {
+      "marks": 500
+     }
+    },
+    {
+     "Text": "Leave it.",
+     "Goto": "end"
+    }
+   ],
+   "_acts23": true
+  },
+  "cr-read": {
+   "Text": [
+    "One name, forty-one years ago, in a square small hand. A mail packet's mate. The ship's own registry number beside it."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "end"
+    }
+   ],
+   "_acts23": true
+  }
+ }
+}

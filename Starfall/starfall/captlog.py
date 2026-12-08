@@ -46,10 +46,13 @@ def leads(state):
         out.append(('Somebody keeps the old instruments', 'S37', 'The Orrery has been asking after ships like yours. From day 84.'))
     # Shakespeare 12-07 18:10 (AAA pass, fifth sitting, BAD 1 and 2: "the log has no leads"): two leads from the tutorial's
     # own scenes, each only what a scene already said. The Shoal is named only if she asked Brandis which corner.
-    if any(x in f for x in ('brandis-copied', 'brandis-waiting', 'heard-shoal')) and 'orrery-seen' not in f:
+    if any(x in f for x in ('brandis-copied', 'brandis-waiting', 'heard-shoal')) and 'orrery-seen' not in f and 'chart-book-read' not in f:
         out.append(("Somebody corrected the %s's charts by hand, for years" % state['Ship']['Name'], 'S37',
                     'One corner of the Tail%s. Brandis the chart-maker would know more. The Orrery sells the only accurate chart.' % (
                         ': the Shoal' if 'heard-shoal' in f else '')))
+    if 'chart-book-read' in f and 'orrery-seen' not in f:    # Shakespeare 14:18 BAD 13: the book's one name
+        out.append(('The mate who copied the charts, forty-one years ago', None,
+                    "A mail packet's mate, in the Orrery's book, with the %s's own registry number. The log has nothing more on the mate yet." % state['Ship']['Name']))
     if 'old-lien-known' in f and 'lien-seen' not in f and 'lien-to-charter' not in f:
         why = ''                                            # Shakespeare 19:21 BAD 10: the scene fires at a hub from day 84; the lead says why not yet
         if day < 84:

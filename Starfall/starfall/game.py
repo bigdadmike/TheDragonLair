@@ -1408,6 +1408,10 @@ def _story_port(state):
         t = once('orrery-seen', 'orrery:orrery-1')
         if t:
             return t
+    if here['Id'] == 'S37' and 'orrery-seen' not in f and 'chart-book-read' not in f and 'chartroom' in mods \
+            and any(x in f for x in ('brandis-copied', 'brandis-waiting', 'heard-shoal')) and state.get('ChartroomDay') != day:
+        state['ChartroomDay'] = day                     # Shakespeare 14:18 BAD 13: the charts lead has a counter to go to; each landing until read
+        return 'chartroom:cr-1'
     if here['Id'] == 'S39' and day >= 84:
         t = once('lastlight-seen', 'lastlight:ll-1')
         if t:
