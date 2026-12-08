@@ -6,7 +6,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'web'))
 import pygame
+import json, tempfile
 import textfront
+import websave
 from ashfall import chargen, game, rng
 
 try:
@@ -102,12 +104,34 @@ class Web(object):
         return self.view()
 
 
+TMP = os.path.join(tempfile.gettempdir(), 'ashfall_web.json')
+
+
 async def main():
     pygame.init()
     pygame.display.set_caption('Ashfall')
     screen = pygame.display.set_mode((textfront.W, textfront.H))
     w = Web()
-    front = textfront.TextFront(screen, w.view, w.command, 'Ashfall', accent=(230, 120, 70))
+
+    def snapshot():
+        if w.st is None:
+            return None
+        game.save(w.st, TMP)
+        with open(TMP, encoding='utf-8') as h:
+            return {'State': json.load(h), 'Diff': w.diff}
+
+    def restore(obj):
+        with open(TMP, 'w', encoding='utf-8') as h:
+            json.dump(obj['State'], h)
+        w.st = game.load(TMP)
+        w.diff, w.step = obj.get('Diff', 'normal'), 'game'
+        w.st['Log'] = list(w.st.get('Log') or [])[-300:] + ['', 'Welcome back, wanderer. Day %d.' % w.st.get('Day', 1)]
+        front.refresh()
+
+    bar = websave.Bar(pygame, textfront.W)
+    keeper = websave.Keeper('ashfall', 'Ashfall-save.json', snapshot, restore, bar)
+    front = textfront.TextFront(screen, w.view, w.command, 'Ashfall', accent=(230, 120, 70), keeper=keeper)
+    keeper.start()
     clock = pygame.time.Clock()
     while True:
         for ev in pygame.event.get():

@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths: ['AlteredHorizon/altered/**', 'AlteredHorizon/view/**', 'AlteredHorizon/data/**', 'AlteredHorizon/portraits/**', 'AlteredHorizon/web/**', '.github/workflows/alteredhorizon-web.yml']
   workflow_dispatch:
+concurrency:
+  group: dragonlair-web-commit
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -20,6 +23,7 @@ jobs:
           mkdir -p /tmp/alteredhorizon
           cp -r AlteredHorizon/altered AlteredHorizon/view AlteredHorizon/data AlteredHorizon/portraits /tmp/alteredhorizon/
           cp AlteredHorizon/web/main.py /tmp/alteredhorizon/main.py
+          cp AlteredHorizon/web/websave.py /tmp/alteredhorizon/websave.py
           find /tmp/alteredhorizon -name __pycache__ -prune -exec rm -rf {} +
           rm -rf /tmp/alteredhorizon/view/shots
           pygbag --build --title "Altered Horizon" /tmp/alteredhorizon
@@ -33,4 +37,4 @@ jobs:
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           git add AlteredHorizon/play
           git diff --cached --quiet || git commit -m "Altered Horizon: browser build (pygbag)"
-          git push
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 7; done

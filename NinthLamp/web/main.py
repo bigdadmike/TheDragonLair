@@ -6,7 +6,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'view'))
 import pygame
+import json, tempfile
 import play
+import websave
 from ninthlamp import looks, world
 
 try:
@@ -58,20 +60,53 @@ def fix(ev):
     return ev
 
 
+play.SAVE = os.path.join(tempfile.gettempdir(), 'ninthlamp_web.json')
+
+
 async def main():
     pygame.init()
     pygame.display.set_caption('The Ninth Lamp')
     screen = pygame.display.set_mode((play.W, play.H))
     v = play.View(screen, world.World())
     v.setup = looks.new_setup()
+
+    def snapshot():
+        if v.setup is not None or v.w.fight:
+            return None                                   # still making the company, or mid-fight: the last calm moment stays
+        play.save(v.w)
+        with open(play.SAVE, encoding='utf-8') as h:
+            return json.load(h)
+
+    def restore(obj):
+        with open(play.SAVE, 'w', encoding='utf-8') as h:
+            json.dump(obj, h)
+        play.load(v.w)
+        v.setup = None
+        v.say(['Welcome back. The lamp is where you left it.'])
+
+    bar = websave.Bar(pygame, play.W)
+    keeper = websave.Keeper('ninthlamp', 'NinthLamp-save.json', snapshot, restore, bar)
+    keeper.start()
+    _flip = pygame.display.flip
+
+    def flip():
+        keeper.tick()
+        bar.draw(screen)
+        _flip()
+    pygame.display.flip = flip
     clock = pygame.time.Clock()
     run = True
     while run:
         for ev in pygame.event.get():
+            ev = fix(ev)
             if ev.type == pygame.QUIT:
                 run = False
-            else:
-                run = play.handle(v, v.w, fix(ev)) and run
+                continue
+            if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and keeper.click(ev.pos):
+                continue
+            run = play.handle(v, v.w, ev) and run
+            if ev.type in (pygame.MOUSEBUTTONDOWN, pygame.KEYDOWN):
+                keeper.moved()
         v.walk_tick()
         v.draw()
         clock.tick(30)

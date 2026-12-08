@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths: ['SplitHorizon/splithorizon/**', 'SplitHorizon/data/**', 'SplitHorizon/web/**', '.github/workflows/splithorizon-web.yml']
   workflow_dispatch:
+concurrency:
+  group: dragonlair-web-commit
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:

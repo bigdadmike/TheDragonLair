@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths: ['Starfall/starfall/**', 'Starfall/data/**', 'Starfall/web/**', '.github/workflows/starfall-web.yml']
   workflow_dispatch:
+concurrency:
+  group: dragonlair-web-commit
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:

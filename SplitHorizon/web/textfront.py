@@ -19,8 +19,9 @@ BTN_HOT = (60, 70, 110)
 
 
 class TextFront(object):
-    def __init__(self, screen, view, command, name, accent=(255, 190, 90)):
+    def __init__(self, screen, view, command, name, accent=(255, 190, 90), keeper=None):
         self.screen, self.view_fn, self.command_fn, self.name = screen, view, command, name
+        self.keeper = keeper                      # websave.Keeper: saves after every move, and the Save/Load/New bar
         self.accent = accent
         self.font = pygame.font.Font(None, 25)
         self.small = pygame.font.Font(None, 21)
@@ -37,6 +38,12 @@ class TextFront(object):
     def do(self, cmd):
         r = self.command_fn(cmd)
         self.v = r if isinstance(r, dict) and 'Options' in r else self.view_fn()
+        self.text_scroll, self.opt_scroll = 0, 0
+        if self.keeper:
+            self.keeper.moved()
+
+    def refresh(self):
+        self.v = self.view_fn()
         self.text_scroll, self.opt_scroll = 0, 0
 
     def key(self, ev):
@@ -72,6 +79,8 @@ class TextFront(object):
         moved = self.drag and self.drag[3]
         self.drag = None
         if moved:
+            return
+        if self.keeper and self.keeper.click(pos):
             return
         for r, cmd in self.buttons:
             if r.collidepoint(pos):
@@ -112,7 +121,10 @@ class TextFront(object):
         self.buttons = []
         s.blit(self.big.render(self.name.upper(), True, self.accent), (14, 10))
         title = v.get('Title') or ''
-        s.blit(self.font.render(title, True, INK), (16 + self.big.size(self.name.upper())[0] + 16, 16))
+        tx = 16 + self.big.size(self.name.upper())[0] + 16
+        while title and self.font.size(title)[0] > W - tx - 330:
+            title = title[:-2]
+        s.blit(self.font.render(title, True, INK), (tx, 16))
         rib = v.get('Ribbon') or []
         x = 16
         for k, val in rib:
@@ -167,6 +179,9 @@ class TextFront(object):
             total += hgt + 6
         s.set_clip(clip)
         self.opt_scroll = min(self.opt_scroll, max(0, total - r.h + 16))
+        if self.keeper:
+            self.keeper.tick()
+            self.keeper.bar.draw(s)
         if total > r.h:
             for cmd, label, b in (('__oup', 'Up', pygame.Rect(r.right - 60, r.y - 30, 56, 26)), ('__odown', 'More', pygame.Rect(r.right - 120, r.y - 30, 56, 26))):
                 pygame.draw.rect(s, BTN, b, border_radius=6)

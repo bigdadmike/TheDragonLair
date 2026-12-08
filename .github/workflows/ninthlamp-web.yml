@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths: ['NinthLamp/ninthlamp/**', 'NinthLamp/view/**', 'NinthLamp/data/**', 'NinthLamp/portraits/**', 'NinthLamp/web/**', '.github/workflows/ninthlamp-web.yml']
   workflow_dispatch:
+concurrency:
+  group: dragonlair-web-commit
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -20,6 +23,7 @@ jobs:
           mkdir -p /tmp/ninthlamp
           cp -r NinthLamp/ninthlamp NinthLamp/view NinthLamp/data NinthLamp/portraits /tmp/ninthlamp/
           cp NinthLamp/web/main.py /tmp/ninthlamp/main.py
+          cp NinthLamp/web/websave.py /tmp/ninthlamp/websave.py
           find /tmp/ninthlamp -name __pycache__ -prune -exec rm -rf {} +
           rm -rf /tmp/ninthlamp/view/shots
           pygbag --build --title "The Ninth Lamp" /tmp/ninthlamp
@@ -33,4 +37,4 @@ jobs:
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           git add NinthLamp/play
           git diff --cached --quiet || git commit -m "Ninth Lamp: browser build (pygbag)"
-          git push
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 7; done

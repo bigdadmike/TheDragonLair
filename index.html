@@ -1,25 +1,99 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Dragon Lair</title>
+<meta name="description" content="Games and game tools from Simulacrum Studios. Play in your browser, on a PC, tablet or phone.">
 <style>
-:root{--bg:#f3e9d2;--panel:#fbf4e2;--ink:#2b1d12;--mut:#7a6648;--red:#8b1d12;--line:#c9b27c}
-@media (prefers-color-scheme:dark){:root{--bg:#17120d;--panel:#261e15;--ink:#f0e6cf;--mut:#b6a47e;--red:#e0705a;--line:#5a4a31}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,serif}
-header{background:#2b1d12;color:#f3e9d2;padding:22px 16px}header h1{margin:0;font-size:30px}header p{margin:4px 0 0;color:#d9b24c}
-main{max-width:900px;margin:0 auto;padding:18px 16px}
-.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0;color:inherit;text-decoration:none}
-a.card:hover{border-color:var(--red)}.card h2{margin:0 0 4px;color:var(--red);font-size:21px}.card p{margin:0}.mut{color:var(--mut);font-size:15px}
+:root{--bg:#07070d;--bg2:#120a1f;--panel:#0f0f1a;--ink:#eef0f6;--dim:#8f95ad;--line:#2a2840;--neon:#ff46aa;--cyan:#46d2ff;--amber:#ffaa46;--green:#6effa5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;
+  background:radial-gradient(1200px 600px at 50% -10%,#3a0f3f55,transparent 60%),radial-gradient(900px 500px at 100% 110%,#0f3a4a55,transparent 60%),var(--bg);
+  overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px);z-index:0}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:28px 16px 40px}
+header{text-align:center;padding:18px 0 8px}
+.logo{font-weight:900;letter-spacing:.18em;font-size:clamp(30px,7vw,64px);margin:0;line-height:1.05;
+  background:linear-gradient(90deg,var(--amber),var(--neon) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 28px #ff46aa44}
+.sub{color:var(--dim);letter-spacing:.32em;font-size:12px;text-transform:uppercase;margin-top:8px}
+.press{display:inline-block;margin-top:18px;color:var(--amber);letter-spacing:.3em;font-size:13px;font-weight:700;animation:blink 1.2s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.press{animation:none}}
+h2.row{margin:30px 0 12px;font-size:13px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+h2.row:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tile{position:relative;display:flex;flex-direction:column;background:linear-gradient(160deg,#16162a,var(--panel));border:1px solid var(--line);border-radius:14px;
+  padding:16px 16px 14px;overflow:hidden;min-height:210px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.tile:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.tile:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 10px 30px -10px var(--c)}
+.art{height:64px;margin:-2px -4px 10px;border-radius:8px;background:var(--a);opacity:.9}
+.tile h3{margin:0;font-size:20px;letter-spacing:.04em}
+.tag{color:var(--c);font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:3px 0 8px;font-weight:700}
+.tile p{margin:0 0 14px;color:#c7cbdb;font-size:14.5px;flex:1}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#0a0a12;background:var(--c);font-weight:800;letter-spacing:.2em;
+  border-radius:10px;padding:13px 12px;font-size:14px;text-transform:uppercase;min-height:48px}
+.go:hover,.go:focus-visible{filter:brightness(1.15);outline:2px solid #fff3;outline-offset:2px}
+.go.off{background:transparent;color:var(--dim);border:1px dashed var(--line);cursor:default}
+.meta{display:flex;justify-content:space-between;color:var(--dim);font-size:12px;margin-top:8px}
+.meta a{color:var(--dim)}
+.note{margin-top:30px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#0c0c16;color:#c7cbdb;font-size:14.5px}
+.note b{color:var(--amber)}
+footer{margin-top:26px;text-align:center;color:var(--dim);font-size:13px}
+footer a{color:var(--cyan)}
+/* each game's own colour and its little picture, drawn in CSS (our own) */
+.sf{--c:var(--amber);--a:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 60%,#fff,transparent),radial-gradient(2px 2px at 45% 80%,#ffe9c2,transparent),radial-gradient(120px 60px at 85% 120%,#ffaa4688,transparent),linear-gradient(180deg,#0b0b1e,#1a1030)}
+.af{--c:#ff7a46;--a:radial-gradient(60px 60px at 75% 40%,#ffb06099,transparent),linear-gradient(180deg,#3a1a10,#5a2a12 55%,#22100a 56%,#160a06)}
+.sh{--c:var(--cyan);--a:repeating-linear-gradient(90deg,#46d2ff22 0 1px,transparent 1px 22px),repeating-linear-gradient(0deg,#46d2ff22 0 1px,transparent 1px 22px),linear-gradient(180deg,#041422,#0a2a3a)}
+.nl{--c:#ffd27a;--a:radial-gradient(26px 26px at 50% 55%,#ffe7a8,#ffbf4a55 60%,transparent 70%),linear-gradient(180deg,#10101c,#1c1a12)}
+.ah{--c:var(--neon);--a:repeating-linear-gradient(100deg,#ff46aa33 0 2px,transparent 2px 9px),linear-gradient(180deg,#14061e,#2a0a2a)}
+.cr{--c:var(--green);--a:radial-gradient(80px 30px at 50% 110%,#6effa588,transparent),linear-gradient(180deg,#05120c,#0a1f18)}
+.gm{--c:#c99bff;--a:linear-gradient(135deg,#2a1a40 25%,transparent 25%) 0 0/16px 16px,linear-gradient(225deg,#2a1a40 25%,transparent 25%) 0 0/16px 16px,linear-gradient(180deg,#160f24,#221636)}
 </style></head><body>
-<header><h1>The Dragon Lair</h1><p>Games and game tools from Simulacrum Studios</p></header>
-<main>
-<a class="card" href="SSGMS/SSGMS_Start.html"><h2>SSGMS: the GM Suite</h2><p>DM Shield, Map Forge, Journey Forge, Campaign Tracker, Party Tracker, Character Forge, Card Forge. Runs right here in your browser.</p></a>
-<a class="card" href="SSGMS/docs/SSGMS_Walkthrough.html"><h2>The SSGMS walkthrough</h2><p>A guided tour with pictures, and one whole game played start to finish.</p></a>
-<a class="card" href="NinthLamp/play/"><h2>Play The Ninth Lamp</h2><p>Chapter 1 of the fantasy campaign, right here in your browser (trial build; first load takes a few seconds; click the game once so it hears your keys).</p></a>
-<a class="card" href="AlteredHorizon/play/"><h2>Play Altered Horizon</h2><p>A cyberpunk runner's first nights, right here in your browser (early build; first load takes about 20 seconds).</p></a>
-<a class="card" href="Starfall/play/"><h2>Play Starfall</h2><p>Starship trading and life in the Tailings, in your browser. Tap a choice; drag to scroll.</p></a>
-<a class="card" href="Ashfall/play/"><h2>Play Ashfall</h2><p>The wasteland sim, in your browser: pick a wanderer and walk out of the vault.</p></a>
-<a class="card" href="SplitHorizon/play/"><h2>Play Split Horizon 2</h2><p>The netrunner game, in your browser: every command is a button.</p></a>
-<div class="card"><h2>The games</h2><p>Every game also runs on a PC with its full window, music and saves: download the repository and run the <code>Play-</code> file in its folder. The browser copies leave out sound and saves for now.</p>
-<p class="mut">Starfall (starship trading and life) &middot; The Ninth Lamp (fantasy campaign) &middot; Altered Horizon (cyberpunk nights) &middot; Split Horizon 2 (netrunner) &middot; Ashfall (wasteland sim)</p>
-<p><a href="https://github.com/bigdadmike/TheDragonLair">The repository on GitHub</a></p></div>
-</main></body></html>
+<div class="wrap">
+<header>
+  <h1 class="logo">THE DRAGON LAIR</h1>
+  <div class="sub">Simulacrum Studios &middot; games and game tools</div>
+  <div class="press">&#9654; choose a game</div>
+</header>
+
+<h2 class="row">Play now</h2>
+<div class="grid">
+  <div class="tile sf"><div class="art"></div><h3>Starfall</h3><div class="tag">Starship trading &middot; life sim</div>
+    <p>Inherit a forty-year-old packet and a debt the size of a moon. Trade, carry, fight and pay the Trust before it pays you a visit.</p>
+    <a class="go" href="Starfall/play/">&#9654; Launch</a><div class="meta"><span>SF-67 &middot; v0.14.8</span><span>saves in your browser</span></div></div>
+
+  <div class="tile af"><div class="art"></div><h3>Ashfall</h3><div class="tag">Wasteland &middot; d20 survival</div>
+    <p>Wake in a vault, walk out into the ash. Five wanderers, mutations, towns that remember what you did.</p>
+    <a class="go" href="Ashfall/play/">&#9654; Launch</a><div class="meta"><span>v1.9.61</span><span>saves in your browser</span></div></div>
+
+  <div class="tile sh"><div class="art"></div><h3>Split Horizon 2</h3><div class="tag">Netrunner &middot; cyberpunk</div>
+    <p>Jack in, break the ICE, take the data, get paid. A city of jobs, crews and the Lattice.</p>
+    <a class="go" href="SplitHorizon/play/">&#9654; Launch</a><div class="meta"><span>SH2 &middot; v4.0.0</span><span>saves in your browser</span></div></div>
+
+  <div class="tile nl"><div class="art"></div><h3>The Ninth Lamp</h3><div class="tag">Fantasy &middot; old-school campaign</div>
+    <p>The lamps on the King's Road are going out. Four of you walk the dark with a hand-lamp and a promise. Chapter 1.</p>
+    <a class="go" href="NinthLamp/play/">&#9654; Launch</a><div class="meta"><span>v0.5.4</span><span>saves in your browser</span></div></div>
+
+  <div class="tile ah"><div class="art"></div><h3>Altered Horizon</h3><div class="tag">Cyberpunk &middot; early build</div>
+    <p>A runner's first nights in a city that sells you back to yourself. An early look at what comes next.</p>
+    <a class="go" href="AlteredHorizon/play/">&#9654; Launch</a><div class="meta"><span>AH-9</span><span>saves in your browser</span></div></div>
+
+  <div class="tile cr"><div class="art"></div><h3>Children of the Rift</h3><div class="tag">Party RPG &middot; coming soon</div>
+    <p>2125. A neon city over an open wound in the world. Four of you go down into the Underveil.</p>
+    <span class="go off">Coming soon</span><div class="meta"><span>prototype P-1</span><span></span></div></div>
+</div>
+
+<h2 class="row">Tools for game masters</h2>
+<div class="grid">
+  <div class="tile gm"><div class="art"></div><h3>SSGMS</h3><div class="tag">The GM suite</div>
+    <p>DM Shield, Map Forge, Journey Forge, Campaign Forge and Tracker, Party Tracker, Character Forge, Card Forge. Everything a table needs.</p>
+    <a class="go" href="SSGMS/SSGMS_Start.html">&#9654; Open the suite</a><div class="meta"><span><a href="SSGMS/docs/SSGMS_Walkthrough.html">The walkthrough</a></span><span>works offline</span></div></div>
+</div>
+
+<div class="note"><b>Saves:</b> every game keeps your place in this browser on this device, after every move. Come back to the same page and you carry on.
+Use <b>Save file</b> in a game to download your save, and <b>Load file</b> on another device to carry on there. Clearing your browser's data, or a private window, starts fresh.
+On a phone, turn it sideways. The first load of a game takes about 20 seconds.</div>
+
+<footer>Feedback is the only cost: tell Michael what was fun, what broke, what you want next &middot; <a href="https://github.com/bigdadmike/TheDragonLair">The code on GitHub</a><br>Own worlds, own words. The PC versions (with sound) are in the repository: run the <code>Play-</code> file in each folder.</footer>
+</div>
+</body></html>

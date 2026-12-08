@@ -6,7 +6,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'view'))
 import pygame
+import json
 import play
+import websave
+from altered import rng
 
 try:
     import platform
@@ -60,7 +63,30 @@ def fix(ev):
 async def main():
     pygame.init()
     pygame.display.set_caption('Altered Horizon')
-    v = play.View(pygame.display.set_mode((play.W, play.H)))
+    screen = pygame.display.set_mode((play.W, play.H))
+    v = play.View(screen)
+
+    def snapshot():
+        if v.st is None:
+            return None
+        return json.loads(json.dumps({'St': v.st, 'C': v.c, 'Msgs': list(v.msgs)[-60:], 'Rng': rng.state()}, default=list))
+
+    def restore(obj):
+        v.st, v.c, v.msgs = obj['St'], obj['C'], list(obj.get('Msgs') or []) + ['Welcome back. The city kept your place.']
+        r = obj.get('Rng') or {}
+        if r.get('Seed') is not None:
+            rng.init(int(r['Seed']), int(r.get('Draws', 0)))
+
+    bar = websave.Bar(pygame, play.W)
+    keeper = websave.Keeper('alteredhorizon', 'AlteredHorizon-save.json', snapshot, restore, bar)
+    keeper.start()
+    _flip = pygame.display.flip
+
+    def flip():
+        keeper.tick()
+        bar.draw(screen)
+        _flip()
+    pygame.display.flip = flip
     clock = pygame.time.Clock()
     run = True
     while run:
@@ -70,8 +96,11 @@ async def main():
                 run = False
             elif ev.type == pygame.KEYDOWN:
                 run = v.key(ev) and run
+                keeper.moved()
             elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
-                v.click(ev.pos)
+                if not keeper.click(ev.pos):
+                    v.click(ev.pos)
+                    keeper.moved()
         v.draw()
         clock.tick(30)
         await asyncio.sleep(0)

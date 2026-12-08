@@ -6,7 +6,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'web'))
 import pygame
+import json, tempfile
 import textfront
+import websave
 from starfall import game
 
 try:
@@ -58,12 +60,35 @@ def fix(ev):
     return ev
 
 
+TMP = os.path.join(tempfile.gettempdir(), 'starfall_web.json')
+
+
 async def main():
     pygame.init()
     pygame.display.set_caption('Starfall')
     screen = pygame.display.set_mode((textfront.W, textfront.H))
     st = game.new_game()
-    front = textfront.TextFront(screen, lambda: game.view(st), lambda c: game.command(st, c), 'Starfall', accent=(255, 190, 90))
+
+    def snapshot():
+        if not st.get('Sector'):
+            return None                                   # still making the captain: nothing to keep yet
+        game.save(st, TMP)
+        with open(TMP, encoding='utf-8') as h:
+            return json.load(h)
+
+    def restore(obj):
+        with open(TMP, 'w', encoding='utf-8') as h:
+            json.dump(obj, h)
+        loaded = game.load(TMP)
+        st.clear()
+        st.update(loaded)
+        st['Out'] = ['Welcome back aboard. Day %d.' % st.get('Day', 1)]
+        front.refresh()
+
+    bar = websave.Bar(pygame, textfront.W)
+    keeper = websave.Keeper('starfall', 'Starfall-save.json', snapshot, restore, bar)
+    front = textfront.TextFront(screen, lambda: game.view(st), lambda c: game.command(st, c), 'Starfall', accent=(255, 190, 90), keeper=keeper)
+    keeper.start()
     clock = pygame.time.Clock()
     while True:
         for ev in pygame.event.get():

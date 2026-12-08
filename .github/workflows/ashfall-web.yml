@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths: ['Ashfall/ashfall/**', 'Ashfall/data/**', 'Ashfall/web/**', '.github/workflows/ashfall-web.yml']
   workflow_dispatch:
+concurrency:
+  group: dragonlair-web-commit
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:

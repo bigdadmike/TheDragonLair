@@ -6,8 +6,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'web'))
 import pygame
+import json, tempfile
 import textfront
-from splithorizon import console, moves, party
+import websave
+from splithorizon import console, moves, party, state as state_module
 
 try:
     import platform
@@ -137,12 +139,35 @@ class Web(object):
         return self.view()
 
 
+TMP = os.path.join(tempfile.gettempdir(), 'splithorizon_web.json')
+
+
 async def main():
     pygame.init()
     pygame.display.set_caption('Split Horizon')
     screen = pygame.display.set_mode((textfront.W, textfront.H))
     w = Web()
-    front = textfront.TextFront(screen, w.view, w.command, 'Split Horizon', accent=(90, 220, 255))
+
+    def snapshot():
+        if w.game is None or w.game['Run'] is not None or w.game.get('Fight') or w.game.get('Desk'):
+            return None                                   # mid-run or mid-fight: the last calm moment stays the save
+        state_module.save(w.game['State'], TMP)
+        with open(TMP, encoding='utf-8') as h:
+            return {'State': json.load(h), 'Log': w.log[-200:], 'Diff': w.diff, 'Role': w.role}
+
+    def restore(obj):
+        with open(TMP, 'w', encoding='utf-8') as h:
+            json.dump(obj['State'], h)
+        state = state_module.load(TMP)
+        w.game = console.new_game(state, console.load_content(), '')
+        w.log = list(obj.get('Log') or []) + ['', 'Welcome back, %s. Day %d.' % (state.get('Handle', 'runner'), int(state.get('Day', 1)))]
+        w.diff, w.role, w.step, w.screen, w.menu = obj.get('Diff', 'normal'), obj.get('Role', 'decker'), 'game', '', None
+        front.refresh()
+
+    bar = websave.Bar(pygame, textfront.W)
+    keeper = websave.Keeper('splithorizon', 'SplitHorizon-save.json', snapshot, restore, bar)
+    front = textfront.TextFront(screen, w.view, w.command, 'Split Horizon', accent=(90, 220, 255), keeper=keeper)
+    keeper.start()
     clock = pygame.time.Clock()
     while True:
         for ev in pygame.event.get():
