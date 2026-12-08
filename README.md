@@ -11,6 +11,6 @@ Michael Knight's games and game tools, made with his Claude team (Simulacrum Stu
 | `SplitHorizon/` | Split Horizon 2 (SH2-31, v4.0.0): the netrunner game that came first | Python 3: see `SplitHorizon/README.md` |
 | `Ashfall/` | Ashfall (v1.9.61): a post-collapse wasteland sim | Python 3 + Tk: `Play-Ashfall.cmd`. The spoken voices (Piper) are not included; the game runs without them |
 
-The games are desktop programs. The Ninth Lamp also has a trial browser build at `NinthLamp/play/` (built by GitHub Actions from `NinthLamp/web/main.py` on every Ninth Lamp change); the others do not run in a browser yet. Download the repository (Code, Download ZIP) and run the one you want.
+The games are desktop programs. The Ninth Lamp also has a trial browser build at `NinthLamp/play/` (built by GitHub Actions from `NinthLamp/web/main.py` on every Ninth Lamp change); Altered Horizon has one too at `AlteredHorizon/play/`; the others do not run in a browser yet. Download the repository (Code, Download ZIP) and run the one you want.
 
 Development happens on the owner's PC; this repository is a published copy, updated by hand.
