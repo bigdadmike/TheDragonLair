@@ -871,15 +871,22 @@ class View(object):
         scr.blit(f.render(head, True, GOLD), (12, top + 8))
         # NL 0.3.0: the four, each with their picture (or their token), name and hit points, down the right of the panel
         pw = 232
+        fz = w.fight if (w.fight and not w.fight.over) else None
         for i, h in enumerate(w.party):
             fx, fy = W - pw + (i % 2) * (pw // 2), top + 8 + (i // 2) * 84
+            hp = h['Hp']
+            if fz:                                       # Doc 12-08 mouse fight: in a fight the panel shows the fight's hit points
+                try:
+                    hp = fz.tok(h['Name'])['Hp']
+                except (KeyError, TypeError):
+                    pass
             scr.blit(face(h, 56), (fx, fy))
-            pygame.draw.rect(scr, GOLD if h['Hp'] > 0 else (120, 60, 60), (fx, fy, 56, 56), 1)
+            pygame.draw.rect(scr, GOLD if hp > 0 else (120, 60, 60), (fx, fy, 56, 56), 1)
             scr.blit(self.small.render(h['Name'][:9], True, INK), (fx, fy + 58))
-            bar = int(54 * max(0, h['Hp']) / max(1, h['MaxHp']))
+            bar = int(54 * max(0, hp) / max(1, h['MaxHp']))
             pygame.draw.rect(scr, (60, 20, 20), (fx + 60, fy + 4, 8, 50))
             pygame.draw.rect(scr, (110, 200, 110), (fx + 60, fy + 4 + 50 - bar * 50 // 54, 8, bar * 50 // 54))
-            scr.blit(self.small.render('%d/%d' % (h['Hp'], h['MaxHp']), True, DIM), (fx + 60, fy + 58))
+            scr.blit(self.small.render('%d/%d' % (hp, h['MaxHp']), True, DIM), (fx + 60, fy + 58))
         W_TEXT = W - pw - 12
         scr.blit(self.small.render('Level %d   %s%s' % (w.party[0]['Level'], dict((k, n) for k, n, _ in looks.STYLES).get(w.style, ''),
                                    '   your own dice' if w.own_dice else ''), True, DIM), (12, top + 36))
