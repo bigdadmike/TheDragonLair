@@ -38,6 +38,8 @@ class TheLog(unittest.TestCase):
         st['Booked'], st['BookedFor'] = 1, far(st, 1)
         e = captlog.entries(st)
         self.assertTrue(any('Passengers booked' in t and sector.get(st, st['BookedFor'])['Name'] in t for _, t, _, _ in e))
+        self.assertTrue(any('board when you lift' in t for t in game.view(st)['Text']))   # booked here, still on the dock
+        st['BookedAboard'] = True                                                        # carried from another port
         self.assertTrue(any('booked for' in t and 'No fare here' in t for t in game.view(st)['Text']))   # Gandor G11 s13 2
 
     def test_the_tutorials_two_leads_are_in_the_log(self):

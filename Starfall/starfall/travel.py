@@ -46,12 +46,14 @@ def depart(state, target_id):
             state['Out'].append('Your booked passenger wanted %s. They come anyway, and say so for seven days.' % sector.get(state, bf)['Name'])
             state['BookedLate'] = True                                  # Gandor G11 s13 4: at the right port later, half
         booked = state.pop('Booked', 0)
+        state.pop('BookedAboard', None)
         walk = rng.randint(0, 2 + origin['Law'] // 2)
         short = (state.get('ShortList') or {}).pop(origin['Id'], 0)     # s13 3: a passenger put ashore here; this list is one shorter
         walk = max(0, walk - short)
         if bf and bf != target_id and booked:                           # G11 s13 1-2: a fare only at the booked port; they stay aboard
             carried = min(booked, room)
             state['Booked'], state['BookedFor'] = carried, bf
+            state['BookedAboard'] = True                                # Doc 12-08: aboard already, not waiting on the dock
             cab = carried + min(room - carried, walk)
         else:
             carried = 0

@@ -534,13 +534,14 @@
   },
   "uncle-lots": {
    "Text": [
-    "{ship}> Item. The uncle's {uncle-lots} lots of {uncle-good}. They cost {uncle-home} a lot at home. Kettle pays {uncle-here}. The log has that as a profit of {uncle-profit}.",
+    "{ship}> Item. The uncle's {uncle-lots} lots of {uncle-good}. They cost {uncle-home} a lot at home. Kettle pays {uncle-here}. The log has that as {uncle-profit} over cost, if all of them go here.",
     {
      "Text": "Halloran: \"Your uncle bought well. Sell them here, Captain. You do not carry a gift past the port that pays for it.\"",
      "If": {
       "crew": "Halloran"
      }
-    }
+    },
+    "{ship}> Every lot sold moves the price down a little. The log has the last one still well over cost."
    ],
    "Choices": [
     {
@@ -551,16 +552,29 @@
      "Goto": "uncle-sold"
     },
     {
+     "Text": "\"Sell half, and see what Saltmere says to the rest.\"",
+     "Do": {
+      "sell-uncle": "half"
+     },
+     "Goto": "uncle-half"
+    },
+    {
      "Text": "\"Keep them. I have somewhere better in mind.\"",
-     "Goto": "farm"
+     "Goto": "uncle-keep"
     }
    ],
    "_acts23": true,
-   "_note": "Gandor 12-07 16:35, the Tutorial table: at Kettle the first trade step is the uncle's lots. Words: Shakespeare, scribe\\uncle-letter.md."
+   "_note": "Gandor 12-07 16:35, the Tutorial table: at Kettle the first trade step is the uncle's lots. Words: Shakespeare, scribe\\uncle-letter.md. Shakespeare 12-08 scribe\\tutorial-kettle-the-uncles-lots.md (50383ac9): half, keep, the galley wall, the farm counts free lots."
   },
   "uncle-sold": {
    "Text": [
-    "{ship}> Sold. The log has the first entry in the right column."
+    "{ship}> Sold. The log has the first entry in the right column.",
+    {
+     "Text": "Halloran writes the figure on the galley wall in grease pencil, where everyone will see it at breakfast.",
+     "If": {
+      "crew": "Halloran"
+     }
+    }
    ],
    "Choices": [
     {
@@ -574,27 +588,44 @@
    "Text": [
     "Kettle's exchange is a shed with a tin roof, and its board has one line that matters: provisions, well under the plain price, because here they grow them.",
     "{ship}> Provisions. {buy:provisions} a lot, first lot. Each lot bought moves the next one up. Cash, {marks}.",
-    "Halloran is already counting on her fingers. \"Six,\" she says. \"Leave two. An empty lot is not a mistake if you chose it.\""
-   ],
-   "Choices": [
     {
-     "Text": "\"Buy six lots.\"",
-     "Goto": "ask",
-     "Do": {
-      "buy": [
-       "provisions",
-       6
-      ]
+     "Text": "Halloran is already counting on her fingers. \"{Free-word} lots free,\" she says. \"Fill all but one. An empty lot is not a mistake if you chose it.\"",
+     "If": {
+      "room": 1
      }
     },
     {
-     "Text": "\"Buy eight. Fill her.\"",
+     "Text": "Halloran looks down the hold and back at you. \"No lots free,\" she says. \"Then the board is for reading today, Captain.\"",
+     "If": {
+      "noroom": 1
+     }
+    }
+   ],
+   "Choices": [
+    {
+     "Text": "\"All but one, then. {free-less} lots.\"",
      "Goto": "ask",
      "Do": {
       "buy": [
        "provisions",
-       8
+       "free-1"
       ]
+     },
+     "If": {
+      "room": 1
+     }
+    },
+    {
+     "Text": "\"Fill her.\"",
+     "Goto": "ask",
+     "Do": {
+      "buy": [
+       "provisions",
+       "free"
+      ]
+     },
+     "If": {
+      "room": 1
      }
     },
     {
@@ -605,6 +636,9 @@
        "provisions",
        4
       ]
+     },
+     "If": {
+      "room": 1
      }
     },
     {
@@ -889,7 +923,18 @@
   },
   "empty": {
    "Text": [
-    "The hold echoes when you walk in it. You have {marks} and a choice. Kettle is a week away and wants nothing that Saltmere sells cheaply. The only cargo on the flags is machinery, at a market's price, which is dear.",
+    {
+     "Text": "The hold echoes when you walk in it. You have {marks} and a choice. Kettle is a week away and wants nothing that Saltmere sells cheaply. The only cargo on the flags is machinery, at a market's price, which is dear.",
+     "If": {
+      "room": 8
+     }
+    },
+    {
+     "Text": "The hold is all but empty: the uncle's last lots in their nets, and floor. You have {marks} and a choice. Kettle is a week away and wants nothing that Saltmere sells cheaply. The only cargo on the flags is machinery, at a market's price, which is dear.",
+     "If": {
+      "noroom": 8
+     }
+    },
     "{ship}> Empty to Kettle: seven days, nothing earned, wages running. Or four lots of machinery: bought dear here, sold a little dearer there. One part in twenty.",
     "Halloran shrugs. \"Machinery wants a foundry, Captain. The nearest is {foundry}. That is next year's lesson.\""
    ],
@@ -925,27 +970,49 @@
   "fullhold": {
    "Text": [
     "Kettle again, and this time you know the shed, the tin roof and the line on the board. The eighth lot costs a good deal more than the first. Prew comes up from the drive to watch the nets go in, which she has not done before. \"Full hold,\" she says. \"She sits better full. She was built to carry.\"",
-    "{ship}> Provisions. {buy:provisions} a lot, first lot. Cash, {marks}. A full hold is everything we own."
+    "{ship}> Provisions. {buy:provisions} a lot, first lot. Cash, {marks}. A full hold is everything we own.",
+    {
+     "Text": "Prew looks at the nets already in. \"Empty her first, Captain. A full hold is a full hold of the right thing.\"",
+     "If": {
+      "noroom": 8
+     }
+    }
    ],
    "Choices": [
     {
-     "Text": "\"Load all eight and go.\"",
-     "Goto": "end",
+     "Text": "\"Sell what Kettle will buy out of the hold first.\"",
      "Do": {
-      "buy": [
-       "provisions",
-       8
-      ]
+      "sell-hold": 1
+     },
+     "Goto": "fullhold",
+     "If": {
+      "noroom": 8
      }
     },
     {
-     "Text": "\"Load six and keep some cash.\"",
+     "Text": "\"Fill her and go.\"",
      "Goto": "end",
      "Do": {
       "buy": [
        "provisions",
-       6
+       "free"
       ]
+     },
+     "If": {
+      "room": 1
+     }
+    },
+    {
+     "Text": "\"All but two, and keep some cash.\"",
+     "Goto": "end",
+     "Do": {
+      "buy": [
+       "provisions",
+       "free-2"
+      ]
+     },
+     "If": {
+      "room": 3
      }
     },
     {
@@ -1143,6 +1210,36 @@
     {
      "Text": "Go on.",
      "Goto": "end"
+    }
+   ],
+   "_acts23": true
+  },
+  "uncle-half": {
+   "Text": [
+    "{ship}> Half sold. The rest stay in the hold, and so does the question."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "farm"
+    }
+   ],
+   "_acts23": true
+  },
+  "uncle-keep": {
+   "Text": [
+    "{ship}> Kept. The log does not have a better price for {uncle-good} in reach. The log has been wrong before. Not often.",
+    {
+     "Text": "Halloran says nothing, which from Halloran is a great deal.",
+     "If": {
+      "crew": "Halloran"
+     }
+    }
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "farm"
     }
    ],
    "_acts23": true

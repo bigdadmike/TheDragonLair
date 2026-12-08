@@ -365,7 +365,7 @@ def specialty_not_here(state, system):
     from . import specialty
     far, out = spans_from_here(state), []
     for gid, g in sorted(specialty.table().items(), key=lambda kv: kv[1]['Name']):
-        if specialty.at_source(system, gid) or specialty.never_here(system, gid):
+        if specialty.at_source(system, gid) or specialty.secondary(system, gid) or specialty.never_here(system, gid):   # Doc 12-08: a market's second lots are here too
             continue
         src = nearest(state, lambda s, i=gid: bool(s.get('Pattern')) and specialty.at_source(s, i), far)
         out.append('  %s: not here: sold at %s.' % (g['Name'], src) if src else '  %s: not sold within your reach.' % g['Name'])

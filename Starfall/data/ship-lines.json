@@ -18,7 +18,7 @@
    "{ship}> Depot. Fuel and a berth. The log does not have a good trade made here."
   ],
   "market": [
-   "{ship}> A market. It pays over the plain price for all three, and charges more than that to buy.",
+   "{ship}> A market. It pays over the plain price for everything, and charges more than that to buy.",
    "{ship}> Market port. It pays well. The log has few captains who bought here twice."
   ],
   "yard": [
@@ -26,11 +26,11 @@
    "{ship}> Yard port. Repairs and refits are done here, and billed here."
   ],
   "hub": [
-   "{ship}> A hub. Plain prices for all three. The board is the longest in the region.",
+   "{ship}> A hub. Plain prices for everything. The board is the longest in the region.",
    "{ship}> Hub port. Nothing is cheap and nothing is dear. The Trust keeps an office here."
   ],
   "haven": [
-   "{ship}> A haven. No customs house. It sells nothing and pays well for all three. The log does not have receipts.",
+   "{ship}> A haven. No customs house. It sells nothing and pays well for everything. The log does not have receipts.",
    "{ship}> Haven port. Nobody here will ask what is in the hold. Nobody will vouch for it either."
   ]
  },

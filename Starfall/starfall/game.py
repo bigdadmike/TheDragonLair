@@ -133,6 +133,12 @@ def _nearest(state, pattern):
     return best
 
 
+def _small(n):
+    """Halloran counts in words: 'Six lots free.' (Doc 12-08 hand play)."""
+    w = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+    return w[n] if 0 <= n < len(w) else str(n)
+
+
 def fmt(state, text):
     here = sector.here(state)
     ship = state['Ship']
@@ -155,7 +161,7 @@ def fmt(state, text):
         text = text.replace('{%s:%s}' % (kind, gid), core.mk(price))
     for key, value in (('{name}', state['Pc']['Name']), ('{ship}', ship['Name']), ('{port}', here['Name']), ('{faction}', core.group(here['Faction'])['Name']),
                        ('{title}', title_of(state)), ('{owed}', core.mk(ship['Balance'])), ('{marks}', core.mk(state['Marks'])), ('{due}', str(state['Due'])),
-                       ('{firstday}', state.get('FirstDay', '')), ('{firstpay}', core.mk(shipmod.payment_due(state, 0))), ('{payplan}', shipmod.plan_words(state)), ('{graceline}', shipmod.grace_line(state)), ('{free}', str(max(0, trade.free_holds(state)))), ('{lawword}', law.word(law.law(state))), ('{reopens}', law.reopens(state))) + _rival_keys(state):
+                       ('{firstday}', state.get('FirstDay', '')), ('{firstpay}', core.mk(shipmod.payment_due(state, 0))), ('{payplan}', shipmod.plan_words(state)), ('{graceline}', shipmod.grace_line(state)), ('{free}', str(max(0, trade.free_holds(state)))), ('{Free-word}', _small(max(0, trade.free_holds(state))).capitalize()), ('{free-less}', _small(max(0, trade.free_holds(state) - 1)).capitalize()), ('{lawword}', law.word(law.law(state))), ('{reopens}', law.reopens(state))) + _rival_keys(state):
         text = text.replace(key, value)
     return text
 
@@ -299,10 +305,18 @@ def effects(state, do):
     if do.get('sell-uncle') and state.get('UncleGood'):        # the uncle's lots, all of them, at this port's price
         g = state['UncleGood']
         n = int(state['Ship'].get('Cargo', {}).get(g, 0))
+        if do['sell-uncle'] == 'half':                    # Shakespeare 12-08: "Sell half, and see what Saltmere says to the rest."
+            n = max(1, n // 2) if n else 0
         if n:
             trade.sell(state, here, g, n)
+    if do.get('sell-hold'):                                 # Doc 12-08 hand play: back at Kettle with a full hold of something else
+        for g, n in list((state['Ship'].get('Cargo') or {}).items()):
+            if n and trade.can_sell(state, here, g):
+                trade.sell(state, here, g, int(n))
     if do.get('buy'):
-        want = int(do['buy'][1])
+        want = {'free': max(0, trade.free_holds(state)), 'free-1': max(0, trade.free_holds(state) - 1),
+                'free-2': max(0, trade.free_holds(state) - 2)}.get(do['buy'][1]) \
+            if isinstance(do['buy'][1], str) else int(do['buy'][1])                       # "Fill her." fills what is free
         got = trade.buy(state, here, do['buy'][0], want)
         if got < want:                                    # Dexter's SF-36 hand play: say why it was fewer
             why = 'that is all the hold has room for' if trade.free_holds(state) == 0 else (
@@ -334,10 +348,16 @@ def effects(state, do):
         rivals.drink(state)
     if do.get('passenger'):
         state['Booked'] = int(do['passenger'])
+        state.pop('BookedAboard', None)                   # booked here: they wait on the dock
         if do.get('for'):                                 # SF-39 (owner 15:20): the log remembers where they are going
             state['BookedFor'] = next((x['Id'] for x in state['Sector']['Systems'] if x['Name'] == do['for']), None)
+        n = int(do['passenger'])                          # Doc 12-08 hand play: the booking said nothing
+        out.append('  %s aboard%s.' % ('One cabin passenger' if n == 1 else '%d cabin passengers' % n,
+                                       ', for %s' % do['for'] if do.get('for') else ''))
     if do.get('ice'):
         state['BookedIce'] = int(do['ice'])
+        out.append('  %s on ice%s.' % ('One sleeper' if int(do['ice']) == 1 else '%d sleepers' % int(do['ice']),
+                                        ', for %s' % do['for'] if do.get('for') else ''))
     if do.get('fight'):
         ft = do['fight']
         shipfight.start(state, [shipfight.make_foe(ft['Foe'], ft.get('Faction', 'LL'), ft.get('Name'))], why='tutorial', band=ft.get('Band', 'long'),
@@ -566,11 +586,11 @@ def _port_body(state):
         return ['You have %d skill pick%s to spend.' % (pc.get('Picks', 0), '' if pc.get('Picks', 0) == 1 else 's'), 'What do you put the hours into?',
                 '  Skills: ' + career.skills_line(pc)]
     lines = head + ['', here.get('Line') or '', here.get('Note') or '', PORT_LINES.get(here['Pattern'], 'Nothing here but a star, some rock, and whatever else came looking for quiet.'), '']
-    lines.append('%s: hull %d/%d, fuel for %d spans, %d of %d lots full. You have %s.' % (
-        ship['Name'], ship['Hp'], ship['MaxHp'], ship['Fuel'], trade.used_holds(state), ship['Holds'], core.mk(state['Marks'])))
+    lines.append('%s: hull %d/%d, fuel for %d span%s, %d of %d lots full. You have %s.' % (
+        ship['Name'], ship['Hp'], ship['MaxHp'], ship['Fuel'], '' if ship['Fuel'] == 1 else 's', trade.used_holds(state), ship['Holds'], core.mk(state['Marks'])))
     if ship['Balance'] > 0:
         lines.append('The paper: %s due on day %d. %s still owing.' % (shipmod.pay_words(state), state['Due'], core.mk(ship['Balance'])))
-    if state.get('Booked') and state.get('BookedFor') and state['BookedFor'] != here['Id']:   # Gandor G11 s13 2
+    if state.get('BookedAboard') and state.get('Booked') and state.get('BookedFor') and state['BookedFor'] != here['Id']:   # Gandor G11 s13 2
         lines.append('%s booked for %s. No fare here.' % (_booked_who(state), sector.get(state, state['BookedFor'])['Name']))
     elif state.get('Booked') or state.get('BookedIce'):         # SF-39 (owner 15:20): no more forgetting where they go
         lines.append('Booked: %s%s. They board when you lift.' % (', '.join(x for x in (
@@ -650,7 +670,7 @@ def _booked_who(state):
 
 
 def _ashore_ok(state, here):
-    return bool(here['Pattern'] and state.get('Booked') and state.get('BookedFor') and state['BookedFor'] != here['Id'])
+    return bool(here['Pattern'] and state.get('BookedAboard') and state.get('Booked') and state.get('BookedFor') and state['BookedFor'] != here['Id'])
 
 
 def _port_options(state):
@@ -809,9 +829,14 @@ def _port_options(state):
         # SF-43: each choice says why you might go
         def why(i):
             t = []
+            def prem(sysm, g):
+                pat = sysm.get('Pattern')
+                return (sector.pattern(pat)['Buys'].get(g) or 0) if pat else 0
             for g, n in (ship.get('Cargo') or {}).items():
                 if n and trade.buys(sector.get(state, i), g) and not trade.can_sell(state, here, g):
                     t.append('buys your %s' % trade.name(g).lower())
+                elif n and trade.buys(sector.get(state, i), g) and prem(sector.get(state, i), g) > prem(here, g):
+                    t.append('pays more for your %s' % trade.name(g).lower())   # Doc 12-08 hand play: a market buys everything, so say who pays better
             if any(w == i for _, _, w, _ in captlog.entries(state)):
                 t.append('in your log')
             return ('  (%s)' % '; '.join(t)) if t else ''
@@ -908,6 +933,7 @@ def _port_act(state, cmd):
     if verb == 'ashore':                                           # Gandor G11 s13 3; Shakespeare 12-07 20:02
         n, to = int(state.pop('Booked', 0) or 0), state.pop('BookedFor', None)
         state.pop('BookedLate', None)
+        state.pop('BookedAboard', None)
         to_name = sector.get(state, to)['Name'] if to else 'their port'
         out.append(('Your passenger goes down the ramp with both bags and does not look back.' if n == 1 else
                     'Your %d passengers go down the ramp with their bags and do not look back.' % n) + ' Nobody pays anybody.')

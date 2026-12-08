@@ -109,7 +109,8 @@ class TheBoard(unittest.TestCase):
         self.assertIn('Munitions: not here: sold at Slag, 4 spans.', body)
         self.assertIn('SPECIALTY GOODS not sold here:', body)
         self.assertIn('  Live cargo: not here: sold at Kettle, 1 span.', body)
-        self.assertIn('  Medicine: not here: sold at Pale, 2 spans.', body)
+        self.assertFalse(any(l.startswith('  Medicine: not here') for l in body))   # Doc 12-08: Saltmere's market has it as a lot
+        self.assertTrue(any(l.startswith('  Medicine: 6,') for l in body))
 
     def test_a_specialty_sold_here_is_not_in_the_not_here_list(self):
         st, n = table()

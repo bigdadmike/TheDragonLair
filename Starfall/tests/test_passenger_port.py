@@ -54,6 +54,8 @@ class Passenger(unittest.TestCase):
         ns = neighbour_ports(st)
         here = st['At']
         st['Booked'], st['BookedFor'] = 2, far(st, 2) or ns[0]
+        self.assertNotIn('ashore', [c for _, c in game.options(st)])   # Doc 12-08: booked here, not aboard yet
+        st['BookedAboard'] = True
         game.command(st, 'ashore')
         self.assertFalse(st.get('Booked'))
         self.assertFalse(st.get('BookedFor'))
