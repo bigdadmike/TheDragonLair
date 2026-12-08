@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSGMS Campaign Tracker</title>
+<style>
+:root{--bg:#16171d;--panel:#1e2029;--ink:#e8e2d0;--dim:#9a957f;--gold:#e0b55a;--line:#3a3d4a;--good:#7fc48a;--bad:#d9796c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Georgia,'Times New Roman',serif}
+header{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;color:var(--gold)}header .dim{color:var(--dim);font-size:14px}
+nav{display:flex;gap:6px;padding:10px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+button{padding:7px 12px;background:#262a36;color:var(--ink);border:1px solid var(--line);border-radius:4px;cursor:pointer;font:inherit;font-size:14px}
+button.on,button.go{background:var(--gold);color:#1a1a1a;border-color:var(--gold);font-weight:bold}button.sm{padding:2px 8px;font-size:13px}
+main{padding:14px 18px;max-width:1200px}h2{color:var(--gold);font-size:20px;margin:14px 0 6px}h3{color:var(--gold);font-size:16px;margin:12px 0 2px}
+.dim{color:var(--dim)}.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+input,select,textarea{background:#12131a;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 8px;font:inherit;font-size:14px}
+textarea{width:100%;min-height:52px}img.map{max-width:100%;border:1px solid var(--line)}
+.day{font-size:30px;color:var(--gold);font-weight:bold}.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:3px;padding:0 6px;margin-left:6px;color:var(--dim)}
+.tag.here{border-color:var(--gold);color:var(--gold)}.good{color:var(--good)}.bad{color:var(--bad)}a{color:var(--gold)}
+table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:3px 9px;text-align:left;vertical-align:top}
+#log p{margin:2px 0}#empty{max-width:640px}
+@media print{nav,button,header .row{display:none}body{background:#fff;color:#000}.card{background:#fff;border-color:#999}h1,h2,h3,.day{color:#000}}
+</style></head><body>
+<header><h1>SSGMS Campaign Tracker</h1><span class="dim" id="sub">Run the land the Campaign tab made: day by day, town by town.</span></header>
+<nav id="nav"></nav><main id="main"></main>
+<input type="file" id="file" accept=".json,application/json" style="display:none">
+<script>
+'use strict';
+/* SSGMS Campaign Tracker v0.6 (Doc, 12-07; Gandor's World table 5.3). Owner: "campaign forge should allow output to a campaign tracker so the DM
+   can manage his new living breathing campaign." It takes the campaign file from the Map Forge's Campaign tab and keeps
+   the state in this browser; Save file writes it out so it can move between machines. */
+const KEY='ssgms_campaign_live',INBOX='ssgms_campaign_inbox',$=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)],d=n=>1+Math.floor(Math.random()*n);
+let C=null,TAB='Today',FILTER='';
+const TABS=['Today','Places','People','Powers','Adventures','Road','Log'];
+function store(){try{localStorage.setItem(KEY,JSON.stringify(C));return true}catch(e){return false}}
+function load(){try{const inbox=localStorage.getItem(INBOX);if(inbox){const live=localStorage.getItem(KEY),n=JSON.parse(inbox);
+    if(!live||confirmNew(JSON.parse(live),n)){C=n;localStorage.removeItem(INBOX);store();return}localStorage.removeItem(INBOX)}
+    const live=localStorage.getItem(KEY);if(live)C=JSON.parse(live)}catch(e){C=null}}
+function confirmNew(old,n){return old.name===n.name&&old.seed===n.seed?false:window.confirm('A new campaign, "'+n.name+'", has arrived from the Map Forge. Replace "'+old.name+'" (day '+old.day+') with it? Save the old one to a file first if you want to keep it.')}
+const place=n=>C.places.find(p=>p.name===n),settle=()=>C.places.filter(p=>p.shops);
+function hexDist(a,b){const cube=p=>{const x=p.q,z=p.r-(p.q-(p.q&1))/2;return[x,-x-z,z]},A=cube(a),B=cube(b);return Math.max(Math.abs(A[0]-B[0]),Math.abs(A[1]-B[1]),Math.abs(A[2]-B[2]))}
+const WEATHER=['Clear and still','Clear, a wind from the north','High cloud','Grey and close','Light rain','Steady rain: the roads go soft','Fog until noon','A hard frost','Warm for the season','Storm by evening'];
+
+// ------------------------------------------------ the world moves by itself (Gandor's World table, ruling 5.3, 12-07)
+/* A power acts once a week: d20 + its power against 10 + the holder's power for a town it does not hold. A person moves 1 day in 8, to a
+   neighbouring town. A price shifts 1 day in 8 and lasts a week. A thread worsens 1 day in 10: at 3 the nearest town talks of it, at 5 it
+   breaks out. News travels a day for each 24 miles: the Today page shows only what has reached the party. */
+function ready(){if(C.v2)return;C.v2=true;const S=settle();S.forEach(p=>{if(p.holder===undefined){const f=C.factions.find(x=>x.seat===p.name);p.holder=f?f.name:''}});C.log.forEach(l=>{if(!l.at)l.at=C.at});C.threads.forEach(t=>{t.heat=t.heat||0})}
+function log(text,at){C.log.push({day:C.day,text,at:at||C.at})}
+function milesBetween(a,b){const A=place(a),B=place(b);return A&&B?hexDist(A,B)*(C.miles||24):0}
+function heardOn(l){return l.day+Math.ceil(milesBetween(l.at,C.at)/24)}
+function neighbours(p){return settle().filter(x=>x!==p).sort((a,b)=>hexDist(p,a)-hexDist(p,b)).slice(0,2)}
+function powerOf(name){const f=C.factions.find(x=>x.name===name);return f?f.power:0}
+function townChanges(t,why,up){t.price={up,until:C.day+14,why};if(t.rumours&&t.rumours.length)t.rumours[Math.floor(Math.random()*t.rumours.length)]='They say '+why+'.';if(t.shops&&t.shops.length){const sh=pick(t.shops);sh.note=(up?'Prices up a quarter: ':'Selling a quarter cheap: ')+why+'.'}}
+/* Gandor's World table, RULED by sim 12-07 19:08 (docs\sim_ssgms_world.py): ONE power acts a week, in turn. A free town defends at 13.
+   Overreach: -2 for each town held past four. Power moves only on a win over an equal or greater (winner +1, loser -1); a power at 1 or 2
+   that wins anything gets +1; a loss by 5 or more costs -1 only against a held town and never below 2. No seat is ever lost. */
+function weekTurn(){const out=[],S=settle();if(!C.factions.length)return out;C.turn=((C.turn||0)+1)%C.factions.length;const f=C.factions[C.turn];
+  const targets=S.filter(t=>t.holder!==f.name&&!C.factions.some(o=>o!==f&&o.seat===t.name));if(!targets.length)return out;
+  const t=pick(targets),held=S.filter(x=>x.holder===f.name).length,hf=C.factions.find(x=>x.name===t.holder),roll=d(20)+f.power-2*Math.max(0,held-4),need=hf?10+hf.power:13;
+  if(roll>=need){const was=t.holder,p0=f.power;if(hf&&hf.power>=f.power){f.power=Math.min(9,f.power+1);hf.power=Math.max(1,hf.power-1)}else if(f.power<=2)f.power++;
+    t.holder=f.name;townChanges(t,f.name+' holds '+t.name+' now'+(was?', and '+was+' does not':''),d(2)===1);
+    out.push([f.name+' takes '+t.name+(was?' from '+was:'')+'.'+(f.power!==p0?' (Power now '+f.power+'.)':'')+' Prices there '+(t.price.up?'rise':'fall')+' a quarter for a fortnight.',t.name])}
+  else if(need-roll>=5&&hf&&f.power>2){f.power--;out.push([f.name+' reaches for '+t.name+' and is thrown back by '+hf.name+'. (Power now '+f.power+'.)',t.name])}
+  return out}
+function worldTurn(){const out=[],alive=C.people.filter(p=>p.status==='about'),S=settle();
+  if(C.day%7===0)weekTurn().forEach(x=>out.push(x));
+  if(alive.length&&S.length>1&&d(8)===1){const p=pick(alive),from=place(p.place);if(from&&from.shops){const t=pick(neighbours(from));if(t){out.push([p.name+', '+p.role+', leaves '+p.place+' for '+t.name+'.'+(t.name===C.at?' They are in town tonight.':''),t.name]);p.place=t.name}}}
+  if(S.length&&d(8)===1){const t=pick(S),sh=pick(t.shops),up=d(2)===1,why=up?pick(['the carts are late','a power is buying everything','the bridge toll doubled']):pick(['a full warehouse','a debt due','a rival opened next door']);sh.was=sh.was||sh.note;sh.note=(up?'Prices up a quarter this week: ':'Selling cheap this week: ')+why+'.';sh.until=C.day+7;out.push([sh.name+' in '+t.name+': '+sh.note,t.name])}
+  S.forEach(t=>{(t.shops||[]).forEach(sh=>{if(sh.until&&C.day>sh.until){sh.note=sh.was||sh.note;delete sh.until;delete sh.was}});if(t.price&&C.day>t.price.until)delete t.price});
+  const open=C.threads.filter(t=>(t.status==='rumoured'||t.status==='active')&&t.site!=='your own');
+  if(open.length&&d(10)===1){const t=pick(open),near=place(t.from);t.heat=(t.heat||0)+1;
+    if(t.heat===3&&near&&near.rumours){near.rumours[0]='Everyone in '+near.name+' is talking about '+t.title+' now. Nobody goes out that way after dark.';out.push(['The trouble at '+t.title+' is spoken of openly in '+near.name+'. (3)',near.name])}
+    else if(t.heat===4)out.push(['Word from '+(t.from||'the road')+': '+t.title+' is a week from breaking. (4)',t.from||C.at]);
+    else if(t.heat>=5){t.status='broken out';if(near){townChanges(near,'what was in '+t.title+' has come out',true)}out.push(['What was in '+t.title+' has come out. '+(t.from||'The nearest town')+' pays for it. This cannot be undone. (5)',t.from||C.at])}
+    else out.push(['Word from '+(t.from||'the road')+': the trouble at '+t.title+' is getting worse. ('+t.heat+')',t.from||C.at])}
+  return out}
+function nextDay(n){ready();for(let i=0;i<(n||1);i++){C.day++;C.weather=pick(WEATHER);worldTurn().forEach(x=>log(x[0],x[1]))}store();show()}
+function travel(to){ready();const a=place(C.at),b=place(to);if(!b)return;const hexes=a?hexDist(a,b):1,miles=hexes*(C.miles||24),days=Math.max(1,Math.round(miles/24)),met=new Set();
+  log('The party leaves '+C.at+' for '+to+': about '+miles+' miles, '+days+' day'+(days>1?'s':'')+' on the road.');
+  for(let i=0;i<days;i++){C.day++;C.weather=pick(WEATHER);worldTurn().forEach(x=>log(x[0],x[1]));for(const[when,need]of[['by day',2],['by night',1]]){if(d(6)<=need){const left=C.road.filter(x=>!met.has(x));if(left.length){const e=pick(left);met.add(e);log('On the road, day '+(i+1)+', '+when+': '+e)}}}}
+  C.at=to;b.visited=true;log('The party arrives in '+to+'.');store();TAB='Today';show()}
+
+// ------------------------------------------------ the pages
+function show(){if(C)ready();$('nav').innerHTML=C?TABS.map(t=>'<button data-t="'+t+'" class="'+(t===TAB?'on':'')+'">'+t+'</button>').join('')+'<span style="flex:1"></span><button data-x="save">Save file</button><button data-x="open">Load file</button><button data-x="print">Print</button>':'';
+  $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.t){TAB=b.dataset.t;FILTER='';show()}else act(b.dataset.x)});
+  if(!C){$('main').innerHTML='<div id="empty" class="card"><h2>No campaign here yet</h2><p>Make one in the <a href="SSGMS_Map_Forge.html#Campaign">Map Forge, Campaign tab</a>, and press <b>Send to the Campaign Tracker</b>. Or load a campaign file you saved before.</p><p><button class="go" id="ld">Load a campaign file</button></p></div>';$('ld').onclick=()=>$('file').click();return}
+  $('sub').textContent=C.name+' · day '+C.day+' · the party is in '+C.at;
+  $('main').innerHTML=({Today:today,Places:places,People:people,Powers:powers,Adventures:adventures,Road:road,Log:logPage})[TAB]();wire()}
+function shopHtml(s){return '<p><b>'+esc(s.name)+'</b> <span class="dim">('+esc(s.kind).toLowerCase()+')</span>. '+esc(s.keeper)+', '+esc(s.trait)+'. '+esc(s.note)+'<br><span class="dim">'+s.stock.map(x=>esc(x[0])+(x[1]?' '+gp(x[1]):'')).join(' · ')+'</span></p>'}
+const gp=p=>p<.1?Math.round(p*100)+' cp':p<1?Math.round(p*10)+' sp':p+' gp';
+const att=n=>n>=2?'<span class="good">friend</span>':n===1?'<span class="good">warm</span>':n===0?'neutral':n===-1?'<span class="bad">cool</span>':'<span class="bad">enemy</span>';
+function personHtml(p){return '<div class="card"><div class="row"><b>'+esc(p.name)+'</b><span class="dim">'+esc(p.role)+(p.trait?', '+esc(p.trait):'')+'</span><span class="tag">'+esc(p.place)+'</span><span style="flex:1"></span>'+
+  '<button class="sm" data-att="'+p.id+':-1">-</button>'+att(p.attitude)+'<button class="sm" data-att="'+p.id+':1">+</button>'+
+  '<select data-st="'+p.id+'">'+['about','travelling with the party','missing','dead'].map(s=>'<option'+(s===p.status?' selected':'')+'>'+s+'</option>').join('')+'</select></div>'+
+  '<p>Wants '+esc(p.wants)+'.'+(p.secret?' <span class="dim">Secret: '+esc(p.secret)+'.</span>':'')+'</p><textarea data-note="people:'+p.id+'" placeholder="Notes">'+esc(p.notes)+'</textarea></div>'}
+function today(){const here=place(C.at),h=['<div class="row"><span class="day">Day '+C.day+'</span><span class="dim">'+esc(C.weather||'Clear and still')+'</span><span style="flex:1"></span><button class="go" data-day="1">Next day</button><button data-day="7">A week passes</button></div>'];
+  h.push('<div class="card"><div class="row"><b>The party is in '+esc(C.at)+'.</b><span style="flex:1"></span>Travel to <select id="to">'+C.places.filter(p=>p.name!==C.at).map(p=>{const dd=here?hexDist(here,p)*(C.miles||24):0;return '<option value="'+esc(p.name)+'">'+esc(p.name)+' ('+p.kind+', '+dd+' mi)</option>'}).join('')+'</select><button id="go">Go</button></div></div>');
+  if(here&&here.shops){h.push('<h2>'+esc(here.name)+' <span class="dim" style="font-size:14px">'+esc(here.tsize||'')+', about '+(here.pop||0).toLocaleString()+' people'+(here.holder?', held by '+esc(here.holder):'')+'</span></h2>'+(here.price?'<p><b>Prices here are a quarter '+(here.price.up?'up':'down')+' until day '+here.price.until+':</b> '+esc(here.price.why)+'.</p>':'')+'<p><a target="_blank" href="'+esc(here.link)+'">Open the town map</a></p><div class="grid"><div><h3>Shops</h3>'+here.shops.map(shopHtml).join('')+'<h3>What people are saying</h3><p>'+here.rumours.map(esc).join('<br>')+'</p></div><div><h3>Who is here</h3>'+C.people.filter(p=>p.place===here.name&&p.status!=='dead').map(p=>'<p><b>'+esc(p.name)+'</b>, '+esc(p.role)+' ('+att(p.attitude)+'). Wants '+esc(p.wants)+'.</p>').join('')+'</div></div>')}
+  else if(here)h.push('<h2>'+esc(here.name)+'</h2><p>'+esc(here.note)+'</p>');
+  const near=C.threads.filter(t=>t.status!=='done'&&(t.from===C.at||t.place===C.at));if(near.length)h.push('<h3>Work to be had here</h3>'+near.map(t=>'<p>'+esc(t.hook)+' <a target="_blank" href="'+esc(t.link)+'">Module and scroll</a></p>').join(''));
+  const heard=C.log.filter(l=>heardOn(l)<=C.day),onWay=C.log.length-heard.length;h.push('<h3>What they hear here</h3><div id="log">'+heard.slice(-8).reverse().map(l=>'<p><span class="dim">Day '+l.day+(l.at&&l.at!==C.at?', from '+esc(l.at):'')+'.</span> '+esc(l.text)+'</p>').join('')+'</div>'+(onWay?'<p class="dim">'+onWay+' piece'+(onWay>1?'s':'')+' of news still on the road to here. The Log tab shows everything, for the DM.</p>':'')+'<div style="display:none"></div><div class="row" style="margin-top:8px"><input id="note" placeholder="Write what happened today" style="flex:1"><button id="add">Add to the log</button></div>');
+  h.push('<h3>The land</h3><img class="map" src="'+C.map+'" alt="The map of '+esc(C.name)+'">');return h.join('')}
+function places(){return '<h2>Places</h2><div class="grid">'+C.places.map(p=>'<div class="card"><div class="row"><b>'+esc(p.name)+'</b><span class="dim">'+esc(p.tsize||p.kind)+'</span>'+(p.name===C.at?'<span class="tag here">the party is here</span>':'')+(p.visited?'<span class="tag">visited</span>':'')+(p.holder?'<span class="tag">'+esc(p.holder)+'</span>':'')+'<span style="flex:1"></span><button class="sm" data-go="'+esc(p.name)+'">Travel</button></div>'+
+  (p.shops?'<details><summary>'+p.shops.length+' shops, '+C.people.filter(x=>x.place===p.name).length+' people</summary>'+p.shops.map(shopHtml).join('')+'<p><a target="_blank" href="'+esc(p.link)+'">Town map</a></p></details>':'<p>'+esc(p.note)+'</p>')+'<textarea data-note="places:'+p.id+'" placeholder="Notes">'+esc(p.notes)+'</textarea></div>').join('')+'</div>'}
+function people(){const f=FILTER.toLowerCase(),list=C.people.filter(p=>!f||(p.name+p.role+p.place).toLowerCase().includes(f));
+  return '<h2>People</h2><div class="row"><input id="flt" placeholder="Find by name, role or place" value="'+esc(FILTER)+'"><button id="newp">Add a person</button><span class="dim">'+list.length+' of '+C.people.length+'</span></div><div class="grid">'+list.map(personHtml).join('')+'</div>'}
+function powers(){return '<h2>Powers</h2><p class="dim">Standing is what they think of the party. One power reaches for one town each week, in turn; only the party can end a power. Move the numbers yourself when the party tips the scales.</p>'+C.factions.map((f,i)=>'<div class="card"><div class="row"><b>'+esc(f.name)+'</b><span class="dim">seated in '+esc(f.seat)+', led by '+esc(f.leader)+'; holds '+(settle().filter(t=>t.holder===f.name).map(t=>esc(t.name)).join(', ')||'nothing')+'</span><span style="flex:1"></span>Power <button class="sm" data-pw="'+i+':-1">-</button><b>'+f.power+'</b><button class="sm" data-pw="'+i+':1">+</button> Standing <button class="sm" data-sd="'+i+':-1">-</button>'+att(f.standing)+'<button class="sm" data-sd="'+i+':1">+</button></div><p>They want '+esc(f.wants)+'.</p><textarea data-note="factions:'+i+'" placeholder="Notes">'+esc(f.notes)+'</textarea></div>').join('')}
+function adventures(){return '<h2>Adventures</h2>'+C.threads.map((t,i)=>'<div class="card"><div class="row"><b>'+esc(t.title)+'</b><span class="dim">'+esc(t.site).toLowerCase()+', level '+t.level+(t.heat?', worsening ('+t.heat+')':'')+'</span><span style="flex:1"></span><select data-ts="'+i+'">'+['rumoured','active','done','abandoned'].map(s=>'<option'+(s===t.status?' selected':'')+'>'+s+'</option>').join('')+'</select></div><p>'+esc(t.hook)+' <a target="_blank" href="'+esc(t.link)+'">Open the whole module and its player scroll</a></p><textarea data-note="threads:'+i+'" placeholder="Notes">'+esc(t.notes)+'</textarea></div>').join('')+
+  '<div class="card"><div class="row"><input id="nt" placeholder="A new thread of your own" style="flex:1"><button id="addt">Add</button></div></div>'}
+function road(){return '<h2>On the road</h2><div class="row"><button class="go" id="roll">Roll an encounter</button><span id="rolled"></span></div><table style="margin-top:10px">'+C.road.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x)+'</td></tr>').join('')+'</table>'}
+function logPage(){return '<h2>The story so far (everything, for the DM)</h2><div id="log">'+C.log.slice().reverse().map(l=>'<p><span class="dim">Day '+l.day+(l.at?', '+esc(l.at):'')+(heardOn(l)>C.day?' (reaches the party day '+heardOn(l)+')':'')+'.</span> '+esc(l.text)+'</p>').join('')+'</div>'}
+function wire(){const M=$('main'),q=s=>M.querySelectorAll(s);
+  q('[data-day]').forEach(b=>b.onclick=()=>nextDay(+b.dataset.day));q('[data-go]').forEach(b=>b.onclick=()=>travel(b.dataset.go));
+  if($('go'))$('go').onclick=()=>travel($('to').value);if($('add'))$('add').onclick=()=>{const v=$('note').value.trim();if(v){log(v);store();show()}};
+  q('textarea[data-note]').forEach(t=>t.onchange=()=>{const[k,id]=t.dataset.note.split(':'),o=/^\d+$/.test(id)?C[k][+id]:C[k].find(x=>x.id===id);if(o){o.notes=t.value;store()}});
+  q('[data-att]').forEach(b=>b.onclick=()=>{const[id,n]=b.dataset.att.split(':'),p=C.people.find(x=>x.id===id);p.attitude=Math.max(-2,Math.min(2,p.attitude+ +n));store();show()});
+  q('[data-st]').forEach(s=>s.onchange=()=>{const p=C.people.find(x=>x.id===s.dataset.st);p.status=s.value;log(p.name+' is now: '+s.value+'.');store()});
+  q('[data-pw]').forEach(b=>b.onclick=()=>{const[i,n]=b.dataset.pw.split(':');C.factions[+i].power=Math.max(0,Math.min(9,C.factions[+i].power+ +n));store();show()});
+  q('[data-sd]').forEach(b=>b.onclick=()=>{const[i,n]=b.dataset.sd.split(':');C.factions[+i].standing=Math.max(-2,Math.min(2,C.factions[+i].standing+ +n));store();show()});
+  q('[data-ts]').forEach(s=>s.onchange=()=>{const t=C.threads[+s.dataset.ts];t.status=s.value;log(t.title+': '+s.value+'.');store()});
+  if($('flt'))$('flt').onchange=()=>{FILTER=$('flt').value;show()};
+  if($('newp'))$('newp').onclick=()=>{C.people.unshift({id:'np'+Date.now(),name:'New person',role:'write their role in the notes',trait:'',wants:'something',secret:'',place:C.at,attitude:0,status:'about',notes:''});store();show()};
+  if($('addt'))$('addt').onclick=()=>{const v=$('nt').value.trim();if(v){C.threads.push({title:v,site:'your own',level:1,seed:'',place:C.at,from:C.at,hook:v,status:'active',notes:'',link:'SSGMS_Map_Forge.html#Module'});store();show()}};
+  if($('roll'))$('roll').onclick=()=>{const i=d(C.road.length);$('rolled').textContent=i+': '+C.road[i-1];log('On the road: '+C.road[i-1]);store()}}
+function act(x){if(x==='save'){const a=document.createElement('a');a.download=C.name.replace(/[^A-Za-z0-9]+/g,'_')+'_day'+C.day+'.json';a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(C));document.body.appendChild(a);a.click();a.remove()}
+  else if(x==='open')$('file').click();else window.print()}
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const n=JSON.parse(rd.result);if(n.tool==='SSGMS Map Forge'||n.cells||n.hexes){$('sub').textContent='That is a MAP file ('+(n.kind||'map')+': '+(n.name||'')+'), not a campaign. In the Map Forge, open the Campaign tab and press Save as JSON or Send to the Campaign Tracker.';return}if(!n.places||!n.people)throw 0;C=n;store();TAB='Today';show()}catch(err){$('sub').textContent='That file is not a campaign file. Make one in the Map Forge, Campaign tab.'}};rd.readAsText(f)};
+window.SSGMS_TRACKER={get:()=>C,set:n=>{C=n;store();show()},nextDay,travel};
+load();show();
+</script><!-- SSGMS house look (Dexter 12-07): paste this whole block just before </body> in a tool that has the dark slate look
+     (Map Forge, Card Forge, Journey Forge, Campaign Tracker). It gives the tool the suite's cream page, dark brown bar and
+     maroon buttons, the same Dark mode as the DM Shield, a Start Hub button if the tool has none, and a Dark / Light button
+     that every tool carrying this block shares (localStorage key ssgms_dark). It changes no logic. Remove the block to undo. -->
+<style id="ssgms-house">
+:root{--bg:#f3e9d2;--panel:#fbf4e2;--ink:#2b1d12;--dim:#7a6648;--mut:#7a6648;--gold:#8b1d12;--red:#8b1d12;--line:#c9b27c;--in:#fffdf6;--trim:#b08a3e;--btn:#fff}
+body.dark{--bg:#17120d;--panel:#261e15;--ink:#f0e6cf;--dim:#b6a47e;--mut:#b6a47e;--gold:#e0705a;--red:#e0705a;--line:#5a4a31;--in:#1a140e;--trim:#c9a24c;--btn:#17120d}
+header{position:sticky;top:0;z-index:10;background:#2b1d12!important;border-bottom:0!important;box-shadow:0 2px 6px #0006;align-items:center!important;padding:8px 14px!important}
+header h1{color:#f3e9d2!important;font-size:19px!important}header span{color:#d9b24c!important}
+header a,header button.hs{background:#44301f!important;color:#f3e9d2!important;border:1px solid #5a4a31;border-radius:6px;padding:4px 10px;text-decoration:none;font:inherit;font-size:13px;cursor:pointer}
+header a:first-of-type{margin-left:auto}
+select,input[type=text],input[type=number],textarea{background:var(--in)!important;color:var(--ink)!important;border-radius:5px!important}
+button{background:var(--in);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.tabs button,.act,.go button.alt{background:var(--in)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:6px!important}
+.tabs button.on,.go button:not(.alt),.act.go,button.go,button.on{background:var(--gold)!important;color:var(--btn)!important;border-color:var(--gold)!important;border-radius:6px!important}
+#doc .ra{background:var(--in)!important;border-left-color:var(--trim)!important}
+h2.sec,#key h2,#doc h2{border-color:var(--trim)!important}
+canvas{background:var(--panel)!important}
+@media print{header{display:none!important}}
+</style>
+<script>(function(){var k='ssgms_dark';try{if(localStorage.getItem(k)==='1')document.body.classList.add('dark')}catch(e){}
+var h=document.querySelector('header');if(!h)return;
+if(!h.querySelector('a[href="SSGMS_Start.html"]')){var a=document.createElement('a');a.href='SSGMS_Start.html';a.textContent='Start Hub';h.appendChild(a)}
+var b=document.createElement('button');b.className='hs';b.textContent='Dark / Light';b.onclick=function(){var d=document.body.classList.toggle('dark');try{localStorage.setItem(k,d?'1':'0')}catch(e){}};h.appendChild(b)})();</script>
+
+</body></html>

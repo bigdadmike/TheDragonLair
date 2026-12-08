@@ -1,0 +1,26 @@
+PARTY OF 4. For each party level: the most monsters of each rank that is still FAIR / still HARD (0 = even one is past it).
+level | rank  0 | rank  1 | rank  2 | rank  3 | rank  4 | rank  5 | rank  6 | rank  7 | rank  8 | rank  9 | rank 10
+    1 |  6 / 8 |  2 / 3 |  1 / 2 |  0 / 1 |  0 / 0 |  0 / 0 |  0 / 0 |  0 / 0 |  0 / 0 |  0 / 0 |  0 / 0
+    2 | 10 /12 |  4 / 5 |  2 / 3 |  1 / 2 |  1 / 1 |  0 / 0 |  0 / 0 |  0 / 0 |  0 / 0 |  0 / 0 |  0 / 0
+    3 | 12 /12 |  6 / 7 |  4 / 5 |  2 / 3 |  1 / 2 |  1 / 1 |  0 / 0 |  0 / 0 |  0 / 0 |  0 / 0 |  0 / 0
+    4 | 12 /12 |  8 /10 |  5 / 6 |  3 / 4 |  2 / 3 |  1 / 1 |  1 / 1 |  0 / 1 |  0 / 0 |  0 / 0 |  0 / 0
+    5 | 12 /12 | 11 /12 |  7 / 8 |  5 / 6 |  3 / 4 |  1 / 2 |  1 / 1 |  1 / 1 |  1 / 1 |  0 / 1 |  0 / 0
+    6 | 12 /12 | 12 /12 |  8 / 9 |  6 / 7 |  4 / 5 |  2 / 2 |  1 / 2 |  1 / 1 |  1 / 1 |  1 / 1 |  0 / 0
+    7 | 12 /12 | 12 /12 | 10 /11 |  7 / 8 |  5 / 6 |  2 / 3 |  2 / 2 |  1 / 2 |  1 / 1 |  1 / 1 |  0 / 1
+    8 | 12 /12 | 12 /12 | 11 /12 |  8 / 9 |  6 / 7 |  3 / 3 |  2 / 3 |  2 / 2 |  1 / 2 |  1 / 1 |  0 / 1
+    9 | 12 /12 | 12 /12 | 12 /12 |  9 /10 |  7 / 8 |  3 / 4 |  3 / 3 |  2 / 3 |  2 / 2 |  1 / 2 |  1 / 1
+   10 | 12 /12 | 12 /12 | 12 /12 | 11 /12 |  8 / 9 |  4 / 5 |  3 / 4 |  3 / 3 |  2 / 2 |  2 / 2 |  1 / 1
+
+POINTS RULE check. Cost of one monster: rank 0 = 1, then 2, 3, 4, 6, 8, 11, 16, 23, 32, 45 for ranks 1 to 10 (x1.41 a rank).
+level  1: FAIR up to about   4 points a party of four ( 1.0 a head); HARD up to about   6 ( 1.5 a head)
+level  2: FAIR up to about   6 points a party of four ( 1.5 a head); HARD up to about   8 ( 2.1 a head)
+level  3: FAIR up to about   8 points a party of four ( 2.0 a head); HARD up to about  12 ( 3.0 a head)
+level  4: FAIR up to about  12 points a party of four ( 3.0 a head); HARD up to about  16 ( 4.0 a head)
+level  5: FAIR up to about  19 points a party of four ( 4.8 a head); HARD up to about  24 ( 5.9 a head)
+level  6: FAIR up to about  24 points a party of four ( 5.9 a head); HARD up to about  25 ( 6.2 a head)
+level  7: FAIR up to about  26 points a party of four ( 6.4 a head); HARD up to about  32 ( 8.0 a head)
+level  8: FAIR up to about  32 points a party of four ( 8.0 a head); HARD up to about  34 ( 8.6 a head)
+level  9: FAIR up to about  34 points a party of four ( 8.6 a head); HARD up to about  46 (11.4 a head)
+level 10: FAIR up to about  46 points a party of four (11.4 a head); HARD up to about  46 (11.5 a head)
+
+PARTY SIZE. Level 3, rank 2: still FAIR / still HARD for 3, 4, 5, 6 members: [(3, 3), (4, 5), (4, 6), (5, 6)]

@@ -1,0 +1,69 @@
+PARTY in the Shield: Vaelen Ashwhisper, Kaelen Thornmantle, Torin Ironstride, Sister Vespera Goldvein, Merrin Oake
+== The flood at Lorgate. Five bots at the table: Vaelen (sorcerer), Kaelen (ranger), Torin (fighter), Vespera (cleric), Merrin (rogue). Every bot rolls on its own sheet in the Party Tracker; the DM runs the foes and the clock in the Shield.
+  T1 Torin at the cart, Athletics DC 13: Torin, Athletics: d20 [15] +5 = 20
+TURN 1 of 8: The bell. All five run to the bridge; Torin heaves the cart clear in one go (beat the DC by 5). Nine cross.
+  Bots decide: split. Vespera to the chapel (a priest to a priest), then the levee. The other four to the mill, then the far steading (rumour 3).
+TURN 2 of 8: Vespera reaches the chapel. The four reach the mill.
+  T3 Vespera asks Runa Applegarth to open the door, Persuasion DC 13: Vespera, Persuasion: d20 [20] +2 = 22 NAT 20 -> yes
+  T3 Vaelen talks to the miller, Persuasion DC 16: Vaelen, Persuasion: d20 [4] +5 = 9 -> no
+TURN 3 of 8: Chapel: the benches go out of the window; the door is open. mill: no. They try another way.
+  T4 Vespera and Hesta Reed cut the bank, Athletics DC 13: Vespera, Athletics: d20 [19] +2 = 21 -> yes
+  T4 Torin picks the miller up, Athletics DC 13: Torin, Athletics: d20 [17] +5 = 22 -> yes
+TURN 4 of 8: Vespera reaches the levee. Levee: Vespera chose to cut the bank; it goes where she meant. Mill: the miller is carried out, cursing; six down the ladder.
+  T5 Kaelen splints Wynn Marsh, Medicine DC 11: Kaelen, Medicine: d20 [13] +2 = 15 -> yes
+TURN 5 of 8: The four reach the steading. Far steading: Wynn Marsh is splinted and carried.
+  T6 three giant spiders on the only path. Kaelen tries to give them the path, Animal Handling DC 13: Kaelen, Animal Handling: d20 [11] +4 = 15
+TURN 6 of 8: The four: Kaelen talks the spiders off the path; nobody draws.
+TURN 7 of 8: They carry, and count heads.
+TURN 8 of 8: They carry, and count heads.
+== DRILL (not part of the game): the spider fight the party talked its way past, run once to show the Shield in a fight.
+  DRILL. Roll initiative.
+  Vaelen rolls initiative on their own sheet: Initiative: d20 [6] +2 = 8
+  Kaelen rolls initiative on their own sheet: Initiative: d20 [3] +3 = 6
+  Torin rolls initiative on their own sheet: Initiative: d20 [17] +1 = 18
+  Merrin rolls initiative on their own sheet: Initiative: d20 [14] +3 = 17
+  -- Round 1
+   Giant spider 3 attacks Torin Ironstride: d20 19 + 4 = 23 against AC 18: HIT for 8. Torin Ironstride is at 20 of 28.
+   Torin Ironstride is now Restrained. (the web)
+   Torin tears at the web: Torin Ironstride saves: d20 13 + 3 = 16 against DC 11: SAVED.
+   Torin Ironstride is no longer Restrained.
+   Round 1: Merrin Oake acts.
+   Merrin Oake attacks Giant spider 3: d20 4 + 5 = 9 against AC 12: miss.
+   [Scorching Ray] Round 1: Vaelen Ashwhisper acts.
+   [Scorching Ray] Vaelen Ashwhisper attacks Giant spider 3: d20 20 + 5 = 25 against AC 12: CRITICAL, HIT for 14. Giant spider 3 is at 14 of 28.
+   [Scorching Ray] Vaelen Ashwhisper attacks Giant spider 3: d20 19 + 5 = 24 against AC 12: HIT for 7. Giant spider 3 is at 7 of 28.
+   [Scorching Ray] Vaelen Ashwhisper attacks Giant spider 3: d20 16 + 5 = 21 against AC 12: HIT for 7. Giant spider 3 is at 0 of 28 and is DOWN.
+   Round 1: Kaelen Thornmantle acts.
+   Kaelen Thornmantle attacks Giant spider 1: d20 1 + 5 = 6 against AC 12: miss.
+   Round 1: Giant spider 1 acts.
+   Giant spider 1 attacks Torin Ironstride: d20 11 + 4 = 15 against AC 18: miss.
+   Round 1: Giant spider 2 acts.
+   Giant spider 2 attacks Torin Ironstride: d20 4 + 4 = 8 against AC 18: miss.
+  -- Round 2
+   Round 2: Torin Ironstride acts.
+   Torin Ironstride attacks Giant spider 1: d20 13 + 5 = 18 against AC 12: HIT for 10. Giant spider 1 is at 18 of 28.
+   [Action Surge] Torin Ironstride attacks Giant spider 1: d20 2 + 5 = 7 against AC 12: miss.
+   Graze: the miss still does 3 to Giant spider 1 (row Dmg button).
+   Round 2: Merrin Oake acts.
+   Merrin Oake attacks Giant spider 1: d20 8 + 5 = 13 against AC 12: HIT for 13. Giant spider 1 is at 2 of 28.
+   [Scorching Ray] Round 2: Vaelen Ashwhisper acts.
+   [Scorching Ray] Vaelen Ashwhisper attacks Giant spider 1: d20 19 + 5 = 24 against AC 12: HIT for 7. Giant spider 1 is at 0 of 28 and is DOWN.
+   Round 2: Kaelen Thornmantle acts.
+   Kaelen Thornmantle attacks Giant spider 2: d20 3 + 5 = 8 against AC 12: miss.
+   Round 2: Giant spider 2 acts.
+   Giant spider 2 attacks Torin Ironstride: d20 7 + 4 = 11 against AC 18: miss.
+  -- Round 3
+   Round 3: Torin Ironstride acts.
+   Torin Ironstride attacks Giant spider 2: d20 10 + 5 = 15 against AC 12: HIT for 10. Giant spider 2 is at 18 of 28.
+   Round 3: Merrin Oake acts.
+   Merrin Oake attacks Giant spider 2: d20 3 + 5 = 8 against AC 12: miss.
+   Round 3: Vaelen Ashwhisper acts.
+   Vaelen Ashwhisper attacks Giant spider 2: d20 10 + 5 = 15 against AC 12: HIT for 5. Giant spider 2 is at 13 of 28.
+   Round 3: Kaelen Thornmantle acts.
+   Kaelen Thornmantle attacks Giant spider 2: d20 9 + 5 = 14 against AC 12: HIT for 7. Giant spider 2 is at 6 of 28.
+   Giant spider 2, what it does now: It is hurt (6 of 28). As written, when it goes badly they retreats up; cut the web and it falls.
+   DM: Giant spider 2 goes up into the web and is out of the fight.
+  FIGHT won in round 4. Up into the web: Giant spider 2. Party: Torin Ironstride 20/28, Merrin Oake 24/24, Vaelen Ashwhisper 23/23, Kaelen Thornmantle 25/25
+DAWN (turn 8): bridge yes, mill yes, chapel yes, far steading yes, levee cut clean. Everyone counted at dawn. The town is smaller and it is all there.
+AFTER: each player marks their own damage and 75 gp on their sheet in the Party Tracker.
+WORLD: logged in the Campaign Tracker; a day passes.

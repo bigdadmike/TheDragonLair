@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSGMS Table</title><!-- v0.4 -->
+<style>
+:root{--bg:#f3e9d2;--card:#fffaf0;--ink:#2a1d12;--mut:#6d5a45;--line:#cdb48a;--acc:#8a1c12;--ok:#2f6a4f;--dk:#2a1d12;--dki:#f3e9d2;--bad:#a3271b}
+body.dark{--bg:#16120e;--card:#211b15;--ink:#eee3cc;--mut:#b7a68c;--line:#4a3c2b;--acc:#e0a13a;--ok:#5fae87;--dk:#0e0b08;--bad:#e2685b}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.45 Georgia,"Times New Roman",serif}
+header{background:var(--dk);color:var(--dki);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-bottom:3px solid var(--line)}
+header h1{font-size:19px;margin:0;letter-spacing:.3px}header .sp{flex:1}
+#st{font:13px/1.2 system-ui,sans-serif;padding:4px 9px;border-radius:12px;background:#44301f;color:#f3e9d2}#st.on{background:#2f6a4f}#st.off{background:#7a2a20}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;min-height:38px}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}body.dark button.go{color:#1a1208}
+button.sm{padding:3px 9px;min-height:30px;font-size:14px}button:disabled{opacity:.45;cursor:default}
+header button,header a{background:#44301f;border-color:#6b5136;color:#f3e9d2;text-decoration:none;border-radius:7px;padding:6px 10px;font-size:14px;border-width:1px;border-style:solid;min-height:0}
+header button.on{background:var(--acc);border-color:var(--acc);color:#fff}body.dark header button.on{color:#1a1208}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
+main{max-width:1180px;margin:0 auto;padding:14px 16px 60px;display:grid;gap:14px;grid-template-columns:repeat(12,1fr)}
+.card{grid-column:span 12;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;min-width:0}
+.c6{grid-column:span 6}.c4{grid-column:span 4}.c8{grid-column:span 8}@media(max-width:820px){.c6,.c4,.c8{grid-column:span 12}}
+h2{font:700 13px/1 system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--acc);margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.lbl{font:700 11px/1 system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--mut);display:block;margin:0 0 3px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1;min-width:110px}.row>button{flex:0 0 auto;min-width:0}
+.mut{color:var(--mut);font:14px/1.4 system-ui,sans-serif}
+.clock{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.clock .n{font:700 64px/1 Georgia,serif;color:var(--acc);font-variant-numeric:tabular-nums}.clock .of{font-size:22px;color:var(--mut)}
+.pips{display:flex;gap:5px;flex-wrap:wrap}.pip{width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}.pip.done{background:var(--acc);border-color:var(--acc)}.pip.now{outline:3px solid var(--acc);outline-offset:2px}
+ul.lines{list-style:none;margin:8px 0 0;padding:0}ul.lines li{padding:5px 0;border-top:1px dotted var(--line)}ul.lines b{color:var(--acc)}
+.pc{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px dotted var(--line)}.pc:first-of-type{border-top:0}
+.pc .nm{font-weight:700}.pc .hp{font-variant-numeric:tabular-nums;font-weight:700}.bar{grid-column:1/3;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}.bar i.low{background:var(--bad)}
+.pc .lr{grid-column:1/3;font:14px/1.3 system-ui,sans-serif;color:var(--mut)}
+.feed div{padding:5px 0;border-top:1px dotted var(--line);font:15px/1.35 system-ui,sans-serif}.feed div:first-child{border-top:0}.feed b{font-variant-numeric:tabular-nums}
+.big{font:700 54px/1 Georgia,serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.skills button{display:flex;justify-content:space-between;text-align:left}.skills button b{color:var(--acc)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}.seg button{border:0;border-radius:0;min-height:34px}.seg button.on{background:var(--acc);color:#fff}body.dark .seg button.on{color:#1a1208}
+.ra{border-left:4px solid var(--acc);padding:6px 10px;margin:6px 0;font-style:italic;background:rgba(138,28,18,.06)}
+details{border-top:1px dotted var(--line);padding:7px 0}details:first-of-type{border-top:0}summary{cursor:pointer;font-weight:700}
+.stat{font:13px/1.4 ui-monospace,Consolas,monospace;display:block;background:rgba(0,0,0,.06);padding:5px 8px;border-radius:5px;margin:5px 0}
+.hide{display:none!important}
+body.screen main{max-width:1500px}body.screen .clock .n{font-size:140px}body.screen .pc .nm,body.screen .pc .hp{font-size:26px}body.screen .feed div{font-size:22px}
+</style></head><body>
+<header><h1>SSGMS Table</h1><span id="st">not connected</span><span class="sp"></span>
+<button data-role="dm">DM</button><button data-role="player">Player</button><button data-role="screen">Table screen</button>
+<button id="thm">Dark</button><a href="SSGMS_Start.html">Start Hub</a></header>
+<main id="main"></main>
+<script>
+"use strict";
+/* ---------- SSGMSLink: one small put / get layer. Server when the page came over http; a picked folder otherwise. One file per writer. */
+var SSGMSLink=(function(){
+ var http=/^http/.test(location.protocol),dir=null,L=localStorage;
+ function code(){try{return L.getItem('ssgms_table_code')||''}catch(e){return ''}}
+ function mode(){return http?'server':dir?'folder':'none'}
+ async function put(name,obj){var body=JSON.stringify(obj);
+  if(http){var r=await fetch('/table/'+name,{method:'PUT',headers:{'X-Table-Code':code()},body:body});if(r.status===403||r.status===429){var e=new Error('code');e.code=r.status;try{e.dm=/dm code/.test((await r.json()).error)}catch(x){}throw e}return r.ok}
+  if(dir){var fh=await dir.getFileHandle(name+'.json',{create:true}),w=await fh.createWritable();await w.write(body);await w.close();return true}
+  return false}
+ async function get(name){
+  if(http){var r=await fetch('/table/'+name,{cache:'no-store',headers:{'X-Table-Code':code()}});return r.ok?r.json():null}
+  if(dir){try{var fh=await dir.getFileHandle(name+'.json'),f=await fh.getFile();return JSON.parse(await f.text())}catch(e){return null}}
+  return null}
+ async function list(){
+  if(http){var r=await fetch('/table/',{cache:'no-store',headers:{'X-Table-Code':code()}});if(r.status===403||r.status===429){var e=new Error('code');e.code=r.status;throw e}return r.ok?r.json():{}}
+  var out={};if(dir){for await(var ent of dir.values()){if(ent.kind==='file'&&/\.json$/.test(ent.name)){var f=await ent.getFile();out[ent.name.slice(0,-5)]=f.lastModified}}}return out}
+ async function connectFolder(){if(!window.showDirectoryPicker)throw new Error('This browser cannot open a folder. Use Chrome or Edge on a computer, or the table server.');dir=await window.showDirectoryPicker({mode:'readwrite'});return dir.name}
+ return{mode:mode,put:put,get:get,list:list,connectFolder:connectFolder,setCode:function(c){try{L.setItem('ssgms_table_code',c)}catch(e){}},code:code,http:http}
+})();
+/* ---------- state */
+var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var role=LS.get('ssgms_table_role','player'),me=LS.get('ssgms_table_me',''),adv='n';
+var T={table:null,party:null,tonight:null,pcs:{}},seen={},err='';
+var SK={Acrobatics:'dex','Animal Handling':'wis',Arcana:'int',Athletics:'str',Deception:'cha',History:'int',Insight:'wis',Intimidation:'cha',Investigation:'int',Medicine:'wis',Nature:'int',Perception:'wis',Performance:'cha',Persuasion:'cha',Religion:'int','Sleight of Hand':'dex',Stealth:'dex',Survival:'wis'};
+var AB=['str','dex','con','int','wis','cha'];
+function d(n){return 1+Math.floor(Math.random()*n)}
+function sg(n){return(n>=0?'+':'')+n}
+function mod(c,ab){return Math.floor(((c.abil&&c.abil[ab]!=null?c.abil[ab]:10)-10)/2)}
+function pb(c){return Math.ceil((c.level||1)/4)+1}
+function bonus(c,kind,name){if(kind==='skill')return mod(c,SK[name])+pb(c)*((c.skillProf&&c.skillProf[name])||0);if(kind==='save')return mod(c,name)+pb(c)*((c.saveProf&&c.saveProf[name])?1:0);if(kind==='init')return mod(c,'dex')+(c.initBonus||0);return mod(c,name)}
+function now(){return Date.now()}
+function hhmm(t){var x=new Date(t);return x.getHours()+':'+('0'+x.getMinutes()).slice(-2)}
+function myChar(){return T.party&&(T.party.chars||[]).find(function(c){return c.id===me})}
+function pcFile(id){return'pc-'+String(id).toLowerCase().replace(/[^a-z0-9_-]/g,'-').slice(0,40)}
+/* ---------- sync */
+var needCode=SSGMSLink.http&&!SSGMSLink.code(),codeMsg='';
+async function pull(){if(SSGMSLink.mode()==='none'||needCode)return;
+ try{var l=await SSGMSLink.list(),ch=false;
+  for(var k in l){if(seen[k]===l[k])continue;var v=await SSGMSLink.get(k);if(v==null)continue;seen[k]=l[k];ch=true;
+   if(k==='table')T.table=v;else if(k==='party')T.party=v;else if(k==='tonight')T.tonight=v;else if(k.indexOf('pc-')===0)T.pcs[k]=v}
+  if(err){err='';ch=true}
+  if(ch)render()}catch(e){if(e.code===403){needCode=true;codeMsg='That is not the table code.';SSGMSLink.setCode('');render()}else if(e.code===429){needCode=true;codeMsg='Too many wrong codes from this device. Wait five minutes.';render()}else if(!err){err='The table cannot be reached.';render()}}}
+async function push(name,obj){obj.at=now();try{await SSGMSLink.put(name,obj);err='';seen[name]=-1}catch(e){if(e.dm){var c=prompt('The DM code (six digits, in the window that opened the table):','');if(c&&c.trim()){SSGMSLink.setCode(c.trim());return push(name,obj)}err='Only the DM can change that: nothing was sent.';render();return}if(e.code===403||e.code===429){needCode=true;codeMsg=e.code===429?'Too many wrong codes from this device. Wait five minutes.':'That is not the table code.';SSGMSLink.setCode('')}else err='Could not send to the table.';render()}}
+/* ---------- DM actions */
+function tbl(){if(!T.table)T.table={clock:null,lines:[]};return T.table}
+function clockStart(){var n=Math.max(1,Math.min(40,Number($('#ck-n').value)||8));tbl().clock={name:$('#ck-name').value.trim()||'The clock',total:n,now:1};T.table.lines=[];push('table',T.table);render()}
+function clockStep(k){var c=tbl().clock;if(!c)return;var le=$('#ck-line'),line=(le&&le.value)||'';if(le)le.value='';if(k>0&&line.trim()){T.table.lines.unshift({turn:c.now,text:line.trim(),at:now()})}c.now=Math.max(1,Math.min(c.total+1,c.now+k));push('table',T.table);render()}
+function clockEnd(){tbl().clock=null;push('table',T.table);render()}
+function partyFrom(s){var ids=s.ids||Object.keys(s.chars),chars=ids.filter(function(i){return s.chars[i]}).map(function(i){var c=s.chars[i];return{id:i,name:c.name,cls:c.cls,level:c.level,race:c.race,player:c.player,ac:c.ac,hp:(c.hp&&c.hp.cur)||0,max:(c.hp&&c.hp.max)||0,abil:c.abil,skillProf:c.skillProf||{},saveProf:c.saveProf||{},initBonus:c.initBonus||0,attacks:(c.attacks||[]).filter(function(a){return a&&a.n}).map(function(a){return{n:a.n,b:a.b,d:a.d||''}})}});
+ T.party={chars:chars};push('party',T.party);render()}
+function publishParty(){var s=LS.get('ssgms-party-tracker-v1',null);if(s&&s.chars){partyFrom(s);return}
+ /* nothing saved yet in this browser: ask the Party Tracker itself (same folder) for the heroes it opens with */
+ var f=document.createElement('iframe'),done=false;f.style.display='none';f.src='SSGMS_Party_Tracker.html';
+ var fail=function(){if(done)return;done=true;f.remove();err='No party found. Open the Party Tracker from this same address once, then press Publish again.';render()};
+ f.onload=function(){setTimeout(function(){try{var D=f.contentWindow.DATA;if(D&&D.chars){done=true;var copy=JSON.parse(JSON.stringify(D));f.remove();partyFrom(copy)}else fail()}catch(e){fail()}},400)};
+ setTimeout(fail,6000);document.body.appendChild(f)}
+/* ---------- player actions */
+function myState(){var c=myChar();if(!c)return null;var f=pcFile(c.id);if(!T.pcs[f])T.pcs[f]={id:c.id,name:c.name,hp:c.hp,max:c.max,rolls:[]};return T.pcs[f]}
+function sendMe(){var s=myState();if(s)push(pcFile(s.id),s)}
+function hpBy(k){var s=myState();if(!s)return;s.hp=Math.max(0,Math.min(s.max,s.hp+k));sendMe();render()}
+function rollExpr(txt,crit){var m=/^[\s\dd+\-]+/i.exec(txt||''),ex=(m?m[0]:'').replace(/\s+/g,''),kind=(txt||'').slice(m?m[0].length:0).trim(),re=/([+-]?)(\d+)d(\d+)|([+-]?)(\d+)/gi,t,total=0,parts=[];
+ while((t=re.exec(ex))){if(t[2]){var n=Number(t[2])*(crit?2:1),sides=Number(t[3]),rs=[];for(var i=0;i<n;i++)rs.push(d(sides));var sum=rs.reduce(function(a,b){return a+b},0);total+=(t[1]==='-'?-1:1)*sum;parts.push((t[1]==='-'?'-':parts.length?'+':'')+n+'d'+sides+' ['+rs.join(', ')+']')}else{var v=Number(t[5]);total+=(t[4]==='-'?-1:1)*v;parts.push((t[4]==='-'?'-':'+')+v)}}
+ return{expr:ex,kind:kind,total:Math.max(0,total),detail:parts.join(' '),crit:!!crit}}
+function helper(){var s=myState();if(!s)return null;var best=null;for(var k in T.pcs){var o=T.pcs[k];if(o.id!==s.id&&o.help&&o.help.to===s.id&&o.help.at>(s.helpUsed||0)&&(!best||o.help.at>best.help.at))best=o}return best}
+function openCall(){var c=T.table&&T.table.call;return c&&!c.closed?c:null}
+function d20(){var s=myState(),h=helper(),how=adv;if(h){how=adv==='d'?'n':'a';s.helpUsed=h.help.at}var a=d(20),b=how==='n'?null:d(20);return{d:how==='a'?Math.max(a,b):how==='d'?Math.min(a,b):a,both:b==null?null:[a,b],how:how,helped:h?h.name.split(' ')[0]:''}}
+function keep(r){var s=myState();r.at=now();s.rolls=[r].concat(s.rolls||[]).slice(0,12);s.last=r;sendMe();render()}
+function rollIt(kind,name,call){var c=myChar(),s=myState();if(!c||!s)return;var x=d20(),m=bonus(c,kind,name);
+ var label=kind==='skill'?name:kind==='save'?name.toUpperCase()+' save':kind==='init'?'Initiative':name.toUpperCase()+' check';
+ x.label=label;x.mod=m;x.total=x.d+m;if(call)x.call=call;keep(x)}
+function atkBonus(c,a){return /^-?\d+$/.test(String(a.b))?Number(a.b):mod(c,a.b||'str')+pb(c)}
+function rollAtk(i){var c=myChar(),s=myState();if(!c||!s||!c.attacks||!c.attacks[i])return;var a=c.attacks[i],x=d20();x.label=a.n;x.mod=atkBonus(c,a);x.total=x.d+x.mod;x.atk=true;x.dmg=rollExpr(a.d,x.d===20);keep(x)}
+function setHelp(id){var s=myState();if(!s)return;s.help=id?{to:id,at:now()}:null;sendMe();render()}
+/* DM: call for a roll from everyone */
+function callStart(){var v=$('#cl-what').value.split(':'),dc=Math.max(1,Math.min(40,Number($('#cl-dc').value)||10));tbl().call={id:now(),kind:v[0],name:v[1],dc:dc};push('table',T.table);render()}
+function callEnd(){if(T.table&&T.table.call){T.table.call.closed=true;push('table',T.table);render()}}
+function callLabel(c){return c.kind==='skill'?c.name:c.name.toUpperCase()+' save'}
+/* DM: the night, written down */
+function nightText(){var t=T.table||{},ls=(t.lines||[]).slice().reverse(),name=(t.clock&&t.clock.name)||(T.tonight&&T.tonight.title)||'Tonight';return name+'. '+ls.map(function(l){return l.text.replace(/\s*\.?\s*$/,'.')}).join(' ')}
+function nightSend(){var text=$('#nt-text').value.trim();if(!text){err='Write a line about the night first.';render();return}var N={title:(T.tonight&&T.tonight.title)||'',text:text,lines:(T.table&&T.table.lines)||[],party:pcsNow().map(function(p){return{name:p.c.name,hp:p.hp,max:p.max}})};
+ LS.set('ssgms_night',N);var said='Kept for the Campaign Tracker';
+ try{var raw=localStorage.getItem('ssgms_campaign_live');if(raw){var C=JSON.parse(raw);if(C&&Array.isArray(C.log)&&C.day!=null){C.log.push({day:C.day,text:text,at:C.at});localStorage.setItem('ssgms_campaign_live',JSON.stringify(C));said='Written into the Campaign Tracker\'s log (day '+C.day+(C.name?', '+C.name:'')+')'}}}catch(e){}
+ if(SSGMSLink.mode()!=='none')push('night',N);nightMsg=said+'.';render()}
+var nightMsg='',ntEdited=false;document.addEventListener('input',function(e){if(e.target.id==='nt-text')ntEdited=true});
+/* ---------- views */
+function rollTxt(r){return esc(r.label)+(r.atk?' to hit':'')+': d20 '+(r.both?'['+r.both.join(', ')+'] '+(r.how==='a'?'adv':'dis')+' ':'')+'<b>'+r.d+'</b> '+sg(r.mod)+' = <b>'+r.total+'</b>'+(r.d===20?(r.atk?' CRITICAL':' NAT 20'):r.d===1?' NAT 1':'')+(r.helped?' <span class="mut">(helped by '+esc(r.helped)+')</span>':'')+(r.dmg?' · damage <b>'+r.dmg.total+'</b> <span class="mut">'+esc(r.dmg.detail+(r.dmg.kind?' '+r.dmg.kind:''))+'</span>':'')}
+function vClock(dm){var t=T.table,c=t&&t.clock,h='<div class="card'+(dm?' c8':'')+'"><h2>'+(c?esc(c.name):'The clock')+'</h2>';
+ if(!c){h+=dm?'<div class="row"><div><span class="lbl">What is being counted</span><input id="ck-name" placeholder="The flood at Lorgate" value="'+esc((T.tonight&&T.tonight.title)||'')+'"></div><div style="max-width:120px"><span class="lbl">Turns</span><input id="ck-n" type="number" min="1" max="40" value="'+((T.tonight&&T.tonight.clock&&T.tonight.clock.turns)||8)+'"></div><button class="go" data-a="ck-start">Start the clock</button></div>'+(T.tonight&&T.tonight.clock?'<p class="mut">'+esc(T.tonight.clock.text)+'</p>':''):'<p class="mut">No clock is running.</p>';return h+'</div>'}
+ var over=c.now>c.total;h+='<div class="clock"><div><span class="n">'+(over?'—':c.now)+'</span> <span class="of">of '+c.total+'</span></div><div><div class="pips">';
+ for(var i=1;i<=c.total;i++)h+='<span class="pip'+(i<c.now?' done':i===c.now?' now':'')+'"></span>';
+ h+='</div><div class="mut" style="margin-top:6px">'+(over?'Time is up.':(c.total-c.now)+' turn'+(c.total-c.now===1?'':'s')+' after this one.')+'</div></div></div>';
+ if(dm)h+='<div class="row" style="margin-top:10px"><div><span class="lbl">What happened this turn (goes on the table\'s log)</span><input id="ck-line" placeholder="Torin clears the cart. Nine people cross."></div><button class="go" data-a="ck-next"'+(over?' disabled':'')+'>Next turn</button><button data-a="ck-back">Back</button><button data-a="ck-end">End</button></div>';
+ if(t.lines&&t.lines.length){h+='<ul class="lines">'+t.lines.slice(0,dm?40:6).map(function(l){return'<li><b>Turn '+l.turn+'.</b> '+esc(l.text)+'</li>'}).join('')+'</ul>'}
+ return h+'</div>'}
+function pcsNow(){var cs=(T.party&&T.party.chars)||[];return cs.map(function(c){var s=T.pcs[pcFile(c.id)];return{c:c,hp:s?s.hp:c.hp,max:s?s.max:c.max,last:s&&s.last,rolls:(s&&s.rolls)||[],live:!!s}})}
+function vParty(cls){var ps=pcsNow(),h='<div class="card '+(cls||'')+'"><h2>The party</h2>';
+ if(!ps.length)return h+'<p class="mut">'+(role==='dm'?'Nobody yet. Press "Publish the party" below.':'The DM has not published the party yet.')+'</p></div>';
+ ps.forEach(function(p){var f=p.max?Math.round(100*p.hp/p.max):0;h+='<div class="pc"><span class="nm">'+esc(p.c.name)+' <span class="mut">'+esc((p.c.cls||'')+' '+(p.c.level||''))+(p.live?'':' · not at the table yet')+'</span></span><span class="hp">'+p.hp+' / '+p.max+'</span><div class="bar"><i class="'+(f<=50?'low':'')+'" style="width:'+f+'%"></i></div>'+(p.last?'<span class="lr">'+rollTxt(p.last)+' <span>· '+hhmm(p.last.at)+'</span></span>':'')+'</div>'});
+ return h+'</div>'}
+function vFeed(cls,n){var all=[];pcsNow().forEach(function(p){p.rolls.forEach(function(r){all.push({n:p.c.name.split(' ')[0],r:r})})});all.sort(function(a,b){return b.r.at-a.r.at});
+ return'<div class="card '+(cls||'')+'"><h2>Rolls at the table</h2><div class="feed">'+(all.length?all.slice(0,n||14).map(function(x){return'<div><b>'+esc(x.n)+'</b> · '+rollTxt(x.r)+' <span class="mut">· '+hhmm(x.r.at)+'</span></div>'}).join(''):'<p class="mut">No rolls yet. They appear here as the players make them.</p>')+'</div></div>'}
+function vTonight(){var n=T.tonight;if(!n)return'<div class="card"><h2>Tonight</h2><p class="mut">Nothing sent yet. In the Journey Forge, make an adventure and press "Send tonight to the table".</p></div>';
+ var h='<div class="card c8"><h2>Tonight: '+esc(n.title)+'</h2>';
+ (n.places||[]).forEach(function(p){h+='<details><summary>'+esc(p.n+'. '+p.name)+' <span class="mut">'+esc(p.tag||'')+(p.fight?' · a fight':'')+'</span></summary>'+(p.read?'<div class="ra">'+esc(p.read)+'</div>':'')+(p.dm?'<p>'+esc(p.dm)+'</p>':'')+(p.fight?'<p><b>Who is here.</b> '+esc(p.fight.who)+'</p>'+(p.fight.stats||[]).map(function(s){return'<span class="stat">'+esc(s)+'</span>'}).join('')+(p.fight.want?'<p class="mut">'+esc(p.fight.want)+'</p>':''):'')+'</details>'});
+ h+='</div><div class="card c4"><h2>Who is in it</h2>';
+ (n.people||[]).forEach(function(p){h+='<details><summary>'+esc(p.name)+' <span class="mut">'+esc(p.trade+', '+p.mood)+'</span></summary><p>Wants '+esc(p.wants)+'. Fears '+esc(p.fears)+'. Knows '+esc(p.knows)+'.'+(p.tie?' '+esc(p.tie):'')+'</p><p class="mut">'+esc(p.speech)+'</p></details>'});
+ return h+'</div>'}
+function vCall(){var c=T.table&&T.table.call,h='<div class="card c6"><h2>Call for a roll</h2>';
+ var opts=Object.keys(SK).map(function(k){return'<option value="skill:'+esc(k)+'">'+esc(k)+'</option>'}).join('')+AB.map(function(a){return'<option value="save:'+a+'">'+a.toUpperCase()+' save</option>'}).join('');
+ if(!c||c.closed)h+='<div class="row"><div><span class="lbl">Everyone rolls</span><select id="cl-what">'+opts+'</select></div><div style="max-width:100px"><span class="lbl">DC</span><input id="cl-dc" type="number" min="1" max="40" value="13"></div><button class="go" data-a="cl-start">Call it</button></div><p class="mut">Each player gets a button on their page. The DC stays with you.</p>';
+ if(c){var ps=pcsNow(),made=0,rolled=0;h+='<p style="margin:'+(c.closed?'10px':'0')+' 0 6px"><b>'+esc(callLabel(c))+', DC '+c.dc+'</b>'+(c.closed?' <span class="mut">(closed)</span>':'')+'</p>';
+  ps.forEach(function(p){var r=p.rolls.find(function(x){return x.call===c.id});if(r){rolled++;if(r.total>=c.dc)made++}h+='<div class="feed"><div><b>'+esc(p.c.name.split(' ')[0])+'</b> · '+(r?'d20 '+r.d+' '+sg(r.mod)+' = <b>'+r.total+'</b> · '+(r.total>=c.dc?'<b style="color:var(--ok)">made it</b>':'<b style="color:var(--bad)">failed</b>'):'<span class="mut">has not rolled</span>')+'</div></div>'});
+  h+='<p><b>'+made+' of '+ps.length+' made it'+(rolled<ps.length?' ('+(ps.length-rolled)+' still to roll)':'')+'.</b> As a group check (at least half): <b>'+(made*2>=ps.length?'PASSED':rolled<ps.length?'not yet':'FAILED')+'</b>.</p>';
+  if(!c.closed)h+='<button data-a="cl-end">Close the call</button>'}
+ return h+'</div>'}
+function vNight(){var has=T.table&&T.table.lines&&T.table.lines.length;return'<div class="card"><h2>End of the night</h2><span class="lbl">What happened, for the campaign\'s log</span><textarea id="nt-text" rows="3">'+esc(has?nightText():'')+'</textarea><div class="row" style="margin-top:8px"><button class="go" data-a="nt-send">Send to the Campaign Tracker log</button><button data-a="nt-copy">Copy</button><span class="mut">'+esc(nightMsg||'Built from the clock\'s lines; change it as you like.')+'</span></div></div>'}
+function vConnect(){var m=SSGMSLink.mode(),h='<div class="card"><h2>The table</h2>';
+ if(m==='server')h+='<p>Connected to the table server at <b>'+esc(location.host)+'</b>. Everybody opens <b>'+esc(location.origin+'/SSGMS_Table.html')+'</b> on the same Wi-Fi.</p>';
+ else if(m==='folder')h+='<p>Connected to a shared folder. It moves as fast as the folder syncs.</p>';
+ else h+='<p>This page was opened as a file, so it is not connected to anyone. Two ways to share a table:</p><p><b>1. The DM\'s computer.</b> Double-click <b>Start-Table.cmd</b> in the SSGMS folder and open the address it prints. Works on phones.</p><p><b>2. A shared, synced folder</b> (Chrome or Edge on a computer). Everyone picks the same <b>table</b> folder: <button data-a="folder">Connect to the table folder</button></p>';
+ if(role==='dm'&&m!=='none')h+='<div class="row"><button class="go" data-a="pub">Publish the party</button><span class="mut">Reads the Party Tracker in this browser and puts the heroes on the table for the players to pick.</span></div>';
+ return h+'</div>'}
+function vPlayer(){var cs=(T.party&&T.party.chars)||[],c=myChar(),h='',cl=openCall(),hp=c&&helper();
+ if(c&&cl){var mine=(myState().rolls||[]).find(function(x){return x.call===cl.id});h+='<div class="card" style="border-color:var(--acc);border-width:2px"><div class="row" style="align-items:center"><div><b style="font-size:20px">The DM calls for '+esc(callLabel(cl))+'.</b>'+(mine?' <span class="mut">You rolled '+mine.total+'.</span>':'')+'</div>'+(mine?'':'<button class="go" data-a="roll" data-kind="'+cl.kind+'" data-n="'+esc(cl.name)+'" data-call="'+cl.id+'">Roll '+esc(callLabel(cl))+' '+sg(bonus(c,cl.kind,cl.name))+'</button>')+'</div></div>'}
+ if(hp)h+='<div class="card" style="border-color:var(--ok)"><b>'+esc(hp.name.split(' ')[0])+' is helping you.</b> <span class="mut">Your next roll is made with advantage.</span></div>';
+ h+='<div class="card c6"><h2>Who are you</h2>';
+ if(!cs.length)h+='<p class="mut">Waiting for the DM to publish the party.</p>';
+ else h+='<select id="me"><option value="">(pick your hero)</option>'+cs.map(function(x){return'<option value="'+esc(x.id)+'"'+(x.id===me?' selected':'')+'>'+esc(x.name+' ('+x.cls+' '+x.level+')')+'</option>'}).join('')+'</select>';
+ if(c){var s=myState();h+='<div class="row" style="margin-top:12px;align-items:center"><div><span class="lbl">Hit points</span><span class="big">'+s.hp+'</span> <span class="mut">of '+s.max+' · AC '+c.ac+'</span></div><button data-a="hp" data-k="-5">-5</button><button data-a="hp" data-k="-1">-1</button><button data-a="hp" data-k="1">+1</button><button data-a="hp" data-k="5">+5</button></div>';
+  h+='<div style="margin-top:12px">'+(s.last?'<span class="lbl">Your last roll</span><div style="font-size:22px">'+rollTxt(s.last)+'</div>':'<span class="mut">Tap a skill to roll it. The DM sees it as you do.</span>')+'</div>';
+  var others=cs.filter(function(x){return x.id!==c.id});h+='<div style="margin-top:12px"><span class="lbl">Help an ally (their next roll has advantage)</span><select id="help"><option value="">(nobody)</option>'+others.map(function(x){return'<option value="'+esc(x.id)+'"'+(s.help&&s.help.to===x.id?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select></div>'}
+ h+='</div>';
+ if(c){h+='<div class="card c6"><h2>Roll</h2><div class="row" style="margin-bottom:10px"><span class="seg" style="flex:0 0 auto">'+[['n','Normal'],['a','Advantage'],['d','Disadvantage']].map(function(x){return'<button data-a="adv" data-k="'+x[0]+'" class="'+(adv===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</span><button data-a="roll" data-kind="init" data-n="init">Initiative '+sg(bonus(c,'init'))+'</button></div>'+((c.attacks&&c.attacks.length)?'<span class="lbl">Attacks (rolls to hit, then the damage)</span><div class="skills" style="grid-template-columns:1fr;margin-bottom:10px">'+c.attacks.map(function(a,i){return'<button data-a="atk" data-i="'+i+'"><span>'+esc(a.n)+'</span><b>'+sg(atkBonus(c,a))+' · '+esc(a.d)+'</b></button>'}).join('')+'</div>':'')+'<span class="lbl">Skills and saves</span><div class="skills">'+Object.keys(SK).map(function(k){return'<button data-a="roll" data-kind="skill" data-n="'+esc(k)+'"><span>'+esc(k)+'</span><b>'+sg(bonus(c,'skill',k))+'</b></button>'}).join('')+AB.map(function(a){return'<button data-a="roll" data-kind="save" data-n="'+a+'"><span>'+a.toUpperCase()+' save</span><b>'+sg(bonus(c,'save',a))+'</b></button>'}).join('')+'</div></div>'}
+ return h}
+function render(){document.body.classList.toggle('screen',role==='screen');
+ document.querySelectorAll('[data-role]').forEach(function(b){b.classList.toggle('on',b.dataset.role===role)});
+ var m=SSGMSLink.mode(),st=$('#st');st.textContent=err||(m==='server'?'table server':m==='folder'?'shared folder':'not connected');st.className=err?'off':m==='none'?'':'on';
+ var keep={};document.querySelectorAll('#main input[id],#main textarea[id],#main select[id^="cl-"]').forEach(function(i){keep[i.id]=i.value});var foc=document.activeElement&&document.activeElement.id;
+ var h='';
+ if(needCode){$('#main').innerHTML='<div class="card c6" style="grid-column:4/10"><h2>The table code</h2><p>The DM has it: four digits, in the window that opened the table. (The DM sits down with the six-digit DM code.)</p>'+(codeMsg?'<p style="color:var(--bad)"><b>'+esc(codeMsg)+'</b></p>':'')+'<div class="row"><input id="tc" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="0000" style="font-size:28px;text-align:center;letter-spacing:6px"><button class="go" data-a="tc-go">Sit down</button></div></div>';st.textContent='the code, please';st.className='';var tc=$('#tc');if(tc)tc.focus();return}
+ if(role==='dm')h=vClock(true)+vParty('c4')+vCall()+vFeed('c6')+vTonight()+vNight()+vConnect();
+ else if(role==='screen')h=vClock(false)+vParty('c6')+vFeed('c6',8);
+ else h=vClock(false)+vPlayer()+vParty('c6')+vFeed('c6',8)+vConnect();
+ if(err)h='<div class="card" style="border-color:var(--bad)"><b>'+esc(err)+'</b></div>'+h;
+ $('#main').innerHTML=h;
+ for(var k in keep){if(k==='nt-text'&&!ntEdited)continue;var el=document.getElementById(k);if(el&&keep[k]&&(!el.value||el.tagName!=='INPUT'||el.type==='number'))el.value=keep[k]}
+ if(foc){var f=document.getElementById(foc);if(f&&(f.tagName==='INPUT'||f.tagName==='TEXTAREA')){f.focus();try{f.setSelectionRange(f.value.length,f.value.length)}catch(e){}}}}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.role){role=b.dataset.role;LS.set('ssgms_table_role',role);render();return}
+ if(b.id==='thm'){document.body.classList.toggle('dark');LS.set('ssgms_table_dark',document.body.classList.contains('dark'));return}
+ var a=b.dataset.a;if(!a)return;
+ if(a==='tc-go'){var v=($('#tc').value||'').trim();if(v){SSGMSLink.setCode(v);needCode=false;codeMsg='';seen={};render();pull()}return}
+ if(a==='ck-start')clockStart();else if(a==='ck-next')clockStep(1);else if(a==='ck-back')clockStep(-1);else if(a==='ck-end')clockEnd();
+ else if(a==='pub')publishParty();else if(a==='hp')hpBy(Number(b.dataset.k));else if(a==='adv'){adv=b.dataset.k;render()}
+ else if(a==='roll')rollIt(b.dataset.kind,b.dataset.n,b.dataset.call?Number(b.dataset.call):0);
+ else if(a==='atk')rollAtk(Number(b.dataset.i));else if(a==='cl-start')callStart();else if(a==='cl-end')callEnd();
+ else if(a==='nt-send')nightSend();else if(a==='nt-copy'){var tx=$('#nt-text').value;if(navigator.clipboard)navigator.clipboard.writeText(tx).then(function(){nightMsg='Copied.';render()},function(){});}
+ else if(a==='folder'){SSGMSLink.connectFolder().then(function(){err='';seen={};pull();render()}).catch(function(x){if(x&&x.name==='AbortError')return;err=x.message||'Could not open the folder.';render()})}});
+document.addEventListener('change',function(e){if(e.target.id==='help'){setHelp(e.target.value);return}if(e.target.id==='me'){me=e.target.value;LS.set('ssgms_table_me',me);render();if(me)sendMe()}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='ck-line'){clockStep(1)}if(e.key==='Enter'&&e.target.id==='tc'){var b=document.querySelector('[data-a=tc-go]');if(b)b.click()}});
+if(LS.get('ssgms_table_dark',false))document.body.classList.add('dark');
+if(!T.tonight){var kept=LS.get('ssgms_tonight',null);if(kept&&kept.title)T.tonight=kept}
+render();pull();setInterval(pull,SSGMSLink.http?2000:4000);
+</script></body></html>

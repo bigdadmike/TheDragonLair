@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SSGMS - Player Scroll - Vaelen Ashwhisper</title>
+<style>
+:root{--bg:#f3e9d2;--panel:#fbf4e2;--ink:#2b1d12;--mut:#7a6648;--red:#8b1d12;--gold:#b08a3e;--line:#c9b27c;--in:#fffdf6}
+body.dark{--bg:#17120d;--panel:#261e15;--ink:#f0e6cf;--mut:#b6a47e;--red:#e0705a;--gold:#c9a24c;--line:#5a4a31;--in:#1a140e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Georgia,'Times New Roman',serif}
+h1,h2{margin:0;font-family:Georgia,serif}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);border-bottom:2px solid var(--gold);padding-bottom:3px;margin-bottom:8px}
+#top{position:sticky;top:0;z-index:10;background:#2b1d12;color:#f3e9d2;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 2px 6px #0006}
+#top h1{font-size:18px}
+#top .sub{font-size:12px;color:#e7d5a8}
+button,a.btn{background:var(--red);color:#fff;border:0;border-radius:6px;padding:6px 11px;cursor:pointer;font:inherit;text-decoration:none;display:inline-block}
+body.dark button,body.dark a.btn{color:#17120d}
+button.alt,a.btn.alt{background:var(--in);color:var(--ink);border:1px solid var(--line)}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 44px}
+.scroll-banner{background:linear-gradient(180deg,#fdf6e2 0%,#f6e8c8 100%);border:2px solid var(--gold);border-radius:12px;padding:14px 16px;margin-top:10px;box-shadow:0 4px 14px rgba(43,29,18,.12)}
+body.dark .scroll-banner{background:linear-gradient(180deg,#2a2117 0%,#201810 100%)}
+.vitals{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-top:10px}
+.vit,.ab{background:var(--in);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center}
+.vit small,.ab small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.vit b{font-size:16px;color:var(--red)}
+.ab-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}
+@media(max-width:600px){.ab-row{grid-template-columns:repeat(3,1fr)}}
+.ab b{font-size:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
+.kv{padding:5px 0;border-bottom:1px dotted var(--line)}
+.kv b{color:var(--red)}
+.mut{color:var(--mut);font-size:12.5px}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-align:left;border-bottom:1px solid var(--line);padding:4px}
+td{padding:6px 4px;border-bottom:1px dotted var(--line);vertical-align:top}
+ul{margin:4px 0 0 18px;padding:0}
+li{margin:4px 0}
+@media print{#top,.noprint{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div id="top">
+  <div>
+    <h1>Player Scroll &mdash; Vaelen Ashwhisper</h1>
+    <div class="sub">Wood Elf • Sorcerer 3 (Draconic Sorcery) • Wayfarer • Chaotic Good &bull; Player: Colton</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn alt" href="SSGMS_Start.html">&larr; Suite Start</a>
+    <a class="btn alt" href="SSGMS_Party_Tracker.html">Open Party Tracker</a>
+    <button class="alt" onclick="document.body.classList.toggle('dark')">Dark / Light</button>
+    <button onclick="window.print()">Print / Save PDF</button>
+  </div>
+</div>
+<main>
+  <div class="scroll-banner">
+    <h2>Character Vitals &amp; Ability Scores <span class="mut" style="font-weight:normal;text-transform:none;letter-spacing:0">(* = Save Proficiency)</span></h2>
+    <div class="vitals"><div class="vit"><small>AC</small><b>13 (16 w/ Mage Armor)</b></div><div class="vit"><small>HP</small><b>23 (3d6)</b></div><div class="vit"><small>Speed</small><b>35 ft</b></div><div class="vit"><small>Prof</small><b>+2</b></div><div class="vit"><small>Spell DC</small><b>13 (14 Innate)</b></div><div class="vit"><small>Spell Atk</small><b>+5 (Adv Innate)</b></div><div class="vit"><small>Init</small><b>+2</b></div><div class="vit"><small>Pass Perc</small><b>13</b></div></div>
+    <div class="ab-row"><div class="ab"><small>STR</small><b>8 (-1)</b></div><div class="ab"><small>DEX</small><b>14 (+2)</b></div><div class="ab"><small>CON</small><b>14 (+2)*</b></div><div class="ab"><small>INT</small><b>10 (+0)</b></div><div class="ab"><small>WIS</small><b>12 (+1)</b></div><div class="ab"><small>CHA</small><b>16 (+3)*</b></div></div>
+    <div class="kv" style="margin-top:8px;border-bottom:0"><b>Proficient Skills:</b> Arcana +2, Insight +3, Perception +3, Persuasion +5, Stealth +4</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Attacks &amp; Signature Actions</h2>
+      <table>
+        <thead><tr><th>Attack / Weapon</th><th>Hit / Save</th><th>Damage</th></tr></thead>
+        <tbody><tr><td><b>Flame Blade (2nd-lvl Spell)</b><div class="mut">Bonus Action summon, Conc 10 min, bright light 10 ft + dim 10 ft</div></td><td>+5 melee spell (Adv w/ Innate)</td><td><b>3d6 fire</b></td></tr><tr><td><b>Fire Bolt (Cantrip)</b><div class="mut">120 ft range; ignites unattended flammable objects</div></td><td>+5 ranged spell (Adv w/ Innate)</td><td><b>1d10 fire</b></td></tr><tr><td><b>Dagger (Nick Mastery)</b><div class="mut">Finesse, Light; Nick lets you make the extra Light attack as part of Attack action</div></td><td>+4 melee / thrown 20/60</td><td><b>1d4+2 piercing</b></td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Spellcasting &amp; Lineage Magic</h2>
+      <div class="kv"><b>Cantrips (At Will):</b> Fire Bolt, Blade Ward, Mage Hand, Control Flames, Druidcraft (Wood Elf)</div><div class="kv"><b>Level 1 (4 Slots):</b> Burning Hands (3d6 fire cone), Chromatic Orb (3d8), Mage Armor (AC 15 / 16 w/ Cloak), Shield (+5 AC reaction), Longstrider (1/LR free)</div><div class="kv"><b>Level 2 (2 Slots):</b> Flame Blade (3d6 fire), Scorching Ray (3 rays × 2d6 fire), Misty Step (30 ft BA teleport)</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Class, Species &amp; Companion Features</h2>
+      <ul><li><b>Innate Sorcery (2/Long Rest):</b> Bonus Action for 1 min: +1 to Sorcerer spell save DC (DC 14) and Advantage on Sorcerer spell attack rolls.</li><li><b>Font of Magic & Metamagic (3 Sorcery Points):</b> Quickened Spell (2 SP: cast an Action spell as a Bonus Action) & Careful Spell (1 SP: allies auto-succeed on save).</li><li><b>Draconic Resilience:</b> +1 HP per Sorcerer level (included); unarmored AC = 10 + Dex + Cha (15 base, 16 w/ Cloak).</li><li><b>Lucky (Origin Feat — 2 Luck Points/LR):</b> Spend 1 Luck Point to give yourself Advantage on a d20 Test or impose Disadvantage on an attack against you.</li><li><b>Wood Elf Traits:</b> Darkvision 60 ft, Speed 35 ft, Fey Ancestry (Adv vs Charmed), Trance (4-hour Long Rest).</li><li><b>Familiar: Pyra (Red Pseudodragon):</b> AC 13, HP 7, Fly 60 ft, Blindsight 10 ft, Magic Resistance, Telepathy 100 ft. Can take Help action to give Vaelen Advantage!</li></ul>
+    </div>
+
+    <div class="card">
+      <h2>Equipment &amp; Turn Quick-Reference</h2>
+      <div class="kv"><b>Carried Gear &amp; Purse:</b> Dagger, Quarterstaff (arcane focus), Cloak of Protection (+1 AC & all saves), Ring of Warmth (cold resistance), 2 Potions of Healing (2d4+2 HP, BA), Bullseye Lantern, 6 Oil Flasks, 370 gp.</div>
+      <ul>
+        <li><b>Turn Order:</b> Move (up to 35 ft, split anytime) + 1 Action + 1 Bonus Action (if granted) + 1 Reaction/round.</li>
+        <li><b>Advantage / Disadvantage:</b> Roll 2d20; take higher or lower. Any Advantage + Disadvantage cancels out.</li>
+        <li><b>Concentration:</b> Con save when damaged: DC 10 or half damage taken (max 30).</li>
+        <li><b>Death Saves:</b> At 0 HP, roll d20 at start of turn: 10+ success, 9 or less failure (1 = two failures, 20 = regain 1 HP).</li>
+      </ul>
+    </div>
+  </div>
+</main>
+</body>
+</html>

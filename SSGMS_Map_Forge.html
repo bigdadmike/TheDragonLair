@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSGMS Map Forge</title>
+<style>
+:root{--bg:#14161c;--panel:#1d2029;--ink:#e6e2d6;--dim:#9a988e;--gold:#e0b45a;--line:#343846}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Georgia,'Times New Roman',serif}
+header{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;color:var(--gold);letter-spacing:.5px}header span{color:var(--dim);font-size:13px}
+#wrap{display:grid;grid-template-columns:300px 1fr;gap:0;min-height:calc(100vh - 52px)}
+#side{background:var(--panel);border-right:1px solid var(--line);padding:14px;overflow:auto}
+#main{padding:14px;overflow:auto}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.tabs button{padding:7px 4px;background:#262a36;color:var(--ink);border:1px solid var(--line);border-radius:4px;cursor:pointer;font:inherit;font-size:14px}
+.tabs button.on{background:var(--gold);color:#1a1a1a;border-color:var(--gold);font-weight:bold}
+label{display:block;margin:8px 0 2px;color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+select,input[type=text],input[type=number]{width:100%;padding:6px;background:#12141a;color:var(--ink);border:1px solid var(--line);border-radius:4px;font:inherit;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.go{margin-top:14px;display:grid;gap:6px}
+.go button{padding:9px;background:var(--gold);color:#1a1a1a;border:0;border-radius:4px;font:inherit;font-weight:bold;cursor:pointer}
+.go button.alt{background:#262a36;color:var(--ink);border:1px solid var(--line);font-weight:normal}
+canvas{max-width:100%;height:auto;border:1px solid var(--line);background:#000;display:block}
+#key{margin-top:14px;columns:2 340px;column-gap:26px}
+#key h2{column-span:all;margin:6px 0 8px;color:var(--gold);font-size:19px}
+#key h3{margin:10px 0 2px;font-size:15px;color:var(--gold);break-after:avoid}
+#key p{margin:2px 0 6px;break-inside:avoid}#key .dim{color:var(--dim)}
+#key details{break-inside:avoid;margin:4px 0}#key summary{cursor:pointer}a{color:var(--gold)}
+#key .room{break-inside:avoid;cursor:pointer}#key .room:hover h3{text-decoration:underline}
+#note{color:var(--dim);font-size:13px;margin:6px 0 10px}
+#doc{max-width:900px;margin-top:16px}#doc h1{color:var(--gold);font-size:30px;margin:0 0 4px}#doc h2{color:var(--gold);font-size:21px;margin:22px 0 6px;border-bottom:1px solid var(--line);padding-bottom:3px}
+#doc h3{color:var(--gold);font-size:16px;margin:14px 0 2px}#doc p{margin:4px 0 8px}#doc .ra{border-left:4px solid var(--gold);background:#23262f;padding:8px 12px;margin:6px 0 8px;font-style:italic}
+#doc .dm{color:var(--ink)}#doc .tag{display:inline-block;font-size:11px;letter-spacing:.6px;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:middle}
+#key table,#doc table{border-collapse:collapse;margin:6px 0 10px}#key td,#key th,#doc td,#doc th{border:1px solid var(--line);padding:3px 9px;text-align:left}#doc .rm{break-inside:avoid}
+#doc img{max-width:100%;border:1px solid var(--line)}#doc .page{break-before:page}#doc .letter{font-family:'Brush Script MT','Segoe Script',cursive;font-size:20px;line-height:1.5;background:#efe3bf;color:#2e2114;padding:18px 22px;border:1px solid #b9a678}
+body.mod #cv,body.mod #key,body.mod #bm{display:none}body:not(.mod) #doc{display:none}
+@media print{body.scrollonly #doc>*:not(.scroll){display:none}body.modonly #doc .scroll{display:none}#doc .ra{background:#f1f1f1;color:#000}#doc h1,#doc h2,#doc h3{color:#000}#doc .tag{color:#000;border-color:#000}#doc .letter{border:1px solid #000}
+header,#side,#note{display:none}#wrap{display:block}body{background:#fff;color:#000}#key h2,#key h3{color:#000}canvas{border:0}#key .dim{color:#444}}
+@media (max-width:820px){#wrap{grid-template-columns:1fr}#side{border-right:0;border-bottom:1px solid var(--line)}}
+</style></head><body>
+<header><h1>SSGMS Map Forge</h1><span>Hex for the world and its towns. Squares for everything with a roof or a ceiling. Same seed, same map.</span></header>
+<div id="wrap"><div id="side">
+<div class="tabs" id="tabs"></div>
+<div id="opts"></div>
+<div class="go"><button id="gen">Generate</button><button class="alt" id="rnd">New seed</button>
+<button class="alt" id="png">Save map as PNG</button><button class="alt" id="clean">Save player map (no secrets, no labels)</button>
+<button class="alt" id="json">Save as JSON</button><button class="alt" id="prt">Print map and key</button><button class="alt" id="prs" style="display:none">Print the player scroll only</button><button id="trk" style="display:none">Send to the Campaign Tracker</button></div>
+</div><div id="main"><div id="note"></div><canvas id="cv" width="1200" height="800"></canvas>
+<canvas id="bm" width="10" height="10" style="display:none;margin-top:12px"></canvas><div id="key"></div><div id="doc"></div></div></div>
+<script>
+"use strict";
+/* SSGMS Map Forge v0.7 (Doc, 2026-12-07; owner: "world maps and towns should use the hex graph ... dungeons, inns, shrines,
+   temples should all be square graph ... fully explore donjon"). One file, no network, our own words and tables.
+   What donjon offers is the checklist (docs/DONJON-CATALOGUE.md); nothing here is copied from it. */
+
+// ---------------------------------------------------------------- seeded dice
+function hash(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return (h^(h>>>16))>>>0}
+function RNG(seed){let a=hash(String(seed));const r=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  r.int=(lo,hi)=>lo+Math.floor(r()*(hi-lo+1));r.pick=a=>a[Math.floor(r()*a.length)];r.chance=p=>r()<p;
+  r.shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};return r}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+// ---------------------------------------------------------------- names (our own syllables)
+const SYL={a:['Al','Bran','Cor','Dun','El','Fen','Gar','Hal','Ist','Kel','Lor','Mar','Nor','Os','Pen','Quil','Rath','Sel','Tor','Ul','Var','Wyn','Yar','Zel'],
+ b:['a','e','i','o','u','ae','ia','en','or','an','ir'],c:['dale','ford','mere','wick','holt','stead','mouth','gate','fell','moor','haven','crest','well','by','ton','bridge','barrow','reach','watch','marsh']};
+const pname=r=>r.pick(SYL.a)+(r.chance(.6)?r.pick(SYL.b):'')+r.pick(SYL.c);
+const FIRST=['Aldric','Bera','Cade','Dessa','Edrin','Fia','Garrow','Hesta','Ivo','Jora','Kell','Lysa','Marn','Nessa','Odo','Pell','Quin','Runa','Sten','Tamsin','Ulric','Vessa','Wat','Yselle'];
+const LAST=['Ashdown','Barrowby','Coldwell','Dunmore','Emberly','Fairweather','Greywood','Hollis','Ironhand','Kettle','Longstride','Marsh','Nettle','Oakes','Pike','Quarry','Redfern','Stone','Thorn','Underhill','Vane','Whitlow'];
+const person=r=>r.pick(FIRST)+' '+r.pick(LAST);
+const TRAIT=['patient','sharp-tongued','generous','suspicious','cheerful','weary','proud','soft-spoken','nosy','honest to a fault','forgetful','superstitious'];
+const INN_A=['Black','Golden','Laughing','Drowned','Silver','Blind','Merry','Crooked','Red','Wandering','Sleeping','Three'];
+const INN_B=['Stag','Lantern','Fox','Anchor','Kettle','Crow','Pilgrim','Hound','Miller','Bell','Giant','Sisters'];
+
+// ---------------------------------------------------------------- styles
+const STY={Classic:{rock:'#000',floor:'#fff',grid:'#c9c9c9',wall:'#000',ink:'#000',door:'#000',water:'#9cc7e6'},
+ 'Graph paper':{rock:'#f4f7fb',floor:'#ffffff',grid:'#8fb4dd',wall:'#1d3b63',ink:'#1d3b63',door:'#1d3b63',hatch:1,water:'#bcd9f0'},
+ Parchment:{rock:'#cdb688',floor:'#f1e3bd',grid:'#c9b68a',wall:'#4a3520',ink:'#3a2a18',door:'#4a3520',hatch:1,water:'#9fb7b4'},
+ Slate:{rock:'#22262c',floor:'#8d949e',grid:'#737a84',wall:'#0e1013',ink:'#0e1013',door:'#e0b45a',water:'#4d6f88'},
+ Sandstone:{rock:'#5c4630',floor:'#dcc08e',grid:'#c2a673',wall:'#2e2114',ink:'#2e2114',door:'#2e2114',water:'#7fa3a8'},
+ 'Inked (hand-drawn)':{rock:'#e6d6ab',floor:'#f7eed4',grid:'#b9a67c',wall:'#2b1d10',ink:'#2b1d10',door:'#2b1d10',water:'#9fb7b4',inked:1}};
+
+// ================================================================ SQUARE GRID: dungeons
+const ROCK=0,ROOM=1,CORR=2,DOOR=3,STAIR=4;
+const DSIZE={Tiny:[21,15],Small:[31,21],Medium:[41,29],Large:[55,37],Huge:[69,47],Colossal:[89,61]};
+const RSIZE={Small:[3,5],Medium:[3,9],Large:[5,13],Huge:[7,17]};
+const DOORS={None:[['arch',1]],Basic:[['arch',3],['door',7]],Standard:[['arch',2],['door',6],['locked',2],['secret',1],['portcullis',1]],
+ Secure:[['door',4],['locked',4],['secret',2],['portcullis',2]],Deathtrap:[['door',2],['locked',3],['trapped',4],['secret',3],['portcullis',2]]};
+function wpick(r,t){let n=t.reduce((a,x)=>a+x[1],0),k=r()*n;for(const x of t){k-=x[1];if(k<0)return x[0]}return t[0][0]}
+
+function dungeon(o){const r=RNG(o.seed),[W,H]=DSIZE[o.size],g=[],rid=[];
+  for(let y=0;y<H;y++){g.push(new Array(W).fill(ROCK));rid.push(new Array(W).fill(0))}
+  const rooms=[],[rmin,rmax]=RSIZE[o.roomSize];
+  const fits=(x,y,w,h)=>{if(x<1||y<1||x+w>W-1||y+h>H-1)return false;for(let j=y-1;j<=y+h;j++)for(let i=x-1;i<=x+w;i++)if(g[j][i]!==ROCK)return false;return true};
+  const put=(x,y,w,h)=>{const id=rooms.length+1;for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++){g[j][i]=ROOM;rid[j][i]=id}rooms.push({id,x,y,w,h,doors:[]})};
+  const odd=(lo,hi)=>{let v=r.int(lo,hi);return v%2?v:v-1};
+  const tries={Sparse:60,Scattered:300,Dense:1400,Symmetric:400}[o.roomLayout];
+  for(let t=0;t<tries;t++){let w=odd(rmin,rmax),h=odd(rmin,Math.max(rmin,Math.min(rmax,rmax-2+ (r.chance(.3)?2:0))));let x=odd(1,W-w-1),y=odd(1,H-h-1);
+    if(o.roomLayout==='Symmetric'){if(x+w>(W-1)/2-1)continue;if(fits(x,y,w,h)){const mx=W-x-w;if(fits(mx,y,w,h)||mx===x){put(x,y,w,h);if(mx!==x)put(mx,y,w,h)}}}
+    else if(fits(x,y,w,h))put(x,y,w,h)}
+  // corridors: a maze on the odd cells, straighter or more winding by the Corridors option
+  const straight={Labyrinth:0,Errant:.55,Straight:.92}[o.corridors],D=[[0,-1],[1,0],[0,1],[-1,0]];
+  const open=(x,y)=>x>0&&y>0&&x<W-1&&y<H-1&&g[y][x]===ROCK;
+  const near=(x,y)=>{for(const[dx,dy]of D)if(g[y+dy]&&g[y+dy][x+dx]===ROOM)return true;return false};
+  const carve=(sx,sy)=>{const st=[[sx,sy,-1]];g[sy][sx]=CORR;while(st.length){const[x,y,ld]=st[st.length-1];let ds=r.shuffle([0,1,2,3]);
+      if(ld>=0&&r.chance(straight))ds=[ld].concat(ds.filter(d=>d!==ld));let moved=false;
+      for(const d of ds){const nx=x+D[d][0]*2,ny=y+D[d][1]*2,mx=x+D[d][0],my=y+D[d][1];
+        if(open(nx,ny)&&open(mx,my)&&!near(mx,my)){g[my][mx]=CORR;g[ny][nx]=CORR;st.push([nx,ny,d]);moved=true;break}}
+      if(!moved)st.pop()}};
+  for(let y=1;y<H-1;y+=2)for(let x=1;x<W-1;x+=2)if(open(x,y)&&!near(x,y))carve(x,y);
+  // doors: every room gets doors onto what lies beyond its walls
+  const doors=[];
+  for(const rm of rooms){const sills=[];
+    for(let i=rm.x;i<rm.x+rm.w;i+=2){sills.push([i,rm.y-1,i,rm.y-2,'north']);sills.push([i,rm.y+rm.h,i,rm.y+rm.h+1,'south'])}
+    for(let j=rm.y;j<rm.y+rm.h;j+=2){sills.push([rm.x-1,j,rm.x-2,j,'west']);sills.push([rm.x+rm.w,j,rm.x+rm.w+1,j,'east'])}
+    const ok=r.shuffle(sills.filter(s=>g[s[3]]&&(g[s[3]][s[2]]===CORR||g[s[3]][s[2]]===ROOM)&&g[s[1]][s[0]]===ROCK));
+    const want=Math.max(1,Math.min(ok.length,1+Math.floor(Math.sqrt(rm.w*rm.h)/3)+(r.chance(.3)?1:0)));const seen={};
+    for(const s of ok){if(rm.doors.length>=want)break;const to=g[s[3]][s[2]]===ROOM?rid[s[3]][s[2]]:0;if(to&&seen[to])continue;seen[to]=1;
+      const d={x:s[0],y:s[1],dir:s[4],type:wpick(r,DOORS[o.doors]),to};g[s[1]][s[0]]=DOOR;doors.push(d);rm.doors.push(d);if(to)rooms[to-1].doors.push(Object.assign({},d,{dir:{north:'south',south:'north',east:'west',west:'east'}[s[4]],to:rm.id}))}}
+  // every room must be reachable: flood from the first room; dig from any room left out to the nearest floor that is in
+  const flood=()=>{const seen=new Set();if(!rooms.length)return seen;const st=[[rooms[0].x,rooms[0].y]];while(st.length){const[x,y]=st.pop(),k=x+','+y;if(seen.has(k)||!g[y]||!g[y][x])continue;seen.add(k);st.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}return seen};
+  for(let pass=0;pass<rooms.length;pass++){const seen=flood(),lost=rooms.find(q=>!seen.has(q.x+','+q.y));if(!lost)break;
+    const cx=lost.x+(lost.w>>1),cy=lost.y+(lost.h>>1);let best=null;for(const k of seen){const[x,y]=k.split(',').map(Number),d=Math.abs(x-cx)+Math.abs(y-cy);if(!best||d<best[0])best=[d,x,y]}
+    if(!best)break;let x=cx,y=cy,first=true;const step=()=>{if(g[y][x]===ROCK){if(first&&near(x,y)){g[y][x]=DOOR;const d={x,y,dir:'',type:wpick(r,DOORS[o.doors]),to:0};doors.push(d);lost.doors.push(d);first=false}else g[y][x]=CORR}};
+    while(x!==best[1]){x+=Math.sign(best[1]-x);step()}while(y!==best[2]){y+=Math.sign(best[2]-y);step()}}
+  // dead ends: stairs go in some of them, then they are trimmed
+  const exits=(x,y)=>D.filter(([dx,dy])=>g[y+dy]&&g[y+dy][x+dx]!==ROCK&&g[y+dy][x+dx]!==undefined).length;
+  const ends=()=>{const e=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(g[y][x]===CORR&&exits(x,y)<=1)e.push([x,y]);return e};
+  const stairs=[],ns={No:0,Yes:2,Many:5}[o.stairs];
+  for(const[x,y]of r.shuffle(ends()).slice(0,ns)){g[y][x]=STAIR;stairs.push({x,y,dir:stairs.length%2?'up':'down'})}
+  const trim={None:0,Some:.5,All:1}[o.deadends];
+  if(trim){let again=true,guard=0;while(again&&guard++<4000){again=false;for(const[x,y]of ends()){if(trim<1&&!r.chance(trim+.35))continue;g[y][x]=ROCK;again=true}if(trim<1)break}}
+  // ways in from the edge of the map
+  const eg={No:0,Yes:1,Many:4}[o.egress],ways=[];
+  for(let t=0;t<200&&ways.length<eg;t++){const side=r.int(0,3);let x=odd(1,W-2),y=odd(1,H-2),dx=0,dy=0;if(side===0){y=0;dy=1}else if(side===1){x=W-1;dx=-1}else if(side===2){y=H-1;dy=-1}else{x=0;dx=1}
+    let cx=x,cy=y,path=[];while(cx>=0&&cy>=0&&cx<W&&cy<H&&g[cy][cx]===ROCK&&path.length<9){path.push([cx,cy]);cx+=dx;cy+=dy}
+    if(g[cy]&&(g[cy][cx]===CORR)&&path.length){for(const[px,py]of path)g[py][px]=CORR;ways.push({x,y})}}
+  // the key
+  for(const rm of rooms)rm.key=roomKey(r,rm,o);
+  return{kind:'dungeon',name:o.name||('The '+r.pick(['Sunken','Forgotten','Whispering','Ashen','Hollow','Broken','Silent','Drowned'])+' '+r.pick(['Halls','Vaults','Warrens','Crypt','Deeps','Cellars','Sanctum','Undercroft'])),
+    W,H,g,rid,rooms,doors,stairs,ways,opts:o}}
+
+const MOTIF={None:['goblins','giant rats','bandits','a cave bear','skeletons','giant spiders','kobolds','an ooze','wolves','cultists'],
+ Abandoned:['giant rats','a swarm of bats','a lone squatter','giant spiders','an ooze','stirges','nothing but dust and old tracks'],
+ Undead:['skeletons','zombies','a ghoul pack','a shadow','a wight and its thralls','restless spirits','a crawling claw swarm'],
+ Vermin:['giant rats','giant centipedes','giant spiders','a swarm of beetles','giant wasps','a carrion crawler'],
+ Monstrous:['goblins','hobgoblins','orcs','bugbears','an ogre','gnolls','kobolds and their traps'],
+ Arcane:['animated armour','a flying sword','a mimic','an apprentice gone wrong','a bound elemental','a gargoyle'],
+ Aquatic:['giant crabs','a giant octopus','lizardfolk','merrow','a water weird','giant frogs'],
+ Fire:['fire beetles','magma mephits','a hell hound','smoke mephits','a salamander','cultists of the flame'],
+ Cold:['ice mephits','a winter wolf','a yeti','frost-rimed skeletons','a white dragon wyrmling']};
+const FEAT=['a collapsed section of wall','a dry fountain','scratches on the floor leading to the %d wall','rusted chains set in the ceiling','a faded mural of a procession','a cold draught from a crack','a circle of old candle stubs','a row of empty niches','a pool of still black water','a toppled statue','graffiti in three hands','a carpet of bones, picked clean','a stone table','a well, roped over','mushrooms in pale drifts','a broken cart','bedrolls, long abandoned','an iron brazier, cold'];
+const TRAPS=['a pit under a false flagstone','a poisoned needle in the lock','a swinging blade across the doorway','darts from the %d wall','a falling net and an alarm bell','a scything floor plate','a collapsing ceiling block','a gas vent that puts the careless to sleep','a rune that flashes blinding light','a tripwire and a deadfall'];
+const LOOT=['a locked coffer of coins','a bundle of trade bars','a silver service wrapped in oilcloth','gemstones in a hollow book','a fine weapon on a wall mount','scroll cases, two still sealed','a potion rack, three vials sound','a jewelled reliquary','a map to somewhere else in this place','a sack of old coin under a loose stone'];
+const SPECIAL=['a talking door that wants a secret','a shrine that answers one question','a prisoner who knows the way','a lever that floods the next corridor','a mirror that shows the room an hour ago','a rival party, wounded and wary','a merchant who should not be here','a sealed vault and three keyholes'];
+// ================================================================ THE ENCOUNTER TABLE (Gandor's ruling 5.1, 12-07; our own curve, no book's blocks)
+/* A monster has a RANK 0 to 10 and takes its rank's numbers. A party can meet so many points a head, by level. FAIR is won 97 in 100
+   with someone down one fight in three; HARD 85 in 100 with one down most fights (Gandor's sim, docs\sim_ssgms_encounters.py). */
+const COST=[1,2,3,4,6,8,11,16,23,32,45],FAIRL=[1,1.5,2,3,5,6,6.5,8,8.5,11],HARDL=[1.5,2,3,4,6,6.5,8,8.5,11,11.5];
+const lineOf=(t,lv)=>lv<=10?t[lv-1]:t[9]+(lv-10)*1.2;                       // above level 10 is not measured: a straight line on
+function stat(rank){return{hp:rank?6+11*rank:5,ac:12+Math.floor(rank/3),hit:3+Math.floor(rank/2)+(rank>=4?1:0),dmg:Math.round(3+2.5*rank),att:rank>=10?3:rank>=5?2:1}}
+function statLine(rank){const s=stat(rank);return 'rank '+rank+': '+s.hp+' hit points, armour '+s.ac+', +'+s.hit+' to hit, '+s.dmg+' damage'+(s.att>1?', '+s.att+' attacks':'')}
+function diffWord(points,lv,ps){const f=lineOf(FAIRL,lv)*ps,h=lineOf(HARDL,lv)*ps;return points>h?'DEADLY':points>f?'HARD':points<f/2?'EASY':'FAIR'}
+const aan=s=>(/^[aeiou]/i.test(s)?'an ':'a ')+s;
+const BEAST={None:[['goblin','goblins',0,'they run when half are down'],['giant rat','giant rats',0,'a bite festers: no healing from rest tonight unless it is cleaned'],['bandit','bandits',1,'they want coin, not blood'],['cave bear','cave bears',3,'a hit holds on: the target is grabbed'],['skeleton','skeletons',1,'blades do half damage to them'],['giant spider','giant spiders',2,'a hit poisons: 5 more damage, Constitution save for none'],['kobold','kobolds',0,'they fight from behind their traps'],['ooze','oozes',2,'it eats metal: a weapon that hits it is at -1 after'],['wolf','wolves',1,'two on one target strike with advantage'],['cultist','cultists',1,'they will not surrender']],
+ Abandoned:[['giant rat','giant rats',0,'a bite festers'],['bat swarm','bat swarms',1,'torches gutter: the room is dim while they fly'],['squatter','squatters',0,'would rather talk'],['giant spider','giant spiders',2,'a hit poisons: 5 more damage, Constitution save for none'],['ooze','oozes',2,'it eats metal'],['stirge','stirges',0,'a hit clings and drains 2 a round until pulled off']],
+ Undead:[['skeleton','skeletons',1,'blades do half damage to them'],['zombie','zombies',1,'the first blow that would drop one leaves it standing at 1'],['ghoul','ghouls',2,'a hit numbs: Constitution save or lose your next move'],['shadow','shadows',2,'unseen in the dark: it strikes first unless the room is lit'],['wight','wights',4,'a hit takes 5 from your hit point maximum until dawn'],['restless spirit','restless spirits',3,'only fire, silver or a blessing harms it fully'],['crawling claw','crawling claws',0,'they come from under things']],
+ Vermin:[['giant rat','giant rats',0,'a bite festers'],['giant centipede','giant centipedes',1,'a hit poisons: 5 more damage, Constitution save for none'],['giant spider','giant spiders',2,'webs: half speed in its room'],['beetle swarm','beetle swarms',1,'they get inside armour: armour counts 2 less against them'],['giant wasp','giant wasps',1,'they fly: out of reach unless they strike'],['carrion crawler','carrion crawlers',3,'a hit numbs: Constitution save or lose your next turn']],
+ Monstrous:[['goblin','goblins',0,'they run when half are down'],['hobgoblin','hobgoblins',1,'they hold a line: +1 armour side by side'],['orc','orcs',1,'they charge: +2 damage on the first blow'],['bugbear','bugbears',2,'they strike from hiding for double on the first blow'],['ogre','ogres',3,'slow to turn: flankers have advantage'],['gnoll','gnolls',1,'a kill gives one a free move'],['kobold','kobolds',0,'they fight from behind their traps']],
+ Arcane:[['animated armour','suits of animated armour',2,'it does not tire, bleed or bargain'],['flying sword','flying swords',1,'hard to hit: +2 armour'],['mimic','mimics',3,'what touches it sticks'],['failed apprentice','failed apprentices',2,'one spell: a bolt for double damage, once'],['bound elemental','bound elementals',5,'it must obey the last order it was given'],['gargoyle','gargoyles',3,'stone: blades do half damage']],
+ Aquatic:[['giant crab','giant crabs',1,'a hit holds on: the target is grabbed'],['giant octopus','giant octopuses',3,'it pulls the grabbed under'],['lizardfolk','lizardfolk',1,'they will trade, at spear point'],['merrow','merrow',3,'a harpoon and a line: the target is dragged 10 feet'],['water weird','water weirds',4,'it is the water: it cannot leave the pool'],['giant frog','giant frogs',0,'it swallows the small']],
+ Fire:[['fire beetle','fire beetles',0,'they glow: no hiding near them'],['magma mephit','magma mephits',1,'it bursts when it dies: 3 fire to all beside it'],['hell hound','hell hounds',4,'breath: a cone for its damage, Dexterity save for half, once'],['smoke mephit','smoke mephits',1,'smoke: the room is dim while it lives'],['salamander','salamanders',5,'its touch burns: 3 fire to whoever strikes it by hand'],['flame cultist','flame cultists',1,'they will not surrender']],
+ Cold:[['ice mephit','ice mephits',1,'it bursts when it dies: 3 cold to all beside it'],['winter wolf','winter wolves',4,'breath: a cone for its damage, Dexterity save for half, once'],['yeti','yetis',4,'its stare: Constitution save or stand frozen a round'],['frost-rimed skeleton','frost-rimed skeletons',1,'blades do half damage to them'],['white wyrmling','white wyrmlings',3,'breath: a cone of cold for double damage, once']]};
+const WEAK={None:['is hated by its own people','Half its people will not fight for it if shown proof of what it has done.'],Abandoned:['is afraid of the light','Bright light: it fights at -2 to hit.'],Undead:['does not like fire','Fire: fire damage counts double against it.'],Vermin:['will not cross smoke','Smoke: it will not cross it, and loses a round if caught in it.'],Monstrous:['fights badly in bright light','Bright light: it fights at -2 to hit.'],
+ Arcane:['can be stopped by its true name','Its true name, spoken: it loses its next turn. The name is written in the puzzle room.'],Aquatic:['is weak away from the water','On dry floor it has one attack fewer (never less than one) and -2 armour.'],Fire:['hates cold water','A bucket of water: -2 armour for a round, and its fire is out until its next turn.'],Cold:['does not like fire','Fire: fire damage counts double against it.']};
+const WANTS_M=['to be left alone','food','to hold this room, as ordered','to get out past the party','whatever the party is carrying','to finish what they were doing'],BADLY=['flee by the nearest door','ask for terms when half are down','fight on to the last','fall back to the next room and bar the door','scatter, and come back in an hour'];
+const FLOOR=['an overturned table: cover for two','a brazier that can be kicked over (5 fire, and that square burns)','rubble across the middle: half speed','a pit ten feet deep along one wall','two pillars: cover from arrows','a slick of lamp oil: Dexterity DC 12 or fall','a balcony ten feet up, with a ladder','a hanging lamp on a chain: cut it and the room goes dark','a low wall, waist high, across one corner','a grate in the floor: something can be dropped, or reached'];
+const RETURN=['the bodies are gone, and so is anything left on them','any that lived have barred the door from inside (force DC 15)','something smaller is eating what was left','it is as they left it, which is worse','the room has been stripped, and there are fresh tracks out'];
+const HISTORY=['a sword with a name on the blade that somebody in the nearest town will know','a ring that was given as a pledge and never redeemed','a helm with the badge of a company thought lost','a book of accounts in which a great family owes a small one','a cup that a temple has been praying to get back'];
+const RNAMES=['The guardroom','The long hall','The store','The cistern','The kitchen','The sleeping cells','The armoury','The chapel','The workroom','The stable','The cold room','The scriptorium','The well room','The dormitory','The trophy room','The pantry','The wash-house','The lumber room','The records room','The shrine','The barracks','The gallery','The dry store','The tack room','The bone room','The counting room','The still room','The kennels','The map room','The robing room','The lamp room','The cells','The loading bay','The mess','The watch post','The under-hall','The side chapel','The old quarters','The ash room','The steward\'s room','The well head','The stair foot','The flooded room','The painted room','The echoing room','The low room','The round room','The broken room'];
+/* One encounter, measured. want: 'fair' | 'hard' | a number (a share of the FAIR line, for wandering tables).
+   Too many bodies is a slog, so past six of a kind the kind is promoted two ranks (hardened, great, dire, elder) and the count falls;
+   a second, smaller kind fills what is left of the budget. A lone monster in a FAIR fight is never over the party's level + 1
+   (Gandor's sim: one ogre is HARD, not FAIR, for four at level 1). */
+const PROMO=['','hardened ','great ','dire ','elder '];
+function encounter(r,pool,lv,ps,want){const fair=lineOf(FAIRL,lv)*ps,hard=want==='hard',budget=hard?lineOf(HARDL,lv)*ps:(typeof want==='number'?fair*want:fair),cap1=Math.min(10,lv+(hard?2:1));
+  const cands=[];for(const b of pool)for(let st=0;st<PROMO.length;st++){const rk=b[2]+2*st;if(rk>cap1||rk>10)break;const n=Math.floor(budget/COST[rk]);if(n<1)break;if(n>6)continue;cands.push({b,st,rk,n,pts:n*COST[rk]})}
+  let pick=null;if(cands.length){const inBand=cands.filter(c=>hard?c.pts>fair:c.pts>=budget*.7);pick=r.pick(inBand.length?inBand:cands.slice().sort((a,b)=>b.pts-a.pts).slice(0,3))}
+  if(!pick){const b=pool.slice().sort((a,c)=>a[2]-c[2])[0];pick={b,st:0,rk:b[2],n:Math.max(1,Math.min(6,Math.floor(budget/COST[b[2]]))),pts:0};pick.pts=pick.n*COST[pick.rk]}
+  const nm=(c,n)=>n===1?aan(PROMO[c.st]+c.b[0]):n+' '+PROMO[c.st]+c.b[1];let text=cap(nm(pick,pick.n))+' ('+statLine(pick.rk)+(pick.n>1?' each':'')+'; '+pick.b[3]+')',pts=pick.pts,who=cap(nm(pick,pick.n));
+  const rem=budget-pts,fill=pool.filter(b=>b!==pick.b&&b[2]<pick.rk&&COST[b[2]]<=rem).sort((a,c)=>c[2]-a[2])[0];
+  if(fill){const k=Math.min(3,Math.floor(rem/COST[fill[2]]));pts+=k*COST[fill[2]];text+=', with '+(k===1?aan(fill[0]):k+' '+fill[1])+' ('+statLine(fill[2])+(k>1?' each':'')+'; '+fill[3]+')';who+=' and '+(k===1?aan(fill[0]):k+' '+fill[1])}
+  return{b:pick.b,n:pick.n,pts,word:diffWord(pts,lv,ps),who,text}}
+function roomKey(r,rm,o){const lv=Math.max(1,+o.level||1),ps=Math.max(1,+o.party||4),ft=n=>n*5,dirs=['north','south','east','west'];
+  const pool=MOTIF[o.motif]||MOTIF.None,roll=r.int(1,20),k={size:ft(rm.w)+' ft by '+ft(rm.h)+' ft',feature:r.pick(FEAT).replace('%d',r.pick(dirs)),doors:rm.doors.map(d=>({dir:d.dir,type:d.type,to:d.to}))};
+  if(roll<=7)k.what='Empty.';
+  else if(roll<=13){const e=encounter(r,BEAST[o.motif]||BEAST.None,lv,ps,r.chance(.25)?'hard':r.pick([.6,1,1]));
+    k.what='Monster: '+e.text+'. '+e.word+' for '+ps+' at level '+lv+' ('+e.pts+' points).';k.enc=e;k.setup='Battlemap: they start '+r.pick(['at the far wall','around the middle of the room','spread along the '+r.pick(dirs)+' wall','behind cover near the door','in the middle, unaware']) +'; the party enters by the '+(rm.doors[0]?rm.doors[0].dir:'only')+' door.'}
+  else if(roll<=15)k.what='Trap: '+r.pick(TRAPS).replace('%d',r.pick(dirs))+'. Notice DC '+(10+Math.min(8,Math.floor(lv/2))+r.int(0,3))+', disarm DC '+(11+Math.min(8,Math.floor(lv/2))+r.int(0,3))+'.';
+  else if(roll<=18)k.what='Treasure: '+r.pick(LOOT)+', worth about '+(r.int(2,12)*lv*25)+' gp.'+(r.chance(.35)?' Guarded by '+r.pick(pool)+'.':'');
+  else k.what='Special: '+r.pick(SPECIAL)+'.';
+  return k}
+
+// ================================================================ SQUARE GRID: buildings (inns, shrines, temples)
+function building(o){const r=RNG(o.seed),kind=o.btype,big={Small:0,Medium:1,Large:2}[o.bsize];
+  const dims={Inn:[[17,13],[23,17],[29,21]],Shrine:[[9,11],[11,13],[13,15]],Temple:[[19,25],[23,31],[29,37]],Tavern:[[13,11],[17,13],[21,15]],Keep:[[19,19],[23,23],[29,29]],Shop:[[9,9],[11,11],[13,13]]}[kind][big];
+  const W=dims[0]+4,H=dims[1]+4,g=[],rid=[];for(let y=0;y<H;y++){g.push(new Array(W).fill(ROCK));rid.push(new Array(W).fill(0))}
+  const rooms=[],doors=[],stairs=[],items=[];
+  const add=(x,y,w,h,name)=>{const id=rooms.length+1;for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++){g[j][i]=ROOM;rid[j][i]=id}const rm={id,x,y,w,h,name,doors:[]};rooms.push(rm);return rm};
+  const door=(x,y,type,a,b,dir)=>{g[y][x]=DOOR;const d={x,y,type:type||'door',dir:dir||'',to:b?b.id:0};doors.push(d);if(a)a.doors.push(d);if(b)b.doors.push(Object.assign({},d,{to:a?a.id:0}))};
+  const it=(x,y,t)=>items.push({x,y,t});
+  const x0=2,y0=2,w=dims[0],h=dims[1];
+  // split a rectangle into named rooms along one side
+  const strip=(x,y,ww,hh,names,vertical)=>{const out=[],n=names.length;let pos=0;const total=(vertical?hh:ww)-(n-1);
+    names.forEach((nm,i)=>{let len=Math.max(2,Math.floor(total/n)+(i<total%n?1:0));const rm=vertical?add(x,y+pos,ww,len,nm):add(x+pos,y,len,hh,nm);out.push(rm);pos+=len+1});return out};
+  let title,notes=[];
+  if(kind==='Inn'||kind==='Tavern'){const ch=Math.floor(h*(kind==='Inn'?.5:.62));const common=add(x0,y0+h-ch,w,ch,'Common room');
+    const back=strip(x0,y0,w,h-ch-1,kind==='Inn'?['Kitchen','Pantry','Private room','Innkeeper'].slice(0,2+big+1):['Kitchen','Store','Snug'].slice(0,2+Math.min(1,big)),false);
+    back.forEach(b=>door(b.x+Math.floor(b.w/2),b.y+b.h,'door',b,common,'south'));
+    door(x0+Math.floor(w/2),y0+h,'door',common,null,'south');door(x0+w,y0+h-2,'door',common,null,'east');
+    it(common.x+1,common.y+1,'bar');it(common.x+2,common.y+1,'bar');it(common.x+3,common.y+1,'bar');it(common.x+common.w-2,common.y+common.h-2,'hearth');
+    for(let j=common.y+3;j<common.y+common.h-1;j+=3)for(let i=common.x+2;i<common.x+common.w-3;i+=4)it(i,j,'table');
+    back.forEach(b=>{if(b.name==='Kitchen'){it(b.x,b.y,'hearth');it(b.x+1,b.y+b.h-1,'table')}if(b.name==='Pantry'||b.name==='Store'){it(b.x,b.y,'barrel');it(b.x+1,b.y,'barrel');it(b.x,b.y+1,'crate')}if(b.name==='Innkeeper'){it(b.x,b.y,'bed');it(b.x+b.w-1,b.y,'chest')}if(b.name==='Private room'||b.name==='Snug')it(b.x+Math.floor(b.w/2),b.y+Math.floor(b.h/2),'table')});
+    g[common.y][common.x+common.w-1]=STAIR;stairs.push({x:common.x+common.w-1,y:common.y,dir:kind==='Inn'?'up to the rooms':'down to the cellar'});
+    const nm='The '+r.pick(INN_A)+' '+r.pick(INN_B),keeper=person(r);title=o.name||nm;
+    const menu=r.shuffle(['barley stew and black bread','roast fowl with onions','river fish in butter','mutton pie','pease pottage','sharp cheese and apples','honey cakes','smoked eel','a thick brown ale','a pale cider','a spiced red wine','small beer']).slice(0,5);
+    const price={Poor:['2 cp','5 cp','1 sp a night, shared floor'],Common:['5 cp','2 sp','5 sp a night'],Good:['1 sp','8 sp','2 gp a night']}[o.quality||'Common'];
+    const pat=[];for(let i=0;i<4+big;i++)pat.push(person(r)+', '+r.pick(['a carter','a pedlar','a sellsword between jobs','a pilgrim','a local farmer','a river pilot','a tax clerk','a hedge wizard','a gambler','a minstrel','a hunter','a runaway apprentice'])+', '+r.pick(TRAIT));
+    const rum=r.shuffle(['Lights have been seen in the old mill after dark.','The bridge toll doubled and nobody will say who collects it.','A merchant paid in coins nobody recognises.','The well water tastes of iron since the tremor.','Somebody is buying every black cat in the district.','The miller\'s daughter came back from the woods speaking a tongue nobody knows.','A sealed cart went up to the keep at midnight.','The shrine bell rang by itself, twice.']).slice(0,3);
+    notes=[['Keeper',keeper+', '+r.pick(TRAIT)+'.'],['Quality',(o.quality||'Common')+'. A drink '+price[0]+', a meal '+price[1]+(kind==='Inn'?', a bed '+price[2]:'')+'.'],['Menu',menu.join('; ')+'.'],['Patrons tonight',pat.join('; ')+'.'],['Rumours',rum.join(' ')]]}
+  else if(kind==='Shrine'){const hall=add(x0,y0,w,h-3,'Shrine hall'),porch=add(x0+Math.floor(w/2)-1,y0+h-2,3,2,'Porch');door(x0+Math.floor(w/2),y0+h-3,'arch',hall,porch,'south');door(x0+Math.floor(w/2),y0+h,'arch',porch,null,'south');
+    it(hall.x+Math.floor(hall.w/2),hall.y,'altar');it(hall.x,hall.y,'candle');it(hall.x+hall.w-1,hall.y,'candle');for(let j=hall.y+3;j<hall.y+hall.h-1;j+=2){it(hall.x+1,j,'bench');it(hall.x+hall.w-2,j,'bench')}
+    const to=r.pick(['the road and those who walk it','the harvest','the drowned','a saint nobody else remembers','the first frost','lost things','the honest dead','small mercies']);title=o.name||('Shrine of '+cap(to.replace(/^the |^a /,'')));
+    notes=[['Kept by',person(r)+', '+r.pick(TRAIT)+'.'],['Sacred to',cap(to)+'.'],['Custom',r.pick(['Leave a knot of thread and take one.','Nobody speaks above a whisper.','A coin in the bowl, face down.','Travellers wash their hands before the altar.','Bread is left at dusk and gone by dawn.'])],['What is wrong here',r.pick(['The offering bowl has been emptied three nights running.','The candles will not stay lit.','Someone has been sleeping behind the altar.','A new carving has appeared and nobody made it.','Nothing. That is what worries the keeper.'])]]}
+  else if(kind==='Temple'){const aisle=Math.max(2,Math.floor(w/5)),nh=Math.floor(h*.55),sy=y0+4+big;
+    const sanct=add(x0+aisle+1,y0,w-2*aisle-2,sy-y0-1,'Sanctuary'),nave=add(x0+aisle+1,sy,w-2*aisle-2,nh,'Nave');
+    const la=add(x0,sy,aisle,nh,'West aisle'),ra=add(x0+w-aisle,sy,aisle,nh,'East aisle');
+    const ny=sy+nh+1,rest=y0+h-ny,nar=add(x0+aisle+1,ny,w-2*aisle-2,rest,'Narthex');
+    const ves=add(x0,y0,aisle,sy-y0-1,'Vestry'),tre=add(x0+w-aisle,y0,aisle,sy-y0-1,'Treasury');
+    const lc=add(x0,ny,aisle,rest,'Chapel'),rc=add(x0+w-aisle,ny,aisle,rest,'Scriptorium');
+    const mid=x0+Math.floor(w/2);door(mid,sy-1,'arch',sanct,nave,'south');door(mid,ny-1,'arch',nave,nar,'south');door(mid,y0+h,'door',nar,null,'south');
+    for(let j=sy+1;j<sy+nh-1;j+=3){door(x0+aisle,j,'arch',la,nave,'east');door(x0+w-aisle-1,j,'arch',nave,ra,'east')}
+    door(x0+aisle,y0+1,'door',ves,sanct,'east');door(x0+w-aisle-1,y0+1,'locked',sanct,tre,'east');door(x0+aisle,ny+1,'door',lc,nar,'east');door(x0+w-aisle-1,ny+1,'door',nar,rc,'east');
+    it(mid,y0+1,'altar');it(mid-2,y0,'candle');it(mid+2,y0,'candle');for(let j=sy+1;j<sy+nh-1;j+=2){for(let i=nave.x+1;i<mid-1;i++)it(i,j,'bench');for(let i=mid+2;i<nave.x+nave.w-1;i++)it(i,j,'bench')}
+    for(let j=sy+2;j<sy+nh-1;j+=4){it(nave.x,j,'pillar');it(nave.x+nave.w-1,j,'pillar')}
+    it(tre.x,tre.y,'chest');it(tre.x+tre.w-1,tre.y,'chest');it(ves.x,ves.y,'crate');it(rc.x,rc.y,'table');it(lc.x+Math.floor(lc.w/2),lc.y,'altar');
+    g[ves.y+ves.h-1][ves.x]=STAIR;stairs.push({x:ves.x,y:ves.y+ves.h-1,dir:'down to the crypt'});
+    const to=r.pick(['the Dawn','the Deep Tide','the Scales','the Open Hand','the Quiet Road','the Forge','the Green Mother','the Watchful Star']);title=o.name||('Temple of '+to);
+    notes=[['High priest',person(r)+', '+r.pick(TRAIT)+'.'],['Clergy',(3+big*3)+' priests and '+(4+big*6)+' lay servants.'],['Services',r.pick(['Healing for a donation; burials; blessings before a journey.','Sanctuary to any who ask, for three days.','Oaths witnessed and recorded; disputes heard.','Alms at noon; the sick tended in the east aisle.'])],['The relic',r.pick(['A hand of bronze that is warm to the touch.','A book with one page nobody can turn.','A lamp that has not gone out in living memory.','A sealed jar. The clergy disagree about what is in it.'])],['Trouble',r.pick(['The crypt door has been found open twice this month.','Two priests are not speaking, and the congregation has taken sides.','A noble family wants a relative buried here who should not be.','Tithes are missing and the treasurer is ill.'])]]}
+  else if(kind==='Keep'){const t=Math.max(3,Math.floor(w/5));const yard=add(x0+t+1,y0+t+1,w-2*t-2,h-2*t-2,'Courtyard');
+    const names=['North range: great hall','East range: barracks','South range: gatehouse','West range: stables and forge'];
+    const n=add(x0+t+1,y0,w-2*t-2,t,names[0]),e=add(x0+w-t,y0+t+1,t,h-2*t-2,names[1]),s=add(x0+t+1,y0+h-t,w-2*t-2,t,names[2]),wr=add(x0,y0+t+1,t,h-2*t-2,names[3]);
+    [['NW tower',x0,y0],['NE tower',x0+w-t,y0],['SW tower',x0,y0+h-t],['SE tower',x0+w-t,y0+h-t]].forEach(([nm,tx,ty])=>{const tw=add(tx,ty,t,t,nm);g[ty][tx]=STAIR;stairs.push({x:tx,y:ty,dir:'up'})});
+    const mx=x0+Math.floor(w/2),my=y0+Math.floor(h/2);door(mx,y0+t,'door',n,yard,'south');door(x0+w-t-1,my,'door',yard,e,'east');door(mx,y0+h-t-1,'portcullis',yard,s,'south');door(x0+t,my,'door',wr,yard,'east');door(mx,y0+h,'portcullis',s,null,'south');
+    it(mx,my,'well');it(n.x+1,n.y+1,'table');it(n.x+n.w-2,n.y,'hearth');it(e.x,e.y,'bed');it(e.x,e.y+2,'bed');it(wr.x,wr.y+wr.h-1,'hearth');it(wr.x,wr.y,'crate');
+    title=o.name||(pname(r)+' Keep');notes=[['Castellan',person(r)+', '+r.pick(TRAIT)+'.'],['Garrison',(8+big*10)+' soldiers, '+(2+big)+' sergeants.'],['Stores','Food for '+(2+big*2)+' months; the well is '+r.pick(['sweet','brackish','low this year'])+'.'],['Weakness',r.pick(['The postern is older than the wall and everyone knows it.','The west tower is cracked from the footing up.','Half the garrison has not been paid.','The castellan trusts the wrong sergeant.'])]]}
+  else{const shop=add(x0,y0+Math.floor(h/2),w,h-Math.floor(h/2),'Shop floor'),bk=strip(x0,y0,w,Math.floor(h/2)-1,['Workroom','Store'],false);bk.forEach(b=>door(b.x+Math.floor(b.w/2),b.y+b.h,'door',b,shop,'south'));door(x0+Math.floor(w/2),y0+h,'door',shop,null,'south');
+    it(shop.x+1,shop.y+1,'bar');it(shop.x+2,shop.y+1,'bar');it(bk[0].x,bk[0].y,'table');it(bk[1].x,bk[1].y,'crate');it(bk[1].x+1,bk[1].y,'barrel');
+    const trade=r.pick(['Chandler','Apothecary','Smith','Fletcher','Bookbinder','Jeweller','Tailor','Cartwright']);title=o.name||(person(r).split(' ')[1]+"'s, "+trade);
+    notes=[['Owner',person(r)+', '+r.pick(TRAIT)+'.'],['Sells',cap(trade.toLowerCase())+"'s goods; "+r.pick(['one thing under the counter','credit for locals only','nothing after dark','a discount for news from the road'])+'.']]}
+  for(const rm of rooms)rm.key={size:(rm.w*5)+' ft by '+(rm.h*5)+' ft',doors:rm.doors.map(d=>({dir:d.dir,type:d.type,to:d.to})),what:''};
+  return{kind:'building',btype:kind,name:title,W,H,g,rid,rooms,doors,stairs,ways:[],items,notes,opts:o}}
+
+// ---------------------------------------------------------------- drawing: square maps
+// ---------------------------------------------------------------- Inked (Dexter 12-07): paper, hatching round the rooms, walls drawn by hand
+function inkRng(seed){let s=7;for(const ch of String(seed))s=(Math.imul(s,31)+ch.charCodeAt(0))>>>0;s=s||7;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+function inkPaper(c,w,h,r){c.fillStyle='#e6d6ab';c.fillRect(0,0,w,h);
+  for(let i=0;i<Math.round(w*h/5200);i++){const x=r()*w,y=r()*h,rad=30+r()*110,g=c.createRadialGradient(x,y,0,x,y,rad),d=r()<.5;   // mottling: darker and lighter clouds
+    g.addColorStop(0,d?'rgba(150,112,58,.10)':'rgba(255,248,222,.16)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-rad,y-rad,rad*2,rad*2)}
+  c.strokeStyle='rgba(120,90,50,.10)';c.lineWidth=1;for(let i=0;i<Math.round(w*h/2600);i++){const x=r()*w,y=r()*h,a=r()*6.28,l=4+r()*14;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke()}   // fibres
+  for(const[x0,y0,x1,y1]of[[0,0,0,h*.09],[0,h,0,h*.91],[0,0,w*.06,0],[w,0,w*.94,0]]){const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(92,60,22,.38)');g.addColorStop(1,'rgba(92,60,22,0)');c.fillStyle=g;c.fillRect(0,0,w,h)}   // the edges are browned
+  for(let i=0;i<3;i++){const x=r()*w,y=r()*h,rad=18+r()*40;c.strokeStyle='rgba(110,74,30,.10)';c.lineWidth=2+r()*3;c.beginPath();c.arc(x,y,rad,0,7);c.stroke()}}   // a ring or two where a mug stood
+function inkLine(c,x1,y1,x2,y2,r,amp){const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,n=Math.max(2,Math.round(l/14));c.beginPath();c.moveTo(x1+nx*(r()-.5)*amp,y1+ny*(r()-.5)*amp);
+  for(let i=1;i<=n;i++){const t=i/n,j=(r()-.5)*amp*2;c.lineTo(x1+dx*t+nx*j,y1+dy*t+ny*j)}c.stroke()}
+function inkHatch(c,px,py,cell,r,ink){const k=Math.max(1,Math.round(cell/30));if(k>1){const sc=cell/k;for(let j=0;j<k;j++)for(let i=0;i<k;i++)inkHatch(c,px+i*sc,py+j*sc,sc,r,ink);return}   // at table scale a square is many small clumps, not one big one
+  const a=[.6,-.6,1.2,-1.2,.2][Math.floor(r()*5)]+(r()-.5)*.3,n=4+Math.floor(r()*3),cx=px+cell/2+(r()-.5)*cell*.3,cy=py+cell/2+(r()-.5)*cell*.3,ca=Math.cos(a),sa=Math.sin(a),L=cell*(.42+r()*.2);
+  c.strokeStyle=ink;c.lineWidth=Math.max(1,cell/18);c.lineCap='round';for(let i=0;i<n;i++){const o=(i-(n-1)/2)*cell*.17,l=L*(.75+r()*.4);c.beginPath();c.moveTo(cx-sa*o-ca*l,cy+ca*o-sa*l);c.lineTo(cx-sa*o+ca*l,cy+ca*o+sa*l);c.stroke()}}
+function inkCompass(c,x,y,R,ink){c.save();c.translate(x,y);c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=1.2;c.beginPath();c.arc(0,0,R*.62,0,7);c.stroke();
+  for(let i=0;i<8;i++){const a=i*Math.PI/4,l=i%2?R*.5:R;c.beginPath();c.moveTo(Math.sin(a)*l,-Math.cos(a)*l);c.lineTo(Math.sin(a+.32)*R*.2,-Math.cos(a+.32)*R*.2);c.lineTo(0,0);c.closePath();i%2?c.stroke():c.fill();
+    c.beginPath();c.moveTo(Math.sin(a)*l,-Math.cos(a)*l);c.lineTo(Math.sin(a-.32)*R*.2,-Math.cos(a-.32)*R*.2);c.lineTo(0,0);c.closePath();c.stroke()}
+  c.font='bold '+Math.round(R*.5)+'px Georgia';c.textAlign='center';c.textBaseline='alphabetic';c.fillText('N',0,-R-3);c.restore();c.textAlign='left'}
+// Inked, part two (Dexter 12-07): furniture and doors drawn as things; a building stands in a yard, not in rock
+function inkOutside(m){const W=m.W,H=m.H,out=new Set(),st=[[-1,-1]],rock=(x,y)=>!(m.g[y]&&m.g[y][x]!==undefined)||m.g[y][x]===ROCK;   // rock joined to the map's edge is the open air
+  while(st.length){const[x,y]=st.pop(),k=x+','+y;if(x<-1||y<-1||x>W||y>H||out.has(k)||!rock(x,y))continue;out.add(k);st.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}return out}
+function inkTuft(c,px,py,cell,r){const n=1+Math.floor(r()*2);c.strokeStyle='rgba(74,96,44,.55)';c.lineWidth=Math.max(1,cell/22);c.lineCap='round';
+  for(let i=0;i<n;i++){const x=px+cell*(.15+r()*.7),y=py+cell*(.25+r()*.6),h=cell*(.12+r()*.1);for(const d of[-.45,0,.45]){c.beginPath();c.moveTo(x,y);c.lineTo(x+d*h,y-h*(1-Math.abs(d)*.4));c.stroke()}}}
+function inkItem(c,f,px,py,u,st,r){const ink=st.ink,wood='#b8875a',woodD='#8f6238',stone='#b9b2a4',lw=Math.max(1,u/18);c.lineWidth=lw;c.strokeStyle=ink;c.lineJoin='round';
+  const box=(a,b,w,h,fill)=>{c.fillStyle=fill;c.fillRect(px+a*u,py+b*u,w*u,h*u);c.strokeRect(px+a*u,py+b*u,w*u,h*u)},disc=(a,b,rad,fill)=>{c.beginPath();c.arc(px+a*u,py+b*u,rad*u,0,7);if(fill){c.fillStyle=fill;c.fill()}c.stroke()},
+    seg=(a,b,a2,b2)=>{c.beginPath();c.moveTo(px+a*u,py+b*u);c.lineTo(px+a2*u,py+b2*u);c.stroke()},shade=(a,b,w,h)=>{c.fillStyle='rgba(60,40,18,.22)';c.fillRect(px+(a+.05)*u,py+(b+.07)*u,w*u,h*u)};
+  if(f.t==='table'){shade(.12,.2,.76,.6);disc(.06,.5,.09,woodD);disc(.94,.5,.09,woodD);box(.12,.2,.76,.6,wood);c.lineWidth=lw*.6;c.strokeStyle='rgba(70,44,20,.55)';seg(.12,.4,.88,.4);seg(.12,.6,.88,.6);return 1}
+  if(f.t==='bar'){shade(0,.28,1,.44);box(0,.28,1,.44,woodD);c.lineWidth=lw*.6;c.strokeStyle='rgba(40,24,10,.6)';seg(0,.42,1,.42);seg(0,.58,1,.58);return 1}
+  if(f.t==='bed'){shade(.15,.06,.7,.88);box(.15,.06,.7,.88,woodD);box(.19,.3,.62,.6,['#8a3b34','#3f5f86','#5d7a45','#7a5a8c'][Math.floor(r()*4)]);box(.24,.1,.52,.17,'#efe6d0');return 1}
+  if(f.t==='bench'){shade(.06,.34,.88,.3);box(.06,.34,.88,.3,wood);c.lineWidth=lw*.6;seg(.06,.49,.94,.49);return 1}
+  if(f.t==='altar'){shade(.05,.22,.9,.56);box(.05,.22,.9,.56,stone);box(.36,.22,.28,.56,'#8a2f2a');disc(.18,.5,.05,'#e8c15a');disc(.82,.5,.05,'#e8c15a');return 1}
+  if(f.t==='pillar'){c.fillStyle='rgba(60,40,18,.25)';c.beginPath();c.arc(px+.56*u,py+.58*u,.32*u,0,7);c.fill();disc(.5,.5,.32,stone);c.lineWidth=lw*.6;disc(.5,.5,.2,null);return 1}
+  if(f.t==='barrel'){c.fillStyle='rgba(60,40,18,.25)';c.beginPath();c.arc(px+.55*u,py+.57*u,.3*u,0,7);c.fill();disc(.5,.5,.3,wood);c.lineWidth=lw*.6;disc(.5,.5,.2,null);seg(.5,.2,.5,.8);seg(.32,.27,.32,.73);seg(.68,.27,.68,.73);return 1}
+  if(f.t==='well'){disc(.5,.5,.44,stone);for(let i=0;i<8;i++){const a=i*Math.PI/4;seg(.5+Math.cos(a)*.27,.5+Math.sin(a)*.27,.5+Math.cos(a)*.44,.5+Math.sin(a)*.44)}disc(.5,.5,.27,st.water);c.lineWidth=lw*.5;c.strokeStyle='rgba(255,255,255,.7)';c.beginPath();c.arc(px+.5*u,py+.5*u,.14*u,.3,2);c.stroke();return 1}
+  if(f.t==='chest'){shade(.18,.26,.64,.48);box(.18,.26,.64,.48,wood);seg(.18,.44,.82,.44);c.fillStyle='#6f6a62';c.fillRect(px+.28*u,py+.26*u,.07*u,.48*u);c.fillRect(px+.65*u,py+.26*u,.07*u,.48*u);disc(.5,.46,.045,'#e8c15a');return 1}
+  if(f.t==='crate'){shade(.2,.26,.6,.48);box(.2,.26,.6,.48,wood);c.lineWidth=lw*.7;seg(.2,.26,.8,.74);seg(.8,.26,.2,.74);return 1}
+  if(f.t==='hearth'){box(.03,.03,.94,.46,stone);box(.2,.14,.6,.35,'#2a1c12');const g=c.createRadialGradient(px+.5*u,py+.36*u,0,px+.5*u,py+.36*u,.75*u);g.addColorStop(0,'rgba(255,150,50,.55)');g.addColorStop(1,'rgba(255,150,50,0)');c.fillStyle=g;c.fillRect(px-.3*u,py-.1*u,1.6*u,1.3*u);
+    for(const[a,b]of[[.4,.36],[.52,.3],[.6,.38]]){c.fillStyle='#ff8a2a';c.beginPath();c.arc(px+a*u,py+b*u,.06*u,0,7);c.fill()}return 1}
+  if(f.t==='candle'){const g=c.createRadialGradient(px+.5*u,py+.5*u,0,px+.5*u,py+.5*u,.9*u);g.addColorStop(0,'rgba(255,214,110,.45)');g.addColorStop(1,'rgba(255,214,110,0)');c.fillStyle=g;c.fillRect(px-.4*u,py-.4*u,1.8*u,1.8*u);disc(.5,.5,.08,'#f2e6c4');c.fillStyle='#ffb84a';c.beginPath();c.arc(px+.5*u,py+.5*u,.035*u,0,7);c.fill();return 1}
+  return 0}
+function inkDoor(c,cx,cy,l,t,horiz,st){const wood='#a8763f';c.strokeStyle=st.ink;c.lineWidth=Math.max(1.2,l/7);c.fillStyle=wood;       // a leaf in its frame, and the arc it swings through
+  c.beginPath();if(horiz)c.rect(cx-l,cy-t*.55,l*2,t*1.1);else c.rect(cx-t*.55,cy-l,t*1.1,l*2);c.fill();c.stroke();
+  c.lineWidth=Math.max(.8,l/14);c.setLineDash([l*.22,l*.2]);c.beginPath();if(horiz)c.arc(cx-l,cy,l*2,0,Math.PI/2);else c.arc(cx,cy-l,l*2,Math.PI/2,Math.PI);c.stroke();c.setLineDash([]);
+  c.fillStyle=st.ink;c.beginPath();c.arc(horiz?cx-l:cx,horiz?cy:cy-l,Math.max(1.2,l/7),0,7);c.fill()}
+function drawSquare(m,cv,cell,o){o=o||{};const st=STY[m.opts.style]||STY.Classic,c=cv.getContext('2d'),W=m.W,H=m.H,pad=o.pad===undefined?cell:o.pad;
+  const x0=o.x0||0,y0=o.y0||0,w=o.w||W,h=o.h||H;cv.width=w*cell+pad*2;const ink=st.inked?inkRng((m.opts.seed||m.name||1)+'|'+x0+'|'+y0+'|'+cell):null,foot=(st.inked&&o.scale!==false)?56:0;cv.height=h*cell+pad*2+(o.title===false?0:34)+foot;const oy=pad+(o.title===false?0:34),ox=pad;
+  c.fillStyle=st.rock;c.fillRect(0,0,cv.width,cv.height);if(st.inked)inkPaper(c,cv.width,cv.height,ink);
+  if(o.title!==false){c.fillStyle=st.rock==='#000'?'#fff':st.ink;c.font=(st.inked?'italic ':'')+'bold 22px Georgia';c.textBaseline='top';const ttl=m.name+(o.sub?'  -  '+o.sub:'');c.fillText(ttl,ox+(st.inked?10:0),8);
+    if(st.inked){const tw=c.measureText(ttl).width;c.strokeStyle=st.ink;c.lineWidth=1.6;inkLine(c,ox,36,ox+tw+20,36,ink,1.5);c.lineWidth=.8;inkLine(c,ox+6,40,ox+tw+14,40,ink,1.2);c.beginPath();c.arc(ox+2,22,3,0,7);c.fill();c.beginPath();c.arc(ox+tw+18,22,3,0,7);c.fill()}}
+  if(st.hatch){c.strokeStyle=st.grid;c.globalAlpha=.55;c.lineWidth=1;for(let i=-cv.height;i<cv.width;i+=7){c.beginPath();c.moveTo(i,oy-2);c.lineTo(i+cv.height,oy+cv.height);c.stroke()}c.globalAlpha=1}
+  const at=(x,y)=>(m.g[y]&&m.g[y][x]!==undefined)?m.g[y][x]:ROCK,P=(x,y)=>[ox+(x-x0)*cell,oy+(y-y0)*cell];
+  if(st.inked){const near=(x,y,d)=>{for(let j=-d;j<=d;j++)for(let i=-d;i<=d;i++)if(at(x+i,y+j)!==ROCK)return true;return false};
+    const yard=m.kind==='building'?inkOutside(m):null;
+    for(let y=y0-1;y<=y0+h;y++)for(let x=x0-1;x<=x0+w;x++){if(at(x,y)!==ROCK)continue;const[px,py]=P(x,y);
+      if(yard){if(yard.has(x+','+y)){{const d=near(x,y,1)?.20:near(x,y,2)?.13:near(x,y,3)?.07:0;if(d){c.fillStyle='rgba(120,146,72,'+d+')';c.fillRect(px,py,cell,cell)}}if(ink()<(near(x,y,3)?.7:.3))inkTuft(c,px,py,cell,ink)}       // open air: a wash of green by the walls, tufts of grass
+        else{c.fillStyle='rgba(43,29,16,.78)';c.fillRect(px,py,cell,cell)}continue}                                                                                              // rock shut in between rooms is a wall's thickness
+      if(near(x,y,1)){inkHatch(c,px,py,cell,ink,'rgba(43,29,16,.62)');if(ink()<.5)inkHatch(c,px,py,cell,ink,'rgba(43,29,16,.45)')}else if(near(x,y,2)&&ink()<.55)inkHatch(c,px,py,cell,ink,'rgba(43,29,16,.4)')}
+    if(yard)for(const d of m.doors){const v={north:[0,-1],south:[0,1],east:[1,0],west:[-1,0]}[d.dir];if(!v)continue;for(const sgn of[1,-1]){if(!yard.has((d.x+v[0]*sgn)+','+(d.y+v[1]*sgn)))continue;                 // a door to the yard: stepping stones lead away from it
+        for(let k=1;k<=3;k++){const[px,py]=P(d.x+v[0]*sgn*k,d.y+v[1]*sgn*k);for(let q=0;q<3;q++){c.fillStyle='rgba(150,140,120,.85)';c.strokeStyle='rgba(43,29,16,.5)';c.lineWidth=1;c.beginPath();c.ellipse(px+cell*(v[0]?(.2+q*.3):(.3+ink()*.4)),py+cell*(v[0]?(.3+ink()*.4):(.2+q*.3)),cell*.15,cell*.1,ink()*3,0,7);c.fill();c.stroke()}}}}}
+  for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){const t=at(x,y);if(t===ROCK)continue;const[px,py]=P(x,y);c.fillStyle=st.floor;c.fillRect(px,py,cell,cell);
+    if(st.inked){if(at(x,y-1)===ROCK){const g=c.createLinearGradient(0,py,0,py+cell*.45);g.addColorStop(0,'rgba(70,46,18,.30)');g.addColorStop(1,'rgba(70,46,18,0)');c.fillStyle=g;c.fillRect(px,py,cell,cell*.45)}
+      if(at(x-1,y)===ROCK){const g=c.createLinearGradient(px,0,px+cell*.45,0);g.addColorStop(0,'rgba(70,46,18,.26)');g.addColorStop(1,'rgba(70,46,18,0)');c.fillStyle=g;c.fillRect(px,py,cell*.45,cell)}
+      if(m.opts.grid!=='None'){c.strokeStyle='rgba(120,96,58,.55)';c.lineWidth=1;c.beginPath();if(at(x,y-1)!==ROCK){c.moveTo(px+cell*.14,py+.5);c.lineTo(px+cell*.86,py+.5)}if(at(x-1,y)!==ROCK){c.moveTo(px+.5,py+cell*.14);c.lineTo(px+.5,py+cell*.86)}c.stroke()}   // flag joints, broken at the corners
+      if(ink()<.07){c.strokeStyle='rgba(90,66,34,.5)';c.lineWidth=1;inkLine(c,px+cell*(.2+ink()*.3),py+cell*(.2+ink()*.3),px+cell*(.5+ink()*.4),py+cell*(.5+ink()*.4),ink,cell*.12)}}                                                   // a crack here and there
+    else if(m.opts.grid!=='None'){c.strokeStyle=st.grid;c.lineWidth=1;c.strokeRect(px+.5,py+.5,cell,cell)}}
+  // walls: a heavy line wherever floor meets rock
+  c.strokeStyle=st.wall;c.lineWidth=Math.max(2,cell/7);c.lineCap='square';
+  for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){if(at(x,y)===ROCK)continue;const[px,py]=P(x,y);c.beginPath();
+    if(st.inked){c.lineCap='round';const A=Math.min(cell/9,3.4);for(const[q,x1,y1,x2,y2]of[[at(x,y-1),px,py,px+cell,py],[at(x,y+1),px,py+cell,px+cell,py+cell],[at(x-1,y),px,py,px,py+cell],[at(x+1,y),px+cell,py,px+cell,py+cell]])
+        if(q===ROCK){c.lineWidth=Math.min(8,Math.max(2.4,cell/6));inkLine(c,x1,y1,x2,y2,ink,A);c.lineWidth=Math.min(2.6,Math.max(1,cell/14));inkLine(c,x1,y1,x2,y2,ink,A*2.2)}continue}
+    if(at(x,y-1)===ROCK){c.moveTo(px,py);c.lineTo(px+cell,py)}if(at(x,y+1)===ROCK){c.moveTo(px,py+cell);c.lineTo(px+cell,py+cell)}
+    if(at(x-1,y)===ROCK){c.moveTo(px,py);c.lineTo(px,py+cell)}if(at(x+1,y)===ROCK){c.moveTo(px+cell,py);c.lineTo(px+cell,py+cell)}c.stroke()}
+  // doors
+  for(const d of m.doors){if(d.x<x0||d.y<y0||d.x>=x0+w||d.y>=y0+h)continue;if(o.clean&&d.type==='secret'){const[px,py]=P(d.x,d.y);c.fillStyle=st.rock;c.fillRect(px-1,py-1,cell+2,cell+2);
+      c.strokeStyle=st.wall;c.beginPath();const vert=at(d.x,d.y-1)!==ROCK||at(d.x,d.y+1)!==ROCK;continue}
+    const[px,py]=P(d.x,d.y),horiz=at(d.x-1,d.y)===ROCK&&at(d.x+1,d.y)===ROCK,cx=px+cell/2,cy=py+cell/2,l=cell*.34,t=cell*.16;
+    c.fillStyle=st.floor;c.strokeStyle=st.door;c.lineWidth=Math.max(1.5,cell/12);
+    const box=()=>{c.beginPath();if(horiz)c.rect(cx-l,cy-t,l*2,t*2);else c.rect(cx-t,cy-l,t*2,l*2);c.fill();c.stroke()};
+    if(d.type==='arch'){c.beginPath();if(horiz){c.moveTo(px,cy-t*1.6);c.lineTo(px,cy+t*1.6);c.moveTo(px+cell,cy-t*1.6);c.lineTo(px+cell,cy+t*1.6)}else{c.moveTo(cx-t*1.6,py);c.lineTo(cx+t*1.6,py);c.moveTo(cx-t*1.6,py+cell);c.lineTo(cx+t*1.6,py+cell)}c.stroke()}
+    else if(d.type==='portcullis'){c.fillStyle=st.door;for(let i=-2;i<=2;i++){c.beginPath();c.arc(horiz?cx+i*cell*.18:cx,horiz?cy:cy+i*cell*.18,cell*.06,0,7);c.fill()}}
+    else if(d.type==='secret'){c.fillStyle=st.door;c.font='bold '+Math.round(cell*.8)+'px Georgia';c.textAlign='center';c.textBaseline='middle';c.fillText('S',cx,cy+1);c.textAlign='left'}
+    else{if(st.inked)inkDoor(c,cx,cy,l,t,horiz,st);else box();if(d.type==='locked'){c.fillStyle=st.door;c.beginPath();c.arc(cx,cy,cell*.08,0,7);c.fill()}if(d.type==='trapped'){c.beginPath();c.moveTo(cx-t,cy-t);c.lineTo(cx+t,cy+t);c.moveTo(cx+t,cy-t);c.lineTo(cx-t,cy+t);c.stroke()}}}
+  // stairs
+  for(const s of m.stairs){if(s.x<x0||s.y<y0||s.x>=x0+w||s.y>=y0+h)continue;const[px,py]=P(s.x,s.y);c.strokeStyle=st.ink;c.lineWidth=1.2;for(let i=1;i<5;i++){const yy=py+i*cell/5,inset=/up/.test(s.dir)?0:(i*cell/14);c.beginPath();c.moveTo(px+2+inset,yy);c.lineTo(px+cell-2-inset,yy);c.stroke()}}
+  // furniture
+  for(const f of (m.items||[])){if(f.x<x0||f.y<y0||f.x>=x0+w||f.y>=y0+h)continue;const[px,py]=P(f.x,f.y),u=cell;c.strokeStyle=st.ink;c.fillStyle=st.ink;c.lineWidth=Math.max(1,u/16);if(st.inked&&inkItem(c,f,px,py,u,st,ink))continue;
+    const rr=(a,b,ww,hh,fill)=>{c.beginPath();c.rect(px+a*u,py+b*u,ww*u,hh*u);fill?c.fill():c.stroke()};
+    if(f.t==='table'){rr(.12,.22,.76,.56);rr(.02,.36,.08,.28,1);rr(.9,.36,.08,.28,1)}else if(f.t==='bar'){c.globalAlpha=.75;rr(0,.3,1,.4,1);c.globalAlpha=1}
+    else if(f.t==='bed'){rr(.15,.08,.7,.84);rr(.15,.08,.7,.24,1)}else if(f.t==='bench')rr(.08,.34,.84,.3)
+    else if(f.t==='altar'){rr(.05,.25,.9,.5);c.beginPath();c.moveTo(px+u*.5,py+u*.3);c.lineTo(px+u*.5,py+u*.7);c.moveTo(px+u*.35,py+u*.42);c.lineTo(px+u*.65,py+u*.42);c.stroke()}
+    else if(f.t==='pillar'||f.t==='barrel'||f.t==='well'){c.beginPath();c.arc(px+u/2,py+u/2,u*(f.t==='well'?.42:.3),0,7);f.t==='pillar'?c.fill():c.stroke();if(f.t==='well'){c.beginPath();c.arc(px+u/2,py+u/2,u*.24,0,7);c.fillStyle=st.water;c.fill()}}
+    else if(f.t==='chest'||f.t==='crate'){rr(.2,.28,.6,.44);if(f.t==='chest'){c.beginPath();c.moveTo(px+u*.2,py+u*.45);c.lineTo(px+u*.8,py+u*.45);c.stroke()}else{c.beginPath();c.moveTo(px+u*.2,py+u*.28);c.lineTo(px+u*.8,py+u*.72);c.stroke()}}
+    else if(f.t==='hearth'){rr(.05,.05,.9,.4,1);c.fillStyle='#d9682a';c.beginPath();c.arc(px+u/2,py+u*.3,u*.14,0,7);c.fill()}
+    else if(f.t==='candle'){c.beginPath();c.arc(px+u/2,py+u/2,u*.1,0,7);c.fillStyle='#e0b45a';c.fill()}}
+  // labels
+  if(!o.clean){c.fillStyle=st.ink;c.textAlign='center';c.textBaseline='middle';
+    for(const rm of m.rooms){if(rm.x+rm.w<=x0||rm.y+rm.h<=y0||rm.x>=x0+w||rm.y>=y0+h)continue;const[px,py]=P(rm.x+rm.w/2,rm.y+rm.h/2);
+      c.font='bold '+Math.round(Math.max(11,cell*.72))+'px Georgia';const tw=c.measureText(String(rm.id)).width;c.fillStyle=st.floor;c.globalAlpha=.8;c.fillRect(px-tw/2-2,py-cell*.42,tw+4,cell*.84);c.globalAlpha=1;c.fillStyle=st.ink;c.fillText(String(rm.id),px,py+1)}
+    c.textAlign='left'}
+  if(o.scale!==false){c.fillStyle=st.rock==='#000'?'#fff':st.ink;c.font='12px Georgia';c.textBaseline='alphabetic';c.fillText('1 square = 5 feet'+(m.opts.seed?'   seed: '+m.opts.seed:''),ox,cv.height-6);
+    if(st.inked){const by=cv.height-34,bw=Math.min(cell,30);c.strokeStyle=st.ink;c.lineWidth=1.2;for(let i=0;i<4;i++){c.fillStyle=i%2?st.floor:st.ink;c.fillRect(ox+i*bw,by,bw,7);c.strokeRect(ox+i*bw+.5,by+.5,bw,7)}   // a bar of four squares
+      inkCompass(c,cv.width-pad-30,cv.height-30,20,st.ink)}}}
+
+// ================================================================ HEX GRID: the world and its towns
+const SQ3=Math.sqrt(3);
+function noise(r,W,H,oct){const base=[];for(let o=0;o<oct;o++){const s=3*Math.pow(2,o),gr=[];for(let j=0;j<=s+1;j++){gr.push([]);for(let i=0;i<=s+1;i++)gr[j].push(r())}base.push({s,gr})}
+  const sm=t=>t*t*(3-2*t);return(x,y)=>{let v=0,amp=1,tot=0;for(const{s,gr}of base){const fx=x/W*s,fy=y/H*s,ix=Math.floor(fx),iy=Math.floor(fy),tx=sm(fx-ix),ty=sm(fy-iy);
+      const a=gr[iy][ix],b=gr[iy][ix+1],cc=gr[iy+1][ix],d=gr[iy+1][ix+1];v+=amp*((a*(1-tx)+b*tx)*(1-ty)+(cc*(1-tx)+d*tx)*ty);tot+=amp;amp*=.5}return v/tot}}
+const hexN=(q,rw)=>{const o=q&1;return[[q,rw-1],[q,rw+1],[q-1,rw-1+o],[q-1,rw+o],[q+1,rw-1+o],[q+1,rw+o]]};   // flat-topped, odd columns shoved down
+const TERR={deep:'#2f5f8a',sea:'#4a86b4',shallows:'#7fb4d2',ice:'#eef3f6',tundra:'#c9d3c7',plains:'#b9cf83',grass:'#9cc267',forest:'#5f9a52',jungle:'#3f8048',hills:'#b3a86b',mountains:'#9a8f86',peaks:'#e9e6e0',desert:'#e6d49a',swamp:'#7c9a73',beach:'#ead9a6'};
+const ANT={deep:'#c8b98f',sea:'#d3c59b',shallows:'#decfa6',ice:'#f2ead2',tundra:'#e3d6b0',plains:'#e9dbb0',grass:'#e4d5a6',forest:'#d6c690',jungle:'#cdbd84',hills:'#dbc998',mountains:'#cdb98a',peaks:'#efe5c8',desert:'#eedfb2',swamp:'#d0c08c',beach:'#efe2b8'};
+function world(o){const r=RNG(o.seed),[W,H]={Small:[26,18],Medium:[38,26],Large:[52,36]}[o.wsize],n1=noise(r,W,H,5),n2=noise(r,W,H,4),n3=noise(r,W,H,3);
+  const hx=[],all=[];for(let q=0;q<W;q++){hx.push([]);for(let rw=0;rw<H;rw++){const ex=Math.min(q,W-1-q)/(W/2),ey=Math.min(rw,H-1-rw)/(H/2),edge=Math.min(1,Math.min(ex,ey)*2.2);
+      const e=n1(q+.5,rw+.5)*(.55+.45*edge)-(1-edge)*.18;const c={q,r:rw,e,m:n2(q+.5,rw+.5),t:1-Math.abs(rw/(H-1)-.5)*2+(n3(q,rw)-.5)*.3};hx[q].push(c);all.push(c)}}
+  const sorted=all.map(c=>c.e).sort((a,b)=>a-b),sea=sorted[Math.floor(sorted.length*Math.min(.9,Math.max(.05,o.water/100)))],top=sorted[sorted.length-1];
+  const iceT=o.ice/100*.9;
+  for(const c of all){const h=(c.e-sea)/(top-sea);c.h=h;if(c.e<sea){c.terr=c.t<iceT*.8?'ice':(c.e<sea-.07?'deep':(c.e<sea-.02?'sea':'shallows'));c.water=true}
+    else if(c.t<iceT)c.terr=h>.55?'peaks':(c.t<iceT*.6?'ice':'tundra');else if(h>.72)c.terr='peaks';else if(h>.52)c.terr='mountains';else if(h>.36)c.terr='hills';
+    else if(c.t>.78&&c.m<.42)c.terr='desert';else if(c.m>.66&&h<.12)c.terr='swamp';else if(c.m>.56)c.terr=c.t>.8?'jungle':'forest';else c.terr=c.m>.45?'grass':'plains'}
+  const get=(q,rw)=>hx[q]&&hx[q][rw];
+  for(const c of all)if(!c.water&&c.h<.06&&hexN(c.q,c.r).some(([a,b])=>{const n=get(a,b);return n&&n.water})&&c.terr!=='ice'&&c.terr!=='swamp')c.terr='beach';
+  // rivers: from the heights, always downhill, to the sea
+  const rivers=[];if(o.rivers!=='No'){const srcs=r.shuffle(all.filter(c=>!c.water&&c.h>.45)).slice(0,{Yes:Math.round(W/5),Many:Math.round(W/2.2)}[o.rivers]);
+    for(const s of srcs){const path=[s];let cur=s,guard=0;while(!cur.water&&guard++<80){const ns=hexN(cur.q,cur.r).map(([a,b])=>get(a,b)).filter(Boolean).sort((a,b)=>a.e-b.e);const nx=ns.find(n=>!path.includes(n));if(!nx||nx.e>cur.e+.03)break;path.push(nx);cur=nx;if(cur.river)break}
+      if(path.length>3&&(cur.water||cur.river)){path.forEach(p=>{if(!p.water)p.river=true});rivers.push(path)}}}
+  // places: cities by water and on good land, castles in the hills, ruins anywhere lonely
+  const places=[],far=(c,d)=>places.every(p=>Math.abs(p.q-c.q)+Math.abs(p.r-c.r)>d),dens={No:0,Yes:1,Many:2}[o.places];
+  const score=c=>(c.river?3:0)+(hexN(c.q,c.r).some(([a,b])=>{const n=get(a,b);return n&&n.water})?2:0)+({plains:2,grass:2,forest:1,hills:1,beach:1}[c.terr]||-5)+r()*2;
+  const land=all.filter(c=>!c.water&&c.q>0&&c.r>0&&c.q<W-1&&c.r<H-1);
+  const place=(kind,list,n,d)=>{for(const c of list){if(places.filter(p=>p.kind===kind).length>=n)break;if(far(c,d)){c.place=kind;places.push({kind,q:c.q,r:c.r,name:pname(r)+(kind==='castle'?' '+r.pick(['Keep','Hold','Castle','Watch']):kind==='ruin'?' '+r.pick(['Ruins','Barrow','Stones','Tower']):'')})}}};
+  if(dens){place('city',land.slice().sort((a,b)=>score(b)-score(a)),Math.round(W/9*dens),5);place('town',r.shuffle(land.filter(c=>score(c)>1)),Math.round(W/4*dens),3);
+    place('castle',r.shuffle(land.filter(c=>c.terr==='hills'||c.terr==='mountains')),Math.round(W/8*dens),4);place('ruin',r.shuffle(land.filter(c=>!c.river)),Math.round(W/7*dens),4)}
+  // roads between the cities and towns: cheapest way across the hexes
+  const cost={plains:1,grass:1,beach:1.2,forest:2,hills:2.5,desert:2,tundra:2,swamp:4,jungle:3.5,mountains:6,peaks:30,ice:8};const roads=[];
+  const route=(A,B)=>{const key=c=>c.q+','+c.r,dist={},prev={},open=[get(A.q,A.r)];dist[key(open[0])]=0;while(open.length){open.sort((a,b)=>dist[key(a)]-dist[key(b)]);const c=open.shift();if(c.q===B.q&&c.r===B.r){const p=[];let k=c;while(k){p.push(k);k=prev[key(k)]}return p}
+      for(const[a,b]of hexN(c.q,c.r)){const n=get(a,b);if(!n||n.water)continue;const nd=dist[key(c)]+(n.road?.6:cost[n.terr]||3)+(n.river&&!c.river?1:0);if(dist[key(n)]===undefined||nd<dist[key(n)]){dist[key(n)]=nd;prev[key(n)]=c;if(!open.includes(n))open.push(n)}}}return null};
+  const hubs=places.filter(p=>p.kind==='city'||p.kind==='town');for(let i=1;i<hubs.length;i++){const a=hubs[i],b=hubs.slice(0,i).sort((x,y)=>(Math.abs(x.q-a.q)+Math.abs(x.r-a.r))-(Math.abs(y.q-a.q)+Math.abs(y.r-a.r)))[0],p=route(a,b);if(p){p.forEach(c=>c.road=true);roads.push(p)}}
+  return{kind:'world',name:o.name||('The '+r.pick(['Sundered','Amber','Hollow','Wintering','Salt','Twelve','Lantern','Greywater'])+' '+r.pick(['Reach','Marches','Coast','Kingdoms','Vale','Isles','Expanse'])),W,H,hx,all,rivers,roads,places,opts:o}}
+
+function hexGeom(m,size){const w=size*2,h=SQ3*size;return{size,w,h,cx:q=>size+q*size*1.5+12,cy:(q,rw)=>h/2+rw*h+(q&1?h/2:0)+46,W:Math.ceil(m.W*size*1.5+size/2+24),H:Math.ceil(m.H*h+h/2+60)}}
+function hexPath(c,x,y,s){c.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i;c[i?'lineTo':'moveTo'](x+s*Math.cos(a),y+s*Math.sin(a))}c.closePath()}
+function drawWorld(m,cv,o){o=o||{};const size={Small:26,Medium:20,Large:16}[m.opts.wsize],G=hexGeom(m,size),c=cv.getContext('2d'),ant=m.opts.wstyle==='Antique',pal=ant?ANT:TERR,ink=ant?'#4a3520':'#20242c';
+  cv.width=G.W;cv.height=G.H;c.fillStyle=ant?'#e6d6a8':'#1b2a3a';c.fillRect(0,0,G.W,G.H);const r=RNG(m.opts.seed+'art');
+  for(const h of m.all){const x=G.cx(h.q),y=G.cy(h.q,h.r);hexPath(c,x,y,size+.6);c.fillStyle=pal[h.terr];c.fill();
+    // a little light and shade, so the land has weight
+    if(!h.water){c.globalAlpha=.10+h.h*.12;c.fillStyle='#fff';hexPath(c,x-size*.12,y-size*.14,size*.72);c.fill();c.globalAlpha=1}}
+  // coasts: a dark line where land meets water
+  c.strokeStyle=ant?'#6b5230':'#1d3c57';c.lineWidth=ant?1.6:2.2;c.lineJoin='round';
+  for(const h of m.all){if(h.water)continue;const x=G.cx(h.q),y=G.cy(h.q,h.r),ns=hexN(h.q,h.r);const edgeOf=[4,1,3,2,5,0];   // which side faces each neighbour
+    ns.forEach(([a,b],i)=>{const n=m.hx[a]&&m.hx[a][b];if(n&&!n.water)return;const k=[5,2,4,3,0,1][i],a1=Math.PI/3*k-Math.PI/2+Math.PI/6-Math.PI/6,p=j=>[x+size*Math.cos(Math.PI/3*j),y+size*Math.sin(Math.PI/3*j)];
+      const side={0:[4,5],1:[1,2],2:[3,4],3:[2,3],4:[5,0],5:[0,1]}[i],A=p(side[0]),B=p(side[1]);c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.stroke()})}
+  // terrain marks
+  for(const h of m.all){const x=G.cx(h.q),y=G.cy(h.q,h.r),s=size;c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=1.1;
+    if(h.terr==='forest'||h.terr==='jungle'){for(let i=0;i<4;i++){const tx=x+(r()-.5)*s*1.1,ty=y+(r()-.5)*s*.9,th=s*(h.terr==='jungle'?.42:.36);c.fillStyle=ant?'#6b6a3a':(h.terr==='jungle'?'#2c6238':'#3f7a3c');c.beginPath();c.moveTo(tx,ty-th);c.lineTo(tx+th*.55,ty+th*.5);c.lineTo(tx-th*.55,ty+th*.5);c.closePath();c.fill();c.strokeStyle=ink;c.globalAlpha=.5;c.stroke();c.globalAlpha=1}}
+    else if(h.terr==='hills'){for(let i=0;i<2;i++){const tx=x+(i-.5)*s*.7,ty=y+(r()-.5)*s*.4;c.beginPath();c.arc(tx,ty+s*.12,s*.3,Math.PI,0);c.strokeStyle=ink;c.globalAlpha=.7;c.stroke();c.globalAlpha=1}}
+    else if(h.terr==='mountains'||h.terr==='peaks'){for(let i=0;i<2;i++){const tx=x+(i-.5)*s*.62,ty=y+s*.34-(i?0:s*.1),th=s*(h.terr==='peaks'?.86:.7);c.beginPath();c.moveTo(tx-th*.5,ty);c.lineTo(tx,ty-th);c.lineTo(tx+th*.5,ty);c.closePath();c.fillStyle=ant?'#b9a678':'#7d746c';c.fill();c.strokeStyle=ink;c.stroke();
+        c.beginPath();c.moveTo(tx,ty-th);c.lineTo(tx+th*.5,ty);c.lineTo(tx+th*.1,ty);c.closePath();c.fillStyle=ant?'#8f7c52':'#5c5550';c.fill();if(h.terr==='peaks'){c.beginPath();c.moveTo(tx-th*.17,ty-th*.66);c.lineTo(tx,ty-th);c.lineTo(tx+th*.17,ty-th*.66);c.closePath();c.fillStyle='#fff';c.fill()}}}
+    else if(h.terr==='swamp'){c.globalAlpha=.7;for(let i=0;i<3;i++){const tx=x+(r()-.5)*s,ty=y+(r()-.5)*s*.8;c.beginPath();c.moveTo(tx-s*.18,ty);c.lineTo(tx+s*.18,ty);c.moveTo(tx-s*.08,ty);c.lineTo(tx-s*.12,ty-s*.2);c.moveTo(tx+s*.06,ty);c.lineTo(tx+s*.1,ty-s*.22);c.stroke()}c.globalAlpha=1}
+    else if(h.terr==='desert'){c.globalAlpha=.45;for(let i=0;i<2;i++){const ty=y+(i-.5)*s*.5;c.beginPath();c.moveTo(x-s*.5,ty);c.quadraticCurveTo(x-s*.2,ty-s*.18,x,ty);c.quadraticCurveTo(x+s*.2,ty+s*.18,x+s*.5,ty);c.stroke()}c.globalAlpha=1}
+    else if(h.water&&h.terr!=='ice'&&r()<.3){c.globalAlpha=.35;c.strokeStyle=ant?'#6b5230':'#d7ecf7';c.beginPath();c.moveTo(x-s*.3,y);c.quadraticCurveTo(x-s*.15,y-s*.12,x,y);c.quadraticCurveTo(x+s*.15,y+s*.12,x+s*.3,y);c.stroke();c.globalAlpha=1}}
+  if(m.opts.hexgrid!=='No'){c.strokeStyle=ant?'#7a6540':'#0e1a26';c.globalAlpha=ant?.22:.2;c.lineWidth=1;for(const h of m.all){hexPath(c,G.cx(h.q),G.cy(h.q,h.r),size);c.stroke()}c.globalAlpha=1}
+  const line=(path,col,wd,dash)=>{c.strokeStyle=col;c.lineWidth=wd;c.lineJoin='round';c.lineCap='round';c.setLineDash(dash||[]);c.beginPath();path.forEach((h,i)=>{const x=G.cx(h.q),y=G.cy(h.q,h.r);if(!i)c.moveTo(x,y);else{const p=path[i-1],mx=(G.cx(p.q)+x)/2+(r()-.5)*size*.3,my=(G.cy(p.q,p.r)+y)/2+(r()-.5)*size*.3;c.quadraticCurveTo(mx,my,x,y)}});c.stroke();c.setLineDash([])};
+  m.rivers.forEach(p=>line(p,ant?'#5d6f73':'#3f7fb0',Math.max(2,size*.16)));m.roads.forEach(p=>line(p,ant?'#6b4a2a':'#6e4b2a',Math.max(1.5,size*.1),[size*.3,size*.22]));
+  // places and their names
+  for(const p of m.places){const x=G.cx(p.q),y=G.cy(p.q,p.r),s=size*.34;c.lineWidth=1.4;c.strokeStyle='#111';
+    if(p.kind==='city'){c.fillStyle='#c0392b';c.fillRect(x-s,y-s,s*2,s*2);c.strokeRect(x-s,y-s,s*2,s*2);c.fillStyle='#fff';c.fillRect(x-s*.3,y-s*.3,s*.6,s*.6)}
+    else if(p.kind==='town'){c.fillStyle='#fff';c.beginPath();c.arc(x,y,s*.75,0,7);c.fill();c.stroke();c.fillStyle='#111';c.beginPath();c.arc(x,y,s*.25,0,7);c.fill()}
+    else if(p.kind==='castle'){c.fillStyle='#d9d9d9';c.fillRect(x-s,y-s*.5,s*2,s*1.4);c.strokeRect(x-s,y-s*.5,s*2,s*1.4);for(let i=-1;i<=1;i++){c.fillRect(x+i*s*.75-s*.25,y-s*1.05,s*.5,s*.6);c.strokeRect(x+i*s*.75-s*.25,y-s*1.05,s*.5,s*.6)}}
+    else{c.strokeStyle='#3a2a18';c.lineWidth=1.6;c.beginPath();c.moveTo(x-s,y+s*.7);c.lineTo(x-s,y-s*.3);c.moveTo(x-s*.3,y+s*.7);c.lineTo(x-s*.3,y-s*.8);c.moveTo(x+s*.5,y+s*.7);c.lineTo(x+s*.5,y);c.moveTo(x-s*1.2,y+s*.7);c.lineTo(x+s*1.1,y+s*.7);c.stroke()}}
+  if(!o.clean&&m.opts.labels!=='No'){c.textAlign='center';c.textBaseline='top';for(const p of m.places){const x=G.cx(p.q),y=G.cy(p.q,p.r)+size*.5;c.font=(p.kind==='city'?'bold ':'')+(p.kind==='city'?Math.round(size*.72):Math.round(size*.6))+'px Georgia';
+      c.lineWidth=3;c.strokeStyle=ant?'rgba(238,226,190,.9)':'rgba(255,255,255,.85)';c.strokeText(p.name,x,y);c.fillStyle='#161616';c.fillText(p.name,x,y)}c.textAlign='left'}
+  c.fillStyle=ant?'#3a2a18':'#fff';c.font='bold 24px Georgia';c.textBaseline='top';c.fillText(m.name,14,10);c.font='12px Georgia';c.fillText('1 hex = '+m.opts.miles+' miles   seed: '+m.opts.seed,14,G.H-18)}
+
+// ---------------------------------------------------------------- hex towns
+const TSIZE={Thorp:2,Hamlet:3,Village:4,'Small town':5,'Large town':6,'Small city':8,'Large city':10,Metropolis:12};
+const DIST={market:['#e9d7a0','Market'],temple:['#dfe3ec','Temple quarter'],noble:['#d8c7e6','High quarter'],craft:['#e3c9a8','Craft quarter'],homes:['#d9cdb8','Homes'],slums:['#bfb39d','The Narrows'],docks:['#c6d3d6','Docks'],gate:['#d6d0c2','Gate ward'],green:['#b9d48c','Green'],keep:['#cfcfcf','The keep']};
+function town(o){const r=RNG(o.seed),R=TSIZE[o.tsize],W=R*2+7,H=R*2+7,cq=Math.floor(W/2),cr=Math.floor(H/2),hx=[],all=[];
+  const cube=(q,rw)=>{const x=q,z=rw-(q-(q&1))/2;return[x,-x-z,z]},dist=(a,b)=>{const A=cube(a.q,a.r),B=cube(b.q,b.r);return Math.max(Math.abs(A[0]-B[0]),Math.abs(A[1]-B[1]),Math.abs(A[2]-B[2]))};
+  for(let q=0;q<W;q++){hx.push([]);for(let rw=0;rw<H;rw++){const c={q,r:rw};hx[q].push(c);all.push(c)}}
+  const C=hx[cq][cr],get=(q,rw)=>hx[q]&&hx[q][rw],coast=o.topo!=='Inland',n1=noise(r,W,H,3);
+  for(const c of all){c.d=dist(c,C)+(n1(c.q,c.r)-.5)*1.6;if(coast&&c.r>cr+R*.55+(n1(c.q+3,c.r)-.5)*2.4)c.water=true;if(o.topo==='Island'&&dist(c,C)>R+1.6)c.water=true}
+  if(o.river==='Yes'){let q=r.int(cq-1,cq+1);for(let rw=0;rw<H;rw++){const c=get(q,rw);if(c){c.river=true}if(r.chance(.35))q+=r.chance(.5)?1:-1;q=Math.max(1,Math.min(W-2,q))}}
+  const inT=c=>!c.water&&c.d<=R;
+  for(const c of all){if(c.water){c.kind='water';continue}if(!inT(c)){c.kind=({Forest:'forest',Mountain:'hills',Desert:'desert',Arctic:'snow',Grassland:'fields',Subterranean:'cavern'}[o.env]);if(c.d<=R+2&&o.env!=='Subterranean'&&o.env!=='Arctic'&&r.chance(.55))c.kind='fields';continue}
+    c.town=true;const d=dist(c,C);if(d===0)c.kind='market';else if(c.river&&d>0)c.kind='homes';else c.kind='homes'}
+  const T=all.filter(c=>c.town),pickNear=(kind,n,pred)=>{r.shuffle(T.filter(c=>c.kind==='homes'&&pred(c))).slice(0,n).forEach(c=>c.kind=kind)};
+  const edgeT=c=>hexN(c.q,c.r).some(([a,b])=>{const n=get(a,b);return!n||!n.town});
+  if(R>=3){pickNear('temple',Math.max(1,Math.round(R/3)),c=>dist(c,C)<=Math.max(1,R/2));pickNear('craft',Math.round(R*.9),c=>dist(c,C)>=1)}
+  if(R>=4){pickNear('noble',Math.round(R*.7),c=>c.r<cr&&dist(c,C)>=1&&dist(c,C)<=R-1);pickNear('slums',Math.round(R*.8),c=>edgeT(c));pickNear('green',Math.max(1,Math.round(R/4)),c=>dist(c,C)>=2)}
+  if(R>=5)pickNear('keep',1,c=>c.r<cr-1&&dist(c,C)>=R-2);
+  if(coast)T.filter(c=>hexN(c.q,c.r).some(([a,b])=>{const n=get(a,b);return n&&n.water})).forEach(c=>{if(c.kind==='homes'||c.kind==='slums')c.kind='docks'});
+  if(R>=4)pickNear('market',Math.round(R/4),c=>dist(c,C)>=2&&dist(c,C)<=R-1);
+  // gates and the roads from them to the market
+  const gates=[];const rim=r.shuffle(T.filter(c=>edgeT(c)&&!hexN(c.q,c.r).some(([a,b])=>{const n=get(a,b);return n&&n.water})));
+  const ng=R<=2?1:(R<=4?2:(R<=7?3:4));for(const c of rim){if(gates.length>=ng)break;if(gates.every(g=>dist(g,c)>R*.9)){c.gate=true;if(c.kind==='homes'||c.kind==='slums')c.kind='gate';gates.push(c)}}
+  const roads=[];const walk=(A,B)=>{const p=[A];let cur=A,guard=0;while(cur!==B&&guard++<60){const nx=hexN(cur.q,cur.r).map(([a,b])=>get(a,b)).filter(n=>n&&!n.water).sort((a,b)=>dist(a,B)-dist(b,B))[0];if(!nx)break;p.push(nx);nx.road=true;cur=nx}return p};
+  gates.forEach(g=>{g.road=true;roads.push(walk(g,C));const out=hexN(g.q,g.r).map(([a,b])=>get(a,b)).filter(n=>n&&!n.town&&!n.water).sort((a,b)=>dist(b,C)-dist(a,C))[0];if(out){let cur=out;const p=[g,out];for(let i=0;i<4;i++){const nx=hexN(cur.q,cur.r).map(([a,b])=>get(a,b)).filter(n=>n&&!n.town&&!n.water).sort((a,b)=>dist(b,C)-dist(a,C))[0];if(!nx)break;p.push(nx);cur=nx}roads.push(p)}});
+  // the notable places, numbered on the map
+  const spots=[],put=(kind,label,blurb)=>{const pool=T.filter(c=>c.kind===kind&&!c.spot);if(!pool.length)return;const c=r.pick(pool);c.spot=spots.length+1;spots.push({n:c.spot,q:c.q,r:c.r,label,blurb,district:DIST[kind][1]})};
+  const inn=()=>'The '+r.pick(INN_A)+' '+r.pick(INN_B);
+  put('market','Market square','Stalls '+r.pick(['every day','twice a week','at the full moon'])+'. Reeve: '+person(r)+', '+r.pick(TRAIT)+'.');
+  put(R>=3?'craft':'homes',inn()+' (inn)','Keeper: '+person(r)+'. '+r.pick(['Clean beds, thin stew.','Loud, cheap and honest.','The best cellar for forty miles.','Do not ask about the locked room.']));
+  if(R>=3)put('temple',r.pick(['Temple of the Dawn','Chapel of the Open Hand','House of the Quiet Road','Shrine of Small Mercies']),'Priest: '+person(r)+', '+r.pick(TRAIT)+'.');
+  if(R>=3)put('craft',person(r).split(' ')[1]+"'s Forge",'Smith: '+person(r)+'. '+r.pick(['Good steel, long waits.','Will not sell to strangers before noon.','Shoes horses for news.']));
+  if(R>=4)put('craft',r.pick(['The Mortar and Moon','Greenleaf Simples','The Blue Jar']) +' (apothecary)','Owner: '+person(r)+', '+r.pick(TRAIT)+'.');
+  if(R>=4)put('noble',pname(r)+' House','Home of the '+r.pick(LAST)+' family, who own '+r.pick(['the mill','the bridge tolls','half the market','the debt of the other half'])+'.');
+  if(R>=4)put('slums',inn()+' (tavern)','Run by '+person(r)+'. '+r.pick(['Dice in the back.','The watch does not come here.','Somebody here can find anything.']));
+  if(R>=5)put('keep','The keep','Castellan: '+person(r)+'. '+(6+R*3)+' of the watch.');
+  if(coast)put('docks','Harbourmaster','Harbourmaster: '+person(r)+', '+r.pick(TRAIT)+'. '+r.int(2,4+R)+' ships in.');
+  if(R>=6){put('market','Guildhall','Speaker: '+person(r)+'.');put('craft',inn()+' (inn)','Keeper: '+person(r)+'.');put('temple','The almshouse','Warden of it: nobody. Run by '+person(r)+'.');put('homes','The scriveners\' row','Letters, contracts and forgeries.')}
+  gates.forEach((g,i)=>{if(!g.spot){g.spot=spots.length+1;spots.push({n:g.spot,q:g.q,r:g.r,label:r.pick(['North','King\'s','Mill','River','Drovers\'','Old','Pilgrim'])+' Gate',blurb:'Sergeant of the gate: '+person(r)+'. Toll: '+r.pick(['none','a copper a leg','a silver a cart','whatever they think you have'])+'.',district:'Gate ward'})}});
+  const pop=Math.round({Thorp:40,Hamlet:150,Village:600,'Small town':1500,'Large town':4000,'Small city':9000,'Large city':20000,Metropolis:45000}[o.tsize]*(.8+r()*.5));
+  const life=lifeOf(o.seed,o.tsize,{coast});
+  return{kind:'town',life,road:roadTable(o.seed,12),name:o.name||pname(r),W,H,hx,all,C,R,gates,roads,spots,pop,walled:o.walled==='Yes'&&R>=3,opts:o}}
+
+function drawTown(m,cv,o){o=o||{};const size=Math.max(18,Math.min(44,Math.floor(980/(m.H*SQ3)))),G=hexGeom(m,size),c=cv.getContext('2d'),r=RNG(m.opts.seed+'art');
+  cv.width=G.W;cv.height=G.H;c.fillStyle='#e9e0c6';c.fillRect(0,0,G.W,G.H);const BG={water:'#8fb9d4',fields:'#cfd98f',forest:'#8fb46f',hills:'#c5b780',desert:'#e8d9a4',snow:'#eef1f2',cavern:'#5a5650'};
+  for(const h of m.all){const x=G.cx(h.q),y=G.cy(h.q,h.r);hexPath(c,x,y,size+.6);c.fillStyle=h.town?DIST[h.kind][0]:BG[h.kind];c.fill();
+    }
+  {let rv=m.all.filter(h=>h.river).sort((a,b)=>a.r-b.r);const sea=rv.findIndex(h=>h.water);if(sea>=0)rv=rv.slice(0,sea+1);if(rv.length>1){c.lineJoin='round';c.lineCap='round';[['#5f8fae',size*.62],['#8fb9d4',size*.46]].forEach(([col,wd])=>{c.strokeStyle=col;c.lineWidth=wd;c.beginPath();rv.forEach((h,i)=>{const x=G.cx(h.q),y=G.cy(h.q,h.r);i?c.lineTo(x,y):c.moveTo(x,y-size)});c.stroke()})}}
+  // river and field marks
+  for(const h of m.all){const x=G.cx(h.q),y=G.cy(h.q,h.r),s=size;if(h.kind==='fields'){c.strokeStyle='#9aa85e';c.lineWidth=1;const a=r()*Math.PI;for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(x+Math.cos(a)*s*.6+Math.cos(a+1.57)*i*s*.2,y+Math.sin(a)*s*.6+Math.sin(a+1.57)*i*s*.2);c.lineTo(x-Math.cos(a)*s*.6+Math.cos(a+1.57)*i*s*.2,y-Math.sin(a)*s*.6+Math.sin(a+1.57)*i*s*.2);c.stroke()}}
+    else if(h.kind==='forest'){for(let i=0;i<5;i++){const tx=x+(r()-.5)*s*1.2,ty=y+(r()-.5)*s,th=s*.3;c.fillStyle='#4f8a47';c.beginPath();c.arc(tx,ty,th*.6,0,7);c.fill()}}
+    else if(h.kind==='hills'){c.strokeStyle='#8c7d4c';c.beginPath();c.arc(x-s*.25,y+s*.1,s*.3,Math.PI,0);c.arc(x+s*.3,y+s*.15,s*.25,Math.PI,0);c.stroke()}
+    else if(h.kind==='water'&&r()<.35){c.strokeStyle='#d5e7f1';c.beginPath();c.moveTo(x-s*.3,y);c.quadraticCurveTo(x,y-s*.15,x+s*.3,y);c.stroke()}}
+  // roads under the buildings
+  const line=(path,col,wd)=>{c.strokeStyle=col;c.lineWidth=wd;c.lineJoin='round';c.lineCap='round';c.beginPath();path.forEach((h,i)=>{const x=G.cx(h.q),y=G.cy(h.q,h.r);i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()};
+  m.roads.forEach(p=>{line(p,'#8a7654',size*.42);line(p,'#d9c9a0',size*.3)});
+  // buildings: little roofs packed into each town hex, by district
+  for(const h of m.all){if(!h.town)continue;const x=G.cx(h.q),y=G.cy(h.q,h.r),s=size,k=h.kind;
+    if(k==='green'){for(let i=0;i<5;i++){c.fillStyle='#5f9a52';c.beginPath();c.arc(x+(r()-.5)*s,y+(r()-.5)*s*.8,s*.16,0,7);c.fill()}continue}
+    if(k==='market'){c.fillStyle='#cdb98a';c.beginPath();c.arc(x,y,s*.5,0,7);c.fill();for(let i=0;i<6;i++){const a=i*Math.PI/3+r();c.fillStyle=r.pick(['#b5523c','#3f6f9a','#c59a3a','#5f8a4a']);c.fillRect(x+Math.cos(a)*s*.42-s*.09,y+Math.sin(a)*s*.42-s*.07,s*.18,s*.14)}continue}
+    if(k==='keep'){c.fillStyle='#8f8f8f';c.strokeStyle='#333';c.lineWidth=1.5;c.fillRect(x-s*.42,y-s*.42,s*.84,s*.84);c.strokeRect(x-s*.42,y-s*.42,s*.84,s*.84);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{c.fillStyle='#6f6f6f';c.fillRect(x+a*s*.42-s*.13,y+b*s*.42-s*.13,s*.26,s*.26);c.strokeRect(x+a*s*.42-s*.13,y+b*s*.42-s*.13,s*.26,s*.26)});continue}
+    const n={temple:3,noble:4,craft:8,homes:9,slums:13,docks:7,gate:6}[k]||7,roof={temple:['#7f8fa6','#a3aec0'],noble:['#7a5a8a','#9a7aa8'],craft:['#a5623c','#8a4f30'],homes:['#b0563c','#96482f','#a86a48'],slums:['#7d6a52','#6a5a46','#8a7760'],docks:['#5f7680','#4d6470'],gate:['#8a7f6a','#756b58']}[k]||['#a5623c'];
+    for(let i=0;i<n;i++){const a=r()*6.283,d=(h.river?(.55+r()*.3):Math.sqrt(r())*.7)*s,bx=x+Math.cos(a)*d,by=y+Math.sin(a)*d*.86,bw=s*(k==='noble'?.32:(k==='slums'?.16:.22))*(.8+r()*.5),bh=bw*(.6+r()*.5),rot=h.road?0:(r()-.5)*.9;
+      if(h.road&&Math.abs(bx-x)<s*.2&&Math.abs(by-y)<s*.2)continue;c.save();c.translate(bx,by);c.rotate(rot);c.fillStyle='rgba(0,0,0,.18)';c.fillRect(-bw/2+1.5,-bh/2+1.5,bw,bh);c.fillStyle=r.pick(roof);c.fillRect(-bw/2,-bh/2,bw,bh);c.strokeStyle='rgba(40,25,15,.75)';c.lineWidth=.8;c.strokeRect(-bw/2,-bh/2,bw,bh);c.beginPath();c.moveTo(-bw/2,0);c.lineTo(bw/2,0);c.stroke();c.restore()}
+    if(k==='temple'){c.fillStyle='#fff';c.strokeStyle='#333';c.beginPath();c.arc(x,y,s*.2,0,7);c.fill();c.stroke()}
+    if(k==='docks'){hexN(h.q,h.r).forEach(([a,b])=>{const nn=m.hx[a]&&m.hx[a][b];if(nn&&nn.water){const nx=G.cx(a),ny=G.cy(a,b);c.strokeStyle='#5a4a36';c.lineWidth=s*.12;c.beginPath();c.moveTo(x+(nx-x)*.35,y+(ny-y)*.35);c.lineTo(x+(nx-x)*.75,y+(ny-y)*.75);c.stroke()}})}}
+  // the wall: a heavy line round the town, towers at the corners, gaps at the gates
+  if(m.walled){const side={0:[4,5],1:[1,2],2:[3,4],3:[2,3],4:[5,0],5:[0,1]};for(const h of m.all){if(!h.town)continue;const x=G.cx(h.q),y=G.cy(h.q,h.r),p=j=>[x+size*Math.cos(Math.PI/3*j),y+size*Math.sin(Math.PI/3*j)];
+      hexN(h.q,h.r).forEach(([a,b],i)=>{const n=m.hx[a]&&m.hx[a][b];if(n&&(n.town||n.water))return;if(h.gate&&n&&n.road)return;const A=p(side[i][0]),B=p(side[i][1]);c.strokeStyle='#3a342c';c.lineWidth=size*.2;c.lineCap='round';c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.stroke();c.fillStyle='#5a5248';[A,B].forEach(P=>{c.beginPath();c.arc(P[0],P[1],size*.15,0,7);c.fill()})})}}
+  if(m.opts.hexgrid!=='No'){c.strokeStyle='#5a4a36';c.globalAlpha=.16;c.lineWidth=1;for(const h of m.all){hexPath(c,G.cx(h.q),G.cy(h.q,h.r),size);c.stroke()}c.globalAlpha=1}
+  if(!o.clean){c.textAlign='center';c.textBaseline='middle';for(const s of m.spots){const x=G.cx(s.q),y=G.cy(s.q,s.r);c.fillStyle='#fff';c.strokeStyle='#111';c.lineWidth=1.4;c.beginPath();c.arc(x,y,size*.34,0,7);c.fill();c.stroke();c.fillStyle='#111';c.font='bold '+Math.round(size*.42)+'px Georgia';c.fillText(String(s.n),x,y+1)}c.textAlign='left'}
+  c.fillStyle='#2e2114';c.font='bold 24px Georgia';c.textBaseline='top';c.fillText(m.name,14,10);c.font='12px Georgia';c.fillText(m.opts.tsize+', about '+m.pop.toLocaleString()+' people   1 hex = 100 feet   seed: '+m.opts.seed,14,G.H-18)}
+
+// ================================================================ LIFE: shops, people, the road (owner 12-07 17:34)
+/* "Cities and Towns should have shops and personas, npcs that they may encounter on the road." One table set, used by the
+   Town tab and by the Campaign tab, and carried into the Campaign Tracker so the DM can run the place as it changes. */
+const SHOPS={Smith:{names:['%L\'s Forge','The Anvil and Ash','Three Hammers'],stock:[['Dagger',2],['Spear',1],['Shortsword',10],['Longsword',15],['Shield',10],['Chain shirt',50],['Horseshoes, set',1],['Repairs, a day\'s work',3]]},
+ 'General store':{names:['%L and Daughters','The Full Sack','Everything but Luck'],stock:[['Rope, 50 ft',1],['Rations, a day',.5],['Torch',.01],['Lantern',5],['Oil, flask',.1],['Bedroll',1],['Backpack',2],['Waterskin',.2],['Tinderbox',.5]]},
+ Apothecary:{names:['The Mortar and Moon','Greenleaf Simples','The Blue Jar'],stock:[['Healing draught',50],['Antitoxin',50],['Herbal kit',5],['Healer\'s kit',5],['Sleeping tea',2],['Smelling salts',1]]},
+ Stable:{names:['%L\'s Yard','The Patient Mule','Four Good Legs'],stock:[['Riding horse',75],['Pony',30],['Mule',8],['Saddle and tack',12],['Stabling, a night',.5],['Cart',15]]},
+ Outfitter:{names:['Road and Weather','The Long Coat','Bootmaker %L'],stock:[['Travelling clothes',2],['Winter cloak',5],['Good boots',3],['Tent, two folk',2],['Climbing kit',25],['Map of the district',10]]},
+ 'Curio dealer':{names:['The Third Shelf','Oddments','%L, Buyer of Things'],stock:[['A spell scroll, minor',75],['A charm that may work',15],['An old key, no lock',2],['A book in a dead hand',25],['Buys treasure at six parts in ten',0]]},
+ Bowyer:{names:['Straight and True','%L the Fletcher','The Yew Stave'],stock:[['Shortbow',25],['Longbow',50],['Arrows, twenty',1],['Crossbow, light',25],['Bolts, twenty',1],['Bowstring',.1]]},
+ Bakery:{names:['The Warm Corner','%L\'s Ovens','Crust and Crumb'],stock:[['Loaf',.02],['Meat pie',.1],['Travel biscuit, a week',1],['Honey cake',.05]]},
+ Scribe:{names:['Ink and Seal','%L, Letters','The Clean Copy'],stock:[['A letter written',.5],['A contract drawn',5],['A document copied',2],['A forgery (ask quietly)',40],['Ink and quills',1]]},
+ Shipwright:{names:['The Slip','%L and Sons, Boats','Keel and Caulk'],stock:[['Rowing boat',50],['Passage down the coast',5],['Sailcloth',2],['Repairs, a week',40]]}};
+const SHOP_NOTE=['Gives a tenth off to anyone who brings news.','Prices are a fifth higher for strangers until somebody vouches.','Owes money to the wrong people.','Closed on market day, which makes no sense, and there is a reason.','Will buy as well as sell.','The apprentice does the real work.','Keeps something under the counter for the right customer.','Is being squeezed by a rival.','Short of stock: the last cart never came.','The best in the district, and knows it.'];
+const ROLES=['reeve','priest','innkeeper','sergeant of the watch','midwife','miller','moneylender','ferryman','hedge wizard','retired adventurer','gossip','beggar who sees everything','merchant\'s factor','runaway noble','bard','gravedigger','poacher','schoolmaster','tax gatherer','horse trader'];
+const WANTS=['a debt paid, by anyone','a letter carried and not read','a daughter found','a rival embarrassed','to leave this place for good','somebody to believe them','a quiet life, and is not getting one','their name cleared','one more good story','the old well opened','a guard on the next cart out','to buy what the party just found'];
+const SECRET=['is paid by a faction to watch the road','knows where the old way in is','is not who they say they are','saw what happened and was paid to forget','is hiding somebody in the cellar','owes their life to the villain','has a map and cannot read it','is the last of a family that used to own all this','has been stealing, a little, for years','is dying and has told nobody','once ran with the bandits','keeps a shrine to something that should not have one'];
+const RUMOUR=['Carts on the %T road go out full and come back empty-handed, when they come back.','There are lights in the %R at night.','The price of salt has doubled and nobody will say why.','A stranger is asking after a ring with a grey stone.','The old folk say the river ran the other way once, and will again.','Somebody is buying up debts.','The watch has orders not to go near the %R.','A child came home from the woods speaking a tongue nobody knows.','The harvest tithe went missing between here and %T.','Two factions that hate each other met at the inn. Nobody was stabbed. People are worried.'];
+const ROAD=['A tinker, %P, with knives better than they look. Wants company to the next town.','A patrol of six under Sergeant %P. Bored. Will ask the party\'s business and remember the answer.','A pilgrim, %P, walking barefoot to a shrine. Knows one true rumour.','A broken-down cart and a merchant, %P, who will pay well for a wheel mended and better for an escort.','Bandits, one for each of the party and two more, led by %P. They want coin, not blood, and will take half.','A funeral going the other way. The mourners are hired. The widow, %P, is not sad.','A lone rider, %P, going too fast, who drops a sealed letter.','Drovers with forty head of cattle and no hurry. %P will trade beef for news.','A hedge wizard, %P, selling charms. One in six does something.','A wounded soldier, %P, who will not say whose soldier.','Tax gatherers under %P, with a strongbox and four nervous guards.','A travelling show: %P and a bear that is definitely tame.','Wolves, shadowing the party a mile back. They come in at dusk if the party looks weak.','A child, alone, who says %P is their father and lives "just over there". It is not just over there.','An old adventurer, %P, on the way to do one last thing. Would take help. Would not ask.','Rain, a washed-out bridge, and a ferryman, %P, with a new price.','Something large crossed the road here last night. The tracks go toward the nearest ruin.','A rival party, led by %P, friendly, well-equipped and going exactly where you are.','A shrine by the road with fresh flowers and a sleeping guard dog. The offering bowl is full.','Nothing. A good day on a dry road. Give the party the time back.'];
+const FACT_A=['The Grey','The Lantern','The Salt','The Iron','The Quiet','The Red','The Old','The Free'],FACT_B=['Company','Brotherhood','Compact','Hand','League','Court','Wardens','Guild'];
+const FACT_WANT=['to own the roads, and tax them','to put the right heir in the keep','to keep something buried','to dig something up','to be left alone to trade','to break the factions that came before','to bring back the old faith','to move one thing across the map without anyone asking what'];
+function shopOf(r,kind){const S=SHOPS[kind],keeper=person(r);return{kind,name:r.pick(S.names).replace('%L',keeper.split(' ')[1]),keeper,trait:r.pick(TRAIT),stock:r.shuffle(S.stock.slice()).slice(0,Math.min(S.stock.length,r.int(4,6))),note:r.pick(SHOP_NOTE)}}
+function lifeOf(seed,tsize,o){o=o||{};const r=RNG(seed+'|life'),R=TSIZE[tsize]||4,nS=Math.max(1,Math.min(10,R-1)),nP=Math.max(2,Math.min(12,R+1));
+  let kinds=r.shuffle(Object.keys(SHOPS).filter(k=>k!=='Shipwright'||o.coast));if(!kinds.includes('General store')||kinds.indexOf('General store')>=nS)kinds=['General store'].concat(kinds.filter(k=>k!=='General store'));
+  const shops=kinds.slice(0,nS).map(k=>shopOf(r,k)),roles=r.shuffle(ROLES.slice()).slice(0,nP);
+  const ws=r.shuffle(WANTS.slice()),ss=r.shuffle(SECRET.slice()),people=roles.map((role,i)=>({name:person(r),role,trait:r.pick(TRAIT),wants:ws[i%ws.length],secret:ss[i%ss.length]}));
+  const rum=r.shuffle(RUMOUR.slice()).slice(0,Math.min(4,1+Math.floor(R/2))).map(x=>x.replace('%T',o.near||'north').replace('%R',o.ruin||'old stones'));
+  return{shops,people,rumours:rum}}
+function roadTable(seed,n){const r=RNG(seed+'|road');return r.shuffle(ROAD.slice()).slice(0,n||12).map(x=>x.replace('%P',person(r)))}
+const gpf=p=>p===0?'':p<.1?Math.round(p*100)+' cp':p<1?Math.round(p*10)+' sp':p+' gp';
+function lifeHtml(L){const h=['<h3>Shops</h3>'];for(const s of L.shops)h.push('<p><b>'+esc(s.name)+'</b> <span class="dim">('+s.kind.toLowerCase()+')</span>. '+esc(s.keeper)+', '+s.trait+'. '+esc(s.note)+'<br><span class="dim">'+s.stock.map(x=>esc(x[0])+(x[1]?' '+gpf(x[1]):'')).join(' &middot; ')+'</span></p>');
+  h.push('<h3>People</h3>');for(const p of L.people)h.push('<p><b>'+esc(p.name)+'</b>, '+p.role+', '+p.trait+'. Wants '+esc(p.wants)+'. <span class="dim">Secret: '+esc(p.secret)+'.</span></p>');
+  h.push('<h3>What people are saying</h3><p>'+L.rumours.map(esc).join('<br>')+'</p>');return h.join('')}
+
+// ================================================================ THE CAMPAIGN: a world with people in it, ready for the tracker
+function campaignOf(o){const W=world(Object.assign({},o,{places:o.places==='No'?'Yes':o.places})),r=RNG(o.seed+'|campaign'),ruins=W.places.filter(p=>p.kind==='ruin'),hubs=W.places.filter(p=>p.kind==='city'||p.kind==='town');
+  const near=(p,list)=>list.filter(x=>x!==p).sort((a,b)=>(Math.abs(a.q-p.q)+Math.abs(a.r-p.r))-(Math.abs(b.q-p.q)+Math.abs(b.r-p.r)))[0];
+  const places=W.places.map((p,i)=>{const b={id:'pl'+i,name:p.name,kind:p.kind,q:p.q,r:p.r,seed:o.seed+'-'+p.name.replace(/\W+/g,'')};
+    if(p.kind==='city'||p.kind==='town'){b.tsize=p.kind==='city'?r.pick(['Small city','Large city']):r.pick(['Village','Small town','Large town']);const coast=hexN(p.q,p.r).some(([a,c])=>{const n=W.hx[a]&&W.hx[a][c];return n&&n.water});b.coast=coast;
+      const nt=near(p,hubs),nr=near(p,ruins);b.life=lifeOf(b.seed,b.tsize,{coast,near:nt?nt.name:'north',ruin:nr?nr.name:'old stones'});b.pop=Math.round({Village:600,'Small town':1500,'Large town':4000,'Small city':9000,'Large city':20000}[b.tsize]*(.8+r()*.5))}
+    else if(p.kind==='castle'){b.lord=person(r);b.note='Held by '+b.lord+', '+r.pick(TRAIT)+', with '+r.int(12,60)+' under arms. '+r.pick(['Loyal to the nearest city.','Loyal to nobody.','Behind on wages.','Hiring.'])}
+    else{b.site=r.pick(Object.keys(SITES));b.level=1+2*ruins.indexOf(p);b.note='Said to be '+SITES[b.site].was+'. Fit for a party of about level '+b.level+'.'}
+    return b});
+  const seats=r.shuffle(places.filter(p=>p.life)),factions=[],fa=r.shuffle(FACT_A.slice()),fb=r.shuffle(FACT_B.slice());for(let i=0;i<Math.min(4,Math.max(2,seats.length));i++){const seat=seats[i%Math.max(1,seats.length)];factions.push({name:cap(fa[i])+' '+fb[i],wants:r.pick(FACT_WANT),seat:seat?seat.name:'the road',leader:person(r),power:r.int(2,4),standing:0})}
+  const uniq=new Set();factions.forEach(f=>{while(uniq.has(f.name))f.name=r.pick(FACT_A)+' '+r.pick(FACT_B);uniq.add(f.name)});
+  const threads=places.filter(p=>p.site).map(p=>{const t=near(p,hubs),giver=t&&places.find(x=>x.name===t.name),who=giver&&giver.life?r.pick(giver.life.people):null;
+    return{title:p.name,site:p.site,level:p.level,seed:p.seed,place:p.name,from:t?t.name:'',giver:who?who.name:'',hook:(who?who.name+', '+who.role+' in '+t.name+', ':'Somebody ')+'wants '+r.pick(WANT)+'. It is in '+p.name+'.',status:'rumoured'}});
+  return{W,places,factions,threads,road:roadTable(o.seed,20),start:hubs.length?r.pick(places.filter(p=>p.life)).name:''}}
+let CAMP=null;
+function campaignKey(C){const h=['<h2>'+esc(C.W.name)+'</h2><p>The party begins in <b>'+esc(C.start)+'</b>. '+C.places.filter(p=>p.life).length+' settlements, '+C.places.filter(p=>p.site).length+' places to go into, '+C.factions.length+' powers that want things. Send it to the Campaign Tracker to run it day by day.</p>'];
+  h.push('<h2>Who wants what</h2>');C.factions.forEach(f=>h.push('<p><b>'+esc(f.name)+'</b>, seated in '+esc(f.seat)+', led by '+esc(f.leader)+'. They want '+esc(f.wants)+'.</p>'));
+  h.push('<h2>Adventures waiting</h2>');C.threads.forEach(t=>h.push('<p><b>'+esc(t.title)+'</b> <span class="dim">('+t.site.toLowerCase()+', level '+t.level+')</span>. '+esc(t.hook)+' <a target="_blank" href="'+modLink(t)+'">Open the whole module and its scroll</a></p>'));
+  h.push('<h2>Cities and towns</h2>');C.places.filter(p=>p.life).forEach(p=>h.push('<details><summary><b>'+esc(p.name)+'</b> <span class="dim">'+p.tsize.toLowerCase()+', about '+p.pop.toLocaleString()+' people'+(p.coast?', on the water':'')+'</span></summary><p><a target="_blank" href="'+townLink(p)+'">Open the town map</a></p>'+lifeHtml(p.life)+'</details>'));
+  h.push('<h2>Castles</h2>');C.places.filter(p=>p.lord).forEach(p=>h.push('<p><b>'+esc(p.name)+'</b>. '+esc(p.note)+'</p>'));
+  h.push('<h2>On the road (d20)</h2><table>'+C.road.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x)+'</td></tr>').join('')+'</table>');return h.join('')}
+const modLink=t=>'SSGMS_Map_Forge.html#Module&seed='+encodeURIComponent(t.seed)+'&site='+encodeURIComponent(t.site)+'&level='+t.level+'&name='+encodeURIComponent(t.title);
+const townLink=p=>'SSGMS_Map_Forge.html#Town&seed='+encodeURIComponent(p.seed)+'&name='+encodeURIComponent(p.name)+'&tsize='+encodeURIComponent(p.tsize)+'&topo='+(p.coast?'Coastal':'Inland');
+function campaignExport(){const C=CAMP,cv=document.createElement('canvas');drawWorld(C.W,cv,{});const people=[];
+  const places=C.places.map(p=>{const b={id:p.id,name:p.name,kind:p.kind,q:p.q,r:p.r,seed:p.seed,note:p.note||'',visited:false,notes:''};if(p.life){b.tsize=p.tsize;b.pop=p.pop;b.coast=!!p.coast;b.shops=p.life.shops;b.rumours=p.life.rumours;b.link=townLink(p);p.life.people.forEach(x=>people.push(Object.assign({id:'np'+people.length,place:p.name,attitude:0,status:'about',notes:''},x)))}
+    if(p.lord)people.push({id:'np'+people.length,name:p.lord,role:'lord of '+p.name,trait:'',wants:'to hold what is theirs',secret:'',place:p.name,attitude:0,status:'about',notes:''});return b});
+  C.factions.forEach(f=>people.push({id:'np'+people.length,name:f.leader,role:'leader of '+f.name,trait:'',wants:f.wants,secret:'',place:f.seat,attitude:0,status:'about',notes:''}));
+  return{tool:'SSGMS Campaign',version:'0.7',name:C.W.name,seed:C.W.opts.seed,miles:C.W.opts.miles,day:1,at:C.start,places,people,factions:C.factions.map(f=>Object.assign({notes:''},f)),
+    threads:C.threads.map(t=>Object.assign({notes:'',link:modLink(t)},t)),road:C.road,log:[{day:1,text:'The campaign begins in '+C.start+'.'}],map:cv.toDataURL('image/jpeg',.82)}}
+
+// ================================================================ THE MODULE: one function, a whole adventure and its player scroll
+/* Owner 12-07 17:32: "create module and scroll should be one function ... complete, piecemeal module, you get room descriptions,
+   encounters, everything you need to run it as a oneshot or part of a larger campaign." The shape is the old one every
+   table knows - a hook, a way in, a guardian, a puzzle, a setback, a master of the place, a reward - in our own words. */
+const SITES={'Ruined keep':{motif:'Monstrous',noun:['Keep','Hold','Watch','Bastion'],was:'a border keep',fell:['fell in one night to an enemy let in by its own steward','was abandoned when the well went bad','burned, and nobody agrees who lit it']},
+ 'Old crypt':{motif:'Undead',noun:['Crypt','Barrow','Catacomb','Ossuary'],was:'the burying place of a family nobody names',fell:['was sealed from the outside, and the seal has been broken','was robbed once, long ago, and the robbers are still here','woke when the bell above it cracked']},
+ 'Sunken temple':{motif:'Aquatic',noun:['Temple','Sanctum','Fane','Cloister'],was:'a temple to a tide god',fell:['slid into the marsh a wall at a time','was drowned on purpose by its last priest','is only above water one week in the year: this one']},
+ 'Wizard\'s cellars':{motif:'Arcane',noun:['Cellars','Workings','Vaults','Laboratory'],was:'the workrooms under a wizard\'s tower',fell:['outlived the wizard, and went on working','were locked when an experiment answered back','are still paying a debt their owner ran up']},
+ 'Bandit warren':{motif:'None',noun:['Warren','Den','Hideout','Burrows'],was:'a mine, worked out long ago',fell:['was taken over by a gang that robs the road','hides people the law wants and people the law forgot','has a new chief, and the old one is in a cell below']},
+ 'Vermin caves':{motif:'Vermin',noun:['Caves','Hollows','Nest','Undercroft'],was:'a granary cellar and the caves behind it',fell:['broke through into something older','has been breeding for three summers','ate the last people sent to clear it']},
+ 'Forge under the hill':{motif:'Fire',noun:['Forge','Foundry','Furnace','Crucible'],was:'a forge worked by people who are gone',fell:['never went cold, and that is the problem','has been relit by somebody who should not have the key','is making something, by itself']},
+ 'Frozen hall':{motif:'Cold',noun:['Hall','Mead Hall','Lodge','Hold'],was:'a hall of a northern chief',fell:['froze in an hour, with the feast still on the table','is kept cold by a grudge','thaws a little more each year, and things thaw with it']}};
+const BOSS={Monstrous:['an ogre who has learned to count','a hobgoblin captain with a plan and a map','a bugbear chief and her two sons'],Undead:['a wight who was the steward','a ghoul that remembers its name','a restless knight who will not put down the banner'],
+ Aquatic:['a merrow matriarch','a sea hag who keeps the tide tables','a giant octopus in the flooded nave'],Arcane:['an apprentice who finished the spell','a bound elemental with one order left','a mimic the size of a wardrobe, and its young'],
+ None:['a bandit captain with a noble\'s ring','a deserter sergeant and a trained cave bear','a smuggler queen who knows everyone\'s price'],Vermin:['a giant spider brood-mother','a carrion crawler grown too big for its tunnel','a rat king, forty rats in one'],
+ Fire:['a salamander at the heart of the forge','a hell hound pack-leader','a cult smith who has stopped needing the bellows'],Cold:['a yeti that guards the high table','a winter wolf and its pack','a white dragon wyrmling on a hoard of frozen cups']};
+const WANT=['a dead man\'s signet, to prove a claim','the bell, the book or the candle taken from the shrine','a prisoner, alive','the ledger of who paid for all this','a cure that is said to be kept here','the heart of the thing, to end it','the master\'s seal, as proof that it is over','a child\'s toy, which is not a toy'];
+const PATRON=['a reeve with too few soldiers','a widow who will pay in land','a priest who cannot go personally','a merchant whose carts go missing','a child with seven copper pieces','the party\'s own debt','a rival party, who want it done first and badly'];
+const SMELL=['cold stone and old smoke','wet earth','lamp oil, long spilled','something sweet and wrong','rust','damp wool','nothing at all, which is strange','tallow and dust','river mud','hot iron'];
+const SOUND=['water dripping, slow','a draught moving somewhere above','your own steps coming back late','scratching that stops when you stop','a low hum in the stone','nothing','a door, far off, closing','wind in a crack like a held note'];
+const LIGHT=['It is black dark.','A grey light comes down a shaft.','Fungus on the walls gives a weak green glow.','A torch still burns in a bracket; someone lit it today.','Dark, except for a line of light under the far door.','It is black dark.','Dark; the dust on the floor is unbroken.'];
+const PUZZLE=['Four statues face the wrong way. Turned to face the door they came from, they open the way on (Investigation DC %d to see the scrape marks; three wrong turns loose darts).',
+ 'A floor of lettered tiles. The safe path spells the name on the lintel (History or Religion DC %d to read it; a wrong tile drops into a pit).',
+ 'Three levers and a counterweight. Two together open the door; any one alone floods the room to the knee (Perception DC %d hears which chains are slack).',
+ 'A door with no handle and a bowl before it. It opens for something given up: a coin is not enough; a memory spoken aloud is (Insight DC %d to read the carving).',
+ 'A mirror shows the room with one thing different. Make the room match the mirror and the wall behind it opens (Perception DC %d).'];
+const SETBACK=['The way back falls in behind you: there is another way out, and it goes through the master of the place.','The thing you came for is not here. A note says where it was taken: the last room.','Someone has been here first. They are hurt, cornered, and they have half of what you need.','The floor gives way into the rubble-filled undercroft ten feet below. Nobody is badly hurt. Climbing out takes ten minutes and a roll on the wandering table.','An alarm goes off, by design or by bad luck. Every wandering check is now made twice.'];
+// ---- Shakespeare's banks (12-07, ScreenPlay\WIP\SSGMS): room openings, features with a PULL (what the players can see is wrong) and a DM line, smells and sounds by place, and the scroll as a letter in each patron's own hand. Gandor ruled the four DM lines that touch a number (20:19) and the child's pay and the rivals (20:21).
+const OPEN=["The door gives, and the room behind it is %F.", "You come into a chamber %F, and the air changes.", "Your light finds the far wall. The room is %F, no more.", "A room %F, lower at one end than the other.", "The passage lets go of you into a space %F.", "Somebody built this room to be seen. It is %F, and every stone is squared.", "Nobody built this room. It is %F because that is where the rock stopped.", "Three steps down, and you are standing in a room %F.", "The floor is worn in a path from this door to that one. The room around the path is %F.", "This room is %F, and it was shut for a reason.", "You smell it before you see it. Then your light gets there. The room is %F.", "A room %F. The dust has things to say about who was here last.", "The door was not locked. The room is %F.", "Here the roof lifts. The room under it is %F.", "Your steps sound different in here. The room is %F, by the echo and then by the eye.", "A square room, %F, with one corner your light does not want to reach.", "The room is %F and feels smaller.", "The room is %F and feels larger.", "Whoever was here last left by the other door, and in a hurry. The room is %F.", "The walls here were plastered once. The room is %F, and the plaster is on the floor."];
+const FEAT_BY_SITE={"Ruined keep": [["an arrow slit, bricked up from the inside", "One brick is newer than the rest and has no mortar round it.", "Behind the brick: a message tube. The steward wrote down who he opened the gate for."], ["a rack for twenty spears, holding one", "The one spear is clean. Everything else in here is rust.", "It is in use. Whoever uses it comes back for it within the hour: add them to the next wandering roll."], ["a long table, laid for a meal nobody ate", "One place has no dust on it.", "Somebody eats here, alone, every night. Under that plate: a key to the next locked door."], ["a hook board for keys, every hook empty but the last", "The key on it is too small for any door you have passed.", "It opens the coffer in the reward room without the trap."], ["a murder hole in the roof, looking down on the door you came in by", "There is a wet patch under it, and it has not rained.", "Lamp oil. Somebody above is ready. Perception at the module dc to hear them breathe."]], "Old crypt": [["a row of stone lids, each cut with a name", "One name has been chiselled off, and not long ago. The chips are white.", "The name was the patron family name. The chips can be pieced together (Investigation at the module dc)."], ["a bier with nothing on it", "The dust on it keeps the shape of what lay there.", "The shape is too short for a grown man. What lay here walks. It is the next fight, or it is behind them."], ["a bell rope hanging through a hole in the roof", "It is swaying, a little, and there is no draught.", "Pull it and everything in the place knows where the party is. Cut it and the master loses his alarm."], ["a wall of niches packed with skulls, all facing the door", "One faces the wall.", "Behind it, a pouch of grave coin, about a tenth of the cache. Turn it back and nothing happens. Take the coin and the skulls all face the party when they next pass."], ["a lamp of red glass on a chain", "There is oil in it. Somebody tends the dead here.", "Put it out and undead in the next room have disadvantage on their first attack: they are looking for the light."]], "Sunken temple": [["a font, full to the brim with clear water", "Everything else in here is silt and weed. The font is clean.", "One drink ends one level of exhaustion, once each. A second drink is salt."], ["a tide mark on the wall, shoulder high", "Below it the carvings are worn smooth. Above it they are sharp, and they are all of hands.", "The hands point the way the water leaves. Follow them: a dry way round one flooded room."], ["an offering bowl set in the floor, full of green coins", "A few on top are bright.", "Somebody still pays. Take the coins (a tenth of the cache) and the next thing from the water goes for whoever carries them."], ["a stair going down into black water", "The third step under the surface has a handprint in the silt.", "Fresh. One person, going down, not coming up. The prisoner or the thief, as the module wants."], ["a great shell hung as a gong, and a striker on a cord", "The cord is new rope.", "Strike it once: the guardian comes to the door and will talk first. Strike it twice: it does not talk."]], "Wizard's cellars": [["a bench of glassware, most of it broken", "One flask is whole, stoppered, and warm.", "A potion, the Forge to pick. Unlabelled. Arcana at the module dc to know it before drinking."], ["a circle cut into the floor and filled with lead", "Something has scuffed a gap in it from the inside.", "Whatever was kept here is loose. Mend the gap (any metal, ten minutes) and it cannot come back through this room."], ["a bookstand with a book chained to it", "The book is open. One page is blank, and the facing page is not.", "The written page is the master weakness, in plain words. The blank page takes whatever is written on it and shows it to the master."], ["a row of jars with things in them", "One of the things turns to keep you in view.", "It is harmless and it is a witness. Asked politely it will nod or shake to three questions."], ["a brass speaking tube in the wall, with a stopper", "Somebody has scratched DO NOT beside it and not finished.", "Unstopped, it carries every word said here to the master room, and every word said there to here."]], "Bandit warren": [["a card table and four stools, one knocked over", "The hands are still on the table. One of them is very good.", "The good hand has a fifth ace under it. Whoever sat there is cheating his own, and can be turned with that."], ["an ore cart on rails that run into the dark", "The wheels have been greased this week.", "It runs downhill to the master room in one round, loudly. Two can ride. It does not stop by itself."], ["a stack of bunks cut into the rock, three high", "One bunk has a curtain. It is drawn.", "A sick bandit, awake, unarmed, and willing to draw the place in the dust for water and a promise."], ["a tally of scratches on the wall, in fives", "The last five were cut in a different hand.", "A count of days. The new hand started when the old chief went into the cell below."], ["a strongbox bolted to the floor, lid up, empty", "The floor under it rings hollow when you step near.", "The real box is under the false one: a cache, if the Forge has one here; if not, the gang ledger."]], "Vermin caves": [["a heap of grain sacks, split and spilled", "The spill has been pushed into a neat ring.", "Something here is cleverer than vermin. The ring is a store. Scatter it and the next group arrives angry and in the open."], ["a heap of gnawed bone and harness", "A buckle in it is silver, and has a crest.", "One of the last people sent to clear it. The crest is worth a reward in town, or a hard question."], ["a hole in the wall, low down, worn smooth as a bowl", "Warm air comes out of it, in breaths.", "The nest is on the other side. A small person can crawl it and come out behind the master."], ["a rope ladder down a shaft, bitten through near the top", "There is a lantern at the bottom, and it is lit.", "Someone is alive down there and has been for two days. They will shout if they hear voices."], ["a mass of nest stuff across one corner, floor to roof", "Something in it is the size of a person and still wearing boots.", "Dead a week. Good boots, a full pack, and a map of the first half of this place with one room crossed out."]], "Forge under the hill": [["an anvil, with a hammer laid across it", "The handle of the hammer is warm where a hand would hold it.", "Whoever takes it up knows, for a breath, what was last made here. Tell them the master weakness in one image."], ["a quench trough, the water gone to rust", "Something bright lies on the bottom.", "A finished blade, unrusted. A fine weapon. The water is scalding for one round after it is drawn."], ["a rack of blades, every one finished but the last", "The last has a name half cut into it.", "The first letters of the name of whoever relit the forge. The patron will know the rest."], ["a bellows as big as a bed, worked by a chain", "The chain is moving, a link at a time.", "Jam it and every fire creature in the place starts 5 hit points down. Something will come to see why: one roll on the wandering table."], ["a stack of moulds along the wall, all for the same key", "One mould has metal still in it.", "A key, cooled. It opens the master door. It was meant for somebody who has not come yet."]], "Frozen hall": [["a feast table under a skin of ice", "Under the ice a hand is still closed on a cup.", "Chip the cup free: silver, worth taking. The hand opens when it is taken, and that is all it does."], ["a high seat, carved with wolves", "There is no frost on the seat itself.", "Whoever sits is warm, and is seen: the master knows a stranger is in the chair, and which one."], ["a row of shields along the wall, each rimed white", "One has been wiped clear, and lately. Its device is a closed door.", "Behind it, the hall door bar. With the bar, one door in this place can be held against anything for an hour."], ["a fire pit, the logs frozen in the middle of burning", "The flames are there too, in ice, and they lean toward you.", "Break one off: it burns as a torch that gives no heat and is not put out by wind or water, for a day."], ["a harp with one string left", "The string is humming.", "It hums louder near the thing the patron wants. Carried, it is a compass, and it is loud."]]};
+const SMELL_BY_SITE={"Ruined keep": ["old thatch and bird lime", "cold ash, raked over", "wet leather"], "Old crypt": ["dry flowers", "candle wax and stone dust", "cloves, which somebody put here to cover something"], "Sunken temple": ["low tide", "wet rope", "salt and green wood"], "Wizard's cellars": ["struck flint", "vinegar and hot glass", "rain, though there is no window"], "Bandit warren": ["onions frying, not long ago", "pipe smoke", "too many people and one bucket"], "Vermin caves": ["sour grain", "a kennel", "ammonia, sharp enough to water the eyes"], "Forge under the hill": ["coal smoke", "quenched iron", "singed hair"], "Frozen hall": ["snow, clean and flat", "old mead", "cold fat and pine pitch"]},SOUND_BY_SITE={"Ruined keep": ["pigeons shifting in the roof", "a shutter knocking, not in time with the wind", "a pebble, falling a long way"], "Old crypt": ["a bell, struck once, somewhere above", "your own breathing, and then someone else keeping time with it", "stone settling on stone"], "Sunken temple": ["water slapping in the next room", "a slow suck and gurgle, like a drain", "something heavy turning over under water"], "Wizard's cellars": ["glass ticking as it cools", "a page turning", "a voice counting, very quietly, in the wall"], "Bandit warren": ["laughter, two rooms off, cut short", "a whetstone", "dice in a cup"], "Vermin caves": ["a rustle that runs right round the room and stops", "chewing", "small claws on stone, a great many"], "Forge under the hill": ["a hammer, far below, on a slow beat", "the roar of a draught in a flue", "metal ticking as it cools"], "Frozen hall": ["ice creaking in the beams", "a drip that was not there a minute ago", "a horn, a long way off, or the wind doing a horn"]};
+const LETTERS={"a reeve with too few soldiers": ["To any armed company on the road.<br><br>By my authority as reeve of %TOWN. I need %WANT out of %PLACE. I have nine men and a wall to keep, and I will not spend the one to lose the other. %PAY gp, counted out in front of witnesses, on the day it is done.<br><br>The place was %WAS. It %FELL. That is all I know and more than I like.<br><br>Report to the gatehouse. Come sober.", "Notice.<br><br>Wanted, for work the watch cannot be spared for: %WANT, brought out of %PLACE. Pay is %PAY gp. No advance. No questions asked about method, within the law of this town.<br><br>%PLACE was %WAS. It %FELL. I have a report on my table from the last man I sent. It is one line long.<br><br>Ask at the gatehouse of %TOWN for the reeve. If I am on the wall, wait."], "a widow who will pay in land": ["To whoever is brave, or needs a home.<br><br>I have no coin worth your trouble. I have a house field and a water right outside %TOWN, and a lawyer who says they come to about %PAY gp, and they are yours, signed over, for %WANT.<br><br>It is in %PLACE. That was %WAS, before it %FELL. My husband knew the way in. I do not, and I would not ask him now if I could.<br><br>I am at the last house on the mill lane. The door is the green one.", "Sir or madam,<br><br>I am told this is how such things are done. I want %WANT. It is in %PLACE, which was %WAS and which %FELL. I have written that sentence four times and it does not get better.<br><br>I can pay %PAY gp in good land. I cannot pay it twice, so please do not send for more halfway.<br><br>Call after noon. Mill lane in %TOWN, the green door. Wipe your boots."], "a priest who cannot go personally": ["Friends, if I may call you that before we have met.<br><br>There is %WANT in %PLACE, and it should not be there. I would go and fetch it. I have been told plainly that I may not, and by whom is my own trouble.<br><br>The shrine will give %PAY gp, which is the roof fund. I ask you to earn it honestly so that I can face the roof.<br><br>%PLACE was %WAS. It %FELL. I will tell you what else I know in person, not on paper.<br><br>Come to the side door of the shrine in %TOWN, after the evening bell.", "To the bearer.<br><br>I am forbidden to leave %TOWN and I am forbidden to say why. I am not forbidden to write letters.<br><br>Bring %WANT out of %PLACE. The place was %WAS, and it %FELL, and what is in it now I have only prayed about. %PAY gp from the shrine box, and whatever a blessing is worth to you.<br><br>Side door. Evening bell. Knock twice, then once."], "a merchant whose carts go missing": ["Terms of engagement.<br><br>Party of the first part: myself. Party of the second part: you, if you can read this and lift a sword. Object: %WANT, recovered from %PLACE. Fee: %PAY gp on delivery, less nothing.<br><br>I have lost three carts on that road. I do not lose things. %PLACE was %WAS, and it %FELL, and I believe my carts and that fact are acquainted.<br><br>My counting room is over the chandler in %TOWN. Mornings. Bring this paper.", "To competent persons only.<br><br>%PAY gp for %WANT. It is in %PLACE. I am paying over the odds and I know it, so do not waste my morning bargaining.<br><br>What I am told: the place was %WAS. It %FELL. What I am not told is why my drivers will no longer take the road past it for double wages.<br><br>Over the chandler, %TOWN. Ask for the owner, not the clerk."], "a child with seven copper pieces": ["PLEASE HELP<br><br>I need %WANT. It is in %PLACE. Everybody knows it is there and nobody will go.<br><br>I have seven coppers. I counted. You can have all of them. One is bent but it is still good.<br><br>My gran says %PLACE was %WAS and it %FELL and I am not to go near it. I am not going near it. I am asking you.<br><br>I will be by the horse trough in %TOWN every day after chores until somebody comes.", "To a hero<br><br>I do not know how to write to a hero so this is how.<br><br>There is %WANT in %PLACE. I need it back. I can not tell you why in a letter because my brother reads my letters.<br><br>I can pay seven coppers now and more when I am big.<br><br>%PLACE was %WAS. Then it %FELL. That part is true, I asked two grown ups.<br><br>I am the one sitting on the horse trough in %TOWN. I have a red hat."], "the party's own debt": ["To the undersigned, who know who they are.<br><br>Your note has come due. You have not got it. I know you have not got it, because I know what you have got.<br><br>So here is a kindness. Bring me %WANT out of %PLACE and the note is torn up in front of you, and %PAY gp on top for your trouble, because I am not a hard man.<br><br>%PLACE was %WAS. It %FELL. Somebody in your line of work should find that interesting.<br><br>The back room of the cooper in %TOWN. You remember the way.", "A reminder, sent in friendship.<br><br>What you owe has not grown smaller by being ignored. I would rather have %WANT than your excuses, and it happens to be sitting in %PLACE.<br><br>Fetch it and we are square, with %PAY gp over. Do not fetch it and we will talk about your horses.<br><br>They say %PLACE was %WAS and that it %FELL. I say it is a place with something in it that I want.<br><br>The cooper in %TOWN. Back room. Come before the month turns."], "a rival party, who want it done first and badly": ["To the other lot.<br><br>You will have heard that there is %PAY gp going for %WANT out of %PLACE. You will have heard we took the job.<br><br>We are writing to say do not trouble yourselves. %PLACE was %WAS. It %FELL. It is no place for people who need a letter to find it.<br><br>If you turn up anyway we are at the big table in the taproom in %TOWN, and the first round is on whoever comes back second.", "Posted in the taproom, %TOWN.<br><br>WAGER. We say we will have %WANT out of %PLACE before any other company in this town has found the door. %PAY gp says so, held by the landlord.<br><br>For the slow: the place was %WAS, and it %FELL. Start there. We already have.<br><br>Takers sign below. Bring your own rope."]};
+function tierDmg(lv){return lv<=4?'2d6':lv<=10?'4d6':lv<=16?'8d6':'12d6'}
+function moduleDoc(o){const r=RNG(o.seed+'|module'),site=SITES[o.site],lv=Math.max(1,Math.min(20,+o.level||1)),ps=Math.max(1,+o.party||4),dc=10+Math.min(8,Math.floor(lv/2));
+  const dsize={'One-shot (2-3 hours)':'Small','Evening (4 hours)':'Medium','Two sessions':'Large'}[o.length];
+  const d=dungeon({seed:o.seed,name:o.name||('The '+r.pick(['Sunken','Forgotten','Whispering','Ashen','Hollow','Broken','Silent','Drowned','Black','Lost'])+' '+r.pick(site.noun)+' of '+pname(r)),level:lv,party:ps,motif:site.motif,size:dsize,roomLayout:'Scattered',roomSize:'Medium',doors:'Standard',corridors:'Errant',deadends:'All',stairs:'No',egress:'Yes',style:o.style,grid:'Square'});
+  // the way in: the room nearest a way in from the edge; then walk the place and find how far each room is from it
+  const way=d.ways[0]||{x:1,y:1},byDist=d.rooms.slice().sort((a,b)=>(Math.abs(a.x-way.x)+Math.abs(a.y-way.y))-(Math.abs(b.x-way.x)+Math.abs(b.y-way.y))),entry=byDist[0];
+  const wdx=way.x-d.W/2,wdy=way.y-d.H/2,side=Math.abs(wdx)>Math.abs(wdy)?(wdx>0?'east':'west'):(wdy>0?'south':'north');   // Gandor: a rumour marked true is true on the map
+  const dist={},q=[[entry.x,entry.y,0]],seen=new Set();while(q.length){const[x,y,n]=q.shift(),k=x+','+y;if(seen.has(k)||!d.g[y]||!d.g[y][x])continue;seen.add(k);const id=d.rid[y][x];if(id&&dist[id]===undefined)dist[id]=n;q.push([x+1,y,n+1],[x-1,y,n+1],[x,y+1,n+1],[x,y-1,n+1])}
+  const order=d.rooms.slice().sort((a,b)=>(dist[a.id]||0)-(dist[b.id]||0)),n=order.length,boss=order[n-1],vault=order.slice(0,n-1).sort((a,b)=>(a.w*a.h)-(b.w*b.h)).find(x=>(dist[x.id]||0)>(dist[boss.id]||0)*.6&&x!==entry)||order[n-2];
+  const mid=order.filter(x=>x!==entry&&x!==boss&&x!==vault),guardian=mid[0],puzzle=mid[Math.floor(mid.length*.4)],setback=mid[Math.floor(mid.length*.7)];
+  const role=new Map([[entry,'The way in'],[guardian,'The guardian'],[puzzle,'The puzzle'],[setback,'The setback'],[boss,'The master of the place'],[vault,'The reward']]);
+  const pool=BEAST[site.motif]||BEAST.None,weak=WEAK[site.motif]||WEAK.None,bossWho=r.pick(BOSS[site.motif]),want=r.pick(WANT),patron=r.pick(PATRON),fell=r.pick(site.fell),town=pname(r);
+  // the treasure (Gandor 5.2): 100 gp x level x heads, give or take a quarter; half in the reward room, the rest in two or three other places; the patron pays a third on top
+  const total=Math.round(100*lv*ps*(.75+r()*.5)/10)*10,pay=Math.round(total/3/10)*10,others=r.shuffle(mid.filter(x=>x!==puzzle)).slice(0,Math.min(mid.length-1,r.int(2,3))),share=others.length?Math.round((total/2)/others.length/5)*5:0;
+  const cache=new Map(others.map(x=>[x,share]));
+  // the master (5.1): HARD if the party is fresh, DEADLY met head on with the alarm raised; no single monster over level + 2
+  const hardB=lineOf(HARDL,lv)*ps;let mr=Math.max(1,Math.min(10,lv+1));while(mr>0&&COST[mr]>hardB)mr--;
+  const gleft=hardB-COST[mr],gpool=pool.filter(b=>b[2]<mr&&COST[b[2]]<=gleft).sort((a,c)=>c[2]-a[2]);let guards=[],gp=0;for(const b of gpool){if(guards.length>=2)break;const k=Math.min(guards.length?3:5,Math.floor((gleft-gp)/COST[b[2]]));if(k>=1){guards.push((k===1?aan(b[0]):k+' '+b[1])+' ('+statLine(b[2])+(k>1?' each':'')+'; '+b[3]+')');gp+=k*COST[b[2]]}}
+  const mpts=COST[mr]+gp;
+  const names=r.shuffle(RNAMES.slice());let lastFeat='',hardDone=false,fights=0;const rooms=[];
+  const bank=r.shuffle((FEAT_BY_SITE[o.site]||[]).slice()),smells=SMELL.concat(SMELL_BY_SITE[o.site]||[],SMELL_BY_SITE[o.site]||[]),sounds=SOUND.concat(SOUND_BY_SITE[o.site]||[],SOUND_BY_SITE[o.site]||[]);
+  for(const rm of order){const k=rm.key,rl=role.get(rm)||'',ft=k.size,door0=k.doors[0]?k.doors[0].dir:'only';
+    if(k.feature===lastFeat)k.feature=r.pick(FEAT.filter(f=>f.replace('%d','')!==lastFeat)).replace('%d',r.pick(['north','south','east','west']));lastFeat=k.feature;
+    const exits=k.doors.length?k.doors.map(x=>cap(x.dir||'one side')+': '+(x.type==='secret'?'a secret door (Perception DC '+(dc+3)+')':x.type==='locked'?'a locked door (thieves\' tools DC '+(dc+1)+', or force DC '+(dc+4)+')':x.type==='trapped'?'a trapped door ('+r.pick(TRAPS).replace('%d','near')+'; spot it DC '+(dc+1)+', '+tierDmg(lv)+' damage)':x.type==='arch'?'an open arch':x.type==='portcullis'?'a portcullis (lift DC '+(dc+5)+', or the winch beyond)':'a door')+(x.to?' to '+x.to:'')).join('. ')+'.':'No way on that you can see.';
+    const own=!rl&&bank.length?bank.pop():null;if(own)k.feature=own[0];lastFeat=k.feature;
+    const ra=r.pick(OPEN).replace('%F',ft)+' '+cap(k.feature)+'. '+(own?own[1]+' ':'')+r.pick(LIGHT)+' It smells of '+r.pick(smells)+'; you hear '+r.pick(sounds)+'.',touch=own?'If they look closer: '+own[2].replace(/at the module dc/g,'DC '+dc)+' ':'';
+    const floor=r.pick(FLOOR).replace('DC 12','DC '+dc);let dm='',enc='',tr='',word='',back='',name=rl||names.pop()||'The far room';
+    const fight=(e,extra)=>{fights++;word=e.word;back='If they come back: '+r.pick(RETURN)+'.';return e.text+'. '+e.word+' for '+ps+' at level '+lv+' ('+e.pts+' points). They want '+r.pick(WANTS_M)+'; when it goes badly they '+r.pick(BADLY)+'. '+(extra||'')+'Battlemap: they start '+r.pick(['at the far wall','in the middle of the room','spread along one wall','behind cover near the far door','on both sides of the way in, in the dark'])+'; the party comes in by the '+door0+' door; on the floor, '+floor+'.'};
+    if(rl==='The way in'){dm='The old way in is on the '+side+' side, under a thorn that has grown across it. Tracks show '+r.pick(['one set of boots going in and none coming out','many feet, small, recent','drag marks','nothing: the floor has been swept'])+' (Survival DC '+dc+').';enc='Nobody here, unless the party is loud: then roll on the wandering table once.'}
+    else if(rl==='The guardian'){const e=encounter(r,pool,lv,ps,'fair');enc=fight(e,'They are set to watch this way'+r.pick([', and have a horn: if it sounds, the master is ready',' and can be bribed with food or coin (Persuasion DC '+(dc+2)+')',', and will send one runner to the master in the second round'])+'. ')}
+    else if(rl==='The puzzle'){dm=r.pick(PUZZLE).replace('%d',dc)+(site.motif==='Arcane'?' The master\'s true name is scratched under the lintel.':'');enc='No fight. If the party takes more than ten minutes, roll on the wandering table.'}
+    else if(rl==='The setback'){dm=r.pick(SETBACK);if(r.chance(.5)){const e=encounter(r,pool,lv,ps,'fair');enc=fight(e,'They arrive two rounds after it happens. Count it as one step harder than its word: the party is out of place. ')}else enc='No fight, but the plan has to change.'}
+    else if(rl==='The master of the place'){fights+=2;word=diffWord(mpts,lv,ps);
+      enc=cap(bossWho)+' ('+statLine(mr)+'), '+(guards.length?'guarded by '+guards.join(' and '):'alone')+'. '+word+' for '+ps+' at level '+lv+' ('+mpts+' points) if the party is fresh and the alarm never sounded; DEADLY if the guardian raised it: the guardian\'s survivors are here too. Weakness: '+weak[1]+' Wants: to be left alone with '+want.replace(/^a |^the /,'the ')+'. Tactics: '+r.pick(['uses the room - the high ground, the one door, the dark','sends the guards in and watches what the party can do','talks first, and means some of it','fights to the death here and nowhere else'])+'. Battlemap: the master at the far end, the guards between, the party at the '+door0+' door; on the floor, '+floor+'.';
+      dm='This is where '+want+' is. '+r.pick(['The master will trade it for a way out.','It is on the master\'s person.','It is in plain sight, and trapped (spot it DC '+(dc+1)+'; '+tierDmg(lv)+' damage, Dexterity save DC '+(dc+1)+' for half).','It is not quite what the patron said it was.']);back='If they come back: the place has a new master within a month, and it is one of the guards.'}
+    else if(rl==='The reward'){const v=Math.round(total/2/5)*5,hist=lv>=7?2:lv>=3?1:0;tr=cap(r.pick(LOOT))+' and '+r.pick(LOOT)+', against the far wall: about '+v+' gp in all.'+(hist?' With it, '+r.shuffle(HISTORY.slice()).slice(0,hist).join(', and ')+'.':'')+' '+r.pick(['There is a second, smaller cache behind it (Investigation DC '+(dc+2)+').','Taking all of it needs a cart, or three trips.','Somebody will come looking for this.']);dm=r.pick(['Locked (thieves\' tools DC '+(dc+2)+'): the master has the key.','Hidden: the door is the back of a shelf (Investigation DC '+(dc+1)+').','Open, because nobody was meant to get this far.'])}
+    else{const w=k.what||'Empty.';
+      if(w.startsWith('Monster')){const e=encounter(r,pool,lv,ps,hardDone?r.pick([.6,1]):'hard');hardDone=true;enc=fight(e)}
+      else if(w.startsWith('Trap')){const t=r.pick(TRAPS).replace('%d',r.pick(['north','south','east','west']));dm='Trap: '+t+'. Spot it: Perception DC '+(dc+1)+'. Disarm: thieves\' tools DC '+(dc+2)+'. Sprung: '+tierDmg(lv)+' damage, Dexterity save DC '+(dc+1)+' for half.';back='If they come back: the trap has been reset, by somebody.'}
+      else if(w.startsWith('Special'))dm=w;
+      else dm='Nobody here. '+cap(r.pick(['a good place to rest, once: an hour here is safe, a night is not','signs of who lives here: bedding, bones, a game scratched on the floor','a dead end that somebody has tried to dig out of','a message chalked on the wall, half rubbed out: it names the master']))+'.'}
+    if(touch)dm=touch+dm;
+    if(cache.has(rm))tr=(tr?tr+' ':'')+cap(r.pick(LOOT))+', '+r.pick(['under a loose flagstone (Investigation DC '+dc+')','in plain sight on a shelf','on the body of the last person to try this','behind '+k.feature.replace(/^a |^an /,'the ')])+': about '+cache.get(rm)+' gp.';
+    rooms.push({rm,rl,name,ra,dm,enc,tr,exits,word,back})}
+  if(!hardDone&&rooms.length>2){const x=rooms.find(y=>!y.rl&&!y.enc);if(x){const e=encounter(r,pool,lv,ps,'hard');fights++;x.word=e.word;x.enc=e.text+'. '+e.word+' for '+ps+' at level '+lv+' ('+e.pts+' points). They want '+r.pick(WANTS_M)+'; when it goes badly they '+r.pick(BADLY)+'. Battlemap: they start in the middle of the room; on the floor, '+r.pick(FLOOR)+'.';x.back='If they come back: '+r.pick(RETURN)+'.'}}
+  const wand=[];for(let i=1;i<=6;i++){if(i===6){wand.push([i,'Nobody. But the party hears '+r.pick(SOUND)+'.']);continue}const e=encounter(r,pool,lv,ps,r.pick([.5,.6,.8,1]));wand.push([i,e.text+(i<=2?', hunting':i<=4?', on their way somewhere else':', running from something')+'. '+e.word+'.'])}
+  const rum=r.shuffle([['True','The old way in is on the '+side+' side, under the thorn.'],['True','Whatever holds it '+weak[0]+'.'],['False','There is a dragon. (There is not.)'],['Half true','The last people to go in came out rich. (One did. Ask what happened to the others.)'],['True','It '+fell+'.'],['False','It is empty. People just like a story.']]).slice(0,4);
+  const wantShort=want.split(',')[0];
+  const hooks=['Paid work: '+patron+' in '+town+' offers '+pay+' gp for '+want+'.','Personal: something of the party\'s own was taken there last night.','On the road: weather drives the party to shelter in the way in, and the way in is not empty.'];
+  const next=['The '+wantShort.replace(/^a |^the /,'')+' has a twin, and somebody else is already looking for it.','The master of the place answered to someone. A letter in the last room says who, and where.','What happened here is happening again, two valleys over: another place that '+fell.split(',')[0]+'.'];
+  const child=/child/.test(patron),rivals=/rival/.test(patron),debt=/debt/.test(patron);
+  if(child){hooks[0]='A plea: '+patron+' in '+town+' asks for '+want+'. Seven coppers is the pay. (The '+pay+' gp the job would have paid is on the master\'s hoard instead: Gandor.)';const mroom=rooms.find(x=>x.rl==='The master of the place');if(mroom)mroom.tr=(mroom.tr?mroom.tr+' ':'')+'On the hoard, the pay nobody offered: about '+pay+' gp.'}
+  if(debt)hooks[0]+=' The lender does not want it for himself. He has a buyer. Who, is the next adventure.';
+  if(rivals){hooks[0]+=' The rivals ('+Math.max(1,ps-1)+' of them, FAIR for the party as a group) go in the day before. Their camp is at the way in: not a fight unless the party makes it one.';const before=rooms[rooms.length-2];if(before&&!before.rl)before.dm=(before.dm?before.dm+' ':'')+'One of the rival party is here, alive, and will say what the master did to the others.'}
+  const letter=r.pick(LETTERS[patron]||['To whoever will take the work.<br><br>'+hooks[0]]).replace(/%WANT/g,want).replace(/%PLACE/g,d.name).replace(/%TOWN/g,town).replace(/%PAY/g,pay).replace(/%WAS/g,site.was).replace(/%FELL/g,fell);
+  return{d,letter,site:o.site,rooms,role,wand,rum,hooks,next,bossWho,want,patron,fell,town,lv,ps,dc,xpNote:fights,treasure:total,pay,was:site.was,length:o.length,side,weak:weak[1]}}
+
+function renderModule(M){document.body.classList.add('mod');const d=M.d,cv=document.createElement('canvas');drawSquare(d,cv,Math.max(16,Math.min(26,Math.floor(880/d.W))));const dmMap=cv.toDataURL('image/png');
+  const cv2=document.createElement('canvas');drawSquare(d,cv2,Math.max(16,Math.min(26,Math.floor(880/d.W))),{clean:true});const plMap=cv2.toDataURL('image/png');const h=[];
+  h.push('<h1>'+esc(d.name)+'</h1><p>An adventure for '+M.ps+' characters of level '+M.lv+'. '+M.length+'. '+d.rooms.length+' rooms. Seed '+esc(d.opts.seed)+'.</p>');
+  h.push('<h2>What this place is</h2><p>It was '+M.was+'. It '+esc(M.fell)+'. It is held now by '+esc(M.bossWho)+', and in it is '+esc(M.want)+'.</p><p class="dim">Every fight is measured on our own table: FAIR is won 97 times in 100 with someone down about one fight in three; HARD 85 in 100 with someone down most fights; DEADLY is worse. Each creature carries its rank\'s numbers in the room where it stands.'+(M.lv>10?' Above level 10 the table is not measured: treat the words as a guide.':'')+'</p>');
+  h.push('<h2>Getting the party there</h2><p>'+M.hooks.map((x,i)=>'<b>Hook '+(i+1)+'.</b> '+esc(x)).join('<br>')+'</p>');
+  h.push('<h3>What people say in '+esc(M.town)+'</h3><table><tr><th>d4</th><th>Rumour</th><th>It is</th></tr>'+M.rum.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x[1].replace(/ \(.*\)$/,''))+'</td><td>'+x[0]+'</td></tr>').join('')+'</table>');
+  h.push('<h2>The map</h2><img src="'+dmMap+'" alt="The DM\'s map"><p class="dim">One square is five feet. S is a secret door; a dot in a door is a lock; a cross is a trap; dots across a doorway are a portcullis.</p>');
+  h.push('<h3>Wandering</h3><p>Roll a d6 every half hour in the place, and whenever the party makes a great noise. On a 1, roll here:</p><table><tr><th>d6</th><th>Who comes</th></tr>'+M.wand.map(x=>'<tr><td>'+x[0]+'</td><td>'+esc(x[1])+'</td></tr>').join('')+'</table>');
+  h.push('<h2>The rooms, in the order the party is likely to find them</h2>');
+  for(const x of M.rooms){h.push('<div class="rm"><h3>'+x.rm.id+'. '+esc(x.name)+'<span class="tag">'+x.rm.key.size+'</span>'+(x.word?'<span class="tag">'+x.word+'</span>':'')+'</h3><div class="ra">'+esc(x.ra)+'</div>'+
+    (x.dm?'<p class="dm"><b>For the DM.</b> '+esc(x.dm)+'</p>':'')+(x.enc?'<p><b>Who is here.</b> '+esc(x.enc)+'</p>':'')+(x.tr?'<p><b>Treasure.</b> '+esc(x.tr)+'</p>':'')+'<p class="dim"><b>Ways on.</b> '+esc(x.exits)+'</p>'+(x.back?'<p class="dim">'+esc(x.back)+'</p>':'')+'</div>')}
+  h.push('<h2>Ending it</h2><p><b>If the party wins:</b> '+esc(M.patron.replace(/^a |^the /,'The '))+' pays, and '+esc(M.town)+' talks about it for a season. <b>If they leave it half done:</b> the place is warned, and harder next time: add one to every group. <b>If they fall:</b> they wake as prisoners in the master\'s room; getting out is the next session.</p>');
+  h.push('<p><b>Rewards.</b> About '+M.treasure+' gp of treasure in the place (half of it in the reward room), plus '+M.pay+' gp from the patron. '+M.xpNote+' fights worth counting: enough, with the story, for '+(M.lv<3?'a level':'a good part of a level')+'.</p>');
+  h.push('<h3>If this is part of a larger campaign</h3><p>'+M.next.map(esc).join('<br>')+'</p>');
+  // the player scroll: what the players are given
+  h.push('<div class="scroll page"><h1>'+esc(d.name)+'</h1><p class="dim">The players\' scroll: hand this out.</p><div class="letter">'+M.letter.split('<br>').map(esc).join('<br>')+'</div>'+
+    '<h3>What you have heard</h3><p>'+M.rum.map(x=>'"'+esc(x[1].replace(/ \(.*\)$/,''))+'"').join('<br>')+'</p><h3>What is known of the place</h3><img src="'+plMap+'" alt="The players\' map"><p class="dim">An old plan, as far as anyone remembers it. One square is five feet.</p><h3>Notes</h3><p style="height:160px;border:1px solid var(--line)"></p></div>');
+  $('doc').innerHTML=h.join('');$('note').textContent='A whole module and its player scroll, made in one go. Print it all, or print only the scroll for the players. Same seed, same module.'}
+
+// ================================================================ the page
+const F={Dungeon:[['name','Name','text',''],['level','Dungeon level','number',3],['party','Party size','number',4],['motif','Motif','sel',Object.keys(MOTIF)],['size','Dungeon size','sel',Object.keys(DSIZE),'Medium'],
+  ['roomLayout','Room layout','sel',['Sparse','Scattered','Dense','Symmetric'],'Scattered'],['roomSize','Room size','sel',Object.keys(RSIZE),'Medium'],['doors','Doors','sel',Object.keys(DOORS),'Standard'],
+  ['corridors','Corridors','sel',['Labyrinth','Errant','Straight'],'Errant'],['deadends','Remove dead ends','sel',['None','Some','All'],'Some'],['stairs','Stairs','sel',['No','Yes','Many'],'Yes'],['egress','Ways in from the edge','sel',['No','Yes','Many'],'Yes'],
+  ['style','Map style','sel',Object.keys(STY),'Inked (hand-drawn)'],['grid','Grid','sel',['Square','None']]],
+ Building:[['name','Name','text',''],['btype','Kind','sel',['Inn','Tavern','Shrine','Temple','Keep','Shop']],['bsize','Size','sel',['Small','Medium','Large'],'Medium'],['quality','Quality (inns)','sel',['Poor','Common','Good'],'Common'],['style','Map style','sel',Object.keys(STY),'Inked (hand-drawn)'],['grid','Grid','sel',['Square','None']]],
+ Town:[['name','Name','text',''],['tsize','Town size','sel',Object.keys(TSIZE),'Small town'],['env','Environment','sel',['Grassland','Forest','Mountain','Desert','Arctic','Subterranean']],['topo','Topography','sel',['Inland','Coastal','Island']],['river','River','sel',['Yes','No']],['walled','Walled','sel',['Yes','No']],['hexgrid','Hex grid','sel',['Yes','No']]],
+ Module:[['name','Title (blank: one is made)','text',''],['site','The place','sel',Object.keys(SITES)],['level','Party level','number',3],['party','Party size','number',4],['length','Length','sel',['One-shot (2-3 hours)','Evening (4 hours)','Two sessions']],['style','Map style','sel',Object.keys(STY),'Inked (hand-drawn)']],
+ Campaign:[['name','Name of the land','text',''],['wsize','Map size','sel',['Small','Medium','Large'],'Medium'],['water','% water','number',50],['ice','% ice','number',10],['wstyle','Map style','sel',['Atlas','Antique']],['rivers','Rivers','sel',['No','Yes','Many'],'Yes'],['places','Cities and castles','sel',['Yes','Many'],'Yes'],['miles','Miles a hex','number',24],['hexgrid','Hex grid','sel',['Yes','No']],['labels','Labels','sel',['Yes','No']]],
+ World:[['name','Name','text',''],['wsize','Map size','sel',['Small','Medium','Large'],'Medium'],['water','% water','number',55],['ice','% ice','number',12],['wstyle','Map style','sel',['Atlas','Antique']],['rivers','Rivers','sel',['No','Yes','Many'],'Yes'],['places','Cities and castles','sel',['No','Yes','Many'],'Yes'],['miles','Miles a hex','number',24],['hexgrid','Hex grid','sel',['Yes','No']],['labels','Labels','sel',['Yes','No']]]};
+let TAB='Dungeon',MAP=null;const $=id=>document.getElementById(id);
+function form(){const h=['<label>Seed</label><input type="text" id="f_seed" value="'+esc((MAP&&MAP.opts.seed)||newSeed())+'">'];
+  for(const[k,lab,type,v,def]of F[TAB]){h.push('<label>'+lab+'</label>');if(type==='sel')h.push('<select id="f_'+k+'">'+v.map(x=>'<option'+(x===(def||v[0])?' selected':'')+'>'+x+'</option>').join('')+'</select>');else h.push('<input type="'+type+'" id="f_'+k+'" value="'+esc(v)+'">')}
+  $('opts').innerHTML=h.join('');$('tabs').innerHTML=Object.keys(F).map(t=>'<button class="'+(t===TAB?'on':'')+'" data-t="'+t+'">'+t+'</button>').join('');
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;MAP=null;form();generate()})}
+function newSeed(){return Math.random().toString(36).slice(2,8)}
+function read(){const o={seed:$('f_seed').value.trim()||newSeed()};for(const[k,,type]of F[TAB]){const v=$('f_'+k).value;o[k]=type==='number'?(+v||0):v}return o}
+let MOD=null;
+function generate(o){o=o||read();document.body.classList.remove('mod');$('prs').style.display=TAB==='Module'?'':'none';$('prt').textContent=TAB==='Module'?'Print the module (with the scroll)':'Print map and key';
+  if(TAB==='Module'){$('trk').style.display='none';CAMP=null;MOD=moduleDoc(o);MAP=MOD.d;renderModule(MOD);return}
+  $('trk').style.display=TAB==='Campaign'?'':'none';CAMP=null;
+  if(TAB==='Campaign'){MOD=null;CAMP=campaignOf(o);MAP=CAMP.W;draw();$('key').innerHTML=campaignKey(CAMP);$('note').textContent='A whole land: its towns, shops, people, powers and the adventures waiting in it. Send it to the Campaign Tracker to run it.';$('bm').style.display='none';return}
+  MOD=null;MAP=TAB==='Dungeon'?dungeon(o):TAB==='Building'?building(o):TAB==='Town'?town(o):world(o);draw();key();$('bm').style.display='none'}
+function draw(clean){const cv=$('cv');if(MAP.kind==='world')drawWorld(MAP,cv,{clean});else if(MAP.kind==='town')drawTown(MAP,cv,{clean});else drawSquare(MAP,cv,Math.max(14,Math.min(30,Math.floor(1180/MAP.W))),{clean})}
+function key(){const m=MAP,h=[];
+  if(m.kind==='dungeon'||m.kind==='building'){$('note').textContent='Click a room in the key for its battlemap at table scale (one inch a square when printed at 100%).';
+    h.push('<h2>'+esc(m.name)+'</h2>');if(m.notes)m.notes.forEach(([a,b])=>h.push('<p><b>'+a+':</b> '+esc(b)+'</p>'));
+    if(m.kind==='dungeon')h.push('<p class="dim">'+m.rooms.length+' rooms, '+m.doors.length+' doors, '+m.stairs.length+' stairs. Level '+m.opts.level+' for a party of '+m.opts.party+'. Motif: '+m.opts.motif+'.</p>');
+    for(const rm of m.rooms){const k=rm.key;h.push('<div class="room" data-id="'+rm.id+'"><h3>'+rm.id+'. '+esc(rm.name||'Room '+rm.id)+'</h3><p>'+k.size+(k.feature?'. '+cap(esc(k.feature))+'.':'.')+'</p>'+(k.what?'<p>'+esc(k.what)+'</p>':'')+(k.setup?'<p class="dim">'+esc(k.setup)+'</p>':'')+
+      '<p class="dim">'+(k.doors.length?k.doors.map(d=>cap(d.dir||'a')+': '+d.type+(d.to?' to '+d.to:(m.kind==='building'&&!d.to?' to outside':''))).join('; '):'No doors found.')+'.</p></div>')}
+    if(m.stairs.length)h.push('<h3>Stairs</h3><p>'+m.stairs.map(s=>cap(s.dir)).join('; ')+'.</p>')}
+  else if(m.kind==='town'){$('note').textContent='Each hex is a block about 100 feet across. Numbers are in the key. Square-grid interiors for any numbered place: the Building tab.';
+    h.push('<h2>'+esc(m.name)+'</h2><p class="dim">'+m.opts.tsize+', about '+m.pop.toLocaleString()+' people. '+m.opts.env+', '+m.opts.topo.toLowerCase()+(m.walled?', walled':'')+', '+m.gates.length+' gate'+(m.gates.length===1?'':'s')+'.</p>');
+    for(const s of m.spots)h.push('<h3>'+s.n+'. '+esc(s.label)+'</h3><p class="dim">'+s.district+'</p><p>'+esc(s.blurb)+'</p>');
+    h.push(lifeHtml(m.life));h.push('<h3>On the road near here (d12)</h3><table>'+m.road.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x)+'</td></tr>').join('')+'</table>');
+    h.push('<h3>Districts</h3><p>'+Object.keys(DIST).filter(k=>m.all.some(c=>c.town&&c.kind===k)).map(k=>DIST[k][1]).join(', ')+'.</p>')}
+  else{$('note').textContent='A hex is '+m.opts.miles+' miles. Take any town from this map to the Town tab, and any ruin to the Dungeon tab.';
+    h.push('<h2>'+esc(m.name)+'</h2>');['city','town','castle','ruin'].forEach(kd=>{const ps=m.places.filter(p=>p.kind===kd);if(ps.length)h.push('<h3>'+{city:'Cities',town:'Towns',castle:'Castles',ruin:'Ruins'}[kd]+'</h3><p>'+ps.map(p=>esc(p.name)+' <span class="dim">('+p.q+','+p.r+')</span>').join('; ')+'.</p>')});
+    h.push('<p class="dim">'+m.rivers.length+' rivers, '+m.roads.length+' roads. '+m.W+' by '+m.H+' hexes: about '+(m.W*m.opts.miles*.75|0)+' by '+(m.H*m.opts.miles*.87|0)+' miles.</p>')}
+  $('key').innerHTML=h.join('');$('key').querySelectorAll('.room').forEach(d=>d.onclick=()=>battlemap(+d.dataset.id))}
+function battlemap(id){const rm=MAP.rooms[id-1],bm=$('bm');bm.style.display='block';const pad=1;
+  drawSquare(MAP,bm,96,{x0:rm.x-pad,y0:rm.y-pad,w:rm.w+pad*2,h:rm.h+pad*2,sub:'room '+id+' battlemap, 1 inch = 5 feet',scale:false,pad:20});bm.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function save(name,url){const a=document.createElement('a');a.download=name;a.href=url;document.body.appendChild(a);a.click();a.remove()}
+const fname=()=>MAP.name.replace(/[^A-Za-z0-9]+/g,'_')+'_'+MAP.opts.seed;
+$('gen').onclick=()=>generate();$('rnd').onclick=()=>{$('f_seed').value=newSeed();generate()};
+$('png').onclick=()=>save(fname()+'.png',$('cv').toDataURL('image/png'));
+$('clean').onclick=()=>{draw(true);save(fname()+'_players.png',$('cv').toDataURL('image/png'));draw()};
+$('json').onclick=()=>{if(CAMP){const data=campaignExport();save(data.name.replace(/[^A-Za-z0-9]+/g,'_')+'_campaign.json','data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(data)));$('note').textContent='Saved the campaign file. The Campaign Tracker loads it with Load file.';return}
+  const m=MAP,out={tool:'SSGMS Map Forge',version:'0.7',kind:m.kind,name:m.name,options:m.opts};
+  if(MOD){out.module={site:MOD.site,level:MOD.lv,party:MOD.ps,master:MOD.bossWho,wanted:MOD.want,patron:MOD.patron,town:MOD.town,hooks:MOD.hooks,rumours:MOD.rum,wandering:MOD.wand,next:MOD.next,rooms:MOD.rooms.map(x=>({id:x.rm.id,role:x.rl,name:x.name,difficulty:x.word,ifTheyComeBack:x.back,readAloud:x.ra,dm:x.dm,encounter:x.enc,treasure:x.tr,exits:x.exits}))}}
+  if(m.g){out.width=m.W;out.height=m.H;out.cells=m.g.map(row=>row.join(''));out.legend={0:'rock',1:'room',2:'corridor',3:'door',4:'stairs'};out.rooms=m.rooms.map(r=>({id:r.id,name:r.name||'',x:r.x,y:r.y,w:r.w,h:r.h,key:r.key}));out.doors=m.doors;out.stairs=m.stairs;if(m.notes)out.notes=m.notes;if(m.items)out.furniture=m.items}
+  else if(m.kind==='world'){out.width=m.W;out.height=m.H;out.hexes=m.all.map(h=>({q:h.q,r:h.r,terrain:h.terr,river:!!h.river,road:!!h.road,place:h.place||''}));out.places=m.places}
+  else{out.population=m.pop;out.shops=m.life.shops;out.people=m.life.people;out.rumours=m.life.rumours;out.road=m.road;out.hexes=m.all.filter(h=>h.town).map(h=>({q:h.q,r:h.r,district:h.kind,gate:!!h.gate,road:!!h.road}));out.places=m.spots}
+  save(fname()+'.json','data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(out,null,1)))};
+$('trk').onclick=()=>{const data=campaignExport(),txt=JSON.stringify(data);let ok=true;try{localStorage.setItem('ssgms_campaign_inbox',txt)}catch(e){ok=false}
+  save(data.name.replace(/[^A-Za-z0-9]+/g,'_')+'_campaign.json','data:application/json;charset=utf-8,'+encodeURIComponent(txt));
+  $('note').textContent=ok?'Saved the campaign file, and handed it to the tracker. Opening the tracker...':'Saved the campaign file. Open the Campaign Tracker and load that file.';if(ok)window.open('SSGMS_Campaign_Tracker.html','_blank')};
+$('prt').onclick=()=>window.print();
+$('prs').onclick=()=>{document.body.classList.add('scrollonly');window.print();setTimeout(()=>document.body.classList.remove('scrollonly'),400)};
+window.SSGMS_MAP={generate:(tab,o)=>{TAB=tab;MAP=null;form();const base=read();generate(Object.assign(base,o||{}));return MAP},get:()=>MAP,battlemap};
+(function(){const hsh=decodeURIComponent(location.hash.replace(/^#/,''));if(!hsh){form();generate();return}const parts=hsh.split('&'),t=parts.shift();if(F[t])TAB=t;form();
+  parts.forEach(kv=>{const[k,v]=kv.split('=');const el=$('f_'+k);if(el&&v!==undefined)el.value=v});generate()})();
+</script><!-- SSGMS house look (Dexter 12-07): paste this whole block just before </body> in a tool that has the dark slate look
+     (Map Forge, Card Forge, Journey Forge, Campaign Tracker). It gives the tool the suite's cream page, dark brown bar and
+     maroon buttons, the same Dark mode as the DM Shield, a Start Hub button if the tool has none, and a Dark / Light button
+     that every tool carrying this block shares (localStorage key ssgms_dark). It changes no logic. Remove the block to undo. -->
+<style id="ssgms-house">
+:root{--bg:#f3e9d2;--panel:#fbf4e2;--ink:#2b1d12;--dim:#7a6648;--mut:#7a6648;--gold:#8b1d12;--red:#8b1d12;--line:#c9b27c;--in:#fffdf6;--trim:#b08a3e;--btn:#fff}
+body.dark{--bg:#17120d;--panel:#261e15;--ink:#f0e6cf;--dim:#b6a47e;--mut:#b6a47e;--gold:#e0705a;--red:#e0705a;--line:#5a4a31;--in:#1a140e;--trim:#c9a24c;--btn:#17120d}
+header{position:sticky;top:0;z-index:10;background:#2b1d12!important;border-bottom:0!important;box-shadow:0 2px 6px #0006;align-items:center!important;padding:8px 14px!important}
+header h1{color:#f3e9d2!important;font-size:19px!important}header span{color:#d9b24c!important}
+header a,header button.hs{background:#44301f!important;color:#f3e9d2!important;border:1px solid #5a4a31;border-radius:6px;padding:4px 10px;text-decoration:none;font:inherit;font-size:13px;cursor:pointer}
+header a:first-of-type{margin-left:auto}
+select,input[type=text],input[type=number],textarea{background:var(--in)!important;color:var(--ink)!important;border-radius:5px!important}
+button{background:var(--in);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.tabs button,.act,.go button.alt{background:var(--in)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:6px!important}
+.tabs button.on,.go button:not(.alt),.act.go,button.go,button.on{background:var(--gold)!important;color:var(--btn)!important;border-color:var(--gold)!important;border-radius:6px!important}
+#doc .ra{background:var(--in)!important;border-left-color:var(--trim)!important}
+h2.sec,#key h2,#doc h2{border-color:var(--trim)!important}
+canvas{background:var(--panel)!important}
+@media print{header{display:none!important}}
+</style>
+<script>(function(){var k='ssgms_dark';try{if(localStorage.getItem(k)==='1')document.body.classList.add('dark')}catch(e){}
+var h=document.querySelector('header');if(!h)return;
+if(!h.querySelector('a[href="SSGMS_Start.html"]')){var a=document.createElement('a');a.href='SSGMS_Start.html';a.textContent='Start Hub';h.appendChild(a)}
+var b=document.createElement('button');b.className='hs';b.textContent='Dark / Light';b.onclick=function(){var d=document.body.classList.toggle('dark');try{localStorage.setItem(k,d?'1':'0')}catch(e){}};h.appendChild(b)})();</script>
+
+</body></html>

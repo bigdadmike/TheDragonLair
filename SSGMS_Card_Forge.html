@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSGMS Card Forge</title>
+<style>
+:root{--bg:#14161c;--panel:#1c1f28;--line:#2c3140;--ink:#e6e3da;--dim:#9a988f;--gold:#e0b45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.45}
+header{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;color:var(--gold)}
+header span{color:var(--dim);font-size:13px}
+header a{color:var(--gold);font-size:13px}
+.wrap{display:flex;min-height:calc(100vh - 60px)}
+aside{width:320px;flex:0 0 320px;background:var(--panel);border-right:1px solid var(--line);padding:14px}
+main{flex:1;padding:18px 22px;min-width:0}
+label{display:block;font-size:11px;letter-spacing:1px;color:var(--dim);text-transform:uppercase;margin:10px 0 3px}
+input[type=text],select,textarea{width:100%;background:#12141a;color:var(--ink);border:1px solid var(--line);padding:8px;font-family:inherit;font-size:15px;border-radius:3px}
+textarea{min-height:64px;resize:vertical}
+.chk{display:block;margin:4px 0;font-size:15px;color:var(--ink);text-transform:none;letter-spacing:0}
+.chk input{margin-right:6px}
+.act{display:block;width:100%;margin-top:8px;padding:10px;font-family:inherit;font-size:15px;border-radius:3px;border:1px solid var(--line);background:#232733;color:var(--ink);cursor:pointer}
+.act.go{background:var(--gold);color:#1b1608;font-weight:bold;margin-top:14px}
+.hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.note{color:var(--dim);font-size:13px;margin:8px 0}
+.note b{color:var(--gold)}
+h2.sec{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin:18px 0 6px;border-top:1px solid var(--line);padding-top:10px}
+#deck{display:flex;flex-wrap:wrap;gap:0.12in}
+.card{-webkit-print-color-adjust:exact;print-color-adjust:exact;width:2.5in;height:3.5in;background:#fbf6e6;color:#241d12;border:1.5px solid #3a2c18;border-radius:0.12in;display:flex;flex-direction:column;overflow:hidden;position:relative;break-inside:avoid;page-break-inside:avoid}
+.card.big{width:3in;height:5in}
+.card .band{padding:6px 9px 5px;color:#fff;background:#5a4a2a}
+.card .band h3{margin:0;font-size:15.5px;line-height:1.15;letter-spacing:.2px}
+.card .band div{font-size:10px;letter-spacing:1px;text-transform:uppercase;opacity:.92;margin-top:2px}
+.card .facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#cdbf98;border-bottom:1px solid #cdbf98;font-size:10px}
+.card .facts span{background:#efe6cc;padding:2px 6px}
+.card .facts b{display:block;font-size:8px;letter-spacing:.8px;text-transform:uppercase;color:#6b6048;font-weight:normal}
+.card .body{padding:7px 9px;font-size:12px;line-height:1.32;flex:1;overflow:hidden}
+.card .body.l{font-size:14px;line-height:1.38}.card .body.s{font-size:11px}.card .body.xs{font-size:10px;line-height:1.25}
+.card .body p{margin:0 0 5px}
+.card .lines{border-top:1px dotted #8a7a52;margin-top:6px;height:0.2in}
+.card .foot{font-size:8.5px;color:#6b6048;padding:3px 9px 5px;display:flex;justify-content:space-between;border-top:1px solid #e0d5b5}
+.card .x{position:absolute;top:3px;right:5px;background:none;border:none;color:#fff;font-size:15px;cursor:pointer;opacity:.75}
+.k-cantrip .band{background:#4e6b3a}.k-l1 .band{background:#2f5a7a}.k-l2 .band{background:#5b3f7a}.k-l3 .band{background:#7a3f5b}.k-l4 .band,.k-l5 .band{background:#7a2f2f}
+.k-attack .band{background:#8a2f1c}.k-item .band{background:#8a6a1c}.k-rare .band{background:#3f5f7a}.k-very .band{background:#5b3f7a}.k-common .band{background:#5c5c52}
+.k-feature .band{background:#3d5a54}.k-own .band{background:#2b2b2b;color:#e0b45c}.k-custom .band{background:#5a4a2a}
+.count{position:absolute;right:8px;bottom:20px;font-size:20px;font-weight:bold;color:#8a6a1c}
+footer{color:var(--dim);font-size:12px;padding:10px 22px 26px}
+@page{size:letter;margin:0.2in 0.4in}
+@media print{body{background:#fff}header,aside,footer,.hint,.note,.card .x,#missing{display:none!important}.wrap{display:block}main{padding:0}#deck{gap:0}.card{border-radius:0;border:1px dashed #777}}
+@media (max-width:900px){.wrap{display:block}aside{width:auto;border-right:none}}
+</style>
+</head>
+<body>
+<header><h1>SSGMS Card Forge</h1><span>Spell cards, magic item cards and attack cards for the players' hands. Assemble a character's deck in one click.</span><a href="SSGMS_Start.html">Start Hub</a> <a href="SSGMS_Party_Tracker.html">Party Tracker</a></header>
+<div class="wrap">
+<aside>
+<label>Whose deck</label>
+<select id="who"></select>
+<div class="note" id="src"></div>
+<label>What goes in it</label>
+<label class="chk"><input type="checkbox" id="c_spells" checked>Spells</label>
+<label class="chk"><input type="checkbox" id="c_items" checked>Magic items and potions</label>
+<label class="chk"><input type="checkbox" id="c_attacks" checked>Attacks</label>
+<label class="chk"><input type="checkbox" id="c_gear">Ordinary gear too (a card each)</label>
+<label>Also add, by name (commas between)</label>
+<textarea id="extra" placeholder="Bag of Holding, Misty Step, The Borrowed Hour"></textarea>
+<label>Card size</label>
+<select id="size"><option value="">Playing card, 2.5 by 3.5 in (nine to a page)</option><option value="big">Tall card, 3 by 5 in (four to a page)</option></select>
+<button class="act go" id="build">Assemble the deck</button>
+<button class="act" id="print">Print the deck</button>
+<button class="act" id="clear">Clear the table</button>
+<h2 class="sec">A card of your own</h2>
+<input type="text" id="n_name" placeholder="Name">
+<input type="text" id="n_kind" placeholder="Kind (a boon, a curse, a letter of credit)" style="margin-top:6px">
+<textarea id="n_text" placeholder="What it does" style="margin-top:6px"></textarea>
+<button class="act" id="add">Add this card</button>
+<h2 class="sec">A character not in the list</h2>
+<textarea id="paste" placeholder="Paste a character's JSON from the Party Tracker or Character Forge (Export for Party / DM), or just type: Spells: Shield, Misty Step. Items: Bag of Holding."></textarea>
+<button class="act" id="usepaste">Use what I pasted</button>
+<h2 class="sec">The book</h2>
+<button class="act" id="allspells">Lay out every spell in the book</button>
+<button class="act" id="allitems">Lay out every item in the book</button>
+<button class="act" id="allown">Lay out Milange's wares</button>
+</aside>
+<main><p class="hint" id="hint">Pick a character and press Assemble. Click the x on any card you do not want, then print. Cut on the dashed lines.</p><div id="missing" class="note"></div><div id="deck"></div></main>
+</div>
+<footer>SSGMS Card Forge v0.2. Spell and item cards are short summaries for the table in our own words; the rule book has the full wording, and it wins. Game mechanics named here are from the SRD 5.2, (c) Wizards of the Coast LLC, used under CC BY 4.0. Milange's wares are our own.</footer>
+<script>
+"use strict";
+var CHARS=[{"id": "vaelen", "name": "Vaelen Ashwhisper", "race": "Wood Elf", "cls": "Sorcerer", "sub": "Draconic Sorcery", "level": 3, "spells": "Cantrips: Fire Bolt, Blade Ward, Mage Hand, Control Flames\nLevel 1 (4 slots): Burning Hands, Chromatic Orb, Mage Armor, Shield\nLevel 2 (2 slots): Flame Blade, Scorching Ray, Misty Step\nSpell Save DC 13 (14 with Innate Sorcery), Spell Attack +5 (Advantage with Innate Sorcery).", "equip": "Dagger, Quarterstaff (arcane focus), Cloak of Protection (+1 AC & saves), Ring of Warmth (cold resistance), 2 Potions of Healing, Bullseye lantern, 6 oil flasks, tinderbox, rope (50 ft), backpack, bedroll, rations (5), waterskin.", "attacks": [{"n": "Flame Blade (2nd-lvl spell)", "d": "3d6 fire", "x": "Bonus Action summon, Concentration 10 min, melee spell attack, bright light 10 ft + dim 10 ft"}, {"n": "Fire Bolt", "d": "1d10 fire", "x": "Cantrip, 120 ft, ranged spell attack"}, {"n": "Dagger", "d": "1d4+2 piercing", "x": "Finesse, light, thrown 20/60; Mastery: Nick"}]}, {"id": "kaelen", "name": "Kaelen Thornmantle", "race": "Wood Elf", "cls": "Ranger", "sub": "Beast Master", "level": 3, "spells": "Always Prepared: Hunter's Mark (2 free casts/long rest)\nLevel 1 (3 slots): Cure Wounds, Ensnaring Strike, Fog Cloud, Goodberry\nWood Elf Lineage: Druidcraft, Longstrider (1/long rest)\nSpell Save DC 12, Spell Attack +4.", "equip": "Longbow, Shortsword, Quiver (40 arrows), Studded Leather Armor, Cloak of Elvenkind (Adv on Stealth), Ring of Jumping (cast Jump at will), Explorer's Pack, Cartographer's Tools, 2 Potions of Healing.", "attacks": [{"n": "Longbow (Archery +2)", "d": "1d8+3 piercing", "x": "Range 150/600, Heavy, Two-Handed; Mastery: Slow"}, {"n": "Shortsword", "d": "1d6+3 piercing", "x": "Finesse, Light; Mastery: Vex"}, {"n": "Ash (Primal Companion)", "d": "1d8+2 slashing", "x": "Bonus Action command; AC 14, HP 20, Speed 40 ft, Charge/Maul"}]}, {"id": "torin", "name": "Torin Ironstride", "race": "Wood Elf", "cls": "Fighter", "sub": "Battle Master", "level": 3, "spells": "Wood Elf Lineage: Druidcraft, Longstrider (1/long rest).", "equip": "Greatsword, 6 Javelins, 2 Handaxes, Chain Mail, Cloak of Protection (+1 AC & saves), Ring of Mind Shielding, Dungeoneer's Pack, 2 Potions of Healing.", "attacks": [{"n": "Greatsword (Heavy)", "d": "2d6+3 slashing", "x": "Mastery: Graze (deals 3 slashing damage even on a miss!)"}, {"n": "Javelin (x6)", "d": "1d6+3 piercing", "x": "Thrown 30/120; Mastery: Slow (-10 ft speed)"}, {"n": "Handaxe (x2)", "d": "1d6+3 slashing", "x": "Light, thrown 20/60; Mastery: Vex"}]}, {"id": "vespera", "name": "Sister Vespera Goldvein", "race": "Wood Elf", "cls": "Cleric", "sub": "War Domain", "level": 3, "spells": "Cantrips: Guidance, Sacred Flame, Spare the Dying, Toll the Dead\nWar Domain (always prepared): Guiding Bolt, Shield of Faith, Magic Weapon, Spiritual Weapon\nPrepared (6): Healing Word, Cure Wounds, Bless, Command, Aid, Lesser Restoration\nWood Elf Lineage: Druidcraft, Longstrider (1/long rest)\nSpell Save DC 13, Spell Attack +5.", "equip": "Warhammer, Shield, Chain Mail, Cloak of Protection (+1 AC & saves), Ring of Spell Storing (Healing Word & Shield of Faith), Holy Symbol (Amulet), Healer's Kit, Priest's Pack, 2 Potions of Healing.", "attacks": [{"n": "Warhammer", "d": "1d8+2 bludgeoning", "x": "Versatile 1d10; Mastery: Push (push 10 ft on hit)"}, {"n": "Sacred Flame", "d": "1d8 radiant", "x": "Cantrip, 60 ft, Dex save DC 13 (ignores cover)"}, {"n": "Toll the Dead", "d": "1d8 / 1d12 necrotic", "x": "Cantrip, 60 ft, Wis save DC 13 (1d12 if hurt)"}]}];
+var GLOSS=[["Divine Smite", "Paladin feature / spell", "Always-prepared spell. Bonus action right after you hit with a melee weapon (or unarmed strike): 2d8 radiant, +1d8 per slot level above 1st (max 5d8), +1d8 against fiends and undead. One free cast per long rest."], ["Bless", "1st-level spell", "Concentration, 1 minute, 30 ft. Up to three creatures add 1d4 to attack rolls and saving throws."], ["Cure Wounds", "1st-level spell", "Action, touch: restores 2d8 + spellcasting modifier HP; +2d8 per slot level above 1st."], ["Healing Word", "1st-level spell", "Bonus action, 60 ft: restores 2d4 + spellcasting modifier HP; +2d4 per slot level above 1st. Heal from the saddle, then still act."], ["Heroism", "1st-level spell", "Concentration, 1 minute, touch: the target is immune to Frightened and gains temporary HP equal to your spellcasting modifier at the start of each of its turns."], ["Command", "1st-level spell", "Speak a one-word order (such as Approach, Drop, Flee, Grovel, Halt); a creature within 60 ft that fails a Wis save obeys on its next turn."], ["Protection from Evil and Good", "1st-level spell", "Concentration, 10 minutes: aberrations, celestials, elementals, fey, fiends and undead have Disadvantage to attack the target and cannot charm, frighten or possess it."], ["Shield of Faith", "1st-level spell", "Bonus action, Concentration 10 minutes: +2 AC for one creature within 60 ft."], ["Guiding Bolt", "1st-level spell", "Ranged spell attack, 120 ft: 4d6 radiant, and the next attack against that target before your next turn has Advantage."], ["Sanctuary", "1st-level spell", "Bonus action, 30 ft, 1 minute: creatures that target the warded creature must first pass a Wis save or pick another target. Ends if the warded creature attacks or casts at an enemy."], ["Spiritual Weapon", "2nd-level spell", "Bonus action: a floating weapon makes a melee spell attack for 1d8 + modifier force damage; move it 20 ft and attack again as a bonus action each turn for 1 minute."], ["Aid", "2nd-level spell", "Action, 8 hours: up to three creatures increase their HP maximum and current HP by 5 (more with higher slots)."], ["Lesser Restoration", "2nd-level spell", "Action, touch: end one condition on a creature: Blinded, Deafened, Paralyzed or Poisoned."], ["Guidance", "Cantrip", "Concentration, 1 minute, touch: the target adds 1d4 to one ability check it makes."], ["Sacred Flame", "Cantrip", "Radiant flame at a creature within 60 ft: Dex save or take 1d8 radiant damage; cover does not help it."], ["Spare the Dying", "Cantrip", "Action, touch: a creature at 0 HP becomes stable."], ["Blade Ward", "Cantrip", "Action, self: you have Resistance to bludgeoning, piercing and slashing damage until the end of your next turn."], ["Fire Bolt", "Cantrip", "Action, 120 ft: ranged spell attack for 1d10 fire damage (more at higher levels). It can ignite a flammable object nobody is wearing or carrying."], ["Mage Hand", "Cantrip", "Action, 30 ft: a spectral hand for 1 minute that can carry about 10 lb and handle simple objects. It cannot attack."], ["Thunderclap", "Cantrip", "Action, 5 ft emanation around you: creatures make a Con save or take 1d6 thunder damage. The sound carries about 100 ft."], ["Bane", "1st-level spell", "Concentration, 1 minute, 30 ft, Action. Up to three creatures make a Cha save or subtract 1d4 from attack rolls and saving throws."], ["Inflict Wounds", "1st-level spell", "Action, touch: necrotic damage to a creature you touch. Check the spell for the dice and the roll it uses."], ["Burning Hands", "1st-level spell", "Action, 15 ft cone: Dex save, 3d6 fire damage, half on a success. It can ignite loose flammable objects."], ["Chromatic Orb", "1st-level spell", "Action, 90 ft: ranged spell attack for 3d8 damage of a type you choose from acid, cold, fire, lightning, poison or thunder. It needs a diamond worth 50 gp or more."], ["Mage Armor", "1st-level spell", "Action, touch, 8 hours: a willing creature wearing no armor gets a base AC of 13 + its Dex modifier. It ends if the target puts on armor."], ["Darkness", "2nd-level spell", "Action, 60 ft, concentration up to 10 minutes: a 15 ft sphere of magical darkness. Darkvision cannot see through it."], ["Pass Without Trace", "2nd-level spell", "Action, self, concentration up to 1 hour: you and allies near you get +10 to Dexterity (Stealth) checks and cannot be tracked except by magic."], ["Flame Blade", "2nd-level spell", "Bonus action, self, concentration up to 10 minutes: a fiery blade in your hand that you can attack with as a melee spell attack for fire damage. It sheds light."], ["Misty Step", "2nd-level spell", "Bonus action, self: teleport up to 30 ft to an unoccupied space you can see."], ["Enlarge/Reduce", "2nd-level spell", "Action, 30 ft, concentration 1 minute: one creature or object grows or shrinks. Enlarge gives advantage on Str checks and saves and extra weapon damage. Reduce does the opposite. An unwilling target gets a Con save."], ["Control Flames", "Cantrip", "Action, 60 ft: expand, extinguish, double brightness, or animate nonmagical flame within a 5-ft cube."], ["Shield", "1st-level spell", "Reaction when hit by an attack or targeted by Magic Missile: +5 AC until the start of your next turn."], ["Scorching Ray", "2nd-level spell", "Action, 120 ft: create three rays of fire and hurl them at one or more targets. Make a ranged spell attack for each ray (2d6 fire damage per ray)."], ["Hunter's Mark", "1st-level spell", "Bonus action, 90 ft, concentration up to 1 hour: deal an extra 1d6 force damage whenever you hit the marked target with a weapon attack, and have Advantage on Perception/Survival checks to find it."], ["Ensnaring Strike", "1st-level spell", "Bonus action after hitting with a weapon: target makes a Str save or is Restrained by thorny vines, taking 1d6 piercing at the start of its turns."], ["Fog Cloud", "1st-level spell", "Action, 120 ft, concentration up to 1 hour: 20-ft-radius sphere of heavily obscured fog."], ["Goodberry", "1st-level spell", "Action: create up to 10 berries; eating one restores 1 HP and provides nourishment for a day."], ["Druidcraft", "Cantrip", "Action, 30 ft: predict weather, bloom a flower, create a minor sensory effect, or light/snuff a small flame."], ["Longstrider", "1st-level spell", "Action, touch, 1 hour: target's speed increases by 10 feet."], ["Toll the Dead", "Cantrip", "Action, 60 ft: Wis save or take 1d8 necrotic damage (1d12 if the target is missing any HP)."], ["Magic Weapon", "2nd-level spell", "Bonus action, touch, 1 hour: a nonmagical weapon becomes a +1 magic weapon."]];
+/* ---- more spells, in our own words, for the common picks the tracker's own glossary does not have ---- */
+var MORE=[
+["Magic Missile","1st-level spell","Action, 120 ft: three darts, each 1d4+1 force, that hit without a roll. Split them as you like. One more dart for each slot level above 1st."],
+["Sleep","1st-level spell","Action, 60 ft, concentration up to 1 minute: creatures you choose in a 5 ft sphere make a Wis save or are Incapacitated, and Unconscious at the end of their next turn on a second failure. Damage or a shake wakes them."],
+["Detect Magic","1st-level spell","Action, self, concentration up to 10 minutes (ritual): you sense magic within 30 ft, and can see a faint aura on what bears it and learn its school."],
+["Thunderwave","1st-level spell","Action, a 15 ft cube from you: Con save or 2d8 thunder and pushed 10 ft; half and no push on a success. It is heard 300 ft away. +1d8 a slot level above 1st."],
+["Faerie Fire","1st-level spell","Action, 60 ft, concentration up to 1 minute: creatures in a 20 ft cube make a Dex save or are outlined in light. Attacks against them have Advantage and they cannot be Invisible."],
+["Charm Person","1st-level spell","Action, 30 ft, 1 hour: a humanoid makes a Wis save (with Advantage if you are fighting it) or is Charmed by you. It knows afterwards."],
+["Feather Fall","1st-level spell","Reaction when you or someone within 60 ft falls: up to five falling creatures drop 60 ft a round for 1 minute and take no falling damage."],
+["Identify","1st-level spell","1 minute, touch (ritual): you learn what a magic item does, how to use it, whether it needs attunement and how many charges it holds."],
+["Entangle","1st-level spell","Action, 90 ft, concentration up to 1 minute: plants fill a 20 ft square. Creatures there make a Str save or are Restrained; the ground is Difficult Terrain."],
+["Jump","1st-level spell","Bonus action, touch, 1 minute: once on each of its turns the target can jump up to 30 ft by spending 10 ft of movement."],
+["Hold Person","2nd-level spell","Action, 60 ft, concentration up to 1 minute: a humanoid makes a Wis save or is Paralyzed. It saves again at the end of each of its turns. One more target a slot level above 2nd."],
+["Invisibility","2nd-level spell","Action, touch, concentration up to 1 hour: a creature is Invisible until it attacks, deals damage or casts a spell. One more target a slot level above 2nd."],
+["Web","2nd-level spell","Action, 60 ft, concentration up to 1 hour: webs fill a 20 ft cube. Difficult Terrain; a creature entering or starting there makes a Dex save or is Restrained. The webs burn."],
+["Shatter","2nd-level spell","Action, 60 ft: a 10 ft sphere of ringing noise. Con save, 3d8 thunder, half on a success. +1d8 a slot level above 2nd."],
+["Prayer of Healing","2nd-level spell","10 minutes, 30 ft: up to five creatures regain 2d8 HP and gain the benefit of a Short Rest. A creature cannot gain this again until it finishes a Long Rest."],
+["Silence","2nd-level spell","Action, 120 ft, concentration up to 10 minutes (ritual): no sound in a 20 ft sphere. Those inside are Deafened, immune to thunder damage, and cannot cast spells with a spoken part."],
+["Fireball","3rd-level spell","Action, 150 ft: a 20 ft sphere of fire. Dex save, 8d6 fire, half on a success. It lights what can burn. +1d6 a slot level above 3rd."],
+["Counterspell","3rd-level spell","Reaction when a creature within 60 ft casts a spell: it makes a Con save or the spell fails and the action is wasted."],
+["Dispel Magic","3rd-level spell","Action, 120 ft: end spells of 3rd level or lower on one target. For each higher one, make a check with your spellcasting ability, DC 10 + the spell's level."],
+["Fly","3rd-level spell","Action, touch, concentration up to 10 minutes: the target has a Fly Speed of 60 ft. It falls when the spell ends. One more target a slot level above 3rd."],
+["Revivify","3rd-level spell","Action, touch: a creature dead no more than a minute returns with 1 HP. It needs a diamond worth 300 gp, which is used up."],
+["Spirit Guardians","3rd-level spell","Action, self, concentration up to 10 minutes: spirits fill 15 ft around you. Enemies there move at half speed and make a Wis save when they enter or end a turn there: 3d8 radiant or necrotic, half on a success."],
+["Lightning Bolt","3rd-level spell","Action: a line 100 ft long and 5 ft wide from you. Dex save, 8d6 lightning, half on a success. +1d6 a slot level above 3rd."]
+];
+/* ---- magic items: [name, rarity, attunement?, text] ---- */
+var ITEMS=[
+["Potion of Healing","Common",false,"Drink it or pour it into another as a Bonus Action: regain 2d4+2 HP."],
+["Potion of Greater Healing","Uncommon",false,"As a Bonus Action: regain 4d4+4 HP."],
+["Cloak of Protection","Uncommon",true,"While you wear it: +1 to Armor Class and +1 to all saving throws."],
+["Ring of Protection","Rare",true,"While you wear it: +1 to Armor Class and +1 to all saving throws."],
+["Ring of Warmth","Uncommon",true,"You have Resistance to cold damage. You and what you carry are unharmed by cold down to 50 below zero."],
+["Cloak of Elvenkind","Uncommon",true,"With the hood up: checks to see you have Disadvantage, and you have Advantage on Dexterity (Stealth) checks."],
+["Boots of Elvenkind","Uncommon",false,"Your steps make no sound. You have Advantage on Dexterity (Stealth) checks."],
+["Ring of Jumping","Uncommon",true,"You can cast Jump on yourself from the ring as a Bonus Action, at will."],
+["Ring of Mind Shielding","Uncommon",true,"Magic cannot read your thoughts, tell if you lie, or learn your alignment. Telepathy reaches you only if you allow it. You can make the ring invisible. If you die wearing it, your soul may stay in it."],
+["Ring of Spell Storing","Rare",true,"Holds up to 5 levels of spells that anyone casts into it. While wearing it you can cast a stored spell, using the first caster's save DC and attack bonus. The spell is then gone from the ring."],
+["Bag of Holding","Uncommon",false,"Bigger inside: it holds 500 lb and 64 cubic feet and always weighs 5 lb. Getting a thing out is an action. Pierced or overfilled, it bursts and its contents are lost in another place."],
+["Weapon, +1","Uncommon",false,"+1 to attack rolls and damage rolls made with this magic weapon."],
+["Armor, +1","Rare",false,"+1 to Armor Class while you wear this armor."],
+["Shield, +1","Uncommon",false,"+1 to Armor Class, on top of the shield's own +2."],
+["Gauntlets of Ogre Power","Uncommon",true,"Your Strength is 19 while you wear them (no effect if it is already higher)."],
+["Headband of Intellect","Uncommon",true,"Your Intelligence is 19 while you wear it (no effect if it is already higher)."],
+["Amulet of Health","Rare",true,"Your Constitution is 19 while you wear it (no effect if it is already higher)."],
+["Bracers of Archery","Uncommon",true,"You are proficient with the Longbow and Shortbow, and deal +2 damage with them."],
+["Goggles of Night","Uncommon",false,"You have Darkvision out to 60 ft; if you already have it, it reaches 60 ft farther."],
+["Wand of Magic Missiles","Uncommon",false,"7 charges. Spend 1 to cast Magic Missile; each extra charge raises the spell a level. It regains 1d6+1 charges at dawn. Spend the last and roll a d20: on a 1 it crumbles."],
+["Pearl of Power","Uncommon",true,"Once between dawns, as a Bonus Action, regain one spent spell slot of 3rd level or lower. Spellcasters only."],
+["Immovable Rod","Uncommon",false,"Press the button and the rod stays exactly where it is, holding up to 8,000 lb. A Strength check of DC 30 moves it 10 ft."],
+["Rope of Climbing","Uncommon",false,"60 ft, holds 3,000 lb. Hold one end and speak: the other end moves 10 ft a turn where you send it, knots itself, and ties itself fast."],
+["Decanter of Endless Water","Uncommon",false,"Speak a word: a stream (1 gallon), a fountain (5 gallons), or a geyser (30 gallons in a jet 30 ft long that can knock a creature down, Str save DC 13)."],
+["Lantern of Revealing","Uncommon",false,"Burns 6 hours on a pint of oil, bright to 30 ft and dim 30 more. Invisible creatures and things show in its bright light."],
+["Driftglobe","Uncommon",false,"A small glass sphere. Speak to make it shed light like the Light spell, or once a day like Daylight. It can float 5 ft off the ground and follow you."],
+["Periapt of Wound Closure","Uncommon",true,"You are stable whenever you are dying. When you roll a Hit Die to heal, you regain twice as much."],
+["Flame Tongue","Rare",true,"As a Bonus Action speak the word: the blade burns, shedding light and dealing +2d6 fire on a hit, until you speak again or put it down."],
+["Javelin of Lightning","Uncommon",false,"Throw it and speak the word: it becomes a bolt in a line 5 ft wide to a target within 120 ft. Dex save DC 13 for those in the line, 4d6 lightning, half on a success; then make the attack. Once between dawns."],
+["Slippers of Spider Climbing","Uncommon",true,"You can walk on walls and ceilings with your hands free, at your walking speed. They do not grip ice or oil."],
+["Winged Boots","Uncommon",true,"4 charges. Spend one as a Bonus Action to fly at 30 ft for an hour. They regain 1 charge for each 12 hours unused."],
+["Sending Stones","Uncommon",false,"A pair. Once between dawns, hold one and cast Sending to whoever holds the other."],
+["Necklace of Fireballs","Rare",false,"It has beads. Pull one off and throw it up to 60 ft: it bursts as a Fireball (save DC 15). Throw several at once for a bigger one."],
+["Elven Chain","Rare",false,"A chain shirt, +1 to Armor Class, and you count as proficient with it whatever your training."],
+["Mithral Armor","Uncommon",false,"Light and quiet: no Disadvantage on Stealth and no Strength requirement, whatever the armor's kind."]
+];
+/* ---- Milange's wares: our own. He never sells for coin. ---- */
+var OWN=[
+["The Borrowed Hour","A spell of Milange's","Once. Speak it, and the last minute did not happen for you alone: undo one thing you did or one thing done to you. Everyone else remembers both. Price when bought: an hour of your life, to be collected at his convenience."],
+["Honest Smoke","A spell of Milange's","Light a fire and speak it. For ten minutes nobody who breathes the smoke can say a thing they believe to be false. That includes you. Price: a secret you have kept more than a year."],
+["The Second Door","A spell of Milange's","Draw a door on any wall and open it. It leads to the last door you closed, wherever that was. It stays one minute and then it is a drawing. Price: the key to a door you will never open again."],
+["Name-Me-Not","A spell of Milange's","Until the next dawn, nobody can call you to mind who is not looking at you. Letters about you blur. Dogs know you still. Price: your name, written, in your own hand. He keeps it."],
+["A Word in the Ear of the Weather","A spell of Milange's","Ask the weather, politely, for one thing for one hour within a mile: a fog, a still air, a wind from behind. It may say no. It remembers manners. Price: an umbrella, a hat, or a promise never to complain."],
+["The Mending That Remembers","A spell of Milange's","Touch a broken thing. It is whole, and for a moment shows you how it was broken and by whom. Price: something of yours, broken, that you will not have mended."],
+["Small Change","A spell of Milange's","One creature you can see becomes, for a minute, the size and shape of a thing that fits in a pocket, unharmed and very cross. A Wisdom save ends it early. Price: every copper you carry, exactly."],
+["Lantern of the Other Road","A curio of Milange's","A tin lantern. Lit at a fork, its flame leans toward the road you did NOT take, and shows, small and far off, what would have met you there."],
+["The Patient Coin","A curio of Milange's","A coin that always lands on its edge. Ask it a yes-or-no question about the next hour and flip it: it falls over, eventually, the true way. It takes its time. Once a day."],
+["A Jar of North Wind","A curio of Milange's","A small one. Open it: a gust that puts out every flame within 30 ft and shoves everyone in a 30 ft line 10 ft back (Strength save DC 13). Then it is a jar."],
+["The Whistle for the Lost","A curio of Milange's","Nobody hears it but those who do not know where they are. They can walk toward it. So can anything else that is lost."],
+["A Second Shadow","A curio of Milange's","Well behaved. It will stand where you tell it for an hour, and looks exactly like yours. To be returned. He will know."]
+];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function key(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+var BOOK={};
+GLOSS.concat(MORE).forEach(function(g){BOOK[key(g[0])]={t:'spell',name:g[0],kind:g[1],text:g[2]}});
+ITEMS.forEach(function(i){BOOK[key(i[0])]={t:'item',name:i[0],kind:i[1],attune:i[2],text:i[3]}});
+OWN.forEach(function(o){BOOK[key(o[0])]={t:'own',name:o[0],kind:o[1],text:o[2]}});
+var ALIAS={'potions of healing':'potion of healing','potions of greater healing':'potion of greater healing','healing potion':'potion of healing','healing potions':'potion of healing','1 weapon':'weapon 1','1 armor':'armor 1','1 shield':'shield 1'};
+function find(name){var k=key(name);if(ALIAS[k])k=ALIAS[k];if(BOOK[k])return BOOK[k];k=k.replace(/^(a|an|the) /,'');if(BOOK[k])return BOOK[k];if(BOOK['the '+k])return BOOK['the '+k];if(/s$/.test(k)&&BOOK[k.slice(0,-1)])return BOOK[k.slice(0,-1)];return null}
+function facts(text){var f={},m;
+ if((m=/^(Bonus action|Action|Reaction|1 minute|10 minutes|Ranged spell attack)/i.exec(text)))f.Time=/attack/i.test(m[1])?'Action':m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase();
+ if((m=/\b(\d+ ft|touch|self)\b/i.exec(text)))f.Range=m[1];
+ if(/concentration/i.test(text)){m=/concentration(?: up to)?,? ?(\d+ (?:minutes?|hours?))/i.exec(text);f.Lasts='Conc.'+(m?', '+m[1]:'')}else if((m=/\b(\d+ (?:minutes?|hours?))\b/.exec(text)))f.Lasts=m[1];
+ if((m=/\b(Str|Dex|Con|Int|Wis|Cha)\w* save/i.exec(text)))f.Save=m[1].charAt(0).toUpperCase()+m[1].slice(1,3).toLowerCase();else if(/spell attack/i.test(text))f.Roll='Spell attack';
+ return f}
+function klass(c){if(c.t==='own')return'k-own';if(c.t==='attack')return'k-attack';if(c.t==='custom'||c.t==='gear')return'k-custom';if(c.t==='item')return c.kind==='Rare'?'k-rare':c.kind==='Very Rare'?'k-very':c.kind==='Common'?'k-common':'k-item';
+ var k=c.kind||'';if(/cantrip/i.test(k))return'k-cantrip';var m=/(\d)/.exec(k);return m?'k-l'+m[1]:'k-feature'}
+var DECK=[],OWNER='';
+function cardHtml(c,i){var f=c.t==='spell'?facts(c.text):{},fk=Object.keys(f),len=(c.text||'').length,big=document.getElementById('size').value==='big';
+ var sub=c.t==='item'?c.kind+' magic item'+(c.attune?' &middot; attunement':''):esc(c.kind||'');if(c.how)sub+=' &middot; '+esc(c.how);
+ return '<div class="card '+klass(c)+(big?' big':'')+'"><button class="x" data-i="'+i+'" title="Take this card out">x</button><div class="band"><h3>'+esc(c.name)+'</h3><div>'+sub+'</div></div>'+
+ (fk.length?'<div class="facts">'+fk.map(function(k){return '<span><b>'+k+'</b>'+esc(f[k])+'</span>'}).join('')+(fk.length%2?'<span></span>':'')+'</div>':'')+
+ '<div class="body'+(big?' l':len>330?' xs':len>210?' s':len<130?' l':'')+'"><p>'+esc(c.text||'')+'</p>'+(c.blank?'<div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="lines"></div>':'')+'</div>'+(c.n>1?'<div class="count">x'+c.n+'</div>':'')+
+ '<div class="foot"><span>'+esc(OWNER)+'</span><span>'+(c.t==='own'?'Milange':c.t==='spell'||c.t==='item'?'summary: see the book':'SSGMS')+'</span></div></div>'}
+function say(t){var h=document.getElementById('hint');if(h){h.textContent=t;h.style.fontWeight='bold';clearTimeout(say.t);say.t=setTimeout(function(){h.style.fontWeight='';h.textContent='Pick a character and press Assemble. Click the x on any card you do not want, then print. Cut on the dashed lines. The table is kept in this browser until you clear it.'},6000)}}
+var KEEP='ssgms_card_forge_v1';function keepDeck(){try{localStorage.setItem(KEEP,JSON.stringify({deck:DECK,owner:typeof OWNER==='undefined'?'':OWNER,size:document.getElementById('size').value}))}catch(e){}}
+function draw(){keepDeck();document.getElementById('deck').innerHTML=DECK.map(cardHtml).join('');var miss=DECK.filter(function(c){return c.blank}).map(function(c){return c.name});
+ document.getElementById('missing').innerHTML=DECK.length?'<b>'+DECK.length+' cards</b> for '+esc(OWNER||'the table')+'. '+(miss.length?'Not in the book, so left with lines to write on: '+esc(miss.join(', '))+'.':''):''}
+function push(c){var k=c.t+'|'+key(c.name);for(var i=0;i<DECK.length;i++)if(DECK[i].t+'|'+key(DECK[i].name)===k){if(c.how&&!DECK[i].how)DECK[i].how=c.how;return}DECK.push(c)}
+function names(list){return String(list).split(/,|;|\n/).map(function(s){return s.replace(/\([^)]*\)/g,'').replace(/\.$/,'').trim()}).filter(Boolean)}
+function addSpell(n,how){var b=find(n);if(b&&b.t!=='item')push({t:b.t,name:b.name,kind:b.kind,text:b.text,how:how});else if(!b)push({t:'spell',name:n,kind:'Spell',text:'',blank:true,how:how})}
+function addItem(n,gearToo){var m=/^(\d+)\s+(.*)$/.exec(n),cnt=m?parseInt(m[1],10):1,nm=m?m[2]:n,b=find(nm);if(b&&b.t==='spell')b=null;if(b)push({t:b.t,name:b.name,kind:b.kind,attune:b.attune,text:b.text,n:cnt});else if(gearToo)push({t:'gear',name:nm,kind:'Gear',text:'',blank:true,n:cnt})}
+function fromChar(c){OWNER=c.name||'';var o={spells:document.getElementById('c_spells').checked,items:document.getElementById('c_items').checked,attacks:document.getElementById('c_attacks').checked,gear:document.getElementById('c_gear').checked};
+ if(o.attacks)(c.attacks||[]).forEach(function(a){var hit=a&&a.n?find(a.n.replace(/\([^)]*\)/g,'')):null;if(a&&a.n&&!(hit&&hit.t==='spell'&&o.spells))push({t:'attack',name:a.n,kind:'Attack',text:(a.d?'Damage: '+a.d+'. ':'')+(a.x||'')})});
+ if(o.spells)String(c.spells||'').split(/\n/).forEach(function(line){if(/^spell (save|attack)/i.test(line.trim())||!line.trim())return;var i=line.indexOf(':'),how=i>0?line.slice(0,i).replace(/\([^)]*\)/g,'').trim():'',rest=i>0?line.slice(i+1):line;if(/^(cantrips?|level \d|prepared)/i.test(how))how='';names(rest).forEach(function(n){if(!/^spell (save|attack)|^dc \d/i.test(n))addSpell(n,how)})});
+ if(o.items||o.gear)names(c.equip||'').forEach(function(n){addItem(n,o.gear)})}
+function stored(){var out=[];try{var raw=localStorage.getItem('ssgms-party-tracker-v1');if(raw){var p=JSON.parse(raw);Object.keys(p.chars||{}).forEach(function(id){var c=p.chars[id];if(c&&c.name)out.push({id:id,name:c.name,cls:c.cls,level:c.level,spells:c.spells,equip:c.equip,attacks:c.attacks,live:true})})}}catch(e){}return out}
+var LIST=[];
+function fillWho(){var live=stored(),seen={};LIST=live.slice();live.forEach(function(c){seen[key(c.name)]=1});CHARS.forEach(function(c){if(!seen[key(c.name)])LIST.push(c)});
+ document.getElementById('who').innerHTML=LIST.map(function(c,i){return '<option value="'+i+'">'+esc(c.name)+(c.cls?' ('+esc(c.cls)+(c.level?' '+c.level:'')+')':'')+(c.live?'':' *')+'</option>'}).join('');
+ document.getElementById('src').innerHTML=live.length?'<b>'+live.length+'</b> read from the Party Tracker on this computer, as they are now.'+(LIST.length>live.length?' Names with a star are the suite\'s starting four.':''):'The Party Tracker has saved nothing on this computer yet, so these are the suite\'s starting four (starred). Open the Party Tracker once and they will be read as they are now.'}
+function extras(){names(document.getElementById('extra').value).forEach(function(n){var b=find(n);if(!b){push({t:'custom',name:n,kind:'',text:'',blank:true});return}if(b.t==='item')addItem(n,false);else addSpell(n,'')})}
+document.getElementById('build').addEventListener('click',function(){DECK=[];var c=LIST[parseInt(document.getElementById('who').value,10)||0];if(c)fromChar(c);extras();draw()});
+document.getElementById('print').addEventListener('click',function(){if(!DECK.length){say('There are no cards on the table to print. Assemble a deck or add a card first.');return}window.print()});
+document.getElementById('clear').addEventListener('click',function(){DECK=[];draw()});
+document.getElementById('size').addEventListener('change',draw);
+document.getElementById('deck').addEventListener('click',function(e){var i=e.target.getAttribute('data-i');if(i===null)return;DECK.splice(parseInt(i,10),1);draw()});
+document.getElementById('add').addEventListener('click',function(){var n=document.getElementById('n_name').value.trim();if(!n){say('Give the card a name first.');return}DECK.push({t:'custom',name:n,kind:document.getElementById('n_kind').value.trim(),text:document.getElementById('n_text').value.trim()});draw()});
+document.getElementById('usepaste').addEventListener('click',function(){var raw=document.getElementById('paste').value.trim(),c=null;if(!raw){say('Paste a character or a list first.');return}try{var j=JSON.parse(raw);if(j.chars){var ids=Object.keys(j.chars);c=j.chars[j.cur]||j.chars[ids[0]]}else c=j.data||j.character||j}catch(e){}
+ if(!c||typeof c!=='object'){c={name:'',spells:'',equip:''};raw.split(/\n/).forEach(function(l){var m=/^\s*(name|spells?|items?|gear|equipment)\s*[:=]\s*(.*)$/i.exec(l);if(!m)return;var k=m[1].toLowerCase();if(k==='name')c.name=m[2];else if(/^spell/.test(k))c.spells+=(c.spells?'\n':'')+m[2];else c.equip+=(c.equip?', ':'')+m[2]});if(!c.spells&&!c.equip)c.spells=raw}
+ if(Array.isArray(c.spells))c.spells=c.spells.map(function(s){return typeof s==='string'?s:(s.name||s.n||'')}).join(', ');if(Array.isArray(c.equip||c.equipment||c.items))c.equip=(c.equip||c.equipment||c.items).map(function(s){return typeof s==='string'?s:(s.name||s.n||'')}).join(', ');
+ DECK=[];fromChar({name:c.name||'',spells:c.spells||'',equip:c.equip||c.equipment||'',attacks:Array.isArray(c.attacks)?c.attacks:[]});extras();draw();if(!DECK.length)say('Nothing in that made a card. Use a Party Tracker export, or lines that start Spells: and Items:.')});
+function layout(t,who){DECK=[];OWNER=who;Object.keys(BOOK).forEach(function(k){var b=BOOK[k];if(b.t===t)DECK.push({t:b.t,name:b.name,kind:b.kind,attune:b.attune,text:b.text})});draw()}
+document.getElementById('allspells').addEventListener('click',function(){layout('spell','')});
+document.getElementById('allitems').addEventListener('click',function(){layout('item','')});
+document.getElementById('allown').addEventListener('click',function(){layout('own','')});
+fillWho();(function(){var q=/[?&]who=([^&]+)/.exec(location.search);if(q){var w=key(decodeURIComponent(q[1]));for(var i=0;i<LIST.length;i++)if(key(LIST[i].name).indexOf(w)===0||LIST[i].id===w){document.getElementById('who').value=String(i);break}document.getElementById('build').click();return}
+ var k=null;try{k=JSON.parse(localStorage.getItem(KEEP)||'null')}catch(e){}
+ if(k&&Array.isArray(k.deck)&&k.deck.length){DECK=k.deck.filter(function(c){return c&&typeof c==='object'&&typeof c.name==='string'});if(typeof OWNER!=='undefined'&&typeof k.owner==='string')OWNER=k.owner;if(k.size){var sz=document.getElementById('size');for(var j=0;j<sz.options.length;j++)if(sz.options[j].value===k.size)sz.value=k.size}draw();say('This is the deck you left on the table ('+DECK.length+' cards). Clear the table to start again.')}else document.getElementById('build').click()})();
+</script>
+</body>
+</html>

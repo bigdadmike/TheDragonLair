@@ -1,0 +1,8 @@
+as first written (all act, unheld 10, +1 on any win)       day 119: top power 9.9 (8+ in 100%), most towns 7.0 | a year: top 9.9 (8+ in 100%), most towns 8.2, weakest 1.3, free towns 0.0 | power lines a week 4.0
+one power a week in turn                                   day 119: top power 8.1 (8+ in 72%), most towns 4.3 | a year: top 9.9 (8+ in 100%), most towns 6.6, weakest 2.2, free towns 0.0 | power lines a week 1.0
+one a week, unheld town defends at 13                      day 119: top power 7.6 (8+ in 58%), most towns 4.1 | a year: top 9.9 (8+ in 100%), most towns 6.8, weakest 1.9, free towns 0.1 | power lines a week 1.0
+one a week, unheld 13, +1 only from another power          day 119: top power 5.3 (8+ in  2%), most towns 3.9 | a year: top 9.1 (8+ in 86%), most towns 6.8, weakest 1.5, free towns 0.2 | power lines a week 1.0
+one a week, unheld 13, +1 only from a power, loser -1      day 119: top power 4.7 (8+ in  1%), most towns 3.9 | a year: top 5.8 (8+ in 27%), most towns 6.5, weakest 1.0, free towns 0.3 | power lines a week 1.0
+the same, and -2 a town past four (overreach)              day 119: top power 4.7 (8+ in  1%), most towns 3.9 | a year: top 4.8 (8+ in 12%), most towns 5.7, weakest 1.0, free towns 0.4 | power lines a week 1.0
+RULED: one a week, unheld 13, overreach, power moves only on a win over an equal or greater; the small recover day 119: top power 4.2 (8+ in  0%), most towns 3.9 | a year: top 3.0 (8+ in  0%), most towns 5.1, weakest 1.1, free towns 0.4 | power lines a week 1.0
+RULED v2: the same, but a bad loss costs power only against a held town, and never below 2 day 119: top power 4.6 (8+ in  0%), most towns 3.9 | a year: top 3.6 (8+ in  0%), most towns 5.1, weakest 1.6, free towns 0.3 | power lines a week 1.0

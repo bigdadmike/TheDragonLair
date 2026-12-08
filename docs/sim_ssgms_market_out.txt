@@ -1,0 +1,23 @@
+SPELL SHOP, a year, 4,000 shops each row
+RULED (sells 1 in 6 a week, 0-2 arrive), wanted = one level 1 spell: shelf 5.7 | a scroll stays 5.1 wk | shelf changed in 4 wk 53% | auctions a year 4.2 | a wanted spell on the shelf 12% of weeks, turns up within the year in 73% of shops (median week 15)
+RULED (sells 1 in 6 a week, 0-2 arrive), wanted = one level 3 spell: shelf 5.7 | a scroll stays 5.1 wk | shelf changed in 4 wk 53% | auctions a year 4.2 | a wanted spell on the shelf 10% of weeks, turns up within the year in 66% of shops (median week 17)
+RULED (sells 1 in 6 a week, 0-2 arrive), wanted = one level 5 spell: shelf 5.7 | a scroll stays 5.1 wk | shelf changed in 4 wk 53% | auctions a year 4.2 | a wanted spell on the shelf 5% of weeks, turns up within the year in 42% of shops (median week 20)
+slow (sells 1 in 10, 0-1 arrive), level 1: shelf 4.4 | a scroll stays 8.5 wk | shelf changed in 4 wk 34% | auctions a year 0.3 | a wanted spell on the shelf 9% of weeks, turns up within the year in 44% of shops (median week 16)
+fast (sells 1 in 3, 1-3 arrive), level 1: shelf 5.8 | a scroll stays 2.8 wk | shelf changed in 4 wk 77% | auctions a year 4.6 | a wanted spell on the shelf 12% of weeks, turns up within the year in 92% of shops (median week 12)
+
+MARKET, a year, 4,000 of each: caravan chance a week hamlet 1 in 6, village 2, town 3, city 5; a caravan brings 1/1/2/3 goods of 8 and refills the notable shelf
+hamlet  : caravans a year 9 | notable shelf empty 43% | goods SCARCE (+25%) at a time 6.9 of 8 | goods CHEAP (-10%) this week 0.2
+village : caravans a year 17 | notable shelf empty 24% | goods SCARCE (+25%) at a time 6.4 of 8 | goods CHEAP (-10%) this week 0.3
+town    : caravans a year 26 | notable shelf empty 14% | goods SCARCE (+25%) at a time 4.6 of 8 | goods CHEAP (-10%) this week 0.9
+city    : caravans a year 43 | notable shelf empty 3% | goods SCARCE (+25%) at a time 2.1 of 8 | goods CHEAP (-10%) this week 2.2
+MILANGE met 1 time(s): of his 12 wares the party has been offered 6.0
+MILANGE met 2 time(s): of his 12 wares the party has been offered 9.0
+MILANGE met 3 time(s): of his 12 wares the party has been offered 10.5
+MILANGE met 4 time(s): of his 12 wares the party has been offered 11.2
+MILANGE met 6 time(s): of his 12 wares the party has been offered 11.8
+
+MARKET AS RULED: LEAN = no caravan for 8 / 6 / 4 / 2 weeks (hamlet/village/town/city): everything brought in is +25% until one comes
+hamlet  : lean 20% of weeks, 1.9 lean spells a year
+village : lean 8% of weeks, 1.4 lean spells a year
+town    : lean 6% of weeks, 1.6 lean spells a year
+city    : lean 3% of weeks, 1.2 lean spells a year

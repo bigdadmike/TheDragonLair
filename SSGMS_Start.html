@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SSGMS - Simulacrum Studios GM Suite - Start Hub</title>
+<style>
+:root{
+  --bg:#f3e9d2;--panel:#fbf4e2;--ink:#2b1d12;--mut:#7a6648;--red:#8b1d12;--red2:#5c110a;
+  --gold:#b08a3e;--gold2:#e3c16f;--line:#c9b27c;--in:#fffdf6;--ok:#2f6a4f;--shadow:0 8px 24px rgba(43,29,18,.16);
+}
+body.dark{
+  --bg:#14100b;--panel:#221a12;--ink:#f2e7cf;--mut:#b6a47e;--red:#e0705a;--red2:#8b2c1d;
+  --gold:#c9a24c;--gold2:#f0d284;--line:#54432b;--in:#18120c;--ok:#5fc08a;--shadow:0 10px 28px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#f8efe0 0%,var(--bg) 70%);color:var(--ink);font:15px/1.45 Georgia,'Times New Roman',serif;min-height:100vh}
+body.dark{background:radial-gradient(circle at top,#221911 0%,var(--bg) 75%)}
+h1,h2,h3{margin:0;font-family:Georgia,serif}
+
+/* Header Banner */
+#hero{
+  background:linear-gradient(135deg,#23160d 0%,#3a2314 55%,#23160d 100%);
+  color:#f5ebd6;
+  border-bottom:3px solid var(--gold);
+  padding:18px 20px;
+  box-shadow:0 4px 18px rgba(0,0,0,.45);
+}
+.hero-inner{max-width:1220px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px}
+.crest{width:54px;height:54px;flex:0 0 54px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.brand h1{font-size:23px;letter-spacing:.03em;color:#fff7e6}
+.brand .sub{font-size:12.5px;color:#e4cb8d;margin-top:2px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+button,a.fbtn{
+  font:inherit;cursor:pointer;text-decoration:none;border-radius:8px;
+  transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+}
+button:active,a.fbtn:active{transform:translateY(1px)}
+.top-btn{background:#3b2718;color:#f5ebd6;border:1px solid #7d6234;padding:7px 12px;font-size:13px}
+.top-btn:hover{border-color:var(--gold2);background:#4d331f}
+.top-btn.primary{background:linear-gradient(180deg,#a32417,#75160c);border-color:var(--gold);color:#fff;font-weight:bold}
+.top-btn.primary:hover{box-shadow:0 0 14px rgba(227,193,111,.45)}
+
+main{max-width:1220px;margin:0 auto;padding:18px 16px 56px}
+
+.sec-hdr{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;
+  border-bottom:2px solid var(--gold);padding-bottom:5px;margin:22px 0 14px;
+}
+.sec-hdr h2{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.sec-hdr .hint{font-size:12.5px;color:var(--mut)}
+
+/* Fancy Tracker Launch Cards */
+.tracker-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(265px,1fr));
+  gap:16px;
+}
+.tcard{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:linear-gradient(180deg,var(--panel) 0%,var(--in) 100%);
+  border:2px solid var(--line);
+  border-radius:14px;
+  padding:16px 18px;
+  box-shadow:var(--shadow);
+  color:var(--ink);
+  overflow:hidden;
+}
+.tcard::before{
+  content:"";position:absolute;inset:0;border-radius:12px;
+  border:1px solid rgba(227,193,111,.25);pointer-events:none;
+}
+.tcard:hover{
+  transform:translateY(-3px);
+  border-color:var(--gold);
+  box-shadow:0 12px 28px rgba(139,29,18,.22);
+}
+.tcard-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.tcard-icon{
+  width:46px;height:46px;border-radius:11px;
+  background:linear-gradient(145deg,#3b2414,#22140b);
+  border:1.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;flex:0 0 46px;
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.15);
+}
+.tcard-title{font-size:18px;font-weight:bold;color:var(--red)}
+.tcard-badge{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.tcard-desc{font-size:13.5px;color:var(--ink);opacity:.9;margin-bottom:14px;line-height:1.42}
+.tcard-cta{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 12px;border-radius:8px;
+  background:linear-gradient(180deg,var(--red),var(--red2));
+  color:#fff;font-weight:bold;font-size:13.5px;border:1px solid rgba(227,193,111,.45);
+}
+body.dark .tcard-cta{color:#fff7e6}
+.tcard:hover .tcard-cta{box-shadow:0 4px 12px rgba(139,29,18,.35)}
+
+/* Install Directory & Player Scrolls Panel */
+.dir-panel{
+  background:var(--panel);
+  border:2px solid var(--gold);
+  border-radius:14px;
+  padding:16px 18px;
+  box-shadow:var(--shadow);
+}
+.dir-bar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  background:var(--in);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px;
+}
+.dir-path{font-family:Consolas,monospace;font-size:12px;color:var(--mut);word-break:break-all}
+.dir-btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn-gold{
+  background:linear-gradient(180deg,#c89f49,#9c7528);
+  color:#1f1308;font-weight:bold;border:1px solid #f0d284;padding:7px 13px;font-size:13px;
+}
+.btn-gold:hover{box-shadow:0 0 12px rgba(200,159,73,.45)}
+.btn-outline{
+  background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:7px 12px;font-size:13px;
+}
+.btn-outline:hover{border-color:var(--red);color:var(--red)}
+
+.scroll-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:12px;
+}
+.scard{
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(180deg,#fdf7e7 0%,#f5e6c4 100%);
+  border:1.5px solid var(--gold);
+  border-radius:12px;
+  padding:13px 15px;
+  color:var(--ink);
+  box-shadow:0 4px 12px rgba(43,29,18,.1);
+}
+body.dark .scard{background:linear-gradient(180deg,#2b2116 0%,#1f170f 100%)}
+.scard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(176,138,62,.28)}
+.scard-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.scard-name{font-size:17px;font-weight:bold;color:var(--red)}
+.scard-tag{font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding:2px 7px;border-radius:10px;background:var(--ok);color:#fff;font-weight:bold}
+.scard-tag.json{background:#3a5a8c}
+.scard-meta{font-size:12.5px;color:var(--mut);margin:5px 0 10px}
+.scard-foot{display:flex;gap:6px}
+.scard-open{
+  flex:1;text-align:center;padding:7px 10px;border-radius:7px;
+  background:var(--red);color:#fff;font-weight:bold;font-size:13px;
+}
+body.dark .scard-open{color:#fff7e6}
+.scard-sub{
+  padding:7px 10px;border-radius:7px;background:var(--in);color:var(--ink);
+  border:1px solid var(--line);font-size:12.5px;
+}
+.status-strip{margin-top:10px;font-size:12.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header id="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <svg class="crest" viewBox="0 0 64 64" aria-hidden="true">
+        <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#5e140d" stroke="#e3c16f" stroke-width="2.5"/>
+        <polygon points="32,12 49,42 15,42" fill="none" stroke="#e3c16f" stroke-width="1.6"/>
+        <circle cx="32" cy="31" r="6" fill="#e3c16f"/>
+      </svg>
+      <div>
+        <h1>SSGMS &mdash; Simulacrum Studios GM Suite</h1>
+        <div class="sub">Unified Tabletop Launcher &bull; Trackers, Forges &amp; Auto-Populated Player Scrolls</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <button class="top-btn" id="st-theme" type="button">Dark / Light</button>
+      <a class="top-btn primary" href="SSGMS_DM_Shield.html">Launch DM Shield &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="sec-hdr">
+    <h2>Core Suite Trackers &amp; Forges</h2>
+    <span class="hint">Launch any module in your browser — all tools share your local roster &amp; exports</span>
+  </div>
+
+  <div class="tracker-grid">
+    <a class="fbtn tcard" href="SSGMS_DM_Shield.html">
+      <div>
+        <div class="tcard-top">
+          <div class="tcard-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e3c16f" stroke-width="2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+          </div>
+          <div>
+            <div class="tcard-title">DM Shield</div>
+            <div class="tcard-badge">Combat &bull; Encounters &bull; Library</div>
+          </div>
+        </div>
+        <div class="tcard-desc">Initiative tracker, monster &amp; spell lookups, encounter difficulty budget, DM loot packets, campaign cards, and auto-compiled session recaps.</div>
+      </div>
+      <div class="tcard-cta"><span>Open DM Shield</span><span>&rarr;</span></div>
+    </a>
+
+    <a class="fbtn tcard" href="SSGMS_Party_Tracker.html">
+      <div>
+        <div class="tcard-top">
+          <div class="tcard-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e3c16f" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="tcard-title">Party Tracker</div>
+            <div class="tcard-badge">Sheets &bull; Slots &bull; Level-Up &bull; Dice</div>
+          </div>
+        </div>
+        <div class="tcard-desc">Interactive 2024 character sheets for Vaelen, Kaelen, Torin, and Vespera with HP/slot pips, 3D polyhedral dice tray, level-up wizard, and Quick-Book PDF.</div>
+      </div>
+      <div class="tcard-cta"><span>Open Party Tracker</span><span>&rarr;</span></div>
+    </a>
+
+    <a class="fbtn tcard" href="SSGMS_Character_Forge.html">
+      <div>
+        <div class="tcard-top">
+          <div class="tcard-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e3c16f" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div>
+            <div class="tcard-title">Character Forge</div>
+            <div class="tcard-badge">2024 Builder &bull; Level 1&ndash;20 Scaler</div>
+          </div>
+        </div>
+        <div class="tcard-desc">Build and customize 2024 characters from level 1 to 20 with species lineages, feats, weapon masteries, companions, and instant JSON export.</div>
+      </div>
+      <div class="tcard-cta"><span>Open Character Forge</span><span>&rarr;</span></div>
+    </a>
+
+    <a class="fbtn tcard" href="SSGMS_Map_Forge.html">
+      <div>
+        <div class="tcard-top">
+          <div>
+            <div class="tcard-title">Map Forge</div>
+            <div class="tcard-badge">Maps &bull; Modules &bull; Campaigns</div>
+          </div>
+        </div>
+        <div class="tcard-desc">Square-grid dungeons, inns, shrines, temples and keeps. Hex towns and worlds. A whole module with its player scroll in one step. A whole campaign with shops, people and powers.</div>
+      </div>
+      <div class="tcard-cta"><span>Open Map Forge</span><span>&rarr;</span></div>
+    </a>
+    <a class="fbtn tcard" href="SSGMS_Journey_Forge.html">
+      <div>
+        <div class="tcard-top">
+          <div>
+            <div class="tcard-title">Journey Forge</div>
+            <div class="tcard-badge">Above ground &bull; Travel &bull; Weather &bull; Beasts</div>
+          </div>
+        </div>
+        <div class="tcard-desc">Eight kinds of adventure under the sky (trek, hunt, siege, fair, mystery, escort, wreck, rescue), the journey day by day, weather, meetings by day and night, people, and a book of beasts with their numbers. Gandor&rsquo;s.</div>
+      </div>
+      <div class="tcard-cta"><span>Open Journey Forge</span><span>&rarr;</span></div>
+    </a>
+    <a class="fbtn tcard" href="SSGMS_Card_Forge.html">
+      <div>
+        <div class="tcard-top">
+          <div>
+            <div class="tcard-title">Card Forge</div>
+            <div class="tcard-badge">Spell &bull; Item &bull; Attack cards</div>
+          </div>
+        </div>
+        <div class="tcard-desc">Pick a character, press Assemble, print nine cards to a page: spells, magic items and attacks, from the Party Tracker&rsquo;s saved characters. Gandor&rsquo;s.</div>
+      </div>
+      <div class="tcard-cta"><span>Open Card Forge</span><span>&rarr;</span></div>
+    </a>
+    <a class="fbtn tcard" href="SSGMS_Table.html">
+      <div>
+        <div class="tcard-top">
+          <div>
+            <div class="tcard-title">Table</div>
+            <div class="tcard-badge">DM &bull; Player &bull; Table screen</div>
+          </div>
+        </div>
+        <div class="tcard-desc">One page, three roles: the DM&rsquo;s scene clock and the party at a glance, a player&rsquo;s hero on a phone, and a screen for the TV. Run Start-Table.cmd first to share it on the house Wi-Fi. Gandor&rsquo;s.</div>
+      </div>
+      <div class="tcard-cta"><span>Open Table</span><span>&rarr;</span></div>
+    </a>
+    <a class="fbtn tcard" href="SSGMS_Campaign_Tracker.html">
+      <div>
+        <div class="tcard-top">
+          <div>
+            <div class="tcard-title">Campaign Tracker</div>
+            <div class="tcard-badge">Run the living campaign</div>
+          </div>
+        </div>
+        <div class="tcard-desc">Day by day: where the party is, who they have met, what the powers are doing, what is waiting on the road. Takes the campaign the Map Forge makes.</div>
+      </div>
+      <div class="tcard-cta"><span>Open Campaign Tracker</span><span>&rarr;</span></div>
+    </a>
+    <a class="fbtn tcard" href="SSGMS_Campaign_Forge.html">
+      <div>
+        <div class="tcard-top">
+          <div class="tcard-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e3c16f" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          </div>
+          <div>
+            <div class="tcard-title">Campaign Forge</div>
+            <div class="tcard-badge">World Generator &bull; Maps &amp; Book</div>
+          </div>
+        </div>
+        <div class="tcard-desc">Generate settlements, dungeons, keeps, NPCs, tactical SVG maps, encounter presets, and printable Scroll PDFs or Campaign Book manuscripts.</div>
+      </div>
+      <div class="tcard-cta"><span>Open Campaign Forge</span><span>&rarr;</span></div>
+    </a>
+  </div>
+
+  <div class="sec-hdr">
+    <h2>Player Scrolls (Auto-Populated from Install Directory)</h2>
+    <span class="hint">Dedicated quick-reference scrolls for every player in your install folder</span>
+  </div>
+
+  <div class="dir-panel">
+    <div class="dir-bar">
+      <div>
+        <div style="font-weight:bold;font-size:13.5px;color:var(--red)">Install Directory &amp; Player Scroll Discovery</div>
+        <div class="dir-path" id="dir-path-lbl"></div>
+      </div>
+      <div class="dir-btns">
+        <button class="btn-gold" id="btn-scan-dir" type="button">Scan Install Folder</button>
+        <label class="fbtn btn-outline" style="margin:0">Pick Folder (Fallback)<input type="file" id="inp-dir-fallback" webkitdirectory directory multiple style="display:none"></label>
+        <a class="fbtn btn-outline" href="SSGMS_Player_Scroll.html">Universal Scroll</a>
+      </div>
+    </div>
+
+    <div class="scroll-grid" id="player-scroll-grid"></div>
+    <div class="status-strip" id="dir-status"></div>
+  </div>
+</main>
+
+<script>
+"use strict";
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+var DEFAULT_SCROLLS = [
+  {
+    id: "vaelen",
+    file: "SSGMS_Player_Scroll_Vaelen.html", trackerFile: "Vaelen_Ashwhisper_Tracker.html",
+    name: "Vaelen Ashwhisper",
+    player: "Colton",
+    role: "Wood Elf Sorcerer 3 (Draconic Sorcery)",
+    stats: "AC 13 (16 Mage Armor) • HP 23 • Flame Blade & Pyra",
+    source: "Installed Scroll"
+  },
+  {
+    id: "kaelen",
+    file: "SSGMS_Player_Scroll_Kaelen.html", trackerFile: "Kaelen_Thornmantle_Tracker.html",
+    name: "Kaelen Thornmantle",
+    player: "Michael (DM)",
+    role: "Wood Elf Ranger 3 (Beast Master)",
+    stats: "AC 15 • HP 25 • Longbow +7 & Ash Companion",
+    source: "Installed Scroll"
+  },
+  {
+    id: "torin",
+    file: "SSGMS_Player_Scroll_Torin.html", trackerFile: "Torin_Ironstride_Tracker.html",
+    name: "Torin Ironstride",
+    player: "Michael (DM)",
+    role: "Wood Elf Fighter 3 (Battle Master)",
+    stats: "AC 18 • HP 28 • Greatsword (Graze) & 4d8 Maneuvers",
+    source: "Installed Scroll"
+  },
+  {
+    id: "vespera",
+    file: "SSGMS_Player_Scroll_Vespera.html", trackerFile: "Sister_Vespera_Goldvein_Tracker.html",
+    name: "Sister Vespera Goldvein",
+    player: "Michael (DM)",
+    role: "Wood Elf Cleric 3 (War Domain)",
+    stats: "AC 19 • HP 24 • Warhammer (Push) & Ring of Spell Storing",
+    source: "Installed Scroll"
+  }
+];
+
+var DISCOVERED_SCROLLS = [];
+var SCAN_NOTE = "";
+
+function getInstallDirLabel(){
+  try{
+    var href = decodeURIComponent(location.href || "");
+    var idx = href.lastIndexOf("/");
+    return idx > 0 ? href.slice(0, idx + 1) : href;
+  }catch(e){
+    return location.href || "Local Install Directory";
+  }
+}
+
+function loadCachedAndRosterScrolls(){
+  var map = {};
+  DEFAULT_SCROLLS.forEach(function(item){ map[item.file] = Object.assign({}, item); });
+
+  // 1. Load any previously scanned install-directory entries cached in localStorage
+  try{
+    var cached = JSON.parse(localStorage.getItem("ssgms-install-scrolls-v1") || "[]");
+    if(Array.isArray(cached)){
+      cached.forEach(function(it){
+        if(it && it.file) map[it.file] = it;
+      });
+    }
+  }catch(e){}
+
+  // 2. Also inspect Party Tracker live storage so any newly created/imported character gets a scroll button
+  try{
+    var ptRaw = localStorage.getItem("ssgms-party-tracker-v1");
+    if(ptRaw){
+      var pt = JSON.parse(ptRaw);
+      var chars = (pt && pt.chars) || {};
+      var ids = Array.isArray(pt.ids) ? pt.ids : Object.keys(chars);
+      ids.forEach(function(cid){
+        var c = chars[cid];
+        if(!c || !c.name) return;
+        var stdFile = {
+          vaelen: "SSGMS_Player_Scroll_Vaelen.html",
+          kaelen: "SSGMS_Player_Scroll_Kaelen.html",
+          torin: "SSGMS_Player_Scroll_Torin.html",
+          vespera: "SSGMS_Player_Scroll_Vespera.html"
+        }[cid];
+        if(stdFile && map[stdFile]){
+          map[stdFile].name = c.name;
+          map[stdFile].role = (c.race || "") + " " + (c.cls || "") + " " + (c.level || "");
+          map[stdFile].stats = "AC " + (c.ac || 10) + " • HP " + (c.hp ? c.hp.cur + "/" + c.hp.max : "10");
+        }else{
+          var dynHref = "SSGMS_Player_Scroll.html?char=" + encodeURIComponent(cid);
+          map[dynHref] = {
+            id: cid,
+            file: dynHref,
+            name: c.name,
+            player: c.player || "Party Roster",
+            role: (c.race || "") + " " + (c.cls || "") + " " + (c.level || 1),
+            stats: "AC " + (c.ac || 10) + " • HP " + (c.hp ? c.hp.cur + "/" + c.hp.max : "10"),
+            source: "Roster / JSON"
+          };
+        }
+      });
+    }
+  }catch(e){}
+
+  DISCOVERED_SCROLLS = Object.keys(map).map(function(k){ return map[k]; });
+}
+
+function renderStartGrid(){
+  var dirLbl = document.getElementById("dir-path-lbl");
+  if(dirLbl) dirLbl.textContent = getInstallDirLabel();
+
+  var grid = document.getElementById("player-scroll-grid");
+  if(!grid) return;
+
+  grid.innerHTML = DISCOVERED_SCROLLS.map(function(s){
+    var isJson = s.source === "Roster / JSON" || s.file.indexOf("?char=") >= 0;
+    return '<div class="scard">' +
+      '<div>' +
+        '<div class="scard-hdr">' +
+          '<div class="scard-name">' + esc(s.name) + '</div>' +
+          '<span class="scard-tag' + (isJson ? ' json' : '') + '">' + esc(s.source || 'Scroll') + '</span>' +
+        '</div>' +
+        '<div class="scard-meta">' +
+          '<div><b>' + esc(s.role || 'Adventurer') + '</b>' + (s.player ? ' &bull; ' + esc(s.player) : '') + '</div>' +
+          '<div style="margin-top:2px">' + esc(s.stats || '') + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="scard-foot">' +
+        '<a class="fbtn scard-open" href="' + esc(s.file) + '">Open Player Scroll &rarr;</a>' +
+        '<a class="fbtn scard-sub" href="' + esc(s.trackerFile || "SSGMS_Party_Tracker.html") + '" title="Open Personal Tracker">Personal Tracker</a>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+
+  var st = document.getElementById("dir-status");
+  if(st){
+    st.textContent = SCAN_NOTE || ("Showing " + DISCOVERED_SCROLLS.length + " player scrolls detected in your suite directory & party roster.");
+  }
+}
+
+function parseScrollHtmlText(filename, htmlText){
+  var titleM = /<title>([^<]+)<\/title>/i.exec(htmlText);
+  var subM = /<div class="sub">([^<]+)<\/div>/i.exec(htmlText);
+  var name = filename.replace(/^SSGMS_Player_Scroll_/i, "").replace(/\.html?$/i, "").replace(/_/g, " ");
+  if(titleM){
+    name = titleM[1].replace(/^SSGMS\s*-\s*Player Scroll\s*-\s*/i, "").trim() || name;
+  }
+  var sub = subM ? subM[1].replace(/&bull;/g, "•").trim() : "Installed Player Scroll";
+  return {
+    id: filename.toLowerCase(),
+    file: filename,
+    name: name,
+    player: "",
+    role: sub,
+    stats: filename,
+    source: "Installed Scroll"
+  };
+}
+
+function ingestDirectoryFiles(fileList){
+  var foundScrolls = [];
+  var dynChars = {};
+  try{ dynChars = JSON.parse(localStorage.getItem("ssgms-dynamic-scrolls-v1") || "{}"); }catch(e){}
+
+  var tasks = [];
+  Array.prototype.forEach.call(fileList, function(f){
+    var fn = f.name || "";
+    if(/^SSGMS_Player_Scroll_.+\.html?$/i.test(fn) || /_Tracker\.html?$/i.test(fn)){
+      tasks.push(f.text().then(function(txt){
+        foundScrolls.push(parseScrollHtmlText(fn, txt));
+      }));
+    }else if(/\.json$/i.test(fn)){
+      tasks.push(f.text().then(function(txt){
+        try{
+          var o = JSON.parse(txt);
+          if(o && o.format === "knight-char-export-v1" && o.char){
+            var cid = o.id || fn.replace(/\.json$/i, "");
+            dynChars[cid] = o.char;
+          }else if(o && o.chars && typeof o.chars === "object"){
+            Object.keys(o.chars).forEach(function(k){
+              if(o.chars[k] && o.chars[k].abil) dynChars[k] = o.chars[k];
+            });
+          }
+        }catch(e){}
+      }));
+    }
+  });
+
+  Promise.all(tasks).then(function(){
+    try{
+      localStorage.setItem("ssgms-install-scrolls-v1", JSON.stringify(foundScrolls));
+      localStorage.setItem("ssgms-dynamic-scrolls-v1", JSON.stringify(dynChars));
+    }catch(e){}
+
+    loadCachedAndRosterScrolls();
+    Object.keys(dynChars).forEach(function(cid){
+      var c = dynChars[cid];
+      if(!c || !c.name) return;
+      var href = "SSGMS_Player_Scroll.html?char=" + encodeURIComponent(cid);
+      if(!DISCOVERED_SCROLLS.some(function(x){ return x.file === href || x.name === c.name; })){
+        DISCOVERED_SCROLLS.push({
+          id: cid,
+          file: href,
+          name: c.name,
+          player: c.player || "JSON Export",
+          role: (c.race || "") + " " + (c.cls || "") + " " + (c.level || 1),
+          stats: "AC " + (c.ac || 10) + " • HP " + (c.hp ? c.hp.max : 10),
+          source: "Roster / JSON"
+        });
+      }
+    });
+    SCAN_NOTE = "Scanned install folder: found " + foundScrolls.length + " player scroll HTML file(s) and " + Object.keys(dynChars).length + " character JSON sheet(s).";
+    renderStartGrid();
+  });
+}
+
+document.getElementById("btn-scan-dir").onclick = function(){
+  if(window.showDirectoryPicker){
+    window.showDirectoryPicker().then(function(dirHandle){
+      var files = [];
+      function walk(handle){
+        var p = [];
+        return (async function(){
+          for await (const entry of handle.values()){
+            if(entry.kind === "file"){
+              files.push(await entry.getFile());
+            }
+          }
+        })();
+      }
+      return walk(dirHandle).then(function(){ ingestDirectoryFiles(files); });
+    }).catch(function(err){
+      if(err && err.name !== "AbortError"){
+        document.getElementById("inp-dir-fallback").click();
+      }
+    });
+  }else{
+    document.getElementById("inp-dir-fallback").click();
+  }
+};
+
+document.getElementById("inp-dir-fallback").onchange = function(e){
+  if(e.target.files && e.target.files.length){
+    ingestDirectoryFiles(e.target.files);
+  }
+};
+
+document.getElementById("st-theme").onclick = function(){
+  document.body.classList.toggle("dark");
+  try{ localStorage.setItem("ssgms-start-dark", document.body.classList.contains("dark") ? "1" : "0"); }catch(e){}
+};
+try{ if(localStorage.getItem("ssgms-start-dark") === "1") document.body.classList.add("dark"); }catch(e){}
+
+loadCachedAndRosterScrolls();
+renderStartGrid();
+</script>
+</body>
+</html>
