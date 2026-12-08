@@ -8,7 +8,7 @@ Michael Knight's games and game tools, made with his Claude team (Simulacrum Stu
 | `Starfall/` | Starfall (v0.14.6, SF-65): a Traveller-style trading and starship life sim | Python 3 + Tk: `Play-Starfall.cmd`, or `python -m starfall` |
 | `NinthLamp/` | The Ninth Lamp (v0.5.3): a fantasy campaign on the 5.2 rules, chapter 1 | Python 3 + pygame: `Play-NinthLamp.cmd` |
 | `AlteredHorizon/` | Altered Horizon (AH-9, v0.0.9): a cyberpunk runner's nights, jobs and net runs | Python 3 + pygame: `Play-AlteredHorizon.cmd` |
-| `SplitHorizon/` | Split Horizon 2 (SH2-31, v4.0.0): the netrunner game that came first | Python 3: see `SplitHorizon/README` |
+| `SplitHorizon/` | Split Horizon 2 (SH2-31, v4.0.0): the netrunner game that came first | Python 3: see `SplitHorizon/README.md` |
 | `Ashfall/` | Ashfall (v1.9.61): a post-collapse wasteland sim | Python 3 + Tk: `Play-Ashfall.cmd`. The spoken voices (Piper) are not included; the game runs without them |
 
 The games are desktop programs: they do not run in a web browser. Download the repository (Code, Download ZIP) and run the one you want.
