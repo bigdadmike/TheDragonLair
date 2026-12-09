@@ -61,11 +61,17 @@ def fix(ev):
             d['pos'] = p
             return pygame.event.Event(ev.type, d)
     if ev.type == pygame.KEYDOWN and getattr(ev, 'unicode', '') and WIN is not None:
-        PEND.append(ev.unicode)                          # Doc 12-08: a KEYDOWN that already has its letter; its TEXTINPUT twin is dropped
+        ch = ev.unicode
+        if ch.isalpha() and (getattr(ev, 'mod', 0) & pygame.KMOD_SHIFT or pygame.key.get_mods() & pygame.KMOD_SHIFT):
+            ch = ch.upper()                              # the browser hands the letter over lower-case even with Shift held
+        PEND.append(ch.lower())                          # Doc 12-08: a KEYDOWN that already has its letter; its TEXTINPUT twin is dropped
         del PEND[:-8]
+        if ch != ev.unicode:
+            d = dict(ev.dict); d['unicode'] = ch
+            return pygame.event.Event(pygame.KEYDOWN, d)
         return ev
-    if ev.type == pygame.TEXTINPUT and ev.text and ev.text[0] in PEND:
-        PEND.remove(ev.text[0])
+    if ev.type == pygame.TEXTINPUT and ev.text and ev.text[0].lower() in PEND:
+        PEND.remove(ev.text[0].lower())
         return pygame.event.Event(pygame.NOEVENT)
     if ev.type == pygame.TEXTINPUT and ev.text:          # Doc 12-08 (owner 16:18 "did not accept key presses"): in the browser a letter
         ch = ev.text[0]                                  # comes as TEXTINPUT, and its KEYDOWN carries no character: the game reads KEYDOWN
