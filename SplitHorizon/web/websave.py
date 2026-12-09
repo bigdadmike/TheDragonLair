@@ -188,6 +188,21 @@ class Keeper(object):
         act = self.bar.hit(pos)
         if act is None:
             return False
+        if act == 'key:Type':                       # a tablet has no keyboard: the browser's own box opens the phone's keyboard
+            try:
+                text = WIN.prompt('Type it, then OK') if WIN is not None else None
+            except Exception:
+                text = None
+            pg = self.bar.pg
+            for ch in str(text or '') if text not in (None,) and str(text) not in ('null', 'undefined') else '':
+                try:
+                    k = pg.key.key_code(ch.lower()) if ch.isalnum() else ord(ch)
+                except Exception:
+                    k = ord(ch)
+                pg.event.post(pg.event.Event(pg.KEYDOWN, key=k, mod=0, unicode=ch, scancode=0))
+            if text not in (None,) and str(text) not in ('null', 'undefined'):
+                pg.event.post(pg.event.Event(pg.KEYDOWN, key=pg.K_RETURN, mod=0, unicode='\r', scancode=0))
+            return True
         if act.startswith('key:'):                  # a keyboard-only screen, sent as its key
             k = self.bar.keys[act]
             self.bar.pg.event.post(self.bar.pg.event.Event(self.bar.pg.KEYDOWN, key=k, mod=0, unicode='', scancode=0))

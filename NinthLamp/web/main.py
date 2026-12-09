@@ -57,6 +57,15 @@ def fix(ev):
             d = dict(ev.dict)
             d['pos'] = p
             return pygame.event.Event(ev.type, d)
+    if ev.type == pygame.TEXTINPUT and ev.text:          # Doc 12-08 (owner 16:18 "did not accept key presses"): in the browser a letter
+        ch = ev.text[0]                                  # comes as TEXTINPUT, and its KEYDOWN carries no character: the game reads KEYDOWN
+        try:
+            k = pygame.key.key_code(ch.lower()) if ch.isalnum() else ord(ch)
+        except Exception:
+            k = ord(ch)
+        return pygame.event.Event(pygame.KEYDOWN, key=k, mod=0, unicode=ch, scancode=0)
+    if ev.type == pygame.KEYDOWN and not getattr(ev, 'unicode', '') and 32 <= getattr(ev, 'key', 0) < 127 and WIN is not None:
+        return pygame.event.Event(pygame.NOEVENT)        # its TEXTINPUT twin brings it, with the character
     return ev
 
 
@@ -84,7 +93,7 @@ async def main():
         v.setup = None
         v.say(['Welcome back. The lamp is where you left it.'])
 
-    bar = websave.Bar(pygame, play.W, keys=(('Journal', pygame.K_j), ('Lives', pygame.K_l), ('Talk', pygame.K_t)))
+    bar = websave.Bar(pygame, play.W, keys=(('Type', 0), ('Talk', pygame.K_t), ('Journal', pygame.K_j), ('Lives', pygame.K_l)))
     keeper = websave.Keeper('ninthlamp', 'NinthLamp-save.json', snapshot, restore, bar)
     keeper.start()
     _flip = pygame.display.flip
