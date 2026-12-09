@@ -9,7 +9,7 @@ import pygame
 import json, tempfile
 import textfront
 import websave
-from ashfall import chargen, dice, game, rng, rules
+from ashfall import battle, chargen, dice, game, mapview, rng, rules
 
 try:
     import platform
@@ -124,12 +124,117 @@ class Web(object):
             return self.sheet_view()
         if self.page == 'pack':
             return self.pack_view()
+        if self.page == 'map':
+            return self.map_view()
         v = game.view(self.st)
         lead = self.st['Party'][0]
         rib = [('Day', str(self.st['Day']))] + [(m['Name'], 'HP %d/%d' % (m['Hp']['cur'], m['Hp']['max'])) for m in self.st['Party']]
         return {'Title': v['Title'], 'Text': list(self.st.get('Log') or [])[-300:], 'Ribbon': rib,
-                'Options': [{'Text': l, 'Cmd': c} for l, c in v['Options'] if c != 'bot'],
-                'Keys': {'c': 'web:sheet', 'i': 'web:pack'}}
+                'Options': self.street_options([(l, c) for l, c in v['Options'] if c != 'bot']),
+                'Keys': {'c': 'web:sheet', 'i': 'web:pack', 'm': 'web:map'}}
+
+    def street_options(self, opts):
+        """In a town's square, the replies stand in street order with the place's name in front (the PC draws the street;
+        AF-01). Anywhere else they stay as the game gives them."""
+        st = self.st
+        if game.mode(st) != 'story' or not battle.is_town_hub(st.get('Module'), st.get('Scene')):
+            return [{'Text': l, 'Cmd': c} for l, c in opts]
+        out, used = [], set()
+        for kind, label, items in battle.street(opts):
+            for l, c in items:
+                if c not in used:
+                    used.add(c)
+                    out.append({'Text': '%s:  %s' % (label.upper(), l), 'Cmd': c})
+        return out + [{'Text': l, 'Cmd': c} for l, c in opts if c not in used]
+
+    # ---------------------------------------------------------- the world map (the PC's drawn map, AF-01)
+    def map_view(self):
+        st = self.st
+        mp = mapview.load()
+        kn = mapview.known(st, mp)
+        me = mapview.here(st, mp, kn)
+        tv = st.get('Travel')
+        text = ['THE WORLD AS YOU KNOW IT']
+        return {'Title': 'The map: day %d' % st.get('Day', 1), 'Text': text, 'Draw': self.draw_map,
+                'Options': [{'Text': 'Back to the game', 'Cmd': 'web:back'}], 'Keys': {'m': 'web:back'}}
+
+    def draw_map(self, surf, rect, front):
+        import pygame
+        st = self.st
+        mp = mapview.load()
+        kn = mapview.known(st, mp)
+        me = mapview.here(st, mp, kn)
+        quests = mapview.quest_places(st, mp)
+        grid = mapview.terrain_grid(st)
+        sc = min(rect.w / float(mapview.W), (rect.h - 90) / float(mapview.H))
+        ox, oy = rect.x, rect.y + 22
+        tw = mapview.TILE * sc
+
+        def col(h):
+            h = h.lstrip('#')
+            return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+        def P(x, y):
+            return int(ox + x * sc), int(oy + y * sc)
+        pygame.draw.rect(surf, col(mapview.INK['fog']), (ox, oy, int(mapview.W * sc), int(mapview.H * sc)))
+        for j, row in enumerate(grid):
+            for i, (kind, how) in enumerate(row):
+                if how is None:
+                    continue
+                base, speck = mapview.TERRAIN.get(kind, mapview.TERRAIN['ash'])
+                c = col(base)
+                if how == 'rumor':
+                    c = tuple(int(v * 0.55) for v in c)
+                pygame.draw.rect(surf, c, (int(ox + i * tw), int(oy + j * tw), int(tw) + 1, int(tw) + 1))
+                if (i * 7 + j * 3) % 5 == 0:
+                    pygame.draw.rect(surf, col(speck), (int(ox + i * tw + tw / 3), int(oy + j * tw + tw / 3), max(1, int(tw / 4)), max(1, int(tw / 4))))
+        small = front.small
+        for p in mp['Places']:
+            how = kn.get(p['Id'])
+            if not how:
+                continue
+            x, y = P(p['X'], p['Y'])
+            rr = int((9 if p.get('Town') else 6))
+            c = col(mapview.INK['green'] if p.get('Glow') else (mapview.INK['amber'] if p.get('Town') else mapview.INK['rust'])) if how == 'seen' else col(mapview.INK['dim'])
+            if how == 'seen':
+                pygame.draw.circle(surf, c, (x, y), rr)
+            pygame.draw.circle(surf, c, (x, y), rr, 2)
+            name = small.render(p['Name'] + ('' if how == 'seen' else ' ?'), True, col(mapview.INK['text'] if how == 'seen' else mapview.INK['dim']))
+            plate = pygame.Rect(0, 0, name.get_width() + 6, name.get_height() + 2)
+            plate.midtop = (x, y + rr + 2)
+            pygame.draw.rect(surf, col(mapview.INK['paper']), plate)
+            surf.blit(name, (plate.x + 3, plate.y + 1))
+            if p['Id'] in quests:
+                surf.blit(front.font.render('!', True, col(mapview.INK['amber'])), (x + rr + 2, y - rr - 12))
+        if me:
+            x, y = P(me['X'], me['Y'])
+            pygame.draw.circle(surf, col(mapview.INK['amber']), (x, y), 16, 2)
+            t = front.small.render('YOU SET OUT FROM HERE' if st.get('Travel') else 'YOU ARE HERE', True, col(mapview.INK['amber']))
+            surf.blit(t, (x - t.get_width() // 2, y - 34))
+        tv = st.get('Travel')
+        if tv and me:
+            to = str(tv.get('To', '')).split(':')[0]
+            dest = next((p for p in mp['Places'] if (p['Id'] == to or p['Seen'].split(':')[0] == to) and p['Id'] != me['Id']), None)
+            if dest:
+                a, b = P(me['X'], me['Y']), P(dest['X'], dest['Y'])
+                pygame.draw.line(surf, col(mapview.INK['amber']), a, b, 2)
+                total = max(int(tv.get('Days', 0) or 0), int(tv.get('Left', 0)) + 1)
+                f = 1 - (int(tv.get('Left', 0)) + 0.5) / float(total + 0.5)
+                pygame.draw.circle(surf, col(mapview.INK['amber']), (int(a[0] + (b[0] - a[0]) * f), int(a[1] + (b[1] - a[1]) * f)), 5)
+        surf.blit(front.font.render('THE WORLD AS YOU KNOW IT', True, col(mapview.INK['amber'])), (rect.x, rect.y))
+        y = oy + int(mapview.H * sc) + 8
+        lines = ['Filled: places you have been.  Hollow, with ?: only heard of.  Green: the Glow.  !: an open quest.  Dark: not yet known.']
+        try:
+            from ashfall import sky
+            lines.append('Day %d.  %s' % (st.get('Day', 1), sky.describe(st)))
+        except Exception:
+            pass
+        if tv:
+            lines.append('On the road: %s, %d more day%s.' % (game.where(tv['Terrain']), tv['Left'], '' if tv['Left'] == 1 else 's'))
+        for ln in lines:
+            for part in front.wrap(ln, front.small, rect.w):
+                surf.blit(front.small.render(part, True, (200, 190, 170)), (rect.x, y))
+                y += front.small.get_height() + 2
 
     # ---------------------------------------------------------- the sheet and the pack (the PC's sheet window, in words)
     def tabs(self, page):
@@ -248,7 +353,7 @@ async def main():
         w.st['Log'] = list(w.st.get('Log') or [])[-300:] + ['', 'Welcome back, wanderer. Day %d.' % w.st.get('Day', 1)]
         front.refresh()
 
-    bar = websave.Bar(pygame, textfront.W, keys=(('Sheet', pygame.K_c), ('Pack', pygame.K_i)))
+    bar = websave.Bar(pygame, textfront.W, keys=(('Map', pygame.K_m), ('Sheet', pygame.K_c), ('Pack', pygame.K_i)))
     keeper = websave.Keeper('ashfall', 'Ashfall-save.json', snapshot, restore, bar)
     front = textfront.TextFront(screen, w.view, w.command, 'Ashfall', accent=(230, 120, 70), keeper=keeper)
     keeper.start()

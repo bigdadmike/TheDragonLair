@@ -138,8 +138,19 @@ class TextFront(object):
         r = self.text_rect
         pygame.draw.rect(s, PANEL, r, border_radius=8)
         pygame.draw.rect(s, RULE, r, 1, border_radius=8)
-        lines = []
-        for raw in (v.get('Text') or []):
+        pic = v.get('Draw')                       # a view can draw a picture in the text panel instead (Ashfall's map, AF-01)
+        if pic:
+            clip0 = s.get_clip()
+            s.set_clip(r)
+            try:
+                pic(s, r.inflate(-12, -12), self)
+            except Exception as e:                # a picture never takes the game down
+                s.blit(self.small.render('(the picture failed: %s)' % e, True, DIM), (r.x + 12, r.y + 12))
+            s.set_clip(clip0)
+        lines = [] if pic else None
+        if lines is None:
+            lines = []
+        for raw in ([] if pic else (v.get('Text') or [])):
             col = ROLL if str(raw).startswith('[ROLL]') else (self.accent if str(raw).isupper() and len(str(raw)) > 3 else INK)
             for ln in (self.wrap(raw, self.small, r.w - 56) if raw else ['']):
                 lines.append((ln, col))
