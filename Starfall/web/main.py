@@ -47,6 +47,9 @@ pygame.mouse.get_pos = mouse_pos
 SHOWN = [0]
 
 
+PEND = []
+
+
 def fix(ev):
     if WIN is not None and ev.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP, pygame.MOUSEMOTION):
         p = page_pos()
@@ -57,6 +60,13 @@ def fix(ev):
             d = dict(ev.dict)
             d['pos'] = p
             return pygame.event.Event(ev.type, d)
+    if ev.type == pygame.KEYDOWN and getattr(ev, 'unicode', '') and WIN is not None:
+        PEND.append(ev.unicode)                          # Doc 12-08: a KEYDOWN that already has its letter; its TEXTINPUT twin is dropped
+        del PEND[:-8]
+        return ev
+    if ev.type == pygame.TEXTINPUT and ev.text and ev.text[0] in PEND:
+        PEND.remove(ev.text[0])
+        return pygame.event.Event(pygame.NOEVENT)
     if ev.type == pygame.TEXTINPUT and ev.text:          # Doc 12-08 (owner 16:18 "did not accept key presses"): in the browser a letter
         ch = ev.text[0]                                  # comes as TEXTINPUT, and its KEYDOWN carries no character: the game reads KEYDOWN
         try:
