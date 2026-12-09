@@ -65,9 +65,14 @@ def _seed(*k):
 
 
 def _speckle(s, r, p, n=60):
+    """ART-04 (Dexter): the ground as whole little things, not noise: the base shade, then a few short dashes in the kind's other
+    shades (was n single pixels of any shade: grain). Same seed, same tile."""
     s.fill(p[0])
-    for _ in range(n):
-        s.set_at((r.randrange(T), r.randrange(T)), r.choice(p))
+    for _ in range(max(3, n // 8)):
+        a, b = r.randrange(T - 2), r.randrange(T)
+        c = r.choice(p[1:])
+        s.set_at((a, b), c)
+        s.set_at((a + 1, b), c)
 
 
 def tile(kind, x, y):
@@ -198,6 +203,39 @@ FH = 24                                    # NL 0.3.0 (owner 12-07): figures are
 
 def _sh(c, k):
     return tuple(max(0, min(255, int(v * k))) for v in c[:3])
+
+
+LAMP_INK, LAMP_IRON, LAMP_IRON_LIT, LAMP_STONE = (18, 14, 20), (66, 72, 82), (118, 124, 132), ((206, 200, 184), (174, 168, 154), (138, 132, 122))
+LAMP_GLASS_LIT, LAMP_GLASS_DARK = ((255, 240, 180), (248, 200, 100), (214, 142, 54)), ((58, 68, 94), (28, 32, 48), (28, 32, 48))
+_LAMPS = {}
+
+
+def lamp_sprite(lit, frame=0, k=3):
+    """ART-04 (Dexter): the great lamp as pixel art on the remaster's palette, 14 x 30 native, ink outline: a stone plinth, an iron
+    post, a caged glass head with a cap and finial. Lit: the glass bright, the flame's heart moves between two frames. Shown x3 on
+    the map, x2 on a fight square (so it stands inside its square). The light round it is the frame's (glow_disc), not the sprite's."""
+    key = (bool(lit), frame % 2 if lit else 0, k)
+    if key in _LAMPS:
+        return _LAMPS[key]
+    s = pygame.Surface((14, 30), pygame.SRCALPHA)
+    g = LAMP_GLASS_LIT if lit else LAMP_GLASS_DARK
+    s.fill(LAMP_STONE[1], (3, 26, 8, 3)); s.fill(LAMP_STONE[0], (3, 26, 8, 1)); s.fill(LAMP_STONE[2], (3, 28, 8, 1))     # plinth
+    s.fill(LAMP_IRON, (6, 11, 2, 15)); s.fill(LAMP_IRON_LIT, (6, 11, 1, 15))                                          # the tall post
+    s.fill(LAMP_IRON, (5, 18, 4, 1))                                                                                  # a collar on it
+    s.fill(LAMP_IRON, (2, 3, 10, 8))                                                                                  # the cage
+    s.fill(g[1], (3, 4, 8, 6)); s.fill(g[0], (4, 5, 2, 3)) if lit else s.fill(g[2], (9, 5, 1, 4))                     # glass
+    s.fill(LAMP_IRON, (6, 4, 2, 6))                                                                                   # the middle bar
+    if lit:
+        s.fill(g[0], (6, 5 + key[1], 2, 3)); s.fill((255, 248, 220), (6, 6 + key[1], 2, 1))                           # the flame's heart
+    s.fill(LAMP_IRON, (1, 2, 12, 1)); s.fill(LAMP_IRON_LIT, (2, 1, 10, 1)); s.fill(LAMP_IRON, (6, 0, 2, 1))           # cap, finial
+    s.fill(LAMP_IRON, (1, 11, 12, 1))                                                                                 # the cage's foot
+    out = pygame.Surface((14, 30), pygame.SRCALPHA)                                                                   # 1-pixel ink round the shape
+    m = pygame.mask.from_surface(s)
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        out.blit(m.to_surface(setcolor=LAMP_INK + (255,), unsetcolor=(0, 0, 0, 0)), (dx, dy))
+    out.blit(s, (0, 0))
+    _LAMPS[key] = pygame.transform.scale(out, (14 * k, 30 * k))
+    return _LAMPS[key]
 
 
 def figure(look, pale=False, frame=0):
@@ -524,6 +562,7 @@ class View(object):
 
     def board_picture(self, name):
         """A painted fight board from data/story at its own size (7 squares of 76). None if it cannot be read: then tiles."""
+        self._board_name = name                                    # ART-02: the board's own painted lights are named beside it
         if not hasattr(self, '_boards'):
             self._boards = {}
         if name not in self._boards:
@@ -532,6 +571,63 @@ class View(object):
             except Exception:
                 self._boards[name] = None
         return self._boards[name]
+
+    def glints(self, x0, y0, size, px, key, dim=False):
+        """ART-08 (Dexter): water moves. Two short light streaks on a water square, drifting with the flow and coming and going
+        (each lit about half the time, a few frames at a time). px is the picture's pixel size (3 on maps, 4 on boards)."""
+        r = random.Random(_seed('glint', key))
+        for n in range(2):
+            ph = (self.t // 7 + r.randrange(12)) % 12
+            if ph > 5:
+                continue
+            gx = x0 + (r.randrange(0, size // px - 3) + ph // 2) * px
+            gy = y0 + r.randrange(1, size // px - 1) * px
+            c = (156, 176, 202) if ph in (2, 3) else (100, 116, 146)
+            if dim:
+                c = tuple(v // 2 for v in c)                         # in the dark: only just there
+            pygame.draw.rect(self.screen, c, (gx, gy, px * (2 if ph in (2, 3) else 1), px))
+
+    def board_lights(self, name):
+        """ART-02 (Dexter): the lights painted on a board, from '<board>-lights.json' beside it: [{X, Y, R (squares), Colour, Cold}].
+        None named: no painted lights. Read once."""
+        if not hasattr(self, '_blights'):
+            self._blights = {}
+        if name not in self._blights:
+            try:
+                with open(os.path.join(HERE, '..', 'data', 'story', name[:-4] + '-lights.json'), encoding='utf-8') as fh:
+                    self._blights[name] = json.load(fh)
+            except Exception:
+                self._blights[name] = []
+        return self._blights[name]
+
+    def glow_disc(self, rpx, colour):
+        """ART-02: a soft light, (1 - d/r)^2 falloff, as a surface to add (or, for a cold shade, to take away). Cached by size and colour."""
+        if not hasattr(self, '_glows'):
+            self._glows = {}
+        key = (rpx, tuple(colour))
+        if key not in self._glows:
+            s = pygame.Surface((rpx * 2, rpx * 2))
+            s.fill((0, 0, 0))
+            for r in range(rpx, 0, -2):                            # rings from the rim in: each a shade brighter
+                k = (1.0 - r / float(rpx)) ** 2
+                pygame.draw.circle(s, tuple(int(c * k) for c in colour), (rpx, rpx), r)
+            self._glows[key] = s
+        return self._glows[key]
+
+    def lay_light(self, ox, oy, cs, lights, area):
+        """ART-02: the remaster's modern layer, once, by the frame: each light adds a warm bloom that breathes a little; a cold one
+        darkens and tints. The dark squares the rules keep are already shaded square by square; this never changes which are lit."""
+        scr = self.screen
+        clip = scr.get_clip()
+        scr.set_clip(area)
+        for n, L in enumerate(lights):
+            breathe = 1.0 if L.get('Cold') else 0.9 + 0.06 * math.sin(self.t * 0.11 + n * 1.7) + 0.04 * math.sin(self.t * 0.37 + n)
+            rpx = int(L.get('R', 2.2) * cs)
+            col = [min(255, int(c * breathe)) for c in L.get('Colour', (110, 76, 30))]
+            disc = self.glow_disc(rpx, col)
+            at = (int(ox + L['X'] * cs + cs // 2 - rpx), int(oy + L['Y'] * cs + cs // 2 - rpx))
+            scr.blit(disc, at, special_flags=pygame.BLEND_RGB_SUB if L.get('Cold') else pygame.BLEND_RGB_ADD)
+        scr.set_clip(clip)
 
     def swing(self, who, at, hit):
         """Queue a swing on the fight board; each starts when the one before it lands."""
@@ -822,23 +918,18 @@ class View(object):
                 elif not w.lamp_light(x, y):
                     shade.fill((20, 20, 40, 80))                      # by the hand-lamp only: dimmer
                     scr.blit(shade, (sx * TS, sy * TS))
+                if kind in ('water', 'ford') and (x, y) in lit:      # ART-08: the water moves where you can see it
+                    self.glints(sx * TS, sy * TS, TS, Z, (w.map_id, x, y))
         # the great lamps: one iron post and glass head over the 2x2 'L' (the Legend's L), a flame when lit
-        for l in w.m().get('Lamps', []):
+        for n, l in enumerate(w.m().get('Lamps', [])):            # ART-04: the great lamp's sprite over its 2x2 'L', its light laid by the frame
             lx, ly = l['At'][0] - cx, l['At'][1] - cy
-            if -1 <= lx < COLS and -1 <= ly < ROWS:
-                bx, by = lx * TS + TS // 2, ly * TS
-                pygame.draw.rect(scr, (32, 28, 28), (bx + TS // 2 - 6, by + 30, 12, TS * 2 - 34))
-                pygame.draw.rect(scr, (32, 28, 28), (bx + TS // 2 - 16, by + TS * 2 - 10, 32, 8))
-                pygame.draw.rect(scr, (60, 54, 50), (bx + TS // 2 - 18, by + 2, 36, 32))
-                if w.lamp_lit(l):
-                    flick = 2 if (self.t // 6) % 2 else 0
-                    glow = pygame.Surface((TS * 4, TS * 4), pygame.SRCALPHA)
-                    pygame.draw.circle(glow, (255, 210, 120, 36), (TS * 2, TS * 2), TS * 2 - 4)
-                    scr.blit(glow, (bx + TS // 2 - TS * 2, by + 18 - TS * 2))
-                    pygame.draw.rect(scr, (255, 214, 120), (bx + TS // 2 - 14, by + 6, 28, 24 + flick))
-                    pygame.draw.rect(scr, (255, 248, 210), (bx + TS // 2 - 5, by + 10, 10, 14))
-                else:
-                    pygame.draw.rect(scr, (40, 44, 56), (bx + TS // 2 - 14, by + 6, 28, 24))
+            if -2 <= lx < COLS + 1 and -2 <= ly < ROWS + 1:
+                bx, by = lx * TS, ly * TS
+                on = w.lamp_lit(l)
+                if on:
+                    self.lay_light(bx, by, TS, [{'X': 0.5, 'Y': 0, 'R': 2.8, 'Colour': (96, 70, 28)}], (0, 0, COLS * TS, ROWS * TS))
+                spr = lamp_sprite(on, (self.t // 9) % 2)
+                scr.blit(spr, (bx + TS - spr.get_width() // 2, by + TS * 2 - spr.get_height() - 2))
         if not w.scene and not w.talking and not self.journal_open and self.life_open is None:        # click to move: the tile under the mouse, and where she is going
             hov = self.tile_at(pygame.mouse.get_pos()) if pygame.mouse.get_focused() else None
             if hov and hov != (w.x, w.y):
@@ -996,6 +1087,7 @@ class View(object):
         w, f, scr = self.w, self.w.fight, self.screen
         cs = 76
         ox, oy = (W - cs * 7) // 2, 30
+        self._board_name = None
         weir = (not f.lamp and [str(r) for r in f.rows] == WEIR_ROWS)   # Dexter NL-42: chapter 2's drowned weir is a painted 7x7 board
         clerks = bool(getattr(f, 'flicker', False))                  # Dexter NL-65: chapter 3's clerk's road, the half-wrapped lamp
         under = (not f.lamp and len(f.rows) == 6 and str(f.rows[0]) == UNDERCROFT_TOP)   # Dexter NL-75: chapter 4's undercroft
@@ -1045,14 +1137,29 @@ class View(object):
                     scr.blit(shade, (ox + x * cs, oy + y * cs))
                 if not board:
                     pygame.draw.rect(scr, (40, 40, 50), (ox + x * cs, oy + y * cs, cs, cs), 1)
+                if c == '~':                                         # ART-08: water squares move (only just, in the dark)
+                    self.glints(ox + x * cs, oy + y * cs, cs, 4, ('fight', x, y), dim=not f.lit(x, y))
+        area = (fx0, fy0, cs * 7, board.get_height() if board else cs * len(f.rows))   # ART-02: painted lights on the picture's squares, the great lamp on the floor's; never past the board
+        if board and self._board_name:
+            self.lay_light(fx0, fy0, cs, self.board_lights(self._board_name), area)
+        if f.lamp and f.lamp_lit and not deck and not arrears:
+            self.lay_light(ox, oy, cs, [{'X': f.lamp[0], 'Y': f.lamp[1], 'R': 2.6, 'Colour': (120, 86, 34)}], area)
         if f.lamp and not deck and not arrears:                                   # the cellar has no great lamp (K10); NL-83: the Patience's stern lamp is an ordinary one, painted
             lx, ly = f.lamp
             bx, by = ox + lx * cs, oy + ly * cs
-            pygame.draw.rect(scr, (32, 28, 28), (bx + cs // 2 - 5, by + 24, 10, cs - 28))
-            pygame.draw.rect(scr, (60, 54, 50), (bx + cs // 2 - 16, by + 4, 32, 24))
-            pygame.draw.rect(scr, (255, 214, 120) if f.lamp_lit else (40, 44, 56), (bx + cs // 2 - 12, by + 8, 24, 16))
+            spr = lamp_sprite(f.lamp_lit, (self.t // 9) % 2, 2)     # ART-04: the same lamp as on the map, x2 to stand in its square
+            scr.blit(spr, (bx + (cs - spr.get_width()) // 2, by + cs - spr.get_height() - 2))
+        if not hasattr(self, '_slide') or getattr(self, '_slide_fight', None) is not f:
+            self._slide, self._slide_fight = {}, f                   # ART-08: where each token was, so a move slides
         for k, t in f.b.tokens.items():
             tx, ty = ox + t['X'] * cs, oy + t['Y'] * cs
+            was = self._slide.get(k)
+            if was is None or was[2:4] != (t['X'], t['Y']):
+                self._slide[k] = (was[2] if was else t['X'], was[3] if was else t['Y'], t['X'], t['Y'], self.t)
+            sx0, sy0, _, _, st0 = self._slide[k]
+            u = min(1.0, (self.t - st0) / 6.0)                        # six frames from the old square to the new
+            if u < 1.0:
+                tx, ty = int(ox + (sx0 + (t['X'] - sx0) * u) * cs), int(oy + (sy0 + (t['Y'] - sy0) * u) * cs)
             if t['Side'] == 'party':
                 i = next(j for j, h in enumerate(w.party) if h['Name'] == k)
                 img = figure(hero_look(w.party[i]))
@@ -1080,7 +1187,8 @@ class View(object):
                             img = img.copy()
                             v_ = int(200 * fr['Flash'])
                             img.fill((v_, v_, v_, 0), special_flags=pygame.BLEND_RGBA_ADD)
-            scr.blit(img, (tx + (cs - img.get_width()) // 2 + ddx, ty + 2 + ddy))
+            bob = 0 if t['Down'] else (1 if (self.t // 24 + len(k)) % 2 else 0)   # ART-08: standing, they breathe (one pixel)
+            scr.blit(img, (tx + (cs - img.get_width()) // 2 + ddx, ty + 2 + ddy - bob))
             if k == cur:
                 pygame.draw.rect(scr, GOLD, (tx + 1, ty + 1, cs - 2, cs - 2), 3)
             bar = int((cs - 10) * t['Hp'] / max(1, t['Max']))
@@ -1120,7 +1228,7 @@ class View(object):
             if f.targets() and not f.acted:
                 bits.append(('A attack (%s)' % t['Attack'][0], 'attack'))
             if f.can_light():
-                bits.append(('L say the words: nothing is lit, nothing is asked' if getattr(f, 'words', False) else   # Dexter NL-75 hand-play: K14's words have NO price (stand-in, Shakespeare)
+                bits.append(('L say the lamp\'s words: no price; he steps aside' if getattr(f, 'words', False) else   # K14 s3 (PX-92, Shakespeare 14:22; was Dexter's stand-in)
                              'L tear the cloth away: Athletics DC 12, no price' if (getattr(f, 'flicker', False) or hasattr(f, 'ROUNDS')) else   # NL-71: K13 and K15, the cloth costs nothing
                              'L light the lamp: it will take a memory [choose which]', 'light'))
             bits.append(('Space end turn', 'end'))

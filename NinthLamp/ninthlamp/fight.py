@@ -1009,7 +1009,7 @@ class FordFight(Fight):
         names = ['a soldier of the Host %d' % (i + 1) for i in range(n0)]
         self.n_sold = n0
         Fight.__init__(self, heroes, rows, bearer=bearer, foes=names, fourth=False, stats=SOLDIER)
-        self.log.append('THE FORD AT COLDBROOK. Get everyone over to the north bank, or put the ranks down.' +
+        self.log.append('THE FORD AT COLDBROOK. Hold the ford: put the ranks down.' +    # NL-103, Gandor 13:58: crossing stays allowed and costly
                         (' Captain Amory calls across the water: say enough, and they stop.' if parley else ''))
         self._ready = True
         self._begin_turn()
@@ -1067,7 +1067,8 @@ class FordFight(Fight):
 class CroftFight(Fight):
     """K18 s6: the undercroft of Coldbrook. The guardian (K17's numbers) and six livery dead who GUARD: each holds its square and strikes
     only a hero next to it; they move only after the guardian is struck, and then toward the stair. T the stone table (a wall; the Seal).
-    WIN: the guardian down (the livery kneel), or a hero next to T touches it (the action; the Seal's price is asked in s09).
+    WIN: the guardian down (the livery kneel). NL-103 (Gandor 13:58): the touch is s08's check after the fight, not a way to win
+    it; the 'touched' code stays but cannot happen while the guardian stands, and the fight ends when he falls.
     The lamp above, if lit in s07 (coldbrook-lit): the stair square and the two below it are lit. over: 'won' | 'touched' | 'lost'."""
 
     def __init__(self, heroes, rows, lit_stair=False, bearer=None, livery=6):
@@ -1094,7 +1095,7 @@ class CroftFight(Fight):
         stair = next(((x, 0) for x, c in enumerate(rows[0]) if c == '.'), (3, 0))
         if lit_stair:
             self.lit_tiles = {stair, (stair[0], 1), (stair[0], 2)}
-        self.log.append('THE UNDERCROFT OF COLDBROOK. "Promise," says the one in front of the table. Put it down, or reach the table and touch the Seal.')
+        self.log.append('THE UNDERCROFT OF COLDBROOK. "Promise," says the one in front of the table. The Seal is under his hand. Put him down, or ask him to step aside before it comes to this.')
         self._ready = True
         self._begin_turn()
 
