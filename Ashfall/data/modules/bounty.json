@@ -58,7 +58,7 @@
       ],
       "Choices": [
         {
-          "Text": "Fight!",
+          "Text": "Fight it out in the open.",
           "Fight": {
             "Bounty": true,
             "Win": "paid",

@@ -24,7 +24,9 @@
   "end-erase": "vault",
   "end-acquire": "vault",
   "end-walk": "vault",
-  "a1-sable": "noodle"
+  "a1-sable": "noodle",
+  "a2-saltwire-again": "commons",
+  "a2-mako-reads": "clinic"
  },
  "Run": "lattice",
  "Board": "meridian",

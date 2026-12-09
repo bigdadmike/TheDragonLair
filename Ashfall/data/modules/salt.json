@@ -312,7 +312,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Get up out of the water and face it.",
      "Fight": {
       "Foes": [
        [
@@ -486,7 +486,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Stand between the pillars.",
      "Fight": {
       "Foes": [
        [
@@ -945,7 +945,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Fight it before it swallows the ground.",
      "Fight": {
       "Foes": [
        [
@@ -1208,7 +1208,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Put the wisp back to sleep.",
      "Fight": {
       "Foes": [
        [
@@ -2738,7 +2738,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Do not wait for the ring.",
      "Fight": {
       "Foes": [
        [
@@ -4098,7 +4098,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Clear the nest from the lid.",
      "Fight": {
       "Foes": [
        [
@@ -5302,7 +5302,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Meet it in the aisle.",
      "Fight": {
       "Foes": [
        [
@@ -5500,7 +5500,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Step wide and circle it.",
      "Fight": {
       "Foes": [
        [
@@ -5670,7 +5670,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Show it you have no badge.",
      "Fight": {
       "Foes": [
        [
@@ -7186,7 +7186,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Fight, as she says.",
      "Fight": {
       "Foes": [
        [
@@ -7399,7 +7399,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Take it personally.",
      "Fight": {
       "Foes": [
        [
@@ -7634,7 +7634,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Stay out of the larder.",
      "Fight": {
       "Foes": [
        [
@@ -7760,7 +7760,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Keep your warmth.",
      "Fight": {
       "Foes": [
        [
@@ -8057,7 +8057,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Meet it off its plinth.",
      "Fight": {
       "Foes": [
        [
@@ -8107,7 +8107,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Be loud, then.",
      "Fight": {
       "Foes": [
        [
@@ -8193,7 +8193,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Refuse, kindly.",
      "Fight": {
       "Foes": [
        [
@@ -9729,7 +9729,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Return the courtesy.",
      "Fight": {
       "Foes": [
        [

@@ -1,0 +1,691 @@
+{
+ "Id": "patrons",
+ "Title": "The Four Patrons (Act II)",
+ "_about": "Shakespeare's scribe\\act2-patron-openers.md and act2-chain-varn/sarai/trust/wake.md, words as written; Gandor SF-14 (2026-12-08) built it, rulings G8 s3 and RULINGS-SF13 (who offers first). Fires: game.py _patron_port / _patron_arrive. Simplified, said in the card: S4's twelve deliveries are its first (Kettle) and last (Tidewater); T2/T3 are the next Lowlane or Free Hands port and the next port a week on; W2+W3 one Wake berth, W4+W5 the next; the half rate, law and the Wake's welcome are flags only (numbers [CHECK] in the scribe files).",
+ "Scenes": {
+  "v1": {
+   "Text": [
+    "The Varn officer has a commission on good paper and a soldier's way of not wasting your time. \"Redoubt,\" she says. \"The old Charter fortress. We took it, we never finished it. Something in its yard has started answering on a band nobody uses. We want a civilian hull to go and listen, because a Varn hull would be shot at, and you would only be asked questions.\" She slides the paper across. \"Six weeks. Salvage at half. Bring us what is answering.\"",
+    "{ship}> The log has the band. It is the old fleet band, Captain."
+   ],
+   "Choices": [
+    {
+     "Text": "Sign.",
+     "Goto": "end",
+     "Do": {
+      "flag": "chain-varn",
+      "say": [
+       "You sign. The officer folds her copy into her coat. \"Redoubt,\" she says. \"Six weeks.\""
+      ]
+     }
+    },
+    {
+     "Text": "\"What will you do with her?\"",
+     "Goto": "v1",
+     "Do": {
+      "flag": "pat-v1-asked",
+      "say": [
+       "\"Finish her,\" says the officer. \"Then we will have the only warship in the Tail newer than forty years.\""
+      ]
+     },
+     "If": {
+      "noflag": "pat-v1-asked"
+     }
+    },
+    {
+     "Text": "Walk away.",
+     "Goto": "end"
+    }
+   ]
+  },
+  "s1": {
+   "Text": [
+    "Two quiet women in good coats meet you at the berth, as if you had an appointment. In a reading room under Vellum they show you a single page from an archive nobody is supposed to have: the evacuation order for Sorrow, forty-one years old, signed by an admiral of the Home Fleet. \"Sorrow was their staging world,\" says the elder. \"It was emptied so nobody would be there to count the ships going Long. We have kept the lane closed since. Now we would like somebody to go and count what is still there.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"Why us?\"",
+     "Goto": "end",
+     "Do": {
+      "flag": "chain-sarai",
+      "say": [
+       "\"Because you already know,\" she says. \"It is cheaper to hire somebody who knows than to make somebody forget.\""
+      ]
+     }
+    },
+    {
+     "Text": "Decline politely.",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "\"Of course,\" she says, and you are fairly sure you will be asked again."
+      ]
+     }
+    }
+   ]
+  },
+  "t1": {
+   "Text": [
+    "The clerk behind the brass door has your paper open and a second file beside it, very thick. \"The Trust holds the paper on both fleets,\" he says, pleasantly, \"as it holds the paper on your ship. Every hull that comes out of the Long is an asset in default with forty-one years of interest on her. We do not want them fought. We do not want them welcomed. We want them recovered.\" He taps your file. \"Do recovery work for us, and we will refinance yours. Half the rate. Think about it.\"",
+    "{ship}> The log has the rate. The log has the paper on the Marigold. The log does not have who holds the paper on the fleet she came out with."
+   ],
+   "Choices": [
+    {
+     "Text": "\"How do you repossess a warship?\"",
+     "Goto": "end",
+     "Do": {
+      "flag": "chain-trust",
+      "say": [
+       "\"Politely,\" he says. \"And with the right paperwork. You will carry the paperwork.\""
+      ]
+     }
+    },
+    {
+     "Text": "\"No.\"",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "He writes that down. \"The offer stands until it does not.\""
+      ]
+     }
+    }
+   ]
+  },
+  "w1": {
+   "Text": [
+    "Commander Edwin Tresham wears Wake red over a uniform you have only seen once before, on a lieutenant asleep on ice. He is perhaps fifty. \"I came out alone, nineteen years ago,\" he says. \"Seven days after the war, by my clock. The Wake found me before anybody else did. They were kind, in their way. Now I am one of them.\" He drinks. \"I know what the Long is like from inside, Captain, and what is coming out of it next. I will tell you. It will cost you.\"",
+    "{ship}> The log has his uniform. Home Fleet, commander's lace. The log has him as nineteen years in the Tail and seven days older than the war."
+   ],
+   "Choices": [
+    {
+     "Text": "\"What is the price?\"",
+     "Goto": "end",
+     "Do": {
+      "flag": "chain-wake",
+      "say": [
+       "\"The mail,\" he says. \"The Home Fleet sacks your packet has carried sealed for forty years. Our letters, Captain. Mine is in there.\""
+      ]
+     }
+    },
+    {
+     "Text": "\"Why would the Wake give away a truth?\"",
+     "Goto": "w1",
+     "Do": {
+      "flag": "pat-w1-asked",
+      "say": [
+       "\"We are not giving it away,\" he says. \"We are recruiting.\""
+      ]
+     },
+     "If": {
+      "noflag": "pat-w1-asked"
+     }
+    },
+    {
+     "Text": "Leave him to his drink.",
+     "Goto": "end"
+    }
+   ]
+  },
+  "v2": {
+   "Text": [
+    "Redoubt is a Charter fortress the Varn took and never finished mending: a ring of gun towers round a moon, half of them dark, and inside the ring a yard full of cradles. Most hold Varn hulls under repair. One, at the far end, under tarpaulins the size of fields, holds something longer than anything in the Varn fleet. Your comms board lights on band seven the moment you are inside the ring, very faintly, the same three words over and over.",
+    "{ship}> The log has the call sign: the Forbearance, Home Fleet, a cruiser. The log has the words: \"Awaiting orders. Awaiting orders.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Answer on band seven.",
+     "Goto": "v3"
+    },
+    {
+     "Text": "Report it to the officer, as the commission says.",
+     "Goto": "v3",
+     "Do": {
+      "flag": "reported-to-varn",
+      "say": [
+       "The officer thanks you, very precisely, and asks you to stay off band seven while you are inside the ring."
+      ]
+     }
+    }
+   ]
+  },
+  "v3": {
+   "Text": [
+    "The cruiser's crew are on ice, all of them, three hundred berths in rows, their captain's among them. The ship has been running alone for eleven years, since she came out of the Long into Varn space and was towed here. Her computer has been asking for orders on band seven every hour since. The Varn have been repairing her around her sleeping crew, quietly, to make her theirs.",
+    "{ship}> The log has three hundred berths. The log has them sound. The log has their orders as \"await orders\", Captain, from the second day."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Then they are still Home Fleet.\"",
+     "Goto": "v4"
+    },
+    {
+     "Text": "\"Then the Varn have a cruiser.\"",
+     "Goto": "v4"
+    }
+   ]
+  },
+  "v4": {
+   "Text": [
+    "The officer finds you on the cruiser's bridge. She does not draw a weapon. \"Six weeks, salvage at half, as agreed,\" she says. \"Half of a cruiser is a great deal of money. Your paper, gone, with change. Or you can tell me she is not salvage. She is a ship with a crew on ice and orders from a war that ended. Then I will tell my superiors that the civilian hull was sentimental, and you will leave the ring, and the Varn will wake her crew our own way.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Take the half.",
+     "Goto": "end",
+     "Do": {
+      "mk": 400000,
+      "flag": [
+       "varn-have-the-cruiser",
+       "varn-chain-done"
+      ],
+      "rep": [
+       "VA",
+       3
+      ],
+      "say": [
+       "Half her salvage: enough to clear the paper with change. The cradle's tarpaulins come off the next day in Varn colours."
+      ]
+     }
+    },
+    {
+     "Text": "\"She is not salvage.\"",
+     "Goto": "end",
+     "Do": {
+      "flag": [
+       "cruiser-kept-home-fleet",
+       "varn-chain-done"
+      ],
+      "rep": [
+       "VA",
+       -2
+      ],
+      "say": [
+       "The officer nods, as if she expected it. \"When her fleet comes,\" she says, \"she will answer it. I would rather she answered us.\""
+      ]
+     }
+    },
+    {
+     "Text": "Wake her captain first. Let her choose. (Medic, hard: the thaw is delicate)",
+     "Check": {
+      "Skill": "Medic",
+      "Dc": 14,
+      "Pass": "v4-woke",
+      "Fail": "v4-under",
+      "What": "the thaw"
+     }
+    }
+   ]
+  },
+  "v4-woke": {
+   "Text": [
+    "The captain wakes, hears the year, and asks for one hour alone. Then she gives her ship to nobody: \"We await orders.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Leave her to her orders.",
+     "Goto": "end",
+     "Do": {
+      "flag": [
+       "cruiser-awaits",
+       "varn-chain-done"
+      ],
+      "rep": [
+       "VA",
+       -1
+      ]
+     }
+    }
+   ]
+  },
+  "v4-under": {
+   "Text": [
+    "She stays under. The berth hums back to its long cold. The choice is still yours."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the half.",
+     "Goto": "end",
+     "Do": {
+      "mk": 400000,
+      "flag": [
+       "varn-have-the-cruiser",
+       "varn-chain-done"
+      ],
+      "rep": [
+       "VA",
+       3
+      ],
+      "say": [
+       "Half her salvage: enough to clear the paper with change. The cradle's tarpaulins come off the next day in Varn colours."
+      ]
+     }
+    },
+    {
+     "Text": "\"She is not salvage.\"",
+     "Goto": "end",
+     "Do": {
+      "flag": [
+       "cruiser-kept-home-fleet",
+       "varn-chain-done"
+      ],
+      "rep": [
+       "VA",
+       -2
+      ],
+      "say": [
+       "The officer nods, as if she expected it. \"When her fleet comes,\" she says, \"she will answer it. I would rather she answered us.\""
+      ]
+     }
+    }
+   ]
+  },
+  "s2": {
+   "Text": [
+    "The lane to Sorrow opens for your transponder and for nobody else's. The world below is green and empty: a staging world, emptied in a week forty-one years ago and never filled again. The fields have gone to forest. The fleet's landing grounds are meadows with lines in them, where the hulls stood. In the old harbourmaster's office the forms are still on the desk, half filled in, under a fine grey dust. The last one is a list of ship names, and beside each, a number.",
+    "{ship}> The log has the list. The log has two hundred and forty hulls on it. The log has the Marigold on it, Captain, on the last line."
+   ],
+   "Choices": [
+    {
+     "Text": "Copy the list.",
+     "Goto": "end",
+     "Do": {
+      "flag": [
+       "counted-sorrow",
+       "sorrow-roll"
+      ]
+     }
+    },
+    {
+     "Text": "Read the last line again.",
+     "Goto": "end",
+     "Do": {
+      "flag": "counted-sorrow",
+      "say": [
+       "\"MARIGOLD, packet, mail. Day two: detached.\" In the margin, in pencil: \"God speed.\""
+      ]
+     }
+    }
+   ]
+  },
+  "s3": {
+   "Text": [
+    {"Text": "The elder meets you in the reading room again, and takes the copied roll without a word, and goes away with it for a long time. When she comes back she has a second list, longer, in a newer hand: the families. Every hand in both fleets, where their people lived the day the fleets went Long, and where the Directorate has since followed them. \"We kept track,\" she says. \"We keep track of everything. We never knew what for.\" She looks at your manifest. \"Now I think I do.\"", "If": {"flag": "sorrow-roll"}},
+    {"Text": "The elder meets you in the reading room again. She has brought the roll itself this time, the one you read only to its last line, and she reads it down the whole length of the table without a word, and goes away with it for a long time. When she comes back she has a second list, longer, in a newer hand: the families. Every hand in both fleets, where their people lived the day the fleets went Long, and where the Directorate has since followed them. \"We kept track,\" she says. \"We keep track of everything. We never knew what for.\" She looks at your manifest. \"Now I think I do.\"", "If": {"noflag": "sorrow-roll"}},
+    "{ship}> The log has the mail lot. The log has it sealed, by address."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Then we deliver them.\"",
+     "Goto": "end",
+     "Do": {
+      "flag": "letters-list"
+     }
+    },
+    {
+     "Text": "\"Why would the Directorate help?\"",
+     "Goto": "end",
+     "Do": {
+      "flag": "letters-list",
+      "say": [
+       "\"Because when the fleets come home,\" says the younger, \"the first thing they will ask is whether anybody told their families. We would like to be the ones who did.\""
+      ]
+     }
+    }
+   ]
+  },
+  "s4-first": {
+   "Text": [
+    "A house on Kettle with a grain tower behind it. An old woman opens the door and looks at the envelope in your hand, at the Home Fleet stamp, at the date. She sits down on the step. She reads it twice. \"He wrote that he was sorry about the fence,\" she says. \"He broke my fence. I was nine.\""
+   ],
+   "Choices": [
+    {
+     "Text": "On to the next address.",
+     "Goto": "end",
+     "Do": {
+      "flag": "letters-first"
+     }
+    }
+   ]
+  },
+  "s4-last": {
+   "Text": [
+    "The last letter goes to a granddaughter on Tidewater, who reads it aloud to her children on the stilts while you wait for the receipt.",
+    "{ship}> The log has the mail lot: delivered, every sack, every address. The log has the standing order complete."
+   ],
+   "Choices": [
+    {
+     "Text": "Sign the last receipt.",
+     "Goto": "end",
+     "Do": {
+      "flag": [
+       "letters-delivered",
+       "the-answers",
+       "sarai-chain-done"
+      ],
+      "rep": [
+       [
+        "SA",
+        3
+       ],
+       [
+        "CH",
+        2
+       ]
+      ],
+      "say": [
+       "The families' replies come aboard as a new lot of mail, addressed to the fleet."
+      ]
+     }
+    }
+   ]
+  },
+  "t2": {
+   "Text": [
+    "The paperwork is in a leather case with the Trust's mark on it, and it weighs more than it should. The first hull is a Home Fleet tender, came out nine years ago, crewed by twelve old men who have been fishing off a moon in the Lowlane ever since, and calling the tender home. You find them mending nets on her hull. They watch you come with the case in your hand. They know what a case means. They had them in the war.",
+    "{ship}> The log has the notice: asset in default, forty-one years' interest. The log has the Trust's refinancing on our paper, half the rate, on delivery of the notice."
+   ],
+   "Choices": [
+    {
+     "Text": "Serve it.",
+     "Goto": "end",
+     "Do": {
+      "flag": [
+       "served-1",
+       "trust-half-rate"
+      ],
+      "mark": "TrustDay",
+      "say": [
+       "The oldest of them reads it, folds it, and puts it in his pocket. \"Fair enough,\" he says. \"We'll be here.\""
+      ]
+     }
+    },
+    {
+     "Text": "Talk to them first.",
+     "Goto": "t2",
+     "Do": {
+      "flag": "trust-talked",
+      "say": [
+       "They tell you about the war, and the fishing, and the moon."
+      ]
+     },
+     "If": {
+      "noflag": "trust-talked"
+     }
+    },
+    {
+     "Text": "Tear up the notice.",
+     "Goto": "end",
+     "Do": {
+      "flag": [
+       "trust-notice-torn",
+       "trust-t3-skipped"
+      ],
+      "mark": "TrustDay"
+     },
+     "If": {
+      "flag": "trust-talked"
+     }
+    }
+   ]
+  },
+  "t3": {
+   "Text": [
+    "The second hull is a Home Fleet escort, and her captain is not old and does not fish. She meets you on her own ramp with her crew behind her, and her guns run out over your ship, and she lets you read the notice aloud from start to finish before she says a word. \"Forty-one years,\" she says. \"The Trust paid our wages for one week before we went Long. You will tell them we will pay them the week back, with interest. And then you will leave.\"",
+    "{ship}> The log has her guns on us, Captain. The log has the notice served when it is read aloud. It has been read aloud."
+   ],
+   "Choices": [
+    {
+     "Text": "Leave, notice served.",
+     "Goto": "end",
+     "Do": {
+      "flag": "served-2",
+      "mark": "TrustDay"
+     }
+    },
+    {
+     "Text": "\"Keep the notice. I was never here.\"",
+     "Goto": "end",
+     "Do": {
+      "flag": "trust-notice-torn",
+      "mark": "TrustDay",
+      "say": [
+       "She lowers her guns. \"Thank you, Captain,\" she says, and means it."
+      ]
+     }
+    }
+   ]
+  },
+  "t4": {
+   "Text": [
+    {
+     "Text": "Back at the brass door, the clerk has your file and a new page in it. \"Two served,\" he says. \"The board is pleased, or the board is thoughtful. Either way, the board has a larger offer. When the main body comes out, the Trust will need a hull that both fleets can hear, to read them the paper. Yours. Read it to them, and the paper on your ship is forgiven, entire.\" He turns the page round for you to sign.",
+     "If": {
+      "flag": "served-2"
+     }
+    },
+    {
+     "Text": "Back at the brass door, the clerk has your file and a new page in it. \"Not all served,\" he says, as it is. \"The board is pleased, or the board is thoughtful. Either way, the board has a larger offer. When the main body comes out, the Trust will need a hull that both fleets can hear, to read them the paper. Yours. Read it to them, and the paper on your ship is forgiven, entire.\" He turns the page round for you to sign.",
+     "If": {
+      "noflag": "served-2"
+     }
+    },
+    "{ship}> The log has the offer: the paper on the Marigold forgiven, entire. The log has the price: the fleets' paper, read aloud, by us."
+   ],
+   "Choices": [
+    {
+     "Text": "Sign.",
+     "Goto": "end",
+     "Do": {
+      "flag": [
+       "trust-signed",
+       "trust-chain-done"
+      ]
+     }
+    },
+    {
+     "Text": "\"No.\"",
+     "Goto": "end",
+     "Do": {
+      "flag": [
+       "trust-refused",
+       "trust-chain-done"
+      ],
+      "say": [
+       "\"The offer stands until it does not,\" he says, writing."
+      ]
+     }
+    }
+   ]
+  },
+  "w2": {
+   "Text": [
+    "Blacktide is a dead star and a live fleet: two hundred hulls moored in a ring round a cinder, lit by their own running lights and nothing else. Every one flies red. The berth fee is a tax, and the tax is collected by a girl with a slate who says \"Welcome to the Wake\" as if she means it. Tresham meets you at the lock in his red coat over his old lace. \"You came,\" he says. \"Most captains come once, to look. Walk with me.\"",
+    "{ship}> The log has two hundred and eleven hulls in the ring. The log has nine of them in Home Fleet paint, under the red."
+   ],
+   "Choices": [
+    {
+     "Text": "Walk with him.",
+     "Goto": "w3"
+    },
+    {
+     "Text": "\"Nine of them are yours. Home Fleet.\"",
+     "Goto": "w3",
+     "Do": {
+      "say": [
+       "\"Ours,\" he says. \"Early arrivals. The Wake met us first. The Charter never came.\""
+      ]
+     }
+    }
+   ]
+  },
+  "w3": {
+   "Text": [
+    "He takes you to the bridge of the oldest hull in the ring, a Home Fleet escort with her guns still run out. \"Seven days,\" he says. \"That is what it is, from inside. Seven days at battle stations, waiting for the order. On the second day the admiral had us write home. On the seventh we came out, alone, twenty-two years late, into a system full of strangers in red, who fed us.\" He touches the rail. \"They did not ask what we owed. That is why I stayed.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"What is coming next?\"",
+     "Goto": "end",
+     "Do": {
+      "flag": "wake-3",
+      "say": [
+       "\"Everyone,\" he says. \"The main body. Both fleets. Within the year. I will tell you when and where, for the price.\""
+      ]
+     }
+    },
+    {
+     "Text": "\"Why does the Wake want the mail?\"",
+     "Goto": "end",
+     "Do": {
+      "flag": "wake-3",
+      "say": [
+       "\"Because it is ours,\" he says simply. \"Every letter in those sacks was written by somebody in this ring, or their shipmates. The Charter kept them sealed for forty years. The Wake would open them.\""
+      ]
+     }
+    }
+   ]
+  },
+  "w4": {
+   "Text": [
+    "\"The sacks,\" says Tresham. \"Your forward hold. Every Home Fleet letter of the second day. Give them to the Wake and I will give you the date, the place, the order of the fleets as they come out, and the codes to speak to them. Everything the Wake knows. No captain in the Tail will know more than you.\" He does not hurry you. \"Or keep them. Carry them to the end. I would understand. I was a mail officer once, before the war made me something else.\"",
+    "{ship}> The log has the mail lot as ship's stores. The log has it sealed. The log does not have it ours to give, Captain. The log has it ours to carry."
+   ],
+   "Choices": [
+    {
+     "Text": "Give him the sacks.",
+     "Goto": "w5",
+     "Do": {
+      "flag": [
+       "letters-to-wake",
+       "knows-the-date",
+       "knows-the-codes"
+      ],
+      "rep": [
+       "RW",
+       3
+      ],
+      "say": [
+       "The ship logs the sacks' transfer without comment, which is its own comment."
+      ]
+     }
+    },
+    {
+     "Text": "\"No. They go to the people they were written to.\"",
+     "Goto": "w5",
+     "Do": {
+      "flag": "letters-kept",
+      "rep": [
+       "RW",
+       -1
+      ],
+      "say": [
+       "\"Then you are a better mail officer than I was,\" says Tresham."
+      ]
+     }
+    },
+    {
+     "Text": "\"Open one. Yours. Read it here, and keep it.\" (Persuade, hard)",
+     "Check": {
+      "Skill": "Persuade",
+      "Dc": 14,
+      "Pass": "w4-read",
+      "Fail": "w4-sealed",
+      "What": "one seal"
+     }
+    }
+   ]
+  },
+  "w4-read": {
+   "Text": [
+    "The ship breaks the seal on one sack for the first time in forty years, at his word and yours. He finds his mother's letter and reads it at the rail. Then he tells you the date anyway."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "w5",
+     "Do": {
+      "flag": [
+       "tresham-read-his-letter",
+       "knows-the-date"
+      ],
+      "rep": [
+       "RW",
+       2
+      ]
+     }
+    }
+   ]
+  },
+  "w4-sealed": {
+   "Text": [
+    "\"One is all of them,\" he says. \"That is how seals work.\""
+   ],
+   "Choices": [
+    {
+     "Text": "Give him the sacks.",
+     "Goto": "w5",
+     "Do": {
+      "flag": [
+       "letters-to-wake",
+       "knows-the-date",
+       "knows-the-codes"
+      ],
+      "rep": [
+       "RW",
+       3
+      ],
+      "say": [
+       "The ship logs the sacks' transfer without comment, which is its own comment."
+      ]
+     }
+    },
+    {
+     "Text": "\"No. They go to the people they were written to.\"",
+     "Goto": "w5",
+     "Do": {
+      "flag": "letters-kept",
+      "rep": [
+       "RW",
+       -1
+      ],
+      "say": [
+       "\"Then you are a better mail officer than I was,\" says Tresham."
+      ]
+     }
+    }
+   ]
+  },
+  "w5": {
+   "Text": [
+    "He walks you back to the lock. At the door he stops. \"When they come out,\" he says, \"the Wake will be there. Not to fight them. To feed them, the way we were fed. If you are there too, with your ship that can talk to them, tell them about us before the Charter does. Tell them somebody met us kindly.\" He holds out his hand. In it is a red ribbon, the kind the Wake ties on a hull it vouches for.",
+    "{ship}> The log has the ribbon. The log has a Wake hull's welcome at Blacktide and Scuttle while we fly it."
+   ],
+   "Choices": [
+    {
+     "Text": "Tie the ribbon on.",
+     "Goto": "end",
+     "Do": {
+      "flag": [
+       "wake-ribbon",
+       "wake-welcome",
+       "wake-chain-done"
+      ]
+     }
+    },
+    {
+     "Text": "Take it, and keep it in the locker.",
+     "Goto": "end",
+     "Do": {
+      "flag": [
+       "wake-ribbon-kept",
+       "wake-chain-done"
+      ],
+      "say": [
+       "\"Fly it when you need it,\" he says."
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

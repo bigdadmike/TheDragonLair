@@ -249,9 +249,21 @@ def best(state, skill):
     return top
 
 
+def crew_abilities(c):
+    """Gandor 12-08 14:15 STATIONS 2: a named crewmate rolls her own characteristics (2d6 each), the same every time
+    for the same name, kept on her once rolled. Unnamed hands stay at a flat 8."""
+    if not c.get('Name'):
+        return {a: 8 for a in core.data()['Abilities']}
+    if not c.get('Abilities'):
+        import random as _r
+        R = _r.Random('crew:' + c['Name'])
+        c['Abilities'] = {a: R.randint(1, 6) + R.randint(1, 6) for a in core.data()['Abilities']}
+    return c['Abilities']
+
+
 def hand(c):
     """A crew member dressed as a person for a check."""
-    return {'Name': c['Name'], 'Skills': {c['Skill']: c['Level']}, 'Abilities': {a: 8 for a in core.data()['Abilities']}, 'Level': 1}
+    return {'Name': c['Name'], 'Skills': {c['Skill']: c['Level']}, 'Abilities': dict(crew_abilities(c)), 'Level': 1}
 
 
 def tick(state, days):

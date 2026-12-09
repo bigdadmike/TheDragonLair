@@ -2779,12 +2779,12 @@ class App:
 
     CREDITS = (('SPLIT HORIZON', 'title'), ('a cyberdeck, a city, and the net under it', 'sub'), ('', ''), ('VERSION %s' % VERSION, 'sub'), ('', ''),
                ('PRODUCER', 'head'), ('Michael', 'name'), ('', ''), ('GAME MASTER', 'head'), ('GM', 'name'), ('', ''),
-               ('NET DESIGN', 'head'), ('Netrunner', 'name'), ('', ''), ('STORY AND SCENES', 'head'), ('ScreenPlay', 'name'), ('', ''),
+               ('NET DESIGN', 'head'), ('Sr. Coder', 'name'), ('', ''), ('STORY AND SCENES', 'head'), ('ScreenPlay', 'name'), ('', ''),
                ('ENGINEERING', 'head'), ('Engineering', 'name'), ('', ''), ('THE MANUAL', 'head'), ('TechWriter', 'name'), ('', ''),
                ('MARKETING', 'head'), ('Marketing', 'name'), ('', ''), ('COORDINATION', 'head'), ('Coro', 'name'), ('', ''),
                ('PRODUCTION AND INTEGRATION', 'head'), ('Doc', 'name'), ('', ''),
                ('TYPE', 'head'), ('Share Tech Mono and VT323, SIL Open Font License', 'name'), ('', ''),
-               ('MADE IN THE SPIRIT OF', 'head'), ('Fallout, Wasteland, Neuromancer, Shadowrun', 'name'), ('', ''), ('', ''),
+               ('MADE IN THE SPIRIT OF', 'head'), ('the computer role-playing games of the late 1980s', 'name'), ('', ''), ('', ''),
                ('Thank you for jacking in.', 'sub'))
 
     def about(self):
@@ -4451,7 +4451,7 @@ class App:
         rows.append(('The tiers', 'head'))
         for t in sorted((economy.data(content).get('Satisfaction') or {}).get('Tiers', []), key=lambda t: int(t['From'])):
             rows.append(('  from %3d  %-20s pay %+d%%, trace %+d' % (int(t['From']), t['Name'], int(t.get('PayPct', 0)), int(t.get('Trace', 0))), 'good' if t['Name'] == tier.get('Name') else 'dim'))
-        rows.append(('A spa night or dinner on the Heights lifts it at once. Winning at the Undertow lifts it a little; losing takes a little.', 'dim'))
+        rows.append(('A spa night or dinner in the Spires lifts it at once. Winning at the Undertow lifts it a little; losing takes a little.', 'dim'))
         page('Happiness', rows)
 
         from . import exchange

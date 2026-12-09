@@ -310,7 +310,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Settle it on the stair.",
      "Fight": {
       "Foes": [
        [
@@ -475,7 +475,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Out-fight the drones.",
      "Fight": {
       "Foes": [
        [
@@ -734,7 +734,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Stay calm. Aim low.",
      "Fight": {
       "Foes": [
        [
@@ -1289,7 +1289,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Swat them before the dust starts humming.",
      "Fight": {
       "Foes": [
        [
@@ -1529,7 +1529,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Give the lane something to stare at.",
      "Fight": {
       "Foes": [
        [
@@ -2321,7 +2321,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Meet the machine head on.",
      "Fight": {
       "Foes": [
        [
@@ -2781,7 +2781,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Break the chord.",
      "Fight": {
       "Foes": [
        [
@@ -3202,7 +3202,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Stand, and draw.",
      "Fight": {
       "Foes": [
        [
@@ -3551,7 +3551,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Go through the song.",
      "Fight": {
       "Foes": [
        [
@@ -3746,7 +3746,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Make the ten paces.",
      "Fight": {
       "Foes": [
        [
@@ -4059,7 +4059,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Mind the loose bolts and fight.",
      "Fight": {
       "Foes": [
        [
@@ -4226,7 +4226,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Cut a path through her roses.",
      "Fight": {
       "Foes": [
        [
@@ -6810,7 +6810,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Go through the reeds.",
      "Fight": {
       "Foes": [
        [
@@ -6939,7 +6939,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Set your feet.",
      "Fight": {
       "Foes": [
        [
@@ -7391,7 +7391,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Swing at the next one.",
      "Fight": {
       "Foes": [
        [
@@ -7712,7 +7712,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Finish it fast.",
      "Fight": {
       "Foes": [
        [
@@ -7971,7 +7971,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Put everything into the next few minutes.",
      "Fight": {
       "Foes": [
        [
@@ -9583,7 +9583,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Draw, and mind the edge.",
      "Fight": {
       "Foes": [
        [

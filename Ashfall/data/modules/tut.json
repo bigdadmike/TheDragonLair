@@ -531,7 +531,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Pull your hand back and make a fist of it.",
      "Fight": {
       "Foes": [
        [
@@ -1065,7 +1065,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight.",
+     "Text": "Get between the whelp and your fingers.",
      "Fight": {
       "Foes": [
        [

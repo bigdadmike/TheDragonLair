@@ -2979,7 +2979,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Get to the lead wagon first.",
      "Fight": {
       "Foes": [
        [
@@ -4136,7 +4136,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Go for the captain.",
      "Fight": {
       "Foes": [
        [

@@ -57,7 +57,7 @@
    "Name": "Lockwork",
    "Family": "Deck",
    "Attribute": "Mind",
-   "Changes": "Extra tries on Jedi's handshake puzzle and the protocol triangle: +1 try per 3 ranks; rank 6+ shows one correct mark.",
+   "Changes": "Extra tries on the handshake puzzle and the protocol triangle: +1 try per 3 ranks; rank 6+ shows one correct mark.",
    "UsedWhen": "a lock is attempted",
    "Trained": "trainer: the Commons; quest: Errata"
   },

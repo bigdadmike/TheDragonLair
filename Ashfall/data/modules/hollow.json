@@ -588,7 +588,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Put yourself between the wolves and the dog.",
      "Fight": {
       "Foes": [
        [
@@ -860,7 +860,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Show them what orderly looks like.",
      "Fight": {
       "Foes": [
        [
@@ -1073,7 +1073,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Go in gently. Not too gently.",
      "Fight": {
       "Foes": [
        [
@@ -1943,7 +1943,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Tell him the ash-blood is staying. Then duck.",
      "Fight": {
       "Foes": [
        [
@@ -2578,7 +2578,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Keep them off her while she reloads.",
      "Fight": {
       "Foes": [
        [
@@ -2665,7 +2665,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Answer the chain-whip before it answers you.",
      "Fight": {
       "Foes": [
        [
@@ -2730,7 +2730,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Meet the rush.",
      "Fight": {
       "Foes": [
        [
@@ -3020,7 +3020,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Take the drone down before it shoots a resident.",
      "Fight": {
       "Foes": [
        [
@@ -3093,7 +3093,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Stand up to the foreman-machine.",
      "Fight": {
       "Foes": [
        [
@@ -4266,7 +4266,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Hold on to the crate and fight your way out.",
      "Fight": {
       "Foes": [
        [

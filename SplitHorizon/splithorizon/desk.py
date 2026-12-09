@@ -11,6 +11,9 @@ from .tuning import tune
 
 LIMIT = tune('Desk', 'Limit', 3)            # suspicion at which the desk makes the call
 ALARM = tune('Desk', 'Alarm', 3)            # the alarm the call costs the run
+CALLED_TRACE = tune('Desk', 'CalledTrace', 0)   # SH-09: trace the call costs the run before the crew is in (0 = off, as before)
+BRIBE_TRACE = tune('Desk', 'BribeTrace', 0)     # SH-09: a bribe is a name in the visitors' log: trace before you start (0 = off)
+DC_PLUS = tune('Desk', 'DcPlus', 0)             # SH-09: added to the desk's DC (0 = as before). The numbers are Gandor's to rule.
 
 
 def new_desk(state, content, job, who, run):
@@ -20,11 +23,11 @@ def new_desk(state, content, job, who, run):
 
 def _base(state, content, desk):
     who = desk['Who']
-    extra = [(crewlife.bonus(state, content, who['Id'], 'talk'), '%s\'s contacts' % ('your' if who['You'] else who['Name']))]
+    extra = [(crewlife.bonus(state, content, who['Id'], 'talk'), 'your contacts' if who['You'] else '%s\'s contacts' % who['Name'])]   # SH-09 play: was "your's contacts"
     if not who['You']:
         extra.append((int(who.get('Talk', 0)) // 5, who['Name']))
     parts, dc = story.talk_check(state, desk['Tier'], extra)
-    return parts, dc + int(desk['Suspicion'])
+    return parts, dc + int(desk['Suspicion']) + DC_PLUS
 
 
 def leverage(state, content, faction):
@@ -63,7 +66,8 @@ def approaches(state, content, desk):
         out.append({'Id': 'leverage', 'Label': 'Use what you read in their mail (%s)' % lever, 'Parts': parts + [(4, 'leverage')], 'Dc': dc, 'Cost': 0, 'Miss': 1,
                     'Odds': dice.odds(parts + [(4, 'leverage')], dc)})
     if int(state['Credits']) >= bribe_cost(desk):
-        out.append({'Id': 'bribe', 'Label': 'Slide %d cr across the desk' % bribe_cost(desk), 'Parts': [], 'Dc': 0, 'Cost': bribe_cost(desk), 'Odds': 100, 'Miss': 0})
+        out.append({'Id': 'bribe', 'Label': 'Slide %d cr across the desk%s' % (bribe_cost(desk), ' (your name goes in the log: trace +%d)' % BRIBE_TRACE if BRIBE_TRACE else ''),
+                    'Parts': [], 'Dc': 0, 'Cost': bribe_cost(desk), 'Odds': 100, 'Miss': 0})
     return out
 
 
@@ -71,8 +75,9 @@ def options(state, content, desk):
     """[{'Label', 'Command', 'Confirm'}] for YOUR MOVE."""
     out = [{'Label': '%s (%d%%)' % (a['Label'], a['Odds']) if a['Id'] != 'bribe' else a['Label'], 'Command': 'talk %s' % a['Id'], 'Confirm': ''}
            for a in approaches(state, content, desk)]
-    out.append({'Label': 'Walk past the desk (they call it in: alarm +%d)' % ALARM, 'Command': 'walk',
-                'Confirm': 'The desk will call it in: the alarm goes up %d. Walk past?' % ALARM})
+    cost = 'alarm +%d' % ALARM + (', trace +%d' % CALLED_TRACE if CALLED_TRACE else '')
+    out.append({'Label': 'Walk past the desk (they call it in: %s)' % cost, 'Command': 'walk',
+                'Confirm': 'The desk will call it in: %s. Walk past?' % cost})
     return out
 
 
@@ -98,6 +103,7 @@ def command(state, content, desk, line):
     if choice['Id'] == 'bribe':
         journal.add_credits(state, -choice['Cost'], 'job', 'a bribe at the front desk')
         desk['Status'] = 'through'
+        desk['Bribed'] = True
         return ['%s slide%s %d cr across the desk. The desk finds your name on the list.' % (who, '' if desk['Who']['You'] else 's', choice['Cost'])]
     roll = rng.randint(1, 20)
     lines = dice.check_lines('%s: %s' % (who, choice['Label'].split(' (')[0]), roll, choice['Parts'], choice['Dc'])

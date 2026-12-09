@@ -302,7 +302,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Stand with him.",
      "Fight": {
       "Foes": [
        [
@@ -486,7 +486,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Keep it off the coil.",
      "Fight": {
       "Foes": [
        [
@@ -4810,7 +4810,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Keep your pack and your eyes.",
      "Fight": {
       "Foes": [
        [
@@ -5091,7 +5091,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Fight your way out of the sale.",
      "Fight": {
       "Foes": [
        [
@@ -5218,7 +5218,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Stop the drone before the glass goes.",
      "Fight": {
       "Foes": [
        [
@@ -6272,7 +6272,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Be ashamed later. Fight now.",
      "Fight": {
       "Foes": [
        [

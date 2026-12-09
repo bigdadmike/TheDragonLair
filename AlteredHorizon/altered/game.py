@@ -15,6 +15,7 @@ import random
 from . import career, city as city_mod, dice, rng
 from . import netrun                      # H1 10: the run is THE TAKE of a big job (NetRunner, 12-07)
 from . import fight                       # H3 3: the fight, a set piece (NetRunner, 12-07)
+from . import echoes                      # H2 s4: the Echo Cache, first slice (Gandor AH-07)
 
 WATCHES = ('dusk', 'deep', 'grey')
 KINDS = {  # the five kinds of work: (the take's ability, verbs, things)   words: Doc's, for Shakespeare
@@ -40,6 +41,23 @@ def heat_word(n):
     return next(w for lo, w in HEAT_WORDS if n >= lo)
 
 
+def heat_line(power, n):
+    """AH-08 (Shakespeare's AH-9 s3): the word, not the number: 'Heat with the Dock Unions: nobody yet.' / 'NOTICED.'"""
+    w = heat_word(n)
+    return 'Heat with %s: %s.' % (power, 'nobody yet' if w == 'nobody' else w)
+
+
+STREET = (                                # AH-08 (Shakespeare's AH-9 s1): eight voices; a night does not hear one twice
+    'A noodle seller talks while she works. "{d}? {Mood}, these days. {P} runs it. Danger, call it {n} of five."',
+    'A kid on a delivery bike, not stopping: "{d}? {Mood}. {P} has it. {n} out of five, and I\'d go round."',
+    'Two old men at a game board, not looking up: "{d}," says one. "{Mood}," says the other. "{P}," says the first. Neither will give you a number, but one of them holds up {n} fingers.',
+    'A clinic orderly on a smoke break: "We get a lot from {d} lately. {Mood}. {P} runs it. Call it a {n}, and bring your own bandages."',
+    'A street preacher, between verses: "{d} is {mood} and {p} sits on it like a hen. {n} of five, brother. Pray or pay."',
+    'A tired courier in a doorway, checking her feet: "{d}? Did a drop there last night. {Mood}. {P}. I\'d call it a {n}. I\'d call it a lot of things."',
+    'A busker who works the info in between songs, for a coin: "{d}, {mood}, run by {p}, {n} of five. That one\'s free. The next one\'s a song."',
+    'A cop off duty, who should not be talking to you: "{d}. {Mood}. {P}. {n}, and you did not hear it from me."')
+
+
 def new(character, seed=None):
     seed = character['Seed'] if seed is None else seed
     rng.init(seed)
@@ -47,6 +65,7 @@ def new(character, seed=None):
     st = {'C': character, 'City': town, 'At': 0, 'Home': 0, 'Night': 1, 'Watch': 0, 'Creds': 100, 'Heat': {}, 'Hurt': 0,
           'Owed': 0, 'Journal': [], 'Out': [], 'Seen': [0], 'Done': [], 'Over': None, 'Mercy': 0, 'Own': [], 'Screen': 'district',
           'Job': None, 'Paid': 0, 'Blown': 0, 'Life': []}
+    horizon(st, seed)
     d = here(st)
     st['Out'] += ['You step off the night train into %s.' % town['Name'], city_mod.arrive(d), career.last_line(character),
                   'Your capsule is here in %s. The deck is on loan. The bill is %d creds every seventh night.' % (d['Name'], BILL)]
@@ -227,6 +246,10 @@ def options(st):
     A door you cannot use says why, with the command 'no' (H1 12: a WHY NOT line)."""
     if st['Over']:
         return [('Start again with a new face.', 'new')]
+    if st.get('Strike') and echoes.strikable(st):         # THE LAST THREE: the player picks what the restore takes (AH-07)
+        names = {'RU': 'rumour', 'WI': 'witness', 'RE': 'record'}
+        return [('Let it go: %s (%s, %s)' % (echoes._say(echoes.by_id(e)), names[echoes.by_id(e)['Grade']], echoes.cache(st)[e]), 'strike:%s' % e)
+                for e in echoes.strikable(st)]
     if fight.on(st):                                     # H3 3: in a fight, only the fight
         return fight.options(st)
     d, scr = here(st), st['Screen']
@@ -239,6 +262,10 @@ def options(st):
             p = parts(st, ab, way, j['Mood'])
             for key, label in prices(j, b):
                 out.append(('%s (%s, %d%%). A miss: %s.' % (way.capitalize(), ab, dice.odds(p, dc_for(st, j, b)), label), 'beat:%s:%s' % (way, key)))
+        lev = echoes.levers(st, j['Power'])                 # H2 s4 LEVERAGE, play it (Gandor AH-07): a talk or bluff beat passes, no roll
+        for way, ab in ways(j, b):
+            if way in ('talk', 'bluff') and lev:
+                out.append(('%s, and play what you know about %s (an echo, spent): it passes, no roll.' % (way.capitalize(), j['Power']), 'lever:%s:%s' % (way, lev[0])))
         return out
     if scr == 'board':
         out = []
@@ -264,8 +291,13 @@ def options(st):
             out.append(('Lie low in %s. (the rest of the night; heat with %s -2)' % (what, d['Power']), 'low'))
             out.append(('Sleep till dusk in %s. (ends the night)' % what, 'sleep'))
         else:
-            out.append(('A room here is %d creds and you have %d. WHY NOT: %s' % (cost, st['Creds'], 'your capsule is let until the bill is clear. Earn it on the board.'
+            out.append(('A room here is %d creds and you have %d. WHY NOT: %s' % (cost, st['Creds'], 'your capsule is let until the bill is clear. Earn it on the board, or walk the street till the night turns.'
                                                                                  if st.get('MissedRun', 0) >= 3 else 'go home to your capsule, or earn it.'), 'no'))
+        if st.get('Echoes'):
+            out.append(('Go through your echoes. (%d held, %d grey, %d broken; no time)' % echoes.counts(st), 'cache'))
+        if 'Horizon' in st and not st['HorizonKnown']:
+            out.append(('A clinic reading: how many more times they can bring you back. (%d creds, 1 watch)' % READING, 'reading') if st['Creds'] >= READING else
+                       ('A clinic reading is %d creds and you have %d.' % (READING, st['Creds']), 'no'))
         if st['Hurt']:
             out.append(('See the street medic. (%d creds, 1 watch; your hurts go)' % CLINIC, 'mend') if st['Creds'] >= CLINIC else
                        ('The street medic wants %d creds and you have %d.' % (CLINIC, st['Creds']), 'no'))
@@ -320,7 +352,8 @@ def spend(st, n, out, whole=False):
             r = rng.randint(1, 20)
             out += dice.check_lines('%s, %s (a sweep: %s is hunting you)' % (st['C']['Name'], ab, d['Power']), r, p, dc)
             if not dice.passed(r, p, dc):                    # H3 3: a failed sweep is a FIGHT; lost, it is the cell
-                out += fight.start(st, d['Power'], tier(st, d), '%s\'s people have you boxed in.' % cap(d['Power']))
+                # AH-21 (Gandor AH-20 1): HUNTED (heat 8+) by this power, a lost fight leaves you in the gutter for the clinic: a restore, not the cell
+                out += fight.start(st, d['Power'], tier(st, d), '%s\'s people have you boxed in.' % cap(d['Power']), taken_by_power=heat(st, d) < 8)
                 break
     if st['Watch'] >= 3:                                 # (a fight begun on the night's last watch is fought at the next dusk)
         new_night(st, out)
@@ -370,10 +403,18 @@ def fight_round(st, cmd, out):
     life(st, {'won': 'Stood against %s\'s people, and they backed off.', 'off': 'Walked away from a fight with %s\'s people.',
               'lost': 'Went down in a fight with %s\'s people.'}[result] % res['Power'])
     if result == 'lost' and res['Cell']:
-        st['Hurt'] = HURT_MAX - 1                             # the cell, not the clinic: they patch her enough to stand ([CHECK] Gandor)
+        st['Hurt'] = HURT_MAX - 1                             # the cell, not the clinic, and not a restore: they patch her enough to stand (Gandor AH-01 ruling 1)
         st['Job'] = None
         st['Screen'] = 'district'
         cell(st, res['Power'], out)
+    elif result == 'lost':                                    # Gandor AH-01 ruling 2: down with nobody to take her = a flatline brought back (H2 s1)
+        cut = min(st['Creds'], netrun.CLINIC_CUT)
+        cut += (st['Creds'] - cut) * netrun.CLINIC_TENTH // 100
+        restore(st, cut, out, 'Went down in a fight.')
+        st['Job'] = None
+        st['Screen'] = 'district'
+        spend(st, 0, out, whole=True)                         # the night is gone, as the clinic's
+        return
     if st['Watch'] >= 3:
         new_night(st, out)
 
@@ -428,6 +469,14 @@ def command(st, cmd):
     c, d = st['C'], here(st)
     if st['Over'] or cmd == 'no':
         return out
+    if st.get('Strike') and echoes.strikable(st):         # THE LAST THREE: nothing else until the pick is made
+        if cmd.startswith('strike:') and echoes.strike(st, cmd[7:], out):
+            st['Strike'] = False
+            note(st, 'A restore took an echo.')
+        else:
+            out.append('First choose what the restore takes.')
+        return out
+    st['Strike'] = False
     if fight.on(st):
         if cmd.startswith('fight:'):
             fight_round(st, cmd, out)
@@ -441,11 +490,16 @@ def command(st, cmd):
         if unseen:
             x = r.choice(unseen)
             st['Seen'].append(x['Id'])
-            out.append('A noodle seller talks while she works. "%s? %s, these days. %s runs it. Danger, call it %d of five."' % (x['Name'], cap(x['Mood']), cap(x['Power']), x['Danger']))
+            if st.get('StreetNight') != st['Night']:
+                st['StreetNight'], st['StreetHeard'] = st['Night'], []
+            vi = r.choice([i for i in range(len(STREET)) if i not in st['StreetHeard']] or list(range(len(STREET))))
+            st['StreetHeard'].append(vi)
+            out.append(STREET[vi].format(d=x['Name'], mood=x['Mood'], Mood=cap(x['Mood']), p=x['Power'], P=cap(x['Power']), n=x['Danger']))
             note(st, 'Heard about %s: %s, danger %d, %s.' % (x['Name'], x['Mood'], x['Danger'], x['Power']))
         else:
             best = max(st['City']['Districts'], key=lambda x: pay_for(x, tier(st, x)))
             out.append('You know every district by name now. The talk tonight is that %s pays best, if you can stand it.' % best['Name'])
+        echoes.hear(st, d['Power'], out)                 # H2 s4: a watch of bar talk gives a rumour (Gandor AH-07)
         spend(st, 1, out)
     elif cmd.startswith('run:') and st['Job'] and st['Job'].get('Run') and st['Job']['Beat'] == 1:
         run_take(st, cmd, out)
@@ -460,6 +514,8 @@ def command(st, cmd):
             out.append('%s, %s %s. Three beats: the way in, the take, the way out.' % (j['Text'], 'against' if j.get('Run') else 'for', j['Power']))
     elif cmd.startswith('beat:') and st['Job'] and not (st['Job'].get('Run') and st['Job']['Beat'] == 1):
         beat(st, cmd, out)
+    elif cmd.startswith('lever:') and st['Job'] and not (st['Job'].get('Run') and st['Job']['Beat'] == 1):
+        lever(st, cmd, out)
     elif cmd.startswith('go:') and int(cmd[3:]) in d['Links']:
         x = st['City']['Districts'][int(cmd[3:])]
         w = 2 if 'flooded' in (d['Mood'], x['Mood']) else 1
@@ -474,6 +530,15 @@ def command(st, cmd):
             note(st, 'First time in %s: %s, danger %d. %s runs it.' % (x['Name'], x['Mood'], x['Danger'], cap(x['Power'])))
             life(st, 'First saw %s. %s runs it.' % (x['Name'], cap(x['Power'])))
         spend(st, w, out)
+    elif cmd == 'cache':
+        out.extend(echoes.lines(st))
+    elif cmd == 'reading' and 'Horizon' in st and not st['HorizonKnown'] and st['Creds'] >= READING:
+        st['Creds'] -= READING
+        st['HorizonKnown'] = True
+        out.append('A clinic tech runs a cold scanner along your spine and reads the number off the screen: your horizon is %d. You have been brought back %d time%s.' % (
+            st['Horizon'], st.get('Restores', 0), '' if st.get('Restores', 0) == 1 else 's'))
+        note(st, 'A clinic reading: horizon %d.' % st['Horizon'])
+        spend(st, 1, out)
     elif cmd in ('low', 'sleep', 'mend'):
         cost = room_cost(st)
         if cmd == 'mend' and st['Hurt'] and st['Creds'] >= CLINIC:
@@ -542,7 +607,7 @@ def beat(st, cmd, out):
             j['Shaken'] = True
         if price == 'loud':
             add_heat(st, j['Power'], loud(j))
-            out.append('%s goes LOUD. Heat with %s is now %d: %s.' % (cap(BEATS[b]), j['Power'], st['Heat'][j['Power']], heat_word(st['Heat'][j['Power']])))
+            out.append('%s goes LOUD. %s' % (cap(BEATS[b]), heat_line(j['Power'], st['Heat'][j['Power']])))
         elif price == 'hurt':
             st['Hurt'] += 1
             out.append('%s costs you: hurt %d of %d, and -1 to every check until a medic sees it.' % (cap(BEATS[b]), st['Hurt'], HURT_MAX))
@@ -552,6 +617,22 @@ def beat(st, cmd, out):
         if j['Shaken']:
             out.append('It went badly: the next beat is at -2.')
         note(st, '%s, %s: missed (%s).' % (j['Text'], BEATS[b], price))
+    j['Beat'] += 1
+    wrap(st, out)
+
+
+def lever(st, cmd, out):
+    """H2 s4 LEVERAGE, PLAY IT (Gandor AH-07): spend a held echo about this job's power; a talk or bluff beat passes with no roll."""
+    j = st['Job']
+    b = j['Beat']
+    _, way, eid = cmd.split(':')
+    if way not in ('talk', 'bluff') or way not in dict(ways(j, b)) or eid not in echoes.levers(st, j['Power']):
+        return
+    echoes.spend(st, eid)
+    j['Shaken'] = False
+    j['Marks'].append('clean')
+    out.append('You say what you know, quietly. %s: done clean, no roll. The echo is spent.' % cap(BEATS[b]))
+    note(st, '%s, %s: clean, on an echo (%s).' % (j['Text'], BEATS[b], eid))
     j['Beat'] += 1
     wrap(st, out)
 
@@ -573,6 +654,7 @@ def run_take(st, cmd, out):
         j['Marks'].append('clean')
         j['Loot'] = int(s['Loot'])
         note(st, '%s, the take: the run, out with it.' % j['Text'])
+        echoes.run_record(st, j['Power'], out)           # H2 s4: a record, and the grey rumours about this power confirmed or broken
         life(st, 'Ran %s\'s system and came out with it.' % j['Power'])
     elif res == 'short':
         j['Misses'] += 1
@@ -585,15 +667,11 @@ def run_take(st, cmd, out):
         j['Marks'].append('loud' if s['Status'] == 'traced' else 'hurt')
         if s['Status'] == 'traced':
             add_heat(st, j['Power'], loud(j))
-            out.append('Heat with %s is now %d: %s.' % (j['Power'], st['Heat'][j['Power']], heat_word(st['Heat'][j['Power']])))
+            out.append(heat_line(j['Power'], st['Heat'][j['Power']]))
         elif s['Status'] == 'deckfail' and s['Flatline']:      # H4 3: a flatline is a RESTORE (H2 s1), not hurts
             cut = min(st['Creds'], netrun.CLINIC_CUT)
             cut += (st['Creds'] - cut) * netrun.CLINIC_TENTH // 100
-            st['Creds'] -= cut
-            st['Hurt'] = 0
-            st['Restores'] = st.get('Restores', 0) + 1
-            out.append('They restore you. You wake in a clinic with the night gone and the bill paid for you: %d creds. Restores: %d.' % (cut, st['Restores']))
-            note(st, 'Flatlined in a run. Restored. Restore %d.' % st['Restores'])
+            restore(st, cut, out, 'Flatlined in a run.')
             life(st, 'Flatlined in a system, and was brought back.')
         elif s['Status'] == 'deckfail':
             st['Hurt'] += netrun.DECKFAIL_HURT
@@ -628,6 +706,8 @@ def wrap(st, out):
             out.append('PAID: %d creds%s. You have %d. Heat with %s: %s. Hurts: %d.' % (
                 pay, ', and a CLEAN job cools you a point' if not j['Misses'] else '', st['Creds'], j['Power'], heat_word(st['Heat'].get(j['Power'], 0)), st['Hurt']))
             note(st, '%s: paid %d.' % (j['Text'], pay))
+            if not j['Misses'] and not j.get('Run'):
+                echoes.witness(st, j['Power'], out, j['Key'])   # H2 s4: a clean job, one in three
             st['Kept'] = st.get('Kept', 0) + 1
             if j['Power'] not in st.setdefault('Worked', []):          # the first job kept with each power is a line; the rest are the count
                 st['Worked'].append(j['Power'])
@@ -640,10 +720,55 @@ def wrap(st, out):
             spend(st, 2, out)
 
 
+# ------------------------------------------------------------------ H2 s1, THE HORIZON (Gandor RULINGS-H2 s1; build notes AH-01, step a)
+READING = 100                                            # a clinic reading: 100 creds and a watch shows the horizon exactly
+
+
+def horizon(st, seed):
+    """6 + d6 (7-12), rolled once at creation on its own stream (the game's dice are not moved); the sheet shows it
+    within one either way, fixed for the game, until a clinic reading shows it exactly."""
+    r = random.Random('horizon|%s' % seed)
+    st['Horizon'] = 6 + r.randint(1, 6)
+    st['HorizonShown'] = st['Horizon'] + r.choice((-1, 0, 1))
+    st.setdefault('Restores', 0)
+    st['HorizonKnown'] = False
+    st['Altered'] = False
+
+
+def horizon_words(st):
+    if 'Horizon' not in st:                              # a save from before H2
+        return ''
+    if st['HorizonKnown']:
+        return 'of %d' % st['Horizon']
+    return 'of about %d' % st['HorizonShown']
+
+
+def restore(st, cut, out, how):
+    """H2 s1: a flatline brought back (in a run, or a fight lost with nobody to take you). The clinic's cut, hurts cleared,
+    Restores +1; past the horizon she is ALTERED. Nothing takes a restore back."""
+    st['Creds'] -= cut
+    st['Hurt'] = 0
+    st['Restores'] = st.get('Restores', 0) + 1
+    out.append('They restore you. You wake in a clinic with the night gone and the bill paid for you: %d creds. Restores: %d%s.' % (
+        cut, st['Restores'], (' ' + horizon_words(st)) if horizon_words(st) else ''))
+    note(st, '%s Restored. Restore %d.' % (how, st['Restores']))
+    if 'Horizon' in st and st['Horizon'] - 2 <= st['Restores'] <= st['Horizon']:      # THE LAST THREE (NetRunner AH-07; RULINGS-H2 s1)
+        if echoes.strikable(st):                                                      # stand-in words, for Shakespeare
+            out.append('Something has to go. Choose what you forget. You can go and learn it again; it will not feel like remembering.')
+            st['Strike'] = True
+        else:
+            out.append('Something has to go, and there is nothing in the Cache for it to take. It takes something you will never know you had.')
+    if 'Horizon' in st and not st['Altered'] and st['Restores'] > st['Horizon']:
+        st['Altered'] = True
+        out.append('ALTERED. Past your horizon. In the Lattice you are quicker (+1); the people who knew you before do not quite know you now (Charm -2 with them).')
+        note(st, 'Past the horizon: ALTERED.')
+        life(st, 'Came back once too often, and came back altered.')
+
+
 def status(st):
     return 'Night %d, %s   %d creds%s   hurt %d/%d   bill in %d%s' % (st['Night'], WATCHES[min(2, st['Watch'])], st['Creds'],
                                                                  ('  (owed %d)' % st['Owed']) if st['Owed'] else '', st['Hurt'], HURT_MAX, to_bill(st),
-                                                                 ('   restores %d' % st['Restores']) if st.get('Restores') else '')      # H4 3
+                                                                 ('   restores %d %s' % (st['Restores'], horizon_words(st))).rstrip() if st.get('Restores') else '')      # H4 3
 
 
 def beat_marks(st):

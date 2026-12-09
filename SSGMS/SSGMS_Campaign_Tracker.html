@@ -33,7 +33,17 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const pick=a=>a[Math.floor(Math.random()*a.length)],d=n=>1+Math.floor(Math.random()*n);
 let C=null,TAB='Today',FILTER='';
 const TABS=['Today','Places','People','Powers','Adventures','Road','Log'];
-function store(){try{localStorage.setItem(KEY,JSON.stringify(C));return true}catch(e){return false}}
+/* SSGMS-CampTracker-1 (NetRunner): never fail in silence. If the browser will not take the whole campaign, keep the newest
+   KEEP_LINES lines of the story in the browser and say so; the Save file still writes all of it. If even that will not go, say so. */
+const KEEP_LINES=1000;
+function storeWarn(t){let w=$('storewarn');if(!t){if(w)w.remove();return}
+  if(!w){w=document.createElement('div');w.id='storewarn';w.setAttribute('role','alert');w.style.cssText='background:#7a2a14;color:#fff;padding:8px 12px;font-weight:bold';const h=document.querySelector('header');h.parentNode.insertBefore(w,h.nextSibling)}
+  w.textContent=t}
+function store(){if(!C)return false;
+  try{localStorage.setItem(KEY,JSON.stringify(C));storeWarn('');return true}catch(e){}
+  try{if(C.log&&C.log.length>KEEP_LINES){localStorage.setItem(KEY,JSON.stringify(Object.assign({},C,{log:C.log.slice(-KEEP_LINES)})));
+    storeWarn('This browser is full: it keeps only the newest '+KEEP_LINES+' lines of the story ('+(C.log.length-KEEP_LINES)+' older ones are not kept here). Press Save file to keep all of it.');return true}}catch(e){}
+  storeWarn('Could not save in this browser (it is full, or storage is off). Press Save file now, or this day is lost when the page closes.');return false}
 function load(){try{const inbox=localStorage.getItem(INBOX);if(inbox){const live=localStorage.getItem(KEY),n=JSON.parse(inbox);
     if(!live||confirmNew(JSON.parse(live),n)){C=n;localStorage.removeItem(INBOX);store();return}localStorage.removeItem(INBOX)}
     const live=localStorage.getItem(KEY);if(live)C=JSON.parse(live)}catch(e){C=null}}
@@ -65,7 +75,7 @@ function weekTurn(){const out=[],S=settle();if(!C.factions.length)return out;C.t
   else if(need-roll>=5&&hf&&f.power>2){f.power--;out.push([f.name+' reaches for '+t.name+' and is thrown back by '+hf.name+'. (Power now '+f.power+'.)',t.name])}
   return out}
 function worldTurn(){const out=[],alive=C.people.filter(p=>p.status==='about'),S=settle();
-  if(C.day%7===0)weekTurn().forEach(x=>out.push(x));
+  if(C.day%7===0){weekTurn().forEach(x=>out.push(x));marketWeek().forEach(x=>out.push(x));ordersWeek().forEach(x=>out.push(x))}
   if(alive.length&&S.length>1&&d(8)===1){const p=pick(alive),from=place(p.place);if(from&&from.shops){const t=pick(neighbours(from));if(t){out.push([p.name+', '+p.role+', leaves '+p.place+' for '+t.name+'.'+(t.name===C.at?' They are in town tonight.':''),t.name]);p.place=t.name}}}
   if(S.length&&d(8)===1){const t=pick(S),sh=pick(t.shops),up=d(2)===1,why=up?pick(['the carts are late','a power is buying everything','the bridge toll doubled']):pick(['a full warehouse','a debt due','a rival opened next door']);sh.was=sh.was||sh.note;sh.note=(up?'Prices up a quarter this week: ':'Selling cheap this week: ')+why+'.';sh.until=C.day+7;out.push([sh.name+' in '+t.name+': '+sh.note,t.name])}
   S.forEach(t=>{(t.shops||[]).forEach(sh=>{if(sh.until&&C.day>sh.until){sh.note=sh.was||sh.note;delete sh.until;delete sh.was}});if(t.price&&C.day>t.price.until)delete t.price});
@@ -76,6 +86,51 @@ function worldTurn(){const out=[],alive=C.people.filter(p=>p.status==='about'),S
     else if(t.heat>=5){t.status='broken out';if(near){townChanges(near,'what was in '+t.title+' has come out',true)}out.push(['What was in '+t.title+' has come out. '+(t.from||'The nearest town')+' pays for it. This cannot be undone. (5)',t.from||C.at])}
     else out.push(['Word from '+(t.from||'the road')+': the trouble at '+t.title+' is getting worse. ('+t.heat+')',t.from||C.at])}
   return out}
+// ------------------------------------------------ the market and the spell shops (Gandor RULINGS_SSGMS_market-spell-shops-Milange_v1, 12-07; SS-03 Shakespeare 12-08)
+/* Market table: notable shelf 2/4/6/10; a caravan this week on a d6 of 1/1-2/1-3/1-5; LEAN after 8/6/4/2 weeks with none (goods from away a
+   quarter dearer). Each notable thing sells to somebody else on a 1 in 6 a week; a caravan refills the shelf, its goods 10 % cheap that week.
+   Spell shop (towns 1, cities 2): opens with 4+d4 scrolls; each sells on a 1 in 6 a week, then d3-1 arrive; holds 8 (a ninth sends the oldest
+   to AUCTION that week); never under 3. Level d20: 1-8 first, 9-13 second, 14-17 third, 18-19 fourth, 20 fifth. Price 25/75/150/400/1,000 gp.
+   The spell book of our own is not written (ruling 4): a scroll is shown by its level until it is. */
+const MK={hamlet:[2,1,8],village:[4,2,6],town:[6,3,4],city:[10,5,2]},SPRICE=[0,25,75,150,400,1000],ORD=['','first','second','third','fourth','fifth'];
+function mkSize(t){const s=String(t.tsize||t.kind||'').toLowerCase();return /city|metropolis/.test(s)?'city':/town/.test(s)?'town':/village/.test(s)?'village':'hamlet'}
+function scrollLevel(){const r=d(20);return r<=8?1:r<=13?2:r<=17?3:r<=19?4:5}
+function newScroll(){const l=scrollLevel();return{lvl:l,price:SPRICE[l],since:C.day}}
+function marketReady(t){const z=mkSize(t),m=MK[z];if(!t.mk)t.mk={shelf:m[0],dry:0,lean:false,caravan:false};
+  if(!t.spells&&(z==='town'||z==='city')){t.spells=[];for(let k=0;k<(z==='city'?2:1);k++){const sh=[];for(let i=0;i<4+d(4);i++)sh.push(newScroll());t.spells.push(sh)}}}
+function marketWeek(){const out=[];settle().forEach(t=>{marketReady(t);const z=mkSize(t),m=MK[z],mk=t.mk;
+    let sold=0;for(let i=0;i<mk.shelf;i++)if(d(6)===1)sold++;mk.shelf-=sold;
+    mk.caravan=d(6)<=m[1];
+    if(mk.caravan){if(mk.lean)out.push(['A caravan reaches '+t.name+' after '+mk.dry+' weeks. The lean is over; what it brought is cheap this week.',t.name]);mk.shelf=m[0];mk.dry=0;mk.lean=false}
+    else{mk.dry++;if(!mk.lean&&mk.dry>=m[2]){mk.lean=true;out.push([t.name+' is lean: no caravan in '+mk.dry+' weeks. Goods from away cost a quarter more.',t.name])}}
+    (t.spells||[]).forEach((sh,k)=>{for(let i=sh.length-1;i>=0;i--)if(d(6)===1)sh.splice(i,1);
+      for(let i=d(3)-1;i>0;i--)sh.push(newScroll());
+      while(sh.length>8){const o=sh.shift();out.push(['An auction at the spell shop in '+t.name+' this week: a '+ORD[o.lvl]+'-level scroll, '+o.price.toLocaleString('en-US')+' gp asked; one rival bidding.',t.name])}
+      while(sh.length<3)sh.push(newScroll())})});
+  return out}
+function marketHtml(t){if(!t||!t.shops)return '';marketReady(t);const m=MK[mkSize(t)],mk=t.mk;
+  let h='<p><b>The market.</b> '+(mk.lean?'<span class="bad">Lean: no caravan in '+mk.dry+' weeks.</span> Goods from away cost a quarter more; the party sells what the place lacks at three quarters.':mk.caravan?'<span class="good">A caravan is in this week:</span> what it brought is 10 % cheap.':'No caravan this week'+(mk.dry?' ('+mk.dry+' since the last)':'')+'.')+
+    ' The notable shelf has '+mk.shelf+' of '+m[0]+' things worth a line; common gear is always here at book price. The party sells at half. An order is half now and comes with the next caravan.</p>';
+  (t.spells||[]).forEach((sh,k)=>{const L=sh.slice().sort((a,b)=>a.lvl-b.lvl);h+='<p><b>Spell shop'+((t.spells.length>1)?' '+(k+1):'')+'</b>: '+L.map(s=>ORD[s.lvl]+'-level scroll '+s.price.toLocaleString('en-US')+' gp').join(' · ')+'. <span class="dim">Buys at half. Ask for one: half now, it comes in d4 weeks on a 1-4 on a d6.</span></p>'});
+  // SS-33: orders (rulings 1.7, 2.7) and Milange's rumour (3.4). The Tracker keeps no purse: the DM takes the coin at the table.
+  h+='<div class="row"><input id="ordw" placeholder="Order something (a good blade, a horse)" style="flex:2"><input id="ordp" type="number" min="1" placeholder="price, gp" style="max-width:110px"><button id="ordgo">Order: half now</button></div>';
+  if(t.spells)h+='<div class="row" style="margin-top:4px"><select id="asklv">'+[1,2,3,4,5].map(l=>'<option value="'+l+'">'+ORD[l]+'-level scroll ('+SPRICE[l].toLocaleString('en-US')+' gp)</option>').join('')+'</select><input id="askw" placeholder="which spell (optional)" style="flex:1"><button id="askgo">Ask for a scroll: half now</button></div>';
+  const mine=(C.orders||[]).filter(o=>o.place===t.name&&!o.done);
+  if(mine.length)h+='<p><b>On order here:</b> '+mine.map(o=>esc(o.what)+' ('+o.price.toLocaleString('en-US')+' gp, half paid on day '+o.day+(o.kind==='scroll'?', looked for until day '+o.due:', with the next caravan')+')').join('; ')+'.</p>';
+  h+='<div class="row" style="margin-top:4px"><input id="milw" placeholder="What the party traded Mad Milange" style="flex:1"><button id="milgo">Milange has it now: a rumour</button></div>';
+  return h}
+function placeOrder(kind,what,price){const t=place(C.at);if(!t||!what||!(price>0))return false;C.orders=C.orders||[];
+  const o={id:'o'+Date.now(),kind,what,price,place:t.name,day:C.day,done:false};
+  if(kind==='scroll'){o.found=d(6)<=4;o.due=C.day+7*d(4)}
+  C.orders.push(o);log('Ordered in '+t.name+': '+what+', '+price.toLocaleString('en-US')+' gp. Half paid ('+Math.ceil(price/2).toLocaleString('en-US')+' gp).'+(kind==='scroll'?' The keeper sends for it.':' It comes with the next caravan.'),t.name);store();show();return true}
+function ordersWeek(){const out=[];(C.orders||[]).forEach(o=>{if(o.done)return;const t=place(o.place);
+    if(o.kind==='goods'&&t&&t.mk&&t.mk.caravan&&o.day<C.day){o.done=true;out.push(['The caravan to '+o.place+' brought the order: '+o.what+'. The other half is due ('+Math.floor(o.price/2).toLocaleString('en-US')+' gp).',o.place])}
+    if(o.kind==='scroll'&&C.day>=o.due){o.done=true;out.push(o.found?['The spell shop in '+o.place+' has the scroll that was asked for: '+o.what+'. The other half is due ('+Math.floor(o.price/2).toLocaleString('en-US')+' gp).',o.place]:['The spell shop in '+o.place+' could not find '+o.what+'. The keeper hands back '+Math.floor(Math.ceil(o.price/2)*0.9).toLocaleString('en-US')+' gp of the half paid (less a tenth).',o.place])}});
+  return out}
+function wireMarket(){
+  if($('ordgo'))$('ordgo').onclick=()=>{const w=$('ordw').value.trim(),p=Number($('ordp').value);if(!w){$('ordw').placeholder='Write what to order first';$('ordw').focus();return}if(!(p>0)){$('ordp').placeholder='price first';$('ordp').focus();return}placeOrder('goods',w,p)};
+  if($('askgo'))$('askgo').onclick=()=>{const l=Number($('asklv').value)||1,w=$('askw').value.trim();placeOrder('scroll',ORD[l]+'-level scroll'+(w?' of '+w:''),SPRICE[l])};
+  if($('milgo'))$('milgo').onclick=()=>{const w=$('milw').value.trim();if(!w){$('milw').placeholder='Write what he was given first';$('milw').focus();return}log('They say Mad Milange has '+w+' now, and will trade it to anyone with a tale he has not heard.',C.at);store();show()}}
 function nextDay(n){ready();for(let i=0;i<(n||1);i++){C.day++;C.weather=pick(WEATHER);worldTurn().forEach(x=>log(x[0],x[1]))}store();show()}
 function travel(to){ready();const a=place(C.at),b=place(to);if(!b)return;const hexes=a?hexDist(a,b):1,miles=hexes*(C.miles||24),days=Math.max(1,Math.round(miles/24)),met=new Set();
   log('The party leaves '+C.at+' for '+to+': about '+miles+' miles, '+days+' day'+(days>1?'s':'')+' on the road.');
@@ -97,7 +152,7 @@ function personHtml(p){return '<div class="card"><div class="row"><b>'+esc(p.nam
   '<p>Wants '+esc(p.wants)+'.'+(p.secret?' <span class="dim">Secret: '+esc(p.secret)+'.</span>':'')+'</p><textarea data-note="people:'+p.id+'" placeholder="Notes">'+esc(p.notes)+'</textarea></div>'}
 function today(){const here=place(C.at),h=['<div class="row"><span class="day">Day '+C.day+'</span><span class="dim">'+esc(C.weather||'Clear and still')+'</span><span style="flex:1"></span><button class="go" data-day="1">Next day</button><button data-day="7">A week passes</button></div>'];
   h.push('<div class="card"><div class="row"><b>The party is in '+esc(C.at)+'.</b><span style="flex:1"></span>Travel to <select id="to">'+C.places.filter(p=>p.name!==C.at).map(p=>{const dd=here?hexDist(here,p)*(C.miles||24):0;return '<option value="'+esc(p.name)+'">'+esc(p.name)+' ('+p.kind+', '+dd+' mi)</option>'}).join('')+'</select><button id="go">Go</button></div></div>');
-  if(here&&here.shops){h.push('<h2>'+esc(here.name)+' <span class="dim" style="font-size:14px">'+esc(here.tsize||'')+', about '+(here.pop||0).toLocaleString()+' people'+(here.holder?', held by '+esc(here.holder):'')+'</span></h2>'+(here.price?'<p><b>Prices here are a quarter '+(here.price.up?'up':'down')+' until day '+here.price.until+':</b> '+esc(here.price.why)+'.</p>':'')+'<p><a target="_blank" href="'+esc(here.link)+'">Open the town map</a></p><div class="grid"><div><h3>Shops</h3>'+here.shops.map(shopHtml).join('')+'<h3>What people are saying</h3><p>'+here.rumours.map(esc).join('<br>')+'</p></div><div><h3>Who is here</h3>'+C.people.filter(p=>p.place===here.name&&p.status!=='dead').map(p=>'<p><b>'+esc(p.name)+'</b>, '+esc(p.role)+' ('+att(p.attitude)+'). Wants '+esc(p.wants)+'.</p>').join('')+'</div></div>')}
+  if(here&&here.shops){h.push('<h2>'+esc(here.name)+' <span class="dim" style="font-size:14px">'+esc(here.tsize||'')+', about '+(here.pop||0).toLocaleString()+' people'+(here.holder?', held by '+esc(here.holder):'')+'</span></h2>'+(here.price?'<p><b>Prices here are a quarter '+(here.price.up?'up':'down')+' until day '+here.price.until+':</b> '+esc(here.price.why)+'.</p>':'')+marketHtml(here)+'<p><a target="_blank" href="'+esc(here.link)+'">Open the town map</a></p><div class="grid"><div><h3>Shops</h3>'+here.shops.map(shopHtml).join('')+'<h3>What people are saying</h3><p>'+here.rumours.map(esc).join('<br>')+'</p></div><div><h3>Who is here</h3>'+C.people.filter(p=>p.place===here.name&&p.status!=='dead').map(p=>'<p><b>'+esc(p.name)+'</b>, '+esc(p.role)+' ('+att(p.attitude)+'). Wants '+esc(p.wants)+'.</p>').join('')+'</div></div>')}
   else if(here)h.push('<h2>'+esc(here.name)+'</h2><p>'+esc(here.note)+'</p>');
   const near=C.threads.filter(t=>t.status!=='done'&&(t.from===C.at||t.place===C.at));if(near.length)h.push('<h3>Work to be had here</h3>'+near.map(t=>'<p>'+esc(t.hook)+' <a target="_blank" href="'+esc(t.link)+'">Module and scroll</a></p>').join(''));
   const heard=C.log.filter(l=>heardOn(l)<=C.day),onWay=C.log.length-heard.length;h.push('<h3>What they hear here</h3><div id="log">'+heard.slice(-8).reverse().map(l=>'<p><span class="dim">Day '+l.day+(l.at&&l.at!==C.at?', from '+esc(l.at):'')+'.</span> '+esc(l.text)+'</p>').join('')+'</div>'+(onWay?'<p class="dim">'+onWay+' piece'+(onWay>1?'s':'')+' of news still on the road to here. The Log tab shows everything, for the DM.</p>':'')+'<div style="display:none"></div><div class="row" style="margin-top:8px"><input id="note" placeholder="Write what happened today" style="flex:1"><button id="add">Add to the log</button></div>');
@@ -113,7 +168,7 @@ function road(){return '<h2>On the road</h2><div class="row"><button class="go" 
 function logPage(){return '<h2>The story so far (everything, for the DM)</h2><div id="log">'+C.log.slice().reverse().map(l=>'<p><span class="dim">Day '+l.day+(l.at?', '+esc(l.at):'')+(heardOn(l)>C.day?' (reaches the party day '+heardOn(l)+')':'')+'.</span> '+esc(l.text)+'</p>').join('')+'</div>'}
 function wire(){const M=$('main'),q=s=>M.querySelectorAll(s);
   q('[data-day]').forEach(b=>b.onclick=()=>nextDay(+b.dataset.day));q('[data-go]').forEach(b=>b.onclick=()=>travel(b.dataset.go));
-  if($('go'))$('go').onclick=()=>travel($('to').value);if($('add'))$('add').onclick=()=>{const v=$('note').value.trim();if(v){log(v);store();show()}};
+  if($('go'))$('go').onclick=()=>travel($('to').value);if($('add'))$('add').onclick=()=>{const v=$('note').value.trim();if(v){log(v);store();show()}else{$('note').placeholder='Write the line first';$('note').focus()}};
   q('textarea[data-note]').forEach(t=>t.onchange=()=>{const[k,id]=t.dataset.note.split(':'),o=/^\d+$/.test(id)?C[k][+id]:C[k].find(x=>x.id===id);if(o){o.notes=t.value;store()}});
   q('[data-att]').forEach(b=>b.onclick=()=>{const[id,n]=b.dataset.att.split(':'),p=C.people.find(x=>x.id===id);p.attitude=Math.max(-2,Math.min(2,p.attitude+ +n));store();show()});
   q('[data-st]').forEach(s=>s.onchange=()=>{const p=C.people.find(x=>x.id===s.dataset.st);p.status=s.value;log(p.name+' is now: '+s.value+'.');store()});
@@ -122,7 +177,8 @@ function wire(){const M=$('main'),q=s=>M.querySelectorAll(s);
   q('[data-ts]').forEach(s=>s.onchange=()=>{const t=C.threads[+s.dataset.ts];t.status=s.value;log(t.title+': '+s.value+'.');store()});
   if($('flt'))$('flt').onchange=()=>{FILTER=$('flt').value;show()};
   if($('newp'))$('newp').onclick=()=>{C.people.unshift({id:'np'+Date.now(),name:'New person',role:'write their role in the notes',trait:'',wants:'something',secret:'',place:C.at,attitude:0,status:'about',notes:''});store();show()};
-  if($('addt'))$('addt').onclick=()=>{const v=$('nt').value.trim();if(v){C.threads.push({title:v,site:'your own',level:1,seed:'',place:C.at,from:C.at,hook:v,status:'active',notes:'',link:'SSGMS_Map_Forge.html#Module'});store();show()}};
+  if($('addt'))$('addt').onclick=()=>{const v=$('nt').value.trim();if(v){C.threads.push({title:v,site:'your own',level:1,seed:'',place:C.at,from:C.at,hook:v,status:'active',notes:'',link:'SSGMS_Map_Forge.html#Module'});store();show()}else{$('nt').placeholder='Write the thread first';$('nt').focus()}};
+  wireMarket();
   if($('roll'))$('roll').onclick=()=>{const i=d(C.road.length);$('rolled').textContent=i+': '+C.road[i-1];log('On the road: '+C.road[i-1]);store()}}
 function act(x){if(x==='save'){const a=document.createElement('a');a.download=C.name.replace(/[^A-Za-z0-9]+/g,'_')+'_day'+C.day+'.json';a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(C));document.body.appendChild(a);a.click();a.remove()}
   else if(x==='open')$('file').click();else window.print()}

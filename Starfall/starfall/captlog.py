@@ -50,9 +50,13 @@ def leads(state):
         out.append(("Somebody corrected the %s's charts by hand, for years" % state['Ship']['Name'], 'S37',
                     'One corner of the Tail%s. Brandis the chart-maker would know more. The Orrery sells the only accurate chart.' % (
                         ': the Shoal' if 'heard-shoal' in f else '')))
-    if 'chart-book-read' in f and 'orrery-seen' not in f:    # Shakespeare 14:18 BAD 13: the book's one name
-        out.append(('The mate who copied the charts, forty-one years ago', None,
-                    "A mail packet's mate, in the Orrery's book, with the %s's own registry number. The log has nothing more on the mate yet." % state['Ship']['Name']))
+    if 'chart-book-read' in f and 'heard-mate' not in f:     # Shakespeare 14:18 BAD 13; Gandor 14:54: the mate leads to Purser Lorne at Anchorhold
+        out.append(('The mate who copied the charts, forty-one years ago', _by_name(state, 'Anchorhold'),
+                    "A mail packet's mate, in the Orrery's book, with the %s's own registry number. An old Home Fleet purser at Anchorhold "
+                    "kept the pay books in those years." % state['Ship']['Name']))     # Doc stand-in for the second sentence: Shakespeare to replace
+    if 'heard-mate' in f and 'boat-seen' not in f:           # Gandor 14:54: closes when the Lifeboat comes in
+        out.append(('Purser Lorne served with the mate. Listen for a Home Fleet call sign.', None,
+                    'A Home Fleet hull, crew of nine, sealed orders, gone forty-one years. Her book is still open at Anchorhold.'))
     if 'old-lien-known' in f and 'lien-seen' not in f and 'lien-to-charter' not in f:
         why = ''                                            # Shakespeare 19:21 BAD 10: the scene fires at a hub from day 84; the lead says why not yet
         if day < 84:

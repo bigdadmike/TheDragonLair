@@ -92,7 +92,7 @@ def command(st, cmd):
     f['Last'] = [way, 'pass' if ok else 'miss']
     if off and ok:
         game.add_heat(st, f['Power'], OFF_HEAT)
-        out.append('You are out of it, and gone. Heat with %s is now %d: %s.' % (f['Power'], st['Heat'][f['Power']], game.heat_word(st['Heat'][f['Power']])))
+        out.append('You are out of it, and gone. ' + game.heat_line(f['Power'], st['Heat'][f['Power']]))
         return out, _end(st, 'off')
     if ok:
         f['Threat'] -= 1
@@ -102,7 +102,7 @@ def command(st, cmd):
         out.append('%s: it costs you. Hurt %d of %d%s.' % (way.capitalize(), st['Hurt'], game.HURT_MAX, ', and the fight goes on' if off else ''))
     if f['Threat'] <= 0:
         game.add_heat(st, f['Power'], WON_HEAT)
-        out.append('WON. They will remember it. Heat with %s is now %d: %s.' % (f['Power'], st['Heat'][f['Power']], game.heat_word(st['Heat'][f['Power']])))
+        out.append('WON. They will remember it. ' + game.heat_line(f['Power'], st['Heat'][f['Power']]))
         return out, _end(st, 'won')
     if st['Hurt'] >= game.HURT_MAX:
         out.append('LOST. Three hurts, and the floor.')

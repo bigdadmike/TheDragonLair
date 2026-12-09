@@ -149,7 +149,23 @@ def long_odds(st, o):
     t = o['System']
     hardest = max([int(i['Strength']) for i in ice_catalog() if int(i['Tier']) == int(t['Tier'])] or [0])
     mine = best_breaker(st)
-    return '' if mine >= hardest else ' Your best breaker is strength %d and its ICE is strength %d: long odds.' % (mine, hardest)
+    n = board_odds(st, o)                              # Gandor AH-10: the board card says the run's odds before the night is spent
+    said = (' Your Tech against its hardest ICE: about %d%% a try.' % n) if n is not None else ''
+    return said + ('' if mine >= hardest else ' Your best breaker is strength %d and its ICE is strength %d: long odds.' % (mine, hardest))
+
+
+def board_odds(st, o):
+    """AH-10 (Gandor, 2026-12-08): before the run is taken, the odds of her best breaker against this system's hardest ICE, as the
+    run's own button will show them (heat with the power not counted: it is "about"). None when the system has no ICE."""
+    ids = set(n.get('IceId') for n in o['System']['Nodes'] if n.get('IceId'))
+    ices = [i for i in ice_catalog() if i['Id'] in ids]
+    if not ices:
+        return None
+    hardest = max(ices, key=lambda i: int(i['Strength']))
+    breakers = [p for p in loadout(st) if p['Category'] == 'Breaker']
+    chance = max([run_mod.match_chance(p, hardest) for p in breakers] or [5])
+    dc = dc_for(chance) + RUN_DC_MORE + (1 if st['C']['Style'] == 'master' else 0)
+    return dice.odds(_parts(st), dc)
 
 
 def jack_in_words(st, job):
@@ -164,7 +180,10 @@ def running(st):
 def _parts(st):
     """H1 s4's check on Tech: the game's own parts (trained, line of work, Story, hurts, a beat that went badly)."""
     from . import game
-    return game.parts(st, 'Tech')
+    p = game.parts(st, 'Tech')
+    if st.get('Altered'):                                # H2 s1: past the horizon, checks in the Lattice +1
+        p.append((1, 'altered'))
+    return p
 
 
 def dc_for(chance, st=None):
@@ -318,6 +337,47 @@ def needs_roll(st, cmd):
     return {'Who': st['C']['Name'], 'What': 'Tech', 'Parts': _parts(st), 'Dc': dc_for(hit[2], st)}
 
 
+BLACK_FROM_TIER = 3          # AH-21 (Gandor AH-20 2): from this tier a run has Black ICE on the way to the objective (his fallback: 4)
+BLACK_BY_TIER = {3: 'blk-1', 4: 'blk-2'}       # tier 5 and up: blk-3
+
+
+def _path(live, start, goal):
+    """The shortest way from start to goal (node ids, both ends), or []."""
+    prev, todo = {start: None}, [start]
+    while todo:
+        here = todo.pop(0)
+        if here == goal:
+            out = []
+            while here is not None:
+                out.append(here)
+                here = prev[here]
+            return out[::-1]
+        for nxt in system.neighbors(live, here):
+            if nxt not in prev:
+                prev[nxt] = here
+                todo.append(nxt)
+    return []
+
+
+def black_on_the_path(live, tier):
+    """AH-21: from BLACK_FROM_TIER, make sure one node on the shortest way to the objective carries Black ICE. The ICE
+    closest to the objective (not a module's named ICE) turns Black; with no ICE on the way, the node before the objective
+    gets it. Returns the node id changed, or ''."""
+    if tier < BLACK_FROM_TIER:
+        return ''
+    goal = next((n['Id'] for n in live['Nodes'] if n['Objective']), None)
+    way = _path(live, live['Entry'], goal) if goal else []
+    steps = [system.node(live, nid) for nid in way[1:]]
+    if not steps or any(n['Ice'] and n['Ice']['Type'] == 'Black' for n in steps):
+        return ''
+    iced = [n for n in steps if n['Ice'] and n['Ice']['Name'] == next((i['Name'] for i in ice_catalog() if i['Id'] == n['Ice']['Id']), n['Ice']['Name'])]
+    target = iced[-1] if iced else (steps[-2] if len(steps) > 1 else steps[-1])
+    rec = next(i for i in ice_catalog() if i['Id'] == BLACK_BY_TIER.get(tier, 'blk-3'))
+    target['Ice'] = {'Id': rec['Id'], 'Name': rec['Name'], 'Type': rec['Type'], 'Strength': rec['Strength'], 'Damage': rec['Damage'],
+                     'Protocol': str(rec.get('Protocol', '') or ''), 'Broken': False, 'Bypassed': False}
+    return target['Id']
+
+
 def start(st, job=None, way_in='clean'):
     """Jack in. job: an offer() (default: this district's, this week's). way_in: 'clean', 'loud' or 'hurt', what the
     job's first beat gave (H1 s10). Returns the lines to show; then options(st) and command(st, cmd) play it, and
@@ -326,6 +386,7 @@ def start(st, job=None, way_in='clean'):
     if not o or running(st):
         return []
     live = system.new_instance(o['System'], ice_catalog())
+    black_on_the_path(live, int(o.get('Tier', 2)))
     st['Run'] = run_mod.new_run(live, loadout(st), trace_max=TRACE, integrity=INTEGRITY)
     st['RunJob'] = {'Key': o['Key'], 'Tier': int(o.get('Tier', 2)), 'Name': o['System']['Name'], 'Brief': o['System']['Brief'],
                     'Power': o['System'].get('Faction'), 'WayIn': way_in if way_in in ('clean', 'loud', 'hurt') else 'clean'}

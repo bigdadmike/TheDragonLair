@@ -1,0 +1,65 @@
+{
+ "_about": "chapter 2 talk, from the scribe file's TALK section (Shakespeare); Doc NL-43",
+ "People": {
+  "constance": {
+   "Where": "the stilt house, Scenes 7 to 9",
+   "Look": "",
+   "Words": {
+    "NAME": [
+     "Constance Fairbairn. I taught school, once. Now I RECEIVE."
+    ],
+    "JOB": [
+     "I am a Receiver. I count, and I write it down, and I am sorry."
+    ],
+    "RECEIVE": [
+     "What is owed comes home to the one it is owed to. That is all a Receiver does."
+    ],
+    "HUSBAND": [
+     "He went into the DARK to look for his mother's face. I mean to bring them both back."
+    ],
+    "DARK": [
+     "It keeps everything the lamps took. Kept is not lost."
+    ],
+    "SLATE": [
+     "A slate for every village. One mark a house. It is only counting."
+    ],
+    "LAMPS": [
+     "They rob everyone, every dusk, and call it light."
+    ],
+    "BYE": [
+     "Drink your tea."
+    ],
+    "UNKNOWN": [
+     "I do not know. Ask me something a schoolmistress would know."
+    ]
+   }
+  },
+  "abernathy": {
+   "Where": "the farm, Scenes 3, 4, 11",
+   "Look": "",
+   "Words": {
+    "NAME": [
+     "Goodwife Abernathy."
+    ],
+    "JOB": [
+     "I farm. Or the field does, these nights."
+    ],
+    "FIELD": [
+     "My husband owed it. He died owing. Now it ploughs itself."
+    ],
+    "LADY": [
+     "In grey, with a SLATE. Asks after the children. Very kind."
+    ],
+    "SLATE": [
+     "She writes us all down. Counts the house."
+    ],
+    "BYE": [
+     "Shut the gate."
+    ],
+    "UNKNOWN": [
+     "Ask the lamp people. You know everything, I hear."
+    ]
+   }
+  }
+ }
+}

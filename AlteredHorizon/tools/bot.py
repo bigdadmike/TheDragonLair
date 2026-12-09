@@ -15,6 +15,16 @@ def person(seed, style='thick', edge='runner', root='street'):
     return c
 
 
+def room_options(st):
+    """What the room would offer here, without going in (AH-05)."""
+    was = st['Screen']
+    st['Screen'] = 'room'
+    try:
+        return game.options(st)
+    finally:
+        st['Screen'] = was
+
+
 def pick(st):
     o = game.options(st)
     cmds = [c for _, c in o]
@@ -23,7 +33,7 @@ def pick(st):
         ways = [tc for tc in o if not tc[1].startswith('fight:off')]
         return max(ways, key=lambda tc: int(re.search(r'(\d+)%', tc[0]).group(1)))[1]
     if scr == 'job':
-        best = max(o, key=lambda tc: int(re.search(r'(\d+)%', tc[0]).group(1)))
+        best = max([tc for tc in o if re.search(r'(\d+)%', tc[0])], key=lambda tc: int(re.search(r'(\d+)%', tc[0]).group(1)))   # AH-07: a lever (no roll) is not a way
         way = best[1].split(':')[1]
         j = st['Job']
         price = 'short' if j['Beat'] == 1 and st['Creds'] > 400 else ('loud' if st['Heat'].get(j['Power'], 0) < 3 else 'hurt')
@@ -44,6 +54,8 @@ def pick(st):
     if scr == 'move':
         return 'go:%d' % st['Home'] if 'go:%d' % st['Home'] in cmds else 'back'
     if (st['Hurt'] and st['Creds'] >= game.CLINIC) or game.heat(st) >= 5 or game.left(st) < 2:
+        if not any(c in ('sleep', 'low', 'mend') for _, c in room_options(st)) and 'street' in cmds:
+            return 'street'                                   # AH-05: nothing in the room it can pay for: spend a watch, the night turns
         return 'room'
     return 'board'
 

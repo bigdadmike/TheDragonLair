@@ -595,7 +595,7 @@
      }
     },
     {
-     "Text": "Halloran looks down the hold and back at you. \"No lots free,\" she says. \"Then the board is for reading today, Captain.\"",
+     "Text": "Halloran looks at the board and then at the hold plan. \"Full,\" she says. \"Read the board anyway, Captain. Kettle prices are worth knowing the next time you are empty.\"",
      "If": {
       "noroom": 1
      }
@@ -972,7 +972,7 @@
     "Kettle again, and this time you know the shed, the tin roof and the line on the board. The eighth lot costs a good deal more than the first. Prew comes up from the drive to watch the nets go in, which she has not done before. \"Full hold,\" she says. \"She sits better full. She was built to carry.\"",
     "{ship}> Provisions. {buy:provisions} a lot, first lot. Cash, {marks}. A full hold is everything we own.",
     {
-     "Text": "Prew looks at the nets already in. \"Empty her first, Captain. A full hold is a full hold of the right thing.\"",
+     "Text": "Prew does not look up from the coupling. \"She is full, Captain. Full of the wrong thing is still full. Sell something, then ask me again.\"",
      "If": {
       "noroom": 8
      }

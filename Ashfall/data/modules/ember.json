@@ -1779,7 +1779,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Finish it with the leader.",
      "Fight": {
       "Foes": [
        [
@@ -2034,7 +2034,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Do not be taken alive.",
      "Fight": {
       "Foes": [
        [
@@ -2358,7 +2358,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Get out of the beam and hit back.",
      "Fight": {
       "Foes": [
        [
@@ -2438,7 +2438,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Get under the arm-gun.",
      "Fight": {
       "Foes": [
        [

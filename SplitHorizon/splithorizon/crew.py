@@ -547,8 +547,9 @@ def obstacle_ways(state, content, job):
         elif way['Id'] == 'talk':
             from . import story
             from . import dice
-            parts, dc = story.talk_check(state, job['Tier'], [(int(way.get('Bonus', 0)) // 5, 'fixer')])
-            label += ' (DC %d, %d%%)' % (dc, dice.odds(parts, dc))
+            parts, dc = story.talk_check(state, job['Tier'], _talk_past_extra(state, content, way, fixer_))
+            crew_bits = ['%s %+d' % (n, int(v)) for v, n in _talk_past_extra(state, content, way, fixer_) if int(v)]
+            label += ' (DC %d, %d%%%s)' % (dc, dice.odds(parts, dc), ('; ' + ', '.join(crew_bits)) if crew_bits else '')   # SH-03 / GM-SH2 #6: the crew's bonus shows BEFORE the roll
         elif way['Id'] == 'bribe':
             label += ' (%d cr)' % cost
         elif way['Id'] == 'asis':
@@ -573,6 +574,14 @@ def _penalty(state, run, kind):
     if kind.get('Heat'):
         run['HeatAfter'] = int(run.get('HeatAfter', 0)) + int(kind['Heat'])
     return [kind['AsIs']]
+
+
+def _talk_past_extra(state, content, way, fixer_):
+    """What the seated Fixer brings to 'talk past' the obstacle: the way's own bonus and the Fixer's contacts. ONE place, so the
+    button's odds and the roll are the same numbers (SH-03: the button used to leave the contacts out; Gandor GM-SH2 #6)."""
+    from . import crewlife
+    return [(int(way.get('Bonus', 0)) // 5, fixer_['Name']),
+            (crewlife.bonus(state, content, fixer_['Id'], 'talk'), '%s\'s contacts' % fixer_['Name'])]
 
 
 def get_past(state, content, run, job, way_id):
@@ -606,8 +615,7 @@ def get_past(state, content, run, job, way_id):
         from . import rng, story
         from . import crewlife
         roll = rng.randint(1, 20)
-        parts, dc = story.talk_check(state, job['Tier'], [(int(record.get('Bonus', 0)) // 5, fixer_['Name']),
-                                                          (crewlife.bonus(state, content, fixer_['Id'], 'talk'), '%s\'s contacts' % fixer_['Name'])])
+        parts, dc = story.talk_check(state, job['Tier'], _talk_past_extra(state, content, record, fixer_))
         shown = dice.check_lines(('You talk your way past %s' if is_you(fixer_) else '%s talks you past %%s' % fixer_['Name']) % kind['Tag'], roll, parts, dc)
         if not dice.passed(roll, parts, dc):
             fails = record.get('YouFails', 'You get nowhere.') if is_you(fixer_) else record['Fails'].replace('{fixer}', fixer_['Name'])

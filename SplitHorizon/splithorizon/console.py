@@ -811,6 +811,12 @@ def desk_command(game, line):
         run['PartFailed'] = True
         run['Alarm'] = min(int(run['AlarmMax']), int(run['Alarm']) + desk_module.ALARM)
         lines.append('The desk called it in. Alarm +%d before you are even in.' % desk_module.ALARM)
+    if d['Status'] == 'called' and desk_module.CALLED_TRACE:     # SH-09: the call reaches the net (street desks and crew desks alike)
+        run['Ticks'] = int(run['Ticks']) + desk_module.CALLED_TRACE
+        lines.append('Security is already watching the host. Trace +%d before you are in.' % desk_module.CALLED_TRACE)
+    if d['Status'] == 'through' and d.get('Bribed') and desk_module.BRIBE_TRACE:     # SH-09: a bribe is a name in the visitors' log
+        run['Ticks'] = int(run['Ticks']) + desk_module.BRIBE_TRACE
+        lines.append('Your name is in the visitors\' log now. Trace +%d before you are in.' % desk_module.BRIBE_TRACE)
     lines.extend(_advance_parts(game, run))
     if game['Run'] is None:
         return lines

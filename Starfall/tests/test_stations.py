@@ -6,7 +6,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-from starfall import game, rng, shipfight, systems  # noqa: E402
+from starfall import game, rng, shipfight, systems, trade  # noqa: E402
 
 FIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'sf_saltmere_day16.json')
 
@@ -50,8 +50,8 @@ class TheScreen(unittest.TestCase):
     def test_every_station_is_named(self):
         st, e = fight()
         line = shipfight.body(st)[-1]
-        self.assertEqual(line, 'STATIONS: helm Cass Harrow; guns Wes Garza (1 laser); engineer Elke Prew (power to the guns); '
-                               'sensors Cass Harrow; captain Cass Harrow (Tactics ready).')
+        self.assertEqual(line, 'STATIONS: helm Cass Harrow; guns Wes Garza (1 laser); engineer Elke Prew (power to the guns; bracing the shields, +2 soak a hit); '
+                               'sensors the automation; captain Cass Harrow (Tactics ready).')   # Gandor 12-08 STATIONS: one seat a body
 
     def test_an_order_does_not_end_the_round_or_roll(self):
         st, e = fight()
@@ -64,8 +64,8 @@ class TheScreen(unittest.TestCase):
 
     def test_no_engineer_no_engineer_orders(self):
         st, e = fight(engineer=False)
-        self.assertFalse([c for _, c in shipfight.options(st) if c.startswith('set:power') or c.startswith('set:fix')])
-        self.assertNotIn('engineer', shipfight.stations(st))
+        self.assertIn('engineer the automation', shipfight.stations(st))   # Gandor 12-08 STATIONS 3: nobody there, the automation at -2
+        self.assertTrue(shipfight.engineer(st).get('Auto'))
 
     def test_the_fire_button_counts_the_aim(self):
         st, e = fight()
@@ -237,5 +237,52 @@ class StruckColours(unittest.TestCase):
         self.assertEqual(st['LastFight'], 'won')
 
 
+class ButtonsTellTheTruth(unittest.TestCase):
+    """SF-11 (Doc's play 17:15, BAD 1-4): the captain's move says her number against what runs it now, leaving the helm
+    says the Defence it costs, the orders say they stay, and 'the automation' starts a line with a capital."""
+    def test_the_captains_move_says_the_numbers(self):
+        st, e = fight(gunner=False)
+        guns = next(t for t, c in shipfight.station_options(st, e) if c == 'set:seat:guns')
+        self.assertIn('her Gunnery -3, the fire control +1 now', guns)
+        self.assertIn('Defence 12 to 11', guns)
+
+    def test_the_orders_say_they_stay(self):
+        st, e = fight()
+        texts = ' '.join(t for t, c in shipfight.station_options(st, e) if c.startswith(('set:power', 'set:sensors')))
+        self.assertNotIn('this round', texts)
+        self.assertIn('until you', texts)
+
+    def test_a_body_at_the_engine_says_it_braces(self):
+        st, e = fight()
+        self.assertIn('bracing the shields, +2 soak a hit', shipfight.stations(st))
+        st, e = fight(engineer=False)
+        self.assertNotIn('bracing', shipfight.stations(st))
+
+    def test_the_automation_starts_with_a_capital(self):
+        self.assertTrue(shipfight._say('lock', False, name='the automation', foe='X').startswith('The automation'))
+
+
 if __name__ == '__main__':
     unittest.main()
+
+
+class OneSeatABody(unittest.TestCase):
+    """Gandor 12-08 14:15: one station a body; crew roll their own; the captain moves at the cost of her round."""
+    def test_nobody_sits_two_stations(self):
+        st, e = fight()
+        names = [n for n in shipfight.seats(st).values() if n]
+        self.assertEqual(len(names), len(set(names)))
+
+    def test_crew_roll_their_own_characteristics(self):
+        st, e = fight()
+        prew = next(c for c in st['Ship']['Crew'] if c['Name'] == 'Elke Prew')
+        h = trade.hand(prew)
+        self.assertEqual(h['Abilities'], trade.hand(prew)['Abilities'])          # the same every look
+        self.assertNotEqual(set(h['Abilities'].values()), {8})
+
+    def test_the_captain_moves_and_it_is_her_round(self):
+        st, e = fight()
+        go(st, 'set:seat:sensors')
+        self.assertEqual(shipfight.seats(st)['sensors'], st['Pc']['Name'])
+        self.assertTrue(shipfight.at_station(st, 'sensors').get('Auto'))      # this round she is on her way
+        self.assertNotIn('set:seat:helm', [c for _, c in shipfight.options(st)])

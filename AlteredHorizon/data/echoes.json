@@ -1,0 +1,725 @@
+{
+ "_about": "Shakespeare's echoes (H2 s4-s5), made by scribe\\_make_echoes.py (Gandor AH-07). Grade RU rumour, WI witness, RE record.",
+ "Echoes": [
+  {
+   "Id": "W1",
+   "Grade": "RU",
+   "Power": "world",
+   "By": "any bar",
+   "Text": "\"They say the land between the cities isn't empty. They say that's where the ones past their horizon go.\"",
+   "False": true,
+   "BrokenBy": "W2",
+   "ByDeal": false
+  },
+  {
+   "Id": "W2",
+   "Grade": "RE",
+   "Power": "world",
+   "By": "a Transit host",
+   "Text": "\"Passenger manifest, the Line, last quarter. Boarded: 41,206. Alighted: 41,206. Nobody gets off between. There is nowhere to get off.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "W3",
+   "Grade": "RE",
+   "Power": "world",
+   "By": "any Gate host",
+   "Text": "\"CONTINUITY CHECK v9. Purpose (public): health screening. Purpose (internal): asset refresh. Retention: indefinite.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "W4",
+   "Grade": "WI",
+   "Power": "world",
+   "By": "a Gate inspector on a clean job",
+   "Text": "\"Four seconds. I asked once what it reads. They gave me a pay rise. I stopped asking.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "W5",
+   "Grade": "RU",
+   "Power": "world",
+   "By": "any bar",
+   "Text": "\"Every city's got the same five companies wearing different hats.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "W6",
+   "Grade": "RE",
+   "Power": "world",
+   "By": "a Halvorsen-Kato host",
+   "Text": "\"Subsidiary register, {city}. Local trading names: 14. Ultimate owners: 5.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "W7",
+   "Grade": "WI",
+   "Power": "world",
+   "By": "a fixer",
+   "Text": "\"The Horizon's real. Mine's nine. I'm on seven. I've started keeping a diary so the next one knows what I liked.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "W8",
+   "Grade": "RE",
+   "Power": "world",
+   "By": "a Brightwater host",
+   "Text": "\"DRIFT TABLE (actuarial, not for members). Mean identity divergence per restore: 3.1 percent. Policy void at 30. Member notification: none.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "A1",
+   "Grade": "RU",
+   "Power": "the Arcology Board",
+   "By": "",
+   "Text": "\"Nobody's seen a Board member outside in thirty years. They're dead, and it's all recordings.\"",
+   "False": true,
+   "BrokenBy": "A2",
+   "ByDeal": false
+  },
+  {
+   "Id": "A2",
+   "Grade": "RE",
+   "Power": "the Arcology Board",
+   "By": "",
+   "Text": "\"Board attendance: 9 of 9. Restore counts: 11, 14, 9, 22, 12, 10, 17, 13, 31. Gate crossings on record: 0.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "A3",
+   "Grade": "WI",
+   "Power": "the Arcology Board",
+   "By": "a tower cleaner",
+   "Text": "\"The one at the head of the table doesn't know her own daughter. Calls her by her own name.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "A4",
+   "Grade": "RE",
+   "Power": "the Arcology Board",
+   "By": "",
+   "Text": "\"Memo: the Board will not travel. A Gate reading would enter the members' drift on a public register.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "D1",
+   "Grade": "RU",
+   "Power": "the Dock Unions",
+   "By": "",
+   "Text": "\"Dockers don't buy cover because they're too cheap.\"",
+   "False": true,
+   "BrokenBy": "D2",
+   "ByDeal": false
+  },
+  {
+   "Id": "D2",
+   "Grade": "RE",
+   "Power": "the Dock Unions",
+   "By": "",
+   "Text": "\"Union rule 1, year of founding: No member shall hold a continuity policy. What goes into the water stays in the water.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "D3",
+   "Grade": "WI",
+   "Power": "the Dock Unions",
+   "By": "a crane hand",
+   "Text": "\"My father died on this dock. Once. I know exactly who he was. Can you say that about anyone you know?\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "D4",
+   "Grade": "RE",
+   "Power": "the Dock Unions",
+   "By": "",
+   "Text": "\"Brightwater offer to the Union, declined 14 times: free group cover in exchange for berth 9.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "L1",
+   "Grade": "RU",
+   "Power": "the Lantern Syndicate",
+   "By": "",
+   "Text": "\"The Syndicate can make you somebody else.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "L2",
+   "Grade": "RE",
+   "Power": "the Lantern Syndicate",
+   "By": "",
+   "Text": "\"Inventory: restore points, unclaimed, 212. Source: lapsed policies, purchased in bulk. Sold as: 'fresh starts'.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "L3",
+   "Grade": "WI",
+   "Power": "the Lantern Syndicate",
+   "By": "a client who lied",
+   "Text": "\"I'm not who I said. I'm not who I was, either. I bought this face in a basement and I'd do it again.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "L4",
+   "Grade": "RE",
+   "Power": "the Lantern Syndicate",
+   "By": "",
+   "Text": "\"Returns policy: none. Customer complaint, logged: 'I remember a wife. I never had one. I miss her.'\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "F1",
+   "Grade": "RU",
+   "Power": "the Free Clinics",
+   "By": "",
+   "Text": "\"Free Clinics are the only ones who don't copy you.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": true
+  },
+  {
+   "Id": "F2",
+   "Grade": "RE",
+   "Power": "the Free Clinics",
+   "By": "",
+   "Text": "\"Equipment grant, Brightwater to {district} Free Clinic. Terms: scanners supplied at no cost. Readings forwarded nightly.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "F3",
+   "Grade": "WI",
+   "Power": "the Free Clinics",
+   "By": "a clinic nurse",
+   "Text": "\"We took the machines. People were dying in the corridor. Ask me if I'd do it again. Ask me on a different day.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "F4",
+   "Grade": "RE",
+   "Power": "the Free Clinics",
+   "By": "",
+   "Text": "\"A Free Clinic that refused the grant. Its last line in the ledger: 'We will use our hands.'\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "T1",
+   "Grade": "RU",
+   "Power": "the Transit Authority",
+   "By": "",
+   "Text": "\"The inspectors are in on it.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "T2",
+   "Grade": "RE",
+   "Power": "the Transit Authority",
+   "By": "",
+   "Text": "\"Transit Authority board minutes: 'The use to which readings are put is outside our remit.' Carried without discussion, eleven years running.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "T3",
+   "Grade": "WI",
+   "Power": "the Transit Authority",
+   "By": "an inspector",
+   "Text": "\"I punch tickets. That's all I do. That's all I'm going to say I do.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "T4",
+   "Grade": "RE",
+   "Power": "the Transit Authority",
+   "By": "",
+   "Text": "\"Lost property, the Line: one cyberdeck, old, with a process on it that would not stop talking. Disposed of: sold, Port Meridian.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "N1",
+   "Grade": "RU",
+   "Power": "the Night Markets",
+   "By": "",
+   "Text": "\"You can buy a skill off a table. Somebody else's ten thousand hours.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "N2",
+   "Grade": "RE",
+   "Power": "the Night Markets",
+   "By": "",
+   "Text": "\"Lot 40: 'a surgeon's steady hand, lightly used'. Provenance: clause 19 default. Sold.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "N3",
+   "Grade": "WI",
+   "Power": "the Night Markets",
+   "By": "a stallholder",
+   "Text": "\"Most of it's fake. I sell the fake ones. The real ones look at you.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "N4",
+   "Grade": "RE",
+   "Power": "the Night Markets",
+   "By": "",
+   "Text": "\"A price list with one line crossed out by hand: 'memories of the dead, family rate'. Under it: 'No. Those go back to the family, free. -management'.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "O1",
+   "Grade": "RU",
+   "Power": "the Old Families",
+   "By": "",
+   "Text": "\"The Families go back two hundred years.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "O2",
+   "Grade": "RE",
+   "Power": "the Old Families",
+   "By": "",
+   "Text": "\"Family register: 23 living members. Distinct persons, by continuity audit: 1.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "O3",
+   "Grade": "WI",
+   "Power": "the Old Families",
+   "By": "a family servant",
+   "Text": "\"He introduced me to his grandfather at dinner. Same laugh. Same scar. Same him.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "O4",
+   "Grade": "RE",
+   "Power": "the Old Families",
+   "By": "",
+   "Text": "\"A will, eleven times amended, each time leaving everything to the next of himself.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "C1",
+   "Grade": "RU",
+   "Power": "the Open Channel",
+   "By": "",
+   "Text": "\"The Channel's just a kid with a transmitter.\"",
+   "False": true,
+   "BrokenBy": "C2",
+   "ByDeal": false
+  },
+  {
+   "Id": "C2",
+   "Grade": "RE",
+   "Power": "the Open Channel",
+   "By": "",
+   "Text": "\"Broadcast log. Voices on air tonight: 1. Distinct speakers, by signature: 340.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "C3",
+   "Grade": "WI",
+   "Power": "the Open Channel",
+   "By": "a listener",
+   "Text": "\"It said my brother's name. He defaulted three years ago. It said he was all right. It said he said hello.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "C4",
+   "Grade": "RE",
+   "Power": "the Open Channel",
+   "By": "",
+   "Text": "\"Message in the carrier wave, repeating: 'If you have just woken up and do not know where you are: you are out. Walk toward the music.'\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "A5",
+   "Grade": "RU",
+   "Power": "the Arcology Board",
+   "By": "",
+   "Text": "\"They say the towers have their own weather. It never rains above the fortieth floor.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "A6",
+   "Grade": "RE",
+   "Power": "the Arcology Board",
+   "By": "",
+   "Text": "\"Arcology climate log: rainfall above level 40, simulated, Tuesdays, for morale. Residents who remember real rain: 3.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "A7",
+   "Grade": "WI",
+   "Power": "the Arcology Board",
+   "By": "a lift technician",
+   "Text": "\"I took one of them down to street level once. By mistake. She stood in the doorway and cried at a puddle.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "A8",
+   "Grade": "RE",
+   "Power": "the Arcology Board",
+   "By": "",
+   "Text": "\"Board resolution, sealed: 'On reaching restore 30, a member shall be retired to the garden level.' Garden level occupancy: 6. Garden level exits: 0.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "D5",
+   "Grade": "RU",
+   "Power": "the Dock Unions",
+   "By": "",
+   "Text": "\"The Unions sink a boat every year. Full of something. Nobody says what.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "D6",
+   "Grade": "RE",
+   "Power": "the Dock Unions",
+   "By": "",
+   "Text": "\"Harbour log, one night each winter: one barge, unlit, towed past the bar and scuttled. Cargo: scanners, clinic issue, never unpacked.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "D7",
+   "Grade": "WI",
+   "Power": "the Dock Unions",
+   "By": "a shop steward",
+   "Text": "\"They keep sending us the machines. Free. Every year. We keep sending them to the bottom. It's the nearest thing we have to a holiday.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "D8",
+   "Grade": "RE",
+   "Power": "the Dock Unions",
+   "By": "",
+   "Text": "\"Union roll of the dead. Every name once. At the foot of each page, in the same paint as the lines on the dock: 'Finished.'\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "L5",
+   "Grade": "RU",
+   "Power": "the Lantern Syndicate",
+   "By": "",
+   "Text": "\"The boss of the Syndicate has never been seen twice with the same face.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "L6",
+   "Grade": "RE",
+   "Power": "the Lantern Syndicate",
+   "By": "",
+   "Text": "\"Internal note: the chair is held by whoever bought the last face. Current holder: unknown, including to the current holder.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "L7",
+   "Grade": "WI",
+   "Power": "the Lantern Syndicate",
+   "By": "a Syndicate runner",
+   "Text": "\"I asked who I work for. They said: someone who used to be you, probably. Then they laughed. I didn't.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "L8",
+   "Grade": "RE",
+   "Power": "the Lantern Syndicate",
+   "By": "",
+   "Text": "\"A debt book with one page torn out. On the stub: 'Paid in full, with a name. We do not say which.'\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "F5",
+   "Grade": "RU",
+   "Power": "the Free Clinics",
+   "By": "",
+   "Text": "\"There's a Free Clinic doctor who's never lost a patient.\"",
+   "False": true,
+   "BrokenBy": "F6",
+   "ByDeal": false
+  },
+  {
+   "Id": "F6",
+   "Grade": "RE",
+   "Power": "the Free Clinics",
+   "By": "",
+   "Text": "\"Mortality, {district} Free Clinic: 211 this year. Each one signed for by the same hand. Each one visited after.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "F7",
+   "Grade": "WI",
+   "Power": "the Free Clinics",
+   "By": "an orderly",
+   "Text": "\"She loses them all the time. She just never leaves them. That's what people mean. They got the words wrong.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "F8",
+   "Grade": "RE",
+   "Power": "the Free Clinics",
+   "By": "",
+   "Text": "\"A note taped inside a medicine cabinet: 'If Brightwater asks, we have no scanners. If a patient asks, we have no scanners. We have no scanners.'\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "T5",
+   "Grade": "RU",
+   "Power": "the Transit Authority",
+   "By": "",
+   "Text": "\"There's a carriage on the Line with no windows. It's never on the board.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "T6",
+   "Grade": "RE",
+   "Power": "the Transit Authority",
+   "By": "",
+   "Text": "\"Rolling stock register: car 0. Use: 'continuity freight'. Passengers: by policy number. Destination: 'as licensed'.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "T7",
+   "Grade": "WI",
+   "Power": "the Transit Authority",
+   "By": "a platform sweeper",
+   "Text": "\"It stops at four in the morning. Nobody gets on. Nobody gets off. The doors open anyway. I stopped sweeping that end.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "T8",
+   "Grade": "RE",
+   "Power": "the Transit Authority",
+   "By": "",
+   "Text": "\"A driver's resignation, one line: 'I looked in car 0. I would like to drive a bus.'\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "N5",
+   "Grade": "RU",
+   "Power": "the Night Markets",
+   "By": "",
+   "Text": "\"The Markets move every night so the Authority can't find them.\"",
+   "False": true,
+   "BrokenBy": "N6",
+   "ByDeal": false
+  },
+  {
+   "Id": "N6",
+   "Grade": "RE",
+   "Power": "the Night Markets",
+   "By": "",
+   "Text": "\"Market siting schedule, issued monthly, stamped by the Transit Authority. Pitch fees paid in full, in advance, for ninety years.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "N7",
+   "Grade": "WI",
+   "Power": "the Night Markets",
+   "By": "a lamp seller",
+   "Text": "\"We move because it's tradition. The law knows where we are. The law shops here.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "N8",
+   "Grade": "RE",
+   "Power": "the Night Markets",
+   "By": "",
+   "Text": "\"Lost property, the Markets: one child, found, returned. One conscience, found, unclaimed. One deck, old, talkative, sold east.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "O5",
+   "Grade": "RU",
+   "Power": "the Old Families",
+   "By": "",
+   "Text": "\"An Old Family heir ran off with a docker once. They say the Family let her go.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "O6",
+   "Grade": "RE",
+   "Power": "the Old Families",
+   "By": "",
+   "Text": "\"Family audit: one member unaccounted for, 40 years. Restore points on file: all deleted, by her own hand, the night she left.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "O7",
+   "Grade": "WI",
+   "Power": "the Old Families",
+   "By": "an old docker's widow",
+   "Text": "\"She died at seventy-one. Once. She said it was the only thing she ever owned outright.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "O8",
+   "Grade": "RE",
+   "Power": "the Old Families",
+   "By": "",
+   "Text": "\"A place laid at the Family table every night for forty years, for one who is never coming, by a man who is, in every way that counts, also her.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "C5",
+   "Grade": "RU",
+   "Power": "the Open Channel",
+   "By": "",
+   "Text": "\"The Channel knows when you're going to default before you do.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "C6",
+   "Grade": "RE",
+   "Power": "the Open Channel",
+   "By": "",
+   "Text": "\"Broadcast, repeated weekly: a list of policy numbers, read slowly. No names. Under it, in the carrier: 'You have nine days. Come now.'\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "C7",
+   "Grade": "WI",
+   "Power": "the Open Channel",
+   "By": "a courier",
+   "Text": "\"I heard my own number. I'd missed one payment. I thought nobody knew. I walked toward the music.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "C8",
+   "Grade": "RE",
+   "Power": "the Open Channel",
+   "By": "",
+   "Text": "\"The Channel's only rule, scratched on the transmitter: 'Never broadcast where they are. Only that they are.'\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  }
+ ]
+}

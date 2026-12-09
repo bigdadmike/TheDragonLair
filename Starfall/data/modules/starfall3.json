@@ -1,0 +1,660 @@
+{
+ "Id": "starfall3",
+ "Title": "Starfall",
+ "_about": "act3-starfall.md (Scenes 1-7, endings 8a-8d) and act3-epilogue-cards.md, built by scribe\\_make_starfall3.py (Shakespeare, SF-15). Fires at any port from day 290, once (game.py _story_port); 'Not yet' leaves it on the board for the next port. Letters: aboard unless SF-14 set letters-delivered or letters-to-wake. 8b's flag: told-sarai -> the Directorate, else the Remnant (Gandor note 5; the Varn when SF-14 gives chain-varn: add a line then).",
+ "Scenes": {
+  "sf3-1": {
+   "Text": [
+    "By day 290 there is only one destination on any board in the Tail. Every hull that can make two spans is going to the Shoal, and every hull that cannot is renting space on one that can. The Remnant's six old ships are fuelling at Anchorhold for the first time in nine years. The Varn have sent a picket line. The Trust has hired a liner and filled it with clerks. In every bar, someone in Wake red is buying drinks and not drinking.",
+    "{ship}> Day two hundred and ninety, Captain. The log has the date at day three hundred. The log has the drive at two spans. The log has the mail."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Fuel up. We are going.\"",
+     "Goto": "sf3-2",
+     "Do": {
+      "dayto": 299,
+      "flag": "sf3-going"
+     }
+    },
+    {
+     "Text": "\"Lieutenant, you should be on the bridge for this.\"",
+     "If": {
+      "crew": "Corwen"
+     },
+     "Goto": "sf3-2",
+     "Do": {
+      "dayto": 299,
+      "flag": "sf3-going",
+      "say": [
+       "Corwen takes the uniform out of the locker, and puts it on, bars and all."
+      ]
+     }
+    },
+    {
+     "Text": "Not yet. (The board will still be there.)",
+     "Goto": "end",
+     "Do": {
+      "flag": "shoal-later"
+     }
+    }
+   ]
+  },
+  "sf3-2": {
+   "Text": [
+    "Two spans to the Shoal: fourteen days aboard, the longest the Marigold has made since she came out. On the seventh day, between spans, nobody sleeps. The ship goes about her business with the lights low. On the twelfth day, deep in the Long, the comms board lights by itself with a call sign none of you has ever seen on it, and goes dark again, and the ship logs it without comment, as if she had been expecting it.",
+    "{ship}> Day twelve. The log has a call sign. Fleet command, Home Fleet. The log has it as a test of the board."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Was it a test?\"",
+     "Goto": "sf3-3",
+     "Do": {
+      "say": [
+       "{ship}> The log does not have who sent it, Captain."
+      ]
+     }
+    },
+    {
+     "Text": "Let her keep her log.",
+     "Goto": "sf3-3"
+    }
+   ]
+  },
+  "sf3-3": {
+   "Text": [
+    "You come out of the Long at the edge of the Shoal on day two hundred and ninety-nine, and it is full: a field of wrecks from the war nobody won, and around and among them every ship in the Tail, the Remnant's six in a line, the Varn pickets, the Trust's liner lit like a hotel, the Wake's red hulls hanging back, Free Hands' hulks, fishing boats from Tidewater full of people who just wanted to see. Lastlight's keeper is here, in a borrowed cutter. Nobody is talking on any band.",
+    {
+     "Text": "The Forbearance is not here: she could never have made two spans. Her crew is, on the Remnant's line, in Home Fleet grey that still has the creases in it.",
+     "If": {
+      "flag": "cruiser-kept-home-fleet"
+     }
+    },
+    {
+     "Text": "The Forbearance's crew stand on the Varn's picket hulls, in a uniform that is not theirs, looking at a fleet that is.",
+     "If": {
+      "flag": "varn-have-the-cruiser"
+     }
+    },
+    {
+     "Text": "Somewhere behind you at Redoubt the Forbearance is still awaiting orders. Nobody brought her crew. Nobody told them.",
+     "If": {
+      "flag": "cruiser-awaits"
+     }
+    },
+    {
+     "Text": "One of the Wake's red hulls has come up on your quarter and stays there, close enough to see the ribbon on her mast. They are beside you. They do not say why.",
+     "If": {
+      "flag": "wake-ribbon"
+     }
+    },
+    {
+     "Text": "The Trust's liner hails you on a private band, once, to remind you of the terms you signed. It does not need an answer.",
+     "If": {
+      "flag": "trust-signed"
+     }
+    },
+    "{ship}> The log has one hundred and forty hulls in the Shoal. The log has the date as tomorrow.",
+    {
+     "Text": "{ship}> The log has the mate's chart as correct. One hundred and forty hulls, and the wrecks where he drew them.",
+     "If": {
+      "flag": "heard-mate"
+     }
+    }
+   ],
+   "Choices": [
+    {
+     "Text": "Hold station and wait.",
+     "Goto": "sf3-4",
+     "Do": {
+      "dayto": 300
+     }
+    },
+    {
+     "Text": "Hail Warrant Officer Pryce.",
+     "If": {
+      "flag": "has-the-book"
+     },
+     "Goto": "sf3-4",
+     "Do": {
+      "dayto": 300,
+      "say": [
+       "\"I have counted every one,\" says Pryce. \"I would like to see the end of the column.\""
+      ]
+     }
+    }
+   ]
+  },
+  "sf3-4": {
+   "Text": [
+    "At the start of day three hundred, the sky over the Shoal fills with new lights, not one at a time but all at once: the two fleets, coming out of the Long together, the way they went in. Ships of the line, carriers, escorts, in battle order, guns run out, mid-battle by their own clocks, firing. For the first minute they fire at each other. In the second minute their gunners see the field of wrecks, and a hundred and forty strangers' hulls, and one by one, without an order, they stop."
+   ],
+   "Choices": [
+    {
+     "Text": "Watch.",
+     "Goto": "sf3-5"
+    }
+   ]
+  },
+  "sf3-5": {
+   "Text": [
+    "Both fleets begin hailing at once on the old bands, and nobody in the Tail has the codes to answer: forty-one years of modern boards hear nothing. The Remnant's commodore tries and fails. The Trust tries and fails. The bands fill with the same question from a hundred ships, in two fleets' voices, louder and louder: who are you, where are we, stand down or be fired on. Then the Marigold's comms board answers, by itself, on both bands at once, in the old codes.",
+    "{ship}> Fleet packet Marigold, on passage, with the fleets' mail. The log has both codes, Captain. They can hear us."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Then talk to them. Tell them who we are.\"",
+     "Goto": "sf3-6"
+    },
+    {
+     "Text": "\"Lieutenant. Your fleet.\"",
+     "If": {
+      "crew": "Corwen"
+     },
+     "Goto": "sf3-6",
+     "Do": {
+      "say": [
+       "Corwen takes the handset, gives her name, rank and ship, and the Constant answers from the line, and she cannot speak for a moment."
+      ]
+     }
+    }
+   ]
+  },
+  "sf3-6": {
+   "Text": [
+    "The admiral of the Home Fleet comes on the band herself: an old voice, very calm. \"Marigold. We sent you out on the second day, with the mail. Every hand in both fleets wrote home that night, because nobody expected to come back. We watched you go Long. Did the letters get home?\" On the bridge, every head turns to the ship. The sacks are in the forward hold, sealed, as they have been for forty-one years.",
+    {
+     "Text": "{ship}> The log has the second day now, Admiral. No, Admiral. They are in the forward hold. All of them.",
+     "If": {
+      "noanyflag": [
+       "letters-delivered",
+       "letters-to-wake"
+      ]
+     }
+    },
+    {
+     "Text": "{ship}> The log has the second day now, Admiral. Yes, Admiral. Late.",
+     "If": {
+      "flag": "letters-delivered"
+     }
+    },
+    {
+     "Text": "{ship}> The log has the second day now, Admiral. No, Admiral. I gave them to the Wake for what they knew.",
+     "If": {
+      "flag": "letters-to-wake"
+     }
+    }
+   ],
+   "Choices": [
+    {
+     "Text": "\"They are here. All of them. Come and take your own.\"",
+     "If": {
+      "noanyflag": [
+       "letters-delivered",
+       "letters-to-wake"
+      ]
+     },
+     "Goto": "sf3-7",
+     "Do": {
+      "flag": "letters-seen",
+      "say": [
+       "There is a long silence on both bands. Then, on a hundred ships, people begin to cry. Boats come across, one at a time, and every hand finds their own letter in the ship's hold, reads the address, and puts it back."
+      ]
+     }
+    },
+    {
+     "Text": "\"Every one went home. Some of the families wrote back.\"",
+     "If": {
+      "flag": "letters-delivered"
+     },
+     "Goto": "sf3-7",
+     "Do": {
+      "say": [
+       "The admiral does not answer for a long time. When she does, it is to ask whether there is mail for the fleet. There is: the answers, one lot, every family's reply. Boats come across for it."
+      ]
+     }
+    },
+    {
+     "Text": "\"I traded them for the truth. I am sorry.\"",
+     "If": {
+      "flag": "letters-to-wake"
+     },
+     "Goto": "sf3-7",
+     "Do": {
+      "say": [
+       "On the band, Commander Edwin Tresham says: \"They were read, Admiral. I read mine.\" Nobody else says anything."
+      ]
+     }
+    }
+   ]
+  },
+  "sf3-7": {
+   "Text": [
+    "\"Captain of the Marigold,\" says the admiral. \"We are owed forty-one years. Our governments are gone. Our families are old or dead. We have a fleet, guns, and nowhere to go. You carry our letters and you have the only voice we can hear. So I will ask you, because there is nobody else: what do we do now?\" Every band goes quiet. One hundred and forty hulls of the Tail are listening too.",
+    "{ship}> The log has four answers, Captain. The log does not choose."
+   ],
+   "Choices": [
+    {
+     "Text": "PAY THEM OFF. Honour the back pay. Break the Trust if you have to.",
+     "Goto": "sf3-8a"
+    },
+    {
+     "Text": "SIGN THEM ON. Give the fleets to one power and end the cold quarrel.",
+     "Goto": "sf3-8b"
+    },
+    {
+     "Text": "CALL THE PAPER. Take the Trust's side; repossess two fleets.",
+     "Goto": "sf3-8c"
+    },
+    {
+     "Text": "SEND THEM LONG. Tell them the truth and let them choose to go on.",
+     "Goto": "sf3-8d"
+    }
+   ]
+  },
+  "sf3-8a": {
+   "Text": [
+    "You read the paper to the fleets, all of it: the Trust holds forty-one years of their pay and calls it a debt they owe. The admiral laughs, once. Two fleets of guns turn, very slowly, toward the Trust's lit liner. Nobody fires. Nobody needs to. By morning the Trust's clerks have signed over the back pay, and with it half the paper in the Tail, yours among it. The sacks go across to the flagship one at a time, by hand.",
+    "{ship}> Day three hundred and one. Paper on the Marigold: cleared. Mail: delivered. Good morning, Captain."
+   ],
+   "Choices": [
+    {
+     "Text": "THE END.",
+     "Goto": "sf3-e-paid-off",
+     "Do": {
+      "flag": [
+       "ending",
+       "ending-paid-off"
+      ],
+      "days": 1,
+      "paper": 1000000000
+     }
+    }
+   ]
+  },
+  "sf3-8b": {
+   "Text": [
+    "You tell the fleets that someone will have them, and who.",
+    {
+     "Text": "The flag is the Directorate's.",
+     "If": {
+      "flag": "told-sarai",
+      "noanyflag": [
+       "chain-varn"
+      ]
+     }
+    },
+    {
+     "Text": "The flag is the Directorate's.",
+     "If": {
+      "flag": "chain-sarai",
+      "noanyflag": [
+       "told-sarai",
+       "chain-varn"
+      ]
+     }
+    },
+    {
+     "Text": "The flag is the Varn's. They had a cruiser waiting for crew; now they have two fleets.",
+     "If": {
+      "flag": "chain-varn"
+     }
+    },
+    {
+     "Text": "The flag is the Remnant's.",
+     "If": {
+      "noanyflag": [
+       "told-sarai",
+       "chain-sarai",
+       "chain-varn"
+      ]
+     }
+    },
+    "The admiral takes a long time to answer. \"Then we will serve,\" she says, \"since serving is what we know.\" Two fleets fall in behind one flag. In a year the cold quarrel is over, and somebody has won the war nobody won. The letters go home to great-grandchildren with the new flag on the envelopes.",
+    "{ship}> Day three hundred and one. The log has the fleets under one flag. Mail: delivered. Good morning, Captain."
+   ],
+   "Choices": [
+    {
+     "Text": "THE END.",
+     "Goto": "sf3-e-signed-on",
+     "Do": {
+      "flag": [
+       "ending",
+       "ending-signed-on"
+      ],
+      "days": 1,
+      "signedon": true
+     }
+    }
+   ]
+  },
+  "sf3-8c": {
+   "Text": [
+    "You read them the Trust's claim and tell them it is good. The admiral is silent. Then, ship by ship, the fleets stand down their guns and wait to be taken, because they are disciplined, and the paper says so. The Trust's clerks go aboard with ledgers. It takes a month. Nobody in the Tail will ever forgive you, and nobody will ever fine you again. The mail is entered as an asset, and sold.",
+    "{ship}> Day three hundred and one. Paper on the Marigold: cleared by the Trust. Mail: sold. Good morning, Captain."
+   ],
+   "Choices": [
+    {
+     "Text": "THE END.",
+     "Goto": "sf3-e-paper-called",
+     "Do": {
+      "flag": [
+       "ending",
+       "ending-paper-called"
+      ],
+      "days": 1,
+      "paper": 1000000000,
+      "rep": [
+       [
+        "CH",
+        -5
+       ],
+       [
+        "VA",
+        -5
+       ],
+       [
+        "HA",
+        -5
+       ],
+       [
+        "SA",
+        -5
+       ],
+       [
+        "OS",
+        -5
+       ],
+       [
+        "CV",
+        -5
+       ],
+       [
+        "DO",
+        -5
+       ],
+       [
+        "TR",
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "sf3-8d": {
+   "Text": [
+    "You tell them everything: the forty-one years, the governments, the families, the debts, the Tail as it is. Then you tell them they can choose. The admiral asks for an hour. When the hour is up, the fleets turn, all of them, and line up on the edge of the Shoal, facing outward, into the dark past Lastlight where nothing is charted. \"We will go on,\" she says. \"Somewhere nobody owes anybody. Keep the letters, Marigold. Deliver them. That is the last order.\" The fleets go Long.",
+    "{ship}> Day three hundred and one. The Shoal: empty. Mail: aboard, for delivery. Paper on the Marigold: due day three hundred and eight. Good morning, Captain."
+   ],
+   "Choices": [
+    {
+     "Text": "THE END.",
+     "Goto": "sf3-e-sent-long",
+     "Do": {
+      "flag": [
+       "ending",
+       "ending-sent-long"
+      ],
+      "days": 1
+     }
+    }
+   ]
+  },
+  "sf3-missed": {
+   "Text": [
+    "THE SHOAL. Two fleets out of the Long on day 300. Gone again by day 301. Every board in the Tail says so; no board says where.",
+    "A stranger at the end of the bar was there. She tells it to anyone who will listen, and tonight that is you. The sky full of ships at once. Guns run out, firing, and then not. One small old packet answering both fleets in their own codes. An hour of silence. Then every ship turning outward, past Lastlight, and going Long. \"They were told the truth,\" she says, \"and they chose to keep going. Somebody had their letters. I would like to know who.\"",
+    "{ship}> The log has the date as passed. The log has the mail aboard, for delivery. The log has us not there."
+   ],
+   "Choices": [
+    {
+     "Text": "\"So would I.\"",
+     "Goto": "sf3-e-sent-long",
+     "Do": {
+      "flag": [
+       "ending",
+       "ending-sent-long",
+       "shoal-missed"
+      ]
+     }
+    },
+    {
+     "Text": "Pay for her drink and say nothing.",
+     "Goto": "sf3-e-sent-long",
+     "Do": {
+      "flag": [
+       "ending",
+       "ending-sent-long",
+       "shoal-missed"
+      ]
+     }
+    }
+   ]
+  },
+  "sf3-e-paid-off": {
+   "Text": [
+    "AFTERWARDS.",
+    {
+     "Text": "Lieutenant Ada Corwen. She draws forty-one years of back pay, buys a farm on Kettle, and writes to every family on the Constant's roll. It takes her two years. She answers every reply.",
+     "If": {
+      "flag": "boat-survivor-aboard"
+     }
+    },
+    {
+     "Text": "Warrant Officer Edmund Pryce. Relieved at last, by a crew from the fleet who know exactly what the beacon is for. He goes home to a town he has not seen in ten years and is surprised it remembers him.",
+     "If": {
+      "flag": "lastlight-seen"
+     }
+    },
+    {
+     "Text": "Commander Edwin Tresham. He reads the letter his mother wrote him on the second day, and leaves the Wake the same morning. Nobody stops him.",
+     "If": {
+      "anyflag": [
+       "chain-wake",
+       "w1-met"
+      ]
+     }
+    },
+    {
+     "Text": "He keeps the letter. He has read it so often the fold has gone through. It says nothing about the war.",
+     "If": {
+      "flag": "tresham-read-his-letter"
+     }
+    },
+    {
+     "Text": "The astronomer at the Orrery. The new owners of the Trust's paper fund the dome. She hires four hundred staff and keeps the gift shop.",
+     "If": {
+      "flag": "orrery-seen"
+     }
+    },
+    {
+     "Text": "Elke Prew. She stays. The drive still wants watching.",
+     "If": {
+      "crew": "Prew"
+     }
+    },
+    {
+     "Text": "Nettie Halloran. She counts the stores, finds them correct, and orders biscuits for the whole crew.",
+     "If": {
+      "crew": "Halloran"
+     }
+    }
+   ],
+   "Choices": [
+    {
+     "Text": "Good morning. (The game goes on: the Tail is still the Tail.)",
+     "Goto": "end"
+    }
+   ]
+  },
+  "sf3-e-signed-on": {
+   "Text": [
+    "AFTERWARDS.",
+    {
+     "Text": "Lieutenant Ada Corwen. She is given a ship of her own under the new flag. She keeps her old bars in a drawer.",
+     "If": {
+      "flag": "boat-survivor-aboard"
+     }
+    },
+    {
+     "Text": "Warrant Officer Edmund Pryce. The new flag keeps Lastlight manned and the beacon listening. He trains his own relief, which takes him a year longer than it needs to.",
+     "If": {
+      "flag": "lastlight-seen"
+     }
+    },
+    {
+     "Text": "Commander Edwin Tresham. He goes back to the fleet he came out ahead of, and finds his rank waiting. The Wake marks him a deserter. He does not mind.",
+     "If": {
+      "anyflag": [
+       "chain-wake",
+       "w1-met"
+      ]
+     }
+    },
+    {
+     "Text": "He keeps the letter. He has read it so often the fold has gone through. It says nothing about the war.",
+     "If": {
+      "flag": "tresham-read-his-letter"
+     }
+    },
+    {
+     "Text": "The astronomer at the Orrery. The new government buys the Orrery. Her chart becomes a military secret, and she goes back to watching stars that do not move.",
+     "If": {
+      "flag": "orrery-seen"
+     }
+    },
+    {
+     "Text": "Elke Prew. She stays. The drive still wants watching.",
+     "If": {
+      "crew": "Prew"
+     }
+    },
+    {
+     "Text": "Nettie Halloran. She takes the new flag's forms in her stride. Forms are forms.",
+     "If": {
+      "crew": "Halloran"
+     }
+    }
+   ],
+   "Choices": [
+    {
+     "Text": "Good morning. (The game goes on: the Tail is still the Tail.)",
+     "Goto": "end"
+    }
+   ]
+  },
+  "sf3-e-paper-called": {
+   "Text": [
+    "AFTERWARDS.",
+    {
+     "Text": "Lieutenant Ada Corwen. She signs off the Marigold the day the fleets are taken, and does not say where she is going.",
+     "If": {
+      "flag": "boat-survivor-aboard"
+     }
+    },
+    {
+     "Text": "Warrant Officer Edmund Pryce. The Trust closes Lastlight as an unprofitable station. He takes the book with him.",
+     "If": {
+      "flag": "lastlight-seen"
+     }
+    },
+    {
+     "Text": "Commander Edwin Tresham. The Wake takes three of the repossessed hulls back within the year. Everybody knows who leads them.",
+     "If": {
+      "anyflag": [
+       "chain-wake",
+       "w1-met"
+      ]
+     }
+    },
+    {
+     "Text": "He keeps the letter. He has read it so often the fold has gone through. It says nothing about the war.",
+     "If": {
+      "flag": "tresham-read-his-letter"
+     }
+    },
+    {
+     "Text": "The astronomer at the Orrery. The Trust buys the telescope, as it offered. She sells the gift shop's last charts at the door as she leaves.",
+     "If": {
+      "flag": "orrery-seen"
+     }
+    },
+    {
+     "Text": "Elke Prew. She stays, and works, and says less than she used to.",
+     "If": {
+      "crew": "Prew"
+     }
+    },
+    {
+     "Text": "Nettie Halloran. She asks for her pay in cash, every cycle, from now on.",
+     "If": {
+      "crew": "Halloran"
+     }
+    }
+   ],
+   "Choices": [
+    {
+     "Text": "Good morning. (The game goes on: the Tail is still the Tail.)",
+     "Goto": "end"
+    }
+   ]
+  },
+  "sf3-e-sent-long": {
+   "Text": [
+    "AFTERWARDS.",
+    {
+     "Text": "Lieutenant Ada Corwen. She goes with them. She leaves her uniform folded in your locker, with a note: \"For the next one who asks who won.\"",
+     "If": {
+      "flag": "boat-survivor-aboard"
+     }
+    },
+    {
+     "Text": "Warrant Officer Edmund Pryce. He keeps the beacon lit, listening outward now, past the edge of the chart, for anything coming back.",
+     "If": {
+      "flag": "lastlight-seen"
+     }
+    },
+    {
+     "Text": "Commander Edwin Tresham. He watches them go from a Wake hull and does not follow. Some debts, he tells his crew, you keep.",
+     "If": {
+      "anyflag": [
+       "chain-wake",
+       "w1-met"
+      ]
+     }
+    },
+    {
+     "Text": "He keeps the letter. He has read it so often the fold has gone through. It says nothing about the war.",
+     "If": {
+      "flag": "tresham-read-his-letter"
+     }
+    },
+    {
+     "Text": "The astronomer at the Orrery. The Shoal stops growing. She prints it on the gift shop chart again.",
+     "If": {
+      "flag": "orrery-seen"
+     }
+    },
+    {
+     "Text": "Elke Prew. She stays. The drive still wants watching. The paper is still due.",
+     "If": {
+      "crew": "Prew"
+     }
+    },
+    {
+     "Text": "Nettie Halloran. She sorts the letters by world, by town and by street, and asks which port is first.",
+     "If": {
+      "crew": "Halloran"
+     }
+    }
+   ],
+   "Choices": [
+    {
+     "Text": "Good morning. (The game goes on: the Tail is still the Tail.)",
+     "Goto": "end"
+    }
+   ]
+  }
+ }
+}

@@ -62,5 +62,25 @@ class Life(unittest.TestCase):
         if elf:
             self.assertTrue(elf['Life'][0].startswith('An '))
 
+    def test_a_life_records_only_what_mattered(self):
+        """NL-03 (Gandor 18:19 s4, Shakespeare's life-lines-ch01.json): a ruled check writes its own line, passed or failed,
+        with no numbers; a routine check writes nothing."""
+        from ninthlamp import rules
+        for d20, want in ((20, 'Unhooked a horse'), (1, 'Tried to free a horse')):
+            w = world.World(seed=3)
+            w.scene_start('ch01:s04')
+            rules.OWN_D20 = [d20]
+            w.pick(next(j for j, t in enumerate(w.replies()) if t.startswith('Unhook')))
+            lines = [l for h in w.party for l in h['Life'][1:]]
+            self.assertEqual(len(lines), 1)
+            self.assertTrue(lines[0].startswith(want))
+            self.assertNotRegex(lines[0], r'\d')
+        w = world.World(seed=3)
+        w.scene_start('ch01:s04')
+        rules.OWN_D20 = [20]
+        w.pick(next(j for j, t in enumerate(w.replies()) if 'look before' in t))
+        self.assertEqual([h['Life'][1:] for h in w.party], [[]] * len(w.party))
+        rules.OWN_D20 = []
+
 if __name__ == '__main__':
     unittest.main()

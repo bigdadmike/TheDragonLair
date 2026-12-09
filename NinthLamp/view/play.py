@@ -36,6 +36,8 @@ COLS, ROWS = 19, 13
 PANEL = 190
 W, H = COLS * TS, ROWS * TS + PANEL
 SAVE = os.path.join(HERE, '..', 'saves', 'quick.json')
+KEYS_LINE = 'Click or arrows walk   T talk   J journal   L lives   F5 save   F9 load   Esc quit'   # the PC's key line (NL-44)
+WEB_KEYS_LINE = 'Click or arrows walk   T talk   J journal   L lives   The game saves itself; Save file keeps a copy'
 
 PAL = {
     'grass': [(62, 92, 48), (70, 102, 52), (56, 84, 44), (78, 110, 58)],
@@ -51,6 +53,7 @@ PAL = {
     'marsh': [(58, 84, 64), (50, 76, 70), (66, 92, 60)],
 }
 INK, GOLD, DIM, BG = (226, 220, 204), (240, 196, 96), (150, 146, 136), (18, 16, 22)
+WEIR_ROWS = ["~~~~~~~", "~E~~~E~", "~.....~", "~.###.~", "P.....~", "P~~~~E~", "~~~~~~~"]   # Dexter NL-42: K12 s3, the drowned weir
 
 
 def _seed(*k):
@@ -596,6 +599,7 @@ class View(object):
 
     def draw_setup(self):
         st, scr = self.setup, self.screen
+        self.setup_rects = []                                  # NL-20 (Doc 12-08): every start screen answers a click or a tap
         scr.fill(BG)
         scr.blit(self.big.render('THE NINTH LAMP', True, GOLD), (40, 14))
         bx = 40                                                # NL 0.5.0: the whole road of making a company, and where you are
@@ -613,7 +617,11 @@ class View(object):
                 for ll in self.wrap(l, self.font, W - 80):
                     scr.blit(self.font.render(ll, True, INK), (40, y))
                     y += 28
-            scr.blit(self.font.render('Enter  begin', True, GOLD), (40, y + 30))
+            img = self.font.render('Enter  begin', True, GOLD)
+            scr.blit(img, (40, y + 30))
+            r = pygame.Rect(30, y + 20, img.get_width() + 40, img.get_height() + 20)
+            pygame.draw.rect(scr, GOLD, r, 1, border_radius=6)
+            self.setup_rects.append((r, ('key', pygame.K_RETURN)))
         elif step in ('style', 'dice'):
             q = 'How do you want the road to treat you?' if step == 'style' else 'Who rolls the dice?'
             scr.blit(self.font.render(q, True, INK), (40, y))
@@ -622,9 +630,11 @@ class View(object):
             cur = st['Style'] if step == 'style' else st['Dice']
             for i, (k, text) in enumerate(opts):
                 on = k == cur
+                top = y
                 for j, ll in enumerate(self.wrap('%d  %s' % (i + 1, text), self.font, W - 120)):
                     scr.blit(self.font.render(('> ' if on and not j else '   ') + ll, True, GOLD if on else INK), (40, y))
                     y += 28
+                self.setup_rects.append((pygame.Rect(30, top - 4, W - 80, y - top + 6), ('pick', i)))   # a tap picks it and goes on
                 y += 8
             scr.blit(self.small.render('Up and Down choose   Enter go on   Esc back', True, DIM), (40, H - 40))
         else:
@@ -635,6 +645,7 @@ class View(object):
             for i, s2 in enumerate(st['Seats']):
                 fx = 40 + i * 76
                 scr.blit(face(s2, 64), (fx, y + 36))
+                self.setup_rects.append((pygame.Rect(fx, y + 36, 64, 64), ('seat', i)))
                 pygame.draw.rect(scr, GOLD if i == st['Seat'] else (70, 66, 60), (fx, y + 36, 64, 64), 2 if i == st['Seat'] else 1)
             # the picture and the token, large
             px, py = 40, y + 124
@@ -679,6 +690,13 @@ class View(object):
                     label, val = looks.LAYER_NAMES[r], seat['Look'][r]
                 f2 = self.small
                 scr.blit(f2.render(('> ' if on else '   ') + label, True, GOLD if on else INK), (rx, ry))
+                hit = pygame.Rect(rx, ry - 2, W - rx - 16, 22)
+                if r == 'Next' or r == 'Name' or not on:
+                    self.setup_rects.append((hit, ('row', i)))
+                else:                                          # the row you are on: tap the left half for <, the right half for >
+                    mid = rx + 130 + (W - (rx + 130) - 16) // 2
+                    self.setup_rects.append((pygame.Rect(rx, ry - 2, mid - rx, 22), ('key', pygame.K_LEFT)))
+                    self.setup_rects.append((pygame.Rect(mid, ry - 2, W - 16 - mid, 22), ('key', pygame.K_RIGHT)))
                 if val:
                     shown = ('<  %s  >' % val) if on and r != 'Name' else val
                     room = W - (rx + 130) - 16
@@ -903,7 +921,7 @@ class View(object):
         for l in lines[-room:]:
             scr.blit(self.small.render(l, True, INK if not l.startswith('[ROLL]') else (150, 200, 240)), (12, y))
             y += 18
-        keys = 'Click or arrows walk   T talk   J journal   L lives   F5 save   F9 load   Esc quit'
+        keys = KEYS_LINE                                   # NL-44: the browser copy sets its own (web/main.py)
         scr.blit(self.small.render(keys, True, DIM), (12, top + PANEL - 20))
 
     def box(self, x, y, wd, ht):
@@ -969,13 +987,15 @@ class View(object):
         w, f, scr = self.w, self.w.fight, self.screen
         cs = 76
         ox, oy = (W - cs * 7) // 2, 30
-        board = self.board_picture('cellar-board.png') if (not f.lamp and len(f.rows) == 5) else None
-        if board:                                                 # Dexter 12-07: the cellar is a painted board; its 5x5 floor is the middle
+        weir = (not f.lamp and [str(r) for r in f.rows] == WEIR_ROWS)   # Dexter NL-42: chapter 2's drowned weir is a painted 7x7 board
+        board = self.board_picture('weir-board.png') if weir else (self.board_picture('cellar-board.png') if (not f.lamp and len(f.rows) == 5) else None)
+        inset = bool(board) and not weir
+        if inset:                                                 # Dexter 12-07: the cellar is a painted board; its 5x5 floor is the middle
             ox, oy = ox + cs, oy + cs
         self.fight_geom = (ox, oy, cs)
-        fx0, fy0 = (ox - cs, oy - cs) if board else (ox, oy)      # the frame's corner: the board's, not the floor's
+        fx0, fy0 = (ox - cs, oy - cs) if inset else (ox, oy)      # the frame's corner: the board's, not the floor's
         self.box(fx0 - 16, fy0 - 26, cs * 7 + 32, cs * 7 + 84)          # room for two rows of orders under the board (the fight by mouse)
-        scr.blit(self.small.render('%s   round %d   the dark counts %d' % ('THE RING ON THE GREEN' if f.lamp else 'THE OIL CELLAR', f.round, f.tally.points), True, GOLD), (fx0, fy0 - 20))
+        scr.blit(self.small.render('%s   round %d   the dark counts %d' % ('THE RING ON THE GREEN' if f.lamp else ('THE DROWNED WEIR' if weir else 'THE OIL CELLAR'), f.round, f.tally.points), True, GOLD), (fx0, fy0 - 20))
         if board:
             scr.blit(board, (fx0, fy0))
         kinds = {'#': 'wall', '~': 'marsh', 'L': 'cobble', '.': 'grass', 'P': 'grass', 'E': 'grass'}
@@ -988,6 +1008,9 @@ class View(object):
                     scr.blit(img, (ox + x * cs, oy + y * cs))
                 if not f.lit(x, y):
                     shade.fill((8, 12, 30, 105 if board else 170))  # Doc: the dark over a picture is 105
+                    scr.blit(shade, (ox + x * cs, oy + y * cs))
+                elif weir:                                          # Dexter NL-42 hand-play: the night river is dark already; the hand-lamp's squares get warm
+                    shade.fill((255, 196, 110, 46))
                     scr.blit(shade, (ox + x * cs, oy + y * cs))
                 if not board:
                     pygame.draw.rect(scr, (40, 40, 50), (ox + x * cs, oy + y * cs, cs, cs), 1)
@@ -1214,6 +1237,7 @@ def save(w):
     os.makedirs(os.path.dirname(SAVE), exist_ok=True)
     keep = {k: getattr(w, k) for k in ('map_id', 'x', 'y', 'facing', 'flags', 'played', 'items', 'steps', 'since_send', 'sends', 'dark_on', 'scene', 'talking', 'over', 'last_journal', 'style', 'own_dice')}
     keep['party'] = w.party
+    keep['chapter'] = w.chapter                              # NL-43: a save knows its chapter
     keep['journal'] = {'lines': w.journal.lines, 'unnoticed': w.journal.unnoticed, 'next': w.journal._next}
     keep['heard'] = {k: sorted(v) for k, v in w.__dict__.get('_heard', {}).items()}
     with open(SAVE, 'w', encoding='utf-8') as h:
@@ -1225,8 +1249,10 @@ def load(w):
         return False
     with open(SAVE, encoding='utf-8') as h:
         d = json.load(h)
+    if d.get('chapter', 'ch01') != w.chapter:                # NL-43: a save from another chapter rebuilds that chapter first
+        w.__init__(chapter=d.get('chapter', 'ch01'), heroes=d['party'], style=d.get('style', 'thick'), own_dice=d.get('own_dice', False))
     for k, v in d.items():
-        if k not in ('party', 'journal', 'heard'):
+        if k not in ('party', 'journal', 'heard', 'chapter'):
             setattr(w, k, v)
     w.party = d['party']
     w.journal.lines, w.journal.unnoticed, w.journal._next = d['journal']['lines'], d['journal']['unnoticed'], d['journal']['next']
@@ -1316,10 +1342,40 @@ def pick_reply(v, w, i):
             v.hero_says(w.scene['Hero'], 'Order')            # the one who stepped forward answers in their voice
 
 
+def click_setup(v, pos):
+    """NL-20 (Doc 12-08; NetRunner's NL-05 live check: only the Enter key went on): a click or a tap on the start screens."""
+    st = v.setup
+
+    def key(k):
+        handle_setup(v, pygame.event.Event(pygame.KEYDOWN, key=k, mod=0, unicode='\r' if k == pygame.K_RETURN else '', scancode=0))
+    for rect, (what, n) in getattr(v, 'setup_rects', []):
+        if not rect.collidepoint(pos):
+            continue
+        if what == 'key':
+            key(n)
+        elif what == 'pick':
+            keys = [k for k, _, _ in looks.STYLES] if st['Step'] == 'style' else [k for k, _ in looks.DICE]
+            st['Style' if st['Step'] == 'style' else 'Dice'] = keys[n]
+            key(pygame.K_RETURN)
+        elif what == 'seat':
+            st['Seat'], st['Row'] = n, 0
+        elif what == 'row':
+            rows = looks.SEAT_ROWS + ['Next']
+            if st['Row'] == n and rows[n] == 'Next':
+                key(pygame.K_RETURN)
+            else:
+                st['Row'] = n
+                if rows[n] == 'Next':
+                    key(pygame.K_RETURN)
+        return
+
+
 def handle_click(v, pos):
     """The left mouse button (NetRunner, click to move): a reply in a scene, 'go on', or a tile to walk to."""
     w = v.w
-    if v.setup or v.ask_die or w.talking or v.journal_open or v.life_open is not None:
+    if v.setup:
+        return click_setup(v, pos)
+    if v.ask_die or w.talking or v.journal_open or v.life_open is not None:
         return
     if w.scene:
         if w.scene['Stage'] == 'fight':
@@ -1339,7 +1395,20 @@ def handle_click(v, pos):
     v.say(v.click_map(pos))
 
 
+def next_chapter(v):
+    """NL-43: at a chapter's end, Enter or a click goes on to the next, the same company."""
+    nw = v.w.next_chapter() if v.w.over else None
+    if nw is None:
+        return False
+    v.w, v.msgs = nw, []
+    v.say(['CHAPTER %d.' % int(nw.chapter[2:])] + list(getattr(nw, 'log', [])[-3:]))
+    return True
+
+
 def handle(v, w, ev):
+    if w.over and ((ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1) or (ev.type == pygame.KEYDOWN and ev.key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_KP_ENTER))):
+        if next_chapter(v):
+            return True
     if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
         handle_click(v, ev.pos)
         return True

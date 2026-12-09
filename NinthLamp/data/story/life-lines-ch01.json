@@ -1,0 +1,134 @@
+{
+ "_about": "The Ninth Lamp, chapter 1: Life lines under Gandor's rule (12-07 18:19 s4: a Life records what changed the hero or the road; a failure is one line and never hidden; no routine checks, hits or coin; no numbers). Shakespeare, NL-04, 2026-12-08. Shape: Checks[scene id] is a list of {Reply, Life}; Reply is the reply text exactly as in the chapter file; Life is [passed, failed], a null half writes nothing, and Life null means a routine check that writes no line. s09d passed is null on purpose: the watch-kept flag already writes its line and world.py turns it into the relieved one. Replaces the routine form '{what}: did it, by {used} (n against m)' in world.py pick(). Checked by check_life_lines.py.",
+ "Checks": {
+  "ch01:s04": [
+   {
+    "Reply": "\"{hero}, look before we cross.\"",
+    "Life": null
+   },
+   {
+    "Reply": "Unhook the horse from the cart first.",
+    "Life": [
+     "Unhooked a horse left standing in the dark, and sent it home.",
+     "Tried to free a horse from a cart in the dark and could not. Left it standing."
+    ]
+   }
+  ],
+  "ch01:s05": [
+   {
+    "Reply": "\"Who do you owe it to?\"",
+    "Life": [
+     "Asked a dead man who he owed. The crown, he said, after.",
+     "Asked a dead man who he owed. He could not remember."
+    ]
+   }
+  ],
+  "ch01:s06": [
+   {
+    "Reply": "\"{hero}, can you find the dog?\"",
+    "Life": [
+     "Found a sheepdog in a ditch in the dark. It has not left since.",
+     "Looked for a lost dog in the dark and found only its lead, chewed through."
+    ]
+   }
+  ],
+  "ch01:s08": [
+   {
+    "Reply": "\"{hero}, is she ill?\"",
+    "Life": [
+     "Looked a girl over who had lost her name, and found nothing a healer could mend.",
+     "Looked a girl over who had lost her name, and could not say what was wrong."
+    ]
+   },
+   {
+    "Reply": "\"{hero}, what does she still feel?\"",
+    "Life": [
+     "Saw that a girl who had lost her name was not sad, only waiting for it.",
+     "Could not tell what a girl without her name still felt."
+    ]
+   }
+  ],
+  "ch01:s09": [
+   {
+    "Reply": "\"{hero}, look at the knot.\"",
+    "Life": [
+     "Read the knot on the great lamp: tied to come undone in one pull. Someone means to come back.",
+     "Looked at the knot on the great lamp and could not read it."
+    ]
+   },
+   {
+    "Reply": "Climb up and pull the cloth away.",
+    "Life": null
+   },
+   {
+    "Reply": "\"{hero}, keep watch while we work.\"",
+    "Life": [
+     "Kept watch on the green, and saw them coming first.",
+     "Kept watch on the green, and did not see them coming."
+    ]
+   }
+  ],
+  "ch01:s10": [
+   {
+    "Reply": "\"What do you owe?\"",
+    "Life": [
+     "Asked a dead bride what she owed. She remembered, and did not fight.",
+     "Asked a dead bride what she owed. She did not answer."
+    ]
+   }
+  ],
+  "ch01:s09a": [
+   {
+    "Reply": "Look closely at the new line.",
+    "Life": [
+     "Read the day-book's new line, and saw it was written in river water, still wet.",
+     "Tried the day-book's ink and could not read it."
+    ]
+   }
+  ],
+  "ch01:s09b": [
+   {
+    "Reply": "Break the bolt.",
+    "Life": [
+     "Broke the bolt on the trapdoor in the wick room.",
+     "Broke the bolt on the trapdoor, loudly, and woke something below."
+    ]
+   }
+  ],
+  "ch01:s09c": [
+   {
+    "Reply": "Search the loft.",
+    "Life": [
+     "Found a boy under the bed in the loft, awake and silent.",
+     "Searched the loft and did not find whoever made the wet footprints."
+    ]
+   }
+  ],
+  "ch01:s09d": [
+   {
+    "Reply": "\"The lamp will be lit tonight. Your watch is over.\"",
+    "Life": [
+     null,
+     "Told a dead man his watch was over. He did not believe it."
+    ]
+   }
+  ]
+ },
+ "SceneWords": {
+  "ch01:s09c": {
+   "Reply": "Search the loft.",
+   "Failure": "Dust, a chest, a bed made tight enough to bounce a coin on. Nothing moves. Nothing breathes, that you can hear."
+  }
+ },
+ "Templates": {
+  "promise-made": "Promised {who} {what}.",
+  "promise-kept": "Kept a promise to {who}.",
+  "promise-broken": "Did not keep a promise to {who}.",
+  "person-met": "Met {who}, {role}, at {place}.",
+  "down-got-up": "Went down at {place}, and got up again.",
+  "down-carried": "Went down at {place}, and was carried out by friends.",
+  "gift-to-lamp": "Gave something to the {nth} lamp. Does not say what.",
+  "place-seen": "First saw {place}.",
+  "place-seen-far": "Saw {place} from the road, and did not go in."
+ }
+}

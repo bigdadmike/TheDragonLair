@@ -64,7 +64,7 @@ footer{color:var(--dim);font-size:12px;padding:10px 22px 26px}
 </aside>
 <main><p class="hint" id="hint"></p><div class="sheet" id="out"></div></main>
 </div>
-<footer>Dedicated to Jay and Mad Milange, the best DM/Wizard. He has left us on his quest to immortality. "The world doesn't wait for heroes. It lives." &nbsp;|&nbsp; SSGMS Journey Forge v0.7.2. Every word and table here is our own.</footer>
+<footer>Dedicated to Jay and Mad Milange, the best DM/Wizard. He has left us on his quest to immortality. "The world doesn't wait for heroes. It lives." &nbsp;|&nbsp; SSGMS Journey Forge v0.8. Every word and table here is our own.</footer>
 <script>
 "use strict";
 /* ============================================================ the dice: same seed, same adventure */
@@ -549,7 +549,7 @@ document.getElementById('prt').addEventListener('click',function(){document.body
 document.getElementById('prs').addEventListener('click',function(){var c=tab==='hand'?'handonly':'scrollonly';document.body.classList.add(c);window.print();setTimeout(function(){document.body.classList.remove(c)},500)});
 document.getElementById('json').addEventListener('click',function(){if(!last){sndSay('Nothing to save yet: press Generate first.');return}var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(last.data,null,1)],{type:'application/json'}));a.download='ssgms_'+last.data.kind+'_'+(last.data.opts.seed)+'.json';a.click()});
 
-/* ============================================================ v0.7.2: send tonight to the table; battlemaps for a VTT */
+/* ============================================================ v0.8: send tonight to the table; battlemaps for a VTT */
 var SSGMSLink=(function(){var http=/^http/.test(location.protocol);function code(){try{return localStorage.getItem('ssgms_table_code')||''}catch(e){return ''}}
  return{http:http,put:async function(name,obj){if(!http)return false;var r=await fetch('/table/'+name,{method:'PUT',headers:{'X-Table-Code':code()},body:JSON.stringify(obj)});if(r.status===429)return false;if(r.status===403){var c=prompt('The DM code (six digits; the server window shows it):','');if(c){try{localStorage.setItem('ssgms_table_code',c.trim())}catch(e){}return this.put(name,obj)}return false}return r.ok}}})();
 function tonightData(){if(!last||last.data.kind!=='adventure')return null;var out=document.getElementById('out'),D=last.data,T={kind:'tonight',title:D.title,opts:D.opts,places:[],people:[],clock:null,rumours:D.rumours||[]};
@@ -588,5 +588,29 @@ document.getElementById('vtt').addEventListener('click',async function(){var T=t
  sndSay('Saved '+n+' battlemap'+(n===1?'':'s')+', '+(ki+1)+' tokens and the notes. Your browser may ask to allow several downloads.')});
 drawTabs();form();generate();
 </script>
+<!-- SSGMS house look (Dexter 12-07): paste this whole block just before </body> in a tool that has the dark slate look
+     (Map Forge, Card Forge, Journey Forge, Campaign Tracker). It gives the tool the suite's cream page, dark brown bar and
+     maroon buttons, the same Dark mode as the DM Shield, a Start Hub button if the tool has none, and a Dark / Light button
+     that every tool carrying this block shares (localStorage key ssgms_dark). It changes no logic. Remove the block to undo. -->
+<style id="ssgms-house">
+:root{--bg:#f3e9d2;--panel:#fbf4e2;--ink:#2b1d12;--dim:#7a6648;--mut:#7a6648;--gold:#8b1d12;--red:#8b1d12;--line:#c9b27c;--in:#fffdf6;--trim:#b08a3e;--btn:#fff}
+body.dark{--bg:#17120d;--panel:#261e15;--ink:#f0e6cf;--dim:#b6a47e;--mut:#b6a47e;--gold:#e0705a;--red:#e0705a;--line:#5a4a31;--in:#1a140e;--trim:#c9a24c;--btn:#17120d}
+header{position:sticky;top:0;z-index:10;background:#2b1d12!important;border-bottom:0!important;box-shadow:0 2px 6px #0006;align-items:center!important;padding:8px 14px!important}
+header h1{color:#f3e9d2!important;font-size:19px!important}header span{color:#d9b24c!important}
+header a,header button.hs{background:#44301f!important;color:#f3e9d2!important;border:1px solid #5a4a31;border-radius:6px;padding:4px 10px;text-decoration:none;font:inherit;font-size:13px;cursor:pointer}
+header a:first-of-type{margin-left:auto}
+select,input[type=text],input[type=number],textarea{background:var(--in)!important;color:var(--ink)!important;border-radius:5px!important}
+button{background:var(--in);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.tabs button,.act,.go button.alt{background:var(--in)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:6px!important}
+.tabs button.on,.go button:not(.alt),.act.go,button.go,button.on{background:var(--gold)!important;color:var(--btn)!important;border-color:var(--gold)!important;border-radius:6px!important}
+#doc .ra{background:var(--in)!important;border-left-color:var(--trim)!important}
+h2.sec,#key h2,#doc h2{border-color:var(--trim)!important}
+canvas{background:var(--panel)!important}
+@media print{header{display:none!important}}
+</style>
+<script>(function(){var k='ssgms_dark';try{if(localStorage.getItem(k)==='1')document.body.classList.add('dark')}catch(e){}
+var h=document.querySelector('header');if(!h)return;
+if(!h.querySelector('a[href="SSGMS_Start.html"]')){var a=document.createElement('a');a.href='SSGMS_Start.html';a.textContent='Start Hub';h.appendChild(a)}
+var b=document.createElement('button');b.className='hs';b.textContent='Dark / Light';b.onclick=function(){var d=document.body.classList.toggle('dark');try{localStorage.setItem(k,d?'1':'0')}catch(e){}};h.appendChild(b)})();</script>
 </body>
 </html>

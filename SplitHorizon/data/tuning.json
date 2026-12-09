@@ -20,7 +20,10 @@
   "_about": "The Face's talk game: suspicion at which the desk calls it in, the alarm that costs, the bribe per tier.",
   "Limit": 3,
   "Alarm": 3,
-  "BribePerTier": 60
+  "BribePerTier": 60,
+  "DcPlus": 6,
+  "CalledTrace": 15,
+  "BribeTrace": 8
  },
  "Getaway": {
   "_about": "The Rigger's van: the legs, each route's DC (pursuit is added), and the heat of each ending.",

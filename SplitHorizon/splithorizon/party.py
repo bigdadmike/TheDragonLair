@@ -453,8 +453,12 @@ def street_moves(state, content, run):
     out = []
     face = holder(state, content, 'face')
     if face is not None and not run.get('Stalled') and run['Status'] == 'active':
-        out.append({'Label': '%s: call the security desk with a story (trace -%d if it works; alarm +2 if not; once)' % ('You' if face['You'] else face['Name'], STALL_TRACE),
-                    'Command': 'stall', 'Confirm': '', 'Who': face['Id']})
+        from . import dice
+        parts, dc = stall_check(state, content, run, face)
+        crew_bits = ', '.join('%s %+d' % (n, int(v)) for v, n in parts if 'contacts' in n and int(v))
+        out.append({'Label': '%s: call the security desk with a story (DC %d, %d%%%s; trace -%d if it works; alarm +2 if not; once)' % (
+                    'You' if face['You'] else face['Name'], dc, dice.odds(parts, dc), ('; ' + crew_bits) if crew_bits else '', STALL_TRACE),
+                    'Command': 'stall', 'Confirm': '', 'Who': face['Id']})        # SH-24: the odds and the crew's bonus BEFORE the roll (GM-SH2 #6)
     rigger = holder(state, content, 'rigger')
     if rigger is not None and not run.get('DroneUsed') and run['Status'] == 'active':
         for node_id in system.neighbors(run['System'], run['Position']):
@@ -482,6 +486,13 @@ def street_step(game):
     return None, None
 
 
+def stall_check(state, content, run, face):
+    """The stall's talk check: (parts, dc). ONE place for the button's odds and the roll (SH-24)."""
+    from . import crewlife, story
+    return story.talk_check(state, int(run['System'].get('Tier', 1)),
+                            [(crewlife.bonus(state, content, face['Id'], 'talk'), 'your contacts' if face['You'] else '%s\'s contacts' % face['Name'])])
+
+
 def street_command(state, content, run, verb, args):
     """stall / drone <node> during a run. Returns lines."""
     from . import dice, rng, run as run_module, story, system
@@ -491,8 +502,7 @@ def street_command(state, content, run, verb, args):
             return ['! nobody can stall the desk now (a Face, once a run).']
         run['Stalled'] = True
         roll = rng.randint(1, 20)
-        from . import crewlife
-        parts, dc = story.talk_check(state, int(run['System'].get('Tier', 1)), [(crewlife.bonus(state, content, face['Id'], 'talk'), '%s\'s contacts' % face['Name'])])
+        parts, dc = stall_check(state, content, run, face)
         lines = dice.check_lines('%s stalls the security desk' % ('You' if face['You'] else face['Name']), roll, parts, dc)
         note(run, 'you' if face['You'] else face['Name'], 'a stall (%s)' % ('it worked' if dice.passed(roll, parts, dc) else 'it did not'))
         if dice.passed(roll, parts, dc):

@@ -64,7 +64,7 @@ def register_fonts(data_folder):
 
 
 def dpi_aware():
-    """Real pixels on a scaled Windows screen (owner 09:27: Colton's 1920x1080 at 125%). Call before tk.Tk(). Returns True
+    """Real pixels on a scaled Windows screen (owner 09:27: a 1920x1080 screen at 125%). Call before tk.Tk(). Returns True
     when Windows agreed."""
     if os.name != 'nt':
         return False

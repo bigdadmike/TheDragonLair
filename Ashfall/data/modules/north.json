@@ -235,7 +235,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Kick clear of the drift and swing.",
      "Fight": {
       "Foes": [
        [
@@ -325,7 +325,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Take the coil from it.",
      "Fight": {
       "Foes": [
        [
@@ -467,7 +467,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Break the song.",
      "Fight": {
       "Foes": [
        [
@@ -688,7 +688,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Finish it before dark.",
      "Fight": {
       "Foes": [
        [
@@ -742,7 +742,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Fight the starved pack.",
      "Fight": {
       "Foes": [
        [
@@ -2271,7 +2271,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Turn and face the bear.",
      "Fight": {
       "Foes": [
        [
@@ -3883,7 +3883,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Hold your ground against the warren.",
      "Fight": {
       "Foes": [
        [
@@ -3946,7 +3946,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Get to it before it aims again.",
      "Fight": {
       "Foes": [
        [
@@ -4165,7 +4165,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Climb out swinging.",
      "Fight": {
       "Foes": [
        [
@@ -4462,7 +4462,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Unteach it.",
      "Fight": {
       "Foes": [
        [
@@ -8141,7 +8141,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Do not hum along.",
      "Fight": {
       "Foes": [
        [
@@ -8294,7 +8294,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Then you must too.",
      "Fight": {
       "Foes": [
        [

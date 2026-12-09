@@ -41,7 +41,43 @@ def generate(seed, districts=8):
             out[a]['Links'].append(b); out[b]['Links'].append(a)
     name = r.choice(CITY_NAMES)
     home_rules(out, seed)
-    return {'Name': name, 'Seed': seed, 'Districts': out}
+    return {'Name': name, 'Seed': seed, 'Districts': out, 'Carriers': deal_carriers(seed)}
+
+
+# THE CARRIERS (Gandor RULINGS-H2 s3; card AH-07): Meridian's five corporations (Shakespeare's STORY-AND-LORE-PASS line 19) sit behind the
+# eight powers, dealt by the seed: every Carrier behind at least one power and at most two; at least one power with nobody behind it.
+# Same seed, same deal. No screen lists it: the player learns it from echoes only. Its own dice: the city is the one this seed always made.
+CARRIERS = ['Aurelian', 'Brightwater', 'Halvorsen-Kato', 'Corvid', 'Tessellate']
+GATE_HOLDER = 'the Transit Authority'                   # H2 s3: the Transit Authority always holds the Gate, whoever is behind it
+
+
+def deal_carriers(seed):
+    """{carrier: [power, ...]} with 1 or 2 powers each; at least one power is left with nobody behind it."""
+    r = random.Random('carriers|%s' % seed)
+    powers = list(POWERS)
+    r.shuffle(powers)
+    free = powers[-r.randint(1, 3):]                    # one to three powers nobody stands behind
+    held = [p for p in powers if p not in free]
+    deal = {}
+    for i, c in enumerate(CARRIERS):
+        deal[c] = [held[i % len(held)]]
+    spare = [p for p in held if not any(p in v for v in deal.values())]
+    for c in r.sample(CARRIERS, len(CARRIERS)):         # the powers not dealt yet go to a Carrier with room; then some take a second
+        if spare:
+            deal[c].append(spare.pop())
+        elif r.random() < 0.4:
+            extra = [p for p in held if p not in deal[c]]
+            deal[c].append(r.choice(extra))
+    return deal
+
+
+def behind(city, power):
+    """The Carriers behind a power in this city (for the echoes; never shown as a list)."""
+    return sorted(c for c, ps in (city.get('Carriers') or {}).items() if power in ps)
+
+
+# H2 s2 / build notes step d: with one city there is nothing to cross to; the Gate is a place in the Transit Authority's district.
+GATE_LINE = 'The Gate is here too, behind the Transit Authority\'s shutters: a mark painted on the floor where travellers stand for four seconds. The sign says no crossings, not yet.'
 
 
 HOME_MOODS = ['festive', 'booming', 'curfewed', 'flooded', 'feuding']
@@ -73,12 +109,12 @@ def reachable(city, start=0):
 
 # Shakespeare's arrival lines, one a mood (words-AH1.md 5)
 ARRIVE = {
-    'curfewed': "{district} is under curfew. The shutters are down, the drones are up, and {power}'s patrols want to know why you are not at home.",
+    'curfewed': "{district} is under curfew. The shutters are down, the drones are up, and the patrols of {power} want to know why you are not at home.",
     'festive': "{district} is having a festival. Lanterns, drums, fried everything. Half the district is drunk and the other half is working the crowd.",
     'starving': "{district} is hungry. The stalls are empty and the queues are long, and everyone looks at your bag before they look at your face.",
-    'booming': "{district} is booming. New towers, new money, scaffolding on everything. {power} is hiring, and not asking what you did before.",
+    'booming': "{district} is booming. New towers, new money, scaffolding on everything. {Power} is hiring, and not asking what you did before.",
     'flooded': "{district} is under a hand of water. People wade to work with their shoes round their necks. The lower levels are somebody else's problem now.",
-    'watched': "{district} is watched. A lens on every corner turns to follow you, politely. {power} already knows what you had for breakfast.",
+    'watched': "{district} is watched. A lens on every corner turns to follow you, politely. {Power} already knows what you had for breakfast.",
     'feuding': "{district} is at war with itself. Two colours of paint on every wall, and you are wearing neither. Choose a side of the street.",
     'quiet - too quiet': "{district} is quiet. No hawkers, no music, no kids. A place this size is never quiet by accident.",
 }
@@ -86,4 +122,6 @@ ARRIVE = {
 
 def arrive(d):
     p = d['Power']
-    return ARRIVE[d['Mood']].format(district=d['Name'], power=p[0].upper() + p[1:] if ARRIVE[d['Mood']].startswith('{power}') else p)
+    line = ARRIVE[d['Mood']].format(district=d['Name'], power=p[0].upper() + p[1:] if ARRIVE[d['Mood']].startswith('{power}') else p,
+                                    Power=p[0].upper() + p[1:])          # AH-08: a power that starts a sentence
+    return line + (' ' + GATE_LINE if p == GATE_HOLDER else '')          # AH-07: the Gate, not yet (one city)

@@ -1165,7 +1165,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Meet them on the planks.",
      "Fight": {
       "Foes": [
        [
@@ -1512,7 +1512,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Hold the Hollow gate.",
      "Fight": {
       "Foes": [
        [
@@ -2590,7 +2590,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Drive them out of the feed bins.",
      "Fight": {
       "Foes": [
        [
@@ -2994,7 +2994,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Shake them off the wheels.",
      "Fight": {
       "Foes": [
        [
@@ -3060,7 +3060,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Stop it before it reaches the wagons.",
      "Fight": {
       "Foes": [
        [
@@ -3540,7 +3540,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Cut the wires down.",
      "Fight": {
       "Foes": [
        [
@@ -3703,7 +3703,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Deal with the wrong note.",
      "Fight": {
       "Foes": [
        [
@@ -3935,7 +3935,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Stay on your feet in the middle of it.",
      "Fight": {
       "Foes": [
        [

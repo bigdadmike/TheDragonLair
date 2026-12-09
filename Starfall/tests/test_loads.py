@@ -121,7 +121,7 @@ class InAFight(unittest.TestCase):
             out = go(st, 'fire')
         self.assertEqual(st['Ship']['Canisters'], 9)
         self.assertEqual(st['Fight']['Brace'], 2 + loads.SAND_SOAK)
-        self.assertEqual(sum(1 for l in out if 'turret' in l and ' at ' in l and l.startswith('[ROLL] Cass')), 1, 'the caster does not shoot')
+        self.assertEqual(sum(1 for l in out if 'turret' in l and ' at ' in l and (l.startswith('[ROLL] Cass') or l.startswith('[ROLL] the fire control'))), 1, 'the caster does not shoot')   # STATIONS: Cass at the helm, the guns on fire control
         self.assertFalse(shipfight.orders(st)['sand'], 'one round an order')
 
     def test_no_canisters_no_cloud(self):
@@ -139,9 +139,9 @@ class TheBase(unittest.TestCase):
     def test_a_captain_alone_has_fire_control_at_one(self):
         st = yard()
         st['Ship']['Crew'] = []
-        self.assertEqual(shipfight.gun_rank(st), (1, 'fire control (no crew)'))
+        self.assertEqual(shipfight.gun_rank(st), (1, 'fire control'))   # STATIONS 3: the empty gun station's program
         st = yard()
-        self.assertEqual(shipfight.gun_rank(st)[0], -3, 'with a crew aboard, the best hand fires')
+        self.assertEqual(shipfight.gun_rank(st), (1, 'fire control'), 'STATIONS: an untrained hand (-3) does not take the guns from the Gunnery 1 program')
 
 
 if __name__ == '__main__':

@@ -1,4 +1,4 @@
-# SSGMS Table: notes (v0.4, Gandor, 2026-12-07)
+# SSGMS Table: notes (v0.6, Gandor, 2026-12-07)
 Owner 19:42-19:46: put the suite where everyone can launch it, and let the tools push and pull. Built tonight: the first working pipe.
 
 ## What is here
@@ -37,6 +37,10 @@ Save battlemaps for a VTT gives: each battlemap as a PNG with no tokens, startin
 - A player's code can read the table and write that player's own `pc-<id>.json`. Only the DM code can write `table`, `party`, `tonight` and `night`. The DM's page asks for it the first time it has to.
 - The server now serves only top-level `.html` pages; no `.txt`, no names with a colon, no Windows device names (con, nul, com1...); a silent connection is dropped after 15 seconds; a client that leaves mid-answer no longer prints an error in the DM's window.
 - Opened as a file, the Table page shows the adventure the Journey Forge kept in this browser.
+
+## Seats (v0.5) and the house look (v0.6), 2026-12-08
+- A hero belongs to the device that sat down as that hero. Another device sees "taken" in the list and is refused. The DM's party list has **Free seat** beside a seated hero; a seat also frees itself 12 hours after its last change. This is the page's rule, not the server's: a player's code can still write any `pc-` file by hand.
+- Dark / Light is now the suite's shared switch (key `ssgms_dark`), the same one the Map Forge, Tracker, Journey Forge and Card Forge use.
 
 ## Known limits
 - Saved data belongs to the address. Tools opened from the server address do not see what was saved when the same tool was opened as a file. Move it across once with each tool's Save / Load.

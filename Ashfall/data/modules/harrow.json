@@ -2460,7 +2460,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Fight, and mind the sleepers.",
      "Fight": {
       "Foes": [
        [
@@ -4304,7 +4304,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Clear the road for the wagon.",
      "Fight": {
       "Foes": [
        [
@@ -4640,7 +4640,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Meet them on the stair.",
      "Fight": {
       "Foes": [
        [
@@ -5063,7 +5063,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Run through the sparks, swinging.",
      "Fight": {
       "Foes": [
        [
@@ -5145,7 +5145,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Deal with the thing in the silt.",
      "Fight": {
       "Foes": [
        [
@@ -5600,7 +5600,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Hit the bell before it rings again.",
      "Fight": {
       "Foes": [
        [
@@ -5725,7 +5725,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Stand your ground in the Deep Place.",
      "Fight": {
       "Foes": [
        [
@@ -7675,7 +7675,7 @@
    ],
    "Choices": [
     {
-     "Text": "Fight!",
+     "Text": "Answer him with steel.",
      "Fight": {
       "Foes": [
        [

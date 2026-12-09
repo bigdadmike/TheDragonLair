@@ -52,7 +52,8 @@ class UncleLots(unittest.TestCase):
         pick(self.st, 'Go on')
         self.assertEqual(self.st['Scene']['Id'], 'farm')
         free = trade.free_holds(self.st)
-        self.assertTrue(any(('%s lots free' % game._small(free).capitalize()) in t for t in game.view(self.st)['Text']), game.view(self.st)['Text'])
+        said = ('"Full," she says.' if free == 0 else '%s lots free' % game._small(free).capitalize())     # Shakespeare SF-66 line 1: a full hold says Full
+        self.assertTrue(any(said in t for t in game.view(self.st)['Text']), game.view(self.st)['Text'])
         live = [c['Text'] for c in game.scene(self.st)['Choices'] if game.shows(self.st, c)]
         if free == 0:
             self.assertFalse(any('Fill her' in t for t in live))       # nothing to buy into: only the walk

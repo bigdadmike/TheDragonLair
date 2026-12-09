@@ -84,13 +84,97 @@ def even_foe(state, faction='LL', name=None):
     return e
 
 
+# Gandor 12-08 14:15 STATIONS: one station a body each round; the captain takes ONE; crew roll their own skill and
+# characteristic; a station with nobody at it runs on the ship's automation at DM -2 (the guns on the turret's own fire
+# control program, Gunnery 1: Gandor 16:54 item 4). A move to another station is that body's action for the round.
+STATION_SKILL = (('helm', 'Pilot'), ('guns', 'Gunnery'), ('engineer', 'Engineer'), ('sensors', 'Sensors'))
+STATION_WORD = {'helm': 'the helm', 'guns': 'the guns', 'engineer': 'the engine', 'sensors': 'the sensors'}
+AUTO_NAME = 'the automation'
+
+
+def _auto(skill):
+    return {'Name': 'the fire control' if skill == 'Gunnery' else AUTO_NAME, 'Skills': {skill: -2}, 'Abilities': {a: 7 for a in core.data()['Abilities']}, 'Level': 1, 'Auto': True}
+
+
+def _people(state):
+    """Everyone aboard who can sit a station, as persons: the captain first, then the crew."""
+    return [state['Pc']] + [trade.hand(c) for c in state['Ship']['Crew']]
+
+
+def _score(p, skill):
+    return sum(a for a, _ in core.skill_parts(p, skill))
+
+
+def seats(state):
+    """{station: name or None}, set when the fight starts: each hand to the station of her trade (the best of them if two),
+    the captain to the most useful empty one, anyone left to an empty station she beats the automation at."""
+    f = state.get('Fight') or {}
+    if f.get('Seats'):
+        return f['Seats']
+    pc, crew = state['Pc'], [trade.hand(c) for c in state['Ship']['Crew']]
+    out, used = {}, set()
+    for st, skill in STATION_SKILL:
+        mine = [h for h in crew if skill in h['Skills'] and h['Name'] not in used]
+        if mine:
+            best = max(mine, key=lambda h: _score(h, skill))
+            out[st] = best['Name']
+            used.add(best['Name'])
+    empty = [st for st, _ in STATION_SKILL if st not in out]
+    if empty:
+        sk = dict(STATION_SKILL)
+        trained = [st for st in empty if pc['Skills'].get(sk[st]) is not None]
+        out[(trained or empty)[0]] = pc['Name']
+        used.add(pc['Name'])
+    for h in crew:
+        if h['Name'] in used:
+            continue
+        sk = dict(STATION_SKILL)
+        for st in [x for x, _ in STATION_SKILL if x not in out]:
+            if _score(h, sk[st]) > (1 if st == 'guns' else -2):           # beats what runs the station without her (the guns' fire control is Gunnery 1)
+                out[st] = h['Name']
+                used.add(h['Name'])
+                break
+    for st, _ in STATION_SKILL:
+        out.setdefault(st, None)
+    if state.get('Fight') is not None:
+        f['Seats'] = out
+    return out
+
+
+def at_station(state, station):
+    """The person at a station this round, or the automation (as a person, for the roll)."""
+    sk = dict(STATION_SKILL)[station]
+    f = state.get('Fight') or {}
+    name = seats(state).get(station)
+    if name and f.get('MovingTo') != station:
+        for p in _people(state):
+            if p['Name'] == name:
+                return p
+    return _auto(sk)
+
+
+def move_captain(state, station):
+    """The captain moves to another station: whoever sat there takes her old one. The move is her action this round."""
+    f, me = state['Fight'], state['Pc']['Name']
+    s = seats(state)
+    old = next((k for k, v in s.items() if v == me), None)
+    if old == station:
+        return []
+    other = s.get(station)
+    s[station] = me
+    if old:
+        s[old] = other                                                  # whoever sat there takes her old seat (or it runs on automation)
+    f['MovingTo'] = station
+    return ['%s leaves %s for %s. It takes her the round to get there.' % (me, STATION_WORD.get(old, 'the bridge'), STATION_WORD[station])]
+
+
 def gun_rank(state):
-    """(rank, label) of the hand on the guns: the best at Gunnery; a captain ALONE has the turret's fire control at Gunnery 1
-    (Gandor 16:54 item 4: an automated hand)."""
-    gunner = trade.best(state, 'Gunnery')
+    """(rank, label) of the hand on the guns; an empty gun station fires on the turret's own fire control at Gunnery 1
+    (Gandor 16:54 item 4, kept as the ship's program under STATIONS 3)."""
+    gunner = at_station(state, 'guns')
+    if gunner.get('Auto'):
+        return 1, 'fire control'
     r = core.rank(gunner, 'Gunnery')
-    if not state['Ship']['Crew'] and r < 1:
-        return 1, 'fire control (no crew)'
     return r, 'Gunnery' if r >= 0 else 'untrained Gunnery'
 
 
@@ -127,7 +211,7 @@ def foe(state):
 
 
 def pilot(state):
-    return trade.best(state, 'Pilot')
+    return at_station(state, 'helm')
 
 
 def helm(state):
@@ -229,7 +313,22 @@ LINES = {
 def _say(key, ok=True, **kw):
     t = LINES[key]
     t = t if isinstance(t, str) else t[0 if ok else 1]
-    return t.format(**kw) if t else ''
+    t = t.format(**kw) if t else ''
+    return t[:1].upper() + t[1:]                                        # SF-11: 'the automation' starts a line with a capital
+
+
+def _cap(t):
+    return t[:1].upper() + t[1:]
+
+
+def seat_number(p, station):
+    """SF-11: the number a person (or the automation) brings to a station, as the roll uses it: rank alone at the helm
+    (never below 0) and the guns (the fire control is +1); skill and ability at the engine and the sensors."""
+    if station == 'guns':
+        return 1 if p.get('Auto') else core.rank(p, 'Gunnery')
+    if station == 'helm':
+        return max(0, core.rank(p, 'Pilot'))
+    return _score(p, dict(STATION_SKILL)[station])
 
 
 def orders(state):
@@ -238,11 +337,8 @@ def orders(state):
 
 
 def engineer(state):
-    """Who works the engineer's station: an Engineer aboard, or nobody (G3 v1.2 5's brace rule)."""
-    ship = state['Ship']
-    if any(c['Skill'] == 'Engineer' for c in ship['Crew']) or state['Pc']['Skills'].get('Engineer') is not None:
-        return trade.best(state, 'Engineer')
-    return None
+    """Who works the engineer's station: whoever sits it, or the automation at DM -2 (STATIONS 3)."""
+    return at_station(state, 'engineer')
 
 
 def foe_sys(e, name):
@@ -257,13 +353,14 @@ def stations(state):
     """The screen's line: who is at each station and what each is doing."""
     o, f = orders(state), state['Fight']
     eng = engineer(state)
-    gname = trade.best(state, 'Gunnery')['Name'] if gun_rank(state)[1] != 'fire control (no crew)' else 'the fire control'
+    gname = at_station(state, 'guns')['Name'] if gun_rank(state)[1] != 'fire control' else 'the fire control'
     bits = ['helm %s' % pilot(state)['Name'], 'guns %s (%s)%s' % (gname, loads.words(state['Ship']),
                                                                 (', aiming at her %s' % o['aim']) if o['aim'] else '')]
     if eng:
-        bits.append('engineer %s (%s)' % (eng['Name'], ('damage control on the %s' % systems.TITLE[o['fix']].lower()) if o['fix'] else
-                                          'power to the %s' % o['power']))
-    bits.append('sensors %s%s' % (trade.best(state, 'Sensors')['Name'], (' (%s)' % {'lock': 'lock on', 'jam': 'jamming'}[o['sensors']]) if o['sensors'] else ''))
+        brace = '; bracing the shields, +2 soak a hit' if not eng.get('Auto') and state['Ship']['Soak'] else ''   # SF-16: what a body at the engine gives
+        bits.append('engineer %s (%s%s)' % (eng['Name'], ('damage control on the %s' % systems.TITLE[o['fix']].lower()) if o['fix'] else
+                                            'power to the %s' % o['power'], brace))
+    bits.append('sensors %s%s' % (at_station(state, 'sensors')['Name'], (' (%s)' % {'lock': 'lock on', 'jam': 'jamming'}[o['sensors']]) if o['sensors'] else ''))
     bits.append('captain %s (%s)' % (state['Pc']['Name'], 'Tactics called' if o['tactics'] else 'Tactics used' if f.get('TacticsUsed') else 'Tactics ready'))
     return 'STATIONS: ' + '; '.join(bits) + '.'
 
@@ -273,21 +370,22 @@ def station_options(state, e):
     o, f, ship, out = orders(state), state['Fight'], state['Ship'], []
     eng = engineer(state)
     if eng:
-        for p, why in (('guns', 'as now'), ('shields', '+1 soak this round; the turrets do not fire'), ('drive', '+2 Defence this round; the turrets do not fire')):
+        for p, why in (('guns', 'as now'), ('shields', '+1 soak a round; the turrets do not fire; it stays there until you move it'),
+                       ('drive', '+2 Defence a round; the turrets do not fire; it stays there until you move it')):
             if p != o['power'] or o['fix']:
                 out.append(('Engineer %s: power to the %s. (%s)' % (eng['Name'], p, why), 'set:power:' + p))
         for n in systems.NAMES:
             if systems.level(ship, n) == systems.DAMAGED and not systems.mending(ship, n) and o['fix'] != n:
                 out.append(('Engineer %s: damage control on the %s. (Engineer %d%%)' % (eng['Name'], systems.TITLE[n].lower(), core.odds(eng, 'Engineer', STANDARD)), 'set:fix:' + n))
-    sen = trade.best(state, 'Sensors')
+    sen = at_station(state, 'sensors')
     sm = [(systems.sensors_mod(ship), 'sensors damaged')] if systems.sensors_mod(ship) else []
-    for k, why in (('lock', '+2 to this round\'s shots'), ('jam', 'their guns -2 this round')):
+    for k, why in (('lock', '+2 to our shots; tried again every round until you say stand by'), ('jam', 'their guns -2; every round until you say stand by')):
         if o['sensors'] != k:
             out.append(('Sensors %s: %s. (%s; Sensors %d%%)' % (sen['Name'], 'lock on' if k == 'lock' else 'jam them', why, core.odds(sen, 'Sensors', STANDARD, sm)), 'set:sensors:' + k))
     if o['sensors']:
         out.append(('Sensors %s: stand by.' % sen['Name'], 'set:sensors:none'))
     if systems.turret_mod(ship) is not None:
-        gun = trade.best(state, 'Gunnery')
+        gun = at_station(state, 'guns')
         for a in AIMS:
             if o['aim'] != a and foe_sys(e, a) < 2 and not e['Kind'].startswith('wasp'):
                 out.append(('Gunner %s: aim at her %s. (-4 to hit; a hit takes it a step)' % (gun['Name'], a), 'set:aim:' + a))
@@ -298,6 +396,23 @@ def station_options(state, e):
             loads.SAND_SOAK, ship['Canisters'], '' if ship['Canisters'] == 1 else 's'), 'set:sand'))
     if not f.get('TacticsUsed') and not o['tactics']:
         out.append(('Captain: call it early. (Tactics %d%%, once a fight: the gunners fire twice this round)' % core.odds(state['Pc'], 'Tactics', STANDARD), 'set:tactics'))
+    if not f.get('MovingTo'):                                          # STATIONS 1: the captain may change seats; it is her round
+        me, s = state['Pc']['Name'], seats(state)
+        old = next((k for k, v in s.items() if v == me), None)
+        for st, sk in STATION_SKILL:
+            if s.get(st) != me:
+                who = s.get(st)
+                now = at_station(state, st)
+                bits = 'her %s %+d, %s %+d now' % (sk, seat_number(state['Pc'], st), 'the fire control' if now.get('Auto') and st == 'guns' else now['Name'], seat_number(now, st))
+                if who:
+                    bits += '; %s takes her seat' % who
+                if old == 'helm':                                         # SF-11 BAD 4: leaving the helm says what it costs
+                    nxt = next((p for p in _people(state) if p['Name'] == who), None) or _auto('Pilot')
+                    d0 = my_def(state)
+                    d1 = d0 - helm(state) + seat_number(nxt, 'helm')
+                    if d1 != d0:
+                        bits += '; the helm goes to %s: Defence %d to %d' % (nxt['Name'], d0, d1)
+                out.append(('Captain to %s. (%s; the move is her round there)' % (STATION_WORD[st], bits), 'set:seat:' + st))
     return out
 
 
@@ -312,13 +427,15 @@ def set_order(state, cmd):
         out.append('%s takes a light and goes looking for the %s.' % (engineer(state)['Name'], systems.TITLE[bits[2]].lower()))
     elif bits[1] == 'sensors':
         o['sensors'] = None if bits[2] == 'none' else bits[2]
-        out.append({'lock': 'Sensors: lock on, this round.', 'jam': 'Sensors: jam them, this round.'}.get(o['sensors'], 'Sensors: stand by.'))
+        out.append({'lock': 'Sensors: lock on, and hold it.', 'jam': 'Sensors: jam them, and keep at it.'}.get(o['sensors'], 'Sensors: stand by.'))
     elif bits[1] == 'aim':
         o['aim'] = None if bits[2] == 'none' else bits[2]
         out.append(('Guns: aim at her %s.' % o['aim']) if o['aim'] else 'Guns: fire at her hull.')
     elif bits[1] == 'sand':
         o['sand'] = True
         out.append('Guns: the sandcaster, this round.')
+    elif bits[1] == 'seat' and bits[2] in STATION_WORD and not state['Fight'].get('MovingTo'):
+        out.extend(move_captain(state, bits[2]))
     elif bits[1] == 'tactics' and not state['Fight'].get('TacticsUsed'):
         o['tactics'] = True
         out.append('The captain watches the plot and waits for the moment.')
@@ -359,7 +476,7 @@ def _stations_act(state, e):
         out.append(_say('drive'))
     bonus, jam = [], 0
     if o['sensors']:
-        sen = trade.best(state, 'Sensors')
+        sen = at_station(state, 'sensors')
         sm = [(systems.sensors_mod(ship), 'sensors damaged')] if systems.sensors_mod(ship) else []
         ok, _ = _station_roll(state, sen, 'Sensors', STANDARD, 'lock on' if o['sensors'] == 'lock' else 'jamming', sm)
         out.append(_say(o['sensors'], ok, name=sen['Name'], **kw))
@@ -372,7 +489,7 @@ def _stations_act(state, e):
         f['TacticsUsed'] = True
         o['tactics'] = False
         ok, _ = _station_roll(state, state['Pc'], 'Tactics', STANDARD, 'calling it early')
-        out.append(_say('tactics', ok, name=trade.best(state, 'Gunnery')['Name'], **kw))
+        out.append(_say('tactics', ok, name=at_station(state, 'guns')['Name'], **kw))
         volleys = 2 if ok else 1
     return bonus, jam, volleys
 
@@ -382,7 +499,7 @@ def _called(state, e, aim):
     out = state['Out']
     sysd = e.setdefault('Sys', {})
     sysd[aim] = min(2, sysd.get(aim, 0) + 1)
-    out.append(_say('aimed' if sysd[aim] >= 2 else 'aimed1', True, name=trade.best(state, 'Gunnery')['Name'], foe=e['Ship'], system=aim))
+    out.append(_say('aimed' if sysd[aim] >= 2 else 'aimed1', True, name=at_station(state, 'guns')['Name'], foe=e['Ship'], system=aim))
     if aim == 'shields':
         e.setdefault('Soak0', e['Soak'])
         e['Soak'] = 0 if sysd[aim] >= 2 else e['Soak0'] - e['Soak0'] // 2
@@ -427,7 +544,7 @@ def options(state):
     if f['Band'] == 'long' and not crippled(ship['Hp'], ship['MaxHp']):
         o.append(('Break off for the Long. (Pilot against theirs, %d%% a try; two wins and you are gone; you have %d)' % (run_odds(state, e), f['Run']), 'run'))
     o += station_options(state, e)                        # s21.2: the stations' orders (they do not end the round)
-    o.append(('Strike your colours. (They take the cargo and a tenth of your marks.)', 'yield'))
+    o.append(('Strike your colours. (They take half the cargo and a tenth of your marks.)', 'yield'))      # Gandor 14:51
     return o
 
 
@@ -512,7 +629,7 @@ def act(state, cmd):
         else:
             out.append('They stay right on your tail.')
     # the engineer braces the shield for the round if there is one aboard (G3 v1.2 5)
-    has_eng = any(c['Skill'] == 'Engineer' for c in ship['Crew']) or state['Pc']['Skills'].get('Engineer') is not None
+    has_eng = not engineer(state).get('Auto')                       # STATIONS: a body at the engine braces; the automation does not
     f['Brace'] = 2 if has_eng and ship['Soak'] else 0
     lock, jam, volleys = _stations_act(state, e)             # s21.2: engineer, sensors and the captain act first
     aim = orders(state)['aim']
@@ -525,10 +642,10 @@ def act(state, cmd):
             ship['Canisters'] -= 1
             f['Brace'] += loads.SAND_SOAK
             out.append('%s fires the sandcaster. A cloud of grit spreads between you and the %s, and their shots come in soft.' % (
-                trade.best(state, 'Gunnery')['Name'], e['Ship']))
+                at_station(state, 'guns')['Name'], e['Ship']))
     # the gunners: once per turret
     if firing:
-        gunner = trade.best(state, 'Gunnery')
+        gunner = at_station(state, 'guns')
         grade = fight_rules()['turret_grades'][0]
         tmod = systems.turret_mod(ship)                                # s13.1: damaged -2, down they do not fire
         if tmod is None:
@@ -545,7 +662,7 @@ def act(state, cmd):
                         out.append('The missile rack is empty.')
                     continue
                 ship['Missiles'] -= 1
-                out.append('%s launches. The missile runs out on a long white line.' % gunner['Name'])
+                out.append('%s launches. The missile runs out on a long white line.' % _cap(gunner['Name']))
                 if e['Guns'] and foe_sys(e, 'turrets') < 2 and rng.randint(1, 20) >= loads.SHOT_DOWN:
                     out.append("The %s's gunner finds it. A small bright flower, and nothing." % e['Ship'])
                     continue
@@ -624,7 +741,7 @@ def act(state, cmd):
         out.append(shipmod.says(state, 'Fight', kind, hp=ship['Hp'], max=ship['MaxHp']) or '')
     elif took:
         out.append(shipmod.says(state, 'Fight', 'soaked') or '')
-    if has_eng and not f['Brace'] and ship['Hp'] < ship['MaxHp'] and core.check(state, 'Engineer', 12, 'damage control', who=trade.best(state, 'Engineer')):
+    if not f['Brace'] and ship['Hp'] < ship['MaxHp'] and core.check(state, 'Engineer', 12, 'damage control', who=engineer(state)):
         ship['Hp'] += 1
         out.append('  One hull point patched.')
     # three quiet rounds at long range and a picket or a pirate loses interest (G3 v1.3 10c)
@@ -634,6 +751,7 @@ def act(state, cmd):
         out.append(shipmod.says(state, 'Fight', 'they_ran') or '')
         e['Gone'] = True
         return _end(state, 'stood off')
+    f.pop('MovingTo', None)                                         # STATIONS 1: she is in her new seat from next round
     f['Round'] += 1
 
 
@@ -698,14 +816,30 @@ def _hail(state, e):
 
 
 def _yield(state, e):
+    """Gandor 12-08 14:51 (the Yield table, measured): striking takes HALF the lots, rounded up, from the fullest hold
+    first, and a tenth of the marks. Freight lost is still owed x2. Words: Shakespeare, scribe\\purser-lorne-and-half-a-hold.md."""
     ship, out = state['Ship'], state['Out']
-    took = sum(ship['Cargo'].values())
-    ship['Cargo'] = {}
+    cargo = ship['Cargo']
+    lots = sum(cargo.values())
+    took = (lots + 1) // 2
+    for _ in range(took):                            # one lot at a time from the fullest hold
+        g = max(cargo, key=lambda k: (cargo[k], k))
+        cargo[g] -= 1
+        if cargo[g] <= 0:
+            del cargo[g]
     freight.lose(state)                              # G10 3: freight lost is owed back x2
     cut = max(0, state['Marks']) // 10
     state['Marks'] -= cut
-    out.append('You cut the drive. They come aboard polite and armed, and leave with %d lot%s of cargo and %s from the strongbox.' % (
-        took, '' if took == 1 else 's', core.mk(cut)))
+    if lots:
+        out.append('You cut the drive. They come aboard polite and armed, look at the hold, and take %d lot%s of the %d you were carrying, '
+                   'and %s from the strongbox. The rest they leave. They want you working, and owing, and coming back this way.' % (
+                       took, '' if took == 1 else 's', lots, core.mk(cut)))
+        out.append('%s> Item. %d lot%s, taken under arms. Item. %s, from the strongbox.%s' % (
+            ship['Name'], took, '' if took == 1 else 's', core.mk(cut), ' The log has the rest of the cargo still aboard.' if lots - took else ''))
+    else:
+        out.append('You cut the drive. They come aboard polite and armed, find an empty hold, and leave with %s from the strongbox '
+                   'and a look you will remember.' % core.mk(cut))
+        out.append('%s> Item. %s, from the strongbox.' % (ship['Name'], core.mk(cut)))
     e['Gone'] = True
     _end(state, 'yielded')
 

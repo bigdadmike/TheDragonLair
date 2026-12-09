@@ -552,6 +552,7 @@
   "aldersford": {
    "Kind": "town",
    "Name": "Aldersford",
+   "Picture": "aldersford.png",
    "Rows": [
     "TT..####..####..####..~~",
     "T...#,,#..#,,#..#,,#..~~",

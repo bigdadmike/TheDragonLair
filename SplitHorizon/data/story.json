@@ -241,7 +241,10 @@
     "Effects": {
      "flags": [
       "ignored-mako"
-     ]
+     ],
+     "clocks": {
+      "mako-again": 3
+     }
     }
    }
   ],
@@ -359,7 +362,10 @@
      "flags": [
       "sold-roster"
      ],
-     "humanity": -5
+     "humanity": -5,
+     "clocks": {
+      "roster-again": 3
+     }
     }
    }
   ],
@@ -401,6 +407,66 @@
   "Recap": [
    "Clause nineteen of your cover said what happens if you stop paying.",
    "Brightwater keeps your copy, and may rent it to Tessellate as ICE."
+  ]
+ },
+ {
+  "Id": "a2-saltwire-again",
+  "Act": 2,
+  "Trigger": "clock:mako-again:expired and flag:ignored-mako or flag:ignored-mako and wins:5",
+  "Text": [
+   "SALTWIRE> You said Mako was not your problem. Last night Mako took a job off your board. Same handle. Different hands.",
+   "SALTWIRE> The clinic roster is still at Brightwater 14. My 400 is still on the table.",
+   "sYn3rgy> It became your problem while you were working. Most of them do."
+  ],
+  "Choices": [
+   {
+    "Text": "Agree.",
+    "Next": "",
+    "Effects": {
+     "unlock": "sys-clinic",
+     "flags": [
+      "saltwire-deal"
+     ],
+     "rep": {
+      "commons": 5
+     }
+    }
+   },
+   {
+    "Text": "Decline. Pull it for yourself.",
+    "Next": "",
+    "Effects": {
+     "unlock": "sys-clinic"
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "You let Mako go. Mako came back for one of your jobs, and Saltwire asked again.",
+   "[if flag:saltwire-deal] This time you took the deal."
+  ]
+ },
+ {
+  "Id": "a2-mako-reads",
+  "Act": 2,
+  "Trigger": "clock:roster-again:expired and flag:sold-roster or flag:sold-roster and wins:7",
+  "Text": [
+   "A message on the board with no sender. The handle on it is Mako's.",
+   "MAKO> You sold my file and stopped reading. Clause 19. Read it, and then you will know what you sold.",
+   "sYn3rgy> A dead runner is setting you homework. I would do it."
+  ],
+  "Choices": [
+   {
+    "Text": "Read clause 19.",
+    "Next": "a2-clause",
+    "Effects": {
+     "xp": 20
+    }
+   }
+  ],
+  "Once": true,
+  "Recap": [
+   "You stopped reading. Mako's handle wrote to you, and you read clause 19 after all."
   ]
  },
  {

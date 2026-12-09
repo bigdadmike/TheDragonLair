@@ -24,6 +24,8 @@ import marks  # noqa: E402
 import tiles  # noqa: E402
 
 W, H = 1040, 760
+KEYS_LINE = '1-9 or click   click a joined district to go there   J journal   L a life so far   Esc quit   (in the browser: the Sheet and Journal buttons)'   # the PC's (AH-23)
+WEB_KEYS_LINE = '1-9 or tap   tap a joined district to go there   the Sheet and Journal buttons above   the game saves itself'
 MAP = pygame.Rect(16, 56, 660, 420)
 INK, DIM, BG, PANEL = (222, 226, 236), (130, 140, 160), (10, 10, 18), (20, 20, 34)
 NEON, HOT, GOLD, ROLL = (60, 220, 230), (240, 80, 170), (240, 200, 90), (150, 200, 250)
@@ -102,10 +104,17 @@ class View(object):
                 else:
                     label, val = looks.LAYER_NAMES[r], c['Look'][r]
                 scr.blit(self.font.render(('> ' if on else '   ') + label, True, HOT if on else INK), (470, ry))
+                self.hot.append((pygame.Rect(462, ry - 4, 170, 30), ('look', (i, 0))))      # AH-04: a tap picks the row (on Go: steps off)
                 if val:
-                    scr.blit(self.font.render(('<  %s  >' % val) if on else val, True, HOT if on else INK), (640, ry))
+                    vw = 210
+                    scr.blit(self.font.render('<', True, HOT if on else DIM), (640, ry))
+                    v = self.font.render(val, True, HOT if on else INK)
+                    scr.blit(v, (640 + 22 + (vw - v.get_width()) // 2, ry))
+                    scr.blit(self.font.render('>', True, HOT if on else DIM), (640 + 22 + vw + 8, ry))
+                    self.hot.append((pygame.Rect(632, ry - 4, 22 + vw // 2, 30), ('look', (i, -1))))
+                    self.hot.append((pygame.Rect(654 + vw // 2, ry - 4, vw // 2 + 30, 30), ('look', (i, 1))))
                 ry += 32
-            self.text('Up and Down pick a row   Left and Right change it   Enter on the last row', self.small, DIM, 40, H - 56)
+            self.text('Tap < or > to change a row (or the arrow keys); tap Step off the train when you are ready', self.small, DIM, 40, H - 56)
             self.text('Pictures: %d in the portraits folder. Drop in any picture of your own (png or jpg) and it is offered here.' % len(looks.portraits()), self.small, DIM, 40, H - 34)
             return
         self.draw_sheet()
@@ -117,7 +126,9 @@ class View(object):
         y += 16
         if c['Step'] == 'name':
             self.text('> ' + self.typed + ('_' if (self.t // 15) % 2 else ''), self.big, HOT, 40, y)
-            self.text('Type it, then Enter.', self.small, DIM, 40, H - 34)
+            if self.typed.strip():
+                self.button('That is my name', 40, y + 48, ('name', 'ok'))
+            self.text('Type it, then Enter (or tap the button).', self.small, DIM, 40, H - 34)
             return
         self.sel = min(self.sel, max(0, len(opts) - 1))
         for i, (t, cmd) in enumerate(opts):
@@ -173,7 +184,7 @@ class View(object):
             lines = lines[-(room - 1):]
         for l in lines:
             yy = self.text(l, self.small, INK, 100, yy, W - 210)
-        self.text('L or Esc closes', self.small, DIM, 100, H - 96)
+        self.text('L or Esc closes it (in the browser: the Sheet button)', self.small, DIM, 100, H - 96)
 
     def setup_key(self, ev):
         c = self.c
@@ -342,7 +353,7 @@ class View(object):
                 y += step
             if cmd != 'no':
                 self.hot.append((r, ('cmd', cmd)))
-        self.text('1-9 or click   click a joined district to go there   J journal   L a life so far   Esc quit', self.small, DIM, 16, H - 17)
+        self.text(KEYS_LINE, self.small, DIM, 16, H - 17)          # AH-23: the browser copy sets its own (web/main.py)
         if self.journal_open:
             s = pygame.Surface((W - 160, H - 140), pygame.SRCALPHA)
             s.fill((8, 8, 16, 240))
@@ -352,18 +363,23 @@ class View(object):
             yy = 126
             for e in st['Journal'][-22:]:
                 yy = self.text(e, self.small, INK, 100, yy, W - 210)
+            self.text('J or Esc closes it (in the browser: the Journal button)', self.small, DIM, 100, H - 96)
         if self.life_open:
             self.draw_life()
         if self.ask:
             ck = self.ask['Check']
-            s = pygame.Surface((W - 300, 150), pygame.SRCALPHA)
+            s = pygame.Surface((W - 300, 260), pygame.SRCALPHA)
             s.fill((8, 8, 16, 255))
             scr.blit(s, (150, 240))
-            pygame.draw.rect(scr, HOT, (150, 240, W - 300, 150), 2)
+            pygame.draw.rect(scr, HOT, (150, 240, W - 300, 260), 2)
             self.text('YOUR ROLL', self.big, HOT, 170, 252)
             self.text('%s, %s: d20 %s against DC %d.' % (ck['Who'], ck['What'], dice.bonus_text(ck['Parts']), ck['Dc']), self.font, INK, 170, 292)
-            self.text('Roll a d20, type what it shows, Enter:  %s%s' % (self.typed, '_' if (self.t // 15) % 2 else ''), self.font, GOLD, 170, 322)
+            self.text('Roll a d20 and tap what it shows (or type it, Enter):  %s%s' % (self.typed, '_' if (self.t // 15) % 2 else ''), self.font, GOLD, 170, 322)
             self.text('Enter with nothing typed and the game rolls this one.', self.small, DIM, 170, 354)
+            for n in range(1, 21):                               # AH-04: tap what the die shows
+                bx, by = 170 + ((n - 1) % 10) * 52, 384 + ((n - 1) // 10) * 40
+                self.button(str(n), bx, by, ('die', n), w=44)
+            self.button('Let the game roll', 170, 464, ('die', 0))
 
     def do(self, cmd):
         st = self.st
@@ -399,10 +415,7 @@ class View(object):
             return True
         if self.ask:
             if ev.key == pygame.K_RETURN:
-                if self.typed.isdigit() and 1 <= int(self.typed) <= 20:
-                    self.st['Own'].append(int(self.typed))
-                cmd, self.ask, self.typed = self.ask['Cmd'], None, ''
-                self.msgs += game.command(self.st, cmd)
+                self.answer_die(int(self.typed) if self.typed.isdigit() else 0)
             elif ev.key == pygame.K_BACKSPACE:
                 self.typed = self.typed[:-1]
             elif ev.unicode and ev.unicode.isdigit() and len(self.typed) < 2:
@@ -418,17 +431,51 @@ class View(object):
                 self.do(o[ev.key - pygame.K_1][1])
         return True
 
+    def answer_die(self, n):
+        """The player's own d20 (typed or tapped); 0 or out of range: the game rolls it."""
+        if 1 <= n <= 20:
+            self.st['Own'].append(n)
+        cmd, self.ask, self.typed = self.ask['Cmd'], None, ''
+        self.msgs += game.command(self.st, cmd)
+
+    def button(self, label, x, y, what, w=None):
+        """A drawn button that a click or a tap presses (AH-04: nothing is keyboard-only)."""
+        f = self.font
+        w = w or f.size(label)[0] + 24
+        r = pygame.Rect(x, y, w, 32)
+        hover = r.collidepoint(pygame.mouse.get_pos())
+        pygame.draw.rect(self.screen, (40, 34, 70) if hover else PANEL, r)
+        pygame.draw.rect(self.screen, HOT, r, 1)
+        t = f.render(label, True, INK)
+        self.screen.blit(t, (x + (w - t.get_width()) // 2, y + (32 - t.get_height()) // 2))
+        self.hot.append((r, what if isinstance(what, tuple) else ('cmd', what)))
+        return r
+
     def click(self, pos):
-        if self.ask or self.journal_open or self.life_open:
+        hit = next((what for r, what in reversed(self.hot) if r.collidepoint(pos)), None)
+        if self.ask:                                  # AH-04: only the die buttons answer while the roll box is up
+            if hit and hit[0] == 'die':
+                self.answer_die(hit[1])
             return
-        for r, (kind, what) in reversed(self.hot):
-            if r.collidepoint(pos):
-                if kind == 'cmd':
-                    self.do(what)
-                else:
-                    self.sel = what
-                    self.setup_pick()
-                return
+        if self.journal_open or self.life_open:       # clicks wait while a page is open (test_life); its own key or button closes it
+            return
+        if not hit:
+            return
+        kind, what = hit
+        if kind == 'cmd':
+            self.do(what)
+        elif kind == 'look':
+            row, step = what
+            self.row = row
+            if step:
+                self.setup_key(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_LEFT if step < 0 else pygame.K_RIGHT, unicode=''))
+            elif self.look_rows()[row] == 'Go':
+                self.begin()
+        elif kind == 'name':
+            self.setup_key(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, unicode=''))
+        elif kind == 'opt':
+            self.sel = what
+            self.setup_pick()
 
 
 def main():

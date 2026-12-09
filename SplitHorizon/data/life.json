@@ -154,7 +154,7 @@
    {
     "Id": "hk-analyst",
     "Name": "Security analyst, Halvorsen-Kato",
-    "Pay": 340,
+    "Pay": 300,
     "Shifts": 10,
     "Degree": "deck-cert",
     "Clothes": "corp"

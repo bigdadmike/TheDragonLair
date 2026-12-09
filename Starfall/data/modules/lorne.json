@@ -1,0 +1,61 @@
+{
+ "Id": "lorne",
+ "Title": "Purser Lorne",
+ "_about": "Gandor 14:54 (the mate leads to Purser Lorne); words Shakespeare 12-08 scribe\\purser-lorne-and-half-a-hold.md. Doc SF-05.",
+ "Scenes": {
+  "lorne-1": {
+   "Text": [
+    "The chandler's sells rope and paint and nothing anybody needs any more, and over it, up a stair that leans, there is one room with a bed and a stove and a man of ninety in a Home Fleet cardigan with the elbows out. Purser Lorne does not get up. He looks at you, and at the bottle in your hand if you brought one, and at the {ship}'s name on your pass.",
+    "\"The {ship},\" he says. \"Sit down. I know that name. I kept her pay.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"Somebody corrected her charts by hand. A mate, forty-one years ago.\"",
+     "Goto": "lorne-2"
+    },
+    {
+     "Text": "\"I came about pay.\"",
+     "Goto": "lorne-2",
+     "If": {
+      "flag": "creation-lorne-contact"
+     }
+    }
+   ]
+  },
+  "lorne-2": {
+   "Text": [
+    "He is quiet a long time. The stove ticks.",
+    "\"He was a mate on a Home Fleet packet when I was a purser on another. We drank in the same places. He drew charts in the margins of everything: menus, pay slips, the backs of letters. He said the Charter's charts were wrong past the Tail and he could prove it. Nobody listened. Pursers listen. It is the job.\"",
+    "\"He shipped out forty-one years ago on a Home Fleet hull with a crew of nine and a sealed order. She never came back. I kept her book open. I still do. You do not keep a book open for the dead.\"",
+    "He looks at you, and it is a long look.",
+    "\"His name is in my book. I will not say it to you in this room. Names have ears out here. But I will tell you this, Captain, because you are the first person in forty-one years to ask about the charts and not the pay: listen for her. Not on the news. On the old bands. A Home Fleet call sign, where no Home Fleet ship has any business being.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"Why would a lost ship still be calling?\"",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "\"Ask yourself who the book is open for,\" says Purser Lorne, and closes his eyes, and the visit is over."
+      ],
+      "flag": [
+       "heard-mate"
+      ]
+     }
+    },
+    {
+     "Text": "\"Thank you. I will listen.\"",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "\"Do,\" he says. \"I am too old to hear it now. It used to keep me up.\""
+      ],
+      "flag": [
+       "heard-mate"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

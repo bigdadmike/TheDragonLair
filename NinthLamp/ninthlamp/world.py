@@ -33,6 +33,10 @@ class World(object):
         self.data = json.loads(_load('%s-map.json' % chapter))
         self.scenes = script.parse(_load('%s-the-ninth-lamp.md' % chapter), chapter)
         self.talk_data = json.loads(_load('%s-talk.json' % chapter)).get('People', {})
+        try:                                                    # NL-03 (Gandor 18:19 s4): which checks write a Life line, Shakespeare's words
+            self.life_checks = json.loads(_load('life-lines-%s.json' % chapter)).get('Checks', {})
+        except (IOError, OSError, ValueError):
+            self.life_checks = {}
         self._add_lamp_house()                                  # NL 0.4.0 (Gandor K10, Dexter's rooms, Shakespeare's scenes)
         rng.init(seed if seed is not None else 1202)
         self.party = heroes or party.ready_party(1)            # NL 0.3.0: the four the player made, or the ready party
@@ -623,16 +627,21 @@ class World(object):
                 if ok:
                     self.flags.append('boy-found')
                 elif not ck['Failure']:
-                    ck = dict(ck, Failure='Dust, a chest, a made bed. Nothing moves.')        # [Doc's words: Shakespeare to replace]
+                    ck = dict(ck, Failure='Dust, a chest, a bed made tight enough to bounce a coin on. Nothing moves. Nothing breathes, that you can hear.')   # Shakespeare, NL-03
             bits = ' '.join('%+d %s' % (a, w) for a, w in parts)
             used = ck['Skill']
             if ' or ' in used:                       # K10 s6: a roll that offers two skills names the one used
                 used = max((k.strip() for k in used.split(' or ')), key=lambda k: sum(a for a, _ in self.best(k)[1]))
             out.append('[ROLL] %s, %s: d20 %d %s = %d vs DC %d. %s' % (h['Name'], used, roll, bits, total, ck['Dc'], 'SUCCESS' if ok else 'FAILED'))
             what = re.sub(r'^\((With FLAG [a-z-]+|Once found)\)\s*', '', self.words(r['Text'])).rstrip('.')
-            mattered = sid0[-4:] in ('s09a', 's09b', 's09c', 's09d') or bool(ck['SuccessDo'] or ck['FailureDo'] or o['Fight'])
-            if mattered:                             # Gandor 12-07 18:19 s4: a check that mattered, passed or failed; never a routine one
-                self.life(h['Name'], ('%s: did it, by %s (%d against %d).' if ok else '%s: tried, and could not (%s, %d against %d). Tried anyway.') % (what[:70], used, total, ck['Dc']))
+            ruled = self.life_checks.get(sid0)
+            if ruled is not None:                    # NL-03: a ruled scene writes only its Life pair; no pair, no line; no numbers
+                pair = next((c['Life'] for c in ruled if c.get('Reply') == r['Text']), None)
+                line = pair[0 if ok else 1] if pair else None
+                if line:
+                    self.life(h['Name'], self.words(line))
+            elif sid0[-4:] in ('s09a', 's09b', 's09c', 's09d') or bool(ck['SuccessDo'] or ck['FailureDo'] or o['Fight']):
+                self.life(h['Name'], ('%s: did it, by %s.' if ok else '%s: tried, and could not.') % (what[:70], used))   # a scene with no ruled lines yet: still no numbers
             if sid0[-4:] in ('s09a', 's09b', 's09c', 's09d'):        # K10 s6: one try a check in a place scene
                 self.flags.append('tried=%s#%d=%s' % (sid0, vis[i], h['Name']))
             said = ck['Success'] if ok else ck['Failure']
@@ -808,12 +817,38 @@ class World(object):
             return [self.BELLAMY, '(The lamp house is the door at the north-east corner of the green. Or walk onto the green.)']
         if nxt == 'end':
             self.over = True
-            return ['END OF CHAPTER 1.']
+            n = int(self.chapter[2:]) if self.chapter[2:].isdigit() else 1
+            out = ['END OF CHAPTER %d.' % n]
+            if self.next_chapter_id():
+                out.append('(Enter, or a click: on to chapter %d.)' % (n + 1))      # NL-43: the road goes on
+            return out
         if nxt and nxt in self.scenes and (nxt not in self.triggered() or nxt in self.played):
             return self.scene_start(nxt)
         if nxt and nxt in self.triggered():
             return ['(%s)' % self._where_next(nxt)]
         return []
+
+    CARRY_FLAGS = ('ninth-lit', 'river-road-lead', 'receiver-face')      # NL-43: what chapter 1 hands chapter 2 (the interlude's FACTs; K12 s4)
+
+    def next_chapter_id(self):
+        """'ch02' after 'ch01', if that chapter's files are in the story folder (NL-43)."""
+        if not self.chapter[2:].isdigit():
+            return None
+        nid = 'ch%02d' % (int(self.chapter[2:]) + 1)
+        ok = all(os.path.exists(os.path.join(STORY, f % nid)) for f in ('%s-map.json', '%s-the-ninth-lamp.md', '%s-talk.json'))
+        return nid if ok else None
+
+    def next_chapter(self):
+        """The same company, journal, flags and things, into the next chapter (NL-43)."""
+        nid = self.next_chapter_id()
+        if not nid:
+            return None
+        nw = World(chapter=nid, heroes=self.party, style=self.style, own_dice=self.own_dice)
+        nw.journal = self.journal
+        nw.flags += [f for f in self.flags if not f.startswith('seen=') and f not in nw.flags]
+        nw.items += [i for i in self.items if i not in nw.items]
+        nw._light_cache = {}
+        return nw
 
     def _where_next(self, sid):
         for m in self.data['Maps'].values():

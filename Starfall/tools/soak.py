@@ -6,6 +6,9 @@ import sys
 from starfall import game, sector, trade
 
 
+LETTERS = False                                         # SF-22: True = trader and merc take the paid letters (tools.soak ... letters)
+
+
 def pick(state, view, bot, R):
     opts = view['Options']
     cmds = [o['Cmd'] for o in opts]
@@ -56,7 +59,7 @@ def pick(state, view, bot, R):
     if step['Port'] != [state['At'], state['Day']]:
         step.update({'Port': [state['At'], state['Day']], 'Done': []})
     done = step['Done']
-    if 'yard' not in done:
+    if 'yard' not in done and here['Pattern']:                     # SF-23 (Gandor): no yard at a world with no port (the letter's road can pass one)
         if sub != 'yard':
             return 'sub:yard' if not sub else 'sub:'
         for c in ('repair', 'fuel', 'skim', 'advance'):
@@ -94,9 +97,18 @@ def pick(state, view, bot, R):
             return 'sub:hall' if not sub else 'sub:'
     if sub.startswith('job:'):
         return 'sign:' + sub[4:] if not state.get('Job') else 'sub:'
+    # SF-22 (Gandor): the story's paid letters (GM-E6). With LETTERS set (the default), trader and merc take one when offered and
+    # steer for it like a commission; soak.LETTERS = False measures the old bots.
+    if LETTERS and bot != 'random' and not state.get('Letter') and 'letter' not in done:
+        lt = [c for c in cmds if c.startswith('letter:')]
+        if lt:
+            done.append('letter')
+            return lt[0]
     # choose where to go, then buy for it
     reach = sector.reach(state, ship['Span'])
     t = state.get('Job')
+    if LETTERS and state.get('Letter') and not t:
+        t = {'Target': state['Letter']['To']}
     best, plan = None, None
     pot = potential(state)
     top = max(pot, key=pot.get)
@@ -122,6 +134,8 @@ def pick(state, view, bot, R):
             score += 100000
         elif t:
             score -= 400 * sector.distance(state, i, t['Target'])
+        if LETTERS and state.get('Letter') and not state.get('Job'):       # SF-22: a letter in hand outweighs the loop: there and back
+            score -= 5000 * sector.distance(state, i, state['Letter']['To'])
         if best is None or score > best[0]:
             best, plan = (score, i), (good, lots)
     if ship['Fuel'] < 1 or best is None:
@@ -176,6 +190,8 @@ def play(seed, turns, bot):
 
 
 def main():
+    global LETTERS
+    LETTERS = 'letters' in sys.argv                     # SF-22: python -m tools.soak 20 600 trader letters
     games = int(sys.argv[1]) if len(sys.argv) > 1 else 50
     turns = int(sys.argv[2]) if len(sys.argv) > 2 else 600
     for bot in ([sys.argv[3]] if len(sys.argv) > 3 else ['random', 'trader', 'merc']):

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SSGMS Table</title><!-- v0.4 -->
+<title>SSGMS Table</title><!-- v0.6 -->
 <style>
 :root{--bg:#f3e9d2;--card:#fffaf0;--ink:#2a1d12;--mut:#6d5a45;--line:#cdb48a;--acc:#8a1c12;--ok:#2f6a4f;--dk:#2a1d12;--dki:#f3e9d2;--bad:#a3271b}
 body.dark{--bg:#16120e;--card:#211b15;--ink:#eee3cc;--mut:#b7a68c;--line:#4a3c2b;--acc:#e0a13a;--ok:#5fae87;--dk:#0e0b08;--bad:#e2685b}
@@ -40,7 +40,7 @@ body.screen main{max-width:1500px}body.screen .clock .n{font-size:140px}body.scr
 </style></head><body>
 <header><h1>SSGMS Table</h1><span id="st">not connected</span><span class="sp"></span>
 <button data-role="dm">DM</button><button data-role="player">Player</button><button data-role="screen">Table screen</button>
-<button id="thm">Dark</button><a href="SSGMS_Start.html">Start Hub</a></header>
+<button id="thm">Dark / Light</button><a href="SSGMS_Start.html">Start Hub</a></header>
 <main id="main"></main>
 <script>
 "use strict";
@@ -86,6 +86,7 @@ async function pull(){if(SSGMSLink.mode()==='none'||needCode)return;
   for(var k in l){if(seen[k]===l[k])continue;var v=await SSGMSLink.get(k);if(v==null)continue;seen[k]=l[k];ch=true;
    if(k==='table')T.table=v;else if(k==='party')T.party=v;else if(k==='tonight')T.tonight=v;else if(k.indexOf('pc-')===0)T.pcs[k]=v}
   if(err){err='';ch=true}
+  if(me&&takenBy(me)){me='';LS.set('ssgms_table_me','');err='Your hero is now being played on another device.';ch=true}
   if(ch)render()}catch(e){if(e.code===403){needCode=true;codeMsg='That is not the table code.';SSGMSLink.setCode('');render()}else if(e.code===429){needCode=true;codeMsg='Too many wrong codes from this device. Wait five minutes.';render()}else if(!err){err='The table cannot be reached.';render()}}}
 async function push(name,obj){obj.at=now();try{await SSGMSLink.put(name,obj);err='';seen[name]=-1}catch(e){if(e.dm){var c=prompt('The DM code (six digits, in the window that opened the table):','');if(c&&c.trim()){SSGMSLink.setCode(c.trim());return push(name,obj)}err='Only the DM can change that: nothing was sent.';render();return}if(e.code===403||e.code===429){needCode=true;codeMsg=e.code===429?'Too many wrong codes from this device. Wait five minutes.':'That is not the table code.';SSGMSLink.setCode('')}else err='Could not send to the table.';render()}}
 /* ---------- DM actions */
@@ -102,8 +103,13 @@ function publishParty(){var s=LS.get('ssgms-party-tracker-v1',null);if(s&&s.char
  f.onload=function(){setTimeout(function(){try{var D=f.contentWindow.DATA;if(D&&D.chars){done=true;var copy=JSON.parse(JSON.stringify(D));f.remove();partyFrom(copy)}else fail()}catch(e){fail()}},400)};
  setTimeout(fail,6000);document.body.appendChild(f)}
 /* ---------- player actions */
+var SEAT=LS.get('ssgms_table_seat','');if(!SEAT){SEAT=Math.random().toString(36).slice(2,10)+Date.now().toString(36);LS.set('ssgms_table_seat',SEAT)}
+var SEAT_HOURS=12;
+/* a hero's file belongs to the device that sat down as that hero. Another device is refused until the DM frees the seat or 12 hours pass. */
+function takenBy(id){var o=T.pcs[pcFile(id)];return !!(o&&o.seat&&o.seat!==SEAT&&o.at&&now()-o.at<SEAT_HOURS*3600000)}
+function freeSeat(id){var f=pcFile(id),o=T.pcs[f];if(!o)return;o.seat='';push(f,o);render()}
 function myState(){var c=myChar();if(!c)return null;var f=pcFile(c.id);if(!T.pcs[f])T.pcs[f]={id:c.id,name:c.name,hp:c.hp,max:c.max,rolls:[]};return T.pcs[f]}
-function sendMe(){var s=myState();if(s)push(pcFile(s.id),s)}
+function sendMe(){var s=myState();if(!s)return;if(takenBy(s.id)){me='';LS.set('ssgms_table_me','');err=s.name+' is being played on another device. Nothing was sent.';render();return}s.seat=SEAT;push(pcFile(s.id),s)}
 function hpBy(k){var s=myState();if(!s)return;s.hp=Math.max(0,Math.min(s.max,s.hp+k));sendMe();render()}
 function rollExpr(txt,crit){var m=/^[\s\dd+\-]+/i.exec(txt||''),ex=(m?m[0]:'').replace(/\s+/g,''),kind=(txt||'').slice(m?m[0].length:0).trim(),re=/([+-]?)(\d+)d(\d+)|([+-]?)(\d+)/gi,t,total=0,parts=[];
  while((t=re.exec(ex))){if(t[2]){var n=Number(t[2])*(crit?2:1),sides=Number(t[3]),rs=[];for(var i=0;i<n;i++)rs.push(d(sides));var sum=rs.reduce(function(a,b){return a+b},0);total+=(t[1]==='-'?-1:1)*sum;parts.push((t[1]==='-'?'-':parts.length?'+':'')+n+'d'+sides+' ['+rs.join(', ')+']')}else{var v=Number(t[5]);total+=(t[4]==='-'?-1:1)*v;parts.push((t[4]==='-'?'-':'+')+v)}}
@@ -139,10 +145,10 @@ function vClock(dm){var t=T.table,c=t&&t.clock,h='<div class="card'+(dm?' c8':''
  if(dm)h+='<div class="row" style="margin-top:10px"><div><span class="lbl">What happened this turn (goes on the table\'s log)</span><input id="ck-line" placeholder="Torin clears the cart. Nine people cross."></div><button class="go" data-a="ck-next"'+(over?' disabled':'')+'>Next turn</button><button data-a="ck-back">Back</button><button data-a="ck-end">End</button></div>';
  if(t.lines&&t.lines.length){h+='<ul class="lines">'+t.lines.slice(0,dm?40:6).map(function(l){return'<li><b>Turn '+l.turn+'.</b> '+esc(l.text)+'</li>'}).join('')+'</ul>'}
  return h+'</div>'}
-function pcsNow(){var cs=(T.party&&T.party.chars)||[];return cs.map(function(c){var s=T.pcs[pcFile(c.id)];return{c:c,hp:s?s.hp:c.hp,max:s?s.max:c.max,last:s&&s.last,rolls:(s&&s.rolls)||[],live:!!s}})}
+function pcsNow(){var cs=(T.party&&T.party.chars)||[];return cs.map(function(c){var s=T.pcs[pcFile(c.id)];return{c:c,hp:s?s.hp:c.hp,max:s?s.max:c.max,last:s&&s.last,rolls:(s&&s.rolls)||[],live:!!s,seated:!!(s&&s.seat)}})}
 function vParty(cls){var ps=pcsNow(),h='<div class="card '+(cls||'')+'"><h2>The party</h2>';
  if(!ps.length)return h+'<p class="mut">'+(role==='dm'?'Nobody yet. Press "Publish the party" below.':'The DM has not published the party yet.')+'</p></div>';
- ps.forEach(function(p){var f=p.max?Math.round(100*p.hp/p.max):0;h+='<div class="pc"><span class="nm">'+esc(p.c.name)+' <span class="mut">'+esc((p.c.cls||'')+' '+(p.c.level||''))+(p.live?'':' · not at the table yet')+'</span></span><span class="hp">'+p.hp+' / '+p.max+'</span><div class="bar"><i class="'+(f<=50?'low':'')+'" style="width:'+f+'%"></i></div>'+(p.last?'<span class="lr">'+rollTxt(p.last)+' <span>· '+hhmm(p.last.at)+'</span></span>':'')+'</div>'});
+ ps.forEach(function(p){var f=p.max?Math.round(100*p.hp/p.max):0;h+='<div class="pc"><span class="nm">'+esc(p.c.name)+' <span class="mut">'+esc((p.c.cls||'')+' '+(p.c.level||''))+(p.live?'':' · not at the table yet')+'</span>'+(role==='dm'&&p.seated?' <button class="sm" data-a="free" data-k="'+esc(p.c.id)+'">Free seat</button>':'')+'</span><span class="hp">'+p.hp+' / '+p.max+'</span><div class="bar"><i class="'+(f<=50?'low':'')+'" style="width:'+f+'%"></i></div>'+(p.last?'<span class="lr">'+rollTxt(p.last)+' <span>· '+hhmm(p.last.at)+'</span></span>':'')+'</div>'});
  return h+'</div>'}
 function vFeed(cls,n){var all=[];pcsNow().forEach(function(p){p.rolls.forEach(function(r){all.push({n:p.c.name.split(' ')[0],r:r})})});all.sort(function(a,b){return b.r.at-a.r.at});
  return'<div class="card '+(cls||'')+'"><h2>Rolls at the table</h2><div class="feed">'+(all.length?all.slice(0,n||14).map(function(x){return'<div><b>'+esc(x.n)+'</b> · '+rollTxt(x.r)+' <span class="mut">· '+hhmm(x.r.at)+'</span></div>'}).join(''):'<p class="mut">No rolls yet. They appear here as the players make them.</p>')+'</div></div>'}
@@ -172,7 +178,7 @@ function vPlayer(){var cs=(T.party&&T.party.chars)||[],c=myChar(),h='',cl=openCa
  if(hp)h+='<div class="card" style="border-color:var(--ok)"><b>'+esc(hp.name.split(' ')[0])+' is helping you.</b> <span class="mut">Your next roll is made with advantage.</span></div>';
  h+='<div class="card c6"><h2>Who are you</h2>';
  if(!cs.length)h+='<p class="mut">Waiting for the DM to publish the party.</p>';
- else h+='<select id="me"><option value="">(pick your hero)</option>'+cs.map(function(x){return'<option value="'+esc(x.id)+'"'+(x.id===me?' selected':'')+'>'+esc(x.name+' ('+x.cls+' '+x.level+')')+'</option>'}).join('')+'</select>';
+ else h+='<select id="me"><option value="">(pick your hero)</option>'+cs.map(function(x){return'<option value="'+esc(x.id)+'"'+(x.id===me?' selected':'')+'>'+esc(x.name+' ('+x.cls+' '+x.level+')'+(takenBy(x.id)?' - taken':''))+'</option>'}).join('')+'</select>';
  if(c){var s=myState();h+='<div class="row" style="margin-top:12px;align-items:center"><div><span class="lbl">Hit points</span><span class="big">'+s.hp+'</span> <span class="mut">of '+s.max+' · AC '+c.ac+'</span></div><button data-a="hp" data-k="-5">-5</button><button data-a="hp" data-k="-1">-1</button><button data-a="hp" data-k="1">+1</button><button data-a="hp" data-k="5">+5</button></div>';
   h+='<div style="margin-top:12px">'+(s.last?'<span class="lbl">Your last roll</span><div style="font-size:22px">'+rollTxt(s.last)+'</div>':'<span class="mut">Tap a skill to roll it. The DM sees it as you do.</span>')+'</div>';
   var others=cs.filter(function(x){return x.id!==c.id});h+='<div style="margin-top:12px"><span class="lbl">Help an ally (their next roll has advantage)</span><select id="help"><option value="">(nobody)</option>'+others.map(function(x){return'<option value="'+esc(x.id)+'"'+(s.help&&s.help.to===x.id?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select></div>'}
@@ -194,18 +200,18 @@ function render(){document.body.classList.toggle('screen',role==='screen');
  if(foc){var f=document.getElementById(foc);if(f&&(f.tagName==='INPUT'||f.tagName==='TEXTAREA')){f.focus();try{f.setSelectionRange(f.value.length,f.value.length)}catch(e){}}}}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  if(b.dataset.role){role=b.dataset.role;LS.set('ssgms_table_role',role);render();return}
- if(b.id==='thm'){document.body.classList.toggle('dark');LS.set('ssgms_table_dark',document.body.classList.contains('dark'));return}
+ if(b.id==='thm'){var dk=document.body.classList.toggle('dark');try{localStorage.setItem('ssgms_dark',dk?'1':'0')}catch(x){}return}
  var a=b.dataset.a;if(!a)return;
  if(a==='tc-go'){var v=($('#tc').value||'').trim();if(v){SSGMSLink.setCode(v);needCode=false;codeMsg='';seen={};render();pull()}return}
  if(a==='ck-start')clockStart();else if(a==='ck-next')clockStep(1);else if(a==='ck-back')clockStep(-1);else if(a==='ck-end')clockEnd();
- else if(a==='pub')publishParty();else if(a==='hp')hpBy(Number(b.dataset.k));else if(a==='adv'){adv=b.dataset.k;render()}
+ else if(a==='pub')publishParty();else if(a==='free')freeSeat(b.dataset.k);else if(a==='hp')hpBy(Number(b.dataset.k));else if(a==='adv'){adv=b.dataset.k;render()}
  else if(a==='roll')rollIt(b.dataset.kind,b.dataset.n,b.dataset.call?Number(b.dataset.call):0);
  else if(a==='atk')rollAtk(Number(b.dataset.i));else if(a==='cl-start')callStart();else if(a==='cl-end')callEnd();
  else if(a==='nt-send')nightSend();else if(a==='nt-copy'){var tx=$('#nt-text').value;if(navigator.clipboard)navigator.clipboard.writeText(tx).then(function(){nightMsg='Copied.';render()},function(){});}
  else if(a==='folder'){SSGMSLink.connectFolder().then(function(){err='';seen={};pull();render()}).catch(function(x){if(x&&x.name==='AbortError')return;err=x.message||'Could not open the folder.';render()})}});
-document.addEventListener('change',function(e){if(e.target.id==='help'){setHelp(e.target.value);return}if(e.target.id==='me'){me=e.target.value;LS.set('ssgms_table_me',me);render();if(me)sendMe()}});
+document.addEventListener('change',function(e){if(e.target.id==='help'){setHelp(e.target.value);return}if(e.target.id==='me'){var want=e.target.value;if(want&&takenBy(want)){var wc=(T.party.chars||[]).find(function(x){return x.id===want});err=(wc?wc.name:'That hero')+' is being played on another device. Ask the DM to free the seat.';e.target.value=me;render();return}err='';me=want;LS.set('ssgms_table_me',me);render();if(me)sendMe()}});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='ck-line'){clockStep(1)}if(e.key==='Enter'&&e.target.id==='tc'){var b=document.querySelector('[data-a=tc-go]');if(b)b.click()}});
-if(LS.get('ssgms_table_dark',false))document.body.classList.add('dark');
+try{if(localStorage.getItem('ssgms_dark')==='1')document.body.classList.add('dark')}catch(x){}
 if(!T.tonight){var kept=LS.get('ssgms_tonight',null);if(kept&&kept.title)T.tonight=kept}
 render();pull();setInterval(pull,SSGMSLink.http?2000:4000);
 </script></body></html>

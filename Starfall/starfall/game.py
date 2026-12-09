@@ -213,6 +213,8 @@ def shows(state, choice):
         return False
     if 'anyflag' in cond and not any(x in state['Flags'] for x in cond['anyflag']):
         return False
+    if 'noanyflag' in cond and any(x in state['Flags'] for x in cond['noanyflag']):      # SF-15: none of these flags
+        return False
     if 'skill' in cond and state['Pc']['Skills'].get(cond['skill']) is None:
         return False
     if 'marks' in cond and state['Marks'] < int(cond['marks']):
@@ -246,6 +248,8 @@ def effects(state, do):
             line = line.replace(key, value)
         out.append(line)
     for f in ([do['flag']] if isinstance(do.get('flag'), str) else do.get('flag') or []):
+        if f == 'heard-mate':                                      # Shakespeare 12-08, Purser Lorne's life line
+            life.once(state, 'heard-mate', 'Sat with Purser Lorne at Anchorhold. Learned there is a ship to listen for.')
         if f == 'old-lien-known':                                  # a life so far: what a scene told her (Shakespeare 19:15 s3)
             life.once(state, 'old-claim', 'Found an old claim on the %s that the Trust never wrote down.' % state['Ship']['Name'])
         elif f in ('brandis-copied', 'brandis-waiting', 'heard-shoal'):
@@ -266,6 +270,16 @@ def effects(state, do):
     if do.get('hull'):                                    # SF-30: damage to the ship in a scene
         state['Ship']['Hp'] = max(1, state['Ship']['Hp'] - int(do['hull']))
         out.append('  Hull -%d (%d/%d).' % (int(do['hull']), state['Ship']['Hp'], state['Ship']['MaxHp']))
+    if do.get('signedon'):                                # SF-44 (Gandor RULINGS-SF40 2b): the power that takes the fleets pays half the paper
+        f = state['Flags']
+        power = 'SA' if ('told-sarai' in f or 'sarai-chain-done' in f) else ('VA' if ('varn-have-the-cruiser' in f or 'chain-varn' in f) else 'CH')
+        half = state['Ship']['Balance'] // 2
+        state['Ship']['Balance'] -= half
+        out.append('  %s pays %s off your paper as a bounty. %s still owing.' % (core.group(power)['Name'].capitalize(), core.mk(half), core.mk(state['Ship']['Balance'])))
+        for g in ('CH', 'VA', 'HA', 'SA'):
+            n = 5 if g == power else -2
+            state['Rep'][g] = state['Rep'].get(g, 0) + n
+            out.append('  %s: standing %+d.' % (core.group(g)['Name'], n))
     if do.get('paper'):                                   # SF-30: someone pays the Trust on your paper
         cut = min(int(do['paper']), state['Ship']['Balance'])
         state['Ship']['Balance'] -= cut
@@ -281,6 +295,8 @@ def effects(state, do):
     if do.get('fuel'):
         state['Ship']['Fuel'] = min(state['Ship']['MaxFuel'], state['Ship']['Fuel'] + int(do['fuel']))
     here = sector.here(state)
+    if do.get('dayto') and int(do['dayto']) > state['Day']:       # SF-15: act III keeps its date (day 300) however early she set out
+        do = dict(do, days=int(do['dayto']) - state['Day'])
     if do.get('days'):
         state['Day'] += int(do['days'])
         trade.tick(state, int(do['days']))
@@ -353,11 +369,11 @@ def effects(state, do):
             state['BookedFor'] = next((x['Id'] for x in state['Sector']['Systems'] if x['Name'] == do['for']), None)
         n = int(do['passenger'])                          # Doc 12-08 hand play: the booking said nothing
         out.append('  %s aboard%s.' % ('One cabin passenger' if n == 1 else '%d cabin passengers' % n,
-                                       ', for %s' % do['for'] if do.get('for') else ''))
+                                       ', booked for %s' % do['for'] if do.get('for') else ''))      # Shakespeare SF-66 line 3
     if do.get('ice'):
         state['BookedIce'] = int(do['ice'])
-        out.append('  %s on ice%s.' % ('One sleeper' if int(do['ice']) == 1 else '%d sleepers' % int(do['ice']),
-                                        ', for %s' % do['for'] if do.get('for') else ''))
+        out.append('  %s in the cold boxes%s.' % ('One sleeper' if int(do['ice']) == 1 else '%d sleepers' % int(do['ice']),   # Shakespeare SF-66 line 4
+                                                 ', booked for %s' % do['for'] if do.get('for') else ''))
     if do.get('fight'):
         ft = do['fight']
         shipfight.start(state, [shipfight.make_foe(ft['Foe'], ft.get('Faction', 'LL'), ft.get('Name'))], why='tutorial', band=ft.get('Band', 'long'),
@@ -836,7 +852,7 @@ def _port_options(state):
                 if n and trade.buys(sector.get(state, i), g) and not trade.can_sell(state, here, g):
                     t.append('buys your %s' % trade.name(g).lower())
                 elif n and trade.buys(sector.get(state, i), g) and prem(sector.get(state, i), g) > prem(here, g):
-                    t.append('pays more for your %s' % trade.name(g).lower())   # Doc 12-08 hand play: a market buys everything, so say who pays better
+                    t.append('pays over the board for your %s' % trade.name(g).lower())   # Shakespeare SF-66 line 5   # Doc 12-08 hand play: a market buys everything, so say who pays better
             if any(w == i for _, _, w, _ in captlog.entries(state)):
                 t.append('in your log')
             return ('  (%s)' % '; '.join(t)) if t else ''
@@ -1412,10 +1428,90 @@ def _story_port(state):
             and any(x in f for x in ('brandis-copied', 'brandis-waiting', 'heard-shoal')) and state.get('ChartroomDay') != day:
         state['ChartroomDay'] = day                     # Shakespeare 14:18 BAD 13: the charts lead has a counter to go to; each landing until read
         return 'chartroom:cr-1'
+    if here['Name'] == 'Anchorhold' and 'chart-book-read' in f and 'heard-mate' not in f:       # Gandor 14:54: the mate leads to Purser Lorne, every captain
+        t = once('lorne-seen', 'lorne:lorne-1')
+        if t:
+            return t
     if here['Id'] == 'S39' and day >= 84:
         t = once('lastlight-seen', 'lastlight:ll-1')
         if t:
             return t
+    if day >= THE_DATE - 10 and 'starfall3' in mods and 'sf3-going' not in f and 'ending' not in f and \
+            state.get('ShoalAsk') != here['Id']:                # SF-15 (Shakespeare): act III, day 290 at any port; 'Not yet' asks again at the next
+        if day >= THE_DATE + 30 and 'sf3-missed' in modules()['starfall3']['Scenes']:     # SF-42 (RULINGS-SF40 1): too late: she hears it in a bar
+            return 'starfall3:sf3-missed'
+        state['ShoalAsk'] = here['Id']
+        return 'starfall3:sf3-1'
+    return _patron_port(state)                          # SF-14 (Gandor): the four patrons, after every other story beat
+
+
+# SF-14 (Gandor 2026-12-08): Act II's four patrons, data\modules\patrons.json (Shakespeare's scribe\act2-patron-openers.md and
+# act2-chain-*.md). Openers: G8 s3; who offers first: story\RULINGS-SF13 (the told patron first; T1 still waits for secret-out;
+# told-remnant and told-nobody give no priority; W1 sure by day 250; the Varn never have priority).
+PATRON_OPENERS = (('pat-s1', 'sarai', 'told-sarai'), ('pat-t1', 'trust', 'told-trust'), ('pat-v1', 'varn', None), ('pat-w1', 'wake', None))
+WAKE_PORTS = ('S25', 'S26')
+
+
+def _patron_after_boat(f):
+    return any(x in f for x in ('boat-found', 'boat-survivor-aboard', 'boat-left'))
+
+
+def _patron_opener(state, who):
+    here, f, day = sector.here(state), state['Flags'], state['Day']
+    if who == 'varn':
+        return bool(_patron_after_boat(f) and here.get('Faction') == 'VA' and here.get('Pattern')), 'patrons:v1'
+    if who == 'sarai':
+        return bool(_patron_after_boat(f) and here['Id'] == 'S11'), 'patrons:s1'
+    if who == 'trust':
+        return bool('secret-out' in f and here.get('Pattern') == 'hub'), 'patrons:t1'
+    if who == 'wake':
+        due = 'told-nobody' in f and day >= 250                        # SF13 4: W1 is sure by day 250
+        return bool(('secret-out' in f and here['Id'] in WAKE_PORTS) or due), 'patrons:w1'
+    return False, None
+
+
+def _patron_port(state):
+    if 'patrons' not in modules():
+        return None
+    here, f, day = sector.here(state), state['Flags'], state['Day']
+    steps = (                                           # the chains, at their places, in order; each once; one scene a landing
+        ('pat-s3', 'counted-sorrow' in f and here['Id'] == 'S11', 'patrons:s3'),
+        ('pat-s4a', 'letters-list' in f and here['Name'] == 'Kettle', 'patrons:s4-first'),
+        ('pat-s4b', 'letters-first' in f and here['Name'] == 'Tidewater', 'patrons:s4-last'),
+        ('pat-t2', 'chain-trust' in f and here.get('Faction') in ('LL', 'FH') and bool(here.get('Pattern')), 'patrons:t2'),
+        ('pat-t3', 'pat-t2' in f and 'trust-t3-skipped' not in f and 'TrustDay' in state and day >= state['TrustDay'] + 7, 'patrons:t3'),
+        ('pat-t4', ('pat-t3' in f or 'trust-t3-skipped' in f) and here.get('Pattern') == 'hub' and day > state.get('TrustDay', day), 'patrons:t4'),
+        ('pat-w2', 'chain-wake' in f and here['Id'] == 'S25', 'patrons:w2'),
+        ('pat-w4', 'wake-3' in f and here['Id'] in WAKE_PORTS and day > state.get('WakeDay', day), 'patrons:w4'),
+    )
+    for mark, ok, target in steps:
+        if ok and mark not in f:
+            f.append(mark)
+            if mark == 'pat-w2':
+                state['WakeDay'] = day
+            return target
+    told = next((m for m, who, flag in PATRON_OPENERS if flag and flag in f and m not in f), None)
+    for mark, who, flag in PATRON_OPENERS:              # the openers: the told patron first (SF13 1-2), then any that is due
+        if mark in f or (told and mark != told):
+            continue
+        ok, target = _patron_opener(state, who)
+        if ok:
+            f.append(mark)
+            return target
+    return None
+
+
+def _patron_arrive(state, dest):
+    """SF-14: the two chain scenes that play on arrival: Redoubt's yard (V2) and Sorrow (S2, a world with no port)."""
+    f = state['Flags']
+    if 'patrons' not in modules():
+        return None
+    if dest['Id'] == 'S10' and 'chain-varn' in f and 'pat-v2' not in f:
+        f.append('pat-v2')
+        return 'patrons:v2'
+    if dest['Id'] == 'S13' and 'chain-sarai' in f and 'pat-s2' not in f:
+        f.append('pat-s2')
+        return 'patrons:s2'
     return None
 
 
@@ -1443,7 +1539,23 @@ LETTERS = [                                               # (seen flag, where, w
      'Coffee for Lastlight, two crates of the Redlamp blend, ordered nine years ago. {pay} to deliver. The keeper will sign.'),
     ('turn-seen', 'Anchorhold', lambda st, f: st['Day'] >= 200 or (st['Day'] >= 150 and ('has-the-book' in f or 'knows-the-date' in f)),
      'Charter dispatch: all available hulls to Anchorhold. {pay} for any captain who answers.'),
+    # SF-21 (Gandor, from the SF-20 soak: 24 campaigns to an ending met no patron): Act II's four patrons find the captain too.
+    # Who offers first (RULINGS-SF13) holds: a told patron's letter comes before the others'. Words: Gandor's, Shakespeare to replace.
+    ('pat-s1', 'Vellum', lambda st, f: st['Day'] >= 120 and _patron_after_boat(f) and _patron_turn(f, 'pat-s1'),
+     'A card in a good hand, unsigned: two readers at Vellum would like a word with the {shipname}\'s captain. {pay} for her trouble.'),
+    ('pat-v1', 'Ironholt', lambda st, f: st['Day'] >= 120 and _patron_after_boat(f) and _patron_turn(f, 'pat-v1'),
+     'Varn Compact, a commission on good paper: the captain of the {shipname} to report to Ironholt. {pay} for the passage.'),
+    ('pat-t1', 'Anchorhold', lambda st, f: 'secret-out' in f and _patron_turn(f, 'pat-t1'),
+     'A letter on Trust paper about the {shipname}\'s paper, and an offer. {pay} to collect it at Anchorhold.'),
+    ('pat-w1', 'Blacktide', lambda st, f: ('secret-out' in f or ('told-nobody' in f and st['Day'] >= 250)) and _patron_turn(f, 'pat-w1'),
+     'A red ribbon round a sealed note: a commander at Blacktide will buy the {shipname}\'s captain a drink. {pay} for the trip.'),
 ]
+
+
+def _patron_turn(f, mark):
+    """SF-21: a patron's letter waits while a told patron has not offered (RULINGS-SF13 1-2)."""
+    told = next((m for m, who, flag in PATRON_OPENERS if flag and flag in f and m not in f), None)
+    return not told or told == mark
 
 
 def _land_warn(state, system):
@@ -1525,7 +1637,7 @@ def _boat_fire(state, dest):
 
 def tut_arrival(state, dest):
     """Called by travel as the ship comes out of the Long: True when a tutorial scene takes the arrival."""
-    target = _tut_fire(state, TUT_ARRIVE, dest['Name']) or _boat_fire(state, dest) or _turn_fire(state, dest)
+    target = _tut_fire(state, TUT_ARRIVE, dest['Name']) or _boat_fire(state, dest) or _turn_fire(state, dest) or _patron_arrive(state, dest)
     if target:
         state['LandAfter'] = True
         scene_start(state, target)
