@@ -94,7 +94,7 @@ class Bar(object):
     """Three small buttons along the top right, drawn over any game, and a line that says what happened."""
     LABELS = (('Menu', 'menu'), ('Save file', 'save'), ('Load file', 'load'), ('New game', 'new'))
 
-    def __init__(self, pygame, width, font=None, keys=()):
+    def __init__(self, pygame, width, font=None, keys=(), y=6):
         """keys: [(label, pygame key)] - the game's keyboard-only screens as buttons, for a tablet (owner 16:16: no sheet in Altered)."""
         self.pg, self.w = pygame, width
         self.font = font or pygame.font.Font(None, 20)
@@ -104,10 +104,11 @@ class Bar(object):
         for label, act in reversed(tuple(('%s' % l, 'key:%s' % l) for l, _ in keys) + self.LABELS):
             bw = self.font.size(label)[0] + 18
             x -= bw
-            self.rects.insert(0, (pygame.Rect(x, 6, bw, 24), act, label))
+            self.rects.insert(0, (pygame.Rect(x, y, bw, 24), act, label))   # y: a game whose own buttons sit top right puts the bar elsewhere
             x -= 6
         self.note, self.note_t = '', 0
         self.confirm_new = 0
+        self.note_y = y + 28 if y < 100 else y - 26        # the note sits below a top bar, above a bottom one
 
     def say(self, text, frames=150):
         self.note, self.note_t = text, frames
@@ -131,7 +132,7 @@ class Bar(object):
         if self.note_t > 0:
             self.note_t -= 1
             t = self.font.render(self.note, True, (255, 230, 150))
-            bg = pg.Rect(self.w - t.get_width() - 24, 34, t.get_width() + 16, 22)
+            bg = pg.Rect(self.w - t.get_width() - 24, self.note_y, t.get_width() + 16, 22)
             pg.draw.rect(screen, (20, 22, 34), bg, border_radius=6)
             screen.blit(t, (bg.x + 8, bg.y + 3))
 

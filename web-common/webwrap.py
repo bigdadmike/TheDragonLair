@@ -95,13 +95,13 @@ def fix(ev):
     return ev
 
 
-def setup(title, key, filename, size, make, snapshot, restore, keys=()):
+def setup(title, key, filename, size, make, snapshot, restore, keys=(), bar_y=6):
     """Make the screen, the view, the bar and the keeper; restore a saved game. Returns (screen, view, keeper)."""
     pygame.init()
     pygame.display.set_caption(title)
     screen = pygame.display.set_mode(size)
     v = make(screen)
-    bar = websave.Bar(pygame, size[0], keys=keys)
+    bar = websave.Bar(pygame, size[0], keys=keys, y=bar_y)
     keeper = websave.Keeper(key, filename, lambda: snapshot(v), lambda obj: restore(v, obj), bar)
     keeper.start()
     _flip = pygame.display.flip
@@ -135,6 +135,6 @@ async def loop(v, keeper, handle, tick=None, draw=None, fps=30):
         await asyncio.sleep(0)
 
 
-def run(title, key, filename, size, make, handle, snapshot, restore, tick=None, draw=None, keys=(), fps=30):
-    screen, v, keeper = setup(title, key, filename, size, make, snapshot, restore, keys)
+def run(title, key, filename, size, make, handle, snapshot, restore, tick=None, draw=None, keys=(), fps=30, bar_y=6):
+    screen, v, keeper = setup(title, key, filename, size, make, snapshot, restore, keys, bar_y)
     asyncio.run(loop(v, keeper, handle, tick, draw, fps))

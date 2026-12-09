@@ -31,4 +31,5 @@ def restore(v, obj):
 webwrap.run('Children of the Rift', 'phoenix', 'ChildrenOfTheRift-save.json', (play.W, play.H),
             make=make, handle=play.handle, snapshot=snapshot, restore=restore,
             tick=lambda v, dt: v.tick(dt), draw=lambda v: v.draw(),
-            keys=(('Type', 0), ('Log', pygame.K_l)))
+            keys=(('Type', 0), ('Log', pygame.K_l)),
+            bar_y=play.H - 30)                    # the cutscenes' Go on / Skip sit top right: the bar goes to the bottom
