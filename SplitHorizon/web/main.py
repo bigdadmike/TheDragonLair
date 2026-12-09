@@ -9,6 +9,7 @@ import pygame
 import json, tempfile
 import textfront
 import websave
+import runmap
 from splithorizon import console, dossier, finance, life, moves, news, party, phone, pulse, state as state_module
 
 try:
@@ -142,8 +143,12 @@ class Web(object):
         opts = [{'Text': mv['Label'], 'Cmd': mv['Command']} for mv in m['Moves'] if str(mv['Command']) != 'open:matrix']
         if g['Run'] is None and not st['Pending'] and not st['PendingEvent'] and not g.get('Fight') and not g.get('Desk'):
             opts += [{'Text': 'Menu: %s' % name.title(), 'Cmd': 'menu:' + name} for name, _ in RIBBON if name != 'RUN']
-        return {'Title': '%s   %s' % (console.prompt(g), m.get('Title') or ''), 'Text': self.log[-300:], 'Ribbon': rib, 'Options': opts,
-                'Keys': {'d': 'open:dossier', 'p': 'open:phone', 'n': 'open:news', 'l': 'open:life'}}
+        out = {'Title': '%s   %s' % (console.prompt(g), m.get('Title') or ''), 'Text': self.log[-300:], 'Ribbon': rib, 'Options': opts,
+               'Keys': {'d': 'open:dossier', 'p': 'open:phone', 'n': 'open:news', 'l': 'open:life'}}
+        run = g['Run']
+        if run is not None and run.get('Status') == 'active' and run.get('Puzzle') is None and not g.get('Fight') and not g.get('Desk'):
+            out['Draw'] = runmap.draw(pygame, g, self.log)    # SH-02: the run drawn, the last roll as a die; the newest lines under it
+        return out
 
     # ---------------------------------------------------------- the PC window's side screens, in words
     def page_view(self):

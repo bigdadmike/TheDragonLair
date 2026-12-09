@@ -114,12 +114,15 @@ class Web(object):
                                                            'Every roll is shown, whichever you choose. (In the browser the game rolls the dice.)'],
                     'Options': [{'Text': '%s: %s' % (t, line), 'Cmd': 'diff:' + d} for t, d, line in STYLES]}
         if self.step == 'who':
-            text = ['PICK A WANDERER', '', 'One ready-made character for each role. (Making your own is in the PC version for now.)', '']
+            text = ['PICK A WANDERER', '', 'One ready-made character for each role, or make your own (the last button).', '']
             opts = []
             for i, (p, ch) in enumerate(self.who):
                 text += [chargen.summary(ch), '  ' + p['Plays'], '']
                 opts.append({'Text': 'Play %s, the %s.' % (p['Name'], p['Role']), 'Cmd': 'who:%d' % i})
+            opts.append({'Text': 'Make your own wanderer, step by step', 'Cmd': 'mk:start'})      # AF-03
             return {'Title': 'Quick play', 'Text': text, 'Options': opts}
+        if self.step == 'make':
+            return self.maker.view()
         if self.page == 'sheet':
             return self.sheet_view()
         if self.page == 'pack':
@@ -129,9 +132,13 @@ class Web(object):
         v = game.view(self.st)
         lead = self.st['Party'][0]
         rib = [('Day', str(self.st['Day']))] + [(m['Name'], 'HP %d/%d' % (m['Hp']['cur'], m['Hp']['max'])) for m in self.st['Party']]
-        return {'Title': v['Title'], 'Text': list(self.st.get('Log') or [])[-300:], 'Ribbon': rib,
-                'Options': self.street_options([(l, c) for l, c in v['Options'] if c != 'bot']),
-                'Keys': {'c': 'web:sheet', 'i': 'web:pack', 'm': 'web:map'}}
+        out = {'Title': v['Title'], 'Text': list(self.st.get('Log') or [])[-300:], 'Ribbon': rib,
+               'Options': self.street_options([(l, c) for l, c in v['Options'] if c != 'bot']),
+               'Keys': {'c': 'web:sheet', 'i': 'web:pack', 'm': 'web:map'}}
+        if game.mode(self.st) == 'fight':                 # AF-02: the fight drawn, as the PC's fight board; the newest lines under it
+            import fightboard
+            out['Draw'] = fightboard.draw(pygame, self.st, list(self.st.get('Log') or []))
+        return out
 
     def street_options(self, opts):
         """In a town's square, the replies stand in street order with the place's name in front (the PC draws the street;
@@ -321,6 +328,17 @@ class Web(object):
             self.st, lines = game.new_game(ch, self.diff, seed=rng.seed(), tutor=True)
             self.st['Log'] = list(lines)
             self.step = 'game'
+        elif cmd == 'mk:start':                           # AF-03: make your own, chargen's steps
+            import makeyour
+            self.maker, self.step = makeyour.Maker(), 'make'
+        elif cmd == 'mk:quit':
+            self.step = 'who'
+        elif cmd.startswith('mk:') and self.step == 'make':
+            if self.maker.command(cmd) == 'done':
+                ch = chargen.finish(self.maker.d)
+                self.st, lines = game.new_game(ch, self.diff, seed=rng.seed(), tutor=True)
+                self.st['Log'] = list(lines)
+                self.step = 'game'
         elif cmd.startswith('web:'):
             if self.st is not None:
                 self.web_cmd(cmd)
