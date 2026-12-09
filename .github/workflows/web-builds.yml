@@ -38,6 +38,8 @@ jobs:
             find "$app" \( -name '*.wav' -o -name '*.ogg' -o -name '*.mp3' -o -name '*.onnx' \) -delete
             pygbag --build --title "$title" "$app"
             rm -rf "$game/play"; mkdir -p "$game/play"; cp -r "$app/build/web/"* "$game/play/"
+            v="${GITHUB_SHA::8}"                     # browsers cache the game file: a new build gets a new address
+            sed -i -E "s/(app_[a-z]+\.(apk|tar\.gz))\"/\1?v=$v\"/g" "$game/play/index.html"
             echo "$game: $(du -sh $game/play | cut -f1)"
           }
           build Starfall "Starfall" starfall data
