@@ -77,7 +77,7 @@ async def main():
         if r.get('Seed') is not None:
             rng.init(int(r['Seed']), int(r.get('Draws', 0)))
 
-    bar = websave.Bar(pygame, play.W)
+    bar = websave.Bar(pygame, play.W, keys=(('Sheet', pygame.K_l), ('Journal', pygame.K_j)))
     keeper = websave.Keeper('alteredhorizon', 'AlteredHorizon-save.json', snapshot, restore, bar)
     keeper.start()
     _flip = pygame.display.flip

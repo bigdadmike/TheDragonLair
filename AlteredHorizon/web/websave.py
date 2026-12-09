@@ -94,12 +94,14 @@ class Bar(object):
     """Three small buttons along the top right, drawn over any game, and a line that says what happened."""
     LABELS = (('Menu', 'menu'), ('Save file', 'save'), ('Load file', 'load'), ('New game', 'new'))
 
-    def __init__(self, pygame, width, font=None):
+    def __init__(self, pygame, width, font=None, keys=()):
+        """keys: [(label, pygame key)] - the game's keyboard-only screens as buttons, for a tablet (owner 16:16: no sheet in Altered)."""
         self.pg, self.w = pygame, width
         self.font = font or pygame.font.Font(None, 20)
         self.rects = []
+        self.keys = dict(('key:%s' % label, k) for label, k in keys)
         x = width - 8
-        for label, act in reversed(self.LABELS):
+        for label, act in reversed(tuple(('%s' % l, 'key:%s' % l) for l, _ in keys) + self.LABELS):
             bw = self.font.size(label)[0] + 18
             x -= bw
             self.rects.insert(0, (pygame.Rect(x, 6, bw, 24), act, label))
@@ -186,6 +188,10 @@ class Keeper(object):
         act = self.bar.hit(pos)
         if act is None:
             return False
+        if act.startswith('key:'):                  # a keyboard-only screen, sent as its key
+            k = self.bar.keys[act]
+            self.bar.pg.event.post(self.bar.pg.event.Event(self.bar.pg.KEYDOWN, key=k, mod=0, unicode='', scancode=0))
+            return True
         if act == 'save':
             try:
                 obj = self.snapshot()

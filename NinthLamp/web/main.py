@@ -84,7 +84,7 @@ async def main():
         v.setup = None
         v.say(['Welcome back. The lamp is where you left it.'])
 
-    bar = websave.Bar(pygame, play.W)
+    bar = websave.Bar(pygame, play.W, keys=(('Journal', pygame.K_j), ('Lives', pygame.K_l), ('Talk', pygame.K_t)))
     keeper = websave.Keeper('ninthlamp', 'NinthLamp-save.json', snapshot, restore, bar)
     keeper.start()
     _flip = pygame.display.flip
