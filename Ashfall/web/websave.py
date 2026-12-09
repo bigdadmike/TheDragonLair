@@ -205,7 +205,7 @@ class Keeper(object):
             return True
         if act.startswith('key:'):                  # a keyboard-only screen, sent as its key
             k = self.bar.keys[act]
-            self.bar.pg.event.post(self.bar.pg.event.Event(self.bar.pg.KEYDOWN, key=k, mod=0, unicode='', scancode=0))
+            self.bar.pg.event.post(self.bar.pg.event.Event(self.bar.pg.KEYDOWN, key=k, mod=0, unicode=chr(k) if 32 <= k < 127 else '', scancode=0))
             return True
         if act == 'save':
             try:

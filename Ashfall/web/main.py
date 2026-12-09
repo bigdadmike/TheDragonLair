@@ -9,7 +9,7 @@ import pygame
 import json, tempfile
 import textfront
 import websave
-from ashfall import chargen, game, rng
+from ashfall import chargen, dice, game, rng, rules
 
 try:
     import platform
@@ -106,6 +106,7 @@ class Web(object):
         if not rng.started():
             rng.init(int.from_bytes(os.urandom(3), 'big') + 1)
         self.who = [(p, chargen.finish(chargen.premade_draft(p), 'preview')) for p in chargen.PREMADES]
+        self.page, self.idx, self.said = None, 0, []      # the sheet and the pack, over the game (owner 16:47 "yes")
 
     def view(self):
         if self.step == 'welcome':
@@ -119,11 +120,93 @@ class Web(object):
                 text += [chargen.summary(ch), '  ' + p['Plays'], '']
                 opts.append({'Text': 'Play %s, the %s.' % (p['Name'], p['Role']), 'Cmd': 'who:%d' % i})
             return {'Title': 'Quick play', 'Text': text, 'Options': opts}
+        if self.page == 'sheet':
+            return self.sheet_view()
+        if self.page == 'pack':
+            return self.pack_view()
         v = game.view(self.st)
         lead = self.st['Party'][0]
         rib = [('Day', str(self.st['Day']))] + [(m['Name'], 'HP %d/%d' % (m['Hp']['cur'], m['Hp']['max'])) for m in self.st['Party']]
         return {'Title': v['Title'], 'Text': list(self.st.get('Log') or [])[-300:], 'Ribbon': rib,
-                'Options': [{'Text': l, 'Cmd': c} for l, c in v['Options'] if c != 'bot']}
+                'Options': [{'Text': l, 'Cmd': c} for l, c in v['Options'] if c != 'bot'],
+                'Keys': {'c': 'web:sheet', 'i': 'web:pack'}}
+
+    # ---------------------------------------------------------- the sheet and the pack (the PC's sheet window, in words)
+    def tabs(self, page):
+        out = []
+        for i, m in enumerate(self.st['Party']):
+            if i != self.idx:
+                out.append({'Text': '%s: %s' % ('Sheet' if page == 'sheet' else 'Pack', m['Name']), 'Cmd': 'web:%s:%d' % (page, i)})
+        return out
+
+    def sheet_view(self):
+        c = self.st['Party'][self.idx]
+        o, r, b = rules.get('Origins', c['Origin']), rules.get('Roles', c['Role']), rules.get('Backgrounds', c['Background'])
+        a = rules.abilities(c)
+        ac, how = rules.armor_class(c)
+        t = [c['Name'].upper(),
+             '%s%s %s %d, %s. %s' % (o['Name'], (' (%s)' % c['Stock']) if c.get('Stock') else '', r['Name'], c['Level'], b['Name'], c.get('Look', '')), '',
+             'HP %d/%d   AC %d (%s)   Speed %d ft   Proficiency +%d' % (c['Hp']['cur'], c['Hp']['max'], ac, how, rules.speed(c), rules.prof(c['Level'])),
+             'XP %d (next level at %d)   Rads %d%s' % (c.get('Xp', 0), game.XP[min(19, c['Level'])], c.get('Rads', 0), ('   SICK %d' % rules.sickness(c)) if rules.sickness(c) else ''),
+             'Saves: %s.' % ', '.join(r['Saves']), '',
+             'ABILITIES', '   '.join('%s %d (%s)' % (k, a[k], rules.sg(rules.mod(a[k]))) for k in rules.ABIL), '',
+             'WORN AND WIELDED']
+        for slot, word in (('weapon', 'Weapon'), ('armor', 'Armour'), ('ring', 'Ring')):
+            t.append('%s: %s' % (word, c['Equipped'].get(slot) or '(nothing)'))
+        t += ['', 'ATTACKS']
+        for at in rules.attacks(c):
+            t.append('%s: %s to hit, %s %s damage' % (at['Name'], rules.sg(dice.total(0, at['Parts'])), at['Dice'], rules.sg(rules.amod(c, at['Abil']))))
+        t += ['', 'SKILLS   (* = trained)']
+        for sk in sorted(rules.content()['Skills']):
+            parts = rules.skill_parts(c, sk)
+            t.append('%s%s %s   (%s)' % ('* ' if sk in c['Skills'] else '   ', sk, rules.sg(dice.total(0, parts)), dice.bonus_text(parts) or '+0'))
+        t += ['', 'ORIGIN AND ROLE'] + ['- ' + x for x in o['Traits']] + ['- ' + r['Feature']]
+        for m in c.get('Modules', []):
+            md = rules.get('Modules', m)
+            t.append('- Module: %s: %s' % (md['Name'], md['Text']))
+        if c['Mutations']:
+            t += ['', 'MUTATIONS']
+            for m in c['Mutations']:
+                mm = rules.get('Mutations', m)
+                t += ['%s (%s)' % (mm['Name'], mm['Kind']), '  Power: %s' % mm['Power'], '  Quirk: %s' % mm['Quirk']]
+        t += ['', 'PACK', rules.pack_line(c), ', '.join('%s x%d' % kv for kv in sorted(c['Inventory'].items()) if kv[1] > 0) or '(empty)']
+        opts = [{'Text': 'Open the pack', 'Cmd': 'web:pack:%d' % self.idx}] + self.tabs('sheet') + [{'Text': 'Back to the game', 'Cmd': 'web:back'}]
+        return {'Title': 'Character sheet: %s' % c['Name'], 'Text': t, 'Options': opts, 'Top': True,
+                'Keys': {'c': 'web:back', 'i': 'web:pack:%d' % self.idx}}
+
+    def pack_view(self):
+        c = self.st['Party'][self.idx]
+        t = ['%s\'S PACK' % c['Name'].upper(), rules.pack_line(c), '']
+        held = [(k, q) for k, q in sorted(c['Inventory'].items()) if q > 0]
+        for k, q in held:
+            it = rules.item(k) or {}
+            worn = ' (in use)' if k in c['Equipped'].values() else ''
+            t.append('%s x%d%s' % (k, q, worn) + (' - %s' % it['Text'] if it.get('Text') else ''))
+        if not held:
+            t.append('(empty)')
+        if self.said:
+            t += [''] + self.said
+        fighting = game.mode(self.st) != 'story'
+        if fighting:
+            t += ['', 'Using, wearing and handing things over waits until you are out of this. In a fight, the fight\'s own buttons use items.']
+            acts = []
+        else:
+            acts = [{'Text': l, 'Cmd': 'web:do:' + cmd} for l, cmd in game.pack_actions(self.st, c)]
+        opts = acts + [{'Text': 'Character sheet', 'Cmd': 'web:sheet:%d' % self.idx}] + self.tabs('pack') + [{'Text': 'Back to the game', 'Cmd': 'web:back'}]
+        return {'Title': 'Pack: %s' % c['Name'], 'Text': t, 'Options': opts, 'Top': True,
+                'Keys': {'c': 'web:sheet:%d' % self.idx, 'i': 'web:back'}}
+
+    def web_cmd(self, cmd):
+        w = cmd.split(':', 2)
+        if w[1] == 'back':
+            self.page, self.said = None, []
+        elif w[1] == 'do':
+            self.said = game.command(self.st, w[2])
+        else:
+            self.page, self.said = w[1], []
+            if len(w) > 2:
+                self.idx = int(w[2])
+            self.idx = min(self.idx, len(self.st['Party']) - 1)
 
     def command(self, cmd):
         if cmd.startswith('diff:'):
@@ -133,6 +216,9 @@ class Web(object):
             self.st, lines = game.new_game(ch, self.diff, seed=rng.seed(), tutor=True)
             self.st['Log'] = list(lines)
             self.step = 'game'
+        elif cmd.startswith('web:'):
+            if self.st is not None:
+                self.web_cmd(cmd)
         else:
             game.command(self.st, cmd)
         return self.view()
@@ -158,11 +244,11 @@ async def main():
         with open(TMP, 'w', encoding='utf-8') as h:
             json.dump(obj['State'], h)
         w.st = game.load(TMP)
-        w.diff, w.step = obj.get('Diff', 'normal'), 'game'
+        w.diff, w.step, w.page = obj.get('Diff', 'normal'), 'game', None
         w.st['Log'] = list(w.st.get('Log') or [])[-300:] + ['', 'Welcome back, wanderer. Day %d.' % w.st.get('Day', 1)]
         front.refresh()
 
-    bar = websave.Bar(pygame, textfront.W)
+    bar = websave.Bar(pygame, textfront.W, keys=(('Sheet', pygame.K_c), ('Pack', pygame.K_i)))
     keeper = websave.Keeper('ashfall', 'Ashfall-save.json', snapshot, restore, bar)
     front = textfront.TextFront(screen, w.view, w.command, 'Ashfall', accent=(230, 120, 70), keeper=keeper)
     keeper.start()

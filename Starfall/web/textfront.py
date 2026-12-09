@@ -38,16 +38,19 @@ class TextFront(object):
     def do(self, cmd):
         r = self.command_fn(cmd)
         self.v = r if isinstance(r, dict) and 'Options' in r else self.view_fn()
-        self.text_scroll, self.opt_scroll = 0, 0
+        self.text_scroll, self.opt_scroll = (10 ** 6 if self.v.get('Top') else 0), 0
         if self.keeper:
             self.keeper.moved()
 
     def refresh(self):
         self.v = self.view_fn()
-        self.text_scroll, self.opt_scroll = 0, 0
+        self.text_scroll, self.opt_scroll = (10 ** 6 if self.v.get('Top') else 0), 0
 
     def key(self, ev):
         opts = self.v.get('Options') or []
+        hot = (self.v.get('Keys') or {}).get(getattr(ev, 'unicode', '').lower())
+        if hot:                                   # a view's own keys: C for the sheet, I for the pack (Ashfall)
+            return self.do(hot)
         if ev.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER) and len(opts) == 1:
             return self.do(opts[0]['Cmd'])
         if pygame.K_1 <= ev.key <= pygame.K_9:
