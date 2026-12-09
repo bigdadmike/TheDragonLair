@@ -23,12 +23,21 @@ try:
         ['mousedown','mousemove','mouseup'].forEach(function(t){ c.addEventListener(t, h, true); });
       }
       hook();
+      window.__shift = false;
+      ['keydown','keyup'].forEach(function(t){ window.addEventListener(t, function(e){ window.__shift = !!e.shiftKey; }, true); });
     })()""")
 except Exception as e:                       # not in a browser: the game's own mouse
     WIN = None
     print('web mouse: off', e)
 
 _get_pos = pygame.mouse.get_pos
+
+
+def page_shift():
+    try:
+        return bool(WIN.__shift)
+    except Exception:
+        return False
 
 
 def page_pos():
@@ -62,7 +71,7 @@ def fix(ev):
             return pygame.event.Event(ev.type, d)
     if ev.type == pygame.KEYDOWN and getattr(ev, 'unicode', '') and WIN is not None:
         ch = ev.unicode
-        if ch.isalpha() and (getattr(ev, 'mod', 0) & pygame.KMOD_SHIFT or pygame.key.get_mods() & pygame.KMOD_SHIFT):
+        if ch.isalpha() and (getattr(ev, 'mod', 0) & pygame.KMOD_SHIFT or pygame.key.get_mods() & pygame.KMOD_SHIFT or page_shift()):
             ch = ch.upper()                              # the browser hands the letter over lower-case even with Shift held
         PEND.append(ch.lower())                          # Doc 12-08: a KEYDOWN that already has its letter; its TEXTINPUT twin is dropped
         del PEND[:-8]
