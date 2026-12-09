@@ -67,7 +67,7 @@
   "t1": {
    "Text": [
     "The clerk behind the brass door has your paper open and a second file beside it, very thick. \"The Trust holds the paper on both fleets,\" he says, pleasantly, \"as it holds the paper on your ship. Every hull that comes out of the Long is an asset in default with forty-one years of interest on her. We do not want them fought. We do not want them welcomed. We want them recovered.\" He taps your file. \"Do recovery work for us, and we will refinance yours. Half the rate. Think about it.\"",
-    "{ship}> The log has the rate. The log has the paper on the Marigold. The log does not have who holds the paper on the fleet she came out with."
+    "{ship}> The log has the rate. The log has the paper on the {ship}. The log does not have who holds the paper on the fleet she came out with."
    ],
    "Choices": [
     {
@@ -282,7 +282,7 @@
   "s2": {
    "Text": [
     "The lane to Sorrow opens for your transponder and for nobody else's. The world below is green and empty: a staging world, emptied in a week forty-one years ago and never filled again. The fields have gone to forest. The fleet's landing grounds are meadows with lines in them, where the hulls stood. In the old harbourmaster's office the forms are still on the desk, half filled in, under a fine grey dust. The last one is a list of ship names, and beside each, a number.",
-    "{ship}> The log has the list. The log has two hundred and forty hulls on it. The log has the Marigold on it, Captain, on the last line."
+    "{ship}> The log has the list. The log has two hundred and forty hulls on it. The log has the {ship} on it, Captain, on the last line."
    ],
    "Choices": [
     {
@@ -469,7 +469,7 @@
       "noflag": "served-2"
      }
     },
-    "{ship}> The log has the offer: the paper on the Marigold forgiven, entire. The log has the price: the fleets' paper, read aloud, by us."
+    "{ship}> The log has the offer: the paper on the {ship} forgiven, entire. The log has the price: the fleets' paper, read aloud, by us."
    ],
    "Choices": [
     {

@@ -14,6 +14,7 @@ A STATE'S SHIP (a patrol; Gandor RULINGS 20:05 item 4) is never hers. It leaves 
   DECEIT). Her worth is the hull's new price; the prize money a fight pays is 1% of it.
 NOT BUILT: the derelict sites (s7.2) and their 10% to the Charter / the prize court; the story's fleet hulls and the
   Charter's licence."""
+import re
 from . import core, dice, rng, trade
 
 STANDARD = 12
@@ -32,7 +33,8 @@ def leave(state, f, how):
     if not dead:
         return
     e = dead[0]
-    state['Wreck'] = {'Name': e.get('Ship') or e.get('Name', 'the wreck'), 'At': state.get('At'), 'Day': int(state['Day'])}
+    state['Wreck'] = {'Name': re.sub(r'^(a|an) ', '', e.get('Ship') or e.get('Name', 'wreck')),   # SF-80: not 'the a lone Wasp'
+                      'At': state.get('At'), 'Day': int(state['Day'])}
     if f.get('Why') in OWNED:
         state['Wreck'].update({'Owner': e.get('Faction'), 'Worth': int(e.get('Prize', 0)) * 100})
     state['Out'].append('The %s drifts, dark. Whatever was aboard her is still aboard her.' % state['Wreck']['Name'])

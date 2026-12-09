@@ -188,7 +188,7 @@
   },
   "boat-lied": {
    "Text": [
-    "Two of the three break off."
+    "Two of the three break off. The red hull with no transponder stays, matching your course out to the edge of the system, and drops into the Long without a word."
    ],
    "Choices": [
     {
@@ -202,7 +202,7 @@
   },
   "boat-caught": {
    "Text": [
-    "All three log your transponder, and none of them says another word. In the Tail that is an answer too: they will know the Marigold the next time they see her."
+    "All three log your transponder, and none of them says another word. In the Tail that is an answer too: they will know the {ship} the next time they see her."
    ],
    "Choices": [
     {

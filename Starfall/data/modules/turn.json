@@ -104,7 +104,7 @@
   },
   "turn-3b": {
    "Text": [
-    "You give the Marigold's name, and the cruiser's comms officer says, \"Fleet packet Marigold. You were with us on the second day. You have our mail.\" Then: \"Who won?\"",
+    "You give her old fleet name, and the cruiser's comms officer says, \"Fleet packet Marigold. You were with us on the second day. You have our mail.\" Then: \"Who won?\"",
     "{ship}> The log does not have the second day. The log has eleven sacks in the forward hold, Home Fleet seal, on the manifest as ship's stores since before the Captain."
    ],
    "Choices": [

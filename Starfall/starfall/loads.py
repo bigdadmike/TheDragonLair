@@ -99,6 +99,8 @@ def act(state, here, parts):
     state['Marks'] -= cost
     loads[i] = kind
     out.append('Turret %d is a %s now%s.' % (i + 1, NAME[kind], (', %s' % core.mk(cost)) if cost else ''))
+    if kind == 'missile' and not ship.get('Missiles'):
+        out.append('The rack comes empty, and an empty rack does not fire. Load missiles here: %s each, %d to a load.' % (core.mk(MISSILE), LOAD))   # SF-80
     if count(ship, 'missile') == 0:
         ship['Missiles'] = 0
     if count(ship, 'sand') == 0:

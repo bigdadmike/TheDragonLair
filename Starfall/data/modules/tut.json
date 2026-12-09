@@ -6,7 +6,7 @@
   "counter": {
    "Text": [
     "Anchorhold, the counting hall of the Greyline Trust, day one. A clerk named Averill slides three things across the counter: a key card, a folder as thick as your wrist, and a will. The will is from a Captain Olwen Kerr, and it leaves you a ship. You have never heard of Captain Kerr.",
-    "\"The Marigold,\" says Averill. \"A packet, forty years old, with {owed} still owed on her. You have fifty-six days.{payplan} The Trust is patient the way a tide is patient.\" He holds out a pen."
+    "\"The {ship},\" says Averill. \"A packet, forty years old, with {owed} still owed on her. You have fifty-six days.{payplan} The Trust is patient the way a tide is patient.\" He holds out a pen."
    ],
    "Choices": [
     {
@@ -422,7 +422,7 @@
    ],
    "Choices": [
     {
-     "Text": "Go on.",
+     "Text": "\"Tell me when it comes up.\"",
      "Goto": "end"
     }
    ]

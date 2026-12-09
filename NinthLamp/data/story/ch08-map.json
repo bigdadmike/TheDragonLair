@@ -1,0 +1,375 @@
+{
+ "Touches": {
+  "_how": "A tile that says one line when the party steps on it or bumps it (old-school: look at what you walk past). Says is empty until the words track writes it; an empty Says is silent. If, when present, must be true for the line to be said (the mile-stone waits until scene 6 has described it once)."
+ },
+ "Gates": {
+  "_how": "A gate is a tile the party cannot step on until its Unless is true; stepping at it prints Says instead. Towns use If and Else on an exit for the same thing."
+ },
+ "Light": {
+  "_how": "A tile is LIT if it is within ReachTiles (straight-line distance) of a lit great lamp on the same map, or within PostTiles of a post whose lamp is lit, or within HandLampTiles of a hero carrying the lit hand-lamp (K6 2.2). LightsWholeMap: a town inside its lamp's reach is all lit. Everything else is dark. On a dark tile the dark may send one (Dark).",
+  "PostTiles": 2,
+  "HandLampTiles": 1,
+  "Src": "reach from CANON 6.2 (8 miles) at TileMiles; posts and the hand-lamp are K6 2.2's in steps, [CHECK]"
+ },
+ "Legend": {
+  ".": {
+   "Name": "grass",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "grass"
+  },
+  "\"": {
+   "Name": "field",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "field"
+  },
+  "T": {
+   "Name": "woods",
+   "Walk": true,
+   "Cost": 2,
+   "Board": ".",
+   "BoardScatter": {
+    "#": 20
+   },
+   "Tile": "tree",
+   "SightCut": true
+  },
+  "h": {
+   "Name": "hills",
+   "Walk": true,
+   "Cost": 2,
+   "Board": ".",
+   "BoardScatter": {
+    "#": 10
+   },
+   "Tile": "hill"
+  },
+  "^": {
+   "Name": "crag",
+   "Walk": false,
+   "Tile": "crag",
+   "SightCut": true
+  },
+  "w": {
+   "Name": "wet ground",
+   "Walk": true,
+   "Cost": 2,
+   "Board": ".",
+   "BoardScatter": {
+    "~": 40
+   },
+   "Tile": "marsh"
+  },
+  "~": {
+   "Name": "river",
+   "Walk": false,
+   "Board": "~",
+   "Tile": "water"
+  },
+  "_": {
+   "Name": "ford",
+   "Walk": true,
+   "Cost": 2,
+   "Board": ".",
+   "BoardScatter": {
+    "~": 50
+   },
+   "Tile": "ford"
+  },
+  "=": {
+   "Name": "the King's Road",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "dirt"
+  },
+  "-": {
+   "Name": "lane",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "dirt"
+  },
+  "|": {
+   "Name": "fence",
+   "Walk": false,
+   "Tile": "fence"
+  },
+  "+": {
+   "Name": "shrine",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "shrine"
+  },
+  "c": {
+   "Name": "a cart, left standing",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "cart"
+  },
+  "m": {
+   "Name": "a mile-stone with a seat",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "milestone"
+  },
+  "O": {
+   "Name": "a town",
+   "Walk": true,
+   "Cost": 1,
+   "Enter": true,
+   "Tile": "roof"
+  },
+  "n": {
+   "Name": "a farmstead",
+   "Walk": true,
+   "Cost": 1,
+   "Enter": true,
+   "Tile": "roof"
+  },
+  "D": {
+   "Name": "a way down",
+   "Walk": true,
+   "Cost": 1,
+   "Enter": true,
+   "Tile": "stair"
+  },
+  "i": {
+   "Name": "a lamp post",
+   "Walk": false,
+   "Tile": "post",
+   "Light": "post"
+  },
+  "L": {
+   "Name": "the great lamp",
+   "Walk": false,
+   "Board": "L",
+   "Tile": "lamp",
+   "Light": "great"
+  },
+  ",": {
+   "Name": "floor",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "cobble"
+  },
+  "#": {
+   "Name": "wall",
+   "Walk": false,
+   "Board": "#",
+   "Tile": "wall",
+   "SightCut": true
+  },
+  "/": {
+   "Name": "door",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "door"
+  },
+  "M": {
+   "Name": "the mill",
+   "Walk": false,
+   "Tile": "mill",
+   "SightCut": true
+  },
+  "v": {
+   "Name": "flooded turf (the millrace is over its banks)",
+   "Walk": true,
+   "Cost": 2,
+   "Board": "~",
+   "Tile": "marsh"
+  },
+  "p": {
+   "Name": "the plank walk",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "dirt"
+  },
+  "s": {
+   "Name": "the house on stilts",
+   "Walk": false,
+   "Tile": "roof"
+  },
+  "k": {
+   "Name": "a mile-post",
+   "Walk": false,
+   "Tile": "post"
+  },
+  "H": {
+   "Name": "the houses of Averin Cross",
+   "Walk": false,
+   "Tile": "roof"
+  },
+  "q": {
+   "Name": "the square at Averin Cross",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "cobble"
+  },
+  "x": {
+   "Name": "the stone cross",
+   "Walk": false,
+   "Tile": "shrine",
+   "SightCut": true
+  },
+  "b": {
+   "Name": "the toll bridge",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "cobble"
+  },
+  "g": {
+   "Name": "an old stone, nearly sunk",
+   "Walk": false,
+   "Tile": "shrine"
+  },
+  "G": {
+   "Name": "a stone kept clean: LEOFRIC, CHANDLER",
+   "Walk": false,
+   "Tile": "shrine"
+  },
+  "Q": {
+   "Name": "the harbour wall",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "cobble"
+  },
+  "B": {
+   "Name": "a boat that is not going anywhere",
+   "Walk": false,
+   "Tile": "cart"
+  },
+  "F": {
+   "Name": "the grey flag on its pole",
+   "Walk": false,
+   "Tile": "post"
+  }
+ },
+ "Words": {
+  "_how": "Scene ids are ch01:sNN in the chapter file's order (Scene 1 = ch01:s01). If keys: flag:<name>, scene:<id> (that scene has played). LitBy is an If. Talk is <file>:<person id>.",
+  "FlagsUsed": [
+   "ask-gwilym",
+   "ninth-lit"
+  ],
+  "FlagSetBy": "ninth-lit: set when Scene 11's BURN-CHOSEN is paid (Doc 0.1.0; Shakespeare 10:06: the name stands).",
+  "Dexter-NL-62": "Stand-in line for Shakespeare: Aldersford's other edges say 'Not that way. The river road is the lane out of the bottom of the town.'.",
+  "Dexter-NL-66": "Stand-in line for Shakespeare: Aldersford's other edges say 'Not that way. The King's Road east is the way out of Aldersford today.'."
+ },
+ "_about": "NL-96 (Shakespeare desk 12-09): ch08, told in scenes on a placeholder Coldbrook (Dexter).",
+ "Chapter": "ch08",
+ "Start": {
+  "Map": "coldbrook",
+  "At": [
+   2,
+   8
+  ],
+  "Facing": "N"
+ },
+ "Maps": {
+  "coldbrook": {
+   "Kind": "town",
+   "Name": "Coldbrook",
+   "Picture": "coldbrook.png",
+   "_about": "NL-96 (Shakespeare 12-09, a placeholder for Dexter's art): the valley of Coldbrook. The King's Road along the south; the stream across the middle with its ford; the Host's ranks on both banks (h, the old field); the captain's fire (+) south of the ford; the dark great lamp on its mound to the north-east.",
+   "Rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTT",
+    "T.....hhhhhhhhhhhh.....T",
+    "T.....h..........h.....T",
+    "T.....h..........h.....T",
+    "~~~~~~~~~~__~~~~~~~~~~~~",
+    "T.....h....+.....h.....T",
+    "T.....h..........h.....T",
+    "T.....hhhhhhhhhhhh.....T",
+    "T======================T",
+    "TTTTTTTTTTTTTTTTTTTTTTTT"
+   ],
+   "Exit": "edge",
+   "EdgeNote": "Not that way. The Host is drawn up across the whole valley, and the road east goes through it.",
+   "Lamps": [
+    {
+     "Id": "coldbrook",
+     "Name": "the great lamp of Coldbrook",
+     "At": [
+      20,
+      2
+     ],
+     "Lit": false,
+     "LitBy": "flag:coldbrook-lit"
+    }
+   ],
+   "Places": [
+    {
+     "Id": "fire",
+     "Name": "the captain's fire",
+     "Area": [
+      [
+       11,
+       5
+      ],
+      [
+       11,
+       5
+      ]
+     ],
+     "Goes": null
+    },
+    {
+     "Id": "mound",
+     "Name": "the mound under the dark lamp",
+     "Area": [
+      [
+       19,
+       1
+      ],
+      [
+       21,
+       3
+      ]
+     ],
+     "Goes": null
+    }
+   ],
+   "People": [
+    {
+     "Id": "amory",
+     "At": [
+      12,
+      5
+     ],
+     "Talk": "ch08-talk.json:amory",
+     "If": "scene:ch08:s04"
+    }
+   ],
+   "Triggers": [
+    {
+     "Scene": "ch08:s01",
+     "Start": true,
+     "Once": true,
+     "Why": "east from the House, every great lamp dark"
+    }
+   ],
+   "Posts": [],
+   "Gates": [],
+   "Tokens": [],
+   "Touches": [],
+   "Dark": {
+    "SendsOneIn": 8,
+    "Where": "unlit tiles only, never the party's own",
+    "AppearsAt": "the edge of sight",
+    "Src": "Gandor K6 2.1"
+   }
+  }
+ }
+}

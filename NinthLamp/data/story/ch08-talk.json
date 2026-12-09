@@ -1,0 +1,65 @@
+{
+ "_about": "chapter 8 talk, from the scribe file's TALK section (Shakespeare); Gandor K18, NL-96",
+ "People": {
+  "amory": {
+   "Where": "his fire by the ford, Scenes 4 to 11",
+   "Look": "A grey soldier in an old coat, cooking nothing in a pan.",
+   "Words": {
+    "NAME": [
+     "Captain Roderick Amory, captain of foot, the king's, at COLDBROOK."
+    ],
+    "JOB": [
+     "I am a bailiff now. I would like not to be."
+    ],
+    "COLDBROOK": [
+     "We died here owing service. He never let us off."
+    ],
+    "HOST": [
+     "More than Sevengates. Fewer, if you help."
+    ],
+    "SEAL": [
+     "Under the LAMP. Whoever holds it can tell us to stand down."
+    ],
+    "LAMP": [
+     "I cannot go under it, lit or dark."
+    ],
+    "FARM": [
+     "There was one. West of here. I would like to see it."
+    ],
+    "KING": [
+     "He pays the ones who like the work."
+    ],
+    "BYE": [
+     "Mind the ford."
+    ],
+    "UNKNOWN": [
+     "That was after my time, or before it."
+    ]
+   }
+  },
+  "constance": {
+   "Where": "the road, Scene 2",
+   "Look": "A thin woman in a grey shawl, with a slate.",
+   "Words": {
+    "NAME": [
+     "You know my name."
+    ],
+    "JOB": [
+     "I counted for him. I have stopped."
+    ],
+    "COUNT": [
+     "Take it. I cannot carry it."
+    ],
+    "HUSBAND": [
+     "(She points east, and says nothing.)"
+    ],
+    "BYE": [
+     "If he does not come home, I will know you won."
+    ],
+    "UNKNOWN": [
+     "I only know numbers now."
+    ]
+   }
+  }
+ }
+}

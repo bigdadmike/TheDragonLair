@@ -3,6 +3,7 @@ Three range bands: long (-4 to hit), medium, close (+2). Each round every statio
 the gunners fire every turret, the engineer works the shields, the wing flies if it is out.
 A gun rolls d20 + Gunnery + the turret's grade against Defence: 10 + the pilot's rank + 2 if evading + the hull's agility.
 Shields soak first. A ship at a quarter of her hull is crippled; at nothing she is dead in space and towed. Nobody dies of it."""
+import re
 from . import core, dice, freight, loads, quirks, rng, ship as shipmod, systems, trade
 
 BANDS = ['close', 'medium', 'long']
@@ -531,6 +532,9 @@ def options(state):
     elif systems.turret_mod(ship) is None:               # s13: the button says the turrets will not fire (NetRunner's hand play)
         o = [('Hold the range. (The turrets %s: nothing fires.)' % ('are down' if systems.level(ship, 'turrets') >= systems.DOWN else 'have no power'), 'fire'),
              ('Evade. (+2 Defence this round)', 'evade')]
+    elif loads.count(ship, 'laser') == 0 and ship.get('Missiles', 0) <= 0:      # SF-80: no laser and the racks are empty
+        o = [('Hold the range. (%s: nothing fires.)' % ('The missile rack is empty' if loads.count(ship, 'missile') else 'No guns aboard'), 'fire'),
+             ('Evade. (+2 Defence this round)', 'evade')]
     else:
         aim = orders(state)['aim']
         kit = loads.words(ship) if loads.count(ship, 'laser') < n else '%d turret%s, 2d6' % (n, '' if n == 1 else 's')
@@ -538,7 +542,7 @@ def options(state):
              ('Evade and fire. (+2 Defence this round)', 'evade')]
     i = BANDS.index(f['Band'])
     pct = dice.odds([(helm(state), 'Pilot'), (ship['Agility'], 'agility')], helm_dc(e))
-    fires = '' if systems.turret_mod(ship) is None or not guns_powered(state) else ' and fire'     # no turrets: the range buttons do not promise a shot
+    fires = '' if systems.turret_mod(ship) is None or not guns_powered(state) or (loads.count(ship, 'laser') == 0 and ship.get('Missiles', 0) <= 0) else ' and fire'     # no turrets: the range buttons do not promise a shot
     if i > 0:
         o.append(('Close to %s range%s. (Pilot against DC %d, %d%%)' % (BANDS[i - 1], fires, helm_dc(e), pct), 'close'))
     if i < 2:
@@ -674,7 +678,7 @@ def act(state, cmd):
                 ship['Missiles'] -= 1
                 out.append('%s launches. The missile runs out on a long white line.' % _cap(gunner['Name']))
                 if e['Guns'] and foe_sys(e, 'turrets') < 2 and rng.randint(1, 20) >= loads.SHOT_DOWN:
-                    out.append("The %s's gunner finds it. A small bright flower, and nothing." % e['Ship'])
+                    out.append("The %s's gunner finds it. A small bright flower, and nothing." % re.sub(r'^(a|an) ', '', e['Ship']))   # SF-80
                     continue
             roll = rng.randint(1, 20)
             gr, glabel = gun_rank(state)
@@ -812,7 +816,7 @@ def _hail(state, e):
         pc = state['Pc']
         skill = 'Deceive' if core.rank(pc, 'Deceive') > core.rank(pc, 'Persuade') else 'Persuade'
         out.append('A tired voice on the open channel: "Heave to and open your hatches, or we open them for you."')   # SF-46: not "This is the two Wasps." 
-        if core.check(state, skill, 15, 'talking down the %s' % e['Ship']):
+        if core.check(state, skill, 15, 'talking down the %s' % re.sub(r'^(a|an) ', '', e['Ship'])):
             if e['Faction'] == 'RW' and state['Marks'] >= toll:
                 state['Marks'] -= toll
                 out.append('You talk fast. The Red Wake keeps books: they take a toll of %s, log your name as paid, and go.' % core.mk(toll))

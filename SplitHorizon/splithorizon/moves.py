@@ -185,7 +185,9 @@ def _run_moves(game):
                                                      'slip past' if cat == 'Stealth' else 'break')
                 if combo:
                     odds += ', COMBO %s +%d' % combo
-                out.append(move('Run %s on %s (%s %s, trace +%d%s)' % (program['Name'], node_id, ice['Type'], ice['Name'], cost, odds), 'run %s %s' % (program['Id'], node_id)))
+                seen = node_id in run['Scanned'] or node['Visited']     # SH-71 (Dexter hand-play 12-09): a button never names ICE the scan has not read
+                out.append(move('Run %s on %s (%s, trace +%d%s)' % (program['Name'], node_id, ('%s %s' % (ice['Type'], ice['Name'])) if seen else 'ICE ?', cost, odds),
+                                'run %s %s' % (program['Id'], node_id)))
         from . import netdepth
         wire = netdepth.trap(node, known_only=True) if node_id != run['Position'] else None
         if wire and wire['Kind'] == 'tripwire' and any(p['Category'] == 'Breaker' for p in loaded):

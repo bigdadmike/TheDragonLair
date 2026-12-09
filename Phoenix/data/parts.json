@@ -1307,7 +1307,7 @@
    "Text": [
     "The stabilizer gallery is a long room cut in the rock, lined with stabilizers like organ pipes, every gauge glowing.",
     "GridCorp's Project Abyss team is at the biggest of them: two in matte black with rifles, and one kneeling at its open panel with a tablet.",
-    "The integrity readout says 70. It is going down."
+    "The integrity readout is falling."
    ],
    "Approaches": [
     {
@@ -1402,11 +1402,11 @@
    "Approaches": [
     {
      "Key": "seal",
-     "Text": "A: Seal it. Put it back to sleep the way the builders did. (If it does not take, it stays open. (DC 16; 18 if the stabilizer is failing.))"
+     "Text": "A: Seal it. Put it back to sleep the way the builders did. (If it does not take, it stays open. DC 16; 18 if the stabilizer is failing.)"
     },
     {
      "Key": "data",
-     "Text": "B: Wake nothing. Take GridCorp's data and go. (GridCorp will hunt for what you took. (DC 14.))"
+     "Text": "B: Wake nothing. Take GridCorp's data and go. (GridCorp will hunt for what you took. DC 14.)"
     }
    ],
    "Results": {
@@ -1822,7 +1822,7 @@
    "CutBefore": "cs14",
    "Text": [
     "Boots on the service stair, a lot of them, in a hurry. Project Abyss is coming for the relay.",
-    "The channel reads 70. It is going down."
+    "On the terminal, the channel is falling."
    ],
    "Goal": "keep Greta's channel open while Project Abyss comes for the relay.",
    "Approaches": [
@@ -1871,7 +1871,7 @@
    "LevelTo": 6,
    "Level": "The crew reaches level 6.",
    "Ending": {
-    "Held": "She gives you the codes one by one, slowly, the way you read a number out to someone who is writing it down.",
+    "Held": "Her voice stays on the line a long time, and nobody in the room moves to end it.",
     "HeldFlag": "riven-sky-way",
     "Broken": "Three words through the static: \"the north stair\". Then nothing but the hum.",
     "BrokenFlag": "riven-sky-hint",

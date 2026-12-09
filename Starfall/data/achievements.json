@@ -4,7 +4,7 @@
   {
    "Id": "keys",
    "Name": "The Keys",
-   "Text": "Take the Marigold's papers from the Trust's clerk.",
+   "Text": "Take her papers from the Trust's clerk.",
    "Rule": "the tutorial's first scene is done"
   },
   {

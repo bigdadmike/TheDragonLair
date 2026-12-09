@@ -75,7 +75,7 @@ def _make(state, system, day, k):
     obj = r.choice(v['Objects']).replace('{good}', trade.name(good).lower())
     lots = r.randint(*v['Hold'])
     comp, cline = COMPLICATIONS[0] if r.random() < 0.35 else r.choice(COMPLICATIONS[1:])
-    if comp == 'customs' and not dest['Pattern']:
+    if comp == 'customs' and (not dest['Pattern'] or verb == 'survey'):     # SF-84 4: a survey brings back a reading, nothing to search
         comp, cline = COMPLICATIONS[0]
     shown = comp == 'none' or r.random() < 0.5
     pay = PRICE.get(verb, 1500)                                  # Gandor 18:15 1: flat, by the verb

@@ -989,9 +989,9 @@ class HouseFight(Fight):
 
 
 # ---------------------------------------------------------------------- NL-96 (Gandor K18 s5, s6): Coldbrook, chapter 8
-SOLDIER = {'Hp': 22, 'Ac': 13, 'Atk': 5, 'Dmg': (1, 8, 3), 'Attacks': 1, 'Speed': 5, 'Dex': 0, 'Owed': True}    # K18 s5: the Host's soldiers
+SOLDIER = {'Hp': 15, 'Ac': 13, 'Atk': 4, 'Dmg': (1, 8, 2), 'Attacks': 1, 'Speed': 5, 'Dex': 0, 'Owed': True}    # K18 s5 + addendum 2 (12:39): HP 15, +4, 1d8+2
 LIVERY = {'Hp': 13, 'Ac': 12, 'Atk': 4, 'Dmg': (1, 6, 2), 'Attacks': 1, 'Speed': 5, 'Dex': 0, 'Owed': True}     # K18 s6: the king's livery dead
-CROFT_GUARD = {'Hp': 60, 'Ac': 15, 'Atk': 6, 'Dmg': (1, 10, 3), 'Attacks': 2, 'Speed': 5, 'Dex': 0, 'Owed': True}  # K18 s6: K17's guardian
+CROFT_GUARD = {'Hp': 60, 'Ac': 15, 'Atk': 5, 'Dmg': (1, 10, 3), 'Attacks': 1, 'Speed': 5, 'Dex': 0, 'Owed': True}  # K18 s6 + addendum 2: ONE attack, +5
 
 
 class FordFight(Fight):
@@ -1000,7 +1000,7 @@ class FordFight(Fight):
     ENOUGH (K7 4, Parley: any hero, a free action, only with spoke-to-captain), which ends it and plays s05. No loss (K5): every hero down,
     the Host stops. over: 'bank' | 'won' | 'enough' | 'lost'."""
 
-    def __init__(self, heroes, rows, parley=False, bearer=None, late=(2, 2, 2)):
+    def __init__(self, heroes, rows, parley=False, bearer=None, late=(1, 1, 1)):   # K18 addendum 2: ONE more at rounds 2, 3, 4
         self.parley = bool(parley)
         self.late = list(late)
         self.n_sold = 0
@@ -1106,7 +1106,8 @@ class CroftFight(Fight):
         if not self.hero_turn() or self.acted:
             return False
         t = self.tok(self.current())
-        return board_mod.Board.distance((t['X'], t['Y']), self.table) <= 1          # touch the Seal
+        g = self.b.tokens.get('the undercroft guardian')
+        return bool(g and g['Down']) and board_mod.Board.distance((t['X'], t['Y']), self.table) <= 1   # K18 add. 2: only with the guardian down
 
     def light(self):
         if not self.can_light():

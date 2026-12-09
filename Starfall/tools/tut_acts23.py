@@ -105,6 +105,12 @@ d = json.load(open(PATH, encoding='utf-8'))
 clash = [k for k in S if k in d['Scenes'] and not d['Scenes'][k].get('_acts23')]
 if clash:
     sys.exit('scene ids already used: %s' % clash)
+# SF-74 (NetRunner 12-09): the scenes this script owns have since been edited in tut.json by hand (SF-71, SF-72, Shakespeare's words).
+# A re-run would put the old text back over them, so it stops and names them unless you pass --force.
+changed = [k for k in S if k in d['Scenes'] and {a: b for a, b in d['Scenes'][k].items() if a != '_acts23'} != S[k]]
+if changed and '--force' not in sys.argv:
+    sys.exit('these scenes in tut.json have been edited since this script made them, and a re-run would lose the edits: %s\n'
+             'Edit the lines here first, or pass --force to overwrite them.' % ', '.join(sorted(changed)))
 for k, v in S.items():
     v['_acts23'] = True
     d['Scenes'][k] = v

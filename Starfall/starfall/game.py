@@ -233,6 +233,8 @@ def shows(state, choice):
         return False
     if 'noholds' in cond and state['Ship']['Cargo'].get(cond['noholds']):
         return False
+    if 'renamed' in cond and state['Ship']['Name'] == 'Marigold':                         # SF-73: she has a name of her own now
+        return False
     if 'career' in cond and state['Pc']['Career'] != cond['career']:
         return False
     if 'rep' in cond and state['Rep'].get(cond['rep'], 0) < int(cond.get('min', 10)):
@@ -455,6 +457,10 @@ PORT_LINES = {
     'hub': 'A big port: clean pads, long queues, and a form for everything.',
 }
 
+LOW_LAW_LINES = {   # SF-80 Shakespeare: law 0-1 ports (Causeway) are not the forms-and-queues kind
+    'hub': 'A big port that runs on handshakes: crowded pads, no queues, and the forms are in the bin by the door.',
+}
+
 
 def _head(state):
     here = sector.here(state)
@@ -631,7 +637,7 @@ def _port_body(state):
             return ['A level like this one changes you. Raise one ability by 1.', '  ' + career.ability_line(pc)]
         return ['You have %d skill pick%s to spend.' % (pc.get('Picks', 0), '' if pc.get('Picks', 0) == 1 else 's'), 'What do you put the hours into?',
                 '  Skills: ' + career.skills_line(pc)]
-    lines = head + ['', here.get('Line') or '', here.get('Note') or '', PORT_LINES.get(here['Pattern'], 'Nothing here but a star, some rock, and whatever else came looking for quiet.'), '']
+    lines = head + ['', here.get('Line') or '', here.get('Note') or '', (here['Law'] <= 1 and LOW_LAW_LINES.get(here['Pattern'])) or PORT_LINES.get(here['Pattern'], 'Nothing here but a star, some rock, and whatever else came looking for quiet.'), '']
     lines.append('%s: hull %d/%d, fuel for %d span%s, %d of %d lots full. You have %s.' % (
         ship['Name'], ship['Hp'], ship['MaxHp'], ship['Fuel'], '' if ship['Fuel'] == 1 else 's', trade.used_holds(state), ship['Holds'], core.mk(state['Marks'])))
     if ship['Balance'] > 0:
@@ -906,7 +912,10 @@ def _port_options(state):
         return [('Autopilot to %s: %d spans.' % (nm, n), 'auto:' + sid) for n, nm, sid in sorted(far)] + [('Back to the chart.', 'sub:chart')]
     if sub == 'train':
         if pc.get('AbilityPicks'):
-            return [(a, 'ability:' + a) for a in core.data()['Abilities']]
+            ab = pc['Abilities']                     # SF-80: say which raise moves a modifier
+            return [(('%s %d to %d (modifier %+d to %+d)' % (a, ab[a], ab[a] + 1, core.mod(ab[a]), core.mod(ab[a] + 1)))
+                     if core.mod(ab[a] + 1) != core.mod(ab[a]) else ('%s %d to %d (modifier stays %+d)' % (a, ab[a], ab[a] + 1, core.mod(ab[a]))),
+                     'ability:' + a) for a in core.data()['Abilities']]
         return [(s, 'train:' + s) for s in sorted(core.data()['Skills']) if pc['Skills'].get(s, 0) < 6] + back
     if sub == 'freight':
         return freight.options(state)
@@ -1390,8 +1399,22 @@ def command(state, cmd):
     outposts.tick(state)
     if state.get('Marks', 0) < 0 and state.get('Ship'):
         shipmod.arrears(state, state['Out'])  # SF-70 (Gandor 12:08 b): whatever charged it, the marks stop at zero
+    hold_news(state)                          # SF-75 (Gandor 12:40): a NEWS line waits until the story scene ends
     achieve.check(state)                      # SF-19: anything just earned, said once
     return view(state)
+
+
+def hold_news(state):
+    """SF-75 (Gandor 12-09 12:40): a NEWS line does not print in the middle of a story scene. While the screen is a scene,
+    NEWS lines are taken out of the output and kept; the first screen after the scene says them."""
+    out = state.get('Out') or []
+    if state.get('Screen') == 'scene':
+        news = [l for l in out if str(l).startswith('NEWS: ')]
+        if news:
+            state['Out'] = [l for l in out if not str(l).startswith('NEWS: ')]
+            state.setdefault('NewsHeld', []).extend(news)
+    elif state.get('NewsHeld'):
+        state['Out'] = out + state.pop('NewsHeld')
 
 
 # the tutorial's later scenes fire where the ship is, once each (S3 Acts II and III): [port, flag needed, flag set, scene]

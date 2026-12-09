@@ -42,7 +42,7 @@
   },
   "sf3-2": {
    "Text": [
-    "Two spans to the Shoal, flown without a stop: nine days aboard, the longest the Marigold has made since she came out. On the fourth day, between spans, nobody sleeps. The ship goes about her business with the lights low. On the eighth day, deep in the Long, the comms board lights by itself with a call sign none of you has ever seen on it, and goes dark again, and the ship logs it without comment, as if she had been expecting it.",
+    "Two spans to the Shoal, flown without a stop: nine days aboard, the longest the {ship} has made since she came out. On the fourth day, between spans, nobody sleeps. The ship goes about her business with the lights low. On the eighth day, deep in the Long, the comms board lights by itself with a call sign none of you has ever seen on it, and goes dark again, and the ship logs it without comment, as if she had been expecting it.",
     "{ship}> Day eight. The log has a call sign. Fleet command, Home Fleet. The log has it as a test of the board."
    ],
    "Choices": [
@@ -138,8 +138,14 @@
   },
   "sf3-5": {
    "Text": [
-    "Both fleets begin hailing at once on the old bands, and nobody in the Tail has the codes to answer: forty-one years of modern boards hear nothing. The Remnant's commodore tries and fails. The Trust tries and fails. The bands fill with the same question from a hundred ships, in two fleets' voices, louder and louder: who are you, where are we, stand down or be fired on. Then the Marigold's comms board answers, by itself, on both bands at once, in the old codes.",
-    "{ship}> Fleet packet Marigold, on passage, with the fleets' mail. The log has both codes, Captain. They can hear us."
+    "Both fleets begin hailing at once on the old bands, and nobody in the Tail has the codes to answer: forty-one years of modern boards hear nothing. The Remnant's commodore tries and fails. The Trust tries and fails. The bands fill with the same question from a hundred ships, in two fleets' voices, louder and louder: who are you, where are we, stand down or be fired on. Then the {ship}'s comms board answers, by itself, on both bands at once, in the old codes.",
+    "{ship}> Fleet packet Marigold, on passage, with the fleets' mail. The log has both codes, Captain. They can hear us.",
+    {
+     "Text": "Her fleet papers still say Marigold.",
+     "If": {
+      "renamed": 1
+     }
+    }
    ],
    "Choices": [
     {
@@ -255,7 +261,7 @@
   "sf3-8a": {
    "Text": [
     "You read the paper to the fleets, all of it: the Trust holds forty-one years of their pay and calls it a debt they owe. The admiral laughs, once. Two fleets of guns turn, very slowly, toward the Trust's lit liner. Nobody fires. Nobody needs to. By morning the Trust's clerks have signed over the back pay, and with it half the paper in the Tail, yours among it. The sacks go across to the flagship one at a time, by hand.",
-    "{ship}> Day three hundred and one. Paper on the Marigold: cleared. Mail: delivered. Good morning, Captain."
+    "{ship}> Day three hundred and one. Paper on the {ship}: cleared. Mail: delivered. Good morning, Captain."
    ],
    "Choices": [
     {
@@ -331,7 +337,7 @@
   "sf3-8c": {
    "Text": [
     "You read them the Trust's claim and tell them it is good. The admiral is silent. Then, ship by ship, the fleets stand down their guns and wait to be taken, because they are disciplined, and the paper says so. The Trust's clerks go aboard with ledgers. It takes a month. Nobody in the Tail will ever forgive you, and nobody will ever fine you again. The mail is entered as an asset, and sold.",
-    "{ship}> Day three hundred and one. Paper on the Marigold: cleared by the Trust. Mail: sold. Good morning, Captain."
+    "{ship}> Day three hundred and one. Paper on the {ship}: cleared by the Trust. Mail: sold. Good morning, Captain."
    ],
    "Choices": [
     {
@@ -385,7 +391,7 @@
   "sf3-8d": {
    "Text": [
     "You tell them everything: the forty-one years, the governments, the families, the debts, the Tail as it is. Then you tell them they can choose. The admiral asks for an hour. When the hour is up, the fleets turn, all of them, and line up on the edge of the Shoal, facing outward, into the dark past Lastlight where nothing is charted. \"We will go on,\" she says. \"Somewhere nobody owes anybody. Keep the letters, Marigold. Deliver them. That is the last order.\" The fleets go Long.",
-    "{ship}> Day three hundred and one. The Shoal: empty. Mail: aboard, for delivery. Paper on the Marigold: due day three hundred and eight. Good morning, Captain."
+    "{ship}> Day three hundred and one. The Shoal: empty. Mail: aboard, for delivery. Paper on the {ship}: due day three hundred and eight. Good morning, Captain."
    ],
    "Choices": [
     {
@@ -548,7 +554,7 @@
    "Text": [
     "AFTERWARDS.",
     {
-     "Text": "Lieutenant Ada Corwen. She signs off the Marigold the day the fleets are taken, and does not say where she is going.",
+     "Text": "Lieutenant Ada Corwen. She signs off the {ship} the day the fleets are taken, and does not say where she is going.",
      "If": {
       "flag": "boat-survivor-aboard"
      }

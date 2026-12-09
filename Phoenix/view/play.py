@@ -281,8 +281,11 @@ class View(object):
                 y = max(y + 62, y2 + 4)
             y = self.text(['', 'Building your own from the book (Chapters 3 and 4) comes in the next build. These four are ready for the Underveil.'], self.small, DIM, x, y, wd)
         elif sc == 'end':
-            y = self.text(['END OF PROTOTYPE P-1', '', 'The day goes on: the Forgotten Plaza at 4 PM, the yards at night, Vault 42 at midnight. That is the next build.', '',
-                           'What you carry forward:'] + self.carried(), self.font, INK, x, y, wd, 6)
+            from phoenix import BUILD                         # Dexter SHIP2-PX 12-09: the end screen still said P-1's "That is the next build" after P-4
+            last = BUILD == 'P-4'
+            y = self.text((['END OF THE ADVENTURE', '', 'Greta is still in the Iron Spire, and the Spire is still listening. That is the campaign.', '']   # stand-in words (Shakespeare)
+                           if last else ['END OF PROTOTYPE %s' % BUILD, '', 'The story goes on in the next build.', ''])
+                          + ['What you carry forward:'] + self.carried(), self.font, INK, x, y, wd, 6)
         else:
             p = game.part(st)
             s.blit(self.big.render(p['Title'].upper(), True, INK), (x, y))

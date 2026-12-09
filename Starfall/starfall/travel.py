@@ -61,6 +61,8 @@ def depart(state, target_id):
             if bf and booked and state.pop('BookedLate', False):        # s13 4: late at the right port, half, as a late job
                 late_n = min(booked, cab)
         ice = min(ship['Ice'], max(state.pop('BookedIce', 0), rng.randint(0, 3)))
+        if not dest.get('Pattern'):                                     # SF-80: nobody books passage to a system with no port
+            cab, ice, late_n = carried, 0, 0
     special = 0
     if origin['Pattern']:                                               # Gandor G12 5: the port card's fare takes a cabin first
         from . import portdeck
@@ -212,7 +214,8 @@ def _event(state, origin, dest):
         if foe['Kind'] in ('wasp', 'wasps'):                           # s5.4: fighters with no hull behind them have no name in the log
             seen = '%s> Contact off the exit point: %s. They have been waiting.' % (ship, commissions.FOE_WORDS[foe['Kind']])
         else:
-            seen = '%s> Contact off the exit point. A %s. The log has her as the %s. She has been waiting.' % (ship, foe['Name'], foe['Ship'])
+            seen = '%s> Contact off the exit point. %s %s. The log has her as the %s. She has been waiting.' % (
+                ship, 'An' if foe['Name'][:1].lower() in 'aeiou' else 'A', foe['Name'], foe['Ship'])      # SF-80: not "A armed trader"
         shipfight.start(state, [foe], why='pirates', band='long', text=['You come out of the Long and the board lights up at once.', seen])
         state['Back'] = 'arrive'
 
@@ -258,7 +261,8 @@ def event_act(state, cmd):
             state['Rep']['FH'] = state['Rep'].get('FH', 0) + 1
             out.append('Two hours in a stranger\'s engine room and the fans turn over. The prospector presses %s on you and will not hear no.' % core.mk(gift))
         else:
-            out.append('You cannot fix it, but you can take them aboard. They ride in your galley, drinking your tea.')
+            out.append('You cannot fix it, but you can take them aboard. They ride in to %s in your galley, drinking your tea, '
+                       'and go ashore there with their thanks and nothing else.' % here['Name'])      # SF-84 2: they were never put ashore
         core.gain_xp(state, 30, 'a life saved')
     elif cmd == 'ev:board' and ev == 'derelict':
         if core.check(state, 'Zero-G', 12, 'crossing to the wreck'):
@@ -386,6 +390,8 @@ def land(state):
                     day = p['Day']
                     _lg.note_port(state, s2)
                     _lg.book(state)['Ports'][i]['Day'] = day          # still "seen" when you saw it; the prices are today's
+                    if p.get('Sheet'):
+                        _lg.book(state)['Ports'][i]['Sheet'] = True       # SF-80: still a sheet, not a board you saw
         from . import outposts as _op                     # SF-36: what the outpost earned and owes
         _op.settle(state)
         from . import game as _g                          # GM-E6: a letter carried here pays as you land

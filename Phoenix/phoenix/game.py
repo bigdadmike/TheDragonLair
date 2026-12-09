@@ -659,12 +659,16 @@ def fight_start(st):
     st['JoinsNext'] = st['FightNext'].get('Joins')
     st['FightNext'] = None
     st['Screen'] = 'fight'
-    fw = part(st).get('FightWords') if (fd.get('Node') or fd.get('Seal') or fd.get('Waves') or fd.get('Integrity')) else None
+    fw = part(st).get('FightWords')                               # PX-81 (Dexter): every fight that has an Intro says it (Part 6's stalkers never did)
+    fw = fw if fw and fw.get('Intro') and fw.get('Id', fd.get('Id', st['Fight']['Id'])) == st['Fight']['Id'] else None
     st['Out'].append('FIGHT: %s. %s' % (fd['Title'], ('%s successes at the node pull the fragment and end it.' % {2: 'Two', 3: 'Three'}.get(fd['Node']['Need'], str(fd['Node']['Need']))) if fd.get('Node') else 'Put them down.'))
     if fw:
         intro = fw['Intro']
         if any(x['Name'].startswith('turret') for x in foes) and intro.startswith('As the last turret dies, '):   # hand-play BAD: a turret is still up
             intro = 'A turret is still firing when ' + intro[len('As the last turret dies, '):]
+        if st['Fight'].get('SealOpen') and intro.startswith('As the last turret dies, '):   # PX-80 (Shakespeare's hand-play): the codes opened the seal
+            intro = ('The gate swings open on the Resistance\'s codes, and the Riftveil constructs rise from under the platform and turn to it, '
+                     'like flowers to a lamp. The Syndicate reinforcements do not: they come round the corner with breach-lit eyes.')
         objective = fw.get('Objective', '')
         if objective and st['Fight'].get('Integrity') is not None:     # PX-64: the stabilizer's words carry its number and the holder's odds
             hd = fd['Integrity']['Hold']

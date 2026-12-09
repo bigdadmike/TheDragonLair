@@ -329,7 +329,7 @@ def _known_pay(state, sid, g):
     from . import ledger
     p = ledger.book(state)['Ports'].get(sid)
     if p and p['Goods'].get(g) and p['Goods'][g][1]:
-        return p['Goods'][g][1], p['Day']
+        return p['Goods'][g][1], p['Day'], bool(p.get('Sheet'))   # SF-80: a broker's sheet is not a board you saw
     return None
 
 
@@ -363,7 +363,8 @@ def advice(state, far=4):
         best.sort()
         for _, n2, _, name, sid, seen, pat in best[:2]:
             out.append(('%d %s: %s (%s, %d span%s)%s.' % (n, nm, name, pat, n2, '' if n2 == 1 else 's',
-                        (', paid %s a lot when you saw it on day %d' % (core.mk(seen[0]), seen[1])) if seen else ', price not yet seen'), sid))
+                        ((', paid %s a lot on a broker\'s sheet you read on day %d' if seen[2] else ', paid %s a lot when you saw it on day %d')
+                         % (core.mk(seen[0]), seen[1])) if seen else ', price not yet seen'), sid))
     free = max(0, ship['Cabins'] - 1 - len(ship.get('Crew', [])))
     if free:
         out.append(('Cabins: %d free. Fares are paid at your next landing, wherever it is; ports with a higher Law book more '
