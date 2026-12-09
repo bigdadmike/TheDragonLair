@@ -141,7 +141,10 @@ async def main():
             run = play.handle(v, v.w, ev) and run
             if ev.type in (pygame.MOUSEBUTTONDOWN, pygame.KEYDOWN):
                 keeper.moved()
+        at = (getattr(v.w, 'map_id', None), getattr(v.w, 'x', None), getattr(v.w, 'y', None))
         v.walk_tick()
+        if (getattr(v.w, 'map_id', None), getattr(v.w, 'x', None), getattr(v.w, 'y', None)) != at:
+            keeper.moved()                                # NL-05 (NetRunner): a clicked walk steps over many frames; save where it ends
         v.draw()
         clock.tick(30)
         await asyncio.sleep(0)
