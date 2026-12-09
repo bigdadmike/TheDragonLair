@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.join(HERE, 'web'))
 import pygame
 import json, tempfile
 import textfront
+import chartview                         # SF-08 (Gandor): the star chart, drawn
 import websave
 from starfall import game
 
@@ -121,7 +122,7 @@ async def main():
 
     bar = websave.Bar(pygame, textfront.W)
     keeper = websave.Keeper('starfall', 'Starfall-save.json', snapshot, restore, bar)
-    front = textfront.TextFront(screen, lambda: game.view(st), lambda c: game.command(st, c), 'Starfall', accent=(255, 190, 90), keeper=keeper)
+    front = chartview.ChartFront(screen, lambda: game.view(st), lambda c: game.command(st, c), 'Starfall', accent=(255, 190, 90), keeper=keeper)   # SF-08: the drawn chart
     keeper.start()
     clock = pygame.time.Clock()
     while True:
