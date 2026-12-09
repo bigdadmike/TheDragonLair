@@ -155,7 +155,7 @@ const SPECIAL=['a talking door that wants a secret','a shrine that answers one q
 // ================================================================ THE ENCOUNTER TABLE (Gandor's ruling 5.1, 12-07; our own curve, no book's blocks)
 /* A monster has a RANK 0 to 10 and takes its rank's numbers. A party can meet so many points a head, by level. FAIR is won 97 in 100
    with someone down one fight in three; HARD 85 in 100 with one down most fights (Gandor's sim, docs\sim_ssgms_encounters.py). */
-const COST=[1,2,3,4,6,8,11,16,23,32,45],FAIRL=[1,1.5,2,3,5,6,6.5,8,8.5,11],HARDL=[1.5,2,3,4,6,6.5,8,8.5,11,11.5];
+const COST=[1,2,3,4,6,9,12,17,24,33,46],FAIRL=[1,1.5,2,3,5,6,6.5,8,8.5,11],HARDL=[1.5,2,3,4,6,6.5,8,8.5,11,11.5];
 const lineOf=(t,lv)=>lv<=10?t[lv-1]:t[9]+(lv-10)*1.2;                       // above level 10 is not measured: a straight line on
 function stat(rank){return{hp:rank?6+11*rank:5,ac:12+Math.floor(rank/3),hit:3+Math.floor(rank/2)+(rank>=4?1:0),dmg:Math.round(3+2.5*rank),att:rank>=10?3:rank>=5?2:1}}
 function statLine(rank){const s=stat(rank);return 'rank '+rank+': '+s.hp+' hit points, armour '+s.ac+', +'+s.hit+' to hit, '+s.dmg+' damage'+(s.att>1?', '+s.att+' attacks':'')}
