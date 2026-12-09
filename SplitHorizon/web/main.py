@@ -9,7 +9,7 @@ import pygame
 import json, tempfile
 import textfront
 import websave
-from splithorizon import console, moves, party, state as state_module
+from splithorizon import console, dossier, finance, life, moves, news, party, phone, pulse, state as state_module
 
 try:
     import platform
@@ -118,6 +118,7 @@ class Web(object):
     """The welcome (how you like to play, who you are), then the console game with the window's own move list."""
     def __init__(self):
         self.game, self.step, self.diff, self.role, self.screen, self.log, self.menu = None, 'welcome', 'normal', 'decker', '', [], None
+        self.page = None                                  # the window's side screens (owner 16:47): dossier, phone, news, life
 
     def view(self):
         if self.step == 'welcome':
@@ -129,15 +130,108 @@ class Web(object):
                     'Options': [{'Text': w, 'Cmd': 'role:' + r} for r, w in ROLES]}
         g, st = self.game, self.game['State']
         rib = [('Day', str(st['Day'])), ('Credits', str(st['Credits'])), ('Heat', str(st['Heat'])), ('Level', str(st['Level']))]
+        if self.page:
+            v = self.page_view()
+            v['Ribbon'] = rib
+            return v
         if self.menu:
             plates = dict(RIBBON)[self.menu]
             return {'Title': self.menu, 'Text': self.log[-300:], 'Ribbon': rib,
                     'Options': [{'Text': n, 'Cmd': c} for n, c in plates] + [{'Text': 'Back', 'Cmd': 'menu:'}]}
         m = moves.moves(g, self.screen)
-        opts = [{'Text': mv['Label'], 'Cmd': mv['Command']} for mv in m['Moves'] if not str(mv['Command']).startswith('open:')]
+        opts = [{'Text': mv['Label'], 'Cmd': mv['Command']} for mv in m['Moves'] if str(mv['Command']) != 'open:matrix']
         if g['Run'] is None and not st['Pending'] and not st['PendingEvent'] and not g.get('Fight') and not g.get('Desk'):
             opts += [{'Text': 'Menu: %s' % name.title(), 'Cmd': 'menu:' + name} for name, _ in RIBBON if name != 'RUN']
-        return {'Title': '%s   %s' % (console.prompt(g), m.get('Title') or ''), 'Text': self.log[-300:], 'Ribbon': rib, 'Options': opts}
+        return {'Title': '%s   %s' % (console.prompt(g), m.get('Title') or ''), 'Text': self.log[-300:], 'Ribbon': rib, 'Options': opts,
+                'Keys': {'d': 'open:dossier', 'p': 'open:phone', 'n': 'open:news', 'l': 'open:life'}}
+
+    # ---------------------------------------------------------- the PC window's side screens, in words
+    def page_view(self):
+        g, st, ct = self.game, self.game['State'], self.game['Content']
+        name = self.page
+        back = [{'Text': 'Back to the game', 'Cmd': 'page:back'}]
+        if name.startswith('dossier'):
+            tab = name.split(':')[1] if ':' in name else 'runner'
+            d = dossier.dossier_model(g)
+            t = []
+            if tab == 'runner':
+                t = ['%s - %s, level %d (%s)' % (d['Handle'].upper(), d['Role'], d['Level'], d['Rank']),
+                     'XP %d (next level at %d)   Skill points %d' % (d['Xp'], d['XpTo'], d['SkillPoints']),
+                     'Day %d, act %d.   Difficulty: %s.   Rating: %s.' % (d['Day'], d['Act'], d['Difficulty'], d['Rating'])]
+                if d['Background']:
+                    t += ['Before the deck: %s. %s' % (d['Background'], d['BackgroundLine'])]
+                t += ['', 'Heat %d   Humanity %d   Satisfaction %s   Credits %d   Outfit: %s' % (d['Heat'], d['Humanity'], d['Satisfaction'], d['Credits'], d['Outfit']),
+                      'Reputation: ' + (', '.join('%s %s' % kv for kv in sorted(d['Rep'].items())) or 'none yet'), '', 'SKILLS']
+                for sk in d['Skills']:
+                    t.append('%-22s %s %s' % (sk['Name'], '#' * sk['Rank'] + '.' * max(0, 5 - sk['Rank']), ('- ' + sk['Changes']) if sk['Changes'] else ''))
+                t += ['', 'IMPLANTS'] + (['%s (humanity -%d): %s' % (i['Name'], i['Humanity'], i['What']) for i in d['ImplantRows']] or ['none'])
+            elif tab == 'deck':
+                dk = d['Deck']
+                t = ['THE DECK: %s' % (dk['Chassis'] or 'your deck'), 'Memory %d of %d   Integrity %d   Trace %d   Cooling %d' % (dk['Memory'], dk['MemoryMax'], dk['Integrity'], dk['Trace'], dk['Cooling']), '', 'PROGRAMS']
+                for c in sorted(d['Programs'], key=lambda c: (not c['Loaded'], c['Category'], c['Name'])):
+                    t.append('%s %s (%s) strength %d, %d ticks, memory %d%s' % ('[loaded] ' if c['Loaded'] else '[stored] ', c['Name'], c['Category'], c['Strength'], c['Ticks'], c['Memory'],
+                                                                              (', protocol ' + c['Protocol']) if c['Protocol'] else ''))
+                    if c['What']:
+                        t.append('    ' + c['What'])
+            elif tab == 'crew':
+                t = ['THE CREW']
+                for m in d['Crew']:
+                    t += ['%s - %s%s, wage %d. Loyalty %d, burnout %d.%s%s' % (m['Name'], m['Class'], (' (%s)' % m['School']) if m['School'] else '', m['Wage'], m['Loyalty'], m['Burnout'],
+                                                                         ' Seated for the next job.' if m['Seated'] else '', ' OUT for now.' if m['Out'] else '')]
+                    if m['Line']:
+                        t.append('    "%s"' % m['Line'])
+                if not d['Crew']:
+                    t.append('No crew yet.')
+            elif tab == 'standing':
+                t = ['STANDING WITH THE FACTIONS (-100 to 100)']
+                for f in d['Standing']:
+                    t.append('%-28s %+4d  %s' % (f['Name'], f['Value'], f['Rank']))
+            opts = [{'Text': 'Dossier: %s' % x.title(), 'Cmd': 'page:dossier:' + x} for x in ('runner', 'deck', 'crew', 'standing') if x != tab]
+            return {'Title': 'DOSSIER: %s' % tab.upper(), 'Text': t, 'Top': True, 'Options': opts + back}
+        if name.startswith('phone'):
+            who = name.split(':', 1)[1] if ':' in name else ''
+            if who:
+                box = phone.thread(st, who)
+                t = ['PHONE: %s' % who.upper(), '']
+                for m in box:
+                    kind = m.get('Kind', 'text')
+                    t += ['#%d  day %d%s' % (int(m['N']), int(m['Day']), ('  ' + kind.upper()) if kind != 'text' else ''), m['Text'], '']
+                opts = []
+                for o, record in pulse.offers_open(st, ct):
+                    if record.get('From') == who:
+                        t += ['OFFER %d: %s' % (int(o['N']), record.get('Text', 'An offer.')), '']
+                        opts += [{'Text': 'Offer %d: yes' % int(o['N']), 'Cmd': 'answer:%d:yes' % int(o['N'])}, {'Text': 'Offer %d: no' % int(o['N']), 'Cmd': 'answer:%d:no' % int(o['N'])}]
+                return {'Title': 'Phone: %s' % who, 'Text': t, 'Options': opts + [{'Text': 'All messages', 'Cmd': 'page:phone'}] + back}
+            found = phone.threads(st)
+            t = ['PHONE: %d unread.' % phone.unread(st), ''] + ['%s%s: %s' % (s, ' (%d new)' % n if n else '', last['Text'][:120]) for s, n, last in found]
+            if not found:
+                t.append('No messages.')
+            return {'Title': 'Phone', 'Text': t, 'Top': True,
+                    'Options': [{'Text': 'Read %s%s' % (s, ' (%d new)' % n if n else ''), 'Cmd': 'page:phone:' + s} for s, n, _ in found] + back}
+        if name.startswith('news'):
+            which = name.split(':', 1)[1] if ':' in name else ''
+            outlets = news.rules(ct).get('Outlets') or {}
+            if which == 'feed':
+                t = ['THE FEED: every line the city put out.', ''] + list(reversed(st.get('Feed', [])))[:200]
+            else:
+                t = news.paper_text(st, ct, which, days=14)
+            opts = [{'Text': o['Name'], 'Cmd': 'page:news:' + k} for k, o in outlets.items() if k != which] + ([{'Text': 'The feed', 'Cmd': 'page:news:feed'}] if which != 'feed' else [])
+            return {'Title': 'The papers, day %d' % int(st['Day']), 'Text': t, 'Top': True, 'Options': opts + back}
+        if name.startswith('life'):
+            t = list(life.goals_text(st, ct)) + ['', 'Jones (the rival) chases the same four goals. Reach yours first.', '']
+            t += list(life.career_text(st, ct)) + [''] + list(life.school_text(st, ct)) + [''] + list(life.bank_text(st, ct)) + ['']
+            money = finance.summary(st, ct)
+            t.append('MONEY: net worth %d. This week: earned %d, spent %d.' % (money['Net'], money['Earned'], -money['Spent']))
+            for heading, items in money['Sections']:
+                if heading.startswith('What you hold'):
+                    continue
+                t.append(heading.upper())
+                for label, value in items:
+                    t.append('  %s %s' % (label, ('%+d' % value) if isinstance(value, int) and value else ('' if isinstance(value, int) else value)))
+            more = [{'Text': l, 'Cmd': c} for l, c in (('Stores', 'screen:stores'), ('Home', 'screen:home'), ('Pawn', 'screen:pawn'), ('Undertow', 'screen:den'), ('Markets', 'screen:market'))]
+            return {'Title': 'Life', 'Text': t, 'Top': True, 'Options': more + back}
+        self.page = None
+        return self.view()
 
     def send(self, line):
         self.log.append('> ' + line)
@@ -154,8 +248,17 @@ class Web(object):
             self.step = 'game'
         elif cmd.startswith('menu:'):
             self.menu = cmd[5:] or None
+        elif cmd.startswith('open:') or cmd.startswith('page:'):
+            name = cmd.split(':', 1)[1]
+            if name in ('matrix', 'back', ''):
+                self.page = None
+            else:
+                self.page, self.menu = name, None
+        elif cmd.startswith('answer:'):
+            _, n, word = cmd.split(':')
+            self.send('reply %s %s' % (n, word))
         else:
-            self.menu = None
+            self.menu, self.page = None, None
             if cmd.startswith('screen:job:') or (cmd.count(':') == 2 and cmd.startswith('screen:')):
                 self.screen = cmd[7:]
             elif cmd.startswith('screen:'):
@@ -195,10 +298,10 @@ async def main():
         state = state_module.load(TMP)
         w.game = console.new_game(state, console.load_content(), '')
         w.log = list(obj.get('Log') or []) + ['', 'Welcome back, %s. Day %d.' % (state.get('Handle', 'runner'), int(state.get('Day', 1)))]
-        w.diff, w.role, w.step, w.screen, w.menu = obj.get('Diff', 'normal'), obj.get('Role', 'decker'), 'game', '', None
+        w.diff, w.role, w.step, w.screen, w.menu, w.page = obj.get('Diff', 'normal'), obj.get('Role', 'decker'), 'game', '', None, None
         front.refresh()
 
-    bar = websave.Bar(pygame, textfront.W)
+    bar = websave.Bar(pygame, textfront.W, keys=(('Dossier', pygame.K_d), ('Phone', pygame.K_p), ('News', pygame.K_n)))
     keeper = websave.Keeper('splithorizon', 'SplitHorizon-save.json', snapshot, restore, bar)
     front = textfront.TextFront(screen, w.view, w.command, 'Split Horizon', accent=(90, 220, 255), keeper=keeper)
     keeper.start()
