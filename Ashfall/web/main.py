@@ -326,7 +326,19 @@ class Web(object):
                 self.web_cmd(cmd)
         else:
             game.command(self.st, cmd)
+        self.companions()
         return self.view()
+
+    def companions(self):
+        """A companion's turn in a fight is the game's 'bot' move (the PC window runs it by itself). Run it here too, or the
+        fight would stop with no buttons (found in Doc's AF-01 soak, 12-08)."""
+        for _ in range(40):
+            if self.st is None:
+                return
+            opts = game.view(self.st)['Options']
+            if not opts or any(c != 'bot' for _, c in opts):
+                return
+            game.command(self.st, 'bot')
 
 
 TMP = os.path.join(tempfile.gettempdir(), 'ashfall_web.json')
@@ -350,6 +362,7 @@ async def main():
             json.dump(obj['State'], h)
         w.st = game.load(TMP)
         w.diff, w.step, w.page = obj.get('Diff', 'normal'), 'game', None
+        w.companions()
         w.st['Log'] = list(w.st.get('Log') or [])[-300:] + ['', 'Welcome back, wanderer. Day %d.' % w.st.get('Day', 1)]
         front.refresh()
 
