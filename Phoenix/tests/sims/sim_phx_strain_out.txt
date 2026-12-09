@@ -1,0 +1,23 @@
+RULED: long rest -2 Strain, overdraw at most your proficiency bonus between long rests. TEN ADVENTURES (30 game days)
+PB+2 affinity Low      plays careful                 mutations in 10 adventures 1.34 | none  26% | first in adventure 4 (median)
+PB+2 affinity Low      plays normal                  mutations in 10 adventures 2.14 | none  11% | first in adventure 3 (median)
+PB+2 affinity Low      plays heavy                   mutations in 10 adventures 10.48 | none   0% | first in adventure 1 (median)
+PB+2 affinity Moderate plays careful                 mutations in 10 adventures 1.18 | none  30% | first in adventure 4 (median)
+PB+2 affinity Moderate plays normal                  mutations in 10 adventures 1.18 | none  30% | first in adventure 4 (median)
+PB+2 affinity Moderate plays heavy                   mutations in 10 adventures 9.98 | none   0% | first in adventure 1 (median)
+PB+2 affinity High     plays careful                 mutations in 10 adventures 1.04 | none  35% | first in adventure 4 (median)
+PB+2 affinity High     plays normal                  mutations in 10 adventures 1.04 | none  35% | first in adventure 4 (median)
+PB+2 affinity High     plays heavy                   mutations in 10 adventures 9.45 | none   0% | first in adventure 1 (median)
+
+with a Breach Medic in the crew
+affinity High plays normal , medic                   mutations in 10 adventures 1.03 | none  35% | first in adventure 4 (median)
+affinity High plays heavy  , medic                   mutations in 10 adventures 7.21 | none   0% | first in adventure 1 (median)
+
+PB +4 (levels 9-10)
+PB+4 affinity High plays careful                     mutations in 10 adventures 1.04 | none  35% | first in adventure 4 (median)
+PB+4 affinity High plays normal                      mutations in 10 adventures 1.04 | none  35% | first in adventure 4 (median)
+PB+4 affinity High plays heavy                       mutations in 10 adventures 1.04 | none  35% | first in adventure 4 (median)
+
+AS FIRST TRIED (long rest -1, no cap), for the record
+first try, affinity High plays careful               mutations in 10 adventures 1.15 | none  31% | first in adventure 4 (median)
+first try, affinity High plays heavy                 mutations in 10 adventures 12.13 | none   0% | first in adventure 1 (median)

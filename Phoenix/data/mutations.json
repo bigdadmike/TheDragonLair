@@ -1,0 +1,34 @@
+{
+ "_about": "THE MUTATION TABLE for the game (Gandor, card PX-08, 2026-12-08). Source: book v1.2 Chapter 7 (03_traits-flaws-and-the-breach.md), RULINGS-P1 s1 (measured). Words: Shakespeare's P-1_check-round-and-breach-cut_v1.json (BreachCut: Strain, Gifts[Name].Frame/Memory, Marks[Name]) by the same Names. Art: Dexter's art/marks/mark_<crew>_<n>_<slug>.png (and _112). Effect keys are for code; Rule is what the sheet shows.",
+ "Strain": {
+  "Rise": "Each point overdrawn: +1 Strain. Each failed save against breachfire or an anomaly: +1 Strain.",
+  "Roll": "Each time Strain rises: roll a d20 in sight. Equal to or under the new Strain: MUTATE (one gift and one mark), then Strain = 0.",
+  "Show": "The sheet always shows 'next rise: N in 20' (N = Strain + 1).",
+  "LongRest": -2, "MedicPurge": -1,
+  "Measured": "A crew inside its pools mutates about once in ten adventures; one that overdraws everything, about once an adventure (research\\sim_phx_strain_out.txt)."
+ },
+ "Choose": {
+  "story": "Roll two marks; the player keeps one. The gift is rolled.",
+  "thick": "Roll the gift and the mark (d6 each). The player may instead choose both with the GM when the moment calls for it (in the game: no).",
+  "master": "Roll both. No choice.",
+  "Repeat": "A mark already held is rolled again. A gift already held is rolled again, except Enhanced (it may stack, a different ability each time, none above 20).",
+  "SixMarks": "A character with six marks is a Child of the Breach: origin shows Riftborn on the sheet from then on."
+ },
+ "Gifts": [
+  {"N": 1, "Id": "enhanced", "Name": "Enhanced", "Rule": "+1 to one ability score (the player picks; maximum 20).", "Effect": {"ability_plus": 1, "pick": "ability"}},
+  {"N": 2, "Id": "another-limb", "Name": "Another limb", "Rule": "An arm, a tail, a tendril, a wing that does not fly: advantage on Athletics to climb and grapple; hold one more thing.", "Effect": {"advantage": ["Athletics:climb", "Athletics:grapple"], "hands": 1}},
+  {"N": 3, "Id": "a-new-sense", "Name": "A new sense", "Rule": "Darkvision 60 ft, or hear heartbeats within 30 ft, or taste the breach (know if a thing has been touched by it).", "Effect": {"pick": "sense", "senses": ["darkvision-60", "heartbeats-30", "taste-the-breach"]}},
+  {"N": 4, "Id": "breachglass", "Name": "Hide like breachglass", "Rule": "AC +1 when unarmored or in light armor.", "Effect": {"ac": 1, "if_armor": ["none", "light"]}},
+  {"N": 5, "Id": "breachfire-blood", "Name": "Breachfire blood", "Rule": "Resistance to breachfire; once per long rest, a creature that hits you in melee takes 2d6 breachfire.", "Effect": {"resist": ["breachfire"], "per_long_rest": {"bleed_fire": "2d6"}}},
+  {"N": 6, "Id": "regeneration", "Name": "Regeneration", "Rule": "At the start of your turn, if you have at least 1 hit point, regain 1 (out of combat, half your level each minute).", "Effect": {"regen_turn": 1, "regen_minute": "level/2"}}
+ ],
+ "Marks": [
+  {"N": 1, "Id": "glowing-eyes", "Name": "Glowing eyes", "Rule": "See in the dark; disadvantage on Stealth in darkness.", "Effect": {"darkvision": 60, "disadvantage": ["Stealth:dark"]}, "Art": "mark_{crew}_1_glowing-eyes.png"},
+  {"N": 2, "Id": "disturbing", "Name": "Disturbing", "Rule": "Disadvantage on Persuasion with anyone not Riftborn, Vaultborn or a Child of the Breach.", "Effect": {"disadvantage": ["Persuasion:not-breach-kin"]}, "Art": "mark_{crew}_2_disturbing.png"},
+  {"N": 3, "Id": "bioluminescence", "Name": "Bioluminescence", "Rule": "Your veins glow when you are hurt or angry; you cannot hide it.", "Effect": {"show_when": ["hurt", "angry"], "no_hide_when": ["hurt", "angry"]}, "Art": "mark_{crew}_3_bioluminescence.png", "ArtNote": "Dexter: show the layer only when hurt (below half hit points) or angry (a fight's first round)."},
+  {"N": 4, "Id": "toxic", "Name": "Toxic", "Rule": "Your sweat or breath is poison; you cannot be healed by touch except by a Breach Medic.", "Effect": {"no_touch_heal_except": ["Breach Medic"]}, "Art": "mark_{crew}_4_toxic.png"},
+  {"N": 5, "Id": "the-shift", "Name": "The shift", "Rule": "Once a week, under stress, you change for an hour into something the GM describes; stats stay, gear may not fit.", "Effect": {"weekly_under_stress": "shift-1h"}, "Art": "mark_{crew}_5_the-shift.png"},
+  {"N": 6, "Id": "the-breach-knows-you", "Name": "The breach knows you", "Rule": "Your affinity rises one step (and your Breach Points with it), wanted or not.", "Effect": {"affinity_step": 1}, "Art": "mark_{crew}_6_the-breach-knows-you.png"}
+ ],
+ "Lose": "Only by a Breach Medic's Purifier path, a relic, or a vault's sanctum."
+}

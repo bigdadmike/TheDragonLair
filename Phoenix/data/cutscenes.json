@@ -1,0 +1,233 @@
+{
+ "_about": "Shakespeare 12-08 14:43, story/cutscenes-the-vertical-slice_v1.md (b890e9fe): CS-0, CS-1, CS-2, CS-4 as frames for P-1. Each frame is one shot: Text is what the screen shows in words until Dexter's frames land; Super is the white caption. [IF] variants keyed by 'If'. Doc P-1.",
+ "Cuts": {
+  "cs0": {
+   "Title": "Six Hours",
+   "Frames": [
+    {
+     "Text": "Black. A child breathing. A woman humming a lullaby, slightly off key.",
+     "Dur": 3,
+     "Look": "black"
+    },
+    {
+     "Text": "EXT. A canal city at night, 2123. High and wide. Ordinary lights. A tram crosses a bridge.",
+     "Dur": 6,
+     "Look": "city"
+    },
+    {
+     "Text": "Hold. The humming stops.",
+     "Dur": 2,
+     "Look": "city"
+    },
+    {
+     "Text": "GREEN comes through the walls of every building at once, not the windows: the walls. No cut. The color fills the frame from the inside of things.",
+     "Dur": 8,
+     "Look": "greenrise"
+    },
+    {
+     "Text": "Inside the tram: passengers sit very still. One looks at her hands. They cast no shadow.",
+     "Dur": 5,
+     "Look": "green"
+    },
+    {
+     "Text": "The canal water rises into one ridge down its middle and stays there, humming.",
+     "Dur": 5,
+     "Look": "green"
+    },
+    {
+     "Text": "CLOSE: a mother on a stair, a toddler on her hip, laughing at the light. She covers the child's eyes. The child bites her hand.",
+     "Super": "THE SKY BURNING. SIX HOURS.",
+     "Dur": 7,
+     "Look": "stair"
+    },
+    {
+     "Text": "A man walks off the stair into the green. Stay on the empty doorway where he stood.",
+     "Dur": 6,
+     "Look": "door"
+    },
+    {
+     "Text": "SMASH CUT.",
+     "Dur": 1,
+     "Look": "driftday"
+    },
+    {
+     "Text": "EXT. ELYSIUM DRIFT, 2125, DAY. The same child, a teenager now, flinches as a conduit on a wall flickers green, and is through a door before the surge. Behind her nobody else has moved yet.",
+     "Super": "TWO YEARS LATER.",
+     "Dur": 7,
+     "Look": "drift"
+    },
+    {
+     "Text": "The camera rises up the face of the city to the sky. On the horizon, a black needle with a light at its tip.",
+     "Dur": 10,
+     "Look": "spire"
+    }
+   ],
+   "Memory": "Six hours."
+  },
+  "cs1": {
+   "Title": "Empty Your Pockets",
+   "Frames": [
+    {
+     "Text": "INT. A fixer's back room. One lamp. A table. Rings on every finger of the hands we see; never the face.",
+     "Dur": 4,
+     "Look": "lamp"
+    },
+    {
+     "Text": "One at a time, the crew empty their pockets onto the table: {pockets}.",
+     "Dur": 14,
+     "Look": "lamp"
+    },
+    {
+     "Text": "A ringed finger taps {strangest}. FIXER: Tell me about that.",
+     "Dur": 4,
+     "Look": "lamp"
+    },
+    {
+     "Text": "{owner} leans into the lamplight. {owner}: No.",
+     "Dur": 3,
+     "Look": "lamp"
+    },
+    {
+     "Text": "The fixer slides a data shard across. FIXER: Good. The Underveil. Somebody has been buying every breach amplifier in the city. Find out who.",
+     "Dur": 6,
+     "Look": "lamp"
+    },
+    {
+     "Text": "CUT to a lift's doors opening on noise.",
+     "Dur": 3,
+     "Look": "lamp"
+    }
+   ],
+   "Memory": "The fixer asked about the strangest thing on the table."
+  },
+  "cs2": {
+   "Title": "Project Abyss",
+   "Frames": [
+    {
+     "Text": "CLOSE on a data pad in {lead}'s hand. Schematics scroll: tunnels, a cross-section of the city, far below a cylinder of stone labelled 43.",
+     "Dur": 5,
+     "Look": "pad"
+    },
+    {
+     "Text": "The scroll stops on its own. The text rewrites itself line by line.",
+     "Super": "PROJECT ABYSS. SUBTERRANEAN ACTIVITY. AWAITING RELEASE.",
+     "Dur": 5,
+     "Look": "pad"
+    },
+    {
+     "Text": "The last line types, deletes, types again.",
+     "Super": "VAULT 43 TREMBLES. THE BREACH CALLS.",
+     "Dur": 5,
+     "Look": "pad"
+    },
+    {
+     "Text": "The screen goes to static. For four frames only, a woman's face in the static. Nobody in the scene sees it.",
+     "Dur": 3,
+     "Look": "staticface"
+    },
+    {
+     "Text": "Far below the market something shifts, and every lamp in the Underveil sways once.",
+     "Dur": 5,
+     "Look": "neon"
+    },
+    {
+     "Text": "Wide on the market, lamps still swaying.",
+     "Dur": 4,
+     "Look": "neon"
+    },
+    {
+     "Text": "Across the walkway a Syndicate broker lowers a phone from his ear and looks straight at you.",
+     "If": "round-fewer",
+     "Look": "neon"
+    }
+   ],
+   "Memory": "Vault 43 trembles. The breach calls."
+  },
+  "cs4": {
+   "Title": "Second late",
+   "Frames": [
+    {
+     "Text": "Your bodies in dive rigs, eyes closed, in a safehouse.",
+     "Look": "rigs"
+    },
+    {
+     "Text": "The floor of the world drops away. You fall through glass, through data, into Sub-Level 19: a glass corridor that goes on too far.",
+     "Look": "net"
+    },
+    {
+     "Text": "You land. In the glass walls, your reflections land a second later.",
+     "Look": "net"
+    },
+    {
+     "Text": "Runes drift past like weed in a current. One stops beside {diver}'s reflection and turns to face it. The reflection, not the avatar, smiles.",
+     "Look": "net"
+    }
+   ]
+  }
+ },
+ "Pockets": {
+  "Marcus Antonius": "a glyph lens",
+  "Flavia Orsini": "a false Resistance ID",
+  "Jonah Cross": "a pry bar",
+  "Nyx": "a deck with the stickers scraped off"
+ },
+ "Welcome": {
+  "Text": [
+   "Welcome to the Rift.",
+   "It is 2125. Two years ago the sky burned green for six hours, and the breach under the world tore open and did not close. It leaks now: into the foundations of cities, into the net, into the people who go down into it for a living.",
+   "You are going to be those people. A crew of four, in a neon city called Elysium Drift, built over the wound.",
+   "Before we start, three questions. There are no wrong answers. You can change the first two any time from the pause menu."
+  ],
+  "Difficulty": {
+   "Ask": "How do you want tonight to feel?",
+   "Choices": [
+    {
+     "Id": "story",
+     "Text": "Story first.",
+     "Say": "Failure costs time and trouble, almost never a life. Foes give up when hurt. You are told the DC before you roll. For new crews, and for anyone here for the tale."
+    },
+    {
+     "Id": "thick",
+     "Text": "In the thick of it.",
+     "Say": "The game as written. Foes fight as their nature says. Death is possible and rare. You see the DC when your character would know it."
+    },
+    {
+     "Id": "master",
+     "Text": "Master.",
+     "Say": "Foes fight smart and together. The breach is hungrier. DCs are never shown. Every choice costs."
+    }
+   ]
+  },
+  "Dice": {
+   "Ask": "Who rolls the dice?",
+   "Choices": [
+    {
+     "Id": "mine",
+     "Text": "I roll my own.",
+     "Say": "Roll at your table and type what you rolled. The game believes you."
+    },
+    {
+     "Id": "game",
+     "Text": "The game rolls, in sight.",
+     "Say": "Every die is shown as it lands. Nothing is rolled where you cannot see it."
+    }
+   ],
+   "After": "Either way, every roll is shown. The only hidden dice are the city's, and they are shown when they decide a life."
+  },
+  "Crew": {
+   "Ask": "Who goes down?",
+   "Choices": [
+    {
+     "Id": "iconic",
+     "Text": "Take the crew from the Chronicles.",
+     "Say": "Marcus, Flavia, Jonah and Nyx, at level 3, ready tonight. Play them as they are, or answer the six questions for them and make them yours."
+    },
+    {
+     "Id": "build",
+     "Text": "Build our own.",
+     "Say": "Six questions, around the table. Nobody fills in a form alone. Character creation is the first scene."
+    }
+   ]
+  }
+ }
+}

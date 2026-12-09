@@ -1,0 +1,222 @@
+{
+ "_about": "Appendix A of Children of the Rift v1.1 (Gandor): the iconic crew at level 3. Skills are the sheet's totals; untrained skills use the ability modifier.",
+ "Crew": [
+  {
+   "Name": "Marcus Antonius",
+   "Line": "Human Vaultbreaker 3 (Relic Hunter). The tactician. Resistance.",
+   "Quote": "We're here for intel. Let's keep it subtle.",
+   "Abilities": {
+    "STR": 8,
+    "DEX": 17,
+    "CON": 14,
+    "INT": 14,
+    "WIS": 12,
+    "CHA": 10
+   },
+   "Hp": 24,
+   "Ac": 14,
+   "Prof": 2,
+   "Init": 3,
+   "Affinity": "Low",
+   "Bp": 2,
+   "Saves": {
+    "DEX": 5,
+    "INT": 4
+   },
+   "Skills": {
+    "Investigation": 6,
+    "Perception": 3,
+    "Stealth": 5,
+    "Vaultlore": 4,
+    "Tech": 4,
+    "Thieves' tools": 7
+   },
+   "Attack": {
+    "Name": "pistol",
+    "Bonus": 5,
+    "Dmg": [
+     1,
+     8,
+     3
+    ]
+   },
+   "Extra": {
+    "Name": "Exploit",
+    "Dmg": [
+     2,
+     6,
+     0
+    ],
+    "Once": true
+   },
+   "Colour": [
+    230,
+    180,
+    90
+   ]
+  },
+  {
+   "Name": "Flavia Orsini",
+   "Line": "Human Riftblade 3 (Breachfire Adept). The breach hunter, once of the Vatican.",
+   "Quote": "Long enough to get what we need.",
+   "Abilities": {
+    "STR": 17,
+    "DEX": 14,
+    "CON": 14,
+    "INT": 8,
+    "WIS": 13,
+    "CHA": 10
+   },
+   "Hp": 28,
+   "Ac": 14,
+   "Prof": 2,
+   "Init": 2,
+   "Affinity": "Moderate",
+   "Bp": 3,
+   "Saves": {
+    "STR": 5,
+    "DEX": 4
+   },
+   "Skills": {
+    "Acrobatics": 4,
+    "Insight": 3,
+    "Stealth": 4
+   },
+   "Attack": {
+    "Name": "breach blade, two hands",
+    "Bonus": 5,
+    "Dmg": [
+     1,
+     10,
+     3
+    ]
+   },
+   "Edge": {
+    "Name": "Breach Edge",
+    "Dmg": [
+     1,
+     8,
+     0
+    ],
+    "Bp": 1
+   },
+   "Colour": [
+    240,
+    110,
+    90
+   ]
+  },
+  {
+   "Name": "Jonah Cross",
+   "Line": "Human Breacher 3 (Demolitionist). Smuggler, grenades.",
+   "Quote": "Ah, the sweet scent of morally questionable opportunity.",
+   "Abilities": {
+    "STR": 17,
+    "DEX": 14,
+    "CON": 14,
+    "INT": 10,
+    "WIS": 8,
+    "CHA": 13
+   },
+   "Hp": 28,
+   "Ac": 16,
+   "Prof": 2,
+   "Init": 2,
+   "Affinity": "Low",
+   "Bp": 2,
+   "Saves": {
+    "STR": 5,
+    "CON": 4
+   },
+   "Skills": {
+    "Athletics": 5,
+    "Sleight of Hand": 4,
+    "Persuasion": 3
+   },
+   "Attack": {
+    "Name": "shotgun",
+    "Bonus": 4,
+    "Dmg": [
+     2,
+     4,
+     2
+    ]
+   },
+   "Charges": 3,
+   "Colour": [
+    120,
+    200,
+    120
+   ]
+  },
+  {
+   "Name": "Nyx",
+   "Line": "Synthetic Technomancer 3 (Metasphere Oracle). The ghost in the code.",
+   "Quote": "Subtle is boring.",
+   "Abilities": {
+    "STR": 8,
+    "DEX": 15,
+    "CON": 13,
+    "INT": 17,
+    "WIS": 12,
+    "CHA": 10
+   },
+   "Hp": 21,
+   "Ac": 13,
+   "Prof": 2,
+   "Init": 2,
+   "Affinity": "Low",
+   "Bp": 2,
+   "Saves": {
+    "INT": 5,
+    "DEX": 4
+   },
+   "Skills": {
+    "Metasphere": 7,
+    "Tech": 5,
+    "Stealth": 4,
+    "Sleight of Hand": 4
+   },
+   "Attack": {
+    "Name": "Shock Code",
+    "Bonus": 5,
+    "Dmg": [
+     1,
+     8,
+     0
+    ],
+    "AdvVs": "construct"
+   },
+   "Drone": {
+    "Bonus": 5,
+    "Dmg": [
+     1,
+     6,
+     2
+    ]
+   },
+   "NetNative": true,
+   "Colour": [
+    140,
+    120,
+    255
+   ]
+  }
+ ],
+ "SkillAbility": {
+  "Acrobatics": "DEX",
+  "Athletics": "STR",
+  "Deception": "CHA",
+  "Insight": "WIS",
+  "Investigation": "INT",
+  "Perception": "WIS",
+  "Persuasion": "CHA",
+  "Sleight of Hand": "DEX",
+  "Stealth": "DEX",
+  "Tech": "INT",
+  "Metasphere": "INT",
+  "Vaultlore": "INT",
+  "Thieves' tools": "DEX",
+  "Constitution save": "CON"
+ }
+}

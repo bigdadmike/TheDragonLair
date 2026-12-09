@@ -1,0 +1,45 @@
+{
+ "_about": "Words for Dexter's Breach Cut (one grammar, 6 gifts x 6 marks). In frame: NAME and the gift name only (Dexter 15:05). Memory is the line kept in the Memories screen and the crew journal. Strain lines are for the roll on the portrait line before the cut.",
+ "Strain": {
+  "Rise": "Strain {n}. The line on {name}'s portrait reaches further.",
+  "Roll": "The breach rolls a d20 against {name}'s Strain. At {n} or under, {name} changes.",
+  "Safe": "The die shows {rolled}. Not this time. The line stays.",
+  "Mutate": "The die shows {rolled}. The line moves."
+ },
+ "Gifts": {
+  "Enhanced": {
+   "Frame": "ENHANCED",
+   "Memory": "{name} came back stronger in one way, and knows the price."
+  },
+  "Another limb": {
+   "Frame": "ANOTHER LIMB",
+   "Memory": "{name} has one more thing to hold with now, and holds on."
+  },
+  "A new sense": {
+   "Frame": "A NEW SENSE",
+   "Memory": "{name} hears what was always there and was never heard."
+  },
+  "Hide like breachglass": {
+   "Frame": "BREACHGLASS",
+   "Memory": "{name}'s skin took the light and kept some of it."
+  },
+  "Breachfire blood": {
+   "Frame": "BREACHFIRE BLOOD",
+   "Memory": "{name} bleeds fire now. It is warm. That is the worst of it."
+  },
+  "Regeneration": {
+   "Frame": "REGENERATION",
+   "Memory": "{name} heals while you watch. The breach does not want to lose this one."
+  }
+ },
+ "Marks": {
+  "Glowing eyes": "{name}'s eyes keep a little of the green, and the dark gives them away.",
+  "Disturbing": "People who were not there when the sky burned look at {name} a second too long.",
+  "Bioluminescence": "When {name} is hurt or angry, the veins say so first.",
+  "Toxic": "{name}'s breath is the breach's now. Only a Breach Medic's hands can heal what touches it.",
+  "The shift": "Once a week, under stress, {name} becomes something else for an hour.",
+  "The breach knows you": "The breach has learned {name}'s name. It says it, sometimes, at night."
+ },
+ "Journal": "{day}, {time}. {name}: {gift} and {mark}. The line has a new branch.",
+ "_copied": "Copied as data by Dexter PX-25 from story\\P-1_check-round-and-breach-cut_v1.json (BreachCut). Words unchanged."
+}

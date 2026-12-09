@@ -1,0 +1,729 @@
+"""Children of the Rift, P-1: the window (Doc, 12-08). Draws the state from phoenix/game.py and listens.
+
+Run:  python view/play.py          mouse or keys: click a choice or press its number; Space goes on; F5 save, F9 load, Esc quits
+      python view/play.py --shots DIR   (no window: plays P-1 by itself and saves a picture of each screen)
+All drawing is our own, in code, until Dexter's art lands in art/ (a portrait art/<Name>.png is used when it is there).
+"""
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..'))
+if '--shots' in sys.argv:
+    os.environ.setdefault('SDL_VIDEODRIVER', 'dummy')
+    os.environ.setdefault('SDL_AUDIODRIVER', 'dummy')
+
+import pygame  # noqa: E402
+
+from phoenix import BUILD, VERSION, game  # noqa: E402
+
+W, H = 1024, 720
+SIDE = 250                       # the crew down the right
+INK = (236, 240, 245)           # Dexter's ART-DIRECTION_v1 (15:14): WHITE #ECF0F5
+DIM = (130, 136, 154)            # DIM #82889A
+NEON = (255, 70, 170)            # NEON #FF46AA
+CYAN = (70, 210, 255)            # CYAN #46D2FF
+AMBER = (255, 170, 70)           # AMBER #FFAA46
+GREEN = (110, 255, 165)          # GREEN #6EFFA5: the Breach ONLY (Strain, BP, mutation, breachfire); Gandor's light rule, canon 15:08
+BG = (10, 10, 18)                # BG #0A0A12
+PANEL = (11, 11, 16)             # PANEL #0B0B10
+RULE = (60, 58, 78)              # panel rule #3C3A4E
+SAVE = os.path.join(HERE, '..', 'saves', 'quick.json')
+CUT_SECONDS = 6.0
+
+LOOKS = {                        # a cutscene frame's backdrop, until Dexter's frames: two colours and a shape
+    'black': ((0, 0, 0), (8, 8, 12), None), 'city': ((10, 14, 30), (30, 40, 70), 'city'), 'green': ((6, 30, 14), (60, 200, 90), 'city'),
+    'neon': ((20, 8, 30), (120, 30, 110), 'city'), 'spire': ((14, 10, 30), (90, 40, 120), 'spire'), 'lamp': ((10, 8, 6), (70, 50, 20), 'lamp'),
+    'pad': ((6, 12, 20), (20, 80, 110), 'pad'), 'static': ((20, 20, 24), (90, 90, 100), 'static'), 'market': ((18, 8, 24), (110, 40, 90), 'city'),
+    'rigs': ((8, 10, 18), (30, 40, 70), 'lamp'), 'net': ((4, 10, 24), (40, 120, 200), 'net'),
+}
+
+
+class View(object):
+    def __init__(self, screen, st):
+        self.screen, self.st = screen, st
+        self.font = pygame.font.Font(None, 26)
+        self.small = pygame.font.Font(None, 21)
+        self.big = pygame.font.Font(None, 40)
+        self.huge = pygame.font.Font(None, 56)
+        self.buttons = []                  # (rect, cmd)
+        self.log = []                      # what happened, newest last
+        self.typed = ''
+        self.t = 0.0
+        self.cut_t = 0.0
+        self.pics = {}
+        self.die_t = 99.0
+
+    # -------------------------------------------------------------- input
+    def do(self, cmd):
+        if cmd == 'noop':
+            return
+        before = self.st.get('LastRoll')
+        game.act(self.st, cmd)
+        if self.st.get('LastRoll') and self.st.get('LastRoll') is not before:
+            self.die_t = 0.0                                  # Gandor's gate 2: the roll is a moment, seen, not a number in a log
+        if self.st['Out']:
+            self.log += self.st['Out']
+            self.log = self.log[-400:]
+        self.cut_t = 0.0
+
+    def key(self, ev):
+        st = self.st
+        if ev.key == pygame.K_l and not getattr(self, 'typed', ''):            # Dexter PX-12: L shows the whole fight log (Gandor 17:26, 4)
+            self.show_log = not getattr(self, 'show_log', False)
+            return
+        if ev.key == pygame.K_F5:
+            game.save(st, SAVE)
+            self.log.append('Saved.')
+            return
+        if ev.key == pygame.K_F9:
+            if os.path.exists(SAVE):
+                self.st.clear()
+                self.st.update(game.load(SAVE))
+                self.log.append('Loaded.')
+            return
+        if st['Screen'] == 'roll':
+            if ev.unicode.isdigit() and len(self.typed) < 2:
+                self.typed += ev.unicode
+            elif ev.key == pygame.K_BACKSPACE:
+                self.typed = self.typed[:-1]
+            elif ev.key in (pygame.K_RETURN, pygame.K_KP_ENTER) and self.typed:
+                self.do('typed:' + self.typed)
+                self.typed = ''
+            return
+        opts = game.options(st)
+        if ev.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER) and opts:
+            self.do(opts[0][1])
+            return
+        n = {pygame.K_1: 0, pygame.K_2: 1, pygame.K_3: 2, pygame.K_4: 3, pygame.K_5: 4, pygame.K_6: 5, pygame.K_7: 6, pygame.K_8: 7, pygame.K_9: 8}.get(ev.key)
+        if n is not None and n < len(opts):
+            self.do(opts[n][1])
+
+    def click(self, pos):
+        for r, cmd in self.buttons:
+            if r.collidepoint(pos):
+                return self.do(cmd)
+        if self.st['Screen'] == 'cut':
+            self.do('cut:next')
+
+    def tick(self, dt):
+        self.t += dt
+        self.die_t += dt
+        if self.st['Screen'] == 'cut':
+            self.cut_t += dt
+            if self.cut_t >= max(2.5, float(game.cut_frame(self.st).get('Dur') or CUT_SECONDS)):
+                self.do('cut:next')
+
+    # -------------------------------------------------------------- drawing helpers
+    def wrap(self, text, font, width):
+        out, line = [], ''
+        for w in text.split(' '):
+            t = (line + ' ' + w).strip()
+            if font.size(t)[0] > width and line:
+                out.append(line)
+                line = w
+            else:
+                line = t
+        if line:
+            out.append(line)
+        return out
+
+    def text(self, lines, font, colour, x, y, width, gap=4, maxy=None):
+        for raw in lines:
+            col = colour
+            if raw.startswith('[ROLL]') and ('mutation die' in raw or 'Strain' in raw.split(':')[0]):
+                col = GREEN                                   # Dexter PX-23: a Breach roll is green, and only a Breach roll (Gandor 15:41)
+            elif raw.startswith('[ROLL]'):
+                col = CYAN
+            elif raw.startswith('CLOCK') or raw.startswith('THE ROUND') or raw.startswith('FIGHT'):
+                col = AMBER                                   # Dexter PX-23: the UI speaks in white and amber; neon pink is the Underveil's
+            for ln in self.wrap(raw, font, width) if raw else ['']:
+                if maxy and y > maxy:
+                    return y
+                self.screen.blit(font.render(ln, True, col), (x, y))
+                y += font.get_height() + gap
+        return y
+
+    def look_pic(self, look, size):
+        key = ('look', look, size)
+        if key not in self.pics:
+            path = os.path.join(HERE, '..', 'art', 'look_%s.png' % look)
+            self.pics[key] = pygame.transform.smoothscale(pygame.image.load(path).convert(), size) if os.path.exists(path) else None
+        return self.pics[key]
+
+    def backdrop(self, look, rect):
+        pic = self.look_pic(look, (rect[2], rect[3]))
+        if pic is not None:                                  # Dexter's plate for this look
+            self.screen.blit(pic, (rect[0], rect[1]))
+            return
+        a, b, shape = LOOKS.get(look, LOOKS['neon'])
+        x0, y0, w, h = rect
+        for i in range(h):
+            k = i / max(1, h - 1)
+            c = tuple(int(a[j] + (b[j] - a[j]) * k) for j in range(3))
+            pygame.draw.line(self.screen, c, (x0, y0 + i), (x0 + w, y0 + i))
+        s = self.screen
+        if shape == 'city':
+            for i in range(14):
+                bw = 30 + (i * 37) % 50
+                bh = 80 + (i * 53) % 180
+                bx = x0 + i * (w // 14)
+                pygame.draw.rect(s, (8, 6, 14), (bx, y0 + h - bh, bw, bh))
+                for wy in range(y0 + h - bh + 8, y0 + h - 10, 14):
+                    if (wy + bx) % 3:
+                        pygame.draw.rect(s, (b[0] // 2 + 60, b[1] // 2 + 40, b[2] // 2 + 60), (bx + 6, wy, 4, 5))
+        elif shape == 'spire':
+            pygame.draw.polygon(s, (4, 2, 8), [(x0 + w * 0.62, y0 + h), (x0 + w * 0.645, y0 + h * 0.18), (x0 + w * 0.67, y0 + h)])
+            r = 4 + 2 * math.sin(self.t * 3)
+            pygame.draw.circle(s, (255, 240, 200), (int(x0 + w * 0.645), int(y0 + h * 0.18)), int(r))
+        elif shape == 'lamp':
+            pygame.draw.circle(s, (255, 210, 120), (x0 + w // 2, y0 + 40), 10)
+            pygame.draw.polygon(s, (60, 45, 20), [(x0 + w // 2 - 10, y0 + 46), (x0 + w // 2 + 10, y0 + 46), (x0 + w // 2 + 180, y0 + h), (x0 + w // 2 - 180, y0 + h)])
+        elif shape == 'pad':
+            pygame.draw.rect(s, (10, 20, 30), (x0 + w // 2 - 150, y0 + 40, 300, h - 80), border_radius=12)
+            for i in range(8):
+                pygame.draw.line(s, (40, 160, 200), (x0 + w // 2 - 130, y0 + 70 + i * 22), (x0 + w // 2 + 60 + (i * 37) % 70, y0 + 70 + i * 22), 2)
+        elif shape == 'static':
+            for i in range(900):
+                xx = x0 + (i * 7919 + int(self.t * 997)) % w
+                yy = y0 + (i * 104729 + int(self.t * 389)) % h
+                g = 60 + (i * 31) % 150
+                s.set_at((xx, yy), (g, g, g))
+        elif shape == 'net':
+            for i in range(12):
+                px = x0 + (i * 89 + int(self.t * 40)) % w
+                pygame.draw.line(s, (40, 140, 220), (px, y0), (px - 120, y0 + h), 1)
+            for i in range(6):
+                pygame.draw.rect(s, (90, 200, 255), (x0 + 60 + i * 120, y0 + 60 + (i * 41) % (h - 120), 18, 26), 1)
+
+    def mark_layers(self, h, size):
+        """Dexter PX-25: every mark a crew member carries, drawn over the portrait (art\\marks\\mark_<crew>_<n>_<slug>.png)."""
+        out = []
+        crew = h['Name'].split()[0].lower()
+        for m in h.get('Mutations', []):
+            if not isinstance(m, dict) or not m.get('MarkN'):
+                continue
+            key = ('mark', crew, m['MarkN'], size)
+            if key not in self.pics:
+                path = os.path.join(HERE, '..', 'art', 'marks', 'mark_%s_%d_%s.png' % (crew, m['MarkN'], m.get('MarkId', '')))
+                self.pics[key] = pygame.transform.smoothscale(pygame.image.load(path).convert_alpha(), (size, size)) if os.path.exists(path) else None
+            if self.pics[key] is not None:
+                out.append(self.pics[key])
+        return out
+
+    def portrait(self, h, size):
+        pic = self.portrait_base(h, size)
+        marks = self.mark_layers(h, size) if h.get('Mutations') else []
+        if not marks:
+            return pic
+        pic = pic.copy()
+        for m in marks:
+            pic.blit(m, (0, 0))
+        return pic
+
+    def portrait_base(self, h, size):
+        key = (h['Name'], size)
+        if key not in self.pics:
+            path = os.path.join(HERE, '..', 'art', h['Name'].replace(' ', '_') + '.png')
+            if os.path.exists(path):
+                self.pics[key] = pygame.transform.smoothscale(pygame.image.load(path), (size, size))
+            else:                                    # a silhouette in the crew member's colour, ours, until Dexter's portrait
+                p = pygame.Surface((size, size))
+                c = tuple(h.get('Colour', (200, 200, 200)))
+                p.fill((18, 14, 28))
+                pygame.draw.circle(p, c, (size // 2, size // 3 + 2), size // 5)
+                pygame.draw.ellipse(p, c, (size // 5, size // 2 + 4, size * 3 // 5, size // 2))
+                pygame.draw.rect(p, NEON, (0, 0, size, size), 1)
+                self.pics[key] = p
+        return self.pics[key]
+
+    # -------------------------------------------------------------- the screen
+    def draw(self):
+        st, s = self.st, self.screen
+        s.fill(BG)
+        self.buttons = []
+        if st['Screen'] == 'cut':
+            return self.draw_cut()
+        main_w = W - SIDE
+        self.draw_top(main_w)
+        self.draw_side(main_w)
+        body = pygame.Rect(16, 64, main_w - 32, 380)
+        pygame.draw.rect(s, PANEL, body, border_radius=8)
+        bg_look = ({0: 'underveil', 1: 'tower', 2: 'net'}.get(st['Part'])
+                   if st['Screen'] in ('part', 'assign', 'roll', 'outcome') and st['Crew'] else None)   # Dexter PX-07: Part 2 the tower, Part 3 the Riftnet corridor
+        if st['Screen'] in ('welcome', 'style', 'dice', 'crew'):
+            bg_look = 'spire'                                # Dexter PX-31: CS-0 "HOLD. The welcome (style, dice, creation) begins over this frame." 
+        pic = self.look_pic(bg_look, (body.w, body.h)) if bg_look else None
+        if pic is not None:
+            dim = pic.copy()
+            dim.set_alpha(70)
+            s.blit(dim, body.topleft)
+        pygame.draw.rect(s, RULE, body, 1, border_radius=8)
+        y = body.y + 14
+        x, wd = body.x + 16, body.w - 32
+        sc = st['Screen']
+        if sc == 'welcome':
+            s.blit(self.huge.render('CHILDREN OF THE RIFT', True, INK), (x, y))
+            y += 64
+            y = self.text(game.data('cutscenes').get('Welcome', {}).get('Text', []) + ['', 'Click a choice or press its number.'], self.font, INK, x, y, wd, 8)
+        elif sc == 'style':
+            y = self.text([game.data('cutscenes').get('Welcome', {}).get('Difficulty', {}).get('Ask', 'How do you want tonight to feel?').upper()], self.font, INK, x, y, wd, 8)
+        elif sc == 'dice':
+            dw = game.data('cutscenes').get('Welcome', {}).get('Dice', {})
+            y = self.text([dw.get('Ask', 'Who rolls the dice?').upper(), '', dw.get('After', '')], self.font, INK, x, y, wd, 8)
+        elif sc == 'crew':
+            y = self.text(['YOUR CREW', ''], self.font, INK, x, y, wd)
+            for h in game.data('iconics')['Crew']:                 # Dexter PX-32: each of the four with their face, the name in their key colour
+                s.blit(self.portrait(h, 58), (x, y))
+                s.blit(self.small.render(h["Name"].upper(), True, self.CREW_KEY.get(h["Name"], INK)), (x + 70, y))
+                y2 = self.text(['%s "%s"' % (h["Line"], h["Quote"])], self.small, INK, x + 70, y + 18, wd - 70, 2)
+                y = max(y + 62, y2 + 4)
+            y = self.text(['', 'Building your own from the book (Chapters 3 and 4) comes in the next build. These four are ready for the Underveil.'], self.small, DIM, x, y, wd)
+        elif sc == 'end':
+            y = self.text(['END OF PROTOTYPE P-1', '', 'The day goes on: the Forgotten Plaza at 4 PM, the yards at night, Vault 42 at midnight. That is the next build.', '',
+                           'What you carry forward:'] + self.carried(), self.font, INK, x, y, wd, 6)
+        else:
+            p = game.part(st)
+            s.blit(self.big.render(p['Title'].upper(), True, INK), (x, y))
+            s.blit(self.small.render(p['Time'], True, DIM), (x + self.big.size(p['Title'].upper())[0] + 14, y + 10))
+            y += 44
+            if sc == 'part':
+                y = self.text(p['Text'], self.small, INK, x, y, wd, 3) + 8
+                y = self.text(['GOAL: ' + p['Goal'], 'How do you go at it?'], self.font, AMBER, x, y, wd, 4)
+            elif sc in ('assign', 'roll'):
+                who = next((h['Name'] for h in st['Crew'] if h['Name'] not in st['Assign']), None) if sc == 'assign' else st.get('RollFor')
+                head = ['THE CHECK ROUND%s%s. Each of you names a check.' % ('' if st['Style'] == 'master' else ', DC %d' % game.dc_of(st, p),
+                                                                              ' (+2 story on every roll)' if st['Style'] == 'story' else '')]
+                if sc == 'roll':
+                    head += ['', '%s: roll your d20%s and type what it shows: %s_' % (who, ' (two of them: advantage; type the higher)' if game.helped(st, who) else '', self.typed)]
+                elif who:
+                    head += ['', '%s, what do you do?' % who]
+                y = self.text(head, self.font, INK, x, y, wd, 6)
+                y = self.text([''] + self.log[-8:], self.small, INK, x, y + 4, wd - 190, 3, maxy=body.bottom - 20)
+            elif sc == 'outcome':
+                y = self.text(self.log[-14:], self.small, INK, x, y, wd - (190 if st.get('LastRoll') and self.die_t < 6 else 0), 3, maxy=body.bottom - 20)
+            if sc in ('assign', 'roll', 'outcome') and st.get('LastRoll') and self.die_t < 6:
+                self.draw_die(pygame.Rect(body.right - 186, body.y + 60, 170, 200))
+            elif sc == 'fight':
+                self.draw_fight(x, y, wd, body)
+        self.draw_choices(16, 456, main_w - 32)
+
+    def carried(self):
+        st = self.st
+        names = {'sq-syndicate': 'LEAD: the Syndicate job, breach amplifiers through the Outer Districts (400 credits): a later night.',
+                 'sq-resistance': 'LEAD: the Resistance job, the relay nodes in the transit tunnels (vault keys): Part 6.',
+                 'cache': 'A hidden tech cache behind a false wall.', 'scarred-guard': 'A scarred Syndicate guard who remembers a face.',
+                 'shard': "GridCorp's shard on Project Abyss.", 'gridcorp-card': 'A GridCorp access card.', 'sensor-logged': 'A logged sensor: they know your way in.',
+                 'alarm': 'The tower woke behind you.'}
+        out = ['  ' + names[f] for f in st['Flags'] if f in names]
+        out += ['  %s: %d of %d.' % (c['Name'], st['Clocks'][k], c['Size']) for k, c in game.data('parts')['Clocks'].items()]
+        return out
+
+    def draw_top(self, main_w):
+        st, s = self.st, self.screen
+        s.blit(self.font.render('CHILDREN OF THE RIFT', True, INK), (16, 14))
+        s.blit(self.small.render('P-1 v%s  %s  %s' % (VERSION, dict((k, n) for k, n, _ in game.styles()).get(st['Style']), 'your dice' if st['OwnDice'] else 'game dice'),
+                                 True, DIM), (16, 38))
+        x = 300
+        for k, c in game.data('parts')['Clocks'].items():
+            s.blit(self.small.render(c['Name'].split(': ')[1], True, DIM), (x, 14))
+            for i in range(c['Size']):
+                r = pygame.Rect(x + i * 14, 34, 11, 11)
+                pygame.draw.rect(s, AMBER if i < st['Clocks'][k] else (60, 58, 78), r, 0 if i < st['Clocks'][k] else 1)
+            x += max(self.small.size(c['Name'].split(': ')[1])[0], c['Size'] * 14) + 24
+
+    def draw_side(self, main_w):
+        st, s = self.st, self.screen
+        x0 = main_w
+        pygame.draw.rect(s, (16, 12, 26), (x0, 0, SIDE, H))
+        pygame.draw.line(s, RULE, (x0, 0), (x0, H), 2)
+        fight = st.get('Fight')
+        dive = bool(fight and fight.get('Dive'))
+        for i, h in enumerate(st['Crew']):
+            y = 16 + i * 172
+            s.blit(self.portrait(h, 72), (x0 + 12, y))
+            s.blit(self.font.render(h['Name'], True, INK), (x0 + 92, y))
+            hp, top = (h.get('Integrity', h['Hp']), game.integrity_max(h)) if dive else (h['Hp'], h['MaxHp'])
+            label = 'Integrity' if dive else 'HP'
+            s.blit(self.small.render('%s %d/%d  AC %d' % (label, hp, top, h['Ac']), True, INK), (x0 + 92, y + 24))
+            bw = SIDE - 104
+            pygame.draw.rect(s, (60, 20, 30), (x0 + 92, y + 44, bw, 8))
+            pygame.draw.rect(s, CYAN if dive else AMBER, (x0 + 92, y + 44, int(bw * max(0, hp) / max(1, top)), 8))
+            s.blit(self.small.render('Breach %d/%d  Strain %d' % (h['BpLeft'], h['Bp'], h['Strain']), True, GREEN), (x0 + 92, y + 58))
+            s.blit(self.small.render('next rise: %d in 20' % (h['Strain'] + 1), True, GREEN), (x0 + 92, y + 76))
+            if fight and not fight['Over'] and game.current(st)['Name'] == h['Name']:
+                pygame.draw.rect(s, INK, (x0 + 8, y - 4, SIDE - 16, 104), 2, border_radius=6)
+            if h.get('Down'):
+                s.blit(self.small.render('DOWN', True, AMBER), (x0 + 16, y + 76))
+        if not st['Crew']:
+            self.text(['Your crew will stand here.'], self.small, DIM, x0 + 16, 20, SIDE - 32)
+
+    TOKENS = {'echo': 'echo', 'tower guard': 'security', 'guard': 'security', 'security': 'security', 'enforcer': 'enforcer', 'node': 'node'}
+
+    def token(self, name):
+        """A foe's 48 px token from art (Dexter's, art\for-game), or None: then the plain box as before."""
+        k = name.lower().strip()
+        k = self.TOKENS.get(k) or next((self.TOKENS[w] for w in k.split() if w in self.TOKENS), None)     # 'Echo A' -> echo
+        if not k:
+            return None
+        key = ('token', k)
+        if key not in self.pics:
+            path = os.path.join(HERE, '..', 'art', 'token_%s_48.png' % k)
+            self.pics[key] = pygame.image.load(path).convert_alpha() if os.path.exists(path) else None
+        return self.pics[key]
+
+    # Dexter PX-12 (Gandor 17:26, ruling 4): Part 3's node fight on THE BOARD (art\\board_node.png, 15 x 7 squares of 48),
+    # the fight log cut to its last four lines under it, the whole log on L. Squares are a picture of where everyone stands, by role:
+    # the crew on the left, the Echoes between them and the node, a crew member working the node beside it. Nobody moves square to
+    # square yet (that is Doc's call). A down figure is dimmed; Strain is a green arc on the ring (the Breach only).
+    BOARD_NODE_SIDE = [(11, 2), (12, 4), (11, 4), (12, 2)]
+    CREW_KEY = {'Marcus Antonius': (255, 176, 90), 'Flavia Orsini': (235, 240, 255), 'Jonah Cross': (255, 96, 160), 'Nyx': (90, 220, 255)}
+
+    def crew_token(self, h, size):
+        key = ('crewtok', h['Name'], size)
+        if key not in self.pics:
+            col = self.CREW_KEY.get(h['Name'], tuple(h.get('Colour', (200, 200, 200))))
+            face = pygame.transform.smoothscale(self.portrait(h, 112), (size, size)).convert_alpha()
+            face.fill((70, 70, 70), special_flags=pygame.BLEND_RGB_ADD)          # small and dark reads as empty: lift it
+            p = pygame.Surface((size, size), pygame.SRCALPHA)
+            pygame.draw.circle(p, col + (255,), (size // 2, size // 2), size // 2 - 1)
+            mask = pygame.Surface((size, size), pygame.SRCALPHA)
+            pygame.draw.circle(mask, (255, 255, 255, 255), (size // 2, size // 2), size // 2 - 4)
+            face.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
+            p.blit(face, (0, 0))
+            initial = self.small.render(h['Name'][0], True, (10, 10, 16))
+            pygame.draw.circle(p, col + (255,), (size - 7, 7), 7)
+            p.blit(initial, (size - 7 - initial.get_width() // 2, 7 - initial.get_height() // 2))
+            self.pics[key] = p
+        return self.pics[key]
+
+    # Dexter PX-24: each fight names its board and where everyone stands on it (squares by role; nobody moves square to square yet)
+    BOARDS = {'echoes': ('board_node.png', [(3, 2), (2, 3), (3, 4), (4, 3)], [(8, 2), (8, 4), (9, 3), (7, 3)]),
+              'corridor': ('board_corridor.png', [(2, 2), (1, 3), (2, 4), (3, 3)], [(11, 2), (11, 4), (12, 3), (10, 3)])}
+
+    def board_pic(self, scale, name='board_node.png'):
+        key = ('board', name, scale)
+        if key not in self.pics:
+            path = os.path.join(HERE, '..', 'art', name)
+            self.pics[key] = pygame.transform.smoothscale(pygame.image.load(path), (int(720 * scale), int(336 * scale))) if os.path.exists(path) else None
+        return self.pics[key]
+
+    def draw_board(self, x, y, wd, room):
+        st, s, f = self.st, self.screen, self.st['Fight']
+        name, crew_at, foes_at = self.BOARDS.get(f['Id'], self.BOARDS['echoes'])
+        scale = min(wd / 720.0, room / 336.0, 1.0)
+        pic = self.board_pic(round(scale, 3), name)
+        if pic is None:
+            return None
+        s.blit(pic, (x, y))
+        sq = 48 * pic.get_width() / 720.0
+        tsz = int(sq * 0.92)
+        at = lambda c, r: (int(x + c * sq + (sq - tsz) / 2), int(y + r * sq + (sq - tsz) / 2))
+        for i, foe in enumerate(f['Foes']):
+            c, r = foes_at[i % len(foes_at)]
+            tok = self.token(foe['Name'])
+            if tok is None:
+                continue
+            t = pygame.transform.smoothscale(tok, (tsz, tsz))
+            if foe['Hp'] <= 0:
+                t.set_alpha(55)
+            s.blit(t, at(c, r))
+            s.blit(self.small.render(foe['Name'].split()[-1], True, INK if foe['Hp'] > 0 else DIM), (at(c, r)[0] + tsz - 8, at(c, r)[1] - 4))
+        now = game.current(st)['Name'] if not f.get('Over') else None
+        ci = ni = 0
+        for h in st['Crew']:
+            if h.get('AtNode'):
+                c, r = self.BOARD_NODE_SIDE[ni % len(self.BOARD_NODE_SIDE)]
+                ni += 1
+            else:
+                c, r = crew_at[ci % len(crew_at)]
+                ci += 1
+            t = self.crew_token(h, tsz).copy()
+            if h.get('Down'):
+                t.set_alpha(90)
+            px, py = at(c, r)
+            s.blit(t, (px, py))
+            if h.get('Strain'):
+                ang = math.radians(min(8, h['Strain']) * 45)
+                pygame.draw.arc(s, GREEN, (px - 1, py - 1, tsz + 2, tsz + 2), math.pi / 2 - ang, math.pi / 2, 3)
+            if h['Name'] == now:
+                pygame.draw.rect(s, INK, (int(x + c * sq) + 1, int(y + r * sq) + 1, int(sq) - 2, int(sq) - 2), 2)
+        return y + pic.get_height()
+
+    def draw_fight(self, x, y, wd, body):
+        st, s = self.st, self.screen
+        f = st['Fight']
+        fd = game.data('parts')['Fights'][f['Id']]
+        s.blit(self.font.render('%s, round %d%s' % (fd['Title'], f['Round'], ('   the node: %d of %d pulled' % (f['Pulls'], fd['Node']['Need'])) if fd.get('Node') else ''),
+                                True, CYAN), (x, y))
+        y += 30
+        if f['Id'] in self.BOARDS and os.path.exists(os.path.join(HERE, '..', 'art', self.BOARDS[f['Id']][0])):
+            y -= 8
+            if getattr(self, 'show_log', False):
+                s.blit(self.small.render('L: back to the board', True, DIM), (x + wd - 150, y - 26))
+                self.text(self.log[-16:], self.small, INK, x, y, wd, 3, maxy=body.bottom - 8)
+                return
+            lines = 4 * (self.small.get_linesize() + 1) + 2
+            by = self.draw_board(x, y, wd, body.bottom - 12 - lines - y)
+            self.text(self.log[-4:], self.small, INK, x, by + 4, wd - 130, 1, maxy=body.bottom - 4)
+            s.blit(self.small.render('L: the whole log', True, DIM), (x + wd - 120, by + 8))
+            return
+        for i, foe in enumerate(f['Foes']):
+            fx = x + i * 150
+            alive = foe['Hp'] > 0
+            tok = self.token(foe['Name'])                    # Dexter PX-11: the foe's token on the box's left (art\token_*_48.png)
+            pygame.draw.rect(s, (40, 120, 200) if alive else (40, 40, 50), (fx, y, 145, 60), 0 if alive else 1, border_radius=6)
+            tx = fx + 8
+            if tok is not None:
+                if alive:
+                    s.blit(tok, (fx + 6, y + 6))
+                else:
+                    ghost = tok.copy()
+                    ghost.set_alpha(60)
+                    s.blit(ghost, (fx + 6, y + 6))
+                tx = fx + 57
+            s.blit(self.small.render(foe['Name'], True, BG if alive else DIM), (tx, y + 8))
+            s.blit(self.small.render('%d/%d  AC %d' % (foe['Hp'], foe['MaxHp'], foe['Ac']) if alive else 'gone', True, BG if alive else DIM), (tx, y + 32))
+        if fd.get('Node'):
+            nx = x + len(f['Foes']) * 150 + 20
+            pulse = 30 + int(8 * math.sin(self.t * 4))
+            pygame.draw.circle(s, CYAN, (nx + 30, y + 30), pulse // 2 + 14, 2)
+            node = self.token('node')
+            if node is not None:
+                s.blit(node, (nx + 6, y + 6))
+            s.blit(self.small.render('the node', True, CYAN), (nx + 4, y + 64))
+            at = [h['Name'].split()[0] for h in st['Crew'] if h.get('AtNode')]
+            if at:
+                s.blit(self.small.render(', '.join(at), True, CYAN), (nx + 4, y + 82))
+        y += 100
+        self.text(self.log[-9:], self.small, INK, x, y, wd, 3, maxy=body.bottom - 20)
+
+    def draw_die(self, r):
+        s, lr = self.screen, self.st['LastRoll']
+        spin = self.die_t < 0.7
+        face = 1 + int(self.t * 37) % 20 if spin else lr['Face']
+        pygame.draw.rect(s, (10, 8, 18), r, border_radius=10)
+        close = (not lr['Ok']) and self.st['Style'] != 'master' and lr.get('Dc') is not None and 0 < lr['Dc'] - lr['Total'] <= 3   # master hides the DC, so no CLOSE there
+        tone = CYAN if spin else (INK if lr['Ok'] else (AMBER if close else DIM))        # Dexter PX-23 (Gandor 15:41): pass white, close amber, miss dim
+        pygame.draw.rect(s, tone, r, 2, border_radius=10)
+        cx, cy = r.centerx, r.y + 70
+        pts = [(cx + 46 * math.cos(math.pi / 3 * i + (self.t * 6 if spin else 0)), cy + 46 * math.sin(math.pi / 3 * i + (self.t * 6 if spin else 0))) for i in range(6)]
+        pygame.draw.polygon(s, (40, 30, 70), pts)
+        pygame.draw.polygon(s, CYAN, pts, 2)
+        t = self.huge.render(str(face), True, (255, 255, 255))
+        s.blit(t, (cx - t.get_width() // 2, cy - t.get_height() // 2))
+        s.blit(self.small.render(lr['Name'].split()[0] + ', ' + lr['Skill'], True, DIM), (r.x + 10, r.y + 128))
+        if not spin:
+            dc = '' if self.st['Style'] == 'master' else ' vs %d' % lr['Dc']
+            s.blit(self.font.render('= %d%s' % (lr['Total'], dc), True, INK), (r.x + 10, r.y + 148))
+            s.blit(self.font.render('SUCCESS' if lr['Ok'] else ('CLOSE' if close else 'FAILED'), True, tone), (r.x + 10, r.y + 172))
+
+    def draw_choices(self, x, y, wd):
+        st, s = self.st, self.screen
+        mouse = pygame.mouse.get_pos() if pygame.mouse.get_focused() else (-1, -1)
+        for i, (label, cmd) in enumerate(game.options(st)[:9]):
+            lines = self.wrap('%d  %s' % (i + 1, label), self.small, wd - 24)
+            hgt = 10 + len(lines) * 20
+            r = pygame.Rect(x, y, wd, hgt)
+            if y + hgt > H - 10:
+                break
+            hot = r.collidepoint(mouse)
+            pygame.draw.rect(s, (60, 24, 70) if hot else PANEL, r, border_radius=6)
+            pygame.draw.rect(s, INK if hot else RULE, r, 1, border_radius=6)
+            yy = y + 6
+            for ln in lines:
+                s.blit(self.small.render(ln, True, INK), (x + 12, yy))
+                yy += 20
+            self.buttons.append((r, cmd))
+            y += hgt + 6
+
+    def draw_breach(self, f):
+        """Dexter PX-25, the Breach Cut: black except the character; a green line runs across the portrait from where the mark
+        will be; a held beat; then the mark appears and stays, and the name and the gift's name sit low on the left in small white
+        type. The world comes back with the next screen (no black frame of its own)."""
+        st, s = self.st, self.screen
+        b = st.get('BreachNow') or {}
+        h = next((x for x in st['Crew'] if x['Name'] == b.get('Hero')), None)
+        s.fill((0, 0, 0))
+        if h is None:
+            return
+        size = 420
+        x0, y0 = (W - size) // 2, (H - size) // 2 - 30
+        held = [m for m in h.get('Mutations', []) if not (isinstance(m, dict) and m.get('MarkN') == b.get('MarkN'))]
+        s.blit(self.portrait(dict(h, Mutations=held), size), (x0, y0))   # PX-36 BAD: the marks already held stay on; only the new one fades in
+        t = self.cut_t
+        if f.get('Stage') == 'line':
+            grow = min(1.0, max(0.0, (t - 0.4) / 2.0))
+            beat = 1.0 if t < 2.6 else (0.55 + 0.45 * math.cos((t - 2.6) * 7.85)) if t < 3.4 else 1.0
+            pts = [(x0 + size * 0.58, y0 + size * 0.98), (x0 + size * 0.56, y0 + size * 0.80), (x0 + size * 0.50, y0 + size * 0.62), (x0 + size * 0.42, y0 + size * 0.47)]
+            seg = [pts[0]]
+            for a, c in zip(pts, pts[1:]):
+                for k in range(1, 11):
+                    u = k / 10.0
+                    seg.append((a[0] + (c[0] - a[0]) * u, a[1] + (c[1] - a[1]) * u))
+            seg = seg[:max(2, int(len(seg) * grow))]
+            glow = pygame.Surface((W, H), pygame.SRCALPHA)
+            col = tuple(int(c * beat) for c in GREEN)
+            pygame.draw.lines(glow, col + (90,), False, seg, 9)
+            pygame.draw.lines(glow, col + (255,), False, seg, 3)
+            s.blit(glow, (0, 0))
+        else:
+            k = next((m for m in reversed(h.get('Mutations', [])) if isinstance(m, dict) and m.get('MarkN') == b.get('MarkN')), None)
+            self.draw_gift(b.get('Gift', ''), x0, y0, size, t)     # Dexter PX-33: the gift shows itself as the mark appears
+            if k:
+                lay = self.mark_layers(dict(h, Mutations=[k]), size)
+                if lay:
+                    m = lay[0].copy()
+                    m.set_alpha(int(255 * min(1.0, t / 1.2)))
+                    s.blit(m, (x0, y0))
+            if t > 1.6:
+                a = int(255 * min(1.0, (t - 1.6) / 0.8))
+                nm = self.font.render(f['Text'].split('   ')[0], True, (255, 255, 255))
+                gf = self.small.render(f['Text'].split('   ')[-1], True, (235, 255, 240))
+                nm.set_alpha(a); gf.set_alpha(a)
+                s.blit(nm, (64, H - 120))
+                pygame.draw.line(s, GREEN, (64, H - 92), (100, H - 92), 1)
+                s.blit(gf, (64, H - 84))
+        if f.get('Stage') == 'line' and f.get('Text'):
+            s.blit(self.small.render(f['Text'], True, DIM), (64, H - 60))
+
+    def draw_gift(self, gift, x0, y0, size, t):
+        """Dexter PX-33: one light for each of the six gifts (story\\mutations_v1.json), on the Breach Cut's mark frame.
+        Green is the Breach's: every gift light is green or white; Breachfire carries a little gold in it."""
+        s = self.screen
+        lay = pygame.Surface((W, H), pygame.SRCALPHA)
+        cx, cy = x0 + int(size * 0.47), y0 + int(size * 0.36)
+        a = max(0.0, min(1.0, t / 0.8))
+        if gift == 'A new sense':                                  # heartbeat rings: lub-dub, then a rest
+            for k in range(4):
+                for dbl, amp in ((0.0, 1.0), (0.18, 0.55)):
+                    age = t - k * 0.9 - dbl
+                    if 0 <= age < 2.2:
+                        r = int(40 + age * 260)
+                        al = int(200 * (1 - age / 2.2) * amp)
+                        pygame.draw.circle(lay, (215, 255, 230, al), (cx, cy), r, 2)
+        elif gift == 'Breachfire blood':                           # a burn along the line, green with gold in it
+            pulse = 0.6 + 0.4 * math.sin(t * 9)
+            for w, al in ((22, 40), (12, 90), (4, 220)):
+                pygame.draw.lines(lay, (150, 255, 120, int(al * a * pulse)), False,
+                                  [(x0 + size * 0.58, y0 + size * 0.98), (x0 + size * 0.56, y0 + size * 0.80), (x0 + size * 0.50, y0 + size * 0.62), (x0 + size * 0.42, y0 + size * 0.47)], w)
+        elif gift == 'Hide like breachglass':                      # a glass sheen sweeping across the skin
+            sx = x0 + int((t * 0.6 % 1.4 - 0.2) * size)
+            pygame.draw.polygon(lay, (225, 255, 240, int(70 * a)), [(sx, y0), (sx + 60, y0), (sx + 10, y0 + size), (sx - 50, y0 + size)])
+        elif gift == 'Regeneration':                               # a slow pulse that closes in
+            r = int(size * 0.5 * (1 - (t % 1.6) / 1.6)) + 10
+            pygame.draw.circle(lay, (110, 255, 165, int(160 * a)), (cx, cy + 60), r, 3)
+        elif gift == 'Another limb':                               # a second arm traced in light, rising behind the shoulder
+            g = min(1.0, t / 1.6)
+            pts = [(x0 + size * 0.80, y0 + size * 0.95), (x0 + size * 0.86, y0 + size * 0.70), (x0 + size * 0.80, y0 + size * 0.50), (x0 + size * 0.70, y0 + size * 0.40)]
+            n = max(2, int(len(pts) * g + 0.5))
+            pygame.draw.lines(lay, (110, 255, 165, 220), False, pts[:n], 4)
+        elif gift == 'Enhanced':                                   # the rim brightens once
+            al = int(200 * max(0.0, 1 - abs(t - 1.0)))
+            pygame.draw.rect(lay, (215, 255, 230, al), (x0 - 6, y0 - 6, size + 12, size + 12), 3)
+        keep = s.get_clip()                                        # PX-34 hand-play BAD: the sheen and rings spilled past the portrait
+        s.set_clip(pygame.Rect(x0 - 8, y0 - 8, size + 16, size + 16))
+        s.blit(lay, (0, 0))
+        s.set_clip(keep)
+
+    def draw_cut(self):
+        st, s = self.st, self.screen
+        f = game.cut_frame(st)
+        if f.get('Look') == 'breach':
+            self.draw_breach(f)
+            r1, r2 = pygame.Rect(W - 380, 16, 170, 30), pygame.Rect(W - 200, 16, 170, 30)
+            for r, label, cmd in ((r1, 'Go on  (Space)', 'cut:next'), (r2, 'Skip the scene', 'cut:skip')):
+                pygame.draw.rect(s, (0, 0, 0), r, border_radius=6)
+                pygame.draw.rect(s, (60, 58, 78), r, 1, border_radius=6)
+                s.blit(self.small.render(label, True, DIM), (r.x + 12, r.y + 8))
+                self.buttons.append((r, cmd))
+            return
+        self.backdrop(f.get('Look', 'neon'), (0, 0, W, H))
+        band = pygame.Surface((W, 170), pygame.SRCALPHA)
+        band.fill((0, 0, 0, 170))
+        s.blit(band, (0, H - 190))
+        self.text([f['Text']], self.font, INK, 60, H - 170, W - 120, 6)
+        if f.get('Super'):                                   # Dexter PX-29: the super in its own thin band, not across the figures
+            t = self.font.render(f['Super'], True, (255, 255, 255))
+            sb = pygame.Surface((W, t.get_height() + 16), pygame.SRCALPHA)
+            sb.fill((0, 0, 0, 150))
+            s.blit(sb, (0, H - 190 - sb.get_height()))
+            s.blit(t, ((W - t.get_width()) // 2, H - 190 - sb.get_height() + 8))
+        tt = self.small.render('%s   %d / %d' % (f['Title'].upper(), f['N'], f['Of']), True, INK)
+        tp = pygame.Surface((tt.get_width() + 16, tt.get_height() + 10), pygame.SRCALPHA)   # Dexter PX-29: a small dark plate under the title
+        tp.fill((0, 0, 0, 150))
+        s.blit(tp, (52, 19))
+        s.blit(tt, (60, 24))
+        bar = int((W - 120) * min(1.0, self.cut_t / max(2.5, float(f.get('Dur') or CUT_SECONDS))))
+        pygame.draw.rect(s, DIM, (60, H - 18, bar, 3))
+        r1 = pygame.Rect(W - 380, 16, 170, 30)
+        r2 = pygame.Rect(W - 200, 16, 170, 30)
+        for r, label, cmd in ((r1, 'Go on  (Space)', 'cut:next'), (r2, 'Skip the scene', 'cut:skip')):
+            pygame.draw.rect(s, (0, 0, 0), r, border_radius=6)
+            pygame.draw.rect(s, INK, r, 1, border_radius=6)
+            s.blit(self.small.render(label, True, INK), (r.x + 12, r.y + 8))
+            self.buttons.append((r, cmd))
+
+
+def handle(v, ev):
+    if ev.type == pygame.KEYDOWN:
+        if ev.key == pygame.K_ESCAPE:
+            return False
+        v.key(ev)
+    elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
+        v.click(ev.pos)
+    return True
+
+
+def main():
+    pygame.init()
+    pygame.display.set_caption('Children of the Rift  (P-1)')
+    screen = pygame.display.set_mode((W, H))
+    v = View(screen, game.new_game())
+    clock = pygame.time.Clock()
+    run = True
+    while run:
+        for ev in pygame.event.get():
+            if ev.type == pygame.QUIT:
+                run = False
+            else:
+                run = handle(v, ev) and run
+        v.tick(clock.get_time() / 1000.0)
+        v.draw()
+        pygame.display.flip()
+        clock.tick(30)
+    pygame.quit()
+
+
+def shots(folder, seed=7):
+    os.makedirs(folder, exist_ok=True)
+    pygame.init()
+    screen = pygame.display.set_mode((W, H))
+    v = View(screen, game.new_game(seed))
+    n, seen = 0, {}
+    for _ in range(600):
+        st = v.st
+        key = st['Screen'] + (':' + st['Cut']['Id'] if st['Screen'] == 'cut' else '') + (':' + str(st['Part']) if st['Screen'] not in ('cut',) else '')
+        if seen.get(key, 0) < (3 if st['Screen'] == 'fight' else 1):
+            seen[key] = seen.get(key, 0) + 1
+            v.die_t = 1.0
+            v.draw()
+            pygame.image.save(screen, os.path.join(folder, '%02d_%s.png' % (n, key.replace(':', '_'))))
+            n += 1
+        if st['Screen'] == 'end':
+            break
+        opts = game.options(st)
+        if st['Screen'] == 'roll':
+            v.do('typed:12')
+        else:
+            v.do(opts[0][1])
+    pygame.quit()
+    return n
+
+
+if __name__ == '__main__':
+    if '--shots' in sys.argv:
+        print('shots:', shots(sys.argv[sys.argv.index('--shots') + 1]))
+    else:
+        main()

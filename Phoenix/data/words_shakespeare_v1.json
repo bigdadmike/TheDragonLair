@@ -1,0 +1,565 @@
+{
+ "_about": "CHILDREN OF THE RIFT, P-1 words v1 (Shakespeare, 2026-12-08, Doc's push lane a). Base: book v1.1 Ch 0, 3, 15; C1 canon; Shakespeare's cutscenes v1 as ruled by Gandor 14:53 (max 3 variants, written default, never decides). SHAPE: Starfall tut.json's (Text list, Choices with Text/Goto/Check/Do). Tokens in {braces}: {lead} the crew member the player put first; {name} the acting character; {missed} the one who missed; {crew} the crew's name. Check = a check ROUND when Round is true: each character picks one of Skills; Bands keyed all / all_but_one / half / fewer. Do keys are suggestions for Doc: clock, flag, quest, reward, integrity, fight. ASCII, no exclamation marks. Not played.",
+ "Welcome": {
+  "Text": [
+   "Welcome to the Rift.",
+   "It is 2125. Two years ago the sky burned green for six hours, and the breach under the world tore open and did not close. It leaks now: into the foundations of cities, into the net, into the people who go down into it for a living.",
+   "You are going to be those people. A crew of four, in a neon city called Elysium Drift, built over the wound.",
+   "Before we start, three questions. There are no wrong answers. You can change the first two any time from the pause menu."
+  ],
+  "Difficulty": {
+   "Ask": "How do you want tonight to feel?",
+   "Choices": [
+    {
+     "Id": "story",
+     "Text": "Story first.",
+     "Say": "Failure costs time and trouble, almost never a life. Foes give up when hurt. You are told the DC before you roll. For new crews, and for anyone here for the tale."
+    },
+    {
+     "Id": "thick",
+     "Text": "In the thick of it.",
+     "Say": "The game as written. Foes fight as their nature says. Death is possible and rare. You see the DC when your character would know it."
+    },
+    {
+     "Id": "master",
+     "Text": "Master.",
+     "Say": "Foes fight smart and together. The breach is hungrier. DCs are never shown. Every choice costs."
+    }
+   ]
+  },
+  "Dice": {
+   "Ask": "Who rolls the dice?",
+   "Choices": [
+    {
+     "Id": "mine",
+     "Text": "I roll my own.",
+     "Say": "Roll at your table and type what you rolled. The game believes you."
+    },
+    {
+     "Id": "game",
+     "Text": "The game rolls, in sight.",
+     "Say": "Every die is shown as it lands. Nothing is rolled where you cannot see it."
+    }
+   ],
+   "After": "Either way, every roll is shown. The only hidden dice are the city's, and they are shown when they decide a life."
+  },
+  "Crew": {
+   "Ask": "Who goes down?",
+   "Choices": [
+    {
+     "Id": "iconic",
+     "Text": "Take the crew from the Chronicles.",
+     "Say": "Marcus, Flavia, Jonah and Nyx, at level 3, ready tonight. Play them as they are, or answer the six questions for them and make them yours."
+    },
+    {
+     "Id": "build",
+     "Text": "Build our own.",
+     "Say": "Six questions, around the table. Nobody fills in a form alone. Character creation is the first scene."
+    }
+   ]
+  }
+ },
+ "Creation": {
+  "_about": "The book's six scenes (Ch 3), as the game asks them. Ask is the GM's line on screen; Note is what the answer gives (Doc shows it small under the choices).",
+  "Scenes": [
+   {
+    "Id": "c1",
+    "Ask": "The Second Rift, two years ago. Where were you standing, and what did you see?",
+    "Note": "Your origin: Human, Lazarus-born, Vaultborn, Synthetic or Riftborn. Say one sentence of what you saw. It will come back.",
+    "Prompt": "What did you see?"
+   },
+   {
+    "Id": "c2",
+    "Ask": "When the light came, what changed in you?",
+    "Note": "Breach affinity: Low (it barely touched you), Moderate (it knows your name), High (it lives in you).",
+    "Prompt": "What does it feel like when the breach is near?"
+   },
+   {
+    "Id": "c3",
+    "Ask": "Who showed you how to survive the last two years, and what did it cost them?",
+    "Note": "Your class. Name your teacher: alive, dead or missing.",
+    "Prompt": "Your teacher's name"
+   },
+   {
+    "Id": "c4",
+    "Ask": "Which power do you owe, and what for?",
+    "Note": "One faction tie: a skill it taught you, a contact by name, and one job you cannot refuse, once.",
+    "Prompt": "What do you owe them for?"
+   },
+   {
+    "Id": "c5",
+    "Ask": "Empty your pockets on the table. What is the one thing you would go back for?",
+    "Note": "Your kit, 2d4 x 10 credits, and the one thing. If it is ever lost, the game owes you a scene to get it back.",
+    "Prompt": "The one thing"
+   },
+   {
+    "Id": "c6",
+    "Ask": "Look at the crew member on your left. Say one sentence that ties you to them.",
+    "Note": "Written under your name. Examples: I owe you my life. You were there when my teacher died. I do not trust you, and I need you.",
+    "Prompt": "Your sentence"
+   }
+  ],
+  "Last": {
+   "Ask": "One more, for the whole crew. Why do you go back down?",
+   "Note": "The answer is your crew's name, or the start of it.",
+   "Prompt": "Why do you go back down?"
+  }
+ },
+ "Cutscenes": {
+  "_about": "Frames of a cutscene: T start second, Dur seconds, Shot (for Dexter), Super (on-screen type, small white low left), VO (voice), Sound, Hand (the hand-off: the frame play starts on). Variants: at most 3, keyed to flags; a variant the engine cannot build falls back to Default. Gandor 14:53.",
+  "CS0": {
+   "Name": "Six Hours",
+   "When": "new game, before the Welcome",
+   "Skippable": true,
+   "Memory": "Six hours.",
+   "Frames": [
+    {
+     "T": 0,
+     "Dur": 3,
+     "Shot": "Black. A child breathing. A woman humming a lullaby, slightly off key.",
+     "Sound": "breath, humming"
+    },
+    {
+     "T": 3,
+     "Dur": 6,
+     "Shot": "EXT. A canal city at night, 2123. High and wide. Ordinary lights. A tram crosses a bridge.",
+     "Sound": "city, tram"
+    },
+    {
+     "T": 9,
+     "Dur": 2,
+     "Shot": "Hold. The humming stops.",
+     "Sound": "silence"
+    },
+    {
+     "T": 11,
+     "Dur": 8,
+     "Shot": "GREEN comes through the walls of every building at once, not the windows: the walls. No cut. The color fills the frame from the inside of things.",
+     "Sound": "a single low note, rising"
+    },
+    {
+     "T": 19,
+     "Dur": 5,
+     "Shot": "Inside the tram: passengers sit very still. One looks at her hands. They cast no shadow."
+    },
+    {
+     "T": 24,
+     "Dur": 5,
+     "Shot": "The canal water rises into one ridge down its middle and stays there, humming."
+    },
+    {
+     "T": 29,
+     "Dur": 7,
+     "Shot": "CLOSE: a mother on a stair, a toddler on her hip, laughing at the light. She covers the child's eyes. The child bites her hand.",
+     "Super": "THE SKY BURNING. SIX HOURS."
+    },
+    {
+     "T": 36,
+     "Dur": 6,
+     "Shot": "A man walks off the stair into the green. Stay on the empty doorway where he stood."
+    },
+    {
+     "T": 42,
+     "Dur": 1,
+     "Shot": "SMASH CUT.",
+     "Sound": "city noise, 2125, all at once"
+    },
+    {
+     "T": 43,
+     "Dur": 7,
+     "Shot": "EXT. ELYSIUM DRIFT, 2125, DAY. The same child, a teenager now, flinches as a conduit on a wall flickers green, and is through a door before the surge. Behind her nobody else has moved yet.",
+     "Super": "TWO YEARS LATER."
+    },
+    {
+     "T": 50,
+     "Dur": 10,
+     "Shot": "The camera rises up the face of the city to the sky. On the horizon, a black needle with a light at its tip.",
+     "Hand": "Hold this frame. The Welcome plays over it."
+    }
+   ]
+  },
+  "CS1": {
+   "Name": "Empty Your Pockets",
+   "When": "after creation, before Part 1",
+   "Skippable": true,
+   "Memory": "The fixer asked about the strangest thing on the table.",
+   "Default": {
+    "Frames": [
+     {
+      "T": 0,
+      "Dur": 4,
+      "Shot": "INT. A fixer's back room. One lamp. A table. Rings on every finger of the hands we see; never the face."
+     },
+     {
+      "T": 4,
+      "Dur": 14,
+      "Shot": "The crew's hands empty their pockets onto the table, one at a time, in the order the players made them. Each lays down the one thing its player named in creation (rendered from the set, or its name on a paper tag).",
+      "Sound": "small objects on wood, one by one"
+     },
+     {
+      "T": 18,
+      "Dur": 4,
+      "Shot": "A ringed finger taps one item: the game's pick for the strangest.",
+      "VO": "FIXER: Tell me about that."
+     },
+     {
+      "T": 22,
+      "Dur": 3,
+      "Shot": "The owner of the item, on screen for the first time in the light.",
+      "VO": "{owner}: No."
+     },
+     {
+      "T": 25,
+      "Dur": 6,
+      "Shot": "The fixer slides a data shard across.",
+      "VO": "FIXER: Good. The Underveil. Somebody has been buying every breach amplifier in the city. Find out who."
+     },
+     {
+      "T": 31,
+      "Dur": 3,
+      "Shot": "CUT to a lift's doors opening on noise.",
+      "Hand": "Part 1's first frame: the Underveil."
+     }
+    ]
+   },
+   "Variants": [
+    {
+     "If": "crew_is_iconic",
+     "Change": {
+      "5": {
+       "VO": "FIXER: Good. Marcus, you know the Underveil. Somebody has been buying every breach amplifier in the city. Find out who."
+      }
+     }
+    }
+   ],
+   "Pick": "The strangest item: the one whose name is longest, or the game's own list order (Doc's call). The owner says only No."
+  },
+  "CS2": {
+   "Name": "Project Abyss",
+   "When": "end of Part 1, when the schematics are read",
+   "Skippable": true,
+   "Memory": "Vault 43 trembles. The breach calls.",
+   "Default": {
+    "Frames": [
+     {
+      "T": 0,
+      "Dur": 5,
+      "Shot": "CLOSE on a data pad in {lead}'s hand. Schematics scroll: tunnels, a cross-section of the city, far below a cylinder of stone labelled 43."
+     },
+     {
+      "T": 5,
+      "Dur": 5,
+      "Shot": "The scroll stops on its own. The text rewrites itself line by line.",
+      "Super": "PROJECT ABYSS. SUBTERRANEAN ACTIVITY. AWAITING RELEASE."
+     },
+     {
+      "T": 10,
+      "Dur": 5,
+      "Shot": "The last line types, deletes, types again.",
+      "Super": "VAULT 43 TREMBLES. THE BREACH CALLS."
+     },
+     {
+      "T": 15,
+      "Dur": 3,
+      "Shot": "The screen goes to static. For four frames only, a woman's face in the static. Nobody in the scene sees it.",
+      "Sound": "static, a breath under it"
+     },
+     {
+      "T": 18,
+      "Dur": 5,
+      "Shot": "Far below the market something shifts, and every lamp in the Underveil sways once.",
+      "Sound": "a deep knock, very far down"
+     },
+     {
+      "T": 23,
+      "Dur": 4,
+      "Shot": "Wide on the market, lamps still swaying.",
+      "Hand": "The map of the day opens."
+     }
+    ]
+   },
+   "Variants": [
+    {
+     "If": "lead_is_marcus",
+     "Change": {
+      "0": {
+       "Shot": "CLOSE on a data pad in Marcus's hand. He has already stopped reading the market; he is reading this."
+      }
+     }
+    },
+    {
+     "If": "p1_band_fewer",
+     "Add": [
+      {
+       "T": 21,
+       "Dur": 3,
+       "Shot": "Across the walkway a Syndicate broker lowers a phone from his ear and looks straight at the crew."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "Parts": {
+  "P1": {
+   "Name": "The Underveil",
+   "Time": "10 AM",
+   "Cutscene_after": "CS2",
+   "Scene": [
+    "The lift drops below the last of the daylight and the doors open on noise.",
+    "The Underveil is a market hung from the underside of the city: grated walkways three stories up, stalls packed shoulder to shoulder below, every one selling something that should not exist. Breach-forged blades in velvet. Rift amplifiers with the serial numbers ground off. A woman selling her own memories by the minute.",
+    "The screens loop the same news: anomalies, closures, a green tide in the Outer Districts. Nobody watches them. At the faction outposts the doors are shaped like vault doors, and the Syndicate guards in front of them are bored the way a dog is bored. By the Resistance booth someone is already watching you.",
+    "Down in the pit a fight starts and ends between one breath and the next. Nobody turns their head."
+   ],
+   "Goal": "Your goal: pick up work from the factions, and find out who is buying the amplifiers.",
+   "Approaches": [
+    {
+     "Id": "A",
+     "Text": "A: Quiet. Listen, shadow, read the market.",
+     "Risk": "One bad roll and somebody remembers your face."
+    },
+    {
+     "Id": "B",
+     "Text": "B: Face. Walk up to the Resistance cell or the Syndicate broker and deal.",
+     "Risk": "You are seen, and factions keep score."
+    },
+    {
+     "Id": "C",
+     "Text": "C: Both sides. One of you takes each faction.",
+     "Risk": "Sooner or later one of them finds out. The question is which."
+    }
+   ],
+   "Check": {
+    "Round": true,
+    "Dc": 13,
+    "Skills": {
+     "Stealth": "shadow a Syndicate runner through the stalls",
+     "Investigation": "read the black-market schematics on a broker's table",
+     "Persuasion": "talk a cell or a broker into work",
+     "Deception": "be someone else to a cell or a broker",
+     "Insight": "read a contact for what they are not saying"
+    }
+   },
+   "Bands": {
+    "all": {
+     "Text": "Clean. Both factions offer work, and in the schematics {name} spots a false wall behind a stall: a hidden tech cache.",
+     "Do": {
+      "quest": [
+       "p1-syndicate",
+       "p1-resistance"
+      ],
+      "reward": "roll",
+      "flag": "p1-clean"
+     }
+    },
+    "all_but_one": {
+     "Text": "It works. Both factions offer work. But a scarred Syndicate guard watched {missed} a beat too long, and he does not forget faces.",
+     "Do": {
+      "quest": [
+       "p1-syndicate",
+       "p1-resistance"
+      ],
+      "flag": "scarred-guard"
+     }
+    },
+    "half": {
+     "Text": "It works, at a cost. You get one job, your pick, and the cell you turned down is already talking about you.",
+     "Do": {
+      "quest_pick": 1,
+      "clock": [
+       "The Splinter",
+       1
+      ]
+     }
+    },
+    "fewer": {
+     "Text": "Not the way you meant. One job comes your way, the one nobody else wanted, and the Syndicate now knows a crew is asking about Vault 43.",
+     "Do": {
+      "quest_given": 1,
+      "clock": [
+       "Riftflare Crossroads",
+       1
+      ],
+      "flag": "p1_band_fewer"
+     }
+    }
+   },
+   "Quests": {
+    "p1-syndicate": {
+     "Name": "Amplifiers",
+     "From": "the Syndicate broker",
+     "Text": "Carry a crate of breach amplifiers through the Outer Districts past Resistance patrols. 400 credits on delivery. If you are caught, the broker has never met you.",
+     "Hook": "later session"
+    },
+    "p1-resistance": {
+     "Name": "Relay nodes",
+     "From": "the Resistance cell",
+     "Text": "Burn out the Syndicate relay nodes in the transit tunnels under the industrial perimeter. The cell pays in vault keys: the way past Vault 42's gate seal without a fight.",
+     "Hook": "Part 7"
+    }
+   },
+   "Foreshadow": "Among the schematics, a file marked Project Abyss.",
+   "Next": "CS2"
+  },
+  "P2": {
+   "Name": "Neon Skies",
+   "Time": "12 PM",
+   "Scene": [
+    "Up here the light is clean, and you pay for every breath of it.",
+    "GridCorp's tower goes up in black glass until the drones circling it look like gnats: sixty floors, breach-plated, a red scan line walking the outside every ninety seconds.",
+    "The enforcers at the doors stand in a mist that is not weather; it is the tower cooling its sensors. The pavement hums under your boots. Something in the foundations is awake, and the building was built to pretend it is not.",
+    "You have ten minutes from the moment the shifts overlap."
+   ],
+   "Goal": "Your goal: into the data vault and out with GridCorp's file on Project Abyss.",
+   "Approaches": [
+    {
+     "Id": "A",
+     "Text": "A: Quiet. Locks, loops, the wall.",
+     "Risk": "A sensor that blinks is a sensor that logs."
+    },
+    {
+     "Id": "B",
+     "Text": "B: Face. A forged work order and a confident walk.",
+     "Risk": "Someone at a desk will want to check the order."
+    },
+    {
+     "Id": "L",
+     "Text": "Loud.",
+     "Risk": "A corridor fight with tower security, and GridCorp knows exactly what you came for. (Project Abyss fills 2.)"
+    }
+   ],
+   "Check": {
+    "Round": true,
+    "Dc": 15,
+    "Skills": {
+     "Thieves' tools": "the outer locks (Nyx can run Lockbreak instead)",
+     "Tech": "loop the camera feeds: two minutes of nobody",
+     "Stealth": "follow the loop without stepping out of it",
+     "Acrobatics": "up the service shaft to cut the motion sensors' power",
+     "Deception": "walk the work order past the desk (Face only)"
+    }
+   },
+   "Bands": {
+    "all": {
+     "Text": "In and out clean. The shard, and a GridCorp access card from a desk drawer that should have been locked.",
+     "Do": {
+      "item": [
+       "abyss-shard",
+       "gridcorp-card"
+      ]
+     }
+    },
+    "all_but_one": {
+     "Text": "In and out. But as {missed} passes, one sensor blinks, once. It is logged.",
+     "Do": {
+      "item": [
+       "abyss-shard"
+      ],
+      "flag": "sensor-logged"
+     }
+    },
+    "half": {
+     "Text": "You pull the shard, and the alarm goes on the way out. Run.",
+     "Do": {
+      "item": [
+       "abyss-shard"
+      ],
+      "goto": "P6-escape-now"
+     }
+    },
+    "fewer": {
+     "Text": "The corridor fills with security before the vault door opens. Two of them, armored, and they are not asking.",
+     "Do": {
+      "fight": "p2-corridor"
+     }
+    }
+   },
+   "Inside": "Sterile cold, hissing vents, black floors, holo-terminals, insignia etched in glass. Some files carry Syndicate seals. Some flash red: Project Abyss. This tower is wired into the vaults.",
+   "Foreshadow": "As the shard comes free: VAULT 43: QUARANTINE ACTIVE. PROJECT ABYSS DETECTED. A low chime. The lights flicker once. Far below, the breach hums.",
+   "Loud": {
+    "Do": {
+     "fight": "p2-corridor",
+     "clock": [
+      "Project Abyss",
+      2
+     ]
+    }
+   },
+   "Next": "P3"
+  },
+  "P3": {
+   "Name": "Ghosts in the Code",
+   "Time": "2 PM",
+   "Scene": [
+    "The shard's encryption only opens where it was written: the Riftnet, Sub-Level 19. You dive.",
+    "It takes you in through the floor of the world. Sub-Level 19 is a corridor that goes on further than it should, walled in glass, and in the glass are you: not your reflections, quite. They are a second behind. One of them is smiling.",
+    "Annunaki runes drift in the data like weed in a current. Packets skim the walls, and every one turns to look as it passes.",
+    "This is not a security system. Security systems want you out. This wants to know what you are."
+   ],
+   "Goal": "Your goal: carry the shard to the core and open it.",
+   "Approaches": [
+    {
+     "Id": "D",
+     "Text": "D: Dive. Through the net, all of you.",
+     "Risk": "Integrity, feedback, and things in the Riftnet that notice you."
+    }
+   ],
+   "Check": {
+    "Round": true,
+    "Dc": 15,
+    "FailEach": {
+     "integrity": "1d6"
+    },
+    "Skills": {
+     "Tech": "slip the outer layers",
+     "Metasphere": "slip the outer layers",
+     "Constitution save": "hold the dive against the feedback",
+     "Perception": "catch the ghost data trailing you",
+     "Vaultlore": "read the Annunaki glyphs to the core",
+     "Insight": "read the Annunaki glyphs to the core"
+    }
+   },
+   "Bands": {
+    "all": {
+     "Text": "You reach the core before it knows you are there. Something rises out of the data to meet you, and you move first.",
+     "Do": {
+      "fight": "p3-echoes",
+      "first": true
+     }
+    },
+    "all_but_one": {
+     "Text": "You reach the core. Behind you, {missed}'s reflection has stopped following and is standing still in the glass. Then the core wakes.",
+     "Do": {
+      "fight": "p3-echoes"
+     }
+    },
+    "half": {
+     "Text": "The corridor fights you all the way. You reach the core bleeding Integrity, and the core is already awake.",
+     "Do": {
+      "fight": "p3-echoes"
+     }
+    },
+    "fewer": {
+     "Text": "The corridor folds. When it opens again you are at the core and so is everything that followed you.",
+     "Do": {
+      "fight": "p3-echoes"
+     }
+    }
+   },
+   "Fight": {
+    "Id": "p3-echoes",
+    "Intro": "Three shapes peel out of the glass walls: copies of you, a second late, wearing your faces wrong. Riftnet Echoes. Every third round the firewall surges.",
+    "Objective": "Pull the data. A character can work the core instead of attacking; the fight ends when the pull is done.",
+    "Win": "The echoes come apart into packets. The shard opens.",
+    "After": "Inside the shard: Project Abyss, and a work order with GridCorp's seal and a Syndicate countersign. Somebody is selling Vault 43's coordinates, and both of the people buying are in the Forgotten Plaza at four."
+   },
+   "Foreshadow": "As you surface, every reflection in the corridor turns its head to watch you go.",
+   "Next": "P4"
+  }
+ },
+ "Complication": [
+  "{who} slipped, and somebody saw. Not now, but it will come back.",
+  "{who} got it wrong in a way someone will remember. That is a debt with no number on it yet.",
+  "Somebody saw {who}'s face at the worst moment. Faces get sold in this city."
+ ]
+}

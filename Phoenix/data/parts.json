@@ -1,0 +1,469 @@
+{
+ "_about": "Chapter 15, Secrets of the Underveil, Parts 1-3 (book v1.1, Gandor). Doc's P-1 shape: Shakespeare's words replace Text when they land; Gandor's table replaces numbers. Words here are the book's.",
+ "Clocks": {
+  "Syndicate": {
+   "Name": "Syndicate: Riftflare Crossroads",
+   "Size": 8
+  },
+  "Splinter": {
+   "Name": "Resistance: The Splinter",
+   "Size": 6
+  },
+  "Abyss": {
+   "Name": "GridCorp: Project Abyss",
+   "Size": 6
+  }
+ },
+ "Parts": [
+  {
+   "Id": "p1",
+   "Title": "Part 1: The Underveil",
+   "Time": "10 AM",
+   "Text": [
+    "The lift drops below the last of the daylight and the doors open on noise.",
+    "The Underveil is a market hung from the underside of the city: grated walkways three stories up, stalls packed shoulder to shoulder below, every one selling something that should not exist. Breach-forged blades in velvet. Rift amplifiers with the serial numbers ground off. A woman selling her own memories by the minute.",
+    "The screens loop the same news: anomalies, closures, a green tide in the Outer Districts. Nobody watches them. At the faction outposts the doors are shaped like vault doors, and the Syndicate guards in front of them are bored the way a dog is bored. By the Resistance booth someone is already watching you.",
+    "Down in the pit a fight starts and ends between one breath and the next. Nobody turns their head."
+   ],
+   "Goal": "pick up work from the factions, and find out who is buying the amplifiers.",
+   "Approaches": [
+    {
+     "Key": "quiet",
+     "Text": "A: Quiet. Listen, shadow, read the market. (One bad roll and somebody remembers your face.)"
+    },
+    {
+     "Key": "face",
+     "Text": "B: Face. Walk up to the Resistance cell or the Syndicate broker and deal. (You are seen, and factions keep score.)"
+    },
+    {
+     "Key": "both",
+     "Text": "C: Both sides. One of you takes each faction. (Sooner or later one of them finds out. The question is which.)"
+    }
+   ],
+   "Dc": 13,
+   "Checks": [
+    "Stealth",
+    "Investigation",
+    "Persuasion",
+    "Deception",
+    "Insight"
+   ],
+   "CheckWhat": {
+    "Stealth": "shadow a Syndicate runner through the stalls",
+    "Investigation": "read the black-market schematics on a broker's table",
+    "Persuasion": "talk a cell or a broker into work",
+    "Deception": "be someone else to a cell or a broker",
+    "Insight": "read a contact for what they are not saying"
+   },
+   "Results": {
+    "all": {
+     "Text": "Clean. Both factions offer work, and in the schematics {lead} spots a false wall behind a stall: a hidden tech cache.",
+     "Do": {
+      "flag": [
+       "sq-syndicate",
+       "sq-resistance",
+       "cache"
+      ]
+     },
+     "ByApproach": {
+      "quiet": "Clean. You read the market from the walkways and nobody reads you back. Both factions have work going spare, and in the schematics {lead} spots a false wall behind a stall: a hidden tech cache.",
+      "face": "Clean. You walk up and deal, and both sides decide they like dealing with you. Both have work. And while the broker counts your credit, {lead} reads his schematics upside down: a false wall behind a stall, a hidden tech cache.",
+      "both": "Clean. One of you takes the cell, one the broker, and neither knows about the other. Two jobs that pull in opposite directions. And in the broker's schematics, a false wall: a hidden tech cache."
+     }
+    },
+    "allbutone": {
+     "Text": "It works. Both factions offer work. But a scarred Syndicate guard watched {missed} a beat too long, and he does not forget faces.",
+     "Do": {
+      "flag": [
+       "sq-syndicate",
+       "sq-resistance",
+       "scarred-guard"
+      ]
+     },
+     "ByApproach": {
+      "quiet": "It works. You get the jobs. But {missed} stayed in a scarred Syndicate guard's sightline a beat too long, and he does not forget faces.",
+      "face": "It works. Both sides deal. But {missed} said one thing too many to the broker, and the scarred guard at his elbow heard it, and he does not forget faces.",
+      "both": "It works. Both sides deal, each thinking it has you. But a scarred Syndicate guard saw {missed} at the Resistance booth, and he does not forget faces."
+     }
+    },
+    "half": {
+     "Text": "It works, at a cost. You get one job, your pick, and the cell you turned down is already talking about you.",
+     "Do": {
+      "choose": "sidequest",
+      "clock": [
+       "Splinter",
+       1
+      ]
+     },
+     "ByApproach": {
+      "quiet": "It works, at a cost. You learn enough for one job, your pick. The cell you watched noticed they were being watched.",
+      "face": "It works, at a cost. You get one job, your pick, and the cell you turned down is already talking about you.",
+      "both": "It works, at a cost. You only land one of the two jobs, your pick, and the side you dropped worked out you were dealing with the other."
+     }
+    },
+    "fewer": {
+     "Text": "Not the way you meant. One job comes your way, the one nobody else wanted, and the Syndicate now knows a crew is asking about Vault 43.",
+     "Do": {
+      "flag": [
+       "sq-resistance"
+      ],
+      "clock": [
+       "Syndicate",
+       1
+      ]
+     },
+     "ByApproach": {
+      "quiet": "Not the way you meant. You get one job, the one nobody wanted, and somewhere in the crowd a runner has been reading you as well as you read him. The Syndicate knows a crew is asking about Vault 43.",
+      "face": "Not the way you meant. You get one job, the one nobody wanted. The broker smiled the whole time, and the Syndicate now knows a crew is asking about Vault 43.",
+      "both": "Not the way you meant. The cell and the broker compared notes. You get one job, the one nobody wanted, and the Syndicate now knows a crew is asking about Vault 43."
+     }
+    }
+   },
+   "Foreshadow": [
+    "Among the schematics, a file marked Project Abyss."
+   ],
+   "Quests": {
+    "p1-syndicate": {
+     "Name": "Amplifiers",
+     "From": "the Syndicate broker",
+     "Text": "Carry a crate of breach amplifiers through the Outer Districts past Resistance patrols. 400 credits on delivery. If you are caught, the broker has never met you.",
+     "Hook": "later session"
+    },
+    "p1-resistance": {
+     "Name": "Relay nodes",
+     "From": "the Resistance cell",
+     "Text": "Burn out the Syndicate relay nodes in the transit tunnels under the industrial perimeter. The cell pays in vault keys: the way past Vault 42's gate seal without a fight.",
+     "Hook": "Part 7"
+    }
+   },
+   "After": {
+    "flag": [
+     "abyss-file"
+    ]
+   }
+  },
+  {
+   "Id": "p2",
+   "Title": "Part 2: Neon Skies",
+   "Time": "12 PM",
+   "Text": [
+    "Up here the light is clean, and you pay for every breath of it.",
+    "GridCorp's tower goes up in black glass until the drones circling it look like gnats: sixty floors, breach-plated, a red scan line walking the outside every ninety seconds.",
+    "The enforcers at the doors stand in a mist that is not weather; it is the tower cooling its sensors. The pavement hums under your boots. Something in the foundations is awake, and the building was built to pretend it is not.",
+    "You have ten minutes from the moment the shifts overlap."
+   ],
+   "Goal": "into the data vault and out with GridCorp's file on Project Abyss.",
+   "Approaches": [
+    {
+     "Key": "quiet",
+     "Text": "A: Quiet. Locks, loops, the wall. (A sensor that blinks is a sensor that logs.)"
+    },
+    {
+     "Key": "face",
+     "Text": "B: Face. A forged work order and a confident walk. (Someone at a desk will want to check the order.)"
+    },
+    {
+     "Key": "loud",
+     "Text": "C: Loud. A corridor fight with tower security, and GridCorp knows exactly what you came for. (Project Abyss fills 2.)",
+     "Do": {
+      "clock": [
+       "Abyss",
+       2
+      ],
+      "fight": "corridor",
+      "flag": [
+       "shard"
+      ]
+     }
+    }
+   ],
+   "Dc": 15,
+   "Checks": [
+    "Thieves' tools",
+    "Tech",
+    "Stealth",
+    "Acrobatics",
+    "Deception"
+   ],
+   "CheckWhat": {
+    "Thieves' tools": "the outer locks",
+    "Tech": "loop the camera feeds: two minutes of nobody",
+    "Stealth": "follow the loop without stepping out of it",
+    "Acrobatics": "up the service shaft to cut the motion sensors' power",
+    "Deception": "walk the work order past the desk (Face only)"
+   },
+   "Results": {
+    "all": {
+     "Text": "In and out clean. The shard, and a GridCorp access card from a desk drawer that should have been locked.",
+     "Do": {
+      "flag": [
+       "shard",
+       "gridcorp-card"
+      ]
+     },
+     "ByApproach": {
+      "quiet": "In and out clean. The shard, and a GridCorp access card from a desk drawer that should have been locked.",
+      "face": "In and out clean. The desk waved the work order through, and on the way out somebody held the door. The shard, and a GridCorp access card left on a cart."
+     }
+    },
+    "allbutone": {
+     "Text": "In and out. But as {missed} passes, one sensor blinks, once. It is logged.",
+     "Do": {
+      "flag": [
+       "shard",
+       "sensor-logged"
+      ]
+     },
+     "ByApproach": {
+      "quiet": "In and out. But as {missed} passes, one sensor blinks, once. It is logged.",
+      "face": "In and out. But the desk wrote down {missed}'s face against the work order. It is logged."
+     }
+    },
+    "half": {
+     "Text": "You pull the shard, and the alarm goes on the way out. Run. You run: stairs, a fire door, a corridor of glass with the city falling away on one side. A drone takes the corner a second behind you, and its light goes over the wall where your shadow was. The service shaft drops you thirty floors in the dark, and at the bottom there is a safehouse with one chair, one bad coffee machine, and a terminal that still works.",
+     "Do": {
+      "flag": [
+       "shard",
+       "alarm"
+      ],
+      "clock": [
+       "Abyss",
+       1
+      ]
+     },
+     "ByApproach": {
+      "quiet": "You pull the shard, and the alarm goes on the way out. Run. You run: stairs, a fire door, a corridor of glass with the city falling away on one side. A drone takes the corner a second behind you, and its light goes over the wall where your shadow was. The service shaft drops you thirty floors in the dark, and at the bottom there is a safehouse with one chair, one bad coffee machine, and a terminal that still works.",
+      "face": "You pull the shard, and the supervisor comes back from lunch early. Run. You run: stairs, a fire door, a corridor of glass with the city falling away on one side. A drone takes the corner a second behind you, and its light goes over the wall where your shadow was. The service shaft drops you thirty floors in the dark, and at the bottom there is a safehouse with one chair, one bad coffee machine, and a terminal that still works."
+     }
+    },
+    "fewer": {
+     "Text": "The corridor fills with security before the vault door opens. Two of them, armored, and they are not asking.",
+     "Do": {
+      "fight": "corridor",
+      "flag": [
+       "shard",
+       "fought-gridcorp"
+      ]
+     },
+     "ByApproach": {
+      "quiet": "The corridor fills with security before the vault door opens. Two of them, armored, and they are not asking.",
+      "face": "The desk calls the supervisor, and the supervisor calls security. Two of them, armored, and they are not asking."
+     }
+    }
+   },
+   "Foreshadow": [
+    "As the shard comes free: VAULT 43: QUARANTINE ACTIVE. PROJECT ABYSS DETECTED. A low chime. The lights flicker once. Far below, the breach hums."
+   ],
+   "After": {
+    "flag": [
+     "abyss-quarantine"
+    ]
+   },
+   "OnlyFor": {
+    "Deception": [
+     "face"
+    ]
+   }
+  },
+  {
+   "Id": "p3",
+   "Title": "Part 3: Ghosts in the Code",
+   "Time": "2 PM",
+   "Dive": true,
+   "Text": [
+    "The shard's encryption only opens where it was written: the Riftnet, Sub-Level 19. You dive.",
+    "It takes you in through the floor of the world. Sub-Level 19 is a corridor that goes on further than it should, walled in glass, and in the glass are you: not your reflections, quite. They are a second behind. One of them is smiling.",
+    "Annunaki runes drift in the data like weed in a current. Packets skim the walls, and every one turns to look as it passes.",
+    "This is not a security system. Security systems want you out. This wants to know what you are."
+   ],
+   "Goal": "carry the shard to the core and open it.",
+   "Approaches": [
+    {
+     "Key": "dive",
+     "Text": "D: Dive. Through the net, all of you. (Integrity, feedback, and things in the Riftnet that notice you.)"
+    }
+   ],
+   "Dc": 15,
+   "Checks": [
+    "Tech",
+    "Metasphere",
+    "Constitution save",
+    "Perception",
+    "Insight",
+    "Vaultlore"
+   ],
+   "CheckWhat": {
+    "Tech": "slip the outer layers",
+    "Metasphere": "slip the outer layers",
+    "Constitution save": "hold the dive against the feedback",
+    "Perception": "catch the ghost data trailing you",
+    "Insight": "read the Annunaki glyphs to the core",
+    "Vaultlore": "read the Annunaki glyphs to the core"
+   },
+   "FailCost": {
+    "Integrity": [
+     1,
+     6,
+     0
+    ]
+   },
+   "Results": {
+    "all": {
+     "Text": "You reach the core before it knows you are there. Something rises out of the data to meet you, and you move first.",
+     "Do": {
+      "fight": "echoes",
+      "first": true
+     }
+    },
+    "allbutone": {
+     "Text": "You reach the core. Behind you, {missed}'s reflection has stopped following and is standing still in the glass. Then the core wakes.",
+     "Do": {
+      "fight": "echoes"
+     }
+    },
+    "half": {
+     "Text": "The corridor fights you all the way. You reach the core bleeding Integrity, and the core is already awake.",
+     "Do": {
+      "fight": "echoes"
+     }
+    },
+    "fewer": {
+     "Text": "The corridor folds. When it opens again you are at the core and so is everything that followed you.",
+     "Do": {
+      "fight": "echoes"
+     }
+    }
+   },
+   "Foreshadow": [
+    "As you surface, every reflection in the corridor turns its head to watch you go."
+   ],
+   "After": {
+    "clock": [
+     "Abyss",
+     1
+    ],
+    "flag": [
+     "abyss-protocol"
+    ]
+   },
+   "FightWords": {
+    "Id": "p3-echoes",
+    "Intro": "Three shapes peel out of the glass walls: copies of you, a second late, wearing your faces wrong. Riftnet Echoes. Every third round the firewall surges.",
+    "Objective": "Pull the data. A character can work the core instead of attacking; the fight ends when the pull is done.",
+    "Win": "The echoes come apart into packets. The shard opens.",
+    "After": "Inside the shard: Project Abyss, and a work order with GridCorp's seal and a Syndicate countersign. Somebody is selling Vault 43's coordinates, and both of the people buying are in the Forgotten Plaza at four."
+   },
+   "AfterLines": [
+    "You come up out of the net all at once, the way you come up out of cold water. The rigs let go. Your bodies are whole: the damage was to Integrity, and it stayed in the net. But your hands do not feel like yours for a minute, nobody talks, and somebody's reflection in the safehouse window is a second late getting up."
+   ]
+  }
+ ],
+ "Fights": {
+  "corridor": {
+   "Title": "The corridor",
+   "Foes": [
+    {
+     "Name": "tower guard",
+     "Rank": 2,
+     "Hp": 28,
+     "Ac": 12,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      8
+     ],
+     "Save": 1
+    },
+    {
+     "Name": "tower guard",
+     "Rank": 2,
+     "Hp": 28,
+     "Ac": 12,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      8
+     ],
+     "Save": 1
+    }
+   ]
+  },
+  "echoes": {
+   "Title": "Riftnet Echoes",
+   "Dive": true,
+   "Node": {
+    "Dc": 15,
+    "Need": 2,
+    "Skills": [
+     "Tech",
+     "Metasphere"
+    ]
+   },
+   "Hazard": {
+    "Every": 3,
+    "Dc": 13,
+    "Save": "DEX",
+    "Dmg": [
+     2,
+     6,
+     0
+    ],
+    "Name": "Firewall surge"
+   },
+   "Foes": [
+    {
+     "Name": "Echo",
+     "Rank": 2,
+     "Hp": 28,
+     "Ac": 12,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      8
+     ],
+     "Construct": true,
+     "Save": 1,
+     "Static": true,
+     "Phase": false
+    },
+    {
+     "Name": "Echo",
+     "Rank": 2,
+     "Hp": 28,
+     "Ac": 12,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      8
+     ],
+     "Construct": true,
+     "Save": 1,
+     "Static": true,
+     "Phase": false
+    },
+    {
+     "Name": "Echo",
+     "Rank": 1,
+     "Hp": 17,
+     "Ac": 12,
+     "Atk": 3,
+     "Dmg": [
+      0,
+      1,
+      6
+     ],
+     "Construct": true,
+     "Save": 1,
+     "Static": true,
+     "Phase": false
+    }
+   ],
+   "_echoes_rule": "Gandor PX-05 (12-08, measured 600 seeds a line, research\\gandor_echoes_out.txt): Static ON (thick: smart 99 % won / 20 % dumped, naive 99 / 31). Phase OFF at P-1: with it, a crew that only fights wins 74 % on thick and 22 % on master. Phase is built (game.py) for later vaults."
+  }
+ },
+ "_px21": "PX-21 (Gandor 2026-12-08): Results[band].ByApproach from story\\P-1_band-lines-by-approach_v1.md; Text stays as the fallback. Part 2 Loud has its own line."
+}

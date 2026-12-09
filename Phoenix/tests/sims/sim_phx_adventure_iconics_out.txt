@@ -1,0 +1,96 @@
+
+== Iconic sheets, the printed adventure (N=20000) == all four down somewhere: 6.22%
+P3 Riftnet Echoes              rounds  3.4  someone down  14.6%  crew hp after  74%
+P5 Breach-locked container     rounds  3.2  someone down  29.2%  crew hp after  64%
+P6 Riftstalker ambush          rounds  3.6  someone down  41.6%  crew hp after  48%
+P7 Vault 42 gate               rounds  4.9  someone down  34.7%  crew hp after  63%
+P8a Relic guardians            rounds  4.7  someone down  33.9%  crew hp after  62%
+P8b Defense constructs         rounds  1.9  someone down   4.8%  crew hp after  61%
+
+== Iconic sheets, Part 6 escape failed (+1 enforcer) (N=20000) == all four down somewhere: 12.82%
+P3 Riftnet Echoes              rounds  3.4  someone down  14.8%  crew hp after  74%
+P5 Breach-locked container     rounds  3.2  someone down  29.1%  crew hp after  64%
+P6 Riftstalker ambush          rounds  4.7  someone down  59.7%  crew hp after  38%
+P7 Vault 42 gate               rounds  4.9  someone down  35.0%  crew hp after  63%
+P8a Relic guardians            rounds  4.7  someone down  34.0%  crew hp after  62%
+P8b Defense constructs         rounds  1.9  someone down   4.6%  crew hp after  61%
+
+== Iconic sheets, no rest on the spiral (N=20000) == all four down somewhere: 25.19%
+P3 Riftnet Echoes              rounds  3.4  someone down  15.2%  crew hp after  74%
+P5 Breach-locked container     rounds  3.2  someone down  29.1%  crew hp after  64%
+P6 Riftstalker ambush          rounds  3.6  someone down  42.1%  crew hp after  48%
+P7 Vault 42 gate               rounds  4.9  someone down  35.3%  crew hp after  63%
+P8a Relic guardians            rounds  5.3  someone down  71.0%  crew hp after  33%
+P8b Defense constructs         rounds  2.3  someone down  18.8%  crew hp after  36%
+
+== Third build (printed) (N=20000) == all four down somewhere: 1.48%
+P3 Riftnet Echoes              rounds  3.4  someone down  14.8%  crew hp after  74%
+P5 Breach-locked container     rounds  3.2  someone down  28.6%  crew hp after  64%
+P6 Riftstalker ambush          rounds  2.7  someone down  25.8%  crew hp after  56%
+P7 Vault 42 gate               rounds  4.0  someone down  20.7%  crew hp after  74%
+P8a Relic guardians            rounds  4.2  someone down  23.9%  crew hp after  70%
+P8b Defense constructs         rounds  1.8  someone down   2.6%  crew hp after  69%
+
+== Third build, Part 6 escape failed (+1 enforcer rank 1) (N=20000) == all four down somewhere: 3.07%
+P3 Riftnet Echoes              rounds  3.4  someone down  14.7%  crew hp after  74%
+P5 Breach-locked container     rounds  3.2  someone down  29.1%  crew hp after  64%
+P6 Riftstalker ambush          rounds  3.6  someone down  42.5%  crew hp after  49%
+P7 Vault 42 gate               rounds  4.0  someone down  20.5%  crew hp after  74%
+P8a Relic guardians            rounds  4.2  someone down  23.7%  crew hp after  70%
+P8b Defense constructs         rounds  1.8  someone down   2.5%  crew hp after  69%
+
+== Third build, no rest on the spiral (N=20000) == all four down somewhere: 8.00%
+P3 Riftnet Echoes              rounds  3.4  someone down  14.7%  crew hp after  74%
+P5 Breach-locked container     rounds  3.2  someone down  28.6%  crew hp after  64%
+P6 Riftstalker ambush          rounds  2.7  someone down  24.9%  crew hp after  56%
+P7 Vault 42 gate               rounds  4.0  someone down  20.7%  crew hp after  74%
+P8a Relic guardians            rounds  4.6  someone down  52.9%  crew hp after  48%
+P8b Defense constructs         rounds  2.1  someone down  10.3%  crew hp after  48%
+
+== Third build, one sitting, no long rest (N=20000) == all four down somewhere: 22.86%
+P3 Riftnet Echoes              rounds  3.4  someone down  14.5%  crew hp after  74%
+P5 Breach-locked container     rounds  3.2  someone down  28.9%  crew hp after  64%
+P6 Riftstalker ambush          rounds  2.7  someone down  25.9%  crew hp after  56%
+P7 Vault 42 gate               rounds  4.6  someone down  45.2%  crew hp after  53%
+P8a Relic guardians            rounds  5.0  someone down  68.5%  crew hp after  33%
+P8b Defense constructs         rounds  2.2  someone down  18.8%  crew hp after  35%
+
+== Story-heavy on the third build (N=20000) == all four down somewhere: 0.00%
+P3 Riftnet Echoes              rounds  2.4  someone down   0.5%  crew hp after  93%
+P5 Breach-locked container     rounds  2.7  someone down   4.9%  crew hp after  85%
+P6 Riftstalker ambush          rounds  1.9  someone down   2.2%  crew hp after  82%
+P7 Vault 42 gate               rounds  2.8  someone down   3.1%  crew hp after  88%
+P8a Relic guardians            rounds  2.8  someone down   3.3%  crew hp after  87%
+P8b Defense constructs         rounds  1.6  someone down   0.5%  crew hp after  86%
+
+== Master on the third build (+1 to hit, +10% hp, hazards 3d6) (N=20000) == all four down somewhere: 9.51%
+P3 Riftnet Echoes              rounds  3.8  someone down  30.0%  crew hp after  61%
+P5 Breach-locked container     rounds  3.5  someone down  51.6%  crew hp after  47%
+P6 Riftstalker ambush          rounds  3.1  someone down  44.6%  crew hp after  39%
+P7 Vault 42 gate               rounds  4.4  someone down  27.7%  crew hp after  68%
+P8a Relic guardians            rounds  4.7  someone down  32.4%  crew hp after  63%
+P8b Defense constructs         rounds  2.0  someone down   5.6%  crew hp after  61%
+
+== Third build, Part 7 with one turret up (N=20000) == all four down somewhere: 2.96%
+P3 Riftnet Echoes              rounds  3.4  someone down  15.1%  crew hp after  74%
+P5 Breach-locked container     rounds  3.2  someone down  29.2%  crew hp after  64%
+P6 Riftstalker ambush          rounds  2.7  someone down  25.6%  crew hp after  56%
+P7 Vault 42 gate               rounds  4.9  someone down  35.7%  crew hp after  63%
+P8a Relic guardians            rounds  4.2  someone down  25.8%  crew hp after  68%
+P8b Defense constructs         rounds  1.8  someone down   3.2%  crew hp after  66%
+
+== Third build, Part 7 with both turrets up (N=20000) == all four down somewhere: 8.40%
+P3 Riftnet Echoes              rounds  3.4  someone down  14.6%  crew hp after  74%
+P5 Breach-locked container     rounds  3.2  someone down  28.7%  crew hp after  64%
+P6 Riftstalker ambush          rounds  2.7  someone down  24.9%  crew hp after  56%
+P7 Vault 42 gate               rounds  5.9  someone down  52.6%  crew hp after  50%
+P8a Relic guardians            rounds  4.3  someone down  28.4%  crew hp after  65%
+P8b Defense constructs         rounds  1.8  someone down   3.6%  crew hp after  63%
+
+== Third build, Part 7 with both turrets up, turrets rank 0 (N=20000) == all four down somewhere: 2.90%
+P3 Riftnet Echoes              rounds  3.4  someone down  14.9%  crew hp after  74%
+P5 Breach-locked container     rounds  3.2  someone down  29.0%  crew hp after  64%
+P6 Riftstalker ambush          rounds  2.7  someone down  25.6%  crew hp after  56%
+P7 Vault 42 gate               rounds  5.0  someone down  36.1%  crew hp after  62%
+P8a Relic guardians            rounds  4.2  someone down  26.3%  crew hp after  68%
+P8b Defense constructs         rounds  1.8  someone down   3.0%  crew hp after  66%

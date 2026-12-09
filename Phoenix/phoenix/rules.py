@@ -1,0 +1,353 @@
+"""Children of the Rift: the rules library for the game (P-1, Chapter 15 "Secrets of the Underveil").
+
+Every number here is from the book (story/*.md), Gandor's RULINGS-P1, or a sim in research/ (named at each place).
+No pygame, no screen: the game calls these and shows what they return. Every roll comes back WITH its dice, so the
+screen can show every roll (lesson 9), and every risk has an odds function, so a button can say its odds first.
+
+  dice        Dice(seed): d(n, s), d20(adv/dis); every call is logged in dice.log
+  checks      check(), check_round(), round_odds()                 Chapter 10, "The check round"
+  difficulty  DIFFICULTY: story / thick / master                    Chapter 10, "Difficulty"
+  breach      bp_pool(), spend_bp(), add_strain(), next_rise_odds(), long_rest(), short_rest()   RULINGS-P1 s1
+  foes        foe(rank, name, difficulty)                           our encounter table (SSGMS 5.1)
+  crew        ICONICS (Appendix A), new_crew()
+  fight       Fight(crew, foes, hazard, dice): round() / run()      the iconics' fight, as research/sim_phx_adventure_iconics.py
+"""
+import math, random
+from fractions import Fraction
+
+# ---------------------------------------------------------------------------- dice
+class Dice:
+    """Seeded dice. Same seed, same game. Each roll is kept in .log as (what, rolls, total) for the screen."""
+    def __init__(self, seed=None, rng=None):
+        self.r = rng if rng is not None else random.Random(seed)
+        self.log = []
+    def randint(self, a, b): return self.r.randint(a, b)
+    def random(self): return self.r.random()
+    def choice(self, seq): return self.r.choice(seq)
+    def uniform(self, a, b): return self.r.uniform(a, b)
+    def d(self, n, s, what=""):
+        rolls = [self.r.randint(1, s) for _ in range(n)]
+        self.log.append((what or "%dd%d" % (n, s), rolls, sum(rolls)))
+        return sum(rolls)
+    def d20(self, adv=False, dis=False, what="d20"):
+        """Returns (kept, rolls). Advantage and disadvantage together cancel (SRD)."""
+        if adv and dis: adv = dis = False
+        rolls = [self.r.randint(1, 20)]
+        if adv or dis: rolls.append(self.r.randint(1, 20))
+        kept = max(rolls) if adv else min(rolls) if dis else rolls[0]
+        self.log.append((what, rolls, kept))
+        return kept, rolls
+
+def mod(score): return (score - 10) // 2
+def prof(level): return 2 + (level - 1) // 4
+
+# ---------------------------------------------------------------------------- difficulty (Chapter 10)
+DIFFICULTY = {
+    "story":  {"label": "Story-heavy",         "dc": -2, "rank": -1, "to_hit": 0, "hp": 1.0, "hazard": 0.5, "zero_hp": "down until the fight ends, then up at 1"},
+    "thick":  {"label": "In the thick of it",  "dc":  0, "rank":  0, "to_hit": 0, "hp": 1.0, "hazard": 1.0, "zero_hp": "death saves (SRD)"},
+    "master": {"label": "Master",              "dc":  2, "rank":  0, "to_hit": 1, "hp": 1.1, "hazard": 1.5, "zero_hp": "death saves; a failed death save also adds 1 Strain"},
+}
+DC_BY_SCENE = {"routine": 10, "obstacle": 13, "hard": 15, "very hard": 17, "legendary": 20}   # levels 1-4
+
+def round_dc(base, level=3, difficulty="thick"):
+    """The DC a check round is rolled at: the scene's DC, +1 at levels 5-8, +2 at 9-10, then the difficulty's shift."""
+    return base + (0 if level <= 4 else 1 if level <= 8 else 2) + DIFFICULTY[difficulty]["dc"]
+
+# ---------------------------------------------------------------------------- checks
+def check(dice, bonus, dc, adv=False, dis=False, who="", skill=""):
+    """One check. A natural 1 is a complication even on a success (it is NOT an automatic miss: Chapter 10)."""
+    kept, rolls = dice.d20(adv, dis, what="%s %s" % (who, skill))
+    total = kept + bonus
+    ok = total >= dc
+    return {"who": who, "skill": skill, "rolls": rolls, "d20": kept, "bonus": bonus, "total": total, "dc": dc, "ok": ok,
+            "nat20": kept == 20, "nat1": kept == 1, "successes": (2 if kept == 20 else 1) if ok else 0,
+            "complication": kept == 1}
+
+OUTCOMES = {
+    "clean": "Clean. The approach works and buys something extra.",
+    "works": "It works. The one who missed makes a complication that pays off later.",
+    "cost":  "It works at a cost: Strain, a lost item, a faction notices, the clock ticks.",
+    "turn":  "It does not work the way you meant. A turn: a fight, a chase, a worse way in. Never a dead end.",
+}
+
+def outcome_of(successes, n):
+    """Chapter 10's count: All / all but one / half / fewer than half. One character alone is an ordinary check,
+    not a round (Chapter 10): it succeeds or it does not."""
+    if successes >= n: return "clean"
+    if n == 1: return "turn"
+    if successes >= n - 1: return "works"
+    if successes * 2 >= n: return "cost"
+    return "turn"
+
+def check_round(dice, checks, dc):
+    """checks: list of (who, skill, bonus) or (who, skill, bonus, adv). One check each; a natural 20 counts two."""
+    res = [check(dice, c[2], dc, adv=(len(c) > 3 and c[3]), who=c[0], skill=c[1]) for c in checks]
+    s = sum(x["successes"] for x in res)
+    o = outcome_of(s, len(res))
+    return {"dc": dc, "checks": res, "successes": s, "of": len(res), "outcome": o, "text": OUTCOMES[o],
+            "complications": [x["who"] for x in res if x["complication"] or (o == "works" and not x["ok"])]}
+
+def round_odds(bonuses, dc, nat20_counts_two=True):
+    """Exact chance of each outcome (no dice rolled): for the button that says the odds first.
+    Returns {"clean": p, "works": p, "cost": p, "turn": p} (each a float, summing to 1)."""
+    dist = {0: Fraction(1)}
+    for b in bonuses:
+        nd = {}
+        for r in range(1, 21):
+            ok = r + b >= dc
+            s = (2 if (r == 20 and nat20_counts_two) else 1) if ok else 0
+            for k, p in dist.items(): nd[k + s] = nd.get(k + s, 0) + p / 20
+        dist = nd
+    n = len(bonuses); out = {k: Fraction(0) for k in OUTCOMES}
+    for k, p in dist.items(): out[outcome_of(k, n)] += p
+    return {k: float(v) for k, v in out.items()}
+
+# ---------------------------------------------------------------------------- the breach (RULINGS-P1 s1)
+AFFINITY = {"Low": 0, "Moderate": 1, "High": 2}
+
+def bp_pool(level, affinity, riftborn=False):
+    """Breach Points: proficiency + affinity (Low 0, Moderate 1, High 2); a Riftborn has 1 more (Appendix A, Darius)."""
+    return prof(level) + AFFINITY[affinity] + (1 if riftborn else 0)
+
+def next_rise_odds(strain):
+    """The sheet's line 'next rise: N in 20': the chance the NEXT point of Strain brings a mutation (d20 <= Strain after it)."""
+    n = min(20, strain + 1)
+    return n, "next rise: %d in 20" % n
+
+def add_strain(ch, dice, n=1, why=""):
+    """Strain rises n times; each rise rolls a d20 in sight: on Strain or less, a mutation and Strain goes to 0.
+    Returns a list of {strain, roll, mutated} for the screen."""
+    out = []
+    for _ in range(n):
+        ch["strain"] += 1
+        roll = dice.d(1, 20, what="mutation die (%s)" % (why or "strain"))
+        hit = roll <= ch["strain"]
+        out.append({"strain": ch["strain"], "roll": roll, "mutated": hit})
+        if hit:
+            ch["mutations"] = ch.get("mutations", 0) + 1
+            ch["strain"] = 0
+    return out
+
+def can_overdraw(ch):
+    """How many BP past the pool may still be spent before the next long rest (at most your proficiency)."""
+    return max(0, prof(ch["level"]) - ch.get("overdrawn", 0))
+
+def spend_bp(ch, dice, n=1, why=""):
+    """Spend n Breach Points. Past the pool is overdraw: 1 Strain a point, at most proficiency between long rests.
+    Returns {"spent", "from_pool", "overdrawn", "strain": [...], "refused"}; nothing is spent if it cannot all be."""
+    from_pool = min(n, ch["bp"]); over = n - from_pool
+    if over > can_overdraw(ch):
+        return {"spent": 0, "from_pool": 0, "overdrawn": 0, "strain": [], "refused": "only %d more past your pool before a long rest" % can_overdraw(ch)}
+    ch["bp"] -= from_pool
+    ch["overdrawn"] = ch.get("overdrawn", 0) + over
+    rises = add_strain(ch, dice, over, why=why or "overdraw") if over else []
+    return {"spent": n, "from_pool": from_pool, "overdrawn": over, "strain": rises, "refused": None}
+
+def short_rest(ch, hit_dice=2, dice=None):
+    """Half the BP pool back (rounded up), up to the pool; hit dice spent at their average (as the sims do) or rolled."""
+    pool = ch["bp_max"]
+    ch["bp"] = min(pool, ch["bp"] + (pool + 1) // 2)
+    n = min(hit_dice, ch.get("hd", 0)); ch["hd"] = ch.get("hd", 0) - n
+    heal = n * ch["hdie"] if dice is None else sum(dice.d(1, ch["hdie_sides"], what="hit die") + mod(ch["con"]) for _ in range(n))
+    ch["hp"] = min(ch["hp_max"], max(ch["hp"], 0) + heal)
+    return {"bp": ch["bp"], "hp": ch["hp"], "hit_dice_spent": n}
+
+def long_rest(ch, medic_purge=False):
+    """All BP back, overdraw count cleared; 2 Strain off (a Breach Medic's Purge takes 1 more); hit points and hit dice full."""
+    ch["bp"] = ch["bp_max"]; ch["overdrawn"] = 0
+    ch["strain"] = max(0, ch["strain"] - 2 - (1 if medic_purge else 0))
+    ch["hp"] = ch["hp_max"]; ch["hd"] = ch["level"]
+    for k, v in ch.get("per_long_rest", {}).items(): ch[k] = v
+    return {"bp": ch["bp"], "strain": ch["strain"]}
+
+# ---------------------------------------------------------------------------- the dive (Gandor's ruling 12-08 15:41)
+def integrity_max(hp_max, prof_bonus=2, net_native=False):
+    """Integrity is its own pool, FULL at the start of every dive: your hit point maximum (a Net-Native adds their
+    proficiency bonus). Body hit points do not carry in; Integrity damage does not hurt the body.
+    (Chapter 8's 'half HP + INT' is withdrawn.)"""
+    return hp_max + (prof_bonus if net_native else 0)
+
+def dumped_feedback(d6):
+    """At 0 Integrity: dumped from the dive; psychic feedback of 1d6 to the body, and 1 Strain (Chapter 8)."""
+    return d6()
+
+def side_initiative(d20, crew_bonus=2, foe_bonus=2):
+    """Who acts first, as Gandor measured it (sim_phx_p1_part3.py 'init': each side d20+2, an even chance).
+    A tie is rolled again. Returns (crew_first, [(crew_roll, foe_roll), ...]) so the screen can show every roll.
+    A round of ALL means the crew acts first AND has a surprise round: the caller does not roll this at all."""
+    rolls = []
+    while True:
+        c, f = d20() + crew_bonus, d20() + foe_bonus
+        rolls.append((c, f))
+        if c != f: return c > f, rolls
+
+# ---------------------------------------------------------------------------- foes (our encounter table, SSGMS review 5.1)
+CONSTRUCTS = ("Riftveil construct", "Breach guardian", "Construct", "Echo")
+
+def foe(rank, name, difficulty="thick"):
+    """A foe by rank: HP 6+11r (r0: 5), AC 12+r//3, attack 3+r//2 (+1 from r4), damage round(3+2.5r) (r0: 3), save +r//2+1.
+    Difficulty: story is one rank lower; master is +1 to hit and +10% hit points (Chapter 10)."""
+    D = DIFFICULTY[difficulty]; r = max(0, rank + D["rank"])
+    f = {"n": name, "rank": r, "hp": 5 if r == 0 else 6 + 11 * r, "ac": 12 + r // 3,
+         "atk": 3 + r // 2 + (1 if r >= 4 else 0) + D["to_hit"], "dmg": 3 if r == 0 else _half_up(3 + 2.5 * r),
+         "sv": r // 2 + 1, "construct": name in CONSTRUCTS}
+    if D["hp"] != 1.0: f["hp"] = round(f["hp"] * D["hp"])
+    f["hp_max"] = f["hp"]
+    return f
+
+def _half_up(x):
+    """The book's rank table is canon (Gandor 15:41): Python's round(), halves to EVEN, so rank 3 deals 10 and rank 7
+    deals 20. The DM Shield's Math.round gives 11 and 21; that is the Shield's, not this game's."""
+    return round(x)
+
+def scale_hazard(h, difficulty):
+    """hazard = (every n rounds, save DC, dice, sides). Story halves the dice, master 3d6 for 2d6 (Chapter 10 / the sim)."""
+    if not h: return None
+    k = DIFFICULTY[difficulty]["hazard"]
+    if k == 0.5: return (h[0], h[1], max(1, h[2] // 2), h[3])
+    if k == 1.5: return (h[0], h[1], 3, h[3])
+    return h
+
+# ---------------------------------------------------------------------------- the crew (Appendix A, level 3)
+ICONICS = {
+    "marcus": {"name": "Marcus Antonius", "cls": "Vaultbreaker", "level": 3, "hp_max": 24, "ac": 14, "affinity": "Low",
+               "str": 8, "dex": 17, "con": 14, "int": 14, "wis": 12, "cha": 10, "dex_save": 5, "hdie": 7, "hdie_sides": 8,
+               "skills": {"Investigation": 6, "Perception": 3, "Stealth": 5, "Vaultlore": 4, "Tech": 4, "thieves' tools": 7},
+               "attack": {"name": "Rapier", "bonus": 5, "dice": (1, 8), "plus": 3, "exploit": (2, 6), "exploit_chance": .7}},
+    "flavia": {"name": "Flavia Orsini", "cls": "Riftblade", "level": 3, "hp_max": 28, "ac": 14, "affinity": "Moderate",
+               "str": 17, "dex": 14, "con": 14, "int": 8, "wis": 13, "cha": 10, "dex_save": 4, "hdie": 8, "hdie_sides": 10,
+               "skills": {"Acrobatics": 4, "Insight": 3, "Stealth": 4},
+               "attack": {"name": "Breach blade", "bonus": 5, "dice": (1, 10), "plus": 3, "edge": (1, 8)}},
+    "jonah":  {"name": "Jonah Cross", "cls": "Breacher", "level": 3, "hp_max": 28, "ac": 16, "affinity": "Low",
+               "str": 17, "dex": 14, "con": 14, "int": 10, "wis": 8, "cha": 13, "dex_save": 2, "hdie": 8, "hdie_sides": 10,
+               "skills": {"Athletics": 5, "Sleight of Hand": 4, "Persuasion": 3},
+               "attack": {"name": "Shotgun", "bonus": 4, "dice": (2, 4), "plus": 2, "charges": 3, "charge_dc": 13, "charge_dice": (2, 6), "charge_chance": .4},
+               "per_long_rest": {"charges": 3}},
+    "nyx":    {"name": "Nyx", "cls": "Technomancer", "level": 3, "hp_max": 21, "ac": 13, "affinity": "Low",
+               "str": 8, "dex": 15, "con": 13, "int": 17, "wis": 12, "cha": 10, "dex_save": 4, "hdie": 6, "hdie_sides": 8,
+               "skills": {"Metasphere": 7, "Tech": 5, "Stealth": 4, "Sleight of Hand": 4},
+               "attack": {"name": "Shock Code", "bonus": 5, "dice": (1, 8), "plus": 0, "adv_vs_construct": True,
+                          "drone": {"bonus": 5, "dice": (1, 6), "plus": 2}, "fix": (1, 8, 3)}},
+}
+ORDER = ["marcus", "flavia", "jonah", "nyx"]
+
+def new_character(key):
+    c = {k: (dict(v) if isinstance(v, dict) else v) for k, v in ICONICS[key].items()}
+    c["key"] = key; c["hp"] = c["hp_max"]; c["hd"] = c["level"]
+    c["bp_max"] = bp_pool(c["level"], c["affinity"]); c["bp"] = c["bp_max"]
+    c["strain"] = 0; c["overdrawn"] = 0; c["mutations"] = 0
+    if "charges" in c["attack"]: c["charges"] = c["attack"]["charges"]
+    return c
+
+def new_crew(keys=ORDER): return [new_character(k) for k in keys]
+
+def skill_bonus(ch, skill):
+    """A skill the sheet lists; otherwise the ability modifier (no proficiency)."""
+    if skill in ch["skills"]: return ch["skills"][skill]
+    ab = SKILL_ABILITY.get(skill)
+    return mod(ch[ab]) if ab else 0
+
+SKILL_ABILITY = {"Acrobatics": "dex", "Athletics": "str", "Deception": "cha", "Insight": "wis", "Intimidation": "cha",
+                 "Investigation": "int", "Perception": "wis", "Persuasion": "cha", "Sleight of Hand": "dex", "Stealth": "dex",
+                 "Tech": "int", "Metasphere": "int", "Vaultlore": "int", "Breachlore": "wis", "Survival": "wis", "Medicine": "wis"}
+
+# ---------------------------------------------------------------------------- the fight
+def _atk(dice, bonus, ac, adv=False):
+    """An attack roll as the iconics' sim makes it: a natural 20 always hits and crits, a natural 1 always misses."""
+    r = dice.randint(1, 20)
+    if adv: r = max(r, dice.randint(1, 20))
+    return (r == 20 or (r != 1 and r + bonus >= ac)), r == 20
+
+def _dd(dice, n, s): return sum(dice.randint(1, s) for _ in range(n))
+
+class Fight:
+    """One fight of the crew against foes, played by the iconics' sim's rules (research/sim_phx_adventure_iconics.py),
+    draw for draw, so its measured numbers stand. Each crew member acts with their own sheet (lesson 5).
+    hazard = (every n rounds, Dex save DC, dice, sides) or None. .log holds one line a thing that happened."""
+    def __init__(self, crew, foes, hazard=None, dice=None):
+        self.crew, self.foes, self.hazard = crew, [dict(f) for f in foes], hazard
+        self.dice = dice or Dice(); self.rnd = 0; self.downs = 0; self.log = []; self.over = None
+    def _crew_turn(self, p):
+        D, foes = self.dice, self.foes
+        live = [f for f in foes if f["hp"] > 0]
+        if not live: return
+        t = min(live, key=lambda f: f["hp"]); a = p["attack"]
+        if p["key"] == "marcus":
+            h, c = _atk(D, a["bonus"], t["ac"])
+            if h:
+                dm = _dd(D, 2 if c else 1, 8) + 3 + (_dd(D, 4 if c else 2, 6) if D.random() < a["exploit_chance"] else 0)
+                t["hp"] -= dm; self.log.append("%s hits %s for %d" % (p["name"], t["n"], dm))
+        elif p["key"] == "flavia":
+            h, c = _atk(D, a["bonus"], t["ac"])
+            if h:
+                dm = _dd(D, 2 if c else 1, 10) + 3
+                if p["bp"] > 0 and t["hp"] > dm:
+                    p["bp"] -= 1; dm += _dd(D, 2 if c else 1, 8); self.log.append("%s spends 1 BP: Breach Edge" % p["name"])
+                t["hp"] -= dm; self.log.append("%s hits %s for %d" % (p["name"], t["n"], dm))
+        elif p["key"] == "jonah":
+            if p["charges"] > 0 and len(live) >= 2 and D.random() < a["charge_chance"]:
+                p["charges"] -= 1
+                for f in sorted(live, key=lambda f: f["hp"])[:2]:
+                    dm = _dd(D, 2, 6); dm = dm if D.randint(1, 20) + f["sv"] < a["charge_dc"] else dm // 2
+                    f["hp"] -= dm; self.log.append("%s's charge: %s takes %d" % (p["name"], f["n"], dm))
+            else:
+                h, c = _atk(D, a["bonus"], t["ac"])
+                if h:
+                    dm = _dd(D, 4 if c else 2, 4) + 2; t["hp"] -= dm; self.log.append("%s hits %s for %d" % (p["name"], t["n"], dm))
+        else:
+            h, c = _atk(D, a["bonus"], t["ac"], adv=t["construct"])
+            if h:
+                dm = _dd(D, 2 if c else 1, 8); t["hp"] -= dm; self.log.append("%s's code hits %s for %d" % (p["name"], t["n"], dm))
+            live = [f for f in foes if f["hp"] > 0]
+            if live:
+                t = min(live, key=lambda f: f["hp"]); h, c = _atk(D, a["drone"]["bonus"], t["ac"])
+                if h:
+                    dm = _dd(D, 2 if c else 1, 6) + 2; t["hp"] -= dm; self.log.append("%s's drone hits %s for %d" % (p["name"], t["n"], dm))
+    def round(self):
+        """One round. Returns None while the fight goes on, else 'won' or 'lost' (all four down)."""
+        if self.over: return self.over
+        D = self.dice; self.rnd += 1
+        for p in self.crew:
+            if p["hp"] > 0: self._crew_turn(p)
+        if all(f["hp"] <= 0 for f in self.foes): self.over = "won"; return self.over
+        for f in self.foes:
+            if f["hp"] <= 0: continue
+            up = [p for p in self.crew if p["hp"] > 0]
+            if not up: self.over = "lost"; return self.over
+            p = D.choice(up); h, c = _atk(D, f["atk"], p["ac"])
+            if h:
+                dm = round(D.uniform(.5, 1.5) * f["dmg"]) * (2 if c else 1)
+                p["hp"] -= dm; self.log.append("%s hits %s for %d" % (f["n"], p["name"], dm))
+                if p["hp"] <= 0: p["hp"] = 0; self.downs += 1; self.log.append("%s is down" % p["name"])
+        hz = self.hazard
+        if hz and self.rnd % hz[0] == 0:
+            for p in self.crew:
+                if p["hp"] <= 0: continue
+                dm = _dd(D, hz[2], hz[3]); dm = dm // 2 if D.randint(1, 20) + p["dex_save"] >= hz[1] else dm
+                p["hp"] -= dm; self.log.append("the hazard: %s takes %d" % (p["name"], dm))
+                if p["hp"] <= 0: p["hp"] = 0; self.downs += 1; self.log.append("%s is down" % p["name"])
+        if not any(p["hp"] > 0 for p in self.crew): self.over = "lost"; return self.over
+        if self.rnd >= 30: self.over = "won"     # the sims stop at 30 rounds and count it as not lost
+        return self.over
+    def run(self):
+        while not self.over: self.round()
+        return {"result": self.over, "rounds": self.rnd, "downs": self.downs}
+
+def after_fight(crew, stand_up=True):
+    """After a fight a downed crew member is stabilised and stands at 1 (the sims; story-heavy's rule for everyone)."""
+    if stand_up:
+        for p in crew:
+            if p["hp"] <= 0: p["hp"] = 1
+
+def crew_short_rest(crew, dice, bp_back=True):
+    """The sims' short rest: two hit dice at the sheet's average; Nyx's Fix (1d8+3) on herself; and half the BP back
+    (RULINGS-P1). NOTE: research/sim_phx_adventure_iconics.py gives NO BP back on a short rest (only Flavia spends BP
+    there); bp_back=False plays it exactly as the sim did, which the tests use to reproduce the sim's numbers."""
+    for p in crew:
+        n = min(2, p["hd"]); p["hd"] -= n; p["hp"] = min(p["hp_max"], max(p["hp"], 0) + n * p["hdie"])
+        fx = p["attack"].get("fix")
+        if fx: p["hp"] = min(p["hp_max"], p["hp"] + _dd(dice, fx[0], fx[1]) + fx[2])
+        if bp_back: p["bp"] = min(p["bp_max"], p["bp"] + (p["bp_max"] + 1) // 2)
+
+def crew_long_rest(crew):
+    for p in crew: long_rest(p)
