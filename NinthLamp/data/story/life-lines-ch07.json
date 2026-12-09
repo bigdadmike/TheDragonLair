@@ -1,0 +1,52 @@
+{
+ "_about": "The Ninth Lamp, chapter 7: Life lines (K17 s7; words Shakespeare's, NL-93, 2026-12-09). Shape as ch05 and ch06. FOR THE BUILD (NL-92), lines the engine writes itself: s08 the Bell taken, THE HOLDER only, when the mark is made: 'Took the Bell Without a Tongue. Somebody at home will not remember the sound of this voice.' The fight's end, every hero: won 'Held the door of the House of Arrears.'; with rang-the-bell 'Rang a bell with no tongue, and the door of the House of Arrears held.'; every hero down 'Went down in the House of Arrears, and woke in the queue outside.'",
+ "Checks": {
+  "ch07:s01": [
+   {
+    "Reply": "Look at the bowls.",
+    "Life": [
+     "Read the bowls on the hill road for what they were: receipts, left by people asking for something back.",
+     null
+    ]
+   }
+  ],
+  "ch07:s02": [
+   {
+    "Reply": "Go to the head of the queue and show your sashes.",
+    "Life": [
+     "Walked to the head of the queue at the House of Arrears, and the queue let us by, out of respect for the lamps.",
+     "Walked to the head of the queue at the House of Arrears, and the queue let us by, out of fear."
+    ]
+   }
+  ],
+  "ch07:s10": [
+   {
+    "Reply": "Leave it open, and look through.",
+    "Life": [
+     "Looked through the black door, and saw a great lamp far down a grey road, unlit, with someone sitting under it.",
+     "Looked through the black door, and the grey looked back."
+    ]
+   }
+  ]
+ },
+ "Moments": {
+  "ch07:s05": [
+   {
+    "Reply": "{hero:lighter} picks up what they burned first.",
+    "Life": "Held, for a moment, something the lamps had burned. Did not know what it was."
+   }
+  ],
+  "ch07:s06": [
+   {
+    "Reply": "(With FLAG chandler3-forgot) Ask the old man his name.",
+    "Life": "Met a kind old man who sweeps the House of Arrears, and has put his name down somewhere."
+   }
+  ],
+  "ch07:s11": [
+   {
+    "Reply": "Walk her to the first shrine.",
+    "Life": "Walked a fisherwoman from Kelpmouth to the first shrine, and learned her husband's name."
+   }
+  ]
+ }
+}

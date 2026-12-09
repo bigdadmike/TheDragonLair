@@ -561,5 +561,22 @@
   "{who} slipped, and somebody saw. Not now, but it will come back.",
   "{who} got it wrong in a way someone will remember. That is a debt with no number on it yet.",
   "Somebody saw {who}'s face at the worst moment. Faces get sold in this city."
- ]
+ ],
+ "Greta": {
+  "_about": "Shakespeare's d12 (story\\shakespeare-additions_v1.md B; Gandor C1: odd = Greta, true; even = the Whisper in her voice, one thing in it a lie). PX-56: the cutscene 'It Answers' picks one without a die.",
+  "Lines": [
+   "...not a tower. It is a needle, and the thread goes down. Tell Teodra the count is wrong, there were nine of us, not eight...",
+   "...my father built the floors. I can hear him in the floors...",
+   "...if this reaches Elysium Drift: do not open forty-three. Whatever GridCorp pays you. Do not...",
+   "...they let me see the sky today. Through glass. It was green. I think that is a joke they think I will understand...",
+   "...there is a woman in here with my face. She is younger than me. She asks me what I remember and writes it down...",
+   "...open forty-three. It is the only way out for any of us. Open it and come down the thread...",
+   "...this is Greta Heller, Resistance, broadcasting on the old Geneva band. If you are hearing this you are standing on a line. Get off it...",
+   "...I died. I remember dying. That is not a figure of speech...",
+   "...the Spire is listening for the crew that took the shard at noon. It knows your faces. It does not know the smuggler's...",
+   "...the clockmaker's book is in the Melted Circuit, behind the bar, in a box marked spoons. Garro does not know what it is...",
+   "...count the seconds between the hum and the light. Nine is safe. Seven, run...",
+   "...hello. Hello. Is someone there. I can hear you breathing. Please say something, I have been talking to the static for two years..."
+  ]
+ }
 }

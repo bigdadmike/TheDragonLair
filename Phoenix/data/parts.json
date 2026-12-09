@@ -140,6 +140,33 @@
     "flag": [
      "abyss-file"
     ]
+   },
+   "SkillLines": {
+    "Stealth": {
+     "Pass": "{name} drifts into a runner's wake and follows him to a back room with a vault-shaped door.",
+     "Close": "{name} keeps the runner in sight, but has to brush past a stall to do it, and the stallholder looks up.",
+     "Miss": "{name} loses the runner at the third turning, and turns round to find a guard watching."
+    },
+    "Investigation": {
+     "Pass": "{name} reads the broker's schematics upside down across the table, and one of them is not a schematic at all.",
+     "Close": "{name} gets most of it before the broker rolls the sheet up and asks if there is something you want to buy.",
+     "Miss": "Lines and numbers and none of them mean anything. {name} has been staring too long, and somebody has noticed."
+    },
+    "Persuasion": {
+     "Pass": "{name} talks for two minutes and the broker starts talking back, which is better.",
+     "Close": "They will deal, but they want something on account. A favor, named later.",
+     "Miss": "{name} says the wrong name at the wrong stall. The smile across the counter stays where it is and the eyes behind it go cold."
+    },
+    "Deception": {
+     "Pass": "{name} is a buyer from the Spires, slumming, bored, and very rich. Everyone believes it, including, briefly, {name}.",
+     "Close": "The story holds, but it has a hole in it, and the contact pokes a finger through it and decides not to say anything. Yet.",
+     "Miss": "{name} gets the name of the buyer's employer wrong. The contact laughs, and it is not a friendly laugh."
+    },
+    "Insight": {
+     "Pass": "{name} watches the contact's hands, not the face, and knows what the contact wants before the contact does.",
+     "Close": "{name} reads half of it: the contact is afraid. Of what, there is no time to find out.",
+     "Miss": "{name} trusts the wrong face. The contact will sell this conversation within the hour."
+    }
    }
   },
   {
@@ -263,6 +290,33 @@
     "Deception": [
      "face"
     ]
+   },
+   "SkillLines": {
+    "Thieves' tools": {
+     "Pass": "Three locks, three clicks, and the door swings in on oiled hinges as if it had been expecting {name}.",
+     "Close": "The last lock gives, but it takes ninety seconds the clock did not have.",
+     "Miss": "The lock wins. The panel beside it starts to count down."
+    },
+    "Tech": {
+     "Pass": "{name} loops the feeds: two minutes of empty corridor, playing on every screen in the building.",
+     "Close": "The loop holds, but it skips once. Somewhere a guard rubs his eyes.",
+     "Miss": "The loop fails and every camera on the floor turns, very slowly, to look at the door."
+    },
+    "Stealth": {
+     "Pass": "{name} moves inside the loop like a held breath, and nothing in the tower knows.",
+     "Close": "{name} steps out of the dead zone for half a second, one foot. It is enough to be seen by a lens nobody looped.",
+     "Miss": "{name}'s shadow crosses a sensor that was not on any plan."
+    },
+    "Acrobatics": {
+     "Pass": "{name} goes up the service shaft hand over hand and cuts the sensor power with forty seconds to spare.",
+     "Close": "{name} reaches the panel, but a boot slips on the way and the clang goes down the shaft like a dropped bell.",
+     "Miss": "{name} cannot make the last reach. The sensors stay live."
+    },
+    "Deception": {
+     "Pass": "The desk reads the work order, yawns, and waves {name} through.",
+     "Close": "The desk believes the order but wants to call the supervisor to be sure. The supervisor is at lunch. For now.",
+     "Miss": "The desk reads the order twice and reaches, quite calmly, for the button under it."
+    }
    }
   },
   {
@@ -355,7 +409,1498 @@
    },
    "AfterLines": [
     "You come up out of the net all at once, the way you come up out of cold water. The rigs let go. Your bodies are whole: the damage was to Integrity, and it stayed in the net. But your hands do not feel like yours for a minute, nobody talks, and somebody's reflection in the safehouse window is a second late getting up."
-   ]
+   ],
+   "SkillLines": {
+    "Tech": {
+     "Pass": "{name} finds the seam in the outer layer and opens it like a zip.",
+     "Close": "{name} gets through, but the layer closes on the way and bites.",
+     "Miss": "The layer will not open for {name}. It opens for something else instead."
+    },
+    "Metasphere": {
+     "Pass": "{name} speaks the net's own language, and the corridor lets the crew pass as if they belonged.",
+     "Close": "The corridor lets {name} pass, but it learns {name}'s shape on the way.",
+     "Miss": "{name} is a tourist here, and the Riftnet knows it."
+    },
+    "Constitution save": {
+     "Pass": "The feedback hits like surf and {name} stands in it.",
+     "Close": "{name} holds the dive, but surfaces for a second, gasping, in a body in a chair in a safehouse, and dives again.",
+     "Miss": "The feedback goes through {name} like a hand through water."
+    },
+    "Perception": {
+     "Pass": "{name} catches the ghost data on the crew's heels and leaves it a false trail to follow.",
+     "Close": "{name} sees the ghost data a moment too late. It has already taken a look at the crew.",
+     "Miss": "Nothing follows you, {name} thinks. Something does."
+    },
+    "Vaultlore": {
+     "Pass": "{name} reads the drifting runes like street signs: left, down, and down again to the core.",
+     "Close": "{name} reads most of them. One rune is not a direction. It is a word, and it is a warning.",
+     "Miss": "The runes rearrange themselves as {name} reads them, and {name} realises they are reading back."
+    },
+    "Insight": {
+     "Pass": "{name} feels which way the runes want to be read, and follows the wanting.",
+     "Close": "{name} follows the runes the right way, but cannot shake the feeling of being led.",
+     "Miss": "{name} trusts the runes. The runes have their own reasons."
+    }
+   }
+  },
+  {
+   "Id": "p4",
+   "Title": "Part 4: Faction Reckoning",
+   "Time": "4 PM",
+   "Look": "plaza",
+   "Text": [
+    "You surface into the Forgotten Plaza and the conversation stops.",
+    "Syndicate enforcers on the north steps. A Resistance cell by the dry fountain. Between them, twenty meters of old paving that nobody is standing on.",
+    "Both sides know somebody touched the grid at noon. One side thinks it was you. The other side knows it was you and has not decided what that makes you.",
+    "Somebody has to speak first. Everybody is waiting to see if it is you."
+   ],
+   "Goal": "walk out of here with neither side at war with you, or with each other.",
+   "Dc": 13,
+   "Checks": [
+    "Intimidation",
+    "Persuasion",
+    "Deception",
+    "Stealth",
+    "Sleight of Hand"
+   ],
+   "CheckWhat": {
+    "Intimidation": "hold the Syndicate lieutenant's eye",
+    "Persuasion": "mend trust with the cell",
+    "Deception": "sell the Syndicate a story about the Riftnet",
+    "Stealth": "drift between them and move weapons out of reach",
+    "Sleight of Hand": "drift between them and move weapons out of reach"
+   },
+   "Approaches": [
+    {
+     "Key": "face",
+     "Text": "B: Face. Talk your way through the middle. (Words said here are remembered by both sides.)"
+    }
+   ],
+   "Results": {
+    "all": {
+     "Text": "A fragile truce. Teodra Halfmoon, who leads the cell, says there is a safehouse for tonight, if you want it, and does not say it twice.",
+     "Do": {
+      "flag": [
+       "safehouse-teodra",
+       "truce"
+      ]
+     }
+    },
+    "allbutone": {
+     "Text": "A truce. Not peace: a pause. Both sides step back exactly one step.",
+     "Do": {
+      "flag": [
+       "truce"
+      ]
+     }
+    },
+    "half": {
+     "Text": "The truce holds, but somebody has to be angry about it. Choose who.",
+     "Do": {
+      "clock_pick": [
+       [
+        "The Splinter",
+        1
+       ],
+       [
+        "Riftflare Crossroads",
+        1
+       ]
+      ],
+      "flag": [
+       "truce"
+      ]
+     }
+    },
+    "fewer": {
+     "Text": "Somebody flinches. Somebody always flinches. The plaza becomes a fight with three sides, and you are the third.",
+     "Do": {
+      "fight": "p4-brawl",
+      "may_flee": true,
+      "flag": [
+       "brawl"
+      ]
+     }
+    }
+   },
+   "Foreshadow": "On the way out, a message from nobody on every pad in the crew: VAULT 43: COORDINATES ENCRYPTED. PAYMENT REQUIRED. Someone else is already hunting it.",
+   "CutBefore": "cs5",
+   "Always": {
+    "flag": [
+     "vault43-hunted"
+    ]
+   },
+   "Next": "int",
+   "SkillLines": {
+    "Intimidation": {
+     "Pass": "{name} holds the lieutenant's eye until he looks somewhere else, and everybody on the steps sees him do it.",
+     "Close": "He looks away, but he will want that back later.",
+     "Miss": "{name} stares. The lieutenant smiles. That is worse."
+    },
+    "Persuasion": {
+     "Pass": "{name} says the true thing, plainly, and the cell's shoulders come down an inch.",
+     "Close": "They listen, and they want proof by tonight.",
+     "Miss": "{name} says the right words in the wrong order. Teodra's face does not change at all."
+    },
+    "Deception": {
+     "Pass": "The Riftnet story goes down so smoothly that the lieutenant starts repeating it to his own men.",
+     "Close": "He believes it, mostly. He will check.",
+     "Miss": "The story has a hole, and the lieutenant puts a finger through it in front of everyone."
+    },
+    "Stealth": {
+     "Pass": "By the time anyone looks, two rifles are lying under a bench where nobody can reach them in a hurry.",
+     "Close": "One rifle moved. The other's owner felt the pull.",
+     "Miss": "{name} is caught with a hand on someone else's holster."
+    },
+    "Sleight of Hand": {
+     "Pass": "A magazine here, a pin there: by the time anyone looks, nobody on the square could start a fight in under a minute.",
+     "Close": "Most of the weapons are quieter than they were. One owner noticed.",
+     "Miss": "{name} lifts a gun, and its owner is still holding it."
+    }
+   }
+  },
+  {
+   "Id": "int",
+   "Title": "Intermission: The Melted Circuit",
+   "Time": "5 PM",
+   "Look": "circuit",
+   "Text": [
+    "The Melted Circuit is neutral ground, which means everyone in it is armed and nobody is drinking fast. The air tastes of solder and fried oil. The music is three songs played over each other.",
+    "Behind the bar, Garro Rivet looks up with eyes that focus a fraction late, and sees Marcus, and sighs like a man seeing a bill he forgot.",
+    "\"Sit,\" he says. \"Not there. That table owes me money.\""
+   ],
+   "Goal": "Rest. And each of you does one thing while you rest.",
+   "Foreshadow": "A datapad on the bar flickers by itself: VAULT 43 HUMS BENEATH THE WIRES. Garro turns it face down without looking at it.",
+   "Downtime": {
+    "Dc": 13,
+    "Skills": {
+     "Perception": {
+      "Do": "Listen to the Syndicate runners two tables over.",
+      "Pass": "A Vault 43 shipment leaves from Blacklight tonight. Pier seven.",
+      "Miss": "Garro tells you about the shipment anyway. You owe him a favor now.",
+      "DoPass": {
+       "flag": "knows-shipment"
+      },
+      "DoMiss": {
+       "flag": "knows-shipment",
+       "owe": "Garro"
+      }
+     },
+     "Investigation": {
+      "Do": "Go over the anomaly reports with Garro.",
+      "Pass": "The anomalies cluster round one pier at Blacklight. You know where to go.",
+      "Miss": "Too many reports, all of them wrong in different ways."
+     },
+     "Sleight of Hand": {
+      "Do": "Relieve a passed-out smuggler of his pockets.",
+      "Pass": "Two breach grenades. He will not miss them until morning, and then he will not know who to ask.",
+      "Miss": "He is not as passed-out as he looked. He is, however, very drunk, and only wants his grenades back.",
+      "DoPass": {
+       "item": [
+        "breach-grenade",
+        "breach-grenade"
+       ]
+      }
+     },
+     "Insight": {
+      "Do": "Read the room.",
+      "Pass": "Somebody is about to test the neutral ground tonight. You will not be caught napping when they do.",
+      "Miss": "It is a bar. People are drinking. That is all you can see.",
+      "DoPass": {
+       "flag": "not-surprised-p6"
+      }
+     }
+    }
+   },
+   "Variant": {
+    "If": "marcus_not_in_crew",
+    "Change": {
+     "1": "Behind the bar, Garro Rivet looks up with eyes that focus a fraction late, and looks you over the way a man prices a coat."
+    }
+   },
+   "Rest": "short",
+   "ShortRest": {
+    "Offer": [
+     "spend 1",
+     "spend all",
+     "none"
+    ]
+   },
+   "Next": "p5"
+  },
+  {
+   "Id": "p5",
+   "Title": "Part 5: Blacklight Horizons",
+   "Time": "6 PM",
+   "Look": "yards",
+   "Text": [
+    "Night comes down over the water like a lid. The Blacklight Shipping Yards are a city of steel boxes stacked eight high, and the smog off the bay closes your world to ten meters.",
+    "Breachlights flicker along the stacks, in no hurry. Drones walk the sky. Patrols walk in pairs.",
+    "On one container the Syndicate glyphs have been painted over with older ones, and the older ones are glowing.",
+    "Nobody is coming if this goes wrong."
+   ],
+   "Goal": "find the shipment logs without the patrols finding you.",
+   "Dc": 14,
+   "Checks": [
+    "Stealth",
+    "Tech",
+    "Perception",
+    "Insight"
+   ],
+   "CheckWhat": {
+    "Stealth": "move through the stacks",
+    "Tech": "loop the yard's feeds",
+    "Perception": "spot the warning glyphs on the unstable cargo",
+    "Insight": "read the drones' broken pattern"
+   },
+   "Approaches": [
+    {
+     "Key": "quiet",
+     "Text": "A: Quiet. Through the stacks, unseen. (Slow, and the patrols change every quarter hour.)"
+    },
+    {
+     "Key": "loud",
+     "Text": "LOUD: Kick in the pier office and take the logs. (A fight, and the whole pier will know who took them.)",
+     "Do": {
+      "fight": "p5-container",
+      "clock": [
+       "Syndicate",
+       1
+      ],
+      "foes_first": true
+     }
+    }
+   ],
+   "Results": {
+    "all": {
+     "Text": "You reach the marked container unseen.",
+     "Do": {
+      "first": true,
+      "fight": "p5-container",
+      "flag": [
+       "unseen-5"
+      ]
+     }
+    },
+    "allbutone": {
+     "Text": "You reach the marked container unseen. Just.",
+     "Do": {
+      "first": true,
+      "fight": "p5-container",
+      "flag": [
+       "unseen-5"
+      ]
+     }
+    },
+    "half": {
+     "Text": "You reach the container, and two enforcers are already watching it.",
+     "Do": {
+      "fight": "p5-container"
+     }
+    },
+    "fewer": {
+     "Text": "You reach the container, and two enforcers are already watching it, and they have been watching you for a while.",
+     "Do": {
+      "fight": "p5-container",
+      "foes_first": true
+     }
+    }
+   },
+   "FightWords": {
+    "Id": "p5-container",
+    "Cutscene": "CS6",
+    "Hazard": "Every second round a breach surge runs down the pier: DC 13 Dexterity, 2d6 breach, half on a success.",
+    "Win": "What is left of the operative goes still and very quiet, the way a light goes off. On him: encrypted data keys.",
+    "After": "Opened (Tech, DC 15, no hurry): the shipment's next stop is the Vault 42 perimeter. The Syndicate is already setting stabilizers there."
+   },
+   "Foreshadow": "On every visor at once: VAULT 43 HUMS LOUDER. THE BREACH IS WAKING. YOU ARE NOT ALONE. And somewhere behind the stacks, a radio says the yard is to be swept.",
+   "LoudCost": {
+    "clock": [
+     "Syndicate",
+     1
+    ],
+    "FoesFirst": true
+   },
+   "KnowsPier": {
+    "Flag": "knows-pier",
+    "Skill": "Perception",
+    "Bonus": 2
+   },
+   "Next": "p6",
+   "SkillLines": {
+    "Stealth": {
+     "Pass": "{name} goes through the stacks like smog.",
+     "Close": "{name} brushes a container and it booms, softly, all the way up.",
+     "Miss": "A patrol turns into the lane {name} is standing in."
+    },
+    "Tech": {
+     "Pass": "Every camera in the yard is now watching last night.",
+     "Close": "The loop holds, mostly. One camera stutters.",
+     "Miss": "{name}'s loop shows the yard empty, including the patrol that is standing in front of the camera. Somebody notices."
+    },
+    "Perception": {
+     "Pass": "{name} reads the warning glyphs and steers the crew round the cargo that would have killed them.",
+     "Close": "{name} sees the glyphs late, from close enough to feel the heat.",
+     "Miss": "{name} walks right past the glyph that means do not."
+    },
+    "Insight": {
+     "Pass": "The drones fly a pattern with a gap in it, and {name} finds the gap.",
+     "Close": "{name} reads the pattern, but the gap closes early.",
+     "Miss": "The drones are not random after all. They are following {name}."
+    }
+   }
+  },
+  {
+   "Id": "p6",
+   "Title": "Part 6: Syndicate's Response",
+   "Time": "8 PM",
+   "Look": "perimeter",
+   "Text": [
+    "The industrial perimeter breathes steam. Spotlights sweep the yards in long slow arcs and then, all at once, stop sweeping and point.",
+    "Boots. A lot of boots, moving together, closing from two sides. Under the street the rift pulses like a second heartbeat, out of time with your own.",
+    "The transit tunnel grate is forty meters away. The spotlights are closer."
+   ],
+   "Goal": "into the tunnels before the sweep closes.",
+   "Dc": 15,
+   "Checks": [
+    "Athletics",
+    "Stealth",
+    "Deception",
+    "Tech"
+   ],
+   "CheckWhat": {
+    "Athletics": "over the fence the short way",
+    "Stealth": "between the lights",
+    "Deception": "on the Syndicate's own radio",
+    "Tech": "the spotlight grid"
+   },
+   "Approaches": [
+    {
+     "Key": "run",
+     "Text": "A: Run. Over, between, or through the lights. (There is no way round. The sweep closes either way.)"
+    }
+   ],
+   "Results": {
+    "all": {
+     "Text": "You drop through the grate with the sweep still two streets away.",
+     "Do": {
+      "fight": "p6-stalkers",
+      "first": true
+     }
+    },
+    "allbutone": {
+     "Text": "You drop through the grate. Above, the sweep passes over it and keeps going.",
+     "Do": {
+      "fight": "p6-stalkers"
+     }
+    },
+    "half": {
+     "Text": "You make the tunnels, but they know which grate. Keep moving.",
+     "Do": {
+      "fight": "p6-stalkers"
+     }
+    },
+    "fewer": {
+     "Text": "You make the tunnels with an enforcer right behind you, and he has already called it in.",
+     "Do": {
+      "flag": [
+       "enforcer-follows"
+      ],
+      "fight": "p6-stalkers",
+      "joins": "enforcer"
+     }
+    }
+   },
+   "FightWords": {
+    "Id": "p6-stalkers",
+    "Cutscene": "CS7 if scarred-guard",
+    "Intro": "Deep in the tunnels breach energy crawls along the walls. A stabilizer glitches, flaring, and two tears in the air open ahead. Riftstalkers step out, flickering between here and not.",
+    "Objective": "A character next to the glitching stabilizer can steady it (Tech, DC 15): the stalkers lose Phase step for a round.",
+    "Win": "The last Riftstalker comes apart into breach static.",
+    "After": "The road to Vault 42 lies beyond the next corridor. Something else is moving in the dark down there, watching. It knows you are coming."
+   },
+   "EndSitting": {
+    "Text": "You reach a safehouse and sleep, properly, for the first time today.",
+    "IfFlag": {
+     "safehouse-teodra": "Teodra Halfmoon's safehouse is a laundry with a back room. She makes tea and asks no questions, which is its own kind of question."
+    },
+    "Rest": "long"
+   },
+   "ScarredGuard": {
+    "If": "scarred-guard",
+    "Lines": [
+     "The enforcer who comes out of the dark behind you has a scar you gave him at ten this morning. \"Remember me?\" he says, and fires.",
+     "He talks while he shoots. \"You should have run further. I would have.\"",
+     "When it is over he is still talking, more quietly. \"Tell them it was me. Tell them I nearly had you.\""
+    ]
+   },
+   "NotSurprised": "not-surprised",
+   "Next": "p7",
+   "SkillLines": {
+    "Athletics": {
+     "Pass": "Over the fence and down in one movement.",
+     "Close": "Over the fence, and a sleeve stays on the wire.",
+     "Miss": "The fence is higher than it looked."
+    },
+    "Stealth": {
+     "Pass": "Between the lights like a gap in the conversation.",
+     "Close": "A light swings past {name}'s boot and does not quite stop.",
+     "Miss": "The light stops on {name}, and stays."
+    },
+    "Deception": {
+     "Pass": "{name} tells the sweep, on its own channel, that the crew went east. The sweep goes east.",
+     "Close": "Half the sweep goes east.",
+     "Miss": "\"Who is this?\" says the radio."
+    },
+    "Tech": {
+     "Pass": "The spotlight grid drops for nine seconds, and nine seconds is enough.",
+     "Close": "Four seconds. Run.",
+     "Miss": "The grid answers {name}'s code by turning every light toward the source."
+    }
+   }
+  },
+  {
+   "Id": "p7",
+   "Title": "Part 7: Syndicate's Last Stand",
+   "Time": "10 PM",
+   "Look": "vault42",
+   "Text": [
+    "Mist lies on the ground at the Vault 42 perimeter like something spilled. Through it, Syndicate soldiers are bolting stabilizers to the rock, and the floodlights throw their shadows up the industrial walls ten times their size.",
+    "Two turrets turn at the choke points with a sound like a cat purring in a metal box.",
+    "And the gate. The gate is sealed with glyphs that pulse in the dark, slowly, like something asleep and dreaming of you."
+   ],
+   "Goal": "kill the turrets quietly, then open the gate.",
+   "Dc": 15,
+   "Checks": [
+    "Stealth",
+    "Thieves' tools",
+    "Tech",
+    "Acrobatics"
+   ],
+   "CheckWhat": {
+    "Stealth": "close the distance under the floodlights",
+    "Thieves' tools": "open a turret's access panel",
+    "Tech": "talk a turret into sleeping",
+    "Acrobatics": "along the wall to the far turret"
+   },
+   "Approaches": [
+    {
+     "Key": "quiet",
+     "Text": "A: Quiet. The turrets first, then the gate. (One turret that sees you, and they all do.)"
+    }
+   ],
+   "Results": {
+    "all": {
+     "Text": "Both turrets go dark without a sound.",
+     "Do": {
+      "fight": "p7-gate"
+     }
+    },
+    "allbutone": {
+     "Text": "Both turrets go dark. One of them clicks, once, as it dies. Heads turn.",
+     "Do": {
+      "fight": "p7-gate"
+     }
+    },
+    "half": {
+     "Text": "One turret goes dark. The other is hurt, and still firing.",
+     "Do": {
+      "turrets": 1,
+      "fight": "p7-gate"
+     }
+    },
+    "fewer": {
+     "Text": "Both turrets are hurt, and both are still firing.",
+     "Do": {
+      "turrets": 2,
+      "fight": "p7-gate"
+     }
+    }
+   },
+   "FightWords": {
+    "Id": "p7-gate",
+    "Intro": "As the last turret dies, a breach surge runs through the perimeter, and Riftveil constructs rise from under the platform. Syndicate reinforcements come round the corner with breach-lit eyes. You are cornered at the gate.",
+    "Objective": "If the seal is still shut, a character at the gate can work the puzzle during the fight. When it opens, the constructs stop to greet the vault and lose their next turn.",
+    "Win": "The gate stands open. Cold air comes out of it, older than anything you have breathed."
+   },
+   "Seal": {
+    "WithKeys": "The Resistance's vault keys turn in glyphs that were never meant for keys, and the seal opens like a mouth.",
+    "Without": "The seal is a puzzle of glyphs (Vaultlore or Breachlore, DC 15, three successes). A wrong touch wakes the constructs at once."
+   },
+   "Next": "p8",
+   "SkillLines": {
+    "Stealth": {
+     "Pass": "{name} is under the turret before the floodlight comes back round.",
+     "Close": "{name} makes it, and the floodlight hesitates on the spot where {name} was.",
+     "Miss": "The floodlight finds {name} halfway across."
+    },
+    "Thieves' tools": {
+     "Pass": "The access panel opens, and the turret goes to sleep in the middle of a thought.",
+     "Close": "The panel opens. The turret sleeps. Badly.",
+     "Miss": "The panel is not a panel. It is a decoy, and it is wired."
+    },
+    "Tech": {
+     "Pass": "{name} tells the turret it is off duty, and the turret, gratefully, believes it.",
+     "Close": "The turret believes it, and then reconsiders.",
+     "Miss": "The turret disagrees, loudly."
+    },
+    "Acrobatics": {
+     "Pass": "Along the wall like a cat on a fence, and down behind the far turret.",
+     "Close": "{name} reaches it, and the drop is louder than planned.",
+     "Miss": "The wall is wet, and the drop is long."
+    }
+   }
+  },
+  {
+   "Id": "p8",
+   "Title": "Part 8: Descent into Vault 42",
+   "Time": "midnight",
+   "Look": "spiral",
+   "Text": [
+    "The corridor spirals down into the stone, cut so smooth your hand slides on the wall. Violet light runs in the glyphs ahead of you, as if showing the way, or reporting it.",
+    "Every sound you make comes back changed. A step comes back as two steps. A whisper comes back as a word you did not say."
+   ],
+   "Goal": "down the spiral to the relic chamber, and out again with what it keeps.",
+   "OneCheck": {
+    "Skill": "Perception",
+    "Dc": 15,
+    "Help": true,
+    "Pass": "Three signatures patrol the chamber beyond the bend. Crystal, and moving like they remember being something else.",
+    "Miss": "Beyond the bend, something is moving. You cannot tell how many."
+   },
+   "Approaches": [
+    {
+     "Key": "stealth",
+     "Text": "A: Stealth. Slip past to the pedestals. (The moment a relic is touched, the glyphs wake everything anyway.)"
+    },
+    {
+     "Key": "ambush",
+     "Text": "B: Ambush. Strike first. (A straight fight, on their ground.)"
+    },
+    {
+     "Key": "distraction",
+     "Text": "C: Distraction. Draw the patrol off. (One of you is the bait.)"
+    }
+   ],
+   "FightWords": {
+    "Id": "p8-chamber",
+    "Waves": 2,
+    "Intro": "As a hand reaches for the nearest relic, the glyphs on the floor ignite, and the guardians come out of the walls: crystal, flickering in and out of the room.",
+    "Wave2": "The last guardian falls, and the floor lights again. Four smaller shapes stand up out of the glyphs, humming. The walls whisper.",
+    "Win": "Silence. The kind that has been waiting a long time to come back."
+   },
+   "Alcove": {
+    "Text": "Just before the bend the glyphs go dark, and the air is still, and it is very quiet. Somebody built this alcove to rest in. Ten thousand years ago, somebody was tired here too.",
+    "Say": "You can take a short rest here. It is worth it.",
+    "Rest": "short"
+   },
+   "Cut": "cs8",
+   "ApproachChecks": {
+    "stealth": {
+     "Skill": "Stealth",
+     "Dc": 15
+    },
+    "ambush": {
+     "Skill": "Stealth",
+     "Dc": 13,
+     "Prize": "surprise"
+    },
+    "distraction": {
+     "Bait": {
+      "Skill": "Deception",
+      "Dc": 15
+     },
+     "Rest": {
+      "Skill": "Stealth",
+      "Dc": 13
+     }
+    }
+   },
+   "AlcoveRule": "the game never skips the rest for the player; \"Go on without resting\" shows its cost (Gandor: someone down 34 % with it, 71 % without)",
+   "Next": "p9"
+  },
+  {
+   "Id": "p9",
+   "Title": "Part 9: The Camp",
+   "Time": "after midnight",
+   "Look": "camp",
+   "Text": [
+    "Breach lanterns at the foot of the chamber, and the crew sitting with its back to the wall for the first time all day.",
+    "The vault hums under you, a note too low to hear and too steady to ignore."
+   ],
+   "Goal": "make camp, and lay out what you carried up out of the dark.",
+   "Loot": {
+    "Fire": "Annunaki Fire Relic. It is warm to hold, then hot, then a little more than hot.",
+    "Shard": "Shard of Frozen Light. Cold enough to fog your breath, and the fog does not move.",
+    "Prism": "Prism of the Forgotten. It has no color until you look at it."
+   },
+   "Coordinates": "Laid side by side, the data keys, the shard and the Riftnet fragment stop being three things. They are a map. They are the coordinates of Vault 43's main shaft.",
+   "Level": "The crew reaches level 4.",
+   "Hook": [
+    "A deep rumble from below. Vault 43 is still down there.",
+    "Rest while you can. Its call is getting louder.",
+    "And next time, it answers."
+   ],
+   "Cut": "cs9",
+   "NoRoll": true,
+   "LevelTo": 4,
+   "Flags": [
+    "vault43-coordinates"
+   ],
+   "Next": null,
+   "LongRestAfter": "Day two. We slept at the foot of the chamber, and we woke with the coordinates."
+  },
+  {
+   "Id": "p10",
+   "Title": "Part 10: The Main Shaft",
+   "Time": "Day 2, 9 AM",
+   "Look": "shaft",
+   "Goal": "reach the shaft head inside GridCorp's quarantine fence.",
+   "Text": [
+    "Day two comes up grey over the Outer Districts. The coordinates from last night lead to a place everybody in the city has walked past: GridCorp's quarantine fence, three streets of it, chain and razor wire and signs in four languages that all say the same thing.",
+    "Inside the fence there is nothing to see. A pumping station, a car park with no cars, a concrete cap the size of a plaza. Under the cap, if the Prism is right, is the main shaft of Vault 43.",
+    "The fence hums. So does the ground. They are not humming at the same pitch."
+   ],
+   "Dc": 15,
+   "DcIf": {
+    "face": {
+     "flag": "gridcorp-card",
+     "Dc": 13
+    }
+   },
+   "Checks": [
+    "Stealth",
+    "Tech",
+    "Deception",
+    "Athletics",
+    "Perception"
+   ],
+   "OnlyFor": {
+    "Deception": [
+     "face"
+    ]
+   },
+   "CheckWhat": {
+    "Stealth": "through the maintenance culverts under the fence",
+    "Tech": "walk a camera's loop past its own eye",
+    "Deception": "a contractor's pass, and a contractor's bored face",
+    "Athletics": "over the wire where the post leans",
+    "Perception": "find the gap the patrols leave"
+   },
+   "Approaches": [
+    {
+     "Key": "quiet",
+     "Text": "A: Quiet. The maintenance culverts. (One bad roll and a camera has your face.)"
+    },
+    {
+     "Key": "face",
+     "Text": "B: Face. A contractor's pass and a clipboard. (With GridCorp's own card it is easier. Once.)"
+    },
+    {
+     "Key": "loud",
+     "Text": "LOUD: Cut the fence and run for the cap. (The alarm tells the Abyss team you are coming. Project Abyss +2, and they act first.)",
+     "Do": {
+      "fight": "p10-security",
+      "foes_first": true,
+      "clock": [
+       "Abyss",
+       2
+      ]
+     },
+     "Say": "Loud it is. The fence comes down, and the yard lights come up."
+    }
+   ],
+   "Results": {
+    "all": {
+     "Text": "You come up out of the culvert beside the concrete cap and nobody in the world knows you are there.",
+     "Do": {
+      "flag": [
+       "unseen-10"
+      ]
+     }
+    },
+    "allbutone": {
+     "Text": "You reach the cap. Behind you a fence camera turns, a beat late, and finds {missed}. Somewhere, a screen logs a face.",
+     "Do": {
+      "flag": [
+       "logged-10"
+      ]
+     }
+    },
+    "half": {
+     "Text": "You reach the cap, but not quietly. Somewhere in the tower a clock starts that you cannot see.",
+     "Do": {
+      "clock": [
+       "Abyss",
+       1
+      ]
+     }
+    },
+    "fewer": {
+     "Text": "Three GridCorp security officers are waiting at the shaft head, coffee still steaming. They have been told about you.",
+     "Do": {
+      "fight": "p10-security",
+      "clock": [
+       "Abyss",
+       1
+      ]
+     }
+    }
+   },
+   "Foreshadow": "Bolted to the cap's service hatch is a stencilled plate: PROJECT ABYSS - AUTHORISED DESCENT ONLY - TEAM 2 ON SITE 0800. It is 0910.",
+   "CutBefore": "cs10",
+   "SkillLines": {
+    "Stealth": {
+     "Pass": "Through the culvert on elbows and knees, under the fence and out the other side with nobody the wiser.",
+     "Close": "Through, but {name}'s boot clangs once on the culvert grate.",
+     "Miss": "The culvert is blocked with GridCorp's own wire. {name} has to go back for the long way."
+    },
+    "Tech": {
+     "Pass": "{name} loops the cameras: for ninety seconds every screen in the guard hut shows an empty car park.",
+     "Close": "Sixty seconds. Walk faster.",
+     "Miss": "The loop takes, and then a camera comes back on early, pointing at {name}."
+    },
+    "Deception": {
+     "Pass": "{name} shows the gate a clipboard and a bored face, and the gate opens for both.",
+     "Close": "The guard waves {name} through and then picks up the phone.",
+     "Miss": "\"There's no contractor on today,\" says the guard, and puts down his coffee."
+    },
+    "Athletics": {
+     "Pass": "Over the inner fence where the culvert surfaces, in one long ugly movement.",
+     "Close": "Over, and the razor wire takes a strip of sleeve.",
+     "Miss": "The inner fence is taller than it looked from the culvert."
+    },
+    "Perception": {
+     "Pass": "{name} finds the cap's service hatch under a drift of leaves nobody has swept in years.",
+     "Close": "{name} finds the hatch, and the camera that watches it.",
+     "Miss": "Concrete, concrete, concrete. The cap does not want to be opened."
+    }
+   }
+  },
+  {
+   "Id": "p11",
+   "Title": "Part 11: Quarantine",
+   "Time": "10 AM",
+   "Look": "quarantine",
+   "Goal": "down the shaft to the stabilizer gallery, before the Abyss team gets there first.",
+   "Text": [
+    "The shaft goes down further than the light does. GridCorp has hung a cage-lift in it, and the cage is at the bottom, and the cable is very old.",
+    "There are rungs set in the rock beside the cable. They are older than the cable. They are older than the city. They are not spaced for human legs.",
+    "Every forty meters a breach stabilizer is bolted to the wall, humming, its gauge glowing. The first one reads 74. The next one reads 73."
+   ],
+   "Dc": 15,
+   "DcIf": {
+    "prism": {
+     "Dc": 13
+    }
+   },
+   "Checks": [
+    "Athletics",
+    "Acrobatics",
+    "Vaultlore",
+    "Perception",
+    "Constitution save"
+   ],
+   "CheckWhat": {
+    "Athletics": "down the ladder where the rungs are missing",
+    "Acrobatics": "along the ramp where it tilts",
+    "Vaultlore": "read which way the glyphs lean",
+    "Perception": "see the cracks before you stand on them",
+    "Constitution save": "keep your feet through the hum"
+   },
+   "Approaches": [
+    {
+     "Key": "descend",
+     "Text": "A: Descend. There is only down. (The shaft shakes. It is going to shake again.)"
+    },
+    {
+     "Key": "prism",
+     "Text": "{holder}: look through the Prism. The true path shows; the round is DC 13 for everyone. ({holder} takes 1 Strain: the relic takes in the breach.)",
+     "Prism": true
+    }
+   ],
+   "Results": {
+    "all": {
+     "Text": "You reach the gallery first. The Abyss team's cage is still on its way down: you can hear it, far above, complaining.",
+     "Do": {
+      "flag": [
+       "ahead-12"
+      ]
+     }
+    },
+    "allbutone": {
+     "Text": "You reach the gallery first, {missed} last and bleeding a little. Far above, the cage is coming.",
+     "Do": {
+      "flag": [
+       "ahead-12"
+      ]
+     }
+    },
+    "half": {
+     "Text": "You reach the gallery, and the Abyss team is already there, laying out cases on the floor. They look up at the same time you do."
+    },
+    "fewer": {
+     "Text": "By the time you reach the gallery the Abyss team has started. The stabilizer's gauge reads 60, and it is falling.",
+     "Do": {
+      "flag": [
+       "integrity-60"
+      ]
+     }
+    }
+   },
+   "Tremor": {
+    "Dc": 13,
+    "Save": "DEX",
+    "Dmg": [
+     1,
+     6,
+     0
+    ],
+    "Text": "A breach tremor runs up the shaft. Everyone holds on."
+   },
+   "Alcove": {
+    "Text": "A ledge, a meter wide, just above the gallery. Somebody, a very long time ago, cut a seat into the rock here, facing out over the drop. Below, the gallery lights flicker. You can hear voices: calm ones, professional ones, the voices of people who are paid by the hour.",
+    "Say": "",
+    "Button": "Rest here: a short rest. (The gallery below is the day's hardest room.)",
+    "Skip": "Go on without resting. (You go in with what you have.)",
+    "Done": "Five minutes on the old seat. Breath comes back. Hands stop shaking. {lead} counts the voices below: three.",
+    "Journal": "We rested on a seat somebody cut into the shaft before there was a city."
+   },
+   "PrismWords": {
+    "Used": "{holder} lifts the Prism to one eye. The shaft is suddenly simple: a line of light goes down the rock, rung to rung, the only way that was ever meant. Everyone sees it. Nobody likes that they can.",
+    "Journal": "{holder} looked through the Prism, and the shaft showed us the way down."
+   },
+   "SkillLines": {
+    "Athletics": {
+     "Pass": "Down the rungs, steady, every one of them.",
+     "Close": "Down, with one rung that turns in {name}'s hand and holds anyway.",
+     "Miss": "A rung comes out of the rock. {name} hangs by one arm and thinks about it."
+    },
+    "Acrobatics": {
+     "Pass": "{name} takes the cable, hand over hand, and is at the next ledge before the others have counted the rungs.",
+     "Close": "The cable sways, and {name} sways with it, and lands.",
+     "Miss": "The cable is greasier than it looked."
+    },
+    "Vaultlore": {
+     "Pass": "{name} sees it: the rungs were not made for climbing down. They were made for climbing down slowly, and resting. You rest where they say, and it is easy.",
+     "Close": "{name} reads half the pattern, and half is enough.",
+     "Miss": "Whoever spaced these rungs had longer legs than anybody here."
+    },
+    "Perception": {
+     "Pass": "{name} calls out every loose rung before anyone's weight is on it.",
+     "Close": "{name} calls out all but one.",
+     "Miss": "{name} finds the loose rung by standing on it."
+    },
+    "Constitution save": {
+     "Pass": "The breach air goes down like cold water. {name} breathes through it.",
+     "Close": "{name} coughs, and keeps climbing.",
+     "Miss": "The breach air is thick in the throat; {name} has to stop on every ledge."
+    }
+   }
+  },
+  {
+   "Id": "p12",
+   "Title": "Part 12: The Abyss Team",
+   "Time": "noon",
+   "Look": "gallery",
+   "Goal": "stop GridCorp's team before the stabilizer fails.",
+   "Text": [
+    "The stabilizer gallery is a long room cut in the rock, lined with stabilizers like organ pipes, every gauge glowing.",
+    "GridCorp's Project Abyss team is at the biggest of them: two in matte black with rifles, and one kneeling at its open panel with a tablet.",
+    "The integrity readout says 70. It is going down."
+   ],
+   "Approaches": [
+    {
+     "Key": "fight",
+     "Text": "Into the gallery.",
+     "Do": {
+      "fight": "p12-abyss"
+     },
+     "Say": "They see you. The one at the keys does not stop typing."
+    }
+   ],
+   "FoesFirstIf": [
+    "logged-10",
+    "loud-10"
+   ],
+   "FightWords": {
+    "Id": "p12-abyss",
+    "Intro": "Two operatives in matte black and a technician with a tablet, kneeling at the stabilizer's open panel. The technician does not look up. \"Keep them off me,\" she says. \"Four minutes.\"",
+    "Win": "The last operative drops his rifle and puts his hands on his head. \"We were told it was a maintenance job,\" he says, and seems to believe it.",
+    "Objective": "Next to the stabilizer, hold it: Tech DC 15, +10. ({holder_odds})",
+    "IntegrityLines": {
+     "70": "The gauge reads 70. The hum is even.",
+     "60": "The gauge reads 60. The hum has a beat in it now.",
+     "50": "The gauge reads 50. Dust is falling from the gallery roof.",
+     "40": "The gauge reads 40. The hum is in your teeth, and something below it is answering.",
+     "30": "The gauge reads 30. The floor is warm.",
+     "20": "The gauge reads 20. Nobody in the gallery is pretending not to hear it any more."
+    },
+    "Hold": {
+     "Pass": "{name} gets both hands into the panel and the gauge climbs back ten. \"Hold it there,\" says nobody, to nobody.",
+     "Miss": "{name}'s hands are in the panel and the gauge keeps falling anyway."
+    },
+    "TechDown": "The technician goes down, and the tablet with her. The gauge stops falling.",
+    "Failing": "The gauge ends the fight at {integrity}. Too low. Whatever is below has been woken a little, and it does not go back to sleep that easily.",
+    "Holding": "The gauge ends the fight at {integrity}, and steady. Below you, the hum goes back to being only a hum."
+   }
+  },
+  {
+   "Id": "p13",
+   "Title": "Part 13: The Convergence Engine",
+   "Time": "1 PM",
+   "Look": "engine",
+   "Goal": "do something about the engine.",
+   "Text": [
+    "Past the gallery the shaft opens into a chamber nobody built for people. In the middle of it, a machine the size of a church, made of stone and something that is not stone, turns very slowly on no axle at all.",
+    "Lines of light run into it from every wall: the ley lines, the vaults, the whole city's breach, gathered here and wound tight. GridCorp's cables are clamped onto it like leeches.",
+    "It is the convergence engine. It is not awake. It is not asleep either."
+   ],
+   "Dc": 16,
+   "DcIf": {
+    "seal": {
+     "Dc": 16,
+     "IfFlag": {
+      "stabilizer-failing": 18
+     }
+    },
+    "data": {
+     "Dc": 14
+    }
+   },
+   "Checks": [
+    "Vaultlore",
+    "Arcana",
+    "Investigation",
+    "Tech",
+    "Stealth"
+   ],
+   "OnlyFor": {
+    "Vaultlore": [
+     "seal"
+    ],
+    "Arcana": [
+     "seal"
+    ],
+    "Investigation": [
+     "seal"
+    ],
+    "Tech": [
+     "data"
+    ],
+    "Stealth": [
+     "data"
+    ]
+   },
+   "CheckWhat": {
+    "Vaultlore": "find the glyph that means sleep",
+    "Arcana": "hold the engine's pattern while it settles",
+    "Investigation": "find where GridCorp cut in",
+    "Tech": "pull the protocol off the console",
+    "Stealth": "work under the engine's notice"
+   },
+   "Approaches": [
+    {
+     "Key": "seal",
+     "Text": "A: Seal it. Put it back to sleep the way the builders did. (If it does not take, it stays open. (DC 16; 18 if the stabilizer is failing.))"
+    },
+    {
+     "Key": "data",
+     "Text": "B: Wake nothing. Take GridCorp's data and go. (GridCorp will hunt for what you took. (DC 14.))"
+    }
+   ],
+   "Results": {
+    "all": {
+     "Text": "It works.",
+     "ByApproach": {
+      "seal": "The lines of light slow, and slow, and lie down. The engine stops turning. It is still there, but it is quieter than it has been in eleven years, and the hum in the city above drops half a tone. Somewhere, very deep, something that was close to a door is a little further from it.",
+      "data": "GridCorp's protocol comes off the controller whole: Project Abyss, every page. The Resistance will pay for this. GridCorp will look for it, and for you."
+     },
+     "DoBy": {
+      "seal": {
+       "flag": [
+        "engine-sealed"
+       ],
+       "clock": [
+        "Abyss",
+        -2
+       ]
+      },
+      "data": {
+       "flag": [
+        "abyss-protocol-taken"
+       ],
+       "clock": [
+        "Abyss",
+        1
+       ]
+      }
+     }
+    },
+    "allbutone": {
+     "Text": "It works.",
+     "ByApproach": {
+      "seal": "The lines of light slow, and slow, and lie down. The engine stops turning. It is still there, but it is quieter than it has been in eleven years, and the hum in the city above drops half a tone. Somewhere, very deep, something that was close to a door is a little further from it.",
+      "data": "GridCorp's protocol comes off the controller whole: Project Abyss, every page. The Resistance will pay for this. GridCorp will look for it, and for you."
+     },
+     "DoBy": {
+      "seal": {
+       "flag": [
+        "engine-sealed"
+       ],
+       "clock": [
+        "Abyss",
+        -2
+       ]
+      },
+      "data": {
+       "flag": [
+        "abyss-protocol-taken"
+       ],
+       "clock": [
+        "Abyss",
+        1
+       ]
+      }
+     }
+    },
+    "half": {
+     "Text": "It works, at a cost.",
+     "ByApproach": {
+      "seal": "The engine stops turning. Then, for one moment, every line of light in the chamber points at you. Then they lie down. It is sealed. Something on the other side of it saw who did it.",
+      "data": "Half the protocol, and the half that matters most is the half you did not get."
+     },
+     "DoBy": {
+      "seal": {
+       "flag": [
+        "engine-sealed",
+        "it-noticed"
+       ]
+      },
+      "data": {
+       "flag": [
+        "abyss-half"
+       ]
+      }
+     }
+    },
+    "fewer": {
+     "Text": "Not the way you meant.",
+     "ByApproach": {
+      "seal": "The marks will not answer. The engine turns on, a little faster than before, and the lines of light run brighter into it. It is not sealed. It is not anything you know how to name.",
+      "data": "The controller screams in GridCorp's own voice. Somewhere in the tower, a lot of phones ring at once."
+     },
+     "DoBy": {
+      "seal": {
+       "flag": [
+        "engine-open"
+       ],
+       "clock": [
+        "Abyss",
+        2
+       ]
+      },
+      "data": {
+       "clock": [
+        "Abyss",
+        2
+       ]
+      }
+     }
+    }
+   },
+   "After": {
+    "flag": [
+     "heard-greta"
+    ]
+   },
+   "LevelTo": 5,
+   "Level": "The crew reaches level 5.",
+   "AfterLines": [],
+   "EndJournal": "Day two. Vault 43. We went down, and we came back up.",
+   "CutAfter": "cs12",
+   "SkillLines": {
+    "Vaultlore": {
+     "Pass": "{name} reads the builders' marks round the engine's rim, and they read like instructions left for whoever came next.",
+     "Close": "{name} reads most of the marks. The ones that matter, probably.",
+     "Miss": "The marks are a language, and it is not one of yours."
+    },
+    "Arcana": {
+     "Pass": "{name} takes hold of one line of light and lays it down, gently, the way it came. The next one follows.",
+     "Close": "The line goes down, and tugs once in {name}'s hand, like something on a lead.",
+     "Miss": "The line of light will not be held. It burns {name}'s palm and goes on turning."
+    },
+    "Investigation": {
+     "Pass": "{name} finds where GridCorp clamped on, and takes the clamps out in the order they went in.",
+     "Close": "{name} takes the clamps out, all but one, which will not move.",
+     "Miss": "{name} pulls the wrong clamp first, and the engine notices."
+    },
+    "Tech": {
+     "Pass": "{name} pulls the protocol off the controller in one clean copy.",
+     "Close": "{name} gets most of it before the controller locks.",
+     "Miss": "The controller locks, and then it calls home."
+    },
+    "Stealth": {
+     "Pass": "{name} works the controller with the gallery's sensors looking the other way the whole time.",
+     "Close": "One sensor turns, and turns back.",
+     "Miss": "Every sensor in the gallery turns toward {name} at once."
+    }
+   }
+  },
+  {
+   "Id": "p14",
+   "Title": "Part 14: Up From The Hum",
+   "Time": "Day 2, 3 PM",
+   "Look": "quarantine",
+   "Text": [
+    "The shaft is longer going up. Nobody says so. Every forty meters a stabilizer gauge glows on the wall, and nobody reads it.",
+    "At the top the concrete cap is where you left it, and the fence still hums, and the afternoon is the same grey it was this morning. It feels like a week ago.",
+    "Somewhere under your feet, so faint you could pretend it was the fence, the hum is still carrying a woman's voice. You all hear it. Nobody says that either."
+   ],
+   "Goal": "out of the quarantine and home, without GridCorp seeing which way you went.",
+   "Dc": 15,
+   "DcIf": {
+    "quiet": {
+     "flag": "unseen-10",
+     "Dc": 13
+    },
+    "face": {
+     "flag": "gridcorp-card",
+     "Dc": 13
+    }
+   },
+   "Checks": [
+    "Stealth",
+    "Athletics",
+    "Deception",
+    "Perception",
+    "Tech"
+   ],
+   "OnlyFor": {
+    "Deception": [
+     "face"
+    ]
+   },
+   "CheckWhat": {
+    "Stealth": "back through the culverts",
+    "Athletics": "over the inner fence, tired",
+    "Deception": "out past the gate with a straight face",
+    "Perception": "find the moment the cameras look away",
+    "Tech": "loop the fence cameras one more time"
+   },
+   "Approaches": [
+    {
+     "Key": "quiet",
+     "Text": "A: Quiet. Back out through the culverts. (You know the way now. So might they.)"
+    },
+    {
+     "Key": "face",
+     "Text": "B: Face. Walk out past the gate like you belong. (The pass works once more, if it works at all.)"
+    }
+   ],
+   "SkillLines": {
+    "Stealth": {
+     "Pass": "{name} goes back through the culvert like it is a road home.",
+     "Close": "Through, and {name}'s sleeve catches on the old wire and tears loud.",
+     "Miss": "The culvert has been gated since this morning. {name} has to find another way."
+    },
+    "Athletics": {
+     "Pass": "{name} gets over the inner fence on what is left of the day's strength.",
+     "Close": "Over, just, and {name} lands badly.",
+     "Miss": "{name}'s arms will not do it. Not after the shaft."
+    },
+    "Deception": {
+     "Pass": "{name} walks past the gate with a clipboard and a yawn, and the guard yawns back.",
+     "Close": "The guard waves {name} through, and then frowns at the clipboard after.",
+     "Miss": "\"You were not on the list going in,\" says the guard, slowly."
+    },
+    "Perception": {
+     "Pass": "{name} counts the camera sweep and calls the gap to the second.",
+     "Close": "{name} calls the gap a second late.",
+     "Miss": "{name} watches the cameras so hard that a guard walks right past and nobody notices until he turns round."
+    },
+    "Tech": {
+     "Pass": "{name} loops the fence cameras again. GridCorp has not changed the password.",
+     "Close": "The loop takes, and drops, and takes.",
+     "Miss": "GridCorp has changed the password."
+    }
+   },
+   "Results": {
+    "all": {
+     "Text": "You come out of the culvert into the evening traffic, four tired people going home, and nobody in the world looks twice.",
+     "Do": {
+      "flag": [
+       "clean-exit"
+      ]
+     }
+    },
+    "allbutone": {
+     "Text": "Home. But at the last corner a fence camera swings round and finds {missed}, a second too long. Somewhere a screen logs a tired face.",
+     "Do": {
+      "clock": [
+       "Abyss",
+       1
+      ]
+     }
+    },
+    "half": {
+     "Text": "Home, slowly, the long way, through every alley the Outer Districts have. By the time the safehouse door shuts behind you, nobody has anything left."
+    },
+    "fewer": {
+     "Text": "Home, but not clean. A GridCorp quarantine van takes the corner behind you twice, and somebody on the Resistance's net is already saying a crew was seen coming out of the fence.",
+     "Do": {
+      "clock": [
+       "Abyss",
+       2
+      ]
+     }
+    }
+   },
+   "LongRestAfter": "Day three. We slept. We still hear it when it is quiet."
+  },
+  {
+   "Id": "p15",
+   "Title": "Part 15: What The Hum Said",
+   "Time": "Day 3, 9 AM",
+   "Look": "camp",
+   "CutBefore": "cs13",
+   "Text": [
+    "On the safehouse table: the recording from the engine chamber, forty seconds of hum, and under it a woman's voice saying a tower's name.",
+    "Played back slowly, the hum is not one sound. It is a carrier, the way an old radio signal is a carrier: something is riding it. Something is sending it on.",
+    "Somewhere in the city, the hum comes up out of the ground and goes somewhere else. Find where, and you can listen back."
+   ],
+   "Goal": "work out where her voice is being carried.",
+   "Dc": 16,
+   "DcIf": {
+    "ask": {
+     "flag": "abyss-protocol-taken",
+     "Dc": 13
+    }
+   },
+   "Checks": [
+    "Tech",
+    "Metasphere",
+    "Investigation",
+    "Persuasion",
+    "Insight"
+   ],
+   "OnlyFor": {
+    "Tech": [
+     "decode"
+    ],
+    "Metasphere": [
+     "decode"
+    ],
+    "Investigation": [
+     "decode"
+    ],
+    "Persuasion": [
+     "ask"
+    ],
+    "Insight": [
+     "ask"
+    ]
+   },
+   "CheckWhat": {
+    "Tech": "strip the carrier off the recording",
+    "Metasphere": "listen the way the Riftnet listens",
+    "Investigation": "match the hum's beat to the city's grid",
+    "Persuasion": "talk a cell into sharing what it hears",
+    "Insight": "hear what the cell is not telling you"
+   },
+   "Approaches": [
+    {
+     "Key": "decode",
+     "Text": "A: Decode it. Take the recording apart. (It takes the morning. The hum does not wait.)"
+    },
+    {
+     "Key": "ask",
+     "Text": "B: Ask the Resistance. They have been listening longer than you. (They will want to know what you are holding.)"
+    }
+   ],
+   "SkillLines": {
+    "Tech": {
+     "Pass": "{name} strips the carrier off and the voice underneath comes clean, like wiping a window.",
+     "Close": "{name} gets the carrier half off. Half is a lot.",
+     "Miss": "Every time {name} pulls the carrier, the voice goes with it."
+    },
+    "Metasphere": {
+     "Pass": "{name} listens the way the Riftnet listens, and hears where the hum goes: up.",
+     "Close": "{name} hears it going somewhere. Up, probably.",
+     "Miss": "The hum listens back. {name} takes the headphones off, fast."
+    },
+    "Investigation": {
+     "Pass": "{name} lines the hum's beat up against the city grid's, and they match on one building.",
+     "Close": "{name} narrows it to three buildings. One of them is GridCorp's.",
+     "Miss": "The beat matches everything. The city is humming."
+    },
+    "Persuasion": {
+     "Pass": "{name} tells the cell the truth, and the cell decides to trust a crew that tells it the truth.",
+     "Close": "The cell listens. They will want something back.",
+     "Miss": "The cell listens politely, and tells {name} nothing at all."
+    },
+    "Insight": {
+     "Pass": "{name} hears what the cell is not saying: they have heard her too, for months.",
+     "Close": "{name} can tell they are holding something back, but not what.",
+     "Miss": "{name} reads them wrong, and they can tell."
+    }
+   },
+   "Results": {
+    "all": {
+     "Text": "The hum comes up through GridCorp's own tower. Their net relays the vaults, every one of them, and on the forty-first floor there is a room where the relay can be listened to. You know the floor, and you know the minute: there is one minute an hour when the carrier is clean.",
+     "Do": {
+      "flag": [
+       "greta-bearing"
+      ]
+     }
+    },
+    "allbutone": {
+     "Text": "GridCorp's tower relays the vaults, and the relay has a floor: the forty-first. {missed} works out the minute last, but works it out: one clean minute an hour.",
+     "Do": {
+      "flag": [
+       "greta-bearing"
+      ]
+     }
+    },
+    "half": {
+     "Text": "The tower. Of course it is the tower: GridCorp wired itself into the vaults years ago. The forty-first floor relays the hum. When it is quiet enough to hear her, nobody can tell you."
+    },
+    "fewer": {
+     "Text": "By the time you have it, it is nearly noon: the tower, the forty-first floor, the relay. You will be going in late, and something in the net will already be waiting.",
+     "Do": {
+      "flag": [
+       "late-15"
+      ]
+     }
+    }
+   },
+   "Alcove": {
+    "Text": "A service floor between the server halls, with a coffee machine better than yours and a window over the whole city. Out on the horizon, past the Upper Spires, a black needle stands against the grey. Nobody has to say what it is.",
+    "Say": "You can take a short rest here. The relay floor is the day's hardest room.",
+    "Rest": "short",
+    "Button": "Rest here: a short rest. (They will come for the relay.)",
+    "Skip": "Go on without resting. (You go in with what you have.)",
+    "Done": "Ten minutes, the good coffee, and the needle on the horizon. {lead} does not take their eyes off it.",
+    "Journal": "We rested in GridCorp's tower, drinking their coffee, looking at the Iron Spire."
+   }
+  },
+  {
+   "Id": "p16",
+   "Title": "Part 16: The Listening Floor",
+   "Time": "Day 3, noon",
+   "Look": "gallery",
+   "Text": [
+    "The forty-first floor of GridCorp's tower is a server hall nobody visits. Racks in rows. Cold air. A single chair at a single terminal, as if somebody used to sit here and listen.",
+    "You plug in, and dive, and the tower's net comes up round you like water: clean, quiet, and full of shapes that were not put there by GridCorp."
+   ],
+   "Goal": "open the channel, three times through the node, before the tower's net closes it.",
+   "Approaches": [
+    {
+     "Key": "dive",
+     "Text": "Dive. Into the tower's net, all of you. (Integrity, feedback, and the tower's own echoes.)",
+     "Do": {
+      "fight": "p16-listening"
+     },
+     "Say": "You go under. The tower's net closes over you, white and quiet."
+    }
+   ],
+   "FoesFirstIf": [
+    "late-15"
+   ],
+   "FightWords": {
+    "Id": "p16-listening",
+    "Intro": "Three shapes stand up out of the relay: tall, thin, the colour of the Iron Spire's light. Spire echoes. They do not attack the way the vault's echoes did. They stand between you and the node, the way guards stand between visitors and a prisoner.",
+    "Win": "The node opens. For a moment there is nothing on the other side. Then, very close, a woman breathes in.",
+    "After": "You come up out of the tower's net with the floor cold under you and the racks humming, and one of the screens on the terminal is showing a single line of text that nobody typed: ARE YOU STILL THERE"
+   }
+  },
+  {
+   "Id": "p17",
+   "Title": "Part 17: Hold The Channel",
+   "Time": "Day 3, 2 PM",
+   "Look": "gallery",
+   "CutBefore": "cs14",
+   "Text": [
+    "Boots on the service stair, a lot of them, in a hurry. Project Abyss is coming for the relay.",
+    "The channel reads 70. It is going down."
+   ],
+   "Goal": "keep Greta's channel open while Project Abyss comes for the relay.",
+   "Approaches": [
+    {
+     "Key": "fight",
+     "Text": "Hold the relay.",
+     "Do": {
+      "fight": "p17-channel"
+     },
+     "Say": "You put yourselves between the stair door and the relay."
+    }
+   ],
+   "FightWords": {
+    "Id": "p17-channel",
+    "Intro": "Project Abyss comes up the service stair in a hurry: a lead in a grey coat, an operative, and a technician who goes straight for the relay and starts unscrewing its panel. The lead looks at the terminal, and at you. \"Whatever she is telling you,\" he says, \"she is not a person any more. Step away.\"",
+    "Win": "The lead puts his hands up last, and slowly, as if it costs him. \"You do not know what you are talking to,\" he says. \"Neither do we.\"",
+    "Objective": "Next to the relay, hold the channel: Tech DC 15, +10. ({holder_odds})",
+    "IntegrityLines": {
+     "70": "The channel reads 70. Her voice is there, under the hum, steady.",
+     "60": "The channel reads 60. Her words are coming through with gaps in them.",
+     "50": "The channel reads 50. She is repeating herself, to be sure some of it gets through.",
+     "40": "The channel reads 40. You can hear her, and you can hear something else, listening too.",
+     "30": "The channel reads 30. Static, and in it, very faint, her breathing.",
+     "20": "The channel reads 20. She says your names, one by one, as if counting who is still there."
+    },
+    "Hold": {
+     "Pass": "{name} gets both hands on the relay and the channel comes back up ten. Greta's voice steadies, mid-word.",
+     "Miss": "{name}'s hands are on the relay and the channel keeps sliding anyway."
+    },
+    "TechDown": "The technician goes down with the panel half off. The channel stops falling.",
+    "Failing": "The channel ends the fight at {integrity}. She is there, but only just, and every few words go into the static and do not come back.",
+    "Holding": "The channel ends the fight at {integrity}, and steady. On the terminal, a line of text: STILL HERE."
+   }
+  },
+  {
+   "Id": "p18",
+   "Title": "Part 18: What She Said",
+   "Time": "Day 3, evening",
+   "Look": "camp",
+   "Text": [
+    "The relay floor is quiet. The terminal is still on. Whatever was going to be said is being said now, or not at all."
+   ],
+   "Goal": "hear what she said, and see where it leaves you.",
+   "NoRoll": true,
+   "Cut": "cs15",
+   "LevelTo": 6,
+   "Level": "The crew reaches level 6.",
+   "Ending": {
+    "Held": "She gives you the codes one by one, slowly, the way you read a number out to someone who is writing it down.",
+    "HeldFlag": "riven-sky-way",
+    "Broken": "Three words through the static: \"the north stair\". Then nothing but the hum.",
+    "BrokenFlag": "riven-sky-hint",
+    "BrokenIf": [
+     "channel-broken",
+     "lost-p17-channel"
+    ]
+   },
+   "ClockLines": {
+    "Syndicate": [
+     "The Syndicate takes Riftflare Crossroads. By the next market day every stall in the Underveil is paying them, and the broker who smiled the whole time has a bigger table.",
+     "The Syndicate is still counting, in the Underveil. Riftflare Crossroads is not theirs. Not yet."
+    ],
+    "Splinter": [
+     "The Resistance splinters. Teodra's cell and the old guard stop talking to each other, and then start shooting. You hear it from both sides.",
+     "The Resistance holds together, for now, round a table in a basement, arguing about you."
+    ],
+    "Abyss": [
+     "GridCorp opens Vault 43. The quarantine fence comes down in the night and a lot of very clean trucks go in.",
+     "Project Abyss is a folder on a GridCorp desk, and the desk is waiting. Vault 43 is still shut."
+    ]
+   },
+   "Hook": [
+    "The light on the Iron Spire is on.",
+    "She is in there, and she does not know what she is.",
+    "The book's adventure ends here. The campaign begins at the north stair."
+   ],
+   "EndJournal": "Day three. We heard her. She is in the Iron Spire, and she does not know what she is.",
+   "CampButton": "Listen."
   }
  ],
  "Fights": {
@@ -463,7 +2008,730 @@
     }
    ],
    "_echoes_rule": "Gandor PX-05 (12-08, measured 600 seeds a line, research\\gandor_echoes_out.txt): Static ON (thick: smart 99 % won / 20 % dumped, naive 99 / 31). Phase OFF at P-1: with it, a crew that only fights wins 74 % on thick and 22 % on master. Phase is built (game.py) for later vaults."
+  },
+  "p4-brawl": {
+   "Title": "The plaza, three ways",
+   "Board": "plaza",
+   "MayRun": {
+    "Dc": 13,
+    "Skills": [
+     "Athletics",
+     "Stealth"
+    ],
+    "MissCost": [
+     1,
+     6,
+     0
+    ]
+   },
+   "Foes": [
+    {
+     "Name": "Syndicate enforcer",
+     "Rank": 1,
+     "Hp": 17,
+     "Ac": 12,
+     "Atk": 3,
+     "Dmg": [
+      0,
+      1,
+      6
+     ],
+     "Save": 1,
+     "Token": "enforcer"
+    },
+    {
+     "Name": "Syndicate enforcer",
+     "Rank": 1,
+     "Hp": 17,
+     "Ac": 12,
+     "Atk": 3,
+     "Dmg": [
+      0,
+      1,
+      6
+     ],
+     "Save": 1,
+     "Token": "enforcer"
+    },
+    {
+     "Name": "cell fighter",
+     "Rank": 1,
+     "Hp": 17,
+     "Ac": 12,
+     "Atk": 3,
+     "Dmg": [
+      0,
+      1,
+      6
+     ],
+     "Save": 1,
+     "Token": "cellfighter"
+    },
+    {
+     "Name": "cell fighter",
+     "Rank": 1,
+     "Hp": 17,
+     "Ac": 12,
+     "Atk": 3,
+     "Dmg": [
+      0,
+      1,
+      6
+     ],
+     "Save": 1,
+     "Token": "cellfighter"
+    }
+   ],
+   "_table": "P-2 table, Part 4 FEWER: two rank 1 enforcers and two rank 1 cell fighters; the crew may RUN (Athletics or Stealth DC 13 each; a miss costs 1d6)."
+  },
+  "p5-container": {
+   "Title": "The breach-locked container",
+   "Board": "pier",
+   "Cutscene": "cs6",
+   "Hazard": {
+    "Every": 2,
+    "Dc": 13,
+    "Save": "DEX",
+    "Dmg": [
+     2,
+     6,
+     0
+    ],
+    "Name": "Breach surge",
+    "Half": true,
+    "One": true,
+    "OneLine": "Breach surge runs along the pier edge. {name} is on it: a DC 13 DEX save."
+   },
+   "Foes": [
+    {
+     "Name": "Breach-Warped Operative",
+     "Rank": 4,
+     "Hp": 50,
+     "Ac": 13,
+     "Atk": 6,
+     "Dmg": [
+      0,
+      1,
+      13
+     ],
+     "Save": 1,
+     "Reach": 15,
+     "Unstable": true,
+     "Token": "operative",
+     "Kind": "warped"
+    },
+    {
+     "Name": "Syndicate enforcer",
+     "Rank": 0,
+     "Hp": 5,
+     "Ac": 12,
+     "Atk": 3,
+     "Dmg": [
+      0,
+      1,
+      3
+     ],
+     "Save": 1,
+     "Token": "enforcer"
+    },
+    {
+     "Name": "Syndicate enforcer",
+     "Rank": 0,
+     "Hp": 5,
+     "Ac": 12,
+     "Atk": 3,
+     "Dmg": [
+      0,
+      1,
+      3
+     ],
+     "Save": 1,
+     "Token": "enforcer"
+    }
+   ],
+   "Drops": {
+    "Item": "encrypted data keys",
+    "Open": {
+     "Skill": "Tech",
+     "Dc": 15,
+     "Flag": "knows-vault42"
+    }
+   },
+   "_table": "P-2 table, Part 5: rank 4 (HP 50, AC 13, +6, 13; Rift lash reach 15 ft; Unstable at half HP: the breach table, Ch 13); 2 enforcers rank 0. Low visibility beyond 30 ft. Hazard every SECOND round."
+  },
+  "p6-stalkers": {
+   "Title": "The Riftstalker ambush",
+   "Board": "tunnel",
+   "Objective": {
+    "Name": "the glitching stabilizer",
+    "Skill": "Tech",
+    "Dc": 15,
+    "Does": "the Riftstalkers lose Phase step AND Cold of the breach for 1 round"
+   },
+   "Foes": [
+    {
+     "Name": "Riftstalker",
+     "Rank": 2,
+     "Hp": 28,
+     "Ac": 12,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      8
+     ],
+     "Save": 1,
+     "Phase": true,
+     "Cold": true,
+     "Token": "riftstalker",
+     "Kind": "riftstalker",
+     "PhaseStep": true
+    },
+    {
+     "Name": "Riftstalker",
+     "Rank": 2,
+     "Hp": 28,
+     "Ac": 12,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      8
+     ],
+     "Save": 1,
+     "Phase": true,
+     "Cold": true,
+     "Token": "riftstalker",
+     "Kind": "riftstalker",
+     "PhaseStep": true
+    }
+   ],
+   "Joins": {
+    "If": "fewer",
+    "When": "end of round 1",
+    "Foe": {
+     "Name": "Syndicate enforcer",
+     "Rank": 1,
+     "Hp": 17,
+     "Ac": 12,
+     "Atk": 3,
+     "Dmg": [
+      0,
+      1,
+      6
+     ],
+     "Save": 1,
+     "Token": "enforcer"
+    },
+    "ScarredGuard": "with flag scarred-guard he IS this enforcer, whatever the roll (cutscene cs7)"
+   },
+   "_table": "P-2 table, Part 6, RULED FOR THE GAME: the stabilizer success also ends Cold of the breach; FEWER brings the enforcer at the END of round 1. Measure on the bot: someone down 35 % or less without him, 50 % or less with him; if missed, Phase step every other round."
+  },
+  "p7-gate": {
+   "Title": "The gate",
+   "Board": "gate",
+   "Turrets": {
+    "all": 0,
+    "allbutone": 0,
+    "half": 1,
+    "fewer": 2,
+    "Foe": {
+     "Name": "turret",
+     "Rank": 0,
+     "Hp": 5,
+     "Ac": 12,
+     "Atk": 3,
+     "Dmg": [
+      0,
+      1,
+      3
+     ],
+     "Save": 1,
+     "Ranged": true,
+     "Still": true,
+     "Token": "turret"
+    }
+   },
+   "Seal": {
+    "OpenWith": "sq-resistance",
+    "Need": 3,
+    "Dc": 15,
+    "Skills": [
+     "Vaultlore",
+     "Tech",
+     "Investigation"
+    ],
+    "Does": "the constructs lose their next turn",
+    "FailBefore": "wakes them at once"
+   },
+   "Foes": [
+    {
+     "Name": "Riftveil Construct",
+     "Rank": 3,
+     "Hp": 39,
+     "Ac": 13,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      10
+     ],
+     "Save": 1,
+     "Construct": true,
+     "Veil": true,
+     "Token": "construct",
+     "Kind": "construct"
+    },
+    {
+     "Name": "Riftveil Construct",
+     "Rank": 3,
+     "Hp": 39,
+     "Ac": 13,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      10
+     ],
+     "Save": 1,
+     "Construct": true,
+     "Veil": true,
+     "Token": "construct",
+     "Kind": "construct"
+    },
+    {
+     "Name": "Syndicate guard",
+     "Rank": 1,
+     "Hp": 17,
+     "Ac": 12,
+     "Atk": 3,
+     "Dmg": [
+      0,
+      1,
+      6
+     ],
+     "Save": 1,
+     "Token": "reinforcement"
+    }
+   ],
+   "Win": {
+    "flag": [
+     "vault42-open"
+    ]
+   },
+   "_table": "P-2 table, Part 7."
+  },
+  "p8-chamber": {
+   "Title": "The relic chamber",
+   "Board": "chamber",
+   "Cutscene": "cs8",
+   "Waves": [
+    [
+     {
+      "Name": "Breach Guardian",
+      "Rank": 3,
+      "Hp": 39,
+      "Ac": 13,
+      "Atk": 4,
+      "Dmg": [
+       0,
+       1,
+       10
+      ],
+      "Save": 1,
+      "Construct": true,
+      "Echo": true,
+      "Token": "guardian",
+      "Kind": "construct"
+     },
+     {
+      "Name": "Breach Guardian",
+      "Rank": 3,
+      "Hp": 39,
+      "Ac": 13,
+      "Atk": 4,
+      "Dmg": [
+       0,
+       1,
+       10
+      ],
+      "Save": 1,
+      "Construct": true,
+      "Echo": true,
+      "Token": "guardian",
+      "Kind": "construct"
+     },
+     {
+      "Name": "Breach Guardian",
+      "Rank": 1,
+      "Hp": 17,
+      "Ac": 12,
+      "Atk": 3,
+      "Dmg": [
+       0,
+       1,
+       6
+      ],
+      "Save": 1,
+      "Construct": true,
+      "Echo": true,
+      "Token": "guardian",
+      "Kind": "construct"
+     }
+    ],
+    [
+     {
+      "Name": "Breach Construct",
+      "Rank": 0,
+      "Hp": 5,
+      "Ac": 12,
+      "Atk": 3,
+      "Dmg": [
+       0,
+       1,
+       3
+      ],
+      "Save": 1,
+      "Construct": true,
+      "GlyphBound": true,
+      "Token": "shard",
+      "Kind": "construct"
+     },
+     {
+      "Name": "Breach Construct",
+      "Rank": 0,
+      "Hp": 5,
+      "Ac": 12,
+      "Atk": 3,
+      "Dmg": [
+       0,
+       1,
+       3
+      ],
+      "Save": 1,
+      "Construct": true,
+      "GlyphBound": true,
+      "Token": "shard",
+      "Kind": "construct"
+     },
+     {
+      "Name": "Breach Construct",
+      "Rank": 0,
+      "Hp": 5,
+      "Ac": 12,
+      "Atk": 3,
+      "Dmg": [
+       0,
+       1,
+       3
+      ],
+      "Save": 1,
+      "Construct": true,
+      "GlyphBound": true,
+      "Token": "shard",
+      "Kind": "construct"
+     },
+     {
+      "Name": "Breach Construct",
+      "Rank": 0,
+      "Hp": 5,
+      "Ac": 12,
+      "Atk": 3,
+      "Dmg": [
+       0,
+       1,
+       3
+      ],
+      "Save": 1,
+      "Construct": true,
+      "GlyphBound": true,
+      "Token": "shard",
+      "Kind": "construct"
+     }
+    ]
+   ],
+   "RelicReactions": "on first touch (book Ch 15)",
+   "_table": "P-2 table, Part 8: wave 1 then wave 2 at once; Echo modifiers on first bloodied (Ch 11)."
+  },
+  "p10-security": {
+   "Title": "GridCorp security",
+   "Board": "shafthead",
+   "Foes": [
+    {
+     "Name": "GridCorp security",
+     "Rank": 2,
+     "Hp": 28,
+     "Ac": 12,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      8
+     ],
+     "Save": 1,
+     "Token": "gcsecurity"
+    },
+    {
+     "Name": "GridCorp security",
+     "Rank": 2,
+     "Hp": 28,
+     "Ac": 12,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      8
+     ],
+     "Save": 1,
+     "Token": "gcsecurity"
+    },
+    {
+     "Name": "GridCorp security",
+     "Rank": 2,
+     "Hp": 28,
+     "Ac": 12,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      8
+     ],
+     "Save": 1,
+     "Token": "gcsecurity"
+    }
+   ],
+   "_table": "P-3 table, Part 10."
+  },
+  "p12-abyss": {
+   "Title": "The Abyss team",
+   "Board": "gallery",
+   "Foes": [
+    {
+     "Name": "Abyss operative",
+     "Rank": 3,
+     "Hp": 39,
+     "Ac": 13,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      10
+     ],
+     "Save": 1,
+     "Token": "abyssop"
+    },
+    {
+     "Name": "Abyss operative",
+     "Rank": 3,
+     "Hp": 39,
+     "Ac": 13,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      10
+     ],
+     "Save": 1,
+     "Token": "abyssop"
+    },
+    {
+     "Name": "Abyss technician",
+     "Rank": 1,
+     "Hp": 17,
+     "Ac": 12,
+     "Atk": 3,
+     "Dmg": [
+      0,
+      1,
+      6
+     ],
+     "Save": 1,
+     "Token": "abysstech",
+     "Technician": true
+    }
+   ],
+   "Hazard": {
+    "Every": 2,
+    "Dc": 13,
+    "Save": "DEX",
+    "Dmg": [
+     1,
+     6,
+     0
+    ],
+    "Name": "Breach tremor",
+    "Half": true
+   },
+   "Integrity": {
+    "Start": 70,
+    "Fewer": 60,
+    "Drop": 5,
+    "Hold": {
+     "Skill": "Tech",
+     "Dc": 15,
+     "Up": 10
+    },
+    "Fail": 40
+   },
+   "_table": "P-3 table, Part 12 (technician rank 1 by the game measure, PX-61).",
+   "Cutscene": "cs11"
+  },
+  "p16-listening": {
+   "Title": "The Listening Floor",
+   "Dive": true,
+   "Node": {
+    "Dc": 16,
+    "Need": 3,
+    "Skills": [
+     "Tech",
+     "Metasphere"
+    ]
+   },
+   "Hazard": {
+    "Every": 3,
+    "Dc": 14,
+    "Save": "DEX",
+    "Dmg": [
+     2,
+     6,
+     0
+    ],
+    "Name": "Spire countermeasure"
+   },
+   "Foes": [
+    {
+     "Name": "Spire echo",
+     "Rank": 3,
+     "Hp": 39,
+     "Ac": 13,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      10
+     ],
+     "Save": 2,
+     "Construct": true,
+     "Static": true,
+     "Phase": false,
+     "Token": "spireecho"
+    },
+    {
+     "Name": "Spire echo",
+     "Rank": 3,
+     "Hp": 39,
+     "Ac": 13,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      10
+     ],
+     "Save": 2,
+     "Construct": true,
+     "Static": true,
+     "Phase": false,
+     "Token": "spireecho"
+    },
+    {
+     "Name": "Spire echo",
+     "Rank": 2,
+     "Hp": 28,
+     "Ac": 12,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      8
+     ],
+     "Save": 2,
+     "Construct": true,
+     "Static": true,
+     "Phase": false,
+     "Token": "spireecho"
+    }
+   ],
+   "_table": "P-4 table, Part 16 (Gandor PX-70: 3,3,2, node need 3 at DC 16, the countermeasure every 3rd round).",
+   "WinWords": true
+  },
+  "p17-channel": {
+   "Title": "Hold the Channel",
+   "Hazard": {
+    "Every": 2,
+    "Dc": 14,
+    "Save": "DEX",
+    "Dmg": [
+     1,
+     8,
+     0
+    ],
+    "Name": "Breach tremor",
+    "Half": true
+   },
+   "Integrity": {
+    "Start": 70,
+    "Fewer": 60,
+    "Drop": 5,
+    "Hold": {
+     "Skill": "Tech",
+     "Dc": 15,
+     "Up": 10
+    },
+    "Fail": 40,
+    "FewerFlag": "lost-p16-listening",
+    "FailFlag": "channel-broken",
+    "Name": "THE CHANNEL"
+   },
+   "Foes": [
+    {
+     "Name": "Abyss lead",
+     "Rank": 4,
+     "Hp": 50,
+     "Ac": 13,
+     "Atk": 6,
+     "Dmg": [
+      0,
+      1,
+      13
+     ],
+     "Save": 3,
+     "Token": "abysslead"
+    },
+    {
+     "Name": "Abyss operative",
+     "Rank": 2,
+     "Hp": 28,
+     "Ac": 12,
+     "Atk": 4,
+     "Dmg": [
+      0,
+      1,
+      8
+     ],
+     "Save": 2,
+     "Token": "abyssop"
+    },
+    {
+     "Name": "Abyss technician",
+     "Rank": 1,
+     "Hp": 17,
+     "Ac": 12,
+     "Atk": 3,
+     "Dmg": [
+      0,
+      1,
+      6
+     ],
+     "Save": 1,
+     "Token": "abysstech",
+     "Technician": true
+    }
+   ],
+   "_table": "P-4 table, Part 17 (Gandor PX-70: 4,3,2; PX-71 whole-game measure: operative RANK 2, technician RANK 1; the tremor; the channel at 70, 60 after a lost dive)."
   }
  },
- "_px21": "PX-21 (Gandor 2026-12-08): Results[band].ByApproach from story\\P-1_band-lines-by-approach_v1.md; Text stays as the fallback. Part 2 Loud has its own line."
+ "_px21": "PX-21 (Gandor 2026-12-08): Results[band].ByApproach from story\\P-1_band-lines-by-approach_v1.md; Text stays as the fallback. Part 2 Loud has its own line.",
+ "_px43": "Dexter PX-43 (staged): P-2 first sitting (Parts 4, Intermission, 5, 6) appended from p2-stage\\parts_p2.json.",
+ "_px52": "PX-52 (Gandor desk 12-09): P-2's second sitting, Parts 7-9, appended from p2-stage\\parts_p2.json (Dexter's make_p2_data.py: Gandor's table + Shakespeare's words).",
+ "_px61": "PX-61 (Gandor desk 12-09): P-3, Parts 10-13 (story\\P-3_parts-10-on_table.md); the words are Gandor's STAND-INS for Shakespeare (PX-62)."
 }

@@ -1,0 +1,615 @@
+{
+ "_about": "SSGMS words as data (Shakespeare, SS-09, 2026-12-08). MasterSays[boss] = [IN, TERMS, HALF, LAST], keyed by the Map Forge BOSS string exactly; a line in [square brackets] is what a beast DOES. Names: places FRONT+BACK by land, people FIRST + a byname by land, inns in two shapes, the street SAY for each FACT_B. Tracker: news lines in three registers. The Forge and Tracker read none of this yet: Doc or NetRunner wires it. check_ssgms_words.py checks it.",
+ "MasterSays": {
+  "an ogre who has learned to count": [
+   "Seven of you. No. Five. Ogre counts twice. Five.",
+   "Ogre likes a deal. You give ogre all your shinies and ogre counts to ten before ogre eats you. That is a good deal. Ogre worked it out.",
+   "Ogre is losing count.",
+   "Ogre got to nine."
+  ],
+  "a hobgoblin captain with a plan and a map": [
+   "You are on my map. You were on it before you came through the door. Sit down, or be sat.",
+   "Terms are for the side that is losing. Show me which side that is and I will listen.",
+   "Second line, fall back. That was always the plan.",
+   "The map was right. I read it wrong."
+  ],
+  "a bugbear chief and her two sons": [
+   "Boys. Visitors. Remember what I told you about visitors.",
+   "Leave my sons breathing and you may leave the same way. That is my whole offer and I will not make it twice.",
+   "Get behind me. Both of you. Now.",
+   "They are only boys. Let them go. Let them go and I will stop."
+  ],
+  "a wight who was the steward": [
+   "You are late. The lord has been waiting forty years. So have I.",
+   "I opened the gate once for a price. Name yours.",
+   "I kept the keys. I kept the books. I kept the dead. I will keep you.",
+   "Tell them the steward is sorry. Tell them I did it for the money, and the money is gone."
+  ],
+  "a ghoul that remembers its name": [
+   "Do not say it. I know what I am. Do not say my name.",
+   "Tell me my name and you may have the thing you came for. I have forgotten it twice this week.",
+   "Hungry. Always hungry. I was a baker. Did you know that.",
+   "Say it now. Please. Say my name."
+  ],
+  "a restless knight who will not put down the banner": [
+   "Stand and declare. Friend of the keep, or foe of it.",
+   "I will yield to no one who has not carried a banner. Have you. Show me your colours.",
+   "The banner does not fall. I have fallen eleven times. The banner does not fall.",
+   "Take it. Carry it somewhere it is still wanted."
+  ],
+  "a merrow matriarch": [
+   "Dry feet in my house. Someone has not been taught their manners.",
+   "The tide owes me. You may pay its debt instead. One of you stays.",
+   "Into the water, children. Take them down with you.",
+   "Throw me back. Throw me back and the sea forgets you were here."
+  ],
+  "a sea hag who keeps the tide tables": [
+   "Low water at the ninth bell. You came at the eighth. Clever. Or lucky.",
+   "I will sell you the hour of the next high tide. You will want it, on your way out.",
+   "The water is coming in. I wrote it down. It is coming in early.",
+   "The tables are under the third stone. Read them right, or drown reading."
+  ],
+  "a giant octopus in the flooded nave": [
+   "[The water in the nave goes still. Then every candle stub along the walls moves at once.]",
+   "[It holds out the thing the party came for, in one arm, at the full reach of the arm. The other seven wait.]",
+   "[Ink. The whole nave goes black, and something heavy moves toward the deep end.]",
+   "[It lets go of everything it is holding, all at once, and is gone down the stair under the water.]"
+  ],
+  "an apprentice who finished the spell": [
+   "Do not touch anything. Especially do not touch me. I am not sure what I am now.",
+   "I can undo it. I think I can undo it. I need the master notes, and the master is in the jar.",
+   "It is not supposed to do that. Write that down. It is not supposed to do that.",
+   "Tell the college I passed."
+  ],
+  "a bound elemental with one order left": [
+   "GUARD. THE. DOOR.",
+   "ORDER: GUARD THE DOOR. YOU ARE NOT THE DOOR. YOU MAY PASS IF YOU ARE THE DOOR.",
+   "DOOR. DOOR. DOOR.",
+   "ORDER COMPLETE. NEW ORDER."
+  ],
+  "a mimic the size of a wardrobe, and its young": [
+   "Do come in. Hang your coat up.",
+   "Leave the little ones. Take anything else. Take the chest in the corner. It is a real chest. Mostly.",
+   "Children, be furniture. Be very good furniture.",
+   "I was a good wardrobe."
+  ],
+  "a bandit captain with a noble's ring": [
+   "My lords and ladies. Welcome to my estate.",
+   "Everyone in this room has a price. I wear mine on my hand. Name yours and we will see whose is bigger.",
+   "Lads. The back way. Now.",
+   "The ring is real. So was the man. You can give it back to his family or keep it, I will not be in a position to care."
+  ],
+  "a deserter sergeant and a trained cave bear": [
+   "Easy. Easy, girl. They are not the ones we are waiting for.",
+   "I ran from a war. I will run from you too, if you let me take the bear.",
+   "Go on, girl. Go on. Get them.",
+   "Do not hurt her. She only does what I taught her."
+  ],
+  "a smuggler queen who knows everyone's price": [
+   "I know your price. I have known it since the inn. Sit down and I will tell you what it is.",
+   "I can make you rich or make you gone. Both are quick. Pick one before the candle does.",
+   "Someone sold me. I will find out who, and I will find out what I was worth.",
+   "Ask the reeve who he owes. Ask him in front of people."
+  ],
+  "a giant spider brood-mother": [
+   "[Every web in the room hums at once. Something the size of a cart rises off the ceiling and does not hurry.]",
+   "[She pulls a wrapped shape out of the web and lowers it to the floor, slowly, toward the party. It is alive. It is the trade.]",
+   "[The egg sacs on the far wall begin to split.]",
+   "[She drags herself to the sacs and covers them with her body, and stays there.]"
+  ],
+  "a tunnel creeper grown too big for its tunnel": [
+   "[Something wedged in the far tunnel mouth works itself free, a joint at a time, with a sound like a cart backing up.]",
+   "[It stops. It is stuck again, half out. The thing the party wants is in the tunnel behind it.]",
+   "[It throws its weight backward and the roof of the tunnel comes down on part of it.]",
+   "[It goes still in the tunnel mouth. Nothing behind it can get out now, and nothing can get in.]"
+  ],
+  "a rat king, forty rats in one": [
+   "[Forty tails, knotted. Eighty eyes. It squeals in one voice, and the walls answer.]",
+   "[It pushes something shiny out from the middle of the knot with its noses: a coin, a ring, a key. It wants the party to take it and go.]",
+   "[Rats break off the knot and run in every direction, and the knot is smaller and faster.]",
+   "[The knot comes apart. Forty rats go forty ways and the room is empty.]"
+  ],
+  "a salamander at the heart of the forge": [
+   "[The fire in the great hearth stands up, and has a face, and the face is looking at the door.]",
+   "[It holds the thing the party wants out of the coals in one burning hand. Water would make it let go. It knows they know.]",
+   "[The forge roars. Every lamp in the place flares. The heat comes in like a wall.]",
+   "[It sinks back into the coals and the coals go grey, and the forge, for the first time in years, is cold.]"
+  ],
+  "a hell hound pack-leader": [
+   "[It does not bark. It lies across the far door like a dog by a hearth and watches the party with both eyes and its breath.]",
+   "[It stands, steps off the door, and sits again to one side of it. Leave by that door, and it lets them.]",
+   "[It howls once, and the howl is answered from below.]",
+   "[It goes down with its jaws still closed on whatever it last bit.]"
+  ],
+  "a cult smith who has stopped needing the bellows": [
+   "Stand by the anvil where I can see you. My hands are busy.",
+   "What I am making does not need you. Go, and it will not know you came.",
+   "Not yet. It is not finished. Not yet.",
+   "Quench it. Whatever happens, quench it before it cools."
+  ],
+  "a yeti that guards the high table": [
+   "[It is sitting at the high table in the chief chair, with a cup it cannot hold, and it stands up very slowly.]",
+   "[It puts one huge hand flat on the table and pushes a dish across toward the party. On the dish: the thing they want. It wants the chair.]",
+   "[It roars and the frost on every beam comes down like snow indoors.]",
+   "[It goes back to the chair, and sits, and does not get up.]"
+  ],
+  "a winter wolf and its pack": [
+   "Strangers. Cold strangers. Good.",
+   "The pack is hungry. Leave one horse at the door and we will call it a toll.",
+   "Pack. Scatter. Come at them from the dark side.",
+   "Run, pack. Run north. Do not stop for me."
+  ],
+  "a white dragon wyrmling on a hoard of frozen cups": [
+   "Mine. All of it. Every cup. I counted them.",
+   "You may have ONE cup. A small one. Not that one. Not that one either.",
+   "You are breaking my cups. You are BREAKING my CUPS.",
+   "I will be bigger next time. I will be much bigger and I will remember you."
+  ]
+ },
+ "MasterKind": {
+  "an ogre who has learned to count": "Monstrous",
+  "a hobgoblin captain with a plan and a map": "Monstrous",
+  "a bugbear chief and her two sons": "Monstrous",
+  "a wight who was the steward": "Undead",
+  "a ghoul that remembers its name": "Undead",
+  "a restless knight who will not put down the banner": "Undead",
+  "a merrow matriarch": "Aquatic",
+  "a sea hag who keeps the tide tables": "Aquatic",
+  "a giant octopus in the flooded nave": "Aquatic",
+  "an apprentice who finished the spell": "Arcane",
+  "a bound elemental with one order left": "Arcane",
+  "a mimic the size of a wardrobe, and its young": "Arcane",
+  "a bandit captain with a noble's ring": "None",
+  "a deserter sergeant and a trained cave bear": "None",
+  "a smuggler queen who knows everyone's price": "None",
+  "a giant spider brood-mother": "Vermin",
+  "a tunnel creeper grown too big for its tunnel": "Vermin",
+  "a rat king, forty rats in one": "Vermin",
+  "a salamander at the heart of the forge": "Fire",
+  "a hell hound pack-leader": "Fire",
+  "a cult smith who has stopped needing the bellows": "Fire",
+  "a yeti that guards the high table": "Cold",
+  "a winter wolf and its pack": "Cold",
+  "a white dragon wyrmling on a hoard of frozen cups": "Cold"
+ },
+ "Names": {
+  "PlaceByLand": {
+   "river": {
+    "Front": [
+     "Ash",
+     "Wil",
+     "Ford",
+     "Mill",
+     "Eel",
+     "Reed",
+     "Lock",
+     "Bar",
+     "Wade",
+     "Sal"
+    ],
+    "Back": [
+     "ford",
+     "wick",
+     "bridge",
+     "mouth",
+     "holm",
+     "lade",
+     "weir",
+     "ey",
+     "ing",
+     "staithe"
+    ]
+   },
+   "moor": {
+    "Front": [
+     "Black",
+     "Hag",
+     "Crow",
+     "Grey",
+     "Peat",
+     "Heath",
+     "Lyn",
+     "Cold",
+     "Stan",
+     "Ling"
+    ],
+    "Back": [
+     "moor",
+     "tor",
+     "cairn",
+     "howe",
+     "fell",
+     "scar",
+     "edge",
+     "beck",
+     "rigg",
+     "stone"
+    ]
+   },
+   "coast": {
+    "Front": [
+     "Salt",
+     "Gull",
+     "Brine",
+     "Sker",
+     "Hythe",
+     "Tarn",
+     "Wrack",
+     "Pen",
+     "Sand",
+     "Cockle"
+    ],
+    "Back": [
+     "haven",
+     "port",
+     "strand",
+     "ness",
+     "wick",
+     "cove",
+     "sands",
+     "quay",
+     "head",
+     "hithe"
+    ]
+   },
+   "hill": {
+    "Front": [
+     "High",
+     "Crag",
+     "Ben",
+     "Ard",
+     "Knock",
+     "Brae",
+     "Dun",
+     "Craig",
+     "Glen",
+     "Strath"
+    ],
+    "Back": [
+     "law",
+     "brae",
+     "more",
+     "hope",
+     "shiel",
+     "dun",
+     "crag",
+     "cleugh",
+     "side",
+     "knowe"
+    ]
+   },
+   "wood": {
+    "Front": [
+     "Oak",
+     "Holly",
+     "Hazel",
+     "Elder",
+     "Thorn",
+     "Birk",
+     "Rowan",
+     "Lind",
+     "Ash",
+     "Yew"
+    ],
+    "Back": [
+     "hurst",
+     "den",
+     "holt",
+     "shaw",
+     "ley",
+     "grove",
+     "field",
+     "wood",
+     "dean",
+     "hay"
+    ]
+   },
+   "north": {
+    "Front": [
+     "Frost",
+     "Ice",
+     "Wolf",
+     "Rime",
+     "Snow",
+     "Hrim",
+     "Skar",
+     "Vik",
+     "Tor",
+     "Bjorn"
+    ],
+    "Back": [
+     "heim",
+     "gard",
+     "vik",
+     "by",
+     "thorp",
+     "dal",
+     "fjall",
+     "hof",
+     "nes",
+     "stad"
+    ]
+   }
+  },
+  "First": [
+   "Alys",
+   "Gorman",
+   "Cass",
+   "Dov",
+   "Wilmot",
+   "Fenn",
+   "Gilda",
+   "Hob",
+   "Roswith",
+   "Tamar",
+   "Kit",
+   "Lark",
+   "Mabry",
+   "Ned",
+   "Orla",
+   "Piers",
+   "Rhoswen",
+   "Linnet",
+   "Tam",
+   "Brisa",
+   "Dunya",
+   "Yarrow",
+   "Agnes",
+   "Bevis",
+   "Clem",
+   "Dilys",
+   "Emmet",
+   "Freya",
+   "Gwil",
+   "Merrit",
+   "Isolde",
+   "Jem",
+   "Kenna",
+   "Lew",
+   "Gisla",
+   "Nell",
+   "Albin",
+   "Perrin",
+   "Rook",
+   "Sabeth",
+   "Tilda",
+   "Ulf",
+   "Vanna",
+   "Wynn",
+   "Aled",
+   "Fulke",
+   "Corra",
+   "Dafydd",
+   "Elin",
+   "Ffion",
+   "Gethin",
+   "Eldon",
+   "Ianto",
+   "Lowen",
+   "Meryn",
+   "Sigrun",
+   "Owain",
+   "Tova",
+   "Rhun",
+   "Rosel"
+  ],
+  "BynameByLand": {
+   "river": [
+    "Ferry",
+    "Miller",
+    "Weir",
+    "Netmaker",
+    "Rushlight",
+    "Eeler",
+    "Bargeman",
+    "Lockward",
+    "Wader",
+    "Fordham",
+    "Reedcutter",
+    "Tanner"
+   ],
+   "moor": [
+    "Peatcutter",
+    "Crowe",
+    "Heathman",
+    "Shepherd",
+    "Stonewall",
+    "Cairns",
+    "Becket",
+    "Fellwalker",
+    "Drover",
+    "Ling",
+    "Moorcock",
+    "Ploughwright"
+   ],
+   "coast": [
+    "Salter",
+    "Netley",
+    "Gull",
+    "Tidewell",
+    "Strand",
+    "Hooker",
+    "Rope",
+    "Cockler",
+    "Wrecker",
+    "Pilot",
+    "Saltmarsh",
+    "Kelp"
+   ],
+   "hill": [
+    "Crag",
+    "Braeside",
+    "Cleugh",
+    "Knowe",
+    "Heugh",
+    "Shiel",
+    "Lawman",
+    "Glenning",
+    "Hope",
+    "Dykes",
+    "Rigg",
+    "Cairnie"
+   ],
+   "wood": [
+    "Woodward",
+    "Hazelton",
+    "Coppice",
+    "Charcoal",
+    "Fletcher",
+    "Bowyer",
+    "Holt",
+    "Forester",
+    "Thatcher",
+    "Ley",
+    "Barker",
+    "Sawyer"
+   ],
+   "north": [
+    "Frostbeard",
+    "Ironside",
+    "Wolfson",
+    "Skaldi",
+    "Rimehand",
+    "Ulfsdottir",
+    "Hrafn",
+    "Snowmane",
+    "Bearson",
+    "Ketil",
+    "Vikar",
+    "Thorsdottir"
+   ]
+  },
+  "InnA": [
+   "Anchor",
+   "Barrel",
+   "Bell",
+   "Boot",
+   "Candle",
+   "Crook",
+   "Drum",
+   "Fiddle",
+   "Gate",
+   "Kettle",
+   "Ladder",
+   "Lamp",
+   "Plough",
+   "Rope",
+   "Spoon",
+   "Wheel",
+   "Shuttle",
+   "Thimble",
+   "Ploughwright",
+   "Lantern"
+  ],
+  "InnB": {
+   "Adj": [
+    "Drowsy",
+    "Lame",
+    "Patient",
+    "Red",
+    "Seventh",
+    "Lucky",
+    "Speckled",
+    "Honest",
+    "Wandering",
+    "Three-legged",
+    "Sleeping",
+    "Grateful"
+   ],
+   "Beast": [
+    "Ox",
+    "Heron",
+    "Badger",
+    "Goose",
+    "Hart",
+    "Hound",
+    "Boar",
+    "Owl",
+    "Cockerel",
+    "Ewe",
+    "Pike",
+    "Mare"
+   ]
+  },
+  "Say": {
+   "Company": "the Company men",
+   "Brotherhood": "the brothers",
+   "Compact": "the Compact",
+   "Hand": "the Hand",
+   "League": "the League",
+   "Court": "the Court",
+   "Wardens": "the Wardens",
+   "Guild": "the guildsmen"
+  },
+  "Rules": [
+   "Never the same BACK twice in one map.",
+   "One name in three takes \"of <a place on this map>\" instead of a byname.",
+   "Leaders of powers: FIRST + \"the\" + a word from the power (Gisla the Lantern).",
+   "Inns: shape A (\"The X and Y\") or B (\"The ADJ BEAST\"), fifty-fifty, no word twice in a town.",
+   "Kettle (a Starfall port) only inside an inn name, never alone.",
+   "Say: once in three, colour it with the FACT_A word (the Grey brothers)."
+  ]
+ },
+ "Tracker": {
+  "_about": "Campaign Tracker news in three registers (the DM picks Plain, Crier or Tavern). Tokens: %T town, %F power, %G the power it was taken from, %S the street SAY of %F, %P person, %R role, %O town left, %N town bound for, %H shop, %W why, %X the trouble place, %FROM the town the word comes from, %UPDOWN rise or fall. The place is the subject (\"Toraewick falls to the Old Wardens\") so it reads for singular and plural powers.",
+  "Take": {
+   "Plain": [
+    "%T falls to %F, taken from %G. Prices there %UPDOWN a quarter for a fortnight."
+   ],
+   "Crier": [
+    "Hear this. %T is under %F as of this morning. %G is gone from the walls. Mind your purses, prices will %UPDOWN.",
+    "News from %T. New flags on the gate, %F flags. Bring your coin, the market will be strange for a fortnight."
+   ],
+   "Tavern": [
+    "Did you hear. %S have %T now. %G sold it to them, you mark my words.",
+    "%T, gone to %S. Never had a chance. Prices up, if you want to know who pays for it."
+   ],
+   "TavernPricesDown": "%T, gone to %S. Never had a chance. Prices down, for once. Somebody wants friends."
+  },
+  "ThrownBack": {
+   "Plain": [
+    "%F reaches for %T and is thrown back by %G."
+   ],
+   "Crier": [
+    "Hear this. %F marched on %T and marched home again. %G hold the gate."
+   ],
+   "Tavern": [
+    "%S tried for %T. Came back lighter. Drink to %G, it is their round."
+   ]
+  },
+  "PersonMoves": {
+   "Plain": [
+    "%P, %R, leaves %O for %N."
+   ],
+   "Crier": [
+    "Seen on the road: %P, the %R from %O, bound for %N with a full pack."
+   ],
+   "Tavern": [
+    "%P has left %O. Everyone knows why. Nobody will say it before the %R is out of earshot."
+   ],
+   "InTownTonight": " %P is in %N tonight, at the inn."
+  },
+  "ShopPrices": {
+   "Up": "%H in %T: prices up a quarter this week. %W.",
+   "Down": "%H in %T: selling cheap this week. %W.",
+   "WhyUp": [
+    "The carts from the coast are three days late",
+    "%S are buying everything with a handle",
+    "The bridge toll doubled and the bridge-keeper will not say who told him to"
+   ],
+   "WhyDown": [
+    "The cellar is full and the owner is not",
+    "A debt falls due on the quarter day",
+    "A rival opened across the street and the owner has something to prove"
+   ]
+  },
+  "Trouble": {
+   "2": "Word from %FROM: the trouble at %X is getting worse. Nobody will take the short road now.",
+   "3": "They talk about %X openly in %T now. Doors are barred at dusk.",
+   "3Rumour": "Everyone in %T is talking about %X now. Nobody goes out that way after dark.",
+   "4": "Word from %FROM: %X is a week from breaking. The reeve has sent to the next town for help, and nobody from the next town has come.",
+   "5": "What was in %X has come out. %FROM pays for it. This cannot be undone.",
+   "5Crier": "Hear this. %X is open and what was in it is out. Shut your doors. Shut them now."
+  }
+ }
+}

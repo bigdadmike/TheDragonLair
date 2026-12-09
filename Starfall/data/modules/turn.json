@@ -19,7 +19,7 @@
       "Skill": "Pilot",
       "Dc": 15,
       "Pass": "turn-1b",
-      "Fail": "turn-2",
+      "Fail": "turn-1c",
       "What": "between her guns and the station"
      }
     },
@@ -190,13 +190,24 @@
      "Do": {
       "flag": "met-tresham",
       "say": [
-       "The Wake's captain is Commander Edwin Tresham. (His offer is the next piece to build.)"
+       "The Wake's captain is Commander Edwin Tresham. He buys you a drink, says nothing at all about the Unpaid, and tells you, as you leave, that he will find you."
       ]
      }
     },
     {
      "Text": "Go back to the ship.",
      "Goto": "end"
+    }
+   ]
+  },
+  "turn-1c": {
+   "Text": [
+    "You are too slow. The Resolute's guns track past you to the station, and stay there. Your little ship is not in the sum at all."
+   ],
+   "Choices": [
+    {
+     "Text": "On.",
+     "Goto": "turn-2"
     }
    ]
   }

@@ -105,10 +105,10 @@ class Carriers(unittest.TestCase):
         for p in held:
             self.assertTrue(city.behind(st['City'], p))
 
-    def test_the_gate_is_a_place_not_yet(self):
+    def test_the_gate_is_a_place(self):                  # AH-07 step d (NetRunner 12-09): it crosses now (test_ah07_gate); was 'not yet'
         from altered import city
         d = {'Name': 'Glass Grid', 'Power': 'the Transit Authority', 'Mood': 'booming'}
-        self.assertIn('not yet', city.arrive(d))
+        self.assertIn('ticket window for the Line', city.arrive(d))
         d['Power'] = 'the Dock Unions'
         self.assertNotIn('Gate', city.arrive(d))
 

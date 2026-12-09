@@ -18,6 +18,7 @@ textarea{resize:vertical}
 button{background:var(--red);color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer}
 body.dark button{color:#17120d}
 button.alt{background:var(--in);color:var(--ink);border:1px solid var(--line)}
+body.dark button.alt{color:var(--ink)}/* SS-70 (Dexter): the light buttons were dark-on-dark in the dark theme */
 button.sm{padding:4px 9px;font-size:13px}
 #top{position:sticky;top:0;z-index:10;background:#2b1d12;color:#f3e9d2;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 2px 6px #0006}
 #top h1{font-size:18px}
@@ -42,6 +43,7 @@ main{max-width:1240px;margin:0 auto;padding:12px 14px 54px}
 body.dark .pk-chip.on{color:#17120d}
 pre{white-space:pre-wrap;margin:4px 0 0;font:13px/1.45 Georgia,'Times New Roman',serif}
 .step-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+@media(min-width:700px){.step-bar{position:sticky;top:var(--cf-top,52px);z-index:9;background:var(--bg);padding:6px 0}}/* SS-70 (Dexter): on a wide screen the pills stay in reach as you scroll; a phone keeps its screen */
 .step-pill{padding:5px 10px;border-radius:16px;border:1px solid var(--line);background:var(--in);font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .step-pill.active{background:var(--red);color:#fff;border-color:var(--red);font-weight:bold}
 .step-pill.done{border-color:var(--ok);color:var(--ok);font-weight:bold}
@@ -347,6 +349,9 @@ CF_STATE.step = CF_STATE.step || 1;
 /* SS-51 (Shakespeare 12-08): the four step pills were buttons that did nothing. A click now takes you to that part of the
    sheet (its first box, focused) and marks that step active. */
 var CF_STEP_TARGET = {1: 'cf-species', 2: 'cf-cls', 3: 'cf-scoremode', 4: 'cf-compname'};
+/* SS-70 (Dexter 12-09): the step bar sits just under the sticky title bar, so the pills stay in reach as you scroll down the sheet. */
+function cfStickTop(){ var t = document.getElementById('top'); if(t) document.documentElement.style.setProperty('--cf-top', t.offsetHeight + 'px'); }
+window.addEventListener('resize', cfStickTop); window.addEventListener('load', cfStickTop); setTimeout(cfStickTop, 0);
 document.addEventListener('click', function(e){
   var b = e.target.closest && e.target.closest('.step-pill[data-step]');
   if(!b) return;

@@ -6784,21 +6784,48 @@
    "Choices": [
     {
      "Text": "I speak to Dovrenn.",
-     "Goto": "north-mid-dovrenn"
+     "Goto": "north-mid-dovrenn",
+     "If": {
+      "noflag": "seen:north:north-mid-dovrenn"
+     }
     },
     {
      "Text": "I sit by Osk.",
-     "Goto": "north-mid-osk"
+     "Goto": "north-mid-osk",
+     "If": {
+      "noflag": "seen:north:north-mid-osk"
+     }
     },
     {
      "Text": "I look in on Nessa.",
-     "Goto": "north-mid-nessa"
+     "Goto": "north-mid-nessa",
+     "If": {
+      "noflag": "seen:north:north-mid-nessa"
+     }
     },
     {
      "Text": "I have words for Vesper.",
-     "Goto": "north-mid-vesper"
+     "Goto": "north-mid-vesper",
+     "If": {
+      "noflag": "seen:north:north-mid-vesper"
+     }
+    },
+    {
+     "Text": "\"We have talked enough. North, to the red ring.\"",
+     "Goto": "north-mid-plan",
+     "Do": {
+      "quest": {
+       "north-mid": "open"
+      }
+     }
     }
-   ]
+   ],
+   "Done": {
+    "Flag": "seen:north:north-mid-camp",
+    "Text": [
+     "The kitchen is quieter now. The red ring on the map has not moved, and nobody has stopped looking at it."
+    ]
+   }
   },
   "north-mid-dovrenn": {
    "Text": [
@@ -6807,7 +6834,7 @@
    "Choices": [
     {
      "Text": "I'll go. What do I need to know?",
-     "Goto": "north-mid-plan",
+     "Goto": "north-mid-camp",
      "Do": {
       "quest": {
        "north-mid": "open"
@@ -6819,7 +6846,7 @@
      "If": {
       "role": "warden"
      },
-     "Goto": "north-mid-plan",
+     "Goto": "north-mid-camp",
      "Do": {
       "quest": {
        "north-mid": "open"
@@ -6836,7 +6863,7 @@
    "Choices": [
     {
      "Text": "Then show me.",
-     "Goto": "north-mid-plan",
+     "Goto": "north-mid-camp",
      "Do": {
       "xp": 25
      }
@@ -6846,7 +6873,7 @@
      "If": {
       "flag": "north-osk-trusted"
      },
-     "Goto": "north-mid-plan",
+     "Goto": "north-mid-camp",
      "Do": {
       "xp": 50,
       "give": {
@@ -6859,7 +6886,7 @@
      "If": {
       "flag": "north-osk-doubted"
      },
-     "Goto": "north-mid-plan",
+     "Goto": "north-mid-camp",
      "Do": {
       "xp": 25
      }
@@ -6873,7 +6900,7 @@
    "Choices": [
     {
      "Text": "I promise. And I'll bring you something back.",
-     "Goto": "north-mid-plan",
+     "Goto": "north-mid-camp",
      "Do": {
       "xp": 25,
       "rep": {
@@ -6883,7 +6910,7 @@
     },
     {
      "Text": "I'll find out what it is.",
-     "Goto": "north-mid-plan",
+     "Goto": "north-mid-camp",
      "Do": {
       "xp": 25
      }
@@ -6893,7 +6920,7 @@
      "If": {
       "role": "speaker"
      },
-     "Goto": "north-mid-plan",
+     "Goto": "north-mid-camp",
      "Do": {
       "xp": 50
      }
@@ -6910,8 +6937,8 @@
      "Check": {
       "Skill": "Persuade",
       "Dc": 12,
-      "Pass": "north-mid-plan",
-      "Fail": "north-mid-plan",
+      "Pass": "north-mid-camp",
+      "Fail": "north-mid-camp",
       "What": "half of the salvage. Not a crumb",
       "PassDo": {
        "flag": [
@@ -6933,7 +6960,7 @@
      "If": {
       "flag": "north-vesper-owes"
      },
-     "Goto": "north-mid-plan",
+     "Goto": "north-mid-camp",
      "Do": {
       "flag": [
        "north-vesper-along"
@@ -6945,7 +6972,7 @@
     },
     {
      "Text": "No. Stay here and sulk.",
-     "Goto": "north-mid-plan"
+     "Goto": "north-mid-camp"
     }
    ]
   },

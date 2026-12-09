@@ -53,6 +53,10 @@ PAL = {
     'marsh': [(58, 84, 64), (50, 76, 70), (66, 92, 60)],
 }
 INK, GOLD, DIM, BG = (226, 220, 204), (240, 196, 96), (150, 146, 136), (18, 16, 22)
+CRYPT_TOP = "###.###"                                          # Dexter NL-98: K18, Coldbrook's undercroft (the stair in the top wall)
+ARREARS_TOP = "#.#X#.#"                                        # Dexter NL-93: K17, the House of Arrears (the black door X in the far wall)
+DECK_TOP = "~#####~"                                           # Dexter NL-83: K16 s4, the deck of the Patience (sea both sides)
+UNDERCROFT_TOP = "#######"                                     # Dexter NL-75: K14 s3, the undercroft (7 wide, 6 deep)
 WEIR_ROWS = ["~~~~~~~", "~E~~~E~", "~.....~", "~.###.~", "P.....~", "P~~~~E~", "~~~~~~~"]   # Dexter NL-42: K12 s3, the drowned weir
 
 
@@ -381,6 +385,7 @@ NPC_LOOKS = {'oswin': dict(Build='slim', Skin='fair', Hair='white', HairCut='lon
              'ninth': dict(Build='small', Skin='fair', Hair='red', HairCut='short', Armor='clothes', Color='gold', Cloak='none', Weapon='none'),
              'fence': dict(Build='slim', Skin='grey', Hair='grey', HairCut='short', Armor='clothes', Color='grey', Cloak='none', Weapon='none')}
 PLAIN = dict(Build='slim', Skin='tan', Hair='brown', HairCut='short', Armor='clothes', Color='grey', Cloak='none', Weapon='none')
+CLERK = dict(Build='slim', Skin='fair', Hair='black', HairCut='short', Armor='robe', Color='black', Cloak='none', Weapon='staff')   # Dexter NL-77 (Shakespeare 12:03): the Receivers' clerks are LIVING: black robes, a pole, a candle; not the owed dead's pale
 
 
 def hero_look(h):
@@ -908,6 +913,10 @@ class View(object):
         W_TEXT = W - pw - 12
         scr.blit(self.small.render('Level %d   %s%s' % (w.party[0]['Level'], dict((k, n) for k, n, _ in looks.STYLES).get(w.style, ''),
                                    '   your own dice' if w.own_dice else ''), True, DIM), (12, top + 36))
+        cnt = w.count_line() if hasattr(w, 'count_line') else ''          # NL-71 (K15 s3): the count, on screen from chapter 5 for good
+        if cnt:
+            cf = self.small
+            scr.blit(cf.render(cnt.replace('THE COUNT: ', ''), True, GOLD), (W - pw - 12 - cf.size(cnt.replace('THE COUNT: ', ''))[0], top + 36))
         y = top + 58
         if w.talking:
             words = '  '.join(w.known_words())
@@ -988,14 +997,36 @@ class View(object):
         cs = 76
         ox, oy = (W - cs * 7) // 2, 30
         weir = (not f.lamp and [str(r) for r in f.rows] == WEIR_ROWS)   # Dexter NL-42: chapter 2's drowned weir is a painted 7x7 board
-        board = self.board_picture('weir-board.png') if weir else (self.board_picture('cellar-board.png') if (not f.lamp and len(f.rows) == 5) else None)
-        inset = bool(board) and not weir
+        clerks = bool(getattr(f, 'flicker', False))                  # Dexter NL-65: chapter 3's clerk's road, the half-wrapped lamp
+        under = (not f.lamp and len(f.rows) == 6 and str(f.rows[0]) == UNDERCROFT_TOP)   # Dexter NL-75: chapter 4's undercroft
+        if clerks:
+            board = self.board_picture('clerks-board-torn.png' if getattr(f, 'steady', False) else 'clerks-board.png')
+        elif under:                                               # the rats' fight starts three abreast at the far wall: the nest is theirs
+            board = self.board_picture('undercroft-board-nest.png' if str(f.rows[1]).count('E') > 1 else 'undercroft-board.png')
+        elif len(f.rows) == 7 and str(f.rows[3]) == '~~...~~':   # Dexter NL-98: chapter 8's ford at Coldbrook (the three ford squares)
+            board = self.board_picture('coldbrook-ford.png')
+        elif str(f.rows[0]) == CRYPT_TOP:                         # Dexter NL-98: chapter 8's undercroft, the stone table and the Seal
+            board = self.board_picture('coldbrook-undercroft.png')
+        elif str(f.rows[0]) == ARREARS_TOP:                       # Dexter NL-93: chapter 7's House of Arrears; the hand-lamp set down is painted
+            board = self.board_picture('arrears-board.png')
+        elif hasattr(f, 'overboard') or str(f.rows[0]) == DECK_TOP:   # Dexter NL-83: chapter 6's deck (NL-80's DeckFight walls the sea); the stern lamp is painted
+            board = self.board_picture('patience-deck-board.png')
+        elif hasattr(f, 'ROUNDS'):                                # Dexter NL-77: chapter 5's Third Gate, the gatehouse roof; wrapped, the cloth on the lamp
+            board = self.board_picture('third-gate-board-wrapped.png' if getattr(f, 'wrapped', False) else 'third-gate-board.png')
+        else:
+            board = self.board_picture('weir-board.png') if weir else (self.board_picture('cellar-board.png') if (not f.lamp and len(f.rows) == 5) else None)
+        deck = hasattr(f, 'overboard') or str(f.rows[0]) == DECK_TOP
+        arrears = str(f.rows[0]) == ARREARS_TOP
+        cford = len(f.rows) == 7 and str(f.rows[3]) == '~~...~~'
+        ccrypt = str(f.rows[0]) == CRYPT_TOP
+        inset = bool(board) and not weir and not clerks and not under and not deck and not arrears and not cford and not ccrypt and not hasattr(f, 'ROUNDS')
         if inset:                                                 # Dexter 12-07: the cellar is a painted board; its 5x5 floor is the middle
             ox, oy = ox + cs, oy + cs
         self.fight_geom = (ox, oy, cs)
         fx0, fy0 = (ox - cs, oy - cs) if inset else (ox, oy)      # the frame's corner: the board's, not the floor's
         self.box(fx0 - 16, fy0 - 26, cs * 7 + 32, cs * 7 + 84)          # room for two rows of orders under the board (the fight by mouse)
-        scr.blit(self.small.render('%s   round %d   the dark counts %d' % ('THE RING ON THE GREEN' if f.lamp else ('THE DROWNED WEIR' if weir else 'THE OIL CELLAR'), f.round, f.tally.points), True, GOLD), (fx0, fy0 - 20))
+        defend = hasattr(f, 'ROUNDS')                              # NL-71 (K15 s4): the Third Gate, round n of 8
+        scr.blit(self.small.render(('THE THIRD GATE   round %d of %d   the lamp is %s   the dark counts %d' % (f.round, f.ROUNDS, 'LIT' if f.lamp_lit else 'WRAPPED', f.tally.points)) if defend else '%s   round %d   the dark counts %d' % ("THE CLERK'S ROAD" if clerks else 'THE UNDERCROFT' if under else 'THE PATIENCE' if deck else 'THE HOUSE OF ARREARS' if arrears else 'THE FORD AT COLDBROOK' if cford else 'THE UNDERCROFT AT COLDBROOK' if ccrypt else ('THE RING ON THE GREEN' if f.lamp else ('THE DROWNED WEIR' if weir else 'THE OIL CELLAR')), f.round, f.tally.points), True, GOLD), (fx0, fy0 - 20))
         if board:
             scr.blit(board, (fx0, fy0))
         kinds = {'#': 'wall', '~': 'marsh', 'L': 'cobble', '.': 'grass', 'P': 'grass', 'E': 'grass'}
@@ -1014,7 +1045,7 @@ class View(object):
                     scr.blit(shade, (ox + x * cs, oy + y * cs))
                 if not board:
                     pygame.draw.rect(scr, (40, 40, 50), (ox + x * cs, oy + y * cs, cs, cs), 1)
-        if f.lamp:                                                # the cellar has no great lamp (K10)
+        if f.lamp and not deck and not arrears:                                   # the cellar has no great lamp (K10); NL-83: the Patience's stern lamp is an ordinary one, painted
             lx, ly = f.lamp
             bx, by = ox + lx * cs, oy + ly * cs
             pygame.draw.rect(scr, (32, 28, 28), (bx + cs // 2 - 5, by + 24, 10, cs - 28))
@@ -1026,7 +1057,13 @@ class View(object):
                 i = next(j for j, h in enumerate(w.party) if h['Name'] == k)
                 img = figure(hero_look(w.party[i]))
             else:
-                img = figure(PLAIN, pale=True)
+                clerk = t.get('Kind') == 'clerk'
+                img = figure(CLERK if clerk else PLAIN, pale=(t['Side'] != 'ally' and not clerk))   # NL-71: Viggo's company stand with you, not pale
+                if clerk and not t['Down']:                      # Dexter NL-77: a clerk's candle, so the ones who will wrap the lamp read at a glance
+                    img = img.copy()
+                    fx_, fy_ = img.get_width() - 4, img.get_height() // 2
+                    pygame.draw.rect(img, (230, 222, 200), (fx_, fy_, 2, 5))
+                    pygame.draw.rect(img, (255, 200, 110), (fx_, fy_ - 2, 2, 2))
             img = pygame.transform.scale(img, ((cs - 8) * T // FH, cs - 8))
             if t['Down']:
                 img = pygame.transform.rotate(img, 90)
@@ -1048,7 +1085,7 @@ class View(object):
                 pygame.draw.rect(scr, GOLD, (tx + 1, ty + 1, cs - 2, cs - 2), 3)
             bar = int((cs - 10) * t['Hp'] / max(1, t['Max']))
             pygame.draw.rect(scr, (60, 20, 20), (tx + 5, ty + cs - 8, cs - 10, 5))
-            pygame.draw.rect(scr, (110, 200, 110) if t['Side'] == 'party' else (200, 200, 220), (tx + 5, ty + cs - 8, bar, 5))
+            pygame.draw.rect(scr, (110, 200, 110) if t['Side'] in ('party', 'ally') else (200, 200, 220), (tx + 5, ty + cs - 8, bar, 5))
         for x in getattr(self, 'fx', []):                        # blades, bolts and misses go over every token
             if x['T0'] <= self.t < x['T0'] + SWING and x['Who'] in f.b.tokens and x['At'] in f.b.tokens:
                 a_, b_ = f.b.tokens[x['Who']], f.b.tokens[x['At']]
@@ -1083,7 +1120,9 @@ class View(object):
             if f.targets() and not f.acted:
                 bits.append(('A attack (%s)' % t['Attack'][0], 'attack'))
             if f.can_light():
-                bits.append(('L light the lamp: it will take a memory [choose which]', 'light'))
+                bits.append(('L say the words: nothing is lit, nothing is asked' if getattr(f, 'words', False) else   # Dexter NL-75 hand-play: K14's words have NO price (stand-in, Shakespeare)
+                             'L tear the cloth away: Athletics DC 12, no price' if (getattr(f, 'flicker', False) or hasattr(f, 'ROUNDS')) else   # NL-71: K13 and K15, the cloth costs nothing
+                             'L light the lamp: it will take a memory [choose which]', 'light'))
             bits.append(('Space end turn', 'end'))
             x = fx0 - 8
             for text, cmd in bits:                             # each order is a word you can click

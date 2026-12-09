@@ -364,7 +364,7 @@
      ],
      "humanity": -5,
      "clocks": {
-      "roster-again": 3
+      "roster-again": 2
      }
     }
    }
@@ -493,7 +493,11 @@
      "rep": {
       "halvorsen": 10
      },
-     "unlock": "sys-exchange"
+     "unlock": "sys-exchange",
+     "clocks": {
+      "act3-wren": 2,
+      "act3-nemesis": 4
+     }
     }
    },
    {
@@ -506,7 +510,11 @@
      "rep": {
       "halvorsen": -10
      },
-     "unlock": "sys-exchange"
+     "unlock": "sys-exchange",
+     "clocks": {
+      "act3-wren": 2,
+      "act3-nemesis": 4
+     }
     }
    },
    {
@@ -516,7 +524,11 @@
      "flags": [
       "asked-ley"
      ],
-     "unlock": "sys-exchange"
+     "unlock": "sys-exchange",
+     "clocks": {
+      "act3-wren": 2,
+      "act3-nemesis": 4
+     }
     }
    }
   ],
@@ -530,7 +542,7 @@
  {
   "Id": "a3-wren",
   "Act": 3,
-  "Trigger": "flag:asked-ley or act:3 and wins:6",
+  "Trigger": "flag:asked-ley and clock:act3-wren:expired or act:3 and wins:6 and clock:act3-wren:expired or act:3 and wins:9",
   "Once": true,
   "Text": [
    "Spinner's Yard. The fish stalls stand on iron caps the size of tables. Under each cap is a well the corps filled with concrete.",
@@ -616,7 +628,7 @@
  {
   "Id": "a3-nemesis",
   "Act": 3,
-  "Trigger": "wins:6",
+  "Trigger": "wins:6 and clock:act3-nemesis:expired or act:3 and wins:10",
   "Text": [
    "[if role:decker] A message with no sender, delivered inside a run, written into a log file you were about to read.",
    "[if notrole:decker] Sable comes up out of a run and does not take the trodes off. She reads you a message in a voice that is not hers.",

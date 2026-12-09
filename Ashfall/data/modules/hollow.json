@@ -2428,20 +2428,37 @@
    "Choices": [
     {
      "Text": "Let's search the tents.",
-     "Goto": "tam-search"
+     "Goto": "tam-search",
+     "If": {
+      "noflag": "seen:hollow:tam-search"
+     }
     },
     {
      "Text": "Check the ground for tracks.",
-     "Goto": "tam-tracks"
+     "Goto": "tam-tracks",
+     "If": {
+      "noflag": "seen:hollow:tam-tracks"
+     }
     },
     {
      "Text": "Breathe it in. What does the camp tell you?",
      "If": {
-      "origin": "beast"
+      "origin": "beast",
+      "noflag": "seen:hollow:tam-scent"
      },
      "Goto": "tam-scent"
+    },
+    {
+     "Text": "That's all the camp will tell us. Follow the trail.",
+     "Goto": "tam-trail-pick"
     }
-   ]
+   ],
+   "Done": {
+    "Flag": "seen:hollow:tam-camp",
+    "Text": [
+     "Tamsin waits by Brindle's blanket, still holding it. \"Anything else here?\" she asks. \"Or do we follow them?\""
+    ]
+   }
   },
   "tam-search": {
    "Text": [
@@ -2450,7 +2467,7 @@
    "Choices": [
     {
      "Text": "Take the herbs and the leather.",
-     "Goto": "tam-trail-pick",
+     "Goto": "tam-camp",
      "Do": {
       "give": {
        "Healing herbs": 2
@@ -2470,8 +2487,8 @@
      "Check": {
       "Skill": "Survival",
       "Dc": 12,
-      "Pass": "tam-trail-pick",
-      "Fail": "tam-trail-pick",
+      "Pass": "tam-camp",
+      "Fail": "tam-camp",
       "What": "study them carefully"
      }
     },
@@ -2480,18 +2497,18 @@
      "If": {
       "role": "rover"
      },
-     "Goto": "tam-trail-pick"
+     "Goto": "tam-camp"
     }
    ]
   },
   "tam-scent": {
    "Text": [
-    "You breathe deep, and it comes to you in layers. Woodsmoke. Wet fur. Fear, gone sour. And oil, hot metal, and tobacco that does not belong to hounds. \"Strangers,\" you say. Tamsin stares. \"You smell it too? Then I'm not mad.\" She grins, fangs and all."
+    "You both breathe it in, Tamsin with her eyes shut. It comes in layers: woodsmoke, wet fur, fear gone sour. And oil, hot metal, and tobacco that does not belong to hounds. \"Strangers,\" Tamsin says. \"Wagons. You smell the oil too? Then I'm not mad.\" She grins, fangs and all."
    ],
    "Choices": [
     {
      "Text": "Strangers with wagons. We follow the oil.",
-     "Goto": "tam-trail-pick",
+     "Goto": "tam-camp",
      "Do": {
       "xp": 30
      }
@@ -2719,7 +2736,13 @@
       "Dc": 16,
       "Pass": "tam-freed",
       "Fail": "tam-boss-fight",
-      "What": "wait. Think. We could talk"
+      "What": "wait. Think. We could talk",
+      "PassText": [
+       "You do not raise a weapon. You walk into the whip's reach and talk to Dask as if the hounds were already gone, which they are.",
+       "\"Count it up,\" you say. \"Two men behind you, and they are watching the road, not us. Empty cages. A whole village that knows your face now. You can still be worth something to somebody tomorrow, or you can be the man those hounds remember.\"",
+       "Dask looks at the cages. He looks at his thugs, who are already looking at the road. \"A trained hound,\" he says, \"is worth nothing if it will not come back to you.\"",
+       "He lets the chain-whip fall in the dust and holds out his wrists. Tamsin ties them, and not gently."
+      ]
      }
     }
    ]

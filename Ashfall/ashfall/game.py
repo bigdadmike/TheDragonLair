@@ -10,7 +10,7 @@ import json
 import os
 
 from . import muts
-from . import barter, bill, chargen, dice, fight, gm, pulse, puzzle, rng, rules, scrap, sky, vault, wear
+from . import barter, bill, chargen, dice, fight, gm, pulse, puzzle, rng, rules, scrap, seams, sky, vault, wear
 
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')
 XP = [0, 300, 1000, 2400, 4200, 6500, 9200, 12400, 16000, 20000, 24500, 29500, 35000, 41000, 47500, 54500, 62000, 70000, 78500, 87500]
@@ -94,6 +94,24 @@ def fmt(state, text):
         '{whelps}', 'two rust-hound whelps' if two else 'a rust-hound whelp').replace('{whelp_them_was}', 'they were' if two else 'it was').replace('{whelp_comes}', 'come' if two else 'comes').replace('{whelp_they}', 'they' if two else 'it').replace('{whelps_cap}', 'The whelps' if two else 'The whelp').replace('{whelp_was_were}', 'were' if two else 'was').replace('{whelp_they_cap}', 'They' if two else 'It').replace('{whelp_s_verb}', '' if two else 's').replace('{whelp_is_are}', 'are' if two else 'is').replace('{whelp_them}', 'them' if two else 'it')
 
 
+def knots():
+    """AF-40: the Glowline Knots a Seam can open at (data\\knots.json; empty until authored)."""
+    try:
+        with open(os.path.join(DATA, 'knots.json'), encoding='utf-8') as f:
+            return json.load(f).get('Knots', [])
+    except (OSError, ValueError):
+        return []
+
+
+def new_day(state):
+    """AF-40: the ONE place a day turns. Every seventh day the Seams take their week (S17, Gandor G1); their news is
+    shown with the command's lines (state['DayNews'], emptied by command())."""
+    state['Day'] += 1
+    if state['Day'] % 7 == 0 and rules.tune('Seams', 'On', False):   # AF-40: OFF until the shops, pay and Comer places read seams.effects() (steps 3-5)
+        lv = max(c['Level'] for c in state['Party']) if state.get('Party') else 1
+        state.setdefault('DayNews', []).extend(seams.week_tick(state, state['Day'] // 7, lv, knots()))
+
+
 def goto(state, target):
     if target == 'road':
         return travel_day(state)
@@ -120,6 +138,8 @@ def goto(state, target):
     text = done['Text'] if done and done.get('Flag') in state['Flags'] else s.get('Text', [])   # "a case still waits inside")
     lines += [fmt(state, t) for t in text]
     key = 'seen:%s:%s' % (mod, sc)
+    if (mod, sc) == ('rain', 'the-end') and key not in state['Flags']:
+        lines[1:1] = seams.ending(state)              # AF-40 step 6 (Dexter): the end reads the Seams (S17 4), before "Well done"
     again = key in state['Flags']
     if key not in state['Flags']:
         state['Flags'].append(key)
@@ -221,7 +241,7 @@ def travel_day(state):
         state['Travel'] = None
         return ['You arrive.'] + goto(state, tv['To'])
     tv['Left'] -= 1
-    state['Day'] += 1
+    new_day(state)
     w = weather()
     sky.apply_next(state)
     lines = ['', '== Day %d on the road ==' % state['Day']]
@@ -490,6 +510,7 @@ def effects(state, do):
         _moment(state, 'faction')
     if do.get('bountypay') and state.get('Bounty'):
         b = state.pop('Bounty')
+        b['Pay'] = seams.pay(state, b['Pay'])                # AF-40 step 3 (G1): the Comers' places cut work pay
         chargen.add_item(ch, 'Scrap', b['Pay'])
         for c in alive(state):
             c['Xp'] = c.get('Xp', 0) + b['Xp']
@@ -589,7 +610,7 @@ def rest(state, long=True):
                 c['NoCell'] = True
                 lines.append('%s has no power cell: Sick 1 until one is found.' % c['Name'])
     if long:
-        state['Day'] += 1
+        new_day(state)
         lines.insert(0, 'You rest through the night. Day %d. HP and powers restored.' % state['Day'])
         _moment(state, 'save')
     else:
@@ -658,8 +679,9 @@ def options(state):
     if s.get('VaultCost'):                            # the threshold of an Old World site: the door's price is the only reply (G5 section 2)
         return vault.options(state, s['VaultCost']['Era']) + ([('Not today. Turn back and leave it.', 'vault leave')] if s['VaultCost'].get('Out') else [])
     out = []
+    kept = not (state['Scene'].endswith('-hub') and seams.comer_holds(state, state['Module'], knots()))   # AF-40: no keeper in a Comer's place
     for i, c in enumerate(s.get('Choices', [])):
-        if not shows(state, c):
+        if not shows(state, c) or (c.get('Shop') and not kept):
             continue
         label = fmt(state, c['Text'])
         cond = c.get('If') or {}
@@ -730,7 +752,14 @@ def options(state):
             t = pulse.tick(state, 'hollow' if state['Module'] == 'hollow' else state['Module'])
             flag = '  (CRISIS: the town needs help)' if t.get('Crisis') else ('  (warning signs)' if pulse.warning(t) else '')
         leads = sum(1 for j in gm.store(state)['Jobs'].values() if state['Quests'].get(j['Quest']) == 'open' and j.get('Source'))
-        if bill.board_shut(state):
+        for l, c in seams.replies(state, state['Module'], knots(), barter.wealth(state)):   # AF-40 step 4 (Dexter): the three closings, stand-in words; shown even when the bill shuts the board (hand-play 12-09)
+            if c.startswith('seam price'):                 # say what it takes: no change is given (hand-play 12-09)
+                l += '  (It would take %s.)' % ', '.join('%d %s' % (q, k) for k, q in sorted(barter.would_take(state, seams.COMER_PRICE_BV).items()))
+            out.append((l, c))
+        comer = seams.comer_holds(state, state['Module'], knots())
+        if comer:                                        # AF-40 (Dexter, S17 2 at 6): a Comer's place has no board and no keeper
+            out.append(('(No board here now. A Comer holds %s, and nobody keeps it.)' % comer, 'seam comer'))
+        elif bill.board_shut(state):
             out.append(('(The town\'s board is shut to you until the bill is paid: %s bv.)' % bill._bv(bill.book(state)['Owed']), 'bill'))
         else:
             out.append(('AROUND TOWN: the day\'s talk, odd jobs, how the town is doing, ruins nearby%s%s' % (flag, ('  (%d rumour%s to follow up)' % (leads, '' if leads == 1 else 's')) if leads else ''), 'gm around'))
@@ -775,6 +804,7 @@ def _member(state, ident):
     return next((c for c in state['Party'] if c['Id'] == ident), None)
 
 
+TALK_SAID = ('Persuade', 'Intimidate')   # AF-60: the talk skills whose pass may lead into a scene a fight also reaches
 SAID = {   # skill -> (what a success feels like, what a failure feels like), for checks whose pass and fail go to the same scene
     'Tech': ('You see how it was done, and how to use that.', 'Whatever it was telling you, you missed it.'),
     'Perception': ('You catch it: the detail everyone else walked past.', 'You look, and look, and it does not give itself up.'),
@@ -860,6 +890,7 @@ def command(state, cmd):
         lines += ['', 'Somebody finds you, and somebody carries you, and you wake in the Hollow\'s clinic with Doc Sallow frowning down.'] + goto(state, 'hollow:clinic')
     pulse.settle(state)
     lines += gm.connections(state)
+    lines += state.pop('DayNews', [])                   # AF-40: a Seam's week, when a day turned in this command
     state['Log'] += lines
     state['Log'] = state['Log'][-600:]
     st = rng.state()
@@ -1003,6 +1034,20 @@ def _command(state, cmd):
         return paid + goto(state, vc['Then'])
     if verb == 'paybill' and m == 'story' and at_settlement(state) and len(w) > 1:
         return bill.pay_with(state, w[1].replace('_', ' '))
+    if verb == 'seam' and m == 'story' and len(w) == 2 and w[1] == 'comer':
+        return ['Nobody here will take work, or give it. The Comer does not want anything from you yet.']
+    if verb == 'seam' and m == 'story' and len(w) > 2:        # AF-40 step 4 (Dexter): close a Seam (S17 3, G1)
+        if not any(x['Id'] == w[2] for x in seams.here(state, state['Module'], knots())):
+            return ['No Seam there now.']
+        if w[1] == 'short':
+            return ['The Comer waits. It wants %d bv, and you carry %d.' % (seams.COMER_PRICE_BV, barter.wealth(state))]
+        if w[1] == 'price' and barter.wealth(state) < seams.COMER_PRICE_BV:
+            return ['You do not carry enough.']
+        cost, out = seams.close(state, w[2], {'line': 'line', 'price': 'price', 'hold': 'hold'}.get(w[1], 'hold'))
+        if cost:
+            took = barter._pay(state, cost)
+            out = ['You hand over %s.' % ', '.join('%d %s' % (q, k) for k, q in sorted(took.items()))] + out
+        return out
     if verb == 'bill':
         return [bill.status(state)[0].upper() + bill.status(state)[1:] + '.']
     if verb == 'choose':
@@ -1046,7 +1091,7 @@ def _command(state, cmd):
             state['Flags'].append('talk-%s-%d' % (town, state['Day']))
             return goto(state, 'gm:' + gm.town_event(state, town, region, here))
         if w[1] == 'explore':
-            state['Day'] += 1
+            new_day(state)
             effects(state, {'take': {'Water': 1}})
             terr = (modules().get(state['Module']) or {}).get('Terrain', 'ruins')
             _moment(state, 'scavenge')
@@ -1263,6 +1308,8 @@ def _choose(state, index, mut=False):
             if ck['Skill'] == 'Perception' and re.search(r'listen|hear|hum|sound', (ck.get('What', '') + c['Text']).lower()):
                 said = 'You hear it: the note under the other notes.' if ok else 'You listen, and listen, and it does not give itself up.'
             lines.append(said)   # a word for a roll that would otherwise change nothing you can see (Doc 1.9.7)
+        elif ok and ck.get('Pass') != ck.get('Fail') and ck['Skill'] in TALK_SAID:
+            lines.append(SAID[ck['Skill']][0])   # AF-60 (Shakespeare, AF-52's sweep): a talked-down foe must not read as beaten
         if ok and ck.get('PassDo'):
             lines += effects(state, ck['PassDo'])
         if not ok and ck.get('FailDo'):
@@ -1335,7 +1382,7 @@ def _choose(state, index, mut=False):
             state['ReturnTo'] = '%s:%s' % (state['Module'], state['Scene'])
             if rd['Module'] == 'ruins':
                 _moment(state, 'scavenge')
-            state['Day'] += 1
+            new_day(state)
             effects(state, {'take': {'Water': 1}})
             return lines + ['Day %d in the Hollow.' % state['Day']] + goto(state, '%s:%s' % (rd['Module'], fresh[rng.randint(0, len(fresh) - 1)]))
     if c.get('Travel'):

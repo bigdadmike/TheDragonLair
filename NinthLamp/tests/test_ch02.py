@@ -27,8 +27,48 @@ def play(w, pick_at=None, steps=600):
         if w.scene and w.scene['Stage'] == 'after':
             out += w.go_on()
             continue
+        if walk_on(w, out):                                       # NL-62: the river road is walked between its scenes
+            continue
         break
     return out, seen
+
+
+def walk_on(w, out):
+    """NL-62/NL-66 (Dexter): walk to the next scene on the ground the way a player clicks it (path_to, then the steps): the next
+    unplayed trigger on the walking map whose If holds, in scene order (an Area, or a Place to walk into); from a town, out by the
+    exit that is open. False if there is nowhere left to walk."""
+    ow = w.data['Maps'].get('overworld')
+    if not ow:
+        return False
+    todo = sorted([t for t in ow.get('Triggers', []) if (t.get('Area') or t.get('Place')) and t['Scene'] not in w.played and w.cond(t.get('If'))],
+                  key=lambda t: int(t['Scene'].split(':s')[1]))
+    if not todo:
+        return False
+    before = (w.map_id, w.x, w.y)
+    if w.map_id != 'overworld':
+        m = w.m()
+        e = next((e for e in m.get('ExitsBy', []) if w.cond(e.get('If'))), None)
+        if not e:
+            return False
+        rows = m['Rows']
+        tx = e['Col'] if e.get('Col') is not None else (len(rows[0]) - 1 if e['Edge'] == 'E' else 0 if e['Edge'] == 'W' else w.x)
+        ty = e['Row'] if e.get('Row') is not None else (len(rows) - 1 if e['Edge'] == 'S' else 0 if e['Edge'] == 'N' else w.y)
+        for d in w.path_to(tx, ty):
+            out += w.step(d)
+        out += w.step(e['Edge'])
+    else:
+        t = todo[0]
+        if t.get('Area'):                                         # the road's square in the trigger, if it crosses the road
+            (x0, y0), (x1, y1) = t['Area']
+            cells = [(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)]
+            goal = next((c for c in cells if w.ch(*c) in '=-'), cells[0])
+        else:
+            goal = tuple(next(p for p in ow['Places'] if p['Id'] == t['Place'])['Area'][0])
+        for d in w.path_to(*goal):
+            out += w.step(d)
+            if w.scene or w.over:
+                break
+    return (w.map_id, w.x, w.y) != before
 
 
 class ChapterTwo(unittest.TestCase):
@@ -42,7 +82,7 @@ class ChapterTwo(unittest.TestCase):
         self.assertIn('END OF CHAPTER 2.', out)
         self.assertEqual(seen[0], 'ch02:s01')
         self.assertIn('ch02:s12', seen)
-        self.assertIsNone(w.next_chapter_id(), 'no chapter 3 files yet: the chapter ends there')
+        self.assertEqual(w.next_chapter_id(), 'ch03', 'NL-61: chapter 3 follows (Gandor 12-09)')
         self.assertTrue(all(h['Level'] <= 2 for h in w.party), 'K12 s4: no LEVEL-UP in chapter 2')
 
     def test_the_weir_fight(self):

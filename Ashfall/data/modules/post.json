@@ -45,13 +45,29 @@
    "Choices": [
     {
      "Text": "I kneel and examine the sick plants.",
-     "Goto": "post-crops-2"
+     "Goto": "post-crops-2",
+     "If": {
+      "noflag": "seen:post:post-crops-2"
+     }
     },
     {
      "Text": "I ask Dunna where it started.",
-     "Goto": "post-crops-3"
+     "Goto": "post-crops-3",
+     "If": {
+      "noflag": "seen:post:post-crops-3"
+     }
+    },
+    {
+     "Text": "\"That is what the field will tell us. Now we find where it came from.\"",
+     "Goto": "post-crops-4"
     }
-   ]
+   ],
+   "Done": {
+    "Flag": "seen:post:post-crops-1",
+    "Text": [
+     "Dunna has not moved from the furrow. \"Well?\" she says. \"Do I start burning, or do I start praying?\""
+    ]
+   }
   },
   "post-crops-2": {
    "Text": [
@@ -63,7 +79,7 @@
      "If": {
       "role": "tinker"
      },
-     "Goto": "post-crops-4",
+     "Goto": "post-crops-1",
      "Do": {
       "xp": 50,
       "flag": [
@@ -76,8 +92,8 @@
      "Check": {
       "Skill": "Medicine",
       "Dc": 13,
-      "Pass": "post-crops-4",
-      "Fail": "post-crops-4",
+      "Pass": "post-crops-1",
+      "Fail": "post-crops-1",
       "What": "take samples and study them",
       "PassDo": {
        "give": {
@@ -101,7 +117,7 @@
      "If": {
       "origin": "beast"
      },
-     "Goto": "post-crops-4",
+     "Goto": "post-crops-1",
      "Do": {
       "xp": 50
      }
@@ -114,8 +130,8 @@
      "Check": {
       "Skill": "Persuade",
       "Dc": 12,
-      "Pass": "post-crops-4",
-      "Fail": "post-crops-4",
+      "Pass": "post-crops-1",
+      "Fail": "post-crops-1",
       "What": "gather the farmers, and ask each what",
       "PassDo": {
        "xp": 25
@@ -127,8 +143,8 @@
      "Check": {
       "Skill": "Survival",
       "Dc": 14,
-      "Pass": "post-crops-4",
-      "Fail": "post-crops-4",
+      "Pass": "post-crops-1",
+      "Fail": "post-crops-1",
       "What": "find another way",
       "FailDo": {
        "hp": -3

@@ -16,7 +16,7 @@ Ashfall is a game about walking out of the ruins of the Old World and finding ou
 - Ready for more than the main story? Open **The wider world**: six regions, three campaign towns, well over a hundred side quests and a town that changes every day.
 - Want to know how the road, the odd jobs and the building searches work? Open **The Game Master in the box**.
 
-**Keys.** F1 help. Ctrl+S save. Ctrl+G gear. Ctrl+M world map. Ctrl+J quest log. Ctrl+F field guide. Number keys pick replies. The game also saves itself (Continue on the title screen).
+**Keys.** F1 help. Ctrl+S save. Ctrl+G gear. Ctrl+M world map. Ctrl+J quest log. Ctrl+F field guide. Number keys pick replies. The game also saves itself on a new day, a new place and a finished quest, and says "Autosaved." when it does. Continue, at the top of the title screen, picks up that save; if the game ever closes on you, that is where your progress is (and crash-log.txt beside the game says what went wrong).
 
 **Example.** You are at a locked hatch. The game says: Ash vs locked hatch, d20 14, plus 3 Tech, plus 2 DEX, total 19, against DC 15. SUCCESS. The hatch opens.
 

@@ -20,6 +20,10 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 STORY = os.path.join(ROOT, 'data', 'story')
 DIRS = {'N': (0, -1), 'S': (0, 1), 'E': (1, 0), 'W': (-1, 0)}
 DARK_GAP = 3        # Dexter 12-02 10:03: the dark sends no more than one a mile (3 steps). STANDS (Gandor K9 5, 12-07)
+DARK_SENDS = ('The dark sends one: a shape at the edge of the hand-lamp\'s light, keeping pace. It does not come closer, and after a while it falls behind.',
+              'The dark sends one. It walks beside you for a while, just past the light, matching your step, and then it is not there.',
+              'Something keeps pace in the dark off the road. When the hand-lamp swings toward it, there is only the road.',
+              'The dark sends one more. You are getting used to them, which is worse.')      # Shakespeare, NL-73
 
 
 def _load(name):
@@ -34,9 +38,10 @@ class World(object):
         self.scenes = script.parse(_load('%s-the-ninth-lamp.md' % chapter), chapter)
         self.talk_data = json.loads(_load('%s-talk.json' % chapter)).get('People', {})
         try:                                                    # NL-03 (Gandor 18:19 s4): which checks write a Life line, Shakespeare's words
-            self.life_checks = json.loads(_load('life-lines-%s.json' % chapter)).get('Checks', {})
+            lines = json.loads(_load('life-lines-%s.json' % chapter))
+            self.life_checks, self.life_moments = lines.get('Checks', {}), lines.get('Moments', {})
         except (IOError, OSError, ValueError):
-            self.life_checks = {}
+            self.life_checks, self.life_moments = {}, {}
         self._add_lamp_house()                                  # NL 0.4.0 (Gandor K10, Dexter's rooms, Shakespeare's scenes)
         rng.init(seed if seed is not None else 1202)
         self.party = heroes or party.ready_party(1)            # NL 0.3.0: the four the player made, or the ready party
@@ -130,7 +135,7 @@ class World(object):
         sid, out = self.scene['Id'], []
         for i, r in enumerate(self.scenes[sid]['Replies']):
             t = r['Text']
-            m = re.match(r'\(With FLAG ([a-z-]+)\)', t)
+            m = re.match(r'\(With FLAG ([a-z0-9-]+)\)', t)
             if m and m.group(1) not in self.flags:
                 continue
             if sid.endswith('s09b'):
@@ -138,6 +143,10 @@ class World(object):
                     continue
                 if 'trapdoor-open' in self.flags and ('knot' in t or t.startswith(('Break the bolt', 'Cut the cord'))):
                     continue
+            if sid == 'ch08:s08' and 'fought-the-host' in self.flags and t.startswith('Speak the lamp words'):   # NL-96 (K18 s2): the guardian knows
+                continue
+            if sid == 'ch07:s11' and 'minute-lost' in self.flags and t.startswith('Let her go'):   # NL-92 (K17 s5): the minute is lost
+                continue
             if sid.endswith('s09c'):
                 done = 'boy-brought-out' in self.flags or 'boy-stayed' in self.flags
                 if t.startswith('(Once found)') and ('boy-found' not in self.flags or done):
@@ -426,8 +435,7 @@ class World(object):
             return []
         self.since_send = 0
         self.sends += 1
-        return ['The dark sends one: a shape at the edge of the hand-lamp\'s light, keeping pace. It does not come closer, '
-                'and after a while it falls behind.']
+        return [DARK_SENDS[(self.sends - 1) % len(DARK_SENDS)]]          # NL-73: four ways, in turn, so a long walk does not repeat itself
 
     # ------------------------------------------------------------------ scenes
     def _fire_here(self, start=False, place=None):
@@ -467,6 +475,11 @@ class World(object):
         if sid not in self.scenes:
             return []
         self.scene = {'Id': sid, 'Stage': 'pick', 'Said': []}
+        to = (self.data.get('SceneMaps') or {}).get(sid)           # Dexter NL-83: a scene told somewhere else moves the party there (ch06's Kelpmouth)
+        if to and to.get('Map') in self.data['Maps']:
+            self.map_id, (self.x, self.y) = to['Map'], tuple(to['At'])
+            self.facing = to.get('Facing', self.facing)
+            self._light_cache = {}
         out = []
         if sid not in self.played:
             self.played.append(sid)
@@ -482,7 +495,15 @@ class World(object):
                      'his own name, and it is his, and he keeps it.']
         if self.scene['Id'].endswith(':s11') and 'boy-brought-out' in self.flags:
             extra = ['Mother Bellamy has him wrapped in her shawl. He is watching the lamp. His lips are moving. He is practising.']
-        return [self.words(p) for p in s['Text']] + extra
+        shown = []
+        for p in s['Text']:                                     # NL-68 (K14 s2): a paragraph "(With FLAG x) ..." shows only with the flag
+            m = re.match(r'\(With FLAG ([a-z0-9-]+)\)\s*', p)
+            if m:
+                if m.group(1) not in self.flags:
+                    continue
+                p = p[m.end():]
+            shown.append(p)
+        return [self.words(p) for p in shown] + extra
 
     def replies(self):
         """The replies, with {hero} named as the one who would step forward (the best at the reply's check)."""
@@ -496,14 +517,19 @@ class World(object):
             ck = script.outcome(r['Leads'])['Check']
             who = self.best(ck['Skill'])[0]['Name'] if ck else self.party[0]['Name']
             text = self.words(r['Text']).replace(self.party[0]['Name'] + ',', who + ',', 1) if '{hero}' in r['Text'] else self.words(r['Text'])
-            text = re.sub(r'^\((With FLAG [a-z-]+|Once found)\)\s*', '', text)
+            text = re.sub(r'^\((With FLAG [a-z0-9-]+|Once found)\)\s*', '', text)
             if ck and self.tried(self.scene['Id'], rs.index(r)):
                 text += '  [%s has tried]' % self.tried(self.scene['Id'], rs.index(r))
             elif ck:                                   # Gandor 10:37: the dice are shown before the choice
                 h, parts = self.best(ck['Skill'])
                 need = ck['Dc'] - sum(a for a, _ in parts)
                 pct = max(5, min(95, (21 - need) * 5))
-                text += '  [%s, %s DC %d, %d%%]' % (h['Name'], ck['Skill'], ck['Dc'], pct)
+                adv = re.search(r'Advantage With FLAG ([a-z0-9-]+)', r['Leads'])
+                if adv and adv.group(1) in self.flags:           # NL-71 (K15 s2): the button says so
+                    pct = max(5, min(99, 100 - (100 - pct) * (100 - pct) // 100))
+                    text += '  [%s, %s DC %d, with advantage, %d%%]' % (h['Name'], ck['Skill'], ck['Dc'], pct)
+                else:
+                    text += '  [%s, %s DC %d, %d%%]' % (h['Name'], ck['Skill'], ck['Dc'], pct)
             out.append(text)
         return out
 
@@ -546,6 +572,48 @@ class World(object):
             self.fight = fight_mod.Fight(self.party, rows, bearer=bearer if 'hand-lamp' in self.items else '', foes=['the man in the cellar'],
                                          oil=oil, foe_first=(o.get('FightOn') == 'fail'))
             self.scene['AfterFight'] = ['FLAG cellar-fought']
+        elif o['Fight'] in ('undercroft-guardian', 'undercroft-rats'):   # NL-68 (K14 s3): the undercroft, two lit squares, no great lamp
+            rows = fight_mod.parse_rows(_load('%s-the-ninth-lamp.md' % self.chapter), 'undercroft-guardian')
+            if o['Fight'] == 'undercroft-guardian':
+                self.fight = fight_mod.Fight(self.party, rows, bearer=bearer if 'hand-lamp' in self.items else '', oil=oil, fourth=False,
+                                             foes=['the king\'s servant'], stats=fight_mod.GUARDIAN, words=True, lit_squares='P')
+            else:
+                rows = [r.replace('E', '.') for r in rows]
+                rows[1] = '#E.E.E#'
+                self.fight = fight_mod.Fight(self.party, rows, bearer=bearer if 'hand-lamp' in self.items else '', oil=oil, fourth=False,
+                                             foes=['a giant rat', 'a second rat', 'a third rat'], stats=fight_mod.RAT, lit_squares='P')
+            self.scene['Undercroft'] = o['Fight']
+        elif o['Fight'] in ('coldbrook-ford', 'coldbrook-undercroft'):   # NL-96 (Gandor K18 s5, s6): Coldbrook
+            rows = fight_mod.parse_rows(_load('%s-the-ninth-lamp.md' % self.chapter), o['Fight'])
+            hb = bearer if 'hand-lamp' in self.items else ''
+            if o['Fight'] == 'coldbrook-ford':
+                self.fight = fight_mod.FordFight(self.party, rows, parley='spoke-to-captain' in self.flags, bearer=hb)
+            else:
+                self.fight = fight_mod.CroftFight(self.party, rows, lit_stair='coldbrook-lit' in self.flags, bearer=hb)
+            self.scene['Coldbrook'] = o['Fight']
+        elif o['Fight'] == 'house-of-arrears':            # NL-92 (Gandor K17 s5): the walkers, the door guardian, the shelves
+            rows = fight_mod.parse_rows(_load('%s-the-ninth-lamp.md' % self.chapter), 'house-of-arrears')
+            self.fight = fight_mod.HouseFight(self.party, rows, rang='rang-the-bell' in self.flags, bearer='')
+            self.scene['House'] = True
+        elif o['Fight'] == 'patience-deck':               # NL-80 (Gandor K16 s4): the deck of the Patience, four drowned sailors
+            rows = fight_mod.parse_rows(_load('%s-the-ninth-lamp.md' % self.chapter), 'patience-deck')
+            ladder = self.flags_value('ladder-hero') if 'patience-ladder' in self.flags else None
+            self.fight = fight_mod.DeckFight(self.party, rows, first='fight-first-turn' in self.flags, ladder=ladder,
+                                             allies='company-at-sea' in self.flags, bearer=bearer if 'hand-lamp' in self.items else '')
+            self.scene['Deck'] = True
+        elif o['Fight'] == 'third-gate':                  # NL-71 (Gandor K15 s4): the DEFEND fight, dusk to dawn
+            rows = fight_mod.parse_rows(_load('%s-the-ninth-lamp.md' % self.chapter), 'third-gate')
+            self.fight = fight_mod.DefendFight(self.party, rows, allies='company-stood-with-us' in self.flags,
+                                               bearer=bearer if 'hand-lamp' in self.items else '')
+            self.scene['Defend'] = True
+        elif o['Fight'] == 'clerks-road':                 # NL-61 (Gandor K13 s3): the half-wrapped lamp, four duns, the flicker
+            rows = fight_mod.parse_rows(_load('%s-the-ninth-lamp.md' % self.chapter), 'clerks-road')
+            if 'start-facing' in self.flags:              # "Turn and face them": the duns start one row nearer
+                rows = rows[:-2] + [rows[-1], '#' + '.' * (len(rows[-1]) - 2) + '#']
+            self.fight = fight_mod.Fight(self.party, rows, first='start-at-lamp' in self.flags,
+                                         bearer=bearer if 'hand-lamp' in self.items else '', oil=oil, fourth=False, flicker=True,
+                                         foes=['the first dun', 'the second dun', 'the third dun', 'the fourth dun'])
+            self.scene['Road'] = True
         else:                                             # NL 0.2: the grid fight on the green
             fid = 'aldersford-green' if o['Fight'] == 'same' else o['Fight']
             rows = fight_mod.parse_rows(_load('%s-the-ninth-lamp.md' % self.chapter), fid)
@@ -571,6 +639,12 @@ class World(object):
         """The hero best at a skill, and the parts of the roll (5.2)."""
         if ' or ' in skill:                                      # K10: the game picks the better hero at either
             return max((self.best(k.strip()) for k in skill.split(' or ')), key=lambda hp: sum(a for a, _ in hp[1]))
+        sv = re.match(r'(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) save$', skill)
+        if sv:                                                   # NL-92 (K17 s2): ONE hero's save, the best at it
+            ab = sv.group(1)[:3].upper()
+            parts = lambda x: [(rules.mod(x['Abilities'][ab]), ab)] + ([(rules.proficiency(x['Level']), 'trained')] if ab in x.get('Saves', ()) else [])
+            h = max(self.party, key=lambda x: sum(a for a, _ in parts(x)))
+            return h, parts(h)
         if skill not in rules.SKILLS:
             return self.party[0], [(0, skill)]
         h = max(self.party, key=lambda x: sum(a for a, _ in rules.skill_parts(x, skill)))
@@ -616,11 +690,31 @@ class World(object):
         hero = re.search(r'\{hero\}', r['Text'])
         o = script.outcome(r['Leads'])
         out = []
+        if o['Check'] and o['Check']['Skill'].lower().startswith('wisdom saving'):   # NL-68 (K14 s2): EACH hero saves; any one success is enough
+            ck = o['Check']
+            oks = []
+            for x in self.party:
+                parts = [(rules.mod(x['Abilities']['WIS']), 'WIS')] + ([(rules.proficiency(x['Level']), 'trained')] if 'WIS' in x.get('Saves', ()) else []) + rules.style_parts()
+                roll = rules.d20()
+                good = roll == 20 or (roll != 1 and roll + sum(a for a, _ in parts) >= ck['Dc'])
+                oks.append(good)
+                out.append('[ROLL] %s, Wisdom save: d20 %d %s = %d vs DC %d. %s' % (x['Name'], roll, ' '.join('%+d %s' % (a, w) for a, w in parts), roll + sum(a for a, _ in parts), ck['Dc'], 'SUCCESS' if good else 'FAILED'))
+            ok = any(oks)
+            out.insert(0, 'SUCCESS: one of you keeps the reason.' if ok else 'FAILED: nobody keeps it.')
+            out.append(self.words('Those who forgot stand still; the others lead them.' if not all(oks) else 'Nobody forgets. The cord was enough.'))
+            if not ok:
+                out.append('You stand in the ring a long time. Then one of you remembers the box, and walks to it, and you follow.')
+            o = dict(o, Check=None)
         if o['Check']:
             ck = o['Check']
             h, parts = self.best(ck['Skill'])
             self.scene['Hero'] = h['Name']
             roll = rules.d20()                       # NL 0.3.0: your own die if you chose to roll it
+            adv = re.search(r'Advantage With FLAG ([a-z0-9-]+)', r['Leads'])
+            if adv and adv.group(1) in self.flags:  # NL-71 (K15 s2): Bertil shows the way
+                second = rules.d20()
+                out.append('[ROLL] With advantage: d20 %d and %d, the better kept.' % (roll, second))
+                roll = max(roll, second)
             total = roll + sum(a for a, _ in parts)
             ok = total >= ck['Dc']
             if sid0.endswith('s09c') and r['Text'].startswith('Search'):
@@ -633,7 +727,7 @@ class World(object):
             if ' or ' in used:                       # K10 s6: a roll that offers two skills names the one used
                 used = max((k.strip() for k in used.split(' or ')), key=lambda k: sum(a for a, _ in self.best(k)[1]))
             out.append('[ROLL] %s, %s: d20 %d %s = %d vs DC %d. %s' % (h['Name'], used, roll, bits, total, ck['Dc'], 'SUCCESS' if ok else 'FAILED'))
-            what = re.sub(r'^\((With FLAG [a-z-]+|Once found)\)\s*', '', self.words(r['Text'])).rstrip('.')
+            what = re.sub(r'^\((With FLAG [a-z0-9-]+|Once found)\)\s*', '', self.words(r['Text'])).rstrip('.')
             ruled = self.life_checks.get(sid0)
             if ruled is not None:                    # NL-03: a ruled scene writes only its Life pair; no pair, no line; no numbers
                 pair = next((c['Life'] for c in ruled if c.get('Reply') == r['Text']), None)
@@ -641,7 +735,7 @@ class World(object):
                 if line:
                     self.life(h['Name'], self.words(line))
             elif sid0[-4:] in ('s09a', 's09b', 's09c', 's09d') or bool(ck['SuccessDo'] or ck['FailureDo'] or o['Fight']):
-                self.life(h['Name'], ('%s: did it, by %s.' if ok else '%s: tried, and could not.') % (what[:70], used))   # a scene with no ruled lines yet: still no numbers
+                self.life(h['Name'], ('%s: did it, by %s.' % (what[:70], used)) if ok else ('%s: tried, and could not.' % what[:70]))   # NL-68 hand-play: the failure line had one %s for two   # a scene with no ruled lines yet: still no numbers
             if sid0[-4:] in ('s09a', 's09b', 's09c', 's09d'):        # K10 s6: one try a check in a place scene
                 self.flags.append('tried=%s#%d=%s' % (sid0, vis[i], h['Name']))
             said = ck['Success'] if ok else ck['Failure']
@@ -652,6 +746,11 @@ class World(object):
             self.scene['Hero'] = self.party[0]['Name']
         if o['Say']:
             out.append(self.words(o['Say']))
+        for m in getattr(self, 'life_moments', {}).get(sid0, []):     # NL-63 (K12 s5): a moment that is not a check, in every hero's life
+            if m.get('Reply') in ('*', r['Text']) and m.get('Life') and m.get('Unless') not in self.flags:
+                for h in self.party:
+                    self.life(h['Name'], self.words(m['Life']))
+                break
         out += self._effects(o['Do'] + self.scenes[self.scene['Id']].get('AllDo', []))
         passed = bool(o['Check']) and bool(out) and 'SUCCESS' in out[0]
         if o.get('FightOn') == 'fail' and passed:
@@ -662,6 +761,9 @@ class World(object):
                 for h in self.party:
                     if h.get('Life') and h['Life'][-1] == self.LIFE_FLAGS['watch-kept']:
                         h['Life'][-1] = 'Told a dead man his watch was over, and was believed.'
+        if 'rats-woken' in self.flags and 'rats-fought' not in self.flags and not o['Fight']:   # NL-68 (K14 s3): BARE, the Stealth missed
+            self.flags.append('rats-fought')
+            o = dict(o, Fight='undercroft-rats')
         house = sid0[-4:] in ('s09a', 's09b', 's09c', 's09d')
         if sid0.endswith('s09b') and o['Goto'] == '9d':
             if 'trapdoor-open' not in self.flags:
@@ -697,6 +799,8 @@ class World(object):
         t = f.tok(f.current())
         if plan == 'lamp' and getattr(f, 'speaking', None):
             plan = 'fight'                                   # one speaks; the rest keep the owed dead off
+        if plan == 'lamp' and getattr(f, 'words', False) and f.can_light():   # NL-68 (K14): the guardian: say the words from a lit square
+            return out + self.fight_do('light')
         if not f.lamp:
             plan = 'fight'                                   # the cellar: nothing to light (K10)
         goal = f.lamp or (t['X'], t['Y'])
@@ -755,6 +859,172 @@ class World(object):
             self.scene['Said'] = out
             self.fight = None
             return out
+        if self.scene.get('Undercroft'):                           # NL-68 (K14): the guardian or the rats
+            if f.over == 'driven-off':
+                out.append('The king\'s servant looks at the light a long time. Then he steps aside, and bows, very slightly, to the box.')
+                life = 'Told a king\'s servant the light would be kept, and he stepped aside.'
+                self.flags.append('guardian-stepped-aside')
+            elif f.over == 'won':
+                out.append('It is over.' if self.scene['Undercroft'] == 'undercroft-rats' else 'The king\'s servant goes down on one knee, and then he is only a coat on the stones.')
+                life = 'Reached past something living in the dark for a box.' if self.scene['Undercroft'] == 'undercroft-rats' else 'Fought a king\'s servant who did not want to win.'
+            else:
+                out.append('Everyone is down. When you wake, the room is quiet, and the box is where it was, waiting.')
+                life = 'Went down under the river, in a room three hundred years old, and woke.'
+            for h in self.party:
+                self.life(h['Name'], life)
+            out += f.result(self.journal)
+            self.scene['Stage'] = 'after'
+            self.scene['Said'] = out
+            self.fight = None
+            return out
+        if self.scene.get('Coldbrook') == 'coldbrook-ford':        # NL-96 (K18 s5, s8): the ford
+            if f.over == 'enough':
+                out.append('The ranks stand still in the stream. Captain Amory sheathes his old sword and walks back to his fire. "Sit," he says. "Now we can talk."')
+                life, self.scene['Next'] = 'Said enough at the ford of Coldbrook, and the Host stopped.', '%s:s05' % self.chapter
+            elif f.over in ('bank', 'won'):
+                out.append('The north bank. Behind you the ranks stop in the water, and turn, and wait, as soldiers do when nobody has told them what comes next.')
+                life = 'Crossed the ford at Coldbrook with the Host at our heels.'
+            else:
+                out.append('Everyone is down in the shallows. The Host stops. When you wake, Captain Amory is sitting by his fire, waiting, as if nothing had happened.')
+                life, self.scene['Next'] = 'Went down in the ford at Coldbrook, and woke by the captain\'s fire.', '%s:s05' % self.chapter
+            for h in self.party:
+                self.life(h['Name'], life)
+            out += f.result(self.journal)
+            self.scene['Stage'] = 'after'
+            self.scene['Said'] = out
+            self.fight = None
+            return out
+        if self.scene.get('Coldbrook') == 'coldbrook-undercroft':  # NL-96 (K18 s6): the undercroft
+            if f.over in ('won', 'touched'):
+                out.append('The undercroft is still. On the stone table, under its cloth, the Seal waits.' if f.over == 'won' else
+                           'The undercroft holds its breath. The Seal is under your hand.')
+                life = 'Reached the Seal of Coldbrook in the king\'s undercroft.'
+            else:
+                out.append('Everyone is down. You wake at the foot of the stair, and the guardian is standing where it stood, in front of the table, waiting. You go back up.')
+                if 'seal-left' not in self.flags:
+                    self.flags.append('seal-left')
+                life, self.scene['Next'] = 'Went down in the undercroft of Coldbrook, and came back up without the Seal.', '%s:s11' % self.chapter
+            for h in self.party:
+                self.life(h['Name'], life)
+            out += f.result(self.journal)
+            self.scene['Stage'] = 'after'
+            self.scene['Said'] = out
+            self.fight = None
+            return out
+        if self.scene.get('House'):                                # NL-92 (K17 s5, s7): the House of Arrears
+            if f.minute_lost and 'minute-lost' not in self.flags:
+                self.flags.append('minute-lost')
+            if f.over == 'won':
+                out.append('The door guardian goes down on one knee in the doorway, and then it is only a coat on the threshold, and the grey beyond it is quiet.')
+                if f.minute_lost:
+                    out.append('But one of them got past you to the queue. The fisherwoman will not have her minute.')
+                life = 'Rang a bell with no tongue, and the door of the House of Arrears held.' if f.rang else 'Held the door of the House of Arrears.'
+            else:
+                out.append('Everyone is down. You wake in the queue outside, on the hill road, and the door is shut: Mother Eluned shut it herself.')
+                if 'minute-lost' not in self.flags:
+                    self.flags.append('minute-lost')
+                life = 'Went down in the House of Arrears, and woke in the queue outside.'
+                if self.style != 'story':
+                    who = [h['Name'] for h in self.party] if self.style == 'master' else [max(self.party, key=lambda h: self.journal.memories(h['Name']))['Name']]
+                    gone = [n for n in who if self.journal.strike(n)]
+                    if gone:
+                        out.append('%s %s one thing less.' % (' and '.join(gone), 'remembers' if len(gone) == 1 else 'each remember'))
+            for h in self.party:
+                self.life(h['Name'], life)
+            out += f.result(self.journal)
+            self.scene['Stage'] = 'after'
+            self.scene['Said'] = out
+            self.fight = None
+            return out
+        if self.scene.get('Deck'):                                 # NL-80 (K16 s4, s6): the deck of the Patience
+            if f.over == 'won':
+                out.append('The last of the drowned crew goes down on the deck and is only water and a coat. The ship creaks, and is quiet.')
+            elif f.over == 'door':
+                out.append('The drowned crew stand back from the master\'s door, dripping, as if you had always been expected.')
+            else:
+                out.append('Everyone is down. You wake in the boat, soaked, with the Patience still riding at anchor, its stern lamp lit, waiting for you.')
+                if self.style != 'story':
+                    who = [h['Name'] for h in self.party] if self.style == 'master' else [max(self.party, key=lambda h: self.journal.memories(h['Name']))['Name']]
+                    gone = [n for n in who if self.journal.strike(n)]
+                    if gone:
+                        out.append('%s %s one thing less.' % (' and '.join(gone), 'remembers' if len(gone) == 1 else 'each remember'))
+            for h in self.party:                                     # ScreenPlay NL-81: over the side INSTEAD of the deck line
+                self.life(h['Name'], 'Went over the side of the Patience, and was hauled into the boat.' if h['Name'] in f.overboard
+                          else 'Fought the drowned on the deck of the Patience, by the light of an ordinary lamp.')
+            out += f.result(self.journal)
+            self.scene['Stage'] = 'after'
+            self.scene['Said'] = out
+            self.fight = None
+            return out
+        if self.scene.get('Defend'):                               # NL-71 (K15 s4, s6): the lamp over the Third Gate
+            if f.left:
+                self.count_move(owed=-100 * f.left)
+            if f.over == 'dawn-lit':
+                out.append('DAWN. The lamp over the Third Gate is still lit. Ferrand looks at it a long moment from the stair head, and goes down, and does not come back.')
+                self.flags.append('third-gate-lit')
+                life = 'Kept the lamp over the Third Gate lit from dusk to dawn.'
+            else:
+                out.append('DAWN. The lamp over the Third Gate is wrapped in grey cloth, and dark. Ferrand bows to it, as to a guest who is leaving, and goes down the stair.'
+                           if f.over == 'dawn-out' else
+                           'Everyone is down. The clerks wrap the lamp in grey cloth, carefully, and the roof goes dark. You wake at dawn under it.')
+                life = 'Lost the lamp over the Third Gate, and saw the count move the wrong way.'
+                if f.over == 'lost' and self.style != 'story':
+                    who = [h['Name'] for h in self.party] if self.style == 'master' else [max(self.party, key=lambda h: self.journal.memories(h['Name']))['Name']]
+                    gone = [n for n in who if self.journal.strike(n)]
+                    if gone:
+                        out.append('%s %s one thing less.' % (' and '.join(gone), 'remembers' if len(gone) == 1 else 'each remember'))
+            out.append(self.count_line())
+            for h in self.party:
+                self.life(h['Name'], life)
+            out += f.result(self.journal)
+            self.scene['Stage'] = 'after'
+            self.scene['Said'] = out
+            self.fight = None
+            return out
+        if self.scene.get('Road'):                                 # NL-61 (K13): the clerk's road
+            if f.over == 'driven-off':
+                out.append('THE CLOTH IS OFF. The lamp burns steady over the King\'s Road, and the court\'s duns have gone back toward Averin Cross.')
+                self.flags.append('cloth-torn')
+                life = 'Tore the cloth from a lamp that was still lit.'                      # Shakespeare NL-64
+            elif f.over == 'won':
+                out.append('The last dun lies in the road, a coat full of nothing, its candle still burning.')
+                life = 'Fought the court\'s duns in a flickering light.'                    # Shakespeare NL-64
+            else:
+                out.append('Everyone is down. The duns stand over you with their candles, read something none of you can hear, '
+                           'and walk back toward Averin Cross. You wake at dawn under the stuttering lamp.')
+                life = 'Went down on the King\'s Road under a half-wrapped lamp, and woke in the morning.'
+                if self.style != 'story':
+                    who = [h['Name'] for h in self.party] if self.style == 'master' else [max(self.party, key=lambda h: self.journal.memories(h['Name']))['Name']]
+                    gone = [n for n in who if self.journal.strike(n)]
+                    if gone:
+                        out.append('%s %s one thing less.' % (' and '.join(gone), 'remembers' if len(gone) == 1 else 'each remember'))
+            for h in self.party:
+                self.life(h['Name'], life)
+            out += f.result(self.journal)
+            self.scene['Stage'] = 'after'
+            self.scene['Said'] = out
+            self.fight = None
+            return out
+        if self.chapter == 'ch02' and (self.scene or {}).get('Id', '').startswith('ch02:'):   # NL-73: the weir is not the green (Shakespeare's hand-play)
+            if f.over in ('won', 'driven-off'):
+                out.append('THE BANK. The river\'s dead turn, all together, and walk back down into the water. The hand-lamp is still lit.')
+                life = 'Kept the light on the weir, and fought the river\'s dead to the bank.'
+            else:
+                out.append('Everyone is down. The river\'s dead step over you, wet and patient, and go back into the river. '
+                           'You wake on the weir walk at dawn, with the hand-lamp still in somebody\'s fist.')
+                life = 'Went down on the weir with the light still in hand, and woke on the planks at dawn.'
+                if self.style != 'story':
+                    who = [h['Name'] for h in self.party] if self.style == 'master' else [max(self.party, key=lambda h: self.journal.memories(h['Name']))['Name']]
+                    gone = [n for n in who if self.journal.strike(n)]
+                    if gone:
+                        out.append('%s %s one thing less.' % (' and '.join(gone), 'remembers' if len(gone) == 1 else 'each remember'))
+            for h in self.party:
+                self.life(h['Name'], life)
+            out += f.result(self.journal)
+            self.scene['Stage'] = 'after'
+            self.scene['Said'] = out
+            self.fight = None
+            return out
         if f.over == 'driven-off':
             out.append('DRIVEN OFF. The green is light, and the owed dead are gone back into the dark.')
             self.flags.append('lit-in-the-fight')
@@ -790,9 +1060,38 @@ class World(object):
         return [l for l in self.journal.payable() if l['Kind'] == 'memory'][:4]   # Gandor 10:27/10:37: up to four, oldest
         # first, never a promise or a thread
 
+    def thread_choices(self, holder):
+        return [l for l in self.journal.payable(holder['Name']) if l['Kind'] == 'thread' and not l.get('Marked')]   # NL-92 (K17 s3): a marked thread is passed by
+
     def choose_price(self, i):
         if not self.scene or self.scene.get('Stage') != 'choose':
             return []
+        if self.scene.get('ChooseThread'):                          # NL-68 (K14 s4): the Scale takes a thread
+            holder = next(h for h in self.party if h['Name'] == self.scene['ChooseThread'])
+            ch = self.thread_choices(holder)
+            if not 0 <= i < len(ch):
+                return []
+            line = ch[i]
+            if self.scene.pop('MarkThread', False):                 # NL-92 (K7 2, K17 s3): MARKED, not burned; nothing is struck
+                line['Marked'] = True
+                line['Text'] = '%s (marked: remembers everything %s did and not one thing %s said)' % (line['Text'], holder['Name'], holder['Name'])
+                out = ['The price, shown once: "%s"' % line['Text'], 'Nothing is struck. They will remember all of it but the voice.']
+                self.life(holder['Name'], 'Took the Bell Without a Tongue. Somebody at home will not remember the sound of this voice.')   # NL-93
+                self.scene.pop('ChooseThread', None)
+                out += self._effects(self.scene.pop('AfterPrice', []))
+                self.scene['Stage'] = 'after'
+                self.scene['Said'] = self.scene.get('Said', []) + out
+                return out
+            out = ['The price, shown once: "%s"' % line['Text'], 'Then it is gone.']
+            self.journal.pay(line['Id'])
+            self.life(holder['Name'], 'Weighed an alderman on the Scale, and paid with the memory of a kindness.' if self.chapter == 'ch05' else   # K15 s6
+                      'Weighed a stranger\'s debt on the Scale, and paid with the memory of a kindness.')
+            self.scene.pop('ChooseThread', None)
+            out.append('The pans swing and settle. The answer comes into %s\'s head as plainly as a sum.' % holder['Name'])
+            out += self._effects(self.scene.pop('AfterPrice', []))
+            self.scene['Stage'] = 'after'
+            self.scene['Said'] = self.scene.get('Said', []) + out
+            return out
         ch = self.price_choices()
         if not 0 <= i < len(ch):
             return []
@@ -800,10 +1099,14 @@ class World(object):
         out = ['The price, shown once: "%s"' % line['Text'], 'Then it is gone.']
         self.journal.pay(line['Id'])
         self.life(self.lighter()['Name'], 'Lit the Ninth Lamp. Paid for it with a memory, freely, and has not asked for it back.')
-        out.append('The Ninth is lit. The light runs west down the King\'s Road to meet Wickmere\'s.')
+        out.append(self.LIT_LINE.get(self.chapter, 'The lamp is lit, and the road can see.'))
         self.scene['Stage'] = 'after'
         self.scene['Said'] = self.scene.get('Said', []) + out
         return out
+
+    LIT_LINE = {'ch01': 'The Ninth is lit. The light runs west down the King\'s Road to meet Wickmere\'s.',     # NL-96: each chapter's own lamp
+                'ch06': 'The Fourteenth is lit again. The light comes down through the lamp house window like a moon that stays.',
+                'ch08': 'The great lamp of Coldbrook is lit, for the first time, perhaps, in three hundred years.'}
 
     def go_on(self):
         """After the reply's words: the next scene, or back to walking."""
@@ -818,9 +1121,10 @@ class World(object):
         if nxt == 'end':
             self.over = True
             n = int(self.chapter[2:]) if self.chapter[2:].isdigit() else 1
-            out = ['END OF CHAPTER %d.' % n]
-            if self.next_chapter_id():
-                out.append('(Enter, or a click: on to chapter %d.)' % (n + 1))      # NL-43: the road goes on
+            out = ['END OF %s %d.' % ('INTERLUDE' if self.chapter.startswith('in') else 'CHAPTER', n)]   # NL-71: in02 said "END OF CHAPTER 2"
+            nid = self.next_chapter_id()
+            if nid:                                                  # NL-71: after interlude 3 it is chapter 5, not 4
+                out.append('(Enter, or a click: on to %s %d.)' % ('interlude' if nid.startswith('in') else 'chapter', int(nid[2:])))      # NL-43: the road goes on
             return out
         if nxt and nxt in self.scenes and (nxt not in self.triggered() or nxt in self.played):
             return self.scene_start(nxt)
@@ -830,11 +1134,19 @@ class World(object):
 
     CARRY_FLAGS = ('ninth-lit', 'river-road-lead', 'receiver-face')      # NL-43: what chapter 1 hands chapter 2 (the interlude's FACTs; K12 s4)
 
+    INTERLUDE_BEFORE = {'ch04': 'in02', 'ch05': 'in03', 'ch06': 'in04', 'ch07': 'in05', 'ch08': 'in06', 'ch09': 'in07'}   # NL-96: Ebba before 8, Cuthbert (Chandler 4) before 9             # NL-68 (K14 s1), NL-71 (K15 s0): Leofric's night; Viggo's company
+
     def next_chapter_id(self):
         """'ch02' after 'ch01', if that chapter's files are in the story folder (NL-43)."""
-        if not self.chapter[2:].isdigit():
+        if self.chapter in self.INTERLUDE_BEFORE.values():            # NL-68 (K14): an interlude hands on to the chapter after it
+            nid = next(c for c, i in self.INTERLUDE_BEFORE.items() if i == self.chapter)
+        elif not self.chapter[2:].isdigit():
             return None
-        nid = 'ch%02d' % (int(self.chapter[2:]) + 1)
+        else:
+            nid = 'ch%02d' % (int(self.chapter[2:]) + 1)
+            il = self.INTERLUDE_BEFORE.get(nid)
+            if il and all(os.path.exists(os.path.join(STORY, f % il)) for f in ('%s-map.json', '%s-the-ninth-lamp.md', '%s-talk.json')):
+                nid = il
         ok = all(os.path.exists(os.path.join(STORY, f % nid)) for f in ('%s-map.json', '%s-the-ninth-lamp.md', '%s-talk.json'))
         return nid if ok else None
 
@@ -847,6 +1159,8 @@ class World(object):
         nw.journal = self.journal
         nw.flags += [f for f in self.flags if not f.startswith('seen=') and f not in nw.flags]
         nw.items += [i for i in self.items if i not in nw.items]
+        if 'the-scale' in nw.items and 'has-the-scale' not in nw.flags:
+            nw.flags.append('has-the-scale')                          # NL-71 (K15 s2): a save from before the flag
         nw._light_cache = {}
         return nw
 
@@ -859,12 +1173,38 @@ class World(object):
                     return 'Walk on down the road.' if m.get('Kind') == 'overworld' else 'Walk on.'
         return 'Walk on.'
 
+    def count(self):
+        """NL-71 (K15 s3): (living, owed dead, lamps lit, lamps) once chapter 5 has put it on screen, else None. Kept in the flags (saved, carried)."""
+        v = self.flags_value('count')
+        return tuple(int(n) for n in v.split(',')) if v else None
+
+    def count_set(self, living, owed, lit, of):
+        self.flags = [f for f in self.flags if not f.startswith('count=')] + ['count=%d,%d,%d,%d' % (living, max(0, owed), lit, of)]
+
+    def count_move(self, owed=0):
+        c = self.count()
+        if c:
+            self.count_set(c[0], c[1] + owed, c[2], c[3])
+
+    def count_line(self):
+        c = self.count()
+        return 'THE COUNT: LIVING {:,}. OWED DEAD {:,}. LAMPS STILL LIT {} of {}.'.format(*c) if c else ''
+
+    def lean(self):
+        """NL-71 (K15 s1): the interlude's lean, + doubting, - loyal."""
+        return next((int(f[5:]) for f in self.flags if f.startswith('lean=')), 0)
+
     def _effects(self, dos):
         out = []
         for d in dos:
+            if (self.scene or {}).get('ChooseThread') and (self.scene or {}).get('Choose'):   # NL-68 hand-play: after a relic's price is asked,
+                self.scene.setdefault('AfterPrice', []).append(d)                                 # what it buys waits until it is paid
+                continue
             name, arg = script.effect(d)
             if name == 'FLAG' and arg not in self.flags:
                 self.flags.append(arg)
+                if arg == 'patience-ladder':                        # NL-80 (K16 s4): who missed the climb comes up in round 2
+                    self.flags.append('ladder-hero=%s' % ((self.scene or {}).get('Hero') or self.party[-1]['Name']))
                 if arg in self.LIFE_FLAGS:
                     self.life((self.scene or {}).get('Hero') or self.party[0]['Name'], self.LIFE_FLAGS[arg])
             elif name in ('JOURNAL-LINE', 'JOURNAL-SAME'):
@@ -875,20 +1215,22 @@ class World(object):
                     out.append('JOURNAL: %s' % text)
             elif name == 'GIVE' and arg not in self.items:
                 self.items.append(arg)
-                out.append('You have the %s.' % arg.replace('-', ' '))
+                if arg == 'the-scale' and 'has-the-scale' not in self.flags:
+                    self.flags.append('has-the-scale')                   # K15 s2: chapter 5 asks for it as a flag
+                out.append('You have the %s.' % (arg[4:] if arg.startswith('the-') else arg).replace('-', ' '))
                 self._light_cache = {}
             elif name == 'DARK-ON':
                 self.dark_on = True
             elif name == 'DARK-TAKE':
                 self.journal.dark_takes(int(arg or 1))              # unchosen, unshown: noticed at camp (bible 4.4)
             elif name == 'BURN-CHOSEN':
-                if 'ninth-lit' not in self.flags:
+                if self.chapter == 'ch01' and 'ninth-lit' not in self.flags:   # NL-96: only chapter 1's lamp is the Ninth
                     self.flags.append('ninth-lit')                  # Dexter's flag: the map waits on it (Words.FlagWanted)
                     self._light_cache = {}
                 if self.price_choices():
                     self.scene['Choose'] = True              # the window asks which line; choose_price pays it
                 else:
-                    out.append('The Ninth is lit. The light runs west down the King\'s Road to meet Wickmere\'s.')
+                    out.append(self.LIT_LINE.get(self.chapter, 'The lamp is lit, and the road can see.'))
             elif name == 'CAMP':
                 for h in self.party:
                     h['Hp'] = h['MaxHp']
@@ -901,6 +1243,74 @@ class World(object):
                 out.append('LEVEL %s. Every hero is level %s.' % (arg, arg))
                 for h in self.party:
                     self.life(h['Name'], 'Came to level %s. The road teaches, if you live.' % arg)
+            elif name == 'MARK-THREAD':                             # NL-92 (K7 2, K17 s3): the Bell's price, a person MARKED
+                holder = next((h for h in self.party if h['Name'] == (self.scene or {}).get('Hero')), self.party[0])
+                if self.thread_choices(holder):
+                    self.scene['Choose'] = True
+                    self.scene['ChooseThread'] = holder['Name']
+                    self.scene['MarkThread'] = True
+                    out.append('The Bell wants its price from %s: someone who loves %s will remember everything %s did, and not one thing %s said. Whose memory is it?' % ((holder['Name'],) * 4))
+            elif name == 'BURN-THREAD-UNLESS' and arg in self.flags:    # K15 s2: the answer is known already; nothing is asked
+                out.append('The Scale has answered this before, at the bridge. Nobody needs to pay twice to remember it.')
+            elif name == 'BURN-THREAD-UNLESS':
+                out += self._effects(['BURN-THREAD'])
+            elif name == 'YEARS-GIVEN':                             # NL-80 (K7 2, K16 s5): the Rod's price, a year off the far end
+                holder = next((h for h in self.party if h['Name'] == (self.scene or {}).get('Hero')), self.party[0])
+                holder['YearsGiven'] = holder.get('YearsGiven', 0) + int(arg or 1)
+                self.life(holder['Name'], 'Gave a year, off the far end, to halve a tithe.')
+                out.append('%s uses the Rod. Years given: %d.' % (holder['Name'], holder['YearsGiven']))
+            elif name == 'COUNT-ON':                                # NL-71 (K15 s3): the count comes on screen and stays
+                if not self.count():
+                    self.count_set(12404, 9731, 47, 62)
+                    out.append(self.count_line())
+            elif name == 'COUNT-SET':
+                c = self.count() or (12404, 9731, 47, 62)
+                if arg == 'host':                                   # NL-96 (K18 s3): the Host at Coldbrook, once
+                    if 'host-counted' in self.flags:
+                        continue
+                    self.flags.append('host-counted')
+                    self.count_set(c[0], c[1] + 3000, c[2], c[3])
+                elif arg == 'host-stood-down':                      # K18 s3: two thirds go home
+                    self.count_set(c[0], c[1] - 2000, c[2], c[3])
+                elif arg == 'book':                                   # s07: the book's total (K15 s3)
+                    self.count_set(c[0], 11520, c[2], c[3])
+                elif arg == 'tithe':                                # NL-80 (K16 s3): the tithe taken while you watch
+                    self.count_set(c[0], c[1] + 200, c[2], c[3])
+                    self.flags.append('tithe-watched')
+                elif arg == 'tithe-halved':                         # K16 s3: the Rod halves it
+                    self.count_set(c[0], c[1] + (-100 if 'tithe-watched' in self.flags else 100), c[2], c[3])   # 12:24: half the tithe either way
+                elif arg == 'night':                                # s11: what the night left
+                    if 'third-gate-lit' not in self.flags:
+                        self.count_set(c[0], c[1] + 1000, c[2] - 1, c[3])
+                out.append(self.count_line())
+            elif name == 'BURN-THREAD' and arg == 'promise':        # NL-96 (K7 2, K18 s4): the Seal takes the PROMISE, no choice, shown first
+                order = [self.lighter()] + [h for h in self.party if h is not self.lighter()]
+                for h in order:
+                    pr = [l for l in self.journal.payable(h['Name']) if l['Kind'] == 'thread' and l['Text'].startswith('promise:') and not l.get('Marked')]
+                    if pr:
+                        if h is not order[0]:
+                            out.append('%s has no promise left to give. %s takes the Seal instead.' % (order[0]['Name'], h['Name']))
+                        out.append('The price, shown once: "%s"' % pr[0]['Text'])
+                        self.journal.pay(pr[0]['Id'])
+                        out.append('Then it is gone. On %s\'s sheet the line reads: promise: ----' % h['Name'])
+                        self.life(h['Name'], 'Took the Seal of Coldbrook, and paid with a promise: the one made before any lamp was lit.')
+                        break
+                else:
+                    out.append('Nobody has a promise left to give. The Seal stays on the table.')
+            elif name == 'BURN-THREAD':                             # NL-68 (K14 s4): a relic's price, a THREAD, chosen and shown first
+                holder = next((h for h in self.party if h['Name'] == (self.scene or {}).get('Hero')), self.party[0])
+                if self.thread_choices(holder):
+                    self.scene['Choose'] = True
+                    self.scene['ChooseThread'] = holder['Name']
+                    out.append('The Scale wants its price from %s: the memory of a kindness done to %s. Which one is it?' % (holder['Name'], holder['Name']))
+            elif name == 'FACT-NUDGE':                              # NL-71 (K15 s1): the company leans loyal or doubting; a counter
+                n = self.lean() + (1 if arg == 'company-doubting' else -1)
+                self.flags = [f for f in self.flags if not f.startswith('lean=')] + ['lean=%d' % n]
+            elif name == 'FACT-BY-LEAN':                            # K15 s1: "talk to my company first" follows the lean
+                n = self.lean()
+                fact = 'company-doubting' if n > 0 else ('company-loyal' if n < 0 else 'company-split')
+                if fact not in self.flags:
+                    self.flags.append(fact)
             elif name == 'THREAD-PROMISE-NOTE':
                 self.journal.add('party', 'A promise to Oswin: we will come back.', kind='promise')   # never payable (Gandor 10:27)
                 out.append('JOURNAL: A promise to Oswin: we will come back.')

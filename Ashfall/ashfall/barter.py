@@ -75,6 +75,9 @@ def price_buy(state, item_id):
 
 def price_sell(state, item_id):
     bv = float(rules.item(item_id)['Bv']) * wants(state, item_id)
+    if state.get('Seams'):                                    # AF-40 step 3: a store on a dark Glowline makes a quarter less (S17 2 at 4)
+        from . import game, seams
+        bv = bv * seams.store_pct(state, state.get('Module'), game.knots()) / 100.0
     return int(bv * 0.5 * (100 + state['Shop']['Deal']) / 100.0)
 
 
@@ -97,6 +100,12 @@ def wealth(state):
             if it and it['Kind'] == 'goods':
                 total += float(it['Bv']) * q
     return int(total)
+
+
+def would_take(state, amount):
+    """AF-40 step 4 (Dexter hand-play 12-09: a 40 bv price took a 120 bv globe, no change): what _pay would take, touching nothing."""
+    import copy
+    return _pay({'Party': copy.deepcopy(state['Party'])}, amount)
 
 
 def _pay(state, amount):

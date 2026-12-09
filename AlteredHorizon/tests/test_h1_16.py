@@ -135,7 +135,11 @@ class TheNightTurns(unittest.TestCase):
         game.command(st, 'room')
         game.command(st, 'mend')
         self.assertEqual(bot.pick(st), 'back')                                # two watches left: not to bed
-        for style, want in (('story', 100), ('thick', 90), ('master', 80)):   # Gandor's targets, 120 people, 28 nights
+        # Gandor's targets, 120 people, 28 nights. AH-24 (Gandor 12-09 11:28, 11:30): with street trouble in (4 % x danger a watch out,
+        # a won trouble pays 20 x danger), the careful bot meets all its bills thick 89 %, master 79 % (was 94 / 81 with no trouble).
+        # RULED: for a world with street trouble the targets are thick 86 and master 70 (they were 90 and 80). NetRunner's table:
+        # Fun\AlteredHorizon\research\AH-24_measure_out.txt.
+        for style, want in (('story', 100), ('thick', 86), ('master', 70)):
             rs = [bot.play(s, 28, style) for s in range(120)]
             got = 100 * sum(1 for r in rs if r['Over'] or r['Paid'] >= 4) // 120
             self.assertGreaterEqual(got, want, style)

@@ -163,6 +163,401 @@
      "Look": "net"
     }
    ]
+  },
+  "cs5": {
+   "Title": "Twenty Meters",
+   "Frames": [
+    {
+     "Text": "EXT. THE FORGOTTEN PLAZA. The crew comes up a stair into sunlight and every conversation in the square stops.",
+     "Dur": 6,
+     "Look": "plaza"
+    },
+    {
+     "Text": "A slow pan: Syndicate enforcers on the north steps; a Resistance cell by the dry fountain; between them, empty paving.",
+     "Dur": 8,
+     "Look": "plaza"
+    },
+    {
+     "Text": "Teodra Halfmoon stands up from the fountain's edge. A Syndicate lieutenant steps down one stair. Neither speaks.",
+     "Dur": 6,
+     "Look": "plaza"
+    },
+    {
+     "Text": "The camera ends between the two sides, on the crew, in the middle of the empty space.",
+     "Dur": 6,
+     "Look": "plaza"
+    }
+   ],
+   "Memory": "Twenty meters of paving nobody was standing on.",
+   "When": "start of Part 4",
+   "Skippable": true
+  },
+  "cs6": {
+   "Title": "The Container",
+   "Frames": [
+    {
+     "Text": "EXT. BLACKLIGHT, NIGHT, SMOG. A container with old glyphs painted over the Syndicate marks. The glyphs glow.",
+     "Dur": 5,
+     "Look": "container"
+    },
+    {
+     "Text": "A crew hand touches the door. Under the hand the glow goes from violet to green.",
+     "Dur": 4,
+     "Look": "containergreen"
+    },
+    {
+     "Text": "The door bulges outward from inside. Metal screams.",
+     "Dur": 4,
+     "Look": "container"
+    },
+    {
+     "Text": "Something that was a Syndicate operative comes out: half of him a man in a Syndicate jacket, half breachlight in the shape of a man. OPERATIVE (two voices, the second a moment late): Close it. Close it. Close it.",
+     "Dur": 8,
+     "Look": "halfman"
+    },
+    {
+     "Text": "Initiative.",
+     "Dur": 2,
+     "Look": "halfman"
+    }
+   ],
+   "Memory": "Close it. Close it. Close it.",
+   "When": "Part 5, before the fight",
+   "Skippable": true
+  },
+  "cs7": {
+   "Title": "He Talks While He Shoots",
+   "Frames": [
+    {
+     "Text": "INT. TRANSIT TUNNEL. Two tears in the air ahead; Riftstalkers step out, flickering.",
+     "Dur": 5,
+     "Look": "tunnel"
+    },
+    {
+     "Text": "Behind the crew, boots. The scarred guard from the morning walks into the tunnel light, rifle up, unhurried.",
+     "Dur": 5,
+     "Look": "tunnel"
+    },
+    {
+     "Text": "He finds {missed} first. SCARRED GUARD: I knew I knew your face. I never forget the ones who look away.",
+     "Dur": 8,
+     "Look": "tunnel"
+    },
+    {
+     "Text": "Initiative.",
+     "Dur": 2,
+     "Look": "tunnel"
+    }
+   ],
+   "Memory": "He never forgets the ones who look away.",
+   "When": "Part 6, only with flag scarred-guard",
+   "Skippable": true
+  },
+  "cs8": {
+   "Title": "The Bell",
+   "Frames": [
+    {
+     "Text": "INT. VAULT 42. The spiral ends in a chamber like the inside of a bell. Three guardians of crystal and stone turn slowly on their own axes.",
+     "Dur": 7,
+     "Look": "bell"
+    },
+    {
+     "Text": "Three pedestals: a flame with nothing to burn, a shard of cold light, a prism with no color.",
+     "Dur": 8,
+     "Look": "bell"
+    },
+    {
+     "Text": "The camera finds each crew member's face lit by a different relic.",
+     "Dur": 8,
+     "Look": "bell"
+    },
+    {
+     "Text": "The guardians stop turning. One tilts toward {looked}, the one nearest the prism when the scene began.",
+     "Dur": 6,
+     "Look": "bell"
+    },
+    {
+     "Text": "The glyphs on the walls light in order, top to bottom, like a word being spelled.",
+     "Dur": 8,
+     "Look": "bell"
+    }
+   ],
+   "Memory": "The guardians turned to the one who looked at the prism first.",
+   "When": "Part 8, the relic chamber",
+   "Skippable": true
+  },
+  "cs9": {
+   "Title": "It Answers",
+   "Frames": [
+    {
+     "Text": "INT. THE FOOT OF THE CHAMBER. Breach lanterns. The crew with its back to the wall.",
+     "Dur": 6,
+     "Look": "camp"
+    },
+    {
+     "Text": "Small talk: the crew's camp lines (iconic voices, book additions D; for made crews, lines by class). One laugh. One silence.",
+     "Dur": 18,
+     "Look": "camp"
+    },
+    {
+     "Text": "The vault hum changes pitch. Everyone stops.",
+     "Dur": 5,
+     "Look": "camp"
+    },
+    {
+     "Text": "On the Prism of the Forgotten, for the first time, a color: it shows the far stair, and a path down it that is not on any map.",
+     "Dur": 7,
+     "Look": "prismpath"
+    },
+    {
+     "Text": "From every lantern at once, faintly, a woman's voice through static. GRETA (static): {greta_line}",
+     "Dur": 9,
+     "Look": "prismpath"
+    },
+    {
+     "Text": "The lanterns go out. In the dark, the prism's path stays lit.",
+     "Dur": 6,
+     "Look": "prismpath"
+    },
+    {
+     "Text": "Hold.",
+     "Dur": 9,
+     "Look": "prismpath"
+    }
+   ],
+   "Memory": "Vault 43 is calling. Next time, it answers.",
+   "When": "Part 9, the camp; the end of the slice",
+   "Skippable": true
+  },
+  "cs10": {
+   "Title": "The True Path",
+   "Memory": "The Prism showed a door we had all walked past.",
+   "Skippable": true,
+   "Frames": [
+    {
+     "Text": "INT. THE CAMP, DAWN. Breach lanterns burned down to stubs. The crew asleep, except {holder}, who has not put the Prism down all night.",
+     "Dur": 4,
+     "Look": "camp"
+    },
+    {
+     "Text": "CLOSE on the Prism of the Forgotten. In its face, the coordinates resolve into a picture: a city block, from above. A fence. A concrete cap.",
+     "Dur": 5,
+     "Look": "prismpath"
+    },
+    {
+     "Text": "{holder} knows the block. Everybody knows the block. It is the one with GridCorp's quarantine signs on it.",
+     "Dur": 4,
+     "Look": "shaft",
+     "Super": "DAY TWO. 9 AM."
+    },
+    {
+     "Text": "The Prism's picture goes down, under the cap, and keeps going.",
+     "Dur": 3,
+     "Look": "quarantine"
+    }
+   ],
+   "_src": "Shakespeare PX-62 (merged PX-64)"
+  },
+  "cs11": {
+   "Title": "Paid by the Hour",
+   "Memory": "They were told it was a maintenance job.",
+   "Skippable": true,
+   "Frames": [
+    {
+     "Text": "INT. THE STABILIZER GALLERY. A long room cut in the rock, lined with stabilizers like organ pipes. Every gauge glowing.",
+     "Dur": 4,
+     "Look": "gallery"
+    },
+    {
+     "Text": "Three people in GridCorp black. Two with rifles, bored. One kneeling at the biggest stabilizer with its panel open and a tablet plugged into it.",
+     "Dur": 5,
+     "Look": "gallery"
+    },
+    {
+     "Text": "CLOSE on the tablet: PROJECT ABYSS - STAGE 3 - BRING INTEGRITY TO 0 AND HOLD.",
+     "Dur": 4,
+     "Look": "gallery",
+     "Super": "NOON. THE STABILIZER GALLERY."
+    },
+    {
+     "Text": "The technician glances up at {lead}, and back at her tablet. \"Four minutes,\" she says, to her team.",
+     "Dur": 3,
+     "Look": "gallery"
+    }
+   ],
+   "_src": "Shakespeare PX-62 (merged PX-64)"
+  },
+  "cs12": {
+   "Title": "It Is Listening",
+   "Memory": "The Iron Spire is listening.",
+   "Skippable": false,
+   "Frames": [
+    {
+     "Text": "INT. THE ENGINE CHAMBER. Quiet. The crew stands where the last round left them.",
+     "Dur": 4,
+     "Look": "engine"
+    },
+    {
+     "Text": "The engine's hum changes. Not louder. Shaped. As if it were carrying something.",
+     "Dur": 5,
+     "Look": "engine"
+    },
+    {
+     "Text": "Through it, faintly, a woman's voice, the same one from the lanterns last night. GRETA (static): \"...not on the old Geneva band this time. I am in the hum. You are standing in the hum. The Iron Spire is listening. Get out of the hum...\"",
+     "Dur": 7,
+     "Look": "engine"
+    },
+    {
+     "Text": "Every crew member's pad lights at once with the same line, from nobody.",
+     "Dur": 4,
+     "Look": "engine",
+     "Super": "THE IRON SPIRE IS LISTENING."
+    },
+    {
+     "Text": "The pads light, and the engine turns a little faster, as if it read them too.",
+     "Dur": 3,
+     "Look": "engine",
+     "If": "engine-open"
+    },
+    {
+     "Text": "Wide on the chamber, the crew small, the engine large, and far above them, very small, a square of daylight at the top of the shaft.",
+     "Dur": 3,
+     "Look": "engine",
+     "IfNot": "it-noticed"
+    },
+    {
+     "Text": "Wide on the chamber. For one frame the engine's lines of light all point at the crew. Then the square of daylight, very small, far above.",
+     "Dur": 4,
+     "Look": "engine",
+     "If": "it-noticed"
+    }
+   ],
+   "_src": "Shakespeare PX-62 (merged PX-64)"
+  },
+  "cs13": {
+   "Title": "Forty Seconds",
+   "Memory": "Forty seconds of hum, and a voice under it.",
+   "Skippable": true,
+   "Frames": [
+    {
+     "Text": "INT. THE SAFEHOUSE, MORNING. The recorder on the table. Four cups of bad coffee going cold.",
+     "Dur": 4,
+     "Look": "camp",
+     "Super": "DAY THREE. 9 AM."
+    },
+    {
+     "Text": "{lead} presses play. The hum fills the room, low, patient. Everyone leans in without meaning to.",
+     "Dur": 6,
+     "Look": "camp"
+    },
+    {
+     "Text": "Under it, slowed down, a woman's voice: \"...The Iron Spire is listening...\" And then, so faint it might be the machine: \"...is that you...\"",
+     "Dur": 6,
+     "Look": "camp"
+    },
+    {
+     "Text": "Nobody reaches to stop it. It plays to the end, and then the room is very quiet.",
+     "Dur": 3,
+     "Look": "camp"
+    }
+   ],
+   "_src": "Shakespeare PX-72 (merged PX-74)"
+  },
+  "cs14": {
+   "Title": "Is Anyone There",
+   "Memory": "She asked if we were real.",
+   "Skippable": true,
+   "Frames": [
+    {
+     "Text": "INT. THE RELAY FLOOR. The terminal's screen, and the cursor blinking after ARE YOU STILL THERE.",
+     "Dur": 4,
+     "Look": "gallery",
+     "Super": "2 PM. THE FORTY-FIRST FLOOR."
+    },
+    {
+     "Text": "GRETA (static): \"Hello. I am sorry. I do not know how long I have. I do not know how long I have had. Are you real? You sound real. People who sound real have stopped being, before.\"",
+     "Dur": 8,
+     "Look": "gallery",
+     "IfNot": "lost-p16-listening"
+    },
+    {
+     "Text": "GRETA (static): \"...hello... I am sorry... the line was... are you real... you sound real...\"",
+     "Dur": 8,
+     "Look": "gallery",
+     "If": "lost-p16-listening"
+    },
+    {
+     "Text": "GRETA (static): \"My name is Greta Heller. I think. I went into the Spire with Riven Sky. I remember going in. I do not remember coming out, and I do not think I did.\"",
+     "Dur": 7,
+     "Look": "gallery"
+    },
+    {
+     "Text": "On the service stair, boots. A lot of them, in a hurry.",
+     "Dur": 4,
+     "Look": "gallery"
+    },
+    {
+     "Text": "GRETA (static): \"They are coming for the relay. They always come for the relay. Please. Keep it open. I have something to tell you.\"",
+     "Dur": 3,
+     "Look": "gallery"
+    }
+   ],
+   "_src": "Shakespeare PX-72 (merged PX-74)"
+  },
+  "cs15": {
+   "Title": "The Way In",
+   "Memory": "We heard her. We know the way in.",
+   "Skippable": false,
+   "Frames": [
+    {
+     "Text": "INT. THE RELAY FLOOR, EVENING. The crew round the terminal. Out of the window, the Upper Spires, and past them the black needle, its light on.",
+     "Dur": 4,
+     "Look": "camp"
+    },
+    {
+     "Text": "GRETA (static): \"Riven Sky left a way in. The north stair, under the old relay mast, and a door that still answers to their codes. I will give you the codes. I have had a long time to remember them.\"",
+     "Dur": 9,
+     "Look": "camp",
+     "If": "riven-sky-way"
+    },
+    {
+     "Text": "GRETA (static): \"There is one thing I am not sure of. I remember dying. I remember it the way you remember a film. I do not know what that makes me. Come and find out. Please.\"",
+     "Dur": 9,
+     "Look": "camp",
+     "If": "riven-sky-way"
+    },
+    {
+     "Text": "Static. Then, clear as a bell for three words, and gone: GRETA (static): \"...the north stair...\"",
+     "Dur": 8,
+     "Look": "camp",
+     "If": "riven-sky-hint"
+    },
+    {
+     "Text": "{lead} says her name into the terminal, twice. Nothing comes back but the hum.",
+     "Dur": 5,
+     "Look": "camp",
+     "If": "riven-sky-hint"
+    },
+    {
+     "Text": "Wide: the crew small at the window, the city enormous, and on the horizon the Iron Spire, lit, as if it were waiting.",
+     "Dur": 6,
+     "Look": "camp",
+     "Super": "THE IRON SPIRE"
+    },
+    {
+     "Text": "Far below, under the whole city, something turns over in the dark, and the Spire's light flickers once, as if it noticed.",
+     "Dur": 3,
+     "Look": "camp",
+     "If": "engine-open"
+    },
+    {
+     "Text": "The light on the terminal goes out. The adventure is over. The road to the Spire begins.",
+     "Dur": 3,
+     "Look": "camp",
+     "Super": "LEVEL 6"
+    }
+   ],
+   "_src": "Shakespeare PX-72 (merged PX-74)"
   }
  },
  "Pockets": {

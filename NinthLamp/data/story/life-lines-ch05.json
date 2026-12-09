@@ -1,0 +1,22 @@
+{
+ "_about": "The Ninth Lamp, chapter 5: Life lines (Gandor K15 s6; words Shakespeare's, NL-74, 2026-12-09). Shape as ch02-ch04. FOR THE BUILD (NL-71): the DEFEND fight's end, every hero: lit at dawn 'Kept the lamp over the Third Gate lit from dusk to dawn.' / out 'Lost the lamp over the Third Gate, and saw the count move the wrong way.' The s04 Scale line is the holder's alone, written when the thread is paid (world.choose_price, NL-71); with FLAG weighed-the-patron nothing is paid and there is no line. Interlude 3, every hero: 'Heard, later, how the other company came back to Sevengates.'",
+ "Checks": {
+  "ch05:s06": [
+   {
+    "Reply": "Knock, and ask to see the book.",
+    "Life": [
+     "Knocked at the census office and asked to see the book, and was let in. Nobody had asked before.",
+     null
+    ]
+   }
+  ]
+ },
+ "Moments": {
+  "ch05:s09": [
+   {
+    "Reply": "(With FLAG company-doubting) \"Viggo. Now.\"",
+    "Life": "Stood on the Third Gate with Viggo's company, all eight of us."
+   }
+  ]
+ }
+}

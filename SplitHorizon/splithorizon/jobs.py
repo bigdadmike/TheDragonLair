@@ -174,13 +174,27 @@ def pay_with_negotiation(state, payout):
     return int(payout) + int(payout) * min(30, 3 * journal.skill_rank(state, 'negotiation')) // 100
 
 
+ACT4_FALLBACK = 8    # Gandor 12-09 11:51 (SH-53): Act 4 waits for a3-nemesis, or 8 days into Act 3; no one is held forever
+
+
+def act4_ready(state):
+    """SH-53: Act 3's last scene, the nemesis, has been seen, or Act 3 is 8 days old. A save in Act 3 from before this
+    has no Act3Day: its 8 days count from the first look."""
+    if 'a3-nemesis' in state['Scenes']:
+        return True
+    start = state.get('Act3Day')
+    if start is None:
+        start = state['Act3Day'] = int(state['Day'])
+    return int(state['Day']) - int(start) >= ACT4_FALLBACK
+
+
 def act_for(state):
     act = 1
     if int(state['Wins']) >= 2:
         act = 2
     if 'knows-clause19' in state['Flags']:
         act = 3
-    if int(state['Wins']) >= 7 and int(state['Act']) >= 3:
+    if int(state['Wins']) >= 7 and int(state['Act']) >= 3 and (int(state['Act']) >= 4 or act4_ready(state)):
         act = 4
     if int(state['Wins']) >= 10 and int(state['Act']) >= 4:
         act = 5
@@ -288,6 +302,8 @@ def complete_job(game, summary, job):
             lines.extend(world.new_day(state, content))
     if act_for(state) > int(state['Act']):
         state['Act'] = act_for(state)
+        if int(state['Act']) == 3:
+            state['Act3Day'] = int(state['Day'])                # SH-53: Act 4's fallback counts from here
         news.act(state, content, state['Act'])
     return lines
 

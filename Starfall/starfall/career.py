@@ -136,7 +136,7 @@ def options(state):
     c, pc = state['Create'], state['Pc']
     step = c['Step']
     if step == 'welcome':
-        return [('%s. (%s)' % (v[0], ('%+d to your checks' % v[1]) if v[1] else 'the rules as written'), 'style:' + k) for k, v in STYLES.items()]
+        return [('%s. (%s)' % (v[0], ('%+d to your checks' % v[1]) if v[1] else ('foes a step tougher, no grace from the Trust' if k == 'master' else 'the rules as written')), 'style:' + k) for k, v in STYLES.items()]
     if step == 'dice':
         return [('%s.' % v[0], 'dice:' + k) for k, v in DICE.items()]
     if step == 'name':

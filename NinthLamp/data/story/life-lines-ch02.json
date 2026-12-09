@@ -1,0 +1,78 @@
+{
+ "_about": "The Ninth Lamp, chapter 2: Life lines (Gandor K12 s5: the moments are ruled, the words are Shakespeare's; the ch01 rule stands: a Life records what changed the hero or the road; a failure is one line and never hidden; no numbers). Shakespeare (desk), NL-63, 2026-12-09. Checks: as ch01 (Reply exactly as in ch02-the-ninth-lamp.md; Life [passed, failed]; a null half writes nothing; Life null = routine). Moments (new): a reply that is not a check; its one Life line goes in EVERY hero's life; Reply '*' = any reply in that scene. NL-73: the two fight replies' line moved to the weir fight's end in world.py (won or lost), so a lost fight never says 'fought to the bank'.",
+ "Checks": {
+  "ch02:s02": [
+   {
+    "Reply": "\"{hero}, how far before nightfall?\"",
+    "Life": null
+   }
+  ],
+  "ch02:s03": [
+   {
+    "Reply": "\"{hero}, watch the ploughmen.\"",
+    "Life": [
+     "Watched the dead plough a widow's field at dusk, and saw that they were not angry.",
+     "Watched the dead plough a widow's field at dusk, and could not tell what they were."
+    ]
+   }
+  ],
+  "ch02:s04": [
+   {
+    "Reply": "\"Do you know who sends them?\"",
+    "Life": [
+     "Heard of a kind lady in grey who comes round with a slate and asks after the children.",
+     "Asked who sends the dead to plough, and was told nobody does. They come."
+    ]
+   }
+  ],
+  "ch02:s06": [
+   {
+    "Reply": "\"{hero}, look at the cord.\"",
+    "Life": [
+     "Knew the knot on the weir post: the Ninth's knot, tied to come undone in one pull.",
+     null
+    ]
+   },
+   {
+    "Reply": "\"{hero}, search the reeds.\"",
+    "Life": [
+     "Found a schoolchild's slate in the reeds, with the name of a village at the head of every column.",
+     null
+    ]
+   }
+  ],
+  "ch02:s08": [
+   {
+    "Reply": "\"Who told you it would come back?\"",
+    "Life": [
+     "Saw that Constance believes every word, and has never once asked who it helps.",
+     "Listened to Constance and could not tell what in it was true."
+    ]
+   }
+  ]
+ },
+ "Moments": {
+  "ch02:s07": [
+   {
+    "Reply": "*",
+    "Life": "Drank tea on the stilts with the woman who put out the Ninth."
+   }
+  ],
+  "ch02:s09": [
+   {
+    "Reply": "Put the hand-lamp out and wait.",
+    "Life": "Put the light out on the weir and let the river's dead go by."
+   }
+  ],
+  "ch02:s12": [
+   {
+    "Reply": "\"Then we go to Averin Cross.\"",
+    "Life": "Went to Averin Cross after the Receiver."
+   },
+   {
+    "Reply": "\"Give us a day. Then Averin Cross.\"",
+    "Life": "Rested a day in Aldersford, then went to Averin Cross after the Receiver."
+   }
+  ]
+ }
+}

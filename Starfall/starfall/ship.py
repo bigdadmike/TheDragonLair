@@ -151,6 +151,20 @@ def settle(state, lifting=False):
     month_end(state, landing=landed is not None, lifting=lifting)
 
 
+def arrears(state, out=None):
+    """SF-70 (Gandor 12-09 12:08 b): the marks never go below zero. A charge you cannot meet goes onto the paper as arrears."""
+    ship = state.get('Ship')
+    if not ship or state.get('Marks', 0) >= 0:
+        return 0
+    short = -int(state['Marks'])
+    state['Marks'] = 0
+    ship['Balance'] = int(ship.get('Balance', 0)) + short
+    state['Arrears'] = int(state.get('Arrears', 0)) + short
+    if out is not None:
+        out.append('You are %s short. The Trust puts it on the paper: %s owing now.' % (core.mk(short), core.mk(ship['Balance'])))
+    return short
+
+
 def month_end(state, landing=False, lifting=False):
     """At the first port call after each due day: the crew, the air, the overhaul fund and the Trust.
     landing: True when called as the ship comes down out of the Long (travel.land), so a payment taken later than
@@ -163,6 +177,7 @@ def month_end(state, landing=False, lifting=False):
         out += ['', '--- END OF THE CYCLE ---']
         state['Marks'] -= w + life + over
         out.append('Wages %s, life support %s, overhaul fund %s.' % (core.mk(w), core.mk(life), core.mk(over)))
+        arrears(state, out)
         if state['Marks'] > state.get('CycleStart', 0):
             core.gain_xp(state, core.data()['Xp']['Cycle'], 'a cycle in profit')
         state['CycleStart'] = state['Marks']
@@ -222,15 +237,16 @@ def month_end(state, landing=False, lifting=False):
                     state['Flags'].append('flagged')
             if ship['Missed'] >= 3:
                 out.append('Three in a row. There is a Trust crew at the airlock.')
-                if state['Marks'] >= paper['RepoPay']:
-                    state['Marks'] -= paper['RepoPay']
-                    ship['Balance'] = max(0, ship['Balance'] - paper['RepoPay'])
+                ask = min(paper['RepoPay'], ship['Balance'])   # SF-70 (Gandor 12-09 12:08 a): never more than is owed
+                if state['Marks'] >= ask:
+                    state['Marks'] -= ask
+                    ship['Balance'] = max(0, ship['Balance'] - ask)
                     ship['Missed'] = 0
-                    out.append('You pay %s on the spot. They leave. They are not sorry.' % core.mk(paper['RepoPay']))
+                    out.append('You pay %s on the spot. They leave. They are not sorry.' % core.mk(ask))
                 else:
-                    out.append('You do not have the %s.' % core.mk(paper['RepoPay']))
+                    out.append('You do not have the %s.' % core.mk(ask))
                     from . import selwood                   # Gandor 18:00 4: the first time, Mister Selwood is at the counter
-                    if selwood.offer(state, paper['RepoPay']):
+                    if selwood.offer(state, ask):
                         return
                     out.append('They take the keys.')
                     state['Screen'] = 'over'

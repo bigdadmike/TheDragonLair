@@ -104,6 +104,48 @@ def levers(st, power):
     return sorted(eid for eid, state in cache(st).items() if state == 'held' and by_id(eid)['Power'] == power)
 
 
+# LEVERAGE, SELL IT (H2 s4; Gandor desk AH-07, 12-09): a held echo about a power, sold once to its RIVAL, in a district the rival runs:
+# 100 creds x that district's danger (H2's "tier"), and the rival likes you better. Altered Horizon has no standing, only heat, so
+# "standing +3 with the rival" is RULED here as HEAT -3 with the rival. The rivals, ruled in pairs (each the other's):
+RIVALS = {'the Arcology Board': 'the Old Families', 'the Old Families': 'the Arcology Board',      # new towers against old money
+          'the Dock Unions': 'the Transit Authority', 'the Transit Authority': 'the Dock Unions',   # the docks against the lines
+          'the Lantern Syndicate': 'the Open Channel', 'the Open Channel': 'the Lantern Syndicate', # the crime against the ones who air it
+          'the Free Clinics': 'the Night Markets', 'the Night Markets': 'the Free Clinics'}        # the free cure against the sold one
+SELL_PER_DANGER = 100
+SELL_HEAT = -3
+
+
+def sellable(st, buyer):
+    """The held, unspent echoes the buyer would pay for: those about the buyer's rival."""
+    rival = RIVALS.get(buyer)
+    return levers(st, rival) if rival else []
+
+
+# LEVERAGE, BROADCAST IT (H2 s4; NetRunner AH-07, 12-09): a held echo about a power, aired through the Open Channel, in a
+# district the Open Channel runs: jobs against that power in this city pay +25 % for seven nights; your heat with it +2.
+CHANNEL = 'the Open Channel'
+BROADCAST_PAY = 1.25
+BROADCAST_NIGHTS = 7
+BROADCAST_HEAT = 2
+
+
+def broadcastable(st, here_power):
+    """{power: first echo id} the Open Channel would air here: held, unspent echoes about any power but the Channel itself."""
+    if here_power != CHANNEL:
+        return {}
+    out = {}
+    for eid, state in sorted(cache(st).items()):
+        p = by_id(eid)['Power']
+        if state == 'held' and p and p != CHANNEL and p in RIVALS and p not in out:
+            out[p] = eid
+    return out
+
+
+def aired(st, power):
+    """True while a broadcast about this power is still paying (the seven nights)."""
+    return st.get('Broadcast', {}).get(power, 0) > st['Night']
+
+
 def spend(st, eid):
     cache(st)[eid] = 'spent'
 
@@ -122,7 +164,7 @@ def lines(st):
         for eid, state in sorted(cache(st).items()):
             if state == want:
                 e = by_id(eid)
-                out.append('%s (%s, %s): %s' % (label, {'RU': 'rumour', 'WI': 'witness', 'RE': 'record'}[e['Grade']],
+                out.append('%s (%s, %s): %s' % ('SOLD' if label == 'PLAYED' and eid in st.get('Sold', []) else label, {'RU': 'rumour', 'WI': 'witness', 'RE': 'record'}[e['Grade']],
                                                 e['Power'] if e['Power'] != 'world' else 'the world', _say(e)))
     if not cache(st):
         out.append('Nothing yet. The street talks; a run remembers.')

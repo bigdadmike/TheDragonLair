@@ -1192,7 +1192,11 @@
       },
       "FailDo": {
        "hp": -3
-      }
+      },
+      "PassText": [
+       "\"Look at it,\" you shout, over the corn. \"Half a field and a few sacks. Is that worth a grave each?\"",
+       "The leader whistles once, sharp. Her raiders stop, blades up, breathing hard, and step back into the rows."
+      ]
      }
     }
    ]
@@ -2808,7 +2812,11 @@
       },
       "FailDo": {
        "hp": -4
-      }
+      },
+      "PassText": [
+       "\"You did remember everything,\" you say. \"That was the job, and you did it. But keeping is not the same as holding on. Let them go, and you will still remember them.\"",
+       "The Greymother is quiet for a long time. Roots creak all through the hall, letting go a little at a time."
+      ]
      }
     },
     {
@@ -3946,7 +3954,11 @@
       },
       "FailDo": {
        "hp": -5
-      }
+      },
+      "PassText": [
+       "\"A seed in a bin is counted,\" you say. \"A seed in the ground is a harvest. You were built to keep them safe for the planting, not instead of it.\"",
+       "The arms stop in the air. Somewhere deep in the machine, a very old instruction finds the one it was waiting for."
+      ]
      }
     },
     {

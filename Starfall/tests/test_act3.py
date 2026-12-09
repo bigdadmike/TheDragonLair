@@ -59,8 +59,11 @@ class ActThree(unittest.TestCase):
         self.assertIn('ending-' + ending, st['Flags'])
         self.assertEqual(st['Scene']['Id'], 'sf3-e-' + ending)
         lines = game._lines(st, game.scene(st)['Text'])
-        pick(st, 'Good morning.')
-        self.assertIsNone(st['Scene'])                                # the game goes on
+        pick(st, 'Turn the page.')
+        self.assertEqual(st['Scene']['Id'], 'sf3-after')              # SF-42 slice 4: the ledger and life, then the choice
+        pick(st, 'Keep flying.')
+        self.assertIn('kept-flying', st['Flags'])
+        self.assertIsNone(st['Scene'])                                # the game goes on, because she said so
         self.assertIsNone(game._story_port(st))                       # and act III does not come back
         return st, lines
 
@@ -102,7 +105,8 @@ class ActThree(unittest.TestCase):
         pick(st, '"So would I."')
         self.assertIn('ending-sent-long', st['Flags'])
         self.assertEqual(st['Scene']['Id'], 'sf3-e-sent-long')
-        pick(st, 'Good morning.')
+        pick(st, 'Turn the page.')
+        pick(st, 'Keep flying.')
         self.assertIsNone(game._story_port(st))
 
 
@@ -113,6 +117,20 @@ class ActThree(unittest.TestCase):
         lines = game._lines(st, game.scene(st)['Text'])
         i = next(k for k, l in enumerate(lines) if l.startswith('Commander Edwin Tresham.'))
         self.assertTrue(lines[i + 1].startswith('He keeps the letter.'))
+
+    def test_sf42_after_the_end_the_ledger_page_and_end_the_voyage(self):
+        st = fresh(301)
+        st['Flags'] += ['ending', 'ending-sent-long']
+        game.scene_start(st, 'starfall3:sf3-after')
+        st['Screen'] = 'scene'
+        page = game.body(st) if hasattr(game, 'body') else game.voyage_page(st)
+        self.assertTrue(any("THE CAPTAIN'S LEDGER AND LIFE" in l for l in page))
+        self.assertTrue(any('The ending: SENT LONG.' in l for l in page))
+        self.assertTrue(any('The log is open, Captain.' in l for l in page))
+        pick(st, 'End the voyage here.')
+        self.assertEqual(st['Screen'], 'over')
+        self.assertIn('Log closed, day 301', st['Over'])
+        self.assertEqual([c for _, c in game.options(st)], ['restart'])
 
 
 if __name__ == '__main__':

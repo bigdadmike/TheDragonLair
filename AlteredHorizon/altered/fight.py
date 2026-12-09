@@ -22,12 +22,20 @@ DEALT = 3
 OFF_HEAT, WON_HEAT = 2, 1
 
 
+from . import trouble  # noqa: E402  (AH-25: the street trouble's own words)
+
 def threat_for(tier, party=1):
     return 2 + int(tier) // 2 + max(0, int(party) - 1) // 2
 
 
 def on(st):
     return bool(st.get('Fight'))
+
+
+def _streets(f):
+    """AH-24: a mugger crew or a rival runner is nobody's people: no heat with the district's power for fighting them."""
+    t = f.get('Trouble')
+    return bool(t) and not t['Kind'].startswith('A corp sweep')
 
 
 def deal():
@@ -62,8 +70,9 @@ def options(st):
         out.append(('%s (%s, %d%%). A pass: threat %d to %d. A miss: a hurt.' % (
             way.capitalize(), ab, dice.odds(_parts(st, ab), dc(st)), f['Threat'], f['Threat'] - 1), 'fight:%s' % way))
     for way, ab in OFF:
-        out.append(('Break off: %s (%s, %d%%). A pass: out, heat +%d with %s. A miss: a hurt, and it goes on.' % (
-            way, ab, dice.odds(_parts(st, ab), dc(st)), OFF_HEAT, f['Power']), 'fight:off:%s' % way))
+        out.append((('Break off: %s (%s, %d%%). A pass: out. A miss: a hurt, and it goes on.' % (way, ab, dice.odds(_parts(st, ab), dc(st)))) if _streets(f) else
+                    ('Break off: %s (%s, %d%%). A pass: out, heat +%d with %s. A miss: a hurt, and it goes on.' % (
+                        way, ab, dice.odds(_parts(st, ab), dc(st)), OFF_HEAT, f['Power'])), 'fight:off:%s' % way))
     return out
 
 
@@ -91,8 +100,11 @@ def command(st, cmd):
     ok = dice.passed(r, ck['Parts'], ck['Dc'])
     f['Last'] = [way, 'pass' if ok else 'miss']
     if off and ok:
-        game.add_heat(st, f['Power'], OFF_HEAT)
-        out.append('You are out of it, and gone. ' + game.heat_line(f['Power'], st['Heat'][f['Power']]))
+        if _streets(f):
+            out.append(('You are out of it, and gone. ' + trouble.say(f['Trouble'], 'Off')).strip())
+        else:
+            game.add_heat(st, f['Power'], OFF_HEAT)
+            out.append('You are out of it, and gone. ' + game.heat_line(f['Power'], st['Heat'][f['Power']]))
         return out, _end(st, 'off')
     if ok:
         f['Threat'] -= 1
@@ -101,11 +113,14 @@ def command(st, cmd):
         st['Hurt'] += 1
         out.append('%s: it costs you. Hurt %d of %d%s.' % (way.capitalize(), st['Hurt'], game.HURT_MAX, ', and the fight goes on' if off else ''))
     if f['Threat'] <= 0:
-        game.add_heat(st, f['Power'], WON_HEAT)
-        out.append('WON. They will remember it. ' + game.heat_line(f['Power'], st['Heat'][f['Power']]))
+        if _streets(f):
+            out.append('WON. ' + (trouble.say(f['Trouble'], 'Won') or 'They will think twice about this street.'))
+        else:
+            game.add_heat(st, f['Power'], WON_HEAT)
+            out.append('WON. They will remember it. ' + game.heat_line(f['Power'], st['Heat'][f['Power']]))
         return out, _end(st, 'won')
     if st['Hurt'] >= game.HURT_MAX:
-        out.append('LOST. Three hurts, and the floor.')
+        out.append(('LOST. Three hurts, and the floor. ' + (trouble.say(f['Trouble'], 'Lost') if f.get('Trouble') else '')).strip())
         return out, _end(st, 'lost')
     f['Round'] += 1
     f['Dealt'] = deal()
@@ -115,7 +130,7 @@ def command(st, cmd):
 def _end(st, result):
     f = st.pop('Fight')
     st['Screen'] = f['Back'] if f['Back'] != 'fight' else 'district'
-    st['FightResult'] = {'Result': result, 'Power': f['Power'], 'Cell': f['Cell'], 'Rounds': f['Round']}
+    st['FightResult'] = {'Result': result, 'Power': f['Power'], 'Cell': f['Cell'], 'Rounds': f['Round'], 'Trouble': f.get('Trouble')}
     return result
 
 

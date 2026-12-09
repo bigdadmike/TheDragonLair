@@ -10,7 +10,7 @@ from phoenix import game  # noqa: E402
 def bot(seed, own=False, pick=0, style='thick'):
     st = game.new_game(seed)
     seen, n = [], 0
-    while st['Screen'] != 'end' and n < 500:
+    while st['Screen'] != 'end' and n < 1500:          # PX-43: P-2's first sitting plays on after Part 3
         n += 1
         seen.append(st['Screen'])
         o = game.options(st)

@@ -93,6 +93,7 @@ class TheTrustsGrace(unittest.TestCase):
     def fall(self, st, marks):
         st['Marks'] = marks
         st['Day'] = st['Due'] + 1
+        st['Cycle'] = max(st['Cycle'], st['Day'] + 1)     # SF-70: the paper alone (a cycle at 0 marks now goes onto the paper as arrears)
         st['Out'] = []
         ship.month_end(st)
 

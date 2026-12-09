@@ -68,6 +68,14 @@ def leads(state):
         out.append(("The Marigold's old lien", _by_name(state, 'Anchorhold'), "Take the lien papers to the Charter's counter at Anchorhold."))
     if ('has-the-book' in f or 'knows-the-date' in f) and 'turn-seen' not in f:
         out.append(('The date', _by_name(state, 'Anchorhold'), 'Something is due about day 300. Anchorhold will know more from day 150.'))
+    # SF-50 (Gandor desk 12-09; Shakespeare's SF-42 journal 18): the two patron chains that send you somewhere put it in the log,
+    # only what their opener said (words: Shakespeare, 12-09).
+    if 'chain-varn' in f and 'pat-v2' not in f:
+        out.append(('Something answering at Redoubt', _by_name(state, 'Redoubt'),
+                    "The Varn want a civilian hull to listen in Redoubt's yard: something there answers on the old fleet band. Six weeks, salvage at half."))
+    if 'chain-sarai' in f and 'pat-s2' not in f:
+        out.append(('A count at Sorrow', _by_name(state, 'Sorrow'),
+                    "The readers under Vellum: Sorrow was emptied forty-one years ago so nobody would count the ships going Long. Its lane has been kept closed since. Go and count what is still there."))
     if 'orrery-seen' in f and 'lastlight-seen' not in f and day >= 84:
         out.append(('A light at the edge', 'S39', 'They spoke of Lastlight at the Orrery: a keeper, and a long way out.'))
     return out
@@ -83,7 +91,7 @@ def entries(state):
     ship, out = state['Ship'], []
     if ship.get('Balance', 0) > 0:
         out.append(('THE PAPER', 'The Trust: %s due on day %d' % (shipmod.pay_words(state), state['Due']), None,
-                    '%s still owing on the ship. Pay at any Trust office (a hub), or lift and let it come due.' % core.mk(ship['Balance'])))
+                    '%s still owing on the ship. The Trust takes it on the day it falls due, wherever you are, if the marks are aboard.' % core.mk(ship['Balance'])))
     bf = state.get('BookedFor')
     if state.get('Booked') or state.get('BookedIce'):
         who = ', '.join(x for x in ('%d in cabins' % state['Booked'] if state.get('Booked') else '',

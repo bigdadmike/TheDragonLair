@@ -41,6 +41,9 @@ def generate(seed, districts=8):
             out[a]['Links'].append(b); out[b]['Links'].append(a)
     name = r.choice(CITY_NAMES)
     home_rules(out, seed)
+    gate = next((d for d in out if d['Power'] == GATE_HOLDER), out[-1])   # AH-07 step d: every city has the Gate, in the Transit
+    gate['Power'] = GATE_HOLDER                          # Authority's district. RULED (Gandor 11:29): with none (345 seeds in 1000),
+    gate['Gate'] = True                                  # the last district becomes theirs; home (district 0) stays as it was
     return {'Name': name, 'Seed': seed, 'Districts': out, 'Carriers': deal_carriers(seed)}
 
 
@@ -49,6 +52,23 @@ def generate(seed, districts=8):
 # Same seed, same deal. No screen lists it: the player learns it from echoes only. Its own dice: the city is the one this seed always made.
 CARRIERS = ['Aurelian', 'Brightwater', 'Halvorsen-Kato', 'Corvid', 'Tessellate']
 GATE_HOLDER = 'the Transit Authority'                   # H2 s3: the Transit Authority always holds the Gate, whoever is behind it
+
+
+def gate_id(town):
+    return next((d['Id'] for d in town['Districts'] if d.get('Gate')), next((d['Id'] for d in town['Districts'] if d['Power'] == GATE_HOLDER), len(town['Districts']) - 1))
+
+
+def other_city(first, avoid=()):
+    """H2 s2 (AH-07 step d): the city across the Line, made from the first city's seed; never the same name.
+    AH-41 (RULINGS-H3b s1): avoid, the names already held, so the Line's NEW city is never one you hold."""
+    for k in range(2, 60):
+        c = generate('%s|across|%d' % (first['Seed'], k))
+        if c['Name'] != first['Name'] and c['Name'] not in avoid:
+            break
+    g = c['Districts'][gate_id(c)]                       # Gandor 12-09 11:58: the crosser sleeps at the Gate; H1 16's home rule
+    if g['Danger'] > 2:                                  # (danger 1-2) holds for that district only, from its own seed
+        g['Danger'] = random.Random('gatehome|%s' % c['Seed']).randint(1, 2)
+    return c
 
 
 def deal_carriers(seed):
@@ -77,7 +97,7 @@ def behind(city, power):
 
 
 # H2 s2 / build notes step d: with one city there is nothing to cross to; the Gate is a place in the Transit Authority's district.
-GATE_LINE = 'The Gate is here too, behind the Transit Authority\'s shutters: a mark painted on the floor where travellers stand for four seconds. The sign says no crossings, not yet.'
+GATE_LINE = 'The Gate is here too, behind the Transit Authority\'s shutters: a mark painted on the floor where travellers stand for four seconds, and a ticket window for the Line.'
 
 
 HOME_MOODS = ['festive', 'booming', 'curfewed', 'flooded', 'feuding']
@@ -124,4 +144,4 @@ def arrive(d):
     p = d['Power']
     line = ARRIVE[d['Mood']].format(district=d['Name'], power=p[0].upper() + p[1:] if ARRIVE[d['Mood']].startswith('{power}') else p,
                                     Power=p[0].upper() + p[1:])          # AH-08: a power that starts a sentence
-    return line + (' ' + GATE_LINE if p == GATE_HOLDER else '')          # AH-07: the Gate, not yet (one city)
+    return line + (' ' + GATE_LINE if p == GATE_HOLDER else '')          # AH-07: the Gate (a crossing from here: game.py 'gate')

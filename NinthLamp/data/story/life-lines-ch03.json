@@ -1,0 +1,64 @@
+{
+ "_about": "The Ninth Lamp, chapter 3: Life lines (Gandor K13 s5: moments ruled; words Shakespeare's, NL-64, 2026-12-09). Shape as ch02 (Checks [passed, failed], null half = no line; Moments: one line to every hero, Reply '*' = any). THE FIGHT's two lines need the build (NL-61): when the cloth is torn, every hero: 'Tore the cloth from a lamp that was still lit.'; else at the fight's end: 'Fought the court's duns in a flickering light.'",
+ "Checks": {
+  "ch03:s01": [
+   {
+    "Reply": "\"{hero}, what do the posts have in common?\"",
+    "Life": [
+     "Saw that every marked post stands halfway between two great lamps, where their light meets.",
+     null
+    ]
+   }
+  ],
+  "ch03:s04": [
+   {
+    "Reply": "Push to the front, where you can see the book.",
+    "Life": [
+     "Pushed to the front of the night court, near enough to read the page.",
+     null
+    ]
+   }
+  ],
+  "ch03:s05": [
+   {
+    "Reply": "\"{hero}, watch the magistrate.\"",
+    "Life": [
+     "Watched the night magistrate look, every time, at one empty place on the front bench.",
+     null
+    ]
+   }
+  ],
+  "ch03:s07": [
+   {
+    "Reply": "\"I stand against it. What the lamps take, they take to keep the dark out.\"",
+    "Life": [
+     "Stood up in the night court and said the lamps take to keep the dark out. Some candles went down.",
+     "Stood up in the night court and said the lamps take to keep the dark out. Nobody looked again."
+    ]
+   }
+  ],
+  "ch03:s08": [
+   {
+    "Reply": "\"Who did you lose?\"",
+    "Life": [
+     "Asked the night magistrate who she lost. A daughter, two winters ago.",
+     "Asked the night magistrate who she lost, and was asked to leave."
+    ]
+   }
+  ]
+ },
+ "Moments": {
+  "ch03:s06": [
+   {
+    "Reply": "*",
+    "Life": "Heard what we paid at the Ninth read aloud in the night court."
+   }
+  ],
+  "ch03:s11": [
+   {
+    "Reply": "*",
+    "Life": "Took a page from the court's book: Owed, one king."
+   }
+  ]
+ }
+}

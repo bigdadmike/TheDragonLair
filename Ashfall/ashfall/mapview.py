@@ -194,6 +194,7 @@ def overlay(cv, state, mp, kn, s, small):
                 cv.tag_lower(cv.create_rectangle(b[0] - 3, b[1], b[2] + 3, b[3], fill=INK['paper'], outline=''), t)
         if p['Id'] in quests:
             cv.create_text(x + rr + 4, y - rr - 2, text='!', fill=INK['amber'], font=('Segoe UI', 12 if not small else 9, 'bold'))
+    seams_marks(cv, state, mp, P, s, small)                       # AF-57 (Dexter): the Seams, if any are open, burned or lost
     if me:
         x, y = P(me['X'], me['Y'])
         k = 17 * max(0.6, s)
@@ -221,6 +222,63 @@ def overlay(cv, state, mp, kn, s, small):
         if tv:
             cv.create_text(12, H * s - 12, anchor='sw', text='On the road: %s, %d more day%s' % (game.where(tv['Terrain']), tv['Left'], '' if tv['Left'] == 1 else 's'),
                            fill=INK['amber'], font=('Segoe UI', 10, 'bold'))
+
+
+def _knot_place(knot_id):
+    try:
+        with open(os.path.join(game.DATA, 'knots.json'), encoding='utf-8') as h:
+            return next((k.get('Place', '') for k in json.load(h).get('Knots', []) if k['Id'] == knot_id), '')
+    except Exception:
+        return ''
+
+
+def seams_marks(cv, state, mp, P, s, small):
+    """AF-57 (Dexter; AF-40 step 5, Gandor 19:24 "the tear on the line at each Knot"). From state['Seams'] (ashfall\\seams.py):
+    an OPEN Seam is a violet tear beside its Knot's place, with six pips under it filled to its clock (S17: a mark at 2, 4, 6);
+    a BURNED Knot is a dark scar there (closed for good by the line-craft); a place a Comer took is crossed in red. Seams ship
+    OFF (tuning Seams.On), so in today's game nothing is drawn. Violet is the Seam colour the land art already uses."""
+    sm = state.get('Seams') or {}
+    if not (sm.get('Open') or sm.get('Burned') or sm.get('Comers')):
+        return
+    byname = {p['Name'].lower(): p for p in mp['Places']}
+    k = max(0.6, s)
+    for seam in sm.get('Open', []):
+        p = byname.get(str(seam.get('Place', '')).lower())
+        if not p:
+            continue
+        x, y = P(p['X'], p['Y'])
+        east = p['X'] > W * 0.75                                  # near the east edge (Hinge is): the tear and its words go on the west side
+        x += (-20 if east else 20) * k
+        tear = [(x, y - 13 * k), (x + 4 * k, y - 7 * k), (x - 3 * k, y - 2 * k), (x + 5 * k, y + 3 * k), (x - 2 * k, y + 9 * k), (x + 2 * k, y + 14 * k)]
+        flat = [c for pt in tear for c in pt]
+        cv.create_line(*flat, fill='#3a2a50', width=max(2, int(7 * k)), tags=('seam',))               # the dark of it
+        cv.create_line(*flat, fill=INK['seam'], width=max(1, int(3 * k)), tags=('seam',))             # the light along it
+        clock = int(seam.get('Clock', 0))
+        for i in range(6):
+            px, py = x - 12 * k + i * 5 * k, y + 20 * k
+            cv.create_oval(px - 2 * k, py - 2 * k, px + 2 * k, py + 2 * k, fill=INK['seam'] if i < clock else '', outline=INK['seam'], tags=('seam',))
+        if not small:
+            t = cv.create_text(x + (-10 if east else 10) * k, y - 12 * k, anchor='e' if east else 'w', text='%s, clock %d of 6' % (seam.get('Name', 'a Seam'), clock),
+                               fill=INK['seam'], font=('Segoe UI', 9), tags=('seam',))
+            b = cv.bbox(t)
+            if b:
+                cv.tag_lower(cv.create_rectangle(b[0] - 3, b[1], b[2] + 3, b[3], fill=INK['paper'], outline='', tags=('seam',)), t)
+    for kid in sm.get('Burned', []):
+        p = byname.get(_knot_place(kid).lower())
+        if not p:
+            continue
+        x, y = P(p['X'], p['Y'])
+        x += 20 * k
+        cv.create_line(x - 4 * k, y - 10 * k, x + 3 * k, y + 10 * k, fill='#14100c', width=max(2, int(5 * k)), tags=('seam',))   # a scar: the Knot burned
+        cv.create_line(x - 4 * k, y - 10 * k, x + 3 * k, y + 10 * k, fill=INK['dim'], width=1, tags=('seam',))
+    for c in sm.get('Comers', []):
+        p = byname.get(str(c.get('Place', '')).lower())
+        if not p:
+            continue
+        x, y = P(p['X'], p['Y'])
+        r = 13 * k
+        cv.create_line(x - r, y - r, x + r, y + r, fill=INK['red'], width=2, tags=('seam',))          # a Comer stays: no board, no keeper
+        cv.create_line(x - r, y + r, x + r, y - r, fill=INK['red'], width=2, tags=('seam',))
 
 
 # ---------------------------------------------------------------- 1.9.22: the tile world

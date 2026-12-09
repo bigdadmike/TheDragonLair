@@ -258,6 +258,12 @@ class ButtonsTellTheTruth(unittest.TestCase):
         st, e = fight(engineer=False)
         self.assertNotIn('bracing', shipfight.stations(st))
 
+    def test_break_off_says_why_not(self):
+        st, e = fight(band='close')
+        self.assertIn('WHY NOT BREAK OFF: not from close range. Open to long range first, then run for the Long.', shipfight.body(st))
+        st, e = fight(band='long')
+        self.assertFalse(any(l.startswith('WHY NOT BREAK OFF') for l in shipfight.body(st)))
+
     def test_the_automation_starts_with_a_capital(self):
         self.assertTrue(shipfight._say('lock', False, name='the automation', foe='X').startswith('The automation'))
 

@@ -1,0 +1,59 @@
+{
+ "_about": "chapter 3 talk, from the scribe file's TALK section (Shakespeare); Gandor NL-61",
+ "People": {
+  "iverson": {
+   "Where": "her room behind the bench, Scene 8",
+   "Look": "A tired woman in a plain dress, her grey folded over the chair.",
+   "Words": {
+    "NAME": [
+     "Judith Iverson. Magistrate."
+    ],
+    "JOB": [
+     "I read the LIST, at night, so that people may hope."
+    ],
+    "LIST": [
+     "What is owed, and who owes it, and who will stand for them."
+    ],
+    "BOOK": [
+     "It is kept where everything owed is kept. I am only allowed to read it."
+    ],
+    "CONSTANCE": [
+     "She taught me sums. She was right about everything except how much it hurts."
+    ],
+    "DAUGHTER": [
+     "(She does not answer. She looks at the door.)"
+    ],
+    "BYE": [
+     "Go carefully. It is a long road and everyone on it owes something."
+    ],
+    "UNKNOWN": [
+     "That is not on the list."
+    ]
+   }
+  },
+  "candle-seller": {
+   "Where": "the market, Scene 2",
+   "Look": "An old man with a tray of thin grey candles.",
+   "Words": {
+    "NAME": [
+     "Never mind my name. Buy a CANDLE."
+    ],
+    "JOB": [
+     "Candles for the COURT."
+    ],
+    "COURT": [
+     "Sits after dark. Reads the names. You hold a candle in case it is yours."
+    ],
+    "CANDLE": [
+     "Penny each."
+    ],
+    "BYE": [
+     "Penny each."
+    ],
+    "UNKNOWN": [
+     "I just sell candles."
+    ]
+   }
+  }
+ }
+}

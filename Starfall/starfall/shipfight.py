@@ -258,7 +258,11 @@ def body(state):
         hurt = ['%s %s' % (a, 'DOWN' if lv >= 2 else 'damaged') for a, lv in sorted((e.get('Sys') or {}).items()) if lv]
         if hurt and not e.get('Gone'):
             lines.append('    %s: %s' % (e['Ship'], ', '.join(hurt)))
-    lines += ['', stations(state)]                       # s21.2: who is at each station
+    if crippled(ship['Hp'], ship['MaxHp']):                         # SF-48: the run button's WHY NOT (house rule)
+        lines += ['', 'WHY NOT BREAK OFF: the span drive is crippled. She cannot go Long until the hull is mended.']
+    elif f['Band'] != 'long':
+        lines += ['', 'WHY NOT BREAK OFF: not from %s range. Open to long range first, then run for the Long.' % f['Band']]
+    lines += ['', stations(state)]                       # s21.2: who is at each station (kept the last line: tests and the window read it)
     if crippled(ship['Hp'], ship['MaxHp']):
         lines += ['', '%s> She will not take much more. Striking your colours costs the cargo. Losing costs more.' % ship['Name']]
     return lines
@@ -313,6 +317,8 @@ LINES = {
 def _say(key, ok=True, **kw):
     t = LINES[key]
     t = t if isinstance(t, str) else t[0 if ok else 1]
+    if 'foe' in kw:                                                     # SF-46: "the two Wasps's signal" reads wrong
+        t = t.replace("{foe}'s", kw['foe'] + ("'" if kw['foe'].endswith('s') else "'s"))
     t = t.format(**kw) if t else ''
     return t[:1].upper() + t[1:]                                        # SF-11: 'the automation' starts a line with a capital
 
@@ -539,7 +545,11 @@ def options(state):
         o.append(('Open to %s range%s. (Pilot against DC %d, %d%%)' % (BANDS[i + 1], fires, helm_dc(e), pct), 'open'))
     if ship['Fighters'] - f['Out'] > 0:
         o.append(('Launch the wing. (%d ready)' % (ship['Fighters'] - f['Out']), 'launch'))
-    if f['Hail']:
+    if f['Hail'] and e['Faction'] in ('RW', 'LL'):                       # SF-46: the hail is a roll; the button says its odds
+        pc = state['Pc']
+        sk = 'Deceive' if core.rank(pc, 'Deceive') > core.rank(pc, 'Persuade') else 'Persuade'
+        o.append(('Hail them. (%s %d%%: talk them off; a miss and the fight goes on)' % (sk, core.odds(pc, sk, 15)), 'hail'))
+    elif f['Hail']:
         o.append(('Hail them.', 'hail'))
     if f['Band'] == 'long' and not crippled(ship['Hp'], ship['MaxHp']):
         o.append(('Break off for the Long. (Pilot against theirs, %d%% a try; two wins and you are gone; you have %d)' % (run_odds(state, e), f['Run']), 'run'))
@@ -801,7 +811,7 @@ def _hail(state, e):
         toll = 2000
         pc = state['Pc']
         skill = 'Deceive' if core.rank(pc, 'Deceive') > core.rank(pc, 'Persuade') else 'Persuade'
-        out.append('A tired voice: "This is the %s. Heave to and open your hatches, or we open them for you."' % e['Ship'])
+        out.append('A tired voice on the open channel: "Heave to and open your hatches, or we open them for you."')   # SF-46: not "This is the two Wasps." 
         if core.check(state, skill, 15, 'talking down the %s' % e['Ship']):
             if e['Faction'] == 'RW' and state['Marks'] >= toll:
                 state['Marks'] -= toll

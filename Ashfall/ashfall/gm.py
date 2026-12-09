@@ -825,9 +825,10 @@ def job_scenes(state, job, home):
         sc[p + 'go'] = _sc(['%s %s' % (job['Text'], job['Complication'])],
                            [{'Text': 'Set out (%d day%s).' % (job['Days'], '' if job['Days'] == 1 else 's'), 'Travel': {'To': 'gm:' + p + 's0', 'Days': job['Days'], 'Terrain': 'ruins'}},
                             {'Text': 'Not yet.', 'Goto': home}])
-    paid = {'quest': {q: 'done'}, 'give': {'Scrap': job['Pay'] if job['Truth'] != 'false' else job['Pay'] // 3}, 'xp': 40 * level(state), 'flag': 'gm-jobdone-%d' % n}
+    from . import seams                               # AF-40 step 3 (G1): the Comers' places cut work pay
+    paid = {'quest': {q: 'done'}, 'give': {'Scrap': seams.pay(state, job['Pay'] if job['Truth'] != 'false' else job['Pay'] // 3, job.get('Region'), _knots())}, 'xp': 40 * level(state), 'flag': 'gm-jobdone-%d' % n}
     if job['Truth'] == 'half':
-        paid['give']['Scrap'] = job['Pay'] // 2
+        paid['give']['Scrap'] = seams.pay(state, job['Pay'] // 2, job.get('Region'), _knots())
     sc[p + 'back'] = _sc(['It is done. %s' % ('The patron will want to hear it.' if job['Truth'] == 'true' else 'Whatever the truth of the rumour, you did the work.')],
                          [{'Text': 'Head home and collect (%d day%s).' % (job['Days'], '' if job['Days'] == 1 else 's'), 'If': {'flag': flag},
                            'Travel': {'To': 'gm:' + p + 'paid', 'Days': job['Days'], 'Terrain': 'ruins'}},
@@ -1170,3 +1171,9 @@ def around(state, town, name, home):
     line = pulse.report(state, town, name)[1] if t is not None else ''
     sc['around'] = _sc(['Around %s. %s' % (name, line)], ch)
     return 'around'
+
+
+def _knots():
+    """AF-40 step 4: the Knot table (game.knots; imported late, game imports gm)."""
+    from . import game
+    return game.knots()

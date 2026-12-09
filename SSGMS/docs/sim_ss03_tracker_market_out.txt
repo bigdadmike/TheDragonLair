@@ -1,0 +1,147 @@
+SS-03 (Shakespeare 2026-12-08 17:52 PT): one campaign from the Map Forge, a year (364 days) in the Campaign Tracker.
+14 places with shops, 13 spell shops.
+Auctions: 57 in the year = 4.4 a shop (Gandor measured 4.2).
+Lean spells begun: 22 = 1.6 a place (Gandor: between one and two a year).
+Caravans ending a lean: 21.
+Every spell shelf between 3 and 8 at the end: True. Today page shows the market: True. Page errors: [].
+Raw: see the JSON below.
+
+{
+ "loaded": true,
+ "stats": [
+  {
+   "n": "Vardale",
+   "size": "Small city",
+   "shelf": 10,
+   "lean": false,
+   "shops": [
+    3,
+    7
+   ]
+  },
+  {
+   "n": "Fenaeford",
+   "size": "Large city",
+   "shelf": 9,
+   "lean": false,
+   "shops": [
+    7,
+    7
+   ]
+  },
+  {
+   "n": "Quilton",
+   "size": "Large city",
+   "shelf": 10,
+   "lean": false,
+   "shops": [
+    8,
+    4
+   ]
+  },
+  {
+   "n": "Zelaton",
+   "size": "Large city",
+   "shelf": 10,
+   "lean": false,
+   "shops": [
+    6,
+    4
+   ]
+  },
+  {
+   "n": "Lorihaven",
+   "size": "Large town",
+   "shelf": 2,
+   "lean": true,
+   "shops": [
+    8
+   ]
+  },
+  {
+   "n": "Quilumere",
+   "size": "Village",
+   "shelf": 2,
+   "lean": false,
+   "shops": []
+  },
+  {
+   "n": "Lorhaven",
+   "size": "Village",
+   "shelf": 2,
+   "lean": false,
+   "shops": []
+  },
+  {
+   "n": "Duniawick",
+   "size": "Village",
+   "shelf": 2,
+   "lean": false,
+   "shops": []
+  },
+  {
+   "n": "Halormoor",
+   "size": "Small town",
+   "shelf": 4,
+   "lean": false,
+   "shops": [
+    7
+   ]
+  },
+  {
+   "n": "Norirmouth",
+   "size": "Village",
+   "shelf": 4,
+   "lean": false,
+   "shops": []
+  },
+  {
+   "n": "Alirford",
+   "size": "Small town",
+   "shelf": 5,
+   "lean": false,
+   "shops": [
+    8
+   ]
+  },
+  {
+   "n": "Dunuton",
+   "size": "Small town",
+   "shelf": 6,
+   "lean": false,
+   "shops": [
+    5
+   ]
+  },
+  {
+   "n": "Uleton",
+   "size": "Village",
+   "shelf": 4,
+   "lean": false,
+   "shops": []
+  },
+  {
+   "n": "Dunanhaven",
+   "size": "Small town",
+   "shelf": 6,
+   "lean": false,
+   "shops": [
+    8
+   ]
+  }
+ ],
+ "logs": {
+  "caravanAfterLean": 21,
+  "lean": 22,
+  "auctions": 57,
+  "sample": [
+   "A caravan reaches Halormoor after 6 weeks. The lean is over; what it brought is cheap this week.",
+   "An auction at the spell shop in Halormoor this week: a second-level scroll, 75 gp asked; one rival bidding.",
+   "An auction at the spell shop in Alirford this week: a second-level scroll, 75 gp asked; one rival bidding."
+  ]
+ },
+ "shelvesOk": true,
+ "todayHasMarket": true,
+ "pass": true,
+ "errs": []
+}

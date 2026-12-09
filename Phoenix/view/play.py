@@ -250,8 +250,8 @@ class View(object):
         self.draw_side(main_w)
         body = pygame.Rect(16, 64, main_w - 32, 380)
         pygame.draw.rect(s, PANEL, body, border_radius=8)
-        bg_look = ({0: 'underveil', 1: 'tower', 2: 'net'}.get(st['Part'])
-                   if st['Screen'] in ('part', 'assign', 'roll', 'outcome') and st['Crew'] else None)   # Dexter PX-07: Part 2 the tower, Part 3 the Riftnet corridor
+        bg_look = (({0: 'underveil', 1: 'tower', 2: 'net'}.get(st['Part']) or game.part(st).get('Look'))
+                   if st['Screen'] in ('part', 'assign', 'roll', 'outcome') and st['Crew'] else None)   # Dexter PX-07: Part 2 the tower, Part 3 the Riftnet corridor; PX-43: P-2 Parts carry their Look
         if st['Screen'] in ('welcome', 'style', 'dice', 'crew'):
             bg_look = 'spire'                                # Dexter PX-31: CS-0 "HOLD. The welcome (style, dice, creation) begins over this frame." 
         pic = self.look_pic(bg_look, (body.w, body.h)) if bg_look else None
@@ -323,7 +323,7 @@ class View(object):
     def draw_top(self, main_w):
         st, s = self.st, self.screen
         s.blit(self.font.render('CHILDREN OF THE RIFT', True, INK), (16, 14))
-        s.blit(self.small.render('P-1 v%s  %s  %s' % (VERSION, dict((k, n) for k, n, _ in game.styles()).get(st['Style']), 'your dice' if st['OwnDice'] else 'game dice'),
+        s.blit(self.small.render('%s v%s  %s  %s' % (BUILD, VERSION, dict((k, n) for k, n, _ in game.styles()).get(st['Style']), 'your dice' if st['OwnDice'] else 'game dice'),
                                  True, DIM), (16, 38))
         x = 300
         for k, c in game.data('parts')['Clocks'].items():
@@ -359,11 +359,22 @@ class View(object):
         if not st['Crew']:
             self.text(['Your crew will stand here.'], self.small, DIM, x0 + 16, 20, SIDE - 32)
 
-    TOKENS = {'echo': 'echo', 'tower guard': 'security', 'guard': 'security', 'security': 'security', 'enforcer': 'enforcer', 'node': 'node'}
+    TOKENS = {'echo': 'echo', 'tower guard': 'security', 'guard': 'security', 'security': 'security', 'enforcer': 'enforcer', 'node': 'node',
+              # Dexter PX-43: P-2's foes (PX-42 tokens)
+              'cell': 'cellfighter', 'operative': 'operative', 'riftstalker': 'riftstalker', 'turret': 'turret', 'construct': 'construct',
+              'syndicate guard': 'reinforcement', 'guardian': 'guardian',
+              'breach construct': 'shard', 'riftveil construct': 'construct',   # Dexter 12-09: wave 2's are green (Breach), the gate's violet (Gandor 19:22)
+              # Dexter PX-63: P-3's foes. Full names first: the word fallback would make an Abyss operative P-2's Syndicate operative
+              'abyss operative': 'abyssop', 'abyss technician': 'abysstech', 'technician': 'abysstech', 'abyss': 'abyssop',
+              'gridcorp security': 'gcsecurity', 'gridcorp': 'gcsecurity',
+              # Dexter PX-73: P-4's foes (full names first: 'Spire echo' must not fall back to P-1's echo)
+              'spire echo': 'spireecho', 'spire': 'spireecho', 'abyss lead': 'abysslead', 'lead': 'abysslead'}
 
     def token(self, name):
         """A foe's 48 px token from art (Dexter's, art\for-game), or None: then the plain box as before."""
         k = name.lower().strip()
+        if len(k) > 2 and k[-2] == ' ' and k[-1] in 'abcdefg':          # Dexter 12-09: 'Syndicate guard A' is a syndicate guard, not a tower guard
+            k = k[:-2]
         k = self.TOKENS.get(k) or next((self.TOKENS[w] for w in k.split() if w in self.TOKENS), None)     # 'Echo A' -> echo
         if not k:
             return None
@@ -400,7 +411,19 @@ class View(object):
 
     # Dexter PX-24: each fight names its board and where everyone stands on it (squares by role; nobody moves square to square yet)
     BOARDS = {'echoes': ('board_node.png', [(3, 2), (2, 3), (3, 4), (4, 3)], [(8, 2), (8, 4), (9, 3), (7, 3)]),
-              'corridor': ('board_corridor.png', [(2, 2), (1, 3), (2, 4), (3, 3)], [(11, 2), (11, 4), (12, 3), (10, 3)])}
+              'corridor': ('board_corridor.png', [(2, 2), (1, 3), (2, 4), (3, 3)], [(11, 2), (11, 4), (12, 3), (10, 3)]),
+              # Dexter PX-43: P-2's boards (PX-42, art\\p2\\README-P2-ART.md); squares on floor in each walk mask
+              'p4-brawl': ('board_plaza.png', [(2, 2), (1, 3), (2, 4), (3, 3)], [(11, 2), (11, 4), (12, 3), (10, 3), (12, 5)]),
+              'p5-container': ('board_pier.png', [(2, 3), (1, 3), (3, 2), (3, 4)], [(12, 2), (12, 4), (13, 3), (9, 4)]),
+              'p6-stalkers': ('board_tunnel.png', [(2, 1), (2, 3), (2, 5), (3, 3)], [(10, 1), (12, 2), (12, 4), (10, 5)]),
+              'p7-gate': ('board_gate.png', [(5, 5), (7, 5), (9, 5), (7, 2)], [(6, 3), (7, 3), (8, 3), (6, 4), (8, 4)]),
+              'p8-chamber': ('board_chamber.png', [(1, 3), (2, 2), (2, 4), (3, 3)], [(5, 1), (9, 1), (5, 5), (9, 5), (6, 2), (8, 2), (6, 4)]),
+              # Dexter PX-63: P-3's boards (art\\p3\\README-P3-ART.md): the technician beside the stabilizer (7,3)
+              'p10-security': ('board_shafthead.png', [(1, 3), (2, 2), (2, 4), (3, 3)], [(11, 2), (12, 4), (10, 5)]),
+              'p12-abyss': ('board_gallery.png', [(1, 3), (2, 2), (2, 4), (3, 3)], [(9, 2), (9, 4), (8, 3)]),
+              # Dexter PX-73: P-4's boards (art\\p4\\README-P4-ART.md), by the table's fight ids
+              'p16-listening': ('board_listening.png', [(3, 2), (2, 3), (3, 4), (4, 3)], [(8, 2), (8, 4), (9, 3)]),
+              'p17-channel': ('board_relay.png', [(1, 3), (2, 2), (2, 4), (3, 3)], [(9, 2), (9, 4), (8, 3)])}
 
     def board_pic(self, scale, name='board_node.png'):
         key = ('board', name, scale)

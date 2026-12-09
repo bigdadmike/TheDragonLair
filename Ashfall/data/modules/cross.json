@@ -2350,7 +2350,11 @@
        "flag": [
         "cross-hale-talked"
        ]
-      }
+      },
+      "PassText": [
+       "\"It will power a gate,\" you say. \"And then something will come through it, and you will need a bigger lamp, and a bigger one after that. You know how this ends, Hale. You have always known.\"",
+       "Hale looks at the cutting tool as if he has never seen it. He lowers it. The Kindler, free of the blade's edge, flares once, white, and the ring throws him off his feet."
+      ]
      }
     },
     {
@@ -3287,7 +3291,11 @@
       "What": "touch the thing's mind, and feel",
       "PassDo": {
        "xp": 150
-      }
+      },
+      "PassText": [
+       "You reach for the engine the way you would reach for a frightened dog, and find what it was built from: a hundred small cold fears, pressed together until they forgot they were people's.",
+       "You do not fight them. You hold them, one at a time, and tell each one it can stop now."
+      ]
      }
     },
     {
@@ -3303,7 +3311,11 @@
       "What": "say to Corr: stop this, or your",
       "PassDo": {
        "xp": 150
-      }
+      },
+      "PassText": [
+       "\"Look at the hose, Marshal,\" you shout. \"Look where it is pointing. It does not know your men from mine. It only knows warm.\"",
+       "Corr looks. His own guard is nearest the feed. He shouts the word again, the other way round, and his voice breaks on it."
+      ]
      }
     },
     {
@@ -4324,7 +4336,11 @@
       "What": "name every witness who saw you buy",
       "PassDo": {
        "xp": 30
-      }
+      },
+      "PassText": [
+       "You name them, one by one: the pan-woman who weighed it, the boy who loaded it, the carter who saw your coin. \"That is a lot of people to make hard, Garrick.\"",
+       "He counts them on his face, and runs out of room."
+      ]
      }
     },
     {
@@ -4334,7 +4350,11 @@
       "Dc": 12,
       "Pass": "cross-q10-choice",
       "Fail": "cross-q10-brawl",
-      "What": "show him the black box and bluff that"
+      "What": "show him the black box and bluff that",
+      "PassText": [
+       "You set the black box on a sack and let its little light blink. \"It heard all of it,\" you say. \"Hesper Drum hears it next.\"",
+       "Garrick does not know what the box is. That is the whole trick, and it works."
+      ]
      }
     },
     {
@@ -6935,7 +6955,8 @@
     {
      "Text": "I read the switch-bank, and what it listens to.",
      "If": {
-      "role": "tinker"
+      "role": "tinker",
+      "noflag": "seen:cross:cross-mid-tapes"
      },
      "Check": {
       "Skill": "Tech",
@@ -6960,9 +6981,22 @@
     },
     {
      "Text": "I ask Pru to play her tapes.",
-     "Goto": "cross-mid-tapes"
+     "Goto": "cross-mid-tapes",
+     "If": {
+      "noflag": "seen:cross:cross-mid-tapes"
+     }
+    },
+    {
+     "Text": "\"I have heard enough. Back down, before whoever that was comes up.\"",
+     "Goto": "cross-mid-ambush"
     }
-   ]
+   ],
+   "Done": {
+    "Flag": "seen:cross:cross-mid-room",
+    "Text": [
+     "The dish at the window turns, and turns, listening. Pru has put Ines's reels back in order, all but one."
+    ]
+   }
   },
   "cross-mid-tapes": {
    "Text": [
@@ -6971,7 +7005,7 @@
    "Choices": [
     {
      "Text": "I ask who that is.",
-     "Goto": "cross-mid-ambush",
+     "Goto": "cross-mid-tapes-who",
      "Do": {
       "flag": [
        "cross-mid-cradle"
@@ -6983,7 +7017,7 @@
      "If": {
       "flag": "cross-merrin-along"
      },
-     "Goto": "cross-mid-ambush",
+     "Goto": "cross-mid-room",
      "Do": {
       "flag": [
        "cross-mid-cradle"
@@ -11273,6 +11307,17 @@
        "Ammo": 2
       }
      }
+    }
+   ]
+  },
+  "cross-mid-tapes-who": {
+   "Text": [
+    "\"I do not know,\" Pru says. \"Ines did not know either. She kept it because it was the only reel she was ever afraid of.\" Unit Nine says nothing at all, which is not like it."
+   ],
+   "Choices": [
+    {
+     "Text": "Put the reel back, and go back to the room.",
+     "Goto": "cross-mid-room"
     }
    ]
   }

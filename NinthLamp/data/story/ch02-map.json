@@ -1,5 +1,5 @@
 {
- "_about": "NL-43 (Doc 12-08): chapter 2 \"What the River Owes\" (Shakespeare scribe ch02, Gandor K12). Opens in Aldersford, lit; the river road is told in scenes (no walking map yet: NL-42 paints it).",
+ "_about": "NL-43 (Doc 12-08): chapter 2 \"What the River Owes\" (Shakespeare scribe ch02, Gandor K12). Opens in Aldersford, lit; the river road is walked (NL-62, Dexter 12-09: scenes 2, 3, 6 and 11 are on the ground).",
  "Chapter": "ch02",
  "Start": {
   "Map": "aldersford",
@@ -196,6 +196,18 @@
    "Cost": 2,
    "Board": "~",
    "Tile": "marsh"
+  },
+  "p": {
+   "Name": "the plank walk",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "dirt"
+  },
+  "s": {
+   "Name": "the house on stilts",
+   "Walk": false,
+   "Tile": "roof"
   }
  },
  "Maps": {
@@ -220,7 +232,7 @@
     "T..#,,#..#,,/..#,,#...~~",
     "TT.##/#..####..####..-~~"
    ],
-   "Exit": "wall",
+   "Exit": "edge",
    "Lamps": [
     {
      "Id": "ninth",
@@ -316,15 +328,239 @@
      "Why": "chapter 2 opens in Aldersford, the morning after the Ninth was lit"
     }
    ],
-   "EdgeNote": "The river road waits for the miller's word. Talk first."
+   "EdgeNote": "The river road waits for the miller's word. Talk first.",
+   "ExitTo": {
+    "Map": "overworld",
+    "At": [
+     2,
+     4
+    ],
+    "Facing": "S"
+   },
+   "ExitsBy": [
+    {
+     "Edge": "S",
+     "Col": 21,
+     "To": {
+      "Map": "overworld",
+      "At": [
+       2,
+       4
+      ],
+      "Facing": "S"
+     },
+     "If": "scene:ch02:s01",
+     "Else": "The river road waits for the miller's word. Talk first."
+    },
+    {
+     "Edge": "S",
+     "To": {
+      "Map": "overworld",
+      "At": [
+       2,
+       4
+      ]
+     },
+     "If": "flag:never-this-way",
+     "Else": "Not that way. The river road is the lane out of the bottom of the town."
+    },
+    {
+     "Edge": "N",
+     "To": {
+      "Map": "overworld",
+      "At": [
+       2,
+       4
+      ]
+     },
+     "If": "flag:never-this-way",
+     "Else": "Not that way. The river road is the lane out of the bottom of the town."
+    },
+    {
+     "Edge": "E",
+     "To": {
+      "Map": "overworld",
+      "At": [
+       2,
+       4
+      ]
+     },
+     "If": "flag:never-this-way",
+     "Else": "Not that way. The river road is the lane out of the bottom of the town."
+    },
+    {
+     "Edge": "W",
+     "To": {
+      "Map": "overworld",
+      "At": [
+       2,
+       4
+      ]
+     },
+     "If": "flag:never-this-way",
+     "Else": "Not that way. The river road is the lane out of the bottom of the town."
+    }
+   ]
+  },
+  "overworld": {
+   "Kind": "overworld",
+   "Name": "the river road",
+   "Picture": "riverroad.png",
+   "TileMiles": 0.67,
+   "_about": "NL-62 (Dexter 12-09): Aldersford to the drowned mill. two-thirds of a mile a step, so the Ninth's 8 miles of reach (CANON 6.2) is 12 steps and ends on the turning below the ford (scene 2). The farm in the bend is halfway, the mill a day's walk (scene 2's Survival line).",
+   "Rows": [
+    "............TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    ".OOO........TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    ".OOO===========__=TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    ".OOO........T-.~~.TTTTTTTTTTTTTTTTTTTTTTT...TTTTTTTTTTTT",
+    "............T-.~~~TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "............T-TT~~TTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "............T-TT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    ".......TTTTTT--T~~TTTTT..TTTT...TTTTTTTTTTTTTTTTTTTTTTTT",
+    ".......TT....T-T~~~T.....TTTTTT...TTTTTTTTTT..TTTTTTTTTT",
+    ".......TT....T-TT~~~~~~~~~~~~~TTTTTTTTTTTTTT.~~~~~~~~~~T",
+    ".......TTTTTTT-....~~\"\"\"\"..\"\"\"\".TTTTTTTTTTTTT~~~~~~~~~~T",
+    "TTTTTTTT....TT--...TT\"\"\"\"nn\"\"\"\"~~~~TTTTTT...T~~~MMM~~~~T",
+    "TTTTTTTTTTTT...----TTT...--\"\"\"\".T~~TT....Twww~~~MMM~~~~T",
+    "TTTTTTTTTTTTTTTTTT----------....T~~~T....Twww~~~~~~~ss~T",
+    "TTTTTTTTTTTTTTTTTTTTTT\"\"\"\"\"----.T.~~TTT..Twww~~~~~~pss~T",
+    "TTTTTTTTTTT..TTTTTTTTT\"\"\"\"\"...-.~~~~........~~pppppp~~~T",
+    "TTTTTTTTTTT..TTT....TT\"\"\"\"\"...-~~~TT......wwwpp~~~~~~~~T",
+    "TTTTTTTTTTTTTTTT....TT......---~~TTT....~~wwpp~~~~~~~~~T",
+    "TTTTTTTTTTTTTT....TTTTTTTTTT-T~~~TTT~~~~~~---wwwwwwTTTTT",
+    "TTTTTTTTTTTTTT........TTTTTT----~~---------..wwwwwwTTTTT",
+    "TTTTTTTTTTTTTTTTTT....TTTTTT...----............TTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+   ],
+   "Exit": "none",
+   "EdgeNote": "Willows and water. The road is the way.",
+   "Places": [
+    {
+     "Id": "aldersford",
+     "Name": "Aldersford",
+     "Tiles": "O",
+     "Area": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "Goes": "aldersford",
+     "ArriveAt": [
+      21,
+      13
+     ]
+    },
+    {
+     "Id": "abernathy",
+     "Name": "the Abernathy farm",
+     "Tiles": "n",
+     "Area": [
+      [
+       25,
+       11
+      ],
+      [
+       26,
+       11
+      ]
+     ],
+     "Goes": null
+    }
+   ],
+   "Lamps": [
+    {
+     "Id": "ninth",
+     "Name": "the Ninth",
+     "At": [
+      2,
+      2
+     ],
+     "Within": "aldersford",
+     "ReachTiles": 12,
+     "Lit": true,
+     "LitBy": "flag:ninth-lit"
+    }
+   ],
+   "Posts": [],
+   "Gates": [],
+   "People": [],
+   "Tokens": [],
+   "Touches": [],
+   "Triggers": [
+    {
+     "Scene": "ch02:s02",
+     "Area": [
+      [
+       13,
+       5
+      ],
+      [
+       13,
+       6
+      ]
+     ],
+     "Once": true,
+     "Why": "the turning, on the Ninth's last lit step: 'the great lamp's light lies across the turning like a doorstep'"
+    },
+    {
+     "Scene": "ch02:s03",
+     "Area": [
+      [
+       21,
+       0
+      ],
+      [
+       21,
+       21
+      ]
+     ],
+     "Once": true,
+     "Why": "at dusk, the farm in the bend of the river, the fields being ploughed"
+    },
+    {
+     "Scene": "ch02:s06",
+     "Area": [
+      [
+       43,
+       0
+      ],
+      [
+       43,
+       21
+      ]
+     ],
+     "If": "scene:ch02:s05",
+     "Once": true,
+     "Why": "the bank where the plank walk goes out to the stilt house beside the drowned mill"
+    },
+    {
+     "Scene": "ch02:s11",
+     "Place": "aldersford",
+     "If": "scene:ch02:s10",
+     "Once": true,
+     "Why": "back up the river road into the light"
+    }
+   ],
+   "Dark": {
+    "SendsOneIn": 8,
+    "Where": "unlit tiles only, never the party's own",
+    "AppearsAt": "the edge of sight",
+    "Src": "Gandor K6 2.1"
+   }
   }
  },
  "Words": {
   "_how": "Scene ids are ch01:sNN in the chapter file's order (Scene 1 = ch01:s01). If keys: flag:<name>, scene:<id> (that scene has played). LitBy is an If. Talk is <file>:<person id>.",
   "FlagsUsed": [
-   "ninth-lit",
-   "ask-gwilym"
+   "ask-gwilym",
+   "ninth-lit"
   ],
-  "FlagSetBy": "ninth-lit: set when Scene 11's BURN-CHOSEN is paid (Doc 0.1.0; Shakespeare 10:06: the name stands)."
+  "FlagSetBy": "ninth-lit: set when Scene 11's BURN-CHOSEN is paid (Doc 0.1.0; Shakespeare 10:06: the name stands).",
+  "Dexter-NL-62": "Stand-in line for Shakespeare: Aldersford's other edges say 'Not that way. The river road is the lane out of the bottom of the town.'."
  }
 }

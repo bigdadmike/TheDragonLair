@@ -1,0 +1,59 @@
+{
+ "_about": "chapter 7 talk, from the scribe file's TALK section (Shakespeare); Gandor K17, NL-92",
+ "People": {
+  "eluned": {
+   "Where": "the House, Scenes 4 to 11",
+   "Look": "A small woman in grey with a ledger under her arm.",
+   "Words": {
+    "NAME": [
+     "Mother Eluned. I keep the HOUSE in order."
+    ],
+    "JOB": [
+     "We keep what is lost from being lost twice."
+    ],
+    "HOUSE": [
+     "What the lamps burn and the dark takes comes here."
+    ],
+    "SHELF": [
+     "Yours is down the room. You may hold. You may not take."
+    ],
+    "BELL": [
+     "It keeps the DOOR shut. It costs a voice."
+    ],
+    "DOOR": [
+     "The edge of the Arrears. Do not look through it long."
+    ],
+    "KING": [
+     "He is not here. His bill is."
+    ],
+    "BYE": [
+     "Go carefully. You have less to lose than you did."
+    ],
+    "UNKNOWN": [
+     "It may be on a shelf. Most things are."
+    ]
+   }
+  },
+  "old-man": {
+   "Where": "between the shelves, Scene 6",
+   "Look": "A kind old man with a broom.",
+   "Words": {
+    "NAME": [
+     "I put it down somewhere."
+    ],
+    "JOB": [
+     "I sweep. It is good to be of use."
+    ],
+    "MOON": [
+     "I do not like the dark of it. I do not know why."
+    ],
+    "BYE": [
+     "Mind the step."
+    ],
+    "UNKNOWN": [
+     "I used to know that, I think."
+    ]
+   }
+  }
+ }
+}

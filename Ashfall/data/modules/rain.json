@@ -68,13 +68,29 @@
    "Choices": [
     {
      "Text": "I go and look at the road.",
-     "Goto": "seeds-2"
+     "Goto": "seeds-2",
+     "If": {
+      "noflag": "seen:rain:seeds-2"
+     }
     },
     {
      "Text": "I check the stores with Madda Wick.",
-     "Goto": "seeds-3"
+     "Goto": "seeds-3",
+     "If": {
+      "noflag": "seen:rain:seeds-3"
+     }
+    },
+    {
+     "Text": "\"I have seen enough. Let us get ready for whoever comes.\"",
+     "Goto": "seeds-4"
     }
-   ]
+   ],
+   "Done": {
+    "Flag": "seen:rain:seeds-1",
+    "Text": [
+     "Doc Sallow is still counting on her fingers, and has run out of them."
+    ]
+   }
   },
   "seeds-2": {
    "Text": [
@@ -86,7 +102,7 @@
      "If": {
       "role": "rover"
      },
-     "Goto": "seeds-4",
+     "Goto": "seeds-1",
      "Do": {
       "xp": 25
      }
@@ -96,8 +112,8 @@
      "Check": {
       "Skill": "Stealth",
       "Dc": 12,
-      "Pass": "seeds-4",
-      "Fail": "seeds-4",
+      "Pass": "seeds-1",
+      "Fail": "seeds-1",
       "What": "follow the prints into the scrub",
       "PassDo": {
        "xp": 25
@@ -106,7 +122,7 @@
     },
     {
      "Text": "I stay with Hobb, and watch the road.",
-     "Goto": "seeds-4"
+     "Goto": "seeds-1"
     }
    ]
   },
@@ -120,8 +136,8 @@
      "Check": {
       "Skill": "Scavenge",
       "Dc": 12,
-      "Pass": "seeds-4",
-      "Fail": "seeds-4",
+      "Pass": "seeds-1",
+      "Fail": "seeds-1",
       "What": "help her hide the best of it",
       "PassDo": {
        "give": {
@@ -135,7 +151,7 @@
      "If": {
       "role": "speaker"
      },
-     "Goto": "seeds-4",
+     "Goto": "seeds-1",
      "Do": {
       "xp": 25,
       "rep": {
@@ -202,9 +218,22 @@
     },
     {
      "Text": "I ask Doc where the rain came from.",
-     "Goto": "woken-3"
+     "Goto": "woken-3",
+     "If": {
+      "noflag": "seen:rain:woken-3"
+     }
+    },
+    {
+     "Text": "\"I have heard enough. Tonight we watch the fence, and the Spire.\"",
+     "Goto": "woken-4"
     }
-   ]
+   ],
+   "Done": {
+    "Flag": "seen:rain:woken-1",
+    "Text": [
+     "The sentry stands where it stopped, in the middle of the clinic yard. Doc Sallow has hung a towel on it, to have somewhere to put the towel."
+    ]
+   }
   },
   "woken-2": {
    "Text": [
@@ -245,8 +274,8 @@
      "Check": {
       "Skill": "Medicine",
       "Dc": 12,
-      "Pass": "woken-4",
-      "Fail": "woken-4",
+      "Pass": "woken-1",
+      "Fail": "woken-1",
       "What": "taste a drop, and test the water",
       "PassDo": {
        "give": {
@@ -260,7 +289,7 @@
      "If": {
       "role": "psion"
      },
-     "Goto": "woken-4",
+     "Goto": "woken-1",
      "Do": {
       "xp": 25
      }
@@ -309,13 +338,29 @@
    "Choices": [
     {
      "Text": "I walk to the well, and see for myself.",
-     "Goto": "vane-2"
+     "Goto": "vane-2",
+     "If": {
+      "noflag": "seen:rain:vane-2"
+     }
     },
     {
      "Text": "I find Hobb Thistle, and ask what he has agreed to.",
-     "Goto": "vane-3"
+     "Goto": "vane-3",
+     "If": {
+      "noflag": "seen:rain:vane-3"
+     }
+    },
+    {
+     "Text": "\"I know what the Clean Line is buying here. Let us decide what we sell.\"",
+     "Goto": "vane-4"
     }
-   ]
+   ],
+   "Done": {
+    "Flag": "seen:rain:vane-1",
+    "Text": [
+     "The guard in the bone-white coat checks another bucket. Doc Sallow watches him do it and says nothing, loudly."
+    ]
+   }
   },
   "vane-2": {
    "Text": [
@@ -327,7 +372,7 @@
      "If": {
       "role": "warden"
      },
-     "Goto": "vane-4",
+     "Goto": "vane-1",
      "Do": {
       "xp": 25,
       "rep": {
@@ -343,8 +388,8 @@
      "Check": {
       "Skill": "Persuade",
       "Dc": 13,
-      "Pass": "vane-4",
-      "Fail": "vane-4",
+      "Pass": "vane-1",
+      "Fail": "vane-1",
       "What": "talk the guard down, softly, and ask",
       "PassDo": {
        "xp": 25
@@ -353,7 +398,7 @@
     },
     {
      "Text": "I look the other way.",
-     "Goto": "vane-4"
+     "Goto": "vane-1"
     }
    ],
    "Glow": 1
@@ -365,7 +410,7 @@
    "Choices": [
     {
      "Text": "I ask what Copley wants now.",
-     "Goto": "vane-4",
+     "Goto": "vane-1",
      "Do": {
       "xp": 25
      }
@@ -375,8 +420,8 @@
      "Check": {
       "Skill": "Persuade",
       "Dc": 13,
-      "Pass": "vane-4",
-      "Fail": "vane-4",
+      "Pass": "vane-1",
+      "Fail": "vane-1",
       "What": "tell him it is time to take back",
       "PassDo": {
        "rep": {

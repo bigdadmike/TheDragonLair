@@ -1,0 +1,80 @@
+{
+ "_about": "chapter 5 talk, from the scribe file's TALK section (Shakespeare); Gandor K15, NL-71",
+ "People": {
+  "gate-clerk": {
+   "Where": "the Third Gate, Scene 1",
+   "Look": "A clerk with a slate and a stub of chalk.",
+   "Words": {
+    "NAME": [
+     "I am only counting."
+    ],
+    "JOB": [
+     "I count who comes in, and who comes WITH them."
+    ],
+    "WITH": [
+     "Everyone has one. Usually more."
+    ],
+    "BYE": [
+     "Pass, please."
+    ],
+    "UNKNOWN": [
+     "That is not on my slate."
+    ]
+   }
+  },
+  "councillor": {
+   "Where": "the council hall, Scene 2",
+   "Look": "A councillor in a good coat, tired.",
+   "Words": {
+    "NAME": [
+     "Councillor. One of seven. It hardly matters which."
+    ],
+    "JOB": [
+     "We govern the city. We are told."
+    ],
+    "CENSUS": [
+     "Nobody ordered it."
+    ],
+    "FERRAND": [
+     "Pays for most things. That is why he is an alderman."
+    ],
+    "CALLED": [
+     "My grandmother's phrase. I never knew what she meant."
+    ],
+    "BYE": [
+     "Do come back if you find out who is in charge."
+    ],
+    "UNKNOWN": [
+     "Ask the clerks. They know everything now."
+    ]
+   }
+  },
+  "ferrand": {
+   "Where": "Ferrand's house, Scenes 4 and 8",
+   "Look": "A soft, generous man with clean hands, pouring wine.",
+   "Words": {
+    "NAME": [
+     "Thaddeus Ferrand. Alderman."
+    ],
+    "JOB": [
+     "I serve my city, and my PATRON."
+    ],
+    "PATRON": [
+     "Someone owed. He will join us soon."
+    ],
+    "CHAIR": [
+     "Laid for him. Every night. It is only manners."
+    ],
+    "SCALE": [
+     "I would pay very well."
+    ],
+    "BYE": [
+     "Do stay for supper."
+    ],
+    "UNKNOWN": [
+     "Everything is owed to someone. Ask me what you owe."
+    ]
+   }
+  }
+ }
+}

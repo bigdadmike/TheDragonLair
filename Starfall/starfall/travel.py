@@ -153,7 +153,7 @@ def _event(state, origin, dest):
     if tech.has(state, 'mast') and dest.get('Pattern'):    # SF-36 tech: the sensor mast reads the dock from orbit
         from . import ledger
         ledger.note_port(state, dest)
-    mods = [(dest['Danger'], 'danger'), (-4 if dest.get('Seat') else 0, 'a hub'), (2 if not dest['Pattern'] else 0, 'no port'),
+    mods = [(dest['Danger'], 'danger'), (-4 if dest.get('Seat') else 0, 'a seat world'), (2 if not dest['Pattern'] else 0, 'no port'),
             (quirks.arrival_mod(state), 'her drive'), (_jobs.on_arrive_danger(state, dest), 'somebody talked')]                 # SF-18: loud or quiet
     total = roll + sum(a for a, _ in mods)
     if state['Stats'].get('Spans', 0) <= 1:

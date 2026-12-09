@@ -82,5 +82,22 @@ class Life(unittest.TestCase):
         self.assertEqual([h['Life'][1:] for h in w.party], [[]] * len(w.party))
         rules.OWN_D20 = []
 
+    def test_chapter_2_life_lines_and_moments(self):
+        """NL-63 (K12 s5): ch02's checks write their pair; a moment (not a check) goes in every hero's life."""
+        from ninthlamp import rules
+        w = world.World(chapter='ch02', seed=5)
+        w.scene_start('ch02:s07')
+        w.pick(0)
+        for h in w.party:
+            self.assertEqual(h['Life'][-1], 'Drank tea on the stilts with the woman who put out the Ninth.')
+        w.scene_start('ch02:s04')
+        rules.OWN_D20 = [1]
+        w.pick(next(j for j, t in enumerate(w.replies()) if 'who sends' in t))
+        rules.OWN_D20 = []
+        self.assertTrue(any(l.startswith('Asked who sends the dead') for h in w.party for l in h['Life']))
+        w.scene_start('ch02:s09')
+        w.pick(next(j for j, t in enumerate(w.replies()) if t.startswith('Put the hand-lamp')))
+        self.assertEqual(w.party[0]['Life'][-1], "Put the light out on the weir and let the river's dead go by.")
+
 if __name__ == '__main__':
     unittest.main()

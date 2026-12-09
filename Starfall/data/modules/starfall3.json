@@ -42,8 +42,8 @@
   },
   "sf3-2": {
    "Text": [
-    "Two spans to the Shoal: fourteen days aboard, the longest the Marigold has made since she came out. On the seventh day, between spans, nobody sleeps. The ship goes about her business with the lights low. On the twelfth day, deep in the Long, the comms board lights by itself with a call sign none of you has ever seen on it, and goes dark again, and the ship logs it without comment, as if she had been expecting it.",
-    "{ship}> Day twelve. The log has a call sign. Fleet command, Home Fleet. The log has it as a test of the board."
+    "Two spans to the Shoal, flown without a stop: nine days aboard, the longest the Marigold has made since she came out. On the fourth day, between spans, nobody sleeps. The ship goes about her business with the lights low. On the eighth day, deep in the Long, the comms board lights by itself with a call sign none of you has ever seen on it, and goes dark again, and the ship logs it without comment, as if she had been expecting it.",
+    "{ship}> Day eight. The log has a call sign. Fleet command, Home Fleet. The log has it as a test of the board."
    ],
    "Choices": [
     {
@@ -448,7 +448,7 @@
      }
     },
     {
-     "Text": "Commander Edwin Tresham. He reads the letter his mother wrote him on the second day, and leaves the Wake the same morning. Nobody stops him.",
+     "Text": "Commander Edwin Tresham. He leaves the Wake the same morning, with the letter his mother wrote him on the second day in his coat. Nobody stops him.",
      "If": {
       "anyflag": [
        "chain-wake",
@@ -483,8 +483,8 @@
    ],
    "Choices": [
     {
-     "Text": "Good morning. (The game goes on: the Tail is still the Tail.)",
-     "Goto": "end"
+     "Text": "Turn the page.",
+     "Goto": "sf3-after"
     }
    ]
   },
@@ -539,8 +539,8 @@
    ],
    "Choices": [
     {
-     "Text": "Good morning. (The game goes on: the Tail is still the Tail.)",
-     "Goto": "end"
+     "Text": "Turn the page.",
+     "Goto": "sf3-after"
     }
    ]
   },
@@ -595,8 +595,8 @@
    ],
    "Choices": [
     {
-     "Text": "Good morning. (The game goes on: the Tail is still the Tail.)",
-     "Goto": "end"
+     "Text": "Turn the page.",
+     "Goto": "sf3-after"
     }
    ]
   },
@@ -651,8 +651,32 @@
    ],
    "Choices": [
     {
-     "Text": "Good morning. (The game goes on: the Tail is still the Tail.)",
-     "Goto": "end"
+     "Text": "Turn the page.",
+     "Goto": "sf3-after"
+    }
+   ]
+  },
+  "sf3-after": {
+   "Text": [
+    "{ship}> The log is open, Captain. It can stay open."
+   ],
+   "Choices": [
+    {
+     "Text": "Keep flying. (The Tail goes on; no more story. Every bill stays.)",
+     "Goto": "end",
+     "Do": {
+      "flag": "kept-flying",
+      "say": [
+       "{ship}> Logged. Good morning, Captain."
+      ]
+     }
+    },
+    {
+     "Text": "End the voyage here.",
+     "Goto": "end",
+     "Do": {
+      "endvoyage": true
+     }
     }
    ]
   }

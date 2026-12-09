@@ -1,0 +1,65 @@
+{
+ "_about": "chapter 6 talk, from the scribe TALK section (Shakespeare); Gandor NL-80",
+ "People": {
+  "brassey": {
+   "Where": "Scenes 4, 12",
+   "Look": "",
+   "Words": {
+    "NAME": [
+     "Captain Brassey. I keep the HARBOUR, for what it is worth."
+    ],
+    "JOB": [
+     "I count boats out and boats in. Lately the second number is smaller."
+    ],
+    "FLEET": [
+     "Black hulls, grey sails, dark of the moon."
+    ],
+    "TITHE": [
+     "A tenth. Catch, nets, and one sailor in ten who cannot find the way home."
+    ],
+    "RING": [
+     "A candle in a ring. That is how she signs."
+    ],
+    "HOUSE": [
+     "In the hills. Monks. They keep what we lose."
+    ],
+    "BYE": [
+     "Mind the weed on the steps."
+    ],
+    "UNKNOWN": [
+     "Ask the sea. It knows more than I do."
+    ]
+   }
+  },
+  "ysmay": {
+   "Where": "Scenes 8 to 11",
+   "Look": "",
+   "Words": {
+    "NAME": [
+     "Ysmay."
+    ],
+    "JOB": [
+     "I master the FLEET, and I halve the tithe."
+    ],
+    "FLEET": [
+     "Seven hulls. Their crews owe the sea."
+    ],
+    "ROD": [
+     "It halves any cost. It takes a year off the end."
+    ],
+    "CHANDLER": [
+     "We made the light. I am the last one who still remembers making it."
+    ],
+    "KING": [
+     "Not on my ship."
+    ],
+    "BYE": [
+     "Nearer the end, then."
+    ],
+    "UNKNOWN": [
+     "I have forgotten that. Or I chose to."
+    ]
+   }
+  }
+ }
+}

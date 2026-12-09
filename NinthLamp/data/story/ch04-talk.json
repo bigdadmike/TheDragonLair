@@ -1,0 +1,71 @@
+{
+ "_about": "chapter 4 talk, from the scribe file's TALK section (Shakespeare); Gandor NL-68",
+ "People": {
+  "toll-man": {
+   "Where": "the toll bridge, Scenes 2 and 10",
+   "Look": "An old man in a doorway, a cash box on a string.",
+   "Words": {
+    "NAME": [
+     "Never you mind. TOLL is two pennies."
+    ],
+    "JOB": [
+     "I keep the BRIDGE and take the toll."
+    ],
+    "BRIDGE": [
+     "Built in the old KING's time."
+    ],
+    "KING": [
+     "The old one. The old... (he changes the subject)"
+    ],
+    "CHANDLER": [
+     "There is one in the churchyard. Nobody knows what it means."
+    ],
+    "COMPANY": [
+     "Four of your sort. Going west. Said they would be back."
+    ],
+    "LAMP": [
+     "The Fourteenth. My father lit it. I never had the knack."
+    ],
+    "TOLL": [
+     "Two pennies a head."
+    ],
+    "BYE": [
+     "Mind the weed on the footing."
+    ],
+    "UNKNOWN": [
+     "Weather is turning, I think."
+    ]
+   }
+  },
+  "viggo": {
+   "Where": "the bank by the bridge, Scenes 8 and 9",
+   "Look": "A long, easy man with a scar through one eyebrow.",
+   "Words": {
+    "NAME": [
+     "Viggo Ashdown. I lead the COMPANY, God help them."
+    ],
+    "JOB": [
+     "Lamplighter. Same as you. Better paid."
+    ],
+    "COMPANY": [
+     "Four of us. We look after each other, which is more than the road does."
+    ],
+    "PATRON": [
+     "A generous man in SEVENGATES."
+    ],
+    "SEVENGATES": [
+     "The free city. Big walls. Bigger council."
+    ],
+    "SCALE": [
+     "Do not use it on my account."
+    ],
+    "BYE": [
+     "We will see each other again. We always do."
+    ],
+    "UNKNOWN": [
+     "Not my business, mate."
+    ]
+   }
+  }
+ }
+}

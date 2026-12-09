@@ -6603,22 +6603,37 @@
     {
      "Text": "Sit with Sister Ottoline.",
      "If": {
-      "flag": "psalm-ottoline-ally"
+      "flag": "psalm-ottoline-ally",
+      "noflag": "seen:psalm:psalm-mid-ottoline"
      },
      "Goto": "psalm-mid-ottoline"
     },
     {
      "Text": "Find Inspector Crake on the wall.",
      "If": {
-      "flag": "psalm-crake-ally"
+      "flag": "psalm-crake-ally",
+      "noflag": "seen:psalm:psalm-mid-crake"
      },
      "Goto": "psalm-mid-crake"
     },
     {
      "Text": "Eat, rest, and think.",
-     "Goto": "psalm-mid-camp"
+     "Goto": "psalm-mid-camp",
+     "If": {
+      "noflag": "seen:psalm:psalm-mid-camp"
+     }
+    },
+    {
+     "Text": "\"Somebody has to go and find where else it is singing. It may as well be us.\"",
+     "Goto": "psalm-mid-route"
     }
-   ]
+   ],
+   "Done": {
+    "Flag": "seen:psalm:psalm-mid-regroup",
+    "Text": [
+     "The soup is cold. The hard questions are still on the table, and the song is still coming from the north-east."
+    ]
+   }
   },
   "psalm-mid-ottoline": {
    "Text": [
@@ -6627,7 +6642,7 @@
    "Choices": [
     {
      "Text": "We go.",
-     "Goto": "psalm-mid-route",
+     "Goto": "psalm-mid-regroup",
      "Do": {
       "give": {
        "Map scrap": 1
@@ -6647,7 +6662,7 @@
    "Choices": [
     {
      "Text": "It is a good one.",
-     "Goto": "psalm-mid-route",
+     "Goto": "psalm-mid-regroup",
      "Do": {
       "give": {
        "Jerky": 2
@@ -6668,7 +6683,7 @@
     {
      "Text": "Rest, then take the road.",
      "Rest": "long",
-     "Goto": "psalm-mid-route"
+     "Goto": "psalm-mid-regroup"
     }
    ]
   },

@@ -52,7 +52,9 @@ class Words(unittest.TestCase):
         j = st['Journal']
         self.assertIn('Six hours.', j)
         self.assertIn('The Underveil: we went in quiet.', j)
-        self.assertEqual(j[-1], 'Day one, 2 PM. We have Project Abyss. Somebody is selling Vault 43.')
+        self.assertIn('Day one, 2 PM. We have Project Abyss. Somebody is selling Vault 43.', j)   # PX-43: P-1's last line, now mid-game
+        self.assertIn('Day one, 8 PM. A safehouse. We slept, properly, for the first time today.', j)   # PX-52: mid-game now too
+        self.assertIn('Day one, after midnight. Vault 42 is open behind us. We have the coordinates of Vault 43\'s shaft.', j)
         self.assertFalse([x for x in j if 'the round:' in x or x.startswith('Fight, ')])
 
     def test_small_words(self):

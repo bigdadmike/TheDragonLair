@@ -25,7 +25,11 @@ from . import board as board_mod, dice, lamps, rng, rules
 
 SPEED = 6                                          # 30 feet in 5-foot squares (5.2)
 FOE = {'Hp': 9, 'Ac': 11, 'Atk': 3, 'Dmg': (1, 6, 1), 'Speed': 5, 'Dex': 0}      # [CHECK] Dexter/Gandor: one owed dead
+GUARDIAN = {'Hp': 40, 'Ac': 13, 'Atk': 5, 'Dmg': (2, 6, 3), 'Attacks': 1, 'Speed': 5, 'Dex': 0, 'Owed': True}   # Gandor K14 addendum: one attack (the board's own measure)
+RAT = {'Hp': 7, 'Ac': 12, 'Atk': 4, 'Dmg': (1, 4, 2), 'Attacks': 1, 'Speed': 6, 'Dex': 2, 'Owed': False}        # SRD giant rat (K14 s3)
 OWED = ('the shepherd', 'the woman in the wedding dress', 'the boy with the slate', 'a fourth, out of the dark')
+EXTRA_ATTACK = ('Fighter', 'Paladin', 'Ranger', 'Barbarian', 'Monk')     # NL-99 (Gandor 12-09): SRD 5.2, two attacks from level 5
+CANTRIP = ('Wizard', 'Sorcerer', 'Warlock', 'Druid')                    # NL-99: their kit attack is a cantrip (dice x2 at 5, x3 at 11, x4 at 17)
 KIT = {   # [CHECK] the ready party's one attack each and armour, the 5.2 starting kits in short
     'Fighter': {'Ac': 16, 'Attack': ('longsword', 'STR', 1, 8, 1)},
     'Cleric': {'Ac': 16, 'Attack': ('mace', 'STR', 1, 6, 1)},
@@ -50,12 +54,17 @@ def parse_rows(text, fight_id):
 
 
 class Fight(object):
-    def __init__(self, heroes, rows, first=False, fewer=False, bearer=None, foes=None, fourth=True, oil=False, foe_first=False):
+    def __init__(self, heroes, rows, first=False, fewer=False, bearer=None, foes=None, fourth=True, oil=False, foe_first=False, flicker=False, stats=None, words=False, lit_squares=''):
         self.rows = rows
         self.b = board_mod.Board(len(rows[0]), len(rows))
         self.lamp = next(((x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == 'L'), None)   # NL 0.4.0: the cellar has no great lamp
         self.oil = bool(oil)                       # K10: lamp-oil, the hand-lamp lights two squares round its bearer, one fight
         self.lamp_lit = False
+        self.stats = stats or FOE                  # NL-68 (K14): a foe's own numbers (the guardian, the rats); FOE otherwise
+        self.words = bool(words)                   # K14 s3: the lamp words from a lit square, no price, and he steps aside
+        self.lit_tiles = {(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if lit_squares and c in lit_squares}
+        self.flicker = bool(flicker) and bool(self.lamp)   # K13 (ch03): a HALF-WRAPPED lamp: lit or dark by a d6 each round
+        self.steady = False                        # K7 s1 / K13: the cloth torn away; the lamp burns steady, at no price
         self.tally = lamps.DarkCount()
         self.round = 1
         self.log = []
@@ -66,6 +75,11 @@ class Fight(object):
         ps = [(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == 'P']
         es = [(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == 'E']
         spots = ps + [(x + 1, y) for x, y in ps]
+        ok = lambda q: 0 <= q[1] < len(rows) and 0 <= q[0] < len(rows[0]) and rows[q[1]][q[0]] not in '#L~E'
+        for n, q in enumerate(spots):                          # NL-75 (Dexter): a spill square in a wall moves to the nearest open one
+            if not ok(q):
+                x, y = ps[n - len(ps)] if n >= len(ps) else q
+                spots[n] = next((r for r in ((x - 1, y), (x, y - 1), (x + 1, y - 1), (x - 1, y - 1), (x, y + 1)) if ok(r) and r not in spots), q)
         for i, h in enumerate(heroes):
             kit = KIT.get(h['Class'], KIT['Fighter'])
             x, y = spots[i]
@@ -76,9 +90,11 @@ class Fight(object):
             names.remove('the woman in the wedding dress')
             self.log.append('The woman in the wedding dress stands apart, puzzled, and does not join the fight.')
         for n, (x, y) in zip(names, es):
-            self.b.place(n, x, y, Side='foe', Name=n, Hp=FOE['Hp'], Max=FOE['Hp'], Ac=FOE['Ac'], Owed=True, Dex=FOE['Dex'])
+            self.b.place(n, x, y, Side='foe', Name=n, Hp=self.stats['Hp'], Max=self.stats['Hp'], Ac=self.stats['Ac'], Owed=self.stats.get('Owed', True), Dex=self.stats['Dex'])
         self.fourth_waiting = bool(fourth) and not foes        # K10: no fourth on the green if his watch was kept or he was fought
         self.foe_first = bool(foe_first)
+        if self.flicker:
+            self._flick()
         self.order = self._initiative(first)
         self.turn = 0
         self.moved = 0
@@ -93,6 +109,8 @@ class Fight(object):
         return 2 if self.rows[y][x] == '~' else 1
 
     def lit(self, x, y):
+        if (x, y) in getattr(self, 'lit_tiles', ()):
+            return True
         if self.lamp and self.lamp_lit and board_mod.Board.distance((x, y), self.lamp) <= 2:
             return True
         t = self.b.tokens.get(self.bearer)
@@ -155,10 +173,18 @@ class Fight(object):
             self.turn = 0
             self.round += 1
             self.log.append('-- Round %d --' % self.round)
+            if self.flicker and not self.steady:
+                self._flick()
             if self.round == 3 and self.fourth_waiting and not self.lamp_lit:
                 self._fourth()
         if not skip_begin:
             self._begin_turn()
+
+    def _flick(self):
+        """K13 s3: at the start of each round, a d6, shown: 4-6 the squares within two of the lamp are lit this round; 1-3 dark."""
+        r = rng.randint(1, 6)
+        self.lamp_lit = r >= 4
+        self.log.append('[ROLL] The half-wrapped lamp flickers: d6 %d. %s' % (r, 'It is LIT this round.' if self.lamp_lit else 'It is DARK this round.'))
 
     def _fourth(self):
         self.fourth_waiting = False
@@ -232,6 +258,16 @@ class Fight(object):
         return [k for k in self.standing('foe') if board_mod.Board.distance((t['X'], t['Y']), (self.tok(k)['X'], self.tok(k)['Y'])) <= reach]
 
     def can_light(self):
+        if getattr(self, 'words', False):                  # K14: the words, from a lit square
+            if not self.hero_turn() or self.acted:
+                return False
+            t = self.tok(self.current())
+            return self.lit(t['X'], t['Y'])
+        if self.flicker:                                   # K13: tear away the cloth, lit this round or not
+            if not self.hero_turn() or self.acted or self.steady:
+                return False
+            t = self.tok(self.current())
+            return board_mod.Board.distance((t['X'], t['Y']), self.lamp) <= 1
         if not self.hero_turn() or self.acted or self.lamp_lit or getattr(self, 'speaking', None):
             return False
         t = self.tok(self.current())
@@ -249,7 +285,20 @@ class Fight(object):
         e = self.tok(target)
         name, ab, n, d, _ = t['Attack']
         parts = rules.attack_parts(t['Hero'], ab)
-        out = self._swing(t['Name'], name, e, parts, (n, d, rules.mod(t['Hero']['Abilities'][ab])), adv=0)
+        lvl, cls = t['Hero'].get('Level', 1), t['Hero'].get('Class')
+        swings = 2 if lvl >= 5 and cls in EXTRA_ATTACK else 1       # NL-99 (Gandor 12-09, SRD 5.2): Extra Attack at level 5
+        if cls in CANTRIP:                                           # NL-99: a cantrip's dice grow at 5, 11 and 17
+            n = n * (1 + (lvl >= 5) + (lvl >= 11) + (lvl >= 17))
+        out = []
+        for i in range(swings):
+            if i:
+                ts = [f for f in self.targets() if not self.tok(f)['Down']]
+                if not ts:
+                    break
+                e = self.tok(target if target in ts else min(ts, key=lambda f: self.tok(f)['Hp']))
+            out += self._swing(t['Name'], name, e, parts, (n, d, rules.mod(t['Hero']['Abilities'][ab])), adv=0)
+            if self.over:
+                break
         self.acted = True
         self.log += out
         self._check_end()
@@ -262,10 +311,43 @@ class Fight(object):
         glass catches at the start of their NEXT turn if nobody struck them in between. The price is paid in scene 11."""
         if not self.can_light():
             return []
+        if self.flicker:
+            return self.tear()
+        if getattr(self, 'words', False):
+            k = self.current()
+            self.acted = True
+            self.lighter = self.tok(k)['Name']
+            self.log.append('%s stands in the light and says the words, aloud, and means them: "%s" Nothing is lit. Nothing is asked.' % (self.tok(k)['Name'], lamps.LAMP_WORDS))
+            self.steady = self.lamp_lit = True
+            self.over = 'driven-off'
+            return self._drain()
         k = self.current()
         self.acted = True
         self.speaking = k
         self.log.append('%s puts a hand on the cold stone and begins the words. Keep them off %s.' % (self.tok(k)['Name'], self.tok(k)['Name']))
+        self._advance()
+        return self._drain()
+
+    TEAR_DC = 12
+
+    def tear(self):
+        """K7 s1 / K13 s3: tear away the cloth: an action, Athletics DC 12. It costs NOTHING: the lamp was never out.
+        Success: the lamp burns steady, the duns in its light stop and walk away (chapter 1's rule), the fight's dark is forgiven."""
+        k = self.current()
+        t = self.tok(k)
+        self.acted = True
+        parts = rules.skill_parts(t['Hero'], 'Athletics')
+        roll = rules.d20()
+        self.log += dice.check_lines('%s, tearing the cloth from the lamp (Athletics)' % t['Name'], roll, parts, self.TEAR_DC)
+        if dice.passed(roll, parts, self.TEAR_DC):
+            self.steady = self.lamp_lit = True
+            self.lighter = t['Name']
+            self.log.append('The grey cloth comes away in %s\'s hands. The lamp burns steady. It was never out, and it asks nothing.' % t['Name'])
+            if self.standing('foe'):
+                self.log.append('The duns in the light lower their candles, and walk back the way they came.')
+            self.over = 'driven-off'
+            return self._drain()
+        self.log.append('The cloth holds. The light stutters on.')
         self._advance()
         return self._drain()
 
@@ -285,9 +367,12 @@ class Fight(object):
         heroes = self.standing('party')
         if not heroes:
             return
+        if self.flicker and self.lamp_lit and self.lit(e['X'], e['Y']):     # K13: owed dead in the light stop (chapter 1's rule)
+            self.log.append('%s stands still in the light, its candle held low.' % e['Name'])
+            return
         near = min(heroes, key=lambda h: board_mod.Board.distance((e['X'], e['Y']), (self.tok(h)['X'], self.tok(h)['Y'])))
         h = self.tok(near)
-        left = FOE['Speed']
+        left = getattr(self, 'stats', FOE)['Speed']
         while board_mod.Board.distance((e['X'], e['Y']), (h['X'], h['Y'])) > 1 and left > 0:
             best = None
             for dx in (-1, 0, 1):
@@ -303,8 +388,12 @@ class Fight(object):
             e['X'], e['Y'] = best[1], best[2]
         if board_mod.Board.distance((e['X'], e['Y']), (h['X'], h['Y'])) <= 1:
             adv = 1 if lamps.foe_advantage(e, self.lit(e['X'], e['Y'])) else 0
-            n, d, plus = FOE['Dmg']
-            self.log += self._swing(e['Name'], 'cold hands', h, [(FOE['Atk'], 'attack')] + ([(1, 'master setting')] if rules.STYLE == 'master' else []), (n, d, plus), adv=adv)
+            st = getattr(self, 'stats', FOE)
+            n, d, plus = st['Dmg']
+            for _ in range(st.get('Attacks', 1)):              # NL-68 (K14): the guardian swings twice
+                if h['Down']:
+                    break
+                self.log += self._swing(e['Name'], 'cold hands' if st.get('Owed', True) else 'teeth', h, [(st['Atk'], 'attack')] + ([(1, 'master setting')] if rules.STYLE == 'master' else []), (n, d, plus), adv=adv)
             self._check_end()
 
     # ------------------------------------------------------------------ dice
@@ -351,7 +440,7 @@ class Fight(object):
     def result(self, journal):
         """At the end: the dark takes its lines (unchosen, unshown); down heroes are carried, at 1 HP. Returns lines."""
         out = []
-        if self.lamp_lit and self.tally.points:              # Gandor 10:27: lighting a great lamp forgives the fight's tally
+        if self.lamp_lit and (not self.flicker or self.steady) and self.tally.points:   # Gandor 10:27 (K13: a flicker forgives nothing)
             out.append('The lamp is lit: what the dark counted in this fight is forgiven.')
             self.tally.points = 0
         owed = self.tally.lines_owed()
@@ -364,3 +453,714 @@ class Fight(object):
             t = self.tok(k)
             t['Hero']['Hp'] = max(1, t['Hp'])
         return out
+
+
+# ---------------------------------------------------------------------- NL-71 (Gandor K15 s4): the DEFEND fight, chapter 5
+CLERK = {'Hp': 5, 'Ac': 10, 'Atk': 2, 'Dmg': (1, 4, 0), 'Attacks': 1, 'Speed': 5, 'Dex': 0, 'Owed': False}   # K15 s4: living, weak, a pole
+ALLY = {'Hp': 30, 'Ac': 15, 'Atk': 5, 'Dmg': (1, 8, 3), 'Speed': 6, 'Dex': 2}        # Viggo's four, level-4 Lamplighters (K15 s4; Gandor YES 11:58)
+COMPANY = ('Viggo', 'Bertil', 'Mina', 'Florian')
+
+
+class DefendFight(Fight):
+    """K15 s4: keep the great lamp lit from dusk to dawn, eight rounds. Nobody has to be beaten.
+    Clerks come up the stair 3,3,2,2,2,2 in rounds 1-6 and try to WRAP THE LAMP; the owed dead come 3 at a time in rounds
+    1, 3, 5, 7. At the end of every round the lamp is lit, the owed dead on the roof remember something and leave (100 off
+    the count each). A hero next to a wrapped lamp tears the cloth: an action, Athletics DC 12, no price (chapter 3).
+    over: 'dawn-lit' | 'dawn-out' | 'lost' (everyone down)."""
+    ROUNDS = 8
+    CLERKS = (3, 3, 2, 2, 2, 2)
+    DEAD_ROUNDS = (1, 3, 5, 7)
+    DEAD_EACH = 3
+
+    def __init__(self, heroes, rows, allies=False, bearer=None, clerks=None):
+        rows = [r.replace('E', '.') if i < len(rows) - 1 else r for i, r in enumerate(rows)]
+        self.stair = [(x, len(rows) - 1) for x, c in enumerate(rows[-1]) if c == 'E']
+        rows[-1] = rows[-1].replace('E', '.')
+        self.clerk_waves = tuple(clerks) if clerks else self.CLERKS
+        self.wrapped = False
+        self.left = 0                           # owed dead who remembered and left (the count, K15 s3)
+        self.n_clerk = self.n_dead = 0
+        Fight.__init__(self, heroes, rows, bearer=bearer, foes=['(none)'], fourth=False)
+        self.b.tokens.pop('(none)', None)
+        self.order = [k for k in self.order if k != '(none)']
+        self.turn = 0
+        self.log = [l for l in self.log if '(none)' not in l]
+        self.lamp_lit = True
+        self.steady = True
+        if allies:
+            for n in COMPANY:
+                x, y = self._free_near(self.lamp)
+                self.b.place(n, x, y, Side='ally', Name=n, Hp=ALLY['Hp'], Max=ALLY['Hp'], Ac=ALLY['Ac'], Dex=ALLY['Dex'], Kind='ally')
+                self.order.append(n)
+            self.log.append('Viggo\'s company comes over the parapet, all four, and takes the corners of the roof.')
+        self.log.append('THE LAMP OVER THE THIRD GATE. Keep it lit until dawn: eight rounds. Round 1 of 8.')
+        self._wave()
+        self.log.append(self.round_line())
+        self._ready = True
+        self._begin_turn()
+
+    def _begin_turn(self):
+        if getattr(self, '_ready', False):
+            Fight._begin_turn(self)
+
+    def round_line(self):
+        return 'Round %d of %d. The lamp is %s.' % (self.round, self.ROUNDS, 'LIT' if self.lamp_lit else 'WRAPPED: the roof is dark')
+
+    def _free_near(self, at):
+        free = [(x, y) for y in range(self.b.h) for x in range(self.b.w) if self.walkable(x, y) and not self.b.at(x, y)]
+        return min(free, key=lambda p: (board_mod.Board.distance(p, at), p[1], p[0]))
+
+    def _arrive(self, name, stats, kind):
+        spots = [p for p in self.stair if not self.b.at(*p)]
+        x, y = spots[0] if spots else self._free_near(self.stair[len(self.stair) // 2])
+        self.b.place(name, x, y, Side='foe', Name=name, Hp=stats['Hp'], Max=stats['Hp'], Ac=stats['Ac'], Owed=stats.get('Owed', True),
+                     Dex=stats['Dex'], Kind=kind, Came=self.round)
+        self.order.append(name)
+
+    def _wave(self):
+        r = self.round
+        n = self.clerk_waves[r - 1] if r <= len(self.clerk_waves) else 0
+        for _ in range(n):
+            self.n_clerk += 1
+            self._arrive('clerk %d' % self.n_clerk, CLERK, 'clerk')
+        d = self.DEAD_EACH if r in self.DEAD_ROUNDS else 0
+        for _ in range(d):
+            self.n_dead += 1
+            self._arrive('owed dead %d' % self.n_dead, FOE, 'dead')
+        if n or d:
+            bits = (['%d clerk%s with grey cloth and poles' % (n, '' if n == 1 else 's')] if n else []) + \
+                   (['%d of the owed dead, quiet as snow' % d] if d else [])
+            self.log.append('Up the stair: %s.' % ' and '.join(bits))
+
+    def lit(self, x, y):
+        return Fight.lit(self, x, y)
+
+    def _advance(self, skip_begin=False):
+        self.turn += 1
+        if self.turn >= len(self.order):
+            self._round_end()
+            if self.over:
+                return
+            self.turn = 0
+            self.round += 1
+            self.log.append('-- Round %d --' % self.round)
+            self._wave()
+            self.log.append(self.round_line())
+        if not skip_begin:
+            self._begin_turn()
+
+    def _round_end(self):
+        if self.lamp_lit:
+            gone = [k for k in self.standing('foe') if self.tok(k).get('Kind') == 'dead']
+            for k in gone:
+                self.tok(k)['Down'] = True
+                self.tok(k)['Left'] = True
+            if gone:
+                self.left += len(gone)
+                self.log.append('The lamp is still lit. %d of the owed dead stand in its light a moment, remember something, and leave. '
+                                '(OWED DEAD -%d)' % (len(gone), 100 * len(gone)))
+        if self.round >= self.ROUNDS:
+            self.over = 'dawn-lit' if self.lamp_lit else 'dawn-out'
+
+    def _check_end(self):
+        if not self.standing('party'):
+            self.over = 'lost'
+
+    def targets(self):
+        return Fight.targets(self)
+
+    def can_light(self):
+        """Tear the cloth from the wrapped lamp: a hero next to it, with an action."""
+        if not self.hero_turn() or self.acted or not self.wrapped:
+            return False
+        t = self.tok(self.current())
+        return board_mod.Board.distance((t['X'], t['Y']), self.lamp) <= 1
+
+    def light(self):
+        if not self.can_light():
+            return []
+        k = self.current()
+        t = self.tok(k)
+        self.acted = True
+        parts = rules.skill_parts(t['Hero'], 'Athletics')
+        roll = rules.d20()
+        self.log += dice.check_lines('%s, tearing the grey cloth from the lamp (Athletics)' % t['Name'], roll, parts, self.TEAR_DC)
+        if dice.passed(roll, parts, self.TEAR_DC):
+            self.wrapped, self.lamp_lit = False, True
+            self.log.append('The cloth comes away in %s\'s hands. The lamp over the Third Gate burns again, and asks nothing.' % t['Name'])
+        else:
+            self.log.append('The cloth holds. The roof stays dark.')
+        self._advance()
+        return self._drain()
+
+    def _defender(self):
+        """The best hero or ally next to the lamp, to stop a clerk wrapping it."""
+        near = [k for k in self.standing('party') + self.standing('ally')
+                if board_mod.Board.distance((self.tok(k)['X'], self.tok(k)['Y']), self.lamp) <= 1]
+        if not near:
+            return None, None
+        def score(k):
+            t = self.tok(k)
+            return sum(a for a, _ in rules.skill_parts(t['Hero'], 'Athletics')) if t['Side'] == 'party' else 5
+        k = max(near, key=score)
+        return k, score(k)
+
+    def _wrap(self, k):
+        e = self.tok(k)
+        who, plus = self._defender()
+        r = rng.randint(1, 20)
+        if who is None:
+            ok = True
+            self.log.append('[ROLL] %s throws grey cloth over the lamp. Nobody is near enough to stop it.' % e['Name'].capitalize())
+        else:
+            d = rules.d20() if self.tok(who)['Side'] == 'party' else rng.randint(1, 20)
+            ok = r + 2 > d + plus
+            self.log.append('[ROLL] %s tries to wrap the lamp: d20 %d +2 = %d, against %s (Athletics): d20 %d %+d = %d. %s' % (
+                e['Name'].capitalize(), r, r + 2, self.tok(who)['Name'], d, plus, d + plus, 'WRAPPED' if ok else 'STOPPED'))
+        if ok:
+            self.wrapped, self.lamp_lit = True, False
+            self.log.append('THE LAMP IS WRAPPED. The roof goes dark. Tear the cloth away: next to the lamp, Athletics DC 12, no price.')
+
+    def _step_toward(self, e, goal, speed):
+        left = speed
+        while board_mod.Board.distance((e['X'], e['Y']), goal) > 1 and left > 0:
+            best = None
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    nx, ny = e['X'] + dx, e['Y'] + dy
+                    if (dx or dy) and self.walkable(nx, ny) and not self.b.at(nx, ny):
+                        d = board_mod.Board.distance((nx, ny), goal)
+                        if best is None or d < best[0]:
+                            best = (d, nx, ny)
+            if best is None or best[0] >= board_mod.Board.distance((e['X'], e['Y']), goal):
+                break
+            left -= self.cost(best[1], best[2])
+            e['X'], e['Y'] = best[1], best[2]
+
+    def _foe_turn(self, k):
+        e = self.tok(k)
+        if e.get('Kind') == 'ally':
+            return self._ally_turn(k)
+        if e.get('Kind') == 'clerk':
+            self._step_toward(e, self.lamp, CLERK['Speed'])
+            if board_mod.Board.distance((e['X'], e['Y']), self.lamp) <= 1:
+                if not self.wrapped and e.get('Came', self.round) < self.round:
+                    self._wrap(k)
+                return
+            near = [h for h in self.standing('party') + self.standing('ally')
+                    if board_mod.Board.distance((e['X'], e['Y']), (self.tok(h)['X'], self.tok(h)['Y'])) <= 1]
+            if near:
+                h = self.tok(near[0])
+                self.log += self._swing(e['Name'].capitalize(), 'a pole', h, [(CLERK['Atk'], 'attack')], CLERK['Dmg'])
+                self._check_end()
+            return
+        targets = self.standing('party') + self.standing('ally')
+        if not targets:
+            return
+        near = min(targets, key=lambda h: board_mod.Board.distance((e['X'], e['Y']), (self.tok(h)['X'], self.tok(h)['Y'])))
+        h = self.tok(near)
+        self._step_toward(e, (h['X'], h['Y']), FOE['Speed'])
+        if board_mod.Board.distance((e['X'], e['Y']), (h['X'], h['Y'])) <= 1:
+            adv = 1 if lamps.foe_advantage(e, self.lit(e['X'], e['Y'])) else 0
+            self.log += self._swing(e['Name'].capitalize(), 'cold hands', h, [(FOE['Atk'], 'attack')] + ([(1, 'master setting')] if rules.STYLE == 'master' else []), FOE['Dmg'], adv=adv)
+            self._check_end()
+
+    def _ally_turn(self, k):
+        a = self.tok(k)
+        foes = self.standing('foe')
+        if not foes:
+            return
+        clerks = [f for f in foes if self.tok(f).get('Kind') == 'clerk']
+        pool = clerks or foes
+        f = min(pool, key=lambda q: (board_mod.Board.distance((self.tok(q)['X'], self.tok(q)['Y']), self.lamp),
+                                     board_mod.Board.distance((a['X'], a['Y']), (self.tok(q)['X'], self.tok(q)['Y']))))
+        e = self.tok(f)
+        self._step_toward(a, (e['X'], e['Y']), ALLY['Speed'])
+        if board_mod.Board.distance((a['X'], a['Y']), (e['X'], e['Y'])) <= 1:
+            self.log += self._swing(a['Name'], 'a blade', e, [(ALLY['Atk'], 'attack')], ALLY['Dmg'])
+        elif self.wrapped and board_mod.Board.distance((a['X'], a['Y']), self.lamp) <= 1:
+            r = rng.randint(1, 20)
+            if r + 3 >= self.TEAR_DC:
+                self.wrapped, self.lamp_lit = False, True
+                self.log.append('[ROLL] %s tears the cloth away: d20 %d +3 = %d vs DC %d. The lamp burns again.' % (a['Name'], r, r + 3, self.TEAR_DC))
+
+
+# ---------------------------------------------------------------------- NL-80 (Gandor K16 s4): the deck of the Patience, chapter 6
+DROWNED = {'Hp': 36, 'Ac': 12, 'Atk': 5, 'Dmg': (1, 8, 3), 'Attacks': 1, 'Speed': 5, 'Dex': 0, 'Owed': True}   # K16 s4; Gandor 12:20 HP 22; NL-99 (Extra Attack, cantrips) 12:36: HP 36 (board bot: 22 at 2 %, 34 at 17.5 %, 40 at 37 %)
+SAILORS = ('a drowned sailor', 'a second drowned sailor', 'a third drowned sailor', 'a fourth drowned sailor')
+
+
+class DeckFight(Fight):
+    """K16 s4: four drowned sailors (two on deck, two up from below at the start of round 2) on a deck seven by seven.
+    The stern lamp is an ordinary lamp: two squares of real light, nothing to light, no words, no tear, and it forgives nothing.
+    The sea is past the rail: a hero who drops on a square next to the rail goes OVER THE SIDE (hauled into the boat, 1 HP).
+    ladder: the hero who missed the climb comes over the rail at the start of round 2. allies: Viggo's four, round 2, as room allows.
+    WIN: every sailor down (after the two from below came), or at the end of a round every standing hero within one square of the
+    cabin door (the L) - the crew stop at the master's door (Gandor 12:10: the L row has two squares; four heroes need the five round the door; 12:20: from the end of round 2, once the crew from below are up)."""
+
+    def __init__(self, heroes, rows, first=False, bearer=None, ladder=None, allies=False):
+        self.sea = [(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == '~']
+        self.hatch = [(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == 'E']
+        rows = [r.replace('~', '#') for r in rows]               # the sea is past the rail: nobody walks on it
+        self.ladder = ladder
+        self.allies = bool(allies)
+        self.from_below = 2
+        self.overboard = []
+        self._ready = False
+        Fight.__init__(self, heroes, rows, first=first, bearer=bearer, foes=list(SAILORS[:2]), fourth=False, stats=DROWNED)
+        self.lamp_lit, self.steady = True, True                  # the stern lamp burns; nothing about it can change
+        if ladder and ladder in self.b.tokens:
+            t = self.tok(ladder)
+            t['Down'], t['Climbing'] = True, True
+            self.log.append('%s is still on the ladder, hanging off the side of the Patience.' % t['Name'])
+        self.log.append('THE DECK OF THE PATIENCE. Beat the drowned crew, or get everyone to the master\'s door under the stern lamp.')
+        self._ready = True
+        self._begin_turn()
+
+    def _begin_turn(self):
+        if self._ready:
+            Fight._begin_turn(self)
+
+    def can_light(self):
+        return False                                             # an ordinary lamp: no words, nothing to light or tear
+
+    def next_to_rail(self, x, y):
+        return any(self.rows[y][x + dx] == '#' and (x + 2 * dx, y) in self.sea for dx in (-1, 1)
+                   if 0 <= x + 2 * dx < len(self.rows[0]))
+
+    def at_door(self, k):
+        t = self.tok(k)
+        return board_mod.Board.distance((t['X'], t['Y']), self.lamp) <= 1
+
+    def _free(self, near):
+        free = [(x, y) for y in range(self.b.h) for x in range(self.b.w) if self.walkable(x, y) and not self.b.at(x, y)]
+        return min(free, key=lambda p: (board_mod.Board.distance(p, near), p[1], p[0])) if free else None
+
+    def _round_two(self):
+        for n in SAILORS[2:2 + self.from_below]:
+            q = next((p for p in self.hatch if not self.b.at(*p)), None) or self._free(self.hatch[0])
+            if q:
+                self.b.place(n, q[0], q[1], Side='foe', Name=n, Hp=DROWNED['Hp'], Max=DROWNED['Hp'], Ac=DROWNED['Ac'], Owed=True, Dex=0)
+                self.order.append(n)
+        self.from_below = 0
+        self.log.append('Up through the hatch, two more of the drowned crew, streaming water.')
+        if self.ladder and self.tok(self.ladder).get('Climbing'):
+            t = self.tok(self.ladder)
+            q = self._free((t['X'], t['Y']))
+            if q:
+                t['X'], t['Y'] = q
+                t['Down'], t['Climbing'] = t['Hp'] <= 0, False
+                self.log.append('%s comes over the rail at last.' % t['Name'])
+        if self.allies:
+            came = 0
+            for n in COMPANY:
+                q = self._free(self.hatch[-1])
+                if not q:
+                    break
+                self.b.place(n, q[0], q[1], Side='ally', Name=n, Hp=ALLY['Hp'], Max=ALLY['Hp'], Ac=ALLY['Ac'], Dex=ALLY['Dex'], Kind='ally')
+                self.order.append(n)
+                came += 1
+            if came:
+                self.log.append('Viggo\'s company comes over the far rail from their boat: %s.' % ', '.join(COMPANY[:came]))
+
+    def _advance(self, skip_begin=False):
+        self.turn += 1
+        if self.turn >= len(self.order):
+            self._round_end()
+            if self.over:
+                return
+            self.turn = 0
+            self.round += 1
+            self.log.append('-- Round %d --' % self.round)
+            if self.round == 2:
+                self._round_two()
+        if not skip_begin:
+            self._begin_turn()
+
+    def _round_end(self):
+        up = self.standing('party')
+        if self.round >= 2 and up and all(self.at_door(k) for k in up):
+            self.over = 'door'
+            self.log.append('Everyone standing is at the master\'s door. The drowned crew stop where they are, and wait, as crews do.')
+
+    def _check_end(self):
+        for k, t in self.b.tokens.items():
+            if t['Side'] == 'party' and t['Down'] and not t.get('Climbing') and not t.get('Overboard') and self.next_to_rail(t['X'], t['Y']):
+                t['Overboard'] = True
+                self.overboard.append(k)
+                self.log.append('%s goes OVER THE SIDE, into the black water, and is hauled into the boat. Out of the fight; down, not dead.' % t['Name'])
+        if not self.standing('foe') and not self.from_below:
+            self.over = 'won'
+        if not self.standing('party') and not (self.ladder and self.tok(self.ladder).get('Climbing')):
+            self.over = 'lost'
+
+    def _foe_turn(self, k):
+        if self.tok(k).get('Kind') == 'ally':
+            a = self.tok(k)
+            foes = self.standing('foe')
+            if not foes:
+                return
+            f = min(foes, key=lambda q: board_mod.Board.distance((a['X'], a['Y']), (self.tok(q)['X'], self.tok(q)['Y'])))
+            e = self.tok(f)
+            DefendFight._step_toward(self, a, (e['X'], e['Y']), ALLY['Speed'])
+            if board_mod.Board.distance((a['X'], a['Y']), (e['X'], e['Y'])) <= 1:
+                self.log += self._swing(a['Name'], 'a blade', e, [(ALLY['Atk'], 'attack')], ALLY['Dmg'])
+                self._check_end()
+            return
+        return Fight._foe_turn(self, k)
+
+    def result(self, journal):
+        for k, t in self.b.tokens.items():
+            if t.get('Climbing'):
+                t['Down'] = False
+        lit, self.lamp_lit = self.lamp_lit, False               # an ordinary lamp forgives nothing (K16 s4)
+        out = Fight.result(self, journal)
+        self.lamp_lit = lit
+        return out
+
+
+# ---------------------------------------------------------------------- NL-92 (Gandor K17 s5): the House of Arrears, chapter 7
+GUARD = {'Hp': 60, 'Ac': 15, 'Atk': 5, 'Dmg': (1, 10, 3), 'Attacks': 1, 'Speed': 5, 'Dex': 0, 'Owed': True}   # K17 s5 + Gandor 12:19 (NL-92 board measure): ONE attack, +5
+WALKERS = ('a walker with a jar', 'a walker with a bundle', 'a walker with letters', 'a walker with a child\'s shoe')
+
+
+class HouseFight(Fight):
+    """K17 s5: the owed dead come through the black door (X) to put things back on shelves that are already full. The WALKERS do not
+    attack: each walks 5 toward the bottom row (the queue outside), never through a hero; one that ends a turn there has passed, and
+    the fisherwoman's minute is lost. Two at the start; two more with the DOOR GUARDIAN through X at the start of round 2.
+    = the shelves: a wall a hero may climb onto or off as a move (Athletics DC 12; a miss ends the move, no harm).
+    L the hand-lamp set down: two squares of light. rang: the Bell holds the door: the guardian alone, no walkers.
+    WIN: the guardian down and no walker left in the room. LOSS: every hero down.  over: 'won' | 'lost'."""
+    CLIMB_DC = 12
+    WALK = 2          # K17's sim: a walker not cut down by the end of its SECOND round has reached the queue: two squares a round
+
+    def __init__(self, heroes, rows, rang=False, bearer=None, guard=None, walkers_late=1):   # Gandor 12:19: walkers 2 + 1 (K17's fallback)
+        self.door = next(((x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == 'X'), (3, 0))
+        if rang:                                                 # the black door stays an X in the rows: Dexter's painted room (NL-94) reads it
+            rows = [r.replace('E', '.') for r in rows]
+        self.rang = bool(rang)
+        self.guard = dict(guard or GUARD)
+        self.late = 0 if rang else walkers_late
+        self.passed = 0
+        self.minute_lost = False
+        self.guard_in = False
+        self.n_walk = 0
+        self._ready = False
+        n_start = sum(r.count('E') for r in rows)
+        Fight.__init__(self, heroes, rows, bearer=bearer, foes=list(WALKERS[:n_start]) or ['(none)'], fourth=False, stats=FOE)
+        self.b.tokens.pop('(none)', None)
+        self.order = [k for k in self.order if k != '(none)']
+        self.log = [l for l in self.log if '(none)' not in l]
+        for k in WALKERS[:n_start]:
+            if k in self.b.tokens:
+                self.tok(k)['Kind'] = 'walker'
+        self.n_walk = n_start
+        self.lamp_lit, self.steady = True, True                  # the hand-lamp on the floor: two squares of real light
+        self.log.append('THE HOUSE OF ARREARS. Hold the room: put the door guardian down, and let no walker past you to the queue.' if not rang else
+                        'THE HOUSE OF ARREARS. The Bell holds the door: nothing walks through it now but the one that keeps it.')
+        self._ready = True
+        self._begin_turn()
+
+    def _begin_turn(self):
+        if self._ready:
+            Fight._begin_turn(self)
+
+    def walkable(self, x, y):
+        return self.b.inside(x, y) and self.rows[y][x] not in '#L=X'
+
+    def can_light(self):
+        return False
+
+    def result(self, journal):
+        """The hand-lamp on the floor is an ordinary lamp: it forgives nothing the dark counted (as the Patience's stern lamp)."""
+        was, self.lamp_lit = self.lamp_lit, False
+        try:
+            return Fight.result(self, journal)
+        finally:
+            self.lamp_lit = was
+
+    def step(self, dx, dy):
+        """A hero onto or off a shelf: Athletics DC 12 as the move (K17 s5); everything else as any fight."""
+        if self.hero_turn():
+            t = self.tok(self.current())
+            nx, ny = t['X'] + dx, t['Y'] + dy
+            onto = self.b.inside(nx, ny) and self.rows[ny][nx] == '=' and not self.b.at(nx, ny)
+            off = self.rows[t['Y']][t['X']] == '=' and self.b.inside(nx, ny) and self.rows[ny][nx] not in '#L=X' and not self.b.at(nx, ny)
+            if (onto or off) and self.moved < SPEED:
+                parts = rules.skill_parts(t['Hero'], 'Athletics')
+                roll = rules.d20()
+                self.log += dice.check_lines('%s, climbing %s the shelf (Athletics)' % (t['Name'], 'onto' if onto else 'down off'), roll, parts, self.CLIMB_DC)
+                if dice.passed(roll, parts, self.CLIMB_DC):
+                    t['X'], t['Y'] = nx, ny
+                    self.moved += 1
+                else:
+                    self.moved = SPEED
+                return self._drain()
+        return Fight.step(self, dx, dy)
+
+    def _place_near(self, name, stats, kind):
+        free = [(x, y) for y in range(self.b.h) for x in range(self.b.w) if self.walkable(x, y) and not self.b.at(x, y)]
+        if not free:
+            return False
+        x, y = min(free, key=lambda p: (board_mod.Board.distance(p, self.door), p[0] != self.door[0], p))
+        self.b.place(name, x, y, Side='foe', Name=name, Hp=stats['Hp'], Max=stats['Hp'], Ac=stats['Ac'], Owed=True, Dex=stats['Dex'], Kind=kind)
+        self.order.append(name)
+        return True
+
+    def _round_two(self):
+        self.guard_in = self._place_near('the door guardian', self.guard, 'guard')
+        for _ in range(self.late):
+            if self.n_walk < len(WALKERS) and self._place_near(WALKERS[self.n_walk], FOE, 'walker'):
+                self.n_walk += 1
+        self.log.append('Through the black door, slow and larger than the rest, comes the thing that keeps it from the other side.' +
+                        ((' %s more walker%s come%s with it.' % ('One' if self.late == 1 else 'Two', '' if self.late == 1 else 's', 's' if self.late == 1 else '')) if self.late else ' The Bell holds the rest back.'))
+
+    def _advance(self, skip_begin=False):
+        self.turn += 1
+        if self.turn >= len(self.order):
+            self.turn = 0
+            self.round += 1
+            self.log.append('-- Round %d --' % self.round)
+            if self.round == 2:
+                self._round_two()
+        if not skip_begin:
+            self._begin_turn()
+
+    def _check_end(self):
+        if not self.standing('party'):
+            self.over = 'lost'
+        elif self.guard_in and not self.standing('foe'):
+            self.over = 'won'
+
+    def _foe_turn(self, k):
+        e = self.tok(k)
+        if e.get('Kind') == 'walker':
+            bottom = self.b.h - 1
+            seen = {(e['X'], e['Y'])}
+            for _ in range(self.WALK):                             # K17 s5: down toward the queue, round a hero, never through one
+                if e['Y'] >= bottom:
+                    break
+                downs = [(e['X'] + dx, e['Y'] + 1) for dx in (0, -1, 1)]
+                downs = [q for q in downs if self.walkable(*q) and not self.b.at(*q)]
+                if downs:
+                    q = min(downs, key=lambda q: (abs(q[0] - e['X']), abs(q[0] - 3)))
+                else:
+                    sides = [(e['X'] + dx, e['Y']) for dx in (-1, 1)]
+                    sides = [q for q in sides if self.walkable(*q) and not self.b.at(*q) and q not in seen]
+                    if not sides:
+                        break
+                    q = min(sides, key=lambda q: abs(q[0] - 3))
+                e['X'], e['Y'] = q
+                seen.add(q)
+            if e['Y'] >= bottom:
+                e['Down'], e['Passed'] = True, True
+                self.passed += 1
+                self.minute_lost = True
+                self.log.append('%s walks out past you into the queue, quite content. The fisherwoman\'s minute is gone.' % (e['Name'][0].upper() + e['Name'][1:]))
+                self._check_end()
+            return
+        heroes = self.standing('party')
+        if not heroes:
+            return
+        near = min(heroes, key=lambda h: board_mod.Board.distance((e['X'], e['Y']), (self.tok(h)['X'], self.tok(h)['Y'])))
+        h = self.tok(near)
+        left = self.guard['Speed']
+        while board_mod.Board.distance((e['X'], e['Y']), (h['X'], h['Y'])) > 1 and left > 0:
+            best = None
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    nx, ny = e['X'] + dx, e['Y'] + dy
+                    if (dx or dy) and self.walkable(nx, ny) and not self.b.at(nx, ny):
+                        d = board_mod.Board.distance((nx, ny), (h['X'], h['Y']))
+                        if best is None or d < best[0]:
+                            best = (d, nx, ny)
+            if best is None or best[0] >= board_mod.Board.distance((e['X'], e['Y']), (h['X'], h['Y'])):
+                break
+            left -= 1
+            e['X'], e['Y'] = best[1], best[2]
+        if board_mod.Board.distance((e['X'], e['Y']), (h['X'], h['Y'])) <= 1:
+            adv = 1 if lamps.foe_advantage(e, self.lit(e['X'], e['Y'])) else 0
+            n, d, plus = self.guard['Dmg']
+            for _ in range(self.guard.get('Attacks', 1)):
+                if h['Down']:
+                    break
+                self.log += self._swing('The door guardian', 'a hand like a closing door', h, [(self.guard['Atk'], 'attack')] + ([(1, 'master setting')] if rules.STYLE == 'master' else []), (n, d, plus), adv=adv)
+            self._check_end()
+
+
+# ---------------------------------------------------------------------- NL-96 (Gandor K18 s5, s6): Coldbrook, chapter 8
+SOLDIER = {'Hp': 22, 'Ac': 13, 'Atk': 5, 'Dmg': (1, 8, 3), 'Attacks': 1, 'Speed': 5, 'Dex': 0, 'Owed': True}    # K18 s5: the Host's soldiers
+LIVERY = {'Hp': 13, 'Ac': 12, 'Atk': 4, 'Dmg': (1, 6, 2), 'Attacks': 1, 'Speed': 5, 'Dex': 0, 'Owed': True}     # K18 s6: the king's livery dead
+CROFT_GUARD = {'Hp': 60, 'Ac': 15, 'Atk': 6, 'Dmg': (1, 10, 3), 'Attacks': 2, 'Speed': 5, 'Dex': 0, 'Owed': True}  # K18 s6: K17's guardian
+
+
+class FordFight(Fight):
+    """K18 s5: the ford at Coldbrook. Four soldiers of the Host in the front rank; two more from the north edge at the start of rounds 2, 3 and 4.
+    WIN: every standing hero on the north bank (rows 0-1) at the end of a round; or every soldier down once the last rank has come; or SAY
+    ENOUGH (K7 4, Parley: any hero, a free action, only with spoke-to-captain), which ends it and plays s05. No loss (K5): every hero down,
+    the Host stops. over: 'bank' | 'won' | 'enough' | 'lost'."""
+
+    def __init__(self, heroes, rows, parley=False, bearer=None, late=(2, 2, 2)):
+        self.parley = bool(parley)
+        self.late = list(late)
+        self.n_sold = 0
+        self._ready = False
+        n0 = sum(r.count('E') for r in rows)
+        names = ['a soldier of the Host %d' % (i + 1) for i in range(n0)]
+        self.n_sold = n0
+        Fight.__init__(self, heroes, rows, bearer=bearer, foes=names, fourth=False, stats=SOLDIER)
+        self.log.append('THE FORD AT COLDBROOK. Get everyone over to the north bank, or put the ranks down.' +
+                        (' Captain Amory calls across the water: say enough, and they stop.' if parley else ''))
+        self._ready = True
+        self._begin_turn()
+
+    def _begin_turn(self):
+        if self._ready:
+            Fight._begin_turn(self)
+
+    def can_light(self):
+        return self.parley and self.hero_turn() and not self.over          # SAY ENOUGH: free, any hero, any time (K7 4)
+
+    def light(self):
+        if not self.can_light():
+            return []
+        self.log.append('%s calls across the water: "Enough." Captain Amory lifts a hand, and every rank on the field stops where it stands.' % self.tok(self.current())['Name'])
+        self.over = 'enough'
+        return self._drain()
+
+    def _advance(self, skip_begin=False):
+        self.turn += 1
+        if self.turn >= len(self.order):
+            standing = self.standing('party')
+            if standing and all(self.tok(k)['Y'] <= 1 for k in standing):
+                self.over = 'bank'
+                self.log.append('Everyone standing is on the north bank. The ranks behind you stop, and turn, and wait.')
+                return
+            self.turn = 0
+            self.round += 1
+            self.log.append('-- Round %d --' % self.round)
+            if 2 <= self.round <= 1 + len(self.late):
+                n = self.late[self.round - 2]
+                came = 0
+                for _ in range(n):
+                    free = [(x, 0) for x in range(self.b.w) if self.walkable(x, 0) and not self.b.at(x, 0)] or \
+                           [(x, 1) for x in range(self.b.w) if self.walkable(x, 1) and not self.b.at(x, 1)]
+                    if not free:
+                        break
+                    self.n_sold += 1
+                    nm = 'a soldier of the Host %d' % self.n_sold
+                    self.b.place(nm, free[0][0], free[0][1], Side='foe', Name=nm, Hp=SOLDIER['Hp'], Max=SOLDIER['Hp'], Ac=SOLDIER['Ac'], Owed=True, Dex=0)
+                    self.order.append(nm)
+                    came += 1
+                if came:
+                    self.log.append('Another rank comes down the north bank in good order: %d more.' % came)
+        if not skip_begin:
+            self._begin_turn()
+
+    def _check_end(self):
+        if not self.standing('party'):
+            self.over = 'lost'
+        elif not self.standing('foe') and self.round >= 1 + len(self.late):
+            self.over = 'won'
+
+
+class CroftFight(Fight):
+    """K18 s6: the undercroft of Coldbrook. The guardian (K17's numbers) and six livery dead who GUARD: each holds its square and strikes
+    only a hero next to it; they move only after the guardian is struck, and then toward the stair. T the stone table (a wall; the Seal).
+    WIN: the guardian down (the livery kneel), or a hero next to T touches it (the action; the Seal's price is asked in s09).
+    The lamp above, if lit in s07 (coldbrook-lit): the stair square and the two below it are lit. over: 'won' | 'touched' | 'lost'."""
+
+    def __init__(self, heroes, rows, lit_stair=False, bearer=None, livery=6):
+        self.table = next(((x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == 'T'), (3, 2))
+        g = next(((x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == 'G'), (3, 3))
+        rows = [r.replace('G', '.') for r in rows]
+        self.roused = False
+        self._ready = False
+        es = [(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == 'E']
+        names = ['a livery dead %d' % (i + 1) for i in range(len(es))]
+        Fight.__init__(self, heroes, rows, bearer=bearer, foes=names, fourth=False, stats=LIVERY, lit_squares='')
+        self.b.place('the undercroft guardian', g[0], g[1], Side='foe', Name='the undercroft guardian', Hp=CROFT_GUARD['Hp'], Max=CROFT_GUARD['Hp'],
+                     Ac=CROFT_GUARD['Ac'], Owed=True, Dex=0, Kind='guard')
+        self.order.append('the undercroft guardian')
+        extra = [(1, 4), (5, 4), (2, 1), (4, 1)]
+        for i in range(max(0, livery - len(es))):
+            q = next((p for p in extra if self.walkable(*p) and not self.b.at(*p)), None)
+            if not q:
+                break
+            extra.remove(q)
+            nm = 'a livery dead %d' % (len(es) + i + 1)
+            self.b.place(nm, q[0], q[1], Side='foe', Name=nm, Hp=LIVERY['Hp'], Max=LIVERY['Hp'], Ac=LIVERY['Ac'], Owed=True, Dex=0)
+            self.order.append(nm)
+        stair = next(((x, 0) for x, c in enumerate(rows[0]) if c == '.'), (3, 0))
+        if lit_stair:
+            self.lit_tiles = {stair, (stair[0], 1), (stair[0], 2)}
+        self.log.append('THE UNDERCROFT OF COLDBROOK. "Promise," says the one in front of the table. Put it down, or reach the table and touch the Seal.')
+        self._ready = True
+        self._begin_turn()
+
+    def _begin_turn(self):
+        if self._ready:
+            Fight._begin_turn(self)
+
+    def can_light(self):
+        if not self.hero_turn() or self.acted:
+            return False
+        t = self.tok(self.current())
+        return board_mod.Board.distance((t['X'], t['Y']), self.table) <= 1          # touch the Seal
+
+    def light(self):
+        if not self.can_light():
+            return []
+        self.log.append('%s puts a hand flat on the Seal. Every head in the undercroft turns. "Promise," says the guardian, and waits.' % self.tok(self.current())['Name'])
+        self.over = 'touched'
+        return self._drain()
+
+    def walkable(self, x, y):
+        return self.b.inside(x, y) and self.rows[y][x] not in '#LT'
+
+    def _swing(self, who, what, target, parts, dmg, adv=0):
+        if target.get('Kind') == 'guard' and not self.roused:
+            self.roused = True
+            self.log.append('The guardian is struck, and the livery dead come off the walls.')
+        return Fight._swing(self, who, what, target, parts, dmg, adv)
+
+    def _check_end(self):
+        if not self.standing('party'):
+            self.over = 'lost'
+        elif 'the undercroft guardian' in self.b.tokens and self.tok('the undercroft guardian')['Down']:
+            self.over = 'won'
+            self.log.append('The guardian goes down before the table. The livery dead kneel where they stand.')
+
+    def _foe_turn(self, k):
+        e = self.tok(k)
+        heroes = self.standing('party')
+        if not heroes:
+            return
+        guard = e.get('Kind') == 'guard'
+        st = CROFT_GUARD if guard else LIVERY
+        near = min(heroes, key=lambda h: board_mod.Board.distance((e['X'], e['Y']), (self.tok(h)['X'], self.tok(h)['Y'])))
+        h = self.tok(near)
+        if guard or self.roused:
+            goal = (h['X'], h['Y'])
+            left = st['Speed']
+            while board_mod.Board.distance((e['X'], e['Y']), goal) > 1 and left > 0:
+                best = None
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        nx, ny = e['X'] + dx, e['Y'] + dy
+                        if (dx or dy) and self.walkable(nx, ny) and not self.b.at(nx, ny):
+                            d = board_mod.Board.distance((nx, ny), goal)
+                            if best is None or d < best[0]:
+                                best = (d, nx, ny)
+                if best is None or best[0] >= board_mod.Board.distance((e['X'], e['Y']), goal):
+                    break
+                left -= 1
+                e['X'], e['Y'] = best[1], best[2]
+        if board_mod.Board.distance((e['X'], e['Y']), (h['X'], h['Y'])) <= 1:
+            adv = 1 if lamps.foe_advantage(e, self.lit(e['X'], e['Y'])) else 0
+            for _ in range(st.get('Attacks', 1)):
+                if h['Down']:
+                    break
+                self.log += self._swing(e['Name'][0].upper() + e['Name'][1:], 'an old blade' if not guard else 'both hands', h,
+                                        [(st['Atk'], 'attack')] + ([(1, 'master setting')] if rules.STYLE == 'master' else []), st['Dmg'], adv=adv)
+            self._check_end()

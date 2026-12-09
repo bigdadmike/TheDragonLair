@@ -109,15 +109,15 @@ def analyze(state, here, gid, buy_at=None, top=6):
         pays = (p['Goods'].get(gid) or [None, None])[1]
         if not pays:
             continue
-        rows.append((pays - (buy_at or 0), sid, pays, p['Day']))
+        rows.append((pays - (buy_at or 0), sid, pays, p['Day'], p.get('Sheet')))
     rows.sort(reverse=True)
     out = []
-    for margin, sid, pays, day in rows[:top]:
+    for margin, sid, pays, day, sheet in rows[:top]:
         s = sector.get(state, sid)
         age = state['Day'] - day
         out.append('  %-14s pays %8s  %d reach%s away  seen %s%s' % (
             s['Name'], core.mk(pays), sector.distance(state, here['Id'], sid), '' if sector.distance(state, here['Id'], sid) == 1 else 'es',
-            'today' if age == 0 else '%d day%s ago' % (age, '' if age == 1 else 's'),
+            'on the broker\'s sheets' if sheet else 'today' if age == 0 else '%d day%s ago' % (age, '' if age == 1 else 's'),
             ('   margin %s a lot' % core.mk(margin) if margin >= 0 else '   a LOSS of %s a lot' % core.mk(-margin)) if buy_at else ''))
     return out
 

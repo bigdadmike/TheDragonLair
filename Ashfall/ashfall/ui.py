@@ -2119,7 +2119,7 @@ class App:
             self.typing['end'] = self.log.index('end')
         elif big and self.settings.get('TypeOut', True):
             self.log.tag_add('veil', start, 'end')
-            self.typing = {'at': start, 'end': self.log.index('end')}
+            self.typing = {'at': start, 'end': self.log.index('end'), 'start': start}
             self.root.after(15, self._type_more)
         self.log.config(state='disabled')
         self.log.see('end')
@@ -2134,6 +2134,7 @@ class App:
             nxt = self.log.index('%s+6c' % t['at'])
             self.log.tag_remove('veil', t['at'], nxt)
             t['at'] = nxt
+            self.log.see(nxt)                              # AF-50 (Pat 12-06): the typing runs past the bottom; the pane follows it down
             if self.log.compare(nxt, '>=', t['end']):
                 self.typing = None
                 return
@@ -2143,8 +2144,12 @@ class App:
 
     def finish_typing(self):
         if self.typing:
+            start = self.typing.get('start')
             try:
                 self.log.tag_remove('veil', '1.0', 'end')
+                self.log.see('end')                        # AF-50: the whole scene now shows: the newest line in view,
+                if start:
+                    self.log.see(start)                    # and the scene's first line too when it fits
             except tk.TclError:
                 pass
             self.typing = None
@@ -2197,6 +2202,7 @@ class App:
         if cmd.startswith('rest') and game.mode(self.state) != 'story':
             return
         before = (self.state['Module'], self.state['Day'])
+        quests_done = sum(1 for v in self.state.get('Quests', {}).values() if v == 'done')     # AF-53: a quest done saves too
         snap = sound.snapshot(self.state)
         self.hush()
         self.finish_typing()
@@ -2212,12 +2218,14 @@ class App:
         if self.state.get('Travel') and not travel_before:
             self.state['Travel'].setdefault('From', self.state.get('LastPlace', ''))   # where the journey began, for the road strip
         self._last_lines = lines                            # 1.9.30: the battle screen reads who struck whom
+        if game.mode(self.state) == 'story' and self.settings.get('Autosave', True) and (
+                (self.state['Module'], self.state['Day']) != before or sum(1 for v in self.state.get('Quests', {}).values() if v == 'done') > quests_done):
+            if self.autosave():                             # AF-53 (Pat, 12-06): the player SEES that it saved, and where to find it
+                lines = list(lines) + ['Autosaved. (Continue on the title screen picks it up.)']
         self.show(lines)
         self.play_sounds(snap, lines)
         self.tray_show(lines)
         self.flash = {k for k, v in self.hp_now().items() if v < hp_before.get(k, v)}     # whose bar flashes red this move
-        if game.mode(self.state) == 'story' and (self.state['Module'], self.state['Day']) != before and self.settings.get('Autosave', True):
-            self.autosave()
         self.render()
         if cmd != 'bot':
             self.read_lines(lines)
@@ -3942,12 +3950,14 @@ class App:
         showp(i)
 
     def autosave(self):
+        """True when it saved (AF-53: the caller says so in the log)."""
         try:
             os.makedirs(SAVES, exist_ok=True)
             game.save(self.state, os.path.join(SAVES, 'autosave.json'))
             self.saved_at = 'Day %d' % self.state['Day']
+            return True
         except OSError:
-            pass
+            return False
 
     def credits(self):
         st = self.state
@@ -4107,11 +4117,33 @@ class App:
             self.read_lines(['Day %d. %s' % (self.state['Day'], game.view(self.state)['Title'])] + [game.fmt(self.state, t) if hasattr(game, 'fmt') else t for t in sc.get('Text', [])])
 
 
+def _crash_log(text):
+    """AF-53 (Pat lost progress after a crash on alt-tab): any error the window would have swallowed is written to
+    crash-log.txt beside the game, with the version, so the next one can be found and fixed."""
+    import time as _t
+    try:
+        with open(os.path.join(ROOT, 'crash-log.txt'), 'a', encoding='utf-8') as h:
+            h.write('\n=== %s  Ashfall %s, Python %s\n%s' % (_t.strftime('%Y-%m-%d %H:%M:%S'),
+                    getattr(sys.modules.get('ashfall'), 'VERSION', '?'), sys.version.split()[0], text))
+    except OSError:
+        pass
+
+
 def main():
+    import traceback
+    sys.excepthook = lambda t, v, tb: (_crash_log(''.join(traceback.format_exception(t, v, tb))), sys.__excepthook__(t, v, tb))
     root = tk.Tk()
+
+    def on_error(t, v, tb):                                 # AF-53: an error in a click or a timer: log it, keep the window up
+        _crash_log(''.join(traceback.format_exception(t, v, tb)))
+        try:
+            app.show(['Something went wrong there; it is written to crash-log.txt. Your autosave is safe (Continue on the title screen).'])
+        except Exception:
+            pass
+    root.report_callback_exception = on_error
     try:
         root.tk.call('tk', 'scaling', 1.25)
     except tk.TclError:
         pass
-    App(root)
+    app = App(root)
     root.mainloop()

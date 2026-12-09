@@ -1,0 +1,28 @@
+{
+ "_about": "The Ninth Lamp, chapter 4: Life lines (Gandor K14 s6, words Shakespeare's, NL-69, 2026-12-09). Shape as ch02/ch03. THE GUARDIAN FIGHT's two lines need the build (NL-68): fought: 'Fought a king's servant who did not want to win.'; the lamp words (he steps aside): 'Told a king's servant the light would be kept, and he stepped aside.' The interlude's Life line is in scribe\\interlude-02-chandler-leofric.md.",
+ "Checks": {},
+ "Moments": {
+  "ch04:s06": [
+   {
+    "Reply": "(With FLAG undercroft-bare) Leave the nest be, and reach past it.",
+    "Life": "Forgot, for a while, why we came, and was led by the hand."
+   },
+   {
+    "Reply": "(With FLAG undercroft-bare) Leave the nest be, and reach past it.",
+    "Life": "Reached past something living in the dark for an iron box."
+   }
+  ],
+  "ch04:s09": [
+   {
+    "Reply": "Use the Scale on Viggo's patron.",
+    "Life": "Weighed a stranger's debt on the Scale, and paid with the memory of a kindness."
+   }
+  ],
+  "ch04:s11": [
+   {
+    "Reply": "*",
+    "Life": "Slept in a lamp house of our own."
+   }
+  ]
+ }
+}

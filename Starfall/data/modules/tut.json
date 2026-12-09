@@ -893,7 +893,18 @@
   },
   "saltmere-sell": {
    "Text": [
-    "The flagman runs your price up the pole and waits."
+    {
+     "Text": "The flagman runs your price up the pole and waits.",
+     "If": {
+      "norefused": "provisions"
+     }
+    },
+    {
+     "Text": "The flagman looks at the clerk, the clerk looks at his book, and the flagman leaves your price lying on the deck. The clerk has shut the book on your provisions for three days, and every flag on the barge says so.",
+     "If": {
+      "refused": "provisions"
+     }
+    }
    ],
    "Choices": [
     {
@@ -904,6 +915,16 @@
        "provisions",
        99
       ]
+     },
+     "If": {
+      "norefused": "provisions"
+     }
+    },
+    {
+     "Text": "\"Then they ride with us.\"",
+     "Goto": "empty",
+     "If": {
+      "refused": "provisions"
      }
     }
    ],
@@ -932,10 +953,28 @@
     {
      "Text": "The hold is all but empty: the uncle's last lots in their nets, and floor. You have {marks} and a choice. Kettle is a week away and wants nothing that Saltmere sells cheaply. The only cargo on the flags is machinery, at a market's price, which is dear.",
      "If": {
-      "noroom": 8
+      "noroom": 8,
+      "noholds": "provisions"
      }
     },
-    "{ship}> Empty to Kettle: seven days, nothing earned, wages running. Or four lots of machinery: bought dear here, sold a little dearer there. One part in twenty.",
+    {
+     "Text": "Kettle's provisions are still in the nets, five lots of them, and the flags will not have them for three days. You have {marks} and a choice. Kettle is a week away and wants nothing that Saltmere sells cheaply. The only cargo on the flags is machinery, at a market's price, which is dear.",
+     "If": {
+      "holds": "provisions"
+     }
+    },
+    {
+     "Text": "{ship}> Empty to Kettle: seven days, nothing earned, wages running. Or four lots of machinery: bought dear here, sold a little dearer there. One part in twenty.",
+     "If": {
+      "noholds": "provisions"
+     }
+    },
+    {
+     "Text": "{ship}> To Kettle with the uncle's provisions still in the nets: seven days, nothing earned yet, wages running. Or machinery as well: bought dear here, sold a little dearer there. One part in twenty.",
+     "If": {
+      "holds": "provisions"
+     }
+    },
     "Halloran shrugs. \"Machinery wants a foundry, Captain. The nearest is {foundry}. That is next year's lesson.\""
    ],
    "Choices": [

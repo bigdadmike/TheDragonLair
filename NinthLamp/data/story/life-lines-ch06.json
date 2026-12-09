@@ -1,0 +1,44 @@
+{
+ "_about": "The Ninth Lamp, chapter 6: Life lines (K16 s6; words Shakespeare's, NL-81, 2026-12-09). Shape as ch05. FOR THE BUILD (NL-80), lines the engine writes itself: the deck fight's end, every hero still aboard: 'Fought the drowned on the deck of the Patience, by the light of an ordinary lamp.'; a hero who went OVER THE SIDE instead: 'Went over the side of the Patience, and was hauled into the boat.'; s10 'Use the Rod for Kelpmouth, tonight', the hero who used it only, with Years given +1: 'Gave a year, off the far end, to halve a tithe.' The s01 relight line is a Moment (every hero: it was all of ours).",
+ "Checks": {
+  "ch06:s02": [
+   {
+    "Reply": "\"{hero}, what are the flags?\"",
+    "Life": [
+     "Read the tithe flags on the quays of the coast road, and knew the old law of the sea they meant.",
+     null
+    ]
+   }
+  ],
+  "ch06:s06": [
+   {
+    "Reply": "Climb fast.",
+    "Life": [
+     "Went up the side of the Patience fast enough to be over the rail with the others.",
+     "Was still on the ladder when the drowned crew of the Patience turned round."
+    ]
+   },
+   {
+    "Reply": "Climb quietly.",
+    "Life": [
+     "Climbed the Patience's ladder so quietly that the drowned crew turned too late.",
+     null
+    ]
+   }
+  ]
+ },
+ "Moments": {
+  "ch06:s01": [
+   {
+    "Reply": "(With FLAG iverson-wrapped) Climb up and relight your own lamp.",
+    "Life": "Paid a line to relight our own lamp."
+   }
+  ],
+  "ch06:s05": [
+   {
+    "Reply": "(With FLAG company-stood-with-us) Signal Viggo's company, who came down the coast after you.",
+    "Life": "Rowed out to the tithe fleet with Viggo's company in the second boat."
+   }
+  ]
+ }
+}

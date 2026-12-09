@@ -39,8 +39,13 @@ def eaters(state):
 
 
 def a_week(state):
-    """What one week costs this party, in bv."""
-    return rules.tune('Bill', 'PerHead', 3) * len(eaters(state))
+    """What one week costs this party, in bv. AF-40 (S17 2, G1, Knot rule 2): while an open Seam with no gate town is past
+    clock 2, food and water cost +20 percent; that is half the bill, so the bill is +10 percent, rounded."""
+    base = rules.tune('Bill', 'PerHead', 3) * len(eaters(state))
+    from . import seams
+    pct = seams.effects(state)['BillPct'] if state.get('Seams') else 0
+    burned = seams.effects(state)['BurnedBvAWeek'] if state.get('Seams') else 0      # AF-40 step 3 (G1): 1 bv a week for each burned Knot
+    return (int(round(base * (1 + pct / 200.0))) if pct else base) + burned
 
 
 def status(state):

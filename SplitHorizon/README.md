@@ -1,7 +1,7 @@
 # Split Horizon - the Python version
 
 The port of the PowerShell game in `Fun\SplitHorizon` (frozen at 2.2.0-c2a; it is the reference and is not deleted).
-Plan: `Fun\SplitHorizon-Modules\PORT-PLAN.md` (Doc). Engine and this folder: NETRUNNER, the only writer.
+Plan: `Fun\SplitHorizon-Modules\PORT-PLAN.md` (Doc). Engine and this folder: the team's engine seat (Sr. Coder), the only writer.
 Python 3.10 or later, standard library only.
 
 ## Status 2026-11-23: steps 1 to 7 of 8 are in. The console plays the whole game, a bot plays it to each ending, and the window opens. Step 8 (the zip) is Doc's.
@@ -72,7 +72,7 @@ What exists:
 | `splithorizon\modules.py` | the MODULE.md reader and checker: effects, scenes, encounters, `[if ...]` lines, the `Entry:` gate, side-quest files | `tests\test_modules.py`, 26 |
 | `tools\convert_module.py` | `python tools\convert_module.py <file.md> [--install]`: check a module or quest file; write `data\modules\<prefix>.json` | in test_modules |
 | `splithorizon\system.py` | systems: the template check and the live copy a run happens in | `tests\test_system.py`, 14 |
-| `splithorizon\run.py` | THE HACK: moves, programs against ICE, the protocol triangle, trace and alarm, deck and runner damage, the six perks, and the handshake (Jedi's code-breaking puzzle). A run is one dict, no hidden state. Behaviour is the reference's, unchanged. | `tests\test_run.py`, 51 |
+| `splithorizon\run.py` | THE HACK: moves, programs against ICE, the protocol triangle, trace and alarm, deck and runner damage, the six perks, and the handshake (a code-breaking puzzle). A run is one dict, no hidden state. Behaviour is the reference's, unchanged. | `tests\test_run.py`, 51 |
 | `splithorizon\shell.py` | the run's command line: words, quotes, verbs, aliases | `tests\test_shell.py`, 5 |
 | `splithorizon\worldlog.py` | the world log: what each rival, the market and the city did each day, on the day's own random stream; the news feed told from it | `tests\test_worldlog.py`, 20 |
 | `splithorizon\world.py` | the runner's days: billing, debt, rent, insurance, the clinic, random events, achievements, skills rising by use | `tests\test_world.py`, 26 |

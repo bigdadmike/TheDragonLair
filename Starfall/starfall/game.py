@@ -66,6 +66,7 @@ def launch(state, ship_name, tail=None):
     known = max(6, min(len(near), 8 + d1 + d2 + 2 * imod + 2 * brk))
     for _, _, sid in near[:known]:
         ledger.note_port(state, sector.get(state, sid))
+        ledger.book(state)['Ports'][sid]['Sheet'] = True          # SF-47: a month-old sheet, not a board you saw today
     letter = []                                              # Shakespeare's BAD 1: the will first, then the letter (after the counter)
     letter.append('[ROLL] The broker\'s sheets: 2d6 %d+%d +8 %+d INT x2 %+d Broker x2 = %d of the nearest ports known.' % (d1, d2, 2 * imod, 2 * brk, known))
     best = ledger.analyze(state, home, uncle['Good'], state['Paid'].get(uncle['Good']) or None, top=1)
@@ -173,6 +174,9 @@ def scene_start(state, target):
     if sid == 'end' or mod not in modules() or sid not in modules()[mod]['Scenes']:
         state['Scene'] = None
         state['Screen'] = 'port'
+        if state.pop('EndVoyage', None):                    # SF-42 slice 4: "End the voyage here." is the over screen
+            state['Screen'] = 'over'
+            return
         if state.pop('LandAfter', None):
             travel.land(state)
         elif state.get('GoAfter'):
@@ -221,6 +225,10 @@ def shows(state, choice):
         return False
     if 'crew' in cond and not any(cond['crew'] in c['Name'] for c in state['Ship']['Crew']):
         return False
+    if 'refused' in cond and cond['refused'] not in state.get('Refused', {}):           # SF-71: the book is shut for this good here
+        return False
+    if 'norefused' in cond and cond['norefused'] in state.get('Refused', {}):
+        return False
     if 'holds' in cond and not state['Ship']['Cargo'].get(cond['holds']):
         return False
     if 'noholds' in cond and state['Ship']['Cargo'].get(cond['noholds']):
@@ -240,8 +248,30 @@ def shows(state, choice):
     return True
 
 
+ENDING_NAME = {'ending-paid-off': 'PAID OFF', 'ending-signed-on': 'SIGNED ON', 'ending-paper-called': 'THE PAPER CALLED', 'ending-sent-long': 'SENT LONG'}
+
+
+def voyage_page(state):
+    """SF-42 slice 4 (RULINGS-SF40 3): the captain's ledger and life on one page, after the epilogue cards."""
+    pc, ship, st = state['Pc'], state['Ship'], state['Stats']
+    end = next((v for k, v in ENDING_NAME.items() if k in state['Flags']), None)
+    paper = 'cleared' if ship['Balance'] <= 0 else '%s, due day %d' % (core.mk(ship['Balance']), state['Due'])
+    return ["THE CAPTAIN'S LEDGER AND LIFE. Day %d." % state['Day'], '',
+            '%s, captain of the %s. Level %d.%s' % (pc['Name'], ship['Name'], pc['Level'], (' The ending: %s.' % end) if end else ''),
+            'Days flown: %d. Spans: %d. Fights won: %d. Commissions done: %d. Trade profit: %s.' % (
+                state['Day'], st.get('Spans', 0), st.get('Wins', 0), st.get('Jobs', 0), core.mk(st.get('Trade', 0))),
+            'Marks: %s. Paper on the %s: %s.' % (core.mk(state['Marks']), ship['Name'], paper),
+            'Unit Rating %s. Trade Rating %s.' % (commissions.rating(state), commissions.trade_rating(state)), '']
+
+
 def effects(state, do):
     out = state['Out']
+    if do.get('endvoyage'):                               # SF-42 slice 4: the log closes; the over screen follows the scene
+        state['EndVoyage'] = True
+        ship = state['Ship']['Name'] if state.get('Ship') else 'The ship'
+        end = next((v for k, v in ENDING_NAME.items() if k in state['Flags']), None)
+        state['Over'] = '%s> Log closed, day %d. Thank you for flying her.%s Unit Rating %s.' % (
+            ship, state['Day'], (' The ending: %s.' % end) if end else '', commissions.rating(state))
     for line in do.get('say') or []:                      # SF-22: what a reply leads to, said before its effects
         line = str(line).replace('{ship}', state['Ship']['Name'] if state.get('Ship') else 'The ship')
         for key, value in _rival_keys(state):             # G3: the rival's name in what a reply leads to
@@ -1296,7 +1326,8 @@ def body(state):
     if scr == 'arrive':
         return []
     if scr == 'scene':
-        return [x for x in (fmt(state, t) for t in _lines(state, scene(state).get('Text', []))) if x.strip()]
+        head = voyage_page(state) if state['Scene'].get('Id') == 'sf3-after' else []
+        return head + [x for x in (fmt(state, t) for t in _lines(state, scene(state).get('Text', []))) if x.strip()]
     if scr == 'shark':
         return selwood.body(state)
     if scr == 'portcard':
@@ -1357,6 +1388,8 @@ def command(state, cmd):
     if state['Screen'] == 'port' and state.get('Sector') and state.get('Ship'):
         tech.fit(state, sector.here(state))   # ...and a ship node goes in while she sits at a yard or hub
     outposts.tick(state)
+    if state.get('Marks', 0) < 0 and state.get('Ship'):
+        shipmod.arrears(state, state['Out'])  # SF-70 (Gandor 12:08 b): whatever charged it, the marks stop at zero
     achieve.check(state)                      # SF-19: anything just earned, said once
     return view(state)
 

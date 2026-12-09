@@ -6832,17 +6832,36 @@
    "Choices": [
     {
      "Text": "I ask Harl what he really knows.",
-     "Goto": "mall-mid-harl"
+     "Goto": "mall-mid-harl",
+     "If": {
+      "noflag": "seen:mall:mall-mid-harl"
+     }
     },
     {
      "Text": "I rest a while at the healer's raft.",
-     "Goto": "mall-mid-patch"
+     "Goto": "mall-mid-patch",
+     "If": {
+      "noflag": "seen:mall:mall-mid-patch"
+     }
     },
     {
      "Text": "I check the market before we go.",
-     "Goto": "mall-mid-market"
+     "Goto": "mall-mid-market",
+     "If": {
+      "noflag": "seen:mall:mall-mid-market"
+     }
+    },
+    {
+     "Text": "\"On your feet. Whatever the pumps are listening for, I would rather meet it walking.\"",
+     "Goto": "mall-mid-plan"
     }
-   ]
+   ],
+   "Done": {
+    "Flag": "seen:mall:mall-mid-regroup",
+    "Text": [
+     "The crew is still on the pump house steps. The Lungs breathe their half-beat late, and everybody pretends not to count it."
+    ]
+   }
   },
   "mall-mid-patch": {
    "Text": [
@@ -6852,11 +6871,11 @@
     {
      "Text": "I sleep an hour on her cot.",
      "Rest": "long",
-     "Goto": "mall-mid-plan"
+     "Goto": "mall-mid-regroup"
     },
     {
      "Text": "I ask her what she has seen on the water.",
-     "Goto": "mall-mid-plan",
+     "Goto": "mall-mid-regroup",
      "Do": {
       "give": {
        "Healing herbs": 1
@@ -6875,8 +6894,8 @@
      "Check": {
       "Skill": "Persuade",
       "Dc": 12,
-      "Pass": "mall-mid-plan",
-      "Fail": "mall-mid-plan",
+      "Pass": "mall-mid-regroup",
+      "Fail": "mall-mid-regroup",
       "What": "haggle for oil and a coil of line",
       "PassDo": {
        "give": {
@@ -6896,7 +6915,7 @@
      "If": {
       "role": "tinker"
      },
-     "Goto": "mall-mid-plan",
+     "Goto": "mall-mid-regroup",
      "Do": {
       "give": {
        "Power cell": 1
@@ -6909,8 +6928,8 @@
      "Check": {
       "Skill": "Scavenge",
       "Dc": 13,
-      "Pass": "mall-mid-plan",
-      "Fail": "mall-mid-plan",
+      "Pass": "mall-mid-regroup",
+      "Fail": "mall-mid-regroup",
       "What": "look over the junk for oddities",
       "PassDo": {
        "give": {
@@ -6928,7 +6947,7 @@
    "Choices": [
     {
      "Text": "Then someone below is writing in your name.",
-     "Goto": "mall-mid-plan",
+     "Goto": "mall-mid-regroup",
      "Do": {
       "flag": [
        "mall-seal-forged"
@@ -6941,7 +6960,7 @@
      "If": {
       "role": "psion"
      },
-     "Goto": "mall-mid-plan",
+     "Goto": "mall-mid-regroup",
      "Do": {
       "flag": [
        "mall-seal-forged"
@@ -6954,8 +6973,8 @@
      "Check": {
       "Skill": "Perception",
       "Dc": 12,
-      "Pass": "mall-mid-plan",
-      "Fail": "mall-mid-plan",
+      "Pass": "mall-mid-regroup",
+      "Fail": "mall-mid-regroup",
       "What": "do not buy it. But I will check",
       "PassDo": {
        "flag": [

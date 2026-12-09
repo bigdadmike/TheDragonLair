@@ -1,0 +1,656 @@
+{
+ "_about": "NL-68 (Gandor desk 12-09): chapter 4 'The First Undercroft' (Shakespeare scribe ch04, Gandor K14). Told in scenes; no walking map of the toll bridge yet (Dexter). NL-76 (Dexter): the chapter starts on the toll bridge map (Maps.tollbridge).",
+ "Chapter": "ch04",
+ "Start": {
+  "Map": "tollbridge",
+  "At": [
+   2,
+   7
+  ],
+  "Facing": "E"
+ },
+ "Touches": {
+  "_how": "A tile that says one line when the party steps on it or bumps it (old-school: look at what you walk past). Says is empty until the words track writes it; an empty Says is silent. If, when present, must be true for the line to be said (the mile-stone waits until scene 6 has described it once)."
+ },
+ "Gates": {
+  "_how": "A gate is a tile the party cannot step on until its Unless is true; stepping at it prints Says instead. Towns use If and Else on an exit for the same thing."
+ },
+ "Light": {
+  "_how": "A tile is LIT if it is within ReachTiles (straight-line distance) of a lit great lamp on the same map, or within PostTiles of a post whose lamp is lit, or within HandLampTiles of a hero carrying the lit hand-lamp (K6 2.2). LightsWholeMap: a town inside its lamp's reach is all lit. Everything else is dark. On a dark tile the dark may send one (Dark).",
+  "PostTiles": 2,
+  "HandLampTiles": 1,
+  "Src": "reach from CANON 6.2 (8 miles) at TileMiles; posts and the hand-lamp are K6 2.2's in steps, [CHECK]"
+ },
+ "Legend": {
+  ".": {
+   "Name": "grass",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "grass"
+  },
+  "\"": {
+   "Name": "field",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "field"
+  },
+  "T": {
+   "Name": "woods",
+   "Walk": true,
+   "Cost": 2,
+   "Board": ".",
+   "BoardScatter": {
+    "#": 20
+   },
+   "Tile": "tree",
+   "SightCut": true
+  },
+  "h": {
+   "Name": "hills",
+   "Walk": true,
+   "Cost": 2,
+   "Board": ".",
+   "BoardScatter": {
+    "#": 10
+   },
+   "Tile": "hill"
+  },
+  "^": {
+   "Name": "crag",
+   "Walk": false,
+   "Tile": "crag",
+   "SightCut": true
+  },
+  "w": {
+   "Name": "wet ground",
+   "Walk": true,
+   "Cost": 2,
+   "Board": ".",
+   "BoardScatter": {
+    "~": 40
+   },
+   "Tile": "marsh"
+  },
+  "~": {
+   "Name": "river",
+   "Walk": false,
+   "Board": "~",
+   "Tile": "water"
+  },
+  "_": {
+   "Name": "ford",
+   "Walk": true,
+   "Cost": 2,
+   "Board": ".",
+   "BoardScatter": {
+    "~": 50
+   },
+   "Tile": "ford"
+  },
+  "=": {
+   "Name": "the King's Road",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "dirt"
+  },
+  "-": {
+   "Name": "lane",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "dirt"
+  },
+  "|": {
+   "Name": "fence",
+   "Walk": false,
+   "Tile": "fence"
+  },
+  "+": {
+   "Name": "shrine",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "shrine"
+  },
+  "c": {
+   "Name": "a cart, left standing",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "cart"
+  },
+  "m": {
+   "Name": "a mile-stone with a seat",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "milestone"
+  },
+  "O": {
+   "Name": "a town",
+   "Walk": true,
+   "Cost": 1,
+   "Enter": true,
+   "Tile": "roof"
+  },
+  "n": {
+   "Name": "a farmstead",
+   "Walk": true,
+   "Cost": 1,
+   "Enter": true,
+   "Tile": "roof"
+  },
+  "D": {
+   "Name": "a way down",
+   "Walk": true,
+   "Cost": 1,
+   "Enter": true,
+   "Tile": "stair"
+  },
+  "i": {
+   "Name": "a lamp post",
+   "Walk": false,
+   "Tile": "post",
+   "Light": "post"
+  },
+  "L": {
+   "Name": "the great lamp",
+   "Walk": false,
+   "Board": "L",
+   "Tile": "lamp",
+   "Light": "great"
+  },
+  ",": {
+   "Name": "floor",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "cobble"
+  },
+  "#": {
+   "Name": "wall",
+   "Walk": false,
+   "Board": "#",
+   "Tile": "wall",
+   "SightCut": true
+  },
+  "/": {
+   "Name": "door",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "door"
+  },
+  "M": {
+   "Name": "the mill",
+   "Walk": false,
+   "Tile": "mill",
+   "SightCut": true
+  },
+  "v": {
+   "Name": "flooded turf (the millrace is over its banks)",
+   "Walk": true,
+   "Cost": 2,
+   "Board": "~",
+   "Tile": "marsh"
+  },
+  "p": {
+   "Name": "the plank walk",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "dirt"
+  },
+  "s": {
+   "Name": "the house on stilts",
+   "Walk": false,
+   "Tile": "roof"
+  },
+  "k": {
+   "Name": "a mile-post",
+   "Walk": false,
+   "Tile": "post"
+  },
+  "H": {
+   "Name": "the houses of Averin Cross",
+   "Walk": false,
+   "Tile": "roof"
+  },
+  "q": {
+   "Name": "the square at Averin Cross",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "cobble"
+  },
+  "x": {
+   "Name": "the stone cross",
+   "Walk": false,
+   "Tile": "shrine",
+   "SightCut": true
+  },
+  "b": {
+   "Name": "the toll bridge",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "cobble"
+  },
+  "g": {
+   "Name": "an old stone, nearly sunk",
+   "Walk": false,
+   "Tile": "shrine"
+  },
+  "G": {
+   "Name": "a stone kept clean: LEOFRIC, CHANDLER",
+   "Walk": false,
+   "Tile": "shrine"
+  }
+ },
+ "Maps": {
+  "aldersford": {
+   "Kind": "town",
+   "Name": "Aldersford",
+   "Picture": "aldersford.png",
+   "Rows": [
+    "TT..####..####..####..~~",
+    "T...#,,#..#,,#..#,,#..~~",
+    "T...##/#..##/#..##/#..~~",
+    "T.....................~~",
+    "T..####..##...##..##M.~~",
+    "T..#,,/..#.....#..#,/.~~",
+    "T..####.....vv..vvvvvv~~",
+    "=========...Lvv.======__",
+    "T..####.....vv.......~~~",
+    "T..#,,/..#.....#..####~~",
+    "T..####..##...##..#,,/~~",
+    "T.....................~~",
+    "T..####..####..####...~~",
+    "T..#,,#..#,,/..#,,#...~~",
+    "TT.##/#..####..####..-~~"
+   ],
+   "Exit": "edge",
+   "Lamps": [
+    {
+     "Id": "ninth",
+     "Name": "the Ninth",
+     "At": [
+      12,
+      7
+     ],
+     "Lit": true,
+     "LitBy": "flag:ninth-lit",
+     "LightsWholeMap": true
+    }
+   ],
+   "Green": {
+    "Area": [
+     [
+      9,
+      4
+     ],
+     [
+      15,
+      10
+     ]
+    ],
+    "Board": "aldersford-green",
+    "Note": "the 7x7 round the lamp; FIGHT aldersford-green's rows in the chapter file are this square"
+   },
+   "Places": [
+    {
+     "Id": "mill",
+     "Name": "the mill",
+     "Area": [
+      [
+       18,
+       4
+      ],
+      [
+       20,
+       5
+      ]
+     ],
+     "Goes": null
+    },
+    {
+     "Id": "smithy",
+     "Name": "the smithy (the first camp, the loft over it)",
+     "Area": [
+      [
+       3,
+       8
+      ],
+      [
+       6,
+       10
+      ]
+     ],
+     "Goes": null
+    }
+   ],
+   "People": [
+    {
+     "Id": "bellamy",
+     "At": [
+      11,
+      4
+     ],
+     "Talk": "ch01-talk.json:bellamy"
+    },
+    {
+     "Id": "gwilym",
+     "At": [
+      21,
+      5
+     ],
+     "Talk": "ch01-talk.json:gwilym",
+     "If": "flag:ask-gwilym"
+    },
+    {
+     "Id": "ninth",
+     "At": [
+      13,
+      3
+     ],
+     "Talk": "ch01-talk.json:ninth",
+     "If": "scene:ch01:s12"
+    }
+   ],
+   "Triggers": [],
+   "EdgeNote": "Not that way. The King's Road east is the way out of Aldersford today.",
+   "ExitTo": {
+    "Map": "overworld",
+    "At": [
+     3,
+     6
+    ],
+    "Facing": "E"
+   },
+   "ExitsBy": [
+    {
+     "Edge": "E",
+     "Row": 7,
+     "To": {
+      "Map": "overworld",
+      "At": [
+       3,
+       6
+      ],
+      "Facing": "E"
+     }
+    },
+    {
+     "Edge": "N",
+     "To": {
+      "Map": "overworld",
+      "At": [
+       3,
+       6
+      ]
+     },
+     "If": "flag:never-this-way",
+     "Else": "Not that way. The King's Road east is the way out of Aldersford today."
+    },
+    {
+     "Edge": "S",
+     "To": {
+      "Map": "overworld",
+      "At": [
+       3,
+       6
+      ]
+     },
+     "If": "flag:never-this-way",
+     "Else": "Not that way. The King's Road east is the way out of Aldersford today."
+    },
+    {
+     "Edge": "E",
+     "To": {
+      "Map": "overworld",
+      "At": [
+       3,
+       6
+      ]
+     },
+     "If": "flag:never-this-way",
+     "Else": "Not that way. The King's Road east is the way out of Aldersford today."
+    },
+    {
+     "Edge": "W",
+     "To": {
+      "Map": "overworld",
+      "At": [
+       3,
+       6
+      ]
+     },
+     "If": "flag:never-this-way",
+     "Else": "Not that way. The King's Road east is the way out of Aldersford today."
+    }
+   ]
+  },
+  "overworld": {
+   "Kind": "overworld",
+   "Name": "the King's Road east",
+   "Picture": "kingsroad.png",
+   "TileMiles": 1.0,
+   "_about": "NL-66 (Dexter 12-09): Aldersford to the Twelfth, a mile a step. Great lamps every 16 miles, 8 of reach each (CANON); ReachTiles 9 so the reaches meet on the road itself (the lamps stand on its verge, a step off it), and the road is lit end to end (scene 1). Averin Cross is two lamps east (the scribe), the Twelfth is the half-wrapped lamp (scenes 9-10).",
+   "Rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTT..T.T...T..TTT.hhhh.TTT.T.T.hhhhTT.T.T...hhhhT.TTTT..",
+    "..................\"\"\"\".......HHHHHHHHHH......\"\"\".\"\"\"\"...",
+    "..................\"\"\"\".......HHHHHHHHHH......\"\"\".\"\"\"\"...",
+    "..|..||.|...|.|||..||||.||..|HqqqqqqqqH|.|||||||.|||||.|",
+    "OOO...............L..........HqqqxLqqqH...........L.....",
+    "OOO=====================================================",
+    "OOO.k.k.k.k.k.k.k.k.k.k.k.k..HqqqqqqqqH.k.k.k.k.k.k.k.k.",
+    "..||||..|.||.||||.|.|..|||...HqqqqqqqqH.|.|.|.||..||.|||",
+    ".....................\"\"\"\"\"\"\"\"HHHHHHHHHH...........\"\"\"\"\".",
+    "..........hh.........\"\"\"\"\"\"\"\"HHHHHHHHHH...........\"\"\"\"\".",
+    "TT..TTTTT....TTT..TTTT..TT....T.TTTTT..T..TTTTT.TTTTTT.T",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+   ],
+   "Exit": "none",
+   "EdgeNote": "The road goes on east toward the Fourteenth lamp, but not tonight.",
+   "Places": [
+    {
+     "Id": "aldersford",
+     "Name": "Aldersford",
+     "Tiles": "O",
+     "Area": [
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "Goes": "aldersford",
+     "ArriveAt": [
+      22,
+      7
+     ]
+    }
+   ],
+   "Lamps": [
+    {
+     "Id": "ninth",
+     "Name": "the Ninth",
+     "At": [
+      1,
+      6
+     ],
+     "Within": "aldersford",
+     "ReachTiles": 9,
+     "Lit": true,
+     "LitBy": "flag:ninth-lit"
+    },
+    {
+     "Id": "tenth",
+     "Name": "the Tenth",
+     "At": [
+      18,
+      5
+     ],
+     "ReachTiles": 9,
+     "Lit": true
+    },
+    {
+     "Id": "eleventh",
+     "Name": "the Eleventh",
+     "At": [
+      34,
+      5
+     ],
+     "Within": "averin",
+     "ReachTiles": 9,
+     "Lit": true
+    },
+    {
+     "Id": "twelfth",
+     "Name": "the Twelfth (half wrapped in grey)",
+     "At": [
+      50,
+      5
+     ],
+     "ReachTiles": 9,
+     "Lit": true
+    }
+   ],
+   "Posts": [],
+   "Gates": [],
+   "People": [],
+   "Tokens": [],
+   "Touches": [],
+   "Triggers": [],
+   "Dark": {
+    "SendsOneIn": 8,
+    "Where": "unlit tiles only, never the party's own",
+    "AppearsAt": "the edge of sight",
+    "Src": "Gandor K6 2.1"
+   }
+  },
+  "tollbridge": {
+   "Kind": "town",
+   "Name": "the toll bridge at the Fourteenth",
+   "Picture": "tollbridge.png",
+   "_about": "NL-76 (Dexter 12-09): scene 1 of chapter 4. The King's Road comes in from the west to the toll house and the chain; five stone arches over a brown river; the Fourteenth stands in the middle of the road on the far bank like a sentry. The churchyard is beside the river on the near side (scene 3), Leofric's stone the clean one; the steps down to the footing under the first arch are just below the bridge (scene 4). The chapter is told in scenes; this is where you stand.",
+   "Rows": [
+    "TTTTTTTTTTTTT~~~TTTTTTTT",
+    "TTTTT.....T.T~~~T.T.T.T.",
+    ".\"\"\"\"\"\"\".....~~~.\"\"\"\"\"\".",
+    ".\"\"\"\"\"\"\".....~~~.\"\"\"\"\"\".",
+    ".\"\"\"\"\"\"\".###.~~~.\"\"\"\"\"\".",
+    ".........###.~~~........",
+    ".........#/#.~~~..===...",
+    "=============bbb===L====",
+    "......-.....D~~~..===...",
+    "..||||-||||..~~~........",
+    "..|##..gg.|..~~~........",
+    "..|#/.g..G|..~~~........",
+    "..|##g.g..|..~~~........",
+    ".T|||||||||..~~~T.......",
+    "TTTTTTTTTTTTT~~~TTTTTTTT"
+   ],
+   "Exit": "edge",
+   "EdgeNote": "Not that way. The bridge, the toll-man and the churchyard are all here.",
+   "Lamps": [
+    {
+     "Id": "fourteenth",
+     "Name": "the Fourteenth",
+     "At": [
+      19,
+      7
+     ],
+     "Lit": true,
+     "LightsWholeMap": true
+    }
+   ],
+   "Places": [
+    {
+     "Id": "tollhouse",
+     "Name": "the toll house",
+     "Area": [
+      [
+       9,
+       4
+      ],
+      [
+       11,
+       6
+      ]
+     ],
+     "Goes": null
+    },
+    {
+     "Id": "churchyard",
+     "Name": "the churchyard",
+     "Area": [
+      [
+       2,
+       9
+      ],
+      [
+       10,
+       13
+      ]
+     ],
+     "Goes": null
+    },
+    {
+     "Id": "footing",
+     "Name": "the footing under the first arch",
+     "Area": [
+      [
+       12,
+       8
+      ],
+      [
+       12,
+       8
+      ]
+     ],
+     "Goes": null
+    }
+   ],
+   "People": [
+    {
+     "Id": "toll-man",
+     "At": [
+      12,
+      6
+     ],
+     "Talk": "ch04-talk.json:toll-man"
+    }
+   ],
+   "Triggers": [
+    {
+     "Scene": "ch04:s01",
+     "Start": true,
+     "Once": true,
+     "Why": "the toll bridge at the Fourteenth lamp"
+    }
+   ],
+   "Posts": [],
+   "Gates": [],
+   "Tokens": [],
+   "Touches": []
+  }
+ },
+ "Words": {
+  "_how": "Scene ids are ch01:sNN in the chapter file's order (Scene 1 = ch01:s01). If keys: flag:<name>, scene:<id> (that scene has played). LitBy is an If. Talk is <file>:<person id>.",
+  "FlagsUsed": [
+   "ask-gwilym",
+   "ninth-lit"
+  ],
+  "FlagSetBy": "ninth-lit: set when Scene 11's BURN-CHOSEN is paid (Doc 0.1.0; Shakespeare 10:06: the name stands).",
+  "Dexter-NL-62": "Stand-in line for Shakespeare: Aldersford's other edges say 'Not that way. The river road is the lane out of the bottom of the town.'.",
+  "Dexter-NL-66": "Stand-in line for Shakespeare: Aldersford's other edges say 'Not that way. The King's Road east is the way out of Aldersford today.'."
+ }
+}

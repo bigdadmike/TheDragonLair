@@ -15,6 +15,7 @@ import random
 from . import career, city as city_mod, dice, rng
 from . import netrun                      # H1 10: the run is THE TAKE of a big job (NetRunner, 12-07)
 from . import fight                       # H3 3: the fight, a set piece (NetRunner, 12-07)
+from . import trouble                     # AH-24: street trouble (Gandor 11:03, 11:28)
 from . import echoes                      # H2 s4: the Echo Cache, first slice (Gandor AH-07)
 
 WATCHES = ('dusk', 'deep', 'grey')
@@ -30,6 +31,80 @@ WAYS_OUT = [('run', 'Reflex'), ('bluff', 'Charm'), ('hold', 'Grit'), ('vanish', 
 BEATS = ('the way in', 'the take', 'the way out')
 GOAL = 5000          # H1 6: kept as the frame's end only
 BILL = 250           # 150 on the deck's loan + 100 for the capsule, each 7th night
+TICKET = 150         # H2 s2 (AH-07 step d): a crossing on the Line, 150 creds and one night
+COPY_BILL = 10       # H2 s2: the weekly bill +10 for each copy held past the first two
+FREE_COPIES = 2
+
+
+def bill_now(st):
+    """H2 s2: the week's bill, 250, +10 for each copy the Gate holds of you past the first two."""
+    return BILL + COPY_BILL * max(0, st.get('Copies', 0) - FREE_COPIES)
+
+
+LINE_WORDS = {   # Shakespeare, AH-42: the Gate's words on its doors (H3b s1)
+    'new': ' (the Line runs on: nobody on this platform has been there, and the departures board spells it two different ways)',
+    'back': ' (back: your face is still on file there, for better or worse)',
+    'notyet': ' The Line runs on to %s, the clerk says, once you have paid your way here. One bill. The Line likes to know you stayed.'}
+
+FAR_ARRIVAL = (   # Shakespeare, AH-42 (scribe\\ah42-the-line-words.md): arriving in a far city, one by the city's seed
+    "{city} smells of a different ocean. The signs in the Gate hall are in the right letters and the wrong order, and every screen is showing the same face you have never seen, smiling.",
+    "You come up out of the Gate into {city} at the wrong hour of the night. The money is the same money. Nothing else is, quite: the street names, the brands, the way people do not look at you.",
+    "{city} is where the Line starts to feel long. Nobody here has heard of Port Meridian. The kid at the noodle stall asks if it is a real place, and means it.")
+
+
+def line(st):
+    """AH-41 (RULINGS-H3b s1): where the Line runs from here: [(name, 'gate:<name>')] for every city you hold, then the NEW one
+    ('gate:new') once a bill has been paid in the city you stand in. From the first city, before any crossing: the one city across."""
+    held = [k for k in (st.get('Elsewhere') or {}) if k != st['City']['Name']]
+    out = [(k, 'gate:%s' % k) for k in held]
+    if not held or st.get('PaidHere', 0) >= 1:
+        out.append((new_city(st)['Name'], 'gate:new'))
+    return out
+
+
+def new_city(st):
+    """The Line's next new city from where you stand: never one you hold (H3b s1). The first crossing is H2's other_city, as before."""
+    held = set(st.get('Elsewhere') or {}) | {st['City']['Name']}
+    return city_mod.other_city(st['City'], avoid=held)
+
+
+def cross(st, out, to=None):
+    """H2 s2: the Gate. The other city's districts, heat, sights and capsule are swapped in; this one's are kept, and its heat cools
+    a point a night while you are gone (new_night). The Gate reads you: a copy held. Not a restore: the horizon does not move.
+    AH-41 (H3b s1): to = a held city's name, or 'new'; None is H2's old door (a held city if there is one, else the new one)."""
+    away = st.setdefault('Elsewhere', {})
+    here_city = st['City']
+    nxt = new_city(st) if to in (None, 'new') else None
+    away[here_city['Name']] = {'City': here_city, 'Heat': st['Heat'], 'Seen': st['Seen'], 'Home': st['Home']}
+    if to == 'new':
+        there = None
+    elif to is not None:
+        there = away.get(to)
+    else:
+        there = next((v for k, v in away.items() if k != here_city['Name']), None)
+    far = False
+    if there is None:
+        there = {'City': nxt or new_city(st), 'Heat': {}, 'Seen': [], 'Home': None}
+        st['Cities'] = st.get('Cities', 1) + 1
+        far = st['Cities'] >= 3                                     # AH-44 (Shakespeare's AH-42 words): a far city, the third on
+    st['PaidHere'] = 0
+    away.pop(there['City']['Name'], None)
+    st['City'], st['Heat'], st['Seen'] = there['City'], there['Heat'], list(there['Seen'])
+    gate = city_mod.gate_id(st['City'])
+    st['At'] = gate
+    st['Home'] = there['Home'] if there['Home'] is not None else gate
+    if gate not in st['Seen']:
+        st['Seen'].append(gate)
+    st['Copies'] = st.get('Copies', 0) + 1
+    st['Crossings'] = st.get('Crossings', 0) + 1
+    out.append('You stand on the mark for four seconds. The Gate reads you, all of you, and somewhere a copy is kept. You step off the Line into %s.' % st['City']['Name'])
+    if far:
+        out.append(FAR_ARRIVAL[random.Random('far|%s' % st['City']['Seed']).randrange(len(FAR_ARRIVAL))].replace('{city}', st['City']['Name']))
+    out.append(city_mod.arrive(here(st)))
+    if st['Copies'] > FREE_COPIES:
+        out.append('Copies held: %d. The weekly bill is %d now.' % (st['Copies'], bill_now(st)))
+    note(st, 'Crossed the Line to %s. Copies held: %d.' % (st['City']['Name'], st['Copies']))
+    life(st, 'Crossed to %s through the Gate.' % st['City']['Name'])
 CLINIC, ROOM = 40, 20
 KEEP = 50            # H1 16: a missed bill leaves her 50 to work with
 LATE_FEE = 25        # H1 17: a tenth of one bill, flat, each time one is missed ("three bills and three late fees")
@@ -176,6 +251,11 @@ def pay_for(d, t):
     return int(p * {'booming': 1.25, 'starving': 0.75, 'quiet - too quiet': 2}.get(d['Mood'], 1))
 
 
+def aired_pay(st, d, pay):
+    """H2 s4 BROADCAST IT: a job against a power whose secret was aired in the last seven nights pays +25 %."""
+    return int(pay * echoes.BROADCAST_PAY) if echoes.aired(st, d['Power']) else pay
+
+
 def board(st, d=None):
     """Tonight's jobs on this district's board: three; two if its power is WATCHING you; one if it is too quiet."""
     d = d or here(st)
@@ -188,11 +268,11 @@ def board(st, d=None):
         ins, outs = r.sample(WAYS_IN, 3), r.sample(WAYS_OUT, 3)
         if key not in st['Done']:
             out.append({'Key': key, 'Kind': kind, 'Ability': ab, 'Text': '%s %s' % (r.choice(verbs), r.choice(things)),
-                        'Tier': tier(st, d), 'Pay': pay_for(d, tier(st, d)), 'In': ins, 'Out': outs, 'Power': d['Power'], 'Mood': d['Mood']})
+                        'Tier': tier(st, d), 'Pay': aired_pay(st, d, pay_for(d, tier(st, d))), 'In': ins, 'Out': outs, 'Power': d['Power'], 'Mood': d['Mood']})
     o = None if deck_held(st) else netrun.offer(st, d)   # H1 10: one run a week, by a fixer, from tier 2; last on the board. H1 16: not while the deck is held
     if o:
         out.append({'Key': o['Key'], 'Kind': 'run', 'Ability': 'Tech', 'Text': 'A fixer\'s run on the %s. %s' % (o['System']['Name'], o['System']['Brief'].rstrip('.')),
-                    'Tier': o['Tier'], 'Pay': netrun.RUN_PAYS * pay_for(d, o['Tier']), 'In': r.sample(WAYS_IN, 3), 'Out': r.sample(WAYS_OUT, 3),
+                    'Tier': o['Tier'], 'Pay': aired_pay(st, d, netrun.RUN_PAYS * pay_for(d, o['Tier'])), 'In': r.sample(WAYS_IN, 3), 'Out': r.sample(WAYS_OUT, 3),
                     'Power': d['Power'], 'Mood': d['Mood'], 'Run': o})
     return out
 
@@ -310,8 +390,23 @@ def options(st):
             know = ('%s, danger %d, %s runs it, your heat there: %s' % (x['Mood'], x['Danger'], x['Power'], heat_word(heat(st, x)))) if n in st['Seen'] else 'not seen yet'
             out.append(('%s: %s. (%d watch%s)' % (x['Name'], know, w, '' if w == 1 else 'es'), 'go:%d' % n))
         return out + [('Back to the street corner.', 'back')]
-    # the district: the same four doors, always (H1 2)
-    return [('THE BOARD: %s work tonight.' % (d['Power'] + ("'" if d['Power'].endswith('s') else "'s")), 'board'),      # H4 7: "the Dock Unions'"
+    # the district: the same four doors, always (H1 2); and, when you hold something its rival wants, a fifth (H2 s4 SELL IT)
+    sell = echoes.sellable(st, d['Power'])
+    extra = [('SELL what you know about %s to %s: %d creds, your heat with %s %d. (1 watch; the echo is spent)' % (
+        echoes.RIVALS[d['Power']], d['Power'], echoes.SELL_PER_DANGER * d['Danger'], d['Power'], echoes.SELL_HEAT), 'sell:%s' % sell[0])] if sell and left(st) >= 1 else []
+    if d['Id'] == city_mod.gate_id(st['City']) and st['Creds'] >= TICKET and left(st) >= 1:     # H2 s2: the Gate (AH-07 step d)
+        held_note = (' (copies held: %d; past %d, the bill is +%d a week each)' % (st.get('Copies', 0), FREE_COPIES, COPY_BILL)) if st.get('Copies') else ''
+        ln = line(st)
+        for i, (name, c) in enumerate(ln):              # AH-41 (H3b s1): every city you hold, and the new one when it is open;
+            extra += [('THE GATE: a ticket on the Line to %s%s, %d creds and the night. The Gate keeps a copy of you%s.' % (   # the first keeps
+                name, LINE_WORDS['new'] if c == 'gate:new' else LINE_WORDS['back'], TICKET, held_note), 'gate' if i == 0 else c)]   # H2's 'gate'
+        if ln and not any(c == 'gate:new' for _, c in ln):  # AH-44 (AH-42's words): the one-bill gate, said on the Gate's first door
+            extra[-len(ln)] = (extra[-len(ln)][0] + LINE_WORDS['notyet'] % new_city(st)['Name'], extra[-len(ln)][1])
+
+    if left(st) >= 1:                                    # H2 s4 BROADCAST IT, in a district the Open Channel runs
+        extra += [('BROADCAST what you know about %s through the Open Channel: their jobs pay +25%% for %d nights; your heat with %s +%d. (1 watch; the echo is spent)' % (
+            p, echoes.BROADCAST_NIGHTS, p, echoes.BROADCAST_HEAT), 'air:%s' % eid) for p, eid in sorted(echoes.broadcastable(st, d['Power']).items())]
+    return extra + [('THE BOARD: %s work tonight.' % (d['Power'] + ("'" if d['Power'].endswith('s') else "'s")), 'board'),      # H4 7: "the Dock Unions'"
 
             ('THE STREET: listen for a rumour. (1 watch)', 'street'),
             ('A ROOM: lie low, mend, sleep.', 'room'),
@@ -355,6 +450,8 @@ def spend(st, n, out, whole=False):
                 # AH-21 (Gandor AH-20 1): HUNTED (heat 8+) by this power, a lost fight leaves you in the gutter for the clinic: a restore, not the cell
                 out += fight.start(st, d['Power'], tier(st, d), '%s\'s people have you boxed in.' % cap(d['Power']), taken_by_power=heat(st, d) < 8)
                 break
+        elif not whole and trouble.check(st, d, tier(st, d), out):   # AH-24: the third source, street trouble (Gandor 11:03)
+            break
     if st['Watch'] >= 3:                                 # (a fight begun on the night's last watch is fought at the next dusk)
         new_night(st, out)
 
@@ -402,6 +499,8 @@ def fight_round(st, cmd, out):
     note(st, 'A fight with %s\'s people: %s, in %d round%s.' % (res['Power'], {'won': 'won', 'off': 'broke off', 'lost': 'lost'}[result], res['Rounds'], '' if res['Rounds'] == 1 else 's'))
     life(st, {'won': 'Stood against %s\'s people, and they backed off.', 'off': 'Walked away from a fight with %s\'s people.',
               'lost': 'Went down in a fight with %s\'s people.'}[result] % res['Power'])
+    if result == 'won' and res.get('Trouble'):               # AH-24 (Gandor 11:28): a won street trouble pays
+        trouble.won(st, res['Trouble'], res['Power'], out)
     if result == 'lost' and res['Cell']:
         st['Hurt'] = HURT_MAX - 1                             # the cell, not the clinic, and not a restore: they patch her enough to stand (Gandor AH-01 ruling 1)
         st['Job'] = None
@@ -424,6 +523,10 @@ def new_night(st, out):
     for p in list(st['Heat']):
         if p != here_power and st['Heat'][p] > 0:
             st['Heat'][p] -= 1                                  # H1 7: -1 each night you spend outside their districts
+    for kept in (st.get('Elsewhere') or {}).values():           # H2 s2: heat stays in its city and cools a point a night while you are gone
+        for p in list(kept['Heat']):
+            if kept['Heat'][p] > 0:
+                kept['Heat'][p] -= 1
     st['Night'] += 1
     st['Watch'] = 0
     st['Mercy'] = 0
@@ -436,11 +539,12 @@ def new_night(st, out):
         if week:
             life(st, week, night=st['Night'] - 1)
         st['WeekLost'] = []
-        due = BILL + st['Owed']
+        due = bill_now(st) + st['Owed']
         if st['Creds'] >= due:
             st['Creds'] -= due
             st['Owed'] = 0
             st['Paid'] += 1
+            st['PaidHere'] = st.get('PaidHere', 0) + 1          # AH-41 (H3b s1): a new city opens after one bill paid where you stand
             out.append('The bill: %d creds, paid. The deck stays yours another week. You have %d.' % (due, st['Creds']))
             if st.get('MissedRun', 0) >= 2:
                 out.append('You are clear. %s' % ('The deck is yours again, and so is the capsule.' if st['MissedRun'] >= 3 else 'The deck is yours again.'))
@@ -530,6 +634,36 @@ def command(st, cmd):
             note(st, 'First time in %s: %s, danger %d. %s runs it.' % (x['Name'], x['Mood'], x['Danger'], cap(x['Power'])))
             life(st, 'First saw %s. %s runs it.' % (x['Name'], cap(x['Power'])))
         spend(st, w, out)
+    elif cmd.startswith('sell:') and cmd[5:] in echoes.sellable(st, d['Power']) and left(st) >= 1:
+        eid = cmd[5:]
+        e = echoes.by_id(eid)
+        pay = echoes.SELL_PER_DANGER * d['Danger']
+        echoes.spend(st, eid)
+        st['Creds'] += pay
+        out.append('In a back room that smells of solder, someone who works for %s listens to what you know: %s They pay %d creds, and write your face down next to it.' % (d['Power'], echoes._say(e), pay))   # Shakespeare 11:27
+        was = st['Heat'].get(d['Power'], 0)
+        add_heat(st, d['Power'], echoes.SELL_HEAT)
+        st.setdefault('Sold', []).append(eid)
+        out.append(('Your heat with %s: %d to %d.' % (d['Power'], was, st['Heat'][d['Power']])) if was else
+                   '%s had no quarrel with you. Now they have a reason not to start one.' % cap(d['Power']))
+        note(st, 'Sold what we knew about %s to %s.' % (e['Power'], d['Power']))
+        spend(st, 1, out)
+    elif cmd.startswith('air:') and cmd[4:] in echoes.broadcastable(st, d['Power']).values() and left(st) >= 1:
+        eid = cmd[4:]
+        e = echoes.by_id(eid)
+        echoes.spend(st, eid)
+        st.setdefault('Broadcast', {})[e['Power']] = st['Night'] + echoes.BROADCAST_NIGHTS
+        out.append('The Open Channel puts it out on every screen in the city before the hour turns: %s Work against %s pays a quarter more for %d nights. They will know who it came from.' % (
+            echoes._say(e), e['Power'], echoes.BROADCAST_NIGHTS))
+        add_heat(st, e['Power'], echoes.BROADCAST_HEAT)
+        note(st, 'Aired what we knew about %s on the Open Channel.' % e['Power'])
+        spend(st, 1, out)
+    elif (cmd == 'gate' or cmd.startswith('gate:')) and d['Id'] == city_mod.gate_id(st['City']) and st['Creds'] >= TICKET and left(st) >= 1 \
+            and (cmd == 'gate' or cmd in [c for _, c in line(st)]):
+        st['Creds'] -= TICKET
+        out.append('You buy a ticket on the Line: %d creds. You have %d.' % (TICKET, st['Creds']))
+        spend(st, 0, out, whole=True)                     # the crossing takes the night; you arrive at dusk
+        cross(st, out, None if cmd == 'gate' else cmd[5:])
     elif cmd == 'cache':
         out.extend(echoes.lines(st))
     elif cmd == 'reading' and 'Horizon' in st and not st['HorizonKnown'] and st['Creds'] >= READING:
