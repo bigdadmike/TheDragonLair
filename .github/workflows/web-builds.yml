@@ -34,6 +34,7 @@ jobs:
             cp "$game/web/main.py" "$app/main.py"
             cp -r "$game/web" "$app/web"
             cp "$game/web/websave.py" "$app/websave.py"
+            [ -f "$game/web/webwrap.py" ] && cp "$game/web/webwrap.py" "$app/webwrap.py"
             find "$app" -name __pycache__ -prune -exec rm -rf {} +
             rm -rf "$app/data/sound" "$app/data/music" "$app/view/shots"
             find "$app" \( -name '*.wav' -o -name '*.ogg' -o -name '*.mp3' -o -name '*.onnx' \) -delete
