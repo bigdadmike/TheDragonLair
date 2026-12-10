@@ -280,7 +280,7 @@ class WindowTests(unittest.TestCase):
         app.entry.insert(0, 'ignored'); app._recall(-1)
         self.assertEqual(app.entry.get(), 'exit', 'the up key brings back the last line')
         self.assertEqual(app.log.tag_names('1.0'), ('text',))
-        self.assertEqual(str(app.log.cget('font')).split(), [str(x) for x in app.crt(12)], 'the phosphor font at text size 12 (THE RIG)')
+        self.assertEqual([str(x) for x in app.log.tk.splitlist(app.log.cget('font'))], [str(x) for x in app.crt(12)], 'the phosphor font at text size 12 (THE RIG)')   # SH-76: Tk's own list split, so '{DejaVu Sans Mono} 12' reads as two
         app.send('rest')
         app.close()
         self.assertEqual(self.asked, ['Jack out of the deck? Your game is saved first.'])

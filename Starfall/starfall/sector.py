@@ -240,8 +240,20 @@ def ensure_ports(state):
                                       'Room': cap // 2 if buys_good(s, g['Id']) else 0, 'Move': 0}
 
 
+_INDEX = {}      # OPT-01 (NetRunner): one id -> system map for the sector in play, rebuilt when the list changes
+
+
 def get(state, ident):
-    return state['Index'][ident] if 'Index' in state else _find(state, ident)
+    if 'Index' in state:
+        return state['Index'][ident]
+    systems = state['Sector']['Systems']
+    if _INDEX.get('list') is not systems or _INDEX.get('n') != len(systems):
+        _INDEX.update(list=systems, n=len(systems), map={s['Id']: s for s in systems})
+    s = _INDEX['map'].get(ident)
+    if s is None or s['Id'] != ident:          # an Id changed under us: look the slow way and rebuild next time
+        _INDEX.clear()
+        return _find(state, ident)
+    return s
 
 
 def _find(state, ident):
@@ -252,7 +264,7 @@ def _find(state, ident):
 
 
 def here(state):
-    return _find(state, state['At'])
+    return get(state, state['At'])
 
 
 def reach(state, span):
@@ -265,17 +277,25 @@ def reach(state, span):
     return out
 
 
+_HOPS = {}       # OPT-01 (NetRunner): hops from one system to all the others, per sector (Links never change after generate)
+
+
 def distance(state, a, b):
     """Reaches between two systems, by hops of one."""
-    seen, edge, n = {a}, [a], 0
-    while edge:
-        if b in edge:
-            return n
-        nxt = []
-        for i in edge:
-            for j in _find(state, i)['Links']:
-                if j not in seen:
-                    seen.add(j)
-                    nxt.append(j)
-        edge, n = nxt, n + 1
-    return 9
+    systems = state['Sector']['Systems']
+    if _HOPS.get('list') is not systems or _HOPS.get('n') != len(systems):
+        _HOPS.clear()
+        _HOPS.update(list=systems, n=len(systems), from_={})
+    hops = _HOPS['from_'].get(a)
+    if hops is None:
+        hops, edge, n = {a: 0}, [a], 0
+        while edge:
+            nxt = []
+            for i in edge:
+                for j in get(state, i)['Links']:
+                    if j not in hops:
+                        hops[j] = n + 1
+                        nxt.append(j)
+            edge, n = nxt, n + 1
+        _HOPS['from_'][a] = hops
+    return hops.get(b, 9)

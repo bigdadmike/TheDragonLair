@@ -73,7 +73,7 @@ class EffectTests(unittest.TestCase):
                    'achievement': 'rtfm', 'companion': 'sYn3rgy> Filed.'}
         lines = books.step(lambda: story.apply_effects(s, CONTENT, effects))
         self.assertEqual(lines[0], 'Credits +150.')
-        self.assertIn('Heat is now 3.', lines)
+        self.assertIn('Heat 0 -> 3 (+3).', lines)
         self.assertTrue(any(line.startswith('LEVEL 2: ') for line in lines))
         self.assertIn('A new job is on the board.', lines)
         self.assertIn('You now own utl-1.', lines)
@@ -188,7 +188,7 @@ class EventTests(unittest.TestCase):
         self.assertEqual(story.event_text(s, game['Events'][0]), ['', '** A knock.', '  1. Open.', '  2. Do not.', 'Type the number of your choice.'])
         self.assertEqual(s['PendingEvent'], 'ev-t')
         self.assertEqual(story.resolve_event_choice(s, game, 5), ['Choose 1 to 2.'])
-        self.assertEqual(story.resolve_event_choice(s, game, 1), ['> Open.', 'Heat is now 2.'])
+        self.assertEqual(story.resolve_event_choice(s, game, 1), ['> Open.', 'Heat 0 -> 2 (+2).'])
         self.assertEqual((s['PendingEvent'], s['Rush'], s['Heat']), ('', True, 2))
         s['PendingEvent'] = 'ev-t'
         self.assertEqual(story.resolve_event_choice(s, game, 2), ['> Do not.'])
@@ -369,14 +369,14 @@ class EncounterTests(unittest.TestCase):
         job = story.encounter_job(HE, self.encounter('he-e01'), 0, self.ice)
         s['OpenEncounters'] = ['he-e01|0']
         failed = books.step(lambda: story.complete_encounter(s, CONTENT, job, False))
-        self.assertEqual(failed, ['FAILED: tap table nine\'s card feed for one hand', 'Heat is now 1.', 'It is still on the board.'])
+        self.assertEqual(failed, ['FAILED: tap table nine\'s card feed for one hand', 'Heat 0 -> 1 (+1).', 'It is still on the board.'])
         self.assertEqual((s['OpenEncounters'], s['ModuleWins']), (['he-e01|0'], 0))
         self.assertTrue({'he-e01-failed', 'he-e01-noticed'} <= set(s['Flags']))
         done = books.step(lambda: story.complete_encounter(s, CONTENT, job, True))
         self.assertEqual(done[:2], ['DONE: tap table nine\'s card feed for one hand', 'Credits +200.'])
         self.assertEqual((s['OpenEncounters'], s['ModuleWins'], s['Credits']), ([], 1, 600))
         self.assertIn('he-e01-done', s['Flags']); self.assertNotIn('he-e01-failed', s['Flags'])
-        self.assertEqual(story.complete_encounter(s, CONTENT, dict(job, Retry=False), False)[-1], 'Heat is now 2.', 'a last chance does not come back')
+        self.assertEqual(story.complete_encounter(s, CONTENT, dict(job, Retry=False), False)[-1], 'Heat 1 -> 2 (+1).', 'a last chance does not come back')
         self.assertEqual(s['OpenEncounters'], [])
 
     def test_an_encounter_that_sets_the_done_flag_ends_the_module(self):

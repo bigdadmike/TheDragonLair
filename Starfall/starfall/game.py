@@ -1621,22 +1621,28 @@ def _land_warn(state, system):
     return (' (' + '; '.join(bits) + ')') if bits else ''
 
 
+_SPANS = {}      # OPT-01 (NetRunner): the spans from here to everywhere, kept until the ship moves, her span changes or the sector does
+
+
 def spans_to(state, target):
     """Spans of travel from here to a system, at the ship's own span (None if she cannot get there)."""
     span, start = int(state['Ship']['Span']), state['At']
-    seen, edge, n = {start}, [start], 0
-    while edge:
-        if target in edge:
-            return n
-        nxt = []
-        for i in edge:
-            for k in range(1, span + 1):
-                for j in sector.get(state, i)['Reach'].get(str(k), []):
-                    if j not in seen:
-                        seen.add(j)
-                        nxt.append(j)
-        edge, n = nxt, n + 1
-    return None
+    systems = state['Sector']['Systems']
+    key = (id(systems), len(systems), start, span)
+    if _SPANS.get('key') != key or _SPANS.get('list') is not systems:
+        dist, edge, n = {start: 0}, [start], 0
+        while edge:
+            nxt = []
+            for i in edge:
+                for k in range(1, span + 1):
+                    for j in sector.get(state, i)['Reach'].get(str(k), []):
+                        if j not in dist:
+                            dist[j] = n + 1
+                            nxt.append(j)
+            edge, n = nxt, n + 1
+        _SPANS.clear()
+        _SPANS.update(key=key, list=systems, dist=dist)
+    return _SPANS['dist'].get(target)
 
 
 def letters(state):

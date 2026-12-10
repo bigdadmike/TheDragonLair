@@ -566,7 +566,10 @@
      "rep": {
       "commons": 5
      },
-     "companion": "sYn3rgy> She went quiet at the coordinates. People go quiet like that at gravesides."
+     "companion": "sYn3rgy> She went quiet at the coordinates. People go quiet like that at gravesides.",
+     "clocks": {
+      "act3-juno": 2
+     }
     }
    },
    {
@@ -576,7 +579,10 @@
      "flags": [
       "met-wren-later"
      ],
-     "xp": 20
+     "xp": 20,
+     "clocks": {
+      "act3-juno": 2
+     }
     }
    }
   ],
@@ -590,7 +596,7 @@
  {
   "Id": "a3-juno",
   "Act": 3,
-  "Trigger": "flag:met-wren and wins:7 or flag:met-wren-later and wins:7",
+  "Trigger": "flag:a3-wren-seen and clock:act3-juno:expired",
   "Once": true,
   "Text": [
    "A woman in a good coat is waiting by your capsule. Arcane school: corp-trained, silver at the cuffs, a hall badge with the name filed off.",
@@ -605,7 +611,10 @@
     "Effects": {
      "flags": [
       "met-juno"
-     ]
+     ],
+     "clocks": {
+      "act3-copy": 3
+     }
     }
    },
    {
@@ -616,7 +625,10 @@
       "met-juno",
       "told-juno-no"
      ],
-     "humanity": 2
+     "humanity": 2,
+     "clocks": {
+      "act3-copy": 3
+     }
     }
    }
   ],
@@ -628,7 +640,7 @@
  {
   "Id": "a3-nemesis",
   "Act": 3,
-  "Trigger": "wins:6 and clock:act3-nemesis:expired or act:3 and wins:10",
+  "Trigger": "flag:a3-juno-seen and clock:act3-copy:expired and wins:6 and clock:act3-nemesis:expired or flag:a3-juno-seen and clock:act3-copy:expired and act:3 and wins:10",
   "Text": [
    "[if role:decker] A message with no sender, delivered inside a run, written into a log file you were about to read.",
    "[if notrole:decker] Sable comes up out of a run and does not take the trodes off. She reads you a message in a voice that is not hers.",
@@ -698,14 +710,20 @@
      "heat": 4,
      "flags": [
       "took-soc"
-     ]
+     ],
+     "clocks": {
+      "act4-raid": 4
+     }
     }
    },
    {
     "Text": "Talk to the Remainder first.",
     "Next": "a4-remainder",
     "Effects": {
-     "unlock": "sys-tessellate"
+     "unlock": "sys-tessellate",
+     "clocks": {
+      "act4-raid": 4
+     }
     }
    }
   ],
@@ -835,7 +853,7 @@
  {
   "Id": "a4-raid",
   "Act": 4,
-  "Trigger": "flag:a4-open-seen and act:4",
+  "Trigger": "flag:a4-open-seen and act:4 and clock:act4-raid:expired",
   "Once": true,
   "Text": [
    "Two calls, one minute apart.",
@@ -892,11 +910,14 @@
   "Trigger": "act:5",
   "Text": [
    "ACT 5. WAR FOOTING.",
-   "Tessellate raids the Washline's salvage yards looking for the Remainder's hardware. Corvid's drones are grounded. Brightwater's stock climbs every time a runner flatlines.",
+   "[if flag:washline-raided] Tessellate raids the Washline's salvage yards looking for the Remainder's hardware.",
+   "[if flag:yard-raided] Tessellate has poured the last wells at the Spinner's Yard. The Washline stacks held, and Tessellate wants them next.",
+   "Corvid's drones are grounded. Brightwater's stock climbs every time a runner flatlines.",
    "[if flag:yard-raided] The Spinner's Yard is a car park now. The hum there is a long way down.",
    "[if flag:washline-raided] The Washline stacks are a fenced lot with Tessellate tape on it. The Remainder speaks more slowly since.",
    "Your premium is now higher than your rent. The letter blames your claims history and your occupational exposure.",
    "sYn3rgy> They are pricing you out so that you default. Then clause 19. Then you, in the ICE, forever, on a seven-day rotation.",
+   "[if notflag:a4-wells-seen] REMAINDER> We never met. The Wash told us who you are. That will have to do.",
    "The Remainder sends coordinates for the Continuity Vault. Tier four, the hardest system in the city.",
    "It pays nothing. Nobody is paying for this one."
   ],

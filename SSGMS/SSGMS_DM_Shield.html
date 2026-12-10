@@ -3733,4 +3733,57 @@ var _cRowTok=cRow;cRow=function(c){var h=_cRowTok(c),t=tokHtml(c.n,36);return t?
 var _obCardTok=obCard;obCard=function(){var h=_obCardTok(),L=OB_BEASTS.slice().sort(function(a,b){return a.r-b.r||(a.n<b.n?-1:1)}),b=L[FC.ob]||L[0];
  return h.replace('<div class="mut" style="margin-top:6px"><small><b>','<div class="mut" style="margin-top:6px;display:flex;align-items:center">'+tokHtml(b.n,64)+'<small><b>')};
 var _fcCardTok=fcCard;fcCard=function(){var h=_fcCardTok(),c=fcFind(FC.id);if(!c)return h;var t=tokHtml(c.n,48);return t?h.replace('<div style="margin-top:6px"><b>','<div style="margin-top:6px">'+t+'<b>'):h};
-</script></body></html>
+</script><script>
+/* SS-82 (owner 12-09 17:26, NetRunner): CAMPAIGNS. "Start a fresh campaign" puts the campaign on this screen in the archive first
+   (the DM Shield's own state, and the Campaign Tracker, Map Forge, Journey Forge, Campaign Forge and Table data that go with it;
+   the Party Tracker roster too, unless the DM says it stays), then clears them for a new one. Any archived campaign loads back:
+   the one on screen goes into the archive as it does. Settings (dark, player view) and the monster/spell lookups stay put.
+   The archive lives in this browser (localStorage "ssgms-campaign-archive-v1"); each one can be downloaded as a file and loaded
+   from a file. If the browser's storage is full, the campaign is downloaded as a file instead and the screen says so. */
+var CAMP={ARCH:"ssgms-campaign-archive-v1",KEYS:["ssgms_tonight","ssgms_campaign_live","ssgms_campaign_inbox","ssgms-campaign-forge-state-v1","ssgms_table_code"],PARTY:"ssgms-party-tracker-v1",msg:""};
+function campList(){try{var l=JSON.parse(localStorage.getItem(CAMP.ARCH)||"[]");return Array.isArray(l)?l:[]}catch(e){return []}}
+function campPut(l){try{localStorage.setItem(CAMP.ARCH,JSON.stringify(l));return true}catch(e){return false}}
+function campName(){var n=(S.campName||"").trim();if(n)return n;var f=String((S.notes&&S.notes.session)||"").split("\n")[0].trim();return f?f.slice(0,60):(isBlank()?"A new campaign":"Untitled campaign")}
+function campWithParty(){return S.campParty!==false}
+function campSnap(party){var s=JSON.parse(JSON.stringify(S));delete s.lk;delete s.pv;var k={};CAMP.KEYS.concat(party?[CAMP.PARTY]:[]).forEach(function(n){try{var v=localStorage.getItem(n);if(v!=null)k[n]=v}catch(e){}});
+ return {format:"ssgms-campaign-v1",id:"a"+Date.now()+Math.floor(Math.random()*1000),name:campName(),saved:Date.now(),party:!!party,shield:s,keys:k}}
+function campFile(c){return "campaign_"+(String(c.name).replace(/[^A-Za-z0-9 _-]/g,"").trim().replace(/\s+/g,"_").slice(0,40)||"untitled")+"_"+(function(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)})(new Date(c.saved))+".json"}
+function campStore(c){var l=campList();l.unshift(c);if(campPut(l))return true;dlFile(campFile(c),JSON.stringify(c),"application/json");return false}
+function campClear(party){CAMP.KEYS.concat(party?[CAMP.PARTY]:[]).forEach(function(n){try{localStorage.removeItem(n)}catch(e){}})}
+function campKeep(){return {dark:S.dark,pvOn:S.pvOn,lk:S.lk,campParty:S.campParty,lastBackup:S.lastBackup,lastBackupFile:S.lastBackupFile}}
+function campFresh(){var party=campWithParty(),had=!isBlank(),ok=true,nm=campName();
+ if(had)ok=campStore(campSnap(party));
+ campClear(party);S=Object.assign(JSON.parse(JSON.stringify(D0)),campKeep());S.campName="";S.tab="data";save();applyTheme();
+ CAMP.msg=had?(ok?"“"+nm+"” is in the archive below. This is a fresh campaign.":"The browser's storage is full, so “"+nm+"” was downloaded as a file instead. Keep it: Load a campaign file brings it back. This is a fresh campaign."):"This is a fresh campaign.";render()}
+function campLoad(c){var party=!!c.party,l=campList().filter(function(x){return x.id!==c.id}),cur=null,ok=true;
+ if(!isBlank()){cur=campSnap(party);l.unshift(cur)}
+ if(!campPut(l)){if(cur)dlFile(campFile(cur),JSON.stringify(cur),"application/json");ok=false;var l2=campList().filter(function(x){return x.id!==c.id});campPut(l2)}
+ campClear(party);Object.keys(c.keys||{}).forEach(function(n){try{localStorage.setItem(n,c.keys[n])}catch(e){}});
+ var keep=campKeep();S=Object.assign(JSON.parse(JSON.stringify(D0)),c.shield||{},{dark:keep.dark,pvOn:keep.pvOn,lk:keep.lk,campParty:party,lastBackup:keep.lastBackup,lastBackupFile:keep.lastBackupFile});
+ S.campName=c.name;S.tab="data";save();applyTheme();
+ CAMP.msg="“"+c.name+"” is on the screen."+(cur?(ok?" The one you had is in the archive.":" The browser's storage is full, so the one you had was downloaded as a file."):"");render()}
+function campCard(){var l=campList(),wp=campWithParty();
+ var rows=l.map(function(c){return '<tr><td><b>'+esc(c.name)+'</b><br><small class="mut">'+esc(new Date(c.saved).toLocaleString())+(c.party?" · with the party":"")+'</small></td><td style="white-space:nowrap"><button data-a="campload" data-cid="'+esc(c.id)+'">Load</button> <button class="alt" data-a="campdl" data-cid="'+esc(c.id)+'">Download</button> <button class="alt" data-a="campdel" data-cid="'+esc(c.id)+'">Delete</button></td></tr>'}).join("");
+ return '<div class="card" id="campcard"><h2>Campaigns</h2><p>On this screen: <b>'+esc(campName())+'</b></p>'
+ +'<div class="row" style="align-items:center"><input id="campname" type="text" placeholder="Name this campaign" value="'+esc(S.campName||"")+'" style="flex:2"><button class="alt" data-a="campname">Name it</button></div>'
+ +'<div class="row" style="margin-top:8px;align-items:center"><button data-a="campfresh">Start a fresh campaign</button><button class="alt" data-a="campsave">Archive a copy now</button><label class="chip'+(wp?" on":"")+'" data-a="campparty">'+(wp?"Party Tracker roster: goes with the campaign":"Party Tracker roster: stays on this computer")+'</label></div>'
+ +(CAMP.msg?'<p id="campmsg"><b>'+esc(CAMP.msg)+'</b></p>':'<p id="campmsg"></p>')
+ +'<p class="mut"><small>Start fresh archives this campaign first (party, notes, encounters, cards, and the Campaign Tracker, Map Forge, Journey Forge, Campaign Forge and Table data with it), then clears them. Settings and the monster and spell lookups stay. Loading an archived campaign archives the one on screen the same way, so nothing is lost.</small></p>'
+ +(rows?'<table style="width:100%">'+rows+'</table>':'<p class="mut"><small>No archived campaigns yet.</small></p>')
+ +'<div class="row" style="margin-top:6px"><div style="flex:2"><span class="lbl">Load a campaign file</span><input type="file" id="campfile" accept=".json,application/json"></div></div></div>'}
+(function(){var old=tData;tData=function(){return campCard()+old()}})();
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-a]");if(!t)return;var a=t.getAttribute("data-a"),id=t.getAttribute("data-cid");
+ if(a==="campname"){var v=$("#campname");S.campName=v?v.value.trim():"";save();CAMP.msg="";render();return}
+ if(a==="campparty"){S.campParty=!campWithParty();save();render();return}
+ if(a==="campfresh"){if(confirm(isBlank()?"Start a fresh campaign?":"Start a fresh campaign? “"+campName()+"” goes into the archive first, and you can load it back any time."))campFresh();return}
+ if(a==="campsave"){if(isBlank()){CAMP.msg="Nothing to archive yet: this campaign is empty.";render();return}var nm=campName(),ok=campStore(campSnap(campWithParty()));CAMP.msg=ok?"A copy of “"+nm+"” is in the archive.":"The browser's storage is full, so the copy was downloaded as a file.";render();return}
+ var c=campList().filter(function(x){return x.id===id})[0];
+ if(a==="campload"&&c){if(confirm("Load “"+c.name+"”?"+(isBlank()?"":" “"+campName()+"” goes into the archive first.")))campLoad(c);return}
+ if(a==="campdl"&&c){dlFile(campFile(c),JSON.stringify(c),"application/json");return}
+ if(a==="campdel"&&c){if(confirm("Delete “"+c.name+"” from the archive? Download it first if you might want it again.")){campPut(campList().filter(function(x){return x.id!==id}));CAMP.msg="Deleted “"+c.name+"”.";render()}return}
+});
+document.addEventListener("change",function(e){if(e.target.id!=="campfile")return;var f=(e.target.files||[])[0];if(!f)return;var r=new FileReader();r.onload=function(){var c=null;try{c=JSON.parse(r.result)}catch(er){}
+ if(!c||c.format!=="ssgms-campaign-v1"||!c.shield){CAMP.msg="That file is not a campaign from the DM Shield's archive.";render();return}
+ c.id="a"+Date.now()+Math.floor(Math.random()*1000);if(confirm("Load “"+c.name+"” from the file?"+(isBlank()?"":" “"+campName()+"” goes into the archive first.")))campLoad(c)};r.readAsText(f)});
+</script>
+</body></html>

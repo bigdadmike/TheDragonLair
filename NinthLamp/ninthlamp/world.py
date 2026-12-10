@@ -26,9 +26,17 @@ DARK_SENDS = ('The dark sends one: a shape at the edge of the hand-lamp\'s light
               'The dark sends one more. You are getting used to them, which is worse.')      # Shakespeare, NL-73
 
 
+_FILES = {}     # OPT-01 (NetRunner): a story file is read once and again only when it changes (fights re-read the chapter file)
+
+
 def _load(name):
-    with open(os.path.join(STORY, name), encoding='utf-8') as h:
-        return h.read()
+    path = os.path.join(STORY, name)
+    stamp = os.path.getmtime(path)                  # a missing file still raises, as before
+    got = _FILES.get(path)
+    if got is None or got[0] != stamp:
+        with open(path, encoding='utf-8') as h:
+            got = _FILES[path] = (stamp, h.read())
+    return got[1]
 
 
 class World(object):

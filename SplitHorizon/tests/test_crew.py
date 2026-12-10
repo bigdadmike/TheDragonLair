@@ -548,7 +548,11 @@ class HardChoiceTests(unittest.TestCase):
         self.assertFalse(story.trigger(dict(state, Scenes=[x for x in state['Scenes'] if x != 'a4-open']), raid['Trigger']), 'not before act 4 opens')
         if 'a4-open' not in state['Scenes']:
             state['Scenes'].append('a4-open')
-        self.assertTrue(story.trigger(state, raid['Trigger']))
+        state['Clocks'].pop('act4-raid', None)
+        state['Act4Day'] = int(state['Day'])
+        self.assertFalse(story.trigger(state, raid['Trigger']), 'SH-73 (Gandor 13:58): not the night Act 4 opens')
+        state['Day'] = int(state['Day']) + 4
+        self.assertTrue(story.trigger(state, raid['Trigger']), 'four days after Act 4 opens')
         washline = state['Standing']['washline']
         story.apply_effects(state, content, raid['Choices'][1]['Effects'])
         self.assertIn('yard-raided', state['Flags'])

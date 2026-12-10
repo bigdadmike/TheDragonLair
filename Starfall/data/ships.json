@@ -365,7 +365,7 @@
   "crippled_at": 0.25,
   "_crippled": "At a quarter of her HullPoints: no span drive, Agility -2, and surrender may be demanded. At 0 she is a wreck and the crew take to the boats. Nobody dies of it. Death only on Master, and only if the crew fights a boarding to the end.",
   "losing": {
-   "surrender": "all cargo and 10 percent of cash",
+   "surrender": "half the cargo and 10 percent of cash",
    "stripped": "one hardpoint's gun or the shield generator",
    "ransom": "20 percent of cash, or a crew member held (a scene)",
    "towed": "to the nearest yard, bill 5 percent of hull price",

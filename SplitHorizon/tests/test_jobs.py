@@ -175,8 +175,9 @@ class PayTests(unittest.TestCase):
         cases = [(dict(Wins=1), 1), (dict(Wins=2), 2), (dict(Wins=9, Act=2), 2), (dict(Wins=2, Flags=['knows-clause19']), 3),
                  (dict(Wins=6, Act=3, Flags=['knows-clause19']), 3),
                  (dict(Wins=7, Act=3, Flags=['knows-clause19'], Scenes=['a3-nemesis']), 4),                 # SH-53: Act 4 waits for the nemesis
-                 (dict(Wins=7, Act=3, Flags=['knows-clause19'], Scenes=[], Day=10, Act3Day=8), 3),          # ... not yet
-                 (dict(Wins=7, Act=3, Flags=['knows-clause19'], Scenes=[], Day=16, Act3Day=8), 4),          # ... or 8 days into Act 3
+                 (dict(Wins=7, Act=3, Flags=['knows-clause19'], Scenes=['a3-juno'], Day=10, JunoDay=8), 3),  # ... not yet
+                 (dict(Wins=7, Act=3, Flags=['knows-clause19'], Scenes=['a3-juno'], Day=16, JunoDay=8), 4),  # ... or 8 days after Juno (SH-74)
+                 (dict(Wins=7, Act=3, Flags=['knows-clause19'], Scenes=[], Day=40, Act3Day=8), 3),           # SH-74: no Juno yet, Act 4 waits
                  (dict(Wins=10, Act=3, Flags=['knows-clause19'], Scenes=['a3-nemesis']), 4), (dict(Wins=10, Act=4, Flags=['knows-clause19']), 5),
                  (dict(Wins=0, Flags=['done:sys-vault']), 6), (dict(Wins=0, Flags=['ending']), 6)]
         for changes, act in cases:

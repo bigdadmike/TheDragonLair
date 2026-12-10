@@ -13,6 +13,17 @@ ICE_TYPES = ('Barrier', 'Sentry', 'Attack', 'Tracer', 'Black')
 _RANK = re.compile(r'^rank:([a-z]+)>=([A-Za-z]+)$')
 _COUNTER = re.compile(r'^counter:([a-z0-9-]+)>=(\d+)$')
 _CLOCK = re.compile(r'^clock:([a-z0-9-]+):expired$')
+# SH-73 (Gandor 12-09 13:58): clocks a save made before they existed never got. Once the scene that starts the clock has been
+# seen, the missing clock is set: the raid 4 days after the save's Act 4 day (or the first look), Juno 2 days from the first look.
+CLOCK_FALLBACK = {'act4-raid': ('a4-open', 4, 'Act4Day'), 'act3-juno': ('a3-wren', 2, None), 'act3-copy': ('a3-juno', 3, 'JunoDay')}   # SH-75: the copy 3 days after Juno
+
+
+def _clock_fallback(state, name):
+    if name in state['Clocks'] or name not in CLOCK_FALLBACK:
+        return
+    owner, days, base = CLOCK_FALLBACK[name]
+    if owner in state['Scenes']:
+        state['Clocks'][name] = int(state.get(base) or state['Day']) + days if base else int(state['Day']) + days
 _DAY = re.compile(r'^day:\+(\d+)$')
 _IF = re.compile(r'^\[if ([^\]]+)\]\s*(.*)$')
 
@@ -42,8 +53,9 @@ def trigger_part(state, part, module=''):
         if need < 0 or found.group(1) not in state['Standing']:
             return False
         return factions.rank_index(standing=int(state['Standing'][found.group(1)])) >= need
-    if part.startswith('notflag:'):
-        return part[8:] not in flags
+    if part.startswith('notflag:'):                  # SH-78: the exact opposite of flag:, '-seen' (a scene answered) included
+        flag = part[8:]
+        return not (flag in flags or (flag.endswith('-seen') and flag[:-5] in state['Scenes']))
     if part.startswith('role:'):                         # SH2: a line or scene told from a role's seat ([if role:gun])
         from . import party
         return party.primary(state) in part[5:].split('|')
@@ -70,6 +82,7 @@ def trigger_part(state, part, module=''):
         return int(state['Counters'].get(found.group(1), 0)) >= int(found.group(2))
     found = _CLOCK.match(part)
     if found:
+        _clock_fallback(state, found.group(1))
         return found.group(1) in state['Clocks'] and int(state['Day']) >= int(state['Clocks'][found.group(1)])
     found = _DAY.match(part)
     if found:
@@ -111,8 +124,10 @@ def apply_effects(state, content, effects):
         journal.add_credits(state, -cut, 'story', 'a choice')
         lines.append('Credits -%d.' % cut)
     if 'heat' in effects:
+        before = int(state['Heat'])
         journal.add_heat(state, int(effects['heat']), why)
-        lines.append('Heat is now %d.' % state['Heat'])
+        after = int(state['Heat'])                            # SH-73 (Gandor 12-09 13:58): the line shows its change
+        lines.append('Heat %d -> %d (%+d).' % (before, after, after - before) if after != before else 'Heat stays at %d.' % after)
     if 'humanity' in effects:
         journal.add_humanity(state, int(effects['humanity']), why)
     if 'xp' in effects:
@@ -294,6 +309,8 @@ def resolve_scene_choice(state, content, scenes, number):
     choice = choices[number - 1]
     state['Scenes'] = list(state['Scenes']) + [str(scene['Id'])]
     state['Pending'] = ''
+    if str(scene['Id']) == 'a3-juno':
+        state['JunoDay'] = int(state['Day'])                  # SH-74 (Gandor 14:27): Act 4's 8-day fallback counts from here
     lines.append('> %s' % choice['Text'])
     lines.extend(apply_effects(state, content, choice.get('Effects')))
     lines.extend(open_scene_encounter(state, scene))

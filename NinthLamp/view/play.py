@@ -247,7 +247,21 @@ def lamp_sprite(lit, frame=0, k=3):
     return _LAMPS[key]
 
 
+_FIGHT_TILES = {}
+_FIGURES = {}   # OPT-01 (NetRunner): a figure is drawn pixel by pixel once per look, not every frame (callers copy or scale it)
+
+
 def figure(look, pale=False, frame=0):
+    key = (tuple(sorted((k, repr(v)) for k, v in look.items())), bool(pale), 1 if frame else 0)
+    got = _FIGURES.get(key)
+    if got is None:
+        if len(_FIGURES) > 512:
+            _FIGURES.clear()
+        got = _FIGURES[key] = _figure_drawn(look, pale, frame)
+    return got
+
+
+def _figure_drawn(look, pale=False, frame=0):
     """A slim figure from a token's layers (looks.LAYERS): build, skin, hair and cut, armour, colour, cloak, in hand.
     16 x 24 of our own pixels; frame 1 is the other foot forward (the walk). Dexter 12-07: redrawn. A 5-wide head on a
     neck, shoulders that taper to a waist, lit from the upper left (a light column, a dark column), legs that step and
@@ -1161,7 +1175,12 @@ class View(object):
         for y, row in enumerate(f.rows):
             for x, c in enumerate(row):
                 if not board:
-                    img = pygame.transform.scale(tile(kinds.get(c, 'grass'), x, y), (cs, cs))
+                    key = (kinds.get(c, 'grass'), x, y, cs)                 # OPT-01 (NetRunner): each square's ground drawn once, not every frame
+                    img = _FIGHT_TILES.get(key)
+                    if img is None:
+                        if len(_FIGHT_TILES) > 4096:
+                            _FIGHT_TILES.clear()
+                        img = _FIGHT_TILES[key] = pygame.transform.scale(tile(kinds.get(c, 'grass'), x, y), (cs, cs))
                     scr.blit(img, (ox + x * cs, oy + y * cs))
                 if not f.lit(x, y):
                     shade.fill((8, 12, 30, 105 if board else 170))  # Doc: the dark over a picture is 105

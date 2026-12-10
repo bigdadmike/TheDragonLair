@@ -1072,7 +1072,7 @@ function tDice(){
 function expPartyPayload(){return {format:"knight-party-export-v1",exported:new Date().toISOString(),ids:IDS.slice(),chars:DATA.chars}}
 function expPartyFile(){var d=new Date(),ds=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);return "SSGMS_Party_export_"+ds+".json"}
 function tData(){
- return '<div class="card"><h2>Export character or party</h2><p>Export <b>'+esc(S.name)+'</b>'+(ONLY?'':' (or the whole party roster)')+' to load into <b>DM Shield</b> or another <b>Character / Party Tracker</b>.</p><div class="row"><div><span class="lbl">Send to (email)</span><input type="text" id="dmmail" value="'+esc(DMMAIL)+'"></div></div><div class="row" style="margin-top:8px"><button data-a="sendkev">Send '+esc(S.name)+' to DM</button><button class="alt" data-a="dlexp">Export '+esc(S.name)+' (.json)</button>'+(ONLY?'':'<button class="alt" data-a="dlparty">Export whole party (.json)</button>')+'<button class="alt" data-a="copyexp">Copy export text</button><button data-a="exppdf">Export Stylized PDF Sheet</button></div><p id="xmsg" class="mut"></p></div>'+
+ return '<div class="card"><h2>Export character or party</h2><p>Export <b>'+esc(S.name)+'</b>'+(ONLY?'':' (or the whole party roster)')+' to load into <b>DM Shield</b> or another <b>Character / Party Tracker</b>.</p><div class="row"><div><span class="lbl">Send to (email)</span><input type="text" id="dmmail" placeholder="the DM email" value="'+esc(DMMAIL)+'"></div></div><div class="row" style="margin-top:8px"><button data-a="sendkev">Send '+esc(S.name)+' to DM</button><button class="alt" data-a="dlexp">Export '+esc(S.name)+' (.json)</button>'+(ONLY?'':'<button class="alt" data-a="dlparty">Export whole party (.json)</button>')+'<button class="alt" data-a="copyexp">Copy export text</button><button data-a="exppdf">Export Stylized PDF Sheet</button></div><p id="xmsg" class="mut"></p></div>'+
  '<div class="card"><h2>Import character(s)</h2><p>Pick one or more character or party export files (<code>.json</code>), or paste export JSON below. Existing characters with the same ID or name are updated; new characters are added to your roster.</p><input type="file" id="impfile" accept=".json,.txt,application/json" multiple><textarea id="imptext" rows="4" placeholder="Or paste character / party export JSON here" style="margin-top:6px"></textarea><div class="row" style="margin-top:8px"><button data-a="impgo">Import</button></div><p id="imsg" class="mut"></p></div>'+
  '<div class="card"><h2>Manage roster (remove characters)</h2><p class="mut"><small>Remove any character from this tracker. Export them first if you want a backup.</small></p>'+
  IDS.map(function(id){var c=DATA.chars[id];if(!c)return "";return '<div class="line"><span class="n" style="flex:1;cursor:default"><b>'+esc(c.name||id)+'</b> <small>('+esc(c.race)+' '+esc(c.cls)+' '+c.level+')</small></span>'+(IDS.length>1?'<button class="alt sm" style="color:#a32" data-a="rmchar:'+esc(id)+'">Remove</button>':'<span class="mut"><small>(last sheet)</small></span>')+'</div>'}).join("")+'</div>'+
@@ -1435,7 +1435,7 @@ function exportStylizedPdfSheet(ch){
   }
 }
 
-var DMMAIL="kpkingv@gmail.com";try{DMMAIL=localStorage.getItem("knight-dm-mail")||DMMAIL}catch(e){}
+var DMMAIL="";try{DMMAIL=localStorage.getItem("knight-dm-mail")||DMMAIL}catch(e){}
 function xmsg(t,id){var e=$("#"+(id||"xmsg"));if(e)e.textContent=t}
 function expPayload(){return {format:"knight-char-export-v1",id:DATA.cur,exported:new Date().toISOString(),char:S}}
 function expFile(){var d=new Date(),ds=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);return String(S.name||DATA.cur).replace(/[^A-Za-z0-9]+/g,"_")+"_export_"+ds+".json"}
@@ -1452,7 +1452,7 @@ function sessionReport(){
  return L.join("\n")}
 function dlFile(fn,txt){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
 function sendKev(){
- var em=$("#dmmail");if(em&&em.value.trim()){DMMAIL=em.value.trim();try{localStorage.setItem("knight-dm-mail",DMMAIL)}catch(e){}}
+ var em=$("#dmmail");if(em&&em.value.trim()){DMMAIL=em.value.trim();try{localStorage.setItem("knight-dm-mail",DMMAIL)}catch(e){}}if(!DMMAIL){xmsg("Type your DM's email in Send to first. It is kept in this browser.");if(em)em.focus();return}
  var body=sessionReport(),subj="Session export: "+S.name+" ("+new Date().toLocaleDateString()+")",fn=expFile(),json=JSON.stringify(expPayload(),null,1),file=null;
  try{file=new File([json],fn,{type:"application/json"})}catch(e){}
  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:subj,text:"Send to "+DMMAIL+"\n\n"+body}).then(function(){xmsg("Shared. If you chose your email app, address it to "+DMMAIL+" and send it.")}).catch(function(){xmsg("Sharing was cancelled. Nothing was sent.")});return}

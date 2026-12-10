@@ -20,8 +20,15 @@ import math
 from . import core, rng, sector, trade
 
 
+_TABLE = {}
+
+
 def table():
-    return {g['Id']: g for g in trade.rules().get('Specialty', [])}
+    rows = trade.rules().get('Specialty', [])
+    if _TABLE.get('rows') is not rows:                 # OPT-01 (NetRunner): built once per rules list, not on every call
+        _TABLE.clear()
+        _TABLE.update(rows=rows, map={g['Id']: g for g in rows})
+    return _TABLE['map']
 
 
 def good(gid):
@@ -389,7 +396,7 @@ def customs(state, here):
         skill = _talker(state)
         if gid == 'contraband':                                # G10 4: -1 a lot carried through a customs roll, caught or not
             from . import law
-            law.move(state, -sum(1 for l in lots(state) if l['Id'] == gid), 'contraband through customs')
+            law.move(state, -sum(1 for l in lots(state) if l['Id'] == gid), 'contraband carried into a customs house')   # SF-80: it read as if it got through
         if core.check(state, skill, dc, 'customs on the %s' % good(gid)['Name'].lower(), who=trade.best(state, skill)):
             out.append('Customs at %s look at the %s and look away.' % (here['Name'], good(gid)['Name'].lower()))
             continue

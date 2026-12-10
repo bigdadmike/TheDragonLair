@@ -174,17 +174,19 @@ def pay_with_negotiation(state, payout):
     return int(payout) + int(payout) * min(30, 3 * journal.skill_rank(state, 'negotiation')) // 100
 
 
-ACT4_FALLBACK = 8    # Gandor 12-09 11:51 (SH-53): Act 4 waits for a3-nemesis, or 8 days into Act 3; no one is held forever
+ACT4_FALLBACK = 8    # Gandor 12-09 11:51 (SH-53): Act 4 waits for a3-nemesis, or 8 days; SH-74 (Gandor 14:27): the 8 days count from JUNO SEEN
 
 
 def act4_ready(state):
-    """SH-53: Act 3's last scene, the nemesis, has been seen, or Act 3 is 8 days old. A save in Act 3 from before this
-    has no Act3Day: its 8 days count from the first look."""
+    """SH-53/SH-74: Act 3's last scene, the copy (a3-nemesis), has been seen, or Juno was seen 8 days ago. The copy waits
+    for Juno (SH-73), so before Juno Act 4 waits too. A save that saw Juno before JunoDay existed counts from the first look."""
     if 'a3-nemesis' in state['Scenes']:
         return True
-    start = state.get('Act3Day')
+    if 'a3-juno' not in state['Scenes']:
+        return False
+    start = state.get('JunoDay')
     if start is None:
-        start = state['Act3Day'] = int(state['Day'])
+        start = state['JunoDay'] = int(state['Day'])
     return int(state['Day']) - int(start) >= ACT4_FALLBACK
 
 
@@ -304,6 +306,8 @@ def complete_job(game, summary, job):
         state['Act'] = act_for(state)
         if int(state['Act']) == 3:
             state['Act3Day'] = int(state['Day'])                # SH-53: Act 4's fallback counts from here
+        if int(state['Act']) == 4:
+            state['Act4Day'] = int(state['Day'])                # SH-73: an old save's a4-raid clock counts from here
         news.act(state, content, state['Act'])
     return lines
 
