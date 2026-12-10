@@ -1,0 +1,5260 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Starfall: a captain, a crew, an old ship and her paper (v0.2)</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style type="text/css">:root{--bg:#f8f5ef;--fg:#1d1b18;--mut:#5f5a52;--acc:#2f6f8f;--rule:#d9d1c2;--code:#efe9de}
+  @media (prefers-color-scheme:dark){:root{--bg:#161412;--fg:#e9e5de;--mut:#aaa397;--acc:#7fb8d6;--rule:#33302b;--code:#211e1a}}
+  body{background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Iowan Old Style',serif;max-width:46rem;margin:0 auto;padding:2rem 16px}
+  h1{font-family:system-ui,sans-serif;color:var(--acc);border-bottom:2px solid var(--rule);padding-top:2rem;page-break-before:always}
+  h2,h3{font-family:system-ui,sans-serif}
+  table{border-collapse:collapse;width:100%;font:14px/1.4 system-ui,sans-serif;margin:1rem 0;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--rule);padding:.35rem .5rem;vertical-align:top;text-align:left}
+  th{background:var(--code)}
+  blockquote{border-left:3px solid var(--acc);margin-left:0;padding-left:1rem;color:var(--mut)}
+  nav#TOC{font:14px system-ui,sans-serif;border:1px solid var(--rule);padding:1rem;margin-bottom:2rem}
+  @media print{body{max-width:none;font-size:11pt}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Starfall: a captain, a crew, an old ship and her paper
+(v0.2)</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-1.-welcome-and-making-a-captain"
+id="toc-chapter-1.-welcome-and-making-a-captain">Chapter 1. Welcome, and
+making a captain</a>
+<ul>
+<li><a href="#how-it-works" id="toc-how-it-works">How it works</a></li>
+<li><a href="#the-welcome-two-questions"
+id="toc-the-welcome-two-questions">The welcome: two questions</a></li>
+<li><a href="#making-a-captain" id="toc-making-a-captain">Making a
+captain</a></li>
+</ul></li>
+<li><a href="#chapter-2.-skills-and-the-check"
+id="toc-chapter-2.-skills-and-the-check">Chapter 2. Skills and the
+check</a>
+<ul>
+<li><a href="#the-nineteen-skills" id="toc-the-nineteen-skills">The
+nineteen skills</a></li>
+<li><a href="#levels" id="toc-levels">Levels</a></li>
+</ul></li>
+<li><a href="#chapter-3.-the-paper-and-upkeep"
+id="toc-chapter-3.-the-paper-and-upkeep">Chapter 3. The paper, and
+upkeep</a>
+<ul>
+<li><a href="#running-the-cycle-at-the-table"
+id="toc-running-the-cycle-at-the-table">Running the cycle at the
+table</a></li>
+</ul></li>
+<li><a href="#chapter-4.-ships" id="toc-chapter-4.-ships">Chapter 4.
+Ships</a>
+<ul>
+<li><a href="#the-hulls" id="toc-the-hulls">The hulls</a></li>
+<li><a href="#a-ship-fight" id="toc-a-ship-fight">A ship fight</a></li>
+<li><a href="#turret-loads" id="toc-turret-loads">Turret loads</a></li>
+<li><a href="#striking-your-colours"
+id="toc-striking-your-colours">Striking your colours</a></li>
+</ul></li>
+<li><a href="#chapter-5.-trade-and-the-long"
+id="toc-chapter-5.-trade-and-the-long">Chapter 5. Trade and the Long</a>
+<ul>
+<li><a href="#the-long" id="toc-the-long">The Long</a></li>
+<li><a href="#the-port-exchange" id="toc-the-port-exchange">The port
+exchange</a></li>
+</ul></li>
+<li><a href="#chapter-6.-the-tail" id="toc-chapter-6.-the-tail">Chapter
+6. The Tail</a>
+<ul>
+<li><a href="#who-holds-the-tail" id="toc-who-holds-the-tail">Who holds
+the Tail</a></li>
+<li><a href="#the-rivals" id="toc-the-rivals">The rivals</a></li>
+</ul></li>
+<li><a href="#chapter-7.-running-starfall"
+id="toc-chapter-7.-running-starfall">Chapter 7. Running Starfall</a>
+<ul>
+<li><a href="#time" id="toc-time">Time</a></li>
+<li><a href="#the-crew" id="toc-the-crew">The crew</a></li>
+<li><a href="#personal-fights" id="toc-personal-fights">Personal
+fights</a></li>
+<li><a href="#commissions-mercenary-work"
+id="toc-commissions-mercenary-work">Commissions (mercenary
+work)</a></li>
+<li><a href="#losing-is-not-the-end"
+id="toc-losing-is-not-the-end">Losing is not the end</a></li>
+<li><a href="#the-secret" id="toc-the-secret">The secret</a></li>
+</ul></li>
+<li><a href="#chapter-8.-gm-tables"
+id="toc-chapter-8.-gm-tables">Chapter 8. GM tables</a>
+<ul>
+<li><a href="#arrival-d20-danger--4-at-a-seat-world-2-with-no-port"
+id="toc-arrival-d20-danger--4-at-a-seat-world-2-with-no-port">Arrival
+(d20 + danger; -4 at a seat world; +2 with no port)</a></li>
+<li><a href="#career-events-d6-one-each-term"
+id="toc-career-events-d6-one-each-term">Career events (d6, one each
+term)</a></li>
+</ul></li>
+<li><a href="#chapter-9.-the-campaign"
+id="toc-chapter-9.-the-campaign">Chapter 9. The campaign</a>
+<ul>
+<li><a href="#the-secret-for-the-gm" id="toc-the-secret-for-the-gm">The
+secret (for the GM)</a></li>
+<li><a href="#how-to-read-the-scenes"
+id="toc-how-to-read-the-scenes">How to read the scenes</a></li>
+<li><a
+href="#act-i.-the-will-the-first-payment-and-the-hook-days-1-to-about-60"
+id="toc-act-i.-the-will-the-first-payment-and-the-hook-days-1-to-about-60">Act
+I. The will, the first payment, and the hook (days 1 to about
+60)</a></li>
+<li><a href="#act-ii.-the-marigolds-week-days-60-to-about-290"
+id="toc-act-ii.-the-marigolds-week-days-60-to-about-290">Act II. The
+Marigold’s week (days 60 to about 290)</a></li>
+<li><a href="#act-iii.-starfall-from-day-290"
+id="toc-act-iii.-starfall-from-day-290">Act III. Starfall (from day
+290)</a></li>
+<li><a href="#port-scenes-any-time" id="toc-port-scenes-any-time">Port
+scenes, any time</a></li>
+</ul></li>
+<li><a href="#chapter-10.-appendices"
+id="toc-chapter-10.-appendices">Chapter 10. Appendices</a>
+<ul>
+<li><a href="#a.-three-ready-captains"
+id="toc-a.-three-ready-captains">A. Three ready captains</a></li>
+<li><a href="#b.-gear" id="toc-b.-gear">B. Gear</a></li>
+<li><a href="#c.-legal" id="toc-c.-legal">C. Legal</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="chapter-1.-welcome-and-making-a-captain">Chapter 1. Welcome, and
+making a captain</h1>
+<blockquote>
+<p><em>Good evening. The log has no captain yet. The log will have one
+soon. Before then, the log needs to know how you keep a ship.</em></p>
+</blockquote>
+<p>A century ago the Charter drew a line round forty systems at the far
+end of its lanes and sold the right to work them. Forty-one years ago
+the outer worlds stopped paying, and two fleets went into the Long
+toward the same empty system to settle it. Neither came out. What is
+left is the Tail as you find it: a Charter Remnant of six ships and a
+courthouse, three polities in a cold quarrel, two shipping houses, a
+pirate fleet that grew very fast from nowhere, and the Greyline Trust,
+which holds the paper on nearly every hull.</p>
+<p>Everybody is paying on something. That is the setting. <strong>Debt
+is the weather.</strong></p>
+<p><em>Starfall</em> is a game for a GM and two to five players. You are
+a captain, a crew and an old ship with a loan on her. You will trade
+between ports, take work you should not, fight when you cannot run, and
+pay the Trust every twenty-eight days. Somewhere out past the Shoal, the
+fleets are coming home.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Roll a <strong>d20</strong>, add your <strong>skill rank</strong> and
+your <strong>ability modifier</strong>, and meet or beat the
+<strong>DC</strong>. A natural 20 succeeds; a natural 1 fails.
+<strong>Advantage</strong> and <strong>disadvantage</strong>: two d20s,
+keep the higher or the lower. Every roll is said out loud with its
+parts: <em>“d20 13, +3 Broker, +1 SOC: 17 against DC 15. It goes your
+way.”</em></p>
+<h2 id="the-welcome-two-questions">The welcome: two questions</h2>
+<p><strong>How do you like to play?</strong> | Choice | The Marigold
+says | What changes | |—|—|—| | <strong>For the story</strong> | “The
+log will be gentle with the dice. You are here for the people and the
+Long and what is out past the Shoal. The paper will still be paid.” | +2
+on every check | | <strong>In the thick of it</strong> | “The log will
+keep the dice honest. Some days the Long is kind and some days it is
+not.” | as written | | <strong>A master</strong> | “The log will not be
+gentle. The dice are hard, the prices are sharp, and the Trust does not
+wait.” | foes a step tougher; the Trust gives no grace |</p>
+<p><strong>Who rolls the dice?</strong> <em>“Roll at your own table and
+tell the log what came up. The log will believe you.”</em> Every roll
+shows its odds first, either way.</p>
+<h2 id="making-a-captain">Making a captain</h2>
+<p>Creation is a story you play: a youth served in four-year terms, then
+the will. It can scar you; it cannot kill you.</p>
+<h3 id="abilities">1. Abilities</h3>
+<p>Six abilities: <strong>STR, DEX, END</strong> (endurance),
+<strong>INT, EDU</strong> (schooling), <strong>SOC</strong> (standing
+and manners). Roll <strong>2d6</strong> for each, in order. You may roll
+the whole set again twice. A score’s modifier: 7 is average.</p>
+<h3 id="homeworld">2. Homeworld</h3>
+<p>Where you grew up gives two skills at <strong>rank 0</strong>
+(trained).</p>
+<h3 id="a-career-in-terms">3. A career, in terms</h3>
+<p>Pick one of the eight careers. Each <strong>term</strong> is four
+years: 1. <strong>Two skills</strong> from the career’s list (+1 rank
+each; rank 0 means trained, and a skill caps at 4 at creation; past it,
+the skill’s ability goes up 1 instead). 2. <strong>An event.</strong>
+Roll a d6 on your career’s events (chapter 8). Each is a scene with a
+choice, and its choice can help or hurt. 3. <strong>Get through
+it:</strong> a check with the career’s ability against its DC. Miss it
+and you come out alive, with a scar: -1 to a physical ability (never
+below 3). The service will keep you, but every term after is one harder.
+Or you can pay off now. 4. <strong>The promotion board:</strong> a check
+with the career’s ability against DC 12 + your rank. A pass is a rank,
+and one more skill. 5. <strong>The years:</strong> from the fourth term,
+an END check (DC below); a miss takes 1 from a physical ability, 2 if
+you miss by 5.</p>
+<p>Serve up to <strong>seven terms</strong>, and stop whenever you
+like.</p>
+<h3 id="paying-off">4. Paying off</h3>
+<p>You get one roll for each term served, plus one for every two ranks.
+Each roll is on <strong>Cash</strong> or <strong>Benefits</strong> (d20;
++2 if you left at rank 5 or higher). Cash can be taken three times at
+most (four for the Merchant Line and Portside). A Merchant adds 1 on
+cash; a Scholar or an Agent adds 1 on benefits.</p>
+<h3 id="the-will">5. The will</h3>
+<p>Whatever you rolled, the campaign’s first scene is a clerk of the
+Greyline Trust reading you a will. You inherit the
+<strong>Marigold</strong>, a fleet packet that came out of the Long
+alone twelve years ago, twenty-nine years late, with seven days in her
+log, and <strong>her paper</strong> (chapter 3). Each <strong>ship
+share</strong> you paid off with takes 50,000 mk off her balance. Name
+her, if you like: the fleets will still call her the Marigold.</p>
+<h3 id="ability-modifiers-2d6-scores">Ability modifiers (2d6
+scores)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Score</th>
+<th>2</th>
+<th>3-4</th>
+<th>5-6</th>
+<th>7-8</th>
+<th>9-10</th>
+<th>11-12</th>
+<th>13-14</th>
+<th>15-16</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Modifier</td>
+<td>-3</td>
+<td>-2</td>
+<td>-1</td>
+<td>+0</td>
+<td>+1</td>
+<td>+2</td>
+<td>+3</td>
+<td>+4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="homeworlds">Homeworlds</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Homeworld</th>
+<th>Skills (rank 0)</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Core world</strong></td>
+<td>Admin, Computers</td>
+<td>Towers, queues and forms in triplicate. You learned early that the
+person behind the desk decides everything.</td>
+</tr>
+<tr class="even">
+<td><strong>Frontier colony</strong></td>
+<td>Survival, Mechanic</td>
+<td>Nine hundred people and one tractor. If it broke, you fixed it or
+you went hungry.</td>
+</tr>
+<tr class="odd">
+<td><strong>Orbital habitat</strong></td>
+<td>Zero-G, Engineer</td>
+<td>A spinning can full of people. You could patch a seal before you
+could read.</td>
+</tr>
+<tr class="even">
+<td><strong>Ship-born</strong></td>
+<td>Pilot, Broker</td>
+<td>Your cradle was a cargo net. Ports were just places the deck went
+quiet.</td>
+</tr>
+<tr class="odd">
+<td><strong>Belt rock</strong></td>
+<td>Zero-G, Streetwise</td>
+<td>A claim, a suit and a debt to the company store. Everybody owed
+somebody.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-eight-careers">The eight careers</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Career</th>
+<th>Get through a term</th>
+<th>Promotion board</th>
+<th>Skills it teaches</th>
+<th>Ranks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Charter Navy</strong></td>
+<td>END, DC 3</td>
+<td>SOC, DC 12 + your rank</td>
+<td>Pilot, Gunnery, Sensors, Tactics, Astrogation, Leadership, Zero-G,
+Admin</td>
+<td>Rating / Able / Petty Officer / Ensign / Lieutenant / Commander /
+Captain</td>
+</tr>
+<tr class="even">
+<td><strong>Marines</strong></td>
+<td>END, DC 4</td>
+<td>STR, DC 12 + your rank</td>
+<td>Gun Combat, Melee, Tactics, Survival, Leadership, Zero-G, Medic,
+Mechanic</td>
+<td>Private / Lance / Corporal / Sergeant / Lieutenant / Captain /
+Major</td>
+</tr>
+<tr class="odd">
+<td><strong>Survey Service</strong></td>
+<td>INT, DC 4</td>
+<td>EDU, DC 12 + your rank</td>
+<td>Astrogation, Pilot, Sensors, Survival, Computers, Engineer, Medic,
+Zero-G</td>
+<td>Probationer / Surveyor / Senior / Chief / Director / Director /
+Director</td>
+</tr>
+<tr class="even">
+<td><strong>Merchant Line</strong></td>
+<td>INT, DC 2</td>
+<td>SOC, DC 12 + your rank</td>
+<td>Broker, Pilot, Astrogation, Admin, Persuade, Engineer, Streetwise,
+Computers</td>
+<td>Deckhand / Able / Third / Second / First / Master / Line
+Captain</td>
+</tr>
+<tr class="odd">
+<td><strong>Rockjack</strong></td>
+<td>END, DC 4</td>
+<td>DEX, DC 12 + your rank</td>
+<td>Zero-G, Mechanic, Engineer, Sensors, Pilot, Survival, Gun Combat,
+Broker</td>
+<td>Jack / Lead / Shift Boss / Claim Holder / Foreman / Syndic / Belt
+Chief</td>
+</tr>
+<tr class="even">
+<td><strong>Agent</strong></td>
+<td>INT, DC 3</td>
+<td>INT, DC 12 + your rank</td>
+<td>Deceive, Streetwise, Persuade, Computers, Gun Combat, Sensors,
+Admin, Melee</td>
+<td>Asset / Field / Handler / Case Officer / Station Chief / Deputy /
+Director</td>
+</tr>
+<tr class="odd">
+<td><strong>Portside</strong></td>
+<td>DEX, DC 3</td>
+<td>SOC, DC 12 + your rank</td>
+<td>Streetwise, Broker, Deceive, Melee, Gun Combat, Mechanic, Persuade,
+Pilot</td>
+<td>Dockhand / Fence / Broker / Boss / Factor / Syndic /
+Harbourmaster</td>
+</tr>
+<tr class="even">
+<td><strong>Scholar</strong></td>
+<td>EDU, DC 2</td>
+<td>EDU, DC 12 + your rank</td>
+<td>Medic, Computers, Admin, Persuade, Sensors, Engineer, Astrogation,
+Leadership</td>
+<td>Student / Graduate / Fellow / Doctor / Professor / Dean /
+Chancellor</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Charter Navy.</strong> <em>Grey ships on long patrols for a
+government that is leaving.</em></li>
+<li><strong>Marines.</strong> <em>First through the lock, last to be
+thanked.</em></li>
+<li><strong>Survey Service.</strong> <em>Small boats, long silences, and
+stars nobody has named yet.</em></li>
+<li><strong>Merchant Line.</strong> <em>Somebody has to carry the Tail’s
+groceries.</em></li>
+<li><strong>Rockjack.</strong> <em>A rock, a drill, and the dream of one
+rich seam.</em></li>
+<li><strong>Agent.</strong> <em>You worked for an office with no name on
+the door.</em></li>
+<li><strong>Portside.</strong> <em>You came up under the gantries.
+Everybody needs something, and you know where it is.</em></li>
+<li><strong>Scholar.</strong> <em>You wanted to know how things work.
+That turned out to be dangerous.</em></li>
+</ul>
+<h3 id="the-years-from-the-fourth-term">The years (from the fourth
+term)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>END check, DC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<h3 id="paying-off-cash-d20">Paying off: cash (d20)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>d20</th>
+<th>Cash</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>up to 5</td>
+<td>1,000 mk</td>
+</tr>
+<tr class="even">
+<td>up to 10</td>
+<td>3,000 mk</td>
+</tr>
+<tr class="odd">
+<td>up to 15</td>
+<td>6,000 mk</td>
+</tr>
+<tr class="even">
+<td>up to 19</td>
+<td>10,000 mk</td>
+</tr>
+<tr class="odd">
+<td>20 or more</td>
+<td>20,000 mk</td>
+</tr>
+</tbody>
+</table>
+<h3 id="paying-off-benefits-d20">Paying off: benefits (d20)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>d20</th>
+<th>Benefit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>up to 4</td>
+<td>your career’s kit</td>
+</tr>
+<tr class="even">
+<td>up to 8</td>
+<td>a contact who owes you one favour</td>
+</tr>
+<tr class="odd">
+<td>up to 11</td>
+<td>one more skill from your career</td>
+</tr>
+<tr class="even">
+<td>up to 14</td>
+<td>somebody pays what they owe: 6,000 mk</td>
+</tr>
+<tr class="odd">
+<td>up to 17</td>
+<td>+1 to SOC, EDU or INT</td>
+</tr>
+<tr class="even">
+<td>up to 19</td>
+<td>one ship share</td>
+</tr>
+<tr class="odd">
+<td>20 or more</td>
+<td>two ship shares</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Charter Navy</strong> kit: your service kit, still
+stencilled with your old ship’s name.</li>
+<li><strong>Marines</strong> kit: your field kit, packed the way the
+sergeant taught you.</li>
+<li><strong>Survey Service</strong> kit: a surveyor’s bag that has been
+further out than most ships.</li>
+<li><strong>Merchant Line</strong> kit: a third mate’s bag, the kind
+everybody carries and nobody admits to.</li>
+<li><strong>Rockjack</strong> kit: a rockjack’s roll, every tool in it
+bought second-hand and kept.</li>
+<li><strong>Agent</strong> kit: a travelling case with a false bottom
+you have never needed.</li>
+<li><strong>Portside</strong> kit: a dock bag nobody on the gantries
+would rob, because they know whose it is.</li>
+<li><strong>Scholar</strong> kit: a doctor’s bag with a university
+crest.</li>
+</ul>
+<h1 id="chapter-2.-skills-and-the-check">Chapter 2. Skills and the
+check</h1>
+<p>A check is <strong>d20 + skill rank + the skill’s ability
+modifier</strong> against a DC. <strong>Rank 0</strong> is trained.
+<strong>No rank at all</strong> is -3. The best tool you carry for the
+job adds its bonus (chapter 10).</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>DC</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8</td>
+<td>easy</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>plotting a one-reach span; a range band at the helm</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>moderate: a promotion board, haggling at most ports, a repair under
+fire</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>hard: haggling at a hub</td>
+</tr>
+<tr class="odd">
+<td>18</td>
+<td>very hard</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>heroic</td>
+</tr>
+</tbody>
+</table>
+<p>On <strong>For the story</strong> every check gets +2. An
+<strong>ability check</strong> (getting through a term, the years) is
+d20 + the ability’s modifier.</p>
+<h2 id="the-nineteen-skills">The nineteen skills</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Skill</th>
+<th>Ability</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gun Combat</td>
+<td>DEX</td>
+</tr>
+<tr class="even">
+<td>Gunnery</td>
+<td>DEX</td>
+</tr>
+<tr class="odd">
+<td>Pilot</td>
+<td>DEX</td>
+</tr>
+<tr class="even">
+<td>Zero-G</td>
+<td>DEX</td>
+</tr>
+<tr class="odd">
+<td>Admin</td>
+<td>EDU</td>
+</tr>
+<tr class="even">
+<td>Astrogation</td>
+<td>EDU</td>
+</tr>
+<tr class="odd">
+<td>Computers</td>
+<td>EDU</td>
+</tr>
+<tr class="even">
+<td>Medic</td>
+<td>EDU</td>
+</tr>
+<tr class="odd">
+<td>Survival</td>
+<td>END</td>
+</tr>
+<tr class="even">
+<td>Broker</td>
+<td>INT</td>
+</tr>
+<tr class="odd">
+<td>Deceive</td>
+<td>INT</td>
+</tr>
+<tr class="even">
+<td>Engineer</td>
+<td>INT</td>
+</tr>
+<tr class="odd">
+<td>Mechanic</td>
+<td>INT</td>
+</tr>
+<tr class="even">
+<td>Sensors</td>
+<td>INT</td>
+</tr>
+<tr class="odd">
+<td>Tactics</td>
+<td>INT</td>
+</tr>
+<tr class="even">
+<td>Leadership</td>
+<td>SOC</td>
+</tr>
+<tr class="odd">
+<td>Persuade</td>
+<td>SOC</td>
+</tr>
+<tr class="even">
+<td>Streetwise</td>
+<td>SOC</td>
+</tr>
+<tr class="odd">
+<td>Melee</td>
+<td>STR</td>
+</tr>
+</tbody>
+</table>
+<h2 id="levels">Levels</h2>
+<p>Experience comes from running the ship: each 28-day cycle survived is
+100 XP, a commission done 300, a ship fight won 200 (survived, 50), a
+new system visited 50 (surveyed, 100). Each <strong>100 XP</strong> is a
+level; at levels 4, 8, 12, 16 and 19, +1 to an ability.</p>
+<blockquote>
+<p><strong>GM’s note (v1):</strong> what a level gives besides is not
+yet ruled (card SF-91). Until then, give a skill rank at each level,
+from the captain’s career list.</p>
+</blockquote>
+<h1 id="chapter-3.-the-paper-and-upkeep">Chapter 3. The paper, and
+upkeep</h1>
+<p><em>“Everybody is paying on something.”</em> The
+<strong>paper</strong> is the Greyline Trust’s loan on your ship. It is
+the spine of the campaign: paying it off is a way to win, and losing her
+to it is the way the Tail usually ends a captain.</p>
+<ul>
+<li>A payment falls due every <strong>28 days</strong> (a
+<strong>cycle</strong>), the first on <strong>day 56</strong> (the
+shakedown clause gives you a month to find work).</li>
+<li>A <strong>missed payment</strong> raises the balance 5%. In the
+shakedown grace the first miss is forgiven once; a second miss in a row
+raises it. Two in a row and the ship is <strong>flagged</strong>:
+Charter customs look at you twice. <strong>Three in a row</strong> and
+there is a Trust crew at the airlock: pay the lesser of the repossession
+price and what is left on the paper, on the spot, or lose her.</li>
+<li><strong>Marks never go below zero.</strong> A cost you cannot pay
+(wages, life support) goes onto the paper’s arrears instead.</li>
+<li><strong>Refinancing:</strong> at a Trust office (a hub), the Trust
+lends up to 15% of what she is worth past what you owe (Admin DC 12; a
+miss, 10%), keeps 5% as its fee, and adds the draw to the paper. Once
+every 168 days, never while a payment is missed.</li>
+<li><strong>The last payment</strong> makes her yours, every rivet. The
+Trust offers you a bigger paper the same day.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>The paper</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Holder</td>
+<td>the Greyline Trust</td>
+</tr>
+<tr class="even">
+<td>Balance on the Marigold</td>
+<td>400,000 mk</td>
+</tr>
+<tr class="odd">
+<td>Payment</td>
+<td>8,000 mk every 28 days</td>
+</tr>
+<tr class="even">
+<td>First payment</td>
+<td>day 56 (the shakedown clause)</td>
+</tr>
+<tr class="odd">
+<td>Each ship share</td>
+<td>takes 50,000 mk off the balance</td>
+</tr>
+<tr class="even">
+<td>A missed payment</td>
+<td>the balance rises 5%</td>
+</tr>
+<tr class="odd">
+<td>Repossession asks</td>
+<td>the lesser of 24,000 mk and what is left on the paper (SF-70)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="upkeep">Upkeep</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cost</th>
+<th>How much</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Wages, a cycle</td>
+<td>Pilot 1,200 mk, Engineer 1,200 mk, Gunner 1,000 mk, Medic 1,000 mk,
+Steward 600 mk, Marine 800 mk</td>
+</tr>
+<tr class="even">
+<td>Life support</td>
+<td>150 mk a head a cycle</td>
+</tr>
+<tr class="odd">
+<td>Berthing</td>
+<td>100 mk a visit (250 mk at Anchorhold, Ostrel Hub, Vantage)</td>
+</tr>
+<tr class="even">
+<td>Fuel</td>
+<td>25 mk a ton</td>
+</tr>
+<tr class="odd">
+<td>Repairs</td>
+<td>600 mk a hull point (500 mk at Brace, Vey’s Landing, Ostrel
+Hub)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="running-the-cycle-at-the-table">Running the cycle at the
+table</h2>
+<p>At the start of each cycle, the GM reads the ledger: the payment,
+wages, life support, and what the ship needs. The players say how they
+pay it. Then the cycle’s work begins: a cargo, a charter, a ticket, a
+rumour.</p>
+<h1 id="chapter-4.-ships">Chapter 4. Ships</h1>
+<h2 id="the-hulls">The hulls</h2>
+<p>Every hull in the Tail, from the <strong>Tern</strong> (the starter:
+the Marigold is one) to the <strong>Albatross</strong>. A
+<strong>lot</strong> of cargo is ten tons. A ship’s <strong>span
+drive</strong> says how many reaches she can cross in one span; a
+<strong>wing</strong> is four fighters.</p>
+<h3 id="the-hulls-1">The hulls</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Hull</th>
+<th>Role</th>
+<th>Tons</th>
+<th>Cargo lots</th>
+<th>Cabins</th>
+<th>Ice berths</th>
+<th>Hardpoints</th>
+<th>Wings</th>
+<th>Hull points</th>
+<th>Agility</th>
+<th>Crew</th>
+<th>Span drive</th>
+<th>Shield</th>
+<th>New</th>
+<th>Used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Tern</strong></td>
+<td>packet (the starter)</td>
+<td>200</td>
+<td>8</td>
+<td>4</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+<td>20</td>
+<td>1</td>
+<td>3</td>
+<td>1 (max 2)</td>
+<td>max 1</td>
+<td>800,000 mk</td>
+<td>400,000 mk</td>
+</tr>
+<tr class="even">
+<td><strong>Puffin</strong></td>
+<td>fat packet</td>
+<td>300</td>
+<td>16</td>
+<td>4</td>
+<td>6</td>
+<td>1</td>
+<td>0</td>
+<td>26</td>
+<td>0</td>
+<td>4</td>
+<td>1 (max 2)</td>
+<td>max 1</td>
+<td>1,100,000 mk</td>
+<td>550,000 mk</td>
+</tr>
+<tr class="odd">
+<td><strong>Skua</strong></td>
+<td>armed trader</td>
+<td>400</td>
+<td>14</td>
+<td>6</td>
+<td>4</td>
+<td>3</td>
+<td>0</td>
+<td>40</td>
+<td>0</td>
+<td>6</td>
+<td>1 (max 2)</td>
+<td>max 2</td>
+<td>1,800,000 mk</td>
+<td>900,000 mk</td>
+</tr>
+<tr class="even">
+<td><strong>Petrel</strong></td>
+<td>fast courier</td>
+<td>400</td>
+<td>6</td>
+<td>6</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>30</td>
+<td>3</td>
+<td>4</td>
+<td>2 (max 3)</td>
+<td>max 2</td>
+<td>2,200,000 mk</td>
+<td>1,100,000 mk</td>
+</tr>
+<tr class="odd">
+<td><strong>Curlew</strong></td>
+<td>liner</td>
+<td>600</td>
+<td>10</td>
+<td>20</td>
+<td>20</td>
+<td>2</td>
+<td>0</td>
+<td>44</td>
+<td>-1</td>
+<td>9</td>
+<td>1 (max 2)</td>
+<td>max 2</td>
+<td>2,900,000 mk</td>
+<td>1,450,000 mk</td>
+</tr>
+<tr class="even">
+<td><strong>Osprey</strong></td>
+<td>escort</td>
+<td>600</td>
+<td>6</td>
+<td>8</td>
+<td>0</td>
+<td>6</td>
+<td>1</td>
+<td>70</td>
+<td>2</td>
+<td>10</td>
+<td>2 (max 3)</td>
+<td>max 3</td>
+<td>4,000,000 mk</td>
+<td>2,000,000 mk</td>
+</tr>
+<tr class="odd">
+<td><strong>Shrike</strong></td>
+<td>raider / merc carrier</td>
+<td>800</td>
+<td>10</td>
+<td>10</td>
+<td>8</td>
+<td>5</td>
+<td>1</td>
+<td>80</td>
+<td>1</td>
+<td>14</td>
+<td>2 (max 3)</td>
+<td>max 3</td>
+<td>4,600,000 mk</td>
+<td>2,300,000 mk</td>
+</tr>
+<tr class="even">
+<td><strong>Heron</strong></td>
+<td>bulk hauler</td>
+<td>1000</td>
+<td>60</td>
+<td>6</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>70</td>
+<td>-2</td>
+<td>8</td>
+<td>1 (max 2)</td>
+<td>max 2</td>
+<td>3,750,000 mk</td>
+<td>1,875,000 mk</td>
+</tr>
+<tr class="odd">
+<td><strong>Harrier</strong></td>
+<td>light carrier</td>
+<td>1200</td>
+<td>14</td>
+<td>16</td>
+<td>8</td>
+<td>5</td>
+<td>2</td>
+<td>110</td>
+<td>0</td>
+<td>24</td>
+<td>2 (max 3)</td>
+<td>max 3</td>
+<td>7,500,000 mk</td>
+<td>3,750,000 mk</td>
+</tr>
+<tr class="even">
+<td><strong>Albatross</strong></td>
+<td>carrier</td>
+<td>2000</td>
+<td>24</td>
+<td>24</td>
+<td>12</td>
+<td>8</td>
+<td>3</td>
+<td>170</td>
+<td>-1</td>
+<td>40</td>
+<td>2 (max 3)</td>
+<td>max 4</td>
+<td>13,500,000 mk</td>
+<td>6,750,000 mk</td>
+</tr>
+</tbody>
+</table>
+<h3 id="turret-grades">Turret grades</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>To hit</th>
+<th>Damage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I</td>
+<td>+0</td>
+<td>2d6</td>
+</tr>
+<tr class="even">
+<td>II</td>
+<td>+1</td>
+<td>2d6+2</td>
+</tr>
+<tr class="odd">
+<td>III</td>
+<td>+2</td>
+<td>3d6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shields">Shields</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Generator</th>
+<th>Soaks from every hit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-each-station-does-in-a-round">What each station does in a
+round</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Station</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pilot</td>
+<td>evade: +2 Defence; close or open one range band: Pilot DC 10,
+opposed if they refuse; break off, from long only: opposed Pilot, +2 per
+point of span-drive advantage; two wins and you are gone</td>
+</tr>
+<tr class="even">
+<td>Gunner</td>
+<td>fire, once per hardpoint</td>
+</tr>
+<tr class="odd">
+<td>Engineer</td>
+<td>brace: +2 soak for one round; repair 1 hull point: DC 12</td>
+</tr>
+<tr class="even">
+<td>Captain</td>
+<td>order: one station rerolls; hail; surrender; launch or recall a
+wing; drop mines at close</td>
+</tr>
+</tbody>
+</table>
+<h3 id="range-bands">Range bands</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Range</th>
+<th>To hit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>long</td>
+<td>-4</td>
+</tr>
+<tr class="even">
+<td>medium</td>
+<td>+0</td>
+</tr>
+<tr class="odd">
+<td>close</td>
+<td>+2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="when-you-lose">When you lose</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Outcome</th>
+<th>What it costs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>surrender</td>
+<td>half the cargo (rounded up, fullest hold first) and a tenth of your
+marks; freight lost is still owed twice over</td>
+</tr>
+<tr class="even">
+<td>stripped</td>
+<td>one hardpoint’s gun or the shield generator</td>
+</tr>
+<tr class="odd">
+<td>ransom</td>
+<td>20 percent of cash, or a crew member held (a scene)</td>
+</tr>
+<tr class="even">
+<td>towed</td>
+<td>to the nearest yard, bill 5 percent of hull price</td>
+</tr>
+<tr class="odd">
+<td>pirates</td>
+<td>standing 0 or better: they rob you politely. At -3 they take the
+ship.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-ship-fight">A ship fight</h2>
+<ol type="1">
+<li><strong>Range</strong> starts at long, medium or close, as the GM
+sets it.</li>
+<li><strong>Each round, every station acts once</strong>, in any order
+the crew likes:
+<ul>
+<li><strong>Helm (pilot):</strong> evade (+2 Defence), close or open one
+range band (Pilot DC 10; opposed if the other ship refuses), or break
+off from long range (opposed Pilot; two wins and you are gone).</li>
+<li><strong>Guns:</strong> every turret fires: d20 + Gunnery + the
+turret’s grade, against the target’s <strong>Defence</strong> = 10 +
+their pilot’s rank + their hull’s Agility (+2 if they evade). The range
+band adds or takes away.</li>
+<li><strong>Engineer:</strong> brace (+2 soak this round) or repair one
+hull point (DC 12).</li>
+<li><strong>Captain:</strong> order one station to reroll; hail;
+surrender; launch or recall a wing; drop mines at close range.</li>
+</ul></li>
+<li><strong>Damage:</strong> each hit’s damage, minus the
+<strong>shield’s soak</strong> (a shield takes its soak off every hit;
+it does not run down). A natural 20 on a gun ignores the shield.</li>
+<li>At <strong>a quarter of her hull points</strong> a ship is
+<strong>crippled</strong>: no span drive, Agility -2, and surrender may
+be demanded. At <strong>zero</strong> she is a wreck and the crew take
+to the boats. <strong>Nobody dies of it</strong> (except on Master, in a
+boarding fought to the end).</li>
+</ol>
+<p>One body works one station a round. Named crew roll their own skill;
+an empty station runs on the ship’s automation at -2.</p>
+<h2 id="turret-loads">Turret loads</h2>
+<p>Every turret starts as a <strong>laser</strong> (its grade’s damage).
+At a yard or a hub it can be refitted: - <strong>Missile rack</strong>
+(2,000 mk; missiles 400 mk, six to a load): 3d6, but a working enemy
+gunner may shoot it down first (d20 of 11+). -
+<strong>Sandcaster</strong> (3,000 mk; canisters 100 mk): never fires at
+her; on the gunner’s order, each hit on you that round soaks 2 more.</p>
+<h2 id="striking-your-colours">Striking your colours</h2>
+<p>If you surrender, you lose <strong>half your cargo</strong> and a
+tenth of your marks. Other ways to lose are in the table above.</p>
+<h1 id="chapter-5.-trade-and-the-long">Chapter 5. Trade and the
+Long</h1>
+<h2 id="the-long">The Long</h2>
+<p>A <strong>span</strong> through the Long takes <strong>seven
+days</strong>, whatever the distance. Each system lists what it reaches
+in one, two or three reaches. - <strong>Plot it:</strong> Astrogation,
+DC 10, +2 for each reach past the first. A miss means you come out days
+late. - <strong>Fuel:</strong> a span burns a tenth of the tank. Buy it
+at port (25 mk a ton) or skim a gas giant. - <strong>Arrival:</strong>
+roll on the arrival table (chapter 8): d20 + the system’s danger, -4 at
+a seat world, +2 where there is no port. The first span of a campaign
+always arrives quietly.</p>
+<h2 id="the-port-exchange">The port exchange</h2>
+<p>Ports buy and sell <strong>lots</strong> (10 tons). A port’s
+<strong>pattern</strong> (Mine, Farm, Foundry and so on) says which
+goods it sells cheap and buys dear. - <strong>Price</strong> = the
+good’s base price x (1 + the pattern’s percent) x how the market has
+moved. - <strong>Every lot you buy</strong> raises that good’s price at
+that port 4%; <strong>every lot you sell</strong> lowers it 4%. Stock
+comes back at a tenth of the port’s cap each day. A port never pays more
+for a good than it sells it for. - <strong>Haggling:</strong> one offer
+and counter per deal, Broker against DC 12 (15 at a hub, 10 at a haven).
+Every 3 points over moves the price 5% your way, 15% at most. Fail by 5
+or more and that port will not deal with you for three days. A natural
+20 moves it 20%, and you hear a rumour. A steward aboard adds 1. -
+<strong>Specialty lots</strong> (medicine, luxuries, data and the rest)
+come from certain systems and sell well at others. -
+<strong>Customs:</strong> DC 10 + the world’s LAW. Arms are legal below
+LAW 3.</p>
+<h3 id="bulk-goods">Bulk goods</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Good</th>
+<th>Base price a lot</th>
+<th>Moves a day</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ore</td>
+<td>1,800 mk</td>
+<td>8%</td>
+<td>heavy, cheap, everywhere</td>
+</tr>
+<tr class="even">
+<td>Provisions</td>
+<td>2,400 mk</td>
+<td>10%</td>
+<td>spoils: 10 percent of the lots each cycle without a climate
+hold</td>
+</tr>
+<tr class="odd">
+<td>Machinery</td>
+<td>4,200 mk</td>
+<td>6%</td>
+<td>the profit good; bought cheap only at a Foundry or a Yard</td>
+</tr>
+<tr class="even">
+<td>Textiles</td>
+<td>2,600 mk</td>
+<td>6%</td>
+<td>cloth, rope and filters; made at farms, wanted at hubs</td>
+</tr>
+<tr class="odd">
+<td>Chemicals</td>
+<td>3,400 mk</td>
+<td>8%</td>
+<td>solvents and fertiliser; made at mines and foundries, wanted at
+farms</td>
+</tr>
+<tr class="even">
+<td>Electronics</td>
+<td>6,500 mk</td>
+<td>10%</td>
+<td>made only at a hub of Tech 4 or better; walks off the pad at
+Scuttle</td>
+</tr>
+<tr class="odd">
+<td>Water and ice</td>
+<td>1,000 mk</td>
+<td>5%</td>
+<td>cut by the ice haulers at the depots; cheap to fill a hold with</td>
+</tr>
+<tr class="even">
+<td>Munitions</td>
+<td>5,000 mk</td>
+<td>12%</td>
+<td>the war good: made at foundries, wanted at havens</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="port-patterns-what-each-kind-of-port-sells-cheap-and-buys-dear">Port
+patterns: what each kind of port sells (cheap) and buys (dear)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Port</th>
+<th>Ore</th>
+<th>Provisions</th>
+<th>Machinery</th>
+<th>Textiles</th>
+<th>Chemicals</th>
+<th>Electronics</th>
+<th>Water and ice</th>
+<th>Munitions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Mine</strong> sells</td>
+<td>-36%</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-26%</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><strong>Farm</strong> sells</td>
+<td>-</td>
+<td>-36%</td>
+<td>-</td>
+<td>-31%</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><strong>Foundry</strong> sells</td>
+<td>-</td>
+<td>-</td>
+<td>-31%</td>
+<td>-</td>
+<td>-16%</td>
+<td>-</td>
+<td>-</td>
+<td>-21%</td>
+</tr>
+<tr class="even">
+<td><strong>Depot</strong> sells</td>
+<td>-1%</td>
+<td>-1%</td>
+<td>-1%</td>
+<td>-1%</td>
+<td>-1%</td>
+<td>-1%</td>
+<td>-36%</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><strong>Market</strong> sells</td>
+<td>+9%</td>
+<td>+9%</td>
+<td>+9%</td>
+<td>+9%</td>
+<td>+9%</td>
+<td>+9%</td>
+<td>+9%</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><strong>Yard</strong> sells</td>
+<td>-</td>
+<td>-</td>
+<td>-16%</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><strong>Haven</strong> sells</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><strong>Hub</strong> sells</td>
+<td>-6%</td>
+<td>-6%</td>
+<td>-6%</td>
+<td>-</td>
+<td>-6%</td>
+<td>-16%</td>
+<td>-6%</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><strong>Mine</strong> buys</td>
+<td>-</td>
+<td>+21%</td>
+<td>+31%</td>
+<td>+21%</td>
+<td>-</td>
+<td>+26%</td>
+<td>+31%</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><strong>Farm</strong> buys</td>
+<td>+16%</td>
+<td>-</td>
+<td>+26%</td>
+<td>-</td>
+<td>+26%</td>
+<td>+16%</td>
+<td>+16%</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><strong>Foundry</strong> buys</td>
+<td>+31%</td>
+<td>+16%</td>
+<td>-</td>
+<td>+11%</td>
+<td>-</td>
+<td>-</td>
+<td>+16%</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><strong>Depot</strong> buys</td>
+<td>+1%</td>
+<td>+1%</td>
+<td>+1%</td>
+<td>+1%</td>
+<td>+1%</td>
+<td>+1%</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><strong>Market</strong> buys</td>
+<td>+16%</td>
+<td>+16%</td>
+<td>+16%</td>
+<td>+16%</td>
+<td>+16%</td>
+<td>+16%</td>
+<td>+16%</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><strong>Yard</strong> buys</td>
+<td>+21%</td>
+<td>+11%</td>
+<td>-</td>
+<td>+11%</td>
+<td>+21%</td>
+<td>+21%</td>
+<td>-</td>
+<td>+16%</td>
+</tr>
+<tr class="odd">
+<td><strong>Haven</strong> buys</td>
+<td>+26%</td>
+<td>+26%</td>
+<td>+21%</td>
+<td>+21%</td>
+<td>-</td>
+<td>+31%</td>
+<td>+26%</td>
+<td>+36%</td>
+</tr>
+<tr class="even">
+<td><strong>Hub</strong> buys</td>
+<td>+6%</td>
+<td>+6%</td>
+<td>+6%</td>
+<td>+26%</td>
+<td>+6%</td>
+<td>+6%</td>
+<td>+6%</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h3 id="specialty-lots">Specialty lots</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Lot</th>
+<th>Buy</th>
+<th>Where it comes from</th>
+<th>Sells well at</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Medicine</td>
+<td>6,000 mk</td>
+<td>Pale</td>
+<td>Kindling, Slag, the Pits +40%</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>Luxuries</td>
+<td>8,000 mk</td>
+<td>Vantage</td>
+<td>Ironholt, Dolan +50%</td>
+<td>Scuttle: one lot in six walks off the dock</td>
+</tr>
+<tr class="odd">
+<td>Data</td>
+<td>3,000 mk</td>
+<td>Vellum, Lanternfall</td>
+<td>Vantage, Anchorhold +60%</td>
+<td>Sarai asks questions</td>
+</tr>
+<tr class="even">
+<td>Live cargo</td>
+<td>5,000 mk</td>
+<td>Kettle, Redlamp</td>
+<td>Vantage, Ostrel Hub +40%</td>
+<td>one lot lost per span without a steward</td>
+</tr>
+<tr class="odd">
+<td>Arms</td>
+<td>7,000 mk</td>
+<td>Spindle</td>
+<td>Carrow Gap, Tessal, Redoubt +35%</td>
+<td>illegal in Halden: customs DC 15 or seized and Halden -2</td>
+</tr>
+<tr class="even">
+<td>Contraband</td>
+<td>9,000 mk</td>
+<td>Scuttle</td>
+<td>any Market or Hub +50%</td>
+<td>customs DC 18 (12 with a Haven stamp); seized and Charter -3</td>
+</tr>
+<tr class="odd">
+<td>Ship parts</td>
+<td>6,000 mk</td>
+<td>Brace, Vey’s Landing</td>
+<td>the Pits, Kindling, Lastlight, Redoubt +40%</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>Rare metals</td>
+<td>10,000 mk</td>
+<td>the Pits, Gallows</td>
+<td>Slag, Lanternfall, Vantage +30%</td>
+<td>the assay: Sensors DC 12 at the source or one lot in four is short
+weight</td>
+</tr>
+<tr class="odd">
+<td>Salvage</td>
+<td>2,500 mk</td>
+<td>Redoubt, Drowning, the Shoal</td>
+<td>Slag, Brace, Vey’s Landing +45%</td>
+<td>bought unseen: Mechanic DC 15 per lot finds a part worth 1,500
+more</td>
+</tr>
+<tr class="even">
+<td>Relics</td>
+<td>15,000 mk</td>
+<td>Lanternfall</td>
+<td>Vantage, Orrery +60%; Vellum +35%</td>
+<td>needs a Sarai seal (Sarai +3 or Admin DC 18); without it customs DC
+18 or seized and Sarai -3</td>
+</tr>
+<tr class="odd">
+<td>Glasshouse coffee</td>
+<td>4,000 mk</td>
+<td>Redlamp</td>
+<td>Ironholt, Vantage, Ostrel Hub +45%</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>Dreamleaf</td>
+<td>7,000 mk</td>
+<td>Lowlane, Scuttle</td>
+<td>the Pits, Dolan, Vantage +50%</td>
+<td>banned wherever law is 2 or more: customs DC 10 + law, or seized and
+standing -2 with the holder</td>
+</tr>
+<tr class="odd">
+<td>Stillwort</td>
+<td>12,000 mk</td>
+<td>Lowlane</td>
+<td></td>
+<td>spoils warm without a climate hold; seized in the Compact (DC 18);
+grey at Law 4+ (DC 14)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="chapter-6.-the-tail">Chapter 6. The Tail</h1>
+<p>Forty systems at the far end of the lanes. Each has a short
+<strong>profile</strong>: Size 1 (a rock or a station) to 5 (a big
+world); Air (none, thin, good, foul, wet); Pop 0 to 5;
+<strong>Law</strong> 0 to 5 (customs is DC 10 + Law); Tech 1 (salvage)
+to 5 (the best in the Tail). <strong>Danger</strong> adds to the arrival
+roll.</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>System</th>
+<th>Held by</th>
+<th>Port</th>
+<th>Size</th>
+<th>Air</th>
+<th>Pop</th>
+<th>Law</th>
+<th>Tech</th>
+<th>Customs DC</th>
+<th>Gas giant</th>
+<th>Danger</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Anchorhold</strong></td>
+<td>the Charter Remnant</td>
+<td>large hub</td>
+<td>3</td>
+<td>good</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>14</td>
+<td></td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>Bellwether</strong></td>
+<td>the Free Hands</td>
+<td>small depot</td>
+<td>1</td>
+<td>none</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>12</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>Blacktide</strong></td>
+<td>the Red Wake</td>
+<td>medium haven</td>
+<td>1</td>
+<td>none</td>
+<td>2</td>
+<td>0</td>
+<td>3</td>
+<td>None</td>
+<td></td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td><strong>Brace</strong></td>
+<td>the Halden Free Worlds</td>
+<td>medium yard</td>
+<td>1</td>
+<td>none</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>13</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>Carrow Gap</strong></td>
+<td>the Varn Compact</td>
+<td>small depot</td>
+<td>2</td>
+<td>thin</td>
+<td>1</td>
+<td>4</td>
+<td>3</td>
+<td>14</td>
+<td>yes</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><strong>Causeway</strong></td>
+<td>the Free Hands</td>
+<td>medium hub</td>
+<td>1</td>
+<td>none</td>
+<td>3</td>
+<td>1</td>
+<td>3</td>
+<td>11</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>Coldberth</strong></td>
+<td>Corrigan &amp; Vey</td>
+<td>medium depot</td>
+<td>1</td>
+<td>none</td>
+<td>1</td>
+<td>3</td>
+<td>3</td>
+<td>13</td>
+<td>yes</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><strong>Culver</strong></td>
+<td>the Dolan Ore Combine</td>
+<td>medium depot</td>
+<td>2</td>
+<td>thin</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>13</td>
+<td>yes</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><strong>Derrick</strong></td>
+<td>OS/CV</td>
+<td>medium market</td>
+<td>1</td>
+<td>none</td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>12</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><strong>Dolan</strong></td>
+<td>the Dolan Ore Combine</td>
+<td>large mine</td>
+<td>3</td>
+<td>foul</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>13</td>
+<td></td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><strong>Drowning</strong></td>
+<td>nobody (low lane)</td>
+<td>None None</td>
+<td>4</td>
+<td>wet</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>None</td>
+<td></td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td><strong>Galleon Deep</strong></td>
+<td>Ostrel Lines</td>
+<td>small depot</td>
+<td>1</td>
+<td>none</td>
+<td>1</td>
+<td>3</td>
+<td>3</td>
+<td>13</td>
+<td>yes</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>Gallows</strong></td>
+<td>Corrigan &amp; Vey</td>
+<td>medium mine</td>
+<td>3</td>
+<td>foul</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>12</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><strong>Hollowell</strong></td>
+<td>the Charter Remnant</td>
+<td>small depot</td>
+<td>2</td>
+<td>thin</td>
+<td>2</td>
+<td>5</td>
+<td>3</td>
+<td>15</td>
+<td></td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><strong>Ironholt</strong></td>
+<td>the Varn Compact</td>
+<td>medium market</td>
+<td>4</td>
+<td>good</td>
+<td>4</td>
+<td>5</td>
+<td>3</td>
+<td>15</td>
+<td></td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>Kettle</strong></td>
+<td>the Halden Free Worlds</td>
+<td>large farm</td>
+<td>4</td>
+<td>good</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>12</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>Kindling</strong></td>
+<td>nobody (low lane)</td>
+<td>small farm</td>
+<td>3</td>
+<td>good</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>None</td>
+<td></td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td><strong>Lanternfall</strong></td>
+<td>the Sarai Directorate</td>
+<td>small depot</td>
+<td>1</td>
+<td>none</td>
+<td>1</td>
+<td>4</td>
+<td>5</td>
+<td>14</td>
+<td>yes</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>Lastlight</strong></td>
+<td>the Charter Remnant</td>
+<td>small depot</td>
+<td>1</td>
+<td>none</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>12</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><strong>Lowlane</strong></td>
+<td>nobody (low lane)</td>
+<td>small haven</td>
+<td>1</td>
+<td>none</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>None</td>
+<td>yes</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td><strong>Murkfield</strong></td>
+<td>nobody (low lane)</td>
+<td>None None</td>
+<td>1</td>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>None</td>
+<td>yes</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td><strong>Orrery</strong></td>
+<td>the Charter Remnant</td>
+<td>small depot</td>
+<td>2</td>
+<td>thin</td>
+<td>1</td>
+<td>4</td>
+<td>4</td>
+<td>14</td>
+<td></td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><strong>Ostrel Hub</strong></td>
+<td>Ostrel Lines</td>
+<td>large hub</td>
+<td>1</td>
+<td>none</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td>13</td>
+<td>yes</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>Pale</strong></td>
+<td>the Sarai Directorate</td>
+<td>small market</td>
+<td>3</td>
+<td>thin</td>
+<td>3</td>
+<td>3</td>
+<td>5</td>
+<td>13</td>
+<td></td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><strong>Redlamp</strong></td>
+<td>nobody (low lane)</td>
+<td>small farm</td>
+<td>1</td>
+<td>none</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>11</td>
+<td></td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td><strong>Redoubt</strong></td>
+<td>the Varn Compact</td>
+<td>small depot</td>
+<td>2</td>
+<td>none</td>
+<td>1</td>
+<td>3</td>
+<td>3</td>
+<td>13</td>
+<td></td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><strong>Saltmere</strong></td>
+<td>the Halden Free Worlds</td>
+<td>large market</td>
+<td>4</td>
+<td>wet</td>
+<td>5</td>
+<td>3</td>
+<td>4</td>
+<td>13</td>
+<td></td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>Scuttle</strong></td>
+<td>the Red Wake</td>
+<td>medium haven</td>
+<td>2</td>
+<td>thin</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>None</td>
+<td></td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td><strong>Slag</strong></td>
+<td>the Dolan Ore Combine</td>
+<td>medium foundry</td>
+<td>3</td>
+<td>foul</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>13</td>
+<td></td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><strong>Sorrow</strong></td>
+<td>the Sarai Directorate</td>
+<td>None None</td>
+<td>3</td>
+<td>good</td>
+<td>0</td>
+<td>5</td>
+<td>1</td>
+<td>None</td>
+<td></td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><strong>Spindle</strong></td>
+<td>the Varn Compact</td>
+<td>medium foundry</td>
+<td>1</td>
+<td>none</td>
+<td>2</td>
+<td>5</td>
+<td>4</td>
+<td>15</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><strong>Tessal</strong></td>
+<td>HA/VA</td>
+<td>medium farm</td>
+<td>4</td>
+<td>good</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>12</td>
+<td></td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><strong>Tidewater</strong></td>
+<td>the Free Hands</td>
+<td>small market</td>
+<td>2</td>
+<td>wet</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>11</td>
+<td></td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><strong>Tollgate</strong></td>
+<td>Ostrel Lines</td>
+<td>medium depot</td>
+<td>1</td>
+<td>none</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>13</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>Vantage</strong></td>
+<td>the Halden Free Worlds</td>
+<td>medium market</td>
+<td>1</td>
+<td>none</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>14</td>
+<td>yes</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>Vellum</strong></td>
+<td>the Sarai Directorate</td>
+<td>medium market</td>
+<td>3</td>
+<td>good</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+<td>14</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>Vey’s Landing</strong></td>
+<td>Corrigan &amp; Vey</td>
+<td>medium yard</td>
+<td>3</td>
+<td>good</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>13</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><strong>Widow’s Lane</strong></td>
+<td>the Red Wake</td>
+<td>None None</td>
+<td>1</td>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>None</td>
+<td>yes</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td><strong>the Pits</strong></td>
+<td>the Dolan Ore Combine</td>
+<td>medium mine</td>
+<td>1</td>
+<td>none</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>None</td>
+<td>yes</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td><strong>the Shoal</strong></td>
+<td>nobody</td>
+<td>None None</td>
+<td>1</td>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>None</td>
+<td></td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="who-holds-the-tail">Who holds the Tail</h2>
+<ul>
+<li><p><strong>The Charter Remnant</strong> (state). The Charter
+chartered the frontier a century ago. Now it is a piece of paper with a
+thin fleet behind it.</p></li>
+<li><p><strong>The Varn Compact</strong> (state). Fortress worlds,
+conscription at sixteen. They pay well and lie about the odds.</p></li>
+<li><p><strong>The Halden Free Worlds</strong> (state). Loud, proud, and
+never agreeing on anything twice.</p></li>
+<li><p><strong>The Sarai Directorate</strong> (state). Libraries,
+archives, and people who know your mother’s name.</p></li>
+<li><p><strong>Ostrel Lines</strong> (house). The bigger shipping house:
+newer, smoother, a fee for every dock.</p></li>
+<li><p><strong>Corrigan &amp; Vey</strong> (house). The smaller house:
+old money, old ships, long memories.</p></li>
+<li><p><strong>The Dolan Ore Combine</strong> (house). They own the
+rock, the drill and the store.</p></li>
+<li><p><strong>The Greyline Trust</strong> (bank). The Trust holds the
+paper. It has no world of its own, and an office on every one.</p></li>
+<li><p><strong>The Red Wake</strong> (pirate). An organised pirate
+fleet. You pay or you are towed.</p></li>
+<li><p><strong>The Lowlane Raiders</strong> (pirate). They work the
+routes no patrol flies.</p></li>
+<li><p><strong>The Free Hands</strong> (hands). Independent crews. A
+fair price if you are known.</p></li>
+</ul>
+<h2 id="the-rivals">The rivals</h2>
+<p>Twelve captains fly the same lanes, bid on the same work, and
+remember you.</p>
+<h3 id="annika-corliss-the-due-process">Annika Corliss, the <em>Due
+Process</em></h3>
+<p>Tall, pressed, grey at thirty-four. She still wears the Navy coat
+with the badges unpicked, and you can see where they were. Reads you
+your position before she says hello. Never raises her voice and never
+repeats herself.</p>
+<ul>
+<li><strong>Wants:</strong> The Charter to be worth the coat.</li>
+<li><strong>Captain:</strong> Charter Navy, 4 terms, rank 3; best at
+Admin 3, Gunnery 3, Tactics 3. <strong>Flies:</strong> a Skua from
+Anchorhold. <strong>Style:</strong> hunter.</li>
+</ul>
+<h3 id="emeric-farrow-the-small-mercy">Emeric Farrow, the <em>Small
+Mercy</em></h3>
+<p>Thirty, a soldier’s back and a bad leg he will not use a stick for.
+Four marines who would follow him anywhere, and one hard-luck ship that
+tries to stop them. Polite, quick, and a little too ready to explain
+himself.</p>
+<ul>
+<li><strong>Wants:</strong> One commission that ends with nobody asking
+what happened.</li>
+<li><strong>Captain:</strong> Marines, 3 terms, rank 1; best at Gun
+Combat 2, Tactics 2, Zero-G 1. <strong>Flies:</strong> a Tern from
+Carrow Gap. <strong>Style:</strong> merc.</li>
+</ul>
+<h3 id="ottilie-pascoe-the-fair-copy">Ottilie Pascoe, the <em>Fair
+Copy</em></h3>
+<p>Forty-two, small, ink to the elbow, spectacles pushed up into grey
+hair. She flies alone on the bridge with a pot of tea wedged in the
+chart rack. Talks to you as if you had interrupted a sum, and then gives
+you the answer to it.</p>
+<ul>
+<li><strong>Wants:</strong> To chart every empty system in the Tail
+before somebody else gets it wrong.</li>
+<li><strong>Captain:</strong> Survey Service, 6 terms, rank 2; best at
+Sensors 5, Zero-G 4, Pilot 2. <strong>Flies:</strong> a Tern from
+Orrery. <strong>Style:</strong> speculator.</li>
+</ul>
+<h3 id="cormac-odell-the-honest-weight">Cormac Odell, the <em>Honest
+Weight</em></h3>
+<p>Thirty, broad, with engine grease in the creases of his hands that
+will never come out. He does his own drive work, and it shows in how
+fast the Puffin turns round. Cheerful and exact. He will tell you his
+margin to the mark, and he expects you not to believe him.</p>
+<ul>
+<li><strong>Wants:</strong> A Heron, a bigger loop, and a year without a
+letter from the Trust.</li>
+<li><strong>Captain:</strong> Merchant Line, 3 terms, rank 2; best at
+Engineer 4, Broker 2, Admin 1. <strong>Flies:</strong> a Puffin from
+Kettle. <strong>Style:</strong> hauler.</li>
+</ul>
+<h3 id="mungo-leith-the-good-neighbour">Mungo Leith, the <em>Good
+Neighbour</em></h3>
+<p>Thirty-eight, lean, a rockjack’s squint and two fingers short on the
+left hand. He knows every Combine clerk’s children by name. Slow and
+friendly, and you are halfway home before you notice that he told you
+nothing.</p>
+<ul>
+<li><strong>Wants:</strong> What he has, kept exactly as it is.</li>
+<li><strong>Captain:</strong> Rockjack, 5 terms, rank 2; best at Pilot
+3, Sensors 3, Zero-G 2. <strong>Flies:</strong> a Puffin from the Pits.
+<strong>Style:</strong> hauler.</li>
+</ul>
+<h3 id="silas-adair-the-kind-regards">Silas Adair, the <em>Kind
+Regards</em></h3>
+<p>Thirty-four, pleasant, and forgettable on purpose. His Tern has one
+more bulkhead than the yard drawings show. Agrees with you warmly. Asks
+one question too many.</p>
+<ul>
+<li><strong>Wants:</strong> To be owed by everybody and known by
+nobody.</li>
+<li><strong>Captain:</strong> Agent, 4 terms, rank 2; best at Streetwise
+3, Persuade 3, Sensors 1. <strong>Flies:</strong> a Tern from Tidewater.
+<strong>Style:</strong> smuggler.</li>
+</ul>
+<h3 id="jago-sefton-the-wet-paint">Jago Sefton, the <em>Wet
+Paint</em></h3>
+<p>Thirty-four, a docker’s shoulders and a salesman’s smile. The name on
+his ship is never the same colour twice. Talks fast, laughs first, and
+never says a number until you have.</p>
+<ul>
+<li><strong>Wants:</strong> To be out of debt for one whole year, to see
+what it is like.</li>
+<li><strong>Captain:</strong> Portside, 4 terms, rank 0; best at
+Streetwise 3, Broker 2, Deceive 2. <strong>Flies:</strong> a Tern from
+Scuttle. <strong>Style:</strong> smuggler.</li>
+</ul>
+<h3 id="vashti-kilbride-the-second-sitting">Vashti Kilbride, the
+<em>Second Sitting</em></h3>
+<p>Thirty-four, thin, tired eyes, and a doctor’s bag that has been round
+the Tail three times. Her galley feeds whoever is on the dock. Asks how
+your crew are before she asks your name, and listens to the answer.</p>
+<ul>
+<li><strong>Wants:</strong> The medicine to get there before the price
+does.</li>
+<li><strong>Captain:</strong> Scholar, 4 terms, rank 1; best at Medic 3,
+Sensors 2, Persuade 1. <strong>Flies:</strong> a Tern from Pale.
+<strong>Style:</strong> speculator.</li>
+</ul>
+<h3 id="caius-zeller-the-bitter-end">Caius Zeller, the <em>Bitter
+End</em></h3>
+<p>Thirty-four, a Navy officer’s bearing in a coat with no badge on it
+at all. His Skua carries one gun more than she was built for, and it
+shows when she turns. Courteous, formal, unhurried. He says please, and
+he means the rest.</p>
+<ul>
+<li><strong>Wants:</strong> Every ship the Charter has left, one at a
+time.</li>
+<li><strong>Captain:</strong> Charter Navy, 4 terms, rank 3; best at
+Zero-G 2, Sensors 2, Astrogation 2. <strong>Flies:</strong> a Skua from
+Blacktide. <strong>Style:</strong> pirate.</li>
+</ul>
+<h3 id="fintan-tavish-the-borrowed-time">Fintan Tavish, the <em>Borrowed
+Time</em></h3>
+<p>Twenty-two, all elbows, with a Marine haircut growing out. His Tern
+needs an hour and a spanner before she will wake. Loud on the hail, to
+sound older. It does not work.</p>
+<ul>
+<li><strong>Wants:</strong> To be taken seriously by anybody at
+all.</li>
+<li><strong>Captain:</strong> Marines, 1 terms, rank 0; best at Mechanic
+1, Melee 1. <strong>Flies:</strong> a Tern from Lowlane.
+<strong>Style:</strong> pirate.</li>
+</ul>
+<h3 id="niall-kasimir-the-clean-slate">Niall Kasimir, the <em>Clean
+Slate</em></h3>
+<p>Thirty, neat, with a Survey man’s habit of reading the instrument
+twice. Four marines in matching kit that he paid for himself. Straight,
+brisk and fair. States his terms once and writes them down.</p>
+<ul>
+<li><strong>Wants:</strong> Rating C before anybody else in the Tail,
+and no stain on the way there.</li>
+<li><strong>Captain:</strong> Survey Service, 3 terms, rank 1; best at
+Sensors 3, Astrogation 2, Engineer 1. <strong>Flies:</strong> a Tern
+from Causeway. <strong>Style:</strong> merc.</li>
+</ul>
+<h3 id="pernille-blaise-the-plain-dealer">Pernille Blaise, the <em>Plain
+Dealer</em></h3>
+<p>Thirty-four, quick hands, and a Line uniform she has let out twice.
+The Line holds her paper and half of everything she earns. Tired and
+dry, and funny when she forgets to be careful.</p>
+<ul>
+<li><strong>Wants:</strong> Her own paper, in her own name, even if the
+terms are worse.</li>
+<li><strong>Captain:</strong> Merchant Line, 4 terms, rank 1; best at
+Computers 3, Astrogation 2, Broker 2. <strong>Flies:</strong> a Tern
+from Tollgate. <strong>Style:</strong> hauler.</li>
+</ul>
+<h1 id="chapter-7.-running-starfall">Chapter 7. Running Starfall</h1>
+<h2 id="time">Time</h2>
+<p>The game runs in <strong>days</strong> and <strong>cycles</strong>
+(28 days). A span is seven days. A port visit is a day or two. The
+campaign is about 300 days long; the ledger (the ship’s log) keeps the
+date, the marks, the paper and what happened.</p>
+<h2 id="the-crew">The crew</h2>
+<p>Hire crew at ports: pilot, engineer, gunner, medic, steward, marines.
+Each has a skill they roll at their station, a wage each cycle, and
+opinions. Wages are in chapter 3.</p>
+<h2 id="personal-fights">Personal fights</h2>
+<p>Fights on a deck or a dock use the same d20: attack with Gun Combat
+or Melee + the weapon’s ability against the target’s AC (chapter 10
+lists weapons and armour, and the LAW each is legal up to). Hit points
+are as a level gives. A boarding is a personal fight on their deck.</p>
+<h2 id="commissions-mercenary-work">Commissions (mercenary work)</h2>
+<p>A commission pays by the squadron-week, by your <strong>unit
+rating</strong> (F to A), times the kind of work: a courier run x1,
+escort and picket x1.5, a raid x2, with a quarter on top as a bonus. Its
+terms are negotiated one at a time (DC 12). Better ratings open better
+employers.</p>
+<h2 id="losing-is-not-the-end">Losing is not the end</h2>
+<p>A ship can be lost to a fight, a wreck or the paper. A captain is
+not: they are towed, ransomed, stripped or sent home with a bill. Death
+only on Master.</p>
+<h2 id="the-secret">The secret</h2>
+<p>The GM should read the story bible’s secret before the first session
+(chapter 9): the fleets are not lost; they are late, and they have
+started to arrive.</p>
+<h1 id="chapter-8.-gm-tables">Chapter 8. GM tables</h1>
+<h2 id="arrival-d20-danger--4-at-a-seat-world-2-with-no-port">Arrival
+(d20 + danger; -4 at a seat world; +2 with no port)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Total</th>
+<th>What is waiting</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8 or less</td>
+<td>a quiet arrival</td>
+</tr>
+<tr class="even">
+<td>9-11</td>
+<td>customs (a world with Law 2 or more and a port); otherwise an empty
+beacon</td>
+</tr>
+<tr class="odd">
+<td>12-13</td>
+<td>a patrol looks you over</td>
+</tr>
+<tr class="even">
+<td>14-15</td>
+<td>a distress call: a boat dead in space, air running short</td>
+</tr>
+<tr class="odd">
+<td>16</td>
+<td>a derelict, drifting off the lane</td>
+</tr>
+<tr class="even">
+<td>17-18</td>
+<td>pirates</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>a picket: drones hold the lane, 2,000 marks for passage</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>a rival drops out of the Long almost on top of you</td>
+</tr>
+<tr class="odd">
+<td>21+</td>
+<td>pirates</td>
+</tr>
+</tbody>
+</table>
+<h2 id="career-events-d6-one-each-term">Career events (d6, one each
+term)</h2>
+<p>Each event is a scene with a choice; the full scenes are in the
+game’s <code>events.json</code>.</p>
+<p><strong>Agent</strong> (d6): 1. The Handler; 2. The Burned Asset; 3.
+The Sarai Archive; 4. The Lie That Held; 5. The Lie That Did Not; 6. The
+Charter Man Who Knew.</p>
+<p><strong>Charter Navy</strong> (d6): 1. The Withdrawal Order; 2. The
+Court-Martial; 3. The Boarding; 4. The Mutiny You Saw; 5. A Posting At
+Lastlight; 6. The Captain Who Taught You.</p>
+<p><strong>Marines</strong> (d6): 1. The Drop; 2. The Prisoner; 3. The
+Empty Bunk; 4. The Medal; 5. The Riot On Ironholt; 6. The Commission
+Offer.</p>
+<p><strong>Merchant Line</strong> (d6): 1. The Manifest; 2. The Strike
+At Ostrel Hub; 3. The Captain’s Widow; 4. A Mortgage Signed; 5. The
+Rival’s Bribe; 6. Widow’s Lane.</p>
+<p><strong>Portside</strong> (d6): 1. The Fence; 2. The Repo Crew; 3. A
+Red Wake Offer; 4. Under The Gantries; 5. A Debt Carried; 6. The
+Child.</p>
+<p><strong>Rockjack</strong> (d6): 1. The Claim; 2. The Breach; 3. The
+Strike At The Pits; 4. The Foreman; 5. The Stone That Sang; 6. The
+Rescue.</p>
+<p><strong>Scholar</strong> (d6): 1. The Thesis; 2. The Patient; 3. The
+Grant; 4. The Relic; 5. The Fever On Kindling; 6. The Student.</p>
+<p><strong>Survey Service</strong> (d6): 1. The Signal That Was Not; 2.
+A Long Fall; 3. The Chart You Kept; 4. The Derelict; 5. A Year Alone; 6.
+The Shoal.</p>
+<h1 id="chapter-9.-the-campaign">Chapter 9. The campaign</h1>
+<p>The game’s own story, for the table: about 300 days, three acts, four
+endings. Read the secret before the first session.</p>
+<h2 id="the-secret-for-the-gm">The secret (for the GM)</h2>
+<p>Forty-one years ago both fleets went into the Long toward the same
+empty system. They are not lost. <strong>They are late</strong>:
+forty-one years late and counting, for a crossing that has lasted seven
+days aboard. And they have started to arrive, one hull at a time, at the
+Shoal: ships in wartime paint, with crews seven days older than the day
+they left, owed forty-one years of back pay. The docks call them
+<strong>the Unpaid</strong>. The night a hull comes out, the sky over
+the Shoal shows a new light. Lightkeepers call it
+<strong>starfall</strong>.</p>
+<p>The Charter Remnant has always known (Lastlight’s beacon listens for
+ships coming in). The Sarai Directorate worked out the arithmetic first.
+The Red Wake is built on early arrivals. The Greyline Trust holds the
+paper on both fleets and wants the Unpaid repossessed. And <strong>the
+Marigold</strong> was the fleets’ mail packet. She fell short: she came
+out alone twelve years ago, twenty-nine years late, with seven days in
+her log. She is the one ship both fleets’ codes still answer.</p>
+<h2 id="how-to-read-the-scenes">How to read the scenes</h2>
+<p>As in the other books: each scene’s name in <strong>bold</strong>,
+the text to read aloud in a box, then the choices. <em>“A choice”</em>
+is what the captain says or does; <strong>Pilot DC 15</strong>: pass,
+<strong>x</strong>; miss, <strong>y</strong> means roll it and go to the
+matching scene. A line marked <em>(only if: …)</em> is read or offered
+only when that is true. <strong>[your name]</strong> is the captain’s
+name; a <strong>[the GM: …]</strong> note is a number the GM reads from
+the port at that moment (a price, a profit, a day). Each part says when
+it plays.</p>
+<h2
+id="act-i.-the-will-the-first-payment-and-the-hook-days-1-to-about-60">Act
+I. The will, the first payment, and the hook (days 1 to about 60)</h2>
+<p>The clerk at Anchorhold, the pad, the Marigold’s first words, the
+first run with Uncle’s advice, the first payment on day 56. Then, on a
+span into a system with no port, a lifeboat with one survivor
+aboard.</p>
+<h3 id="the-first-fifty-six-days">The first fifty-six days</h3>
+<h4 id="counter">counter</h4>
+<blockquote>
+<p>Anchorhold, the counting hall of the Greyline Trust, day one. A clerk
+named Averill slides three things across the counter: a key card, a
+folder as thick as your wrist, and a will. The will is from a Captain
+Olwen Kerr, and it leaves you a ship. You have never heard of Captain
+Kerr.</p>
+<p>“The Marigold,” says Averill. “A packet, forty years old, with
+400,000 mk still owed on her. You have fifty-six days. The Trust is
+patient the way a tide is patient.” He holds out a pen.</p>
+</blockquote>
+<ul>
+<li><em>“I sign.”</em> Go to <strong>pad</strong>.</li>
+<li><em>“Who was Captain Kerr, and why me?”</em> Go to
+<strong>counter-kerr</strong>.</li>
+<li><em>“What happens if I miss a payment?”</em> Go to
+<strong>counter-miss</strong>.</li>
+</ul>
+<h4 id="pad">pad</h4>
+<blockquote>
+<p>Pad nine is cold and smells of rain on hot metal. The ship sits on it
+like a kettle somebody forgot: two hundred tons of second-hand packet,
+patched in three colours. You climb the ramp. The lights come on one at
+a time. Then a voice, dry and careful, from everywhere at once.</p>
+<p>Marigold&gt; Good morning, Acting-Captain [your name]. I am the
+Marigold. I keep the books.</p>
+<p>Marigold&gt; Item one. The paper. 400,000 mk, owed to the Greyline
+Trust. First payment, 8,000 mk, due day fifty-six.</p>
+<p>Marigold&gt; Item two. You are Acting-Captain until that payment is
+made. It is not an insult. It is the entry.</p>
+</blockquote>
+<ul>
+<li><em>“Good morning. What is item three?”</em> Go to
+<strong>ore</strong>.</li>
+<li><em>“What happened to Captain Kerr?”</em> Go to
+<strong>pad-kerr</strong>.</li>
+<li><em>“I know ships. Skip the briefing and open the hold.”</em> Go to
+<strong>ore</strong>.</li>
+</ul>
+<h4 id="counter-kerr">counter-kerr</h4>
+<blockquote>
+<p>Averill says, “The will has your name on it and two witnesses. The
+Trust does not ask why. The Trust asks when.”</p>
+</blockquote>
+<ul>
+<li><em>“Sign.”</em> Go to <strong>pad</strong>.</li>
+</ul>
+<h4 id="counter-miss">counter-miss</h4>
+<blockquote>
+<p>Averill says, “Miss one and we write to you. Miss two and we call on
+you. Miss three and we come for her.”</p>
+</blockquote>
+<ul>
+<li><em>“Sign.”</em> Go to <strong>pad</strong>.</li>
+</ul>
+<h4 id="ore">ore</h4>
+<blockquote>
+<p>Marigold&gt; Item three. The hold. Four lots of ore, left by Captain
+Kerr, yours by the will. Worth about seven thousand here. Not due
+anywhere.</p>
+<p>The hold is eight lots long, and half of it is grey rock in nets.
+Through the open ramp you can see the exchange floor: a hall of boards
+and shouting, where every price on the wall moves while you watch.</p>
+<p>Marigold&gt; A port sells what it makes and buys what it lacks.
+Anchorhold makes nothing and lacks nothing, so it pays the plain price.
+Every lot you sell pushes the price down a little. The fourth lot never
+gets the first lot’s price.</p>
+</blockquote>
+<ul>
+<li><em>“Sell all four here.”</em> Go to <strong>crew</strong>.</li>
+<li><em>“Ask the floor for a better price first.”</em> <strong>Broker DC
+12</strong>: pass, <strong>ore-good</strong>; miss,
+<strong>ore-plain</strong>.</li>
+<li><em>“Sell two and keep two. Ore may be worth more somewhere
+else.”</em> Go to <strong>ore-keep</strong>.</li>
+</ul>
+<h4 id="pad-kerr">pad-kerr</h4>
+<blockquote>
+<p>Marigold&gt; The log has Captain Kerr going ashore here, forty days
+ago. The log does not have her coming back.</p>
+</blockquote>
+<ul>
+<li><em>“What is item three?”</em> Go to <strong>ore</strong>.</li>
+</ul>
+<h4 id="crew">crew</h4>
+<blockquote>
+<p>In the engine space a woman in a patched coverall is lying under the
+drive with one boot showing. She slides out, wipes her hand, and does
+not offer it. “Prew. Engineer. I came with the ship.” She does not say
+why, and her face says not to ask twice.</p>
+<p>Marigold&gt; Item four. Crew. Customs wants three aboard anywhere the
+Charter still counts. We have two. Engineer Prew is twelve hundred a
+cycle. A steward is six hundred. A pilot is twelve hundred, or you fly
+me yourself and keep it.</p>
+<p>Out on the dock, a small brisk woman with a carpet bag is reading
+your pad number off a hiring slip.</p>
+</blockquote>
+<ul>
+<li><em>“Hire the steward, and I will fly her myself.”</em> Go to
+<strong>board</strong>.</li>
+<li><em>“Hire the steward and a pilot.”</em> Go to
+<strong>board</strong>.</li>
+<li>(only if: noflag asked-prew) <em>“Prew, why did you come with the
+ship?”</em> <strong>Persuade DC 14</strong>: pass,
+<strong>prew-yes</strong>; miss, <strong>prew-no</strong>.</li>
+</ul>
+<h4 id="ore-good">ore-good</h4>
+<blockquote>
+<p>A dealer with ink on his cuffs takes all four at five percent over
+the board.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>crew</strong>.</li>
+</ul>
+<h4 id="ore-plain">ore-plain</h4>
+<blockquote>
+<p>The plain price, and a dealer who remembers your face.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>crew</strong>.</li>
+</ul>
+<h4 id="ore-keep">ore-keep</h4>
+<blockquote>
+<p>Marigold&gt; Kettle is a farm. Saltmere is a market. The log does not
+have either paying over the plain price for ore.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>crew</strong>.</li>
+</ul>
+<h4 id="board">board</h4>
+<blockquote>
+<p>Halloran has the galley stove lit before her bag is unpacked. She
+reads the port board off her slate standing up, like a woman reading a
+menu she does not think much of. “Charter mail for Kettle, two thousand,
+and the Charter always pays. One cabin passenger for Kettle, twelve
+hundred. And every dealer on the floor wants to sell you provisions.”
+She looks at you over the slate. “Kettle is a farm, Captain. You do not
+carry bread to the baker.”</p>
+<p>Marigold&gt; Fuel for two spans, one thousand. Berth, two hundred and
+fifty. Both due before the ramp closes.</p>
+</blockquote>
+<ul>
+<li><em>“Take the mail and the passenger. Buy fuel. Buy no cargo.”</em>
+Go to <strong>fall</strong>.</li>
+<li><em>“Take the mail only. I do not want a stranger aboard yet.”</em>
+Go to <strong>board-empty</strong>.</li>
+<li><em>“Buy two lots of provisions anyway.”</em> Go to
+<strong>fall</strong>.</li>
+</ul>
+<h4 id="prew-yes">prew-yes</h4>
+<blockquote>
+<p>“Because somebody ought to be here when she talks in her sleep.”</p>
+</blockquote>
+<ul>
+<li><em>“Back to the hiring.”</em> Go to <strong>crew</strong>.</li>
+</ul>
+<h4 id="prew-no">prew-no</h4>
+<blockquote>
+<p>“I came with the ship.”</p>
+</blockquote>
+<ul>
+<li><em>“Back to the hiring.”</em> Go to <strong>crew</strong>.</li>
+</ul>
+<h4 id="fall">fall</h4>
+<blockquote>
+<p>Anchorhold drops away behind. Ahead is the mark where ships go Long:
+a patch of nothing with a buoy beside it. Plotting the fall is your
+work, or your pilot’s. Seven days aboard, whatever the distance, if the
+plot is clean.</p>
+<p>Marigold&gt; Kettle. One span. Seven days. Fuel is paid.</p>
+<p>Below, something knocks twice in the drive, and Prew knocks back with
+a spanner, as if she is answering it. “She does that,” Prew says up the
+pipe. “Every time. Do not let it worry you. Let it worry me.”</p>
+</blockquote>
+<ul>
+<li><em>“Plot it carefully and go.”</em> Go to
+<strong>end</strong>.</li>
+<li><em>“Marigold, check my plot.”</em> Go to
+<strong>fall-check</strong>.</li>
+<li><em>“I go below and ask Prew about the knocking.”</em> Go to
+<strong>fall-knock</strong>.</li>
+</ul>
+<h4 id="board-empty">board-empty</h4>
+<blockquote>
+<p>Marigold&gt; One cabin empty. Twelve hundred not earned. Entered.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>fall</strong>.</li>
+</ul>
+<h4 id="fall-check">fall-check</h4>
+<blockquote>
+<p>Marigold&gt; I keep the books, Acting-Captain. I do not hold the pen.
+The log has a great many clean plots to Kettle. Yours matches them.</p>
+</blockquote>
+<ul>
+<li><em>“Go Long.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="fall-knock">fall-knock</h4>
+<blockquote>
+<p>Prew does not look up. “Every ship has a thing she does. This is
+hers. The day she stops, come and find me quickly.”</p>
+</blockquote>
+<ul>
+<li><em>“Go back up and go Long.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="day56">day56</h4>
+<blockquote>
+<p>The Trust keeps an office on every port worth the name. This one has
+a brass door. Inside, a clerk who could be Averill’s cousin takes 8,000
+mk and stamps the paper once.</p>
+<p>Marigold&gt; Payment one. 8,000 mk. Received. Next payment due day
+84.</p>
+<p>Marigold&gt; Good evening, Captain [your name].</p>
+<p>It is the first time she has left a word out.</p>
+</blockquote>
+<ul>
+<li><em>“Good evening, Marigold.”</em> Go to <strong>end</strong>. (500
+XP)</li>
+<li><em>“Why did Kerr leave you to me?”</em> Go to
+<strong>day56-why</strong>. (500 XP)</li>
+<li><em>“What do we owe now?”</em> Go to <strong>day56-owe</strong>.
+(500 XP)</li>
+</ul>
+<h4 id="day56-why">day56-why</h4>
+<blockquote>
+<p>Marigold&gt; The log has the will. The log does not have the
+reason.</p>
+<p>Marigold&gt; The log has one more thing. An old claim on me that the
+Trust never wrote down. I found it the week you signed.</p>
+</blockquote>
+<ul>
+<li><em>“Tell me when it comes up.”</em> Go to
+<strong>end</strong>.</li>
+</ul>
+<h4 id="day56-owe">day56-owe</h4>
+<blockquote>
+<p>Marigold&gt; Owed, 400,000 mk. Next payment due day 84. In hand,
+[your marks].</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="day56-missed">day56-missed</h4>
+<blockquote>
+<p>The Trust keeps an office on every port worth the name. This one has
+a brass door. Inside, a clerk who could be Averill’s cousin waits for
+8,000 mk, and then writes something down instead.</p>
+<p>Marigold&gt; Payment one. 8,000 mk. Not received. Entered.</p>
+<p>Marigold&gt; Good evening, Acting-Captain [your name].</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="customs">customs</h4>
+<blockquote>
+<p>Kettle is yellow from orbit, and up close it is towers: grain towers
+as tall as a dock crane, row behind row to the edge of the sky. The
+customs boat is alongside before your drive is cool. An officer with a
+wet coat and a dry voice wants your crew list, your manifest and the
+ship’s papers, in that order.</p>
+<p>Marigold&gt; Crew list, manifest, paper. Paper current. Nothing owing
+here.</p>
+</blockquote>
+<ul>
+<li><em>“Hand it over, in order, and wait.”</em> <strong>Admin DC
+10</strong>: pass, <strong>uncle-lots</strong>; miss,
+<strong>customs-slow</strong>.</li>
+<li><em>“Offer the officer something hot from the galley.”</em>
+<strong>Persuade DC 10</strong>: pass, <strong>customs-tip</strong>;
+miss, <strong>customs-slow</strong>.</li>
+<li>(only if: crew Halloran) <em>“Halloran, this is yours.”</em> Go to
+<strong>customs-hall</strong>.</li>
+</ul>
+<h4 id="customs-slow">customs-slow</h4>
+<blockquote>
+<p>Half a day on the pad, and a fee for a form nobody has heard of.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>uncle-lots</strong>.</li>
+</ul>
+<h4 id="customs-tip">customs-tip</h4>
+<blockquote>
+<p>Cleared inside the hour. The officer drinks the cup standing, and
+tells you which dealer weighs fairly.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>uncle-lots</strong>.</li>
+</ul>
+<h4 id="customs-hall">customs-hall</h4>
+<blockquote>
+<p>Cleared. Halloran says, “That is what you pay me for, Captain.”</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>uncle-lots</strong>.</li>
+</ul>
+<h4 id="uncle-lots">uncle-lots</h4>
+<blockquote>
+<p>Marigold&gt; Item. The uncle’s [the GM: uncle lots] lots of [the GM:
+uncle good]. They cost [the GM: uncle home] a lot at home. Kettle pays
+[the GM: uncle here]. The log has that as [the GM: uncle profit] over
+cost, if all of them go here.</p>
+<p><em>(only if: crew Halloran)</em> Halloran: “Your uncle bought well.
+Sell them here, Captain. You do not carry a gift past the port that pays
+for it.”</p>
+<p>Marigold&gt; Every lot sold moves the price down a little. The log
+has the last one still well over cost.</p>
+</blockquote>
+<ul>
+<li><em>“Sell the uncle’s [the GM: uncle lots] here.”</em> Go to
+<strong>uncle-sold</strong>.</li>
+<li><em>“Sell half, and see what Saltmere says to the rest.”</em> Go to
+<strong>uncle-half</strong>.</li>
+<li><em>“Keep them. I have somewhere better in mind.”</em> Go to
+<strong>uncle-keep</strong>.</li>
+</ul>
+<h4 id="uncle-sold">uncle-sold</h4>
+<blockquote>
+<p>Marigold&gt; Sold. The log has the first entry in the right
+column.</p>
+<p><em>(only if: crew Halloran)</em> Halloran writes the figure on the
+galley wall in grease pencil, where everyone will see it at
+breakfast.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>farm</strong>.</li>
+</ul>
+<h4 id="farm">farm</h4>
+<blockquote>
+<p>Kettle’s exchange is a shed with a tin roof, and its board has one
+line that matters: provisions, well under the plain price, because here
+they grow them.</p>
+<p>Marigold&gt; Provisions. [the GM: buy provisions] a lot, first lot.
+Each lot bought moves the next one up. Cash, [your marks].</p>
+<p><em>(only if: room 1)</em> Halloran is already counting on her
+fingers. “[the GM: Free word] lots free,” she says. “Fill all but one.
+An empty lot is not a mistake if you chose it.”</p>
+<p><em>(only if: noroom 1)</em> Halloran looks at the board and then at
+the hold plan. “Full,” she says. “Read the board anyway, Captain. Kettle
+prices are worth knowing the next time you are empty.”</p>
+</blockquote>
+<ul>
+<li>(only if: room 1) <em>“All but one, then. [the GM: free less]
+lots.”</em> Go to <strong>ask</strong>.</li>
+<li>(only if: room 1) <em>“Fill her.”</em> Go to
+<strong>ask</strong>.</li>
+<li>(only if: room 1) <em>“Buy four, and keep cash in hand.”</em> Go to
+<strong>ask</strong>.</li>
+<li><em>“I will walk the floor myself.”</em> Go to
+<strong>ask</strong>.</li>
+</ul>
+<h4 id="ask">ask</h4>
+<blockquote>
+<p>The board at Kettle is a chalk wall outside a grain office. A cabin
+passenger for Saltmere, twelve hundred. An ice berth for Saltmere, three
+hundred: a sleeper in a cold box, who pays less and eats nothing. And in
+the bar across the road are haulers who have just come from where you
+are going.</p>
+<p>Marigold&gt; Asking around costs one day. One day is two hundred and
+eighty-six marks of the next payment.</p>
+</blockquote>
+<ul>
+<li><em>“Take both fares, then spend the day in the bar.”</em>
+<strong>Streetwise DC 12</strong>: pass, <strong>ask-good</strong>;
+miss, <strong>ask-bad</strong>.</li>
+<li><em>“Take both fares.”</em> Go to <strong>ask-go</strong>.</li>
+<li><em>“Take the cabin passenger only. Leave the cold box.”</em> Go to
+<strong>ask-go</strong>.</li>
+</ul>
+<h4 id="ask-good">ask-good</h4>
+<blockquote>
+<p>A hauler with a split thumbnail says Saltmere is short of provisions
+this week. The first sale there will go better for it.</p>
+<p>Marigold&gt; Saltmere is one span. The fares are booked for her.
+Entered.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="ask-bad">ask-bad</h4>
+<blockquote>
+<p>You learn that the beer is good and that haulers lie.</p>
+<p>Marigold&gt; Saltmere is one span. The fares are booked for her.
+Entered.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="ask-go">ask-go</h4>
+<blockquote>
+<p>Marigold&gt; Saltmere is one span. The fares are booked for her.
+Entered.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="brandis">brandis</h4>
+<blockquote>
+<p>The cabin passenger is a tall woman named Brandis, with ink on her
+cuffs and a case she will not let anybody carry. On the third day of the
+fall she finds the chart table, and she stays there. “Your tables have
+been corrected by hand,” she says. “For years. By somebody who knew one
+corner of the Tail better than the Orrery does. Do you know which
+corner?”</p>
+<p>Marigold&gt; The log has the corrections. The log does not have who
+made them.</p>
+<p>Brandis looks at the ceiling for a moment, as people do. “I make
+charts,” she says. “I would pay to copy these.”</p>
+</blockquote>
+<ul>
+<li><em>“Copy them. What do you pay?”</em> Go to
+<strong>brandis-yes</strong>.</li>
+<li><em>“Not until I know what they are.”</em> Go to
+<strong>brandis-no</strong>.</li>
+<li>(only if: noflag heard-shoal) <em>“Which corner is it?”</em> Go to
+<strong>brandis-shoal</strong>.</li>
+</ul>
+<h4 id="brandis-shoal">brandis-shoal</h4>
+<blockquote>
+<p>Brandis says, “The Shoal. Where nobody goes, and somebody went,
+often.”</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>brandis</strong>.</li>
+</ul>
+<h4 id="brandis-yes">brandis-yes</h4>
+<blockquote>
+<p>She copies for two days, in a small square hand, and pays in clean
+notes.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="brandis-no">brandis-no</h4>
+<blockquote>
+<p>Brandis nods, and leaves her card on the chart table.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="saltmere">saltmere</h4>
+<blockquote>
+<p>Saltmere has no ground. The port is a raft of barges a mile across,
+lashed together, and the exchange is the biggest barge, with the prices
+flown on flags. Provisions fly high today: a market eats what it cannot
+grow. Halloran reads the flags once and puts her slate away.</p>
+<p><em>(only if: holds provisions)</em> Marigold&gt; Provisions. [the
+GM: sell provisions] a lot, first lot. Each lot sold moves the next one
+down.</p>
+<p><em>(only if: noholds provisions)</em> Marigold&gt; Provisions, [the
+GM: sell provisions] a lot. Our hold, none. Entered.</p>
+<p><em>(only if: noholds provisions)</em> Halloran looks up at the
+flags, then down at the empty nets. “Next time we come in full,
+Captain,” she says.</p>
+</blockquote>
+<ul>
+<li>(only if: holds provisions, noflag salt-short) <em>“Sell the
+provisions at the flags.”</em> Go to <strong>loop</strong>.</li>
+<li>(only if: holds provisions, flag salt-short) <em>“Sell the
+provisions. The hauler said they are short.”</em> Go to
+<strong>loop</strong>.</li>
+<li>(only if: holds provisions, noflag salt-short) <em>“Haggle.”</em> Go
+to <strong>saltmere-sell</strong>.</li>
+<li>(only if: holds provisions) <em>“I will sell on the floor
+myself.”</em> Go to <strong>end</strong>.</li>
+<li>(only if: noholds provisions) <em>“Then let us see what Saltmere
+sells.”</em> Go to <strong>empty</strong>.</li>
+</ul>
+<h4 id="saltmere-sell">saltmere-sell</h4>
+<blockquote>
+<p><em>(only if: norefused provisions)</em> The flagman runs your price
+up the pole and waits.</p>
+<p><em>(only if: refused provisions)</em> The flagman looks at the
+clerk, the clerk looks at his book, and the flagman leaves your price
+lying on the deck. The clerk has shut the book on your provisions for
+three days, and every flag on the barge says so.</p>
+</blockquote>
+<ul>
+<li>(only if: norefused provisions) <em>“Sell.”</em> Go to
+<strong>loop</strong>.</li>
+<li>(only if: refused provisions) <em>“Then they ride with us.”</em> Go
+to <strong>empty</strong>.</li>
+</ul>
+<h4 id="loop">loop</h4>
+<blockquote>
+<p>“In at the farm, out at the market,” says Halloran. “That is the
+loop, Captain. It wears out if you run it hard.”</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>empty</strong>.</li>
+</ul>
+<h4 id="empty">empty</h4>
+<blockquote>
+<p><em>(only if: room 8)</em> The hold echoes when you walk in it. You
+have [your marks] and a choice. Kettle is a week away and wants nothing
+that Saltmere sells cheaply. The only cargo on the flags is machinery,
+at a market’s price, which is dear.</p>
+<p><em>(only if: noroom 8, noholds provisions)</em> The hold is all but
+empty: the uncle’s last lots in their nets, and floor. You have [your
+marks] and a choice. Kettle is a week away and wants nothing that
+Saltmere sells cheaply. The only cargo on the flags is machinery, at a
+market’s price, which is dear.</p>
+<p><em>(only if: holds provisions)</em> Kettle’s provisions are still in
+the nets, five lots of them, and the flags will not have them for three
+days. You have [your marks] and a choice. Kettle is a week away and
+wants nothing that Saltmere sells cheaply. The only cargo on the flags
+is machinery, at a market’s price, which is dear.</p>
+<p><em>(only if: noholds provisions)</em> Marigold&gt; Empty to Kettle:
+seven days, nothing earned, wages running. Or four lots of machinery:
+bought dear here, sold a little dearer there. One part in twenty.</p>
+<p><em>(only if: holds provisions)</em> Marigold&gt; To Kettle with the
+uncle’s provisions still in the nets: seven days, nothing earned yet,
+wages running. Or machinery as well: bought dear here, sold a little
+dearer there. One part in twenty.</p>
+<p>Halloran shrugs. “Machinery wants a foundry, Captain. The nearest is
+the foundry. That is next year’s lesson.”</p>
+</blockquote>
+<ul>
+<li><em>“We go empty. I want to know what it costs.”</em> Go to
+<strong>end</strong>.</li>
+<li><em>“Four lots of machinery.”</em> Go to <strong>end</strong>.</li>
+<li><em>“Then at least fill the cabins.”</em> Go to
+<strong>end</strong>.</li>
+</ul>
+<h4 id="fullhold">fullhold</h4>
+<blockquote>
+<p>Kettle again, and this time you know the shed, the tin roof and the
+line on the board. The eighth lot costs a good deal more than the first.
+Prew comes up from the drive to watch the nets go in, which she has not
+done before. “Full hold,” she says. “She sits better full. She was built
+to carry.”</p>
+<p>Marigold&gt; Provisions. [the GM: buy provisions] a lot, first lot.
+Cash, [your marks]. A full hold is everything we own.</p>
+<p><em>(only if: noroom 8)</em> Prew does not look up from the coupling.
+“She is full, Captain. Full of the wrong thing is still full. Sell
+something, then ask me again.”</p>
+</blockquote>
+<ul>
+<li>(only if: noroom 8) <em>“Sell what Kettle will buy out of the hold
+first.”</em> Go to <strong>fullhold</strong>.</li>
+<li>(only if: room 1) <em>“Fill her and go.”</em> Go to
+<strong>end</strong>.</li>
+<li>(only if: room 3) <em>“All but two, and keep some cash.”</em> Go to
+<strong>end</strong>.</li>
+<li><em>“I will load her my own way.”</em> Go to
+<strong>end</strong>.</li>
+</ul>
+<h4 id="lowlaners">lowlaners</h4>
+<blockquote>
+<p>You come out of the Long at Saltmere’s mark, and the screen is wrong.
+Three ships are sitting where no ship should be: two small fast ones,
+and a packet like yours with her name painted over. Lowlaners. They have
+been waiting for somebody exactly your size.</p>
+<p>Marigold&gt; Three contacts. Two Wasps and a Tern. Long range. They
+are hailing.</p>
+<p>The voice on the hail is cheerful. “Morning, Marigold. Two thousand
+marks and you are on your way. Or we come over and count your hold
+ourselves.”</p>
+<p>Marigold&gt; Cash, [your marks]. Long range is the only range we can
+break off from.</p>
+</blockquote>
+<ul>
+<li>(only if: marks 2000) <em>“Pay them.”</em> Go to
+<strong>paid</strong>.</li>
+<li><em>“Talk them down.”</em> <strong>Persuade DC 14</strong>: pass,
+<strong>talked</strong>; miss, <strong>lowlaners-more</strong>.</li>
+<li><em>“Run for the port.”</em></li>
+<li><em>“Guns up. Stations.”</em></li>
+<li><em>“Strike. Let them count the hold.”</em> Go to
+<strong>struck</strong>.</li>
+</ul>
+<h4 id="lowlaners-more">lowlaners-more</h4>
+<blockquote>
+<p>The cheerful voice stops being cheerful. “Twenty-five hundred, now.
+For my time.”</p>
+</blockquote>
+<ul>
+<li>(only if: marks 2500) <em>“Pay them.”</em> Go to
+<strong>paid</strong>.</li>
+<li><em>“Run for the port.”</em></li>
+<li><em>“Guns up. Stations.”</em></li>
+<li><em>“Strike. Let them count the hold.”</em> Go to
+<strong>struck</strong>.</li>
+</ul>
+<h4 id="talked">talked</h4>
+<blockquote>
+<p>They take a thousand and a joke at your expense.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>made-port</strong>.</li>
+</ul>
+<h4 id="paid">paid</h4>
+<blockquote>
+<p>They keep their word. The Lowlane Raiders remember a captain who
+pays.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>made-port</strong>.</li>
+</ul>
+<h4 id="struck">struck</h4>
+<blockquote>
+<p>They take two lots and leave, politely.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>made-port</strong>.</li>
+</ul>
+<h4 id="made-port">made-port</h4>
+<blockquote>
+<p>Saltmere’s flags again, a mile of barges, and nobody on them who
+knows what the morning cost.</p>
+<p>Marigold&gt; Saltmere. Entered.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="uncle-half">uncle-half</h4>
+<blockquote>
+<p>Marigold&gt; Half sold. The rest stay in the hold, and so does the
+question.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>farm</strong>.</li>
+</ul>
+<h4 id="uncle-keep">uncle-keep</h4>
+<blockquote>
+<p>Marigold&gt; Kept. The log does not have a better price for [the GM:
+uncle good] in reach. The log has been wrong before. Not often.</p>
+<p><em>(only if: crew Halloran)</em> Halloran says nothing, which from
+Halloran is a great deal.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>farm</strong>.</li>
+</ul>
+<h3 id="the-lifeboat">The Lifeboat</h3>
+<p><em>When it plays:</em> it plays on a span arrival, day 60+, after
+the first payment, in a system with no port or held by the Lowlane (or
+the Shoal).</p>
+<h4 id="boat-1">boat-1</h4>
+<blockquote>
+<p>You come out of the Long into a quiet system and the comms board is
+lit before the drive has stopped ticking. A distress call on an old band
+nobody listens to, in a voice that is calm because it has been trained
+to be: hull breach, crew to boats, one boat away, please respond. The
+call carries its own timestamp, the way warships used to. It is
+forty-one years old. By your own board, it was sent nine minutes
+ago.</p>
+<p>Marigold&gt; The log has this call sign. The log does not have
+when.</p>
+</blockquote>
+<ul>
+<li><em>“Find the boat.”</em> Go to <strong>boat-2</strong>.</li>
+<li><em>“Play it again.”</em> Go to <strong>boat-2</strong>.</li>
+<li><em>“Log it and jump out.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="boat-2">boat-2</h4>
+<blockquote>
+<p>The lifeboat is small and very still, tumbling slowly end over end,
+her running lights on, her paint the dark grey and white of a fleet
+nobody has seen since your grandparents were young. Her hull number is
+painted large, the way they did it in the war, so friendly guns would
+know. Her one hatch has a seal you have only seen in museums. Nothing on
+her is broken. She looks exactly as if she left her ship nine minutes
+ago.</p>
+<p>Marigold&gt; The log has this paint. Charter Home Fleet, ship’s boat.
+The log has the hull number of her ship: the Constant.</p>
+</blockquote>
+<ul>
+<li><em>“Match her spin and dock.”</em> <strong>Pilot DC 12</strong>:
+pass, <strong>boat-3</strong>; miss, <strong>boat-2b</strong>.</li>
+<li><em>“Send a hand across on a line.”</em> <strong>Zero-G DC
+12</strong>: pass, <strong>boat-3</strong>; miss,
+<strong>boat-2c</strong>.</li>
+</ul>
+<h4 id="boat-3">boat-3</h4>
+<blockquote>
+<p>Inside the boat there are eight seats and one ice berth, and the
+berth is occupied. Behind the frost is a woman of about thirty in a
+fleet uniform nobody has issued in your lifetime, with a lieutenant’s
+bars, sleeping the deep sleep of the ice. The berth’s panel says she
+went under seven days ago. The panel’s own clock says forty-one years.
+On the empty seats are seven sets of harness, all cut, and one paper
+notebook with a pencil tied to it.</p>
+<p>Marigold&gt; The berth is sound. Power, thirty days. The log has the
+berth’s make. It was ours.</p>
+</blockquote>
+<ul>
+<li>(only if: room 1) <em>“Bring the berth aboard, and her with it. (a
+lot of hold)”</em> Go to <strong>boat-4</strong>.</li>
+<li>(only if: noroom 1) <em>“The hold is full. Put a lot over the side
+and bring the berth aboard.”</em> Go to <strong>boat-4</strong>.</li>
+<li>(only if: noflag read-her-notebook) <em>“Read the notebook
+first.”</em> Go to <strong>boat-3</strong>.</li>
+</ul>
+<h4 id="boat-2b">boat-2b</h4>
+<blockquote>
+<p>You touch her harder than you meant to. One damage to the hull,
+logged.</p>
+</blockquote>
+<ul>
+<li><em>“Go aboard.”</em> Go to <strong>boat-3</strong>.</li>
+</ul>
+<h4 id="boat-2c">boat-2c</h4>
+<blockquote>
+<p>The hand gets across, and back, and is shaken, and wants a drink.</p>
+</blockquote>
+<ul>
+<li><em>“Go aboard.”</em> Go to <strong>boat-3</strong>.</li>
+</ul>
+<h4 id="boat-4">boat-4</h4>
+<blockquote>
+<p>You are not the only ones who heard the call. By the time the berth
+is lashed down in your hold, three ships have come out of the Long into
+the same quiet system: a Varn picket, a Trust cutter with its brass on
+show, and a hull in red with no transponder at all. All three hail you
+at once. All three ask the same thing in three different ways: where did
+you find it, and what did you take off it.</p>
+<p>Marigold&gt; Three hails. The log has all three. The log does not
+have an answer for any of them, Captain.</p>
+</blockquote>
+<ul>
+<li><em>“Salvage. A boat, empty. Nothing aboard worth your time.”</em>
+<strong>Deceive DC 12</strong>: pass, <strong>boat-lied</strong>; miss,
+<strong>boat-caught</strong>.</li>
+<li><em>“Tell them the truth, and that she is yours to deliver.”</em> Go
+to <strong>end</strong>. (standing [[‘VA’, 1], [‘TR’, 1], [‘RW’,
+1]])</li>
+<li><em>“Run.”</em> <strong>Pilot DC 12</strong>: pass,
+<strong>boat-clear</strong>; miss, <strong>boat-chased</strong>.</li>
+</ul>
+<h4 id="boat-lied">boat-lied</h4>
+<blockquote>
+<p>Two of the three break off. The red hull with no transponder stays,
+matching your course out to the edge of the system, and drops into the
+Long without a word.</p>
+</blockquote>
+<ul>
+<li><em>“On.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="boat-caught">boat-caught</h4>
+<blockquote>
+<p>All three log your transponder, and none of them says another word.
+In the Tail that is an answer too: they will know the Marigold the next
+time they see her.</p>
+</blockquote>
+<ul>
+<li><em>“On.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="boat-clear">boat-clear</h4>
+<blockquote>
+<p>The drive is ready and you are gone before any of them can match
+you.</p>
+</blockquote>
+<ul>
+<li><em>“On.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="boat-chased">boat-chased</h4>
+<blockquote>
+<p>The Varn picket is faster off the mark than you hoped.</p>
+</blockquote>
+<ul>
+<li><em>“Battle stations.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h2 id="act-ii.-the-marigolds-week-days-60-to-about-290">Act II. The
+Marigold’s week (days 60 to about 290)</h2>
+<p>The survivor and who won; the four patrons who want the Marigold for
+different reasons; Purser Lorne; the old lien; the Orrery’s chart;
+Lastlight; the chart room; and the midpoint, <strong>the second
+arrival</strong>, when an Unpaid warship comes out of the Long at
+Anchorhold.</p>
+<h3 id="who-won">Who Won</h3>
+<p><em>When it plays:</em> it plays at a port with a doctor (a hub, Pale
+or Kindling) with the survivor aboard, or anywhere once her berth’s
+thirty days run out.</p>
+<h4 id="won-1">won-1</h4>
+<blockquote>
+<p>The berth opens the way berths do, all at once, with a sound like a
+breath let out after a very long time. Lieutenant Ada Corwen sits up too
+fast, coughs, and reaches for a sidearm she is not wearing. Then she
+sees you, and the hold, and the bird-class rivets, and she goes very
+still. She is a professional. She makes her report first, in order, the
+way she was taught: name, rank, ship, the breach, the boats. Then she
+asks the only question she has. “Who won?”</p>
+<p>Marigold&gt; Lieutenant. The log has your ship. The log does not have
+who won.</p>
+</blockquote>
+<ul>
+<li><em>“Nobody. Nobody won.”</em> Go to <strong>won-2</strong>.</li>
+<li><em>“What year do you think it is?”</em> Go to
+<strong>won-2</strong>.</li>
+<li><em>“Give her a minute, and a coffee.”</em> Go to
+<strong>won-2</strong>.</li>
+</ul>
+<h4 id="won-2">won-2</h4>
+<blockquote>
+<p>You tell her as gently as you can, which is not very. The two fleets
+went Long for the battle that would end the war, and they never came
+out, and the war ended anyway because there was nobody left to fight it.
+The Charter is a remnant with six ships. Halden is free. The Varn have
+her fleet’s old fortress. Everyone she knew is forty-one years older, or
+dead. She listens to all of it without moving. When you finish she says,
+“Seven days. I was under for seven days.”</p>
+<p>Marigold&gt; The log has seven days for you, Lieutenant. The log has
+forty-one years for everyone else.</p>
+</blockquote>
+<ul>
+<li><em>“I know. I am sorry.”</em> Go to <strong>won-3</strong>.</li>
+<li><em>“There are more of you. The lights over the Shoal.”</em> Go to
+<strong>won-3</strong>.</li>
+</ul>
+<h4 id="won-3">won-3</h4>
+<blockquote>
+<p>Lieutenant Ada Corwen asks to see your chart, and you show her. She
+finds Anchorhold, and Hollowell, and the Shoal, which on her old charts
+was a staging point and is now a field of wrecks. She asks about the
+Charter Remnant, and you tell her. She asks about the Trust, and you
+tell her about the paper on your ship. “Then I am salvage,” she says.
+“And my back pay is forty-one years of interest on somebody’s books.”
+She almost laughs. “Who gets told I am here, Captain?”</p>
+<p>Marigold&gt; The log has her as cargo, one lot. The log has her as
+crew, if the Captain signs her.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>won-4</strong>.</li>
+</ul>
+<h4 id="won-4">won-4</h4>
+<blockquote>
+<p>There is no way to keep her secret for long, and you both know it.
+Every faction heard the call. Somebody has to be told first, and whoever
+it is will take it from there. She leaves the choice to you, which is a
+soldier’s courtesy and also a test. “Choose well,” she says. “I would
+rather not be salvaged twice.”</p>
+</blockquote>
+<ul>
+<li><em>“The Charter Remnant, at Anchorhold. She is theirs.”</em> Go to
+<strong>won-5</strong>. (standing [‘CH’, 2])</li>
+<li><em>“The Sarai Directorate, at Vellum. They will know what to
+ask.”</em> Go to <strong>won-5</strong>. (standing [‘SA’, 2])</li>
+<li><em>“The Trust. Let them try to repossess a lieutenant.”</em> Go to
+<strong>won-5</strong>.</li>
+<li><em>“Nobody. She signs on as crew, and you keep the uniform in a
+locker.”</em> Go to <strong>won-5</strong>.</li>
+</ul>
+<h4 id="won-5">won-5</h4>
+<blockquote>
+<p><em>(only if: flag told-remnant)</em> At Anchorhold six old men in
+Charter blue come down to the berth and salute her before they say a
+word. She salutes back. Then she walks away between them without looking
+round.</p>
+<p><em>(only if: flag told-sarai)</em> At Vellum two quiet women in good
+coats take her up the long stair, and she looks back at you once from
+the top.</p>
+<p><em>(only if: flag told-trust)</em> At the Trust’s counter a clerk
+enters her in a ledger as an asset recovered, and she signs it, and asks
+for a receipt.</p>
+<p><em>(only if: flag told-nobody)</em> She folds the uniform with the
+bars on top, puts it in a locker, and takes the night watch.</p>
+<p>Marigold&gt; The log has the Lieutenant. The log will keep her.</p>
+</blockquote>
+<ul>
+<li><em>“On.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h3 id="the-four-patrons-act-ii">The Four Patrons (Act II)</h3>
+<p><em>When it plays:</em> it plays: game.</p>
+<h4 id="v1">v1</h4>
+<blockquote>
+<p>The Varn officer has a commission on good paper and a soldier’s way
+of not wasting your time. “Redoubt,” she says. “The old Charter
+fortress. We took it, we never finished it. Something in its yard has
+started answering on a band nobody uses. We want a civilian hull to go
+and listen, because a Varn hull would be shot at, and you would only be
+asked questions.” She slides the paper across. “Six weeks. Salvage at
+half. Bring us what is answering.”</p>
+<p>Marigold&gt; The log has the band. It is the old fleet band,
+Captain.</p>
+</blockquote>
+<ul>
+<li><em>“Sign.”</em> Go to <strong>end</strong>.</li>
+<li>(only if: noflag pat-v1-asked) <em>“What will you do with her?”</em>
+Go to <strong>v1</strong>.</li>
+<li><em>“Walk away.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="s1">s1</h4>
+<blockquote>
+<p>Two quiet women in good coats meet you at the berth, as if you had an
+appointment. In a reading room under Vellum they show you a single page
+from an archive nobody is supposed to have: the evacuation order for
+Sorrow, forty-one years old, signed by an admiral of the Home Fleet.
+“Sorrow was their staging world,” says the elder. “It was emptied so
+nobody would be there to count the ships going Long. We have kept the
+lane closed since. Now we would like somebody to go and count what is
+still there.”</p>
+</blockquote>
+<ul>
+<li><em>“Why us?”</em> Go to <strong>end</strong>.</li>
+<li><em>“Decline politely.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="t1">t1</h4>
+<blockquote>
+<p>The clerk behind the brass door has your paper open and a second file
+beside it, very thick. “The Trust holds the paper on both fleets,” he
+says, pleasantly, “as it holds the paper on your ship. Every hull that
+comes out of the Long is an asset in default with forty-one years of
+interest on her. We do not want them fought. We do not want them
+welcomed. We want them recovered.” He taps your file. “Do recovery work
+for us, and we will refinance yours. Half the rate. Think about it.”</p>
+<p>Marigold&gt; The log has the rate. The log has the paper on the
+Marigold. The log does not have who holds the paper on the fleet she
+came out with.</p>
+</blockquote>
+<ul>
+<li><em>“How do you repossess a warship?”</em> Go to
+<strong>end</strong>.</li>
+<li><em>“No.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="w1">w1</h4>
+<blockquote>
+<p>Commander Edwin Tresham wears Wake red over a uniform you have only
+seen once before, on a lieutenant asleep on ice. He is perhaps fifty. “I
+came out alone, nineteen years ago,” he says. “Seven days after the war,
+by my clock. The Wake found me before anybody else did. They were kind,
+in their way. Now I am one of them.” He drinks. “I know what the Long is
+like from inside, Captain, and what is coming out of it next. I will
+tell you. It will cost you.”</p>
+<p>Marigold&gt; The log has his uniform. Home Fleet, commander’s lace.
+The log has him as nineteen years in the Tail and seven days older than
+the war.</p>
+</blockquote>
+<ul>
+<li><em>“What is the price?”</em> Go to <strong>end</strong>.</li>
+<li>(only if: noflag pat-w1-asked) <em>“Why would the Wake give away a
+truth?”</em> Go to <strong>w1</strong>.</li>
+<li><em>“Leave him to his drink.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="v2">v2</h4>
+<blockquote>
+<p>Redoubt is a Charter fortress the Varn took and never finished
+mending: a ring of gun towers round a moon, half of them dark, and
+inside the ring a yard full of cradles. Most hold Varn hulls under
+repair. One, at the far end, under tarpaulins the size of fields, holds
+something longer than anything in the Varn fleet. Your comms board
+lights on band seven the moment you are inside the ring, very faintly,
+the same three words over and over.</p>
+<p>Marigold&gt; The log has the call sign: the Forbearance, Home Fleet,
+a cruiser. The log has the words: “Awaiting orders. Awaiting
+orders.”</p>
+</blockquote>
+<ul>
+<li><em>“Answer on band seven.”</em> Go to <strong>v3</strong>.</li>
+<li><em>“Report it to the officer, as the commission says.”</em> Go to
+<strong>v3</strong>.</li>
+</ul>
+<h4 id="v3">v3</h4>
+<blockquote>
+<p>The cruiser’s crew are on ice, all of them, three hundred berths in
+rows, their captain’s among them. The ship has been running alone for
+eleven years, since she came out of the Long into Varn space and was
+towed here. Her computer has been asking for orders on band seven every
+hour since. The Varn have been repairing her around her sleeping crew,
+quietly, to make her theirs.</p>
+<p>Marigold&gt; The log has three hundred berths. The log has them
+sound. The log has their orders as “await orders”, Captain, from the
+second day.</p>
+</blockquote>
+<ul>
+<li><em>“Then they are still Home Fleet.”</em> Go to
+<strong>v4</strong>.</li>
+<li><em>“Then the Varn have a cruiser.”</em> Go to
+<strong>v4</strong>.</li>
+</ul>
+<h4 id="v4">v4</h4>
+<blockquote>
+<p>The officer finds you on the cruiser’s bridge. She does not draw a
+weapon. “Six weeks, salvage at half, as agreed,” she says. “Half of a
+cruiser is a great deal of money. Your paper, gone, with change. Or you
+can tell me she is not salvage. She is a ship with a crew on ice and
+orders from a war that ended. Then I will tell my superiors that the
+civilian hull was sentimental, and you will leave the ring, and the Varn
+will wake her crew our own way.”</p>
+</blockquote>
+<ul>
+<li><em>“Take the half.”</em> Go to <strong>end</strong>. (standing
+[‘VA’, 3])</li>
+<li><em>“She is not salvage.”</em> Go to <strong>end</strong>. (standing
+[‘VA’, -2])</li>
+<li><em>“Wake her captain first. Let her choose. (Medic, hard: the thaw
+is delicate)”</em> <strong>Medic DC 14</strong>: pass,
+<strong>v4-woke</strong>; miss, <strong>v4-under</strong>.</li>
+</ul>
+<h4 id="v4-woke">v4-woke</h4>
+<blockquote>
+<p>The captain wakes, hears the year, and asks for one hour alone. Then
+she gives her ship to nobody: “We await orders.”</p>
+</blockquote>
+<ul>
+<li><em>“Leave her to her orders.”</em> Go to <strong>end</strong>.
+(standing [‘VA’, -1])</li>
+</ul>
+<h4 id="v4-under">v4-under</h4>
+<blockquote>
+<p>She stays under. The berth hums back to its long cold. The choice is
+still yours.</p>
+</blockquote>
+<ul>
+<li><em>“Take the half.”</em> Go to <strong>end</strong>. (standing
+[‘VA’, 3])</li>
+<li><em>“She is not salvage.”</em> Go to <strong>end</strong>. (standing
+[‘VA’, -2])</li>
+</ul>
+<h4 id="s2">s2</h4>
+<blockquote>
+<p>The lane to Sorrow opens for your transponder and for nobody else’s.
+The world below is green and empty: a staging world, emptied in a week
+forty-one years ago and never filled again. The fields have gone to
+forest. The fleet’s landing grounds are meadows with lines in them,
+where the hulls stood. In the old harbourmaster’s office the forms are
+still on the desk, half filled in, under a fine grey dust. The last one
+is a list of ship names, and beside each, a number.</p>
+<p>Marigold&gt; The log has the list. The log has two hundred and forty
+hulls on it. The log has the Marigold on it, Captain, on the last
+line.</p>
+</blockquote>
+<ul>
+<li><em>“Copy the list.”</em> Go to <strong>end</strong>.</li>
+<li><em>“Read the last line again.”</em> Go to
+<strong>end</strong>.</li>
+</ul>
+<h4 id="s3">s3</h4>
+<blockquote>
+<p><em>(only if: flag sorrow-roll)</em> The elder meets you in the
+reading room again, and takes the copied roll without a word, and goes
+away with it for a long time. When she comes back she has a second list,
+longer, in a newer hand: the families. Every hand in both fleets, where
+their people lived the day the fleets went Long, and where the
+Directorate has since followed them. “We kept track,” she says. “We keep
+track of everything. We never knew what for.” She looks at your
+manifest. “Now I think I do.”</p>
+<p><em>(only if: noflag sorrow-roll)</em> The elder meets you in the
+reading room again. She has brought the roll itself this time, the one
+you read only to its last line, and she reads it down the whole length
+of the table without a word, and goes away with it for a long time. When
+she comes back she has a second list, longer, in a newer hand: the
+families. Every hand in both fleets, where their people lived the day
+the fleets went Long, and where the Directorate has since followed them.
+“We kept track,” she says. “We keep track of everything. We never knew
+what for.” She looks at your manifest. “Now I think I do.”</p>
+<p>Marigold&gt; The log has the mail lot. The log has it sealed, by
+address.</p>
+</blockquote>
+<ul>
+<li><em>“Then we deliver them.”</em> Go to <strong>end</strong>.</li>
+<li><em>“Why would the Directorate help?”</em> Go to
+<strong>end</strong>.</li>
+</ul>
+<h4 id="s4-first">s4-first</h4>
+<blockquote>
+<p>A house on Kettle with a grain tower behind it. An old woman opens
+the door and looks at the envelope in your hand, at the Home Fleet
+stamp, at the date. She sits down on the step. She reads it twice. “He
+wrote that he was sorry about the fence,” she says. “He broke my fence.
+I was nine.”</p>
+</blockquote>
+<ul>
+<li><em>“On to the next address.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="s4-last">s4-last</h4>
+<blockquote>
+<p>The last letter goes to a granddaughter on Tidewater, who reads it
+aloud to her children on the stilts while you wait for the receipt.</p>
+<p>Marigold&gt; The log has the mail lot: delivered, every sack, every
+address. The log has the standing order complete.</p>
+</blockquote>
+<ul>
+<li><em>“Sign the last receipt.”</em> Go to <strong>end</strong>.
+(standing [[‘SA’, 3], [‘CH’, 2]])</li>
+</ul>
+<h4 id="t2">t2</h4>
+<blockquote>
+<p>The paperwork is in a leather case with the Trust’s mark on it, and
+it weighs more than it should. The first hull is a Home Fleet tender,
+came out nine years ago, crewed by twelve old men who have been fishing
+off a moon in the Lowlane ever since, and calling the tender home. You
+find them mending nets on her hull. They watch you come with the case in
+your hand. They know what a case means. They had them in the war.</p>
+<p>Marigold&gt; The log has the notice: asset in default, forty-one
+years’ interest. The log has the Trust’s refinancing on our paper, half
+the rate, on delivery of the notice.</p>
+</blockquote>
+<ul>
+<li><em>“Serve it.”</em> Go to <strong>end</strong>.</li>
+<li>(only if: noflag trust-talked) <em>“Talk to them first.”</em> Go to
+<strong>t2</strong>.</li>
+<li>(only if: flag trust-talked) <em>“Tear up the notice.”</em> Go to
+<strong>end</strong>.</li>
+</ul>
+<h4 id="t3">t3</h4>
+<blockquote>
+<p>The second hull is a Home Fleet escort, and her captain is not old
+and does not fish. She meets you on her own ramp with her crew behind
+her, and her guns run out over your ship, and she lets you read the
+notice aloud from start to finish before she says a word. “Forty-one
+years,” she says. “The Trust paid our wages for one week before we went
+Long. You will tell them we will pay them the week back, with interest.
+And then you will leave.”</p>
+<p>Marigold&gt; The log has her guns on us, Captain. The log has the
+notice served when it is read aloud. It has been read aloud.</p>
+</blockquote>
+<ul>
+<li><em>“Leave, notice served.”</em> Go to <strong>end</strong>.</li>
+<li><em>“Keep the notice. I was never here.”</em> Go to
+<strong>end</strong>.</li>
+</ul>
+<h4 id="t4">t4</h4>
+<blockquote>
+<p><em>(only if: flag served-2)</em> Back at the brass door, the clerk
+has your file and a new page in it. “Two served,” he says. “The board is
+pleased, or the board is thoughtful. Either way, the board has a larger
+offer. When the main body comes out, the Trust will need a hull that
+both fleets can hear, to read them the paper. Yours. Read it to them,
+and the paper on your ship is forgiven, entire.” He turns the page round
+for you to sign.</p>
+<p><em>(only if: noflag served-2)</em> Back at the brass door, the clerk
+has your file and a new page in it. “Not all served,” he says, as it is.
+“The board is pleased, or the board is thoughtful. Either way, the board
+has a larger offer. When the main body comes out, the Trust will need a
+hull that both fleets can hear, to read them the paper. Yours. Read it
+to them, and the paper on your ship is forgiven, entire.” He turns the
+page round for you to sign.</p>
+<p>Marigold&gt; The log has the offer: the paper on the Marigold
+forgiven, entire. The log has the price: the fleets’ paper, read aloud,
+by us.</p>
+</blockquote>
+<ul>
+<li><em>“Sign.”</em> Go to <strong>end</strong>.</li>
+<li><em>“No.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="w2">w2</h4>
+<blockquote>
+<p>Blacktide is a dead star and a live fleet: two hundred hulls moored
+in a ring round a cinder, lit by their own running lights and nothing
+else. Every one flies red. The berth fee is a tax, and the tax is
+collected by a girl with a slate who says “Welcome to the Wake” as if
+she means it. Tresham meets you at the lock in his red coat over his old
+lace. “You came,” he says. “Most captains come once, to look. Walk with
+me.”</p>
+<p>Marigold&gt; The log has two hundred and eleven hulls in the ring.
+The log has nine of them in Home Fleet paint, under the red.</p>
+</blockquote>
+<ul>
+<li><em>“Walk with him.”</em> Go to <strong>w3</strong>.</li>
+<li><em>“Nine of them are yours. Home Fleet.”</em> Go to
+<strong>w3</strong>.</li>
+</ul>
+<h4 id="w3">w3</h4>
+<blockquote>
+<p>He takes you to the bridge of the oldest hull in the ring, a Home
+Fleet escort with her guns still run out. “Seven days,” he says. “That
+is what it is, from inside. Seven days at battle stations, waiting for
+the order. On the second day the admiral had us write home. On the
+seventh we came out, alone, twenty-two years late, into a system full of
+strangers in red, who fed us.” He touches the rail. “They did not ask
+what we owed. That is why I stayed.”</p>
+</blockquote>
+<ul>
+<li><em>“What is coming next?”</em> Go to <strong>end</strong>.</li>
+<li><em>“Why does the Wake want the mail?”</em> Go to
+<strong>end</strong>.</li>
+</ul>
+<h4 id="w4">w4</h4>
+<blockquote>
+<p>“The sacks,” says Tresham. “Your forward hold. Every Home Fleet
+letter of the second day. Give them to the Wake and I will give you the
+date, the place, the order of the fleets as they come out, and the codes
+to speak to them. Everything the Wake knows. No captain in the Tail will
+know more than you.” He does not hurry you. “Or keep them. Carry them to
+the end. I would understand. I was a mail officer once, before the war
+made me something else.”</p>
+<p>Marigold&gt; The log has the mail lot as ship’s stores. The log has
+it sealed. The log does not have it ours to give, Captain. The log has
+it ours to carry.</p>
+</blockquote>
+<ul>
+<li><em>“Give him the sacks.”</em> Go to <strong>w5</strong>. (standing
+[‘RW’, 3])</li>
+<li><em>“No. They go to the people they were written to.”</em> Go to
+<strong>w5</strong>. (standing [‘RW’, -1])</li>
+<li><em>“Open one. Yours. Read it here, and keep it.” (Persuade,
+hard)</em> <strong>Persuade DC 14</strong>: pass,
+<strong>w4-read</strong>; miss, <strong>w4-sealed</strong>.</li>
+</ul>
+<h4 id="w4-read">w4-read</h4>
+<blockquote>
+<p>The ship breaks the seal on one sack for the first time in forty
+years, at his word and yours. He finds his mother’s letter and reads it
+at the rail. Then he tells you the date anyway.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>w5</strong>. (standing [‘RW’,
+2])</li>
+</ul>
+<h4 id="w4-sealed">w4-sealed</h4>
+<blockquote>
+<p>“One is all of them,” he says. “That is how seals work.”</p>
+</blockquote>
+<ul>
+<li><em>“Give him the sacks.”</em> Go to <strong>w5</strong>. (standing
+[‘RW’, 3])</li>
+<li><em>“No. They go to the people they were written to.”</em> Go to
+<strong>w5</strong>. (standing [‘RW’, -1])</li>
+</ul>
+<h4 id="w5">w5</h4>
+<blockquote>
+<p>He walks you back to the lock. At the door he stops. “When they come
+out,” he says, “the Wake will be there. Not to fight them. To feed them,
+the way we were fed. If you are there too, with your ship that can talk
+to them, tell them about us before the Charter does. Tell them somebody
+met us kindly.” He holds out his hand. In it is a red ribbon, the kind
+the Wake ties on a hull it vouches for.</p>
+<p>Marigold&gt; The log has the ribbon. The log has a Wake hull’s
+welcome at Blacktide and Scuttle while we fly it.</p>
+</blockquote>
+<ul>
+<li><em>“Tie the ribbon on.”</em> Go to <strong>end</strong>.</li>
+<li><em>“Take it, and keep it in the locker.”</em> Go to
+<strong>end</strong>.</li>
+</ul>
+<h3 id="purser-lorne">Purser Lorne</h3>
+<h4 id="lorne-1">lorne-1</h4>
+<blockquote>
+<p>The chandler’s sells rope and paint and nothing anybody needs any
+more, and over it, up a stair that leans, there is one room with a bed
+and a stove and a man of ninety in a Home Fleet cardigan with the elbows
+out. Purser Lorne does not get up. He looks at you, and at the bottle in
+your hand if you brought one, and at the Marigold’s name on your
+pass.</p>
+<p>“The Marigold,” he says. “Sit down. I know that name. I kept her
+pay.”</p>
+</blockquote>
+<ul>
+<li><em>“Somebody corrected her charts by hand. A mate, forty-one years
+ago.”</em> Go to <strong>lorne-2</strong>.</li>
+<li>(only if: flag creation-lorne-contact) <em>“I came about pay.”</em>
+Go to <strong>lorne-2</strong>.</li>
+</ul>
+<h4 id="lorne-2">lorne-2</h4>
+<blockquote>
+<p>He is quiet a long time. The stove ticks.</p>
+<p>“He was a mate on a Home Fleet packet when I was a purser on another.
+We drank in the same places. He drew charts in the margins of
+everything: menus, pay slips, the backs of letters. He said the
+Charter’s charts were wrong past the Tail and he could prove it. Nobody
+listened. Pursers listen. It is the job.”</p>
+<p>“He shipped out forty-one years ago on a Home Fleet hull with a crew
+of nine and a sealed order. She never came back. I kept her book open. I
+still do. You do not keep a book open for the dead.”</p>
+<p>He looks at you, and it is a long look.</p>
+<p>“His name is in my book. I will not say it to you in this room. Names
+have ears out here. But I will tell you this, Captain, because you are
+the first person in forty-one years to ask about the charts and not the
+pay: listen for her. Not on the news. On the old bands. A Home Fleet
+call sign, where no Home Fleet ship has any business being.”</p>
+</blockquote>
+<ul>
+<li><em>“Why would a lost ship still be calling?”</em> Go to
+<strong>end</strong>.</li>
+<li><em>“Thank you. I will listen.”</em> Go to
+<strong>end</strong>.</li>
+</ul>
+<h3 id="the-old-lien">The Old Lien</h3>
+<p><em>When it plays:</em> it plays at a hub (a Trust office) on day 84
+or later, once, with quirk q20 or flag old-lien-known; scene 4 at
+Anchorhold whenever the ship next berths there with lien-to-charter.</p>
+<h4 id="lien-1">lien-1</h4>
+<blockquote>
+<p>There is a letter waiting at the berth, on the Trust’s good paper,
+and it does not say what it wants. The Trust’s office is a brass door
+and a long counter, and the clerk behind it has your file open already.
+“A small matter,” he says. “Our auditors found a claim on your ship. It
+is older than ours. It was never entered on our books, which should not
+be possible.” He turns the file round so you can read it. “The Trust
+would like to know if you knew.”</p>
+<p><em>(only if: flag old-lien-known)</em> Marigold&gt; The log has this
+claim. I told the Captain on the day of the first payment.</p>
+<p><em>(only if: noflag old-lien-known)</em> Marigold&gt; The log has
+this claim. The log has had it since before you signed.</p>
+</blockquote>
+<ul>
+<li><em>“I knew. She told me.”</em> Go to <strong>lien-2</strong>.</li>
+<li>(only if: flag old-lien-known) <em>“What claim?”</em> Go to
+<strong>lien-2</strong>.</li>
+<li>(only if: noflag old-lien-known) <em>“What claim?”</em> Go to
+<strong>lien-2</strong>.</li>
+<li><em>“Whatever it is, it is older than me. Show me.”</em> Go to
+<strong>lien-2</strong>.</li>
+</ul>
+<h4 id="lien-2">lien-2</h4>
+<blockquote>
+<p>The claim is one sheet, gone brown at the edges. It is a requisition,
+in the Charter’s old hand, forty-one years old. Mail packet, Home Fleet,
+the ship’s own registry number. Status: on active service. Crew: on
+passage. Pay: accruing. The clerk taps the last word with his pen.
+“Accruing,” he says. “Forty-one years of it, to a crew who are not
+aboard. The Trust holds the paper on your ship. Somebody else, it seems,
+holds the ship. We would like to know who that is.”</p>
+</blockquote>
+<ul>
+<li><em>“Let the Trust deal with it. I pay you, not them.”</em> Go to
+<strong>end</strong>. (standing [‘TR’, 1])</li>
+<li><em>“I will take a copy to the Charter.”</em> Go to
+<strong>end</strong>.</li>
+<li><em>“I am going to ask my ship.”</em> Go to
+<strong>lien-3</strong>.</li>
+</ul>
+<h4 id="lien-3">lien-3</h4>
+<blockquote>
+<p>Back aboard, you read the requisition aloud on the bridge, all of it,
+the date last. For a while the ship says nothing. The lights stay as
+they are. The vents keep on breathing.</p>
+<p>Marigold&gt; The log has this commission. It is mine. Status, on
+passage.</p>
+<p>Marigold&gt; The log has the passage as seven days. The log has the
+date the passage began.</p>
+<p>Marigold&gt; The log does not have the years in between. I have
+checked the date twice, Captain. I would like to check it a third time,
+if that is all right.</p>
+</blockquote>
+<ul>
+<li><em>“Take as long as you need.”</em> Go to
+<strong>end</strong>.</li>
+<li><em>“How long was the passage, Marigold?”</em> Go to
+<strong>end</strong>.</li>
+<li><em>“Then we take it to the Charter.”</em> Go to
+<strong>end</strong>.</li>
+</ul>
+<h4 id="lien-4">lien-4</h4>
+<blockquote>
+<p>The Charter Remnant keeps an office at Anchorhold behind the customs
+house: one officer, one stamp, a great many drawers. The officer reads
+the copy, then reads it again, and then very carefully puts it face down
+on the desk. “Where did you get this hull?” she asks. You tell her. She
+is quiet for a while. “On passage means she has not arrived,” she says
+at last. “A ship that has not arrived is still at sea, and still ours.
+That is the law. Nobody has used it in forty years.”</p>
+</blockquote>
+<ul>
+<li><em>“She is mine, and mostly paid for.”</em> Go to
+<strong>end</strong>. (standing [‘CH’, -1])</li>
+<li><em>“What would the Charter want with her?”</em> Go to
+<strong>end</strong>.</li>
+<li><em>“Forget I came.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h3 id="the-orrerys-chart">The Orrery’s Chart</h3>
+<p><em>When it plays:</em> it plays at Orrery (S37), day 84+, once the
+survivor is known.</p>
+<h4 id="orrery-1">orrery-1</h4>
+<blockquote>
+<p>The Orrery was built to watch the whole sector at once, and once it
+had a staff of four hundred. Now it has eleven, and a dome the size of a
+hangar with one working telescope, and a gift shop. The chart they sell
+is the only accurate one in the Tail: every system, every reach, every
+lane, updated monthly from the dome. A copy is twelve hundred marks. The
+woman at the counter is also the astronomer. She has ink on her cuffs
+and has not slept.</p>
+</blockquote>
+<ul>
+<li>(only if: marks 1200) <em>“Buy a copy. (1,200 mk)”</em> Go to
+<strong>orrery-2</strong>.</li>
+<li><em>“Why does it change monthly? Stars do not move.”</em> Go to
+<strong>orrery-2</strong>.</li>
+</ul>
+<h4 id="orrery-2">orrery-2</h4>
+<blockquote>
+<p>She takes you up into the dome without being asked, the way people do
+who have been waiting for someone to ask. The one telescope is pointed
+at the Shoal. She puts up the old plates beside the new: forty years of
+the same patch of sky, the field of wrecks from the war nobody won. On
+the old plates it is a cloud of small lights. On every plate after it,
+there are more. “It grows,” she says. “We stopped printing it on the
+gift shop chart. People asked.”</p>
+<p>Marigold&gt; The log has the Shoal at thirty-one ships of the line on
+the Charter’s last chart. The Orrery’s count is larger.</p>
+</blockquote>
+<ul>
+<li><em>“How many now?”</em> Go to <strong>orrery-3</strong>.</li>
+<li><em>“Who else knows?”</em> Go to <strong>orrery-3</strong>.</li>
+</ul>
+<h4 id="orrery-3">orrery-3</h4>
+<blockquote>
+<p>She has drawn it on a slate in chalk, because the Orrery cannot
+afford paper for anything it might rub out. One new light a year, at
+first. Then two. Then one a season. Then one a month. The arrivals are
+coming closer together, and the gaps are shrinking the way gaps shrink
+when the end of a long line is coming through a narrow door. She draws
+the line on to where it meets the bottom of the slate. “There,” she
+says. “That is when the rest come out. All of them.”</p>
+<p>Marigold&gt; The log has the date. Day 300, counting from the
+Captain’s first.</p>
+</blockquote>
+<ul>
+<li><em>“What happens then?”</em> Go to <strong>orrery-4</strong>.</li>
+<li><em>“Copy the slate.”</em> Go to <strong>orrery-4</strong>.</li>
+</ul>
+<h4 id="orrery-4">orrery-4</h4>
+<blockquote>
+<p>On the way down she tells you the rest. She sent the curve to the
+Remnant at Anchorhold two years ago, and they sent back a letter
+thanking her for her diligence. She sent it to the Trust and they
+offered to buy the telescope. She has not sent it to anyone since. “You
+came in with a lifeboat,” she says. “Everybody knows. So you are already
+in it. I thought somebody in it should have the date.”</p>
+<p>Marigold&gt; The log has the date, Captain. The log will keep it.</p>
+</blockquote>
+<ul>
+<li><em>“Thank her.”</em> Go to <strong>end</strong>.</li>
+<li><em>“Offer to carry her curve to someone who will listen.”</em> Go
+to <strong>end</strong>.</li>
+</ul>
+<h3 id="lastlight">Lastlight</h3>
+<p><em>When it plays:</em> it plays at Lastlight (S39), day 84+,
+once.</p>
+<h4 id="ll-1">ll-1</h4>
+<blockquote>
+<p>Lastlight is a rock with a beacon on it and nothing past it but the
+dark. The beacon is the old Charter kind, a tower of antennae as tall as
+a mast, and it has been on for nine years without a relief. Its keeper
+meets you at the lock himself, because there is nobody else to do it.
+Warrant Officer Edmund Pryce is past sixty, neat as a parade, his
+Charter blue mended at both elbows. He has laid out two cups. He was
+expecting someone, eventually.</p>
+</blockquote>
+<ul>
+<li><em>“We were told you had not been relieved.”</em> Go to
+<strong>ll-2</strong>.</li>
+<li><em>“Accept the cup.”</em> Go to <strong>ll-2</strong>.</li>
+</ul>
+<h4 id="ll-2">ll-2</h4>
+<blockquote>
+<p><em>(only if: flag letter-to-lastlight)</em> You hand him the
+astronomer’s sealed copy. He reads it once and sets it down. “She drew
+the curve,” he says. “I only counted.”</p>
+<p>He takes you up into the beacon. “Everybody thinks it guides ships
+out,” he says. “To the edge, and back. It does not. It listens. It was
+built to hear one thing: a ship coming in from the Long on fleet codes.
+It has heard two hundred and six of them, counting the boats. Thirty-one
+of them were ships of the line, and we have seen nine. I write each one
+down.”</p>
+<p><em>(only if: flag boat-found)</em> Marigold&gt; The log has the
+beacon’s band. It is the band of the call the Captain answered.</p>
+</blockquote>
+<ul>
+<li><em>“Who did you tell?”</em> Go to <strong>ll-3</strong>.</li>
+<li><em>“Two hundred and six. Where are they?”</em> Go to
+<strong>ll-3</strong>.</li>
+</ul>
+<h4 id="ll-3">ll-3</h4>
+<blockquote>
+<p>“I told my relief,” he says. “Nine years ago. He came out on the
+Remnant’s cutter to take the station, and I showed him the book, and he
+read it all, and the next morning he went back on the same cutter and I
+have not been relieved since.” He turns a page of the book: neat
+columns, a date and a time and a hull number for every one. “I
+understood the order. Nobody comes here who could be told. So I have
+counted, and I have waited for somebody to come who already knew.”</p>
+</blockquote>
+<ul>
+<li>(only if: flag told-nobody) <em>“We know. We found one of
+them.”</em> Go to <strong>ll-4</strong>.</li>
+<li><em>“Then give us the book.”</em> Go to <strong>ll-4</strong>.</li>
+</ul>
+<h4 id="ll-4">ll-4</h4>
+<blockquote>
+<p>Warrant Officer Edmund Pryce closes the book and puts both hands flat
+on it, the way a man does with a thing he has kept a long time. “If I
+give you this, there is no secret,” he says. “Every arrival, every hull,
+every number, nine years of it. The Remnant will say I broke my oath.
+They will be right.” He waits. “Or you can leave it, and come back for
+it, and I will keep counting.”</p>
+<p>Marigold&gt; The log has the book, if the Captain takes it. The log
+does not have a relief for this station.</p>
+</blockquote>
+<ul>
+<li><em>“Take the book.”</em> Go to <strong>end</strong>. (standing
+[‘CH’, -2])</li>
+<li><em>“Leave it with him.”</em> Go to <strong>end</strong>.</li>
+<li>(only if: noflag keeper-offered-passage) <em>“Offer him passage
+home.”</em> Go to <strong>ll-4</strong>.</li>
+</ul>
+<h3 id="the-chart-room">The Chart Room</h3>
+<h4 id="cr-1">cr-1</h4>
+<blockquote>
+<p>The chart room is cold on purpose. A clerk in fingerless gloves
+unrolls the Tail for you on a table as long as the Marigold’s hold, and
+puts a weight on each corner.</p>
+<p>Marigold&gt; The log has this chart. The log has had it for years.
+Somebody copied it into me by hand, a line at a time.</p>
+<p>The clerk looks at the grille, and then at you. “Then you do not need
+to buy it,” she says. “You need to ask who did the copying. We keep a
+book of everyone who ever bought this chart. It is short.”</p>
+</blockquote>
+<ul>
+<li>(only if: marks 500) <em>“Read the book. (500 mk)”</em> Go to
+<strong>cr-read</strong>.</li>
+<li><em>“Leave it.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="cr-read">cr-read</h4>
+<blockquote>
+<p>One name, forty-one years ago, in a square small hand. A mail
+packet’s mate. The ship’s own registry number beside it.</p>
+</blockquote>
+<ul>
+<li><em>“Go on.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h3 id="the-second-arrival">The Second Arrival</h3>
+<p><em>When it plays:</em> it plays at Anchorhold, day 150+, with
+has-the-book or knows-the-date, or from day 200 regardless.</p>
+<h4 id="turn-1">turn-1</h4>
+<blockquote>
+<p>You are in the queue for Anchorhold’s dock with forty other hulls
+when the sky beside the station tears. Something comes out of the Long
+close in, far too close, the way no sane pilot would plot it: a cruiser
+in Home Fleet grey and white, her guns run out, her shields up, her
+running lights at battle stations. Every board in the queue lights at
+once. Every hand on every hull in the queue sees her. The Remnant’s six
+old ships, at their moorings, do not move at all.</p>
+<p>Marigold&gt; The log has her call sign. The Resolute, Home Fleet. The
+log has her as forty-one years late.</p>
+</blockquote>
+<ul>
+<li><em>“Hold your place and watch.”</em> Go to
+<strong>turn-2</strong>.</li>
+<li><em>“Get between her guns and the station.”</em> <strong>Pilot DC
+15</strong>: pass, <strong>turn-1b</strong>; miss,
+<strong>turn-1c</strong>.</li>
+<li><em>“Get out of the queue and run.”</em> Go to
+<strong>turn-5</strong>.</li>
+</ul>
+<h4 id="turn-2">turn-2</h4>
+<blockquote>
+<p>The Resolute hails the station on the old fleet band, a voice calm
+because it was trained to be: identify yourselves, state your fleet,
+stand by to be boarded. The station answers on the modern band, which
+she cannot hear. She hails again, a little less calm. Her guns track the
+nearest Remnant ship, which is older than her and in worse repair and
+flies the same flag, faded. On the docks, people have come out onto the
+gantries to look. Nobody in the Tail has seen a ship like her outside a
+museum.</p>
+</blockquote>
+<ul>
+<li>(only if: flag told-nobody) <em>“Lieutenant Ada Corwen is on your
+bridge. Let her answer.”</em> Go to <strong>turn-3a</strong>.</li>
+<li><em>“Answer on the old band yourself. The ship has it.”</em> Go to
+<strong>turn-3b</strong>.</li>
+<li><em>“Leave it to the Remnant.”</em> Go to
+<strong>turn-4</strong>.</li>
+</ul>
+<h4 id="turn-1b">turn-1b</h4>
+<blockquote>
+<p>You are where she can see you, and nobody else is.</p>
+</blockquote>
+<ul>
+<li><em>“Hold there.”</em> Go to <strong>turn-2</strong>.</li>
+</ul>
+<h4 id="turn-1c">turn-1c</h4>
+<blockquote>
+<p>You are too slow. The Resolute’s guns track past you to the station,
+and stay there. Your little ship is not in the sum at all.</p>
+</blockquote>
+<ul>
+<li><em>“On.”</em> Go to <strong>turn-2</strong>.</li>
+</ul>
+<h4 id="turn-5">turn-5</h4>
+<blockquote>
+<p>By the time you reach the bar it has a name for her, and by morning
+it has a name for all of them: the Unpaid. Prices move before you have
+finished your drink. The board behind the counter is wiped and
+rewritten, and every commission on it is about the Shoal. A Varn officer
+is buying drinks for anyone who has been there. A Wake captain in red is
+sitting very still in the corner, looking at you.</p>
+<p>(Near the Shoal, the exchange now pays more: provisions +20 percent,
+machinery +15, arms +25. “The Shoal is buying.”)</p>
+</blockquote>
+<ul>
+<li><em>“Go and sit with the Wake captain.”</em> Go to
+<strong>end</strong>.</li>
+<li><em>“Go back to the ship.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="turn-3a">turn-3a</h4>
+<blockquote>
+<p>She gives her name, rank and ship, the way she was taught, and the
+cruiser’s captain knows the name of her ship, and is silent a long
+moment. “The Constant was beside us,” he says. “Lieutenant, who
+won?”</p>
+<p>Marigold&gt; The log does not have the second day. The log has eleven
+sacks in the forward hold, Home Fleet seal, on the manifest as ship’s
+stores since before the Captain.</p>
+</blockquote>
+<ul>
+<li><em>“Nobody. Stand down, and come in, and we will tell you
+everything.”</em> <strong>Persuade DC 10</strong>: pass,
+<strong>turn-3t</strong>; miss, <strong>turn-3h</strong>.</li>
+<li><em>“The war is over. Your government does not exist. You are owed
+forty-one years.”</em> Go to <strong>turn-3s</strong>.</li>
+</ul>
+<h4 id="turn-3b">turn-3b</h4>
+<blockquote>
+<p>You give her old fleet name, and the cruiser’s comms officer says,
+“Fleet packet Marigold. You were with us on the second day. You have our
+mail.” Then: “Who won?”</p>
+<p>Marigold&gt; The log does not have the second day. The log has eleven
+sacks in the forward hold, Home Fleet seal, on the manifest as ship’s
+stores since before the Captain.</p>
+</blockquote>
+<ul>
+<li><em>“Nobody. Stand down, and come in, and we will tell you
+everything.”</em> <strong>Persuade DC 12</strong>: pass,
+<strong>turn-3t</strong>; miss, <strong>turn-3h</strong>.</li>
+<li><em>“The war is over. Your government does not exist. You are owed
+forty-one years.”</em> Go to <strong>turn-3s</strong>.</li>
+</ul>
+<h4 id="turn-4">turn-4</h4>
+<blockquote>
+<p>It is over in an hour, and it is not over at all. The Resolute sits
+off Anchorhold with her guns in and her crew at the rail, looking at a
+station their grandchildren built. The Remnant’s commodore sends a
+cutter across with a flag of truce and a doctor. The Trust’s office
+sends a clerk with a ledger. A Varn picket comes out of the Long in time
+to see the end of it. And forty hulls in the dock queue, and every hand
+on every gantry, have seen a ship from the war come out of the Long.</p>
+<p>Marigold&gt; The log has forty-one witnesses with transponders,
+Captain. The log has the queue.</p>
+</blockquote>
+<ul>
+<li><em>“Dock, and go to the bar.”</em> Go to
+<strong>turn-5</strong>.</li>
+</ul>
+<h4 id="turn-3t">turn-3t</h4>
+<blockquote>
+<p>She powers down her guns.</p>
+</blockquote>
+<ul>
+<li><em>“On.”</em> Go to <strong>turn-4</strong>.</li>
+</ul>
+<h4 id="turn-3h">turn-3h</h4>
+<blockquote>
+<p>She holds her guns, but does not fire.</p>
+</blockquote>
+<ul>
+<li><em>“On.”</em> Go to <strong>turn-4</strong>.</li>
+</ul>
+<h4 id="turn-3s">turn-3s</h4>
+<blockquote>
+<p>There is a very long silence on the old band. Then, very quietly, the
+cruiser’s guns go in.</p>
+</blockquote>
+<ul>
+<li><em>“On.”</em> Go to <strong>turn-4</strong>.</li>
+</ul>
+<h2 id="act-iii.-starfall-from-day-290">Act III. Starfall (from day
+290)</h2>
+<p>The fleets come home, and the Marigold carries the mail one more
+time. Four endings, each told from her bridge, and the epilogue
+cards.</p>
+<h3 id="starfall">Starfall</h3>
+<p><em>When it plays:</em> it plays at any port from day 290, once
+(game.</p>
+<h4 id="sf3-1">sf3-1</h4>
+<blockquote>
+<p>By day 290 there is only one destination on any board in the Tail.
+Every hull that can make two spans is going to the Shoal, and every hull
+that cannot is renting space on one that can. The Remnant’s six old
+ships are fuelling at Anchorhold for the first time in nine years. The
+Varn have sent a picket line. The Trust has hired a liner and filled it
+with clerks. In every bar, someone in Wake red is buying drinks and not
+drinking.</p>
+<p>Marigold&gt; Day two hundred and ninety, Captain. The log has the
+date at day three hundred. The log has the drive at two spans. The log
+has the mail.</p>
+</blockquote>
+<ul>
+<li><em>“Fuel up. We are going.”</em> Go to <strong>sf3-2</strong>.</li>
+<li>(only if: crew Corwen) <em>“Lieutenant, you should be on the bridge
+for this.”</em> Go to <strong>sf3-2</strong>.</li>
+<li><em>“Not yet. (The board will still be there.)”</em> Go to
+<strong>end</strong>.</li>
+</ul>
+<h4 id="sf3-2">sf3-2</h4>
+<blockquote>
+<p>Two spans to the Shoal, flown without a stop: nine days aboard, the
+longest the Marigold has made since she came out. On the fourth day,
+between spans, nobody sleeps. The ship goes about her business with the
+lights low. On the eighth day, deep in the Long, the comms board lights
+by itself with a call sign none of you has ever seen on it, and goes
+dark again, and the ship logs it without comment, as if she had been
+expecting it.</p>
+<p>Marigold&gt; Day eight. The log has a call sign. Fleet command, Home
+Fleet. The log has it as a test of the board.</p>
+</blockquote>
+<ul>
+<li><em>“Was it a test?”</em> Go to <strong>sf3-3</strong>.</li>
+<li><em>“Let her keep her log.”</em> Go to <strong>sf3-3</strong>.</li>
+</ul>
+<h4 id="sf3-3">sf3-3</h4>
+<blockquote>
+<p>You come out of the Long at the edge of the Shoal on day two hundred
+and ninety-nine, and it is full: a field of wrecks from the war nobody
+won, and around and among them every ship in the Tail, the Remnant’s six
+in a line, the Varn pickets, the Trust’s liner lit like a hotel, the
+Wake’s red hulls hanging back, Free Hands’ hulks, fishing boats from
+Tidewater full of people who just wanted to see. Lastlight’s keeper is
+here, in a borrowed cutter. Nobody is talking on any band.</p>
+<p><em>(only if: flag cruiser-kept-home-fleet)</em> The Forbearance is
+not here: she could never have made two spans. Her crew is, on the
+Remnant’s line, in Home Fleet grey that still has the creases in it.</p>
+<p><em>(only if: flag varn-have-the-cruiser)</em> The Forbearance’s crew
+stand on the Varn’s picket hulls, in a uniform that is not theirs,
+looking at a fleet that is.</p>
+<p><em>(only if: flag cruiser-awaits)</em> Somewhere behind you at
+Redoubt the Forbearance is still awaiting orders. Nobody brought her
+crew. Nobody told them.</p>
+<p><em>(only if: flag wake-ribbon)</em> One of the Wake’s red hulls has
+come up on your quarter and stays there, close enough to see the ribbon
+on her mast. They are beside you. They do not say why.</p>
+<p><em>(only if: flag trust-signed)</em> The Trust’s liner hails you on
+a private band, once, to remind you of the terms you signed. It does not
+need an answer.</p>
+<p>Marigold&gt; The log has one hundred and forty hulls in the Shoal.
+The log has the date as tomorrow.</p>
+<p><em>(only if: flag heard-mate)</em> Marigold&gt; The log has the
+mate’s chart as correct. One hundred and forty hulls, and the wrecks
+where he drew them.</p>
+</blockquote>
+<ul>
+<li><em>“Hold station and wait.”</em> Go to <strong>sf3-4</strong>.</li>
+<li>(only if: flag has-the-book) <em>“Hail Warrant Officer Pryce.”</em>
+Go to <strong>sf3-4</strong>.</li>
+</ul>
+<h4 id="sf3-4">sf3-4</h4>
+<blockquote>
+<p>At the start of day three hundred, the sky over the Shoal fills with
+new lights, not one at a time but all at once: the two fleets, coming
+out of the Long together, the way they went in. Ships of the line,
+carriers, escorts, in battle order, guns run out, mid-battle by their
+own clocks, firing. For the first minute they fire at each other. In the
+second minute their gunners see the field of wrecks, and a hundred and
+forty strangers’ hulls, and one by one, without an order, they stop.</p>
+</blockquote>
+<ul>
+<li><em>“Watch.”</em> Go to <strong>sf3-5</strong>.</li>
+</ul>
+<h4 id="sf3-5">sf3-5</h4>
+<blockquote>
+<p>Both fleets begin hailing at once on the old bands, and nobody in the
+Tail has the codes to answer: forty-one years of modern boards hear
+nothing. The Remnant’s commodore tries and fails. The Trust tries and
+fails. The bands fill with the same question from a hundred ships, in
+two fleets’ voices, louder and louder: who are you, where are we, stand
+down or be fired on. Then the Marigold’s comms board answers, by itself,
+on both bands at once, in the old codes.</p>
+<p>Marigold&gt; Fleet packet Marigold, on passage, with the fleets’
+mail. The log has both codes, Captain. They can hear us.</p>
+<p><em>(only if: renamed 1)</em> Her fleet papers still say
+Marigold.</p>
+</blockquote>
+<ul>
+<li><em>“Then talk to them. Tell them who we are.”</em> Go to
+<strong>sf3-6</strong>.</li>
+<li>(only if: crew Corwen) <em>“Lieutenant. Your fleet.”</em> Go to
+<strong>sf3-6</strong>.</li>
+</ul>
+<h4 id="sf3-6">sf3-6</h4>
+<blockquote>
+<p>The admiral of the Home Fleet comes on the band herself: an old
+voice, very calm. “Marigold. We sent you out on the second day, with the
+mail. Every hand in both fleets wrote home that night, because nobody
+expected to come back. We watched you go Long. Did the letters get
+home?” On the bridge, every head turns to the ship. The sacks are in the
+forward hold, sealed, as they have been for forty-one years.</p>
+<p><em>(only if: noanyflag [‘letters-delivered’,
+‘letters-to-wake’])</em> Marigold&gt; The log has the second day now,
+Admiral. No, Admiral. They are in the forward hold. All of them.</p>
+<p><em>(only if: flag letters-delivered)</em> Marigold&gt; The log has
+the second day now, Admiral. Yes, Admiral. Late.</p>
+<p><em>(only if: flag letters-to-wake)</em> Marigold&gt; The log has the
+second day now, Admiral. No, Admiral. I gave them to the Wake for what
+they knew.</p>
+</blockquote>
+<ul>
+<li>(only if: noanyflag [‘letters-delivered’, ‘letters-to-wake’])
+<em>“They are here. All of them. Come and take your own.”</em> Go to
+<strong>sf3-7</strong>.</li>
+<li>(only if: flag letters-delivered) <em>“Every one went home. Some of
+the families wrote back.”</em> Go to <strong>sf3-7</strong>.</li>
+<li>(only if: flag letters-to-wake) <em>“I traded them for the truth. I
+am sorry.”</em> Go to <strong>sf3-7</strong>.</li>
+</ul>
+<h4 id="sf3-7">sf3-7</h4>
+<blockquote>
+<p>“Captain of the Marigold,” says the admiral. “We are owed forty-one
+years. Our governments are gone. Our families are old or dead. We have a
+fleet, guns, and nowhere to go. You carry our letters and you have the
+only voice we can hear. So I will ask you, because there is nobody else:
+what do we do now?” Every band goes quiet. One hundred and forty hulls
+of the Tail are listening too.</p>
+<p>Marigold&gt; The log has four answers, Captain. The log does not
+choose.</p>
+</blockquote>
+<ul>
+<li><em>“PAY THEM OFF. Honour the back pay. Break the Trust if you have
+to.”</em> Go to <strong>sf3-8a</strong>.</li>
+<li><em>“SIGN THEM ON. Give the fleets to one power and end the cold
+quarrel.”</em> Go to <strong>sf3-8b</strong>.</li>
+<li><em>“CALL THE PAPER. Take the Trust’s side; repossess two
+fleets.”</em> Go to <strong>sf3-8c</strong>.</li>
+<li><em>“SEND THEM LONG. Tell them the truth and let them choose to go
+on.”</em> Go to <strong>sf3-8d</strong>.</li>
+</ul>
+<h4 id="sf3-8a">sf3-8a</h4>
+<blockquote>
+<p>You read the paper to the fleets, all of it: the Trust holds
+forty-one years of their pay and calls it a debt they owe. The admiral
+laughs, once. Two fleets of guns turn, very slowly, toward the Trust’s
+lit liner. Nobody fires. Nobody needs to. By morning the Trust’s clerks
+have signed over the back pay, and with it half the paper in the Tail,
+yours among it. The sacks go across to the flagship one at a time, by
+hand.</p>
+<p>Marigold&gt; Day three hundred and one. Paper on the Marigold:
+cleared. Mail: delivered. Good morning, Captain.</p>
+</blockquote>
+<ul>
+<li><em>“THE END.”</em> Go to <strong>sf3-e-paid-off</strong>.</li>
+</ul>
+<h4 id="sf3-8b">sf3-8b</h4>
+<blockquote>
+<p>You tell the fleets that someone will have them, and who.</p>
+<p><em>(only if: flag told-sarai, noanyflag [‘chain-varn’])</em> The
+flag is the Directorate’s.</p>
+<p><em>(only if: flag chain-sarai, noanyflag [‘told-sarai’,
+‘chain-varn’])</em> The flag is the Directorate’s.</p>
+<p><em>(only if: flag chain-varn)</em> The flag is the Varn’s. They had
+a cruiser waiting for crew; now they have two fleets.</p>
+<p><em>(only if: noanyflag [‘told-sarai’, ‘chain-sarai’,
+‘chain-varn’])</em> The flag is the Remnant’s.</p>
+<p>The admiral takes a long time to answer. “Then we will serve,” she
+says, “since serving is what we know.” Two fleets fall in behind one
+flag. In a year the cold quarrel is over, and somebody has won the war
+nobody won. The letters go home to great-grandchildren with the new flag
+on the envelopes.</p>
+<p>Marigold&gt; Day three hundred and one. The log has the fleets under
+one flag. Mail: delivered. Good morning, Captain.</p>
+</blockquote>
+<ul>
+<li><em>“THE END.”</em> Go to <strong>sf3-e-signed-on</strong>.</li>
+</ul>
+<h4 id="sf3-8c">sf3-8c</h4>
+<blockquote>
+<p>You read them the Trust’s claim and tell them it is good. The admiral
+is silent. Then, ship by ship, the fleets stand down their guns and wait
+to be taken, because they are disciplined, and the paper says so. The
+Trust’s clerks go aboard with ledgers. It takes a month. Nobody in the
+Tail will ever forgive you, and nobody will ever fine you again. The
+mail is entered as an asset, and sold.</p>
+<p>Marigold&gt; Day three hundred and one. Paper on the Marigold:
+cleared by the Trust. Mail: sold. Good morning, Captain.</p>
+</blockquote>
+<ul>
+<li><em>“THE END.”</em> Go to <strong>sf3-e-paper-called</strong>.
+(standing [[‘CH’, -5], [‘VA’, -5], [‘HA’, -5], [‘SA’, -5], [‘OS’, -5],
+[‘CV’, -5], [‘DO’, -5], [‘TR’, 5]])</li>
+</ul>
+<h4 id="sf3-8d">sf3-8d</h4>
+<blockquote>
+<p>You tell them everything: the forty-one years, the governments, the
+families, the debts, the Tail as it is. Then you tell them they can
+choose. The admiral asks for an hour. When the hour is up, the fleets
+turn, all of them, and line up on the edge of the Shoal, facing outward,
+into the dark past Lastlight where nothing is charted. “We will go on,”
+she says. “Somewhere nobody owes anybody. Keep the letters, Marigold.
+Deliver them. That is the last order.” The fleets go Long.</p>
+<p>Marigold&gt; Day three hundred and one. The Shoal: empty. Mail:
+aboard, for delivery. Paper on the Marigold: due day three hundred and
+eight. Good morning, Captain.</p>
+</blockquote>
+<ul>
+<li><em>“THE END.”</em> Go to <strong>sf3-e-sent-long</strong>.</li>
+</ul>
+<h4 id="sf3-e-paid-off">sf3-e-paid-off</h4>
+<blockquote>
+<p>AFTERWARDS.</p>
+<p><em>(only if: flag boat-survivor-aboard)</em> Lieutenant Ada Corwen.
+She draws forty-one years of back pay, buys a farm on Kettle, and writes
+to every family on the Constant’s roll. It takes her two years. She
+answers every reply.</p>
+<p><em>(only if: flag lastlight-seen)</em> Warrant Officer Edmund Pryce.
+Relieved at last, by a crew from the fleet who know exactly what the
+beacon is for. He goes home to a town he has not seen in ten years and
+is surprised it remembers him.</p>
+<p><em>(only if: anyflag [‘chain-wake’, ‘w1-met’])</em> Commander Edwin
+Tresham. He leaves the Wake the same morning, with the letter his mother
+wrote him on the second day in his coat. Nobody stops him.</p>
+<p><em>(only if: flag tresham-read-his-letter)</em> He keeps the letter.
+He has read it so often the fold has gone through. It says nothing about
+the war.</p>
+<p><em>(only if: flag orrery-seen)</em> The astronomer at the Orrery.
+The new owners of the Trust’s paper fund the dome. She hires four
+hundred staff and keeps the gift shop.</p>
+<p><em>(only if: crew Prew)</em> Elke Prew. She stays. The drive still
+wants watching.</p>
+<p><em>(only if: crew Halloran)</em> Nettie Halloran. She counts the
+stores, finds them correct, and orders biscuits for the whole crew.</p>
+</blockquote>
+<ul>
+<li><em>“Turn the page.”</em> Go to <strong>sf3-after</strong>.</li>
+</ul>
+<h4 id="sf3-e-signed-on">sf3-e-signed-on</h4>
+<blockquote>
+<p>AFTERWARDS.</p>
+<p><em>(only if: flag boat-survivor-aboard)</em> Lieutenant Ada Corwen.
+She is given a ship of her own under the new flag. She keeps her old
+bars in a drawer.</p>
+<p><em>(only if: flag lastlight-seen)</em> Warrant Officer Edmund Pryce.
+The new flag keeps Lastlight manned and the beacon listening. He trains
+his own relief, which takes him a year longer than it needs to.</p>
+<p><em>(only if: anyflag [‘chain-wake’, ‘w1-met’])</em> Commander Edwin
+Tresham. He goes back to the fleet he came out ahead of, and finds his
+rank waiting. The Wake marks him a deserter. He does not mind.</p>
+<p><em>(only if: flag tresham-read-his-letter)</em> He keeps the letter.
+He has read it so often the fold has gone through. It says nothing about
+the war.</p>
+<p><em>(only if: flag orrery-seen)</em> The astronomer at the Orrery.
+The new government buys the Orrery. Her chart becomes a military secret,
+and she goes back to watching stars that do not move.</p>
+<p><em>(only if: crew Prew)</em> Elke Prew. She stays. The drive still
+wants watching.</p>
+<p><em>(only if: crew Halloran)</em> Nettie Halloran. She takes the new
+flag’s forms in her stride. Forms are forms.</p>
+</blockquote>
+<ul>
+<li><em>“Turn the page.”</em> Go to <strong>sf3-after</strong>.</li>
+</ul>
+<h4 id="sf3-e-paper-called">sf3-e-paper-called</h4>
+<blockquote>
+<p>AFTERWARDS.</p>
+<p><em>(only if: flag boat-survivor-aboard)</em> Lieutenant Ada Corwen.
+She signs off the Marigold the day the fleets are taken, and does not
+say where she is going.</p>
+<p><em>(only if: flag lastlight-seen)</em> Warrant Officer Edmund Pryce.
+The Trust closes Lastlight as an unprofitable station. He takes the book
+with him.</p>
+<p><em>(only if: anyflag [‘chain-wake’, ‘w1-met’])</em> Commander Edwin
+Tresham. The Wake takes three of the repossessed hulls back within the
+year. Everybody knows who leads them.</p>
+<p><em>(only if: flag tresham-read-his-letter)</em> He keeps the letter.
+He has read it so often the fold has gone through. It says nothing about
+the war.</p>
+<p><em>(only if: flag orrery-seen)</em> The astronomer at the Orrery.
+The Trust buys the telescope, as it offered. She sells the gift shop’s
+last charts at the door as she leaves.</p>
+<p><em>(only if: crew Prew)</em> Elke Prew. She stays, and works, and
+says less than she used to.</p>
+<p><em>(only if: crew Halloran)</em> Nettie Halloran. She asks for her
+pay in cash, every cycle, from now on.</p>
+</blockquote>
+<ul>
+<li><em>“Turn the page.”</em> Go to <strong>sf3-after</strong>.</li>
+</ul>
+<h4 id="sf3-e-sent-long">sf3-e-sent-long</h4>
+<blockquote>
+<p>AFTERWARDS.</p>
+<p><em>(only if: flag boat-survivor-aboard)</em> Lieutenant Ada Corwen.
+She goes with them. She leaves her uniform folded in your locker, with a
+note: “For the next one who asks who won.”</p>
+<p><em>(only if: flag lastlight-seen)</em> Warrant Officer Edmund Pryce.
+He keeps the beacon lit, listening outward now, past the edge of the
+chart, for anything coming back.</p>
+<p><em>(only if: anyflag [‘chain-wake’, ‘w1-met’])</em> Commander Edwin
+Tresham. He watches them go from a Wake hull and does not follow. Some
+debts, he tells his crew, you keep.</p>
+<p><em>(only if: flag tresham-read-his-letter)</em> He keeps the letter.
+He has read it so often the fold has gone through. It says nothing about
+the war.</p>
+<p><em>(only if: flag orrery-seen)</em> The astronomer at the Orrery.
+The Shoal stops growing. She prints it on the gift shop chart again.</p>
+<p><em>(only if: crew Prew)</em> Elke Prew. She stays. The drive still
+wants watching. The paper is still due.</p>
+<p><em>(only if: crew Halloran)</em> Nettie Halloran. She sorts the
+letters by world, by town and by street, and asks which port is
+first.</p>
+</blockquote>
+<ul>
+<li><em>“Turn the page.”</em> Go to <strong>sf3-after</strong>.</li>
+</ul>
+<h4 id="sf3-after">sf3-after</h4>
+<blockquote>
+<p>Marigold&gt; The log is open, Captain. It can stay open.</p>
+</blockquote>
+<ul>
+<li><em>“Keep flying. (The Tail goes on; no more story. Every bill
+stays.)”</em> Go to <strong>end</strong>.</li>
+<li><em>“End the voyage here.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h4 id="sf3-missed">sf3-missed</h4>
+<blockquote>
+<p>THE SHOAL. Two fleets out of the Long on day 300. Gone again by day
+301. Every board in the Tail says so; no board says where.</p>
+<p>A stranger at the end of the bar was there. She tells it to anyone
+who will listen, and tonight that is you. The sky full of ships at once.
+Guns run out, firing, and then not. One small old packet answering both
+fleets in their own codes. An hour of silence. Then every ship turning
+outward, past Lastlight, and going Long. “They were told the truth,” she
+says, “and they chose to keep going. Somebody had their letters. I would
+like to know who.”</p>
+<p>Marigold&gt; The log has the date as passed. The log has the mail
+aboard, for delivery. The log has us not there.</p>
+</blockquote>
+<ul>
+<li><em>“So would I.”</em> Go to <strong>sf3-e-sent-long</strong>.</li>
+<li><em>“Pay for her drink and say nothing.”</em> Go to
+<strong>sf3-e-sent-long</strong>.</li>
+</ul>
+<h2 id="port-scenes-any-time">Port scenes, any time</h2>
+<p>Short scenes the game plays at ports when the conditions are right:
+running late, getting caught, the fence, the postmaster, the recruiter,
+the shipper’s office.</p>
+<h3 id="you-are-late">You Are Late</h3>
+<h4 id="g3">g3</h4>
+<blockquote>
+<p>The berth you always take is taken. Captain the rival captain of the
+rival’s ship is on the gantry with a mug of something hot, watching you
+dock, and raises it. “You are late,” the rival captain calls down. “I
+left you the dregs.” The exchange behind says it too: the price you came
+for, a long way down.</p>
+<p>(the rival’s hail)</p>
+<p>Marigold&gt; The log has the rival’s ship. The log has the rival’s
+ship at this port (so many years ago), and the price down since.</p>
+</blockquote>
+<ul>
+<li><em>“There will be other pairs.”</em> Go to
+<strong>end</strong>.</li>
+<li><em>“Then I will be early next time.”</em> Go to
+<strong>end</strong>.</li>
+<li><em>“Buy the rival captain a drink at the bar.”</em> Go to
+<strong>end</strong>.</li>
+</ul>
+<h3 id="caught">Caught</h3>
+<h4 id="g6">g6</h4>
+<blockquote>
+<p>The watch changes on time, and then, for the first time in a year, it
+changes back. Three port officers are standing in the warehouse door
+when you come out of it with a lot of somebody else’s machinery. Nobody
+draws anything. The senior one just holds out her hand for your papers,
+the way you would for a fare. “Seven days in the lock-up,” she says. “A
+fine. And this port does not know your ship for a month. Next time,
+Captain, buy it.”</p>
+<p>Marigold&gt; The log has the fine. The log has seven days. The log
+has this port closed to us until day (the day it reopens). The log has
+the law standing down three.</p>
+</blockquote>
+<ul>
+<li><em>“Pay, and sit it out.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h3 id="the-fence">The Fence</h3>
+<h4 id="g4">g4</h4>
+<blockquote>
+<p>Every port has a back room. At -3 you are let into this one. The
+fence sits at a table with a lamp, a ledger with no names in it, and a
+cup of tea she does not drink. “You are known here now,” she says, and
+does not say it like a compliment. “Contraband, I pay fifteen over the
+board. No questions, no receipts. And if you want something off the
+port’s own shelves without the bother of paying for it, I know when the
+watch changes.”</p>
+<p><em>(only if: law -5, lawbelow -2)</em> Marigold&gt; The log has the
+law standing at Crooked, Captain. The log has the customs check at plus
+two in Charter space.</p>
+</blockquote>
+<ul>
+<li><em>“Sell her the contraband.”</em> Go to <strong>end</strong>.</li>
+<li><em>“Ask when the watch changes.”</em> Go to
+<strong>end</strong>.</li>
+<li><em>“Leave.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h3 id="the-postmaster">The Postmaster</h3>
+<h4 id="g2">g2</h4>
+<blockquote>
+<p>The post office is the only building in the port with a flag on it,
+faded Charter blue. The postmaster is a woman with a stamp in each hand
+and a bag of mail at her feet that has been waiting for a ship it can
+trust.</p>
+<p><em>(only if: lawbelow 3)</em> “Come back when the Charter knows your
+name. Kindly.”</p>
+<p><em>(only if: law 3)</em> “Charter mail,” she says. “One lot of your
+hold, sealed, every span between post offices. Fifteen hundred a span.
+You carry a gunner, you keep your word, and nobody opens a sack.
+Ever.”</p>
+<p><em>(only if: law 3, gunner True)</em> Marigold&gt; The log has a
+gunner aboard. The log has one lot to spare. The log has carried sealed
+Charter mail before, Captain.</p>
+</blockquote>
+<ul>
+<li>(only if: law 3, gunner True, nomail True) <em>“Sign the
+contract.”</em> Go to <strong>end</strong>.</li>
+<li>(only if: law 3) <em>“Not yet.”</em> Go to
+<strong>end</strong>.</li>
+<li>(only if: lawbelow 3) <em>“Leave.”</em> Go to
+<strong>end</strong>.</li>
+</ul>
+<h3 id="the-recruiter">The Recruiter</h3>
+<h4 id="g5">g5</h4>
+<blockquote>
+<p>The Charter Navy recruiter has a table by the customs gate, a flag,
+and a jar of sweets nobody takes. He is old for the job and does it
+well. “You keep your word, the post office says. The Remnant buys hulls
+and captains who know the lanes. A commission: we fuel you, we pay the
+paper’s interest, you fly where we say, and you do not ask what is in
+the hold.” He slides a card across. “The Charter remembers its
+friends.”</p>
+<p>Marigold&gt; The log has the law standing at the law.</p>
+</blockquote>
+<ul>
+<li><em>“Take the card.”</em> Go to <strong>end</strong>.</li>
+<li><em>“Does it remember its debts?”</em> Go to
+<strong>end</strong>.</li>
+</ul>
+<h3 id="the-shippers-office">The Shipper’s Office</h3>
+<h4 id="g1">g1</h4>
+<blockquote>
+<p>Every port of any size has one: a narrow office by the berth gate, a
+chalkboard, and a shipper with a pencil behind each ear. The board is a
+list of destinations and how many lots are waiting for each. “Two
+hundred a lot a span, paid when it lands,” says the shipper, without
+looking up. “Late, half. Lose it, you owe me double. Whole lots only.
+Nobody takes half a shipment of somebody’s grandmother’s furniture.”</p>
+<p>Marigold&gt; The log has (free) lots of hold free, Captain. The log
+has the board.</p>
+</blockquote>
+<ul>
+<li><em>“Take a shipment.”</em> Go to <strong>end</strong>.</li>
+<li><em>“Not this call.”</em> Go to <strong>end</strong>.</li>
+</ul>
+<h1 id="chapter-10.-appendices">Chapter 10. Appendices</h1>
+<h2 id="a.-three-ready-captains">A. Three ready captains</h2>
+<h3 id="juno-vale">Juno Vale</h3>
+<p><em>Four terms on the Line, a Second’s book of favours, and a head
+for prices.</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>STR</th>
+<th>DEX</th>
+<th>END</th>
+<th>INT</th>
+<th>EDU</th>
+<th>SOC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6 (-1)</td>
+<td>8 (+0)</td>
+<td>7 (+0)</td>
+<td>10 (+1)</td>
+<td>8 (+0)</td>
+<td>9 (+1)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ship-born</strong>, Merchant Line, 4 terms; Second. Age
+34.</li>
+<li><strong>Skills:</strong> Admin 1, Astrogation 2, Broker 3, Engineer
+1, Persuade 2, Pilot 2, Streetwise 1.</li>
+</ul>
+<h3 id="bram-okafor">Bram Okafor</h3>
+<p><em>Paid-off infantry. He has been shot at by better people than
+pirates.</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>STR</th>
+<th>DEX</th>
+<th>END</th>
+<th>INT</th>
+<th>EDU</th>
+<th>SOC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10 (+1)</td>
+<td>9 (+1)</td>
+<td>10 (+1)</td>
+<td>7 (+0)</td>
+<td>6 (-1)</td>
+<td>6 (-1)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Frontier colony</strong>, Marines, 3 terms; Corporal. Age
+30.</li>
+<li><strong>Skills:</strong> Gun Combat 3, Gunnery 1, Leadership 2,
+Mechanic 1, Melee 2, Survival 1, Tactics 2.</li>
+</ul>
+<h3 id="lyra-quince">Lyra Quince</h3>
+<p><em>Five terms of small boats and long silences. She reads a chart
+the way other people read faces.</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>STR</th>
+<th>DEX</th>
+<th>END</th>
+<th>INT</th>
+<th>EDU</th>
+<th>SOC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6 (-1)</td>
+<td>8 (+0)</td>
+<td>8 (+0)</td>
+<td>10 (+1)</td>
+<td>10 (+1)</td>
+<td>6 (-1)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Orbital habitat</strong>, Survey Service, 5 terms; Chief.
+Age 38.</li>
+<li><strong>Skills:</strong> Astrogation 3, Computers 1, Engineer 2,
+Pilot 3, Sensors 2, Zero-G 1.</li>
+</ul>
+<h2 id="b.-gear">B. Gear</h2>
+<p>Everything a crew can buy at a port, and the LAW each is legal up
+to.</p>
+<h3 id="weapons">Weapons</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Weapon</th>
+<th>Damage</th>
+<th>Ability</th>
+<th>Skill</th>
+<th>Range</th>
+<th>Price</th>
+<th>Legal up to LAW</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Deck knife</td>
+<td>1d4</td>
+<td>DEX</td>
+<td>Melee</td>
+<td>close</td>
+<td>40 mk</td>
+<td>5</td>
+<td>Every hand has one. It opens crates, tins and arguments.</td>
+</tr>
+<tr class="even">
+<td>Cargo hook</td>
+<td>1d6</td>
+<td>STR</td>
+<td>Melee</td>
+<td>close</td>
+<td>60 mk</td>
+<td>6</td>
+<td>A tool until somebody says otherwise.</td>
+</tr>
+<tr class="odd">
+<td>Shock stick</td>
+<td>1d6</td>
+<td>STR</td>
+<td>Melee</td>
+<td>close</td>
+<td>250 mk</td>
+<td>4</td>
+<td>A steward’s persuader. Puts a man on the deck without a hole in
+him.</td>
+</tr>
+<tr class="even">
+<td>Boarding axe</td>
+<td>1d10</td>
+<td>STR</td>
+<td>Melee</td>
+<td>close</td>
+<td>300 mk</td>
+<td>3</td>
+<td>Cuts cable, hatches and people. Marines issue it and never ask for
+it back.</td>
+</tr>
+<tr class="odd">
+<td>Holdout pistol</td>
+<td>1d6</td>
+<td>DEX</td>
+<td>Gun Combat</td>
+<td>short</td>
+<td>300 mk</td>
+<td>4</td>
+<td>Small enough to forget you are carrying. Customs does not
+forget.</td>
+</tr>
+<tr class="even">
+<td>Service pistol</td>
+<td>1d8</td>
+<td>DEX</td>
+<td>Gun Combat</td>
+<td>short</td>
+<td>500 mk</td>
+<td>3</td>
+<td>Charter issue, forty years of it. Parts in every port.</td>
+</tr>
+<tr class="odd">
+<td>Scatter gun</td>
+<td>2d6</td>
+<td>DEX</td>
+<td>Gun Combat</td>
+<td>close</td>
+<td>700 mk</td>
+<td>3</td>
+<td>Made for corridors. Will not hole a hull, which is the point.</td>
+</tr>
+<tr class="even">
+<td>Carbine</td>
+<td>1d10</td>
+<td>DEX</td>
+<td>Gun Combat</td>
+<td>medium</td>
+<td>900 mk</td>
+<td>3</td>
+<td>A rifle cut down to get through a hatch.</td>
+</tr>
+<tr class="odd">
+<td>Long rifle</td>
+<td>1d12</td>
+<td>DEX</td>
+<td>Gun Combat</td>
+<td>long</td>
+<td>1,400 mk</td>
+<td>3</td>
+<td>For open ground. There is not much of that aboard.</td>
+</tr>
+<tr class="even">
+<td>Rivet gun</td>
+<td>1d8</td>
+<td>STR</td>
+<td>Mechanic</td>
+<td>short</td>
+<td>350 mk</td>
+<td>6</td>
+<td>A yard tool that throws hot steel six paces. Rockjacks swear by it
+and at it.</td>
+</tr>
+<tr class="odd">
+<td>Line thrower</td>
+<td>1d4</td>
+<td>DEX</td>
+<td>Zero-G</td>
+<td>medium</td>
+<td>200 mk</td>
+<td>6</td>
+<td>Fires a cable. Saves more lives than it takes.</td>
+</tr>
+<tr class="even">
+<td>Stun grenade</td>
+<td>2d6</td>
+<td>DEX</td>
+<td>Tactics</td>
+<td>short</td>
+<td>150 mk</td>
+<td>3</td>
+<td>Light and noise. One use. Everybody in the compartment, friends
+too.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="armour">Armour</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Armour</th>
+<th>AC</th>
+<th>DEX bonus</th>
+<th>Price</th>
+<th>Legal up to LAW</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Work coverall</td>
+<td>11</td>
+<td>full</td>
+<td>80 mk</td>
+<td>6</td>
+<td>Padded at the knees and elbows. Stops burns, not bullets.</td>
+</tr>
+<tr class="even">
+<td>Dock leathers</td>
+<td>12</td>
+<td>full</td>
+<td>250 mk</td>
+<td>6</td>
+<td>A longshoreman’s jacket with plates sewn in. Passes as
+clothing.</td>
+</tr>
+<tr class="odd">
+<td>Vacuum suit</td>
+<td>12</td>
+<td>max 2</td>
+<td>1,200 mk</td>
+<td>6</td>
+<td>Keeps the Long out. Clumsy, and worth every mark the day the seals
+go.</td>
+</tr>
+<tr class="even">
+<td>Mesh vest</td>
+<td>13</td>
+<td>full</td>
+<td>600 mk</td>
+<td>4</td>
+<td>Worn under a shirt. Turns a knife and argues with a pistol.</td>
+</tr>
+<tr class="odd">
+<td>Marine half-plate</td>
+<td>15</td>
+<td>max 2</td>
+<td>2,000 mk</td>
+<td>3</td>
+<td>Chest, back, thighs. Charter surplus with somebody else’s name
+inside.</td>
+</tr>
+<tr class="even">
+<td>Boarding plate</td>
+<td>17</td>
+<td>max 0</td>
+<td>5,000 mk</td>
+<td>3</td>
+<td>Sealed, armoured, heavy. You do not run in it; you arrive.</td>
+</tr>
+<tr class="odd">
+<td>Rockjack hardsuit</td>
+<td>14</td>
+<td>max 1</td>
+<td>2,400 mk</td>
+<td>6</td>
+<td>Built for the belts. Slow, sealed, and a claim-holder’s whole
+house.</td>
+</tr>
+<tr class="even">
+<td>Riot shield</td>
+<td>2</td>
+<td>full</td>
+<td>400 mk</td>
+<td>4</td>
+<td>Adds to whatever else you wear. Takes one hand.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="medicine-and-tools">Medicine and tools</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Price</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Patch kit</td>
+<td>60 mk</td>
+<td>Glue, gauze and a strip of something that stings.</td>
+</tr>
+<tr class="even">
+<td>Medic’s pack</td>
+<td>400 mk</td>
+<td>Ten uses. Needs Medic 1 to be more than bandages.</td>
+</tr>
+<tr class="odd">
+<td>Stim</td>
+<td>120 mk</td>
+<td>Gets you up. You pay for it tomorrow: -1 on checks the next
+day.</td>
+</tr>
+<tr class="even">
+<td>Thaw shot</td>
+<td>150 mk</td>
+<td>For a sleeper coming off ice: the Medic check on thaw is made with
+advantage.</td>
+</tr>
+<tr class="odd">
+<td>Burn gel</td>
+<td>90 mk</td>
+<td>For drive burns and steam. Engineers buy it by the case.</td>
+</tr>
+<tr class="even">
+<td>Trauma cradle</td>
+<td>3,000 mk</td>
+<td>A ship’s fitting, not a carry: heals at a day’s rest, needs a medic.
+One patient.</td>
+</tr>
+<tr class="odd">
+<td>Tool roll</td>
+<td>200 mk</td>
+<td>Without one, Mechanic checks on a ship are at -2.</td>
+</tr>
+<tr class="even">
+<td>Engineer’s slate</td>
+<td>800 mk</td>
+<td>The drive’s own diagnostics, on a board you can hold.</td>
+</tr>
+<tr class="odd">
+<td>Broker’s ledger</td>
+<td>600 mk</td>
+<td>A year of somebody’s prices for one group’s ports. +1 to haggle
+there.</td>
+</tr>
+<tr class="even">
+<td>Hand scanner</td>
+<td>700 mk</td>
+<td>Reads a hold, a hull or a pocket from ten paces.</td>
+</tr>
+<tr class="odd">
+<td>Forged manifest</td>
+<td>900 mk</td>
+<td>One customs stop. Then it is evidence.</td>
+</tr>
+<tr class="even">
+<td>Sealed papers</td>
+<td>500 mk</td>
+<td>One group’s stamps, in order. +2 at that group’s customs for a
+cycle.</td>
+</tr>
+<tr class="odd">
+<td>Chart case</td>
+<td>1,000 mk</td>
+<td>Paper charts with a navigator’s pencil notes. The Orrery sells the
+good ones.</td>
+</tr>
+<tr class="even">
+<td>Magnetic boots</td>
+<td>300 mk</td>
+<td>Lets the clumsy stand up outside. No bonus if your Zero-G is 3 or
+more.</td>
+</tr>
+<tr class="odd">
+<td>Cutting torch</td>
+<td>650 mk</td>
+<td>Through a hatch in three rounds. +2 on salvage; loud.</td>
+</tr>
+<tr class="even">
+<td>Comm bead</td>
+<td>250 mk</td>
+<td>The crew hears you in a fight: the captain’s order works from
+another compartment.</td>
+</tr>
+<tr class="odd">
+<td>Pocket still</td>
+<td>180 mk</td>
+<td>Water from anything. Tastes of the anything.</td>
+</tr>
+<tr class="even">
+<td>Lockpicks</td>
+<td>220 mk</td>
+<td>Old locks only. Carried openly, a reason to be searched.</td>
+</tr>
+<tr class="odd">
+<td>Deck of cards</td>
+<td>20 mk</td>
+<td>Marked or not. A week in the Long is long, and crews remember who
+dealt fair.</td>
+</tr>
+<tr class="even">
+<td>Good coffee</td>
+<td>300 mk</td>
+<td>Redlamp beans, one cycle’s worth. Morale +1 while it lasts.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c.-legal">C. Legal</h2>
+<p><em>Starfall</em> and everything in this book (its rules, names,
+places, ships and words) are original work of Simulacrum Studios.
+Classic starship games were a model for structure only; nothing in this
+book is taken from them.</p>
+</body>
+</html>

@@ -40,6 +40,11 @@ h2.row:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(-
 .whats-new h2{margin:0 0 8px;color:var(--cyan);font-size:18px}
 .whats-new dt{color:var(--amber);font-weight:700;margin-top:8px}
 .whats-new dd{margin:2px 0 0 0}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-bottom:10px}
+.book{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,#16162a,var(--panel));border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:14px 16px;transition:transform .15s,border-color .15s}
+.book:hover{transform:translateY(-3px);border-color:var(--c)}
+.book b{display:block;color:var(--c);font-size:18px;letter-spacing:.03em}
+.book span{color:var(--dim);font-size:14px}
 .note{margin-top:30px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#0c0c16;color:#c7cbdb;font-size:14.5px}
 .note b{color:var(--amber)}
 .pc{margin:6px 0 26px;border:1px solid var(--amber);border-radius:12px;padding:14px 18px;background:linear-gradient(90deg,#2a1c08,#0c0c16);color:#e6e2d4;font-size:14.5px}
@@ -136,6 +141,13 @@ The browser versions are quick to try on any computer, tablet or phone. The PC v
 Use <b>Save file</b> in a game to download your save, and <b>Load file</b> on another device to carry on there. Clearing your browser's data, or a private window, starts fresh.
 On a phone, turn it sideways. The first load of a game takes about 20 seconds.</div>
 
+<h2 class="row">Tabletop books</h2>
+<p style="color:var(--dim);margin:-4px 0 12px">Three of the games are also tabletop RPGs you can run at your own table, with more on the way. Free to read; they open in your browser and print well.</p>
+<div class="books">
+<a class="book" style="--c:#6effa5" href="Phoenix/book/Children-of-the-Rift_v1.2.html"><b>Children of the Rift</b><span>The full book, v1.2: the world, the classes, the Riftnet and the first adventure.</span></a>
+<a class="book" style="--c:#ffaa46" href="Ashfall/book/Ashfall-the-tabletop-book_v0.4.html"><b>Ashfall</b><span>A d20 tale of the fallen world (draft v0.4): survivors, mutations, the land and its tables.</span></a>
+<a class="book" style="--c:#46d2ff" href="Starfall/book/Starfall-the-tabletop-book_v0.2.html"><b>Starfall</b><span>A captain, a crew, an old ship and her paper (draft v0.2): trade, crews and ship fights.</span></a>
+</div>
 <footer>Feedback is the only cost: tell Michael what was fun, what broke, what you want next &middot; <a href="https://github.com/bigdadmike/TheDragonLair">The code on GitHub</a><br>Own worlds, own words. The PC versions (with sound) are in the repository: run the <code>Play-</code> file in each folder.</footer>
 </div>
 </body></html>
