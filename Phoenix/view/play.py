@@ -17,6 +17,9 @@ if '--shots' in sys.argv:
 import pygame  # noqa: E402
 
 from phoenix import BUILD, VERSION, game  # noqa: E402
+sys.path.insert(0, HERE)
+from fx import FX, bars  # noqa: E402  POP-03: the motion; PX-93: the crew's bar
+from sfx import Sfx  # noqa: E402  POP-05: the sound
 
 W, H = 1024, 720
 SIDE = 250                       # the crew down the right
@@ -54,13 +57,19 @@ class View(object):
         self.cut_t = 0.0
         self.pics = {}
         self.die_t = 99.0
+        self.fx = FX(os.path.join(HERE, '..', 'saves'))   # POP-03
+        self.sfx = Sfx(os.path.join(HERE, '..', 'sound'), os.path.join(HERE, '..', 'saves'))   # POP-05
 
     # -------------------------------------------------------------- input
     def do(self, cmd):
         if cmd == 'noop':
             return
         before = self.st.get('LastRoll')
+        snap = self.fx.snap(self.st)   # POP-03
+        heard = self.sfx.snap(self.st)   # POP-05
         game.act(self.st, cmd)
+        self.fx.changes(snap, self.st)   # POP-03
+        self.sfx.events(heard, self.st)   # POP-05
         if self.st.get('LastRoll') and self.st.get('LastRoll') is not before:
             self.die_t = 0.0                                  # Gandor's gate 2: the roll is a moment, seen, not a number in a log
         if self.st['Out']:
@@ -70,8 +79,15 @@ class View(object):
 
     def key(self, ev):
         st = self.st
+        self.sfx.wake()   # POP-05: a browser lets sound start on the first key or click
+        if ev.key == pygame.K_n and not getattr(self, 'typed', ''):   # POP-05: the Sound setting
+            self.log.append(self.sfx.toggle())
+            return
         if ev.key == pygame.K_l and not getattr(self, 'typed', ''):            # Dexter PX-12: L shows the whole fight log (Gandor 17:26, 4)
             self.show_log = not getattr(self, 'show_log', False)
+            return
+        if ev.key == pygame.K_m and not getattr(self, 'typed', ''):   # POP-03: the one Motion setting
+            self.log.append(self.fx.toggle())
             return
         if ev.key == pygame.K_F5:
             game.save(st, SAVE)
@@ -101,6 +117,7 @@ class View(object):
             self.do(opts[n][1])
 
     def click(self, pos):
+        self.sfx.wake()   # POP-05
         for r, cmd in self.buttons:
             if r.collidepoint(pos):
                 return self.do(cmd)
@@ -110,6 +127,8 @@ class View(object):
     def tick(self, dt):
         self.t += dt
         self.die_t += dt
+        self.fx.update(dt)   # POP-03
+        self.sfx.update(dt)   # POP-05
         if self.st['Screen'] == 'cut':
             self.cut_t += dt
             if self.cut_t >= max(2.5, float(game.cut_frame(self.st).get('Dur') or CUT_SECONDS)):
@@ -239,7 +258,12 @@ class View(object):
         return self.pics[key]
 
     # -------------------------------------------------------------- the screen
-    def draw(self):
+    def draw(self):   # POP-03: the frame, then the motion over it
+        self.fx.begin()
+        self.draw_screen()
+        self.fx.finish(self.screen)
+
+    def draw_screen(self):
         st, s = self.st, self.screen
         s.fill(BG)
         self.buttons = []
@@ -283,7 +307,7 @@ class View(object):
         elif sc == 'end':
             from phoenix import BUILD                         # Dexter SHIP2-PX 12-09: the end screen still said P-1's "That is the next build" after P-4
             last = BUILD == 'P-4'
-            y = self.text((['END OF THE ADVENTURE', '', 'Greta is still in the Iron Spire, and the Spire is still listening. That is the campaign.', '']   # stand-in words (Shakespeare)
+            y = self.text((['THE END, FOR NOW', '', 'Greta is still in the Iron Spire, and the Spire is still listening. The rest is the campaign.', '']   # PX-92, Shakespeare 14:22
                            if last else ['END OF PROTOTYPE %s' % BUILD, '', 'The story goes on in the next build.', ''])
                           + ['What you carry forward:'] + self.carried(), self.font, INK, x, y, wd, 6)
         else:
@@ -302,7 +326,8 @@ class View(object):
                     head += ['', '%s: roll your d20%s and type what it shows: %s_' % (who, ' (two of them: advantage; type the higher)' if game.helped(st, who) else '', self.typed)]
                 elif who:
                     head += ['', '%s, what do you do?' % who]
-                y = self.text(head, self.font, INK, x, y, wd, 6)
+                die_w = 190 if st.get('LastRoll') and self.die_t < 6 else 0     # PX-93: the header wraps short of the die box
+                y = self.text(head, self.font, INK, x, y, wd - die_w, 6)
                 y = self.text([''] + self.log[-8:], self.small, INK, x, y + 4, wd - 190, 3, maxy=body.bottom - 20)
             elif sc == 'outcome':
                 y = self.text(self.log[-14:], self.small, INK, x, y, wd - (190 if st.get('LastRoll') and self.die_t < 6 else 0), 3, maxy=body.bottom - 20)
@@ -342,12 +367,13 @@ class View(object):
         pygame.draw.rect(s, (16, 12, 26), (x0, 0, SIDE, H))
         pygame.draw.line(s, RULE, (x0, 0), (x0, H), 2)
         fight = st.get('Fight')
-        dive = bool(fight and fight.get('Dive'))
+        dive, bar = bars(st)   # PX-93: a dive Part's check round shows Integrity too, full for whoever is not hurt yet
         for i, h in enumerate(st['Crew']):
             y = 16 + i * 172
             s.blit(self.portrait(h, 72), (x0 + 12, y))
+            self.fx.mark(h['Name'], (x0 + 8, y - 4, SIDE - 16, 104))   # POP-03
             s.blit(self.font.render(h['Name'], True, INK), (x0 + 92, y))
-            hp, top = (h.get('Integrity', h['Hp']), game.integrity_max(h)) if dive else (h['Hp'], h['MaxHp'])
+            hp, top = (bar[h['Name']], game.integrity_max(h)) if dive else (h['Hp'], h['MaxHp'])
             label = 'Integrity' if dive else 'HP'
             s.blit(self.small.render('%s %d/%d  AC %d' % (label, hp, top, h['Ac']), True, INK), (x0 + 92, y + 24))
             bw = SIDE - 104
@@ -455,6 +481,7 @@ class View(object):
             if foe['Hp'] <= 0:
                 t.set_alpha(55)
             s.blit(t, at(c, r))
+            self.fx.mark(foe['Name'], (at(c, r)[0], at(c, r)[1], tsz, tsz))   # POP-03
             s.blit(self.small.render(foe['Name'].split()[-1], True, INK if foe['Hp'] > 0 else DIM), (at(c, r)[0] + tsz - 8, at(c, r)[1] - 4))
         now = game.current(st)['Name'] if not f.get('Over') else None
         ci = ni = 0
@@ -470,6 +497,8 @@ class View(object):
                 t.set_alpha(90)
             px, py = at(c, r)
             s.blit(t, (px, py))
+            if h.get('AtNode'):
+                self.fx.mark('node', (px, py, tsz, tsz))   # POP-03
             if h.get('Strain'):
                 ang = math.radians(min(8, h['Strain']) * 45)
                 pygame.draw.arc(s, GREEN, (px - 1, py - 1, tsz + 2, tsz + 2), math.pi / 2 - ang, math.pi / 2, 3)
@@ -510,12 +539,14 @@ class View(object):
                     s.blit(ghost, (fx + 6, y + 6))
                 tx = fx + 57
             s.blit(self.small.render(foe['Name'], True, BG if alive else DIM), (tx, y + 8))
+            self.fx.mark(foe['Name'], (fx, y, 145, 60))   # POP-03
             s.blit(self.small.render('%d/%d  AC %d' % (foe['Hp'], foe['MaxHp'], foe['Ac']) if alive else 'gone', True, BG if alive else DIM), (tx, y + 32))
         if fd.get('Node'):
             nx = x + len(f['Foes']) * 150 + 20
             pulse = 30 + int(8 * math.sin(self.t * 4))
             pygame.draw.circle(s, CYAN, (nx + 30, y + 30), pulse // 2 + 14, 2)
             node = self.token('node')
+            self.fx.mark('node', (nx + 6, y + 6, 48, 48))   # POP-03
             if node is not None:
                 s.blit(node, (nx + 6, y + 6))
             s.blit(self.small.render('the node', True, CYAN), (nx + 4, y + 64))
@@ -527,6 +558,7 @@ class View(object):
 
     def draw_die(self, r):
         s, lr = self.screen, self.st['LastRoll']
+        r = self.fx.die_rect(r, self.die_t)   # POP-03: it shakes while it rolls
         spin = self.die_t < 0.7
         face = 1 + int(self.t * 37) % 20 if spin else lr['Face']
         pygame.draw.rect(s, (10, 8, 18), r, border_radius=10)
@@ -544,6 +576,7 @@ class View(object):
             dc = '' if self.st['Style'] == 'master' else ' vs %d' % lr['Dc']
             s.blit(self.font.render('= %d%s' % (lr['Total'], dc), True, INK), (r.x + 10, r.y + 148))
             s.blit(self.font.render('SUCCESS' if lr['Ok'] else ('CLOSE' if close else 'FAILED'), True, tone), (r.x + 10, r.y + 172))
+        self.fx.die_flash(s, r, self.die_t, lr)   # POP-03: a natural 20 or 1 flashes
 
     def draw_choices(self, x, y, wd):
         st, s = self.st, self.screen
@@ -669,7 +702,7 @@ class View(object):
         band = pygame.Surface((W, 170), pygame.SRCALPHA)
         band.fill((0, 0, 0, 170))
         s.blit(band, (0, H - 190))
-        self.text([f['Text']], self.font, INK, 60, H - 170, W - 120, 6)
+        self.text([self.fx.typed(f['Text'], self.cut_t)], self.font, INK, 60, H - 170, W - 120, 6)   # POP-03: types in
         if f.get('Super'):                                   # Dexter PX-29: the super in its own thin band, not across the figures
             t = self.font.render(f['Super'], True, (255, 255, 255))
             sb = pygame.Surface((W, t.get_height() + 16), pygame.SRCALPHA)

@@ -32,23 +32,7 @@
     },
     {
      "Text": "\"What claim?\"",
-     "Goto": "lien-2",
-     "If": {
-      "flag": "old-lien-known"
-     },
-     "Do": {
-      "say": [
-       "The clerk looks at the speaker grille, then at you, and writes something down."
-      ],
-      "flag": "lien-lied"
-     }
-    },
-    {
-     "Text": "\"What claim?\"",
-     "Goto": "lien-2",
-     "If": {
-      "noflag": "old-lien-known"
-     }
+     "Goto": "lien-2"
     },
     {
      "Text": "\"Whatever it is, it is older than me. Show me.\"",

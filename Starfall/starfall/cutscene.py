@@ -30,7 +30,7 @@ class CutScene(tk.Frame):
         self.names, self.on_done, self.fps, self.ship = list(names), on_done, fps, ship
         fams = set(tkfont.families(self))
         bf = next((f for f in BRAILLE_FONTS if f in fams), None)
-        self.mode = mode or ('text' if bf else 'pixel')
+        self.mode = mode or 'pixel'                             # SF-R1 (Dexter 12-09, the remaster): crisp square pixels by default; 'text' (braille) on ask
         if self.mode == 'text':
             self.font = tkfont.Font(self, family=bf or TEXT_FONTS[0], size=size)
             self.view = tk.Text(self, width=A.W, height=A.H, bg='#020308', bd=0, highlightthickness=0, font=self.font,

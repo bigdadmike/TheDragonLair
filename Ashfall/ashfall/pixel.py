@@ -225,6 +225,32 @@ def foe_tint(name):
     return opts[zlib.crc32(name.encode('utf-8')) % len(opts)]
 
 
+OUTLINE = '#120d0a'
+
+SKY_LIFT, SIDE_LIFT, UNDER_SHADE = 1.32, 1.14, 0.74   # AF-R3: the baked key light (from above, a little left) and its shade
+NO_LIGHT = 'eo'                                        # eyes keep their own colour
+
+
+def _filled(rows, x, y):
+    return 0 <= y < len(rows) and 0 <= x < len(rows[y]) and rows[y][x] != '.'
+
+
+def lit(rows, x, y, col, ch=''):
+    """AF-R3 (Dexter 12-09): form lighting, computed into the sprite (Tk has no alpha). A pixel with open sky above it
+    catches the light; one open to the left catches a little; one with open ground below and nothing lighting it sits
+    in its own shade. One native pixel deep, on the sprite's own colours: the legacy look, lit the modern way."""
+    if ch in NO_LIGHT or not col.startswith('#') or len(col) != 7:
+        return col
+    if not _filled(rows, x, y - 1):
+        return _shade(col, SKY_LIFT)
+    if not _filled(rows, x - 1, y):
+        return _shade(col, SIDE_LIFT)
+    if not _filled(rows, x, y + 1) or not _filled(rows, x + 1, y):
+        return _shade(col, UNDER_SHADE)
+    return col
+
+
+
 def palette(kind, tint):
     """kind: 'hero' or 'foe'; tint: the main colour (hex)."""
     base = {'h': '#5a4632', 's': '#d6aa82', 'e': '#1e1814', 't': tint, 'l': '#3c2e24', 'b': '#2a201a',
@@ -244,7 +270,10 @@ def image(shape, kind, tint, zoom=4, origin=''):
     for y, row in enumerate(rows):
         for x, ch in enumerate(row):
             if ch != '.':
-                img.put(pal.get(ch, tint), (x, y))
+                img.put(lit(rows, x, y, pal.get(ch, tint), ch), (x, y))
+            elif any(0 <= y + dy < 16 and 0 <= x + dx < len(rows[y + dy]) and rows[y + dy][x + dx] != '.'
+                     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                img.put(OUTLINE, (x, y))                   # AF-R2 (Dexter 12-09, the remaster): a 1-pixel ink line round every figure
     return img.zoom(zoom, zoom)
 
 

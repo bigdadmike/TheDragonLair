@@ -370,6 +370,83 @@ def terrain_grid(state):
     return grid
 
 
+FOG_FADE = 1.8        # AF-R3: tiles over which known land darkens into the fog
+GLOW_R, GLOW_RGB, GLOW_BANDS = 95.0, (52, 104, 30), 5     # AF-R3: the Glow's light: reach (map units), colour, legacy bands
+
+
+def _fog_distance(grid):
+    """Per tile: how many steps to the nearest fog (or the map's edge counts as far). Fog itself is 0."""
+    INF = 99
+    d = [[0 if grid[j][i][0] == 'fog' else INF for i in range(COLS)] for j in range(ROWS)]
+    q = [(i, j) for j in range(ROWS) for i in range(COLS) if d[j][i] == 0]
+    k = 0
+    while k < len(q):
+        i, j = q[k]
+        k += 1
+        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            a, b = i + di, j + dj
+            if 0 <= a < COLS and 0 <= b < ROWS and d[b][a] > d[j][i] + 1:
+                d[b][a] = d[j][i] + 1
+                q.append((a, b))
+    return d
+
+
+def light_pass(grid, rows, px, mp):
+    """AF-R3 (Dexter 12-09): the remaster's modern layer for the map, computed into the pixels (Tk has no alpha).
+    1. Known land darkens smoothly into the fog over FOG_FADE tiles (sampled per pixel between tile centres), so the
+       edge of what you know is a soft dusk, not a staircase; the ink line at the very edge stays (the legacy half).
+    2. The Glow is a light, not only a tile: a green falloff added round each known Glow place, in GLOW_BANDS steps
+       like the old games' banded lamps. Fog is never lit.
+    rows: lists of '#rrggbb' per pixel row. Returns the same shape. Pure Python; the map is cached, so it runs once
+    each time what the party knows changes."""
+    d = _fog_distance(grid)
+    glows = [p for p in mp['Places'] if p.get('Glow') and grid[min(ROWS - 1, int(p['Y'] // TILE))][min(COLS - 1, int(p['X'] // TILE))][0] != 'fog']
+    cache = {}
+    out = []
+    unit = TILE / float(px)
+
+    def dist_at(fx, fy):                                   # bilinear between tile centres, in tiles
+        fx, fy = fx - 0.5, fy - 0.5
+        i0, j0 = int(fx // 1), int(fy // 1)
+        u, v = fx - i0, fy - j0
+        s = 0.0
+        for (di, dj, w) in ((0, 0, (1 - u) * (1 - v)), (1, 0, u * (1 - v)), (0, 1, (1 - u) * v), (1, 1, u * v)):
+            a, b = min(COLS - 1, max(0, i0 + di)), min(ROWS - 1, max(0, j0 + dj))
+            s += w * min(d[b][a], 6)
+        return s
+
+    for y, line in enumerate(rows):
+        j = y // px
+        new = []
+        for x, h in enumerate(line):
+            i = x // px
+            if grid[j][i][0] == 'fog' or h == '#1a140e':
+                new.append(h)
+                continue
+            c = cache.get(h)
+            if c is None:
+                c = cache[h] = (int(h[1:3], 16), int(h[3:5], 16), int(h[5:7], 16))
+            k = 1.0
+            if d[j][i] <= FOG_FADE + 1:
+                dd = dist_at((x + 0.5) / px, (y + 0.5) / px)
+                k = 0.5 + 0.5 * min(1.0, max(0.0, (dd - 0.5) / FOG_FADE))
+                k = round(k * 16) / 16.0                    # sixteen steps: smooth to the eye, still palette-like
+            r, g, b = c[0] * k, c[1] * k, c[2] * k
+            if glows:
+                mx, my = (x + 0.5) * unit, (y + 0.5) * unit
+                for p in glows:
+                    if abs(mx - p['X']) > GLOW_R or abs(my - p['Y']) > GLOW_R:
+                        continue
+                    e = ((mx - p['X']) ** 2 + ((my - p['Y']) * 1.35) ** 2) ** 0.5 / GLOW_R
+                    if e < 1:
+                        a = (1 - e) ** 2
+                        a = int(a * GLOW_BANDS + 0.999) / float(GLOW_BANDS)   # banded, the legacy way
+                        r, g, b = r + GLOW_RGB[0] * a, g + GLOW_RGB[1] * a, b + GLOW_RGB[2] * a
+            new.append('#%02x%02x%02x' % (min(255, int(r)), min(255, int(g)), min(255, int(b))))
+        out.append(new)
+    return out
+
+
 _TILES = {}
 
 
@@ -397,16 +474,24 @@ def tile_image(state, zoom=2, px=None):
                 base, speck = TERRAIN[kind]
                 if how == 'rumor':
                     base, speck = _dim(base), _dim(speck)
+                edge = kind != 'fog' and any(not (0 <= j + dj < ROWS and 0 <= i + di < COLS) or grid[j + dj][i + di][0] == 'fog'
+                                             for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)))
                 for xx in range(px):
-                    c = speck if (r.random() < (0.22 if kind != 'fog' else 0.04)) else base
+                    # AF-R4 (Dexter 12-09, the remaster): texture as a quiet ordered pattern, not random grain (was 22% specks)
+                    c = speck if ((xx * 2 + yy * 3 + i * 5 + j * 7) % (6 if kind != 'fog' else 23) == 0) else base
                     if kind == 'forest' and (xx + yy * 2) % 5 == 0:
                         c = speck
                     if kind == 'water' and (xx + j) % 4 == 0 and yy == 2:
                         c = speck
-                    if kind in ('road', 'trail') and (xx in (0, px - 1) or yy in (0, px - 1)) and r.random() < 0.5:
+                    if kind in ('road', 'trail') and (xx in (0, px - 1) or yy in (0, px - 1)) and (xx + yy) % 2:
                         c = _dim(base)
+                    if edge and (xx in (0, px - 1) or yy in (0, px - 1)) and any(
+                            grid[j + dj][i + di][0] == 'fog' for di, dj, cond in ((1, 0, xx == px - 1), (-1, 0, xx == 0), (0, 1, yy == px - 1), (0, -1, yy == 0))
+                            if cond and 0 <= j + dj < ROWS and 0 <= i + di < COLS):
+                        c = '#1a140e'                         # AF-R4: an ink line where the known land meets the fog
                     line.append(c)
-            rows.append('{' + ' '.join(line) + '}')
+            rows.append(line)
+    rows = ['{' + ' '.join(line) + '}' for line in light_pass(grid, rows, px, load())]   # AF-R3: the modern layer, baked
     img.put(' '.join(rows))
     out = img.zoom(zoom, zoom) if zoom > 1 else img
     if len(_TILES) > 12:

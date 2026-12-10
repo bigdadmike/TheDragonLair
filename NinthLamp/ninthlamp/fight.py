@@ -124,7 +124,8 @@ class Fight(object):
         return [k for k, t in self.b.tokens.items() if t['Side'] == side and not t['Down']]
 
     def current(self):
-        return self.order[self.turn] if self.order else None
+        # NL-104 (NetRunner): a fight that ends between rounds (the ford's 'bank') leaves turn past the order; nobody's turn then
+        return self.order[self.turn] if self.order and 0 <= self.turn < len(self.order) else None
 
     def tok(self, k):
         return self.b.tokens[k]

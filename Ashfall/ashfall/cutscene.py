@@ -14,6 +14,7 @@ import tkinter as tk
 import tkinter.font as tkfont
 
 from . import ashfall_ansi as A
+from .ansi_core import BRAILLE                   # AF-R2 (Dexter 12-09): the pixel path needs the dot bits; ashfall_ansi does not re-export them
 
 BRAILLE_FONTS = ('Cascadia Mono', 'Cascadia Code', 'DejaVu Sans Mono', 'Noto Sans Mono', 'Fira Code', 'JetBrains Mono')
 TEXT_FONTS = ('Cascadia Mono', 'Consolas', 'DejaVu Sans Mono', 'Courier New')
@@ -24,13 +25,86 @@ def _q(h, step=6):
     return '#%02x%02x%02x' % (r // step * step, g // step * step, b // step * step)
 
 
+SMOOTH_T = 36                                     # AF-R3: neighbours closer than this (each channel) blend; farther is an edge
+VW = [abs((r + 0.5) / 4 - 0.5) for r in range(4)]   # how far each of a cell's 4 pixel rows sits from its centre
+
+
+def plain_rows(cells):
+    """The pixel picture as it was (AF-R2): each cell's background flat under its dots."""
+    rows = []
+    for y in range(A.SH):
+        cy, r = y >> 2, y & 3
+        line = []
+        for x in range(A.SW):
+            g, f, b = cells[cy][x >> 1]
+            o = ord(g) - 0x2800
+            on = 0 <= o <= 0xff and o & BRAILLE[r][x & 1]
+            line.append(f if on else b)
+        rows.append('{' + ' '.join(line) + '}')
+    return rows
+
+
+def smooth_rows(cells, rgb=A.rgb):
+    """AF-R3 (Dexter 12-09): the pixel picture with its haze smoothed. The dots (the drawing) stay crisp square pixels; under
+    them each cell's background is blended with its neighbours' (3/4 its own, a quarter-ish theirs, by where the pixel sits),
+    but only where the neighbour is close in colour, so a horizon or a wall edge stays hard. Pure Python, about 20 ms a frame."""
+    H, Wd = len(cells), len(cells[0])
+    cache = {}
+    def col(h):
+        v = cache.get(h)
+        if v is None:
+            v = cache[h] = rgb(h)
+        return v
+    grid = [[col(b) for (g, f, b) in row] for row in cells]
+    def close(a, b):
+        return abs(a[0]-b[0]) <= SMOOTH_T and abs(a[1]-b[1]) <= SMOOTH_T and abs(a[2]-b[2]) <= SMOOTH_T
+    # horizontal pass: per cell two pixel colours (left, right), 3/4 me + 1/4 neighbour if close
+    hp = []
+    for y in range(H):
+        gr = grid[y]; out = []
+        for x in range(Wd):
+            me = gr[x]
+            l = gr[x-1] if x > 0 and close(gr[x-1], me) else me
+            r = gr[x+1] if x < Wd-1 and close(gr[x+1], me) else me
+            out.append(((3*me[0]+l[0])/4, (3*me[1]+l[1])/4, (3*me[2]+l[2])/4))
+            out.append(((3*me[0]+r[0])/4, (3*me[1]+r[1])/4, (3*me[2]+r[2])/4))
+        hp.append(out)
+    rows = []
+    hexes = {}
+    for y in range(A.SH):
+        cy, r = y >> 2, y & 3
+        ny = cy - 1 if r < 2 else cy + 1
+        w = VW[r]; ws = 1 - w
+        row = cells[cy]; hr = hp[cy]; gr = grid[cy]
+        hn = hp[ny] if 0 <= ny < H else None; gn = grid[ny] if hn else None
+        bits = BRAILLE[r]; line = []
+        for x in range(A.SW):
+            cx = x >> 1
+            g, f, b = row[cx]; o = ord(g) - 0x2800
+            if 0 <= o <= 0xff and o & bits[x & 1]:
+                line.append(f); continue
+            a = hr[x]
+            if hn is not None and close(gn[cx], gr[cx]):
+                n = hn[x]
+                c = (int(ws*a[0]+w*n[0]+.5), int(ws*a[1]+w*n[1]+.5), int(ws*a[2]+w*n[2]+.5))
+            else:
+                c = (int(a[0]+.5), int(a[1]+.5), int(a[2]+.5))
+            h = hexes.get(c)
+            if h is None:
+                h = hexes[c] = '#%02x%02x%02x' % c
+            line.append(h)
+        rows.append('{' + ' '.join(line) + '}')
+    return rows
+
+
 class CutScene(tk.Frame):
-    def __init__(self, parent, names, on_done=None, fps=12, ship='Marigold', mode=None, size=11):
+    def __init__(self, parent, names, on_done=None, fps=12, ship='Marigold', mode=None, size=11, smooth=True):
         tk.Frame.__init__(self, parent, bg='#020308')
         self.names, self.on_done, self.fps, self.ship = list(names), on_done, fps, ship
+        self.smooth = smooth                                    # AF-R3: smoothed haze under crisp dots ('--flat' turns it off)
         fams = set(tkfont.families(self))
         bf = next((f for f in BRAILLE_FONTS if f in fams), None)
-        self.mode = mode or ('text' if bf else 'pixel')
+        self.mode = mode or 'pixel'                             # AF-R2 (Dexter 12-09, the remaster): crisp square pixels by default; 'text' (braille) on ask
         if self.mode == 'text':
             self.font = tkfont.Font(self, family=bf or TEXT_FONTS[0], size=size)
             self.view = tk.Text(self, width=A.W, height=A.H, bg='#020308', bd=0, highlightthickness=0, font=self.font,
@@ -99,17 +173,8 @@ class CutScene(tk.Frame):
         v.configure(state='disabled')
 
     def draw_pixel(self, cells):
-        z, img = self.zoom, None
-        rows = []
-        for y in range(A.SH):
-            cy, r = y >> 2, y & 3
-            line = []
-            for x in range(A.SW):
-                g, f, b = cells[cy][x >> 1]
-                o = ord(g) - 0x2800
-                on = 0 <= o <= 0xff and o & A.BRAILLE[r][x & 1]
-                line.append(f if on else b)
-            rows.append('{' + ' '.join(line) + '}')
+        z = self.zoom
+        rows = smooth_rows(cells) if self.smooth else plain_rows(cells)   # AF-R3: the haze smoothed, the dots crisp
         self.view.delete('all')
         self._img = tk.PhotoImage(width=A.SW, height=A.SH)
         self._img.put(' '.join(rows))
@@ -128,7 +193,7 @@ if __name__ == '__main__':
     root = tk.Tk()
     root.title('Ashfall - cut scenes')
     root.configure(bg='#020308')
-    c = CutScene(root, args or list(A.SCENES), on_done=root.destroy, mode=mode)
+    c = CutScene(root, args or list(A.SCENES), on_done=root.destroy, mode=mode, smooth='--flat' not in sys.argv)
     c.pack()
     c.focus_set()
     root.mainloop()

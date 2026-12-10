@@ -25,6 +25,15 @@ if '--shots' in sys.argv:
 import pygame  # noqa: E402
 
 from ninthlamp import fight as fight_mod, looks, rules, speech, world  # noqa: E402
+try:                                                            # ART-09
+    from view.light2d import ShadowCache, solid_of, rim, blocked  # noqa: E402
+except ImportError:
+    sys.path.insert(0, HERE)
+    from light2d import ShadowCache, solid_of, rim, blocked  # noqa: E402
+
+
+MAP_SOLID = ('wall', 'roof', 'tree', 'mill', 'crag')                 # ART-09: what stops a lamp's light on a map
+FILL_REACH, FILL_GAIN = 2.2, 0.5                                # ART-09: the shadowed fill light, its reach (x R) and strength
 
 
 def fight_speed():
@@ -513,6 +522,7 @@ class View(object):
     def __init__(self, screen, w):
         self.screen, self.w = screen, w
         self.tiles = {}
+        self._shadows = ShadowCache()                               # ART-09
         self.font = pygame.font.Font(None, 26)
         self.small = pygame.font.Font(None, 21)
         self.big = pygame.font.Font(None, 30)
@@ -614,7 +624,7 @@ class View(object):
             self._glows[key] = s
         return self._glows[key]
 
-    def lay_light(self, ox, oy, cs, lights, area):
+    def lay_light(self, ox, oy, cs, lights, area, solid=None):
         """ART-02: the remaster's modern layer, once, by the frame: each light adds a warm bloom that breathes a little; a cold one
         darkens and tints. The dark squares the rules keep are already shaded square by square; this never changes which are lit."""
         scr = self.screen
@@ -626,8 +636,29 @@ class View(object):
             col = [min(255, int(c * breathe)) for c in L.get('Colour', (110, 76, 30))]
             disc = self.glow_disc(rpx, col)
             at = (int(ox + L['X'] * cs + cs // 2 - rpx), int(oy + L['Y'] * cs + cs // 2 - rpx))
+            if solid and not L.get('Cold'):                       # ART-09: walls throw shadows; the light stops at the stone
+                disc = self._shadows.shade(disc, solid, L['X'] + 0.5, L['Y'] + 0.5, L.get('R', 2.2), cs)
+                fr = L.get('R', 2.2) * FILL_REACH                   # and a wide faint fill, shadowed, so the room's walls cast
+                fpx = int(fr * cs)
+                fill = self._shadows.shade(self.glow_disc(fpx, [int(c * FILL_GAIN) for c in col]), solid, L['X'] + 0.5, L['Y'] + 0.5, fr, cs)
+                scr.blit(fill, (int(ox + L['X'] * cs + cs // 2 - fpx), int(oy + L['Y'] * cs + cs // 2 - fpx)), special_flags=pygame.BLEND_RGB_ADD)
             scr.blit(disc, at, special_flags=pygame.BLEND_RGB_SUB if L.get('Cold') else pygame.BLEND_RGB_ADD)
         scr.set_clip(clip)
+
+    def rim_lit(self, img, x, y, rims, solid):
+        """ART-09: the strongest unshadowed light in reach gives the figure a rim on its lamp side. Cheap (a mask and a blit), so not cached."""
+        best = None
+        for (lx, ly, reach, col) in rims:
+            d = math.hypot(x + 0.5 - lx, y + 0.5 - ly)
+            if d < 0.3 or d > reach or blocked(solid, lx, ly, x + 0.5, y + 0.5):
+                continue
+            s = (1.0 - d / reach) ** 1.5
+            if best is None or s > best[0]:
+                best = (s, lx - x - 0.5, ly - y - 0.5, col)
+        if best is None:
+            return img
+        s, dx, dy, col = best
+        return rim(img, (dx, dy), col, min(1.0, s * 1.6), max(1, img.get_height() // FH))
 
     def swing(self, who, at, hit):
         """Queue a swing on the fight board; each starts when the one before it lands."""
@@ -926,8 +957,11 @@ class View(object):
             if -2 <= lx < COLS + 1 and -2 <= ly < ROWS + 1:
                 bx, by = lx * TS, ly * TS
                 on = w.lamp_lit(l)
-                if on:
-                    self.lay_light(bx, by, TS, [{'X': 0.5, 'Y': 0, 'R': 2.8, 'Colour': (96, 70, 28)}], (0, 0, COLS * TS, ROWS * TS))
+                if on:                                            # ART-09: walls, roofs and trees round the lamp throw its shadows
+                    ax, ay = l['At']
+                    solid = set((x - ax, y - ay) for y in range(ay - 7, ay + 8) for x in range(ax - 7, ax + 8)
+                                if w.ch(x, y) is not None and w.legend(w.ch(x, y)).get('Tile') in MAP_SOLID)
+                    self.lay_light(bx, by, TS, [{'X': 0.5, 'Y': 0, 'R': 2.8, 'Colour': (96, 70, 28)}], (0, 0, COLS * TS, ROWS * TS), solid)
                 spr = lamp_sprite(on, (self.t // 9) % 2)
                 scr.blit(spr, (bx + TS - spr.get_width() // 2, by + TS * 2 - spr.get_height() - 2))
         if not w.scene and not w.talking and not self.journal_open and self.life_open is None:        # click to move: the tile under the mouse, and where she is going
@@ -1140,10 +1174,11 @@ class View(object):
                 if c == '~':                                         # ART-08: water squares move (only just, in the dark)
                     self.glints(ox + x * cs, oy + y * cs, cs, 4, ('fight', x, y), dim=not f.lit(x, y))
         area = (fx0, fy0, cs * 7, board.get_height() if board else cs * len(f.rows))   # ART-02: painted lights on the picture's squares, the great lamp on the floor's; never past the board
+        solid = solid_of(f.rows)                                    # ART-09: the board's walls, for shadows
         if board and self._board_name:
-            self.lay_light(fx0, fy0, cs, self.board_lights(self._board_name), area)
+            self.lay_light(fx0, fy0, cs, self.board_lights(self._board_name), area, solid if (fx0, fy0) == (ox, oy) else set((x + 1, y + 1) for x, y in solid))
         if f.lamp and f.lamp_lit and not deck and not arrears:
-            self.lay_light(ox, oy, cs, [{'X': f.lamp[0], 'Y': f.lamp[1], 'R': 2.6, 'Colour': (120, 86, 34)}], area)
+            self.lay_light(ox, oy, cs, [{'X': f.lamp[0], 'Y': f.lamp[1], 'R': 2.6, 'Colour': (120, 86, 34)}], area, solid)
         if f.lamp and not deck and not arrears:                                   # the cellar has no great lamp (K10); NL-83: the Patience's stern lamp is an ordinary one, painted
             lx, ly = f.lamp
             bx, by = ox + lx * cs, oy + ly * cs
@@ -1151,6 +1186,13 @@ class View(object):
             scr.blit(spr, (bx + (cs - spr.get_width()) // 2, by + cs - spr.get_height() - 2))
         if not hasattr(self, '_slide') or getattr(self, '_slide_fight', None) is not f:
             self._slide, self._slide_fight = {}, f                   # ART-08: where each token was, so a move slides
+        rims = []                                                   # ART-09: the lights a figure can catch, in floor squares
+        if f.lamp and f.lamp_lit and not deck and not arrears:
+            rims.append((f.lamp[0] + 0.5, f.lamp[1] + 0.5, 2.6 * FILL_REACH, (150, 110, 50)))
+        if board and self._board_name:
+            dxy = 0 if (fx0, fy0) == (ox, oy) else 1                  # a picture's lights are counted from its own corner
+            rims += [(L['X'] + 0.5 - dxy, L['Y'] + 0.5 - dxy, L.get('R', 2.2) * FILL_REACH, tuple(min(255, int(c * 1.4)) for c in L.get('Colour', (110, 76, 30))))
+                     for L in self.board_lights(self._board_name) if not L.get('Cold')]
         for k, t in f.b.tokens.items():
             tx, ty = ox + t['X'] * cs, oy + t['Y'] * cs
             was = self._slide.get(k)
@@ -1187,6 +1229,8 @@ class View(object):
                             img = img.copy()
                             v_ = int(200 * fr['Flash'])
                             img.fill((v_, v_, v_, 0), special_flags=pygame.BLEND_RGBA_ADD)
+            if not t['Down'] and rims:                                # ART-09: the side of a figure that faces a lamp catches it
+                img = self.rim_lit(img, t['X'], t['Y'], rims, solid)
             bob = 0 if t['Down'] else (1 if (self.t // 24 + len(k)) % 2 else 0)   # ART-08: standing, they breathe (one pixel)
             scr.blit(img, (tx + (cs - img.get_width()) // 2 + ddx, ty + 2 + ddy - bob))
             if k == cur:
