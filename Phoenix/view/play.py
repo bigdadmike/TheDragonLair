@@ -4,6 +4,7 @@ Run:  python view/play.py          mouse or keys: click a choice or press its nu
       python view/play.py --shots DIR   (no window: plays P-1 by itself and saves a picture of each screen)
 All drawing is our own, in code, until Dexter's art lands in art/ (a portrait art/<Name>.png is used when it is there).
 """
+import json
 import math
 import os
 import sys
@@ -23,6 +24,8 @@ from sfx import Sfx  # noqa: E402  POP-05: the sound
 
 W, H = 1024, 720
 SIDE = 250                       # the crew down the right
+PANELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'art', 'panels')   # ART-33: comic panels, when made
+PANEL_RECT = (48, 58, 928, 522)   # 16:9 on the 1024 x 720 screen, room for the caption under it
 INK = (236, 240, 245)           # Dexter's ART-DIRECTION_v1 (15:14): WHITE #ECF0F5
 DIM = (130, 136, 154)            # DIM #82889A
 NEON = (255, 70, 170)            # NEON #FF46AA
@@ -169,6 +172,29 @@ class View(object):
         if key not in self.pics:
             path = os.path.join(HERE, '..', 'art', 'look_%s.png' % look)
             self.pics[key] = pygame.transform.smoothscale(pygame.image.load(path).convert(), size) if os.path.exists(path) else None
+        return self.pics[key]
+
+    def panel_pic(self, cid, n, size):
+        """ART-33 (Dexter): a comic panel for frame n (1 = the cut's first frame as written) of cut cid, if one has been made.
+        art\\panels\\panels.json maps {cut: {frame number: file stem}}; the picture is <stem>.webp, .png or .jpg beside it.
+        None when there is no map, no entry or no file: the cut then draws its look, as before. Loaded when first asked for."""
+        key = ('panel', cid, n, size)
+        if key not in self.pics:
+            pic = None
+            try:
+                if not hasattr(self, '_panel_map'):
+                    with open(os.path.join(PANELS, 'panels.json'), encoding='utf-8') as fh:
+                        self._panel_map = json.load(fh)
+                stem = self._panel_map.get(cid, {}).get(str(n))
+                for ext in ('.webp', '.png', '.jpg') if stem else ():
+                    path = os.path.join(PANELS, stem + ext)
+                    if os.path.exists(path):
+                        pic = pygame.transform.smoothscale(pygame.image.load(path).convert(), size)
+                        break
+            except Exception:
+                self._panel_map = getattr(self, '_panel_map', {})
+                pic = None
+            self.pics[key] = pic
         return self.pics[key]
 
     def backdrop(self, look, rect):
@@ -698,12 +724,30 @@ class View(object):
                 s.blit(self.small.render(label, True, DIM), (r.x + 12, r.y + 8))
                 self.buttons.append((r, cmd))
             return
-        self.backdrop(f.get('Look', 'neon'), (0, 0, W, H))
-        band = pygame.Surface((W, 170), pygame.SRCALPHA)
-        band.fill((0, 0, 0, 170))
-        s.blit(band, (0, H - 190))
-        self.text([self.fx.typed(f['Text'], self.cut_t)], self.font, INK, 60, H - 170, W - 120, 6)   # POP-03: types in
-        if f.get('Super'):                                   # Dexter PX-29: the super in its own thin band, not across the figures
+        raw = game.cut_frames(st, st['Cut']['Id'])[f['N'] - 1]
+        allf = game.data('cutscenes')['Cuts'].get(st['Cut']['Id'], {}).get('Frames', [])
+        num = next((i + 1 for i, x in enumerate(allf) if x is raw), 0)
+        panel = self.panel_pic(st['Cut']['Id'], num, PANEL_RECT[2:]) if num else None
+        if panel is not None:                                # ART-33: one look for play, one for story. A panel on black, a thin
+            s.fill((2, 3, 7))                                # rule round it, the words in a caption box under it in the game's own type
+            px, py, pw, ph = PANEL_RECT
+            s.blit(panel, (px, py))
+            pygame.draw.rect(s, (200, 206, 220), (px - 2, py - 2, pw + 4, ph + 4), 2)
+            cap = pygame.Rect(px - 2, py + ph + 12, pw + 4, H - (py + ph + 12) - 30)
+            pygame.draw.rect(s, (8, 8, 14), cap)
+            pygame.draw.rect(s, (60, 58, 78), cap, 1)
+            ty = cap.y + 12
+            if f.get('Super'):                               # the white super leads the caption
+                s.blit(self.font.render(f['Super'], True, (255, 255, 255)), (cap.x + 18, ty))
+                ty += self.font.get_height() + 8
+            self.text([self.fx.typed(f['Text'], self.cut_t)], self.font, INK, cap.x + 18, ty, cap.w - 36, 6, maxy=cap.bottom - 24)
+        else:
+            self.backdrop(f.get('Look', 'neon'), (0, 0, W, H))
+            band = pygame.Surface((W, 170), pygame.SRCALPHA)
+            band.fill((0, 0, 0, 170))
+            s.blit(band, (0, H - 190))
+            self.text([self.fx.typed(f['Text'], self.cut_t)], self.font, INK, 60, H - 170, W - 120, 6)   # POP-03: types in
+        if f.get('Super') and panel is None:                 # Dexter PX-29: the super in its own thin band, not across the figures
             t = self.font.render(f['Super'], True, (255, 255, 255))
             sb = pygame.Surface((W, t.get_height() + 16), pygame.SRCALPHA)
             sb.fill((0, 0, 0, 150))

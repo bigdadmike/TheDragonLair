@@ -1,0 +1,241 @@
+{
+ "_about": "RIFT-00 step 3 (NetRunner 12-14): the Metasphere as a place. Rules are Chapter 8's (story/04_metasphere-and-gear.md). LOOKS marked S are Shakespeare's (P-1_three-lines-and-metasphere-looks_v1.md, LOOK_NET); every other line was a NetRunner stand-in; Shakespeare went over them 12-14 (kept about half as they were, reworded 35). Dexter's colour rule holds: green is the Breach only, violet is the Annunaki only.",
+ "Layers": {
+  "surface": {
+   "Name": "the Surface",
+   "Look": "The part of the net with daylight in it. Signs in every language, a crowd that never thins, and something for sale in every direction you look."
+  },
+  "deep": {
+   "Name": "the Deep",
+   "Look": "A corridor of glass that goes on further than the eye wants it to: no ceiling you can see, floor reflective as black water."
+  },
+  "fractured": {
+   "Name": "the Fractured",
+   "Look": "Where the breach cracked the net and nobody mended it. Down, later and you are all negotiable here."
+  }
+ },
+ "Kinds": {
+  "plaza": {
+   "Layer": "surface",
+   "Names": [
+    "a public plaza",
+    "a market of windows",
+    "a school with no walls",
+    "a show playing to empty seats"
+   ],
+   "Look": [
+    "The crowd parts round you without looking. Every face is a little too smooth, and none of them blinks at the same time."
+   ]
+  },
+  "firewall": {
+   "Layer": "deep",
+   "Names": [
+    "a firewall",
+    "a sealed pane",
+    "a door with no handle"
+   ],
+   "Look": [
+    "The walls are panes, and in every pane is the crew: their reflections, a second late."
+   ]
+  },
+  "sentry": {
+   "Layer": "deep",
+   "Names": [
+    "a watched corridor",
+    "a sentry's round",
+    "a checkpoint of light"
+   ],
+   "Look": [
+    "Data moves along the walls like schools of small fish: cyan points in streams, turning together. Something in the stream is not a fish."
+   ]
+  },
+  "archive": {
+   "Layer": "deep",
+   "Names": [
+    "a sealed archive",
+    "an old Initiative node",
+    "a room of drawers"
+   ],
+   "Look": [
+    "Drawers to the horizon. Most are empty. The full ones hum, and the hum has a name in it if you listen."
+   ]
+  },
+  "conduit": {
+   "Layer": "deep",
+   "Names": [
+    "a ley conduit",
+    "a bright stream going down"
+   ],
+   "Look": [
+    "A stream of cold white light, falling, with no sound at all. Footsteps arrive without sound here."
+   ]
+  },
+  "storm": {
+   "Layer": "fractured",
+   "Names": [
+    "a data storm",
+    "weather made of other people's files"
+   ],
+   "Look": [
+    "The panes have come loose and are flying. Everything you are holding wants to go with them."
+   ]
+  },
+  "virus": {
+   "Layer": "fractured",
+   "Names": [
+    "a bad patch of floor",
+    "a room that itches"
+   ],
+   "Look": [
+    "The floor is the wrong colour. After a moment, so are your hands."
+   ]
+  },
+  "echo": {
+   "Layer": "fractured",
+   "Names": [
+    "an echo",
+    "somebody who is not quite here",
+    "a day that did not happen"
+   ],
+   "Look": [
+    "A piece of a person stands in the corridor, doing one thing, and then doing it again."
+   ]
+  },
+  "mirror": {
+   "Layer": "fractured",
+   "Names": [
+    "a mirror",
+    "the pane with your reflection in it"
+   ],
+   "Look": [
+    "The crew walking forward, and in the glass beside them, one reflection that has stopped walking."
+   ]
+  },
+  "gate": {
+   "Layer": "fractured",
+   "Names": [
+    "a Multiverse Gate",
+    "an old door, older than the net"
+   ],
+   "Look": [
+    "Annunaki glyphs drifting in the streams like weed, violet, the only violet here, never touching the human light."
+   ]
+  }
+ },
+ "Lines": {
+  "dive_in": "You go under. The rig takes your weight, and the room is somewhere else.",
+  "dive_out": "You come up out of the net all at once, the way you come up out of cold water.",
+  "dumped": "{who} is dumped out of the dive: feedback {fb} to the body (1d6), and Strain rises.",
+  "all_dumped": "Nobody is left under. The rigs let go, one after another.",
+  "run": "You follow the stream to {name}.",
+  "find_public": "The map is public, if you ask the right sign. You can see where every stream goes.",
+  "find_hidden": "Under the public map there is a second one, older. A stream nobody lists runs from here to {name}.",
+  "find_nothing": "Nothing here that the sign did not already tell you.",
+  "break_ok": "The pane goes clear. The way on is open.",
+  "break_fail": "The pane holds.",
+  "break_alarm": "The pane holds, and it felt you try. An alarm goes off without a sound.",
+  "hide_ok": "You are one more point in the stream. The sentry's light passes over you, and on.",
+  "hide_fail": "The whole stream turns, all at once, and looks at you.",
+  "file": "The drawer hums, and gives. You have what you came for.",
+  "intel": "Not what you came for, but worth having: {what}.",
+  "storm_hit": "{who} is caught in it: {dmg} to Integrity, and whatever they were running is gone.",
+  "storm_safe": "{who} keeps hold.",
+  "virus_in": "{who} has picked something up. It has started to eat.",
+  "virus_tick": "The virus takes {dmg} of {who}'s Integrity.",
+  "virus_cut": "{who} cuts it out. It lies on the floor being the wrong colour all by itself.",
+  "virus_cut_fail": "It holds on. Not yet.",
+  "echo_talks": "It turns, and for a moment it is somebody. \"{clue}\"",
+  "echo_repeats": "It lives the worst minute of its life again, from the beginning. It does not see you.",
+  "echo_fights": "It sees you. What is left of it remembers how to hurt.",
+  "mirror": "Your reflection steps out of the pane. It has your face, and it came for the same thing you did.",
+  "gate_open": "The glyphs fall into line. The Gate opens onto somewhere that is not here, and was never built by us.",
+  "gate_fail": "The glyphs slide off one another. Not that order.",
+  "gate_through": "You go through. It takes a little from each of you on the way: Strain rises.",
+  "chase_start": "They are after you. A chase: {steps} steps between you. Five and you are gone; none and they have you.",
+  "chase_open": "You gain a step: {steps} between you.",
+  "chase_close": "They gain a step: {steps} between you.",
+  "chase_gone": "Five steps. You are gone, and they are staring at where you were.",
+  "chase_caught": "They have you.",
+  "chase_hazard": "A natural 1: the chase runs through a data storm.",
+  "fight_won": "The last of them comes apart into light, and the light goes out.",
+  "alarm_tick": "The alarm is still going, silently. They are {n} from finding you.",
+  "alarm_found": "The sentries find your node.",
+  "voice_speaks": "Under the node something is speaking, in a voice you could mistake for your own. It tells you two things.",
+  "voice_trust": "You do it the way the voice said.",
+  "sentry_round": "{n} sentries stand: {names}.",
+  "sentry_round_one": "One sentry stands: {names}.",
+  "sentry_down": "{name} comes apart into light.",
+  "sentry_hits": "{name} turns its light on {who}"
+ },
+ "Clues": [
+  "The door still wants the old order. Left, left, then the bird.",
+  "They never throw anything away. Third row down.",
+  "He comes by on the hour, every hour. Walk behind him and he will not turn."
+ ],
+ "Intel": [
+  "a list of names that somebody paid to have forgotten",
+  "a floor plan with one room left off it",
+  "a key that fits a door back in the meat"
+ ],
+ "Voice": {
+  "_about": "STAND-INS (NetRunner 12-14) for the Sleeper's voice: one line a thing it can be right or wrong about. Shakespeare writes the pairs. Never mark which is true.",
+  "hide": "\"The watcher counts to four and looks away. Move on four.\"",
+  "find": "\"What you came for is filed under its owner's first name, not its last.\"",
+  "break": "\"The wall listens on its left side. Go in on the right.\"",
+  "open": "\"The third glyph is a door. The others are its hinges.\"",
+  "cut": "\"The sickness has a seam. Cut along it, not across.\""
+ },
+ "Tells": [
+  "a stream running pale gold, slow, with a low hum",
+  "a thin blue stream, fast, hissing like rain on a wire",
+  "a stream that runs uphill and makes no sound at all",
+  "a wide grey stream, cold, carrying scraps of other people's voices",
+  "a red-edged stream that flickers, and smells of hot dust",
+  "a stream so clear you only see it by what it bends",
+  "a white stream falling straight down, with a far-off roar",
+  "a narrow stream that keeps pace beside you before it turns away",
+  "a stream the colour of old paper, rustling",
+  "a stream that brightens when you look at it and dims when you look away",
+  "a stream that ticks, evenly, like a clock in another room",
+  "a dark stream with one bright point in it, travelling the wrong way"
+ ],
+ "_tells": "Shakespeare's (RIFT_engine-lines_batch-2_v1.md, B1 to B3), merged by research/RIFT_build_metasphere_lines.py: Tells, SentryNames, NodeLooks.",
+ "SentryNames": [
+  "Lantern",
+  "Ledger",
+  "Usher",
+  "Bailiff",
+  "Turnkey",
+  "Proctor",
+  "Warder",
+  "Clerk"
+ ],
+ "NodeLooks": {
+  "a public plaza": "The crowd parts round you without looking. Every face is a little too smooth, and none of them blinks at the same time.",
+  "a market of windows": "Every window is a shop and every shop is shouting. Step close to one and it remembers what you bought last year.",
+  "a school with no walls": "Rows of children who are not here, reciting to a teacher who is a voice. One of them turns to look at you. The lesson does not stop.",
+  "a show playing to empty seats": "A stage, lit. A performance in full flow. Ten thousand seats and nobody in them, and the players bow to each one.",
+  "a firewall": "The walls are panes, and in every pane is the crew: their reflections, a second late.",
+  "a sealed pane": "One sheet of dark glass across the whole corridor. Your breath does not fog it. Something on the other side has put a hand to it.",
+  "a door with no handle": "A door, plain, with a place where a handle was. It has been waiting to be asked properly.",
+  "a watched corridor": "Data moves along the walls like schools of small fish, turning together. Something in the stream is not a fish.",
+  "a sentry's round": "A light goes down the corridor, turns, and comes back. You can count it. That is the trap: it wants to be counted.",
+  "a checkpoint of light": "A bar of white light across the way at chest height. Things that cross it are named aloud, in a calm voice, to nobody.",
+  "a sealed archive": "Drawers to the horizon. Most are empty. The full ones hum, and the hum has a name in it if you listen.",
+  "an old Initiative node": "Grey cabinets, a typeface nobody uses, a date stamp from before your grandparents. It is still running. It has never been told to stop.",
+  "a room of drawers": "A small room. Every surface is drawers, the ceiling too. One is open a finger's width.",
+  "a ley conduit": "A stream of cold white light, falling, with no sound at all. Footsteps arrive without sound here.",
+  "a bright stream going down": "The floor ends. The light does not. It goes down further than the net should go.",
+  "a data storm": "The panes have come loose and are flying. Everything you are holding wants to go with them.",
+  "weather made of other people's files": "It is raining letters. Photographs blow past. Somebody's whole life goes by at head height and is gone.",
+  "a bad patch of floor": "The floor is the wrong colour. After a moment, so are your hands.",
+  "a room that itches": "Nothing is wrong with this room. You can find nothing wrong with it. You have checked twice and you are scratching.",
+  "an echo": "A piece of a person stands in the corridor, doing one thing, and then doing it again.",
+  "somebody who is not quite here": "A figure, turned away, that you only see when you are not looking straight at it.",
+  "a day that did not happen": "A kitchen, morning, a radio on. A table laid for people who never sat at it. The calendar on the wall has a date that was skipped.",
+  "a mirror": "The crew walking forward, and in the glass beside them, one reflection that has stopped walking.",
+  "the pane with your reflection in it": "Your reflection is already here, waiting, with its arms folded. It got here first.",
+  "a Multiverse Gate": "Annunaki glyphs drifting in the streams like weed, violet, the only violet here, never touching the human light.",
+  "an old door, older than the net": "The net was built round this. You can see where the builders stopped, a careful arm's length away, all the way round."
+ }
+}

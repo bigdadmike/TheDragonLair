@@ -1,0 +1,1310 @@
+{
+ "marcus": {
+  "3": {
+   "name": "Marcus Antonius",
+   "cls": "Vaultbreaker",
+   "level": 3,
+   "hp_max": 24,
+   "ac": 14,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 17,
+   "con": 14,
+   "int": 14,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 5,
+   "hdie": 7,
+   "hdie_sides": 8,
+   "skills": {
+    "Investigation": 6,
+    "Perception": 3,
+    "Stealth": 5,
+    "Vaultlore": 4,
+    "Tech": 4,
+    "thieves' tools": 7
+   },
+   "attack": {
+    "name": "Rapier",
+    "bonus": 5,
+    "dice": [
+     1,
+     8
+    ],
+    "plus": 3,
+    "exploit": [
+     2,
+     6
+    ],
+    "exploit_chance": 0.7
+   }
+  },
+  "4": {
+   "name": "Marcus Antonius",
+   "cls": "Vaultbreaker",
+   "level": 4,
+   "hp_max": 31,
+   "ac": 15,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 19,
+   "con": 14,
+   "int": 14,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 6,
+   "hdie": 7,
+   "hdie_sides": 8,
+   "skills": {
+    "Investigation": 6,
+    "Perception": 3,
+    "Stealth": 6,
+    "Vaultlore": 4,
+    "Tech": 4,
+    "thieves' tools": 8
+   },
+   "attack": {
+    "name": "Rapier",
+    "bonus": 6,
+    "dice": [
+     1,
+     8
+    ],
+    "plus": 4,
+    "exploit": [
+     2,
+     6
+    ],
+    "exploit_chance": 0.7
+   }
+  },
+  "5": {
+   "name": "Marcus Antonius",
+   "cls": "Vaultbreaker",
+   "level": 5,
+   "hp_max": 38,
+   "ac": 15,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 19,
+   "con": 14,
+   "int": 14,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 7,
+   "hdie": 7,
+   "hdie_sides": 8,
+   "skills": {
+    "Investigation": 8,
+    "Perception": 4,
+    "Stealth": 7,
+    "Vaultlore": 5,
+    "Tech": 5,
+    "thieves' tools": 10
+   },
+   "attack": {
+    "name": "Rapier",
+    "bonus": 7,
+    "dice": [
+     1,
+     8
+    ],
+    "plus": 4,
+    "exploit": [
+     3,
+     6
+    ],
+    "exploit_chance": 0.7
+   }
+  },
+  "6": {
+   "name": "Marcus Antonius",
+   "cls": "Vaultbreaker",
+   "level": 6,
+   "hp_max": 45,
+   "ac": 15,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 19,
+   "con": 14,
+   "int": 14,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 7,
+   "hdie": 7,
+   "hdie_sides": 8,
+   "skills": {
+    "Investigation": 8,
+    "Perception": 7,
+    "Stealth": 10,
+    "Vaultlore": 5,
+    "Tech": 5,
+    "thieves' tools": 10
+   },
+   "attack": {
+    "name": "Rapier",
+    "bonus": 7,
+    "dice": [
+     1,
+     8
+    ],
+    "plus": 4,
+    "exploit": [
+     3,
+     6
+    ],
+    "exploit_chance": 0.7
+   }
+  },
+  "7": {
+   "name": "Marcus Antonius",
+   "cls": "Vaultbreaker",
+   "level": 7,
+   "hp_max": 52,
+   "ac": 15,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 19,
+   "con": 14,
+   "int": 14,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 7,
+   "hdie": 7,
+   "hdie_sides": 8,
+   "skills": {
+    "Investigation": 8,
+    "Perception": 7,
+    "Stealth": 10,
+    "Vaultlore": 5,
+    "Tech": 5,
+    "thieves' tools": 10
+   },
+   "attack": {
+    "name": "Rapier",
+    "bonus": 7,
+    "dice": [
+     1,
+     8
+    ],
+    "plus": 4,
+    "exploit": [
+     4,
+     6
+    ],
+    "exploit_chance": 0.7
+   }
+  },
+  "8": {
+   "name": "Marcus Antonius",
+   "cls": "Vaultbreaker",
+   "level": 8,
+   "hp_max": 59,
+   "ac": 16,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 20,
+   "con": 15,
+   "int": 14,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 8,
+   "hdie": 7,
+   "hdie_sides": 8,
+   "skills": {
+    "Investigation": 8,
+    "Perception": 7,
+    "Stealth": 11,
+    "Vaultlore": 5,
+    "Tech": 5,
+    "thieves' tools": 11
+   },
+   "attack": {
+    "name": "Rapier",
+    "bonus": 8,
+    "dice": [
+     1,
+     8
+    ],
+    "plus": 5,
+    "exploit": [
+     4,
+     6
+    ],
+    "exploit_chance": 0.7
+   }
+  },
+  "9": {
+   "name": "Marcus Antonius",
+   "cls": "Vaultbreaker",
+   "level": 9,
+   "hp_max": 66,
+   "ac": 16,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 20,
+   "con": 15,
+   "int": 14,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 9,
+   "hdie": 7,
+   "hdie_sides": 8,
+   "skills": {
+    "Investigation": 10,
+    "Perception": 9,
+    "Stealth": 13,
+    "Vaultlore": 6,
+    "Tech": 6,
+    "thieves' tools": 13
+   },
+   "attack": {
+    "name": "Rapier",
+    "bonus": 9,
+    "dice": [
+     1,
+     8
+    ],
+    "plus": 5,
+    "exploit": [
+     5,
+     6
+    ],
+    "exploit_chance": 0.7
+   }
+  },
+  "10": {
+   "name": "Marcus Antonius",
+   "cls": "Vaultbreaker",
+   "level": 10,
+   "hp_max": 73,
+   "ac": 16,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 20,
+   "con": 15,
+   "int": 14,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 9,
+   "hdie": 7,
+   "hdie_sides": 8,
+   "skills": {
+    "Investigation": 10,
+    "Perception": 9,
+    "Stealth": 13,
+    "Vaultlore": 6,
+    "Tech": 6,
+    "thieves' tools": 13
+   },
+   "attack": {
+    "name": "Rapier",
+    "bonus": 9,
+    "dice": [
+     1,
+     8
+    ],
+    "plus": 5,
+    "exploit": [
+     5,
+     6
+    ],
+    "exploit_chance": 0.7
+   }
+  }
+ },
+ "flavia": {
+  "3": {
+   "name": "Flavia Orsini",
+   "cls": "Riftblade",
+   "level": 3,
+   "hp_max": 28,
+   "ac": 14,
+   "affinity": "Moderate",
+   "str": 17,
+   "dex": 14,
+   "con": 14,
+   "int": 8,
+   "wis": 13,
+   "cha": 10,
+   "dex_save": 4,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Acrobatics": 4,
+    "Insight": 3,
+    "Stealth": 4
+   },
+   "attack": {
+    "name": "Breach blade",
+    "bonus": 5,
+    "dice": [
+     1,
+     10
+    ],
+    "plus": 3,
+    "edge": [
+     1,
+     8
+    ]
+   }
+  },
+  "4": {
+   "name": "Flavia Orsini",
+   "cls": "Riftblade",
+   "level": 4,
+   "hp_max": 36,
+   "ac": 14,
+   "affinity": "Moderate",
+   "str": 19,
+   "dex": 14,
+   "con": 14,
+   "int": 8,
+   "wis": 13,
+   "cha": 10,
+   "dex_save": 4,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Acrobatics": 4,
+    "Insight": 3,
+    "Stealth": 4
+   },
+   "attack": {
+    "name": "Breach blade",
+    "bonus": 6,
+    "dice": [
+     1,
+     10
+    ],
+    "plus": 4,
+    "edge": [
+     1,
+     8
+    ]
+   }
+  },
+  "5": {
+   "name": "Flavia Orsini",
+   "cls": "Riftblade",
+   "level": 5,
+   "hp_max": 44,
+   "ac": 14,
+   "affinity": "Moderate",
+   "str": 19,
+   "dex": 14,
+   "con": 14,
+   "int": 8,
+   "wis": 13,
+   "cha": 10,
+   "dex_save": 5,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Acrobatics": 5,
+    "Insight": 4,
+    "Stealth": 5
+   },
+   "attack": {
+    "name": "Breach blade",
+    "bonus": 7,
+    "dice": [
+     1,
+     10
+    ],
+    "plus": 4,
+    "edge": [
+     1,
+     8
+    ],
+    "attacks": 2
+   }
+  },
+  "6": {
+   "name": "Flavia Orsini",
+   "cls": "Riftblade",
+   "level": 6,
+   "hp_max": 52,
+   "ac": 14,
+   "affinity": "Moderate",
+   "str": 19,
+   "dex": 14,
+   "con": 14,
+   "int": 8,
+   "wis": 13,
+   "cha": 10,
+   "dex_save": 5,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Acrobatics": 5,
+    "Insight": 4,
+    "Stealth": 5
+   },
+   "attack": {
+    "name": "Breach blade",
+    "bonus": 7,
+    "dice": [
+     1,
+     10
+    ],
+    "plus": 4,
+    "edge": [
+     1,
+     8
+    ],
+    "attacks": 2
+   }
+  },
+  "7": {
+   "name": "Flavia Orsini",
+   "cls": "Riftblade",
+   "level": 7,
+   "hp_max": 60,
+   "ac": 14,
+   "affinity": "Moderate",
+   "str": 19,
+   "dex": 14,
+   "con": 14,
+   "int": 8,
+   "wis": 13,
+   "cha": 10,
+   "dex_save": 5,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Acrobatics": 5,
+    "Insight": 4,
+    "Stealth": 5
+   },
+   "attack": {
+    "name": "Breach blade",
+    "bonus": 7,
+    "dice": [
+     1,
+     10
+    ],
+    "plus": 4,
+    "edge": [
+     1,
+     8
+    ],
+    "attacks": 2
+   }
+  },
+  "8": {
+   "name": "Flavia Orsini",
+   "cls": "Riftblade",
+   "level": 8,
+   "hp_max": 68,
+   "ac": 14,
+   "affinity": "Moderate",
+   "str": 20,
+   "dex": 14,
+   "con": 15,
+   "int": 8,
+   "wis": 13,
+   "cha": 10,
+   "dex_save": 5,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Acrobatics": 5,
+    "Insight": 4,
+    "Stealth": 5
+   },
+   "attack": {
+    "name": "Breach blade",
+    "bonus": 8,
+    "dice": [
+     1,
+     10
+    ],
+    "plus": 5,
+    "edge": [
+     1,
+     8
+    ],
+    "attacks": 2
+   }
+  },
+  "9": {
+   "name": "Flavia Orsini",
+   "cls": "Riftblade",
+   "level": 9,
+   "hp_max": 76,
+   "ac": 14,
+   "affinity": "Moderate",
+   "str": 20,
+   "dex": 14,
+   "con": 15,
+   "int": 8,
+   "wis": 13,
+   "cha": 10,
+   "dex_save": 6,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Acrobatics": 6,
+    "Insight": 5,
+    "Stealth": 6
+   },
+   "attack": {
+    "name": "Breach blade",
+    "bonus": 9,
+    "dice": [
+     1,
+     10
+    ],
+    "plus": 5,
+    "edge": [
+     2,
+     8
+    ],
+    "attacks": 2
+   }
+  },
+  "10": {
+   "name": "Flavia Orsini",
+   "cls": "Riftblade",
+   "level": 10,
+   "hp_max": 84,
+   "ac": 14,
+   "affinity": "Moderate",
+   "str": 20,
+   "dex": 14,
+   "con": 15,
+   "int": 8,
+   "wis": 13,
+   "cha": 10,
+   "dex_save": 6,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Acrobatics": 6,
+    "Insight": 5,
+    "Stealth": 6
+   },
+   "attack": {
+    "name": "Breach blade",
+    "bonus": 9,
+    "dice": [
+     1,
+     10
+    ],
+    "plus": 5,
+    "edge": [
+     2,
+     8
+    ],
+    "attacks": 2
+   }
+  }
+ },
+ "jonah": {
+  "3": {
+   "name": "Jonah Cross",
+   "cls": "Breacher",
+   "level": 3,
+   "hp_max": 28,
+   "ac": 16,
+   "affinity": "Low",
+   "str": 17,
+   "dex": 14,
+   "con": 14,
+   "int": 10,
+   "wis": 8,
+   "cha": 13,
+   "dex_save": 2,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Athletics": 5,
+    "Sleight of Hand": 4,
+    "Persuasion": 3
+   },
+   "attack": {
+    "name": "Shotgun",
+    "bonus": 4,
+    "dice": [
+     2,
+     4
+    ],
+    "plus": 2,
+    "charges": 3,
+    "charge_dc": 13,
+    "charge_dice": [
+     2,
+     6
+    ],
+    "charge_chance": 0.4
+   },
+   "per_long_rest": {
+    "charges": 3
+   }
+  },
+  "4": {
+   "name": "Jonah Cross",
+   "cls": "Breacher",
+   "level": 4,
+   "hp_max": 36,
+   "ac": 16,
+   "affinity": "Low",
+   "str": 19,
+   "dex": 14,
+   "con": 14,
+   "int": 10,
+   "wis": 8,
+   "cha": 13,
+   "dex_save": 2,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Athletics": 6,
+    "Sleight of Hand": 4,
+    "Persuasion": 3
+   },
+   "attack": {
+    "name": "Shotgun",
+    "bonus": 5,
+    "dice": [
+     2,
+     4
+    ],
+    "plus": 3,
+    "charges": 4,
+    "charge_dc": 14,
+    "charge_dice": [
+     2,
+     6
+    ],
+    "charge_chance": 0.4
+   },
+   "per_long_rest": {
+    "charges": 4
+   }
+  },
+  "5": {
+   "name": "Jonah Cross",
+   "cls": "Breacher",
+   "level": 5,
+   "hp_max": 44,
+   "ac": 16,
+   "affinity": "Low",
+   "str": 19,
+   "dex": 14,
+   "con": 14,
+   "int": 10,
+   "wis": 8,
+   "cha": 13,
+   "dex_save": 2,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Athletics": 7,
+    "Sleight of Hand": 5,
+    "Persuasion": 4
+   },
+   "attack": {
+    "name": "Shotgun",
+    "bonus": 6,
+    "dice": [
+     2,
+     4
+    ],
+    "plus": 3,
+    "charges": 5,
+    "charge_dc": 15,
+    "charge_dice": [
+     3,
+     6
+    ],
+    "charge_chance": 0.4,
+    "attacks": 2
+   },
+   "per_long_rest": {
+    "charges": 5
+   }
+  },
+  "6": {
+   "name": "Jonah Cross",
+   "cls": "Breacher",
+   "level": 6,
+   "hp_max": 52,
+   "ac": 16,
+   "affinity": "Low",
+   "str": 19,
+   "dex": 14,
+   "con": 14,
+   "int": 10,
+   "wis": 8,
+   "cha": 13,
+   "dex_save": 2,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Athletics": 7,
+    "Sleight of Hand": 5,
+    "Persuasion": 4
+   },
+   "attack": {
+    "name": "Shotgun",
+    "bonus": 6,
+    "dice": [
+     2,
+     4
+    ],
+    "plus": 3,
+    "charges": 6,
+    "charge_dc": 15,
+    "charge_dice": [
+     3,
+     6
+    ],
+    "charge_chance": 0.4,
+    "attacks": 2
+   },
+   "per_long_rest": {
+    "charges": 6
+   }
+  },
+  "7": {
+   "name": "Jonah Cross",
+   "cls": "Breacher",
+   "level": 7,
+   "hp_max": 60,
+   "ac": 16,
+   "affinity": "Low",
+   "str": 19,
+   "dex": 14,
+   "con": 14,
+   "int": 10,
+   "wis": 8,
+   "cha": 13,
+   "dex_save": 2,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Athletics": 7,
+    "Sleight of Hand": 5,
+    "Persuasion": 4
+   },
+   "attack": {
+    "name": "Shotgun",
+    "bonus": 6,
+    "dice": [
+     2,
+     4
+    ],
+    "plus": 3,
+    "charges": 6,
+    "charge_dc": 15,
+    "charge_dice": [
+     3,
+     6
+    ],
+    "charge_chance": 0.4,
+    "attacks": 2
+   },
+   "per_long_rest": {
+    "charges": 6
+   }
+  },
+  "8": {
+   "name": "Jonah Cross",
+   "cls": "Breacher",
+   "level": 8,
+   "hp_max": 68,
+   "ac": 16,
+   "affinity": "Low",
+   "str": 20,
+   "dex": 14,
+   "con": 15,
+   "int": 10,
+   "wis": 8,
+   "cha": 13,
+   "dex_save": 2,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Athletics": 8,
+    "Sleight of Hand": 5,
+    "Persuasion": 4
+   },
+   "attack": {
+    "name": "Shotgun",
+    "bonus": 7,
+    "dice": [
+     2,
+     4
+    ],
+    "plus": 4,
+    "charges": 7,
+    "charge_dc": 16,
+    "charge_dice": [
+     3,
+     6
+    ],
+    "charge_chance": 0.4,
+    "attacks": 2
+   },
+   "per_long_rest": {
+    "charges": 7
+   }
+  },
+  "9": {
+   "name": "Jonah Cross",
+   "cls": "Breacher",
+   "level": 9,
+   "hp_max": 76,
+   "ac": 16,
+   "affinity": "Low",
+   "str": 20,
+   "dex": 14,
+   "con": 15,
+   "int": 10,
+   "wis": 8,
+   "cha": 13,
+   "dex_save": 2,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Athletics": 9,
+    "Sleight of Hand": 6,
+    "Persuasion": 5
+   },
+   "attack": {
+    "name": "Shotgun",
+    "bonus": 8,
+    "dice": [
+     2,
+     4
+    ],
+    "plus": 4,
+    "charges": 8,
+    "charge_dc": 17,
+    "charge_dice": [
+     4,
+     6
+    ],
+    "charge_chance": 0.4,
+    "attacks": 2
+   },
+   "per_long_rest": {
+    "charges": 8
+   }
+  },
+  "10": {
+   "name": "Jonah Cross",
+   "cls": "Breacher",
+   "level": 10,
+   "hp_max": 84,
+   "ac": 16,
+   "affinity": "Low",
+   "str": 20,
+   "dex": 14,
+   "con": 15,
+   "int": 10,
+   "wis": 8,
+   "cha": 13,
+   "dex_save": 2,
+   "hdie": 8,
+   "hdie_sides": 10,
+   "skills": {
+    "Athletics": 9,
+    "Sleight of Hand": 6,
+    "Persuasion": 5
+   },
+   "attack": {
+    "name": "Shotgun",
+    "bonus": 8,
+    "dice": [
+     2,
+     4
+    ],
+    "plus": 4,
+    "charges": 9,
+    "charge_dc": 17,
+    "charge_dice": [
+     4,
+     6
+    ],
+    "charge_chance": 0.4,
+    "attacks": 2
+   },
+   "per_long_rest": {
+    "charges": 9
+   }
+  }
+ },
+ "nyx": {
+  "3": {
+   "name": "Nyx",
+   "cls": "Technomancer",
+   "level": 3,
+   "hp_max": 21,
+   "ac": 13,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 15,
+   "con": 13,
+   "int": 17,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 4,
+   "hdie": 6,
+   "hdie_sides": 8,
+   "skills": {
+    "Metasphere": 7,
+    "Tech": 5,
+    "Stealth": 4,
+    "Sleight of Hand": 4
+   },
+   "attack": {
+    "name": "Shock Code",
+    "bonus": 5,
+    "dice": [
+     1,
+     8
+    ],
+    "plus": 0,
+    "adv_vs_construct": true,
+    "drone": {
+     "bonus": 5,
+     "dice": [
+      1,
+      6
+     ],
+     "plus": 2
+    },
+    "fix": [
+     1,
+     8,
+     3
+    ]
+   }
+  },
+  "4": {
+   "name": "Nyx",
+   "cls": "Technomancer",
+   "level": 4,
+   "hp_max": 27,
+   "ac": 13,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 15,
+   "con": 13,
+   "int": 19,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 4,
+   "hdie": 6,
+   "hdie_sides": 8,
+   "skills": {
+    "Metasphere": 8,
+    "Tech": 6,
+    "Stealth": 4,
+    "Sleight of Hand": 4
+   },
+   "attack": {
+    "name": "Shock Code",
+    "bonus": 6,
+    "dice": [
+     1,
+     8
+    ],
+    "plus": 0,
+    "adv_vs_construct": true,
+    "drone": {
+     "bonus": 6,
+     "dice": [
+      1,
+      6
+     ],
+     "plus": 2
+    },
+    "fix": [
+     1,
+     8,
+     3
+    ]
+   }
+  },
+  "5": {
+   "name": "Nyx",
+   "cls": "Technomancer",
+   "level": 5,
+   "hp_max": 33,
+   "ac": 13,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 15,
+   "con": 13,
+   "int": 19,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 5,
+   "hdie": 6,
+   "hdie_sides": 8,
+   "skills": {
+    "Metasphere": 9,
+    "Tech": 7,
+    "Stealth": 5,
+    "Sleight of Hand": 5
+   },
+   "attack": {
+    "name": "Shock Code",
+    "bonus": 7,
+    "dice": [
+     2,
+     8
+    ],
+    "plus": 0,
+    "adv_vs_construct": true,
+    "drone": {
+     "bonus": 7,
+     "dice": [
+      1,
+      8
+     ],
+     "plus": 3
+    },
+    "fix": [
+     1,
+     8,
+     3
+    ]
+   }
+  },
+  "6": {
+   "name": "Nyx",
+   "cls": "Technomancer",
+   "level": 6,
+   "hp_max": 39,
+   "ac": 13,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 15,
+   "con": 13,
+   "int": 19,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 5,
+   "hdie": 6,
+   "hdie_sides": 8,
+   "skills": {
+    "Metasphere": 9,
+    "Tech": 7,
+    "Stealth": 5,
+    "Sleight of Hand": 5
+   },
+   "attack": {
+    "name": "Shock Code",
+    "bonus": 7,
+    "dice": [
+     2,
+     8
+    ],
+    "plus": 0,
+    "adv_vs_construct": true,
+    "drone": {
+     "bonus": 7,
+     "dice": [
+      1,
+      8
+     ],
+     "plus": 3
+    },
+    "fix": [
+     1,
+     8,
+     3
+    ]
+   }
+  },
+  "7": {
+   "name": "Nyx",
+   "cls": "Technomancer",
+   "level": 7,
+   "hp_max": 45,
+   "ac": 13,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 15,
+   "con": 13,
+   "int": 19,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 5,
+   "hdie": 6,
+   "hdie_sides": 8,
+   "skills": {
+    "Metasphere": 9,
+    "Tech": 7,
+    "Stealth": 5,
+    "Sleight of Hand": 5
+   },
+   "attack": {
+    "name": "Shock Code",
+    "bonus": 7,
+    "dice": [
+     2,
+     8
+    ],
+    "plus": 0,
+    "adv_vs_construct": true,
+    "drone": {
+     "bonus": 7,
+     "dice": [
+      1,
+      8
+     ],
+     "plus": 3
+    },
+    "fix": [
+     1,
+     8,
+     3
+    ]
+   }
+  },
+  "8": {
+   "name": "Nyx",
+   "cls": "Technomancer",
+   "level": 8,
+   "hp_max": 59,
+   "ac": 13,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 15,
+   "con": 14,
+   "int": 20,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 5,
+   "hdie": 7,
+   "hdie_sides": 8,
+   "skills": {
+    "Metasphere": 10,
+    "Tech": 8,
+    "Stealth": 5,
+    "Sleight of Hand": 5
+   },
+   "attack": {
+    "name": "Shock Code",
+    "bonus": 8,
+    "dice": [
+     2,
+     8
+    ],
+    "plus": 0,
+    "adv_vs_construct": true,
+    "drone": {
+     "bonus": 8,
+     "dice": [
+      1,
+      8
+     ],
+     "plus": 3
+    },
+    "fix": [
+     1,
+     8,
+     3
+    ]
+   }
+  },
+  "9": {
+   "name": "Nyx",
+   "cls": "Technomancer",
+   "level": 9,
+   "hp_max": 66,
+   "ac": 13,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 15,
+   "con": 14,
+   "int": 20,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 6,
+   "hdie": 7,
+   "hdie_sides": 8,
+   "skills": {
+    "Metasphere": 11,
+    "Tech": 9,
+    "Stealth": 6,
+    "Sleight of Hand": 6
+   },
+   "attack": {
+    "name": "Shock Code",
+    "bonus": 9,
+    "dice": [
+     2,
+     8
+    ],
+    "plus": 0,
+    "adv_vs_construct": true,
+    "drone": {
+     "bonus": 9,
+     "dice": [
+      2,
+      8
+     ],
+     "plus": 4
+    },
+    "fix": [
+     1,
+     8,
+     3
+    ]
+   }
+  },
+  "10": {
+   "name": "Nyx",
+   "cls": "Technomancer",
+   "level": 10,
+   "hp_max": 73,
+   "ac": 13,
+   "affinity": "Low",
+   "str": 8,
+   "dex": 15,
+   "con": 14,
+   "int": 20,
+   "wis": 12,
+   "cha": 10,
+   "dex_save": 6,
+   "hdie": 7,
+   "hdie_sides": 8,
+   "skills": {
+    "Metasphere": 11,
+    "Tech": 9,
+    "Stealth": 6,
+    "Sleight of Hand": 6
+   },
+   "attack": {
+    "name": "Shock Code",
+    "bonus": 9,
+    "dice": [
+     2,
+     8
+    ],
+    "plus": 0,
+    "adv_vs_construct": true,
+    "drone": {
+     "bonus": 9,
+     "dice": [
+      2,
+      8
+     ],
+     "plus": 4
+    },
+    "fix": [
+     1,
+     8,
+     3
+    ]
+   }
+  }
+ }
+}

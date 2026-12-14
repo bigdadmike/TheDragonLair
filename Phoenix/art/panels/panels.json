@@ -1,0 +1,5 @@
+{
+ "_about": "ART-33 (Dexter 12-14): comic panels for cut scenes. {cut: {frame number as written in cutscenes.json, from 1: file stem}}. The picture is <stem>.webp, .png or .jpg in this folder, 16:9. No file: the cut draws its look as before. Shot list: #SS\\Drops\\ART-31_comic-layer_sheets-style-shots.md. NOTHING goes in this folder until Shakespeare and Paralegal have passed it.",
+ "cs0": {"2": "rift_cs0_02_city", "3": "rift_cs0_02_city", "4": "rift_cs0_03_greenrise", "5": "rift_cs0_04_tram", "6": "rift_cs0_05_ridge",
+         "7": "rift_cs0_06_stair", "8": "rift_cs0_07_door", "9": "rift_cs0_08_drift_a", "10": "rift_cs0_08_drift_b", "11": "rift_cs0_09_spire"}
+}

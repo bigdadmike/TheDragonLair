@@ -1,0 +1,663 @@
+{
+ "_about": "Elysium Drift, the living city (RIFT-00 steps 2 and 4). Words: Shakespeare, RIFT_elysium-drift_the-living-city_words_v1.md (v1.1), as written. Tables: Gandor, RIFT_elysium-drift_tables_v1.md. Rules: Gandor, RULINGS-R1 (R3 standing, R5 the board, R6 hunts, R8 Influence). Links, Holder and At are NetRunner's spike settings until Gandor's city tables (R11). Remade by research\\\\RIFT_build_city_elysium_drift.py: edit the words file, not this.",
+ "Id": "elysium-drift",
+ "Name": "Elysium Drift",
+ "Start": "the-melted-circuit",
+ "Factions": [
+  "Resistance",
+  "Zion",
+  "Riftguard",
+  "Syndicate",
+  "GridCorp"
+ ],
+ "Rivals": {
+  "Resistance": "Zion",
+  "Zion": "Resistance",
+  "Riftguard": "Syndicate",
+  "Syndicate": "Riftguard"
+ },
+ "StandingAfterPrelude": {
+  "Resistance": 2,
+  "Riftguard": 1,
+  "Syndicate": -2,
+  "GridCorp": -2,
+  "Zion": 0
+ },
+ "Clocks": [
+  {
+   "Id": "riftflare-crossroads",
+   "Name": "Riftflare Crossroads",
+   "What": "the Syndicate takes the node",
+   "Segments": 8,
+   "Home": "the-underveil",
+   "Against": "Syndicate"
+  },
+  {
+   "Id": "the-splinter",
+   "Name": "The Splinter",
+   "What": "the Resistance breaks in two",
+   "Segments": 6,
+   "Home": "the-outer-districts",
+   "Against": null
+  },
+  {
+   "Id": "project-abyss",
+   "Name": "Project Abyss",
+   "What": "GridCorp opens Vault 43",
+   "Segments": 6,
+   "Home": "the-upper-spires",
+   "Against": "GridCorp",
+   "Start": 2
+  }
+ ],
+ "Lines": {
+  "Remember": {
+   "bao": {
+    "default": "You paid last time. Sit. You get the good bowl.",
+    "q41 Seal it": "Block 9 used to eat here. Four hundred bowls a week. I am not blaming you. I am counting.",
+    "q41 Keep it lit": "Block 9 still eats here. Glowing a bit. Eating."
+   },
+   "marisol-vasquez": {
+    "default": "I did not see you. Again.",
+    "q42 Deliver it": "The envoy's crate. I signed for nothing, and they thanked me for it. I have not slept well.",
+    "q42 Open it for the Resistance": "They asked me who opened it. I said the sea air. You owe me a better lie than that."
+   },
+   "ruvim": {
+    "default": "Still holding. Do not look at me like that.",
+    "q41 Seal it": "My stabilizers are in a skip behind a ward now. Good ones, some of them. You were probably right. I hate that.",
+    "q41 Keep it lit": "Paid for, this time. Proper parts. It is holding, and I can say that without crossing my fingers."
+   },
+   "sister-anselma": {
+    "default": "You are standing there admiring something. Stop.",
+    "q41 Seal it": "Four hundred alive on a cold floor. I will take it. Thank you. Do not make me say it twice.",
+    "q41 Keep it lit": "When it goes, and it will, I will come and tell you the number myself.",
+    "q44 Close it": "He sits on the step below the ward. I bring him tea. That is the job too.",
+    "q44 Let the Syndicate run it": "There is a queue on that stair. For the dead. With tickets.",
+    "q44 Sit with him one evening and tell nobody": "Somebody sat on that stair all one evening and did not report it. I am not asking who."
+   },
+   "teodoro-sorrento": {
+    "default": "Nothing personal. It is still Tuesday.",
+    "q41 Keep it lit": "Block 9 pays on time. Every window. I have you to thank, and I do, in my way.",
+    "q44 Let the Syndicate run it": "The stair is doing nicely. You would be surprised what people will pay to hear 'yes, dear' one more time.",
+    "q46 To the Syndicate": "The old woman's roads. We are saving a day on every run. There is a drink behind the bar with your name on it. One."
+   },
+   "yusra": {
+    "default": "Half an hour. No deep nodes. Shoes.",
+    "q45 Pull him out the Resistance way": "No licence, no logs, no parlour. He walked out on his own feet, so I am not sorry. Ask me again in a month.",
+    "q45 Let Zion's technicians do it": "They were very good. They tidied up after. They tidied up things I had not shown them."
+   },
+   "ignatius-corbett": {
+    "default": "I am not supposed to talk to contractors. I am talking to you. Note the difference.",
+    "any choice that hurt GridCorp": "Your name is on a list on the forty-first floor. I moved it down the list. That is all I can do, and it is not nothing."
+   },
+   "leocadia": {
+    "default": "A credit to carry it. Two if it is a secret. Three if it is yours.",
+    "q46 To Leocadia": "It still runs. I have not told anybody where I keep it. I am telling you I have not told anybody.",
+    "q46 To the Riftguard": "She said the bike was mine. She said it twice. It is all right. Grown-ups forget.",
+    "q46 To the Syndicate": "She said the bike was mine. Teodoro has it now. He lets me look.",
+    "q44 any": "I carried that message up the stair for you. He gave me a sweet. It was a very old sweet."
+   },
+   "old-petrakis": {
+    "default": "They come back. You came back.",
+    "q43 Paint": "The birds sit on the names. I have stopped shooing them. It seems right.",
+    "q43 Stone": "A handsome stone. The birds will not land on it. Birds know."
+   },
+   "eszter-fennimore": {
+    "default": "Sign for it. Yes. Still you.",
+    "q43 Paint": "Somebody added a name we do not know. I have left it. If they went in with us, they went in with us.",
+    "q43 Stone": "Their stone, their words. We paint underneath at night. It shows through by Thursday.",
+    "q42 Open it for the Resistance": "Catalogued, every piece. And a list of what they have not found yet. That list is worth more than the crate."
+   }
+  },
+  "Jobs": {
+   "street": [
+    "{who} want something walked across the Outer Districts before the shift horn. It ticks. Do not count the ticks.",
+    "{who} want a door opened that was welded shut for a reason. They would rather you did not ask the reason.",
+    "{who} want a face found, and no word of who was asking.",
+    "{who} want a crate to miss its ship at the Blacklight Yards. Just the one crate.",
+    "{who} want somebody followed from the Plaza to wherever they sleep. Not touched. Followed.",
+    "{who} want a stall in the Underveil to be closed tomorrow. How is up to you."
+   ],
+   "dive": [
+    "{who} want a file that is not public, out of {owner} network.",
+    "{who} want to know what a sealed node is hiding. Only to know.",
+    "{who} want something left in a node, where {owner} people will find it and think it was always there.",
+    "{who} want a name taken off a list in {owner} network. One name. They will not say whose.",
+    "{who} want an hour of what a camera saw, before {owner} people wipe it.",
+    "{who} want to know who else has been in that node this week. Somebody has."
+   ]
+  },
+  "Ends": {
+   "street": {
+    "Full": [
+     "Done, and nobody saw it done.",
+     "In, out, and the city did not look up."
+    ],
+    "Half": [
+     "Done. Somebody saw.",
+     "It worked. A face at a window watched it work."
+    ],
+    "Fewer": [
+     "It went wrong in the usual way: slowly, then all at once. You got out.",
+     "Not done. They know somebody tried."
+    ]
+   },
+   "dive": {
+    "Full": [
+     "You come up with it, and nothing followed you.",
+     "Clean. The node will never know which door."
+    ],
+    "Half": [
+     "You come up with it. Something down there has your scent now.",
+     "You have it. An alarm went as you left, without a sound."
+    ],
+    "Fewer": [
+     "You come up with pieces. Enough to be paid something.",
+     "The node kept it. It kept a little of you too."
+    ]
+   }
+  },
+  "Clocks": {
+   "riftflare-crossroads": "The node under Vault 43 has a new lock on it, and a price list. The Syndicate does not gloat. It invoices.",
+   "the-splinter": "Two Resistance cells drank at opposite walls of the Melted Circuit tonight. Then one of them left, and took half the room with it.",
+   "project-abyss": "GridCorp's tower went dark for the first time anyone can remember. Then every light came on at once, and the hum under the city changed key."
+  },
+  "Pressure": {
+   "a frozen account": "Your chip reads zero. It did not read zero this morning. Nobody at the counter can say why, and nobody looks surprised.",
+   "a fixer who will not answer": "Zen's booth is empty. Her cup is still warm. She has decided not to be in today, for you.",
+   "a broadcast with your faces": "Your faces are on the wall screens in the Outer Districts, between the weather and the water ration. Good likenesses. Somebody took care.",
+   "black ICE in your usual node": "The node you always use has been swept and left open. Nobody leaves a door open in the Riftnet by accident."
+  },
+  "Trouble": {
+   "a shakedown": "Two of them, polite about it. 'Toll,' one says, as if the stair had always had one.",
+   "a pickpocket": "A shoulder in the crowd, a 'sorry, friend', and you are {lost} credits lighter before the apology is finished.",
+   "a stray Riftstalker": "The streetlight at the corner goes out. Then the next one. It is coming up the road the way the dark does, one lamp at a time."
+  },
+  "HandBack": "You hand it back. Zen does not look up. She turns the page of something.",
+  "FluxLook": {
+   "loud": "The conduits are singing. Everybody is pretending not to hear it.",
+   "breaking": "Breachlight runs along every wire. People are packing without discussing it.",
+   "the green tide": "The green tide is in. The street is shut, and the light under the shutters is the wrong colour."
+  },
+  "EndsSeen": {
+   "street": [
+    "Done. Somebody across the street stopped walking to watch you finish.",
+    "It worked. You were seen doing it, by somebody who was careful to be seen seeing."
+   ],
+   "dive": [
+    "You come up with it. A log somewhere has your shape in it now.",
+    "Clean take. Dirty exit: the node watched you go."
+   ]
+  },
+  "EndsLoud": {
+   "street": [
+    "Done, and the whole street knows it. Shutters are still coming down.",
+    "It worked the loud way. They will be counting the cost of that until morning, and then they will send you the bill."
+   ],
+   "dive": [
+    "You come up with it and leave the node burning behind you.",
+    "You have it. So does every alarm in that net."
+   ]
+  }
+ },
+ "Districts": [
+  {
+   "Id": "the-upper-spires",
+   "Name": "The Upper Spires",
+   "Day": "Mirrored glass, clean air with a meter on it, and nobody walking anywhere they were not sent.",
+   "Night": "The towers go dark floor by floor from the top. GridCorp's never does.",
+   "Links": [
+    "the-forgotten-plaza"
+   ],
+   "Holder": "GridCorp",
+   "Dive": false,
+   "Flux": 2,
+   "Trouble": 5,
+   "Cut": 0,
+   "Market": "legal gear at list price; cyberware clinics",
+   "Present": [
+    "GridCorp",
+    "Zion"
+   ]
+  },
+  {
+   "Id": "the-outer-districts",
+   "Name": "The Outer Districts",
+   "Day": "Shift horns, reactor steam, a queue at every water point, and children playing a game called Green Tide in the road.",
+   "Night": "Syndicate patrols in pairs. Doors that were open are shut. Somebody is always welding.",
+   "Links": [
+    "the-forgotten-plaza",
+    "the-blacklight-shipping-yards",
+    "the-underveil"
+   ],
+   "Holder": null,
+   "Dive": false,
+   "Flux": 6,
+   "Trouble": 15,
+   "Cut": 10,
+   "Market": "scrap, tools, plain weapons at 10 % under list",
+   "Present": [
+    "Syndicate",
+    "Resistance"
+   ]
+  },
+  {
+   "Id": "the-blacklight-shipping-yards",
+   "Name": "The Blacklight Shipping Yards",
+   "Day": "Cranes, gulls, manifests, and a customs shed where the officer has learned not to look up.",
+   "Night": "The crates that glow are moved now. Nobody asks. You should not either.",
+   "Links": [
+    "the-outer-districts"
+   ],
+   "Holder": "Syndicate",
+   "Dive": false,
+   "Flux": 5,
+   "Trouble": 10,
+   "Cut": null,
+   "Market": "none",
+   "Present": [
+    "Syndicate"
+   ]
+  },
+  {
+   "Id": "the-forgotten-plaza",
+   "Name": "The Forgotten Plaza",
+   "Day": "Old stone, a dry fountain, pigeons, and four kinds of envoy pretending not to see each other.",
+   "Night": "Empty, and lit. If two people are standing in it, a truce is being made or broken.",
+   "Links": [
+    "the-upper-spires",
+    "the-outer-districts",
+    "the-underveil"
+   ],
+   "Holder": null,
+   "Dive": false,
+   "Flux": 3,
+   "Trouble": 5,
+   "Cut": null,
+   "Market": "none; favours and meetings",
+   "Present": [
+    "Resistance",
+    "Zion",
+    "Riftguard",
+    "Syndicate",
+    "GridCorp"
+   ]
+  },
+  {
+   "Id": "the-underveil",
+   "Name": "The Underveil",
+   "Day": "Stalls under the grates, breach-forged tools on blankets, tea, and a hundred prices for the same thing.",
+   "Night": "The same, louder, and the prices are worse or much better.",
+   "Links": [
+    "the-forgotten-plaza",
+    "the-outer-districts",
+    "the-melted-circuit",
+    "the-riftnet"
+   ],
+   "Holder": "Syndicate",
+   "Dive": false,
+   "Flux": 6,
+   "Trouble": 20,
+   "Cut": 25,
+   "Market": "breach tech and used cyberware at 25 % under list",
+   "Present": [
+    "Syndicate"
+   ]
+  },
+  {
+   "Id": "the-melted-circuit",
+   "Name": "The Melted Circuit",
+   "Day": "Burnt circuitry, bad coffee, and Resistance and Syndicate drinking at opposite walls.",
+   "Night": "Burnt circuitry, worse coffee, and they have swapped walls.",
+   "Links": [
+    "the-underveil"
+   ],
+   "Holder": null,
+   "Dive": false,
+   "Flux": 4,
+   "Trouble": 0,
+   "Cut": null,
+   "Market": "the fixer; the job board",
+   "Present": [
+    "Syndicate",
+    "Resistance"
+   ]
+  },
+  {
+   "Id": "the-riftnet",
+   "Name": "The Riftnet",
+   "Day": "Data running through ruins nobody built a firewall round.",
+   "Night": "It has no night. It has moods.",
+   "Links": [
+    "the-underveil"
+   ],
+   "Holder": null,
+   "Dive": true,
+   "Flux": 7,
+   "Trouble": 0,
+   "Cut": null,
+   "Market": "intel, by the dive",
+   "Present": []
+  }
+ ],
+ "Fixer": {
+  "Name": "Zenobia Nwosu",
+  "Called": "Zen",
+  "About": "Zenobia Nwosu, called Zen, keeps the back booth at the Melted Circuit and the city's job board in her head. She takes a tenth and has never once explained a job.",
+  "At": "the-melted-circuit",
+  "Lines": [
+   "Board is on the wall. Read it like everyone else.",
+   "I was about to call you. Sit.",
+   "Two people asked for you by name today. I told each about the other. You are welcome.",
+   "This one is above your station. That is why I am offering it. Somebody will be watching you do it.",
+   "They renamed the stair. You should go and look. Do not let it go to your head.",
+   "Someone very old and very far away said your name this morning. I would like you to know I had nothing to do with it."
+  ]
+ },
+ "People": [
+  {
+   "Id": "bao",
+   "Name": "Bao",
+   "What": "noodle cart, the Underveil stair",
+   "At": "the-underveil",
+   "First": "You eat, you talk, or you move.",
+   "Remembers": "whether the crew paid"
+  },
+  {
+   "Id": "marisol-vasquez",
+   "Name": "Marisol Vasquez",
+   "What": "customs officer, Blacklight Yards",
+   "At": "the-blacklight-shipping-yards",
+   "First": "I did not see you.",
+   "Remembers": "every crate the crew moved past her, and for whom"
+  },
+  {
+   "Id": "ruvim",
+   "Name": "Ruvim",
+   "What": "stabilizer mechanic, Outer Districts",
+   "At": "the-outer-districts",
+   "First": "It is holding. Do not ask me for how long.",
+   "Remembers": "who the crew bought parts from"
+  },
+  {
+   "Id": "sister-anselma",
+   "Name": "Sister Anselma",
+   "What": "Riftguard lay warden, Block 9",
+   "At": "the-outer-districts",
+   "First": "Close it or leave it. Do not stand there admiring it.",
+   "Remembers": "every rift the crew left open"
+  },
+  {
+   "Id": "teodoro-sorrento",
+   "Name": "Teodoro Sorrento",
+   "What": "Syndicate collector, the Underveil",
+   "At": "the-underveil",
+   "First": "Nothing personal. It is Tuesday.",
+   "Remembers": "a debt to the credit"
+  },
+  {
+   "Id": "yusra",
+   "Name": "Yusra",
+   "What": "dive-parlour owner, off the Plaza",
+   "At": "the-forgotten-plaza",
+   "First": "Half an hour, no deep nodes, and I keep your shoes.",
+   "Remembers": "who came up shaking"
+  },
+  {
+   "Id": "ignatius-corbett",
+   "Name": "Ignatius Corbett",
+   "What": "GridCorp junior auditor, the Spires hover-rail",
+   "At": "the-upper-spires",
+   "First": "I am not supposed to talk to contractors.",
+   "Remembers": "a kindness and will pay it back once, badly timed"
+  },
+  {
+   "Id": "leocadia",
+   "Name": "Leocadia",
+   "What": "age eleven, Outer Districts, runs messages",
+   "At": "the-outer-districts",
+   "First": "A credit to carry it. Two if it is a secret.",
+   "Remembers": "who lied to her"
+  },
+  {
+   "Id": "old-petrakis",
+   "Name": "Old Petrakis",
+   "What": "pigeon man, Forgotten Plaza",
+   "At": "the-forgotten-plaza",
+   "First": "They come back. Everything comes back here.",
+   "Remembers": "every truce the crew stood at"
+  },
+  {
+   "Id": "eszter-fennimore",
+   "Name": "Eszter Fennimore",
+   "What": "Resistance quartermaster, the Melted Circuit's cellar",
+   "At": "the-melted-circuit",
+   "First": "Sign for it. Yes, even you.",
+   "Remembers": "what the crew returned and what they did not"
+  }
+ ],
+ "Quests": [
+  {
+   "Id": "q41",
+   "Number": "4.1",
+   "Title": "Whose Lights",
+   "Where": "Outer Districts, Block 9; Ruvim asks",
+   "At": "the-outer-districts",
+   "Trouble": "A green tide shut Block 9 last month. Four hundred people moved back in anyway, on black-market stabilizers that are failing one by one.",
+   "Choices": [
+    {
+     "Name": "Seal it",
+     "Text": "Seal it with the Riftguard: the block is walled and warded, the families are rehoused across the district. Riftguard +2, Syndicate -1.",
+     "Standing": {
+      "Riftguard": 2,
+      "Syndicate": -1
+     },
+     "After": "glyph wards on the wall, Sister Anselma at the gate, and a queue twice as long at the next block's water point.",
+     "Strain": 0,
+     "Seals": true
+    },
+    {
+     "Name": "Keep it lit",
+     "Text": "Keep it lit with Syndicate stabilizers, properly paid for this time: the block stays a home. Syndicate +2, Riftguard -1.",
+     "Standing": {
+      "Syndicate": 2,
+      "Riftguard": -1
+     },
+     "After": "lights in every window, Teodoro collecting on Tuesdays, and the hum a little louder each week.",
+     "Strain": 0,
+     "Seals": false
+    }
+   ],
+   "Notes": [],
+   "Shard": "the Sky Burning, hour three (a resident's recording)."
+  },
+  {
+   "Id": "q42",
+   "Number": "4.2",
+   "Title": "The Quiet Crate",
+   "Where": "Blacklight Yards; Marisol Vasquez does not ask, she looks at it",
+   "At": "the-blacklight-shipping-yards",
+   "Trouble": "A crate for Zion's envoy has sat on the dock for three days. It is not glowing. It is leaking a little dust, and the dust is red.",
+   "Choices": [
+    {
+     "Name": "Deliver it",
+     "Text": "Deliver it to the envoy, unopened. Zion +2, Resistance -1.",
+     "Standing": {
+      "Zion": 2,
+      "Resistance": -1
+     },
+     "After": "the embassy's lights stay on all night, and a Ley-Guard pair appears on the Plaza.",
+     "Strain": 0,
+     "Seals": false
+    },
+    {
+     "Name": "Open it for the Resistance",
+     "Text": "Open it for the Resistance: fragments from the Karnak field, catalogued, and a list of what Zion is still looking for. Resistance +2, Zion -1.",
+     "Standing": {
+      "Resistance": 2,
+      "Zion": -1
+     },
+     "After": "a broadcast with pictures; the envoy stops coming to the Plaza.",
+     "Strain": 0,
+     "Seals": false
+    }
+   ],
+   "Notes": [],
+   "Shard": "Karnak 2115 (the manifest). This is the red dust Part 2 needs planted. Nobody in the scene remarks on the colour."
+  },
+  {
+   "Id": "q43",
+   "Number": "4.3",
+   "Title": "The Names",
+   "Where": "Forgotten Plaza; Eszter Fennimore asks",
+   "At": "the-forgotten-plaza",
+   "Trouble": "The Resistance wants the names of those who did not come back from Riven Sky painted on the Plaza wall. Zion's envoy offers to pay for a proper memorial in stone, with the names and without the reason.",
+   "Choices": [
+    {
+     "Name": "Paint",
+     "Text": "Paint: Resistance +2, Zion -1.",
+     "Standing": {
+      "Resistance": 2,
+      "Zion": -1
+     },
+     "After": "the wall, rough and legible, and people stopping at it. Somebody adds a name the cell does not recognise.",
+     "Strain": 0,
+     "Seals": false
+    },
+    {
+     "Name": "Stone",
+     "Text": "Stone: Zion +2, Resistance -1.",
+     "Standing": {
+      "Zion": 2,
+      "Resistance": -1
+     },
+     "After": "a handsome slab, an unveiling, and paint under it showing through by the second week.",
+     "Strain": 0,
+     "Seals": false
+    }
+   ],
+   "Notes": [],
+   "Shard": "Riven Sky's last log."
+  },
+  {
+   "Id": "q44",
+   "Number": "4.4",
+   "Title": "The Stair Where She Answers",
+   "Where": "Outer Districts, a tenement stair; Leocadia carries the message",
+   "At": "the-outer-districts",
+   "Trouble": "A thin place has opened on a fourth-floor landing. An old man talks to his wife through it every evening, and she answers. It is an echo. It is also growing.",
+   "Choices": [
+    {
+     "Name": "Close it",
+     "Text": "Close it with the Riftguard. Riftguard +2, Syndicate -1.",
+     "Standing": {
+      "Riftguard": 2,
+      "Syndicate": -1
+     },
+     "After": "a ward on the landing, and the old man on the step below it, most evenings.",
+     "Strain": 0,
+     "Seals": true
+    },
+    {
+     "Name": "Let the Syndicate run it",
+     "Text": "Let the Syndicate run it, tickets at the door, a stabilizer on the wall. Syndicate +2, Riftguard -1.",
+     "Standing": {
+      "Syndicate": 2,
+      "Riftguard": -1
+     },
+     "After": "a queue up the stair, and voices.",
+     "Strain": 0,
+     "Seals": false
+    },
+    {
+     "Name": "Sit with him one evening and tell nobody",
+     "Text": "Sit with him one evening and tell nobody. Everyone on the stair gains 1 Strain, and the crew hear one true thing.",
+     "Standing": {},
+     "After": "",
+     "Strain": 1,
+     "Seals": false
+    }
+   ],
+   "Notes": [],
+   "Shard": "a child's guide to the breach (the page on echoes)."
+  },
+  {
+   "Id": "q45",
+   "Number": "4.5",
+   "Title": "Shoes at the Door",
+   "Where": "Yusra's dive parlour",
+   "At": "the-forgotten-plaza",
+   "Trouble": "Three young divers went into the Riftnet on a dare. Two came up. The third is sitting in the chair with his eyes open, and his shoes are still by the door.",
+   "Choices": [
+    {
+     "Name": "Pull him out the Resistance way",
+     "Text": "Pull him out the Resistance way, through a back node, quietly; the parlour's logs are burned to cover it and Yusra loses her licence. Resistance +2, Zion -1 (it was Zion's old Mirage War layer he was caught in, and they wanted it left alone).",
+     "Standing": {
+      "Resistance": 2,
+      "Zion": -1
+     },
+     "After": "",
+     "Strain": 0,
+     "Seals": false
+    },
+    {
+     "Name": "Let Zion's technicians do it",
+     "Text": "Let Zion's technicians do it: they are good, they are fast, and they keep a copy of what he saw. Zion +2, Resistance -1. Yusra keeps the parlour.",
+     "Standing": {
+      "Zion": 2,
+      "Resistance": -1
+     },
+     "After": "",
+     "Strain": 0,
+     "Seals": false
+    }
+   ],
+   "Notes": [
+    "He comes up either way. What differs is who knows what was down there."
+   ],
+   "Shard": "the Mirage War."
+  },
+  {
+   "Id": "q46",
+   "Number": "4.6",
+   "Title": "The Runner's Book",
+   "Where": "the Melted Circuit, an auction nobody announced",
+   "At": "the-melted-circuit",
+   "Trouble": "A ley-line runner who rode the Wastes seventy years ago has died in the Outer Districts, very old. She left a bike that should not still run and a route book of how the lines move.",
+   "Choices": [
+    {
+     "Name": "To the Riftguard",
+     "Text": "To the Riftguard: a map of where the thin places will open next. Riftguard +2, Syndicate -1.",
+     "Standing": {
+      "Riftguard": 2,
+      "Syndicate": -1
+     },
+     "After": "wardens standing at corners a day before anything happens there.",
+     "Strain": 0,
+     "Seals": false
+    },
+    {
+     "Name": "To the Syndicate",
+     "Text": "To the Syndicate: the fastest smuggling roads on the continent. Syndicate +2, Riftguard -1.",
+     "Standing": {
+      "Syndicate": 2,
+      "Riftguard": -1
+     },
+     "After": "prices in the Underveil drop, and so does the quality of the questions.",
+     "Strain": 0,
+     "Seals": false
+    },
+    {
+     "Name": "To Leocadia",
+     "Text": "To Leocadia, who carried the old woman's messages for two years and was promised the bike. The crew know.",
+     "Standing": {},
+     "After": "",
+     "Strain": 0,
+     "Seals": false
+    }
+   ],
+   "Notes": [],
+   "Shard": "the first deep tap (the runner's margin note: \"lines notice\")."
+  }
+ ]
+}

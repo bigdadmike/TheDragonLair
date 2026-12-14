@@ -231,15 +231,36 @@ ICONICS = {
 }
 ORDER = ["marcus", "flavia", "jonah", "nyx"]
 
-def new_character(key):
-    c = {k: (dict(v) if isinstance(v, dict) else v) for k, v in ICONICS[key].items()}
+_LEVELS = None
+
+def sheet(key, level=3):
+    """An iconic's sheet at a level. Level 3 is ICONICS above; 4 to 10 are Gandor's, from the book's class tables
+    (data/iconics_levels.json, made by research/gandor_iconics_by_level.py; his level 3 equals ICONICS field for field).
+    NOTE: Fight below still plays the level-3 numbers draw for draw (its measured fights stand on that): a sheet's
+    "attacks": 2 and its bigger dice are not used by Fight yet."""
+    global _LEVELS
+    if level == 3: return ICONICS[key]
+    if _LEVELS is None:
+        import json, os
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "iconics_levels.json"), encoding="utf-8") as h:
+            _LEVELS = json.load(h)
+    s = dict(_LEVELS[key][str(level)])
+    a = dict(s["attack"])
+    for k, v in list(a.items()):
+        if isinstance(v, list): a[k] = tuple(v)
+        elif isinstance(v, dict): a[k] = {kk: (tuple(vv) if isinstance(vv, list) else vv) for kk, vv in v.items()}
+    s["attack"] = a
+    return s
+
+def new_character(key, level=3):
+    c = {k: (dict(v) if isinstance(v, dict) else v) for k, v in sheet(key, level).items()}
     c["key"] = key; c["hp"] = c["hp_max"]; c["hd"] = c["level"]
     c["bp_max"] = bp_pool(c["level"], c["affinity"]); c["bp"] = c["bp_max"]
     c["strain"] = 0; c["overdrawn"] = 0; c["mutations"] = 0
     if "charges" in c["attack"]: c["charges"] = c["attack"]["charges"]
     return c
 
-def new_crew(keys=ORDER): return [new_character(k) for k in keys]
+def new_crew(keys=ORDER, level=3): return [new_character(k, level) for k in keys]
 
 def skill_bonus(ch, skill):
     """A skill the sheet lists; otherwise the ability modifier (no proficiency)."""
