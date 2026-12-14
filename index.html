@@ -47,6 +47,11 @@ h2.row:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(-
 .book span{color:var(--dim);font-size:14px}
 .note{margin-top:30px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#0c0c16;color:#c7cbdb;font-size:14.5px}
 .note b{color:var(--amber)}
+.cin{margin:10px 0 22px}.cin h2{margin:0 0 4px;font-size:20px;letter-spacing:.12em;color:var(--amber)}.cin .lead{color:var(--dim);font-size:14.5px;margin:0 0 12px}
+.cin .reel{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cin figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0f0f1a}
+.cin video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.cin figcaption{padding:9px 12px 11px;font-size:14px}.cin figcaption b{display:block;font-size:15.5px}.cin figcaption span{color:var(--dim)}
 .fb{margin:6px 0 18px;border:2px solid var(--cyan,#3ee6ff);border-radius:12px;padding:14px 18px;background:linear-gradient(90deg,#062a30,#0c0c16);color:#e6e2d4;font-size:15px;box-shadow:0 0 18px rgba(62,230,255,.25)}
 .fb h2{margin:0 0 6px;font-size:19px;color:#3ee6ff}
 .fb a.mail{display:inline-block;margin-top:8px;padding:9px 16px;border-radius:8px;background:#3ee6ff;color:#05121a;font-weight:700;text-decoration:none;word-break:break-all}
@@ -71,6 +76,8 @@ footer a{color:var(--cyan)}
   <div class="sub">Simulacrum Studios &middot; games and game tools</div>
   <div class="press">&#9654; choose a game</div>
 </header>
+<section class="cin" id="cinema"><h2>&#9654; CINEMA</h2><p class="lead">Short films to drop you into each world before you play.</p><div class="reel"><figure><video controls preload="none" playsinline poster="cinema/starfall-the-ledger-and-the-long.jpg" src="cinema/starfall-the-ledger-and-the-long.mp4"></video><figcaption><b>Starfall: The Ledger and the Long</b><span>A forty-year-old ship, four hundred thousand marks owed, fifty-six days. 5&frac12; min.</span></figcaption></figure><figure><video controls preload="none" playsinline poster="cinema/split-horizon-the-true-cost-of-a-brightwater-restore.jpg" src="cinema/split-horizon-the-true-cost-of-a-brightwater-restore.mp4"></video><figcaption><b>Split Horizon: The True Cost of a Brightwater Restore</b><span>Rain, neon, and what a wire-runner pays each time they come back. 5 min.</span></figcaption></figure><figure><video controls preload="none" playsinline poster="cinema/inside-simulacrum-studios.jpg" src="cinema/inside-simulacrum-studios.mp4"></video><figcaption><b>Inside Simulacrum Studios</b><span>How one person and a team of AIs build all of this. 6 min.</span></figcaption></figure></div></section>
+
 
 
 <div class="fb" id="feedback"><h2>&#9993; Your feedback is the only cost</h2>
