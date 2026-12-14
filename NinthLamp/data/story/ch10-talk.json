@@ -1,0 +1,93 @@
+{
+ "_about": "chapter 10 talk, from the scribe file's TALK section (Shakespeare); Gandor K20, NL-106. Ysmay keeps chapter 9's words and gains chapter 10's.",
+ "People": {
+  "ysmay": {
+   "Where": "the step of the oldest lamp, or the fire",
+   "Look": "Thirty years younger than on the Patience, and very tired anyway.",
+   "Words": {
+    "NAME": [
+     "Ysmay. Still.",
+     "On a shelf in the ARREARS. Safe."
+    ],
+    "JOB": [
+     "I halved his BILL. I am retired."
+    ],
+    "BILL": [
+     "Three hundred years of it. I sold one name to be done."
+    ],
+    "ARREARS": [
+     "Down. Under the oldest LAMP. You will need a DOOR."
+    ],
+    "DOOR": [
+     "The sixth. It goes down to him."
+    ],
+    "LAMP": [
+     "Put out, not wrapped. It will not hear your words."
+    ],
+    "YEARS": [
+     "He gave them back at once. That is the terrible thing about him."
+    ],
+    "BYE": [
+     "Go well. Nearer the end, as I said."
+    ],
+    "UNKNOWN": [
+     "I have forgotten that, or I sold it."
+    ],
+    "KEY": [
+     "It takes the way home. Once. All of it."
+    ],
+    "ALDWIN": [
+     "He gave me the cup and the key. I chose the cup."
+    ],
+    "NOT": [
+     "Not until you have paid what you owe above."
+    ],
+    "YET": [
+     "Not until you have paid what you owe above."
+    ]
+   }
+  },
+  "aldwin": {
+   "Where": "the Chandlers' stair, Scene 4",
+   "Look": "The old man from the House of Arrears, sweeping the stair, step by step.",
+   "Words": {
+    "NAME": [
+     "I put it down somewhere. Here, I think."
+    ],
+    "JOB": [
+     "I sweep. In case I find it."
+    ],
+    "KEY": [
+     "Is that what this is? Take it. I feel I ought to give something to somebody."
+    ],
+    "YSMAY": [
+     "That is a nice name. I think I knew somebody nice."
+    ],
+    "BYE": [
+     "Mind the step."
+    ],
+    "UNKNOWN": [
+     "I had that a moment ago. Was it yours?"
+    ]
+   }
+  },
+  "brassey": {
+   "Where": "the old quays, Scene 3",
+   "Look": "A captain with his boots in the river, counting hulls.",
+   "Words": {
+    "NAME": [
+     "Brassey. Still keeping count."
+    ],
+    "JOB": [
+     "Boats out, boats in."
+    ],
+    "YSMAY": [
+     "Went into the city. Said, the workshop."
+    ],
+    "BYE": [
+     "I will be here."
+    ]
+   }
+  }
+ }
+}

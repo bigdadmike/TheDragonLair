@@ -418,7 +418,7 @@ class Fight(object):
                     self.tally.hero_down(lit)
                     out.append('  %d damage. %s is DOWN%s.' % (dmg_roll, target['Name'], '' if lit else ', in the dark (the dark counts it)'))
                 else:
-                    out.append('  %d damage. %s sinks down and is still.' % (dmg_roll, target['Name'].capitalize()))
+                    out.append('  %d damage. %s sinks down and is still.' % (dmg_roll, target['Name'][0].upper() + target['Name'][1:]))   # NL-106: capitalize() made it "the host"
             else:
                 out.append('  %d damage. %s has %d left.' % (dmg_roll, target['Name'][0].upper() + target['Name'][1:], target['Hp']))
             if broke:
@@ -1167,3 +1167,167 @@ class CroftFight(Fight):
                 self.log += self._swing(e['Name'][0].upper() + e['Name'][1:], 'an old blade' if not guard else 'both hands', h,
                                         [(st['Atk'], 'attack')] + ([(1, 'master setting')] if rules.STYLE == 'master' else []), st['Dmg'], adv=adv)
             self._check_end()
+
+
+# ---------------------------------------------------------------------- NL-105 (Gandor K19 s5): the square of the oldest lamp, chapter 9
+class SquareFight(Fight):
+    """K19 s5: the first-lamp square. Four soldiers of the Host at the start; then TWO at round 2 (one from each side street), ONE at round 3 and
+    ONE at round 4 (K19 addendum 1, ruled from the board: research\\sim_nl_ch09_board_out.txt). The oldest lamp is dark and CANNOT be lit (put out, not wrapped): the hand-lamp's light only, the dark tally runs
+    all fight. WIN: the end of round 6 with anyone standing ('stood': Ysmay lowers her hand), or every soldier down once the last have come
+    ('won'). LOSS: everyone down ('lost'). over: 'stood' | 'won' | 'lost'."""
+    SURVIVE = 6
+
+    def __init__(self, heroes, rows, bearer=None, late=(2, 1, 1)):   # K19 addendum 1 (Gandor 12-14 13:38): 2,2,2 measured 51 % on the board; RULED 2,1,1 (28.8 %)
+        self.late = list(late)
+        self._ready = False
+        n0 = sum(r.count('E') for r in rows)
+        self.n_sold = n0
+        Fight.__init__(self, heroes, rows, bearer=bearer, foes=['a soldier of the Host %d' % (i + 1) for i in range(n0)], fourth=False, stats=SOLDIER)
+        self.log.append('THE SQUARE OF THE OLDEST LAMP. Ysmay lifts her hand. Stand six rounds, or put them all down. The lamp is out; it will not hear your words.')
+        self._ready = True
+        self._begin_turn()
+
+    def _begin_turn(self):
+        if self._ready:
+            Fight._begin_turn(self)
+
+    def can_light(self):
+        return False                                               # K19 s5: it lights only with a name (chapter 13)
+
+    def _street(self, side):
+        """A free square on the west (0) or east (1) edge: a side street's mouth, nearest the lamp first."""
+        x = 0 if side == 0 else self.b.w - 1
+        for xx in ((x, x + 1) if side == 0 else (x, x - 1)):
+            for y in range(self.b.h):
+                if self.walkable(xx, y) and not self.b.at(xx, y):
+                    return (xx, y)
+        return None
+
+    def _advance(self, skip_begin=False):
+        self.turn += 1
+        if self.turn >= len(self.order):
+            if self.round >= self.SURVIVE and self.standing('party'):
+                self.over = 'stood'
+                self.log.append('Six rounds. Ysmay lowers her hand.')
+                return
+            self.turn = 0
+            self.round += 1
+            self.log.append('-- Round %d of %d --' % (self.round, self.SURVIVE))
+            if 2 <= self.round <= 1 + len(self.late):
+                came = 0
+                for n in range(self.late[self.round - 2]):
+                    side = (n + self.round) % 2                      # two: one from each street; one: west, east, west by turns
+                    q = self._street(side) or self._street(1 - side)
+                    if not q:
+                        break
+                    self.n_sold += 1
+                    nm = 'a soldier of the Host %d' % self.n_sold
+                    self.b.place(nm, q[0], q[1], Side='foe', Name=nm, Hp=SOLDIER['Hp'], Max=SOLDIER['Hp'], Ac=SOLDIER['Ac'], Owed=True, Dex=0)
+                    self.order.append(nm)
+                    came += 1
+                if came:
+                    self.log.append('Out of the side streets: %d more.' % came)
+        if not skip_begin:
+            self._begin_turn()
+
+    def _check_end(self):
+        if not self.standing('party'):
+            self.over = 'lost'
+        elif not self.standing('foe') and self.round >= 1 + len(self.late):
+            self.over = 'won'
+
+
+# ---------------------------------------------------------------------- NL-106 (Gandor K20 s4): the sixth door, chapter 10
+DOOR_GUARD = {'Hp': 24, 'Ac': 13, 'Atk': 5, 'Dmg': (1, 8, 2), 'Attacks': 1, 'Speed': 5, 'Dex': 0, 'Owed': True}    # K20 s4: the king's bound debtors
+
+
+class DoorFight(Fight):
+    """K20 s4: the stair under the oldest lamp. SIX door guards (HP 24, AC 13, +5, 1d8+2). The lamp's base is dark and cannot be lit.
+    SHOVE (the fight's L order): an action, Athletics against DC 13: a guard next to the hero is pushed one square back toward the door
+    (the gap in the top wall); a guard pushed from the row under the door goes through it and is GONE. WIN: every guard beaten or
+    pushed past the door ('won'). LOSS: everyone down ('lost'); they do not pursue past the door. over: 'won' | 'lost'."""
+    SHOVE_DC = 13
+
+    def __init__(self, heroes, rows, bearer=None, guards=6, hp=None):
+        self.door = next(((x, 0) for x, c in enumerate(rows[0]) if c == '.'), (3, 0))
+        self.pushed = 0
+        self._ready = False
+        self.guard = dict(DOOR_GUARD, Hp=hp or DOOR_GUARD['Hp'])
+        es = [(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == 'E']
+        Fight.__init__(self, heroes, rows, bearer=bearer, foes=['a door guard %d' % (i + 1) for i in range(len(es))], fourth=False, stats=self.guard)
+        extra = [self.door, (self.door[0], 1)]                      # the sixth comes up the stair behind the five
+        for i in range(max(0, guards - len(es))):
+            q = next((p for p in extra if self.walkable(*p) and not self.b.at(*p)), None)
+            if not q:
+                break
+            nm = 'a door guard %d' % (len(es) + i + 1)
+            self.b.place(nm, q[0], q[1], Side='foe', Name=nm, Hp=self.guard['Hp'], Max=self.guard['Hp'], Ac=self.guard['Ac'], Owed=True, Dex=0)
+            self.order.append(nm)
+        self.log.append('THE SIXTH DOOR. They have been told to let no one through. They do not follow past the door. Somebody has to go to them: put them down, or shove them back through it.')
+        self._ready = True
+        self._begin_turn()
+
+    def _begin_turn(self):
+        if self._ready:
+            Fight._begin_turn(self)
+
+    def shovable(self):
+        """The guards next to the hero whose turn it is, nearest the door first."""
+        if not self.hero_turn() or self.acted:
+            return []
+        t = self.tok(self.current())
+        near = [k for k in self.standing('foe') if board_mod.Board.distance((t['X'], t['Y']), (self.tok(k)['X'], self.tok(k)['Y'])) <= 1]
+        return sorted(near, key=lambda k: (self.tok(k)['Y'], abs(self.tok(k)['X'] - self.door[0])))
+
+    def can_light(self):
+        return bool(self.shovable())                                # the L order is SHOVE here; the lamp cannot be lit (K19 s5)
+
+    def _back(self, e):
+        """Where a shove sends a guard: one square nearer the door, or 'gone' from the row under it, or None (no room)."""
+        if e['Y'] <= 1:
+            return 'gone'
+        opts = [(x, e['Y'] - 1) for x in (e['X'], e['X'] - 1, e['X'] + 1)
+                if self.walkable(x, e['Y'] - 1) and not self.b.at(x, e['Y'] - 1)]
+        opts.sort(key=lambda q: abs(q[0] - self.door[0]))
+        return opts[0] if opts else None
+
+    def light(self, target=None):
+        ts = self.shovable()
+        if not ts:
+            return []
+        k = self.current()
+        t = self.tok(k)
+        target = target if target in ts else ts[0]
+        e = self.tok(target)
+        self.acted = True
+        parts = rules.skill_parts(t['Hero'], 'Athletics')
+        roll = rules.d20()
+        self.log += dice.check_lines('%s shoves %s back toward the door (Athletics)' % (t['Name'], e['Name']), roll, parts, self.SHOVE_DC)
+        if dice.passed(roll, parts, self.SHOVE_DC):
+            to = self._back(e)
+            if to == 'gone':
+                self.pushed += 1
+                self.log.append('%s goes back through the door and down the stair, and is not seen again.' % (e['Name'][0].upper() + e['Name'][1:]))
+                i = self.order.index(target)
+                self.order.remove(target)
+                if i < self.turn:
+                    self.turn -= 1
+                del self.b.tokens[target]
+            elif to:
+                e['X'], e['Y'] = to
+                self.log.append('%s gives up a square.' % (e['Name'][0].upper() + e['Name'][1:]))
+            else:
+                self.log.append('%s has nowhere to go: the stair behind it is full.' % (e['Name'][0].upper() + e['Name'][1:]))
+        else:
+            self.log.append('%s does not move.' % (e['Name'][0].upper() + e['Name'][1:]))
+        self._check_end()
+        if not self.over:
+            self._advance()
+        return self._drain()
+
+    def _check_end(self):
+        if not self.standing('party'):
+            self.over = 'lost'
+        elif not self.standing('foe'):
+            self.over = 'won'
+

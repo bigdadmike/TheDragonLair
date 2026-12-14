@@ -96,7 +96,7 @@ def _branch(t):
     for d in re.findall(r'Do: (.*?)(?= Then | Failure: | Scene \d|$)', t):
         dos += [x.strip().rstrip('.') for x in d.split(';') if x.strip()]
     dos += re.findall(r'with ([A-Z][A-Z-]+)', t)                    # "Then Scene 5, with DARK-ON."
-    say = re.split(r'(?:^|(?<=[.!?"] ))(?:Then |Do: |Scene \d+[a-z]?|Either way|END OF CHAPTER|FIGHT |CAMP|Check: |After: )', t)[0].strip()
+    say = re.split(r'(?:^|(?<=[.!?"] ))(?:Then (?=Scene |the fight|the first reply|END |FIGHT |CAMP|interlude |chapter )|Do: |Scene \d+[a-z]?|Either way|END OF CHAPTER|FIGHT |CAMP|Check: |After: )', t)[0].strip()   # NL-106: "Then it is his again." is prose, not a way on
     if re.match(r'^(Scene \d+|Do: |Then |CAMP|FIGHT |END)', t):
         say = ''
     return say, dos

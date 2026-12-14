@@ -61,6 +61,8 @@ PAL = {
     'crag': [(110, 106, 100), (94, 90, 86), (126, 122, 116)],
     'marsh': [(58, 84, 64), (50, 76, 70), (66, 92, 60)],
 }
+PANELS = os.path.join(HERE, '..', 'data', 'story', 'panels')     # ART-33: comic panels, when made and passed
+PANEL_HEIGHTS = (216, 162)                                       # above the words if they fit under it; if not, the pictures go first on their own plate
 INK, GOLD, DIM, BG = (226, 220, 204), (240, 196, 96), (150, 146, 136), (18, 16, 22)
 CRYPT_TOP = "###.###"                                          # Dexter NL-98: K18, Coldbrook's undercroft (the stair in the top wall)
 ARREARS_TOP = "#.#X#.#"                                        # Dexter NL-93: K17, the House of Arrears (the black door X in the far wall)
@@ -1096,9 +1098,27 @@ class View(object):
                 body += self.wrap(l, self.font, wd - 40)
             opts = ['Space  go on']
         ht = 70 + 24 * len(body) + 26 * sum(len(self.wrap(o, self.font, wd - 60)) for o in opts)
-        self.box(x, y, wd, min(ht, ROWS * TS - 40))
+        panels = self.scene_panels(w.scene['Id'])                # ART-33: a panel pair above the words, where art exists
+        ph = next((h for h in PANEL_HEIGHTS if ht + h + 14 <= ROWS * TS - 40), 0) if panels else 0   # the words always fit first
+        self.plate_up = bool(panels) and not ph and getattr(self, '_plate_seen', None) != w.scene['Id']
+        if self.plate_up:                                        # too many words to share the box: the pictures first, large, then the words
+            return self.draw_plate(s, panels, x, y, wd)
+        self.box(x, y, wd, min(ht + (ph + 14 if ph else 0), ROWS * TS - 40))
         self.screen.blit(self.big.render(s['Name'].upper(), True, GOLD), (x + 20, y + 14))
         yy = y + 46
+        if ph:
+            pw = ph * 16 // 9
+            gap = 20
+            px = x + (wd - (pw * len(panels) + gap * (len(panels) - 1))) // 2
+            for raw in panels:
+                key = (id(raw), ph)
+                if key not in self._panel_scaled:
+                    self._panel_scaled[key] = pygame.transform.smoothscale(raw, (pw, ph))
+                self.screen.blit(self._panel_scaled[key], (px, yy))
+                pygame.draw.rect(self.screen, (18, 14, 20), (px - 2, yy - 2, pw + 4, ph + 4), 2)     # ink
+                pygame.draw.rect(self.screen, DIM, (px - 3, yy - 3, pw + 6, ph + 6), 1)             # and the frame's thin line
+                px += pw + gap
+            yy += ph + 14
         for l in body:
             self.screen.blit(self.font.render(l, True, INK if not l.startswith('[ROLL]') else (150, 200, 240)), (x + 20, yy))
             yy += 24
@@ -1114,6 +1134,49 @@ class View(object):
                 self.screen.blit(self.font.render(('    ' if i else '') + l, True, (255, 244, 214) if hot else GOLD), (x + 20, yy))
                 yy += 26
             self.reply_rects.append((pygame.Rect(x + 12, top - 2, wd - 24, yy - top), n))
+
+    def draw_plate(self, s, panels, x, y, wd):
+        """ART-33: a scene's panels on their own, before its words: a pair side by side, or one large. Space or a click reads on."""
+        pw = (wd - 60) // 2 if len(panels) > 1 else wd - 60
+        ph = pw * 9 // 16
+        self.box(x, y, wd, 46 + ph + 58)
+        self.screen.blit(self.big.render(s['Name'].upper(), True, GOLD), (x + 20, y + 14))
+        px, yy = x + 20, y + 46
+        for raw in panels:
+            key = (id(raw), ph)
+            if key not in self._panel_scaled:
+                self._panel_scaled[key] = pygame.transform.smoothscale(raw, (pw, ph))
+            self.screen.blit(self._panel_scaled[key], (px, yy))
+            pygame.draw.rect(self.screen, (18, 14, 20), (px - 2, yy - 2, pw + 4, ph + 4), 2)
+            pygame.draw.rect(self.screen, DIM, (px - 3, yy - 3, pw + 6, ph + 6), 1)
+            px += pw + 20
+        self.screen.blit(self.font.render('Space  read on', True, GOLD), (x + 20, yy + ph + 18))
+        self.reply_rects = []
+
+    def plate_done(self):
+        """The player has looked: on to the scene's words. True if a plate was up (the key or click is used up)."""
+        if getattr(self, 'plate_up', False) and self.w.scene:
+            self._plate_seen, self.plate_up = self.w.scene['Id'], False
+            return True
+        return False
+
+    def scene_panels(self, sid):
+        """ART-33 (Dexter): up to two comic panels for a scene, from data/story/panels: <ch>-<sNN>_1 and _2 (.webp, .png or .jpg,
+        16:9). Read when the scene starts (its first draw); only the scene on screen is kept. None made: an empty list, and the
+        scene draws as it always has."""
+        if getattr(self, '_panel_sid', None) != sid:
+            self._panel_sid, self._panel_raw, self._panel_scaled = sid, [], {}
+            stem = sid.replace(':', '-')
+            for n in (1, 2):
+                for ext in ('.webp', '.png', '.jpg'):
+                    path = os.path.join(PANELS, '%s_%d%s' % (stem, n, ext))
+                    if os.path.exists(path):
+                        try:
+                            self._panel_raw.append(pygame.image.load(path).convert())
+                        except Exception:
+                            pass
+                        break
+        return self._panel_raw
 
     def reply_bar(self, rect, hot):
         """The bar behind a reply. Hot (the mouse is on it): a warm fill, a gold edge on the left and a small arrow, so
@@ -1139,7 +1202,13 @@ class View(object):
         weir = (not f.lamp and [str(r) for r in f.rows] == WEIR_ROWS)   # Dexter NL-42: chapter 2's drowned weir is a painted 7x7 board
         clerks = bool(getattr(f, 'flicker', False))                  # Dexter NL-65: chapter 3's clerk's road, the half-wrapped lamp
         under = (not f.lamp and len(f.rows) == 6 and str(f.rows[0]) == UNDERCROFT_TOP)   # Dexter NL-75: chapter 4's undercroft
-        if clerks:
+        doorf = hasattr(f, 'SHOVE_DC')                            # Dexter NL-108: chapter 10's stair to the sixth door
+        sqf = hasattr(f, 'SURVIVE')                               # Dexter NL-108: chapter 9's square of the oldest lamp
+        if doorf:
+            board = self.board_picture('sixth-door-board.png')
+        elif sqf:
+            board = self.board_picture('oldest-lamp-square-board.png')
+        elif clerks:
             board = self.board_picture('clerks-board-torn.png' if getattr(f, 'steady', False) else 'clerks-board.png')
         elif under:                                               # the rats' fight starts three abreast at the far wall: the nest is theirs
             board = self.board_picture('undercroft-board-nest.png' if str(f.rows[1]).count('E') > 1 else 'undercroft-board.png')
@@ -1159,14 +1228,15 @@ class View(object):
         arrears = str(f.rows[0]) == ARREARS_TOP
         cford = len(f.rows) == 7 and str(f.rows[3]) == '~~...~~'
         ccrypt = str(f.rows[0]) == CRYPT_TOP
-        inset = bool(board) and not weir and not clerks and not under and not deck and not arrears and not cford and not ccrypt and not hasattr(f, 'ROUNDS')
+        inset = bool(board) and not weir and not clerks and not under and not deck and not arrears and not cford and not ccrypt and not hasattr(f, 'ROUNDS') and not doorf and not sqf
         if inset:                                                 # Dexter 12-07: the cellar is a painted board; its 5x5 floor is the middle
             ox, oy = ox + cs, oy + cs
         self.fight_geom = (ox, oy, cs)
         fx0, fy0 = (ox - cs, oy - cs) if inset else (ox, oy)      # the frame's corner: the board's, not the floor's
         self.box(fx0 - 16, fy0 - 26, cs * 7 + 32, cs * 7 + 84)          # room for two rows of orders under the board (the fight by mouse)
         defend = hasattr(f, 'ROUNDS')                              # NL-71 (K15 s4): the Third Gate, round n of 8
-        scr.blit(self.small.render(('THE THIRD GATE   round %d of %d   the lamp is %s   the dark counts %d' % (f.round, f.ROUNDS, 'LIT' if f.lamp_lit else 'WRAPPED', f.tally.points)) if defend else '%s   round %d   the dark counts %d' % ("THE CLERK'S ROAD" if clerks else 'THE UNDERCROFT' if under else 'THE PATIENCE' if deck else 'THE HOUSE OF ARREARS' if arrears else 'THE FORD AT COLDBROOK' if cford else 'THE UNDERCROFT AT COLDBROOK' if ccrypt else ('THE RING ON THE GREEN' if f.lamp else ('THE DROWNED WEIR' if weir else 'THE OIL CELLAR')), f.round, f.tally.points), True, GOLD), (fx0, fy0 - 20))
+        square = hasattr(f, 'SURVIVE')                             # NL-105 (K19 s5): the square of the oldest lamp, round n of 6
+        scr.blit(self.small.render(('THE SIXTH DOOR   round %d   pushed back %d   the dark counts %d' % (f.round, f.pushed, f.tally.points)) if hasattr(f, 'SHOVE_DC') else ('THE SQUARE OF THE OLDEST LAMP   round %d of %d   the lamp is OUT   the dark counts %d' % (f.round, f.SURVIVE, f.tally.points)) if square else ('THE THIRD GATE   round %d of %d   the lamp is %s   the dark counts %d' % (f.round, f.ROUNDS, 'LIT' if f.lamp_lit else 'WRAPPED', f.tally.points)) if defend else '%s   round %d   the dark counts %d' % ("THE CLERK'S ROAD" if clerks else 'THE UNDERCROFT' if under else 'THE PATIENCE' if deck else 'THE HOUSE OF ARREARS' if arrears else 'THE FORD AT COLDBROOK' if cford else 'THE UNDERCROFT AT COLDBROOK' if ccrypt else ('THE RING ON THE GREEN' if f.lamp else ('THE DROWNED WEIR' if weir else 'THE OIL CELLAR')), f.round, f.tally.points), True, GOLD), (fx0, fy0 - 20))
         if board:
             scr.blit(board, (fx0, fy0))
         kinds = {'#': 'wall', '~': 'marsh', 'L': 'cobble', '.': 'grass', 'P': 'grass', 'E': 'grass'}
@@ -1190,7 +1260,7 @@ class View(object):
                     scr.blit(shade, (ox + x * cs, oy + y * cs))
                 if not board:
                     pygame.draw.rect(scr, (40, 40, 50), (ox + x * cs, oy + y * cs, cs, cs), 1)
-                if c == '~':                                         # ART-08: water squares move (only just, in the dark)
+                if c == '~' and not sqf:                             # ART-08: water squares move (the square's ~ is broken paving, NL-108) (only just, in the dark)
                     self.glints(ox + x * cs, oy + y * cs, cs, 4, ('fight', x, y), dim=not f.lit(x, y))
         area = (fx0, fy0, cs * 7, board.get_height() if board else cs * len(f.rows))   # ART-02: painted lights on the picture's squares, the great lamp on the floor's; never past the board
         solid = solid_of(f.rows)                                    # ART-09: the board's walls, for shadows
@@ -1291,7 +1361,8 @@ class View(object):
             if f.targets() and not f.acted:
                 bits.append(('A attack (%s)' % t['Attack'][0], 'attack'))
             if f.can_light():
-                bits.append(('L say the lamp\'s words: no price; he steps aside' if getattr(f, 'words', False) else   # K14 s3 (PX-92, Shakespeare 14:22; was Dexter's stand-in)
+                bits.append(('L shove a guard back toward the door: Athletics DC %d' % f.SHOVE_DC if hasattr(f, 'SHOVE_DC') else   # NL-106 (K20 s4)
+                             'L say the lamp\'s words: no price; he steps aside' if getattr(f, 'words', False) else   # K14 s3 (PX-92, Shakespeare 14:22; was Dexter's stand-in)
                              'L tear the cloth away: Athletics DC 12, no price' if (getattr(f, 'flicker', False) or hasattr(f, 'ROUNDS')) else   # NL-71: K13 and K15, the cloth costs nothing
                              'L light the lamp: it will take a memory [choose which]', 'light'))
             bits.append(('Space end turn', 'end'))
@@ -1620,9 +1691,12 @@ def handle(v, w, ev):
         if next_chapter(v):
             return True
     if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
-        handle_click(v, ev.pos)
+        if not v.plate_done():                               # ART-33: a click on a scene's picture plate reads on
+            handle_click(v, ev.pos)
         return True
     if ev.type != pygame.KEYDOWN:
+        return True
+    if ev.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER) and v.plate_done():
         return True
     v.stop_walk()                                            # any key ends a clicked walk
     if v.setup:

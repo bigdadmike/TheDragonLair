@@ -18,6 +18,8 @@ from . import fight as fight_mod, journal as journal_mod, party, rng, rules, scr
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 STORY = os.path.join(ROOT, 'data', 'story')
+GAP = '---- ----'                                  # NL-105 (K19 s2): a struck name, on screen; the reader says "a name you do not know"
+
 DIRS = {'N': (0, -1), 'S': (0, 1), 'E': (1, 0), 'W': (-1, 0)}
 DARK_GAP = 3        # Dexter 12-02 10:03: the dark sends no more than one a mile (3 steps). STANDS (Gandor K9 5, 12-07)
 DARK_SENDS = ('The dark sends one: a shape at the edge of the hand-lamp\'s light, keeping pace. It does not come closer, and after a while it falls behind.',
@@ -40,7 +42,7 @@ def _load(name):
 
 
 class World(object):
-    def __init__(self, chapter='ch01', seed=None, heroes=None, style='thick', own_dice=False):
+    def __init__(self, chapter='ch01', seed=None, heroes=None, style='thick', own_dice=False, carry=None):
         self.chapter = chapter
         self.data = json.loads(_load('%s-map.json' % chapter))
         self.scenes = script.parse(_load('%s-the-ninth-lamp.md' % chapter), chapter)
@@ -73,6 +75,10 @@ class World(object):
         self.over = False
         self.log = []
         self._light_cache = {}
+        if carry is not None:         # NL-105: what the last chapter hands on is here BEFORE the first scene opens (chapter 9 opens on STRUCK-NAME)
+            self.journal = carry.journal
+            self.flags += [f for f in carry.flags if not f.startswith('seen=') and f not in self.flags]
+            self.items += [i for i in carry.items if i not in self.items]
         self._fire_here(start=True)
 
     # ------------------------------------------------------------------ the map
@@ -146,12 +152,19 @@ class World(object):
             m = re.match(r'\(With FLAG ([a-z0-9-]+)\)', t)
             if m and m.group(1) not in self.flags:
                 continue
+            m = re.match(r'\(Without FLAG ([a-z0-9-]+)\)', t)       # NL-106: a reply only while a flag is NOT set
+            if m and m.group(1) in self.flags:
+                continue
+            if sid == 'ch10:s08' and 'Hold up the Seal' in t and 'the-seal' not in self.items:   # NL-106 (K20 s4): the Seal AND the flag
+                continue
             if sid.endswith('s09b'):
                 if t.startswith('Take the filling can') and 'lamp-oil' in self.items + self.flags:
                     continue
                 if 'trapdoor-open' in self.flags and ('knot' in t or t.startswith(('Break the bolt', 'Cut the cord'))):
                     continue
             if sid == 'ch08:s08' and 'fought-the-host' in self.flags and t.startswith('Speak the lamp words'):   # NL-96 (K18 s2): the guardian knows
+                continue
+            if sid == 'ch09:s07' and 'unwrite' in t and 'asked-the-folio' in self.flags:   # NL-105 hand-play: asked once, answered or not
                 continue
             if sid == 'ch07:s11' and 'minute-lost' in self.flags and t.startswith('Let her go'):   # NL-92 (K17 s5): the minute is lost
                 continue
@@ -162,6 +175,8 @@ class World(object):
                 if t.startswith('Search') and 'boy-found' in self.flags:
                     continue
             out.append(i)
+        if not out and self.scenes[sid]['Replies'] and all(re.match(r'\(With FLAG ', r['Text']) for r in self.scenes[sid]['Replies']):
+            out = list(range(len(self.scenes[sid]['Replies'])))      # NL-106: every way on is by flag and none is set (ch10 s02 without interlude 5): offer them all
         return out
 
     def m(self, map_id=None):
@@ -510,6 +525,11 @@ class World(object):
                 if m.group(1) not in self.flags:
                     continue
                 p = p[m.end():]
+            m = re.match(r'\(Without FLAG ([a-z0-9-]+)\)\s*', p)       # NL-106
+            if m:
+                if m.group(1) in self.flags:
+                    continue
+                p = p[m.end():]
             shown.append(p)
         return [self.words(p) for p in shown] + extra
 
@@ -525,11 +545,12 @@ class World(object):
             ck = script.outcome(r['Leads'])['Check']
             who = self.best(ck['Skill'])[0]['Name'] if ck else self.party[0]['Name']
             text = self.words(r['Text']).replace(self.party[0]['Name'] + ',', who + ',', 1) if '{hero}' in r['Text'] else self.words(r['Text'])
-            text = re.sub(r'^\((With FLAG [a-z0-9-]+|Once found)\)\s*', '', text)
+            text = re.sub(r'^\((With(?:out)? FLAG [a-z0-9-]+|Once found)\)\s*', '', text)
             if ck and self.tried(self.scene['Id'], rs.index(r)):
                 text += '  [%s has tried]' % self.tried(self.scene['Id'], rs.index(r))
             elif ck:                                   # Gandor 10:37: the dice are shown before the choice
                 h, parts = self.best(ck['Skill'])
+                parts = parts + self.extra_parts(self.scene['Id'], r['Text'])
                 need = ck['Dc'] - sum(a for a, _ in parts)
                 pct = max(5, min(95, (21 - need) * 5))
                 adv = re.search(r'Advantage With FLAG ([a-z0-9-]+)', r['Leads'])
@@ -544,7 +565,8 @@ class World(object):
     def words(self, text):
         """{hero}, {hero:lighter} and {party} filled in."""
         best = self.scene.get('Hero') if self.scene else None
-        text = text.replace('{hero:lighter}', self.lighter()['Name'])
+        text = text.replace('{hero:lighter}', self.flags_value('key-holder') or self.lighter()['Name'])   # NL-106: once the Toll Key is held, its holder
+        text = text.replace('{hero:years}', self.flags_value('struck-hero') or self.party[0]['Name']).replace('{struck}', GAP)   # NL-105 (K19 s2)
         text = text.replace('{hero}', best or self.party[0]['Name'])
         return text.replace('{party}', ', '.join(h['Name'] for h in self.party[:-1]) + ' and ' + self.party[-1]['Name'])
 
@@ -599,6 +621,14 @@ class World(object):
             else:
                 self.fight = fight_mod.CroftFight(self.party, rows, lit_stair='coldbrook-lit' in self.flags, bearer=hb)
             self.scene['Coldbrook'] = o['Fight']
+        elif o['Fight'] == 'sixth-door':                  # NL-106 (Gandor K20 s4): the door's guards on the stair
+            rows = fight_mod.parse_rows(_load('%s-the-ninth-lamp.md' % self.chapter), 'sixth-door')
+            self.fight = fight_mod.DoorFight(self.party, rows, bearer=bearer if 'hand-lamp' in self.items else '')
+            self.scene['Door'] = True
+        elif o['Fight'] == 'first-lamp-square':           # NL-105 (Gandor K19 s5): the square of the oldest lamp
+            rows = fight_mod.parse_rows(_load('%s-the-ninth-lamp.md' % self.chapter), 'first-lamp-square')
+            self.fight = fight_mod.SquareFight(self.party, rows, bearer=bearer if 'hand-lamp' in self.items else '')
+            self.scene['Square'] = True
         elif o['Fight'] == 'house-of-arrears':            # NL-92 (Gandor K17 s5): the walkers, the door guardian, the shelves
             rows = fight_mod.parse_rows(_load('%s-the-ninth-lamp.md' % self.chapter), 'house-of-arrears')
             self.fight = fight_mod.HouseFight(self.party, rows, rang='rang-the-bell' in self.flags, bearer='')
@@ -637,6 +667,41 @@ class World(object):
         """Who has already taken the check on reply i of scene sid (K10 s6: one try), or None."""
         return self.flags_value('tried=%s#%d' % (sid, i))
 
+    def extra_parts(self, sid, reply_text):
+        """NL-105 (K19 s3): a part a flag adds to one check, shown on the roll by name (not advantage)."""
+        if sid == 'ch09:s10' and 'host-stood-down' in self.flags and 'step aside' in reply_text:
+            return [(2, 'the Host stood down')]
+        return []
+
+    def struck_name(self):
+        """NL-105 (K19 s2, K7 ruling 6): strike one name from everyone. The hero with the most YEARS GIVEN to the Rod loses the name
+        of their thread PERSON (a tie: the one who used the Rod last); if nobody gave a year, it is Oswin's own name. The person
+        lives; the name is a gap on every line that held it, and chapter 12 can buy it back (kept in struck-name=). Returns lines."""
+        if 'struck-years' in self.flags or 'struck-oswin' in self.flags or any(h['Threads']['person'].startswith(GAP) for h in self.party):
+            return []                                                # once; and a save loaded into chapter 9 is not struck again
+        top = max(h.get('YearsGiven', 0) for h in self.party)
+        if top <= 0:
+            self.flags += ['struck-oswin', 'struck-name=Oswin']
+            name = 'Oswin'
+        else:
+            tied = [h for h in self.party if h.get('YearsGiven', 0) == top]
+            last = self.flags_value('rod-last')
+            hero = next((h for h in tied if h['Name'] == last), tied[0])
+            name = hero['Threads']['person'].split(',', 1)[0].strip()
+            self.flags += ['struck-years', 'struck-hero=%s' % hero['Name'], 'struck-name=%s' % name]
+            hero['Threads']['person'] = hero['Threads']['person'].replace(name, GAP, 1)
+            self.life(hero['Name'], 'Woke at Coldbrook knowing a face, and a place, and everything but the name.')
+        for l in self.journal.lines:                                 # every line that held the name holds the gap now
+            if l.get('Text') and name in l['Text']:
+                l['Text'] = l['Text'].replace(name, GAP)
+        for h in self.party:
+            h['Life'] = [t.replace(name, GAP) for t in h.get('Life', [])]
+        return []
+
+    def life_choices(self, holder):
+        """NL-105 (K19 s4): what the Loose Folio can take: one of the holder's Life lines not already a gap."""
+        return [{'Id': i, 'Who': holder['Name'], 'Kind': 'life', 'Text': t} for i, t in enumerate(holder.get('Life', [])) if t != GAP]
+
     def lighter(self):
         return next((h for h in self.party if h['Name'] == self.flags_value('lighter')), self.party[-1])
 
@@ -671,6 +736,7 @@ class World(object):
         if not ck or self.tried(self.scene['Id'], i):
             return None
         h, parts = self.best(ck['Skill'])
+        parts = parts + self.extra_parts(self.scene['Id'], rs[i]['Text'])
         return {'Hero': h['Name'], 'Skill': ck['Skill'], 'Dc': ck['Dc'], 'Parts': parts}
 
     def pick(self, i):
@@ -716,7 +782,10 @@ class World(object):
         if o['Check']:
             ck = o['Check']
             h, parts = self.best(ck['Skill'])
+            parts = parts + self.extra_parts(sid0, r['Text'])
             self.scene['Hero'] = h['Name']
+            if sid0 == 'ch09:s07' and 'asked-the-folio' not in self.flags:
+                self.flags.append('asked-the-folio')
             roll = rules.d20()                       # NL 0.3.0: your own die if you chose to roll it
             adv = re.search(r'Advantage With FLAG ([a-z0-9-]+)', r['Leads'])
             if adv and adv.group(1) in self.flags:  # NL-71 (K15 s2): Bertil shows the way
@@ -735,7 +804,7 @@ class World(object):
             if ' or ' in used:                       # K10 s6: a roll that offers two skills names the one used
                 used = max((k.strip() for k in used.split(' or ')), key=lambda k: sum(a for a, _ in self.best(k)[1]))
             out.append('[ROLL] %s, %s: d20 %d %s = %d vs DC %d. %s' % (h['Name'], used, roll, bits, total, ck['Dc'], 'SUCCESS' if ok else 'FAILED'))
-            what = re.sub(r'^\((With FLAG [a-z0-9-]+|Once found)\)\s*', '', self.words(r['Text'])).rstrip('.')
+            what = re.sub(r'^\((With(?:out)? FLAG [a-z0-9-]+|Once found)\)\s*', '', self.words(r['Text'])).rstrip('.')
             ruled = self.life_checks.get(sid0)
             if ruled is not None:                    # NL-03: a ruled scene writes only its Life pair; no pair, no line; no numbers
                 pair = next((c['Life'] for c in ruled if c.get('Reply') == r['Text']), None)
@@ -786,6 +855,8 @@ class World(object):
         self.scene['Said'] = out
         self.scene['Next'] = 'end' if o['End'] else (script.sid_of(self.chapter, o['Goto']) if o['Goto'] else (
             '%s:s11' % self.chapter if o['Fight'] and not house else None))
+        if self.scene.pop('NoKey', False):                     # NL-106 (K20 s2): no Key, no door: on to the chapter's end
+            self.scene['Next'] = '%s:s12' % self.chapter
         if o['Fight']:
             if 'lamp-oil' in self.items:                 # K10 s6: the game asks before a fight while she carries the oil
                 self.scene['Stage'] = 'pick'
@@ -878,6 +949,44 @@ class World(object):
             else:
                 out.append('Everyone is down. When you wake, the room is quiet, and the box is where it was, waiting.')
                 life = 'Went down under the river, in a room three hundred years old, and woke.'
+            for h in self.party:
+                self.life(h['Name'], life)
+            out += f.result(self.journal)
+            self.scene['Stage'] = 'after'
+            self.scene['Said'] = out
+            self.fight = None
+            return out
+        if self.scene.get('Door'):                                 # NL-106 (K20 s4): the sixth door
+            if f.pushed:
+                self.flags = [x for x in self.flags if not x.startswith('guards-pushed=')] + ['guards-pushed', 'guards-pushed=%d' % f.pushed]
+                self.flags = [x for i, x in enumerate(self.flags) if x != 'guards-pushed' or i == self.flags.index('guards-pushed')]
+            if f.over == 'won':
+                out.append('The stair is empty as far down as your light goes.' + (' The ones you sent back do not come up again.' if f.pushed else ''))
+                life = 'Cleared the stair under the oldest lamp of the king\'s bound debtors.' if not f.pushed else 'Put the king\'s bound debtors back through their own door.'
+            else:
+                out.append('Everyone is down. When you wake, the guards have gone back down the stair. They do not come past the door. It stands open.')
+                if 'door-lost' not in self.flags:
+                    self.flags.append('door-lost')
+                life = 'Went down on the stair under the oldest lamp, and woke with the door still open.'
+            for h in self.party:
+                self.life(h['Name'], life)
+            out += f.result(self.journal)
+            self.scene['Stage'] = 'after'
+            self.scene['Said'] = out
+            self.fight = None
+            return out
+        if self.scene.get('Square'):                               # NL-105 (K19 s5): the square of the oldest lamp
+            if f.over == 'stood':
+                out.append('Ysmay lowers her hand. "For form\'s sake," she says, "that will do." The owed dead stop where they stand, and go back into the side streets the way they came.')
+                life = 'Stood six rounds in the square of the oldest lamp, with one small light, until Ysmay lowered her hand.'
+            elif f.over == 'won':
+                out.append('The last of them goes down on the paving. Ysmay looks at her own hand, still lifted, and lowers it. "For form\'s sake," she says, "that will do."')
+                life = 'Put down every soldier Ysmay called into the square of the oldest lamp.'
+            else:
+                out.append('Everyone is down. You wake on the square at dawn. The step of the oldest lamp is empty: Ysmay is gone into the door before you.')
+                if 'square-lost' not in self.flags:
+                    self.flags.append('square-lost')
+                life = 'Went down in the square of the oldest lamp, and woke at dawn with the door open and Ysmay gone.'
             for h in self.party:
                 self.life(h['Name'], life)
             out += f.result(self.journal)
@@ -1065,6 +1174,10 @@ class World(object):
     # ------------------------------------------------------------------ the lamp's price, chosen (bible 4.3)
     def price_choices(self):
         """What the lighter can pay: memories first; a thread only if no memory is left (threads are a great lamp's price)."""
+        if (self.scene or {}).get('ChooseLife'):                    # NL-105 (K19 s4): the Folio shows the holder's Life lines
+            return self.life_choices(next(h for h in self.party if h['Name'] == self.scene['ChooseLife']))
+        if (self.scene or {}).get('ChooseThread'):                  # NL-107 (NetRunner): a relic's price is a THREAD of its holder; the window
+            return self.thread_choices(next(h for h in self.party if h['Name'] == self.scene['ChooseThread']))   # listed the party's memories
         return [l for l in self.journal.payable() if l['Kind'] == 'memory'][:4]   # Gandor 10:27/10:37: up to four, oldest
         # first, never a promise or a thread
 
@@ -1074,6 +1187,18 @@ class World(object):
     def choose_price(self, i):
         if not self.scene or self.scene.get('Stage') != 'choose':
             return []
+        if self.scene.get('ChooseLife'):                            # NL-105 (K19 s4): the Folio takes a fact about yourself
+            holder = next(h for h in self.party if h['Name'] == self.scene['ChooseLife'])
+            ch = self.life_choices(holder)
+            if not 0 <= i < len(ch):
+                return []
+            out = ['The price, shown once: "%s"' % ch[i]['Text'], 'Then it is gone. On %s\'s Life page the line reads: %s' % (holder['Name'], GAP)]
+            holder['Life'][ch[i]['Id']] = GAP
+            self.scene.pop('ChooseLife', None)
+            out += self._effects(self.scene.pop('AfterPrice', []))
+            self.scene['Stage'] = 'after'
+            self.scene['Said'] = self.scene.get('Said', []) + out
+            return out
         if self.scene.get('ChooseThread'):                          # NL-68 (K14 s4): the Scale takes a thread
             holder = next(h for h in self.party if h['Name'] == self.scene['ChooseThread'])
             ch = self.thread_choices(holder)
@@ -1142,7 +1267,7 @@ class World(object):
 
     CARRY_FLAGS = ('ninth-lit', 'river-road-lead', 'receiver-face')      # NL-43: what chapter 1 hands chapter 2 (the interlude's FACTs; K12 s4)
 
-    INTERLUDE_BEFORE = {'ch04': 'in02', 'ch05': 'in03', 'ch06': 'in04', 'ch07': 'in05', 'ch08': 'in06', 'ch09': 'in07'}   # NL-96: Ebba before 8, Cuthbert (Chandler 4) before 9             # NL-68 (K14 s1), NL-71 (K15 s0): Leofric's night; Viggo's company
+    INTERLUDE_BEFORE = {'ch04': 'in02', 'ch05': 'in03', 'ch06': 'in04', 'ch07': 'in05', 'ch08': 'in06', 'ch09': 'in07', 'ch11': 'in08', 'ch12': 'in09'}   # NL-96: Ebba before 8, Cuthbert (Chandler 4) before 9             # NL-68 (K14 s1), NL-71 (K15 s0): Leofric's night; Viggo's company
 
     def next_chapter_id(self):
         """'ch02' after 'ch01', if that chapter's files are in the story folder (NL-43)."""
@@ -1163,10 +1288,7 @@ class World(object):
         nid = self.next_chapter_id()
         if not nid:
             return None
-        nw = World(chapter=nid, heroes=self.party, style=self.style, own_dice=self.own_dice)
-        nw.journal = self.journal
-        nw.flags += [f for f in self.flags if not f.startswith('seen=') and f not in nw.flags]
-        nw.items += [i for i in self.items if i not in nw.items]
+        nw = World(chapter=nid, heroes=self.party, style=self.style, own_dice=self.own_dice, carry=self)
         if 'the-scale' in nw.items and 'has-the-scale' not in nw.flags:
             nw.flags.append('has-the-scale')                          # NL-71 (K15 s2): a save from before the flag
         nw._light_cache = {}
@@ -1196,16 +1318,34 @@ class World(object):
 
     def count_line(self):
         c = self.count()
-        return 'THE COUNT: LIVING {:,}. OWED DEAD {:,}. LAMPS STILL LIT {} of {}.'.format(*c) if c else ''
+        line = 'THE COUNT: LIVING {:,}. OWED DEAD {:,}. LAMPS STILL LIT {} of {}.'.format(*c) if c else ''
+        n = self.reckoning()
+        if c and n is not None:                                      # NL-106 (K20 s5): the count gains a line
+            line += ' THE RECKONING. The dead walk west: %d great lamp%s from the sea.' % (n, '' if n == 1 else 's')
+        return line
+
+    def reckoning(self):
+        """NL-106 (K20 s5): how many great lamps the walking dead are from the sea, or None before the sixth door opens."""
+        v = self.flags_value('reckoning')
+        return int(v) if v is not None else None
+
+    def reckoning_night(self):
+        """K20 s5: one night of the Reckoning: the dead are one great lamp nearer the sea. (Chapter 11, K21, rules the race.)"""
+        n = self.reckoning()
+        if n is not None and n > 0:
+            self.flags = [f for f in self.flags if not f.startswith('reckoning=')] + ['reckoning=%d' % (n - 1)]
+        return self.reckoning()
 
     def lean(self):
         """NL-71 (K15 s1): the interlude's lean, + doubting, - loyal."""
         return next((int(f[5:]) for f in self.flags if f.startswith('lean=')), 0)
 
+    ITEM_SAY = {'ysmays-letter': 'You have Ysmay\'s letter.', 'the-toll-key': 'You have the Toll Key.'}          # NL-105 hand-play: it said "the ysmays letter"
+
     def _effects(self, dos):
         out = []
         for d in dos:
-            if (self.scene or {}).get('ChooseThread') and (self.scene or {}).get('Choose'):   # NL-68 hand-play: after a relic's price is asked,
+            if ((self.scene or {}).get('ChooseThread') or (self.scene or {}).get('ChooseLife')) and (self.scene or {}).get('Choose'):   # NL-68 hand-play: after a relic's price is asked,
                 self.scene.setdefault('AfterPrice', []).append(d)                                 # what it buys waits until it is paid
                 continue
             name, arg = script.effect(d)
@@ -1221,11 +1361,14 @@ class World(object):
                     self.last_journal = text
                     self.journal.add('party', text)
                     out.append('JOURNAL: %s' % text)
+            elif name == 'GIVE' and arg == 'the-toll-key' and (self.scene or {}).get('NoKey'):   # NL-106 (K20 s2): nobody can hold it; the door waits
+                if 'key-not-taken' not in self.flags:
+                    self.flags.append('key-not-taken')
             elif name == 'GIVE' and arg not in self.items:
                 self.items.append(arg)
                 if arg == 'the-scale' and 'has-the-scale' not in self.flags:
                     self.flags.append('has-the-scale')                   # K15 s2: chapter 5 asks for it as a flag
-                out.append('You have the %s.' % (arg[4:] if arg.startswith('the-') else arg).replace('-', ' '))
+                out.append(self.ITEM_SAY.get(arg) or 'You have the %s.' % (arg[4:] if arg.startswith('the-') else arg).replace('-', ' '))
                 self._light_cache = {}
             elif name == 'DARK-ON':
                 self.dark_on = True
@@ -1265,6 +1408,7 @@ class World(object):
             elif name == 'YEARS-GIVEN':                             # NL-80 (K7 2, K16 s5): the Rod's price, a year off the far end
                 holder = next((h for h in self.party if h['Name'] == (self.scene or {}).get('Hero')), self.party[0])
                 holder['YearsGiven'] = holder.get('YearsGiven', 0) + int(arg or 1)
+                self.flags = [f for f in self.flags if not f.startswith('rod-last=')] + ['rod-last=%s' % holder['Name']]   # NL-105 (K19 s2): a tie goes to the last
                 self.life(holder['Name'], 'Gave a year, off the far end, to halve a tithe.')
                 out.append('%s uses the Rod. Years given: %d.' % (holder['Name'], holder['YearsGiven']))
             elif name == 'COUNT-ON':                                # NL-71 (K15 s3): the count comes on screen and stays
@@ -1287,6 +1431,9 @@ class World(object):
                     self.flags.append('tithe-watched')
                 elif arg == 'tithe-halved':                         # K16 s3: the Rod halves it
                     self.count_set(c[0], c[1] + (-100 if 'tithe-watched' in self.flags else 100), c[2], c[3])   # 12:24: half the tithe either way
+                elif arg == 'reckoning':                            # NL-106 (K20 s5): the door is open; the dead walk west
+                    self.flags = [f for f in self.flags if not f.startswith('reckoning=')] + ['reckoning=%d' % c[3]]
+                    self.count_set(*c)
                 elif arg == 'night':                                # s11: what the night left
                     if 'third-gate-lit' not in self.flags:
                         self.count_set(c[0], c[1] + 1000, c[2] - 1, c[3])
@@ -1305,6 +1452,22 @@ class World(object):
                         break
                 else:
                     out.append('Nobody has a promise left to give. The Seal stays on the table.')
+            elif name == 'BURN-THREAD' and arg == 'place':          # NL-106 (K7 2, K20 s2): the Toll Key takes the PLACE, no choice, shown first
+                order = [self.lighter()] + [h for h in self.party if h is not self.lighter()]
+                for h in order:
+                    pl = [l for l in self.journal.payable(h['Name']) if l['Kind'] == 'thread' and l['Text'].startswith('place:') and not l.get('Marked')]
+                    if pl:
+                        if h is not order[0]:
+                            out.append('%s has no place left to give. %s takes the Key instead.' % (order[0]['Name'], h['Name']))
+                        out.append('The price, shown once: "%s"' % pl[0]['Text'])
+                        self.journal.pay(pl[0]['Id'])
+                        out.append('Then it is gone. On %s\'s sheet the line reads: place: ----' % h['Name'])
+                        self.life(h['Name'], 'Took the Toll Key, and paid with the way home: all of it, once.')
+                        self.flags = [f for f in self.flags if not f.startswith('key-holder=')] + ['key-holder=%s' % h['Name']]
+                        break
+                else:
+                    out.append('Nobody has a place left to give. The Key stays where it is.')
+                    self.scene['NoKey'] = True
             elif name == 'BURN-THREAD':                             # NL-68 (K14 s4): a relic's price, a THREAD, chosen and shown first
                 holder = next((h for h in self.party if h['Name'] == (self.scene or {}).get('Hero')), self.party[0])
                 if self.thread_choices(holder):
@@ -1319,6 +1482,18 @@ class World(object):
                 fact = 'company-doubting' if n > 0 else ('company-loyal' if n < 0 else 'company-split')
                 if fact not in self.flags:
                     self.flags.append(fact)
+            elif name == 'STRUCK-NAME':                             # NL-105 (K19 s2): chapter 9 opens on it
+                out += self.struck_name()
+            elif name == 'FOLIO-USE':                               # NL-105 (K19 s4): the Folio's price, each USE: a fact about yourself
+                holder = next((h for h in self.party if h['Name'] == (self.scene or {}).get('Hero')), self.party[0])
+                if 'the-loose-folio' not in self.items:
+                    out.append('You do not have the Folio.')
+                elif self.life_choices(holder):
+                    self.scene['Choose'] = True
+                    self.scene['ChooseLife'] = holder['Name']
+                    out.append('The Folio wants its price from %s: a fact about %s. Which one is it?' % (holder['Name'], holder['Name']))
+                else:
+                    out.append('%s has no fact left to give. The Folio will not open.' % holder['Name'])
             elif name == 'THREAD-PROMISE-NOTE':
                 self.journal.add('party', 'A promise to Oswin: we will come back.', kind='promise')   # never payable (Gandor 10:27)
                 out.append('JOURNAL: A promise to Oswin: we will come back.')

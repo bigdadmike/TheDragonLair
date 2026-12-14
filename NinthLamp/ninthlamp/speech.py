@@ -58,6 +58,7 @@ def _level(word):
 def _clean(text):
     """One line of prose with the things a voice trips on taken out."""
     text = re.sub(r'\s{2,}', ' ', text.strip())
+    text = text.replace('---- ----', 'a name you do not know')   # NL-105 (K19 s2): a struck name is read as the gap it is
     started_upper = text[:1].isupper()
     text = re.sub(r'(?<![\d:])(\d{1,2}):(\d{2})(?![\d:])', clock, text)          # clock times
     text = re.sub(r'(?<=\d),(?=\d{3}\b)', '', text)                               # 21,477 -> 21477, never a pause
