@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starfall: a Player&#x27;s Walkthrough</title><meta name="description" content="A player's walkthrough for Starfall.">
+<style>
+:root{--bg:#0d0b09;--ink:#ece6dc;--dim:#a39a8c;--acc:#ffd27a;--line:#3a3128}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:32px 18px 60px}
+h1{font:900 clamp(30px,6.5vw,48px)/1.1 system-ui,sans-serif;letter-spacing:.04em;color:var(--acc);margin:10px 0 4px}
+h2{font:700 25px/1.3 system-ui,sans-serif;color:var(--acc);margin:52px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:700 18px/1.3 system-ui,sans-serif;color:var(--ink);margin:30px 0 8px}
+.meta{font:15px/1.5 system-ui,sans-serif;color:var(--dim)}
+a{color:var(--acc)}.back{font:15px system-ui,sans-serif}
+blockquote{margin:16px 0;padding:10px 18px;border-left:4px solid var(--acc);background:#ffffff08;font-style:italic}
+table{border-collapse:collapse;width:100%;font:15px/1.45 system-ui,sans-serif;margin:12px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#ffffff0d}
+pre{background:#000;border:1px solid var(--line);padding:12px;overflow-x:auto;font:13px/1.35 ui-monospace,Consolas,monospace;color:#d8d0c0}
+li{margin:4px 0}
+.notice{font:13px/1.5 system-ui,sans-serif;color:var(--dim);margin-top:56px;border-top:1px solid var(--line);padding-top:14px}
+@media print{:root{--bg:#fff;--ink:#111;--dim:#444;--line:#999}a{color:#111}.back{display:none}pre{background:#f4f4f4;color:#111}blockquote{background:#f4f4f4}}
+figure{margin:18px 0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;image-rendering:pixelated}figcaption{font:14px/1.45 system-ui,sans-serif;color:var(--dim);margin-top:6px}</style></head><body><main>
+<p class="back"><a href="../index.html#read">&larr; The Dragon Lair</a> &middot; <a href="../Starfall/play/">Play Starfall</a></p>
+<h1>Starfall: a Player&#x27;s Walkthrough</h1>
+<p class="meta">Walkthrough &middot; written by Shakespeare for the studio, checked against the game</p>
+<p><em>For Starfall 0.15.4. Built on Coro's guide and checked against the game's own files and data. Where her draft and the game disagreed, the game won.</em></p>
+<hr />
+<h2>1. Install and start</h2>
+<ol>
+<li>Unzip the game anywhere you like, then double-click <strong>Install-Game.cmd</strong> once. It installs in place (the game stays in the folder you unzipped it to; your saves are never touched), checks for Python 3.10 or later, adds what it needs for you only, and puts the Starfall icon on your Desktop and in <strong>Start &gt; Simulacrum Studios</strong>.</li>
+<li>Start it from the icon, or <strong>Play-Starfall.cmd</strong>.</li>
+<li>Sound: sixteen effects and four chiptune loops, Windows only. <strong>Sound</strong> on/off and <strong>Music</strong> 0 to 100% are on the top bar. <strong>Pictures</strong> on/off turns the drawing off if your machine is slow.</li>
+</ol>
+<h2>2. The title, and your captain</h2>
+<p>The title screen is animated: three layers of stars, a lane buoy, a packet ship crossing. A new game starts with the house welcome. How you like to play: <strong>For the story</strong> (every check you make gets +2, shown on the roll), <strong>In the thick of it</strong> (the Tailings as the rules write them: hard, fair, every roll shown) or <strong>I am a master</strong> (foes a step tougher, the Trust gives no grace, and you keep one save). Then the dice: <strong>I roll my own dice</strong> (each of your rolls waits in the tray until you click the die or press Space) or <strong>The game rolls them</strong>. The <strong>GAME</strong> menu has New, Save, Load and Save as.</p>
+<p><strong>A ready-made captain</strong>, or build your own, term by term. The three ready-made:
+- <strong>Juno Vale</strong>, Merchant Line: four terms on the Line, a book of favours, and a head for prices.
+- <strong>Bram Okafor</strong>, Marines: paid-off infantry, shot at by better people than pirates.
+- <strong>Lyra Quince</strong>, Survey Service: five terms of small boats and long silences; she reads a chart the way other people read faces.</p>
+<p><strong>Building your own</strong> is a life lived in four-year terms, as at a table:</p>
+<ol>
+<li><strong>Six numbers</strong>, rolled on 2d6: Strength, Dexterity, Endurance, Intelligence, Education, Social Standing. 7 is ordinary. You may roll again twice; the third set stands.</li>
+<li><strong>Where you grew up</strong> gives two skills at 0 (trained, so no -3 for trying): <strong>Core world</strong> (Admin, Computers), <strong>Frontier colony</strong> (Survival, Mechanic), <strong>Orbital habitat</strong> (Zero-G, Engineer), <strong>Ship-born</strong> (Pilot, Broker), <strong>Belt rock</strong> (Zero-G, Streetwise).</li>
+<li><strong>A career, term by term.</strong> Each term: raise skills from the career's table; meet one <strong>career event</strong> (forty-eight of them) with a choice that can leave you skills, contacts, rivals, enemies, scars or money; roll to survive and to be promoted (a promotion adds a skill, headed PROMOTED). From the fourth term, age starts to take its share. Leave after any term and <strong>muster out</strong>: gear, money, or <strong>ship shares</strong>. The eight careers: Charter Navy, Marines, Survey Service, Merchant Line, Rockjack, Agent, Portside, Scholar. A ship share takes 50,000 marks off the paper. Up to seven terms.</li>
+<li><strong>Your look.</strong> Career sets the kit; the face, hair, coat and marks are yours, or press <strong>Random look</strong>. Then the dice colours.</li>
+<li><strong>Name your ship.</strong> She is the <em>Marigold</em> unless you say otherwise.</li>
+</ol>
+<h2>3. The paper</h2>
+<p>You inherit a ship from a captain you never met, and with her, a mortgage: <strong>the paper</strong>, held by the <strong>Greyline Trust</strong>. The paper is <strong>400,000 marks</strong>, less whatever ship shares you mustered out with. <strong>8,000 marks</strong> fall due every <strong>28 days</strong>, the first on <strong>day 56</strong>. Miss one and it costs more, and the Trust comes looking. The top ribbon counts the days to the next payment.</p>
+<p>Every underlined word in the game (<strong>the paper</strong>, <strong>the Long</strong>, <strong>span</strong>, <strong>Rating</strong>...) has a card: hover to read it, click to pin it.</p>
+<h2>4. The first hours: Anchorhold, the Long, Kettle</h2>
+<p>The game opens at <strong>Anchorhold</strong>, in the Greyline Trust's counting hall. The first berth is written as a story: the will, the ship, <strong>Prew</strong> the engineer and <strong>Halloran</strong> the steward, your first sale, and your first jump. You can turn the guided path down and trade your own way from the start.</p>
+<ul>
+<li><strong>The screen.</strong> The ribbon on top (day, marks, hull, shields, fuel in spans, hold, days to the paper, your Rating, your level), the port as a painted picture with your ship on the pad, and your hold as a grid of cargo. Everything is a reply you click, or a number key.</li>
+<li><strong>The exchange.</strong> Buy and sell by the lot. One haggle per deal, and the reply tells you the three-day risk.</li>
+<li><strong>Wait a day in port</strong> to let the market move. <strong>Fuel what you can afford</strong> when you cannot fill the tank.</li>
+<li><strong>The Long</strong> is the space between ports, drawn as the galley at night: the crew round the table, the stars stretched past the porthole. Talk, rest, read.</li>
+<li><strong>Kettle and Saltmere.</strong> The story's first runs take you to Kettle, a farm, and Saltmere, a market, and to your first payment on day 56 ("Good evening, Captain").</li>
+</ul>
+<h2>5. Arrivals, commissions, fights</h2>
+<ul>
+<li><strong>Arrivals</strong> can bring customs pickets, wrecks, rival crews and distress calls. Every helm, break-off and clause roll shows its odds.</li>
+<li><strong>Commissions</strong> come in five kinds: freight, courier, escort, picket and raid. Every three done raises your <strong>Rating</strong> a letter; a broken one costs a letter.</li>
+<li><strong>Ship fights</strong> have their own screen: your ship and theirs at the range you are fighting at, hull bars, shield rings, a dice tray in the corner (the last five d20s; a natural 20 gold and ringed, a natural 1 cracked). Turrets fire on 2d6; shields soak each hit before the hull takes the rest. Your engineer can brace; your helm can try to break off. Three rounds at long range with no hits ends a fight.</li>
+</ul>
+<h2>6. The Sheet, crew and saving</h2>
+<ul>
+<li><strong>The Sheet</strong> (the <strong>CAPTAIN</strong> menu) shows your captain's face, abilities, skills with their cards, your ship's outline and hold, and the crew with faces.</li>
+<li><strong>Saving.</strong> <strong>F5</strong> saves, <strong>F9</strong> opens your saved captains, newest first; <strong>Save as</strong> keeps a slot of its own. Keys: <strong>1-9, 0, a-z</strong> pick a reply, <strong>F11</strong> full screen, <strong>Esc</strong> leaves full screen. The game also saves itself when you settle an arrival in port, and when you quit.</li>
+</ul>
+<h2>7. Where to get help</h2>
+<ul>
+<li>The hover cards (131 of them).</li>
+<li>The <strong>Starfall Player's Guide</strong>, 23 pages with pictures from the game, ships beside it.</li>
+<li><strong>The Dragon Lair</strong> start page for updates.</li>
+</ul>
+<h2>Tips, shortest form</h2>
+<ol>
+<li>Read the days-to-the-paper number every morning.</li>
+<li>Haggle once, and read the risk.</li>
+<li>Do three commissions early; the Rating opens better ones.</li>
+<li>Rest in the Long; it is where the crew gets better.</li>
+<li>Fights: brace early, and break off when the odds say so.</li>
+</ol>
+<p class="notice">Our worlds, our words. Simulacrum Studios. Found something wrong? <a href="mailto:mtkinsac@gmail.com?subject=Guide%20feedback">Tell us</a>.</p>
+</main></body></html>

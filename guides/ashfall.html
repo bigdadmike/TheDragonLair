@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashfall: a Player&#x27;s Walkthrough</title><meta name="description" content="A player's walkthrough for Ashfall.">
+<style>
+:root{--bg:#0d0b09;--ink:#ece6dc;--dim:#a39a8c;--acc:#ffd27a;--line:#3a3128}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:32px 18px 60px}
+h1{font:900 clamp(30px,6.5vw,48px)/1.1 system-ui,sans-serif;letter-spacing:.04em;color:var(--acc);margin:10px 0 4px}
+h2{font:700 25px/1.3 system-ui,sans-serif;color:var(--acc);margin:52px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:700 18px/1.3 system-ui,sans-serif;color:var(--ink);margin:30px 0 8px}
+.meta{font:15px/1.5 system-ui,sans-serif;color:var(--dim)}
+a{color:var(--acc)}.back{font:15px system-ui,sans-serif}
+blockquote{margin:16px 0;padding:10px 18px;border-left:4px solid var(--acc);background:#ffffff08;font-style:italic}
+table{border-collapse:collapse;width:100%;font:15px/1.45 system-ui,sans-serif;margin:12px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#ffffff0d}
+pre{background:#000;border:1px solid var(--line);padding:12px;overflow-x:auto;font:13px/1.35 ui-monospace,Consolas,monospace;color:#d8d0c0}
+li{margin:4px 0}
+.notice{font:13px/1.5 system-ui,sans-serif;color:var(--dim);margin-top:56px;border-top:1px solid var(--line);padding-top:14px}
+@media print{:root{--bg:#fff;--ink:#111;--dim:#444;--line:#999}a{color:#111}.back{display:none}pre{background:#f4f4f4;color:#111}blockquote{background:#f4f4f4}}
+figure{margin:18px 0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;image-rendering:pixelated}figcaption{font:14px/1.45 system-ui,sans-serif;color:var(--dim);margin-top:6px}</style></head><body><main>
+<p class="back"><a href="../index.html#read">&larr; The Dragon Lair</a> &middot; <a href="../Ashfall/play/">Play Ashfall</a></p>
+<h1>Ashfall: a Player&#x27;s Walkthrough</h1>
+<p class="meta">Walkthrough &middot; written by Shakespeare for the studio, checked against the game</p>
+<p><em>(Ashfall is a working title.)</em></p>
+<p><em>For Ashfall 1.9.65. Built on Coro's guide and checked against the game's own manual (F1) and data. Where her draft and the game disagreed, the game won.</em></p>
+<hr />
+<h2>1. Install and start</h2>
+<ol>
+<li>Unzip the game anywhere you like, then double-click <strong>Install-Game.cmd</strong> once. It installs in place (your saves are never touched), checks for Python 3.10 or later, adds what the game needs for you only, and puts the Ashfall icon on your Desktop and in <strong>Start &gt; Simulacrum Studios</strong>.</li>
+<li>Start it from the icon, or <strong>Play-Ashfall.cmd</strong>. The game opens maximised; <strong>F11</strong> (or Alt+Enter) switches to true full screen.</li>
+<li>Press <strong>F1</strong> at any time for the manual. It is short, plain and very good.</li>
+</ol>
+<h2>2. Your wanderer</h2>
+<p>You walk out of the ruins of the Old World to find out what you are now. First, who.</p>
+<p><strong>The fast way: Quick play.</strong> Five ready-made wanderers, one for each role: <strong>Torvi</strong> the Warden, <strong>Bix</strong> the Tinker, <strong>Juniper</strong> the Psion, <strong>Sable</strong> the Speaker and <strong>Tally</strong> the Rover. <strong>Play</strong> starts at once; <strong>Customize first</strong> opens the character maker with everything filled in; <strong>Roll them again</strong> gives all five new mutations.</p>
+<p><strong>The full way: eight steps,</strong> and you can go back to any step before you finish.</p>
+<ol>
+<li><strong>Origin.</strong> An unchanged human, a changed human, an uplifted beast, a rootfolk or a woken machine.</li>
+<li><strong>Role.</strong> What you do best: Tinker, Psion, Warden, Speaker or Rover.</li>
+<li><strong>Background.</strong> Where you come from (Vault-born, Scavver, Caravan hand, Tribe-raised, Enclave cadet, Pit fighter, Seed-keeper, Wanderer): two skills and a bundle of goods.</li>
+<li><strong>Abilities.</strong> STR, DEX, CON, INT, WIS, CHA, three ways: <strong>point buy</strong> (27 points), the <strong>standard array</strong> (15, 14, 13, 12, 10, 8), or <strong>Old School</strong> (four dice six times, drop the lowest).</li>
+<li><strong>Mutations,</strong> rolled for you if your origin has any. You get one free reroll, <strong>Second Chance</strong> (not on Master).</li>
+<li><strong>Skills.</strong> Twelve, each tied to an ability.</li>
+<li><strong>Look.</strong> Your origin decides your body (a changed human's growths and glow, a beast's fur, rootfolk's bark, a machine's plating); your role decides your kit.</li>
+<li><strong>Name,</strong> then your gear.</li>
+</ol>
+<p>When you start a new character the game also asks whether you want the story <strong>read aloud</strong>, and lets you pick the voice and speed.</p>
+<h2>3. How the game works</h2>
+<ul>
+<li><strong>Scenes and replies.</strong> The game tells a scene; you click a reply or press its number. No typing.</li>
+<li><strong>Rolls.</strong> A check is a d20 plus your modifiers against a number to beat, the DC. Meet it and you win. A natural 20 always wins; a natural 1 always loses. Every roll is on screen, so you can always see why. <em>(Example from the manual: Ash vs locked hatch, d20 14, plus 3 Tech, plus 2 DEX, total 19, against DC 15. SUCCESS.)</em></li>
+<li><strong>Hover for a card.</strong> Underlined words (items, creatures, mutations, origins, roles) show a card when you rest the mouse on them; click to keep it open. Places show in blue; clicking one opens the map.</li>
+<li><strong>Around town.</strong> At every town hub, <strong>AROUND TOWN</strong> gathers the day's talk, the odd-jobs board, how the town is doing, the ruins nearby and your noted rumours.</li>
+<li><strong>The status bar</strong> along the bottom: where you are, the day, the season, the weather, the party's health, your scrap and water, your notoriety, and when the game last saved.</li>
+</ul>
+<h2>4. Fights</h2>
+<ul>
+<li>Everyone rolls initiative (d20 plus DEX).</li>
+<li>On your turn pick a command, <strong>Fight</strong>, <strong>Skill</strong> (powers and Second Wind), <strong>Item</strong> or <strong>Talk / Run</strong>, then pick from its list. Every attack names the target, the weapon, its damage and your chance to hit. Click a foe to see only what you can do to that foe. Prefer one long list? Set <strong>Fight choices</strong> to <strong>One list</strong> in Settings.</li>
+<li>With pictures on, the fight fills the top of the page: the place behind, the foes with their HP bars, your party along the bottom.</li>
+<li><strong>Going down.</strong> At 0 HP you make death saves (10 or more is a success; three successes and you are stable, three failures and you are dead).</li>
+<li><strong>Death is not the end.</strong> You wake at the nearest settlement's clinic, with a debt to pay.</li>
+<li><strong>Companions</strong> are played by the game; <strong>Play this member yourself</strong> on a companion's card hands one to you.</li>
+</ul>
+<h2>5. The Glow</h2>
+<p>The old war left the Glow behind. Each zone glows from 1 to 5. Every hour in a zone, or every hot encounter, you make a CON save (DC 8 plus 2 for each point of Glow); fail and you take that many rads. At 10 rads you are Sick 1 (minus 1 to every d20), at 20 Sick 2, and at 30 you mutate, and your rads fall to 15.</p>
+<h2>6. Difficulty, settings and saving</h2>
+<ul>
+<li><strong>Difficulty</strong> (Settings, any time): <strong>Easy</strong> (every DC 2 lower), <strong>Normal</strong>, <strong>Hard</strong> (DCs 2 higher, foes 25% more HP), <strong>Master</strong> (DCs 4 higher, foes 50% more HP, no free mutation reroll).</li>
+<li><strong>Roll my own dice</strong> and the other options live in <strong>Settings &gt; All settings</strong> (<strong>Ctrl+,</strong>): tips, dice shown, autosave, text size, pictures, fight choices, sound and the reader.</li>
+<li><strong>Saving.</strong> <strong>Ctrl+S</strong> saves; <strong>F5</strong> is a quick save. The game also saves itself on a new day, a new place, a rest, travel, a finished quest and when you quit, and says "Autosaved." <strong>Continue</strong>, at the top of the title screen, picks that save up. <strong>Load</strong> shows your saves as slots, newest first, with faces, level, place and day.</li>
+</ul>
+<h2>7. Keys</h2>
+<p>1-9 pick a reply · F1 help · F5 quick save · Ctrl+S save · Ctrl+G gear · Ctrl+M world map · Ctrl+J quest log · Ctrl+F field guide · F6 read again · Ctrl+R reader on/off · Ctrl+, settings · Ctrl+Shift+M all sound · Ctrl+Shift+U music · Esc stop reading.</p>
+<h2>Tips, shortest form</h2>
+<ol>
+<li>Try <strong>Quick play</strong> first; make your own on the second run.</li>
+<li>Read the roll lines: they teach you the rules faster than anything.</li>
+<li>Keep an eye on the Glow number for the zone before you rest in it.</li>
+<li>Check <strong>AROUND TOWN</strong> every time you come in.</li>
+<li>When you are lost, <strong>F1</strong>.</li>
+</ol>
+<p class="notice">Our worlds, our words. Simulacrum Studios. Found something wrong? <a href="mailto:mtkinsac@gmail.com?subject=Guide%20feedback">Tell us</a>.</p>
+</main></body></html>

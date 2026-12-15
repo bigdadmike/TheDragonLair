@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Ninth Lamp: Walkthrough</title><meta name="description" content="A player's walkthrough for The Ninth Lamp.">
+<style>
+:root{--bg:#0d0b09;--ink:#ece6dc;--dim:#a39a8c;--acc:#ffd27a;--line:#3a3128}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:32px 18px 60px}
+h1{font:900 clamp(30px,6.5vw,48px)/1.1 system-ui,sans-serif;letter-spacing:.04em;color:var(--acc);margin:10px 0 4px}
+h2{font:700 25px/1.3 system-ui,sans-serif;color:var(--acc);margin:52px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:700 18px/1.3 system-ui,sans-serif;color:var(--ink);margin:30px 0 8px}
+.meta{font:15px/1.5 system-ui,sans-serif;color:var(--dim)}
+a{color:var(--acc)}.back{font:15px system-ui,sans-serif}
+blockquote{margin:16px 0;padding:10px 18px;border-left:4px solid var(--acc);background:#ffffff08;font-style:italic}
+table{border-collapse:collapse;width:100%;font:15px/1.45 system-ui,sans-serif;margin:12px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#ffffff0d}
+pre{background:#000;border:1px solid var(--line);padding:12px;overflow-x:auto;font:13px/1.35 ui-monospace,Consolas,monospace;color:#d8d0c0}
+li{margin:4px 0}
+.notice{font:13px/1.5 system-ui,sans-serif;color:var(--dim);margin-top:56px;border-top:1px solid var(--line);padding-top:14px}
+@media print{:root{--bg:#fff;--ink:#111;--dim:#444;--line:#999}a{color:#111}.back{display:none}pre{background:#f4f4f4;color:#111}blockquote{background:#f4f4f4}}
+figure{margin:18px 0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;image-rendering:pixelated}figcaption{font:14px/1.45 system-ui,sans-serif;color:var(--dim);margin-top:6px}</style></head><body><main>
+<p class="back"><a href="../index.html#read">&larr; The Dragon Lair</a> &middot; <a href="../NinthLamp/play/">Play The Ninth Lamp</a></p>
+<h1>The Ninth Lamp: Walkthrough</h1>
+<p class="meta">Walkthrough &middot; written by Shakespeare for the studio, checked against the game &middot; screenshots by Dexter from the PC game</p>
+<p><em>For The Ninth Lamp 0.15. Built on Coro's first-hour guide and checked line by line against the game. No ending is spoiled beyond its name.</em></p>
+<h2>1. Install and start</h2>
+<ol>
+<li>Unzip the game anywhere you like, then double-click <strong>Install-Game.cmd</strong> once. It installs in place (the game stays in the folder you unzipped it to, and your saves are never touched), checks for Python 3.10 or later, adds what the game needs for you only, and puts the lamp icon on your Desktop and in <strong>Start &gt; Simulacrum Studios</strong>.</li>
+<li>Open the game from the desktop icon. The first start may take a minute while it fetches what it needs.</li>
+<li>Want your own faces? Put .png or .jpg pictures in the <strong>portraits</strong> folder before you build your company. They show up next to Dexter's painted portraits. Pictures can be .png, .jpg, .bmp, .gif or .webp; the game crops each one square from the top.</li>
+</ol>
+<h2>2. The welcome</h2>
+<p>The game greets you and asks two things before anything else:</p>
+<ul>
+<li><strong>How do you like to play?</strong> <em>Story</em> (for the tale: your checks and attacks get +2), <em>In the thick of it</em> (the road as it is: fair dice, real costs), or <em>Master</em> (the owed dead strike at +1, and the dark sends more often). You choose once, at the start of a new game.</li>
+<li><strong>Who rolls the dice?</strong> The game (it rolls and shows every roll), or you: roll your own d20 for the story checks and type what it shows.</li>
+</ul>
+<figure><img loading="lazy" src="the-ninth-lamp/g01_welcome.jpg" alt="The welcome: the first screen, before anything is chosen."><figcaption>The welcome: the first screen, before anything is chosen.</figcaption></figure><figure><img loading="lazy" src="the-ninth-lamp/g02_style.jpg" alt="The welcome: how the road treats you (Story, In the thick of it, Master)."><figcaption>The welcome: how the road treats you (Story, In the thick of it, Master).</figcaption></figure><figure><img loading="lazy" src="the-ninth-lamp/g03_dice.jpg" alt="The welcome: who rolls the dice."><figcaption>The welcome: who rolls the dice.</figcaption></figure><h2>3. Your company</h2>
+<p>You build four Lamplighters. Each gets a class, scores and skills, as at a table, and also three <strong>threads</strong>:</p>
+<ul>
+<li>a <strong>person</strong> they love,</li>
+<li>a <strong>place</strong> they come from,</li>
+<li>a <strong>promise</strong> they made before they ever lit a lamp.</li>
+</ul>
+<p>Take your time over the threads. The game uses them: the lamps, the relics and the dark all take from them, and the last chapters give some of it back. A thread you care about is worth more to you at the end.</p>
+<figure><img loading="lazy" src="the-ninth-lamp/g04_heroes.jpg" alt="Your company: hero 1 of 4, every row changeable, the portrait and the token."><figcaption>Your company: hero 1 of 4, every row changeable, the portrait and the token.</figcaption></figure><h2>4. How the game works, in one page</h2>
+<ul>
+<li><strong>The light and the dark.</strong> Great lamps stand every sixteen miles on the King's Road. In their light you are safe and every price is your choice. In the dark the game counts quietly, and at camp somebody notices that something is gone.</li>
+<li><strong>Lighting a lamp costs a memory.</strong> It is a small one, and you choose it from your heroes' journal lines. The line is shown once, and then the journal shows a gap where it was.</li>
+<li><strong>Relics cost more.</strong> You see the price before you pay it, and you can always say no.</li>
+<li><strong>The journal</strong> keeps what your company remembers. Read it at camp. Lines written "in nobody's hand" come from the interludes, and your heroes could not have written them.</li>
+<li><strong>The count.</strong> From Chapter 5 the screen shows the living, the owed dead and the lamps still lit. It is the whole game's score.</li>
+<li><strong>Fights</strong> are on a small grid. Standing in light matters more than hitting hard: the dead are stronger in the dark, and many fights are won by keeping a lamp lit, not by killing.</li>
+<li><strong>Saving.</strong> <strong>F5</strong> saves and <strong>F9</strong> loads (not in the middle of a fight or a price; the game will tell you to wait). Save before any choice you might regret. The keys are on screen: arrows or click to walk, <strong>T</strong> talk, <strong>J</strong> journal, <strong>L</strong> your heroes' lives, <strong>Esc</strong> quit. In the browser the game saves itself, and <em>Save file</em> keeps a copy.</li>
+</ul>
+<figure><img loading="lazy" src="the-ninth-lamp/g05_scene.jpg" alt="How the game works: a scene, its picture, and the numbered replies (chapter 1, Four at the Cross)."><figcaption>How the game works: a scene, its picture, and the numbered replies (chapter 1, Four at the Cross).</figcaption></figure><figure><img loading="lazy" src="the-ninth-lamp/g06_road.jpg" alt="How the game works: the dark road by the hand-lamp; the light is a ring round the company."><figcaption>How the game works: the dark road by the hand-lamp; the light is a ring round the company.</figcaption></figure><figure><img loading="lazy" src="the-ninth-lamp/g08_fight.jpg" alt="Fights: chapter 1, the ring on the green; the board, whose turn, the moves left."><figcaption>Fights: chapter 1, the ring on the green; the board, whose turn, the moves left.</figcaption></figure><figure><img loading="lazy" src="the-ninth-lamp/g09_price.jpg" alt="The price: the lamp takes one thing you remember; pick it."><figcaption>The price: the lamp takes one thing you remember; pick it.</figcaption></figure><figure><img loading="lazy" src="the-ninth-lamp/g10_talk.jpg" alt="Talking: Oswin at Wickmere Cross; type a word to ask about it (NAME, LAMP, PRICE)."><figcaption>Talking: Oswin at Wickmere Cross; type a word to ask about it (NAME, LAMP, PRICE).</figcaption></figure><figure><img loading="lazy" src="the-ninth-lamp/g16_f5_saved.jpg" alt="Saving: F5 on the map says &quot;Saved.&quot; in the story box, F9 &quot;Loaded.&quot; (not in a fight or a price)."><figcaption>Saving: F5 on the map says &quot;Saved.&quot; in the story box, F9 &quot;Loaded.&quot; (not in a fight or a price).</figcaption></figure><h2>5. The road, chapter by chapter</h2>
+<p>Each chapter is one stretch of the King's Road. Between some chapters an <strong>interlude</strong> lets you play somebody else for a few short scenes. What they choose changes what you find next.</p>
+<p><strong>Chapter 1, The Ninth Lamp.</strong> You start at Wickmere Cross, by the Eighth, with old Oswin. The Ninth, at Aldersford, has gone out for the first time in three hundred years, and you walk into the dark to find out why.
+- Spend your first memory on purpose: lighting the great lamp is how the chapter ends well.
+- Listen to the miller.</p>
+<p><strong>Interlude 1, The Witness.</strong> You play Gwilym the miller on the night the Ninth went out. What he watches decides what you know at the start of Chapter 2:
+- follow the woman to the river,
+- or look hard at her face,
+- or write the children's names on the mill wall.
+Each is worth playing once.</p>
+<p><strong>Chapter 2, What the River Owes.</strong> Down the river road, the first night with no great lamp in reach. The hand-lamp is your only light, so ration its oil.</p>
+<p><strong>Chapter 3, The Clerk's Road.</strong> A market town, a schoolroom and a magistrate's room. Somebody is paying for names. Read everything.</p>
+<p><strong>Interlude 2, The First Chandler.</strong> Play Leofric, three hundred years ago, on the last day of the king. What he leaves in his grave matters in Chapter 4.</p>
+<p><strong>Chapter 4, The First Undercroft.</strong> Under the bridge at the Fourteenth lamp, the first relic: <strong>the Scale</strong>, which tells you what anyone owes.
+- If Leofric kept his key, lift the daisies on his grave.</p>
+<p><strong>Interlude 3, The Other Company.</strong> Play the rival Lamplighters for one night. How they feel about you afterwards shows in Sevengates.</p>
+<p><strong>Chapter 5, The Census.</strong> Sevengates, where clerks count the living and the owed dead every night. The count comes on screen here.
+- The chapter ends on a roof: <strong>keep the lamp over the Third Gate lit until dawn</strong>.
+- Tear the grey cloth off as soon as it goes on. A lit lamp forgives what the dark counted in that fight.</p>
+<p><strong>Interlude 4, A Receiver.</strong> A mother who has been offered her dead daughter back. Her choice decides how you wake in Chapter 6.</p>
+<p><strong>Chapter 6, The Tithe Fleet.</strong> The coast, Kelpmouth, and a fleet that comes at the dark of the moon.
+- On deck, get everyone to the stern lamp: the dead are weaker in its light.
+- In the stern cabin you meet Ysmay and <strong>the Counting Rod</strong>. It halves any cost once a day, and takes a year off the end of the life of whoever uses it.</p>
+<p><strong>Interlude 5, Chandlers Two and Three.</strong> Three hundred years ago, in a workshop under the old capital: you are Ysmay, the youngest of seven Chandlers, on the day they make a lamp for the king. What she thinks of it follows her.</p>
+<p><strong>Chapter 7, The House of Arrears.</strong> A long grey barn in the hills where everything the lamps burned is kept. You will find your own shelf.
+- <strong>The Bell Without a Tongue</strong> costs a voice in someone's memory.
+- When the black door opens, <strong>let no walker past you to the queue</strong>. A fisherwoman is waiting for one minute with her husband.</p>
+<p><strong>Interlude 6, The Witness (the novice).</strong> Sister Ebba, the newest of the grey people at the House of Arrears, walks east alone with a cloak, a loaf, a candle and a stub of chalk to see what is gathering at Coldbrook.</p>
+<p><strong>Chapter 8, The Owed Host.</strong> A valley full of the king's dead soldiers, and a captain who would like to be let off.
+- <strong>The Seal</strong> waits under the dark great lamp at Coldbrook. It commands the owed dead, and its price is a promise you made, so choose which hero carries it with care.</p>
+<p><strong>Interlude 7, The Chandler of the Seal.</strong> Three hundred years ago, the night after the king's battle at Coldbrook: you are Cuthbert, and a dead captain by his fire tells you what his men still owe.</p>
+<p><strong>Chapter 9, The Struck Name.</strong> The old capital. Somebody you love has a name nobody can remember. <strong>The Loose Folio</strong> waits here, and so does a letter.</p>
+<p><strong>Chapter 10, The Sixth Door.</strong> The dark city, Aldwin's chest, and <strong>the Toll Key</strong>. The Reckoning begins.</p>
+<p><strong>Interlude 8, The Lamplighter.</strong> Oswin, alone at the Eighth on the first night of the Reckoning.</p>
+<p><strong>Chapter 11, The Last Honest Debt.</strong> All the way back to Wickmere Cross by sea, to fetch Oswin, and to find what is under the Eighth.</p>
+<p><strong>Interlude 9, The King.</strong> Yes, you play him.</p>
+<p><strong>Chapter 12, Into the Arrears.</strong> Down the grey slope to the king's own shelves.
+- He will give three things back, each for a promise: a name, a person, a line from each hero's shelf.
+- <strong>Remember what you promised. Chapter 13 holds you to it.</strong>
+- When the debts come home, hold the shelves.</p>
+<p><strong>Chapter 13, The Reckoning.</strong> Inside the oldest lamp. There are four ways to end the story:
+- relight the road,
+- say his name to him,
+- one of you takes the crown,
+- or one of you walks into the light.
+The king tells you what each one costs before you choose. A way that breaks one of your Chapter 12 promises says so on the button. Every ending is open to every company.</p>
+<figure><img loading="lazy" src="the-ninth-lamp/g07_map.jpg" alt="Chapter 1: Aldersford, the village, with the Ninth dark on the green."><figcaption>Chapter 1: Aldersford, the village, with the Ninth dark on the green.</figcaption></figure><figure><img loading="lazy" src="the-ninth-lamp/g11_interlude.jpg" alt="Interlude 1, The Witness: you play Gwilym the miller; his name is under the portrait."><figcaption>Interlude 1, The Witness: you play Gwilym the miller; his name is under the portrait.</figcaption></figure><figure><img loading="lazy" src="the-ninth-lamp/g12_count.jpg" alt="Chapter 5, The Census: the count comes on screen (living, owed dead, lamps lit)."><figcaption>Chapter 5, The Census: the count comes on screen (living, owed dead, lamps lit).</figcaption></figure><figure><img loading="lazy" src="the-ninth-lamp/g13_fight_ch07.jpg" alt="Chapter 7, the House of Arrears: a fight by the hand-lamp among the shelves."><figcaption>Chapter 7, the House of Arrears: a fight by the hand-lamp among the shelves.</figcaption></figure><figure><img loading="lazy" src="the-ninth-lamp/g14_fight_ch11.jpg" alt="Chapter 11, the Eighth at Wickmere Cross: the ring comes in from every side."><figcaption>Chapter 11, the Eighth at Wickmere Cross: the ring comes in from every side.</figcaption></figure><figure><img loading="lazy" src="the-ninth-lamp/g15_ch13.jpg" alt="Chapter 13, The Reckoning: inside the oldest lamp."><figcaption>Chapter 13, The Reckoning: inside the oldest lamp.</figcaption></figure><figure><img loading="lazy" src="the-ninth-lamp/g17_in03.jpg" alt="Interlude 3, An Hour Behind, Again. You play Viggo for one scene, with his own replies."><figcaption>Interlude 3, An Hour Behind, Again. You play Viggo for one scene, with his own replies.</figcaption></figure><figure><img loading="lazy" src="the-ninth-lamp/g18_in05.jpg" alt="Interlude 5, The Night of the Lighting, three hundred years ago, as Ymay the youngest Chandler."><figcaption>Interlude 5, The Night of the Lighting, three hundred years ago, as Ymay the youngest Chandler.</figcaption></figure><figure><img loading="lazy" src="the-ninth-lamp/g19_in08.jpg" alt="Interlude 8, The Eighth at Dusk, as Oswin the lamplighter."><figcaption>Interlude 8, The Eighth at Dusk, as Oswin the lamplighter.</figcaption></figure><h2>6. Tips that are not spoilers</h2>
+<ul>
+<li>Play the interludes properly. They are short, and they change what the next chapter gives you.</li>
+<li>Read the journal at every camp. The game will not tell you what the dark took; your journal shows it.</li>
+<li>When a scene offers to read, ask or look, do it. Most of the best lines in the game are behind those replies.</li>
+<li>A second playthrough with different threads, promises and interlude choices tells a different story.</li>
+</ul>
+<p class="notice">Our worlds, our words. Simulacrum Studios. Found something wrong? <a href="mailto:mtkinsac@gmail.com?subject=Guide%20feedback">Tell us</a>.</p>
+</main></body></html>

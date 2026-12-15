@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split Horizon 2: a Player&#x27;s Walkthrough</title><meta name="description" content="A player's walkthrough for Split Horizon 2.">
+<style>
+:root{--bg:#0d0b09;--ink:#ece6dc;--dim:#a39a8c;--acc:#ffd27a;--line:#3a3128}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:32px 18px 60px}
+h1{font:900 clamp(30px,6.5vw,48px)/1.1 system-ui,sans-serif;letter-spacing:.04em;color:var(--acc);margin:10px 0 4px}
+h2{font:700 25px/1.3 system-ui,sans-serif;color:var(--acc);margin:52px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:700 18px/1.3 system-ui,sans-serif;color:var(--ink);margin:30px 0 8px}
+.meta{font:15px/1.5 system-ui,sans-serif;color:var(--dim)}
+a{color:var(--acc)}.back{font:15px system-ui,sans-serif}
+blockquote{margin:16px 0;padding:10px 18px;border-left:4px solid var(--acc);background:#ffffff08;font-style:italic}
+table{border-collapse:collapse;width:100%;font:15px/1.45 system-ui,sans-serif;margin:12px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#ffffff0d}
+pre{background:#000;border:1px solid var(--line);padding:12px;overflow-x:auto;font:13px/1.35 ui-monospace,Consolas,monospace;color:#d8d0c0}
+li{margin:4px 0}
+.notice{font:13px/1.5 system-ui,sans-serif;color:var(--dim);margin-top:56px;border-top:1px solid var(--line);padding-top:14px}
+@media print{:root{--bg:#fff;--ink:#111;--dim:#444;--line:#999}a{color:#111}.back{display:none}pre{background:#f4f4f4;color:#111}blockquote{background:#f4f4f4}}
+figure{margin:18px 0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;image-rendering:pixelated}figcaption{font:14px/1.45 system-ui,sans-serif;color:var(--dim);margin-top:6px}</style></head><body><main>
+<p class="back"><a href="../index.html#read">&larr; The Dragon Lair</a> &middot; <a href="../SplitHorizon/play/">Play Split Horizon 2</a></p>
+<h1>Split Horizon 2: a Player&#x27;s Walkthrough</h1>
+<p class="meta">Walkthrough &middot; written by Shakespeare for the studio, checked against the game</p>
+<p><em>For Split Horizon 4.0.0 (sh2.35). Written from the game's own manual (the Help files) and checked against its folder and installer; the first job was played by hand (seed 5).</em></p>
+<hr />
+<h2>1. Install and start</h2>
+<ol>
+<li>Unzip the game anywhere you like, then double-click <strong>Install-Game.cmd</strong> once. It installs in place (your saves are never touched), checks for Python 3.10 or later, and puts the Split Horizon icon on your Desktop and in <strong>Start &gt; Simulacrum Studios</strong>.</li>
+<li>Start it from the icon, or <strong>Play-SplitHorizon.cmd</strong>. (<strong>Play-SplitHorizon-Console.cmd</strong> plays the same game as text in a console window.)</li>
+<li>Saved games live in the <strong>saves</strong> folder inside the game folder.</li>
+</ol>
+<h2>2. Your runner</h2>
+<p>You choose a <strong>difficulty</strong> and a <strong>role</strong> when you make a runner. The city and the story are the same whichever role you take; what changes is your part of each job.</p>
+<ul>
+<li><strong>Decker.</strong> You run the net yourself. The game as it began.</li>
+<li><strong>Gun.</strong> Every job has a guard on the door, and you deal with him in a fight on the floor.</li>
+<li><strong>Mage.</strong> You have the gift. Before the net you lay a ward on the ley map (on a crossing, a line or bare ground), which quiets the system for your Decker; then you ride the run casting look, ward, call, mend and burn, watching your burnout.</li>
+<li><strong>Face.</strong> You talk the crew past the door, case jobs beforehand and talk the client up afterwards.</li>
+<li><strong>Rigger.</strong> You fly the drone before the job (it maps up to four nodes from outside) and drive the van after it, three legs of road with a choice on each.</li>
+</ul>
+<p>If you are not a Decker, <strong>Sable</strong> starts on your crew and runs the net with your deck for 25% of the pay. You can change role later in Settings.</p>
+<p><strong>Difficulty</strong> (change it on the board at any time): <strong>Easy</strong> (longer trace, easier checks, hints on puzzles), <strong>Normal</strong>, <strong>Hard</strong> (shorter trace, harder checks, jobs pay 15% more, rent 10% more), <strong>Master</strong> (much shorter trace, checks 4 harder, no hints, jobs pay 30% more, rent 25% more). Your save remembers the hardest level you have played at.</p>
+<h2>3. Your first job, step by step</h2>
+<p>The tutorial coach says all this the first time each moment comes (type <strong>tutorial off</strong> to stop it).</p>
+<ol>
+<li><strong>The board.</strong> Every job you can take today is a button under <strong>YOUR MOVE</strong>. Hover for the short version; <strong>Details</strong> shows who pays, who you are hitting, the pay, what it does to your standing, reputation and heat, how long it takes, the ICE inside, how hard it is and the overall risk.</li>
+<li><strong>Who pays.</strong> A job hits a target faction; the client is its rival. Done, the target likes you less and the client more. Story jobs come through <strong>Marrow</strong>, your fixer; work at <strong>Auntie Fen's</strong> repair counter earns city reputation.</li>
+<li><strong>Jack in.</strong> You start on the system's gateway node.</li>
+<li><strong>Scan</strong> shows the linked nodes and what guards them. <strong>Connect</strong> moves you along.</li>
+<li><strong>ICE.</strong> Run a <strong>breaker</strong> on it. Protocols matter: brute beats logic, logic beats phantom, phantom beats brute; with the edge you get more guesses.</li>
+<li><strong>The handshake.</strong> A breaker opens a short code of digits (1 to 6). Guess with the keypad: <em>placed</em> means right digit, right place; <em>present</em> means right digit, wrong place. Each guess costs a tick of trace; run out and the ICE hits back.</li>
+<li><strong>The objective.</strong> <strong>Escalate</strong> raises your access, then <strong>Copy</strong> takes what the job asks for. Other nodes may hold data worth money: copy it and sell it to <strong>Kessel</strong> the fence while it is fresh.</li>
+<li><strong>Jack out</strong> is always the last button. If trace is past halfway, leave.</li>
+</ol>
+<p><strong>You need access before you copy.</strong> Every node starts you as a guest. <strong>Escalate</strong> first, on the objective and on any side node with data, or Copy says it needs user access.</p>
+<h3>Your first night, as it plays</h3>
+<p>You wake in a capsule hotel in Port Meridian with 400 credits and a second-hand deck that you owe your fixer, Marrow, 1,200 credits for. The deck's assistant, sYn3rgy, has opinions. Your loaded programs are <strong>RustKey</strong> (a brute breaker) and <strong>TideGauge</strong> (a scanner). The first story job, <strong>Delta Pawn and Loan</strong>, is marked <em>easy</em>: its ICE is logic, so RustKey has the edge, with 8 guesses and one digit of each code shown. Scan, break the junction, scan again to find the <strong>OBJECTIVE</strong> node, break it, connect, escalate, copy, jack out. It paid 309 in our play with trace at 26 of 50, and Marrow then offers you Brightwater's basic cover for 60 a week. That choice is yours.</p>
+<p><strong>Three numbers on a run.</strong> <strong>Trace</strong> is a clock: every action adds to it, and the button says how much. <strong>Alarm</strong> is how awake the system is; noisy programs raise it, it becomes heat when you leave, and a loud run pays less. <strong>Deck</strong> is your deck's health; ICE that hits you takes it down.</p>
+<p>In the console the same moves are typed: <strong>scan</strong>, <strong>connect n2</strong>, a program's name and a node (<strong>RustKey n2</strong>), your guess as digits (<strong>425</strong>), <strong>escalate</strong>, <strong>copy</strong>, <strong>jackout</strong>. The console starts every lock as a digit code; <strong>puzzles mixed</strong> gives each ICE its own puzzle. Would rather roll dice than solve locks? Type <strong>classic on</strong> (and <strong>classic off</strong> to bring the puzzles back).</p>
+<h2>4. Living in the city</h2>
+<ul>
+<li><strong>On the right:</strong> <strong>Heat</strong> (how many people are looking for you, up to 20), <strong>Humanity</strong> (what is left of you after the chrome), <strong>Satisfied</strong> (how well you live; it changes your pay and your nerve), <strong>Credits</strong>, and your deck's memory and integrity.</li>
+<li><strong>The week.</strong> Every seventh day is billing day: rent, living, the rig's upkeep and Marrow's payment on the deck. What you cannot pay goes on your debt, and a Fate card comes with it. The <strong>Life</strong> window (Runner tab) shows what a week costs.</li>
+<li><strong>Rest a day:</strong> one heat off, one humanity back.</li>
+<li><strong>Flatline,</strong> and a <strong>Brightwater</strong> clinic brings you back and bills you. <strong>Insure</strong> with Brightwater (none, basic, standard, platinum) to soften it.</li>
+</ul>
+<h2>5. Your crew</h2>
+<p>Up to three people ride with you. Type <strong>crew</strong> or click <strong>Crew</strong>; <strong>hire</strong>, <strong>seat</strong> and <strong>bench</strong> them. Wages are paid when a job starts; unpaid, they sit out, and they mind. Loyalty runs 0 to 10, starting at 5; at 0 they leave for good. You meet each of them in the story first: <strong>Odile</strong> (a Fixer, from act two), <strong>Wren</strong> and <strong>Juno</strong> (mages, act three), <strong>Brask</strong> (a Gun, act three), and <strong>Dutch</strong>, a Rigger, from act one. Mind your mages: Wren hates a burned crossing in the ley, and Juno does not.</p>
+<h2>6. Keeping your place</h2>
+<ul>
+<li><strong>Recap</strong> tells you the story so far.</li>
+<li><strong>Read aloud:</strong> View, then Read aloud. <strong>F5</strong> reads the last line again; <strong>Esc</strong> stops it.</li>
+<li><strong>Text size:</strong> Ctrl + and Ctrl -.</li>
+<li><strong>Saving:</strong> type <strong>save</strong>, or click <strong>Save</strong>.</li>
+</ul>
+<h2>Tips, shortest form</h2>
+<ol>
+<li>Read <strong>Details</strong> before you take a job; the risk line is honest.</li>
+<li>Scan before you connect, and match your breaker's protocol to the ICE.</li>
+<li>Leave at half trace. Data you did not take is better than a flatline.</li>
+<li>Keep enough for billing day.</li>
+<li>Pay your crew. Always.</li>
+</ol>
+<p class="notice">Our worlds, our words. Simulacrum Studios. Found something wrong? <a href="mailto:mtkinsac@gmail.com?subject=Guide%20feedback">Tell us</a>.</p>
+</main></body></html>
