@@ -383,5 +383,15 @@
     }
    ]
   }
+ },
+ "Player": {
+  "Look": "ysmay",
+  "Then": [
+   {
+    "If": "scene:in05:s04",
+    "Look": "aldwin"
+   }
+  ],
+  "_how": "play.py draws this one figure on the map in place of the party; Then hands the telling on (Dexter NL-131)"
  }
 }

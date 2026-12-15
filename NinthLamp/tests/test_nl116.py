@@ -66,7 +66,7 @@ class NL116(unittest.TestCase):
         self.assertEqual(len([l for l in w.journal.payable() if l['Kind'] == 'memory']), n - 2)
 
     def test_a_guarded_shelf_is_contested_and_the_dark_takes_nothing(self):
-        self.assertEqual((F.ShelvesFight.PUSH, F.ShelvesFight.DARK_CAP), (2, 0))
+        self.assertEqual((F.ShelvesFight.PUSH, F.ShelvesFight.DARK_CAP), (3, 0))   # K22 addendum 5
         w = W('ch12', lvl=11); f = F.ShelvesFight(w.party, F.parse_rows(world._load('ch12-the-ninth-lamp.md'), 'the-arrears'))
         f.tally.points = 40
         out = f.result(w.journal); self.assertFalse(any('It took' in l for l in out))

@@ -281,7 +281,7 @@
   "house": {
    "Kind": "town",
    "Name": "the House of Arrears",
-   "Picture": null,
+   "Picture": "house-of-arrears.png",
    "_about": "NL-92 (Shakespeare 12-09, a placeholder for Dexter's art, as Sevengates was): the House in the hills above Kelpmouth. The hill road comes up from the south; the queue waits along it; the House is the long hall to the north-west, its door facing the road.",
    "Rows": [
     "TTTTTTTTTTTTTTTTTTTTTTTT",

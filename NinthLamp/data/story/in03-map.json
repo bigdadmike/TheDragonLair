@@ -536,5 +536,9 @@
   "FlagSetBy": "ninth-lit: set when Scene 11's BURN-CHOSEN is paid (Doc 0.1.0; Shakespeare 10:06: the name stands).",
   "Dexter-NL-62": "Stand-in line for Shakespeare: Aldersford's other edges say 'Not that way. The river road is the lane out of the bottom of the town.'.",
   "Dexter-NL-66": "Stand-in line for Shakespeare: Aldersford's other edges say 'Not that way. The King's Road east is the way out of Aldersford today.'."
+ },
+ "Player": {
+  "Look": "viggo",
+  "_how": "play.py draws this one figure on the map in place of the party (Dexter NL-129)"
  }
 }

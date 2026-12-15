@@ -361,5 +361,9 @@
     "Src": "Gandor K6 2.1"
    }
   }
+ },
+ "Player": {
+  "Look": "cuthbert",
+  "_how": "play.py draws this one figure on the map in place of the party (Dexter NL-129)"
  }
 }

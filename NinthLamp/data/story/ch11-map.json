@@ -193,6 +193,12 @@
    "Cost": 2,
    "Board": "~",
    "Tile": "marsh"
+  },
+  "x": {
+   "Name": "the stone cross",
+   "Walk": false,
+   "Tile": "shrine",
+   "SightCut": true
   }
  },
  "Maps": {
@@ -254,7 +260,17 @@
      "Goes": null
     }
    ],
-   "People": [],
+   "People": [
+    {
+     "Id": "oswin",
+     "At": [
+      9,
+      7
+     ],
+     "Talk": "ch11-talk.json:oswin",
+     "If": "scene:ch11:s08"
+    }
+   ],
    "Triggers": [
     {
      "Scene": "ch11:s01",
@@ -262,7 +278,247 @@
      "Once": true,
      "Why": "the Patience, down the river to the sea"
     }
-   ]
+   ],
+   "Picture": "wickmere-dusk.png"
+  },
+  "patience": {
+   "Kind": "town",
+   "Name": "the Patience",
+   "Picture": "patience.png",
+   "Rows": [
+    "^^^^^^^^^^^^^^^^^^^^^^^^",
+    "~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~##############~~~~~",
+    "~~~~#,,,,,,,,,,,,,,##~~~",
+    "~~~#,,,,,,,,,,,,,,,,,#~~",
+    "~~~#,,,,,,,,x,,,,,,,,,#~",
+    "~~~#,,,,,,,,,,,,,,,,,,#~",
+    "~~~#,,,,,,,,,,,,,,,,,#~~",
+    "~~~~#,,,,,,,,,,,,,,##~~~",
+    "~~~~~##############~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~",
+    "^^^^^^^^^^^^^^^^^^^^^^^^"
+   ],
+   "Exit": "edge",
+   "_about": "NL-119 (Dexter 12-14): chapter 11, scenes 1 to 3. The Patience under way at night, bow to the east, down the river and then west along the coast: her deck, the mast, the helm aft; the dark banks either side, where the dead are walking west.",
+   "EdgeNote": "The rail. Below it the black water, going by.",
+   "Lamps": [
+    {
+     "Id": "patience",
+     "Name": "the Patience's lanterns",
+     "At": [
+      7,
+      6
+     ],
+     "Lit": true,
+     "LightsWholeMap": true,
+     "Sprite": false
+    }
+   ],
+   "Places": [
+    {
+     "Id": "helm",
+     "Name": "the helm",
+     "Area": [
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       7
+      ]
+     ],
+     "Goes": null
+    },
+    {
+     "Id": "rail",
+     "Name": "the rail",
+     "Area": [
+      [
+       8,
+       4
+      ],
+      [
+       16,
+       4
+      ]
+     ],
+     "Goes": null
+    }
+   ],
+   "People": [
+    {
+     "Id": "captain",
+     "At": [
+      5,
+      7
+     ],
+     "Talk": "ch11-talk.json:captain"
+    }
+   ],
+   "Posts": [],
+   "Gates": [],
+   "Tokens": [],
+   "Touches": [],
+   "Triggers": []
+  },
+  "aldersford": {
+   "Kind": "town",
+   "Name": "Aldersford",
+   "Picture": "aldersford.png",
+   "Rows": [
+    "TT..####..####..####..~~",
+    "T...#,,#..#,,#..#,,#..~~",
+    "T...##/#..##/#..##/#..~~",
+    "T.....................~~",
+    "T..####..##...##..##M.~~",
+    "T..#,,/..#.....#..#,/.~~",
+    "T..####.....vv..vvvvvv~~",
+    "=========...Lvv.======__",
+    "T..####.....vv.......~~~",
+    "T..#,,/..#.....#..####~~",
+    "T..####..##...##..#,,/~~",
+    "T.....................~~",
+    "T..####..####..####...~~",
+    "T..#,,#..#,,/..#,,#...~~",
+    "TT.##/#..####..####..-~~"
+   ],
+   "Exit": "edge",
+   "Lamps": [
+    {
+     "Id": "ninth",
+     "Name": "the Ninth",
+     "At": [
+      12,
+      7
+     ],
+     "Lit": true,
+     "LightsWholeMap": true
+    }
+   ],
+   "Green": {
+    "Area": [
+     [
+      9,
+      4
+     ],
+     [
+      15,
+      10
+     ]
+    ],
+    "Board": "aldersford-green",
+    "Note": "the 7x7 round the lamp; FIGHT aldersford-green's rows in the chapter file are this square"
+   },
+   "Places": [
+    {
+     "Id": "mill",
+     "Name": "the mill",
+     "Area": [
+      [
+       18,
+       4
+      ],
+      [
+       20,
+       5
+      ]
+     ],
+     "Goes": null
+    },
+    {
+     "Id": "smithy",
+     "Name": "the smithy (the first camp, the loft over it)",
+     "Area": [
+      [
+       3,
+       8
+      ],
+      [
+       6,
+       10
+      ]
+     ],
+     "Goes": null
+    }
+   ],
+   "People": [],
+   "Triggers": [],
+   "EdgeNote": "Not that way. The King's Road east is the way out of Aldersford today.",
+   "ExitTo": {
+    "Map": "overworld",
+    "At": [
+     3,
+     6
+    ],
+    "Facing": "E"
+   },
+   "ExitsBy": [
+    {
+     "Edge": "E",
+     "Row": 7,
+     "To": {
+      "Map": "overworld",
+      "At": [
+       3,
+       6
+      ],
+      "Facing": "E"
+     }
+    },
+    {
+     "Edge": "N",
+     "To": {
+      "Map": "overworld",
+      "At": [
+       3,
+       6
+      ]
+     },
+     "If": "flag:never-this-way",
+     "Else": "Not that way. The King's Road east is the way out of Aldersford today."
+    },
+    {
+     "Edge": "S",
+     "To": {
+      "Map": "overworld",
+      "At": [
+       3,
+       6
+      ]
+     },
+     "If": "flag:never-this-way",
+     "Else": "Not that way. The King's Road east is the way out of Aldersford today."
+    },
+    {
+     "Edge": "E",
+     "To": {
+      "Map": "overworld",
+      "At": [
+       3,
+       6
+      ]
+     },
+     "If": "flag:never-this-way",
+     "Else": "Not that way. The King's Road east is the way out of Aldersford today."
+    },
+    {
+     "Edge": "W",
+     "To": {
+      "Map": "overworld",
+      "At": [
+       3,
+       6
+      ]
+     },
+     "If": "flag:never-this-way",
+     "Else": "Not that way. The King's Road east is the way out of Aldersford today."
+    }
+   ],
+   "_about": "NL-119 (Dexter 12-14): chapter 11, scene 4, Aldersford again (chapter 6's map). The Ninth lit, the village standing in its light."
   }
  },
  "Words": {
@@ -273,6 +529,48 @@
   ],
   "FlagSetBy": "ninth-lit: set when Scene 11's BURN-CHOSEN is paid (Doc 0.1.0; Shakespeare 10:06: the name stands)."
  },
- "SceneMaps": {},
+ "SceneMaps": {
+  "_how": "Dexter NL-83: when one of these scenes opens, the party is set down on that map (the chapter is told in scenes).",
+  "ch11:s04": {
+   "Map": "aldersford",
+   "At": [
+    12,
+    9
+   ],
+   "Facing": "N"
+  },
+  "ch11:s01": {
+   "Map": "patience",
+   "At": [
+    6,
+    6
+   ],
+   "Facing": "E"
+  },
+  "ch11:s02": {
+   "Map": "patience",
+   "At": [
+    11,
+    4
+   ],
+   "Facing": "N"
+  },
+  "ch11:s03": {
+   "Map": "patience",
+   "At": [
+    19,
+    6
+   ],
+   "Facing": "E"
+  },
+  "ch11:s05": {
+   "Map": "wickmere",
+   "At": [
+    10,
+    8
+   ],
+   "Facing": "N"
+  }
+ },
  "Gates": {}
 }

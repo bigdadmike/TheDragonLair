@@ -52,6 +52,7 @@ class CityMap(unittest.TestCase):
         for seed in (3, 7):
             c = C.new_city(seed=seed)
             for day in range(8):
+                C.options(c)                                        # RIFT-15: the needs' state is made on first asking; that is not the map's doing
                 before = copy.deepcopy({k: v for k, v in c.items() if k not in ('dice', 'data')})
                 citymap.draw(self.scr, self.rect, c, day * 0.3)
                 self.assertEqual(before, {k: v for k, v in c.items() if k not in ('dice', 'data')})

@@ -20,7 +20,7 @@ if '--shots' in sys.argv:
 
 import pygame  # noqa: E402
 
-from phoenix import city, metasphere, rules  # noqa: E402
+from phoenix import city, metasphere, needs, rules  # noqa: E402
 sys.path.insert(0, HERE)
 import divemap  # noqa: E402  Dexter's node map of the dive
 import citymap  # noqa: E402  Dexter's map of the city (RIFT-09): Tab shows it
@@ -39,6 +39,45 @@ TINT = {'circuit': ((20, 8, 30), (120, 30, 110)), 'underveil': ((18, 8, 24), (11
 BAND_INK = {'Hunted': RED, 'Hostile': RED, 'Wary': AMBER, 'Neutral': DIM, 'Known': INK, 'Trusted': CYAN, 'Sworn': CYAN}
 
 
+# Dexter RIFT-21: a story day is read as pages, with the day's picture above the words (RIFT-20, RIFT-14, CS-A1). A line that opens a
+# part names it ("KEY-1. THE PRICE OF GOING DOWN"); the descent's three looks and its camp are found by their own words.
+STORY_LOOK = {'KEY-1': 'key1_chair', 'KEY-2': 'vault43_engine', 'VOICE-1': 'voice1_cellar', 'VOICE-2': 'voice2_mast',
+              'REASON-1': 'reason1_table', 'REASON-2': 'reason2_thin', 'VOICE-0': 'voice1_cellar', 'REASON-0': 'guard1_mark',
+              'THE DESCENT': 'vault43_shaft', 'CS-A1': 'a1_roof',
+              'RES-1': 'res1_rollcall', 'GUARD-1': 'guard1_mark', 'SYN-1': 'syn1_collection', 'ZION-1': 'zion1_file'}   # RIFT-16's missions (Dexter RIFT-20 looks)
+DESCENT_LOOKS = ('vault43_shaft', 'vault43_flooded', 'vault43_tide')
+CUT_A1 = {'1': 'a1_roof', '2': 'a1_spire_lit', '3': 'a1_key', '4': 'a1_spire_out', '5': None, '6': 'a1_spire_lit'}   # CS-A1's shots (Dexter's pictures)
+PAGE_PIC = 300                       # the picture's band at the top of a story page
+
+
+def story_sections(lines, first):
+    """[(look, [lines])]: a new section wherever a line opens a part, the descent, a descent round or the camp."""
+    try:
+        D = needs.W()['Parts']['DESCENT']
+        looks = [r['Look'] for r in D['Rounds']]
+        camp = D.get('Camp', '')
+    except Exception:
+        looks, camp = [], ''
+    out = [(STORY_LOOK.get(first, 'key1_chair'), [])]
+    for ln in lines:
+        if ln.startswith('-- Day'):                                   # play note: the new day belongs to the city's log, not the story's page
+            break
+        head = ln.split('.')[0].strip()
+        pic = None
+        if head in STORY_LOOK and (ln.startswith(head + '.') or ln == head):
+            pic = STORY_LOOK[head]
+        elif ln in looks:
+            pic = DESCENT_LOOKS[looks.index(ln) % 3]
+        elif camp and ln == camp:
+            pic = 'vault43_engine'
+        if pic and out[-1][1] and pic != out[-1][0]:
+            out.append((pic, []))
+        elif pic:
+            out[-1] = (pic, out[-1][1])
+        out[-1][1].append(ln)
+    return [x for x in out if x[1]]
+
+
 class View(object):
     def __init__(self, screen, seed=7):
         self.screen = screen
@@ -49,6 +88,7 @@ class View(object):
         self.buttons, self.pics = [], {}
         self.hits, self.t = [], 0.0        # the dive map's nodes, for a click; seconds, for its flow
         self.map_on, self.map_hits = False, []   # Dexter RIFT-12: the city's map in place of the words (Tab)
+        self.pages, self.page_at = [], 0         # Dexter RIFT-21: a story day's pages, and the one being read
 
     # -------------------------------------------------------------- what can be done, and doing it
     def options(self):
@@ -73,8 +113,64 @@ class View(object):
             self.said = list(self.d['log'])
             return
         self.said = city.act(self.c, cmd)
+        if cmd.startswith(('need ', 'mission ')) and self.said:       # Dexter RIFT-21: the day is read as pages (missions too, NetRunner 19:12)
+            self.pages = self.paginate(story_sections(self.said, cmd.split()[1]))
+            self.page_at = 0
+
+    def paginate(self, sections):
+        """[(look, [wrapped lines])]: each section cut into pages that fit under the picture. The act's end (CS-A1) is a cut, not a
+        page of stage directions: one page a shot, its picture only, the cards in white on black (play note)."""
+        mw = W
+        fh = self.font.get_height() + 3
+        room = max(4, (H - PAGE_PIC - 70) // fh)
+        pages = []
+        for look, lines in sections:
+            if look == 'a1_roof':
+                said = []
+                for raw in lines:
+                    t = raw.strip()
+                    shot = t[:2] if len(t) > 2 and t[0].isdigit() and t[1] == '.' else None
+                    if shot:
+                        pic = CUT_A1.get(t[0])
+                        pages.append((pic, [], 'shot'))
+                    elif t.startswith('- Card:'):
+                        pages.append((None, [(t[len('- Card:'):].strip().strip('"'), INK)], 'card'))
+                    elif t:
+                        said.append(raw)
+                for raw in said:                                      # the title line and the flags carried: one plain page after the cut
+                    wrapped = [(l, self.ink(raw)) for l in self.wrap(raw, self.font, mw - 60)]
+                    if pages and pages[-1][2] == 'after':
+                        pages[-1][1].extend(wrapped)
+                    else:
+                        pages.append(('a1_spire_lit', wrapped, 'after'))
+                continue
+            cur = []
+            for raw in lines:                                         # a paragraph is never cut between two pages unless it alone is too long
+                para = [(l, self.ink(raw)) for l in (self.wrap(raw, self.font, mw - 60) if raw else [''])]
+                if cur and len(cur) + len(para) > room:
+                    pages.append((look, cur, 'page')); cur = []
+                while len(para) > room:
+                    pages.append((look, para[:room], 'page')); para = para[room:]
+                cur += para
+            if cur:
+                pages.append((look, cur, 'page'))
+        return pages
+
+    def read_on(self):
+        self.page_at += 1
+        if self.page_at >= len(self.pages):
+            self.pages, self.page_at = [], 0
 
     def key(self, ev):
+        if self.pages:                     # Dexter RIFT-21: Space, Enter, PgDn or any key reads on; PgUp goes back; Esc closes the day
+            k = getattr(ev, 'key', None)
+            if k == pygame.K_ESCAPE:
+                self.pages, self.page_at = [], 0
+            elif k in (pygame.K_PAGEUP, pygame.K_UP, pygame.K_LEFT, pygame.K_BACKSPACE):
+                self.page_at = max(0, self.page_at - 1)
+            else:
+                self.read_on()
+            return
         if getattr(ev, 'key', None) == pygame.K_TAB:   # Dexter RIFT-12: the city's map, up and away
             self.map_on = not self.map_on
             return
@@ -97,6 +193,8 @@ class View(object):
                 self.do(rest[k.index(ch)]['cmd'])
 
     def click(self, pos):
+        if self.pages:                     # Dexter RIFT-21: a click reads on
+            return self.read_on()
         for rect, cmd in self.buttons:
             if rect.collidepoint(pos):
                 return self.do(cmd)
@@ -152,7 +250,38 @@ class View(object):
         if whole:
             pygame.draw.rect(self.screen, colour, (x, y, int(w * max(0, min(1, part / float(whole)))), 8))
 
+    def draw_page(self):
+        """Dexter RIFT-21: one page of a story day: the day's picture in a band across the top, the words under it, the side as ever."""
+        s = self.screen
+        s.fill(BG)
+        mw = W                             # the page has the whole window: it is read, not played
+        look, lines, kind = self.pages[self.page_at]
+        if kind in ('shot', 'card'):                                  # the cut: the whole window is the shot; a card is white words on black
+            s.fill((0, 0, 0))
+            if look:
+                self.plate(look, (0, 0, W, H))
+            for i, (ln, col) in enumerate(lines):
+                t = self.big.render(ln, True, (255, 255, 255))
+                s.blit(t, ((W - t.get_width()) // 2, H // 2 - 20 + i * 44))
+            hint = 'Space' if self.page_at + 1 < len(self.pages) else 'Space: back to the city'
+            s.blit(self.small.render(hint, True, DIM), (W - 24 - self.small.size(hint)[0], H - 30))
+            self.buttons = []
+            return
+        self.plate(look, (0, 0, mw, PAGE_PIC))
+        pygame.draw.line(s, RULE, (0, PAGE_PIC), (mw, PAGE_PIC), 2)
+        fh = self.font.get_height() + 3
+        y = PAGE_PIC + 18
+        for ln, col in lines:
+            s.blit(self.font.render(ln, True, col), (30, y))
+            y += fh
+        hint = ('Space: read on   PgUp: back   (%d of %d)' % (self.page_at + 1, len(self.pages))) if self.page_at + 1 < len(self.pages) else ('PgUp: back   Space: back to the city' if self.page_at else 'Space: back to the city')
+        s.blit(self.small.render(hint, True, AMBER), (mw - 24 - self.small.size(hint)[0], H - 30))
+        self.buttons = []
+
     def draw(self):
+        if self.pages:                     # Dexter RIFT-21: a story day being read
+            self.draw_page()
+            return
         s, c, d = self.screen, self.c, self.d
         s.fill(BG)
         mw = W - SIDE
@@ -323,6 +452,9 @@ def main(seed):
                 v.key(ev)
             elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
                 v.click(ev.pos)
+            elif ev.type == pygame.MOUSEWHEEL and v.pages:              # Dexter RIFT-21: the wheel turns the story's pages
+                v.page_at = max(0, v.page_at - 1) if ev.y > 0 else v.page_at
+                if ev.y < 0: v.read_on()
         v.t += clock.get_time() / 1000.0
         v.draw()
         pygame.display.flip()

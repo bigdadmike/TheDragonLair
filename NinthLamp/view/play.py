@@ -68,6 +68,7 @@ CRYPT_TOP = "###.###"                                          # Dexter NL-98: K
 ARREARS_TOP = "#.#X#.#"                                        # Dexter NL-93: K17, the House of Arrears (the black door X in the far wall)
 DECK_TOP = "~#####~"                                           # Dexter NL-83: K16 s4, the deck of the Patience (sea both sides)
 UNDERCROFT_TOP = "#######"                                     # Dexter NL-75: K14 s3, the undercroft (7 wide, 6 deep)
+GREEN_ROWS = ['##...##', '#.....#', '...~~.E', 'P..L~~.', 'P..~~.E', '#.....#', '##..E##']   # Dexter NL-125: ch01 aldersford-green
 WEIR_ROWS = ["~~~~~~~", "~E~~~E~", "~.....~", "~.###.~", "P.....~", "P~~~~E~", "~~~~~~~"]   # Dexter NL-42: K12 s3, the drowned weir
 
 
@@ -219,6 +220,95 @@ def _sh(c, k):
 LAMP_INK, LAMP_IRON, LAMP_IRON_LIT, LAMP_STONE = (18, 14, 20), (66, 72, 82), (118, 124, 132), ((206, 200, 184), (174, 168, 154), (138, 132, 122))
 LAMP_GLASS_LIT, LAMP_GLASS_DARK = ((255, 240, 180), (248, 200, 100), (214, 142, 54)), ((58, 68, 94), (28, 32, 48), (28, 32, 48))
 _LAMPS = {}
+
+
+_SHELVES = {}
+
+
+def shelf_sprite(up, v, cs):
+    """Dexter NL-119: one of the king's shelves at fight scale. Standing: a dark wood case a square wide, taller than the square,
+    every board of it lined with folded papers. Over: the case on its back and the lines spilled round it. 19 px drawn, scaled to the square."""
+    key = (up, v, cs)
+    if key not in _SHELVES:
+        WOOD, WOOD_D, INK_ = (82, 58, 36), (52, 36, 24), (18, 14, 20)
+        PAPERS = ((240, 232, 210), (200, 184, 148), (154, 136, 102))
+        r = random.Random('shelf:%s:%d' % (up, v))
+        if up:
+            s = pygame.Surface((19, 26), pygame.SRCALPHA)
+            s.fill(WOOD_D, (2, 0, 15, 26)); s.fill(WOOD, (3, 0, 1, 26)); s.fill(WOOD, (15, 0, 1, 26))
+            for y in range(2, 24, 5):
+                s.fill(WOOD, (3, y + 4, 13, 1))
+                for x in range(4, 15, 2):
+                    if r.random() < 0.85:
+                        s.fill(r.choice(PAPERS), (x, y + 1, 1, 3))
+            pygame.draw.rect(s, INK_, (2, 0, 15, 26), 1)
+        else:
+            s = pygame.Surface((19, 19), pygame.SRCALPHA)
+            s.fill(WOOD_D, (1, 9, 17, 7)); s.fill(WOOD, (1, 9, 17, 1))
+            for x in range(3, 17, 4):
+                s.fill(WOOD, (x, 10, 1, 6))
+            pygame.draw.rect(s, INK_, (1, 9, 17, 7), 1)
+            for _ in range(9):                                      # the lines, spilled
+                x, y = r.randint(0, 17), r.choice((r.randint(4, 8), r.randint(16, 18)))
+                s.fill(r.choice(PAPERS), (x, y, 2, 1))
+        _SHELVES[key] = pygame.transform.scale(s, (cs, s.get_height() * cs // 19))
+    return _SHELVES[key]
+
+
+_RATS = {}
+
+# Dexter NL-138: the owed dead by what the chapters say of them, so a ring of them is people and not one grey man repeated (drawn pale)
+FOE_LOOKS = [('the shepherd', dict(Build='slim', Skin='tan', Hair='grey', HairCut='hood up', Armor='clothes', Color='brown', Cloak='brown', Weapon='staff')),
+             ('the woman in the wedding dress', dict(Build='slim', Skin='fair', Hair='fair', HairCut='long', Armor='robe', Color='cream', Cloak='none', Weapon='none')),
+             ('the boy with the slate', dict(Build='small', Skin='fair', Hair='brown', HairCut='short', Armor='clothes', Color='grey', Cloak='none', Weapon='none')),
+             ('drowned sailor', dict(Build='sturdy', Skin='tan', Hair='black', HairCut='short', Armor='clothes', Color='blue', Cloak='none', Weapon='dagger')),
+             ('a walker with', dict(Build='slim', Skin='fair', Hair='grey', HairCut='hood up', Armor='robe', Color='grey', Cloak='grey', Weapon='none')),
+             ('a soldier of the Host', dict(Build='sturdy', Skin='tan', Hair='brown', HairCut='short', Armor='mail', Color='grey', Cloak='none', Weapon='spear')),
+             ('a livery dead', dict(Build='sturdy', Skin='tan', Hair='brown', HairCut='short', Armor='mail', Color='red', Cloak='red', Weapon='sword')),
+             ("the king's servant", dict(Build='slim', Skin='fair', Hair='grey', HairCut='tied back', Armor='robe', Color='purple', Cloak='gold', Weapon='none')),   # ch04: a court coat, very upright
+             ('the man in the cellar', dict(Build='sturdy', Skin='tan', Hair='grey', HairCut='short', Armor='leather', Color='brown', Cloak='none', Weapon='spear')),   # a watchman three hundred years at his post
+             (' dun', dict(Build='slim', Skin='fair', Hair='grey', HairCut='short', Armor='clothes', Color='black', Cloak='black', Weapon='none')),   # ch03: the court's duns, coats, candles held low
+             ('a door guard', dict(Build='sturdy', Skin='fair', Hair='grey', HairCut='short', Armor='plate', Color='grey', Cloak='black', Weapon='spear'))]
+
+
+# the waves (owed dead n, ring dead n) are a crowd: farmers, a fisherwoman, a carter, an old woman, a child, a clerk of somewhere
+CROWD = [dict(Build='sturdy', Skin='tan', Hair='brown', HairCut='short', Armor='clothes', Color='brown', Cloak='none', Weapon='none'),
+         dict(Build='slim', Skin='fair', Hair='black', HairCut='tied back', Armor='clothes', Color='blue', Cloak='grey', Weapon='none'),
+         dict(Build='sturdy', Skin='brown', Hair='black', HairCut='short', Armor='leather', Color='green', Cloak='none', Weapon='none'),
+         dict(Build='slim', Skin='fair', Hair='white', HairCut='hood up', Armor='robe', Color='grey', Cloak='brown', Weapon='staff'),
+         dict(Build='small', Skin='olive', Hair='brown', HairCut='short', Armor='clothes', Color='cream', Cloak='none', Weapon='none'),
+         dict(Build='slim', Skin='tan', Hair='grey', HairCut='short', Armor='robe', Color='black', Cloak='none', Weapon='none')]
+
+
+def foe_look(name):
+    n = str(name)
+    look = next((look for key, look in FOE_LOOKS if key in n), None)
+    if look is None and (n.startswith('owed dead ') or n.startswith('ring dead ')) and n.split()[-1].isdigit():
+        look = CROWD[int(n.split()[-1]) % len(CROWD)]                     # Dexter NL-141
+    return look
+
+
+
+def rat_sprite(v=0):
+    """Dexter NL-137: a giant rat at figure size (16 x 24, the beast low at the foot of it) for the undercroft's rats, which were
+    drawn as pale people. Grey-brown, a pink tail, one red eye; three variants so the three are told apart."""
+    if v not in _RATS:
+        FUR = ((96, 84, 74), (112, 96, 80), (84, 76, 72))[v % 3]
+        FUR_D, FUR_L, INK_, PINK, EYE = (58, 50, 46), (140, 124, 106), (18, 14, 20), (196, 140, 140), (200, 40, 40)
+        s = pygame.Surface((16, 24), pygame.SRCALPHA)
+        s.fill(FUR, (3, 15, 9, 6)); s.fill(FUR, (2, 16, 11, 4)); s.fill(FUR, (11, 14, 4, 5))   # body and head (facing right)
+        s.fill(FUR_L, (4, 15, 6, 1)); s.fill(FUR_D, (3, 20, 9, 1))                           # light on the back, shade under
+        s.fill(FUR_D, (11, 13, 2, 2))                                                          # ear
+        s.fill(EYE, (13, 15, 1, 1)); s.fill(PINK, (15, 17, 1, 1))                              # eye, nose
+        for x, y in ((1, 18), (0, 19), (0, 20), (1, 21), (2, 22)):                             # the tail curling round behind
+            s.fill(PINK, (x, y, 1, 1))
+        s.fill(FUR_D, (4, 21, 2, 2)); s.fill(FUR_D, (9, 21, 2, 2))                             # feet
+        pygame.draw.lines(s, INK_, False, [(2, 16), (3, 15), (11, 14), (12, 13), (15, 16), (15, 18), (12, 20), (3, 21), (2, 20), (2, 16)])
+        big = pygame.transform.scale(s.subsurface((0, 12, 16, 12)), (16, 15))   # a GIANT rat: a little taller than it was drawn (play note)
+        s = pygame.Surface((16, 24), pygame.SRCALPHA)
+        s.blit(big, (0, 24 - 15))
+        _RATS[v] = s
+    return _RATS[v]
 
 
 def lamp_sprite(lit, frame=0, k=3):
@@ -446,7 +536,45 @@ NPC_LOOKS = {'oswin': dict(Build='slim', Skin='fair', Hair='white', HairCut='lon
              'bellamy': dict(Build='sturdy', Skin='tan', Hair='grey', HairCut='tied back', Armor='clothes', Color='purple', Cloak='black', Weapon='none'),
              'gwilym': dict(Build='slim', Skin='tan', Hair='brown', HairCut='short', Armor='clothes', Color='cream', Cloak='none', Weapon='none'),
              'ninth': dict(Build='small', Skin='fair', Hair='red', HairCut='short', Armor='clothes', Color='gold', Cloak='none', Weapon='none'),
-             'fence': dict(Build='slim', Skin='grey', Hair='grey', HairCut='short', Armor='clothes', Color='grey', Cloak='none', Weapon='none')}
+             'fence': dict(Build='slim', Skin='grey', Hair='grey', HairCut='short', Armor='clothes', Color='grey', Cloak='none', Weapon='none'),
+             'captain': dict(Build='sturdy', Skin='tan', Hair='grey', HairCut='short', Armor='clothes', Color='blue', Cloak='blue', Weapon='none'),    # Dexter NL-123: Brassey
+             'king': dict(Build='slim', Skin='fair', Hair='grey', HairCut='short', Armor='robe', Color='black', Cloak='gold', Weapon='none'),       # a clerk who was told he would be a king, and kept the coat
+             'ysmay': dict(Build='slim', Skin='fair', Hair='grey', HairCut='short', Armor='clothes', Color='blue', Cloak='grey', Weapon='none'),   # ch06: about fifty, grey hair cut short
+             'ysmay@ch09': dict(Build='slim', Skin='fair', Hair='brown', HairCut='short', Armor='clothes', Color='blue', Cloak='grey', Weapon='none'),   # NL-132: thirty years younger in the old capital
+             'ysmay@ch10': dict(Build='slim', Skin='fair', Hair='brown', HairCut='short', Armor='clothes', Color='blue', Cloak='grey', Weapon='none'),
+             # Dexter NL-126: the nine who were still the plain grey stand-in, each from their own Look line in the talk data
+             'brassey': dict(Build='sturdy', Skin='tan', Hair='grey', HairCut='short', Armor='clothes', Color='blue', Cloak='blue', Weapon='none'),
+             'toll-man': dict(Build='slim', Skin='tan', Hair='white', HairCut='short', Armor='clothes', Color='brown', Cloak='none', Weapon='none'),
+             'gate-clerk': dict(Build='slim', Skin='fair', Hair='brown', HairCut='short', Armor='clothes', Color='cream', Cloak='none', Weapon='none'),
+             'councillor': dict(Build='sturdy', Skin='fair', Hair='grey', HairCut='short', Armor='robe', Color='purple', Cloak='none', Weapon='none'),
+             'ferrand': dict(Build='sturdy', Skin='fair', Hair='fair', HairCut='short', Armor='robe', Color='gold', Cloak='red', Weapon='none'),
+             'eluned': dict(Build='small', Skin='fair', Hair='grey', HairCut='tied back', Armor='robe', Color='grey', Cloak='none', Weapon='none'),
+             'old-man': dict(Build='slim', Skin='tan', Hair='white', HairCut='short', Armor='clothes', Color='brown', Cloak='none', Weapon='staff'),
+             'aldwin': dict(Build='slim', Skin='tan', Hair='white', HairCut='short', Armor='clothes', Color='brown', Cloak='none', Weapon='staff'),
+             'amory': dict(Build='sturdy', Skin='grey', Hair='grey', HairCut='short', Armor='leather', Color='grey', Cloak='brown', Weapon='sword'),
+             # Dexter NL-129: the interludes' tellers (each from their own opening lines)
+             'leofric': dict(Build='sturdy', Skin='tan', Hair='brown', HairCut='short', Armor='clothes', Color='cream', Cloak='none', Weapon='none'),     # the king's Chandler, in the river
+             'viggo': dict(Build='sturdy', Skin='tan', Hair='black', HairCut='short', Armor='leather', Color='red', Cloak='brown', Weapon='sword'),       # an hour late his whole life
+             'judith': dict(Build='slim', Skin='fair', Hair='black', HairCut='tied back', Armor='robe', Color='black', Cloak='none', Weapon='none'),     # a Receiver, alone in the corn exchange
+             'ebba': dict(Build='small', Skin='fair', Hair='fair', HairCut='hood up', Armor='robe', Color='grey', Cloak='grey', Weapon='none'),        # Eluned's newest, the grey cloak
+             'cuthbert': dict(Build='slim', Skin='tan', Hair='grey', HairCut='short', Armor='clothes', Color='brown', Cloak='brown', Weapon='none'),     # walked all night to Coldbrook
+             # Dexter NL-136: Viggo's company, so they stand in a fight as themselves (in03's line on each)
+             'bertil': dict(Build='small', Skin='olive', Hair='brown', HairCut='hood up', Armor='leather', Color='grey', Cloak='black', Weapon='dagger'),   # halfling rogue
+             'mina': dict(Build='small', Skin='tan', Hair='red', HairCut='tied back', Armor='mail', Color='cream', Cloak='none', Weapon='mace'),          # dwarf cleric
+             'florian': dict(Build='slim', Skin='fair', Hair='fair', HairCut='long', Armor='clothes', Color='purple', Cloak='green', Weapon='none')}       # a bard who writes it all down
+def teller(w):
+    """Dexter NL-128/130: the one person an interlude is told by, from its map's Player ({'Look', 'Name'?, 'Then'?}); None for a
+    chapter. 'Then' hands the telling on: [{'If': 'scene:in05:s04', 'Look': 'aldwin'}] (interlude 5: Ysmay, then Aldwin)."""
+    p = (getattr(w, 'data', None) or {}).get('Player')
+    if not p:
+        return None
+    p = dict(p)
+    for t in p.get('Then', []):
+        if hasattr(w, 'cond') and w.cond(t.get('If')):
+            p['Look'], p['Name'] = t['Look'], t.get('Name')
+    return p
+
+
 PLAIN = dict(Build='slim', Skin='tan', Hair='brown', HairCut='short', Armor='clothes', Color='grey', Cloak='none', Weapon='none')
 CLERK = dict(Build='slim', Skin='fair', Hair='black', HairCut='short', Armor='robe', Color='black', Cloak='none', Weapon='staff')   # Dexter NL-77 (Shakespeare 12:03): the Receivers' clerks are LIVING: black robes, a pole, a candle; not the owed dead's pale
 
@@ -969,6 +1097,8 @@ class View(object):
                     self.glints(sx * TS, sy * TS, TS, Z, (w.map_id, x, y))
         # the great lamps: one iron post and glass head over the 2x2 'L' (the Legend's L), a flame when lit
         for n, l in enumerate(w.m().get('Lamps', [])):            # ART-04: the great lamp's sprite over its 2x2 'L', its light laid by the frame
+            if l.get('Sprite') is False:                            # Dexter NL-119: a light with no post (the Arrears, the Patience, inside the oldest lamp)
+                continue
             lx, ly = l['At'][0] - cx, l['At'][1] - cy
             if -2 <= lx < COLS + 1 and -2 <= ly < ROWS + 1:
                 bx, by = lx * TS, ly * TS
@@ -992,7 +1122,7 @@ class View(object):
             sx, sy = px - cx, py - cy
             if 0 <= sx < COLS and 0 <= sy < ROWS and ((px, py) in lit or p.get('Lit') is False):
                 pid = p['Talk'].split(':')[1]
-                scr.blit(pygame.transform.scale(figure(NPC_LOOKS.get(pid, PLAIN), pale=(pid == 'fence')), (TS, FH * Z)), (sx * TS, sy * TS - (FH - T) * Z))
+                scr.blit(pygame.transform.scale(figure(NPC_LOOKS.get('%s@%s' % (pid, w.chapter)) or NPC_LOOKS.get(pid, PLAIN), pale=(pid in ('fence', 'amory'))), (TS, FH * Z)), (sx * TS, sy * TS - (FH - T) * Z))
         # the party: the leader on the tile, the other three a half step behind
         px, py = (w.x - cx) * TS, (w.y - cy) * TS
         back = {'E': (-1, 0), 'W': (1, 0), 'N': (0, 1), 'S': (0, -1)}[w.facing]
@@ -1007,7 +1137,11 @@ class View(object):
         for i in range(4):
             st = (5 if i % 2 else -5) * (i > 0)
             file.append((py + back[1] * 22 * i + side[1] * st, px + back[0] * 22 * i + side[0] * st, i))
-        for fy, fx, i in sorted(file):
+        alone = teller(w)                                            # Dexter NL-128: an interlude told by one person shows that one person
+        if alone:
+            img = pygame.transform.scale(figure(NPC_LOOKS.get(alone.get('Look'), PLAIN), frame=w.steps % 2), (TS, FH * Z))
+            scr.blit(img, (px, py - (FH - T) * Z))
+        for fy, fx, i in ([] if alone else sorted(file)):
             img = pygame.transform.scale(figure(hero_look(w.party[i]), frame=(w.steps + i) % 2), (TS, FH * Z))
             scr.blit(img, (fx, fy - (FH - T) * Z))
         self.draw_panel()
@@ -1036,7 +1170,19 @@ class View(object):
         # NL 0.3.0: the four, each with their picture (or their token), name and hit points, down the right of the panel
         pw = 232
         fz = w.fight if (w.fight and not w.fight.over) else None
-        for i, h in enumerate(w.party):
+        alone = teller(w)                                           # Dexter NL-130: an interlude's teller in the panel, not the four
+        if alone and not fz:
+            look = alone.get('Look')
+            fx, fy = W - pw + pw // 4, top + 8
+            fig = figure(NPC_LOOKS.get(look, PLAIN))
+            box = pygame.Surface((56, 56)); box.fill((40, 34, 42))
+            img = pygame.transform.scale(fig, (fig.get_width() * 56 // fig.get_height(), 56))
+            box.blit(img, ((56 - img.get_width()) // 2, 0))
+            scr.blit(box, (fx, fy))
+            pygame.draw.rect(scr, GOLD, (fx, fy, 56, 56), 1)
+            scr.blit(self.small.render(alone.get('Name') or {'king': 'The king'}.get(look, (look or '').capitalize()), True, INK), (fx, fy + 58))
+            scr.blit(self.small.render('tells this part', True, DIM), (fx, fy + 76))
+        for i, h in enumerate([] if (alone and not fz) else w.party):
             fx, fy = W - pw + (i % 2) * (pw // 2), top + 8 + (i // 2) * 84
             hp = h['Hp']
             if fz:                                       # Doc 12-08 mouse fight: in a fight the panel shows the fight's hit points
@@ -1052,8 +1198,8 @@ class View(object):
             pygame.draw.rect(scr, (110, 200, 110), (fx + 60, fy + 4 + 50 - bar * 50 // 54, 8, bar * 50 // 54))
             scr.blit(self.small.render('%d/%d' % (hp, h['MaxHp']), True, DIM), (fx + 60, fy + 58))
         W_TEXT = W - pw - 12
-        scr.blit(self.small.render('Level %d   %s%s' % (w.party[0]['Level'], dict((k, n) for k, n, _ in looks.STYLES).get(w.style, ''),
-                                   '   your own dice' if w.own_dice else ''), True, DIM), (12, top + 36))
+        scr.blit(self.small.render(('%s%s' if (alone and not fz) else 'Level %d   %s%s' % (w.party[0]['Level'], '%s', '%s')) % (   # NL-134: an interlude has no level
+                                   dict((k, n) for k, n, _ in looks.STYLES).get(w.style, ''), '   your own dice' if w.own_dice else ''), True, DIM), (12, top + 36))
         cnt = w.count_line() if hasattr(w, 'count_line') else ''          # NL-71 (K15 s3): the count, on screen from chapter 5 for good
         if cnt:
             cf = self.small
@@ -1207,6 +1353,8 @@ class View(object):
         eighthf = hasattr(f, 'MIDNIGHT')                         # Dexter NL-114: chapter 11's Eighth at Wickmere Cross (before the Third Gate: both have ROUNDS)
         if eighthf:
             board = self.board_picture('eighth-board.png')
+        elif hasattr(f, 'shelves'):                                # Dexter NL-119: chapter 12's Arrears, the grey slope and the king's chair
+            board = self.board_picture('arrears-shelves-board.png')
         elif doorf:
             board = self.board_picture('sixth-door-board.png')
         elif sqf:
@@ -1217,6 +1365,8 @@ class View(object):
             board = self.board_picture('undercroft-board-nest.png' if str(f.rows[1]).count('E') > 1 else 'undercroft-board.png')
         elif len(f.rows) == 7 and str(f.rows[3]) == '~~...~~':   # Dexter NL-98: chapter 8's ford at Coldbrook (the three ford squares)
             board = self.board_picture('coldbrook-ford.png')
+        elif [str(r) for r in f.rows] == GREEN_ROWS:             # Dexter NL-125: chapter 1's ring on the green, the game's first fight
+            board = self.board_picture('aldersford-green-board.png')
         elif str(f.rows[0]) == CRYPT_TOP:                         # Dexter NL-98: chapter 8's undercroft, the stone table and the Seal
             board = self.board_picture('coldbrook-undercroft.png')
         elif str(f.rows[0]) == ARREARS_TOP:                       # Dexter NL-93: chapter 7's House of Arrears; the hand-lamp set down is painted
@@ -1231,7 +1381,8 @@ class View(object):
         arrears = str(f.rows[0]) == ARREARS_TOP
         cford = len(f.rows) == 7 and str(f.rows[3]) == '~~...~~'
         ccrypt = str(f.rows[0]) == CRYPT_TOP
-        inset = bool(board) and not weir and not clerks and not under and not deck and not arrears and not cford and not ccrypt and not hasattr(f, 'ROUNDS') and not doorf and not sqf
+        greenf = [str(r) for r in f.rows] == GREEN_ROWS             # Dexter NL-125: the green is a full 7x7 board, not an inset
+        inset = bool(board) and not greenf and not weir and not clerks and not under and not deck and not arrears and not cford and not ccrypt and not hasattr(f, 'ROUNDS') and not doorf and not sqf
         if inset:                                                 # Dexter 12-07: the cellar is a painted board; its 5x5 floor is the middle
             ox, oy = ox + cs, oy + cs
         self.fight_geom = (ox, oy, cs)
@@ -1270,12 +1421,12 @@ class View(object):
         if board and self._board_name:
             self.lay_light(fx0, fy0, cs, self.board_lights(self._board_name), area, solid if (fx0, fy0) == (ox, oy) else set((x + 1, y + 1) for x, y in solid))
         if hasattr(f, 'shelves'):                                               # NL-114: the twelve shelves, standing or over, and the king (no art yet)
-            for (sx, sy), up in f.shelves.items():
-                r = pygame.Rect(ox + sx * cs + cs // 5, oy + sy * cs + (cs // 8 if up else cs // 2), cs * 3 // 5, cs * 3 // 4 if up else cs // 4)
-                pygame.draw.rect(scr, (150, 120, 80) if up else (80, 66, 50), r)
-                pygame.draw.rect(scr, (30, 24, 16), r, 1)
-            if f.king:
-                pygame.draw.circle(scr, (200, 190, 150), (ox + f.king[0] * cs + cs // 2, oy + f.king[1] * cs + cs // 2), cs // 4)
+            for (sx, sy), up in f.shelves.items():                              # Dexter NL-119: a shelf of folded lines, standing or over
+                spr = shelf_sprite(up, (sx * 7 + sy * 3) % 4, cs)
+                scr.blit(spr, (ox + sx * cs, oy + sy * cs + cs - spr.get_height()))
+            if f.king:                                                          # the king, a clerk who was told he would be a king, by his chair
+                k = pygame.transform.scale(figure(NPC_LOOKS['king']), (cs * 2 // 3, cs))     # NL-135: the same king as on the map
+                scr.blit(k, (ox + f.king[0] * cs + cs // 6, oy + f.king[1] * cs - cs // 3))
         if f.lamp and f.lamp_lit and not deck and not arrears:
             self.lay_light(ox, oy, cs, [{'X': f.lamp[0], 'Y': f.lamp[1], 'R': 2.6, 'Colour': (120, 86, 34)}], area, solid)
         if f.lamp and not deck and not arrears:                                   # the cellar has no great lamp (K10); NL-83: the Patience's stern lamp is an ordinary one, painted
@@ -1306,8 +1457,11 @@ class View(object):
                 img = figure(hero_look(w.party[i]))
             else:
                 clerk = t.get('Kind') == 'clerk'
-                img = figure(CLERK if clerk else PLAIN, pale=(t['Side'] != 'ally' and not clerk))   # NL-71: Viggo's company stand with you, not pale
-                if clerk and not t['Down']:                      # Dexter NL-77: a clerk's candle, so the ones who will wrap the lamp read at a glance
+                ally = NPC_LOOKS.get(str(k).lower()) if t['Side'] == 'ally' else None   # Dexter NL-136: Viggo's company as themselves
+                img = figure(CLERK if clerk else (ally or (foe_look(k) if t['Side'] != 'ally' else None) or PLAIN), pale=(t['Side'] != 'ally' and not clerk))   # NL-71: Viggo's company stand with you, not pale
+                if t['Side'] != 'ally' and ' rat' in ' ' + str(k):          # Dexter NL-137: the undercroft's rats are rats
+                    img = rat_sprite(('giant', 'second', 'third').index(str(k).split()[1]) if str(k).split()[1:2] and str(k).split()[1] in ('giant', 'second', 'third') else 0)
+                if (clerk or ' dun' in str(k)) and not t['Down']:   # Dexter NL-77: a clerk's candle, so the ones who will wrap the lamp read at a glance (NL-139: and the duns')
                     img = img.copy()
                     fx_, fy_ = img.get_width() - 4, img.get_height() // 2
                     pygame.draw.rect(img, (230, 222, 200), (fx_, fy_, 2, 5))

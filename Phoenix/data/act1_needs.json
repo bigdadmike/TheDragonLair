@@ -1,0 +1,414 @@
+{
+ "_about": "Act 1, the three needs (RIFT-15). Words: Shakespeare (RIFT_act-1_three-needs_words_v1.json), as written. CS-A1: RIFT_cutscenes_act-ends_v1.md. Numbers: Gandor, RULINGS-R15 v1.1, in phoenix/needs.py. Built by research/RIFT_build_act1_needs.py.",
+ "Parts": {
+  "KEY-1": {
+   "Name": "The Price Of Going Down",
+   "Time": "the day it is set up",
+   "Scene": [
+    "Vault 43 is where you left it, under its concrete cap. The node above it is not. Somebody holds it now, and has put a chair at the head of the shaft, and a man in the chair.",
+    "\"Nobody is saying you cannot go down,\" he says. \"We are saying what it costs.\"",
+    "Zen had the word for it this morning: the Spire answers to a glyph, and the only copy anybody has ever seen is on the convergence engine at the bottom of that shaft."
+   ],
+   "Goal": "Your goal: a way down to the engine that you can afford.",
+   "Approaches": [
+    {
+     "Id": "A",
+     "Text": "A: Pay the holder's price.",
+     "Risk": "A favour owed, to whoever won the node in the prelude. They will name it later."
+    },
+    {
+     "Id": "B",
+     "Text": "B: Find the other way in. There is always a maintenance way.",
+     "Risk": "Longer, and nobody has walked it since the tide."
+    },
+    {
+     "Id": "LOUD",
+     "Text": "LOUD: Take the chair.",
+     "Risk": "Down at once. The holder's faction -2, and it will be remembered."
+    }
+   ],
+   "Check": {
+    "Round": true,
+    "Dc": "GANDOR",
+    "Skills": {
+     "Persuasion": "talk the price down to something you can pay",
+     "Investigation": "find the maintenance way on the old drawings",
+     "Vaultlore": "read which shafts still hold air",
+     "Stealth": "get past the chair without the chair knowing",
+     "Insight": "learn what the holder is afraid is down there"
+    }
+   },
+   "Bands": {
+    "all": "You go down on your own terms. The man in the chair wishes you luck and seems to mean it, which is the first thing today that worries you.",
+    "all_but_one": "You go down. {missed} agreed to something on the way that the rest of you did not quite hear.",
+    "half": "You go down owing more than you meant to. The favour has a name on it already.",
+    "fewer": "You go down, and the holder's people go down behind you, for company."
+   },
+   "Lines": {
+    "gate_hunted": "The man in the chair has had your description since morning. He does not name a price. He stands up, and so do the people behind him. If you are going down today, it is through them.",
+    "favour_owed": "\"A favour, then,\" he says, and writes it down. \"One job, when I ask, before the season turns. You will not like it. That is how you will know it is mine.\"",
+    "known_discount": "He knows your faces. \"For you, half,\" he says. \"Do not tell the others. They would want to be you.\"",
+    "own_side": "The man in the chair is one of yours. He gets up and holds the ladder.",
+    "loud_start": "He does not reach for anything. He only says a name, quite quietly, and three people come out of the dark round the shaft head who were there the whole time.",
+    "favour_also": "{missed} was slowest out of the chair's light, and the man in it looked at a face long enough to keep it. {missed} owes him the favour too."
+   },
+   "Bands_B": {
+    "all": "The maintenance way is long and dry and exactly where Zen said it would be. You come out behind the engine with nobody owing anybody anything.",
+    "all_but_one": "You find the way in. {missed} put a foot through a rotten grating on the way and the noise went down the shaft for a long time. Nobody came. Probably nobody came.",
+    "half": "You find it, the slow way, with your lamps nearly out. The holder's man will know by morning that somebody went down without paying him.",
+    "fewer": "The maintenance way comes out twenty meters from the chair. The man in it turns his head. You go down fast, and the holder's people go down behind you, for company."
+   },
+   "Bands_LOUD": {
+    "all": "The chair is empty and the shaft is yours. You go down before anybody can tell anybody else what happened.",
+    "all_but_one": "You go down. {missed} was seen, and will be the face they describe.",
+    "half": "You go down with the shouting still going on above you. Somebody up there is already writing your names in a book.",
+    "fewer": "You go down, and the holder's people go down behind you, for company."
+   }
+  },
+  "KEY-2": {
+   "Name": "The Stair That Goes Up",
+   "Time": "the day it pays",
+   "Scene": [
+    "You have been to the bottom of Vault 43 before. You stood in front of the engine and thought it was the bottom.",
+    "Behind the engine there is a door nobody opened because nobody thought an engine needed a back. Behind the door there is a stair. You have come down four hundred meters to reach it, and it goes up.",
+    "Not up to the surface. The gauges are clear about that. Up, to somewhere else, a long way off, in a straight line toward a black needle on the horizon."
+   ],
+   "Goal": "Your goal: take the glyph off the engine's plate, and learn what the stair is.",
+   "Approaches": [
+    {
+     "Id": "A",
+     "Text": "A: Take a rubbing. Leave the engine as it is.",
+     "Risk": "Slow. The engine notices being read."
+    },
+    {
+     "Id": "B",
+     "Text": "B: Lift the plate.",
+     "Risk": "Fast. A vault of one thing does not like losing a piece of it."
+    }
+   ],
+   "Check": {
+    "Round": true,
+    "Dc": "GANDOR",
+    "Skills": {
+     "Vaultlore": "read the glyph without saying it",
+     "Tech": "take the plate's signal as well as its shape",
+     "Athletics": "climb the first hundred steps and come back",
+     "Perception": "find what else has used the stair",
+     "Metasphere": "listen to what the engine is answering"
+    }
+   },
+   "Bands": {
+    "all": "You have the key, whole, and you have climbed far enough to know. Vault 43 is not a vault of things. It is a vault of one thing: this stair. The Iron Spire is the top of it.",
+    "all_but_one": "You have the key. {missed} climbed higher than the rest and came back saying the steps are worn in the middle, and that they are worn from above.",
+    "half": "You have the key, and the engine knows it. The hum has changed its note. You will hear it in the street tonight.",
+    "fewer": "You have the key, and not all of it."
+   },
+   "Shard": "deep-tap-vault-43",
+   "Turn": "The act's turn: say it plainly on any band. The stair goes up, and the Spire is the top of it.",
+   "Lines": {
+    "wake": "The glyph is yours, and the engine notices. In the walls, things that were part of the walls stand up: wardens, made, not born, with the engine's light in them. They were built to keep the stair. They have decided you are taking it.",
+    "construct_note": "(Constructs: Shock Code has advantage on them.)",
+    "won": "The last of them sits down against the wall, the way a tired man sits. Its light goes out by stages. The engine goes on humming, but the note has changed: it knows what you have.",
+    "lost": "You wake at the head of the shaft in daylight, two days later, with the key in somebody's fist. You do not remember the climb. The city has been busy without you.",
+    "key_torn": "One corner of it is spoiled. It will open the Spire's door. It will not open it quietly.",
+    "signal_taken": "Behind the plate, where it was fixed to the engine, there is a second thing: a strip of grey film, still warm, humming one long note. The signal. Whoever built this kept the key and the voice in the same place.",
+    "level": "At the camp on the stair: LEVEL 7.",
+    "key_torn_B": "The plate has cracked across one corner. It will open the Spire's door. It will not open it quietly.",
+    "key_torn_A": "The rubbing has torn across one corner. It will open the Spire's door. It will not open it quietly.",
+    "lost_wake": "You wake at the head of the shaft, two days later, sore in every joint. Whatever the wardens did to you, you learned something from it."
+   }
+  },
+  "VOICE-1": {
+   "Name": "Two Halves Of A Cell",
+   "Time": "the day it is set up",
+   "Scene": [
+    "The Spire opens to a signal. One group of people ever sent one, and they are in the cellar of the Melted Circuit, at two tables, not looking at each other.",
+    "\"We sent twelve up the north stair,\" says one table. \"You sent them,\" says the other. Eszter Fennimore is between the tables, issuing tea, and making both sides sign for it.",
+    "The signal is in two parts. Each half of the cell kept one, so that neither could ever send it alone. It seemed wise at the time."
+   ],
+   "Goal": "Your goal: get both halves of the signal into one room, willingly.",
+   "Approaches": [
+    {
+     "Id": "A",
+     "Text": "A: Sit them down together and make them say it.",
+     "Risk": "It will be said. Not all of it can be unsaid."
+    },
+    {
+     "Id": "B",
+     "Text": "B: Carry it between them. Each gives you a half, and never meets the other.",
+     "Risk": "Kinder. And then you are the only ones who hold it."
+    }
+   ],
+   "Check": {
+    "Round": true,
+    "Dc": "GANDOR",
+    "Skills": {
+     "Persuasion": "get the first of them to stay in the chair",
+     "Insight": "hear which of them is angry and which is ashamed",
+     "History": "walk them back through the night Riven Sky went up",
+     "Deception": "let each half think the other asked first",
+     "Performance": "say the names, and let that do the work"
+    }
+   },
+   "Bands": {
+    "all": "They give it to you across one table. Nobody forgives anybody. Somebody pours tea for the wrong side by mistake, and it is drunk.",
+    "all_but_one": "They give it to you. {missed} was told something in the corridor, by one of them, that was meant for a priest.",
+    "half": "You have both halves and the cell is worse than you found it. The Splinter clock will show it.",
+    "fewer": "You have one half, and only one."
+   },
+   "Lines": {
+    "gate": "Neither table will talk to you. Eszter shakes her head over the tea. \"Do something for us first. Then they will at least look up.\" (One Talk job for the Resistance, or The Names.)",
+    "voice_half": "You have one half of the signal, warm in a tin. The other table will send theirs up themselves, when the time comes, or they will not. You will not know until you are at the door.",
+    "gate_button": "A Talk job for the Resistance, Eszter's price for a hearing"
+   },
+   "Bands_B": {
+    "all": "Two halves, two tins, two tables that never saw each other. Each one thinks it got the better of you. Let them.",
+    "all_but_one": "You have both halves. {missed} carried one too obviously, and one table knows the other has spoken.",
+    "half": "You have both halves, and both tables have guessed. The Splinter clock will show it.",
+    "fewer": "You have one half, and only one."
+   }
+  },
+  "VOICE-2": {
+   "Name": "The Sending",
+   "Time": "the day it pays",
+   "Scene": [
+    "It has to be sent from high up, at night, toward the needle. The Resistance has a roof. Everybody has a roof. This one has a mast on it that nobody has dared switch on for eleven years.",
+    "Tasha has come to throw the switch herself. She is hoarse before she starts. \"The last time I did this,\" she says, \"I was sending twelve people. I would like to see what it looks like when it is only a question.\"",
+    "The needle on the horizon is dark, as it is every night. You all find you are watching it anyway."
+   ],
+   "Goal": "Your goal: send the signal clean, and be gone from the roof before the city works out who is talking to the Spire.",
+   "Approaches": [
+    {
+     "Id": "A",
+     "Text": "A: Short and narrow. One burst.",
+     "Risk": "If it is not heard, you will not know."
+    },
+    {
+     "Id": "B",
+     "Text": "B: Hold it open and listen for an answer.",
+     "Risk": "You will know. So will GridCorp."
+    }
+   ],
+   "Check": {
+    "Round": true,
+    "Dc": "GANDOR",
+    "Skills": {
+     "Tech": "wake a mast that has slept eleven years",
+     "Metasphere": "shape the signal so the Spire takes it for its own",
+     "Perception": "watch the Upper Spires for a tower that turns to look",
+     "Stealth": "get four people and a commander off a roof",
+     "Athletics": "hold the mast by hand when the bracket goes"
+    }
+   },
+   "Bands": {
+    "all": "It goes out clean. Nothing answers. Tasha nods as if that were what she expected, and you are off the roof before the mast is cold.",
+    "all_but_one": "It goes out. {missed} was last down the ladder and heard the set click once more after it had been switched off.",
+    "half": "It goes out wide. Half the city's sets pick it up as a hiss. Project Abyss will have a recording by morning.",
+    "fewer": "It goes out broken. The Spire will know somebody knocked. It will not know who, and may not open to a stranger."
+   },
+   "Shard": "riven-sky-guide",
+   "Lines": {
+    "signal_taken": "You do not need the mast's full strength: the grey film from Vault 43 knows the note already. Tasha threads it into the set and it hums along, like a dog that has heard its name.",
+    "b_listen": "You hold it open. For a long time there is nothing. Then the needle on the horizon blinks: long, short, long, very slowly, the old code, from somebody who learned it as a child. ARE YOU THE ONES WITH THE KEY. Then the window in GridCorp's tower comes on, and you have to go.",
+    "roof_minus": "The roof's owners will hear what was sent from their roof, and by whom. That will cost you with them.",
+    "b_listen_nokey": "You hold it open. For a long time there is nothing. Then the needle on the horizon blinks: long, short, long, very slowly, the old code, from somebody who learned it as a child. ARE YOU THE ONES. A pause as long as a breath. FIND THE KEY. Then the window in GridCorp's tower comes on, and you have to go."
+   }
+  },
+  "REASON-1": {
+   "Name": "The Ground Round The Spire",
+   "Time": "the day it is set up",
+   "Scene": [
+    "The Riftguard do not own the dead ground round the Iron Spire. They stand on it, which has turned out over the years to be the same thing.",
+    "Ione Brannock receives you at a folding table in the open, with a map held down by four stones. She does not ask who you work for. She has been told by all four of them already.",
+    "\"I do not care why you want to go up,\" she says. \"Everybody has a why. I want to know what you will do when it opens. Think before you answer. I shall ask again, later, when you have forgotten what you said.\""
+   ],
+   "Goal": "Your goal: earn a hearing. Not a yes. A hearing.",
+   "Approaches": [
+    {
+     "Id": "A",
+     "Text": "A: Tell her the truth, including what you do not know.",
+     "Risk": "She may not like it."
+    },
+    {
+     "Id": "B",
+     "Text": "B: Show her. Walk a watch with the wardens and close what needs closing.",
+     "Risk": "A day and a night, and it is not safe work."
+    }
+   ],
+   "Check": {
+    "Round": true,
+    "Dc": "GANDOR",
+    "Skills": {
+     "Persuasion": "answer her question without dressing it",
+     "Vaultlore": "read her map and say what it is a map of",
+     "Medicine": "work the wardens' sick tent for a watch",
+     "Survival": "walk the dead ground and come back by the marked way",
+     "Insight": "hear what she is afraid you will say"
+    }
+   },
+   "Bands": {
+    "all": "She listens to all of it. She writes one line in her book and turns it so you can read it: \"Did not pretend.\" \"Come back tomorrow,\" she says.",
+    "all_but_one": "She listens. {missed} looked too long at the map, and she moved a stone to cover one corner.",
+    "half": "She listens to half and stops you. \"That is what the last ones said.\" You have a hearing tomorrow. You will start it behind.",
+    "fewer": "She thanks you for coming. The wardens walk you to the edge of the dead ground, politely, and stay there until you are out of sight."
+   },
+   "Lines": {
+    "gate": "The wardens stop you at the first stone. \"Not until the Riftguard knows your names for something good,\" says the sergeant. \"Do us a job. Or come through what we send.\"",
+    "b_strain": "The watch is long and the thin places on the dead ground are many. By dawn, {lowest} has started hearing the hum when it is not there.",
+    "fewer_day": "She wants a day to think about you. It is not a refusal. It is a day the city gets without you.",
+    "wait_label": "Brannock: tomorrow. She wants a day to think about you."
+   },
+   "Bands_B": {
+    "all": "You walk her watch and close what needs closing, and she walks the last mile beside you. She writes one line in her book and turns it so you can read it: \"Did the work.\" \"Come back tomorrow,\" she says.",
+    "all_but_one": "You walk the watch. {missed} stepped on a stone the wardens do not step on, and a warden moved it back without a word.",
+    "half": "You walk half the watch well and half of it badly. \"That is what the last ones did,\" she says. You have a hearing tomorrow. You will start it behind.",
+    "fewer": "Two of the thin places close. One of them closes on its own while you look at it. She thanks you for coming, and the wardens walk you to the edge of the dead ground, politely."
+   }
+  },
+  "REASON-2": {
+   "Name": "What Will You Do When It Opens",
+   "Time": "the day it pays",
+   "Scene": [
+    "She asks again. Same table, same four stones. This time there is a second chair, and Sister Anselma is in it, and a child's schoolbook is open on the map.",
+    "\"A thin place opened on the dead ground last night,\" says Brannock. \"Forty paces from the Spire's root. It is the size of a door. I could close it. I have not. I want to see what you do with one, before I let you near the other.\"",
+    "It stands in the grey grass, not quite still. Through it, if you look the way the schoolbook says not to, there is a stair."
+   ],
+   "Goal": "Your goal: answer her question at the thin place, by what you do there.",
+   "Approaches": [
+    {
+     "Id": "A",
+     "Text": "A: Close it.",
+     "Risk": "She will know you can. She will also know you did not look."
+    },
+    {
+     "Id": "B",
+     "Text": "B: Look first. Then close it.",
+     "Risk": "You will know something. Everyone who looks gains Strain."
+    },
+    {
+     "Id": "LOUD",
+     "Text": "LOUD: Go through.",
+     "Risk": "You would be at the Spire's root tonight. The Riftguard -3, and the act's other needs do not wait for you."
+    }
+   ],
+   "Check": {
+    "Round": true,
+    "Dc": "GANDOR",
+    "Skills": {
+     "Vaultlore": "close a thin place the wardens' way",
+     "Insight": "give her the same answer you gave yesterday",
+     "Perception": "see what is on the stair, without stepping",
+     "Medicine": "bring back whoever looked too long",
+     "Persuasion": "tell her what you saw, and what you did not"
+    }
+   },
+   "Bands": {
+    "all": "You close it, clean, with her watching. \"Same answer twice,\" she says. \"That is rarer than you would think.\" She takes one stone off the map. It is a path.",
+    "all_but_one": "You close it. {missed} saw somebody on the stair, a long way up, not using a light. Brannock writes that down very carefully.",
+    "half": "You close it badly, and it takes a warden to finish. You have her leave to go near the Spire, and a warden to go with you.",
+    "fewer": "It closes itself while you argue. She gives you the path anyway. \"Not because you earned it,\" she says. \"Because it is running out of doors, and I am running out of time to be particular.\""
+   },
+   "Shard": "sky-burning-2",
+   "Lines": {
+    "loud": "You step into the thin place. For a heartbeat it is like falling up a stair. Then you are standing at the root of the Iron Spire, in grey grass, in the dark, and the act is over whether the city is ready or not. Behind you, a long way off, Brannock is writing something down.",
+    "loud_carried": "Whatever you had not finished comes with you as it is: torn, half, broken. The door will know.",
+    "warden_escort": "A warden walks with you to the Spire's root and stands there after you go up. Her name is Petronel. She does not say why she was chosen. You suspect she asked.",
+    "remembered": "Her book has your answer in it now, in her small square hand, and the date. She will ask again, at the stair. She asks everyone three times."
+   },
+   "Bands_LOUD": {
+    "all": "You go through it and out the far side before it knows you were there. She does not say well done. She takes one stone off the map. It is a path.",
+    "all_but_one": "You go through. {missed} came out last, with frost in their hair in the middle of the day, and will not say what they saw.",
+    "half": "You go through, and it follows you a little way, and a warden has to close it behind you. You have her leave, and a warden to go with you.",
+    "fewer": "It closes on you halfway and lets you go, the way a hand lets go of something it has decided it does not want. She gives you the path anyway. \"Because it is running out of doors,\" she says."
+   }
+  },
+  "DESCENT": {
+   "Name": "The Descent",
+   "Time": "the same day; the crew sleeps at the engine",
+   "Rounds": [
+    {
+     "Id": "shaft",
+     "Look": "The ladder is cold and goes down past its own rust. Every forty meters a gauge glows on the wall. You read them this time. You wish you had not.",
+     "Skills": {
+      "Vaultlore": "read which rungs the builders trusted",
+      "Breachlore": "feel when the gauges are lying",
+      "Survival": "pace the climb so nobody's arms give out"
+     },
+     "Bands": {
+      "full": "You reach the bottom of the shaft with breath to spare.",
+      "half": "{missed} slips on a wet rung and hangs by one hand for a long second. It costs something to climb on.",
+      "fewer": "The shaft takes it out of all of you. Choose: rest your bodies, or push on and let the hum into your heads."
+     }
+    },
+    {
+     "Id": "flooded",
+     "Look": "Black water to the knee, perfectly still, in a corridor of offices. Desks. A calendar. A cup. Your lamp shows the far wall and, in the water, a second lamp that is not a reflection of yours.",
+     "Skills": {
+      "Tech": "get one pump to turn over",
+      "Investigation": "find the dry way through the offices",
+      "Breachlore": "walk round the place where the water is thin",
+      "Athletics": "carry the kit high and wade"
+     },
+     "Bands": {
+      "full": "You cross without touching the second lamp. It goes out behind you, politely.",
+      "half": "{missed} looked at the second lamp too long. It looked back. The cold of the water stays in their legs.",
+      "fewer": "Halfway across the second lamp starts to follow. Choose: run and pay for it in your bodies, or stand and let it look, and pay for it in your heads."
+     }
+    },
+    {
+     "Id": "tide",
+     "Only": "way B",
+     "Look": "A mark runs round every wall at the height of your chest, green, faintly bright. Below it nothing has rusted. Above it everything has. The last tide came exactly this high and stopped, as if it had been told.",
+     "Before": "A crawl-way built for somebody smaller, with rungs worn by one pair of hands. Scratched at each turning, an arrow, and under the last arrow a word: sorry.",
+     "Skills": {
+      "Athletics": "climb the crawl-way's last drop",
+      "Acrobatics": "go along the tide line without touching it",
+      "Survival": "find where the maintenance crew used to rest"
+     },
+     "Bands": {
+      "full": "You come out above the engine room by the way only the builders knew.",
+      "half": "{missed} brushed the tide line with a sleeve. The sleeve has not rusted since.",
+      "fewer": "The crawl-way is longer than its arrows. Choose: bruised and slow, or quick and with the green in your eyes."
+     }
+    }
+   ],
+   "FewerChoice": {
+    "prompt": "Two hit dice each, or 1 Strain each?",
+    "dice": "You rest on the stair, ache, and go on.",
+    "strain": "You do not stop. The hum comes in through your teeth, and stays.",
+    "dice_button": "Rest on the stair (two hit dice each)",
+    "strain_button": "Keep going (1 Strain each)"
+   },
+   "Camp": "You sleep at the foot of the engine, in its warmth, with the hum for a lullaby. Nobody dreams. Everybody wakes knowing which way is up."
+  },
+  "ACT": {
+   "day_past_16": "Day {day}. The Spire still waits, and the city does not. Every clock moves a little further today.",
+   "all_three": "You have the key, the voice and the reason. Nobody has ever had all three. Tonight, for the first time in eleven years, the needle on the horizon is not entirely dark.",
+   "done_1": "One of the three needs is met.",
+   "done_2": "Two of the three needs are met.",
+   "done_3": "All three needs are met.",
+   "favour_asks": "A boy in a Syndicate scarf finds you at breakfast and does not sit down. \"He is asking,\" he says. \"Today.\" There is a new card on Zen's wall with no price on it, only a name you know.",
+   "favour_paid": "The man in the chair crosses a line through his book, slowly, so you can watch him do it. \"Square,\" he says. He seems almost sorry.",
+   "favour_refused": "You do not go. In the Underveil the stalls put their tins away when you pass, and the man in the chair has not crossed anything out. It will still be owed when the season turns.",
+   "cs_a1_loud_frame1": "1. The Spire's root at night, from the grey grass. The crew as four small shapes at its foot, looking up.",
+   "_note_v1_3": "v1.3 (Shakespeare 19:09, from playing KEY-1 LOUD): the Bands are written for way A. Bands_B / Bands_LOUD are the band lines for the other ways where A's would be wrong (KEY-1 B and LOUD: no chair-man luck and no favour; VOICE-1 B: never one table; REASON-1 B: the watch, not a telling; REASON-2 LOUD: through, not closed). Engine: B = P.get('Bands_' + way, P['Bands']) in _round.",
+   "_note_v1_4": "v1.4 (19:10, from playing KEY-1 LOUD to the act's end): KEY-2 wake has no 'or' now. VOICE-1's fewer band is short, because voice_half follows it with the same news. REASON-2 Bands_LOUD all_but_one no longer has Brannock writing (the LOUD ending has him writing already). cs_a1_loud_frame1 replaces CS-A1 frame 1 when BRANNOCK-ANSWER=LOUD: the crew is at the Spire's root, not on a roof.",
+   "_note_v1_2": "v1.2 (Shakespeare 19:07, for Doc's and Gandor's RIFT-15 plays): KEY-1 favour_also replaces the engine's 'X owes the favour as well.' KEY-2: the fewer band no longer names the rubbing; key_torn is now one line that fits both ways (no 'or'); key_torn_A (rubbing) and key_torn_B (plate) are there if you want the way to show. VOICE-1 gate_button is the gate option's label; it says it is the job. VOICE-2: all_but_one no longer turns GridCorp's window on (b_listen does that); b_listen_nokey is b_listen when the KEY is not done. ACT done_1/2/3 replace 'THE X IS DONE. n of three.' (keep THE X IS DONE. on its own line, then done_n). favour_asks/paid/refused are words ahead of Gandor's ruling on the favour (when he asks and what it is); the refused line is a suggestion only.",
+   "_note_v1_5": "v1.5 (19:20 PT): REASON-1 wait_label is the greyed line for the day after a FEWER (Gandor's BAD 11). KEY-2 lost_wake is for a lost wardens' fight (Gandor's BAD 9). Print 'LEVEL 7.' after it, in place of the camp line, which belongs only to a won fight.",
+   "_note_v1_6": "v1.6 (19:23 PT): after Gandor's R15 addendum 5 (the favour is the holder's next job on Zen's wall, three days after KEY-1, no pay; refused or past day 16: holder -2 and the debt goes on into act 2), favour_asks now points at Zen's wall and favour_refused says the debt stays. DESCENT FewerChoice dice_button and strain_button are the two button labels (R15 add. 5.4). Strain is only offered if nobody has two hit dice."
+  }
+ },
+ "CS-A1": {
+  "Title": "The light answers",
+  "Lines": [
+   "1. The Upper Spires at night, from a rooftop. The crew as four small shapes at the rail.",
+   "2. Far off, the Iron Spire: a black needle and its one light.",
+   "3. Close on the glyph key from Vault 43, in whoever carries it. It is warm. The hand closes.",
+   "4. The Spire's light goes out.",
+   "5. Hold on black for two full seconds.",
+   "6. The light comes back, and blinks: the Riftguard's count, the one Brannock taught, if the crew have met her. Otherwise three slow, two fast.",
+   "- Card: \"It had a seal on it. Somebody put it there. Somebody far away.\"",
+   "- Card: \"ACT 2. THE THRONES.\""
+  ]
+ }
+}

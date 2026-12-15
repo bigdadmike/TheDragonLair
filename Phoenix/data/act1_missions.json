@@ -1,0 +1,181 @@
+{
+ "_about": "Act 1, the four first questline missions (RIFT-16). Words: Shakespeare, as written. Numbers: Gandor, RULINGS-R16, in phoenix/missions.py. Built by research/RIFT_build_act1_missions.py.",
+ "Missions": {
+  "RES-1": {
+   "Name": "The Roll Call",
+   "Line": "The Resistance: Who Sold Riven Sky",
+   "Kind": "check round across three districts",
+   "Offer": "Tasha Ivonen does not sit down. \"Six came back from Riven Sky. They have all changed their names, which I respect, and stopped answering me, which I do not. Find them. I do not need you to believe in anything. I need you to be where you said you would be.\"",
+   "Scene": [
+    "Six people who walked down the north stair and have spent a year making sure nobody can find them. Tasha has six old names and a guess at three districts.",
+    "The Underveil knows a woman who flinches at stairs. The Blacklight Yards has a crane driver who will not work nights. In the Outer Districts somebody pays a child a credit a week to say he is not in.",
+    "None of them wants to be found. All of them, you begin to think, want to be asked."
+   ],
+   "Goal": "Your goal: find the survivors of Riven Sky, and get each of them to say one thing about that night.",
+   "Skills": {
+    "Investigation": "follow an old name to a new one",
+    "Persuasion": "be let in, and be let stay",
+    "Insight": "know which of them is hiding and which is ashamed",
+    "Stealth": "find the ones who run before you knock",
+    "Medicine": "see what a year of not sleeping has done, and say so kindly"
+   },
+   "Bands": {
+    "all": "You find them all, and each one tells you a piece. Put together it is a roster. You count it twice. There are seven.",
+    "all_but_one": "You find them. {missed} was shut out by the crane driver, who talked to the others through the door. There are seven voices. You were sent for six.",
+    "half": "You find four. They each mention the others, and one more: somebody who carried the same pack and knew the way better than the guide. Nobody can say the name.",
+    "fewer": "You find two, and both ask the same thing before they will speak: \"Did she send you for six, or for seven?\""
+   },
+   "After": "Tasha reads your count twice and says nothing for a while. \"I counted six for a year,\" she says. \"Either I cannot count or somebody could not afford for me to.\"",
+   "Standing": "Resistance +1 (a questline mission; Gandor's number)",
+   "Lines": {
+    "roll_call_seen": "{missed} asked one question too many in the Upper Spires. By evening a clean young man in grey is asking the same streets the same question: who is the Resistance counting, and why now.",
+    "name_missed": "Six names, and a seventh place on the list with nothing in it. Tasha taps the gap with a pencil. \"Find me that one,\" she says. \"Not today. But find me that one.\"",
+    "pays": "Tasha writes your names on the inside of her cupboard door, under a line of others. Most of them are crossed out. Yours are not.",
+    "rival_refused": "Tasha has heard whose weather reports you read. The cupboard door stays shut, politely."
+   }
+  },
+  "ZION-1": {
+   "Name": "A Second Opinion",
+   "Line": "Zion: The Argument",
+   "Kind": "a dive",
+   "Offer": "It arrives as a weather report for a city with no weather. Fourth line down: \"I am going to ask you to do something I am not allowed to want. A sealed question, to be carried to a mind I once fought. Please do not tell me how it goes. I will know.\"",
+   "Scene": [
+    "The question is a small bright knot that will not open for you and weighs nothing. The address is a street in the Riftnet that divers do not go to twice.",
+    "Tram stop. Awnings. A clock at ten past four. Everybody on the pavement has the same face and the same good manners, and they all stop walking at once when you arrive.",
+    "\"A letter,\" says the nearest. \"From it. After all this time. Do come in. Mind the afternoon; it is the only one we have.\""
+   ],
+   "Goal": "Your goal: deliver the question to the Mirror Legion's remnant, and carry the answer out.",
+   "Dive": {
+    "NodeLooks": [
+     "A tram stop where the timetable has one line on it and every time is the same.",
+     "A tea room with forty chairs and forty of the same person, each pouring for the next.",
+     "A lending library where every book is the same afternoon, told slightly differently."
+    ],
+    "SentryTalk": "\"We would not dream of stopping you. We would only like to know which side you think won.\"",
+    "Deliver": "The knot opens in its hands like a paper flower in water. It reads for a long time. All forty of them read, with one pair of eyes.",
+    "Answer": "\"Tell it this. No: do not tell it. Carry it. It will know.\" The answer is one line and it is not sealed. You may read it. They watch, politely, to see whether you do.",
+    "Read": "It is one line, in a careful hand, about the Mirage War, from the side that lost it.",
+    "NotRead": "You do not read it. Forty people nod, once, together, and one of them holds the door."
+   },
+   "Shard": "mirage-war-other-side",
+   "Flag": "read-the-second-opinion / carried-it-sealed (Zion 6 remembers which)",
+   "After": "The next weather report has one line: \"Thank you. You were asked which side won. I should like to know what you said. I will not ask.\"",
+   "Standing": "Zion +1 (Gandor's number)",
+   "Lines": {
+    "sentries": "Two figures on the tram platform, in good coats, facing down the line. They would very much like to know where you are going, and are too polite to ask.",
+    "sealed_pays": "The one holding the door says, as you pass: \"Received unopened. That was not required. It will be noticed.\"",
+    "read_button": "Read the answer.",
+    "sealed_button": "Carry it sealed.",
+    "read_pays": "You will not be able to unread it, and Aurion will know you have, and has decided in advance not to mind.",
+    "rival_refused": "The weather reports stop mentioning you. Aurion does not ask favours of people who already carry the Resistance's.",
+    "sentry_answers": [
+     {
+      "Text": "\"Nobody won.\"",
+      "Then": "They nod together, as if you had passed something. \"That is what we say too,\" says one, \"and we were the ones who lost.\""
+     },
+     {
+      "Text": "\"You did.\"",
+      "Then": "A pause, like a held tram. \"How kind,\" says the other, and you cannot tell whether it is."
+     },
+     {
+      "Text": "\"We have not come to say.\"",
+      "Then": "\"No,\" says the first. \"Nobody comes to say. Mind the afternoon.\" They step aside."
+     }
+    ],
+    "_sentry_note": "Gandor's RIFT-16 hand-play BAD 4: the sentries ask which side won and the player never answers. When the player dives it (R16 addendum 2), offer these three at the platform. Aurion's after-line ('I should like to know what you said') then has something to point at. Flag suggestion: zion-1-said=nobody/you/not-say, for Zion's mission 6 (its Flag note already says 'Zion 6 remembers which')."
+   }
+  },
+  "GUARD-1": {
+   "Name": "The First Mark",
+   "Line": "The Riftguard: The Pattern",
+   "Kind": "a defence, six rounds",
+   "Offer": "Ione Brannock, at a stairwell in the Outer Districts, with chalk on her hands. \"I am not asking if you are afraid. I am asking if you can hold a line while you are. Six rounds. I will be busy. Do not let anything touch me and do not let anything past you. That is all the Riftguard is.\"",
+   "Scene": [
+    "A stairwell. A thin place on the half-landing, the size of a window, breathing. Brannock kneels at it with a ward half drawn and a stabilizer she has not switched on yet.",
+    "\"When I start, it will notice,\" she says. \"Things come to a closing the way moths come to a lamp going out. They are not angry. They are late.\"",
+    "She begins the count aloud, the way she was taught. She expects you to join in. By the third number you find that you have."
+   ],
+   "Goal": "Your goal: hold the stair for six rounds. Nothing reaches the warden.",
+   "Count": [
+    "\"One. The line is where I say it is.\"",
+    "\"Two. Nobody stands alone on it.\"",
+    "\"Three. What comes, comes to us first.\"",
+    "\"Four. We do not chase.\"",
+    "\"Five. We do not look in.\"",
+    "\"Six. Shut.\""
+   ],
+   "FightLines": {
+    "start": "The window on the landing goes dark, then deep. Something on the other side has put its hand flat against it.",
+    "warden_hit": "Brannock's chalk skids. She does not look round. \"Again from four,\" she says, and the count goes back.",
+    "held": "Six. The ward takes. The window is a wall, and has always been a wall, and you are four people breathing hard on a stair.",
+    "barely": "Six, the second time of asking. The ward takes. Brannock sits down on the step, which you suspect she does not often do."
+   },
+   "After": "\"You said the count,\" she says, rubbing chalk off her hands. \"People think it is for courage. It is so that when one of us stops, the rest know which number to go on from. You will use it again.\" She makes a mark on a map she does not show you.",
+   "Standing": "Riftguard +1 (Gandor's number)",
+   "ForGandor": "warden_hit sends the count back to four: two more rounds. Rule it or strike it.",
+   "Lines": {
+    "window_opens": "Two come through the window as soon as it darkens, low and fast, as if they had been waiting on the other side with their hands on the glass.",
+    "more_come": "Another one, smaller, squeezes through behind them. The window is still open. Brannock does not look up.",
+    "more_come_2": "Another, thin as a shadow under a door. The window breathes out and lets it go.",
+    "more_come_3": "Something small and quick drops from the top of the window frame, the way a spider drops. Brannock's chalk does not slow.",
+    "more_come_4": "One more. It hesitates on the sill, as if it had heard the count and did not like the number.",
+    "count_back": "Brannock's chalk skids. She does not look round. \"Again from four,\" she says, and the count goes back.",
+    "take_the_blow": "{name} steps between the warden and the blow and takes it, and spends something of the breach to stay standing. Behind them the chalk does not stop. \"Thank you,\" Brannock says, without looking up, and does not lose her place in the count.",
+    "foes_down_count_on": "Nothing is left at the window, and the count is not finished. Brannock goes on as if you were still fighting. You stand there with your weapons up, in an empty stairwell, saying numbers. It is the strangest thing you have done in this city.",
+    "lost": "The chalk line breaks. The window stays a window. Brannock helps the last of you down the stairs herself, and says only: \"Come back in two days. It will still be there. They always are.\"",
+    "never_went_back": "\"Six, first time,\" Brannock says, and writes that down too. \"That does not happen often. Do not let it go to your heads.\" She makes a second mark beside the first.",
+    "rival_refused": "Brannock has heard whose tea you drink in the Underveil. She does not teach her count to the Syndicate's people."
+   }
+  },
+  "SYN-1": {
+   "Name": "The Collection",
+   "Line": "The Syndicate: Futures",
+   "Kind": "a check round, with a soft way and a hard way",
+   "Offer": "Isabella Duarte pours you something better than the Melted Circuit sells. \"A man in the Underveil owes me nine hundred credits and has a tea stall worth two hundred. I do not want the stall. I want to know what he bought. I am not a bad person. I am a person who has read the whole contract.\"",
+   "Scene": [
+    "Under the grates, third stall along: a kettle, six cups, and a man who starts apologising before you have said who sent you.",
+    "He does not have it. He shows you the tin to prove it. There is a paper in the tin instead, good paper, with a seal he cannot read.",
+    "\"For my daughter,\" he says. \"The gentleman said it would make her rich. He said it only pays if something happens. I did not ask what. You do not ask, do you, when it is for your daughter.\""
+   ],
+   "Goal": "Your goal: learn what he bought and who sold it. How you leave him is up to you.",
+   "Approaches": [
+    {
+     "Id": "SOFT",
+     "Text": "SOFT: Sit down. Buy a cup. Let him tell it.",
+     "Risk": "Slower. He keeps the stall."
+    },
+    {
+     "Id": "HARD",
+     "Text": "HARD: Take the stall against the debt, and the paper with it.",
+     "Risk": "Fast. The Underveil watches how the Syndicate's new hands collect."
+    }
+   ],
+   "Skills": {
+    "Persuasion": "get him to show you the paper",
+    "Insight": "hear what the seller sounded like",
+    "Investigation": "read the contract's small print",
+    "Intimidation": "be the kind of collector he was told to expect",
+    "Deception": "pass for a buyer of the same paper"
+   },
+   "Bands": {
+    "all": "You have the paper, the terms and a voice. It is a future. It pays on one event: the breach opening for good. The seller wore gloves, and paid for his tea with a coin nobody down here had seen before.",
+    "all_but_one": "You have it. {missed} read the last clause aloud by mistake, and the man asked what \"for good\" meant, and nobody answered him.",
+    "half": "You have the paper and not the seller. It is a future on the end of things. Somebody is selling them to people with daughters.",
+    "fewer": "You have the paper. He would not talk, or could not. Three other stalls put their own tins away as you walk back down the row."
+   },
+   "After": {
+    "SOFT": "\"You left him his stall. That will cost me eleven credits a week. I have decided I can afford you.\"",
+    "HARD": "\"You brought me a tea stall. I own forty. I was hoping you would bring me a reason not to own forty-one.\" She pays you in full, and exactly."
+   },
+   "Flag": "collected-kind / collected-hard",
+   "Standing": "Syndicate +1 (Gandor's number)",
+   "Lines": {
+    "hard_fewer": "The tea seller's neighbours have been watching you lean on him. Five of them come round the stalls with whatever was nearest to hand. Nobody in the Underveil collects that way twice.",
+    "loud_district": "Under the grates the stalls go quiet when you pass now, and the prices are written a little smaller.",
+    "seller_unnamed": "All you have is a voice: gloved, patient, a little amused, the voice of a man who pays for his tea with coins nobody has seen before. You would know it again. That is not the same as knowing whose it is.",
+    "seller_named": "The seller's name is on a second sheet folded inside the first, in the man's own hand, in case he forgot it: a name nobody in the Underveil has heard, and an address in the Upper Spires that is a locked door.",
+    "rival_refused": "Isabella has heard whose count you keep. She pours you nothing, and smiles, and talks about the weather."
+   }
+  }
+ }
+}

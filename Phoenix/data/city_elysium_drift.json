@@ -199,7 +199,8 @@
     "You come up with it and leave the node burning behind you.",
     "You have it. So does every alarm in that net."
    ]
-  }
+  },
+  "Opening": "ELYSIUM DRIFT, the fourth morning. Three days ago you held a dead woman's channel open in GridCorp's tower, and she spoke. She is in the Iron Spire. There is a way in, by the north stair. Nobody walks into the Spire: it wants a key, a voice, and a reason to be let near it, and this city holds all three. You have no credits, four factions that have heard your names, and a fixer called Zen in the back booth of the Melted Circuit. Start there."
  },
  "Districts": [
   {
@@ -219,6 +220,14 @@
    "Present": [
     "GridCorp",
     "Zion"
+   ],
+   "DayMore": [
+    "A window cleaner on a cradle forty floors up, singing to nobody. The glass he has done is no cleaner than the glass he has not.",
+    "Security at every door, polite as a closed hand. Everybody here has a card that opens something.",
+    "A tram with no driver and three passengers, none of whom look up. The air smells faintly of nothing, which costs extra."
+   ],
+   "NightMore": [
+    "One office lit on the ninetieth floor. Somebody is working late, or somebody is watching the street from a dark room behind it."
    ]
   },
   {
@@ -240,6 +249,14 @@
    "Present": [
     "Syndicate",
     "Resistance"
+   ],
+   "DayMore": [
+    "Washing strung between the blocks like flags of a country nobody has founded yet. The water queue is shorter today. Nobody says why.",
+    "A reactor whistle at the shift change, and the whole road changes direction at once.",
+    "A grandmother selling hot bread from a pram, and three Syndicate boys paying full price for it, which tells you whose grandmother she is."
+   ],
+   "NightMore": [
+    "A child's chalk game on the pavement, half washed out by the rain: green squares, and a square marked HOME."
    ]
   },
   {
@@ -258,6 +275,14 @@
    "Market": "none",
    "Present": [
     "Syndicate"
+   ],
+   "DayMore": [
+    "A crane swinging a container over your head with a care you would not expect. Whatever is in it, somebody wants it whole.",
+    "Gulls fighting over something on the dock that is not food. The customs officer is eating his lunch with his back to it.",
+    "Manifests nailed to a board, curling in the damp. Half the ships on them do not exist. The other half are late."
+   ],
+   "NightMore": [
+    "A ship with no lights coming in on the tide, very slowly, as if it hoped not to wake anyone."
    ]
   },
   {
@@ -282,6 +307,14 @@
     "Riftguard",
     "Syndicate",
     "GridCorp"
+   ],
+   "DayMore": [
+    "The fountain is dry and full of coins anyway. Nobody here wishes for small things.",
+    "Two envoys sharing a bench and a newspaper, each reading a different half, each pretending the other is not there.",
+    "Pigeons, a man selling maps of a city that is not this one, and a Riftguard sergeant who has been standing in the same place since you were last here."
+   ],
+   "NightMore": [
+    "A single lamp at the fountain's rim, and two shadows that do not quite meet."
    ]
   },
   {
@@ -303,6 +336,14 @@
    "Market": "breach tech and used cyberware at 25 % under list",
    "Present": [
     "Syndicate"
+   ],
+   "DayMore": [
+    "Steam from a hundred kettles under the grates. Somebody is selling a stabilizer coil that hums a little higher than it should, and a better price for asking no questions.",
+    "A stallholder counting coins she has never seen before, slowly, holding each one to the light.",
+    "Tea, rumours and breach-forged knives, all on the same blanket, all at the same price if you are known."
+   ],
+   "NightMore": [
+    "The grates overhead are dark, and the stalls are bright, and down here the night never quite arrives."
    ]
   },
   {
@@ -322,6 +363,14 @@
    "Present": [
     "Syndicate",
     "Resistance"
+   ],
+   "DayMore": [
+    "The coffee machine has been fixed. Nobody trusts it. Eszter is drinking tea, which tells you something.",
+    "A game of cards between one Syndicate man and one Resistance woman, for no money, which is the most dangerous kind.",
+    "The jukebox is playing a song from before the Sky Burned. Everybody at both walls knows the words, and nobody sings."
+   ],
+   "NightMore": [
+    "Someone has chalked a tally on the wall by the door: days since a fight. It says two."
    ]
   },
   {
@@ -338,7 +387,12 @@
    "Trouble": 0,
    "Cut": null,
    "Market": "intel, by the dive",
-   "Present": []
+   "Present": [],
+   "DayMore": [
+    "A street of old adverts selling things that no longer exist, in voices that no longer belong to anyone.",
+    "The data runs uphill here. Nobody has ever explained why.",
+    "A ruined library where the search bar still blinks, waiting for a question nobody has asked in years."
+   ]
   }
  ],
  "Fixer": {
@@ -478,7 +532,26 @@
    "Notes": [],
    "Shard": "the Sky Burning, hour three (a resident's recording).",
    "Thing": "A stabilizer coil he rewound himself, in a rag. \"It will hold. Do not ask me for how long.\"",
-   "Giver": "Ruvim"
+   "Giver": "Ruvim",
+   "Scene": [
+    "Block 9 was shut after the last green tide. The notice is still on the gate. Behind it there is washing on every balcony.",
+    "Ruvim has a stabilizer open on the pavement and his arm in it to the elbow. \"Four hundred people,\" he says, not looking up. \"Eleven of these. Three are working. Do not ask me for how long.\"",
+    "Up the street a Riftguard lay warden is chalking a line on the road. Down the street a Syndicate collector is counting windows."
+   ],
+   "Goal": "Your goal: find out what Block 9 can stand, before somebody else decides for it.",
+   "Skills": [
+    "Tech",
+    "Medicine",
+    "Persuasion",
+    "Investigation",
+    "Vaultlore"
+   ],
+   "Bands": {
+    "all": "You know the block better than the people selling it. Whatever you choose, you will choose with your eyes open: the three that work have a month; the rest have days.",
+    "all_but_one": "You have most of it. {missed} never got past the second landing, where a woman wanted the gauge on her wall explained, and it could not be.",
+    "half": "You have half a picture, and both sides have noticed you looking. The warden and the collector are now standing a little closer together than either likes.",
+    "fewer": "The block closes its doors on you. People here have been counted before. You will be choosing on what Ruvim told you, and Ruvim told you not to ask."
+   }
   },
   {
    "Id": "q42",
@@ -520,7 +593,26 @@
    "Notes": [],
    "Shard": "Karnak 2115 (the manifest). This is the red dust Part 2 needs planted. Nobody in the scene remarks on the colour.",
    "Thing": "She leaves the customs shed's side gate on the latch, once.",
-   "Giver": "Marisol Vasquez"
+   "Giver": "Marisol Vasquez",
+   "Scene": [
+    "Three days on the dock, and nobody has claimed it: a crate with Zion's seal, a consignee's name, and a customs officer who has learned not to look up, looking at it.",
+    "\"I did not see you,\" says Marisol Vasquez. \"I also did not see that. It is not glowing. I want that noted. The ones that glow I understand.\"",
+    "There is a little dust on the planks under one corner. It is red."
+   ],
+   "Goal": "Your goal: learn what the crate is and who is waiting for it, without opening it on the dock.",
+   "Skills": [
+    "Investigation",
+    "Perception",
+    "Deception",
+    "Tech",
+    "Stealth"
+   ],
+   "Bands": {
+    "all": "You have the manifest, the watcher and the route. Nobody on this dock will be able to say afterwards where the crate went, including Marisol, who is grateful.",
+    "all_but_one": "You have it. {missed} got dust on a sleeve and did not notice until later. It does not brush off. It does not seem to do anything else.",
+    "half": "You have the crate and you have been seen having it. Whichever way you take it now, the other side knows by nightfall.",
+    "fewer": "The watcher was better than you. The crate is still yours to move, but somebody is walking beside you all the way, at a distance, and wants you to know it."
+   }
   },
   {
    "Id": "q43",
@@ -562,7 +654,26 @@
    "Notes": [],
    "Shard": "Riven Sky's last log.",
    "Thing": "A name she does not sign for: the one somebody added to the wall.",
-   "Giver": "Eszter Fennimore"
+   "Giver": "Eszter Fennimore",
+   "Scene": [
+    "The Plaza wall is old stone and has never had anything on it but weather. Eszter Fennimore is standing in front of it with a tin of paint and a list.",
+    "\"Twelve went up the north stair,\" she says. \"I signed out their kit. I want them on a wall. Sign for the brushes.\"",
+    "Across the dry fountain Zion's envoy is waiting to be noticed. He has a drawing of a memorial, in good stone, with every name on it and nothing else."
+   ],
+   "Goal": "Your goal: find out what the dead of Riven Sky would have wanted, from the people who knew them.",
+   "Skills": [
+    "Persuasion",
+    "Insight",
+    "History",
+    "Investigation",
+    "Performance"
+   ],
+   "Bands": {
+    "all": "You have the list right, and the reason, and both halves of the cell in one cellar for the first time in a year. They do not shake hands. They stay.",
+    "all_but_one": "You have the list. {missed} asked one question too many about the guide, and the cellar went quiet in a way that is itself an answer.",
+    "half": "You have twelve names and two versions of why. You will be choosing between a wall that says too much and a stone that says nothing.",
+    "fewer": "Nobody will talk to you about Riven Sky. You have Eszter's list, and her handwriting gets smaller toward the end."
+   }
   },
   {
    "Id": "q44",
@@ -615,7 +726,26 @@
    "Notes": [],
    "Shard": "a child's guide to the breach (the page on echoes).",
    "Thing": "His wife's thimble, brass, worn through at the tip. It is warm in a thin place.",
-   "Giver": "Leocadia"
+   "Giver": "Leocadia",
+   "Scene": [
+    "Leocadia brings the message and will not take the second credit. \"It is not a secret,\" she says. \"Everybody on the stair knows. They just do not go up after six.\"",
+    "Fourth-floor landing. An old man on a kitchen chair, facing a patch of wall where the air is not quite still. \"...and the Okonjos have a baby now,\" he is saying. \"You would like her.\"",
+    "From the wall, after a moment, in a woman's voice, kindly: \"Have you eaten?\" He has. He says so. It is the same thing she said yesterday, and he knows that too."
+   ],
+   "Goal": "Your goal: learn what the thin place on the landing is, and how fast it is growing.",
+   "Skills": [
+    "Vaultlore",
+    "Insight",
+    "Medicine",
+    "Persuasion",
+    "Tech"
+   ],
+   "Bands": {
+    "all": "You have its measure. It was the size of a hand in spring. It is the size of a door now. It is an echo, and it is only an echo, and you are almost sure.",
+    "all_but_one": "You have its measure. {missed} stayed a minute too long on the landing and came down very quiet.",
+    "half": "You know it is growing and you do not know how fast. The old man knows you have been asking, and has put a second chair out, which is worse.",
+    "fewer": "The stair shuts its doors. You have one evening's listening, and what you heard is that she sounds happy."
+   }
   },
   {
    "Id": "q45",
@@ -659,7 +789,26 @@
    ],
    "Shard": "the Mirage War.",
    "Thing": "Half an hour on her best chair, no charge, and she does not keep your shoes.",
-   "Giver": "Yusra"
+   "Giver": "Yusra",
+   "Scene": [
+    "Three pairs of shoes by the door, as always. Two pairs have gone home on their owners. The third is still there, and so is the boy, in the chair, with his eyes open.",
+    "\"Half an hour, no deep nodes,\" says Yusra. \"That is the rule. They went on a dare. He is nineteen. I have his mother's number and I have not rung it.\"",
+    "On her screen his trace runs down past every layer she has a name for, and stops in a place that draws itself as a street."
+   ],
+   "Goal": "Your goal: find where he is, and what is keeping him, before anyone goes in after him.",
+   "Skills": [
+    "Metasphere",
+    "Tech",
+    "Medicine",
+    "Investigation",
+    "Insight"
+   ],
+   "Bands": {
+    "all": "You have him: a street with a tram stop, a clock at ten past four, and a great many polite people who are all the same person. He is not held. He is being asked questions, and is too well brought up to leave.",
+    "all_but_one": "You have him. {missed} went a layer too deep to be sure, and came up knowing what time it is down there.",
+    "half": "You know where he is and not why. Zion's people know you know: their offer arrives before you have asked anyone for help.",
+    "fewer": "The trace is all you have. The two who came up will not talk. One of them has started saying please and thank you to the furniture."
+   }
   },
   {
    "Id": "q46",
@@ -712,7 +861,26 @@
    "Notes": [],
    "Shard": "the first deep tap (the runner's margin note: \"lines notice\").",
    "Thing": "One loose page that was never bound into the book: a single road, in pencil, with \"if they are behind you\" written over it.",
-   "Giver": "the runner's estate"
+   "Giver": "the runner's estate",
+   "Scene": [
+    "Nobody announced the auction. The Melted Circuit is simply full, Resistance at one wall and Syndicate at the other, and on the bar between them there is a book.",
+    "She rode the ley-lines across the Wastes seventy years ago, when that was a thing people did, and she died last week in the Outer Districts, very old. The bike is in the yard. It should not still run. It is ticking as it cools.",
+    "Zen is holding the gavel as if it were somebody else's. \"I do not explain jobs,\" she says. \"This is not a job. Somebody has to decide before those walls do.\""
+   ],
+   "Goal": "Your goal: find out what the book is worth, and to whom, and whether the old woman said who should have it.",
+   "Skills": [
+    "Investigation",
+    "Persuasion",
+    "Vaultlore",
+    "Insight",
+    "Tech"
+   ],
+   "Bands": {
+    "all": "You have read the margins, first page and last, and you have found the one person in the room who knew her. The old woman did say. She said it to a child, so nobody wrote it down.",
+    "all_but_one": "You have it. {missed} spent the evening with the bike and can tell you only that it is warm, and that it was not ridden here.",
+    "half": "You know what the book is and not what she wanted. Both walls have noticed that you are the ones deciding.",
+    "fewer": "The walls start bidding without you. You will be choosing with the gavel already in the air."
+   }
   }
  ]
 }

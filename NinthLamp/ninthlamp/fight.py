@@ -864,7 +864,7 @@ class ShelvesFight(DefendFight):
     ROUNDS = 6
     RIGHT_DC = 12
     KEEP = 7
-    PUSH = 2                # K22 addendum 1 (Gandor 16:38): a dead by a GUARDED shelf rolls d20 + PUSH against the guard's Athletics. Measured: see research
+    PUSH = 3                # K22 addendum 5 (Gandor 12-14 18:48): +3 (guard bot 94.5 % thick, 89.5 % master; fight bot 13.5 %). Was +2 (addendum 1) (Gandor 16:38): a dead by a GUARDED shelf rolls d20 + PUSH against the guard's Athletics. Measured: see research
     PUSH_ONCE = False       # an option measured for Gandor (NL-116): a dead held at a shelf does not try that shelf again
     DARK_CAP = 0            # K22 addendum 1: the dark takes NOTHING in the Arrears. His house, honest books.
 

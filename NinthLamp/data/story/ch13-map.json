@@ -375,7 +375,175 @@
     "AppearsAt": "the edge of sight",
     "Src": "Gandor K6 2.1"
    }
+  },
+  "oldestlamp": {
+   "Kind": "town",
+   "Name": "inside the oldest lamp",
+   "Picture": "oldestlamp.png",
+   "Rows": [
+    "########################",
+    "########,,,,,,,,########",
+    "######,,,,,,,,,,,,######",
+    "#####,,,,,,,,,,,,,,#####",
+    "####,,,,,,,,,,,,,,,,####",
+    "####,,,,,,,LL,,,,,,,####",
+    "####,,,,,,,LL,,,,,,,####",
+    "####,,,,,,,,,,,,,,,,####",
+    "#####,,,,,,,,,,,,,,#####",
+    "######,,,,,,,,,,,,######",
+    "########,,,,,,,,########",
+    "###########,,###########",
+    "########################"
+   ],
+   "Exit": "edge",
+   "_about": "NL-119 (Dexter 12-14): chapter 13, scenes 1 to 9. The bowl of the oldest lamp, big as a chapel: a round floor of black glass, the old capital's square showing through the walls like a town seen through smoked ice, the place where the flame goes in the middle, the stair coming up through the floor at the south.",
+   "EdgeNote": "The glass. The square is below you, and every face in it is turned up.",
+   "Lamps": [
+    {
+     "Id": "oldest",
+     "Name": "the oldest lamp",
+     "At": [
+      11,
+      5
+     ],
+     "Lit": false,
+     "LightsWholeMap": true,
+     "Sprite": false
+    }
+   ],
+   "Places": [
+    {
+     "Id": "flame",
+     "Name": "the place where the flame goes",
+     "Area": [
+      [
+       11,
+       5
+      ],
+      [
+       12,
+       6
+      ]
+     ],
+     "Goes": null
+    },
+    {
+     "Id": "stair",
+     "Name": "the top step",
+     "Area": [
+      [
+       11,
+       11
+      ],
+      [
+       12,
+       11
+      ]
+     ],
+     "Goes": null
+    }
+   ],
+   "People": [
+    {
+     "Id": "king",
+     "At": [
+      12,
+      11
+     ],
+     "Talk": "ch13-talk.json:king",
+     "Lit": false
+    },
+    {
+     "Id": "ysmay",
+     "At": [
+      14,
+      8
+     ],
+     "Talk": "ch13-talk.json:ysmay",
+     "If": "flag:ysmay-will-go",
+     "Lit": false
+    }
+   ],
+   "Posts": [],
+   "Gates": [],
+   "Tokens": [],
+   "Touches": [],
+   "Triggers": []
   }
  },
- "SceneMaps": {}
+ "SceneMaps": {
+  "_how": "Dexter NL-83: when one of these scenes opens, the party is set down on that map (the chapter is told in scenes).",
+  "ch13:s01": {
+   "Map": "oldestlamp",
+   "At": [
+    11,
+    9
+   ],
+   "Facing": "N"
+  },
+  "ch13:s02": {
+   "Map": "oldestlamp",
+   "At": [
+    11,
+    9
+   ],
+   "Facing": "N"
+  },
+  "ch13:s03": {
+   "Map": "oldestlamp",
+   "At": [
+    11,
+    9
+   ],
+   "Facing": "N"
+  },
+  "ch13:s04": {
+   "Map": "oldestlamp",
+   "At": [
+    11,
+    9
+   ],
+   "Facing": "N"
+  },
+  "ch13:s05": {
+   "Map": "oldestlamp",
+   "At": [
+    11,
+    9
+   ],
+   "Facing": "N"
+  },
+  "ch13:s06": {
+   "Map": "oldestlamp",
+   "At": [
+    11,
+    9
+   ],
+   "Facing": "N"
+  },
+  "ch13:s07": {
+   "Map": "oldestlamp",
+   "At": [
+    11,
+    9
+   ],
+   "Facing": "N"
+  },
+  "ch13:s08": {
+   "Map": "oldestlamp",
+   "At": [
+    11,
+    9
+   ],
+   "Facing": "N"
+  },
+  "ch13:s09": {
+   "Map": "oldestlamp",
+   "At": [
+    11,
+    9
+   ],
+   "Facing": "N"
+  }
+ }
 }

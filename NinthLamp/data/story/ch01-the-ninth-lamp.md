@@ -127,7 +127,7 @@ Replies:
 - "{hero}, look at the knot."  
   Leads to: Check: Investigation, DC 13. Success: the cord is wet with river water, and the knot is tied so it can be untied again in one pull: whoever did this meant to come back. Do: FLAG knot-read. Then Scene 10.
 - Climb up and pull the cloth away.  
-  Leads to: Check: Athletics, DC 10. Success: the cloth comes away in your hand. Failure: you slip a rung, take 1d4 [CHECK], and the cloth comes away on the second try. Either way, Scene 10.
+  Leads to: Check: Athletics, DC 10. Success: the cloth comes away in your hand. Failure: you slip a rung and come down hard on the one below, and the cloth comes away on the second try. Either way, Scene 10.
 - "{hero}, keep watch while we work."  
   Leads to: Check: Perception, DC 12. Success: the watcher sees them first. Scene 10, and the party has the first turn. Do: FLAG fight-first-turn.
 

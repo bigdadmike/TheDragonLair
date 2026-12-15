@@ -115,6 +115,7 @@ class Board(unittest.TestCase):
         c = C(3); j = dict(city.board(c)[0], who=D['Factions'][0], hit=D['Factions'][1], major=False)
         c['standing'][j['who']] = c['standing'][j['hit']] = 0
         a, b = 0, 0
+        c['credits'] = 0                                    # R15 addendum 5: a cold city starts with 200; this test counts the pay
         city.settle(c, j, 'Full', seen=False)
         self.assertEqual((c['standing'][j['who']], c['standing'][j['hit']]), (a + 1, b)); self.assertEqual(c['credits'], j['pay'])
         city.settle(c, j, 'Half')
@@ -224,12 +225,13 @@ class Play(unittest.TestCase):
         c = C(); q = D['Quests'][0]; c['at'] = q['At']; ch = q['Choices'][0]
         before = dict(c['standing'])
         self.assertFalse(any(o['cmd'].startswith('quest ') for o in city.options(c)))     # the trouble is heard first
-        self.assertIn(q['Trouble'], city.act(c, 'hear %s' % q['Id'])[0])
+        heard = city.act(c, 'hear %s' % q['Id'])
+        self.assertIn(q['Title'].upper(), heard[0]); self.assertTrue(q.get('Scene') or q['Trouble'] in heard[0])   # Shakespeare 19:33: the Scene tells it
         out = city.act(c, 'quest %s 1' % q['Id'])
         for f, v in ch['Standing'].items(): self.assertEqual(c['standing'][f], max(-10, min(10, before[f] + v)))
         self.assertEqual(c['quests'][q['Id']], ch['Name']); self.assertIn(q['Shard'], c['shards'])
         self.assertFalse(any(o['cmd'].startswith('quest %s' % q['Id']) for o in city.options(c)))
-        self.assertEqual(c['credits'], 0); self.assertEqual(len(c['things']), 1); self.assertEqual(c['things'][0]['sells'], 25)   # addendum 2: a thing, no credits
+        self.assertEqual(c['credits'], city.COLD_CREDITS); self.assertEqual(len(c['things']), 1); self.assertEqual(c['things'][0]['sells'], 25)   # addendum 2: a thing, no credits
         if ch['After']:
             self.assertEqual(c['influence'], 1)
             self.assertIn('After what you did: %s' % (ch.get('AfterNight' if city.night(c) else 'AfterDay') or ch['After']), city.arrive(c))   # the city shows it (RIFT-18: Shakespeare's line for the day or the night)
@@ -504,6 +506,29 @@ class Rift18(unittest.TestCase):
         city.act(c, 'hear q46'); city.act(c, 'quest q46 1'); ch = q['Choices'][0]
         c['part'] = 1; self.assertIn('After what you did: %s' % ch['AfterDay'], city.arrive(c))
         c['part'] = city.PARTS_A_DAY; self.assertTrue(city.night(c)); self.assertIn('After what you did: %s' % ch['AfterNight'], city.arrive(c))
+
+
+class Rift18Round(unittest.TestCase):
+    """RIFT-18, Gandor's table (17:12): hearing a side quest out rolls its check round, DC 14; the band decides what the ways show."""
+    def test_the_band_decides_what_you_see(self):
+        seen = {}
+        for seed in range(1, 40):
+            c = city.new_city(D, seed=seed); q = next(x for x in D['Quests'] if x['Id'] == 'q46'); c['at'] = q['At']
+            hd = [h['hd'] for h in c['crew']]
+            city.act(c, 'hear q46'); band = c['sq_band']['q46']
+            lab = [o['label'] for o in city.options(c) if o['cmd'] and o['cmd'].startswith('quest q46')]
+            seen[band] = True
+            if band == 'FULL':
+                self.assertTrue(all('after:' in l for l in lab)); self.assertEqual([h['hd'] for h in c['crew']], hd)
+            elif band == 'HALF':
+                self.assertTrue(all('after:' not in l for l in lab) and 'Riftguard +2' in lab[0]); self.assertEqual(sum(hd) - sum(h['hd'] for h in c['crew']), 1)
+            else:
+                self.assertTrue(all('(' not in l.split(':', 1)[1] for l in lab[:2])); self.assertEqual(c['trouble_twice'], q['At'])
+            self.assertEqual(c['part'], 1)                                     # the round costs no Part; the choice pays the one Part
+        self.assertIn('FULL', seen); self.assertIn('HALF', seen)
+
+    def test_the_word_for_the_lines(self):
+        self.assertEqual([city.flux_word(n) for n in (0, 2, 3, 4, 5, 6, 7, 9, 10)], ['calm', 'calm', 'uneasy', 'uneasy', 'restless', 'restless', 'straining', 'straining', 'the green tide'])
 
 
 if __name__ == '__main__':

@@ -375,7 +375,158 @@
     "AppearsAt": "the edge of sight",
     "Src": "Gandor K6 2.1"
    }
+  },
+  "arrears": {
+   "Kind": "town",
+   "Name": "the Arrears",
+   "Picture": "arrears.png",
+   "Rows": [
+    "########,,,,,,,#########",
+    "#######,,,,,,,,,########",
+    "#..##..,,,,,,,,,..##..##",
+    "#..##..,,,,,,,,,..##..##",
+    "#..##..,,,,,,,,,..##..##",
+    "#..##..,,,,,,,,,..##..##",
+    "#......,,,,,,,,,......##",
+    "#..##..,,,,,,,,,..##..##",
+    "#..##..,,,,,,,,,..##..##",
+    "#..##..,,,,,,,,,..##..^#",
+    "#......,,,,,,,,,......^#",
+    "#####,,,,,,x,,,,,,#####^",
+    "####,,,,,,,,,,,,,,,####^",
+    "####,,,,,,,,,,,,,,,#####"
+   ],
+   "Exit": "edge",
+   "_about": "NL-119 (Dexter 12-14): chapter 12, scenes 2 to 12. The grey slope down from the sixth door, the shelves on both sides going down farther than the eye does, the crew's own shelf at the height of a hand, the king's chair of ledgers and four chairs, and at the bottom the round of dark glass overhead: the oldest lamp from below. The stair at the east wall is there only in the morning.",
+   "EdgeNote": "Somebody's shelf. Nothing here is yours to take.",
+   "Lamps": [
+    {
+     "Id": "pearl",
+     "Name": "the light that comes from nowhere",
+     "At": [
+      11,
+      0
+     ],
+     "Lit": true,
+     "LightsWholeMap": true,
+     "Sprite": false
+    }
+   ],
+   "Places": [
+    {
+     "Id": "own-shelf",
+     "Name": "your own shelf",
+     "Area": [
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ]
+     ],
+     "Goes": null
+    },
+    {
+     "Id": "chair",
+     "Name": "the chair of ledgers",
+     "Area": [
+      [
+       11,
+       11
+      ],
+      [
+       11,
+       11
+      ]
+     ],
+     "Goes": null
+    },
+    {
+     "Id": "glass",
+     "Name": "the glass, from below",
+     "Area": [
+      [
+       9,
+       12
+      ],
+      [
+       13,
+       13
+      ]
+     ],
+     "Goes": null
+    }
+   ],
+   "People": [
+    {
+     "Id": "king",
+     "At": [
+      12,
+      10
+     ],
+     "Talk": "ch12-talk.json:king",
+     "If": "scene:ch12:s04"
+    },
+    {
+     "Id": "ysmay",
+     "At": [
+      14,
+      11
+     ],
+     "Talk": "ch12-talk.json:ysmay",
+     "If": "scene:ch12:s09"
+    }
+   ],
+   "Posts": [],
+   "Gates": [],
+   "Tokens": [],
+   "Touches": [],
+   "Triggers": []
   }
  },
- "SceneMaps": {}
+ "SceneMaps": {
+  "_how": "Dexter NL-83: when one of these scenes opens, the party is set down on that map (the chapter is told in scenes).",
+  "ch12:s02": {
+   "Map": "arrears",
+   "At": [
+    11,
+    1
+   ],
+   "Facing": "S"
+  },
+  "ch12:s03": {
+   "Map": "arrears",
+   "At": [
+    5,
+    3
+   ],
+   "Facing": "W"
+  },
+  "ch12:s04": {
+   "Map": "arrears",
+   "At": [
+    11,
+    9
+   ],
+   "Facing": "S"
+  },
+  "ch12:s10": {
+   "Map": "arrears",
+   "At": [
+    11,
+    12
+   ],
+   "Facing": "S"
+  },
+  "ch12:s12": {
+   "Map": "arrears",
+   "At": [
+    17,
+    11
+   ],
+   "Facing": "E"
+  }
+ }
 }
