@@ -124,7 +124,7 @@ Ysmay pushes the Rod across the table. "Take it. Tonight, before the fleet sails
 Replies:
 
 - Use the Rod for Kelpmouth, tonight.  
-  Leads to: The Rod is warm in {hero}'s hand, and for a moment {hero} feels a year go, off the far end, quietly. On the wall, the sailor who stood up that night remembers the way home. Do: GIVE the-counting-rod; YEARS-GIVEN 1; COUNT-SET tithe-halved. Then Scene 11.
+  Leads to: The Rod is warm in {hero}'s hand, and for a moment {hero} feels a year go, off the far end, quietly. On the harbour wall, a fisherman who would have lost the way home tomorrow will not. Do: GIVE the-counting-rod; YEARS-GIVEN 1; COUNT-SET tithe-halved. Then Scene 11.
 - Take the Rod and keep it.  
   Leads to: Ysmay nods, as if she expected nothing else. Do: GIVE the-counting-rod. Then Scene 11.
 

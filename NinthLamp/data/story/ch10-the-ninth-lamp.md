@@ -111,7 +111,7 @@ Replies:
 
 ### Scene 9: The Edge Of The Arrears
 
-Below the stair there is no room, only a long grey slope going down into a light like the inside of a pearl, and on it, as far as you can see, shelves: the House of Arrears a thousandfold, every burned memory of three hundred years, and the struck name among them somewhere, safe. Far down the slope, very small, someone is sitting on a throne made of ledgers, waiting. He does not look up. He does not need to. He has heard the door.
+Below the stair there is no room, only a long grey slope going down into a light like the inside of a pearl, and on it, as far as you can see, shelves: the House of Arrears a thousandfold, every burned memory of three hundred years, and the struck name among them somewhere, safe. Far down the slope, very small, someone is sitting on a throne made of daybooks, waiting. He does not look up. He does not need to. He has heard the door.
 
 Replies:
 

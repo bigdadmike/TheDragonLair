@@ -1,6 +1,6 @@
 # The Ninth Lamp: Chapter 13, The Reckoning (level 12)
 
-The last chapter. Ten scenes in three parts, Scribe shape, in the frame's by-flag form. No fight: the Reckoning is a choice, and every ending is open to every party (K8; the outline's Q5, ruled YES 12-14 15:50). A broken promise is shown before it is broken, takes back what it bought, and the dark takes three lines (K22). Family table: the king is never cruel; he dies, in one ending, gently and by his own wish; nobody is hurt on the page. BIBLE 3.8: a hero is lost for good only by the player's own hand, and here that is twice possible, and both times it is asked twice.
+The last chapter. Twelve scenes in three parts (11 and 12 are the crown's and the fourth's tellings), Scribe shape, in the frame's by-flag form. No fight: the Reckoning is a choice, and every ending is open to every party (K8; the outline's Q5, ruled YES 12-14 15:50). A broken promise is shown before it is broken, takes back what it bought, and the dark takes three lines (K22). Family table: the king is never cruel; he dies, in one ending, gently and by his own wish; nobody is hurt on the page. BIBLE 3.8: a hero is lost for good only by the player's own hand, and here that is twice possible, and both times it is asked twice.
 
 Reads: FLAGS promise-no-crown, promise-to-his-face, promise-nobody-whole, name-bought, wife-walks, lines-bought, guarded-his-house, ysmay-will-go, read-the-shape, knows-his-hand, told-him-kind, told-him-tired, told-him-nothing, king-at-the-fire, shadow-taken, struck-oswin, host-stood-down.
 Sets: knows-what-he-asked; ending-relit / ending-named / ending-crowned / ending-fourth / ending-fourth-ysmay; broke-no-crown, broke-to-his-face, broke-nobody-whole.
@@ -67,7 +67,7 @@ There is a little time. There always is, at the end; it is the one thing he has 
 Replies:
 
 - Speak to each other, the four of you, apart.  
-  Leads to: You do. The game does not say what is said. Do: CAMP-TALK. Then Scene 5.
+  Leads to: You do. What is said stays among the four of you. Do: CAMP-TALK. Then Scene 5.
 - (With FLAG ysmay-will-go) "Not you. You have paid enough."  
   Leads to: "That is not how it works," says Ysmay. "He will tell you. Nobody has ever paid enough." But she sits down on the top step, beside the king's chair, and for the first time in three hundred years the two of them are looking at the same thing. Tags: MERCY. Then Scene 5.
 - Ask the king to step onto the glass.  
@@ -107,6 +107,9 @@ You find you are holding a name in your mouth, and you cannot think whose.
 (With FLAG broke-to-his-face) There is a slip of paper on the chair. It is stamped, in a small upright hand: NOT KEPT. You do not know what it refers to, and it troubles you for years.
 (With FLAG told-him-kind) You are left with one thing you cannot account for: a feeling that you told somebody, lately, that he had been kind, and that it was true.
 
+(With FLAG creed-keep) It is the right thing. You have believed that since the Cross, and you believe it now, watching the light go west. Every lamplighter on the road will sleep tonight. The price will go on being paid, a little at a time, by people who choose to pay it. That has always seemed to you the most a road can ask.
+(With FLAG creed-reckon) It is a debt put off, and you know it. You have known it since the first Receiver looked at you across a green and was right. The light is beautiful. Somebody will pay for it at dusk tomorrow, and the day after, and you have just signed for all of it.
+
 Replies:
 
 - Go down into the light.  
@@ -116,13 +119,16 @@ Replies:
 
 You turn your backs on the lamp, all four of you, and say it to him.
 (With FLAG king-on-the-glass) He is standing on the glass with you, not on the step, so there is no distance for it to cross. You say it as you would across a table.
-He hears it. You see him hear it. It goes into him like warmth into cold hands, slowly and then all at once, and he sits down in his chair rather suddenly, an old man who has just been told he may.
+He hears it. You see him hear it. It goes into him like warmth into cold hands, slowly and then all at once, and he sits down rather suddenly, where he stands, an old man who has just been told he may.
 "Oh," he says. "Yes. That was it. That was me." And then, with great courtesy, to each of you in turn: "Thank you. I should have been unbearable about it, you know, if I had had it all this time."
 In the square, the people have begun to say it to each other. It runs through them like a wind through barley. Below the floor, the shelves of the Arrears are emptying upward, every burned thing going home to whoever is left to hold it, and the owed dead are setting down what they carried and lying down beside it, on the road, in rows, like people who have walked a long way and are allowed to stop.
 All along the King's Road the great lamps go out. Not put out. Finished.
 (With FLAG told-him-tired) "I let them light it," he says. "I remember now. I was not tired. I thought they might be right." He smiles. "They were not. But it was a reasonable thing to think."
 (With FLAG guarded-his-house) "You kept my shelves," he says. "So everything goes back whole. I want you to know that mattered. I checked."
 He closes the book. He closes his eyes. He is still smiling. It is the gentlest thing you have seen on this road.
+
+(With FLAG creed-reckon) This is what you came for, and you did not know it until now: not to win, not to keep anything lit, but to let a debt be paid in full and a man be finished. Every Receiver who ever parleyed with you would understand. Some of them, somewhere on the road, are sitting down in the dark and weeping and do not know why.
+(With FLAG creed-keep) It is hard to watch the lamps go out. You loved them. You still think they were worth it. But you find you cannot wish him back on his shelf, and that, you suppose, is what three hundred years of lamplight was for: so that one night somebody could afford to be kind.
 
 Replies:
 
@@ -132,18 +138,14 @@ Replies:
 ### Scene 8: The Crown
 
 It was never a crown. It was seven things that a man needs to hold every debt there is: a seal, a scale, a rod, a bell, a page, a key, and the trick of not being noticed. The ones you left behind on the road are here too; he has had them fetched. He is thorough. Laid on the glass together they do not look like much. They look like the contents of a clerk's desk.
-"Which of you?" he says. And when one of you answers, he asks again, more quietly, to be sure.
-The one who steps forward picks them up, one at a time.
-(With FLAG king-on-the-glass) He hands them to you himself, across no distance at all, as one clerk hands a desk to the next.
-With each one, the king is a little less there, and the one of you is a little more: taller, quieter, further off. The last thing he does as king is hold out the book.
-"I am sorry," he says. "It is heavier than it looks. You will be very good at it. That is the worst part." And he walks down the stair, a clerk in an old coat, already feeling in his pockets for something, and goes out into the square, and somebody there takes his arm.
-The lamps stay dark. They are not needed. The dead stand down, because the one who holds their debts has told them to, and means it. The road is safe. It will be safe for as long as one of you sits in a chair of ledgers at the bottom of the world and never once forgets anything.
-(With FLAG broke-no-crown) The first entry in the book, in a hand that is already growing small and upright, is your own broken promise.
+He waits, with his hands folded, to be told which of you.
 
 Replies:
 
-- The three of you who are left go down the stair.  
-  Leads to: You look back once. Whoever it is has already begun to dust. Do: CROWN-CHOSEN; FLAG ending-crowned; JOURNAL-LINE "One of us holds the book now. The road is safe. We write, and the letters are answered, in a small careful hand." Tags: BIG. Then Scene 10.
+- One of you steps forward.  
+  Leads to: Do: CROWN-CHOSEN. Then Scene 11.
+- Step back. Choose again.  
+  Leads to: Scene 5.
 
 ### Scene 9: The Fourth
 
@@ -151,10 +153,13 @@ Nobody says who. The lamp waits. It will wait as long as you like, and it will t
 (With FLAG shadow-taken) {hero:lighter} has already taken off the Shadow and folded it. "I have had the practice," {hero:lighter} says. "I should hate to waste it."
 (With FLAG ysmay-will-go) Ysmay stands up from the step. "Or me," she says. "Last time of asking."
 
+(With FLAG creed-keep) A lamp lit with a name. That is all any of them ever was. You have known that since the Cross. It is only that nobody ever asked one of you for the name before.
+(With FLAG creed-reckon) The last debt on the road, paid in the only coin the lamps ever wanted. Nobody will owe anybody for this one. That, at least, you can be sure of.
+
 Replies:
 
-- One of you steps into the cupped place, and says their own name.  
-  Leads to: It catches at once, and it is a great light, white and steady, the only great light the oldest lamp ever gave. It goes west along the road like morning. Three people are standing in a room of bright glass with a king on the stair, and the three of them are quite sure there were always three. There is a fourth pack by the wall. Nobody can think whose it is. One of you picks it up anyway, and carries it all the way home. Do: JOURNAL-LINE-UNWRITTEN "---- ---- lit the oldest lamp."; WALK-IN-CHOSEN; FLAG ending-fourth. Tags: BIG. Then Scene 10.
+- One of you steps into the cupped place.  
+  Leads to: Do: WALK-IN-CHOSEN. Then Scene 12.
 - (With FLAG ysmay-will-go) "Ysmay."  
   Leads to: She takes off the coat and gives it to the nearest of you. "It was Aldwin's," she says. "It was never my size." She steps into the cupped place as a girl steps into cold water, all at once so as not to think, and says her own name, which nobody has said to her kindly in three hundred years. It catches. Four people are standing in a room of bright glass, holding a sea-captain's coat, and none of them can think where they got it. Do: JOURNAL-LINE-UNWRITTEN "Somebody lit the oldest lamp for us. We have her coat."; FLAG ending-fourth-ysmay. Tags: BIG. Then Scene 10.
 - Step back. Choose again.  
@@ -178,7 +183,7 @@ At the first camp on the road home you read the journal back, all of it, aloud, 
 And at the end of it, where the road meets the sea, Wickmere Cross: the Eighth, and the lamp house, and the step.
 (With FLAG wife-walks) There are two people on the step. One of them is darning. The other has his spectacles on a string.
 (Without FLAG wife-walks) There is an old man on the step. He gets up when he sees you, slowly, the way he always did.
-(With FLAG name-bought) He knows the name you bring him before you have finished saying it, and says it back, twice, to be sure it will stay.
+(With FLAG name-bought) You say the name you bought back, there on the step, aloud, for the first time since the old capital. He listens to it as if it were news from home, and says it back, twice, to be sure it will stay.
 "You came back," he says. "I told you every night what the weather would do. Did you hear?"
 
 Replies:
@@ -187,6 +192,33 @@ Replies:
   Leads to: THE END OF THE NINTH LAMP. END OF CHAPTER 13. Do: JOURNAL-READBACK; COUNT-SHOW
 - "One for the road, and one for the door, and one for whoever comes after."  
   Leads to: He says it with you. So does everybody on the green. Do: JOURNAL-READBACK; COUNT-SHOW. THE END OF THE NINTH LAMP. END OF CHAPTER 13.
+
+### Scene 11: The Book
+
+The one who stepped forward picks them up, one at a time.
+(With FLAG king-on-the-glass) He hands them to you himself, across no distance at all, as one clerk hands a desk to the next.
+With each one, the king is a little less there, and the one of you is a little more: taller, quieter, further off. The last thing he does as king is hold out the book.
+"I am sorry," he says. "It is heavier than it looks. You will be very good at it. That is the worst part." And he walks down the stair, a clerk in an old coat, already feeling in his pockets for something, and goes out into the square, and somebody there takes his arm.
+The lamps stay dark. They are not needed. The dead stand down, because the one who holds their debts has told them to, and means it. The road is safe. It will be safe for as long as one of you sits in a chair of daybooks at the bottom of the world and never once forgets anything.
+(With FLAG broke-no-crown) The first entry in the book, in a hand that is already growing small and upright, is your own broken promise.
+
+(With FLAG creed-keep) The road will be safe. That is what the lamps were always for, and now it will be safe without them, because one of you is keeping it. You tell yourselves that on the way down, and it is true, and it does not help as much as it should.
+(With FLAG creed-reckon) You set out to settle a debt and you have bought it instead. Every Receiver you argued with on the road would have something to say about that. You have, all of you, the uneasy feeling that they would be right.
+
+Replies:
+
+- The three of you who are left go down the stair.  
+  Leads to: You look back once. Whoever it is has already begun to dust. Do: JOURNAL-LINE "One of us holds the book now. The road is safe. We write, and the letters are answered, in a small careful hand."; FLAG ending-crowned. Tags: BIG. Then Scene 10.
+
+### Scene 12: The White Light
+
+It catches at once, and it is a great light, white and steady, the only great light the oldest lamp ever gave. It goes west along the road like morning.
+Three of you are standing in a room of bright glass with a king on the stair, and the three of you are quite sure there were always three. There is a fourth pack by the wall. Nobody can think whose it is.
+
+Replies:
+
+- One of you picks it up anyway.  
+  Leads to: And carries it all the way home. Do: JOURNAL-LINE-UNWRITTEN "---- ---- lit the oldest lamp."; FLAG ending-fourth. Tags: BIG. Then Scene 10.
 
 ## TALK (keywords)
 - The king (Scenes 1 to 5). NAME: "You have it. I do not. It is a strange thing to be outnumbered about." LAMP: "It only ever wanted a name. They gave it mine. I let them." DEATH: "I am three hundred years overdue. I should like it noted that I never once charged myself interest." CROWN: "A desk, in seven pieces. Whoever takes it will be very good at it." BYE: "Good evening. Whichever it is."

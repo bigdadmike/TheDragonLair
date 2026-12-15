@@ -60,7 +60,7 @@ Replies:
 - (With FLAG has-leofric-key) Use the iron key.  
   Leads to: It turns as if it was oiled yesterday. Scene 5.
 - "{hero}, pick the lock."  
-  Leads to: Check: Sleight of Hand, DC 14. Success: the lock gives with a sound like a cough. Failure: it will not move. Then Scene 5.
+  Leads to: Check: Sleight of Hand, DC 14. Success: the lock gives with a sound like a cough. Failure: it will not move, and then, a long while later, it does. It takes the best part of an hour, and by the end the river is at your boots. Then Scene 5.
 - Force it.  
   Leads to: Check: Athletics, DC 15. Success: it gives with a crack that echoes down the river. Do: FLAG forced-the-door. Failure: it gives at the second heave, and the first one costs {hero} a shoulder that will ache for a week. Do: FLAG forced-the-door. Then Scene 5.
 
@@ -144,7 +144,9 @@ Replies:
 
 ### Scene 11: Home, Of A Kind
 
-The lamp house is one room and a loft, built against the foot of the great lamp so that its light comes down through the window all night like a moon that stays. The stove smokes. The beds are bad. Nobody has ever slept better. This is the camp scene, and it is the first one in a place that is yours. If anyone paid the Scale today, this is where the others notice what is missing, and what that hero says instead.
+The lamp house is one room and a loft, built against the foot of the great lamp so that its light comes down through the window all night like a moon that stays. The stove smokes. The beds are bad. Nobody has ever slept better.
+
+(With FLAG weighed-the-patron) Over supper someone tells a story from years ago, a kindness done on a hard road, and the one who paid the Scale today listens to it as if for the first time. "Tell it again," they say. "I like that one." Nobody tells them why the others have gone quiet.
 
 Replies:
 

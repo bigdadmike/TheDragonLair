@@ -149,7 +149,7 @@ Replies:
 
 ### Scene 12: The List
 
-Ninth comes running with the dog. Mother Bellamy has been to the market at Averin Cross while you were gone, and she has news she does not like. "They have a court there now that sits after dark," she says. "In the old corn exchange. It reads out names. People go to hear if theirs is on it." She looks at the slate, or the note, or at your faces. "Folk say it is a debt court. Folk say the judge is a woman everyone used to know."
+Ninth comes running with the dog. Mother Bellamy has been to the market at Averin Cross while you were gone, and she has news she does not like. "They have a court there now that sits after dark," she says. "In the old corn exchange. It reads out names. People go to hear if theirs is on it." She looks at Constance's note, then at your faces. "Folk say it is a debt court. Folk say the judge is a woman everyone used to know."
 
 Replies:
 
@@ -174,7 +174,11 @@ Map, seven by seven, K5 legend, with P and E as start squares.
     ~ the river, slow ground (wading)    . the weir walk    # the drowned mill's roof, a wall
     P party start (the plank walk end)    E an owed dead start (they come up out of the water)
 
-Foes: three of the drowned, owed dead [CHECK]. No lamp on this board: the only light is the hand-lamp's (K5 Lit: who carries a lantern). The hero carrying it lights their own square and the ones next to it; every other square is dark, and the tally runs. Winning: get every hero back to the P squares, the bank end, standing. There is no way to drive them off, because there is no lamp to light here, on purpose: this is the fight that teaches what the dark costs when you cannot answer it with light. If the party walks back to the P squares with all four standing, the drowned go back into the river (How: fled). Do not let it last long.
+Foes: three of the drowned, owed dead.
+
+Foes named: the bargeman who swore by the water; the old woman with the empty bread basket; the drover with a rope round his wrist
+
+No lamp on this board: the only light is the hand-lamp's (K5 Lit: who carries a lantern). The hero carrying it lights their own square and the ones next to it; every other square is dark, and the tally runs. Winning: get every hero back to the P squares, the bank end, standing. There is no way to drive them off, because there is no lamp to light here, on purpose: this is the fight that teaches what the dark costs when you cannot answer it with light. If the party walks back to the P squares with all four standing, the drowned go back into the river (How: fled). Do not let it last long.
 
 ## TALK (keywords, as ch01-talk.json)
 These people join the talk file when Doc wants them as data:

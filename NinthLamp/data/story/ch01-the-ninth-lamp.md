@@ -112,9 +112,9 @@ Mother Bellamy takes you to a doorstep where a girl of about eight is sitting on
 Replies:
 
 - "{hero}, is she ill?"  
-  Leads to: Check: Medicine, DC 10. Success: she is well in every way a healer can find. What she has lost was not in her body. Do: JOURNAL-LINE "In Aldersford, one child in ten lost their own name the night the Ninth went out." Then Scene 9.
+  Leads to: Check: Medicine, DC 10. Success: she is well in every way a healer can find. What she has lost was not in her body. Do: JOURNAL-LINE "In Aldersford, one child in ten lost their own name the night the Ninth went out." Failure: you can find nothing wrong with her that a healer could name, and that is no comfort at all. Then Scene 9.
 - "{hero}, what does she still feel?"  
-  Leads to: Check: Insight, DC 12. Success: she is not sad. She is waiting, as if her name is only late. Do: the same JOURNAL-LINE. Then Scene 9.
+  Leads to: Check: Insight, DC 12. Success: she is not sad. She is waiting, as if her name is only late. Do: the same JOURNAL-LINE. Failure: she looks back at you politely, the way a child looks at a stranger, and you cannot tell what she is thinking. Then Scene 9.
 - "We will light the lamp. Then we will see what comes back."  
   Leads to: Scene 9.
 

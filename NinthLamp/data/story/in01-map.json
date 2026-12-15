@@ -247,7 +247,7 @@
   "aldersford": {
    "Kind": "town",
    "Name": "Aldersford",
-   "Picture": "aldersford.png",
+   "Picture": "aldersford-night.png",
    "Rows": [
     "TT..####..####..####..~~",
     "T...#,,#..#,,#..#,,#..~~",
@@ -276,7 +276,8 @@
      ],
      "Lit": true,
      "LitBy": "flag:ninth-lit",
-     "LightsWholeMap": true
+     "LightsWholeMap": true,
+     "OutBy": "scene:in01:s03"
     }
    ],
    "Green": {

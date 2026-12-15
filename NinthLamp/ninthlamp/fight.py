@@ -47,6 +47,13 @@ KIT = {   # [CHECK] the ready party's one attack each and armour, the 5.2 starti
 }
 
 
+def parse_foes(text, fight_id):
+    """Gandor 12-15 BAD 2: a FIGHT block may name its own owed dead: 'Foes named: a; b; c; d' (the fourth is the one out of the dark)."""
+    i = text.index('## FIGHT %s' % fight_id)
+    m = re.search(r'^\s*Foes named:\s*(.+)$', text[i:i + 2000], re.M)
+    return [n.strip() for n in m.group(1).split(';') if n.strip()] if m else None
+
+
 def parse_rows(text, fight_id):
     """The FIGHT block's Rows, from the chapter file."""
     i = text.index('## FIGHT %s' % fight_id)
@@ -54,7 +61,7 @@ def parse_rows(text, fight_id):
 
 
 class Fight(object):
-    def __init__(self, heroes, rows, first=False, fewer=False, bearer=None, foes=None, fourth=True, oil=False, foe_first=False, flicker=False, stats=None, words=False, lit_squares=''):
+    def __init__(self, heroes, rows, first=False, fewer=False, bearer=None, foes=None, fourth=True, oil=False, foe_first=False, flicker=False, stats=None, words=False, lit_squares='', owed=None):
         self.rows = rows
         self.b = board_mod.Board(len(rows[0]), len(rows))
         self.lamp = next(((x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == 'L'), None)   # NL 0.4.0: the cellar has no great lamp
@@ -85,10 +92,12 @@ class Fight(object):
             x, y = spots[i]
             self.b.place(h['Name'], x, y, Side='party', Name=h['Name'], Hp=max(0, h['Hp']), Max=h['MaxHp'], Ac=kit['Ac'],
                          Attack=kit['Attack'], Hero=h, Dex=rules.mod(h['Abilities']['DEX']))
-        names = list(foes) if foes else list(OWED[:3])
+        cast = (list(owed) + list(OWED[len(owed):]))[:4] if owed else list(OWED)   # BAD 2: the weir's own dead; same count, same numbers
+        self.fourth_name = cast[3]
+        names = list(foes) if foes else cast[:3]
         if fewer and not foes:
-            names.remove('the woman in the wedding dress')
-            self.log.append('The woman in the wedding dress stands apart, puzzled, and does not join the fight.')
+            names.remove(cast[1])
+            self.log.append('%s stands apart, puzzled, and does not join the fight.' % (cast[1][0].upper() + cast[1][1:]))
         for n, (x, y) in zip(names, es):
             self.b.place(n, x, y, Side='foe', Name=n, Hp=self.stats['Hp'], Max=self.stats['Hp'], Ac=self.stats['Ac'], Owed=self.stats.get('Owed', True), Dex=self.stats['Dex'])
         self.fourth_waiting = bool(fourth) and not foes        # K10: no fourth on the green if his watch was kept or he was fought
@@ -194,7 +203,7 @@ class Fight(object):
                [(6, y) for y in range(7) if self.walkable(6, y) and not self.b.at(6, y)]
         if free:
             x, y = free[0]
-            n = OWED[3]
+            n = getattr(self, 'fourth_name', OWED[3])
             self.b.place(n, x, y, Side='foe', Name=n, Hp=FOE['Hp'], Max=FOE['Hp'], Ac=FOE['Ac'], Owed=True, Dex=0)
             self.order.append(n)
             self.log.append('Out of the dark, a fourth: it was waiting for the lamp to stay out.')

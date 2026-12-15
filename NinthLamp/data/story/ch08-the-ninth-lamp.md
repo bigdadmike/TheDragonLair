@@ -114,7 +114,7 @@ Replies:
 
 ### Scene 9: The Price Of The Seal
 
-The Seal is cold and heavy and has a crown cut into its face, upside down. When {hero:lighter} touches it, every promise that hero ever made comes up in them at once, small and large, kept and broken. To take the Seal, one of them must go. Not a broken one. A kept one. The kind that was the reason for everything after it. The game shows you which: it is the promise in this hero's thread, the one they made before they ever lit a lamp.
+The Seal is cold and heavy and has a crown cut into its face, upside down. When {hero:lighter} touches it, every promise that hero ever made comes up in them at once, small and large, kept and broken. To take the Seal, one of them must go. Not a broken one. A kept one. The kind that was the reason for everything after it. You know which before anyone says it: the promise in this hero's thread, the one they made before they ever lit a lamp.
 
 Replies:
 
@@ -134,7 +134,7 @@ Replies:
 
 ### Scene 11: Those Who Stayed
 
-(With FLAG host-stood-down) Not all of them go. By morning about a third of the Host is still on the field, in ranks, facing west, weapons in hand. They laid nothing down. Some of the owed have learned to like the work, and the king pays them. You camp on the mound under the great lamp, in its light, and do not sleep well.
+(With FLAG host-stood-down) Not all of them go. By morning about a third of the Host is still on the field, in ranks, facing west, weapons in hand. They laid nothing down. Some of the owed have learned to like the work, and the king pays them. You camp on the mound under the great lamp and do not sleep well.
 (With FLAG seal-left) The whole Host is still on the field in the morning, in ranks, facing west. Captain Roderick Amory sits by a cold fire watching them. "When he calls," he says, "I will have to go with them. I am sorry." You camp on the mound and do not sleep at all.
 
 Replies:

@@ -11,7 +11,7 @@ From Kelpmouth a cart-track climbs into the hills behind the coast, away from th
 Replies:
 
 - Look at the bowls.  
-  Leads to: Check: Insight, DC 12. Success: these are left by people asking for something back. Each thing is a receipt. Then Scene 2.
+  Leads to: Check: Insight, DC 12. Success: these are left by people asking for something back. Each thing is a receipt. Failure: it looks like rubbish left on a step, and you step round it. Then Scene 2.
 - Leave something in a bowl.  
   Leads to: Do: TAKE any-item 1; JOURNAL-LINE "We left something at a shrine on the hill road." Then Scene 2.
 - Keep walking. The dark is close up here.  
@@ -126,7 +126,8 @@ Replies:
 
 ### Scene 11: The Minute
 
-In the morning Mother Eluned opens the House to the queue again. The fisherwoman from Kelpmouth goes in first. You see her stand at a shelf with her hands at her sides while Mother Eluned holds a small thing out to her: a knife for gutting fish, worn smooth. She does not take it. She looks at it for exactly one minute, and her face does something you will remember. Then she thanks Mother Eluned, and walks out past you, and down the hill road toward the sea.
+(Without FLAG minute-lost) In the morning Mother Eluned opens the House to the queue again. The fisherwoman from Kelpmouth goes in first. You see her stand at a shelf with her hands at her sides while Mother Eluned holds a small thing out to her: a knife for gutting fish, worn smooth. She does not take it. She looks at it for exactly one minute, and her face does something you will remember. Then she thanks Mother Eluned, and walks out past you, and down the hill road toward the sea.
+(With FLAG minute-lost) In the morning Mother Eluned opens the House to the queue again. The fisherwoman from Kelpmouth goes in first, and comes out again almost at once. The shelf where her husband was kept is bare: a walker carried him out past you last night, through the queue and away, and nobody saw where. She does not cry. She stands in the doorway a while with her hands at her sides. Then she starts down the hill road toward the sea.
 
 Replies:
 

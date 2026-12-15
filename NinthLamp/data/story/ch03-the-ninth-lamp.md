@@ -104,7 +104,7 @@ Replies:
 - "No."  
   Leads to: "Then I am sorry for you," she says, and means it. Then Scene 9.
 - "I will think about it."  
-  Leads to: Do: FLAG iverson-offer-open. She says, "Do. It does not go away." Then Scene 9.
+  Leads to: "Do," she says. "It does not go away." Do: FLAG iverson-offer-open. Then Scene 9.
 - "Who did you lose?"  
   Leads to: Check: Insight, DC 14. Success: she tells you, a daughter, two winters ago, and then she stops and asks you to leave. Do: JOURNAL-LINE "Judith Iverson lost a daughter two winters ago. She looks at an empty place on the bench." Failure: she asks you to leave. Then Scene 9.
 

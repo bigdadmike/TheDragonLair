@@ -714,6 +714,36 @@ class View(object):
                 self._rooms[name] = None
         return self._rooms[name]
 
+    def room_glow(self, name):
+        """Dexter NL-149: a lit window keeps its light in the dark. The picture's own lamp-warm pixels (candles in windows, the mill's
+        window), on a clear surface at the screen's zoom, laid back over the picture after the dark squares are shaded."""
+        if not name:
+            return None
+        if not hasattr(self, '_glows'):
+            self._glows = {}
+        if name not in self._glows:
+            self._glows[name] = None
+            try:
+                raw = pygame.image.load(os.path.join(HERE, '..', 'data', 'story', name)).convert()
+                g = pygame.Surface(raw.get_size(), pygame.SRCALPHA)
+                n = 0
+                W_, H_ = raw.get_size()
+                warm = set()
+                for y in range(H_):
+                    for x in range(W_):
+                        r, gg, b, _ = raw.get_at((x, y))
+                        if r >= 190 and 110 <= gg <= 245 and b <= 150 and r - b >= 90:
+                            warm.add((x, y))
+                for (x, y) in warm:                                    # a lone warm pixel is a door latch, not a light: keep only groups
+                    if any((x + dx, y + dy) in warm for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                        r, gg, b, _ = raw.get_at((x, y))
+                        g.set_at((x, y), (r, gg, b, 255)); n += 1
+                if n:
+                    self._glows[name] = pygame.transform.scale(g, (raw.get_width() * Z, raw.get_height() * Z))
+            except Exception:
+                self._glows[name] = None
+        return self._glows[name]
+
     def board_picture(self, name):
         """A painted fight board from data/story at its own size (7 squares of 76). None if it cannot be read: then tiles."""
         self._board_name = name                                    # ART-02: the board's own painted lights are named beside it
@@ -1095,6 +1125,9 @@ class View(object):
                     scr.blit(shade, (sx * TS, sy * TS))
                 if kind in ('water', 'ford') and (x, y) in lit:      # ART-08: the water moves where you can see it
                     self.glints(sx * TS, sy * TS, TS, Z, (w.map_id, x, y))
+        glow = self.room_glow(w.m().get('Picture')) if pic else None
+        if glow:                                                     # Dexter NL-149: lit windows stay lit in the dark
+            scr.blit(glow, (-cx * TS, -cy * TS))
         # the great lamps: one iron post and glass head over the 2x2 'L' (the Legend's L), a flame when lit
         for n, l in enumerate(w.m().get('Lamps', [])):            # ART-04: the great lamp's sprite over its 2x2 'L', its light laid by the frame
             if l.get('Sprite') is False:                            # Dexter NL-119: a light with no post (the Arrears, the Patience, inside the oldest lamp)

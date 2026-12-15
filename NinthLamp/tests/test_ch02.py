@@ -73,7 +73,8 @@ def walk_on(w, out):
 
 class ChapterTwo(unittest.TestCase):
     def test_chapter_one_hands_on_to_two(self):
-        self.assertEqual(world.World(seed=3).next_chapter_id(), 'ch02')
+        self.assertEqual(world.World(seed=3).next_chapter_id(), 'in01')            # NL-123: the miller's night comes between
+        self.assertEqual(world.World(chapter='in01', seed=3).next_chapter_id(), 'ch02')
 
     def test_two_plays_to_its_end_waiting_out_the_weir(self):
         w = world.World(chapter='ch02', seed=4)
@@ -96,7 +97,10 @@ class ChapterTwo(unittest.TestCase):
         w1.flags += ['river-road-lead', 'ninth-lit']
         w1.items.append('hand-lamp')
         w1.over = True
-        w2 = w1.next_chapter()
+        wi = w1.next_chapter()
+        self.assertEqual(wi.chapter, 'in01')                                     # NL-123: interlude 1 first
+        wi.over = True
+        w2 = wi.next_chapter()
         self.assertEqual(w2.chapter, 'ch02')
         self.assertIs(w2.party, w1.party)
         self.assertIs(w2.journal, w1.journal)

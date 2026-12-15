@@ -397,7 +397,7 @@
     "####,,,,,,,,,,,,,,,#####"
    ],
    "Exit": "edge",
-   "_about": "NL-119 (Dexter 12-14): chapter 12, scenes 2 to 12. The grey slope down from the sixth door, the shelves on both sides going down farther than the eye does, the crew's own shelf at the height of a hand, the king's chair of ledgers and four chairs, and at the bottom the round of dark glass overhead: the oldest lamp from below. The stair at the east wall is there only in the morning.",
+   "_about": "NL-119 (Dexter 12-14): chapter 12, scenes 2 to 12. The grey slope down from the sixth door, the shelves on both sides going down farther than the eye does, the crew's own shelf at the height of a hand, the king's chair of daybooks and four chairs, and at the bottom the round of dark glass overhead: the oldest lamp from below. The stair at the east wall is there only in the morning.",
    "EdgeNote": "Somebody's shelf. Nothing here is yours to take.",
    "Lamps": [
     {
@@ -430,7 +430,7 @@
     },
     {
      "Id": "chair",
-     "Name": "the chair of ledgers",
+     "Name": "the chair of daybooks",
      "Area": [
       [
        11,

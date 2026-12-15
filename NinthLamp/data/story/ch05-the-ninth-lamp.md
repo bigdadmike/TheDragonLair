@@ -132,7 +132,7 @@ Replies:
 
 ### Scene 11: Morning In Sevengates
 
-The sun comes up on Sevengates and the gate board says, in fresh chalk, that the living outnumber the dead by more than they did yesterday. Not by much. Enough. Ferrand is gone: his house is shut and his empty chair has gone with him. The council meets in an hour and votes, unanimously and very loudly, that there will be no census. In the street below, a clerk is wiping his slate clean, slowly, as if he is not sure he is allowed to.
+The sun comes up on Sevengates and the gate board says, in fresh chalk, that the living outnumber the dead by more than the great book said they would last night. Not by much. Enough. Ferrand is gone: his house is shut and his empty chair has gone with him. The council meets in an hour and votes, unanimously and very loudly, that there will be no census. In the street below, a clerk is wiping his slate clean, slowly, as if he is not sure he is allowed to.
 
 Replies:
 

@@ -1,6 +1,6 @@
 # The Ninth Lamp: Chapter 12, Into the Arrears (level 11 to 12)
 
-Twelve scenes in three parts, Scribe shape. DRAFT ON PROPOSALS: written 12-14 on my own answers to the five questions of story\OUTLINE-ch12-ch13_for-ruling.md, which Gandor has not ruled yet. Every place a proposal carries weight is listed in Notes for Gandor. Family table: the king is never cruel and never a fool; nobody is hurt on the page; the one person on a shelf walks home.
+Twelve scenes in three parts, Scribe shape. Written 12-14 on my own answers to the five questions of story\OUTLINE-ch12-ch13_for-ruling.md. RULED since: Gandor said YES to all five (15:50), and K22 with its addenda rules this chapter's table. Every place a proposal carries weight is listed in Notes for Gandor. Family table: the king is never cruel and never a fool; nobody is hurt on the page; the one person on a shelf walks home.
 
 Reads: FLAGS key-not-taken, paid-above, promise-kept, shadow-taken, ysmay-with-us, ysmay-sleeps, offered-ysmay, struck-oswin, host-stood-down, captain-trusts, chandler4-cut-the-back; FACTS king-read-the-name / king-kept-it-sealed, king-asked-her / king-let-her-sleep (interlude 9). {hero:lighter} is the Key's holder; {hero:years} is the hero whose person was struck; {struck} draws the gap.
 Sets: promise-no-crown, promise-to-his-face, promise-nobody-whole (what chapter 13 holds the party to); name-bought / name-left; wife-walks / wife-left; lines-bought; guarded-his-house; ysmay-will-go; read-the-shape; told-him-kind / told-him-tired / told-him-nothing; king-at-the-fire.
@@ -47,7 +47,7 @@ Replies:
 
 ### Scene 4: The King
 
-He is standing when you reach him, in front of a chair made of ledgers, with his hands folded. He is not tall. He is dressed like a clerk who was once told he would be a king and has kept the coat. Where his name should be, when he bows and gives it, there is "---- ----", and he hears it too, and smiles as a man smiles at an old lameness.
+He is standing when you reach him, in front of a chair made of daybooks, with his hands folded. He is not tall. He is dressed like a clerk who was once told he would be a king and has kept the coat. Where his name should be, when he bows and gives it, there is "---- ----", and he hears it too, and smiles as a man smiles at an old lameness.
 "Lamplighters. At last. Sit. There are four chairs; I made them this morning." There are. "You will want things back. Everybody does. I must tell you how it is, because I have never cheated anyone and I am too old to begin. I do not sell. I have nothing to sell with; nothing here is mine. I keep. A thing may leave these shelves only if something is kept in its place, and the only coin the living have that the dead have not is a promise. So. A thing for a promise. I will hold you to it. That is all I know how to do."
 
 Replies:
@@ -104,11 +104,11 @@ Replies:
 Replies:
 
 - (Without FLAG promise-no-crown) "We promise: none of us will wear your crown."  
-  Leads to: Each of you takes one down. You read them to each other, there on the slope, and some of them are very small things. Do: UNBURN-CHOSEN 1; FLAG promise-no-crown; FLAG lines-bought. Then Scene 8.
+  Leads to: Each of you goes along your own shelf, looking for a line you gave by your own choice. Do: UNBURN-CHOSEN 1; FLAG promise-no-crown; FLAG lines-bought. Then Scene 8.
 - (Without FLAG promise-to-his-face) "We promise: when we learn your name, we say it to you before any lamp."  
-  Leads to: Each of you takes one down. You read them to each other, there on the slope, and some of them are very small things. Do: UNBURN-CHOSEN 1; FLAG promise-to-his-face; FLAG lines-bought. Then Scene 8.
+  Leads to: Each of you goes along your own shelf, looking for a line you gave by your own choice. Do: UNBURN-CHOSEN 1; FLAG promise-to-his-face; FLAG lines-bought. Then Scene 8.
 - (Without FLAG promise-nobody-whole) "We promise: nobody pays with all of themselves. Not for this."  
-  Leads to: Each of you takes one down. You read them to each other, there on the slope, and some of them are very small things. Do: UNBURN-CHOSEN 1; FLAG promise-nobody-whole; FLAG lines-bought. Then Scene 8.
+  Leads to: Each of you goes along your own shelf, looking for a line you gave by your own choice. Do: UNBURN-CHOSEN 1; FLAG promise-nobody-whole; FLAG lines-bought. Then Scene 8.
 - "They were spent on something. Let them stay spent."  
   Leads to: "That," says the king, "is the only answer I have ever respected, and I have never once been able to give it." Tags: HONEST. Then Scene 8.
 
@@ -131,7 +131,9 @@ Replies:
 
 ### Scene 9: Ysmay, With Her Years
 
-When it is quiet again, the dead stand in a line that goes up the slope and out of the door, and the king is at a small table at its head, giving each one back what was theirs and wishing them good evening. He does not look up for a long time. When he does, he says only, "You guarded my house," and you say it was never his, and he says, "No," as though he had been waiting three hundred years to be told.
+When it is quiet again, the dead stand in a line that goes up the slope and out of the door, and the king is at a small table at its head, giving each one back what was theirs and wishing them good evening. He does not look up for a long time.
+(With FLAG guarded-his-house) When he does, he says only, "You guarded my house," and you say it was never his, and he says, "No," as though he had been waiting three hundred years to be told.
+(Without FLAG guarded-his-house) Half the slope is down. Shelves lie on their faces in the grey, and the dead step over them carefully, the way you step over a sleeping dog. When he looks up he says only, "It will keep. It has kept worse." Then, quieter: "Some of those were yours. I shall pick them up myself. I know where everything goes."
 Sitting on the bottom step of a ladder, with her chin on her knees, is a girl of nineteen in a sea-captain's coat much too big for her. It is Ysmay. She has every one of her years back. She looks as if she would give them all for a cup of tea and somebody to be cross with her.
 (With FLAG ysmay-with-us) "Do not say it," she says. "I walked down beside you and watched you not say it the whole way."
 (With FLAG offered-ysmay) "You offered to carry it for me," she says. "Nobody had. I have been sitting here trying to work out what that is worth. More than this." She holds up a young hand and looks at it with dislike.
@@ -180,9 +182,10 @@ Replies:
 
 In what passes for morning there is a stair where there was not one: narrow, and steep, going up beside the glass into the foot of the oldest lamp. The king is at the bottom of it with his book.
 "Above, it lights only with a name. You know that. You do not have mine yet, but you have seen where it is, and that is more than I have. I will come up behind you. I shall not interfere. I never have."
-(With FLAG promise-no-crown) He reads from the book. "You have promised that none of you will wear the crown."
-(With FLAG promise-to-his-face) He reads from the book. "You have promised that when you learn my name, you will say it to me before any lamp."
-(With FLAG promise-nobody-whole) He reads from the book. "You have promised that nobody pays with all of themselves."
+He opens the book and reads, in the voice of a man reading a receipt aloud.
+(With FLAG promise-no-crown) "None of you will wear the crown."
+(With FLAG promise-to-his-face) "When you learn my name, you will say it to me before any lamp."
+(With FLAG promise-nobody-whole) "Nobody pays with all of themselves."
 He shuts it. "I do not know what I can do to you if you break one. I have never had to find out. I would be grateful not to."
 
 Replies:

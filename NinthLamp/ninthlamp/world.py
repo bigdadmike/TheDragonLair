@@ -208,12 +208,14 @@ class World(object):
 
     # ------------------------------------------------------------------ the light (K6 2.2)
     def lamp_lit(self, lamp):
+        if lamp.get('OutBy') and self.cond(lamp['OutBy']):           # Dexter 12-15 10:20: interlude 1's Ninth goes out in Scene 3 ("scene:in01:s03")
+            return False
         return bool(lamp.get('Lit')) or (lamp.get('LitBy') and self.cond(lamp['LitBy']))
 
     def lit_set(self, map_id=None):
         """Every lit tile on a map, as a set of (x, y)."""
         map_id = map_id or self.map_id
-        key = (map_id, tuple(sorted(self.flags)), 'hand-lamp' in self.items, self.x, self.y)
+        key = (map_id, tuple(sorted(self.flags)), 'hand-lamp' in self.items, self.x, self.y, len(self.played))   # a scene: condition is read from played
         if key in self._light_cache:
             return self._light_cache[key]
         m, (w, h) = self.m(map_id), self.size(map_id)
@@ -456,9 +458,18 @@ class World(object):
             return []
         if rng.randint(1, max(2, int(dk.get('SendsOneIn', 8)) - (2 if self.style == 'master' else 0))) != 1:    # NL 0.3.0: Master, the dark sends more often
             return []
+        if getattr(self, 'dark_since_scene', 0) >= 2:                  # Gandor 12-15 BAD 8: at most two dark lines between two scenes
+            return []
         self.since_send = 0
         self.sends += 1
-        return [DARK_SENDS[(self.sends - 1) % len(DARK_SENDS)]]          # NL-73: four ways, in turn, so a long walk does not repeat itself
+        self.dark_since_scene = getattr(self, 'dark_since_scene', 0) + 1
+        if getattr(self, 'dark_last', None) is not None and DARK_SENDS[self.dark_last].startswith('The dark sends'):
+            i = 2                                                       # never two "The dark sends one" back to back: the other family between
+        else:
+            self.dark_a = (getattr(self, 'dark_a', -1) + 1) % 3
+            i = (0, 1, 3)[self.dark_a]
+        self.dark_last = i
+        return [DARK_SENDS[i]]                                         # NL-73: the ways in turn, so a long walk does not repeat itself
 
     # ------------------------------------------------------------------ scenes
     def _fire_here(self, start=False, place=None):
@@ -504,6 +515,7 @@ class World(object):
             self.facing = to.get('Facing', self.facing)
             self._light_cache = {}
         out = []
+        self.dark_since_scene = 0                                      # BAD 8: the count of dark lines starts again at every scene
         if sid not in self.played:
             self.played.append(sid)
             out = self._effects(self.scenes[sid].get('OnOpen', []))          # NL 0.4.0: "Do:" under the narration, once
@@ -671,6 +683,7 @@ class World(object):
             fid = 'aldersford-green' if o['Fight'] == 'same' else o['Fight']
             rows = fight_mod.parse_rows(_load('%s-the-ninth-lamp.md' % self.chapter), fid)
             self.fight = fight_mod.Fight(self.party, rows, first='fight-first-turn' in self.flags, fewer=fewer,
+                                         owed=fight_mod.parse_foes(_load('%s-the-ninth-lamp.md' % self.chapter), fid),   # Gandor 12-15 BAD 2
                                          bearer=bearer if 'hand-lamp' in self.items else '', oil=oil,
                                          fourth=not ('watch-kept' in self.flags or 'watch-relieved' in self.flags or 'cellar-fought' in self.flags))
         self.scene['Stage'] = 'fight'
@@ -723,6 +736,20 @@ class World(object):
     def flags_value(self, key):
         return next((f.split('=', 1)[1] for f in self.flags if f.startswith(key + '=')), None)
 
+    TELLERS = {'gwilym': 'Gwilym', 'leofric': 'Leofric', 'viggo': 'Viggo', 'judith': 'Judith', 'ysmay': 'Ysmay', 'aldwin': 'Aldwin',
+               'ebba': 'Ebba', 'cuthbert': 'Cuthbert', 'oswin': 'Oswin', 'king': 'The king'}
+
+    def teller_name(self):
+        """The one person an interlude is told by (Dexter's map Player, with its Then), as the roll line names them."""
+        p = self.data.get('Player') or {}
+        look, name = p.get('Look'), p.get('Name')
+        for t in p.get('Then', []):
+            if self.cond(t.get('If')):
+                look, name = t['Look'], t.get('Name')
+        if look == 'oswin' and 'struck-oswin' in self.flags:
+            return 'The lamplighter'                                  # in08: on the OSWIN branch he cannot say his own name
+        return name or self.TELLERS.get(look, (look or 'You').capitalize())
+
     def best(self, skill):
         """The hero best at a skill, and the parts of the roll (5.2)."""
         if ' or ' in skill:                                      # K10: the game picks the better hero at either
@@ -733,6 +760,8 @@ class World(object):
             parts = lambda x: [(rules.mod(x['Abilities'][ab]), ab)] + ([(rules.proficiency(x['Level']), 'trained')] if ab in x.get('Saves', ()) else [])
             h = max(self.party, key=lambda x: sum(a for a, _ in parts(x)))
             return h, parts(h)
+        if skill == 'Luck' and self.data.get('Player'):          # NL-120/123 (Shakespeare 19:26 a): an interlude's plain roll is its teller's, not Galen's
+            return {'Name': self.teller_name()}, [(0, skill)]
         if skill not in rules.SKILLS:
             return self.party[0], [(0, skill)]
         h = max(self.party, key=lambda x: sum(a for a, _ in rules.skill_parts(x, skill)))
@@ -1251,7 +1280,8 @@ class World(object):
         # first, never a promise or a thread
 
     def thread_choices(self, holder):
-        return [l for l in self.journal.payable(holder['Name']) if l['Kind'] == 'thread' and not l.get('Marked')]   # NL-92 (K17 s3): a marked thread is passed by
+        return [dict(l, Text=re.sub(r'^(person|place|promise):\s*', '', l.get('Text', '')))          # Gandor 12-15 BAD 5: the window shows the thread, not its label
+                for l in self.journal.payable(holder['Name']) if l['Kind'] == 'thread' and not l.get('Marked')]   # NL-92 (K17 s3): a marked thread is passed by
 
     def choose_price(self, i):
         if not self.scene or self.scene.get('Stage') != 'choose':
@@ -1330,18 +1360,18 @@ class World(object):
             ch = self.thread_choices(holder)
             if not 0 <= i < len(ch):
                 return []
-            line = ch[i]
+            line = next((l for l in self.journal.lines if l['Id'] == ch[i]['Id']), ch[i])   # the window's copy is label-free; the journal's own line is the one paid
             if self.scene.pop('MarkThread', False):                 # NL-92 (K7 2, K17 s3): MARKED, not burned; nothing is struck
                 line['Marked'] = True
                 line['Text'] = '%s (marked: remembers everything %s did and not one thing %s said)' % (line['Text'], holder['Name'], holder['Name'])
-                out = ['The price, shown once: "%s"' % line['Text'], 'Nothing is struck. They will remember all of it but the voice.']
+                out = ['The price, shown once: "%s"' % re.sub(r'^(person|place|promise):\s*', '', line['Text']), 'Nothing is struck. They will remember all of it but the voice.']
                 self.life(holder['Name'], 'Took the Bell Without a Tongue. Somebody at home will not remember the sound of this voice.')   # NL-93
                 self.scene.pop('ChooseThread', None)
                 out += self._effects(self.scene.pop('AfterPrice', []))
                 self.scene['Stage'] = 'after'
                 self.scene['Said'] = self.scene.get('Said', []) + out
                 return out
-            out = ['The price, shown once: "%s"' % line['Text'], 'Then it is gone.']
+            out = ['The price, shown once: "%s"' % ch[i]['Text'], 'Then it is gone.']
             self.journal.pay(line['Id'])
             self.life(holder['Name'], 'Weighed an alderman on the Scale, and paid with the memory of a kindness.' if self.chapter == 'ch05' else   # K15 s6
                       'Weighed a stranger\'s debt on the Scale, and paid with the memory of a kindness.')
@@ -1405,7 +1435,7 @@ class World(object):
 
     CARRY_FLAGS = ('ninth-lit', 'river-road-lead', 'receiver-face')      # NL-43: what chapter 1 hands chapter 2 (the interlude's FACTs; K12 s4)
 
-    INTERLUDE_BEFORE = {'ch04': 'in02', 'ch05': 'in03', 'ch06': 'in04', 'ch07': 'in05', 'ch08': 'in06', 'ch09': 'in07', 'ch11': 'in08', 'ch12': 'in09'}   # NL-96: Ebba before 8, Cuthbert (Chandler 4) before 9             # NL-68 (K14 s1), NL-71 (K15 s0): Leofric's night; Viggo's company
+    INTERLUDE_BEFORE = {'ch02': 'in01', 'ch04': 'in02', 'ch05': 'in03', 'ch06': 'in04', 'ch07': 'in05', 'ch08': 'in06', 'ch09': 'in07', 'ch11': 'in08', 'ch12': 'in09'}   # NL-96: Ebba before 8, Cuthbert (Chandler 4) before 9             # NL-68 (K14 s1), NL-71 (K15 s0): Leofric's night; Viggo's company
 
     def next_chapter_id(self):
         """'ch02' after 'ch01', if that chapter's files are in the story folder (NL-43)."""
@@ -1454,12 +1484,24 @@ class World(object):
         if c:
             self.count_set(c[0], c[1] + owed, c[2], c[3])
 
+    def owed_text(self, owed):
+        """Gandor 20:58 (ruled the closing count by ending): only NAME AND DEATH pays the count; the fourth falls; the crown holds."""
+        if 'ending-named' in self.flags:
+            return 'OWED DEAD: paid.'
+        if 'ending-fourth' in self.flags or 'ending-fourth-ysmay' in self.flags:
+            return 'OWED DEAD {:,}, and falling.'.format(owed)
+        if 'ending-crowned' in self.flags:
+            return 'OWED DEAD {:,}, held.'.format(owed)
+        return 'OWED DEAD {:,}.'.format(owed)
+
     def count_line(self):
         c = self.count()
-        line = 'THE COUNT: LIVING {:,}. OWED DEAD {:,}. LAMPS STILL LIT {} of {}.'.format(*c) if c else ''
+        line = 'THE COUNT: LIVING {:,}. {} LAMPS STILL LIT {} of {}.'.format(c[0], self.owed_text(c[1]), c[2], c[3]) if c else ''
         n = self.reckoning()
+        if c and 'ending-relit' in self.flags:                       # Gandor 12-15 10:19 (BAD 11): every lamp is lit again; no Reckoning, no walk
+            return 'THE COUNT: LIVING {:,}. OWED DEAD {:,}. LAMPS STILL LIT {} of {}.'.format(c[0], c[1], c[3], c[3])
         if c and n is not None:                                      # NL-106 (K20 s5): the count gains a line
-            line = 'THE COUNT: LIVING {:,}. OWED DEAD {:,}.'.format(*c[:2])   # NL-116 (K20 addendum 1 and 3): once the walk begins, LAMPS STILL LIT is struck
+            line = 'THE COUNT: LIVING {:,}. {}'.format(c[0], self.owed_text(c[1]))   # NL-116 (K20 addendum 1 and 3): once the walk begins, LAMPS STILL LIT is struck
             if any(f in self.flags or any(x.startswith(f + '=') for x in self.flags) for f in ('king-named', 'crowned', 'walked-in')):
                 return line                                          # K23 addendum 3 (Gandor 17:14): where the dead have stood down, the last count has no Reckoning
             line += ' THE RECKONING. The dead walk west: %d great lamp%s from the sea.' % (n, '' if n == 1 else 's')
@@ -1482,7 +1524,14 @@ class World(object):
         return next((int(f[5:]) for f in self.flags if f.startswith('lean=')), 0)
 
     ITEM_SAY = {'ysmays-letter': 'You have Ysmay\'s letter.', 'the-toll-key': 'You have the Toll Key.',
-                'oswins-spare-wick': 'You have Oswin\'s spare wick.', 'the-crowns-shadow': 'You have the Crown\'s Shadow.'}   # NL-116: "the oswins spare wick" (Gandor)
+                'oswins-spare-wick': 'You have Oswin\'s spare wick.', 'the-crowns-shadow': 'You have the Crown\'s Shadow.',   # NL-116: "the oswins spare wick" (Gandor)
+                # Gandor 12-15 BADs 7 and 13: every item by its own name, capitals and apostrophes as the story writes them
+                'constance-note': 'You have Constance\'s note.', 'the-scale': 'You have the Scale.', 'the-seal': 'You have the Seal.',
+                'the-receivers-slate': 'You have the Receiver\'s slate.', 'the-bell-without-a-tongue': 'You have the Bell Without a Tongue.',
+                'the-counting-rod': 'You have the Counting Rod.', 'the-loose-folio': 'You have the loose folio.', 'the-reed-slate': 'You have the reed slate.',
+                'leofric-key': 'You have Leofric\'s key.', 'iverson-receipt': 'You have Iverson\'s receipt.', 'register-copy': 'You have the copy of the register.',
+                'hand-lamp': 'You have the hand-lamp.', 'lamp-oil': 'You have the lamp oil.', 'court-candles': 'You have the court candles.',
+                'grey-cord': 'You have the grey cord.', 'torn-page': 'You have the torn page.', 'dog': 'The dog comes with you.', 'lamp-house': 'The lamp house is yours.'}
 
     def _effects(self, dos):
         out = []
