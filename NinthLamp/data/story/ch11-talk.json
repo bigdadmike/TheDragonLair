@@ -1,0 +1,56 @@
+{
+ "_about": "chapter 11 talk, from the scribe file's TALK section (Shakespeare); Gandor K21, NL-112. Nobody stands on the map yet: the chapter is told in scenes.",
+ "People": {
+  "oswin": {
+   "Where": "Wickmere Cross",
+   "Look": "Oswin",
+   "Words": {
+    "NAME": [
+     null
+    ],
+    "JOB": [
+     null
+    ],
+    "LAMP": [
+     null
+    ],
+    "WIFE": [
+     null
+    ],
+    "DOOR": [
+     null
+    ],
+    "WEATHER": [
+     null
+    ],
+    "BYE": [
+     null
+    ],
+    "UNKNOWN": [
+     null
+    ]
+   }
+  },
+  "captain": {
+   "Where": "Wickmere Cross",
+   "Look": "Captain Brassey",
+   "Words": {
+    "NAME": [
+     null
+    ],
+    "JOB": [
+     null
+    ],
+    "TOWNS": [
+     null
+    ],
+    "BYE": [
+     null
+    ],
+    "UNKNOWN": [
+     "Ask me that at dawn."
+    ]
+   }
+  }
+ }
+}

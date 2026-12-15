@@ -445,6 +445,9 @@ class Fight(object):
             out.append('The lamp is lit: what the dark counted in this fight is forgiven.')
             self.tally.points = 0
         owed = self.tally.lines_owed()
+        cap = getattr(self, 'DARK_CAP', None)                              # NL-110 (Gandor K19 addendum 2): in the square the dark takes three lines at most
+        if cap is not None:
+            owed = min(owed, cap)
         if owed:
             taken = journal.dark_takes(owed)
             out.append('The dark counted %d. It took %d line%s from the journal, and nobody saw it go.' % (self.tally.points, taken, '' if taken == 1 else 's'))
@@ -689,6 +692,137 @@ class DefendFight(Fight):
 # ---------------------------------------------------------------------- NL-80 (Gandor K16 s4): the deck of the Patience, chapter 6
 DROWNED = {'Hp': 36, 'Ac': 12, 'Atk': 5, 'Dmg': (1, 8, 3), 'Attacks': 1, 'Speed': 5, 'Dex': 0, 'Owed': True}   # K16 s4; Gandor 12:20 HP 22; NL-99 (Extra Attack, cantrips) 12:36: HP 36 (board bot: 22 at 2 %, 34 at 17.5 %, 40 at 37 %)
 SAILORS = ('a drowned sailor', 'a second drowned sailor', 'a third drowned sailor', 'a fourth drowned sailor')
+
+
+RING_DEAD = {'Hp': 20, 'Ac': 14, 'Atk': 7, 'Dmg': (1, 10, 4), 'Attacks': 1, 'Speed': 5, 'Dex': 0, 'Owed': True}   # Gandor K21 s3
+
+
+class EighthFight(DefendFight):
+    """NL-112 (Gandor K21 s3; his class Eighth in research/gandor_nl_ch11_board.py, lifted): chapter 11's DEFEND fight at the Eighth.
+    Eight rounds, dusk to dawn. SIX of the ring's dead stand at the edges at dusk (EIGHT if the party stopped at Aldersford), TWO more
+    come every round. The dead walk into the light; at the end of every round the lamp is lit, those in its light remember and leave.
+    The ring closes on the lamp at the end of rounds 2 and 6 (d20 + half its dead standing, against the best hero next to the lamp,
+    Athletics; nobody next to it: closed) and at the end of round 4 ALWAYS. Closed, the lamp is dark and CANNOT be torn open. A hero
+    next to it says "Let me." (an action, and one memory of theirs, chosen after the fight): lit at once. If nobody does, Oswin pays
+    at the end of the next round and it is lit. over: 'dawn-lit' | 'lost'. hero_paid: who said "Let me."; paid: how often Oswin did."""
+    CLOSES, MIDNIGHT = (2, 4, 6), 4
+
+    def __init__(self, heroes, rows, extra=0, bearer=None, late=2):
+        self.edges = [(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == 'E']
+        self.extra, self.late = extra, late
+        self.paid, self.wraps, self.hero_paid = 0, 0, []
+        self.wrapped_at = None
+        DefendFight.__init__(self, heroes, [r.replace('E', '.') for r in rows] + ['.' * len(rows[0])], bearer=bearer, clerks=(0,))
+        self.log = [l.replace('THE LAMP OVER THE THIRD GATE. Keep it lit until dawn: eight rounds.', 'THE EIGHTH. Keep it lit until dawn: eight rounds. The ring is coming in from every side.') for l in self.log]
+
+    def round_line(self):
+        return 'Round %d of %d. The Eighth is %s.' % (self.round, self.ROUNDS, 'LIT' if self.lamp_lit else 'DARK: the ring has closed on it')
+
+    def _arrive(self, name, stats, kind):
+        spots = [p for p in self.edges if not self.b.at(*p)]
+        x, y = rng.choice(spots) if spots else self._free_near(rng.choice(self.edges))
+        self.b.place(name, x, y, Side='foe', Name=name, Hp=stats['Hp'], Max=stats['Hp'], Ac=stats['Ac'], Owed=True, Dex=0, Kind='dead', Came=self.round)
+        self.order.append(name)
+
+    def _wave(self):
+        n = (6 + self.extra) if self.round == 1 else self.late
+        for _ in range(n):
+            self.n_dead += 1
+            self._arrive('ring dead %d' % self.n_dead, RING_DEAD, 'dead')
+        self.log.append(('At dusk the ring stands up: %d of them, at the edge of the light.' % n) if self.round == 1 else
+                        ('%s more of the ring come in from the edges.' % {1: 'One', 2: 'Two', 3: 'Three'}.get(n, str(n))))
+
+    def _remember(self):
+        gone = [k for k in self.standing('foe') if self.lit(self.tok(k)['X'], self.tok(k)['Y'])]   # standing in light (Gandor's Eighth, as measured)
+        for k in gone:
+            self.tok(k)['Down'] = True
+            self.tok(k)['Left'] = True
+        if gone:
+            self.left += len(gone)
+            self.log.append(('One of the ring stands' if len(gone) == 1 else '%d of the ring stand' % len(gone)) + ' in the light a moment, remember%s something, and walk%s away east.' % (('s', 's') if len(gone) == 1 else ('', '')))
+
+    def _relit(self):
+        self.wrapped, self.lamp_lit, self.wrapped_at = False, True, None
+        self._light_cache = {}
+
+    def _round_end(self):
+        if self.lamp_lit:
+            self._remember()                                   # chapter 5's rule: the dead in a lit lamp's light remember and leave
+        if self.wrapped and self.wrapped_at is not None and self.wrapped_at < self.round:
+            self.paid += 1                                     # nobody said "Let me.": Oswin pays
+            self._relit()
+            self.log.append('OSWIN PAYS. He says the words, and the Eighth takes something of his own, and burns. He does not say what.')
+            self._remember()
+        if not self.wrapped and self.round in self.CLOSES and self.round < self.ROUNDS:
+            who, plus = self._defender()
+            n = len(self.standing('foe')) // 2
+            if self.round == self.MIDNIGHT:
+                ok = True
+                self.log.append('MIDNIGHT. The ring closes on the Eighth, all of it, and no hand could have held it back.')
+            elif who is None:
+                ok = True
+                self.log.append('[ROLL] The ring closes on the Eighth. Nobody is near enough to hold it back.')
+            else:
+                r, d = rng.randint(1, 20), rules.d20()
+                ok = r + n > d + plus
+                self.log.append('[ROLL] The ring closes on the lamp: d20 %d %+d (half its dead standing) = %d, against %s (Athletics): d20 %d %+d = %d. %s' % (
+                    r, n, r + n, self.tok(who)['Name'], d, plus, d + plus, 'CLOSED' if ok else 'HELD BACK'))
+            if ok:
+                self.wrapped, self.lamp_lit, self.wrapped_at = True, False, self.round
+                self._light_cache = {}
+                self.wraps += 1
+                self.log.append('THE EIGHTH IS DARK. It is not cloth and cannot be torn away. Oswin begins the words: he is about to pay. '
+                                'A hero next to the lamp can say "Let me." and pay instead: one memory.')
+        if self.round >= self.ROUNDS:
+            if self.wrapped:
+                self.paid += 1
+                self._relit()
+                self.log.append('OSWIN PAYS. He says the words, and the Eighth takes something of his own, and burns. He does not say what.')
+            self.over = 'dawn-lit'
+
+    def can_light(self):
+        """ "Let me.": a hero next to the closed lamp, with an action."""
+        return DefendFight.can_light(self)
+
+    def light(self):
+        if not self.can_light():
+            return []
+        t = self.tok(self.current())
+        self.acted = True
+        self.hero_paid.append(t['Name'])
+        self._relit()
+        self.log.append('"Let me." %s puts a hand on the cold glass before the old man can finish. The Eighth takes it, and burns.' % t['Name'])
+        self._remember()
+        self._advance()
+        return self._drain()
+
+    def _foe_turn(self, k):
+        e = self.tok(k)
+        targets = self.standing('party')
+        if not targets:
+            return
+        B = board_mod.Board
+        near = min(targets, key=lambda h: B.distance((e['X'], e['Y']), (self.tok(h)['X'], self.tok(h)['Y'])))
+        h = self.tok(near)
+        goal, left = (h['X'], h['Y']), RING_DEAD['Speed']
+        while B.distance((e['X'], e['Y']), goal) > 1 and left > 0:
+            best = None
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    nx, ny = e['X'] + dx, e['Y'] + dy
+                    if (dx or dy) and self.walkable(nx, ny) and not self.b.at(nx, ny):
+                        d = B.distance((nx, ny), goal)
+                        if best is None or d < best[0]:
+                            best = (d, nx, ny)
+            if best is None or best[0] >= B.distance((e['X'], e['Y']), goal):
+                break
+            left -= self.cost(best[1], best[2])
+            e['X'], e['Y'] = best[1], best[2]
+        if B.distance((e['X'], e['Y']), goal) <= 1:
+            adv = 1 if lamps.foe_advantage(e, self.lit(e['X'], e['Y'])) else 0
+            self.log += self._swing(e['Name'].capitalize(), 'cold hands', h, [(RING_DEAD['Atk'], 'attack')] + ([(1, 'master setting')] if rules.STYLE == 'master' else []),
+                                    RING_DEAD['Dmg'], adv=adv)
+            self._check_end()
 
 
 class DeckFight(Fight):
@@ -1171,6 +1305,7 @@ class CroftFight(Fight):
 
 # ---------------------------------------------------------------------- NL-105 (Gandor K19 s5): the square of the oldest lamp, chapter 9
 class SquareFight(Fight):
+    DARK_CAP = 3            # NL-110 (Gandor K19 addendum 2, 12-14): measured 6.2 lines a fight (most 8); three at most
     """K19 s5: the first-lamp square. Four soldiers of the Host at the start; then TWO at round 2 (one from each side street), ONE at round 3 and
     ONE at round 4 (K19 addendum 1, ruled from the board: research\\sim_nl_ch09_board_out.txt). The oldest lamp is dark and CANNOT be lit (put out, not wrapped): the hand-lamp's light only, the dark tally runs
     all fight. WIN: the end of round 6 with anyone standing ('stood': Ysmay lowers her hand), or every soldier down once the last have come

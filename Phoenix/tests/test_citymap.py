@@ -27,13 +27,14 @@ class CityMap(unittest.TestCase):
 
     def test_every_district_has_a_plate_inside_the_picture_and_none_overlap(self):
         c = C.new_city(seed=7)
-        hits = citymap.draw(self.scr, self.rect, c, 0.0)
-        self.assertEqual(sorted(n for _, n in hits), sorted(d['Id'] for d in c['data']['Districts']))
-        box = pygame.Rect(self.rect)
-        for i, (r, n) in enumerate(hits):
-            self.assertTrue(box.contains(r), n)
-            for r2, n2 in hits[i + 1:]:
-                self.assertFalse(r.colliderect(r2), (n, n2))
+        for rect in (self.rect, (10, 158, 754, 366), (10, 158, 754, 300)):       # full width, and beside the city screen's side panel
+            hits = citymap.draw(self.scr, rect, c, 0.0)
+            self.assertEqual(sorted(n for _, n in hits), sorted(d['Id'] for d in c['data']['Districts']))
+            box = pygame.Rect(rect)
+            for i, (r, n) in enumerate(hits):
+                self.assertTrue(box.contains(r), (rect, n))
+                for r2, n2 in hits[i + 1:]:
+                    self.assertFalse(r.colliderect(r2), (rect, n, n2))
 
     def test_a_click_is_a_walk_the_engine_offers(self):
         c = C.new_city(seed=7)

@@ -193,11 +193,11 @@ class Play(unittest.TestCase):
     def test_people_remember(self):
         c = C(); p = D['People'][0]; c['at'] = p['At']; said = D['Lines']['Remember'][p['Id']]
         out = city.act(c, 'talk %s' % p['Id']); self.assertIn(p['First'], out[0])
-        out = city.act(c, 'talk %s' % p['Id']); self.assertEqual(out[0], '%s: "%s"' % (p['Name'], said['default']))   # the second time: they know you
-        out = city.act(c, 'talk %s' % p['Id']); self.assertIn(p['First'], out[0])          # brought back once, not every time
+        for _ in range(3):                                                                  # Doc RIFT-09: once they know you, they keep knowing you
+            self.assertEqual(city.act(c, 'talk %s' % p['Id'])[0], '%s: "%s"' % (p['Name'], said['default']))
         city.remember(c, p['Id'], 'You carried her brother home.')
-        out = city.act(c, 'talk %s' % p['Id']); self.assertIn('carried her brother', out[0])
-        out = city.act(c, 'talk %s' % p['Id']); self.assertIn(p['First'], out[0])
+        out = city.act(c, 'talk %s' % p['Id']); self.assertIn('carried her brother', out[0])   # what you did: said once
+        self.assertEqual(city.act(c, 'talk %s' % p['Id'])[0], '%s: "%s"' % (p['Name'], said['default']))
 
     def test_everyone_who_saw_a_choice_remembers_it_in_their_own_words(self):
         said = D['Lines']['Remember']
@@ -252,14 +252,14 @@ class Tables(unittest.TestCase):
     """Gandor's RIFT_elysium-drift_tables_v1."""
     def test_pay(self):
         c = C(3); j = dict(city.board(c)[0], hit=None, major=False, who='Zion', kind='street')
-        self.assertEqual(j['pay'] % 50, 0)
+        self.assertEqual(j['pay'] % 40, 0)
         j['pay'] = 300
         for res, want in (('Full', 300), ('Half', 225), ('Fewer', 75)):
             c['credits'] = 0; city.settle(c, j, res); self.assertEqual(c['credits'], want)
         c['credits'] = 0; city.settle(c, dict(j, major=True), 'Full'); self.assertEqual(c['credits'], 375)
         c['credits'] = 0; city.settle(c, dict(j, major=True), 'Half'); self.assertEqual(c['credits'], 225)
         for d in range(4, 40):
-            for x in city.board(c, d): self.assertEqual(x['pay'], 50 * (5 + x['major']))    # level 6: rank 5, a major one rank 6 (addendum 2: 50 a rank)
+            for x in city.board(c, d): self.assertEqual(x['pay'], 40 * (5 + x['major']))    # level 6: rank 5, a major one rank 6 (addendum 3: 40 a rank)
 
     def test_upkeep(self):
         c = C(); c['credits'] = 100
@@ -270,6 +270,14 @@ class Tables(unittest.TestCase):
         city.act(c, 'sleep'); self.assertEqual(c['credits'], 80)                          # Gandor 14:55: at Trusted a safe house halves it
         c['standing']['Resistance'] = 6
         city.act(c, 'sleep'); self.assertEqual(c['credits'], 80)                          # waived at Sworn
+
+    def test_a_full_for_the_resistance_sets_the_abyss_back_once_in_four_days(self):
+        c = C(3); j = dict(city.board(c)[0], who='Resistance', hit=None, kind='street', major=False)
+        city.settle(c, j, 'Half'); self.assertEqual(c['clocks']['project-abyss'], 2)
+        city.settle(c, j, 'Full'); self.assertEqual(c['clocks']['project-abyss'], 1)
+        city.settle(c, j, 'Full'); self.assertEqual(c['clocks']['project-abyss'], 1)        # one segment at most in any four days
+        city.settle(c, dict(j, who='Zion', hit='GridCorp'), 'Full'); self.assertEqual(c['clocks']['project-abyss'], 1)
+        c['day'] += 4; city.settle(c, dict(j, who='Zion', hit='GridCorp'), 'Half'); self.assertEqual(c['clocks']['project-abyss'], 0)
 
     def test_only_a_loud_job_passes_minus_five(self):
         c = C(3); j = dict(city.board(c)[0], who='Zion', hit='Syndicate', kind='street', at='the-outer-districts'); c['standing']['Syndicate'] = -5
@@ -285,7 +293,9 @@ class Tables(unittest.TestCase):
         for seed in range(300):
             c = C(seed); c['night_at'] = 'the-underveil'; c['at'] = D['Fixer']['At']; ev = city.street_trouble(c)
             n += bool(ev); self.assertTrue(ev is None or ev['at'] == 'the-underveil')
-        self.assertAlmostEqual(n / 300, 0.20, delta=0.06)
+        self.assertAlmostEqual(n / 300, 0.40, delta=0.07)                                   # addendum 4: doubled on the night after a job
+        n = sum(bool(city.street_trouble(dict(C(s), night_at='the-upper-spires'))) for s in range(300)); self.assertAlmostEqual(n / 300, 0.10, delta=0.05)   # never under 10 %
+        n = sum(bool(city.street_trouble(dict(C(s), night_at=D['Fixer']['At']))) for s in range(100)); self.assertEqual(n, 0)   # the bar stays safe
 
     def test_a_side_quests_minus_one_stops_at_minus_five(self):
         c = C(); f = D['Factions'][0]; c['standing'][f] = -5

@@ -236,8 +236,8 @@ _LEVELS = None
 def sheet(key, level=3):
     """An iconic's sheet at a level. Level 3 is ICONICS above; 4 to 10 are Gandor's, from the book's class tables
     (data/iconics_levels.json, made by research/gandor_iconics_by_level.py; his level 3 equals ICONICS field for field).
-    NOTE: Fight below still plays the level-3 numbers draw for draw (its measured fights stand on that): a sheet's
-    "attacks": 2 and its bigger dice are not used by Fight yet."""
+    Fight below plays levels 3 to 5 with the level-3 numbers draw for draw (the prelude's measured fights stand on that);
+    from level 6 it reads the sheet row (RIFT-07)."""
     global _LEVELS
     if level == 3: return ICONICS[key]
     if _LEVELS is None:
@@ -261,6 +261,16 @@ def new_character(key, level=3):
     return c
 
 def new_crew(keys=ORDER, level=3): return [new_character(k, level) for k in keys]
+
+def resheet(crew, level):
+    """Gandor 15:34: the crew is re-sheeted to its row for this level (day 1 of act 1: level 6). Keeps what a character has
+    LIVED: Strain, mutations, what is overdrawn; pools and hit points are full on the new sheet. Returns the new crew."""
+    out = []
+    for c in crew:
+        n = new_character(c["key"], level)
+        for k in ("strain", "mutations", "overdrawn"): n[k] = c.get(k, 0)
+        out.append(n)
+    return out
 
 def skill_bonus(ch, skill):
     """A skill the sheet lists; otherwise the ability modifier (no proficiency)."""
@@ -289,7 +299,8 @@ class Fight:
         self.crew, self.foes, self.hazard = crew, [dict(f) for f in foes], hazard
         self.dice = dice or Dice(); self.rnd = 0; self.downs = 0; self.log = []; self.over = None
     def _crew_turn(self, p):
-        D, foes = self.dice, self.foes
+        if p.get("level", 3) >= 6: return self._crew_turn_sheet(p)     # Gandor 15:34: from level 6 the fight reads the sheet row
+        D, foes = self.dice, self.foes                                 # levels 3 to 5: exactly as shipped, draw for draw
         live = [f for f in foes if f["hp"] > 0]
         if not live: return
         t = min(live, key=lambda f: f["hp"]); a = p["attack"]
@@ -324,6 +335,51 @@ class Fight:
                 t = min(live, key=lambda f: f["hp"]); h, c = _atk(D, a["drone"]["bonus"], t["ac"])
                 if h:
                     dm = _dd(D, 2 if c else 1, 6) + 2; t["hp"] -= dm; self.log.append("%s's drone hits %s for %d" % (p["name"], t["n"], dm))
+    def _crew_turn_sheet(self, p):
+        """A crew member's turn from level 6 (RIFT-07; Gandor 15:05 and 15:34): the sheet's own attack bonus, dice and plus, a second
+        attack where the sheet says "attacks": 2, Exploit and charge dice as the sheet has them, Shock Code and the drone at their
+        level. Each attack goes at the weakest foe still standing. The same habits as the level-3 turn (when to spend, when to
+        throw a charge), so only the numbers change."""
+        D, a = self.dice, p["attack"]
+        def weakest():
+            live = [f for f in self.foes if f["hp"] > 0]
+            return min(live, key=lambda f: f["hp"]) if live else None
+        def strike(bonus, dice, plus, adv=False, word="hits", extra=None):
+            t = weakest()
+            if not t: return
+            h, c = _atk(D, bonus, t["ac"], adv=adv and t["construct"])
+            if h:
+                dm = _dd(D, dice[0] * (2 if c else 1), dice[1]) + plus
+                if extra: dm += extra(t, c, dm)
+                t["hp"] -= dm; self.log.append("%s %s %s for %d" % (p["name"], word, t["n"], dm))
+        if not weakest(): return
+        key, n = p["key"], a.get("attacks", 1)
+        if key == "marcus":
+            used = []
+            def exploit(t, c, dm):                                     # once a turn
+                if used or D.random() >= a["exploit_chance"]: return 0
+                used.append(1); return _dd(D, a["exploit"][0] * (2 if c else 1), a["exploit"][1])
+            for _ in range(n): strike(a["bonus"], a["dice"], a["plus"], extra=exploit)
+        elif key == "flavia":
+            used = []
+            def edge(t, c, dm):                                        # 1 BP, once a turn, when the blow alone would not finish it
+                if used or p["bp"] <= 0 or t["hp"] <= dm: return 0
+                used.append(1); p["bp"] -= 1; self.log.append("%s spends 1 BP: Breach Edge" % p["name"])
+                return _dd(D, a["edge"][0] * (2 if c else 1), a["edge"][1])
+            for _ in range(n): strike(a["bonus"], a["dice"], a["plus"], extra=edge)
+        elif key == "jonah":
+            live = [f for f in self.foes if f["hp"] > 0]
+            if p["charges"] > 0 and len(live) >= 2 and D.random() < a["charge_chance"]:
+                p["charges"] -= 1
+                for f in sorted(live, key=lambda f: f["hp"])[:2]:
+                    dm = _dd(D, a["charge_dice"][0], a["charge_dice"][1]); dm = dm if D.randint(1, 20) + f["sv"] < a["charge_dc"] else dm // 2
+                    f["hp"] -= dm; self.log.append("%s's charge: %s takes %d" % (p["name"], f["n"], dm))
+            else:
+                for _ in range(n): strike(a["bonus"], a["dice"], a["plus"])
+        else:
+            for _ in range(n): strike(a["bonus"], a["dice"], a["plus"], adv=bool(a.get("adv_vs_construct")), word="'s code hits")
+            dr = a.get("drone")
+            if dr: strike(dr["bonus"], dr["dice"], dr["plus"], word="'s drone hits")
     def round(self):
         """One round. Returns None while the fight goes on, else 'won' or 'lost' (all four down)."""
         if self.over: return self.over

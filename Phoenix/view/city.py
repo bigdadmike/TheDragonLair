@@ -5,6 +5,8 @@ Run:  python view/city.py [--seed 7]      click a choice or press its key (1-9, 
       python view/city.py --shots DIR     (no window: plays a few days by itself and saves a picture of each kind of screen)
 A dive job from the wall opens the dive here; what the dive comes to is what the job comes to.
 Dexter's plates are used when they are in art/ (look_<name>.png); until a district has its own, it borrows the nearest look.
+Dexter 12-14 (RIFT-12): a district's own day or night card (art/look_d_<district>_<day|night>.png) is its plate when it is there;
+Tab swaps the words for the city's map (view/citymap.py); a click on a district you can walk to walks there.
 NOT here yet: saving, the crew's sheets, buying, a hunt or street trouble as a fight (the engine raises them; this prints them).
 """
 import os
@@ -21,12 +23,14 @@ import pygame  # noqa: E402
 from phoenix import city, metasphere, rules  # noqa: E402
 sys.path.insert(0, HERE)
 import divemap  # noqa: E402  Dexter's node map of the dive
+import citymap  # noqa: E402  Dexter's map of the city (RIFT-09): Tab shows it
 
 W, H = 1024, 720
 SIDE = 250
 INK, DIM, NEON, CYAN, AMBER, GREEN = (236, 240, 245), (130, 136, 154), (255, 70, 170), (70, 210, 255), (255, 170, 70), (110, 255, 165)
 BG, PANEL, RULE, RED = (10, 10, 18), (11, 11, 16), (60, 58, 78), (255, 90, 90)      # Dexter's ART-DIRECTION_v1; green is the Breach only
 KEYS = '1234567890abcdefghijklmnopqrstuvwxyz'
+FIXED = ('sleep', 'story', 'out')    # the choices that always sit on key 0
 TOP_DIVE = (0, 0, 0, 250)           # where the dive's map sits (x, y, -, height)
 LOOK = {'the-melted-circuit': 'circuit', 'the-underveil': 'underveil', 'the-outer-districts': 'drift', 'the-upper-spires': 'tower',
         'the-forgotten-plaza': 'plaza', 'the-blacklight-shipping-yards': 'yards', 'the-riftnet': 'net'}  # Dexter's plates (art/look_<name>.png)
@@ -44,6 +48,7 @@ class View(object):
         self.said = list(self.c['log'])    # what the last thing done printed
         self.buttons, self.pics = [], {}
         self.hits, self.t = [], 0.0        # the dive map's nodes, for a click; seconds, for its flow
+        self.map_on, self.map_hits = False, []   # Dexter RIFT-12: the city's map in place of the words (Tab)
 
     # -------------------------------------------------------------- what can be done, and doing it
     def options(self):
@@ -70,6 +75,9 @@ class View(object):
         self.said = city.act(self.c, cmd)
 
     def key(self, ev):
+        if getattr(ev, 'key', None) == pygame.K_TAB:   # Dexter RIFT-12: the city's map, up and away
+            self.map_on = not self.map_on
+            return
         ch = ev.unicode.lower() if ev.unicode else ''
         o = self.options()
         if self.d:                         # Gandor 15:00: "Come out" keeps one key
@@ -79,13 +87,21 @@ class View(object):
             k = '123456789abcdefghijklmnopqrstuvwxyz'
             if ch and ch in k and k.index(ch) < len(rest):
                 self.do(rest[k.index(ch)]['cmd'])
-        elif ch and ch in KEYS and KEYS.index(ch) < len(o):
-            self.do(o[KEYS.index(ch)]['cmd'])
+        else:                              # Doc RIFT-09 BAD 1: "Find a bed" keeps one key too, 0; the story's day is 0 as well
+            rest = [x for x in o if x['cmd'] not in FIXED]
+            if ch == '0':
+                last = [x for x in o if x['cmd'] in FIXED]
+                return self.do(last[0]['cmd']) if last else None
+            k = '123456789abcdefghijklmnopqrstuvwxyz'
+            if ch and ch in k and k.index(ch) < len(rest):
+                self.do(rest[k.index(ch)]['cmd'])
 
     def click(self, pos):
         for rect, cmd in self.buttons:
             if rect.collidepoint(pos):
                 return self.do(cmd)
+        if self.map_hits and not self.d:   # a district on the city's map: walk there, if the engine offers it from here
+            return self.do(citymap.click(self.c, self.map_hits, pos))
         if self.d:                         # a node on Dexter's map: walk there, if the engine offers it from here
             cmd = divemap.click(self.d, self.hits, (pos[0], pos[1] - TOP_DIVE[1]))
             if cmd:
@@ -148,6 +164,9 @@ class View(object):
         else:
             dd = city.district(c)
             look, title = LOOK.get(dd['Id'], 'city'), dd['Name'].upper()
+            card = 'd_%s_%s' % (dd['Id'][4:] if dd['Id'].startswith('the-') else dd['Id'], 'night' if city.night(c) else 'day')
+            if os.path.exists(os.path.join(HERE, '..', 'art', 'look_%s.png' % card)):      # Dexter RIFT-12: the district's own card, by day and by night
+                look = card
             sub = '%s, day %d, Part %d of %d.   The lines here: %s.' % ('night' if city.night(c) else 'day', c['day'], min(c['part'], city.PARTS_A_DAY), city.PARTS_A_DAY,
                                                                       city.flux_band(c['flux'][dd['Id']]))
         top = 150
@@ -163,7 +182,9 @@ class View(object):
             s.blit(shade, (0, 88))
             s.blit(self.big.render(title, True, INK), (18, 94))
             s.blit(self.small.render(sub, True, AMBER), (20, 128))
-        if not d and city.night(c):
+            hint = 'Tab: the words' if self.map_on else 'Tab: the map, large'
+            s.blit(self.small.render(hint, True, DIM), (mw - 16 - self.small.size(hint)[0], 128))
+        if not d and city.night(c) and not look.startswith('d_'):     # a night card is already night
             dark = pygame.Surface((mw, 88), pygame.SRCALPHA)
             dark.fill((0, 0, 20, 110))
             s.blit(dark, (0, 0))
@@ -178,7 +199,10 @@ class View(object):
                 i += x['cmd'] != 'out'
                 rows.append((key, x))
         else:
-            rows = [(KEYS[i], x) for i, x in enumerate(o)]
+            k, i = '123456789abcdefghijklmnopqrstuvwxyz', 0
+            for x in o:
+                rows.append(('0' if x['cmd'] in FIXED else k[i], x))
+                i += x['cmd'] not in FIXED
         lines = []
         for key, x in rows:
             label = x['label'].strip()
@@ -212,9 +236,15 @@ class View(object):
         fh = self.font.get_height() + 3
         out = []
         for raw in self.said:
+            if not d and raw.startswith(city.district(c)['Name'].upper() + ', '):
+                continue                   # Dexter's play note: the plate already says where and when
             col = self.ink(raw)
             for ln in (self.wrap(raw, self.font, mw - 40) if raw else ['']):
                 out.append((ln, col))
+        self.map_hits = []
+        if self.map_on and not d:          # Dexter RIFT-12: the map in place of the words
+            self.map_hits = citymap.draw(s, (10, top + 8, mw - 20, room - 4), c, self.t, self.font, self.small)
+            out = []
         fit = max(1, room // fh)
         if len(out) > fit:
             out = [('...', DIM)] + out[-(fit - 1):]
@@ -222,6 +252,8 @@ class View(object):
         for ln, col in out:
             s.blit(self.font.render(ln, True, col), (20, yy))
             yy += fh
+        if not d and not self.map_on and top_of_choices - 14 - (yy + 10) >= 250:     # Dexter RIFT-12 play note: few words leave the
+            self.map_hits = citymap.draw(s, (10, yy + 10, mw - 20, top_of_choices - 14 - (yy + 10)), c, self.t, self.font, self.small)   # middle empty: the map fills it
         # the side
         pygame.draw.rect(s, PANEL, (mw, 0, SIDE, H))
         pygame.draw.line(s, RULE, (mw, 0), (mw, H))
@@ -239,7 +271,9 @@ class View(object):
                 s.blit(self.small.render('CHASE: %d steps between you' % d['chase']['steps'], True, RED), (x0, y)); y += 22
             y += 8
             s.blit(self.small.render('Clues %d   %s' % (d['intel'], 'You have the map.' if d['mapped'] else 'No map yet.'), True, DIM), (x0, y)); y += 22
-            s.blit(self.small.render('You came for: the %s' % d['site']['want'], True, DIM), (x0, y)); y += 30
+            for ln in self.wrap(metasphere.aim(d), self.small, SIDE - 28):   # Doc RIFT-09 BAD 3: what the job wants, and where
+                s.blit(self.small.render(ln, True, AMBER), (x0, y)); y += 18
+            y += 12
         s.blit(self.small.render('STANDING', True, AMBER), (x0, y)); y += 22
         for f in c['data']['Factions']:
             n = c['standing'][f]
@@ -257,8 +291,12 @@ class View(object):
             s.blit(self.small.render(k['Name'], True, RED if full else INK), (x0, y)); y += 18
             self.bar(x0, y, SIDE - 28, c['clocks'][k['Id']], k['Segments'], RED if full else AMBER); y += 16
         y += 12
-        s.blit(self.small.render('THE LINES', True, AMBER), (x0, y)); y += 22
+        if y <= H - 60:                    # (the heading too)
+            s.blit(self.small.render('THE LINES', True, AMBER), (x0, y))
+        y += 22
         for dd in c['data']['Districts']:
+            if y > H - 20:                 # Dexter RIFT-12 play note: under, the side is longer; a row that would run off the screen is not drawn
+                break
             n = c['flux'][dd['Id']]
             here = (not d) and dd['Id'] == c['at']
             name = dd['Name'].replace('The ', '').replace(' Shipping', '')

@@ -19,9 +19,14 @@ import pygame
 BLACK, GLASS = (2, 3, 7), (14, 30, 46)
 CYAN, WHITE, VIOLET, RED, AMBER, DIM, GREEN, COLD = (70, 225, 255), (235, 248, 255), (165, 95, 255), (255, 60, 70), (255, 180, 70), (130, 136, 154), (90, 255, 160), (220, 230, 255)
 HOLDER = {'GridCorp': CYAN, 'Syndicate': AMBER, 'Resistance': COLD, 'Riftguard': VIOLET, 'Zion': (255, 96, 160)}
-PLACE = {'the-upper-spires': (0.50, 0.10), 'the-forgotten-plaza': (0.50, 0.33), 'the-outer-districts': (0.74, 0.52),
-         'the-blacklight-shipping-yards': (0.86, 0.30), 'the-underveil': (0.42, 0.68), 'the-melted-circuit': (0.16, 0.52), 'the-riftnet': (0.42, 0.90)}
-PW, PH = 214, 46                                                     # a district's plate
+PLACE = {'the-upper-spires': (0.47, 0.06), 'the-forgotten-plaza': (0.54, 0.35), 'the-underveil': (0.47, 0.65), 'the-riftnet': (0.54, 0.94),      # three columns:
+         'the-melted-circuit': (0.0, 0.50), 'the-blacklight-shipping-yards': (1.0, 0.20), 'the-outer-districts': (1.0, 0.52)}                   # plates never meet
+PW, PH = 214, 46                                                     # a district's plate, at full width
+
+
+def plate_w(w):
+    """A plate narrows with the picture, so the map also fits beside a side panel."""
+    return max(150, min(PW, int(w * 0.25)))
 
 
 def k(c, f):
@@ -39,7 +44,8 @@ def layout(city, rect):
         else:
             a = 2 * math.pi * i / max(1, len(ds))
             fx, fy = 0.5 + 0.36 * math.cos(a), 0.5 + 0.36 * math.sin(a)
-        pos[d] = (int(x0 + PW // 2 + 8 + fx * (w - PW - 16)), int(y0 + PH // 2 + 4 + fy * (h - PH - 12)))
+        pw = plate_w(w)
+        pos[d] = (int(x0 + pw // 2 + 8 + fx * (w - pw - 16)), int(y0 + PH // 2 + 4 + fy * (h - PH - 12)))
     return pos
 
 
@@ -58,6 +64,7 @@ def draw(surface, rect, c, t=0.0, font=None, small=None):
     data = c['data']
     inner = (0, 28, rect.w, rect.h - 30)
     pos = layout(c, inner)
+    PW = plate_w(rect.w)
     base = pygame.Surface(rect.size)
     base.fill(BLACK)
     light = pygame.Surface(rect.size)
@@ -107,6 +114,9 @@ def draw(surface, rect, c, t=0.0, font=None, small=None):
             col = k(GREEN, .9) if on and i >= 6 else k(COLD, .7) if on else k(DIM, .35)
             pygame.draw.rect(light if on else base, col, (r.left + 8 + i * 9, r.bottom - 13, 6, 5))
         name = d['Name'][4:] if d['Name'].startswith('The ') else d['Name']
+        while font.size(name)[0] > PW - 14 and ' ' in name:               # a long name loses its middle word before it leaves the plate
+            parts = name.split(' ')
+            name = ' '.join(parts[:-2] + parts[-1:]) if len(parts) > 2 else parts[0]
         base.blit(font.render(name, True, WHITE if did == c['at'] else k(COLD, .82)), (r.left + 8, r.top + 6))
         tag = 'CLOSED: the green tide' if closed else band if band != 'calm' else (d.get('Holder') or '')
         tg = small.render(tag, True, k(GREEN, .9) if (closed or band != 'calm') else k(rim, .9))
@@ -118,8 +128,10 @@ def draw(surface, rect, c, t=0.0, font=None, small=None):
         hits.append((r.copy(), did))
     head = '%s   day %d, part %d   %s' % (data.get('Name', 'THE CITY').upper(), c['day'], c['part'], 'night' if night else 'day')
     base.blit(font.render(head, True, WHITE), (12, 5))
-    x = rect.w - 12                                                      # the clocks, right to left
+    x = rect.w - 12                                                      # the clocks, right to left, while there is room beside the heading
     for ck in reversed(data.get('Clocks', [])):
+        if x - (int(ck.get('Size', ck.get('Segments', 6))) * 9 + small.size(ck.get('Name', ck['Id']))[0] + 24) < font.size(head)[0] + 30:
+            break
         n, size = c['clocks'].get(ck['Id'], 0), int(ck.get('Size', ck.get('Segments', 6)))
         for i in reversed(range(size)):
             x -= 9

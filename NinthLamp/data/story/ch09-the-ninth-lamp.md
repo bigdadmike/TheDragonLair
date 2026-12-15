@@ -84,6 +84,7 @@ Replies:
 ### Scene 7: The Loose Folio
 
 (With FLAG found-the-folio-first) The Folio is already in your hands, out of its oilcloth.
+(Without FLAG found-the-folio-first) One place at the table has a drawer under it, and the drawer is not quite shut. Aldwin sat there. Inside, wrapped in oilcloth, is the only other thing in the room with no dust on it.
 The Folio is a single folded leaf of old vellum that will not lie flat, however you hold it. Aldwin's hand on the outside: "For a fact that was written wrong." Hold it against any written thing, the old stories say, and you may write one fact of it again, and it will always have been so. It costs a fact about yourself. Nobody has ever said which.
 
 Replies:
@@ -123,7 +124,7 @@ Replies:
 
 ### Scene 10: The Turning
 
-"He will want you stopped," says Ysmay. "He has paid me. So I will stop you, a little, for form's sake, and then I will step aside, because I am tired, and because I would like, before my new years start, to have done one honest thing." She lifts her hand. Out of the dark streets, from every side of the square, the owed dead begin to come: the third of the Host who would not stand down, and the fleet's drowned crews among them.
+"He will want you stopped," says Ysmay. "He has paid me. So I will stop you, a little, for form's sake, and then I will step aside, because I am tired, and because I would like, before my new years start, to have done one honest thing." She lifts her hand. Out of the dark streets, from every side of the square, the owed dead begin to come: the third of the Host who would not stand down, and the fleet's drowned crews among them. The dark comes in with them, between the dead lamps. It is hungry here, in his own city, but it is not greedy: three things, the old stories say, and then it has had its due.
 
 Replies:
 

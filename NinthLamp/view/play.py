@@ -1236,7 +1236,7 @@ class View(object):
         self.box(fx0 - 16, fy0 - 26, cs * 7 + 32, cs * 7 + 84)          # room for two rows of orders under the board (the fight by mouse)
         defend = hasattr(f, 'ROUNDS')                              # NL-71 (K15 s4): the Third Gate, round n of 8
         square = hasattr(f, 'SURVIVE')                             # NL-105 (K19 s5): the square of the oldest lamp, round n of 6
-        scr.blit(self.small.render(('THE SIXTH DOOR   round %d   pushed back %d   the dark counts %d' % (f.round, f.pushed, f.tally.points)) if hasattr(f, 'SHOVE_DC') else ('THE SQUARE OF THE OLDEST LAMP   round %d of %d   the lamp is OUT   the dark counts %d' % (f.round, f.SURVIVE, f.tally.points)) if square else ('THE THIRD GATE   round %d of %d   the lamp is %s   the dark counts %d' % (f.round, f.ROUNDS, 'LIT' if f.lamp_lit else 'WRAPPED', f.tally.points)) if defend else '%s   round %d   the dark counts %d' % ("THE CLERK'S ROAD" if clerks else 'THE UNDERCROFT' if under else 'THE PATIENCE' if deck else 'THE HOUSE OF ARREARS' if arrears else 'THE FORD AT COLDBROOK' if cford else 'THE UNDERCROFT AT COLDBROOK' if ccrypt else ('THE RING ON THE GREEN' if f.lamp else ('THE DROWNED WEIR' if weir else 'THE OIL CELLAR')), f.round, f.tally.points), True, GOLD), (fx0, fy0 - 20))
+        scr.blit(self.small.render(('THE EIGHTH   round %d of %d   %s   the dark counts %d' % (f.round, f.ROUNDS, 'LIT' if f.lamp_lit else 'DARK: the ring has closed', f.tally.points)) if hasattr(f, 'hero_paid') else ('THE SIXTH DOOR   round %d   pushed back %d   the dark counts %d' % (f.round, f.pushed, f.tally.points)) if hasattr(f, 'SHOVE_DC') else ('THE SQUARE OF THE OLDEST LAMP   round %d of %d   the lamp is OUT   the dark counts %d' % (f.round, f.SURVIVE, f.tally.points)) if square else ('THE THIRD GATE   round %d of %d   the lamp is %s   the dark counts %d' % (f.round, f.ROUNDS, 'LIT' if f.lamp_lit else 'WRAPPED', f.tally.points)) if defend else '%s   round %d   the dark counts %d' % ("THE CLERK'S ROAD" if clerks else 'THE UNDERCROFT' if under else 'THE PATIENCE' if deck else 'THE HOUSE OF ARREARS' if arrears else 'THE FORD AT COLDBROOK' if cford else 'THE UNDERCROFT AT COLDBROOK' if ccrypt else ('THE RING ON THE GREEN' if f.lamp else ('THE DROWNED WEIR' if weir else 'THE OIL CELLAR')), f.round, f.tally.points), True, GOLD), (fx0, fy0 - 20))
         if board:
             scr.blit(board, (fx0, fy0))
         kinds = {'#': 'wall', '~': 'marsh', 'L': 'cobble', '.': 'grass', 'P': 'grass', 'E': 'grass'}
@@ -1361,7 +1361,8 @@ class View(object):
             if f.targets() and not f.acted:
                 bits.append(('A attack (%s)' % t['Attack'][0], 'attack'))
             if f.can_light():
-                bits.append(('L shove a guard back toward the door: Athletics DC %d' % f.SHOVE_DC if hasattr(f, 'SHOVE_DC') else   # NL-106 (K20 s4)
+                bits.append(('L "Let me." (Oswin is about to pay. A hero next to the lamp can pay instead: one memory.)' if hasattr(f, 'hero_paid') else   # NL-112 (K21 s3)
+                             'L shove a guard back toward the door: Athletics DC %d' % f.SHOVE_DC if hasattr(f, 'SHOVE_DC') else   # NL-106 (K20 s4)
                              'L say the lamp\'s words: no price; he steps aside' if getattr(f, 'words', False) else   # K14 s3 (PX-92, Shakespeare 14:22; was Dexter's stand-in)
                              'L tear the cloth away: Athletics DC 12, no price' if (getattr(f, 'flicker', False) or hasattr(f, 'ROUNDS')) else   # NL-71: K13 and K15, the cloth costs nothing
                              'L light the lamp: it will take a memory [choose which]', 'light'))

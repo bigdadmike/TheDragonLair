@@ -552,3 +552,17 @@ class HandPlay1500(unittest.TestCase):
         for seed in range(10):
             for n in M.generate(seed, 'fractured', 'power')['nodes'].values():
                 self.assertEqual(n['look'], [W['NodeLooks'][n['name']]])
+
+    def test_the_fight_button_names_one_still_standing(self):
+        d = M.start(M.generate(2, 'deep', 'company'), R.new_crew(), seed=2)
+        d['at'] = next(k for k, x in d['site']['nodes'].items() if x['kind'] == 'sentry'); M.act(d, 'attack')
+        d['fight']['foes'][0]['hp'] = 0
+        self.assertIn(d['fight']['foes'][1]['n'] + ' first', next(o['label'] for o in M.options(d) if o['cmd'] == 'fight'))
+
+    def test_the_dive_says_what_it_is_for(self):
+        d = M.start(M.generate(2, 'deep', 'company'), R.new_crew(), seed=2)
+        self.assertIn('archive', M.aim(d)); d['got'] = True; self.assertIn('Come out', M.aim(d))
+        self.assertIn('gate', M.aim(M.start(M.generate(2, 'fractured', 'company'), R.new_crew(), seed=2)).lower())
+        d = M.start(M.generate(2, 'deep', 'company'), R.new_crew(), seed=2)
+        d['at'] = d['site']['goal']; d['dice'] = FixedDice(1)
+        self.assertIn(M.words()['Lines']['find_file_fail'], M.act(d, 'find'))

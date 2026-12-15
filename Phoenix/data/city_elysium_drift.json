@@ -47,7 +47,8 @@
    "Segments": 6,
    "Home": "the-upper-spires",
    "Against": "GridCorp",
-   "Start": 2
+   "Start": 2,
+   "Friend": "Resistance"
   }
  ],
  "Lines": {

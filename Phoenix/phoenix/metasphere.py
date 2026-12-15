@@ -170,6 +170,14 @@ def _note(d, text):
     d['journal'].append('t%d %s' % (d['turns'], text))
 
 
+def aim(d):
+    """What the dive is for, in a line (Doc RIFT-09 BAD 3; Shakespeare's aim_ lines): for the side of the screen."""
+    W = words()['Lines']
+    if d.get('got') and 'aim_got' in W:
+        return W['aim_got']
+    return W.get('aim_%s' % d['site']['want'], 'You came for: the %s.' % d['site']['want'])
+
+
 def journal(d):
     """The bot's shorthand log (the owner's rule: bots journal too, in shorthand)."""
     return list(d['journal'])
@@ -306,7 +314,7 @@ def options(d):
     n = here(d)
     L = lead(d)
     if d['fight']:
-        f = d['fight']['foes'][0]
+        f = min([x for x in d['fight']['foes'] if x['hp'] > 0] or d['fight']['foes'], key=lambda x: x['hp'])   # Doc RIFT-09: the one they will strike, not one already down
         o.append({'cmd': 'fight', 'label': 'Fight: every avatar strikes, %s first (the chance is your best diver\'s to hit)' % f['n'].replace('The ', 'the '), 'pct': pct(max(a['atk'] for a in standing(d)), f['ac'])})
         if not any(x.get('mirror') for x in d['fight']['foes']):
             o.append({'cmd': 'run', 'label': 'Run: break off, and they follow (a chase)', 'pct': None})
@@ -547,7 +555,7 @@ def act(d, cmd):
                 out.append(line('intel', what=d['dice'].choice(words()['Intel'])))
                 _note(d, 'GOT intel')
         else:
-            out.append(line('find_nothing'))
+            out.append(line('find_file_fail') if (n['holds'] == 'file' and 'find_file_fail' in words()['Lines']) else line('find_nothing'))
             _note(d, 'FIND file no')
     elif cmd == 'open':
         V = lead(d, 'vault')

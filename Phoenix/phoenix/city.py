@@ -29,7 +29,9 @@ HUNT = {'Hostile': 10, 'Hunted': 20}    # R6: one roll a game day for the angrie
 HUNT_QUIET = 2                          # R6: after any hunt event, two quiet days
 COOL_DAYS = 10                          # R3: one step back toward Wary for every 10 quiet days, never while Hunted
 INFLUENCE_AT = [3, 7, 12, 18, 25]       # R8: ranks 1 to 5
-PAY_A_RANK = 50                         # tables, addendum 2 (Gandor 15:16, measured): a job pays 50 credits x its rank, to the whole crew
+PAY_A_RANK = 40                         # tables, addendum 3 (Gandor 15:34, measured on level-6 sheets): 40 credits x its rank, to the whole crew
+TROUBLE_AFTER_JOB = (2, 10)             # addendum 4: on the night after a job the district's rate is DOUBLED and never under 10 %; the bar stays safe
+CLOCK_BACK_DAYS = 4                     # addendum 4: the crew takes one segment off a clock at most in any four days
 PAY_PART = {'Full': 1.0, 'Half': 0.75, 'Fewer': 0.25}     # a Half pays three quarters; a Fewer pays the advance, one quarter
 MAJOR_BONUS = 1.25                      # a major job pays a quarter more on a Full
 QUEST_PAY = 0                           # addendum 2: a side quest pays NO credits: +2 standing, its shard, and its giver's thing
@@ -94,7 +96,7 @@ def new_city(data=None, seed=1, crew=None, day=4, level=6, clocks=None, act=1, s
          'met': [], 'heard': [], 'remembers': {}, 'reminded': [], 'quests': {}, 'after': {}, 'shards': [],
          'act': act, 'story_days': set(story_days), 'flux': {d['Id']: d['Flux'] for d in data['Districts']}, 'flux_day': {d['Id']: day for d in data['Districts']},
          'closed': {}, 'clocks': {k['Id']: (clocks or {}).get(k['Id'], k.get('Start', 0)) for k in data['Clocks']}, 'clock_day': {k['Id']: day for k in data['Clocks']},
-         'filled': [], 'troubles': [], 'things': [], 'night_at': None, 'upkeep_paid': 0, 'owed': 0,
+         'filled': [], 'troubles': [], 'things': [], 'night_at': None, 'clock_back': {}, 'upkeep_paid': 0, 'owed': 0,
          'influence': 0, 'fulls': 0, 'jobs_done': [], 'job': None, 'hunt_quiet': 0, 'hunts': [], 'pressure': [],
          'dice': rules.Dice(seed), 'log': [], 'journal': [], 'over': None}
     _note(c, 'CITY %s day %d seed %s' % (data['Id'], day, seed))
@@ -283,8 +285,12 @@ def settle(c, job, result, loud=False, seen=None):
                 'Fewer': 'You keep the advance: %%d credits. %s do not say anything. That is worse.' % _the(job['who'])}[result] % pay)
     if result != 'Fewer':
         for k in c['data']['Clocks']:                                                 # tables 3: a job against it that works: -1
-            if k['Against'] and k['Against'] == job['hit'] and k['Id'] not in c['filled'] and c['clocks'][k['Id']] > 0:
+            against = k['Against'] and k['Against'] == job['hit']
+            friend = result == 'Full' and k.get('Friend') and k['Friend'] == job['who']   # addendum 4: a Full FOR the Resistance sets Project Abyss back too
+            soon = c['day'] - c['clock_back'].get(k['Id'], -99) < CLOCK_BACK_DAYS         # ...one segment at most in any four days
+            if (against or friend) and not soon and k['Id'] not in c['filled'] and c['clocks'][k['Id']] > 0:
                 c['clocks'][k['Id']] -= 1
+                c['clock_back'][k['Id']] = c['day']
                 c['clock_day'][k['Id']] = c['day']
                 _note(c, 'CLOCK %s -1 = %d/%d' % (k['Id'], c['clocks'][k['Id']], k['Segments']))
                 out.append('%s is set back: %d of %d.' % (k['Name'], c['clocks'][k['Id']], k['Segments']))
@@ -355,10 +361,14 @@ def delve_dc_shift(c):
 def street_trouble(c):
     """Tables 1 (FIRST SETTING): one roll a night in the district the crew sleep in. Small, and separate from R6's hunts: a shakedown,
     a pickpocket, a stray Riftstalker at Fluctuation 7 or more. Its own seeded stream. Returns None or {'at', 'what'}."""
+    after_job = bool(c.get('night_at'))
     d = district(c, c.get('night_at') or c['at'])                         # addendum 2 C: after a job, the district the JOB was in (the way home)
     c['night_at'] = None
     r = random.Random('trouble|%s|%s|%d' % (c['data']['Id'], c['seed'], c['day']))
-    if r.random() * 100 >= d['Trouble']:
+    rate = d['Trouble']
+    if after_job and d['Id'] != c['data']['Fixer']['At']:
+        rate = max(rate * TROUBLE_AFTER_JOB[0], TROUBLE_AFTER_JOB[1])
+    if r.random() * 100 >= rate:
         return None
     what = 'a stray Riftstalker' if c['flux'][d['Id']] >= 7 else r.choice(TROUBLE)
     ev = {'at': d['Id'], 'day': c['day'], 'what': what}
@@ -576,13 +586,14 @@ def act(c, cmd, result=None):
             c['met'].append(p['Id'])
             out.append('%s, %s. "%s"' % (p['Name'], p['What'], p['First']))
             _note(c, 'MET %s' % p['Id'])
-        elif p['Id'] not in c['reminded'] and (p['Id'] in c['remembers'] or L(c, 'Remember', p['Id'])):
-            c['reminded'].append(p['Id'])                                  # said once, the next time you speak; then back to their own line
-            line = c['remembers'].get(p['Id']) or c['data']['Lines']['Remember'][p['Id']].get('default')
+        elif p['Id'] not in c['reminded'] and p['Id'] in c['remembers']:
+            c['reminded'].append(p['Id'])                                  # what you did, said once, the next time you speak
+            line = c['remembers'][p['Id']]
             out.append('%s: "%s"' % (p['Name'], line) if not line.startswith('(') else '%s remembers. %s' % (p['Name'], line))
             _note(c, 'REMINDED %s' % p['Id'])
-        else:
-            out.append('%s: "%s"' % (p['Name'], p['First']))
+        else:                                                              # Doc RIFT-09 BAD 5: once they know you they KEEP knowing you (their default line)
+            known = (c['data'].get('Lines', {}).get('Remember', {}).get(p['Id']) or {}).get('default')
+            out.append('%s: "%s"' % (p['Name'], known or p['First']))
     elif cmd == 'fixer':
         f = D['Fixer']
         out.append('%s: "%s"' % (f['Called'], f['Lines'][rank(c)]))

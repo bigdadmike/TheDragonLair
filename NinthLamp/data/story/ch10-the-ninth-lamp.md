@@ -24,6 +24,7 @@ Replies:
 
 ### Scene 2: Where Aldwin Is
 
+Aldwin was one of the seven Chandlers, and Leofric's friend. If any of him is left, the city has three places to look: the quays, the Chandlers' stair, and whatever Ysmay left behind her.
 (With FLAG chandler3-went) You remember the crew roll at the House: Aldwin's name, near the top, with a line through it and "years paid". He sailed with Ysmay until the Rod had taken all of him. If he is anywhere, he is aboard the Patience.
 (With FLAG chandler3-forgot) There is a rumour in the squares this morning of an old man who walked into the city at dawn, sweeping the steps of the Chandlers' stair as if he had always done it.
 (With FLAG chandler3-kept-the-cup) Ysmay's coat lies folded on the step, and something in its pocket is heavy.

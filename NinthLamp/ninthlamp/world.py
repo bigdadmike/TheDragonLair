@@ -553,8 +553,8 @@ class World(object):
                 parts = parts + self.extra_parts(self.scene['Id'], r['Text'])
                 need = ck['Dc'] - sum(a for a, _ in parts)
                 pct = max(5, min(95, (21 - need) * 5))
-                adv = re.search(r'Advantage With FLAG ([a-z0-9-]+)', r['Leads'])
-                if adv and adv.group(1) in self.flags:           # NL-71 (K15 s2): the button says so
+                adv = re.search(r'Advantage With (?:FLAG|ITEM) ([a-z0-9-]+)', r['Leads'])
+                if adv and (adv.group(1) in self.flags or adv.group(1) in self.items):   # NL-71 (K15 s2): the button says so
                     pct = max(5, min(99, 100 - (100 - pct) * (100 - pct) // 100))
                     text += '  [%s, %s DC %d, with advantage, %d%%]' % (h['Name'], ck['Skill'], ck['Dc'], pct)
                 else:
@@ -639,6 +639,12 @@ class World(object):
             self.fight = fight_mod.DeckFight(self.party, rows, first='fight-first-turn' in self.flags, ladder=ladder,
                                              allies='company-at-sea' in self.flags, bearer=bearer if 'hand-lamp' in self.items else '')
             self.scene['Deck'] = True
+        elif o['Fight'] == 'the-eighth':                  # NL-112 (Gandor K21 s3): the DEFEND fight at the Eighth
+            rows = fight_mod.parse_rows(_load('%s-the-ninth-lamp.md' % self.chapter), 'the-eighth')
+            self.fight = fight_mod.EighthFight(self.party, rows, extra=2 if 'stopped-at-aldersford' in self.flags else 0,
+                                               bearer=bearer if 'hand-lamp' in self.items else '',
+                                               late=3 if self.style == 'master' else 2)   # K21: master measured 24.5 % at two a round (under 30): three a round
+            self.scene['Eighth'] = True
         elif o['Fight'] == 'third-gate':                  # NL-71 (Gandor K15 s4): the DEFEND fight, dusk to dawn
             rows = fight_mod.parse_rows(_load('%s-the-ninth-lamp.md' % self.chapter), 'third-gate')
             self.fight = fight_mod.DefendFight(self.party, rows, allies='company-stood-with-us' in self.flags,
@@ -787,8 +793,8 @@ class World(object):
             if sid0 == 'ch09:s07' and 'asked-the-folio' not in self.flags:
                 self.flags.append('asked-the-folio')
             roll = rules.d20()                       # NL 0.3.0: your own die if you chose to roll it
-            adv = re.search(r'Advantage With FLAG ([a-z0-9-]+)', r['Leads'])
-            if adv and adv.group(1) in self.flags:  # NL-71 (K15 s2): Bertil shows the way
+            adv = re.search(r'Advantage With (?:FLAG|ITEM) ([a-z0-9-]+)', r['Leads'])
+            if adv and (adv.group(1) in self.flags or adv.group(1) in self.items):  # NL-71 (K15 s2): Bertil shows the way; NL-112 (K21 2.3): the hand-lamp
                 second = rules.d20()
                 out.append('[ROLL] With advantage: d20 %d and %d, the better kept.' % (roll, second))
                 roll = max(roll, second)
@@ -1070,6 +1076,33 @@ class World(object):
                           else 'Fought the drowned on the deck of the Patience, by the light of an ordinary lamp.')
             out += f.result(self.journal)
             self.scene['Stage'] = 'after'
+            self.scene['Said'] = out
+            self.fight = None
+            return out
+        if self.scene.get('Eighth'):                               # NL-112 (K21 s3): dawn at the Eighth, and who paid
+            if f.over == 'dawn-lit':
+                out.append('DAWN. The Eighth is still lit. The ring stops where it stands, a hundred deep, and none of it comes on.')
+                life = 'Kept the Eighth lit from dusk to dawn, at Wickmere Cross, at home.'
+            else:
+                out.append('Everyone is down. When you wake it is dawn, and the Eighth is burning, and the old man is sitting beside it with both hands on the glass.')
+                life = 'Went down under the Eighth, at home, and woke to find it lit.'
+            for _ in range(f.paid):                                # Oswin paid: a line nobody wrote (the scribe's)
+                self.journal.add('party', 'Oswin gave the lamp something of his own tonight. He would not say what.')
+            if f.paid:
+                self.flags.append('oswin-paid=%d' % f.paid)
+            if f.hero_paid:
+                self.flags.append('let-me=%s' % ','.join(f.hero_paid))
+                out.append('%s said "Let me." The Eighth has not been paid yet: it is owed %s.' % (
+                    ' and '.join(dict.fromkeys(f.hero_paid)), 'one memory' if len(f.hero_paid) == 1 else '%d memories' % len(f.hero_paid)))
+                for n in f.hero_paid[1:]:                          # the window asks for one line; any more the lamp takes itself (NetRunner: for Gandor)
+                    if self.journal.strike(n):
+                        out.append('%s remembers one thing less.' % n)
+                if self.price_choices():
+                    self.scene['ChooseAfterFight'] = True
+            for h in self.party:
+                self.life(h['Name'], life)
+            out += f.result(self.journal)
+            self.scene['Stage'] = 'choose' if self.scene.pop('ChooseAfterFight', False) else 'after'
             self.scene['Said'] = out
             self.fight = None
             return out
@@ -1372,6 +1405,15 @@ class World(object):
                 self._light_cache = {}
             elif name == 'DARK-ON':
                 self.dark_on = True
+            elif name == 'COUNT-SHOW':                              # NL-112 (K21 2.4): the party's own count is the reckoning's, kept in the journal
+                n = self.reckoning()
+                if n is not None:
+                    out.append('THE RECKONING: the dead are %s great lamp%s from the sea.' % (n, '' if n == 1 else 's'))
+                    self.journal.add('party', 'We counted them from the rail. %s great lamp%s from the sea.' % (n, '' if n == 1 else 's'))
+            elif name == 'FORGOTTEN':                               # NL-112 (K21 2.1): the Crown's Shadow's price, paid once, on taking
+                who = self.words('{hero:lighter}')
+                self.flags.append('forgotten=%s' % who)
+                out.append('%s takes the Shadow, and the price is paid at once: nobody outside this company will remember %s\'s name until the end.' % (who, who))
             elif name == 'DARK-TAKE':
                 self.journal.dark_takes(int(arg or 1))              # unchosen, unshown: noticed at camp (bible 4.4)
             elif name == 'BURN-CHOSEN':
