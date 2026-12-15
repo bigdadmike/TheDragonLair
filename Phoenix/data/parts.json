@@ -154,7 +154,7 @@
     },
     "Persuasion": {
      "Pass": "{name} talks for two minutes and the broker starts talking back, which is better.",
-     "Close": "They will deal, but they want something on account. A favor, named later.",
+     "Close": "They will deal, but they want something on account. A favour, named later.",
      "Miss": "{name} says the wrong name at the wrong stall. The smile across the counter stays where it is and the eyes behind it go cold."
     },
     "Deception": {
@@ -577,7 +577,7 @@
      "Perception": {
       "Do": "Listen to the Syndicate runners two tables over.",
       "Pass": "A Vault 43 shipment leaves from Blacklight tonight. Pier seven.",
-      "Miss": "Garro tells you about the shipment anyway. You owe him a favor now.",
+      "Miss": "Garro tells you about the shipment anyway. You owe him a favour now.",
       "DoPass": {
        "flag": "knows-shipment"
       },
@@ -661,6 +661,7 @@
     {
      "Key": "loud",
      "Text": "LOUD: Kick in the pier office and take the logs. (A fight, and the whole pier will know who took them.)",
+     "Say": "Loud it is. The office door comes off its hinges, and every light on the pier comes on.",
      "Do": {
       "fight": "p5-container",
       "clock": [
@@ -814,9 +815,9 @@
    "FightWords": {
     "Id": "p6-stalkers",
     "Cutscene": "CS7 if scarred-guard",
-    "Intro": "Deep in the tunnels breach energy crawls along the walls. A stabilizer glitches, flaring, and two tears in the air open ahead. Riftstalkers step out, flickering between here and not.",
+    "Intro": "Deep in the tunnels breach energy crawls along the walls. A stabilizer glitches, flaring, and two tears in the air open ahead. Hollowbacks step out, flickering between here and not.",
     "Objective": "A character next to the glitching stabilizer can steady it (Tech, DC 15): the stalkers lose Phase step for a round.",
-    "Win": "The last Riftstalker comes apart into breach static.",
+    "Win": "The last Hollowback comes apart into breach static.",
     "After": "The road to Vault 42 lies beyond the next corridor. Something else is moving in the dark down there, watching. It knows you are coming."
    },
    "EndSitting": {
@@ -1032,7 +1033,7 @@
    "Loot": {
     "Fire": "Annunaki Fire Relic. It is warm to hold, then hot, then a little more than hot.",
     "Shard": "Shard of Frozen Light. Cold enough to fog your breath, and the fog does not move.",
-    "Prism": "Prism of the Forgotten. It has no color until you look at it."
+    "Prism": "Prism of the Forgotten. It has no colour until you look at it."
    },
    "Coordinates": "Laid side by side, the data keys, the shard and the Riftnet fragment stop being three things. They are a map. They are the coordinates of Vault 43's main shaft.",
    "Level": "The crew reaches level 4.",
@@ -2160,17 +2161,17 @@
    "_table": "P-2 table, Part 5: rank 4 (HP 50, AC 13, +6, 13; Rift lash reach 15 ft; Unstable at half HP: the breach table, Ch 13); 2 enforcers rank 0. Low visibility beyond 30 ft. Hazard every SECOND round."
   },
   "p6-stalkers": {
-   "Title": "The Riftstalker ambush",
+   "Title": "The Hollowback ambush",
    "Board": "tunnel",
    "Objective": {
     "Name": "the glitching stabilizer",
     "Skill": "Tech",
     "Dc": 15,
-    "Does": "the Riftstalkers lose Phase step AND Cold of the breach for 1 round"
+    "Does": "the Hollowbacks lose Phase step AND Cold of the breach for 1 round"
    },
    "Foes": [
     {
-     "Name": "Riftstalker",
+     "Name": "Hollowback",
      "Rank": 2,
      "Hp": 28,
      "Ac": 12,
@@ -2188,7 +2189,7 @@
      "PhaseStep": true
     },
     {
-     "Name": "Riftstalker",
+     "Name": "Hollowback",
      "Rank": 2,
      "Hp": 28,
      "Ac": 12,

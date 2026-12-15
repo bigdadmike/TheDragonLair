@@ -200,7 +200,7 @@ def _ZION_1(c, way, out, result=None):
         result, _ = city.dive_result(dv)
         for l in P['Dive']['NodeLooks']:
             out.append(l)
-        out.append('The dive (played by the engine\'s careful diver): %s.' % {'Full': 'clean', 'Half': 'done, at a cost', 'Fewer': 'it did not reach the address'}.get(result, result))
+        out.append('The dive: %s.' % {'Full': 'in and out clean', 'Half': 'done, at a cost', 'Fewer': 'it did not reach the address'}.get(result, result))   # RIFT-26: Shakespeare 12:17 (the careful diver stays in the code)
     if result in ('Full', 'Half'):
         out.append(P['Dive']['Deliver'])
         out.append(P['Dive']['Answer'])

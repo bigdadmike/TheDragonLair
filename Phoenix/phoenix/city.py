@@ -45,9 +45,9 @@ UPKEEP = 10                             # credits a head a day. Gandor 14:55: wa
 CLOCK_DAYS = 4                          # tables 3 (FIRST SETTING): a clock left alone ticks every four days
 FLUX_QUIET = 7                          # tables 2: seven quiet days, -1, never below the starting value
 FLUX_BANDS = [(3, 'calm'), (6, 'restless'), (8, 'loud'), (9, 'breaking'), (10, 'the green tide')]
-FLUX_LOOK = {'calm': 'The lights are steady.', 'restless': 'There is breachlight on the conduits.', 'loud': 'Breach quakes. Riftstalkers have been seen.',
+FLUX_LOOK = {'calm': 'The lights are steady.', 'restless': 'There is breachlight on the conduits.', 'loud': 'Breach quakes. Hollowbacks have been seen.',
              'breaking': 'People are leaving.', 'the green tide': 'The green tide is in.'}      # Gandor's table 2, his words
-TROUBLE = ['a shakedown', 'a pickpocket']                 # tables 1: small; a stray Riftstalker at Fluctuation 7 or more
+TROUBLE = ['a shakedown', 'a pickpocket']                 # tables 1: small; a stray Hollowback at Fluctuation 7 or more
 PRESSURE = ['a frozen account', 'a fixer who will not answer', 'a broadcast with your faces', 'black ICE in your usual node']   # R6
 
 
@@ -407,7 +407,7 @@ def delve_dc_shift(c):
 
 def street_trouble(c, salt=''):
     """Tables 1 (FIRST SETTING): one roll a night in the district the crew sleep in. Small, and separate from R6's hunts: a shakedown,
-    a pickpocket, a stray Riftstalker at Fluctuation 7 or more. Its own seeded stream. Returns None or {'at', 'what'}."""
+    a pickpocket, a stray Hollowback at Fluctuation 7 or more. Its own seeded stream. Returns None or {'at', 'what'}."""
     after_job = bool(c.get('night_at'))
     d = district(c, c.get('night_at') or c['at'])                         # addendum 2 C: after a job, the district the JOB was in (the way home)
     c['night_at'] = None
@@ -417,13 +417,13 @@ def street_trouble(c, salt=''):
         rate = max(rate * TROUBLE_AFTER_JOB[0], TROUBLE_AFTER_JOB[1])
     if r.random() * 100 >= rate:
         return None
-    what = 'a stray Riftstalker' if c['flux'][d['Id']] >= 7 else r.choice(TROUBLE)
+    what = 'a stray Hollowback' if c['flux'][d['Id']] >= 7 else r.choice(TROUBLE)
     ev = {'at': d['Id'], 'day': c['day'], 'what': what}
     if what == 'a pickpocket':
         ev['lost'] = min(c['credits'], 20)
         c['credits'] -= ev['lost']
-    elif what == 'a stray Riftstalker':
-        ev['foes'] = [rules.foe(max(1, c['level'] // 2), 'Riftstalker')]
+    elif what == 'a stray Hollowback':
+        ev['foes'] = [rules.foe(max(1, c['level'] // 2), 'Hollowback')]
     c['troubles'].append(ev)
     _note(c, 'TROUBLE %s %s' % (d['Id'], what))
     return ev
@@ -710,7 +710,7 @@ def _new_day(c, out):
         c['credits'] -= paid
         c['upkeep_paid'] += paid
         c['owed'] += cost - paid
-        out.append('Upkeep: %d credits.%s' % (paid, '' if paid == cost else ' You are %d short: somebody sleeps badly.' % (cost - paid)))
+        out.append('Upkeep: %d credits.' % cost if paid == cost else 'Upkeep: %d credits, and you had %d. Somebody sleeps badly.' % (cost, paid))   # RIFT-26: Shakespeare 12:20
     for did, until in list(c['closed'].items()):                                      # the tide goes out: the district falls to 7
         if c['day'] > until:
             del c['closed'][did]
@@ -746,6 +746,8 @@ def act(c, cmd, result=None):
     (phoenix.metasphere); left out, the engine's careful bot dives. Returns the lines."""
     if c['over']:
         return []
+    if cmd == 'need KEY-1 A':                                         # RIFT-26: the old single KEY-1 A (bots, old picks): pay if you can, else owe
+        cmd = 'need KEY-1 A1' if 'need KEY-1 A1' in [o['cmd'] for o in options(c)] else 'need KEY-1 A2'
     if cmd is None or cmd not in [o['cmd'] for o in options(c)]:
         c['log'].append('You cannot do that here.')
         return ['You cannot do that here.']
@@ -863,7 +865,7 @@ def act(c, cmd, result=None):
         if ch['Strain']:
             for h in c['crew']:
                 for x in rules.add_strain(h, c['dice'], 1, why=q['Title']):
-                    out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (h['name'], x['roll'], x['strain'], 'A MUTATION.' if x['mutated'] else 'Nothing yet.'))
+                    out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (h['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.'))
         said = D.get('Lines', {}).get('Remember', {})
         for p in D['People']:                                              # the people who would see it keep hold of it (Shakespeare's lines, by quest and choice)
             mine = said.get(p['Id'], {})

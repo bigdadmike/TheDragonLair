@@ -361,6 +361,26 @@ class View(object):
             lines.append((key, x, wr))
         lh = self.small.get_height() + 2
         need = sum(len(wr) * lh + 4 for _, _, wr in lines)
+        need_cut, hover_full = False, None
+        most = int((H - 10 - (top + 10)) * 0.62)                 # RIFT-30 (Dexter 14:06): the choices keep to the lower part, so what just happened stays readable
+        if need > most:                                          # too many: each choice on one line, cut with '...', its odds kept at the end
+            short = []
+            for key, x, wr in lines:
+                if len(wr) > 1:
+                    tail = ''
+                    if x.get('odds'):
+                        tail = '   [%d%% Full, %d%% Half, %d%% Fewer]' % (x['odds']['Full'], x['odds']['Half'], x['odds']['Fewer'])
+                    elif x.get('pct') is not None:
+                        tail = '   [%d%%]' % x['pct']
+                    room1 = mw - 70 - self.small.size(' ...' + tail)[0]
+                    head = x['label'].strip().replace('STORY (it takes the day): ', 'STORY: ').replace(' (it takes the day)', '')
+                    while head and self.small.size(head)[0] > room1:
+                        head = head[:-1]
+                    wr = [head.rstrip(' ,.;:') + ' ...' + tail]
+                short.append((key, x, wr))
+            lines = short
+            need_cut = True
+            need = sum(len(wr) * lh + 4 for _, _, wr in lines)
         y = H - 10 - need
         top_of_choices = y
         mouse = pygame.mouse.get_pos()
@@ -370,6 +390,8 @@ class View(object):
             live = x['cmd'] is not None
             if live and rect.collidepoint(mouse):
                 pygame.draw.rect(s, (24, 24, 40), rect)
+                if wr and wr[-1].find(' ...') >= 0 and len(wr) == 1 and need_cut:
+                    hover_full = x['label'].strip()                  # RIFT-27: a cut choice shows whole above while the mouse is on it
             sub_choice = x['label'].startswith('  ')
             s.blit(self.small.render(key + '.', True, AMBER if live else DIM), (16 + (14 if sub_choice else 0), y + 2))
             for i, ln in enumerate(wr):
@@ -388,13 +410,15 @@ class View(object):
             col = self.ink(raw)
             for ln in (self.wrap(raw, self.font, mw - 40) if raw else ['']):
                 out.append((ln, col))
+        if hover_full:                     # RIFT-27: the whole of the choice under the mouse, in place of the day's lines
+            out = [(ln, AMBER) for ln in self.wrap(hover_full, self.font, mw - 40)]
         self.map_hits = []
         if self.map_on and not d:          # Dexter RIFT-12: the map in place of the words
             self.map_hits = citymap.draw(s, (10, top + 8, mw - 20, room - 4), c, self.t, self.font, self.small)
             out = []
-        fit = max(1, room // fh)
-        if len(out) > fit:
-            out = [('...', DIM)] + out[-(fit - 1):]
+        fit = max(0, room // fh)
+        if len(out) > fit:                 # RIFT-30 (Dexter 14:06): out[-0:] is the WHOLE list, so a full choice list drew every line over it
+            out = ([('...', DIM)] + out[-(fit - 1):]) if fit > 1 else out[-fit:] if fit else []
         yy = top + 10
         for ln, col in out:
             s.blit(self.font.render(ln, True, col), (20, yy))

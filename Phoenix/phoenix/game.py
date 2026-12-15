@@ -314,7 +314,7 @@ def options(st):
         if st.get('Alcove'):                                       # PX-52 (P-2 table, Part 8): the game never skips the rest
             al = part(st).get('Alcove') or {}                    # PX-64: Shakespeare's landing words where a Part has them
             return [(al.get('Button', 'Rest here: a short rest. (The chamber beyond is the day\'s hardest room.)'), 'alcove:rest'),
-                    (al.get('Skip', 'Go on without resting. (Measured: someone goes down about twice as often.)'), 'alcove:on')]
+                    (al.get('Skip', 'Go on without resting. (Without a rest, the next room is a good deal harder.)'), 'alcove:on')]
         if st.get('FightNext') and part(st)['Id'] == 'p7' and not ({'sq-resistance', 'seal-tried'} & set(st['Flags'])):   # PX-53: the seal before the fight
             h = seal_hand(st)
             sk = best_skill(h, data('parts')['Fights']['p7-gate']['Seal']['Skills'])
@@ -518,7 +518,12 @@ def roll_one(st, name, face):
     if sl:                                                     # Pass a success; Close a miss by 1 to 3; Miss a failure
         key = 'Pass' if ok else ('Close' if dc - total <= 3 else 'Miss')
         if sl.get(key):
-            st['Out'].append('  ' + sl[key].replace('{name}', name))
+            said = st.setdefault('RoundSaid', {}) if len(st['Rolls']) > 1 else st.__setitem__('RoundSaid', {}) or st['RoundSaid']
+            if key == 'Pass' and '%s|%s' % (sk, key) in said:            # RIFT-29 (Shakespeare 12:40, 5): the same task's success line once a round
+                st['Out'].append('  %s finds the same.' % name)
+            else:
+                st['Out'].append('  ' + sl[key].replace('{name}', name))
+            said['%s|%s' % (sk, key)] = name                  # a str key: the state is saved as JSON
     if hp.get('To') == name:                                   # Shakespeare 15:46, the Help button's after-lines
         st['Out'].append('  ' + ("%s steadies %s's hand. It is enough." % (hp['By'], name) if ok else 'Two pairs of eyes, and both missed it.'))
     if face == 1:
@@ -748,7 +753,7 @@ def fight_options(st):
     if fd.get('Objective'):                                         # PX-43 (Gandor P-2 table, Part 6): the glitching stabilizer
         ob = fd['Objective']
         if h.get('AtObj'):
-            o.append(('%s: work %s (%s %s vs DC %d, %d%%; the Riftstalkers lose Phase step for a round)' % (h['Name'], ob['Name'], ob['Skill'],
+            o.append(('%s: work %s (%s %s vs DC %d, %d%%; the Hollowbacks lose Phase step for a round)' % (h['Name'], ob['Name'], ob['Skill'],
                       dice.signed(skill_bonus(h, ob['Skill'])[0] + style_bonus(st)), ob['Dc'], odds(st, h, ob['Skill'], ob['Dc'])), 'obj'))
         else:
             o.append(('%s: get to %s (the turn)' % (h['Name'], ob['Name']), 'toobj'))
@@ -900,7 +905,7 @@ def fight_act(st, cmd):
         st['Out'].append('[ROLL] %s, working %s: d20 %d %s %s = %d vs DC %d. %s.' % (h['Name'], ob['Name'], face, dice.signed(b), ob['Skill'], face + b, ob['Dc'], 'SUCCESS' if ok else 'FAILED'))
         if ok:
             f['SteadyUntil'] = f['Round'] + 1
-            st['Out'].append('  The stabilizer catches. The air goes still; for a round the Riftstalkers are only here.')
+            st['Out'].append('  The stabilizer catches. The air goes still; for a round the Hollowbacks are only here.')
     elif cmd == 'hold' and fd.get('Integrity'):
         hd = fd['Integrity']['Hold']
         b = skill_bonus(h, hd['Skill'])[0] + style_bonus(st)

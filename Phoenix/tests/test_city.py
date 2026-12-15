@@ -380,7 +380,7 @@ class Tables(unittest.TestCase):
         c = C(4); c['at'] = 'the-underveil'; c['flux']['the-underveil'] = 7; ev = None
         while not ev:
             c['day'] += 1; ev = city.street_trouble(c)
-        self.assertEqual(ev['what'], 'a stray Riftstalker')
+        self.assertEqual(ev['what'], 'a stray Hollowback')
 
     def test_market(self):
         c = C(); c['at'] = 'the-underveil'; self.assertEqual(city.price(c, 200), 150)

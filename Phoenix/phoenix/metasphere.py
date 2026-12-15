@@ -201,7 +201,7 @@ def _hurt(d, a, dmg, out):
         rises = rules.add_strain(a['ch'], d['dice'], 1, why='dumped from the dive')
         out.append(line('dumped', who=a['name'], fb=fb))
         for x in rises:
-            out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (a['name'], x['roll'], x['strain'], 'A MUTATION.' if x['mutated'] else 'Nothing yet.'))
+            out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (a['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.'))
         _note(d, 'DUMP %s fb%d' % (a['name'].split()[0], fb))
         if not standing(d):
             out.append(line('all_dumped'))
@@ -459,7 +459,7 @@ def act(d, cmd):
         K['adv'] = True
         out.append('%s spends a Breach Point: advantage. (%d left%s)' % (L['name'], L['ch']['bp'], ', OVERDRAWN: 1 Strain' if got['overdrawn'] else ''))
         for x in got['strain']:
-            out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (L['name'], x['roll'], x['strain'], 'A MUTATION.' if x['mutated'] else 'Nothing yet.'))
+            out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (L['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.'))
         _note(d, 'BP %s%s' % (cmd, ' overdraw' if got['overdrawn'] else ''))
     if voice:
         c = next(x for x in d['voice'] if x['about'] == cmd and not x['used'])
@@ -574,7 +574,7 @@ def act(d, cmd):
         out.append(line('gate_through'))                                   # Chapter 8: going through costs everyone who goes 1 Strain
         for a in standing(d):
             for x in rules.add_strain(a['ch'], d['dice'], 1, why='the Gate'):
-                out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (a['name'], x['roll'], x['strain'], 'A MUTATION.' if x['mutated'] else 'Nothing yet.'))
+                out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (a['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.'))
         d['got'] = True
         d['over'] = 'through'
         _note(d, 'OVER through')
@@ -621,7 +621,7 @@ def _listen(d, n, L, out):
     for c in d['voice']:
         out.append('  ' + words()['Voice'][c['about']])
     for x in rules.add_strain(L['ch'], d['dice'], VOICE_COST, why='the voice'):
-        out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (L['name'], x['roll'], x['strain'], 'A MUTATION.' if x['mutated'] else 'Nothing yet.'))
+        out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (L['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.'))
     _note(d, 'VOICE heard %s,%s' % (a, b))
 
 

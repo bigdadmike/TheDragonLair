@@ -147,7 +147,7 @@ def _hit_die(h, n=1):
 
 def _strain(c, h, n, why, out):
     for x in rules.add_strain(h, c['dice'], n, why=why):
-        out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (h['name'], x['roll'], x['strain'], 'A MUTATION.' if x['mutated'] else 'Nothing yet.'))
+        out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (h['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.'))
 
 
 def _fight(c, ranks, name, out):
@@ -214,8 +214,9 @@ def options(c):
                 ways = ['LOUD']                                     # R15 s1: hunted by the holder, only LOUD
             for w in ways:
                 extra = ''
-                if part == 'KEY-1' and w == 'A':
-                    extra = '; the price: %s' % _price_text(c)
+                if part == 'KEY-1' and w == 'A':                   # RIFT-26 (Gandor 12:10): A is EITHER/OR, two buttons (Shakespeare 12:15 words)
+                    o += _key1_a(c)
+                    continue
                 if part == 'KEY-1' and w == 'LOUD':
                     extra = '; a fight first (three of rank 5); %s -2' % n['holder']
                 o.append(_label(c, part, w, extra))
@@ -232,6 +233,26 @@ def options(c):
                     extra = '; the Riftguard -3, and the ACT ENDS TONIGHT'
                 o.append(_label(c, part, w, extra))
     return o
+
+
+KEY1_A = {'A1': ('A: Pay it in credits.', '%d credits, counted out on the arm of the chair. Nobody owes anybody anything.'),
+          'A2': ('A: Owe him the favour.', 'No money changes hands. They will name it later, and you will not like when.')}
+
+
+def _key1_a(c):
+    """RIFT-26: KEY-1 A as two buttons, pay (A1, only if the crew can) or owe the favour (A2). Never both."""
+    p, known = _price(c)
+    out = []
+    for k in ('A1', 'A2'):
+        if k == 'A1' and c['credits'] < p:
+            continue
+        o = _label(c, 'KEY-1', 'A')
+        a = next(x for x in W()['Parts']['KEY-1']['Approaches'] if x['Id'] == 'A')
+        text, risk = KEY1_A[k]
+        o['label'] = o['label'].replace(a['Text'], text, 1).replace(a['Risk'], risk % p if '%d' in risk else risk, 1)
+        o['cmd'] = 'need KEY-1 %s' % k
+        out.append(o)
+    return out
 
 
 def _price(c):
@@ -267,8 +288,11 @@ def act(c, cmd):
     else:
         need = part.split('-')[0]
         _scene(c, part, out)
-        a = next(x for x in W()['Parts'][part]['Approaches'] if x['Id'] == way)
-        out.append('> %s' % a['Text'])
+        if part == 'KEY-1' and way == 'A':                               # RIFT-26: the old single A (bots, old picks): pay if you can, else owe
+            way = 'A1' if c['credits'] >= _price(c)[0] else 'A2'
+            cmd = 'need KEY-1 %s' % way
+        a = next(x for x in W()['Parts'][part]['Approaches'] if x['Id'] == way[:1] or x['Id'] == way)
+        out.append('> %s' % (KEY1_A[way][0] if way in KEY1_A else a['Text']))
         dc = next(o['dc'] for o in options(c) if o['cmd'] == cmd)
         globals()['_' + part.replace('-', '_')](c, way, dc, out)
         n['log'].append('%d %s %s' % (c['day'], part, way))
@@ -298,20 +322,20 @@ def _KEY_1(c, way, dc, out):
             return
     band, said, missed = _round(c, 'KEY-1', dc, out, way=way)
     out.append(said)
-    if way == 'A':
+    if way in ('A1', 'A2'):                           # RIFT-26 (Gandor 12:10): either/or, the player's pick
         p, known = _price(c)
         if known:
             out.append(line('KEY-1', 'known_discount'))
-        if c['credits'] >= p:
+        if way == 'A1':
             c['credits'] -= p
             out.append('Paid: %d credits.' % p)
         elif known:
-            out.append('You cannot pay. He waves it away: you are known here.')
+            out.append('He waves the favour away: you are known here.')
         else:
             flag(c, 'FAVOUR-OWED')
             out.append(line('KEY-1', 'favour_owed'))
             out.append('(FAVOUR OWED: one job for %s, unpaid, before the act ends.)' % _city()._the(n['holder']).replace('The ', 'the '))
-        if band == 'HALF':                            # R10: EVERY missed hero owes the favour too (Gandor 19:02, 3); say why (Doc 19:04, 2)
+        if band == 'HALF' and way == 'A2':            # R10: EVERY missed hero owes the favour too; never on A1 (Shakespeare 12:15) (Gandor 19:02, 3); say why (Doc 19:04, 2)
             flag(c, 'FAVOUR-OWED')
             for m in missed:
                 flag(c, 'FAVOUR-OWED=%s' % m)
@@ -536,7 +560,8 @@ def end_act(c):
     cs = W()['CS-A1']
     out = [] if n['flags'] and 'BRANNOCK-ANSWER=LOUD' in n['flags'] else [W()['Parts']['ACT']['all_three']]
     out += ['', 'CS-A1. %s' % cs['Title'].upper()] + ['  ' + l for l in cs['Lines']]
-    out.append('(Act 1 is over. Flags carried: %s.)' % (', '.join(f for f in n['flags'] if f not in ('VOICE-GATE', 'REASON-GATE', 'REASON-HARD', 'VOICE-CARRIED')) or 'none'))
+    out.append('Act 1 is over.')                                     # RIFT-26 (Gandor 12:10): the flags go to the log, not the screen
+    n['log'].append('act 1 over; flags carried: %s' % (', '.join(f for f in n['flags'] if f not in ('VOICE-GATE', 'REASON-GATE', 'REASON-HARD', 'VOICE-CARRIED')) or 'none'))
     c['act_over'] = True
     return out
 

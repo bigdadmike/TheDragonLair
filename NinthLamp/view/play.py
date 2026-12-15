@@ -1167,7 +1167,7 @@ class View(object):
         # full size, drawn from the top of the screen down so the nearer one overlaps the farther
         side = (back[1], back[0])
         file = []
-        for i in range(4):
+        for i in range(min(4, len(w.party))):                         # Dexter push 3: three walk on after the crown or the lamp takes one
             st = (5 if i % 2 else -5) * (i > 0)
             file.append((py + back[1] * 22 * i + side[1] * st, px + back[0] * 22 * i + side[0] * st, i))
         alone = teller(w)                                            # Dexter NL-128: an interlude told by one person shows that one person

@@ -20,7 +20,7 @@
      "Look": "city"
     },
     {
-     "Text": "GREEN comes through the walls of every building at once, not the windows: the walls. No cut. The color fills the frame from the inside of things.",
+     "Text": "GREEN comes through the walls of every building at once, not the windows: the walls. No cut. The colour fills the frame from the inside of things.",
      "Dur": 8,
      "Look": "greenrise"
     },
@@ -229,7 +229,7 @@
    "Title": "He Talks While He Shoots",
    "Frames": [
     {
-     "Text": "INT. TRANSIT TUNNEL. Two tears in the air ahead; Riftstalkers step out, flickering.",
+     "Text": "INT. TRANSIT TUNNEL. Two tears in the air ahead; Hollowbacks step out, flickering.",
      "Dur": 5,
      "Look": "tunnel"
     },
@@ -262,7 +262,7 @@
      "Look": "bell"
     },
     {
-     "Text": "Three pedestals: a flame with nothing to burn, a shard of cold light, a prism with no color.",
+     "Text": "Three pedestals: a flame with nothing to burn, a shard of cold light, a prism with no colour.",
      "Dur": 8,
      "Look": "bell"
     },
@@ -295,7 +295,7 @@
      "Look": "camp"
     },
     {
-     "Text": "Small talk: the crew's camp lines (iconic voices, book additions D; for made crews, lines by class). One laugh. One silence.",
+     "Text": "Somebody tells a story about the market. Somebody laughs. Somebody does not, and nobody asks why. Nobody says the Spire's name.",
      "Dur": 18,
      "Look": "camp"
     },
@@ -305,7 +305,7 @@
      "Look": "camp"
     },
     {
-     "Text": "On the Prism of the Forgotten, for the first time, a color: it shows the far stair, and a path down it that is not on any map.",
+     "Text": "On the Prism of the Forgotten, for the first time, a colour: it shows the far stair, and a path down it that is not on any map.",
      "Dur": 7,
      "Look": "prismpath"
     },

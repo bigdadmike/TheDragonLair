@@ -21,7 +21,7 @@ class Needs(unittest.TestCase):
     def test_closed_before_day_five(self):
         c = city.new_city(D, seed=7)
         self.assertEqual(cmds(c), [])
-        city.act(c, 'sleep'); self.assertIn('need KEY-1 A', cmds(c))
+        c['credits'] = 340; city.act(c, 'sleep'); self.assertIn('need KEY-1 A1', cmds(c)); self.assertIn('need KEY-1 A2', cmds(c))
 
     def test_the_gates(self):
         c = C()
@@ -35,7 +35,7 @@ class Needs(unittest.TestCase):
         city.act(c, 'need KEY-1 B')
         self.assertEqual(c['day'], day + 1); self.assertEqual(c['part'], 1)
         self.assertEqual(needs.start(c)['stage']['KEY'], 1)
-        self.assertIn('need KEY-2 A', cmds(c)); self.assertNotIn('need KEY-1 A', cmds(c))
+        self.assertIn('need KEY-2 A', cmds(c)); self.assertNotIn('need KEY-1 A1', cmds(c))
         city.act(c, 'go %s' % D['Districts'][0]['Links'][0] if False else 'sleep')
 
     def test_key2_fights_the_table_rows_and_levels_to_seven(self):

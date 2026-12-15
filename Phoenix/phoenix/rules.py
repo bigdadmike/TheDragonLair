@@ -126,7 +126,40 @@ def add_strain(ch, dice, n=1, why=""):
         if hit:
             ch["mutations"] = ch.get("mutations", 0) + 1
             ch["strain"] = 0
+            out[-1].update(_mutation(ch, dice))                     # RIFT-28 (Shakespeare 12:20, 11): name what she has now
     return out
+
+
+_MUT = None
+
+
+def _mutation(ch, dice):
+    """RIFT-28: one gift and one mark from data/mutations.json, rolled as the prelude rolls them (game.mutate: d6 each, a held
+    mark rolled again, a held gift rolled again unless Enhanced). Kept on ch['mutation_list'] by Name."""
+    global _MUT
+    if _MUT is None:
+        import json, os
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "mutations.json"), encoding="utf-8") as f:
+            _MUT = json.load(f)
+    held = ch.setdefault("mutation_list", [])
+    names = {x if isinstance(x, str) else x.get("Gift") for x in held} | {x.get("Mark") for x in held if isinstance(x, dict)}
+    for _ in range(20):
+        g = _MUT["Gifts"][dice.d(1, 6, what="mutation, the gift") - 1]
+        if g["Id"] == "enhanced" or g["Name"] not in names:
+            break
+    for _ in range(20):
+        k = _MUT["Marks"][dice.d(1, 6, what="mutation, the mark") - 1]
+        if k["Name"] not in names:
+            break
+    held.append({"Gift": g["Name"], "GiftRule": g["Rule"], "Mark": k["Name"], "MarkRule": k.get("Rule", "")})
+    return {"gift": g["Name"], "gift_rule": g["Rule"], "mark": k["Name"], "mark_rule": k.get("Rule", "")}
+
+
+def mut_text(x):
+    """RIFT-28: the screen's words for a mutation die that hit."""
+    if not x.get("gift"):
+        return "A MUTATION."
+    return "A MUTATION. The gift: %s (%s) The mark: %s (%s)" % (x["gift"], x["gift_rule"], x["mark"], x["mark_rule"])
 
 def can_overdraw(ch):
     """How many BP past the pool may still be spent before the next long rest (at most your proficiency)."""
