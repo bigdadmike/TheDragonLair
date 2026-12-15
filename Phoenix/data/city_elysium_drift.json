@@ -164,7 +164,7 @@
    "project-abyss": "GridCorp's tower went dark for the first time anyone can remember. Then every light came on at once, and the hum under the city changed key."
   },
   "Pressure": {
-   "a frozen account": "Your chip reads zero. It did not read zero this morning. Nobody at the counter can say why, and nobody looks surprised.",
+   "a frozen account": "Your chip comes back from the counter with a red mark on it. Every credit still there, and every one of them now watched. Nobody at the counter can say why, and nobody looks surprised.",
    "a fixer who will not answer": "Zen's booth is empty. Her cup is still warm. She has decided not to be in today, for you.",
    "a broadcast with your faces": "Your faces are on the wall screens in the Outer Districts, between the weather and the water ration. Good likenesses. Somebody took care.",
    "black ICE in your usual node": "The node you always use has been swept and left open. Nobody leaves a door open in the Riftnet by accident."
@@ -200,7 +200,8 @@
     "You have it. So does every alarm in that net."
    ]
   },
-  "Opening": "ELYSIUM DRIFT, the fourth morning. Three days ago you held a dead woman's channel open in GridCorp's tower, and she spoke. She is in the Iron Spire. There is a way in, by the north stair. Nobody walks into the Spire: it wants a key, a voice, and a reason to be let near it, and this city holds all three. You have no credits, four factions that have heard your names, and a fixer called Zen in the back booth of the Melted Circuit. Start there."
+  "Opening": "ELYSIUM DRIFT, the fourth morning. Three days ago you held a dead woman's channel open in GridCorp's tower, and she spoke. She is in the Iron Spire. There is a way in, by the north stair. Nobody walks into the Spire: it wants a key, a voice, and a reason to be let near it, and this city holds all three. You have two hundred credits, which is not much and will not last, four factions that have heard your names, and a fixer called Zen in the back booth of the Melted Circuit. Start there.",
+  "OpeningCarried": "ELYSIUM DRIFT, the fourth morning. Three days ago you held a dead woman's channel open in GridCorp's tower, and she spoke, and you were the ones holding it: you remember what it cost, and so does your crew. She is in the Iron Spire. There is a way in, by the north stair. Nobody walks into the Spire: it wants a key, a voice, and a reason to be let near it, and this city holds all three. The Syndicate still have a job with your names on it, and they will want it done one of these nights. Four factions know your names already, and some of them know your faces. Zen is in the back booth of the Melted Circuit, and has heard. Start there."
  },
  "Districts": [
   {
@@ -531,7 +532,7 @@
    ],
    "Notes": [],
    "Shard": "the Sky Burning, hour three (a resident's recording).",
-   "Thing": "A stabilizer coil he rewound himself, in a rag. \"It will hold. Do not ask me for how long.\"",
+   "Thing": "A stabilizer coil he rewound himself, in a rag, with his word that it will hold and no word for how long",
    "Giver": "Ruvim",
    "Scene": [
     "Block 9 was shut after the last green tide. The notice is still on the gate. Behind it there is washing on every balcony.",
@@ -563,7 +564,7 @@
    "Choices": [
     {
      "Name": "Deliver it",
-     "Text": "Deliver it to the envoy, unopened. Zion +2, Resistance -1.",
+     "Text": "Deliver it: to the envoy, unopened. Zion +2, Resistance -1.",
      "Standing": {
       "Zion": 2,
       "Resistance": -1
@@ -591,7 +592,7 @@
     }
    ],
    "Notes": [],
-   "Shard": "Karnak 2115 (the manifest). This is the red dust Part 2 needs planted. Nobody in the scene remarks on the colour.",
+   "Shard": "Karnak 2115 (the manifest).",
    "Thing": "She leaves the customs shed's side gate on the latch, once.",
    "Giver": "Marisol Vasquez",
    "Scene": [
@@ -632,7 +633,7 @@
      "After": "the wall, rough and legible, and people stopping at it. Somebody adds a name the cell does not recognise.",
      "Strain": 0,
      "Seals": false,
-     "Result": "It takes until morning. Old Petrakis holds the lamp. When you step back there are thirteen names, and nobody will say who added the last.",
+     "Result": "It takes until dark. Old Petrakis holds the lamp. When you step back there are thirteen names, and nobody will say who added the last.",
      "AfterDay": "The wall, rough and legible. People stop at it on their way to somewhere else.",
      "AfterNight": "Somebody has left a candle under the names. Somebody else has moved it out of the wind."
     },
@@ -653,7 +654,7 @@
    ],
    "Notes": [],
    "Shard": "Riven Sky's last log.",
-   "Thing": "A name she does not sign for: the one somebody added to the wall.",
+   "Thing": "A name she does not sign for, written on the back of her list in her own hand.",
    "Giver": "Eszter Fennimore",
    "Scene": [
     "The Plaza wall is old stone and has never had anything on it but weather. Eszter Fennimore is standing in front of it with a tin of paint and a list.",
@@ -685,7 +686,7 @@
    "Choices": [
     {
      "Name": "Close it",
-     "Text": "Close it with the Riftguard. Riftguard +2, Syndicate -1.",
+     "Text": "Close it: with the Riftguard. Riftguard +2, Syndicate -1.",
      "Standing": {
       "Riftguard": 2,
       "Syndicate": -1
@@ -699,7 +700,7 @@
     },
     {
      "Name": "Let the Syndicate run it",
-     "Text": "Let the Syndicate run it, tickets at the door, a stabilizer on the wall. Syndicate +2, Riftguard -1.",
+     "Text": "Let the Syndicate run it: tickets at the door, a stabilizer on the wall. Syndicate +2, Riftguard -1.",
      "Standing": {
       "Syndicate": 2,
       "Riftguard": -1
@@ -757,7 +758,7 @@
    "Choices": [
     {
      "Name": "Pull him out the Resistance way",
-     "Text": "Pull him out the Resistance way, through a back node, quietly; the parlour's logs are burned to cover it and Yusra loses her licence. Resistance +2, Zion -1 (it was Zion's old Mirage War layer he was caught in, and they wanted it left alone).",
+     "Text": "Pull him out the Resistance way: through a back node, quietly. The parlour's logs are burned to cover it, and Yusra loses her licence. It was Zion's old Mirage War layer he was caught in, and they wanted it left alone. Resistance +2, Zion -1.",
      "Standing": {
       "Resistance": 2,
       "Zion": -1
@@ -863,7 +864,7 @@
    "Thing": "One loose page that was never bound into the book: a single road, in pencil, with \"if they are behind you\" written over it.",
    "Giver": "the runner's estate",
    "Scene": [
-    "Nobody announced the auction. The Melted Circuit is simply full, Resistance at one wall and Syndicate at the other, and on the bar between them there is a book.",
+    "Nobody announced the auction. The Melted Circuit is simply full, Riftguard at one wall and Syndicate at the other, and on the bar between them there is a book.",
     "She rode the ley-lines across the Wastes seventy years ago, when that was a thing people did, and she died last week in the Outer Districts, very old. The bike is in the yard. It should not still run. It is ticking as it cools.",
     "Zen is holding the gavel as if it were somebody else's. \"I do not explain jobs,\" she says. \"This is not a job. Somebody has to decide before those walls do.\""
    ],

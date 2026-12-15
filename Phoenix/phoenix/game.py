@@ -334,8 +334,10 @@ def options(st):
         return [('Go on.', 'go:after')]
     if s == 'fight':
         return fight_options(st)
-    if s == 'end':
-        return [('Play again.', 'restart')]
+    if s == 'tocity':                                             # RIFT-23: a window that cannot open the city (the browser) is not left empty
+        return [('Elysium Drift opens in the PC game. Play again.', 'restart')]
+    if s == 'end':                                                # RIFT-23: the prelude goes on into the city with this crew
+        return [('Go on to Elysium Drift: act 1, with this crew.', 'tocity'), ('Play again.', 'restart')]
     return []
 
 
@@ -483,6 +485,9 @@ def act(st, cmd):
         return fight_start(st)
     if s == 'fight':
         return fight_act(st, cmd)
+    if verb == 'tocity' and s == 'end':                          # RIFT-23: the view hands the crew to the city (city.from_prelude)
+        st['Screen'] = 'tocity'
+        return
     if verb == 'restart':
         st.clear()
         st.update(new_game())

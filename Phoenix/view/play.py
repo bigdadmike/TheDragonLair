@@ -792,6 +792,15 @@ def main():
                 run = False
             else:
                 run = handle(v, ev) and run
+        if v.st.get('Screen') == 'tocity':                         # RIFT-23: the prelude is done; the same window opens the city with this crew
+            import city as cityview                                 # view\city.py (the city's screen)
+            from phoenix import city as citycore
+            c = citycore.from_prelude(v.st)
+            v.st['Screen'] = 'end'
+            game.save(v.st, SAVE)                                   # the prelude's last state stays on F9
+            citycore.save_city(c, cityview.SAVE)                    # and the city starts saved: Play-ElysiumDrift --load opens it
+            cityview.loop(screen, cityview.View(screen, c=c))
+            return
         v.tick(clock.get_time() / 1000.0)
         v.draw()
         pygame.display.flip()

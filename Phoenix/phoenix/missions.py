@@ -217,8 +217,7 @@ def _zion_answer(c, way, out):
         out.append(P['Dive']['Read'])
         out.append(P['Lines']['read_pays'])
         flag(c, 'read-the-second-opinion')
-        c.setdefault('shards', []).append(P['Shard'])
-        out.append('A shard: %s.' % P['Shard'])
+        out += city.shard_found(c, P['Shard'])
         _paid(c, 'ZION-1', out, why='read')
     else:
         out.append(P['Dive']['NotRead'])

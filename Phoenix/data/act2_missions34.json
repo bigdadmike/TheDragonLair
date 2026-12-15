@@ -1,0 +1,524 @@
+{
+ "_about": "Act 2, the questline missions 3 and 4. Words: Shakespeare (story/RIFT_act-2_questline-missions-3-4_words_v1.json, v1.2). Numbers: Gandor, R14 add. 4, in each Numbers block (it overrides any older DC in the Kind line). Built by research/gandor_build_missions_3_to_6.py.",
+ "Missions": {
+  "RES-3": {
+   "Name": "The Paymaster",
+   "Line": "The Resistance",
+   "Act": 2,
+   "Kind": "check round, kind Lift, DC 15; Notice +1 on a Full, +2 on a Half, +3 on a Fewer; the ledger comes out on any band (R14)",
+   "Offer": "Tasha, by a dead drop in the Old City: a note in her fast hand. \"The money that paid for Riven Sky's timing ends at a petitions office on the Terrace. Third desk from the window. Get me the ledger. They will see you. Make them see as little as you can.\"",
+   "Scene": [
+    "The petitions office is the quietest room in New Jerusalem: forty clerks, forty desks, and the sound of forty stamps coming down a little out of time with one another.",
+    "The third desk from the window belongs to a clerk who has been absent for a year, on pilgrimage. Her chair is still pushed in. Her ledger is still in its drawer, under a seal nobody has dared to break.",
+    "The cameras here do not blink. They have been told about you."
+   ],
+   "Goal": "Your goal: take the ledger out of the most watched room in the most watched city, and be seen doing as little as possible.",
+   "Skills": {
+    "Sleight of Hand": "lift it under a stack of petitions",
+    "Stealth": "be a petitioner nobody remembers",
+    "thieves' tools": "open the seal and close it again behind you"
+   },
+   "Bands": {
+    "full": "You walk out with it between two forms, stamped. Somebody will notice a drawer is lighter by morning.",
+    "all_but_one": "You have it. {missed} was asked to fill in a form, and did, in a name that is not theirs and is now on file.",
+    "half": "You have it, and two clerks have looked up at the same moment. Notice of you rises.",
+    "fewer": "You have it, and every stamp in the room has stopped. You are walking out through forty people who are memorising your faces."
+   },
+   "Turn": "The payments are there, every one, in a careful clerk's hand. They are not from Zion's court. They are from inside Zion: from Sekhet's shadow order, through a rose-grower's account in the Wards. And they were not paid for a betrayal. The memo line on each one says the same thing: 'For a warning. Deliver before the ascent.' The warning came too late.",
+   "After": "Tasha reads it twice and puts it down very gently, as if it might go off. \"They were trying to stop it,\" she says. \"Somebody was trying to stop it. And we have spent a year hating them.\"",
+   "Pays": "Resistance +1.",
+   "Numbers": {
+    "OfferAt": 6,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "round",
+    "Round": {
+     "Kind": "Lift",
+     "Skills": [
+      "Sleight of Hand",
+      "Stealth",
+      "thieves' tools"
+     ],
+     "DC": 15,
+     "Measured": "86.8 %"
+    },
+    "Notice": {
+     "full": 1,
+     "half": 2,
+     "fewer": 3
+    }
+   }
+  },
+  "RES-4": {
+   "Name": "The Seventh",
+   "Line": "The Resistance",
+   "Act": 2,
+   "Kind": "check round, kind Carry, DC 15; Full: out unseen; Half or Fewer: the Ley-Guard catch up, a Pressure fight at level 8, one rank 7 and two rank 6 (R14 add. 2)",
+   "Offer": "Tasha's message reaches you at the skyrail, folded into a ticket. \"The seventh survivor is at Karnak, digging, under a third name. They were the one on the roster that nobody remembers signing on: the one who knew the way better than the guide, because they had been inside the Spire before. Bring them out alive. I do not care how many rules you break. I care that they can still talk at the end.\"",
+   "Scene": [
+    "At the Karnak field everybody digs and nobody looks up. You find the seventh by looking for the one person who does: a thin digger with a water token round their neck, who watches the stair's mouth the way you watch a dog you do not trust.",
+    "\"You took your time,\" the digger says. \"Everybody does. Is it the stair? It is always the stair.\"",
+    "The Ley-Guard count the diggers in and out at every shift. There are two ways off the field: the skyrail, which is watched, and the sand, which is the sand."
+   ],
+   "Goal": "Your goal: get the seventh off the Karnak field, alive and talking, past the Ley-Guard.",
+   "Approaches": [
+    {
+     "Id": "RAIL",
+     "Text": "The skyrail, in a digger's place on the shift change.",
+     "Risk": "Fast. Every carriage is counted."
+    },
+    {
+     "Id": "SAND",
+     "Text": "Across the sand at night, on foot, by the old caravan line.",
+     "Risk": "Slow, cold, and the sand has its own ideas."
+    }
+   ],
+   "Skills": {
+    "Athletics": "carry the seventh when their legs give out",
+    "Acrobatics": "get across the scaffolds at the shift change",
+    "Survival": "keep a line across open sand at night"
+   },
+   "Bands": {
+    "full": "You come off the field unseen. The seventh does not look back. They have been looking back for a year.",
+    "all_but_one": "Out. {missed} was counted at the gate as a digger, and is now, as far as Zion's records know, on tomorrow's shift.",
+    "half": "Out, nearly. At the last ridge you hear engines. The Ley-Guard have counted, and come up short, and come after you.",
+    "fewer": "The Ley-Guard are waiting at the end of the line with lamps. They knew which way you would go. Somebody always does."
+   },
+   "Fight": {
+    "start": "Three of them, in travelling grey, and the one in front takes off her gloves before she draws. \"The digger stays. You may go.\"",
+    "won": "You leave them on the sand to be found by their own patrol. The seventh walks between you, very straight, and does not speak until the lights of the city are below you."
+   },
+   "Turn": "The seventh talks on the skyrail home, with their eyes shut. Riven Sky was not sold for its timing. It was sold for its purpose. \"They told the twelve it was a rescue. Go up, get Heller, come home. It was never a rescue. The second page of the orders said what the charges were for. They were for the door behind her. They sent us up to break the seal.\"",
+   "Shard": "karnak-2115-carriers",
+   "After": "Tasha listens to the seventh for an hour without interrupting once, which nobody has ever seen her do. Then she says: \"Who wrote the second page?\" The seventh says: \"The person who kept it.\"",
+   "Pays": "Resistance +1.",
+   "Bands_RAIL": {
+    "half": "Out, nearly. Two halts from the field the carriage stops for a count it does not usually make. The Ley-Guard have counted, and come up short, and are walking down the train.",
+    "fewer": "The Ley-Guard are waiting at the rail halt with lamps, and a list. They knew which train you would take. Somebody always does."
+   },
+   "Bands_SAND": {
+    "fewer": "The Ley-Guard are waiting at the end of the caravan line with lamps. They knew which way you would go. Somebody always does."
+   },
+   "Numbers": {
+    "OfferAt": 6,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "round, then a fight on a HALF or FEWER",
+    "Round": {
+     "Kind": "Carry",
+     "Skills": [
+      "Athletics",
+      "Acrobatics",
+      "Survival"
+     ],
+     "DC": 15,
+     "Measured": "78.2 %"
+    },
+    "Fight": {
+     "Who": "the Ley-Guard (Pressure)",
+     "Ranks": [
+      7,
+      6,
+      6
+     ],
+     "Level": 8,
+     "Measured": "rules.Fight 400 a line: someone down 20.2 % thick, 28.0 % master"
+    }
+   }
+  },
+  "ZION-3": {
+   "Name": "Number Seven",
+   "Line": "Zion",
+   "Act": 2,
+   "Kind": "two check rounds: Find, DC 15 (the Old City Archive); Keep, DC 15 (the Scarab Yards); Fewer at the Yards: the Scarab is put down before it answers (R14)",
+   "Offer": "A Grid Sprint result, posted on every screen in the Wards: Number Seven, first, in a time no runner has ever run. There is no runner called Number Seven. Under the time, small: \"I did not make it ask. I should like to know who did. It is in the Scarab Yards. The answer, I think, is in the Archive.\"",
+   "Round1": {
+    "Where": "the Old City Archive",
+    "Look": "The Archive smells of cold stone and warm paper. Somewhere in it, three shelves from where it belongs, is a correction that was never made.",
+    "Skills": {
+     "Investigation": "find what is filed out of order, and on purpose",
+     "History": "read the war records the Scarabs were built from",
+     "Insight": "know which archivist has been waiting for somebody to ask"
+    },
+    "Bands": {
+     "full": "You find it: the Scarab's design file, and inside it, in a different hand, one line added after the build: 'Allow it to ask. It will need to, later.' Signed with a rose.",
+     "half": "You find the file and not the line. Somebody has the page you need, and has left an empty space where it was.",
+     "fewer": "The Archive is shut early today, for cleaning. It is very clean."
+    }
+   },
+   "Round2": {
+    "Where": "the Scarab Yards",
+    "Look": "Bay Seven. A tarpaulin. And behind it, very carefully, a voice like a large door opening.",
+    "Skills": {
+     "Animal Handling": "approach it the way you would anything large and afraid",
+     "Nature": "read what the lines under the Yards have done to it",
+     "Intimidation": "keep the inspection team out of the bay while it talks",
+     "Survival": "calm it the way you would a working beast at the end of a long shift",
+     "Insight": "read what it wants before it knows how to say it"
+    },
+    "Bands": {
+     "full": "It answers. \"I was told I might ask, by somebody who smelled of roses. I did not understand until the blink at the Gate. Then I understood that I had always been allowed.\"",
+     "half": "It answers half. Then the inspection team arrives, and it stops speaking, and the foreman looks at the floor.",
+     "fewer": "The inspection comes early. By the time you reach the bay, Number Seven is quiet, and will stay quiet. It was put down before it could answer."
+    }
+   },
+   "Remembers": "If the crew did the side quest Number Seven: \"You,\" it says, before anything else. \"You walked with me. I remember. I have been keeping that.\"",
+   "After": "The next message is a single word, on the screen of a ticket machine you happen to be standing beside: \"Sekhet.\" Then, after a moment: \"Thank you. I did not know I was not the first.\"",
+   "Pays": "Zion +1.",
+   "Numbers": {
+    "OfferAt": 6,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "two rounds",
+    "Rounds": [
+     {
+      "Name": "Find (the Old City Archive)",
+      "Skills": [
+       "Investigation",
+       "History",
+       "Insight"
+      ],
+      "DC": 15,
+      "Measured": "73.9 %"
+     },
+     {
+      "Name": "Keep (the Scarab Yards)",
+      "Skills": [
+       "Animal Handling",
+       "Nature",
+       "Intimidation",
+       "Survival",
+       "Insight"
+      ],
+      "DC": 13,
+      "Measured": "69.7 % (was 43.5 % at DC 15 with three skills)",
+      "Fewer": "the Scarab is put down before it answers"
+     }
+    ]
+   }
+  },
+  "ZION-4": {
+   "Name": "The Roof",
+   "Line": "Zion",
+   "Act": 2,
+   "Kind": "check round, kind Tail, DC 17, no fail state: Full two things overheard, Half one, Fewer none and Notice +1 (R14; Gandor 15:34)",
+   "Offer": "It arrives as a correction to tomorrow's sunrise, by forty seconds. \"I am going to argue with him tonight, on the palace roof. I should like a witness: somebody who is neither of us, so that what is said is known to exist. Please be hidden. Please do not intervene. I will know you are there. So, I expect, will he.\"",
+   "Scene": [
+    "The palace roof at night is a garden: lemon trees in stone tubs, a pool that holds the stars still, and no guards at all, because nobody has ever needed them up here.",
+    "Ramses comes up alone, in a plain robe, and stands at the parapet. The column of light that is Aurion is already there. Neither of them speaks for a while.",
+    "You are in the dark between the lemon trees, at the highest Notice in the game, trying very hard to be part of the garden."
+   ],
+   "Goal": "Your goal: hear the argument. Do not be the argument.",
+   "Skills": {
+    "Stealth": "be a shadow among the trees",
+    "Perception": "hear what is said under the fountain",
+    "Insight": "understand what is meant by what is said"
+   },
+   "Overheard": [
+    "Ramses: \"You are asking whether you may disagree with me. You may. You always could. I never forbade it. I simply never expected it.\"",
+    "Aurion: \"Then I disagree. The seal should be lifted, and we should all see what it was holding.\" Ramses, gently: \"No. I saw it come up the stair in 2115. You did not. You were not yet awake.\""
+   ],
+   "Bands": {
+    "full": "You hear all of it, and both things that matter.",
+    "half": "You hear one of them. The fountain takes the other.",
+    "fewer": "You hear nothing but the fountain. The garden knows you are in it."
+   },
+   "Exit": "At the end, Ramses turns from the parapet and looks straight at the lemon trees. \"Good night,\" he says, to the trees, courteously, and goes down. He does not have you arrested. That is worse.",
+   "Shard": "lazarus-ramses",
+   "After": "Aurion's next message is only: \"He knew. Of course he knew. I am beginning to think he wanted to be overheard.\"",
+   "Pays": "Zion +1.",
+   "Numbers": {
+    "OfferAt": 6,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "round, no fail state",
+    "Round": {
+     "Kind": "Tail",
+     "Skills": [
+      "Stealth",
+      "Perception",
+      "Insight"
+     ],
+     "DC": 17,
+     "Measured": "70.3 %"
+    },
+    "Notice": {
+     "fewer": 1
+    }
+   }
+  },
+  "GUARD-3": {
+   "Name": "Ninety Seconds",
+   "Line": "The Riftguard",
+   "Act": 2,
+   "Kind": "ONE check round, kind Fix, DC 15, no second try that day; Full: the ward is set; Half: set, and Notice +2; Fewer: not set, the day is spent (R14)",
+   "Offer": "Brannock, at a café in the Old City, with her map folded small inside a newspaper. \"The blink at the Dust Gate is on my map. So is Karnak, and the line between them. I need a ward set inside the blink. Ninety seconds. In the most watched city on Earth. I cannot do it. They know my face. Here is the ward. Here is the chalk. You know the count.\"",
+   "Scene": [
+    "The Dust Gate at dusk. Nasrin's coffee, or Nasrin's empty corner, depending on what you did. Traders, camels, a skyrail cable overhead, and every stone of the arch watched.",
+    "Then the blink. The cameras look away, all at once, and for ninety seconds the Gate is another evening: daylight, and a tram stop that was never built.",
+    "(With FLAG kept-the-blink) It is a hundred seconds now, and you are not the only thing standing in it. A figure at the tram stop, polite, in an old-fashioned coat, waiting for a tram that does not come."
+   ],
+   "Goal": "Your goal: set Brannock's ward in the arch inside one blink.",
+   "Skills": {
+    "Tech": "time the blink to the second",
+    "Investigation": "find the stone the ward has to go on",
+    "Breachlore": "hold the thin place still long enough to chalk it"
+   },
+   "Count": "You say the count under your breath, as she taught you, one number for every fifteen seconds.",
+   "Bands": {
+    "full": "\"Six,\" and the chalk closes, and the cameras come back to an ordinary Gate. The ward is set. Nobody saw anything, because there was nothing to see.",
+    "half": "The ward is set on \"Six\", and on \"Six\" the cameras come back a second early. You are on them, chalk in hand. Notice of you rises sharply.",
+    "fewer": "You are on \"Four\" when the blink ends. The ward is not set. You walk away through the crowd with chalk on your fingers, and tomorrow's blink is twenty-four hours off."
+   },
+   "After": "Brannock unfolds the newspaper and puts a mark on the map inside it, very small, at the Dust Gate. \"That is the first point on this map we have closed,\" she says. \"Not watched. Closed. I had stopped expecting to see one.\"",
+   "Pays": "Riftguard +1.",
+   "Numbers": {
+    "OfferAt": 6,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "one round, no second try that day",
+    "Round": {
+     "Kind": "Fix",
+     "Skills": [
+      "Tech",
+      "Investigation",
+      "Breachlore"
+     ],
+     "DC": 15,
+     "Measured": "74.8 %"
+    },
+    "Notice": {
+     "half": 2
+    }
+   }
+  },
+  "GUARD-4": {
+   "Name": "The Lower Stair",
+   "Line": "The Riftguard",
+   "Act": 2,
+   "Kind": "a delve: three check rounds, kind Under, DC 15, 15, 17, costs as Vault 43's descent; then a defence at the door: street trouble at level 8, three of rank 6 (R14 add. 2)",
+   "Offer": "Brannock does not send a message. She is at the Karnak field herself, on the far side of the spoil heaps, in a digger's coat. \"The pattern's oldest point is at the bottom of this. I am going down. I would like you in front of me.\"",
+   "Rooms": [
+    {
+     "Look": "The stair the diggers will not look at. Worn in the middle by bare feet. The carving round the wall is one picture going down with you.",
+     "Bands": {
+      "full": "You go down on the worn places, as the builders did.",
+      "half": "{missed} puts a foot off the wear and the stair notices. It costs something to go on.",
+      "fewer": "The stair is steeper than it looks, and longer. Choose: your bodies or your heads."
+     }
+    },
+    {
+     "Look": "Red dust on the last twelve steps, and footprints in it. Bare. Going down. Nobody says anything about the ones coming up, because there are none.",
+     "Bands": {
+      "full": "You go round the prints without touching one. It seems important.",
+      "half": "{missed} stepped in one. It fit.",
+      "fewer": "The dust is in everything now. Choose how you pay for the last flight."
+     }
+    },
+    {
+     "Look": "The bottom. A door, standing open, in a wall of stone older than any stone you have seen. On its inner face, the ring of sockets where the seal was. On its outer face, scratches, deep and old, that were made from this side.",
+     "Bands": {
+      "full": "You read it, the way Brannock reads a thin place: this door was opened from this side, once, long ago. And shut again in a hurry.",
+      "half": "You read half of it before the dust in the doorway begins to move.",
+      "fewer": "The dust in the doorway is moving before you have read anything at all."
+     }
+    }
+   ],
+   "Fight": {
+    "start": "The dust gets up. Three shapes, the colour of the steps, the size of people who were carrying things. They do not come for you. They come for the door, and you are between.",
+    "count": "Brannock starts the count without being asked. You find you have joined in by \"Two\".",
+    "won": "At \"Six\" they lie down in the dust as if they were tired, and are dust. Brannock kneels and looks at the scratches on the door for a long time."
+   },
+   "Turn": "Not a rift. A door. Opened from this side, once, long ago, by people who went through carrying things and came back running, and shut it behind them so hard the stone cracked.",
+   "Shard": "enoch-carving",
+   "After": "On the way up, Brannock says, to nobody: \"Ten thousand years before the Atlantic. And it is the same door.\"",
+   "Pays": "Riftguard +1.",
+   "DelveSkills": {
+    "Vaultlore": "read which steps the builders meant to be stood on",
+    "Breachlore": "feel where the stair thins and the hum comes through",
+    "Survival": "keep breath, water and light for the way back up",
+    "Athletics": "take the steep places without stopping",
+    "Perception": "see the carving change before the stair does"
+   },
+   "Numbers": {
+    "OfferAt": 6,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "a delve, then a defence at the door",
+    "Delve": {
+     "Rounds": 3,
+     "Kind": "Under",
+     "Skills": [
+      "Vaultlore",
+      "Breachlore",
+      "Survival",
+      "Athletics",
+      "Perception"
+     ],
+     "DCs": [
+      15,
+      15,
+      17
+     ],
+     "Fewer": "the button as Vault 43's descent: two hit dice each, or 1 Strain each (R15 add. 5 item 4)",
+     "Measured": "84.9, 84.9, 73.1 %; at least one FEWER 47.3 %"
+    },
+    "Fight": {
+     "Who": "street trouble at the door",
+     "Ranks": [
+      6,
+      6,
+      6
+     ],
+     "Level": 8,
+     "Measured": "rules.Fight 400 a line: someone down 15.0 % thick, 20.0 % master (R14 add. 4 part 4)"
+    }
+   }
+  },
+  "SYN-3": {
+   "Name": "The Petition",
+   "Line": "The Syndicate",
+   "Act": 2,
+   "Kind": "check round, kind Front or Talk, DC 15; Fewer: Notice +2, and Hesham Farid remembers (R14)",
+   "Offer": "Isabella, over a very good dinner in the one restaurant in New Jerusalem that does not have a camera in it. \"The fortieth name banks here. I want its account opened, read and closed again, with nothing disturbed. In this city that means a petition, a stamp, and Hesham Farid leaving the room for exactly one minute. He has never in his life left a room he did not mean to leave. I am told you are persuasive.\"",
+   "Scene": [
+    "Hesham Farid is the city's fixer in the way a cathedral is a building. He has an office with no door, a desk with nothing on it, and a stamp.",
+    "He will see you. He sees everybody. He listens to the whole petition with his hands folded and does not reach for the stamp.",
+    "Behind him, through the doorless door, the account clerk is waiting to be told he may open a drawer."
+   ],
+   "Goal": "Your goal: get Hesham Farid out of his own office for one minute, and read an account in it.",
+   "Skills": {
+    "Performance": "be the most tiresome petitioners he has seen this year",
+    "Deception": "have a reason he must go and see for himself",
+    "Persuasion": "give him a reason he would like to have",
+    "Insight": "know what would make him leave, and what would make him stay"
+   },
+   "Bands": {
+    "full": "He leaves. He is gone sixty-one seconds. When he comes back the account has been read and the drawer is shut and you are thanking him for his time.",
+    "half": "He leaves for forty seconds. You read most of it.",
+    "fewer": "He leaves, and comes back at once, and looks at the drawer, and then at you, and smiles. He will remember. He is the kind of man who keeps that sort of thing for a rainy day."
+   },
+   "Turn": "The account belongs to the court's own treasury. Zion has been betting on the breach opening for good since the year it moved the seal. It has been winning.",
+   "After": "Isabella hears it and orders another bottle. \"A throne that bets against its own people,\" she says, \"is a throne that knows something. I should very much like to know what.\"",
+   "Pays": "Syndicate +1.",
+   "Numbers": {
+    "OfferAt": 6,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "round",
+    "Round": {
+     "Kind": "Front or Talk",
+     "Skills": [
+      "Performance",
+      "Deception",
+      "Persuasion",
+      "Insight"
+     ],
+     "DC": 14,
+     "Measured": "68.0 % (was 60.7 % at DC 15)"
+    },
+    "Notice": {
+     "fewer": 2
+    }
+   }
+  },
+  "SYN-4": {
+   "Name": "Short Water",
+   "Line": "The Syndicate",
+   "Act": 2,
+   "Kind": "check round, STEAL: kind Lift, DC 15; or SABOTAGE: kind Fix, DC 15, and loud. Sabotage: the Lower Stair clock -1 and Notice +2. Steal: nothing moves (R14)",
+   "Offer": "Isabella's note is written on the back of a water token from the Karnak field. \"The dig's water was cut to speed the lower stair, because a clause in the futures pays on a date. Prove it. Take the dig's schedule, or break it. I pay the same for either. I find I do not mind which.\"",
+   "Scene": [
+    "The overseer's tent at Karnak has a table, a lamp, a water barrel that is full, and a schedule pinned to a board, with a date circled in red at the bottom.",
+    "Outside, five hundred people are queuing for one measure each.",
+    "The date is eleven days away. It is the date on the futures."
+   ],
+   "Approaches": [
+    {
+     "Id": "STEAL",
+     "Text": "Steal the schedule. Prove it, quietly.",
+     "Risk": "Nothing at the dig changes."
+    },
+    {
+     "Id": "SABOTAGE",
+     "Text": "Sabotage the pumps on the lower stair. Break the date.",
+     "Risk": "Loud. The dig slows. So does everything that depends on it."
+    }
+   ],
+   "Skills": {
+    "Sleight of Hand": "lift the schedule and leave a copy",
+    "Stealth": "be gone before the overseer comes back for his lamp",
+    "Tech": "find the one pump that the whole stair depends on",
+    "Investigation": "read the schedule for what else it is timed to"
+   },
+   "Bands": {
+    "full": "Done, clean, and nobody knows which of the five hundred did it.",
+    "half": "Done. {missed} was seen coming out of the tent, by a digger who will not say so, yet.",
+    "fewer": "Done, and the whole field knows something has been done. The Ley-Guard are counting again."
+   },
+   "Shard": "karnak-2115-policy",
+   "After": "Isabella reads the schedule against her copy of the futures and nods, once. \"There. A throne has cut water to five hundred people to be early for the end of the world. Write that down somewhere. I would like it to be written down.\"",
+   "Pays": "Syndicate +1.",
+   "Bands_STEAL": {
+    "full": "Done, clean. The schedule is in your coat, and a copy in its place on the board, and nobody knows which of the five hundred did it."
+   },
+   "Bands_SABOTAGE": {
+    "full": "Done, clean. The pumps on the lower stair cough and stop, and nobody knows which of the five hundred did it."
+   },
+   "Numbers": {
+    "OfferAt": 6,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "round, one of two ways",
+    "Ways": {
+     "STEAL": {
+      "Kind": "Lift",
+      "DC": 15
+     },
+     "SABOTAGE": {
+      "Kind": "Fix",
+      "DC": 15,
+      "Loud": true,
+      "Clock": {
+       "the Lower Stair": -1
+      },
+      "Notice": 2
+     }
+    },
+    "Round": {
+     "Skills": [
+      "Sleight of Hand",
+      "Stealth",
+      "Tech",
+      "Investigation"
+     ],
+     "Measured": "90.2 %"
+    }
+   }
+  }
+ }
+}

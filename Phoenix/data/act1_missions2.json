@@ -1,0 +1,273 @@
+{
+ "_about": "Act 1, the four mission 2s (the oaths). Words: Shakespeare, as written (story/RIFT_act-1_questline-missions-2_words_v1.json). Numbers: Gandor, RULINGS-R14 s0 and addendum 4, in each mission's Numbers block. Built by research/gandor_build_act1_missions2.py. NOT wired: the find DCs are not in metasphere.generate today (the sentries are); a FEWER on a dive is the dive's own failure.",
+ "Missions": {
+  "RES-2": {
+   "Name": "Dead Air",
+   "Line": "The Resistance: Who Sold Riven Sky",
+   "Oath": true,
+   "Kind": "a dive (find the echo DC 16; sentries two of rank 4), then a check round, Talk, DC 14 (R14)",
+   "Offer": "Tasha does not sit down this time either, but she shuts the door. \"The strike's comms log was wiped the night they went up. Every copy. Somebody was thorough. But the Deep keeps things nobody asked it to. There is an echo. Find it, and keep it talking. And if you do this, you are ours. Properly. I need to know that before you go under.\"",
+   "OathLine": "\"Then say it.\" You say it. She writes your names inside the cupboard door again, lower down, where the names are not crossed out, and draws a line under them.",
+   "Scene": [
+    "Down past the layers with names, past the parlour divers' half-hour, into the part of the Riftnet that feels like weather.",
+    "Somewhere ahead, very faint, a voice is calling a stair by its compass bearing, over and over, as if the stair might answer.",
+    "The streams down here run the wrong way, toward the Spire. Everything here, you realise, is trying to go home."
+   ],
+   "Goal": "Your goal: find the echo of Riven Sky's last ninety seconds, and keep it talking long enough to hear it.",
+   "Dive": {
+    "NodeLooks": [
+     "A stairwell lit by one helmet lamp that belongs to nobody, going round and round without arriving.",
+     "A room full of comms sets, every one tuned to the same dead frequency, every dial at the same angle.",
+     "A landing with twelve packs against the wall. Thirteen marks in the dust where packs had been."
+    ],
+    "SentryTalk": "Two figures in strike armour, helmets down, facing the stair. They do not challenge you. They say, very softly, in two voices that are the same voice, \"Not yet. Not yet. Not yet.\"",
+    "Found": "There. A woman's voice, steady, mid-sentence, the same sentence it has been in for a year: \"North stair. We are on the north stair. It goes up.\""
+   },
+   "Talk": {
+    "Skills": {
+     "Persuasion": "answer it as Riven Sky's base would have",
+     "Deception": "be the voice it was waiting for",
+     "Insight": "hear when it is about to loop, and speak before it does"
+    },
+    "Bands": {
+     "full": "It talks to you, all ninety seconds of it. You hear the stair turn, the light fail, the guide ahead without a lamp, the door, and someone in it. Then it reaches the end, and starts again, a little quieter.",
+     "half": "You hold it for forty-five seconds. You hear the stair, and the guide, and then {missed} says the wrong word and it goes back to the beginning, frightened.",
+     "fewer": "It will not talk to you. It only says the bearing, over and over. You have the log, raw and broken. Whatever you choose, you choose without having heard it."
+    }
+   },
+   "Choice": [
+    {
+     "Id": "TAKE",
+     "Text": "Take the log, and leave it looping.",
+     "Result": "You have all of it, clean, every second. Behind you, as you go up, the voice starts again: \"North stair.\" It will be saying that when you are old.",
+     "Flag": "left-the-echo"
+    },
+    {
+     "Id": "FINISH",
+     "Text": "Stay, and let it finish.",
+     "Result": "It reaches the end, and you do not stop it, and this time it does not start again. The last thing it says is a name, the guide's, and it says it kindly. You lose a third of the log to the waiting. You do not regret it.",
+     "Flag": "let-it-finish",
+     "Cost": "a third of the log is lost"
+    }
+   ],
+   "Shard": "riven-sky-2",
+   "After": "Tasha listens to it alone, twice, with the door shut. When she comes out she says, \"There is a woman in the door. They never told me there was a woman in the door.\"",
+   "Pays": "Resistance +1; the oath sets Resistance to +6 and lifts the +5 cap (R12).",
+   "Numbers": {
+    "OfferAt": 5,
+    "Requires": "mission 1 of the same line done",
+    "Oath": true,
+    "OathSets": 6,
+    "LiftsCap": true,
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1,
+     "credits": "the act's major-job pay (as mission 1)"
+    },
+    "Kind": "dive then round",
+    "Dive": {
+     "Depth": "deep",
+     "Owner": "company",
+     "Sentries": [
+      5,
+      2
+     ],
+     "Find": "the echo",
+     "FindDC": 16,
+     "Measured": "level 7, company net, two rank 5: careful 13.0 % someone dumped, loud 37.5 % (R14 add. 4 part 5)"
+    },
+    "Round": {
+     "Kind": "Talk",
+     "Skills": [
+      "Persuasion",
+      "Deception",
+      "Insight"
+     ],
+     "DC": 14,
+     "Help": true,
+     "Measured": "works at least at a cost 68.0 %, 85.3 % with Help as built (R14 add. 4)"
+    },
+    "Bands": {
+     "half": "half the ninety seconds",
+     "fewer": "the echo is lost; the choice is made blind"
+    }
+   }
+  },
+  "ZION-2": {
+   "Name": "The Courteous Refusal",
+   "Line": "Zion: The Argument",
+   "Oath": true,
+   "Kind": "a check round, kind Talk or Find, DC 14; no fight (R14)",
+   "Offer": "It comes as a misfiled petition, addressed to a water board that was dissolved in 2109. Inside, one line: \"Zion's envoy has been instructed to buy the Outer Districts' water rights by Friday. I should like the purchase to fail, legally, with every form in order. I cannot want this. I am asking you to want it for me. If you agree, I shall consider us bound. I do not know what that word costs yet. I should like to find out with you.\"",
+   "OathLine": "You write YES on the back of the petition and refile it, wrongly. By evening every traffic light on your street is green at once, for exactly one second.",
+   "Scene": [
+    "The Water Board's old office is a counting house in the Outer Districts with a queue outside that has been there, in one form or another, since the tide.",
+    "Zion's envoy has three lawyers, a surveyor, and a contract with the Pharaoh's seal on every page. He has not come in person. He has sent a very good chair, which sits empty at the head of the table, and is somehow worse.",
+    "Ruvim is at the back of the queue with a stabilizer under his arm. \"If they own the water,\" he says, \"they own the block. Then they own the next one.\""
+   ],
+   "Goal": "Your goal: make the sale fail by the rules, so that nobody can say it was stopped.",
+   "Skills": {
+    "Investigation": "find the clause in the old charter that nobody reads",
+    "History": "know who held these rights before the tide, and whether they ever gave them up",
+    "Persuasion": "keep the honest surveyor in the room",
+    "Insight": "tell which of the three lawyers wants to lose",
+    "Performance": "read the charter aloud, at the right moment, in front of the queue"
+   },
+   "Bands": {
+    "full": "Refused. The charter says the water belongs to whoever is standing in the queue, and always has; the surveyor signs to say so; the lawyers bow and go. Every form is in order. Nobody can prove a thing.",
+    "all_but_one": "Refused. {missed} quoted the charter a little too well, and one of the lawyers wrote the name down.",
+    "half": "Refused, and the envoy knows who. A card arrives at your door by evening: heavy paper, his compliments, no threat. That is the threat.",
+    "fewer": "The sale goes through. The water belongs to Zion by Friday. Aurion's next message is a weather report with every line correct, and nothing else."
+   },
+   "After": {
+    "full": "The next weather report for Elysium Drift has one wrong line in it: 'Outlook: unchanged, by the narrowest of margins.' Nobody but you will ever notice.",
+    "fewer": "The oath still holds. Aurion does not blame you. \"I wanted something,\" it writes. \"I did not get it. I am told this is ordinary. I am finding it very instructive.\""
+   },
+   "Pays": "Zion +1; the oath sets Zion to +6 and lifts the +5 cap (R12).",
+   "Numbers": {
+    "OfferAt": 5,
+    "Requires": "mission 1 of the same line done",
+    "Oath": true,
+    "OathSets": 6,
+    "LiftsCap": true,
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1,
+     "credits": "the act's major-job pay (as mission 1)"
+    },
+    "Kind": "round",
+    "Round": {
+     "Kind": "Talk or Find",
+     "Skills": [
+      "Investigation",
+      "History",
+      "Persuasion",
+      "Insight",
+      "Performance"
+     ],
+     "DC": 14,
+     "Help": true,
+     "Measured": "works at least at a cost 83.7 % (R14 add. 4)"
+    },
+    "Bands": {
+     "full": "refused, every form in order",
+     "half": "refused, and the envoy knows who",
+     "fewer": "the sale goes through; the oath still counts and nothing else is lost"
+    },
+    "Fight": null
+   }
+  },
+  "GUARD-2": {
+   "Name": "The Map",
+   "Line": "The Riftguard: The Pattern",
+   "Oath": true,
+   "Kind": "a dive on GridCorp's tower (gate DC 14, the readings DC 16; sentries two of rank 4) (R14)",
+   "Offer": "Brannock unrolls her map on the folding table and weights it with the four stones. It is half finished. \"Five years of readings,\" she says. \"GridCorp's sensors have them. GridCorp has never once shown them to anybody, which is the first thing on this map I am sure of. Bring them to me and you are the Riftguard's. Not on loan. Ours. Say it, or do not go.\"",
+   "OathLine": "You say the count with her, one to six, standing, on the dead ground, and at \"Six\" she shakes each of your hands once, hard, like a woman closing a door.",
+   "Scene": [
+    "The black tower in the Upper Spires has no windows above the twentieth floor. Its net is a tower too, inside the Riftnet: tall, smooth, lit from within, and very quiet.",
+    "The readings are kept near the top, in a room that does not want to be found, behind a gate GridCorp built to keep out exactly people like you.",
+    "On the way up you pass floor after floor of instruments, all listening, all pointed down."
+   ],
+   "Goal": "Your goal: take five years of breach readings out of GridCorp's net, and get out before the tower notices it has been read.",
+   "Dive": {
+    "NodeLooks": [
+     "A floor of listening dishes in rows, all turned to face the floor, all very slightly trembling.",
+     "An archive of sound: a long corridor of glass jars, each with a single note inside it, each labelled with a date.",
+     "The readings room: a map table the size of a city, blank, waiting for somebody to bring the numbers."
+    ],
+    "SentryTalk": "Two contract sentries in clean grey, scanning the corridor. One says to the other, \"Did you hear that?\" The other says, \"It is always making that noise. Ignore it.\"",
+    "Half": "You get three years of the five. The first two are behind a second gate you did not see in time.",
+    "Fewer": "You get the readings, and GridCorp gets your faces. (GridCorp -1.)"
+   },
+   "Map": "On the way out you cross the readings room, and as the numbers leave with you they fall onto the great blank table and draw themselves: five years of thin places, one point at a time, in light. Not scattered. A line. A long patient curve across the whole city, and the end of it is the black needle on the horizon. The last few points are close together. Whatever is drawing it is nearly finished.",
+   "Shard": "deep-tap-sensor",
+   "After": "Brannock lays the readings over her map and does not speak for a long time. Then she moves one stone, the one nearest the Spire, a little closer to the edge of the table.",
+   "Pays": "Riftguard +1; the oath sets Riftguard to +6 and lifts the +5 cap (R12).",
+   "Numbers": {
+    "OfferAt": 5,
+    "Requires": "mission 1 of the same line done",
+    "Oath": true,
+    "OathSets": 6,
+    "LiftsCap": true,
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1,
+     "credits": "the act's major-job pay (as mission 1)"
+    },
+    "Kind": "dive",
+    "Dive": {
+     "Depth": "deep",
+     "Owner": "company",
+     "Site": "GridCorp's tower",
+     "Sentries": [
+      5,
+      2
+     ],
+     "Gate": 14,
+     "Find": "the readings",
+     "FindDC": 16,
+     "Measured": "level 7, company net, two rank 5: careful 13.0 %, loud 37.5 % someone dumped (R14 add. 4 part 5)"
+    },
+    "Bands": {
+     "half": "three years of the five",
+     "fewer": "seen: GridCorp -1"
+    }
+   }
+  },
+  "SYN-2": {
+   "Name": "The Clearing House",
+   "Line": "The Syndicate: Futures",
+   "Oath": true,
+   "Kind": "a dive, the list DC 16; sentries two of rank 4 (R14)",
+   "Offer": "Isabella pours you something that is better than anything the Melted Circuit has ever sold. \"The futures clear through a node nobody admits to owning. I want the counterparty list. All of it. And if you bring it to me, I will want you on the books properly, because you will know things my own people do not. Shake on it. I have never once broken a handshake. I have found it is cheaper.\"",
+   "OathLine": "You shake. Her hand is warm and dry and does not let go a moment longer than it should. \"There,\" she says. \"Now we are both exposed.\"",
+   "Scene": [
+    "The clearing house is not in any district of the Riftnet. It is between them, in a fold, like a coin dropped down the back of a chair.",
+    "It looks like a bank lobby. Marble, brass, a clock. Every teller's window has a different face behind it, and all of them are smiling, and none of them is there.",
+    "The list is in the vault. The vault is behind the clock. The clock is three hours fast, which is the first joke you have seen anyone make down here."
+   ],
+   "Goal": "Your goal: copy the counterparty list out of the vault, every name, without moving anything.",
+   "Dive": {
+    "NodeLooks": [
+     "The lobby: brass rails, a marble floor so clean it shows the ceiling, and a queue of nobody waiting very patiently.",
+     "The tellers' hall: forty windows, forty smiling faces, and every face the same face, slightly older at each window.",
+     "The vault: a single sheet of paper on a single table, and the paper is the size of the room."
+    ],
+    "SentryTalk": "Two doormen in good coats. \"Account number?\" says one. \"We do not have one,\" you say. \"Nobody does,\" he says kindly, and lets you by, and watches you all the way to the vault.",
+    "Full": "Forty names. Thirty-nine are shells: companies that exist only to own each other. The fortieth is a bank account number, in Zion.",
+    "Half": "Thirty-nine shells and no fortieth name. The last line of the list has been torn off, recently, from the inside."
+   },
+   "Shard": "accord-bets",
+   "After": "Isabella reads the forty lines standing up, and then sits down, which she never does in front of staff. \"Well,\" she says. \"A throne. Of course it is a throne. Nobody else could afford to be so patient.\"",
+   "Pays": "Syndicate +1; the oath sets Syndicate to +6 and lifts the +5 cap (R12).",
+   "Numbers": {
+    "OfferAt": 5,
+    "Requires": "mission 1 of the same line done",
+    "Oath": true,
+    "OathSets": 6,
+    "LiftsCap": true,
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1,
+     "credits": "the act's major-job pay (as mission 1)"
+    },
+    "Kind": "dive",
+    "Dive": {
+     "Depth": "deep",
+     "Owner": "company",
+     "Sentries": [
+      5,
+      2
+     ],
+     "Find": "the list",
+     "FindDC": 16,
+     "Measured": "level 7, company net, two rank 5: careful 13.0 %, loud 37.5 % someone dumped (R14 add. 4 part 5)"
+    },
+    "Bands": {
+     "half": "thirty-nine shells and no fortieth name; it comes in mission 3 at Notice +1"
+    }
+   }
+  }
+ }
+}

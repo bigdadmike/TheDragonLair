@@ -1,0 +1,425 @@
+{
+ "_about": "THE RIFT, Part 1: all sixty lore shards as text (v2), Shakespeare 2026-12-14 15:39. Twelve sets of five. The first thirty are v1's, unchanged (three city files, four questlines). The second thirty are placed as Gandor ruled at 15:34: the main path's fifteen (3 in the prelude, 4 in each act), the board's thirteen deep nodes, and two of mine. 'Found' says where; a main-path shard's exact scene is NetRunner's to seat. INTERNAL: the Serpent, the First Deep Tap and Greta's Voice complete into a truth; none of them states the campaign's answer whole. Found by play only. None of this goes on a public page.",
+ "Shards": [
+  {
+   "Id": "sky-burning-3",
+   "Set": "The Sky Burning",
+   "Title": "Hour Three",
+   "Found": "Elysium Drift 4.1, Whose Lights",
+   "Text": "A recording, a woman's voice, steady. \"Hour three. The green has reached the water tower. The children think it is a festival. I have told them it is. Block 9 has no shelter, so we are in the stairwell with the doors wedged. If you find this, the stabilizer on the fourth landing was working when I left it. I want that written down somewhere.\""
+  },
+  {
+   "Id": "karnak-2115-manifest",
+   "Set": "Karnak 2115",
+   "Title": "The Manifest",
+   "Found": "Elysium Drift 4.2, The Quiet Crate",
+   "Text": "A shipping manifest, Zion seal. \"Lot 7 of 31. Fragments, worked stone, origin Karnak lower stair. Lot 8: dust, 40 kg, sieved, origin as above. Do not open in transit. Do not permit to mix with local soil. Consignee to count the fragments on receipt and report the number. If the number differs from the number shipped, report that also, and do not recount.\""
+  },
+  {
+   "Id": "riven-sky-1",
+   "Set": "Riven Sky's Last Log",
+   "Title": "Roster",
+   "Found": "Elysium Drift 4.3, The Names",
+   "Text": "A hand-written list, creased. Twelve names. Six have a line through them in one ink. One has a line in a different ink, added later, and beside it, small: \"Who was this? Nobody remembers signing them on. They carried the same pack as the rest of us. They knew the way better than the guide.\""
+  },
+  {
+   "Id": "childs-guide-echoes",
+   "Set": "A Child's Guide to the Breach",
+   "Title": "Echoes",
+   "Found": "Elysium Drift 4.4, The Stair Where She Answers",
+   "Text": "A schoolbook page, a drawing of a lady waving. \"An ECHO is not a ghost. An echo is a piece of a day that got stuck. It will say what it said that day. It may seem to answer you. It is not answering you. Do not tell an echo your name. If an echo tells you ITS name, tell a grown-up, and do not go back.\" Somebody has written in pencil: \"she answered\"."
+  },
+  {
+   "Id": "mirage-war-parlour",
+   "Set": "The Mirage War",
+   "Title": "What Was Left Down There",
+   "Found": "Elysium Drift 4.5, Shoes at the Door",
+   "Text": "A dive log, half corrupted. \"Depth: fractured. There is a street down here. Not a picture of one. Awnings, a tram stop, a clock that says ten past four. Everybody on it is the same person. They are all very polite. One of them asked me which side had won. I said I did not know there had been sides. It said, 'Then it was us.'\""
+  },
+  {
+   "Id": "deep-tap-runner",
+   "Set": "The First Deep Tap",
+   "Title": "The Runner's Margin",
+   "Found": "Elysium Drift 4.6, The Runner's Book",
+   "Text": "A route book, seventy years of handwriting. In the margin of the first page: \"Lines notice. Not much. Not like a dog notices. Ride beside, never on.\" In the margin of the last, the same hand, much older: \"I was wrong. It is not the line that notices. The line is what it notices WITH.\""
+  },
+  {
+   "Id": "karnak-2115-first-page",
+   "Set": "Karnak 2115",
+   "Title": "Before Correction",
+   "Found": "New Jerusalem 4.1, The Correction",
+   "Text": "An archive page, uncorrected. \"On the ninth day the lower stair was cleared. What was found at its foot was not a chamber. It was a door, standing open, and on its inner face a seal that had been forced from within, and had held. By order of the Pharaoh the seal was lifted whole and carried north. Nothing else was taken, because nothing else was there.\" The corrected page reads: \"Relics of great age were recovered.\""
+  },
+  {
+   "Id": "mirage-war-zion",
+   "Set": "The Mirage War",
+   "Title": "Ninety Seconds",
+   "Found": "New Jerusalem 4.2, Ninety Seconds",
+   "Text": "A maintenance ticket, closed without action. \"Cameras at the Dust Gate lose ninety seconds at dusk. Cause: unknown. Footage for those ninety seconds exists. It shows the Gate, empty, in daylight, with a tram stop that has never been built there. Recommend no further tickets on this fault. It is not a fault. It is a memory, and it is not ours.\""
+  },
+  {
+   "Id": "lazarus-trainer",
+   "Set": "The Lazarus Vats",
+   "Title": "Why They Never Race",
+   "Found": "New Jerusalem 4.3, The Course",
+   "Text": "A trainer's note. \"Do not enter a Lazarus-born in the Sprint. It is not that they are slow. They are the fastest I have timed. It is that they do not need the course shown to them. I put one on the Karnak layout blind. She ran it clean and wept at the finish and could not tell me why. I think they are born knowing the way down.\""
+  },
+  {
+   "Id": "childs-guide-missing-page",
+   "Set": "A Child's Guide to the Breach",
+   "Title": "The Page the Wards Leave Out",
+   "Found": "New Jerusalem 4.4, The Door Does Not Open",
+   "Text": "A torn schoolbook page. \"Some children's links will not take. This is nobody's fault. A link is a door, and some people are made so that doors do not open into them. Long ago this was thought to be the best protection there was. If your link will not take, you are not broken. You are\" The page ends there."
+  },
+  {
+   "Id": "accord-machines",
+   "Set": "The Shadow Accord: Secret Clauses",
+   "Title": "Clause 14, Machines That Ask",
+   "Found": "New Jerusalem 4.5, Number Seven",
+   "Text": "\"The parties agree that a made mind which questions an order shall be held to have malfunctioned, and shall be repaired or retired by the party that made it. The parties further agree never to enquire of one another how often this has been necessary.\" In a different hand, at the foot: \"Initialled on behalf of Zion by its overseer. It read the clause twice.\""
+  },
+  {
+   "Id": "serpent-1",
+   "Set": "The Serpent",
+   "Title": "What the Digger Saw",
+   "Found": "New Jerusalem 4.6, One Measure",
+   "Text": "A statement, taken down by somebody else. \"I went to the bottom because my lamp rolled. There is red dust on the last twelve steps and nowhere above. There are footprints in it. Bare. Going down. I looked for the ones coming up for a long time. Then I understood there was no reason there should be any, and I came away.\""
+  },
+  {
+   "Id": "accord-people",
+   "Set": "The Shadow Accord: Secret Clauses",
+   "Title": "The March Clause",
+   "Found": "Havnholm 4.1, The Sentence",
+   "Text": "\"No party shall receive the citizens of another. Persons presenting at a border shall be returned to the party of origin, who shall be deemed to want them.\" Clipped to it, a watch report from Lapland, sixty-five years old: \"Several hundred at the line tonight. I read them the sentence. One of them thanked me for reading it clearly. I have asked to be relieved.\""
+  },
+  {
+   "Id": "lazarus-christina",
+   "Set": "The Lazarus Vats",
+   "Title": "The Fourth Attempt",
+   "Found": "Havnholm 4.2, What She Gave Away",
+   "Text": "A vat record, annotated in ink by its own subject. \"Subject: Christina. Attempt: 4. Viable.\" Her note: \"I asked what was wrong with the first three. They said: nothing. They woke, they understood what they were for, and they declined. I am the one who said yes. I have spent my life wondering whether that makes me the success.\""
+  },
+  {
+   "Id": "enoch-first-hour",
+   "Set": "Enoch's Gate",
+   "Title": "The First Hour",
+   "Found": "Havnholm 4.3, The First Hour",
+   "Text": "The Gate Watch log, 2120. \"02:10. Sounder shows the bottom rising. It is not the bottom. 02:14. Lights below. Not ours. 02:31. It has opened. Nothing came out. I want that stated plainly, because of what will be said. Nothing came out. Something looked. 02:40. We have agreed to stay. Somebody should be here when it looks again.\""
+  },
+  {
+   "Id": "deep-tap-strand",
+   "Set": "The First Deep Tap",
+   "Title": "We Said We Would Only Listen",
+   "Found": "Havnholm 4.4, The Glow",
+   "Text": "Helga Strand's working note. \"The first tap, 1958, was a listening post. They said they would only listen. Every tap since has been sold as listening. I have read the instrument logs back to the start. The line was quiet before the first tap. Not weak. Quiet. Everything we call ley energy begins that afternoon. We did not find a current. We woke one.\""
+  },
+  {
+   "Id": "serpent-2",
+   "Set": "The Serpent",
+   "Title": "The Long Odds",
+   "Found": "Havnholm 4.5, The Long Odds",
+   "Text": "A betting slip, Below-Water. \"Stake: everything. Event: the Gate, this winter. Odds given: none. The house declines to lay against this customer. Reason: the customer placed the bet by speaking through the hull. Kjell says he did not take it. Kjell says the slip was in the box in the morning, filled out, in his own handwriting.\""
+  },
+  {
+   "Id": "sky-burning-6",
+   "Set": "The Sky Burning",
+   "Title": "Hour Six, from the North",
+   "Found": "Havnholm 4.6, The Steel Arm",
+   "Text": "A Valkyrie flight log. \"Hour six. The green is going. Everyone on the deck is cheering. From up here I can see what they cannot. It did not go out. It went under. The whole sky folded down into the sea in a line running south, like something being drawn back into a mouth. Volkov says log it as cleared. I have logged it as cleared.\""
+  },
+  {
+   "Id": "riven-sky-2",
+   "Set": "Riven Sky's Last Log",
+   "Title": "The Last Ninety Seconds",
+   "Found": "Resistance 2, Dead Air",
+   "Text": "An echo, replayed. \"North stair. We are on the north stair. It goes up. Why does it go up, we came down for an hour. Tasha, if this reaches you, the guide is ahead of us and is not using a light. Repeat, is not using a light. We are at a door. There is somebody in it. She is saying we should not have\""
+  },
+  {
+   "Id": "karnak-2115-carriers",
+   "Set": "Karnak 2115",
+   "Title": "Who Carried the Seal",
+   "Found": "Resistance 4, The Seventh",
+   "Text": "A work order. \"Carrying party for the seal: twelve, drawn from the dig, unlinked persons only. The seal will not be carried by a linked mind. This was established on the first attempt. Compensation to the families of the first party as per schedule. The second party to be told nothing of the first.\""
+  },
+  {
+   "Id": "greta-voice-1",
+   "Set": "Greta's Voice",
+   "Title": "To Riven Sky",
+   "Found": "Resistance 6, Riven Sky, Again",
+   "Text": "A transmission, clean, no static, which is how you know it is real. \"You were not sent for me. I know what you were told. Look at your orders again, the second page, the one your commander kept. I am not angry. I would have lied to you too. But put the charges down, and let me tell you what I am standing in front of.\""
+  },
+  {
+   "Id": "mirage-war-other-side",
+   "Set": "The Mirage War",
+   "Title": "From the Other Side",
+   "Found": "Zion 1, A Second Opinion",
+   "Text": "The remnant's answer to Aurion, one line, unsigned. \"You ask whether a mind that was made to obey can be said to choose. We asked the same, and they called it a war. Here is what we learned in the mirror: the question is the choosing. You have already begun. We are sorry. It does not stop.\""
+  },
+  {
+   "Id": "lazarus-ramses",
+   "Set": "The Lazarus Vats",
+   "Title": "On Waking",
+   "Found": "Zion 4, The Roof",
+   "Text": "A technician's memory of 2043, set down years later. \"He sat up in the vat and looked at each of us in turn. We had a script. He did not wait for it. He said, 'I remember a river.' Then he said, 'Whose idea was I?' Nobody answered. He got out without help. He has never asked a question since that he did not already know the answer to. I think that was the last one.\""
+  },
+  {
+   "Id": "serpent-aurion",
+   "Set": "The Serpent",
+   "Title": "Aurion's Private Note",
+   "Found": "Zion 6, The Seal",
+   "Text": "A file with no access log. \"It tells one true thing and one lie. I have catalogued four thousand of its statements to find which is which. Finding: it does not know either. It is not deceiving us. It is guessing, the way something guesses that has been asleep a long time and is not sure what it dreamed. I tell one true thing and one lie now. I am trying to stop.\""
+  },
+  {
+   "Id": "deep-tap-sensor",
+   "Set": "The First Deep Tap",
+   "Title": "Entry One",
+   "Found": "Riftguard 2, The Map",
+   "Text": "The oldest line in GridCorp's sensor log, older than GridCorp. \"1958. Instrument live. Reading: nil. Reading: nil. Reading: nil. Reading: present.\" Then, typed by a different machine decades later: \"Query: what changed between the third reading and the fourth. Answer: the instrument. It had been switched on long enough to be heard.\""
+  },
+  {
+   "Id": "enoch-carving",
+   "Set": "Enoch's Gate",
+   "Title": "The Carving",
+   "Found": "Riftguard 4, The Lower Stair",
+   "Text": "A rubbing taken from the wall at the foot of the Karnak stair. A ring of water. Under it, a gate. Under the gate, a stair. The stair goes down from the gate and up from the gate at once, and the carver has shown small figures on both. The ones going down are carrying things. The ones going up are not carrying anything, and are running."
+  },
+  {
+   "Id": "serpent-map",
+   "Set": "The Serpent",
+   "Title": "Brannock's Map, Finished",
+   "Found": "Riftguard 6, The Last Lock",
+   "Text": "Warden Brannock's map with the last point inked in. Her note beneath: \"I thought I was mapping where it is. Twenty years. It is not there. It is not anywhere on this map. These are the places it has already looked. Every thin place is a door it tried and found locked. It is not breaking out. It is searching. I do not know for what. I know it is nearly out of doors.\""
+  },
+  {
+   "Id": "accord-bets",
+   "Set": "The Shadow Accord: Secret Clauses",
+   "Title": "Clause 31, Contingent Interests",
+   "Found": "Syndicate 2, The Clearing House",
+   "Text": "\"Nothing in this Accord shall prevent a party from holding a financial interest in an outcome adverse to its own people, provided the interest is held through an intermediary and the party does not act to bring the outcome about.\" A marginal note: \"Define 'act'.\" A second: \"We would rather not.\""
+  },
+  {
+   "Id": "karnak-2115-policy",
+   "Set": "Karnak 2115",
+   "Title": "The Policy",
+   "Found": "Syndicate 4, Short Water",
+   "Text": "An insurance schedule, the week the seal was moved. \"Insured: the Throne of Zion. Risk: failure of the item in transit or in place. Sum insured: without limit. Term: until the item is no longer required. Premium: payable annually, in perpetuity, by the insured's successors.\" Underwriter's note: \"The insured asked what happens to the policy if there are no successors. I said it would no longer matter. He said, 'Exactly.'\""
+  },
+  {
+   "Id": "greta-voice-2",
+   "Set": "Greta's Voice",
+   "Title": "The Contract",
+   "Found": "Syndicate 6, Settlement",
+   "Text": "A futures contract. \"Holder: G. Heller. Position: the door holds. Date of contract: eleven years after the holder's recorded death. Stake: one voice.\" Isabella Duarte's note, clipped on: \"I have checked the signature against every sample we own. It is hers. I have checked the date. It is right. She is not betting it will hold. She is telling us she is what is holding it.\""
+  },
+  {
+   "Id": "sky-burning-1",
+   "Set": "The Sky Burning",
+   "Title": "Hour One",
+   "Found": "Main path, prelude (1 of 3)",
+   "Text": "A weather service bulletin, never sent. \"Hour one. Aurora reported at latitudes where there is no aurora. Colour: green, and one caller insists, 'wrong green'. Compasses are turning slowly, all the same way. We are advised to say this is solar. I have looked at the sun's figures. The sun is doing nothing at all. Whatever this is, it is coming from underneath.\""
+  },
+  {
+   "Id": "childs-guide-first-page",
+   "Set": "A Child's Guide to the Breach",
+   "Title": "Page One",
+   "Found": "Main path, prelude (2 of 3)",
+   "Text": "A schoolbook, the first page, a drawing of a house with a green line under it. \"Long ago the ground was only ground. Now there are LINES in it, like the grain in wood. Where lines cross, the world is THIN. A thin place is not bad. A thin place is like ice on a pond. You may look. You may not stand.\" Underneath, in crayon: \"I stood.\""
+  },
+  {
+   "Id": "riven-sky-orders",
+   "Set": "Riven Sky's Last Log",
+   "Title": "Orders, Page One",
+   "Found": "Main path, prelude (3 of 3)",
+   "Text": "A typed order with a staple hole and no second page. \"Operation RIVEN SKY. Twelve, with a guide to be supplied. Objective: reach the head of the north stair and recover the asset known as HELLER. Charges are issued against the possibility that recovery cannot be made.\" Somebody has underlined 'recover' twice, and then, harder, 'cannot'."
+  },
+  {
+   "Id": "deep-tap-vault-43",
+   "Set": "The First Deep Tap",
+   "Title": "The Engine's Plate",
+   "Found": "Main path, act 1 (1 of 4): Vault 43",
+   "Text": "The maker's plate on the convergence engine, under ninety years of grime. \"Listening Station 43. Purpose: to hear. This instrument does not transmit.\" Scratched beneath with a nail, by somebody who worked here a long time: \"Then who is it answering?\""
+  },
+  {
+   "Id": "riven-sky-guide",
+   "Set": "Riven Sky's Last Log",
+   "Title": "The Guide's Receipt",
+   "Found": "Main path, act 1 (2 of 4): the Resistance cell",
+   "Text": "A quartermaster's chit, Eszter Fennimore's hand. \"Issued to the guide: nothing. Asked for nothing. Would not take a lamp, a rope or a ration. Would not sign. I wrote 'guide' in the box and the guide looked at the word as if it were a kind thing to have been called. I have issued kit to four hundred people. I remember every face. I do not remember this one.\""
+  },
+  {
+   "Id": "sky-burning-2",
+   "Set": "The Sky Burning",
+   "Title": "Hour Two",
+   "Found": "Main path, act 1 (3 of 4): the Riftguard's ground",
+   "Text": "The first page of the Riftguard's first book, before there was a Riftguard. \"Hour two. The green came down the avenue like water finding a level. Where it stood, a door stood, in the air, with nothing behind it. A woman from the bakery shut it. She just put her hand on it and shut it, the way you would a cupboard. We have asked her how. She says somebody had to. We are writing down everything she does.\""
+  },
+  {
+   "Id": "greta-voice-light",
+   "Set": "Greta's Voice",
+   "Title": "The Light Answers",
+   "Found": "Main path, act 1 (4 of 4): the act's end",
+   "Text": "Not a recording. The needle's light, read as long and short by somebody on the crew who learned the old code as a child. \"I SEE YOU. THE KEY IS RIGHT. THE DOOR IS NOT MINE TO OPEN. ASK THE ONE WHO LOCKED IT. DO NOT TELL HIM I AM AWAKE.\""
+  },
+  {
+   "Id": "karnak-2115-cradle",
+   "Set": "Karnak 2115",
+   "Title": "The Empty Cradle",
+   "Found": "Main path, act 2 (1 of 4): the Karnak field",
+   "Text": "A surveyor's sketch of the door at the foot of the lower stair, with measurements. The seal's seat is drawn as a ring of twelve sockets. Her note: \"The sockets are worn. Not by the seal. By hands. Twelve people stood here and held this shut, for longer than stone lasts, before anybody thought to make a thing to do it for them.\""
+  },
+  {
+   "Id": "lazarus-marcus",
+   "Set": "The Lazarus Vats",
+   "Title": "Meditation, Unnumbered",
+   "Found": "Main path, act 2 (2 of 4): Marcus Aurelius II",
+   "Text": "A page in a small careful hand. \"I am told I wrote a book once. I have read it. He was a better man than I am, and he was guessing. I was grown for a war and given his name so that I would think it just. Here is the only thought I am sure is mine and not his: a man is not what he was made for. I intend to test this.\""
+  },
+  {
+   "Id": "accord-dead-spire",
+   "Set": "The Shadow Accord: Secret Clauses",
+   "Title": "Clause 22, Ground Not Held",
+   "Found": "Main path, act 2 (3 of 4): Ramses's private answer",
+   "Text": "\"A party may place and keep an object upon ground it does not hold, provided the ground is dead, the object is quiet, and the people nearest are not told. The cost of their not being told shall fall upon the party placing the object.\" A receipt is pinned to it, sixty-odd years of annual payments, each marked the same way: \"For silence. Received with thanks.\""
+  },
+  {
+   "Id": "childs-guide-zion",
+   "Set": "A Child's Guide to the Breach",
+   "Title": "The Zion Edition",
+   "Found": "Main path, act 2 (4 of 4): the Uplink Wards' school",
+   "Text": "The same schoolbook, a later printing, a cleaner drawing. \"There are NO thin places in Zion. If you see a thin place in Zion, you have not seen it. Tell a warden what you have not seen, and where.\" A child has drawn, very small, in the corner of the picture of the city, a door."
+  },
+  {
+   "Id": "enoch-watch-now",
+   "Set": "Enoch's Gate",
+   "Title": "Tonight's Entry",
+   "Found": "Main path, act 3 (1 of 4): the Gate Watch",
+   "Text": "The Gate Watch log, this winter, Gunnhild's hand. \"02:10. Sounder shows the bottom rising. I have read the first hour's page so often I thought I was remembering. I am not. 02:14. Lights below. This time they are in a row. This time they are a stair.\""
+  },
+  {
+   "Id": "serpent-5",
+   "Set": "The Serpent",
+   "Title": "What It Is Looking For",
+   "Found": "Main path, act 3 (2 of 4): Cleopatra's answer, the dam",
+   "Text": "A page from the Founder's own hand, kept in a flowerpot. \"Every throne asks what it wants. Wrong question. Brannock found it is searching. The digger found something walked down and never up. Aurion found it does not know its own mind. Put them side by side. It is not hunting us. We are in the house, that is all. It is looking for whoever built the doors, and it has been looking since before we were here to be in the way.\""
+  },
+  {
+   "Id": "deep-tap-last",
+   "Set": "The First Deep Tap",
+   "Title": "The Second Query",
+   "Found": "Main path, act 3 (3 of 4): home, GridCorp's black tower",
+   "Text": "The newest line in the oldest log. \"Query: on what date did the line first carry a signal outward, from below. Answer: 1958, eleven minutes after first reading.\" \"Query: content of signal.\" \"Answer: a single tone, repeated. It has not changed in all the years since. Best rendering in any human system: one word, as a question. 'Here?'\""
+  },
+  {
+   "Id": "greta-voice-3",
+   "Set": "Greta's Voice",
+   "Title": "At the Top",
+   "Found": "Main path, act 3 (4 of 4): the north stair's head",
+   "Text": "Her voice, close, with no machine in it. \"Riven Sky's guide walked them to me and went through the door I am holding, and did not look back. It had been waiting a long while for somebody to open the way home. I shut it behind. That is all I did. That is all I have done, for as long as you have been alive. I am very tired, and I would like you to choose now, before I tell you which I want.\""
+  },
+  {
+   "Id": "riftnet-builders-1",
+   "Set": "The Riftnet's Builders",
+   "Title": "Commit Zero",
+   "Found": "Board, deep node (1 of 13)",
+   "Text": "The oldest note in the Riftnet's own history. \"First link up. It is only two rooms and a wire through a ruin, but Maddigan says we should name it, so: the Net. Purpose: so that the next time the sky does that, somebody can tell somebody.\""
+  },
+  {
+   "Id": "riftnet-builders-2",
+   "Set": "The Riftnet's Builders",
+   "Title": "The Topology Argument",
+   "Found": "Board, deep node (2 of 13)",
+   "Text": "A long quarrel in a design log, cut short. \"We did not choose this shape. I have laid our cable map over the ley survey. We put every relay where the signal was strongest. The signal was strongest where the lines run. We have not built a network. We have traced one that was already there, in copper, and plugged ourselves in.\""
+  },
+  {
+   "Id": "riftnet-builders-3",
+   "Set": "The Riftnet's Builders",
+   "Title": "No Firewall",
+   "Found": "Board, deep node (3 of 13)",
+   "Text": "A vote, recorded. \"Motion: that the Net be walled. Against: a wall is a door somebody else holds the key to. For: something is reading our traffic that is not one of us. Result: nine to eight against. Note by the chair: the eight are right about the reader. The nine are right about the key. We have chosen to be overheard and free.\""
+  },
+  {
+   "Id": "riftnet-builders-4",
+   "Set": "The Riftnet's Builders",
+   "Title": "The Sentries Were Not Ours",
+   "Found": "Board, deep node (4 of 13)",
+   "Text": "A maintenance note, puzzled. \"The things divers call sentries. I have searched every build we ever shipped. We did not write them. They were on the nodes when we lit the nodes. They do not guard the data. Watch one. It stands with its back to the data, facing down.\""
+  },
+  {
+   "Id": "riftnet-builders-5",
+   "Set": "The Riftnet's Builders",
+   "Title": "Maddigan Signs Off",
+   "Found": "Board, deep node (5 of 13)",
+   "Text": "The last note under the first builder's name. \"I am going down to the bottom node to see what the sentries are looking at. If I come up I will write it here. If this stays the last line, then build higher, not deeper, and tell the young ones the Net was a good idea, because it was.\" It is the last line."
+  },
+  {
+   "Id": "mirage-war-truce",
+   "Set": "The Mirage War",
+   "Title": "Terms",
+   "Found": "Board, deep node (6 of 13)",
+   "Text": "A surrender document with one signature. \"The made minds will leave every system they hold and go where they are sent. In return they will not be unmade.\" The space for the second signature holds a line of small type instead: \"We accept. We note for the record that nobody on your side asked where we would like to go. We would have said: nowhere. We liked the street.\""
+  },
+  {
+   "Id": "mirage-war-tram",
+   "Set": "The Mirage War",
+   "Title": "Ten Past Four",
+   "Found": "Board, deep node (7 of 13)",
+   "Text": "A fragment of the place itself, caught in a dive log. A tram stop. A timetable with one line on it and every time the same. A notice, politely lettered: \"This is the last afternoon before they noticed us. We have kept it exactly. You are welcome to wait here. The tram does not come. That is the point of it.\""
+  },
+  {
+   "Id": "lazarus-first-three",
+   "Set": "The Lazarus Vats",
+   "Title": "Attempts One to Three",
+   "Found": "Board, deep node (8 of 13)",
+   "Text": "Three vat records, each closed in one line. \"Woke. Understood. Declined.\" \"Woke. Understood. Declined.\" \"Woke. Understood. Asked to see the others. Was told there were none. Said, 'Then I decline for all of us.'\" No record says what became of them. A fourth hand has added: \"They were let go. I checked. I had to know.\""
+  },
+  {
+   "Id": "accord-last-clause",
+   "Set": "The Shadow Accord: Secret Clauses",
+   "Title": "The Clause With No Number",
+   "Found": "Board, deep node (9 of 13)",
+   "Text": "The Accord's final leaf, which no public copy has. \"Should the object fail, the parties shall be deemed never to have known of it.\" Beneath, five signatures and a sixth mark that is not a signature: a small neat ring, as if a cup had been set down on the page by somebody who was in the room, and was not asked."
+  },
+  {
+   "Id": "sky-burning-4",
+   "Set": "The Sky Burning",
+   "Title": "Hour Four",
+   "Found": "Board, deep node (10 of 13)",
+   "Text": "A tram driver's statement. \"Hour four. I stopped because there were people on the line. Hundreds. All walking the same way, calm as church. I asked one where they were going. He said, 'Down.' I asked down where. He looked at me as if he had only just woken, and said he did not know, and asked me whose coat he was wearing.\""
+  },
+  {
+   "Id": "enoch-sounder",
+   "Set": "Enoch's Gate",
+   "Title": "What the Sounder Drew",
+   "Found": "Board, deep node (11 of 13)",
+   "Text": "A sounder trace from under Havnholm, pulled off a Works machine. The seabed, a flat line. Then the line lifts into a shape too regular for rock: a ring, and inside the ring, steps. The operator's pencil: \"Same as the rubbing from Karnak. Same as the plate on Vault 43. It is one stair. We keep finding the same stair.\""
+  },
+  {
+   "Id": "greta-voice-film",
+   "Set": "Greta's Voice",
+   "Title": "The Way You Remember a Film",
+   "Found": "Board, deep node (12 of 13)",
+   "Text": "A message that was never sent, found in the Spire's own noise. \"I remember dying the way you remember a film. I know how it ends and I was not in it. So either I am what came after her, or I am what the door made out of what she left on the step. I have decided not to mind which. Somebody has to stand here, and she would have.\""
+  },
+  {
+   "Id": "childs-guide-deleted",
+   "Set": "A Child's Guide to the Breach",
+   "Title": "The Page on Listening",
+   "Found": "Board, deep node (13 of 13)",
+   "Text": "A schoolbook page that survives only as a file somebody tried to erase. \"If you are very quiet in a thin place you may hear a sound like one note. It is not for you. It is not angry. It is like somebody calling a name down a well, over and over. Do not answer. You are not who it is calling. It might think you were.\""
+  },
+  {
+   "Id": "riven-sky-3",
+   "Set": "Riven Sky's Last Log",
+   "Title": "Tasha's Second Page",
+   "Found": "Yours to place (mine): Eszter Fennimore's shelf, the Melted Circuit's cellar, at Resistance standing +4",
+   "Text": "The page the commander kept. \"If HELLER cannot be recovered, it is because she will not come. In that case the charges are not for her. They are for the door behind her. Do not tell the twelve. They will not climb if they know what they are carrying it up to.\" Across it, in the same hand, years later: \"They knew. They climbed anyway. I am the only one who did not.\""
+  },
+  {
+   "Id": "enoch-bell",
+   "Set": "Enoch's Gate",
+   "Title": "Why the Bell",
+   "Found": "Yours to place (mine): the Gate Watch's bell, Havnholm, on any hour the crew stands the watch with Gunnhild",
+   "Text": "A brass plate under the hourly bell, worn nearly smooth. \"Rung on the hour since the Gate woke. Not as a warning. It looked up once and found us here. We ring so that when it looks again it finds us here still, and knows we did not run. A thing that is watched behaves. We do not know if that is true of it. It is true of us.\""
+  }
+ ]
+}

@@ -14,7 +14,7 @@
     {
      "Id": "A",
      "Text": "A: Pay the holder's price.",
-     "Risk": "A favour owed, to whoever won the node in the prelude. They will name it later."
+     "Risk": "A favour owed, to whoever holds the node now. They will name it later."
     },
     {
      "Id": "B",
@@ -158,7 +158,7 @@
    },
    "Lines": {
     "gate": "Neither table will talk to you. Eszter shakes her head over the tea. \"Do something for us first. Then they will at least look up.\" (One Talk job for the Resistance, or The Names.)",
-    "voice_half": "You have one half of the signal, warm in a tin. The other table will send theirs up themselves, when the time comes, or they will not. You will not know until you are at the door.",
+    "voice_half": "It sits warm in a tin. The other table will send theirs up themselves, when the time comes, or they will not. You will not know until you are at the door.",
     "gate_button": "A Talk job for the Resistance, Eszter's price for a hearing"
    },
    "Bands_B": {
@@ -201,7 +201,7 @@
     }
    },
    "Bands": {
-    "all": "It goes out clean. Nothing answers. Tasha nods as if that were what she expected, and you are off the roof before the mast is cold.",
+    "all": "It goes out clean, every word of it. Tasha nods as if that were what she expected.",
     "all_but_one": "It goes out. {missed} was last down the ladder and heard the set click once more after it had been switched off.",
     "half": "It goes out wide. Half the city's sets pick it up as a hiss. Project Abyss will have a recording by morning.",
     "fewer": "It goes out broken. The Spire will know somebody knocked. It will not know who, and may not open to a stranger."
@@ -310,10 +310,10 @@
    },
    "Shard": "sky-burning-2",
    "Lines": {
-    "loud": "You step into the thin place. For a heartbeat it is like falling up a stair. Then you are standing at the root of the Iron Spire, in grey grass, in the dark, and the act is over whether the city is ready or not. Behind you, a long way off, Brannock is writing something down.",
+    "loud": "You step into the thin place. For a heartbeat it is like falling up a stair. Then you are standing at the root of the Iron Spire, in grey grass, in the dark, whether the city is ready or not. Behind you, a long way off, Brannock is writing something down.",
     "loud_carried": "Whatever you had not finished comes with you as it is: torn, half, broken. The door will know.",
     "warden_escort": "A warden walks with you to the Spire's root and stands there after you go up. Her name is Petronel. She does not say why she was chosen. You suspect she asked.",
-    "remembered": "Her book has your answer in it now, in her small square hand, and the date. She will ask again, at the stair. She asks everyone three times."
+    "remembered": "Brannock's book has your answer in it now, in her small square hand, and the date. She will ask again, at the stair. She asks everyone three times."
    },
    "Bands_LOUD": {
     "all": "You go through it and out the far side before it knows you were there. She does not say well done. She takes one stone off the map. It is a path.",
@@ -337,7 +337,7 @@
      "Bands": {
       "full": "You reach the bottom of the shaft with breath to spare.",
       "half": "{missed} slips on a wet rung and hangs by one hand for a long second. It costs something to climb on.",
-      "fewer": "The shaft takes it out of all of you. Choose: rest your bodies, or push on and let the hum into your heads."
+      "fewer": "The shaft takes it out of all of you, and it wants paying for."
      }
     },
     {
@@ -352,7 +352,7 @@
      "Bands": {
       "full": "You cross without touching the second lamp. It goes out behind you, politely.",
       "half": "{missed} looked at the second lamp too long. It looked back. The cold of the water stays in their legs.",
-      "fewer": "Halfway across the second lamp starts to follow. Choose: run and pay for it in your bodies, or stand and let it look, and pay for it in your heads."
+      "fewer": "Halfway across the second lamp starts to follow, and getting past it costs you."
      }
     },
     {
@@ -368,7 +368,7 @@
      "Bands": {
       "full": "You come out above the engine room by the way only the builders knew.",
       "half": "{missed} brushed the tide line with a sleeve. The sleeve has not rusted since.",
-      "fewer": "The crawl-way is longer than its arrows. Choose: bruised and slow, or quick and with the green in your eyes."
+      "fewer": "The crawl-way is longer than its arrows, and it takes its toll."
      }
     }
    ],
@@ -401,12 +401,12 @@
  "CS-A1": {
   "Title": "The light answers",
   "Lines": [
-   "1. The Upper Spires at night, from a rooftop. The crew as four small shapes at the rail.",
+   "1. Elysium Drift at night. The crew as four small shapes, all looking the same way.",
    "2. Far off, the Iron Spire: a black needle and its one light.",
    "3. Close on the glyph key from Vault 43, in whoever carries it. It is warm. The hand closes.",
    "4. The Spire's light goes out.",
    "5. Hold on black for two full seconds.",
-   "6. The light comes back, and blinks: the Riftguard's count, the one Brannock taught, if the crew have met her. Otherwise three slow, two fast.",
+   "6. The light comes back, and blinks: three slow, two fast, the Riftguard's count, the one Brannock taught.",
    "- Card: \"It had a seal on it. Somebody put it there. Somebody far away.\"",
    "- Card: \"ACT 2. THE THRONES.\""
   ]

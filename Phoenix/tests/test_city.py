@@ -210,11 +210,12 @@ class Play(unittest.TestCase):
             for i, ch in enumerate(q['Choices']):
                 c = C(); c['at'] = q['At']; city.act(c, 'hear %s' % q['Id']); city.act(c, 'quest %s %d' % (q['Id'], i + 1))
                 for pid, mine in said.items():
-                    want = mine.get('%s %s' % (q['Id'], ch['Name'])) or mine.get('%s any' % q['Id'])
+                    want = city.remember_line(mine, q, ch)
                     self.assertEqual(c['remembers'].get(pid), want, (q['Id'], ch['Name'], pid))
         keys = {k for mine in said.values() for k in mine if k[0] == 'q' and not k.endswith(' any')}
         have = {'%s %s' % (q['Id'], ch['Name']) for q in D['Quests'] for ch in q['Choices']}
-        self.assertEqual(keys - have, set())                                                # every line of his is keyed to a real choice
+        loose = {k for k in keys - have if not any(h.startswith(k) for h in have)}           # a key may be the start of a choice's name
+        self.assertEqual(loose, set())                                                      # every line of his is keyed to a real choice
 
     def test_ignatius_remembers_a_job_against_gridcorp(self):
         c = C(3); j = dict(city.board(c)[0], who='Zion', hit='GridCorp')
@@ -229,9 +230,9 @@ class Play(unittest.TestCase):
         self.assertIn(q['Title'].upper(), heard[0]); self.assertTrue(q.get('Scene') or q['Trouble'] in heard[0])   # Shakespeare 19:33: the Scene tells it
         out = city.act(c, 'quest %s 1' % q['Id'])
         for f, v in ch['Standing'].items(): self.assertEqual(c['standing'][f], max(-10, min(10, before[f] + v)))
-        self.assertEqual(c['quests'][q['Id']], ch['Name']); self.assertIn(q['Shard'], c['shards'])
+        self.assertEqual(c['quests'][q['Id']], ch['Name']); self.assertIn(city.QUEST_SHARD[q['Number']], c['shards'])   # Gandor 10:45: the Id
         self.assertFalse(any(o['cmd'].startswith('quest %s' % q['Id']) for o in city.options(c)))
-        self.assertEqual(c['credits'], city.COLD_CREDITS); self.assertEqual(len(c['things']), 1); self.assertEqual(c['things'][0]['sells'], 25)   # addendum 2: a thing, no credits
+        self.assertEqual(c['credits'], 0); self.assertEqual(len(c['things']), 1); self.assertEqual(c['things'][0]['sells'], 25)   # addendum 2: a thing, no credits
         if ch['After']:
             self.assertEqual(c['influence'], 1)
             self.assertIn('After what you did: %s' % (ch.get('AfterNight' if city.night(c) else 'AfterDay') or ch['After']), city.arrive(c))   # the city shows it (RIFT-18: Shakespeare's line for the day or the night)

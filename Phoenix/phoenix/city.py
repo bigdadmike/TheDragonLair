@@ -99,12 +99,12 @@ def posted(c, job):
     return [d['Id'] for d in c['data']['Districts'] if job['who'] in d.get('Present', [])] or [c['data']['Fixer']['At']]
 
 
-def new_city(data=None, seed=1, crew=None, day=4, level=6, clocks=None, act=1, story_days=(), credits=None):
+def new_city(data=None, seed=1, crew=None, day=4, level=6, clocks=None, act=1, story_days=(), credits=None, opening=True):
     """The city as the prelude leaves it (R2: the prelude is 3 days; act 1 opens on day 4 at level 6; R3's standings).
     story_days: the days the story has the crew (Gandor 14:55: six of act 1's sixteen): no board, no pay, the day is the story's."""
     data = data or load()
     c = {'data': data, 'seed': seed, 'crew': crew if crew is not None else rules.new_crew(level=level), 'level': level,
-         'day': day, 'part': 1, 'at': data['Start'], 'credits': COLD_CREDITS if credits is None else credits,   # R15 addendum 5
+         'day': day, 'part': 1, 'at': data['Start'], 'credits': credits or 0,                # Gandor 19:41: new_city starts at 0; the cold start (view\city.py) hands it COLD_CREDITS
          'standing': {f: data['StandingAfterPrelude'].get(f, 0) for f in data['Factions']},
          'last_loss': {f: day for f in data['Factions']},        # the day a faction's standing last fell (for cooling)
          'met': [], 'heard': [], 'remembers': {}, 'reminded': [], 'quests': {}, 'after': {}, 'shards': [],
@@ -114,7 +114,7 @@ def new_city(data=None, seed=1, crew=None, day=4, level=6, clocks=None, act=1, s
          'influence': 0, 'fulls': 0, 'jobs_done': [], 'job': None, 'hunt_quiet': 0, 'hunts': [], 'pressure': [],
          'dice': rules.Dice(seed), 'log': [], 'journal': [], 'over': None}
     _note(c, 'CITY %s day %d seed %s' % (data['Id'], day, seed))
-    if data.get('Lines', {}).get('Opening') and day == 4:                            # Shakespeare 18:57: the cold open, once, on act 1's first morning
+    if opening and data.get('Lines', {}).get('Opening') and day == 4:                            # Shakespeare 18:57: the cold open, once, on act 1's first morning
         c['log'].append(data['Lines']['Opening'])
     needs.start(c)                                              # Doc 19:38: the act's state is made here, so reading the city never writes it
     missions._st(c)
@@ -317,7 +317,7 @@ def settle(c, job, result, loud=False, seen=None):
         out += move(c, job['who'], 2 if (job['major'] and result == 'Full') else 1, 'job %s' % job['id'], board_job=True)
     pay = int(job['pay'] * PAY_PART[result] * (MAJOR_BONUS if job['major'] and result == 'Full' else 1))
     if c.get('owed', 0) > OWED_TAKEN and pay:                                         # R15 addendum 5: "Zen takes it off the top"
-        took = min(pay, c['owed'])
+        took = min(pay, c['owed'] - OWED_TAKEN)                                       # Gandor 19:51: only the part over 200
         c['owed'] -= took
         pay -= took
         out.append('Zen takes %d off the top for what you owe. %d still owed.' % (took, c['owed']))
@@ -515,6 +515,45 @@ def quests_here(c):
     return [q for q in c['data']['Quests'] if q['At'] == c['at'] and q['Id'] not in c['quests']]
 
 
+# ---------------------------------------------------------------------------- lore shards (Gandor's journal spec 12-15 10:45, section 1 and 4)
+QUEST_SHARD = {'4.1': 'sky-burning-3', '4.2': 'karnak-2115-manifest', '4.3': 'riven-sky-1', '4.4': 'childs-guide-echoes',
+               '4.5': 'mirage-war-parlour', '4.6': 'deep-tap-runner'}     # Elysium Drift's six side quests, by the shard's Found field
+_SHARDS = {}
+
+
+def shards():
+    """The sixty (game\\data\\lore_shards.json, Shakespeare's RIFT_lore-shards_v2 as is), by Id."""
+    if not _SHARDS:
+        with open(os.path.join(HERE, '..', 'data', 'lore_shards.json'), encoding='utf-8') as h:
+            for s in json.load(h)['Shards']:
+                _SHARDS[s['Id']] = s
+    return _SHARDS
+
+
+def shard_found(c, sid):
+    """One list, c['shards'], of Ids. The line: "A lore shard: <Set>, <Title>." then "(Journal: <Set>, n of 5.)" """
+    S = shards()
+    if sid not in S:                                                  # a prose shard from an old file: say it as it was, keep nothing unknown
+        return ['A shard: %s' % sid]
+    lst = c.setdefault('shards', [])
+    if sid not in lst:
+        lst.append(sid)
+    s = S[sid]
+    have = sum(1 for x in lst if x in S and S[x]['Set'] == s['Set'])
+    return ['A lore shard: %s, %s.' % (s['Set'], s['Title']), '(Journal: %s, %d of 5.)' % (s['Set'], have)]
+
+
+def remember_line(mine, q, ch):
+    """A person's line for a quest's choice: keyed '<quest> <choice>', where the choice may be the start of its name (Shakespeare's
+    names grow: "Deliver it" keys "Deliver it to the envoy, unopened"), else '<quest> any'."""
+    exact = mine.get('%s %s' % (q['Id'], ch['Name']))
+    if exact:
+        return exact
+    pre = '%s ' % q['Id']
+    hits = [k for k in mine if k.startswith(pre) and not k.endswith(' any') and ch['Name'].startswith(k[len(pre):])]
+    return mine[max(hits, key=len)] if hits else mine.get('%s any' % q['Id'])
+
+
 def remember(c, pid, what):
     """A person keeps hold of one thing about the crew (Shakespeare: the game brings it back at least once)."""
     c['remembers'][pid] = what
@@ -527,6 +566,8 @@ def options(c):
     if c['over']:
         return []
     o = []
+    if needs.start(c).get('descent'):                                             # RIFT-24: the stair waits for the crew's choice: nothing else
+        return needs.options(c)
     if c.get('mission_pending'):                                                 # RIFT-16: the dive's answer is waiting: read it or carry it sealed
         return missions.options(c)
     if c['day'] in c['story_days'] and not c['job']:
@@ -826,13 +867,12 @@ def act(c, cmd, result=None):
         said = D.get('Lines', {}).get('Remember', {})
         for p in D['People']:                                              # the people who would see it keep hold of it (Shakespeare's lines, by quest and choice)
             mine = said.get(p['Id'], {})
-            line = mine.get('%s %s' % (q['Id'], ch['Name'])) or mine.get('%s any' % q['Id'])
+            line = remember_line(mine, q, ch)
             if line:
                 remember(c, p['Id'], line)
             elif not said and (p['Name'].split()[-1] in ch['Text'] or p['Name'].split()[0] in ch['Text']):
                 remember(c, p['Id'], '(%s: you chose "%s".)' % (q['Title'], ch['Name']))
-        c['shards'].append(q['Shard'])
-        out.append('A shard: %s' % q['Shard'])
+        out += shard_found(c, QUEST_SHARD.get(q['Number']) or q.get('ShardId') or q['Shard'])   # Gandor 10:45: the shard's Id, not its prose
         _note(c, 'QUEST %s -> %s' % (q['Number'], ch['Name']))
         _spend(c, QUEST_PARTS, out)
     elif cmd == 'sleep':
@@ -946,3 +986,71 @@ def _toward(c, goal):
                 seen[l] = x
                 q.append(l)
     return c['at']
+
+
+# ---------------------------------------------------------------------------- the prelude's crew comes to the city, and the city saves (RIFT-23)
+PRELUDE_ADVANCE = 200  # Doc RULED 12-15 12:27: a carried crew starts with 200, the Syndicate's advance on the job the end screen names (Gandor may change it)
+PRELUDE_PAY = {}     # RIFT-23: anything MORE the prelude paid, by flag. None yet: sq-syndicate/sq-resistance mean a job was OFFERED, not paid.
+
+
+def from_prelude(st, data=None):
+    """RIFT-23 (push 2, 12-15): the city as THIS prelude leaves it. The crew are the same four, re-sheeted to level 6 (R2) and keeping what
+    they lived (Strain, mutations); the credits are what the prelude paid, and no cold 200 (Gandor 19:41); the prelude's choices ride along
+    as flags the city can read (c['prelude_flags']) and its journal carries on. Seed, difficulty and own dice carry too."""
+    by_name = {rules.sheet(k, 6)['name']: k for k in rules.ORDER}
+    old = [h for h in st.get('Crew', []) if h.get('Name') in by_name]
+    keys = [by_name[h['Name']] for h in old] or list(rules.ORDER)
+    crew = rules.new_crew(keys, level=6)
+    for n, h in zip(crew, old):
+        n['strain'] = int(h.get('Strain', 0))
+        n['mutations'] = len(h.get('Mutations') or [])
+        n['mutation_list'] = list(h.get('Mutations') or [])
+    paid = PRELUDE_ADVANCE + sum(v for f, v in PRELUDE_PAY.items() if f in st.get('Flags', []))
+    pc = st.get('Clocks', {})                                       # the prelude's three clocks go on as the city's (P-1 names to the city's Ids)
+    clocks = {'riftflare-crossroads': pc.get('Syndicate', 0), 'the-splinter': pc.get('Splinter', 0), 'project-abyss': pc.get('Abyss', 4)}
+    c = new_city(data=data, seed=st.get('Seed', 1), crew=crew, credits=paid, opening=False, clocks=clocks)
+    c['prelude_flags'] = list(st.get('Flags', []))
+    c['style'], c['own_dice'] = st.get('Style', 'thick'), bool(st.get('OwnDice'))
+    c['journal'] = list(st.get('Journal', [])) + c.get('journal', [])
+    c['carried'] = True
+    ln = (c['data'].get('Lines') or {}).get('OpeningCarried')        # Shakespeare's line for a crew that came from the prelude (asked 12-15)
+    if ln:
+        c['log'].insert(0, ln.replace('{credits}', str(paid)))
+    return c
+
+
+def save_city(c, path):
+    """The city to a file: everything but the data (read again from the data file) and the dice (their state is kept)."""
+    out = {k: v for k, v in c.items() if k not in ('data', 'dice')}
+    out['story_days'] = sorted(c.get('story_days', ()))
+    st = c['dice'].r.getstate()
+    out['_dice'] = [st[0], list(st[1]), st[2]]
+    out['_city'] = c['data'].get('Id', 'elysium_drift')
+    out['_version'] = 1
+    d = os.path.dirname(path)
+    if d:
+        os.makedirs(d, exist_ok=True)
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as h:
+        json.dump(out, h)
+    os.replace(tmp, path)
+    return path
+
+
+def load_city(path, data=None):
+    with open(path, encoding='utf-8') as h:
+        obj = json.load(h)
+    c = dict(obj)
+    c['data'] = data or load()
+    c['story_days'] = set(obj.get('story_days', []))
+    c['dice'] = rules.Dice(c.get('seed', 1))
+    if obj.get('_dice'):
+        a, b, g = obj['_dice']
+        c['dice'].r.setstate((a, tuple(b), g))
+    for k in ('_dice', '_city', '_version'):
+        c.pop(k, None)
+    byprose = {q['Shard']: QUEST_SHARD.get(q['Number']) for q in c['data'].get('Quests', []) if q.get('Shard')}   # Gandor 10:45: an old save's prose to its Id
+    c['shards'] = [byprose.get(x) or x for x in c.get('shards', [])]
+    old = (c.get('needs') or {}).pop('shards', None) or []             # and needs.py's own list joins the one list
+    c['shards'] += [x for x in old if x not in c['shards']]
+    return c

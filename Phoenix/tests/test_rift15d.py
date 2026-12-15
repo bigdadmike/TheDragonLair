@@ -29,7 +29,6 @@ class Rift15d(unittest.TestCase):
         n = N.start(c)
         n['stage']['REASON'] = 1
         n['day']['REASON'] = c['day'] + 1
-        n['flags'].append('REASON-HARD')
         c['day'] = N.OPENS + 1
         n['day']['REASON'] = c['day'] + 1
         o = [x for x in N.options(c) if x['label'].startswith('Brannock: tomorrow.')]
@@ -59,15 +58,15 @@ class Rift15d(unittest.TestCase):
         self.assertTrue(any(x['cmd'] is None and 'closed to you' in x['label'] for x in o))
         self.assertFalse(any(x['cmd'] == 'mission ZION-1 go' for x in o))
 
-    def test_a_cold_city_has_200_and_zen_takes_a_big_debt_off_the_top(self):
+    def test_the_cold_start_has_200_and_zen_takes_only_the_part_over_200(self):
         c = C.new_city(seed=3)
-        self.assertEqual(c['credits'], 200)
-        self.assertEqual(C.new_city(seed=3, credits=75)['credits'], 75)
+        self.assertEqual(c['credits'], 0)                          # Gandor 19:41: the 200 is the cold start's, not new_city's
+        self.assertEqual(C.new_city(seed=3, credits=C.COLD_CREDITS)['credits'], 200)
         j = dict(C.board(c)[0], major=False)
-        c['credits'], c['owed'] = 0, 250
+        c['credits'], c['owed'] = 0, 260
         out = C.settle(c, j, 'Full', seen=False)
-        took = min(j['pay'], 250)
-        self.assertEqual((c['credits'], c['owed']), (j['pay'] - took, 250 - took))
+        took = min(j['pay'], 60)                                   # Gandor 19:51: only the part over 200
+        self.assertEqual((c['credits'], c['owed']), (j['pay'] - took, 260 - took))
         self.assertTrue(any('off the top' in x for x in out))
 
 

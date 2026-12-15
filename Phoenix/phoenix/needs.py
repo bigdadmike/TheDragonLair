@@ -189,6 +189,10 @@ def n_done(c, need):
 
 def options(c):
     n = start(c)
+    if n.get('descent'):                                                # RIFT-24: the stair waits for the crew's choice
+        F = W()['Parts']['DESCENT']['FewerChoice']
+        return [{'cmd': 'need DESCENT dice', 'label': F.get('dice_button', 'Rest on the stair (two hit dice each)'), 'pct': None},
+                {'cmd': 'need DESCENT strain', 'label': F.get('strain_button', 'Keep going (1 Strain each)'), 'pct': None}]
     if n['over'] or c['day'] < OPENS or c.get('job') or c['part'] != 1:
         return []                                                   # a need is a whole day: it starts in the morning
     o = []
@@ -216,7 +220,7 @@ def options(c):
                     extra = '; a fight first (three of rank 5); %s -2' % n['holder']
                 o.append(_label(c, part, w, extra))
         elif st == 1 and c['day'] <= n['day'][need]:
-            if need == 'REASON' and has(c, 'REASON-HARD'):
+            if need == 'REASON':                                         # Gandor 19:40: with or without REASON-HARD
                 o.append({'cmd': None, 'label': line('REASON-1', 'wait_label') or 'Brannock: tomorrow.', 'pct': None})   # Gandor BAD 11, Shakespeare 19:20
         elif st == 1 and c['day'] > n['day'][need]:
             part = '%s-2' % need
@@ -248,6 +252,12 @@ def act(c, cmd):
     _, part, way = cmd.split()
     out = []
     city = _city()
+    if part == 'DESCENT':                                               # RIFT-24: the choice, then the rest of the way down, then the day ends
+        out += descent_choose(c, way)
+        if n.get('descent'):
+            return out
+        city._spend(c, city.PARTS_A_DAY, out)
+        return out
     if part == 'VOICE-0':
         out.append('You take a talk job for the Resistance: a message to a man in the Outer Districts who would rather not have it. By evening the cell knows your faces.')
         flag(c, 'VOICE-GATE')
@@ -270,6 +280,8 @@ def act(c, cmd):
             out.append('THE %s IS FOUND. %s' % (need, W()['Parts']['ACT'].get('done_%d' % done(c)) or '%d of the three needs met.' % done(c)))   # Shakespeare 19:18: ACT.done_n
         if done(c) == 3 and not n['over']:
             out += end_act(c)
+    if n.get('descent'):                                                # RIFT-24: the day ends when the crew reaches the engine
+        return out
     city._spend(c, city.PARTS_A_DAY, out)
     return out
 
@@ -308,11 +320,14 @@ def _KEY_1(c, way, dc, out):
     out += descent(c, third=(way == 'B'), dis=(band == 'FEWER'))
 
 
-def descent(c, third=False, dis=False):
-    """R15 s2: the shaft, the flooded level and (way B) the tide line. It cannot be failed. The crew sleeps at the engine."""
-    out = ['THE DESCENT.']
+def descent(c, third=False, dis=False, start_at=0):
+    """R15 s2: the shaft, the flooded level and (way B) the tide line. It cannot be failed. The crew sleeps at the engine.
+    RIFT-24: on a FEWER the crew CHOOSES (Shakespeare's two buttons): the descent stops there and waits (c['needs']['descent'])."""
+    out = [] if start_at else ['THE DESCENT.']
     WD = W()['Parts']['DESCENT']
     for i, (name, skills) in enumerate(DESCENT[:3 if third else 2]):
+        if i < start_at:
+            continue
         rd = WD['Rounds'][i]
         if rd.get('Before'):
             out.append(rd['Before'])
@@ -338,7 +353,11 @@ def descent(c, third=False, dis=False):
                 if h['name'] in missed:
                     _hit_die(h)
             out.append('(%s: a hit die each.)' % ' and '.join(missed))
-        elif band == 'FEWER':                         # the crew chooses: two hit dice each, or 1 Strain each. The engine picks hit dice while all have two
+        elif band == 'FEWER':                         # the crew chooses: two hit dice each, or 1 Strain each
+            if all(h.get('hd', 0) >= 2 for h in c['crew']) and not c.get('auto_descent'):   # RIFT-24: the player's choice (c['auto_descent']: a sim's)
+                start(c)['descent'] = {'third': third, 'dis': dis, 'next': i + 1, 'round': name}
+                out.append(WD['FewerChoice']['prompt'])
+                return out
             if all(h.get('hd', 0) >= 2 for h in c['crew']):
                 for h in c['crew']:
                     _hit_die(h, 2)
@@ -347,10 +366,31 @@ def descent(c, third=False, dis=False):
                 out.append(WD['FewerChoice']['strain'] + ' (1 Strain each: not every one of you had two hit dice left.)')
                 for h in c['crew']:
                     _strain(c, h, 1, name, out)
-    out.append(WD['Camp'])
+    return out + _descent_end(c)
+
+
+def _descent_end(c):
+    out = [W()['Parts']['DESCENT']['Camp']]
     c['at'] = 'the-underveil'                         # Gandor 19:02 (2): wake at the shaft's head, not the bar
     c['night_hd_kept'] = True                         # R15 addendum 4: the night at the engine gives back no hit dice
     return out
+
+
+def descent_choose(c, pick):
+    """RIFT-24: the crew's answer at a FEWER on the way down: 'dice' (two hit dice each) or 'strain' (1 Strain each); then the descent goes on."""
+    n = start(c)
+    d = n.pop('descent')
+    WD = W()['Parts']['DESCENT']
+    out = []
+    if pick == 'dice':
+        for h in c['crew']:
+            _hit_die(h, 2)
+        out.append(WD['FewerChoice']['dice'] + ' (Two hit dice each.)')
+    else:
+        out.append(WD['FewerChoice']['strain'] + ' (1 Strain each.)')
+        for h in c['crew']:
+            _strain(c, h, 1, d['round'], out)
+    return out + descent(c, third=d['third'], dis=d['dis'], start_at=d['next'])
 
 
 def _KEY_2(c, way, dc, out):
@@ -383,8 +423,7 @@ def _KEY_2(c, way, dc, out):
             out.append('LEVEL 7.')
     P = W()['Parts']['KEY-2']
     out.append(P['Turn'].split('any band.', 1)[-1].strip())          # the words' note says 'say it plainly'; the line is what follows
-    n['shards'].append(P['Shard'])
-    out.append('A shard: %s.' % P['Shard'])
+    out += _city().shard_found(c, P['Shard'])                            # Gandor 10:45: one list, c['shards'], and the player sees the Set and Title
     if r['result'] == 'lost':                         # R15 s3: wake at the shaft's head two days later, with the key; every clock ticked twice
         c['day'] += 1
         city = _city()
@@ -437,9 +476,7 @@ def _VOICE_2(c, way, dc, out):
         out += city.move(c, 'GridCorp', -1, 'VOICE-2 held open', board_job=False)
         out += city.clock_move(c, 'project-abyss', +1, 'VOICE-2 held open')
         flag(c, 'SPIRE-ANSWERED')
-    sh = W()['Parts']['VOICE-2']['Shard']
-    start(c)['shards'].append(sh)
-    out.append('A shard: %s.' % sh)
+    out += _city().shard_found(c, W()['Parts']['VOICE-2']['Shard'])
 
 
 def _REASON_1(c, way, dc, out):
@@ -480,9 +517,7 @@ def _REASON_2(c, way, dc, out):
         out += city.move(c, 'Riftguard', -1, 'REASON-2', board_job=False)
     flag(c, 'BRANNOCK-ANSWER=%s' % way)
     out.append(line('REASON-2', 'remembered'))
-    sh = W()['Parts']['REASON-2']['Shard']
-    n['shards'].append(sh)
-    out.append('A shard: %s.' % sh)
+    out += _city().shard_found(c, W()['Parts']['REASON-2']['Shard'])
     if way == 'LOUD':                                 # R15 s7 (Gandor's reading; Shakespeare may overrule): the act ends tonight
         out += city.move(c, 'Riftguard', -3, 'went through', board_job=False)
         n['stage']['REASON'] = 2
@@ -523,6 +558,8 @@ def bot_pick(c, style='careful'):
     o = [x for x in options(c) if x['cmd']]
     if not o:
         return None
+    if start(c).get('descent'):                                         # RIFT-24: the bot rests on the stair (the engine's old pick)
+        return 'need DESCENT dice'
     order = {'KEY': 0, 'VOICE': 1, 'REASON': 2}
 
     def score(x):

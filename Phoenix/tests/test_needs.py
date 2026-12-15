@@ -43,7 +43,7 @@ class Needs(unittest.TestCase):
             self.assertEqual(len(ranks), {('A', 'FULL'): 2, ('B', 'FEWER'): 4}.get((way, band), 3))
         c = C(); city.act(c, 'need KEY-1 A'); out = city.act(c, 'need KEY-2 B')
         self.assertTrue(any(l.startswith('THE FIGHT: a warden of Vault 43') for l in out))
-        self.assertIn('SIGNAL-TAKEN', needs.start(c)['flags']); self.assertIn('deep-tap-vault-43', needs.start(c)['shards'])
+        self.assertIn('SIGNAL-TAKEN', needs.start(c)['flags']); self.assertIn('deep-tap-vault-43', c['shards'])   # Gandor 10:45: one list
         self.assertEqual(c['level'], 7); self.assertTrue(any('The stair goes up, and the Spire is the top of it.' == l for l in out))
 
     def test_signal_taken_makes_the_sending_dc_12(self):
@@ -76,7 +76,7 @@ class Needs(unittest.TestCase):
                 g += 1
                 city.act(c, needs.bot_pick(c) or 'sleep')
             self.assertEqual(needs.start(c)['over'], 'CS-A1', seed)
-            self.assertEqual(sorted(needs.start(c)['shards']), ['deep-tap-vault-43', 'riven-sky-guide', 'sky-burning-2'])
+            self.assertEqual(sorted(c['shards']), ['deep-tap-vault-43', 'riven-sky-guide', 'sky-burning-2'])
 
     def test_past_day_sixteen_every_clock_ticks(self):
         c = C(day=16); before = dict(c['clocks']); out = []; c['day'] = 17

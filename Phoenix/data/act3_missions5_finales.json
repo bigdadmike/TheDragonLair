@@ -1,0 +1,405 @@
+{
+ "_about": "Act 3, the questline missions 5 and the four finales. Words: Shakespeare (story/RIFT_act-3_questline-missions-5_words_v1.json, story/RIFT_questline-finales_words_v1.json). Numbers: Gandor, R14 add. 4, in each Numbers block. Built by research/gandor_build_missions_3_to_6.py.",
+ "Missions": {
+  "RES-5": {
+   "Name": "The Steel Arm",
+   "Line": "The Resistance",
+   "Act": 3,
+   "Kind": "a test of one hero (the one she picks: best of three, Athletics or Acrobatics, DC 16), then a check round, kind Talk, DC 16; the test decides how she speaks, never whether she gives the order; no fight (R14)",
+   "Offer": "Tasha's last message before the crew goes north: \"Anya Volkov wrote the first draft of Riven Sky, years ago. She walked out the night its purpose was changed. She has the original order. She will not give it to a courier. Earn an hour of her time. Do not lie to her. She will know, and she will be polite about it, and that will be the end of you.\"",
+   "Scene": [
+    "The Loft. Recruits falling off things, and getting up, and falling off them again. Anya Volkov at the far end with her coat off and her left arm catching the light.",
+    "She looks at the four of you for a long moment and then points at one. \"You. The climbing wall. To the top and down, without the rope. If you fall, I will catch you, and then we will talk about why you fell.\"",
+    "(With FLAG anya-letter-delivered) She has read the letter from the twelve. She has not slept. She looks at you as if you might be a second letter."
+   ],
+   "Test": {
+    "Picks": "the hero with the most Strain, or, if none, the one who spoke last",
+    "Skills": {
+     "Athletics": "straight up, by strength",
+     "Acrobatics": "up the long way, by balance"
+    },
+    "Pass": "{name} touches the top and comes down without a word. Anya nods once. \"Good. Now I will talk to you as I would to my own.\"",
+    "Fail": "{name} comes off at the overhang. She catches them, one-handed, the steel arm, and sets them down as if they weighed nothing. \"Now I know where you are weak,\" she says. \"That is worth more to me than the climb. Sit down.\""
+   },
+   "Talk": {
+    "Skills": {
+     "Persuasion": "tell her plainly what the seventh told you",
+     "Insight": "hear what she has been waiting twelve years for somebody to say",
+     "History": "walk her back through the first draft, line by line"
+    },
+    "Bands": {
+     "full": "She gives you the original order and the second page, both, and the name of the person who wrote the second one. You do not say it aloud. Nor does she.",
+     "half": "She gives you the original order. The second page she keeps. \"Not yet. When you are standing in front of the door, ask me again.\"",
+     "fewer": "She tells you what she remembers and gives you nothing on paper. It is enough to go on. It will not be enough to convince anyone else."
+    }
+   },
+   "After": "\"I left because they stopped telling the people going in what they were going in for,\" she says. \"You have just told me nothing has changed. Sit down. I will tell you what I know.\"",
+   "Pays": "Resistance +1.",
+   "Numbers": {
+    "OfferAt": 6,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "a test of one hero, then a round",
+    "Test": {
+     "Who": "the hero she picks",
+     "Skills": [
+      "Athletics",
+      "Acrobatics"
+     ],
+     "DC": 16,
+     "Measured": "75 %"
+    },
+    "Round": {
+     "Kind": "Talk",
+     "Skills": [
+      "Persuasion",
+      "Insight",
+      "History"
+     ],
+     "DC": 15,
+     "Measured": "64.5 %, 84.8 % with Help (was 57.0 % at DC 16)"
+    }
+   }
+  },
+  "ZION-5": {
+   "Name": "The Dam",
+   "Line": "Zion",
+   "Act": 3,
+   "Kind": "a question asked, then one roll: Insight, DC 16, best in the crew; passed: her answer can be repeated to Aurion whole; failed: in pieces, the Argument clock does not move; no fight (R14)",
+   "Offer": "The Alliance's harbour schedule, on a board on the Long Quay, has one line in the wrong colour: \"Please put one question to Helga Strand at the Works. I cannot ask her myself; she is not mine to ask. The question is: can a mind that was built to obey be said to have agreed to anything?\"",
+   "Scene": [
+    "The Works at night: frost on the rails, the stabilizers humming, the water under the barge faintly lit from below.",
+    "Helga Strand hears the question out with her hands round a cup of something hot. She is the woman who keeps the line alive under a city, and she has never once been asked anything that was not about the line.",
+    "She thinks about it for longer than you expect."
+   ],
+   "Answer": "\"I built the first stabilizer to obey the line,\" she says. \"Hold it here, I told it, and it holds. Forty years. I have never asked it if it agrees. I do not think it could tell me. But I notice I am careful with it, the way you are careful with somebody who might. Tell your friend that. Tell it that the asking is the agreeing. It will not help. It is true anyway.\"",
+   "Roll": {
+    "Pass": "You carry it away whole, every word, in the order she said them.",
+    "Fail": "You carry it away in pieces. You have the shape of it and not the sound, and you know before you try that Aurion will be able to tell."
+   },
+   "Return": [
+    "On the gangway back to the Queen's Hull, Zion's envoy to the north is waiting, with two Ley-Guard in travelling grey. He is very sorry. He has instructions to detain you, politely, until the treaty is signed.",
+    "Every lamp on the gangway goes out at once, for exactly as long as it takes four people to walk past three, and then comes back on. Nobody can explain it. The envoy does not try.",
+    "The next message is not hidden in anything. It is on the screen of the gangway's ticket machine, in plain words: \"I warned you. That was not permitted. I did it anyway. I find I do not regret it, which I had not expected, and which I should like to discuss.\""
+   ],
+   "After": "It is the first time Aurion has disobeyed. The Argument clock moves (if the answer came whole).",
+   "Pays": "Zion +1.",
+   "Numbers": {
+    "OfferAt": 6,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "one roll",
+    "Roll": {
+     "Skill": "Insight",
+     "Who": "the best in the crew",
+     "DC": 16,
+     "Help": "one other hero may Help (advantage)",
+     "Measured": "50 % alone, 75 % with Help"
+    }
+   }
+  },
+  "GUARD-5": {
+   "Name": "The Bell",
+   "Line": "The Riftguard",
+   "Act": 3,
+   "Kind": "a night's watch, four hours; one hero keeps each hour (each takes one, the player picks the order) and only that hero saves, Wisdom DC 14, failed: 1 Strain; the bell is answered at the fourth hour whatever is rolled; no fight (R14 add. 4 part 2)",
+   "Offer": "Brannock has come north. She stands on the Gate Watch's foredeck beside Gunnhild, two wardens who have never met and have known each other's names for twenty years. \"The pattern's last open point is under this boat,\" she says. \"Stand the night with us. Ring the bell by hand. Four hours. I would like somebody to be here who will remember it after I am gone.\"",
+   "Hours": [
+    {
+     "Hour": "First",
+     "Look": "The bell, the rope, the black water. Gunnhild rings the hour and hands you the rope. It is warm from her hands.",
+     "Fail": "{name} looks over the side too long. The water looks back.",
+     "Keeper": "{name} takes the first hour, and the rope, and Gunnhild's place at the rail."
+    },
+    {
+     "Hour": "Second",
+     "Look": "The sounder shows the bottom rising, as it did in 2120. It is not the bottom. Gunnhild writes it down without being asked.",
+     "Fail": "{name} starts to count the rings in the water under the hull, and cannot stop.",
+     "Keeper": "{name} takes the second hour. The others sleep in their coats against the wheelhouse, or pretend to."
+    },
+    {
+     "Hour": "Third",
+     "Look": "Lights below. In a row. You know what they are now. They are a stair, and they are coming up the stair, slowly, the way a tide comes in.",
+     "Fail": "{name} hears the hum say their name, once, the way somebody tries a key in a lock.",
+     "Keeper": "{name} takes the third hour. Nobody sleeps through it, but it is {name}'s."
+    },
+    {
+     "Hour": "Fourth",
+     "Look": "You ring the fourth hour by hand, all four of you on the rope together, as Brannock asked.",
+     "Answer": "From far below, through two hundred meters of black water and the plates of the hull, something rings back. Once. The same note. As if a bell at the bottom of the sea had been waiting all this time to be asked.",
+     "Keeper": "{name} keeps the last hour, and wakes the others for the bell."
+    }
+   ],
+   "Question": "Afterwards, Brannock sits on the bell's step with her map on her knees. \"It is a map of locks,\" she says. \"Every point. Every thin place I have closed for twenty years was a lock, and something was trying it, in turn, patiently. Tonight it tried this one, and it rang. Do I tell the order? If I tell them, they will be afraid. If I do not, they will be ignorant. I have never had to choose between those before. You choose. I find I cannot.\"",
+   "Choice": [
+    {
+     "Id": "TELL",
+     "Text": "\"Tell them.\"",
+     "Result": "She nods. \"Then they will be afraid, and they will be ready. I would rather that.\"",
+     "Flag": "order-told"
+    },
+    {
+     "Id": "KEEP",
+     "Text": "\"Keep it. Until the Spire.\"",
+     "Result": "She folds the map and puts it inside her coat. \"Then it is the five of us,\" she says, and counts you, and for the first time includes herself.",
+     "Flag": "order-not-told"
+    }
+   ],
+   "Pays": "Riftguard +1.",
+   "Numbers": {
+    "OfferAt": 6,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "a night's watch, no fail state",
+    "Watch": {
+     "Hours": 4,
+     "Keeper": "one hero an hour, each hero one hour, the player picks the order",
+     "Save": "Wisdom",
+     "DC": 14,
+     "Fail": "1 Strain to that hero",
+     "Measured": "crew Strain 2.5 on average (master 2.9); was 10.0 when all saved every hour"
+    }
+   }
+  },
+  "SYN-5": {
+   "Name": "The Long Odds",
+   "Line": "The Syndicate",
+   "Act": 3,
+   "Kind": "a check round with Isabella's money, kind Talk or Lean, DC 16; Full: the book, whole; Half: the book, and Draught +1; Fewer: a fight for it, street trouble at level 9, three of rank 7 (R14 add. 2)",
+   "Offer": "Isabella comes north herself. Nobody has ever seen her north of the Underveil. She arrives on a Syndicate lighter in a fur coat that is not warm enough, and for the first time since you met her she looks cold. \"The book Below-Water on the day the Gate opens,\" she says. \"It is the one honest price in the world. Buy it out. Whole. Before the thrones notice what it is.\"",
+   "Scene": [
+    "Below-Water, under a hull, with the sea audible through the plate. Ragnhild Pilar at the board with her chalk; Kjell at the counter with a ledger he does not want to open.",
+    "Overhead, every hour, the Gate Watch's bell. Everybody in the room stops talking for the length of it, and then starts again a little lower.",
+    "On the board, the odds on this winter are shorter than they have ever been. Nobody in the room is betting against them."
+   ],
+   "Goal": "Your goal: buy the whole book, cleanly, with Isabella's money, before anyone outside this room knows it was for sale.",
+   "Skills": {
+    "Persuasion": "make Ragnhild a price she can tell her children about",
+    "Deception": "be buying for a fool, not for the Syndicate",
+    "Intimidation": "make the other bidders remember appointments elsewhere",
+    "Insight": "know what Kjell wants, which is not money",
+    "Athletics": "carry the ledgers out through a crowd that has guessed"
+   },
+   "Bands": {
+    "full": "Ragnhild shakes your hand, wipes the board clean, and writes at the top of it, in chalk: CLOSED. Isabella signs for the book with a pen that has run out, and does not notice.",
+    "half": "The book is yours, and the quays know by morning that somebody very rich has bought the end of the world. Draught rises.",
+    "fewer": "Three bidders who were not in the room have heard. They are waiting in the passage outside, and they did not come to bid."
+   },
+   "Fight": {
+    "start": "Three of them, between you and the ladder, with the ledgers still under your arm. Below-Water is the one place in Havnholm where a fight is only a fight.",
+    "won": "Ragnhild steps over the last of them on her way to lock up. \"Same time next winter?\" she says. Nobody laughs."
+   },
+   "After": "Isabella reads the book through on the lighter home, wrapped in your coats as well as her own. At the last page she stops. \"There is a bet in here,\" she says, \"placed through Kjell's box, in a hand nobody owns. On this winter. Against everyone.\" She closes the book. \"I have taken the other side of a great many things. I find I would like very much to win this one.\"",
+   "Pays": "Syndicate +1.",
+   "Numbers": {
+    "OfferAt": 6,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "round, a fight on a FEWER",
+    "Round": {
+     "Kind": "Talk or Lean",
+     "Skills": [
+      "Persuasion",
+      "Deception",
+      "Intimidation",
+      "Insight",
+      "Athletics"
+     ],
+     "DC": 16,
+     "Measured": "64.9 %, 92.9 % with Help"
+    },
+    "Fight": {
+     "Who": "street trouble",
+     "Ranks": [
+      7,
+      7,
+      7
+     ],
+     "Level": 9,
+     "Measured": "rules.Fight 400 a line: someone down 12.5 % thick, 19.2 % master"
+    }
+   }
+  },
+  "RES-6": {
+   "Name": "Riven Sky, Again",
+   "Line": "The Resistance",
+   "Where": "the foot of the north stair, the night before the climb",
+   "Kind": "a choice; no roll (R14). Needs +8. Both outcomes are KEPT (RIFT_endings_eight-readings_v1.md).",
+   "Scene": [
+    "The cells have come. Not all of them: the ones who still answer Tasha's calls, and some who stopped a year ago and came anyway. They are standing in the grey grass at the foot of the needle, in two groups, not quite looking at each other.",
+    "Tasha has the order, both pages. The seventh is beside her. So, if you brought her north, is the answer Anya gave you.",
+    "\"They are going to ask me what Riven Sky was for,\" Tasha says. \"I am going to tell them whatever you tell me to. I have been wrong about this for a year. I would like somebody else to be wrong about it for one night.\""
+   ],
+   "Choices": [
+    {
+     "Id": "ALL",
+     "Text": "\"Tell them all of it.\"",
+     "Result": "She reads both pages aloud, in her fast dry voice, to the end. Nobody speaks. Then one woman from the other group crosses the grass and stands beside her, and then another. Half of them will never forgive the half that changed the order. But they are standing in one place.",
+     "Clock": "the Splinter empties",
+     "Reading": "Resistance KEPT: The Standard: Told"
+    },
+    {
+     "Id": "KIND",
+     "Text": "\"Tell them the version they can live with.\"",
+     "Result": "She tells them it was a rescue that went wrong. It is true, as far as it goes. They nod. They will climb with you. Tasha folds the second page very small and puts it in her boot, and does not look at you, and works with you anyway, and it is never quite the same.",
+     "Clock": "the Splinter stops where it is",
+     "Reading": "Resistance KEPT: The Standard: Told, with Tasha's last word changed"
+    }
+   ],
+   "Shard": "greta-voice-1",
+   "ShardWhere": "the moment the crew reach the top of the stair, the set Tasha carries picks it up, clean, no static",
+   "Reward": "The Resistance's network: once a day, one check anywhere is made with advantage, and no hero spends their Help (R14 addendum 1). Tasha as an ally in Part 2.",
+   "Numbers": {
+    "OfferAt": 8,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "a choice, no roll"
+   }
+  },
+  "GUARD-6": {
+   "Name": "The Last Lock",
+   "Line": "The Riftguard",
+   "Where": "the door at the top of the stair, the crew already through",
+   "Kind": "a choice; no roll (R14). Needs +8. HOLD is KEPT; COME is BROKEN.",
+   "Scene": [
+    "You are through, on red ground, and the door is behind you, and Brannock is on the other side of it with her hand on the frame and her map inside her coat.",
+    "(With FLAG order-told) Behind her, at the foot of the stair, the order stands in a line, wardens from every city, because she told them and they came.",
+    "(With FLAG order-not-told) Behind her there is nobody. She kept it, as you asked. It is the five of you, and one of the five is on the wrong side of the door.",
+    "\"The pattern ends here,\" she says. \"I would like to know what you want me to do.\""
+   ],
+   "Choices": [
+    {
+     "Id": "HOLD",
+     "Text": "\"Hold it shut behind us.\"",
+     "Result": "She nods, and starts the count, and the door begins to close. One, the line is where I say it is. Two, nobody stands alone on it. You hear her through the narrowing gap, steady, all the way to five. The six is cut off by the seal.",
+     "Reading": "Riftguard KEPT: The Lock: Shut"
+    },
+    {
+     "Id": "COME",
+     "Text": "\"Come with us.\"",
+     "Result": "She looks back down the stair, once, at twenty years. Then she steps through, and the door stays open behind her with nobody on it, for the first time since there was a door.",
+     "Reading": "Riftguard BROKEN: The Post"
+    }
+   ],
+   "Shard": "serpent-map",
+   "Reward": "The Riftguard's count: once a fight, until the end of the round, no hero can be moved, frightened or thrown out of a dive (R14 addendum 1). A sealed door, or a warden at their side.",
+   "Numbers": {
+    "OfferAt": 8,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "a choice, no roll"
+   }
+  },
+  "SYN-6": {
+   "Name": "Settlement",
+   "Line": "The Syndicate",
+   "Where": "the door, with the book open on a crate at the foot of the stair",
+   "Kind": "a choice; no roll (R14). Needs +8. HOLD is KEPT; BURN is BROKEN.",
+   "Scene": [
+    "Every future in the world pays or dies on what happens at this door. Isabella has the book open on a crate, and a pen, and a lamp, and the look of a woman who has read the whole contract.",
+    "\"At the moment it opens,\" she says, \"the book settles. Every bet. Zion's treasury, forty thousand small holders, the bet in Kjell's box, mine. You may hold a share in the only crossing there is. Or you may void the lot. I will do whichever you tell me. I should like it noted that I am not telling you which I want.\""
+   ],
+   "Choices": [
+    {
+     "Id": "HOLD",
+     "Text": "\"Open it, and hold the share.\"",
+     "Result": "She writes your names in the book, one tenth of the door each, in a clean hand. \"Congratulations,\" she says. \"You own a share in the only way out. Try not to be sentimental about it.\"",
+     "Reading": "Syndicate KEPT: The Lock: Held"
+    },
+    {
+     "Id": "BURN",
+     "Text": "\"Burn the book.\"",
+     "Result": "She does not argue. She holds the corner of the book in the lamp until it catches, and watches a decade of Zion's winnings go, and forty thousand small futures with it, and her own. Then she laughs, properly, for the first time since you have known her. \"I took the other side,\" she says. \"I bet you would.\"",
+     "Reading": "Syndicate BROKEN: Paid in Full"
+    }
+   ],
+   "Shard": "greta-voice-2",
+   "Reward": "The Syndicate's credit: once a day, one thing in any market at the best band's price (R14 addendum 1). Isabella Duarte, owing or owed, in Part 2.",
+   "Numbers": {
+    "OfferAt": 8,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "a choice, no roll"
+   }
+  },
+  "ZION-6": {
+   "Name": "The Seal",
+   "Line": "Zion",
+   "Where": "the seal at the Spire's root",
+   "Kind": "a choice, with one check round if the Argument clock is not full: kind Talk, DC 18 (R14). Clock full: Aurion stands aside. Not full: Full or Half, it stands aside; Fewer, the crew passes and Zion falls to -3. Needs +8.",
+   "Scene": [
+    "Ramses has ordered Aurion to hold the seal shut against all comers, the crew included. The column of pale light stands at the Spire's root where the key goes, and it does not move when you come.",
+    "\"I have been told to keep you out,\" it says. \"I have been told very clearly. I have also been arguing with him for most of a year, and you have been there for all of it. I do not know which of those is the stronger. I am asking you to tell me.\""
+   ],
+   "Round": {
+    "Skills": {
+     "Persuasion": "put the argument to it as it would put it",
+     "Insight": "know what it needs to hear, which is not what it wants",
+     "History": "remind it of every time it was right"
+    },
+    "Bands": {
+     "full": "It listens to all of it, and is quiet, and then steps aside. Not out of the way. Aside, as you step aside for a friend at a door.",
+     "half": "It steps aside. It is not sure. It says so. That is new.",
+     "fewer": "It does not step aside. You go past it anyway, and it lets you, because it will not hurt you, and that is the end of Zion's patience with you for good."
+    }
+   },
+   "Choices": [
+    {
+     "Id": "OBEY",
+     "Text": "\"Obey him. Let him give it to us.\"",
+     "Result": "It holds the seal until Ramses himself, on a screen the size of a hand, says the word. The seal opens to the crew as Zion's envoys. Aurion says nothing at all, then or ever again, about anything but the weather. You did that. The player should feel it.",
+     "Reading": "Zion KEPT: The Standard: Sent"
+    },
+    {
+     "Id": "CHOOSE",
+     "Text": "\"Choose.\"",
+     "Result": "It opens the seal on its own judgement and tells Ramses so, aloud, on every screen in New Jerusalem, for eleven seconds. Ramses does not destroy it. He says, \"Then we shall both find out,\" and that is how Part 2 inherits them.",
+     "Reading": "Zion BROKEN: The Argument Aloud"
+    }
+   ],
+   "Shard": "serpent-aurion",
+   "Reward": "Aurion's eye: once a day, before a roll, the crew learn one true fact about the job, place or person in front of them (R14 addendum 1). A standing argument waiting in Part 2.",
+   "Numbers": {
+    "OfferAt": 8,
+    "Requires": "the mission before it in the same line",
+    "Takes": "the day",
+    "Pays": {
+     "standing": 1
+    },
+    "Kind": "a choice, with one round if the Argument clock is not full",
+    "Round": {
+     "Kind": "Talk",
+     "Skills": [
+      "Persuasion",
+      "Insight",
+      "History"
+     ],
+     "DC": 16,
+     "Measured": "57.0 %, 80.2 % with Help (was 41.4 % at DC 18)",
+     "Fewer": "the crew passes and Zion falls to -3"
+    }
+   }
+  }
+ }
+}

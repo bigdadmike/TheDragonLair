@@ -78,11 +78,14 @@ def story_sections(lines, first):
     return [x for x in out if x[1]]
 
 
+SAVE = os.path.join(HERE, '..', 'saves', 'city.json')     # RIFT-23: F5 saves the city, F9 loads it
+
+
 class View(object):
-    def __init__(self, screen, seed=7):
+    def __init__(self, screen, seed=7, c=None):
         self.screen = screen
         self.font, self.small, self.big = pygame.font.Font(None, 25), pygame.font.Font(None, 21), pygame.font.Font(None, 38)
-        self.c = city.new_city(seed=seed)
+        self.c = c if c is not None else city.new_city(seed=seed, credits=city.COLD_CREDITS)   # R15 addendum 5: New Game straight into act 1 is the cold start; RIFT-23: or the prelude's crew
         self.d = None                      # the dive, while the crew is under
         self.said = list(self.c['log'])    # what the last thing done printed
         self.buttons, self.pics = [], {}
@@ -162,6 +165,21 @@ class View(object):
             self.pages, self.page_at = [], 0
 
     def key(self, ev):
+        k5 = getattr(ev, 'key', None)
+        if k5 == pygame.K_F5:                                          # RIFT-23: save the city (not under the net: the dive is one sitting)
+            if self.d:
+                self.said = ['Come out of the dive first: the city saves, the net does not.']
+            else:
+                city.save_city(self.c, SAVE)
+                self.said = ['Saved. Day %d, %d credits.' % (self.c['day'], self.c['credits'])]
+            return
+        if k5 == pygame.K_F9:
+            if os.path.exists(SAVE):
+                self.c, self.d, self.pages = city.load_city(SAVE), None, []
+                self.said = ['Loaded. Day %d.' % self.c['day']] + list(self.c['log'][-3:])
+            else:
+                self.said = ['No city save yet (F5 saves).']
+            return
         if self.pages:                     # Dexter RIFT-21: Space, Enter, PgDn or any key reads on; PgUp goes back; Esc closes the day
             k = getattr(ev, 'key', None)
             if k == pygame.K_ESCAPE:
@@ -437,11 +455,17 @@ class View(object):
             s.blit(self.small.render('Shards: %d' % len(c['shards']), True, DIM), (x0, y))
 
 
-def main(seed):
+def main(seed, load=False):
     pygame.init()
     pygame.display.set_caption('Children of the Rift: Elysium Drift')
     screen = pygame.display.set_mode((W, H))
-    v = View(screen, seed)
+    v = View(screen, seed, c=city.load_city(SAVE) if load and os.path.exists(SAVE) else None)
+    loop(screen, v)
+
+
+def loop(screen, v):
+    """The city's window loop (RIFT-23: the prelude's window hands its screen and crew to this)."""
+    pygame.display.set_caption('Children of the Rift: Elysium Drift')
     clock = pygame.time.Clock()
     run = True
     while run:
@@ -535,4 +559,4 @@ if __name__ == '__main__':
     if '--shots' in sys.argv:
         print('shots:', shots(sys.argv[sys.argv.index('--shots') + 1], seed))
     else:
-        main(seed)
+        main(seed, load='--load' in sys.argv)
