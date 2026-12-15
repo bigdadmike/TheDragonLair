@@ -1,0 +1,88 @@
+{
+ "_about": "RIFT-14 (Dexter 12-14): Vault 43, the delve, as a cut through the ground. Pictures: art\\look_vault43_map.png (going down) and art\\look_vault43_map_stair.png (after KEY-2). X, Y are on the 1024 x 720 picture: where to put the crew's mark and the name. A station with Only: stair exists only on the second picture; Label: left means write its name to the left of its mark. Table: #SS\\Drops\\RIFT_vault-43_the-delve_v1.md (Gandor).",
+ "Size": [
+  1024,
+  720
+ ],
+ "Stations": [
+  {
+   "Id": "head",
+   "Name": "The shaft head",
+   "X": 230,
+   "Y": 84,
+   "Round": "KEY-1"
+  },
+  {
+   "Id": "shaft",
+   "Name": "The shaft",
+   "X": 230,
+   "Y": 230,
+   "Round": "descent 1",
+   "Look": "vault43_shaft"
+  },
+  {
+   "Id": "maintenance",
+   "Name": "The maintenance way",
+   "X": 80,
+   "Y": 250,
+   "Round": "KEY-1 B"
+  },
+  {
+   "Id": "flooded",
+   "Name": "The flooded level",
+   "X": 400,
+   "Y": 372,
+   "Round": "descent 2",
+   "Look": "vault43_flooded"
+  },
+  {
+   "Id": "tide",
+   "Name": "The tide line",
+   "X": 130,
+   "Y": 452,
+   "Round": "descent 3 (maintenance way only)",
+   "Look": "vault43_tide"
+  },
+  {
+   "Id": "engine",
+   "Name": "The engine room",
+   "X": 590,
+   "Y": 286,
+   "Round": "KEY-2, and the camp",
+   "Look": "vault43_engine"
+  },
+  {
+   "Id": "door",
+   "Name": "The door behind the engine",
+   "X": 842,
+   "Y": 516,
+   "Round": "KEY-2"
+  },
+  {
+   "Id": "stair",
+   "Name": "The stair that goes up",
+   "X": 890,
+   "Y": 250,
+   "Round": "after KEY-2",
+   "Only": "stair",
+   "Label": "left"
+  }
+ ],
+ "Ways": {
+  "chair": [
+   "head",
+   "shaft",
+   "flooded",
+   "engine",
+   "door"
+  ],
+  "maintenance": [
+   "head",
+   "maintenance",
+   "tide",
+   "flooded",
+   "engine",
+   "door"
+  ]
+ }
+}

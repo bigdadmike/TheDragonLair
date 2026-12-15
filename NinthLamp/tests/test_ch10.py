@@ -207,7 +207,7 @@ class Door(unittest.TestCase):
             roll = next(l for l in out if 'Athletics' in l)
             self.assertIn('DC 13', roll)
             text = ' '.join(out)
-            ok = 'gives up a square' in text
+            ok = 'goes back two squares' in text                              # K20 addendum 2 (NL-116): up to two
             self.assertNotEqual(ok, 'does not move' in text)
             seen.add(ok)
             self.assertNotEqual(f.current(), k)                              # a shove is the hero's action: the turn passes

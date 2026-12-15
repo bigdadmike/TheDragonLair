@@ -25,7 +25,7 @@ CUT_DC = 13             # Chapter 8: cut a virus out, Metasphere DC 13
 FIND_PUBLIC, FIND_HIDDEN = 10, 15      # Chapter 8, the Surface
 BREAK_DC = {'company': 15, 'power': 18}   # Chapter 8, the Deep
 GATE_DC = 18            # Chapter 8, Gates: Vaultlore DC 18
-CHASE_FAR, CHASE_START = 5, 2          # Chapter 8: five steps apart you are gone. spike: a chase starts two apart
+CHASE_FAR, CHASE_START = 4, 2          # R2 addendum 6 (Gandor 12-14 16:46): FOUR steps apart you are gone (Chapter 8 said five: 64 % away in 6.0 rolls; four is 69 % in 3.8). A chase starts two apart
 ALARM_TURNS = 4         # spike: after an alarm, the sentries reach your node in four actions
 SENTRY_RANK = {'company': 2, 'power': 3}  # sentries by the site's owner (rules.foe ranks)
 SENTRY_N = {'company': 2, 'power': 2}     # Gandor 15:02: a company's net is TWO rank 2 sentries; a power's two rank 3
@@ -42,7 +42,10 @@ def words():
 
 
 def line(key, **kw):
-    return words()['Lines'][key].format(**kw)
+    t = words()['Lines'][key].format(**kw)
+    if key in ('chase_start', 'chase_gone'):                       # RIFT-17 hand-play: the words still said "Five" after R2 addendum 6 made it four
+        t = t.replace('Five', {3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six'}.get(CHASE_FAR, str(CHASE_FAR)))
+    return t
 
 
 # ---------------------------------------------------------------------------- the site
@@ -325,7 +328,7 @@ def options(d):
         o.append({'cmd': 'flee', 'label': 'Run: Metasphere against theirs (%d steps between you)' % d['chase']['steps'], 'pct': _contest_pct(L['meta'], sb)})
         o.append({'cmd': 'turn', 'label': 'Turn and fight them', 'pct': None})
         o.append({'cmd': 'out', 'label': 'Come out: an action; each of them gets a swing first', 'pct': None})
-        return o
+        return _with_bp(d, n, L, o)                                # R2 addendum 6: the chase roll offers a Breach Point too
     if any(a['virus'] for a in standing(d)):
         o.append({'cmd': 'cut', 'label': 'Cut the virus out (Metasphere DC %d)' % CUT_DC, 'pct': pct(L['meta'], CUT_DC)})
     k = n['kind']
@@ -364,7 +367,7 @@ def options(d):
     return _with_voice(d, n, _with_bp(d, n, L, o))
 
 
-BP_CHECKS = ('find', 'find deep', 'break', 'hide', 'cut')     # the Metasphere checks (the Gate's glyphs are Vaultlore; a chase is a contest)
+BP_CHECKS = ('find', 'find deep', 'break', 'hide', 'cut', 'flee')     # the Metasphere checks (the Gate's glyphs are Vaultlore; a chase is a contest)
 
 
 def _adv(p, kind=1):
@@ -482,7 +485,7 @@ def act(d, cmd):
         if not d['over']:
             _chase_start(d, out)
     elif cmd == 'flee':
-        _chase_round(d, out)
+        _chase_round(d, out, adv=K['adv'])
     elif cmd == 'turn':
         _fight_start(d, _sentries(d), out)
     elif cmd == 'cut':
@@ -691,13 +694,17 @@ def _fight_round(d, out):
     _foes_strike(d, left, out)
 
 
-def _chase_round(d, out):
+def _chase_round(d, out, adv=False):
     """Chapter 8, Metasphere chases: each round each side makes a Metasphere check; the higher closes or opens one step.
-    Five apart, the runner is gone; at zero, caught. A natural 1 by anyone drops a hazard into the chase."""
+    Four apart (R2 addendum 6), the runner is gone; a Breach Point gives the runner's roll advantage; at zero, caught. A natural 1 by anyone drops a hazard into the chase."""
     C, L = d['chase'], lead(d)
     sb = 3 + d['site']['sentry']['rank']
     while True:
         mine, _ = d['dice'].d20(what='%s Metasphere (chase)' % L['name'])
+        if adv:                                                    # R2 addendum 6: the chase roll takes a Breach Point like every other dive roll
+            second, _ = d['dice'].d20(what='%s Metasphere (chase, the Breach Point)' % L['name'])
+            out.append('[ROLL] With advantage: d20 %d and %d, the better kept.' % (mine, second))
+            mine = max(mine, second)
         theirs, _ = d['dice'].d20(what='the sentries (chase)')
         out.append('[ROLL] The chase: %s d20 %d %+d = %d against the sentries d20 %d %+d = %d.' % (L['name'], mine, L['meta'], mine + L['meta'], theirs, sb, theirs + sb))
         if mine + L['meta'] != theirs + sb:

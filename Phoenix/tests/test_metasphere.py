@@ -199,7 +199,7 @@ class TheDeep(unittest.TestCase):
             n += 1
         self.assertEqual(n, M.ALARM_TURNS - 1)
         self.assertEqual(d['chase']['steps'], M.CHASE_START)
-        self.assertEqual(cmds(d), ['flee', 'turn', 'out'])
+        self.assertEqual(cmds(d), ['flee', 'flee bp', 'turn', 'out'])   # R2 addendum 6: the chase roll offers a Breach Point
 
     def test_hiding_from_the_sentry_uses_the_metasphere_not_stealth(self):
         d = dive(); n = to(d, 'sentry'); d['dice'] = FixedDice(20)
@@ -315,8 +315,20 @@ class Chase(unittest.TestCase):
         steps = []
         while d['chase']:
             M.act(d, 'flee'); steps.append(d['chase']['steps'] if d['chase'] else 'gone')
-        self.assertEqual(steps, [3, 4, 'gone'])
+        self.assertEqual(steps, [3, 'gone'])                          # R2 addendum 6 (Gandor 12-14 16:46): gone at FOUR steps, from two
+        self.assertEqual(M.CHASE_FAR, 4)
         self.assertIsNone(d['fight'])
+
+    def test_the_chase_roll_takes_a_breach_point(self):
+        d = dive(); to(d, 'conduit')
+        M._chase_start(d, [])
+        cmds = [o['cmd'] for o in M.options(d)]
+        self.assertIn('flee', cmds); self.assertIn('flee bp', cmds)
+        bp = M.lead(d)['ch']['bp']
+        out = M.act(d, 'flee bp')
+        self.assertEqual(M.lead(d)['ch']['bp'] if M.standing(d) else bp - 1, bp - 1)
+        self.assertTrue(any('With advantage: d20' in l for l in out))
+        self.assertIn('Four and you are gone', M.line('chase_start', steps=2)); self.assertTrue(M.line('chase_gone').startswith('Four steps.'))   # the words follow the number
 
     def test_no_steps_and_they_have_you(self):
         d = dive(); to(d, 'conduit')

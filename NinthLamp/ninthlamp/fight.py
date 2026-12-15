@@ -161,7 +161,8 @@ class Fight(object):
                         return
                 lit = self.lit(t['X'], t['Y'])
                 self.tally.turn_begins(lit)
-                self.log.append('%s\'s turn, %s.' % (t['Name'], 'in the light' if lit else 'in the dark (the dark counts it)'))
+                by_hand = lit and getattr(self, 'wrapped', False)       # NL-116: "The Eighth is DARK" then "in the light" (Gandor): say whose light
+                self.log.append('%s\'s turn, %s.' % (t['Name'], ('in the hand-lamp\'s light' if by_hand else 'in the light') if lit else 'in the dark (the dark counts it)'))
                 return
             self._foe_turn(k)
             if self.over:
@@ -298,6 +299,7 @@ class Fight(object):
                     break
                 e = self.tok(target if target in ts else min(ts, key=lambda f: self.tok(f)['Hp']))
             out += self._swing(t['Name'], name, e, parts, (n, d, rules.mod(t['Hero']['Abilities'][ab])), adv=0)
+            e['StruckBy'] = k
             if self.over:
                 break
         self.acted = True
@@ -372,6 +374,8 @@ class Fight(object):
             self.log.append('%s stands still in the light, its candle held low.' % e['Name'])
             return
         near = min(heroes, key=lambda h: board_mod.Board.distance((e['X'], e['Y']), (self.tok(h)['X'], self.tok(h)['Y'])))
+        if getattr(self, 'TURN_ON_STRIKER', False) and e.get('StruckBy') in heroes:   # NL-116 (Gandor's hand-play, ch10 BAD 7): it turns on whoever last struck it
+            near = e['StruckBy']
         h = self.tok(near)
         left = getattr(self, 'stats', FOE)['Speed']
         while board_mod.Board.distance((e['X'], e['Y']), (h['X'], h['Y'])) > 1 and left > 0:
@@ -464,6 +468,8 @@ CLERK = {'Hp': 5, 'Ac': 10, 'Atk': 2, 'Dmg': (1, 4, 0), 'Attacks': 1, 'Speed': 5
 ALLY = {'Hp': 30, 'Ac': 15, 'Atk': 5, 'Dmg': (1, 8, 3), 'Speed': 6, 'Dex': 2}        # Viggo's four, level-4 Lamplighters (K15 s4; Gandor YES 11:58)
 COMPANY = ('Viggo', 'Bertil', 'Mina', 'Florian')
 
+
+OLDEST_LAMP_DARK_CAP = 3    # K19 addendum 2 and K20 addendum 3 (Gandor 12-14): in EVERY fight at the oldest lamp the dark takes three lines at most
 
 class DefendFight(Fight):
     """K15 s4: keep the great lamp lit from dusk to dawn, eight rounds. Nobody has to be beaten.
@@ -712,7 +718,7 @@ class EighthFight(DefendFight):
         self.extra, self.late = extra, late
         self.paid, self.wraps, self.hero_paid = 0, 0, []
         self.wrapped_at = None
-        DefendFight.__init__(self, heroes, [r.replace('E', '.') for r in rows] + ['.' * len(rows[0])], bearer=bearer, clerks=(0,))
+        DefendFight.__init__(self, heroes, [r.replace('E', '.') for r in rows] + ['#' * len(rows[0])], bearer=bearer, clerks=(0,))   # NL-116: the eighth row is the sim's padding: walled
         self.log = [l.replace('THE LAMP OVER THE THIRD GATE. Keep it lit until dawn: eight rounds.', 'THE EIGHTH. Keep it lit until dawn: eight rounds. The ring is coming in from every side.') for l in self.log]
 
     def round_line(self):
@@ -784,6 +790,15 @@ class EighthFight(DefendFight):
         """ "Let me.": a hero next to the closed lamp, with an action."""
         return DefendFight.can_light(self)
 
+    def end_turn(self):
+        """K21 addendum 1 (Gandor 16:31): while "Let me." is offered, ending that hero's turn asks once."""
+        k = self.current()
+        if self.hero_turn() and self.can_light() and getattr(self, '_asked', None) != (self.round, k):
+            self._asked = (self.round, k)
+            self.log.append('The old man has stopped saying the words. He is looking at the lamp the way you look at a bill. End the turn again and he pays it. "Let me." is still yours to say.')
+            return self._drain()
+        return DefendFight.end_turn(self)
+
     def light(self):
         if not self.can_light():
             return []
@@ -823,6 +838,161 @@ class EighthFight(DefendFight):
             self.log += self._swing(e['Name'].capitalize(), 'cold hands', h, [(RING_DEAD['Atk'], 'attack')] + ([(1, 'master setting')] if rules.STYLE == 'master' else []),
                                     RING_DEAD['Dmg'], adv=adv)
             self._check_end()
+
+
+CASTING = {'Wizard': 'INT', 'Sorcerer': 'CHA', 'Warlock': 'CHA', 'Bard': 'CHA', 'Paladin': 'CHA', 'Cleric': 'WIS', 'Druid': 'WIS', 'Ranger': 'WIS'}
+
+
+def shelf_parts(hero):
+    """K22 addendum 4 (Gandor 12-14 17:22): holding and righting a shelf use the hero's BEST of Athletics, Acrobatics, or the BARE
+    casting-ability modifier (no proficiency). Returns (parts, what it is called)."""
+    opts = [(rules.skill_parts(hero, 'Athletics'), 'Athletics'), (rules.skill_parts(hero, 'Acrobatics'), 'Acrobatics')]
+    ab = CASTING.get(hero.get('Class'))
+    if ab:
+        opts.append(([(rules.mod(hero['Abilities'][ab]), ab)] + rules.style_parts(), 'by will, %s' % ab))
+    return max(opts, key=lambda o: sum(a for a, _ in o[0]))
+
+
+class ShelvesFight(DefendFight):
+    """NL-114 (Gandor K22 s3; his class Arrears in research/gandor_nl_ch12_board.py, lifted): chapter 12's DEFEND fight for the shelves.
+    Six rounds, twelve shelves. The hand-lamp is set down by the king's chair: two squares round it are light, and the owed dead pass
+    through light but will not END a move in it. Six come down the slope at the start, three more every round (host-in-file: four and
+    two; seal-held-the-front: nothing in rounds 1 and 2). They do not hunt the party: each walks to the nearest standing shelf outside
+    the light; one that STARTS its turn next to a shelf strikes a hero standing next to that shelf, or, if nobody guards it, the shelf
+    goes over. A hero next to a tipped shelf may RIGHT it: an action, Athletics DC 12 (master 15). over: 'held' | 'lost'.
+    standing(): shelves still up; seven or more at the end is guarded-his-house."""
+    ROUNDS = 6
+    RIGHT_DC = 12
+    KEEP = 7
+    PUSH = 2                # K22 addendum 1 (Gandor 16:38): a dead by a GUARDED shelf rolls d20 + PUSH against the guard's Athletics. Measured: see research
+    PUSH_ONCE = False       # an option measured for Gandor (NL-116): a dead held at a shelf does not try that shelf again
+    DARK_CAP = 0            # K22 addendum 1: the dark takes NOTHING in the Arrears. His house, honest books.
+
+    def __init__(self, heroes, rows, first=6, late=3, hold=0, lamp_at=(3, 3)):
+        self.shelves = {(x, y): True for y, r in enumerate(rows) for x, c in enumerate(r) if c == 'S'}
+        self.king = next(((x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == 'K'), None)
+        self.top = [(x, 0) for x in range(len(rows[0]))]
+        self.first, self.late, self.hold = first, late, hold
+        self.righted = self.tipped = 0
+        clean = [r.replace('E', '.').replace('S', '#').replace('K', '#') for r in rows] + ['#' * len(rows[0])]   # NL-116: the padding row, walled
+        DefendFight.__init__(self, heroes, clean, bearer='', clerks=(0,))
+        self.lit_tiles = {(x, y) for y in range(len(rows)) for x in range(len(rows[0])) if board_mod.Board.distance((x, y), lamp_at) <= 2}
+        self.lamp_lit = False
+        self.RIGHT_DC = 15 if rules.STYLE == 'master' else 12
+        self.log = [('THE ARREARS. Keep his shelves standing: six rounds, twelve shelves. The hand-lamp is set down by the king\'s chair.'
+                     if l.startswith('THE LAMP OVER THE THIRD GATE') else l) for l in self.log]
+
+    def shelves_up(self):
+        return sum(1 for v in self.shelves.values() if v)
+
+    def round_line(self):
+        return 'Round %d of %d. %d of 12 shelves stand.' % (self.round, self.ROUNDS, self.shelves_up())
+
+    def _arrive(self, name, stats, kind):
+        spots = [p for p in self.top if not self.b.at(*p)]
+        if not spots:
+            return
+        x, y = rng.choice(spots)
+        self.b.place(name, x, y, Side='foe', Name=name, Hp=stats['Hp'], Max=stats['Hp'], Ac=stats['Ac'], Owed=True, Dex=0, Kind='dead', Came=self.round)
+        self.order.append(name)
+
+    def _wave(self):
+        r = self.round
+        n = 0 if r <= self.hold else (self.first if r == self.hold + 1 else self.late)
+        for _ in range(n):
+            self.n_dead += 1
+            self._arrive('owed dead %d' % self.n_dead, RING_DEAD, 'dead')
+        if n:
+            self.log.append('%s of the owed dead come down the slope.' % {2: 'Two', 3: 'Three', 4: 'Four', 6: 'Six'}.get(n, str(n)))
+        elif r <= self.hold:
+            self.log.append('The front rank stands where the Seal stopped it. Nothing comes down the slope.')
+
+    def _round_end(self):
+        if self.round >= self.ROUNDS:
+            self.over = 'held'
+
+    def tipped_near(self):
+        t = self.tok(self.current())
+        return [p for p, v in self.shelves.items() if not v and board_mod.Board.distance((t['X'], t['Y']), p) <= 1]
+
+    def can_light(self):
+        """Right a tipped shelf: a hero next to it, with an action."""
+        return bool(self.hero_turn() and not self.acted and self.tipped_near())
+
+    def light(self):
+        if not self.can_light():
+            return []
+        t = self.tok(self.current())
+        p = self.tipped_near()[0]
+        self.acted = True
+        parts, how = shelf_parts(t['Hero'])
+        roll = rules.d20()
+        self.log += dice.check_lines('%s, setting a shelf back on its feet (%s)' % (t['Name'], how), roll, parts, self.RIGHT_DC)
+        if dice.passed(roll, parts, self.RIGHT_DC):
+            self.shelves[p] = True
+            self.righted += 1
+            self.log.append('The shelf goes back up, and what was on it is still on it. %d of 12 stand.' % self.shelves_up())
+        else:
+            self.log.append('It is heavier than a shelf should be. It stays down.')
+        self._advance()
+        return self._drain()
+
+    def _foe_turn(self, k):
+        B = board_mod.Board
+        e = self.tok(k)
+        here = (e['X'], e['Y'])
+        s = e.get('Shelf')
+        if s and self.shelves.get(s) and B.distance(here, s) <= 1:
+            guards = [h for h in self.standing('party') if B.distance((self.tok(h)['X'], self.tok(h)['Y']), s) <= 1]
+            if guards:
+                B2 = board_mod.Board
+                best = max(guards, key=lambda g: sum(a for a, _ in shelf_parts(self.tok(g)['Hero'])[0]))
+                h = self.tok(best)
+                hp, how = shelf_parts(h['Hero'])
+                plus = sum(a for a, _ in hp)
+                if self.PUSH_ONCE and e.get('Held') == s:          # it tried this shelf and was held: from then on it strikes the guard
+                    self.log += self._swing(e['Name'].capitalize(), 'cold hands', h, [(RING_DEAD['Atk'], 'attack')] + ([(1, 'master setting')] if rules.STYLE == 'master' else []), RING_DEAD['Dmg'])
+                    self._check_end()
+                    return
+                r, d = rng.randint(1, 20), rules.d20()
+                won = r + self.PUSH > d + plus
+                if not won:
+                    e['Held'] = s
+                self.log.append('[ROLL] %s puts both hands to the shelf %s is standing by: d20 %d %+d = %d, against %s (%s): d20 %d %+d = %d. %s' % (
+                    e['Name'].capitalize(), h['Name'], r, self.PUSH, r + self.PUSH, h['Name'], how, d, plus, d + plus, 'IT GOES OVER' if won else 'HELD'))
+                if won:
+                    self.shelves[s] = False
+                    self.tipped += 1
+                    self.log.append('A shelf goes over at %s\'s shoulder, slowly, like a tree. Somebody\'s summers are on the floor. %d of 12 stand.' % (h['Name'], self.shelves_up()))
+                    return
+                self.log += self._swing(e['Name'].capitalize(), 'cold hands', h, [(RING_DEAD['Atk'], 'attack')] + ([(1, 'master setting')] if rules.STYLE == 'master' else []), RING_DEAD['Dmg'])
+                self._check_end()
+            else:
+                self.shelves[s] = False
+                self.tipped += 1
+                self.log.append('%s puts both hands to a shelf nobody is standing by, and it goes over. %d of 12 stand.' % (e['Name'].capitalize(), self.shelves_up()))
+            return
+        up = [p for p, v in self.shelves.items() if v and any((p[0] + dx, p[1] + dy) not in self.lit_tiles and self.walkable(p[0] + dx, p[1] + dy)
+                                                             for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy)]
+        if not up:
+            return
+        goal = min(up, key=lambda p: (B.distance(here, p), p))
+        seen, frontier = {here: 0}, [here]                     # up to 5 squares; it may PASS through light but will not END a move in it
+        for step in range(1, 6):
+            nxt = []
+            for (cx, cy) in frontier:
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        q = (cx + dx, cy + dy)
+                        if (dx or dy) and q not in seen and self.walkable(*q) and not self.b.at(*q):
+                            seen[q] = step
+                            nxt.append(q)
+            frontier = nxt
+        ends = [q for q in seen if q not in self.lit_tiles or q == here]
+        best = min(ends, key=lambda q: (B.distance(q, goal), seen[q]))
+        if B.distance(best, goal) < B.distance(here, goal):
+            e['X'], e['Y'] = best
+        e['Shelf'] = goal if B.distance((e['X'], e['Y']), goal) <= 1 else None
 
 
 class DeckFight(Fight):
@@ -1305,20 +1475,32 @@ class CroftFight(Fight):
 
 # ---------------------------------------------------------------------- NL-105 (Gandor K19 s5): the square of the oldest lamp, chapter 9
 class SquareFight(Fight):
-    DARK_CAP = 3            # NL-110 (Gandor K19 addendum 2, 12-14): measured 6.2 lines a fight (most 8); three at most
+    DARK_CAP = OLDEST_LAMP_DARK_CAP   # NL-110 (Gandor K19 addendum 2, 12-14): measured 6.2 lines a fight (most 8); three at most
     """K19 s5: the first-lamp square. Four soldiers of the Host at the start; then TWO at round 2 (one from each side street), ONE at round 3 and
     ONE at round 4 (K19 addendum 1, ruled from the board: research\\sim_nl_ch09_board_out.txt). The oldest lamp is dark and CANNOT be lit (put out, not wrapped): the hand-lamp's light only, the dark tally runs
     all fight. WIN: the end of round 6 with anyone standing ('stood': Ysmay lowers her hand), or every soldier down once the last have come
     ('won'). LOSS: everyone down ('lost'). over: 'stood' | 'won' | 'lost'."""
     SURVIVE = 6
+    GATHERED = True
 
     def __init__(self, heroes, rows, bearer=None, late=(2, 1, 1)):   # K19 addendum 1 (Gandor 12-14 13:38): 2,2,2 measured 51 % on the board; RULED 2,1,1 (28.8 %)
-        self.late = list(late)
+        self.late = [2, 1, 0] if rules.STYLE == 'story' and tuple(late) == (2, 1, 1) else list(late)   # K19 addendum 5 (Gandor 17:07): story-heavy sends 2,1,0
         self._ready = False
         n0 = sum(r.count('E') for r in rows)
         self.n_sold = n0
         Fight.__init__(self, heroes, rows, bearer=bearer, foes=['a soldier of the Host %d' % (i + 1) for i in range(n0)], fourth=False, stats=SOLDIER)
+        if self.GATHERED:                                          # K19 addendum 3 (Gandor 12-14 16:34): the four START within one square of the lamp-bearer
+            bt = self.b.tokens.get(self.bearer)
+            if bt:
+                mid = (self.b.w // 2, self.b.h // 2)
+                for k, t in list(self.b.tokens.items()):
+                    if t['Side'] == 'party' and k != self.bearer and board_mod.Board.distance((t['X'], t['Y']), (bt['X'], bt['Y'])) > 1:
+                        free = [(bt['X'] + dx, bt['Y'] + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                                if (dx or dy) and self.walkable(bt['X'] + dx, bt['Y'] + dy) and not self.b.at(bt['X'] + dx, bt['Y'] + dy)]
+                        if free:
+                            t['X'], t['Y'] = min(free, key=lambda q: (board_mod.Board.distance(q, mid), q))
         self.log.append('THE SQUARE OF THE OLDEST LAMP. Ysmay lifts her hand. Stand six rounds, or put them all down. The lamp is out; it will not hear your words.')
+        self.log.append('The oldest lamp is dark and will stay dark. The only light in the square is the hand-lamp, and it is small: whoever carries it, and the stones at their feet. Outside that, the dark is counting.')   # NL-116 (Gandor's ch9 hand-play): say where the light is
         self._ready = True
         self._begin_turn()
 
@@ -1382,6 +1564,16 @@ class DoorFight(Fight):
     (the gap in the top wall); a guard pushed from the row under the door goes through it and is GONE. WIN: every guard beaten or
     pushed past the door ('won'). LOSS: everyone down ('lost'); they do not pursue past the door. over: 'won' | 'lost'."""
     SHOVE_DC = 13
+    DARK_CAP = OLDEST_LAMP_DARK_CAP   # K20 addendum 3 (Gandor 16:27: four lines went in one fight at the door)
+    SHOVE_SQUARES = 2                 # K20 addendum 2 (Gandor 16:25): a shove drives a guard back up to TWO squares, and it loses its next turn
+    TURN_ON_STRIKER = False           # measured (NL-116): True takes someone-down from 31.5 % to 8.5 %, under K20's floor. Gandor's to rule.
+
+    def _foe_turn(self, k):
+        e = self.tok(k)
+        if e.pop('Shoved', None):
+            self.log.append('%s is getting up the way the dead do: all at once, and not yet sure which way is forward.' % (e['Name'][0].upper() + e['Name'][1:]))
+            return
+        Fight._foe_turn(self, k)
 
     def __init__(self, heroes, rows, bearer=None, guards=6, hp=None):
         self.door = next(((x, 0) for x, c in enumerate(rows[0]) if c == '.'), (3, 0))
@@ -1398,7 +1590,7 @@ class DoorFight(Fight):
             nm = 'a door guard %d' % (len(es) + i + 1)
             self.b.place(nm, q[0], q[1], Side='foe', Name=nm, Hp=self.guard['Hp'], Max=self.guard['Hp'], Ac=self.guard['Ac'], Owed=True, Dex=0)
             self.order.append(nm)
-        self.log.append('THE SIXTH DOOR. They have been told to let no one through. They do not follow past the door. Somebody has to go to them: put them down, or shove them back through it.')
+        self.log.append('THE SIXTH DOOR. Six of the owed dead, and they have been told one thing: nobody goes down. Five come up the room to say so. The sixth stands in the doorway and does not move. Put them down, or put them back through it.')   # NL-116 (Gandor): six on the board, and they did come
         self._ready = True
         self._begin_turn()
 
@@ -1439,20 +1631,27 @@ class DoorFight(Fight):
         roll = rules.d20()
         self.log += dice.check_lines('%s shoves %s back toward the door (Athletics)' % (t['Name'], e['Name']), roll, parts, self.SHOVE_DC)
         if dice.passed(roll, parts, self.SHOVE_DC):
-            to = self._back(e)
+            moved = 0
+            for _ in range(self.SHOVE_SQUARES):
+                to = self._back(e)
+                if to == 'gone' or not to:
+                    break
+                e['X'], e['Y'] = to
+                moved += 1
+            cap = e['Name'][0].upper() + e['Name'][1:]
             if to == 'gone':
                 self.pushed += 1
-                self.log.append('%s goes back through the door and down the stair, and is not seen again.' % (e['Name'][0].upper() + e['Name'][1:]))
+                self.log.append('%s goes back through the door and down the stair, and is not seen again.' % cap)
                 i = self.order.index(target)
                 self.order.remove(target)
                 if i < self.turn:
                     self.turn -= 1
                 del self.b.tokens[target]
-            elif to:
-                e['X'], e['Y'] = to
-                self.log.append('%s gives up a square.' % (e['Name'][0].upper() + e['Name'][1:]))
+            elif moved:
+                e['Shoved'] = True
+                self.log.append('%s goes back %s, and takes a moment to remember what it was told.' % (cap, 'two squares' if moved == 2 else 'a square'))
             else:
-                self.log.append('%s has nowhere to go: the stair behind it is full.' % (e['Name'][0].upper() + e['Name'][1:]))
+                self.log.append('%s has nowhere to go: the stair behind it is full.' % cap)
         else:
             self.log.append('%s does not move.' % (e['Name'][0].upper() + e['Name'][1:]))
         self._check_end()

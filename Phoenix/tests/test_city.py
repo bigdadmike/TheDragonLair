@@ -50,8 +50,12 @@ class Standing(unittest.TestCase):
         c = C(); f = D['Factions'][0]
         c['standing'][f] = 5
         city.move(c, f, 2, 't', board_job=True); self.assertEqual(c['standing'][f], 5)
-        city.move(c, f, 2, 't'); self.assertEqual(c['standing'][f], 7)                    # a side quest is not capped
+        city.move(c, f, 2, 't'); self.assertEqual(c['standing'][f], 5)                    # R12 (Gandor 16:15): nothing passes +5 before the questline's mission 2
+        c['missions'][f] = 2
+        city.move(c, f, 2, 't'); self.assertEqual(c['standing'][f], 7)                    # ...then a side quest is not capped
         city.move(c, f, 1, 't', board_job=True); self.assertEqual(c['standing'][f], 7)    # and the board does not pull it back
+        c['standing']['GridCorp'] = 5; c['missions']['GridCorp'] = 6
+        city.move(c, 'GridCorp', 2, 't'); self.assertEqual(c['standing']['GridCorp'], 5)  # GridCorp is never Sworn
         c['standing'][f] = -4
         city.move(c, f, -2, 't', board_job=True); self.assertEqual(c['standing'][f], -5)
         city.move(c, f, -2, 't', board_job=True); self.assertEqual(c['standing'][f], -5)
@@ -59,7 +63,7 @@ class Standing(unittest.TestCase):
 
     def test_limits(self):
         c = C(); f = D['Factions'][0]
-        city.move(c, f, 40, 't'); self.assertEqual(c['standing'][f], 10)
+        c['missions'][f] = 2; city.move(c, f, 40, 't'); self.assertEqual(c['standing'][f], 10)
         city.move(c, f, -40, 't'); self.assertEqual(c['standing'][f], -10)
 
     def test_price(self):
@@ -228,7 +232,7 @@ class Play(unittest.TestCase):
         self.assertEqual(c['credits'], 0); self.assertEqual(len(c['things']), 1); self.assertEqual(c['things'][0]['sells'], 25)   # addendum 2: a thing, no credits
         if ch['After']:
             self.assertEqual(c['influence'], 1)
-            self.assertIn('After what you did: %s' % ch['After'], city.arrive(c))         # the city shows it
+            self.assertIn('After what you did: %s' % (ch.get('AfterNight' if city.night(c) else 'AfterDay') or ch['After']), city.arrive(c))   # the city shows it (RIFT-18: Shakespeare's line for the day or the night)
 
     def test_leocadia_remembers_the_bike(self):
         c = C(); q = next(x for x in D['Quests'] if any(ch['Name'] == 'To Leocadia' for ch in x['Choices']))
@@ -273,11 +277,15 @@ class Tables(unittest.TestCase):
 
     def test_a_full_for_the_resistance_sets_the_abyss_back_once_in_four_days(self):
         c = C(3); j = dict(city.board(c)[0], who='Resistance', hit=None, kind='street', major=False)
-        city.settle(c, j, 'Half'); self.assertEqual(c['clocks']['project-abyss'], 2)
-        city.settle(c, j, 'Full'); self.assertEqual(c['clocks']['project-abyss'], 1)
-        city.settle(c, j, 'Full'); self.assertEqual(c['clocks']['project-abyss'], 1)        # one segment at most in any four days
-        city.settle(c, dict(j, who='Zion', hit='GridCorp'), 'Full'); self.assertEqual(c['clocks']['project-abyss'], 1)
-        c['day'] += 4; city.settle(c, dict(j, who='Zion', hit='GridCorp'), 'Half'); self.assertEqual(c['clocks']['project-abyss'], 0)
+        city.settle(c, j, 'Half'); self.assertEqual(c['clocks']['project-abyss'], 4)
+        city.settle(c, j, 'Full'); self.assertEqual(c['clocks']['project-abyss'], 4); self.assertTrue(c['clock_hold']['project-abyss'])   # addendum 5 (Gandor 16:15): it takes nothing off; it STOPS THE NEXT TICK
+        city.settle(c, j, 'Full'); self.assertEqual(c['clocks']['project-abyss'], 4)        # once: one tick held, not two
+        c['clock_day']['project-abyss'] = c['day'] - city.CLOCK_DAYS + 1
+        city.act(c, 'sleep'); self.assertEqual(c['clocks']['project-abyss'], 4); self.assertFalse(c['clock_hold'].get('project-abyss'))   # the tick that did not come
+        c['clock_day']['project-abyss'] = c['day'] - city.CLOCK_DAYS + 1
+        city.act(c, 'sleep'); self.assertEqual(c['clocks']['project-abyss'], 5)             # the next one does
+        city.settle(c, dict(j, who='Zion', hit='GridCorp'), 'Full'); self.assertEqual(c['clocks']['project-abyss'], 4)   # a Full AGAINST GridCorp still takes one off
+        city.settle(c, dict(j, who='Zion', hit='GridCorp'), 'Full'); self.assertEqual(c['clocks']['project-abyss'], 4)   # one at most in any four days
 
     def test_only_a_loud_job_passes_minus_five(self):
         c = C(3); j = dict(city.board(c)[0], who='Zion', hit='Syndicate', kind='street', at='the-outer-districts'); c['standing']['Syndicate'] = -5
@@ -288,7 +296,7 @@ class Tables(unittest.TestCase):
         c = C(3); c['at'] = 'the-forgotten-plaza'
         take = next(o['cmd'] for o in city.options(c) if o['cmd'].startswith('take '))
         city.act(c, take); job = c['job']; city.act(c, city.options(c)[0]['cmd'])
-        self.assertEqual(c['at'], D['Fixer']['At']); self.assertIsNone(c['night_at'])       # wakes at the bar; the roll was made for the job's district
+        self.assertEqual(c['at'], 'the-forgotten-plaza'); self.assertIsNone(c['night_at'])  # Gandor 16:08 (BAD 5): wakes where the job was GIVEN; the roll was made for the job's district
         n = 0
         for seed in range(300):
             c = C(seed); c['night_at'] = 'the-underveil'; c['at'] = D['Fixer']['At']; ev = city.street_trouble(c)
@@ -300,7 +308,7 @@ class Tables(unittest.TestCase):
     def test_a_side_quests_minus_one_stops_at_minus_five(self):
         c = C(); f = D['Factions'][0]; c['standing'][f] = -5
         city.move(c, f, -1, 'quest', floor=True); self.assertEqual(c['standing'][f], -5)
-        c['standing'][f] = 5; city.move(c, f, 2, 'quest', floor=True); self.assertEqual(c['standing'][f], 7)     # its +2 is not capped
+        c['standing'][f] = 5; c['missions'][f] = 2; city.move(c, f, 2, 'quest', floor=True); self.assertEqual(c['standing'][f], 7)     # its +2 is not capped (once mission 2 is done: R12)
         q = next(x for x in D['Quests'] if x['Choices'][0]['Standing'])
         ch = q['Choices'][0]; hurt = next(k for k, v in ch['Standing'].items() if v < 0)
         c = C(); c['standing'][hurt] = -5; c['at'] = q['At']; city.act(c, 'hear %s' % q['Id']); city.act(c, 'quest %s 1' % q['Id'])
@@ -342,17 +350,17 @@ class Tables(unittest.TestCase):
     def test_clocks(self):
         c = C()
         for f in c['standing']: c['standing'][f] = 0
-        self.assertEqual(c['clocks'], {'riftflare-crossroads': 0, 'the-splinter': 0, 'project-abyss': 2})   # addendum 2 D
+        self.assertEqual(c['clocks'], {'riftflare-crossroads': 0, 'the-splinter': 0, 'project-abyss': 4})   # R2 addendum 7 (Gandor 12-14 17:10): starts at 4
         for _ in range(4): city.act(c, 'sleep')
-        self.assertEqual(c['clocks'], {'riftflare-crossroads': 1, 'the-splinter': 1, 'project-abyss': 3})
+        self.assertEqual(c['clocks'], {'riftflare-crossroads': 1, 'the-splinter': 1, 'project-abyss': 5})
         j = dict(city.board(c)[0], who='Zion', hit='GridCorp', kind='dive', major=False)
-        city.settle(c, j, 'Half'); self.assertEqual(c['clocks']['project-abyss'], 2)
-        city.settle(c, j, 'Fewer'); self.assertEqual(c['clocks']['project-abyss'], 2)
+        city.settle(c, j, 'Half'); self.assertEqual(c['clocks']['project-abyss'], 4)
+        city.settle(c, j, 'Fewer'); self.assertEqual(c['clocks']['project-abyss'], 4)
         c3 = C()
         for f in c3['standing']: c3['standing'][f] = 0
-        for _ in range(15): city.act(c3, 'sleep')
+        for _ in range(7): city.act(c3, 'sleep')
         self.assertEqual(c3['filled'], [])
-        city.act(c3, 'sleep'); self.assertEqual(c3['filled'], ['project-abyss'])           # untouched from 2, it fills on day 16 of the act
+        city.act(c3, 'sleep'); self.assertEqual(c3['filled'], ['project-abyss'])           # R2 addendum 7: untouched from 4, it fills on the EIGHTH day of the act (from 2 it was the sixteenth)
         c2 = C(clocks={'the-splinter': 5})
         was = c2['flux']['the-outer-districts']
         out = city.clock_move(c2, 'the-splinter', +1, 't')
@@ -419,7 +427,8 @@ class Hunt(unittest.TestCase):
         ev = None
         while not (ev and ev['kind'] == 'kill squad'):
             c['day'] += 1; c['hunt_quiet'] = 0; ev = city.hunt_roll(c)
-        self.assertEqual(len(ev['foes']), 3); self.assertEqual(ev['foes'][0]['rank'], c['level'] // 2)
+        self.assertEqual(len(ev['foes']), 3); self.assertEqual([x['rank'] for x in ev['foes']], city.kill_squad_ranks(c['level']))
+        self.assertEqual((city.kill_squad_ranks(6), city.kill_squad_ranks(8), city.kill_squad_ranks(10), city.kill_squad_ranks(3)), ([6, 6, 4], [8, 7, 7], [9, 9, 9], [1, 1, 1]))   # R7 addendum 2, R11 addendum 1
 
 
 class Bot(unittest.TestCase):
@@ -436,6 +445,65 @@ class Bot(unittest.TestCase):
     def test_careful_bot_meets_the_city(self):
         c = city.bot(C(2), 'careful', 16)
         self.assertEqual(len(c['met']), 10); self.assertEqual(len(c['quests']), 6)
+
+
+
+class Rift14(unittest.TestCase):
+    """RIFT-14 (NetRunner 12-14): Gandor's hand-play of 0.5.0 (16:08) and his rulings of 16:15."""
+    def test_one_major_a_day_at_most_and_about_one_job_in_four(self):
+        tot = maj = 0
+        for seed in range(1, 61):
+            c = city.new_city(D, seed=seed)
+            for day in range(4, 20):
+                js = city.board(c, day); self.assertLessEqual(sum(j['major'] for j in js), 1)
+                tot += len(js); maj += sum(j['major'] for j in js)
+        self.assertTrue(0.20 < maj / tot < 0.30)
+
+    def test_the_wall_says_both_pays_for_a_major(self):
+        for seed in range(1, 30):
+            c = city.new_city(D, seed=seed); c['at'] = D['Fixer']['At']
+            if any(j['major'] for j in city.board(c)):
+                out = city.act(c, 'fixer'); j = next(j for j in city.board(c) if j['major'])
+                self.assertTrue(any('%d cr (major: %d on a Full)' % (j['pay'], int(j['pay'] * city.MAJOR_BONUS)) in l for l in out)); return
+        self.fail('no major job in 29 seeds')
+
+    def test_a_side_quest_is_one_part(self):
+        self.assertEqual(city.QUEST_PARTS, 1)
+
+    def test_a_dive_left_before_anything_is_touched_moves_nothing(self):
+        c = city.new_city(D, seed=3); j = next(j for d in range(4, 30) for j in city.board(c, d) if j['kind'] == 'dive' and j['hit'])
+        c['job'] = dict(j, given_at=c['at']); before = dict(c['standing']); cr = c['credits']; day = c['day']
+        out = city.act(c, 'job dive', result='Left')
+        self.assertEqual(c['standing'], before); self.assertEqual(c['credits'] - cr, -city.upkeep(c) if c['credits'] != cr else 0)
+        self.assertNotIn(j['id'], c['jobs_done']); self.assertIsNone(c['job']); self.assertEqual(c['day'], day + 1)
+        self.assertTrue(any('before you had touched anything' in l for l in out))
+        from phoenix import metasphere
+        dv = metasphere.start(metasphere.generate(j['dive']['seed'], j['dive']['depth'], j['dive']['owner']), c['crew'], seed=1)
+        self.assertEqual(city.dive_result(dv), ('Left', False))
+
+
+class Rift18(unittest.TestCase):
+    """RIFT-18 (NetRunner 12-14): Gandor's hand-play BADs 11 and 13: every way of a side quest says its Result and gives the giver's thing."""
+    def test_every_choice_has_a_result_and_every_quest_a_thing(self):
+        for q in D['Quests']:
+            self.assertTrue(q.get('Thing'), q['Title'])
+            for ch in q['Choices']:
+                self.assertTrue(ch.get('Result'), (q['Title'], ch['Name']))
+
+    def test_the_kind_choice_says_something_and_gives_the_thing(self):
+        c = city.new_city(D, seed=23); q = next(x for x in D['Quests'] if x['Id'] == 'q46'); c['at'] = q['At']
+        before = dict(c['standing']); infl = c['influence']
+        city.act(c, 'hear q46'); out = city.act(c, 'quest q46 3')
+        self.assertTrue(any('walks round the bike twice' in l for l in out))
+        self.assertTrue(any(l.startswith('For the trouble: One loose page') for l in out))
+        self.assertEqual(c['standing'], before); self.assertEqual(c['influence'], infl); self.assertEqual(c['after'].get(q['At'], []), [])
+        self.assertEqual(c['things'][-1]['name'], q['Thing'])
+
+    def test_the_city_shows_the_day_line_by_day_and_the_night_line_by_night(self):
+        c = city.new_city(D, seed=23); q = next(x for x in D['Quests'] if x['Id'] == 'q46'); c['at'] = q['At']
+        city.act(c, 'hear q46'); city.act(c, 'quest q46 1'); ch = q['Choices'][0]
+        c['part'] = 1; self.assertIn('After what you did: %s' % ch['AfterDay'], city.arrive(c))
+        c['part'] = city.PARTS_A_DAY; self.assertTrue(city.night(c)); self.assertIn('After what you did: %s' % ch['AfterNight'], city.arrive(c))
 
 
 if __name__ == '__main__':

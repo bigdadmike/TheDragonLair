@@ -76,7 +76,7 @@ Replies:
 The Toll Key is heavy for its size. Whoever carries it, the stories say, can open any door there is, even the last one, and every door opened takes them a little further from the way home, until there is no way home at all.
 (With FLAG ysmay-with-us) "It takes the way home," Ysmay says, "once, all of it. Aldwin carried it for forty years and could never find his own street again."
 (With FLAG ysmay-sleeps) Aldwin carried it for forty years, and could never find his own street again.
-The game shows the price before you take it.
+Its price is a place: the one whoever takes it thinks of when they say home. The road to it, the door of it, the way the stair turns. Not the people in it. Only how to get there.
 
 Replies:
 

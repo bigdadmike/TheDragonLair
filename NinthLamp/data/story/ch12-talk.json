@@ -1,0 +1,77 @@
+{
+ "_about": "chapter 12 talk, from the scribe file's TALK section (Shakespeare); Gandor K22, NL-114. Nobody stands on the map yet: the chapter is told in scenes.",
+ "People": {
+  "king": {
+   "Where": "the Arrears",
+   "Look": "The king (Scenes 4 to 12)",
+   "Words": {
+    "NAME": [
+     null
+    ],
+    "JOB": [
+     null
+    ],
+    "CROWN": [
+     null
+    ],
+    "LAMPS": [
+     null
+    ],
+    "DEBT": [
+     null
+    ],
+    "WIFE": [
+     null
+    ],
+    "BYE": [
+     null
+    ],
+    "UNKNOWN": [
+     null
+    ]
+   }
+  },
+  "amabel": {
+   "Where": "the Arrears",
+   "Look": "Amabel (Scene 6, if awake or woken)",
+   "Words": {
+    "NAME": [
+     null
+    ],
+    "OSWIN": [
+     null
+    ],
+    "LAMP": [
+     null
+    ],
+    "BYE": [
+     null
+    ],
+    "UNKNOWN": [
+     "Ask me something I have kept."
+    ]
+   }
+  },
+  "ysmay": {
+   "Where": "the Arrears",
+   "Look": "Ysmay (Scenes 9 to 12)",
+   "Words": {
+    "NAME": [
+     null
+    ],
+    "YEARS": [
+     null
+    ],
+    "KING": [
+     null
+    ],
+    "BYE": [
+     null
+    ],
+    "UNKNOWN": [
+     "Ask me something I have kept."
+    ]
+   }
+  }
+ }
+}

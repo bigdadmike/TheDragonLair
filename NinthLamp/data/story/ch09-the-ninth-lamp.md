@@ -92,7 +92,7 @@ Replies:
 - Take the Folio.  
   Leads to: Do: GIVE the-loose-folio. Then Scene 8.
 - "Can it unwrite the gap?"  
-  Leads to: Check: Arcana, DC 15. Success: no. The name was not written wrong. It was written right, and then it was paid. The Folio mends records, not debts. Do: FLAG knows-the-folio-limit. Then Scene 7.
+  Leads to: Check: Arcana, DC 15. Success: no. The name was not written wrong. It was written right, and then it was paid. The Folio mends records, not debts. Do: FLAG knows-the-folio-limit. Failure: the leaf will not lie flat and will not be read. Whatever it can and cannot do, it is not telling you tonight. Then Scene 7.
 
 ## Part Three: Ysmay
 

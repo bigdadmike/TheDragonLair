@@ -21,8 +21,11 @@ from . import rules, metasphere
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 PARTS_A_DAY, NIGHT_FROM = 6, 4          # R1: a game day is 6 to 8 Parts. spike: six; the last two are night
-QUEST_PARTS = 2                         # spike: a side quest takes two Parts. A board job takes the DAY, one a day (Gandor 14:55)
+QUEST_PARTS = 1   # R9 and Gandor's hand-play 16:08 (BAD 7): ONE Part. Was 2 in the spike.   #                         # spike: a side quest takes two Parts. A board job takes the DAY, one a day (Gandor 14:55)
 BANDS = [(-10, 'Hunted'), (-5, 'Hostile'), (-2, 'Wary'), (0, 'Neutral'), (1, 'Known'), (4, 'Trusted'), (6, 'Sworn')]   # R3
+STANDING_CAP = 5                        # R12 (Gandor 16:15): NO standing rises above +5 until MISSION 2 of that faction's questline is done
+NEVER_SWORN = ('GridCorp',)             # R12: GridCorp is never Sworn
+SWORN_MISSION = 2
 BOARD_CAP = 5                           # R3: board jobs alone never lift a faction above +5 or push it below -5
 LOUD_BREAKS_CAP = True                  # addendum 2 (Gandor 15:16): only a LOUD job's -2 passes -5. Everything else stops there.
 HUNT = {'Hostile': 10, 'Hunted': 20}    # R6: one roll a game day for the angriest faction, in percent
@@ -96,7 +99,7 @@ def new_city(data=None, seed=1, crew=None, day=4, level=6, clocks=None, act=1, s
          'met': [], 'heard': [], 'remembers': {}, 'reminded': [], 'quests': {}, 'after': {}, 'shards': [],
          'act': act, 'story_days': set(story_days), 'flux': {d['Id']: d['Flux'] for d in data['Districts']}, 'flux_day': {d['Id']: day for d in data['Districts']},
          'closed': {}, 'clocks': {k['Id']: (clocks or {}).get(k['Id'], k.get('Start', 0)) for k in data['Clocks']}, 'clock_day': {k['Id']: day for k in data['Clocks']},
-         'filled': [], 'troubles': [], 'things': [], 'night_at': None, 'clock_back': {}, 'upkeep_paid': 0, 'owed': 0,
+         'filled': [], 'troubles': [], 'things': [], 'night_at': None, 'clock_back': {}, 'clock_hold': {}, 'missions': {}, 'upkeep_paid': 0, 'owed': 0,
          'influence': 0, 'fulls': 0, 'jobs_done': [], 'job': None, 'hunt_quiet': 0, 'hunts': [], 'pressure': [],
          'dice': rules.Dice(seed), 'log': [], 'journal': [], 'over': None}
     _note(c, 'CITY %s day %d seed %s' % (data['Id'], day, seed))
@@ -157,6 +160,8 @@ def move(c, faction, n, why, board_job=False, floor=False):
         now = min(now, max(was, BOARD_CAP)) if n > 0 else max(now, min(was, -BOARD_CAP))
     elif floor and n < 0:
         now = max(now, min(was, -BOARD_CAP))
+    if n > 0 and (faction in NEVER_SWORN or c.get('missions', {}).get(faction, 0) < SWORN_MISSION):   # R12: Sworn is earned in the questline
+        now = min(now, max(was, STANDING_CAP))
     now = max(-10, min(10, now))
     if now == was:
         return ['%s: no change (this cannot move them further: that is earned another way).' % faction]
@@ -218,14 +223,15 @@ def board(c, day=None):
     r = random.Random('board|%s|%s|%d' % (c['data']['Id'], c['seed'], day))
     jobs = []
     F = c['data']['Factions']
-    for i in range(3):
+    major_i = r.randrange(3) if r.random() < 0.75 else None                          # Gandor 16:08 (BAD 2): about one job in four, and never three in a day:
+    for i in range(3):                                                               # three days in four ONE of the three is the major one
         who = r.choice(F)
         hit = None
         if r.random() < 0.7:
             rival = c['data']['Rivals'].get(who)
             hit = rival if rival and r.random() < 0.6 else r.choice([f for f in F if f != who])
         kind = 'dive' if r.random() < 1 / 3 else 'street'
-        major = r.random() < 0.25
+        major = i == major_i
         rk = max(1, c['level'] - 1) + (1 if major else 0) + (1 if rank(c) >= 3 and i == 0 else 0)   # tables 4: the crew's level less one, one job in
                                                                                     # four a rank higher (read as: the major one); R8 rank 3: rank-plus-one work
         places = [d['Id'] for d in c['data']['Districts'] if not d['Dive']]
@@ -288,7 +294,13 @@ def settle(c, job, result, loud=False, seen=None):
             against = k['Against'] and k['Against'] == job['hit']
             friend = result == 'Full' and k.get('Friend') and k['Friend'] == job['who']   # addendum 4: a Full FOR the Resistance sets Project Abyss back too
             soon = c['day'] - c['clock_back'].get(k['Id'], -99) < CLOCK_BACK_DAYS         # ...one segment at most in any four days
-            if (against or friend) and not soon and k['Id'] not in c['filled'] and c['clocks'][k['Id']] > 0:
+            if friend and not against and k['Id'] not in c['filled']:                 # addendum 5 (Gandor 16:15): a Resistance Full STOPS THE NEXT TICK, once; it takes nothing off
+                if not c['clock_hold'].get(k['Id']):
+                    c['clock_hold'][k['Id']] = True
+                    _note(c, 'CLOCK %s next tick stopped' % k['Id'])
+                    out.append('%s will not move the next time it would have.' % k['Name'])
+                continue
+            if against and not soon and k['Id'] not in c['filled'] and c['clocks'][k['Id']] > 0:
                 c['clocks'][k['Id']] -= 1
                 c['clock_back'][k['Id']] = c['day']
                 c['clock_day'][k['Id']] = c['day']
@@ -401,6 +413,16 @@ def angriest(c):
     return f if band(c['standing'][f]) in HUNT else None
 
 
+def kill_squad_ranks(level):
+    """Measured in rules.Fight (Gandor 12-14): level 6: two of rank 6 and one of rank 4 (39.0 % someone down; R7 addendum 2).
+    Levels 7 to 9: one of rank L and two of L-1; level 10: three of rank 9 (R11 addendum 1). Below 6: the prelude's three at level // 2."""
+    if level < 6:
+        return [max(1, level // 2)] * 3
+    if level == 6:
+        return [6, 6, 4]
+    return [9, 9, 9] if level >= 10 else [level, level - 1, level - 1]
+
+
 def hunt_roll(c):
     """R6: one roll a game day, for the angriest faction only: Hostile 10 %, Hunted 20 %. After any hunt event, two quiet days.
     Hostile brings pressure; Hunted the same or, half the time, a kill squad at the crew's rank. Its own seeded stream.
@@ -418,8 +440,7 @@ def hunt_roll(c):
     c['hunt_quiet'] = HUNT_QUIET
     ev = {'faction': f, 'day': c['day'], 'kind': 'pressure', 'what': r.choice(PRESSURE), 'foes': []}
     if b == 'Hunted' and r.random() < 0.5:
-        rk = max(1, c['level'] // 2)
-        ev.update(kind='kill squad', what='a kill squad', foes=[rules.foe(rk, '%s kill squad' % f) for _ in range(3)])
+        ev.update(kind='kill squad', what='a kill squad', foes=[rules.foe(rk, '%s kill squad' % f) for rk in kill_squad_ranks(c['level'])])
     c['hunts'].append(ev)
     if ev['kind'] == 'pressure':
         c['pressure'].append(ev['what'])
@@ -428,6 +449,13 @@ def hunt_roll(c):
 
 
 # ---------------------------------------------------------------------------- the city itself
+def _after(c, a):
+    """What a side quest's choice left in the city: Shakespeare's line for the day or for the night, else the one line there is."""
+    if not isinstance(a, dict):
+        return a
+    return a.get('Night' if night(c) else 'Day') or a['Any']
+
+
 def arrive(c):
     d = district(c)
     fb = flux_band(c['flux'][d['Id']])
@@ -435,7 +463,7 @@ def arrive(c):
     out.append(d['Night'] if night(c) else d['Day'])
     if c['flux'][d['Id']] >= 7:
         out.append(L(c, 'FluxLook', fb) or FLUX_LOOK[fb])
-    out += ['After what you did: %s' % a for a in c['after'].get(d['Id'], [])]     # a side quest's choice, shown (step 4)
+    out += ['After what you did: %s' % _after(c, a) for a in c['after'].get(d['Id'], [])]     # a side quest's choice, shown (step 4)
     if d['Holder']:
         out.append('%s hold this district. They are %s toward the crew.' % (_the(d['Holder']), band(c['standing'][d['Holder']]).upper()))
     return out
@@ -503,7 +531,7 @@ def options(c):
 def _home(c, job):
     """After a job the crew goes home to the bar; the night's street trouble is rolled for the district the job was in."""
     c['night_at'] = job['at'] if job['at'] in c['flux'] and not district(c, job['at'])['Dive'] else None
-    c['at'] = c['data']['Fixer']['At']
+    c['at'] = job.get('given_at') or c['data']['Fixer']['At']                        # Gandor 16:08 (BAD 5): the crew sleeps where the job was GIVEN
 
 
 def _spend(c, parts, out):
@@ -550,12 +578,15 @@ def _new_day(c, out):
     for k in c['data']['Clocks']:                                                     # a clock left alone ticks every four days
         if k['Id'] not in c['filled'] and c['day'] - c['clock_day'][k['Id']] >= CLOCK_DAYS:
             c['clock_day'][k['Id']] = c['day']
+            if c['clock_hold'].pop(k['Id'], None):                                    # addendum 5: stopped, this once
+                _note(c, 'CLOCK %s held' % k['Id'])
+                continue
             out += clock_move(c, k['Id'], +1, 'left alone')
     _cool(c, out)
     ev = hunt_roll(c)
     if ev:
         if ev['kind'] == 'kill squad':
-            out.append('%s have sent a KILL SQUAD: three of them, rank %d, in their own style. (The fight is the game\'s to run.)' % (_the(ev['faction']), ev['foes'][0]['rank']))
+            out.append('%s have sent a KILL SQUAD: three of them (rank %s), in their own style. (The fight is the game\'s to run.)' % (_the(ev['faction']), ', '.join(str(x['rank']) for x in ev['foes'])))
         else:
             out.append('%s lean on you. %s' % (_the(ev['faction']), L(c, 'Pressure', ev['what']) or (ev['what'] + '.')))
     c['last_event'] = ev
@@ -601,10 +632,10 @@ def act(c, cmd, result=None):
             c['pressure'].remove('a fixer who will not answer')
             out.append('(She did not answer yesterday. She does not say why.)')
         today = [j for j in board(c) if j['id'] not in c['jobs_done']]
-        out += ['    on the wall, %d cr%s: %s%s%s' % (j['pay'], ' (major)' if j['major'] else '', j['text'],
+        out += ['    on the wall, %d cr%s: %s%s%s' % (j['pay'], (' (major: %d on a Full)' % int(j['pay'] * MAJOR_BONUS)) if j['major'] else '', j['text'],
                                                     '' if c['at'] in posted(c, j) else ' Ask for it at %s.' % _or([district(c, x)['Name'].replace('The ', 'the ') for x in posted(c, j)]), '' if hires(c, j) else '   [%s will not hire you]' % _the(j['who']).replace('The ', 'the ')) for j in today] or ['  The wall is bare today.']
     elif cmd.startswith('take '):
-        c['job'] = next(j for j in board(c) if j['id'] == cmd[5:])
+        c['job'] = dict(next(j for j in board(c) if j['id'] == cmd[5:]), given_at=c['at'])
         out.append('You take it. %s' % c['job']['text'])
         _note(c, 'TAKE %s' % c['job']['id'])
     elif cmd == 'job drop':
@@ -632,7 +663,11 @@ def act(c, cmd, result=None):
             out.append('The dive: %s.' % dv['over'])
         else:
             seen = None
-        out += settle(c, j, result, seen=seen)
+        if result == 'Left':                                               # Gandor 16:15 (BAD 4): left before any node was opened: LEFT. Nothing moves.
+            out.append('You came out before you had touched anything. Nobody knows you were there. The job goes back on the wall.')
+            _note(c, 'LEFT %s' % j['id'])
+        else:
+            out += settle(c, j, result, seen=seen)
         _home(c, j)
         c['job'] = None
         _spend(c, PARTS_A_DAY, out)
@@ -647,11 +682,14 @@ def act(c, cmd, result=None):
         ch = q['Choices'][int(n) - 1]
         c['quests'][qid] = ch['Name']
         out.append('%s. %s' % (q['Title'].upper(), ch['Text']))
+        if ch.get('Result'):                                               # Gandor's hand-play (BAD 11): the kind choice said nothing. Shakespeare's Result line, every way
+            out.append(ch['Result'])
         for f, v in ch['Standing'].items():
             out += move(c, f, v, 'quest %s' % q['Number'], floor=True)     # R3: a side quest's +2 is not capped; its -1 stops at -5 (Gandor 14:55)
         if ch['After'] and ch['Standing']:                                 # Gandor 14:22: a choice that moves no standing earns no Influence
-            c['after'].setdefault(q['At'], []).append(ch['After'])         # and shows nothing in the city
-            out.append('After: %s' % ch['After'])
+            seen = {'Any': ch['After'], 'Day': ch.get('AfterDay'), 'Night': ch.get('AfterNight')}
+            c['after'].setdefault(q['At'], []).append(seen)                # and shows nothing in the city
+            out.append('After: %s' % _after(c, seen))
             out += add_influence(c, 1, 'a district changed')              # R8
         if ch.get('Seals'):
             out += flux_move(c, q['At'], -2, 'it was sealed')              # tables 2: a side quest's "seal it" choice: -2
@@ -661,7 +699,7 @@ def act(c, cmd, result=None):
         thing = ch.get('Thing') or q.get('Thing')                          # the giver's thing (Shakespeare names each; until then it has no name)
         c['things'].append({'quest': q['Id'], 'name': thing or 'something of %s' % q['Title'], 'sells': THING_SELLS})
         if thing:
-            out.append('For the trouble: %s.' % thing)
+            out.append('For the trouble: %s.' % thing.rstrip('.'))
         if ch['Strain']:
             for h in c['crew']:
                 for x in rules.add_strain(h, c['dice'], 1, why=q['Title']):
@@ -690,6 +728,10 @@ def dive_result(dv):
     Fewer (came out without it, or everyone dumped). And whether the crew was seen (the alarm, or a fight)."""
     got = bool(dv.get('got'))
     dumped = any(a['out'] for a in dv['avatars'])
+    touched = dv.get('seen') or dv.get('found') or dv.get('alarm') or dv.get('alarmed') or dv.get('fight') or \
+        any(n.get('done') or n.get('open') for n in dv['site']['nodes'].values() if isinstance(n, dict))
+    if not got and not dumped and not touched:                             # Gandor 16:15: left before any node is opened: nothing moves
+        return 'Left', False
     seen = bool(dv.get('alarmed')) or dumped
     if got and dv['over'] != 'dumped':
         return ('Half' if dumped or dv.get('alarmed') else 'Full'), seen

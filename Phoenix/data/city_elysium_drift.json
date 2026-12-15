@@ -47,7 +47,7 @@
    "Segments": 6,
    "Home": "the-upper-spires",
    "Against": "GridCorp",
-   "Start": 2,
+   "Start": 4,
    "Friend": "Resistance"
   }
  ],
@@ -455,7 +455,10 @@
      },
      "After": "glyph wards on the wall, Sister Anselma at the gate, and a queue twice as long at the next block's water point.",
      "Strain": 0,
-     "Seals": true
+     "Seals": true,
+     "Result": "Sister Anselma does not thank you. She hands you a list of four hundred names and asks you to check she has them all. She has.",
+     "AfterDay": "Glyph wards on Block 9's wall, still wet. Sister Anselma at the gate. The queue at the next block's water point is twice as long.",
+     "AfterNight": "The wards on Block 9 give a little light of their own. Nobody walks on that side of the road."
     },
     {
      "Name": "Keep it lit",
@@ -466,11 +469,16 @@
      },
      "After": "lights in every window, Teodoro collecting on Tuesdays, and the hum a little louder each week.",
      "Strain": 0,
-     "Seals": false
+     "Seals": false,
+     "Result": "Teodoro Sorrento writes the block into his book, floor by floor. \"Nothing personal,\" he says. \"It is a home now. Homes pay.\"",
+     "AfterDay": "Lights in every window of Block 9. Children on the stair. The hum is a little louder than last week.",
+     "AfterNight": "Block 9 is the brightest thing in the Outer Districts. Teodoro comes on Tuesdays."
     }
    ],
    "Notes": [],
-   "Shard": "the Sky Burning, hour three (a resident's recording)."
+   "Shard": "the Sky Burning, hour three (a resident's recording).",
+   "Thing": "A stabilizer coil he rewound himself, in a rag. \"It will hold. Do not ask me for how long.\"",
+   "Giver": "Ruvim"
   },
   {
    "Id": "q42",
@@ -489,7 +497,10 @@
      },
      "After": "the embassy's lights stay on all night, and a Ley-Guard pair appears on the Plaza.",
      "Strain": 0,
-     "Seals": false
+     "Seals": false,
+     "Result": "The envoy counts the seals, twice, and then counts you. \"You did not open it,\" he says. It is not quite a question. He seems almost sorry.",
+     "AfterDay": "A Ley-Guard pair on the Forgotten Plaza, where there was none. They are very polite.",
+     "AfterNight": "The embassy's lights stay on all night."
     },
     {
      "Name": "Open it for the Resistance",
@@ -500,11 +511,16 @@
      },
      "After": "a broadcast with pictures; the envoy stops coming to the Plaza.",
      "Strain": 0,
-     "Seals": false
+     "Seals": false,
+     "Result": "Worked stone, in fragments, each one numbered. A list of what Zion is still looking for. Eszter Fennimore reads it standing up and then sits down.",
+     "AfterDay": "A broadcast, with pictures, on every cracked screen in the Underveil. The envoy's chair on the Plaza is empty.",
+     "AfterNight": "Somebody has painted a number on the embassy gate. It is the number of fragments."
     }
    ],
    "Notes": [],
-   "Shard": "Karnak 2115 (the manifest). This is the red dust Part 2 needs planted. Nobody in the scene remarks on the colour."
+   "Shard": "Karnak 2115 (the manifest). This is the red dust Part 2 needs planted. Nobody in the scene remarks on the colour.",
+   "Thing": "She leaves the customs shed's side gate on the latch, once.",
+   "Giver": "Marisol Vasquez"
   },
   {
    "Id": "q43",
@@ -523,7 +539,10 @@
      },
      "After": "the wall, rough and legible, and people stopping at it. Somebody adds a name the cell does not recognise.",
      "Strain": 0,
-     "Seals": false
+     "Seals": false,
+     "Result": "It takes until morning. Old Petrakis holds the lamp. When you step back there are thirteen names, and nobody will say who added the last.",
+     "AfterDay": "The wall, rough and legible. People stop at it on their way to somewhere else.",
+     "AfterNight": "Somebody has left a candle under the names. Somebody else has moved it out of the wind."
     },
     {
      "Name": "Stone",
@@ -534,11 +553,16 @@
      },
      "After": "a handsome slab, an unveiling, and paint under it showing through by the second week.",
      "Strain": 0,
-     "Seals": false
+     "Seals": false,
+     "Result": "It is handsome. The envoy speaks well and briefly. Eszter comes, and stands at the back, and signs nothing.",
+     "AfterDay": "A slab of pale stone on the Plaza wall, and an unveiling ribbon somebody forgot to take away.",
+     "AfterNight": "By the second week there is paint showing through under the stone. Nobody admits to it."
     }
    ],
    "Notes": [],
-   "Shard": "Riven Sky's last log."
+   "Shard": "Riven Sky's last log.",
+   "Thing": "A name she does not sign for: the one somebody added to the wall.",
+   "Giver": "Eszter Fennimore"
   },
   {
    "Id": "q44",
@@ -557,7 +581,10 @@
      },
      "After": "a ward on the landing, and the old man on the step below it, most evenings.",
      "Strain": 0,
-     "Seals": true
+     "Seals": true,
+     "Result": "The warden is gentle and it takes four minutes. He does not watch. Afterwards he asks you to carry the chair down one flight, and you do.",
+     "AfterDay": "A ward on the fourth-floor landing. An old man on a kitchen chair, on the step below it, most evenings.",
+     "AfterNight": "The stair is quiet after six. People go up it again."
     },
     {
      "Name": "Let the Syndicate run it",
@@ -568,7 +595,10 @@
      },
      "After": "a queue up the stair, and voices.",
      "Strain": 0,
-     "Seals": false
+     "Seals": false,
+     "Result": "Teodoro Sorrento gives the old man the first ticket free, for life, and means it kindly. The queue starts the same night.",
+     "AfterDay": "A queue up the tenement stair, and a stabilizer on the wall with a meter on it.",
+     "AfterNight": "Voices on the fourth floor, a great many now, all of them asking after somebody."
     },
     {
      "Name": "Sit with him one evening and tell nobody",
@@ -576,11 +606,16 @@
      "Standing": {},
      "After": "",
      "Strain": 1,
-     "Seals": false
+     "Seals": false,
+     "Result": "You sit. He talks. She asks if he has eaten. Then, once, for the first time in all the evenings he has counted, she says something else. She says a name. It is one of yours.",
+     "AfterDay": "",
+     "AfterNight": ""
     }
    ],
    "Notes": [],
-   "Shard": "a child's guide to the breach (the page on echoes)."
+   "Shard": "a child's guide to the breach (the page on echoes).",
+   "Thing": "His wife's thimble, brass, worn through at the tip. It is warm in a thin place.",
+   "Giver": "Leocadia"
   },
   {
    "Id": "q45",
@@ -599,7 +634,10 @@
      },
      "After": "",
      "Strain": 0,
-     "Seals": false
+     "Seals": false,
+     "Result": "He comes up coughing and asks what time it is. Yusra burns the logs herself. \"I liked that licence,\" she says, and puts his shoes in his hands.",
+     "AfterDay": "Yusra's shutter is down, with a notice on it. She is selling tea from the step and will not be pitied.",
+     "AfterNight": "The parlour is dark. Somebody has left three pairs of shoes outside it, in a row."
     },
     {
      "Name": "Let Zion's technicians do it",
@@ -610,13 +648,18 @@
      },
      "After": "",
      "Strain": 0,
-     "Seals": false
+     "Seals": false,
+     "Result": "They are very good. It takes six minutes. They thank Yusra for her cooperation and take nothing with them that you can see.",
+     "AfterDay": "The parlour is open, with a new certificate in the window and a seal on it.",
+     "AfterNight": "A light on in the parlour, late. Yusra, alone, going through her own logs line by line."
     }
    ],
    "Notes": [
     "He comes up either way. What differs is who knows what was down there."
    ],
-   "Shard": "the Mirage War."
+   "Shard": "the Mirage War.",
+   "Thing": "Half an hour on her best chair, no charge, and she does not keep your shoes.",
+   "Giver": "Yusra"
   },
   {
    "Id": "q46",
@@ -635,7 +678,10 @@
      },
      "After": "wardens standing at corners a day before anything happens there.",
      "Strain": 0,
-     "Seals": false
+     "Seals": false,
+     "Result": "Ione Brannock turns three pages and stops. \"She had it forty years before I did,\" she says. \"I should have liked to argue with her.\"",
+     "AfterDay": "Wardens standing at street corners a day before anything happens there.",
+     "AfterNight": "A ward chalked on a wall that has nothing wrong with it. Yet."
     },
     {
      "Name": "To the Syndicate",
@@ -646,7 +692,10 @@
      },
      "After": "prices in the Underveil drop, and so does the quality of the questions.",
      "Strain": 0,
-     "Seals": false
+     "Seals": false,
+     "Result": "The Syndicate's bid is paid before the gavel lands. Their half of the room empties in good order. They do not look at the bike.",
+     "AfterDay": "Prices in the Underveil are down. So is the quality of the questions.",
+     "AfterNight": "Crates that glow move through the Blacklight Yards faster than they did."
     },
     {
      "Name": "To Leocadia",
@@ -654,11 +703,16 @@
      "Standing": {},
      "After": "",
      "Strain": 0,
-     "Seals": false
+     "Seals": false,
+     "Result": "She does not say thank you. She puts the book inside her coat, and walks round the bike twice, and asks how old you have to be. Nobody in the room knows. Nobody in the room stops her.",
+     "AfterDay": "",
+     "AfterNight": ""
     }
    ],
    "Notes": [],
-   "Shard": "the first deep tap (the runner's margin note: \"lines notice\")."
+   "Shard": "the first deep tap (the runner's margin note: \"lines notice\").",
+   "Thing": "One loose page that was never bound into the book: a single road, in pencil, with \"if they are behind you\" written over it.",
+   "Giver": "the runner's estate"
   }
  ]
 }

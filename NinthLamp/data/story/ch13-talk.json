@@ -1,0 +1,50 @@
+{
+ "_about": "chapter 13 talk, from the scribe file's TALK section (Shakespeare); Gandor K23, NL-115.",
+ "People": {
+  "king": {
+   "Where": "inside the oldest lamp",
+   "Look": "The king (Scenes 1 to 5)",
+   "Words": {
+    "NAME": [
+     null
+    ],
+    "LAMP": [
+     null
+    ],
+    "DEATH": [
+     null
+    ],
+    "CROWN": [
+     null
+    ],
+    "BYE": [
+     null
+    ],
+    "UNKNOWN": [
+     "Not now. Choose."
+    ]
+   }
+  },
+  "ysmay": {
+   "Where": "inside the oldest lamp",
+   "Look": "Ysmay (Scenes 4 to 9, with ysmay-will-go)",
+   "Words": {
+    "NAME": [
+     null
+    ],
+    "KING": [
+     null
+    ],
+    "COAT": [
+     null
+    ],
+    "BYE": [
+     null
+    ],
+    "UNKNOWN": [
+     "Not now. Choose."
+    ]
+   }
+  }
+ }
+}

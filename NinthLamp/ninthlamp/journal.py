@@ -44,9 +44,35 @@ class Journal(object):
         line = self._get(line_id)
         if line['Gone'] or (in_fight and line['Kind'] == 'thread'):
             return False
-        line['Gone'] = True
+        line['Kept'] = line['Text']   # NL-114 (K22 s2): a line CHOSEN and paid goes to the king's shelf; UNBURN-CHOSEN can buy it back.
+        line['Gone'] = True           # Nothing else may read 'Kept': the line is gone from the game until then.
         line['Text'] = None        # gone from the game, not hidden: nothing can print it again
         return True
+
+    def shelf(self, who):
+        """NL-116 (K22 addendum 1): the lines this hero CHOSE to burn, as they stand on the king's shelf (oldest first)."""
+        return [l for l in self.lines if l['Gone'] and l.get('Kept') and l['Who'] == who]
+
+    def unburn(self, who, line_id=None):
+        """NL-114 (K22 s2): give back the line this hero most lately CHOSE to burn (never one the dark took or a fight struck).
+        Returns its words, or None if the shelf holds nothing of theirs."""
+        mine = self.shelf(who)
+        if not mine:
+            return None
+        l = next((x for x in mine if x['Id'] == line_id), mine[-1])
+        l['Text'], l['Gone'] = l.pop('Kept'), False
+        l['Bought'] = True            # NL-115 (K23): a broken promise takes it back as it was
+        return l['Text']
+
+    def reshelve(self):
+        """NL-115 (K22 s2.1, K23): the bought lines go back to the king's shelf. Returns how many."""
+        n = 0
+        for l in self.lines:
+            if l.get('Bought') and not l['Gone']:
+                l['Kept'], l['Text'], l['Gone'] = l['Text'], None, True
+                l.pop('Bought')
+                n += 1
+        return n
 
     def strike(self, who):
         """K9 4: a lost fight strikes ONE of this hero's memories (never a thread). Shown as a gap. Returns True if one went."""

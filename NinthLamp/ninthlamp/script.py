@@ -106,6 +106,8 @@ def outcome(leads):
     """What a reply does, read from its Leads line: {'Say', 'Check', 'Do': [...], 'Goto': n or None, 'End', 'Fight'}.
     A check's Success and Failure each have their own words and effects; the scene it goes to is shared."""
     t = leads.strip()
+    t = re.sub(r'Tags: [A-Z][A-Z, -]*\.\s*', '', t)                              # NL-116 (Gandor's hand-play 12-14): the scribe's tags are not words
+    t = re.sub(r'Advantage With (?:FLAG|ITEM) [a-z0-9-]+\.\s*', '', t)           # the world reads this from the raw line; the player never does
     out = {'Say': '', 'Check': None, 'Do': [], 'Goto': None, 'End': 'END OF CHAPTER' in t, 'Fight': None}
     m = re.match(r'Check: ([A-Za-z ]+), DC (\d+)\. (.*)$', t)
     if m:

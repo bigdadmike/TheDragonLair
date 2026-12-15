@@ -143,7 +143,7 @@ Replies:
 
 In the morning he makes breakfast for everyone, bread and the end of the cheese, and does not talk about the night. At the door, he says it. "Go and fetch her name. My wife's. I have not been able to say it for forty years. And whatever else he has of yours."
 (With FLAG struck-oswin) "And mine, if you would," he says. "I should like to sign my letters."
-He puts the spare wick in {hero:lighter}'s hand. "For the lamp you light at the end. You will know which."
+He closes {hero:lighter}'s hand round the spare wick you took from under the stone, and holds it shut a moment. "Keep that. For the lamp you light at the end. You will know which."
 
 Replies:
 

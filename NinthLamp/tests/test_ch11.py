@@ -37,7 +37,7 @@ class Chapter11(unittest.TestCase):
         out = w.pick(0); self.assertTrue(any('LEVEL 11' in l for l in out)); self.assertIn('paid-above', w.flags); self.assertEqual({h['Level'] for h in w.party}, {11})
 
     def test_nl110_the_square_takes_three_lines_at_most(self):
-        self.assertEqual(F.SquareFight.DARK_CAP, 3); self.assertIsNone(getattr(F.DoorFight, 'DARK_CAP', None))
+        self.assertEqual(F.SquareFight.DARK_CAP, 3); self.assertEqual(F.DoorFight.DARK_CAP, 3)   # K20 addendum 3 (NL-116): the door too, one constant
         class T:
             points = 30
             def lines_owed(self): return 10
