@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>relay</title><body style="font:14px sans-serif">Preparing file…<script>
+(async()=>{const f=new URLSearchParams(location.search).get('f');if(!f||!/^cinema\/[\w.-]+$/.test(f)||!window.opener){document.body.textContent='nothing to do';return}
+const r=await fetch('../'+f);const buf=await r.arrayBuffer();window.opener.postMessage({relay:true,name:f.split('/').pop(),type:r.headers.get('content-type')||'video/mp4',buf},'https://www.linkedin.com',[buf]);document.body.textContent='sent';setTimeout(()=>window.close(),500)})();
+</script>
