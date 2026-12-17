@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>share helper</title><body>share helper
+<script>
+(async()=>{const q=new URLSearchParams(location.search);const names=(q.get('f')||'').split(',').filter(Boolean);
+const covers=[];for(const n of names){const r=await fetch('../covers/'+n+'.jpg');const b=await r.blob();covers.push({name:n+'.jpg',blob:b});}
+const t=window.opener||window.parent;t.postMessage({covers},'*');document.body.append(' sent '+covers.length);})();
+</script>
