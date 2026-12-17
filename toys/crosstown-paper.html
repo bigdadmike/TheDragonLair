@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Crosstown Paper — GRINDLINE Front-Page Maker</title>
+  <style>
+    :root {
+      --paper: #f6f0e1;
+      --paper-dark: #ebe2cc;
+      --ink: #1e1c1a;
+      --muted: #5a544a;
+      --rule: #2d2925;
+      --southside: #d96b27;
+      --northgate: #3b6e8c;
+      --midtown: #5c6b78;
+      --harborline: #b88718;
+      --accent: #d96b27;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 40px;
+      background: #272420;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .wrap { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: #1b1917;
+      color: #f4efe4;
+      border: 1px solid #3c3731;
+      border-radius: 10px;
+      padding: 18px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .panel h2 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f3c64b;
+    }
+    .panel p.sub {
+      margin: 0 0 14px;
+      font-size: 0.84rem;
+      color: #b7afa2;
+    }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #c8c0b4;
+      margin: 10px 0 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #45403a;
+      background: #2a2622;
+      color: #f6f0e1;
+      font-size: 0.92rem;
+    }
+    .btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    button {
+      padding: 10px 12px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: #d96b27; color: #fff; }
+    .btn-primary:hover { background: #c25b1d; }
+    .btn-secondary { background: #3b6e8c; color: #fff; }
+    .btn-secondary:hover { background: #315c76; }
+    .btn-ghost {
+      grid-column: 1 / -1;
+      background: #2f2b27;
+      color: #f3c64b;
+      border: 1px solid #4d463e;
+    }
+    .btn-ghost:hover { background: #3a352f; }
+
+    /* Broadsheet */
+    .paper {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 26px 30px 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      border-top: 8px solid var(--accent);
+    }
+    .masthead {
+      text-align: center;
+      border-bottom: 4px double var(--rule);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+    .ears {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      gap: 10px;
+    }
+    .masthead h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.02;
+    }
+    .dateline {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 2px solid var(--rule);
+      padding: 5px 0;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-family: system-ui, sans-serif;
+    }
+    .district-pill {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 1px 8px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .lead {
+      padding: 14px 0 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .kicker {
+      font-family: system-ui, sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .headline {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 3.1vw, 2.35rem);
+      line-height: 1.1;
+    }
+    .deck {
+      margin: 0;
+      font-size: 1.04rem;
+      font-style: italic;
+      color: #3a352f;
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      margin-top: 14px;
+    }
+    @media (max-width: 640px) {
+      .cols { grid-template-columns: 1fr; }
+    }
+    .story p {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      text-align: justify;
+    }
+    .byline {
+      font-family: system-ui, sans-serif;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .box {
+      background: var(--paper-dark);
+      border: 1px solid #bfb49c;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .box h3 {
+      margin: 0 0 6px;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: system-ui, sans-serif;
+      border-bottom: 1px solid #9d927c;
+      padding-bottom: 4px;
+    }
+    .box p {
+      margin: 0 0 7px;
+      font-size: 0.88rem;
+    }
+    .box p:last-child { margin-bottom: 0; }
+    .ticker-bar {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: #1e1c1a;
+      color: #f3c64b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-note {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #bfb49c;
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .panel { display: none; }
+      .wrap { display: block; max-width: 100%; }
+      .paper { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="panel">
+      <h2>The Crosstown Paper</h2>
+      <p class="sub">Build a Sunday front page from GRINDLINE's live voice lines.</p>
+
+      <label for="citizen">Citizen Name</label>
+      <input id="citizen" type="text" value="Milo Reyes" maxlength="32" />
+
+      <label for="district">District</label>
+      <select id="district">
+        <option value="Southside">Southside (Rust Orange)</option>
+        <option value="Northgate">Northgate (Slate Blue)</option>
+        <option value="Midtown">Midtown (Steel Silver)</option>
+        <option value="Harborline">Harborline (Deep Gold)</option>
+      </select>
+
+      <label for="path">Career Path</label>
+      <select id="path">
+        <option value="hospitality">Hospitality &amp; Culinary</option>
+        <option value="trades">Trades &amp; Logistics</option>
+        <option value="corporate">Corporate Climber</option>
+        <option value="tech">Tech &amp; Code</option>
+        <option value="healthcare">Healthcare &amp; Wellness</option>
+        <option value="creator">Creator &amp; Media</option>
+        <option value="finance">Finance &amp; Markets</option>
+        <option value="entrepreneur">Entrepreneur / Hustler</option>
+      </select>
+
+      <label for="week">Season Week (1–24)</label>
+      <input id="week" type="number" min="1" max="24" value="7" />
+
+      <label for="event">Headline Event</label>
+      <select id="event"></select>
+
+      <label for="market">Exchange Mood</label>
+      <select id="market">
+        <option value="calm">Calm</option>
+        <option value="bull">Bull</option>
+        <option value="boom">Boom</option>
+        <option value="dip">Dip</option>
+        <option value="crash">Crash</option>
+      </select>
+
+      <label for="rival">Street Sighting</label>
+      <select id="rival">
+        <option value="Tanner Vance">Tanner Vance (The Grinder)</option>
+        <option value="Sloane Mercer">Sloane Mercer (The Shark)</option>
+        <option value="Devon Cho">Devon Cho (The Speculator)</option>
+        <option value="Barnaby Quill">Barnaby Quill, Purveyor</option>
+      </select>
+
+      <div class="btns">
+        <button class="btn-primary" id="btn-print" type="button">Print / Save PDF</button>
+        <button class="btn-secondary" id="btn-rand" type="button">Random Edition</button>
+        <button class="btn-ghost" id="btn-copy" type="button">Copy Plain-Text Front Page</button>
+      </div>
+    </aside>
+
+    <main class="paper" id="broadsheet">
+      <header class="masthead">
+        <div class="ears">
+          <span>"Told Mostly Through Receipts"</span>
+          <span>Sunday Edition · Crosstown</span>
+        </div>
+        <h1>The Crosstown Herald</h1>
+      </header>
+
+      <div class="dateline">
+        <span id="out-week">WEEK 7 · ACT TWO: THE CUBICLE LADDER</span>
+        <span class="district-pill" id="out-district">SOUTHSIDE EDITION</span>
+        <span id="out-price">PRICE: ONE SMILE OR $2</span>
+      </div>
+
+      <section class="lead">
+        <div class="kicker" id="out-kicker">CROSSTOWN SPECIAL REPORT</div>
+        <h2 class="headline" id="out-headline"></h2>
+        <p class="deck" id="out-deck"></p>
+      </section>
+
+      <section class="cols">
+        <article class="story">
+          <div class="byline" id="out-byline"></div>
+          <p id="out-p1"></p>
+          <p id="out-p2"></p>
+          <p id="out-p3"></p>
+        </article>
+
+        <aside>
+          <div class="box">
+            <h3>Roz Tuttle's Sunday Ticker</h3>
+            <p id="out-roz-open"></p>
+            <p id="out-market"></p>
+            <p id="out-roz-close"></p>
+          </div>
+          <div class="box">
+            <h3>Seen on the Street</h3>
+            <p id="out-rival"></p>
+          </div>
+        </aside>
+      </section>
+
+      <div class="ticker-bar" id="out-tickers"></div>
+
+      <footer class="footer-note">
+        <span>GRINDLINE Companion Toy · Uses live Crosstown voice lines</span>
+        <span>&copy; 2026 Simulacrum Studios. All rights reserved.</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Voice lines sourced from GRL_voice_SHK_v0.3.json + GRL_heart-and-deck_voice_SHK_v0.2.json
+    // with Paralegal's 12:45 renames (XTWN, CrossCoin/CRSC, Barnaby Quill).
+    const DATA = {
+      districts: {
+        Southside: { color: "#d96b27", place: "Canal Street & Corner Bodega", blurb: "Cheap rent, thin walls, and a radiator that knocks at three a.m." },
+        Northgate: { color: "#3b6e8c", place: "Northgate Campus & Trades Hall", blurb: "Lecture halls, night classes, and one very determined vending machine." },
+        Midtown: { color: "#5c6b78", place: "Midtown Towers & CTSE Plaza", blurb: "Glass, steel, and receptionists who have seen everything." },
+        Harborline: { color: "#b88718", place: "The Boardwalk & Marina Slips", blurb: "River views, exposed brick, gulls, fries, and the quiet of arrival." }
+      },
+      acts: [
+        { min: 1, max: 6, label: "ACT ONE: MINIMUM WAGE, MAXIMUM RENT", open: "Everyone starts at the bottom. Some people like the view." },
+        { min: 7, max: 12, label: "ACT TWO: THE CUBICLE LADDER", open: "The rungs are closer together now. So are the elbows." },
+        { min: 13, max: 18, label: "ACT THREE: THE SQUEEZE", open: "Bills, family, and ambition all want the same Saturday." },
+        { min: 19, max: 24, label: "ACT FOUR: PEAK VELOCITY", open: "The city speeds up, and so does everyone in it." }
+      ],
+      paths: {
+        corporate: { name: "Corporate Climber", pitch: "Lanyards, lunches, and a ladder with a line on every rung." },
+        tech: { name: "Tech & Code", pitch: "Fix the printer today, run the cloud tomorrow, explain it at every party." },
+        trades: { name: "Trades & Logistics", pitch: "Early starts, real tools, and the only job where the work stays done." },
+        healthcare: { name: "Healthcare & Wellness", pitch: "Long shifts, good shoes, and people who mean it when they say thank you." },
+        creator: { name: "Creator & Media", pitch: "A camera, a ring light, and an audience that could be anyone. Or no one." },
+        finance: { name: "Finance & Markets", pitch: "Other people's money, your own nerves." },
+        hospitality: { name: "Hospitality & Culinary", pitch: "Hot kitchens, cold walk-ins, and regulars who know your name." },
+        entrepreneur: { name: "Entrepreneur / Hustler", pitch: "No boss, no hours, no idea what next week looks like. Thrilling." }
+      },
+      events: {
+        "Building Boiler Burst": {
+          headline: "BOILER GIVES UP ON SOUTHSIDE; BRISK SHOWER NOW A PERSONALITY",
+          line: "A boiler gave up on Southside. The radiators went cold and the landlord went quiet."
+        },
+        "Check-Engine Symphony": {
+          headline: "DASHBOARD PLAYS EVERY WARNING LIGHT AT ONCE; ENCORE $300",
+          line: "The little orange engine light came on. It never says which engine. It only says 'money'."
+        },
+        "Crosstown Transit Strike": {
+          headline: "TRAINS HALTED; CROSSTOWN BRIEFLY DISCOVERS IT OWNS LEGS",
+          line: "Transit strike. Everyone was late, which meant nobody was."
+        },
+        "Flu Wave at the Office": {
+          headline: "OFFICE FLU STARTED BY COWORKER WHO 'NEVER GETS SICK'",
+          line: "Half the floor called in sick. The other half came in sick, which is worse."
+        },
+        "Midtown Networking Gala": {
+          headline: "THREE HUNDRED BUSINESS CARDS, ONE TINY SANDWICH",
+          line: "Gala night. Everyone said 'let's grab coffee'. Nobody will grab coffee."
+        },
+        "Reply-All HR Mediation": {
+          headline: "SOMEBODY HIT REPLY ALL; MEETING SCHEDULED ABOUT THE MEETING",
+          line: "HR mediation this week. The room had a whiteboard, a box of tissues, and no windows."
+        },
+        "Algorithmic Windfall": {
+          headline: "TRADING PROGRAM SNEEZES; MONEY FALLS ON SURPRISED COMMUTERS",
+          line: "The algorithms had a generous afternoon. Nobody knows why. Nobody is asking."
+        },
+        "Wrong Train!": {
+          headline: "SCENIC TOUR OF OUTER DEPOTS OFFERED AGAINST COMMUTERS' WILL",
+          line: "Wrong train. A scenic tour of the outer depots, free of charge, plus a missed shift."
+        },
+        "Mom Needs Help Moving": {
+          headline: "BOXES LABELED 'KITCHEN' FOUND TO CONTAIN 100% BOOKS",
+          line: "A weekend of stairs, tape, and 'just one more load'. Call your mother. Then lift."
+        },
+        "Mandatory Off-Site Retreat": {
+          headline: "TRUST FALLS MANDATORY AT LAKE RETREAT; LAKE NOT CONSULTED",
+          line: "Off-site retreat this week. Trust falls were mandatory. Trust was optional."
+        }
+      },
+      market: {
+        crash: {
+          line: "The Exchange fell down the stairs this week. It says it's fine. It is not fine.",
+          strip: ["XTWN -6%", "BECO -8%", "MDLP -4%", "CLBX -19%", "CRSC -34%"]
+        },
+        dip: {
+          line: "Prices sagged. CloudBox blamed the weather. CloudBox has no windows.",
+          strip: ["XTWN -1%", "BECO -2%", "MDLP +0%", "CLBX -5%", "CRSC -9%"]
+        },
+        calm: {
+          line: "Steady as she goes. The Crosstown Index (XTWN) did nothing, beautifully.",
+          strip: ["XTWN FLAT", "BECO +1%", "MDLP +0%", "CLBX -1%", "CRSC +2%"]
+        },
+        bull: {
+          line: "Green on the board. Somebody in Midtown just said 'to the moon' out loud, at work.",
+          strip: ["XTWN +3%", "BECO +5%", "MDLP +4%", "CLBX +11%", "CRSC +14%"]
+        },
+        boom: {
+          line: "Boom week. CloudBox is up so far it has hired a second CloudBox.",
+          strip: ["XTWN +7%", "BECO +9%", "MDLP +8%", "CLBX +24%", "CRSC +41%"]
+        }
+      },
+      rivals: {
+        "Tanner Vance": "Tanner Vance was seen leaving work at four on a weekday for his daughter's softball game. He looked a little embarrassed, and very happy.",
+        "Sloane Mercer": "Sloane Mercer's office lights were on all weekend. Her assistant has been told to call her upcoming clinic visit a 'strategic pause'.",
+        "Devon Cho": "Devon Cho was seen at the Harborline marina again, looking at a sailboat like it was a person. He says CrossCoin (CRSC) is 'coiling'.",
+        "Barnaby Quill": "A man in a good coat and a better hat was spotted near Crosstown Station with a shy leather suitcase. Someone bought a 'genuine' umbrella; it rained and held. Nobody is more surprised than Barnaby Quill."
+      },
+      rozOpen: [
+        "Good evening, Crosstown. It's Sunday, so it's me. Let's see what the week did to you.",
+        "This is Roz Tuttle on the Ticker. Put the kettle on; the numbers are in.",
+        "Evening, everyone. Another forty hours gone. Here's where they went."
+      ],
+      rozClose: [
+        "That's the Ticker. Get some sleep. Monday doesn't care, but I do.",
+        "Roz Tuttle, signing off. Iron your shirt tonight; you won't do it in the morning.",
+        "That's the week. Be kind to the barista. They know things."
+      ]
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const evSel = $("event");
+    Object.keys(DATA.events).forEach((k) => {
+      const opt = document.createElement("option");
+      opt.value = k;
+      opt.textContent = k;
+      evSel.appendChild(opt);
+    });
+
+    function render() {
+      const name = ($("citizen").value || "A Crosstown Commuter").trim();
+      const distKey = $("district").value;
+      const dist = DATA.districts[distKey];
+      const pathKey = $("path").value;
+      const path = DATA.paths[pathKey];
+      const wk = Math.max(1, Math.min(24, parseInt($("week").value || "1", 10)));
+      const act = DATA.acts.find((a) => wk >= a.min && wk <= a.max) || DATA.acts[0];
+      const evKey = $("event").value;
+      const ev = DATA.events[evKey];
+      const mktKey = $("market").value;
+      const mkt = DATA.market[mktKey];
+      const rivalKey = $("rival").value;
+
+      document.documentElement.style.setProperty("--accent", dist.color);
+      $("out-week").textContent = `WEEK ${wk} · ${act.label}`;
+      $("out-district").textContent = `${distKey.toUpperCase()} EDITION`;
+      $("out-kicker").textContent = `${distKey.toUpperCase()} DESK · ${evKey.toUpperCase()}`;
+      $("out-headline").textContent = ev.headline;
+      $("out-deck").textContent = ev.line;
+      $("out-byline").textContent = `By The Herald Desk · Reporting from ${dist.place}`;
+      $("out-p1").textContent = `CROSSTOWN — ${name}, working the ${path.name} ladder out of ${distKey}, was among the commuters navigating Week ${wk} as "${evKey}" rolled across the ring. ${path.pitch}`;
+      $("out-p2").textContent = `Around ${dist.place}, locals took the disruption in stride. ${dist.blurb} "${act.open}" noted one regular at QuickCup Coffee while counting forty hours on the back of a receipt.`;
+      $("out-p3").textContent = `Every life in Crosstown is a column of numbers, and ${name}'s Week ${wk} ledger had some interesting ones. Whatever the numbers say, the trains start again at six.`;
+
+      $("out-roz-open").textContent = DATA.rozOpen[(wk - 1) % DATA.rozOpen.length];
+      $("out-market").textContent = mkt.line;
+      $("out-roz-close").textContent = DATA.rozClose[(wk + name.length) % DATA.rozClose.length];
+      $("out-rival").textContent = DATA.rivals[rivalKey];
+      $("out-tickers").innerHTML = `<span>CTSE CLOSING TAPE:</span>` + mkt.strip.map((s) => `<span>${s}</span>`).join("");
+    }
+
+    function randomize() {
+      const pick = (sel) => { sel.selectedIndex = Math.floor(Math.random() * sel.options.length); };
+      pick($("district"));
+      pick($("path"));
+      pick($("event"));
+      pick($("market"));
+      pick($("rival"));
+      $("week").value = String(1 + Math.floor(Math.random() * 24));
+      render();
+    }
+
+    function copyText() {
+      const txt = [
+        "THE CROSSTOWN HERALD",
+        $("out-week").textContent + " | " + $("out-district").textContent,
+        "",
+        $("out-headline").textContent,
+        $("out-deck").textContent,
+        "",
+        $("out-p1").textContent,
+        $("out-p2").textContent,
+        $("out-p3").textContent,
+        "",
+        "ROZ TUTTLE'S TICKER: " + $("out-market").textContent,
+        "SEEN ON THE STREET: " + $("out-rival").textContent,
+        $("out-tickers").textContent
+      ].join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          $("btn-copy").textContent = "Copied!";
+          setTimeout(() => ($("btn-copy").textContent = "Copy Plain-Text Front Page"), 1500);
+        });
+      }
+    }
+
+    ["citizen", "district", "path", "week", "event", "market", "rival"].forEach((id) => {
+      $(id).addEventListener("input", render);
+      $(id).addEventListener("change", render);
+    });
+    $("btn-print").addEventListener("click", () => window.print());
+    $("btn-rand").addEventListener("click", randomize);
+    $("btn-copy").addEventListener("click", copyText);
+    render();
+  </script>
+</body>
+</html>
