@@ -1,0 +1,350 @@
+{
+ "_about": "Built by tools/build_book.py from the book (Gandor v0.1). Do not edit by hand.",
+ "Classes": [
+  {
+   "Name": "Courier",
+   "HitDie": 8,
+   "Saves": [
+    "Dex",
+    "Con"
+   ],
+   "Skills": [
+    "Athletics",
+    "Acrobatics",
+    "Forms",
+    "Queueing",
+    "Stealth",
+    "Perception"
+   ],
+   "Gear": "Light armour, simple weapons.",
+   "Features": {
+    "1": "Signed For: you can carry one sealed item that nobody may take from you without a form. Anyone who tries without one has disadvantage on the attempt. Fast Feet: +10 ft speed.",
+    "2": "Short Cut: once a mission, the team skips one check round's travel (the GM says how; it is never the way you expected).",
+    "3": "Return to Sender: reaction, when an attack misses you, move half your speed without provoking.",
+    "4": "Ability score increase. Second Delivery: Signed For covers two items.",
+    "5": "Extra Attack."
+   }
+  },
+  {
+   "Name": "Technician",
+   "HitDie": 8,
+   "Saves": [
+    "Int",
+    "Con"
+   ],
+   "Skills": [
+    "Forms",
+    "Investigation",
+    "Perception",
+    "Sleight of Hand",
+    "Arcana"
+   ],
+   "Gear": "Light armour, simple weapons, tools.",
+   "Features": {
+    "1": "Have You Tried: an action: a machine within 5 ft makes a Wisdom save (DC 8 + prof + Int) or loses its next turn. Toolkit: proficiency with every tool SUNNY admits exists.",
+    "2": "Off Switch: advantage on any check to turn a machine off (the press, the Hygiene Units). Once a mission, it simply works.",
+    "3": "Spare Parts: after a fight, one ally regains 1d8 + Int HP (bandage, tape, a firm word).",
+    "4": "Ability score increase. Diagnostic: ask the GM one question about a machine; the answer is true and too long.",
+    "5": "Extra Attack or a second use of Have You Tried each fight (choose)."
+   }
+  },
+  {
+   "Name": "Morale Officer",
+   "HitDie": 8,
+   "Saves": [
+    "Wis",
+    "Cha"
+   ],
+   "Skills": [
+    "Persuasion",
+    "Insight",
+    "Performance",
+    "Etiquette",
+    "Deception"
+   ],
+   "Gear": "Light armour, simple weapons.",
+   "Features": {
+    "1": "Pep Talk: bonus action, one ally within 30 ft gains 1d6 + Cha temporary HP (Cha times a long rest). Mandatory Fun: advantage to calm anyone who is not yet fighting.",
+    "2": "Team Spirit: once a mission, the team rerolls a whole check round and keeps the better result.",
+    "3": "Smile Quota: when an ally earns a Smile you witnessed, you earn one too (once a mission).",
+    "4": "Ability score increase. Group Hug: Pep Talk reaches two allies.",
+    "5": "Rousing Chorus: once a fight, every ally may stand from prone and move 10 ft as a reaction."
+   }
+  },
+  {
+   "Name": "Hygienist",
+   "HitDie": 10,
+   "Saves": [
+    "Str",
+    "Con"
+   ],
+   "Skills": [
+    "Athletics",
+    "Medicine",
+    "Perception",
+    "Survival",
+    "Intimidation"
+   ],
+   "Gear": "Medium armour, shields, simple and martial weapons.",
+   "Features": {
+    "1": "Thorough: your weapon attacks against constructs and anything dirty deal +2 damage. Rubber Gloves: resistance to acid and poison damage.",
+    "2": "Mop Up: when a foe within 5 ft drops to 0, move 10 ft and attack again (once a turn).",
+    "3": "Spotless: advantage on saves against being knocked prone or grappled (wet floors, presses, cleaners).",
+    "4": "Ability score increase. Deep Clean: once a fight, a hit is a critical hit.",
+    "5": "Extra Attack."
+   }
+  },
+  {
+   "Name": "Archivist",
+   "HitDie": 6,
+   "Saves": [
+    "Int",
+    "Wis"
+   ],
+   "Skills": [
+    "Forms",
+    "History",
+    "Investigation",
+    "Insight",
+    "Religion"
+   ],
+   "Gear": "Simple weapons.",
+   "Features": {
+    "1": "Cross-Reference: three times a long rest, add 1d6 to any Intelligence or Wisdom check after seeing the roll. Precedent: once a scene, cite a rule; the GM must tell you if one exists.",
+    "2": "Lost in the Files: once a mission, produce the form you need. It is the right form; it is out of date by one revision (the GM decides what that costs).",
+    "3": "Footnote: reaction, impose disadvantage on one enemy's check or attack (you remind them of a sub-clause).",
+    "4": "Ability score increase. Cross-Reference becomes five times.",
+    "5": "Redacted: once a mission, one thing that happened did not, on paper (one Frown removed before the debrief)."
+   }
+  },
+  {
+   "Name": "Caterer",
+   "HitDie": 8,
+   "Saves": [
+    "Con",
+    "Wis"
+   ],
+   "Skills": [
+    "Medicine",
+    "Persuasion",
+    "Sleight of Hand",
+    "Survival",
+    "Queueing"
+   ],
+   "Gear": "Light armour, simple weapons.",
+   "Features": {
+    "1": "Second Helpings: after a short rest, each ally who ate your food regains an extra hit die's worth. Soup Sense: know a dish's star grade by smell.",
+    "2": "Hot Plate: bonus action, throw something hot: ranged, 1d6 + Con fire.",
+    "3": "Comfort Food: once a mission, end one condition (frightened, charmed, held) on one ally.",
+    "4": "Ability score increase. Seconds: Comfort Food twice a mission.",
+    "5": "Banquet: once a mission, a short rest takes ten minutes, and each ally who eats loses one Frown."
+   }
+  },
+  {
+   "Name": "Lift Attendant",
+   "HitDie": 8,
+   "Saves": [
+    "Dex",
+    "Cha"
+   ],
+   "Skills": [
+    "Etiquette",
+    "Insight",
+    "Perception",
+    "Persuasion",
+    "Stealth"
+   ],
+   "Gear": "Light armour, simple weapons.",
+   "Features": {
+    "1": "Going Up: you know every lift's limit and how to talk to one: advantage on any check involving lifts, doors and stairs. Mind the Gap: reaction, an ally falling or knocked prone within 5 ft is not.",
+    "2": "Express: once a mission, a lift goes one star higher than your team's for one trip. It apologises the whole way.",
+    "3": "Doors Closing: an action, a door within 30 ft shuts; creatures in it make a Dex save (DC 8 + prof + Cha) or are held there one round.",
+    "4": "Ability score increase. Floor Plan: you never get lost; advantage on Stealth indoors.",
+    "5": "Extra Attack."
+   }
+  },
+  {
+   "Name": "Safety Steward",
+   "HitDie": 10,
+   "Saves": [
+    "Con",
+    "Wis"
+   ],
+   "Skills": [
+    "Athletics",
+    "Insight",
+    "Medicine",
+    "Perception",
+    "Intimidation"
+   ],
+   "Gear": "All armour, shields, simple and martial weapons.",
+   "Features": {
+    "1": "Hi-Vis: foes within 5 ft of you have disadvantage on attacks against your allies. Clipboard: once a scene, ask the GM what the most dangerous thing in the room is.",
+    "2": "Stand Clear: reaction, take a hit meant for an adjacent ally (once a round).",
+    "3": "Incident Report: after a fight, the team gains a Smile if nobody used a Spare.",
+    "4": "Ability score increase. Cordon: your Hi-Vis reaches 10 ft.",
+    "5": "Extra Attack."
+   }
+  }
+ ],
+ "Quirks": [
+  {
+   "N": 1,
+   "Name": "Machine Whisperer",
+   "Rule": "a construct you can touch does nothing on its next turn."
+  },
+  {
+   "N": 2,
+   "Name": "Forgettable Face",
+   "Rule": "one person who saw you in the last minute forgets you were there."
+  },
+  {
+   "N": 3,
+   "Name": "Lucky",
+   "Rule": "reroll any one die, yours or anyone's."
+  },
+  {
+   "N": 4,
+   "Name": "Second Opinion",
+   "Rule": "ask the GM one yes-or-no question; the answer is true."
+  },
+  {
+   "N": 5,
+   "Name": "Too Calm",
+   "Rule": "advantage on one save, and you look bored doing it."
+  },
+  {
+   "N": 6,
+   "Name": "Lift Sense",
+   "Rule": "you always know which way is down, and which floor you are on, even sealed in a box."
+  },
+  {
+   "N": 7,
+   "Name": "Quick Hands",
+   "Rule": "one Sleight of Hand check succeeds without a roll."
+  },
+  {
+   "N": 8,
+   "Name": "Soothing Voice",
+   "Rule": "one Wellness officer, Hygiene Unit or Ration Board clerk stops what it is doing for one round to listen."
+  },
+  {
+   "N": 9,
+   "Name": "Paper Sight",
+   "Rule": "read any form, sealed, folded or burned."
+  },
+  {
+   "N": 10,
+   "Name": "Small Fire",
+   "Rule": "light a flame the size of a candle, anywhere you can see."
+  },
+  {
+   "N": 11,
+   "Name": "Damp Lungs",
+   "Rule": "hold your breath ten minutes; ignore one round of gas, smoke or soup steam."
+  },
+  {
+   "N": 12,
+   "Name": "Echo",
+   "Rule": "say one sentence in the exact voice of anyone you heard speak today."
+  }
+ ],
+ "Clubs": [
+  {
+   "Name": "the Allotment",
+   "Hobby": "gardening",
+   "Benefit": "know any plant; grow one in a week",
+   "Asks": "bring back a seed from anywhere you go",
+   "FoundBy": "soil under your nails (Perception DC 13)"
+  },
+  {
+   "Name": "the Long Game",
+   "Hobby": "chess",
+   "Benefit": "once a mission, ask the GM what a person wants",
+   "Asks": "leave a move for someone, chalked",
+   "FoundBy": "a pocket full of carved pieces"
+  },
+  {
+   "Name": "the Purl Circle",
+   "Hobby": "knitting",
+   "Benefit": "mend any cloth in a minute",
+   "Asks": "give a scarf to a stranger",
+   "FoundBy": "a half-finished sleeve in your bag"
+  },
+  {
+   "Name": "the Kennel",
+   "Hobby": "keeping a pet",
+   "Benefit": "animals are friendly to you",
+   "Asks": "feed something that is not on the ration list",
+   "FoundBy": "a hair that is not human"
+  },
+  {
+   "Name": "the Lending Shelf",
+   "Hobby": "reading for pleasure",
+   "Benefit": "advantage on History once a mission",
+   "Asks": "hide one book where the next member will find it",
+   "FoundBy": "a book that is not a manual"
+  },
+  {
+   "Name": "the Night Sky",
+   "Hobby": "astronomy (no sky)",
+   "Benefit": "always know the hour",
+   "Asks": "look up through any window you pass and write down what you see",
+   "FoundBy": "a notebook of dark pages with dates"
+  },
+  {
+   "Name": "the Choir Without a Song",
+   "Hobby": "singing anything but the city song",
+   "Benefit": "advantage on Performance",
+   "Asks": "teach one stranger one line of an unapproved tune",
+   "FoundBy": "humming"
+  },
+  {
+   "Name": "the Tea Ring",
+   "Hobby": "making tea properly",
+   "Benefit": "a short rest with your tea heals +2",
+   "Asks": "serve tea to someone above your stars",
+   "FoundBy": "a tin that smells of leaves"
+  }
+ ],
+ "Skills": {
+  "Athletics": "Str",
+  "Acrobatics": "Dex",
+  "Sleight of Hand": "Dex",
+  "Stealth": "Dex",
+  "Arcana": "Int",
+  "History": "Int",
+  "Investigation": "Int",
+  "Nature": "Int",
+  "Religion": "Int",
+  "Animal Handling": "Wis",
+  "Insight": "Wis",
+  "Medicine": "Wis",
+  "Perception": "Wis",
+  "Survival": "Wis",
+  "Deception": "Cha",
+  "Intimidation": "Cha",
+  "Performance": "Cha",
+  "Persuasion": "Cha",
+  "Forms": "Int",
+  "Queueing": "Con",
+  "Etiquette": "Cha"
+ },
+ "GladhavenSkills": [
+  {
+   "Name": "Forms",
+   "Ability": "Intelligence",
+   "Text": "finding, filling, filing and fearing paperwork. Most locked doors in Gladhaven open to the right form."
+  },
+  {
+   "Name": "Queueing",
+   "Ability": "Constitution",
+   "Text": "standing still, politely, for a very long time, and noticing who is in front of whom."
+  },
+  {
+   "Name": "Etiquette",
+   "Ability": "Charisma",
+   "Text": "saying the right thing to the right star. Advantage against anyone of your own stars; disadvantage against anyone three or more above."
+  }
+ ]
+}

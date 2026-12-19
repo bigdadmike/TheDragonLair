@@ -1,0 +1,21 @@
+  1 story  Morale Officer  | M1:read/ask41/supplement/go/stair/forge/quirk/gentle/give f4 | M2:go/camera/granny/back f0 | M3:go/persuade/door/umbrella/close f4 | end st2 sp-used0 fr1 sm0 mi3
+  2 thick  Courier         | M1:read/supplement/go/thrupp/quirk/gentle/read_him/give f13 | M2:go/granny/back f0 | M3:go/persuade/note/ask/door/close f2 | end st2 sp-used0 fr1 sm0 mi3
+  3 master Hygienist       | M1:supplement/ask41/go/star/thrupp/join/gentle/read_him/give f3 | M2:string/go/talk/granny/truth f13 | M3:go/note/persuade/door/close f6 | end st2 sp-used0 fr2 sm0 mi3
+  4 story  Hygienist       | M1:ask41/read/go/stair/swap/gentle/give f7 | M2:go/talk/count/granny/number f0 | M3:key/socks/go/note/door/close f3 | end st2 sp-used0 fr0 sm0 mi3
+  5 thick  Archivist       | M1:ask41/go/star/thrupp/stair/swap/join/gentle/give f17 | M2:string/go/camera/count/talk/granny/back f0 | M3:socks/go/persuade/door/close f6 | end st2 sp-used0 fr1 sm0 mi3
+  6 master Technician      | M1:go/stair/join/gentle/give f8 | M2:string/go/count/camera/granny/pattern/number f0 | M3:socks/go/note/door/close f3 | end st1 sp-used0 fr0 sm0 mi3
+  7 story  Caterer         | M1:supplement/ask41/read/go/star/join/gentle/read_him/give f10 | M2:string/go/talk/camera/granny/back f0 | M3:go/persuade/door/umbrella/close f4 | end st2 sp-used0 fr1 sm0 mi3
+  8 thick  Hygienist       | M1:ask41/supplement/read/go/star/thrupp/join/gentle/give f6 | M2:go/count/camera/talk/granny/number f0 | M3:go/note/door/close f5 | end st2 sp-used0 fr1 sm0 mi3
+  9 master Safety Steward  | M1:ask41/supplement/read/go/star/join/gentle/give f7 | M2:string/go/count/talk/camera/granny/truth f13 | M3:key/socks/go/note/door/close f10 | end st2 sp-used0 fr0 sm0 mi3
+ 10 story  Courier         | M1:go/stair/join/gentle/give f6 | M2:go/count/camera/talk/granny/truth f7 | M3:key/go/door/close f9 | end st1 sp-used0 fr0 sm0 mi3
+ 11 thick  Safety Steward  | M1:go/stair/swap/swap/forge/gentle/read_him/give f6 | M2:string/go/count/talk/camera/granny/pattern/number f0 | M3:socks/go/door/umbrella/close f1 | end st1 sp-used0 fr1 sm0 mi3
+ 12 master Safety Steward  | M1:ask41/go/star/quirk/gentle/read_him/give f2 | M2:string/go/talk/camera/granny/back f0 | M3:socks/key/go/door/close f7 | end st1 sp-used0 fr0 sm0 mi3
+ 13 story  Archivist       | M1:ask41/go/star/thrupp/thrupp/thrupp/swap/swap/swap/join/gentle/give f8 | M2:go/camera/count/granny/truth f14 | M3:socks/go/note/door/umbrella/close f2 | end st1 sp-used0 fr0 sm0 mi3
+ 14 thick  Technician      | M1:supplement/ask41/go/stair/join/gentle/read_him/give f16 | M2:go/granny/truth f2 | M3:key/go/persuade/note/door/umbrella/close f3 | end st2 sp-used1 fr0 sm0 mi3
+ 15 master Hygienist       | M1:read/go/star/join/gentle/read_him/give f8 | M2:string/go/camera/talk/count/granny/truth f8 | M3:socks/key/go/persuade/note/ask/door/close f3 | end st2 sp-used1 fr2 sm0 mi3
+ 16 story  Caterer         | M1:go/stair/quirk/gentle/give f3 | M2:string/go/camera/talk/granny/back f0 | M3:go/door/umbrella/close f6 | end st1 sp-used0 fr1 sm0 mi3
+ 17 thick  Lift Attendant  | M1:ask41/supplement/go/thrupp/star/quirk/gentle/give f7 | M2:string/go/talk/count/camera/granny/pattern/truth f10 | M3:socks/go/door/umbrella/close f7 | end st2 sp-used0 fr1 sm0 mi3
+ 18 master Morale Officer  | M1:read/go/stair/quirk/gentle/give f15 | M2:go/talk/granny/number f0 | M3:socks/key/go/note/persuade/door/close f4 | end st1 sp-used2 fr0 sm0 mi3
+ 19 story  Courier         | M1:read/go/thrupp/stair/quirk/gentle/read_him/give f5 | M2:string/go/count/talk/camera/granny/truth f4 | M3:socks/go/note/door/umbrella/close f5 | end st2 sp-used0 fr1 sm0 mi3
+ 20 thick  Morale Officer  | M1:ask41/go/star/join/gentle/give f16 | M2:string/go/count/talk/camera/granny/number f0 | M3:socks/go/persuade/note/ask/door/close f6 | end st2 sp-used0 fr2 sm0 mi3
+# 20/20 reached mission 3's end

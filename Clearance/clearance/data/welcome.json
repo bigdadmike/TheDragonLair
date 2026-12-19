@@ -1,0 +1,21 @@
+{
+ "_about": "SUNNY's welcome at the intake desk. Words: Shakespeare v0.1 (book\\CLR_campaign-spine_and_SUNNYs-welcome_SHK_v0.1.md s1), as written.",
+ "Open": ["A small desk on level 39 with a bell on it. The bell has a sign: PLEASE RING ONCE. Someone has rung it many times. A speaker in the desk lamp wakes up.",
+          "\"Hello! Welcome to Gladhaven. You have always lived here, so this is just a formality, but formalities are how we show we care.\""],
+ "Style": "\"First, a small question about how you like your life. Would you like it:\"",
+ "Styles": {"story": "Story-heavy (I will keep the worst of it in the background, where it belongs)",
+            "thick": "In the Thick of It (life as it is usually issued)",
+            "master": "Master (life as it is issued to people who have asked for more of it, which I always find rather brave)"},
+ "Dice": "\"Second: would you like to roll your own dice, or shall I roll them for you? I am very good at it. I have never once rolled a number I did not like.\"",
+ "DiceOwn": "I will roll my own dice.",
+ "DiceSunny": "SUNNY rolls them.",
+ "Form": "\"Lovely. Now, if you would fill in this form. Use the pen on the string. The string is regulation.\"",
+ "Name": "SUNNY reads your name back with a slightly wrong vowel and asks if that is fine. It is fine.",
+ "Class": "SUNNY approves of all of them equally and says so twice about Hygienist.",
+ "Stars": "Everybody starts at 1. SUNNY congratulates you on it.",
+ "Spares": "Five are printed while you wait. You may look at them through a small window. They wave.",
+ "Envelope": "Your Quirk and your Club are not on this form. They arrive later, in a plain envelope, from somebody who is not SUNNY.",
+ "Sign": "The signature box has two lines. The second line says Countersigned and is left blank. SUNNY says this is normal.",
+ "Close": "\"Thank you! You are now a citizen in good standing, which you always were. Please collect your badge, your Companion and your first Smile from the slot. Please do not collect a second Smile. There isn't one.\""
+}
+

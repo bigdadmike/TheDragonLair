@@ -1,0 +1,204 @@
+{
+ "_about": "Mission 3, The Lost Property Office. Words: Shakespeare v0.1 (book\\CLR_missions-02-03_SHK_v0.1.md), as written. Numbers: Gandor v0.2 (battle maps s4). Built by NetRunner (CLR-04).",
+ "Id": "M3",
+ "Title": "The Lost Property Office",
+ "Plate": "m3_s",
+ "Orders": [
+  "Return the key to Dorcas Mell. She must accept it. In writing.",
+  "Your Club wants whatever the key opens, before anyone else sees it.",
+  "Find out why the last Dorcas Mell didn't want it back.",
+  "Report anyone who opens anything above their grade."
+ ],
+ "Scenes": {
+  "s1": {
+   "Zone": "Ring",
+   "Title": "The Lost Property Office (level 30)",
+   "Text": [
+    "The Lost Property Office is enormous, dusty and tidy, which should not be possible. Every shelf is labelled. One shelf is labelled ODD SOCKS, LEFT. The next is labelled ODD SOCKS, RIGHT, and is empty. The clerk, Mr Ptolemy Wicks, is very pleased to see you, because nobody ever comes to collect anything; they only bring things in.",
+    "Mr Wicks hands over a small brass key on a ribbon, labelled Dorcas Mell, level 17, with a ceremony usually reserved for medals, and Form 3-R, Return of Property to its Owner, Confirmed, which the owner must sign."
+   ],
+   "Choices": [
+    {
+     "Id": "key",
+     "Text": "Ask about the key.",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Investigation",
+        "Persuasion"
+       ],
+       "dc": 11
+      },
+      "flag_pass": "coat"
+     },
+     "Pass": "Handed in by a Wellness officer, eleven years ago, \"found in a coat\". The coat is on shelf 412. It has one sleeve longer than the other and a rail ticket in the pocket for a line that does not exist.",
+     "Fail": "Mr Wicks tells you about the ceremony instead, at length."
+    },
+    {
+     "Id": "socks",
+     "Text": "Ask about the socks.",
+     "Once": true,
+     "Do": {},
+     "Say": "Mr Wicks becomes very quiet. \"Right feet,\" he says. \"They go somewhere. I've never found out where.\""
+    },
+    {
+     "Id": "go",
+     "Text": "Take the key to level 17.",
+     "Do": {
+      "go": "s2"
+     }
+    }
+   ]
+  },
+  "s2": {
+   "Zone": "Ring",
+   "Title": "Dorcas Mell (level 17)",
+   "Text": [
+    "Dorcas Mell, 4 stars, is a cheerful woman who manages the level 17 laundry and has a whistle on a string for reasons she will not discuss. She looks at the key and does not take it. \"No,\" she says. \"Thank you. I'm sure it's lovely. No.\""
+   ],
+   "Choices": [
+    {
+     "Id": "persuade",
+     "Text": "Persuade her to take it.",
+     "If": "not accepted",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Persuasion"
+       ],
+       "dc": 15
+      },
+      "flag_pass": "accepted"
+     },
+     "Pass": "She signs the form and takes the key, then holds it straight out again. \"Would you open the door with nothing on it for me?\" she says. \"Then bring it back, and I'll put it in the laundry, where it belongs.\"",
+     "Fail": "\"No,\" she says, more kindly, which is worse."
+    },
+    {
+     "Id": "note",
+     "Text": "Look in her desk for anything about the key.",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Investigation"
+       ],
+       "dc": 14
+      },
+      "flag_pass": "note"
+     },
+     "Pass": "A note, in her hand: \"Do not let me have it back. It opens the door with nothing on it. Don't look inside. It will only make you want to go out.\"",
+     "Fail": "Laundry lists, years of them, all in the same hand."
+    },
+    {
+     "Id": "ask",
+     "Text": "Ask her about the note.",
+     "If": "note",
+     "Once": true,
+     "Do": {
+      "flag": "keep"
+     },
+     "Say": "She has never seen it. She reads it twice. She asks, very carefully, whether you could possibly keep the key \"just for now\"."
+    },
+    {
+     "Id": "door",
+     "Text": "Find the door with nothing on it.",
+     "Do": {
+      "go": "s3"
+     }
+    }
+   ]
+  },
+  "s3": {
+   "Zone": "Ring",
+   "Title": "The door with nothing on it",
+   "Text": [
+    "The door is at the end of the laundry's back corridor. It is guarded by the Laundry's press, an automatic folding machine that has been folding the same sheet for eleven years and regards the door as part of the sheet."
+   ],
+   "Fight": {
+    "Foes": [
+     {
+      "name": "the press",
+      "rank": 2,
+      "body": true
+     },
+     {
+      "name": "the press's left arm",
+      "rank": 1
+     },
+     {
+      "name": "the press's right arm",
+      "rank": 1
+     }
+    ],
+    "BodyStops": true,
+    "Hit": "{foe} folds {who}, neatly.",
+    "Down": "{foe} stops, mid-fold, and lets go.",
+    "Actions": [
+     {
+      "Text": "switch it off (the switch is labelled ON)",
+      "skills": [
+       "Systems"
+      ],
+      "dc": 13,
+      "Pass": "The press stops. The sheet sighs and lies flat for the first time in eleven years.",
+      "Fail": "You switch it ON. It was already on. It folds faster."
+     },
+     {
+      "Text": "give it something else to fold",
+      "skills": [
+       "Performance",
+       "Sleight of Hand"
+      ],
+      "dc": 12,
+      "Pass": "The press takes the coat, folds it beautifully, and is never seen to give it back.",
+      "Fail": "The press considers the offer, and folds you instead."
+     }
+    ],
+    "After": "s4"
+   }
+  },
+  "s4": {
+   "Zone": "Ring",
+   "Title": "The cupboard",
+   "Text": [
+    "Behind the door is a cupboard, and in the cupboard are umbrellas: forty of them, black, in a rack, as neat as a choir. The air in here smells different. It smells of something none of you has a word for. One umbrella, at the end, is still a little wet.",
+    "Nothing happens. SUNNY says nothing at all, which is the first time it has ever said nothing. Then the lights come up, and SUNNY says: \"Thank you, helpers. Property returned. Please close the door. Please close it now.\""
+   ],
+   "Choices": [
+    {
+     "Id": "umbrella",
+     "Text": "Take an umbrella.",
+     "Once": true,
+     "Do": {
+      "flag": "umbrella"
+     },
+     "Say": "SUNNY will not mention it. That is the second time."
+    },
+    {
+     "Id": "close",
+     "Text": "Close the door.",
+     "Do": {
+      "flag": "returned",
+      "go": "end"
+     }
+    }
+   ]
+  }
+ },
+ "EndIf": {
+  "else": [
+   "Whatever you did with the key, Mr Wicks writes the next day to say the key has been handed in again, and could you possibly come and collect it."
+  ]
+ },
+ "Debrief": {
+  "Say": [],
+  "SmileIf": {
+   "returned": 1
+  },
+  "SmileWhy": {
+   "returned": "property returned"
+  }
+ }
+}

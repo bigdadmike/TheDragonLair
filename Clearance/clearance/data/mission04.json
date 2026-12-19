@@ -1,0 +1,309 @@
+{
+ "_about": "Mission 4, The Second Signature. Words: Shakespeare v0.1 (Drops\\CLR_mission-04_the-second-signature_SHK_v0.1.md and CLR_fights-sessions-4-12), as written. Numbers: Gandor (CLR_gm-chapter-and-campaign-numbers s5): DCs Ring 13, Promenade 14; three rank 2; a Smile each for reaching Ms Rook, one more for asking her directly. Built by NetRunner (CLR-04 stretch).",
+ "Id": "M4",
+ "Title": "The Second Signature",
+ "Plate": "m4_s",
+ "Orders": [
+  "Get Ms Rook's signature on anything at all. SUNNY likes to have samples.",
+  "Your Club would like the velvet rope. A short piece will do.",
+  "Find out who signed the first line on Day One. Tell nobody but your Club.",
+  "Make sure a teammate is seen on the Promenade without a reason. Then give them one."
+ ],
+ "Scenes": {
+  "s1": {
+   "Zone": "Damp",
+   "Title": "The second briefing (the Damp, level 38)",
+   "Text": [
+    "The laundry again. The smell has been kept up. On the table, in its clear sleeve, the form sits exactly where you left it, which is surprising, because you took it home. A small card is propped against it in SUNNY's handwriting, which is a typeface: \"Some forms need a little extra help. So do we all!\"",
+    "SUNNY explains, warmly, that a form with an empty second line is \"a form with potential\". It suggests you find \"someone with a little more sparkle\" to complete it, and mentions, as if by accident, that the Countersigning Office is on the Promenade, on level 8, and that the Promenade is \"very welcoming to visitors who have been invited\"."
+   ],
+   "Choices": [
+    {
+     "Id": "invite",
+     "Text": "Ask SUNNY for an invitation.",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Etiquette"
+       ],
+       "dc": 13
+      },
+      "flag_pass": "invited"
+     },
+     "Pass": "SUNNY issues Form 2-V, Invitation to Visit (Temporary), valid for one afternoon. The invitation is real. It is also printed in a colour that tells everyone on the Promenade exactly how temporary.",
+     "Fail": "SUNNY says invitations are for people who have been invited, and that it is sure you will be, one day."
+    },
+    {
+     "Id": "who",
+     "Text": "Ask SUNNY who signs for six-star clerks.",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Forms"
+       ],
+       "dc": 13
+      }
+     },
+     "Pass": "\"Seven-star clerks,\" says SUNNY, and then, after a pause, \"and so on.\" It will not finish the sentence.",
+     "Fail": "SUNNY says that is a lovely question, and plays some music."
+    },
+    {
+     "Id": "line",
+     "Text": "Look at the Recipient line again.",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Investigation"
+       ],
+       "dc": 13
+      },
+      "flag_pass": "ghost"
+     },
+     "Pass": "Mr Lowe's signature is fresh. But under it, pressed into the paper, is the ghost of an older signature that has been rubbed out. Nobody can read it. It is in the old typeface.",
+     "Fail": "It says Mr Lowe. It says it very firmly."
+    },
+    {
+     "Id": "go",
+     "Text": "Go up to the Promenade.",
+     "Do": {
+      "go": "s2"
+     }
+    }
+   ]
+  },
+  "s2": {
+   "Zone": "Ring",
+   "Title": "Up to the Promenade",
+   "Text": [
+    "The lift will now take two-star passengers to level 22, \"plus kindness\". Everyone with one star may ride as a two-star passenger's guest. From there it is fourteen floors to the Promenade."
+   ],
+   "Choices": [
+    {
+     "Id": "card",
+     "Text": "Show the invitation to the Promenade's lift.",
+     "If": "invited",
+     "Do": {
+      "flag": "arrived",
+      "go": "s3"
+     },
+     "Say": "The Promenade's lift opens for it. Wellness notices the colour."
+    },
+    {
+     "Id": "thrupp",
+     "Text": "Ride with Ms Odile Thrupp again.",
+     "If": "not arrived",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Persuasion"
+       ],
+       "dc": 13
+      },
+      "pass_go": "s3"
+     },
+     "Pass": "She is going up to have the parcel weighed. It is still ticking. She is starting to mind. She lets you ride as her guests, all the way.",
+     "Fail": "Ms Thrupp is taking the stairs today. She says so, pointedly."
+    },
+    {
+     "Id": "trade",
+     "Text": "Take the tradesmen's lift.",
+     "If": "not arrived",
+     "Once": true,
+     "Do": {
+      "round": {
+       "skills": [
+        "Athletics",
+        "Stealth"
+       ],
+       "dc": 13
+      },
+      "go": "s3"
+     },
+     "Full": "It carries laundry, soup and people who are not there. It goes all the way, and you arrive on level 8 in good time and very clean.",
+     "Half": "It carries laundry, soup and people who are not there. You arrive, and a Promenade usher has noticed your shoes.",
+     "Fewer": "It carries laundry, soup and people who are not there. You arrive on level 9, which is a staff floor, and must walk down one flight of the most beautiful stairs you have ever seen, slowly, being looked at.",
+     "Flag": {
+      "Fewer": "looked-at"
+     }
+    }
+   ]
+  },
+  "s3": {
+   "Zone": "Promenade",
+   "Title": "The Velvet Rope (Promenade, level 8)",
+   "Text": [
+    "The Promenade is wide, bright and carpeted, and the air smells of something expensive that you cannot name. At the far end is a door marked COUNTERSIGNING in gold. In front of it, on two brass posts, hangs a thick red velvet rope, and behind the rope stands Usher Perpetua Nolan, who has never let it down in her life. \"This is the Promenade,\" she says. \"You are the Ring. I am sure you understand.\"",
+    "Behind her, two clerks from the Countersigning Office, Mr Hobb and Mr Hobb (not related; they resent the question), put down their pens at the same moment."
+   ],
+   "Choices": [
+    {
+     "Id": "show2v",
+     "Text": "Show her the invitation.",
+     "If": "invited",
+     "Do": {
+      "go": "s4"
+     },
+     "Say": "She lets you in, with a look at the colour."
+    },
+    {
+     "Id": "form",
+     "Text": "Show her the form.",
+     "Do": {
+      "flag": "rope",
+      "go": "s4"
+     },
+     "Say": "Both Mr Hobbs read it at once, from either side, reach the second line together, and go grey together. \"We don't do that one,\" says one. \"Nobody does that one,\" says the other. Usher Nolan lets the rope down for the first time in her life, and looks at it in her hand as if it might bite."
+    },
+    {
+     "Id": "talk",
+     "Text": "Talk her round.",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Etiquette",
+        "Persuasion"
+       ],
+       "dc": 14
+      },
+      "pass_go": "s4"
+     },
+     "Pass": "She is not unkind. She is a rope with a person attached. She unhooks it, just this once.",
+     "Fail": "\"I am sure you understand,\" she says again, and you find that you do."
+    },
+    {
+     "Id": "round",
+     "Text": "Go round the rope.",
+     "Once": true,
+     "Do": {
+      "flag": "went-round",
+      "go": "s3f"
+     },
+     "Say": "The rope is only six feet long. Nobody has ever gone round it. The Hobbs object at once."
+    }
+   ]
+  },
+  "s3f": {
+   "Zone": "Promenade",
+   "Title": "The Velvet Rope (Promenade, level 8)",
+   "Text": [
+    "Usher Nolan comes round her own rope for the first time in her life. The two Mr Hobbs come with her, one from either side."
+   ],
+   "Fight": {
+    "Foes": [
+     {
+      "name": "Usher Perpetua Nolan",
+      "rank": 2
+     },
+     {
+      "name": "Mr Hobb",
+      "rank": 2
+     },
+     {
+      "name": "Mr Hobb",
+      "rank": 2
+     }
+    ],
+    "Hit": "{foe} lands one on {who}. \"That will be going in a report.\" \"In triplicate.\"",
+    "Down": "{foe} sits down on the carpet, very straight, and says that this is a break.",
+    "Talk": {
+     "skills": [
+      "Persuasion"
+     ],
+     "dc": 15,
+     "Pass": "You hold up the form. Both Mr Hobbs read it at once, from either side, reach the second line together, and go grey together. \"We don't do that one,\" says one. \"Nobody does that one,\" says the other. Usher Nolan lets the rope down for the first time in her life, and looks at it in her hand as if it might bite.",
+     "Fail": "\"Point taken,\" says a Mr Hobb, \"and noted.\""
+    },
+    "After": "s4"
+   }
+  },
+  "s4": {
+   "Zone": "Promenade",
+   "Title": "Ms Rook (the Countersigning Office)",
+   "Text": [
+    "The office is panelled in a wood that no longer grows anywhere, and lined with pigeonholes, and every pigeonhole holds a single sheet. At the desk sits a small, upright woman with seven stars on her badge and a pen in a silver holder. She is reading, and does not stop. \"Yes,\" she says. \"Put it there.\" When you do, she reads it too. When she reaches the second line, she stops reading for the first time in fifty years.",
+    "Ms Clemency Rook does not refuse. She looks for the rule. She looks for a long time, in three pigeonholes and a drawer."
+   ],
+   "Choices": [
+    {
+     "Id": "help",
+     "Text": "Help her look.",
+     "Once": true,
+     "Do": {
+      "round": {
+       "skills": [
+        "Forms",
+        "History"
+       ],
+       "dc": 14
+      },
+      "flag": "rook"
+     },
+     "Full": "Between you, you find every page. She lays them out in order, and reads them aloud, with real regret.",
+     "Half": "You find some of the pages. She finds the rest, and reads them aloud, with real regret.",
+     "Fewer": "She finds the pages herself, kindly, while you hold the drawer open. She reads them aloud, with real regret."
+    },
+    {
+     "Id": "rule",
+     "Text": "Hear the rule.",
+     "If": "rook",
+     "Once": true,
+     "Do": {
+      "flag": "told"
+     },
+     "Say": "A countersignature must be made by a higher grade than the signature it counters. The Recipient line was first signed, on Day One, by someone of nine stars; Mr Lowe's fresh signature sits only on top of the rubbed-out one, and the old one still counts. So the second line needs ten stars. \"And there are no ten-star citizens,\" she says. \"Stars go to nine. It is a nine-star rule. I am only seven. I cannot change it, and the people who can are not allowed to ask.\""
+    },
+    {
+     "Id": "ask",
+     "Text": "Ask her plainly: \"Then who can?\"",
+     "If": "told",
+     "Once": true,
+     "Do": {
+      "flag": "asked"
+     },
+     "Say": "\"Nobody. Not yet. Write and ask the Committee for Committees. They make the rules about rules.\" She writes you a note of introduction. It is her signature."
+    },
+    {
+     "Id": "home",
+     "Text": "Thank her, and go home.",
+     "Do": {
+      "flag": "rook",
+      "go": "end"
+     }
+    }
+   ]
+  }
+ },
+ "EndIf": {
+  "else": []
+ },
+ "Debrief": {
+  "Say": [
+   "SUNNY: \"A ten-star countersignature! What an ambitious form. I am so proud of it.\" It suggests you rest, and mentions that the Committee for Committees sits on Tuesdays, that the waiting list is very long, and that you are on it, at number one, \"which has never happened before\"."
+  ],
+  "SmileIf": {
+   "rook": 1
+  },
+  "SmileWhy": {
+   "rook": "reaching Ms Rook",
+   "asked": "asking her directly"
+  },
+  "FrownIf": {
+   "went-round": 1
+  },
+  "FrownWhy": {
+   "went-round": "reported by the usher for going round the rope"
+  },
+  "KeepTheForm": true,
+  "SmileMe": {
+   "asked": 1
+  }
+ },
+ "Plates": {
+  "s3f": "s3"
+ }
+}

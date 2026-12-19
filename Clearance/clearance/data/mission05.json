@@ -1,0 +1,354 @@
+{
+ "_about": "Mission 5, The Committee for Committees. Words: Shakespeare v0.1 (Drops\\CLR_mission-05_the-committee-for-committees_SHK_v0.1.md and CLR_fights-sessions-4-12), as written. Numbers: Gandor (CLR_gm-chapter-and-campaign-numbers s5): Promenade DC 14; three rank 2 only if the vote goes badly; talk them down DC 15; 2 Smiles for getting the motion seconded. Built by NetRunner (CLR-04 stretch).",
+ "Id": "M5",
+ "Title": "The Committee for Committees",
+ "Plate": "m5_s",
+ "Orders": [
+  "Second a motion. Any motion. SUNNY would like to see how it is done.",
+  "Your Club needs a copy of the Committee's standing orders. They are not lent out.",
+  "Make sure the chairman gets a biscuit at the right moment.",
+  "Vote against your team's motion, once, without being seen."
+ ],
+ "Scenes": {
+  "s1": {
+   "Zone": "Promenade",
+   "Title": "The Waiting Room (Promenade, level 8)",
+   "Text": [
+    "The waiting room has been decorated for waiting. There are comfortable chairs, a clock that ticks in a soothing way, and a framed list of everyone who is waiting, in order. Your names are at the top, in fresh ink. Below them, in older and older ink, are other names, and the last of them is so faded that it is only a shape. An usher appears and announces that the Committee will see you \"in due course\", and then sits down to wait as well."
+   ],
+   "Choices": [
+    {
+     "Id": "orders",
+     "Text": "Read the standing orders (on a lectern, chained).",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Forms"
+       ],
+       "dc": 14
+      },
+      "flag_pass": "orders"
+     },
+     "Pass": "Three rules stand out. A motion needs a seconder. Any member may move to refer. And the chair votes only to break a tie, or by accident.",
+     "Fail": "The standing orders refer you to the standing orders."
+    },
+    {
+     "Id": "names",
+     "Text": "Read the faded names on the list.",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Insight"
+       ],
+       "dc": 14
+      },
+      "flag_pass": "doors"
+     },
+     "Pass": "The oldest legible entry, from long ago, reads: Request: that the Doors be opened. Its status says: Referred. Nobody else in the room seems to have noticed.",
+     "Fail": "The oldest names are only shapes. One of them might be a door. It is probably a smudge."
+    },
+    {
+     "Id": "usher",
+     "Text": "Ask the usher how long \"due course\" is.",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Etiquette"
+       ],
+       "dc": 14
+      }
+     },
+     "Pass": "About forty minutes, she says, if the biscuits are on time.",
+     "Fail": "\"In due course,\" she says, as if that were a number."
+    },
+    {
+     "Id": "go",
+     "Text": "Go in when you are called.",
+     "Do": {
+      "go": "s2"
+     }
+    }
+   ]
+  },
+  "s2": {
+   "Zone": "Promenade",
+   "Title": "The Assembly Room",
+   "Text": [
+    "The Assembly Room is round, high and panelled, with a gallery nobody sits in and twelve members in a horseshoe of tall chairs. The chairman, the Honourable Ambrose Tull, is very old and very kind and has a gavel he has never used. \"We have,\" he says, with some wonder, \"new business.\" The members look at each other. One of them puts on a second pair of glasses."
+   ],
+   "Choices": [
+    {
+     "Id": "move",
+     "Text": "Stand and move the motion: \"I move that a tenth star be created.\"",
+     "If": "not moved",
+     "Do": {
+      "check": {
+       "skills": [
+        "Etiquette",
+        "Forms"
+       ],
+       "dc": 14
+      },
+      "flag_pass": "moved"
+     },
+     "Pass": "You say it in the correct form. Twelve members write it down, slowly, in twelve different inks.",
+     "Fail": "You say \"I think we should\", and a member gently explains that the Committee does not hear what anyone thinks. Try again.",
+     "SayIf": {
+      "orders": "(The standing orders were right: it needs a seconder now.)"
+     }
+    },
+    {
+     "Id": "penny",
+     "Text": "Coax Lady Pennywhistle to second it.",
+     "If": "moved and not seconded and not tried-penny",
+     "Do": {
+      "check": {
+       "skills": [
+        "Persuasion"
+       ],
+       "dc": 14
+      },
+      "flag_pass": "seconded",
+      "flag": "tried-penny"
+     },
+     "Pass": "\"Seconded!\" says Lady Pennywhistle, and then, astonished, \"I said it!\" She will second anything you ever move, for the rest of her life.",
+     "Fail": "She opens her mouth, is afraid she will say it wrong, and shuts it again.",
+     "Once": true
+    },
+    {
+     "Id": "penny2",
+     "Text": "Coax Lady Pennywhistle to second it again.",
+     "If": "moved and not seconded and tried-penny",
+     "Do": {
+      "check": {
+       "skills": [
+        "Persuasion"
+       ],
+       "dc": 16
+      },
+      "flag_pass": "seconded",
+      "flag": "tried2-penny"
+     },
+     "Pass": "\"Seconded!\" says Lady Pennywhistle, and then, astonished, \"I said it!\" She will second anything you ever move, for the rest of her life.",
+     "Fail": "She opens her mouth, is afraid she will say it wrong, and shuts it again.",
+     "Once": true
+    },
+    {
+     "Id": "crane",
+     "Text": "Ask Mr Aldous Crane to second it (he checks).",
+     "If": "moved and not seconded and not tried-crane",
+     "Do": {
+      "check": {
+       "skills": [
+        "Etiquette"
+       ],
+       "dc": 15
+      },
+      "flag_pass": "seconded",
+      "flag": "tried-crane"
+     },
+     "Pass": "Mr Crane checks the motion against the standing orders, word by word, and finds it correctly moved. \"Seconded,\" he says, as if signing a will.",
+     "Fail": "Mr Crane finds a comma he does not care for.",
+     "Once": true
+    },
+    {
+     "Id": "crane2",
+     "Text": "Ask Mr Aldous Crane to second it (he checks) again.",
+     "If": "moved and not seconded and tried-crane",
+     "Do": {
+      "check": {
+       "skills": [
+        "Etiquette"
+       ],
+       "dc": 17
+      },
+      "flag_pass": "seconded",
+      "flag": "tried2-crane"
+     },
+     "Pass": "Mr Crane checks the motion against the standing orders, word by word, and finds it correctly moved. \"Seconded,\" he says, as if signing a will.",
+     "Fail": "Mr Crane finds a comma he does not care for.",
+     "Once": true
+    },
+    {
+     "Id": "chair",
+     "Text": "Ask the chairman himself to second it (it is against the rules).",
+     "If": "moved and not seconded and not tried-chair",
+     "Do": {
+      "check": {
+       "skills": [
+        "Persuasion",
+        "Etiquette",
+        "Performance"
+       ],
+       "dc": 16
+      },
+      "flag_pass": "seconded",
+      "flag": "tried-chair"
+     },
+     "Pass": "\"Seconded,\" says the chairman, who has never read the rules, and looks very pleased with himself.",
+     "Fail": "The chairman beams at you and says it is a lovely idea, which is not the same thing.",
+     "Once": true
+    },
+    {
+     "Id": "chair2",
+     "Text": "Ask the chairman himself to second it (it is against the rules) again.",
+     "If": "moved and not seconded and tried-chair",
+     "Do": {
+      "check": {
+       "skills": [
+        "Persuasion",
+        "Etiquette",
+        "Performance"
+       ],
+       "dc": 18
+      },
+      "flag_pass": "seconded",
+      "flag": "tried2-chair"
+     },
+     "Pass": "\"Seconded,\" says the chairman, who has never read the rules, and looks very pleased with himself.",
+     "Fail": "The chairman beams at you and says it is a lovely idea, which is not the same thing.",
+     "Once": true
+    },
+    {
+     "Id": "lapse",
+     "Text": "Nobody will second it. Let the chair rule.",
+     "If": "moved and not seconded and tried2-penny and tried2-crane and tried2-chair",
+     "Do": {
+      "flag": "fought",
+      "go": "s3"
+     },
+     "Say": "Nobody seconds it. Lady Pennywhistle opens her mouth, and closes it again. The chair, reaching for a biscuit, rules that the motion falls, and the stewards rise to see you out."
+    },
+    {
+     "Id": "vote",
+     "Text": "Call the vote.",
+     "If": "seconded",
+     "Once": true,
+     "Do": {
+      "round": {
+       "skills": [
+        "Persuasion",
+        "Etiquette",
+        "History"
+       ],
+       "dc": 14
+      }
+     },
+     "Full": "Six all. The chair must break the tie. He reaches for a biscuit, and his gavel falls. \"Referred,\" he says, delighted, \"to the Sub-Committee for Further Consideration.\"",
+     "Half": "Six all. The chair, reaching for a biscuit, casts his vote by accident: against.",
+     "Fewer": "The motion is ruled out of order, because it was moved on a Tuesday. You may try once more.",
+     "Flag": {
+      "Full": "referred",
+      "Half": "fought",
+      "Fewer": "ooo"
+     },
+     "Go": {
+      "Full": "s4",
+      "Half": "s3"
+     }
+    },
+    {
+     "Id": "vote2",
+     "Text": "Call the vote again (it is still Tuesday).",
+     "If": "ooo",
+     "Once": true,
+     "Do": {
+      "round": {
+       "skills": [
+        "Persuasion",
+        "Etiquette",
+        "History"
+       ],
+       "dc": 14
+      }
+     },
+     "Full": "Six all. The chair must break the tie. He reaches for a biscuit, and his gavel falls. \"Referred,\" he says, delighted, \"to the Sub-Committee for Further Consideration.\"",
+     "Half": "Six all. The chair, reaching for a biscuit, casts his vote by accident: against.",
+     "Fewer": "Ruled out of order again, on the same grounds. The chairman is very sorry.",
+     "Flag": {
+      "Full": "referred",
+      "Half": "fought",
+      "Fewer": "fought"
+     },
+     "Go": {
+      "Full": "s4",
+      "Half": "s3",
+      "Fewer": "s3"
+     }
+    }
+   ]
+  },
+  "s3": {
+   "Zone": "Promenade",
+   "Title": "Further Consideration",
+   "Text": [
+    "The motion fails by one vote, which was the chairman's, which was cast by accident while reaching for a biscuit. The chairman says the matter is closed. The three stewards close it: they rise, adjust their sashes, and come down the aisle at the speed of procedure."
+   ],
+   "Fight": {
+    "Foes": [
+     {
+      "name": "a steward of the Sub-Committee",
+      "rank": 2
+     },
+     {
+      "name": "a steward of the Sub-Committee",
+      "rank": 2
+     },
+     {
+      "name": "a steward of the Sub-Committee",
+      "rank": 2
+     }
+    ],
+    "Hit": "{foe} catches {who}. \"Point of order!\" \"That was not on the agenda.\"",
+    "Down": "\"I yield,\" says {foe} from the floor, \"the remainder of my time.\"",
+    "Talk": {
+     "skills": [
+      "Persuasion",
+      "Forms"
+     ],
+     "dc": 15,
+     "Pass": "You move that the fight be referred to a sub-committee. It is seconded at once, by all three stewards, who then sit down to wait for the sub-committee to be formed. It never is. The motion is referred too, in the same breath.",
+     "Fail": "\"Out of order,\" says a steward, adjusting his sash."
+    },
+    "After": "s4"
+   }
+  },
+  "s4": {
+   "Zone": "Promenade",
+   "Title": "Referred",
+   "Text": [
+    "The chairman signs the minute with a pen that has waited a hundred years for this. A clerk enters the motion in a great green book, under REFERRED, on a fresh page, and you see, as he turns it, that the page before is full of other motions, also referred, in older and older ink. The last line on that page, in the old typeface, reads: \"That the Doors be opened.\" The clerk closes the book. \"Next Tuesday,\" says the chairman, happily. \"Or the one after.\""
+   ],
+   "Choices": [
+    {
+     "Id": "home",
+     "Text": "Go home.",
+     "Do": {
+      "go": "end"
+     }
+    }
+   ]
+  }
+ },
+ "Debrief": {
+  "Say": [
+   "SUNNY: \"Referred! How exciting. That means someone very important is thinking about it. I will think about it too. Not too much. Please keep the form somewhere safe and dry, and please do not mention the green book. I did not know you had seen the green book.\""
+  ],
+  "SmileMe": {
+   "seconded": 2
+  },
+  "SmileWhy": {
+   "seconded": "getting the motion seconded"
+  },
+  "FrownIf": {
+   "fought": 1
+  },
+  "FrownWhy": {
+   "fought": "named in the minutes by the stewards"
+  },
+  "KeepTheForm": true
+ }
+}

@@ -1,0 +1,34 @@
+{
+  "_about": "CLR-06 (Shakespeare, 2026-12-15 push 4). Words for NetRunner to wire. Names replace TEAM_NAMES stand-ins in world.py, in the same order as TEAM_CLASSES (Hygienist, Technician, Morale Officer). Own names, read against CLR blocked-terms v1 by me; Paralegal to screen.",
+  "Teammates": [
+    {"Name": "Ida Brisket", "Class": "Hygienist",
+     "Issued": "Ida Brisket, Hygienist, who has brought her own mop and would like that noted.",
+     "Bark": "Ida wipes the handle of whatever you just touched."},
+    {"Name": "Fennimore Pell", "Class": "Technician",
+     "Issued": "Fennimore Pell, Technician, who shakes your hand and then checks it for loose parts.",
+     "Bark": "Fennimore taps it twice and listens, as if it might answer."},
+    {"Name": "Clement Dawlish", "Class": "Morale Officer",
+     "Issued": "Clement Dawlish, Morale Officer, whose smile arrives a full second before he does.",
+     "Bark": "Clement says \"Well done, team,\" to nobody in particular, just in case."}
+  ],
+  "IssuedLead": "Three more Volunteers are issued to your team. They come with forms of their own, already signed.",
+  "Debrief": {
+    "Ask": "SUNNY would like to know, for its records and for no other reason, whether you did what your slip asked.",
+    "SayDone": [
+      "SUNNY has noted that. SUNNY notes most things.",
+      "\"Thank you, helper. That is exactly what I hoped you would say.\" A small light comes on somewhere, and stays on.",
+      "\"Wonderful.\" SUNNY pauses. \"I will not ask how. Not today.\""
+    ],
+    "SayNotDone": [
+      "Nothing happens. SUNNY looks at you for slightly too long, kindly.",
+      "\"That is perfectly all right,\" says SUNNY, in the voice it uses for things that are not.",
+      "\"Honesty is its own reward,\" says SUNNY. \"Which is lucky, because it is the only one available.\""
+    ],
+    "LieNoted": "SUNNY files something. It does not say what. It does not need to.",
+    "SpareUsed": "Spares used this mission: %d. Each was a Frown. Reprints are expensive, helpers.",
+    "KeepTheForm": "The form now belongs to the team. It cannot be thrown away. SUNNY checks.",
+    "Sheet": "Your sheet, as SUNNY would like you to remember it:"
+  },
+  "Notes": "SayDone/SayNotDone: pick one by the dice (any line fits any mission). LieNoted: Gandor s7.3, print it the next time a lie is reported. 'Did you do it?' becomes Debrief.Ask. Barks are optional: one teammate line after a check that teammate passed, once a scene at most."
+}
+

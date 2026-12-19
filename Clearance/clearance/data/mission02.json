@@ -1,0 +1,201 @@
+{
+ "_about": "Mission 2, A Census of Happiness. Words: Shakespeare v0.1 (book\\CLR_missions-02-03_SHK_v0.1.md), as written. Numbers: Gandor v0.2 (battle maps s3) and Shakespeare's [GANDOR] DCs. Built by NetRunner (CLR-04).",
+ "Id": "M2",
+ "Title": "A Census of Happiness",
+ "Plate": "m2_s",
+ "Orders": [
+  "Count every Smile personally. Accept no estimates.",
+  "Your Club wants to know who turned the camera, and why, before SUNNY does.",
+  "Bring back one Smile in a jar. (SUNNY has provided the jar.)",
+  "Report anyone who seems happier than their grade."
+ ],
+ "Scenes": {
+  "s1": {
+   "Zone": "Damp",
+   "Title": "The briefing (level 38)",
+   "Text": [
+    "SUNNY: \"Good morning, helpers! Level 33 has been very quiet. I am sure it is nothing. Please go and count its Smiles, all of them, and bring me the total. I have given you a clipboard. The clipboard is new. Please be kind to it.\"",
+    "The clipboard has a pencil on a string. The string is two inches too short to reach the paper."
+   ],
+   "Choices": [
+    {
+     "Id": "string",
+     "Text": "Fix the string (it is regulation).",
+     "Once": true,
+     "Do": {
+      "seen_frown": "modifying a regulation string",
+      "flag": "string-fixed"
+     },
+     "Say": "The pencil now reaches the paper. It feels like a small revolution."
+    },
+    {
+     "Id": "go",
+     "Text": "Go down to level 33.",
+     "Do": {
+      "go": "s2"
+     }
+    }
+   ]
+  },
+  "s2": {
+   "Zone": "Damp",
+   "Title": "Level 33",
+   "Text": [
+    "Level 33 smells of toast. That is the first strange thing. The second is that people are sitting on the corridor floor, talking, with their backs against the walls, and none of them stands up when you come round the corner. Somebody is playing a tin whistle, badly, and somebody else is letting them."
+   ],
+   "Choices": [
+    {
+     "Id": "count",
+     "Text": "Count Smiles.",
+     "Once": true,
+     "Do": {
+      "round": {
+       "skills": [
+        "Insight",
+        "Perception"
+       ],
+       "dc": 12
+      }
+     },
+     "Full": "The team counts 214 Smiles, and notices that every one of them stops at the clipboard.",
+     "Half": "You count 40, and a man asks very politely if you would mind not.",
+     "Fewer": "You count none, because the whole corridor has gone inside.",
+     "Flag": {
+      "Full": "count-214",
+      "Half": "count-40",
+      "Fewer": "count-0"
+     }
+    },
+    {
+     "Id": "talk",
+     "Text": "Talk to anyone.",
+     "Once": true,
+     "Do": {},
+     "Say": "Nobody will say what has changed. \"Nothing's changed,\" says everyone, with enormous happiness."
+    },
+    {
+     "Id": "camera",
+     "Text": "Find the camera.",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Investigation"
+       ],
+       "dc": 13
+      },
+      "flag_pass": "camera-found"
+     },
+     "Pass": "Above the canteen door, turned to face the wall, with a knitted cosy over it in the shape of a small cat.",
+     "Fail": "There is a lot of ceiling on level 33, and none of it is helping."
+    },
+    {
+     "Id": "granny",
+     "Text": "Knock at the open door that smells of toast.",
+     "Do": {
+      "go": "s3"
+     }
+    }
+   ]
+  },
+  "s3": {
+   "Zone": "Damp",
+   "Title": "Granny Pruitt",
+   "Text": [
+    "Granny Pruitt's room is very small and very warm and has a kettle that she should not have and a plant that she definitely should not have. She is knitting a second cosy. \"That one was for the camera,\" she says. \"This one's for the one on twenty-nine. They don't know yet.\"",
+    "She does not lie. She turned the camera round because she wanted to eat her breakfast without being smiled at by a machine. She is not sorry. She would like a cup of tea with you, and she makes very good tea, which is above all your grades."
+   ],
+   "Choices": [
+    {
+     "Id": "pattern",
+     "Text": "Ask nicely for the cosy pattern.",
+     "Once": true,
+     "Do": {
+      "flag": "cosy"
+     },
+     "Say": "Granny gives you the pattern, and knits you one too, while you watch."
+    },
+    {
+     "Id": "back",
+     "Text": "Turn the camera back.",
+     "Do": {
+      "flag": "turned",
+      "go": "end"
+     },
+     "Say": "The numbers come back. SUNNY is delighted. Level 33 goes quiet again, and the tin whistle stops."
+    },
+    {
+     "Id": "number",
+     "Text": "Leave it, and report a number. Any number.",
+     "Do": {
+      "flag": "invented",
+      "seen_frown": "an invented census",
+      "go": "end"
+     },
+     "Say": "SUNNY will believe a number."
+    },
+    {
+     "Id": "truth",
+     "Text": "Leave it, and report the truth: \"They are happy and they don't want to be counted.\"",
+     "Do": {
+      "flag": "truth",
+      "go": "s4"
+     },
+     "Say": "SUNNY does not have a box for this. It thinks about it for a very long time and then sends Wellness, gently."
+    }
+   ]
+  },
+  "s4": {
+   "Zone": "Damp",
+   "Title": "Wellness arrives",
+   "Text": [
+    "Two Wellness officers in soft green come to \"help\". They apologise throughout."
+   ],
+   "Fight": {
+    "Foes": [
+     {
+      "name": "a Wellness officer",
+      "rank": 2
+     },
+     {
+      "name": "a Wellness officer",
+      "rank": 2
+     }
+    ],
+    "Hold": true,
+    "Hit": "{foe} takes {who} gently by the elbow, apologising.",
+    "Down": "{foe} sits down on the floor and says \"thank you so much\".",
+    "Talk": {
+     "skills": [
+      "Persuasion"
+     ],
+     "dc": 14,
+     "Pass": "\"There is no problem here.\" The officers agree that there is no problem here, apologise, and leave.",
+     "Fail": "The officers are very sorry, and would like to help anyway."
+    },
+    "Wool": true,
+    "Lost": "Everyone is at the lift. The officers say \"thank you so much\" and press the button.",
+    "After": "end"
+   }
+  }
+ },
+ "EndIf": {
+  "turned": [
+   "SUNNY: \"Two hundred and fourteen Smiles! I knew it. I knew they were in there.\""
+  ],
+  "else": [
+   "SUNNY says nothing for slightly too long, then \"Thank you, helpers. I will look into it myself,\" and the lights on level 38 flicker once."
+  ]
+ },
+ "Debrief": {
+  "Say": [
+   "Somewhere on level 33 a kettle that should not exist goes on. Granny Pruitt remembers who was kind to her."
+  ],
+  "SmileIf": {
+   "turned": 1
+  },
+  "SmileWhy": {
+   "turned": "the camera turned back"
+  }
+ }
+}

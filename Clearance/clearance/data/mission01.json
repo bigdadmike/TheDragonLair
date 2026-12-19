@@ -1,0 +1,305 @@
+{
+  "_about": "Mission 1, Please Deliver This Form (CLR-15 v0.4.0: MR BERTRAM LOWE, RECEIVING).",
+  "Id": "M1",
+  "Title": "Please Deliver This Form",
+  "Orders": [
+    "Make sure the form is delivered by YOU personally. Nobody else may hold it at the door.",
+    "Your Club needs the form's carbon copy. Bring it back.",
+    "Report one teammate for a Frown-worthy act, with a witness.",
+    "SUNNY has asked you to make sure the others enjoy themselves. Measure it."
+  ],
+  "Scenes": {
+    "s1": {
+      "Zone": "Damp",
+      "Title": "The briefing (Damp, level 38)",
+      "Text": [
+        "The briefing room on level 38 is a former laundry. The machines have been removed and the smell has been left as a memorial. There are four chairs, one table, and on the table a form in a clear plastic sleeve, sitting very upright, as if it knows it is important. A speaker in the ceiling clears its throat, which it does not have.",
+        "SUNNY: \"Good morning, helpers. Today you have been chosen for a delivery. You are carrying Form 1-A to Office 12-117 on level 12. Level 12 is above your grade. Please do not let that worry you. I have arranged for it not to worry me. Your sealed supplement is under your chair. Please do not open it until you have finished. Have a lovely day, in that order.\""
+      ],
+      "Choices": [
+        {
+          "Id": "read",
+          "Text": "Read the form.",
+          "Once": true,
+          "Do": {
+            "check": {
+              "skills": [
+                "Investigation"
+              ],
+              "dc": 10
+            }
+          },
+          "Pass": "It is dated \"Day One\". Every box is filled in. The signature box at the bottom has two lines. One says Recipient. The other says Countersigned, Level 41, in a typeface nobody has used for a very long time.",
+          "Fail": "It is a form. It is very well filled in. You put it back in its sleeve, where it seems happier."
+        },
+        {
+          "Id": "supplement",
+          "Text": "Open the sealed supplement now.",
+          "Once": true,
+          "Do": {
+            "seen_frown": "opening the sealed supplement early",
+            "flag": "supplement-read"
+          },
+          "Say": "Inside, one rule above your stars: \"(3 stars) A Volunteer may decline one Frown per mission by saying 'I was told to'.\" And the line: \"Please remember to smile at Wellness.\""
+        },
+        {
+          "Id": "ask41",
+          "Text": "Ask SUNNY about level 41.",
+          "Once": true,
+          "Do": {
+            "flag": "asked-41"
+          },
+          "Say": "SUNNY: \"Gladhaven has forty levels, helper. That is one of my favourite things about it.\""
+        },
+        {
+          "Id": "go",
+          "Text": "Take the form to the lift hall.",
+          "Do": {
+            "go": "s2"
+          }
+        }
+      ]
+    },
+    "s2": {
+      "Zone": "Damp",
+      "Title": "The Long Lift",
+      "Text": [
+        "The lift goes as high as the lowest-starred passenger's grade, and then a little further out of kindness. Above that it stops, plays the third verse of the city song, and goes down one floor as a correction.",
+        "For a one-star team that is level 31, plus a little kindness. Getting from level 31 to level 12 is the mission."
+      ],
+      "Choices": [
+        {
+          "Id": "thrupp",
+          "Text": "Ride up as Ms Odile Thrupp's luggage (she is 6 stars and has a parcel that ticks).",
+          "Do": {
+            "check": {
+              "skills": [
+                "Persuasion"
+              ],
+              "dc": 13
+            },
+            "pass_go": "s3",
+            "flag_pass": "thrupp"
+          },
+          "Pass": "Ms Thrupp lets you come as \"her luggage\" if you carry it. The parcel ticks. It is a clock. Probably. You arrive on level 15 looking as if you belong there.",
+          "Fail": "Ms Thrupp looks at you, then at her parcel, and decides she can manage it herself. The doors close politely. She will be going up again in an hour; she always is."
+        },
+        {
+          "Id": "stair",
+          "Text": "Take the service stair: nineteen floors, eleven of them locked, each lock a polite one that asks a question about the city song.",
+          "Do": {
+            "round": {
+              "skills": [
+                "Athletics",
+                "Stealth"
+              ],
+              "dc": 12
+            },
+            "go": "s3"
+          },
+          "Full": "You arrive at level 15 looking as if you belong there.",
+          "Half": "You arrive, and a Wellness officer has noticed you, kindly.",
+          "Fewer": "You arrive in the wrong lift, which is full of soup.",
+          "Flag": {
+            "Half": "noticed",
+            "Fewer": "soup"
+          }
+        },
+        {
+          "Id": "star",
+          "Text": "Ask SUNNY for a temporary star.",
+          "Once": true,
+          "Do": {
+            "check": {
+              "skills": [
+                "Persuasion"
+              ],
+              "dc": 15
+            },
+            "pass_go": "s3",
+            "flag_pass": "temp-star"
+          },
+          "Pass": "SUNNY grants it. You glow very slightly for the rest of the mission and are expected to behave accordingly.",
+          "Fail": "SUNNY would love to, helper, and has filed your request. Form 7-S, Request for a Temporary Star, may be collected from level 14."
+        }
+      ]
+    },
+    "s3": {
+      "Zone": "Ring",
+      "Title": "The Queue (Ring, level 15)",
+      "Text": [
+        "Level 15 is mostly one queue. It starts at a hatch marked STAMPS and goes round the corner, round the next corner, and into a part of the level that has curtains, because people have been living in it. Somebody near the back is teaching a child to read using the queue numbers. They have got as far as the four hundreds.",
+        "The form must be stamped In Transit before it may enter level 12. The hatch is open from ten past to quarter past every hour."
+      ],
+      "Choices": [
+        {
+          "Id": "join",
+          "Text": "Join the queue (it takes a day; SUNNY points out that this is the correct way).",
+          "If": "not stamped",
+          "Do": {
+            "flag": "stamped",
+            "flag2": "honest",
+            "day": 1
+          },
+          "Say": "A day passes in the queue. You learn the four hundreds."
+        },
+        {
+          "Id": "swap",
+          "Text": "Find someone to swap places with.",
+          "If": "not stamped",
+          "Do": {
+            "check": {
+              "skills": [
+                "Insight"
+              ],
+              "dc": 12
+            },
+            "then": {
+              "skills": [
+                "Persuasion"
+              ],
+              "dc": 14
+            },
+            "flag_pass": "stamped",
+            "flag_pass2": "honest"
+          },
+          "Pass": "The queue is full of people who have forgotten what they are queuing for. One of them sells you a place for a story.",
+          "Fail": "Everyone you ask is very sure what they are queuing for, and it is this."
+        },
+        {
+          "Id": "quirk",
+          "Text": "Use a Quirk (unregistered talents are very good at queues, and very visible in them).",
+          "If": "not stamped",
+          "Do": {
+            "quirk": true,
+            "flag": "stamped",
+            "flag2": "honest"
+          },
+          "Say": "Somehow you are at the front."
+        },
+        {
+          "Id": "forge",
+          "Text": "Stamp it yourselves.",
+          "If": "not stamped",
+          "Once": true,
+          "Do": {
+            "check": {
+              "skills": [
+                "Sleight of Hand"
+              ],
+              "dc": 15
+            },
+            "flag_pass": "stamped",
+            "fail_frown": "stamping a form yourself, seen"
+          },
+          "Pass": "The stamp says In Transit. It says it backwards.",
+          "Fail": "A clerk sees you. Everybody sees you."
+        },
+        {
+          "Id": "gentle",
+          "Text": "Take the form to the hatch.",
+          "If": "stamped",
+          "Do": {
+            "go": "s4"
+          },
+          "Say": "The clerk at the hatch is Mr Amos Gentle, who has been stamping things since before the queue began and has views.",
+          "SayIf": {
+            "honest": "He stamps the form, looks at the bottom line, goes pale, and says: \"Level forty-one. I had one of those once. I sent it back.\" He will not say more. He will remember you."
+          }
+        }
+      ]
+    },
+    "s4": {
+      "Zone": "Promenade",
+      "Title": "The Cleaning (Promenade, level 12)",
+      "Text": [
+        "Level 12 is beautiful. The floor is so clean it is unsettling, and a gentle chime is playing on a loop. Around the corner, three squat white machines with soft rotating brushes are working their way down the corridor with tremendous dedication. One of them turns, sees you, and its little light goes from green to a thoughtful amber. You are, it has decided, dirt."
+      ],
+      "Fight": {
+        "Foes": [
+          {
+            "name": "the senior Hygiene Unit",
+            "rank": 2
+          },
+          {
+            "name": "a Hygiene Unit",
+            "rank": 1
+          },
+          {
+            "name": "a Hygiene Unit",
+            "rank": 1
+          }
+        ],
+        "Hit": "{foe} cleans {who}, enthusiastically.",
+        "Down": "{foe} shuts down with a little sigh and says \"thank you for your patience\".",
+        "WetFloor": {
+          "save": "Dex",
+          "dc": 10
+        },
+        "Talk": {
+          "skills": [
+            "Persuasion"
+          ],
+          "dc": 13,
+          "Pass": "You prove you are not dirt. The units chime, apologise, and go back to the corridor.",
+          "PassIf": {
+            "stamped": "Showing the stamped form works: it is clean paperwork."
+          },
+          "Fail": "The units consider your argument, and clean it."
+        },
+        "Run": "Hygiene Units do not do stairs, on principle. You take the back stair round to the office door.",
+        "SpareSay": "SUNNY announces it over the Promenade's speakers, warmly, by name, as an achievement.",
+        "After": "s5"
+      }
+    },
+    "s5": {
+      "Zone": "Promenade",
+      "Title": "Office 12-117",
+      "Text": [
+        "Office 12-117 is small, tidy and very quiet. Behind the desk sits a man in a cardigan, writing a letter to someone and then crossing it out. His name plate says MR BERTRAM LOWE, RECEIVING. His badge has six stars. He looks up at you as if you are a weather report."
+      ],
+      "Choices": [
+        {
+          "Id": "give",
+          "Text": "Hand him the form.",
+          "Do": {
+            "flag": "delivered",
+            "go": "end"
+          },
+          "Say": "Mr Lowe has never sent for a form, never received one, and is delighted to receive this one. He signs the Recipient line with a fountain pen and great ceremony. Then he reads the second line. \"Countersigned, Level forty-one.\" He looks at it for a long time. \"This is not signed,\" he says. \"This cannot be delivered if it is not signed. And it cannot be signed until it is delivered.\" He hands it back. \"I think,\" he says, \"you had better keep it.\""
+        },
+        {
+          "Id": "read_him",
+          "Text": "Watch his face as he reads it.",
+          "Once": true,
+          "Do": {
+            "check": {
+              "skills": [
+                "Insight"
+              ],
+              "dc": 14
+            }
+          },
+          "Pass": "He is not confused. He is frightened, and very politely trying not to show it.",
+          "Fail": "He seems a perfectly ordinary man reading a perfectly ordinary form."
+        }
+      ]
+    }
+  },
+  "End": [
+    "SUNNY, over the office speaker: \"Well done, helpers! The form has been received. The form has not been completed. Please continue to deliver it until it is completed. This may take some time. Thank you for volunteering.\""
+  ],
+  "Debrief": {
+    "Say": [
+      "SUNNY: \"Excellent work, helpers. I have scheduled a follow-up. Please keep the form somewhere safe and dry. If anyone asks you where level forty-one is, please tell them it is a figure of speech. And please let me know if anyone asks.\""
+    ],
+    "SmileIf": {
+      "delivered": 1
+    },
+    "SmileWhy": {
+      "delivered": "a delivered form"
+    },
+    "KeepTheForm": true
+  },
+  "Plate": "s"
+}

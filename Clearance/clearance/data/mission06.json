@@ -1,0 +1,409 @@
+{
+ "_about": "Mission 6, Wellness Would Like a Word. Words: Shakespeare v0.1 (Drops\\CLR_mission-06_wellness-would-like-a-word_SHK_v0.1.md and CLR_fights-sessions-4-12), as written. Numbers: Gandor (CLR_gm-chapter-and-campaign-numbers s5): DCs Damp 12, Ring 13, Promenade 14; rank 3 + two rank 2 + rank 1; talk them down DC 14; 1 Smile each for no file note. Built by NetRunner (CLR-04 stretch). File notes are kept for the team, not per Volunteer.",
+ "Id": "M6",
+ "Title": "Wellness Would Like a Word",
+ "Plate": "m6_s",
+ "Orders": [
+  "Let Wellness hold the form for one minute. Watch what they do with it.",
+  "Your Club needs to know what is in the file. One page will do.",
+  "Get yourself a file note. A good one. SUNNY likes to know you are trying.",
+  "Make sure Trainee Wilf passes his first day."
+ ],
+ "Scenes": {
+  "s1": {
+   "Zone": "Damp",
+   "Title": "A message from the Vats",
+   "Text": [
+    "SUNNY, over every speaker in the Damp: \"A message from our friends at the Vats! This week only, every Volunteer may collect one free Spare, printed fresh, no appointment needed. The Vats wish me to say that the Spare is exactly like you, only more so, and that they are very sorry about last time. I do not know what happened last time. Nobody will tell me.\""
+   ],
+   "Choices": [
+    {
+     "Id": "spare",
+     "Text": "Collect the free Spare.",
+     "Do": {
+      "spare": 1,
+      "go": "s2"
+     },
+     "Say": "Each of you gains one Spare. The Vats send a card: We hope you enjoy your new you."
+    }
+   ]
+  },
+  "s2": {
+   "Zone": "Damp",
+   "Title": "The Knock (the Damp, level 38)",
+   "Text": [
+    "There is a knock at the laundry door. It is a very polite knock. It waits, and knocks again, exactly as politely, and then the door opens anyway, and four people from Wellness come in, in soft grey uniforms, holding a file with your names on the front and the form's number on the back. \"We just want to make sure you're all right,\" says Sergeant Agnes Coyle. \"We'll keep making sure until you are.\"",
+    "Sergeant Coyle asks, gently, if she might \"look after the form for a while\", and Trainee Wilf holds out an empty sleeve for it, apologising."
+   ],
+   "Choices": [
+    {
+     "Id": "no",
+     "Text": "Say no, politely.",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Etiquette"
+       ],
+       "dc": 12
+      },
+      "pass_go": "c1"
+     },
+     "Pass": "She accepts, writes something small in the file, and says they will \"pop back\". They will.",
+     "Fail": "She says she quite understands, and does not move. Perhaps say it more politely."
+    },
+    {
+     "Id": "hold",
+     "Text": "Let her hold it for one minute.",
+     "Once": true,
+     "Do": {
+      "flag": "held",
+      "go": "c1"
+     },
+     "Say": "She reads the second line, closes her eyes for a moment, and hands it back. \"Not today, then,\" she says. \"Soon.\""
+    },
+    {
+     "Id": "chute",
+     "Text": "Leave by the laundry chute (it goes to level 39).",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Athletics"
+       ],
+       "dc": 12
+      },
+      "fail_frown": "going down the laundry chute, seen",
+      "go": "c1"
+     },
+     "Pass": "You land in the level 39 laundry, softly. Wellness takes the stairs and is there first, because Wellness is always there first.",
+     "Fail": "You land in the level 39 laundry, loudly, in front of everyone. Wellness is there first anyway."
+    },
+    {
+     "Id": "fight",
+     "Text": "Fight them now.",
+     "Once": true,
+     "Do": {
+      "flag": "note",
+      "go": "s4"
+     },
+     "Say": "Fighting Wellness in the Damp gets every one of you a file note, whatever happens."
+    }
+   ]
+  },
+  "c1": {
+   "Zone": "Damp",
+   "Title": "Everywhere: the Damp's Back Stairs",
+   "Text": [
+    "Wellness never runs. It follows. The back stairs are wet, narrow and dark, and the only place where Wellness's soft shoes squeak."
+   ],
+   "Choices": [
+    {
+     "Id": "leg",
+     "Text": "Keep going.",
+     "If": "not note",
+     "Once": true,
+     "Do": {
+      "round": {
+       "skills": [
+        "Athletics",
+        "Stealth",
+        "Survival"
+       ],
+       "dc": 12
+      }
+     },
+     "Flag": {
+      "Fewer": "note"
+     },
+     "Go": {
+      "Full": "c2",
+      "Half": "c2",
+      "Fewer": "c2"
+     },
+     "Full": "You gain a level of distance. Somewhere behind you, soft shoes keep coming.",
+     "Half": "No distance gained. Trainee Wilf calls out \"Sorry!\" from the end of the corridor.",
+     "Fewer": "Wellness catches up. Sergeant Coyle makes a small note in the file, kindly, and lets you go on."
+    },
+    {
+     "Id": "leg2",
+     "Text": "Keep going (they have caught you once already).",
+     "If": "note",
+     "Once": true,
+     "Do": {
+      "round": {
+       "skills": [
+        "Athletics",
+        "Stealth",
+        "Survival"
+       ],
+       "dc": 12
+      }
+     },
+     "Go": {
+      "Full": "c2",
+      "Half": "c2",
+      "Fewer": "s4"
+     },
+     "Full": "You gain a level of distance. Somewhere behind you, soft shoes keep coming.",
+     "Half": "No distance gained. Trainee Wilf calls out \"Sorry!\" from the end of the corridor.",
+     "Fewer": "Wellness catches up again. This time Sergeant Coyle does not let you go on."
+    }
+   ]
+  },
+  "c2": {
+   "Zone": "Ring",
+   "Title": "Everywhere: the Ring's Market Day",
+   "Text": [
+    "Every corridor is a queue today. Join the right one and you are invisible."
+   ],
+   "Choices": [
+    {
+     "Id": "leg",
+     "Text": "Keep going.",
+     "If": "not note",
+     "Once": true,
+     "Do": {
+      "round": {
+       "skills": [
+        "Stealth",
+        "Deception",
+        "Queueing"
+       ],
+       "dc": 13
+      }
+     },
+     "Flag": {
+      "Fewer": "note"
+     },
+     "Go": {
+      "Full": "c3",
+      "Half": "c3",
+      "Fewer": "c3"
+     },
+     "Full": "You gain a level of distance. Somewhere behind you, soft shoes keep coming.",
+     "Half": "No distance gained. Trainee Wilf calls out \"Sorry!\" from the end of the corridor.",
+     "Fewer": "Wellness catches up. Sergeant Coyle makes a small note in the file, kindly, and lets you go on."
+    },
+    {
+     "Id": "leg2",
+     "Text": "Keep going (they have caught you once already).",
+     "If": "note",
+     "Once": true,
+     "Do": {
+      "round": {
+       "skills": [
+        "Stealth",
+        "Deception",
+        "Queueing"
+       ],
+       "dc": 13
+      }
+     },
+     "Go": {
+      "Full": "c3",
+      "Half": "c3",
+      "Fewer": "s4"
+     },
+     "Full": "You gain a level of distance. Somewhere behind you, soft shoes keep coming.",
+     "Half": "No distance gained. Trainee Wilf calls out \"Sorry!\" from the end of the corridor.",
+     "Fewer": "Wellness catches up again. This time Sergeant Coyle does not let you go on."
+    }
+   ]
+  },
+  "c3": {
+   "Zone": "Promenade",
+   "Title": "Everywhere: the Promenade's Afternoon Concert",
+   "Text": [
+    "The audience must not be disturbed, and nor, Wellness feels, must the music. Applause covers anything."
+   ],
+   "Choices": [
+    {
+     "Id": "leg",
+     "Text": "Keep going.",
+     "If": "not note",
+     "Once": true,
+     "Do": {
+      "round": {
+       "skills": [
+        "Performance",
+        "Etiquette",
+        "Stealth"
+       ],
+       "dc": 14
+      }
+     },
+     "Flag": {
+      "Fewer": "note"
+     },
+     "Go": {
+      "Full": "s3",
+      "Half": "s3",
+      "Fewer": "s3"
+     },
+     "Full": "You gain a level of distance. Somewhere behind you, soft shoes keep coming.",
+     "Half": "No distance gained. Trainee Wilf calls out \"Sorry!\" from the end of the corridor.",
+     "Fewer": "Wellness catches up. Sergeant Coyle makes a small note in the file, kindly, and lets you go on."
+    },
+    {
+     "Id": "leg2",
+     "Text": "Keep going (they have caught you once already).",
+     "If": "note",
+     "Once": true,
+     "Do": {
+      "round": {
+       "skills": [
+        "Performance",
+        "Etiquette",
+        "Stealth"
+       ],
+       "dc": 14
+      }
+     },
+     "Go": {
+      "Full": "s3",
+      "Half": "s3",
+      "Fewer": "s4"
+     },
+     "Full": "You gain a level of distance. Somewhere behind you, soft shoes keep coming.",
+     "Half": "No distance gained. Trainee Wilf calls out \"Sorry!\" from the end of the corridor.",
+     "Fewer": "Wellness catches up again. This time Sergeant Coyle does not let you go on."
+    }
+   ]
+  },
+  "s3": {
+   "Zone": "Ring",
+   "Title": "The File Room (the Ring, level 21)",
+   "Text": [
+    "Wellness's file room is warm, quiet and very kind. Every cabinet has a cushion on top in case anyone needs a sit. Here, Wellness keeps a file on everyone in Gladhaven, and you have reached it before Wellness did, which nobody has ever done, because nobody has ever wanted to.",
+    "The form's file is in a drawer of its own, marked FORM 1-A (CONCERNS)."
+   ],
+   "Choices": [
+    {
+     "Id": "read",
+     "Text": "Read the file.",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Investigation",
+        "Forms"
+       ],
+       "dc": 13
+      },
+      "flag_pass": "AG"
+     },
+     "Pass": "It was opened on Day One. Every year since, on the same date, someone has reopened it, written one line, and closed it again. Every line is the same: Still outstanding. Every line is signed with the same initials, in the old typeface: A. G.",
+     "Fail": "The file is in a hand so neat it is hard to read, and a cushion keeps sliding onto it."
+    },
+    {
+     "Id": "close",
+     "Text": "Add a note of your own: \"no further concerns\".",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Forms"
+       ],
+       "dc": 13
+      },
+      "unflag_pass": "note"
+     },
+     "Pass": "You close the file with no further concerns. It will not stay closed. But it will stay quiet for the rest of today, and so will your own notes.",
+     "Fail": "Your note is filed, in a new file, under CONCERNS."
+    },
+    {
+     "Id": "page",
+     "Text": "Take one page.",
+     "Once": true,
+     "Do": {
+      "check": {
+       "skills": [
+        "Sleight of Hand"
+       ],
+       "dc": 14
+      },
+      "fail_frown": "taking a page from a Wellness file, seen",
+      "flag_pass": "page"
+     },
+     "Pass": "One page, folded small. Nobody notices. A cushion might have.",
+     "Fail": "The page tears, loudly, in a room where nothing has ever torn."
+    },
+    {
+     "Id": "wait",
+     "Text": "Wait for Wellness.",
+     "Do": {
+      "flag": "waited",
+      "go": "s4"
+     },
+     "Say": "They arrive, find you in their file room, and are so astonished that Sergeant Coyle sits down on a cushioned cabinet."
+    },
+    {
+     "Id": "leave",
+     "Text": "Slip out before they come.",
+     "Do": {
+      "go": "end"
+     }
+    }
+   ]
+  },
+  "s4": {
+   "Zone": "Ring",
+   "Title": "Wellness Would Like a Word",
+   "Text": [
+    "They do not burst in. Wellness never bursts in. They simply arrive, the four of them, in a half circle, and Sergeant Coyle holds out her hand for the form, palm up, the way you would for a child's scissors."
+   ],
+   "Fight": {
+    "Foes": [
+     {
+      "name": "Sergeant Agnes Coyle",
+      "rank": 3
+     },
+     {
+      "name": "Officer Pim",
+      "rank": 2
+     },
+     {
+      "name": "Officer Daventry",
+      "rank": 2
+     },
+     {
+      "name": "Trainee Wilf",
+      "rank": 1
+     }
+    ],
+    "Hit": "{foe} catches {who}. \"There's no need for that.\"",
+    "Down": "{foe} makes a small note in the file, closes it, and lies down on top of it so no one can read it.",
+    "Talk": {
+     "skills": [
+      "Persuasion",
+      "Insight"
+     ],
+     "dc": 14,
+     "Pass": "You convince them you are all right. It is very difficult, because you are not. Trainee Wilf helps: \"They look all right to me, Sergeant.\" The sergeant looks at him for a long time and writes trainee showing initiative, which is the worst thing Wellness can write about anyone. Then she lets you go, with the form.",
+     "Fail": "\"Of course you are,\" says Sergeant Coyle, and writes that down too."
+    },
+    "After": "end"
+   }
+  }
+ },
+ "Debrief": {
+  "Say": [
+   "SUNNY: \"Wellness tells me you are all right! I am so glad. I was worried, and now I am not, which is better. Please do not go into the file room again. It upsets the cushions.\""
+  ],
+  "SmileIf": {
+   "not note": 1
+  },
+  "SmileWhy": {
+   "not note": "leaving with no file note"
+  },
+  "KeepTheForm": true
+ },
+ "Plates": {
+  "s1": "s1",
+  "s2": "s1",
+  "c1": "s2",
+  "c2": "s2",
+  "c3": "s2"
+ }
+}
