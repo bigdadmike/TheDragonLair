@@ -1,0 +1,478 @@
+{
+ "meta": {
+  "card": "GRL-05",
+  "by": "Gandor",
+  "date": "2026-12-16",
+  "base": "Drops/GRINDLINE/v3/grindline_data.json (0.3.0)",
+  "idea": "What you buy goes INTO your Life Deck as cards, so every purchase changes what you draw.",
+  "rules": {
+   "todays_specials": "Landing on a shop space shows 3 random offers from that shop's list for the week. Buy now or it's gone; a rival can buy it first and the Ticker says so.",
+   "one_shot": "A card you play once (0 hours unless it says so), then it leaves the deck.",
+   "multi_use": "A card with charges (pips). Play it, spend a pip, it goes back to the discard. At 0 pips it leaves the deck.",
+   "upgrade": "Permanent, like gear. Can be raised to level 2 once, for its level-2 price.",
+   "bargain_fizzle": "Bargain one-shots and multi-use items: when played, roll d6; on 1 that use fizzles (the card or pip is spent, no effect; Shakespeare writes the line).",
+   "prices": "About one shift's pay at the tier you'd want it: Act 1 fixes $40-160, Act 2 $150-350, Act 3-4 power buys $400-1,200."
+  },
+  "new_keys": {
+   "interview_bonus": "Already on gear (Tailored Suit); here as a one-shot for the next Interview Check.",
+   "study_bonus": "Already on gear (Dual-Monitor Rig); here per use of a multi-use card.",
+   "peek_market": "Finance's passive already peeks; this key lets a card do it once (see next week's market roll).",
+   "skip_trap": "NEW: lets a card cancel one sticky trap (Gridlock, DMV) or one Commute Spin. Needed for Rideshare Credits.",
+   "draw": "NEW: draw N cards now. Smart Home Hub already gives extra_draw passively; this is a one-time version.",
+   "shop_specials / shop_discount": "NEW, sale event only: every shop shows 4 specials at 25% off this week.",
+   "rival_reset": "NEW: blocks rival-kind events against you for one week.",
+   "sets": "NEW: a small bonus while you own every item of a set; read by the shop screen and the weekly tally."
+  }
+ },
+ "shops": {
+  "Corner Bodega": {
+   "space": 6,
+   "offers": [
+    "energy_six",
+    "corner_lotto",
+    "coffee_punch",
+    "meal_prep_tubs",
+    "lunchbox_upgrade",
+    "burner_calendar"
+   ],
+   "quirk": "The Bodega Cat: each week the cat sleeps on one special (d3). It can't be bought unless you play a Joy card here first ('you pet the cat; it moves, offended')."
+  },
+  "Pawn & Refurb": {
+   "space": 4,
+   "offers": [
+    "interview_socks",
+    "thrift_blazer",
+    "rideshare_credits",
+    "secondhand_textbooks",
+    "refurb_laptop",
+    "mystery_box"
+   ],
+   "quirk": "Haggle: once a visit, roll d20 + Clout/10 vs 14. Success: 25% off one item. Fail by 5+: the price goes UP 10% and the owner tells the Ticker."
+  },
+  "Auto & Tech": {
+   "space": 23,
+   "offers": [
+    "hot_tip",
+    "phone_plan_boost",
+    "tutor_sessions",
+    "power_bank",
+    "refurb_laptop",
+    "commuter_bike",
+    "side_quest_kit"
+   ],
+   "quirk": "The Upsell: every purchase offers an Extended Warranty (+20% price). With it, a Bargain item never fizzles and a gear flaw is ignored; without it, the clerk sighs audibly."
+  },
+  "The Boardwalk": {
+   "space": 27,
+   "offers": [
+    "spa_day",
+    "gala_ticket",
+    "gym_ten_pass",
+    "comedy_night",
+    "commuter_bike",
+    "apology_flowers"
+   ],
+   "quirk": "Prize Wheel: $10 a spin, once a visit. d12: 1-6 nothing (a sticker), 7-9 +2 Joy, 10-11 a random Bodega one-shot, 12 a Commuter E-Bike voucher at half price."
+  }
+ },
+ "items": [
+  {
+   "id": "energy_six",
+   "name": "Energy Drink Six-Pack",
+   "kind": "one_shot",
+   "retail": 40,
+   "bargain": 20,
+   "buy_tier": 1,
+   "effects": {
+    "bonus_hours": 4,
+    "shred": -1
+   },
+   "why": "4 hours now; adds one Burnout clutter. A tight-week fix that costs later."
+  },
+  {
+   "id": "interview_socks",
+   "name": "Lucky Interview Socks",
+   "kind": "one_shot",
+   "retail": 60,
+   "bargain": 30,
+   "buy_tier": 1,
+   "effects": {
+    "interview_bonus": 3
+   },
+   "why": "+3 to your next Interview Check. Cheap path to a promotion."
+  },
+  {
+   "id": "corner_lotto",
+   "name": "Scratch-Off Strip",
+   "kind": "one_shot",
+   "retail": 20,
+   "bargain": 10,
+   "buy_tier": 1,
+   "effects": {
+    "cash_d6": [
+     0,
+     0,
+     0,
+     40,
+     80,
+     400
+    ]
+   },
+   "why": "A gamble for $20: most weeks nothing, one in six a real win. (cash_d6 is NEW: roll d6, take that entry.)"
+  },
+  {
+   "id": "spa_day",
+   "name": "Spa Day",
+   "kind": "one_shot",
+   "retail": 220,
+   "bargain": 110,
+   "buy_tier": 2,
+   "effects": {
+    "hours": 4,
+    "shred": 2,
+    "joy": 6
+   },
+   "why": "The strong reset. Pricey for Act 1, right for Act 2."
+  },
+  {
+   "id": "gala_ticket",
+   "name": "Gala Ticket",
+   "kind": "one_shot",
+   "retail": 300,
+   "bargain": 150,
+   "buy_tier": 3,
+   "effects": {
+    "hours": 4,
+    "clout": 8
+   },
+   "why": "Clout in one evening for a climber chasing a Clout floor."
+  },
+  {
+   "id": "hot_tip",
+   "name": "Hot Tip",
+   "kind": "one_shot",
+   "retail": 250,
+   "bargain": 125,
+   "buy_tier": 2,
+   "effects": {
+    "peek_market": 1
+   },
+   "why": "See next week's market roll once. Finance gets this free; everyone else pays."
+  },
+  {
+   "id": "comedy_night",
+   "name": "Comedy Club Night",
+   "kind": "one_shot",
+   "retail": 90,
+   "bargain": 45,
+   "buy_tier": 1,
+   "effects": {
+    "hours": 3,
+    "joy": 8,
+    "clout": 2
+   },
+   "why": "Cheap Joy with a little Clout: the friend you bring talks you up."
+  },
+  {
+   "id": "phone_plan_boost",
+   "name": "Unlimited Data Week",
+   "kind": "one_shot",
+   "retail": 70,
+   "bargain": 35,
+   "buy_tier": 1,
+   "effects": {
+    "draw": 2
+   },
+   "why": "Draw 2 now. The direct cure for a hand with nothing to decide."
+  },
+  {
+   "id": "coffee_punch",
+   "name": "Coffee Punch Card",
+   "kind": "multi_use",
+   "charges": 3,
+   "retail": 90,
+   "bargain": 45,
+   "buy_tier": 1,
+   "effects": {
+    "bonus_hours": 2
+   },
+   "why": "3 uses of +2 hours. The everyday Act 1 buy."
+  },
+  {
+   "id": "gym_ten_pass",
+   "name": "Gym 10-Pass",
+   "kind": "multi_use",
+   "charges": 3,
+   "retail": 150,
+   "bargain": 75,
+   "buy_tier": 1,
+   "effects": {
+    "hours": 2,
+    "shred": 1
+   },
+   "why": "3 uses of shred 1 for 2 hours, without the monthly Gym subscription."
+  },
+  {
+   "id": "rideshare_credits",
+   "name": "Rideshare Credits",
+   "kind": "multi_use",
+   "charges": 3,
+   "retail": 120,
+   "bargain": 60,
+   "buy_tier": 1,
+   "effects": {
+    "skip_trap": 1
+   },
+   "why": "3 uses: skip a sticky trap or a Commute Spin. Saves a whole lost day."
+  },
+  {
+   "id": "tutor_sessions",
+   "name": "Tutor Sessions",
+   "kind": "multi_use",
+   "charges": 3,
+   "retail": 360,
+   "bargain": 180,
+   "buy_tier": 2,
+   "effects": {
+    "study_bonus": 3
+   },
+   "why": "3 uses of +3 Credentials on a study card. Speeds the next tier."
+  },
+  {
+   "id": "meal_prep_tubs",
+   "name": "Sunday Meal-Prep Tubs",
+   "kind": "multi_use",
+   "charges": 4,
+   "retail": 100,
+   "bargain": 50,
+   "buy_tier": 1,
+   "effects": {
+    "cash": 30,
+    "joy": 1
+   },
+   "why": "4 uses: skip takeout, keep $30 and feel organised. Small, steady."
+  },
+  {
+   "id": "power_bank",
+   "name": "Pocket Power Bank",
+   "kind": "multi_use",
+   "charges": 2,
+   "retail": 160,
+   "bargain": 80,
+   "buy_tier": 2,
+   "effects": {
+    "bonus_hours": 3,
+    "no_ot_burnout": true
+   },
+   "why": "2 uses: overtime without the Burnout. Pairs with a big shift week."
+  },
+  {
+   "id": "lunchbox_upgrade",
+   "name": "Insulated Lunch Kit",
+   "kind": "upgrade",
+   "retail": 80,
+   "bargain": 40,
+   "buy_tier": 1,
+   "effects": {
+    "cash_weekly": 20
+   },
+   "level2": {
+    "price": 160,
+    "effects": {
+     "cash_weekly": 45,
+     "joy": 2
+    }
+   },
+   "why": "Saves $20 a week forever; level 2 for the cook who means it. (cash_weekly is NEW: like passive_weekly but a saving, never taxed.)"
+  },
+  {
+   "id": "refurb_laptop",
+   "name": "Refurbished Laptop",
+   "kind": "upgrade",
+   "retail": 700,
+   "bargain": 350,
+   "buy_tier": 2,
+   "effects": {
+    "study_bonus": 2,
+    "bonus_hours": 1
+   },
+   "level2": {
+    "price": 500,
+    "effects": {
+     "study_bonus": 4,
+     "bonus_hours": 2,
+     "draw": 1
+    }
+   },
+   "why": "The Act 2 study engine; level 2 adds a card a week. Bargain flaw: the battery dies, -1 hour a week (flaw_hours 1)."
+  },
+  {
+   "id": "commuter_bike",
+   "name": "Commuter E-Bike",
+   "kind": "upgrade",
+   "retail": 900,
+   "bargain": 450,
+   "buy_tier": 3,
+   "effects": {
+    "bonus_hours": 3,
+    "joy": 4
+   },
+   "level2": {
+    "price": 600,
+    "effects": {
+     "bonus_hours": 5,
+     "joy": 6,
+     "skip_trap": 1
+    }
+   },
+   "why": "The Act 3-4 power buy: hours every week; level 2 also skips one trap a month. Bargain flaw: a chain that slips, $40 a month (flaw_cash 40)."
+  },
+  {
+   "id": "thrift_blazer",
+   "name": "Thrift-Store Blazer",
+   "kind": "one_shot",
+   "retail": 50,
+   "bargain": 25,
+   "buy_tier": 1,
+   "effects": {
+    "clout": 4,
+    "interview_bonus": 1
+   },
+   "why": "Act 1 clout for the price of lunch. (Ninth one-shot: an extra for the Pawn shop's list.)"
+  },
+  {
+   "id": "secondhand_textbooks",
+   "name": "Secondhand Textbooks",
+   "kind": "multi_use",
+   "charges": 2,
+   "retail": 70,
+   "bargain": 35,
+   "buy_tier": 1,
+   "effects": {
+    "study_bonus": 2
+   },
+   "why": "Cheap Credentials: 2 uses of +2. (Seventh multi-use: an extra for the Pawn shop's list.) Bargain: someone else's highlighting."
+  },
+  {
+   "id": "mystery_box",
+   "name": "Unclaimed Storage Unit",
+   "kind": "one_shot",
+   "retail": 200,
+   "bargain": null,
+   "buy_tier": 2,
+   "shop": "Pawn & Refurb",
+   "effects": {
+    "cash_d6": [
+     0,
+     60,
+     150,
+     200,
+     350,
+     900
+    ],
+    "joy": 2
+   },
+   "why": "Bid on a stranger's storage unit. Mostly junk you resell; once in a while, a signed guitar. Joy either way, because it's fun to open."
+  },
+  {
+   "id": "side_quest_kit",
+   "name": "Hobby Starter Kit",
+   "kind": "upgrade",
+   "retail": 180,
+   "bargain": 90,
+   "buy_tier": 1,
+   "shop": "Auto & Tech",
+   "effects": {
+    "joy": 3
+   },
+   "level2": {
+    "price": 400,
+    "effects": {
+     "joy": 5,
+     "passive_weekly": 60
+    }
+   },
+   "why": "A hobby is just joy until it isn't: level 2 turns it into a tiny side business (pottery, keyboards, bread). The life-sim's quiet second path."
+  },
+  {
+   "id": "burner_calendar",
+   "name": "Ruthless Planner",
+   "kind": "multi_use",
+   "charges": 3,
+   "retail": 45,
+   "bargain": 20,
+   "buy_tier": 1,
+   "shop": "Corner Bodega",
+   "effects": {
+    "draw": 1,
+    "bonus_hours": 1
+   },
+   "why": "3 uses: draw a card and find an hour. Bargain: last year's planner; the dates are wrong but the spirit is right."
+  },
+  {
+   "id": "apology_flowers",
+   "name": "Apology Flowers",
+   "kind": "one_shot",
+   "retail": 60,
+   "bargain": 30,
+   "buy_tier": 1,
+   "shop": "The Boardwalk",
+   "effects": {
+    "joy": 6,
+    "clout": 2,
+    "rival_reset": 1
+   },
+   "why": "End one rival grudge (rival_reset is NEW): Small Claims and Reply-All HR can't target you next week. Bargain fizzle: the card is signed with the wrong name."
+  }
+ ],
+ "events_add": [
+  {
+   "id": "ev_markdown",
+   "name": "Midnight Markdown Weekend",
+   "kind": "windfall",
+   "shop_specials": 4,
+   "shop_discount": 0.25
+  }
+ ],
+ "sets": [
+  {
+   "id": "set_business_casual",
+   "name": "Business Casual",
+   "items": [
+    "thrift_blazer",
+    "interview_socks"
+   ],
+   "bonus": {
+    "interview_bonus": 2
+   },
+   "why": "Own both and every Interview Check is +2 more. A cheap Act 1 promotion engine."
+  },
+  {
+   "id": "set_morning_person",
+   "name": "Morning Person",
+   "items": [
+    "coffee_punch",
+    "gym_ten_pass",
+    "meal_prep_tubs"
+   ],
+   "bonus": {
+    "joy": 4,
+    "shred": 1
+   },
+   "why": "Hold all three in your deck and the first card you play each week also gives +4 Joy and shreds one clutter."
+  },
+  {
+   "id": "set_main_character",
+   "name": "Main Character Energy",
+   "items": [
+    "commuter_bike",
+    "gala_ticket",
+    "spa_day"
+   ],
+   "bonus": {
+    "clout": 6
+   },
+   "why": "The Act 4 flex: bike, gala, spa in one month and Crosstown notices (+6 Clout, a Ticker line)."
+  }
+ ]
+}

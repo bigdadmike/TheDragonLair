@@ -1,0 +1,53 @@
+# GRINDLINE (Simulacrum Studios)
+
+First time: double-click **Install-Game.cmd** (needs Python 3.10+; puts GRINDLINE on your Desktop and in Start > Simulacrum Studios).
+Play: the desktop shortcut, or **Play-Grindline.cmd**.
+
+- Type **save** at any prompt to save and quit. Start again and choose **c** to continue. Saves: the `saves` folder here.
+- Options: `--seed N`, `--path corporate|tech|...`, `--difficulty story|thick|master`, `--dice own|system`, `--auto`.
+
+Who owns what: rules, cards, rivals and balance are Coro's (grindline_data.json and the engine in grindline_play.py); the play seat, Ticker and Herald are Doc's; grindline.py (save/load front), the installer and the placeholder icon are NetRunner's.
+
+## 0.4 (2026-12-16, NetRunner)
+- The Heart (GRL-06, Gandor): keep one of two dreams, five people who ask for your time, promises with due weeks, life dilemmas, and an ending that reads your life as well as your money. `--no-heart` turns it off.
+- The voice (GRL-03, Shakespeare): Roz Tuttle hosts the Sunday Ticker, rivals get promotion and fall lines, the Herald opens and closes the season.
+- The shops (GRL-05, Gandor): land on Corner Bodega, Pawn & Refurb, Auto & Tech or The Boardwalk to see three specials. One-shots and multi-use items go into your deck as cards; upgrades are permanent. Haggle at the pawn shop, spin the Boardwalk wheel, pet the Bodega cat. `--no-shop` turns it off.
+- Type `save` at any prompt to save and quit; start again and choose Continue.
+- tools/bot_heart.py N [story|thick|master] [noshop]: autopilot seasons with a shorthand journal.
+
+## 0.5 (2026-12-16, NetRunner)
+- The deck system (GRL-07, Gandor): seven starter variants, a Payday Pack every 3rd week (keep 1 of 3, and it brings a bill), Promotion and Act-end packs, clutter you can play, 21 rival cards (steal, pay, sabotage, and reactions like Not Today and Reply-All Back), 10 movement cards, and Barnaby Quill, a wandering salesman with real rares and knock-offs. `--classic-deck` turns it off.
+
+## 3D tabletop (2026-12-17)
+- Play-Grindline-3D.cmd opens the lazy-8 town (Coro's M4, passed by Doc). Same game and same rules as the text version.
+- Keys: M/Tab miniature view, T fold the Ticker, wheel or +/- zoom, Home back to the active player, Q/E orbit, 1-7 play a card, Space ends the week.
+- It needs the ursina package (Install-Game.cmd installs it) and the Ninth Lamp 3D kit in the folder next door (Fun\NinthLamp3D).
+
+
+## 0.6.0 (2026-12-17, Anvil + Lift 3D)
+- The Crosstown Herald (GEM-17 deck by Quill, GEM-18 module by Coro, wired by Anvil & Lift): a newspaper lands on your doorstep every week, with one headline (36 in the deck) that changes the week: hours, Joy, pay, rent, stock moves, interview odds. `--no-news` turns the paper off.
+- **3D Crosstown Herald & M13 UI (Lift, GEM-18 + GEM-15/43):** At week start the framed Crosstown Herald broadsheet slides onto the 3D table (`Fold the Paper [Enter]` to continue, or `N` anytime to toggle `Close Paper [Esc / N]`). While active headlines last, a persistent Top-Bar Herald Icon shows the category tint, story count (up to 2), and an emerald shield indicator when your counter protects you; hovering the badge or unfolded Ticker's `HERALD:` band opens a live tooltip detailing exact stat changes, active shields, and net effects on You. Includes M13's Prism GEM-16 UI frames, emerald/amber pill buttons, kawaii card art loader, billboarded street plaques, and live CTSE ticker lookup from `grindline_data.json`.
+- Counters: the four shops each sell 3 counter items beside the specials (12 total). If you own the counter that matches a headline, its bad effects skip you and both text and 3D Herald panels show the emerald `"COUNTER SAVED YOU"` callout.
+- Tier climb (GEM-20, Clock): Tier 5 opens in week 13, Tier 6 in week 19 (interviews, poach cards and Heart promotions all wait). Each week you play no Network or Signature-Clout card costs 1 standing (never below 0). Petting the Bodega cat now gives +2 Joy.
+- Heart fixes (GEM-09, Tally): The Dream or the Rent no longer fires after your dream is done; the co-signed-loan memory only appears once the loan has actually come due (Act 3).
+- `--legacy-053` plays 0.5.3's rules (no Herald, no GEM-20), for comparisons; the GEM-09 Heart bug fixes stay on (they only act from Act 2). Works in both grindline_play.py and grindline3d.py.
+- tools/parity_week4.py (week-4 standings like the 3D bot), tools/gem09_check.py (Heart regression scan), tools/bot_heart.py now prints win-week spreads and takes `nonews` / `legacy`.
+- Full list: CHANGES.md.
+
+## 0.6.1 engine hooks (2026-12-18, Anvil, P0 GEM-56)
+- Replay event log (`week_events(seat)` / `all_week_events()`), zero-RNG `stat_sheet(seat)`, structured menus (`PLAY["menu"]` + `build_pick_menu(...)` with `{key, label, cost, effect, button_label, disabled, disabled_reason}`), and split `commute_roll` -> `commute_move` for 3D Turn Playback & Card Inspector (`grindline3d.py` kept byte-identical to `0.6.0_gem19` for Lift's `P0 GEM-55` lane).
+- tools/test_gem56_hooks.py: verifies 9-way parity, replay events, stat sheets, structured menus, `build_pick_menu` disabled reasons, and split-commute RNG parity.
+
+## 0.6.1 3D Owner Playtest UI (2026-12-18, Lift P0 GEM-55 + Archimedes P0 GEM-57 + Lift P1 GEM-24)
+- **Setup & Dice Modes:** Pre-game dialog offers `The Game Rolls [1 / Enter]` or `I Roll My Own Dice [2]` (`--dice own|system`, `--no-setup` to skip). Manual mode asks for your physical d6 commute value (`1-6`) and d20 interview value (`1-20`).
+- **Animated Commute Step Walk:** Roll banner + 3D d6 face preview (`Space` / `Enter`), followed by step-by-step walking along Crosstown highlighting traversed squares (`#15..#19`) and arc hops across crosstown shortcuts.
+- **Click-to-Select Cards & Big Card Inspector:** Clicking or hovering a tray card selects it and opens the Big Card Inspector with flavor quote, green/red `effect_line`, and exact disable reason — cards only play when you press `Play Card` or `[Enter]`.
+- **Structured Button Menus (0 Raw Dumps):** All `24` `gp.current_menu()` menus plus passive City Events open framed 3-section windows with clickable `Action · Cost · Effect` buttons, `[key]` badges, Shop right-column Bargain toggles (`[b1]`/`[b2]`), and disabled reasons.
+- **Watch Rivals Play:** After End Week (`Space`), replays each rival chronologically square-by-square with their face-up played card inset, 1-line caption, `Skip [Space]`, and speed selector (`1x / 2x / Instant`, `[V]`).
+- **Stat Sheets (`[Tab]`):** Inspect any player (`You`, `Tanner`, `Sloane`, `Devon`) via `[Tab]`, `[1]-[4]` tabs, clicking standees on the board, clicking seat chips under Roz's Ticker, Top Bar `Stats [Tab]`, or End-of-Week `Stat Sheet`.
+- **Top Stat Panel & Controls:** Row 1 headline + `SFX [U]` mute toggle + interactive volume slider + `News [N]`, `Speed [V]`, `Rivals [R]`, `Stats [Tab]`, `Help [?]`, `Home`, `Street/Mini [M]`; Row 2 labelled meter bars (`Bankroll`, `Clout`, `Credentials`, `Joy`, `Hours` with promo ticks and animated delta arrows).
+
+## 0.6.1 Tactile Sound & Audio Controls (2026-12-18, Lift P2 GEM-25 — consolidated in P0 GEM-72)
+- **Pure-Python Synthesized WAV Cues (`grindline_audio.py`):** Generates and caches 10 deterministic mono 16-bit 44.1 kHz WAV cues using only Python stdlib (`wave`, `struct`, `math`, `random`) — zero external assets, zero network calls:
+  - Card-hover tick (`card_hover`), card-play snap (`card_play`), Payday / windfall coin clink (`payday`), Monday *Crosstown Herald* newspaper thump (`herald_thump`), Overtime warning chime (`overtime_chime`), Bodega Cat purr (`bodega_purr`), commute d6 clack (`dice_roll`), pawn footstep (`walk_step`), cut-in alert (`cutin_alert`), and UI click (`ui_click`).
+- **Top Bar Audio Controls & Settings Persistence:** Top Bar Row 1 includes a Mute toggle (`[U]` / speaker button) and clickable/draggable Volume slider (`0%..100%`) persisted in `grindline_settings.json` (`--mute`, `--no-audio`, `--volume 0..100`).

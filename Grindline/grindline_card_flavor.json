@@ -1,0 +1,982 @@
+{
+  "shift_1": {
+    "flavor": "Eight hours, one lunch break, zero surprises. Probably.",
+    "effect_line": "8h · Earn your current tier's base shift pay."
+  },
+  "shift_2": {
+    "flavor": "Eight hours under fluorescent lights that hum in B-flat.",
+    "effect_line": "8h · Earn your current tier's base shift pay."
+  },
+  "shift_3": {
+    "flavor": "Clock in, keep your head down, watch the minute hand crawl.",
+    "effect_line": "8h · Earn your current tier's base shift pay."
+  },
+  "shift_4": {
+    "flavor": "Same desk, same mug, same small triumph at five o'clock.",
+    "effect_line": "8h · Earn your current tier's base shift pay."
+  },
+  "shift_5": {
+    "flavor": "Nothing glamorous, just rent money earned the honest way.",
+    "effect_line": "8h · Earn your current tier's base shift pay."
+  },
+  "study_1": {
+    "flavor": "Two hours, a plastic chair, and the person who always asks one more question.",
+    "effect_line": "Spend study hours and tuition · Earn a Credential step."
+  },
+  "study_2": {
+    "flavor": "Warm coffee, cold folding chair, and a syllabus with ambition.",
+    "effect_line": "Spend study hours and tuition · Earn a Credential step."
+  },
+  "rest_1": {
+    "flavor": "Laundry, groceries, and fifteen whole minutes on the sofa.",
+    "effect_line": "4h · +6 Joy, shred 1 clutter."
+  },
+  "rest_2": {
+    "flavor": "Two laps of the park and a coffee too hot to drink. Bliss.",
+    "effect_line": "4h · +5 Joy, shred 1 clutter."
+  },
+  "hustle_1": {
+    "flavor": "Buy it Saturday, clean it Sunday, sell it to someone with less time.",
+    "effect_line": "4h · +$140."
+  },
+  "network_1": {
+    "flavor": "Twenty minutes, one flat white, and a name worth remembering.",
+    "effect_line": "4h · +6 Clout."
+  },
+  "network_2": {
+    "flavor": "Name badge on, small talk up. Someone here knows someone.",
+    "effect_line": "4h · +6 Clout."
+  },
+  "reckless_1": {
+    "flavor": "More hours, more money, more of that twitch in your eye.",
+    "effect_line": "6h, +2 Burnout · +$320 ($480 in classic mode)."
+  },
+  "reckless_2": {
+    "flavor": "Borrowed money, borrowed confidence. Both are due back.",
+    "effect_line": "4h, +1 Burnout · +$240 ($360 in classic mode)."
+  },
+  "sig_corp_2": {
+    "flavor": "Nobody eats at a networking lunch. Everyone remembers who paid.",
+    "effect_line": "4h, -$30 · +8 Clout."
+  },
+  "sig_corp_4": {
+    "flavor": "The fine art of making your job someone else's opportunity.",
+    "effect_line": "2h · +4 Clout, shred 1 clutter."
+  },
+  "sig_corp_6": {
+    "flavor": "A soft landing, handsomely padded, signed in advance.",
+    "effect_line": "0h · +$450, +6 Clout."
+  },
+  "sig_tech_2": {
+    "flavor": "Twelve hours writing a script that saves you five minutes a week. Worth it.",
+    "effect_line": "4h · +$220, +5 Credentials."
+  },
+  "sig_tech_4": {
+    "flavor": "Same work, no commute, the cat at every meeting.",
+    "effect_line": "0h · +4h this week, +4 Joy."
+  },
+  "sig_tech_6": {
+    "flavor": "Paper money turns into real money. Don't spend it twice.",
+    "effect_line": "0h · +$550."
+  },
+  "sig_trades_2": {
+    "flavor": "Long day, good pay, sore shoulders. A classic.",
+    "effect_line": "6h · +$340."
+  },
+  "sig_trades_4": {
+    "flavor": "Everything you need, on your hips, already paid for.",
+    "effect_line": "0h · +4 Joy, ignore gear flaws."
+  },
+  "sig_trades_6": {
+    "flavor": "Nobody else got asked. Nobody else got paid.",
+    "effect_line": "6h · +$750, +6 Clout."
+  },
+  "sig_health_2": {
+    "flavor": "Who needs you most, right now? Decide fast. Decide well.",
+    "effect_line": "4h · +6 Joy, shred 1 clutter."
+  },
+  "sig_health_4": {
+    "flavor": "Sixteen hours, two coffees, one very long drive home.",
+    "effect_line": "10h · +$650, no overtime Burnout."
+  },
+  "sig_health_6": {
+    "flavor": "Your name on the door. Your rules. Your paperwork, too.",
+    "effect_line": "6h · +$850, +8 Clout."
+  },
+  "sig_cre_2": {
+    "flavor": "Thirty seconds about a mattress you've never slept on.",
+    "effect_line": "2h · +$200."
+  },
+  "sig_cre_4": {
+    "flavor": "Eleven seconds of luck, two million views, and no idea why.",
+    "effect_line": "4h · +10 Clout, +6 Joy."
+  },
+  "sig_cre_6": {
+    "flavor": "Your work, everywhere, while you sleep.",
+    "effect_line": "0h · +$500, +6 Joy."
+  },
+  "sig_fin_2": {
+    "flavor": "Buy low, sell high, and set an alarm in case you forget.",
+    "effect_line": "0h · +$200."
+  },
+  "sig_fin_4": {
+    "flavor": "Betting that something goes down. Some people enjoy it too much.",
+    "effect_line": "2h · +$150 (+$450 if market crashed)."
+  },
+  "sig_fin_6": {
+    "flavor": "A hunch that feels like knowledge. Tread carefully.",
+    "effect_line": "0h · +$600, +6 Clout."
+  },
+  "sig_hosp_2": {
+    "flavor": "Every coin is a thank-you. Every note is a small miracle.",
+    "effect_line": "2h · +$160, +3 Joy."
+  },
+  "sig_hosp_4": {
+    "flavor": "They don't need a menu. They need you.",
+    "effect_line": "4h · +10 Joy, +5 Clout."
+  },
+  "sig_hosp_6": {
+    "flavor": "Your recipe, in twelve kitchens, paying you rent.",
+    "effect_line": "0h · +$550."
+  },
+  "sig_ent_2": {
+    "flavor": "A second job you chose. That makes it different. Apparently.",
+    "effect_line": "4h · +$120 passive weekly income."
+  },
+  "sig_ent_4": {
+    "flavor": "More staff, more stock, more sleepless nights.",
+    "effect_line": "6h · +$250 passive weekly income."
+  },
+  "sig_ent_6": {
+    "flavor": "Someone wants what you built. Enough to pay for it.",
+    "effect_line": "4h · +$1,200."
+  },
+  "escooter": {
+    "flavor": "Zips past traffic; occasionally dies on hills out of spite.",
+    "effect_line": "Permanent ($300/$150) · +2h/wk, +2 Joy (flaw: -2h)."
+  },
+  "hatchback": {
+    "flavor": "Three hubcaps, working heater, and a trunk full of hopes.",
+    "effect_line": "Permanent ($1,200/$600) · +4h/wk, +6 Joy (flaw: -$100)."
+  },
+  "suv": {
+    "flavor": "Whisper-quiet, lane-hugging, and completely immune to bus strikes.",
+    "effect_line": "Permanent ($3,800) · +6h/wk, +15 Joy, immune to Transit Strike."
+  },
+  "espresso": {
+    "flavor": "Hisses at 6 a.m. like a small Italian dragon on your counter.",
+    "effect_line": "Permanent ($400/$200) · +5 Joy, -2h OT threshold (flaw: -2h)."
+  },
+  "monitors": {
+    "flavor": "Spreadsheets on the left, Exchange on the right, snacks in front.",
+    "effect_line": "Permanent ($650/$325) · +4 Joy, +2 Study, 0h stock trades."
+  },
+  "cans": {
+    "flavor": "Turns a loud Crosstown train into a private library.",
+    "effect_line": "Permanent ($250/$125) · +6 Joy, ignore Hangry."
+  },
+  "suit": {
+    "flavor": "Fits like you already got the job and forgot to tell HR.",
+    "effect_line": "Permanent ($500/$250) · +3 Interview, +6 Clout, +3 Joy."
+  },
+  "smarthome": {
+    "flavor": "Dims the lights, brews the coffee, and remembers your keys.",
+    "effect_line": "Permanent ($900/$450) · +9 Joy, +1 card draw (flaw: -$40)."
+  },
+  "st_standard": {
+    "flavor": "Eight honest hours and a break room with two working chairs.",
+    "effect_line": "8h · Earn your tier's base shift pay."
+  },
+  "st_early": {
+    "flavor": "The 4:40 bus is a ghost ship, and the coffee is still waking up.",
+    "effect_line": "8h · +15% shift pay, -2 Joy."
+  },
+  "st_late": {
+    "flavor": "You mop the exact floor you mopped yesterday, under dimmer lights.",
+    "effect_line": "10h · +25% shift pay."
+  },
+  "st_cover": {
+    "flavor": "Dee owes you a favor now, and Dee actually remembers.",
+    "effect_line": "8h · Base shift pay, +3 Clout."
+  },
+  "st_split": {
+    "flavor": "Four hours on, a long nap in the car, four hours back.",
+    "effect_line": "6h · -10% shift pay, +2 Joy."
+  },
+  "st_class": {
+    "flavor": "One more night at Northgate, one step closer to a better badge.",
+    "effect_line": "Study shift · Earn a Credential step at normal tuition."
+  },
+  "st_module": {
+    "flavor": "Half price, one a.m., and the quiz times out twice.",
+    "effect_line": "Study shift · 50% tuition, -3 Joy."
+  },
+  "c_doubleback": {
+    "flavor": "You are a machine. Unfortunately, machines rust.",
+    "effect_line": "Shift · +$60 if you worked a shift this week; +1 Burnout."
+  },
+  "c_trainee": {
+    "flavor": "You explain the copier twice and feel oddly wise.",
+    "effect_line": "6h shift · Base pay, +4 Clout."
+  },
+  "c_inventory": {
+    "flavor": "Four thousand identical bolts, counted by fluorescent light.",
+    "effect_line": "8h shift · +30% pay, -3 Joy."
+  },
+  "c_holiday": {
+    "flavor": "Double pay if the calendar smiles; an ordinary shift if it blinks.",
+    "effect_line": "8h shift · Double pay on payday weeks (every 4th)."
+  },
+  "c_quiet": {
+    "flavor": "Nobody came in, so you sorted the pens by mood.",
+    "effect_line": "8h shift · Base pay, +2 Joy."
+  },
+  "c_clopen": {
+    "flavor": "Close tonight, open tomorrow, forget which day it is.",
+    "effect_line": "8h shift · +50% pay, +1 Burnout."
+  },
+  "c_flip": {
+    "flavor": "Someone on Canal Street threw out a perfectly good lamp.",
+    "effect_line": "2h · +$110."
+  },
+  "c_dogs": {
+    "flavor": "Three leashes, one park, and Biscuit always pulls left.",
+    "effect_line": "3h · +$90, +1 Joy."
+  },
+  "c_assembly": {
+    "flavor": "An Allen wrench, twenty pages, and one mysterious spare screw.",
+    "effect_line": "4h · +$170."
+  },
+  "c_survey": {
+    "flavor": "You taste nine yogurts and lie politely about four.",
+    "effect_line": "2h · +$75."
+  },
+  "c_moving": {
+    "flavor": "Three flights, one sectional sofa, and lukewarm pizza.",
+    "effect_line": "5h · +$260 (+1 Burnout unless you rested this week)."
+  },
+  "c_rideshare": {
+    "flavor": "Late-night fares tip well when you know when to listen.",
+    "effect_line": "4h · +$140 (scales with Clout in text description)."
+  },
+  "c_tutor": {
+    "flavor": "Turns out teaching fractions finally taught you fractions.",
+    "effect_line": "3h · +$150, +2 Credentials."
+  },
+  "c_lunch": {
+    "flavor": "You smile at the bill and pretend it's an investment.",
+    "effect_line": "3h, -$40 · +8 Clout."
+  },
+  "c_reply": {
+    "flavor": "You actually read the whole email before answering. Rare.",
+    "effect_line": "1h · +3 Clout."
+  },
+  "c_birthday": {
+    "flavor": "Grocery-store frosting and a card you sign 'Best.'",
+    "effect_line": "1h · +3 Clout, +1 Joy."
+  },
+  "c_linkedup": {
+    "flavor": "New headshot, sharper verbs, same person behind the tie.",
+    "effect_line": "2h · +4 Clout, +1 to next Interview."
+  },
+  "c_volunteer": {
+    "flavor": "Cold morning, warm thermos, and a park that looks better.",
+    "effect_line": "5h · +6 Clout, +3 Joy, +1 Legacy."
+  },
+  "c_gossip": {
+    "flavor": "You know who is leaving before they do. It feels slightly gross.",
+    "effect_line": "1h · +5 Clout, -3 Joy, draw 1 card."
+  },
+  "c_nap": {
+    "flavor": "The good kind of nap, where you wake up and it's still Sunday.",
+    "effect_line": "2h · Shred 1 clutter."
+  },
+  "c_park": {
+    "flavor": "Two hours without a screen, plus a dog you'd cross traffic for.",
+    "effect_line": "3h · +3 Joy."
+  },
+  "c_cookout": {
+    "flavor": "Charcoal smoke, folding chairs, and somebody's cousin's guitar.",
+    "effect_line": "4h, -$30 · +4 Joy."
+  },
+  "c_library": {
+    "flavor": "Quiet in a way the rest of Crosstown forgot how to be.",
+    "effect_line": "3h · +2 Joy, +2 Credentials."
+  },
+  "c_bath": {
+    "flavor": "Hot water, locked door, and zero opinions from the city.",
+    "effect_line": "2h · Shred 1 if 2+ clutter in deck; else +2 Joy."
+  },
+  "c_movie": {
+    "flavor": "Tuesday afternoon, sticky floor, whole row to yourself.",
+    "effect_line": "3h, -$15 · +3 Joy."
+  },
+  "c_allnighter": {
+    "flavor": "Borrowing tomorrow's sanity at a terrible interest rate.",
+    "effect_line": "0h, +2 Burnout · +6h this week."
+  },
+  "c_raffle": {
+    "flavor": "Twenty bucks buys a week of daydreaming about a boat.",
+    "effect_line": "0h, -$20 · Roll d6: on 6, gain +$300."
+  },
+  "c_creditcard": {
+    "flavor": "Future You is a very capable person. Surely.",
+    "effect_line": "0h · +$250 now; add Overdue Bill in 3 weeks."
+  },
+  "c_yes": {
+    "flavor": "Your calendar looks heroic and your shoulders disagree.",
+    "effect_line": "0h, +1 Burnout · Draw 2 cards."
+  },
+  "c_coffee": {
+    "flavor": "Shred nothing; feel everything at twice the normal speed.",
+    "effect_line": "0h · +2h this week."
+  },
+  "c_listmaker": {
+    "flavor": "Writing 'make a list' just to cross it off still counts.",
+    "effect_line": "0h · Draw 1 card."
+  },
+  "c_mealprep": {
+    "flavor": "Five identical plastic tubs lined up like tiny soldiers.",
+    "effect_line": "2h · +$30, no Hangry this week."
+  },
+  "c_inbox": {
+    "flavor": "The little red number finally vanishes. Pure peace.",
+    "effect_line": "1h · Shred 1 clutter."
+  },
+  "c_boundaries": {
+    "flavor": "Coat on at five sharp. The building survives without you.",
+    "effect_line": "0h · +2 Joy, no overtime this week."
+  },
+  "c_carpool": {
+    "flavor": "Faster commute, plus forty minutes of the driver's opinions.",
+    "effect_line": "0h · +2h this week, +2 Clout."
+  },
+  "c_coupon": {
+    "flavor": "You hold up the line for ninety seconds and save forty bucks.",
+    "effect_line": "0h · +$40."
+  },
+  "c_secondjob": {
+    "flavor": "Another apron, another register, another rent check closer.",
+    "effect_line": "Shift · Tier 1 shift pay (+1 Burnout if working OT)."
+  },
+  "c_mentorhour": {
+    "flavor": "Ten minutes with someone who already made your mistakes.",
+    "effect_line": "Study boost · Half hours on next Credential, +2 Clout."
+  },
+  "c_podcast": {
+    "flavor": "You understand interest rates until you step off the train.",
+    "effect_line": "0h · +2 Credentials."
+  },
+  "u_raise": {
+    "flavor": "You brought receipts, calm breathing, and a fresh collar.",
+    "effect_line": "2h · Clout check DC 15: +10% shift pay all game (fail: -4 Clout)."
+  },
+  "u_sidegig": {
+    "flavor": "A small storefront that actually pays its own light bill.",
+    "effect_line": "4h, -$100 · +$60 passive weekly income."
+  },
+  "u_secondwind": {
+    "flavor": "A deep breath on Wednesday morning, and the fog lifts.",
+    "effect_line": "3h · Shred 1 Burnout."
+  },
+  "u_recruiter": {
+    "flavor": "A polite message that starts with 'saw your work in Midtown'.",
+    "effect_line": "1h · Next Interview auto-passes if Cred floor met."
+  },
+  "u_crunch": {
+    "flavor": "Twelve extra hours, four hundred bucks, and dead houseplants.",
+    "effect_line": "0h, +3 Burnout · +12h this week, +$400."
+  },
+  "u_vacation": {
+    "flavor": "By Thursday you genuinely forget what Tuesday looks like.",
+    "effect_line": "40h (skip week) · Shred 2 clutter, +7 Joy."
+  },
+  "u_side_project": {
+    "flavor": "Built for nobody in particular, which is why it turned out well.",
+    "effect_line": "6h · +6 Credentials, +2 Joy."
+  },
+  "u_bonus": {
+    "flavor": "An envelope with your name spelled right for once.",
+    "effect_line": "0h · +$300."
+  },
+  "u_rival_coffee": {
+    "flavor": "Friendly smiles, sharp eyes, and two untouched scones.",
+    "effect_line": "2h · +6 Clout, peek at a rival's hand."
+  },
+  "u_haggle": {
+    "flavor": "You bring comparable listings and your politest deadpan.",
+    "effect_line": "1h · Clout check DC 14: rent -$100/mo (fail: +$25/mo)."
+  },
+  "u_automate": {
+    "flavor": "A neat little script that quietly does the boring hour.",
+    "effect_line": "3h · Standard Shifts pay +$40 permanently."
+  },
+  "u_mentor": {
+    "flavor": "Someone at the top remembers your name without checking.",
+    "effect_line": "2h · +8 Clout, +4 Credentials."
+  },
+  "u_index": {
+    "flavor": "Scary when it's red, brilliant if your timing holds.",
+    "effect_line": "0h · +$450 if market crashed this week; else -$100."
+  },
+  "u_therapy": {
+    "flavor": "Fifty minutes, a box of tissues, and saying it out loud.",
+    "effect_line": "2h, -$80 · Shred 1 clutter, +4 Joy."
+  },
+  "u_streamline": {
+    "flavor": "You drop the dead weight and suddenly breathe easier.",
+    "effect_line": "1h · Permanently retire 1 non-clutter card."
+  },
+  "u_favor": {
+    "flavor": "One quick text, and somebody owes you a good turn.",
+    "effect_line": "0h · Replay a card you already played this week."
+  },
+  "r_viral": {
+    "flavor": "Eleven seconds of a dropped cake, and Crosstown loves you.",
+    "effect_line": "0h · +15 Clout, +$300."
+  },
+  "r_angel": {
+    "flavor": "Checks clear on Monday; quarterly calls run long on Friday.",
+    "effect_line": "4h · +$200 passive weekly income."
+  },
+  "r_poach": {
+    "flavor": "A rival's loss is your new keycard and corner window.",
+    "effect_line": "2h · Jump +1 Tier if Clout floor met; rival -6 Clout."
+  },
+  "r_sabbatical": {
+    "flavor": "A whole week off the clock, and you come back taller.",
+    "effect_line": "40h (skip week) · Shred all clutter, +10 Joy, +6 Cred."
+  },
+  "r_lottery": {
+    "flavor": "Five dollars for a paper ticket and a wild Tuesday morning.",
+    "effect_line": "0h, -$5 · Roll d20: 20 = +$5,000, 15-19 = +$100."
+  },
+  "r_upgrade": {
+    "flavor": "Good light, quiet corner, and room for one more idea.",
+    "effect_line": "0h · Permanent +1 hand size."
+  },
+  "r_restructure": {
+    "flavor": "Three old habits out the door before noon.",
+    "effect_line": "2h · Permanently retire up to 3 cards, shred 1 clutter."
+  },
+  "r_offer": {
+    "flavor": "Same seniority, brand-new ladder; the old office acts weird.",
+    "effect_line": "0h · Change career path and keep your current Tier."
+  },
+  "p_corporate_1": {
+    "flavor": "Color-coded blocks that make a chaotic week look intentional.",
+    "effect_line": "0h · +3h this week, +2 Clout."
+  },
+  "p_corporate_2": {
+    "flavor": "You say 'circle back' twice and nobody blinks.",
+    "effect_line": "2h · +7 Clout, -2 Joy."
+  },
+  "p_corporate_3": {
+    "flavor": "Steak tastes better when Accounting signs the receipt.",
+    "effect_line": "3h · +5 Clout, +$40."
+  },
+  "p_corporate_4": {
+    "flavor": "Bold memo, bigger office, and a twitch in your left eye.",
+    "effect_line": "0h, +2 Burnout · +$500, +6 Clout."
+  },
+  "p_tech_1": {
+    "flavor": "Nothing breaks on Friday at four. Something always breaks.",
+    "effect_line": "0h, +2 Burnout · +6h this week, +$200."
+  },
+  "p_tech_2": {
+    "flavor": "Clean pull request, grateful strangers, zero meetings.",
+    "effect_line": "5h · +6 Credentials, +3 Clout."
+  },
+  "p_tech_3": {
+    "flavor": "Zero commute, decent coffee, and the cat in every stand-up.",
+    "effect_line": "0h · +3h this week, +1 Joy."
+  },
+  "p_tech_4": {
+    "flavor": "Pays well, vibrates on the nightstand at 3:12 a.m.",
+    "effect_line": "Shift · +40% pay, +1 Burnout."
+  },
+  "p_trades_1": {
+    "flavor": "Strong coffee, real stories, and nobody checking a deck.",
+    "effect_line": "2h · +6 Clout, +1 Joy."
+  },
+  "p_trades_2": {
+    "flavor": "A wrench, a stubborn bolt, and money kept in your pocket.",
+    "effect_line": "2h · +$150, ignore gear flaws this week."
+  },
+  "p_trades_3": {
+    "flavor": "Somebody's basement is a lake, and your rate just climbed.",
+    "effect_line": "10h shift · +40% pay."
+  },
+  "p_trades_4": {
+    "flavor": "Showing the new hand the right way makes your own work sharper.",
+    "effect_line": "4h · +5 Credentials, +4 Clout."
+  },
+  "p_healthcare_1": {
+    "flavor": "Quiet hallway, neat charts, and every note in the right box.",
+    "effect_line": "3h · +4 Credentials."
+  },
+  "p_healthcare_2": {
+    "flavor": "Crooked handwriting on a folded card you keep in your locker.",
+    "effect_line": "0h · +4 Joy."
+  },
+  "p_healthcare_3": {
+    "flavor": "New ward, new break room, same steady hands.",
+    "effect_line": "Shift · +30% pay, +2 Clout."
+  },
+  "p_healthcare_4": {
+    "flavor": "Ten minutes with coworkers who know what the shift cost.",
+    "effect_line": "2h · Shred 1 clutter, +1 Joy."
+  },
+  "p_creator_1": {
+    "flavor": "Split the studio bill, double the audience.",
+    "effect_line": "4h, -$50 · +10 Clout."
+  },
+  "p_creator_2": {
+    "flavor": "The energy drink tastes like batteries, but the check clears.",
+    "effect_line": "3h · +$280, -3 Joy."
+  },
+  "p_creator_3": {
+    "flavor": "Rule one: never read the comments. You read the comments.",
+    "effect_line": "0h, +1 Burnout · +8 Clout."
+  },
+  "p_creator_4": {
+    "flavor": "Unpolished footage, and somehow people like it best.",
+    "effect_line": "3h · +3 Joy, +3 Clout."
+  },
+  "p_finance_1": {
+    "flavor": "Early bell, sharp screen, and a hint before lunch.",
+    "effect_line": "0h · +$80, peek at next week's market."
+  },
+  "p_finance_2": {
+    "flavor": "Eighteen holes, nice greens, and losing by two strokes on purpose.",
+    "effect_line": "5h, -$60 · +9 Clout."
+  },
+  "p_finance_3": {
+    "flavor": "Boring on sunny days, brilliant when the board turns red.",
+    "effect_line": "1h · +$250 if the market crashed this week."
+  },
+  "p_finance_4": {
+    "flavor": "Big envelope, long nights, and eyes like graph paper.",
+    "effect_line": "Shift · +60% pay, -3 Joy."
+  },
+  "p_hospitality_1": {
+    "flavor": "Staff table before the rush: hot bowls and real laughs.",
+    "effect_line": "1h · +2 Joy, no Hangry this week."
+  },
+  "p_hospitality_2": {
+    "flavor": "Every table full, tickets singing, shoes worn thin.",
+    "effect_line": "Shift · +50% pay, +$40, +1 Burnout."
+  },
+  "p_hospitality_3": {
+    "flavor": "A folded bill under the saucer from someone who always sits at four.",
+    "effect_line": "0h · +$120, +1 Joy."
+  },
+  "p_hospitality_4": {
+    "flavor": "Small plates, big opinions, and the chef watching your face.",
+    "effect_line": "3h · +7 Clout, +1 Joy."
+  },
+  "p_entrepreneur_1": {
+    "flavor": "Three minutes, five slides, and one investor leaning forward.",
+    "effect_line": "3h · +8 Clout; d6: 5 = +$200, 6 = +$600."
+  },
+  "p_entrepreneur_2": {
+    "flavor": "First payroll hurts; first real help feels like magic.",
+    "effect_line": "4h, -$300 · +$90 passive weekly income."
+  },
+  "p_entrepreneur_3": {
+    "flavor": "Drop what stalled, keep what worked, tell the board it was planned.",
+    "effect_line": "2h · Retire 1 card, draw 2 cards."
+  },
+  "p_entrepreneur_4": {
+    "flavor": "Kettle boiling at midnight. Rent is paid, dignity is pending.",
+    "effect_line": "0h · +$200, -6 Joy."
+  },
+  "i_take_credit": {
+    "flavor": "Your name sits neatly on a slide they built at midnight.",
+    "effect_line": "1h · Aim: steal 4 Clout from a rival."
+  },
+  "i_client": {
+    "flavor": "You borrowed their stapler, and somehow their biggest account.",
+    "effect_line": "2h · Aim: steal up to $150 from a rival."
+  },
+  "i_pastry": {
+    "flavor": "It was the last cinnamon one, and their note fell off.",
+    "effect_line": "0h · Aim: steal 2 Joy from a rival."
+  },
+  "i_regular": {
+    "flavor": "The regular says it's nothing personal. It's a little personal.",
+    "effect_line": "2h · Aim: take $40/wk of rival's passive income for 3 weeks."
+  },
+  "i_shift_swap": {
+    "flavor": "Only one of you knew what was hiding in that Tuesday shift.",
+    "effect_line": "0h · Aim: swap a random hand card with a rival."
+  },
+  "i_split": {
+    "flavor": "Two salads, one bill, and a truce that lasts until Monday.",
+    "effect_line": "1h · Both pay $50 and gain +3 Clout."
+  },
+  "i_referral": {
+    "flavor": "Expensive introduction, but now they call you a connector.",
+    "effect_line": "0h · Pay rival $100; draw 2 cards."
+  },
+  "i_toll": {
+    "flavor": "Completely legal, mildly ruthless, right on Crosstown's corner.",
+    "effect_line": "0h · Double rent on your deeds until next turn."
+  },
+  "i_group_gift": {
+    "flavor": "Your birthday at work; everybody signs the card 'Best.'",
+    "effect_line": "1h · Every rival pays you $30."
+  },
+  "i_hire_kid": {
+    "flavor": "The kid is sharp, and the parent owes you one quiet week.",
+    "effect_line": "2h · Pay rival $200; their next card aimed at you fizzles."
+  },
+  "i_replyall": {
+    "flavor": "Forty people now know every detail about the office fridge.",
+    "effect_line": "1h · Aim: rival gains +1 Burnout."
+  },
+  "i_459": {
+    "flavor": "Calendar invite says 'Quick sync.' It is never quick.",
+    "effect_line": "0h · Aim: rival loses 4h next week."
+  },
+  "i_ticket": {
+    "flavor": "Tucked under the wiper; looks official until you squint.",
+    "effect_line": "1h · Aim: rival gains +1 Overdue Bill."
+  },
+  "i_monitor": {
+    "flavor": "Everyone looked at you. You looked politely at the ceiling.",
+    "effect_line": "0h · Aim: rival discards 1 random card."
+  },
+  "i_spreadsheet": {
+    "flavor": "Everyone knows it was you. Nobody can prove a thing.",
+    "effect_line": "1h · All rivals -5 Clout; you -4 Joy."
+  },
+  "i_review": {
+    "flavor": "Three pages of 'just being honest' in twelve-point font.",
+    "effect_line": "2h · Aim: rival's next Interview has -5."
+  },
+  "i_not_today": {
+    "flavor": "Door closed, phone muted, nonsense left on the mat.",
+    "effect_line": "Reaction, 0h · Cancel a card aimed at you."
+  },
+  "i_bounce": {
+    "flavor": "Sent right back onto their desk with a polite smiley.",
+    "effect_line": "Reaction, 0h · Reflect an aimed card onto its sender."
+  },
+  "i_hr": {
+    "flavor": "HR enters the chat, and the room gets very quiet.",
+    "effect_line": "Reaction, 0h · Cancel aimed card; sender loses 4 Clout."
+  },
+  "i_ooo": {
+    "flavor": "The auto-reply is smug, serene, and completely untouchable.",
+    "effect_line": "Reaction, 0h · Immune to aimed cards until next turn."
+  },
+  "i_con": {
+    "flavor": "Sold as a sure thing. Sure things rarely are.",
+    "effect_line": "2h · Aim: take $120 (d6 1-2: caught, you lose Clout)."
+  },
+  "m_cab": {
+    "flavor": "Meter running, windows down, driver full of city politics.",
+    "effect_line": "Move (-$25) · Go to any space in your current district."
+  },
+  "m_bus": {
+    "flavor": "Fastest route to payday; somebody in back brought tuna.",
+    "effect_line": "Move · Go to the next Payday / Hustle space."
+  },
+  "m_longway": {
+    "flavor": "Slower streets, better light, and a bakery you never noticed.",
+    "effect_line": "Move · Move 1, 2, or 3 spaces (your choice), +2 Joy."
+  },
+  "m_stayin": {
+    "flavor": "Kettle on, phone off, Crosstown can wait until Monday.",
+    "effect_line": "Move · Stay on your space (skip effect), +2 Joy, shred 1."
+  },
+  "m_alley": {
+    "flavor": "Smells faintly like the nineties, saves half an hour.",
+    "effect_line": "Move · Take a shortcut from up to 2 spaces away; never fails."
+  },
+  "m_rideshare_any": {
+    "flavor": "Four-point-nine stars, though you are not quite sure why.",
+    "effect_line": "Move (1h, -$60) · Go to any space on the board."
+  },
+  "m_swap": {
+    "flavor": "They come back from lunch to find your mug on their desk.",
+    "effect_line": "Aim move · Swap board positions with a rival; both resolve."
+  },
+  "m_wrongstop": {
+    "flavor": "You told them it was the next stop with a straight face.",
+    "effect_line": "Aim move · Push a rival back 3 spaces; they resolve it."
+  },
+  "m_follow": {
+    "flavor": "You spot the better hat rounding the corner and pick up pace.",
+    "effect_line": "Move · Go straight to Barnaby Quill's space."
+  },
+  "m_gridlock": {
+    "flavor": "Pure civic duty, filed right onto your rival's commute.",
+    "effect_line": "Aim move · Plant Gridlock or Permit trap on rival's next space."
+  },
+  "burnout": {
+    "flavor": "Your eyes blur at noon and the coffee stopped helping.",
+    "effect_line": "Clutter · Spend 6h to shred this card, or leave it."
+  },
+  "hangry": {
+    "flavor": "Everything anyone says sounds slightly louder than necessary.",
+    "effect_line": "Clutter · Pay $25 to shred this card."
+  },
+  "overdue_bill": {
+    "flavor": "Red stamp on the envelope, growing louder every Monday.",
+    "effect_line": "Clutter · Pay $120 to shred (+$20 late fee each week kept)."
+  },
+  "couch_surfing": {
+    "flavor": "A good friend's sofa with one stubborn spring in the middle.",
+    "effect_line": "Clutter · Spend 2h and -2 Clout to shred this card."
+  },
+  "chores": {
+    "flavor": "Laundry, dishes, and an annoyingly satisfying sense of order.",
+    "effect_line": "Clutter · Spend 3h to shred this card and gain +2 Joy."
+  },
+  "sm_genuine": {
+    "flavor": "Certificate written by Barnaby himself, so you know it's honest.",
+    "effect_line": "Deal ($300 x Act) · Reveal 2 rare cards, buy 1."
+  },
+  "sm_toogood": {
+    "flavor": "Sealed, rare, and almost guaranteed. Emphasis on almost.",
+    "effect_line": "Deal ($120) · d6: 1-3 Knock-Off, 4-5 Uncommon, 6 Rare."
+  },
+  "sm_tradein": {
+    "flavor": "Barnaby eyes your card like a bruised apple, then grins.",
+    "effect_line": "Deal (Free) · Trade 1 hand card for a random Uncommon."
+  },
+  "sm_buyback": {
+    "flavor": "Cash on the spot; no receipts, no questions asked.",
+    "effect_line": "Deal · Sell 1 hand card for $40 x rarity (retires it)."
+  },
+  "sm_tip": {
+    "flavor": "Once a season, the Purveyor tells you something completely true.",
+    "effect_line": "Deal (Free, 1/game) · Peek a rival's move or next market."
+  },
+  "knockoff": {
+    "flavor": "Ticks loud enough to wake a dog two apartments down.",
+    "effect_line": "Clutter · 1h: shred for +$20 (+$40 if a rival shares your space)."
+  },
+  "energy_six": {
+    "flavor": "Six cold cans of neon optimism and mild regret.",
+    "effect_line": "One-shot ($40/$20) · +4h this week, +1 Burnout."
+  },
+  "interview_socks": {
+    "flavor": "Nobody sees the socks, yet somehow you sit taller.",
+    "effect_line": "One-shot ($60/$30) · +3 to your next Interview."
+  },
+  "corner_lotto": {
+    "flavor": "Silver dust under your thumbnail and a five-second dream.",
+    "effect_line": "One-shot ($20/$10) · d6: 4=+$40, 5=+$80, 6=+$400."
+  },
+  "spa_day": {
+    "flavor": "Eucalyptus steam and zero notifications for an afternoon.",
+    "effect_line": "One-shot ($220/$110) · 4h: shred 2 clutter, +6 Joy."
+  },
+  "gala_ticket": {
+    "flavor": "Tiny forks, tall ceilings, and every name worth knowing.",
+    "effect_line": "One-shot ($300/$150) · 4h: +8 Clout."
+  },
+  "hot_tip": {
+    "flavor": "Whispered near the Exchange; surprisingly legible handwriting.",
+    "effect_line": "One-shot ($250/$125) · Peek at next week's market."
+  },
+  "comedy_night": {
+    "flavor": "Two-drink minimum, front row, and a laugh you needed.",
+    "effect_line": "One-shot ($90/$45) · 3h: +8 Joy, +2 Clout."
+  },
+  "phone_plan_boost": {
+    "flavor": "Full bars even in the subway tunnel under Canal Street.",
+    "effect_line": "One-shot ($70/$35) · Draw 2 cards now."
+  },
+  "coffee_punch": {
+    "flavor": "Nine stamps down, tenth cup tastes like pure victory.",
+    "effect_line": "3 uses ($90/$45) · +2h this week per use."
+  },
+  "gym_ten_pass": {
+    "flavor": "Slightly bent card that leaves your stress in the steam.",
+    "effect_line": "3 uses ($150/$75) · 2h: shred 1 clutter per use."
+  },
+  "rideshare_credits": {
+    "flavor": "Tap once and glide past Gridlock like a minor diplomat.",
+    "effect_line": "3 uses ($120/$60) · Skip a board trap per use."
+  },
+  "tutor_sessions": {
+    "flavor": "Sharp notes and someone who won't let you skim chapter four.",
+    "effect_line": "3 uses ($360/$180) · +3 Study bonus per use."
+  },
+  "meal_prep_tubs": {
+    "flavor": "Stackable lids that save your wallet every Wednesday.",
+    "effect_line": "4 uses ($100/$50) · +$30, +1 Joy per use."
+  },
+  "power_bank": {
+    "flavor": "Keeps your phone alive through every late shift in Midtown.",
+    "effect_line": "2 uses ($160/$80) · +3h and no OT Burnout per use."
+  },
+  "lunchbox_upgrade": {
+    "flavor": "Still cold at noon; beats a fourteen-dollar sad sandwich.",
+    "effect_line": "Permanent ($80/$40) · +$20/wk (Level 2: $160)."
+  },
+  "refurb_laptop": {
+    "flavor": "One sticker over the dent, fast enough for night classes.",
+    "effect_line": "Permanent ($700/$350) · +2 Study, +1h/wk (Level 2 available)."
+  },
+  "commuter_bike": {
+    "flavor": "Breezes up Crosstown hills with wind in your collar.",
+    "effect_line": "Permanent ($900/$450) · +3h/wk, +4 Joy (Level 2 available)."
+  },
+  "thrift_blazer": {
+    "flavor": "Sharp shoulders, two spare buttons, smells faintly of cedar.",
+    "effect_line": "Permanent ($50/$25) · +4 Clout, +1 Interview."
+  },
+  "secondhand_textbooks": {
+    "flavor": "Previous owner highlighted the exact paragraphs on the exam.",
+    "effect_line": "2 uses ($70/$35) · +2 Study bonus per use."
+  },
+  "mystery_box": {
+    "flavor": "Padlock snapped off; could be treasure, could be old lamps.",
+    "effect_line": "One-shot ($200) · +2 Joy; d6 cash ($0 to $900)."
+  },
+  "side_quest_kit": {
+    "flavor": "Paints, yarn, or solder — something nobody pays you to finish.",
+    "effect_line": "Permanent ($180/$90) · +3 Joy (Level 2: $400)."
+  },
+  "burner_calendar": {
+    "flavor": "Thick paper, blunt pencil, zero mercy for wasted hours.",
+    "effect_line": "3 uses ($45/$20) · Draw 1 card and +1h per use."
+  },
+  "apology_flowers": {
+    "flavor": "Bright stems that soften a week of sharp elbows.",
+    "effect_line": "One-shot ($60/$30) · +6 Joy, +2 Clout, reset rival grudge."
+  },
+  "cnt_umbrella": {
+    "flavor": "Tested in Harborline sideways rain; doubles as personal space.",
+    "effect_line": "Counter ($85/$45) · Shields negative hits from Flood, Downpour, Heat Wave."
+  },
+  "cnt_bike_pass": {
+    "flavor": "Two wheels, zero bus schedules, calves that crack walnuts.",
+    "effect_line": "Counter ($140/$75) · Shields Transit Strike and Bridge Repaving penalties."
+  },
+  "cnt_index_fund": {
+    "flavor": "You never check the chart; the chart checks on you.",
+    "effect_line": "Counter ($240/$130) · Shields Exchange Stumble negative hits."
+  },
+  "cnt_generator": {
+    "flavor": "Louder than a mower, warmer than a utility company apology.",
+    "effect_line": "Counter ($260/$140) · Shields Blackout, Cold Snap, and Snow Day penalties."
+  },
+  "cnt_rubber_boots": {
+    "flavor": "Squeaks on Midtown marble; heroic in Southside puddles.",
+    "effect_line": "Counter ($70/$35) · Shields Flood, Downpour, and Snow Day penalties."
+  },
+  "cnt_cooling_fan": {
+    "flavor": "Three speeds: breeze, gale, and loose paper everywhere.",
+    "effect_line": "Counter ($95/$50) · Shields Heat Wave and Calendar Jigsaw penalties."
+  },
+  "cnt_thermos_flask": {
+    "flavor": "Still hot at 4 p.m. Whatever you poured at 7 a.m. is great.",
+    "effect_line": "Counter ($75/$40) · Shields Cold Snap and Clinic Overdrive penalties."
+  },
+  "cnt_backup_power_bank": {
+    "flavor": "Weighs as much as a toaster; jump-starts a scooter in a pinch.",
+    "effect_line": "Counter ($120/$60) · Shields Blackout, CloudBox Outage, and Jigsaw hits."
+  },
+  "cnt_side_gig_rolodex": {
+    "flavor": "Twelve numbers, three uncles with trucks, one web guy.",
+    "effect_line": "Counter ($160/$85) · Shields Layoffs and Overtime Ban negative hits."
+  },
+  "cnt_union_card": {
+    "flavor": "Opens Trades Hall doors and ends 4:59 meetings in one line.",
+    "effect_line": "Counter ($150/$80) · Shields Layoffs, Rent Assessment, and Reply-All hits."
+  },
+  "cnt_pr_coffee_tab": {
+    "flavor": "Buying the barista's favorites a latte beats any PR firm.",
+    "effect_line": "Counter ($130/$70) · Shields Reply-All Clout hit (rivals take note)."
+  },
+  "cnt_barnaby_punch_card": {
+    "flavor": "Signed in fountain pen by Barnaby himself — almost official.",
+    "effect_line": "Counter ($110/$55) · Shields Barnaby, Markdown, and Street Fair hits."
+  },
+  "pr_sam_dinner": {
+    "flavor": "No phones on the table, just two menus and an unhurried hour.",
+    "effect_line": "Promise (3h, due 2w) · Keep: +5 Joy, Sam +1. Miss: Sam -1."
+  },
+  "pr_sam_show": {
+    "flavor": "Sam's bowls are the lopsided ones, and the whole room loves them.",
+    "effect_line": "Promise (3h, due 1w) · Keep: +6 Joy, Sam +2. Miss: Sam -2."
+  },
+  "pr_sam_weekend": {
+    "flavor": "Two nights out of town, with a terrible horse painting on the wall.",
+    "effect_line": "Promise (12h, due 3w) · Keep: +12 Joy, shred 2, Sam +2. Miss: Sam -2."
+  },
+  "pr_sam_talk": {
+    "flavor": "Four words that make the coffee go cold until you sit down.",
+    "effect_line": "Promise (4h, due 1w) · Keep: Sam +2. Miss: Sam -3."
+  },
+  "pr_kid_recital": {
+    "flavor": "'I'm the third tree from the left. You'll know it's me.'",
+    "effect_line": "Promise (3h, due 1w) · Keep: +8 Joy, Robin +2. Miss: Robin -2."
+  },
+  "pr_kid_project": {
+    "flavor": "Baking soda, vinegar, and a small eruption on the kitchen ceiling.",
+    "effect_line": "Promise (4h, due 2w) · Keep: +5 Joy, +1 Cred, Robin +1. Miss: Robin -1."
+  },
+  "pr_kid_saturday": {
+    "flavor": "No errands, no inbox, just the park and two melted cones.",
+    "effect_line": "Promise (6h, due 2w) · Keep: +10 Joy, shred 1, Robin +2. Miss: Robin -1."
+  },
+  "pr_kid_career": {
+    "flavor": "Standing by a chalkboard while Robin grins from the front row.",
+    "effect_line": "Promise (3h, due 1w) · Keep: +2 Clout, Robin +2. Miss: Robin -2."
+  },
+  "pr_friend_game": {
+    "flavor": "The good board game, the bad snacks, and Marcus arguing the rules.",
+    "effect_line": "Promise (3h, due 2w) · Keep: +6 Joy, Marcus +1. Miss: Marcus -1."
+  },
+  "pr_friend_move": {
+    "flavor": "A sofa, three flights of stairs, and the pizza budget.",
+    "effect_line": "Promise (6h, due 1w) · Keep: +3 Joy, +1 Burnout, Marcus +2. Miss: Marcus -2."
+  },
+  "pr_friend_pitch": {
+    "flavor": "Napkin diagrams and a friend who genuinely believes in it.",
+    "effect_line": "Promise (2h, due 1w) · Keep: Marcus +1. Miss: Marcus -1."
+  },
+  "pr_friend_toast": {
+    "flavor": "One index card in your pocket and Marcus crying before you start.",
+    "effect_line": "Promise (8h, due 3w) · Keep: +14 Joy, Marcus +3. Miss: Marcus -3."
+  },
+  "pr_parent_call": {
+    "flavor": "An hour about the neighbors, and you're glad you picked up.",
+    "effect_line": "Promise (1h, due 1w) · Keep: +2 Joy, Mom +1. Miss: Mom -1."
+  },
+  "pr_parent_move": {
+    "flavor": "She labeled every box, mostly accurately, and packed your mugs.",
+    "effect_line": "Promise (4h, due 2w) · Keep: +8 Joy, +1 Legacy, Mom +2. Miss: Mom -2."
+  },
+  "pr_parent_doctor": {
+    "flavor": "Waiting-room magazines and holding her coat while she checks in.",
+    "effect_line": "Promise (5h, due 1w) · Keep: Mom +2. Miss: Mom -2."
+  },
+  "pr_parent_recipes": {
+    "flavor": "Flour on the index cards and a pinch that means half a spoon.",
+    "effect_line": "Promise (4h, due 4w) · Keep: +10 Joy, Mom +2. Miss: Mom -2."
+  },
+  "pr_mentor_coffee": {
+    "flavor": "'Bring questions, not complaints.' You brought both; kept the good ones.",
+    "effect_line": "Promise (1h, due 1w) · Keep: +2 Clout, Mrs. Okafor +1. Miss: -1."
+  },
+  "pr_mentor_report": {
+    "flavor": "She said she wouldn't ask just anyone. Nicest thing in Crosstown.",
+    "effect_line": "Promise (6h, due 1w) · Keep: +4 Clout, +1 Burnout, Mrs. Okafor +2."
+  },
+  "pr_mentor_truth": {
+    "flavor": "Two chairs, closed door, and an honest answer that costs something.",
+    "effect_line": "Promise (2h, due 1w) · Keep: Mrs. Okafor +2. Miss: Mrs. Okafor -2."
+  },
+  "pr_mentor_party": {
+    "flavor": "Sheet cake in the conference room and her desk plant on your sill.",
+    "effect_line": "Promise (3h, due 1w) · Keep: +5 Joy, +3 Interview, Mrs. Okafor +2."
+  }
+}

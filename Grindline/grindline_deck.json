@@ -1,0 +1,1893 @@
+{
+ "meta": {
+  "card": "GRL-07 deck system v0.2 (tuned 2026-12-16 after the hand play)",
+  "by": "Gandor",
+  "date": "2026-12-16",
+  "base": "v3 data and sim (0.3.0); adds to GRL-04/05/06",
+  "diagnosis": "Measured in Coro's sim (200 seasons): a 5-card hand holds 2.2-2.5 real choices all game, 1.6-2.5 plain shift/study cards, and clutter rises to 1.3 by week 24. The deck grows 14 -> 23, almost all clutter; only 2-3 good cards (path signatures) are ever added; nothing can leave; and every game deals the same 7 choice cards.",
+  "tuned": "Joy halved and shred halved (rounded down) on pack cards, after the 2026-12-16 sim runs (see measured).",
+  "measured": {
+   "how": "gandor_grl_deck_sim.py: Coro's v3 sim patched in memory (her file untouched); 500 seasons, seed 7, all layers. The bot keeps the best card of each pack by a simple value; humans will choose differently.",
+   "hand_real_choices_wk1_6_12_18_24": {
+    "base": [
+     2.51,
+     2.18,
+     2.34,
+     2.4,
+     2.24
+    ],
+    "deck": [
+     4.27,
+     3.84,
+     4.38,
+     4.58,
+     4.5
+    ]
+   },
+   "hand_clutter": {
+    "base": [
+     0.0,
+     0.86,
+     0.99,
+     1.07,
+     1.21
+    ],
+    "deck": [
+     0.0,
+     0.88,
+     0.6,
+     0.45,
+     0.37
+    ]
+   },
+   "hand_plain": {
+    "base": [
+     2.49,
+     1.97,
+     1.99,
+     1.88,
+     1.7
+    ],
+    "deck": [
+     0.73,
+     0.29,
+     0.27,
+     0.22,
+     0.2
+    ]
+   },
+   "deck_size_wk24": {
+    "base": 22.4,
+    "deck": 32.8
+   },
+   "no_winner": {
+    "base": "9.2%",
+    "deck": "5.2%"
+   },
+   "win_conditions_share": {
+    "base": {
+     "Four-Meter": 32.6,
+     "Early Retirement": 15.0,
+     "Corner Office": 17.6,
+     "Polymath": 5.1,
+     "Market Singularity": 29.7
+    },
+    "deck": {
+     "Four-Meter": 26.8,
+     "Early Retirement": 21.3,
+     "Corner Office": 5.3,
+     "Polymath": 25.9,
+     "Market Singularity": 20.7
+    }
+   },
+   "rival_wins": {
+    "base": {
+     "Tanner": 35.2,
+     "Sloane": 42.0,
+     "Devon": 13.6
+    },
+    "deck": {
+     "Tanner": 56.4,
+     "Sloane": 26.8,
+     "Devon": 11.6
+    }
+   },
+   "burnout_losses": {
+    "base": 8,
+    "deck": 1
+   },
+   "bankruptcies": {
+    "base": 22,
+    "deck": 54
+   },
+   "watch": [
+    "Tanner (the Grinder) still wins 49% (base 35%). Rival weights.",
+    "Corner Office 7% (base 18%).",
+    "Bankruptcies about 3x base, NOT from the pack bills (chores-only bills give the same): from negative-cash cards, cab and rideshare fares and the Salesman. Coro: a softer bankruptcy floor or a cheaper Too Good.",
+    "Polymath 25% (base 5%): welcome, watch it."
+   ],
+   "earlier_runs": "Without the pack bill and with full shred/Joy on pack cards, clutter fell to ~0.05 a hand and nobody lost: the game went flat the other way. The bill and the halved shred/Joy keep the pressure.",
+   "full_system": {
+    "what": "packs + pack bills + clutter plays + rival cards + movement cards + the Salesman, 500 seasons, seed 7",
+    "hand_real_choices_wk12_24": [
+     4.23,
+     4.37
+    ],
+    "hand_clutter_wk12_24": [
+     0.76,
+     0.55
+    ],
+    "no_winner": "9.2% (base 9.2%)",
+    "win_conditions_share": {
+     "Four-Meter": 25.3,
+     "Early Retirement": 16.7,
+     "Corner Office": 7.0,
+     "Polymath": 24.9,
+     "Market Singularity": 26.0
+    },
+    "rival_wins": {
+     "Tanner": 49.2,
+     "Sloane": 24.4,
+     "Devon": 17.2
+    },
+    "bankruptcies": "65 (base 22)",
+    "per_player_season": {
+     "aimed_cards": 3.9,
+     "countered": 0.12,
+     "moves_played": 1.9,
+     "salesman_deals": 1.9,
+     "conned": 0.8
+    }
+   }
+  }
+ },
+ "rules": {
+  "starter": "The 14-card starter keeps its shape (5 shifts, 2 studies, 2 rest, 1 hustle, 2 network, 2 reckless), but the 5 shifts and 2 studies become 7 different cards (starter list). Even the plain cards now ask something.",
+  "payday_pack": "Every 3rd week (weeks 3, 6 ... 24: 8 packs): reveal 3 cards for the current act (common 70%, uncommon 25%, rare 5%), keep 1. Every Payday Pack also comes with a bill: add one Overdue Bill or Chores clutter. You may retire one plain starter shift (Standard or Split) at the same time. The Ticker shows what you took.",
+  "promotion_pack": "On every tier-up, besides the path signature: reveal 3 of your path's 4 path cards, keep 1.",
+  "act_end_pack": "At the end of Acts 1, 2 and 3 (weeks 6, 12, 18): reveal 3 uncommons or better (one guaranteed rare), keep 1.",
+  "clutter_plays": "Clutter is no longer dead weight: each clutter card can be PLAYED for a price to shred itself (clutter_play). A bad hand still has a decision in it.",
+  "deck_floor": "Retiring can't take the deck below 12 cards.",
+  "shop_and_heart": "GRL-05 shop items and GRL-06 Promise cards enter the same deck. Together they are the deck-builder.",
+  "rarity_frame": "common: plain border; uncommon: a silver paperclip; rare: a gold staple; path: the path's colour band.",
+  "interaction": {
+   "how": "Rival cards (type 'rival') are aimed at another player and come from the same packs: each Payday Pack slot has a 25% chance to be a rival card of its rarity.",
+   "limits": [
+    "One aimed card per player per week.",
+    "You can't aim at the same rival two weeks running.",
+    "Catch-up: aiming at the current leader costs no hours.",
+    "The Ticker reports every aimed card: 'Sloane took the credit for Tanner's slide.'"
+   ],
+   "counters": "Counters are reactions: hold them in hand and play one when something is aimed at you, out of turn, at 0 hours. A counter can be answered by one more counter, once. Reply-All Back on a Reply-All Back is allowed exactly once and is the funniest thing in the game.",
+   "solo": "AI rivals use these cards too; their rival bias decides how often (the Shark aims most, the Grinder least)."
+  },
+  "movement": "Movement cards replace your spin (or bend it). One per week. Aimed movement cards (Swap Desks, Wrong Stop, Report a Pothole) follow the rival-card limits and can be countered."
+ },
+ "pool_counts": {
+  "starter": 7,
+  "common": 39,
+  "uncommon": 16,
+  "rare": 8,
+  "path": 32,
+  "interaction": 21,
+  "movement": 10
+ },
+ "new_keys": {
+  "pay_mult/hours_delta/tier1_pay": "shift variants",
+  "tuition_mult/hours_mult": "study variants",
+  "perk": "new card type: a one-play effect using the signature keys",
+  "if / if_not": "simple conditions: played_type_this_week, payday_week, clutter_in_deck_at_least",
+  "draw, retire, replay, peek_rival, interview_auto, no_overtime, no_hangry, skip_week, hand_size_perm, standard_shift_bonus, rent_delta, tier_jump, change_path, cash_d6, cash_d20, check/on_win/on_fail, delayed_clutter, clutter": "one-line meanings in each card's text",
+  "rival cards": "aim, steal, pay, sabotage, counter, gain, self, both_gain, toll_double, shield_from_target, punish: one-line meanings in each card's text.",
+  "movement": "move: to (any_in_district / next_payday / any / salesman), choose, stay, shortcut_reach, no_fail, swap_with_rival, rival_back, plant_trap.",
+  "salesman": "a wandering token with a deals list; reads only cash, the pool and clutter."
+ },
+ "starter": [
+  {
+   "id": "st_standard",
+   "name": "Standard Shift",
+   "type": "shift",
+   "rarity": "starter",
+   "act": 1,
+   "text": "Eight hours. Pay as your tier."
+  },
+  {
+   "id": "st_early",
+   "name": "Early Shift",
+   "type": "shift",
+   "rarity": "starter",
+   "act": 1,
+   "text": "5 AM. +15% pay. -2 Joy (the bus at 4:40 is a ghost ship).",
+   "pay_mult": 1.15,
+   "joy": -2
+  },
+  {
+   "id": "st_late",
+   "name": "Closing Shift",
+   "type": "shift",
+   "rarity": "starter",
+   "act": 1,
+   "text": "+25% pay, 2 more hours. You mop the floor you mopped yesterday.",
+   "pay_mult": 1.25,
+   "hours_delta": 2
+  },
+  {
+   "id": "st_cover",
+   "name": "Covering for Dee",
+   "type": "shift",
+   "rarity": "starter",
+   "act": 1,
+   "text": "Pay as tier. +3 Clout: Dee owes you, and Dee remembers.",
+   "clout": 3
+  },
+  {
+   "id": "st_split",
+   "name": "Split Shift",
+   "type": "shift",
+   "rarity": "starter",
+   "act": 1,
+   "text": "-2 hours, -10% pay. A long nap in the car between halves.",
+   "pay_mult": 0.9,
+   "hours_delta": -2,
+   "joy": 2
+  },
+  {
+   "id": "st_class",
+   "name": "Night Class",
+   "type": "study",
+   "rarity": "starter",
+   "act": 1,
+   "text": "A credential step, at the usual price."
+  },
+  {
+   "id": "st_module",
+   "name": "Online Module at 1 AM",
+   "type": "study",
+   "rarity": "starter",
+   "act": 1,
+   "text": "Half tuition. -3 Joy. The quiz times out twice.",
+   "tuition_mult": 0.5,
+   "joy": -3
+  }
+ ],
+ "common": [
+  {
+   "id": "c_doubleback",
+   "name": "Double-Back",
+   "type": "shift",
+   "rarity": "common",
+   "act": 1,
+   "text": "Pay as tier +$60 if you played a shift earlier this week. You are a machine. Machines rust.",
+   "cash": 60,
+   "if": {
+    "played_type_this_week": "shift"
+   },
+   "clutter": "burnout"
+  },
+  {
+   "id": "c_trainee",
+   "name": "Train the New Kid",
+   "type": "shift",
+   "rarity": "common",
+   "act": 1,
+   "text": "Pay as tier, +4 Clout, -2 hours of real work.",
+   "clout": 4,
+   "hours_delta": -2
+  },
+  {
+   "id": "c_inventory",
+   "name": "Inventory Night",
+   "type": "shift",
+   "rarity": "common",
+   "act": 1,
+   "text": "+30% pay. You count 4,000 identical bolts. -3 Joy.",
+   "pay_mult": 1.3,
+   "joy": -3
+  },
+  {
+   "id": "c_holiday",
+   "name": "Holiday Pay",
+   "type": "shift",
+   "rarity": "common",
+   "act": 2,
+   "text": "Double pay, only on a payday week (every 4th). Otherwise, an ordinary shift and a sigh.",
+   "pay_mult": 2.0,
+   "if": {
+    "payday_week": true
+   }
+  },
+  {
+   "id": "c_quiet",
+   "name": "Quiet Shift",
+   "type": "shift",
+   "rarity": "common",
+   "act": 1,
+   "text": "Pay as tier, +2 Joy: nobody came in. You reorganized the pens by mood.",
+   "joy": 2
+  },
+  {
+   "id": "c_clopen",
+   "name": "Clopen",
+   "type": "shift",
+   "rarity": "common",
+   "act": 2,
+   "text": "Close tonight, open tomorrow: +50% pay, 1 Burnout. Free if Burnout is 0.",
+   "pay_mult": 1.5,
+   "burnout_cost": 1
+  },
+  {
+   "id": "c_flip",
+   "name": "Curb Find, Resold",
+   "type": "hustle",
+   "rarity": "common",
+   "act": 1,
+   "text": "2 hours. +$110. Someone threw out a perfectly good lamp.",
+   "hours": 2,
+   "cash": 110
+  },
+  {
+   "id": "c_dogs",
+   "name": "Walk the Neighbor's Dogs",
+   "type": "hustle",
+   "rarity": "common",
+   "act": 1,
+   "text": "3 hours. +$90 and +1 Joy. Biscuit pulls left.",
+   "hours": 3,
+   "cash": 90,
+   "joy": 1
+  },
+  {
+   "id": "c_assembly",
+   "name": "Flat-Pack Assembly",
+   "type": "hustle",
+   "rarity": "common",
+   "act": 1,
+   "text": "4 hours. +$170. One screw is always left over.",
+   "hours": 4,
+   "cash": 170
+  },
+  {
+   "id": "c_survey",
+   "name": "Paid Focus Group",
+   "type": "hustle",
+   "rarity": "common",
+   "act": 1,
+   "text": "2 hours. +$75. You taste nine yogurts and lie about four.",
+   "hours": 2,
+   "cash": 75
+  },
+  {
+   "id": "c_moving",
+   "name": "Moving Day Muscle",
+   "type": "hustle",
+   "rarity": "common",
+   "act": 2,
+   "text": "5 hours. +$260. 1 Burnout unless you played a Rest card this week.",
+   "hours": 5,
+   "cash": 260,
+   "burnout_cost": 1,
+   "if_not": {
+    "played_type_this_week": "rest"
+   }
+  },
+  {
+   "id": "c_rideshare",
+   "name": "Driving Tonight",
+   "type": "hustle",
+   "rarity": "common",
+   "act": 1,
+   "text": "4 hours. $60 + $40 per Clout tier above 1. People tell you things.",
+   "hours": 4,
+   "cash": 140
+  },
+  {
+   "id": "c_tutor",
+   "name": "Tutor a Teenager",
+   "type": "hustle",
+   "rarity": "common",
+   "act": 2,
+   "text": "3 hours. +$150. +2 Credentials (you finally understand fractions).",
+   "hours": 3,
+   "cash": 150,
+   "cred": 2
+  },
+  {
+   "id": "c_lunch",
+   "name": "Lunch You Can't Afford",
+   "type": "network",
+   "rarity": "common",
+   "act": 1,
+   "text": "3 hours, -$40. +8 Clout.",
+   "hours": 3,
+   "cash": -40,
+   "clout": 8
+  },
+  {
+   "id": "c_reply",
+   "name": "The Thoughtful Reply",
+   "type": "network",
+   "rarity": "common",
+   "act": 1,
+   "text": "1 hour. +3 Clout. You read the whole email.",
+   "hours": 1,
+   "clout": 3
+  },
+  {
+   "id": "c_birthday",
+   "name": "Office Birthday Cake",
+   "type": "network",
+   "rarity": "common",
+   "act": 1,
+   "text": "1 hour. +3 Clout, +1 Joy. You sign the card 'Best!'",
+   "hours": 1,
+   "clout": 3,
+   "joy": 1
+  },
+  {
+   "id": "c_linkedup",
+   "name": "Update Your Profile",
+   "type": "network",
+   "rarity": "common",
+   "act": 1,
+   "text": "2 hours. +4 Clout. Next Interview +1.",
+   "hours": 2,
+   "clout": 4,
+   "interview_bonus": 1
+  },
+  {
+   "id": "c_volunteer",
+   "name": "Volunteer Saturday",
+   "type": "network",
+   "rarity": "common",
+   "act": 2,
+   "text": "5 hours. +6 Clout, +3 Joy, +1 Legacy.",
+   "hours": 5,
+   "clout": 6,
+   "joy": 3,
+   "legacy": 1
+  },
+  {
+   "id": "c_gossip",
+   "name": "Breakroom Gossip",
+   "type": "network",
+   "rarity": "common",
+   "act": 1,
+   "text": "1 hour. +5 Clout, -3 Joy. Draw 1.",
+   "hours": 1,
+   "clout": 5,
+   "joy": -3,
+   "draw": 1
+  },
+  {
+   "id": "c_nap",
+   "name": "Sunday Nap",
+   "type": "rest",
+   "rarity": "common",
+   "act": 1,
+   "text": "2 hours. Shred 1. The good kind of nap, where you wake up and it's still Sunday.",
+   "hours": 2,
+   "shred": 1
+  },
+  {
+   "id": "c_park",
+   "name": "Long Walk, No Phone",
+   "type": "rest",
+   "rarity": "common",
+   "act": 1,
+   "text": "3 hours. +3 Joy. You see a dog you'd die for.",
+   "hours": 3,
+   "joy": 3
+  },
+  {
+   "id": "c_cookout",
+   "name": "Backyard Cookout",
+   "type": "rest",
+   "rarity": "common",
+   "act": 1,
+   "text": "4 hours, -$30. +4 Joy. Somebody brings a guitar.",
+   "hours": 4,
+   "cash": -30,
+   "joy": 4
+  },
+  {
+   "id": "c_library",
+   "name": "Library Afternoon",
+   "type": "rest",
+   "rarity": "common",
+   "act": 1,
+   "text": "3 hours. +2 Joy, +2 Credentials. It's quiet in a way the city isn't.",
+   "hours": 3,
+   "joy": 2,
+   "cred": 2
+  },
+  {
+   "id": "c_bath",
+   "name": "Very Long Bath",
+   "type": "rest",
+   "rarity": "common",
+   "act": 1,
+   "text": "2 hours. Shred 1 if you have 2+ clutter; otherwise +2 Joy.",
+   "hours": 2,
+   "shred": 1,
+   "if": {
+    "clutter_in_deck_at_least": 2
+   },
+   "joy": 2
+  },
+  {
+   "id": "c_movie",
+   "name": "Matinee, Alone",
+   "type": "rest",
+   "rarity": "common",
+   "act": 1,
+   "text": "3 hours, -$15. +3 Joy.",
+   "hours": 3,
+   "cash": -15,
+   "joy": 3
+  },
+  {
+   "id": "c_allnighter",
+   "name": "All-Nighter",
+   "type": "reckless",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours: +6 hours this week. 2 Burnout.",
+   "hours": 0,
+   "bonus_hours": 6,
+   "burnout_cost": 2
+  },
+  {
+   "id": "c_raffle",
+   "name": "Office Pool",
+   "type": "reckless",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours, -$20. d6: 6 = +$300.",
+   "hours": 0,
+   "cash": -20,
+   "cash_d6": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    300
+   ]
+  },
+  {
+   "id": "c_creditcard",
+   "name": "Put It on the Card",
+   "type": "reckless",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours: +$250 now; an Overdue Bill clutter in 3 weeks.",
+   "hours": 0,
+   "cash": 250,
+   "delayed_clutter": "overdue_bill"
+  },
+  {
+   "id": "c_yes",
+   "name": "Say Yes to Everything",
+   "type": "reckless",
+   "rarity": "common",
+   "act": 2,
+   "text": "Draw 2. Next week, +1 Burnout.",
+   "hours": 0,
+   "draw": 2,
+   "burnout_cost": 1
+  },
+  {
+   "id": "c_coffee",
+   "name": "Third Coffee",
+   "type": "perk",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. +2 hours this week. Shred nothing; feel everything.",
+   "hours": 0,
+   "bonus_hours": 2
+  },
+  {
+   "id": "c_listmaker",
+   "name": "Make a List",
+   "type": "perk",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. Draw 1. If it's a shift, +$30 on it.",
+   "hours": 0,
+   "draw": 1
+  },
+  {
+   "id": "c_mealprep",
+   "name": "Sunday Meal Prep",
+   "type": "perk",
+   "rarity": "common",
+   "act": 1,
+   "text": "2 hours. No Hangry this week; +$30.",
+   "hours": 2,
+   "cash": 30,
+   "no_hangry": true
+  },
+  {
+   "id": "c_inbox",
+   "name": "Inbox Zero",
+   "type": "perk",
+   "rarity": "common",
+   "act": 1,
+   "text": "1 hour. Shred 1 Overdue Bill or 1 Burnout. The little red number goes away.",
+   "hours": 1,
+   "shred": 1
+  },
+  {
+   "id": "c_boundaries",
+   "name": "Leave at Five",
+   "type": "perk",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. No overtime this week; +2 Joy.",
+   "hours": 0,
+   "joy": 2,
+   "no_overtime": true
+  },
+  {
+   "id": "c_carpool",
+   "name": "Carpool",
+   "type": "perk",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. +2 hours this week; +2 Clout (the driver talks).",
+   "hours": 0,
+   "bonus_hours": 2,
+   "clout": 2
+  },
+  {
+   "id": "c_coupon",
+   "name": "Coupon Wednesday",
+   "type": "perk",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. +$40. You are the person in line now.",
+   "hours": 0,
+   "cash": 40
+  },
+  {
+   "id": "c_secondjob",
+   "name": "Weekend Cashier",
+   "type": "shift",
+   "rarity": "common",
+   "act": 2,
+   "text": "A second shift at Tier 1 pay, any path. 1 Burnout if you also worked overtime.",
+   "tier1_pay": true,
+   "burnout_cost": 1
+  },
+  {
+   "id": "c_mentorhour",
+   "name": "Office Hours",
+   "type": "study",
+   "rarity": "common",
+   "act": 2,
+   "text": "Half hours on the next credential step; +2 Clout.",
+   "hours_mult": 0.5,
+   "clout": 2
+  },
+  {
+   "id": "c_podcast",
+   "name": "Commute Podcast",
+   "type": "study",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours, +2 Credentials. You understand interest rates, briefly.",
+   "hours": 0,
+   "cred": 2
+  }
+ ],
+ "uncommon": [
+  {
+   "id": "u_raise",
+   "name": "Ask for the Raise",
+   "type": "network",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "2 hours. Roll d20 + Clout/10 vs 15: shifts pay +10% for the rest of the game. Fail: -4 Clout.",
+   "hours": 2,
+   "check": {
+    "dc": 15,
+    "stat": "clout"
+   },
+   "on_win": {
+    "pay_mult_perm": 1.1
+   },
+   "on_fail": {
+    "clout": -4
+   }
+  },
+  {
+   "id": "u_sidegig",
+   "name": "A Side Gig That Works",
+   "type": "hustle",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "4 hours, -$100. +$60 passive weekly from now on.",
+   "hours": 4,
+   "cash": -100,
+   "passive_weekly": 60
+  },
+  {
+   "id": "u_secondwind",
+   "name": "Second Wind",
+   "type": "rest",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "3 hours. Shred all Burnout in hand.",
+   "hours": 3,
+   "shred": 1
+  },
+  {
+   "id": "u_recruiter",
+   "name": "Recruiter Calls You",
+   "type": "network",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "1 hour. Your next Interview is automatic if you meet the Credential floor.",
+   "hours": 1,
+   "interview_auto": true
+  },
+  {
+   "id": "u_crunch",
+   "name": "Crunch Week",
+   "type": "reckless",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "+12 hours this week, +$400. 3 Burnout. Your houseplants die.",
+   "hours": 0,
+   "bonus_hours": 12,
+   "cash": 400,
+   "burnout_cost": 3
+  },
+  {
+   "id": "u_vacation",
+   "name": "Use the Vacation Days",
+   "type": "rest",
+   "rarity": "uncommon",
+   "act": 3,
+   "text": "A whole week: no shifts. Shred 2, +7 Joy. You forgot what Tuesday looks like.",
+   "hours": 40,
+   "shred": 2,
+   "joy": 7,
+   "skip_week": true
+  },
+  {
+   "id": "u_side_project",
+   "name": "The Side Project",
+   "type": "study",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "6 hours. +6 Credentials and +2 Joy: you built a thing for no reason.",
+   "hours": 6,
+   "cred": 6,
+   "joy": 2
+  },
+  {
+   "id": "u_bonus",
+   "name": "Quarterly Bonus",
+   "type": "perk",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "0 hours. +$100 per Tier.",
+   "hours": 0,
+   "cash": 300
+  },
+  {
+   "id": "u_rival_coffee",
+   "name": "Coffee With Your Rival",
+   "type": "network",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "2 hours. +6 Clout; peek at a rival's hand.",
+   "hours": 2,
+   "clout": 6,
+   "peek_rival": true
+  },
+  {
+   "id": "u_haggle",
+   "name": "Negotiate the Rent",
+   "type": "perk",
+   "rarity": "uncommon",
+   "act": 3,
+   "text": "1 hour. d20 + Clout/10 vs 14: rent -$100/month for good. Fail: landlord raises it $25.",
+   "hours": 1,
+   "check": {
+    "dc": 14,
+    "stat": "clout"
+   },
+   "on_win": {
+    "rent_delta": -100
+   },
+   "on_fail": {
+    "rent_delta": 25
+   }
+  },
+  {
+   "id": "u_automate",
+   "name": "Automate the Boring Part",
+   "type": "perk",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "3 hours. Each Standard Shift you play pays +$40 from now on.",
+   "hours": 3,
+   "standard_shift_bonus": 40
+  },
+  {
+   "id": "u_mentor",
+   "name": "A Mentor Notices",
+   "type": "network",
+   "rarity": "uncommon",
+   "act": 3,
+   "text": "2 hours. +8 Clout, +4 Credentials.",
+   "hours": 2,
+   "clout": 8,
+   "cred": 4
+  },
+  {
+   "id": "u_index",
+   "name": "Buy the Dip",
+   "type": "reckless",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "0 hours. If the market crashed this week, +$450; otherwise -$100.",
+   "hours": 0,
+   "crash_profit": 450,
+   "cash": -100
+  },
+  {
+   "id": "u_therapy",
+   "name": "A Good Hour",
+   "type": "rest",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "2 hours, -$80. Shred 1, +4 Joy. You say the thing out loud.",
+   "hours": 2,
+   "cash": -80,
+   "shred": 1,
+   "joy": 4
+  },
+  {
+   "id": "u_streamline",
+   "name": "Streamline the Deck",
+   "type": "perk",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "1 hour. Retire 1 card from your deck for good (not clutter).",
+   "hours": 1,
+   "retire": 1
+  },
+  {
+   "id": "u_favor",
+   "name": "Call in a Favor",
+   "type": "perk",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "0 hours. Replay the top half of any card you played this week.",
+   "hours": 0,
+   "replay": 1
+  }
+ ],
+ "rare": [
+  {
+   "id": "r_viral",
+   "name": "Accidentally Viral",
+   "type": "perk",
+   "rarity": "rare",
+   "act": 2,
+   "text": "0 hours. +15 Clout, +$300. The video is you dropping a cake.",
+   "hours": 0,
+   "clout": 15,
+   "cash": 300
+  },
+  {
+   "id": "r_angel",
+   "name": "An Angel Investor",
+   "type": "perk",
+   "rarity": "rare",
+   "act": 3,
+   "text": "4 hours. +$200 passive weekly. They want quarterly calls.",
+   "hours": 4,
+   "passive_weekly": 200
+  },
+  {
+   "id": "r_poach",
+   "name": "The Poach",
+   "type": "network",
+   "rarity": "rare",
+   "act": 3,
+   "text": "2 hours. Skip one Tier now if you meet its Clout floor; a rival loses 6 Clout.",
+   "hours": 2,
+   "tier_jump": 1,
+   "rival_clout": -6
+  },
+  {
+   "id": "r_sabbatical",
+   "name": "Sabbatical",
+   "type": "rest",
+   "rarity": "rare",
+   "act": 3,
+   "text": "A whole week off: shred ALL clutter, +10 Joy, +6 Credentials.",
+   "hours": 40,
+   "shred": 99,
+   "joy": 10,
+   "cred": 6,
+   "skip_week": true
+  },
+  {
+   "id": "r_lottery",
+   "name": "The Ticket That Wins",
+   "type": "reckless",
+   "rarity": "rare",
+   "act": 2,
+   "text": "0 hours, -$5. d20: 20 = +$5,000; 15-19 = +$100; else a funny line.",
+   "hours": 0,
+   "cash": -5,
+   "cash_d20": {
+    "20": 5000,
+    "15": 100
+   }
+  },
+  {
+   "id": "r_upgrade",
+   "name": "Your Own Corner Desk",
+   "type": "perk",
+   "rarity": "rare",
+   "act": 3,
+   "text": "0 hours. Hand size +1 for the rest of the game.",
+   "hours": 0,
+   "hand_size_perm": 1
+  },
+  {
+   "id": "r_restructure",
+   "name": "Restructure Your Life",
+   "type": "perk",
+   "rarity": "rare",
+   "act": 2,
+   "text": "2 hours. Retire up to 3 cards for good. Shred 1.",
+   "hours": 2,
+   "retire": 3,
+   "shred": 1
+  },
+  {
+   "id": "r_offer",
+   "name": "The Offer Letter",
+   "type": "network",
+   "rarity": "rare",
+   "act": 4,
+   "text": "0 hours. Change path, keep your tier. Everyone at the old job acts weird.",
+   "hours": 0,
+   "change_path": true
+  }
+ ],
+ "path": [
+  {
+   "id": "p_corporate_1",
+   "name": "Calendar Jigsaw",
+   "type": "perk",
+   "rarity": "path",
+   "act": 2,
+   "text": "0 hours. +3 hours this week; +2 Clout for the color-coding.",
+   "path": "corporate",
+   "hours": 0,
+   "bonus_hours": 3,
+   "clout": 2
+  },
+  {
+   "id": "p_corporate_2",
+   "name": "Synergy Meeting",
+   "type": "network",
+   "rarity": "path",
+   "act": 2,
+   "text": "2 hours. +7 Clout. -2 Joy. You say 'circle back'.",
+   "path": "corporate",
+   "hours": 2,
+   "clout": 7,
+   "joy": -2
+  },
+  {
+   "id": "p_corporate_3",
+   "name": "Expense the Dinner",
+   "type": "perk",
+   "rarity": "path",
+   "act": 2,
+   "text": "3 hours. +5 Clout; the dinner is free, if you file the form.",
+   "path": "corporate",
+   "hours": 3,
+   "clout": 5,
+   "cash": 40
+  },
+  {
+   "id": "p_corporate_4",
+   "name": "Hostile Takeover",
+   "type": "reckless",
+   "rarity": "path",
+   "act": 2,
+   "text": "0 hours. +$500, +6 Clout, 2 Burnout.",
+   "path": "corporate",
+   "hours": 0,
+   "cash": 500,
+   "clout": 6,
+   "burnout_cost": 2
+  },
+  {
+   "id": "p_tech_1",
+   "name": "Ship It Friday",
+   "type": "reckless",
+   "rarity": "path",
+   "act": 2,
+   "text": "+6 hours, +$200, 2 Burnout. Nothing breaks. (Something breaks.)",
+   "path": "tech",
+   "hours": 0,
+   "bonus_hours": 6,
+   "cash": 200,
+   "burnout_cost": 2
+  },
+  {
+   "id": "p_tech_2",
+   "name": "Open-Source Weekend",
+   "type": "study",
+   "rarity": "path",
+   "act": 2,
+   "text": "5 hours. +6 Credentials, +3 Clout.",
+   "path": "tech",
+   "hours": 5,
+   "cred": 6,
+   "clout": 3
+  },
+  {
+   "id": "p_tech_3",
+   "name": "Remote Day",
+   "type": "perk",
+   "rarity": "path",
+   "act": 2,
+   "text": "0 hours. +3 hours, +1 Joy. Pants optional.",
+   "path": "tech",
+   "hours": 0,
+   "bonus_hours": 3,
+   "joy": 1
+  },
+  {
+   "id": "p_tech_4",
+   "name": "On-Call Pager",
+   "type": "shift",
+   "rarity": "path",
+   "act": 2,
+   "text": "+40% pay, 1 Burnout. It goes off at 3:12 AM.",
+   "path": "tech",
+   "pay_mult": 1.4,
+   "burnout_cost": 1
+  },
+  {
+   "id": "p_trades_1",
+   "name": "Union Hall Coffee",
+   "type": "network",
+   "rarity": "path",
+   "act": 2,
+   "text": "2 hours. +6 Clout, +1 Joy.",
+   "path": "trades",
+   "hours": 2,
+   "clout": 6,
+   "joy": 1
+  },
+  {
+   "id": "p_trades_2",
+   "name": "Fix It Yourself",
+   "type": "perk",
+   "rarity": "path",
+   "act": 2,
+   "text": "2 hours. +$150 and gear flaws ignored this week.",
+   "path": "trades",
+   "hours": 2,
+   "cash": 150,
+   "ignore_flaws": true
+  },
+  {
+   "id": "p_trades_3",
+   "name": "Emergency Call-Out",
+   "type": "shift",
+   "rarity": "path",
+   "act": 2,
+   "text": "+40% pay, 2 more hours. Somebody's basement is a lake.",
+   "path": "trades",
+   "pay_mult": 1.4,
+   "hours_delta": 2
+  },
+  {
+   "id": "p_trades_4",
+   "name": "Teach an Apprentice",
+   "type": "study",
+   "rarity": "path",
+   "act": 2,
+   "text": "4 hours. +5 Credentials, +4 Clout.",
+   "path": "trades",
+   "hours": 4,
+   "cred": 5,
+   "clout": 4
+  },
+  {
+   "id": "p_healthcare_1",
+   "name": "Charting Catch-Up",
+   "type": "study",
+   "rarity": "path",
+   "act": 2,
+   "text": "3 hours. +4 Credentials.",
+   "path": "healthcare",
+   "hours": 3,
+   "cred": 4
+  },
+  {
+   "id": "p_healthcare_2",
+   "name": "Patient Thank-You Card",
+   "type": "perk",
+   "rarity": "path",
+   "act": 2,
+   "text": "0 hours. +4 Joy. You keep it in your locker.",
+   "path": "healthcare",
+   "hours": 0,
+   "joy": 4
+  },
+  {
+   "id": "p_healthcare_3",
+   "name": "Float Pool",
+   "type": "shift",
+   "rarity": "path",
+   "act": 2,
+   "text": "+30% pay, +2 Clout. New ward, new coffee.",
+   "path": "healthcare",
+   "pay_mult": 1.3,
+   "clout": 2
+  },
+  {
+   "id": "p_healthcare_4",
+   "name": "Break Room Debrief",
+   "type": "rest",
+   "rarity": "path",
+   "act": 2,
+   "text": "2 hours. Shred 1, +1 Joy.",
+   "path": "healthcare",
+   "hours": 2,
+   "shred": 1,
+   "joy": 1
+  },
+  {
+   "id": "p_creator_1",
+   "name": "Collab With a Bigger Channel",
+   "type": "network",
+   "rarity": "path",
+   "act": 2,
+   "text": "4 hours, -$50. +10 Clout.",
+   "path": "creator",
+   "hours": 4,
+   "clout": 10,
+   "cash": -50
+  },
+  {
+   "id": "p_creator_2",
+   "name": "Brand Deal",
+   "type": "hustle",
+   "rarity": "path",
+   "act": 2,
+   "text": "3 hours. +$280. -3 Joy: the energy drink tastes like batteries.",
+   "path": "creator",
+   "hours": 3,
+   "cash": 280,
+   "joy": -3
+  },
+  {
+   "id": "p_creator_3",
+   "name": "Comment Section",
+   "type": "reckless",
+   "rarity": "path",
+   "act": 2,
+   "text": "0 hours. +8 Clout, 1 Burnout. Never read it. You read it.",
+   "path": "creator",
+   "hours": 0,
+   "clout": 8,
+   "burnout_cost": 1
+  },
+  {
+   "id": "p_creator_4",
+   "name": "Behind the Scenes",
+   "type": "rest",
+   "rarity": "path",
+   "act": 2,
+   "text": "3 hours. +3 Joy, +3 Clout.",
+   "path": "creator",
+   "hours": 3,
+   "joy": 3,
+   "clout": 3
+  },
+  {
+   "id": "p_finance_1",
+   "name": "Market Open",
+   "type": "perk",
+   "rarity": "path",
+   "act": 2,
+   "text": "0 hours. Peek at next week's market; +$80.",
+   "path": "finance",
+   "hours": 0,
+   "peek_market": 1,
+   "cash": 80
+  },
+  {
+   "id": "p_finance_2",
+   "name": "Client Golf",
+   "type": "network",
+   "rarity": "path",
+   "act": 2,
+   "text": "5 hours, -$60. +9 Clout. You lose on purpose.",
+   "path": "finance",
+   "hours": 5,
+   "clout": 9,
+   "cash": -60
+  },
+  {
+   "id": "p_finance_3",
+   "name": "Hedge",
+   "type": "perk",
+   "rarity": "path",
+   "act": 2,
+   "text": "1 hour. If the market crashes this week, +$250.",
+   "path": "finance",
+   "hours": 1,
+   "crash_profit": 250
+  },
+  {
+   "id": "p_finance_4",
+   "name": "Bonus Season",
+   "type": "shift",
+   "rarity": "path",
+   "act": 2,
+   "text": "+60% pay, -3 Joy.",
+   "path": "finance",
+   "pay_mult": 1.6,
+   "joy": -3
+  },
+  {
+   "id": "p_hospitality_1",
+   "name": "Family Meal",
+   "type": "rest",
+   "rarity": "path",
+   "act": 2,
+   "text": "1 hour. +2 Joy, no Hangry this week.",
+   "path": "hospitality",
+   "hours": 1,
+   "joy": 2,
+   "no_hangry": true
+  },
+  {
+   "id": "p_hospitality_2",
+   "name": "Slammed Saturday",
+   "type": "shift",
+   "rarity": "path",
+   "act": 2,
+   "text": "+50% pay, +$40 tips, 1 Burnout.",
+   "path": "hospitality",
+   "pay_mult": 1.5,
+   "burnout_cost": 1,
+   "cash": 40
+  },
+  {
+   "id": "p_hospitality_3",
+   "name": "Regular's Big Tip",
+   "type": "perk",
+   "rarity": "path",
+   "act": 2,
+   "text": "0 hours. +$120, +1 Joy.",
+   "path": "hospitality",
+   "hours": 0,
+   "cash": 120,
+   "joy": 1
+  },
+  {
+   "id": "p_hospitality_4",
+   "name": "Menu Tasting",
+   "type": "network",
+   "rarity": "path",
+   "act": 2,
+   "text": "3 hours. +7 Clout, +1 Joy.",
+   "path": "hospitality",
+   "hours": 3,
+   "clout": 7,
+   "joy": 1
+  },
+  {
+   "id": "p_entrepreneur_1",
+   "name": "Pitch Night",
+   "type": "network",
+   "rarity": "path",
+   "act": 2,
+   "text": "3 hours. +8 Clout; d6 5-6, someone writes a check.",
+   "path": "entrepreneur",
+   "hours": 3,
+   "clout": 8,
+   "cash_d6": [
+    0,
+    0,
+    0,
+    0,
+    200,
+    600
+   ]
+  },
+  {
+   "id": "p_entrepreneur_2",
+   "name": "Hire Your First Person",
+   "type": "perk",
+   "rarity": "path",
+   "act": 2,
+   "text": "4 hours, -$300. +$90 passive weekly.",
+   "path": "entrepreneur",
+   "hours": 4,
+   "cash": -300,
+   "passive_weekly": 90
+  },
+  {
+   "id": "p_entrepreneur_3",
+   "name": "Pivot",
+   "type": "perk",
+   "rarity": "path",
+   "act": 2,
+   "text": "2 hours. Retire a card; draw 2.",
+   "path": "entrepreneur",
+   "hours": 2,
+   "retire": 1,
+   "draw": 2
+  },
+  {
+   "id": "p_entrepreneur_4",
+   "name": "Ramen Month",
+   "type": "reckless",
+   "rarity": "path",
+   "act": 2,
+   "text": "0 hours. +$200, -6 Joy. Ramen again.",
+   "path": "entrepreneur",
+   "hours": 0,
+   "cash": 200,
+   "joy": -6
+  }
+ ],
+ "clutter_play": {
+  "burnout": {
+   "play": "Push Through: spend 6 hours; shred this card. Or leave it.",
+   "hours": 6
+  },
+  "hangry": {
+   "play": "Grab a Snack: pay $25; shred this card.",
+   "cash": 25
+  },
+  "overdue_bill": {
+   "play": "Pay It: pay $120; shred this card. Late fee +$20 each week it sits in your deck.",
+   "cash": 120
+  },
+  "couch_surfing": {
+   "play": "Call a Friend: 2 hours, -2 Clout; shred this card.",
+   "hours": 2,
+   "clout": -2
+  },
+  "chores": {
+   "play": "Do the Chores: 3 hours; shred this card. +2 Joy (it's satisfying, annoyingly).",
+   "hours": 3,
+   "joy": 2
+  }
+ },
+ "interaction": [
+  {
+   "id": "i_take_credit",
+   "name": "Take the Credit",
+   "type": "rival",
+   "aim": "steal",
+   "rarity": "common",
+   "act": 1,
+   "text": "1 hour. Aim at a rival: they lose 4 Clout, you gain 4. Your name is on the slide now.",
+   "hours": 1,
+   "steal": {
+    "clout": 4
+   }
+  },
+  {
+   "id": "i_client",
+   "name": "Borrow the Stapler. And the Client.",
+   "type": "rival",
+   "aim": "steal",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "2 hours. Aim: take $150 from a rival (or all they have, if less).",
+   "hours": 2,
+   "steal": {
+    "cash": 150
+   }
+  },
+  {
+   "id": "i_pastry",
+   "name": "The Last Pastry",
+   "type": "rival",
+   "aim": "steal",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. Aim: take 2 Joy from a rival. It was a cinnamon one.",
+   "hours": 0,
+   "steal": {
+    "joy": 2
+   }
+  },
+  {
+   "id": "i_regular",
+   "name": "Poach Their Regular",
+   "type": "rival",
+   "aim": "steal",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "2 hours. Aim: for 3 weeks, $40 of the rival's weekly passive income is yours.",
+   "hours": 2,
+   "steal": {
+    "passive_weeks": 3,
+    "passive": 40
+   }
+  },
+  {
+   "id": "i_shift_swap",
+   "name": "The Shift Swap",
+   "type": "rival",
+   "aim": "steal",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. Aim: swap a random card from your hand with a random card from theirs. No takebacks.",
+   "hours": 0,
+   "steal": {
+    "card_swap": 1
+   }
+  },
+  {
+   "id": "i_split",
+   "name": "Split the Check",
+   "type": "rival",
+   "aim": "pay",
+   "rarity": "common",
+   "act": 1,
+   "text": "1 hour. You and a rival each pay $50; you both gain 3 Clout. Very civilised.",
+   "hours": 1,
+   "pay": {
+    "both": 50
+   },
+   "gain": {
+    "clout": 3
+   },
+   "both_gain": true
+  },
+  {
+   "id": "i_referral",
+   "name": "Referral Fee",
+   "type": "rival",
+   "aim": "pay",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. Pay a rival $100; draw 2 cards. They tell everyone you're 'a connector'.",
+   "hours": 0,
+   "pay": {
+    "to_target": 100
+   },
+   "draw": 2
+  },
+  {
+   "id": "i_toll",
+   "name": "Toll Road",
+   "type": "rival",
+   "aim": "pay",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "0 hours. Until your next turn, any rival who lands on one of your deeds pays you double rent.",
+   "hours": 0,
+   "toll_double": true
+  },
+  {
+   "id": "i_group_gift",
+   "name": "Group Gift",
+   "type": "rival",
+   "aim": "pay",
+   "rarity": "common",
+   "act": 2,
+   "text": "1 hour. It's your birthday at work: every rival pays you $30. They sign the card 'Best!'",
+   "hours": 1,
+   "pay": {
+    "from_all": 30
+   }
+  },
+  {
+   "id": "i_hire_kid",
+   "name": "Hire Their Kid as an Intern",
+   "type": "rival",
+   "aim": "pay",
+   "rarity": "uncommon",
+   "act": 3,
+   "text": "2 hours. Pay a rival $200; they owe you a favour: the next card they aim at you fizzles.",
+   "hours": 2,
+   "pay": {
+    "to_target": 200
+   },
+   "shield_from_target": true
+  },
+  {
+   "id": "i_replyall",
+   "name": "Reply-All",
+   "type": "rival",
+   "aim": "sabotage",
+   "rarity": "common",
+   "act": 1,
+   "text": "1 hour. Aim: the rival gains 1 Burnout.",
+   "hours": 1,
+   "sabotage": {
+    "clutter": "burnout",
+    "n": 1
+   }
+  },
+  {
+   "id": "i_459",
+   "name": "The 4:59 Meeting",
+   "type": "rival",
+   "aim": "sabotage",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. Aim: the rival has 4 fewer hours next week. 'Quick sync.'",
+   "hours": 0,
+   "sabotage": {
+    "hours_next_week": -4
+   }
+  },
+  {
+   "id": "i_ticket",
+   "name": "Fake Parking Ticket",
+   "type": "rival",
+   "aim": "sabotage",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "1 hour. Aim: the rival gains an Overdue Bill clutter. It looks very official.",
+   "hours": 1,
+   "sabotage": {
+    "clutter": "overdue_bill",
+    "n": 1
+   }
+  },
+  {
+   "id": "i_monitor",
+   "name": "Unplug Their Monitor",
+   "type": "rival",
+   "aim": "sabotage",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. Aim: the rival discards a random card from their hand.",
+   "hours": 0,
+   "sabotage": {
+    "discard": 1
+   }
+  },
+  {
+   "id": "i_spreadsheet",
+   "name": "Leak the Salary Spreadsheet",
+   "type": "rival",
+   "aim": "sabotage",
+   "rarity": "rare",
+   "act": 3,
+   "text": "1 hour. Every rival loses 5 Clout; you lose 4 Joy. Everyone knows it was you. Nobody can prove it.",
+   "hours": 1,
+   "sabotage": {
+    "all_clout": -5
+   },
+   "self": {
+    "joy": -4
+   }
+  },
+  {
+   "id": "i_review",
+   "name": "Write Their Performance Review",
+   "type": "rival",
+   "aim": "sabotage",
+   "rarity": "rare",
+   "act": 3,
+   "text": "2 hours. Aim: the rival's next Interview Check has -5. You were 'just being honest'.",
+   "hours": 2,
+   "sabotage": {
+    "interview": -5
+   }
+  },
+  {
+   "id": "i_not_today",
+   "name": "Not Today",
+   "type": "rival",
+   "aim": "counter",
+   "rarity": "common",
+   "act": 1,
+   "text": "Reaction, 0 hours: cancel a card aimed at you.",
+   "hours": 0,
+   "counter": "cancel"
+  },
+  {
+   "id": "i_bounce",
+   "name": "Reply-All Back",
+   "type": "rival",
+   "aim": "counter",
+   "rarity": "uncommon",
+   "act": 1,
+   "text": "Reaction, 0 hours: the card aimed at you hits its sender instead.",
+   "hours": 0,
+   "counter": "reverse"
+  },
+  {
+   "id": "i_hr",
+   "name": "HR Was CC'd",
+   "type": "rival",
+   "aim": "counter",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "Reaction, 0 hours: cancel it, and the sender loses 4 Clout.",
+   "hours": 0,
+   "counter": "cancel_punish",
+   "punish": {
+    "clout": -4
+   }
+  },
+  {
+   "id": "i_ooo",
+   "name": "Out of Office",
+   "type": "rival",
+   "aim": "counter",
+   "rarity": "rare",
+   "act": 2,
+   "text": "Reaction, 0 hours: nothing can be aimed at you until your next turn. The auto-reply is smug.",
+   "hours": 0,
+   "counter": "immune"
+  },
+  {
+   "id": "i_con",
+   "name": "Run a Con",
+   "type": "rival",
+   "aim": "steal",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "2 hours. Aim: sell a rival a 'sure thing' for $120. d6: 1-2 they see through it (you lose 4 Clout and they gain 4); 3-6 they pay you. Quill would be proud.",
+   "hours": 2,
+   "steal": {
+    "cash": 120
+   },
+   "risk_d6": {
+    "fail": "1-2",
+    "on_fail": {
+     "clout": -4
+    }
+   }
+  }
+ ],
+ "movement": [
+  {
+   "id": "m_cab",
+   "name": "Hail a Cab",
+   "type": "move",
+   "rarity": "common",
+   "act": 1,
+   "text": "Instead of your spin: move to any space in your current district. -$25. The driver has opinions about the mayor.",
+   "move": {
+    "to": "any_in_district"
+   },
+   "cash": -25
+  },
+  {
+   "id": "m_bus",
+   "name": "Express Bus",
+   "type": "move",
+   "rarity": "common",
+   "act": 1,
+   "text": "Instead of your spin: move to the next Payday / Hustle space. Someone is eating an entire rotisserie chicken.",
+   "move": {
+    "to": "next_payday"
+   }
+  },
+  {
+   "id": "m_longway",
+   "name": "Take the Long Way",
+   "type": "move",
+   "rarity": "common",
+   "act": 1,
+   "text": "Instead of your spin: move 1, 2 or 3 (your choice). +2 Joy. You find a bakery.",
+   "move": {
+    "choose": [
+     1,
+     2,
+     3
+    ]
+   },
+   "joy": 2
+  },
+  {
+   "id": "m_stayin",
+   "name": "Stay In",
+   "type": "move",
+   "rarity": "common",
+   "act": 1,
+   "text": "Don't move this week; you skip the space's effect. +2 Joy, shred 1. Soup.",
+   "move": {
+    "stay": true
+   },
+   "joy": 2,
+   "shred": 1
+  },
+  {
+   "id": "m_alley",
+   "name": "Shortcut Through the Alley",
+   "type": "move",
+   "rarity": "uncommon",
+   "act": 1,
+   "text": "Take a shortcut from up to 2 spaces before it, and it can't fail. Smells like the 90s.",
+   "move": {
+    "shortcut_reach": 2,
+    "no_fail": true
+   }
+  },
+  {
+   "id": "m_rideshare_any",
+   "name": "Surge-Priced Rideshare",
+   "type": "move",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "Instead of your spin: move to ANY space. -$60, 1 hour. 4.9 stars; you are not sure why.",
+   "move": {
+    "to": "any"
+   },
+   "cash": -60,
+   "hours": 1
+  },
+  {
+   "id": "m_swap",
+   "name": "Swap Desks",
+   "type": "move",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "Aim: switch board positions with a rival (both of you resolve your new space). They come back from lunch and you're in their chair.",
+   "aim": "move",
+   "move": {
+    "swap_with_rival": true
+   }
+  },
+  {
+   "id": "m_wrongstop",
+   "name": "Wrong Stop",
+   "type": "move",
+   "rarity": "common",
+   "act": 1,
+   "text": "Aim: a rival moves back 3 spaces and resolves that space. You told them it was 'the next one'.",
+   "aim": "move",
+   "move": {
+    "rival_back": 3
+   }
+  },
+  {
+   "id": "m_follow",
+   "name": "Follow the Salesman",
+   "type": "move",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "Instead of your spin: move to the Salesman's space and deal with him first.",
+   "move": {
+    "to": "salesman"
+   }
+  },
+  {
+   "id": "m_gridlock",
+   "name": "Report a Pothole",
+   "type": "move",
+   "rarity": "common",
+   "act": 2,
+   "text": "Aim: move the Gridlock or the Permit Office trap onto a rival's next space this week. Civic duty.",
+   "aim": "move",
+   "move": {
+    "plant_trap": true
+   }
+  }
+ ],
+ "salesman": {
+  "name": "Barnaby Quill, Purveyor",
+  "look": "A good coat, a better hat, a suitcase that is bigger inside than it should be (it isn't; he's just very good at packing).",
+  "token": "A wandering token. Starts on The Boardwalk (27). Every week, after everyone moves, he moves 1d6 forward. Anyone who ENDS their move on his space or one space either side may deal with him, once that week.",
+  "deals": [
+   {
+    "id": "sm_genuine",
+    "name": "The Genuine Article",
+    "text": "Buy a face-up rare card from his suitcase (reveal 2, pick 1) for $300 x your Act.",
+    "price": "300*act"
+   },
+   {
+    "id": "sm_toogood",
+    "name": "Too Good to Be True",
+    "text": "Pay $120 for a sealed card. d6: 1-3 it's a Knock-Off (a clutter card: 'Counterfeit Watch, Loudly Ticking'), 4-5 an uncommon, 6 a rare. He insists it's a rare every time.",
+    "price": 120,
+    "odds": {
+     "knockoff": "1-3",
+     "uncommon": "4-5",
+     "rare": "6"
+    }
+   },
+   {
+    "id": "sm_tradein",
+    "name": "Trade-In",
+    "text": "Give him any card from your hand; get a random uncommon. He looks at your card like it's a dead fish, and takes it anyway.",
+    "price": 0
+   },
+   {
+    "id": "sm_buyback",
+    "name": "He Buys",
+    "text": "Sell him a card from your hand for $40 x its rarity (common 1, uncommon 2, rare 4). Retires it from your deck.",
+    "price": "-40*rarity"
+   },
+   {
+    "id": "sm_tip",
+    "name": "A Tip, Free",
+    "text": "Once per game per player, he tells you something true: where a rival is heading, or next week's market. He never says why."
+   }
+  ],
+  "knockoff_clutter": {
+   "id": "knockoff",
+   "name": "Counterfeit Watch, Loudly Ticking",
+   "play": "Sell It Back to Someone: 1 hour; shred it and gain $20 (if a rival is on your space, they take it instead and you gain $40)."
+  },
+  "why": "He gives money a late-game use, puts a surprise in every week (where is he?), makes movement cards worth taking (to reach him), and the con is the city's joke on you."
+ },
+ "tuning_v02": {
+  "hand": "Draw 7 each week; play whatever fits in 40 hours (48 with overtime, 1 Burnout per 2 overtime hours). The hours are the limit, not the card count.",
+  "starter_gambles": "Double Down and Margin Gamble pay two-thirds of before ($320 and $240).",
+  "costs_grow": "Food rises 25% per tier above 1; monthly bills rise $75 per tier above 1 (lifestyle creep: the nicer job comes with nicer obligations).",
+  "money_target": "The Bankroll meter counts $130 of net worth per point (was $100): 100 Bankroll = $13,000.",
+  "win_gates": {
+   "polymath": {
+    "min_bankroll": 85
+   },
+   "corner_office": {
+    "max_week": 23
+   }
+  },
+  "card_nerf": "Emergency Call-Out (Trades): +40% pay (was +75%). This one card was why Tanner won 49-60%.",
+  "packs": [
+   "Packs queue: one opens per week, so a promotion never swallows a Payday Pack.",
+   "No duplicate cards in a pack.",
+   "At most one rival card and one movement card per pack.",
+   "The first Act-end pack (week 6) always holds one counter card."
+  ],
+  "ticker": "Every aimed card prints a Ticker line with what it cost the target ('Tanner lost: Weekend Flip.').",
+  "proposed_not_measured": {
+   "credential_floors": "Raise Tier floors about 1.5x (15/30/50/70/90 -> 20/45/75/100/120 credentials, or keep and let one study count per two weeks): with 7-card hands a human reaches Producer by week 5."
+  },
+  "measured_500_seasons": {
+   "rivals": {
+    "Tanner": 38.2,
+    "Sloane": 26.6,
+    "Devon": 32.8
+   },
+   "no_winner": "2.4% (base 9.2%)",
+   "median_win_week": 21,
+   "win_conditions": {
+    "Four-Meter": 32.4,
+    "Early Retirement": 3.7,
+    "Corner Office": 8.0,
+    "Polymath": 30.1,
+    "Market Singularity": 25.8
+   },
+   "bankruptcies": "48 (base 22; untuned system 65)",
+   "hand_real_choices_wk12_24": [
+    5.9,
+    6.07
+   ],
+   "hand_clutter_wk6_12_24": [
+    1.5,
+    1.06,
+    0.79
+   ]
+  },
+  "still_open_for_coro": [
+   "Early Retirement fell to 4%: it needs the Loft and $1,000 liquid; the cost growth bites it. Lower min_liquid_after_loft or the Loft buyout.",
+   "No-winner is 2.4%: the bots finish nearly every game. Fine for a single-player game against bots; raise the four-meter gate if you want ~9%.",
+   "Bankruptcies twice base: a grace week before bankruptcy."
+  ]
+ }
+}

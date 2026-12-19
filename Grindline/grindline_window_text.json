@@ -1,0 +1,405 @@
+{
+  "_about": "GRINDLINE 0.6.1 formatted in-game window text (P0_GEM-57, Archimedes (Antigravity, Claude), 2026-12-18). Keyed by exact game IDs/names for Lift (GEM-55) and Anvil (GEM-56). Style: GRL_0.6.1_text-style-guide_ARCHIMEDES_v1.md. No exclamation marks; bold numbers/names; green gains, red losses, grey muted.",
+  "shops": {
+    "Corner Bodega": {
+      "title": "Corner Bodega",
+      "quirk_caption": "Open always. The orange cat sleeps on one special each week.",
+      "action_button": "Pet the Cat · 1 Rest card · +2 Joy",
+      "action_button_free": "Pet the Cat · Free · +2 Joy",
+      "action_disabled": "Need a Rest card in hand",
+      "cat_blocked_note": "The cat is asleep on this shelf. Pet the cat first."
+    },
+    "Pawn & Refurb": {
+      "title": "Pawn & Refurb",
+      "quirk_caption": "Second-hand everything. Haggle once per visit (d20 + Clout/10 vs 14).",
+      "action_button": "Haggle · Free · 25% off on 14+",
+      "action_disabled": "Already haggled this visit",
+      "haggle_fail_note": "Miss by 5+: prices rise 10% and the Ticker hears about it."
+    },
+    "Auto & Tech": {
+      "title": "Auto & Tech",
+      "quirk_caption": "Batteries, warranties, and a clerk who sighs if you skip coverage.",
+      "action_button": "Add Warranty · +20% · no bargain fizzle",
+      "action_disabled": "No eligible item selected"
+    },
+    "The Boardwalk": {
+      "title": "The Boardwalk",
+      "quirk_caption": "Gulls, fries, and a d12 Prize Wheel once per visit.",
+      "action_button": "Spin Prize Wheel · $10 · d12 prize",
+      "action_disabled": "Already spun this visit"
+    },
+    "ui": {
+      "sections": [
+        "TODAY'S SPECIALS",
+        "SHOP ACTION",
+        "EXIT"
+      ],
+      "buy_button": "Buy {name} · ${price} · {effect_short}",
+      "bargain_button": "Bargain {name} · ${price} · 1-in-6 flaw",
+      "upgrade_button": "Upgrade {name} · ${price} · Level 2",
+      "leave_button": "Leave Shop",
+      "disabled_cash": "Need ${shortfall} more",
+      "disabled_owned": "Already owned"
+    }
+  },
+  "events": {
+    "ev_car": {
+      "title": "Check-Engine Symphony",
+      "caption": "Every dashboard light came on at once. The mechanic smiled.",
+      "effect_line": "-$300 (covered if insured by FinePrint Mutual).",
+      "button_label": "Pay Mechanic · -$300"
+    },
+    "ev_dental": {
+      "title": "Surprise Dental Crown",
+      "caption": "The dentist said 'hmm'. Nothing cheap follows a dentist's 'hmm'.",
+      "effect_line": "-$400 (covered if insured by FinePrint Mutual).",
+      "button_label": "Pay Dentist · -$400"
+    },
+    "ev_strike": {
+      "title": "Crosstown Transit Strike",
+      "caption": "The trains paused, and Crosstown remembered it owns legs.",
+      "effect_line": "-4h this week; BECO +15%.",
+      "button_label": "Start Walking · -4h"
+    },
+    "ev_boiler": {
+      "title": "Building Boiler Burst",
+      "caption": "Southside radiators went cold and the landlord went quiet.",
+      "effect_line": "-4h and -4 Joy (covered if insured).",
+      "button_label": "Layer Up · -4h, -4 Joy"
+    },
+    "ev_flu": {
+      "title": "Flu Wave at the Office",
+      "caption": "Started with the supervisor who 'never gets sick'.",
+      "effect_line": "-6h this week; MDLP +25%.",
+      "button_label": "Call In Sick · -6h"
+    },
+    "ev_windfall": {
+      "title": "Algorithmic Windfall",
+      "caption": "A trading script sneezed, and cash landed in your account.",
+      "effect_line": "Gain $80 x your commute roll.",
+      "button_label": "Pocket It · +$80 x roll"
+    },
+    "ev_tax": {
+      "title": "Tax Refund Day",
+      "caption": "For one bright afternoon, the city owes you money.",
+      "effect_line": "+$200 plus +$100 per Legacy point.",
+      "button_label": "Deposit Check · +$200+"
+    },
+    "ev_gala": {
+      "title": "Midtown Networking Gala",
+      "caption": "Three hundred business cards, two real talks, one tiny sandwich.",
+      "effect_line": "+6 Clout and +1 Legacy.",
+      "button_label": "Work the Room · +6 Clout"
+    },
+    "ev_inherit": {
+      "title": "Surprise Inheritance",
+      "caption": "Cousin Ferdy saved all along. Mind the small print.",
+      "effect_line": "+$550 and +1 Legacy.",
+      "button_label": "Accept Estate · +$550"
+    },
+    "ev_claims": {
+      "title": "Small Claims Court",
+      "caption": "Marble floors, long corridors, and a rival across the aisle.",
+      "effect_line": "$350 rival dispute stake.",
+      "button_label": "Face the Bench · $350 stake"
+    },
+    "ev_hr": {
+      "title": "Reply-All HR Mediation",
+      "caption": "Somebody copied the whole floor. HR brought extra tissues.",
+      "effect_line": "-8 Clout rival hit.",
+      "button_label": "Attend Mediation · -8 Clout"
+    },
+    "ev_mom": {
+      "title": "Mom Needs Help Moving",
+      "caption": "Three flights of stairs and boxes labeled 'Misc. Important'.",
+      "effect_line": "Move to Walk-Up Apts; -4h, +8 Joy, +1 Legacy.",
+      "button_label": "Grab a Box · -4h, +8 Joy"
+    },
+    "ev_retreat": {
+      "title": "Mandatory Off-Site Retreat",
+      "caption": "Trust falls by the water and lanyards in the sea breeze.",
+      "effect_line": "Move to The Boardwalk; -6h, +6 Clout, +5 Joy.",
+      "button_label": "Board the Bus · -6h, +6 Clout"
+    },
+    "ev_train": {
+      "title": "Wrong Train",
+      "caption": "You looked up from your phone fourteen stops past your exit.",
+      "effect_line": "Move 14 spaces around the ring; -4h.",
+      "button_label": "Ride It Out · -4h"
+    },
+    "ev_markdown": {
+      "title": "Midnight Markdown Weekend",
+      "caption": "Every shop puts out extra specials until dawn. Wear fast shoes.",
+      "effect_line": "All shops show 4 specials at 25% off.",
+      "button_label": "Hit the Shops · 25% off"
+    }
+  },
+  "dilemmas": {
+    "dl_promotion_move": {
+      "title": "The Harborline Promotion",
+      "story": "The job is yours in Harborline, forty minutes further from home.",
+      "options": [
+        {
+          "label": "Take It",
+          "button_label": "Take It · +1 Tier, +6 Clout, -2h/wk"
+        },
+        {
+          "label": "Stay",
+          "button_label": "Stay · +4 Joy, -4 Clout"
+        }
+      ]
+    },
+    "dl_cosign": {
+      "title": "Marcus Needs a Co-Signer",
+      "story": "His startup needs a loan, and the bank wants your name under his.",
+      "options": [
+        {
+          "label": "Sign",
+          "button_label": "Sign · Marcus +3, Act 3 risk"
+        },
+        {
+          "label": "Say no, kindly",
+          "button_label": "Say No · Marcus -1, no debt risk"
+        }
+      ]
+    },
+    "dl_rival_drowning": {
+      "title": "Your Rival Is Drowning",
+      "story": "A rival's deed is half price this week. You know why they need cash.",
+      "options": [
+        {
+          "label": "Buy it",
+          "button_label": "Buy Deed · Half price, -4 Joy"
+        },
+        {
+          "label": "Lend them the money",
+          "button_label": "Lend Cash · -$800, +6 Joy, +1 Legacy"
+        },
+        {
+          "label": "Stay out of it",
+          "button_label": "Stay Out · No change"
+        }
+      ]
+    },
+    "dl_overtime_recital": {
+      "title": "Overtime, Thursday Night",
+      "story": "Double pay Thursday 6 to midnight. Robin's recital starts at 6.",
+      "options": [
+        {
+          "label": "Take the shift",
+          "button_label": "Take Shift · +$340, +1 Burnout"
+        },
+        {
+          "label": "Go to the recital",
+          "button_label": "Go to Recital · Keep Promise, -2 Clout"
+        }
+      ]
+    },
+    "dl_mom_fall": {
+      "title": "Mom Had a Fall",
+      "story": "She is fine, mostly. She needs someone around for two weeks.",
+      "options": [
+        {
+          "label": "Move her in with you",
+          "button_label": "Move Her In · -4h/wk (2w), +4 Joy"
+        },
+        {
+          "label": "Pay for a nurse",
+          "button_label": "Hire Nurse · -$1,200, Mom +1"
+        },
+        {
+          "label": "Your sibling can handle it",
+          "button_label": "Call Sibling · Free, Mom -2"
+        }
+      ]
+    },
+    "dl_layoff_list": {
+      "title": "The List",
+      "story": "Your manager wants your team ranked for layoffs. Your name stays off.",
+      "options": [
+        {
+          "label": "Rank them",
+          "button_label": "Rank Team · +6 Clout, -8 Joy"
+        },
+        {
+          "label": "Refuse",
+          "button_label": "Refuse · -6 Clout, -2 Interview"
+        },
+        {
+          "label": "Put yourself on it",
+          "button_label": "Take Package · +$2,400, +4 Joy"
+        }
+      ]
+    },
+    "dl_dream_or_rent": {
+      "title": "The Dream or the Rent",
+      "story": "Your Ambition savings match this month's rent hike to the dollar.",
+      "options": [
+        {
+          "label": "Pay the rent",
+          "button_label": "Pay Rent · -$600, keep home"
+        },
+        {
+          "label": "Move somewhere cheaper",
+          "button_label": "Downgrade Home · -6 Joy, +2h commute"
+        },
+        {
+          "label": "Spend it on the dream",
+          "button_label": "Fund Dream · -$600, +$600 debt, +1 Step"
+        }
+      ]
+    },
+    "dl_credit": {
+      "title": "Whose Idea Was It",
+      "story": "The boss loves the plan and thinks it is yours. A coworker built it.",
+      "options": [
+        {
+          "label": "Take the credit",
+          "button_label": "Take Credit · +8 Clout, -3 Joy"
+        },
+        {
+          "label": "Correct the boss",
+          "button_label": "Credit Coworker · +2 Clout, +4 Joy"
+        }
+      ]
+    },
+    "dl_sam_job": {
+      "title": "Sam's Offer Out of Town",
+      "story": "Sam landed a great job, three hours north of Crosstown.",
+      "options": [
+        {
+          "label": "Tell Sam to take it; you'll make it work",
+          "button_label": "Long Distance · Sam +2, -3h/wk"
+        },
+        {
+          "label": "Ask Sam to stay",
+          "button_label": "Ask to Stay · Sam -1, keep hours"
+        },
+        {
+          "label": "Go with Sam",
+          "button_label": "Go With Sam · +10 Joy, Tier 2 restart"
+        }
+      ]
+    },
+    "dl_honest_reference": {
+      "title": "The Reference",
+      "story": "A friend's kid needs a reference. They were not great at the job.",
+      "options": [
+        {
+          "label": "Write a glowing one",
+          "button_label": "Write Glowing · Friend +1, -3 Clout"
+        },
+        {
+          "label": "Write an honest one",
+          "button_label": "Write Honest · Friend -1, +2 Clout"
+        }
+      ]
+    },
+    "dl_found_wallet": {
+      "title": "The Wallet on the Train",
+      "story": "$400 cash, a driver's license, and a photo of three kids.",
+      "options": [
+        {
+          "label": "Return it",
+          "button_label": "Return It · +5 Joy, +1 Legacy"
+        },
+        {
+          "label": "Keep the cash, mail the license",
+          "button_label": "Keep Cash · +$400, -5 Joy"
+        }
+      ]
+    },
+    "dl_last_shift": {
+      "title": "One More Year",
+      "story": "HR offers a retention bonus to stay. Your dream is one step away.",
+      "options": [
+        {
+          "label": "Stay one more year",
+          "button_label": "Stay a Year · +$3,000, lock dream"
+        },
+        {
+          "label": "Walk out and finish the dream",
+          "button_label": "Walk Out · Finish dream, +15 Joy"
+        }
+      ]
+    }
+  },
+  "end_of_week": {
+    "title": "Week {week} Closed",
+    "sections": [
+      "ROZ'S LINE",
+      "THIS WEEK'S NUMBERS",
+      "NEXT"
+    ],
+    "cash_row": "Cash {cash} ({delta})",
+    "rent_due_row": "Rent paid: -{rent}",
+    "hours_row": "Hours spent: {spent} / {max}h",
+    "continue_button": "Start Week {next_week}",
+    "stat_sheet_button": "Stat Sheet",
+    "finish_season_button": "Read Final Herald"
+  },
+  "help": {
+    "title": "How Crosstown Works",
+    "sections": [
+      {
+        "heading": "YOUR WEEK",
+        "lines": [
+          "Roll your commute die (or enter your own) and walk the ring.",
+          "Click any card to inspect it, then press Play Card to use it.",
+          "Spend up to 40h free (+8h overtime adds Burnout)."
+        ]
+      },
+      {
+        "heading": "HOW TO WIN",
+        "lines": [
+          "Hit all 4 meters (100), retire early, take the Corner Office,",
+          "earn 3 credentials as a Polymath, or ride a Market Singularity.",
+          "Keep your Promises: your ending reads your life, not just cash."
+        ]
+      },
+      {
+        "heading": "SHORTCUTS & OPTIONS",
+        "lines": [
+          "Enter: play selected card or confirm. Space: roll or skip rival.",
+          "Tab: toggle stat sheet. Esc: close panel.",
+          "--no-news: play without the weekly Crosstown Herald."
+        ]
+      }
+    ],
+    "close_button": "Back to Crosstown"
+  },
+  "rival_turn_captions": {
+    "banner_title": "{name}'s Turn",
+    "skip_button": "Skip",
+    "speed_modes": [
+      "1x",
+      "2x",
+      "Instant"
+    ],
+    "templates": {
+      "move": "{name} rolled {roll} and walked to {space}.",
+      "shortcut": "{name} cut across Crosstown Station to {space}.",
+      "card_played": "{name} played {card} ({effect_short}).",
+      "shop_buy": "{name} bought {item} (-${price}).",
+      "stock_buy": "{name} bought {qty} {ticker} (-${total}).",
+      "stock_sell": "{name} sold {qty} {ticker} (+${total}).",
+      "news_effect": "{name} felt the Herald: {effect_short}.",
+      "promoted": "{name} promoted to Tier {tier}: {job}.",
+      "bankrupt": "{name} went broke and landed on a friend's sofa.",
+      "quiet_week": "{name} kept their head down this week."
+    }
+  },
+  "stat_sheet": {
+    "title": "{name} · Tier {tier} {job}",
+    "sections": [
+      "METERS",
+      "GEAR & HOLDINGS",
+      "LAST 3 PLAYS"
+    ],
+    "hand_count": "{count} cards in hand",
+    "no_items": "No gear or stocks yet.",
+    "no_plays": "No plays recorded yet.",
+    "news_none": "No active Herald effect.",
+    "close_button": "Close"
+  }
+}

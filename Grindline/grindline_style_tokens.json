@@ -1,0 +1,925 @@
+{
+  "meta": {
+    "game": "GRINDLINE",
+    "spec_version": "2.8.0",
+    "milestone": "M12 (P0 GEM-15 + P1 GEM-07) \u2014 Framed Kawaii Card Tray, Big Card Inspector, Procedural Kawaii Cards, & Full QOL Suite",
+    "quality_bar": "QL-01+ (Sculpted 3D Kawaii Tabletop Miniatures on Coaster Plinths + Painted Board Mat + 2D Cutout Standees)",
+    "template_base": "NinthLamp3D_frame (Ursina + kit_light.SHADER + kit/ GLBs)",
+    "board_topology": "Continuous Figure-Eight (Lazy-8) Road \u2014 28 Spaces (0..27 in engine spiral order, zero rule changes)",
+    "crossing_hub": {
+      "name": "Crosstown Station & Clock Tower",
+      "xyz": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "overpass_y": 0.67
+    }
+  },
+  "palette": {
+    "table_walnut": "#181310",
+    "road_asphalt": "#232832",
+    "road_curb_stone": "#94A3B8",
+    "metro_brass": "#C9A24D",
+    "metro_brass_bright": "#E5C16C",
+    "harbor_water": "#133B5C",
+    "northgate_park_grass": "#234E3A",
+    "districts": {
+      "Southside": {
+        "primary": "#D96B27",
+        "trim": "#F29F58",
+        "scenery": "Brick walk-ups, fire escapes, laundry lines, warm bodega awnings"
+      },
+      "Northgate": {
+        "primary": "#3B6E8C",
+        "trim": "#6CA6C8",
+        "scenery": "Campus wrought-iron gates, green quad park, elm trees, stone clinic"
+      },
+      "Midtown": {
+        "primary": "#7A8B99",
+        "trim": "#B8C7D4",
+        "scenery": "Elevated skyline terrace (y=+0.90), steel-glass towers, exchange ticker"
+      },
+      "Harborline": {
+        "primary": "#D4A024",
+        "trim": "#F5CB5C",
+        "scenery": "Shimmering bay water, timber boardwalk, prize wheel arch, penthouse lofts"
+      }
+    },
+    "rivals": {
+      "You": "#38BDF8",
+      "Tanner Vance": "#F43F5E",
+      "Sloane Mercer": "#A855F7",
+      "Devon Cho": "#10B981"
+    },
+    "sky_dusk": "#161B28",
+    "midtown_curb_dark": "#3E4756",
+    "clinic_teal_emblem": "#0D9488",
+    "rival_ring_outline": "#FFFFFF"
+  },
+  "camera_rig_m4": {
+    "follow_close_default": {
+      "mode": "follow_active_standee",
+      "dist": 11.4,
+      "tilt_deg": 38.0,
+      "lead_along_road": 0.85,
+      "smooth_lerp": 6.0,
+      "desc": "Default close-up view behind/beside active standee, gliding along the Lazy-8 road",
+      "fov_deg": 46.0
+    },
+    "miniature_overview": {
+      "mode": "table_miniature",
+      "pivot_xyz": [
+        0.0,
+        0.25,
+        -0.35
+      ],
+      "dist": 58.0,
+      "tilt_deg": 60.0,
+      "toggle_keys": [
+        "m",
+        "tab"
+      ],
+      "snap_active_key": "home",
+      "zoom_controls": [
+        "scroll up",
+        "scroll down",
+        "+",
+        "-",
+        "=",
+        "_"
+      ],
+      "desc": "Whole Lazy-8 Crosstown model visible as a tabletop miniature for reading standings",
+      "fov_deg": 46.0,
+      "auto_fold_ticker": true,
+      "standee_beacons": {
+        "enabled_above_dist": 30.0,
+        "pin_height_y": 3.1,
+        "nameplate_height_y": 3.92,
+        "white_rim_sphere": true,
+        "frame_zero_guaranteed": true,
+        "pin_billboard_quad_scale": 1.12,
+        "nameplate_scale": [
+          1.72,
+          0.42
+        ]
+      }
+    },
+    "corner_minimap": {
+      "anchor": "bottom_right_above_dock",
+      "shape": "lazy_8_infinity_curve",
+      "shows": [
+        "4 rival colored dots",
+        "Vance gold diamond",
+        "Crosstown Station center cross"
+      ]
+    }
+  },
+  "lazy8_track": {
+    "formula_note": "x = -18.0 * sin(u), z = -9.0 * sin(2u), arc-length equalized across West Grind Loop (0..13) and East Spire Loop (14..27) with Crosstown Station Plaza & Viaduct Overpass at (0,0)",
+    "road_width": 1.35,
+    "curb_width": 0.14,
+    "lamp_post_interval_spaces": 2,
+    "spaces": [
+      {
+        "idx": 0,
+        "district": "Southside",
+        "name": "Walk-Up Apts",
+        "kind": "building",
+        "deed": "d_ss_1",
+        "prop": "Brick Walk-Up & Laundry Line",
+        "u_rad": 0.4398,
+        "x": -7.664,
+        "y": 0.085,
+        "z": -6.935,
+        "building_xyz": [
+          -6.599,
+          0.085,
+          -8.447
+        ],
+        "heading_deg": -125.2,
+        "loop": "west_grind_loop"
+      },
+      {
+        "idx": 1,
+        "district": "Southside",
+        "name": "Life Crossroads",
+        "kind": "crossroads",
+        "prop": "Canal St. Crosswalk & Bus Shelter",
+        "u_rad": 0.5843,
+        "x": -9.93,
+        "y": 0.054,
+        "z": -8.282,
+        "building_xyz": [
+          -9.144,
+          0.054,
+          -9.957
+        ],
+        "heading_deg": -115.1,
+        "loop": "west_grind_loop"
+      },
+      {
+        "idx": 2,
+        "district": "Southside",
+        "name": "QuickCup Coffee",
+        "kind": "building",
+        "deed": "d_ss_2",
+        "prop": "Neon Coffee Corner & Steam Sign",
+        "u_rad": 0.7634,
+        "x": -12.445,
+        "y": 0.05,
+        "z": -8.991,
+        "building_xyz": [
+          -12.333,
+          0.05,
+          -10.838
+        ],
+        "heading_deg": -93.5,
+        "loop": "west_grind_loop"
+      },
+      {
+        "idx": 3,
+        "district": "Southside",
+        "name": "Gridlock Zone",
+        "kind": "sticky_trap",
+        "prop": "Traffic Cones & Sawhorse Barrier",
+        "u_rad": 0.9786,
+        "x": -14.935,
+        "y": 0.05,
+        "z": -8.336,
+        "building_xyz": [
+          -15.97,
+          0.05,
+          -9.87
+        ],
+        "heading_deg": -56.0,
+        "loop": "west_grind_loop"
+      },
+      {
+        "idx": 4,
+        "district": "Southside",
+        "name": "Pawn & Refurb",
+        "kind": "shop",
+        "prop": "Three-Ball Awning & Neon \u25d0 Sign",
+        "u_rad": 1.1797,
+        "x": -16.641,
+        "y": 0.05,
+        "z": -6.344,
+        "building_xyz": [
+          -18.27,
+          0.05,
+          -7.22
+        ],
+        "heading_deg": -28.3,
+        "loop": "west_grind_loop"
+      },
+      {
+        "idx": 5,
+        "district": "Southside",
+        "name": "Payday / Hustle",
+        "kind": "payday",
+        "shortcut_to": 21,
+        "prop": "Check-Cashing Kiosk & Alley Arch",
+        "u_rad": 1.3477,
+        "x": -17.554,
+        "y": 0.05,
+        "z": -3.883,
+        "building_xyz": [
+          -19.351,
+          0.05,
+          -4.324
+        ],
+        "heading_deg": -13.8,
+        "loop": "west_grind_loop"
+      },
+      {
+        "idx": 6,
+        "district": "Southside",
+        "name": "Corner Bodega",
+        "kind": "shop",
+        "deed": "d_ss_3",
+        "prop": "Striped Awning & Sleeping Cat Crate",
+        "u_rad": 1.4985,
+        "x": -17.953,
+        "y": 0.053,
+        "z": -1.296,
+        "building_xyz": [
+          -19.798,
+          0.053,
+          -1.431
+        ],
+        "heading_deg": -4.2,
+        "loop": "west_grind_loop"
+      },
+      {
+        "idx": 7,
+        "district": "Northgate",
+        "name": "Northgate Campus",
+        "kind": "building",
+        "shortcut_to": 14,
+        "prop": "Wrought-Iron Campus Gate & Quad",
+        "u_rad": 1.6446,
+        "x": -17.951,
+        "y": 0.063,
+        "z": 1.324,
+        "building_xyz": [
+          -19.796,
+          0.063,
+          1.462
+        ],
+        "heading_deg": 4.3,
+        "loop": "west_grind_loop"
+      },
+      {
+        "idx": 8,
+        "district": "Northgate",
+        "name": "Family Milestone",
+        "kind": "family",
+        "prop": "Park Gazebo & Elm Trees",
+        "u_rad": 1.797,
+        "x": -17.541,
+        "y": 0.101,
+        "z": 3.934,
+        "building_xyz": [
+          -19.337,
+          0.101,
+          4.382
+        ],
+        "heading_deg": 14.0,
+        "loop": "west_grind_loop"
+      },
+      {
+        "idx": 9,
+        "district": "Northgate",
+        "name": "Trades Hall",
+        "kind": "building",
+        "deed": "d_ng_2",
+        "prop": "Stone Union Hall & Banner",
+        "u_rad": 1.9651,
+        "x": -16.619,
+        "y": 0.196,
+        "z": 6.384,
+        "building_xyz": [
+          -18.243,
+          0.196,
+          7.269
+        ],
+        "heading_deg": 28.6,
+        "loop": "west_grind_loop"
+      },
+      {
+        "idx": 10,
+        "district": "Northgate",
+        "name": "DMV / Permit Office",
+        "kind": "sticky_trap",
+        "prop": "Brutalist Queue Stanchions",
+        "u_rad": 2.1646,
+        "x": -14.919,
+        "y": 0.328,
+        "z": 8.347,
+        "building_xyz": [
+          -15.947,
+          0.328,
+          9.885
+        ],
+        "heading_deg": 56.2,
+        "loop": "west_grind_loop"
+      },
+      {
+        "idx": 11,
+        "district": "Northgate",
+        "name": "Crosstown Clinic",
+        "kind": "building",
+        "deed": "d_ng_1",
+        "prop": "Teal Plus (+) Clinic Medallion & Stone Facade",
+        "u_rad": 2.3798,
+        "x": -12.425,
+        "y": 0.318,
+        "z": 8.99,
+        "building_xyz": [
+          -12.304,
+          0.318,
+          10.836
+        ],
+        "heading_deg": 93.7,
+        "loop": "west_grind_loop"
+      },
+      {
+        "idx": 12,
+        "district": "Northgate",
+        "name": "Market Pulse",
+        "kind": "market_pulse",
+        "prop": "Street Ticker Kiosk",
+        "u_rad": 2.5588,
+        "x": -9.906,
+        "y": 0.196,
+        "z": 8.271,
+        "building_xyz": [
+          -9.116,
+          0.196,
+          9.944
+        ],
+        "heading_deg": 115.3,
+        "loop": "west_grind_loop"
+      },
+      {
+        "idx": 13,
+        "district": "Northgate",
+        "name": "Gym & Sauna",
+        "kind": "building",
+        "deed": "d_ng_3",
+        "prop": "Glass Atrium & Cedar Steam Vent",
+        "u_rad": 2.7018,
+        "x": -7.664,
+        "y": 0.112,
+        "z": 6.935,
+        "building_xyz": [
+          -6.599,
+          0.112,
+          8.447
+        ],
+        "heading_deg": 125.2,
+        "loop": "west_grind_loop"
+      },
+      {
+        "idx": 14,
+        "district": "Midtown",
+        "name": "Midtown Towers",
+        "kind": "building",
+        "deed": "d_mt_1",
+        "prop": "Twin Steel-Glass Skyscraper",
+        "u_rad": 3.5814,
+        "x": 7.664,
+        "y": 0.273,
+        "z": -6.935,
+        "building_xyz": [
+          6.599,
+          0.273,
+          -8.447
+        ],
+        "heading_deg": 125.2,
+        "loop": "east_spire_loop"
+      },
+      {
+        "idx": 15,
+        "district": "Midtown",
+        "name": "Life Crossroads",
+        "kind": "crossroads",
+        "prop": "Tiered White-Marble Fountain & Water Plume",
+        "u_rad": 3.7259,
+        "x": 9.93,
+        "y": 0.515,
+        "z": -8.282,
+        "building_xyz": [
+          9.144,
+          0.515,
+          -9.957
+        ],
+        "heading_deg": 115.1,
+        "loop": "east_spire_loop"
+      },
+      {
+        "idx": 16,
+        "district": "Midtown",
+        "name": "CTSE Exchange",
+        "kind": "building",
+        "deed": "d_mt_3",
+        "prop": "Columned Exchange & LED Ribbon",
+        "u_rad": 3.9034,
+        "x": 12.425,
+        "y": 0.822,
+        "z": -8.99,
+        "building_xyz": [
+          12.304,
+          0.822,
+          -10.836
+        ],
+        "heading_deg": 93.7,
+        "loop": "east_spire_loop"
+      },
+      {
+        "idx": 17,
+        "district": "Midtown",
+        "name": "Audit / Legal",
+        "kind": "audit",
+        "prop": "Marble Steps & Brass Scales",
+        "u_rad": 4.1186,
+        "x": 14.919,
+        "y": 0.846,
+        "z": -8.347,
+        "building_xyz": [
+          15.947,
+          0.846,
+          -9.885
+        ],
+        "heading_deg": 56.2,
+        "loop": "east_spire_loop"
+      },
+      {
+        "idx": 18,
+        "district": "Midtown",
+        "name": "FinePrint Mutual",
+        "kind": "building",
+        "deed": "d_mt_2",
+        "prop": "Granite Insurance Tower",
+        "u_rad": 4.3181,
+        "x": 16.619,
+        "y": 0.512,
+        "z": -6.384,
+        "building_xyz": [
+          18.243,
+          0.512,
+          -7.269
+        ],
+        "heading_deg": 28.6,
+        "loop": "east_spire_loop"
+      },
+      {
+        "idx": 19,
+        "district": "Midtown",
+        "name": "Market Pulse",
+        "kind": "market_pulse",
+        "prop": "Financial Plaza Ticker Pillar",
+        "u_rad": 4.4862,
+        "x": 17.541,
+        "y": 0.24,
+        "z": -3.934,
+        "building_xyz": [
+          19.337,
+          0.24,
+          -4.382
+        ],
+        "heading_deg": 14.0,
+        "loop": "east_spire_loop"
+      },
+      {
+        "idx": 20,
+        "district": "Midtown",
+        "name": "City Hall / Courts",
+        "kind": "building",
+        "prop": "Domed Civic Rotunda",
+        "u_rad": 4.637,
+        "x": 17.949,
+        "y": 0.112,
+        "z": -1.352,
+        "building_xyz": [
+          19.794,
+          0.112,
+          -1.493
+        ],
+        "heading_deg": 4.4,
+        "loop": "east_spire_loop"
+      },
+      {
+        "idx": 21,
+        "district": "Harborline",
+        "name": "Harborline Lofts",
+        "kind": "building",
+        "deed": "d_hl_1",
+        "prop": "Penthouse Terraces & Marina",
+        "u_rad": 4.7846,
+        "x": 17.953,
+        "y": 0.065,
+        "z": 1.296,
+        "building_xyz": [
+          19.798,
+          0.065,
+          1.431
+        ],
+        "heading_deg": -4.2,
+        "loop": "east_spire_loop"
+      },
+      {
+        "idx": 22,
+        "district": "Harborline",
+        "name": "Family Milestone",
+        "kind": "family",
+        "prop": "Harbor Overlook Bench & Lamps",
+        "u_rad": 4.9354,
+        "x": 17.554,
+        "y": 0.053,
+        "z": 3.883,
+        "building_xyz": [
+          19.351,
+          0.053,
+          4.324
+        ],
+        "heading_deg": -13.8,
+        "loop": "east_spire_loop"
+      },
+      {
+        "idx": 23,
+        "district": "Harborline",
+        "name": "Auto & Tech",
+        "kind": "shop",
+        "deed": "d_hl_2",
+        "prop": "Glass Showroom & EV Charger",
+        "u_rad": 5.1051,
+        "x": 16.63,
+        "y": 0.05,
+        "z": 6.364,
+        "building_xyz": [
+          18.257,
+          0.05,
+          7.245
+        ],
+        "heading_deg": -28.4,
+        "loop": "east_spire_loop"
+      },
+      {
+        "idx": 24,
+        "district": "Harborline",
+        "name": "Street Wildcard",
+        "kind": "wildcard",
+        "prop": "Busker Stage & Neon Signpost",
+        "u_rad": 5.3046,
+        "x": 14.935,
+        "y": 0.05,
+        "z": 8.336,
+        "building_xyz": [
+          15.97,
+          0.05,
+          9.87
+        ],
+        "heading_deg": -56.0,
+        "loop": "east_spire_loop"
+      },
+      {
+        "idx": 25,
+        "district": "Harborline",
+        "name": "Media Studio",
+        "kind": "building",
+        "deed": "d_hl_3",
+        "prop": "Broadcast Dish & ON-AIR Marquee",
+        "u_rad": 5.5198,
+        "x": 12.445,
+        "y": 0.05,
+        "z": 8.991,
+        "building_xyz": [
+          12.333,
+          0.05,
+          10.838
+        ],
+        "heading_deg": -93.5,
+        "loop": "east_spire_loop"
+      },
+      {
+        "idx": 26,
+        "district": "Harborline",
+        "name": "Payday / Hustle",
+        "kind": "payday",
+        "prop": "Harbor Pier Tollhouse",
+        "u_rad": 5.7004,
+        "x": 9.906,
+        "y": 0.054,
+        "z": 8.271,
+        "building_xyz": [
+          9.116,
+          0.054,
+          9.944
+        ],
+        "heading_deg": -115.3,
+        "loop": "east_spire_loop"
+      },
+      {
+        "idx": 27,
+        "district": "Harborline",
+        "name": "The Boardwalk",
+        "kind": "shop",
+        "prop": "Prize Wheel Arch & String Lights",
+        "u_rad": 5.8434,
+        "x": 7.664,
+        "y": 0.085,
+        "z": 6.935,
+        "building_xyz": [
+          6.599,
+          0.085,
+          8.447
+        ],
+        "heading_deg": -125.2,
+        "loop": "east_spire_loop"
+      }
+    ]
+  },
+  "ui_polish_m5": {
+    "ticker_paper_alpha_255": 94,
+    "ticker_header_alpha_255": 196,
+    "ticker_full_sentence_wrap": true,
+    "ticker_tight_autofit_height": true,
+    "stop_medallion_camera_upright": true
+  },
+  "dexter_anime_kawaii_art_slots": {
+    "description": "Exact live paths wired in M7 matching Dexter's 181 PNGs in C:\\Scripts\\Claude\\Fun\\Grindline\\art\\",
+    "cards_kawaii": {
+      "full_cards_744x1039": "art/cards_kawaii/<card_id>.png (all 138 deck cards + 5 clutter cards, rendered full-bleed at 63:88 aspect)",
+      "card_back_744x1039": "art/cards_kawaii/card_back.png (rendered as the draw-pile stack on the left of the expanded hand dock)"
+    },
+    "board_kawaii": {
+      "tabletop_mat_3440x2220": "art/board_kawaii/board_mat_v01.png (80 px/u = exact 43.0 x 27.75 world units centered on 0,0)",
+      "stop_discs_256px": "art/board_kawaii/tiles/stop_00.png .. stop_27.png (camera-upright 1.32u roadbed discs)",
+      "clock_dial_512px": "art/board_kawaii/clock_dial.png (mounted on all 4 faces of the 7.4u Crosstown Station Clock Tower)"
+    },
+    "standees_and_reactions": {
+      "rivals_4_stage_sheets": "art/ref_<player|tanner_vance|sloane_mercer|devon_cho>.png",
+      "purveyor_barnaby": "art/ref_barnaby.png (optional override over procedural Barnaby standee)",
+      "kawaii_reaction_popups": [
+        "art/tokens/token_react_starry.png",
+        "art/tokens/token_react_shock.png",
+        "art/tokens/token_react_sweat.png",
+        "art/tokens/token_react_noodles.png"
+      ]
+    }
+  },
+  "kawaii_harmony_m8": {
+    "pad_voxel_buildings_hidden_when_mat_loads": true,
+    "midtown_dark_terrace_hidden_when_mat_loads": true,
+    "kept_3d_accents": [
+      "Northgate elm trees",
+      "Harborline bobbing boats",
+      "Brass curb streetlamps",
+      "Crosstown Station 7.4u Clock Tower (with clock_dial.png)",
+      "Raised Lazy-8 road & brass viaduct overpass",
+      "Owned deed flags"
+    ],
+    "voxel_fallback_cli_flag": "--voxel-buildings",
+    "stop_medallion_y_offset": 0.082,
+    "road_center_stripe_clearance_radius": 0.92,
+    "headless_card_fan_cli": [
+      "--shot-hand <file.png>",
+      "--shot <file.png> --shot-hand",
+      "--shot-cards id1,id2,..."
+    ]
+  },
+  "kawaii_3d_buildings_m9": {
+    "default_active": true,
+    "coaster_plinth_size_u": [
+      1.58,
+      1.3
+    ],
+    "hillside_foundation_grounded": true,
+    "custom_roof_meshes": [
+      "ROOF_EAVE_GABLE",
+      "ROOF_FRONT_PEDIMENT",
+      "ROOF_HIP_PYRAMID"
+    ],
+    "roof_textures_192px": [
+      "terracotta",
+      "slate_blue",
+      "royal_gold",
+      "verdigris",
+      "carnival",
+      "bodega_awn",
+      "cafe_awn"
+    ],
+    "wall_facade_textures_256px": "28 stop-reactive kawaii face facades + 28 cel-outlined district masonry/timber/stone/glass walls",
+    "bounce_light_glow": 0.44,
+    "street_plaques": "Cream-parchment & district-ribbon plaques in street view (auto-hidden above dist=28u in --view mini)",
+    "cli_overrides": {
+      "custom_facade_override_dir": "art/board_kawaii/buildings/bldg_<00..27>.png",
+      "bare_mat_mode": "--flat-mat",
+      "legacy_voxel_mode": "--voxel-buildings"
+    }
+  },
+  "gem06_board_squares_and_stickers_m11": {
+    "board_mat_priority": [
+      "art/board_kawaii/board_mat_v02_nobuildings.png",
+      "Drops/Art/GRINDLINE/ref/board_mat_v02_nobuildings.png",
+      "art/board_kawaii/board_mat_v01.png"
+    ],
+    "board_mat_world_scale_u": [
+      43.0,
+      27.75
+    ],
+    "board_squares": {
+      "primary_path": "art/board_kawaii/squares/square_<00..27>.png (supports both PNG and JPEG-in-.png via Pillow RGBA + rounded-square die-cut alpha mask)",
+      "fallback_path": "art/board_kawaii/tiles/stop_<00..27>.png (composited onto a 256x256 rounded-square district board-game tile card)",
+      "tile_size_u": [
+        1.44,
+        1.44
+      ],
+      "tile_y_offset_above_stop": 0.084,
+      "road_clamped_under_tile_radius_u": 1.06,
+      "standees_stand_on_tile_y_offset": 0.086
+    },
+    "kawaii_stickers": {
+      "primary_glob": "art/board_kawaii/stickers/sticker_*.png (JPEG-tolerant #00FF00 pure-green chroma keyer + border de-spill)",
+      "procedural_fallbacks": 20,
+      "placed_count": 20,
+      "seeded_rng": "random.Random(SEED * 173 + 29) (isolated from all engine/deck/heart/shop RNGs)",
+      "rotation_deg_range": [
+        -17.0,
+        17.0
+      ],
+      "verified_min_clearance_from_road_u": 4.38
+    }
+  },
+  "gem15_and_gem07_ui_polish_m12": {
+    "framed_card_tray": {
+      "bounds_x": "UI_LEFT .. UI_RIGHT - 0.256 (never overlaps 8-MAP minimap or End Week wing)",
+      "miniature_cards": "Up to 8 full-hand miniatures (playable + dimmed unplayable + Heart Promise/Dream), 63:88 aspect",
+      "procedural_kawaii_card_faces": "480x670 Pillow-painted kawaii cards for Industry Mixer, Burnout, Hangry, Bills, Rest/Hustle/Reckless starters, Promises, & Shop Items"
+    },
+    "big_card_inspector": {
+      "triggers": [
+        "Mouse hover over tray card",
+        "Left/Right arrow keys",
+        "1-8 number keys (1st press lifts to read, Enter/Click/2nd press plays, Esc puts back)"
+      ],
+      "min_font_px_1080p": 18.4
+    },
+    "qol_suite": {
+      "hours_ghost_fill": true,
+      "dimmed_unplayable_with_reason": true,
+      "end_week_unused_hours_prompt": "End with <N> hours unused?",
+      "life_meter_tooltips_with_week_delta": true,
+      "fading_what_just_happened_toast_sec": 3.2,
+      "camera_home_button_and_floor_clamp_y": 1.35,
+      "mini_view_tile_hover_and_click_zoom": true,
+      "northgate_trees_clear_of_banner": [
+        [
+          -15.0,
+          2.5
+        ],
+        [
+          -15.0,
+          4.5
+        ],
+        [
+          -12.5,
+          6.4
+        ],
+        [
+          -15.0,
+          0.6
+        ],
+        [
+          -6.0,
+          2.5
+        ],
+        [
+          -6.0,
+          0.6
+        ]
+      ]
+    },
+    "shot_cli_flags": [
+      "--shot",
+      "--shot-hand",
+      "--shot-highlight",
+      "--shot-endweek",
+      "--shot-herald",
+      "--shot-herald-tip",
+      "--shot-cutin",
+      "--shot-barnaby",
+      "--shot-deck",
+      "--shot-rivals",
+      "--shot-finale",
+      "--shot-suite <dir>"
+    ]
+  },
+  "gem24_deck_viewer_turn_speed_and_herald_finale": {
+    "deck_discard_modal": {
+      "triggers": [
+        "Draw pile back stack click",
+        "Dock Deck (N) badge click or [ hotkey",
+        "Dock Disc (N) badge click or ] hotkey"
+      ],
+      "group_order": [
+        "CLUTTER & BURNOUT",
+        "COUNTERS & RIVAL",
+        "MOVEMENT",
+        "SIGNATURE & PERKS",
+        "CORE & WORK"
+      ],
+      "alphabetical_within_group": true,
+      "draw_order_hidden": true,
+      "rng_calls": 0
+    },
+    "turn_speed_toggle": {
+      "modes": ["1x", "2x", "Instant"],
+      "hotkey": "v",
+      "cli_flag": "--turn-speed 1x|2x|instant",
+      "affects": [
+        "Standee glide speed",
+        "Camera follow lerp",
+        "Action toast hold duration",
+        "Herald & Cut-In reveal ease duration"
+      ]
+    },
+    "what_rivals_did_card": {
+      "hotkey": "r",
+      "auto_open_on_week_close_unless_hidden": true,
+      "signals_surfaced": [
+        "Moves & new district",
+        "Gear / Deed / Portfolio buys",
+        "Targeted rival card aims against human player",
+        "Tier promotion, credential completion, burnout/bankruptcy"
+      ]
+    },
+    "herald_broadsheet_finale": {
+      "palette": {
+        "paper": "#f6f0e1",
+        "sidebar_box": "#ebe2cc",
+        "ink": "#1e1c1a",
+        "muted": "#5a544a",
+        "rule": "#2d2925",
+        "ctse_tape_gold": "#f3c64b",
+        "district_accents": {
+          "Southside": "#d96b27",
+          "Northgate": "#3b6e8c",
+          "Midtown": "#5c6b78",
+          "Harborline": "#b88718"
+        }
+      },
+      "actions": {
+        "play_again_new_seed": "n",
+        "replay_same_seed": "r",
+        "quit_table": "escape"
+      }
+    }
+  },
+  "gem55_061_owner_playtest_ui": {
+    "version": "0.6.1",
+    "words_source": "GRL_0.6.1_window-text_ARCHIMEDES_v1.json + GRL_0.6.1_card-flavor-and-effects_ARCHIMEDES_v1.json",
+    "typography": {
+      "bold_numbers_and_names": true,
+      "gain_color": "#0F766E",
+      "loss_color": "#BE185D",
+      "muted_color": "#64748B",
+      "max_chars_per_line": 62,
+      "exclamation_marks_061_ui": 0
+    },
+    "top_stat_panel": {
+      "row1_buttons": ["News [N]", "Speed [V]", "Rivals [R]", "Stats [Tab]", "Help [?]", "Home", "Street/Mini [M]"],
+      "row2_meters": ["Bankroll", "Clout", "Credentials", "Joy", "Hours"],
+      "promo_ticks_and_delta_arrows": true
+    },
+    "click_to_select_cards": {
+      "select_triggers": ["tray_hover", "tray_click", "keys_1_to_8", "left_right_arrows"],
+      "execute_triggers": ["inspector_play_card_button", "enter_on_selected_card"]
+    },
+    "structured_menus": {
+      "total_engine_menus": 24,
+      "includes_passive_city_events": true,
+      "shop_bargain_tokens": ["b1", "b2", "b3", "b4"],
+      "setup_modal_flags": ["--dice own|system", "--no-setup"]
+    },
+    "rival_replay_and_stat_sheet": {
+      "stat_sheet_hotkeys": ["tab", "1", "2", "3", "4", "escape"],
+      "stat_sheet_triggers": ["Standee click", "Ticker seat chip", "Top Bar Stats", "End of Week button"],
+      "rival_replay_skip_key": "space",
+      "help_modal_hotkeys": ["?", "f1"]
+    },
+    "shot_suite_061": [
+      "061_shop_buttons.png",
+      "061_dilemma_buttons.png",
+      "061_commute_roll.png",
+      "061_rival_turn.png",
+      "061_stat_sheet_rival.png",
+      "061_stat_sheet_you.png",
+      "061_end_of_week.png",
+      "061_help_modal.png"
+    ]
+  }
+}
+
