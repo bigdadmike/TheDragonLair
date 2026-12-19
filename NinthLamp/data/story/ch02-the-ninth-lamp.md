@@ -71,7 +71,7 @@ Replies:
 - Sleep, and keep a watch.  
   Leads to: CAMP. A long rest outside the light: Do: DARK-TAKE 1 (unchosen, unshown). The camp scene is where the gaps are NOTICED; each hero who has burned a thread says their CampAfterBurn line. Then Scene 6.
 - Keep the hand-lamp lit all night and sit close.  
-  Leads to: CAMP, as above, but the hand-lamp saves the party half: DARK-TAKE 1 only if the d20 is 10 or less [CHECK]. The oil is spent. Do: TAKE hand-lamp oil (one night left). Then Scene 6.
+  Leads to: Check: Luck, DC 11. Success: The hand-lamp holds until morning. The oil is spent. Do: CAMP. Failure: Before dawn the wick gutters, and the dark reaches in while everyone is still. The oil is spent. Do: DARK-TAKE 1; CAMP. Then Scene 6.
 
 ### Scene 6: The Drowned Mill
 
@@ -187,4 +187,4 @@ These people join the talk file when Doc wants them as data:
 - GWILYM in chapter 2: his WOMAN entry is now what Scene 1 says, by the interlude's FACT.
 
 ## Effects (as chapter 1, plus)
-TAKE item amount (oil). New flags (the two FACTs of interlude 1 arrive as flags of the same names: river-road-lead, receiver-face): knew-her-name, knows-the-way, knows-the-farm, abernathy-barn, heard-of-the-slate, cord-matched, named-her-first. New items: the-reed-slate, constance-note.
+New flags (the two FACTs of interlude 1 arrive as flags of the same names: river-road-lead, receiver-face): knew-her-name, knows-the-way, knows-the-farm, abernathy-barn, heard-of-the-slate, cord-matched, named-her-first. New items: the-reed-slate, constance-note.

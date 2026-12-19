@@ -679,6 +679,12 @@ class World(object):
                                          bearer=bearer if 'hand-lamp' in self.items else '', oil=oil, fourth=False, flicker=True,
                                          foes=['the first dun', 'the second dun', 'the third dun', 'the fourth dun'])
             self.scene['Road'] = True
+        elif o['Fight'] == 'drowned-weir':                # GEM-83 (Clock GM_Ruling_GEM-41 s2): bank-escape ('fled') or beat all 3 ('won'), fourth=False
+            rows = fight_mod.parse_rows(_load('%s-the-ninth-lamp.md' % self.chapter), 'drowned-weir')
+            self.fight = fight_mod.WeirFight(self.party, rows, first='fight-first-turn' in self.flags, fewer=fewer,
+                                             owed=fight_mod.parse_foes(_load('%s-the-ninth-lamp.md' % self.chapter), 'drowned-weir'),
+                                             bearer=bearer if 'hand-lamp' in self.items else '', oil=oil)
+            self.scene['Weir'] = True
         else:                                             # NL 0.2: the grid fight on the green
             fid = 'aldersford-green' if o['Fight'] == 'same' else o['Fight']
             rows = fight_mod.parse_rows(_load('%s-the-ninth-lamp.md' % self.chapter), fid)
@@ -763,7 +769,7 @@ class World(object):
         if skill == 'Luck' and self.data.get('Player'):          # NL-120/123 (Shakespeare 19:26 a): an interlude's plain roll is its teller's, not Galen's
             return {'Name': self.teller_name()}, [(0, skill)]
         if skill not in rules.SKILLS:
-            return self.party[0], [(0, skill)]
+            return self.party[0], [(0, skill)] + rules.style_parts()
         h = max(self.party, key=lambda x: sum(a for a, _ in rules.skill_parts(x, skill)))
         return h, rules.skill_parts(h, skill)
 
@@ -924,9 +930,42 @@ class World(object):
             plan = 'fight'                                   # one speaks; the rest keep the owed dead off
         if plan == 'lamp' and getattr(f, 'words', False) and f.can_light():   # NL-68 (K14): the guardian: say the words from a lit square
             return out + self.fight_do('light')
-        if not f.lamp:
+        if not f.lamp and plan != 'bank':
             plan = 'fight'                                   # the cellar: nothing to light (K10)
         goal = f.lamp or (t['X'], t['Y'])
+        if plan == 'bank' and hasattr(f, 'bank_squares'):
+            open_bank = [q for q in f.bank_squares() if not f.b.at(*q) or (t['X'], t['Y']) == q]
+            if open_bank and not f.at_bank(f.current()):
+                # Fill deepest bank tiles first: (0, 5), then (0, 4), then (1, 4), (1, 3) using 8-way 5.2 movement
+                goal = min(open_bank, key=lambda q: (f.cost(*q), q[0], -q[1]))
+                start_xy = (t['X'], t['Y'])
+                best_c, came_p, todo_p = {start_xy: 0}, {start_xy: None}, [start_xy]
+                while todo_p:
+                    todo_p.sort(key=lambda p: best_c[p])
+                    at_p = todo_p.pop(0)
+                    if at_p == goal:
+                        break
+                    for dx in (-1, 0, 1):
+                        for dy in (-1, 0, 1):
+                            if not (dx or dy):
+                                continue
+                            to_p = (at_p[0] + dx, at_p[1] + dy)
+                            if not f.walkable(*to_p) or f.b.at(*to_p):
+                                continue
+                            nc = best_c[at_p] + f.cost(*to_p)
+                            if to_p not in best_c or nc < best_c[to_p]:
+                                best_c[to_p], came_p[to_p] = nc, (at_p, (dx, dy))
+                                if to_p not in todo_p:
+                                    todo_p.append(to_p)
+                if goal in came_p and came_p[goal] is not None:
+                    steps_p, cur_p = [], goal
+                    while came_p[cur_p] is not None:
+                        cur_p, d_p = came_p[cur_p]
+                        steps_p.append(d_p)
+                    for dx, dy in reversed(steps_p):
+                        if f.step(dx, dy):
+                            break
+            return out + self.fight_do('end')
         if plan == 'fight' and f.standing('foe'):
             e = min(f.standing('foe'), key=lambda k: fight_mod.board_mod.Board.distance((t['X'], t['Y']), (f.tok(k)['X'], f.tok(k)['Y'])))
             goal = (f.tok(e)['X'], f.tok(e)['Y'])
@@ -1210,8 +1249,8 @@ class World(object):
             self.scene['Said'] = out
             self.fight = None
             return out
-        if self.chapter == 'ch02' and (self.scene or {}).get('Id', '').startswith('ch02:'):   # NL-73: the weir is not the green (Shakespeare's hand-play)
-            if f.over in ('won', 'driven-off'):
+        if self.scene.get('Weir') or (self.chapter == 'ch02' and (self.scene or {}).get('Id', '').startswith('ch02:')):   # NL-73 / GEM-83: the weir is not the green
+            if f.over in ('won', 'driven-off', 'fled'):
                 out.append('THE BANK. The river\'s dead turn, all together, and walk back down into the water. The hand-lamp is still lit.')
                 life = 'Kept the light on the weir, and fought the river\'s dead to the bank.'
             else:

@@ -1674,3 +1674,62 @@ class DoorFight(Fight):
         elif not self.standing('foe'):
             self.over = 'won'
 
+
+# ---------------------------------------------------------------------- GEM-83 (Clock GM_Ruling_GEM-41 s2): chapter 2's drowned weir
+class WeirFight(Fight):
+    """K12 s3 / GEM-83: three of the river's dead on the weir walk; no great lamp, fourth=False (decoupled from chapter 1's lamp house).
+    Heroes start on the stilt-house end of the weir walk; the river's dead rise between them and the bank (P).
+    WIN: at the end of a round every standing hero occupies the bank end (on or beside P) -> over = 'fled';
+    or all three drowned dead fall -> over = 'won'. LOSS: everyone down -> over = 'lost'."""
+    START = ((4, 2), (5, 2), (5, 4), (5, 3))    # stilt-house end of the weir walk; bearer at (5, 3) lights all four
+
+    def __init__(self, heroes, rows, first=False, fewer=False, bearer=None, oil=False, owed=None):
+        self.bank = [(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == 'P']
+        self._ready = False
+        Fight.__init__(self, heroes, rows, first=first, fewer=fewer, bearer=bearer, fourth=False, oil=oil, owed=owed)
+        if self.bank and len(rows) == 7 and len(rows[0]) == 7:
+            spots = [q for q in self.START if self.walkable(*q) and not (self.b.at(*q) and self.tok(self.b.at(*q))['Side'] == 'foe')]
+            if len(spots) >= len(heroes):
+                placed = [h['Name'] for h in heroes if h['Name'] in self.b.tokens]
+                bt_name = self.bearer if self.bearer in placed else (placed[-1] if placed else None)
+                ordered = [n for n in placed if n != bt_name] + ([bt_name] if bt_name else [])
+                for n, (sx, sy) in zip(ordered, spots):
+                    self.tok(n)['X'], self.tok(n)['Y'] = sx, sy
+        self.log.append('THE DROWNED WEIR. Three of the river\'s dead on the planks. Reach the bank end together, or put them back in the water.')
+        self._ready = True
+        self._begin_turn()
+
+    def _begin_turn(self):
+        if self._ready:
+            Fight._begin_turn(self)
+
+    def can_light(self):
+        return False
+
+    def bank_squares(self):
+        return [(x, y) for y in range(self.b.h) for x in range(self.b.w)
+                if self.walkable(x, y) and any(board_mod.Board.distance((x, y), p) <= 1 for p in self.bank)]
+
+    def at_bank(self, k):
+        t = self.tok(k)
+        return any(board_mod.Board.distance((t['X'], t['Y']), p) <= 1 for p in self.bank)
+
+    def _round_end(self):
+        up = self.standing('party')
+        if up and all(self.at_bank(k) for k in up):
+            self.over = 'fled'
+            self.log.append('Everyone standing has made the bank. The river\'s dead stop on the planks, and go back down into the water.')
+
+    def _advance(self, skip_begin=False):
+        self.turn += 1
+        if self.turn >= len(self.order):
+            self._round_end()
+            if self.over:
+                return
+            self.turn = 0
+            self.round += 1
+            self.log.append('-- Round %d --' % self.round)
+        if not skip_begin:
+            self._begin_turn()
+
+

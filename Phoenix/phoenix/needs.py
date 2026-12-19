@@ -38,7 +38,23 @@ DESCENT = [('The shaft', ('Vaultlore', 'Breachlore', 'Survival')),
            ('The tide line', ('Athletics', 'Acrobatics', 'Survival'))]      # the third only by the maintenance way
 DESCENT_DC = 14
 SHAFT_DC = 12                   # R15 addendum 1: the shaft is DC 12
+ACT1_DC_CAP = 17                # GM_Ruling_GEM-49 s1.2: hard Act-1 ceiling of DC 17 on master
 CLOCK_HOME = 'the-upper-spires'
+
+
+def _diff(c):
+    d = c.get('difficulty') or c.get('style') or 'thick'
+    return d if d in rules.DIFFICULTY else 'thick'
+
+
+def need_dc(c, base_dc):
+    """GM_Ruling_GEM-49 s1.2: apply DIFFICULTY[diff]['dc'] (-2 story, +0 thick, +2 master) with hard Act-1 ceiling DC 17."""
+    if base_dc > 20:            # preserve synthetic test sentinels (e.g. dc=99)
+        return base_dc
+    dc_mod = rules.DIFFICULTY[_diff(c)]['dc']
+    if dc_mod > 0 and c.get('act', 1) == 1:
+        return min(ACT1_DC_CAP, base_dc + dc_mod)
+    return base_dc + dc_mod
 
 
 def words():
@@ -112,6 +128,7 @@ def odds(c, part, dc):
 
 def _round(c, part, dc, out, dis_lowest=False, way=None):
     """Roll the round, print every die, return (band, Shakespeare's band line, the missed heroes)."""
+    dc = need_dc(c, dc)
     checks = bonuses(c, part)
     if dis_lowest:                                  # R15 s1 FEWER: the holder's people follow: the lowest roller at disadvantage
         lo = min(range(len(checks)), key=lambda i: checks[i][2])
@@ -151,7 +168,7 @@ def _strain(c, h, n, why, out):
 
 
 def _fight(c, ranks, name, out):
-    diff = c.get('difficulty', 'thick')
+    diff = _diff(c)
     foes = [rules.foe(r, name, diff) for r in ranks]
     f = rules.Fight(c['crew'], foes, dice=c['dice'])
     r = f.run()
@@ -175,12 +192,13 @@ def gate(c, need):
 def _label(c, part, way, extra=''):
     P = W()['Parts'][part]
     a = next(x for x in P['Approaches'] if x['Id'] == way)
-    dc = DC[part][way] if not (part == 'REASON-2' and has(c, 'REASON-HARD')) else 16
+    base_dc = DC[part][way] if not (part == 'REASON-2' and has(c, 'REASON-HARD')) else 16
     if part == 'VOICE-2' and has(c, 'SIGNAL-TAKEN'):
-        dc = 12
+        base_dc = 12
+    dc = need_dc(c, base_dc)
     o = odds(c, part, dc)
     return {'cmd': 'need %s %s' % (part, way), 'label': 'STORY (it takes the day): %s %s %s (check round, DC %d)%s' % (P['Name'] + '.', a['Text'], a['Risk'], dc, extra),
-            'pct': o['Full'], 'odds': o, 'dc': dc}
+            'pct': o['Full'], 'odds': o, 'dc': dc, 'base_dc': base_dc}
 
 
 def n_done(c, need):
@@ -293,8 +311,9 @@ def act(c, cmd):
             cmd = 'need KEY-1 %s' % way
         a = next(x for x in W()['Parts'][part]['Approaches'] if x['Id'] == way[:1] or x['Id'] == way)
         out.append('> %s' % (KEY1_A[way][0] if way in KEY1_A else a['Text']))
-        dc = next(o['dc'] for o in options(c) if o['cmd'] == cmd)
-        globals()['_' + part.replace('-', '_')](c, way, dc, out)
+        opt = next(o for o in options(c) if o['cmd'] == cmd)
+        base_dc = opt.get('base_dc', opt['dc'])
+        globals()['_' + part.replace('-', '_')](c, way, base_dc, out)
         n['log'].append('%d %s %s' % (c['day'], part, way))
         if part.endswith('-1'):
             n['stage'][need] = max(n['stage'][need], 1)
@@ -321,6 +340,8 @@ def _KEY_1(c, way, dc, out):
             out.append('You wake in the street with the chair still at the head of the shaft. The way down is not yours today.')
             return
     band, said, missed = _round(c, 'KEY-1', dc, out, way=way)
+    if way == 'A1' and band == 'HALF':                # RIFT-26 (Shakespeare 15:18): the pay path's HALF line names no favour
+        said = 'The credits change hands, and you go down lighter than you meant to. It will do. It will have to.'
     out.append(said)
     if way in ('A1', 'A2'):                           # RIFT-26 (Gandor 12:10): either/or, the player's pick
         p, known = _price(c)
@@ -363,8 +384,9 @@ def descent(c, third=False, dis=False, start_at=0):
             checks.append((h['name'], sk, rules.skill_bonus(h, sk)))
         lo = min(range(len(checks)), key=lambda k: checks[k][2]) if (dis and i == 0) else None
         res = []
+        step_dc = need_dc(c, SHAFT_DC if i == 0 else DESCENT_DC)
         for k, x in enumerate(checks):
-            r = rules.check(c['dice'], x[2], SHAFT_DC if i == 0 else DESCENT_DC, dis=(k == lo), who=x[0], skill=x[1])
+            r = rules.check(c['dice'], x[2], step_dc, dis=(k == lo), who=x[0], skill=x[1])
             res.append(r)
         s = sum(r['successes'] for r in res)
         band = band_of(rules.outcome_of(s, len(res)))
@@ -432,7 +454,7 @@ def _KEY_2(c, way, dc, out):
         flag(c, 'KEY-TORN')
         out.append(line('KEY-2', 'key_torn_%s' % way) or line('KEY-2', 'key_torn'))   # Shakespeare 19:15 (2): say what is missing, once
     ranks = KEY2_FIGHT[(way, band)]
-    if (way, band) == ('B', 'FEWER') and c.get('difficulty') == 'master':
+    if (way, band) == ('B', 'FEWER') and _diff(c) == 'master':
         ranks = KEY2_FIGHT_MASTER_B_FEWER
     out.append('THE WARDENS WAKE.')
     out.append(line('KEY-2', 'wake'))

@@ -572,13 +572,14 @@ def maybe_resolve(st):
     if p.get('Tremor'):                                          # PX-61 (P-3 table, Part 11): one breach tremor after the round
         tm = p['Tremor']
         st['Out'] += ['', tm['Text']]
+        htag = ' (1.5x master)' if st['Style'] == 'master' else ''
         for h in st['Crew']:
             b = h.get('Saves', {}).get(tm['Save'], dice.mod(h['Abilities'][tm['Save']]))
             face = dice.d(20)
-            dmg, _ = dice.roll(hazard_dice(st, tm['Dmg']))
+            dmg = roll_hazard_damage(st, tm['Dmg'])
             dmg = dmg // 2 if face + b >= tm['Dc'] else dmg
             h['Hp'] = max(1, h['Hp'] - dmg)
-            st['Out'].append('[ROLL] %s, %s save: d20 %d %s = %d vs DC %d. %d damage.' % (h['Name'], tm['Save'], face, dice.signed(b), face + b, tm['Dc'], dmg))
+            st['Out'].append('[ROLL] %s, %s save: d20 %d %s = %d vs DC %d. %d damage%s.' % (h['Name'], tm['Save'], face, dice.signed(b), face + b, tm['Dc'], dmg, htag))
     if p.get('Alcove') and not p.get('ApproachChecks'):          # PX-61: the landing (never skipped), Part 8's alcove shape
         st['Alcove'] = True
         st['Out'] += ['', p['Alcove']['Text'], p['Alcove']['Say']]
@@ -620,12 +621,46 @@ def after_part(st):
 
 
 def level_up(st, to):
+    """GM_Ruling_GEM-49 s1.2.4: re-sheet Iconic Crew from iconics_levels.json at Levels 4, 5, and 6 during Prelude."""
     for h in st['Crew']:
         avg, sides, lvl = hit_die(h)
-        if h.get('Level', lvl) < to:
+        cur_lvl = h.get('Level', lvl)
+        if cur_lvl >= to:
+            continue
+        key = h['Name'].split()[0].lower()
+        if key in rules.ICONICS:
+            s = rules.sheet(key, to)
+            pb = rules.prof(to)
+            h['Level'] = to
+            h['MaxHp'] = s['hp_max']
+            h['Hp'] = h['MaxHp']
+            h['HitDice'] = to
+            h['Ac'] = s['ac']
+            h['Prof'] = pb
+            h['Bp'] = rules.bp_pool(to, s['affinity'])
+            h['BpLeft'] = h['Bp']
+            h['Abilities'] = {ab: s[ab.lower()] for ab in ('STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA')}
+            h['Init'] = dice.mod(h['Abilities']['DEX'])
+            for ab in list(h.get('Saves', {}).keys()):
+                h['Saves'][ab] = pb + dice.mod(h['Abilities'][ab])
+            h['Skills'] = {("Thieves' tools" if k == "thieves' tools" else k): v for k, v in s['skills'].items()}
+            sa = s['attack']
+            h['Attack']['Bonus'] = sa['bonus']
+            h['Attack']['Dmg'] = [sa['dice'][0], sa['dice'][1], sa['plus']]
+            if 'exploit' in sa and 'Extra' in h:
+                h['Extra']['Dmg'] = [sa['exploit'][0], sa['exploit'][1], 0]
+            if 'edge' in sa and 'Edge' in h:
+                h['Edge']['Dmg'] = [sa['edge'][0], sa['edge'][1], 0]
+            if 'drone' in sa and 'Drone' in h:
+                h['Drone'] = {'Bonus': sa['drone']['bonus'], 'Dmg': [sa['drone']['dice'][0], sa['drone']['dice'][1], sa['drone']['plus']]}
+            if 'charges' in sa and 'Charges' in h:
+                h['Charges'] = sa['charges']
+                h['ChargesLeft'] = sa['charges']
+        else:
             h['MaxHp'] += avg + dice.mod(h['Abilities']['CON'])
             h['Level'] = to
             h['Hp'] = h['MaxHp']
+            h['HitDice'] = to
 
 
 # ------------------------------------------------------------------ the fight (abstract board: the node, the echoes, the crew)
@@ -1097,9 +1132,15 @@ def foes_act(st):
 
 
 def hazard_dice(st, spec):
-    """Chapter 10: story halves the hazard's dice, master makes 2d6 into 3d6 (rules.scale_hazard)."""
+    """Legacy tuple helper wrapping rules.scale_hazard without tripling 1-die hazards."""
     h = rules.scale_hazard((0, 0, spec[0], spec[1]), st['Style'])
     return [h[2], h[3], spec[2]]
+
+
+def roll_hazard_damage(st, spec):
+    """GM_Ruling_GEM-49 s1.1: keep base dice intact (1d6, 1d8, 2d6) and scale rolled damage total by DIFFICULTY[style]['hazard']."""
+    raw, _ = dice.roll(spec)
+    return rules.scale_hazard_damage(raw, st['Style'])
 
 
 def hazard(st, hz):
@@ -1110,15 +1151,16 @@ def hazard(st, hz):
         who = [pick]
     else:
         st['Out'].append('%s. Everyone: a DC %d %s save.' % (hz['Name'], hz['Dc'], hz['Save']))
+    htag = ' (1.5x master)' if st['Style'] == 'master' else ''
     for h in who:
         if h['Down']:
             continue
         b = h.get('Saves', {}).get(hz['Save'], dice.mod(h['Abilities'][hz['Save']]))
         face = dice.d(20)
-        dmg, _ = dice.roll(hazard_dice(st, hz['Dmg']))
+        dmg = roll_hazard_damage(st, hz['Dmg'])
         ok = face + b >= hz['Dc']
         dmg = dmg // 2 if ok else dmg
-        st['Out'].append('[ROLL] %s, %s save: d20 %d %s = %d vs DC %d. %s: %d damage.' % (h['Name'], hz['Save'], face, dice.signed(b), face + b, hz['Dc'], 'HALF' if ok else 'FULL', dmg))
+        st['Out'].append('[ROLL] %s, %s save: d20 %d %s = %d vs DC %d. %s: %d damage%s.' % (h['Name'], hz['Save'], face, dice.signed(b), face + b, hz['Dc'], 'HALF' if ok else 'FULL', dmg, htag))
         hurt(st, h, dmg)
     if not [h for h in st['Crew'] if not h['Down']]:
         fight_over(st, False)
@@ -1199,10 +1241,10 @@ CLOCK_BY_NAME = {'The Splinter': 'Splinter', 'Riftflare Crossroads': 'Syndicate'
 
 
 def hit_die(h):
-    """Each iconic's hit die (rules.ICONICS, Appendix A): the average the sims use, and its sides."""
+    """Each iconic's hit die (rules.ICONICS, Appendix A): the average the sims use, its sides, and current hero level."""
     k = h['Name'].split()[0].lower()
     ic = rules.ICONICS.get(k, {})
-    return ic.get('hdie', 7), ic.get('hdie_sides', 8), ic.get('level', 3)
+    return ic.get('hdie', 7), ic.get('hdie_sides', 8), h.get('Level', ic.get('level', 3))
 
 
 def short_rest(st, spend):
@@ -1424,13 +1466,7 @@ def part9(st):
         if st['Clocks'].get(c, 0) >= size:
             journal(st, full)
     do(st, {'flag': p.get('Flags', [])})
-    for h in st['Crew']:
-        avg, sides, lvl = hit_die(h)
-        if h.get('Level', lvl) < p['LevelTo']:
-            gain = avg + dice.mod(h['Abilities']['CON'])
-            h['Level'] = p['LevelTo']
-            h['MaxHp'] += gain
-            h['Hp'] = h['MaxHp']
+    level_up(st, p['LevelTo'])
     st['Out'].append('LEVEL %d. %s' % (p['LevelTo'], p['Level']))
     journal(st, p.get('EndJournal') or 'Day one, after midnight. Vault 42 is open behind us. We have the coordinates of Vault 43\'s shaft.')
     st['Out'] += [''] + p['Hook']

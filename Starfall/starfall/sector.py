@@ -42,18 +42,30 @@ def danger(s):
 STATIC = ('S01', 'S02', 'S03', 'S04', 'S10', 'S11', 'S13', 'S14', 'S26', 'S28', 'S31', 'S32', 'S37', 'S39', 'S40')   # Gandor GM-DESIGN 1.2: fifteen, with Redlamp
 EDGE = ('S39', 'S40')                     # the far edge stays out of a starting drive's reach (Gandor 13:45, item 3.4)
 COLS, ROWS = 13, 9
-KEEP_LINKS = (('S01', 'S37'),)            # Anchorhold-Orrery: one reach on the chart though the hexes are not neighbours
+COL0 = 2                                  # SF-97 (Dexter REV-03): the 13x9 axial chart frame spans visual X = q + 0.5*r in [2.0 .. 14.5]
+KEEP_LINKS = ()                           # SF-97: Anchorhold [5, 4] and Orrery [6, 3] are 1-reach axial neighbours naturally
+
+
+def hex_xy(hx):
+    """Pointy-top axial [q, r] -> screen chart coordinates (X, Y)."""
+    q, r = hx
+    return q + 0.5 * r, r
+
+
+def hex_grid():
+    """All (q, r) cells in the 13x9 rectangular pointy-top axial chart frame."""
+    return [(col - (r // 2), r) for col in range(COL0, COL0 + COLS) for r in range(ROWS)]
 
 
 def hex_dist(a, b):
-    """Hex distance for the chart's rows (odd rows sit half a hex right)."""
+    """Axial hex distance for [q, r] coordinates: max(|dq|, |dr|, |dq + dr|)."""
     return _hd(a[0], a[1], b[0], b[1])
 
 
 @functools.lru_cache(maxsize=None)
-def _hd(c1, r1, c2, r2):
-    x1, x2 = c1 - (r1 - (r1 & 1)) // 2, c2 - (r2 - (r2 & 1)) // 2
-    return max(abs(x1 - x2), abs((-x1 - r1) - (-x2 - r2)), abs(r1 - r2))
+def _hd(q1, r1, q2, r2):
+    dq, dr = q1 - q2, r1 - r2
+    return max(abs(dq), abs(dr), abs(dq + dr))
 
 
 def _connected(systems):
@@ -99,8 +111,9 @@ def random_tail(seed):
         fixed = [s for s in base if s['Id'] in STATIC]
         cards = [s for s in base if s['Id'] not in STATIC]
         taken = {tuple(s['Hex']) for s in fixed}
-        near_edge = {(c, w) for c in range(COLS) for w in range(ROWS) for e in fixed if e['Id'] in EDGE and hex_dist((c, w), e['Hex']) == 1}
-        free = [(c, w) for c in range(COLS) for w in range(ROWS) if (c, w) not in taken and (c, w) not in near_edge]
+        grid = hex_grid()
+        near_edge = {h for h in grid for e in fixed if e['Id'] in EDGE and hex_dist(h, e['Hex']) == 1}
+        free = [h for h in grid if h not in taken and h not in near_edge]
         placed = list(fixed)
         blocs = {}
         for s in cards:
@@ -144,8 +157,9 @@ def generate(tail=None):
     ids = {s['Name']: s['Id'] for s in src}
     systems = []
     for s in src:
-        col, row = s['Hex']
-        t = {'Id': s['Id'], 'Name': ren.get(s['Name'], s['Name']), 'X': col + (0.5 if row % 2 else 0.0), 'Y': row, 'Faction': s['Holder'].split('/')[0], 'Holders': s['Holder'],
+        q, r = s['Hex']
+        sx, sy = hex_xy((q, r))
+        t = {'Id': s['Id'], 'Name': ren.get(s['Name'], s['Name']), 'Hex': [q, r], 'X': sx, 'Y': sy, 'Faction': s['Holder'].split('/')[0], 'Holders': s['Holder'],
              'Pattern': s['Port'], 'Size': s['PortSize'], 'Law': s['Profile']['Law'], 'Gas': bool(s['GasGiant']), 'Seat': bool(s.get('Hub')),
              'Danger': s['Danger'] if 'Danger' in s else danger(s), 'Line': re.sub(r'\s*\((?:Was|Not) [^)]*\)', '', _renamed(s.get('Line', ''), ren)),   # a maker's note in brackets is not for the player
              'Type': s.get('Type', ''),
@@ -156,7 +170,7 @@ def generate(tail=None):
         t['Port'] = new_port(t) if t['Pattern'] else {}
         systems.append(t)
     home = ids['Anchorhold']
-    return {'Systems': systems, 'Home': home, 'Tail': tail}
+    return {'Systems': systems, 'Home': home, 'Tail': tail, 'Axial': True}
 
 
 def player_line(s, ren=None):
@@ -174,6 +188,38 @@ def refresh_words(state):
         if s:
             t['Line'] = player_line(s)
             t['Note'] = s.get('Note', '')
+
+
+def migrate_hexes(state):
+    """SF-97 / GEM-84 (Dexter REV-03): align loaded saves to axial coordinates without touching RNG, port stocks, or state['At'].
+    - Charted Tail saves (no Tail seed): Reach/Links were always sector.json's axial reaches, while X/Y used offset rows;
+      restore canonical axial Hex and (X, Y) = hex_xy(Hex) so Vantage/Orrery/Anchorhold sit on their true hexes.
+    - Legacy seeded Tail saves (Tail set, not yet Axial): Reach/Links were computed from odd-r offset (col, row);
+      convert each system's saved (X, Y) -> odd-r (col, row) -> equivalent axial [q, r] = [col - (row - (row & 1)) // 2, row]
+      so Hex, (X, Y), and existing Reach/Links agree 100% without stranding the ship or breaking open routes."""
+    sec = state.get('Sector')
+    if not sec or not sec.get('Systems'):
+        return
+    if sec.get('Axial'):
+        for t in sec['Systems']:
+            if 'Hex' in t:
+                t['X'], t['Y'] = hex_xy(t['Hex'])
+        return
+    if not sec.get('Tail'):
+        src = {s['Id']: s for s in chart_data()['Systems']}
+        for t in sec['Systems']:
+            s = src.get(t['Id'])
+            if s:
+                t['Hex'] = list(s['Hex'])
+                t['X'], t['Y'] = hex_xy(s['Hex'])
+    else:
+        for t in sec['Systems']:
+            row = int(round(t.get('Y', 0)))
+            col = int(round(float(t.get('X', 0.0)) - (0.5 if row % 2 else 0.0)))
+            q = col - (row - (row & 1)) // 2
+            t['Hex'] = [q, row]
+            t['X'], t['Y'] = hex_xy(t['Hex'])
+    sec['Axial'] = True
 
 
 def _renamed(text, ren):

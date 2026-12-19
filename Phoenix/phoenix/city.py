@@ -99,11 +99,12 @@ def posted(c, job):
     return [d['Id'] for d in c['data']['Districts'] if job['who'] in d.get('Present', [])] or [c['data']['Fixer']['At']]
 
 
-def new_city(data=None, seed=1, crew=None, day=4, level=6, clocks=None, act=1, story_days=(), credits=None, opening=True):
+def new_city(data=None, seed=1, crew=None, day=4, level=6, clocks=None, act=1, story_days=(), credits=None, opening=True, difficulty='thick'):
     """The city as the prelude leaves it (R2: the prelude is 3 days; act 1 opens on day 4 at level 6; R3's standings).
     story_days: the days the story has the crew (Gandor 14:55: six of act 1's sixteen): no board, no pay, the day is the story's."""
     data = data or load()
     c = {'data': data, 'seed': seed, 'crew': crew if crew is not None else rules.new_crew(level=level), 'level': level,
+         'difficulty': difficulty, 'style': difficulty,
          'day': day, 'part': 1, 'at': data['Start'], 'credits': credits or 0,                # Gandor 19:41: new_city starts at 0; the cold start (view\city.py) hands it COLD_CREDITS
          'standing': {f: data['StandingAfterPrelude'].get(f, 0) for f in data['Factions']},
          'last_loss': {f: day for f in data['Factions']},        # the day a faction's standing last fell (for cooling)
@@ -1010,9 +1011,10 @@ def from_prelude(st, data=None):
     paid = PRELUDE_ADVANCE + sum(v for f, v in PRELUDE_PAY.items() if f in st.get('Flags', []))
     pc = st.get('Clocks', {})                                       # the prelude's three clocks go on as the city's (P-1 names to the city's Ids)
     clocks = {'riftflare-crossroads': pc.get('Syndicate', 0), 'the-splinter': pc.get('Splinter', 0), 'project-abyss': pc.get('Abyss', 4)}
-    c = new_city(data=data, seed=st.get('Seed', 1), crew=crew, credits=paid, opening=False, clocks=clocks)
+    style = st.get('Style', 'thick')
+    c = new_city(data=data, seed=st.get('Seed', 1), crew=crew, credits=paid, opening=False, clocks=clocks, difficulty=style)
     c['prelude_flags'] = list(st.get('Flags', []))
-    c['style'], c['own_dice'] = st.get('Style', 'thick'), bool(st.get('OwnDice'))
+    c['style'], c['difficulty'], c['own_dice'] = style, style, bool(st.get('OwnDice'))
     c['journal'] = list(st.get('Journal', [])) + c.get('journal', [])
     c['carried'] = True
     ln = (c['data'].get('Lines') or {}).get('OpeningCarried')        # Shakespeare's line for a crew that came from the prelude (asked 12-15)

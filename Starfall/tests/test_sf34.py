@@ -44,7 +44,7 @@ class ANewTail(unittest.TestCase):
         self.assertEqual(sector.here(st)['Name'], 'Anchorhold')
         chart = ids(sector.chart_data()['Systems'])
         moved = [s for s in st['Sector']['Systems'] if s['Id'] not in sector.STATIC and
-                 (s['X'], s['Y']) != (chart[s['Id']]['Hex'][0] + (0.5 if chart[s['Id']]['Hex'][1] % 2 else 0.0), chart[s['Id']]['Hex'][1])]
+                 (s['X'], s['Y']) != sector.hex_xy(chart[s['Id']]['Hex'])]
         self.assertGreater(len(moved), 10)
 
 

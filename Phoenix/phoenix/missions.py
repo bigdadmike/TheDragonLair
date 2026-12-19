@@ -232,7 +232,7 @@ def _zion_answer(c, way, out):
 def first_mark(c, out, spend_bp=True):
     """GUARD-1, The First Mark: hold the stair until the count is said. Returns {'result', 'back', 'bp', 'downs', 'rounds'}."""
     P = W()['GUARD-1']
-    diff = c.get('difficulty', 'thick')
+    diff = c.get('difficulty') or c.get('style', 'thick')
     D = c['dice']
     f = rules.Fight(c['crew'], [rules.foe(r, 'a late thing at the window', diff) for r in MARK_START], dice=D)
     out.append(P['FightLines']['start'])
@@ -334,7 +334,7 @@ def _SYN_1(c, way, out):
         out.append(P['Lines']['seller_unnamed'])
         if way == 'HARD':
             out.append(P['Lines']['hard_fewer'])
-            f = rules.Fight(c['crew'], [rules.foe(r, 'a stallholder', c.get('difficulty', 'thick')) for r in STREET], dice=c['dice'])
+            f = rules.Fight(c['crew'], [rules.foe(r, 'a stallholder', c.get('difficulty') or c.get('style', 'thick')) for r in STREET], dice=c['dice'])
             r = f.run()
             rules.after_fight(c['crew'])
             out.append('THE FIGHT: five of the Underveil\'s stallholders. %s in %d rounds%s.' % ('WON' if r['result'] == 'won' else 'LOST', r['rounds'],

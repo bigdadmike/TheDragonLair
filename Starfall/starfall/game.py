@@ -1749,7 +1749,10 @@ def chart(state):
                 'Target': s['Id'] == t.get('Target'), 'Log': s['Id'] in logged, 'Rivals': [rivals.info(r)['Ship'] for r in state['Rivals'] if r['At'] == s['Id']]}
                for s in state['Sector']['Systems']]
     lanes = sorted({tuple(sorted((s['Id'], j))) for s in state['Sector']['Systems'] for j in s['Links']})
-    return {'Systems': systems, 'Lanes': [list(l) for l in lanes], 'W': 13.5, 'H': 9, 'Route': route if len(route) > 1 else []}
+    xs = [s['X'] for s in systems]
+    x0 = min(xs) if xs else 0.0
+    w_span = max(12.5, (max(xs) - x0) + 1.0) if xs else 13.5
+    return {'Systems': systems, 'Lanes': [list(l) for l in lanes], 'X0': x0, 'W': w_span, 'H': 9, 'Route': route if len(route) > 1 else []}
 
 
 def view(state):
@@ -1784,5 +1787,6 @@ def load(path):
     quirks.ensure(state)                                      # SF-18: an older save's Marigold gets her quirks
     gear.ensure(state)                                        # SF-20: and a captain who took the kit, its things
     sector.refresh_words(state)                               # SF-27: the chart's words as they are now
+    sector.migrate_hexes(state)                               # SF-97: align pre-0.15.5 chart X/Y & Hex to axial coordinates
     sector.ensure_ports(state)                                # Gandor s18.1: an older save's ports get the five new goods
     return state

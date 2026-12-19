@@ -1620,13 +1620,14 @@ class App(object):
         w, h = max(200, c.winfo_width()), max(120, c.winfo_height())
         strip = not big and w > 2 * h                                   # owner 15:20: the chart as a strip across the top
         pad = 50 if big else 35
+        x0 = float(m.get('X0', 0.0))
         if strip:
             key_w = 300                                                 # the legend sits in a column at the right
             sx, sy = (w - key_w - 2 * pad) / float(m['W'] - 1), (h - 44) / float(m['H'] - 1)
-            at = {s['Id']: (pad + s['X'] * sx, 30 + s['Y'] * sy) for s in m['Systems']}
+            at = {s['Id']: (pad + (s['X'] - x0) * sx, 30 + s['Y'] * sy) for s in m['Systems']}
         else:
             sx, sy = (w - 2 * pad) / float(m['W'] - 1), (h - 100 - (40 if big else 30)) / float(m['H'] - 1)
-            at = {s['Id']: (pad + s['X'] * sx, (60 if big else 44) + s['Y'] * sy) for s in m['Systems']}
+            at = {s['Id']: (pad + (s['X'] - x0) * sx, (60 if big else 44) + s['Y'] * sy) for s in m['Systems']}
         by = {s['Id']: s for s in m['Systems']}
         if self.prefs.get('Pictures', True):
             look.stars(c, w, h, seed=11, n=int(w * h / 900))                # the dark between the lanes (SF-4)

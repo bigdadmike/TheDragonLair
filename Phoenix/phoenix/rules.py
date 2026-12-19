@@ -233,12 +233,34 @@ def _half_up(x):
     deals 20. The DM Shield's Math.round gives 11 and 21; that is the Shield's, not this game's."""
     return round(x)
 
-def scale_hazard(h, difficulty):
-    """hazard = (every n rounds, save DC, dice, sides). Story halves the dice, master 3d6 for 2d6 (Chapter 10 / the sim)."""
-    if not h: return None
-    k = DIFFICULTY[difficulty]["hazard"]
-    if k == 0.5: return (h[0], h[1], max(1, h[2] // 2), h[3])
-    if k == 1.5: return (h[0], h[1], 3, h[3])
+def scale_hazard_damage(raw_roll, difficulty="thick"):
+    """GM_Ruling_GEM-49 s1.1: scale rolled hazard damage by DIFFICULTY[difficulty]['hazard'] (0.5x story, 1.0x thick, 1.5x master)
+    so 1d6 (avg 3.5 -> 5.33) and 1d8 (avg 4.5 -> 6.75 exact) hit true 1.5x on master instead of tripling to 3d6/3d8."""
+    k = DIFFICULTY.get(difficulty, DIFFICULTY["thick"])["hazard"]
+    if k == 1.0:
+        return int(raw_roll)
+    return max(1, int(round(raw_roll * k)))
+
+
+def scale_hazard(h, difficulty="thick"):
+    """Scale either a rolled damage total (int/float) or a hazard tuple (every n rounds, save DC, dice, sides) by difficulty.
+    GM_Ruling_GEM-49 s1.1: never hardcodes 3 dice on 1d6/1d8."""
+    if h is None or h == () or h == []:
+        return None
+    if isinstance(h, (int, float)):
+        return scale_hazard_damage(h, difficulty)
+    k = DIFFICULTY.get(difficulty, DIFFICULTY["thick"])["hazard"]
+    if k == 1.0:
+        return h
+    n, s = int(h[2]), int(h[3])
+    if k == 0.5:
+        if n >= 2:
+            return (h[0], h[1], max(1, n // 2), s)
+        return (h[0], h[1], 1, max(2, s // 2))
+    if k == 1.5:
+        if n >= 2:
+            return (h[0], h[1], max(1, int(round(n * 1.5))), s)
+        return (h[0], h[1], 1, max(2, int(round(s * 1.5))))
     return h
 
 # ---------------------------------------------------------------------------- the crew (Appendix A, level 3)
@@ -328,8 +350,9 @@ class Fight:
     """One fight of the crew against foes, played by the iconics' sim's rules (research/sim_phx_adventure_iconics.py),
     draw for draw, so its measured numbers stand. Each crew member acts with their own sheet (lesson 5).
     hazard = (every n rounds, Dex save DC, dice, sides) or None. .log holds one line a thing that happened."""
-    def __init__(self, crew, foes, hazard=None, dice=None):
+    def __init__(self, crew, foes, hazard=None, dice=None, difficulty="thick"):
         self.crew, self.foes, self.hazard = crew, [dict(f) for f in foes], hazard
+        self.difficulty = difficulty
         self.dice = dice or Dice(); self.rnd = 0; self.downs = 0; self.log = []; self.over = None
     def _crew_turn(self, p):
         if p.get("level", 3) >= 6: return self._crew_turn_sheet(p)     # Gandor 15:34: from level 6 the fight reads the sheet row
@@ -433,7 +456,8 @@ class Fight:
         if hz and self.rnd % hz[0] == 0:
             for p in self.crew:
                 if p["hp"] <= 0: continue
-                dm = _dd(D, hz[2], hz[3]); dm = dm // 2 if D.randint(1, 20) + p["dex_save"] >= hz[1] else dm
+                dm = scale_hazard_damage(_dd(D, hz[2], hz[3]), self.difficulty)
+                dm = dm // 2 if D.randint(1, 20) + p["dex_save"] >= hz[1] else dm
                 p["hp"] -= dm; self.log.append("the hazard: %s takes %d" % (p["name"], dm))
                 if p["hp"] <= 0: p["hp"] = 0; self.downs += 1; self.log.append("%s is down" % p["name"])
         if not any(p["hp"] > 0 for p in self.crew): self.over = "lost"; return self.over
