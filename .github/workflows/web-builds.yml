@@ -10,6 +10,7 @@ on:
             'AlteredHorizon/altered/**', 'AlteredHorizon/view/**', 'AlteredHorizon/data/**', 'AlteredHorizon/portraits/**', 'AlteredHorizon/web/**',
             'Phoenix/phoenix/**', 'Phoenix/view/**', 'Phoenix/data/**', 'Phoenix/art/**', 'Phoenix/sound/**', 'Phoenix/web/**',
             'Clearance/clearance/**', 'Clearance/view/**', 'Clearance/web/**',
+            'Grindline/*.py', 'Grindline/*.json', 'Grindline/VERSION.txt', 'Grindline/web/**', 'Grindline/art/board_kawaii/**',
             '.github/workflows/web-builds.yml']
   workflow_dispatch:
 concurrency:
@@ -54,12 +55,15 @@ jobs:
           build Phoenix "Children of the Rift" phoenix view data art sound
           # CLEARANCE's first browser build (Webs WEB-02 wrapper). Last, and allowed to fail, so it never holds up the others.
           build Clearance "CLEARANCE" clearance view || echo "CLEARANCE browser build failed; the other games still ship"
+          # GRINDLINE (2026-12-20): no pygbag. A static page: the 3D board in three.js, the rules (grindline_play.py) in Pyodide.
+          bash Grindline/web/build.sh Grindline/play || echo "GRINDLINE browser build failed; the other games still ship"
       - name: Commit the builds
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           git add Starfall/play Ashfall/play SplitHorizon/play NinthLamp/play AlteredHorizon/play Phoenix/play
           [ -d Clearance/play ] && git add Clearance/play
+          [ -d Grindline/play ] && git add Grindline/play
           git diff --cached --quiet && exit 0
           git commit -m "Browser builds (pygbag)"
           for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 7; done
