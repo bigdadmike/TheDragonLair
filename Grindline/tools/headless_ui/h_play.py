@@ -19,6 +19,7 @@ SCRIPT = {
     "cc_step_rares": ["2", "5"],
     "cc_step_gear": ["1"],
     "cc_step_token": ["6"],
+    "cc_step_character": ["4"],
     "cc_season": ["1"],
     "title_mode": ["standard_36"],
     "title_expansions": ["go"],
@@ -118,20 +119,24 @@ def run(mod):
                     e0["btn"].on_mouse_enter()
                     R("hand_hover_073")
                     checks["hover073_big"] = bool(u3["hover"]["front"].enabled) and abs(u3["hover"]["front"].scale_x - 0.30) < 1e-6
-                    checks["hover073_text_side"] = bool(u3["hover"]["back"].enabled)
+                    # 0.7.9 (Michael): hover shows the normal side only, never the art, and no second card
+                    checks["hover073_text_side"] = (u3["checks"].get("hover_side") == "text"
+                                                    and u3["hover"]["front"].texture is not e0["tex"]
+                                                    and not u3["hover"]["back"].enabled)
                     checks["hover073_no_play_box"] = not g["big_card_root"].enabled
                     e0["btn"].on_mouse_exit()
                     e0["btn"].on_click()
-                    checks["click_opens_at_once"] = bool(g["big_card_root"].enabled)     # 0.7.6: no double-click wait
+                    checks["click_waits_for_double"] = not bool(g["big_card_root"].enabled)   # 0.7.9
                     u3["click"]["t"] -= 1.0
                     g["UI073_DRIVER"].update()
                     R("hand_selected_play_window")
                     checks["click_opens_play_window"] = bool(g["big_card_root"].enabled)
+                    checks["play_window_opens_on_text_side"] = g["big_card_art"].texture is not e0["tex"]
                     checks["hover_hidden_when_box_open"] = not u3["hover"]["front"].enabled
                     tex_before = g["big_card_art"].texture
                     g["flip_big_card"]()
                     R("play_window_flipped")
-                    checks["flip_shows_text_side"] = g["big_card_art"].texture is not tex_before and u3["flip"]["on"]
+                    checks["flip_shows_text_side"] = g["big_card_art"].texture is e0["tex"] and u3["flip"]["on"]
                     g["set_highlighted_card"](None)
                     checks["hover_checked"] = True
                     g["open_standings"]()
@@ -169,11 +174,11 @@ def run(mod):
                 if playable and "double_checked" not in checks and LS.get("week") == 1:
                     e = playable[0]
                     e["btn"].on_click(); e["btn"].on_click()
-                    # 0.7.6: a double click only opens the Play Card window; the card waits for Play Card
-                    checks["double_click_never_plays"] = bool(LS.get("waiting_pick")) and bool(g["big_card_root"].enabled)
+                    # 0.7.9 (Michael): a double click plays the card straight from the rack
+                    checks["double_click_plays"] = (g["UI073_STATE"]["checks"].get("double_click_played") == e["name"]
+                                                    and not bool(g["big_card_root"].enabled))
                     checks["double_checked"] = True
-                    g["choose_candidate"](e["cand"])
-                    J(f"  double-click opened the Play window; Play Card played {e['name']}")
+                    J(f"  double-click played {e['name']} from the rack")
                     plays_this_week += 1
                     acted = True
                     continue
@@ -222,6 +227,13 @@ def finish(g, checks, error=False):
     u3 = g.get("UI073_STATE") or {}
     checks["u3"] = u3.get("checks")
     checks["u6"] = dict((g.get("UI076_STATE") or {}).get("checks") or {})
+    checks["u0710"] = {k: v for k, v in ((g.get("UI0710_STATE") or {}).get("checks") or {}).items()}   # 0.7.10
+    try:
+        _tv = getattr(g["gp"], "TRAVELLERS", None)
+        checks["travellers"] = _tv.state() if _tv is not None else None
+        checks["traveller_log"] = [t for _, t in (_tv.log if _tv is not None else [])][-8:]
+    except Exception:
+        pass
     try:                                   # 0.7.5 property layer
         import grindline_ui075 as _u5
         checks["u5"] = dict(_u5._ST.get("checks") or {})

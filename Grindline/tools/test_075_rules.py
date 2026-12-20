@@ -136,8 +136,8 @@ def test_starting_rares_and_offers():
 def test_modes_and_endless():
     gm.load()
     m36, m48, me = gm.get("standard_36"), gm.get("extended_48"), gm.get("endless")
-    assert m36["corner_office_max_week"] == 33 and m36["bankdiv"] == 240     # 0.7.7: Clock GEM-182
-    assert m48["corner_office_max_week"] == 44 and m48["bankdiv"] == 320
+    assert m36["corner_office_max_week"] == 34 and m36["bankdiv"] == 280     # 0.7.12: Clock GEM-207
+    assert m48["corner_office_max_week"] == 45 and m48["bankdiv"] == 380   # 0.7.12: Clock GEM-207
     assert me["act_len"] == 9 and me["year_len"] == 36 and me["retire_min_week"] == 18
     data = gp.load_data()
     gm.apply_mode(gp, data, "endless")

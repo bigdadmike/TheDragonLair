@@ -394,6 +394,7 @@ LEGACY_053 = ("--legacy-053" in ARG)                    # 0.6.0: 0.5.3 rules (no
 NO_NEWS = "--no-news" in ARG or LEGACY_053            # 0.6.0: no Crosstown Herald
 LEGACY_061 = ("--legacy-061" in ARG)                    # 0.7.3: 0.6.1 rules (no 0.6.2 insurance/exchange/idle pay)
 NO_PROPERTY = ("--no-property" in ARG)                  # 0.7.5 property: no lots
+NO_TRAVELLERS = ("--no-travellers" in ARG)              # 0.7.10: no Postman, Clown, Tax Collector, Bandit, Ice Cream Man
 NO_ROLE_DECKS = ("--no-role-decks" in ARG)              # 0.7.6: no role decks or Experience
 NO_SQUARES = ("--no-squares" in ARG)                    # 0.7.3: squares keep only their pre-0.7.3 rules (no landing events, no bump)
 _ts_raw = ARG[ARG.index("--turn-speed") + 1].lower() if ("--turn-speed" in ARG and ARG.index("--turn-speed") + 1 < len(ARG)) else "1x"
@@ -3090,7 +3091,11 @@ def paint_procedural_kawaii_card_pil(card, act="shift", ch=4, eff_str="", rules_
 # so they borrow Prism's full art instead of falling back to a painted card.
 FULL_ART_ALIASES = {"shift_1": "st_standard", "shift_2": "st_standard", "shift_3": "st_standard",
                     "shift_4": "st_standard", "shift_5": "st_standard",
-                    "study_1": "st_class", "study_2": "st_class"}
+                    "study_1": "st_class", "study_2": "st_class",
+                    # 0.7.9 (GEM-209): ten of Prism's pictures carry working names; point them at their cards
+                    "c_birthday": "c_bday", "c_dogs": "c_dogwalk", "c_doubleback": "c_double",
+                    "c_assembly": "c_ikea", "c_linkedup": "c_linkedin", "c_trainee": "c_train_new",
+                    "i_hr": "i_hr_cc", "i_bounce": "i_reply_back", "i_spreadsheet": "i_leak", "i_monitor": "i_unplug"}
 
 
 def alias_full_art_cards(table):
@@ -5208,7 +5213,7 @@ dock_bg = Entity(parent=camera.ui, model="quad", texture=UI_KIT_TEX.get("tray"),
                  color=color.white, scale=(TRAY_W, 0.056), position=(UI_LEFT + TRAY_W * 0.5, -0.466), z=0.05)
 dock_hint_bg = Entity(parent=camera.ui, model="quad", texture=UI_KIT_TEX.get("hint_pill"),
                       color=color.white, scale=(1.02, 0.036), position=(UI_LEFT + 0.525, -0.466), z=0.01, enabled=False, unlit=True)
-dock_hint = Text("Hover a card to inspect  ·  Click Play Card to use  ·  Click End Week when done",
+dock_hint = Text("Hover a card to read it  ·  Click to open  ·  Double-click to play  ·  End Week when done",
                  parent=camera.ui, position=(UI_LEFT + 0.022, -0.456), scale=0.66, color=INK_DARK, z=-0.01)
 
 deck_back_pile = Entity(parent=camera.ui, model="quad", texture=CARD_BACK_TEX,
@@ -5654,7 +5659,7 @@ except Exception as _sv_exc:
     print(f"[grindline3d] save/load unavailable: {_sv_exc}")
     SAVE074 = None
     SAVE_REC = None
-GAME_VERSION = "0.7.8"
+GAME_VERSION = "0.7.12"
 try:
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "VERSION.txt"), encoding="utf-8") as _vf:
         GAME_VERSION = _vf.read().strip() or GAME_VERSION
@@ -6031,6 +6036,7 @@ def engine_worker():
                 PATH_CHOICE = CC_FLOW.wiz.state.get("path", PATH_CHOICE)
                 LATEST_STATE["player_display_name"] = CC_FLOW.wiz.state.get("player_name") or "You"
                 LATEST_STATE["cc_token"] = CC_FLOW.wiz.state.get("token_id")
+                LATEST_STATE["cc_character"] = CC_FLOW.wiz.state.get("character_id")   # 0.7.10 standee pick
                 LATEST_STATE["cc_flow"] = CC_FLOW
             except Exception as _cc_exc2:
                 print(f"[grindline3d] Character creation skipped: {_cc_exc2}")
@@ -6256,6 +6262,26 @@ def engine_worker():
                                             difficulty=DIFF_CHOICE)
     except Exception as _e075:
         print(f"[grindline3d] 0.7.5 property not started: {_e075}")
+    gp.TRAVELLERS = None
+    gp.LOTTERY = None
+    try:
+        if not (NO_TRAVELLERS or LEGACY_053 or LEGACY_061):
+            import grindline_travellers as _gtv
+            _tv_doc = _gtv.load(here_live)
+            if _tv_doc:
+                gp.TRAVELLERS = _gtv.Travellers(_tv_doc, SEED, say=gui_say, ask=gui_ask, auto=is_bot,
+                                                difficulty=DIFF_CHOICE)   # 0.7.10: the five travellers
+    except Exception as _e0710:
+        print(f"[grindline3d] 0.7.10 travellers not started: {_e0710}")
+    gp.LOTTERY = None
+    try:
+        if not (("--no-lottery" in ARG) or LEGACY_053 or LEGACY_061):
+            import grindline_lottery as _glt
+            _lt_doc = _glt.load(here_live)
+            if _lt_doc:
+                gp.LOTTERY = _glt.Lottery(_lt_doc, SEED, say=gui_say, ask=gui_ask, auto=is_bot)   # 0.7.11: Weekly Draw
+    except Exception as _e0711:
+        print(f"[grindline3d] 0.7.11 lottery not started: {_e0711}")
     # 0.7.4: the game mode chosen on the title screen (tests and bots keep the classic 24 weeks unless --mode)
     LATEST_STATE["mode"] = None
     try:
@@ -6291,6 +6317,8 @@ def engine_worker():
         gp.G076 = _g076.install(gp, data=data, here=here_live, seed=SEED, diff=DIFF_CHOICE, auto=is_bot, say=gui_say,
                                 ask=gui_ask, legacy=(LEGACY_053 or LEGACY_061), family=_fam076,
                                 roles=not (CLASSIC_DECK or NO_ROLE_DECKS))
+        if gp.G076 is not None:
+            gp.G076.iron_grind = ("--iron-grind" in ARG) and DIFF_CHOICE == "master"   # 0.7.11: opt-in hard Clinic
         LATEST_STATE["family_table"] = _fam076
     except Exception as _g076_exc:
         print(f"[grindline3d] 0.7.6 rules not started: {_g076_exc}")
@@ -8563,6 +8591,8 @@ def restart_season(new_seed=None):
     gp.DESK = None
     gp.SQUARES = None
     gp.PROPERTY = None
+    gp.TRAVELLERS = None
+    gp.LOTTERY = None
 
     SEASON_PLAYERS.clear()
     SAY_BUFFER.clear()
@@ -9344,7 +9374,20 @@ def _update_hover_tooltips_and_tiles():
         end_wk_btn.texture = UI_KIT_TEX.get("end_hover" if in_end else "end_normal")
 
     # 3. Tray Card Mouse Hover (fallback for environments where `on_mouse_enter` only fires on collider tick)
-    if LATEST_STATE["waiting_pick"] and tray_entries and not endweek_confirm_root.enabled and not LATEST_STATE["waiting_modal"] and not herald_paper_root.enabled and not cutin_root.enabled:
+    _thh = globals().get("TRAY_HOVER_HOOK")
+    if callable(_thh):
+        # 0.7.9 (Michael): hovering the rack only previews the card's normal side; a click opens the Play window
+        _slot = None
+        if tray_entries and not endweek_confirm_root.enabled and not LATEST_STATE["waiting_modal"] and not herald_paper_root.enabled and not cutin_root.enabled and not big_card_root.enabled and -0.495 <= my <= -0.295:
+            for ent in tray_entries:
+                if abs(mx - ent["btn"].x) <= 0.064:
+                    _slot = ent["slot"]
+                    break
+        try:
+            _thh(_slot)
+        except Exception:
+            pass
+    elif LATEST_STATE["waiting_pick"] and tray_entries and not endweek_confirm_root.enabled and not LATEST_STATE["waiting_modal"] and not herald_paper_root.enabled and not cutin_root.enabled:
         if -0.495 <= my <= -0.295:
             for ent in tray_entries:
                 if abs(mx - ent["btn"].x) <= 0.064:
@@ -10460,6 +10503,25 @@ except Exception as _ui076_exc:
     import traceback as _tb076
     _tb076.print_exc()
     print(f"[grindline3d] 0.7.6 race strip and role layer failed to load: {_ui076_exc}")
+try:
+    import grindline_ui0710 as _UI0710
+    _UI0710.install(globals())
+except Exception as _ui0710_exc:
+    import traceback as _tb0710
+    _tb0710.print_exc()
+    print(f"[grindline3d] 0.7.10 standees and travellers layer failed to load: {_ui0710_exc}")
+try:
+    import grindline_libhelp.screens as _LIBHELP   # 0.7.10.1: Card Library (C, F2) and Help (F1, ?)
+    _LIBHELP.install(globals())
+except Exception as _lh_exc:
+    import traceback as _tblh
+    _tblh.print_exc()
+    print(f"[grindline3d] Card Library and Help failed to load: {_lh_exc}")
+try:
+    import grindline_ui0711 as _UI0711           # 0.7.11: add-on and signature standees on the lots
+    _UI0711.install(globals())
+except Exception as _u11_exc:
+    print(f"[grindline3d] 0.7.11 lot standees failed to load: {_u11_exc}")
 
 WORKER_THREAD = threading.Thread(target=engine_worker, daemon=True)
 WORKER_THREAD.start()

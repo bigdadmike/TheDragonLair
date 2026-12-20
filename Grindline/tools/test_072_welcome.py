@@ -19,7 +19,7 @@ seq = iter(["guide", "back", "new"])
 check(f.run_title(lambda m: next(seq)) == "new", "title -> field guide -> back -> Start New Game")
 check(wf.WelcomeFlow(data, deck, seed=7).run_title(lambda m: "quit") == "quit", "title Quit")
 t = wf.title_menu()
-check([o["key"] for o in t["options"]] == ["new", "continue", "guide", "quit"] and t["options"][1]["disabled"],
+check([o["key"] for o in t["options"]] == ["new", "continue", "guide", "library", "help", "quit"] and t["options"][1]["disabled"],
       "title options, Continue dimmed until saving exists")
 
 # 2. friendly welcome offers the three difficulties first

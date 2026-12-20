@@ -76,15 +76,33 @@ def _pil_bubble(kind, aspect):
     return im.resize((W, H), Image.LANCZOS)
 
 
+def _sprite_bubble(path, aspect, h=128):
+    """0.7.9: Prism's pill sprite is one wide 8:1 pill. Buttons come in every width, so keep the two rounded ends
+    (one height wide each) and stretch only the straight middle, so short buttons don't get squashed ends."""
+    from PIL import Image
+    src = Image.open(path).convert("RGBA")
+    bbox = src.getbbox() or (0, 0, src.width, src.height)
+    src = src.crop(bbox)
+    sh = src.height
+    src = src.resize((max(2, int(src.width * h / sh)), h), Image.LANCZOS)
+    W = max(h, int(round(h * aspect)))
+    cap = max(1, min(h, src.width // 2 - 1, W // 2 - 1))
+    out = Image.new("RGBA", (W, h), (0, 0, 0, 0))
+    out.paste(src.crop((0, 0, cap, h)), (0, 0))
+    mid = src.crop((cap, 0, src.width - cap, h)).resize((W - 2 * cap, h), Image.LANCZOS)
+    out.paste(mid, (cap, 0))
+    out.paste(src.crop((src.width - cap, 0, src.width, h)), (W - cap, 0))
+    return out
+
+
 def bubble_tex(kind, aspect):
     kind = kind if kind in KINDS else "normal"
     key = (kind, round(max(1.0, min(14.0, aspect)) * 2) / 2.0)
     if key not in _ST["cache"]:
         art = os.path.join(HERE, "art", "ui_077", f"bubble_{kind}.png")
         try:
-            if os.path.isfile(art):                 # Prism's sprite, when it lands (GEM-206)
-                from PIL import Image
-                pil = Image.open(art).convert("RGBA")
+            if os.path.isfile(art):                 # Prism's sprite (GEM-206), stretched by its middle only
+                pil = _sprite_bubble(art, key[1])
             else:
                 pil = _pil_bubble(kind, key[1])
             tx = Texture(pil)

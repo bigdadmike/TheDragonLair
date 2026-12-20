@@ -25,8 +25,11 @@ def scripted(answers):
 
 
 def doc():
-    """The fronting layout (most unit tests are written against it); falls back to the shipped file."""
-    return fronts_doc()
+    """The fronting layout (most unit tests are written against it); falls back to the shipped file.
+    0.7.11: these are the 0.7.5 rules, so improvements stay off here (tools/test_0711.py covers them)."""
+    d = fronts_doc()
+    d["_no_improvements"] = True
+    return d
 
 
 def seats(n=4):

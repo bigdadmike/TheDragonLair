@@ -1,0 +1,319 @@
+{
+  "format": "grindline_property_improvements_text/1",
+  "about": "GRINDLINE property improvements, Signature builds (Nice Place / Villa / B&B), B&B traveller lodging, add-on events/repairs, Heart hooks, and Gandor pass scenes (P1_GEM-218, Quill). Keyed to GRINDLINE_property_improvements_DRAFT.json. Pure ASCII, 0 exclamation marks.",
+  "improvements": {
+    "cafe": {
+      "name": "Corner Cafe",
+      "family": "storefront",
+      "pitch": "Espresso steam, warm pastries, and steady neighborhood foot traffic right out front.",
+      "effect_line": "+{rent_add} rent, +{income_add}/wk income, +{footfall} bank footfall per passing rival. Visitors can stop in for sit-down coffee.",
+      "built_ticker": "Roz Tuttle: {owner} just opened a Corner Cafe at {lot}. The whole block smells like fresh roast.",
+      "district_flavor": {
+        "Southside": "Formica counter, chipped mugs, and the best three-dollar pour in Crosstown.",
+        "Northgate": "Chalkboard menu packed with study-group regulars and oat-milk refills.",
+        "Midtown": "Brushed brass espresso bar where lanyards queue two deep before nine.",
+        "Harborline": "Sunlit patio tables with salt breeze and cinnamon rolls warm from the oven."
+      }
+    },
+    "corner_shop": {
+      "name": "Corner Shop",
+      "family": "storefront",
+      "pitch": "Umbrellas, snacks, and Weekly Draw tickets under a bright striped awning.",
+      "effect_line": "+{rent_add} rent, +{income_add}/wk income, +{footfall} footfall, 10% off counters, and sells Weekly Draw tickets (+{ticket_cut} owner cut).",
+      "built_ticker": "Roz Tuttle: {owner} opened a Corner Shop at {lot}. Umbrellas by the door and lottery tickets at the register.",
+      "district_flavor": {
+        "Southside": "Narrow aisles stocked with dry socks, soup cans, and honest change.",
+        "Northgate": "Notebooks, highlighters, and late-night snacks one block off the quad.",
+        "Midtown": "Ties, raincoats, and emergency chargers for commuters sprinting to the towers.",
+        "Harborline": "Sunscreen, postcards, and cold ginger beer beside the pier walkway."
+      }
+    },
+    "community_garden": {
+      "name": "Community Garden",
+      "family": "green",
+      "pitch": "Raised cedar beds, shared watering cans, and a block that looks out for each other.",
+      "effect_line": "+{rent_add} rent, +{income_add}/wk income, +{joy} Sunday Joy, +{district_income} Sunday income for every lot in {district}, blocks weed/sofa repairs.",
+      "built_ticker": "Roz Tuttle: {owner} turned {lot} into a Community Garden. Even the neighboring landlords look happier.",
+      "district_flavor": {
+        "Southside": "Heirloom tomatoes in painted milk crates and neighbors trading basil stems.",
+        "Northgate": "Neat herb rows labeled in chalk by Botany students between lectures.",
+        "Midtown": "A pocket of green rosemary tucked improbably between two glass towers.",
+        "Harborline": "Salt-hardy lavender, wooden benches, and a clear view of the bay."
+      }
+    },
+    "mural": {
+      "name": "Neighborhood Mural",
+      "family": "green",
+      "pitch": "A bold painted wall panel that turns your curb into Crosstown's favorite photo stop.",
+      "effect_line": "+{rent_add} rent, +{income_add}/wk income, +{clout} Clout every {clout_every} Sundays, and +{district_val_pct}% district lot values.",
+      "built_ticker": "Roz Tuttle: Fresh paint on {lot}. {owner}'s new Mural already has half the street taking photos.",
+      "district_flavor": {
+        "Southside": "Warm terracotta skyline with a giant sleeping bodega cat curled across the brick.",
+        "Northgate": "Owls, open books, and bright geometric stars facing the campus crosswalk.",
+        "Midtown": "Crisp art-deco clockwork painted in gold leaf and slate blue.",
+        "Harborline": "Pastel sailboats, lighthouses, and gulls swooping across a sunny harbor wall."
+      }
+    },
+    "solar_roof": {
+      "name": "Solar Roof",
+      "family": "roof",
+      "pitch": "Clean glass panels that trim your Sunday bills and laugh at Midtown blackouts.",
+      "effect_line": "+{rent_add} rent, +{income_add}/wk income, $0 upkeep, halves lot upkeep, -40% repair chance, counters Rolling Blackout, 2x Solar Grid Credit.",
+      "built_ticker": "Roz Tuttle: {owner} bolted a Solar Roof onto {lot}. The utility meter is practically spinning backward.",
+      "district_flavor": {
+        "Southside": "Tilted panels catching every ray above the laundry lines.",
+        "Northgate": "Tidy campus-grade array wired straight into a humming battery box.",
+        "Midtown": "Sleek dark-blue glass angled neatly past the tower shadows.",
+        "Harborline": "Bright unobstructed bay sun charging all week long."
+      }
+    },
+    "rooftop_deck": {
+      "name": "Rooftop Deck",
+      "family": "roof",
+      "pitch": "String lights, cedar chairs, and a sunset view good enough to bury any old grudge.",
+      "effect_line": "+{rent_add} rent, +{income_add}/wk income, +{joy} Sunday Joy, plus Rooftop Party once per Act (4h: +3 Joy, +2 Clout, end 1 grudge).",
+      "built_ticker": "Roz Tuttle: String lights went up over {lot}. {owner} just finished a Rooftop Deck.",
+      "district_flavor": {
+        "Southside": "Folding chairs, potted ferns, and warm music drifting over the brick blocks.",
+        "Northgate": "Quiet cedar planks overlooking the clock tower and autumn trees.",
+        "Midtown": "High string lights framing the Exchange spire at golden hour.",
+        "Harborline": "Salt breeze, deck umbrellas, and front-row seats to the harbor sunset."
+      }
+    },
+    "security_gate": {
+      "name": "Security Gate",
+      "family": "gate",
+      "pitch": "Wrought-iron latch and keypad that keep nuisance repairs and street bandits off your curb.",
+      "effect_line": "+{rent_add} rent, +{income_add}/wk income, blocks nuisance repairs, turns away the Bandit and Clown swaps, plus 1 Neighborhood Watch block per Act.",
+      "built_ticker": "Roz Tuttle: {owner} installed a Security Gate at {lot}. Visitors buzz in; bandits walk right on by.",
+      "district_flavor": {
+        "Southside": "Sturdy painted iron with a brass bell and a polite 'Buzz Twice' plaque.",
+        "Northgate": "Clean dark-green picket gate matching the campus brick.",
+        "Midtown": "Brushed steel keypad with a crisp chime and spotless curb.",
+        "Harborline": "Whitewashed cedar gate with brass hinges built for sea air."
+      }
+    }
+  },
+  "signature_builds": {
+    "window_title": "Choose a Signature Build",
+    "window_subtitle": "Level 2 turns {lot} into a true Crosstown landmark. Pick the place you want it to become.",
+    "rebuild_button": "Rebuild Signature ({cost})",
+    "rebuild_prompt": "Rebuild {lot} from {old_build} into {new_build} for {cost}? Existing add-ons stay if slots allow.",
+    "rebuild_ticker": "Roz Tuttle: Scaffolding is back up at {lot}. {owner} is rebuilding it into a {new_build}.",
+    "sell_addon_button": "Sell {addon} (+{value})",
+    "sell_addon_confirm": "Sell {addon} off {lot} for {value} (50% of cost)?",
+    "cards": {
+      "nice_place": {
+        "name": "Nice Place",
+        "tagline": "Steady family home. Lowest bills, widest add-on space.",
+        "summary": "Standard Level 2 cost and income, {slots} add-on slots, low upkeep ({upkeep}/wk). Safe, steady, and welcoming."
+      },
+      "villa": {
+        "name": "The Villa",
+        "tagline": "Crosstown showpiece. High prestige, high rent, steep upkeep.",
+        "summary": "1.5x build cost, 1.6x tenant income, +{rent_add} rent, +{clout_build} Clout now & +{clout_act} per Act, Villa Weekend rest (1/Act). Max 1 Villa; counts as 2 lots for Tax Collector."
+      },
+      "bnb": {
+        "name": "Bed & Breakfast",
+        "tagline": "A lively guest house fed by Crosstown's comings and goings.",
+        "summary": "1.1x build cost, {slots} add-on slots, Sunday guest nights paid by the bank ({rate}/guest, 2x Fair Week), Stay the Night for visitors, and Traveller lodging perks."
+      }
+    },
+    "district_level_names": {
+      "villa": {
+        "Northgate": "Hilltop Estate Villa",
+        "Midtown": "Penthouse Courtyard Villa",
+        "Harborline": "Waterfront Belvedere Villa"
+      },
+      "bnb": {
+        "Southside": "Stoop & Kettle B&B",
+        "Northgate": "Clocktower Inn B&B",
+        "Midtown": "Brass Bell Guest House",
+        "Harborline": "Harbor Lantern B&B"
+      }
+    },
+    "villa_weekend": {
+      "button": "Villa Weekend (1/Act: Clear {burnout} Burnout, +{joy} Joy; skip this week's Villa income)",
+      "scene": "You lock the gate, put the phone in a drawer, and spend Sunday on the Villa terrace. -{burnout} Burnout, +{joy} Joy.",
+      "ticker": "Roz Tuttle: {owner} took a quiet Villa Weekend at {lot} and came back looking ten years younger."
+    },
+    "stay_the_night": {
+      "button": "Stay the Night at {owner}'s B&B (${price}: +{joy} Joy, clear {burnout} Burnout)",
+      "scene": "Warm quilts, fresh waffles at eight, and zero alarm clocks. You pay {owner} {price}, gain +{joy} Joy, and clear {burnout} Burnout.",
+      "ticker": "Roz Tuttle: {visitor} booked a room at {owner}'s {lot} B&B and left singing praises of the pancakes."
+    },
+    "guest_night_sunday": "Sunday B&B Ledger ({lot}): {guests} guest nights at {rate} each = +{total} paid by Crosstown travelers."
+  },
+  "bnb_traveller_lodging": {
+    "postman": "Arthur Bell stayed the night at your {lot} B&B and left a stamped envelope by the kettle. Draw 1 card.",
+    "clown": "Pippo Grin put on a backyard puppet show at your {lot} B&B. Guests tipped generously: +{cash}, +{joy} Joy.",
+    "ice_cream_man": "Sal Marino parked his bell truck beside your {lot} B&B all weekend. +{joy} Joy and double guest nights.",
+    "tax_collector": "Milton Ledger slept like a log at your {lot} B&B. Off duty and grateful, he skips you on his next tax visit.",
+    "bandit_ungated": "Ricky Slate checked out of your {lot} B&B through the back window with the petty-cash tin. -{cash}.",
+    "bandit_gated": "Ricky Slate rattled the Security Gate at your {lot} B&B, sighed, and moved one square down the road."
+  },
+  "neighbourhood_watch": {
+    "blocked_line": "Neighborhood Watch spotted Ricky Slate coming down the block. Your Security Gate crew sent him packing (1/Act).",
+    "ticker": "Roz Tuttle: {owner}'s Security Gate neighbors chased Ricky Slate right off the avenue."
+  },
+  "rooftop_party": {
+    "button": "Host Rooftop Party (4h, 1/Act: +{joy} Joy, +{clout} Clout, end 1 grudge)",
+    "scene": "String lights glow over {lot}, plates pass hand to hand, and the whole block stays past sunset. +{joy} Joy, +{clout} Clout.",
+    "grudge_ended": "Over two cups of cider on {lot}'s roof, {owner} and {rival} laugh off the old score. The grudge is over.",
+    "ticker": "Roz Tuttle: {owner} threw a Rooftop Party at {lot}. Good music, warm lights, and one fewer grudge in Crosstown."
+  },
+  "property_events": {
+    "draws": {
+      "draw_cafe_review": {
+        "for": "owner_addon:cafe",
+        "title": "Rave Cafe Write-Up",
+        "body": "The Herald food column praises the pour-over at {lot}. +{cash}, +{clout} Clout."
+      },
+      "draw_garden_harvest": {
+        "for": "owner_addon:community_garden",
+        "title": "Bumper Garden Harvest",
+        "body": "Baskets of tomatoes and herbs spill off the benches at {lot}. +{cash}, +{joy} Joy."
+      },
+      "draw_mural_fans": {
+        "for": "owner_addon:mural",
+        "title": "Walking Tour Stop",
+        "body": "A Crosstown art walk gathers in front of your Mural at {lot}. +{clout} Clout, +{joy} Joy."
+      },
+      "draw_bnb_five_star": {
+        "for": "owner_sig:bnb",
+        "title": "Five-Star Guestbook Note",
+        "body": "Travelers rave about the homemade jam at your {lot} B&B. +{cash}, +{joy} Joy."
+      },
+      "draw_villa_photo_shoot": {
+        "for": "owner_sig:villa",
+        "title": "Magazine Porch Shoot",
+        "body": "A lifestyle crew rents the steps of your Villa at {lot} for an afternoon. +{cash}, +{clout} Clout."
+      },
+      "draw_corner_shop_regulars": {
+        "for": "owner_addon:corner_shop",
+        "title": "Rainy-Day Umbrella Rush",
+        "body": "A sudden shower empties the umbrella bucket at your {lot} Corner Shop. +{cash}."
+      },
+      "draw_solar_rebate": {
+        "for": "owner_addon:solar_roof",
+        "title": "Clean-Grid Bonus Check",
+        "body": "Your Solar Roof at {lot} fed extra power back into the block all week. +{cash}."
+      },
+      "draw_rooftop_breeze": {
+        "for": "owner_addon:rooftop_deck",
+        "title": "Golden-Hour Acoustic Set",
+        "body": "A neighbor brings an acoustic guitar up to your {lot} Rooftop Deck. +{joy} Joy."
+      }
+    },
+    "repairs": {
+      "rep_deck_splinters": {
+        "for": "owner_addon:rooftop_deck",
+        "title": "Sanded Deck Planks",
+        "body": "Two weathered boards on your {lot} Rooftop Deck need sanding and fresh stain. -{cash}."
+      },
+      "rep_solar_inverter": {
+        "for": "owner_addon:solar_roof",
+        "title": "Solar Inverter Fuse",
+        "body": "The rooftop inverter box at {lot} blinks amber until an electrician swaps a relay. -{cash}."
+      },
+      "rep_gate_buzzer": {
+        "for": "owner_addon:security_gate",
+        "title": "Sticky Gate Buzzer",
+        "body": "The keypad chime on your {lot} Security Gate only hums in B-flat. Quick fix: -{cash}."
+      },
+      "rep_cafe_espresso": {
+        "for": "owner_addon:cafe",
+        "title": "Espresso Gasket Swap",
+        "body": "The steam wand at your {lot} Corner Cafe hissed one time too many. Technician bill: -{cash}."
+      },
+      "rep_garden_trellis": {
+        "for": "owner_addon:community_garden",
+        "title": "Leaning Bean Trellis",
+        "body": "Wind off the bay nudged the cedar trellis at your {lot} Community Garden. Fresh lumber: -{cash}."
+      },
+      "rep_bnb_linen": {
+        "for": "owner_sig:bnb",
+        "title": "Fresh B&B Linen Press",
+        "body": "A full house at your {lot} B&B wore through the spare towel stack. Laundry restock: -{cash}."
+      }
+    },
+    "herald_headlines_optional": [
+      {
+        "id": "news_prop_foodie_week",
+        "category": "gossip",
+        "min_act": 2,
+        "weight": 2,
+        "duration": 1,
+        "scope": "everyone",
+        "icon": "coffee_up",
+        "headline": "FOODIE WEEK SENDS CROSSTOWN HUNTING FOR PASTRIES",
+        "dek": "Food bloggers crisscross every district with little notebooks, packing every Corner Cafe sidewalk table.",
+        "roz_ticker_line": "Foodie Week in Crosstown. If you own a Corner Cafe, put on a second pot.",
+        "tooltip": "Corner Cafe footfall doubles this week."
+      },
+      {
+        "id": "news_prop_tourist_bus",
+        "category": "weather_city",
+        "min_act": 2,
+        "weight": 2,
+        "duration": 1,
+        "scope": "everyone",
+        "icon": "bus_stop",
+        "headline": "TOURIST BUS BREAKS DOWN BY THE BRIDGE; B&BS FILL UP",
+        "dek": "Forty cheerful sightseers need dry pillows tonight, and every Crosstown guest house hangs out the Full sign.",
+        "roz_ticker_line": "A tour bus threw a fan belt on the bridge. Every Bed & Breakfast just had a banner week.",
+        "tooltip": "Every Bed & Breakfast gains +2 bonus guests this Sunday."
+      }
+    ]
+  },
+  "postman_letter_permit": {
+    "id": "letter_building_permit",
+    "title": "Fast-Track Building Permit",
+    "letter": "Stamped in green ink from City Hall: your next property add-on is half price.",
+    "effect_line": "50% off your next property add-on build."
+  },
+  "heart_hooks": {
+    "amb_garden_step": "Neighbors carry seedlings through the gate at {lot}. Your Community Garden counts as a milestone step toward Start the Community Garden.",
+    "amb_truck_step": "Steam rises from your Corner Cafe window at {lot}. A regular asks when the Food Truck hits the pier - counts as a milestone step toward The Food Truck."
+  },
+  "gandor_pass": {
+    "dream_finish_sunday": {
+      "roz_ticker": "Roz Tuttle: Stop the presses and raise a mug. {player} actually saw their dream through this week.",
+      "cast_lines": {
+        "Sam": "Sam sets two plates down and grins. 'I knew you were not just talking about it. Proud of you.'",
+        "Robin": "Robin sketches a quick star on a napkin and slides it across. 'You made room for the real thing.'",
+        "Marcus": "Marcus gives you a firm nod from the doorway. 'Most people let the calendar win. You did not.'",
+        "Ruth": "Ruth calls before seven just to hear your voice. 'Tell me every single detail, and do not skip the good parts.'",
+        "Mrs. Okafor": "Mrs. Okafor leans over the stair rail with a warm tin of cookies. 'I told the whole hallway you would do it.'"
+      },
+      "keepsake_card": {
+        "id": "keepsake_dream_done",
+        "name": "The Keepsake Stub",
+        "cost_h": 0,
+        "effect_line": "0h. Stays in your deck for the rest of the season: +2 Joy whenever you play it.",
+        "flavor": "Tucked behind your transit pass so Monday never forgets what you built."
+      },
+      "finale_echo": "And tucked in your coat pocket through every busy week after: the quiet proof that you kept the dream alive."
+    },
+    "on_the_brink": {
+      "badge": "ON THE BRINK",
+      "tooltip": "{player} meets {win_label}. Hold it until Sunday of Act 4 to win the season.",
+      "roz_announced": "Roz Tuttle: Eyes on the race strip. {player} is On the Brink of {win_label} - hold it till Act 4 to take the crown.",
+      "roz_held": "Roz Tuttle: {player} held the line right into the final act and sealed {win_label}.",
+      "roz_knocked_off": "Roz Tuttle: Crosstown strikes back. {player} slipped off the brink of {win_label} - the race is wide open again."
+    },
+    "clinic_stay": {
+      "title": "Crosstown Clinic Stay (2 Weeks)",
+      "scene": "The nurse takes your phone, hands you a wool blanket, and locks the calendar in a drawer for two weeks. -{cash_lost} cash, -{clout_lost} Clout, and every Burnout card is cleared.",
+      "cast_visits": {
+        "Sam": "Sam sits by the window peeling an orange. 'Two quiet weeks is cheaper than breaking in half.'",
+        "Robin": "Robin brings a stack of paperbacks and zero work updates. 'Crosstown will still be loud when you get back.'",
+        "Marcus": "Marcus drops off fresh socks and a thermos of soup. 'Take the rest. Nobody hands out medals for running dry.'",
+        "Ruth": "Ruth fluffs the pillow once and refuses to talk about bills. 'Just sleep, sweetheart.'",
+        "Mrs. Okafor": "Mrs. Okafor leaves a potted fern on the sill. 'I watered your plants and chased off the flyers.'"
+      },
+      "return_line": "You step back onto the sidewalk with clear eyes, an empty Burnout stack, and a quieter grip on the week.",
+      "roz_ticker": "Roz Tuttle: {player} checked out of Crosstown Clinic after a two-week reset. Clean deck, fresh pace."
+    }
+  }
+}

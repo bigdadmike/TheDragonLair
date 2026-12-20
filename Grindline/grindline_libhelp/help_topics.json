@@ -1,0 +1,1172 @@
+{
+ "meta": {
+  "format": "grindline_help/1",
+  "about": "GRINDLINE in-game Help (Claude, Dec 20 2026, for Michael's 'help system with a searchable index'). Words here; every number is a {@file.path} token read from the game's data files when Help opens. status: in_build / next_build / designed; live_if flips a topic to in_build by itself when its file or key appears. cards: links into the Card Library (uid:<uid>, group:<deck group>, kind:<kind>, or a search).",
+  "written_against": "build 0.7.9, plus Quill's GEM-215/222 text and Gandor's improvements design v2 for what is coming"
+ },
+ "groups": [
+  "Getting started",
+  "Your week",
+  "Cards",
+  "Money and the Market",
+  "The board",
+  "Property",
+  "People and the town",
+  "Winning",
+  "Screens and keys"
+ ],
+ "topics": [
+  {
+   "id": "start_title",
+   "group": "Getting started",
+   "title": "Starting a game",
+   "keywords": [
+    "title screen",
+    "new game",
+    "continue",
+    "season length",
+    "difficulty",
+    "expansions",
+    "players",
+    "dice"
+   ],
+   "body": [
+    "The title screen offers Start New Game, Continue (your newest save), the Field Guide, the Card Library, Help and Quit.",
+    "A new game asks four things in order: season length, expansions, difficulty, and how many people are at this computer. Then you choose whether you roll your own dice or let the game roll.",
+    "Season lengths: Standard {@modes.modes[id=standard_36].weeks} weeks (the default), Extended {@modes.modes[id=extended_48].weeks} weeks, Endless Crosstown, and the Classic {@modes.modes[id=classic_24].weeks}-week season.",
+    "Difficulty: Story-Heavy starts you {@bal.difficulty_modifiers.story.start_bonus|$} richer with gentler rivals; In the Thick of It is the standard game; Master takes {@bal.difficulty_modifiers.master.start_bonus|a$} off your start and rivals work harder. Family Table is a friendly mode for playing with kids: see Family Table."
+   ],
+   "related": [
+    "character_creation",
+    "family_table",
+    "seasons",
+    "expansions"
+   ],
+   "cards": []
+  },
+  {
+   "id": "character_creation",
+   "group": "Getting started",
+   "title": "Making your character",
+   "keywords": [
+    "name",
+    "career path",
+    "job offer",
+    "starting rares",
+    "starter gear",
+    "token",
+    "character picker",
+    "standee"
+   ],
+   "body": [
+    "Every human player makes a character in six steps: a name, a career path (eight ladders, each with its own pay, hours and perks), a first job offer, two starting rare cards, one piece of starter gear and a board token.",
+    "First job offers come in three flavours for each path: steady (signing cash, better pay), high-visibility (Clout and an interview edge) or study-friendly (shorter shifts, starting Credentials). The changes last until your first promotion.",
+    "Starting rares go straight into your week-1 deck. Cash rares pay half in Act 1, three quarters in Act 2 and in full from Act 3.",
+    "The token is only your look on the board. It never changes the numbers."
+   ],
+   "related": [
+    "character_picker",
+    "career"
+   ],
+   "cards": [
+    "group:Job offers",
+    "group:Starter gear",
+    "group:Tokens"
+   ]
+  },
+  {
+   "id": "character_picker",
+   "group": "Getting started",
+   "title": "Choosing your character and standee",
+   "keywords": [
+    "standee",
+    "character picker",
+    "portrait",
+    "player coin",
+    "who am I"
+   ],
+   "status": "next_build",
+   "live_if": "file:grindline_characters.json",
+   "body": [
+    "Step 6 of character creation, Who You Are, lets you pick one of five kawaii characters. The look never changes the numbers. Your piece on the board becomes that character's 2D standee on a round base, always facing the camera.",
+    "The player list on the left shows each player's portrait, cut from the same standee, so the side of the screen matches the board. The rivals are always Tanner, Sloane and Devon, with their own standees.",
+    "Until a picture is on your PC, a drawn stand-in in the character's colour shows in its place."
+   ],
+   "related": [
+    "character_creation",
+    "screen_table"
+   ],
+   "cards": []
+  },
+  {
+   "id": "week",
+   "group": "Your week",
+   "title": "How a week works",
+   "keywords": [
+    "turn",
+    "turn order",
+    "Monday",
+    "Sunday",
+    "commute",
+    "End Week",
+    "week flow"
+   ],
+   "body": [
+    "Monday: the Crosstown Herald prints this week's headline, which changes a rule or two for everyone. Some weeks also open with a city event.",
+    "Commute: roll a d6 (or enter your own roll) and walk. The square you land on does something: a choice, a roll, a shop visit, a lot for sale or a snag.",
+    "Then play cards from your hand. Each card costs hours. You have {@data.meta.base_hours_per_week} hours a week and can push up to {@data.meta.max_overtime_hours} hours of overtime.",
+    "End Week when you are done. The game asks before ending a week with playable cards and hours left.",
+    "Sunday: bills settle (rent once a month, food every week, insurance, upkeep on any lots), dividends pay, rivals take their turns, and the game autosaves."
+   ],
+   "related": [
+    "hours",
+    "landing",
+    "sunday",
+    "herald",
+    "lottery"
+   ],
+   "cards": []
+  },
+  {
+   "id": "hours",
+   "group": "Your week",
+   "title": "Hours, overtime and Burnout",
+   "keywords": [
+    "hours",
+    "overtime",
+    "OT",
+    "burnout",
+    "time"
+   ],
+   "body": [
+    "Hours are the clock of the game. You get {@data.meta.base_hours_per_week} a week. Every card shows its hours in the top-left corner.",
+    "Overtime lets you go past {@data.meta.base_hours_per_week}, up to {@data.meta.max_overtime_hours} more hours. Every {@data.meta.burnout_per_ot_hours} hours of overtime adds a Burnout card to your deck.",
+    "Hours left at End Week are lost, so the game asks before you end early."
+   ],
+   "related": [
+    "burnout",
+    "cards_basics"
+   ],
+   "cards": [
+    "uid:clutter:burnout",
+    "Energy Drink",
+    "All-Nighter"
+   ]
+  },
+  {
+   "id": "joy",
+   "group": "Your week",
+   "title": "Joy",
+   "keywords": [
+    "joy",
+    "happiness",
+    "mood",
+    "meters"
+   ],
+   "body": [
+    "Joy is one of your four meters (Bankroll, Clout, Credentials and Joy, each 0 to 100). It goes up from rest, people, good homes, gear and many squares, and down from snags, bad headlines and Ramen months.",
+    "Most wins need Joy as well as money: a rich, miserable player rarely wins. Hover the Joy meter to see what moved it this week."
+   ],
+   "related": [
+    "winning",
+    "heart",
+    "burnout"
+   ],
+   "cards": [
+    "group:Homes",
+    "Spa Day",
+    "Very Long Bath"
+   ]
+  },
+  {
+   "id": "burnout",
+   "group": "Your week",
+   "title": "Burnout, Hangry and the Clinic",
+   "keywords": [
+    "burnout",
+    "hangry",
+    "clutter",
+    "clinic",
+    "sabbatical",
+    "shred"
+   ],
+   "body": [
+    "Burnout and Hangry are clutter cards. They sit in your hand taking up room. You can play a clutter card for its price to shred it: Burnout costs hours, Hangry costs a snack.",
+    "If clutter piles up, the Burnout Clinic steps in. It looks at {@r076.grl10_watch_list.lever_1_burnout_clinic.monday_hand_clutter_trigger} or more clutter cards in your Monday hand, and at your untreated Burnout and Hangry on Sunday ({@r076.grl10_watch_list.lever_1_burnout_clinic.sunday_untreated_burnout_hangry_threshold.story} on Story, {@r076.grl10_watch_list.lever_1_burnout_clinic.sunday_untreated_burnout_hangry_threshold.thick} on Thick, {@r076.grl10_watch_list.lever_1_burnout_clinic.sunday_untreated_burnout_hangry_threshold.master} on Master).",
+    "On Story and at the Family Table the Clinic is a sabbatical: you take a quiet week ({@r076.family_table.burnout_clinic_replacement.skip_weeks} week) and every Burnout card is shredded. On Thick and Master it ends your season.",
+    "When the Clinic takes you, it's a two-week Clinic Stay: you skip two weeks, pay 15% of your cash and 5 Clout, and every Burnout card is cleared. Your season goes on. Master players can choose the old season loss with --iron-grind.",
+    "Ways out: rest cards, the Gym & Sauna, the Crosstown Clinic square, the Ice Cream Man, and a stop-in at a garden or a Bed & Breakfast."
+   ],
+   "related": [
+    "hours",
+    "gandor_fixes",
+    "travellers"
+   ],
+   "cards": [
+    "group:Clutter",
+    "rest",
+    "shred"
+   ]
+  },
+  {
+   "id": "sunday",
+   "group": "Your week",
+   "title": "Sunday: bills, rent and food",
+   "keywords": [
+    "rent",
+    "bills",
+    "food",
+    "Sunday",
+    "upkeep",
+    "debt",
+    "money"
+   ],
+   "body": [
+    "Food costs {@data.meta.weekly_food_cost|$} every week. Rent for your home comes out once a month (every fourth Sunday). Insurance premiums, subscriptions and the upkeep and tax on any lots you own come out every Sunday.",
+    "If you can't pay the Sunday bill, the bank sells your cheapest lot first."
+   ],
+   "related": [
+    "insurance",
+    "property",
+    "move_house"
+   ],
+   "cards": [
+    "group:Homes",
+    "group:Subscriptions"
+   ]
+  },
+  {
+   "id": "move_house",
+   "group": "Your week",
+   "title": "Moving house",
+   "keywords": [
+    "home",
+    "housing",
+    "loft",
+    "move",
+    "walk-up",
+    "studio",
+    "condo",
+    "buyout"
+   ],
+   "body": [
+    "You start in the Southside Walk-Up. Move House in the Shop window moves you to a better home: more Joy and a shorter commute for more rent.",
+    "The Harborline Loft can be bought outright. Owning it is part of Early Retirement ({@bal.loft_buyout_by_mode.standard_36|$} in a 36-week season)."
+   ],
+   "related": [
+    "sunday",
+    "winning"
+   ],
+   "cards": [
+    "group:Homes"
+   ]
+  },
+  {
+   "id": "cards_basics",
+   "group": "Cards",
+   "title": "Reading and playing cards",
+   "keywords": [
+    "hover",
+    "click",
+    "double-click",
+    "card window",
+    "play card",
+    "put back",
+    "flip",
+    "art",
+    "normal card",
+    "text side"
+   ],
+   "body": [
+    "Hover a card in your rack to read it: you see its normal side, the text card with its cost, effect and flavour. The painted art stays in the rack.",
+    "Click a card to open its window, with Play Card and Put Back. Click the card inside the window to see its art, and again to read it.",
+    "Double-click a card in the rack to play it straight away.",
+    "A card you can't play right now is dimmed, and hovering it tells you why. The colour band shows the card's type: orange Shift, purple Study, green Rest, blue Network, yellow Hustle, pink Reckless, red Rival."
+   ],
+   "related": [
+    "deck",
+    "library_screen",
+    "packs"
+   ],
+   "cards": [
+    "group:Starting hand"
+   ]
+  },
+  {
+   "id": "deck",
+   "group": "Cards",
+   "title": "Your deck, hand and piles",
+   "keywords": [
+    "deck",
+    "discard",
+    "hand size",
+    "draw",
+    "retire",
+    "piles",
+    "deck-builder"
+   ],
+   "body": [
+    "GRINDLINE is a deck-builder. You start with a {@deck.starter.length?14}-card deck and draw a hand of {@data.meta.hand_size} each Monday.",
+    "Press [ to see what is left to draw and ] to see your discard pile. New cards join your deck from Payday Packs, promotions, the Role Draft, shops and Promises. Some cards let you retire a plain card, but the deck never goes below 12 cards."
+   ],
+   "related": [
+    "packs",
+    "cards_basics",
+    "clutter"
+   ],
+   "cards": [
+    "group:Starting hand"
+   ]
+  },
+  {
+   "id": "packs",
+   "group": "Cards",
+   "title": "Payday Packs and other packs",
+   "keywords": [
+    "payday pack",
+    "promotion pack",
+    "act-end pack",
+    "rarity",
+    "common",
+    "uncommon",
+    "rare"
+   ],
+   "body": [
+    "Every third week a Payday Pack: you see four cards and keep one. Roughly 70% are common, 25% uncommon and 5% rare. Each pack also brings a bill (an Overdue Bill or Chores card), and you may retire one plain starter shift.",
+    "On every promotion you also pick one of three cards from your career path. At the end of Acts 1, 2 and 3 an act-end pack offers four cards, uncommon or better, one of them rare.",
+    "Hover a card in a pack to read its normal side, the same as in your rack."
+   ],
+   "related": [
+    "deck",
+    "career",
+    "roles"
+   ],
+   "cards": [
+    "group:Payday Pack",
+    "group:Career path"
+   ]
+  },
+  {
+   "id": "clutter",
+   "group": "Cards",
+   "title": "Clutter cards",
+   "keywords": [
+    "clutter",
+    "overdue bill",
+    "chores",
+    "parking boot",
+    "jury duty",
+    "shred"
+   ],
+   "body": [
+    "Clutter cards are the bad cards that land in your deck: Burnout from overtime, Hangry from missed meals, Overdue Bills from Payday Packs, and snags from squares and rivals.",
+    "Each one can be played for its price to shred it for good, so even a bad hand has a decision in it."
+   ],
+   "related": [
+    "burnout",
+    "deck"
+   ],
+   "cards": [
+    "group:Clutter"
+   ]
+  },
+  {
+   "id": "roles",
+   "group": "Cards",
+   "title": "Role decks and the Role Draft",
+   "keywords": [
+    "role deck",
+    "role draft",
+    "experience",
+    "unlock",
+    "band",
+    "capstone"
+   ],
+   "body": [
+    "Each career path has its own role deck of {@roles.meta.counts_per_path.tech?14} cards, from everyday work cards to a capstone. You earn experience by working weeks, playing shifts and passing promotions.",
+    "As your tier and experience grow, more role cards unlock. At the end of a week with new unlocks, the Role Draft offers up to three: keep one, or stay lean for +$40 and +2 Joy. Your role hand holds 6 cards; a seventh asks which to retire. Your stat sheet shows your role, your Experience and the next unlock."
+   ],
+   "related": [
+    "career",
+    "packs"
+   ],
+   "cards": [
+    "group:Role decks"
+   ]
+  },
+  {
+   "id": "rivals",
+   "group": "Cards",
+   "title": "Rivals, aimed cards and counters",
+   "keywords": [
+    "rival",
+    "aim",
+    "steal",
+    "sabotage",
+    "counter",
+    "reaction",
+    "Tanner",
+    "Sloane",
+    "Devon"
+   ],
+   "body": [
+    "Rival cards are aimed at another player: steal their Clout, take their cash, mess up their interview. One aimed card per player per week, never at the same rival two weeks running. Aiming at the current leader costs no hours.",
+    "Counters are reactions. Hold one in your hand and play it, at 0 hours and out of turn, when something is aimed at you. A counter can be answered by one more counter, once.",
+    "The rivals are Tanner Vance, Sloane Mercer and Devon Cho. Each has a style; the Ticker reports every aimed card."
+   ],
+   "related": [
+    "grudges",
+    "family_table"
+   ],
+   "cards": [
+    "group:Rival cards"
+   ]
+  },
+  {
+   "id": "grudges",
+   "group": "Cards",
+   "title": "Grudges",
+   "keywords": [
+    "grudge",
+    "payback",
+    "revenge"
+   ],
+   "body": [
+    "Rivals remember. If you aim a card at a rival, bump them, or buy a lot out from under them, they may hold a grudge for {@r076.grudges.duration_weeks} weeks and aim at you more often. Paying them back ends it.",
+    "Grudges are off at the Family Table."
+   ],
+   "related": [
+    "rivals",
+    "bump"
+   ],
+   "cards": []
+  },
+  {
+   "id": "career",
+   "group": "Cards",
+   "title": "Career, tiers and promotions",
+   "keywords": [
+    "tier",
+    "promotion",
+    "interview",
+    "credentials",
+    "clout",
+    "career path",
+    "signature card",
+    "job title"
+   ],
+   "body": [
+    "Each path has six tiers, from intern to the top job. Higher tiers pay more per shift.",
+    "To be promoted you need enough Credentials and Clout for the next tier, then pass an Interview Check (a d20 roll; the target goes up with each tier). Tier 5 and Tier 6 open later in the season: week {@modes.modes[id=standard_36].tier_open_week.5} and week {@modes.modes[id=standard_36].tier_open_week.6} in a 36-week season.",
+    "Reaching tiers 2, 4 and 6 gives you your path's signature card. Every promotion also brings a promotion pack."
+   ],
+   "related": [
+    "roles",
+    "packs",
+    "winning"
+   ],
+   "cards": [
+    "group:Signature",
+    "group:Credentials"
+   ]
+  },
+  {
+   "id": "market_hub",
+   "group": "Money and the Market",
+   "title": "The Market",
+   "keywords": [
+    "market",
+    "city desk",
+    "shop",
+    "buy",
+    "big buys",
+    "counters",
+    "property window"
+   ],
+   "status": "next_build",
+   "live_if": "file:grindline_ui0710.py",
+   "body": [
+    "One Market button (K) opens the Market: a picture tile for each kind of shopping (Shop, Insurance, Stocks, Property and the Night Market when it's on). Each tile opens its window, where every item is a card with a plain description, its price and Buy.",
+    "The old keys still work: Shop (B), Insurance (I), Stocks (X), Property (P) and Night Market (L). Esc closes the Market."
+   ],
+   "related": [
+    "shop",
+    "insurance",
+    "stocks",
+    "property",
+    "herald"
+   ],
+   "cards": [
+    "kind:Market",
+    "group:Shops"
+   ]
+  },
+  {
+   "id": "shop",
+   "group": "Money and the Market",
+   "title": "Shops and items",
+   "keywords": [
+    "shop",
+    "item",
+    "bargain",
+    "haggle",
+    "bodega",
+    "pawn",
+    "boardwalk",
+    "auto & tech",
+    "set",
+    "one use",
+    "upgrade",
+    "errand"
+   ],
+   "body": [
+    "Four shops sit on the board: the Corner Bodega, Pawn & Refurb, Auto & Tech and The Boardwalk. Standing on one, its window is free; from anywhere else a shop visit is a 1-hour errand, once a week.",
+    "Items come as one use, several uses, or upgrades you keep. Most have a bargain price at half the cost, with a 1-in-6 chance of a flaw.",
+    "Own every item in a set for a bonus. Pawn & Refurb lets you haggle once a visit."
+   ],
+   "related": [
+    "market_hub",
+    "herald",
+    "nightmarket"
+   ],
+   "cards": [
+    "group:Shops",
+    "group:Big buys"
+   ]
+  },
+  {
+   "id": "insurance",
+   "group": "Money and the Market",
+   "title": "Insurance",
+   "keywords": [
+    "insurance",
+    "policy",
+    "premium",
+    "cut-rate",
+    "care",
+    "shield",
+    "continuity",
+    "claim",
+    "section 4B"
+   ],
+   "body": [
+    "Three policies: Crosstown Care (health), Harborline Shield (home, car and gear) and Crosstown Continuity (job and income). Each covers a set of bad events.",
+    "Standard costs more and always pays. Cut-Rate costs about half, but there is a 1-in-6 chance a claim is denied. No hours; premiums come out every Sunday."
+   ],
+   "related": [
+    "market_hub",
+    "sunday"
+   ],
+   "cards": [
+    "group:Insurance",
+    "group:City events"
+   ]
+  },
+  {
+   "id": "stocks",
+   "group": "Money and the Market",
+   "title": "Stocks and the CTSE",
+   "keywords": [
+    "stocks",
+    "shares",
+    "ticker",
+    "dividend",
+    "exchange",
+    "CTSE",
+    "auto-invest",
+    "boom",
+    "crash"
+   ],
+   "body": [
+    "Five companies trade on the Crosstown exchange, from the steady index fund to CrossCoin, which can halve in a week. Prices move every week and scroll across the Ticker.",
+    "Opening the Exchange costs 1 hour a week unless you stand on the Exchange square, work in Finance, or own the Dual-Monitor Rig. Dividends pay every fourth Sunday."
+   ],
+   "related": [
+    "market_hub",
+    "herald",
+    "winning"
+   ],
+   "cards": [
+    "group:Stocks"
+   ]
+  },
+  {
+   "id": "herald",
+   "group": "Money and the Market",
+   "title": "The Herald and counters",
+   "keywords": [
+    "herald",
+    "headline",
+    "newspaper",
+    "counter",
+    "umbrella",
+    "Monday",
+    "news"
+   ],
+   "body": [
+    "Every Monday the Crosstown Herald prints a front page: a headline that changes a rule for everyone that week, like a heat wave, a transit strike or a bull run. Press N to read it again.",
+    "The IN BRIEF column carries smaller stories, like the Headline card the Newspaper Boy handed someone last week.",
+    "Counters are items that blunt or flip a headline. The Herald names the counter for each bad headline, and the Library lists every headline with what answers it."
+   ],
+   "related": [
+    "week",
+    "shop",
+    "lottery"
+   ],
+   "cards": [
+    "group:Herald",
+    "group:Herald counters"
+   ]
+  },
+  {
+   "id": "lottery",
+   "group": "Money and the Market",
+   "title": "The Crosstown Weekly Draw (lottery)",
+   "keywords": [
+    "lottery",
+    "ticket",
+    "draw",
+    "jackpot",
+    "special draw",
+    "pot"
+   ],
+   "status": "designed",
+   "live_if": "file:grindline_lottery.py",
+   "body": [
+    "Every Monday, before the Herald, the town pulls one ticket from the drum. The Draw Die rolls first: on a 6 it is a Special Draw that pays double, about one week in six. The Herald's Jackpot Fever headline makes that Monday a Special Draw too.",
+    "Tickets cost $15 and no hours, up to 3 a week, at the City Desk (W in the text game, Market > Weekly Draw in 3D). A ticket counts for the next Monday only.",
+    "The pot starts at $100 and grows $15 for every player ticket, up to a cap. The town holds 10 tickets of its own, so most weeks a stranger wins, and Roz and the Herald say who: Linnea from the Harbor Ferry, Tomas the Northgate Baker and the rest.",
+    "The player last in net worth gets a free ticket every week. The result prints in the Herald's IN BRIEF column."
+   ],
+   "related": [
+    "herald",
+    "gandor_fixes"
+   ],
+   "cards": []
+  },
+  {
+   "id": "board",
+   "group": "The board",
+   "title": "The board and its squares",
+   "keywords": [
+    "board",
+    "squares",
+    "districts",
+    "Southside",
+    "Northgate",
+    "Midtown",
+    "Harborline",
+    "shortcut",
+    "START"
+   ],
+   "body": [
+    "Crosstown is a loop of {@sq.board_size?40} squares through four districts: Southside, Northgate, Midtown and Harborline. Every square does something when you land on it.",
+    "Two shortcuts: the Crosstown Express from {@sq.squares[idx=5].name} (5) to {@sq.squares[idx=21].name} (21), and the Campus Shuttle from {@sq.squares[idx=7].name} (7) to {@sq.squares[idx=14].name} (14). You choose whether to take them.",
+    "The Library lists every square with what it does."
+   ],
+   "related": [
+    "landing",
+    "bump",
+    "property"
+   ],
+   "cards": [
+    "group:Board squares"
+   ]
+  },
+  {
+   "id": "landing",
+   "group": "The board",
+   "title": "Landing on a square",
+   "keywords": [
+    "landing",
+    "square window",
+    "choice",
+    "roll",
+    "walk on"
+   ],
+   "body": [
+    "When you land, the square's window shows its picture, a line of flavour and what it offers. Choices show their cost in hours or cash; you can always walk on. Some squares roll a die for you; some open a shop or the Exchange for free.",
+    "Property squares sell lots instead: see Property."
+   ],
+   "related": [
+    "board",
+    "property",
+    "visits"
+   ],
+   "cards": [
+    "group:Board squares"
+   ]
+  },
+  {
+   "id": "bump",
+   "group": "The board",
+   "title": "Bumping and movement cards",
+   "keywords": [
+    "bump",
+    "push",
+    "movement card",
+    "cab",
+    "detour",
+    "move"
+   ],
+   "body": [
+    "Land on a square where another player stands and you may bump them back a d6, once per player per week. Nobody can be bumped off START. The bumped player's new square counts as a landing.",
+    "Movement cards replace your commute roll or bend it: hail a cab, take a detour, or aim a move at a rival. One a week."
+   ],
+   "related": [
+    "board",
+    "grudges"
+   ],
+   "cards": [
+    "group:Movement cards"
+   ]
+  },
+  {
+   "id": "property",
+   "group": "Property",
+   "title": "Property: buying lots",
+   "keywords": [
+    "property",
+    "lot",
+    "buy",
+    "rent",
+    "tenant",
+    "upkeep",
+    "tax",
+    "sell",
+    "first lap",
+    "district gate"
+   ],
+   "body": [
+    "Eight lots sit on their own squares along the crossover. No one can buy a lot until they have passed START once.",
+    "Buy a lot by landing on it or from the Property window (P). You may own up to {@prop.rules.max_lots_per_seat} lots and make one property deal a week. Northgate, Midtown and Harborline need a higher tier and Credentials first.",
+    "A rival who lands on your lot pays rent, capped at {@prop.rules.rent.cap_per_landing|$} and at {@prop.rules.rent.cap_pct_of_payer_cash|%} of their cash. The player last in net worth pays half. Most of a lot's money comes from tenants every Sunday.",
+    "Each lot also costs upkeep and a little tax on Sunday, and can be hit by repairs. Sell a lot back for {@prop.rules.sell_back_pct|%} of its value."
+   ],
+   "related": [
+    "improvements",
+    "visits",
+    "sunday"
+   ],
+   "cards": [
+    "group:Lots",
+    "group:Property events",
+    "group:Property"
+   ]
+  },
+  {
+   "id": "improvements",
+   "group": "Property",
+   "title": "Improvements, the Villa and the Bed & Breakfast",
+   "keywords": [
+    "improvement",
+    "add-on",
+    "villa",
+    "bed and breakfast",
+    "B&B",
+    "cafe",
+    "corner shop",
+    "garden",
+    "mural",
+    "solar",
+    "rooftop",
+    "security gate",
+    "standee",
+    "signature build",
+    "rebuild"
+   ],
+   "status": "designed",
+   "live_if": "file:grindline_improve.py",
+   "body": [
+    "Add-ons fill a lot's slots, one of each kind: Cafe, Corner Shop, Community Garden, Neighborhood Mural, Solar Roof, Rooftop Deck and Security Gate. Each one raises the rent and the Sunday income, and stands on the lot as a little standee.",
+    "Build one add-on a week from the lot's window or the Property window (P). Sell one back for half what it cost.",
+    "When a lot reaches level 2 you choose what it becomes: the Nice Place (cheapest, most slots), the Villa (high rent, high upkeep, +3 Clout) or the Bed & Breakfast (guests pay a night's stay from the bank).",
+    "Stop-in visits: once a week, at an improved lot you land on or walk past, you can stop in for an event like coffee, a picnic or a sunset. You pay the rent; on your own lot it's free and takes half the hours. The Corner Shop's visit gives 20% off one Tier 1 shop item that week."
+   ],
+   "related": [
+    "property",
+    "visits",
+    "travellers"
+   ],
+   "cards": [
+    "group:Property"
+   ]
+  },
+  {
+   "id": "visits",
+   "group": "Property",
+   "title": "Visits: stopping in at a lot",
+   "keywords": [
+    "visit",
+    "stop in",
+    "cafe",
+    "coffee",
+    "picnic",
+    "photo op",
+    "party",
+    "stay the night"
+   ],
+   "status": "designed",
+   "live_if": "file:grindline_improve.py",
+   "body": [
+    "Every improvement has a visit event. When your commute lands on or walks past an improved lot, you may stop in once that week: pay the lot's rent, then pick one event, or just wave and walk on.",
+    "Café: a sit-down coffee, +2 Joy for 2 hours. Corner Shop: one item at 20% off. Garden: a picnic that clears a Burnout. Mural: a photo op for Clout. Solar Roof: draw a card. Rooftop Deck: a sunset that can end a grudge. Villa: a party. Bed & Breakfast: stay the night for $15. Nice Place: neighbourly tea.",
+    "On your own lot a visit is free of rent and costs half the hours. Owners get a Ticker line and $5 from the bank for every visit. No add-on ever cuts its owner's rent."
+   ],
+   "related": [
+    "improvements",
+    "property"
+   ],
+   "cards": []
+  },
+  {
+   "id": "travellers",
+   "group": "People and the town",
+   "title": "Travellers",
+   "keywords": [
+    "traveller",
+    "postman",
+    "clown",
+    "tax collector",
+    "bandit",
+    "ice cream man",
+    "barnaby",
+    "Arthur Bell",
+    "Pippo Grin",
+    "Milton Ledger",
+    "Ricky Slate",
+    "Sal Marino",
+    "bike lock",
+    "bodyguard",
+    "accountant",
+    "newspaper boy",
+    "headline"
+   ],
+   "status": "next_build",
+   "live_if": "file:grindline_travellers.json",
+   "body": [
+    "Six travellers walk the board every week from week 2, so you can see them coming. Monday's Ticker names the square each one is on.",
+    "The Postman (Arthur Bell) brings a letter: draw 2 cards, a $120 cheque, or a tip on a rival's plans. The Clown (Pippo Grin) brings chaos: swap squares with a rival (it isn't a landing), or every hand passes one seat left. The Tax Collector (Milton Ledger) takes 10% of your cash or $40 a lot, whichever is more, up to $600; insurance or an Accountant halves it. The Bandit (Ricky Slate) takes your best card and you skip next week's move; a Bike Lock or a Bodyguard stops him. The Ice Cream Man (Sal Marino) sells +2 Joy and clears a Burnout for $15, and anyone within 3 squares can pay $10 for +1 Joy. The Newspaper Boy hands you a Headline card, good news or bad, and your story runs in next Monday's Herald.",
+    "The good ones drift toward whoever is behind; the Tax Collector and the Bandit drift toward the leader. Numbers are Clock's placeholders until his final ones land.",
+    "Barnaby Quill, the purveyor, is also on the board: end your move on his square or next to it to deal with him, once a week."
+   ],
+   "related": [
+    "gandor_fixes",
+    "improvements",
+    "burnout"
+   ],
+   "cards": [
+    "group:Travellers",
+    "Bike Lock",
+    "Bodyguard",
+    "Accountant",
+    "group:Barnaby"
+   ]
+  },
+  {
+   "id": "heart",
+   "group": "People and the town",
+   "title": "The Heart: your dream and your people",
+   "keywords": [
+    "heart",
+    "dream",
+    "ambition",
+    "promise",
+    "closeness",
+    "family",
+    "Sam",
+    "Robin",
+    "Marcus",
+    "Ruth",
+    "Mrs. Okafor",
+    "dilemma",
+    "ending"
+   ],
+   "body": [
+    "In week 1 you are dealt two dreams and keep one in secret: a food truck, a degree, a garden. Each has three steps that cost hours and money.",
+    "Five people are in every game: a partner, a kid, a best friend, a parent and a work mentor. Their asks arrive as Promise cards with a due week. Play the card in time to keep the promise; let it pass and it breaks. Closeness with each person shapes the ending of your season.",
+    "Life dilemmas arrive during the season: choices with no right answer."
+   ],
+   "related": [
+    "joy",
+    "winning"
+   ],
+   "cards": [
+    "group:Dreams",
+    "group:Your people",
+    "group:Promises",
+    "group:Dilemmas"
+   ]
+  },
+  {
+   "id": "nightmarket",
+   "group": "People and the town",
+   "title": "Expansion 1: the Night Market",
+   "keywords": [
+    "night market",
+    "lantern alley",
+    "expansion",
+    "dumplings",
+    "swap meet",
+    "Benny",
+    "Barnaby's Velvet Stall"
+   ],
+   "body": [
+    "Tick Night Market when you start a game and Lantern Alley opens behind Pawn & Refurb. Open it with L: free on Pawn & Refurb, otherwise a 1-hour errand, once a week.",
+    "Its stalls sell dumplings that clear Hangry, a crate you can flip for profit, a bench that fixes bargain flaws, a swap meet and Barnaby's own exclusive deals."
+   ],
+   "related": [
+    "expansions",
+    "shop"
+   ],
+   "cards": [
+    "group:Night Market"
+   ]
+  },
+  {
+   "id": "expansions",
+   "group": "People and the town",
+   "title": "Expansions",
+   "keywords": [
+    "expansion",
+    "add-on pack",
+    "night market"
+   ],
+   "body": [
+    "Expansions are ticked on the new-game screen and stay fixed for that game; your save remembers them. Night Market is expansion 1. New expansions drop in as new entries in the expansions list."
+   ],
+   "related": [
+    "nightmarket",
+    "start_title"
+   ],
+   "cards": []
+  },
+  {
+   "id": "family_table",
+   "group": "People and the town",
+   "title": "Family Table",
+   "keywords": [
+    "family",
+    "kids",
+    "friendly",
+    "family table",
+    "gentle"
+   ],
+   "body": [
+    "Family Table is the friendly way to play with kids. Mean rival cards and aimed movement are taken out, nobody bumps the human players, grudges are off, rent from rivals is halved for you, and the Clinic is a one-week sabbatical instead of a loss.",
+    "The Herald still prints, but its harshest headlines are softened."
+   ],
+   "related": [
+    "start_title",
+    "burnout"
+   ],
+   "cards": []
+  },
+  {
+   "id": "seasons",
+   "group": "Winning",
+   "title": "Seasons, acts and Endless",
+   "keywords": [
+    "season",
+    "act",
+    "36 weeks",
+    "48 weeks",
+    "endless",
+    "classic",
+    "inflation",
+    "wealth tax",
+    "retire"
+   ],
+   "body": [
+    "A season is split into four acts. In a 36-week season each act is {@modes.modes[id=standard_36].act_len} weeks.",
+    "Endless Crosstown has no final week: wins become milestones, the top bar shows Year, Week and a running score, and prices creep up {@bal.endless.inflation.step_pct|%} every {@bal.endless.inflation.step_weeks} weeks from week {@bal.endless.inflation.start_week}. Very rich players pay a small wealth tax from Year 2. From week {@modes.modes[id=endless].retire_min_week} you may retire at any act end and print your final Herald."
+   ],
+   "related": [
+    "winning",
+    "start_title"
+   ],
+   "cards": []
+  },
+  {
+   "id": "winning",
+   "group": "Winning",
+   "title": "How to win",
+   "keywords": [
+    "win",
+    "victory",
+    "four-meter finish",
+    "early retirement",
+    "corner office",
+    "polymath",
+    "market singularity",
+    "race strip",
+    "net worth"
+   ],
+   "body": [
+    "Five ways to win. Four-Meter Finish: all four meters at {@data.win_conditions.standard_target} at the end of a week. Early Retirement: own the Harborline Loft, no debt, a full bank and high Joy. The Corner Office: reach Tier 6 with high Clout, Bankroll and Joy and a clean record before the deadline week. The Polymath: top Credentials across several tracks, with money and Joy. Market Singularity: a huge net worth ({@modes.modes[id=standard_36].singularity_nw|$} in 36 weeks) holding four stocks during a boom.",
+    "The race strip under Standings shows the path each player is closest to. Hover or click it to see all five.",
+    "On the Brink: a win counts from week 28 in a 36-week season (37 in 48 weeks, 13 in 24, 19 in Endless). If you meet a win before that, everyone sees it, the Tax Collector heads your way, and you win if you still hold it when that week comes.",
+    "If nobody has won by the last week, the season ends without a winner and the Herald prints its final page."
+   ],
+   "related": [
+    "gandor_fixes",
+    "career",
+    "move_house",
+    "stocks"
+   ],
+   "cards": []
+  },
+  {
+   "id": "gandor_fixes",
+   "group": "Winning",
+   "title": "Gandor's rule fixes",
+   "keywords": [
+    "gandor",
+    "on the brink",
+    "clinic stay",
+    "comeback",
+    "catch-up",
+    "rule fixes",
+    "balance"
+   ],
+   "status": "designed",
+   "body": [
+    "Three rule fixes from Gandor's pass. The first two are in 0.7.11; the third is partly in:",
+    "1. Hold It Till the Final Act. A player who meets a win early is On the Brink: everyone sees it on the race strip, Roz announces it, rivals aim at them and the Tax Collector walks toward them. They win if they still meet it when the final act begins. An early win becomes a chase.",
+    "2. Clinic Stay. The Burnout Clinic no longer ends a season: skip 2 weeks, lose 15% of your cash and 5 Clout, all Burnout cleared, and your people visit. A hard loss only if you tick Iron Grind on Master.",
+    "3. Comebacks through the travellers. The Tax Collector walks toward the richest player, the Postman's cash letter is bigger for last place, the Clown gives the trailing player the pick, and the last-place player keeps 2 of 3 from a Payday Pack.",
+    "In 0.7.12 all three are in. The travellers lean toward whoever is behind (the Tax Collector and the Bandit toward the leader, and the Tax Collector toward anyone On the Brink), the Postman's cheque is 1.5 times bigger for last place, everyone keeps one card before the Clown passes the hands, and last place keeps two cards from each Payday Pack."
+   ],
+   "related": [
+    "winning",
+    "burnout",
+    "travellers"
+   ],
+   "cards": [],
+   "live_if": "file:grindline_lottery.py"
+  },
+  {
+   "id": "saving",
+   "group": "Screens and keys",
+   "title": "Saving and loading",
+   "keywords": [
+    "save",
+    "load",
+    "continue",
+    "autosave",
+    "F5"
+   ],
+   "body": [
+    "Save any time with F5, Ctrl+S or the Save button on the roster. The game also autosaves every Sunday.",
+    "Continue on the title screen loads the newer of the two and puts you back on the exact screen you saved on. A save from a different build says so and starts a new game instead of loading something broken."
+   ],
+   "related": [
+    "start_title",
+    "keys"
+   ],
+   "cards": []
+  },
+  {
+   "id": "screen_table",
+   "group": "Screens and keys",
+   "title": "The table at a glance",
+   "keywords": [
+    "HUD",
+    "top bar",
+    "roster",
+    "ticker",
+    "meters",
+    "standings",
+    "stat sheet",
+    "screen",
+    "buttons"
+   ],
+   "body": [
+    "Top bar: week and act, your tier and square, cash, the four meters and your hours. Top-right icons: Herald, Standings, Rivals roster, My Stats, Help, the Card Library, turn speed, sound, Center and Street/Board view.",
+    "Player roster (left): every player's colour, portrait, tier and job, cash and Joy, and what each rival did last week. Click a row for that player's stat sheet; R folds it.",
+    "The Ticker scrolls stock prices and Roz Tuttle's lines under the top bar. Your hand sits along the bottom with End Week."
+   ],
+   "related": [
+    "keys",
+    "cards_basics",
+    "library_screen"
+   ],
+   "cards": []
+  },
+  {
+   "id": "library_screen",
+   "group": "Screens and keys",
+   "title": "Using the Card Library",
+   "keywords": [
+    "library",
+    "card library",
+    "search",
+    "filter",
+    "all cards",
+    "front",
+    "back",
+    "catalog",
+    "C",
+    "F2"
+   ],
+   "body": [
+    "The Card Library shows everything in Crosstown: every card, item, upgrade, event, headline, traveller, place and Market offering. Open it from the title screen, the Library icon, or with C or F2.",
+    "Type to search by name or by what a card does. The tabs along the top filter by kind (Cards, Items, Upgrades, Events and so on); the list on the left narrows to one deck, shop or group.",
+    "Click an entry to see it large: its front (the art, or a painted card when the art isn't done yet), its back (the normal card with its text), and a description with its type, deck, cost, effect and where you get it. Click the card to flip it.",
+    "Up and Down step through the list, Page Up and Page Down jump, Backspace edits the search, and Esc closes the Library."
+   ],
+   "related": [
+    "help_screen",
+    "cards_basics"
+   ],
+   "cards": []
+  },
+  {
+   "id": "help_screen",
+   "group": "Screens and keys",
+   "title": "Using Help",
+   "keywords": [
+    "help",
+    "index",
+    "a to z",
+    "search help",
+    "F1",
+    "?"
+   ],
+   "body": [
+    "Help opens with F1 or ?, or the Help icon. Type to search every topic. Topics are grouped on the left; A to Z shows the index of every term.",
+    "A topic's Related links jump to other topics, and its Cards links open the Card Library on the cards it talks about. A badge marks anything that is coming in the next build or only designed so far. Esc closes Help."
+   ],
+   "related": [
+    "library_screen",
+    "keys"
+   ],
+   "cards": []
+  },
+  {
+   "id": "keys",
+   "group": "Screens and keys",
+   "title": "Keys",
+   "keywords": [
+    "keys",
+    "keyboard",
+    "shortcuts",
+    "hotkeys",
+    "controls",
+    "mouse"
+   ],
+   "body": [
+    "B Shop · I Insurance · X Stocks · L Night Market · P Property (on your turn).",
+    "N the Herald · T Standings · R fold the roster · Tab My Stats · [ deck · ] discard.",
+    "F1 or ? Help · C or F2 Card Library · F5 or Ctrl+S Save.",
+    "M Board view · Home center on your piece · + and - or the wheel to zoom · V turn speed · U sound · F or F11 full screen.",
+    "A and D or the arrows step through your hand · Enter or Space confirm · Esc close or step back. Double-click a card to play it."
+   ],
+   "related": [
+    "screen_table",
+    "saving"
+   ],
+   "cards": []
+  }
+ ]
+}

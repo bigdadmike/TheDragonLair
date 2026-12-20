@@ -512,10 +512,11 @@ class _UI074Driver(Entity):
 # Card windows (Talisman-clean): one framed window, the choices as a row of big evenly spaced cards
 # --------------------------------------------------------------------------------------------------
 CARD_MENUS = {"desk_shop", "desk_gear", "desk_insurance", "desk_stocks", "desk_nightmarket", "nm_barnaby",
-              "title_mode", "title_expansions"}
+              "title_mode", "title_expansions", "property_addons", "property_signature", "property_visit",
+              "lottery_tickets"}
 CARD_ACCENT = {"store": (122, 196, 170), "buy": (122, 196, 170), "stall": (240, 170, 92), "deal": (196, 142, 214),
                "expansion": (240, 170, 92), "sell": (231, 132, 120)}
-CHAR_W = 0.0118                      # width of one glyph per unit of Text scale (generous, so text never runs over)
+CHAR_W = 0.0118 * 1.18                      # width of one glyph per unit of Text scale (generous, so text never runs over)   # 0.7.10: lines ran past the card edge in the Insurance window
 
 
 def _wrap(text, width_units, scale, max_lines, bold=False):
@@ -678,7 +679,8 @@ def _open_card_window(menu):
                 y -= LH * 0.74 + 0.010
             eff = str(o0.get("effect") or "")
             detail = str(o0.get("detail") or "")
-            body = eff + ((" " + detail) if detail and detail != eff else "")
+            sep = chr(10) if mid.startswith("property_") else " "        # 0.7.11: facts on their own lines
+            body = eff + ((sep + detail) if detail and detail != eff else "")
         else:
             body = str(o0.get("effect") or "")
             if mid == "desk_stocks":

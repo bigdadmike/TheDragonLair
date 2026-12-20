@@ -1,0 +1,325 @@
+{
+ "version": "0.7.10-placeholder",
+ "note": "Placeholder numbers and words from Claude (GEM-213). Clock owns the numbers (GEM-214), Quill the words (GEM-215).",
+ "rules": {
+  "start_week": 2,
+  "one_meeting_per_traveller_per_week": true,
+  "skip_turn_hours_note": "The Bandit's skipped turn means your piece does not move next week: no commute roll, no landing."
+ },
+ "travellers": [
+  {
+   "id": "postman",
+   "name": "The Postman",
+   "kind": "good",
+   "art": "standee_postman.png",
+   "start_square": 5,
+   "move": {
+    "kind": "fixed",
+    "n": 4,
+    "dir": 1
+   },
+   "bonus_cash": 120,
+   "draw": 2,
+   "hello": "The Postman tips his cap. Something with your name on it.",
+   "lines": [
+    "A letter, hand-addressed, no bills inside. Rare.",
+    "He checks the name twice. It's you. It's good news.",
+    "The Postman hums the whole way up the steps."
+   ],
+   "letters": [
+    "Your old manager says you were the best hire she ever made.",
+    "A thank-you card from a customer you forgot you helped.",
+    "Your landlord fixed the radiator without being asked. Write that down.",
+    "A postcard from Marcus: 'Game night soon. I mean it.'",
+    "A coupon that is actually good.",
+    "Your mom sent the recipe. With notes in the margin."
+   ],
+   "ticker": "The Postman is walking his route through {district}.",
+   "desc": "Good news: land on his square for a letter. Draw 2 cards, take a $120 cheque, or read a tip on a rival's plans."
+  },
+  {
+   "id": "clown",
+   "name": "The Clown",
+   "kind": "chaos",
+   "art": "standee_clown.png",
+   "start_square": 15,
+   "move": {
+    "kind": "d6",
+    "dir": "either"
+   },
+   "hello": "Honk. The Clown bows far too low.",
+   "lines": [
+    "The Clown pulls a scarf out of your ear. It is your scarf.",
+    "Somewhere a kazoo plays. Nobody owns up.",
+    "The Clown winks. Something is about to change places."
+   ],
+   "ticker": "The Clown was seen juggling outside {district}. Hold on to your hat.",
+   "desc": "Chaos: land on his square and swap places with a rival, or pass every hand one seat to the left."
+  },
+  {
+   "id": "tax_man",
+   "name": "The Tax Collector",
+   "kind": "squeeze",
+   "art": "standee_tax_man.png",
+   "start_square": 25,
+   "move": {
+    "kind": "fixed",
+    "n": 3,
+    "dir": -1
+   },
+   "pct_cash": 0.1,
+   "per_lot": 40,
+   "cap": 600,
+   "halved_by": [
+    "insurance",
+    "cnt_accountant"
+   ],
+   "hello": "The Tax Collector clicks his pen. 'Just a small matter.'",
+   "lines": [
+    "He has a clipboard and all the time in the world.",
+    "'Nothing personal,' he says, writing something personal.",
+    "He stamps the form twice. Once for you, once for fun."
+   ],
+   "halved_line": "Your paperwork is in order. He takes half and looks disappointed.",
+   "ticker": "The Tax Collector is going door to door in {district}.",
+   "desc": "Takes 10% of your cash or $40 a lot, whichever is more (up to $600). Insurance or an Accountant halves it."
+  },
+  {
+   "id": "bandit",
+   "name": "The Bandit",
+   "kind": "theft",
+   "art": "standee_bandit.png",
+   "start_square": 33,
+   "move": {
+    "kind": "2d4",
+    "dir": 1
+   },
+   "blocked_by": [
+    "cnt_bodyguard",
+    "cnt_bike_lock"
+   ],
+   "hello": "A mask, a sack and a very fast pair of sneakers.",
+   "lines": [
+    "Gone before you can say 'hey'.",
+    "He takes the best thing you had and tips an imaginary hat.",
+    "By the time you look up, he is two blocks away."
+   ],
+   "lock_line": "He tugs at your Bike Lock, sighs, and runs off empty-handed. The lock is spent.",
+   "guard_line": "Your Bodyguard clears his throat. The Bandit decides to be somewhere else.",
+   "skip_line": "You spend next week filing a police report. Your piece stays put.",
+   "ticker": "Lock your bikes: the Bandit was spotted in {district}.",
+   "desc": "Takes your best card and you skip next week's move. A Bike Lock or a Bodyguard stops him."
+  },
+  {
+   "id": "ice_cream_man",
+   "name": "The Ice Cream Man",
+   "kind": "treat",
+   "art": "standee_ice_cream_man.png",
+   "start_square": 10,
+   "move": {
+    "kind": "fixed",
+    "n": 3,
+    "dir": 1
+   },
+   "fee": 15,
+   "joy": 2,
+   "clear_burnout": 1,
+   "crowd_radius": 3,
+   "crowd_fee": 10,
+   "crowd_joy": 1,
+   "hello": "The jingle reaches you a block before the truck does.",
+   "lines": [
+    "Two scoops, a cone, and five minutes where nothing is due.",
+    "He gives you the sprinkles for free. He always does.",
+    "Brain freeze. Worth it."
+   ],
+   "crowd_line": "{who} heard the jingle and ran over too.",
+   "ticker": "The Ice Cream Man's jingle is drifting through {district}.",
+   "desc": "Pay $15 for +2 Joy and one Burnout cleared. Anyone within 3 squares can pay $10 for +1 Joy."
+  },
+  {
+   "id": "paperboy",
+   "name": "The Newspaper Boy",
+   "art": "standee_paperboy.png",
+   "move": {
+    "kind": "fixed",
+    "n": 5,
+    "dir": 1
+   },
+   "hello": "\"Extra! Extra!\" The Newspaper Boy skids to a stop and slaps a paper into your hands.",
+   "lines": [
+    "He's already reading over your shoulder.",
+    "\"Read all about it! Mostly about you.\"",
+    "He wants a tip. He will not get one."
+   ],
+   "ticker": "The Newspaper Boy is shouting headlines in {district}.",
+   "headline_line": "Your story runs in next Monday's Herald.",
+   "start_square": 20,
+   "kind": "chance",
+   "desc": "Hands you a Headline card, good news or bad, like Chance. Your story runs in next Monday's Herald."
+  }
+ ],
+ "counters": [
+  {
+   "id": "cnt_bike_lock",
+   "name": "Heavy Bike Lock",
+   "shop": "Auto & Tech",
+   "kind": "counter_gear",
+   "retail": 90,
+   "bargain": 60,
+   "buy_tier": 1,
+   "counters_headlines": [],
+   "uses": 1,
+   "blunt_or_flip": "Stops the Bandit once, then it's spent.",
+   "joke": "Weighs more than the bike. Worth it.",
+   "saved_paper_line": "Local {role}'s bike lock outlasts the Bandit's patience."
+  },
+  {
+   "id": "cnt_bodyguard",
+   "name": "Bodyguard (4 weeks)",
+   "shop": "The Boardwalk",
+   "kind": "counter_gear",
+   "retail": 260,
+   "bargain": 200,
+   "buy_tier": 2,
+   "counters_headlines": [],
+   "weeks": 4,
+   "blunt_or_flip": "The Bandit leaves you alone for 4 weeks.",
+   "joke": "His name is Gus. He does not do small talk.",
+   "saved_paper_line": "Bandit turns away from {role} and their very large friend."
+  },
+  {
+   "id": "cnt_accountant",
+   "name": "Accountant on Retainer",
+   "shop": "Pawn & Refurb",
+   "kind": "counter_gear",
+   "retail": 120,
+   "bargain": 80,
+   "buy_tier": 1,
+   "counters_headlines": [],
+   "blunt_or_flip": "Halves what the Tax Collector takes, for good.",
+   "joke": "She has a calculator with a strap.",
+   "saved_paper_line": "Local {role}'s receipts are in a binder. The Tax Collector weeps."
+  }
+ ],
+ "headline_deck": [
+  {
+   "id": "hl_local_hero",
+   "good": true,
+   "title": "LOCAL HERO RETURNS LOST WALLET",
+   "text": "You hand back a wallet stuffed with cash. The owner insists on a reward.",
+   "cash": 80,
+   "joy": 2
+  },
+  {
+   "id": "hl_viral_kindness",
+   "good": true,
+   "title": "KINDNESS GOES VIRAL",
+   "text": "Someone filmed you helping a stranger with groceries. Half of Crosstown has seen it.",
+   "clout": 3,
+   "joy": 1
+  },
+  {
+   "id": "hl_tax_refund",
+   "good": true,
+   "title": "CITY FINDS BILLING ERROR, MAILS REFUNDS",
+   "text": "A cheque with your name on it, spelled almost right.",
+   "cash": 120
+  },
+  {
+   "id": "hl_scholarship",
+   "good": true,
+   "title": "NIGHT-CLASS GRANT ANNOUNCED",
+   "text": "The library pays for a course you were already eyeing.",
+   "credentials": 5
+  },
+  {
+   "id": "hl_block_party",
+   "good": true,
+   "title": "BLOCK PARTY BREAKS ATTENDANCE RECORD",
+   "text": "You dance badly and nobody minds.",
+   "joy": 3,
+   "clear_burnout": 1
+  },
+  {
+   "id": "hl_old_friend",
+   "good": true,
+   "title": "OLD FRIEND SPOTTED DOWNTOWN",
+   "text": "Someone you lost touch with remembers your number.",
+   "draw": 2
+  },
+  {
+   "id": "hl_raffle",
+   "good": true,
+   "title": "CHARITY RAFFLE NAMES WINNER",
+   "text": "You don't remember buying a ticket. You won anyway.",
+   "cash": 150
+  },
+  {
+   "id": "hl_profile",
+   "good": true,
+   "title": "HERALD PROFILES RISING LOCAL",
+   "text": "Two columns and a photo where you're mid-blink.",
+   "clout": 4
+  },
+  {
+   "id": "hl_parking",
+   "good": false,
+   "title": "PARKING SWEEP HITS CROSSTOWN",
+   "text": "The ticket is under your wiper before you're out of the car.",
+   "cash": -60
+  },
+  {
+   "id": "hl_flu",
+   "good": false,
+   "title": "FLU SEASON ARRIVES EARLY",
+   "text": "You catch it. Of course you catch it.",
+   "burnout": 1
+  },
+  {
+   "id": "hl_rumor",
+   "good": false,
+   "title": "RUMOR MILL TURNS ON LOCAL",
+   "text": "Someone repeated something you said, worse.",
+   "clout": -3
+  },
+  {
+   "id": "hl_rent_hike",
+   "good": false,
+   "title": "LANDLORDS CITE 'MARKET CONDITIONS'",
+   "text": "A letter about a 'small adjustment' to your rent.",
+   "cash": -90
+  },
+  {
+   "id": "hl_phone",
+   "good": false,
+   "title": "PHONE SCREENS CRACK CITYWIDE",
+   "text": "Yours lands face down. It is never face down in a good way.",
+   "cash": -70,
+   "joy": -1
+  },
+  {
+   "id": "hl_jury",
+   "good": false,
+   "title": "JURY DUTY NOTICES MAILED",
+   "text": "A summons with your name on it. Bring a book.",
+   "burnout": 1,
+   "joy": -1
+  },
+  {
+   "id": "hl_lost_keys",
+   "good": false,
+   "title": "LOCKSMITHS REPORT RECORD WEEK",
+   "text": "Your keys are somewhere. So is your Saturday.",
+   "cash": -50
+  },
+  {
+   "id": "hl_gossip",
+   "good": false,
+   "title": "GOSSIP COLUMN NAMES NAMES",
+   "text": "Yours is the third name. It's not the flattering paragraph.",
+   "clout": -2,
+   "joy": -2
+  }
+ ]
+}

@@ -192,7 +192,7 @@ class NightMarket:
             st = self.stalls.get(sid, {})
             opts.append({"key": key, "label": label, "cost": cost, "effect": effect,
                          "button_label": f"{label} · {cost} · {effect}", "flavor": st.get("flavor", ""),
-                         "art": st.get("art_file"), "disabled": bool(why), "disabled_reason": why,
+                         "art": (os.path.join("art", "exp_nightmarket", st["art_file"]) if st.get("art_file") else None), "disabled": bool(why), "disabled_reason": why,
                          "category": "stall"})
 
         d = (self.stalls.get("nm_02") or {}).get("effect", {})

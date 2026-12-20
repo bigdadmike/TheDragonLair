@@ -84,6 +84,8 @@ def title_menu(save_info=None):
             _opt("new", "Start New Game"),
             cont,
             _opt("guide", "Field Guide"),
+            _opt("library", "Card Library"),
+            _opt("help", "Help"),
             _opt("quit", "Quit to Desktop"),
         ],
     }
@@ -178,7 +180,10 @@ class WelcomeFlow:
                 else:
                     o["button_label"] = o.get("label", gid)
                 o["detail"] = o.get("effect", "")
-        if step == 5:
+        if step == 5 and m.get("id") == "cc_step_character":
+            m["title"] = "Step 6 of 6 · Who You Are"         # 0.7.10: a standee, not a token
+            m["subtitle"] = "Pick the character who walks the board for you. The look never changes the numbers."
+        elif step == 5:
             m["subtitle"] = "Your token rides above your piece on the board. The look never changes the numbers."
             for o in m["options"]:
                 o["button_label"] = o.get("label", "")
@@ -218,6 +223,13 @@ class WelcomeFlow:
             a = str(ask(title_menu(save_info)) or "new").strip().lower()
             if a == "guide":
                 ask(field_guide_menu())
+                continue
+            if a in ("library", "help"):
+                # 0.7.10.1: in 3D these open over the title screen and never reach here; the text game says where
+                ask({"id": "field_guide", "title": "Card Library and Help",
+                     "subtitle": "The Card Library (C or F2) and Help (F1 or ?) open in the 3D game. "
+                                 "In the text game, the Field Guide has the rules.",
+                     "input_mode": "buttons", "options": [_opt("back", "Back to the Title Screen")]})
                 continue
             if a == "quit":
                 return "quit"

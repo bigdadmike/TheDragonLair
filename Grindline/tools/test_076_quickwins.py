@@ -244,7 +244,7 @@ def test_family_table():
 def test_grl10_levers():
     data, g = fresh(heart=True)
     co = data["win_conditions"]["corner_office"]
-    assert (co["clout"], co["bankroll"], co["min_joy"]) == (90, 80, 80), co      # 0.7.7: Clock GEM-182 v2
+    assert (co["clout"], co["bankroll"], co["min_joy"]) == (88, 78, 78), co      # 0.7.12: Clock GEM-207
     h = gp.HEART
     assert h.close == {"partner": 1, "kid": 1, "friend": 1, "parent": 0, "mentor": 0}
     h.week = 3
@@ -255,18 +255,23 @@ def test_grl10_levers():
     h.close["kid"] = 9
     h.clamp("kid")
     assert h.close["kid"] == 5
-    # Burnout Clinic: 4 clutter in a 7-card Monday hand (0.7.7, Clock GEM-182 v2; was 5)
+    # Burnout Clinic: 5 clutter in a 7-card Monday hand (0.7.12, Clock GEM-207; 0.7.7 had 4)
     p = gp.RivalState(data["rivals"][0], data)
-    p.hand = [{"id": "chores", "type": "clutter"}] * 4 + [{"id": "x", "type": "shift"}] * 3
-    assert g.monday_clinic(p, 5) == "lost" and p.burnout_lost
+    p.hand = [{"id": "chores", "type": "clutter"}] * 5 + [{"id": "x", "type": "shift"}] * 2
+    assert g.monday_clinic(p, 5) == "clinic" and not p.burnout_lost and g.in_clinic(p, 6), "0.7.11: a two-week Clinic Stay"
+    g.iron_grind = True
+    p2 = gp.RivalState(data["rivals"][2], data)
+    p2.hand = [{"id": "chores", "type": "clutter"}] * 5 + [{"id": "x", "type": "shift"}] * 2
+    assert g.monday_clinic(p2, 5) == "lost" and p2.burnout_lost, "Iron Grind keeps the old hard loss"
+    g.iron_grind = False
     q = gp.RivalState(data["rivals"][1], data)
-    q.hand = [{"id": "chores", "type": "clutter"}] * 3 + [{"id": "x", "type": "shift"}] * 4
+    q.hand = [{"id": "chores", "type": "clutter"}] * 4 + [{"id": "x", "type": "shift"}] * 3
     assert g.monday_clinic(q, 5) is None
     teardown()
     # legacy rules keep the old numbers
     data2 = gp.load_data()
     assert g76.install(gp, data=data2, legacy=True) is None and gp.G076 is None
-    print("PASS: GRL-10 levers: Corner Office gates, Heart closeness start and Act cap, the Clinic's 4-clutter check; legacy untouched")
+    print("PASS: GRL-10 levers: Corner Office gates, Heart closeness start and Act cap, the Clinic's 5-clutter check; legacy untouched")
 
 
 def test_clinic_rates():
@@ -325,9 +330,12 @@ def test_human_buys_own():
 
 # ------------------------------------------------------------------ Play Card only
 def test_play_card_only():
+    # 0.7.9: Michael replaced Play-Card-only with click = open the window, double click = play from the rack.
+    # A single click still never plays: _double runs only on a second click inside the double-click time.
     src = open(os.path.join(HERE, "grindline_ui073.py"), encoding="utf-8").read()
-    assert "_double(i)" not in src.split("def _click(i):")[1].split("def ")[0], "a click never plays a card"
-    print("PASS: clicking a card opens the Play Card window; only Play Card (or Enter on it) plays")
+    body = src.split("def _click(i):")[1].split("def ")[0]
+    assert "DOUBLE_CLICK_S" in body and body.index("DOUBLE_CLICK_S") < body.index("_double(i)"), "only a quick second click plays"
+    print("PASS: one click opens the Play Card window; a double click plays (0.7.9)")
 
 
 if __name__ == "__main__":

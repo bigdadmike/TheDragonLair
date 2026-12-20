@@ -1,0 +1,488 @@
+{
+  "format": "grindline_property_improvements/1",
+  "about": "GRINDLINE Property Improvements, Signature Builds (Nice Place, Villa, B&B), Visit Events, and Crosstown Weekly Draw (P1_GEM-217 + P1_GEM-224, Clock 2026-12-20). Exact keys from GRINDLINE_property_improvements_DRAFT.json with GM-calibrated numbers. Words overlay from Quill (GEM-218, GEM-225); standees from Prism (GEM-219).",
+  "rules": {
+    "slots_by_level": {
+      "0": 1,
+      "1": 2
+    },
+    "one_per_family": true,
+    "weekly_allowance": {
+      "buy_or_level_up": 1,
+      "add_on": 1
+    },
+    "district_cost_mult": {
+      "Southside": 1.0,
+      "Northgate": 1.3,
+      "Midtown": 1.6,
+      "Harborline": 1.8
+    },
+    "district_income_mult": {
+      "Southside": 1.0,
+      "Northgate": 1.3,
+      "Midtown": 1.6,
+      "Harborline": 1.8
+    },
+    "add_on_networth_pct_of_cost": 0.5,
+    "sell_add_on_pct_of_cost": 0.5,
+    "forced_sale_order": [
+      "add_ons_cheapest_first",
+      "lots_cheapest_first"
+    ],
+    "rebuild_signature_pct_of_new_cost": 0.6,
+    "caps": {
+      "property_joy_per_week": 3,
+      "property_clout_per_act": 3,
+      "footfall_per_lot_per_week": 20,
+      "garden_district_aura_max_stacks": 2
+    },
+    "endless_inflation_applies": true,
+    "payback_target_weeks": [
+      8,
+      12
+    ],
+    "bots": {
+      "build_if_cash_after_weeks_of_bills": 3,
+      "easy_story_every_n_weeks": 2,
+      "prefer": {
+        "Tanner Vance": [
+          "cafe",
+          "corner_shop",
+          "solar_roof"
+        ],
+        "Sloane Mercer": [
+          "mural",
+          "rooftop_deck"
+        ],
+        "Devon Cho": [
+          "community_garden",
+          "security_gate"
+        ]
+      },
+      "signature_pick": "villa if chasing corner_office; bnb if a traveller ended within 2 squares 2+ times in the last 6 weeks; nice_place if cash after build < 3 weeks of bills"
+    }
+  },
+  "signature_builds": [
+    {
+      "id": "nice_place",
+      "level": 2,
+      "districts": "all",
+      "cost_mult_of_level2": 1.0,
+      "income_mult": 1.0,
+      "rent_add": 0,
+      "upkeep": 18,
+      "repair_chance": 0.11,
+      "slots": 3,
+      "special": {}
+    },
+    {
+      "id": "villa",
+      "level": 2,
+      "districts": [
+        "Northgate",
+        "Midtown",
+        "Harborline"
+      ],
+      "cost_mult_of_level2": 1.5,
+      "income_mult": 1.6,
+      "rent_add": 15,
+      "upkeep": 30,
+      "repair_chance": 0.14,
+      "slots": 2,
+      "max_per_seat": 1,
+      "special": {
+        "clout_on_build": 3,
+        "clout_each_act_end": 2,
+        "tax_collector_counts_as_lots": 2,
+        "villa_weekend": {
+          "per_act": 1,
+          "burnout_clear": 2,
+          "joy": 3,
+          "lose_week_income": true
+        }
+      }
+    },
+    {
+      "id": "bnb",
+      "level": 2,
+      "districts": "all",
+      "cost_mult_of_level2": 1.1,
+      "income_mult": 0.6,
+      "rent_add": 0,
+      "upkeep": 22,
+      "repair_chance": 0.11,
+      "slots": 3,
+      "special": {
+        "guest_rate": {
+          "Southside": 14,
+          "Northgate": 18,
+          "Midtown": 22,
+          "Harborline": 26
+        },
+        "guests": {
+          "base": 1,
+          "per_rival_pass_or_landing": 1,
+          "per_traveller_within": 1,
+          "traveller_radius": 2,
+          "cap": 6,
+          "fair_week_mult": 2
+        },
+        "stay_the_night": {
+          "price": 15,
+          "joy": 1,
+          "burnout_clear": 1,
+          "once_per_week": true,
+          "outside_rent_cap": true,
+          "bot_if_burnout_at_least": 3
+        },
+        "lodging": {
+          "postman": {
+            "owner_draw": 1
+          },
+          "clown": {
+            "cash": 25,
+            "joy": 1
+          },
+          "ice_cream_man": {
+            "joy": 1,
+            "guests_mult": 2
+          },
+          "tax_collector": {
+            "skip_owner_next_visit": true
+          },
+          "bandit": {
+            "cash": -30,
+            "blocked_by": "security_gate",
+            "if_blocked_move": 1
+          }
+        }
+      }
+    }
+  ],
+  "improvements": [
+    {
+      "id": "cafe",
+      "family": "storefront",
+      "lot_ok": false,
+      "cost": 120,
+      "rent_add": 8,
+      "income_add": 12,
+      "upkeep": 2,
+      "effects": {
+        "footfall_per_rival_pass": 5
+      },
+      "heart_step": "amb_truck"
+    },
+    {
+      "id": "corner_shop",
+      "family": "storefront",
+      "lot_ok": false,
+      "cost": 120,
+      "rent_add": 8,
+      "income_add": 12,
+      "upkeep": 2,
+      "effects": {
+        "footfall_per_rival_pass": 5,
+        "owner_counter_discount_pct": 0.1,
+        "sells_lottery_tickets": {
+          "owner_cut_per_ticket": 2
+        }
+      }
+    },
+    {
+      "id": "community_garden",
+      "family": "green",
+      "lot_ok": true,
+      "cost": 75,
+      "rent_add": 3,
+      "income_add": 7,
+      "upkeep": 1,
+      "effects": {
+        "owner_joy_sunday": 1,
+        "district_income_add_all_owners": 4,
+        "district_aura_max_stacks": 2,
+        "empty_lot_blocks_repairs": [
+          "rep_weeds",
+          "rep_stray_sofa"
+        ],
+        "ice_cream_discount_within": {
+          "radius": 2,
+          "amount": 5
+        }
+      },
+      "heart_step": "amb_garden"
+    },
+    {
+      "id": "mural",
+      "family": "green",
+      "lot_ok": true,
+      "cost": 75,
+      "rent_add": 3,
+      "income_add": 7,
+      "upkeep": 1,
+      "effects": {
+        "owner_clout_every_n_sundays": 2,
+        "district_value_pct": 0.03
+      }
+    },
+    {
+      "id": "solar_roof",
+      "family": "roof",
+      "lot_ok": false,
+      "cost": 150,
+      "rent_add": 4,
+      "income_add": 8,
+      "upkeep": 0,
+      "effects": {
+        "lot_upkeep_mult": 0.5,
+        "lot_repair_chance_mult": 0.6,
+        "herald_counter": [
+          "news_wth_rolling_blackout"
+        ],
+        "event_mult": {
+          "draw_utility_credit": 2
+        }
+      }
+    },
+    {
+      "id": "rooftop_deck",
+      "family": "roof",
+      "lot_ok": false,
+      "cost": 110,
+      "rent_add": 5,
+      "income_add": 10,
+      "upkeep": 2,
+      "effects": {
+        "owner_joy_sunday": 1,
+        "rooftop_party": {
+          "per_act": 1,
+          "hours": 4,
+          "joy": 3,
+          "clout": 2,
+          "end_grudge": 1
+        }
+      }
+    },
+    {
+      "id": "security_gate",
+      "family": "gate",
+      "lot_ok": true,
+      "cost": 95,
+      "rent_add": 2,
+      "income_add": 8,
+      "upkeep": 1,
+      "effects": {
+        "blocks_repairs": [
+          "rep_fence_slats",
+          "rep_stray_sofa",
+          "rep_curb_permit",
+          "draw_gutter_surprise"
+        ],
+        "bandit_cannot_stop_here": true,
+        "blocks_clown_swap_onto_or_off_lot": true,
+        "neighbourhood_watch_per_act": 1
+      }
+    }
+  ],
+  "role_ties": {
+    "creator": {
+      "mural": {
+        "owner_clout_every_n_sundays": 1
+      }
+    },
+    "hospitality": {
+      "bnb": {
+        "guest_rate_mult": 1.25
+      },
+      "cafe": {
+        "visit_joy_add": 1
+      }
+    },
+    "corporate": {
+      "villa": {
+        "clout_each_act_end_add": 1
+      }
+    }
+  },
+  "standee_spots": {
+    "_note": "lot-local (x, z), lot facing the road, scale 1.0; one spot per family so standees never overlap",
+    "building": [
+      0.0,
+      0.35
+    ],
+    "storefront": [
+      -0.45,
+      -0.25
+    ],
+    "green": [
+      0.45,
+      -0.25
+    ],
+    "roof": [
+      0.5,
+      0.3
+    ],
+    "gate": [
+      0.0,
+      -0.55
+    ]
+  },
+  "art": {
+    "_note": "Prism delivered all 24/24 standees in Drops/Art/GRINDLINE/standees/ (P1_GEM-219 DONE).",
+    "folder": "Drops/Art/GRINDLINE/standees -> art/standees",
+    "cafe": "standee_prop_cafe.png",
+    "corner_shop": "standee_prop_shop.png",
+    "community_garden": "standee_prop_garden.png",
+    "mural": "standee_prop_mural.png",
+    "solar_roof": "standee_prop_solar.png",
+    "rooftop_deck": "standee_prop_rooftop.png",
+    "security_gate": "standee_prop_gate.png",
+    "villa": "standee_prop_villa.png",
+    "bnb": "standee_prop_bnb.png",
+    "slot_empty": "standee_prop_slot_empty.png"
+  },
+  "visits": {
+    "stop_in": {
+      "on_land": true,
+      "on_pass": true,
+      "per_seat_per_week": 1,
+      "own_lot_rent": 0,
+      "own_lot_hours_mult": 0.5,
+      "owner_bank_bonus_per_visit": 5,
+      "landing_rent_without_event": true,
+      "add_ons_never_cut_owner_rent": true
+    },
+    "events": {
+      "cafe": {
+        "hours": 2,
+        "joy": 3,
+        "rent": true
+      },
+      "corner_shop": {
+        "hours": 1,
+        "buy_one_item_discount_pct": 0.2,
+        "pool": [
+          "herald_counters",
+          "shop_tier1"
+        ],
+        "owner_cut_pct": 0.25,
+        "rent": true
+      },
+      "community_garden": {
+        "hours": 1,
+        "burnout_clear": 1,
+        "joy": 1,
+        "rent": true
+      },
+      "mural": {
+        "hours": 1,
+        "clout": 1,
+        "once_per_lot_per_act_per_visitor": true,
+        "rent": true
+      },
+      "solar_roof": {
+        "hours": 1,
+        "draw": 1,
+        "rent": true
+      },
+      "rooftop_deck": {
+        "hours": 3,
+        "joy": 3,
+        "ends_grudge_with_owner": true,
+        "rent": true
+      },
+      "security_gate": {
+        "event": null,
+        "blocks": [
+          "bandit_stop",
+          "clown_swap_onto_or_off_lot"
+        ],
+        "rent": true
+      },
+      "villa": {
+        "hours": 4,
+        "joy": 4,
+        "clout": 2,
+        "once_per_lot_per_act_per_visitor": true,
+        "rent": true
+      },
+      "bnb": {
+        "hours": 0,
+        "pay_owner": 15,
+        "joy": 1,
+        "burnout_clear": 1,
+        "rent": true
+      },
+      "nice_place": {
+        "hours": 1,
+        "joy": 1,
+        "rent": true
+      }
+    },
+    "bots": {
+      "burnout_at_least": {
+        "n": 3,
+        "prefer": [
+          "community_garden",
+          "bnb"
+        ]
+      },
+      "joy_below": {
+        "n": 40,
+        "prefer": [
+          "cafe",
+          "rooftop_deck",
+          "villa"
+        ]
+      },
+      "chasing_corner_office": [
+        "mural",
+        "villa"
+      ],
+      "hand_short": [
+        "solar_roof"
+      ]
+    }
+  },
+  "lottery": {
+    "_note": "Crosstown Weekly Draw. Reading of Michael's '1 in 6': a draw every Monday; a d6 roll of 6 makes it a Special Draw paying x2. Calibrated to $15/ticket + 10 town tickets so casual play is mildly fun (+$100/season w/ free last-place ticket) while 3-ticket spamming is negative EV (-$14/season, +0.4 pts ER delta).",
+    "when": "monday_before_herald",
+    "draw_die": 6,
+    "special_on": [
+      6
+    ],
+    "special_forced_by": [
+      "ev_fair_week",
+      "news_jackpot_fever"
+    ],
+    "special_mult": 2,
+    "town_tickets": 10,
+    "ticket_price": 15,
+    "ticket_hours": 0,
+    "max_tickets_per_seat_per_week": 3,
+    "sold_at": [
+      "city_desk_shop",
+      "corner_bodega_landing",
+      "corner_shop_add_on"
+    ],
+    "ticket_valid_for": "next_monday_only",
+    "free_ticket_last_place_networth": 1,
+    "postman_letter_free_ticket": true,
+    "pot": {
+      "base": 100,
+      "per_seat_ticket": 15,
+      "cap_normal": 600,
+      "cap_special": 1200,
+      "town_win_resets_pot": true
+    },
+    "endless_inflation_applies": true,
+    "bots": {
+      "buy_if_cash_above_weeks_of_bills": 4,
+      "reckless_buy": 2,
+      "normal_buy": 1,
+      "never_below_weeks_of_bills": 2
+    },
+    "herald_box": true,
+    "family_table": "same rules"
+  }
+}

@@ -823,7 +823,16 @@ class Heart:
         say(" " + (mb.split(": ", 1)[1] if ": " in mb else mb))
         say("")
         say(f" {shape.upper()}")
-        say(f" {sh['line']}")
+        _ln = str(sh["line"])
+        try:                                     # 0.7.11: the season can be 36 or 48 weeks, not always 24
+            import grindline_play as _gpl
+            _wk = int(((getattr(_gpl, "PLAY", {}) or {}).get("week")) or 24)
+            _words = {24: "Twenty-four", 36: "Thirty-six", 48: "Forty-eight"}
+            if _wk != 24:
+                _ln = _ln.replace("Twenty-four weeks", (_words.get(_wk) or str(_wk)) + " weeks")
+        except Exception:
+            pass
+        say(f" {_ln}")
         mem = [e["memory_lines"][x] for x in self.flags if x in e["memory_lines"]
                and not (x == "cosigned" and "cosign_settled" not in self.flags)][:3]   # GEM-09: no loan joke before Act 3
         if mem:

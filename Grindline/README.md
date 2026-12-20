@@ -15,6 +15,18 @@ Family Table is a house rule on the expansions screen (no sabotage or bumping, S
 cards, raised pastel "bubble" buttons everywhere, and Esc (or a Close button) leaves any window.
 0.7.8: Tally's three 0.7.4 bugs, the old starter cards in Prism's full art, and fixes from a hand-played season
 (Enter no longer ends a text-game week by accident; the text game now plays 36 weeks like 3D).
+0.7.9: Prism's card art ships inside the download (122 cards), property postcards and Night Market stall
+pictures show, the buttons use Prism's bubble button art, and cards: hover to read, click to open, double-click to play.
+0.7.10: pick your character (a kawaii standee on the board, with a matching portrait in the player list), six
+travellers walk the board (Postman, Clown, Tax Collector, Bandit, Ice Cream Man, Newspaper Boy), one Market button
+opens every shop with cards that say what each thing does, and the Herald looks like a real newspaper.
+0.7.10.1: a searchable Card Library (C or F2) that shows every card front and back, and a Help system with an A to Z
+index (F1 or ?), both on the title screen too; Quill's words for the travellers and the Market.
+0.7.11: build add-ons on your lots and turn them into a Nice Place, Villa or B&B, stop in at other players'
+places, buy Weekly Draw tickets (a 6 on Monday pays double), an early win has to hold until the last act, and Burnout
+is a two-week Clinic Stay instead of the end of your season.
+0.7.12: Clock's balance pass (a win counts from week 28 in a 36-week season, Polymath is reachable again, fewer
+Clinic stays), last place keeps two Payday Pack cards, and Roz names the town's lottery winners.
 
 - 3D game: F5 or Ctrl+S (or Save on the roster header) saves; it also autosaves every Sunday; Continue on the title
   screen loads the newer save. Text game: type **save** at any prompt, start again and choose **c**. Saves: the `saves` folder here.

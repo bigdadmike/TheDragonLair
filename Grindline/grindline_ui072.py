@@ -176,6 +176,16 @@ def _icon_pil(kind, size=128, state="normal", alt=False):
             d.arc(R(46, 34, 82, 70), 180, 90, fill=ink, width=w)
             d.line(P((64, 70), (64, 80)), fill=ink, width=w)
             d.ellipse(R(60, 86, 68, 94), fill=ink)
+    elif kind == "library":
+        # 0.7.10.1: a fan of three cards for the Card Library
+        for ang, dx in ((-16, -12), (0, 0), (16, 12)):
+            from PIL import Image as _Im
+            card = _Im.new("RGBA", (int(34 * s), int(48 * s)), (0, 0, 0, 0))
+            cd = ImageDraw.Draw(card)
+            cd.rounded_rectangle([0, 0, card.width - 1, card.height - 1], radius=int(5 * s),
+                                 fill=CREAM + (255,), outline=ink, width=max(2, int(4 * s)))
+            card = card.rotate(-ang, expand=True, resample=_Im.BICUBIC)
+            im.alpha_composite(card, (int((64 + dx) * s - card.width / 2), int(66 * s - card.height / 2)))
     elif kind == "speed":
         n = 1 if not alt else (2 if alt == "2x" else 3)
         if n == 1:
@@ -320,7 +330,8 @@ ICON_GROUPS = (
      ("standings", "Standings", lambda: open_standings()),
      ("rivals", "Rivals", _click("set_rivals_card_open", None, True))),
     (("stats", "My Stats", _click("open_stat_sheet", "You")),
-     ("help", "Help & Rules", _click("open_help_modal"))),
+     ("library", "Card Library (C)", _click("open_card_library")),
+     ("help", "Help & Rules (F1)", _click("open_help_modal"))),
     (("speed", "Turn Speed", _click("cycle_turn_speed", None)),
      ("sound", "Sound On / Off", _click("toggle_audio_mute", True, True))),
     (("home", "Center on Your Piece", _click("snap_to_active")),
@@ -796,7 +807,7 @@ def open_pack_window(menu, say_lines=None, prompt=""):
     title = g["_no_bang"](menu.get("title") or "Pick a Card")
     g["_add_modal_txt"](title, -0.60, 0.352, scale=0.80, origin=(-0.5, 0), col=g["CREAM_HI"], bold=True, colorize=False)
     sub = g["_no_bang"](menu.get("subtitle") or "")
-    sub = sub.replace("Reveal three, keep one.", f"Reveal {len(opts)}, keep one.")
+    sub = sub.replace("Reveal three, keep one.", f"Reveal {len(opts)}, keep one.")   # 0.7.12: the deck counts its cards now
     g["_add_modal_txt"](sub, 0.0, 0.29, scale=0.68, origin=(0, 0), col=g["INK_DARK"])
     n = max(1, len(opts))
     cw, chh = 0.215, 0.30
@@ -808,9 +819,10 @@ def open_pack_window(menu, say_lines=None, prompt=""):
         cid = o.get("card_id", "")
         card = dict(_find_deck_card(cid) or {"id": cid, "name": o.get("label", ""), "text": o.get("effect", "")})
         tex = None
+        _full = False
+        act = str(card.get("type") or "perk")
+        ch = int(card.get("hours", 0) or 0)
         try:
-            act = str(card.get("type") or "perk")
-            ch = int(card.get("hours", 0) or 0)
             tex, _full = g["get_or_make_kawaii_card_tex"](card, act=act, ch=ch, eff_str="", rules_txt=card.get("text", ""))
         except Exception:
             tex = None
@@ -818,10 +830,20 @@ def open_pack_window(menu, say_lines=None, prompt=""):
                    highlight_color=color.rgb32(255, 252, 236), scale=(cw, chh), position=(x, 0.06, -0.01))
         b.on_click = Func(g["answer_modal"], tok)
 
-        def _lift(bb=b, up=True):
+        def _lift(bb=b, up=True, art=tex, full=_full, cd=card, a=act, h=ch):
             if _gone(bb):                      # GEM-200: the window may have closed under the pointer
                 return
             bb.y = 0.075 if up else 0.06
+            if full:                           # 0.7.9 (Michael): hover shows the normal card, the art comes back after
+                side = None
+                if up:
+                    mk = _G.get("card_text_side_tex")
+                    try:
+                        side = mk(cd, act=a, ch=h, rules=cd.get("text", "")) if callable(mk) else None
+                    except Exception:
+                        side = None
+                    _STATE.setdefault("checks", {})["pack_hover_text_side"] = side is not None
+                bb.texture = side if (up and side is not None) else art
         b.on_mouse_enter = Func(_lift, b, True)
         b.on_mouse_exit = Func(_lift, b, False)
         g["modal_btns"].append(b)

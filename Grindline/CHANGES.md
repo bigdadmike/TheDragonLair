@@ -1,3 +1,211 @@
+# GRINDLINE 0.7.12 — Clock's Balance Pass, Comebacks, and the Town's Own Words
+Date: 2026-12-20 | Seat: Claude, built on 0.7.11 (CurrentVersion GRINDLINE_v0.7.11_20261220-1145).
+Checked: every test suite (tools/test_0712.py is new, 14 checks; four older tests updated to Clock's new numbers),
+120 bot seasons (GRINDLINE_0712_balance_report.md), and a hand-played Master season to week 28
+(tools/HANDPLAY_0712_journal.md). NOT checked: the real Ursina window.
+
+## Clock's balance pass (P1_GEM-207, delivered after 0.7.8 and never built in until now)
+- Season pacing per mode: a win can count from week 28 in a 36-week season, 37 in 48 weeks, 13 in 24, and 19 in
+  Endless. Anything earlier is On the Brink.
+- Win rules: Polymath needs 3 tracks and Tier 4 again (it was nearly impossible), Early Retirement needs $3,000 left
+  after the Loft ($3,500 in 48 weeks), Corner Office needs 88 Clout, 78 Bankroll and 78 Joy.
+- Loft buyout $14,000 in 36 weeks and Endless, $18,000 in 48. Bankroll divisor 280 (36) and 380 (48).
+- Shift pay for Trades, Creator, Corporate and Tech; Trades goes back to 9-hour shifts at the top tiers.
+- Tanner eases off a little (96% shift efficiency).
+- The Burnout Clinic looks for 5 clutter cards in a Monday hand, and its Sunday limits are 16, 14 and 12.
+- Bots, 120 seasons: Clinic stays fell from 188 to 17, the most wins for one seat is 30% (was 37%). Four-Meter
+  Finish still wins 68% of seasons against Clock's 15-28% target: that's on GEM-232 for Clock.
+
+## Comebacks (Gandor fix 3, now complete)
+- Last place in net worth keeps two cards from each Payday Pack. The window says so and asks for a second pick.
+
+## Quill's words for the Weekly Draw and visits (GEM-225)
+- Roz reads every Monday draw. When a stranger wins, the Herald and Roz name them (Linnea from the Harbor Ferry,
+  Tomas the Northgate Baker and friends).
+- New Herald headline, Jackpot Fever: that Monday's draw is a guaranteed Special Draw.
+- The free ticket for last place now tells you where it came from.
+- Every stop-in ends with one of Quill's scene lines, and the Ticker mentions the visit.
+- The Security Gate turns the Bandit and the Clown away with Quill's lines.
+
+## Prism's art
+- The installer now copies Prism's Market button and category icons (ui_0710). The Market button uses Prism's
+  picture when it's there.
+
+## Fixes
+- Payday and Act-End packs said "Reveal three" over four cards. They count the cards now.
+
+# GRINDLINE 0.7.11 — Make It Yours: Add-ons, the Weekly Draw, On the Brink, and the Clinic Stay
+Date: 2026-12-20 | Seat: Claude, built on 0.7.10.1 (CurrentVersion GRINDLINE_v0.7.10.1_20261220-0320).
+Numbers are Clock's GEM-217 and GEM-224, words are Quill's GEM-218 and GEM-225, standee names are Prism's GEM-219.
+Checked: every test suite (tools/test_0711.py is new, 27 checks), 240 bot seasons (GRINDLINE_0711_balance_report.md),
+stand-in 3D renders of the add-on, signature, stop-in and Weekly Draw windows and the standings strip, and a full
+36-week hand-played season (tools/HANDPLAY_0711_journal.md). NOT checked: the real Ursina window, and the add-on
+standees on the 3D lots (the stand-in doesn't draw the board; the code counted them).
+
+## Make it yours (property improvements, Michael approved the design)
+- Add-ons: Cafe, Corner Shop, Community Garden, Neighborhood Mural, Solar Roof, Rooftop Deck and Security Gate. One of
+  each kind per lot, one build a week, each raises the rent and the Sunday income. Sell one for half what it cost.
+- At level 2 a lot becomes Nice Place, The Villa or a Bed & Breakfast. Each has its own slots, upkeep and perk.
+- Stop-in visits: once a week, at an improved lot you land on or walk past, you can stop in for an event (coffee,
+  a picnic, a sunset, a night's stay). You pay the rent; on your own lot it's free and takes half the hours.
+- The Corner Shop's visit gives a 20% coupon for one Tier 1 shop item that week, and the shop's owner gets a cut.
+- Every add-on, signature build and visit shows as a card that says what it costs and what it does.
+- Add-ons stand on the lot as small standees (Prism's pictures where they're on the PC, drawn ones until then).
+  A Villa or B&B swaps the building for its own standee.
+
+## The Weekly Draw (Michael's lottery)
+- Tickets at the City Desk (W in the text game, Market > Weekly Draw in 3D): $15 each, up to 3 a week.
+- Every Monday a ticket is pulled. The Draw Die rolls first: on a 6 it's a Special Draw that pays double (about 1 week
+  in 6). The pot is capped. The town holds 10 tickets too, so most weeks a stranger wins. Last place gets a free ticket.
+- The result prints in the Herald's IN BRIEF column every Monday.
+
+## Gandor's two fixes
+- On the Brink: a win met before the last act starts no longer ends the season. Everyone sees it (standings strip,
+  the race line, Roz on the Ticker), the Tax Collector heads that way, and the seat wins only if it still holds the
+  win when the last act begins. Endless keeps the instant win.
+- Burnout no longer ends your season. It's a two-week Clinic Stay: you skip two weeks, pay 15% of your cash and 5 Clout,
+  and every Burnout card is cleared. Master can switch the old season loss back on with --iron-grind.
+- Comebacks (fix 3, Clock's numbers): the Postman's cheque is 1.5 times bigger for last place, and before the Clown
+  passes the hands everyone keeps one card of their choice. Last place keeping two Payday Pack cards is still to come.
+- Bots, 120 seasons each: the leader won 48 times (was 60), the first win came in week 28 (was 23), nobody lost a season.
+
+## Fixes from the hand-played season
+- The Property window with nothing owned now says how to buy and names the next three lots for sale, with prices.
+- Travellers don't chase a seat in a Clinic Stay, and no more than two end the week on one square.
+- Rent lines say "you drop" and "you pay", not "You drops". The draw line says "for you".
+- The closing story said "Twenty-four weeks" after a 36-week season. It follows the season length now.
+- Visit choices in the text game no longer print each effect twice.
+
+# GRINDLINE 0.7.10.1 — The Card Library and Help
+Date: 2026-12-20 | Seat: Claude, built on 0.7.10 (CurrentVersion GRINDLINE_v0.7.10_20261220-0230).
+Checked: every test suite, the Library and Help data tests (35 of 35) and screen tests (41 of 41), stand-in renders
+of both screens at the title and in week 2. NOT checked: the real Ursina window (text sizes, wheel and keys want one
+look on Michael's PC).
+
+## The Card Library and Help (Michael asked for both)
+- Card Library: every card, item, upgrade, event, headline, traveller, place and Market offering (about 700), with
+  its front picture, its normal side, a plain description and what kind of thing it is. Type to search, filter by
+  kind, Enter to zoom. Open it with C or F2, the new card-fan icon beside Help, or Card Library on the title screen.
+- Help: 42 topics in 9 groups with search and an A to Z index, linked into the Library. F1, ?, the Help icon, or
+  Help on the title screen. Topics for things not built yet say "soon".
+- Esc closes either screen. While one is open, typing never sets off a game hotkey.
+- Help's Travellers, Market, character and Herald pages now describe what 0.7.10 actually does.
+
+## Quill's words
+- The Market cards use Quill's plain descriptions and flavour lines for all 55 items (GEM-222).
+- The travellers have Quill's names and lines (GEM-215): Arthur Bell the Postman, Pippo Grin the Clown, Milton Ledger
+  the Tax Collector, Ricky Slate the Bandit and Sal Marino the Ice Cream Man. The Bike Lock, Bodyguard (Gus) and
+  Accountant carry Quill's descriptions. The Newspaper Boy keeps placeholder words until GEM-228.
+- Each traveller has a one-line description of what it does, which the Library shows.
+
+## Fixes
+- The old Shop, Insurance, Stocks and Property buttons could show behind the Market button before week 1. They stay
+  hidden now (B, I, X and P still work).
+
+# GRINDLINE 0.7.10 — Pick Your Character, Six Travellers, the Market, and a Real Newspaper
+Date: 2026-12-20 | Seat: Claude (GEM-213), built on 0.7.9 (CurrentVersion GRINDLINE_v0.7.9_20261220-0055).
+Checked: every test suite (tools/test_0710.py is new, 12 tests), 240 bot seasons with and without travellers
+(GRINDLINE_0710_travellers_report.md), stand-in 3D renders of the character picker, traveller windows, roster
+portraits, the Market hub and the newspaper Herald, and 29 hand-played weeks (tools/HANDPLAY_0710_journal.md).
+NOT in this build: Clock's GEM-214 and GEM-229 numbers and Quill's GEM-215, 222 and 228 words (placeholders are in),
+Prism's market cards and Herald page (drawn stand-ins). NOT checked: the real Ursina window.
+
+## Who you are (Michael, Dec 20)
+- Character creation has a sixth step, Who You Are: pick one of five kawaii characters (grindline_characters.json).
+  The look never changes the numbers.
+- Every seat's piece on the board is its 2D standee on a base, facing the camera. Rivals use their own standees.
+  The old token badge over your piece is gone.
+- The player list on the left shows each seat's portrait, cut from the same standee, so the side matches the board.
+- Prism's standees reach your PC through the installer (art/standees). Until they're there, a drawn stand-in in the
+  character's colour shows instead.
+
+## Six travellers walk the board (Michael approved them as written)
+- The Postman (good): a letter. Draw 2 cards, a $120 cheque, or a tip on a rival's plans.
+- The Clown (chaos): swap squares with a rival (the option says where they are and how rich), or pass every hand one
+  seat left. The game tells you what you ended up with. A swap is not a landing, and a gated lot keeps him out.
+- The Tax Collector: 10% of your cash or $40 a lot, whichever is more, capped at $600. Any insurance policy or an
+  Accountant on Retainer halves it.
+- The Bandit: takes your best card and you skip next week's move. A Heavy Bike Lock stops him once; a Bodyguard
+  stops him for four weeks; a gated lot keeps him off.
+- The Ice Cream Man: +2 Joy and one Burnout cleared for $15. Anyone within 3 squares can run over for +1 Joy ($10).
+- The Newspaper Boy (new today): draw a Headline card, half good news and half bad (cash, Joy, Clout, Credentials,
+  a card draw or a Burnout). Your story runs in next Monday's Herald under IN BRIEF.
+- They start walking in week 2. The good ones lean toward whoever is behind; the Tax Collector and the Bandit lean
+  toward the leader (Gandor's fix 3). The Newspaper Boy just walks.
+- Monday's Ticker gives one "On the road" line naming each traveller's square, instead of five lines.
+- Lock, Bodyguard and Accountant are sold at the Herald counters in the shops; bots buy a lock when the Bandit is near.
+- Bot seasons: no bankruptcies with travellers (2 without), your seat's win share went from 13 to 22 of 120, and the
+  median win week is about the same.
+
+## One Market button (Michael, Dec 20)
+- The Shop, Insurance, Stocks and Property buttons are now one Market button (K). It opens a hub of picture tiles;
+  each tile opens its window with every item as a card: what it does in plain words, its price, and Buy.
+- Every insurance policy says plainly what it covers. 55 items have plain descriptions (grindline_market_text.json;
+  Quill's GEM-222 rewrites them). The old hotkeys B, I, X and P still work.
+
+## The Herald is a newspaper (Michael, Dec 20)
+- Masthead, a date line, a lead story with its picture, an IN BRIEF column, a notices strip, and a kawaii reporter
+  beside the page with the week's line in a speech bubble. Prism's GEM-226 page and reporter replace the drawn ones.
+- The text game's paper shows IN BRIEF lines too.
+
+## Fixes
+- Good-tenant and Herald-photo property lines no longer show a stray {lot} or {clout}; Clout from those events is applied.
+- In Endless seasons lot prices, upgrades and values follow the same cost inflation as everything else.
+- Insurance and other card windows no longer let long text run off the card.
+
+## For the team
+- Prism: GEM-220 Market buttons, GEM-221 market cards, GEM-226 Herald page and reporter, GEM-227 Newspaper Boy.
+- Quill: GEM-215 traveller words, GEM-222 market descriptions, GEM-228 Headline deck.
+- Clock: GEM-214 traveller numbers, GEM-229 Newspaper Boy odds. Tally: GEM-216 play-test.
+
+# GRINDLINE 0.7.9 — Prism's Card Art in the Box, and Hover to Read
+Date: 2026-12-20 | Seat: Claude (GEM-209), built on 0.7.8 (CurrentVersion GRINDLINE_v0.7.8_20261219-2300).
+Checked: every test suite (tools/test_079_art.py is new, 5 tests), parity and gem09, stand-in 3D renders of the
+rack hover, the card window, the Payday Pack, a property window, the Night Market and the bubble buttons, and a hand-played Story week (Hospitality).
+NOT in this build: Clock's GEM-207 retune had not landed. NOT checked: the real Ursina window.
+
+## Card art now ships inside the download
+- 122 of Prism's full-art pictures are in the box (art/cards_base_v2, 640 px tall), so players who download from
+  The Dragon Lair see them without Michael's Drive. Install-Game.cmd still fetches every picture in Drive and swaps
+  in the full-size one where Drive has it, so Michael's own install gets all 273.
+- Ten of Prism's pictures were saved under names the game didn't know. They now show on the right cards:
+  Office Birthday Cake, Walk the Neighbor's Dogs, Double-Back, Flat-Pack Assembly, Update Your Profile, Train the
+  New Kid, HR Was CC'd, Reply-All Back, Leak the Salary Spreadsheet and Unplug Their Monitor.
+- Cards with art in this download:
+- Common (39): All-Nighter, Backyard Cookout, Breakroom Gossip, Carpool, Clopen, Commute Podcast, Coupon Wednesday, Curb Find, Resold, Double-Back, Driving Tonight, Flat-Pack Assembly, Holiday Pay, Inbox Zero, Inventory Night, Leave at Five, Library Afternoon, Long Walk, No Phone, Lunch You Can't Afford, Make a List, Matinee, Alone, Moving Day Muscle, Office Birthday Cake, Office Hours, Office Pool, Paid Focus Group, Put It on the Card, Quiet Shift, Say Yes to Everything, Sunday Meal Prep, Sunday Nap, The Thoughtful Reply, Third Coffee, Train the New Kid, Tutor a Teenager, Update Your Profile, Very Long Bath, Volunteer Saturday, Walk the Neighbor's Dogs, Weekend Cashier.
+- Uncommon (16): A Good Hour, A Mentor Notices, A Side Gig That Works, Ask for the Raise, Automate the Boring Part, Buy the Dip, Call in a Favor, Coffee With Your Rival, Crunch Week, Negotiate the Rent, Quarterly Bonus, Recruiter Calls You, Second Wind, Streamline the Deck, The Side Project, Use the Vacation Days.
+- Career path (32): Behind the Scenes, Bonus Season, Brand Deal, Break Room Debrief, Calendar Jigsaw, Charting Catch-Up, Client Golf, Collab With a Bigger Channel, Comment Section, Emergency Call-Out, Expense the Dinner, Family Meal, Fix It Yourself, Float Pool, Hedge, Hire Your First Person, Hostile Takeover, Market Open, Menu Tasting, On-Call Pager, Open-Source Weekend, Patient Thank-You Card, Pitch Night, Pivot, Ramen Month, Regular's Big Tip, Remote Day, Ship It Friday, Slammed Saturday, Synergy Meeting, Teach an Apprentice, Union Hall Coffee.
+- Signature (24): Automate Script, Buyout Check, Delegate, Double Shift, Equity Vest, Franchise Royalties, Golden Parachute, House Regulars, Insider Signal, Limit Order, Networking Lunch, No-Bid Contract, Overtime Surge, Private Practice, Scale Up, Short Sell, Side Hustle, Sponsor Read, Syndication Deal, Tip Jar, Tool Belt, Triage, Viral Clip, Work From Home.
+- Interruption (3): Not Today, Out of Office, Unplug Their Monitor.
+- Shop items (8): Comedy Club Night, Energy Drink Six-Pack, Gala Ticket, Hot Tip, Lucky Interview Socks, Scratch-Off Strip, Spa Day, Unlimited Data Week.
+- Still to paint (Prism, GEM-210): 219 cards, starting with the starting hand. The list is in Drops/GRINDLINE/design.
+
+## Hover, click and double click (Michael, Dec 20)
+- Hover a card in the rack: you see its normal side, the text card with its effect and flavor. The art stays in the
+  rack. Cards without art yet already were the normal card, so they look the same as before.
+- Click a card: the card window opens on the normal side, with Play Card and Put Back. Click the card in the window
+  to see the art, and again to read it.
+- Double-click a card in the rack: it plays straight away. This replaces 0.7.6's "Play Card button only" rule.
+- The game's own frame loop used to open the Play window whenever the pointer was over the rack, which hid the
+  hover preview. It now only drives the preview.
+- The Payday Pack works the same way: hover an art card to read its normal side.
+- The help line under the rack now reads "Hover a card to read it · Click to open · Double-click to play".
+
+## Property and the Night Market
+- Property windows show Prism's district postcards and building pictures (art/board_kawaii/property). The installer
+  now copies that folder too; before this it never did.
+- The Night Market stalls show their own pictures (art/exp_nightmarket). The stall picture path was wrong before.
+- 11 of Prism's property files (the Northgate and Southside buildings, the rent, tax, market and repair icons, the
+  owner flag and the lock and for-sale signs) are not in the download; the installer fetches them from Drive.
+
+## Bubble buttons
+- Buttons use Prism's bubble button art (art/ui_077, GEM-206), stretched without squashing the round ends. The
+  drawn pastel bubbles from 0.7.7 stay as the fallback when the pictures aren't there.
+
+## Found in play
+- Text game: the hand renumbers after each card, so typing several numbers in a row plays the wrong cards.
+  Worth a look by Quill or Clock; 3D is not affected.
+
 # GRINDLINE 0.7.8 — Tally's Bugs, Full-Art Starters and Fixes From a Hand-Played Season
 Date: 2026-12-20 | Seat: Claude (GEM-208), built on 0.7.7 (CurrentVersion GRINDLINE_v0.7.7_20261219-2215).
 Checked: every test suite (tools/test_078_fixes.py is new, 8 tests), parity and gem09, a hand-played Story season

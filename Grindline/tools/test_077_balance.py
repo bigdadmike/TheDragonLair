@@ -25,15 +25,15 @@ def test_balance_data():
     gp.PLAY.update({"on": False, "auto": True, "me": None, "week_events": {}, "start_bonus": 0})
     g = g76.install(gp, data=data, here=HERE, seed=1, diff="thick", auto=True, say=quiet, ask=quiet)
     pm = data["win_conditions"]["polymath"]
-    assert (pm["min_tracks"], pm["min_tier"], pm["min_bankroll"], pm["joy"]) == (4, 5, 80, 85), pm
-    assert data["win_conditions"]["early_retirement"]["min_liquid_after_loft"] == 2000
+    assert (pm["min_tracks"], pm["min_tier"], pm["min_bankroll"], pm["joy"]) == (3, 4, 70, 80), pm   # 0.7.12: Clock GEM-207
+    assert data["win_conditions"]["early_retirement"]["min_liquid_after_loft"] == 3000   # 0.7.12: Clock GEM-207
     co = data["win_conditions"]["corner_office"]
-    assert (co["clout"], co["bankroll"], co["min_joy"], co["min_tier"]) == (90, 80, 80, 6), co
+    assert (co["clout"], co["bankroll"], co["min_joy"], co["min_tier"]) == (88, 78, 78, 6), co   # 0.7.12: Clock GEM-207
     assert data["paths"]["entrepreneur"]["shift_pay"] == [68, 110, 160, 220, 290, 365]
     assert data["paths"]["entrepreneur"]["signature_cards"]["2"]["passive_weekly"] == 75
-    assert data["paths"]["corporate"]["shift_hours"] == [8] * 6 and data["paths"]["corporate"]["shift_pay"][5] == 820
+    assert data["paths"]["corporate"]["shift_hours"] == [8] * 6 and data["paths"]["corporate"]["shift_pay"][5] == 850   # 0.7.12: Clock GEM-207
     assert data["paths"]["finance"]["shift_pay"] == keep["paths"]["finance"]["shift_pay"], "Finance is KEEP"
-    assert next(h for h in data["housing"] if h["id"] == "loft")["buyout"] == 10500
+    assert next(h for h in data["housing"] if h["id"] == "loft")["buyout"] in (10500, 14000)   # 0.7.12: GEM-207 standard 36 is 14000
     teardown()
     # legacy rules keep the old numbers
     data2 = gp.load_data()
@@ -51,17 +51,17 @@ def test_balance_data():
 
 def test_modes_property_rules():
     m = {x["id"]: x for x in J("grindline_modes.json")["modes"]}
-    assert (m["standard_36"]["bankdiv"], m["standard_36"]["singularity_nw"], m["standard_36"]["corner_office_max_week"]) == (240, 42000, 33)
-    assert (m["extended_48"]["bankdiv"], m["extended_48"]["singularity_nw"], m["extended_48"]["corner_office_max_week"]) == (320, 58000, 44)
-    assert m["endless"]["singularity_nw"] == 42000 and m["endless"]["bankdiv"] == 240
+    assert (m["standard_36"]["bankdiv"], m["standard_36"]["singularity_nw"], m["standard_36"]["corner_office_max_week"]) == (280, 42000, 34)   # 0.7.12: Clock GEM-207
+    assert (m["extended_48"]["bankdiv"], m["extended_48"]["singularity_nw"], m["extended_48"]["corner_office_max_week"]) == (380, 58000, 45)
+    assert m["endless"]["singularity_nw"] == 42000 and m["endless"]["bankdiv"] == 280
     assert (m["classic_24"]["bankdiv"], m["classic_24"]["singularity_nw"]) == (130, 19500)
     pj = J("grindline_property.json")
     assert pj["rules"]["sunday_bill"]["upkeep_per_level"] == [4, 10, 18]
     assert pj["rules"]["sunday_bill"]["property_tax_pct_of_value"] == 0.005
     assert {l["district"]: l["income"] for l in pj["lots"]}["Harborline"] == [0, 36, 76]
     l1 = J("grindline_076_rules.json")["grl10_watch_list"]["lever_1_burnout_clinic"]
-    assert l1["monday_hand_clutter_trigger"] == 4
-    assert l1["sunday_untreated_burnout_hangry_threshold"] == {"story": 12, "thick": 10, "master": 8}
+    assert l1["monday_hand_clutter_trigger"] == 5   # 0.7.12: Clock GEM-207
+    assert l1["sunday_untreated_burnout_hangry_threshold"] == {"story": 16, "thick": 14, "master": 12}
     print("PASS: GEM-182 modes (Bankroll, Singularity, Corner Office week), property income/upkeep/tax, Clinic 4 and 12/10/8")
 
 

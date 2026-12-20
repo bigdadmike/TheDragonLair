@@ -30,6 +30,7 @@ RULES_FILE = "grindline_076_rules.json"      # Clock, GEM-185
 TEXT_FILE = "grindline_076_text.json"        # Quill, GEM-186
 ROLES_FILE = "grindline_role_decks.json"     # Quill GEM-59 + Archimedes GEM-61, with Clock's GEM-77/185 fixes
 BALANCE_FILE = "grindline_077_balance.json"  # 0.7.7: Clock's GEM-182 whole-game balance (data, modes, difficulty)
+BALANCE_078 = "grindline_078_balance.json"   # 0.7.12: Clock's P1_GEM-207 retune, on top of 0.7.7's
 
 WIN_IDS = ("four_meter", "early_retirement", "corner_office", "polymath", "market_singularity")
 WIN_NAMES = {"four_meter": "Four-Meter Finish", "early_retirement": "Early Retirement", "corner_office": "Corner Office",
@@ -590,9 +591,12 @@ class Game076:
         rd = _load(ROLES_FILE, self.here)
         self.roles = Roles(self, rd, self.text.get("role_decks")) if (roles and rd.get("cards")) else None
         self.sabbatical = {}      # id(seat) -> week of a Family Table sabbatical
+        self.clinic_stay = {}     # 0.7.11 (Gandor fix 2): id(seat) -> last week of a two-week Clinic Stay
+        self.iron_grind = False   # 0.7.11: opt-in on Master; only then does the Clinic end a season
         self.clinic_log = []
         self.last_close = {}      # CTSE prices at last Sunday's close (fin_r11's shield)
         self.balance = _load(BALANCE_FILE, self.here)
+        self.balance078 = _load(BALANCE_078, self.here) or {}
         self.dmod = dict(((self.balance.get("difficulty_modifiers") or {}).get(self.diff)) or {})
         self.endless = None       # set by install() in Endless mode
 
@@ -660,6 +664,10 @@ class Game076:
     def shift_bonus(self, p, pay=0):
         n = self.roles.shift_bonus(p, self.week) if self.roles is not None else 0
         mult = float(self.dmod.get("rival_shift_mult", 1.0) or 1.0)   # 0.7.7 Clock GEM-182 difficulty promise
+        if not _human(p):                                                # 0.7.12 Clock GEM-207: Tanner eases off
+            for rid, rt in (getattr(self, "rival_tune", None) or {}).items():
+                if rid.split("_")[0] in str(getattr(p, "name", "")).lower():
+                    mult *= float(rt.get("shift_efficiency_mult", 1.0) or 1.0)
         if mult != 1.0 and not _human(p) and pay:
             n += int(round(pay * (mult - 1.0)))
         return n
@@ -750,12 +758,16 @@ class Game076:
         for p in players:
             if getattr(p, "burnout_lost", False) or self.clutter_immune(p):
                 continue
+            if self.in_clinic(p, week + 1):
+                continue
             if p.count_burnout_hangry() >= int(thr):
-                if self._clinic(p, week, "sunday") == "lost":
-                    gp = self.gp
-                    if gp and hasattr(gp, "record_event"):
-                        gp.record_event(p, {"type": "bankrupt", "kind": "burnout_lost",
-                                            "caption": f"{_short(p)} burned out completely and checked into the Clinic."})
+                res = self._clinic(p, week + 1, "sunday")
+                gp = self.gp
+                if res == "lost" and gp and hasattr(gp, "record_event"):
+                    gp.record_event(p, {"type": "bankrupt", "kind": "burnout_lost",
+                                        "caption": f"{_short(p)} burned out completely and checked into the Clinic."})
+                elif res == "clinic" and gp and hasattr(gp, "record_event"):
+                    gp.record_event(p, {"type": "event", "kind": "clinic_stay", "caption": self.clinic_caption(p)})
 
     def _clinic(self, p, week, when):
         story_sab = self.dmod.get("burnout_clinic_mode") == "sabbatical"     # 0.7.7 Clock GEM-182: Story never ends a season here
@@ -767,9 +779,31 @@ class Game076:
             self.clinic_log.append((week, _short(p), "sabbatical", when))
             self.ticker(f"{_short(p)} took a Mandatory Sabbatical: one quiet week, no fee, and every Burnout card shredded.")
             return "sabbatical"
+        if not self.iron_grind:
+            # 0.7.11, Gandor fix 2 (Clock GEM-217 approved): a two-week Clinic Stay instead of losing the seat.
+            # Skip two weeks, pay 15% of cash, lose 5 Clout, every Burnout card cleared. The people in your life visit.
+            cs = (self.rules.get("clinic_stay") or {}) if isinstance(getattr(self, "rules", None), dict) else {}
+            weeks = int(cs.get("weeks", 2))
+            self.clinic_stay[id(p)] = int(week) + weeks - 1
+            fee = int(round(max(0.0, float(p.cash)) * float(cs.get("cash_pct", 0.15))))
+            p.cash -= fee
+            p.standing = max(0, int(getattr(p, "standing", 0)) - int(cs.get("clout", 5)))
+            for pile in (p.hand, p.discard, p.deck):
+                pile[:] = [c for c in pile if c.get("id") not in ("burnout", "hangry")]
+            p.clinic_fee = fee
+            self.clinic_log.append((week, _short(p), "clinic", when))
+            self.ticker(self.clinic_caption(p))
+            return "clinic"
         p.burnout_lost = True
         self.clinic_log.append((week, _short(p), "lost", when))
         return "lost"
+
+    def in_clinic(self, p, week):
+        return int(self.clinic_stay.get(id(p), -1)) >= int(week)
+
+    def clinic_caption(self, p):
+        return (f"{_short(p)} checked into the Crosstown Clinic for a two-week stay: {int(getattr(p, 'clinic_fee', 0)):,} "
+                f"dollars and 5 Clout, every Burnout card cleared. Family and friends came by with soup.")
 
     # ---- Family Table
     def family_deck(self, deck):
@@ -907,6 +941,27 @@ def apply_balance_077(gp, g, data):
         for h in data.get("housing") or []:
             if h.get("id") == "loft":
                 h["buyout"] = int(loft)
+    b8 = getattr(g, "balance078", None) or {}           # 0.7.12: Clock's GEM-207 numbers win over 0.7.7's
+    if b8:
+        for wid, vals in (b8.get("win_conditions") or {}).items():
+            if wid in wc:
+                v = dict(vals)
+                if mode_id == "extended_48" and "min_liquid_after_loft_48w" in v:
+                    v["min_liquid_after_loft"] = v["min_liquid_after_loft_48w"]
+                wc[wid].update(v)
+        for path_id, pv in (b8.get("paths") or {}).items():
+            path = (data.get("paths") or {}).get(path_id)
+            if path:
+                for k in ("shift_pay", "shift_hours"):
+                    if pv.get(k):
+                        path[k][:] = list(pv[k])
+        loft8 = ((b8.get("modes") or {}).get(mode_id) or {}).get("loft_buyout")
+        if loft8:
+            for h in data.get("housing") or []:
+                if h.get("id") == "loft":
+                    h["buyout"] = int(loft8)
+        g.rival_tune = dict(b8.get("rivals") or {})
+        g.min_win_week = dict(((b8.get("win_pacing") or {}).get("hold_it_till_act_4") or {}).get("min_win_week_by_mode") or {})
     if mode_id == "endless":
         en = bal.get("endless") or {}
         g.endless = en.get("wealth_tax") or None

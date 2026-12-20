@@ -31,6 +31,10 @@ ART_MAP = {
     "town": os.path.join("board_kawaii", "town"),      # 0.7.3: Prism's town backdrop + scene overlays (GEM-167)
     "jones_polish": "homes",                            # 0.7.6: Prism's home interiors for Move House (apt_tier*)
     "ui_077": "ui_077",                                 # 0.7.7: Prism's bubble button sprites (GEM-206), when they land
+    "property": os.path.join("board_kawaii", "property"),  # 0.7.9: Prism's property art (GEM-180): signs, buildings, cards
+    "exp_nightmarket": "exp_nightmarket", "standees": "standees",               # 0.7.9: Night Market stall pictures
+    "herald": "herald",                                 # 0.7.10: Prism's newspaper page and reporter (GEM-226)
+    "ui_0710": "ui_0710",                               # 0.7.12: Prism's Market button and category icons (GEM-220)
 }
 # 0.7.3: the town backdrop is drawn 128 world units wide, so it keeps its full 4096 px
 MAX_SIDE_BY_PATH = {os.path.join("board_kawaii", "town"): 4096}
@@ -87,6 +91,16 @@ def normalize_copy(src, dst, max_side=MAX_SIDE):
     return ", ".join(notes)
 
 
+def _bigger(src, dst):
+    """0.7.9: the download ships play-size copies of the art; a full-size original on this PC replaces them."""
+    try:
+        from PIL import Image
+        with Image.open(src) as a, Image.open(dst) as b:
+            return max(a.size) > max(b.size) * 1.2 and max(b.size) < MAX_SIDE
+    except Exception:
+        return False
+
+
 def fetch(art_root, kit_root, dest_art, force=False, verbose=True):
     copied, skipped, failed = 0, 0, []
     jobs = []
@@ -105,7 +119,7 @@ def fetch(art_root, kit_root, dest_art, force=False, verbose=True):
             if fn.startswith("runtime_") and fn.lower().endswith(".png"):
                 jobs.append((os.path.join(kit_root, fn), os.path.join(dest_art, KIT_SUB, fn)))
     for src, dst in jobs:
-        if os.path.isfile(dst) and not force:
+        if os.path.isfile(dst) and not force and not _bigger(src, dst):
             skipped += 1
             continue
         try:

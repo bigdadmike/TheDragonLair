@@ -59,6 +59,10 @@ def _rows():
     except Exception as exc:
         _ST["checks"]["race_error"] = str(exc)
         return []
+    brink = dict((getattr(gp, "PLAY", {}) or {}).get("brink") or {})       # 0.7.11: On the Brink
+    for r in rows:
+        p = next((q for q in players if m._short(q) == r["seat"]), None)
+        r["brink"] = brink.get(getattr(p, "name", None)) if p is not None else None
     grudges = getattr(g, "grudges", None)
     if grudges is not None:
         byname = {m._short(p): p for p in players}
@@ -125,10 +129,12 @@ def _draw_strip(root, rows, n_table_rows):
                 Entity(parent=root, model="quad", color=color.rgb32(201, 162, 77), origin=(-0.5, 0),
                        scale=(bar_w * pct / 100.0, 0.012), position=(bar_x0, y, -0.015))
             Text(f"{pct}%", parent=root, origin=(-0.5, 0), scale=0.58, position=(bar_x0 + bar_w + 0.012, y, -0.02), color=ink)
-            badge = r.get("badge")
+            badge = "ON THE BRINK" if r.get("brink") else r.get("badge")    # 0.7.11
             if badge:
                 Text(str(badge), parent=root, origin=(-0.5, 0), scale=0.50, position=(bar_x0 + bar_w + 0.075, y, -0.02),
-                     color=color.rgb32(176, 120, 36))
+                     color=color.rgb32(196, 72, 60) if r.get("brink") else color.rgb32(176, 120, 36))
+                if r.get("brink"):
+                    _ST["checks"]["strip_brink"] = True
         if r.get("grudge"):
             Text(f"grudge: {r['grudge']}", parent=root, origin=(0.5, 0), scale=0.50, position=(W * 0.5 - 0.015, y, -0.02),
                  color=color.rgb32(176, 64, 56))
@@ -185,8 +191,15 @@ def _step_hud():
     _ST["hud_week"] = wk
     rows = _rows()
     me = next((r for r in rows if r["is_you"]), None)
-    _ST["hud"].text = f"Closest finish: {me['label']} {me['pct']}%" + (f" ({me['badge']})" if me.get("badge") else "") \
+    txt = f"Closest finish: {me['label']} {me['pct']}%" + (f" ({me['badge']})" if me.get("badge") else "") \
         if me else ""
+    on = [r for r in rows if r.get("brink")]
+    if on:                                  # 0.7.11: everyone sees who is On the Brink and until when
+        gp = _g("gp")
+        until = int((getattr(gp, "PLAY", {}) or {}).get("brink_until") or 0)
+        who = ", ".join(("You" if r["is_you"] else r["seat"]) for r in on)
+        txt += f"   ·   On the Brink: {who}" + (f" (holds until week {until})" if until else "")
+    _ST["hud"].text = txt
 
 
 class _Driver(Entity):

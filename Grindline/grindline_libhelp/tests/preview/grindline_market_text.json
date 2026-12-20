@@ -1,0 +1,226 @@
+{
+  "format": "grindline_market_text/1",
+  "about": "GRINDLINE 0.7.10 Market plain descriptions (P1_GEM-222, Quill): 55 items keyed by id (3 insurance, 5 stocks, 8 big buys, 24 shop items, 15 counters). Pure ASCII, 0 exclamation marks.",
+  "items": {
+    "care": {
+      "desc": "Covers illness, flu, dental, and clinic curveballs. Standard costs $35/wk for full coverage; Cut-Rate is $18/wk with a 1-in-6 chance of a Section 4B claim denial.",
+      "flavor": "Because one surprise root canal should not wreck a whole quarter."
+    },
+    "shield": {
+      "desc": "Covers car, boiler, and transit damage, property repairs, and weekly bargain gear flaws. Standard costs $30/wk; Cut-Rate is $15/wk with a 1-in-6 Section 4B denial risk.",
+      "flavor": "An umbrella big enough for your apartment, your scooter, and your radiator."
+    },
+    "continuity": {
+      "desc": "Covers audit fees, transit strikes, and sudden hours or income shocks. Standard costs $30/wk; Cut-Rate is $15/wk with a 1-in-6 Section 4B denial risk.",
+      "flavor": "A quiet safety net sewn right underneath your weekly paycheck."
+    },
+    "XTWN": {
+      "desc": "Crosstown Index ETF: steady citywide fund with low price swings (5% volatility) and a $5 monthly dividend per share.",
+      "flavor": "Boring, reliable, and proud of never making the front page."
+    },
+    "BECO": {
+      "desc": "BeanCo Coffee & Retail: Crosstown's busiest caffeine chain with moderate price swings (15% volatility) and a $3 monthly dividend per share.",
+      "flavor": "Every Monday morning line is another green tick on the board."
+    },
+    "MDLP": {
+      "desc": "MediLoop Health: clinics and pharmacy supplier with steady price movement (10% volatility) and a strong $6 monthly dividend per share.",
+      "flavor": "Slow climbs, steady payouts, and very tidy quarterly binders."
+    },
+    "CLBX": {
+      "desc": "CloudBox SaaS: fast-moving Midtown software stock with jumpy price swings (25% volatility) and no dividend.",
+      "flavor": "Up twenty percent on a keynote, down twenty on a five-minute outage."
+    },
+    "CRSC": {
+      "desc": "CrossCoin Crypto: Crosstown's wildest token with huge 50% price swings and no dividend. High risk, high ceiling.",
+      "flavor": "Half of Midtown swears they bought it early; nobody shows the receipt."
+    },
+    "escooter": {
+      "desc": "Permanent gear: +2 bonus hours every week and +2 Joy. Bargain copy catch: battery hiccups can cost 2 hours on a bad week.",
+      "flavor": "Zips past Southside traffic while your hair does whatever it wants."
+    },
+    "hatchback": {
+      "desc": "Permanent gear: +4 bonus hours every week and +6 Joy. Bargain copy catch: surprise repair bills can hit for $100.",
+      "flavor": "Three previous owners, one loyal heater, and trunk room for a whole move."
+    },
+    "suv": {
+      "desc": "Permanent gear: +6 bonus hours every week, +15 Joy, and full immunity to Transit Strike hour losses. Retail only (no bargain copy).",
+      "flavor": "Whisper-quiet cabin with heated seats and zero sympathy for bus schedules."
+    },
+    "espresso": {
+      "desc": "Permanent gear: +5 Joy and 2 hours off overtime strain. Bargain copy catch: steam valve sputters can cost 2 hours.",
+      "flavor": "Turns your kitchen counter into a tiny Midtown cafe at 6:30 a.m."
+    },
+    "monitors": {
+      "desc": "Permanent gear: trade stocks on the CTSE for 0 hours, +2 Credentials on Study cards, and +4 Joy.",
+      "flavor": "Spreadsheets on the left, lecture notes on the right, and a very bright desk."
+    },
+    "cans": {
+      "desc": "Permanent gear: +6 Joy and you ignore Hangry penalties.",
+      "flavor": "Shuts out jackhammers, office chatter, and your own grumbling stomach."
+    },
+    "suit": {
+      "desc": "Permanent gear: +3 to every Promotion Interview roll, +6 Clout, and +3 Joy.",
+      "flavor": "Sharp lapels that make every elevator ride feel like a corner-office pitch."
+    },
+    "smarthome": {
+      "desc": "Permanent gear: draw +1 extra card every week and +9 Joy. Bargain copy catch: quirky subscriptions can nick you for $40.",
+      "flavor": "Dims the lamps, brews the pot, and politely reminds you to stretch."
+    },
+    "energy_six": {
+      "desc": "One-shot card: gain +4 bonus hours right away, at the cost of adding 1 Burnout card to your deck.",
+      "flavor": "Tastes like electric citrus and borrows tomorrow's calm."
+    },
+    "interview_socks": {
+      "desc": "One-shot card: adds +3 to your next Promotion Interview roll.",
+      "flavor": "Bright teal stripes hidden neatly under sensible shoes."
+    },
+    "corner_lotto": {
+      "desc": "One-shot card: roll 1d6 for an instant cash prize ($0 on 1-3, $40 on 4, $80 on 5, or $400 on 6).",
+      "flavor": "Silver foil dust on your thumb and a ten-second daydream at the counter."
+    },
+    "spa_day": {
+      "desc": "One-shot card (4h): shred 2 clutter cards and gain +6 Joy.",
+      "flavor": "Warm eucalyptus towels and a phone left switched off in the locker."
+    },
+    "gala_ticket": {
+      "desc": "One-shot card (4h): gain +8 Clout in a single Midtown evening.",
+      "flavor": "Tiny hors d'oeuvres, tall ceilings, and everyone remembering your name."
+    },
+    "hot_tip": {
+      "desc": "One-shot card: lets you peek at next week's CTSE market roll once before prices move.",
+      "flavor": "Whispered beside the espresso machine by someone wearing two watches."
+    },
+    "comedy_night": {
+      "desc": "One-shot card (3h): gain +8 Joy and +2 Clout.",
+      "flavor": "Two hours of real laughs and a friend who talks you up to the whole row."
+    },
+    "phone_plan_boost": {
+      "desc": "One-shot card: immediately draw 2 fresh cards into your hand.",
+      "flavor": "Full bars on the subway and two better options before your stop."
+    },
+    "coffee_punch": {
+      "desc": "3-use card: each play grants +2 bonus hours for the week.",
+      "flavor": "Nine stamps down, tenth cup free, and the barista already knows your name."
+    },
+    "gym_ten_pass": {
+      "desc": "3-use card (2h per use): shred 1 clutter card without paying for a monthly gym pass.",
+      "flavor": "Drop in, lift heavy, hit the steam room, and owe nobody a cancellation form."
+    },
+    "rideshare_credits": {
+      "desc": "3-use card: skip a sticky board trap (Gridlock or DMV) or cancel a Commute Spin.",
+      "flavor": "Curb-to-curb rescue whenever Crosstown traffic decides to stand still."
+    },
+    "tutor_sessions": {
+      "desc": "3-use card: adds +3 bonus Credentials to your Study cards.",
+      "flavor": "Patient flashcards and a sharper margin on every Northgate exam."
+    },
+    "meal_prep_tubs": {
+      "desc": "4-use card: skip takeout to pocket +$30 and +1 Joy each time you play it.",
+      "flavor": "Four matching lids that actually snap shut in the office fridge."
+    },
+    "power_bank": {
+      "desc": "2-use card: gain +3 bonus hours and work overtime with no Burnout penalty.",
+      "flavor": "Keeps your phone, your laptop, and your Tuesday evening at one hundred percent."
+    },
+    "lunchbox_upgrade": {
+      "desc": "Permanent upgrade: saves $20 every week automatically. Level 2 ($160) lifts it to $45/wk and +2 Joy.",
+      "flavor": "Stacked steel tins that keep soup hot and lunch budgets intact."
+    },
+    "refurb_laptop": {
+      "desc": "Permanent upgrade: +2 Credentials on Study cards and +1 bonus hour/wk (Level 2 adds +1 card draw/wk). Bargain catch: weak battery costs -1h/wk.",
+      "flavor": "Fresh keyboard, minor lid scuffs, and enough speed for night class."
+    },
+    "commuter_bike": {
+      "desc": "Permanent upgrade: +3 bonus hours/wk and +4 Joy (Level 2 boosts to +5h, +6 Joy, and skips 1 trap/mo). Bargain catch: slipping chain costs $40/mo.",
+      "flavor": "Breezes past bumper-to-bumper Midtown traffic with a bright brass bell."
+    },
+    "thrift_blazer": {
+      "desc": "One-shot card: gain +4 Clout and +1 on your next Promotion Interview.",
+      "flavor": "Clean navy wool found on the back rack for the price of lunch."
+    },
+    "secondhand_textbooks": {
+      "desc": "2-use card: adds +2 bonus Credentials to your Study cards.",
+      "flavor": "Comes with somebody else's neat margin notes and bright yellow highlights."
+    },
+    "mystery_box": {
+      "desc": "One-shot card: gain +2 Joy and roll 1d6 for resale cash ($0, $60, $150, $200, $350, or $900). Retail only.",
+      "flavor": "Unclaimed storage unit behind Pawn & Refurb. Mostly lamps, sometimes a gem."
+    },
+    "side_quest_kit": {
+      "desc": "Permanent upgrade: +3 Joy right away. Level 2 ($400) turns your hobby into +5 Joy and +$60/wk passive income.",
+      "flavor": "Starts as a weekend craft table and quietly becomes a real side shop."
+    },
+    "burner_calendar": {
+      "desc": "3-use card: draw 1 card and gain +1 bonus hour each time you play it.",
+      "flavor": "Color-coded tabs that carve an extra hour out of even the busiest Tuesday."
+    },
+    "apology_flowers": {
+      "desc": "One-shot card: gain +6 Joy, +2 Clout, and clear rival targeting against you for a week.",
+      "flavor": "Fresh yellow tulips that turn a frosty hallway back into a handshake."
+    },
+    "smart_planner": {
+      "desc": "Permanent upgrade: increases your weekly hand cap by +1 (up to 8 cards), or grants +1h/wk if you are already at 8.",
+      "flavor": "Syncs your shifts, your classes, and your Sunday dinners without a single buzz."
+    },
+    "cnt_umbrella": {
+      "desc": "Herald counter: cancels -1h and -2 Joy penalties from Harborline Flood and Spring Downpour, and adds +2 Joy shade during a Heat Wave.",
+      "flavor": "Built for sideways bay rain and polite sidewalk spacing."
+    },
+    "cnt_bike_pass": {
+      "desc": "Herald counter: ignores the +1h travel penalty from Transit Strike and Bridge Repaving, and adds +1 bonus hour on Clock Tower Anniversary.",
+      "flavor": "Two wheels, zero bus queues, and an effortless commute."
+    },
+    "cnt_index_fund": {
+      "desc": "Herald counter: adds +$90 on Bull Run or Flash Boom, halves Exchange Crash Joy loss, and adds +$50 on Dividend Day.",
+      "flavor": "Set it once and let Crosstown's market swings work in your favor."
+    },
+    "cnt_generator": {
+      "desc": "Herald counter: cancels the -2h penalty from Rolling Blackout and Snow Day, and waives the -$45 Cold Snap heating bill.",
+      "flavor": "Slightly louder than a lawnmower and twice as welcome when the block goes dark."
+    },
+    "cnt_rubber_boots": {
+      "desc": "Herald counter: cancels Harborline Flood extra move cost, halves Downpour Joy loss, and gives +1 Joy on Snow Day.",
+      "flavor": "Bright yellow puddles-optional footwear built for Canal Street."
+    },
+    "cnt_cooling_fan": {
+      "desc": "Herald counter: flips Heat Wave from -4 Joy to +1 Joy and cancels the -1h distraction during Calendar Jigsaw Craze.",
+      "flavor": "Three speeds: gentle breeze, steady gale, and flying sticky notes."
+    },
+    "cnt_thermos_flask": {
+      "desc": "Herald counter: cancels Cold Snap -2 Joy and Clinic Overdrive extra Burnout, and adds +1 Credential during Night School Grant.",
+      "flavor": "Still steaming at 4 p.m. and ready for any chilly shift."
+    },
+    "cnt_backup_power_bank": {
+      "desc": "Herald counter: cuts Rolling Blackout loss to -1h, pays +$40 freelance bonus during CloudBox Outage, and cancels Calendar Jigsaw -1h.",
+      "flavor": "Heavy as a brick and strong enough to keep your whole desk online."
+    },
+    "cnt_side_gig_rolodex": {
+      "desc": "Herald counter: cancels Corporate Layoffs -$50 dip, earns +$60 during Overtime Ban, and adds +$40 on Startup Grant Week.",
+      "flavor": "Twelve reliable numbers and three cousins who always know a paid gig."
+    },
+    "cnt_union_card": {
+      "desc": "Herald counter: cancels Layoffs +2 Interview DC, waives the $40 Rent Assessment surcharge, and blocks Reply-All -2 Clout.",
+      "flavor": "Opens doors at Trades Hall and keeps every five-o'clock bell honest."
+    },
+    "cnt_pr_coffee_tab": {
+      "desc": "Herald counter: blocks Reply-All -2 Clout and flips rival Gossip headlines into +2 Clout for you.",
+      "flavor": "Buying the morning QuickCup round is cheaper and warmer than a PR firm."
+    },
+    "cnt_barnaby_punch_card": {
+      "desc": "Herald counter: adds 15% extra savings with zero bargain fizzle during Barnaby's Sale, Midnight Markdown, and Street Fair.",
+      "flavor": "Signed in fountain pen by Barnaby Quill himself."
+    },
+    "cnt_bike_lock": {
+      "desc": "Traveller counter: blocks one Bandit ambush automatically so Ricky Slate cannot take your best card or your turn (single use).",
+      "flavor": "Hardened steel U-lock that turns a street ambush into a polite wave."
+    },
+    "cnt_bodyguard": {
+      "desc": "Traveller counter: hires Gus for 4 weeks to block every Bandit ambush against you while he is on duty.",
+      "flavor": "A very large, very polite man named Gus who carries two umbrellas and never blinks."
+    },
+    "cnt_accountant": {
+      "desc": "Traveller counter: halves every Tax Collector bill whenever Milton Ledger catches up to you on the ring.",
+      "flavor": "Knows every municipal footnote by heart and keeps a calculator strapped to her wrist."
+    }
+  }
+}

@@ -268,7 +268,8 @@ class Deck:
         if kind == "payday":
             opts = self._draw_opts(week)
             bill = self.rng.choice(("overdue_bill", "chores"))
-            self._offer(p, opts, f"PAYDAY PACK (week {wk})", retire_plain=True, bill=bill)
+            keep = 2 if self._is_last(p) else 1          # 0.7.12 Gandor fix 3 (Clock): last place keeps two
+            self._offer(p, opts, f"PAYDAY PACK (week {wk})", retire_plain=True, bill=bill, keep=keep)
         elif kind == "actend":
             first = not self.S(p).get("had_actend")
             self.S(p)["had_actend"] = True
@@ -291,26 +292,44 @@ class Deck:
         if self.show(p):
             self.say(" A Promotion Pack is waiting for you; it opens next week.")
 
+    def _is_last(self, p):
+        """True when this seat is last in net worth (two or more seats still playing)."""
+        gp = sys.modules.get("grindline_play")
+        if getattr(gp, "G076", None) is None:          # the 0.7.6+ rules only; legacy and the 0.6.0 baseline keep one
+            return False
+        play = getattr(gp, "PLAY", {}) or {}
+        seats = [q for q in (play.get("players") or []) if not getattr(q, "bankrupt", False)]
+        if len(seats) < 2 or p not in seats:
+            return False
+        try:
+            pr, dd = play.get("prices") or {}, play.get("deeds_by_id") or {}
+            return min(seats, key=lambda q: q.net_worth(pr, dd)) is p
+        except Exception:
+            return min(seats, key=lambda q: getattr(q, "cash", 0)) is p
+
     def _deck_size(self, p):
         return len(p.deck) + len(p.discard) + len(p.hand)
 
-    def _offer(self, p, opts, title, retire_plain=False, bill=None):
+    def _offer(self, p, opts, title, retire_plain=False, bill=None, keep=1):
         if not self.show(p):
-            best = max(opts, key=lambda c: self._bot_pick_val(p, c))
-            p.add_card_to_deck(best)
+            ranked = sorted(opts, key=lambda c: self._bot_pick_val(p, c), reverse=True)
+            for best in ranked[:max(1, keep)]:
+                p.add_card_to_deck(best)
             if bill:
                 p.add_clutter(bill)
             if retire_plain:
                 self._retire_bot(p)
             return
         self.say("")
-        self.say(f" {title}  Reveal three, keep one." + (f" It comes with a bill: {CLUTTER_NAMES[bill]} goes into your deck." if bill else ""))
+        _k = "keep two (you're in last place)" if keep >= 2 else "keep one"
+        _nw = {3: "three", 4: "four", 5: "five"}.get(len(opts), str(len(opts)))
+        self.say(f" {title}  Reveal {_nw}, {_k}." + (f" It comes with a bill: {CLUTTER_NAMES[bill]} goes into your deck." if bill else ""))
         for i, c in enumerate(opts, 1):
             self.say(f"   {i}. [{c['rarity']}] {c['name']}: {c.get('text', '')}")
         _set_menu({
             "id": "deck_pack",
             "title": title,
-            "subtitle": f"Reveal three, keep one." + (f" Comes with {CLUTTER_NAMES[bill]}." if bill else ""),
+            "subtitle": f"Reveal {_nw}, {_k}." + (f" Comes with {CLUTTER_NAMES[bill]}." if bill else ""),
             "input_mode": "buttons",
             "options": [{
                 "key": str(i),
@@ -336,6 +355,32 @@ class Deck:
         p.add_card_to_deck(pick)
         self.log.append((self.week, f"You kept {pick['name']} from the {title.split(' (')[0].title()}."))
         self.say(f"   {pick['name']} goes into your deck.")
+        if keep >= 2:                                   # 0.7.12: last place picks a second card from the rest
+            rest = [c for c in opts if c is not pick]
+            if rest:
+                _set_menu({
+                    "id": "deck_pack", "title": title, "subtitle": "Last place keeps a second card. Pick one more.",
+                    "input_mode": "buttons",
+                    "options": [{"key": str(i), "label": f"{c['name']} ({c['rarity']})",
+                                 "cost": f"{c.get('hours', 0)}h" if c.get("hours") else "0h", "effect": c.get("text", ""),
+                                 "button_label": f"{c['name']} [{c['rarity']}] · {c.get('text', '')}", "disabled": False,
+                                 "disabled_reason": None, "card_id": c.get("id", "")} for i, c in enumerate(rest, 1)],
+                })
+                for i, c in enumerate(rest, 1):
+                    self.say(f"   {i}. [{c['rarity']}] {c['name']}: {c.get('text', '')}")
+                pick2 = None
+                try:
+                    while pick2 is None:
+                        a = self.ask(f" Last place keeps a second card. Which (1-{len(rest)})? ").strip()
+                        if a.isdigit() and 1 <= int(a) <= len(rest):
+                            pick2 = rest[int(a) - 1]
+                        elif a == "":
+                            pick2 = rest[0]
+                finally:
+                    _set_menu(None)
+                p.add_card_to_deck(pick2)
+                self.log.append((self.week, f"You kept {pick2['name']} too (last place keeps two)."))
+                self.say(f"   {pick2['name']} goes into your deck too.")
         if bill:
             p.add_clutter(bill)
         if retire_plain and self._deck_size(p) > 12:

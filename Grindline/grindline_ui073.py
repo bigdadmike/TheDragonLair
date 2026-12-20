@@ -7,9 +7,9 @@
   Squares     Landing on a square shows its own window: the square's painted tile, a line of flavour, the result,
               and any choice as buttons (grindline_squares.py). The "Bump them back 1d6?" choice uses the same look.
               Bumps show a toast and your piece (or the rival's) hops back.
-  Cards       Hover shows a large copy to read; full-art cards also show their standard text side next to it.
-              A click opens the Play Card / Put Back window (0.7.6: no double-click play; only Play Card plays).
-              In the Play window, clicking a full-art card flips it.
+  Cards       0.7.9 (Michael, Dec 20): hover shows the card's normal side (the text card with its effect and
+              flavor), never the art. A click opens the normal card window with Play Card; a double click plays the
+              card straight from the rack. In the Play window, clicking a full-art card flips it to the art.
   Town        A painted kawaii town (art/board_kawaii/town/town_base.*) lies under the whole table, with scene
               overlays from town_scenes.json on their weeks, and a soft sky instead of black.
 
@@ -399,22 +399,17 @@ def _hover_on(i):
     full = _is_full_art(e)
     ui_l = float(_g("UI_LEFT", -0.88))
     ui_r = float(_g("UI_RIGHT", 0.88))
-    width = 0.62 if full else 0.30
+    width = 0.30
     cx = max(ui_l + width * 0.5 + 0.01, min(ui_r - width * 0.5 - 0.26, float(e["btn"].x)))
     y = -0.07
     dim = color.white if e.get("playable") else color.rgb32(205, 208, 218)
-    if full:
-        hv["front"].position = (cx - 0.155, y, -0.09)
-        hv["back"].position = (cx + 0.155, y, -0.09)
-        hv["back"].texture = _text_side_tex(e)
-        hv["back"].color = dim
-        hv["back"].enabled = hv["back"].texture is not None
-        hv["label"].text = "Art side  ·  Text side"
-    else:
-        hv["front"].position = (cx, y, -0.09)
-        hv["back"].enabled = False
-        hv["label"].text = ""
-    hv["front"].texture = e.get("tex")
+    # 0.7.9 (Michael): hover shows the normal card, the text side, so the art in the rack stays clean
+    side = _text_side_tex(e) if full else None
+    hv["front"].position = (cx, y, -0.09)
+    hv["back"].enabled = False
+    hv["label"].text = ""                        # the dock line under the rack says how to open and play
+    _ST["checks"]["hover_side"] = "text" if (full and side is not None) else ("normal" if not full else "art")
+    hv["front"].texture = side if side is not None else e.get("tex")
     hv["front"].color = dim
     hv["front"].enabled = True
     hv["glow"].position = (hv["front"].x, y, -0.084)
@@ -445,20 +440,25 @@ def _hover_off(i=None):
 
 
 def _click(i):
-    """0.7.6 (Michael, Dec 18: cards play only from the Play Card button): a click opens the Play Card / Put Back
-    window at once. A second click never plays the card; Play Card (or Enter while the window is open) does."""
+    """0.7.9 (Michael, Dec 20; replaces 0.7.6's Play-Card-only rule): a click opens the normal card window with
+    Play Card once the double-click time has passed; a second click on the same card inside that time plays it
+    straight from the rack."""
     c = _ST["click"]
     _hover_off(None)
-    c.update({"slot": None, "pending": None, "t": 0.0})
-    entries = _g("tray_entries") or []
-    if (_g("LATEST_STATE") or {}).get("waiting_pick") and 0 <= i < len(entries):
-        _g("set_highlighted_card")(i)
-        _ST["checks"]["click_opens_play_window"] = entries[i].get("name")
+    now = _pytime.time()
+    if c.get("pending") == i and (now - float(c.get("t") or 0.0)) <= DOUBLE_CLICK_S:
+        c.update({"slot": None, "pending": None, "t": 0.0})
+        _double(i)
+        return
+    c.update({"slot": i, "pending": i, "t": now})
 
 
 def _double(i):
     entries = _g("tray_entries") or []
     if not (0 <= i < len(entries)):
+        return
+    if not (_g("LATEST_STATE") or {}).get("waiting_pick"):
+        _toast("Wait for your turn to play a card", 1.8)
         return
     e = entries[i]
     if _g("big_card_root") is not None and _g("big_card_root").enabled:
@@ -481,6 +481,25 @@ def _step_click():
         if (_g("LATEST_STATE") or {}).get("waiting_pick") and 0 <= i < len(entries):
             _hover_off(None)
             _g("set_highlighted_card")(i)
+            _ST["checks"]["click_opens_play_window"] = entries[i].get("name")
+
+
+def _tray_hover(slot):
+    """0.7.9: the frame loop's rack check calls this with the card under the pointer (or None). It used to open
+    the Play window on hover, which hid the preview; now it only drives the hover preview."""
+    hv = _ST["hover"]
+    if slot == hv.get("idx"):
+        return
+    if slot is None:
+        _hover_off(None)
+    else:
+        _hover_on(slot)
+
+
+def card_text_side_tex(card, act="shift", ch=0, eff="", rules=""):
+    """The normal (text) side of any card, for windows outside the rack (the Payday Pack)."""
+    return _text_side_tex({"card": card, "name": card.get("name", ""), "act": act, "ch": ch, "eff": eff,
+                           "rules": rules or card.get("text", ""), "cc": 0})
 
 
 def _wrap_hand():
@@ -513,8 +532,8 @@ def _wrap_flip():
     fl = _ST["flip"]
     root = _g("big_card_root")
     if root is not None:
-        fl["hint"] = Text("", parent=root, position=(-0.235, -0.215, -0.02), origin=(0, 0), scale=0.56,
-                          color=_g("MUTED_INK", color.gray))
+        fl["hint"] = Text("", parent=root, position=(-0.235, 0.27, -0.02), origin=(0, 0), scale=0.56,
+                          color=_g("CREAM_HI", color.white))
 
     def _flip():
         art = _g("big_card_art")
@@ -523,7 +542,7 @@ def _wrap_flip():
         fl["on"] = not fl["on"]
         art.texture = fl["back"] if fl["on"] else fl["front"]
         if fl["hint"] is not None:
-            fl["hint"].text = "Click the card to see the art" if fl["on"] else "Click the card to read its text side"
+            fl["hint"].text = "Click the card to read it" if fl["on"] else "Click the card to see the art"
         _ST["checks"]["flipped"] = fl["on"]
 
     def _set(slot_i, *a, **k):
@@ -535,11 +554,14 @@ def _wrap_flip():
             e = entries[slot_i]
             _hover_off(None)
             if _is_full_art(e):
-                fl["front"] = e.get("tex")
-                fl["back"] = _text_side_tex(e)
+                # 0.7.9: the window opens on the normal card (text side); a click on it shows the art
+                side = _text_side_tex(e)
+                fl["front"] = side if side is not None else e.get("tex")
+                fl["back"] = e.get("tex") if side is not None else None
+                art.texture = fl["front"]
                 art.on_click = Func(_flip)
                 if fl["hint"] is not None:
-                    fl["hint"].text = "Click the card to read its text side"
+                    fl["hint"].text = "Click the card to see the art" if side is not None else ""
             else:
                 if fl["hint"] is not None:
                     fl["hint"].text = ""
@@ -733,6 +755,8 @@ def install(g):
     _build_hover()
     _wrap_hand()
     _wrap_flip()
+    _G["TRAY_HOVER_HOOK"] = _tray_hover
+    _G["card_text_side_tex"] = card_text_side_tex
     _wrap_menus()
     _patch_walk_title()
     g["UI073_STATE"] = _ST

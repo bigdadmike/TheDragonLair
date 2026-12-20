@@ -200,14 +200,15 @@
  "grl10_watch_list": {
   "lever_1_burnout_clinic": {
    "decision": "YES (ship in 0.7.6)",
-   "monday_hand_clutter_trigger": 4,
+   "monday_hand_clutter_trigger": 5,
    "sunday_untreated_burnout_hangry_threshold": {
-    "story": 12,
-    "thick": 10,
-    "master": 8
+    "story": 16,
+    "thick": 14,
+    "master": 12
    },
    "family_table_override": "mandatory_sabbatical (no hard loss)",
-   "_note_077": "0.7.7: Clock's GEM-182 v2 patch (21:53 PT), from Tally's 20-season Master diagnostic."
+   "_note_077": "0.7.7: Clock's GEM-182 v2 patch (21:53 PT), from Tally's 20-season Master diagnostic.",
+   "_note_0712": "0.7.12: Clock's P1_GEM-207 (grindline_balance_078_CLOCK_v1) thresholds."
   },
   "lever_2_sloane_corner_office": {
    "decision": "YES (ship in 0.7.6)",
