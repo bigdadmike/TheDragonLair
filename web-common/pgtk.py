@@ -79,6 +79,22 @@ _FONTS = {}
 _FILES = {}
 
 
+REGISTERED_NAMES = []
+REGISTERED = {}         # a game's own fonts: family (lower case) -> .ttf path
+
+
+def register_font(family, path):
+    """A font file the game brings (Split Horizon's VT323, Share Tech Mono): its family name now draws with that file."""
+    if os.path.isfile(path):
+        REGISTERED[str(family).lower()] = path
+        if family not in REGISTERED_NAMES:
+            REGISTERED_NAMES.append(family)
+        for k in [k for k in _FONTS if k[0] == str(family).lower()]:
+            _FONTS.pop(k, None)
+        return True
+    return False
+
+
 def _font_file(mono, bold, italic):
     names = (['DejaVuSansMono-BoldOblique.ttf'] if bold and italic else []) + \
             (['DejaVuSansMono-Bold.ttf'] if bold else []) + (['DejaVuSansMono-Oblique.ttf'] if italic else []) + ['DejaVuSansMono.ttf'] \
@@ -131,7 +147,10 @@ def pyfont(spec):
         return f
     px = -size if size < 0 else max(6, int(round(size * SCALE)))
     mono = fam.lower() in MONO
-    path, name = _font_file(mono, bold, italic)
+    if fam.lower() in REGISTERED:
+        path, name = REGISTERED[fam.lower()], ''
+    else:
+        path, name = _font_file(mono, bold, italic)
     try:
         f = pygame.font.Font(path, px)
     except Exception:
@@ -186,7 +205,7 @@ class Font(object):
 
 
 def families(root=None, displayof=None):
-    return ('Consolas', 'Courier New', 'Courier', 'Segoe UI', 'Arial', 'DejaVu Sans Mono', 'DejaVu Sans', 'Georgia', 'Times New Roman')
+    return tuple(REGISTERED_NAMES) + ('Consolas', 'Courier New', 'Courier', 'Segoe UI', 'Arial', 'DejaVu Sans Mono', 'DejaVu Sans', 'Georgia', 'Times New Roman')
 
 
 def nametofont(name, root=None):
@@ -914,18 +933,25 @@ class Misc(object):
         pass
 
     def lift(self, above=None):
-        tl = self.winfo_toplevel()
-        if tl in _APP.toplevels and tl is not _APP.root:
-            _APP.toplevels.remove(tl)
-            _APP.toplevels.append(tl)
+        """A window comes to the front; any other widget goes above its siblings (drawn last, clicked first)."""
+        if isinstance(self, (Tk, Toplevel)):
+            if self in _APP.toplevels and self is not _APP.root:
+                _APP.toplevels.remove(self)
+                _APP.toplevels.append(self)
+        elif self.master is not None and self in self.master._kids:
+            self.master._kids.remove(self)
+            self.master._kids.append(self)
         _APP.dirty = True
     tkraise = lift
 
     def lower(self, below=None):
-        tl = self.winfo_toplevel()
-        if tl in _APP.toplevels and tl is not _APP.root:
-            _APP.toplevels.remove(tl)
-            _APP.toplevels.insert(1, tl)
+        if isinstance(self, (Tk, Toplevel)):
+            if self in _APP.toplevels and self is not _APP.root:
+                _APP.toplevels.remove(self)
+                _APP.toplevels.insert(1, self)
+        elif self.master is not None and self in self.master._kids:
+            self.master._kids.remove(self)
+            self.master._kids.insert(0, self)
         _APP.dirty = True
 
     # ---- destroy
@@ -1427,6 +1453,9 @@ def _arrange_grid(m, kids, bd):
 
 def _arrange_place(m, k):
     pk = k._pk
+    ref = pk.get('in') or pk.get('in_')
+    if ref is not None and ref is not m and isinstance(ref, Misc) and ref._alive:
+        m = ref                                       # place(in_=sibling): measured from the sibling, drawn as the master's child
     rw, rh = k._req()
     w = _dist(pk.get('width')) if pk.get('width') not in (None, '') else rw
     h = _dist(pk.get('height')) if pk.get('height') not in (None, '') else rh
@@ -1596,7 +1625,9 @@ class Tk(Misc):
         if cnf:
             kw.update(cnf)
         if 'menu' in kw:
-            self._menu = kw.pop('menu')
+            m = kw.pop('menu')
+            self._menu = m if isinstance(m, Menu) else None
+            _APP.layout_dirty = _APP.dirty = True
         Misc.configure(self, **kw) if kw else None
     config = configure
 
@@ -5325,7 +5356,7 @@ def step():
     _ensure_display()
     _pump()
     now = _now_ms()
-    due = sorted(((t, aid) for aid, (t, fn, a) in _APP.afters.items() if t <= now), key=lambda p: p[0])
+    due = sorted(((t, aid) for aid, (t, fn, a) in list(_APP.afters.items()) if t <= now), key=lambda p: p[0])   # a worker thread may add one
     for t, aid in due[:200]:
         item = _APP.afters.pop(aid, None)
         if item is None:
