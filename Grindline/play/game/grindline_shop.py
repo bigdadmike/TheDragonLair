@@ -406,6 +406,11 @@ class Shop:
                     self.say("   There's no bargain version of that one.")
                     bargain = False
                 cost = round(self.price(iid, bargain) * (1 - disc.get(iid, 0)))
+                _pr = getattr(gp, "PROPERTY", None) if gp else None          # 0.7.11: Corner Shop coupon
+                if _pr is not None and getattr(_pr, "ext", None) is not None and p.cash >= cost * 0.8:
+                    cost, _line = _pr.ext.take_shop_discount(p, cost, it.get("buy_tier", 1))
+                    if _line:
+                        self.say("   " + _line)
                 warranty = False
                 if name == "Auto & Tech":
                     w_extra = round(cost * 0.2)

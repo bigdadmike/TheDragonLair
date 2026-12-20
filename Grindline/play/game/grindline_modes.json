@@ -10,9 +10,9 @@
    "act_len": 9,
    "blurb": "36 weeks in four acts. The full climb from intern to the corner office.",
    "sys_mode": "extended",
-   "bankdiv": 240,
+   "bankdiv": 280,
    "singularity_nw": 42000,
-   "corner_office_max_week": 33,
+   "corner_office_max_week": 34,
    "tier_open_week": {
     "5": 19,
     "6": 28
@@ -26,9 +26,9 @@
    "act_len": 12,
    "blurb": "48 weeks. More time to build a life, more time for Crosstown to throw things at you.",
    "sys_mode": "extended",
-   "bankdiv": 320,
+   "bankdiv": 380,
    "singularity_nw": 58000,
-   "corner_office_max_week": 44,
+   "corner_office_max_week": 45,
    "tier_open_week": {
     "5": 25,
     "6": 37
@@ -42,7 +42,7 @@
    "act_len": 9,
    "blurb": "No final week. Wins become milestones and a running score keeps count. Prices creep up each year.",
    "sys_mode": "endless",
-   "bankdiv": 240,
+   "bankdiv": 280,
    "singularity_nw": 42000,
    "corner_office_max_week": 9999,
    "tier_open_week": {

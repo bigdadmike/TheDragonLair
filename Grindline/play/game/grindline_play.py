@@ -50,6 +50,10 @@ SQUARES = None # 0.7.3: landing effects and the 1d6 bump (grindline_squares.py, 
 SHORTCUT_RULE = None   # 0.7.5 (Clock GEM-191): resolve #5/#7 first, then offer the shortcut; None = legacy order
 SC_RNG = random.Random(0)
 G076 = None      # 0.7.6 quick wins (grindline076.py): role decks, grudges, race strip, Family Table, GRL-10; None = off
+LOTTERY = None  # 0.7.11: the Crosstown Weekly Draw (grindline_lottery.py)
+BRINK = {}        # 0.7.11 Gandor fix 1: id(seat) -> (win, week first met) while On the Brink
+BRINK_ON = True   # off for legacy rules and the old tests that expect an instant win
+TRAVELLERS = None  # 0.7.10 travellers: Postman, Clown, Tax Collector, Bandit, Ice Cream Man (grindline_travellers.py)
 PROPERTY = None  # 0.7.5 property: lots you buy, improve and rent out (grindline_property.py, grindline_property.json)
 SYS062 = None  # 0.6.2: Shop/Exchange -1h, Insurance, $5/hr Idle Pay, Redraw -5h, 36w/Endless
 
@@ -370,11 +374,46 @@ def run_season(data, layers, rng):
     winner = None
     win_cond = None
     win_week = None
+    BRINK.clear()
+    PLAY["brink"] = {}
 
     for week in range(1, data["meta"]["max_weeks"] + 1):
         PLAY["week"] = week
         PLAY["week_events"] = {p.name: [] for p in players}
         PLAY["week_events_by_week"][week] = PLAY["week_events"]
+        if LOTTERY is not None and week >= 2:
+            # 0.7.11: Monday's draw comes before the Herald, which prints it under IN BRIEF
+            _infl = 1.0
+            try:
+                if SYS062 is not None and getattr(SYS062, "season_mode", "") == "endless":
+                    _infl = grindline_062_systems.endless_inflation_mult(week)
+            except Exception:
+                _infl = 1.0
+            _hl = NEWS.peek_next(week - 1) if NEWS is not None and hasattr(NEWS, "peek_next") else None   # 0.7.12
+            _forced = bool(_hl and _hl.get("id") == "news_jackpot_fever")
+            _res = LOTTERY.monday(week, players, forced_special=_forced, infl=_infl)
+            if NEWS:
+                NEWS.queue_brief(week, LOTTERY.headline(_res), good=bool(_res.get("winner")), kind="lottery")
+            if PLAY["on"] and not PLAY["auto"]:
+                _rl = LOTTERY.roz_line(_res)                   # 0.7.12: Quill's Monday lines (GEM-225)
+                if _rl or not NEWS:
+                    say(" " + (_rl or LOTTERY.headline(_res)))
+            if _res.get("winner") and PLAY["on"]:
+                for _q in players:
+                    if _q.name == _res["winner"]:
+                        record_event(_q, {"type": "event", "kind": "lottery", "amount": _res["pot"],
+                                          "caption": f"{_short_seat_name(_q)} won {_res['pot']:,} dollars in the Weekly Draw."})
+            try:
+                _gp_w = lambda q: q.net_worth(prices, deeds_by_id)
+                _ft = LOTTERY.free_ticket(players, _gp_w)
+                if _ft is not None and PLAY["on"] and not PLAY["auto"] and getattr(_ft, "human", False):
+                    _fl = str((LOTTERY.text or {}).get("free_last_place_ticket") or
+                              "The Crosstown Community Fund slips you a free Weekly Draw ticket for being at the back of the pack.")
+                    say(" " + _fl.replace("{ticket_no}", str(LOTTERY.rng.randint(1000, 9999))).replace("{player}'s", "your")
+                        .replace("{player}", "you"))
+            except Exception:
+                pass
+            LOTTERY.bots_buy(players, infl=_infl)
         if NEWS:
             NEWS.week_open(week)
             if PLAY["on"] and not PLAY["auto"]:
@@ -397,6 +436,9 @@ def run_season(data, layers, rng):
             SQUARES.week_open(week)
         if PROPERTY is not None:
             PROPERTY.week_open(week, players)
+        if TRAVELLERS is not None:
+            TRAVELLERS.spaces = data.get("board_spaces")
+            TRAVELLERS.week_open(week, players)
         if G076 is not None:
             G076.week_open(week, players)
         market_swing = 6
@@ -466,6 +508,10 @@ def run_season(data, layers, rng):
             if p.burnout_lost:
                 record_event(p, {"type": "quiet", "caption": f"{_short_seat_name(p)} is resting at the Crosstown Clinic."})
                 continue
+            if G076 is not None and G076.in_clinic(p, week):
+                record_event(p, {"type": "quiet", "kind": "clinic_stay",
+                                 "caption": f"{_short_seat_name(p)} is on a Clinic Stay this week (back soon)."})
+                continue
 
             who = _short_seat_name(p)
             p.cash += p.passive_weekly
@@ -503,6 +549,11 @@ def run_season(data, layers, rng):
                 _cl = G076.monday_clinic(p, week)
                 if _cl == "lost":
                     record_event(p, {"type": "bankrupt", "kind": "burnout_lost", "caption": f"{who} burned out completely and checked into the Clinic."})
+                    continue
+                if _cl == "clinic":
+                    record_event(p, {"type": "event", "kind": "clinic_stay", "caption": G076.clinic_caption(p)})
+                    if getattr(p, "human", False) and PLAY["on"] and not PLAY["auto"]:
+                        say(" " + G076.clinic_caption(p))
                     continue
                 if _cl == "sabbatical":
                     record_event(p, {"type": "quiet", "kind": "sabbatical", "caption": f"{who} took a Mandatory Sabbatical (Family Table): a quiet week, Burnout shredded."})
@@ -636,77 +687,81 @@ def run_season(data, layers, rng):
                         else:
                             record_event(p, {"type": "event", "event_id": ev["id"], "name": ev["name"], "caption": f"{who} hit {ev['name']}."})
 
-            spin = commute_roll(p, rng, data)
-            PLAY["last_roll"] = {"seat": p.name, "roll": spin, "from_sq": p.pos, "to_sq": _GB.BOARD.step(p.pos, spin)}
-            record_event(p, {
-                "type": "roll",
-                "roll": spin,
-                "from_sq": p.pos,
-                "to_sq": _GB.BOARD.step(p.pos, spin),
-                "space": data["board_spaces"][_GB.BOARD.step(p.pos, spin)]["name"],
-                "source": PLAY["dice"] if (getattr(p, "human", False) and PLAY["on"] and not PLAY["auto"]) else "system",
-                "caption": f"{who} rolled {spin}.",
-            })
-            space, mv_h_delta = commute_move(p, spin, rng, data, layers, nx=NX)
-            hours += mv_h_delta
+            _tv_skip = TRAVELLERS is not None and TRAVELLERS.skip_move(p, week)   # 0.7.10: the Bandit made you skip this move
+            if not _tv_skip:
+                spin = commute_roll(p, rng, data)
+                PLAY["last_roll"] = {"seat": p.name, "roll": spin, "from_sq": p.pos, "to_sq": _GB.BOARD.step(p.pos, spin)}
+                record_event(p, {
+                    "type": "roll",
+                    "roll": spin,
+                    "from_sq": p.pos,
+                    "to_sq": _GB.BOARD.step(p.pos, spin),
+                    "space": data["board_spaces"][_GB.BOARD.step(p.pos, spin)]["name"],
+                    "source": PLAY["dice"] if (getattr(p, "human", False) and PLAY["on"] and not PLAY["auto"]) else "system",
+                    "caption": f"{who} rolled {spin}.",
+                })
+                space, mv_h_delta = commute_move(p, spin, rng, data, layers, nx=NX)
+                hours += mv_h_delta
 
-            if "detours" in layers:
-                if space.get("shortcut_to") is not None:
-                    pass  # handled inside commute_move
-                elif space["kind"] == "sticky_trap" and SHOP and getattr(p, "human", False) and SHOP.use_skip():
-                    if PLAY["on"] and not PLAY["auto"]:
-                        say(f" You skip the {space['name']} line. Somebody else can stand in it.")
-                elif space["kind"] == "sticky_trap":
-                    if space["trap_id"] == "dmv":
-                        if p.meters(data, prices, deeds_by_id)["clout"] < 50:
-                            hours -= 6
-                    elif space["trap_id"] == "gridlock":
-                        if p.cash >= 300:
-                            p.cash -= 40
-                        else:
-                            hours -= 6
+                if "detours" in layers:
+                    if space.get("shortcut_to") is not None:
+                        pass  # handled inside commute_move
+                    elif space["kind"] == "sticky_trap" and SHOP and getattr(p, "human", False) and SHOP.use_skip():
+                        if PLAY["on"] and not PLAY["auto"]:
+                            say(f" You skip the {space['name']} line. Somebody else can stand in it.")
+                    elif space["kind"] == "sticky_trap":
+                        if space["trap_id"] == "dmv":
+                            if p.meters(data, prices, deeds_by_id)["clout"] < 50:
+                                hours -= 6
+                        elif space["trap_id"] == "gridlock":
+                            if p.cash >= 300:
+                                p.cash -= 40
+                            else:
+                                hours -= 6
 
-            if space["kind"] == "payday":
-                p.cash += 80 * p.tier
-            elif space["kind"] == "family" and "crossroads" in layers:
-                if hours >= 4 and p.cash >= 75:
-                    hours -= 4
-                    p.cash -= 75
-                    p.bonus_joy = min(25, p.bonus_joy + 5)
-                    p.legacy_tiles.append(("joy", rng.randint(4, 10)))
-            elif space["kind"] == "audit":
-                p.cash += 110 * (1 + p.kids)
+                if space["kind"] == "payday":
+                    p.cash += 80 * p.tier
+                elif space["kind"] == "family" and "crossroads" in layers:
+                    if hours >= 4 and p.cash >= 75:
+                        hours -= 4
+                        p.cash -= 75
+                        p.bonus_joy = min(25, p.bonus_joy + 5)
+                        p.legacy_tiles.append(("joy", rng.randint(4, 10)))
+                elif space["kind"] == "audit":
+                    p.cash += 110 * (1 + p.kids)
 
-            if "deeds" in layers and space.get("deed"):
-                owner = deed_owners.get(space["deed"])
-                if owner is not None and owner is not p and not owner.deeds[space["deed"]]["mortgaged"]:
-                    fee = 25.0 * (DECK.toll(owner) if DECK else 1)
-                    p.cash -= fee
-                    owner.cash += fee
+                if "deeds" in layers and space.get("deed"):
+                    owner = deed_owners.get(space["deed"])
+                    if owner is not None and owner is not p and not owner.deeds[space["deed"]]["mortgaged"]:
+                        fee = 25.0 * (DECK.toll(owner) if DECK else 1)
+                        p.cash -= fee
+                        owner.cash += fee
 
-            if PLAY["on"] and getattr(p, "human", False) and not PLAY["auto"]:
-                landed(p, space)
-            if SHOP and space["kind"] != "stay_in":
-                SHOP.land(p, p.pos, players)
-                if NEWS and getattr(p, "human", False) and p.pos in SHOP.by_space:
-                    NEWS.shop_visit(p, SHOP.by_space[p.pos])
-            if DECK:
-                DECK.vance_visit(p, DECK.ctx)
-            if SQUARES is not None and space.get("kind") != "stay_in":
-                # 0.7.3: every square does something on landing (grindline_squares.json), then the 1d6 bump
-                _sq_ctx = {"week": week, "prices": prices, "deeds_by_id": deeds_by_id, "rem": hours}
-                hours += SQUARES.land(p, p.pos, _sq_ctx)
-                _bumped075 = SQUARES.bump(p, players, _sq_ctx) or []
-                if PROPERTY is not None:
-                    for _bt, _bn, _bpos in _bumped075:
-                        PROPERTY.land(_bt, _bpos, _sq_ctx, players, off_turn=True)
-            if PROPERTY is not None and space.get("kind") != "stay_in":
-                _pr_ctx = {"week": week, "prices": prices, "deeds_by_id": deeds_by_id,
-                           "weekly_bills": p.monthly_fixed(data, loft_sold_count) / 4.0 + p.weekly_food(data)}
-                hours += PROPERTY.land(p, p.pos, _pr_ctx, players)
-            if (SHORTCUT_RULE is not None and "detours" in layers and space.get("shortcut_to") is not None
-                    and space.get("kind") != "stay_in"):
-                shortcut_after_landing(p, space, data)   # 0.7.5, Clock GEM-191: the square ran; now the ride is optional
+                if PLAY["on"] and getattr(p, "human", False) and not PLAY["auto"]:
+                    landed(p, space)
+                if SHOP and space["kind"] != "stay_in":
+                    SHOP.land(p, p.pos, players)
+                    if NEWS and getattr(p, "human", False) and p.pos in SHOP.by_space:
+                        NEWS.shop_visit(p, SHOP.by_space[p.pos])
+                if DECK:
+                    DECK.vance_visit(p, DECK.ctx)
+                if SQUARES is not None and space.get("kind") != "stay_in":
+                    # 0.7.3: every square does something on landing (grindline_squares.json), then the 1d6 bump
+                    _sq_ctx = {"week": week, "prices": prices, "deeds_by_id": deeds_by_id, "rem": hours}
+                    hours += SQUARES.land(p, p.pos, _sq_ctx)
+                    _bumped075 = SQUARES.bump(p, players, _sq_ctx) or []
+                    if PROPERTY is not None:
+                        for _bt, _bn, _bpos in _bumped075:
+                            PROPERTY.land(_bt, _bpos, _sq_ctx, players, off_turn=True)
+                if PROPERTY is not None and space.get("kind") != "stay_in":
+                    _pr_ctx = {"week": week, "prices": prices, "deeds_by_id": deeds_by_id,
+                               "weekly_bills": p.monthly_fixed(data, loft_sold_count) / 4.0 + p.weekly_food(data)}
+                    hours += PROPERTY.land(p, p.pos, _pr_ctx, players)
+                if (SHORTCUT_RULE is not None and "detours" in layers and space.get("shortcut_to") is not None
+                        and space.get("kind") != "stay_in"):
+                    shortcut_after_landing(p, space, data)   # 0.7.5, Clock GEM-191: the square ran; now the ride is optional
+                if TRAVELLERS is not None and space.get("kind") != "stay_in":
+                    hours += TRAVELLERS.land(p, p.pos, {"week": week, "prices": prices, "deeds_by_id": deeds_by_id}, players)   # 0.7.10
 
             # LAYER 1: Survival & Rent Guardrail
             weeks_to_rent = (4 - (week % 4)) % 4
@@ -1018,6 +1073,10 @@ def run_season(data, layers, rng):
                             and isinstance(pick[3], dict) and pick[3].get("desk") == "property":
                         hours_spent += int(PROPERTY.manage(p, {"prices": prices, "week": week}) or 0)
                         continue
+                    if isinstance(pick, tuple) and len(pick) >= 4 and pick[2] == "desk" and LOTTERY is not None \
+                            and isinstance(pick[3], dict) and pick[3].get("desk") == "lottery":
+                        LOTTERY.offer(p, set_menu)
+                        continue
                     if isinstance(pick, tuple) and len(pick) >= 4 and pick[2] == "desk" and DESK is not None:
                         # 0.7.3: Shop / Insurance / Stocks window; its hours are spent like a card's, then the hand reopens
                         _dk = (pick[3] or {}).get("desk") if isinstance(pick[3], dict) else None
@@ -1284,6 +1343,49 @@ def run_season(data, layers, rng):
             wc_hit, m_val = check_win(p, data, prices, deeds_by_id, week, market_swing, layers, include_legacy=include_leg)
             if wc_hit:
                 candidates.append((m_val["net_worth"], -p.count_clutter(), m_val["joy"], p, wc_hit))
+        # 0.7.11, Gandor fix 1 (Clock GEM-217 approved): a win met before the last act starts puts the seat On the
+        # Brink. Everyone sees it, the Tax Collector heads for them, and they win when the last act begins still meeting
+        # the condition. Endless seasons and legacy rules keep the old instant win.
+        _acts = (data.get("meta") or {}).get("acts") or []
+        _last_act = int(_acts[-1]["weeks"][0]) if _acts and not data["meta"].get("endless") \
+            and getattr(SYS062, "season_mode", "") != "endless" else 0
+        _mw = (getattr(G076, "min_win_week", None) or {}).get(data["meta"].get("mode_id") or "") if G076 is not None else None
+        if _mw:                                  # 0.7.12: Clock GEM-207 sets the first week a win can count, per mode
+            _last_act = int(_mw)
+        if candidates and BRINK_ON and week < _last_act:
+            _now = {id(c[3]) for c in candidates}
+            for c in candidates:
+                q, wc_b = c[3], c[4]
+                if id(q) not in BRINK:
+                    BRINK[id(q)] = (wc_b, week)
+                    _line = (f"{_short_seat_name(q)} is On the Brink: {wc_b} is in reach. Hold it until week {_last_act} "
+                             f"and the season is theirs. Everyone else, it's a chase now.")
+                    record_event(q, {"type": "event", "kind": "on_the_brink", "win": wc_b, "caption": _line})
+                    if PLAY["on"] and not PLAY["auto"]:
+                        say(" ROZ  " + _line)
+            for k in [k for k in BRINK if k not in _now]:
+                _q = next((x for x in players if id(x) == k), None)
+                BRINK.pop(k, None)
+                if _q is not None:
+                    _line = f"{_short_seat_name(_q)} slipped off the Brink. The race is open again."
+                    record_event(_q, {"type": "event", "kind": "off_the_brink", "caption": _line})
+                    if PLAY["on"] and not PLAY["auto"]:
+                        say(" ROZ  " + _line)
+            PLAY["brink"] = {getattr(x, "name", "?"): BRINK[id(x)][0] for x in players if id(x) in BRINK}
+            PLAY["brink_until"] = _last_act
+            if TRAVELLERS is not None:
+                TRAVELLERS.brink = [x for x in players if id(x) in BRINK]
+            candidates = []
+        elif BRINK_ON and week < _last_act and BRINK:
+            for k in list(BRINK):
+                _q = next((x for x in players if id(x) == k), None)
+                BRINK.pop(k, None)
+                if _q is not None:
+                    record_event(_q, {"type": "event", "kind": "off_the_brink",
+                                      "caption": f"{_short_seat_name(_q)} slipped off the Brink. The race is open again."})
+            PLAY["brink"] = {}
+            if TRAVELLERS is not None:
+                TRAVELLERS.brink = []
         if candidates:
             candidates.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
             _, _, _, win_p, wc_hit = candidates[0]
@@ -2379,6 +2481,8 @@ def human_pick(p, candidates, hours, hours_spent, max_spendable, data, prices, d
     if PROPERTY is not None:
         _po = PROPERTY.options(p)
         say(f"   p. Property ({_po['note']})")
+    if LOTTERY is not None:
+        say(f"   w. Weekly Draw tickets (0h; {LOTTERY.price()} dollars each, pot {LOTTERY.pot_now():,})")
     say("   e. End the week")
     try:
         while True:
@@ -2390,6 +2494,8 @@ def human_pick(p, candidates, hours, hours_spent, max_spendable, data, prices, d
                 return _gdk.desk_pick(desk_keys[a])
             if a == "p" and PROPERTY is not None:
                 return (0.0, -1, "desk", {"desk": "property", "name": "Property", "type": "desk"}, 0, 0)
+            if a == "w" and LOTTERY is not None:
+                return (0.0, -1, "desk", {"desk": "lottery", "name": "Weekly Draw", "type": "desk"}, 0, 0)
             if a == "" and PLAY.get("text_front") and opts and base_left > 0:
                 # 0.7.8 (hand-play): a stray Enter ended whole weeks; in the text game only e ends the week early
                 say(f" You still have {base_left} hours and {len(opts)} card{'s' if len(opts) != 1 else ''} to play. Type e to end the week, or a number.")
@@ -2644,6 +2750,9 @@ def main():
     ap.add_argument("--no-heart", action="store_true", help="play without the Heart layer (dream, people, promises)")
     ap.add_argument("--no-shop", action="store_true", help="play without the shops (GRL-05)")
     ap.add_argument("--no-property", action="store_true", help="0.7.5: no property lots")
+    ap.add_argument("--no-lottery", action="store_true", help="0.7.11: no Weekly Draw")
+    ap.add_argument("--iron-grind", action="store_true", help="0.7.11: Master only; the Burnout Clinic ends your season")
+    ap.add_argument("--no-travellers", action="store_true", help="0.7.10: no Postman, Clown, Tax Collector, Bandit or Ice Cream Man")
     ap.add_argument("--no-role-decks", action="store_true", help="0.7.6: no role decks or Experience")
     ap.add_argument("--no-squares", action="store_true", help="0.7.3: squares only run their pre-0.7.3 rules (no landing events, no bump)")
     ap.add_argument("--classic-deck", action="store_true", help="play with the old 14-card deck, no packs, rival cards or Barnaby Quill (GRL-07 off)")
@@ -2666,7 +2775,7 @@ def main():
     PLAY["on"] = True
     PLAY["auto"] = a.auto
     PLAY["gear_names"] = {g["id"]: g["name"] for g in data["gear"]}
-    global HEART, VOICE, VRNG, SHOP, DECK, NEWS, SYS062, DESK, SQUARES, PROPERTY
+    global HEART, VOICE, VRNG, SHOP, DECK, NEWS, SYS062, DESK, SQUARES, PROPERTY, TRAVELLERS, LOTTERY, BRINK_ON
     here = os.path.dirname(os.path.abspath(__file__))
     try:
         with open(os.path.join(here, "grindline_voice.json"), encoding="utf-8") as f:
@@ -2814,6 +2923,18 @@ def main():
             _pr_doc = grindline_property.merge_expansions(_pr_doc, _XDOCS075)
         if _pr_doc:
             PROPERTY = grindline_property.Property(_pr_doc, seed, say=say, ask=input, auto=a.auto, difficulty=diff)
+    TRAVELLERS = None
+    if not (a.legacy_053 or a.legacy_061 or getattr(a, "no_travellers", False)):
+        import grindline_travellers
+        _tv_doc = grindline_travellers.load(here)
+        if _tv_doc:
+            TRAVELLERS = grindline_travellers.Travellers(_tv_doc, seed, say=say, ask=input, auto=a.auto, difficulty=diff)   # 0.7.10
+    LOTTERY = None
+    if not (a.legacy_053 or a.legacy_061 or getattr(a, "no_lottery", False)):
+        import grindline_lottery
+        _lt_doc = grindline_lottery.load(here)
+        if _lt_doc:
+            LOTTERY = grindline_lottery.Lottery(_lt_doc, seed, say=say, ask=input, auto=a.auto)   # 0.7.11
     if getattr(a, "mode", None) and not (a.legacy_053 or a.legacy_061):
         import grindline_modes
         grindline_modes.apply_mode(sys.modules[__name__], data, a.mode)
@@ -2834,6 +2955,9 @@ def main():
     G076 = grindline076.install(sys.modules[__name__], data=data, here=here, seed=seed, diff=diff, auto=a.auto,
                                 say=say, ask=input, legacy=(a.legacy_053 or a.legacy_061), family=_fam076,
                                 roles=not (a.classic_deck or getattr(a, "no_role_decks", False)))
+    if G076 is not None:
+        G076.iron_grind = bool(getattr(a, "iron_grind", False)) and diff == "master"   # 0.7.11: opt-in hard Clinic
+    BRINK_ON = not (a.legacy_053 or a.legacy_061)
     res = run_season(data, layers, random.Random(seed))
     herald(res)
 

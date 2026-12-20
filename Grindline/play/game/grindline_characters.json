@@ -1,0 +1,24 @@
+{
+  "version": "0.7.10",
+  "note": "Who you play (GEM-213). Prism's standees live in art/standees (the installer copies them from Drops/Art/GRINDLINE/standees). Labels are Claude's placeholders; Quill may rename.",
+  "players": [
+    {"id": "ch_you", "label": "Blue Hoodie", "file": "standee_you.png", "base_rgb": [125, 190, 230],
+     "bio": "Messenger bag, big wave, already late for something."},
+    {"id": "ch_cardigan", "label": "Pink Cardigan", "file": "standee_player_2.png", "base_rgb": [236, 150, 160],
+     "bio": "Hair up, cat on the tote, peace sign ready."},
+    {"id": "ch_overalls", "label": "Overalls and Headphones", "file": "standee_player_3.png", "base_rgb": [240, 205, 90],
+     "bio": "Two puffs, one playlist, waving at everyone."},
+    {"id": "ch_varsity", "label": "Varsity Jacket", "file": "standee_player_4.png", "base_rgb": [120, 200, 190],
+     "bio": "Round glasses and an iced coffee that is never empty."},
+    {"id": "ch_stripes", "label": "Striped Sweater", "file": "standee_player_5.png", "base_rgb": [210, 120, 130],
+     "bio": "Sketchbook in the satchel, notes on everything."}
+  ],
+  "rivals": {
+    "Tanner Vance": {"file": "standee_tanner.png", "base_rgb": [232, 140, 90]},
+    "Sloane Mercer": {"file": "standee_sloane.png", "base_rgb": [170, 130, 210]},
+    "Devon Cho": {"file": "standee_devon.png", "base_rgb": [110, 190, 140]}
+  },
+  "npcs": {
+    "Barnaby Quill": {"file": "standee_barnaby.png", "base_rgb": [150, 110, 190]}
+  }
+}

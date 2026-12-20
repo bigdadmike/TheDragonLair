@@ -155,6 +155,17 @@ def deal_six_starting_rares(deck_json_data, seed=1):
     return pool[:6]
 
 
+def load_characters(here=None):
+    """0.7.10: grindline_characters.json (who you play, and the rivals' standees)."""
+    import json as _json
+    p = os.path.join(here or os.path.dirname(os.path.abspath(__file__)), "grindline_characters.json")
+    try:
+        with open(p, "r", encoding="utf-8") as fh:
+            return _json.load(fh)
+    except Exception:
+        return None
+
+
 def assign_rival_tokens(player_token_id, cc_data=None):
     all_toks = [t["id"] for t in ((cc_data or {}).get("tokens") or [])] or list(TOKEN_ART_ALIASES.keys())[:8]
     rem = [t for t in all_toks if t != player_token_id]
@@ -185,6 +196,7 @@ class CharacterCreationWizard:
             "rare_ids": [],
             "starter_gear_id": "sg_travel_mug",
             "token_id": "tok_coffee",
+            "character_id": None,
             "ring_color": "gold",
             "season_mode": "standard_24",
             "difficulty": default_diff if default_diff in ("story", "thick", "master") else "thick",
@@ -212,6 +224,18 @@ class CharacterCreationWizard:
                 return g
         gears = self.cc_data.get("starter_gear") or []
         return gears[0] if gears else {}
+
+    def characters(self):
+        """0.7.10: the player characters from grindline_characters.json (empty when the file is missing)."""
+        if not hasattr(self, "_chars"):
+            self._chars = list((load_characters() or {}).get("players") or [])
+        return self._chars
+
+    def selected_character(self):
+        for c in self.characters():
+            if c["id"] == self.state.get("character_id"):
+                return c
+        return self.characters()[0] if self.characters() else {}
 
     def selected_token(self):
         for t in (self.cc_data.get("tokens") or []):
@@ -320,6 +344,23 @@ class CharacterCreationWizard:
                 "input_mode": "buttons",
                 "options": opts,
             }
+        if step_num == 5 and self.characters():
+            # 0.7.10 (Michael, Dec 20): you pick who you are, a kawaii standee on a base, not a token
+            opts = []
+            for i, c in enumerate(self.characters(), 1):
+                opts.append({
+                    "key": str(i), "character_id": c["id"], "standee": c.get("file"), "label": c.get("label", c["id"]),
+                    "effect": c.get("bio", ""), "button_label": f"{c.get('label', c['id'])}  ·  {c.get('bio', '')}",
+                    "base_rgb": c.get("base_rgb"), "disabled": False,
+                })
+            return {
+                "id": "cc_step_character",
+                "step": 5,
+                "title": "CHARACTER CREATION (5/6) · WHO YOU ARE",
+                "subtitle": "Pick the standee that walks the board for you. Your name stays the one you chose.",
+                "input_mode": "buttons",
+                "options": opts,
+            }
         if step_num == 5:
             opts = []
             for i, t in enumerate(self.cc_data.get("tokens") or [], 1):
@@ -384,6 +425,11 @@ class CharacterCreationWizard:
             if gears:
                 self.state["starter_gear_id"] = gears[idx]["id"]
             return 5
+        if step_num == 5 and self.characters():
+            chars = self.characters()
+            idx = (int(a) - 1) if a.isdigit() and 1 <= int(a) <= len(chars) else 0
+            self.state["character_id"] = chars[idx]["id"]
+            return 6
         if step_num == 5:
             toks = self.cc_data.get("tokens") or []
             idx = (int(a) - 1) if a.isdigit() and 1 <= int(a) <= len(toks) else 0
@@ -410,7 +456,7 @@ class CharacterCreationWizard:
         return (
             f"Path: {self.state['path'].title()}  ·  Offer: {off.get('title', 'Intern')}  ·  "
             f"Rares: {', '.join(r_names) or '2 Rares'}  ·  Gear: {gear.get('name', 'Flask')}  ·  "
-            f"Token: {tok.get('name', 'Coffee Cup')}"
+            + (f"Character: {self.selected_character().get('label')}" if self.characters() else f"Token: {tok.get('name', 'Coffee Cup')}")
         )
 
     def apply_to_player(self, player_obj):

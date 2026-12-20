@@ -1,0 +1,114 @@
+{
+  "format": "grindline_travellers_text/1",
+  "about": "GRINDLINE 0.7.10 travellers text (P1_GEM-215, Quill): names, hellos, landing lines, Roz district Ticker lines, Postman letters/notes, Clown swap/shuffle, Tax Collector, Bandit + Bike Lock/Bodyguard, Ice Cream Man jingle/crowd, and 3 counter shop entries. Pure ASCII, 0 exclamation marks.",
+  "travellers": {
+    "postman": {
+      "name": "Arthur Bell",
+      "title": "The Postman",
+      "hello": "Morning mail, fresh ink, and one envelope with your name on it.",
+      "landing_lines": [
+        "Arthur Bell tips his blue cap and pulls a ribbon-tied bundle from his canvas satchel.",
+        "Good news travels on foot in Crosstown. Arthur hands you a warm envelope right on the curb.",
+        "Arthur checks his brass watch, smiles, and lets you pick which parcel you want today."
+      ],
+      "roz_district_line": "Roz Tuttle: Postman Arthur Bell just crossed into {district} with a heavy canvas bag.",
+      "letters": [
+        "A rebate check from the Crosstown Water Board that somebody finally signed.",
+        "A handwritten thank-you from a neighbor you helped carry groceries for last winter.",
+        "A crisp coupon book stamped 'Preferred Crosstown Regular' with no expiration date.",
+        "An old library deposit returned in full with a polite note from the desk clerk.",
+        "A free pastry voucher from QuickCup signed by the one barista who spells your name right.",
+        "A sunny postcard from your aunt on Harborline enclosing a folded bill for lunch."
+      ],
+      "bonus_notes": [
+        "Folded neatly inside the envelope: +{cash} cash, no strings attached.",
+        "Arthur hands over a small brown parcel from the corner shop: {item} delivered free.",
+        "A stamped envelope slips into your pocket with +{cash} and a cheerful postmark."
+      ],
+      "rival_tip_patterns": [
+        "{rival} plans to {plan}.",
+        "Postmarked whisper from across the ring: {rival} plans to {plan}.",
+        "Arthur taps his cap and murmurs: word on the route is {rival} plans to {plan}."
+      ]
+    },
+    "clown": {
+      "name": "Pippo Grin",
+      "title": "The Clown",
+      "hello": "Pick a hand, Crosstown. Everything changes when the horn honks.",
+      "landing_lines": [
+        "Pippo Grin honks a brass bicycle horn and tosses three confetti stars into the crosswalk.",
+        "A polka-dot umbrella twirls into view. Pippo bows low and offers you two kinds of mischief.",
+        "Nobody schedules Pippo Grin, yet somehow he always arrives right when your week felt predictable."
+      ],
+      "roz_district_line": "Roz Tuttle: Hide your calendars - Pippo Grin just cartwheeled into {district}.",
+      "swap_lines": [
+        "One honk of the horn and {player} trades places with {other} at {square}.",
+        "Pippo snaps his gloved fingers. {player} blinks and finds {other}'s spot at {square} instead.",
+        "Musical chairs on Crosstown's ring: {player} and {other} swap squares without spilling their coffee."
+      ],
+      "shuffle_lines": [
+        "Pippo gathers every hand on the table, fans them once, and slides each one a seat to the left.",
+        "Everyone pass left. Pippo shuffles the whole ring's Monday plans into somebody else's lap.",
+        "A neat card flourish from Pippo sends every hand one chair down the table."
+      ]
+    },
+    "tax_collector": {
+      "name": "Milton Ledger",
+      "title": "The Tax Collector",
+      "hello": "City Hall appreciates your promptness. Let us check the tally.",
+      "landing_lines": [
+        "Milton Ledger adjusts his wire spectacles and clicks a brass pen over your assessment sheet.",
+        "A neat leather briefcase snaps open on the sidewalk. Milton collects {cash} for the municipal ledger.",
+        "Nothing personal, just Crosstown arithmetic. Milton stamps your receipt for {cash}."
+      ],
+      "roz_district_line": "Roz Tuttle: Pockets closed, folks - Tax Collector Milton Ledger just stepped into {district}.",
+      "halved_lines": [
+        "You flash your policy and receipts. Milton raises one eyebrow and cuts the bill in half to {cash}.",
+        "Your Accountant on Retainer cites Municipal Footnote 9. Milton sighs and settles for half ({cash})."
+      ]
+    },
+    "bandit": {
+      "name": "Ricky Slate",
+      "title": "The Bandit",
+      "hello": "Nice briefcase. I will just borrow the shiny card on top.",
+      "landing_lines": [
+        "Ricky Slate steps out of the alley shadow, lifts {card} cleanly from your hand, and leaves you scrambling.",
+        "A smooth bump on the corner and {card} is gone. You lose your next step chasing Ricky down the block.",
+        "Ricky tips his collar, pockets {card}, and vanishes into the crowd before you can call a cab."
+      ],
+      "roz_district_line": "Roz Tuttle: Hold onto your best cards - Ricky Slate was just spotted slipping into {district}.",
+      "blocked_bike_lock": "Your Heavy Bike Lock clicks shut across the bag strap. Ricky Slate mutters, gives up, and walks on empty-handed.",
+      "blocked_bodyguard": "Gus the Bodyguard steps politely between you and Ricky Slate. Ricky apologizes for the misunderstanding and leaves fast."
+    },
+    "ice_cream_man": {
+      "name": "Sal Marino",
+      "title": "The Ice Cream Man",
+      "hello": "Two scoops, cold cone, and nobody is allowed to talk about rent for five minutes.",
+      "jingle": "Chime-chime, ding-a-ling: Sal Marino's pastel bell truck rolls down the avenue.",
+      "landing_lines": [
+        "Sal Marino slides open the frosted window and hands you a waffle cone. +{joy} Joy and one Burnout melts away.",
+        "Pistachio, strawberry, or double fudge - Sal serves +{joy} Joy and clears a Burnout card for {cash}.",
+        "You lean against the warm curb with a cold scoop from Sal. The whole week feels lighter."
+      ],
+      "roz_district_line": "Roz Tuttle: Hear that bell? Sal Marino's ice cream truck just pulled into {district}.",
+      "crowd_line": "Everyone within three squares hears Sal's bell and can chip in {cash} for a quick cone (+{joy} Joy)."
+    }
+  },
+  "shop_items": {
+    "cnt_bike_lock": {
+      "name": "Heavy Bike Lock",
+      "desc": "Blocks one Bandit ambush automatically, keeping your best card and your turn safe (single use).",
+      "flavor": "Hardened steel U-lock that turns Ricky Slate into a very polite pedestrian."
+    },
+    "cnt_bodyguard": {
+      "name": "Bodyguard",
+      "desc": "Hires Gus for 4 weeks to block every Bandit ambush against you while he is on the clock.",
+      "flavor": "A very large, very polite man named Gus who carries two umbrellas and never blinks."
+    },
+    "cnt_accountant": {
+      "name": "Accountant on Retainer",
+      "desc": "Cuts every Tax Collector bill in half whenever Milton Ledger catches up to you on the ring.",
+      "flavor": "Knows every municipal footnote by heart and keeps a calculator strapped to her wrist."
+    }
+  }
+}

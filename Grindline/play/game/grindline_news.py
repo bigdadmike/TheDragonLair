@@ -64,6 +64,7 @@ class NewsEngine:
         self.week = 0
         self.log = []              # (week, headline id) for journals / bot reports
         self.ticker = []           # lines for Roz's Sunday Ticker
+        self.briefs = {}           # 0.7.10: week -> [{"text", "good"}] from the Newspaper Boy (and later the lottery)
 
     @staticmethod
     def _blank_telemetry():
@@ -119,6 +120,13 @@ class NewsEngine:
                     self.ticker.append(drawn["roz_ticker_line"])
         return list(self.active)
 
+    def queue_brief(self, week, text, good=True, kind="headline"):
+        """0.7.10: a small story for the paper of the given week (the Newspaper Boy's Headline cards)."""
+        self.briefs.setdefault(int(week), []).append({"text": str(text), "good": bool(good), "kind": kind})
+
+    def briefs_for(self, week=None):
+        return list(self.briefs.get(int(self.week if week is None else week), []))
+
     def peek_next(self, week):
         """0.7.8 (GEM-196, Velvet Portfolio): the headline that will open next week, decided now and kept,
         so the peek is the real paper and not a guess."""
@@ -132,8 +140,11 @@ class NewsEngine:
 
     def _draw_herald(self, week):
         act = _act(week)
+        _gpm = sys.modules.get("grindline_play")
+        _lotto = getattr(_gpm, "LOTTERY", None) is not None if _gpm is not None else False
         pool = [h for h in self.headlines
-                if h["id"] not in self.used_ids and h.get("min_act", 1) <= act and h.get("category") != self.last_category]
+                if h["id"] not in self.used_ids and h.get("min_act", 1) <= act and h.get("category") != self.last_category
+                and (_lotto or not (h.get("effect") or {}).get("lottery_special_draw"))]   # 0.7.12: no draw, no Jackpot Fever
         if not pool:
             pool = [h for h in self.headlines if h["id"] not in self.used_ids and h.get("min_act", 1) <= act]
         if not pool and self.headlines:
@@ -410,6 +421,8 @@ class NewsEngine:
                  f"  EFFECT: {item.get('tooltip', '')}"]
         for en in self.active[:-1]:
             lines.append(f"  STILL RUNNING: {en['item'].get('headline', '')} ({en['weeks_left']} more week)")
+        for b in self.briefs_for(week):
+            lines.append(f"  IN BRIEF: {b['text']}")
         if player is not None:
             for sl in self.eff(player)["saved_lines"]:
                 lines.append(f"  [COUNTER SAVED YOU] {sl}")

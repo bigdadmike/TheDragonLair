@@ -1,1044 +1,1061 @@
 {
-  "meta": {
-    "id": "GRL_herald-news-deck_QUILL_v1",
-    "card": "P0_GEM-17_QUILL_crosstown-herald-news-that-changes-the-week",
-    "author": "Quill (Gemini)",
-    "date": "2026-12-17",
-    "target_build": "GRINDLINE 0.6.0 (text + 3D parity, plus The Crosstown Paper web toy)",
-    "balance_owner": "Clock (GM) — all numeric values are v1 design proposals ready for Clock's pass",
-    "engine_owner": "Coro (Prime, GEM-18)",
-    "rules": {
-      "draw_cadence": "Draw 1 headline at the start of every week (Weeks 1–24) before Monday card plays.",
-      "no_repeat_category": "Never draw two headlines of the same category (market, weather_city, work, gossip) in consecutive weeks.",
-      "no_repeat_id": "Do not repeat the same headline ID within a 24-week season.",
-      "weighted_draw": "Sample using each headline's 'weight' field (1=rare big swing, 2=uncommon, 3=standard). Filter by current act >= min_act.",
-      "act_escalation": "Acts 1–2 draw from min_act <= 2; Acts 3–4 unlock min_act 3–4 big-swing headlines.",
-      "duration_stacking": "Most headlines last 1 week; duration=2 headlines stay active into the next week alongside the new week's paper (max 2 active icons on the top bar).",
-      "counter_resolution": "If a player owns a counter item matching any ID in headline.counter_ids, apply the counter's blunt/flip rule for that player only and print/display the counter's saved_paper_line in the Herald sidebar and Ticker.",
-      "parity_flag": "Support --no-news to bypass this deck and preserve 0.5.3 seed parity."
+ "meta": {
+  "id": "GRL_herald-news-deck_QUILL_v1",
+  "card": "P0_GEM-17_QUILL_crosstown-herald-news-that-changes-the-week",
+  "author": "Quill (Gemini)",
+  "date": "2026-12-17",
+  "target_build": "GRINDLINE 0.6.0 (text + 3D parity, plus The Crosstown Paper web toy)",
+  "balance_owner": "Clock (GM) — all numeric values are v1 design proposals ready for Clock's pass",
+  "engine_owner": "Coro (Prime, GEM-18)",
+  "rules": {
+   "draw_cadence": "Draw 1 headline at the start of every week (Weeks 1–24) before Monday card plays.",
+   "no_repeat_category": "Never draw two headlines of the same category (market, weather_city, work, gossip) in consecutive weeks.",
+   "no_repeat_id": "Do not repeat the same headline ID within a 24-week season.",
+   "weighted_draw": "Sample using each headline's 'weight' field (1=rare big swing, 2=uncommon, 3=standard). Filter by current act >= min_act.",
+   "act_escalation": "Acts 1–2 draw from min_act <= 2; Acts 3–4 unlock min_act 3–4 big-swing headlines.",
+   "duration_stacking": "Most headlines last 1 week; duration=2 headlines stay active into the next week alongside the new week's paper (max 2 active icons on the top bar).",
+   "counter_resolution": "If a player owns a counter item matching any ID in headline.counter_ids, apply the counter's blunt/flip rule for that player only and print/display the counter's saved_paper_line in the Herald sidebar and Ticker.",
+   "parity_flag": "Support --no-news to bypass this deck and preserve 0.5.3 seed parity."
+  }
+ },
+ "categories": [
+  "market",
+  "weather_city",
+  "work",
+  "gossip"
+ ],
+ "headlines": [
+  {
+   "id": "news_mkt_bull_run",
+   "category": "market",
+   "min_act": 1,
+   "weight": 2,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "bull_chart",
+   "headline": "MIDTOWN BULL RUN LIFTS EVERY BOARD",
+   "dek": "All five tickers climb at the opening bell, and the Finance floor orders extra coffee.",
+   "roz_ticker_line": "Green across the board. Feeling like a genius is the market's favorite thing to sell.",
+   "effect": {
+    "market_bias": "bull",
+    "ticker_pct_all": 0.12,
+    "career_shift_pay_bonus": {
+     "finance": 45
     }
+   },
+   "tooltip": "All five stocks +12%; Finance shifts pay +$45.",
+   "counter_ids": [
+    "cnt_index_fund"
+   ]
   },
-  "categories": [
-    "market",
-    "weather_city",
-    "work",
-    "gossip"
-  ],
-  "headlines": [
-    {
-      "id": "news_mkt_bull_run",
-      "category": "market",
-      "min_act": 1,
-      "weight": 2,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "bull_chart",
-      "headline": "MIDTOWN BULL RUN LIFTS EVERY BOARD",
-      "dek": "All five tickers climb at the opening bell, and the Finance floor orders extra coffee.",
-      "roz_ticker_line": "Green across the board. Feeling like a genius is the market's favorite thing to sell.",
-      "effect": {
-        "market_bias": "bull",
-        "ticker_pct_all": 0.12,
-        "career_shift_pay_bonus": {
-          "finance": 45
-        }
-      },
-      "tooltip": "All five stocks +12%; Finance shifts pay +$45.",
-      "counter_ids": [
-        "cnt_index_fund"
-      ]
+  {
+   "id": "news_mkt_crosscoin_mania",
+   "category": "market",
+   "min_act": 2,
+   "weight": 2,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "crosscoin_spark",
+   "headline": "CROSSCOIN MANIA GRIPS THE LUNCHROOMS",
+   "dek": "Nobody can say what CRSC does. Half of Midtown just bought twelve shares anyway.",
+   "roz_ticker_line": "CrossCoin jumped before breakfast. Somewhere a cousin is explaining it with a napkin.",
+   "effect": {
+    "ticker_pct": {
+     "CRSC": 0.35
     },
-    {
-      "id": "news_mkt_crosscoin_mania",
-      "category": "market",
-      "min_act": 2,
-      "weight": 2,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "crosscoin_spark",
-      "headline": "CROSSCOIN MANIA GRIPS THE LUNCHROOMS",
-      "dek": "Nobody can say what CRSC does. Half of Midtown just bought twelve shares anyway.",
-      "roz_ticker_line": "CrossCoin jumped before breakfast. Somewhere a cousin is explaining it with a napkin.",
-      "effect": {
-        "ticker_pct": {
-          "CRSC": 0.35
-        },
-        "clout_if_holding": {
-          "CRSC": 2
-        }
-      },
-      "tooltip": "CRSC +35%; CRSC holders +2 Clout.",
-      "counter_ids": [
-        "cnt_index_fund"
-      ]
-    },
-    {
-      "id": "news_mkt_exchange_stumble",
-      "category": "market",
-      "min_act": 2,
-      "weight": 2,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "crash_arrow",
-      "headline": "EXCHANGE FALLS DOWN THE STAIRS; ANALYSTS CALL IT 'HEALTHY'",
-      "dek": "A sharp sell-off trims every portfolio. The analysts are calm, from a safe distance.",
-      "roz_ticker_line": "Red on the board. The Exchange says it's fine. It is not fine.",
-      "effect": {
-        "market_bias": "crash",
-        "ticker_pct_all": -0.15,
-        "joy": -2
-      },
-      "tooltip": "All stocks -15%; everyone -2 Joy.",
-      "counter_ids": [
-        "cnt_index_fund"
-      ]
-    },
-    {
-      "id": "news_mkt_dividend_day",
-      "category": "market",
-      "min_act": 1,
-      "weight": 3,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "dividend_coin",
-      "headline": "DIVIDEND DAY: THE BORING STOCKS HAVE THEIR MOMENT",
-      "dek": "XTWN, BECO and MDLP pay out double, and steady shareholders look quietly smug.",
-      "roz_ticker_line": "Dividends landed today. Boredom remains Crosstown's most underrated asset.",
-      "effect": {
-        "dividend_mult": 2.0,
-        "tickers": [
-          "XTWN",
-          "BECO",
-          "MDLP"
-        ]
-      },
-      "tooltip": "XTWN, BECO and MDLP pay double dividends.",
-      "counter_ids": [
-        "cnt_index_fund"
-      ]
-    },
-    {
-      "id": "news_mkt_cloudbox_outage",
-      "category": "market",
-      "min_act": 1,
-      "weight": 3,
-      "duration": 1,
-      "scope": "career:tech",
-      "icon": "cloud_crack",
-      "headline": "CLOUDBOX BLAMES THE WEATHER; CLOUDBOX HAS NO WINDOWS",
-      "dek": "CLBX dips after a server hiccup, and the Tech desks bill emergency hours.",
-      "roz_ticker_line": "CloudBox sneezed and half of Midtown went back to pencils for an hour.",
-      "effect": {
-        "ticker_pct": {
-          "CLBX": -0.18
-        },
-        "career_shift_pay_bonus": {
-          "tech": 60
-        }
-      },
-      "tooltip": "CLBX -18%; Tech & Code shifts pay +$60.",
-      "counter_ids": [
-        "cnt_backup_power_bank"
-      ]
-    },
-    {
-      "id": "news_mkt_beanco_roast_boom",
-      "category": "market",
-      "min_act": 1,
-      "weight": 3,
-      "duration": 1,
-      "scope": "district:Southside",
-      "icon": "coffee_up",
-      "headline": "BEANCO LAUNCHES 'MONDAY FUEL'; QUEUES WRAP THE BLOCK",
-      "dek": "Coffee shares jump and tips climb as Crosstown orders a third cup before noon.",
-      "roz_ticker_line": "BeanCo's new dark roast tastes like ambition and slightly burnt toast.",
-      "effect": {
-        "ticker_pct": {
-          "BECO": 0.16
-        },
-        "career_shift_pay_bonus": {
-          "hospitality": 35
-        }
-      },
-      "tooltip": "BECO +16%; Hospitality shifts pay +$35.",
-      "counter_ids": [
-        "cnt_thermos_flask",
-        "cnt_index_fund"
-      ]
-    },
-    {
-      "id": "news_mkt_rent_assessment",
-      "category": "market",
-      "min_act": 3,
-      "weight": 1,
-      "duration": 2,
-      "scope": "everyone",
-      "icon": "deed_stamp",
-      "headline": "TAX BOARD REASSESSES THE DEEDS; LANDLORDS SMILE QUIETLY",
-      "dek": "Property owners do well for two weeks. Tenants have opinions about the new notices.",
-      "roz_ticker_line": "Bricks don't crash. Tenants do have opinions about the new rent notices.",
-      "effect": {
-        "deed_income_mult": 1.2,
-        "rent_surcharge": 40
-      },
-      "tooltip": "For 2 weeks: Deed income +20%; rent +$40 when due.",
-      "counter_ids": [
-        "cnt_union_card",
-        "cnt_side_gig_rolodex"
-      ]
-    },
-    {
-      "id": "news_mkt_mediloop_breakthrough",
-      "category": "market",
-      "min_act": 2,
-      "weight": 2,
-      "duration": 1,
-      "scope": "career:healthcare",
-      "icon": "med_up",
-      "headline": "MEDILOOP CLEARS ITS CLINIC TRIAL; NORTHGATE CHEERS",
-      "dek": "MDLP climbs on strong results, and the clinic hands out a thank-you bonus.",
-      "roz_ticker_line": "MediLoop is up. For once, the good news came with a legible prescription.",
-      "effect": {
-        "ticker_pct": {
-          "MDLP": 0.18
-        },
-        "career_shift_pay_bonus": {
-          "healthcare": 50
-        }
-      },
-      "tooltip": "MDLP +18%; Healthcare shifts pay +$50.",
-      "counter_ids": [
-        "cnt_index_fund",
-        "cnt_thermos_flask"
-      ]
-    },
-    {
-      "id": "news_mkt_flash_boom",
-      "category": "market",
-      "min_act": 3,
-      "weight": 1,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "rocket_bell",
-      "headline": "EXCHANGE RINGS A NEW BELL: RECORD BOOM ACROSS CROSSTOWN",
-      "dek": "Every ticker climbs, and the traders sprint for Midtown Towers.",
-      "roz_ticker_line": "Boom week. Enjoy it. Up has a long memory for the way down.",
-      "effect": {
-        "market_bias": "boom",
-        "ticker_pct_all": 0.22,
-        "free_trade_hours": true
-      },
-      "tooltip": "All stocks +22%; buying and selling stocks costs 0 hours.",
-      "counter_ids": [
-        "cnt_index_fund"
-      ]
-    },
-    {
-      "id": "news_wx_harborline_flood",
-      "category": "weather_city",
-      "min_act": 1,
-      "weight": 2,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "flood_wave",
-      "headline": "HARBORLINE FLOODS: THE RIVER VISITS WITHOUT CALLING AHEAD",
-      "dek": "Slick streets and detours slow every commute across Crosstown.",
-      "roz_ticker_line": "Bring dry socks. The river dropped in on Harborline Lofts unannounced.",
-      "effect": {
-        "hours_delta": -1,
-        "district_extra_move_hours": {
-          "Harborline": 1
-        }
-      },
-      "tooltip": "Everyone -1 hour; moving in Harborline costs +1 hour.",
-      "counter_ids": [
-        "cnt_umbrella",
-        "cnt_rubber_boots"
-      ]
-    },
-    {
-      "id": "news_wx_heat_wave",
-      "category": "weather_city",
-      "min_act": 1,
-      "weight": 3,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "heat_sun",
-      "headline": "HEAT WAVE BAKES THE WALK-UPS; FANS SELL OUT CITYWIDE",
-      "dek": "Stuffy apartments, short tempers, and not a fan left in town.",
-      "roz_ticker_line": "Ninety-eight on Canal Street. The Bodega cat has flattened itself into a rug.",
-      "effect": {
-        "joy": -4,
-        "rest_joy_bonus": 2
-      },
-      "tooltip": "Everyone -4 Joy; Rest cards give +2 extra Joy.",
-      "counter_ids": [
-        "cnt_cooling_fan",
-        "cnt_umbrella"
-      ]
-    },
-    {
-      "id": "news_wx_transit_strike",
-      "category": "weather_city",
-      "min_act": 1,
-      "weight": 2,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "bus_stop",
-      "headline": "TRANSIT STRIKE: CROSSTOWN REDISCOVERS IT OWNS LEGS",
-      "dek": "The trains pause, the feet resume, and the coffee lines get longer.",
-      "roz_ticker_line": "Transit strike. Everyone was late, which meant nobody was.",
-      "effect": {
-        "move_hours_delta": 1,
-        "ticker_pct": {
-          "BECO": 0.08
-        }
-      },
-      "tooltip": "Moving costs +1 hour; BECO +8% from all the walking.",
-      "counter_ids": [
-        "cnt_bike_pass",
-        "cnt_rubber_boots"
-      ]
-    },
-    {
-      "id": "news_wx_southside_street_fair",
-      "category": "weather_city",
-      "min_act": 1,
-      "weight": 3,
-      "duration": 1,
-      "scope": "district:Southside",
-      "icon": "fair_banner",
-      "headline": "SOUTHSIDE STREET FAIR: DUMPLINGS AND STREET MUSIC",
-      "dek": "Canal Street closes to traffic and opens to everything else.",
-      "roz_ticker_line": "Street fair in Southside. Good music, questionable fried dough, zero parking.",
-      "effect": {
-        "joy": 3,
-        "shop_discount_district": {
-          "Southside": 0.2
-        }
-      },
-      "tooltip": "Everyone +3 Joy.",
-      "counter_ids": [
-        "cnt_umbrella",
-        "cnt_barnaby_punch_card"
-      ]
-    },
-    {
-      "id": "news_wx_rolling_blackout",
-      "category": "weather_city",
-      "min_act": 2,
-      "weight": 2,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "power_out",
-      "headline": "MIDTOWN GRID FLICKERS: THE EVENING GOES DARK",
-      "dek": "Power drops across two quadrants and takes the afternoon hours with it.",
-      "roz_ticker_line": "Lights out in Midtown for three hours. Several analysts met their coworkers.",
-      "effect": {
-        "hours_delta": -2
-      },
-      "tooltip": "Everyone -2 hours.",
-      "counter_ids": [
-        "cnt_generator",
-        "cnt_backup_power_bank"
-      ]
-    },
-    {
-      "id": "news_wx_cold_snap",
-      "category": "weather_city",
-      "min_act": 2,
-      "weight": 3,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "frost_flake",
-      "headline": "COLD SNAP RATTLES RADIATORS FROM NORTHGATE TO CANAL",
-      "dek": "Heating bills bite, and a hot bowl of soup becomes a financial strategy.",
-      "roz_ticker_line": "Cold snap. Every radiator in Southside is performing a three-act opera.",
-      "effect": {
-        "cash": -45,
-        "joy": -2
-      },
-      "tooltip": "Everyone -$45 and -2 Joy.",
-      "counter_ids": [
-        "cnt_thermos_flask",
-        "cnt_generator"
-      ]
-    },
-    {
-      "id": "news_wx_spring_downpour",
-      "category": "weather_city",
-      "min_act": 1,
-      "weight": 3,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "rain_cloud",
-      "headline": "THREE-DAY DOWNPOUR TURNS SIDEWALKS INTO OBSTACLE COURSES",
-      "dek": "Wet commutes, damp moods, and one very busy man selling umbrellas.",
-      "roz_ticker_line": "Rain all week. Barnaby Quill is selling umbrellas outside the station, and they work.",
-      "effect": {
-        "hours_delta": -1,
-        "joy": -2
-      },
-      "tooltip": "Everyone -1 hour and -2 Joy.",
-      "counter_ids": [
-        "cnt_umbrella",
-        "cnt_rubber_boots"
-      ]
-    },
-    {
-      "id": "news_wx_bridge_repaving",
-      "category": "weather_city",
-      "min_act": 2,
-      "weight": 2,
-      "duration": 2,
-      "scope": "district:Midtown",
-      "icon": "cone_orange",
-      "headline": "BRIDGE REPAVING: TWO WEEKS OF HONKING",
-      "dek": "Orange cones narrow the inner bridge, and the Trades crews get busy.",
-      "roz_ticker_line": "One lane on the bridge. Bring a podcast and a forgiving nature.",
-      "effect": {
-        "district_extra_move_hours": {
-          "Midtown": 1
-        },
-        "career_shift_pay_bonus": {
-          "trades": 40
-        }
-      },
-      "tooltip": "For 2 weeks: entering Midtown costs +1 hour; Trades shifts pay +$40.",
-      "counter_ids": [
-        "cnt_bike_pass",
-        "cnt_cooling_fan"
-      ]
-    },
-    {
-      "id": "news_wx_civic_snow_day",
-      "category": "weather_city",
-      "min_act": 3,
-      "weight": 1,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "snow_bell",
-      "headline": "SURPRISE LAKE-EFFECT SNOW HALTS THE MORNING RUSH",
-      "dek": "Crosstown shovels out, and for once nobody minds being late.",
-      "roz_ticker_line": "Six inches of snow. Crosstown called a truce until noon.",
-      "effect": {
-        "hours_delta": -2,
-        "joy": 4,
-        "shred": 1
-      },
-      "tooltip": "Everyone -2 hours and +4 Joy; shred 1 clutter card.",
-      "counter_ids": [
-        "cnt_rubber_boots",
-        "cnt_thermos_flask",
-        "cnt_generator"
-      ]
-    },
-    {
-      "id": "news_wrk_hiring_spree_trades",
-      "category": "work",
-      "min_act": 1,
-      "weight": 3,
-      "duration": 1,
-      "scope": "career:trades",
-      "icon": "wrench_gold",
-      "headline": "INFRASTRUCTURE GRANT SPARKS A TRADES HIRING SPREE",
-      "dek": "Trades Hall posts rush contracts, and every crew wants one more pair of hands.",
-      "roz_ticker_line": "Good week to own a wrench. Tanner Vance is already on his second double.",
-      "effect": {
-        "career_shift_pay_bonus": {
-          "trades": 65
-        },
-        "career_interview_bonus": {
-          "trades": 2
-        }
-      },
-      "tooltip": "Trades shifts pay +$65; Trades interview checks +2.",
-      "counter_ids": [
-        "cnt_side_gig_rolodex",
-        "cnt_union_card"
-      ]
-    },
-    {
-      "id": "news_wrk_midtown_layoffs",
-      "category": "work",
-      "min_act": 2,
-      "weight": 2,
-      "duration": 1,
-      "scope": "career:corporate",
-      "icon": "pink_slip",
-      "headline": "MIDTOWN 'RIGHT-SIZING' TRIMS CORPORATE SHIFTS",
-      "dek": "Budget freezes land on the Corporate floor, and the interview panels get pickier.",
-      "roz_ticker_line": "Midtown called it a 'synergy alignment'. Nobody got aligned with a raise.",
-      "effect": {
-        "career_shift_pay_bonus": {
-          "corporate": -50
-        },
-        "interview_dc_delta": 2
-      },
-      "tooltip": "Corporate shifts pay -$50; interview DCs +2.",
-      "counter_ids": [
-        "cnt_side_gig_rolodex",
-        "cnt_union_card"
-      ]
-    },
-    {
-      "id": "news_wrk_overtime_ban",
-      "category": "work",
-      "min_act": 1,
-      "weight": 2,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "clock_lock",
-      "headline": "LABOR BOARD ORDERS A ONE-WEEK OVERTIME BAN",
-      "dek": "Everyone goes home at five and rediscovers the sofa.",
-      "roz_ticker_line": "No overtime this week. Go home at five and remember what your sofa looks like.",
-      "effect": {
-        "max_overtime_hours": 0,
-        "joy": 3
-      },
-      "tooltip": "No overtime: hours capped at 40; everyone +3 Joy.",
-      "counter_ids": [
-        "cnt_side_gig_rolodex",
-        "cnt_backup_power_bank"
-      ]
-    },
-    {
-      "id": "news_wrk_four_day_trial",
-      "category": "work",
-      "min_act": 2,
-      "weight": 2,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "calendar_four",
-      "headline": "CROSSTOWN PILOTS A FOUR-DAY WORKWEEK",
-      "dek": "Shifts run shorter, Fridays fill with errands, and the whole city exhales.",
-      "roz_ticker_line": "Four-day trial. Half the city ran errands; the other half admired a wall.",
-      "effect": {
-        "shift_hours_delta": -1,
-        "shred": 1
-      },
-      "tooltip": "Shift cards cost 1 hour less; shred 1 clutter card.",
-      "counter_ids": [
-        "cnt_union_card",
-        "cnt_cooling_fan"
-      ]
-    },
-    {
-      "id": "news_wrk_night_school_grant",
-      "category": "work",
-      "min_act": 1,
-      "weight": 3,
-      "duration": 1,
-      "scope": "district:Northgate",
-      "icon": "grad_cap",
-      "headline": "NORTHGATE CAMPUS GOES HALF-PRICE FOR STUDY WEEK",
-      "dek": "Night classes fill up, and so do the study rooms.",
-      "roz_ticker_line": "Tuition's half off at Northgate. The vending machine still won't give change.",
-      "effect": {
-        "tuition_discount": 0.5,
-        "study_cred_bonus": 2
-      },
-      "tooltip": "Northgate tuition 50% off; Study cards give +2 extra Credentials.",
-      "counter_ids": [
-        "cnt_thermos_flask",
-        "cnt_backup_power_bank"
-      ]
-    },
-    {
-      "id": "news_wrk_hospitality_festival",
-      "category": "work",
-      "min_act": 1,
-      "weight": 3,
-      "duration": 1,
-      "scope": "career:hospitality",
-      "icon": "chef_hat",
-      "headline": "HARBORLINE FOOD FESTIVAL PACKS EVERY DINING ROOM",
-      "dek": "Every kitchen is slammed, and the whole street smells wonderful.",
-      "roz_ticker_line": "Every kitchen in Harborline is slammed. The line cooks are heroes with burnt thumbs.",
-      "effect": {
-        "career_shift_pay_bonus": {
-          "hospitality": 55
-        },
-        "joy": 2
-      },
-      "tooltip": "Hospitality shifts pay +$55; everyone +2 Joy.",
-      "counter_ids": [
-        "cnt_thermos_flask",
-        "cnt_side_gig_rolodex"
-      ]
-    },
-    {
-      "id": "news_wrk_creator_algorithm_shift",
-      "category": "work",
-      "min_act": 2,
-      "weight": 2,
-      "duration": 1,
-      "scope": "career:creator",
-      "icon": "ring_light",
-      "headline": "ALGORITHM TWEAK SHAKES UP CREATOR PAYOUTS",
-      "dek": "Views get easier to earn, and sponsor checks get smaller.",
-      "roz_ticker_line": "The algorithm changed its mind again. Eleven seconds of a dropped cake is now art.",
-      "effect": {
-        "career_shift_pay_bonus": {
-          "creator": -30
-        },
-        "career_clout_bonus": {
-          "creator": 4
-        }
-      },
-      "tooltip": "Creator shifts pay -$30 and earn +4 Clout.",
-      "counter_ids": [
-        "cnt_pr_coffee_tab",
-        "cnt_backup_power_bank"
-      ]
-    },
-    {
-      "id": "news_wrk_clinic_overdrive",
-      "category": "work",
-      "min_act": 2,
-      "weight": 2,
-      "duration": 1,
-      "scope": "career:healthcare",
-      "icon": "clinic_plus",
-      "headline": "SNIFFLES PUT THE CLINIC ON DOUBLE CALL",
-      "dek": "The flu wave is back, the nurses are magnificent, and overtime is getting heavy.",
-      "roz_ticker_line": "Flu's back. It started with the supervisor who 'never gets sick'.",
-      "effect": {
-        "career_shift_pay_bonus": {
-          "healthcare": 70
-        },
-        "extra_ot_burnout": 1
-      },
-      "tooltip": "Healthcare shifts pay +$70; overtime adds +1 extra Burnout.",
-      "counter_ids": [
-        "cnt_thermos_flask",
-        "cnt_union_card"
-      ]
-    },
-    {
-      "id": "news_wrk_startup_grant_week",
-      "category": "work",
-      "min_act": 3,
-      "weight": 1,
-      "duration": 1,
-      "scope": "career:entrepreneur",
-      "icon": "briefcase_star",
-      "headline": "SMALL-BUSINESS GRANT WEEK REWARDS CROSSTOWN HUSTLERS",
-      "dek": "Grant forms everywhere. Even the resellers at Pawn & Refurb ironed a shirt.",
-      "roz_ticker_line": "Grant week for small shops. Southside resellers ironed a shirt.",
-      "effect": {
-        "career_shift_pay_bonus": {
-          "entrepreneur": 50
-        },
-        "hustle_cash_bonus": 75
-      },
-      "tooltip": "Entrepreneur shifts pay +$50; Hustle cards pay +$75.",
-      "counter_ids": [
-        "cnt_side_gig_rolodex",
-        "cnt_pr_coffee_tab"
-      ]
-    },
-    {
-      "id": "news_gos_sloane_profile",
-      "category": "gossip",
-      "min_act": 1,
-      "weight": 2,
-      "duration": 1,
-      "scope": "rival:Sloane Mercer",
-      "icon": "gossip_star",
-      "headline": "HERALD PROFILE: SLOANE MERCER, 'ONE TO WATCH' IN MIDTOWN",
-      "dek": "A glossy feature puts Sloane on the front page, and a spring in her step.",
-      "roz_ticker_line": "Sloane made the front page. She would like it minuted.",
-      "effect": {
-        "rival_clout_delta": {
-          "Sloane Mercer": 5
-        },
-        "player_network_clout_bonus": 2
-      },
-      "tooltip": "Sloane Mercer +5 Clout; your Network cards give +2 extra Clout.",
-      "counter_ids": [
-        "cnt_pr_coffee_tab"
-      ]
-    },
-    {
-      "id": "news_gos_tanner_softball",
-      "category": "gossip",
-      "min_act": 1,
-      "weight": 3,
-      "duration": 1,
-      "scope": "rival:Tanner Vance",
-      "icon": "softball_cap",
-      "headline": "ELECTRICIAN CAUGHT CHEERING AT A 4 PM SOFTBALL GAME",
-      "dek": "Tanner Vance left early for his daughter's game, and the whole city smiled.",
-      "roz_ticker_line": "Tanner left at four for softball. He looked embarrassed, and very happy.",
-      "effect": {
-        "rival_clout_delta": {
-          "Tanner Vance": -2
-        },
-        "rival_ot_delta": {
-          "Tanner Vance": -2
-        },
-        "joy": 2
-      },
-      "tooltip": "Tanner Vance -2 Clout and works 2 fewer overtime hours; everyone +2 Joy.",
-      "counter_ids": [
-        "cnt_pr_coffee_tab",
-        "cnt_union_card"
-      ]
-    },
-    {
-      "id": "news_gos_devon_boat_rumor",
-      "category": "gossip",
-      "min_act": 2,
-      "weight": 2,
-      "duration": 1,
-      "scope": "rival:Devon Cho",
-      "icon": "sailboat_slip",
-      "headline": "SPECULATOR SPOTTED NAMING A SAILBOAT BEFORE THE BELL",
-      "dek": "Devon Cho's loud stock tip nudges CLBX, and his own reputation with it.",
-      "roz_ticker_line": "Devon Cho was at the marina again, looking at a sailboat like it was a person.",
-      "effect": {
-        "rival_clout_delta": {
-          "Devon Cho": 3
-        },
-        "ticker_pct": {
-          "CLBX": 0.1
-        }
-      },
-      "tooltip": "Devon Cho +3 Clout; CLBX +10%.",
-      "counter_ids": [
-        "cnt_pr_coffee_tab",
-        "cnt_index_fund"
-      ]
-    },
-    {
-      "id": "news_gos_clock_tower_anniversary",
-      "category": "gossip",
-      "min_act": 1,
-      "weight": 2,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "clock_tower",
-      "headline": "CLOCK TOWER TURNS 100: CAKE AT CROSSTOWN STATION",
-      "dek": "Crosstown Station hangs bunting on the platforms and hands out cake at noon.",
-      "roz_ticker_line": "A hundred years of telling us we're five minutes late. Happy birthday, Clock Tower.",
-      "effect": {
-        "crosstown_station_free": true,
-        "joy": 3
-      },
-      "tooltip": "Everyone +3 Joy.",
-      "counter_ids": [
-        "cnt_bike_pass",
-        "cnt_barnaby_punch_card"
-      ]
-    },
-    {
-      "id": "news_gos_barnaby_flash_sale",
-      "category": "gossip",
-      "min_act": 1,
-      "weight": 2,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "better_hat",
-      "headline": "MAN IN A BETTER HAT SEEN OPENING SUITCASE NEAR STATION",
-      "dek": "Word puts Barnaby Quill, Purveyor, near the station; every certificate is hand-written.",
-      "roz_ticker_line": "Word puts Barnaby Quill near the station. Hold onto your wallet, or don't.",
-      "effect": {
-        "salesman_discount": 0.25,
-        "salesman_guaranteed_visit": true
-      },
-      "tooltip": "No effect this week: Barnaby Quill keeps his usual schedule and prices.",
-      "counter_ids": [
-        "cnt_barnaby_punch_card"
-      ]
-    },
-    {
-      "id": "news_gos_calendar_jigsaw_craze",
-      "category": "gossip",
-      "min_act": 1,
-      "weight": 3,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "jigsaw_tile",
-      "headline": "BREAKROOM CRAZE: 'CALENDAR JIGSAW' EATS THE LUNCH HOUR",
-      "dek": "Half of Midtown is fitting colored blocks into a calendar, and nobody is sorry.",
-      "roz_ticker_line": "Everyone in Midtown is playing Calendar Jigsaw. Productivity is down; spirits are oddly high.",
-      "effect": {
-        "hours_delta": -1,
-        "joy": 3
-      },
-      "tooltip": "Everyone -1 hour and +3 Joy.",
-      "counter_ids": [
-        "cnt_cooling_fan",
-        "cnt_backup_power_bank"
-      ]
-    },
-    {
-      "id": "news_gos_bodega_cat_mayor",
-      "category": "gossip",
-      "min_act": 2,
-      "weight": 2,
-      "duration": 1,
-      "scope": "district:Southside",
-      "icon": "cat_crown",
-      "headline": "BODEGA CAT VOTED HONORARY MAYOR OF SOUTHSIDE",
-      "dek": "The cat accepted the sash by sleeping on it.",
-      "roz_ticker_line": "Southside elected an orange cat. It already out-polls the Exchange.",
-      "effect": {
-        "free_bodega_cat": true,
-        "joy": 2
-      },
-      "tooltip": "Everyone +2 Joy.",
-      "counter_ids": [
-        "cnt_barnaby_punch_card"
-      ]
-    },
-    {
-      "id": "news_gos_reply_all_saga",
-      "category": "gossip",
-      "min_act": 2,
-      "weight": 2,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "envelope_boom",
-      "headline": "'REPLY ALL' THREAD REACHES 412 CITIZENS",
-      "dek": "A missing yogurt swallows Tuesday afternoon.",
-      "roz_ticker_line": "Somebody hit Reply All about a missing yogurt. HR has ordered more tissues.",
-      "effect": {
-        "clout": -2
-      },
-      "tooltip": "Everyone -2 Clout (a PR or Union counter cancels it).",
-      "counter_ids": [
-        "cnt_pr_coffee_tab",
-        "cnt_union_card"
-      ]
-    },
-    {
-      "id": "news_gos_midnight_markdown",
-      "category": "gossip",
-      "min_act": 3,
-      "weight": 1,
-      "duration": 1,
-      "scope": "everyone",
-      "icon": "tag_moon",
-      "headline": "MIDNIGHT MARKDOWN FLYER SENDS CROSSTOWN WINDOW-SHOPPING",
-      "dek": "A corner-post flyer promised late-night deals, though every shop kept its usual shelf and prices.",
-      "roz_ticker_line": "Midnight Markdown flyers turned out to be rumor. Regular prices held all over Crosstown.",
-      "effect": {
-        "shop_specials": 4,
-        "shop_discount": 0.25
-      },
-      "tooltip": "No effect this week: shop stock and prices stay as usual.",
-      "counter_ids": [
-        "cnt_barnaby_punch_card"
-      ]
+    "clout_if_holding": {
+     "CRSC": 2
     }
-  ],
-  "counters": [
-    {
-      "id": "cnt_umbrella",
-      "name": "Sturdy Crosstown Umbrella",
-      "shop": "Corner Bodega",
-      "kind": "counter_gear",
-      "retail": 85,
-      "bargain": 45,
-      "buy_tier": 1,
-      "counters_headlines": [
-        "news_wx_harborline_flood",
-        "news_wx_spring_downpour",
-        "news_wx_heat_wave"
-      ],
-      "blunt_or_flip": "Cancels the -1h and -2 Joy penalties from Flood and Downpour; provides shade (+2 Joy) during Heat Wave.",
-      "joke": "Tested in Harborline sideways rain; doubles as a polite personal-space boundary.",
-      "saved_paper_line": "Local {role} unbothered by flood, owns sturdy umbrella; commuters quietly envious."
+   },
+   "tooltip": "CRSC +35%; CRSC holders +2 Clout.",
+   "counter_ids": [
+    "cnt_index_fund"
+   ]
+  },
+  {
+   "id": "news_mkt_exchange_stumble",
+   "category": "market",
+   "min_act": 2,
+   "weight": 2,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "crash_arrow",
+   "headline": "EXCHANGE FALLS DOWN THE STAIRS; ANALYSTS CALL IT 'HEALTHY'",
+   "dek": "A sharp sell-off trims every portfolio. The analysts are calm, from a safe distance.",
+   "roz_ticker_line": "Red on the board. The Exchange says it's fine. It is not fine.",
+   "effect": {
+    "market_bias": "crash",
+    "ticker_pct_all": -0.15,
+    "joy": -2
+   },
+   "tooltip": "All stocks -15%; everyone -2 Joy.",
+   "counter_ids": [
+    "cnt_index_fund"
+   ]
+  },
+  {
+   "id": "news_mkt_dividend_day",
+   "category": "market",
+   "min_act": 1,
+   "weight": 3,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "dividend_coin",
+   "headline": "DIVIDEND DAY: THE BORING STOCKS HAVE THEIR MOMENT",
+   "dek": "XTWN, BECO and MDLP pay out double, and steady shareholders look quietly smug.",
+   "roz_ticker_line": "Dividends landed today. Boredom remains Crosstown's most underrated asset.",
+   "effect": {
+    "dividend_mult": 2.0,
+    "tickers": [
+     "XTWN",
+     "BECO",
+     "MDLP"
+    ]
+   },
+   "tooltip": "XTWN, BECO and MDLP pay double dividends.",
+   "counter_ids": [
+    "cnt_index_fund"
+   ]
+  },
+  {
+   "id": "news_mkt_cloudbox_outage",
+   "category": "market",
+   "min_act": 1,
+   "weight": 3,
+   "duration": 1,
+   "scope": "career:tech",
+   "icon": "cloud_crack",
+   "headline": "CLOUDBOX BLAMES THE WEATHER; CLOUDBOX HAS NO WINDOWS",
+   "dek": "CLBX dips after a server hiccup, and the Tech desks bill emergency hours.",
+   "roz_ticker_line": "CloudBox sneezed and half of Midtown went back to pencils for an hour.",
+   "effect": {
+    "ticker_pct": {
+     "CLBX": -0.18
     },
-    {
-      "id": "cnt_bike_pass",
-      "name": "Crosstown Bike Pass",
-      "shop": "Auto & Tech",
-      "kind": "counter_gear",
-      "retail": 140,
-      "bargain": 75,
-      "buy_tier": 1,
-      "counters_headlines": [
-        "news_wx_transit_strike",
-        "news_wx_bridge_repaving",
-        "news_gos_clock_tower_anniversary"
-      ],
-      "blunt_or_flip": "Ignores the +1h move penalty from Transit Strike and Bridge Repaving; grants +1 bonus hour during Clock Tower Anniversary.",
-      "joke": "Two wheels, zero bus schedules, and calves that could crack walnuts.",
-      "saved_paper_line": "Local {role} breezes past transit strike on Bike Pass, arrives early enough to gloat."
-    },
-    {
-      "id": "cnt_index_fund",
-      "name": "XTWN Auto-Invest Card",
-      "shop": "The Boardwalk",
-      "kind": "counter_gear",
-      "retail": 240,
-      "bargain": 130,
-      "buy_tier": 2,
-      "counters_headlines": [
-        "news_mkt_bull_run",
-        "news_mkt_exchange_stumble",
-        "news_mkt_dividend_day",
-        "news_mkt_flash_boom"
-      ],
-      "blunt_or_flip": "Flips Bull Run / Flash Boom (+$90 bonus dividend), halves Crash Joy loss, and adds +$50 on Dividend Day.",
-      "joke": "You never check the chart; the chart checks on you.",
-      "saved_paper_line": "Local {role} rides Exchange swing via XTWN Auto-Invest, refuses to explain it at lunch."
-    },
-    {
-      "id": "cnt_generator",
-      "name": "Compact Balcony Generator",
-      "shop": "Pawn & Refurb",
-      "kind": "counter_gear",
-      "retail": 260,
-      "bargain": 140,
-      "buy_tier": 2,
-      "counters_headlines": [
-        "news_wx_rolling_blackout",
-        "news_wx_cold_snap",
-        "news_wx_civic_snow_day"
-      ],
-      "blunt_or_flip": "Cancels the -2h penalty during Rolling Blackout and Snow Day; waives the -$45 Cold Snap heating bump.",
-      "joke": "Slightly louder than a lawnmower, infinitely warmer than an apology from the utility company.",
-      "saved_paper_line": "Local {role} works straight through blackout on balcony generator; neighbors ask to charge phones."
-    },
-    {
-      "id": "cnt_rubber_boots",
-      "name": "Yellow Harborline Rain Boots",
-      "shop": "Corner Bodega",
-      "kind": "counter_gear",
-      "retail": 70,
-      "bargain": 35,
-      "buy_tier": 1,
-      "counters_headlines": [
-        "news_wx_harborline_flood",
-        "news_wx_spring_downpour",
-        "news_wx_civic_snow_day"
-      ],
-      "blunt_or_flip": "Cancels Harborline flood extra move cost, halves Downpour Joy loss, and keeps dry feet (+1 Joy) on Snow Day.",
-      "joke": "Squeaks on Midtown marble; heroic in Southside puddles.",
-      "saved_paper_line": "Local {role} splashes cleanly across flooded Canal Street in bright yellow boots."
-    },
-    {
-      "id": "cnt_cooling_fan",
-      "name": "Oscillating Desk Fan",
-      "shop": "Pawn & Refurb",
-      "kind": "counter_gear",
-      "retail": 95,
-      "bargain": 50,
-      "buy_tier": 1,
-      "counters_headlines": [
-        "news_wx_heat_wave",
-        "news_gos_calendar_jigsaw_craze",
-        "news_wrk_four_day_trial"
-      ],
-      "blunt_or_flip": "Cancels the -4 Joy Heat Wave hit (flips to +1 Joy) and keeps focus sharp during Calendar Jigsaw Craze (cancels -1h).",
-      "joke": "Three speeds: breeze, gale, and 'loose paper everywhere'.",
-      "saved_paper_line": "Local {role} stays breezy through Crosstown heat wave thanks to three-speed desk fan."
-    },
-    {
-      "id": "cnt_thermos_flask",
-      "name": "Insulated Soup & Coffee Flask",
-      "shop": "Corner Bodega",
-      "kind": "counter_gear",
-      "retail": 75,
-      "bargain": 40,
-      "buy_tier": 1,
-      "counters_headlines": [
-        "news_wx_cold_snap",
-        "news_wrk_clinic_overdrive",
-        "news_wrk_night_school_grant"
-      ],
-      "blunt_or_flip": "Cancels Cold Snap -2 Joy and Clinic Overdrive extra Burnout; grants +1 bonus Cred during Night School Grant.",
-      "joke": "Still hot at 4 p.m. Nobody remembers what you poured in at 7 a.m., and it's always good.",
-      "saved_paper_line": "Local {role} shrugs off cold snap and clinic rush with bottomless insulated flask."
-    },
-    {
-      "id": "cnt_backup_power_bank",
-      "name": "Brick-Sized Power Bank",
-      "shop": "Auto & Tech",
-      "kind": "counter_gear",
-      "retail": 120,
-      "bargain": 60,
-      "buy_tier": 1,
-      "counters_headlines": [
-        "news_wx_rolling_blackout",
-        "news_mkt_cloudbox_outage",
-        "news_gos_calendar_jigsaw_craze"
-      ],
-      "blunt_or_flip": "Blunts Rolling Blackout (-1h instead of -2h), adds +$40 freelance bonus during CloudBox Outage, and cancels Calendar Jigsaw -1h.",
-      "joke": "Weighs as much as a toaster; can jump-start a scooter in a pinch.",
-      "saved_paper_line": "Local {role} stays online through CloudBox hiccup with brick-sized power bank."
-    },
-    {
-      "id": "cnt_side_gig_rolodex",
-      "name": "Laminated Side-Gig Contact List",
-      "shop": "Pawn & Refurb",
-      "kind": "counter_gear",
-      "retail": 160,
-      "bargain": 85,
-      "buy_tier": 2,
-      "counters_headlines": [
-        "news_wrk_midtown_layoffs",
-        "news_wrk_overtime_ban",
-        "news_wrk_startup_grant_week"
-      ],
-      "blunt_or_flip": "Cancels Corporate Layoffs -$50 dip, lets you earn +$60 off-clock during Overtime Ban, and adds +$40 during Startup Grant.",
-      "joke": "Twelve phone numbers, three uncles with trucks, and one guy who always needs a website.",
-      "saved_paper_line": "Local {role} pivots effortlessly past Midtown slowdown using laminated contact list."
-    },
-    {
-      "id": "cnt_union_card",
-      "name": "Trades Hall Solidarity Card",
-      "shop": "The Boardwalk",
-      "kind": "counter_gear",
-      "retail": 150,
-      "bargain": 80,
-      "buy_tier": 2,
-      "counters_headlines": [
-        "news_wrk_midtown_layoffs",
-        "news_mkt_rent_assessment",
-        "news_gos_reply_all_saga"
-      ],
-      "blunt_or_flip": "Cancels Layoffs Interview DC +2, waives $40 Rent Assessment surcharge, and cancels Reply-All -2 Clout.",
-      "joke": "Opens doors at Trades Hall and ends 4:59 p.m. meetings in one sentence.",
-      "saved_paper_line": "Local {role} cites Trades Hall card, walks out of Reply-All mediation at 5:00 sharp."
-    },
-    {
-      "id": "cnt_pr_coffee_tab",
-      "name": "Prepaid QuickCup Coffee Tab",
-      "shop": "The Boardwalk",
-      "kind": "counter_gear",
-      "retail": 130,
-      "bargain": 70,
-      "buy_tier": 2,
-      "counters_headlines": [
-        "news_gos_sloane_profile",
-        "news_gos_reply_all_saga",
-        "news_gos_devon_boat_rumor"
-      ],
-      "blunt_or_flip": "Cancels Reply-All -2 Clout and flips rival Gossip headlines into +2 Clout for you ('spotted buying rounds at QuickCup').",
-      "joke": "Buying the barista's favorite people a latte is cheaper than a PR firm.",
-      "saved_paper_line": "Local {role} steals Midtown buzz from rivals by picking up the morning QuickCup tab."
-    },
-    {
-      "id": "cnt_barnaby_punch_card",
-      "name": "Barnaby's Preferred-Customer Card",
-      "shop": "Auto & Tech",
-      "kind": "counter_gear",
-      "retail": 110,
-      "bargain": 55,
-      "buy_tier": 2,
-      "counters_headlines": [
-        "news_gos_barnaby_flash_sale",
-        "news_gos_midnight_markdown",
-        "news_wx_southside_street_fair"
-      ],
-      "blunt_or_flip": "Adds an extra 15% off during Barnaby's Sale, Midnight Markdown, and Street Fair, with 0% bargain fizzle on those weeks.",
-      "joke": "Signed in fountain pen by Barnaby Quill himself, which makes it almost official.",
-      "saved_paper_line": "Local {role} flashes Barnaby's Preferred Card at Midnight Markdown; Purveyor tips better hat."
+    "career_shift_pay_bonus": {
+     "tech": 60
     }
-  ]
+   },
+   "tooltip": "CLBX -18%; Tech & Code shifts pay +$60.",
+   "counter_ids": [
+    "cnt_backup_power_bank"
+   ]
+  },
+  {
+   "id": "news_mkt_beanco_roast_boom",
+   "category": "market",
+   "min_act": 1,
+   "weight": 3,
+   "duration": 1,
+   "scope": "district:Southside",
+   "icon": "coffee_up",
+   "headline": "BEANCO LAUNCHES 'MONDAY FUEL'; QUEUES WRAP THE BLOCK",
+   "dek": "Coffee shares jump and tips climb as Crosstown orders a third cup before noon.",
+   "roz_ticker_line": "BeanCo's new dark roast tastes like ambition and slightly burnt toast.",
+   "effect": {
+    "ticker_pct": {
+     "BECO": 0.16
+    },
+    "career_shift_pay_bonus": {
+     "hospitality": 35
+    }
+   },
+   "tooltip": "BECO +16%; Hospitality shifts pay +$35.",
+   "counter_ids": [
+    "cnt_thermos_flask",
+    "cnt_index_fund"
+   ]
+  },
+  {
+   "id": "news_mkt_rent_assessment",
+   "category": "market",
+   "min_act": 3,
+   "weight": 1,
+   "duration": 2,
+   "scope": "everyone",
+   "icon": "deed_stamp",
+   "headline": "TAX BOARD REASSESSES THE DEEDS; LANDLORDS SMILE QUIETLY",
+   "dek": "Property owners do well for two weeks. Tenants have opinions about the new notices.",
+   "roz_ticker_line": "Bricks don't crash. Tenants do have opinions about the new rent notices.",
+   "effect": {
+    "deed_income_mult": 1.2,
+    "rent_surcharge": 40
+   },
+   "tooltip": "For 2 weeks: Deed income +20%; rent +$40 when due.",
+   "counter_ids": [
+    "cnt_union_card",
+    "cnt_side_gig_rolodex"
+   ]
+  },
+  {
+   "id": "news_mkt_mediloop_breakthrough",
+   "category": "market",
+   "min_act": 2,
+   "weight": 2,
+   "duration": 1,
+   "scope": "career:healthcare",
+   "icon": "med_up",
+   "headline": "MEDILOOP CLEARS ITS CLINIC TRIAL; NORTHGATE CHEERS",
+   "dek": "MDLP climbs on strong results, and the clinic hands out a thank-you bonus.",
+   "roz_ticker_line": "MediLoop is up. For once, the good news came with a legible prescription.",
+   "effect": {
+    "ticker_pct": {
+     "MDLP": 0.18
+    },
+    "career_shift_pay_bonus": {
+     "healthcare": 50
+    }
+   },
+   "tooltip": "MDLP +18%; Healthcare shifts pay +$50.",
+   "counter_ids": [
+    "cnt_index_fund",
+    "cnt_thermos_flask"
+   ]
+  },
+  {
+   "id": "news_mkt_flash_boom",
+   "category": "market",
+   "min_act": 3,
+   "weight": 1,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "rocket_bell",
+   "headline": "EXCHANGE RINGS A NEW BELL: RECORD BOOM ACROSS CROSSTOWN",
+   "dek": "Every ticker climbs, and the traders sprint for Midtown Towers.",
+   "roz_ticker_line": "Boom week. Enjoy it. Up has a long memory for the way down.",
+   "effect": {
+    "market_bias": "boom",
+    "ticker_pct_all": 0.22,
+    "free_trade_hours": true
+   },
+   "tooltip": "All stocks +22%; buying and selling stocks costs 0 hours.",
+   "counter_ids": [
+    "cnt_index_fund"
+   ]
+  },
+  {
+   "id": "news_wx_harborline_flood",
+   "category": "weather_city",
+   "min_act": 1,
+   "weight": 2,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "flood_wave",
+   "headline": "HARBORLINE FLOODS: THE RIVER VISITS WITHOUT CALLING AHEAD",
+   "dek": "Slick streets and detours slow every commute across Crosstown.",
+   "roz_ticker_line": "Bring dry socks. The river dropped in on Harborline Lofts unannounced.",
+   "effect": {
+    "hours_delta": -1,
+    "district_extra_move_hours": {
+     "Harborline": 1
+    }
+   },
+   "tooltip": "Everyone -1 hour; moving in Harborline costs +1 hour.",
+   "counter_ids": [
+    "cnt_umbrella",
+    "cnt_rubber_boots"
+   ]
+  },
+  {
+   "id": "news_wx_heat_wave",
+   "category": "weather_city",
+   "min_act": 1,
+   "weight": 3,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "heat_sun",
+   "headline": "HEAT WAVE BAKES THE WALK-UPS; FANS SELL OUT CITYWIDE",
+   "dek": "Stuffy apartments, short tempers, and not a fan left in town.",
+   "roz_ticker_line": "Ninety-eight on Canal Street. The Bodega cat has flattened itself into a rug.",
+   "effect": {
+    "joy": -4,
+    "rest_joy_bonus": 2
+   },
+   "tooltip": "Everyone -4 Joy; Rest cards give +2 extra Joy.",
+   "counter_ids": [
+    "cnt_cooling_fan",
+    "cnt_umbrella"
+   ]
+  },
+  {
+   "id": "news_wx_transit_strike",
+   "category": "weather_city",
+   "min_act": 1,
+   "weight": 2,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "bus_stop",
+   "headline": "TRANSIT STRIKE: CROSSTOWN REDISCOVERS IT OWNS LEGS",
+   "dek": "The trains pause, the feet resume, and the coffee lines get longer.",
+   "roz_ticker_line": "Transit strike. Everyone was late, which meant nobody was.",
+   "effect": {
+    "move_hours_delta": 1,
+    "ticker_pct": {
+     "BECO": 0.08
+    }
+   },
+   "tooltip": "Moving costs +1 hour; BECO +8% from all the walking.",
+   "counter_ids": [
+    "cnt_bike_pass",
+    "cnt_rubber_boots"
+   ]
+  },
+  {
+   "id": "news_wx_southside_street_fair",
+   "category": "weather_city",
+   "min_act": 1,
+   "weight": 3,
+   "duration": 1,
+   "scope": "district:Southside",
+   "icon": "fair_banner",
+   "headline": "SOUTHSIDE STREET FAIR: DUMPLINGS AND STREET MUSIC",
+   "dek": "Canal Street closes to traffic and opens to everything else.",
+   "roz_ticker_line": "Street fair in Southside. Good music, questionable fried dough, zero parking.",
+   "effect": {
+    "joy": 3,
+    "shop_discount_district": {
+     "Southside": 0.2
+    }
+   },
+   "tooltip": "Everyone +3 Joy.",
+   "counter_ids": [
+    "cnt_umbrella",
+    "cnt_barnaby_punch_card"
+   ]
+  },
+  {
+   "id": "news_wx_rolling_blackout",
+   "category": "weather_city",
+   "min_act": 2,
+   "weight": 2,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "power_out",
+   "headline": "MIDTOWN GRID FLICKERS: THE EVENING GOES DARK",
+   "dek": "Power drops across two quadrants and takes the afternoon hours with it.",
+   "roz_ticker_line": "Lights out in Midtown for three hours. Several analysts met their coworkers.",
+   "effect": {
+    "hours_delta": -2
+   },
+   "tooltip": "Everyone -2 hours.",
+   "counter_ids": [
+    "cnt_generator",
+    "cnt_backup_power_bank"
+   ]
+  },
+  {
+   "id": "news_wx_cold_snap",
+   "category": "weather_city",
+   "min_act": 2,
+   "weight": 3,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "frost_flake",
+   "headline": "COLD SNAP RATTLES RADIATORS FROM NORTHGATE TO CANAL",
+   "dek": "Heating bills bite, and a hot bowl of soup becomes a financial strategy.",
+   "roz_ticker_line": "Cold snap. Every radiator in Southside is performing a three-act opera.",
+   "effect": {
+    "cash": -45,
+    "joy": -2
+   },
+   "tooltip": "Everyone -$45 and -2 Joy.",
+   "counter_ids": [
+    "cnt_thermos_flask",
+    "cnt_generator"
+   ]
+  },
+  {
+   "id": "news_wx_spring_downpour",
+   "category": "weather_city",
+   "min_act": 1,
+   "weight": 3,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "rain_cloud",
+   "headline": "THREE-DAY DOWNPOUR TURNS SIDEWALKS INTO OBSTACLE COURSES",
+   "dek": "Wet commutes, damp moods, and one very busy man selling umbrellas.",
+   "roz_ticker_line": "Rain all week. Barnaby Quill is selling umbrellas outside the station, and they work.",
+   "effect": {
+    "hours_delta": -1,
+    "joy": -2
+   },
+   "tooltip": "Everyone -1 hour and -2 Joy.",
+   "counter_ids": [
+    "cnt_umbrella",
+    "cnt_rubber_boots"
+   ]
+  },
+  {
+   "id": "news_wx_bridge_repaving",
+   "category": "weather_city",
+   "min_act": 2,
+   "weight": 2,
+   "duration": 2,
+   "scope": "district:Midtown",
+   "icon": "cone_orange",
+   "headline": "BRIDGE REPAVING: TWO WEEKS OF HONKING",
+   "dek": "Orange cones narrow the inner bridge, and the Trades crews get busy.",
+   "roz_ticker_line": "One lane on the bridge. Bring a podcast and a forgiving nature.",
+   "effect": {
+    "district_extra_move_hours": {
+     "Midtown": 1
+    },
+    "career_shift_pay_bonus": {
+     "trades": 40
+    }
+   },
+   "tooltip": "For 2 weeks: entering Midtown costs +1 hour; Trades shifts pay +$40.",
+   "counter_ids": [
+    "cnt_bike_pass",
+    "cnt_cooling_fan"
+   ]
+  },
+  {
+   "id": "news_wx_civic_snow_day",
+   "category": "weather_city",
+   "min_act": 3,
+   "weight": 1,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "snow_bell",
+   "headline": "SURPRISE LAKE-EFFECT SNOW HALTS THE MORNING RUSH",
+   "dek": "Crosstown shovels out, and for once nobody minds being late.",
+   "roz_ticker_line": "Six inches of snow. Crosstown called a truce until noon.",
+   "effect": {
+    "hours_delta": -2,
+    "joy": 4,
+    "shred": 1
+   },
+   "tooltip": "Everyone -2 hours and +4 Joy; shred 1 clutter card.",
+   "counter_ids": [
+    "cnt_rubber_boots",
+    "cnt_thermos_flask",
+    "cnt_generator"
+   ]
+  },
+  {
+   "id": "news_wrk_hiring_spree_trades",
+   "category": "work",
+   "min_act": 1,
+   "weight": 3,
+   "duration": 1,
+   "scope": "career:trades",
+   "icon": "wrench_gold",
+   "headline": "INFRASTRUCTURE GRANT SPARKS A TRADES HIRING SPREE",
+   "dek": "Trades Hall posts rush contracts, and every crew wants one more pair of hands.",
+   "roz_ticker_line": "Good week to own a wrench. Tanner Vance is already on his second double.",
+   "effect": {
+    "career_shift_pay_bonus": {
+     "trades": 65
+    },
+    "career_interview_bonus": {
+     "trades": 2
+    }
+   },
+   "tooltip": "Trades shifts pay +$65; Trades interview checks +2.",
+   "counter_ids": [
+    "cnt_side_gig_rolodex",
+    "cnt_union_card"
+   ]
+  },
+  {
+   "id": "news_wrk_midtown_layoffs",
+   "category": "work",
+   "min_act": 2,
+   "weight": 2,
+   "duration": 1,
+   "scope": "career:corporate",
+   "icon": "pink_slip",
+   "headline": "MIDTOWN 'RIGHT-SIZING' TRIMS CORPORATE SHIFTS",
+   "dek": "Budget freezes land on the Corporate floor, and the interview panels get pickier.",
+   "roz_ticker_line": "Midtown called it a 'synergy alignment'. Nobody got aligned with a raise.",
+   "effect": {
+    "career_shift_pay_bonus": {
+     "corporate": -50
+    },
+    "interview_dc_delta": 2
+   },
+   "tooltip": "Corporate shifts pay -$50; interview DCs +2.",
+   "counter_ids": [
+    "cnt_side_gig_rolodex",
+    "cnt_union_card"
+   ]
+  },
+  {
+   "id": "news_wrk_overtime_ban",
+   "category": "work",
+   "min_act": 1,
+   "weight": 2,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "clock_lock",
+   "headline": "LABOR BOARD ORDERS A ONE-WEEK OVERTIME BAN",
+   "dek": "Everyone goes home at five and rediscovers the sofa.",
+   "roz_ticker_line": "No overtime this week. Go home at five and remember what your sofa looks like.",
+   "effect": {
+    "max_overtime_hours": 0,
+    "joy": 3
+   },
+   "tooltip": "No overtime: hours capped at 40; everyone +3 Joy.",
+   "counter_ids": [
+    "cnt_side_gig_rolodex",
+    "cnt_backup_power_bank"
+   ]
+  },
+  {
+   "id": "news_wrk_four_day_trial",
+   "category": "work",
+   "min_act": 2,
+   "weight": 2,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "calendar_four",
+   "headline": "CROSSTOWN PILOTS A FOUR-DAY WORKWEEK",
+   "dek": "Shifts run shorter, Fridays fill with errands, and the whole city exhales.",
+   "roz_ticker_line": "Four-day trial. Half the city ran errands; the other half admired a wall.",
+   "effect": {
+    "shift_hours_delta": -1,
+    "shred": 1
+   },
+   "tooltip": "Shift cards cost 1 hour less; shred 1 clutter card.",
+   "counter_ids": [
+    "cnt_union_card",
+    "cnt_cooling_fan"
+   ]
+  },
+  {
+   "id": "news_wrk_night_school_grant",
+   "category": "work",
+   "min_act": 1,
+   "weight": 3,
+   "duration": 1,
+   "scope": "district:Northgate",
+   "icon": "grad_cap",
+   "headline": "NORTHGATE CAMPUS GOES HALF-PRICE FOR STUDY WEEK",
+   "dek": "Night classes fill up, and so do the study rooms.",
+   "roz_ticker_line": "Tuition's half off at Northgate. The vending machine still won't give change.",
+   "effect": {
+    "tuition_discount": 0.5,
+    "study_cred_bonus": 2
+   },
+   "tooltip": "Northgate tuition 50% off; Study cards give +2 extra Credentials.",
+   "counter_ids": [
+    "cnt_thermos_flask",
+    "cnt_backup_power_bank"
+   ]
+  },
+  {
+   "id": "news_wrk_hospitality_festival",
+   "category": "work",
+   "min_act": 1,
+   "weight": 3,
+   "duration": 1,
+   "scope": "career:hospitality",
+   "icon": "chef_hat",
+   "headline": "HARBORLINE FOOD FESTIVAL PACKS EVERY DINING ROOM",
+   "dek": "Every kitchen is slammed, and the whole street smells wonderful.",
+   "roz_ticker_line": "Every kitchen in Harborline is slammed. The line cooks are heroes with burnt thumbs.",
+   "effect": {
+    "career_shift_pay_bonus": {
+     "hospitality": 55
+    },
+    "joy": 2
+   },
+   "tooltip": "Hospitality shifts pay +$55; everyone +2 Joy.",
+   "counter_ids": [
+    "cnt_thermos_flask",
+    "cnt_side_gig_rolodex"
+   ]
+  },
+  {
+   "id": "news_wrk_creator_algorithm_shift",
+   "category": "work",
+   "min_act": 2,
+   "weight": 2,
+   "duration": 1,
+   "scope": "career:creator",
+   "icon": "ring_light",
+   "headline": "ALGORITHM TWEAK SHAKES UP CREATOR PAYOUTS",
+   "dek": "Views get easier to earn, and sponsor checks get smaller.",
+   "roz_ticker_line": "The algorithm changed its mind again. Eleven seconds of a dropped cake is now art.",
+   "effect": {
+    "career_shift_pay_bonus": {
+     "creator": -30
+    },
+    "career_clout_bonus": {
+     "creator": 4
+    }
+   },
+   "tooltip": "Creator shifts pay -$30 and earn +4 Clout.",
+   "counter_ids": [
+    "cnt_pr_coffee_tab",
+    "cnt_backup_power_bank"
+   ]
+  },
+  {
+   "id": "news_wrk_clinic_overdrive",
+   "category": "work",
+   "min_act": 2,
+   "weight": 2,
+   "duration": 1,
+   "scope": "career:healthcare",
+   "icon": "clinic_plus",
+   "headline": "SNIFFLES PUT THE CLINIC ON DOUBLE CALL",
+   "dek": "The flu wave is back, the nurses are magnificent, and overtime is getting heavy.",
+   "roz_ticker_line": "Flu's back. It started with the supervisor who 'never gets sick'.",
+   "effect": {
+    "career_shift_pay_bonus": {
+     "healthcare": 70
+    },
+    "extra_ot_burnout": 1
+   },
+   "tooltip": "Healthcare shifts pay +$70; overtime adds +1 extra Burnout.",
+   "counter_ids": [
+    "cnt_thermos_flask",
+    "cnt_union_card"
+   ]
+  },
+  {
+   "id": "news_wrk_startup_grant_week",
+   "category": "work",
+   "min_act": 3,
+   "weight": 1,
+   "duration": 1,
+   "scope": "career:entrepreneur",
+   "icon": "briefcase_star",
+   "headline": "SMALL-BUSINESS GRANT WEEK REWARDS CROSSTOWN HUSTLERS",
+   "dek": "Grant forms everywhere. Even the resellers at Pawn & Refurb ironed a shirt.",
+   "roz_ticker_line": "Grant week for small shops. Southside resellers ironed a shirt.",
+   "effect": {
+    "career_shift_pay_bonus": {
+     "entrepreneur": 50
+    },
+    "hustle_cash_bonus": 75
+   },
+   "tooltip": "Entrepreneur shifts pay +$50; Hustle cards pay +$75.",
+   "counter_ids": [
+    "cnt_side_gig_rolodex",
+    "cnt_pr_coffee_tab"
+   ]
+  },
+  {
+   "id": "news_gos_sloane_profile",
+   "category": "gossip",
+   "min_act": 1,
+   "weight": 2,
+   "duration": 1,
+   "scope": "rival:Sloane Mercer",
+   "icon": "gossip_star",
+   "headline": "HERALD PROFILE: SLOANE MERCER, 'ONE TO WATCH' IN MIDTOWN",
+   "dek": "A glossy feature puts Sloane on the front page, and a spring in her step.",
+   "roz_ticker_line": "Sloane made the front page. She would like it minuted.",
+   "effect": {
+    "rival_clout_delta": {
+     "Sloane Mercer": 5
+    },
+    "player_network_clout_bonus": 2
+   },
+   "tooltip": "Sloane Mercer +5 Clout; your Network cards give +2 extra Clout.",
+   "counter_ids": [
+    "cnt_pr_coffee_tab"
+   ]
+  },
+  {
+   "id": "news_gos_tanner_softball",
+   "category": "gossip",
+   "min_act": 1,
+   "weight": 3,
+   "duration": 1,
+   "scope": "rival:Tanner Vance",
+   "icon": "softball_cap",
+   "headline": "ELECTRICIAN CAUGHT CHEERING AT A 4 PM SOFTBALL GAME",
+   "dek": "Tanner Vance left early for his daughter's game, and the whole city smiled.",
+   "roz_ticker_line": "Tanner left at four for softball. He looked embarrassed, and very happy.",
+   "effect": {
+    "rival_clout_delta": {
+     "Tanner Vance": -2
+    },
+    "rival_ot_delta": {
+     "Tanner Vance": -2
+    },
+    "joy": 2
+   },
+   "tooltip": "Tanner Vance -2 Clout and works 2 fewer overtime hours; everyone +2 Joy.",
+   "counter_ids": [
+    "cnt_pr_coffee_tab",
+    "cnt_union_card"
+   ]
+  },
+  {
+   "id": "news_gos_devon_boat_rumor",
+   "category": "gossip",
+   "min_act": 2,
+   "weight": 2,
+   "duration": 1,
+   "scope": "rival:Devon Cho",
+   "icon": "sailboat_slip",
+   "headline": "SPECULATOR SPOTTED NAMING A SAILBOAT BEFORE THE BELL",
+   "dek": "Devon Cho's loud stock tip nudges CLBX, and his own reputation with it.",
+   "roz_ticker_line": "Devon Cho was at the marina again, looking at a sailboat like it was a person.",
+   "effect": {
+    "rival_clout_delta": {
+     "Devon Cho": 3
+    },
+    "ticker_pct": {
+     "CLBX": 0.1
+    }
+   },
+   "tooltip": "Devon Cho +3 Clout; CLBX +10%.",
+   "counter_ids": [
+    "cnt_pr_coffee_tab",
+    "cnt_index_fund"
+   ]
+  },
+  {
+   "id": "news_gos_clock_tower_anniversary",
+   "category": "gossip",
+   "min_act": 1,
+   "weight": 2,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "clock_tower",
+   "headline": "CLOCK TOWER TURNS 100: CAKE AT CROSSTOWN STATION",
+   "dek": "Crosstown Station hangs bunting on the platforms and hands out cake at noon.",
+   "roz_ticker_line": "A hundred years of telling us we're five minutes late. Happy birthday, Clock Tower.",
+   "effect": {
+    "crosstown_station_free": true,
+    "joy": 3
+   },
+   "tooltip": "Everyone +3 Joy.",
+   "counter_ids": [
+    "cnt_bike_pass",
+    "cnt_barnaby_punch_card"
+   ]
+  },
+  {
+   "id": "news_gos_barnaby_flash_sale",
+   "category": "gossip",
+   "min_act": 1,
+   "weight": 2,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "better_hat",
+   "headline": "MAN IN A BETTER HAT SEEN OPENING SUITCASE NEAR STATION",
+   "dek": "Word puts Barnaby Quill, Purveyor, near the station; every certificate is hand-written.",
+   "roz_ticker_line": "Word puts Barnaby Quill near the station. Hold onto your wallet, or don't.",
+   "effect": {
+    "salesman_discount": 0.25,
+    "salesman_guaranteed_visit": true
+   },
+   "tooltip": "No effect this week: Barnaby Quill keeps his usual schedule and prices.",
+   "counter_ids": [
+    "cnt_barnaby_punch_card"
+   ]
+  },
+  {
+   "id": "news_gos_calendar_jigsaw_craze",
+   "category": "gossip",
+   "min_act": 1,
+   "weight": 3,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "jigsaw_tile",
+   "headline": "BREAKROOM CRAZE: 'CALENDAR JIGSAW' EATS THE LUNCH HOUR",
+   "dek": "Half of Midtown is fitting colored blocks into a calendar, and nobody is sorry.",
+   "roz_ticker_line": "Everyone in Midtown is playing Calendar Jigsaw. Productivity is down; spirits are oddly high.",
+   "effect": {
+    "hours_delta": -1,
+    "joy": 3
+   },
+   "tooltip": "Everyone -1 hour and +3 Joy.",
+   "counter_ids": [
+    "cnt_cooling_fan",
+    "cnt_backup_power_bank"
+   ]
+  },
+  {
+   "id": "news_gos_bodega_cat_mayor",
+   "category": "gossip",
+   "min_act": 2,
+   "weight": 2,
+   "duration": 1,
+   "scope": "district:Southside",
+   "icon": "cat_crown",
+   "headline": "BODEGA CAT VOTED HONORARY MAYOR OF SOUTHSIDE",
+   "dek": "The cat accepted the sash by sleeping on it.",
+   "roz_ticker_line": "Southside elected an orange cat. It already out-polls the Exchange.",
+   "effect": {
+    "free_bodega_cat": true,
+    "joy": 2
+   },
+   "tooltip": "Everyone +2 Joy.",
+   "counter_ids": [
+    "cnt_barnaby_punch_card"
+   ]
+  },
+  {
+   "id": "news_gos_reply_all_saga",
+   "category": "gossip",
+   "min_act": 2,
+   "weight": 2,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "envelope_boom",
+   "headline": "'REPLY ALL' THREAD REACHES 412 CITIZENS",
+   "dek": "A missing yogurt swallows Tuesday afternoon.",
+   "roz_ticker_line": "Somebody hit Reply All about a missing yogurt. HR has ordered more tissues.",
+   "effect": {
+    "clout": -2
+   },
+   "tooltip": "Everyone -2 Clout (a PR or Union counter cancels it).",
+   "counter_ids": [
+    "cnt_pr_coffee_tab",
+    "cnt_union_card"
+   ]
+  },
+  {
+   "id": "news_gos_midnight_markdown",
+   "category": "gossip",
+   "min_act": 3,
+   "weight": 1,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "tag_moon",
+   "headline": "MIDNIGHT MARKDOWN FLYER SENDS CROSSTOWN WINDOW-SHOPPING",
+   "dek": "A corner-post flyer promised late-night deals, though every shop kept its usual shelf and prices.",
+   "roz_ticker_line": "Midnight Markdown flyers turned out to be rumor. Regular prices held all over Crosstown.",
+   "effect": {
+    "shop_specials": 4,
+    "shop_discount": 0.25
+   },
+   "tooltip": "No effect this week: shop stock and prices stay as usual.",
+   "counter_ids": [
+    "cnt_barnaby_punch_card"
+   ]
+  },
+  {
+   "id": "news_jackpot_fever",
+   "category": "gossip",
+   "min_act": 1,
+   "weight": 2,
+   "duration": 1,
+   "scope": "everyone",
+   "icon": "dividend_coin",
+   "headline": "JACKPOT FEVER: CROSSTOWN DOUBLES MONDAY'S DRAW",
+   "dek": "Ticket lines wrap around the Corner Bodega as the civic drum locks in a guaranteed Special Draw.",
+   "roz_ticker_line": "Jackpot Fever hit the avenue. Monday's Crosstown Weekly Draw is a guaranteed DOUBLE Special Draw.",
+   "tooltip": "Forces a DOUBLE Special Draw (2x payout) on the Crosstown Weekly Draw this week.",
+   "counter_ids": [],
+   "effect": {
+    "lottery_special_draw": true
+   }
+  }
+ ],
+ "counters": [
+  {
+   "id": "cnt_umbrella",
+   "name": "Sturdy Crosstown Umbrella",
+   "shop": "Corner Bodega",
+   "kind": "counter_gear",
+   "retail": 85,
+   "bargain": 45,
+   "buy_tier": 1,
+   "counters_headlines": [
+    "news_wx_harborline_flood",
+    "news_wx_spring_downpour",
+    "news_wx_heat_wave"
+   ],
+   "blunt_or_flip": "Cancels the -1h and -2 Joy penalties from Flood and Downpour; provides shade (+2 Joy) during Heat Wave.",
+   "joke": "Tested in Harborline sideways rain; doubles as a polite personal-space boundary.",
+   "saved_paper_line": "Local {role} unbothered by flood, owns sturdy umbrella; commuters quietly envious."
+  },
+  {
+   "id": "cnt_bike_pass",
+   "name": "Crosstown Bike Pass",
+   "shop": "Auto & Tech",
+   "kind": "counter_gear",
+   "retail": 140,
+   "bargain": 75,
+   "buy_tier": 1,
+   "counters_headlines": [
+    "news_wx_transit_strike",
+    "news_wx_bridge_repaving",
+    "news_gos_clock_tower_anniversary"
+   ],
+   "blunt_or_flip": "Ignores the +1h move penalty from Transit Strike and Bridge Repaving; grants +1 bonus hour during Clock Tower Anniversary.",
+   "joke": "Two wheels, zero bus schedules, and calves that could crack walnuts.",
+   "saved_paper_line": "Local {role} breezes past transit strike on Bike Pass, arrives early enough to gloat."
+  },
+  {
+   "id": "cnt_index_fund",
+   "name": "XTWN Auto-Invest Card",
+   "shop": "The Boardwalk",
+   "kind": "counter_gear",
+   "retail": 240,
+   "bargain": 130,
+   "buy_tier": 2,
+   "counters_headlines": [
+    "news_mkt_bull_run",
+    "news_mkt_exchange_stumble",
+    "news_mkt_dividend_day",
+    "news_mkt_flash_boom"
+   ],
+   "blunt_or_flip": "Flips Bull Run / Flash Boom (+$90 bonus dividend), halves Crash Joy loss, and adds +$50 on Dividend Day.",
+   "joke": "You never check the chart; the chart checks on you.",
+   "saved_paper_line": "Local {role} rides Exchange swing via XTWN Auto-Invest, refuses to explain it at lunch."
+  },
+  {
+   "id": "cnt_generator",
+   "name": "Compact Balcony Generator",
+   "shop": "Pawn & Refurb",
+   "kind": "counter_gear",
+   "retail": 260,
+   "bargain": 140,
+   "buy_tier": 2,
+   "counters_headlines": [
+    "news_wx_rolling_blackout",
+    "news_wx_cold_snap",
+    "news_wx_civic_snow_day"
+   ],
+   "blunt_or_flip": "Cancels the -2h penalty during Rolling Blackout and Snow Day; waives the -$45 Cold Snap heating bump.",
+   "joke": "Slightly louder than a lawnmower, infinitely warmer than an apology from the utility company.",
+   "saved_paper_line": "Local {role} works straight through blackout on balcony generator; neighbors ask to charge phones."
+  },
+  {
+   "id": "cnt_rubber_boots",
+   "name": "Yellow Harborline Rain Boots",
+   "shop": "Corner Bodega",
+   "kind": "counter_gear",
+   "retail": 70,
+   "bargain": 35,
+   "buy_tier": 1,
+   "counters_headlines": [
+    "news_wx_harborline_flood",
+    "news_wx_spring_downpour",
+    "news_wx_civic_snow_day"
+   ],
+   "blunt_or_flip": "Cancels Harborline flood extra move cost, halves Downpour Joy loss, and keeps dry feet (+1 Joy) on Snow Day.",
+   "joke": "Squeaks on Midtown marble; heroic in Southside puddles.",
+   "saved_paper_line": "Local {role} splashes cleanly across flooded Canal Street in bright yellow boots."
+  },
+  {
+   "id": "cnt_cooling_fan",
+   "name": "Oscillating Desk Fan",
+   "shop": "Pawn & Refurb",
+   "kind": "counter_gear",
+   "retail": 95,
+   "bargain": 50,
+   "buy_tier": 1,
+   "counters_headlines": [
+    "news_wx_heat_wave",
+    "news_gos_calendar_jigsaw_craze",
+    "news_wrk_four_day_trial"
+   ],
+   "blunt_or_flip": "Cancels the -4 Joy Heat Wave hit (flips to +1 Joy) and keeps focus sharp during Calendar Jigsaw Craze (cancels -1h).",
+   "joke": "Three speeds: breeze, gale, and 'loose paper everywhere'.",
+   "saved_paper_line": "Local {role} stays breezy through Crosstown heat wave thanks to three-speed desk fan."
+  },
+  {
+   "id": "cnt_thermos_flask",
+   "name": "Insulated Soup & Coffee Flask",
+   "shop": "Corner Bodega",
+   "kind": "counter_gear",
+   "retail": 75,
+   "bargain": 40,
+   "buy_tier": 1,
+   "counters_headlines": [
+    "news_wx_cold_snap",
+    "news_wrk_clinic_overdrive",
+    "news_wrk_night_school_grant"
+   ],
+   "blunt_or_flip": "Cancels Cold Snap -2 Joy and Clinic Overdrive extra Burnout; grants +1 bonus Cred during Night School Grant.",
+   "joke": "Still hot at 4 p.m. Nobody remembers what you poured in at 7 a.m., and it's always good.",
+   "saved_paper_line": "Local {role} shrugs off cold snap and clinic rush with bottomless insulated flask."
+  },
+  {
+   "id": "cnt_backup_power_bank",
+   "name": "Brick-Sized Power Bank",
+   "shop": "Auto & Tech",
+   "kind": "counter_gear",
+   "retail": 120,
+   "bargain": 60,
+   "buy_tier": 1,
+   "counters_headlines": [
+    "news_wx_rolling_blackout",
+    "news_mkt_cloudbox_outage",
+    "news_gos_calendar_jigsaw_craze"
+   ],
+   "blunt_or_flip": "Blunts Rolling Blackout (-1h instead of -2h), adds +$40 freelance bonus during CloudBox Outage, and cancels Calendar Jigsaw -1h.",
+   "joke": "Weighs as much as a toaster; can jump-start a scooter in a pinch.",
+   "saved_paper_line": "Local {role} stays online through CloudBox hiccup with brick-sized power bank."
+  },
+  {
+   "id": "cnt_side_gig_rolodex",
+   "name": "Laminated Side-Gig Contact List",
+   "shop": "Pawn & Refurb",
+   "kind": "counter_gear",
+   "retail": 160,
+   "bargain": 85,
+   "buy_tier": 2,
+   "counters_headlines": [
+    "news_wrk_midtown_layoffs",
+    "news_wrk_overtime_ban",
+    "news_wrk_startup_grant_week"
+   ],
+   "blunt_or_flip": "Cancels Corporate Layoffs -$50 dip, lets you earn +$60 off-clock during Overtime Ban, and adds +$40 during Startup Grant.",
+   "joke": "Twelve phone numbers, three uncles with trucks, and one guy who always needs a website.",
+   "saved_paper_line": "Local {role} pivots effortlessly past Midtown slowdown using laminated contact list."
+  },
+  {
+   "id": "cnt_union_card",
+   "name": "Trades Hall Solidarity Card",
+   "shop": "The Boardwalk",
+   "kind": "counter_gear",
+   "retail": 150,
+   "bargain": 80,
+   "buy_tier": 2,
+   "counters_headlines": [
+    "news_wrk_midtown_layoffs",
+    "news_mkt_rent_assessment",
+    "news_gos_reply_all_saga"
+   ],
+   "blunt_or_flip": "Cancels Layoffs Interview DC +2, waives $40 Rent Assessment surcharge, and cancels Reply-All -2 Clout.",
+   "joke": "Opens doors at Trades Hall and ends 4:59 p.m. meetings in one sentence.",
+   "saved_paper_line": "Local {role} cites Trades Hall card, walks out of Reply-All mediation at 5:00 sharp."
+  },
+  {
+   "id": "cnt_pr_coffee_tab",
+   "name": "Prepaid QuickCup Coffee Tab",
+   "shop": "The Boardwalk",
+   "kind": "counter_gear",
+   "retail": 130,
+   "bargain": 70,
+   "buy_tier": 2,
+   "counters_headlines": [
+    "news_gos_sloane_profile",
+    "news_gos_reply_all_saga",
+    "news_gos_devon_boat_rumor"
+   ],
+   "blunt_or_flip": "Cancels Reply-All -2 Clout and flips rival Gossip headlines into +2 Clout for you ('spotted buying rounds at QuickCup').",
+   "joke": "Buying the barista's favorite people a latte is cheaper than a PR firm.",
+   "saved_paper_line": "Local {role} steals Midtown buzz from rivals by picking up the morning QuickCup tab."
+  },
+  {
+   "id": "cnt_barnaby_punch_card",
+   "name": "Barnaby's Preferred-Customer Card",
+   "shop": "Auto & Tech",
+   "kind": "counter_gear",
+   "retail": 110,
+   "bargain": 55,
+   "buy_tier": 2,
+   "counters_headlines": [
+    "news_gos_barnaby_flash_sale",
+    "news_gos_midnight_markdown",
+    "news_wx_southside_street_fair"
+   ],
+   "blunt_or_flip": "Adds an extra 15% off during Barnaby's Sale, Midnight Markdown, and Street Fair, with 0% bargain fizzle on those weeks.",
+   "joke": "Signed in fountain pen by Barnaby Quill himself, which makes it almost official.",
+   "saved_paper_line": "Local {role} flashes Barnaby's Preferred Card at Midnight Markdown; Purveyor tips better hat."
+  }
+ ]
 }
