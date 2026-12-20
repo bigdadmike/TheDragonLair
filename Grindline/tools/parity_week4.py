@@ -46,6 +46,8 @@ def run(seed=1, weeks=4, diff="thick", path="corporate", no_news=False, legacy=F
     import grindline_heart as gh, grindline_shop as gs, grindline_deck as gd
     gp.HEART = gh.Heart(gh.load(os.path.join(HERE, "grindline_heart.json")), seed, diff, say=quiet, ask=lambda *a: "", auto=True)
     _use062 = not (legacy or legacy_061)
+    import grindline_board as _gb075
+    _gb075.set_board(_gb075.Board() if not _use062 else _gb075.load(HERE))   # 0.7.5: legacy rules keep the classic 28-square road
     gp.SHOP = gs.Shop(json.load(open(os.path.join(HERE, "grindline_shop.json"), encoding="utf-8")), seed, say=quiet, ask=lambda *a: "", auto=True, use_062=_use062)
     gp.TUNE.clear()
     gp.DECK = gd.Deck(json.load(open(os.path.join(HERE, "grindline_deck.json"), encoding="utf-8")), data, seed, say=quiet, ask=lambda *a: "", auto=True, use_062=_use062)

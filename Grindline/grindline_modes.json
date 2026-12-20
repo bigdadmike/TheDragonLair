@@ -10,9 +10,9 @@
    "act_len": 9,
    "blurb": "36 weeks in four acts. The full climb from intern to the corner office.",
    "sys_mode": "extended",
-   "bankdiv": 180,
-   "singularity_nw": 35000,
-   "corner_office_max_week": 35,
+   "bankdiv": 240,
+   "singularity_nw": 42000,
+   "corner_office_max_week": 33,
    "tier_open_week": {
     "5": 19,
     "6": 28
@@ -26,9 +26,9 @@
    "act_len": 12,
    "blurb": "48 weeks. More time to build a life, more time for Crosstown to throw things at you.",
    "sys_mode": "extended",
-   "bankdiv": 230,
-   "singularity_nw": 46000,
-   "corner_office_max_week": 47,
+   "bankdiv": 320,
+   "singularity_nw": 58000,
+   "corner_office_max_week": 44,
    "tier_open_week": {
     "5": 25,
     "6": 37
@@ -39,16 +39,19 @@
    "label": "Endless Crosstown",
    "short": "no end",
    "weeks": 0,
-   "act_len": 6,
+   "act_len": 9,
    "blurb": "No final week. Wins become milestones and a running score keeps count. Prices creep up each year.",
    "sys_mode": "endless",
-   "bankdiv": 130,
-   "singularity_nw": 19500,
+   "bankdiv": 240,
+   "singularity_nw": 42000,
    "corner_office_max_week": 9999,
    "tier_open_week": {
-    "5": 13,
-    "6": 19
-   }
+    "5": 19,
+    "6": 28
+   },
+   "retire_min_week": 18,
+   "retire_offer": "every act end from week 18 (Clock GEM-178): keep playing, or retire and print the final Herald",
+   "year_len": 36
   },
   {
    "id": "classic_24",
@@ -66,5 +69,7 @@
     "6": 19
    }
   }
- ]
+ ],
+ "_note_075": "0.7.5: pacing for the 40-square board from Clock's GEM-178 ruling (about 3.15 laps in 36 weeks, 4.2 in 48): Corner Office before week 30 (36w) / 40 (48w); Bankroll $180 a point (36w, Endless) / $240 (48w); Endless runs 9-week acts with tiers 5 and 6 opening weeks 19 and 28. Classic 24 kept as 0.7.4 had it.",
+ "_note_077": "0.7.7 (GEM-202): Clock's GEM-182 pacing: Bankroll $240 a point on 36w and Endless, $320 on 48w; Market Singularity $42,000 (36w, Endless; fixes Endless's old $19,500) and $58,000 (48w); Corner Office open to week 33 (36w) / 44 (48w). Classic 24 kept."
 }

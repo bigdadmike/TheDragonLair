@@ -7,11 +7,18 @@ the wandering salesman. Every player uses it; the human gets screens, the rivals
 """
 import copy
 import random
+import grindline_board as _GB  # 0.7.5 board: size and road order come from grindline_squares.json
 import sys
 
 
 def _gp():
     return sys.modules.get("grindline_play")
+
+
+def _g076():
+    """0.7.6 rules layer (grindline076.Game076) or None (legacy rules, tests that build a bare Deck)."""
+    gp = _gp()
+    return getattr(gp, "G076", None) if gp else None
 
 
 def _set_menu(menu):
@@ -177,7 +184,7 @@ class Deck:
         self.week = week
         if self.vance_week != week:
             self.vance_week = week
-            self.vance = (self.vance + self.rng.randint(1, 6)) % 28
+            self.vance = _GB.BOARD.step(self.vance, self.rng.randint(1, 6))
         for p in self.players:
             s = self.S(p)
             s["played"] = []
@@ -269,8 +276,14 @@ class Deck:
             self._offer(p, opts, f"ACT-END PACK (end of Act {self.act(wk)})")
         elif kind == "promo":
             mine = [c for c in self.paths if c.get("path") == p.path_id]
-            if mine:
-                opts = [copy.deepcopy(c) for c in self.rng.sample(mine, min(3, len(mine)))]
+            g = _g076()
+            roles = []
+            if g is not None and g.roles is not None:          # 0.7.6: unlocked role cards first (Clock GEM-58)
+                own = set(g.roles.owned_ids(p))
+                roles = [g.roles.engine_card(c) for c in g.roles.unlocked(p, week) if c["id"] not in own][-3:]
+            if mine or roles:
+                fill = [copy.deepcopy(c) for c in self.rng.sample(mine, min(3, len(mine)))] if mine else []
+                opts = (list(reversed(roles)) + fill)[:3]
                 self._offer(p, opts, "PROMOTION PACK")
 
     def promo(self, p):
@@ -413,6 +426,9 @@ class Deck:
         pay = int(pay * c.get("pay_mult", 1.0) * s["pay_mult"]) + c.get("cash", 0)
         if c.get("id") == "st_standard":
             pay += s["std_bonus"]
+        g = _g076()
+        if g is not None:
+            pay += g.shift_bonus(p, pay)            # 0.7.6 role card; 0.7.7 rival pay by difficulty
         return pay
 
     def study_mod(self, card, c_h, tuition):
@@ -508,6 +524,9 @@ class Deck:
         s = self.S(p)
         typ = card.get("type", act)
         bh, cap = 0, False
+        g = _g076()
+        if g is not None and act not in ("aim", "clutter"):
+            g.after_play(p, act, card, ctx)         # 0.7.6: Experience and role-card extras
         if act in ("aim", "clutter"):
             return 0, False
         c = self.eff(p, card)
@@ -776,6 +795,9 @@ class Deck:
         if not others:
             return None
         if not self.show(p):
+            g = _g076()
+            if g is not None:
+                return max(others, key=lambda q: self._score(q) * g.target_weight(p, q))   # 0.7.6: grudges
             return max(others, key=self._score)
         for i, q in enumerate(others, 1):
             note = "  (the leader: aiming at them costs no hours)" if q is overall_lead and aimed else ""
@@ -834,7 +856,11 @@ class Deck:
         c = aimed[0]
         p.hand.remove(c)
         p.discard.append(c)
-        target = max(others, key=self._score)
+        g = _g076()
+        if g is not None:
+            target = max(others, key=lambda q: self._score(q) * g.target_weight(p, q))   # 0.7.6: grudges
+        else:
+            target = max(others, key=self._score)
         gp = _gp()
         if gp and hasattr(gp, "record_event"):
             who = gp._short_seat_name(p)
@@ -912,6 +938,8 @@ class Deck:
                     "target": src.name, "caption": f"{gp._short_seat_name(t)} played {k['name']} ({who}).",
                 })
             kind = k.get("counter")
+            if k.get("role_counter"):                     # 0.7.6 role Reaction card: block it and gain Clout
+                t.standing = max(0, min(30, t.standing + int((k.get("role_effect") or {}).get("clout", 0))))
             tn = "You" if self.human(t) else t.name.split()[0]
             vk = {"cancel": "i_not_today", "immune": "i_ooo", "cancel_punish": "i_hr", "reverse": "i_bounce"}.get(kind)
             said = fix_you(self.vl("aimed", vk, **{"from": who, "to": tn})) if vk else ""
@@ -960,6 +988,9 @@ class Deck:
         self._resolve(src, t, card)
 
     def _resolve(self, src, t, card):
+        g = _g076()
+        if g is not None and card.get("aim") in ("steal", "sabotage"):
+            g.on_hit(src, t, card.get("name", "that card"))   # 0.7.6: the target takes a grudge (Clock GEM-185)
         who, whom = self.nm(src), ("you" if self.human(t) else t.name.split()[0])
         st, pay, sab = card.get("steal", {}), card.get("pay", {}), card.get("sabotage", {})
         others = self._alive_others(src)
@@ -1044,7 +1075,7 @@ class Deck:
 
     # ---------- movement and Vance ----------
     def _dist(self, a, b):
-        return min((a - b) % 28, (b - a) % 28)
+        return _GB.BOARD.dist(a, b)
 
     def move(self, p, newpos, spin, ctx):
         """Before the engine resolves the space: movement cards. Returns the position to resolve."""
@@ -1090,11 +1121,11 @@ class Deck:
         pos = newpos
         gp = _gp()
         if m.get("to") == "next_payday":
-            pos = min(PAYDAYS, key=lambda x: (x - p.pos) % 28)
+            pos = min(PAYDAYS, key=lambda x: _GB.BOARD.ahead(p.pos, x))
         elif m.get("to") == "salesman":
             pos = self.vance
         elif m.get("to") == "any":
-            pos = self._choose_space(p, list(range(28)), board, default=(PAYDAYS[0] if p.cash < 800 else self.vance))
+            pos = self._choose_space(p, list(_GB.BOARD.ids), board, default=(PAYDAYS[0] if p.cash < 800 else self.vance))
         elif m.get("to") == "any_in_district":
             dist = board[p.pos]["district"]
             opts = [b["idx"] for b in board if b["district"] == dist and b["kind"] != "sticky_trap"]
@@ -1103,11 +1134,11 @@ class Deck:
             pos = p.pos
             self.S(p)["stay_in"] = self.week
         elif m.get("choose"):
-            opts = [(p.pos + k) % 28 for k in m["choose"]]
+            opts = [_GB.BOARD.step(p.pos, k) for k in m["choose"]]
             pos = self._choose_space(p, opts, board, default=next((x for x in opts if board[x]["kind"] != "sticky_trap"), opts[0]))
         elif m.get("shortcut_reach"):
             for k in range(0, m["shortcut_reach"] + 1):
-                q = (newpos + k) % 28
+                q = _GB.BOARD.step(newpos, k)
                 if board[q].get("shortcut_to") is not None:
                     pos = board[q]["shortcut_to"]
                     break
@@ -1120,7 +1151,7 @@ class Deck:
                     self.ticker.append(f"{who} tried {c['name']} on {whom}. Out of Office.")
                 elif m.get("rival_back"):
                     t_old = t.pos
-                    t.pos = (t.pos - m["rival_back"]) % 28
+                    t.pos = _GB.BOARD.step(t.pos, -m["rival_back"])
                     self.ticker.append(f"{who} told {whom} it was 'the next stop'. It wasn't.")
                     if gp and hasattr(gp, "record_event"):
                         gp.record_event(t, {
@@ -1144,6 +1175,8 @@ class Deck:
                 elif m.get("plant_trap"):
                     t.add_clutter("chores")
                     self.ticker.append(f"{who} reported a pothole on {'your' if whom == 'you' else whom + chr(39) + 's'} route. Civic duty.")
+                if ts["ooo"] != self.week and _g076() is not None:
+                    _g076().on_hit(p, t, c.get("name", "that card"), kind="move")   # 0.7.6: grudges
         if c in p.hand:
             p.hand.remove(c)
             p.discard.append(c)
@@ -1517,7 +1550,7 @@ class Deck:
 
     def hud(self, p, data):
         board = data["board_spaces"]
-        d = (self.vance - p.pos) % 28
-        where = "here" if d == 0 else (f"{d} space{'s' if d > 1 else ''} ahead" if d <= 14 else f"{28 - d} behind")
+        d = _GB.BOARD.ahead(p.pos, self.vance)
+        where = "here" if d == 0 else (f"{d} space{'s' if d > 1 else ''} ahead" if d <= _GB.BOARD.size // 2 else f"{_GB.BOARD.size - d} behind")
         return f" CITY    You: {board[p.pos]['name']}.  {self.sname}: {board[self.vance]['name']} ({where})."
 

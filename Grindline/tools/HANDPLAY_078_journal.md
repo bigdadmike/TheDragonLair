@@ -1,0 +1,31 @@
+# 0.7.8 hand-play: Story, standard 36, seed 208, Creator & Media, Night Market on
+- FOUND: text game with no --mode plays the old 24-week season, while 3D defaults to 36. -> make the text game default to the 3D default.
+- FOUND (meh): "You bumps Sloane 5 squares" (grammar, You seat).
+- GREAT: Clout 20 unlocked the dream's first step mid-week and it appeared in the hand list straight away.
+- GREAT: Barnaby's free tip -> Sunday ticker "a note under your door... XTWN to $132..." works.
+- OK: Pawn & Refurb counter shop offered only a desk fan in a rain week (no umbrella), fine but odd.
+- BAD: Haggle let me spend the visit's haggle on the Storage Unit, which needs Tier 2, so I couldn't buy it anyway. -> haggle only on items you can buy.
+- BAD again (wk6): pressed Enter after a square choice; it fell through to 'Play which?' and ended the whole week with 32 hours unplayed. -> 0.7.8: empty Enter asks to confirm when hours and playable cards are left.
+- GREAT: bottom-up card numbers (play the highest number first) keep the list stable; a hint in the text game would help.
+- GREAT: Apology Flowers + Roz "Sloane bought a coffee and forgave You. Mostly." The grudge loop reads well.
+- OK: Act 1 end line "You've paid rent six times" is from the 24-week season; in 36 weeks Act 1 is 9 weeks. -> Quill/data, small.
+- OK: bots race Polymath hard in Act 1 (Devon 3/4 tracks by week 9), but the 99% cap holds them.
+- BAD (wk12, my own extra Enter): a stray Enter at "Play which?" ended week 12 with every card unplayed. Third time. Fixing in 0.7.8.
+- BAD (wk13): Roz says "Week 13: Act Three, and the Tier 5 doors swing open" while the header says Act 2 and the pack says end of Act 2. The line is from the 24-week season. -> make it follow the real act and Tier 5 week.
+- GREAT: "The Dream or the Rent" choice finished Rehearsals; Story sabbatical took Sloane out for a week with no fee.
+- OK: role unlock label said 'Tier 5 (Week 13+)'; Tier 5 opens week 19 in 36 weeks. Dropped the week from the label (5 role decks).
+- OK: property repair line read "Quick carpenter fix: --$55" (double minus). Fixed.
+- OK (wk19): the desk fan saved me from Calendar Jigsaw, but the Herald's saved line talks about a heat wave. The counter line should match the headline it counters. -> Quill.
+- GREAT (wk19): finished the dream (The Boardwalk Gig): "Eighty people. Two sang along. One of them was a gull." Lovely line.
+- OK: the dream's finish is one line mid-week and nothing on Sunday. It's the heart of the season; it deserves Roz on the Ticker and the people reacting. -> Quill card.
+- FOUND: "Tier 6 (Week 19+)" label too; dropped the week.
+- SEASON END (Story 36w): Tanner won Early Retirement in WEEK 20 of 36. I had $8.8k (Loft $10.5k + $2k needed), Tier 5, dream done. Bots: Tanner/Devon Four Meters 99%, Sloane Polymath 98% capped. Confirms Clock's GEM-207: the season ends far too early, and Early Retirement is the bots' road. (My own last week was lost to a stray Enter, old code.)
+- GREAT: the finale. "THE LIFE" (Sam saves a seat, Robin drew your office, Ruth leaves food) and the week-by-week story of my choices. This is the heart Michael asks for.
+- MEH: Story is supposed to be the gentle mode, yet a bot ends it at week 20 before Tier 6 even opens (week 28). Story could hold bot wins until a floor week, or Story bots could aim lower. -> Clock GEM-207 item 1.
+# Master, 36 weeks (text default now), seed 209, Trades & Logistics, weeks 1-3 on the 0.7.8 code
+- GREAT: the Enter guard: "You still have 38 hours and 8 cards to play. Type e to end the week, or a number." No more lost weeks.
+- GREAT: Master bites from week 1: $695 to start (the -$200), groceries take a chunk every week, Sloane at Joy 1 by week 2.
+- OK: the dream's first step (Petition) unlocked at Clout 25 and played in week 2; feels right.
+- OK: grudges chain between bots (Devon answers Sloane with a bump, Roz narrates). Lively, maybe a touch frequent on Master.
+- OK: Ruth's "Sunday Phone Call" asked and due in the same week, with the DUE nag printed right under the ASK. Reads like a scolding before you could act. -> Quill/Heart: due week at least next week.
+- NOT checked: the Burnout Clinic on Master (I only took 1 Burnout in 3 weeks); Tier 5 gate line at week 19 in a live game (covered by a test).

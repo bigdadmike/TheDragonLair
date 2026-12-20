@@ -48,6 +48,8 @@ ACT_WEEKS = {1: (1, 6), 2: (7, 12), 3: (13, 18), 4: (19, 24)}
 
 
 class Heart:
+    tune076 = None      # 0.7.6 (Clock GEM-185, GRL-10 levers 3-4): set by grindline076.install; None = 0.7.5 rules
+
     def __init__(self, hdata, seed, difficulty="thick", say=print, ask=input, auto=False, temper="balanced"):
         self.d = hdata
         self.rng = random.Random((seed or 0) * 7919 + 17)
@@ -206,6 +208,9 @@ class Heart:
 
     def clamp(self, cid):
         self.close[cid] = max(-2, min(5, self.close[cid]))
+        t = self.tune076
+        if t and t["act_fn"](max(1, int(getattr(self, "week", 1) or 1))) <= 2:
+            self.close[cid] = min(t["act_cap"], self.close[cid])      # GRL-10 lever 3: +5 waits for Act 3
 
     def flag(self, f):
         if f and f not in self.flags:
@@ -559,6 +564,11 @@ class Heart:
         aid, k = self.amb["id"], ms["n"]
         if self.lock:
             return False, "you stayed one more year"
+        t = self.tune076
+        if t and k in (2, 3):                                   # GRL-10 lever 4: steps 2 and 3 wait for their act
+            need = t["ms2_act"] if k == 2 else t["ms3_act"]
+            if t["act_fn"](max(1, int(getattr(self, "week", 1) or 1))) < need:
+                return False, f"Act {need} or later"
         tests = {
             ("amb_truck", 1): (10 in self.visited, "visit the DMV / Permit Office first"),
             ("amb_truck", 2): (len(me.deeds) > 0 or me.cash >= 3000, "own a deed or have $3,000"),
@@ -699,6 +709,9 @@ class Heart:
         if pc in self.live:
             self.live.remove(pc)
         self.kept.append(pc)
+        t = self.tune076
+        if t and pc.get("id") == "pr_parent_call" and self.close.get("parent", 0) >= t["parent_cap"]:
+            pc["keep"] = dict(pc.get("keep") or {}, closeness=0, joy=t["parent_joy"])   # GRL-10 lever 3
         if pc.get("coach"):
             self.coach_left = max(0, self.coach_left - 1)
             if self.coach_left == 0 and self.milestone == 1:
@@ -777,13 +790,15 @@ class Heart:
         band = "broke" if money < 2000 else "steady" if money < 15000 else "comfortable" if money < 40000 else "rich"
         ms = self.milestone
         f = set(self.flags)
-        if "followed_sam" in f or "walked_out" in f:
+        t = self.tune076
+        full_min = t["full_table_min"] if t else 15
+        if "followed_sam" in f or ("walked_out" in f and not (t and t["lwh_sam_only"])):
             shape = "The Long Way Home"
         elif ms == 2 and "stayed_one_more" in f:
             shape = "Almost"
         elif band == "rich" and total >= 12 and ms >= 2:
             shape = "Rich and Loved"
-        elif total >= 15 and ms >= 2:
+        elif total >= full_min and ms >= 2:
             shape = "The Full Table"
         elif ms == 3 and band != "broke":
             shape = "The One Who Did It"

@@ -29,6 +29,8 @@ ART_MAP = {
     "stickers": os.path.join("board_kawaii", "stickers"),
     "char_creation": "char_creation",
     "town": os.path.join("board_kawaii", "town"),      # 0.7.3: Prism's town backdrop + scene overlays (GEM-167)
+    "jones_polish": "homes",                            # 0.7.6: Prism's home interiors for Move House (apt_tier*)
+    "ui_077": "ui_077",                                 # 0.7.7: Prism's bubble button sprites (GEM-206), when they land
 }
 # 0.7.3: the town backdrop is drawn 128 world units wide, so it keeps its full 4096 px
 MAX_SIDE_BY_PATH = {os.path.join("board_kawaii", "town"): 4096}

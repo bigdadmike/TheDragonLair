@@ -5,9 +5,9 @@ rem and Start menu. To install somewhere else:  Install-Game.cmd "D:\Games\Grind
 set "SRC=%~dp0."
 set "DEST=C:\Scripts\Grindline"
 if not "%~1"=="" set "DEST=%~1"
-title GRINDLINE 0.7.4.1 setup
+title GRINDLINE 0.7.8 setup
 echo.
-echo  GRINDLINE 0.7.4.1 - Simulacrum Studios
+echo  GRINDLINE 0.7.8 - Simulacrum Studios
 echo  ------------------------------------
 echo  Installing to %DEST%
 echo.
@@ -35,7 +35,7 @@ echo.
 echo  5/5  Pointing the Desktop and Start menu shortcuts at %DEST%...
 powershell -NoProfile -ExecutionPolicy Bypass -File "%DEST%\tools\install.ps1" -Step shortcuts -Source "%SRC%" -Dest "%DEST%"
 echo.
-echo  Done. Double-click GRINDLINE on your Desktop to play 0.7.4.1.
+echo  Done. Double-click GRINDLINE on your Desktop to play 0.7.8.
 echo  Everything starts from the title screen: Continue, or a new game with your season and expansions.
 echo  Your saves and settings live in %DEST% (the saves folder and grindline_settings.json).
 pause

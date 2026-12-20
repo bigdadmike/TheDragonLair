@@ -1,0 +1,2842 @@
+{
+ "meta": {
+  "id": "GRL_role-decks_ARCHIMEDES_v1",
+  "card": "P1_GEM-59_QUILL_grindline-role-deck-cards",
+  "author": "Quill (Gemini)",
+  "date": "2026-12-18",
+  "design_source": "#SS/Drops/GRINDLINE/design/role_decks_GM_v1.md (Clock, P1_GEM-58)",
+  "review_owner": "Archimedes (P1_GEM-61, reviewed 2026-12-18)",
+  "engine_owner": "Claude (GEM-184, GRINDLINE 0.7.6: grindline076.py)",
+  "max_role_cards": 6,
+  "total_cards": 112,
+  "paths": [
+   "corporate",
+   "tech",
+   "trades",
+   "healthcare",
+   "creator",
+   "finance",
+   "hospitality",
+   "entrepreneur"
+  ],
+  "counts_per_path": {
+   "corporate": 14,
+   "tech": 14,
+   "trades": 14,
+   "healthcare": 14,
+   "creator": 14,
+   "finance": 14,
+   "hospitality": 14,
+   "entrepreneur": 14
+  },
+  "experience_rules": {
+   "scale": [
+    0,
+    100
+   ],
+   "week_worked": 3,
+   "shift_card": 2,
+   "shift_weekly_cap": 6,
+   "role_card": 1,
+   "role_weekly_cap": 3,
+   "promotion_pass": 5,
+   "overtime_hour": 0,
+   "passive_interview_bonus_at_exp_50": 1,
+   "promotion_carryover_pct": 100,
+   "path_change_carryover_pct": 50
+  },
+  "experience_rules_gem77": {
+   "week_worked": 2,
+   "shift_card": 1,
+   "shift_weekly_cap": 4,
+   "role_card": 1,
+   "role_weekly_cap": 2,
+   "promotion_pass": 5
+  },
+  "fixes_076": [
+   "GEM-77 (Clock): crt_r02 d6 1-3 +$35/+2 Clout, 4-6 +$105/+4 Clout; hosp_r02 +$60 plus d6 x $10; Experience rates slowed (experience_rules_gem77).",
+   "GEM-185 (Clock): tech_r03 costs 0h; tech_r05 costs 1h for +4 regular hours (net +3h) and 1 Burnout, once a week; role decks on by default."
+  ]
+ },
+ "cards": [
+  {
+   "id": "corp_r01",
+   "role_path": "corporate",
+   "slot": "R01",
+   "kind": "role",
+   "type": "Work",
+   "band": "B1",
+   "name": "Status Deck Polish",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 1 (Starter)"
+   },
+   "effect": {
+    "cash": 75,
+    "clout": 2
+   },
+   "effect_line": "4h. Gain +$75 and +2 Clout.",
+   "flavor": "Three clean bullet points beat forty pages nobody reads before noon."
+  },
+  {
+   "id": "corp_r02",
+   "role_path": "corporate",
+   "slot": "R02",
+   "kind": "role",
+   "type": "Work",
+   "band": "B1",
+   "name": "Hallway Alignment",
+   "cost_h": 3,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 10,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Experience 10+"
+   },
+   "effect": {
+    "clout": 3,
+    "exp": 2
+   },
+   "effect_line": "3h. Gain +3 Clout and +2 Experience.",
+   "flavor": "The real vote always happens by the Midtown water cooler at 10:55."
+  },
+  {
+   "id": "corp_r03",
+   "role_path": "corporate",
+   "slot": "R03",
+   "kind": "role",
+   "type": "Study",
+   "band": "B1",
+   "name": "Process Certification",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 15,
+    "min_week": 1,
+    "label": "Credentials 15+"
+   },
+   "effect": {
+    "cred": 5,
+    "clout": 2
+   },
+   "effect_line": "4h. Gain +5 Credentials and +2 Clout.",
+   "flavor": "A framed Northgate certificate makes every meeting run twelve minutes shorter."
+  },
+  {
+   "id": "corp_r04",
+   "role_path": "corporate",
+   "slot": "R04",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Delegate the Busywork",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2"
+   },
+   "effect": {
+    "cash": 130,
+    "next_shift_h_delta": -1
+   },
+   "effect_line": "5h. Gain +$130; your next Shift this week costs -1h.",
+   "flavor": "Hand the binder to an eager intern and call it a stretch opportunity."
+  },
+  {
+   "id": "corp_r05",
+   "role_path": "corporate",
+   "slot": "R05",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Clean Handoff Memo",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 25,
+    "cred": 20,
+    "min_week": 1,
+    "label": "Experience 25+ and Credentials 20+"
+   },
+   "effect": {
+    "cash": 90,
+    "clout": 4,
+    "shred_burnout": 1
+   },
+   "effect_line": "4h. Gain +$90, +4 Clout, and shred 1 Burnout.",
+   "flavor": "Nothing lightens a Friday like putting someone else's name on the action items."
+  },
+  {
+   "id": "corp_r06",
+   "role_path": "corporate",
+   "slot": "R06",
+   "kind": "role",
+   "type": "Social",
+   "band": "B2",
+   "name": "Cross-Department Coffee",
+   "cost_h": 3,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 30,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2 and Experience 30+"
+   },
+   "effect": {
+    "clout": 5,
+    "joy": 2,
+    "immune_clout_decay_week": true
+   },
+   "effect_line": "3h. Gain +5 Clout, +2 Joy; skip No-Network Clout slip this week.",
+   "flavor": "Two QuickCup lattes buy six months of quiet goodwill on the fourteenth floor."
+  },
+  {
+   "id": "corp_r07",
+   "role_path": "corporate",
+   "slot": "R07",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Quarterly Forecast Review",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3"
+   },
+   "effect": {
+    "cash": 210,
+    "clout": 3
+   },
+   "effect_line": "6h. Gain +$210 and +3 Clout.",
+   "flavor": "Call the red column a seasonal dip and watch the room nod in relief."
+  },
+  {
+   "id": "corp_r08",
+   "role_path": "corporate",
+   "slot": "R08",
+   "kind": "role",
+   "type": "Study",
+   "band": "B3",
+   "name": "Executive Case Prep",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 40,
+    "min_week": 1,
+    "label": "Tier 3 and Credentials 40+"
+   },
+   "effect": {
+    "cred": 7,
+    "interview_bonus_week": 2
+   },
+   "effect_line": "4h. Gain +7 Credentials and +2 to Promotion Interviews this week.",
+   "flavor": "Rehearse your calmest answer to where you see yourself in five seasons."
+  },
+  {
+   "id": "corp_r09",
+   "role_path": "corporate",
+   "slot": "R09",
+   "kind": "role",
+   "type": "Reaction",
+   "band": "B3",
+   "name": "Paper Trail Receipt",
+   "cost_h": 0,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 45,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3 and Experience 45+"
+   },
+   "effect": {
+    "block_aimed": true,
+    "clout": 3
+   },
+   "effect_line": "0h Reaction. Block 1 rival aimed card and gain +3 Clout.",
+   "flavor": "Forward the timestamped thread from three weeks ago with zero added comment."
+  },
+  {
+   "id": "corp_r10",
+   "role_path": "corporate",
+   "slot": "R10",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Boardroom Briefing",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4"
+   },
+   "effect": {
+    "cash": 310,
+    "clout": 4,
+    "draw": 1
+   },
+   "effect_line": "6h. Gain +$310, +4 Clout, and draw 1 card.",
+   "flavor": "Speak softly at the head of the oak table and everyone leans in."
+  },
+  {
+   "id": "corp_r11",
+   "role_path": "corporate",
+   "slot": "R11",
+   "kind": "role",
+   "type": "Social",
+   "band": "B3",
+   "name": "Reorg Whisper",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 55,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4 and Experience 55+"
+   },
+   "effect": {
+    "clout": 8,
+    "rival_leader_clout": -3
+   },
+   "effect_line": "4h. Gain +8 Clout; the leading rival loses 3 Clout.",
+   "flavor": "Mention a dotted-line reporting change and watch Tanner check his badge."
+  },
+  {
+   "id": "corp_r12",
+   "role_path": "corporate",
+   "slot": "R12",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Governance Playbook",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 65,
+    "cred": 60,
+    "min_week": 1,
+    "label": "Credentials 60+ and Experience 65+"
+   },
+   "effect": {
+    "cash": 260,
+    "cred": 5,
+    "clout": 4
+   },
+   "effect_line": "5h. Gain +$260, +5 Credentials, and +4 Clout.",
+   "flavor": "Write the house rules once and collect rent on them all quarter."
+  },
+  {
+   "id": "corp_r13",
+   "role_path": "corporate",
+   "slot": "R13",
+   "kind": "role",
+   "type": "Work",
+   "band": "B4",
+   "name": "Corner Office Mandate",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 5,
+    "exp": 75,
+    "cred": 0,
+    "min_week": 13,
+    "label": "Tier 5 and Experience 75+"
+   },
+   "effect": {
+    "cash": 460,
+    "clout": 6,
+    "shred_clutter": 1
+   },
+   "effect_line": "6h. Gain +$460, +6 Clout, and shred 1 clutter.",
+   "flavor": "Midtown Towers looks smaller from the thirty-second floor, and quieter too."
+  },
+  {
+   "id": "corp_r14",
+   "role_path": "corporate",
+   "slot": "R14",
+   "kind": "role",
+   "type": "Capstone",
+   "band": "B4",
+   "name": "The Key to Midtown",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 6,
+    "exp": 85,
+    "cred": 90,
+    "min_week": 19,
+    "label": "Tier 6, Experience 85+ and Credentials 90+"
+   },
+   "effect": {
+    "cash": 620,
+    "clout": 10,
+    "joy": 4
+   },
+   "effect_line": "6h. Gain +$620, +10 Clout, and +4 Joy.",
+   "flavor": "Your name goes on the brass lobby directory before the paint even dries."
+  },
+  {
+   "id": "tech_r01",
+   "role_path": "tech",
+   "slot": "R01",
+   "kind": "role",
+   "type": "Study",
+   "band": "B1",
+   "name": "Evening Sandbox Drill",
+   "cost_h": 3,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 1 (Starter)"
+   },
+   "effect": {
+    "cred": 5,
+    "exp": 1
+   },
+   "effect_line": "3h. Gain +5 Credentials and +1 Experience.",
+   "flavor": "Break it twice on your own laptop so production stays peaceful."
+  },
+  {
+   "id": "tech_r02",
+   "role_path": "tech",
+   "slot": "R02",
+   "kind": "role",
+   "type": "Work",
+   "band": "B1",
+   "name": "Bug Triage Sprint",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 10,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Experience 10+"
+   },
+   "effect": {
+    "cash": 85,
+    "cred": 2
+   },
+   "effect_line": "4h. Gain +$85 and +2 Credentials.",
+   "flavor": "Close eleven small tickets before lunch and nobody asks about the twelfth."
+  },
+  {
+   "id": "tech_r03",
+   "role_path": "tech",
+   "slot": "R03",
+   "kind": "role",
+   "type": "Utility",
+   "band": "B1",
+   "name": "Clean Snippet Library",
+   "cost_h": 0,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 15,
+    "min_week": 1,
+    "label": "Credentials 15+"
+   },
+   "effect": {
+    "next_study_h_delta": -2,
+    "min_h": 1
+   },
+   "effect_line": "0h. Your next Study card this week costs -2h (min 1h).",
+   "flavor": "Good notes from last month save half a Tuesday night."
+  },
+  {
+   "id": "tech_r04",
+   "role_path": "tech",
+   "slot": "R04",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Feature Branch Merge",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2"
+   },
+   "effect": {
+    "cash": 145,
+    "cred": 3
+   },
+   "effect_line": "5h. Gain +$145 and +3 Credentials.",
+   "flavor": "All tests green on the first push; nobody breathe near the server rack."
+  },
+  {
+   "id": "tech_r05",
+   "role_path": "tech",
+   "slot": "R05",
+   "kind": "role",
+   "type": "Utility",
+   "band": "B2",
+   "name": "Quick Shell Macro",
+   "cost_h": 1,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 25,
+    "cred": 20,
+    "min_week": 1,
+    "label": "Experience 25+ and Credentials 20+"
+   },
+   "effect": {
+    "regular_hours_week": 4,
+    "once_per_week": true,
+    "add_burnout": 1
+   },
+   "effect_line": "1h. Gain +4 Regular Hours this week (once/week) and add 1 Burnout.",
+   "flavor": "Automated three hours of tedium at the cost of one twitching left eyelid."
+  },
+  {
+   "id": "tech_r06",
+   "role_path": "tech",
+   "slot": "R06",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Refactor the Sprawl",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 30,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2 and Experience 30+"
+   },
+   "effect": {
+    "cash": 120,
+    "shred_clutter": 1
+   },
+   "effect_line": "4h. Gain +$120 and shred 1 clutter.",
+   "flavor": "Deleting four hundred dead lines feels better than a week at Harborline."
+  },
+  {
+   "id": "tech_r07",
+   "role_path": "tech",
+   "slot": "R07",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "On-Call Save",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3"
+   },
+   "effect": {
+    "cash": 230,
+    "cred": 4
+   },
+   "effect_line": "6h. Gain +$230 and +4 Credentials.",
+   "flavor": "Fixed the checkout queue from a Southside booth before the coffee cooled."
+  },
+  {
+   "id": "tech_r08",
+   "role_path": "tech",
+   "slot": "R08",
+   "kind": "role",
+   "type": "Study",
+   "band": "B3",
+   "name": "Architecture Deep Dive",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 40,
+    "min_week": 1,
+    "label": "Tier 3 and Credentials 40+"
+   },
+   "effect": {
+    "cred": 9,
+    "draw": 1
+   },
+   "effect_line": "4h. Gain +9 Credentials and draw 1 card.",
+   "flavor": "One clean diagram on the whiteboard settles a three-week argument."
+  },
+  {
+   "id": "tech_r09",
+   "role_path": "tech",
+   "slot": "R09",
+   "kind": "role",
+   "type": "Utility",
+   "band": "B3",
+   "name": "Background Daemon",
+   "cost_h": 3,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 45,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3 and Experience 45+"
+   },
+   "effect": {
+    "shift_pay_bonus_week": 45
+   },
+   "effect_line": "3h. Passive this week: all Shifts pay +$45.",
+   "flavor": "It hums quietly in a closet at Auto & Tech and bills by the hour."
+  },
+  {
+   "id": "tech_r10",
+   "role_path": "tech",
+   "slot": "R10",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Platform Launch",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4"
+   },
+   "effect": {
+    "cash": 340,
+    "clout": 3
+   },
+   "effect_line": "6h. Gain +$340 and +3 Clout.",
+   "flavor": "Zero downtime at launch; even Devon Cho sends a two-word thumbs-up."
+  },
+  {
+   "id": "tech_r11",
+   "role_path": "tech",
+   "slot": "R11",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Zero-Pager Friday",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 55,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4 and Experience 55+"
+   },
+   "effect": {
+    "cash": 220,
+    "joy": 4,
+    "shred_burnout": 1
+   },
+   "effect_line": "4h. Gain +$220, +4 Joy, and shred 1 Burnout.",
+   "flavor": "Deploy on Thursday morning and spend Friday remembering what sunlight looks like."
+  },
+  {
+   "id": "tech_r12",
+   "role_path": "tech",
+   "slot": "R12",
+   "kind": "role",
+   "type": "Study",
+   "band": "B3",
+   "name": "Open Systems Keynote",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 65,
+    "cred": 60,
+    "min_week": 1,
+    "label": "Credentials 60+ and Experience 65+"
+   },
+   "effect": {
+    "cred": 10,
+    "cash": 180,
+    "clout": 3
+   },
+   "effect_line": "5h. Gain +10 Credentials, +$180, and +3 Clout.",
+   "flavor": "Half of Northgate Campus shows up for the slides and stays for the Q&A."
+  },
+  {
+   "id": "tech_r13",
+   "role_path": "tech",
+   "slot": "R13",
+   "kind": "role",
+   "type": "Work",
+   "band": "B4",
+   "name": "Core Engine Rewrite",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 5,
+    "exp": 75,
+    "cred": 0,
+    "min_week": 13,
+    "label": "Tier 5 and Experience 75+"
+   },
+   "effect": {
+    "cash": 490,
+    "cred": 5,
+    "next_card_h_delta": -2
+   },
+   "effect_line": "6h. Gain +$490, +5 Credentials; your next card costs -2h.",
+   "flavor": "Cut latency in half and bought yourself half a weekday back."
+  },
+  {
+   "id": "tech_r14",
+   "role_path": "tech",
+   "slot": "R14",
+   "kind": "role",
+   "type": "Capstone",
+   "band": "B4",
+   "name": "Citywide Mesh Architect",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 6,
+    "exp": 85,
+    "cred": 90,
+    "min_week": 19,
+    "label": "Tier 6, Experience 85+ and Credentials 90+"
+   },
+   "effect": {
+    "cash": 680,
+    "cred": 8,
+    "clout": 5,
+    "shred_clutter": 1
+   },
+   "effect_line": "6h. Gain +$680, +8 Credentials, +5 Clout, and shred 1 clutter.",
+   "flavor": "Every transit clock from Southside to Harborline ticks on your build."
+  },
+  {
+   "id": "trd_r01",
+   "role_path": "trades",
+   "slot": "R01",
+   "kind": "role",
+   "type": "Work",
+   "band": "B1",
+   "name": "Early Site Call",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 1 (Starter)"
+   },
+   "effect": {
+    "cash": 115,
+    "exp": 2
+   },
+   "effect_line": "5h. Gain +$115 and +2 Experience.",
+   "flavor": "First boots on the wet gravel, first flask emptied, first invoice signed."
+  },
+  {
+   "id": "trd_r02",
+   "role_path": "trades",
+   "slot": "R02",
+   "kind": "role",
+   "type": "Work",
+   "band": "B1",
+   "name": "Pace the Wrench",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 10,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Experience 10+"
+   },
+   "effect": {
+    "cash": 95,
+    "ignore_ot_burnout_h": 1
+   },
+   "effect_line": "4h. Gain +$95; ignore 1h of Overtime Burnout this week.",
+   "flavor": "Good posture and sharp blades save your back past hour forty."
+  },
+  {
+   "id": "trd_r03",
+   "role_path": "trades",
+   "slot": "R03",
+   "kind": "role",
+   "type": "Study",
+   "band": "B1",
+   "name": "Code Book Night Class",
+   "cost_h": 3,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 15,
+    "min_week": 1,
+    "label": "Credentials 15+"
+   },
+   "effect": {
+    "cred": 5,
+    "cash": 30
+   },
+   "effect_line": "3h. Gain +5 Credentials and +$30.",
+   "flavor": "Knowing the Crosstown wiring code pays before the test is even graded."
+  },
+  {
+   "id": "trd_r04",
+   "role_path": "trades",
+   "slot": "R04",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Clean Rough-In",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2"
+   },
+   "effect": {
+    "cash": 180,
+    "joy": 2
+   },
+   "effect_line": "6h. Gain +$180 and +2 Joy.",
+   "flavor": "Every pipe plumb, every bracket square, and the inspector signs without blinking."
+  },
+  {
+   "id": "trd_r05",
+   "role_path": "trades",
+   "slot": "R05",
+   "kind": "role",
+   "type": "Utility",
+   "band": "B2",
+   "name": "Shop Bench Tune-Up",
+   "cost_h": 2,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 25,
+    "cred": 20,
+    "min_week": 1,
+    "label": "Experience 25+ and Credentials 20+"
+   },
+   "effect": {
+    "strip_bargain_flaw_or_cash": 90
+   },
+   "effect_line": "2h. Strip 1 Bargain flaw OR gain +$90.",
+   "flavor": "Half of Pawn & Refurb's stock only needed a ten-cent washer and patience."
+  },
+  {
+   "id": "trd_r06",
+   "role_path": "trades",
+   "slot": "R06",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Union Hall Referral",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 30,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2 and Experience 30+"
+   },
+   "effect": {
+    "cash": 155,
+    "clout": 3
+   },
+   "effect_line": "5h. Gain +$155 and +3 Clout.",
+   "flavor": "Trades Hall remembers who showed up in the rain and fixed the boiler."
+  },
+  {
+   "id": "trd_r07",
+   "role_path": "trades",
+   "slot": "R07",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Double-Time Crew Rhythm",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3"
+   },
+   "effect": {
+    "cash": 250,
+    "free_ot_burnout_h": 4
+   },
+   "effect_line": "6h. Gain +$250; your first 4h of Overtime this week add 0 Burnout.",
+   "flavor": "When the whole crew moves in step, extra hours feel like regular daylight."
+  },
+  {
+   "id": "trd_r08",
+   "role_path": "trades",
+   "slot": "R08",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Master Blueprint Sign-Off",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 40,
+    "min_week": 1,
+    "label": "Tier 3 and Credentials 40+"
+   },
+   "effect": {
+    "cash": 220,
+    "cred": 5
+   },
+   "effect_line": "5h. Gain +$220 and +5 Credentials.",
+   "flavor": "Your stamp on the sheet means the crane swings at dawn."
+  },
+  {
+   "id": "trd_r09",
+   "role_path": "trades",
+   "slot": "R09",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Harborline Storm Patch",
+   "cost_h": 7,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 45,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3 and Experience 45+"
+   },
+   "effect": {
+    "cash": 310,
+    "clout": 3,
+    "joy": 2
+   },
+   "effect_line": "7h. Gain +$310, +3 Clout, and +2 Joy.",
+   "flavor": "Emergency dockside call in sideways drizzle; paid cash before the tide turned."
+  },
+  {
+   "id": "trd_r10",
+   "role_path": "trades",
+   "slot": "R10",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Barter the Surplus",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4"
+   },
+   "effect": {
+    "cash": 360,
+    "upkeep_discount_week": 40
+   },
+   "effect_line": "6h. Gain +$360 and $40 off this week's upkeep and bills.",
+   "flavor": "Fix the landlord's radiator on Tuesday and watch the bill shrink on Sunday."
+  },
+  {
+   "id": "trd_r11",
+   "role_path": "trades",
+   "slot": "R11",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Foreman's Walkaround",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 55,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4 and Experience 55+"
+   },
+   "effect": {
+    "cash": 320,
+    "clout": 5,
+    "shred_burnout": 1
+   },
+   "effect_line": "6h. Gain +$320, +5 Clout, and shred 1 Burnout.",
+   "flavor": "Spot the snag at nine o'clock instead of tearing out drywall at five."
+  },
+  {
+   "id": "trd_r12",
+   "role_path": "trades",
+   "slot": "R12",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Apprentice Workshop",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 65,
+    "cred": 60,
+    "min_week": 1,
+    "label": "Credentials 60+ and Experience 65+"
+   },
+   "effect": {
+    "cash": 290,
+    "cred": 6,
+    "joy": 3
+   },
+   "effect_line": "5h. Gain +$290, +6 Credentials, and +3 Joy.",
+   "flavor": "Teaching the rookies at Trades Hall reminds you how far you have come."
+  },
+  {
+   "id": "trd_r13",
+   "role_path": "trades",
+   "slot": "R13",
+   "kind": "role",
+   "type": "Work",
+   "band": "B4",
+   "name": "General Contractor Bid",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 5,
+    "exp": 75,
+    "cred": 0,
+    "min_week": 13,
+    "label": "Tier 5 and Experience 75+"
+   },
+   "effect": {
+    "cash": 520,
+    "clout": 5,
+    "zero_ot_burnout_week": true
+   },
+   "effect_line": "6h. Gain +$520, +5 Clout, and 0 Overtime Burnout this week.",
+   "flavor": "Your truck, your crew, your schedule; nobody rushes a clean bid."
+  },
+  {
+   "id": "trd_r14",
+   "role_path": "trades",
+   "slot": "R14",
+   "kind": "role",
+   "type": "Capstone",
+   "band": "B4",
+   "name": "Crosstown Skyline Seal",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 6,
+    "exp": 85,
+    "cred": 90,
+    "min_week": 19,
+    "label": "Tier 6, Experience 85+ and Credentials 90+"
+   },
+   "effect": {
+    "cash": 700,
+    "clout": 7,
+    "joy": 6
+   },
+   "effect_line": "6h. Gain +$700, +7 Clout, and +6 Joy.",
+   "flavor": "Every crane from Southside to Midtown answers to your signature."
+  },
+  {
+   "id": "hlth_r01",
+   "role_path": "healthcare",
+   "slot": "R01",
+   "kind": "role",
+   "type": "Work",
+   "band": "B1",
+   "name": "Calm Intake Round",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 1 (Starter)"
+   },
+   "effect": {
+    "cash": 95,
+    "joy": 3
+   },
+   "effect_line": "5h. Gain +$95 and +3 Joy.",
+   "flavor": "Warm blankets and steady voices do half the healing at Crosstown Clinic."
+  },
+  {
+   "id": "hlth_r02",
+   "role_path": "healthcare",
+   "slot": "R02",
+   "kind": "role",
+   "type": "Rest",
+   "band": "B1",
+   "name": "Quiet Break-Room Reset",
+   "cost_h": 3,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 10,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Experience 10+"
+   },
+   "effect": {
+    "joy": 6,
+    "shred_burnout": 1
+   },
+   "effect_line": "3h. Gain +6 Joy and shred 1 Burnout.",
+   "flavor": "Feet up, pager handed off, and twenty blessed minutes of silence."
+  },
+  {
+   "id": "hlth_r03",
+   "role_path": "healthcare",
+   "slot": "R03",
+   "kind": "role",
+   "type": "Study",
+   "band": "B1",
+   "name": "Clinical Rounds Study",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 15,
+    "min_week": 1,
+    "label": "Credentials 15+"
+   },
+   "effect": {
+    "cred": 6,
+    "joy": 2
+   },
+   "effect_line": "4h. Gain +6 Credentials and +2 Joy.",
+   "flavor": "Flashcards between charts turn long corridor walks into real mastery."
+  },
+  {
+   "id": "hlth_r04",
+   "role_path": "healthcare",
+   "slot": "R04",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Clean Chart Turnover",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2"
+   },
+   "effect": {
+    "cash": 160,
+    "shred_burnout": 1
+   },
+   "effect_line": "6h. Gain +$160 and shred 1 Burnout.",
+   "flavor": "Leave the next shift a spotless board and sleep straight through till noon."
+  },
+  {
+   "id": "hlth_r05",
+   "role_path": "healthcare",
+   "slot": "R05",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Triage Specialist",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 25,
+    "cred": 20,
+    "min_week": 1,
+    "label": "Experience 25+ and Credentials 20+"
+   },
+   "effect": {
+    "cash": 130,
+    "cred": 4,
+    "joy": 3
+   },
+   "effect_line": "5h. Gain +$130, +4 Credentials, and +3 Joy.",
+   "flavor": "Know which fever waits ten minutes and which one gets the front bay."
+  },
+  {
+   "id": "hlth_r06",
+   "role_path": "healthcare",
+   "slot": "R06",
+   "kind": "role",
+   "type": "Utility",
+   "band": "B2",
+   "name": "Ward Tea Cart",
+   "cost_h": 2,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 30,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2 and Experience 30+"
+   },
+   "effect": {
+    "clear_all_hangry": true,
+    "joy": 4,
+    "clout": 2
+   },
+   "effect_line": "2h. Clear all Hangry, gain +4 Joy and +2 Clout.",
+   "flavor": "Hot broth and oat crackers save an entire wing from losing its temper."
+  },
+  {
+   "id": "hlth_r07",
+   "role_path": "healthcare",
+   "slot": "R07",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Twelve-Hour Ward Save",
+   "cost_h": 7,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3"
+   },
+   "effect": {
+    "cash": 260,
+    "joy": 3,
+    "no_ot_burnout_if_ot": true
+   },
+   "effect_line": "7h. Gain +$260, +3 Joy; adds 0 Burnout if played in Overtime.",
+   "flavor": "Long shifts feel lighter when every patient walks out smiling."
+  },
+  {
+   "id": "hlth_r08",
+   "role_path": "healthcare",
+   "slot": "R08",
+   "kind": "role",
+   "type": "Study",
+   "band": "B3",
+   "name": "Board Exam Review",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 40,
+    "min_week": 1,
+    "label": "Tier 3 and Credentials 40+"
+   },
+   "effect": {
+    "cred": 8,
+    "shred_clutter": 1
+   },
+   "effect_line": "4h. Gain +8 Credentials and shred 1 clutter.",
+   "flavor": "Northgate's quietest study carrel smells like old textbooks and peppermint."
+  },
+  {
+   "id": "hlth_r09",
+   "role_path": "healthcare",
+   "slot": "R09",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Community Clinic Day",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 45,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3 and Experience 45+"
+   },
+   "effect": {
+    "cash": 210,
+    "clout": 5,
+    "joy": 4
+   },
+   "effect_line": "5h. Gain +$210, +5 Clout, and +4 Joy.",
+   "flavor": "Half of Southside knows your name by the end of a Saturday checkup drive."
+  },
+  {
+   "id": "hlth_r10",
+   "role_path": "healthcare",
+   "slot": "R10",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Attending Floor Lead",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4"
+   },
+   "effect": {
+    "cash": 325,
+    "joy": 5,
+    "shred_burnout": 1
+   },
+   "effect_line": "6h. Gain +$325, +5 Joy, and shred 1 Burnout.",
+   "flavor": "Run the floor with a whisper and the whole wing stays steady."
+  },
+  {
+   "id": "hlth_r11",
+   "role_path": "healthcare",
+   "slot": "R11",
+   "kind": "role",
+   "type": "Rest",
+   "band": "B3",
+   "name": "Sauna & Decompress",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 55,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4 and Experience 55+"
+   },
+   "effect": {
+    "joy": 10,
+    "shred_clutter": 2,
+    "clout": 3
+   },
+   "effect_line": "4h. Gain +10 Joy and +3 Clout; shred up to 2 clutter.",
+   "flavor": "Two hours at Gym & Sauna wash a whole winter flu season off your shoulders."
+  },
+  {
+   "id": "hlth_r12",
+   "role_path": "healthcare",
+   "slot": "R12",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Published Case Study",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 65,
+    "cred": 60,
+    "min_week": 1,
+    "label": "Credentials 60+ and Experience 65+"
+   },
+   "effect": {
+    "cash": 270,
+    "cred": 6,
+    "joy": 5
+   },
+   "effect_line": "5h. Gain +$270, +6 Credentials, and +5 Joy.",
+   "flavor": "Even the Midtown specialists clip your column out of the medical circular."
+  },
+  {
+   "id": "hlth_r13",
+   "role_path": "healthcare",
+   "slot": "R13",
+   "kind": "role",
+   "type": "Work",
+   "band": "B4",
+   "name": "Chief of Triage Calm",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 5,
+    "exp": 75,
+    "cred": 0,
+    "min_week": 13,
+    "label": "Tier 5 and Experience 75+"
+   },
+   "effect": {
+    "cash": 460,
+    "joy": 7,
+    "immune_clutter_penalties_week": true
+   },
+   "effect_line": "6h. Gain +$460, +7 Joy; immune to clutter penalties this week.",
+   "flavor": "The hallway can flood, the lights can flicker, and your pulse stays at sixty."
+  },
+  {
+   "id": "hlth_r14",
+   "role_path": "healthcare",
+   "slot": "R14",
+   "kind": "role",
+   "type": "Capstone",
+   "band": "B4",
+   "name": "Crosstown Medical Director",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 6,
+    "exp": 85,
+    "cred": 90,
+    "min_week": 19,
+    "label": "Tier 6, Experience 85+ and Credentials 90+"
+   },
+   "effect": {
+    "cash": 620,
+    "joy": 10,
+    "clout": 6,
+    "shred_clutter": 2
+   },
+   "effect_line": "6h. Gain +$620, +10 Joy, +6 Clout, and shred 2 clutter.",
+   "flavor": "You rebuilt Crosstown Clinic so nobody has to choose between rest and rent."
+  },
+  {
+   "id": "crt_r01",
+   "role_path": "creator",
+   "slot": "R01",
+   "kind": "role",
+   "type": "Work",
+   "band": "B1",
+   "name": "Neighborhood Vlog Cut",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 1 (Starter)"
+   },
+   "effect": {
+    "cash": 70,
+    "clout": 3,
+    "joy": 2
+   },
+   "effect_line": "4h. Gain +$70, +3 Clout, and +2 Joy.",
+   "flavor": "Shot on a borrowed tripod outside Corner Bodega with golden-hour light."
+  },
+  {
+   "id": "crt_r02",
+   "role_path": "creator",
+   "slot": "R02",
+   "kind": "role",
+   "type": "Social",
+   "band": "B1",
+   "name": "Algorithm Dice Roll",
+   "cost_h": 3,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 10,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Experience 10+"
+   },
+   "effect": {
+    "roll_d6": {
+     "1-3": {
+      "cash": 35,
+      "clout": 2
+     },
+     "4-6": {
+      "cash": 105,
+      "clout": 4
+     }
+    }
+   },
+   "effect_line": "3h. Roll d6: 1-3 gain +$35, +2 Clout; 4-6 gain +$105, +4 Clout.",
+   "flavor": "Either twelve people watch it or half of Crosstown quotes it by Tuesday."
+  },
+  {
+   "id": "crt_r03",
+   "role_path": "creator",
+   "slot": "R03",
+   "kind": "role",
+   "type": "Study",
+   "band": "B1",
+   "name": "Lighting & Sound Lab",
+   "cost_h": 3,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 15,
+    "min_week": 1,
+    "label": "Credentials 15+"
+   },
+   "effect": {
+    "cred": 5,
+    "clout": 2
+   },
+   "effect_line": "3h. Gain +5 Credentials and +2 Clout.",
+   "flavor": "Clean audio makes a cardboard backdrop look like Harborline Media Studio."
+  },
+  {
+   "id": "crt_r04",
+   "role_path": "creator",
+   "slot": "R04",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Local Sponsor Spot",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2"
+   },
+   "effect": {
+    "cash": 135,
+    "clout": 4
+   },
+   "effect_line": "5h. Gain +$135 and +4 Clout.",
+   "flavor": "QuickCup Coffee pays real money if you hold the mug label-out."
+  },
+  {
+   "id": "crt_r05",
+   "role_path": "creator",
+   "slot": "R05",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Co-Host Guest Segment",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 25,
+    "cred": 20,
+    "min_week": 1,
+    "label": "Experience 25+ and Credentials 20+"
+   },
+   "effect": {
+    "cash": 110,
+    "joy": 3,
+    "draw": 1
+   },
+   "effect_line": "4h. Gain +$110, +3 Joy, and draw 1 card.",
+   "flavor": "Share a mic with a friend and both feeds double before supper."
+  },
+  {
+   "id": "crt_r06",
+   "role_path": "creator",
+   "slot": "R06",
+   "kind": "role",
+   "type": "Social",
+   "band": "B2",
+   "name": "Boardwalk Live Stream",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 30,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2 and Experience 30+"
+   },
+   "effect": {
+    "clout": 6,
+    "cash": 80
+   },
+   "effect_line": "4h. Gain +6 Clout and +$80.",
+   "flavor": "A harbor breeze, a portable battery, and three thousand live chat hearts."
+  },
+  {
+   "id": "crt_r07",
+   "role_path": "creator",
+   "slot": "R07",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Audience-Scaled Drop",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3"
+   },
+   "effect": {
+    "cash": 190,
+    "cash_per_clout": 2,
+    "cash_per_clout_cap": 120
+   },
+   "effect_line": "5h. Gain +$190 plus $2 per current Clout (cap +$120).",
+   "flavor": "Every regular viewer puts another dollar in the tip jar on launch night."
+  },
+  {
+   "id": "crt_r08",
+   "role_path": "creator",
+   "slot": "R08",
+   "kind": "role",
+   "type": "Study",
+   "band": "B3",
+   "name": "Format Masterclass",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 40,
+    "min_week": 1,
+    "label": "Tier 3 and Credentials 40+"
+   },
+   "effect": {
+    "cred": 7,
+    "clout": 4
+   },
+   "effect_line": "4h. Gain +7 Credentials and +4 Clout.",
+   "flavor": "Hooks, pacing, and knowing exactly when to cut to the bodega cat."
+  },
+  {
+   "id": "crt_r09",
+   "role_path": "creator",
+   "slot": "R09",
+   "kind": "role",
+   "type": "Social",
+   "band": "B3",
+   "name": "Viral Wave Gamble",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 45,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3 and Experience 45+"
+   },
+   "effect": {
+    "roll_d6": {
+     "1-2": {
+      "clout": 4
+     },
+     "3-5": {
+      "cash": 260,
+      "clout": 6
+     },
+     "6": {
+      "cash": 420,
+      "clout": 9
+     }
+    }
+   },
+   "effect_line": "4h. Roll d6: 1-2 +4 Clout; 3-5 +$260/+6 Clout; 6 +$420/+9 Clout.",
+   "flavor": "Post it at 7:02 PM, turn off your phone, and pray to the front page."
+  },
+  {
+   "id": "crt_r10",
+   "role_path": "creator",
+   "slot": "R10",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Syndicated Feature",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4"
+   },
+   "effect": {
+    "cash": 300,
+    "clout": 5,
+    "joy": 4
+   },
+   "effect_line": "5h. Gain +$300, +5 Clout, and +4 Joy.",
+   "flavor": "Even the Crosstown Herald runs a pull-quote from your Tuesday episode."
+  },
+  {
+   "id": "crt_r11",
+   "role_path": "creator",
+   "slot": "R11",
+   "kind": "role",
+   "type": "Reaction",
+   "band": "B3",
+   "name": "Clip That Receipt",
+   "cost_h": 0,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 55,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4 and Experience 55+"
+   },
+   "effect": {
+    "block_aimed": true,
+    "clout": 5
+   },
+   "effect_line": "0h Reaction. Block 1 rival aimed card and gain +5 Clout.",
+   "flavor": "Turn a rival's cheap shot into your most-shared forty-second reel."
+  },
+  {
+   "id": "crt_r12",
+   "role_path": "creator",
+   "slot": "R12",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Studio Production Deal",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 65,
+    "cred": 60,
+    "min_week": 1,
+    "label": "Credentials 60+ and Experience 65+"
+   },
+   "effect": {
+    "cash": 260,
+    "cred": 5,
+    "clout": 6
+   },
+   "effect_line": "5h. Gain +$260, +5 Credentials, and +6 Clout.",
+   "flavor": "Real lighting rigs, clean contracts, and zero unpaid exposure pitches."
+  },
+  {
+   "id": "crt_r13",
+   "role_path": "creator",
+   "slot": "R13",
+   "kind": "role",
+   "type": "Work",
+   "band": "B4",
+   "name": "Prime-Time Special",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 5,
+    "exp": 75,
+    "cred": 0,
+    "min_week": 13,
+    "label": "Tier 5 and Experience 75+"
+   },
+   "effect": {
+    "cash": 470,
+    "clout": 8,
+    "joy": 5
+   },
+   "effect_line": "6h. Gain +$470, +8 Clout, and +5 Joy.",
+   "flavor": "Every screen along Harborline Boardwalk pauses to watch the premiere."
+  },
+  {
+   "id": "crt_r14",
+   "role_path": "creator",
+   "slot": "R14",
+   "kind": "role",
+   "type": "Capstone",
+   "band": "B4",
+   "name": "Voice of Crosstown",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 6,
+    "exp": 85,
+    "cred": 90,
+    "min_week": 19,
+    "label": "Tier 6, Experience 85+ and Credentials 90+"
+   },
+   "effect": {
+    "cash": 640,
+    "clout": 10,
+    "joy": 8
+   },
+   "effect_line": "6h. Gain +$640, +10 Clout, and +8 Joy.",
+   "flavor": "You built a whole studio from a corner stool and never sold your voice."
+  },
+  {
+   "id": "fin_r01",
+   "role_path": "finance",
+   "slot": "R01",
+   "kind": "role",
+   "type": "Work",
+   "band": "B1",
+   "name": "Ledger Reconciliation",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 1 (Starter)"
+   },
+   "effect": {
+    "cash": 90,
+    "clout": 1
+   },
+   "effect_line": "4h. Gain +$90 and +1 Clout.",
+   "flavor": "Find the missing forty cents in the column and the partners remember your name."
+  },
+  {
+   "id": "fin_r02",
+   "role_path": "finance",
+   "slot": "R02",
+   "kind": "role",
+   "type": "Market",
+   "band": "B1",
+   "name": "Dividend Sweep",
+   "cost_h": 2,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 10,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Experience 10+"
+   },
+   "effect": {
+    "cash": 50,
+    "ctse_dividend_pct": 5,
+    "ctse_dividend_cap": 120
+   },
+   "effect_line": "2h. Gain +$50 plus 5% dividend on CTSE holdings (cap +$120).",
+   "flavor": "Quiet money shows up on Tuesday mornings while everyone else is commuting."
+  },
+  {
+   "id": "fin_r03",
+   "role_path": "finance",
+   "slot": "R03",
+   "kind": "role",
+   "type": "Study",
+   "band": "B1",
+   "name": "Actuarial Night Prep",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 15,
+    "min_week": 1,
+    "label": "Credentials 15+"
+   },
+   "effect": {
+    "cred": 6,
+    "cash": 25
+   },
+   "effect_line": "4h. Gain +6 Credentials and +$25.",
+   "flavor": "FinePrint Mutual's fine print is much friendlier once you can read the math."
+  },
+  {
+   "id": "fin_r04",
+   "role_path": "finance",
+   "slot": "R04",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Midtown Deal Sheet",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2"
+   },
+   "effect": {
+    "cash": 155,
+    "clout": 2
+   },
+   "effect_line": "5h. Gain +$155 and +2 Clout.",
+   "flavor": "Three clean ratios on one page beat a loud pitch every day of the week."
+  },
+  {
+   "id": "fin_r05",
+   "role_path": "finance",
+   "slot": "R05",
+   "kind": "role",
+   "type": "Market",
+   "band": "B2",
+   "name": "Limit Order Discount",
+   "cost_h": 3,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 25,
+    "cred": 20,
+    "min_week": 1,
+    "label": "Experience 25+ and Credentials 20+"
+   },
+   "effect": {
+    "ctse_buy_discount_pct": 10,
+    "ctse_buy_count": 1,
+    "clout": 2
+   },
+   "effect_line": "3h. Buy 1 CTSE stock at 10% off this week and gain +2 Clout.",
+   "flavor": "Set your bid before the opening bell and let impatience pay your spread."
+  },
+  {
+   "id": "fin_r06",
+   "role_path": "finance",
+   "slot": "R06",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Refinance the Line",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 30,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2 and Experience 30+"
+   },
+   "effect": {
+    "cash": 160,
+    "zero_debt_interest_week": true
+   },
+   "effect_line": "5h. Gain +$160 and pay $0 interest on debt this week.",
+   "flavor": "Move the balance before Friday's cut-off and keep the vig in your pocket."
+  },
+  {
+   "id": "fin_r07",
+   "role_path": "finance",
+   "slot": "R07",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Portfolio Desk Shift",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3"
+   },
+   "effect": {
+    "cash": 250,
+    "clout": 3
+   },
+   "effect_line": "6h. Gain +$250 and +3 Clout.",
+   "flavor": "XTWN up two, CRSC flat, BECO steady; just another calm afternoon on the floor."
+  },
+  {
+   "id": "fin_r08",
+   "role_path": "finance",
+   "slot": "R08",
+   "kind": "role",
+   "type": "Study",
+   "band": "B3",
+   "name": "Chartered Valuation",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 40,
+    "min_week": 1,
+    "label": "Tier 3 and Credentials 40+"
+   },
+   "effect": {
+    "cred": 8,
+    "cash": 60
+   },
+   "effect_line": "4h. Gain +8 Credentials and +$60.",
+   "flavor": "Know what a Harborline deed is worth before the ink hits the table."
+  },
+  {
+   "id": "fin_r09",
+   "role_path": "finance",
+   "slot": "R09",
+   "kind": "role",
+   "type": "Market",
+   "band": "B3",
+   "name": "Quarterly Yield Harvest",
+   "cost_h": 3,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 45,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3 and Experience 45+"
+   },
+   "effect": {
+    "ctse_dividend_pct": 8,
+    "ctse_dividend_cap": 280
+   },
+   "effect_line": "3h. Collect +8% dividend on your CTSE portfolio (cap +$280).",
+   "flavor": "Let the tickers work the afternoon shift while you drink decent tea."
+  },
+  {
+   "id": "fin_r10",
+   "role_path": "finance",
+   "slot": "R10",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Underwriting Mandate",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4"
+   },
+   "effect": {
+    "cash": 370,
+    "clout": 4
+   },
+   "effect_line": "6h. Gain +$370 and +4 Clout.",
+   "flavor": "When Midtown Towers signs a bond, your pencil sets the margin."
+  },
+  {
+   "id": "fin_r11",
+   "role_path": "finance",
+   "slot": "R11",
+   "kind": "role",
+   "type": "Market",
+   "band": "B3",
+   "name": "Downside Collar Hedge",
+   "cost_h": 3,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 55,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4 and Experience 55+"
+   },
+   "effect": {
+    "shield_ctse_drops_week": true,
+    "cash": 150
+   },
+   "effect_line": "3h. Gain +$150; shield CTSE from bad Herald/Ripple drops this week.",
+   "flavor": "Read the Monday Herald calmly while the rest of the floor scrambles."
+  },
+  {
+   "id": "fin_r12",
+   "role_path": "finance",
+   "slot": "R12",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Managing Analyst Audit",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 65,
+    "cred": 60,
+    "min_week": 1,
+    "label": "Credentials 60+ and Experience 65+"
+   },
+   "effect": {
+    "cash": 310,
+    "cred": 5,
+    "clout": 4
+   },
+   "effect_line": "5h. Gain +$310, +5 Credentials, and +4 Clout.",
+   "flavor": "Your footnotes are shorter than everyone else's and twice as expensive."
+  },
+  {
+   "id": "fin_r13",
+   "role_path": "finance",
+   "slot": "R13",
+   "kind": "role",
+   "type": "Work",
+   "band": "B4",
+   "name": "Exchange Floor Closing",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 5,
+    "exp": 75,
+    "cred": 0,
+    "min_week": 13,
+    "label": "Tier 5 and Experience 75+"
+   },
+   "effect": {
+    "cash": 530,
+    "clout": 6
+   },
+   "effect_line": "6h. Gain +$530 and +6 Clout.",
+   "flavor": "Ring the brass bell on the CTSE floor and watch every ticker turn green."
+  },
+  {
+   "id": "fin_r14",
+   "role_path": "finance",
+   "slot": "R14",
+   "kind": "role",
+   "type": "Capstone",
+   "band": "B4",
+   "name": "Partner's Carry",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 6,
+    "exp": 85,
+    "cred": 90,
+    "min_week": 19,
+    "label": "Tier 6, Experience 85+ and Credentials 90+"
+   },
+   "effect": {
+    "cash": 720,
+    "clout": 8,
+    "ctse_dividend_pct": 10,
+    "ctse_dividend_cap": 350
+   },
+   "effect_line": "6h. Gain +$720, +8 Clout, and +10% CTSE dividend (cap +$350).",
+   "flavor": "Compound interest finally works for you instead of the landlord."
+  },
+  {
+   "id": "hosp_r01",
+   "role_path": "hospitality",
+   "slot": "R01",
+   "kind": "role",
+   "type": "Work",
+   "band": "B1",
+   "name": "Family Meal Prep",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 1 (Starter)"
+   },
+   "effect": {
+    "cash": 80,
+    "joy": 3,
+    "clear_hangry": 1
+   },
+   "effect_line": "4h. Gain +$80, +3 Joy, and clear 1 Hangry.",
+   "flavor": "Nobody works a clean dinner service on an empty stomach."
+  },
+  {
+   "id": "hosp_r02",
+   "role_path": "hospitality",
+   "slot": "R02",
+   "kind": "role",
+   "type": "Work",
+   "band": "B1",
+   "name": "Lunch Rush Tip Jar",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 10,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Experience 10+"
+   },
+   "effect": {
+    "cash": 60,
+    "roll_d6_cash_mult": 10
+   },
+   "effect_line": "4h. Gain +$60 plus d6 x $10 in tips.",
+   "flavor": "Keep the espresso hot and the counter dry, and the singles fold themselves."
+  },
+  {
+   "id": "hosp_r03",
+   "role_path": "hospitality",
+   "slot": "R03",
+   "kind": "role",
+   "type": "Study",
+   "band": "B1",
+   "name": "Menu & Pairing Notes",
+   "cost_h": 3,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 15,
+    "min_week": 1,
+    "label": "Credentials 15+"
+   },
+   "effect": {
+    "cred": 5,
+    "joy": 3
+   },
+   "effect_line": "3h. Gain +5 Credentials and +3 Joy.",
+   "flavor": "Knowing the soup broth by heart earns a quiet nod from the regulars."
+  },
+  {
+   "id": "hosp_r04",
+   "role_path": "hospitality",
+   "slot": "R04",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Smooth Floor Turn",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2"
+   },
+   "effect": {
+    "cash": 145,
+    "joy": 4
+   },
+   "effect_line": "5h. Gain +$145 and +4 Joy.",
+   "flavor": "Twelve tables turned, zero cold plates, and one compliment sent to the pass."
+  },
+  {
+   "id": "hosp_r05",
+   "role_path": "hospitality",
+   "slot": "R05",
+   "kind": "role",
+   "type": "Social",
+   "band": "B2",
+   "name": "Regulars' Corner Booth",
+   "cost_h": 3,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 25,
+    "cred": 20,
+    "min_week": 1,
+    "label": "Experience 25+ and Credentials 20+"
+   },
+   "effect": {
+    "clout": 5,
+    "joy": 4,
+    "shred_clutter": 1
+   },
+   "effect_line": "3h. Gain +5 Clout, +4 Joy, and shred 1 clutter.",
+   "flavor": "Remember everyone's usual order and you own the whole Southside block."
+  },
+  {
+   "id": "hosp_r06",
+   "role_path": "hospitality",
+   "slot": "R06",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Wholesale Market Run",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 30,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2 and Experience 30+"
+   },
+   "effect": {
+    "cash": 140,
+    "clout": 3,
+    "next_food_or_shop_discount": 25
+   },
+   "effect_line": "5h. Gain +$140, +3 Clout; your next food or shop visit is $25 off.",
+   "flavor": "First crate off the Harborline pier always costs less if you know the driver."
+  },
+  {
+   "id": "hosp_r07",
+   "role_path": "hospitality",
+   "slot": "R07",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Friday Night Expo",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3"
+   },
+   "effect": {
+    "cash": 225,
+    "joy": 5
+   },
+   "effect_line": "6h. Gain +$225 and +5 Joy.",
+   "flavor": "Call the tickets clean, keep the pass moving, and ride the rhythm."
+  },
+  {
+   "id": "hosp_r08",
+   "role_path": "hospitality",
+   "slot": "R08",
+   "kind": "role",
+   "type": "Study",
+   "band": "B3",
+   "name": "Culinary Guild Exam",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 40,
+    "min_week": 1,
+    "label": "Tier 3 and Credentials 40+"
+   },
+   "effect": {
+    "cred": 7,
+    "joy": 4
+   },
+   "effect_line": "4h. Gain +7 Credentials and +4 Joy.",
+   "flavor": "Crisp knife work and a clean apron still open doors across Midtown."
+  },
+  {
+   "id": "hosp_r09",
+   "role_path": "hospitality",
+   "slot": "R09",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Boardwalk Gala Surge",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 45,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3 and Experience 45+"
+   },
+   "effect": {
+    "cash": 200,
+    "roll_d6_cash_mult": 25,
+    "clout": 3
+   },
+   "effect_line": "5h. Gain +$200 plus d6 x $25 rush tips and +3 Clout.",
+   "flavor": "When the harbor fireworks end, every booth fills at once and tips twice."
+  },
+  {
+   "id": "hosp_r10",
+   "role_path": "hospitality",
+   "slot": "R10",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Sous-Chef Rhythm",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4"
+   },
+   "effect": {
+    "cash": 315,
+    "joy": 6,
+    "shred_burnout": 1
+   },
+   "effect_line": "6h. Gain +$315, +6 Joy, and shred 1 Burnout.",
+   "flavor": "Prep tubs stacked, line humming, and nobody raises their voice all night."
+  },
+  {
+   "id": "hosp_r11",
+   "role_path": "hospitality",
+   "slot": "R11",
+   "kind": "role",
+   "type": "Social",
+   "band": "B3",
+   "name": "Chef's Table Tasting",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 55,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4 and Experience 55+"
+   },
+   "effect": {
+    "clout": 7,
+    "joy": 6,
+    "cash": 120
+   },
+   "effect_line": "4h. Gain +7 Clout, +6 Joy, and +$120.",
+   "flavor": "Six seats by the open kitchen and a two-month wait list by morning."
+  },
+  {
+   "id": "hosp_r12",
+   "role_path": "hospitality",
+   "slot": "R12",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Hospitality Group Consult",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 65,
+    "cred": 60,
+    "min_week": 1,
+    "label": "Credentials 60+ and Experience 65+"
+   },
+   "effect": {
+    "cash": 260,
+    "cred": 6,
+    "joy": 5
+   },
+   "effect_line": "5h. Gain +$260, +6 Credentials, and +5 Joy.",
+   "flavor": "Fix a neighbor's slow lunch menu in one afternoon and charge fair rates."
+  },
+  {
+   "id": "hosp_r13",
+   "role_path": "hospitality",
+   "slot": "R13",
+   "kind": "role",
+   "type": "Work",
+   "band": "B4",
+   "name": "Harborline Flagship Night",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 5,
+    "exp": 75,
+    "cred": 0,
+    "min_week": 13,
+    "label": "Tier 5 and Experience 75+"
+   },
+   "effect": {
+    "cash": 465,
+    "joy": 8,
+    "clout": 5
+   },
+   "effect_line": "6h. Gain +$465, +8 Joy, and +5 Clout.",
+   "flavor": "Lanterns over the pier, full dining room, and Roz Tuttle at table four."
+  },
+  {
+   "id": "hosp_r14",
+   "role_path": "hospitality",
+   "slot": "R14",
+   "kind": "role",
+   "type": "Capstone",
+   "band": "B4",
+   "name": "Crosstown's Favorite Table",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 6,
+    "exp": 85,
+    "cred": 90,
+    "min_week": 19,
+    "label": "Tier 6, Experience 85+ and Credentials 90+"
+   },
+   "effect": {
+    "cash": 630,
+    "joy": 10,
+    "clout": 8,
+    "shred_clutter": 2
+   },
+   "effect_line": "6h. Gain +$630, +10 Joy, +8 Clout, and shred 2 clutter.",
+   "flavor": "Your own neon sign over the awning, and the kitchen never runs cold."
+  },
+  {
+   "id": "ent_r01",
+   "role_path": "entrepreneur",
+   "slot": "R01",
+   "kind": "role",
+   "type": "Work",
+   "band": "B1",
+   "name": "Side-Table Pop-Up",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 1 (Starter)"
+   },
+   "effect": {
+    "cash": 85,
+    "clout": 2
+   },
+   "effect_line": "4h. Gain +$85 and +2 Clout.",
+   "flavor": "A folding table outside Southside Walk-Ups and a handwritten price card."
+  },
+  {
+   "id": "ent_r02",
+   "role_path": "entrepreneur",
+   "slot": "R02",
+   "kind": "role",
+   "type": "Hustle",
+   "band": "B1",
+   "name": "Weekend Flip Lot",
+   "cost_h": 3,
+   "cost_cash": 40,
+   "unlock": {
+    "tier": 1,
+    "exp": 10,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Experience 10+"
+   },
+   "effect": {
+    "roll_d6": {
+     "1-2": {
+      "cash": 40
+     },
+     "3-5": {
+      "cash": 130
+     },
+     "6": {
+      "cash": 220
+     }
+    }
+   },
+   "effect_line": "3h, -$40. Roll d6: 1-2 +$40; 3-5 +$130; 6 +$220.",
+   "flavor": "Buy the unmarked box at dawn, price it by noon, count the stack at six."
+  },
+  {
+   "id": "ent_r03",
+   "role_path": "entrepreneur",
+   "slot": "R03",
+   "kind": "role",
+   "type": "Study",
+   "band": "B1",
+   "name": "Small-Biz Permit Clinic",
+   "cost_h": 3,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 0,
+    "cred": 15,
+    "min_week": 1,
+    "label": "Credentials 15+"
+   },
+   "effect": {
+    "cred": 5,
+    "exp": 2
+   },
+   "effect_line": "3h. Gain +5 Credentials and +2 Experience.",
+   "flavor": "File the city license right the first time and skip the sticky permit queue."
+  },
+  {
+   "id": "ent_r04",
+   "role_path": "entrepreneur",
+   "slot": "R04",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Direct-to-Neighbor Drop",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2"
+   },
+   "effect": {
+    "cash": 145,
+    "draw": 1
+   },
+   "effect_line": "5h. Gain +$145 and draw 1 card.",
+   "flavor": "Cut out the middleman and hand the parcel across the porch yourself."
+  },
+  {
+   "id": "ent_r05",
+   "role_path": "entrepreneur",
+   "slot": "R05",
+   "kind": "role",
+   "type": "Utility",
+   "band": "B2",
+   "name": "Lean Pivot Cut",
+   "cost_h": 3,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 25,
+    "cred": 20,
+    "min_week": 1,
+    "label": "Experience 25+ and Credentials 20+"
+   },
+   "effect": {
+    "retire_plain_card": 1,
+    "cash": 100,
+    "clout": 3
+   },
+   "effect_line": "3h. Retire 1 plain card, gain +$100 and +3 Clout.",
+   "flavor": "Drop the product line nobody bought and sell the shelving for profit."
+  },
+  {
+   "id": "ent_r06",
+   "role_path": "entrepreneur",
+   "slot": "R06",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Local Merchant Retainer",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 2,
+    "exp": 30,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 2 and Experience 30+"
+   },
+   "effect": {
+    "cash": 155,
+    "clout": 3
+   },
+   "effect_line": "5h. Gain +$155 and +3 Clout.",
+   "flavor": "Three steady corner shops beat one flashy client who pays in sixty days."
+  },
+  {
+   "id": "ent_r07",
+   "role_path": "entrepreneur",
+   "slot": "R07",
+   "kind": "role",
+   "type": "Work",
+   "band": "B2",
+   "name": "Own Your Own Badge",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3"
+   },
+   "effect": {
+    "cash": 240,
+    "clout": 3,
+    "immune_firing_layoff_week": true
+   },
+   "effect_line": "6h. Gain +$240, +3 Clout; immune to Firing/Layoff penalties this week.",
+   "flavor": "Hard for Midtown to lay you off when your name is on the lease."
+  },
+  {
+   "id": "ent_r08",
+   "role_path": "entrepreneur",
+   "slot": "R08",
+   "kind": "role",
+   "type": "Study",
+   "band": "B3",
+   "name": "Supply-Chain Playbook",
+   "cost_h": 4,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 3,
+    "exp": 0,
+    "cred": 40,
+    "min_week": 1,
+    "label": "Tier 3 and Credentials 40+"
+   },
+   "effect": {
+    "cred": 7,
+    "cash": 90
+   },
+   "effect_line": "4h. Gain +7 Credentials and +$90.",
+   "flavor": "Map every route from Harborline to Northgate and trim two hours off delivery."
+  },
+  {
+   "id": "ent_r09",
+   "role_path": "entrepreneur",
+   "slot": "R09",
+   "kind": "role",
+   "type": "Hustle",
+   "band": "B3",
+   "name": "High-Stakes Seed Bet",
+   "cost_h": 4,
+   "cost_cash": 100,
+   "unlock": {
+    "tier": 3,
+    "exp": 45,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 3 and Experience 45+"
+   },
+   "effect": {
+    "roll_d6": {
+     "1": {
+      "cash": 50
+     },
+     "2-4": {
+      "cash": 260
+     },
+     "5-6": {
+      "cash": 440,
+      "clout": 4
+     }
+    }
+   },
+   "effect_line": "4h, -$100. Roll d6: 1 +$50; 2-4 +$260; 5-6 +$440/+4 Clout.",
+   "flavor": "Put a crisp hundred on the prototype and see if Crosstown bites."
+  },
+  {
+   "id": "ent_r10",
+   "role_path": "entrepreneur",
+   "slot": "R10",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Multi-Block Contract",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 0,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4"
+   },
+   "effect": {
+    "cash": 350,
+    "clout": 4
+   },
+   "effect_line": "6h. Gain +$350 and +4 Clout.",
+   "flavor": "Four storefronts signed before lunch, and your phone is still buzzing."
+  },
+  {
+   "id": "ent_r11",
+   "role_path": "entrepreneur",
+   "slot": "R11",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Bootstrap Leverage",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 4,
+    "exp": 55,
+    "cred": 0,
+    "min_week": 1,
+    "label": "Tier 4 and Experience 55+"
+   },
+   "effect": {
+    "cash": 280,
+    "joy": 5,
+    "next_deed_or_gear_discount": 75
+   },
+   "effect_line": "5h. Gain +$280, +5 Joy; your next Deed or Gear purchase is $75 off.",
+   "flavor": "Pay cash at the counter and watch the asking price drop by seventy-five."
+  },
+  {
+   "id": "ent_r12",
+   "role_path": "entrepreneur",
+   "slot": "R12",
+   "kind": "role",
+   "type": "Work",
+   "band": "B3",
+   "name": "Founder's Case Study",
+   "cost_h": 5,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 1,
+    "exp": 65,
+    "cred": 60,
+    "min_week": 1,
+    "label": "Credentials 60+ and Experience 65+"
+   },
+   "effect": {
+    "cash": 290,
+    "cred": 6,
+    "clout": 4
+   },
+   "effect_line": "5h. Gain +$290, +6 Credentials, and +4 Clout.",
+   "flavor": "Northgate's business class invites you back as the speaker who actually survived."
+  },
+  {
+   "id": "ent_r13",
+   "role_path": "entrepreneur",
+   "slot": "R13",
+   "kind": "role",
+   "type": "Work",
+   "band": "B4",
+   "name": "Series Expansion Rollout",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 5,
+    "exp": 75,
+    "cred": 0,
+    "min_week": 13,
+    "label": "Tier 5 and Experience 75+"
+   },
+   "effect": {
+    "cash": 510,
+    "clout": 6,
+    "draw": 1
+   },
+   "effect_line": "6h. Gain +$510, +6 Clout, and draw 1 card.",
+   "flavor": "Open the second storefront across town without borrowing a dime."
+  },
+  {
+   "id": "ent_r14",
+   "role_path": "entrepreneur",
+   "slot": "R14",
+   "kind": "role",
+   "type": "Capstone",
+   "band": "B4",
+   "name": "Crosstown Independent",
+   "cost_h": 6,
+   "cost_cash": 0,
+   "unlock": {
+    "tier": 6,
+    "exp": 85,
+    "cred": 90,
+    "min_week": 19,
+    "label": "Tier 6, Experience 85+ and Credentials 90+"
+   },
+   "effect": {
+    "cash": 700,
+    "clout": 9,
+    "joy": 5
+   },
+   "effect_line": "6h. Gain +$700, +9 Clout, and +5 Joy.",
+   "flavor": "Started with a folding table, ended owning the block and your own Mondays."
+  }
+ ]
+}

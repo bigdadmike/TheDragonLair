@@ -1,7 +1,7 @@
 {
  "format": "grindline_squares/1",
- "about": "GRINDLINE 0.7.3 GM square values and 1d6 bump rules (P0_GEM-165, Clock). Text fields are concise placeholders; Grindline/grindline_squares_text.json (Quill P0_GEM-166) overlays the final text with no code change.",
- "board_size": 28,
+ "about": "GRINDLINE 0.7.3 GM square values and 1d6 bump rules (P0_GEM-165, Clock). Text fields are concise placeholders; Grindline/grindline_squares_text.json (Quill P0_GEM-166) overlays the final text with no code change. 0.7.5: the 'board' block gives the track order (40 squares); new squares carry a 'board' geometry block for the 3D table.",
+ "board_size": 40,
  "rules": {
   "bump": {
    "enabled": true,
@@ -26,7 +26,9 @@
   "choice": "[{\"key\": \"a\", \"label\": \"...\", \"pay\": {\"cash\": 40, \"hours\": 2}, \"do\": {flat...}, \"bot_weight\": 1.0, \"text\": \"...\"}] a 'Walk on' option is always added; bots pick the highest bot_weight they can afford",
   "opens": "shop:<shop name> | exchange | insurance (a free visit to that window)",
   "keeps_built_in": "true = the square's existing rule (payday, family, audit, trap, shop counter, deed toll) still runs, and this effect is added on top",
-  "text tokens": "{name} {cash} {joy} {clout} {cred} {hours} {roll} {mover} {target} {n} {square}"
+  "text tokens": "{name} {cash} {joy} {clout} {cred} {hours} {roll} {mover} {target} {n} {square}",
+  "property_draw": "true = also draw a card from the property-event deck in grindline_property.json (events of kind 'draw')",
+  "type property": "a property square: grindline_property.py handles landing (buy / build / rent); no square popup"
  },
  "squares": [
   {
@@ -1008,6 +1010,663 @@
     ],
     "result": "+{joy} Joy and free shop visit."
    }
+  },
+  {
+   "idx": 28,
+   "id": "pine_ridge_lot",
+   "name": "Pine Ridge Lot",
+   "district": "Northgate",
+   "type": "property",
+   "keeps_built_in": false,
+   "effect": {
+    "lot_id": "lot_pine_ridge_lot"
+   },
+   "text": {
+    "title": "Pine Ridge Lot",
+    "flavor": [
+     "A For Sale sign leans on the Northgate curb."
+    ],
+    "result": ""
+   },
+   "board": {
+    "u_rad": 2.8238,
+    "x": -5.624,
+    "y": 0.073,
+    "z": 5.342,
+    "heading_deg": 130.3,
+    "building_xyz": [
+     -4.492,
+     0.073,
+     6.677
+    ],
+    "short": "Pine Ridge Lot",
+    "kind": "property",
+    "loop": "crossover"
+   },
+   "short": "Pine Ridge"
+  },
+  {
+   "idx": 29,
+   "id": "campus_crosswalk",
+   "name": "Campus Crosswalk",
+   "district": "Northgate",
+   "type": "event",
+   "keeps_built_in": false,
+   "effect": {
+    "property_draw": true,
+    "roll": {
+     "die": 6,
+     "results": [
+      {
+       "on": [
+        1
+       ],
+       "do": {
+        "cash": -30
+       },
+       "text": "Dropped textbook in a puddle. -$30."
+      },
+      {
+       "on": [
+        2,
+        3
+       ],
+       "do": {
+        "cred": 1,
+        "joy": 1
+       },
+       "text": "Free campus lecture flyer actually helps. +1 Cred, +1 Joy."
+      },
+      {
+       "on": [
+        4,
+        5
+       ],
+       "do": {
+        "cash": 35
+       },
+       "text": "Paid study-group survey at the crosswalk. +$35."
+      },
+      {
+       "on": [
+        6
+       ],
+       "do": {
+        "cash": 55,
+        "cred": 1
+       },
+       "text": "Dean buys coffee for the whole corner. +$55, +1 Cred."
+      }
+     ]
+    }
+   },
+   "text": {
+    "title": "Campus Crosswalk",
+    "flavor": [
+     "Northgate students rush the crossover with flyers and rumors."
+    ],
+    "result": "You rolled {roll}."
+   },
+   "board": {
+    "u_rad": 2.9349,
+    "x": -3.694,
+    "y": 0.058,
+    "z": 3.616,
+    "heading_deg": 133.1,
+    "building_xyz": [
+     -2.498,
+     0.058,
+     4.894
+    ],
+    "short": "Campus Crosswalk",
+    "kind": "event",
+    "loop": "crossover"
+   },
+   "short": "Crosswalk"
+  },
+  {
+   "idx": 30,
+   "id": "hilltop_parcel",
+   "name": "Hilltop Parcel",
+   "district": "Northgate",
+   "type": "property",
+   "keeps_built_in": false,
+   "effect": {
+    "lot_id": "lot_hilltop_parcel"
+   },
+   "text": {
+    "title": "Hilltop Parcel",
+    "flavor": [
+     "A quiet rise overlooking the Northgate quad."
+    ],
+    "result": ""
+   },
+   "board": {
+    "u_rad": 3.0396,
+    "x": -1.833,
+    "y": 0.053,
+    "z": 1.824,
+    "heading_deg": 134.5,
+    "building_xyz": [
+     -0.606,
+     0.053,
+     3.072
+    ],
+    "short": "Hilltop Parcel",
+    "kind": "property",
+    "loop": "crossover"
+   },
+   "short": "Hilltop"
+  },
+  {
+   "idx": 31,
+   "id": "plaza_gate_lot",
+   "name": "Plaza Gate Lot",
+   "district": "Midtown",
+   "type": "property",
+   "keeps_built_in": false,
+   "effect": {
+    "lot_id": "lot_plaza_gate_lot"
+   },
+   "text": {
+    "title": "Plaza Gate Lot",
+    "flavor": [
+     "Prime Midtown frontage two minutes from the brass doors."
+    ],
+    "result": ""
+   },
+   "board": {
+    "u_rad": 3.2439,
+    "x": 1.837,
+    "y": 0.063,
+    "z": -1.828,
+    "heading_deg": 134.5,
+    "building_xyz": [
+     3.064,
+     0.063,
+     -0.58
+    ],
+    "short": "Plaza Gate Lot",
+    "kind": "property",
+    "loop": "crossover"
+   },
+   "short": "Plaza Gate"
+  },
+  {
+   "idx": 32,
+   "id": "ticker_corner",
+   "name": "Ticker Corner",
+   "district": "Midtown",
+   "type": "event",
+   "keeps_built_in": false,
+   "effect": {
+    "property_draw": true,
+    "roll": {
+     "die": 6,
+     "results": [
+      {
+       "on": [
+        1
+       ],
+       "do": {
+        "cash": -40
+       },
+       "text": "Parking meter expired three seconds ago. -$40."
+      },
+      {
+       "on": [
+        2,
+        3
+       ],
+       "do": {
+        "clout": 1
+       },
+       "text": "Recognized by a Midtown director at the light. +1 Clout."
+      },
+      {
+       "on": [
+        4,
+        5
+       ],
+       "do": {
+        "cash": 40
+       },
+       "text": "Quick XTWN tip from a passing courier. +$40."
+      },
+      {
+       "on": [
+        6
+       ],
+       "do": {
+        "cash": 65,
+        "clout": 1
+       },
+       "text": "Lunch-hour referral lands right on the curb. +$65, +1 Clout."
+      }
+     ]
+    }
+   },
+   "text": {
+    "title": "Ticker Corner",
+    "flavor": [
+     "Midtown news tickers flash above the crossover."
+    ],
+    "result": "You rolled {roll}."
+   },
+   "board": {
+    "u_rad": 3.3485,
+    "x": 3.698,
+    "y": 0.087,
+    "z": -3.619,
+    "heading_deg": 133.1,
+    "building_xyz": [
+     4.894,
+     0.087,
+     -2.341
+    ],
+    "short": "Ticker Corner",
+    "kind": "event",
+    "loop": "crossover"
+   },
+   "short": "Ticker"
+  },
+  {
+   "idx": 33,
+   "id": "tower_shadow_parcel",
+   "name": "Tower Shadow Parcel",
+   "district": "Midtown",
+   "type": "property",
+   "keeps_built_in": false,
+   "effect": {
+    "lot_id": "lot_tower_shadow_parcel"
+   },
+   "text": {
+    "title": "Tower Shadow Parcel",
+    "flavor": [
+     "Narrow Midtown plot between two glass towers."
+    ],
+    "result": ""
+   },
+   "board": {
+    "u_rad": 3.4596,
+    "x": 5.628,
+    "y": 0.146,
+    "z": -5.346,
+    "heading_deg": 130.3,
+    "building_xyz": [
+     6.76,
+     0.146,
+     -4.011
+    ],
+    "short": "Tower Shadow Parcel",
+    "kind": "property",
+    "loop": "crossover"
+   },
+   "short": "Tower Shadow"
+  },
+  {
+   "idx": 34,
+   "id": "pier_nine_lot",
+   "name": "Pier Nine Lot",
+   "district": "Harborline",
+   "type": "property",
+   "keeps_built_in": false,
+   "effect": {
+    "lot_id": "lot_pier_nine_lot"
+   },
+   "text": {
+    "title": "Pier Nine Lot",
+    "flavor": [
+     "Salt breeze and clear sightlines to the slip."
+    ],
+    "result": ""
+   },
+   "board": {
+    "u_rad": 5.9654,
+    "x": 5.624,
+    "y": 0.189,
+    "z": 5.342,
+    "heading_deg": -130.3,
+    "building_xyz": [
+     6.756,
+     0.189,
+     4.007
+    ],
+    "short": "Pier Nine Lot",
+    "kind": "property",
+    "loop": "crossover"
+   },
+   "short": "Pier Nine"
+  },
+  {
+   "idx": 35,
+   "id": "bridge_toll_plaza",
+   "name": "Bridge Toll Plaza",
+   "district": "Harborline",
+   "type": "event",
+   "keeps_built_in": false,
+   "effect": {
+    "property_draw": true,
+    "roll": {
+     "die": 6,
+     "results": [
+      {
+       "on": [
+        1
+       ],
+       "do": {
+        "cash": -35
+       },
+       "text": "Bridge toll surcharge on exact-change lane. -$35."
+      },
+      {
+       "on": [
+        2,
+        3
+       ],
+       "do": {
+        "joy": 2
+       },
+       "text": "Harbor ferry horn echoes in the sun. +2 Joy."
+      },
+      {
+       "on": [
+        4,
+        5
+       ],
+       "do": {
+        "cash": 35,
+        "joy": 1
+       },
+       "text": "Pier vendor tosses in an extra bag of pretzels. +$35, +1 Joy."
+      },
+      {
+       "on": [
+        6
+       ],
+       "do": {
+        "cash": 60,
+        "shred": 1
+       },
+       "text": "Sea air clears the whole week out. +$60, shred 1 clutter."
+      }
+     ]
+    }
+   },
+   "text": {
+    "title": "Bridge Toll Plaza",
+    "flavor": [
+     "Harbor traffic funnels toward the span."
+    ],
+    "result": "You rolled {roll}."
+   },
+   "board": {
+    "u_rad": 6.0765,
+    "x": 3.694,
+    "y": 0.38,
+    "z": 3.615,
+    "heading_deg": -133.1,
+    "building_xyz": [
+     4.89,
+     0.38,
+     2.337
+    ],
+    "short": "Bridge Toll Plaza",
+    "kind": "event",
+    "loop": "crossover"
+   },
+   "short": "Bridge Toll"
+  },
+  {
+   "idx": 36,
+   "id": "lighthouse_lane",
+   "name": "Lighthouse Lane",
+   "district": "Harborline",
+   "type": "property",
+   "keeps_built_in": false,
+   "effect": {
+    "lot_id": "lot_lighthouse_lane"
+   },
+   "text": {
+    "title": "Lighthouse Lane",
+    "flavor": [
+     "Weathered pilings and the best sunset in Crosstown."
+    ],
+    "result": ""
+   },
+   "board": {
+    "u_rad": 6.1812,
+    "x": 1.833,
+    "y": 0.582,
+    "z": 1.824,
+    "heading_deg": -134.5,
+    "building_xyz": [
+     3.06,
+     0.582,
+     0.576
+    ],
+    "short": "Lighthouse Lane",
+    "kind": "property",
+    "loop": "crossover"
+   },
+   "short": "Lighthouse"
+  },
+  {
+   "idx": 37,
+   "id": "bridgefoot_garden",
+   "name": "Bridgefoot Garden",
+   "district": "Southside",
+   "type": "property",
+   "keeps_built_in": false,
+   "effect": {
+    "lot_id": "lot_bridgefoot_garden"
+   },
+   "text": {
+    "title": "Bridgefoot Garden",
+    "flavor": [
+     "Sunlit Southside corner right off the bridge ramp."
+    ],
+    "result": ""
+   },
+   "board": {
+    "u_rad": 0.1023,
+    "x": -1.837,
+    "y": 0.581,
+    "z": -1.828,
+    "heading_deg": -134.5,
+    "building_xyz": [
+     -0.61,
+     0.581,
+     -3.076
+    ],
+    "short": "Bridgefoot Garden",
+    "kind": "property",
+    "loop": "crossover"
+   },
+   "short": "Bridgefoot"
+  },
+  {
+   "idx": 38,
+   "id": "block_party_corner",
+   "name": "Block Party Corner",
+   "district": "Southside",
+   "type": "event",
+   "keeps_built_in": false,
+   "effect": {
+    "property_draw": true,
+    "roll": {
+     "die": 6,
+     "results": [
+      {
+       "on": [
+        1
+       ],
+       "do": {
+        "cash": -25
+       },
+       "text": "Chipped in for a burst street-grill tank. -$25."
+      },
+      {
+       "on": [
+        2,
+        3
+       ],
+       "do": {
+        "joy": 2
+       },
+       "text": "Neighbors hand you a folding chair and lemonade. +2 Joy."
+      },
+      {
+       "on": [
+        4,
+        5
+       ],
+       "do": {
+        "cash": 30,
+        "clout": 1
+       },
+       "text": "Stoop-sale flip pays for dinner. +$30, +1 Clout."
+      },
+      {
+       "on": [
+        6
+       ],
+       "do": {
+        "cash": 50,
+        "joy": 2
+       },
+       "text": "Raffle ticket wins the corner bakery basket. +$50, +2 Joy."
+      }
+     ]
+    }
+   },
+   "text": {
+    "title": "Block Party Corner",
+    "flavor": [
+     "Folding tables and music spill off the Southside stoop."
+    ],
+    "result": "You rolled {roll}."
+   },
+   "board": {
+    "u_rad": 0.2069,
+    "x": -3.698,
+    "y": 0.379,
+    "z": -3.619,
+    "heading_deg": -133.1,
+    "building_xyz": [
+     -2.502,
+     0.379,
+     -4.897
+    ],
+    "short": "Block Party Corner",
+    "kind": "event",
+    "loop": "crossover"
+   },
+   "short": "Block Party"
+  },
+  {
+   "idx": 39,
+   "id": "laundry_line_lot",
+   "name": "Laundry Line Lot",
+   "district": "Southside",
+   "type": "property",
+   "keeps_built_in": false,
+   "effect": {
+    "lot_id": "lot_laundry_line_lot"
+   },
+   "text": {
+    "title": "Laundry Line Lot",
+    "flavor": [
+     "Honest Southside brick just around the bend from home."
+    ],
+    "result": ""
+   },
+   "board": {
+    "u_rad": 0.318,
+    "x": -5.628,
+    "y": 0.189,
+    "z": -5.346,
+    "heading_deg": -130.3,
+    "building_xyz": [
+     -4.496,
+     0.189,
+     -6.681
+    ],
+    "short": "Laundry Line Lot",
+    "kind": "property",
+    "loop": "crossover"
+   },
+   "short": "Laundry Line"
   }
- ]
+ ],
+ "board": {
+  "order": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "start": 0,
+  "note": "0.7.5: track order of square ids. Ids 0-27 are the original squares; 28-39 stand on the two crossover roads. Board size = len(order); nothing in code assumes a size.",
+  "shortcuts": {
+   "rule": "resolve_then_optional_choice",
+   "squares": [
+    {
+     "from": 5,
+     "to": 21,
+     "label": "Crosstown Express to Harborline Lofts (#21)"
+    },
+    {
+     "from": 7,
+     "to": 14,
+     "label": "Campus Shuttle to Midtown Towers (#14)"
+    }
+   ],
+   "resolve_origin_square_first": true,
+   "resolve_destination_square_on_shortcut": false,
+   "human_choice": true,
+   "bot_take_probability": 0.35,
+   "bot_auto_roll_face_fallback": [
+    5,
+    6
+   ],
+   "note": "Fixes GEM-157 bug where 2-6 shortcuts skipped #5/#7 and starved Northgate #8-13 (Northgate rises from 74%->92% on 28-sq and 78%->96% on 40-sq)."
+  }
+ }
 }

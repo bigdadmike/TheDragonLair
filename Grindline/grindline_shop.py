@@ -247,12 +247,17 @@ class Shop:
                 extras = []
                 r060 = (self.ctx or {}).get("data", {}).get("meta", {}).get("rules_060") if isinstance(getattr(self, "ctx", None), dict) else None
                 if name == "Pawn & Refurb":
-                    if not haggled:
+                    # 0.7.7 (Michael's bug): nothing left on the shelf means nothing to haggle on
+                    left = self._haggle_rows(rows, p)
+                    h_why = ("Already haggled this visit" if haggled else
+                             (None if left else ("Nothing here you can buy yet" if self._haggle_rows(rows)
+                                                 else "Nothing left to haggle on")))
+                    if not h_why:
                         extras.append("h haggle")
                     menu_opts.append({
                         "key": "h", "label": "Haggle", "cost": "Free", "effect": "25% off on 14+",
                         "button_label": "Haggle · Free · 25% off on 14+",
-                        "disabled": haggled, "disabled_reason": ("Already haggled this visit" if haggled else None),
+                        "disabled": bool(h_why), "disabled_reason": h_why,
                         "category": "action",
                     })
                 if name == "The Boardwalk":
@@ -306,7 +311,7 @@ class Shop:
                     roll = self.rng.randint(1, 20)
                     tot = roll + m["clout"] // 10
                     if tot >= 14:
-                        pick = self._choose_row(rows, " Haggle on which item? ")
+                        pick = self._choose_row(rows, " Haggle on which item? ", p)
                         if pick:
                             disc[pick] = 0.25
                             self.say(f"   Rolled {roll} +{m['clout'] // 10} = {tot}. The owner sighs. 25% off the {self.items[pick]['name']}.")
@@ -317,6 +322,9 @@ class Shop:
                         self.ticker.append("The Pawn & Refurb owner says somebody tried to haggle with him. Prices are up. You know who you are.")
                     else:
                         self.say(f"   Rolled {roll} +{m['clout'] // 10} = {tot}. The owner shrugs. The price is the price.")
+                    continue
+                if a == "h" and name == "Pawn & Refurb":
+                    self.say(f"   {h_why or 'Not now'}.")     # 0.7.7: say why instead of 'type a number'
                     continue
                 if a == "w" and "w spin the Prize Wheel ($10)" in extras:
                     spun = True
@@ -438,10 +446,21 @@ class Shop:
         w = w.replace(" The life-sim's quiet second path.", "")
         return w.strip()
 
-    def _choose_row(self, rows, prompt):
+    def _haggle_rows(self, rows, p=None):
+        """Rows a haggle can still go on: unsold items, not an upgrade you already own, and (0.7.8) nothing
+        above your tier, since a discount you can't use wastes the visit's one haggle."""
+        tier = int(getattr(p, "tier", 99) or 99) if p is not None else 99
+        return [r for r in rows if isinstance(r, str) and r in self.items
+                and not (self.items[r].get("kind") == "upgrade" and r in self.upgrades)
+                and int(self.items[r].get("buy_tier", 1) or 1) <= tier]
+
+    def _choose_row(self, rows, prompt, p=None):
         opts = []
+        ok = set(self._haggle_rows(rows, p))
+        if not ok:
+            return None                 # 0.7.7: never open a pick window with nothing in it
         for i, r in enumerate(rows, 1):
-            if isinstance(r, str) and r in self.items:
+            if r in ok:
                 it = self.items[r]
                 opts.append({
                     "key": str(i), "label": it["name"], "cost": "", "effect": "25% off",
@@ -452,13 +471,14 @@ class Shop:
             "title": "Haggle Success",
             "subtitle": "Pick which item gets 25% off.",
             "input_mode": "buttons",
-            "options": opts,
+            "options": opts + [{"key": "", "label": "Never mind", "button_label": "Never mind", "cost": "",
+                                "effect": "", "disabled": False, "disabled_reason": None, "category": "leave"}],
         })
         try:
             a = self.ask(prompt).strip()
         finally:
             _set_menu(None)
-        if a.isdigit() and 1 <= int(a) <= len(rows) and isinstance(rows[int(a) - 1], str):
+        if a.isdigit() and 1 <= int(a) <= len(rows) and rows[int(a) - 1] in ok:
             return rows[int(a) - 1]
         return None
 

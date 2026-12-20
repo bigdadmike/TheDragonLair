@@ -1,0 +1,805 @@
+{
+ "format": "grindline_lots/1",
+ "about": "GRINDLINE 0.7.5 property file from Clock's GEM-178 v2 (grindline_board_075_CLOCK_v1.json). Quill's GEM-179 words lay over it from grindline_property_text.json.",
+ "rules": {
+  "first_lap_locked": true,
+  "first_lap_rule": "FIXED (Michael, 2026-12-19): no seat may buy a lot until it has passed or landed on START (#0) once after the season begins. Applies to the human, rivals and bots. The road into START (squares 34-39) is still lap 1. Locked lots show 'Opens after your first lap'.",
+  "trigger": "property_square",
+  "trigger_note": "Each lot lives on its own crossover property square (idx 28, 30, 31, 33, 34, 36, 37, 39). Landing on an unowned square offers Buy (if lap 1 complete and tier/cred gates met); landing on yours offers Upgrade; landing on another seat's charges capped rent.",
+  "deeds_coexistence": "Both stay and stay distinct: existing District Deeds (#0-27) are commercial business-block stakes (bought via Deed cards, flat $25 toll + monthly dividend), while Property Squares (#28-39) are Monopoly-style residential real estate (bought on landing after Lap 1, 2 upgrades, Sunday tenants, upkeep, tax, repairs, and property events).",
+  "max_lots_per_seat": 3,
+  "max_level": 2,
+  "buy_once_per_week": true,
+  "upgrade_from_window": true,
+  "one_property_deal_per_week": true,
+  "rent": {
+   "cap_per_landing": 90,
+   "cap_pct_of_payer_cash": 0.25,
+   "owner_must_not_be_jailed": true,
+   "half_rent_if_payer_is_last_in_networth": true,
+   "district_set_bonus": {
+    "all_lots_in_district": 1.25,
+    "note": "Owning both property squares in a district adds 1.25x to rent (still capped at $90 and 25% of payer cash)."
+   }
+  },
+  "sunday_bill": {
+   "upkeep_per_level": [
+    4,
+    10,
+    18
+   ],
+   "property_tax_pct_of_value": 0.005,
+   "billed_with": "insurance premiums, on the same Sunday bill line-up",
+   "cannot_pay": "bank force-sells the seat's cheapest lot at sell_back_pct (0.70) before applying unpaid-bill debt/Burnout"
+  },
+  "sell_back_pct": 0.7,
+  "market": {
+   "value_multiplier_start": 1.0,
+   "value_multiplier_min": 0.7,
+   "value_multiplier_max": 1.4,
+   "note": "One town-wide multiplier on lot values (buy price, sell-back, tax). Rent and tenant income do not move with it, so a crash never makes rent unpayable."
+  },
+  "repairs": {
+   "rng": "isolated (seed*419+23), so repairs never shift the rest of the season's dice",
+   "weekly_chance_per_lot_by_level": [
+    0.04,
+    0.08,
+    0.11
+   ],
+   "home_policy_covers": {
+    "policy_id": "renters_property",
+    "standard_cover_pct": 0.75,
+    "cut_rate_cover_pct": 0.5,
+    "cut_rate_section_4b_denial_d6": 1,
+    "cut_rate_denial_fee": 35,
+    "note": "Harborline Shield (Renters/Property Policy from GEM-126) covers property repairs: Standard pays 75% ($0 fee), Cut-Rate pays 50% on d6=2..6 or denies under Section 4B + $35 adjuster fee on d6=1."
+   },
+   "good_tenant_chance": 0.05
+  },
+  "bots": {
+   "buy_if_cash_after_at_least_weeks_of_bills": 2,
+   "upgrade_if_cash_after_at_least_weeks_of_bills": 3,
+   "prefer": "cheapest unlocked lot first; never buy a lot that would put them over max_lots_per_seat (3)",
+   "easy_mode_rival_rent_to_human_pct": 0.5
+  },
+  "tenant_income_note": "each lot's 'income' list is what its tenants pay every Sunday at each level (an empty lot earns $0)"
+ },
+ "districts": {
+  "Southside": {
+   "tier_gate": 1,
+   "credential_gate": null,
+   "credential_min": 0
+  },
+  "Northgate": {
+   "tier_gate": 2,
+   "credential_gate": null,
+   "credential_min": 15
+  },
+  "Midtown": {
+   "tier_gate": 3,
+   "credential_gate": null,
+   "credential_min": 30
+  },
+  "Harborline": {
+   "tier_gate": 3,
+   "credential_gate": "any_degree_or_license",
+   "credential_min": 45
+  }
+ },
+ "levels": [
+  {
+   "level": 0,
+   "id": "lot",
+   "name": "Empty lot"
+  },
+  {
+   "level": 1,
+   "id": "fixer",
+   "name": "Fixer-upper rental"
+  },
+  {
+   "level": 2,
+   "id": "nice",
+   "name": "Nice place"
+  }
+ ],
+ "lots": [
+  {
+   "id": "lot_pine_ridge_lot",
+   "name": "Pine Ridge Lot",
+   "district": "Northgate",
+   "square": 28,
+   "price": 420,
+   "upgrade_cost": [
+    260,
+    440
+   ],
+   "rent": [
+    25,
+    50,
+    75
+   ],
+   "income": [
+    0,
+    23,
+    52
+   ],
+   "text": {
+    "title": "Pine Ridge Lot",
+    "sale": "A patch of Northgate with your name almost on it.",
+    "level_names": [
+     "Empty lot",
+     "Student rental",
+     "Faculty bungalow"
+    ]
+   }
+  },
+  {
+   "id": "lot_hilltop_parcel",
+   "name": "Hilltop Parcel",
+   "district": "Northgate",
+   "square": 30,
+   "price": 420,
+   "upgrade_cost": [
+    260,
+    440
+   ],
+   "rent": [
+    25,
+    50,
+    75
+   ],
+   "income": [
+    0,
+    23,
+    52
+   ],
+   "text": {
+    "title": "Hilltop Parcel",
+    "sale": "Quiet hilltop frontage near campus.",
+    "level_names": [
+     "Empty lot",
+     "Student rental",
+     "Faculty bungalow"
+    ]
+   }
+  },
+  {
+   "id": "lot_plaza_gate_lot",
+   "name": "Plaza Gate Lot",
+   "district": "Midtown",
+   "square": 31,
+   "price": 620,
+   "upgrade_cost": [
+    340,
+    580
+   ],
+   "rent": [
+    35,
+    70,
+    90
+   ],
+   "income": [
+    0,
+    32,
+    68
+   ],
+   "text": {
+    "title": "Plaza Gate Lot",
+    "sale": "Steps from Midtown lobbies and transit.",
+    "level_names": [
+     "Empty lot",
+     "Loft rental",
+     "Glass condo"
+    ]
+   }
+  },
+  {
+   "id": "lot_tower_shadow_parcel",
+   "name": "Tower Shadow Parcel",
+   "district": "Midtown",
+   "square": 33,
+   "price": 620,
+   "upgrade_cost": [
+    340,
+    580
+   ],
+   "rent": [
+    35,
+    70,
+    90
+   ],
+   "income": [
+    0,
+    32,
+    68
+   ],
+   "text": {
+    "title": "Tower Shadow Parcel",
+    "sale": "High-demand Midtown corner lot.",
+    "level_names": [
+     "Empty lot",
+     "Loft rental",
+     "Glass condo"
+    ]
+   }
+  },
+  {
+   "id": "lot_pier_nine_lot",
+   "name": "Pier Nine Lot",
+   "district": "Harborline",
+   "square": 34,
+   "price": 740,
+   "upgrade_cost": [
+    380,
+    640
+   ],
+   "rent": [
+    45,
+    80,
+    90
+   ],
+   "income": [
+    0,
+    36,
+    76
+   ],
+   "text": {
+    "title": "Pier Nine Lot",
+    "sale": "Waterfront frontage on the Harborline slip.",
+    "level_names": [
+     "Empty lot",
+     "Beach shack rental",
+     "Harbor house"
+    ]
+   }
+  },
+  {
+   "id": "lot_lighthouse_lane",
+   "name": "Lighthouse Lane",
+   "district": "Harborline",
+   "square": 36,
+   "price": 740,
+   "upgrade_cost": [
+    380,
+    640
+   ],
+   "rent": [
+    45,
+    80,
+    90
+   ],
+   "income": [
+    0,
+    36,
+    76
+   ],
+   "text": {
+    "title": "Lighthouse Lane",
+    "sale": "Bright corner lot by the harbor beacon.",
+    "level_names": [
+     "Empty lot",
+     "Beach shack rental",
+     "Harbor house"
+    ]
+   }
+  },
+  {
+   "id": "lot_bridgefoot_garden",
+   "name": "Bridgefoot Garden",
+   "district": "Southside",
+   "square": 37,
+   "price": 260,
+   "upgrade_cost": [
+    180,
+    320
+   ],
+   "rent": [
+    15,
+    30,
+    45
+   ],
+   "income": [
+    0,
+    17,
+    38
+   ],
+   "text": {
+    "title": "Bridgefoot Garden",
+    "sale": "Starter Southside plot with good light.",
+    "level_names": [
+     "Empty lot",
+     "Walk-up rental",
+     "Cozy duplex"
+    ]
+   }
+  },
+  {
+   "id": "lot_laundry_line_lot",
+   "name": "Laundry Line Lot",
+   "district": "Southside",
+   "square": 39,
+   "price": 260,
+   "upgrade_cost": [
+    180,
+    320
+   ],
+   "rent": [
+    15,
+    30,
+    45
+   ],
+   "income": [
+    0,
+    17,
+    38
+   ],
+   "text": {
+    "title": "Laundry Line Lot",
+    "sale": "Affordable Southside lot close to home.",
+    "level_names": [
+     "Empty lot",
+     "Walk-up rental",
+     "Cozy duplex"
+    ]
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "ev_fair_week",
+   "kind": "market",
+   "weeks": [
+    9,
+    18,
+    27,
+    36,
+    45
+   ],
+   "do": {
+    "value_multiplier": 0.05
+   },
+   "text": {
+    "title": "Fair Week",
+    "body": "The ferris wheel is up and so are prices. Lot values +5%."
+   }
+  },
+  {
+   "id": "ev_crash",
+   "kind": "market",
+   "chance_per_week": 0.04,
+   "act_min": 2,
+   "do": {
+    "value_multiplier": -0.15
+   },
+   "text": {
+    "title": "Housing Wobble",
+    "body": "A pundit on TV said correction. Lot values -15%."
+   }
+  },
+  {
+   "id": "ev_tax_reassess",
+   "kind": "tax",
+   "weeks": [
+    18,
+    36
+   ],
+   "do": {
+    "one_time_tax_pct_of_value": 0.03
+   },
+   "text": {
+    "title": "Reassessment Day",
+    "body": "City Hall measured your lawn with a ruler. One-time tax of 3% of value."
+   }
+  },
+  {
+   "id": "rep_pipe",
+   "kind": "repair",
+   "levels": [
+    1,
+    2
+   ],
+   "cost": 60,
+   "text": {
+    "title": "Burst Pipe",
+    "body": "A tenant reports a small indoor river. -{cash}."
+   }
+  },
+  {
+   "id": "rep_roof",
+   "kind": "repair",
+   "levels": [
+    1,
+    2
+   ],
+   "cost": 105,
+   "text": {
+    "title": "Roof Leak",
+    "body": "The ceiling has opinions about rain. -{cash}."
+   }
+  },
+  {
+   "id": "rep_weeds",
+   "kind": "repair",
+   "levels": [
+    0
+   ],
+   "cost": 15,
+   "text": {
+    "title": "Weed Notice",
+    "body": "The city would like your lot to stop being a jungle. -{cash}."
+   }
+  },
+  {
+   "id": "good_tenant",
+   "kind": "bonus",
+   "levels": [
+    1,
+    2
+   ],
+   "do": {
+    "cash": 30,
+    "joy": 1
+   },
+   "text": {
+    "title": "Tenant Thank-You",
+    "body": "Your tenant left cookies and paid early. +{cash}, +{joy} Joy."
+   }
+  },
+  {
+   "id": "draw_open_house",
+   "kind": "draw",
+   "for": "nonowner",
+   "do": {
+    "discount_next_lot_pct": 0.2
+   },
+   "text": {
+    "title": "Open House",
+    "body": "The agent likes your vibe. 20% off the next lot you buy."
+   }
+  },
+  {
+   "id": "draw_first_time_grant",
+   "kind": "draw",
+   "for": "nonowner",
+   "do": {
+    "cash": 75
+   },
+   "text": {
+    "title": "First-Time Buyer Grant",
+    "body": "City housing office approves a starter grant. +{cash}."
+   }
+  },
+  {
+   "id": "draw_renter_credit",
+   "kind": "draw",
+   "for": "nonowner",
+   "do": {
+    "cash": 45,
+    "joy": 1
+   },
+   "text": {
+    "title": "Renter Credit",
+    "body": "Your lease qualifies for a neighborhood rebate. +{cash}, +{joy} Joy."
+   }
+  },
+  {
+   "id": "draw_rent_rebate",
+   "kind": "draw",
+   "for": "any",
+   "do": {
+    "cash": 40
+   },
+   "text": {
+    "title": "Rent Rebate",
+    "body": "The city admits it overcharged everyone. +{cash}."
+   }
+  },
+  {
+   "id": "draw_zoning_hearing",
+   "kind": "draw",
+   "for": "any",
+   "do": {
+    "joy": -1
+   },
+   "text": {
+    "title": "Zoning Hearing",
+    "body": "Three hours arguing about a fence height. -{joy} Joy."
+   }
+  },
+  {
+   "id": "draw_street_mural",
+   "kind": "draw",
+   "for": "any",
+   "do": {
+    "clout": 2,
+    "joy": 1
+   },
+   "text": {
+    "title": "Street Mural",
+    "body": "Local artists brighten the crossover wall. +{clout} Clout, +{joy} Joy."
+   }
+  },
+  {
+   "id": "draw_tax_refund",
+   "kind": "draw",
+   "for": "owner",
+   "do": {
+    "cash": 60
+   },
+   "text": {
+    "title": "Tax Refund",
+    "body": "A form you never read pays you back. +{cash}."
+   }
+  },
+  {
+   "id": "draw_burst_main",
+   "kind": "draw",
+   "for": "owner",
+   "do": {
+    "repair_worst_lot": 90
+   },
+   "text": {
+    "title": "Water Main Bursts",
+    "body": "Your priciest lot is briefly a pond. -{cash}."
+   }
+  },
+  {
+   "id": "draw_tenant_cookies",
+   "kind": "draw",
+   "for": "owner",
+   "do": {
+    "cash": 30,
+    "joy": 1
+   },
+   "text": {
+    "title": "Tenant Cookies",
+    "body": "Your tenants baked and paid early. +{cash}, +{joy} Joy."
+   }
+  },
+  {
+   "id": "draw_curb_appeal",
+   "kind": "draw",
+   "for": "owner",
+   "do": {
+    "clout": 2,
+    "cash": 25
+   },
+   "text": {
+    "title": "Curb Appeal Feature",
+    "body": "The Crosstown Herald snaps your porch. +{cash}, +{clout} Clout."
+   }
+  },
+  {
+   "id": "draw_inspector_visit",
+   "kind": "draw",
+   "for": "owner",
+   "do": {
+    "repair_worst_lot": 55
+   },
+   "text": {
+    "title": "Code Inspector",
+    "body": "Handrail is half an inch low. Fix costs -{cash}."
+   }
+  },
+  {
+   "id": "draw_market_buzz",
+   "kind": "draw",
+   "for": "owner",
+   "do": {
+    "value_multiplier": 0.05
+   },
+   "text": {
+    "title": "Neighborhood Buzz",
+    "body": "A new cafe opens nearby. Town lot values +5%."
+   }
+  },
+  {
+   "id": "draw_stoop_swap",
+   "kind": "draw",
+   "for": "any",
+   "do": {
+    "joy": 2
+   },
+   "text": {
+    "title": "Sidewalk Plant Swap",
+    "body": "Neighbors trade basil pots and spare bookshelves on the curb. +{joy} Joy."
+   }
+  },
+  {
+   "id": "draw_gutter_surprise",
+   "kind": "draw",
+   "for": "owner",
+   "do": {
+    "repair_worst_lot": 45
+   },
+   "text": {
+    "title": "Gutter Inspection Note",
+    "body": "The inspector left a polite pink slip on {lot} about downspout bolts. -{cash}."
+   }
+  },
+  {
+   "id": "draw_good_review",
+   "kind": "draw",
+   "for": "owner",
+   "do": {
+    "joy": 2
+   },
+   "text": {
+    "title": "Fair-Landlord Mention",
+    "body": "The neighborhood board praises your upkeep at {lot}. +{joy} Joy."
+   }
+  },
+  {
+   "id": "draw_moving_van_tip",
+   "kind": "draw",
+   "for": "nonowner",
+   "do": {
+    "joy": 1,
+    "discount_next_lot_pct": 0.1
+   },
+   "text": {
+    "title": "Broker Tip on the Corner",
+    "body": "A tired moving crew tells you which crossover lots are priced soft. +{joy} Joy."
+   }
+  },
+  {
+   "id": "draw_utility_credit",
+   "kind": "draw",
+   "for": "any",
+   "do": {
+    "cash": 35
+   },
+   "text": {
+    "title": "Solar Grid Credit",
+    "body": "Sunny week on the municipal meters puts change back in your account. +{cash}."
+   }
+  },
+  {
+   "id": "rep_fence_slats",
+   "kind": "repair",
+   "levels": [
+    0
+   ],
+   "cost": 25,
+   "text": {
+    "title": "Leaning Fence Slats",
+    "body": "A gust off the bay tipped three boards on {lot}. Quick carpenter bill: -{cash}."
+   }
+  },
+  {
+   "id": "rep_curb_permit",
+   "kind": "repair",
+   "levels": [
+    0
+   ],
+   "cost": 20,
+   "text": {
+    "title": "Sidewalk Chalk Permit",
+    "body": "The lot boundary stake at {lot} needs a fresh municipal sticker. -{cash}."
+   }
+  },
+  {
+   "id": "rep_stray_sofa",
+   "kind": "repair",
+   "levels": [
+    0
+   ],
+   "cost": 30,
+   "text": {
+    "title": "Mystery Curb Sofa",
+    "body": "Someone left a floral couch on {lot} overnight. Haul-away fee: -{cash}."
+   }
+  },
+  {
+   "id": "rep_boiler",
+   "kind": "repair",
+   "levels": [
+    1,
+    2
+   ],
+   "cost": 80,
+   "text": {
+    "title": "Grumpy Radiator Valve",
+    "body": "The heater at {lot} clanks in morse code until a plumber tunes it. -{cash}."
+   }
+  },
+  {
+   "id": "rep_porch_step",
+   "kind": "repair",
+   "levels": [
+    1,
+    2
+   ],
+   "cost": 45,
+   "text": {
+    "title": "Wobbly Front Step",
+    "body": "One loose brick on the stoop at {lot} needs fresh mortar before Friday. -{cash}."
+   }
+  },
+  {
+   "id": "rep_buzzer",
+   "kind": "repair",
+   "levels": [
+    1,
+    2
+   ],
+   "cost": 50,
+   "text": {
+    "title": "Intercom Buzz Loop",
+    "body": "The front buzzer at {lot} only speaks static. Electrician call: -{cash}."
+   }
+  },
+  {
+   "id": "rep_window_seal",
+   "kind": "repair",
+   "levels": [
+    1,
+    2
+   ],
+   "cost": 55,
+   "text": {
+    "title": "Drafty Window Caulk",
+    "body": "Fresh weatherstripping at {lot} keeps your tenants warm and dry. -{cash}."
+   }
+  },
+  {
+   "id": "ev_transit_upgrade",
+   "kind": "market",
+   "chance_per_week": 0.04,
+   "act_min": 2,
+   "do": {
+    "value_multiplier": 0.08
+   },
+   "text": {
+    "title": "New Crossover Bus Shelters",
+    "body": "Fresh benches and rain roofs along the crossover lift lot values +8%."
+   }
+  },
+  {
+   "id": "ev_interest_chill",
+   "kind": "market",
+   "chance_per_week": 0.04,
+   "act_min": 2,
+   "do": {
+    "value_multiplier": -0.08
+   },
+   "text": {
+    "title": "Broker Cold Feet",
+    "body": "Midtown lenders tighten their ties for a week. Lot values cool -8%."
+   }
+  },
+  {
+   "id": "ev_mural_grant",
+   "kind": "bonus",
+   "chance_per_week": 0.05,
+   "levels": [
+    1,
+    2
+   ],
+   "do": {
+    "joy": 2
+   },
+   "text": {
+    "title": "Neighborhood Mural Grant",
+    "body": "Local artists painted a kawaii cat on the side wall of {lot}. +{joy} Joy."
+   }
+  },
+  {
+   "id": "ev_permit_holiday",
+   "kind": "bonus",
+   "chance_per_week": 0.04,
+   "act_min": 2,
+   "do": {
+    "upgrade_discount_pct": 0.15
+   },
+   "text": {
+    "title": "Builder Permit Holiday",
+    "body": "City Hall waived filing stamps this week. Upgrades feel lighter on the wallet."
+   }
+  }
+ ],
+ "ui": {},
+ "text_tokens": "{name} {lot} {owner} {payer} {cash} {joy} {clout} {level} {price} {rent} {value} {week}",
+ "_note_077": "0.7.7 (GEM-202): Clock's GEM-182 property patch: lot income up a little per district, upkeep 4/10/18, tax 0.5% of value, bots buy at 2 and upgrade at 3 weeks of bills spare."
+}

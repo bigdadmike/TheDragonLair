@@ -246,7 +246,7 @@
  "acts": {
   "1": {
    "open": "Act One: Minimum Wage, Maximum Rent. Everyone starts at the bottom. Some people like the view.",
-   "close": "That's Act One. You've paid rent six times. Each one felt personal."
+   "close": "That's Act One. You've paid rent every week of it. Each one felt personal."
   },
   "2": {
    "open": "Act Two: The Cubicle Ladder. The rungs are closer together now. So are the elbows.",
@@ -523,13 +523,13 @@
   "promotion_gates": {
    "_use": "GEM-20 ruling (Clock): Tier 5 interviews open week 13 (Act 3), Tier 6 week 19 (Act 4). {tier} is 5 or 6, {week} is 13 or 19. Locked lines show when a player who meets the Credential and Clout floors tries to interview early. Open lines are Roz one-liners for the Monday the gate opens.",
    "locked": {
-    "5": "The panel isn't seeing Tier 5 candidates until week 13. Until then, collect Credentials and friends.",
-    "6": "Tier 6 interviews don't open until week 19. The corner office will keep, and so will the view.",
+    "5": "The panel isn't seeing Tier 5 candidates until week {week}. Until then, collect Credentials and friends.",
+    "6": "Tier 6 interviews don't open until week {week}. The corner office will keep, and so will the view.",
     "generic": "Tier {tier} interviews open in week {week}. The panel is on its summer reading."
    },
    "open": {
-    "5": "Week 13: Act Three, and the Tier 5 doors swing open. Interviews start this week. Polish the good shoes.",
-    "6": "Week 19: Act Four, and Tier 6 opens. Mind the view up there; it's a long way down, and nobody takes the stairs."
+    "5": "Week {week}: Act {act_word}, and the Tier 5 doors swing open. Interviews start this week. Polish the good shoes.",
+    "6": "Week {week}: Act {act_word}, and Tier 6 opens. Mind the view up there; it's a long way down, and nobody takes the stairs."
    },
    "clout_slip": {
     "_use": "-1 Clout (floor 0) in any week a seat plays no Network or Clout card.",

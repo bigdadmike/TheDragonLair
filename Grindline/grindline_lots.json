@@ -504,6 +504,234 @@
     0.287
    ],
    "scale": 1.0
+  },
+  "30": {
+   "xyz": [
+    -0.184,
+    0.053,
+    3.499
+   ],
+   "yaw": 180.0,
+   "label": "Hilltop",
+   "label_xz": [
+    -0.184,
+    4.705
+   ],
+   "label_half": [
+    1.055,
+    0.29
+   ],
+   "scale": 0.8,
+   "added": "0.7.5 stand-in (Prism GEM-167 repaints the mat)"
+  },
+  "36": {
+   "xyz": [
+    3.482,
+    0.582,
+    0.149
+   ],
+   "yaw": 180.0,
+   "label": "Lighthouse",
+   "label_xz": [
+    5.94,
+    0.149
+   ],
+   "label_half": [
+    1.43,
+    0.29
+   ],
+   "scale": 0.8,
+   "added": "0.7.5 stand-in (Prism GEM-167 repaints the mat)"
+  },
+  "31": {
+   "xyz": [
+    4.643,
+    0.063,
+    -1.714
+   ],
+   "yaw": 180.0,
+   "label": "Plaza Gate",
+   "label_xz": [
+    6.861,
+    -1.714
+   ],
+   "label_half": [
+    1.43,
+    0.29
+   ],
+   "scale": 0.52,
+   "added": "0.7.5 stand-in (Prism GEM-167 repaints the mat)"
+  },
+  "37": {
+   "xyz": [
+    -3.485,
+    0.581,
+    -0.153
+   ],
+   "yaw": 180.0,
+   "label": "Bridgefoot",
+   "label_xz": [
+    -5.943,
+    -0.153
+   ],
+   "label_half": [
+    1.43,
+    0.29
+   ],
+   "scale": 0.8,
+   "added": "0.7.5 stand-in (Prism GEM-167 repaints the mat)"
+  },
+  "35": {
+   "xyz": [
+    2.088,
+    0.38,
+    5.331
+   ],
+   "yaw": 180.0,
+   "label": "Bridge Toll",
+   "label_xz": [
+    2.088,
+    6.537
+   ],
+   "label_half": [
+    1.555,
+    0.29
+   ],
+   "scale": 0.8,
+   "added": "0.7.5 stand-in (Prism GEM-167 repaints the mat)"
+  },
+  "29": {
+   "xyz": [
+    -5.3,
+    0.058,
+    1.9
+   ],
+   "yaw": 180.0,
+   "label": "Crosswalk",
+   "label_xz": [
+    -7.633,
+    1.9
+   ],
+   "label_half": [
+    1.305,
+    0.29
+   ],
+   "scale": 0.8,
+   "added": "0.7.5 stand-in (Prism GEM-167 repaints the mat)"
+  },
+  "32": {
+   "xyz": [
+    3.261,
+    0.087,
+    -6.428
+   ],
+   "yaw": 180.0,
+   "label": "Ticker",
+   "label_xz": [
+    3.261,
+    -7.634
+   ],
+   "label_half": [
+    0.93,
+    0.29
+   ],
+   "scale": 0.8,
+   "added": "0.7.5 stand-in (Prism GEM-167 repaints the mat)"
+  },
+  "38": {
+   "xyz": [
+    -5.654,
+    0.379,
+    -2.231
+   ],
+   "yaw": 180.0,
+   "label": "Block Party",
+   "label_xz": [
+    -8.237,
+    -2.231
+   ],
+   "label_half": [
+    1.555,
+    0.29
+   ],
+   "scale": 0.8,
+   "added": "0.7.5 stand-in (Prism GEM-167 repaints the mat)"
+  },
+  "28": {
+   "xyz": [
+    -3.922,
+    0.073,
+    6.98
+   ],
+   "yaw": 180.0,
+   "label": "Pine Ridge",
+   "label_xz": [
+    -1.464,
+    6.98
+   ],
+   "label_half": [
+    1.43,
+    0.29
+   ],
+   "scale": 0.8,
+   "added": "0.7.5 stand-in (Prism GEM-167 repaints the mat)"
+  },
+  "34": {
+   "xyz": [
+    7.143,
+    0.189,
+    3.549
+   ],
+   "yaw": 180.0,
+   "label": "Pier Nine",
+   "label_xz": [
+    7.143,
+    2.343
+   ],
+   "label_half": [
+    1.305,
+    0.29
+   ],
+   "scale": 0.8,
+   "added": "0.7.5 stand-in (Prism GEM-167 repaints the mat)"
+  },
+  "33": {
+   "xyz": [
+    7.147,
+    0.146,
+    -3.553
+   ],
+   "yaw": 180.0,
+   "label": "Tower Shadow",
+   "label_xz": [
+    9.855,
+    -3.553
+   ],
+   "label_half": [
+    1.68,
+    0.29
+   ],
+   "scale": 0.8,
+   "added": "0.7.5 stand-in (Prism GEM-167 repaints the mat)"
+  },
+  "39": {
+   "xyz": [
+    -3.987,
+    0.189,
+    -7.036
+   ],
+   "yaw": 180.0,
+   "label": "Laundry Line",
+   "label_xz": [
+    -1.279,
+    -7.036
+   ],
+   "label_half": [
+    1.68,
+    0.29
+   ],
+   "scale": 0.8,
+   "added": "0.7.5 stand-in (Prism GEM-167 repaints the mat)"
   }
  },
  "trees": [
@@ -514,10 +742,6 @@
   [
    -2.08,
    8.29
-  ],
-  [
-   7.65,
-   4.78
   ],
   [
    -11.97,
@@ -532,16 +756,8 @@
    -10.87
   ],
   [
-   3.54,
-   0.08
-  ],
-  [
    0.74,
    -12.19
-  ],
-  [
-   5.05,
-   -0.65
   ],
   [
    -2.76,
@@ -552,10 +768,6 @@
    -11.18
   ],
   [
-   -3.66,
-   -1.19
-  ],
-  [
    -20.07,
    -12.84
   ],
@@ -564,16 +776,8 @@
    11.97
   ],
   [
-   6.96,
-   3.64
-  ],
-  [
    3.43,
    7.12
-  ],
-  [
-   -4.16,
-   -7.78
   ],
   [
    -1.99,
@@ -600,10 +804,6 @@
    -9.73
   ],
   [
-   -3.8,
-   7.48
-  ],
-  [
    -8.63,
    -4.69
   ],
@@ -616,20 +816,12 @@
    -3.96
   ],
   [
-   2.51,
-   5.88
-  ],
-  [
    6.43,
    -12.1
   ],
   [
    14.96,
    11.21
-  ],
-  [
-   0.69,
-   3.86
   ],
   [
    -5.9,
@@ -656,10 +848,6 @@
    -9.08
   ],
   [
-   7.19,
-   -4.11
-  ],
-  [
    1.92,
    -7.4
   ],
@@ -676,20 +864,13 @@
    11.74
   ],
   [
-   4.52,
-   -7.27
-  ],
-  [
    -1.49,
    -7.41
-  ],
-  [
-   -5.61,
-   1.23
   ],
   [
    -20.34,
    -10.39
   ]
- ]
+ ],
+ "_note_075": "0.7.5: lots 28-39 (the crossover squares) placed by tools place_new_lots_075.py; stand-in yards and labels painted on the mat."
 }

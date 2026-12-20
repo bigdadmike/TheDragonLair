@@ -181,7 +181,7 @@ class Recorder:
 def fingerprint(gp, week):
     out = {"week": int(week or 0), "players": []}
     for p in list((gp.PLAY or {}).get("players_ref") or []):
-        out["players"].append([p.name, round(float(p.cash), 2), int(p.tier), int(p.pos) % 28])
+        out["players"].append([p.name, round(float(p.cash), 2), int(p.tier), int(p.pos)])
     return out
 
 

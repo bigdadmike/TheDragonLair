@@ -74,8 +74,10 @@ def act_of(mode, week):
 
 
 def year_week(week):
+    """Endless runs count years; a year is the mode's year_len (36 weeks from 0.7.5, Clock GEM-178)."""
     w = max(1, int(week))
-    return 1 + (w - 1) // 24, 1 + (w - 1) % 24
+    yl = max(1, int(((ACTIVE.get("mode") or {}).get("year_len")) or 24))
+    return 1 + (w - 1) // yl, 1 + (w - 1) % yl
 
 
 def label_week(mode, week):

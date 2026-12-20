@@ -1,3 +1,205 @@
+# GRINDLINE 0.7.8 — Tally's Bugs, Full-Art Starters and Fixes From a Hand-Played Season
+Date: 2026-12-20 | Seat: Claude (GEM-208), built on 0.7.7 (CurrentVersion GRINDLINE_v0.7.7_20261219-2215).
+Checked: every test suite (tools/test_078_fixes.py is new, 8 tests), parity and gem09, a hand-played Story season
+(36 weeks, Creator & Media, ended in week 20) and Master weeks 1-3 (Trades), journal in the build thread's notes.
+NOT in this build: Clock's GEM-207 retune and Prism's GEM-206 button sprites had not landed when it shipped.
+NOT checked: the real Ursina window.
+
+## Tally's GEM-196 bugs
+- Barnaby's Velvet Portfolio now does what it promises: next week's prices land in Sunday's Ticker, and Monday's
+  real Herald headline is tucked inside when you buy it (it is the one that prints).
+- Noise-Canceling Earbuds give +1 Joy every Sunday in the text game too (it was 3D only); 3D no longer adds it twice.
+- Save fingerprints: already read the true square on the 40-square board; a test now holds squares 28-39 to it.
+
+## Prism's full-art cards (GEM-168)
+- The old starter ids (shift_1 to shift_5, study_1, study_2) show Prism's Standard Shift and Night Class art.
+
+## Fixes from hand-play
+- Text game: a stray Enter at "Play which?" ended the whole week. Now it says how many hours and cards are left
+  and only e ends the week early. (3D already asked.)
+- Text game: with no --mode it played the old 24-week season; it now starts the same 36-week season as 3D.
+- Roz's Tier 5 and Tier 6 lines named weeks 13 and 19 and Acts Three and Four in every season length. They now name
+  the week the gate really opens (19 and 28 in 36 weeks) and the act you are in. The "not until week N" line too.
+- Role unlock labels no longer say "(Week 13+)" or "(Week 19+)".
+- Act 1's closing line no longer says you paid rent six times (that was the 24-week count).
+- Haggle at Pawn & Refurb only offers items you can buy at your tier; I spent a haggle on a Tier 2 Storage Unit.
+- Your own bump reads "You bumped Sloane back 5 squares", not "You bumps Sloane".
+- Property repair lines read "-$55", not "--$55".
+
+## Found in play, for the Annex
+- Clock (GEM-207): the Story season ended in week 20 of 36 with Tanner's Early Retirement, before Tier 6 even opens.
+- Quill: the dream's last step is one line mid-week; it deserves Roz and the people on Sunday. The desk fan's
+  "saved you" line talks about a heat wave when it countered Calendar Jigsaw. Ruth's phone call can be asked and
+  due the same week, with the nag printed under the ask.
+
+# GRINDLINE 0.7.7 — Balance, Bubble Buttons and the Haggle Fix
+Date: 2026-12-20 | Seat: Claude (GEM-202), built on 0.7.6 (CurrentVersion GRINDLINE_v0.7.6_20261219-2105).
+Numbers: Clock P0_GEM-182 (Drops/GRINDLINE/balance_076, v2 patch 21:53 PT) and P2_GEM-199 leftovers. Catches: Tally
+P1_GEM-188 (Clock approved). Michael's own play: the Haggle trap, Esc, and the button look.
+Checked: every test suite (tools/test_077_balance.py is new), parity and gem09, 900 bot seasons
+(tools/GRINDLINE_077_balance_report.md), the stand-in 3D rig, and 3 hand-played Story weeks (journal in the build
+thread's notes). NOT checked: the real Ursina window, a full hand-played season, Master by hand.
+
+## Michael's bug: stuck at Haggle (fixed)
+- Pawn & Refurb's Haggle greys out with "Nothing left to haggle on" once the shelf is empty, and the text game says so.
+- The haggle pick window has a Never mind button, and never opens with nothing in it.
+- Any window with nothing to press gets a Close button, and Esc leaves every window that can be left. The few that
+  need a pick (title, dream, difficulty, a pack) say "Pick one of the choices to go on" instead of doing nothing.
+
+## Bubble buttons (Michael)
+- One shared look for every interface button (grindline_bubble.py): a rounded pastel pill with a shine on top, a
+  darker lip and a soft shadow so it looks raised; it brightens under the mouse and sinks a little when pressed.
+  Cream for normal, mint for the main action, peach for End Week and Close, grey for greyed-out.
+- Drawn in code. Prism's sprites (new card GEM-206) drop into art/ui_077/bubble_<kind>.png with no code change.
+
+## Clock's GEM-182 balance (grindline_077_balance.json, applied to every non-legacy game)
+- Pay: Entrepreneur, Healthcare and Creator trimmed; Corporate, Tech, Trades and Hospitality lifted; Corporate and
+  Trades shifts stay 8 hours at every tier; signature cards per Clock. Finance unchanged.
+- Wins: Polymath needs all 4 tracks, Tier 5, Bankroll 80 and Joy 85; Early Retirement needs $2,000 left after the
+  Loft; Corner Office Clout 90, Bankroll 80, Joy 80 at Tier 6. Loft buyout $10,500 (36w, Endless), $12,000 (48w),
+  $8,000 (classic 24).
+- Season pacing (grindline_modes.json): Bankroll $240 a point (36w, Endless) and $320 (48w); Market Singularity
+  $42,000 (36w, Endless, fixing Endless's old $19,500) and $58,000 (48w); Corner Office open to week 33 / 44.
+- Property: a little more income per district, upkeep 4/10/18, tax 0.5% of value, bots buy and build a bit sooner.
+- Burnout Clinic: Monday hand of 4 clutter (was 5); Sunday 12/10/8 Burnout and Hangry (Story/Thick/Master).
+- Difficulty promise: Master starts $200 down, adds $15 a week to groceries, -1 on interviews, rivals' shifts pay 8%
+  more; Story +1 on interviews, rivals' shifts 10% less, and the Clinic is a sabbatical, never a lost season.
+- Endless: costs rise 12% every 12 weeks from week 37, up to 2.5x; from Year 2 a Sunday wealth assessment of 1.5% on
+  net worth between $40,000 and $100,000 and 2.5% above it (Clock to confirm it's per bracket, as built).
+
+## Clock's GEM-199 leftovers
+- Night Market: dumplings once a week; the swap meet has a $20 booth fee and is once a week; the felt hat is $380.
+- Pocket Ledger: +10% CTSE dividends (was 5%). Your Own Corner Desk (r_upgrade) stays out of the week-1 rare deal.
+
+## Tally's GEM-188 catches
+- Family Table shows Quill's gentle EFFECT line (with the real numbers) and takes Joy hits off the Herald.
+- The race strip's Polymath stops at 99% while tracks, Burnout/Hangry or the tier gate are open, with the gate shown.
+- A role card's cash cost must be in hand up front: a $0 seat can't play Weekend Flip Lot or Market Stall Lease.
+
+## The three role cards 0.7.6 left unwired
+- Downside Collar Hedge (fin_r11): pays back this week's drops on your CTSE shares since last Sunday's close (up to
+  $600, Claude's cap until Clock's GEM-204).
+- Own Your Own Badge (ent_r07): layoff and firing headlines take nothing from you this week.
+- Chief of Triage Calm (hlth_r13): no clutter penalties this week (no Joy loss from Burnout/Hangry, no Clinic).
+
+## Also fixed while playing
+- Running grindline_play.py directly, the other modules couldn't find it, so the Night Market swap meet was always
+  greyed out and a few captions were missing. It registers itself now.
+- The text game's opening line no longer says gear, housing and stocks are on autopilot.
+
+## Balance check for Clock (900 bot seasons, tools/GRINDLINE_077_balance_report.md)
+- 36w: median win week 23 (Clock's target 29-33); Early Retirement 51%, Singularity 24%, Four-Meter 20%, Corner
+  Office 4%, Polymath 0%. Trades wins 51% of its seats, Creator 5%.
+- 48w: median win week 27; the same shape.
+- Burnout Clinic losses about 1 seat a game (Clock's target was 5-8% on Master): worth a second look at 12/10/8.
+- Property return median +9% (36w), +15% (48w); 21-28% of buyers lose money (was 40%+).
+
+# GRINDLINE 0.7.6 — Six Quick Wins
+Date: 2026-12-20 | Seat: Claude (GEM-184), from Michael's pick of all six quick wins in the 0.7.3 review.
+Built on 0.7.5 (CurrentVersion GRINDLINE_v0.7.5_20261219-2016). Rules: Clock GEM-185 (grindline_076_rules.json,
+GRL-10 levers 1-4 all on). Words: Quill GEM-186 (grindline_076_text.json). Cards: Archimedes' 112 role cards
+(grindline_role_decks.json). Prism's GEM-187 icons had not landed: the race strip uses text badges, and her PNGs drop
+into art/ui_076/ (race_<win>.png, grudge.png) later with no code change.
+Checked with every test suite, 32 bot seasons and the stand-in 3D rig (tools/headless_ui). NOT checked in the real
+Ursina window, and no full season hand-played yet.
+
+## 1. Role decks (grindline076.py Roles)
+- Each career has 14 role cards. They unlock by job tier, credentials and a new Experience stat (0-100: +2 a week
+  worked, shifts, role plays, +5 on a promotion; half carries over if you change path).
+- At the end of a week with new unlocks, the Role Draft window offers up to 3: keep one, or stay lean for +$40 and
+  +2 Joy. A role deck holds 6; a seventh asks which to retire. Promotion packs offer unlocked role cards first.
+- The stat sheet shows your role, tier, Experience and the next unlock. Bots draft their best card.
+- Clock's fixes are in (crt_r02, hosp_r02, tech_r03, tech_r05). Simplified for now: "next card costs less" plays as
+  bonus hours, discounts are paid as cash back. Not wired yet: fin_r11's shield, ent_r07's firing immunity,
+  hlth_r13's clutter-penalty immunity. `--no-role-decks` turns it all off.
+
+## 2. Play Card button only
+- Clicking a card in your hand opens the Play Card window straight away. A double click no longer plays a card;
+  only Play Card (or Enter on it) does.
+
+## 3. You buy your own things
+- The game no longer buys insurance, gym, suits, gear or a new home for your seat (bots still shop for themselves).
+- City Desk > Shop > Move House: four homes with Prism's room art, rent, what each gives, the Loft buyout, and the gym
+  and FinePrint subscriptions.
+
+## 4. Rivals hold grudges
+- Hit a rival with a card or bump them and they may hold a grudge for 4 weeks: they aim at you first, and Roz says so
+  on the Ticker. Paying it back clears it and starts a cooldown. At most 2 rivals hold one against the same seat.
+
+## 5. Race to the finish
+- Standings has a "Closest to the Finish" strip under the table: each seat's nearest of the five wins, with its
+  percent, the gate it still needs (LOFT + $0 DEBT, WAIT: BOOM, Wk <= 29, CLOSED), and who holds a grudge. "Show all
+  five" lists every path. A slim line on the HUD shows your own. The text game prints it on Sundays.
+
+## 6. Family Table
+- A house rule on the expansions screen (not an expansion number): no rival sabotage or move cards, no bumping, Story
+  difficulty, gentler Herald headlines (Quill's), half rent to rivals' lots, +$150 at the start, and a Burnout
+  Clinic visit becomes a week's sabbatical instead of ending your season.
+
+## Also in
+- Clock's GRL-10 levers: Heart acts capped early, milestone gates by act, Full Table ending at 21, Corner Office
+  needs Clout 85, Bankroll 75, Joy 75 and Tier 6; Burnout Clinic checks on Monday (5+ clutter) and Sunday.
+- Prism's town: her painting for the 40-square board and six scenes placed on it: park, boats, fair, market and
+  parade on a week cycle (so every season length gets them), snow in the winter weeks.
+- Prism's three home interiors (art/homes), and fetch_art copies her jones_polish folder into art/homes.
+- The district sign no longer sits over an open window.
+- test_074's auto-season check accepts the auto seat winning.
+
+## Balance note (bots, seeds 1-8, 36 weeks)
+- Seasons run a little longer on In the Thick of It (average week 30.8 vs 25.8 in 0.7.5), likely the harder Corner
+  Office. Story and Master are close to 0.7.5. No Burnout Clinic losses seen in 32 seasons (Clock's model expected some on
+  Master): for Tally (GEM-188) and Clock to look at.
+
+# GRINDLINE 0.7.5 — Property and the 40-Square Board
+Date: 2026-12-20 | Seat: Claude (property thread), from Michael's asks tonight. Built on 0.7.4.1.
+Numbers: Clock GEM-178 v2 and GEM-191; words: Quill GEM-179 v2 and GEM-192. Checked with every test suite and the
+stand-in 3D rig (tools/headless_ui), not the real Ursina renderer.
+
+## The board grows to 40 squares
+- Every empty stretch of road is now a square: 12 new ones on the two crossover roads (6 each, the centre crossing
+  kept clear), 8 property lots and 4 event squares, mixed property / event / property per district.
+- The board's size and road order come from grindline_squares.json ("board": order, start), read through the new
+  grindline_board.py. The 28 that was written into about 80 places in the code is gone; the count can change again
+  with no code change. Square ids 0-27 keep their numbers; the new ones are 28-39.
+- Legacy rules (--legacy-053, --legacy-061) keep the classic 28-square road, so the 0.6.0 parity checks still match.
+- Town mat: yards and name labels for the 12 new squares are painted onto board_mat_v03.jpg as stand-ins
+  (tools placement in grindline_lots.json, trees under the new yards taken off) until Prism's GEM-167 town lands.
+
+## Property (grindline_property.py, grindline_property.json, grindline_property_text.json)
+- Land on a property square to buy it, or open your lots any time with the [P] button / P key.
+- Nobody buys on their first time round the board: property opens for each seat (bots and rivals too) once it passes
+  START. Landing on a lot before then shows it with "opens after your first lap".
+- Buy with cash; nicer districts also need a tier or credentials. Up to 3 lots each. Two upgrades per lot (empty lot,
+  rental, nice place), once a week each, bought on the lot or from the Properties window.
+- Others landing on your lot pay rent, capped, and the last-place seat pays half. A full district set adds a bonus.
+- Sunday bill: tenants pay you by level; you pay upkeep by level and property tax on the lot's value; repairs roll
+  (Harborline Shield covers them); a good-tenant bonus can land. If you can't pay, a lot is sold to cover it.
+- 35 property events: 17 draws on the event squares, 10 repairs, 8 town events (fair weeks, a market crash, tax
+  reassessment, transit upgrade...). Values rise and fall with them.
+- Bots buy and build sensibly with their own dice, so property never moves the game's other dice.
+- Property counts in net worth; it saves and loads with the game (Continue replays it).
+- Expansions can add squares, lots and events from their own data file (board_add / squares / property): ticking one
+  on the new-game screen joins its squares to the road with no code change. Night Market adds none.
+
+## Rules folded in from 0.7.4's list
+- Shortcuts (Clock GEM-191): #5 Payday and #7 Northgate Campus resolve first, then offer the ride to #21 / #14 as a
+  choice ("Take it" / "Stay on track"); bots ride 35% of the time; the square you ride to doesn't run that turn.
+  Northgate gets its visits back (8 bot seasons: #7 resolved 2 -> 18 times, #8-13 61 -> 86).
+- Starting rares (GEM-191): rares that pay every week (r_angel, r_royalty_stream, r_four_day_week) stay out of the
+  week-1 deal; act scaling follows the season length (9-week acts on 36 weeks, 12 on 48).
+- Entrepreneur job offers: Tier-1 shifts +$8 / -$5 / -$8 (were +$15 / -$10 / -$15) for its 4-hour shifts.
+- Season pacing for the bigger board (Clock GEM-178): Corner Office before week 30 (36 weeks) / 40 (48 weeks);
+  Bankroll $180 a point (36 weeks, Endless) / $240 (48 weeks); Endless runs 9-week acts with 36-week years.
+- Endless: at each act end from week 18 you can keep playing or retire and print the final Herald.
+- Landing windows name the new squares by their short names (0.7.4.1's board-name titles).
+- The dice screen no longer names a career path before character creation picks one.
+
+## Tools
+- tools/test_075_property.py (property, first-lap lock, rent caps, Sunday bill, events, windows, saves, the 40-square
+  board, expansions) and tools/test_075_rules.py (shortcuts, rares, offers, modes, Endless retire).
+- tools/balance_075_sim.py: a few hundred seeded bot seasons per mode; report in Drops/GRINDLINE/design
+  (GRINDLINE_075_balance_report.md) for Clock's GEM-182.
+
 # GRINDLINE 0.7.4.1 — Hotfix: pack-card crash, doubled subtitles, square names
 Date: 2026-12-20 | Seat: Claude (0.7.4 build thread), from NetScraper's 0.7.3 real-window check (GEM-157 part 2, card GEM-200).
 

@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import os
 import random
+import grindline_board as _GB  # 0.7.5 board: size and road order come from grindline_squares.json
 import sys
 
 
@@ -104,7 +105,8 @@ class Squares:
     def __init__(self, doc, seed=1, say=print, ask=input, auto=False, difficulty="thick", desk=None):
         self.doc = doc or {"squares": []}
         self.by_idx = {int(s["idx"]): s for s in self.doc.get("squares", [])}
-        self.size = int(self.doc.get("board_size", 28))
+        self.board = _GB.from_doc(self.doc) if (self.doc.get("board") or {}).get("order") else _GB.BOARD
+        self.size = self.board.size
         self.bump_rule = dict((self.doc.get("rules") or {}).get("bump") or {})
         self.bump_text = self.doc.get("bump_text") or {}
         self.rng = random.Random(int(seed if seed is not None else 1) * 307 + 11)
@@ -168,7 +170,7 @@ class Squares:
         self.week = int(week)
 
     def square(self, idx):
-        return self.by_idx.get(int(idx) % self.size)
+        return self.by_idx.get(int(idx))
 
     # ------------------------------------------------------------------ effects
     def can_pay(self, p, pay, rem_hours):
@@ -212,7 +214,7 @@ class Squares:
             hours += int(do["hours"])
             vals["hours"] = int(do["hours"])
         if do.get("move"):
-            p.pos = (p.pos + int(do["move"])) % self.size
+            p.pos = self.board.step(p.pos, int(do["move"]))
             vals["move"] = int(do["move"])
         if off_turn and hours:
             p.carry_hours = int(getattr(p, "carry_hours", 0)) + hours
@@ -241,10 +243,12 @@ class Squares:
     def land(self, p, idx=None, ctx=None, off_turn=False):
         """Resolve the square p stands on. Returns the change to p's hours this week (off-turn: 0, carried)."""
         ctx = ctx or {}
-        idx = int(p.pos if idx is None else idx) % self.size
+        idx = int(p.pos if idx is None else idx)
         sq = self.square(idx)
         if not sq:
             return 0
+        if sq.get("type") == "property":
+            return 0          # 0.7.5: a property square; grindline_property.py handles buy / build / rent
         eff = sq.get("effect") or {}
         txt = sq.get("text") or {}
         live = self._live(p) and not off_turn
@@ -273,6 +277,13 @@ class Squares:
                     rv.update(v)
                     lines.append(self._fmt(res.get("text", ""), rv))
                     break
+        if eff.get("property_draw"):
+            _gpm = _gp()
+            _prop = getattr(_gpm, "PROPERTY", None) if _gpm is not None else None
+            if _prop is not None:
+                _dl = _prop.draw(p)     # 0.7.5 event square: a card from the property-event deck
+                if _dl:
+                    lines.append(_dl)
         res_line = self._fmt(txt.get("result", ""), vals)
         # choice
         picked = None
@@ -364,7 +375,7 @@ class Squares:
         r = self.bump_rule
         if not r.get("enabled", True) or target is mover:
             return False
-        if int(target.pos) % self.size in set(int(x) for x in r.get("protected_squares", [0])):
+        if int(target.pos) in set(int(x) for x in r.get("protected_squares", [0])):
             return False
         if self.bumped_week.get(id(target)) == self.week and int(r.get("max_bumps_per_target_per_week", 1)) <= 1:
             return False
@@ -376,6 +387,9 @@ class Squares:
         pol = self.bump_rule.get("bot_policy") or {}
         if getattr(target, "human", False) and self.difficulty in ("story", "easy") and not pol.get("bump_human_on_easy", False):
             return False
+        _g = getattr(sys.modules.get("grindline_play"), "G076", None)
+        if _g is not None and _g.wants_bump(mover, target):
+            return True                                   # 0.7.6: a rival with a grudge bumps its target
         prices = ctx.get("prices") or {}
         dbi = ctx.get("deeds_by_id") or {}
         try:
@@ -389,9 +403,9 @@ class Squares:
         """Offer/decide bumps for every other seat on mover's square. Returns [(target, n, new_idx)]."""
         ctx = ctx or {}
         out = []
-        here = int(mover.pos) % self.size
+        here = int(mover.pos)
         for t in players:
-            if t is mover or int(getattr(t, "pos", -99)) % self.size != here or not self.bump_allowed(mover, t):
+            if t is mover or int(getattr(t, "pos", -99)) != here or not self.bump_allowed(mover, t):
                 continue
             if self._live(mover):
                 want = self._ask_bump(mover, t)
@@ -401,10 +415,10 @@ class Squares:
                 continue
             n = self.rng.randint(1, int(self.bump_rule.get("die", 6)))
             frm = here
-            t.pos = (here - n) % self.size
+            t.pos = self.board.step(here, -n)
             self.bumped_week[id(t)] = self.week
             sq_to = self.square(t.pos) or {"name": f"square {t.pos}"}
-            path = [(here - k) % self.size for k in range(1, n + 1)]
+            path = self.board.path(here, -n)
             vals = {"mover": self._who(mover), "target": self._who(t) if not getattr(t, "human", False) else "you",
                     "n": n, "square": sq_to.get("name")}
             bl = self.bump_text.get("bumper") or ["{mover} bumped {target} back {n} squares to {square}."]
@@ -414,6 +428,8 @@ class Squares:
                 line = self._fmt(bd[self.rng.randrange(len(bd))], vals)
             elif not getattr(mover, "human", False):
                 line = f"{self._who(mover)} bumped {self._who(t)} back {n} squares to {sq_to.get('name')}."
+            else:                                       # 0.7.8: "You bumps Sloane" read wrong; your own bump in your words
+                line = f"You bumped {self._who(t)} back {n} squares to {sq_to.get('name')}."
             self._record(t, {"type": "move", "kind": "bump", "from_sq": frm, "to_sq": t.pos, "path": path,
                              "space": sq_to.get("name"), "by": getattr(mover, "name", "?"), "n": n,
                              "caption": line})
@@ -423,6 +439,9 @@ class Squares:
             if getattr(mover, "human", False) or getattr(t, "human", False):
                 self.say(" " + line)
             out.append((t, n, t.pos))
+            _g = getattr(sys.modules.get("grindline_play"), "G076", None)
+            if _g is not None:
+                _g.on_hit(mover, t, "a 1d6 bump", kind="bump")   # 0.7.6: bumps start (or settle) grudges
             if self.bump_rule.get("bumped_seat_triggers_square", True):
                 self.land(t, t.pos, ctx, off_turn=True)
         return out

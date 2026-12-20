@@ -141,7 +141,7 @@ def test_nightmarket_bench_swap_barnaby():
     assert me.gear["escooter"]["bargain"] is False, "repair bench strips the flaw"
     assert len(me.deck) + len(me.discard) == deck0, "swap meet trades one card for one card"
     assert any(c.get("rarity") == "uncommon" for c in me.deck + me.discard), "an Uncommon card came back"
-    assert nm.S(me)["hat"] and me.cash == cash0 - 40 - 300, (me.cash, cash0)
+    assert nm.S(me)["hat"] and me.cash == cash0 - 40 - 20 - 380, (me.cash, cash0)   # 0.7.7: $20 swap fee, $380 hat (Clock GEM-199)
     assert gp.SHOP.interview_bonus(me) >= 2, "the felt hat helps interviews"
     print("PASS: Night Market: repair bench, swap meet (clutter for an Uncommon), Barnaby's felt hat")
 
@@ -245,7 +245,8 @@ def test_text_front_seasons():
         out = subprocess.run([sys.executable, "grindline_play.py", "--auto", "--seed", "5", "--mode", mid,
                               "--expansions", "nightmarket"], capture_output=True, text=True, timeout=600)
         assert out.returncode == 0, (mid, out.stderr[-800:])
-        assert "season ends" in out.stdout or "won it in week" in out.stdout or "door" in out.stdout, (mid, out.stdout[-400:])
+        assert ("season ends" in out.stdout or "won it in week" in out.stdout or "door" in out.stdout
+                or "You won." in out.stdout), (mid, out.stdout[-400:])     # 0.7.6: the auto seat can win too
     print("PASS: full auto seasons finish in 36, 48 and 24-week modes with Night Market ticked")
 
 

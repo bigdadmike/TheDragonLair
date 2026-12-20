@@ -8,8 +8,8 @@
               and any choice as buttons (grindline_squares.py). The "Bump them back 1d6?" choice uses the same look.
               Bumps show a toast and your piece (or the rival's) hops back.
   Cards       Hover shows a large copy to read; full-art cards also show their standard text side next to it.
-              Single click opens the Play Card / Put Back window (after a short double-click check);
-              double click plays the card at once. In the Play window, clicking a full-art card flips it.
+              A click opens the Play Card / Put Back window (0.7.6: no double-click play; only Play Card plays).
+              In the Play window, clicking a full-art card flips it.
   Town        A painted kawaii town (art/board_kawaii/town/town_base.*) lies under the whole table, with scene
               overlays from town_scenes.json on their weeks, and a soft sky instead of black.
 
@@ -98,8 +98,11 @@ def _load_town():
         from PIL import Image
     except ImportError:
         return
-    base_p = _find(os.path.join("art", "board_kawaii", "town", "town_base.png"),
+    # 0.7.6: Prism's painting for the 40-square board is town_base_075 (shipped as town_base.jpg); the older
+    # town_base.png that fetch_art may also copy is her first pass, so it comes last.
+    base_p = _find(os.path.join("art", "board_kawaii", "town", "town_base_075.png"),
                    os.path.join("art", "board_kawaii", "town", "town_base.jpg"),
+                   os.path.join("art", "board_kawaii", "town", "town_base.png"),
                    os.path.join("Drops", "Art", "GRINDLINE", "town", "town_base.png"))
     try:
         _G["window"].color = color.rgb32(196, 226, 242)     # soft sky instead of black
@@ -128,10 +131,21 @@ def _load_town():
             if not fp:
                 continue
             try:
-                ov = Entity(model="quad", texture=_tex_from_pil(Image.open(fp).convert("RGBA")),
-                            position=(0, TOWN_Y + 0.004 + i * 0.001, 0), rotation_x=90, scale=(TOWN_W, TOWN_D),
-                            color=color.rgb32(236, 236, 236), unlit=True, enabled=False)
+                tex = _tex_from_pil(Image.open(fp).convert("RGBA"))
+                rect = sc.get("rect")
+                if rect and len(rect) == 4:
+                    # 0.7.6: Prism's scenes are vignettes, placed on the painting by a box in fractions of the
+                    # picture (left, top, right, bottom). Child of the base, so they follow its orientation.
+                    u0, v0, u1, v1 = (float(v) for v in rect)
+                    ov = Entity(parent=ent, model="quad", texture=tex, unlit=True, enabled=False,
+                                position=((u0 + u1) * 0.5 - 0.5, 0.5 - (v0 + v1) * 0.5, -0.02 - i * 0.004),
+                                scale=(u1 - u0, v1 - v0, 1), color=color.rgb32(236, 236, 236))
+                else:
+                    ov = Entity(model="quad", texture=tex,
+                                position=(0, TOWN_Y + 0.004 + i * 0.001, 0), rotation_x=90, scale=(TOWN_W, TOWN_D),
+                                color=color.rgb32(236, 236, 236), unlit=True, enabled=False)
                 _ST["town"]["overlays"].append((sc, ov))
+                _ST["checks"].setdefault("town_scenes", []).append(str(sc.get("file", "")))
             except Exception:
                 pass
 
@@ -139,7 +153,11 @@ def _load_town():
 def _scene_on(sc, week):
     if sc.get("every_week"):
         return True
-    return int(week or 0) in set(int(w) for w in (sc.get("weeks") or []))
+    wk = int(week or 0)
+    cyc = int(sc.get("cycle") or 0)        # 0.7.6: weeks repeat on a cycle, so 36, 48 and Endless seasons get scenes
+    if cyc > 0 and wk > 0:
+        return ((wk - 1) % cyc) + 1 in set(int(w) for w in (sc.get("on") or []))
+    return wk in set(int(w) for w in (sc.get("weeks") or []))
 
 
 def _step_town():
@@ -427,15 +445,15 @@ def _hover_off(i=None):
 
 
 def _click(i):
-    """Single click opens the Play window once the double-click window has passed; a second click inside it plays."""
-    now = _pytime.time()
+    """0.7.6 (Michael, Dec 18: cards play only from the Play Card button): a click opens the Play Card / Put Back
+    window at once. A second click never plays the card; Play Card (or Enter while the window is open) does."""
     c = _ST["click"]
     _hover_off(None)
-    if c["slot"] == i and (now - c["t"]) <= DOUBLE_CLICK_S:
-        c.update({"slot": None, "pending": None, "t": 0.0})
-        _double(i)
-        return
-    c.update({"slot": i, "t": now, "pending": i})
+    c.update({"slot": None, "pending": None, "t": 0.0})
+    entries = _g("tray_entries") or []
+    if (_g("LATEST_STATE") or {}).get("waiting_pick") and 0 <= i < len(entries):
+        _g("set_highlighted_card")(i)
+        _ST["checks"]["click_opens_play_window"] = entries[i].get("name")
 
 
 def _double(i):
@@ -664,7 +682,7 @@ def _step_bumps():
                 _toast(ev.get("caption") or "Bump", 3.0)
             if seat in st and not target_human:
                 try:
-                    st[seat].hop_to_square(int(ev.get("to_sq", 0)) % 28, from_sq=int(ev.get("from_sq", 0)) % 28)
+                    st[seat].hop_to_square(int(ev.get("to_sq", 0)), from_sq=int(ev.get("from_sq", 0)))  # 0.7.5 board: ids, not % 28
                 except Exception:
                     pass
             _ST["checks"]["bumps_seen"] = _ST["checks"].get("bumps_seen", 0) + 1

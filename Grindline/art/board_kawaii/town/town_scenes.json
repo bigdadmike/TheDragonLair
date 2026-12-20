@@ -1,13 +1,81 @@
 {
-  "scenes": [
-    {
-      "file": "town_scene_fair.png",
-      "weeks": [
-        6,
-        12,
-        18,
-        24
-      ]
-    }
-  ]
+ "_note": "0.7.6: Prism's GEM-167 scenes. rect = where the vignette sits on town_base (left, top, right, bottom as fractions of the picture). cycle/on = weeks it shows, repeating every cycle weeks, so every season length gets them.",
+ "scenes": [
+  {
+   "file": "town_scene_park.png",
+   "rect": [
+    0.01,
+    0.02,
+    0.21,
+    0.22
+   ],
+   "cycle": 4,
+   "on": [
+    3
+   ]
+  },
+  {
+   "file": "town_scene_boats.png",
+   "rect": [
+    0.72,
+    0.03,
+    0.97,
+    0.217
+   ],
+   "cycle": 3,
+   "on": [
+    1,
+    2
+   ]
+  },
+  {
+   "file": "town_scene_fair.png",
+   "rect": [
+    0.36,
+    0.01,
+    0.56,
+    0.21
+   ],
+   "cycle": 6,
+   "on": [
+    6
+   ]
+  },
+  {
+   "file": "town_scene_market.png",
+   "rect": [
+    0.68,
+    0.7,
+    0.88,
+    0.9
+   ],
+   "cycle": 4,
+   "on": [
+    2
+   ]
+  },
+  {
+   "file": "town_scene_parade.png",
+   "rect": [
+    0.2,
+    0.78,
+    0.4,
+    0.98
+   ],
+   "cycle": 12,
+   "on": [
+    12
+   ]
+  },
+  {
+   "file": "town_scene_snow.png",
+   "cycle": 24,
+   "on": [
+    19,
+    20,
+    21,
+    22
+   ]
+  }
+ ]
 }

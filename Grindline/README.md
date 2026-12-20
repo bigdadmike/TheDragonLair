@@ -1,10 +1,20 @@
 # GRINDLINE (Simulacrum Studios)
 
 First time, and after every new build: double-click **Install-Game.cmd** (needs Python 3.10+). It installs the game to C:\Scripts\Grindline, keeps your saves, and points GRINDLINE on your Desktop and in Start > Simulacrum Studios at that folder.
-Play: the GRINDLINE shortcut, or **GRINDLINE.cmd** in the install folder (0.7.4.1: the one launcher). It opens the title
+Play: the GRINDLINE shortcut, or **GRINDLINE.cmd** in the install folder (the one launcher). It opens the title
 screen: Continue, or a new game where you pick the season length (36 weeks, 48 weeks, Endless, classic 24), tick the
 expansions (Night Market is expansion 1), the players (hot-seat), difficulty and dice. The classic text edition:
-`GRINDLINE.cmd --text`. The full player's guide with screenshots: docs/GRINDLINE_Players_Guide_v0.7.4.docx.
+`GRINDLINE.cmd --text`.
+0.7.5: the board has 40 squares. Twelve new ones sit on the two crossover roads: 8 property lots you can buy and
+build up (once you've been round the board once) and 4 event squares. Property: the [P] button or P key. The full player's guide with screenshots: docs/GRINDLINE_Players_Guide_v0.7.4.docx.
+0.7.6: your job has its own role deck (14 cards per career, unlocked by tier, credentials and Experience, offered in
+a Role Draft at the end of a week); rivals hold grudges; Standings shows who is closest to the finish; the game no
+longer buys things for you (Move House is in the City Desk Shop); a card plays only from the Play Card button; and
+Family Table is a house rule on the expansions screen (no sabotage or bumping, Story pace, gentler news).
+0.7.7: Clock's whole-game balance (pay, wins, Loft price, property, difficulty, Endless), the last three role
+cards, raised pastel "bubble" buttons everywhere, and Esc (or a Close button) leaves any window.
+0.7.8: Tally's three 0.7.4 bugs, the old starter cards in Prism's full art, and fixes from a hand-played season
+(Enter no longer ends a text-game week by accident; the text game now plays 36 weeks like 3D).
 
 - 3D game: F5 or Ctrl+S (or Save on the roster header) saves; it also autosaves every Sunday; Continue on the title
   screen loads the newer save. Text game: type **save** at any prompt, start again and choose **c**. Saves: the `saves` folder here.

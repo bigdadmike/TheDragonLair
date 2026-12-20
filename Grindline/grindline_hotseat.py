@@ -14,6 +14,7 @@ from __future__ import annotations
 import copy
 import json
 import random
+import grindline_board as _GB  # 0.7.5 board: size and road order come from grindline_squares.json
 
 PLAYER_COLORS = (
     {"id": "gold", "name": "Gold", "hex": "#F5C438"},
@@ -189,7 +190,7 @@ class HotSeatSession:
             raise RuntimeError("Cannot play card while handoff curtain is active")
         s = self.active_seat
         roll = self.rng.randint(1, 6)
-        s["pos"] = (s["pos"] + roll) % 28
+        s["pos"] = _GB.BOARD.step(s["pos"], roll)
         pay = 120 + 25 * s["tier"] + self.rng.randint(0, 40)
         s["cash"] += pay
         s["hours_left"] = max(0, s["hours_left"] - 8)

@@ -122,7 +122,7 @@ def run(mod):
                     checks["hover073_no_play_box"] = not g["big_card_root"].enabled
                     e0["btn"].on_mouse_exit()
                     e0["btn"].on_click()
-                    checks["click_waits_for_double"] = not g["big_card_root"].enabled
+                    checks["click_opens_at_once"] = bool(g["big_card_root"].enabled)     # 0.7.6: no double-click wait
                     u3["click"]["t"] -= 1.0
                     g["UI073_DRIVER"].update()
                     R("hand_selected_play_window")
@@ -140,16 +140,40 @@ def run(mod):
                     txts = [c.text for c in st.children if type(c).__name__ == "Text"]
                     J("  standings window:", " | ".join(txts[:40]))
                     checks["standings_rows"] = sum(1 for t in txts if t.startswith("Stats: "))
+                    checks["race_strip_title"] = "CLOSEST TO THE FINISH" in txts           # 0.7.6
+                    tog = next((c for c in st.children if type(c).__name__ == "Button" and abs(float(c.scale_x) - 0.16) < 1e-6), None)
+                    if tog is not None:
+                        tog.on_click()
+                        R("standings_all_five")
+                        st = g["UI072_STATE"]["standings"]
+                        txts2 = [c.text for c in st.children if type(c).__name__ == "Text"]
+                        checks["race_strip_all_five"] = any("Polymath" in t and "Four-Meter" in t for t in txts2)
+                        g["UI076_STATE"]["show_all"] = False
                     g["close_standings"]()
+                    if "UI076_STATE" in g:
+                        # 0.7.7: a window with nothing to press gets a Close, and Esc leaves it (Michael's haggle bug)
+                        g["open_structured_menu_ui"]({"id": "shop_haggle_pick", "title": "Haggle Success",
+                                                      "input_mode": "buttons", "options": []})
+                        R("empty_window_guard")
+                        checks["empty_window_has_close"] = ((g.get("UI074_STATE") or {}).get("checks") or {}).get("trap_guard", 0) >= 1 \
+                            and len(g["modal_btns"]) >= 1
+                        g["input"]("escape")
+                        checks["esc_leaves_empty_window"] = (g["ANS_Q"].get_nowait() == "") if not g["ANS_Q"].empty() else False
+                        g["open_stat_sheet"]("You")
+                        R("stat_sheet_role_line")
+                        checks["stat_sheet_role_line"] = (g["UI076_STATE"].get("role_txt").text if g["UI076_STATE"].get("role_txt") else "")
+                        g["close_stat_sheet"]() if "close_stat_sheet" in g else None
                     band = g["UI072_STATE"]["band"]["txt"].text
                     J("  ticker band:", band[:200])
                     checks["ticker_has_ctse"] = "CTSE" in band
                 if playable and "double_checked" not in checks and LS.get("week") == 1:
                     e = playable[0]
                     e["btn"].on_click(); e["btn"].on_click()
-                    checks["double_click_plays"] = (not LS.get("waiting_pick")) and not g["big_card_root"].enabled
+                    # 0.7.6: a double click only opens the Play Card window; the card waits for Play Card
+                    checks["double_click_never_plays"] = bool(LS.get("waiting_pick")) and bool(g["big_card_root"].enabled)
                     checks["double_checked"] = True
-                    J(f"  double-click play {e['name']}")
+                    g["choose_candidate"](e["cand"])
+                    J(f"  double-click opened the Play window; Play Card played {e['name']}")
                     plays_this_week += 1
                     acted = True
                     continue
@@ -197,6 +221,19 @@ def finish(g, checks, error=False):
         checks["me_portfolio"] = {k: v for k, v in me.portfolio.items() if v}
     u3 = g.get("UI073_STATE") or {}
     checks["u3"] = u3.get("checks")
+    checks["u6"] = dict((g.get("UI076_STATE") or {}).get("checks") or {})
+    try:                                   # 0.7.5 property layer
+        import grindline_ui075 as _u5
+        checks["u5"] = dict(_u5._ST.get("checks") or {})
+    except Exception:
+        checks["u5"] = {}
+    if getattr(gp, "PROPERTY", None) is not None:
+        try:
+            checks["property_owned"] = sum(1 for o in gp.PROPERTY.owner.values() if o is not None)
+            checks["property_log"] = [t for _, t in gp.PROPERTY.log][-12:]
+            checks["property_unlocked"] = sorted(getattr(q, "name", "?") for q in (LS.get("players") or []) if gp.PROPERTY.is_unlocked(q)) if LS.get("players") else None
+        except Exception:
+            pass
     if getattr(gp, "SQUARES", None) is not None:
         checks["square_log"] = [t for _, _, t in gp.SQUARES.log][:12]
         checks["square_landings"] = len(gp.SQUARES.log)

@@ -264,8 +264,8 @@
    "employer": "Southside Flea & Delivery",
    "title": "Weekend Reseller",
    "flavor_line": "Flip tested lamps and run local parcels; reliable cash flow right out of the gate.",
-   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
-   "tier1_shift_pay_delta": 15,
+   "effect_line": "T1 Shifts +$8; +$100 signing cash ($450 start).",
+   "tier1_shift_pay_delta": 8,
    "signing_cash": 100
   },
   {
@@ -275,8 +275,8 @@
    "employer": "Midtown Co-Work Desk",
    "title": "Pitch-Night Hustler",
    "flavor_line": "Thin early margin, loud espresso bar, and six Crosstown angel contacts on your phone.",
-   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
-   "tier1_shift_pay_delta": -10,
+   "effect_line": "T1 Shifts -$5; +6 Workplace Standing, +1 T2 Interview.",
+   "tier1_shift_pay_delta": -5,
    "starting_standing_delta": 6,
    "tier2_interview_bonus": 1
   },
@@ -287,8 +287,8 @@
    "employer": "Harborline Small-Biz Incubator",
    "title": "Workshop Hustler",
    "flavor_line": "Three-hour bench days plus free accounting clinics that kick off your credentials.",
-   "effect_line": "T1 Shifts -$15 and -1h (3h); +5 starting Credentials.",
-   "tier1_shift_pay_delta": -15,
+   "effect_line": "T1 Shifts -$8 and -1h (3h); +5 starting Credentials.",
+   "tier1_shift_pay_delta": -8,
    "tier1_shift_hours_delta": -1,
    "starting_cred": 5
   }
@@ -362,8 +362,8 @@
    "starter_gear": true,
    "max_pawn_value": 40,
    "free_manual_exchange_per_act": 1,
-   "ctse_dividend_bonus_pct": 5,
-   "effect_line": "1 free (0h) Exchange visit per Act; +5% CTSE dividends.",
+   "ctse_dividend_bonus_pct": 10,
+   "effect_line": "1 free (0h) Exchange visit per Act; +10% CTSE dividends.",
    "flavor_line": "Narrow ruled notebook tracking XTWN swings and every dividend down to the cent."
   },
   {

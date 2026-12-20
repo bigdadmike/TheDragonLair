@@ -20,6 +20,7 @@ No numbers are hard-coded here: prices come from grindline_data.json, grindline_
 """
 from __future__ import annotations
 
+import os
 import sys
 
 DESK_KINDS = ("shop", "insurance", "stocks")
@@ -187,6 +188,13 @@ class Desk:
         opts.append({"key": "g", "label": "Gear & Big Buys", "cost": g_tag, "effect": "Scooter, Suit, Monitors and more",
                      "button_label": f"Gear & Big Buys · {g_tag} · scooter, suit, monitors and more",
                      "disabled": False, "disabled_reason": None, "category": "store"})
+        _gpm = _gp()
+        if getattr(_gpm, "G076", None) is not None:          # 0.7.6: you choose your home and memberships yourself
+            hm = self.data.get("housing") or []
+            cur = hm[int(getattr(p, "housing_idx", 0))]["name"] if hm else ""
+            opts.append({"key": "h", "label": "Move House", "cost": "free", "effect": f"Now: {cur}. Homes, Loft buyout, gym and insurance",
+                         "button_label": f"Move House · free · now {cur}",
+                         "disabled": False, "disabled_reason": None, "category": "store"})
         opts.append({"key": "", "label": "Close", "button_label": "Close", "disabled": False, "disabled_reason": None,
                      "category": "leave"})
         menu = {"id": "desk_shop", "title": "Crosstown Shops",
@@ -199,6 +207,9 @@ class Desk:
         if not a:
             return 0
         errand = self.errand_cost(p, ctx)
+        if a == "h":
+            self.run_home(p, ctx)
+            return 0
         if a == "g":
             free_gear = (here == "Auto & Tech")
             used = 0 if free_gear else errand
@@ -287,6 +298,92 @@ class Desk:
                 self._record(p, {"type": "buy", "category": "gear", "item_id": a, "item": g["name"], "price": price,
                                  "bargain": bargain, "manual": True,
                                  "caption": f"You bought {g['name']} (-{money(price)})."})
+
+    # ------------------------------------------------------------------ 0.7.6 Move House
+    HOME_ART = {"walkup": "apt_tier1_studio", "studio": "apt_tier2_flat", "condo": "apt_tier2_flat",
+                "loft": "apt_tier3_penthouse"}
+
+    def run_home(self, p, ctx):
+        """Quill GEM-186 words. Pick a home (rent is billed every four weeks), buy the Loft out, and switch the
+        Gym & Sauna Pass or FinePrint Mutual on or off. The game no longer does any of this for you."""
+        gpm = _gp()
+        tx = ((getattr(gpm, "G076", None).text if getattr(gpm, "G076", None) is not None else {}) or {}).get("move_house") or {}
+        homes = tx.get("homes") or {}
+        subs = {sx["id"]: sx for sx in self.data.get("subscriptions", [])}
+        while True:
+            hm = self.data.get("housing") or []
+            cur = int(getattr(p, "housing_idx", 0))
+            opts = []
+            for i, h in enumerate(hm):
+                ht = homes.get(h["id"]) or {}
+                here_now = (i == cur)
+                need = h["rent"] - p.cash if p.cash < h["rent"] else 0
+                dis = tx.get("already_here", "You already live here.") if here_now else (
+                    str(tx.get("not_enough_cash", "Need {cash} more to cover the move.")).replace("{cash}", money(need)) if need > 0 else None)
+                if h["id"] == "loft" and getattr(p, "loft_owned", False):
+                    dis = "You own it"
+                eff = f"+{h.get('joy', 0)} Joy, saves {h.get('commute_save', 0)}h a week" + (", shreds 1 clutter a month" if h.get("monthly_shred") else "")
+                opts.append({"key": f"m{i}", "label": ht.get("name") or h["name"],
+                             "cost": f"{money(h['rent'])} a month", "effect": eff,
+                             "flavor": str(ht.get("flavor", "")).replace("{commute_save}", str(h.get("commute_save", 0))),
+                             "button_label": f"{ht.get('name') or h['name']} · {money(h['rent'])}/mo · {eff}",
+                             "disabled": bool(dis), "disabled_reason": dis, "category": "buy",
+                             "art": os.path.join("art", "homes", self.HOME_ART.get(h["id"], "apt_tier1_studio") + ".png")})
+            loft = next((h for h in hm if h.get("buyout")), None)
+            if loft and not getattr(p, "loft_owned", False):
+                need = loft["buyout"] - p.cash
+                opts.append({"key": "bl", "label": str(tx.get("buyout_button", "Buy Out Loft ({buyout})")).replace("{buyout}", money(loft["buyout"])),
+                             "cost": money(loft["buyout"]), "effect": "Own the Loft: no rent, and Early Retirement needs it",
+                             "button_label": f"Buy the Harborline Loft · {money(loft['buyout'])}",
+                             "disabled": need > 0, "disabled_reason": (f"Need {money(need)} more" if need > 0 else None),
+                             "category": "buy", "art": os.path.join("art", "homes", "apt_tier3_penthouse.png")})
+            for sid, label, eff in (("gym", "Gym & Sauna Pass", "a weekly sauna session shreds clutter"),
+                                    ("insurance", "FinePrint Mutual", "covers insurable bad events")):
+                if sid in subs:
+                    on = sid in getattr(p, "subscriptions", set())
+                    opts.append({"key": f"s:{sid}", "label": f"{'Cancel' if on else 'Join'} {label} · {money(subs[sid]['monthly'])}/mo",
+                                 "cost": f"{money(subs[sid]['monthly'])} a month", "effect": "", "detail": eff,
+                                 "button_label": f"{'Cancel' if on else 'Join'} {label} · {money(subs[sid]['monthly'])}/mo",
+                                 "disabled": False, "disabled_reason": None, "category": "action"})   # 0.7.6: subscriptions sit on the bottom row
+            opts.append({"key": "", "label": tx.get("cancel_button", "Stay Put"), "button_label": tx.get("cancel_button", "Stay Put"),
+                         "disabled": False, "disabled_reason": None, "category": "leave"})
+            menu = {"id": "desk_home", "title": tx.get("title", "Move House"),
+                    "subtitle": tx.get("subtitle", "Pick a Crosstown home that fits your budget and commute.") + f" Cash: {money(p.cash)}",
+                    "input_mode": "buttons", "options": opts}
+            a = self._ask(menu, " Which home? ")
+            if not a:
+                return
+            if a.startswith("m") and a[1:].isdigit() and int(a[1:]) < len(hm):
+                i = int(a[1:])
+                h = hm[i]
+                if i == cur or p.cash < h["rent"] or (h["id"] == "loft" and getattr(p, "loft_owned", False)):
+                    continue
+                p.housing_idx = i
+                nm = (homes.get(h["id"]) or {}).get("name") or h["name"]
+                self.say(" " + str(tx.get("moved_toast", "Welcome home to {home}.")).replace("{home}", nm))
+                self._record(p, {"type": "buy", "category": "housing", "item_id": h["id"], "item": h["name"],
+                                 "price": h["rent"], "manual": True, "caption": f"You moved into {h['name']}."})
+                continue
+            if a == "bl" and loft and not getattr(p, "loft_owned", False) and p.cash >= loft["buyout"]:
+                p.cash -= loft["buyout"]
+                p.loft_owned = True
+                p.housing_idx = hm.index(loft)
+                self.say(f" The Harborline Loft is yours. No more rent.")
+                self._record(p, {"type": "buy", "category": "loft", "item_id": "loft", "item": loft["name"],
+                                 "price": loft["buyout"], "manual": True, "caption": f"You bought {loft['name']} (-{money(loft['buyout'])})."})
+                continue
+            if a.startswith("s:"):
+                sid = a[2:]
+                subset = getattr(p, "subscriptions", None)
+                if subset is None:
+                    continue
+                if sid in subset:
+                    subset.discard(sid)
+                    self.say(f" Cancelled {subs[sid]['name']}.")
+                else:
+                    subset.add(sid)
+                    self.say(f" Joined {subs[sid]['name']}: {money(subs[sid]['monthly'])} a month.")
+                continue
 
     # ------------------------------------------------------------------ insurance
     def run_insurance(self, p, ctx):

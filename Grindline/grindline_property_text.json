@@ -1,0 +1,382 @@
+{
+ "format": "grindline_lots_text/1",
+ "about": "Quill GEM-179 v2 text, converted by the 0.7.5 build.",
+ "lots": [
+  {
+   "id": "lot_pine_ridge_lot",
+   "text": {
+    "title": "Pine Ridge Corner",
+    "sale": "Shaded Northgate lot a short walk from campus. Needs a decent fence and a fair lease.",
+    "level_names": [
+     "Pine-Needle Lot",
+     "Study Cottage",
+     "Faculty Bungalow"
+    ]
+   }
+  },
+  {
+   "id": "lot_hilltop_parcel",
+   "text": {
+    "title": "Elmcrest Terrace",
+    "sale": "Breezy hilltop parcel above Northgate Clinic. Great light, honest stairs.",
+    "level_names": [
+     "Grassy Slope Lot",
+     "Grad-Student Flat",
+     "Cedar Terrace House"
+    ]
+   }
+  },
+  {
+   "id": "lot_plaza_gate_lot",
+   "text": {
+    "title": "Plaza Gate Row",
+    "sale": "Prime Midtown frontage by the transit plaza. Comes with three zoning binders.",
+    "level_names": [
+     "Fenced Plaza Lot",
+     "Brick Studio Loft",
+     "Corner Glass Condo"
+    ]
+   }
+  },
+  {
+   "id": "lot_tower_shadow_parcel",
+   "text": {
+    "title": "Brass Clock Parcel",
+    "sale": "Tucked beside Midtown Towers. Brokers call the shade 'architectural ambiance'.",
+    "level_names": [
+     "Paved Pocket Lot",
+     "Mezzanine Rental",
+     "Skyline Townhouse"
+    ]
+   }
+  },
+  {
+   "id": "lot_pier_nine_lot",
+   "text": {
+    "title": "Pier Nine Slip",
+    "sale": "Waterfront Harborline parcel with ferry views and a stubborn brass mailbox.",
+    "level_names": [
+     "Driftwood Lot",
+     "Painted Beach Shack",
+     "Harborview House"
+    ]
+   }
+  },
+  {
+   "id": "lot_lighthouse_lane",
+   "text": {
+    "title": "Lighthouse Lane",
+    "sale": "Sunny overlook right on the harbor bridge approach. Sea breeze included free.",
+    "level_names": [
+     "Seawall Parcel",
+     "Lantern Boathouse",
+     "Boardwalk Villa"
+    ]
+   }
+  },
+  {
+   "id": "lot_bridgefoot_garden",
+   "text": {
+    "title": "Bridgefoot Garden",
+    "sale": "Scrappy Southside corner lot with raised planter boxes and warm brick walls.",
+    "level_names": [
+     "Community Garden Lot",
+     "Porch Walk-Up",
+     "Sunny Brick Duplex"
+    ]
+   }
+  },
+  {
+   "id": "lot_laundry_line_lot",
+   "text": {
+    "title": "Laundry Line Yard",
+    "sale": "Close to Walk-Up Apts and Corner Bodega. Small footprint, big neighborhood heart.",
+    "level_names": [
+     "Courtyard Lot",
+     "Stoop Rowhouse",
+     "Corner Brownstone"
+    ]
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "draw_open_house",
+   "text": {
+    "title": "Open House Preview",
+    "body": "The broker loves your polite questions. 20% off the next lot you buy."
+   }
+  },
+  {
+   "id": "draw_first_time_grant",
+   "text": {
+    "title": "First-Time Buyer Grant",
+    "body": "City housing office stamps your starter-buyer paperwork with a smile. +{cash}."
+   }
+  },
+  {
+   "id": "draw_renter_credit",
+   "text": {
+    "title": "Neighborhood Renter Credit",
+    "body": "Your clean lease qualifies for a Crosstown tenant rebate. +{cash}, +{joy} Joy."
+   }
+  },
+  {
+   "id": "draw_rent_rebate",
+   "text": {
+    "title": "City Rent Rebate",
+    "body": "City Hall admits a billing math error and mails out checks. +{cash}."
+   }
+  },
+  {
+   "id": "draw_zoning_hearing",
+   "text": {
+    "title": "Endless Zoning Hearing",
+    "body": "Three hours debating fence paint shades under buzzing lights. {joy} Joy."
+   }
+  },
+  {
+   "id": "draw_street_mural",
+   "text": {
+    "title": "Crossover Street Mural",
+    "body": "Local painters brighten the retaining wall while neighbors cheer. +{clout} Clout, +{joy} Joy."
+   }
+  },
+  {
+   "id": "draw_tax_refund",
+   "text": {
+    "title": "Property Tax Refund",
+    "body": "A tiny checkbox on Form 12-B finally pays you back. +{cash}."
+   }
+  },
+  {
+   "id": "draw_burst_main",
+   "text": {
+    "title": "Curbside Water Main",
+    "body": "Your priciest lot {lot} now has an unplanned duck pond. -{cash}."
+   }
+  },
+  {
+   "id": "draw_tenant_cookies",
+   "text": {
+    "title": "Warm Cookies on the Stoop",
+    "body": "Your tenants at {lot} baked a tin and paid two days early. +{cash}, +{joy} Joy."
+   }
+  },
+  {
+   "id": "draw_curb_appeal",
+   "text": {
+    "title": "Curb Appeal Feature",
+    "body": "The Crosstown Herald runs a sunny photo of your porch at {lot}. +{cash}, +{clout} Clout."
+   }
+  },
+  {
+   "id": "draw_inspector_visit",
+   "text": {
+    "title": "Code Inspector Visit",
+    "body": "The handrail at {lot} is half an inch shy of code. Quick carpenter fix: -{cash}."
+   }
+  },
+  {
+   "id": "draw_market_buzz",
+   "text": {
+    "title": "Neighborhood Cafe Buzz",
+    "body": "A bright corner bakery opens down the block and lifts town lot values +5%."
+   }
+  },
+  {
+   "id": "draw_stoop_swap",
+   "text": {
+    "title": "Sidewalk Plant Swap",
+    "body": "Neighbors trade basil pots and spare bookshelves on the curb. +{joy} Joy."
+   }
+  },
+  {
+   "id": "draw_gutter_surprise",
+   "text": {
+    "title": "Gutter Inspection Note",
+    "body": "The inspector left a polite pink slip on {lot} about downspout bolts. -{cash}."
+   }
+  },
+  {
+   "id": "draw_good_review",
+   "text": {
+    "title": "Fair-Landlord Mention",
+    "body": "The neighborhood board praises your upkeep at {lot}. +{joy} Joy."
+   }
+  },
+  {
+   "id": "draw_moving_van_tip",
+   "text": {
+    "title": "Broker Tip on the Corner",
+    "body": "A tired moving crew tells you which crossover lots are priced soft. +{joy} Joy."
+   }
+  },
+  {
+   "id": "draw_utility_credit",
+   "text": {
+    "title": "Solar Grid Credit",
+    "body": "Sunny week on the municipal meters puts change back in your account. +{cash}."
+   }
+  },
+  {
+   "id": "rep_weeds",
+   "text": {
+    "title": "Overgrown Weed Notice",
+    "body": "City Hall asks {lot} to stop auditioning as a rainforest. -{cash}."
+   }
+  },
+  {
+   "id": "rep_fence_slats",
+   "text": {
+    "title": "Leaning Fence Slats",
+    "body": "A gust off the bay tipped three boards on {lot}. Quick carpenter bill: -{cash}."
+   }
+  },
+  {
+   "id": "rep_curb_permit",
+   "text": {
+    "title": "Sidewalk Chalk Permit",
+    "body": "The lot boundary stake at {lot} needs a fresh municipal sticker. -{cash}."
+   }
+  },
+  {
+   "id": "rep_stray_sofa",
+   "text": {
+    "title": "Mystery Curb Sofa",
+    "body": "Someone left a floral couch on {lot} overnight. Haul-away fee: -{cash}."
+   }
+  },
+  {
+   "id": "rep_pipe",
+   "text": {
+    "title": "Singing Kitchen Pipe",
+    "body": "Your tenant at {lot} reports a cheerful indoor creek under the sink. -{cash}."
+   }
+  },
+  {
+   "id": "rep_roof",
+   "text": {
+    "title": "Opinionated Roof Shingles",
+    "body": "The ceiling at {lot} has strong feelings about Tuesday rain. -{cash}."
+   }
+  },
+  {
+   "id": "rep_boiler",
+   "text": {
+    "title": "Grumpy Radiator Valve",
+    "body": "The heater at {lot} clanks in morse code until a plumber tunes it. -{cash}."
+   }
+  },
+  {
+   "id": "rep_porch_step",
+   "text": {
+    "title": "Wobbly Front Step",
+    "body": "One loose brick on the stoop at {lot} needs fresh mortar before Friday. -{cash}."
+   }
+  },
+  {
+   "id": "rep_buzzer",
+   "text": {
+    "title": "Intercom Buzz Loop",
+    "body": "The front buzzer at {lot} only speaks static. Electrician call: -{cash}."
+   }
+  },
+  {
+   "id": "rep_window_seal",
+   "text": {
+    "title": "Drafty Window Caulk",
+    "body": "Fresh weatherstripping at {lot} keeps your tenants warm and dry. -{cash}."
+   }
+  },
+  {
+   "id": "ev_fair_week",
+   "text": {
+    "title": "Crosstown Fair Week",
+    "body": "The ferris wheel spins over the plaza and lot values climb +5%."
+   }
+  },
+  {
+   "id": "ev_crash",
+   "text": {
+    "title": "Housing Market Wobble",
+    "body": "A TV pundit says 'healthy correction' and lot values dip -15%."
+   }
+  },
+  {
+   "id": "ev_tax_reassess",
+   "text": {
+    "title": "City Hall Reassessment Day",
+    "body": "Assessors measured every hedge with brass rulers. One-time property tax due."
+   }
+  },
+  {
+   "id": "good_tenant",
+   "text": {
+    "title": "Grateful Tenant Note",
+    "body": "Your tenants at {lot} left homemade jam and paid ahead of Sunday. +{cash}, +{joy} Joy."
+   }
+  },
+  {
+   "id": "ev_transit_upgrade",
+   "text": {
+    "title": "New Crossover Bus Shelters",
+    "body": "Fresh benches and rain roofs along the crossover lift lot values +8%."
+   }
+  },
+  {
+   "id": "ev_interest_chill",
+   "text": {
+    "title": "Broker Cold Feet",
+    "body": "Midtown lenders tighten their ties for a week. Lot values cool -8%."
+   }
+  },
+  {
+   "id": "ev_mural_grant",
+   "text": {
+    "title": "Neighborhood Mural Grant",
+    "body": "Local artists painted a kawaii cat on the side wall of {lot}. +{joy} Joy."
+   }
+  },
+  {
+   "id": "ev_permit_holiday",
+   "text": {
+    "title": "Builder Permit Holiday",
+    "body": "City Hall waived filing stamps this week. Upgrades feel lighter on the wallet."
+   }
+  }
+ ],
+ "ui": {
+  "buy": "Buy {lot} ({price})",
+  "upgrade": "Upgrade to {level} ({price})",
+  "walk_on": "Walk On",
+  "sell": "Sell {lot} to Bank ({value})",
+  "locked": "Opens after your first lap around Crosstown (pass START once).",
+  "no_cash": "Short on cash. You need {price} to close on {lot}.",
+  "gate_tier": "Career gate: reach a higher tier before buying in this district.",
+  "gate_cred": "Credential gate: earn a degree or license before buying in Harborline.",
+  "bought_week": "One property deal per week. Come back next Monday.",
+  "own_lot": "Welcome back to {lot} ({level}). Tenants wave from the porch.",
+  "rent": [
+   "{payer} pauses at {lot} and pays {owner} {rent} in capped rent.",
+   "Tidy curb, polite bill: {payer} hands {owner} {rent} at {lot}.",
+   "{owner} waves from {lot} as {payer} drops {rent} into the rent slot.",
+   "Passing through {lot} costs {payer} {rent}, paid straight to {owner}.",
+   "Fair Crosstown rent: {payer} settles {rent} with {owner} for {lot}.",
+   "{payer} admires the porch at {lot} and wires {owner} {rent}."
+  ],
+  "bill_line": "Sunday Property Ledger (Week {week}): tenant income, upkeep, and tax settled ({cash}).",
+  "forced_sale": "Bills came due hard. The bank bought back {name}'s {lot} for {value} to clear the tab.",
+  "max_lots": "Portfolio full. Crosstown caps each owner at three lots.",
+  "bot_buy": [
+   "Roz Tuttle: {name} just picked up {lot}. The broker looked far too pleased.",
+   "Roz Tuttle: {name} signed the deed on {lot}. Mind the sidewalk rent.",
+   "Roz Tuttle: Another For Sale stake comes down. {name} now owns {lot}."
+  ],
+  "bot_upgrade": [
+   "Roz Tuttle: Hammers out on {lot}. {name} upgraded it to a {level}.",
+   "Roz Tuttle: {name} poured fresh paint into {lot} - now a shiny {level}.",
+   "Roz Tuttle: {name} is building up {lot} into a {level}. Crosstown keeps growing."
+  ]
+ }
+}

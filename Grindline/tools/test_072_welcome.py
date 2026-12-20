@@ -58,7 +58,7 @@ check(data["paths"]["healthcare"]["shift_pay"] == base_pay and data["paths"]["he
 check(me.path["shift_pay"][0] == base_pay[0] - 15 and me.path["shift_hours"][0] == base_h[0] - 1 and me.path["shift_pay"][1] == base_pay[1],
       "study-friendly offer: Tier-1 shifts -$15 and -1h on the seat's own copy only")
 check(me.credentials == 5, "study-friendly offer: +5 Credentials")
-cash_rares = [c for c in me.deck if c.get("cc_rare_base_cash")]
+cash_rares = [c for c in me.deck if (c.get("cc_rare_base_cash") or 0) > 0]   # Clock GEM-191: only positive cash scales
 check(len([c for c in me.deck if c.get("cc_rare")]) == 2, "2 starting rares in the Week-1 deck")
 for c in cash_rares:
     wf.rescale_starting_rares(me, 1); a1 = c["cash"]; wf.rescale_starting_rares(me, 8); a2 = c["cash"]; wf.rescale_starting_rares(me, 14); a3 = c["cash"]

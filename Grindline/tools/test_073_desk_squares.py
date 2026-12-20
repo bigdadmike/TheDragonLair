@@ -134,10 +134,14 @@ def _snap(p):
 
 def test_every_square_does_something():
     doc = gsq.load(HERE)
-    assert len(doc["squares"]) == 28 and sorted(s["idx"] for s in doc["squares"]) == list(range(28))
+    import grindline_board as _gb  # 0.7.5 board: size from data
+    assert len(doc["squares"]) == _gb.BOARD.size and sorted(s["idx"] for s in doc["squares"]) == list(range(_gb.BOARD.size))
     data = gp.load_data()
     dead = []
+    prop_sq = [s["idx"] for s in doc["squares"] if s.get("type") in ("property", "property_square")]
     for s in doc["squares"]:
+        if s["idx"] in prop_sq:
+            continue                     # 0.7.5: a property square's landing belongs to grindline_property (test_075)
         assert s.get("effect"), f"square {s['idx']} has no effect"
         changed = False
         for seed in range(1, 13):
@@ -153,7 +157,8 @@ def test_every_square_does_something():
         if not changed:
             dead.append(s["idx"])
     assert not dead, f"dead squares: {dead}"
-    print("PASS: all 28 squares are in grindline_squares.json and every one changes something on landing")
+    print(f"PASS: all {_gb.BOARD.size} squares are in grindline_squares.json; every one that is not a property square "
+          f"changes something on landing ({len(prop_sq)} property squares are tested in test_075)")
 
 
 def test_human_landing_popup_and_choice():

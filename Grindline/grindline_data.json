@@ -1,1307 +1,1379 @@
 {
-  "meta": {
-    "title": "GRINDLINE",
-    "version": "0.3.0",
-    "setting": "Crosstown",
-    "max_weeks": 24,
-    "base_hours_per_week": 40,
-    "max_overtime_hours": 8,
-    "burnout_per_ot_hours": 2,
-    "hand_size": 5,
-    "weekly_food_cost": 60,
-    "free_actions": [
-      "Interview Check (4h when Credential floor met)",
-      "Market Buy/Sell (2h, or 0h for Finance/Dual-Monitors)",
-      "Gear, Housing, Subscription, and Deed Purchases (0h)",
-      "Gym & Sauna Burnout Shred (4h if subscribed)"
+ "meta": {
+  "title": "GRINDLINE",
+  "version": "0.3.0",
+  "setting": "Crosstown",
+  "max_weeks": 24,
+  "base_hours_per_week": 40,
+  "max_overtime_hours": 8,
+  "burnout_per_ot_hours": 2,
+  "hand_size": 5,
+  "weekly_food_cost": 60,
+  "free_actions": [
+   "Interview Check (4h when Credential floor met)",
+   "Market Buy/Sell (2h, or 0h for Finance/Dual-Monitors)",
+   "Gear, Housing, Subscription, and Deed Purchases (0h)",
+   "Gym & Sauna Burnout Shred (4h if subscribed)"
+  ],
+  "layers_available": [
+   "core",
+   "market",
+   "deeds",
+   "crossroads",
+   "detours"
+  ],
+  "acts": [
+   {
+    "act": 1,
+    "weeks": [
+     1,
+     6
     ],
-    "layers_available": [
-      "core",
-      "market",
-      "deeds",
-      "crossroads",
-      "detours"
+    "name": "Minimum Wage, Maximum Rent"
+   },
+   {
+    "act": 2,
+    "weeks": [
+     7,
+     12
     ],
-    "acts": [
-      {
-        "act": 1,
-        "weeks": [
-          1,
-          6
-        ],
-        "name": "Minimum Wage, Maximum Rent"
-      },
-      {
-        "act": 2,
-        "weeks": [
-          7,
-          12
-        ],
-        "name": "The Cubicle Ladder"
-      },
-      {
-        "act": 3,
-        "weeks": [
-          13,
-          18
-        ],
-        "name": "The Squeeze"
-      },
-      {
-        "act": 4,
-        "weeks": [
-          19,
-          24
-        ],
-        "name": "Peak Velocity"
-      }
-    ]
-  },
-  "win_conditions": {
-    "standard_target": 100,
-    "early_retirement": {
-      "bankroll": 100,
-      "joy": 95,
-      "max_debt": 0,
-      "requires_loft_owned": true,
-      "min_liquid_after_loft": 1000
-    },
-    "corner_office": {
-      "min_tier": 6,
-      "clout": 100,
-      "bankroll": 95,
-      "min_joy": 90,
-      "min_housing_idx": 2,
-      "max_week": 21,
-      "clean_record": true
-    },
-    "polymath": {
-      "credentials": 100,
-      "min_tracks": 3,
-      "joy": 82,
-      "min_bankroll": 65,
-      "max_burnout_hangry": 0,
-      "min_joy": 78
-    },
-    "market_singularity": {
-      "net_worth": 19500,
-      "requires_boom": true,
-      "min_tickers_held": 4
-    }
-  },
-  "tiers": [
-    {
-      "tier": 1,
-      "cred_floor": 0,
-      "interview_dc": 0,
-      "clout_floor": 10
-    },
-    {
-      "tier": 2,
-      "cred_floor": 15,
-      "interview_dc": 12,
-      "clout_floor": 20
-    },
-    {
-      "tier": 3,
-      "cred_floor": 30,
-      "interview_dc": 14,
-      "clout_floor": 35
-    },
-    {
-      "tier": 4,
-      "cred_floor": 50,
-      "interview_dc": 16,
-      "clout_floor": 50
-    },
-    {
-      "tier": 5,
-      "cred_floor": 70,
-      "interview_dc": 18,
-      "clout_floor": 60
-    },
-    {
-      "tier": 6,
-      "cred_floor": 90,
-      "interview_dc": 20,
-      "clout_floor": 70
-    }
-  ],
-  "paths": {
-    "corporate": {
-      "name": "Corporate Climber",
-      "passive": "interview_bonus_2",
-      "shift_hours": [
-        8,
-        8,
-        8,
-        8,
-        9,
-        9
-      ],
-      "shift_pay": [
-        145,
-        225,
-        325,
-        450,
-        600,
-        770
-      ],
-      "titles": [
-        "Intern",
-        "Analyst",
-        "Lead",
-        "Manager",
-        "Sr. Director",
-        "VP"
-      ],
-      "signature_cards": {
-        "2": {
-          "id": "sig_corp_2",
-          "type": "signature",
-          "name": "Networking Lunch",
-          "hours": 4,
-          "clout": 8,
-          "cash": -30
-        },
-        "4": {
-          "id": "sig_corp_4",
-          "type": "signature",
-          "name": "Delegate",
-          "hours": 2,
-          "shred": 1,
-          "clout": 4
-        },
-        "6": {
-          "id": "sig_corp_6",
-          "type": "signature",
-          "name": "Golden Parachute",
-          "hours": 0,
-          "cash": 450,
-          "clout": 6
-        }
-      }
-    },
-    "tech": {
-      "name": "Tech & Code",
-      "passive": "study_discount_2h",
-      "shift_hours": [
-        8,
-        8,
-        8,
-        8,
-        8,
-        8
-      ],
-      "shift_pay": [
-        135,
-        215,
-        315,
-        440,
-        585,
-        750
-      ],
-      "titles": [
-        "Helpdesk",
-        "Jr. Dev",
-        "SysAdmin",
-        "Cloud Arch",
-        "Principal",
-        "CTO"
-      ],
-      "signature_cards": {
-        "2": {
-          "id": "sig_tech_2",
-          "type": "signature",
-          "name": "Automate Script",
-          "hours": 4,
-          "cash": 220,
-          "cred": 5
-        },
-        "4": {
-          "id": "sig_tech_4",
-          "type": "signature",
-          "name": "Work From Home",
-          "hours": 0,
-          "bonus_hours": 4,
-          "joy": 4
-        },
-        "6": {
-          "id": "sig_tech_6",
-          "type": "signature",
-          "name": "Equity Vest",
-          "hours": 0,
-          "cash": 550
-        }
-      }
-    },
-    "trades": {
-      "name": "Trades & Logistics",
-      "passive": "free_tuition_t3",
-      "shift_hours": [
-        8,
-        8,
-        8,
-        8,
-        9,
-        9
-      ],
-      "shift_pay": [
-        130,
-        205,
-        295,
-        410,
-        545,
-        690
-      ],
-      "titles": [
-        "Apprentice",
-        "Courier",
-        "Electrician",
-        "Foreman",
-        "Master Tech",
-        "Union Boss"
-      ],
-      "signature_cards": {
-        "2": {
-          "id": "sig_trades_2",
-          "type": "signature",
-          "name": "Overtime Surge",
-          "hours": 6,
-          "cash": 340
-        },
-        "4": {
-          "id": "sig_trades_4",
-          "type": "signature",
-          "name": "Tool Belt",
-          "hours": 0,
-          "ignore_flaws": true,
-          "joy": 4
-        },
-        "6": {
-          "id": "sig_trades_6",
-          "type": "signature",
-          "name": "No-Bid Contract",
-          "hours": 6,
-          "cash": 750,
-          "clout": 6
-        }
-      }
-    },
-    "healthcare": {
-      "name": "Healthcare & Wellness",
-      "passive": "auto_shred_burnout_monthly",
-      "shift_hours": [
-        10,
-        10,
-        10,
-        10,
-        10,
-        10
-      ],
-      "shift_pay": [
-        155,
-        250,
-        370,
-        520,
-        690,
-        870
-      ],
-      "titles": [
-        "Aide",
-        "EMT",
-        "RN",
-        "Nurse Prac",
-        "Surgeon",
-        "Chief Medical"
-      ],
-      "signature_cards": {
-        "2": {
-          "id": "sig_health_2",
-          "type": "signature",
-          "name": "Triage",
-          "hours": 4,
-          "joy": 6,
-          "shred": 1
-        },
-        "4": {
-          "id": "sig_health_4",
-          "type": "signature",
-          "name": "Double Shift",
-          "hours": 10,
-          "cash": 650,
-          "no_ot_burnout": true
-        },
-        "6": {
-          "id": "sig_health_6",
-          "type": "signature",
-          "name": "Private Practice",
-          "hours": 6,
-          "cash": 850,
-          "clout": 8
-        }
-      }
-    },
-    "creator": {
-      "name": "Creator & Media",
-      "passive": "viral_shift_bonus",
-      "shift_hours": [
-        6,
-        6,
-        6,
-        7,
-        7,
-        7
-      ],
-      "shift_pay": [
-        100,
-        175,
-        270,
-        385,
-        520,
-        670
-      ],
-      "titles": [
-        "Streamer",
-        "Editor",
-        "Producer",
-        "Showrunner",
-        "Studio Head",
-        "Mogul"
-      ],
-      "signature_cards": {
-        "2": {
-          "id": "sig_cre_2",
-          "type": "signature",
-          "name": "Sponsor Read",
-          "hours": 2,
-          "cash": 200
-        },
-        "4": {
-          "id": "sig_cre_4",
-          "type": "signature",
-          "name": "Viral Clip",
-          "hours": 4,
-          "clout": 10,
-          "joy": 6
-        },
-        "6": {
-          "id": "sig_cre_6",
-          "type": "signature",
-          "name": "Syndication Deal",
-          "hours": 0,
-          "cash": 500,
-          "joy": 6
-        }
-      }
-    },
-    "finance": {
-      "name": "Finance & Markets",
-      "passive": "zero_hour_trade_and_peek",
-      "shift_hours": [
-        8,
-        8,
-        8,
-        9,
-        9,
-        9
-      ],
-      "shift_pay": [
-        140,
-        220,
-        325,
-        455,
-        610,
-        780
-      ],
-      "titles": [
-        "Teller",
-        "Jr. Broker",
-        "Quant",
-        "Fund Mgr",
-        "Partner",
-        "Market Maker"
-      ],
-      "signature_cards": {
-        "2": {
-          "id": "sig_fin_2",
-          "type": "signature",
-          "name": "Limit Order",
-          "hours": 0,
-          "cash": 200
-        },
-        "4": {
-          "id": "sig_fin_4",
-          "type": "signature",
-          "name": "Short Sell",
-          "hours": 2,
-          "crash_profit": 450,
-          "cash": 150
-        },
-        "6": {
-          "id": "sig_fin_6",
-          "type": "signature",
-          "name": "Insider Signal",
-          "hours": 0,
-          "cash": 600,
-          "clout": 6
-        }
-      }
-    },
-    "hospitality": {
-      "name": "Hospitality & Culinary",
-      "passive": "half_food_no_hangry",
-      "shift_hours": [
-        7,
-        7,
-        7,
-        8,
-        8,
-        8
-      ],
-      "shift_pay": [
-        115,
-        190,
-        280,
-        390,
-        520,
-        670
-      ],
-      "titles": [
-        "Barista",
-        "Line Cook",
-        "Sous Chef",
-        "Head Chef",
-        "Restaurateur",
-        "Hospitality Group"
-      ],
-      "signature_cards": {
-        "2": {
-          "id": "sig_hosp_2",
-          "type": "signature",
-          "name": "Tip Jar",
-          "hours": 2,
-          "cash": 160,
-          "joy": 3
-        },
-        "4": {
-          "id": "sig_hosp_4",
-          "type": "signature",
-          "name": "House Regulars",
-          "hours": 4,
-          "joy": 10,
-          "clout": 5
-        },
-        "6": {
-          "id": "sig_hosp_6",
-          "type": "signature",
-          "name": "Franchise Royalties",
-          "hours": 0,
-          "cash": 550
-        }
-      }
-    },
-    "entrepreneur": {
-      "name": "Entrepreneur / Hustler",
-      "passive": "unfireable_micro_shifts",
-      "shift_hours": [
-        4,
-        4,
-        4,
-        4,
-        4,
-        4
-      ],
-      "shift_pay": [
-        70,
-        120,
-        180,
-        250,
-        335,
-        430
-      ],
-      "titles": [
-        "Gig Driver",
-        "Reseller",
-        "Consultant",
-        "Agency",
-        "Founder",
-        "Serial Exit"
-      ],
-      "signature_cards": {
-        "2": {
-          "id": "sig_ent_2",
-          "type": "signature",
-          "name": "Side Hustle",
-          "hours": 4,
-          "passive_weekly": 120
-        },
-        "4": {
-          "id": "sig_ent_4",
-          "type": "signature",
-          "name": "Scale Up",
-          "hours": 6,
-          "passive_weekly": 250
-        },
-        "6": {
-          "id": "sig_ent_6",
-          "type": "signature",
-          "name": "Buyout Check",
-          "hours": 4,
-          "cash": 1200
-        }
-      }
-    }
-  },
-  "credentials": [
-    {
-      "id": "cert_trade",
-      "name": "Trade Workshop",
-      "track": "Trade",
-      "min_tier": 1,
-      "hours": 8,
-      "tuition": 180,
-      "cred": 6
-    },
-    {
-      "id": "cert_biz",
-      "name": "Business Seminar",
-      "track": "Business",
-      "min_tier": 2,
-      "hours": 9,
-      "tuition": 260,
-      "cred": 7
-    },
-    {
-      "id": "cert_tech",
-      "name": "Systems Lab",
-      "track": "Systems",
-      "min_tier": 2,
-      "hours": 9,
-      "tuition": 260,
-      "cred": 7
-    },
-    {
-      "id": "cert_exec",
-      "name": "Executive Fellowship",
-      "track": "Executive",
-      "min_tier": 4,
-      "hours": 10,
-      "tuition": 420,
-      "cred": 10
-    }
-  ],
-  "housing": [
-    {
-      "id": "walkup",
-      "name": "Southside Walk-Up",
-      "district": "Southside",
-      "rent": 250,
-      "joy": 0,
-      "commute_save": 0,
-      "buyout": null
-    },
-    {
-      "id": "studio",
-      "name": "Midtown Studio",
-      "district": "Midtown",
-      "rent": 550,
-      "joy": 12,
-      "commute_save": 2,
-      "buyout": null
-    },
-    {
-      "id": "condo",
-      "name": "Northgate Condo",
-      "district": "Northgate",
-      "rent": 950,
-      "joy": 24,
-      "commute_save": 2,
-      "buyout": null,
-      "monthly_shred": 1
-    },
-    {
-      "id": "loft",
-      "name": "Harborline Loft",
-      "district": "Harborline",
-      "rent": 1600,
-      "joy": 35,
-      "commute_save": 4,
-      "buyout": 8000
-    }
-  ],
-  "gear": [
-    {
-      "id": "escooter",
-      "name": "E-Scooter",
-      "retail": 300,
-      "bargain": 150,
-      "bonus_hours": 2,
-      "joy": 2,
-      "flaw_hours": 2
-    },
-    {
-      "id": "hatchback",
-      "name": "Used Hatchback",
-      "retail": 1200,
-      "bargain": 600,
-      "bonus_hours": 4,
-      "joy": 6,
-      "flaw_cash": 100
-    },
-    {
-      "id": "suv",
-      "name": "Electric SUV",
-      "retail": 3800,
-      "bargain": null,
-      "bonus_hours": 6,
-      "joy": 15,
-      "immune_strike": true
-    },
-    {
-      "id": "espresso",
-      "name": "Espresso Rig",
-      "retail": 400,
-      "bargain": 200,
-      "joy": 5,
-      "ot_discount": 2,
-      "flaw_hours": 2
-    },
-    {
-      "id": "monitors",
-      "name": "Dual-Monitor Rig",
-      "retail": 650,
-      "bargain": 325,
-      "zero_trade": true,
-      "study_bonus": 2,
-      "joy": 4
-    },
-    {
-      "id": "cans",
-      "name": "Noise-Canceling Cans",
-      "retail": 250,
-      "bargain": 125,
-      "joy": 6,
-      "ignore_hangry": true
-    },
-    {
-      "id": "suit",
-      "name": "Tailored Suit",
-      "retail": 500,
-      "bargain": 250,
-      "interview_bonus": 3,
-      "clout": 6,
-      "joy": 3
-    },
-    {
-      "id": "smarthome",
-      "name": "Smart Home Hub",
-      "retail": 900,
-      "bargain": 450,
-      "joy": 9,
-      "extra_draw": 1,
-      "flaw_cash": 40
-    }
-  ],
-  "subscriptions": [
-    {
-      "id": "mealkit",
-      "name": "Meal-Kit Box",
-      "weekly": 90,
-      "monthly": 0
-    },
-    {
-      "id": "fiber",
-      "name": "Fiber Gig-Net",
-      "weekly": 0,
-      "monthly": 60
-    },
-    {
-      "id": "gym",
-      "name": "Gym & Sauna Pass",
-      "weekly": 0,
-      "monthly": 80
-    },
-    {
-      "id": "insurance",
-      "name": "FinePrint Mutual",
-      "weekly": 0,
-      "monthly": 100,
-      "loophole_d6": 1
-    }
-  ],
-  "starter_deck": [
-    {
-      "id": "shift_1",
-      "type": "shift",
-      "name": "Standard Shift"
-    },
-    {
-      "id": "shift_2",
-      "type": "shift",
-      "name": "Standard Shift"
-    },
-    {
-      "id": "shift_3",
-      "type": "shift",
-      "name": "Standard Shift"
-    },
-    {
-      "id": "shift_4",
-      "type": "shift",
-      "name": "Standard Shift"
-    },
-    {
-      "id": "shift_5",
-      "type": "shift",
-      "name": "Standard Shift"
-    },
-    {
-      "id": "study_1",
-      "type": "study",
-      "name": "Night Class"
-    },
-    {
-      "id": "study_2",
-      "type": "study",
-      "name": "Night Class"
-    },
-    {
-      "id": "rest_1",
-      "type": "rest",
-      "name": "Sunday Reset",
-      "hours": 4,
-      "joy": 6,
-      "shred": 1
-    },
-    {
-      "id": "rest_2",
-      "type": "rest",
-      "name": "Coffee & Walk",
-      "hours": 4,
-      "joy": 5,
-      "shred": 1
-    },
-    {
-      "id": "hustle_1",
-      "type": "hustle",
-      "name": "Weekend Flip",
-      "hours": 4,
-      "cash": 140
-    },
-    {
-      "id": "network_1",
-      "type": "network",
-      "name": "Coffee Chat",
-      "hours": 4,
-      "clout": 6
-    },
-    {
-      "id": "network_2",
-      "type": "network",
-      "name": "Industry Mixer",
-      "hours": 4,
-      "clout": 6
-    },
-    {
-      "id": "reckless_1",
-      "type": "reckless",
-      "name": "Double Down",
-      "hours": 6,
-      "cash": 480,
-      "burnout_cost": 2
-    },
-    {
-      "id": "reckless_2",
-      "type": "reckless",
-      "name": "Margin Gamble",
-      "hours": 4,
-      "cash": 360,
-      "burnout_cost": 1
-    }
-  ],
-  "market": {
-    "tickers": {
-      "XTWN": {
-        "name": "Crosstown Index ETF",
-        "base": 100,
-        "vol": 0.05,
-        "dividend": 5,
-        "crash_drop": -0.15
-      },
-      "BECO": {
-        "name": "BeanCo Coffee & Retail",
-        "base": 50,
-        "vol": 0.15,
-        "dividend": 3,
-        "crash_drop": -0.2
-      },
-      "MDLP": {
-        "name": "MediLoop Health",
-        "base": 120,
-        "vol": 0.1,
-        "dividend": 6,
-        "crash_drop": -0.1
-      },
-      "CLBX": {
-        "name": "CloudBox SaaS",
-        "base": 80,
-        "vol": 0.25,
-        "dividend": 0,
-        "crash_drop": -0.35
-      },
-      "CRSC": {
-        "name": "CrossCoin Crypto",
-        "base": 40,
-        "vol": 0.5,
-        "dividend": 0,
-        "crash_drop": -0.5
-      }
-    }
-  },
-  "deeds": [
-    {
-      "id": "d_ss_1",
-      "name": "Southside Walk-Up Deed",
-      "district": "Southside",
-      "cost": 700,
-      "passive_mo": 150,
-      "residential": true
-    },
-    {
-      "id": "d_ss_2",
-      "name": "QuickCup Franchise",
-      "district": "Southside",
-      "cost": 650,
-      "passive_mo": 140,
-      "residential": false
-    },
-    {
-      "id": "d_ss_3",
-      "name": "Corner Bodega Deed",
-      "district": "Southside",
-      "cost": 600,
-      "passive_mo": 130,
-      "residential": false
-    },
-    {
-      "id": "d_ng_1",
-      "name": "Northgate Condo Block",
-      "district": "Northgate",
-      "cost": 1200,
-      "passive_mo": 240,
-      "residential": true
-    },
-    {
-      "id": "d_ng_2",
-      "name": "Campus Bookstore Deed",
-      "district": "Northgate",
-      "cost": 950,
-      "passive_mo": 190,
-      "residential": false
-    },
-    {
-      "id": "d_ng_3",
-      "name": "Gym & Sauna Leasehold",
-      "district": "Northgate",
-      "cost": 1000,
-      "passive_mo": 200,
-      "residential": false
-    },
-    {
-      "id": "d_mt_1",
-      "name": "Midtown Studio Tower",
-      "district": "Midtown",
-      "cost": 1400,
-      "passive_mo": 280,
-      "residential": true
-    },
-    {
-      "id": "d_mt_2",
-      "name": "Midtown Parking Garage",
-      "district": "Midtown",
-      "cost": 1150,
-      "passive_mo": 230,
-      "residential": false
-    },
-    {
-      "id": "d_mt_3",
-      "name": "Exchange Espresso Kiosk",
-      "district": "Midtown",
-      "cost": 1100,
-      "passive_mo": 220,
-      "residential": false
-    },
-    {
-      "id": "d_hl_1",
-      "name": "Harborline Marina Slip",
-      "district": "Harborline",
-      "cost": 1800,
-      "passive_mo": 350,
-      "residential": true
-    },
-    {
-      "id": "d_hl_2",
-      "name": "Boardwalk Arcade Deed",
-      "district": "Harborline",
-      "cost": 1500,
-      "passive_mo": 300,
-      "residential": false
-    },
-    {
-      "id": "d_hl_3",
-      "name": "Media Studio Annex",
-      "district": "Harborline",
-      "cost": 1600,
-      "passive_mo": 320,
-      "residential": false
-    }
-  ],
-  "board_spaces": [
-    {
-      "idx": 0,
-      "district": "Southside",
-      "name": "Walk-Up Apts",
-      "kind": "building",
-      "deed": "d_ss_1"
-    },
-    {
-      "idx": 1,
-      "district": "Southside",
-      "name": "Life Crossroads",
-      "kind": "crossroads"
-    },
-    {
-      "idx": 2,
-      "district": "Southside",
-      "name": "QuickCup Coffee",
-      "kind": "building",
-      "deed": "d_ss_2"
-    },
-    {
-      "idx": 3,
-      "district": "Southside",
-      "name": "Gridlock Zone",
-      "kind": "sticky_trap",
-      "trap_id": "gridlock"
-    },
-    {
-      "idx": 4,
-      "district": "Southside",
-      "name": "Pawn & Refurb",
-      "kind": "building"
-    },
-    {
-      "idx": 5,
-      "district": "Southside",
-      "name": "Payday / Hustle",
-      "kind": "payday",
-      "shortcut_to": 21
-    },
-    {
-      "idx": 6,
-      "district": "Southside",
-      "name": "Corner Bodega",
-      "kind": "building",
-      "deed": "d_ss_3"
-    },
-    {
-      "idx": 7,
-      "district": "Northgate",
-      "name": "Northgate Campus",
-      "kind": "building",
-      "shortcut_to": 14
-    },
-    {
-      "idx": 8,
-      "district": "Northgate",
-      "name": "Family Milestone",
-      "kind": "family"
-    },
-    {
-      "idx": 9,
-      "district": "Northgate",
-      "name": "Trades Hall",
-      "kind": "building",
-      "deed": "d_ng_2"
-    },
-    {
-      "idx": 10,
-      "district": "Northgate",
-      "name": "DMV / Permit Office",
-      "kind": "sticky_trap",
-      "trap_id": "dmv"
-    },
-    {
-      "idx": 11,
-      "district": "Northgate",
-      "name": "Crosstown Clinic",
-      "kind": "building",
-      "deed": "d_ng_1"
-    },
-    {
-      "idx": 12,
-      "district": "Northgate",
-      "name": "Market Pulse",
-      "kind": "market_pulse"
-    },
-    {
-      "idx": 13,
-      "district": "Northgate",
-      "name": "Gym & Sauna",
-      "kind": "building",
-      "deed": "d_ng_3"
-    },
-    {
-      "idx": 14,
-      "district": "Midtown",
-      "name": "Midtown Towers",
-      "kind": "building",
-      "deed": "d_mt_1"
-    },
-    {
-      "idx": 15,
-      "district": "Midtown",
-      "name": "Life Crossroads",
-      "kind": "crossroads"
-    },
-    {
-      "idx": 16,
-      "district": "Midtown",
-      "name": "CTSE Exchange",
-      "kind": "building",
-      "deed": "d_mt_3"
-    },
-    {
-      "idx": 17,
-      "district": "Midtown",
-      "name": "Audit / Legal",
-      "kind": "audit"
-    },
-    {
-      "idx": 18,
-      "district": "Midtown",
-      "name": "FinePrint Mutual",
-      "kind": "building",
-      "deed": "d_mt_2"
-    },
-    {
-      "idx": 19,
-      "district": "Midtown",
-      "name": "Market Pulse",
-      "kind": "market_pulse"
-    },
-    {
-      "idx": 20,
-      "district": "Midtown",
-      "name": "City Hall / Courts",
-      "kind": "building"
-    },
-    {
-      "idx": 21,
-      "district": "Harborline",
-      "name": "Harborline Lofts",
-      "kind": "building",
-      "deed": "d_hl_1"
-    },
-    {
-      "idx": 22,
-      "district": "Harborline",
-      "name": "Family Milestone",
-      "kind": "family"
-    },
-    {
-      "idx": 23,
-      "district": "Harborline",
-      "name": "Auto & Tech",
-      "kind": "building",
-      "deed": "d_hl_2"
-    },
-    {
-      "idx": 24,
-      "district": "Harborline",
-      "name": "Street Wildcard",
-      "kind": "wildcard"
-    },
-    {
-      "idx": 25,
-      "district": "Harborline",
-      "name": "Media Studio",
-      "kind": "building",
-      "deed": "d_hl_3"
-    },
-    {
-      "idx": 26,
-      "district": "Harborline",
-      "name": "Payday / Hustle",
-      "kind": "payday"
-    },
-    {
-      "idx": 27,
-      "district": "Harborline",
-      "name": "The Boardwalk",
-      "kind": "building"
-    }
-  ],
-  "events": [
-    {
-      "id": "ev_car",
-      "name": "Check-Engine Symphony",
-      "kind": "curveball",
-      "cash": -300,
-      "insurable": true
-    },
-    {
-      "id": "ev_dental",
-      "name": "Surprise Dental Crown",
-      "kind": "curveball",
-      "cash": -400,
-      "insurable": true
-    },
-    {
-      "id": "ev_strike",
-      "name": "Crosstown Transit Strike",
-      "kind": "curveball",
-      "hours": -4,
-      "ticker_boost": [
-        "BECO",
-        0.15
-      ],
-      "insurable": false
-    },
-    {
-      "id": "ev_boiler",
-      "name": "Building Boiler Burst",
-      "kind": "curveball",
-      "hours": -4,
-      "joy": -4,
-      "insurable": true
-    },
-    {
-      "id": "ev_flu",
-      "name": "Flu Wave at the Office",
-      "kind": "curveball",
-      "hours": -6,
-      "ticker_boost": [
-        "MDLP",
-        0.25
-      ],
-      "insurable": false
-    },
-    {
-      "id": "ev_windfall",
-      "name": "Algorithmic Windfall",
-      "kind": "windfall",
-      "spin_mult": 80
-    },
-    {
-      "id": "ev_tax",
-      "name": "Tax Refund Day",
-      "kind": "windfall",
-      "cash": 200,
-      "per_legacy": 100
-    },
-    {
-      "id": "ev_gala",
-      "name": "Midtown Networking Gala",
-      "kind": "windfall",
-      "clout": 6,
-      "legacy": 1
-    },
-    {
-      "id": "ev_inherit",
-      "name": "Surprise Inheritance",
-      "kind": "windfall",
-      "cash": 550,
-      "legacy": 1
-    },
-    {
-      "id": "ev_claims",
-      "name": "Small Claims Court",
-      "kind": "rival",
-      "stake": 350
-    },
-    {
-      "id": "ev_hr",
-      "name": "Reply-All HR Mediation",
-      "kind": "rival",
-      "clout_hit": 8
-    },
-    {
-      "id": "ev_mom",
-      "name": "Mom Needs Help Moving",
-      "kind": "detour",
-      "target_space": 0,
-      "hours": -4,
-      "joy": 8,
-      "legacy": 1
-    },
-    {
-      "id": "ev_retreat",
-      "name": "Mandatory Off-Site Retreat",
-      "kind": "detour",
-      "target_space": 27,
-      "hours": -6,
-      "clout": 6,
-      "joy": 5
-    },
-    {
-      "id": "ev_train",
-      "name": "Wrong Train!",
-      "kind": "detour",
-      "offset": 14,
-      "hours": -4
-    }
-  ],
-  "rivals": [
-    {
-      "name": "Tanner Vance",
-      "archetype": "The Grinder",
-      "path": "trades",
-      "ot_tolerance": 4,
-      "risk_bias": "steady",
-      "reckless_card_bias": 0.05,
-      "preferred_tickers": [
-        "BECO",
-        "XTWN"
-      ],
-      "deed_affinity": 1.15,
-      "fast_track_w1": false,
-      "family_bias": 0.65,
-      "bargain_bias": 0.45
-    },
-    {
-      "name": "Sloane Mercer",
-      "archetype": "The Shark",
-      "path": "corporate",
-      "ot_tolerance": 4,
-      "risk_bias": "clout",
-      "reckless_card_bias": 0.15,
-      "preferred_tickers": [
-        "MDLP",
-        "XTWN"
-      ],
-      "deed_affinity": 1.0,
-      "fast_track_w1": true,
-      "family_bias": 0.35,
-      "bargain_bias": 0.1
-    },
-    {
-      "name": "Devon Cho",
-      "archetype": "The Speculator",
-      "path": "finance",
-      "ot_tolerance": 6,
-      "risk_bias": "speculative",
-      "reckless_card_bias": 1.85,
-      "preferred_tickers": [
-        "CRSC",
-        "CLBX",
-        "XTWN"
-      ],
-      "deed_affinity": 0.95,
-      "fast_track_w1": false,
-      "family_bias": 0.5,
-      "bargain_bias": 0.75
-    }
+    "name": "The Cubicle Ladder"
+   },
+   {
+    "act": 3,
+    "weeks": [
+     13,
+     18
+    ],
+    "name": "The Squeeze"
+   },
+   {
+    "act": 4,
+    "weeks": [
+     19,
+     24
+    ],
+    "name": "Peak Velocity"
+   }
   ]
+ },
+ "win_conditions": {
+  "standard_target": 100,
+  "early_retirement": {
+   "bankroll": 100,
+   "joy": 95,
+   "max_debt": 0,
+   "requires_loft_owned": true,
+   "min_liquid_after_loft": 1000
+  },
+  "corner_office": {
+   "min_tier": 6,
+   "clout": 100,
+   "bankroll": 95,
+   "min_joy": 90,
+   "min_housing_idx": 2,
+   "max_week": 21,
+   "clean_record": true
+  },
+  "polymath": {
+   "credentials": 100,
+   "min_tracks": 3,
+   "joy": 82,
+   "min_bankroll": 65,
+   "max_burnout_hangry": 0,
+   "min_joy": 78
+  },
+  "market_singularity": {
+   "net_worth": 19500,
+   "requires_boom": true,
+   "min_tickers_held": 4
+  }
+ },
+ "tiers": [
+  {
+   "tier": 1,
+   "cred_floor": 0,
+   "interview_dc": 0,
+   "clout_floor": 10
+  },
+  {
+   "tier": 2,
+   "cred_floor": 15,
+   "interview_dc": 12,
+   "clout_floor": 20
+  },
+  {
+   "tier": 3,
+   "cred_floor": 30,
+   "interview_dc": 14,
+   "clout_floor": 35
+  },
+  {
+   "tier": 4,
+   "cred_floor": 50,
+   "interview_dc": 16,
+   "clout_floor": 50
+  },
+  {
+   "tier": 5,
+   "cred_floor": 70,
+   "interview_dc": 18,
+   "clout_floor": 60
+  },
+  {
+   "tier": 6,
+   "cred_floor": 90,
+   "interview_dc": 20,
+   "clout_floor": 70
+  }
+ ],
+ "paths": {
+  "corporate": {
+   "name": "Corporate Climber",
+   "passive": "interview_bonus_2",
+   "shift_hours": [
+    8,
+    8,
+    8,
+    8,
+    9,
+    9
+   ],
+   "shift_pay": [
+    145,
+    225,
+    325,
+    450,
+    600,
+    770
+   ],
+   "titles": [
+    "Intern",
+    "Analyst",
+    "Lead",
+    "Manager",
+    "Sr. Director",
+    "VP"
+   ],
+   "signature_cards": {
+    "2": {
+     "id": "sig_corp_2",
+     "type": "signature",
+     "name": "Networking Lunch",
+     "hours": 4,
+     "clout": 8,
+     "cash": -30
+    },
+    "4": {
+     "id": "sig_corp_4",
+     "type": "signature",
+     "name": "Delegate",
+     "hours": 2,
+     "shred": 1,
+     "clout": 4
+    },
+    "6": {
+     "id": "sig_corp_6",
+     "type": "signature",
+     "name": "Golden Parachute",
+     "hours": 0,
+     "cash": 450,
+     "clout": 6
+    }
+   }
+  },
+  "tech": {
+   "name": "Tech & Code",
+   "passive": "study_discount_2h",
+   "shift_hours": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "shift_pay": [
+    135,
+    215,
+    315,
+    440,
+    585,
+    750
+   ],
+   "titles": [
+    "Helpdesk",
+    "Jr. Dev",
+    "SysAdmin",
+    "Cloud Arch",
+    "Principal",
+    "CTO"
+   ],
+   "signature_cards": {
+    "2": {
+     "id": "sig_tech_2",
+     "type": "signature",
+     "name": "Automate Script",
+     "hours": 4,
+     "cash": 220,
+     "cred": 5
+    },
+    "4": {
+     "id": "sig_tech_4",
+     "type": "signature",
+     "name": "Work From Home",
+     "hours": 0,
+     "bonus_hours": 4,
+     "joy": 4
+    },
+    "6": {
+     "id": "sig_tech_6",
+     "type": "signature",
+     "name": "Equity Vest",
+     "hours": 0,
+     "cash": 550
+    }
+   }
+  },
+  "trades": {
+   "name": "Trades & Logistics",
+   "passive": "free_tuition_t3",
+   "shift_hours": [
+    8,
+    8,
+    8,
+    8,
+    9,
+    9
+   ],
+   "shift_pay": [
+    130,
+    205,
+    295,
+    410,
+    545,
+    690
+   ],
+   "titles": [
+    "Apprentice",
+    "Courier",
+    "Electrician",
+    "Foreman",
+    "Master Tech",
+    "Union Boss"
+   ],
+   "signature_cards": {
+    "2": {
+     "id": "sig_trades_2",
+     "type": "signature",
+     "name": "Overtime Surge",
+     "hours": 6,
+     "cash": 340
+    },
+    "4": {
+     "id": "sig_trades_4",
+     "type": "signature",
+     "name": "Tool Belt",
+     "hours": 0,
+     "ignore_flaws": true,
+     "joy": 4
+    },
+    "6": {
+     "id": "sig_trades_6",
+     "type": "signature",
+     "name": "No-Bid Contract",
+     "hours": 6,
+     "cash": 750,
+     "clout": 6
+    }
+   }
+  },
+  "healthcare": {
+   "name": "Healthcare & Wellness",
+   "passive": "auto_shred_burnout_monthly",
+   "shift_hours": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "shift_pay": [
+    155,
+    250,
+    370,
+    520,
+    690,
+    870
+   ],
+   "titles": [
+    "Aide",
+    "EMT",
+    "RN",
+    "Nurse Prac",
+    "Surgeon",
+    "Chief Medical"
+   ],
+   "signature_cards": {
+    "2": {
+     "id": "sig_health_2",
+     "type": "signature",
+     "name": "Triage",
+     "hours": 4,
+     "joy": 6,
+     "shred": 1
+    },
+    "4": {
+     "id": "sig_health_4",
+     "type": "signature",
+     "name": "Double Shift",
+     "hours": 10,
+     "cash": 650,
+     "no_ot_burnout": true
+    },
+    "6": {
+     "id": "sig_health_6",
+     "type": "signature",
+     "name": "Private Practice",
+     "hours": 6,
+     "cash": 850,
+     "clout": 8
+    }
+   }
+  },
+  "creator": {
+   "name": "Creator & Media",
+   "passive": "viral_shift_bonus",
+   "shift_hours": [
+    6,
+    6,
+    6,
+    7,
+    7,
+    7
+   ],
+   "shift_pay": [
+    100,
+    175,
+    270,
+    385,
+    520,
+    670
+   ],
+   "titles": [
+    "Streamer",
+    "Editor",
+    "Producer",
+    "Showrunner",
+    "Studio Head",
+    "Mogul"
+   ],
+   "signature_cards": {
+    "2": {
+     "id": "sig_cre_2",
+     "type": "signature",
+     "name": "Sponsor Read",
+     "hours": 2,
+     "cash": 200
+    },
+    "4": {
+     "id": "sig_cre_4",
+     "type": "signature",
+     "name": "Viral Clip",
+     "hours": 4,
+     "clout": 10,
+     "joy": 6
+    },
+    "6": {
+     "id": "sig_cre_6",
+     "type": "signature",
+     "name": "Syndication Deal",
+     "hours": 0,
+     "cash": 500,
+     "joy": 6
+    }
+   }
+  },
+  "finance": {
+   "name": "Finance & Markets",
+   "passive": "zero_hour_trade_and_peek",
+   "shift_hours": [
+    8,
+    8,
+    8,
+    9,
+    9,
+    9
+   ],
+   "shift_pay": [
+    140,
+    220,
+    325,
+    455,
+    610,
+    780
+   ],
+   "titles": [
+    "Teller",
+    "Jr. Broker",
+    "Quant",
+    "Fund Mgr",
+    "Partner",
+    "Market Maker"
+   ],
+   "signature_cards": {
+    "2": {
+     "id": "sig_fin_2",
+     "type": "signature",
+     "name": "Limit Order",
+     "hours": 0,
+     "cash": 200
+    },
+    "4": {
+     "id": "sig_fin_4",
+     "type": "signature",
+     "name": "Short Sell",
+     "hours": 2,
+     "crash_profit": 450,
+     "cash": 150
+    },
+    "6": {
+     "id": "sig_fin_6",
+     "type": "signature",
+     "name": "Insider Signal",
+     "hours": 0,
+     "cash": 600,
+     "clout": 6
+    }
+   }
+  },
+  "hospitality": {
+   "name": "Hospitality & Culinary",
+   "passive": "half_food_no_hangry",
+   "shift_hours": [
+    7,
+    7,
+    7,
+    8,
+    8,
+    8
+   ],
+   "shift_pay": [
+    115,
+    190,
+    280,
+    390,
+    520,
+    670
+   ],
+   "titles": [
+    "Barista",
+    "Line Cook",
+    "Sous Chef",
+    "Head Chef",
+    "Restaurateur",
+    "Hospitality Group"
+   ],
+   "signature_cards": {
+    "2": {
+     "id": "sig_hosp_2",
+     "type": "signature",
+     "name": "Tip Jar",
+     "hours": 2,
+     "cash": 160,
+     "joy": 3
+    },
+    "4": {
+     "id": "sig_hosp_4",
+     "type": "signature",
+     "name": "House Regulars",
+     "hours": 4,
+     "joy": 10,
+     "clout": 5
+    },
+    "6": {
+     "id": "sig_hosp_6",
+     "type": "signature",
+     "name": "Franchise Royalties",
+     "hours": 0,
+     "cash": 550
+    }
+   }
+  },
+  "entrepreneur": {
+   "name": "Entrepreneur / Hustler",
+   "passive": "unfireable_micro_shifts",
+   "shift_hours": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "shift_pay": [
+    70,
+    120,
+    180,
+    250,
+    335,
+    430
+   ],
+   "titles": [
+    "Gig Driver",
+    "Reseller",
+    "Consultant",
+    "Agency",
+    "Founder",
+    "Serial Exit"
+   ],
+   "signature_cards": {
+    "2": {
+     "id": "sig_ent_2",
+     "type": "signature",
+     "name": "Side Hustle",
+     "hours": 4,
+     "passive_weekly": 120
+    },
+    "4": {
+     "id": "sig_ent_4",
+     "type": "signature",
+     "name": "Scale Up",
+     "hours": 6,
+     "passive_weekly": 250
+    },
+    "6": {
+     "id": "sig_ent_6",
+     "type": "signature",
+     "name": "Buyout Check",
+     "hours": 4,
+     "cash": 1200
+    }
+   }
+  }
+ },
+ "credentials": [
+  {
+   "id": "cert_trade",
+   "name": "Trade Workshop",
+   "track": "Trade",
+   "min_tier": 1,
+   "hours": 8,
+   "tuition": 180,
+   "cred": 6
+  },
+  {
+   "id": "cert_biz",
+   "name": "Business Seminar",
+   "track": "Business",
+   "min_tier": 2,
+   "hours": 9,
+   "tuition": 260,
+   "cred": 7
+  },
+  {
+   "id": "cert_tech",
+   "name": "Systems Lab",
+   "track": "Systems",
+   "min_tier": 2,
+   "hours": 9,
+   "tuition": 260,
+   "cred": 7
+  },
+  {
+   "id": "cert_exec",
+   "name": "Executive Fellowship",
+   "track": "Executive",
+   "min_tier": 4,
+   "hours": 10,
+   "tuition": 420,
+   "cred": 10
+  }
+ ],
+ "housing": [
+  {
+   "id": "walkup",
+   "name": "Southside Walk-Up",
+   "district": "Southside",
+   "rent": 250,
+   "joy": 0,
+   "commute_save": 0,
+   "buyout": null
+  },
+  {
+   "id": "studio",
+   "name": "Midtown Studio",
+   "district": "Midtown",
+   "rent": 550,
+   "joy": 12,
+   "commute_save": 2,
+   "buyout": null
+  },
+  {
+   "id": "condo",
+   "name": "Northgate Condo",
+   "district": "Northgate",
+   "rent": 950,
+   "joy": 24,
+   "commute_save": 2,
+   "buyout": null,
+   "monthly_shred": 1
+  },
+  {
+   "id": "loft",
+   "name": "Harborline Loft",
+   "district": "Harborline",
+   "rent": 1600,
+   "joy": 35,
+   "commute_save": 4,
+   "buyout": 8000
+  }
+ ],
+ "gear": [
+  {
+   "id": "escooter",
+   "name": "E-Scooter",
+   "retail": 300,
+   "bargain": 150,
+   "bonus_hours": 2,
+   "joy": 2,
+   "flaw_hours": 2
+  },
+  {
+   "id": "hatchback",
+   "name": "Used Hatchback",
+   "retail": 1200,
+   "bargain": 600,
+   "bonus_hours": 4,
+   "joy": 6,
+   "flaw_cash": 100
+  },
+  {
+   "id": "suv",
+   "name": "Electric SUV",
+   "retail": 3800,
+   "bargain": null,
+   "bonus_hours": 6,
+   "joy": 15,
+   "immune_strike": true
+  },
+  {
+   "id": "espresso",
+   "name": "Espresso Rig",
+   "retail": 400,
+   "bargain": 200,
+   "joy": 5,
+   "ot_discount": 2,
+   "flaw_hours": 2
+  },
+  {
+   "id": "monitors",
+   "name": "Dual-Monitor Rig",
+   "retail": 650,
+   "bargain": 325,
+   "zero_trade": true,
+   "study_bonus": 2,
+   "joy": 4
+  },
+  {
+   "id": "cans",
+   "name": "Noise-Canceling Cans",
+   "retail": 250,
+   "bargain": 125,
+   "joy": 6,
+   "ignore_hangry": true
+  },
+  {
+   "id": "suit",
+   "name": "Tailored Suit",
+   "retail": 500,
+   "bargain": 250,
+   "interview_bonus": 3,
+   "clout": 6,
+   "joy": 3
+  },
+  {
+   "id": "smarthome",
+   "name": "Smart Home Hub",
+   "retail": 900,
+   "bargain": 450,
+   "joy": 9,
+   "extra_draw": 1,
+   "flaw_cash": 40
+  }
+ ],
+ "subscriptions": [
+  {
+   "id": "mealkit",
+   "name": "Meal-Kit Box",
+   "weekly": 90,
+   "monthly": 0
+  },
+  {
+   "id": "fiber",
+   "name": "Fiber Gig-Net",
+   "weekly": 0,
+   "monthly": 60
+  },
+  {
+   "id": "gym",
+   "name": "Gym & Sauna Pass",
+   "weekly": 0,
+   "monthly": 80
+  },
+  {
+   "id": "insurance",
+   "name": "FinePrint Mutual",
+   "weekly": 0,
+   "monthly": 100,
+   "loophole_d6": 1
+  }
+ ],
+ "starter_deck": [
+  {
+   "id": "shift_1",
+   "type": "shift",
+   "name": "Standard Shift"
+  },
+  {
+   "id": "shift_2",
+   "type": "shift",
+   "name": "Standard Shift"
+  },
+  {
+   "id": "shift_3",
+   "type": "shift",
+   "name": "Standard Shift"
+  },
+  {
+   "id": "shift_4",
+   "type": "shift",
+   "name": "Standard Shift"
+  },
+  {
+   "id": "shift_5",
+   "type": "shift",
+   "name": "Standard Shift"
+  },
+  {
+   "id": "study_1",
+   "type": "study",
+   "name": "Night Class"
+  },
+  {
+   "id": "study_2",
+   "type": "study",
+   "name": "Night Class"
+  },
+  {
+   "id": "rest_1",
+   "type": "rest",
+   "name": "Sunday Reset",
+   "hours": 4,
+   "joy": 6,
+   "shred": 1
+  },
+  {
+   "id": "rest_2",
+   "type": "rest",
+   "name": "Coffee & Walk",
+   "hours": 4,
+   "joy": 5,
+   "shred": 1
+  },
+  {
+   "id": "hustle_1",
+   "type": "hustle",
+   "name": "Weekend Flip",
+   "hours": 4,
+   "cash": 140
+  },
+  {
+   "id": "network_1",
+   "type": "network",
+   "name": "Coffee Chat",
+   "hours": 4,
+   "clout": 6
+  },
+  {
+   "id": "network_2",
+   "type": "network",
+   "name": "Industry Mixer",
+   "hours": 4,
+   "clout": 6
+  },
+  {
+   "id": "reckless_1",
+   "type": "reckless",
+   "name": "Double Down",
+   "hours": 6,
+   "cash": 480,
+   "burnout_cost": 2
+  },
+  {
+   "id": "reckless_2",
+   "type": "reckless",
+   "name": "Margin Gamble",
+   "hours": 4,
+   "cash": 360,
+   "burnout_cost": 1
+  }
+ ],
+ "market": {
+  "tickers": {
+   "XTWN": {
+    "name": "Crosstown Index ETF",
+    "base": 100,
+    "vol": 0.05,
+    "dividend": 5,
+    "crash_drop": -0.15
+   },
+   "BECO": {
+    "name": "BeanCo Coffee & Retail",
+    "base": 50,
+    "vol": 0.15,
+    "dividend": 3,
+    "crash_drop": -0.2
+   },
+   "MDLP": {
+    "name": "MediLoop Health",
+    "base": 120,
+    "vol": 0.1,
+    "dividend": 6,
+    "crash_drop": -0.1
+   },
+   "CLBX": {
+    "name": "CloudBox SaaS",
+    "base": 80,
+    "vol": 0.25,
+    "dividend": 0,
+    "crash_drop": -0.35
+   },
+   "CRSC": {
+    "name": "CrossCoin Crypto",
+    "base": 40,
+    "vol": 0.5,
+    "dividend": 0,
+    "crash_drop": -0.5
+   }
+  }
+ },
+ "deeds": [
+  {
+   "id": "d_ss_1",
+   "name": "Southside Walk-Up Deed",
+   "district": "Southside",
+   "cost": 700,
+   "passive_mo": 150,
+   "residential": true
+  },
+  {
+   "id": "d_ss_2",
+   "name": "QuickCup Franchise",
+   "district": "Southside",
+   "cost": 650,
+   "passive_mo": 140,
+   "residential": false
+  },
+  {
+   "id": "d_ss_3",
+   "name": "Corner Bodega Deed",
+   "district": "Southside",
+   "cost": 600,
+   "passive_mo": 130,
+   "residential": false
+  },
+  {
+   "id": "d_ng_1",
+   "name": "Northgate Condo Block",
+   "district": "Northgate",
+   "cost": 1200,
+   "passive_mo": 240,
+   "residential": true
+  },
+  {
+   "id": "d_ng_2",
+   "name": "Campus Bookstore Deed",
+   "district": "Northgate",
+   "cost": 950,
+   "passive_mo": 190,
+   "residential": false
+  },
+  {
+   "id": "d_ng_3",
+   "name": "Gym & Sauna Leasehold",
+   "district": "Northgate",
+   "cost": 1000,
+   "passive_mo": 200,
+   "residential": false
+  },
+  {
+   "id": "d_mt_1",
+   "name": "Midtown Studio Tower",
+   "district": "Midtown",
+   "cost": 1400,
+   "passive_mo": 280,
+   "residential": true
+  },
+  {
+   "id": "d_mt_2",
+   "name": "Midtown Parking Garage",
+   "district": "Midtown",
+   "cost": 1150,
+   "passive_mo": 230,
+   "residential": false
+  },
+  {
+   "id": "d_mt_3",
+   "name": "Exchange Espresso Kiosk",
+   "district": "Midtown",
+   "cost": 1100,
+   "passive_mo": 220,
+   "residential": false
+  },
+  {
+   "id": "d_hl_1",
+   "name": "Harborline Marina Slip",
+   "district": "Harborline",
+   "cost": 1800,
+   "passive_mo": 350,
+   "residential": true
+  },
+  {
+   "id": "d_hl_2",
+   "name": "Boardwalk Arcade Deed",
+   "district": "Harborline",
+   "cost": 1500,
+   "passive_mo": 300,
+   "residential": false
+  },
+  {
+   "id": "d_hl_3",
+   "name": "Media Studio Annex",
+   "district": "Harborline",
+   "cost": 1600,
+   "passive_mo": 320,
+   "residential": false
+  }
+ ],
+ "board_spaces": [
+  {
+   "idx": 0,
+   "district": "Southside",
+   "name": "Walk-Up Apts",
+   "kind": "building",
+   "deed": "d_ss_1"
+  },
+  {
+   "idx": 1,
+   "district": "Southside",
+   "name": "Life Crossroads",
+   "kind": "crossroads"
+  },
+  {
+   "idx": 2,
+   "district": "Southside",
+   "name": "QuickCup Coffee",
+   "kind": "building",
+   "deed": "d_ss_2"
+  },
+  {
+   "idx": 3,
+   "district": "Southside",
+   "name": "Gridlock Zone",
+   "kind": "sticky_trap",
+   "trap_id": "gridlock"
+  },
+  {
+   "idx": 4,
+   "district": "Southside",
+   "name": "Pawn & Refurb",
+   "kind": "building"
+  },
+  {
+   "idx": 5,
+   "district": "Southside",
+   "name": "Payday / Hustle",
+   "kind": "payday",
+   "shortcut_to": 21
+  },
+  {
+   "idx": 6,
+   "district": "Southside",
+   "name": "Corner Bodega",
+   "kind": "building",
+   "deed": "d_ss_3"
+  },
+  {
+   "idx": 7,
+   "district": "Northgate",
+   "name": "Northgate Campus",
+   "kind": "building",
+   "shortcut_to": 14
+  },
+  {
+   "idx": 8,
+   "district": "Northgate",
+   "name": "Family Milestone",
+   "kind": "family"
+  },
+  {
+   "idx": 9,
+   "district": "Northgate",
+   "name": "Trades Hall",
+   "kind": "building",
+   "deed": "d_ng_2"
+  },
+  {
+   "idx": 10,
+   "district": "Northgate",
+   "name": "DMV / Permit Office",
+   "kind": "sticky_trap",
+   "trap_id": "dmv"
+  },
+  {
+   "idx": 11,
+   "district": "Northgate",
+   "name": "Crosstown Clinic",
+   "kind": "building",
+   "deed": "d_ng_1"
+  },
+  {
+   "idx": 12,
+   "district": "Northgate",
+   "name": "Market Pulse",
+   "kind": "market_pulse"
+  },
+  {
+   "idx": 13,
+   "district": "Northgate",
+   "name": "Gym & Sauna",
+   "kind": "building",
+   "deed": "d_ng_3"
+  },
+  {
+   "idx": 14,
+   "district": "Midtown",
+   "name": "Midtown Towers",
+   "kind": "building",
+   "deed": "d_mt_1"
+  },
+  {
+   "idx": 15,
+   "district": "Midtown",
+   "name": "Life Crossroads",
+   "kind": "crossroads"
+  },
+  {
+   "idx": 16,
+   "district": "Midtown",
+   "name": "CTSE Exchange",
+   "kind": "building",
+   "deed": "d_mt_3"
+  },
+  {
+   "idx": 17,
+   "district": "Midtown",
+   "name": "Audit / Legal",
+   "kind": "audit"
+  },
+  {
+   "idx": 18,
+   "district": "Midtown",
+   "name": "FinePrint Mutual",
+   "kind": "building",
+   "deed": "d_mt_2"
+  },
+  {
+   "idx": 19,
+   "district": "Midtown",
+   "name": "Market Pulse",
+   "kind": "market_pulse"
+  },
+  {
+   "idx": 20,
+   "district": "Midtown",
+   "name": "City Hall / Courts",
+   "kind": "building"
+  },
+  {
+   "idx": 21,
+   "district": "Harborline",
+   "name": "Harborline Lofts",
+   "kind": "building",
+   "deed": "d_hl_1"
+  },
+  {
+   "idx": 22,
+   "district": "Harborline",
+   "name": "Family Milestone",
+   "kind": "family"
+  },
+  {
+   "idx": 23,
+   "district": "Harborline",
+   "name": "Auto & Tech",
+   "kind": "building",
+   "deed": "d_hl_2"
+  },
+  {
+   "idx": 24,
+   "district": "Harborline",
+   "name": "Street Wildcard",
+   "kind": "wildcard"
+  },
+  {
+   "idx": 25,
+   "district": "Harborline",
+   "name": "Media Studio",
+   "kind": "building",
+   "deed": "d_hl_3"
+  },
+  {
+   "idx": 26,
+   "district": "Harborline",
+   "name": "Payday / Hustle",
+   "kind": "payday"
+  },
+  {
+   "idx": 27,
+   "district": "Harborline",
+   "name": "The Boardwalk",
+   "kind": "building"
+  },
+  {
+   "idx": 28,
+   "district": "Northgate",
+   "name": "Pine Ridge Lot",
+   "kind": "property"
+  },
+  {
+   "idx": 29,
+   "district": "Northgate",
+   "name": "Campus Crosswalk",
+   "kind": "event"
+  },
+  {
+   "idx": 30,
+   "district": "Northgate",
+   "name": "Hilltop Parcel",
+   "kind": "property"
+  },
+  {
+   "idx": 31,
+   "district": "Midtown",
+   "name": "Plaza Gate Lot",
+   "kind": "property"
+  },
+  {
+   "idx": 32,
+   "district": "Midtown",
+   "name": "Ticker Corner",
+   "kind": "event"
+  },
+  {
+   "idx": 33,
+   "district": "Midtown",
+   "name": "Tower Shadow Parcel",
+   "kind": "property"
+  },
+  {
+   "idx": 34,
+   "district": "Harborline",
+   "name": "Pier Nine Lot",
+   "kind": "property"
+  },
+  {
+   "idx": 35,
+   "district": "Harborline",
+   "name": "Bridge Toll Plaza",
+   "kind": "event"
+  },
+  {
+   "idx": 36,
+   "district": "Harborline",
+   "name": "Lighthouse Lane",
+   "kind": "property"
+  },
+  {
+   "idx": 37,
+   "district": "Southside",
+   "name": "Bridgefoot Garden",
+   "kind": "property"
+  },
+  {
+   "idx": 38,
+   "district": "Southside",
+   "name": "Block Party Corner",
+   "kind": "event"
+  },
+  {
+   "idx": 39,
+   "district": "Southside",
+   "name": "Laundry Line Lot",
+   "kind": "property"
+  }
+ ],
+ "events": [
+  {
+   "id": "ev_car",
+   "name": "Check-Engine Symphony",
+   "kind": "curveball",
+   "cash": -300,
+   "insurable": true
+  },
+  {
+   "id": "ev_dental",
+   "name": "Surprise Dental Crown",
+   "kind": "curveball",
+   "cash": -400,
+   "insurable": true
+  },
+  {
+   "id": "ev_strike",
+   "name": "Crosstown Transit Strike",
+   "kind": "curveball",
+   "hours": -4,
+   "ticker_boost": [
+    "BECO",
+    0.15
+   ],
+   "insurable": false
+  },
+  {
+   "id": "ev_boiler",
+   "name": "Building Boiler Burst",
+   "kind": "curveball",
+   "hours": -4,
+   "joy": -4,
+   "insurable": true
+  },
+  {
+   "id": "ev_flu",
+   "name": "Flu Wave at the Office",
+   "kind": "curveball",
+   "hours": -6,
+   "ticker_boost": [
+    "MDLP",
+    0.25
+   ],
+   "insurable": false
+  },
+  {
+   "id": "ev_windfall",
+   "name": "Algorithmic Windfall",
+   "kind": "windfall",
+   "spin_mult": 80
+  },
+  {
+   "id": "ev_tax",
+   "name": "Tax Refund Day",
+   "kind": "windfall",
+   "cash": 200,
+   "per_legacy": 100
+  },
+  {
+   "id": "ev_gala",
+   "name": "Midtown Networking Gala",
+   "kind": "windfall",
+   "clout": 6,
+   "legacy": 1
+  },
+  {
+   "id": "ev_inherit",
+   "name": "Surprise Inheritance",
+   "kind": "windfall",
+   "cash": 550,
+   "legacy": 1
+  },
+  {
+   "id": "ev_claims",
+   "name": "Small Claims Court",
+   "kind": "rival",
+   "stake": 350
+  },
+  {
+   "id": "ev_hr",
+   "name": "Reply-All HR Mediation",
+   "kind": "rival",
+   "clout_hit": 8
+  },
+  {
+   "id": "ev_mom",
+   "name": "Mom Needs Help Moving",
+   "kind": "detour",
+   "target_space": 0,
+   "hours": -4,
+   "joy": 8,
+   "legacy": 1
+  },
+  {
+   "id": "ev_retreat",
+   "name": "Mandatory Off-Site Retreat",
+   "kind": "detour",
+   "target_space": 27,
+   "hours": -6,
+   "clout": 6,
+   "joy": 5
+  },
+  {
+   "id": "ev_train",
+   "name": "Wrong Train!",
+   "kind": "detour",
+   "offset": 14,
+   "hours": -4
+  }
+ ],
+ "rivals": [
+  {
+   "name": "Tanner Vance",
+   "archetype": "The Grinder",
+   "path": "trades",
+   "ot_tolerance": 4,
+   "risk_bias": "steady",
+   "reckless_card_bias": 0.05,
+   "preferred_tickers": [
+    "BECO",
+    "XTWN"
+   ],
+   "deed_affinity": 1.15,
+   "fast_track_w1": false,
+   "family_bias": 0.65,
+   "bargain_bias": 0.45
+  },
+  {
+   "name": "Sloane Mercer",
+   "archetype": "The Shark",
+   "path": "corporate",
+   "ot_tolerance": 4,
+   "risk_bias": "clout",
+   "reckless_card_bias": 0.15,
+   "preferred_tickers": [
+    "MDLP",
+    "XTWN"
+   ],
+   "deed_affinity": 1.0,
+   "fast_track_w1": true,
+   "family_bias": 0.35,
+   "bargain_bias": 0.1
+  },
+  {
+   "name": "Devon Cho",
+   "archetype": "The Speculator",
+   "path": "finance",
+   "ot_tolerance": 6,
+   "risk_bias": "speculative",
+   "reckless_card_bias": 1.85,
+   "preferred_tickers": [
+    "CRSC",
+    "CLBX",
+    "XTWN"
+   ],
+   "deed_affinity": 0.95,
+   "fast_track_w1": false,
+   "family_bias": 0.5,
+   "bargain_bias": 0.75
+  }
+ ]
 }

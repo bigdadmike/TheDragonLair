@@ -34,7 +34,7 @@ LIVE_GEAR = {     # 0.7.4: all eight are wired (grindline_gear074.py adds the ho
     "sg_used_tablet": "Applied: -15% tuition; +1 Credential on your first Study each week.",
     "sg_transit_card": "Applied: +$15 back every week; once per Act, move your commute 1 square more or less.",
     "sg_earbuds": "Applied: +1 Joy every Sunday; your first overtime Burnout card never arrives.",
-    "sg_pocket_ledger": "Applied: one free Exchange visit per Act; +5% CTSE dividends.",
+    "sg_pocket_ledger": "Applied: one free Exchange visit per Act; +10% CTSE dividends.",
     "sg_folding_umbrella": "Applied: cancels the first bad Weather or Transit headline each Act.",
     "sg_tiffin_lunchbox": "Applied: +$15 back every week on food; no Hangry cards in Act 1.",
 }
@@ -332,12 +332,23 @@ def apply_to_human(me, wiz, deck_obj=None, shop_obj=None):
     return applied
 
 
+def _season_weeks():
+    """Act length for starting-rare scaling follows the season (Clock GEM-191): 24, 36, 48; Endless uses its 36-week year."""
+    try:
+        import sys as _sys
+        gm = _sys.modules.get("grindline_modes")
+        mode = (gm.ACTIVE.get("mode") if gm else None) or {}
+        return int(mode.get("weeks") or mode.get("year_len") or 24)
+    except Exception:
+        return 24
+
+
 def rescale_starting_rares(me, week):
     """Act-scale starting-rare cash (50% Act 1, 75% Act 2, full Act 3+). Call at each week open."""
     for pile in (getattr(me, "deck", []), getattr(me, "discard", []), getattr(me, "hand", [])):
         for c in pile:
             if isinstance(c, dict) and c.get("cc_rare") and c.get("cc_rare_base_cash"):
-                c["cash"] = gcc.scale_starting_rare_cash(c["cc_rare_base_cash"], week)
+                c["cash"] = gcc.scale_starting_rare_cash(c["cc_rare_base_cash"], week, _season_weeks())
 
 
 def wrap_interview_bonus(shop_obj, me):

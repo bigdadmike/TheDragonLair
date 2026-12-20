@@ -99,12 +99,17 @@ def calc_idle_pay(base_hours, hours_spent, rate=5):
     return idle_h, idle_h * int(rate)
 
 
-def endless_inflation_mult(week, start_after=24):
-    """P2_GEM-137: +10% cost inflation every 12 weeks past Week 24, capped at 2.0x."""
+INFLATION = {"start_week": 25, "step_weeks": 12, "step_pct": 0.10, "cap": 2.0}   # 0.7.7: Clock's GEM-182 sets these
+
+
+def endless_inflation_mult(week, start_after=None):
+    """P2_GEM-137: +10% cost inflation every 12 weeks past Week 24, capped at 2.0x (0.7.7: numbers from INFLATION)."""
+    start_after = (int(INFLATION["start_week"]) - 1) if start_after is None else start_after
     if int(week) <= start_after:
         return 1.0
-    steps = (int(week) - start_after + 11) // 12
-    return min(2.0, round(1.0 + 0.10 * steps, 2))
+    step = max(1, int(INFLATION["step_weeks"]))
+    steps = (int(week) - start_after + step - 1) // step
+    return min(float(INFLATION["cap"]), round(1.0 + float(INFLATION["step_pct"]) * steps, 2))
 
 
 def format_season_week(week, mode="standard"):

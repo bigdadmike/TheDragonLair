@@ -198,7 +198,8 @@ class NightMarket:
         d = (self.stalls.get("nm_02") or {}).get("effect", {})
         price = -int(d.get("cash", -35))
         add("1", "nm_02", "Midnight Dumpling Cart", money(price), f"+{d.get('joy', 6)} Joy, shreds a Hangry card",
-            None if p.cash >= price else "Not enough cash")
+            ("One plate a week" if (d.get("max_uses_per_week") and s.get("dumpling_week") == wk) else
+             (None if p.cash >= price else "Not enough cash")))
         c = (self.stalls.get("nm_03") or {}).get("effect", {})
         why = None
         if s.get("crate_week") == wk:
@@ -218,10 +219,14 @@ class NightMarket:
         add("3", "nm_04", "Neon Repair Bench", f"{r.get('hours', 2)}h, {money(-int(r.get('cash', -40)))}",
             "fixes the flaw on one bargain gear item", why)
         w = (self.stalls.get("nm_05") or {}).get("effect", {})
-        why = ("No clutter or plain shift to swap" if not self.swappable(p) else
-               ("Not enough hours" if rem < int(w.get("hours", 2)) else
-                ("Swap meet needs the full deck rules" if self._deck() is None else None)))
-        add("4", "nm_05", "Alleyway Swap Meet", f"{w.get('hours', 2)}h", "trade a clutter or plain shift for an Uncommon card", why)
+        fee = -int(w.get("cash", 0) or 0)
+        why = ("One swap a week" if (w.get("max_uses_per_week") and s.get("swap_week") == wk) else
+               ("No clutter or plain shift to swap" if not self.swappable(p) else
+                ("Not enough hours" if rem < int(w.get("hours", 2)) else
+                 ("Not enough cash" if p.cash < fee else
+                  ("Swap meet needs the full deck rules" if self._deck() is None else None)))))
+        add("4", "nm_05", "Alleyway Swap Meet", f"{w.get('hours', 2)}h" + (f", {money(fee)}" if fee else ""),
+            "trade a clutter or plain shift for an Uncommon card", why)
         left = [dd for did, dd in self.deals.items() if did not in s["deals"]]
         add("5", "nm_06", "Barnaby's Velvet Stall", "browse",
             (f"{len(left)} midnight exclusive{'s' if len(left) != 1 else ''}" if left else "sold out to you"),
@@ -245,6 +250,7 @@ class NightMarket:
         s = self.S(p)
         if a == "1":
             e = self.stalls["nm_02"]["effect"]
+            s["dumpling_week"] = wk
             p.cash += int(e.get("cash", -35))
             s["spent_cash"] += -int(e.get("cash", -35))
             p.bonus_joy = max(-25, min(25, p.bonus_joy + int(e.get("joy", 6))))
@@ -321,6 +327,11 @@ class NightMarket:
                 if pick in pile:
                     pile.remove(pick)
                     break
+            s["swap_week"] = wk                         # 0.7.7 (Clock GEM-199): once a week, $20 booth fee
+            fee = -int(e.get("cash", 0) or 0)
+            if fee:
+                p.cash -= fee
+                s["spent_cash"] += fee
             dk = self._deck()
             pool = [c for c in (getattr(dk, "pool", {}) or {}).get("uncommon", []) if int(c.get("act", 1)) <= self._act(ctx)]
             if not pool:
@@ -364,6 +375,8 @@ class NightMarket:
             bits.append(f"+{e['interview_bonus']} on interviews")
         if e.get("peek_market"):
             bits.append("a look at next week's prices")
+        if e.get("peek_herald"):
+            bits.append("Monday's Herald early")
         return ", ".join(bits) or "a rare find"
 
     def barnaby(self, p, ctx):
@@ -401,9 +414,27 @@ class NightMarket:
             s["hat"] = True
         if e.get("peek_market"):
             s["peek"] = True
+            dk = self._deck()
+            if dk is not None:
+                dk.peek_pending = True        # 0.7.8 (GEM-196): next week's prices land in Sunday's ticker
+        if e.get("peek_herald"):
+            s["peek_herald"] = self._peek_herald(ctx)
         self.say(f" Barnaby wraps the {d['name']} in tissue. {self.deal_text(d)}.")
+        if s.get("peek_herald"):
+            self.say(f" Tucked inside is Monday's Herald, still warm: \"{s['peek_herald']}\"")
         self._record(p, {"type": "nightmarket", "stall": "nm_06", "deal": d["id"],
                          "line": self.stalls.get("nm_06", {}).get("roz_line", "")})
+
+    def _peek_herald(self, ctx):
+        gp = _gp()
+        news = getattr(gp, "NEWS", None) if gp else None
+        if news is None or not getattr(news, "enabled", False):
+            return ""
+        try:
+            item = news.peek_next(self._week(ctx))
+        except Exception:
+            return ""
+        return (item or {}).get("headline", "") if item else ""
 
     def summary(self, p):
         s = self.S(p)

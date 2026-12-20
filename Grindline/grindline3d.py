@@ -393,6 +393,8 @@ SHOT_SUITE_DIR = ARG[ARG.index("--shot-suite") + 1] if ("--shot-suite" in ARG an
 LEGACY_053 = ("--legacy-053" in ARG)                    # 0.6.0: 0.5.3 rules (no Herald, no GEM-20; GEM-09 fixes stay on)
 NO_NEWS = "--no-news" in ARG or LEGACY_053            # 0.6.0: no Crosstown Herald
 LEGACY_061 = ("--legacy-061" in ARG)                    # 0.7.3: 0.6.1 rules (no 0.6.2 insurance/exchange/idle pay)
+NO_PROPERTY = ("--no-property" in ARG)                  # 0.7.5 property: no lots
+NO_ROLE_DECKS = ("--no-role-decks" in ARG)              # 0.7.6: no role decks or Experience
 NO_SQUARES = ("--no-squares" in ARG)                    # 0.7.3: squares keep only their pre-0.7.3 rules (no landing events, no bump)
 _ts_raw = ARG[ARG.index("--turn-speed") + 1].lower() if ("--turn-speed" in ARG and ARG.index("--turn-speed") + 1 < len(ARG)) else "1x"
 TURN_SPEED_MODE = {"1x": "1x", "2x": "2x", "instant": "Instant"}.get(_ts_raw, "1x")
@@ -1215,15 +1217,59 @@ if TOKENS_PATH:
     try:
         with open(TOKENS_PATH, encoding="utf-8") as _tf:
             _td = json.load(_tf)
-            if "lazy8_track" in _td and len(_td["lazy8_track"].get("spaces", [])) == 28:
+            if "lazy8_track" in _td and len(_td["lazy8_track"].get("spaces", [])) >= 28:
                 for _k, _sp_t in enumerate(_td["lazy8_track"]["spaces"]):
                     if "short" not in _sp_t:
-                        _sp_t["short"] = DEFAULT_LAZY8_SPACES[_k]["short"]
+                        _sp_t["short"] = (DEFAULT_LAZY8_SPACES[_k]["short"] if _k < len(DEFAULT_LAZY8_SPACES)
+                                          else _sp_t.get("name", ""))
                 LAZY8_SPACES = _td["lazy8_track"]["spaces"]
     except Exception:
         pass
 
 SPACE_BY_IDX = {s["idx"]: s for s in LAZY8_SPACES}
+import grindline_board as _GB   # 0.7.5 board: BOARD_N = squares in the road order from grindline_squares.json
+BOARD_N = max(_GB.BOARD.size, len(LAZY8_SPACES))
+
+
+def _spaces_for_expansions_075(docs):
+    """Give squares that an expansion adds a place on the 3D road: between their neighbours on the track, with a
+    stand-in pad beside it. The painted mat has no tile for them until the expansion ships its own art."""
+    global BOARD_N
+    order = _GB.BOARD.order
+    named = {}
+    for d in docs or []:
+        for sq in d.get("squares") or []:
+            named[int(sq["idx"])] = sq
+    for k, sid in enumerate(order):
+        if sid in SPACE_BY_IDX:
+            continue
+        prev = next((order[(k - j) % len(order)] for j in range(1, len(order)) if order[(k - j) % len(order)] in SPACE_BY_IDX), None)
+        nxt = next((order[(k + j) % len(order)] for j in range(1, len(order)) if order[(k + j) % len(order)] in SPACE_BY_IDX), None)
+        if prev is None or nxt is None:
+            continue
+        run_a = [x for x in order[order.index(prev) + 1:] if x not in SPACE_BY_IDX]
+        run = []
+        for x in run_a:
+            if x in SPACE_BY_IDX:
+                break
+            run.append(x)
+        pos_in = run.index(sid) + 1 if sid in run else 1
+        u0 = float(SPACE_BY_IDX[prev].get("u_rad", 0.0))
+        u1 = float(SPACE_BY_IDX[nxt].get("u_rad", 0.0))
+        if u1 <= u0:
+            u1 += 2.0 * math.pi
+        u = u0 + (u1 - u0) * pos_in / (len(run) + 1)
+        x, y, z = lazy8_point(u)
+        tx, tz = lazy8_tangent(u)
+        info = named.get(sid, {})
+        sp = {"idx": sid, "u_rad": u % (2.0 * math.pi), "x": round(x, 3), "z": round(z, 3),
+              "name": info.get("name", f"Square {sid}"), "short": info.get("short", info.get("name", f"#{sid}"))[:12],
+              "district": info.get("district", SPACE_BY_IDX[prev].get("district", "Southside")),
+              "kind": info.get("type", "event"),
+              "building_xyz": [round(x - tz * 2.4, 3), 0.05, round(z + tx * 2.4, 3)]}
+        LAZY8_SPACES.append(sp)
+        SPACE_BY_IDX[sid] = sp
+    BOARD_N = max(_GB.BOARD.size, len(LAZY8_SPACES))
 
 # 0.7.4: lots from art/make_board_art_v03.py. Buildings stand back from the road on their own yards, face the camera,
 # and never cover the name labels painted on the mat (grindline_lots.json; --legacy-lots keeps the 0.7.3 pads).
@@ -1303,6 +1349,8 @@ KIND_GLYPH = {
     "wildcard":     "★",
     "shop":         "*",
     "building":     "■",
+    "property":     "$",
+    "event":        "★",
 }
 
 
@@ -1864,7 +1912,7 @@ def build_kawaii_building_textures():
     std.rectangle([2, 2, 253, 253], outline=ink, width=5)
     STATION_FACADE_TEX = _mip_tex(stim)
     if BOT_WEEKS is not None or SHOT or SHOT_HAND_PATH:
-        print(f"[grindline3d] Kawaii 3D Miniatures: facades={len(KAWAII_FACADE_TEX)}/28 roofs={len(KAWAII_ROOF_TEX)} station=True")
+        print(f"[grindline3d] Kawaii 3D Miniatures: facades={len(KAWAII_FACADE_TEX)}/{len(LAZY8_SPACES)} roofs={len(KAWAII_ROOF_TEX)} station=True")
 
 
 def klit(ent, glow=0.44):
@@ -2371,12 +2419,14 @@ def load_all_textures():
                     except Exception:
                         pass
 
+    alias_full_art_cards(KAWAII_FULL_CARD_TEX)
+
     if BOT_WEEKS is not None or SHOT or SHOT_HAND_PATH:
         print(
-            f"[grindline3d] Kawaii Art: mat={BOARD_MAT_NAME} squares={prism_squares_loaded}/28 "
-            f"(+fallback={28 - prism_squares_loaded}) stickers={ext_stickers_loaded} "
+            f"[grindline3d] Kawaii Art: mat={BOARD_MAT_NAME} squares={prism_squares_loaded}/{len(LAZY8_SPACES)} "
+            f"(+fallback={len(LAZY8_SPACES) - prism_squares_loaded}) stickers={ext_stickers_loaded} "
             f"(+fallback={len(STICKER_TEX_LIST) - ext_stickers_loaded}) cards={len(KAWAII_FULL_CARD_TEX)} "
-            f"back={CARD_BACK_TEX is not None} stops={kawaii_stops_loaded}/28 dial={CLOCK_DIAL_TEX is not None}"
+            f"back={CARD_BACK_TEX is not None} stops={kawaii_stops_loaded}/{len(LAZY8_SPACES)} dial={CLOCK_DIAL_TEX is not None}"
         )
 
 
@@ -3034,6 +3084,22 @@ def paint_procedural_kawaii_card_pil(card, act="shift", ch=4, eff_str="", rules_
         cx_p = 72
     _draw_colored_pil_line(d, cx_p, 598, chip_s, f_chip)
     return im
+
+
+# 0.7.8 (GEM-208 / Prism GEM-168): the legacy starter ids are the same cards as the new starters,
+# so they borrow Prism's full art instead of falling back to a painted card.
+FULL_ART_ALIASES = {"shift_1": "st_standard", "shift_2": "st_standard", "shift_3": "st_standard",
+                    "shift_4": "st_standard", "shift_5": "st_standard",
+                    "study_1": "st_class", "study_2": "st_class"}
+
+
+def alias_full_art_cards(table):
+    n = 0
+    for alias, src in FULL_ART_ALIASES.items():
+        if src in table and alias not in table:
+            table[alias] = table[src]
+            n += 1
+    return n
 
 
 def get_or_make_kawaii_card_tex(card, act="shift", ch=4, eff_str="", rules_txt="", cc=0, flavor_txt=""):
@@ -4288,7 +4354,7 @@ class Standee3D(Entity):
             self.halo.scale = (s, s, s)
 
     def _lane_pos_for_idx(self, idx, walking=False):
-        idx = int(idx) % 28
+        idx = int(idx) % BOARD_N
         sp = SPACE_BY_IDX.get(idx)
         u_val = sp["u_rad"] if sp else 0.0
         rx, ry, rz = lazy8_point(u_val)
@@ -4314,7 +4380,7 @@ class Standee3D(Entity):
             self.figure.y = 0.60 + math.sin(time.time() * 2.4 + self.slot_i) * 0.02
 
     def walk_to_square(self, to_sq, jump=False):
-        new_idx = int(to_sq) % 28
+        new_idx = int(to_sq) % BOARD_N
         target_u = SPACE_BY_IDX[new_idx]["u_rad"]
         self.hop_active = False
         if jump or globals().get("TURN_SPEED_MODE") == "Instant":
@@ -4330,7 +4396,7 @@ class Standee3D(Entity):
             self.goal_u = self.curr_u + du
 
     def hop_to_square(self, to_sq, from_sq=None, arc_height=1.75, dur=0.44):
-        new_idx = int(to_sq) % 28
+        new_idx = int(to_sq) % BOARD_N
         target_u = SPACE_BY_IDX[new_idx]["u_rad"]
         from_vec = self._lane_pos_for_idx(from_sq) if from_sq is not None else Vec3(self.position)
         to_vec = self._lane_pos_for_idx(new_idx)
@@ -4352,7 +4418,7 @@ class Standee3D(Entity):
         return bool(getattr(self, "hop_active", False) or abs(self.goal_u - self.curr_u) > 0.008)
 
     def sync_from_player(self, p, active=False, jump=False, override_pos=None):
-        new_idx = (int(override_pos) if override_pos is not None else p.pos) % 28
+        new_idx = (int(override_pos) if override_pos is not None else p.pos) % BOARD_N
         target_u = SPACE_BY_IDX[new_idx]["u_rad"]
         if jump or globals().get("TURN_SPEED_MODE") == "Instant":
             self.hop_active = False
@@ -4511,7 +4577,7 @@ def update_sightline_occlusion():
         try:
             _here = CAM.get("focus_tile_idx")
             if _here is None:
-                _here = int(standees.get(CAM["active_who"], standees["You"]).pos_idx) % 28
+                _here = int(standees.get(CAM["active_who"], standees["You"]).pos_idx) % BOARD_N
         except Exception:
             _here = None
     for _sg in STREET_SIGNS:
@@ -5588,7 +5654,7 @@ except Exception as _sv_exc:
     print(f"[grindline3d] save/load unavailable: {_sv_exc}")
     SAVE074 = None
     SAVE_REC = None
-GAME_VERSION = "0.7.4.1"
+GAME_VERSION = "0.7.8"
 try:
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "VERSION.txt"), encoding="utf-8") as _vf:
         GAME_VERSION = _vf.read().strip() or GAME_VERSION
@@ -5724,7 +5790,7 @@ def update_minimap():
             mm_dots[who].x = -0.096 * math.sin(u)
             mm_dots[who].y = -0.036 * math.sin(2.0 * u) - 0.012
     if gp.DECK:
-        vu = SPACE_BY_IDX[gp.DECK.vance % 28]["u_rad"]
+        vu = SPACE_BY_IDX[gp.DECK.vance % BOARD_N]["u_rad"]
         mm_purveyor.x = -0.096 * math.sin(vu)
         mm_purveyor.y = -0.036 * math.sin(2.0 * vu) - 0.012
 
@@ -5786,7 +5852,7 @@ def _begin_continue(doc):
 def _season_fp():
     pl = list(SEASON_PLAYERS) or list(LATEST_STATE.get("players") or [])
     return {"week": int(LATEST_STATE.get("week") or 0),
-            "players": [[q.name, round(float(q.cash), 2), int(q.tier), int(q.pos) % 28] for q in pl]}
+            "players": [[q.name, round(float(q.cash), 2), int(q.tier), int(q.pos) % BOARD_N] for q in pl]}
 
 
 def _save_label():
@@ -5923,7 +5989,13 @@ def engine_worker():
                 raise
             except Exception as _md_exc:
                 print(f"[grindline3d] new-game setup menu: {_md_exc}")
-            DIFF_CHOICE = CC_FLOW.run_difficulty(_ask_menu)
+            if "family_table" in (EXPANSIONS_CHOICE or []):
+                # 0.7.6 Family Table plays at Story pace (Clock GEM-185): no difficulty question
+                CC_FLOW.difficulty = "story"
+                CC_FLOW.wiz.state["difficulty"] = "story"
+                DIFF_CHOICE = "story"
+            else:
+                DIFF_CHOICE = CC_FLOW.run_difficulty(_ask_menu)
         except _ContinueGame:
             return engine_worker()          # Continue: restart the worker with the saved options, outside this try
         except Exception as _cc_exc:
@@ -5941,7 +6013,10 @@ def engine_worker():
         LATEST_STATE["human_count"] = human_count
         REQ_Q.put(("setup_dice", {
             "path": PATH_CHOICE,
-            "path_name": (data.get("paths", {}).get(PATH_CHOICE, {}) or {}).get("name", PATH_CHOICE.title()),
+            # 0.7.5: character creation picks the path after this screen, so name no path here yet
+            "path_name": ("" if CC_FLOW is not None else
+                          (data.get("paths", {}).get(PATH_CHOICE, {}) or {}).get("name", PATH_CHOICE.title())),
+            "path_pending": CC_FLOW is not None,
             "difficulty": DIFF_CHOICE,
             "seed": SEED,
             "human_count": human_count,
@@ -5968,12 +6043,29 @@ def engine_worker():
         "path": PATH_CHOICE,
         "dice": dice_choice,
         "split_commute": (not is_bot),
-        "start_bonus": {"story": 400, "thick": 0, "master": -150}.get(DIFF_CHOICE, 0),
+        "start_bonus": {"story": 400, "thick": 0, "master": -200}.get(DIFF_CHOICE, 0),   # 0.7.7 (Clock GEM-182)
         "me": None, "log": [], "events": [], "snap": {}, "win": None,
     })
     gp.PLAY["gear_names"] = {g["id"]: g["name"] for g in data["gear"]}
 
     here_live = os.path.dirname(os.path.abspath(gp.__file__))
+    # 0.7.5 (Clock GEM-191): #5 and #7 resolve first, then the shortcut is a choice; legacy rules keep the old order
+    gp.SHORTCUT_RULE = None if (LEGACY_053 or LEGACY_061) else _GB.shortcut_rule(here_live)
+    gp.SC_RNG = random.Random(SEED * 733 + 5)
+    # 0.7.5: squares that ticked expansions add to the road (board_add in their data file); none in Night Market
+    _XDOCS075 = []
+    try:
+        if EXPANSIONS_CHOICE and not (LEGACY_053 or LEGACY_061):
+            _XDOCS075 = _GB.use_expansions(here_live, list(EXPANSIONS_CHOICE))
+            if _XDOCS075:
+                _spaces_for_expansions_075(_XDOCS075)
+        elif not (LEGACY_053 or LEGACY_061):
+            _GB.use_expansions(here_live, [])
+        else:
+            _GB.set_board(_GB.Board())      # legacy rules keep the classic 28-square road
+    except Exception as _xb_exc:
+        print(f"[grindline3d] expansion squares not added: {_xb_exc}")
+        _XDOCS075 = []
     try:
         with open(os.path.join(here_live, "grindline_voice.json"), encoding="utf-8") as f:
             gp.VOICE = json.load(f)
@@ -5991,7 +6083,7 @@ def engine_worker():
         if not is_me:
             if LATEST_STATE.get("human_turn_active") and LATEST_STATE.get("rivals_held"):
                 if ev_type in ("move", "shortcut") and ev_dict.get("to_sq") is not None:
-                    LATEST_STATE["rival_hold_pos"][seat_name] = int(ev_dict["to_sq"]) % 28
+                    LATEST_STATE["rival_hold_pos"][seat_name] = int(ev_dict["to_sq"]) % BOARD_N
             return
         LATEST_STATE["human_turn_active"] = True
         if ev_type == "roll":
@@ -6034,7 +6126,7 @@ def engine_worker():
                 "week": int(gp.DECK.week or LATEST_STATE.get("week", 1)),
                 "sname": gp.DECK.sname,
                 "vance": int(gp.DECK.vance),
-                "space_name": data["board_spaces"][gp.DECK.vance % 28]["name"],
+                "space_name": data["board_spaces"][gp.DECK.vance % BOARD_N]["name"],
                 "player_pos": int(me_p.pos),
                 "cash": float(me_p.cash),
                 "act": int(gp.DECK.act(gp.DECK.week or 1)),
@@ -6060,7 +6152,7 @@ def engine_worker():
                 "week": int(gp.DECK.week or LATEST_STATE.get("week", 1)),
                 "sname": gp.DECK.sname,
                 "vance": int(gp.DECK.vance),
-                "space_name": data["board_spaces"][gp.DECK.vance % 28]["name"],
+                "space_name": data["board_spaces"][gp.DECK.vance % BOARD_N]["name"],
                 "player_pos": int(me_p.pos),
                 "cash": float(me_p.cash),
                 "act": int(gp.DECK.act(gp.DECK.week or 1)),
@@ -6145,11 +6237,25 @@ def engine_worker():
         if not (NO_SQUARES or LEGACY_053 or LEGACY_061):
             import grindline_squares as _gsq
             _sq_doc = _gsq.load(here_live)
+            if _sq_doc and _XDOCS075:
+                _sq_doc = _GB.merge_squares(_sq_doc, _XDOCS075)   # 0.7.5: squares added by ticked expansions
             if _sq_doc:
                 gp.SQUARES = _gsq.Squares(_sq_doc, SEED, say=gui_say, ask=gui_ask, auto=is_bot,
                                           difficulty=DIFF_CHOICE, desk=gp.DESK)
     except Exception as _e073:
         print(f"[grindline3d] 0.7.3 desk/squares not started: {_e073}")
+    gp.PROPERTY = None
+    try:
+        if not (NO_PROPERTY or LEGACY_053 or LEGACY_061):
+            import grindline_property as _gpr
+            _pr_doc = _gpr.load(here_live)
+            if _pr_doc and _XDOCS075:
+                _pr_doc = _gpr.merge_expansions(_pr_doc, _XDOCS075)
+            if _pr_doc:
+                gp.PROPERTY = _gpr.Property(_pr_doc, SEED, say=gui_say, ask=gui_ask, auto=is_bot,
+                                            difficulty=DIFF_CHOICE)
+    except Exception as _e075:
+        print(f"[grindline3d] 0.7.5 property not started: {_e075}")
     # 0.7.4: the game mode chosen on the title screen (tests and bots keep the classic 24 weeks unless --mode)
     LATEST_STATE["mode"] = None
     try:
@@ -6176,6 +6282,18 @@ def engine_worker():
         gp.NIGHTMARKET = gp.EXPANSIONS.get("nightmarket")
     except Exception as _gx_exc:
         print(f"[grindline3d] expansions not started: {_gx_exc}")
+    # 0.7.6 (GEM-184): role decks, grudges, race strip, Family Table, the game not buying for you, GRL-10 levers
+    gp.G076 = None
+    LATEST_STATE["family_table"] = False
+    try:
+        import grindline076 as _g076
+        _fam076 = _g076.is_family(list((gp.EXPANSIONS or {}).keys()))
+        gp.G076 = _g076.install(gp, data=data, here=here_live, seed=SEED, diff=DIFF_CHOICE, auto=is_bot, say=gui_say,
+                                ask=gui_ask, legacy=(LEGACY_053 or LEGACY_061), family=_fam076,
+                                roles=not (CLASSIC_DECK or NO_ROLE_DECKS))
+        LATEST_STATE["family_table"] = _fam076
+    except Exception as _g076_exc:
+        print(f"[grindline3d] 0.7.6 rules not started: {_g076_exc}")
 
     def _capture_herald_snapshot():
         _nw = getattr(gp, "NEWS", None)
@@ -6260,8 +6378,7 @@ def engine_worker():
             try:                     # 0.7.4: wire every starter gear item (grindline_gear074.py)
                 import grindline_gear074 as _gg74
                 _gg74.install(gp, _me_cc, live=(BOT_WEEKS is None))
-                if (getattr(_me_cc, "starter_gear_item", None) or {}).get("id") == "sg_earbuds" and week > 1:
-                    _me_cc.bonus_joy = min(25, int(_me_cc.bonus_joy) + 1)
+                # 0.7.8: the earbuds' Sunday +1 Joy moved into the engine's Sunday (grindline_play), so the text game gets it too
             except Exception as _gg_exc:
                 print(f"[grindline3d] starter gear hooks: {_gg_exc}")
         LATEST_STATE["players"] = list(SEASON_PLAYERS)
@@ -6305,7 +6422,7 @@ def engine_worker():
                 continue
             old = RIVAL_WEEK_START.get(q.name) or {}
             short_nm = q.name.split()[0]
-            sp_short = SPACE_BY_IDX[q.pos % 28]["short"]
+            sp_short = SPACE_BY_IDX[q.pos % BOARD_N]["short"]
             acts = []
             if q.burnout_lost and not old.get("burnout_lost"):
                 acts.append("Burned out")
@@ -6495,7 +6612,7 @@ def engine_worker():
                 if is_bot:
                     LATEST_STATE["last_bot_barnaby"] = {
                         "week": int(gp.DECK.week), "sname": gp.DECK.sname, "vance": int(gp.DECK.vance),
-                        "space_name": data["board_spaces"][gp.DECK.vance % 28]["name"],
+                        "space_name": data["board_spaces"][gp.DECK.vance % BOARD_N]["name"],
                         "player_pos": int(p.pos), "cash": float(p.cash),
                         "act": int(gp.DECK.act(gp.DECK.week or 1)),
                         "tip_used": bool(gp.DECK.S(p).get("tip_used")),
@@ -6979,7 +7096,7 @@ def open_cutin_ui(mode, payload, blocking=True):
         cutin_portrait_ent.texture = PURVEYOR_TEX
         cutin_portrait_ent.scale = (0.185, 0.270)
         cutin_badge_ent.texture = make_cutin_emblem_tex("barnaby")
-        where_s = "ON YOUR STOP" if (p_pos % 28) == (vance % 28) else "1 STOP AWAY"
+        where_s = "ON YOUR STOP" if (p_pos % BOARD_N) == (vance % BOARD_N) else "1 STOP AWAY"
         cutin_header_txt.text = _no_bang(hdr)
         cutin_sub_txt.text = f"WEEK {wk} · #{vance:02d} {sp_name} ({where_s})"
         cutin_speaker_txt.text = sname
@@ -7580,10 +7697,14 @@ def close_setup_modal(choice=None):
 
 def open_setup_modal(info_dict=None):
     info = info_dict or {}
-    pnm = _no_bang(info.get("path_name") or PATH_CHOICE.title())
     diff = str(info.get("difficulty") or DIFF_CHOICE).title()
     sd = info.get("seed") or SEED
-    setup_info_txt.text = f"Path: {pnm}   ·   Difficulty: {diff}   ·   Seed #{sd}"
+    if info.get("path_pending"):
+        # 0.7.5: the path is chosen in character creation, next; don't name one before the player picks it
+        setup_info_txt.text = f"Difficulty: {diff}   ·   Seed #{sd}   ·   Path: you pick it next"
+    else:
+        pnm = _no_bang(info.get("path_name") or PATH_CHOICE.title())
+        setup_info_txt.text = f"Path: {pnm}   ·   Difficulty: {diff}   ·   Seed #{sd}"
     setup_sys_btn.on_click = Func(close_setup_modal, "system")
     setup_own_btn.on_click = Func(close_setup_modal, "own")
     LATEST_STATE["waiting_setup"] = True
@@ -7620,8 +7741,8 @@ def open_stat_sheet(seat_name="You"):
             "job": target_p.path["titles"][target_p.tier - 1],
             "cash": target_p.cash,
             "net_worth": m["net_worth"],
-            "pos": target_p.pos % 28,
-            "space_name": SPACE_BY_IDX[target_p.pos % 28]["name"],
+            "pos": target_p.pos % BOARD_N,
+            "space_name": SPACE_BY_IDX[target_p.pos % BOARD_N]["name"],
             "housing": gp.HOUSE_NAME[target_p.housing_idx] if hasattr(gp, "HOUSE_NAME") else "Room",
             "meters": m,
             "promo_targets": {},
@@ -7645,9 +7766,9 @@ def open_stat_sheet(seat_name="You"):
     ss_title_txt.text = _no_bang(title_tmpl.format(name=ss.get("name", seat_name), tier=ss.get("tier", 1), job=ss.get("job", "")))
     ss_hand_txt.text = _no_bang((wt_ss.get("hand_count") or "{count} cards in hand").format(count=ss.get("hand_count", 0)))
     pos_i = ss.get("pos")
-    if pos_i is not None and (int(pos_i) % 28) in SPACE_BY_IDX:
-        _sp_m = SPACE_BY_IDX[int(pos_i) % 28]
-        loc_s = f"@ #{int(pos_i) % 28:02d} {_sp_m['short']}"
+    if pos_i is not None and (int(pos_i) % BOARD_N) in SPACE_BY_IDX:
+        _sp_m = SPACE_BY_IDX[int(pos_i) % BOARD_N]
+        loc_s = f"@ #{int(pos_i) % BOARD_N:02d} {_sp_m['short']}"
     else:
         loc_s = f"@ {ss.get('space_name', 'Crosstown')}"
     sub_s = f"{loc_s}  ·  Cash {_fmt_money(ss.get('cash', 0))}  ·  Net Worth {_fmt_money(ss.get('net_worth', 0))}  ·  {ss.get('housing', '')}"
@@ -7941,17 +8062,17 @@ def _show_rival_replay_step(step_info):
     if et == "move" and who in standees:
         path = list(ev.get("path") or [])
         if path:
-            RIVAL_REPLAY_STATE["walk_path"] = [int(x) % 28 for x in path]
+            RIVAL_REPLAY_STATE["walk_path"] = [int(x) % BOARD_N for x in path]
             RIVAL_REPLAY_STATE["walk_i"] = 0
-            LATEST_STATE["rival_hold_pos"][who] = int(path[0]) % 28
-            standees[who].walk_to_square(int(path[0]) % 28)
+            LATEST_STATE["rival_hold_pos"][who] = int(path[0]) % BOARD_N
+            standees[who].walk_to_square(int(path[0]) % BOARD_N)
         elif ev.get("to_sq") is not None:
-            to_sq = int(ev["to_sq"]) % 28
+            to_sq = int(ev["to_sq"]) % BOARD_N
             LATEST_STATE["rival_hold_pos"][who] = to_sq
             standees[who].walk_to_square(to_sq)
     elif et == "shortcut" and who in standees and ev.get("to_sq") is not None:
-        to_sq = int(ev["to_sq"]) % 28
-        from_sq = int(ev.get("from_sq", standees[who].pos_idx)) % 28
+        to_sq = int(ev["to_sq"]) % BOARD_N
+        from_sq = int(ev.get("from_sq", standees[who].pos_idx)) % BOARD_N
         LATEST_STATE["rival_hold_pos"][who] = to_sq
         standees[who].hop_to_square(to_sq, from_sq=from_sq)
 
@@ -8115,7 +8236,7 @@ def _refresh_rivals_card():
         for q in (LATEST_STATE.get("players") or SEASON_PLAYERS or []):
             if getattr(q, "human", False):
                 continue
-            sp_nm = SPACE_BY_IDX[int(getattr(q, "pos", 0)) % 28]["short"]
+            sp_nm = SPACE_BY_IDX[int(getattr(q, "pos", 0)) % BOARD_N]["short"]
             fallback_rows.append((q.name, f"{q.name.split()[0]}: Opening moves around {sp_nm}."))
         rows = fallback_rows
     for i in range(len(rivals_row_txts)):
@@ -8299,7 +8420,7 @@ def show_herald_finale(res, preview_mode=False):
             win_player = q
             break
     dist_player = win_player or me
-    dist_idx = int(getattr(dist_player, "pos", 0)) % 28 if dist_player is not None else 0
+    dist_idx = int(getattr(dist_player, "pos", 0)) % BOARD_N if dist_player is not None else 0
     district = SPACE_BY_IDX[dist_idx]["district"]
     finale_sheet_ent.texture = make_finale_broadsheet_tex(district)
 
@@ -8441,6 +8562,7 @@ def restart_season(new_seed=None):
     gp.SYS062 = None
     gp.DESK = None
     gp.SQUARES = None
+    gp.PROPERTY = None
 
     SEASON_PLAYERS.clear()
     SAY_BUFFER.clear()
@@ -9031,7 +9153,7 @@ def refresh_board_and_hud(jump=False):
                 deed_flags[did].color = RIVAL_COL.get(key, BRASS_HI)
 
     if gp.DECK:
-        vsp = SPACE_BY_IDX[gp.DECK.vance % 28]
+        vsp = SPACE_BY_IDX[gp.DECK.vance % BOARD_N]
         purveyor_tok.position = (vsp["x"] + 0.48, vsp["y"] + 0.086, vsp["z"] - 0.34)
         sname_short = (getattr(gp.DECK, "sname", None) or "Barnaby").split()[0]
         purveyor_lbl.text = sname_short
@@ -9050,7 +9172,7 @@ def refresh_board_and_hud(jump=False):
         if LATEST_STATE.get("week_open_num") != wk or LATEST_STATE.get("week_open_meters") is None:
             LATEST_STATE["week_open_num"] = wk
             LATEST_STATE["week_open_meters"] = dict(m)
-        sp_meta = SPACE_BY_IDX[me.pos % 28]
+        sp_meta = SPACE_BY_IDX[me.pos % BOARD_N]
         act_n = min(4, 1 + (wk - 1) // 6)
         _mode074 = LATEST_STATE.get("mode")
         _wk_lbl = f"Wk {wk}/24"
@@ -9376,7 +9498,7 @@ def update():
                 _wr.enabled = False
             roll_banner_root.enabled = False
             ANIM_WALK_STATE["active"] = False
-            if who_w == "You" and SPACE_BY_IDX[int(ANIM_WALK_STATE.get("to_sq", 0)) % 28]["kind"] in ("payday", "audit"):
+            if who_w == "You" and SPACE_BY_IDX[int(ANIM_WALK_STATE.get("to_sq", 0)) % BOARD_N]["kind"] in ("payday", "audit"):
                 play_sfx("payday", min_interval=0.1)
             if ANIM_WALK_STATE.get("blocking"):
                 ANS_Q.put(None)
@@ -9386,7 +9508,7 @@ def update():
                     _wr.enabled = False
                 roll_banner_root.enabled = False
                 ANIM_WALK_STATE["active"] = False
-                if who_w == "You" and SPACE_BY_IDX[int(ANIM_WALK_STATE.get("to_sq", 0)) % 28]["kind"] in ("payday", "audit"):
+                if who_w == "You" and SPACE_BY_IDX[int(ANIM_WALK_STATE.get("to_sq", 0)) % BOARD_N]["kind"] in ("payday", "audit"):
                     play_sfx("payday", min_interval=0.1)
                 if ANIM_WALK_STATE.get("blocking"):
                     ANS_Q.put(None)
@@ -9396,7 +9518,7 @@ def update():
             step_dt = 0.32 if spd_m == "1x" else 0.16
             if si < len(path):
                 if t_now >= ANIM_WALK_STATE.get("next_t", 0.0):
-                    sq_i = int(path[si]) % 28
+                    sq_i = int(path[si]) % BOARD_N
                     st_w.walk_to_square(sq_i)
                     if who_w == "You":
                         play_sfx("walk_step", pitch=0.94 + (si % 3) * 0.06, min_interval=0.04)
@@ -9413,7 +9535,7 @@ def update():
                         _wr.enabled = False
                     roll_banner_root.enabled = False
                     ANIM_WALK_STATE["active"] = False
-                    if who_w == "You" and SPACE_BY_IDX[int(ANIM_WALK_STATE.get("to_sq", 0)) % 28]["kind"] in ("payday", "audit"):
+                    if who_w == "You" and SPACE_BY_IDX[int(ANIM_WALK_STATE.get("to_sq", 0)) % BOARD_N]["kind"] in ("payday", "audit"):
                         play_sfx("payday", min_interval=0.1)
                     if ANIM_WALK_STATE.get("blocking"):
                         ANS_Q.put(None)
@@ -9433,7 +9555,7 @@ def update():
             w_dt = 0.24 if TURN_SPEED_MODE == "1x" else 0.12
             if wpath and wi < len(wpath) and rst is not None:
                 if t_now >= RIVAL_REPLAY_STATE.get("next_t", 0.0):
-                    sq_r = int(wpath[wi]) % 28
+                    sq_r = int(wpath[wi]) % BOARD_N
                     LATEST_STATE["rival_hold_pos"][rwho] = sq_r
                     rst.walk_to_square(sq_r)
                     _sp = SPACE_BY_IDX[sq_r]
@@ -9561,9 +9683,9 @@ def update():
         elif kind == "walk_seq":
             _, who_w, w_ev = msg
             CAM["active_who"] = "You"
-            to_sq = int(w_ev.get("to_sq", 0) or 0) % 28
-            from_sq = int(w_ev.get("from_sq", standees["You"].pos_idx) or 0) % 28
-            w_path = [int(x) % 28 for x in (w_ev.get("path") or [])]
+            to_sq = int(w_ev.get("to_sq", 0) or 0) % BOARD_N
+            from_sq = int(w_ev.get("from_sq", standees["You"].pos_idx) or 0) % BOARD_N
+            w_path = [int(x) % BOARD_N for x in (w_ev.get("path") or [])]
             ev_kind = str(w_ev.get("type") or "move")
             if TURN_SPEED_MODE == "Instant" or ANY_SHOT:
                 standees["You"].walk_to_square(to_sq, jump=True)
@@ -9807,7 +9929,7 @@ def update():
                                     "week": _wk,
                                     "sname": getattr(gp.DECK, "sname", "Barnaby Quill"),
                                     "vance": _vi,
-                                    "space_name": DATA["board_spaces"][_vi % 28]["name"],
+                                    "space_name": DATA["board_spaces"][_vi % BOARD_N]["name"],
                                     "player_pos": int(getattr(_me, "pos", _vi) if _me else _vi),
                                     "cash": float(getattr(_me, "cash", 650.0) if _me else 650.0),
                                     "act": min(4, 1 + (_wk - 1) // 6),
@@ -9874,9 +9996,9 @@ def update():
                         def _open_roll_shot():
                             set_highlighted_card(None)
                             _me = gp.PLAY.get("me")
-                            _pos = int(getattr(_me, "pos", 0) or 0) % 28
+                            _pos = int(getattr(_me, "pos", 0) or 0) % BOARD_N
                             for _si in range(4):
-                                _sq = (_pos + _si) % 28
+                                _sq = _GB.BOARD.step(_pos, _si)
                                 _sp = SPACE_BY_IDX[_sq]
                                 WALK_HIGHLIGHT_RINGS[_si].position = (_sp["x"], _sp["y"] + 0.095, _sp["z"])
                                 WALK_HIGHLIGHT_RINGS[_si].color = color.rgba32(250, 204, 21, 225)
@@ -9884,7 +10006,7 @@ def update():
                             roll_die_ent.texture = make_die_face_tex(4)
                             roll_title_txt.text = "COMMUTE DIE"
                             roll_main_txt.text = "You rolled 4"
-                            roll_sub_txt.text = f"Stepping 4 squares to #{(_pos + 4)%28:02d} {SPACE_BY_IDX[(_pos + 4)%28]['name']}."
+                            roll_sub_txt.text = f"Stepping 4 squares to #{_GB.BOARD.step(_pos, 4):02d} {SPACE_BY_IDX[_GB.BOARD.step(_pos, 4)]['name']}."
                             roll_banner_root.enabled = True
                         _shot_steps.append(_open_roll_shot)
                         _shot_steps.append(lambda _p=SHOT_ROLL_PATH: (
@@ -10239,9 +10361,14 @@ def input(key):
                 answer_modal(buf)
             return
         if key == "escape":
+            # 0.7.7 (Michael: "Esc did not work"): Esc leaves any window that can be left; a forced choice says so
             ev = meta.get("enter_val")
+            if ev is None and meta.get("id") not in ESC_FORCED_CHOICE:
+                ev = ""
             if ev is not None:
                 answer_modal(ev)
+            else:
+                show_action_toast("Pick one of the choices to go on.", 2.0)
         elif key == "enter":
             ev = meta.get("enter_val")
             if ev is not None:
@@ -10287,6 +10414,8 @@ def input(key):
 
 
 CLEAN_HUD = None
+ESC_FORCED_CHOICE = ("heart_dilemma", "heart_intake_dream", "deck_pack", "title_screen", "title_mode", "title_expansions",
+                     "welcome_difficulty", "welcome_players")      # these need a pick; Esc tells you so instead
 if _CLEAN_HUD_MOD is not None:
     try:
         CLEAN_HUD = _CLEAN_HUD_MOD.CleanHudOverlay(camera.ui, ui_right=UI_RIGHT)
@@ -10316,6 +10445,21 @@ except Exception as _ui074_exc:
     import traceback as _tb074
     _tb074.print_exc()
     print(f"[grindline3d] 0.7.4 interface layer failed to load: {_ui074_exc}")
+
+try:
+    import grindline_ui075 as _UI075
+    _UI075.install(globals())
+except Exception as _ui075_exc:
+    import traceback as _tb075
+    _tb075.print_exc()
+    print(f"[grindline3d] 0.7.5 property layer failed to load: {_ui075_exc}")
+try:
+    import grindline_ui076 as _UI076
+    _UI076.install(globals())
+except Exception as _ui076_exc:
+    import traceback as _tb076
+    _tb076.print_exc()
+    print(f"[grindline3d] 0.7.6 race strip and role layer failed to load: {_ui076_exc}")
 
 WORKER_THREAD = threading.Thread(target=engine_worker, daemon=True)
 WORKER_THREAD.start()

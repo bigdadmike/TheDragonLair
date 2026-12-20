@@ -22,7 +22,7 @@ import math
 import os
 import time as _pytime
 
-from ursina import Button, Entity, Func, Text, camera, color
+from ursina import Button, Entity, Func, Text, Texture, camera, color
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _G = {}
@@ -227,7 +227,7 @@ def _refresh_roster(force=False):
             row["stats"].text = "  ·  ".join(bits)
             _fit(row["stats"], R_W - 0.092, 0.50)
             row["note"].text = notes.get(getattr(q, "name", ""), "") if row["who"] != "You" else (
-                f"on #{int(getattr(q, 'pos', 0)) % 28:02d} {(_g('SPACE_BY_IDX') or {}).get(int(getattr(q, 'pos', 0)) % 28, {}).get('short', '')}")
+                f"on #{int(getattr(q, 'pos', 0)):02d} {(_g('SPACE_BY_IDX') or {}).get(int(getattr(q, 'pos', 0)), {}).get('short', '')}")
             _fit(row["note"], R_W - 0.092, 0.44)
             row["note"].enabled = True
         stn = standees.get(row["who"])
@@ -260,7 +260,7 @@ def _stagger_tags():
         try:
             if not s.enabled:
                 continue
-            groups.setdefault(int(s.pos_idx) % 28, []).append(s)
+            groups.setdefault(int(s.pos_idx), []).append(s)
         except Exception:
             continue
     base, step = (3.92, 0.46) if mini else (1.28, 0.22)
@@ -364,9 +364,11 @@ def _step_district():
     st = (_g("standees") or {}).get("You")
     sp_by = _g("SPACE_BY_IDX") or {}
     LS = _g("LATEST_STATE") or {}
+    if LS.get("waiting_modal") and d["root"].enabled:       # 0.7.6: the sign never sits over an open window
+        d["root"].enabled = False
     if st is not None and int(LS.get("week") or 0) >= 1:
         try:
-            dist = sp_by[int(st.pos_idx) % 28]["district"]
+            dist = sp_by[int(st.pos_idx)]["district"]
         except Exception:
             dist = None
         if dist and dist != d["last"]:
@@ -452,7 +454,7 @@ def _step_save_notes():
             for q in list(LS.get("players") or []):
                 key = "You" if getattr(q, "human", False) else q.name
                 if key in st:
-                    st[key].walk_to_square(int(q.pos) % 28, jump=True)
+                    st[key].walk_to_square(int(q.pos), jump=True)
         except Exception:
             pass
         if callable(rb):
@@ -525,6 +527,28 @@ def _wrap(text, width_units, scale, max_lines, bold=False):
         last = lines[-1]
         lines[-1] = (last[: max(0, cpl - 1)].rstrip(" ,.;·") + "…") if len(last) >= cpl - 1 else last + "…"
     return lines
+
+
+_ART_CACHE = {}
+
+
+def _art_tex(rel):
+    """0.7.6: (texture, height/width) for an option's "art" path, or None when the picture isn't there."""
+    if not rel:
+        return None
+    if rel in _ART_CACHE:
+        return _ART_CACHE[rel]
+    out = None
+    try:
+        from PIL import Image
+        pth = rel if os.path.isabs(rel) else os.path.join(HERE, rel)
+        if os.path.isfile(pth):
+            im = Image.open(pth).convert("RGBA")
+            out = (Texture(im), im.size[1] / float(max(1, im.size[0])))
+    except Exception:
+        out = None
+    _ART_CACHE[rel] = out
+    return out
 
 
 def _group_key(mid, o):
@@ -640,6 +664,11 @@ def _open_card_window(menu):
         y = top - 0.034
         txt(chr(10).join(t_lines), left, y, scale=ts, origin=(-0.5, 0.5), col=ink, bold=True, colorize=False, z=-0.02)
         y -= LH * ts * len(t_lines) + 0.014
+        art = _art_tex(o0.get("art")) if not card["group"] else None      # 0.7.6: a picture on the card (homes)
+        if art is not None:
+            ah = min(ch * 0.30, (cw - 0.03) * art[1])
+            box(ah / art[1], ah, cx, y - ah * 0.5, z=0.002, fill=color.white, tex=art[0])
+            y -= ah + 0.012
         bottom_y = cy - ch * 0.5 + (0.070 if card["group"] else 0.034)
         if not card["group"]:
             cost = str(o0.get("cost") or "")
@@ -723,7 +752,7 @@ def _board_named_title(menu):
     label on the board (NetScraper's 0.7.3 check found "Park Gazebo" on the board but "Family Milestone" in the window)."""
     try:
         idx = int(menu.get("square_idx"))
-        sp = (_G.get("LAZY8_SPACES") or [])[idx]
+        sp = (_G.get("SPACE_BY_IDX") or {}).get(idx) or (_G.get("LAZY8_SPACES") or [])[idx]   # 0.7.5: ids past 27
         short = str(sp.get("short") or "").strip()
         for a, b in (("Fntn", "Fountain"), ("Twrs", "Towers"), ("Exch.", "Exchange")):
             short = short.replace(a, b)
@@ -737,10 +766,27 @@ def _board_named_title(menu):
     return menu
 
 
+def _never_trapped(menu):
+    """0.7.7 (Michael's haggle bug): a window with no button you can press gets a Close, so it can always be left."""
+    if not isinstance(menu, dict) or menu.get("input_mode") not in (None, "buttons"):
+        return menu
+    opts = list(menu.get("options") or [])
+    if menu.get("hand_cards") is not None or menu.get("id") in ("human_pick",):
+        return menu
+    if any(not o.get("disabled") for o in opts):
+        return menu
+    menu = dict(menu)
+    menu["options"] = opts + [{"key": "", "label": "Close", "button_label": "Close", "cost": "", "effect": "",
+                               "disabled": False, "disabled_reason": None, "category": "leave"}]
+    _ST["checks"]["trap_guard"] = _ST["checks"].get("trap_guard", 0) + 1
+    return menu
+
+
 def _wrap_card_menus():
     orig = _G["open_structured_menu_ui"]
 
     def _menu(menu, say_lines=None, prompt=""):
+        menu = _never_trapped(menu)
         mid = str((menu or {}).get("id") or "")
         if mid == "square_land":
             menu = _board_named_title(menu)

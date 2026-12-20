@@ -1,0 +1,610 @@
+{
+ "format": "grindline_lots/1",
+ "about": "GRINDLINE 0.7.5 property file, CROSSING layout, build-thread placeholder numbers (Claude, 2026-12-19), NOT GM-ruled: 12 lots stand along the two crossover roads in the middle of the figure-8 (13 Gym & Sauna -> 14 Midtown Towers, 27 The Boardwalk -> 0 Walk-Up Apts). Driving along a crossover pays capped rent on others' lots and lets you buy one. Clock's GEM-178 file replaces it with no code change.",
+ "rules": {
+  "first_lap_locked": true,
+  "first_lap_rule": "FIXED (Michael, 2026-12-19): no seat may buy a lot until it has passed or landed on START (#0) once after the season begins. Applies to the human, rivals and bots. Locked lots show 'Opens after your first lap'. Rent, repairs and events only exist once someone owns a lot, so lap 1 plays exactly as 0.7.4.",
+  "trigger": "crossing",
+  "trigger_note": "Each lot stands on a crossover road (between [13,14] or [27,0]) at 'along' (0-1 of the way). A commute walk that drives along that road pays rent on every other seat's lot there (capped per crossing), then may buy one open lot or build on one of its own. The road into START is still the first lap, so it is locked on lap 1.",
+  "max_lots_per_seat": 4,
+  "max_level": 2,
+  "buy_once_per_week": true,
+  "rent": {
+   "cap_per_landing": 90,
+   "cap_pct_of_payer_cash": 0.25,
+   "owner_must_not_be_jailed": true,
+   "half_rent_if_payer_is_last_in_networth": true,
+   "district_set_bonus": {
+    "all_lots_in_district": 1.25,
+    "note": "the only set bonus; still under the cap"
+   },
+   "cap_per_crossing": 120
+  },
+  "sunday_bill": {
+   "upkeep_per_level": [
+    4,
+    8,
+    14
+   ],
+   "property_tax_pct_of_value": 0.005,
+   "billed_with": "insurance premiums, on the same Sunday bill line-up",
+   "cannot_pay": "same as any unpaid bill today (debt / Burnout), and the bank may force-sell the cheapest lot at sell_back_pct"
+  },
+  "sell_back_pct": 0.7,
+  "market": {
+   "value_multiplier_start": 1.0,
+   "value_multiplier_min": 0.7,
+   "value_multiplier_max": 1.4,
+   "note": "one town-wide multiplier on lot values (buy price, sell-back, tax). Events below move it. Rent does not move with it, so a crash never makes rent unpayable."
+  },
+  "repairs": {
+   "rng": "isolated (seed*419+23), so repairs never shift the rest of the season's dice",
+   "weekly_chance_per_lot_by_level": [
+    0.04,
+    0.08,
+    0.1
+   ],
+   "home_policy_covers": "a home or property insurance policy, if Clock wants one, pays the repair minus a deductible",
+   "good_tenant_chance": 0.05
+  },
+  "bots": {
+   "buy_if_cash_after_at_least_weeks_of_bills": 3,
+   "upgrade_if_cash_after_at_least_weeks_of_bills": 4,
+   "prefer": "cheapest unlocked lot first; never buy a lot that would put them over max_lots_per_seat",
+   "easy_mode_rival_rent_to_human_pct": 0.5
+  },
+  "placement": {
+   "side": 1,
+   "offset": 1.35,
+   "note": "3D: lots stand beside the crossover road at 'along'; side +1/-1 picks the side, offset in table units; per-lot 'side'/'offset' override"
+  },
+  "tenant_income_note": "each lot's 'income' list is what its tenants pay every Sunday at each level (an empty lot earns nothing)",
+  "upgrade_from_window": true
+ },
+ "districts": {
+  "Southside": {
+   "tier_gate": 0,
+   "credential_gate": null
+  },
+  "Northgate": {
+   "tier_gate": 1,
+   "credential_gate": null
+  },
+  "Midtown": {
+   "tier_gate": 2,
+   "credential_gate": null
+  },
+  "Harborline": {
+   "tier_gate": 2,
+   "credential_gate": "any_degree_or_license"
+  }
+ },
+ "levels": [
+  {
+   "level": 0,
+   "id": "lot",
+   "name": "Empty lot"
+  },
+  {
+   "level": 1,
+   "id": "fixer",
+   "name": "Fixer-upper rental"
+  },
+  {
+   "level": 2,
+   "id": "nice",
+   "name": "Nice place"
+  }
+ ],
+ "lots": [
+  {
+   "id": "lot_north_a",
+   "name": "Pine Park Corner",
+   "district": "Northgate",
+   "between": [
+    13,
+    14
+   ],
+   "along": 0.12,
+   "price": 420,
+   "upgrade_cost": [
+    260,
+    460
+   ],
+   "rent": [
+    5,
+    15,
+    20
+   ],
+   "income": [
+    0,
+    25,
+    60
+   ],
+   "text": {
+    "title": "Pine Park Corner",
+    "sale": "Close to campus. Students will pay for anything with a window.",
+    "level_names": [
+     "Empty lot",
+     "Student rental",
+     "Faculty bungalow"
+    ]
+   }
+  },
+  {
+   "id": "lot_north_b",
+   "name": "Campus Hill Lot",
+   "district": "Northgate",
+   "between": [
+    13,
+    14
+   ],
+   "along": 0.24,
+   "price": 380,
+   "upgrade_cost": [
+    240,
+    420
+   ],
+   "rent": [
+    5,
+    15,
+    20
+   ],
+   "income": [
+    0,
+    25,
+    55
+   ],
+   "text": {
+    "title": "Campus Hill Lot",
+    "sale": "A patch of Crosstown with your name almost on it.",
+    "level_names": [
+     "Empty lot",
+     "Student rental",
+     "Faculty bungalow"
+    ]
+   }
+  },
+  {
+   "id": "lot_north_c",
+   "name": "Permit Row Parcel",
+   "district": "Northgate",
+   "between": [
+    13,
+    14
+   ],
+   "along": 0.36,
+   "price": 460,
+   "upgrade_cost": [
+    280,
+    480
+   ],
+   "rent": [
+    10,
+    15,
+    25
+   ],
+   "income": [
+    0,
+    30,
+    60
+   ],
+   "text": {
+    "title": "Permit Row Parcel",
+    "sale": "A patch of Crosstown with your name almost on it.",
+    "level_names": [
+     "Empty lot",
+     "Student rental",
+     "Faculty bungalow"
+    ]
+   }
+  },
+  {
+   "id": "lot_mid_a",
+   "name": "Plaza View Parcel",
+   "district": "Midtown",
+   "between": [
+    13,
+    14
+   ],
+   "along": 0.64,
+   "price": 620,
+   "upgrade_cost": [
+    340,
+    600
+   ],
+   "rent": [
+    10,
+    20,
+    30
+   ],
+   "income": [
+    0,
+    35,
+    75
+   ],
+   "text": {
+    "title": "Plaza View Parcel",
+    "sale": "You can almost see the exchange from here, if you lean.",
+    "level_names": [
+     "Empty lot",
+     "Loft rental",
+     "Glass condo"
+    ]
+   }
+  },
+  {
+   "id": "lot_mid_b",
+   "name": "Courthouse Alley",
+   "district": "Midtown",
+   "between": [
+    13,
+    14
+   ],
+   "along": 0.76,
+   "price": 560,
+   "upgrade_cost": [
+    320,
+    560
+   ],
+   "rent": [
+    10,
+    20,
+    30
+   ],
+   "income": [
+    0,
+    30,
+    70
+   ],
+   "text": {
+    "title": "Courthouse Alley",
+    "sale": "A patch of Crosstown with your name almost on it.",
+    "level_names": [
+     "Empty lot",
+     "Loft rental",
+     "Glass condo"
+    ]
+   }
+  },
+  {
+   "id": "lot_mid_c",
+   "name": "Ticker Tape Lot",
+   "district": "Midtown",
+   "between": [
+    13,
+    14
+   ],
+   "along": 0.88,
+   "price": 660,
+   "upgrade_cost": [
+    360,
+    620
+   ],
+   "rent": [
+    10,
+    20,
+    30
+   ],
+   "income": [
+    0,
+    35,
+    80
+   ],
+   "text": {
+    "title": "Ticker Tape Lot",
+    "sale": "A patch of Crosstown with your name almost on it.",
+    "level_names": [
+     "Empty lot",
+     "Loft rental",
+     "Glass condo"
+    ]
+   }
+  },
+  {
+   "id": "lot_harbor_a",
+   "name": "Pier Nine Lot",
+   "district": "Harborline",
+   "between": [
+    27,
+    0
+   ],
+   "along": 0.12,
+   "price": 700,
+   "upgrade_cost": [
+    360,
+    640
+   ],
+   "rent": [
+    10,
+    25,
+    30
+   ],
+   "income": [
+    0,
+    35,
+    80
+   ],
+   "text": {
+    "title": "Pier Nine Lot",
+    "sale": "Sea air, salt damage, sunsets. Two of those are free.",
+    "level_names": [
+     "Empty lot",
+     "Beach shack rental",
+     "Harbor house"
+    ]
+   }
+  },
+  {
+   "id": "lot_harbor_b",
+   "name": "Boardwalk Slip",
+   "district": "Harborline",
+   "between": [
+    27,
+    0
+   ],
+   "along": 0.24,
+   "price": 760,
+   "upgrade_cost": [
+    380,
+    680
+   ],
+   "rent": [
+    15,
+    25,
+    30
+   ],
+   "income": [
+    0,
+    40,
+    85
+   ],
+   "text": {
+    "title": "Boardwalk Slip",
+    "sale": "A patch of Crosstown with your name almost on it.",
+    "level_names": [
+     "Empty lot",
+     "Beach shack rental",
+     "Harbor house"
+    ]
+   }
+  },
+  {
+   "id": "lot_harbor_c",
+   "name": "Lighthouse Lane",
+   "district": "Harborline",
+   "between": [
+    27,
+    0
+   ],
+   "along": 0.36,
+   "price": 720,
+   "upgrade_cost": [
+    370,
+    660
+   ],
+   "rent": [
+    10,
+    25,
+    30
+   ],
+   "income": [
+    0,
+    35,
+    80
+   ],
+   "text": {
+    "title": "Lighthouse Lane",
+    "sale": "A patch of Crosstown with your name almost on it.",
+    "level_names": [
+     "Empty lot",
+     "Beach shack rental",
+     "Harbor house"
+    ]
+   }
+  },
+  {
+   "id": "lot_south_a",
+   "name": "Laundry Line Lot",
+   "district": "Southside",
+   "between": [
+    27,
+    0
+   ],
+   "along": 0.64,
+   "price": 240,
+   "upgrade_cost": [
+    180,
+    320
+   ],
+   "rent": [
+    5,
+    10,
+    15
+   ],
+   "income": [
+    0,
+    20,
+    40
+   ],
+   "text": {
+    "title": "Laundry Line Lot",
+    "sale": "A weedy square of hope with a chain-link fence.",
+    "level_names": [
+     "Empty lot",
+     "Walk-up rental",
+     "Cozy duplex"
+    ]
+   }
+  },
+  {
+   "id": "lot_south_b",
+   "name": "Bodega Back Lot",
+   "district": "Southside",
+   "between": [
+    27,
+    0
+   ],
+   "along": 0.76,
+   "price": 280,
+   "upgrade_cost": [
+    200,
+    340
+   ],
+   "rent": [
+    5,
+    10,
+    15
+   ],
+   "income": [
+    0,
+    20,
+    45
+   ],
+   "text": {
+    "title": "Bodega Back Lot",
+    "sale": "A patch of Crosstown with your name almost on it.",
+    "level_names": [
+     "Empty lot",
+     "Walk-up rental",
+     "Cozy duplex"
+    ]
+   }
+  },
+  {
+   "id": "lot_south_c",
+   "name": "Garden Plot Row",
+   "district": "Southside",
+   "between": [
+    27,
+    0
+   ],
+   "along": 0.88,
+   "price": 300,
+   "upgrade_cost": [
+    210,
+    350
+   ],
+   "rent": [
+    5,
+    10,
+    20
+   ],
+   "income": [
+    0,
+    20,
+    45
+   ],
+   "text": {
+    "title": "Garden Plot Row",
+    "sale": "A patch of Crosstown with your name almost on it.",
+    "level_names": [
+     "Empty lot",
+     "Walk-up rental",
+     "Cozy duplex"
+    ]
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "ev_fair_week",
+   "kind": "market",
+   "weeks": [
+    6,
+    12,
+    18,
+    24
+   ],
+   "do": {
+    "value_multiplier": 0.05
+   },
+   "text": {
+    "title": "Fair Week",
+    "body": "The ferris wheel is up and so are prices. Lot values +5%."
+   }
+  },
+  {
+   "id": "ev_crash",
+   "kind": "market",
+   "chance_per_week": 0.04,
+   "act_min": 2,
+   "do": {
+    "value_multiplier": -0.15
+   },
+   "text": {
+    "title": "Housing Wobble",
+    "body": "A man on TV said 'correction'. Lot values -15%."
+   }
+  },
+  {
+   "id": "ev_tax_reassess",
+   "kind": "tax",
+   "weeks": [
+    12
+   ],
+   "do": {
+    "one_time_tax_pct_of_value": 0.03
+   },
+   "text": {
+    "title": "Reassessment Day",
+    "body": "City Hall measured your lawn with a ruler. One-time tax of 3% of value."
+   }
+  },
+  {
+   "id": "rep_pipe",
+   "kind": "repair",
+   "levels": [
+    1,
+    2
+   ],
+   "cost": 60,
+   "text": {
+    "title": "Burst Pipe",
+    "body": "A tenant reports a 'small indoor river'. -{cash}."
+   }
+  },
+  {
+   "id": "rep_roof",
+   "kind": "repair",
+   "levels": [
+    1,
+    2
+   ],
+   "cost": 110,
+   "text": {
+    "title": "Roof Leak",
+    "body": "The ceiling has opinions about rain. -{cash}."
+   }
+  },
+  {
+   "id": "rep_weeds",
+   "kind": "repair",
+   "levels": [
+    0
+   ],
+   "cost": 15,
+   "text": {
+    "title": "Weed Notice",
+    "body": "The city would like your lot to stop being a jungle. -{cash}."
+   }
+  },
+  {
+   "id": "good_tenant",
+   "kind": "bonus",
+   "levels": [
+    1,
+    2
+   ],
+   "do": {
+    "cash": 30,
+    "joy": 1
+   },
+   "text": {
+    "title": "Tenant Thank-You",
+    "body": "Your tenant left cookies and paid early. +{cash}, +{joy} Joy."
+   }
+  }
+ ],
+ "text_tokens": "{name} {lot} {owner} {payer} {cash} {joy} {level} {price} {rent} {value} {week}"
+}

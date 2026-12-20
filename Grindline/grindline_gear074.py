@@ -10,7 +10,7 @@ on the engine's own hooks (no new RNG calls, so seeded games and saves replay th
   Refurbished Study Tablet   -15% tuition; +1 Credential on the first Study each week
   Reloadable Crosstown Pass  -$15 a week; once per Act, nudge your commute 1 square forward or back
   Noise-Canceling Earbuds    +1 Joy every Sunday; your first overtime Burnout card of the season never arrives
-  Pocket Ledger & Pen        one free Exchange visit per Act; +5% CTSE dividends
+  Pocket Ledger & Pen        one free Exchange visit per Act; +10% CTSE dividends (0.7.7, Clock GEM-199)
   Compact Folding Umbrella   cancels the first bad Weather or Transit headline each Act (like a shop counter)
   Tiffin Lunchbox            -$15 a week on food; no Hangry cards in Act 1
 """

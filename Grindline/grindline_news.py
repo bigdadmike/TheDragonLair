@@ -57,6 +57,7 @@ class NewsEngine:
         self.last_category = None
         self.active = []           # list of {"item": dict, "weeks_left": int, "is_ripple": bool}
         self.queued_ripple = None
+        self.peeked = None         # 0.7.8: next week's headline, drawn early for a Velvet Portfolio peek
         self.cooldowns = {}
         self.week_telemetry = self._blank_telemetry()
         self.owned_counters = {}   # id(player) -> set of counter_ids
@@ -101,6 +102,8 @@ class NewsEngine:
         is_ripple = False
         if self.queued_ripple is not None:
             drawn, self.queued_ripple, is_ripple = self.queued_ripple, None, True
+        elif self.peeked is not None:
+            drawn, self.peeked = self.peeked, None
         else:
             drawn = self._draw_herald(week)
         if drawn is not None:
@@ -115,6 +118,17 @@ class NewsEngine:
                 if drawn.get("roz_ticker_line"):
                     self.ticker.append(drawn["roz_ticker_line"])
         return list(self.active)
+
+    def peek_next(self, week):
+        """0.7.8 (GEM-196, Velvet Portfolio): the headline that will open next week, decided now and kept,
+        so the peek is the real paper and not a guess."""
+        if not self.enabled:
+            return None
+        if self.queued_ripple is not None:
+            return self.queued_ripple
+        if self.peeked is None:
+            self.peeked = self._draw_herald(int(week) + 1)
+        return self.peeked
 
     def _draw_herald(self, week):
         act = _act(week)

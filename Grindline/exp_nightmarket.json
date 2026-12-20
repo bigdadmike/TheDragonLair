@@ -2,7 +2,8 @@
   "meta": {
     "id": "exp_nightmarket_v1_062",
     "cli_flag": "--exp nightmarket",
-    "art_dir": "Drops/Art/GRINDLINE/exp_nightmarket/"
+    "art_dir": "Drops/Art/GRINDLINE/exp_nightmarket/",
+    "_note_077": "0.7.7: Clock's GEM-199 numbers: dumplings and the swap meet once a week, a $20 booth fee at the swap meet, the felt hat $380."
   },
   "entry_rule": {
     "from_space_idx": 4,
@@ -35,7 +36,8 @@
         "cash": -35,
         "joy": 6,
         "shred": 1,
-        "clear_hangry": true
+        "clear_hangry": true,
+        "max_uses_per_week": 1
       },
       "roz_line": "Line's around the block at the Midnight Dumpling Cart. Worth the wait."
     },
@@ -86,11 +88,13 @@
       "name": "Alleyway Swap Meet",
       "kind": "card_swap",
       "art_file": "square_nm_05_swap-meet.png",
-      "flavor": "Spend 2 hours to retire 1 clutter or plain shift card and draw 1 random Uncommon card.",
+      "flavor": "Spend 2 hours and a $20 booth fee to retire 1 clutter or plain shift card and draw 1 random Uncommon card (once a week).",
       "effect": {
         "hours": 2,
         "retire_choice": 1,
-        "gain_uncommon": 1
+        "gain_uncommon": 1,
+        "cash": -20,
+        "max_uses_per_week": 1
       },
       "roz_line": "Traded an overdue bill's headache for a clean hustle at the Alleyway Swap Meet."
     },
@@ -121,7 +125,7 @@
     {
       "id": "nm_deal_lucky_hat",
       "name": "The Second-Best Felt Hat",
-      "cost_cash": 300,
+      "cost_cash": 380,
       "kind": "upgrade",
       "effects": {
         "interview_bonus": 2,

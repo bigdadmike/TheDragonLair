@@ -114,12 +114,14 @@ def inspect_save_slots(here_dir=None):
     return slots
 
 
-def scale_starting_rare_cash(base_cash, week=1):
-    """Clock GM Guardrail: Starting Rares pay 50% cash in Act 1, 75% in Act 2, 100% in Acts 3-4."""
+def scale_starting_rare_cash(base_cash, week=1, season_weeks=24):
+    """Clock GM Guardrail (GEM-191): Starting Rares pay 50% in Act 1, 75% in Act 2, 100% in Acts 3-4.
+    The act length follows the season (season_weeks // 4: 6 weeks on 24, 9 on 36, 12 on 48)."""
     val = int(base_cash or 0)
     if val <= 0:
         return val
-    act = min(4, 1 + max(0, int(week or 1) - 1) // 6)
+    act_len = max(1, int(season_weeks or 24) // 4)
+    act = min(4, 1 + max(0, int(week or 1) - 1) // act_len)
     if act == 1:
         return int(round(val * 0.50))
     if act == 2:
@@ -127,8 +129,26 @@ def scale_starting_rare_cash(base_cash, week=1):
     return val
 
 
+def scale_starting_rare(card, week=1, season_weeks=24):
+    """A copy of a starting rare with every positive cash or income field scaled (cash, passive_weekly, cash_per_hour)."""
+    c = dict(card or {})
+    for k in ("cash", "passive_weekly", "cash_per_hour"):
+        if isinstance(c.get(k), (int, float)) and c[k] > 0:
+            c[k] = scale_starting_rare_cash(c[k], week, season_weeks)
+    return c
+
+
+def is_weekly_engine_rare(card):
+    """Clock GEM-191: rares that pay every week or add regular hours stay out of the week-1 deal (r_angel,
+    r_royalty_stream, r_four_day_week); they are still Act 2-4 pack chases."""
+    c = card or {}
+    return (float(c.get("passive_weekly") or 0) > 0 or float(c.get("regular_hours_delta") or 0) > 0
+            or float(c.get("standard_shift_bonus") or 0) > 0
+            or float(c.get("hand_size_perm") or c.get("hand_size_delta") or 0) > 0)   # 0.7.7 Clock GEM-199: r_upgrade too
+
+
 def deal_six_starting_rares(deck_json_data, seed=1):
-    rares = list((deck_json_data or {}).get("rare") or [])
+    rares = [c for c in list((deck_json_data or {}).get("rare") or []) if not is_weekly_engine_rare(c)]
     rng = random.Random(int(seed) * 131 + 17)
     pool = list(rares)
     rng.shuffle(pool)

@@ -1,0 +1,158 @@
+{
+  "format": "grindline_076_text/1",
+  "about": "GRINDLINE 0.7.6 text pack (P1_GEM-186, Quill): Grudges (Roz Ticker + rival captions), Family Table mode (picker + welcome + 6 gentle Herald headlines), Race Strip (5 win labels <= 14 chars + tooltips), Move House window (matching grindline_data.json housing IDs), and Role Deck unlock lines. Pure ASCII, 0 exclamation marks, tokenized for Clock's GEM-185 numbers.",
+  "grudges": {
+    "ticker_takes_grudge": [
+      "Roz Tuttle: {rival} just wrote {target}'s name in ink after {card}.",
+      "Roz Tuttle: Mind the hallway, {target}. {rival} took {card} personally.",
+      "Roz Tuttle: {rival} folded the receipt from {card} and stared at {target}.",
+      "Roz Tuttle: Crosstown weather update: a small storm cloud just formed over {rival} aimed at {target}.",
+      "Roz Tuttle: {target} played {card}, and {rival} started keeping score on a sticky note.",
+      "Roz Tuttle: {rival} smiled politely after {card}, which in Crosstown means {target} is on the list.",
+      "Roz Tuttle: Someone tell {target} that {rival} has a long memory for {card}."
+    ],
+    "ticker_acts_on_grudge": [
+      "Roz Tuttle: Payback arrives on schedule. {rival} aimed {card} straight back at {target}.",
+      "Roz Tuttle: {rival} settles an old score with {target} using {card}.",
+      "Roz Tuttle: That sticky note paid off. {rival} drops {card} right onto {target}'s desk.",
+      "Roz Tuttle: Crosstown etiquette in action: {rival} returns the favor to {target} with {card}.",
+      "Roz Tuttle: {rival} waited for the right Monday and sent {card} to {target}.",
+      "Roz Tuttle: No surprise on the Ticker: {rival} answered {target} back with {card}.",
+      "Roz Tuttle: {rival} crossed {target}'s name off the grudge list with a crisp {card}."
+    ],
+    "ticker_lets_go_grudge": [
+      "Roz Tuttle: {rival} finally tossed the sticky note. The grudge with {target} is over.",
+      "Roz Tuttle: Peace breaks out on the ring. {rival} is done chasing {target}.",
+      "Roz Tuttle: {rival} cooled off and moved on from {target}. Back to business.",
+      "Roz Tuttle: Life is too short for {weeks}-week grudges. {rival} lets {target} off the hook.",
+      "Roz Tuttle: {rival} bought a coffee and forgave {target}. Mostly.",
+      "Roz Tuttle: The storm cloud over {rival} cleared out. {target} can breathe again."
+    ],
+    "rival_captions": {
+      "Tanner Vance": [
+        "You started this tab, {target}. {card} squares us up.",
+        "Fair is fair, {target}. Here is {card} right back at you.",
+        "I remember who bumped my lane, {target}. Take {card}."
+      ],
+      "Sloane Mercer": [
+        "Consider {card} a scheduled follow-up on our last meeting, {target}.",
+        "I never forget a line item, {target}. Enjoy {card}.",
+        "Purely professional alignment, {target}. {card} is on your calendar."
+      ],
+      "Devon Cho": [
+        "What goes around trades around, {target}. Catch {card}.",
+        "You tipped my chart last time, {target}. Returning the volatility with {card}.",
+        "Nothing personal, {target} - just balancing the ledger with {card}."
+      ],
+      "generic": [
+        "{rival} remembers last time and aims {card} straight at {target}.",
+        "Score to settle: {rival} sends {card} back to {target}.",
+        "{rival} has not forgotten {target} and plays {card}."
+      ]
+    }
+  },
+  "family_table": {
+    "picker_title": "Family Table",
+    "picker_blurb": "Friendly Crosstown play for all ages: no sabotage, no bumps on players, and gentler news.",
+    "welcome_line": "Welcome to the Family Table. Take your time, cheer each other on, and build a good life in Crosstown.",
+    "gentle_herald_headlines": {
+      "news_mkt_exchange_stumble": {
+        "headline": "EXCHANGE TAKES A QUIET BREATHER",
+        "dek": "Prices dip a little after a busy week, giving patient savers a calm look at the board.",
+        "roz_ticker_line": "A small dip on the Exchange. Good time to sip cocoa and let the numbers settle.",
+        "tooltip": "Gentle Family Table dip: stocks {ticker_pct_all}; Joy untouched."
+      },
+      "news_mkt_rent_assessment": {
+        "headline": "NEIGHBORHOOD UPKEEP WEEK ON THE RING",
+        "dek": "Property owners tidy up their porches while Crosstown keeps monthly rent fair and steady.",
+        "roz_ticker_line": "Fresh paint on the porches and steady rent across the blocks.",
+        "tooltip": "Deed income boosted; rent surcharge reduced or waived in Family Table."
+      },
+      "news_wx_heat_wave": {
+        "headline": "SUNNY SUMMER STRETCH ACROSS CROSSTOWN",
+        "dek": "Warm afternoons bring out lemonade stands, shaded benches, and extra-refreshing rest breaks.",
+        "roz_ticker_line": "Warm week on Canal Street. The Bodega cat found the coolest tile in the store.",
+        "tooltip": "Warm week: gentle Joy dip; Rest cards give extra Joy."
+      },
+      "news_wx_rolling_blackout": {
+        "headline": "SHORT MIDTOWN POWER BLINK",
+        "dek": "The lights flicker for an afternoon, and half the block takes an early stretch break.",
+        "roz_ticker_line": "A brief blink in Midtown. Everyone stepped outside and spotted a rainbow.",
+        "tooltip": "Gentle schedule bump: {hours_delta}h this week."
+      },
+      "news_wx_cold_snap": {
+        "headline": "CRISP SWEATER WEATHER ON CANAL STREET",
+        "dek": "Chilly mornings mean warm soup pots, extra scarves, and a tiny bump on the heater bill.",
+        "roz_ticker_line": "Sweater weather arrived early. Mrs. Okafor recommends soup and thick socks.",
+        "tooltip": "Small cozy heating bump ({cash}); Joy stays steady."
+      },
+      "news_wrk_midtown_layoffs": {
+        "headline": "MIDTOWN SHUFFLES ITS MEETING CALENDARS",
+        "dek": "Office managers reorganize a few desks, making promotions a touch more competitive this week.",
+        "roz_ticker_line": "Midtown moved three desks and called it a fresh start. Keep your chin up.",
+        "tooltip": "Slightly tighter Corporate week; interview checks a touch firmer."
+      }
+    }
+  },
+  "race_strip": {
+    "header_closest": "Closest to the Finish",
+    "seat_progress_format": "{name}: {win_label} {pct}%",
+    "wins": {
+      "four_meter": {
+        "label": "Four Meters",
+        "tooltip": "Reach {target} on Bankroll, Clout, Credentials, and Joy at the same time ({pct}%)."
+      },
+      "early_retirement": {
+        "label": "Early Retire",
+        "tooltip": "Max Bankroll and Joy with $0 debt and a paid-off Harborline Loft ({pct}%)."
+      },
+      "corner_office": {
+        "label": "Corner Office",
+        "tooltip": "Reach Tier 6, 100 Clout, high Bankroll & Joy with a clean record by Week {max_week} ({pct}%)."
+      },
+      "polymath": {
+        "label": "The Polymath",
+        "tooltip": "Max Credentials across 3 tracks with high Joy and zero Burnout or Hangry ({pct}%)."
+      },
+      "market_singularity": {
+        "label": "Market Boom",
+        "tooltip": "Hold {net_worth} net worth across 4+ tickers during a Market Boom ({pct}%)."
+      }
+    }
+  },
+  "move_house": {
+    "title": "Move House",
+    "subtitle": "Pick a Crosstown home that fits your budget and commute. Rent bills every four weeks.",
+    "confirm_button": "Move In ({rent}/mo)",
+    "buyout_button": "Buy Out Loft ({buyout})",
+    "cancel_button": "Stay Put",
+    "already_here": "You already live here.",
+    "not_enough_cash": "Need {cash} more to cover the move.",
+    "moved_toast": "Welcome home to {home}.",
+    "homes": {
+      "walkup": {
+        "name": "Southside Walk-Up",
+        "flavor": "Four flights of stairs, a singing radiator, and the lowest rent in Crosstown."
+      },
+      "studio": {
+        "name": "Midtown Studio",
+        "flavor": "Bright kitchenette near the trains. Saves {commute_save}h of commute and lifts your week."
+      },
+      "condo": {
+        "name": "Northgate Condo",
+        "flavor": "Quiet tree-lined street with a balcony, easy commute, and space to breathe."
+      },
+      "loft": {
+        "name": "Harborline Loft",
+        "flavor": "Exposed brick, bay windows, and salt breeze. Rent it or buy it outright for Early Retirement."
+      }
+    }
+  },
+  "role_decks": {
+    "unlock_toast": "New {role} card unlocked: {card}.",
+    "unlock_toast_multi": "New {role} cards unlocked ({count}).",
+    "stat_sheet_role_line": "Role: {role} (Tier {tier} \u00b7 Exp {exp}/100)",
+    "stat_sheet_next_unlock": "Next {role} unlock: {card} ({gate}).",
+    "stat_sheet_all_unlocked": "All {role} career cards unlocked."
+  }
+}

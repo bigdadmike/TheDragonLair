@@ -60,18 +60,21 @@ def menu(selected, season_label=""):
     opts = []
     for e in available():
         on = e["id"] in sel
+        kind = "House rule" if e.get("kind") == "house_rule" else f"Expansion {e.get('n', '')}"   # 0.7.6: Family Table
         opts.append({"key": "x:" + e["id"], "label": f"{'[x]' if on else '[ ]'}  {e['label']}",
-                     "button_label": f"{'[x]' if on else '[ ]'}  Expansion {e.get('n', '')}: {e['label']}",
+                     "button_label": f"{'[x]' if on else '[ ]'}  {kind}: {e['label']}",
                      "cost": "Included: tap to remove" if on else "Not included: tap to add", "effect": e.get("tagline", ""),
                      "detail": e.get("adds", ""),
                      "checked": on, "toggle": True, "disabled": False, "category": "expansion"})
-    n = len(sel)
+    n = len([e for e in available() if e["id"] in sel and e.get("kind") != "house_rule"])
+    fam = any(e["id"] in sel and e.get("kind") == "house_rule" for e in available())
     opts.append({"key": "go", "label": "Start the game", "button_label": "Start the game", "primary": True,
                  "cost": "", "effect": (f"{season_label} · " if season_label else "")
-                 + (f"{n} expansion{'s' if n != 1 else ''}" if n else "base game"), "disabled": False})
+                 + (f"{n} expansion{'s' if n != 1 else ''}" if n else "base game") + (" · Family Table" if fam else ""),
+                 "disabled": False})
     opts.append({"key": "", "label": "Back", "button_label": "Back", "cost": "", "effect": "", "disabled": False})
     return {"id": "title_expansions", "title": "Choose Expansions",
-            "subtitle": "Tick the expansions to include in this game. You can't change them once it starts.",
+            "subtitle": "Tick the expansions and house rules for this game. You can't change them once it starts.",
             "input_mode": "buttons", "options": opts}
 
 

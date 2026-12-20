@@ -1,4 +1,4 @@
-# GRINDLINE installer helper (0.7.4). Install-Game.cmd runs this; you don't need to run it yourself.
+# GRINDLINE installer helper (0.7.5). Install-Game.cmd runs this; you don't need to run it yourself.
 #   -Step copy       copies the game from where it was unzipped into the install folder,
 #                    keeping the player's saves and settings, and brings saves over from an older install
 #   -Step shortcuts  points the Desktop and Start menu GRINDLINE shortcuts at the install folder,
