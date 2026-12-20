@@ -120,18 +120,20 @@ def generate(seed, depth='deep', owner='company', difficulty='thick', sentries=N
 
 
 # ---------------------------------------------------------------------------- the divers
-def avatar(ch, firewall=1):
+def avatar(ch, firewall=1, whole=False):
     """Chapter 8, Diving: Intelligence in place of Strength and Dexterity; AC 10 + INT + firewall (a deck's +1 to +3);
-    Integrity its own pool, full at the start of every dive (rules.integrity_max: the hit point maximum)."""
+    Integrity its own pool, full at the start of every dive unless worn down earlier that day (RIFT-18 SQ5: Yusra's best chair starts whole)."""
     im = rules.mod(ch['int'])
     p = rules.prof(ch['level'])
     a = ch['attack']
+    imax = rules.integrity_max(ch['hp_max'], p, ch.get('net_native', False))
+    cur = imax if (whole or ch.get('integrity') is None) else max(1, min(imax, int(ch['integrity'])))
     return {'name': ch['name'], 'key': ch.get('key'), 'ch': ch, 'int': im, 'prof': p,
             'meta': rules.skill_bonus(ch, 'Metasphere'), 'vault': rules.skill_bonus(ch, 'Vaultlore'),
             'save': im + (p if ch.get('cls') == 'Technomancer' else 0),        # spike: a Technomancer is proficient in INT saves
             'ac': 10 + im + firewall, 'atk': p + im, 'dice': tuple(a['dice']), 'plus': im, 'weapon': a['name'],
-            'integrity_max': rules.integrity_max(ch['hp_max'], p, ch.get('net_native', False)),
-            'integrity': rules.integrity_max(ch['hp_max'], p, ch.get('net_native', False)), 'out': False, 'virus': False}
+            'integrity_max': imax,
+            'integrity': cur, 'out': False, 'virus': False}
 
 
 def from_hero(h):
@@ -145,11 +147,19 @@ def from_hero(h):
     return ch
 
 
-def start(site, crew, seed=None, firewall=1):
-    """Go under. crew: rules.py characters (each needs a rig or a trait; the caller decides who dives)."""
-    d = {'site': site, 'at': site['start'], 'avatars': [avatar(c, firewall) for c in crew], 'dice': rules.Dice(seed),
+def start(site, crew, seed=None, firewall=1, chair=False, loose_page=False, thimble=False):
+    """Go under. crew: rules.py characters (each needs a rig or a trait; the caller decides who dives).
+    chair (SQ5): Yusra's best chair, one dive starts with Integrity whole. loose_page (SQ6): one chase starts one step further ahead."""
+    if chair:
+        for ch in crew:
+            ch.pop('integrity', None)
+    d = {'site': site, 'at': site['start'], 'avatars': [avatar(c, firewall, whole=chair) for c in crew], 'dice': rules.Dice(seed),
          'alarm': None, 'chase': None, 'fight': None, 'seen': False, 'found': [], 'intel': 0, 'turns': 0, 'over': None,
-         'visited': [site['start']], 'mapped': False, 'log': [], 'journal': []}
+         'visited': [site['start']], 'mapped': False, 'log': [], 'journal': [],
+         'chair_used': bool(chair), 'loose_page': bool(loose_page), 'loose_page_used': False, 'thimble': bool(thimble)}
+    if chair:
+        d['log'].append("Half an hour on Yusra's best chair first: every diver goes under with Integrity whole.")
+        _note(d, 'THING q45 chair')
     d['log'].append(line('dive_in'))
     _note(d, 'IN %s seed %s %s/%s' % (site['start'], site['seed'], site['depth'], site['owner']))
     _arrive(d)
@@ -194,6 +204,7 @@ def pct(bonus, dc):
 # ---------------------------------------------------------------------------- hurting and leaving
 def _hurt(d, a, dmg, out):
     a['integrity'] = max(0, a['integrity'] - dmg)
+    a['ch']['integrity'] = max(1, a['integrity'])
     if a['integrity'] == 0 and not a['out']:
         a['out'] = True
         fb = d['dice'].d(1, 6, what='feedback (%s)' % a['name'])             # Chapter 8: at 0 Integrity you are dumped
@@ -201,7 +212,7 @@ def _hurt(d, a, dmg, out):
         rises = rules.add_strain(a['ch'], d['dice'], 1, why='dumped from the dive')
         out.append(line('dumped', who=a['name'], fb=fb))
         for x in rises:
-            out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (a['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.'))
+            out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s%s' % (a['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.', rules.coil_note(x)))
         _note(d, 'DUMP %s fb%d' % (a['name'].split()[0], fb))
         if not standing(d):
             out.append(line('all_dumped'))
@@ -243,6 +254,9 @@ def _arrive(d):
     L = words()['Layers'][n['layer']]
     out.append('%s: %s.' % (L['Name'].upper(), n['name']))
     out.extend(n['look'])
+    if n['kind'] == 'gate' and d.get('thimble') and not n.get('thimble_said'):
+        n['thimble_said'] = True
+        out.append("In a pocket, the old man's brass thimble is warm.")
     _note(d, '@%s %s' % (d['at'], n['kind']))
     if d['over']:
         return
@@ -302,6 +316,12 @@ def _sentries(d, n=None):
 
 
 def _chase_start(d, out, steps=CHASE_START):
+    if d.get('loose_page') and steps == CHASE_START:
+        d['loose_page'] = False
+        d['loose_page_used'] = True
+        steps = CHASE_START + 1
+        out.append('The runner\'s loose page: a single road, in pencil, "if they are behind you." You start one step further ahead.')
+        _note(d, 'THING q46 loose_page')
     d['chase'] = {'steps': steps}
     d['fight'] = None
     out.append(line('chase_start', steps=steps))
@@ -459,7 +479,7 @@ def act(d, cmd):
         K['adv'] = True
         out.append('%s spends a Breach Point: advantage. (%d left%s)' % (L['name'], L['ch']['bp'], ', OVERDRAWN: 1 Strain' if got['overdrawn'] else ''))
         for x in got['strain']:
-            out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (L['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.'))
+            out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s%s' % (L['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.', rules.coil_note(x)))
         _note(d, 'BP %s%s' % (cmd, ' overdraw' if got['overdrawn'] else ''))
     if voice:
         c = next(x for x in d['voice'] if x['about'] == cmd and not x['used'])
@@ -574,7 +594,7 @@ def act(d, cmd):
         out.append(line('gate_through'))                                   # Chapter 8: going through costs everyone who goes 1 Strain
         for a in standing(d):
             for x in rules.add_strain(a['ch'], d['dice'], 1, why='the Gate'):
-                out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (a['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.'))
+                out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s%s' % (a['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.', rules.coil_note(x)))
         d['got'] = True
         d['over'] = 'through'
         _note(d, 'OVER through')
@@ -621,7 +641,7 @@ def _listen(d, n, L, out):
     for c in d['voice']:
         out.append('  ' + words()['Voice'][c['about']])
     for x in rules.add_strain(L['ch'], d['dice'], VOICE_COST, why='the voice'):
-        out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (L['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.'))
+        out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s%s' % (L['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.', rules.coil_note(x)))
     _note(d, 'VOICE heard %s,%s' % (a, b))
 
 

@@ -10,6 +10,7 @@ Tab swaps the words for the city's map (view/citymap.py); a click on a district 
 NOT here yet: saving, the crew's sheets, buying, a hunt or street trouble as a fight (the engine raises them; this prints them).
 """
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,6 +35,8 @@ FIXED = ('sleep', 'story', 'out')    # the choices that always sit on key 0
 TOP_DIVE = (0, 0, 0, 250)           # where the dive's map sits (x, y, -, height)
 LOOK = {'the-melted-circuit': 'circuit', 'the-underveil': 'underveil', 'the-outer-districts': 'drift', 'the-upper-spires': 'tower',
         'the-forgotten-plaza': 'plaza', 'the-blacklight-shipping-yards': 'yards', 'the-riftnet': 'net'}  # Dexter's plates (art/look_<name>.png)
+SQ_LOOK = {'q41': 'q41_block9', 'q42': 'q42_crate', 'q43': 'q43_wall',
+           'q44': 'q44_landing', 'q45': 'q45_shoes', 'q46': 'q46_auction'}   # Dexter RIFT-23: side-quest plates before the choice
 TINT = {'circuit': ((20, 8, 30), (120, 30, 110)), 'underveil': ((18, 8, 24), (110, 40, 90)), 'drift': ((10, 14, 30), (30, 40, 70)), 'plaza': ((10, 14, 30), (30, 40, 70)),
         'tower': ((14, 10, 30), (90, 40, 120)), 'yards': ((6, 12, 20), (20, 80, 110)), 'net': ((4, 10, 24), (40, 120, 200))}   # when a plate is missing
 BAND_INK = {'Hunted': RED, 'Hostile': RED, 'Wary': AMBER, 'Neutral': DIM, 'Known': INK, 'Trusted': CYAN, 'Sworn': CYAN}
@@ -105,14 +108,25 @@ class View(object):
         if self.d:
             self.said = metasphere.act(self.d, cmd)
             if self.d['over']:
+                if self.d.get('loose_page_used'):
+                    city.use_thing(self.c, 'q46')
+                city.sync_things(self.c)
                 result, seen = city.dive_result(self.d)
                 tail = ['', 'THE DIVE IS OVER: %s.' % {'out': 'you came out', 'through': 'you went through the Gate', 'dumped': 'all of you were dumped'}.get(self.d['over'], self.d['over'])]
                 self.d = None
                 self.said = self.said + tail + city.act(self.c, 'job dive', result=result)
             return
-        if cmd == 'job dive':
+        if cmd in ('job dive', 'job dive chair'):
             j = self.c['job']['dive']
-            self.d = metasphere.start(metasphere.generate(j['seed'], j['depth'], j['owner']), self.c['crew'], seed=j['seed'])
+            use_chair = (cmd == 'job dive chair') or city.pop_armed_thing(self.c, 'q45')
+            if cmd == 'job dive chair':
+                city.use_thing(self.c, 'q45')
+            elif not use_chair and city.has_thing(self.c, 'q45') and any(
+                    h.get('integrity') is not None and h['integrity'] < rules.integrity_max(h['hp_max'], rules.prof(h['level']), h.get('net_native', False))
+                    for h in self.c['crew']):
+                use_chair = city.use_thing(self.c, 'q45')
+            self.d = metasphere.start(metasphere.generate(j['seed'], j['depth'], j['owner']), self.c['crew'], seed=j['seed'],
+                                      chair=use_chair, loose_page=city.has_thing(self.c, 'q46'), thimble=city.has_thimble(self.c))
             self.said = list(self.d['log'])
             return
         self.said = city.act(self.c, cmd)
@@ -224,6 +238,31 @@ class View(object):
                 self.do(cmd)
 
     # -------------------------------------------------------------- drawing
+    def clip_choice(self, x, max_w):
+        """Clip a multi-line option label to a single line <= max_w px while keeping any '(... DC XX ...)' tag and '[odds]' tail intact."""
+        tail = ''
+        if x.get('odds'):
+            tail = '   [%d%% Full, %d%% Half, %d%% Fewer]' % (x['odds']['Full'], x['odds']['Half'], x['odds']['Fewer'])
+        elif x.get('pct') is not None:
+            tail = '   [%d%%]' % x['pct']
+        raw_head = x['label'].strip().replace('STORY (it takes the day): ', 'STORY: ').replace(' (it takes the day)', '')
+        if self.small.size(raw_head + tail)[0] <= max_w:
+            return raw_head + tail
+        m_dc = re.search(r'\((?:[^()]*\bDC \d+[^()]*)\)', raw_head)
+        if m_dc:
+            dc_tag = ' ' + m_dc.group(0)
+            if max_w - self.small.size(' ...' + dc_tag + tail)[0] < 140:
+                m_num = re.search(r'\bDC \d+\b', dc_tag)
+                dc_tag = (' (check round, %s)' % m_num.group(0)) if ('check round' in dc_tag and m_num) else ((' (%s)' % m_num.group(0)) if m_num else '')
+            head = (raw_head[:m_dc.start()].rstrip() + ' ' + raw_head[m_dc.end():].lstrip()).strip()
+            while head and self.small.size(head.rstrip(' ,.;:') + ' ...' + dc_tag + tail)[0] > max_w:
+                head = head[:-1]
+            return head.rstrip(' ,.;:') + ' ...' + dc_tag + tail
+        head = raw_head
+        while head and self.small.size(head.rstrip(' ,.;:') + ' ...' + tail)[0] > max_w:
+            head = head[:-1]
+        return head.rstrip(' ,.;:') + ' ...' + tail
+
     def wrap(self, text, font, width):
         out, line = [], ''
         for w in text.split(' '):
@@ -314,6 +353,9 @@ class View(object):
             card = 'd_%s_%s' % (dd['Id'][4:] if dd['Id'].startswith('the-') else dd['Id'], 'night' if city.night(c) else 'day')
             if os.path.exists(os.path.join(HERE, '..', 'art', 'look_%s.png' % card)):      # Dexter RIFT-12: the district's own card, by day and by night
                 look = card
+            sq_open = next((q for q in city.quests_here(c) if q['Id'] in c['heard'] and SQ_LOOK.get(q['Id'])), None)
+            if sq_open and os.path.exists(os.path.join(HERE, '..', 'art', 'look_%s.png' % SQ_LOOK[sq_open['Id']])):
+                look = SQ_LOOK[sq_open['Id']]
             sub = '%s, day %d, Part %d of %d.   The lines here: %s.' % ('night' if city.night(c) else 'day', c['day'], min(c['part'], city.PARTS_A_DAY), city.PARTS_A_DAY,
                                                                       city.flux_band(c['flux'][dd['Id']]))
         top = 150
@@ -367,16 +409,7 @@ class View(object):
             short = []
             for key, x, wr in lines:
                 if len(wr) > 1:
-                    tail = ''
-                    if x.get('odds'):
-                        tail = '   [%d%% Full, %d%% Half, %d%% Fewer]' % (x['odds']['Full'], x['odds']['Half'], x['odds']['Fewer'])
-                    elif x.get('pct') is not None:
-                        tail = '   [%d%%]' % x['pct']
-                    room1 = mw - 70 - self.small.size(' ...' + tail)[0]
-                    head = x['label'].strip().replace('STORY (it takes the day): ', 'STORY: ').replace(' (it takes the day)', '')
-                    while head and self.small.size(head)[0] > room1:
-                        head = head[:-1]
-                    wr = [head.rstrip(' ,.;:') + ' ...' + tail]
+                    wr = [self.clip_choice(x, mw - 70)]
                 short.append((key, x, wr))
             lines = short
             need_cut = True
@@ -474,9 +507,15 @@ class View(object):
             col = RED if dd['Id'] in c['closed'] else GREEN if n >= 7 else (INK if here else DIM)
             s.blit(self.small.render(('> ' if here else '  ') + name, True, INK if here else DIM), (x0 - 4, y))
             s.blit(self.small.render('closed' if dd['Id'] in c['closed'] else city.flux_band(n), True, col), (x0 + 150, y)); y += 18
-        if c['shards']:
+        unused_things = sum(1 for t in c.get('things', []) if not t.get('used'))
+        if (c['shards'] or unused_things) and y <= H - 28:
             y += 10
-            s.blit(self.small.render('Shards: %d' % len(c['shards']), True, DIM), (x0, y))
+            bits = []
+            if c['shards']:
+                bits.append('Shards: %d' % len(c['shards']))
+            if unused_things:
+                bits.append('Things: %d' % unused_things)
+            s.blit(self.small.render('   '.join(bits), True, DIM), (x0, y))
 
 
 def main(seed, load=False):

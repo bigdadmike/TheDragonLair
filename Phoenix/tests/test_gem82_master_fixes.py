@@ -23,7 +23,7 @@ from tests.test_flow import bot as prelude_bot  # noqa: E402
 
 class TestGem82MasterFixes(unittest.TestCase):
     def test_version_bumped_to_072(self):
-        self.assertEqual(VERSION, '0.7.2')
+        self.assertGreaterEqual(tuple(int(x) for x in VERSION.split('.')), (0, 7, 2))
 
     def test_scale_hazard_damage_true_15x_and_05x(self):
         # Exact analytical distribution over every face of 1d6, 1d8, and 2d6

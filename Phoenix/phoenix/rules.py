@@ -116,18 +116,32 @@ def next_rise_odds(strain):
 
 def add_strain(ch, dice, n=1, why=""):
     """Strain rises n times; each rise rolls a d20 in sight: on Strain or less, a mutation and Strain goes to 0.
+    RIFT-18 (SQ1 Whose Lights, Ruvim's stabilizer coil): one use, the holder's mutation die counts one band lower (2 Strain).
     Returns a list of {strain, roll, mutated} for the screen."""
     out = []
     for _ in range(n):
         ch["strain"] += 1
         roll = dice.d(1, 20, what="mutation die (%s)" % (why or "strain"))
-        hit = roll <= ch["strain"]
-        out.append({"strain": ch["strain"], "roll": roll, "mutated": hit})
+        used_coil = bool(ch.pop("coil", None))
+        eff = max(0, ch["strain"] - 2) if used_coil else ch["strain"]
+        hit = roll <= eff
+        row = {"strain": ch["strain"], "roll": roll, "mutated": hit}
+        if used_coil:
+            row["coil_used"] = True
+            row["coil_eff"] = eff
+        out.append(row)
         if hit:
             ch["mutations"] = ch.get("mutations", 0) + 1
             ch["strain"] = 0
             out[-1].update(_mutation(ch, dice))                     # RIFT-28 (Shakespeare 12:20, 11): name what she has now
     return out
+
+
+def coil_note(x):
+    """RIFT-18: extra note on a mutation-die line when Ruvim's stabilizer coil held once."""
+    if not x.get("coil_used"):
+        return ""
+    return " (Ruvim's stabilizer coil holds, once: Strain %d counts as %d, and the coil burns through.)" % (x["strain"], x["coil_eff"])
 
 
 _MUT = None

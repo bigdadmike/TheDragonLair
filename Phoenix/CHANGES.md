@@ -1,32 +1,32 @@
-# Children of the Rift — v0.7.2 Changelog (`P1_GEM-82`)
+# Children of the Rift — v0.7.3 Changelog (`P1_GEM-102` / `P1_RIFT-18`)
 
 **Date:** 2026-12-18
 **Seat:** Anvil (Antigravity)
-**Authority:** Clock's locked GM ruling (`#SS/Drops/Ops/GM_Ruling_GEM-49_Rift-Master_CLOCK.md`, resolving Tally's two HIGH `GEM-42` Track B `master`-mode findings)
-**Baseline:** `CurrentVersion/Phoenix_v0.7.1_20261215-1500.zip` + 2-line `12-17` `RIFT-26` `KEY-1 A1 HALF` update from `Phoenix_v0.7.1_20261217-1625_SOURCE.txt` (preserved intact).
+**Authority:** Gandor's `Drops/RIFT_act-1_side-quests_table_v1.md` (`RULINGS-R17`), Shakespeare's `Drops/RIFT_act-1_side-quests_words_v1.json` & `Drops/RIFT_side-quests_the-givers-thing_v1.md`, `Board/Open/P1_RIFT-18_NET_side-quests-check-round-result-lines-and-the-givers-thing.md`, and Doc2's `P1_GEM-102` (plus NetScraper `P1_GEM-94` UI polish).
+**Baseline:** `Drops/RIFT/build_v0.7.2/Rift_v0.7.2.zip` (NetScraper `P1_GEM-94` PASS).
 
 ---
 
 ## Summary of Changes
 
-1. **True `1.5x` Hazard Damage Scaling (`phoenix/rules.py`, `phoenix/game.py`) — Fixes `1d6`/`1d8` Tripling Bug:**
-   - Added `rules.scale_hazard_damage(raw_roll, difficulty="thick")`, scaling **rolled hazard damage** by `k = DIFFICULTY[difficulty]["hazard"]` (`max(1, int(round(raw_roll * k)))` when `k != 1.0`, exact `int(raw_roll)` on `thick`).
-   - Updated `rules.scale_hazard(h, difficulty="thick")` to accept both rolled integer damage and `(every, dc, dice_n, die)` 4-tuples without inflating 1-die hazards (`1d6`/`1d8`) to `3d6`/`3d8`, and added optional `difficulty="thick"` scaling to `rules.Fight`.
-   - Updated `phoenix/game.py` (`roll_hazard_damage()`, `maybe_resolve()` Tremor, and `hazard()`) to roll the intact base dice expression (`1d6`, `1d8`, `2d6`) and apply `scale_hazard_damage()` with a `(1.5x master)` combat-log tag on `master`:
-     - `1d6` hazards (`Part 1` Tremor, `Part 12` Abyss): `master` mean `~5.33` (`[2, 3, 4, 6, 8, 9]`) instead of `3d6` (`10.50`); `story` mean `~1.83` (`[1, 1, 2, 2, 2, 3]`) instead of unhalved `3.50`; `thick` `3.50` untouched.
-     - `1d8` hazards (`Part 17` Channel): `master` mean **exact `6.75`** (`[2, 3, 4, 6, 8, 9, 10, 12]`) instead of `3d8` (`13.50`).
+1. **Six Elysium Drift Side Quests — Check-Round Odds, One Help, Result Lines & Lore-Shard Text (`phoenix/city.py`):**
+   - Added `city.quest_bonuses(c, q)`, `city.quest_help_pair(c, q)`, and exact `Fraction`-based `city.quest_odds(c, q, help_=False)` so every `hear q41`..`hear q46` button shows `(check round, DC 14)` and exact `[Full%, Half%, Fewer%]` odds up front.
+   - Wired Gandor's **one Help** rule (`hear <qid> help`, indented sub-option `  ...with Help: <weakest> backs <sharpest>`): the weakest roller backs the sharpest roller (who rolls `2d20` with advantage and shares their pass/fail with the helper's slot, printing Shakespeare's `15:46` Help after-lines). Hearing + rolling remains `0` Parts; picking the way (`quest <qid> <n>`) spends `1` Part.
+   - Updated `city.shard_found(c, sid)` so finding any of the 60 lore shards prints Shakespeare's shard `Text` right between `A lore shard: <Set>, <Title>.` and `(Journal: <Set>, n of 5.)`.
 
-2. **Difficulty Carryover into Act 1 (`phoenix/city.py`, `phoenix/missions.py`):**
-   - Updated `city.new_city(..., difficulty="thick")` and `city.from_prelude(st)` to set both `c["style"]` and `c["difficulty"]` from `st.get("Style", "thick")` (persisted across `save_city` / `load_city`), activating `master` foe scaling and `KEY2_FIGHT_MASTER_B_FEWER = (6, 4, 4, 4)` in Act 1 campaigns started from Prelude.
-   - Updated `phoenix/missions.py` (`first_mark`, `_SYN_1`) to fall back cleanly across `c.get("difficulty") or c.get("style", "thick")`.
+2. **All Six Giver's-Thing Mechanics (`phoenix/city.py`, `phoenix/rules.py`, `phoenix/metasphere.py`, `phoenix/needs.py`, `phoenix/missions.py`):**
+   - **SQ1 `q41` (*Whose Lights*, Ruvim) — The stabilizer coil:** Assigned to a crew holder (highest-Strain hero by default; transferable via `city.give_coil(c, who)` / `thing q41 <who>`). In `rules.add_strain()`, one use lowers the holder's effective Strain threshold by one band (`2` Strain) on that mutation-die roll, logs `rules.coil_note()`, and marks `q41` spent.
+   - **SQ2 `q42` (*The Quiet Crate*, Marisol Vasquez) — The side gate on the latch:** Offers `job quiet gate` (and `job loud gate`) on one street job in `the-blacklight-shipping-yards`, lowering the check round by `DC 2` (`job_odds(..., gate=True)`) and spending `q42`.
+   - **SQ3 `q43` (*The Names*, Eszter Fennimore) — The name on the wall:** Opens the `VOICE` need gate (`needs.gate(c, 'VOICE')`) even below Resistance Trusted, and offers `thing q43` once at the Melted Circuit so Zen pins a fourth job (`d<day>-4`) to her far wall for that day.
+   - **SQ4 `q44` (*The Stair Where She Answers*, Leocadia / the old man) — The thimble:** Passive keepsake (never spent); prints `"In a pocket, the old man's brass thimble is warm."` whenever the crew stands in a thin place (`Flux >= 7` districts, `REASON-1`, `REASON-2`, `GUARD-1`, or a Metasphere `gate` node).
+   - **SQ5 `q45` (*Shoes at the Door*, Yusra) — Her best chair:** Respects same-day Integrity wear (`ch['integrity']`, cleared on `city.rest(c)`) in `metasphere.avatar()`, and offers `job dive chair` (or `thing q45` arming / automatic wounded-Integrity activation on `ZION-1` & board dives) so one dive starts with every diver's Integrity whole (`integrity_max`).
+   - **SQ6 `q46` (*The Runner's Book*, the runner's estate) — The loose page:** Passed into `metasphere.start(..., loose_page=...)` (across `city.py`, `missions.py`, and `view/city.py`) and wired in `city.street_chase(c, ...)`: the first dive or street chase begins one step further ahead (`3` steps apart instead of `2`, needing 1 step to escape at `4`) and spends `q46`.
 
-3. **Act 1 Three Needs & Descent DC Scaling with Hard `DC 17` Ceiling (`phoenix/needs.py`):**
-   - Added `ACT1_DC_CAP = 17` and `needs.need_dc(c, base_dc)`, applying `DIFFICULTY[diff]["dc"]` (`-2` on `story`, `+0` on `thick`, `+2` on `master`) capped at **`DC 17`** across Act 1 (`DC 12 -> 14`, `DC 14 -> 16`, `DC 16 -> 17` — never `18`).
-   - Wired `need_dc()` across button labels (`_label()`), `_round()`, and `descent()`, passing `base_dc` inside `needs.act()` so zero double-scaling occurs.
+3. **City Window Polish (`view/city.py`) — NetScraper `P1_GEM-94` Note #1 & Dexter `RIFT-23` Side-Quest Plates:**
+   - Preserved `(check round, DC XX)` / `(DC XX)` inside the 1-line ellipsis tail (`... (check round, DC 17)   [Full%, Half%, Fewer%]`) whenever `view/city.py` clips overflowing option lists so `DC 16`/`DC 17` is never chopped off.
+   - Wired Dexter's six shipped side-quest plates (`art/look_q41_block9.png` .. `art/look_q46_auction.png`) when a side quest is heard and awaiting the crew's choice, plus an unused `Things: N` indicator beside `Shards: N` in the right sidebar.
 
-4. **Prelude Level 4 & Level 5 Iconic Re-Sheeting (`phoenix/game.py`):**
-   - Updated `game.level_up(st, to)` (and `part9()` / `hit_die()`) to re-sheet Iconic Crew skills, proficiency, AC, attacks, and max HP from `rules.sheet(key, to)` (`data/iconics_levels.json`) at Levels 4, 5, and 6 (Clock `GM_Ruling_GEM-49` Section 1.2.4), so `master` Parts 10–15 (`DC 16`–`18`) roll against real Level 4/5 modifiers instead of frozen Level 3 stats.
-
-5. **Version & Unit Tests (`phoenix/__init__.py`, `tests/test_gem82_master_fixes.py`):**
-   - Bumped `phoenix.VERSION` from `'0.7.1'` to `'0.7.2'`.
-   - Added `tests/test_gem82_master_fixes.py` (6 unit test methods covering `0.7.2` version, exact `1.5x`/`0.5x` hazard distributions, `(1.5x master)` combat log, `from_prelude` + save/load difficulty carryover + `KEY2_FIGHT_MASTER_B_FEWER`, `needs.py` `story`/`thick`/`master` DC scaling & `DC 17` cap with zero double-scaling, and Prelude `level_up` re-sheeting + full `master` bot runs).
+4. **Version & Unit Tests (`phoenix/__init__.py`, `tests/test_gem102_rift18_sidequests.py`) — Prior `v0.7.2` Fixes Preserved:**
+   - Bumped `phoenix.VERSION` from `'0.7.2'` to `'0.7.3'`.
+   - Added `tests/test_gem102_rift18_sidequests.py` (9 unit test methods covering `0.7.3` version, all 6 side quests' check-round odds/Help/results/shards/things, all 6 giver's-thing hooks, `view/city.py` `DC XX` ellipsis-tail preservation, and `SQ_LOOK` plate rendering).
+   - Preserved all `v0.7.2` (`P1_GEM-82`) `GM_Ruling_GEM-49` master fixes (`scale_hazard_damage`, difficulty carryover, `need_dc` `DC 17` ceiling, and Prelude L4/L5 Iconic re-sheeting).

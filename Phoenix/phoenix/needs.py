@@ -164,7 +164,8 @@ def _hit_die(h, n=1):
 
 def _strain(c, h, n, why, out):
     for x in rules.add_strain(h, c['dice'], n, why=why):
-        out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (h['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.'))
+        out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s%s' % (h['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.', rules.coil_note(x)))
+    _city().sync_things(c)
 
 
 def _fight(c, ranks, name, out):
@@ -527,6 +528,8 @@ def _VOICE_2(c, way, dc, out):
 
 def _REASON_1(c, way, dc, out):
     n = start(c)
+    if _city().has_thimble(c):
+        out.append("In a pocket, the old man's brass thimble is warm.")
     band, said, missed = _round(c, 'REASON-1', dc, out, way=way)
     out.append(said)
     if way == 'B':                                    # R15 s6: the watch costs Strain: FULL none, HALF 1 to the lowest roller, FEWER 1 each
@@ -548,6 +551,8 @@ def _REASON_1(c, way, dc, out):
 def _REASON_2(c, way, dc, out):
     n = start(c)
     city = _city()
+    if city.has_thimble(c):
+        out.append("In a pocket, the old man's brass thimble is warm.")
     band, said, missed = _round(c, 'REASON-2', dc, out, way=way)
     if way != 'LOUD':                                 # Gandor 19:06 (8): the LOUD way closes nothing
         out.append(said)

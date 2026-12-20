@@ -16,6 +16,7 @@ No pygame, no screen: options(c) says what can be done here and now, act(c, cmd)
 A job that is a dive hands back a Metasphere site (phoenix.metasphere): the city and the net are one world.
 """
 import json, os, random
+from fractions import Fraction
 from . import rules, metasphere, needs, missions
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -95,8 +96,12 @@ def price_factor(c, faction):
 
 
 def posted(c, job):
-    """Where a job is given out: the districts its employer is in (Gandor 15:00: post a faction's jobs where that faction is)."""
-    return [d['Id'] for d in c['data']['Districts'] if job['who'] in d.get('Present', [])] or [c['data']['Fixer']['At']]
+    """Where a job is given out: the districts its employer is in (Gandor 15:00: post a faction's jobs where that faction is).
+    RIFT-18 (SQ3, the name on the wall): Zen's fourth job is also posted right on her far wall at the Melted Circuit."""
+    at = [d['Id'] for d in c['data']['Districts'] if job['who'] in d.get('Present', [])] or [c['data']['Fixer']['At']]
+    if job.get('fourth') and c['data']['Fixer']['At'] not in at:
+        at = [c['data']['Fixer']['At']] + at
+    return at
 
 
 def new_city(data=None, seed=1, crew=None, day=4, level=6, clocks=None, act=1, story_days=(), credits=None, opening=True, difficulty='thick'):
@@ -279,6 +284,31 @@ def board(c, day=None):
         if kind == 'dive':
             j['dive'] = {'seed': '%s|%s' % (c['seed'], j['id']), 'depth': 'fractured' if major else 'deep', 'owner': owner}
         jobs.append(j)
+    if c.get('fourth_job_day') == day:                                                # RIFT-18 (SQ3): Zen's far wall shows a fourth job that day, once
+        r4 = random.Random('board4|%s|%s|%d' % (c['data']['Id'], c['seed'], day))
+        open_f = [f for f in F if hires(c, {'who': f})] or list(F)
+        who = r4.choice(open_f)
+        hit = None
+        if r4.random() < 0.7:
+            rival = c['data']['Rivals'].get(who)
+            hit = rival if rival and r4.random() < 0.6 else r4.choice([f for f in F if f != who])
+        kind = 'dive' if r4.random() < 1 / 3 else 'street'
+        major = r4.random() < 0.25
+        rk = max(1, c['level'] - 1) + (1 if major else 0)
+        places = [d['Id'] for d in c['data']['Districts'] if not d['Dive']]
+        held = [d['Id'] for d in c['data']['Districts'] if hit and d['Holder'] == hit]
+        at = r4.choice(held or places)
+        owner = 'power' if hit in ('Zion', 'GridCorp') else 'company'
+        used = [x['_t'] for x in jobs]
+        W = words.get(kind) or JOB_WORDS[kind]
+        t = r4.choice([w for w in W if w not in used] or W)
+        text = t.format(who=_the(who), hit=hit or 'nobody', owner=("%s's" % _the(hit).replace('The ', 'the ')) if hit else "somebody's")
+        j4 = {'id': 'd%d-4' % day, 'day': day, 'who': who, 'hit': hit, 'kind': kind, 'major': major, 'rank': rk,
+              'pay': PAY_A_RANK * rk, 'at': 'the-riftnet' if kind == 'dive' and 'the-riftnet' in [d['Id'] for d in c['data']['Districts']] else at,
+              'text': text, '_t': t, 'dc': rules.round_dc(rules.DC_BY_SCENE['hard' if major else 'obstacle'], c['level']), 'fourth': True}
+        if kind == 'dive':
+            j4['dive'] = {'seed': '%s|%s' % (c['seed'], j4['id']), 'depth': 'fractured' if major else 'deep', 'owner': owner}
+        jobs.append(j4)
     return jobs
 
 
@@ -293,9 +323,10 @@ def job_bonuses(c, job):
     return [(h['name'], max(skills, key=lambda s: rules.skill_bonus(h, s)), max(rules.skill_bonus(h, s) for s in skills)) for h in c['crew']]
 
 
-def job_odds(c, job, loud=False):
+def job_odds(c, job, loud=False, gate=False):
     """The odds on the button: the chance of Full (clean or works), Half (at a cost) and Fewer (a turn)."""
-    o = rules.round_odds([b for _, _, b in job_bonuses(c, job)], job['dc'] - (2 if loud else 0))
+    dc = job['dc'] - (2 if loud else 0) - (2 if gate else 0)
+    o = rules.round_odds([b for _, _, b in job_bonuses(c, job)], dc)
     return {'Full': round(100 * (o['clean'] + o['works'])), 'Half': round(100 * o['cost']), 'Fewer': round(100 * o['turn'])}
 
 
@@ -502,6 +533,8 @@ def arrive(c):
         out.append(more if isinstance(more, str) else random.Random('more|%s|%s|%d|%d' % (c['seed'], d['Id'], c['day'], c['part'] > NIGHT_FROM)).choice(more))
     if c['flux'][d['Id']] >= 7:
         out.append(L(c, 'FluxLook', fb) or FLUX_LOOK[fb])
+        if has_thimble(c):                                                        # RIFT-18 (SQ4): warm whenever the crew stands in a thin place
+            out.append("In a pocket, the old man's brass thimble is warm.")
     out += ['After what you did: %s' % _after(c, a) for a in c['after'].get(d['Id'], [])]     # a side quest's choice, shown (step 4)
     if d['Holder']:
         out.append('%s hold this district. They are %s toward the crew.' % (_the(d['Holder']), band(c['standing'][d['Holder']]).upper()))
@@ -532,7 +565,7 @@ def shards():
 
 
 def shard_found(c, sid):
-    """One list, c['shards'], of Ids. The line: "A lore shard: <Set>, <Title>." then "(Journal: <Set>, n of 5.)" """
+    """One list, c['shards'], of Ids. The line: "A lore shard: <Set>, <Title>.", its text, then "(Journal: <Set>, n of 5.)" """
     S = shards()
     if sid not in S:                                                  # a prose shard from an old file: say it as it was, keep nothing unknown
         return ['A shard: %s' % sid]
@@ -541,7 +574,136 @@ def shard_found(c, sid):
         lst.append(sid)
     s = S[sid]
     have = sum(1 for x in lst if x in S and S[x]['Set'] == s['Set'])
-    return ['A lore shard: %s, %s.' % (s['Set'], s['Title']), '(Journal: %s, %d of 5.)' % (s['Set'], have)]
+    lines = ['A lore shard: %s, %s.' % (s['Set'], s['Title'])]
+    if s.get('Text'):
+        lines.append(s['Text'])
+    lines.append('(Journal: %s, %d of 5.)' % (s['Set'], have))
+    return lines
+
+
+# ---------------------------------------------------------------------------- the giver's things (RIFT-18, Gandor's table s2)
+YARDS_ID = 'the-blacklight-shipping-yards'
+THING_RULES = {
+    'q41': ('coil', "One use: the holder's mutation die counts one band lower"),
+    'q42': ('side_gate', 'One use: one job in the Blacklight Yards has its check round at DC 2 lower'),
+    'q43': ('wall_name', "One use: at the Melted Circuit, Zen's wall shows a fourth job today"),
+    'q44': ('thimble', 'No rule: warm whenever the crew stands in a thin place'),
+    'q45': ('chair', 'One use: one dive starts with Integrity whole'),
+    'q46': ('loose_page', 'One use: one chase, in the street or a dive, starts one step further ahead'),
+}
+
+
+def has_thing(c, qid):
+    """True when the crew holds the giver's thing from quest qid and has not spent its one use."""
+    if qid == 'q44':
+        return has_thimble(c)
+    return any(t.get('quest') == qid and not t.get('used') for t in c.get('things', []))
+
+
+def has_thimble(c):
+    """SQ4's brass thimble has no rule and is never spent: it warms whenever the crew stands in a thin place."""
+    return any(t.get('quest') == 'q44' for t in c.get('things', []))
+
+
+def use_thing(c, qid):
+    """Spend a one-use giver's thing once. Returns True if it was available and spent."""
+    if qid == 'q44':
+        return has_thimble(c)
+    for t in c.get('things', []):
+        if t.get('quest') == qid and not t.get('used'):
+            t['used'] = True
+            if qid == 'q41':
+                for h in c.get('crew', []):
+                    h.pop('coil', None)
+            c.get('armed_things', []).remove(qid) if qid in c.get('armed_things', []) else None
+            _note(c, 'THING %s used' % qid)
+            return True
+    return False
+
+
+def arm_thing(c, qid):
+    """Mark a one-use thing ready for the next matching action (side gate, chair, loose page)."""
+    if not has_thing(c, qid):
+        return False
+    armed = c.setdefault('armed_things', [])
+    if qid not in armed:
+        armed.append(qid)
+    return True
+
+
+def pop_armed_thing(c, qid):
+    """Consume an armed thing if it is still available."""
+    armed = c.get('armed_things') or []
+    if qid in armed:
+        armed.remove(qid)
+        return use_thing(c, qid)
+    return False
+
+
+def sync_things(c):
+    """Keep c['things'] in step when Ruvim's coil (q41) burned through on a hero's Strain roll."""
+    if any(t.get('quest') == 'q41' and not t.get('used') for t in c.get('things', [])):
+        if not any(h.get('coil') for h in c.get('crew', [])):
+            use_thing(c, 'q41')
+
+
+def give_coil(c, who):
+    """Hand Ruvim's rewound stabilizer coil (q41) to the named crew member before it is spent."""
+    if not has_thing(c, 'q41'):
+        return []
+    target = next((h for h in c['crew'] if h['name'] == who or h['name'].split()[0].lower() == who.lower() or h.get('key') == who.lower()), None)
+    if target is None:
+        return ['Nobody by that name is in the crew.']
+    for h in c['crew']:
+        h.pop('coil', None)
+    target['coil'] = True
+    for t in c.get('things', []):
+        if t.get('quest') == 'q41' and not t.get('used'):
+            t['holder'] = target['name']
+            break
+    _note(c, 'COIL -> %s' % target['name'].split()[0])
+    return ["%s takes Ruvim's stabilizer coil." % target['name']]
+
+
+def street_chase(c, pursuer='the patrol', foe_bonus=None):
+    """RIFT-18 (SQ6, the runner's loose page) & R2 addendum 6: a four-step street chase (starts 2 apart; 4 apart is gone; 0 is caught).
+    Holding the loose page (q46) starts the first street or dive chase one step further ahead (3 apart) and spends the page."""
+    out = []
+    steps = metasphere.CHASE_START
+    used_page = False
+    if has_thing(c, 'q46'):
+        use_thing(c, 'q46')
+        steps = metasphere.CHASE_START + 1
+        used_page = True
+        out.append('The runner\'s loose page: a single road, in pencil, "if they are behind you." You start one step further ahead.')
+    start_steps = steps
+    skills = ('Athletics', 'Acrobatics', 'Stealth')
+    runner = max(c['crew'], key=lambda h: max(rules.skill_bonus(h, s) for s in skills))
+    sk = max(skills, key=lambda s: rules.skill_bonus(runner, s))
+    rb = rules.skill_bonus(runner, sk)
+    fb = (2 + max(1, c['level'] // 2)) if foe_bonus is None else foe_bonus
+    out.append('A chase through %s (%d steps between you; four and you are gone).' % (district(c)['Name'].replace('The ', 'the '), steps))
+    _note(c, 'STREET_CHASE start %d' % steps)
+    rnd = 0
+    while 0 < steps < metasphere.CHASE_FAR and rnd < 20:
+        rnd += 1
+        while True:
+            mine, _ = c['dice'].d20(what='%s %s (street chase)' % (runner['name'], sk))
+            theirs, _ = c['dice'].d20(what='%s (street chase)' % pursuer)
+            out.append('[ROLL] The chase: %s (%s) d20 %d %+d = %d against %s d20 %d %+d = %d.' % (
+                runner['name'], sk, mine, rb, mine + rb, pursuer, theirs, fb, theirs + fb))
+            if mine + rb != theirs + fb:
+                break
+        if mine + rb > theirs + fb:
+            steps += 1
+            out.append('You open a corner on them (%d steps).' % steps if steps < metasphere.CHASE_FAR else 'Four steps clear: they lose you in the cross-alleys.')
+        else:
+            steps -= 1
+            out.append('They close a step (%d between you).' % steps if steps > 0 else 'Cut off at the corner: they are on you.')
+    res = 'away' if steps >= metasphere.CHASE_FAR else 'caught'
+    _note(c, 'STREET_CHASE %s r%d' % (res, rnd))
+    c['log'] += out
+    return {'result': res, 'start_steps': start_steps, 'steps': steps, 'rounds': rnd, 'loose_page_used': used_page, 'lines': out}
 
 
 def remember_line(mine, q, ch):
@@ -577,11 +739,19 @@ def options(c):
         j = c['job']
         if j['kind'] == 'dive':
             o.append({'cmd': 'job dive', 'label': 'Go under: the dive (%s, %s)' % (j['dive']['depth'], j['dive']['owner']), 'pct': None})
+            if has_thing(c, 'q45'):
+                o.append({'cmd': 'job dive chair', 'label': "  ...from Yusra's best chair (one use: start with Integrity whole)", 'pct': None})
         else:
             q, l = job_odds(c, j), job_odds(c, j, loud=True)
             o.append({'cmd': 'job quiet', 'label': 'Do it quietly (check round, DC %d)' % j['dc'], 'pct': q['Full'], 'odds': q})
+            if j['at'] == YARDS_ID and has_thing(c, 'q42'):
+                qg = job_odds(c, j, gate=True)
+                o.append({'cmd': 'job quiet gate', 'label': "  ...by Marisol's side gate (one use: check round, DC %d)" % (j['dc'] - 2), 'pct': qg['Full'], 'odds': qg})
             if j['hit']:
                 o.append({'cmd': 'job loud', 'label': 'Go loud (DC %d; %s will know: -2)' % (j['dc'] - 2, _the(j['hit']).replace('The ', 'the ')), 'pct': l['Full'], 'odds': l})
+                if j['at'] == YARDS_ID and has_thing(c, 'q42'):
+                    lg = job_odds(c, j, loud=True, gate=True)
+                    o.append({'cmd': 'job loud gate', 'label': "  ...loud, by Marisol's side gate (one use: DC %d; %s will know: -2)" % (j['dc'] - 4, _the(j['hit']).replace('The ', 'the ')), 'pct': lg['Full'], 'odds': lg})
         o.append({'cmd': 'job drop', 'label': 'Hand the job back', 'pct': None})
         return o
     o += needs.options(c)                                                        # RIFT-15: act 1's three needs (each takes the day)
@@ -591,6 +761,8 @@ def options(c):
         o.append({'cmd': 'talk %s' % p['Id'], 'label': 'Talk to %s, %s' % (p['Name'], p['What']), 'pct': None})
     if c['at'] == c['data']['Fixer']['At']:
         o.append({'cmd': 'fixer', 'label': 'The back booth: %s' % c['data']['Fixer']['Called'], 'pct': None})
+        if has_thing(c, 'q43') and c.get('fourth_job_day') != c['day'] and c['day'] not in c['story_days']:
+            o.append({'cmd': 'thing q43', 'label': 'Say the thirteenth name to %s (one use: a fourth job on the wall today)' % c['data']['Fixer']['Called'], 'pct': None})
     if True:
         if not any(x.startswith('d%d-' % c['day']) for x in c['jobs_done']):      # a board job takes the day: one a day
             for j in board(c):
@@ -599,7 +771,15 @@ def options(c):
     if c['part'] + QUEST_PARTS - 1 <= PARTS_A_DAY:
         for q in quests_here(c):
             if q['Id'] not in c['heard']:
-                o.append({'cmd': 'hear %s' % q['Id'], 'label': 'Trouble here: %s. Hear it out' % q['Title'], 'pct': None})
+                if q.get('Skills'):
+                    od = quest_odds(c, q)
+                    o.append({'cmd': 'hear %s' % q['Id'], 'label': 'Trouble here: %s. Hear it out (check round, DC %d)' % (q['Title'], SQ_DC), 'pct': od['Full'], 'odds': od})
+                    hp = quest_help_pair(c, q)
+                    if hp:
+                        od_h = quest_odds(c, q, help_=True)
+                        o.append({'cmd': 'hear %s help' % q['Id'], 'label': '  ...with Help: %s backs %s (advantage, check round, DC %d)' % (hp[2][0], hp[3][0], SQ_DC), 'pct': od_h['Full'], 'odds': od_h})
+                else:
+                    o.append({'cmd': 'hear %s' % q['Id'], 'label': 'Trouble here: %s. Hear it out' % q['Title'], 'pct': None})
                 continue
             band = c.get('sq_band', {}).get(q['Id'], 'FULL')
             for i, ch in enumerate(q['Choices']):
@@ -613,17 +793,86 @@ def options(c):
     return o
 
 
-def _look(c, q, out):
+def quest_bonuses(c, q):
+    """Each hero's best of the side quest's five skills."""
+    skills = q['Skills']
+    return [(h['name'], max(skills, key=lambda s: rules.skill_bonus(h, s)), max(rules.skill_bonus(h, s) for s in skills)) for h in c['crew']]
+
+
+def quest_help_pair(c, q):
+    """RIFT-18 (Gandor 17:12): one Help in a side quest's check round — the lowest roller backs the sharpest."""
+    bs = quest_bonuses(c, q)
+    if len(bs) < 2:
+        return None
+    lo_i = min(range(len(bs)), key=lambda i: bs[i][2])
+    hi_i = max([i for i in range(len(bs)) if i != lo_i], key=lambda i: bs[i][2])
+    return lo_i, hi_i, bs[lo_i], bs[hi_i]
+
+
+def quest_odds(c, q, help_=False):
+    """Exact Full / Half / Fewer odds for a side quest's DC 14 check round (with or without one Help)."""
+    bs = quest_bonuses(c, q)
+    if not help_ or len(bs) < 2:
+        o = rules.round_odds([b for _, _, b in bs], SQ_DC)
+        return {'Full': round(100 * (o['clean'] + o['works'])), 'Half': round(100 * o['cost']), 'Fewer': round(100 * o['turn'])}
+    lo_i, hi_i, _, _ = quest_help_pair(c, q)
+    dist = {0: Fraction(1)}
+    for i, (_, _, b) in enumerate(bs):
+        if i == lo_i:
+            continue
+        nd = {}
+        if i == hi_i:
+            for r1 in range(1, 21):
+                for r2 in range(1, 21):
+                    r = max(r1, r2)
+                    ok = r + b >= SQ_DC
+                    s = ((2 if r == 20 else 1) + 1) if ok else 0
+                    for k, p in dist.items():
+                        nd[k + s] = nd.get(k + s, 0) + p / 400
+        else:
+            for r in range(1, 21):
+                ok = r + b >= SQ_DC
+                s = (2 if r == 20 else 1) if ok else 0
+                for k, p in dist.items():
+                    nd[k + s] = nd.get(k + s, 0) + p / 20
+        dist = nd
+    out = {k: Fraction(0) for k in rules.OUTCOMES}
+    for k, p in dist.items():
+        out[rules.outcome_of(k, len(bs))] += p
+    return {'Full': round(100 * float(out['clean'] + out['works'])), 'Half': round(100 * float(out['cost'])), 'Fewer': round(100 * float(out['turn']))}
+
+
+def _look(c, q, out, help_=False):
     """RIFT-18 (Gandor 17:12): the side quest's check round, on hearing it out (no Part of its own: the choice pays the one Part).
     It never decides the choice: it decides what the crew SEES of each way, and what looking costs."""
     out += q.get('Scene', [])
     out.append(q.get('Goal', ''))
     res = []
-    for h in c['crew']:
-        sk = max(q['Skills'], key=lambda s: rules.skill_bonus(h, s))
-        r = rules.check(c['dice'], rules.skill_bonus(h, sk), SQ_DC, who=h['name'], skill=sk)
-        res.append(r)
-        out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d. %s' % (h['name'], sk, r['d20'], r['bonus'], r['total'], SQ_DC, 'SUCCESS' if r['ok'] else 'FAILED'))
+    hp = quest_help_pair(c, q) if help_ else None
+    if hp:
+        lo_i, hi_i, lo_b, hi_b = hp
+        out.append('%s helps %s.' % (lo_b[0], hi_b[0]))
+        res_by_i = {}
+        for i, h in enumerate(c['crew']):
+            if i == lo_i:
+                continue
+            sk = max(q['Skills'], key=lambda s: rules.skill_bonus(h, s))
+            adv = i == hi_i
+            r = rules.check(c['dice'], rules.skill_bonus(h, sk), SQ_DC, adv=adv, who=h['name'], skill=sk)
+            res_by_i[i] = r
+            adv_txt = (' (advantage: %d and %d)' % (r['rolls'][0], r['rolls'][1])) if adv and len(r['rolls']) == 2 else ''
+            out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d%s. %s' % (h['name'], sk, r['d20'], r['bonus'], r['total'], SQ_DC, adv_txt, 'SUCCESS' if r['ok'] else 'FAILED'))
+            if adv:
+                out.append("  %s steadies %s's hand. It is enough." % (lo_b[0], h['name']) if r['ok'] else '  Two pairs of eyes, and both missed it.')
+                res_by_i[lo_i] = {'who': lo_b[0], 'skill': 'Help', 'd20': r['d20'], 'bonus': lo_b[2], 'total': r['total'], 'dc': SQ_DC,
+                                  'ok': r['ok'], 'successes': 1 if r['ok'] else 0}
+        res = [res_by_i[i] for i in range(len(c['crew']))]
+    else:
+        for h in c['crew']:
+            sk = max(q['Skills'], key=lambda s: rules.skill_bonus(h, s))
+            r = rules.check(c['dice'], rules.skill_bonus(h, sk), SQ_DC, who=h['name'], skill=sk)
+            res.append(r)
+            out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d. %s' % (h['name'], sk, r['d20'], r['bonus'], r['total'], SQ_DC, 'SUCCESS' if r['ok'] else 'FAILED'))
     o_ = rules.outcome_of(sum(r['successes'] for r in res), len(res))
     band = {'clean': 'FULL', 'works': 'FULL', 'cost': 'HALF', 'turn': 'FEWER'}[o_]
     missed = [r['who'] for r in res if not r['ok']]
@@ -640,7 +889,7 @@ def _look(c, q, out):
         out.append('(Every one of you spends a hit die, and %s will be twice as rough tonight. You will see only the ways themselves.)' % district(c, q['At'])['Name'].replace('The ', 'the '))
     else:
         out.append('(You will see what each way costs and what it leaves behind.)')
-    _note(c, 'LOOK %s %s' % (q['Number'], band))
+    _note(c, 'LOOK %s %s%s' % (q['Number'], band, ' help' if hp else ''))
 
 
 SQ_DC = 14                              # RIFT-18 (Gandor 17:12): a side quest's check round, DC 14, the quest's five skills
@@ -683,6 +932,7 @@ def rest(c):
     for h in c['crew']:
         hd = h.get('hd', 0)
         rules.long_rest(h)
+        h.pop('integrity', None)
         h['hd'] = hd if keep else min(h['level'], hd + max(1, h['level'] // 2))
 
 
@@ -749,6 +999,16 @@ def act(c, cmd, result=None):
         return []
     if cmd == 'need KEY-1 A':                                         # RIFT-26: the old single KEY-1 A (bots, old picks): pay if you can, else owe
         cmd = 'need KEY-1 A1' if 'need KEY-1 A1' in [o['cmd'] for o in options(c)] else 'need KEY-1 A2'
+    if isinstance(cmd, str) and cmd.startswith('thing q41 ') and has_thing(c, 'q41'):
+        out = give_coil(c, cmd[len('thing q41 '):].strip())
+        c['log'] += out
+        return out
+    if isinstance(cmd, str) and cmd in ('thing q42', 'thing q45') and has_thing(c, cmd.split()[1]):
+        qid = cmd.split()[1]
+        arm_thing(c, qid)
+        msg = "Marisol's side gate is ready for your next Blacklight Yards job." if qid == 'q42' else "Yusra's best chair is ready for your next dive."
+        c['log'].append(msg)
+        return [msg]
     if cmd is None or cmd not in [o['cmd'] for o in options(c)]:
         c['log'].append('You cannot do that here.')
         return ['You cannot do that here.']
@@ -795,6 +1055,14 @@ def act(c, cmd, result=None):
         today = [j for j in board(c) if j['id'] not in c['jobs_done']]
         out += ['    on the wall, %d cr%s: %s%s%s' % (j['pay'], (' (major: %d on a Full)' % int(j['pay'] * MAJOR_BONUS)) if j['major'] else '', j['text'],
                                                     '' if c['at'] in posted(c, j) else ' Ask for it at %s.' % _or([district(c, x)['Name'].replace('The ', 'the ') for x in posted(c, j)]), '' if hires(c, j) else '   [%s will not hire you]' % _the(j['who']).replace('The ', 'the ')) for j in today] or ['  The wall is bare today.']
+    elif cmd == 'thing q43':
+        use_thing(c, 'q43')
+        c['fourth_job_day'] = c['day']
+        f = D['Fixer']
+        out.append('You say the name Eszter did not sign for. %s looks at you once, reaches under the bar, and pins a fourth card to the far wall.' % f['Called'])
+        j4 = next((j for j in board(c) if j.get('fourth')), None)
+        if j4:
+            out.append('    on the far wall, %d cr%s: %s' % (j4['pay'], (' (major: %d on a Full)' % int(j4['pay'] * MAJOR_BONUS)) if j4['major'] else '', j4['text']))
     elif cmd.startswith('take '):
         c['job'] = dict(next(j for j in board(c) if j['id'] == cmd[5:]), given_at=c['at'])
         out.append('You take it. %s' % c['job']['text'])
@@ -803,9 +1071,15 @@ def act(c, cmd, result=None):
         _note(c, 'DROP %s' % c['job']['id'])
         c['job'] = None
         out.append(L(c, 'HandBack') or 'You hand it back. Zen does not look up.')
-    elif cmd in ('job quiet', 'job loud'):
-        j, loud = c['job'], cmd == 'job loud'
-        r = rules.check_round(c['dice'], job_bonuses(c, j), j['dc'] - (2 if loud else 0))
+    elif cmd in ('job quiet', 'job loud', 'job quiet gate', 'job loud gate'):
+        j, loud = c['job'], 'loud' in cmd
+        gate = cmd.endswith(' gate') or (j['at'] == YARDS_ID and pop_armed_thing(c, 'q42'))
+        if cmd.endswith(' gate'):
+            use_thing(c, 'q42')
+        dc = j['dc'] - (2 if loud else 0) - (2 if gate else 0)
+        if gate:
+            out.append("Marisol left the customs shed's side gate on the latch. You start already inside (DC %d)." % dc)
+        r = rules.check_round(c['dice'], job_bonuses(c, j), dc)
         for x in r['checks']:
             out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d. %s' % (x['who'], x['skill'], x['d20'], x['bonus'], x['total'], x['dc'], 'SUCCESS' if x['ok'] else 'FAILED'))
         res = {'clean': 'Full', 'works': 'Full', 'cost': 'Half', 'turn': 'Fewer'}[r['outcome']]
@@ -816,10 +1090,24 @@ def act(c, cmd, result=None):
         _home(c, j)
         c['job'] = None
         _spend(c, PARTS_A_DAY, out)                                        # a board job takes the day
-    elif cmd == 'job dive':
+    elif cmd in ('job dive', 'job dive chair'):
         j = c['job']
+        use_chair = (cmd == 'job dive chair') or pop_armed_thing(c, 'q45')
+        if cmd == 'job dive chair':
+            use_thing(c, 'q45')
+        elif not use_chair and result is None and has_thing(c, 'q45') and any(
+                h.get('integrity') is not None and h['integrity'] < rules.integrity_max(h['hp_max'], rules.prof(h['level']), h.get('net_native', False))
+                for h in c['crew']):
+            use_chair = use_thing(c, 'q45')
+        if use_chair:
+            out.append("Half an hour on Yusra's best chair first: every diver goes under with Integrity whole.")
         if result is None:
-            dv = metasphere.bot(metasphere.start(metasphere.generate(j['dive']['seed'], j['dive']['depth'], j['dive']['owner']), c['crew'], seed=j['dive']['seed']), 'careful')
+            dv = metasphere.bot(metasphere.start(metasphere.generate(j['dive']['seed'], j['dive']['depth'], j['dive']['owner']), c['crew'], seed=j['dive']['seed'],
+                                                 chair=use_chair, loose_page=has_thing(c, 'q46'), thimble=has_thimble(c)), 'careful')
+            if dv.get('loose_page_used'):
+                use_thing(c, 'q46')
+                out.append('The runner\'s loose page: a single road, in pencil, "if they are behind you." You start one step further ahead.')
+            sync_things(c)
             result, seen = dive_result(dv)
             out.append('The dive: %s.' % dv['over'])
         else:
@@ -833,12 +1121,14 @@ def act(c, cmd, result=None):
         c['job'] = None
         _spend(c, PARTS_A_DAY, out)
     elif cmd.startswith('hear '):
-        q = next(x for x in D['Quests'] if x['Id'] == cmd[5:])
+        parts_cmd = cmd.split()
+        qid, help_ = parts_cmd[1], (len(parts_cmd) > 2 and parts_cmd[2] == 'help')
+        q = next(x for x in D['Quests'] if x['Id'] == qid)
         c['heard'].append(q['Id'])
         out.append('%s.' % q['Title'].upper() if q.get('Scene') else '%s. %s' % (q['Title'].upper(), q['Trouble']))   # Shakespeare 19:33 (1): the Scene says it
         _note(c, 'HEARD %s' % q['Number'])
         if q.get('Skills'):
-            _look(c, q, out)
+            _look(c, q, out, help_=help_)
     elif cmd.startswith('quest '):
         _, qid, n = cmd.split()
         q = next(x for x in D['Quests'] if x['Id'] == qid)
@@ -860,13 +1150,26 @@ def act(c, cmd, result=None):
             c['credits'] += QUEST_PAY * c['act']
             out.append('For the trouble: %d credits.' % (QUEST_PAY * c['act']))
         thing = ch.get('Thing') or q.get('Thing')                          # the giver's thing (Shakespeare names each; until then it has no name)
-        c['things'].append({'quest': q['Id'], 'name': thing or 'something of %s' % q['Title'], 'sells': THING_SELLS})
+        t_id, t_rule = THING_RULES.get(q['Id'], (q['Id'], ''))
+        entry = {'quest': q['Id'], 'id': t_id, 'name': thing or 'something of %s' % q['Title'], 'sells': THING_SELLS, 'used': False}
+        if q['Id'] == 'q41' and c['crew']:
+            for h in c['crew']:
+                h.pop('coil', None)
+            holder = max(c['crew'], key=lambda h: h.get('strain', 0))
+            holder['coil'] = True
+            entry['holder'] = holder['name']
+        c['things'].append(entry)
         if thing:
             out.append('For the trouble: %s.' % thing.rstrip('.'))
+            if q['Id'] == 'q41' and entry.get('holder'):
+                out.append("(%s holds it. %s.)" % (entry['holder'], t_rule))
+            elif t_rule:
+                out.append('(%s.)' % t_rule)
         if ch['Strain']:
             for h in c['crew']:
                 for x in rules.add_strain(h, c['dice'], 1, why=q['Title']):
-                    out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s' % (h['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.'))
+                    out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s%s' % (h['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.', rules.coil_note(x)))
+            sync_things(c)
         said = D.get('Lines', {}).get('Remember', {})
         for p in D['People']:                                              # the people who would see it keep hold of it (Shakespeare's lines, by quest and choice)
             mine = said.get(p['Id'], {})

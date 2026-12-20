@@ -196,7 +196,19 @@ def _ZION_1(c, way, out, result=None):
     out.append(P['Dive']['SentryTalk'])
     if result is None:
         seed = '%s|ZION-1|%d' % (c['seed'], c['day'])
-        dv = metasphere.bot(metasphere.start(metasphere.generate(seed, 'deep', 'company', sentries=ZION_SENTRIES), c['crew'], seed=seed), 'careful')
+        use_chair = city.pop_armed_thing(c, 'q45')
+        if not use_chair and city.has_thing(c, 'q45') and any(
+                h.get('integrity') is not None and h['integrity'] < rules.integrity_max(h['hp_max'], rules.prof(h['level']), h.get('net_native', False))
+                for h in c['crew']):
+            use_chair = city.use_thing(c, 'q45')
+        dv = metasphere.bot(metasphere.start(metasphere.generate(seed, 'deep', 'company', sentries=ZION_SENTRIES), c['crew'], seed=seed,
+                                             chair=use_chair, loose_page=city.has_thing(c, 'q46'), thimble=city.has_thimble(c)), 'careful')
+        if use_chair:
+            out.append("Half an hour on Yusra's best chair first: every diver goes under with Integrity whole.")
+        if dv.get('loose_page_used'):
+            city.use_thing(c, 'q46')
+            out.append('The runner\'s loose page: a single road, in pencil, "if they are behind you." You start one step further ahead.')
+        city.sync_things(c)
         result, _ = city.dive_result(dv)
         for l in P['Dive']['NodeLooks']:
             out.append(l)
@@ -304,7 +316,10 @@ def first_mark(c, out, spend_bp=True):
 def _GUARD_1(c, way, out):
     city = _city()
     P = W()['GUARD-1']
+    if city.has_thimble(c):
+        out.append("In a pocket, the old man's brass thimble is warm.")
     r = first_mark(c, out)
+    city.sync_things(c)
     out.append('THE FIRST MARK: %s after %d rounds%s; %s.' % ('HELD, the count said to Six,' if r['result'] == 'held' else 'LOST', r['rounds'],   # Gandor R16 BAD 2
                                                         ', the count went back once' if r['back'] else '', ('%d of you went down' % r['downs']) if r['downs'] else 'nobody went down'))
     if r['result'] == 'lost':                                           # R16 s3: the ward fails; the window stays; ask again after two days
