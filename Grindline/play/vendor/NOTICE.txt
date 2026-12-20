@@ -1,0 +1,2 @@
+three.js 0.187.0 (MIT, see LICENSE-three.txt) and Pyodide 314.0.8 (MPL-2.0, https://github.com/pyodide/pyodide),
+copied unchanged from npm by Grindline/web/build.sh.

@@ -1,0 +1,657 @@
+// GRINDLINE in the browser (2026-12-20): the 3D board, the table and the question, drawn with three.js.
+// The rules are the game's own (grindline_play.py), run by engine-worker.js; this file only draws and asks.
+import * as THREE from "three";
+import { OrbitControls } from "./vendor/OrbitControls.js";
+
+const BUILD = "0.7.8-1797761117";
+const SAVE_KEY = "grindline:season:v1";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ------------------------------------------------------------------ colours (from the PC game, grindline3d.py)
+const DCOL = { Southside: [217, 107, 39], Northgate: [59, 110, 140], Midtown: [122, 139, 153], Harborline: [212, 160, 36] };
+const DCOL_HI = { Southside: [242, 159, 88], Northgate: [108, 166, 200], Midtown: [184, 199, 212], Harborline: [245, 203, 92] };
+const SEAT_COL = { "You": [56, 189, 248], "Tanner Vance": [244, 63, 94], "Sloane Mercer": [168, 85, 247], "Devon Cho": [16, 185, 129] };
+const EXTRA_COL = [[56, 189, 248], [250, 204, 21], [236, 72, 153], [34, 197, 94]];
+const SHOP_SPACES = new Set([4, 6, 23, 27]);
+const rgb = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+const col3 = (c) => new THREE.Color(c[0] / 255, c[1] / 255, c[2] / 255);
+const METERS = [["bankroll", "Bankroll", "#16a34a"], ["clout", "Clout", "#e0662a"], ["credentials", "Credentials", "#2563eb"], ["joy", "Joy", "#db2777"]];
+
+// ------------------------------------------------------------------ engine (Web Worker)
+const worker = new Worker(new URL("./engine-worker.js?v=" + BUILD, import.meta.url), { type: "module" });
+let ready = false, reqId = 0;
+const pending = new Map();
+worker.onmessage = (ev) => {
+  const m = ev.data;
+  if (m.type === "progress") { $("progBar").style.width = m.pct + "%"; $("progTxt").textContent = m.text; }
+  else if (m.type === "ready") { ready = true; $("progBar").style.width = "100%"; showTitle(); }
+  else if (m.type === "fatal") { $("loading").classList.add("hidden"); $("fatal").classList.remove("hidden"); $("fatalTxt").textContent = m.text; }
+  else if (m.type === "snap") { const p = pending.get(m.id); pending.delete(m.id); if (p) p(m); }
+};
+function engine(argv, answers) {
+  return new Promise((res) => { const id = ++reqId; pending.set(id, res); worker.postMessage({ type: "play", id, argv, answers }); });
+}
+
+// ------------------------------------------------------------------ data the page reads itself
+let TOKENS = null, LOTS = null, MODES = null, XPS = null;
+async function loadJSON(f) { const r = await fetch("game/" + f + "?v=" + BUILD); return r.ok ? r.json() : null; }
+
+// ------------------------------------------------------------------ three.js scene
+const canvas = $("scene");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xf6ecd9, 60, 120);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
+const HOME_POS = new THREE.Vector3(0, 27, 25), HOME_TGT = new THREE.Vector3(0, 0, 0.5);
+camera.position.copy(HOME_POS);
+const controls = new OrbitControls(camera, canvas);
+controls.target.copy(HOME_TGT);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.44;
+controls.minDistance = 6; controls.maxDistance = 60;
+controls.screenSpacePanning = false;
+
+scene.add(new THREE.HemisphereLight(0xfff6e5, 0xb7a58a, 1.15));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(-14, 26, 12);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 18, bottom: -18, near: 1, far: 70 });
+sun.shadow.bias = -0.0006;
+scene.add(sun);
+
+// engine coordinates are (x, y, z) with z to the north; three.js looks the other way, so z flips
+const P = (x, y, z) => new THREE.Vector3(x, y, -z);
+const MAT_W = 43.0, MAT_H = 27.75;
+const town = new THREE.Group();
+scene.add(town);
+
+function addTable() {
+  const base = new THREE.Mesh(new THREE.BoxGeometry(MAT_W + 1.4, 0.5, MAT_H + 1.3), new THREE.MeshStandardMaterial({ color: 0x3a2a1e, roughness: 0.8 }));
+  base.position.y = -0.27; base.receiveShadow = true; town.add(base);
+  const tex = new THREE.TextureLoader().load("art/board_mat_v03.jpg?v=" + BUILD);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const mat = new THREE.Mesh(new THREE.PlaneGeometry(MAT_W, MAT_H), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 }));
+  mat.rotation.x = -Math.PI / 2; mat.receiveShadow = true; town.add(mat);
+}
+
+// facades: one painted window texture per district
+function facade(dist, tall) {
+  const c = document.createElement("canvas"); c.width = 128; c.height = 128;
+  const g = c.getContext("2d");
+  const base = DCOL_HI[dist] || [220, 210, 190], dark = DCOL[dist] || [120, 110, 100];
+  g.fillStyle = rgb(base); g.fillRect(0, 0, 128, 128);
+  g.fillStyle = "rgba(255,255,255,.18)"; g.fillRect(0, 0, 128, 6);
+  const rows = tall ? 6 : 3, cols = tall ? 4 : 3;
+  for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+    const w = 128 / cols, h = 128 / rows;
+    g.fillStyle = (r + k) % 5 === 0 ? "#fff4c2" : "#dff1fb";
+    g.fillRect(k * w + w * 0.22, r * h + h * 0.22, w * 0.56, h * 0.56);
+    g.strokeStyle = rgb(dark); g.lineWidth = 3; g.strokeRect(k * w + w * 0.22, r * h + h * 0.22, w * 0.56, h * 0.56);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const FACADES = {};
+function facadeMat(dist, tall) {
+  const k = dist + (tall ? "T" : "");
+  if (!FACADES[k]) FACADES[k] = new THREE.MeshStandardMaterial({ map: facade(dist, tall), roughness: 0.75 });
+  return FACADES[k];
+}
+const ROOFS = {};
+function roofMat(dist) {
+  if (!ROOFS[dist]) ROOFS[dist] = new THREE.MeshStandardMaterial({ color: col3(DCOL[dist] || [120, 100, 90]).multiplyScalar(0.8), roughness: 0.6 });
+  return ROOFS[dist];
+}
+function hash(n) { let x = Math.sin(n * 127.1 + 31.7) * 43758.5453; return x - Math.floor(x); }
+
+function building(idx, dist, shop) {
+  const g = new THREE.Group();
+  const h0 = hash(idx);
+  let body, roof;
+  if (dist === "Midtown") {
+    const h = 1.8 + h0 * 1.6;
+    body = new THREE.Mesh(new THREE.BoxGeometry(1.05, h, 1.0), facadeMat(dist, true)); body.position.y = h / 2;
+    roof = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.12, 1.1), roofMat(dist)); roof.position.y = h + 0.06;
+    g.add(body, roof);
+    const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.6), roofMat(dist)); ant.position.y = h + 0.4; g.add(ant);
+  } else if (dist === "Northgate") {
+    const h = 0.9 + h0 * 0.4;
+    body = new THREE.Mesh(new THREE.BoxGeometry(1.3, h, 1.0), facadeMat(dist, false)); body.position.y = h / 2;
+    const tri = new THREE.Shape([new THREE.Vector2(-0.75, 0), new THREE.Vector2(0.75, 0), new THREE.Vector2(0, 0.62)]);
+    roof = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: 1.12, bevelEnabled: false }), roofMat(dist));
+    roof.position.set(0, h, -0.56); g.add(body, roof);
+  } else if (dist === "Harborline") {
+    const h = 0.8 + h0 * 0.5;
+    body = new THREE.Mesh(new THREE.BoxGeometry(1.45, h, 1.05), facadeMat(dist, false)); body.position.y = h / 2;
+    g.add(body);
+    for (let k = 0; k < 3; k++) {
+      const tri = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(0.48, 0), new THREE.Vector2(0, 0.34)]);
+      const s = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: 1.05, bevelEnabled: false }), roofMat(dist));
+      s.position.set(-0.72 + k * 0.48, h, -0.525); g.add(s);
+    }
+  } else {
+    const h = 1.05 + h0 * 0.5;
+    body = new THREE.Mesh(new THREE.BoxGeometry(1.25, h, 1.0), facadeMat(dist || "Southside", false)); body.position.y = h / 2;
+    roof = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.14, 1.1), roofMat(dist || "Southside")); roof.position.y = h + 0.07;
+    g.add(body, roof);
+  }
+  // a door on the street side (local -z is the front)
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.42, 0.04), new THREE.MeshStandardMaterial({ color: 0x5b3a22 }));
+  door.position.set(0, 0.21, -0.52); g.add(door);
+  if (shop) {
+    const aw = document.createElement("canvas"); aw.width = 64; aw.height = 16;
+    const ag = aw.getContext("2d");
+    for (let k = 0; k < 8; k++) { ag.fillStyle = k % 2 ? "#ffffff" : "#e0662a"; ag.fillRect(k * 8, 0, 8, 16); }
+    const at = new THREE.CanvasTexture(aw); at.colorSpace = THREE.SRGBColorSpace;
+    const awn = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.06, 0.38), new THREE.MeshStandardMaterial({ map: at }));
+    awn.position.set(0, 0.62, -0.68); awn.rotation.x = -0.35; g.add(awn);
+  }
+  g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return g;
+}
+
+// squares: invisible pick discs (the mat already paints the squares) and a ring that marks where things are
+const SQ = {};           // idx -> {pos: Vector3, name, district}
+const pickables = [];
+const ringGeo = new THREE.RingGeometry(0.5, 0.66, 40);
+function addSquares() {
+  for (const s of TOKENS.lazy8_track.spaces) {
+    const p = P(s.x, 0.02, s.z);
+    SQ[s.idx] = { pos: p, name: s.name, short: s.short || s.name, district: s.district, kind: s.kind };
+    const d = new THREE.Mesh(new THREE.CircleGeometry(0.62, 24), new THREE.MeshBasicMaterial({ visible: false }));
+    d.rotation.x = -Math.PI / 2; d.position.copy(p); d.userData.idx = s.idx; town.add(d); pickables.push(d);
+  }
+}
+function addBuildings() {
+  const lots = (LOTS && LOTS.lots) || {};
+  for (const [k, lot] of Object.entries(lots)) {
+    const idx = +k, sq = SQ[idx];
+    if (!sq) continue;
+    const b = building(idx, sq.district, SHOP_SPACES.has(idx));
+    const [x, y, z] = lot.xyz;
+    b.position.copy(P(x, 0, z));
+    b.rotation.y = -((lot.yaw || 0) * Math.PI / 180) + Math.PI;
+    b.scale.setScalar(0.85 * (lot.scale || 1));
+    town.add(b);
+  }
+}
+
+// pieces
+const pieces = {};      // seat name -> {group, pos, colour, anim}
+function label(text, colour) {
+  const c = document.createElement("canvas"); const g = c.getContext("2d");
+  g.font = "bold 40px Trebuchet MS, sans-serif";
+  const w = Math.ceil(g.measureText(text).width) + 36; c.width = w; c.height = 64;
+  g.font = "bold 40px Trebuchet MS, sans-serif";
+  g.fillStyle = "rgba(255,250,240,.95)"; g.strokeStyle = rgb(colour); g.lineWidth = 6;
+  const r = 26; g.beginPath(); g.roundRect(3, 3, w - 6, 58, r); g.fill(); g.stroke();
+  g.fillStyle = "#1c1917"; g.textBaseline = "middle"; g.fillText(text, 18, 34);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false }));
+  sp.scale.set(w / 64 * 0.42, 0.42, 1); sp.renderOrder = 10;
+  return sp;
+}
+function makePiece(name, colour, hat) {
+  const g = new THREE.Group();
+  const m = new THREE.MeshStandardMaterial({ color: col3(colour), roughness: 0.35, metalness: 0.05 });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 0.1, 28), m); base.position.y = 0.05;
+  const body = new THREE.Mesh(new THREE.LatheGeometry([0.0, 0.2, 0.17, 0.11, 0.08, 0].map((r, i) => new THREE.Vector2(r || 0.001, [0, 0, 0.18, 0.4, 0.52, 0.56][i])), 24), m);
+  body.position.y = 0.1;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 16), m); head.position.y = 0.8;
+  g.add(base, body, head);
+  if (hat) {
+    const hm = new THREE.MeshStandardMaterial({ color: 0x1f1630 });
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.03, 24), hm); brim.position.y = 0.92;
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.14, 0.24, 24), hm); top.position.y = 1.05;
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.142, 0.142, 0.05, 24), new THREE.MeshStandardMaterial({ color: 0xf5cb5c, metalness: 0.6, roughness: 0.3 }));
+    band.position.y = 0.96; g.add(brim, top, band);
+  }
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  g.scale.setScalar(1.55);
+  const lb = label(name, colour); lb.position.y = hat ? 1.45 : 1.25; g.add(lb);
+  g.userData.label = lb;
+  return g;
+}
+const youRing = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85, side: THREE.DoubleSide }));
+youRing.rotation.x = -Math.PI / 2; youRing.visible = false; youRing.scale.setScalar(1.3); scene.add(youRing);
+
+function seatColour(name, i) {
+  return SEAT_COL[name] || EXTRA_COL[i % EXTRA_COL.length];
+}
+function slot(idx, k, n) {
+  const sq = SQ[idx]; if (!sq) return new THREE.Vector3();
+  if (n <= 1) return sq.pos.clone();
+  const a = (k / n) * Math.PI * 2 + 0.6;
+  return sq.pos.clone().add(new THREE.Vector3(Math.cos(a) * 0.45, 0, Math.sin(a) * 0.45));
+}
+
+let ORDER = [];
+function pathBetween(a, b) {
+  if (a === b || !ORDER.length) return [b];
+  const ia = ORDER.indexOf(a), ib = ORDER.indexOf(b);
+  if (ia < 0 || ib < 0) return [b];
+  const steps = (ib - ia + ORDER.length) % ORDER.length;
+  if (steps === 0 || steps > 12) return [b];          // a shortcut, a bump back or a jump: glide straight there
+  const out = []; for (let s = 1; s <= steps; s++) out.push(ORDER[(ia + s) % ORDER.length]); return out;
+}
+
+function placePieces(table) {
+  const who = [];
+  (table.seats || []).forEach((s, i) => who.push({ name: s.name, short: s.short_name || s.name, pos: s.pos, colour: seatColour(s.name, i), me: s.name === table.me || s.human }));
+  if (table.barnaby) who.push({ name: table.barnaby.name, short: table.barnaby.name, pos: table.barnaby.pos, colour: [120, 70, 150], hat: true });
+  const at = {};
+  who.forEach((w) => { (at[w.pos] = at[w.pos] || []).push(w.name); });
+  for (const w of who) {
+    let pc = pieces[w.name];
+    if (!pc) {
+      pc = pieces[w.name] = { group: makePiece(w.short === "You" ? "You" : w.short.split(" ")[0], w.colour, w.hat), sq: w.pos, queue: [], t: 0 };
+      pc.group.position.copy(slot(w.pos, at[w.pos].indexOf(w.name), at[w.pos].length));
+      scene.add(pc.group);
+    }
+    const target = slot(w.pos, at[w.pos].indexOf(w.name), at[w.pos].length);
+    if (pc.sq !== w.pos) {
+      const path = pathBetween(pc.sq, w.pos).map((q) => (q === w.pos ? target : SQ[q] ? SQ[q].pos.clone() : target));
+      pc.queue.push(...path); pc.sq = w.pos;
+    } else if (!pc.queue.length) {
+      pc.queue.push(target);
+    }
+    pc.me = w.me;
+  }
+}
+function stepPieces(dt) {
+  for (const pc of Object.values(pieces)) {
+    if (!pc.queue.length) { pc.group.position.y = 0; continue; }
+    if (!pc.from) { pc.from = pc.group.position.clone(); pc.t = 0; }
+    const to = pc.queue[0];
+    const dist = pc.from.distanceTo(to);
+    const dur = Math.min(0.9, 0.16 + dist * 0.05);
+    pc.t += dt / dur;
+    const t = Math.min(1, pc.t);
+    const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    pc.group.position.lerpVectors(pc.from, to, e);
+    pc.group.position.y = Math.sin(t * Math.PI) * Math.min(0.9, 0.25 + dist * 0.06);
+    if (dist > 0.01) pc.group.rotation.y = Math.atan2(to.x - pc.from.x, to.z - pc.from.z);
+    if (t >= 1) { pc.queue.shift(); pc.from = null; }
+  }
+}
+
+// ------------------------------------------------------------------ hover: square names
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+let lastTable = null;
+canvas.addEventListener("pointermove", (ev) => {
+  mouse.set((ev.clientX / innerWidth) * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(pickables)[0];
+  const tip = $("tip");
+  if (!hit) { tip.style.display = "none"; return; }
+  const idx = hit.object.userData.idx, sq = SQ[idx];
+  const sp = lastTable && lastTable.spaces && lastTable.spaces[idx];
+  const here = [];
+  if (lastTable) {
+    for (const s of lastTable.seats || []) if (s.pos === idx) here.push(s.short_name || s.name);
+    if (lastTable.barnaby && lastTable.barnaby.pos === idx) here.push(lastTable.barnaby.name);
+  }
+  tip.innerHTML = `<b>${esc(sp ? sp.name : sq.name)}</b> <small>#${idx} · ${esc(sq.district)}${sp && sp.type ? " · " + esc(sp.type) : ""}</small>` +
+    (here.length ? `<br><small>Here: ${esc(here.join(", "))}</small>` : "");
+  tip.style.display = "block"; tip.style.left = ev.clientX + 14 + "px"; tip.style.top = ev.clientY + 12 + "px";
+});
+canvas.addEventListener("pointerleave", () => { $("tip").style.display = "none"; });
+
+// ------------------------------------------------------------------ render loop
+let follow = true, introSpin = true;
+function frameView() {
+  const W = innerWidth, H = innerHeight;
+  const vis = (id) => !$(id).classList.contains("hidden") && getComputedStyle($(id)).display !== "none";
+  let left = 0, right = 0, bottom = 0, top = 0;
+  if (W > 820) {
+    if (vis("roster")) left = $("roster").getBoundingClientRect().right;
+    if (vis("story")) right = W - $("story").getBoundingClientRect().left;
+  }
+  if (vis("ask")) bottom = Math.min(H * 0.5, H - $("ask").getBoundingClientRect().top);
+  if (vis("top")) top = 50;
+  const dx = (left - right) / 2, dy = (top - bottom) / 2;
+  camera.setViewOffset(W, H, -dx, -dy, W, H);
+  camera.updateProjectionMatrix();
+}
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  frameView();
+}
+addEventListener("resize", resize); resize();
+const clock = new THREE.Clock();
+let ringT = 0, frameT = 0;
+function frame() {
+  const dt = Math.min(0.05, clock.getDelta());
+  stepPieces(dt);
+  ringT += dt;
+  const me = Object.values(pieces).find((p) => p.me);
+  if (me) {
+    youRing.visible = true; youRing.position.set(me.group.position.x, 0.03, me.group.position.z);
+    youRing.scale.setScalar(1.3 + Math.sin(ringT * 3) * 0.1);
+    if (follow && !introSpin) {
+      const d = new THREE.Vector3(me.group.position.x * 0.6, 0, me.group.position.z * 0.6).sub(controls.target).multiplyScalar(0.05);
+      controls.target.add(d); camera.position.add(d);
+    }
+  }
+  if (introSpin) {
+    const a = ringT * 0.06;
+    camera.position.set(Math.sin(a) * 30, 24, Math.cos(a) * 30);
+    controls.target.set(0, 0, 0);
+  }
+  if ((frameT += dt) > 0.25) { frameT = 0; if (!introSpin) frameView(); else { camera.clearViewOffset(); } }
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+// ------------------------------------------------------------------ the season
+let season = null;          // {argv, answers}
+let busy = false, snap = null, lastMs = 0;
+
+function saveSeason(week, done) {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ argv: season.argv, answers: season.answers, week, done: !!done, ts: Date.now(), v: BUILD })); } catch (e) {}
+}
+function loadSave() { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); } catch (e) { return null; } }
+
+async function advance() {
+  busy = true;
+  const t = setTimeout(() => { $("busy").style.display = "block"; }, 180);
+  renderAsk(true);
+  const r = await engine(season.argv, season.answers);
+  clearTimeout(t); $("busy").style.display = "none"; busy = false;
+  if (r.error || !r.snap) { showError(r.error || "no answer from the rules"); return; }
+  const s = r.snap;
+  lastMs = r.ms;
+  if (s.stale && s.answers_used < season.answers.length) season.answers = season.answers.slice(0, s.answers_used);
+  snap = s;
+  if (s.error) { addFeed(s.lines, null); showError(s.error); return; }
+  if (s.table) { lastTable = s.table; if (s.table.order && s.table.order.length) ORDER = s.table.order; drawTable(s.table); placePieces(s.table); }
+  addFeed(trimForFeed(s), season.lastAnswerLabel);
+  saveSeason(s.table && s.table.week, s.done);
+  renderAsk(false);
+}
+
+function answer(a, shown) {
+  if (busy || !season) return;
+  season.answers.push(String(a));
+  season.lastAnswerLabel = shown != null ? shown : (a === "" ? "(Enter)" : a);
+  advance();
+}
+
+// ------------------------------------------------------------------ story feed
+function fmtLine(l) {
+  if (/^[=\-]{8,}/.test(l.trim()) && !/[A-Za-z]/.test(l.replace(/[=\-]/g, ""))) return "<hr>";
+  const t = esc(l);
+  if (/CROSSTOWN TICKER|CROSSTOWN HERALD|THE LIFE|THE GRIND|^ ?[A-Z][A-Z &'!.]{6,}$/.test(l.trim())) return `<span class="hd">${t.replace(/=+/g, "").trim()}</span>`;
+  if (/^\s*Roz[: ]/.test(l) || /^\s*ROZ /.test(l)) return `<span class="roz">${t}</span>`;
+  return t;
+}
+// the buttons already show the numbered choices and the hand; the story keeps the story
+const OPT_LINE = /^\s{1,6}([0-9]{1,2}|[a-z]|b[0-9])\.\s+/;
+function trimForFeed(s) {
+  let lines = (s.lines || []).slice();
+  const m = s.menu;
+  if ((m && Array.isArray(m.options) && m.options.length) || (s.choices && s.choices.length)) {
+    let k = lines.length;
+    while (k > 0 && (OPT_LINE.test(lines[k - 1]) || lines[k - 1].trim() === "")) k--;
+    lines = lines.slice(0, k);
+  }
+  if (m && m.id === "human_pick") lines = lines.filter((l) => !/^\s*(YOU |Hand: |Hours left: )/.test(l) && !/^\s{2,}(\(|\[)?[A-Z][^.]*\b(dead card|clutter, playable|played or can't play now)/.test(l));
+  return lines;
+}
+function addFeed(lines, said) {
+  const feed = $("feed");
+  for (const b of feed.querySelectorAll(".blk")) b.classList.add("old");
+  const isSep = (l) => /^\s*[=\-]{8,}\s*$/.test(l);
+  const lines2 = [];
+  for (const l of lines || []) {
+    const prev = lines2.length ? lines2[lines2.length - 1] : "";
+    if (l.trim() === "" && (!lines2.length || prev.trim() === "" || isSep(prev))) continue;
+    if (isSep(l) && (!lines2.length || isSep(prev))) continue;
+    if (isSep(l) && prev.trim() === "") lines2.pop();
+    lines2.push(l);
+  }
+  while (lines2.length && (lines2[lines2.length - 1].trim() === "" || isSep(lines2[lines2.length - 1]))) lines2.pop();
+  if (!lines2.length && !said) return;
+  const d = document.createElement("div"); d.className = "blk";
+  d.innerHTML = (said != null ? `<div class="you-said">&#9656; ${esc(said)}</div>` : "") + lines2.map(fmtLine).join("\n");
+  feed.appendChild(d);
+  while (feed.children.length > 80) feed.removeChild(feed.firstChild);
+  feed.scrollTop = feed.scrollHeight;
+}
+
+// ------------------------------------------------------------------ the table (roster)
+function money(v) { const n = Math.round(+v || 0); return (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString(); }
+function drawTable(t) {
+  $("weekLbl").textContent = t.week ? `Week ${t.week}${t.max_weeks ? " of " + t.max_weeks : ""}` : "Before the first week";
+  const me = (t.seats || []).find((s) => s.name === t.me);
+  $("actLbl").textContent = me ? `${me.job} · ${money(me.cash)}` : "";
+  const box = $("roster"); box.innerHTML = "";
+  box.classList.toggle("hidden", !(t.seats || []).length);
+  const order = (t.seats || []).map((s, i) => [s, i]).sort((a, b) => (b[0].name === t.me) - (a[0].name === t.me));
+  order.forEach(([s, i]) => {
+    const c = seatColour(s.name, i), m = s.meters || {};
+    const d = document.createElement("div"); d.className = "seat" + (s.name === t.me ? " me" : "");
+    d.innerHTML = `<div class="nm"><span class="dot" style="background:${rgb(c)}"></span>${esc(s.short_name || s.name)}<span class="cash">${money(s.cash)}</span></div>
+      <div class="job">Tier ${s.tier} ${esc(s.job)} · ${esc(s.path_name)}</div>
+      <div class="meters">${METERS.map(([k, lbl, colr]) => `<span>${lbl}</span><span class="bar"><i style="width:${Math.max(2, Math.min(100, +m[k] || 0))}%;background:${colr}"></i></span><span>${m[k] ?? 0}</span>`).join("")}</div>
+      <div class="where">&#128205; ${esc(s.space_name)} · ${esc(s.housing)}${s.burnout_count ? ` · ${s.burnout_count} Burnout` : ""}</div>`;
+    d.onclick = () => { const pc = pieces[s.name]; if (pc) { introSpin = false; controls.target.copy(pc.group.position); } };
+    box.appendChild(d);
+  });
+}
+
+// ------------------------------------------------------------------ the question
+const DESK_LETTER = { shop: "s", insurance: "i", stocks: "x", night: "l", nightmarket: "l" };
+function optButton(label, sub, key, shown, disabled, primary) {
+  const b = document.createElement("button");
+  b.innerHTML = esc(label) + (sub ? `<small>${esc(sub)}</small>` : "");
+  if (primary) b.className = "primary";
+  b.disabled = !!disabled || busy;
+  b.onclick = () => answer(key, shown ?? label);
+  return b;
+}
+function renderAsk(waiting) {
+  const box = $("ask");
+  if (!snap) { box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  box.innerHTML = "";
+  const m = snap.menu, prompt = (snap.prompt || "").trim();
+  if (snap.done) {
+    box.innerHTML = `<div class="title">The season is over.</div><div class="sub">The story panel has how it ended. Your last season stays saved in this browser.</div>`;
+    const row = document.createElement("div"); row.className = "opts";
+    row.appendChild(Object.assign(document.createElement("button"), { className: "primary", textContent: "Title screen", onclick: () => showTitle() }));
+    box.appendChild(row); return;
+  }
+  if (m && m.id === "human_pick") { renderHand(box, m, prompt); return; }
+  if (m && (m.title || m.subtitle)) {
+    box.insertAdjacentHTML("beforeend", `<div class="title">${esc(m.title || "")}</div>${m.subtitle ? `<div class="sub">${esc(m.subtitle)}</div>` : ""}`);
+  }
+  box.insertAdjacentHTML("beforeend", `<div class="prompt">${esc(prompt)}</div>`);
+  const row = document.createElement("div"); row.className = "opts"; box.appendChild(row);
+  let n = 0;
+  const textOnly = m && (m.input_mode === "text");
+  if (m && Array.isArray(m.options) && m.options.length && !textOnly) {
+    for (const o of m.options) {
+      if (o.key == null) continue;
+      const lbl = o.button_label || o.label || (o.key === "" ? "Continue" : o.key);
+      const sub = o.disabled ? (o.disabled_reason || "") : (o.button_label ? "" : o.effect || o.cost || "");
+      row.appendChild(optButton(o.key === "" && !o.label ? "Continue" : lbl, sub, o.key, o.label || lbl, o.disabled, n === 0)); n++;
+    }
+    if (m.input_mode === "number" && Array.isArray(m.input_range)) {
+      const [lo, hi] = m.input_range;
+      const b = optButton(`🎲 Roll it for me (${lo}-${hi})`, "", "", "", false, false);
+      b.onclick = () => { const v = lo + Math.floor(Math.random() * (hi - lo + 1)); answer(String(v), "Rolled " + v); };
+      row.appendChild(b);
+    }
+  } else if (snap.choices && snap.choices.length && !textOnly) {
+    if (snap.choices.length > 4) row.classList.add("grid");
+    for (const c of snap.choices) {
+      const k = c.label.indexOf(": ");
+      const head = k > 0 && k < 48 ? c.label.slice(0, k) : c.label, rest = k > 0 && k < 48 ? c.label.slice(k + 2) : "";
+      row.appendChild(optButton(`${c.key}. ${head}`, rest, c.key, head, false, false)); n++;
+    }
+  }
+  const low = prompt.toLowerCase();
+  const rng = !n && /\((\d+)\s*-\s*(\d+)/.exec(prompt);
+  if (rng && +rng[2] - +rng[1] <= 6) {
+    for (let v = +rng[1]; v <= +rng[2]; v++) { row.appendChild(optButton(String(v), "", String(v), String(v), false, false)); n++; }
+  }
+  if (!n && /\(y\b|y\/n|\by\)|\(y,|y =/.test(low)) {
+    row.appendChild(optButton("Yes", "", "y", "Yes", false, true));
+    row.appendChild(optButton("No", "", "n", "No", false, false)); n += 2;
+  }
+  const hasEnter = m && Array.isArray(m.options) && m.options.some((o) => o.key === "");
+  if (!hasEnter && (/enter/.test(low) || !n)) {
+    row.appendChild(optButton(/next week/.test(low) ? "Next week" : /enter/.test(low) ? "Pass (Enter)" : "Continue", "", "", "(Enter)", false, !n));
+  }
+  const free = document.createElement("div"); free.className = "free";
+  const inp = Object.assign(document.createElement("input"), { placeholder: textOnly ? "Type here, or leave it empty to keep it" : "Or type an answer", disabled: busy });
+  const go = Object.assign(document.createElement("button"), { textContent: "Send", disabled: busy });
+  go.onclick = () => answer(inp.value.trim());
+  inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); answer(inp.value.trim()); } };
+  free.append(inp, go); box.appendChild(free);
+  if (textOnly) setTimeout(() => inp.focus(), 30);
+  if (waiting) for (const b of box.querySelectorAll("button,input")) b.disabled = true;
+}
+
+function renderHand(box, m, prompt) {
+  box.insertAdjacentHTML("beforeend", `<div class="title">${esc(m.title || "Your Week")} <small style="font-weight:normal;color:#6b6259">${esc(m.subtitle || "")}</small></div>`);
+  const hand = document.createElement("div"); hand.id = "hand"; box.appendChild(hand);
+  const byIdx = {};
+  for (const o of m.options || []) if (o.hand_idx >= 0 && !(o.hand_idx in byIdx)) byIdx[o.hand_idx] = o;
+  const cards = [];
+  for (const hc of m.hand_cards || []) cards.push({ hc, o: hc.playable ? (byIdx[hc.idx] || (m.options || []).find((x) => x.key === hc.key)) : null });
+  for (const o of m.options || []) if (o.hand_idx < 0 && o.key && o.key !== "e") cards.push({ hc: { name: o.label, type: o.act || "" }, o });
+  const tableMe = lastTable && (lastTable.seats || []).find((s) => s.name === lastTable.me);
+  const dist = tableMe && SQ[tableMe.pos] ? SQ[tableMe.pos].district : "Southside";
+  for (const { hc, o } of cards) {
+    const c = document.createElement("div");
+    const off = !o || o.disabled || busy;
+    c.className = "card" + (off ? " off" : "") + (o && o.overtime ? " ot" : "");
+    const stripe = hc.type === "clutter" ? "#9ca3af" : hc.type === "rival" ? "#f43f5e" : hc.type === "move" ? "#38bdf8" : rgb(DCOL[dist] || DCOL.Southside);
+    c.innerHTML = `<div class="stripe" style="background:${stripe}"></div><div class="cn">${esc(hc.name || (o && o.label) || "?")}</div>
+      <div class="cost">${esc((o && o.cost) || hc.cost || "")}${o && o.overtime ? " · overtime" : ""}</div>
+      <div class="eff">${esc((o && (o.effect || o.effect_line)) || hc.effect || hc.effect_line || "")}</div>
+      ${!o && hc.disabled_reason ? `<div class="why">${esc(hc.disabled_reason)}</div>` : ""}
+      <div class="fl">${esc((o && o.flavor) || hc.flavor || "")}</div>`;
+    if (!off) c.onclick = () => answer(o.key, "Played " + (hc.name || o.label));
+    hand.appendChild(c);
+  }
+  const desk = document.createElement("div"); desk.className = "desk"; box.appendChild(desk);
+  for (const d of m.desk || []) {
+    const letter = DESK_LETTER[d.key];
+    if (!letter) continue;
+    const b = optButton(`${d.label}${d.hours ? ` (${d.hours}h)` : ""}`, "", letter, d.label, d.disabled || busy, false);
+    b.title = d.disabled ? (d.reason || "") : (d.note || ""); b.className = "small"; desk.appendChild(b);
+  }
+  if (m.property) {
+    const b = optButton("Property", "", "p", "Property", busy, false); b.className = "small"; b.title = m.property.note || ""; desk.appendChild(b);
+  }
+  desk.appendChild(Object.assign(document.createElement("span"), { className: "sp" }));
+  const end = optButton("End the week", "", "e", "End the week", busy, true); desk.appendChild(end);
+}
+
+function showError(text) {
+  const box = $("ask"); box.classList.remove("hidden");
+  box.innerHTML = `<div class="title">Something in the rules tripped.</div><div class="sub">Your season is safe. Go back one step and try another answer.</div><pre style="white-space:pre-wrap;font-size:11px;max-height:120px;overflow:auto">${esc(text)}</pre>`;
+  const b = Object.assign(document.createElement("button"), { className: "primary", textContent: "Back one step" });
+  b.onclick = () => back(); box.appendChild(b);
+}
+function back() {
+  if (busy || !season || !season.answers.length) return;
+  season.answers.pop(); season.lastAnswerLabel = "(took back the last answer)"; advance();
+}
+
+// keyboard: numbers and letters answer, Enter continues
+addEventListener("keydown", (e) => {
+  if (!snap || busy || !season || e.target.tagName === "INPUT") return;
+  if (e.key === "Enter") { const p = document.querySelector("#ask button.primary:not(:disabled)"); if (p) { e.preventDefault(); p.click(); } return; }
+  if (/^[0-9a-z]$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const keys = new Set();
+    if (snap.menu && snap.menu.options) for (const o of snap.menu.options) if (o.key && !o.disabled) keys.add(o.key);
+    if (snap.menu && snap.menu.id === "human_pick") { for (const d of snap.menu.desk || []) if (!d.disabled && DESK_LETTER[d.key]) keys.add(DESK_LETTER[d.key]); if (snap.menu.property) keys.add("p"); }
+    for (const c of snap.choices || []) keys.add(c.key);
+    if (keys.has(e.key.toLowerCase())) { e.preventDefault(); answer(e.key.toLowerCase()); }
+  }
+});
+
+// ------------------------------------------------------------------ title screen
+let chosenMode = null;
+const chosenXp = new Set();
+function showTitle() {
+  $("cover").classList.remove("hidden");
+  $("loading").classList.add("hidden");
+  $("titleMenu").classList.remove("hidden");
+  for (const id of ["top", "roster", "story", "ask", "tools"]) $(id).classList.add("hidden");
+  introSpin = true;
+  const sv = loadSave();
+  const cont = $("contRow"); cont.innerHTML = "";
+  if (sv && sv.answers && !sv.done) {
+    const b = Object.assign(document.createElement("button"), { className: "primary", textContent: `Continue your season (week ${sv.week || 1})` });
+    b.onclick = () => start(sv.argv, sv.answers);
+    cont.appendChild(b);
+  }
+  const modes = $("modes"); modes.innerHTML = "";
+  const list = (MODES && MODES.modes) || [];
+  chosenMode = chosenMode || (MODES && MODES.default) || null;
+  for (const md of list) {
+    const b = document.createElement("button");
+    b.innerHTML = `${esc(md.label)}<br><small>${esc(md.short)}</small>`;
+    b.title = md.blurb || "";
+    if (md.id === chosenMode) b.classList.add("sel");
+    b.onclick = () => { chosenMode = md.id; showTitle(); };
+    modes.appendChild(b);
+  }
+  const xps = $("xps"); xps.innerHTML = "";
+  for (const x of (XPS && XPS.expansions) || []) {
+    const b = document.createElement("button");
+    b.textContent = (chosenXp.has(x.id) ? "☑ " : "☐ ") + x.label;
+    b.title = x.tagline || "";
+    if (chosenXp.has(x.id)) b.classList.add("sel");
+    b.onclick = () => { chosenXp.has(x.id) ? chosenXp.delete(x.id) : chosenXp.add(x.id); showTitle(); };
+    xps.appendChild(b);
+  }
+  $("btnStart").onclick = () => {
+    const seed = 1 + Math.floor(Math.random() * 999999);
+    const argv = ["--seed", String(seed)];
+    if (chosenMode) argv.push("--mode", chosenMode);
+    if (chosenXp.size) argv.push("--expansions", [...chosenXp].join(","));
+    start(argv, []);
+  };
+}
+function start(argv, answers) {
+  season = { argv: [...argv], answers: [...answers], lastAnswerLabel: answers.length ? "(season restored)" : null };
+  for (const k of Object.keys(pieces)) { scene.remove(pieces[k].group); delete pieces[k]; }
+  $("feed").innerHTML = ""; snap = null;
+  $("cover").classList.add("hidden");
+  for (const id of ["top", "story", "tools"]) $(id).classList.remove("hidden");
+  introSpin = false;
+  camera.position.copy(HOME_POS); controls.target.copy(HOME_TGT);
+  advance();
+}
+$("btnBack").onclick = back;
+$("btnView").onclick = () => { follow = false; $("btnFollow").classList.remove("primary"); introSpin = false; camera.position.copy(HOME_POS); controls.target.copy(HOME_TGT); };
+$("btnFollow").onclick = () => { follow = !follow; introSpin = false; $("btnFollow").classList.toggle("primary", follow); };
+$("btnFollow").classList.add("primary");
+$("btnMenu").onclick = () => { if (!busy) showTitle(); };
+canvas.addEventListener("pointerdown", () => { if (season) introSpin = false; });
+
+// ------------------------------------------------------------------ boot
+(async () => {
+  [TOKENS, LOTS, MODES, XPS] = await Promise.all(["grindline_style_tokens.json", "grindline_lots.json", "grindline_modes.json", "grindline_expansions.json"].map(loadJSON));
+  try { $("ver").textContent = (await (await fetch("VERSION.txt?v=" + BUILD)).text()).trim(); } catch (e) {}
+  addTable();
+  if (TOKENS && TOKENS.lazy8_track) { addSquares(); addBuildings(); }
+  frame();
+  if (ready) showTitle();
+})();
+window.__grindline = { answer, get snap() { return snap; }, get season() { return season; }, get busy() { return busy; }, get lastMs() { return lastMs; }, get table() { return lastTable; }, camera, controls };

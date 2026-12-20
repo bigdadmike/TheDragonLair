@@ -1,0 +1,1300 @@
+{
+ "meta": {
+  "card": "GRL-06 (owner 17:06: 'it is crucial ... be thorough')",
+  "by": "Gandor",
+  "date": "2026-12-16",
+  "base": "Drops/GRINDLINE/v3/grindline_data.json (0.3.0); adds to GRL-04 and GRL-05",
+  "thesis": "Every hour you sell is an hour you did not spend on someone. GRINDLINE counts hours better than any life-sim; this puts a dream and five people on the other side of the scale.",
+  "three_parts": [
+   "AMBITION: one secret dream drawn at the start, three milestones, and the ending is told by how far you got.",
+   "THE CAST: five people with a Closeness track (-2..+5) whose asks enter your Life Deck as Promise cards with a deadline.",
+   "DILEMMAS: events where you choose between two goods or two costs; choices set flags the cast and the ending remember."
+  ],
+  "new_keys": {
+   "ambition": "the player's Ambition id, drawn at setup (two offered, keep one).",
+   "milestone": "progress 0-3 on the Ambition.",
+   "closeness": "per cast member, -2 to +5, start values in cast[].start.",
+   "promise": "a card type: an ask from a cast member, with hours, a due week and keep/break results.",
+   "flags": "named memories set by choices (e.g. missed_recital); read by later events, cast lines and endings.",
+   "choice": "an event with options[]; each option has effects (existing keys) plus closeness/flags.",
+   "ending": "assembled at week 24 (or a retirement win) from ambition stage x closeness x money band."
+  },
+  "design_rules": [
+   "Nobody is a villain and nobody is a reward. Each person wants something real and has a life that moves without you.",
+   "A broken promise costs Closeness, never cash. A kept promise pays Joy and Closeness, never cash. The money game stays honest; the heart is its own ledger.",
+   "Closeness never locks a win. You can win the money game alone. The ending will simply say so.",
+   "Every Ambition milestone needs hours AND something the grind also wants (cash, a tier, a credential), so the dream competes with the career instead of sitting beside it.",
+   "The game never tells you what you should have done. It remembers, and lets people say what they felt."
+  ],
+  "hours_budget_sanity": {
+   "week": "40 base + up to 8 overtime = 48 hours.",
+   "promises": "1 per week on average across the cast (2 in Acts 3-4 when kids and parents need more), 2-6 hours each.",
+   "ambition": "a milestone every 6-8 weeks at 6-12 hours spread over 2-3 weeks.",
+   "net": "Keeping everything costs about 4-7 hours a week: roughly one shift. That is the point: a full heart costs about one-sixth of your income. NOT simulated; Coro's sim should measure it.",
+   "counted": "Counted from this file: 28 promises across the cast over 24 weeks (20 written + ~8 repeats of the Sunday call), 91 hours in all = 3.8 hours a week if every one is kept. Ambitions take 8-32 hours in total (about 0.9 a week). Keeping everything = about 4.7 hours a week of 48: one short shift. Counted, not simulated."
+  }
+ },
+ "setup": {
+  "ambition_draw": "At the Intake (week 1), deal two Ambition cards face down; keep one secretly. Rivals draw one too (the Ticker hints at theirs in Act 3).",
+  "cast_setup": "All five cast members are in every game. The player may rename them and pick each one's role from the two offered (e.g. 'Partner' or 'Ex-partner, friendly').",
+  "promise_deck": "Promise cards are shuffled into the Life Deck when asked (events, Family Milestone, Crossroads). Each has a due week. Playing it = KEEP. If it is still in hand, deck or discard after its due week = BROKEN (it is removed; closeness and flag apply)."
+ },
+ "ambitions": [
+  {
+   "id": "amb_truck",
+   "name": "The Food Truck",
+   "pitch": "Your grandmother's dumplings, a window, a line around the block.",
+   "milestones": [
+    {
+     "n": 1,
+     "name": "Health Permit",
+     "hours": 6,
+     "cash": -300,
+     "needs": "DMV / Permit Office visited (space 10)"
+    },
+    {
+     "n": 2,
+     "name": "The Truck",
+     "hours": 8,
+     "cash": -2500,
+     "needs": "any deed OR $3,000 banked"
+    },
+    {
+     "n": 3,
+     "name": "Opening Night",
+     "hours": 12,
+     "cash": 0,
+     "needs": "Closeness +2 with 2 cast members (someone has to help)",
+     "reward": {
+      "passive_weekly": 180,
+      "joy": 15,
+      "legacy": 2
+     }
+    }
+   ],
+   "pull": "Hospitality and Entrepreneur paths help (half hours on milestone 3); Corporate pays for it but gives no evenings.",
+   "ending_line": {
+    "0": "The recipe card is still on the fridge.",
+    "1": "You have a permit for a truck you never bought. It's framed.",
+    "2": "The truck sits in a lot on Harborline, washed every Sunday.",
+    "3": "There's a line around the block on Thursdays. Your grandmother would pretend not to be proud."
+   }
+  },
+  {
+   "id": "amb_house",
+   "name": "Pay Off Mom's House",
+   "pitch": "She's been paying on it since you were six.",
+   "milestones": [
+    {
+     "n": 1,
+     "name": "Sit Down With Her Statements",
+     "hours": 4,
+     "cash": 0,
+     "needs": "Closeness with Parent >= 1"
+    },
+    {
+     "n": 2,
+     "name": "Half of It",
+     "hours": 0,
+     "cash": -4000,
+     "needs": ""
+    },
+    {
+     "n": 3,
+     "name": "The Deed in Her Hands",
+     "hours": 4,
+     "cash": -4000,
+     "needs": "",
+     "reward": {
+      "joy": 20,
+      "legacy": 3,
+      "closeness": {
+       "parent": 3
+      }
+     }
+    }
+   ],
+   "pull": "Pure money; competes directly with the Standard Target win. Finance and Trades get there fastest.",
+   "ending_line": {
+    "0": "She's still paying on it. She says she doesn't mind.",
+    "1": "You know exactly how much she owes now. You think about it at red lights.",
+    "2": "Half of it is gone. She keeps the bank letter in her purse.",
+    "3": "She owns her house. She had the deed laminated."
+   }
+  },
+  {
+   "id": "amb_band",
+   "name": "Get the Band Back Together",
+   "pitch": "Four people, one garage, one song that was almost good.",
+   "milestones": [
+    {
+     "n": 1,
+     "name": "Find the Drummer",
+     "hours": 6,
+     "cash": 0,
+     "needs": "Clout 20"
+    },
+    {
+     "n": 2,
+     "name": "Rehearsals",
+     "hours": 12,
+     "cash": -200,
+     "needs": "spread over 3 weeks; no overtime those weeks"
+    },
+    {
+     "n": 3,
+     "name": "The Boardwalk Gig",
+     "hours": 6,
+     "cash": 150,
+     "needs": "Closeness +2 with Best Friend",
+     "reward": {
+      "joy": 18,
+      "clout": 10,
+      "legacy": 1
+     }
+    }
+   ],
+   "pull": "Creator path doubles the gig's clout; the 'no overtime' milestone fights every grinding path.",
+   "ending_line": {
+    "0": "The bass is in the closet. You still know the riff.",
+    "1": "You found the drummer. He's a dentist now.",
+    "2": "You rehearse on Tuesdays. Nobody has heard you. That's fine.",
+    "3": "Eighty people saw you play the Boardwalk. Two of them sang along."
+   }
+  },
+  {
+   "id": "amb_degree",
+   "name": "Finish the Degree",
+   "pitch": "Nine credits short, eleven years ago.",
+   "milestones": [
+    {
+     "n": 1,
+     "name": "Re-Enroll",
+     "hours": 4,
+     "cash": -260,
+     "needs": "any credential earned"
+    },
+    {
+     "n": 2,
+     "name": "The Hard Semester",
+     "hours": 16,
+     "cash": -400,
+     "needs": "spread over 4 weeks"
+    },
+    {
+     "n": 3,
+     "name": "Walk at Commencement",
+     "hours": 4,
+     "cash": 0,
+     "needs": "Closeness +1 with Parent or Kid (someone in the seats)",
+     "reward": {
+      "cred": 15,
+      "joy": 12,
+      "legacy": 2
+     }
+    }
+   ],
+   "pull": "Tech and Healthcare love it (+Cred); it eats the same hours as shifts in the Act 2 squeeze.",
+   "ending_line": {
+    "0": "Nine credits. You still say 'nine credits' like a weight.",
+    "1": "You re-enrolled. The registrar's email still comes every term.",
+    "2": "One class left. You know the room number.",
+    "3": "You walked. Someone in the seats yelled your full name."
+   }
+  },
+  {
+   "id": "amb_marathon",
+   "name": "Run the Crosstown Marathon",
+   "pitch": "26.2 miles past every place you've ever worked.",
+   "milestones": [
+    {
+     "n": 1,
+     "name": "First 10K",
+     "hours": 6,
+     "cash": -80,
+     "needs": "Burnout 3 or less"
+    },
+    {
+     "n": 2,
+     "name": "Long Runs",
+     "hours": 15,
+     "cash": -150,
+     "needs": "spread over 5 weeks; Burnout 3 or less each week"
+    },
+    {
+     "n": 3,
+     "name": "Race Day",
+     "hours": 6,
+     "cash": 0,
+     "needs": "Burnout 2 or less",
+     "reward": {
+      "joy": 15,
+      "shred": 5,
+      "legacy": 1
+     }
+    }
+   ],
+   "pull": "Healthcare's monthly shred helps; overtime breaks it. The only dream that rewards a rested body.",
+   "ending_line": {
+    "0": "The shoes are good shoes. They've been to the store and back.",
+    "1": "You ran a 10K. You still have the shirt.",
+    "2": "You can run fifteen miles. Your knees have opinions.",
+    "3": "You finished. Mile 23 was the worst hour of your life and you'd do it again."
+   }
+  },
+  {
+   "id": "amb_cabin",
+   "name": "The Lake Cabin",
+   "pitch": "Two hours north. No signal. A dock.",
+   "milestones": [
+    {
+     "n": 1,
+     "name": "Look at Listings",
+     "hours": 2,
+     "cash": 0,
+     "needs": "Act 2 or later"
+    },
+    {
+     "n": 2,
+     "name": "Down Payment",
+     "hours": 4,
+     "cash": -5000,
+     "needs": "Tier 4"
+    },
+    {
+     "n": 3,
+     "name": "The First Weekend",
+     "hours": 16,
+     "cash": -400,
+     "needs": "take a whole week off: no shifts that week",
+     "reward": {
+      "joy": 25,
+      "shred": 4,
+      "legacy": 2
+     }
+    }
+   ],
+   "pull": "The big-money dream; it also needs you to stop for a week, which the grind hates.",
+   "ending_line": {
+    "0": "You have the listing bookmarked. It sold.",
+    "1": "You drove up once to look. You didn't get out of the car.",
+    "2": "You own a dock. You've seen it twice.",
+    "3": "Nobody can reach you up there. You turn the phone off before the signal does."
+   }
+  },
+  {
+   "id": "amb_novel",
+   "name": "Write the Novel",
+   "pitch": "Three chapters in a drawer since college.",
+   "milestones": [
+    {
+     "n": 1,
+     "name": "Chapter Four",
+     "hours": 8,
+     "cash": 0,
+     "needs": "a Rest card played the same week"
+    },
+    {
+     "n": 2,
+     "name": "A Draft",
+     "hours": 20,
+     "cash": 0,
+     "needs": "spread over 5 weeks"
+    },
+    {
+     "n": 3,
+     "name": "Send It Out",
+     "hours": 4,
+     "cash": -30,
+     "needs": "Closeness +2 with Best Friend (a first reader)",
+     "reward": {
+      "joy": 14,
+      "legacy": 2,
+      "cash_d6": [
+       0,
+       0,
+       0,
+       500,
+       500,
+       4000
+      ]
+     }
+    }
+   ],
+   "pull": "No money needed, only hours: the purest test of the hours economy. Creator path gets a +2 on the d6.",
+   "ending_line": {
+    "0": "Three chapters. They're still good, you think.",
+    "1": "Chapter four exists. It's the best one.",
+    "2": "There is a whole draft. It has a title now.",
+    "3": "You sent it out. Whatever they said, you wrote a book."
+   }
+  },
+  {
+   "id": "amb_coach",
+   "name": "Coach the Kids' Team",
+   "pitch": "The league needs a coach. Your kid volunteered you.",
+   "milestones": [
+    {
+     "n": 1,
+     "name": "Clinic Certificate",
+     "hours": 6,
+     "cash": -60,
+     "needs": "Closeness +1 with Kid"
+    },
+    {
+     "n": 2,
+     "name": "The Season",
+     "hours": 2,
+     "cash": 0,
+     "needs": "every week for 6 weeks (2 hours each): a Promise card each week"
+    },
+    {
+     "n": 3,
+     "name": "The Last Game",
+     "hours": 4,
+     "cash": 0,
+     "needs": "none of the season's 6 Promises broken",
+     "reward": {
+      "joy": 18,
+      "legacy": 2,
+      "closeness": {
+       "kid": 3
+      }
+     }
+    }
+   ],
+   "pull": "Small hours, but every week: the dream that punishes the one week you said yes to overtime.",
+   "ending_line": {
+    "0": "The league found someone else. He's fine.",
+    "1": "You're certified. The whistle's in the junk drawer.",
+    "2": "You coached a season. You missed a game. They remember.",
+    "3": "They lost the last game 4-3 and cheered anyway. Your kid hugged you in front of everyone."
+   }
+  },
+  {
+   "id": "amb_garden",
+   "name": "Start the Community Garden",
+   "pitch": "The empty lot behind the Bodega, and a lot of paperwork.",
+   "milestones": [
+    {
+     "n": 1,
+     "name": "Petition",
+     "hours": 6,
+     "cash": 0,
+     "needs": "Clout 25"
+    },
+    {
+     "n": 2,
+     "name": "The Lease",
+     "hours": 4,
+     "cash": -600,
+     "needs": "City Hall / Courts visited (space 20)"
+    },
+    {
+     "n": 3,
+     "name": "First Harvest",
+     "hours": 10,
+     "cash": -200,
+     "needs": "Closeness +1 with 3 cast members (planting day)",
+     "reward": {
+      "joy": 15,
+      "clout": 8,
+      "legacy": 3
+     }
+    }
+   ],
+   "pull": "Clout and civic spaces; the only dream that needs most of the cast. Rewards the player who kept people close.",
+   "ending_line": {
+    "0": "The lot is still empty. Someone parks there.",
+    "1": "You have 214 signatures. You read them sometimes.",
+    "2": "You hold a lease on dirt. Good dirt.",
+    "3": "There are tomatoes behind the Bodega. The cat sleeps in the mint."
+   }
+  },
+  {
+   "id": "amb_lights",
+   "name": "See the Northern Lights",
+   "pitch": "You promised someone, a long time ago.",
+   "milestones": [
+    {
+     "n": 1,
+     "name": "Passport",
+     "hours": 4,
+     "cash": -150,
+     "needs": "DMV / Permit Office visited (space 10)"
+    },
+    {
+     "n": 2,
+     "name": "Save for It",
+     "hours": 0,
+     "cash": -2200,
+     "needs": ""
+    },
+    {
+     "n": 3,
+     "name": "Go",
+     "hours": 24,
+     "cash": -600,
+     "needs": "a week with no shifts; bring one cast member at Closeness +3 (they come with you)",
+     "reward": {
+      "joy": 30,
+      "legacy": 2,
+      "closeness": {
+       "chosen": 2
+      }
+     }
+    }
+   ],
+   "pull": "Asks for the one thing the grind never gives: a whole week. Who you bring is the ending.",
+   "ending_line": {
+    "0": "You still mean to. It's on the list.",
+    "1": "Your passport has no stamps. It expires in nine years.",
+    "2": "There's a jar on the shelf labeled NORTH. It's full.",
+    "3": "You saw them. You weren't alone."
+   }
+  }
+ ],
+ "cast": [
+  {
+   "id": "partner",
+   "role": "Partner (or Ex-partner, friendly)",
+   "default_name": "Sam",
+   "start": 2,
+   "wants": "Your evenings. Not all of them. Some.",
+   "life_without_you": "Sam takes a pottery class in Act 2 and gets good. If Closeness falls to -1, Sam starts eating dinner at a friend's.",
+   "asks": [
+    {
+     "id": "pr_sam_dinner",
+     "name": "Dinner, Just Us",
+     "hours": 3,
+     "due_in": 2,
+     "keep": {
+      "joy": 5,
+      "closeness": 1
+     },
+     "break": {
+      "closeness": -1,
+      "flag": "missed_dinner"
+     }
+    },
+    {
+     "id": "pr_sam_show",
+     "name": "Sam's Pottery Show",
+     "act": 2,
+     "hours": 3,
+     "due_in": 1,
+     "keep": {
+      "joy": 6,
+      "closeness": 2
+     },
+     "break": {
+      "closeness": -2,
+      "flag": "missed_show"
+     }
+    },
+    {
+     "id": "pr_sam_weekend",
+     "name": "A Weekend Away",
+     "act": 3,
+     "hours": 12,
+     "due_in": 3,
+     "keep": {
+      "joy": 12,
+      "shred": 2,
+      "closeness": 2
+     },
+     "break": {
+      "closeness": -1,
+      "flag": "no_weekend"
+     }
+    },
+    {
+     "id": "pr_sam_talk",
+     "name": "We Need to Talk",
+     "act": 4,
+     "hours": 4,
+     "due_in": 1,
+     "keep": {
+      "closeness": 2,
+      "flag": "talked"
+     },
+     "break": {
+      "closeness": -3,
+      "flag": "didnt_talk"
+     }
+    }
+   ],
+   "ending": {
+    "-2": "Sam moved out in the spring. You still have the bowl Sam made.",
+    "0": "You and Sam are kind to each other in the kitchen. That's not nothing.",
+    "2": "Sam still saves you a seat.",
+    "5": "Sam says you were the best decision of their life. Sam says it often, which you pretend to hate."
+   }
+  },
+  {
+   "id": "kid",
+   "role": "Kid (nine years old) or Nephew/Niece",
+   "default_name": "Robin",
+   "start": 3,
+   "wants": "You there. At the thing. Watching.",
+   "life_without_you": "Robin grows a little every Act; at Act 4 Robin is ten and starts asking about your job. If Closeness is -1 or lower, Robin stops asking.",
+   "asks": [
+    {
+     "id": "pr_kid_recital",
+     "name": "The School Recital, Thursday 6 PM",
+     "hours": 3,
+     "due_in": 1,
+     "keep": {
+      "joy": 8,
+      "closeness": 2
+     },
+     "break": {
+      "closeness": -2,
+      "flag": "missed_recital"
+     }
+    },
+    {
+     "id": "pr_kid_project",
+     "name": "Help With the Volcano",
+     "act": 2,
+     "hours": 4,
+     "due_in": 2,
+     "keep": {
+      "joy": 5,
+      "closeness": 1,
+      "cred": 1
+     },
+     "break": {
+      "closeness": -1,
+      "flag": "volcano_alone"
+     }
+    },
+    {
+     "id": "pr_kid_saturday",
+     "name": "Saturday, Just the Two of You",
+     "act": 3,
+     "hours": 6,
+     "due_in": 2,
+     "keep": {
+      "joy": 10,
+      "shred": 1,
+      "closeness": 2
+     },
+     "break": {
+      "closeness": -1
+     }
+    },
+    {
+     "id": "pr_kid_career",
+     "name": "Career Day at School",
+     "act": 4,
+     "hours": 3,
+     "due_in": 1,
+     "keep": {
+      "closeness": 2,
+      "clout": 2,
+      "flag": "career_day"
+     },
+     "break": {
+      "closeness": -2,
+      "flag": "missed_career_day"
+     }
+    }
+   ],
+   "ending": {
+    "-2": "Robin calls you by your first name now. It's a phase, everyone says.",
+    "0": "Robin likes you. Robin likes most people.",
+    "2": "Robin drew your office for school. You're the biggest person in it.",
+    "5": "Robin wants to be you when they grow up, except, they say, 'with more weekends'."
+   }
+  },
+  {
+   "id": "friend",
+   "role": "Best Friend",
+   "default_name": "Marcus",
+   "start": 2,
+   "wants": "The old you, once a month.",
+   "life_without_you": "Marcus's startup is a running thread: it either takes off in Act 3 (d6 4+) or folds. Either way he needs someone.",
+   "asks": [
+    {
+     "id": "pr_friend_game",
+     "name": "Game Night",
+     "hours": 3,
+     "due_in": 2,
+     "keep": {
+      "joy": 6,
+      "closeness": 1
+     },
+     "break": {
+      "closeness": -1
+     }
+    },
+    {
+     "id": "pr_friend_move",
+     "name": "Help Me Move (I'll Buy Pizza)",
+     "act": 2,
+     "hours": 6,
+     "due_in": 1,
+     "keep": {
+      "joy": 3,
+      "closeness": 2,
+      "shred": -1
+     },
+     "break": {
+      "closeness": -2,
+      "flag": "didnt_help_move"
+     }
+    },
+    {
+     "id": "pr_friend_pitch",
+     "name": "Listen to My Pitch",
+     "act": 3,
+     "hours": 2,
+     "due_in": 1,
+     "keep": {
+      "closeness": 1,
+      "flag": "heard_pitch"
+     },
+     "break": {
+      "closeness": -1
+     }
+    },
+    {
+     "id": "pr_friend_toast",
+     "name": "Stand Up With Me",
+     "act": 4,
+     "hours": 8,
+     "due_in": 3,
+     "keep": {
+      "joy": 14,
+      "closeness": 3,
+      "flag": "gave_toast"
+     },
+     "break": {
+      "closeness": -3,
+      "flag": "missed_wedding"
+     }
+    }
+   ],
+   "ending": {
+    "-2": "You heard Marcus got married. You saw the photos.",
+    "0": "You and Marcus text on birthdays. Long texts.",
+    "2": "Marcus still calls you first.",
+    "5": "Marcus gave a toast at your thing and cried in the middle of it, and so did you, and nobody minded."
+   }
+  },
+  {
+   "id": "parent",
+   "role": "Parent",
+   "default_name": "Ruth (Mom)",
+   "start": 1,
+   "wants": "To be useful to you, and for you to let her.",
+   "life_without_you": "Ruth's health is a quiet Act 3-4 thread: a fall in Act 3 (the event 'Mom Had a Fall' fires once). How close you are decides who she calls.",
+   "asks": [
+    {
+     "id": "pr_parent_call",
+     "name": "Sunday Phone Call",
+     "hours": 1,
+     "due_in": 1,
+     "keep": {
+      "joy": 2,
+      "closeness": 1
+     },
+     "break": {
+      "closeness": -1
+     },
+     "repeats": "every 3 weeks"
+    },
+    {
+     "id": "pr_parent_move",
+     "name": "Mom Needs Help Moving",
+     "act": 1,
+     "hours": 4,
+     "due_in": 2,
+     "keep": {
+      "joy": 8,
+      "closeness": 2,
+      "legacy": 1
+     },
+     "break": {
+      "closeness": -2,
+      "flag": "mom_moved_alone"
+     },
+     "note": "links the existing event ev_mom"
+    },
+    {
+     "id": "pr_parent_doctor",
+     "name": "Drive Her to the Specialist",
+     "act": 3,
+     "hours": 5,
+     "due_in": 1,
+     "keep": {
+      "closeness": 2,
+      "flag": "drove_mom"
+     },
+     "break": {
+      "closeness": -2,
+      "flag": "mom_took_bus"
+     }
+    },
+    {
+     "id": "pr_parent_recipes",
+     "name": "Write Down Her Recipes",
+     "act": 4,
+     "hours": 4,
+     "due_in": 4,
+     "keep": {
+      "joy": 10,
+      "closeness": 2,
+      "flag": "recipes"
+     },
+     "break": {
+      "closeness": 0,
+      "flag": "no_recipes"
+     }
+    }
+   ],
+   "ending": {
+    "-2": "Your mother tells her friends you're very busy. She says it proudly. You know what it means.",
+    "0": "You call on Sundays, mostly.",
+    "2": "Ruth has a key to your place. She uses it to leave food.",
+    "5": "Ruth taught Robin the dumplings. You were there. You wrote it down."
+   }
+  },
+  {
+   "id": "mentor",
+   "role": "Work Mentor",
+   "default_name": "Mrs. Okafor",
+   "start": 0,
+   "wants": "Someone to hand the keys to, someday. She's watching whether it's you.",
+   "life_without_you": "Mrs. Okafor retires at the end of Act 3 whether you're ready or not.",
+   "asks": [
+    {
+     "id": "pr_mentor_coffee",
+     "name": "Coffee, 7 AM",
+     "hours": 1,
+     "due_in": 1,
+     "keep": {
+      "closeness": 1,
+      "clout": 2
+     },
+     "break": {
+      "closeness": -1
+     }
+    },
+    {
+     "id": "pr_mentor_report",
+     "name": "Cover My Report",
+     "act": 2,
+     "hours": 6,
+     "due_in": 1,
+     "keep": {
+      "closeness": 2,
+      "clout": 4,
+      "shred": -1
+     },
+     "break": {
+      "closeness": -1
+     }
+    },
+    {
+     "id": "pr_mentor_truth",
+     "name": "Tell Me the Truth About the Merger",
+     "act": 3,
+     "hours": 2,
+     "due_in": 1,
+     "keep": {
+      "closeness": 2,
+      "flag": "told_truth"
+     },
+     "break": {
+      "closeness": -2,
+      "flag": "kept_quiet"
+     }
+    },
+    {
+     "id": "pr_mentor_party",
+     "name": "Her Retirement Party",
+     "act": 3,
+     "hours": 3,
+     "due_in": 1,
+     "keep": {
+      "joy": 5,
+      "closeness": 2,
+      "interview_bonus": 3
+     },
+     "break": {
+      "closeness": -2
+     }
+    }
+   ],
+   "ending": {
+    "-2": "Mrs. Okafor's replacement doesn't know your name.",
+    "0": "Mrs. Okafor sends a card at the holidays. It's signed 'Okafor'.",
+    "2": "Mrs. Okafor's old desk plant is on your windowsill. You keep it alive. Barely.",
+    "5": "Mrs. Okafor still calls to ask how you'd handle things. She's usually already handled them."
+   }
+  }
+ ],
+ "dilemmas": [
+  {
+   "id": "dl_promotion_move",
+   "name": "The Promotion Is in Harborline",
+   "act": 2,
+   "text": "The job is yours if you'll take the Harborline office. It's forty minutes further from everyone.",
+   "options": [
+    {
+     "label": "Take it",
+     "effects": {
+      "tier_up": 1,
+      "clout": 6,
+      "hours_weekly": -2,
+      "closeness": {
+       "kid": -1,
+       "partner": -1
+      },
+      "flag": "took_harborline"
+     }
+    },
+    {
+     "label": "Stay",
+     "effects": {
+      "joy": 4,
+      "clout": -4,
+      "flag": "stayed_put"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dl_cosign",
+   "name": "Marcus Needs a Co-Signer",
+   "act": 2,
+   "text": "His startup needs a loan. The bank needs your name under his.",
+   "options": [
+    {
+     "label": "Sign",
+     "effects": {
+      "closeness": {
+       "friend": 3
+      },
+      "flag": "cosigned",
+      "later": "Act 3: d6 1-2 the startup folds and you owe $1,500; 4-6 Marcus pays you $800 'interest, you idiot'."
+     }
+    },
+    {
+     "label": "Say no, kindly",
+     "effects": {
+      "closeness": {
+       "friend": -1
+      },
+      "flag": "wouldnt_cosign"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dl_rival_drowning",
+   "name": "Your Rival Is Drowning",
+   "act": 3,
+   "text": "A rival's deed is for sale at half price. They need the cash this week. You know why.",
+   "options": [
+    {
+     "label": "Buy it",
+     "effects": {
+      "deed_half_price": 1,
+      "joy": -4,
+      "flag": "bought_rival_deed"
+     }
+    },
+    {
+     "label": "Lend them the money",
+     "effects": {
+      "cash": -800,
+      "joy": 6,
+      "legacy": 1,
+      "flag": "helped_rival",
+      "later": "Act 4: the rival repays $1,000 and votes for you at the Corner Office."
+     }
+    },
+    {
+     "label": "Stay out of it",
+     "effects": {}
+    }
+   ]
+  },
+  {
+   "id": "dl_overtime_recital",
+   "name": "Overtime, Thursday Night",
+   "act": 1,
+   "text": "The shift lead offers double pay Thursday 6 to midnight. Robin's recital is Thursday at 6.",
+   "options": [
+    {
+     "label": "Take the shift",
+     "effects": {
+      "cash": 340,
+      "burnout": 1,
+      "break_promise": "pr_kid_recital"
+     }
+    },
+    {
+     "label": "Go to the recital",
+     "effects": {
+      "keep_promise": "pr_kid_recital",
+      "clout": -2
+     }
+    }
+   ],
+   "note": "Only fires if pr_kid_recital is live. The mechanical heart of the whole system, on purpose, in Act 1."
+  },
+  {
+   "id": "dl_mom_fall",
+   "name": "Mom Had a Fall",
+   "act": 3,
+   "text": "She's fine. Mostly. She needs someone for two weeks.",
+   "options": [
+    {
+     "label": "Move her in with you",
+     "effects": {
+      "hours_weekly": -4,
+      "joy": 4,
+      "closeness": {
+       "parent": 3
+      },
+      "flag": "mom_moved_in",
+      "weeks": 2
+     }
+    },
+    {
+     "label": "Pay for a nurse",
+     "effects": {
+      "cash": -1200,
+      "closeness": {
+       "parent": 1
+      }
+     }
+    },
+    {
+     "label": "Your sibling can handle it",
+     "effects": {
+      "closeness": {
+       "parent": -2
+      },
+      "flag": "sibling_handled_it"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dl_layoff_list",
+   "name": "The List",
+   "act": 3,
+   "text": "Your manager asks you to rank your team for the layoffs. Your name stays off if you do.",
+   "options": [
+    {
+     "label": "Rank them",
+     "effects": {
+      "clout": 6,
+      "joy": -8,
+      "flag": "ranked_team"
+     }
+    },
+    {
+     "label": "Refuse",
+     "effects": {
+      "clout": -6,
+      "interview_bonus": -2,
+      "closeness": {
+       "mentor": 2
+      },
+      "flag": "refused_list"
+     }
+    },
+    {
+     "label": "Put yourself on it",
+     "effects": {
+      "cash": 2400,
+      "job_lost": 1,
+      "joy": 4,
+      "closeness": {
+       "mentor": 3
+      },
+      "flag": "took_the_package"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dl_dream_or_rent",
+   "name": "The Dream or the Rent",
+   "act": 2,
+   "text": "The money you saved for your Ambition is exactly this month's rent increase.",
+   "options": [
+    {
+     "label": "Pay the rent",
+     "effects": {
+      "cash": -600,
+      "milestone_progress": 0
+     }
+    },
+    {
+     "label": "Move somewhere cheaper",
+     "effects": {
+      "housing_down": 1,
+      "joy": -6,
+      "commute_hours": 2
+     }
+    },
+    {
+     "label": "Spend it on the dream",
+     "effects": {
+      "milestone_progress": 1,
+      "cash": -600,
+      "debt": 600
+     }
+    }
+   ]
+  },
+  {
+   "id": "dl_credit",
+   "name": "Whose Idea Was It?",
+   "act": 2,
+   "text": "The boss loves the plan. The boss thinks it was yours. It was your coworker's.",
+   "options": [
+    {
+     "label": "Take the credit",
+     "effects": {
+      "clout": 8,
+      "joy": -3,
+      "flag": "took_credit",
+      "later": "The coworker becomes a rival's ally in Act 3: one Reply-All HR event aimed at you."
+     }
+    },
+    {
+     "label": "Correct the boss",
+     "effects": {
+      "clout": 2,
+      "joy": 4,
+      "legacy": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "dl_sam_job",
+   "name": "Sam Got Offered a Job Out of Town",
+   "act": 3,
+   "text": "It's a good job. It's three hours away.",
+   "options": [
+    {
+     "label": "Tell Sam to take it; you'll make it work",
+     "effects": {
+      "closeness": {
+       "partner": 2
+      },
+      "hours_weekly": -3,
+      "flag": "long_distance"
+     }
+    },
+    {
+     "label": "Ask Sam to stay",
+     "effects": {
+      "closeness": {
+       "partner": -1
+      },
+      "flag": "asked_sam_to_stay"
+     }
+    },
+    {
+     "label": "Go with Sam",
+     "effects": {
+      "job_lost": 1,
+      "joy": 10,
+      "closeness": {
+       "partner": 3
+      },
+      "flag": "followed_sam",
+      "note": "Restarts your path at Tier 2 in a new district: the rarest ending."
+     }
+    }
+   ]
+  },
+  {
+   "id": "dl_honest_reference",
+   "name": "The Reference",
+   "act": 4,
+   "text": "A friend's kid needs a job reference. They weren't very good at the job.",
+   "options": [
+    {
+     "label": "Write a glowing one",
+     "effects": {
+      "closeness": {
+       "friend": 1
+      },
+      "clout": -3,
+      "flag": "glowing_reference"
+     }
+    },
+    {
+     "label": "Write an honest one",
+     "effects": {
+      "closeness": {
+       "friend": -1
+      },
+      "clout": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dl_found_wallet",
+   "name": "The Wallet on the Train",
+   "act": 1,
+   "text": "$400 cash. A driver's license. A photo of three kids.",
+   "options": [
+    {
+     "label": "Return it",
+     "effects": {
+      "joy": 5,
+      "legacy": 1,
+      "later": "Act 2: the owner turns out to run the Trades Hall; +3 on one Interview."
+     }
+    },
+    {
+     "label": "Keep the cash, mail the license",
+     "effects": {
+      "cash": 400,
+      "joy": -5,
+      "flag": "kept_the_cash"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dl_last_shift",
+   "name": "One More Year",
+   "act": 4,
+   "text": "You hit your number. HR offers a retention bonus to stay one more year. Your Ambition is one milestone away.",
+   "options": [
+    {
+     "label": "Stay one more year",
+     "effects": {
+      "cash": 3000,
+      "milestone_lock": 1,
+      "flag": "stayed_one_more"
+     }
+    },
+    {
+     "label": "Walk out and finish the dream",
+     "effects": {
+      "job_lost": 1,
+      "milestone_progress": 1,
+      "joy": 15,
+      "flag": "walked_out"
+     }
+    }
+   ],
+   "note": "Fires once, week 20+, only if milestone is 2 and money is at or above the Standard Target. The game's last real question."
+  }
+ ],
+ "ending": {
+  "how": "At week 24 (or an early win): read the Ambition's line for its stage, one line per cast member by Closeness band (-2, 0, 2, 5; use the nearest at or below), a money line, then the SHAPE OF YOUR LIFE title from the table. Then up to three flag lines (memories) the player earned, chosen by weight.",
+  "money_bands": {
+   "broke": "Under $2,000: You got by. Some months were close.",
+   "steady": "$2,000-$15,000: You're fine. Fine is underrated.",
+   "comfortable": "$15,000-$40,000: You never check the price of eggs.",
+   "rich": "Over $40,000: You have someone for your money, and they have someone."
+  },
+  "shapes": [
+   {
+    "title": "The Corner Office, Alone",
+    "when": "money rich or comfortable; total Closeness under 3; milestone 0-1",
+    "line": "You won. The view is very good. It's quiet up here."
+   },
+   {
+    "title": "The Full Table",
+    "when": "total Closeness 15+; milestone 2-3",
+    "line": "There isn't enough room at your table for everyone. Somebody always brings a folding chair."
+   },
+   {
+    "title": "The One Who Did It",
+    "when": "milestone 3; money steady or better",
+    "line": "You did the thing you said you'd do. Most people don't. You know that now."
+   },
+   {
+    "title": "Rich and Loved",
+    "when": "money rich; total Closeness 12+; milestone 2+",
+    "line": "It is possible. It took everything. You'd do it again."
+   },
+   {
+    "title": "The Good Neighbor",
+    "when": "money broke or steady; total Closeness 10+",
+    "line": "You never got ahead. Everyone you love would come if you called at 3 AM."
+   },
+   {
+    "title": "Almost",
+    "when": "milestone 2 exactly; flag stayed_one_more",
+    "line": "One more year became two. The dream is still one step away. It's always going to be one step away. Unless."
+   },
+   {
+    "title": "The Long Way Home",
+    "when": "flag followed_sam OR flag walked_out",
+    "line": "You left the ladder halfway up. You don't look back at it much."
+   },
+   {
+    "title": "The Grind",
+    "when": "none of the above",
+    "line": "Twenty-four weeks. You worked hard. Next year you're going to do the thing. You mean it this time."
+   }
+  ],
+  "memory_lines": {
+   "missed_recital": "Robin's recital is on a video on your phone. You've watched it eleven times.",
+   "career_day": "At Career Day, Robin introduced you as 'my parent, who is very important, sometimes.'",
+   "gave_toast": "Your toast at Marcus's wedding is still the one people quote.",
+   "recipes": "The recipe book is in Ruth's handwriting and yours, on alternating pages.",
+   "refused_list": "You wouldn't make the list. Three people still have jobs because of it, and they don't know.",
+   "ranked_team": "You made the list. You think about the names sometimes.",
+   "helped_rival": "Your rival sends you a fruit basket every year. It's always pears. Nobody knows why.",
+   "kept_the_cash": "You think about the photo of the three kids more than the $400.",
+   "cosigned": "You and Marcus have a joke about the loan that nobody else gets.",
+   "mom_moved_in": "For two weeks your mother lived with you and reorganized your kitchen. You haven't moved anything back.",
+   "talked": "You and Sam talked. It was the hardest hour of the year and the best one.",
+   "walked_out": "You walked out of the building on a Tuesday at 2 PM and the sun was very bright."
+  }
+ },
+ "integration": {
+  "board_hooks": {
+   "Family Milestone (8, 22)": "deals a Promise card from the cast member with the lowest Closeness (they reach out first).",
+   "Life Crossroads (1, 15)": "deals a dilemma for the current act, or advances the Ambition if a milestone's needs are met.",
+   "Payday / Hustle (5, 26)": "if any Promise is overdue, the Ticker carries a small line about it.",
+   "Street Wildcard (24)": "a cast member's 'life without you' beat happens here (Sam's pottery, Marcus's startup, Robin turns ten)."
+  },
+  "shop_hooks": {
+   "Apology Flowers (GRL-05)": "also restores 1 Closeness with one cast member after a broken promise (once per person per act).",
+   "Spa Day / Comedy Club Night": "may be played WITH a cast member: they gain +1 Closeness too."
+  },
+  "rivals": {
+   "Tanner Vance": "has a daughter's softball season; you see him leave work early in Act 2. If you cover his shift, his Grinder bias drops for the rest of the game.",
+   "Sloane Mercer": "burns out in Act 3 (a visible Ticker beat). The Rival Is Drowning dilemma fires for her if her Burnout is highest.",
+   "Devon Cho": "has a dream too (the Ticker hints 'Cho seen at the airport, again'): a sailboat. If he loses big on a crash, he sells it in Act 4 and the Ticker says so."
+  },
+  "act_beats": {
+   "1": "Minimum Wage, Maximum Rent: the Recital dilemma and the Wallet. The player learns that time has a price.",
+   "2": "The Cubicle Ladder: promotion, co-signing, credit. The career starts asking for the people.",
+   "3": "The Squeeze: Mom's fall, the List, Sam's job, the mentor retires. The hardest act on purpose.",
+   "4": "Peak Velocity: the reference, Career Day, the wedding, One More Year. The bill for every choice comes due, kindly."
+  },
+  "difficulty": {
+   "story": "Promises due one week later; broken promises cost half Closeness.",
+   "thick": "As written.",
+   "master": "Promises due as written; each cast member asks once more per act."
+  }
+ },
+ "build_notes": {
+  "coro": "Add the new keys to the engine and sim; measure the hours cost of keeping everything (target: about one shift a week) and how often each ending fires across 1,000 bots (target: no shape over 30%, 'The Grind' under 25%).",
+  "netrunner": "Promise cards in the hand with a due-week badge; a Closeness strip on the HUD (five faces); the ending screen as pages: Ambition line, five people, money, title, memories.",
+  "shakespeare": "Voice pass on every line; Ticker lines for the life-without-you beats and for overdue promises. Crosstown's voice is dry modern satire with a soft centre: the people are never the joke.",
+  "dexter": "Five cast portraits in two moods each (warm/cold); an Ambition card frame; an ending page layout.",
+  "paralegal": "Screen names and the ten Ambitions (all generic; no brands or real people)."
+ }
+}

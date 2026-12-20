@@ -1,0 +1,194 @@
+{
+ "format": "grindline_077_balance/1",
+ "about": "0.7.7 (GEM-202): Clock's P0_GEM-182 whole-game balance (Drops/GRINDLINE/balance_076, 21:26 and 21:53 PT) and the P2_GEM-199 0.7.4b numbers that 0.7.5/0.7.6 had not taken. Applied by grindline076.install() for every non-legacy game; --legacy-053/061 keep the old rules.",
+ "win_conditions": {
+  "polymath": {
+   "credentials": 100,
+   "min_tracks": 4,
+   "joy": 85,
+   "min_bankroll": 80,
+   "min_tier": 5,
+   "max_burnout_hangry": 0,
+   "min_joy": 82
+  },
+  "early_retirement": {
+   "min_liquid_after_loft": 2000
+  },
+  "corner_office": {
+   "min_tier": 6,
+   "clout": 90,
+   "bankroll": 80,
+   "min_joy": 80
+  }
+ },
+ "loft_buyout_by_mode": {
+  "standard_36": 10500,
+  "extended_48": 12000,
+  "endless": 10500,
+  "classic_24": 8000
+ },
+ "paths": {
+  "entrepreneur": {
+   "shift_pay": [
+    68,
+    110,
+    160,
+    220,
+    290,
+    365
+   ],
+   "signature": {
+    "2": {
+     "passive_weekly": 75
+    },
+    "4": {
+     "passive_weekly": 140
+    },
+    "6": {
+     "cash": 750
+    }
+   }
+  },
+  "healthcare": {
+   "shift_pay": [
+    155,
+    245,
+    355,
+    490,
+    645,
+    810
+   ],
+   "signature": {
+    "6": {
+     "cash": 700
+    }
+   }
+  },
+  "creator": {
+   "shift_pay": [
+    100,
+    170,
+    260,
+    365,
+    490,
+    625
+   ]
+  },
+  "corporate": {
+   "shift_hours": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "shift_pay": [
+    150,
+    235,
+    345,
+    480,
+    640,
+    820
+   ],
+   "signature": {
+    "2": {
+     "cash": 0
+    },
+    "6": {
+     "cash": 650
+    }
+   }
+  },
+  "tech": {
+   "shift_pay": [
+    145,
+    225,
+    335,
+    465,
+    615,
+    780
+   ],
+   "signature": {
+    "6": {
+     "cash": 650
+    }
+   }
+  },
+  "trades": {
+   "shift_hours": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "shift_pay": [
+    135,
+    215,
+    315,
+    440,
+    580,
+    740
+   ]
+  },
+  "hospitality": {
+   "shift_pay": [
+    120,
+    195,
+    290,
+    405,
+    540,
+    695
+   ]
+  }
+ },
+ "difficulty_modifiers": {
+  "story": {
+   "start_bonus": 400,
+   "rival_shift_mult": 0.9,
+   "human_interview_bonus": 1,
+   "weekly_food_cost_delta": 0,
+   "burnout_clinic_mode": "sabbatical"
+  },
+  "thick": {
+   "start_bonus": 0,
+   "rival_shift_mult": 1.0,
+   "human_interview_bonus": 0,
+   "weekly_food_cost_delta": 0,
+   "burnout_clinic_mode": "hard_loss"
+  },
+  "master": {
+   "start_bonus": -200,
+   "rival_shift_mult": 1.08,
+   "human_interview_bonus": -1,
+   "weekly_food_cost_delta": 15,
+   "burnout_clinic_mode": "hard_loss"
+  }
+ },
+ "endless": {
+  "inflation": {
+   "start_week": 37,
+   "step_weeks": 12,
+   "step_pct": 0.12,
+   "cap": 2.5
+  },
+  "wealth_tax": {
+   "enabled": true,
+   "start_week": 36,
+   "bracket_1_nw": 40000,
+   "bracket_1_weekly_pct": 0.015,
+   "bracket_2_nw": 100000,
+   "bracket_2_weekly_pct": 0.025,
+   "_note": "Clock gave weekly percentages per bracket; the build charges them on the net worth inside each bracket (marginal), Sundays, Year 2 and on. Clock to confirm."
+  }
+ },
+ "night_market_074b": {
+  "dumpling_max_uses_per_week": 1,
+  "swap_meet_fee": 20,
+  "swap_meet_max_uses_per_week": 1,
+  "lucky_hat_cost": 380,
+  "pocket_ledger_dividend_pct": 10
+ }
+}

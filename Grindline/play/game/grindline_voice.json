@@ -1,0 +1,558 @@
+{
+ "_about": "GRL-03, Shakespeare, v0.3 2026-12-17 (hand-play fixes; v0.2 2026-12-16). GRINDLINE's voice for NetRunner to load. Every line fits one ticker line. Placeholders: {who} = 'You' or a rival's first name (all news lines read right either way), {title} job title, {house} housing name, {gear} item with its article, {winner} rival's full name, {how} the win's name, {week} week number. All original.",
+ "ticker_host": {
+  "name": "Roz Tuttle",
+  "bio": "Roz has read the Crosstown Ticker every Sunday night for twenty-two years, from a booth above a laundromat on Canal Street. She has been promoted twice, laid off once, and rehired by the same manager, who did not recognize her.",
+  "voice": "Dry, warm, unhurried. Sounds like a friend who has seen every kind of Monday. Teases the city, the market and the rivals; never the player. Signs off every show the same way.",
+  "sign_on": [
+   "Good evening, Crosstown. It's Sunday, so it's me. Let's see what the week did to you.",
+   "This is Roz Tuttle on the Ticker. Put the kettle on; the numbers are in.",
+   "Evening, everyone. Another forty hours gone. Here's where they went."
+  ],
+  "sign_off": [
+   "That's the Ticker. Get some sleep. Monday doesn't care, but I do.",
+   "Roz Tuttle, signing off. Iron your shirt tonight; you won't do it in the morning.",
+   "That's the week. Be kind to the barista. They know things."
+  ]
+ },
+ "market": {
+  "crash": [
+   "The Exchange fell down the stairs this week. It says it's fine. It is not fine.",
+   "Markets crashed. Every portfolio in Crosstown is now a learning experience.",
+   "Red across the board. Somewhere a man is refreshing his app as if it might apologize.",
+   "A hard week on the Exchange. If you sold on Monday, please don't tell anyone at lunch."
+  ],
+  "dip": [
+   "Markets slipped a little. Nobody can say why, which is what analysts are paid for.",
+   "A small dip. The kind your uncle calls 'a buying opportunity' and your aunt calls 'Tuesday'.",
+   "Prices sagged. CloudBox blamed the weather. CloudBox has no windows.",
+   "Down a touch this week. Breathe. Then look away from the app."
+  ],
+  "calm": [
+   "A quiet week on the Exchange. Even the numbers looked like they wanted a nap.",
+   "Nothing moved much. Enjoy it. Boredom is the most underrated asset class.",
+   "Flat markets. The traders spent the week arguing about where to get lunch.",
+   "Steady as she goes. The Crosstown Index did nothing, beautifully."
+  ],
+  "bull": [
+   "Markets up. Half the office now has opinions about dividends.",
+   "A good week. Your portfolio is smiling. Try not to let it go to its head.",
+   "Prices climbed. The man who sold everything last month is very quiet tonight.",
+   "Green on the board. Somebody in Midtown just said 'to the moon' out loud, at work."
+  ],
+  "boom": [
+   "Boom week. CloudBox is up so far it has hired a second CloudBox.",
+   "Everything went up. Enjoy it. Up has a habit of remembering the way down.",
+   "Record highs. The Exchange is ringing a bell it bought for the occasion.",
+   "A roaring week. If you feel like a genius, that is the market's favorite feeling to sell you."
+  ]
+ },
+ "events": {
+  "Check-Engine Symphony": [
+   "A car in Crosstown played every warning light at once this week. Encore: three hundred dollars.",
+   "The little orange engine light came on. It never says which engine. It only says 'money'."
+  ],
+  "Surprise Dental Crown": [
+   "One bite of a toffee apple, and a tooth asked for a promotion. Crowns aren't cheap.",
+   "The dentist said 'hmm'. Nothing good ever came after a dentist's 'hmm'."
+  ],
+  "Crosstown Transit Strike": [
+   "The trains stopped this week. Crosstown discovered, briefly, that it owns legs.",
+   "Transit strike. Everyone was late, which meant nobody was."
+  ],
+  "Building Boiler Burst": [
+   "A boiler gave up on Southside. The radiators went cold and the landlord went quiet.",
+   "No hot water this week. Several tenants have taken up the brisk shower as a personality."
+  ],
+  "Flu Wave at the Office": [
+   "Flu went round the office this week. It started with the one person who 'never gets sick'.",
+   "Half the floor called in sick. The other half came in sick, which is worse."
+  ],
+  "Algorithmic Windfall": [
+   "A trading program somewhere sneezed, and money fell out. Some of it landed on you.",
+   "The algorithms had a generous afternoon. Nobody knows why. Nobody is asking."
+  ],
+  "Tax Refund Day": [
+   "Refunds came in. For one glorious afternoon, the government owed you.",
+   "Tax refund day. Spend it wisely, or at least spend it on something with a warranty."
+  ],
+  "Midtown Networking Gala": [
+   "The Midtown Gala: three hundred business cards, two good conversations, one tiny sandwich.",
+   "Gala night. Everyone said 'let's grab coffee'. Nobody will grab coffee."
+  ],
+  "Surprise Inheritance": [
+   "A great-aunt nobody remembered remembered somebody. Mind the small print.",
+   "Surprise inheritance this week. Turns out cousin Ferdy was saving all along."
+  ],
+  "Small Claims Court": [
+   "Small claims court this week. The judge has seen it all, and is seeing it again.",
+   "A dispute over a fence, a deposit and a dog. Everyone lost the afternoon."
+  ],
+  "Reply-All HR Mediation": [
+   "Somebody hit Reply All. Now there's a meeting about the meeting about the email.",
+   "HR mediation this week. The room had a whiteboard, a box of tissues and no windows."
+  ],
+  "Mom Needs Help Moving": [
+   "Mom is moving. The boxes are labeled 'kitchen' and every one of them is books.",
+   "A weekend of stairs, tape and 'just one more load'. Call your mother. Then lift."
+  ],
+  "Mandatory Off-Site Retreat": [
+   "Off-site retreat this week. Trust falls were mandatory. Trust was optional.",
+   "The company went to a lake to talk about synergy. The lake was not consulted."
+  ],
+  "Wrong Train!": [
+   "Someone got on the wrong train and saw a whole new part of Crosstown. Against their will.",
+   "Wrong train. A scenic tour of the outer depots, free of charge, plus a missed shift."
+  ]
+ },
+ "rivals": {
+  "Tanner Vance": {
+   "street_bump": [
+    "Tanner: 'Clocked in before the sun. You? Thought so.'",
+    "Tanner: 'Nice shoes. Bet they've never seen a building site.'",
+    "Tanner: 'I don't do shortcuts. I do the long way, twice, and I win.'",
+    "Tanner: 'Your coffee costs more than my lunch. Just saying.'"
+   ],
+   "promoted": [
+    "Tanner's promoted. He's already telling the new hires about the old days. Last month.",
+    "Tanner moved up. He celebrated by working a double."
+   ],
+   "fallen": [
+    "Tanner's run out of road this week. Even grinders need a rest.",
+    "Tanner hit the wall. He says it was the wall's fault. The wall is not commenting."
+   ],
+   "won": [
+    "Tanner wins the season, the slow way, the only way he knows.",
+    "Tanner takes it. Somewhere, a toolbox is very proud."
+   ]
+  },
+  "Sloane Mercer": {
+   "street_bump": [
+    "Sloane: 'I saw your numbers. I won't say anything. I don't need to.'",
+    "Sloane: 'Let's circle back. Never.'",
+    "Sloane: 'Ambition's a lovely hobby. I made it a job.'",
+    "Sloane: 'Don't take it personally. I never do.'"
+   ],
+   "promoted": [
+    "Sloane's promoted again. Her new office has a view of your old one.",
+    "Sloane moved up. Her calendar has already moved the rest of us."
+   ],
+   "fallen": [
+    "Sloane overreached this week. Rare. Expensive. She'll pretend it was a strategy.",
+    "Sloane's taking 'time to reflect'. Her assistant is reflecting harder."
+   ],
+   "won": [
+    "Sloane wins the season. She would like it minuted.",
+    "Sloane takes the top floor. She thanked the team. In that order."
+   ]
+  },
+  "Devon Cho": {
+   "street_bump": [
+    "Devon: 'Got a tip. Can't say. Huge. Probably legal.'",
+    "Devon: 'Diversify? I'm all in on three different everythings.'",
+    "Devon: 'Risk is just money that hasn't happened yet.'",
+    "Devon: 'Lunch is on me, if CloudBox opens up. Otherwise it's on you.'"
+   ],
+   "promoted": [
+    "Devon got promoted. He says it was skill. His spreadsheet says it was a coin.",
+    "Devon moved up. He's already put the raise on something with a ticker."
+   ],
+   "fallen": [
+    "Devon's moonshot came back down. He's fine. He's always fine, until Thursday.",
+    "Devon went bust this week. He's calling it 'a reset'. Again."
+   ],
+   "won": [
+    "Devon wins the season. Nobody, including Devon, saw that coming.",
+    "Devon takes it. The odds are still filing a complaint."
+   ]
+  }
+ },
+ "flaws": {
+  "Refurbished Hotplate": "The hotplate has two settings: off, and smoke alarm.",
+  "E-Scooter": "The e-scooter died on a hill, and you pushed it home like a shopping cart.",
+  "Used Hatchback": "The hatchback won't start when it's cold, warm, or a Tuesday.",
+  "Espresso Rig": "The espresso rig made one perfect cup, then decided to be a kettle.",
+  "Dual-Monitor Rig": "One monitor flickers. It only flickers during meetings.",
+  "Noise-Canceling Cans": "The noise-canceling cans now cancel one ear, and only one.",
+  "Tailored Suit": "The suit's seam gave way at the worst handshake of the year.",
+  "Smart Home Hub": "The smart home hub locked you out to save energy. It was very pleased."
+ },
+ "grudges": [
+  {
+   "act_you": "You take the last seat at the Midtown Gala, the one beside the hiring manager.",
+   "act_back": "Two Acts later, Sloane takes the corner desk you were promised. She never mentions the seat."
+  },
+  {
+   "act_you": "You undercut Tanner on a weekend flip, the same street, the same week.",
+   "act_back": "Later, Tanner bids on the deed you wanted, and pays too much just to win it."
+  },
+  {
+   "act_you": "You tell the office Devon's 'sure thing' wasn't.",
+   "act_back": "Later, Devon's next tip is real, and he tells everyone but you."
+  },
+  {
+   "act_you": "You skip Tanner's leaving drinks for a night class.",
+   "act_back": "Later, Tanner signs off on your building inspection. Slowly. Very, very slowly."
+  }
+ ],
+ "herald": {
+  "openings": [
+   "Every life in Crosstown is a column of numbers. Yours had some interesting ones.",
+   "They say you can't count a life. The Herald has tried anyway.",
+   "Twenty-four weeks, forty hours each, and one person deciding what they were for.",
+   "You arrived with a bag, a badge and a plan. Two of those lasted.",
+   "Crosstown didn't notice you at first. Crosstown doesn't notice anyone at first.",
+   "This is the story of a season, told mostly through receipts."
+  ],
+  "closings": [
+   "Whatever the numbers say, you were here, and you kept going. That counts.",
+   "There's always another season. The trains start at six.",
+   "The city will forget the score. Your friends will remember the stories.",
+   "You can rest now. Even the Ticker takes Mondays off. It doesn't, but it should.",
+   "Next season, Crosstown. Same streets, new chances, slightly better shoes."
+  ],
+  "closings_lose": [
+   "And so the season ends, as they do, with someone else's name on the door.",
+   "Next year the name on the door could be yours. The door isn't going anywhere."
+  ],
+  "closings_win": [
+   "Your name is on the door now. Somebody will want it next season. Let them try.",
+   "You won. Take Monday off. Crosstown will survive a day without you. Probably."
+  ],
+  "_how": "closings: any ending. closings_win: only when the player won. closings_lose: only when a rival won or nobody did."
+ },
+ "welcome": {
+  "roz": [
+   "This is Roz Tuttle on the Crosstown Ticker, and you've just stepped off the train. Welcome. Hold the rail.",
+   "New in town? Good. Crosstown runs on forty-hour weeks, seven-card hands and three people who want your desk."
+  ],
+  "path_pitch": {
+   "corporate": "Corporate Climber: lanyards, lunches and a ladder with a line on every rung.",
+   "tech": "Tech & Code: fix the printer today, run the cloud tomorrow, explain it at every party.",
+   "trades": "Trades & Logistics: early starts, real tools, and the only job where the work stays done.",
+   "healthcare": "Healthcare & Wellness: long shifts, good shoes, and people who mean it when they say thank you.",
+   "creator": "Creator & Media: a camera, a ring light, and an audience that could be anyone. Or no one.",
+   "finance": "Finance & Markets: other people's money, your own nerves.",
+   "hospitality": "Hospitality & Culinary: hot kitchens, cold walk-ins, and regulars who know your name.",
+   "entrepreneur": "Entrepreneur / Hustler: no boss, no hours, no idea what next week looks like. Thrilling."
+  },
+  "difficulty": {
+   "story": "Story-heavy: Crosstown gives you a soft landing and a little cash in your pocket.",
+   "thick": "In the thick of it: the city as it is. Fair, busy, and not especially interested in you.",
+   "master": "Master: you arrive short of rent and long on nerve. Good luck. You'll need the other kind too."
+  },
+  "dice": "Interviews are a d20. Roll your own at the table, or let the Ticker's dice do it. Same odds either way."
+ },
+ "acts": {
+  "1": {
+   "open": "Act One: Minimum Wage, Maximum Rent. Everyone starts at the bottom. Some people like the view.",
+   "close": "That's Act One. You've paid rent every week of it. Each one felt personal."
+  },
+  "2": {
+   "open": "Act Two: The Cubicle Ladder. The rungs are closer together now. So are the elbows.",
+   "close": "End of Act Two. Halfway. Look how far you've come, then look at Sloane, then stop looking at Sloane."
+  },
+  "3": {
+   "open": "Act Three: The Squeeze. Bills, family and ambition all want the same Saturday.",
+   "close": "Act Three's done. If you're still standing, sit down. You've earned it."
+  },
+  "4": {
+   "open": "Act Four: Peak Velocity. Six weeks left. The city speeds up, and so does everyone in it.",
+   "close": "And that's the season. Crosstown goes quiet. For about a day."
+  }
+ },
+ "news": {
+  "promoted": [
+   "{who} got promoted to {title}. New badge, same coffee.",
+   "{who} made {title}. The nameplate is already slightly wrong.",
+   "{who} moved up to {title}. The old desk has been reassigned, mid-sandwich.",
+   "New {title}: {who}. Somebody bought a card. Most people signed it."
+  ],
+  "loft": [
+   "{who} bought a Harborline Loft. Exposed brick, river views, and a neighbor with opinions.",
+   "{who} owns a Harborline Loft now. The lift works. Mostly."
+  ],
+  "moved": [
+   "{who} moved into {house}. The boxes will stay packed until spring.",
+   "{who} signed for {house}. The landlord smiled. Landlords rarely smile.",
+   "{who} upgraded to {house}. Same furniture, nicer walls."
+  ],
+  "bankrupt": [
+   "{who} went broke and is sleeping on a friend's sofa. It's a good sofa.",
+   "{who} declared bankruptcy. The fresh start comes with a lot of forms.",
+   "{who} ran out of money this week. The city noticed. The city didn't help."
+  ],
+  "partner": [
+   "{who} moved in with a partner. Rent: halved. Opinions about towels: doubled.",
+   "{who} isn't living alone anymore. The fridge has labels now.",
+   "{who} found someone. Crosstown pretends not to be pleased. It's very pleased."
+  ],
+  "kid": [
+   "{who} had a baby. Sleep has been rescheduled indefinitely.",
+   "{who} is a parent now. Everything costs more, and is worth it.",
+   "{who} brought a small person home. The small person is in charge."
+  ],
+  "pet": [
+   "{who} adopted a rescue pet. Nobody knows who rescued whom.",
+   "{who} has a pet now. It has already eaten a work shoe.",
+   "{who} took home a shelter animal. Joy up. Sofa down."
+  ],
+  "burnout": [
+   "{who} burned out and checked into the Crosstown Clinic. Rest isn't weakness; it's maintenance.",
+   "{who} hit the wall this week. The Clinic has a bed, a window and no inbox.",
+   "{who} ran on empty until there was nothing left. Be gentle. It happens to the best."
+  ],
+  "gear": [
+   "{who} bought {gear}.",
+   "{who} splashed out on {gear}. It was on sale, which made it practically free.",
+   "{who} picked up {gear}. The receipt is somewhere.",
+   "{who} came home with {gear} and a bag the size of a sofa.",
+   "{who} bought {gear}. Nobody asked; everybody now knows."
+  ],
+  "deed": [
+   "{who} bought a deed in the district. Landlord era begins.",
+   "{who} bought a slice of Crosstown. The tenants have already noticed.",
+   "{who} invested in bricks. Bricks don't crash. Usually.",
+   "{who} bought another corner of Crosstown. The corner seems fine with it."
+  ],
+  "credential": [
+   "{who} finished a credential track. The certificate is framed; the frame cost more.",
+   "{who} graduated a night course. Still tired, but qualified.",
+   "{who} earned a credential. Somewhere, a former teacher feels vindicated.",
+   "{who} finished another course. The lanyard collection grows.",
+   "{who} passed the exam. The vending machine at Northgate is relieved to see them go.",
+   "{who} added a line to the résumé. It's a good line."
+  ]
+ },
+ "interview": {
+  "pass": [
+   "You got it. {title}. Try to look surprised when they tell the others.",
+   "Interview passed. They said 'welcome aboard' and meant it, probably.",
+   "You're the new {title}. HR will be in touch, slowly.",
+   "Offer letter signed. You've never been so pleased to fill in a tax form."
+  ],
+  "fail": [
+   "Not this time. They said 'we'll keep your details on file'. They won't.",
+   "No offer. They went with someone 'more aligned'. Nobody knows what that means.",
+   "Close, but no. Polish the shoes and try again.",
+   "The panel thanked you for your time. They spent it well; you spent it bravely.",
+   "No offer this time. The interviewer liked your shoes, for what that's worth.",
+   "They chose an internal candidate. There is always an internal candidate."
+  ]
+ },
+ "herald_result": {
+  "win": {
+   "Four-Meter Finish": "And then it happened: in week {week}, all four meters hit the top. Steady, sensible, and finally ahead.",
+   "Early Retirement": "In week {week} you retired early: debt-free, a loft by the river, and a lot of very relaxed mornings.",
+   "Corner Office": "In week {week} you took the Corner Office, clean record and all. The view is everything they said.",
+   "Polymath": "In week {week} you became Crosstown's polymath: three trades, good sleep, and no regrets.",
+   "Market Singularity": "In week {week} the market went vertical and so did you. The Exchange is still recovering."
+  },
+  "lost": [
+   "But in week {week}, {winner} took the season with {how}. You finished as {title}. Next time.",
+   "In week {week}, {winner} got there first, with {how}. You're {title}, and the season isn't the whole story.",
+   "{winner} won it in week {week} ({how}). You finished as {title}, with stories they'll never have."
+  ],
+  "none": [
+   "Week 24 came and went with nobody on top. You're still {title}, still in the game.",
+   "Nobody won this season. Crosstown shrugs, and opens again on Monday. You're {title}."
+  ],
+  "quiet": [
+   "It was a quiet life, the kind nobody writes headlines about. The best ones often are."
+  ]
+ },
+ "win_names": {
+  "Four-Meter Finish": "the Four-Meter Finish",
+  "Early Retirement": "Early Retirement",
+  "Corner Office": "the Corner Office",
+  "Polymath": "the Polymath",
+  "Market Singularity": "the Market Singularity"
+ },
+ "cards": {
+  "Standard Shift": "Eight hours, one lunch break, zero surprises. Probably.",
+  "Night Class": "Two hours, a plastic chair, and the person who always asks one more question.",
+  "Sunday Reset": "Laundry, groceries, and fifteen whole minutes on the sofa.",
+  "Coffee & Walk": "Two laps of the park and a coffee too hot to drink. Bliss.",
+  "Weekend Flip": "Buy it Saturday, clean it Sunday, sell it to someone with less time.",
+  "Coffee Chat": "Twenty minutes, one flat white, and a name worth remembering.",
+  "Industry Mixer": "Name badge on, small talk up. Someone here knows someone.",
+  "Double Down": "More hours, more money, more of that twitch in your eye.",
+  "Margin Gamble": "Borrowed money, borrowed confidence. Both are due back.",
+  "Networking Lunch": "Nobody eats at a networking lunch. Everyone remembers who paid.",
+  "Delegate": "The fine art of making your job someone else's opportunity.",
+  "Golden Parachute": "A soft landing, handsomely padded, signed in advance.",
+  "Automate Script": "Twelve hours writing a script that saves you five minutes a week. Worth it.",
+  "Work From Home": "Same work, no commute, the cat at every meeting.",
+  "Equity Vest": "Paper money turns into real money. Don't spend it twice.",
+  "Overtime Surge": "Long day, good pay, sore shoulders. A classic.",
+  "Tool Belt": "Everything you need, on your hips, already paid for.",
+  "No-Bid Contract": "Nobody else got asked. Nobody else got paid.",
+  "Triage": "Who needs you most, right now? Decide fast. Decide well.",
+  "Double Shift": "Sixteen hours, two coffees, one very long drive home.",
+  "Private Practice": "Your name on the door. Your rules. Your paperwork, too.",
+  "Sponsor Read": "Thirty seconds about a mattress you've never slept on.",
+  "Viral Clip": "Eleven seconds of luck, two million views, and no idea why.",
+  "Syndication Deal": "Your work, everywhere, while you sleep.",
+  "Limit Order": "Buy low, sell high, and set an alarm in case you forget.",
+  "Short Sell": "Betting that something goes down. Some people enjoy it too much.",
+  "Insider Signal": "A hunch that feels like knowledge. Tread carefully.",
+  "Tip Jar": "Every coin is a thank-you. Every note is a small miracle.",
+  "House Regulars": "They don't need a menu. They need you.",
+  "Franchise Royalties": "Your recipe, in twelve kitchens, paying you rent.",
+  "Side Hustle": "A second job you chose. That makes it different. Apparently.",
+  "Scale Up": "More staff, more stock, more sleepless nights.",
+  "Buyout Check": "Someone wants what you built. Enough to pay for it."
+ },
+ "places": {
+  "Walk-Up Apts": "Five floors, no lift, and the best stairs-based fitness program in the city.",
+  "Life Crossroads": "Every road in Crosstown meets here eventually. Choose carefully.",
+  "QuickCup Coffee": "Fast coffee for fast people. Slow line.",
+  "Gridlock Zone": "Traffic so thick you could walk across it. People have.",
+  "Pawn & Refurb": "Second-hand everything, first-hand bargains, third-hand warranties.",
+  "Payday / Hustle": "The best two words in Crosstown. Spend wisely.",
+  "Corner Bodega": "Open always, knows everyone, sells exactly what you forgot.",
+  "Northgate Campus": "Lecture halls, night classes, and one very determined vending machine.",
+  "Family Milestone": "Birthdays, weddings, first steps. Put the phone down.",
+  "Trades Hall": "Where the work gets done, and the stories get told twice.",
+  "DMV / Permit Office": "Take a number. Take a seat. Take a deep breath.",
+  "Crosstown Clinic": "Clean sheets, kind nurses, and no email.",
+  "Market Pulse": "The Exchange takes its temperature. So do you.",
+  "Gym & Sauna": "Sweat out the week. Leave the burnout in the steam.",
+  "Midtown Towers": "Glass, steel and receptionists who have seen everything.",
+  "CTSE Exchange": "The Crosstown Stock Exchange. Loud, bright and full of hope.",
+  "Audit / Legal": "Everything you did, read back to you, slowly.",
+  "FinePrint Mutual": "Insurance that covers almost everything. Read the 'almost'.",
+  "City Hall / Courts": "Marble floors and very long corridors.",
+  "Harborline Lofts": "River views, exposed brick, and the quiet of arrival.",
+  "Auto & Tech": "Everything with a battery, a warranty, or both.",
+  "Street Wildcard": "Anything can happen on a Crosstown street. Usually something does.",
+  "Media Studio": "Lights, cameras and a producer asking for 'more energy'.",
+  "The Boardwalk": "Gulls, fries and the long walk to think it all over."
+ },
+ "tickers": {
+  "XTWN": "The whole city in one fund. Slow, steady, unbothered.",
+  "BECO": "BeanCo sells coffee, and coffee always sells.",
+  "MDLP": "MediLoop: health care, healthy dividends.",
+  "CLBX": "CloudBox: up, down and somewhere in between, all before lunch.",
+  "CRSC": "CrossCoin: nobody knows what it is. Everyone has an opinion."
+ },
+ "housing": {
+  "Southside Walk-Up": "Cheap rent, thin walls and a radiator that knocks at three a.m.",
+  "Midtown Studio": "One room, good light, a ten-minute walk to everywhere.",
+  "Northgate Condo": "A balcony, a parking space, and a residents' committee.",
+  "Harborline Loft": "The river, the brick, the arrival."
+ },
+ "subscriptions": {
+  "Meal-Kit Box": "Dinner arrives in a box with a recipe card and too much cardboard.",
+  "Fiber Gig-Net": "Fast internet. The buffering wheel is a distant memory.",
+  "Gym & Sauna Pass": "Your membership card, slightly worn. That's a good sign.",
+  "FinePrint Mutual": "Insurance for the days you hope never come."
+ },
+ "credentials": {
+  "Trade Workshop": "Hands-on, hard-hatted, and no exams on paper.",
+  "Business Seminar": "Slide decks and handshakes. Lots of handshakes.",
+  "Systems Lab": "Servers, cables and an instructor who never blinks.",
+  "Executive Fellowship": "Expensive, exclusive, and very good for the line under your name."
+ },
+ "gem24_ui_3d": {
+  "_coverage_note": "grindline_voice.json already provides herald.openings/closings/closings_win/closings_lose, herald_result.win/lost/none/quiet, and rivals.<name>.promoted/fallen/won. Only the 3D UI chrome labels below were missing.",
+  "deck_viewer": {
+   "deck_title": "YOUR DECK ({count} cards)",
+   "discard_title": "DISCARD PILE ({count} cards)",
+   "sort_note": "Sorted by name. Draw order stays a secret.",
+   "empty_deck": "Your deck is empty. It reshuffles on your next draw.",
+   "empty_discard": "Nothing in the discard pile yet. Clean week so far.",
+   "close_button": "Close"
+  },
+  "turn_speed": {
+   "label": "Speed",
+   "modes": [
+    "1x",
+    "2x",
+    "Instant"
+   ]
+  },
+  "rivals_summary": {
+   "header": "WHAT RIVALS DID · WEEK {week}",
+   "empty_week": "Quiet week across the table. Everybody kept their head down.",
+   "row_template": "{name}: {summary}",
+   "dismiss_button": "Got it"
+  },
+  "herald_endscreen": {
+   "masthead": "THE CROSSTOWN HERALD",
+   "edition_line": "SEASON FINAL · WEEK {week} · SEED {seed}",
+   "sections": {
+    "result": "THE FRONT PAGE",
+    "standings": "THE FINAL TALLY",
+    "heart": "THE LIFE YOU KEPT",
+    "rivals": "THE REST OF THE TABLE"
+   },
+   "buttons": {
+    "play_again_new_seed": "Play Again (New Seed)",
+    "replay_same_seed": "Replay Same Seed",
+    "quit": "Close Paper"
+   }
+  }
+ },
+ "ingame_060": {
+  "herald_intro": {
+   "_use": "Screen, shown once at the start of a season when news is on (text game: print once before Week 1; 3D: the doorstep modal, first week only). Not shown with --no-news.",
+   "title": "THE CROSSTOWN HERALD",
+   "lines": [
+    "Every Monday it lands on your doorstep, folded the wrong way.",
+    "One front-page story changes the week: the weather, the market, the shift board, the gossip.",
+    "The paper tells you what it does (look for EFFECT) and for how long.",
+    "Gear from the shops, like an umbrella, a bike pass or a flask, can shield you. When it does, the Herald says so.",
+    "Prefer the quiet life? Start the game with --no-news."
+   ],
+   "dismiss_text_game": "Press Enter to start the season.",
+   "dismiss_3d": "Click or press Enter to fold it away.",
+   "banner_tags": {
+    "herald": "THE CROSSTOWN HERALD",
+    "ripple": "RIPPLE EXTRA"
+   },
+   "counter_saved_prefix": "COUNTER SAVED YOU"
+  },
+  "bodega_cat": {
+   "pet_line": "   You spend your {rest_name} petting the cat (+2 Joy). It moves, offended.",
+   "_pet_line_note": "Replaces the 0.5.3 string 'You spend your {rest_name} petting the cat. It moves, offended.' Keeps the card name and the 'offended' joke the book already has; adds the Joy Clock ruled in GEM-20. Prompt option stays 'p pet the cat (spends your {rest_name})'. Suggested option text with the new reward: 'p pet the cat (spends your {rest_name}, +2 Joy)'.",
+   "pet_option": "p pet the cat (spends your {rest_name}, +2 Joy)",
+   "pet_free_week_line": "   The cat is Honorary Mayor this week. You pet it for free, and it permits this. (+2 Joy)",
+   "_pet_free_week_note": "Only if Anvil wires the 'free_bodega_cat' effect from the Herald headline 'Bodega Cat Voted Honorary Mayor'. Otherwise unused."
+  },
+  "promotion_gates": {
+   "_use": "GEM-20 ruling (Clock): Tier 5 interviews open week 13 (Act 3), Tier 6 week 19 (Act 4). {tier} is 5 or 6, {week} is 13 or 19. Locked lines show when a player who meets the Credential and Clout floors tries to interview early. Open lines are Roz one-liners for the Monday the gate opens.",
+   "locked": {
+    "5": "The panel isn't seeing Tier 5 candidates until week {week}. Until then, collect Credentials and friends.",
+    "6": "Tier 6 interviews don't open until week {week}. The corner office will keep, and so will the view.",
+    "generic": "Tier {tier} interviews open in week {week}. The panel is on its summer reading."
+   },
+   "open": {
+    "5": "Week {week}: Act {act_word}, and the Tier 5 doors swing open. Interviews start this week. Polish the good shoes.",
+    "6": "Week {week}: Act {act_word}, and Tier 6 opens. Mind the view up there; it's a long way down, and nobody takes the stairs."
+   },
+   "clout_slip": {
+    "_use": "-1 Clout (floor 0) in any week a seat plays no Network or Clout card.",
+    "lines": [
+     "No Network or Clout card this week, and the city noticed. Clout -1.",
+     "A week with no handshakes. People forget quickly in Crosstown. Clout -1.",
+     "Nobody saw you this week, so nobody remembered you. Clout -1."
+    ],
+    "at_floor": "No Network or Clout card this week. Your Clout is already at the floor, so there's nothing left to lose."
+   }
+  },
+  "help": {
+   "no_news": {
+    "option": "--no-news",
+    "short": "Play without the Crosstown Herald: no weekly front page.",
+    "argparse_help": "play without the Crosstown Herald (no weekly headlines; the game as it was in 0.5.3)",
+    "help_screen": [
+     "--no-news   Turns the Crosstown Herald off.",
+     "            No weekly headline, no counter gear mattering.",
+     "            The game plays without the paper; use --legacy-053 for 0.5.3 pacing too."
+    ],
+    "readme_line": "The Crosstown Herald (GEM-17, Quill and Anvil): every Monday one front-page story changes the week, with 12 pieces of counter gear in the shops that can shield you from it. `--no-news` turns it off."
+   }
+  }
+ }
+}

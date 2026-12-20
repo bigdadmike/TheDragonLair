@@ -1,0 +1,246 @@
+{
+ "format": "grindline_076_rules/1",
+ "about": "GRINDLINE 0.7.6 GM rulings and machine numbers (P1_GEM-185, Clock): Grudges, Family Table mode, Race Strip formulas, Role Decks default-on + tech_r03/r05 fixes, and GRL-10 Burnout Clinic + Heart pacing levers. Legacy flags (--legacy-053, --legacy-061) remain untouched.",
+ "grudges": {
+  "enabled": true,
+  "disabled_in_modes": [
+   "family_table"
+  ],
+  "triggers": {
+   "aimed_rival_card_aims": [
+    "steal",
+    "sabotage",
+    "move"
+   ],
+   "friendly_pay_cards_trigger_grudge": false,
+   "bumped_by_seat": true,
+   "property_outbid_or_bought_under_feet": true
+  },
+  "duration_weeks": 4,
+  "clears_on_payback": true,
+  "targeting_bias": {
+   "aimed_card_weight_mult": 2.0,
+   "prefer_bump_grudge_target": true,
+   "still_respects_no_back_to_back_aim": true,
+   "still_respects_max_one_bump_per_target_per_week": true,
+   "never_target_human_on_story": true
+  },
+  "caps": {
+   "max_active_grudges_per_rival": 1,
+   "new_grudge_overwrites_existing": true,
+   "same_pair_cooldown_weeks": 8,
+   "max_rivals_grudging_same_target": 2
+  },
+  "human_grudges_ticker_only": true,
+  "human_grudge_note": "Human seats never get forced targeting; tracking who last hit/bumped the human is used only for fun Roz Tuttle Ticker lines when the human hits or bumps them back."
+ },
+ "family_table": {
+  "mode_id": "family_table",
+  "difficulty_baseline": "story",
+  "starting_cash_bonus": 150,
+  "interaction_cards_off": [
+   "i_take_credit",
+   "i_client",
+   "i_pastry",
+   "i_regular",
+   "i_shift_swap",
+   "i_con",
+   "i_steal_spotlight",
+   "i_expense_split",
+   "i_corner_chair",
+   "i_skim_retainer",
+   "i_briefcase_mixup",
+   "i_pitch_poach",
+   "i_replyall",
+   "i_459",
+   "i_ticket",
+   "i_monitor",
+   "i_spreadsheet",
+   "i_review",
+   "i_cc_manager",
+   "i_mandatory_sync",
+   "i_misfiled_invoice",
+   "i_router_reset",
+   "i_rumor_mill",
+   "i_panel_curveball",
+   "i_not_today",
+   "i_bounce",
+   "i_hr",
+   "i_ooo",
+   "i_polite_decline",
+   "i_forward_thread",
+   "i_compliance_cc",
+   "i_do_not_disturb",
+   "i_toll",
+   "i_hire_kid",
+   "i_surge_rent",
+   "i_quiet_favor"
+  ],
+  "interaction_cards_kept_friendly": [
+   "i_split",
+   "i_referral",
+   "i_group_gift",
+   "i_coffee_truce",
+   "i_finder_fee",
+   "i_office_collection"
+  ],
+  "movement_cards_off": [
+   "m_swap",
+   "m_wrongstop",
+   "m_gridlock",
+   "m_office_shuffle",
+   "m_bad_directions",
+   "m_cone_detour"
+  ],
+  "bump_human": false,
+  "bump_enabled": false,
+  "grudges_enabled": false,
+  "property_rival_rent_mult_to_human": 0.5,
+  "burnout_clinic_hard_loss": false,
+  "burnout_clinic_replacement": {
+   "mode": "mandatory_sabbatical",
+   "skip_weeks": 1,
+   "fee": 0,
+   "clout_delta": 0,
+   "shred_all_burnout": true
+  },
+  "heart_pacing": "story",
+  "herald": {
+   "enabled": true,
+   "gentle_override_count": 6,
+   "harsh_headlines_softened": [
+    "news_wth_flash_flood",
+    "news_wth_rolling_blackout",
+    "news_wth_transit_strike",
+    "news_mkt_market_crash",
+    "news_cty_rent_spike",
+    "news_wrk_city_audit"
+   ],
+   "max_hour_penalty": -1,
+   "cash_penalty_mult": 0.5
+  },
+  "play_card_button_only": true,
+  "human_auto_buy_off": true
+ },
+ "race_strip": {
+  "display_mode": "nearest_open",
+  "tie_break": [
+   "active_chase_path",
+   "four_meter",
+   "corner_office",
+   "polymath",
+   "early_retirement",
+   "market_singularity"
+  ],
+  "expand_all_five_on_hover_or_click": true,
+  "paths": {
+   "four_meter": {
+    "formula": "0.25*min(100,bankroll) + 0.25*min(100,clout) + 0.25*min(100,cred) + 0.25*min(100,joy)",
+    "weights": {
+     "bankroll": 0.25,
+     "clout": 0.25,
+     "cred": 0.25,
+     "joy": 0.25
+    },
+    "gate_badge": null
+   },
+   "early_retirement": {
+    "formula": "0.25*min(100,bankroll) + 0.25*min(100,joy) + 0.25*(100 if owns_loft else 0) + 0.15*max(0,100-debt/10) + 0.10*max(0,100-clutter*20)",
+    "cap_if_hard_req_unmet": 99,
+    "gate_badge": "LOFT + $0 DEBT"
+   },
+   "corner_office": {
+    "formula": "0.35*(tier/6*100) + 0.30*min(100,clout/clout_req*100) + 0.20*min(100,bankroll/bank_req*100) + 0.15*min(100,joy/joy_req*100)",
+    "week_limit_badge": "Wk <= {max_week}",
+    "closed_when": "week > max_week or not clean_record",
+    "closed_label": "CLOSED"
+   },
+   "polymath": {
+    "formula": "0.40*min(100,cred) + 0.30*min(100,bankroll/85*100) + 0.15*min(100,clout/80*100) + 0.15*min(100,joy/80*100)",
+    "gate_badge": null
+   },
+   "market_singularity": {
+    "formula": "0.70*min(100,net_worth/singularity_nw*100) + 0.30*min(100,unique_tickers/4*100)",
+    "boom_gate": {
+     "cap_when_not_boom": 95,
+     "badge_when_not_boom": "WAIT: BOOM",
+     "badge_when_boom": "BOOM LIVE"
+    }
+   }
+  }
+ },
+ "role_decks": {
+  "default_on_in_base_game": true,
+  "disable_flags": [
+   "--no-role-decks",
+   "--legacy-053",
+   "--legacy-061"
+  ],
+  "max_role_cards": 6,
+  "source_json": "Drops/GRINDLINE/role_decks_v1/GRL_role-decks_ARCHIMEDES_v1.json",
+  "card_fixes": {
+   "tech_r03": {
+    "name": "Clean Snippet Library",
+    "old_cost_h": 2,
+    "new_cost_h": 0,
+    "effect": "Next Study card this week costs -2h (min 1h)."
+   },
+   "tech_r05": {
+    "name": "Quick Shell Macro",
+    "old_cost_h": 3,
+    "new_cost_h": 1,
+    "old_regular_hours_week": 3,
+    "new_regular_hours_week": 4,
+    "burnout_cost": 1,
+    "once_per_week": true,
+    "effect": "Spend 1h -> +4 Regular Hours this week (net +3h) and +1 Burnout."
+   }
+  }
+ },
+ "grl10_watch_list": {
+  "lever_1_burnout_clinic": {
+   "decision": "YES (ship in 0.7.6)",
+   "monday_hand_clutter_trigger": 4,
+   "sunday_untreated_burnout_hangry_threshold": {
+    "story": 12,
+    "thick": 10,
+    "master": 8
+   },
+   "family_table_override": "mandatory_sabbatical (no hard loss)",
+   "_note_077": "0.7.7: Clock's GEM-182 v2 patch (21:53 PT), from Tally's 20-season Master diagnostic."
+  },
+  "lever_2_sloane_corner_office": {
+   "decision": "YES (ship in 0.7.6)",
+   "corner_office_requirements": {
+    "min_tier": 6,
+    "clout": 90,
+    "bankroll": 80,
+    "min_joy": 80
+   }
+  },
+  "lever_3_heart_closeness_pacing": {
+   "decision": "YES (ship in 0.7.6)",
+   "cast_start": {
+    "partner": 1,
+    "kid": 1,
+    "friend": 1,
+    "parent": 0,
+    "mentor": 0
+   },
+   "act_1_2_closeness_cap": 4,
+   "pr_parent_call_closeness_cap": 2,
+   "pr_parent_call_after_cap_joy": 2
+  },
+  "lever_4_dreams_and_endings": {
+   "decision": "TWEAK & SHIP IN 0.7.6 (verify 36w/48w scaling in P0_GEM-182)",
+   "dream_milestone_2_gate": "act >= 2",
+   "dream_milestone_3_gate": "act >= 3",
+   "long_way_home_only_for_followed_sam": true,
+   "full_table_closeness_total_min": 21
+  }
+ },
+ "role_hooks_077": {
+  "ctse_shield_cap": 600,
+  "_note": "fin_r11 pays back this week's drops on held CTSE shares (price now vs last Sunday close), up to the cap. Claude's number until Clock's GEM-204 rules it."
+ }
+}

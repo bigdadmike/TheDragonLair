@@ -1,0 +1,28 @@
+{
+ "_note": "0.7.4: expansions the player can tick on the new-game screen, Talisman style. Each entry names the module and class that starts it; later expansions drop in by adding an entry and their own module and data file, no change to the game code. The class is built as Class(here=, seed=, desk=, squares=, say=, ask=, auto=).",
+ "expansions": [
+  {
+   "id": "nightmarket",
+   "n": 1,
+   "label": "Night Market",
+   "tagline": "Lantern Alley opens after dark behind Pawn & Refurb: dumplings, Benny's crates, a repair bench, a swap meet and Barnaby's velvet stall.",
+   "module": "grindline_nightmarket074",
+   "class": "NightMarket",
+   "data": "exp_nightmarket.json",
+   "adds": "A fourth City Desk window, Night Market [L].",
+   "default_on": false
+  },
+  {
+   "id": "family_table",
+   "n": 90,
+   "kind": "house_rule",
+   "label": "Family Table",
+   "tagline": "Friendly Crosstown play for all ages: no sabotage, no bumps on players, and gentler news.",
+   "module": "grindline076",
+   "class": "FamilyTable",
+   "adds": "A house rule (0.7.6, Clock GEM-185): no sabotage or steal cards, no bumps, no grudges, gentler Herald, +$150 to start, Story pace, and a sabbatical instead of the Burnout Clinic.",
+   "default_on": false
+  }
+ ],
+ "_note_076": "0.7.6: entries with kind 'house_rule' are table rules ticked on the same screen (Family Table first); they list after the expansions."
+}

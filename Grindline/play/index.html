@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRINDLINE · The Dragon Lair</title>
+<script type="importmap">{"imports": {"three": "./vendor/three.module.js"}}</script>
+<style>
+:root { --ink:#1c1917; --paper:#f4efe6; --cream:#fffaf0; --brass:#c9a24d; --brass-hi:#f5cb5c; --muted:#6b6259;
+        --you:#38bdf8; --line:#e2d6c2; --shadow:0 6px 22px rgba(40,28,16,.22); }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; overflow:hidden; background:linear-gradient(#bfe3f2, #f6ecd9 70%); color:var(--ink);
+  font:15px/1.35 "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+#scene { position:fixed; inset:0; }
+.panel { background:rgba(255,250,240,.94); border:2px solid var(--line); border-radius:14px; box-shadow:var(--shadow); }
+button { font:inherit; cursor:pointer; border:2px solid #d9c9ad; background:var(--cream); color:var(--ink); border-radius:999px;
+  padding:6px 14px; box-shadow:0 2px 0 #d9c9ad; transition:transform .08s, background .12s; }
+button:hover:not(:disabled) { background:#fff3d6; transform:translateY(-1px); }
+button:active:not(:disabled) { transform:translateY(1px); box-shadow:none; }
+button:disabled { opacity:.45; cursor:default; }
+button.primary { background:var(--brass-hi); border-color:var(--brass); box-shadow:0 2px 0 var(--brass); font-weight:bold; }
+button.small { padding:3px 10px; font-size:13px; }
+/* top bar */
+#top { position:fixed; top:10px; left:50%; transform:translateX(-50%); display:flex; gap:12px; align-items:center; padding:6px 16px; z-index:5; }
+#top .logo { font-weight:900; letter-spacing:2px; color:#e0662a; font-size:20px; }
+#top .week { font-weight:bold; }
+#top .act { color:var(--muted); font-size:13px; }
+/* roster */
+#roster { position:fixed; left:10px; top:64px; width:250px; max-height:calc(100% - 300px); overflow:auto; padding:8px; z-index:4; }
+.seat { padding:7px 8px 8px; border-radius:10px; margin-bottom:6px; background:#fff; border:2px solid transparent; }
+.seat.me { border-color:var(--you); }
+.seat .nm { display:flex; align-items:center; gap:6px; font-weight:bold; }
+.seat .dot { width:12px; height:12px; border-radius:50%; flex:none; }
+.seat .job { font-size:12px; color:var(--muted); }
+.seat .cash { margin-left:auto; font-size:13px; }
+.meters { display:grid; grid-template-columns:auto 1fr auto; gap:2px 6px; font-size:11px; margin-top:4px; align-items:center; }
+.bar { height:7px; background:#efe6d6; border-radius:4px; overflow:hidden; }
+.bar i { display:block; height:100%; border-radius:4px; }
+.seat .where { font-size:11px; color:var(--muted); margin-top:3px; }
+/* story */
+#story { position:fixed; right:10px; top:64px; width:400px; bottom:250px; display:flex; flex-direction:column; z-index:4; }
+#story h4 { margin:8px 12px 4px; font-size:12px; letter-spacing:1px; color:var(--muted); }
+#feed { flex:1; overflow:auto; padding:0 12px 10px; white-space:pre-wrap; font-size:13.5px; }
+#feed .blk { padding:6px 0; border-bottom:1px dashed var(--line); }
+#feed .blk.old { opacity:.62; }
+#feed .you-said { color:#0369a1; font-weight:bold; }
+#feed .hd { font-weight:bold; color:#9a3412; }
+#feed .roz { color:#6d28d9; }
+#feed hr { border:0; border-top:1px solid var(--line); margin:4px 0; }
+/* question + hand */
+#ask { position:fixed; left:270px; right:420px; bottom:10px; padding:10px 14px; z-index:6; max-height:48vh; overflow:auto; }
+#ask .title { font-weight:bold; font-size:16px; }
+#ask .sub { color:var(--muted); font-size:13px; margin-bottom:6px; }
+#ask .prompt { font-weight:bold; margin:4px 0 8px; }
+#ask .opts { display:flex; flex-wrap:wrap; gap:6px; }
+#ask .opts.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); }
+#ask .opts.grid button { padding:5px 10px; }
+#ask .opts button { border-radius:12px; text-align:left; max-width:100%; }
+#ask .opts button small { display:block; color:var(--muted); font-size:12px; }
+#ask .free { display:flex; gap:6px; margin-top:8px; }
+#ask .free input { flex:1; font:inherit; padding:6px 10px; border-radius:10px; border:2px solid #d9c9ad; background:#fff; }
+#hand { display:flex; gap:8px; overflow-x:auto; padding:4px 2px 8px; }
+.card { flex:none; width:150px; min-height:178px; border-radius:12px; background:#fff; border:2px solid #d9c9ad; padding:8px;
+  display:flex; flex-direction:column; gap:4px; cursor:pointer; box-shadow:0 3px 0 #d9c9ad; transition:transform .12s; position:relative; }
+.card:hover:not(.off) { transform:translateY(-8px) scale(1.04); z-index:2; }
+.card .stripe { height:6px; border-radius:4px; margin:-2px -2px 2px; }
+.card .cn { font-weight:bold; font-size:14px; }
+.card .cost { font-size:12px; color:#9a3412; font-weight:bold; }
+.card .eff { font-size:12px; }
+.card .fl { font-size:11px; color:var(--muted); font-style:italic; margin-top:auto; }
+.card.off { opacity:.45; cursor:default; }
+.card.ot { border-color:#f59e0b; }
+.card .why { font-size:11px; color:#b91c1c; }
+.desk { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; align-items:center; }
+.desk .sp { flex:1; }
+/* title + loading */
+#cover { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:20; background:rgba(246,236,217,.35); }
+#cover .box { width:min(560px, 92vw); padding:22px 26px; text-align:center; }
+#cover h1 { margin:0; font-size:46px; letter-spacing:6px; color:#e0662a; text-shadow:0 3px 0 #fff3d6; }
+#cover .tag { color:var(--muted); margin-bottom:14px; }
+#cover .prog { height:10px; background:#efe6d6; border-radius:6px; overflow:hidden; margin:12px 0 6px; }
+#cover .prog i { display:block; height:100%; width:0; background:var(--brass-hi); transition:width .3s; }
+#cover .row { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:10px 0; }
+#cover .modes button.sel, #cover .xp button.sel { background:var(--brass-hi); border-color:var(--brass); }
+#cover small { color:var(--muted); }
+#cover pre { text-align:left; white-space:pre-wrap; font-size:12px; max-height:240px; overflow:auto; background:#fff; padding:8px; border-radius:8px; }
+#tools { position:fixed; left:10px; bottom:10px; width:250px; padding:8px; display:flex; flex-wrap:wrap; gap:6px; z-index:4; }
+#busy { position:fixed; left:50%; top:62px; transform:translateX(-50%); padding:4px 14px; z-index:7; display:none; font-size:13px; }
+#tip { position:fixed; pointer-events:none; padding:5px 9px; font-size:13px; z-index:9; display:none; }
+.hidden { display:none !important; }
+@media (max-width: 1100px) {
+  #story { width:300px; }
+  #ask { right:320px; }
+}
+@media (max-width: 820px) {
+  #roster { width:180px; } #roster .meters { display:none; }
+  #story { top:auto; bottom:52%; left:200px; width:auto; height:28%; }
+  #ask { left:10px; right:10px; max-height:46vh; }
+  #tools { display:none; }
+}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="top" class="panel hidden"><span class="logo">GRINDLINE</span><span class="week" id="weekLbl"></span><span class="act" id="actLbl"></span></div>
+<div id="roster" class="panel hidden"></div>
+<div id="story" class="panel hidden"><h4>THE STORY</h4><div id="feed"></div></div>
+<div id="ask" class="panel hidden"></div>
+<div id="tools" class="panel hidden">
+  <button class="small" id="btnBack" title="Take back your last answer">&#8630; Back one step</button>
+  <button class="small" id="btnView" title="Put the camera back">&#127968; Whole town</button>
+  <button class="small" id="btnFollow" title="Keep the camera on your piece">&#128205; Follow me</button>
+  <button class="small" id="btnMenu" title="Title screen (the season is saved)">&#9776; Title</button>
+</div>
+<div id="busy" class="panel">Crosstown is thinking&hellip;</div>
+<div id="tip" class="panel"></div>
+<div id="cover"><div class="box panel">
+  <h1>GRINDLINE</h1>
+  <div class="tag">Forty hours a week, seven cards in your hand, three rivals who want your desk.</div>
+  <div id="loading">
+    <div class="prog"><i id="progBar"></i></div>
+    <small id="progTxt">Loading the city</small>
+  </div>
+  <div id="titleMenu" class="hidden">
+    <div class="row" id="contRow"></div>
+    <div id="newSeason">
+      <b>New season</b>
+      <div class="row modes" id="modes"></div>
+      <div><small>Expansions</small></div>
+      <div class="row xp" id="xps"></div>
+      <div class="row"><button class="primary" id="btnStart">Start the season</button></div>
+    </div>
+    <small>Your season saves itself in this browser after every answer. Version <span id="ver"></span>.</small>
+  </div>
+  <div id="fatal" class="hidden"><p><b>Crosstown couldn't start in this browser.</b></p><pre id="fatalTxt"></pre></div>
+</div></div>
+<script type="module" src="./game.js?v=0.7.8-1797761117"></script>
+</body>
+</html>
