@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "./vendor/OrbitControls.js";
 
-const BUILD = "0.7.8-1797761117";
+const BUILD = "0.7.8-1797761754";
 const SAVE_KEY = "grindline:season:v1";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -39,7 +39,14 @@ async function loadJSON(f) { const r = await fetch("game/" + f + "?v=" + BUILD);
 
 // ------------------------------------------------------------------ three.js scene
 const canvas = $("scene");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+// a browser with 3D graphics turned off still plays the season, without the board
+let NO3D = null, renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+} catch (e) {
+  NO3D = String(e && e.message || e);
+  renderer = { setPixelRatio() {}, setSize() {}, render() {}, shadowMap: {}, capabilities: { getMaxAnisotropy: () => 1 } };
+}
 renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -647,10 +654,18 @@ canvas.addEventListener("pointerdown", () => { if (season) introSpin = false; })
 
 // ------------------------------------------------------------------ boot
 (async () => {
-  [TOKENS, LOTS, MODES, XPS] = await Promise.all(["grindline_style_tokens.json", "grindline_lots.json", "grindline_modes.json", "grindline_expansions.json"].map(loadJSON));
-  try { $("ver").textContent = (await (await fetch("VERSION.txt?v=" + BUILD)).text()).trim(); } catch (e) {}
-  addTable();
-  if (TOKENS && TOKENS.lazy8_track) { addSquares(); addBuildings(); }
+  try {
+    [TOKENS, LOTS, MODES, XPS] = await Promise.all(["grindline_style_tokens.json", "grindline_lots.json", "grindline_modes.json", "grindline_expansions.json"].map(loadJSON));
+    try { $("ver").textContent = (await (await fetch("VERSION.txt?v=" + BUILD)).text()).trim(); } catch (e) {}
+    if (NO3D) {
+      $("cover").querySelector(".tag").insertAdjacentHTML("afterend", `<p><small><b>Your browser has 3D graphics (WebGL) turned off, so the season plays without the board.</b> Turning on hardware acceleration in the browser's settings brings the board back.</small></p>`);
+    } else {
+      addTable();
+      if (TOKENS && TOKENS.lazy8_track) { addSquares(); addBuildings(); }
+    }
+  } catch (e) {
+    console.error("GRINDLINE board:", e);
+  }
   frame();
   if (ready) showTitle();
 })();
