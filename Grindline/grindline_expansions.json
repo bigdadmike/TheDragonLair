@@ -1,0 +1,9 @@
+{
+ "_note": "0.7.4: expansions the player can tick on the new-game screen, Talisman style. Each entry names the module and class that starts it; later expansions drop in by adding an entry and their own module and data file, no change to the game code. The class is built as Class(here=, seed=, desk=, squares=, say=, ask=, auto=).",
+ "expansions": [
+  {"id": "nightmarket", "n": 1, "label": "Night Market",
+   "tagline": "Lantern Alley opens after dark behind Pawn & Refurb: dumplings, Benny's crates, a repair bench, a swap meet and Barnaby's velvet stall.",
+   "module": "grindline_nightmarket074", "class": "NightMarket", "data": "exp_nightmarket.json",
+   "adds": "A fourth City Desk window, Night Market [L].", "default_on": false}
+ ]
+}

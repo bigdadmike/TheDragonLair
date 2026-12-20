@@ -1,71 +1,41 @@
 @echo off
-rem Install-Game.cmd  -  Simulacrum Studios.  Double-click once after unzipping (or after an update).
-rem It installs IN PLACE: the game stays in this folder, and your saves are never touched.
-rem  1. checks for Python 3.10 or later
-rem  2. installs what this game needs for you only (pip --user), if it is missing
-rem  3. puts a shortcut with the game's icon on your Desktop and in Start > Simulacrum Studios
 setlocal
-cd /d "%~dp0"
-set "GAME=GRINDLINE"
-set "PLAY=Play-Grindline.cmd"
-set "ICON=grindline.ico"
-set "GAME2=GRINDLINE 3D"
-set "PLAY2=Play-Grindline-3D.cmd"
-set "ICON2=grindline.ico"
-set "PKGS=ursina"
-set "OLD1="
-set "OLD2="
-set "HERE=%CD%"
+rem GRINDLINE installer: copies the game to C:\Scripts\Grindline and puts its shortcuts on the Desktop
+rem and Start menu. To install somewhere else:  Install-Game.cmd "D:\Games\Grindline"
+set "SRC=%~dp0."
+set "DEST=C:\Scripts\Grindline"
+if not "%~1"=="" set "DEST=%~1"
+title GRINDLINE 0.7.4.1 setup
 echo.
-echo   Installing %GAME%
-echo   from %HERE%
+echo  GRINDLINE 0.7.4.1 - Simulacrum Studios
+echo  ------------------------------------
+echo  Installing to %DEST%
 echo.
-if not exist "%PLAY%" goto nofolder
-set "PY="
-where py >nul 2>nul
-if not errorlevel 1 set "PY=py -3"
-if not defined PY (
-  where python >nul 2>nul
-  if not errorlevel 1 set "PY=python"
+echo  1/5  Copying the game (your saves and settings are kept)...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%SRC%\tools\install.ps1" -Step copy -Source "%SRC%" -Dest "%DEST%"
+if errorlevel 1 (
+  echo  Could not copy the game to %DEST%. Nothing else was changed.
+  pause
+  exit /b 1
 )
-if not defined PY goto nopython
-echo   Python found.
-for %%P in (%PKGS%) do call :need %%P
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$w = New-Object -ComObject WScript.Shell; $here = $env:HERE; $desk = [Environment]::GetFolderPath('Desktop'); $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Simulacrum Studios'; New-Item -ItemType Directory -Force $menu | Out-Null; foreach ($p in @(@($env:GAME, $env:PLAY, $env:ICON), @($env:GAME2, $env:PLAY2, $env:ICON2))) { if ($p[0] -and (Test-Path (Join-Path $here $p[1]))) { foreach ($dir in @($desk, $menu)) { $s = $w.CreateShortcut((Join-Path $dir ($p[0] + '.lnk'))); $s.TargetPath = (Join-Path $here $p[1]); $s.WorkingDirectory = $here; if (Test-Path (Join-Path $here $p[2])) { $s.IconLocation = (Join-Path $here $p[2]) + ',0' }; $s.WindowStyle = 7; $s.Description = $p[0] + ' (Simulacrum Studios)'; $s.Save() }; Write-Host ('   Shortcut: ' + $p[0]) } }; foreach ($o in @($env:OLD1, $env:OLD2)) { if ($o) { Remove-Item -LiteralPath (Join-Path $desk $o) -ErrorAction SilentlyContinue } }"
-if errorlevel 1 goto noshortcut
+cd /d "%DEST%"
 echo.
-echo   Done. %GAME% is on your Desktop and in Start, under Simulacrum Studios.
-echo   Your saves stay in this folder. To update later: unzip the new version over this folder
-echo   and run Install-Game.cmd again.
+echo  2/5  Installing Python packages (ursina, pillow)...
+py -3 -m pip install --upgrade ursina pillow
+if errorlevel 1 python -m pip install --upgrade ursina pillow
 echo.
+echo  3/5  Copying the team's art into the game (from the Drive mirror if it is on this PC)...
+py -3 tools\fetch_art.py --near "%SRC%"
+if errorlevel 1 python tools\fetch_art.py --near "%SRC%"
+echo.
+echo  4/5  Making the desktop icon...
+py -3 art\make_grindline_icon.py "%DEST%" >nul 2>&1
+if errorlevel 1 python art\make_grindline_icon.py "%DEST%" >nul 2>&1
+echo.
+echo  5/5  Pointing the Desktop and Start menu shortcuts at %DEST%...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%DEST%\tools\install.ps1" -Step shortcuts -Source "%SRC%" -Dest "%DEST%"
+echo.
+echo  Done. Double-click GRINDLINE on your Desktop to play 0.7.4.1.
+echo  Everything starts from the title screen: Continue, or a new game with your season and expansions.
+echo  Your saves and settings live in %DEST% (the saves folder and grindline_settings.json).
 pause
-goto :eof
-
-:need
-%PY% -c "import %1" >nul 2>nul
-if not errorlevel 1 goto :eof
-echo   %GAME% needs %1, which is not on this PC yet. Installing it for you only...
-%PY% -m pip install --user %1
-goto :eof
-
-:nofolder
-echo   I cannot find %PLAY% next to me. Unzip the whole game folder first, then run me from inside it.
-echo.
-pause
-goto :eof
-
-:nopython
-echo   %GAME% needs Python 3.10 or later, and this PC does not seem to have it.
-echo   Get it from https://www.python.org/downloads/ and tick "Add python.exe to PATH",
-echo   or install "Python 3.13" from the Microsoft Store. Then double-click me again.
-echo.
-pause
-goto :eof
-
-:noshortcut
-echo.
-echo   The game is ready, but Windows would not let me make the shortcuts.
-echo   You can still play: double-click %PLAY% in this folder.
-echo.
-pause
-

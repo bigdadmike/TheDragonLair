@@ -39,6 +39,7 @@ CUE_GAINS = {
     "walk_step": 0.36,
     "cutin_alert": 0.68,
     "ui_click": 0.42,
+    "district_jingle": 0.58,   # 0.7.4: welcome-to-the-district chime (original four-note phrase)
 }
 
 CUE_NAMES = tuple(CUE_GAINS.keys())
@@ -245,6 +246,22 @@ def _synth_samples(cue_id: str) -> list[float]:
                 p2 = (0.52 * math.sin(2.0 * math.pi * 783.99 * t2) + 0.24 * math.sin(2.0 * math.pi * 1567.98 * t2)) * math.exp(-t2 * 14.0)
             s = (p1 + p2) * 0.68 * _fade_env(i, n, 0.003, 0.030)
             out.append(max(-0.95, min(0.95, s)))
+        return out
+
+    if cue_id == "district_jingle":
+        # four soft bell notes rising then settling (C5 E5 G5 E5), each with a gentle octave shimmer
+        notes = [(0.00, 523.25), (0.13, 659.25), (0.26, 783.99), (0.42, 659.25)]
+        dur = 0.95
+        n = int(SAMPLE_RATE * dur)
+        out = []
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            s = 0.0
+            for t0, f in notes:
+                u = t - t0
+                if u >= 0.0:
+                    s += (0.42 * math.sin(2.0 * math.pi * f * u) + 0.14 * math.sin(2.0 * math.pi * f * 2.0 * u)) * math.exp(-u * 6.5)
+            out.append(max(-0.95, min(0.95, s * 0.8 * _fade_env(i, n, 0.004, 0.060))))
         return out
 
     # Fallback / ui_click

@@ -1,3 +1,383 @@
+# GRINDLINE 0.7.4.1 — Hotfix: pack-card crash, doubled subtitles, square names
+Date: 2026-12-20 | Seat: Claude (0.7.4 build thread), from NetScraper's 0.7.3 real-window check (GEM-157 part 2, card GEM-200).
+
+- Fixed a crash (P0, GEM-200): clicking a card face in a pack window while the mouse rested on it closed the game.
+  The window closed, then Ursina sent the gone card its "mouse left" event and the lift effect touched an empty
+  node. Pack cards now ignore hover once they are gone, the hand tray's hover does the same, and window, hand and
+  cut-in buttons are un-hovered before they are destroyed (grindline_ui072.py, grindline_ui073.py, grindline3d.py).
+  Checked in the real game under Ursina: 0.7.4 crashed on the first pack pick by card face; 0.7.4.1 took three pack
+  picks the same way (weeks 3, 4 and 6) and played on to week 7 with no errors.
+- Window subtitles no longer print twice joined by " | " (How many players, the Overtime Thursday dilemma, Choose
+  Your Ambition): a note that repeats the subtitle is dropped.
+- Landing windows now carry the board name, so square #8 reads "Park Gazebo · Family Milestone" and #22 "Harbor
+  Pier · Family Milestone", matching the board labels. Abbreviated board names are spelled out in the window.
+- Saves from 0.7.4 load in 0.7.4.1 (same rules build).
+- Still open from that check: autopilot buying for the human (E-Scooter in week 2, $500 in week 1) is 0.7.6 quick
+  win #3 (GEM-184 batch); the dice screen naming a path before character creation picks one goes to 0.7.5.
+
+# GRINDLINE 0.7.4 — Town Polish, New-Game Setup with Expansions, Night Market, Save/Load, One Launcher
+Date: 2026-12-20 | Seat: Claude (main channel), from Michael's 0.7.3 play and his notes tonight. Built from 0.7.3.
+Checked in the real 3D game (Ursina under a virtual display), not only the stand-in.
+
+## Board and look
+- The town mat was rebuilt (art/make_board_art_v03.py -> art/board_kawaii/board_mat_v03.jpg + grindline_lots.json):
+  each of the 28 buildings sits on its own set-back lot facing the camera, with its name label placed where no
+  road, building, shadow or other label can cover it. The DMV no longer sits on "Permits"; no label is cut off.
+- Cozy-town pass (original art and sound only): fenced yards with gates and stepping stones, flower verges along
+  the road, 46 painted trees (the ones near the road get small swaying 3D crowns), a few birds, and a district
+  welcome sign with a four-note chime when your piece walks into a new district (grindline_districts.json).
+- Only the plaque of the focused square and the active player's square shows, so plaques stop stacking up.
+
+## Interface (Talisman-clean)
+- The "What rivals did" text card over the top-right of the board is gone. A player roster on the left lists
+  every seat: colour, portrait, tier and job, cash, Joy and last week's line. Click a row for that stat sheet;
+  R folds it. The roster header carries Save (F5).
+- Shop, Gear, Insurance, Stocks, Night Market, Barnaby and the new-game screens draw their choices as a row of big,
+  evenly spaced cards (name, cost, what it does) in one framed window (grindline_ui074.py).
+- Card captions wrap onto two lines instead of ending in "...". The ticker no longer runs out left of the
+  CROSSTOWN chip; the small board map hides in the whole-board view; the desk buttons sit beside the hint pill.
+- Players sharing a square stack their name tags in a staircase.
+
+## New-game setup, seasons and expansions
+- Title screen -> New Game: Season Length (36 weeks standard, 48 extended, Endless, classic 24) -> Choose
+  Expansions (tick boxes) -> welcome, players, dice, character. Seasons live in grindline_modes.json; expansions in
+  grindline_expansions.json (module + class per entry, so later expansions drop in without code changes).
+- Acts, the HUD week label, tier gates, the deck's act, the finale and the save label follow the season. Endless:
+  wins become milestones, the HUD shows Year / Week / Score, the Herald reshuffles after its 36 headlines.
+- Market Singularity bar per Clock's GEM-137 ruling: $35,000 for 36 weeks (was $27,000, Tally GEM-138), $46,000 for 48.
+- Text front: --mode standard_36|extended_48|endless|classic_24 and --expansions nightmarket. 3D: same flags, plus
+  the 0.6.1 --exp nightmarket.
+
+## Night Market (expansion 1)
+- grindline_nightmarket074.py, from exp_nightmarket.json (the 0.6.1 engine zip wasn't on the Drive, so this is a
+  clean build from the stall data): a fourth desk window, Night Mkt [L]. Free on Pawn & Refurb (#04), otherwise a
+  1-hour errand, once a week; +2 Joy at the entrance. Dumpling Cart, Benny's crate (1d6 resale), Neon Repair Bench,
+  Alleyway Swap Meet, Barnaby's two exclusives (the felt hat's +2 rides on interviews).
+
+## Save and load (were placeholders)
+- grindline_save074.py: F5 / Ctrl+S / Save button, autosave every Sunday, Continue on the title screen (newest of
+  slot1 and autosave). A save is the seed, the setup and every answer; Continue replays it silently to the exact
+  screen, mid-week included, and checks a fingerprint (week, every seat's cash, tier, square). Other-build and
+  damaged saves give a clear message. Format v2 has an "extra" block for later state (0.7.5 property).
+- Verified in the real game: 36 weeks, 48 weeks and Endless, each saved after a Night Market visit and restored to
+  an identical fingerprint.
+
+## Wiring pass
+- All eight starter gear items work (three were greyed out "coming in a later build"; others only half applied):
+  grindline_gear074.py adds the tablet (-15% tuition, +1 Cred on the first Study each week), transit pass (nudge
+  your commute once per Act), earbuds (+1 Joy every Sunday, first overtime Burnout blocked), pocket ledger (free
+  Exchange visit per Act, +5% dividends), umbrella (cancels the first bad Weather/Transit headline each Act) and
+  lunchbox (no Hangry in Act 1).
+- The season screen inside character creation no longer shows "Coming to the 3D table in a later build".
+- Every top-bar icon, desk button and hotkey checked against a handler.
+- Tally fixes: study-friendly offer text now shows each path's real hours (Tally GEM-149); City Hall permit rebate
+  $30 -> $24 (GEM-177); Stocks window says dividends pay every 4th Sunday (GEM-177); Herald reshuffle (GEM-138).
+
+## One launcher
+- GRINDLINE.cmd replaces Play-Grindline.cmd, Play-Grindline-3D.cmd, Play-Grindline-3D-NightMarket.cmd and
+  Play-Grindline-Multiplayer.cmd (GRINDLINE.cmd --text for the text edition). Install-Game.cmd retires the old
+  launchers in the install folder and the GRINDLINE Multiplayer Start-menu shortcut.
+
+## Tests
+- New tools/test_074_suite.py (seasons, expansions, Night Market, save round trip, starter gear, Herald, full
+  36/48/24 seasons). tools/test_072_welcome.py and the headless stand-in were updated for the new screens. All
+  suites pass: 062 suite, gem56 hooks, 072 welcome, 072 headless UI, 073 desk+squares, 073 headless UI,
+  070 multiplayer, 074 suite, parity_week4, gem09_check.
+
+## Doc's GEM-190 fold-in (Clock GEM-175, Tally GEM-138/149, NetScraper GEM-157)
+- Done: Crosstown Continuity insurance $40/$20 -> $30/$15; 2% brokerage fee ($5 minimum, none on the Finance path)
+  on sales from the Stocks window (bot trading unchanged, so rival balance and the parity checks stay put);
+  dividends copy; square #20 choice b +$24; Extended/36-week Singularity $35,000; Herald reshuffle; season choices
+  (now on the title screen, all playable); all starter gear wired; GEM-48 counter rule (shorter-shift headlines
+  always apply, counters only stop longer shifts).
+- Deferred to 0.7.5: the #5/#7 shortcuts firing before the square resolves (waiting on Clock's GEM-191 ruling);
+  GRL-10 watch-list levers (Clock marks them pending Gandor's fine-tuning); Endless "Keep Playing" banner, Rival
+  Challenger Waves and "Retire & Print Final Herald" (Endless already keeps going and records milestones).
+- Left as is: the one U+25D0 character is in an unused "prop" string (NetScraper: never reaches the screen).
+
+## Annex drops seen tonight (for 0.7.5 / 0.7.6, not in this build)
+- Clock: grindline_board_075_CLOCK_v1.json and GM ruling GEM-178 (new squares and property); Quill:
+  grindline_board_075_text_QUILL_v1.json (GEM-179); Claude: 0.7.5 town layout guide and coordinates for Prism.
+  These belong to the 0.7.5 board growth.
+- Tally balance notes left for Clock: non-cash starting rares escape Act scaling (r_angel, r_upgrade); Entrepreneur
+  jo_ent_a +$15 on 4h shifts; whether one remote shop errand should open all stores for the week.
+
+# GRINDLINE 0.7.3 — City Desk (Shop / Insurance / Stocks), Every Square Does Something, the 1d6 Bump, Card Clicks, and a Painted Town
+Date: 2026-12-19 | Seat: Claude (main channel), from Michael's 0.7.2 play-test. Built from 0.7.2 (with the newer C:\Scripts\Grindline installer).
+Square values: Clock (GM, GEM-165). Square and bump text: Quill (GEM-166), laid over Clock's file. Town backdrop: Claude's stand-in until Prism's GEM-167.
+
+## Why you couldn't find where to buy items, insurance or stock
+0.6.2 (GEM-121 / GEM-127) added the RULES for a remote shop errand, the CTSE exchange unlock and three insurance
+policies (grindline_062_systems.py), but never the windows to use them: there was no buy function and no button.
+On top of that, the 3D game never switched the 0.6.2 rules module on at all, and the human seat's Auto-Invest is
+off by default, so in 0.7.2 you could only shop by landing on a store square and could never buy a share yourself.
+
+## What's new
+- **City Desk** (grindline_desk.py, grindline_ui073.py). Three labelled buttons beside your hand: **Shop [B]**,
+  **Insurance [I]**, **Stocks [X]**, live during your turn, each showing its hour cost.
+  - Shop: pick any of the four stores (their full shop window) or **Gear & Big Buys** (E-Scooter, Tailored Suit,
+    Dual-Monitor Rig... with a bargain-bin toggle). Errand costs 1h, once a week; the store you stand on is free,
+    and gear is free at Auto & Tech.
+  - Insurance: buy or cancel Crosstown Care / Harborline Shield / Crosstown Continuity, Standard or Cut-Rate. 0h;
+    premiums are billed every Sunday after rent.
+  - Stocks: buy/sell every CTSE ticker at this week's price (1, 5, 10 or all), and switch Auto-Invest on/off.
+    1h the first time each week; free on #16 CTSE Exchange, on the finance path, or with a Dual-Monitor Rig.
+  - Standing on a store, #16 or #18 lights the matching button and says it's free.
+  - The text game has them too: s / i / x at the "Play which?" prompt.
+- **0.6.2 rules now on in 3D** (insurance claims, idle pay, exchange unlock, hand cap 8). --legacy-061 turns them off.
+- **Every square does something** (grindline_squares.json + grindline_squares.py, no square hard-coded).
+  Landing opens a window with the square's painted tile, a flavour line, the result, and any choice as buttons.
+  Rolls use their own dice stream, so the rest of the season's dice are unchanged. --no-squares turns it off.
+- **The 1d6 bump.** Land on a square with another seat and you choose: Bump them back 1d6, or Leave them be.
+  The bumped seat resolves the square it lands on (hours it wins or loses carry into its next week). Once per target
+  per week; never off START (#0). Bots bump seats whose net worth is at least 90% of theirs, and never bump you on
+  Story difficulty. Your piece hops back with a "BUMPED BACK" banner; rivals' pieces hop too.
+- **Card hover / click / double click.** Hover shows a large copy to read (full-art cards also show their standard text
+  side next to the art). Single click opens the Play Card / Put Back window (after a 0.3 s double-click check).
+  Double click plays the card at once. In the Play window, clicking a full-art card flips it to its text side.
+- **Painted town under the board.** art/board_kawaii/town/town_base.jpg (a 4096 x 2944 kawaii map: Northgate hills,
+  campus and clinic, the Harborline coast and boardwalk, Southside walk-ups, Midtown towers, City Hall and the
+  Exchange, a river with bridges, and a fairground above the table). town_scene_fair.png shows extra fair crowds on
+  weeks 6, 12, 18 and 24 (town_scenes.json). The sky is pastel instead of black, and Dexter's board mat
+  (board_mat_v02_nobuildings) now ships in the game (it was never copied by the installer, which is why the table
+  looked navy). Prism's final painting (GEM-167) drops in with no code change.
+- Installer: fetch_art.py also copies Drops/Art/GRINDLINE/town (full 4096 px) for Prism's backdrop.
+
+## Square count
+Kept at 28 (Clock confirmed, GM_Ruling_GEM-165): one d6 a week is 3.5 squares, so 8 weeks a lap, 3 laps in a 24-week
+season (4.5 in Extended); each square comes up about 3 times per seat per season. The 3D board, art and every
+"% 28" are built for 28. The problem was about 14 squares that did nothing, not too few squares.
+
+## All 28 squares (Clock's v1 values)
+Built-in rules still run underneath: Payday (+$80 x tier), Family, Audit, the Gridlock/DMV traps, store counters, deed tolls.
+
+| # | Square | District | Type | On landing |
+|---|---|---|---|---|
+| 0 | Walk-Up Apts | Southside | home | clear 1 Burnout/Hangry, +1 Joy |
+| 1 | Life Crossroads | Southside | crossroads | choose: Pause and take stock (1h): +2 Joy, +1 Clout OR Pay for a quick workshop ($25): +2 Cred, +1 Clout OR walk on |
+| 2 | QuickCup Coffee | Southside | choice | choose: Large oat latte ($6): +2 Joy OR Work from the window seat (2h): +$45 OR walk on |
+| 3 | Gridlock Zone | Southside | hazard | -1 Joy |
+| 4 | Pawn & Refurb | Southside | shop | +$15; free visit: Pawn & Refurb |
+| 5 | Payday / Hustle | Southside | payday | +$10 x tier, +1 Joy |
+| 6 | Corner Bodega | Southside | shop | +1 Joy; free visit: Corner Bodega |
+| 7 | Northgate Campus | Northgate | choice | choose: Audit an open seminar ($20 + 2h): +3 Cred OR Tutor on the quad (2h): +$42, +1 Clout OR walk on |
+| 8 | Family Milestone | Northgate | family | +1 Joy |
+| 9 | Trades Hall | Northgate | choice | choose: Pick up a bench gig (2h): +$46 OR Safety & craft clinic ($15 + 2h): +2 Cred, +1 Clout OR walk on |
+| 10 | DMV / Permit Office | Northgate | trap | -1 Joy, -1h |
+| 11 | Crosstown Clinic | Northgate | choice | choose: Quick wellness check ($30 + 1h): clear 1 Burnout/Hangry, +2 Joy OR Paid health survey (1h): +$22 OR walk on |
+| 12 | Market Pulse | Northgate | lucky | roll d6: 1 -$30; 2-4 +$25; 5-6 +$60, +1 Joy |
+| 13 | Gym & Sauna | Northgate | choice | choose: Drop-in sauna & stretch ($20 + 2h): clear 1 Burnout/Hangry, +3 Joy OR Quick track lap (1h): +2 Joy OR walk on |
+| 14 | Midtown Towers | Midtown | choice | choose: Lobby coffee chat ($12 + 1h): +3 Clout OR Temp filing sprint (2h): +$44, +1 Clout OR walk on |
+| 15 | Life Crossroads | Midtown | crossroads | choose: Mentor a junior (2h): +2 Clout, +2 Joy OR Pitch a quick contract (2h): +$48 OR walk on |
+| 16 | CTSE Exchange | Midtown | exchange | +1 Clout; free visit: Stocks window |
+| 17 | Audit / Legal | Midtown | civic | roll d6: 1-2 -$35; 3-4 +1 Cred; 5-6 +$55, +1 Clout |
+| 18 | FinePrint Mutual | Midtown | insurance | +$20; free visit: Insurance window |
+| 19 | Market Pulse | Midtown | market | roll d6: 1 -$45; 2-3 +$20; 4-5 +$45; 6 +$90, +1 Clout |
+| 20 | City Hall / Courts | Midtown | civic | choose: Speak at public comment (1h): +3 Clout OR File a permit rebate (1h): +$30, +1 Cred OR walk on |
+| 21 | Harborline Lofts | Harborline | choice | choose: Rooftop mixer ($25 + 1h): +3 Clout, +2 Joy OR Waterfront walk (1h): +2 Joy OR walk on |
+| 22 | Family Milestone | Harborline | family | +2 Joy |
+| 23 | Auto & Tech | Harborline | shop | +1 Cred; free visit: Auto & Tech |
+| 24 | Street Wildcard | Harborline | wildcard | roll d6: 1 +1 Burnout, -$20; 2 move +2; 3 +3 Joy; 4 +$55; 5 +3 Clout, +1 Joy; 6 +$85, clear 1 Burnout/Hangry |
+| 25 | Media Studio | Harborline | choice | choose: Guest on local podcast (2h): +4 Clout, +1 Joy OR Voice-over booth gig (2h): +$48 OR walk on |
+| 26 | Payday / Hustle | Harborline | payday | +$10 x tier, +1 Clout |
+| 27 | The Boardwalk | Harborline | shop | +2 Joy; free visit: The Boardwalk |
+
+## Bot journal (shorthand, 40 bot seasons each, seeds 1-40)
+- sq off: wins MktSing 8 / 4Meter 12 / EarlyRet 6 / CornerOff 7 / Polymath 1 / none 6; avg win wk 17.4; bankrupt 2, burnout 0.
+- sq on: MktSing 13 / 4Meter 9 / EarlyRet 4 / CornerOff 8 / Polymath 4 / none 2; avg win wk 18.7; bankrupt 2, burnout 1.
+- ~61 landings + 5.8 bumps per season among 4 bots. No early wins (all after wk 13). Squares add life, don't swing seasons.
+
+## Tests
+- New tools/test_073_desk_squares.py (10 checks): each desk window opens and completes a buy (store item, gear,
+  insurance Standard + Cut-Rate billed Sunday and cancelled, stocks buy/sell/auto-invest), hour costs, every one of the
+  28 squares changes something, the landing window + choice, the bump rules, 5 full bot seasons, and the engine's
+  card loop taking a desk pick.
+- New tools/test_073_ui_headless.py (15 checks, stub Ursina, 4 weeks): hover big card + text side, single click waits
+  then opens Play window, hover hidden while it's open, flip, double click plays without the window, the three desk
+  buttons each open their window and buy, landing windows every week, squares for every seat.
+- Still passing: test_gem56_hooks (incl. 9-way 0.6.0 parity), test_062_suite, test_070_multiplayer, test_072_welcome,
+  test_072_ui_headless.
+- NOT checked: a real Ursina window. The stub proves the flows and windows, not the look: how the town backdrop,
+  board mat and new windows read under the real camera, and the 0.3 s double-click feel, need a live play.
+
+## Known gaps
+- Gear/housing autopilot still buys for you when you have a big surplus (as since 0.5); the desk lets you buy first.
+- Quill's text was written against Claude's placeholder squares, so lines that don't fit Clock's numbers fall back to
+  Clock's own lines: 18 of 22 choice lines and 12 of 16 roll lines. Titles, all flavour lines and the bump lines are
+  Quill's. Follow-up: GEM-173.
+
+# GRINDLINE 0.7.2 — Real Running Ticker, Standings Table, Icon Top Bar, Title Screen & Character Creation (P0_GEM-156)
+Date: 2026-12-19 | Seat: Claude (main channel), covering Coro while the Gemini seat was down. Built from 0.7.1.
+
+No rule numbers or engine files changed: grindline_play.py, grindline_deck.py, grindline_heart.py, grindline_shop.py,
+grindline_news.py, grindline_062_systems.py, grindline_hotseat.py, grindline_audio.py and every .json from 0.7.1 are
+byte-identical. Character creation only acts on interactive 3D games (bots, shots, --dice and --no-setup skip it).
+
+## Why the 0.6.3 UI work never showed up
+0.6.3/0.7.1 put the ticker band and standings helpers (`_v063_*`) at the very end of grindline3d.py, AFTER `app.run()`.
+That code never ran, so the owner still saw the big "Hide Ticker" panel. 0.7.2 moves all of it into
+`grindline_ui072.py`, which grindline3d.py installs before `app.run()` (if it ever fails to load, the game prints why
+and falls back to the 0.7.1 layout instead of crashing).
+
+## GEM-156 Section A checklist
+Renders: `renders_072/` in Drive (Drops/GRINDLINE/build_0.7.2/renders_072) holds approximate renders of every window below from the headless rig
+(quads, textures and text drawn with Pillow; the 3D board is not drawn). They are layout checks, NOT real Ursina
+screenshots: a live play-test on the owner's PC still needs to confirm the look.
+Before: the owner's recording frames in Drops/GRINDLINE/owner_playtest_071/.
+- [x] **A1 Running ticker.** The big top-left "Hide Ticker" panel is gone. A thin espresso band with brass edges sits
+  under the top bar and scrolls right to left: CTSE prices with this week's move in green/red, the Herald headlines,
+  and city news. Hover pauses it; click opens The Crosstown Herald. (renders: 18_hud_week1.jpg)
+- [x] **A2 Standings.** Framed "WEEK N STANDINGS" window (Prism's runtime_modal_wide frame): Seat | Tier | Bankroll |
+  Clout | Cred | Joy | Cash, seat colour stripes, up/down arrows for the week, your row highlighted with your name,
+  and Stats buttons for every seat. Open it with the trophy icon or T; Esc or the close circle shuts it.
+  (21_standings.jpg)
+- [x] **A3 Debug headers.** "DETAILS" and "CHOICES" are gone from every decision window (How many players, packs,
+  city events, dilemmas, shops). Button labels no longer show [1], [B2], [STORY], [Enter / Esc] hints; the keys still
+  work. (03_welcome_difficulty.jpg, 23_heart_dilemma.jpg)
+- [x] **A4 Top bar.** The row of ~12 small word buttons is replaced by four groups of round icon buttons with hover
+  labels: News · Standings · Rivals | My Stats · Help | Speed · Sound (+ volume slider) | Home · Board View.
+  The Herald icon shows a dot while headlines are active; the speed icon shows 1x / 2x / instant. (18_hud_week1.jpg)
+- [x] **A5 Prism runtime art.** Windows are drawn with runtime_modal_wide, nine-sliced to each window's exact size so
+  corners stay crisp (decision windows, standings, setup, end of week, help, stat sheet, play-card window, end-week
+  prompt); normal buttons use runtime_btn_secondary_cream; toasts use runtime_toast_pill with cream text; standings
+  closes with runtime_btn_close_circle. Missing files fall back to the procedural kit.
+- [x] **A6 Hand.** Hovering a card shows only a bigger copy of the card above the tray (no window). Clicking selects
+  it and opens the Play Card window (Play Card / Put Back). (19_hand_hover.jpg, 20_hand_selected_play_window.jpg)
+- [x] **A7 Payday Pack as card faces.** Payday, Promotion and Act-end packs show each card's face (art from
+  cards_base_v2 where it exists, otherwise the painted kawaii card) with a Keep button under it; the subtitle counts
+  the real number of cards. (24_deck_pack.jpg)
+
+## Title screen, welcome and character creation (GEM-145/146/147, GEM-156 B)
+Order, per the studio rule for every game: Title screen -> friendly welcome with the difficulty choice (Story-Heavy /
+In the Thick of It / Master) -> How many players -> who rolls the dice -> character creation -> Clock In.
+- Title: Start New Game, Continue (dimmed: the 3D table has no saving yet), Field Guide, Quit to Desktop.
+- Step 1 name (type it, or Roll a Crosstown Name), 2 career path (8), 3 first job offer (3 per path), 4 two starting
+  rares from 6 dealt, 5 starter gear (8), 6 board token (8, with art), 7 season length, then a receipt with Clock In
+  or Start Character Over. Every step has Back. Hovering an option shows its full text at the bottom of the window.
+- What the engine applies: job offer signing cash, starting Credentials and Standing, Tier-1 shift pay and hours
+  (on your seat's own copy of the path, so rivals on the same path are untouched and it ends at Tier 2), the
+  High-Visibility +1 to the Tier-2 interview; the two rares go into the Week-1 deck with cash at 50% in Act 1, 75% in
+  Act 2 and full from Act 3 (Clock's guardrail); your name shows in Standings; your token rides above your piece.
+- Starter gear live in 0.7.2: Travel Flask (+1 hour every week), Thrift Blazer (+1 interviews, +1 Standing),
+  Earbuds (+1 Joy), Crosstown Pass and Tiffin Lunchbox (+$15 back each week). Study Tablet, Pocket Ledger and
+  Folding Umbrella show dimmed "coming in a later build" because their rules need engine work.
+- Season length: only the 24-week season is offered on the 3D table; 36-week and Endless are shown dimmed because
+  the 3D client does not run the 0.6.2 season systems (Systems062) yet.
+- Quill's words are `grindline_char_creation.json`; the wizard state machine is Coro's
+  `grindline_char_creation.py` (from build_0.7.2/wip, 15:20 PT copy); the flow and engine hooks are
+  `grindline_welcome072.py`.
+
+## Art: what ships inside, what the installer adds (GEM-156 B)
+Two limits shaped this: the Drive connector this seat used caps downloads per session (87 of the 211 art files could be
+read), and it caps uploads at about 7 MB per file, so a 48 MB all-art zip could not be put in Drive.
+- **Inside the zip (4.7 MB):** Prism's 5 runtime_*.png (ui_kit_v3, scaled to 800 px; they are nine-sliced in game) and
+  all 16 char_creation PNGs (512 px). These are the ones the new 0.7.2 screens need.
+- **Install-Game.cmd now runs tools/fetch_art.py**, which copies everything else from the studio folders on the same
+  PC into Grindline/art/ (it looks for a Drops folder above the game, then G:\My Drive\#SS and G:\#SS; or pass the
+  folder: `py -3 tools\fetch_art.py "<...>\Drops\Art\GRINDLINE"`). It converts JPEG-named-.png files to real PNG and
+  caps size at 1024 px. Tested here against a copy of the Drops layout.
+Folder by folder:
+- ui_kit_v3 runtime_*.png (5): used (frames, cream buttons, toast, close circle). Mockups 01-06: not shipped,
+  they are reference pictures (and JPEG data).
+- char_creation (16): used (gear and token art in character creation, token above your piece).
+- ui_redesign_v2 (33), ui (17), cards_base_v2 (50), squares (28), stickers (34): used by the HUD, cards and board;
+  copied in by the installer. Anything missing is drawn procedurally, as before.
+- jones_polish, exp_nightmarket: not shipped. Nothing in the 3D game loads them yet (clerks, apartments and the
+  Night Market squares need new screens).
+- ref: not shipped (reference sheets).
+- Note for Prism: most files in cards_base_v2, squares and stickers are JPEG data under a .png name.
+
+## Installer
+Install-Game.cmd now installs the game to **C:\Scripts\Grindline** (owner's ask, Dec 19), wherever the zip was unpacked.
+Before, it set up the game in place and pointed the shortcuts at that folder, so an icon made by an older install kept
+opening the older copy. Run from anywhere, it now (via tools/install.ps1):
+1. copies the game into C:\Scripts\Grindline (or the folder given as its first argument), never touching `saves\` or
+   `grindline_settings.json` there;
+2. finds any older GRINDLINE shortcut on the Desktop or in the Start menu and brings its folder's `saves\` and
+   `grindline_settings.json` across (only files the new folder lacks; the old folder is left as it was);
+3. makes sure the 3D town's Ninth Lamp kit is reachable: if none is next to C:\Scripts\Grindline it copies one into
+   C:\Scripts\Grindline\NinthLamp3D from beside the old install or from the Drive mirror
+   (#SS\Drops\GRINDLINE\phase3\NinthLamp3D_frame\NinthLamp3D); grindline3d.py now also looks there;
+4. installs ursina and pillow, fetches the art (tools/fetch_art.py now also searches above the unpack folder: `--near`),
+   builds grindline.ico;
+5. rewrites Desktop + Start > Simulacrum Studios shortcuts (GRINDLINE, GRINDLINE Multiplayer) to C:\Scripts\Grindline,
+   and repoints any other GRINDLINE shortcut that still opens an older copy.
+Saves and settings live in C:\Scripts\Grindline\saves and C:\Scripts\Grindline\grindline_settings.json.
+Not run on Windows here (no PowerShell in the build box): first live install is the test.
+5 launchers as before (Install-Game, Play-Grindline, Play-Grindline-3D, Play-Grindline-3D-NightMarket,
+Play-Grindline-Multiplayer), all CRLF.
+
+## Tests (this build)
+- tools/test_gem56_hooks.py PASS · tools/test_062_suite.py PASS · tools/test_070_multiplayer.py PASS (5 tests)
+- tools/test_072_welcome.py PASS (22 checks: title, difficulty, Back, rolls, rares, gear, interview and hours hooks,
+  rare cash scaling, shared path data untouched)
+- tools/test_072_ui_headless.py PASS: runs the real grindline3d.py under a stand-in Ursina (tools/headless_ui/) through
+  the whole welcome flow and 3 weeks of play; checks hover/click, standings rows, ticker band, pack card faces, no
+  DETAILS/CHOICES, character creation applied. Also run by hand: 6 weeks solo, 2-player hot-seat, and --bot 4.
+- Every .py compiles. No __pycache__ in the zip.
+
+## Not checked (needs the owner's PC)
+- Real Ursina rendering: fonts, text fitting inside the new frames, the scrolling speed of the ticker, hover/exit
+  events on real mouse movement, icon readability. The headless renders are approximations.
+- tools/fetch_art.py against the real G: Drive mirror path.
+
+## Found, not changed (for the board)
+- 0.7.1's "How many players" choice only locks the dice for 2+ players; the 3D season still has one human seat
+  (grindline_play.run_season makes one "You"). Real hot-seat turns are not in the 3D client yet.
+- The 3D client does not run Systems062 (insurance, idle-hour pay, season modes) that the text game has.
+
+---
+
+# GRINDLINE 0.7.1 — Hot-Seat Multiplayer Welcome Flow & Launcher (P1_GEM-153)
+Date: 2026-12-19 | Seat: Coro (Gemini — Anvil + Lift lanes)
+
+## Changes in 0.7.1 (closing Doc's 12:00 PT gap on 0.7.0)
+- **In-Game Welcome Flow:** Added `"How many players at this computer?"` (1-4) right after the difficulty choice in both `grindline_play.py` and `grindline3d.py`, followed by name + color setup per human, optional AI rival fill, and the dice rule (`"Roll my own dice"` dimmed with `"Multiplayer games use the game's dice"` for 2+ humans). `--players N` continues to work for automated tests.
+- **Dedicated Launcher:** Added `Play-Grindline-Multiplayer.cmd` alongside `Install-Game.cmd`, `Play-Grindline.cmd`, `Play-Grindline-3D.cmd`, and `Play-Grindline-3D-NightMarket.cmd` (5 `.cmd` files total).
+- **Clean Archive:** Stripped all `__pycache__` folders (including empty ones) and `.pyc` files from `GRINDLINE_0.7.1.zip`.
+
+---
+
+# GRINDLINE 0.6.3 (UI Kit v3 Overhaul + 1x Walk Speed — P0_GEM-150 & GEM-119)
+
+## 0.6.3 UI Overhaul & Piece-Walk Speed (Coro covering Lift/Anvil, 2026-12-19 — `P0_GEM-150`, `P1_GEM-152`, `GEM-119`)
+
+- **1. Real Running Ticker Band (`P0_GEM-150 §1` + `KIT.md §3.04`):**
+  - Replaced the tall left-side `"Hide Ticker"` box with a thin `38px` (`#2A1F1D` espresso + `2px #C9A24D` metro-brass borders) continuous crawl ribbon scrolling `CTSE` prices (`▲/▼` green/red deltas), active `Crosstown Herald` headline, and weekly city items right-to-left (`_v063_step_running_ticker`, `gch.build_running_ticker_stream`).
+- **2. Framed Standings Table & UI Kit v3 Components (`P0_GEM-150 §2–4` + `KIT.md §1–5`):**
+  - Upgraded `grindline_clean_hud.py` to v4: auto-loads Prism's lossless 32-bit RGBA `ui_kit_v3/` runtime frames (`runtime_modal_wide.png`, `runtime_modal_compact.png`, `runtime_toast_pill.png`, `runtime_btn_secondary_cream.png`, `runtime_btn_close_circle.png`) with 2x Lanczos supersampled fallbacks, `#2A1F1D` edge alpha-bleeding, Panda3D `FT_linear` + `WM_clamp` + `TransparencyAttrib.M_alpha` anti-artifact pipeline, and strict Z-layer separation.
+  - Added seat-ordered Standings Table data builder (`Seat | Tier | Bankroll | Clout | Credentials | Joy | Cash`, 6px seat stripes, gold `You` highlight, formatted `$1,079` cash, inline weekly deltas), 2-slot FIFO single toast lane (`ToastQueueState`), and `deduplicate_card_copy()` fixing duplicate flavor text in card detail popups.
+- **3. Slower, Readable `1x` Piece-Walk Speed (`GEM-119`):**
+  - Halved `1x` standee angular speed (`2.85 -> 1.425 rad/s`) and doubled `1x` per-square walk cadence (`0.16s -> 0.32s` player, `0.12s -> 0.24s` rival, `hop_dur 0.44s -> 0.76s`) so `1x` movement takes ~2x as long as `0.6.1`/`0.6.2`, while `2x` stays snappy and `Instant` snaps immediately.
+- **4. Zero Rules / RNG Drift:**
+  - All `0.6.2` engine files (`grindline_play.py`, `grindline_deck.py/.json`, `grindline_062_systems.py`, `grindline_heart.py/.json`, `grindline_shop.py/.json`, `grindline_news.py`, `grindline_herald.json`) remain 100% byte-identical.
+
+---
+
+# GRINDLINE 0.6.2 (Consolidated Gameplay, +105 Base Cards, Night Market & Clean HUD — Anvil + Lift)
+
+## 0.6.2 Consolidated Build (2026-12-19 — `P1_GEM-119`, `P1_GEM-121`, `P1_GEM-127`, `P1_GEM-128` v3, `P1_GEM-131`, `P2_GEM-22`, `P2_GEM-137`)
+
+- **1. `+105` Base Card Expansion (`243` Total Base Cards — `P1_GEM-124` v1.2 / `P1_GEM-131`):**
+  - Merged all `105` expansion cards (`+7` starters -> `14` total, `+39` commons -> `78`, `+16` uncommons -> `32`, `+9` rares -> `17` keeping both `r_flash_windfall` and `r_clear_the_calendar`, `+21` rival interactions -> `42`, `+10` movement cards -> `20`, `+3` playable clutter -> `8`: `parking_boot`, `spam_inbox`, `jury_duty`) plus flavor/effect lines in `grindline_card_flavor.json`.
+  - Applied Tally's 4 pre-wiring catches + Clock's GM audit (`c_hallway_nod` `Mochi`, `retire_self: true` one-time retirement on `u_side_retainer`, `r_royalty_stream`, `r_four_day_week`, `u_split_lease`, and `c_payday_loan`, `r_clear_the_calendar` capped at `6..16h` at `+$58/hr`, `c_workshop_pass` copy alignment, and `parking_boot` `-$85` cost check).
+  - Starter deal now samples `5 Shift + 2 Study` from the `14`-card starter pool; Payday and Act-End packs reveal **`4` distinct cards (keep `1`)**.
+- **2. Insurance, `$5/hr` Idle-Hour Pay, `8`-Card Hand Cap & Mid-Week Redraw (`P1_GEM-127` / `GM_Ruling_GEM-126`):**
+  - Added `grindline_062_systems.py` (`Systems062`, isolated RNG `seed * 211 + 43`): `0h` Insurance Desk (*Crosstown Care* `$35/$18`, *Harborline Shield* `$30/$15`, *Crosstown Continuity* `$40/$20`) with Warranty/Herald Counter precedence, Cut-Rate `d6 = 1` Section 4B claim denial (`-$35` fee, `-1 Joy`), and Sunday Upkeep billing with clean lapse.
+  - Added `$5/hr` flat Idle-Hour Pay on unused regular base hours (`<= 40h`; `$0` Clout/Cred/Joy/Exp; `GEM-20` `-1` Clout slip preserved).
+  - Added *Smart Planner* (`$320`/`$240` at `#23 Auto & Tech`), hard hand cap `8` (`+1h/wk` overflow bonus if > 8), and `-5h` Mid-Week Redraw (`1x/wk`, `1–3` non-clutter cards).
+- **3. Manual Remote Shop (`-1h`) & CTSE Stock Exchange (`-1h`) + Season Modes (`P1_GEM-121` & `P2_GEM-137`):**
+  - Remote Shop Errand (`-1h`, `1/wk`) and Manual CTSE Stock Exchange (`-1h` weekly unlock; `0h` on `#16`, `finance`, `Dual-Monitor Rig`, or *Flash Boom*; human Auto-Invest default `OFF` in interactive play).
+  - Added `--season-mode standard|extended|endless` (`24w`, `36w` Extended, and `Endless` `Year N · Week W` with `+10%` 12w inflation capped at `2.0x`) plus `--legacy-061` and `--legacy-053` parity flags.
+- **4. Night Market SW Corner Expansion (`P2_GEM-22`) & Mouse-First Clean Tabletop HUD v3 (`P1_GEM-128` + `P1_GEM-119`):**
+  - Bundled `exp_nightmarket.json` & `Play-Grindline-3D-NightMarket.cmd` (`--exp nightmarket`), `grindline_mouse_polish.py`, and `grindline_clean_hud.py` v3 (auto-loading all `22` `ui_redesign_v2/` PNGs, `cards_base_v2/`, and `cards_role/`), plus `68/68` mouse-first label cleanups and `P1_GEM-119` tightened News Ticker (`0.46` width).
+- **Verification (this build):**
+  - `tools/test_gem56_hooks.py`: 9-way `0.6.1` / `0.5.3` legacy parity (`--legacy-061` / `--legacy-053` across Seeds `1, 2, 7`) + `week_events` + `stat_sheet` + structured menus PASS.
+  - `tools/test_062_suite.py`: `243` base cards, `5+2` starter sample, `1-of-4` packs, Insurance Standard/Cut-Rate Section 4B/clean lapse, `$5/hr` idle pay, `Endless` inflation, and full 24w `0.6.2` runs PASS.
+  - `tools/bot_heart.py 25 thick`: `25/25` exit `0`, median win week `19` (`p25 16`, `p75 20`), `0.0% < wk13`, `0.0%` no winner, `28.0%` human wins.
+
+---
+
 # GRINDLINE 0.6.1 (Consolidated Ship Build — P0 GEM-72) — CHANGES
 
 ## 0.6.1 Consolidated Ship Build (Anvil, 2026-12-18 — `P0 GEM-72`: `GEM-68` + `GEM-25` + HUD Cash Pin & EOW Money Fixes)

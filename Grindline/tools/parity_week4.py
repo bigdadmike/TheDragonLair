@@ -27,7 +27,7 @@ class Stop(Exception):
     pass
 
 
-def run(seed=1, weeks=4, diff="thick", path="corporate", no_news=False, legacy=False, full=False):
+def run(seed=1, weeks=4, diff="thick", path="corporate", no_news=False, legacy=False, full=False, legacy_061=False):
     data = gp.load_data()
     layers = gp.parse_layers("all")
     gp.PLAY.update({"on": True, "auto": True, "path": path, "dice": "system",
@@ -45,9 +45,12 @@ def run(seed=1, weeks=4, diff="thick", path="corporate", no_news=False, legacy=F
             getattr(gp, attr).clear()
     import grindline_heart as gh, grindline_shop as gs, grindline_deck as gd
     gp.HEART = gh.Heart(gh.load(os.path.join(HERE, "grindline_heart.json")), seed, diff, say=quiet, ask=lambda *a: "", auto=True)
-    gp.SHOP = gs.Shop(json.load(open(os.path.join(HERE, "grindline_shop.json"), encoding="utf-8")), seed, say=quiet, ask=lambda *a: "", auto=True)
+    _use062 = not (legacy or legacy_061)
+    gp.SHOP = gs.Shop(json.load(open(os.path.join(HERE, "grindline_shop.json"), encoding="utf-8")), seed, say=quiet, ask=lambda *a: "", auto=True, use_062=_use062)
     gp.TUNE.clear()
-    gp.DECK = gd.Deck(json.load(open(os.path.join(HERE, "grindline_deck.json"), encoding="utf-8")), data, seed, say=quiet, ask=lambda *a: "", auto=True)
+    gp.DECK = gd.Deck(json.load(open(os.path.join(HERE, "grindline_deck.json"), encoding="utf-8")), data, seed, say=quiet, ask=lambda *a: "", auto=True, use_062=_use062)
+    import grindline_062_systems as gsys
+    gp.SYS062 = gsys.Systems062(seed=seed, enabled=_use062, say=quiet, ask=lambda *a: "", auto=True)
     gp.apply_deck_tuning(data, diff)
     vhd = json.load(open(os.path.join(HERE, "grindline_voice_hd.json"), encoding="utf-8"))
     gp.HEART.V = vhd
@@ -83,9 +86,10 @@ def main():
     ap.add_argument("--path", default="corporate")
     ap.add_argument("--no-news", action="store_true")
     ap.add_argument("--legacy-053", action="store_true")
+    ap.add_argument("--legacy-061", action="store_true")
     ap.add_argument("--full", action="store_true")
     a = ap.parse_args()
-    lines, res = run(a.seed, a.weeks, a.difficulty, a.path, a.no_news, a.legacy_053, a.full)
+    lines, res = run(a.seed, a.weeks, a.difficulty, a.path, a.no_news, a.legacy_053, a.full, legacy_061=a.legacy_061)
     print("\n".join(lines))
     if res:
         print(f"RESULT: winner={res['winner']} via={res['win_cond']} week={res['win_week']}")

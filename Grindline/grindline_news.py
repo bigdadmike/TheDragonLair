@@ -122,6 +122,11 @@ class NewsEngine:
                 if h["id"] not in self.used_ids and h.get("min_act", 1) <= act and h.get("category") != self.last_category]
         if not pool:
             pool = [h for h in self.headlines if h["id"] not in self.used_ids and h.get("min_act", 1) <= act]
+        if not pool and self.headlines:
+            # 0.7.4: seasons longer than the paper (48 weeks, Endless) reshuffle the headlines instead of going silent
+            self.used_ids.clear()
+            pool = [h for h in self.headlines if h.get("min_act", 1) <= act and h.get("category") != self.last_category] \
+                or [h for h in self.headlines if h.get("min_act", 1) <= act]
         if not pool:
             return None
         weights = [max(1, int(h.get("weight", 2))) for h in pool]
@@ -196,9 +201,12 @@ class NewsEngine:
             ):
                 blocked_negative = True
 
+            if sh_h < 0:
+                agg["shift_hours"] += sh_h       # 0.7.4 (Clock GEM-48): shorter shifts always apply; counters only stop longer ones
             if not countered:
                 add("move_hours", mv_h)
-                add("shift_hours", sh_h)
+                if sh_h > 0:
+                    add("shift_hours", sh_h)
                 add("rent", r_sur)
                 if ot_b:
                     add("extra_ot_burnout", ot_b)

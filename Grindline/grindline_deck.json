@@ -164,13 +164,14 @@
   "movement": "Movement cards replace your spin (or bend it). One per week. Aimed movement cards (Swap Desks, Wrong Stop, Report a Pothole) follow the rival-card limits and can be countered."
  },
  "pool_counts": {
-  "starter": 7,
-  "common": 39,
-  "uncommon": 16,
-  "rare": 8,
+  "starter": 14,
+  "common": 78,
+  "uncommon": 32,
+  "rare": 17,
   "path": 32,
-  "interaction": 21,
-  "movement": 10
+  "interaction": 42,
+  "movement": 20,
+  "clutter_play": 8
  },
  "new_keys": {
   "pay_mult/hours_delta/tier1_pay": "shift variants",
@@ -248,6 +249,81 @@
    "text": "Half tuition. -3 Joy. The quiz times out twice.",
    "tuition_mult": 0.5,
    "joy": -3
+  },
+  {
+   "id": "st_midday",
+   "name": "Midday Shift",
+   "type": "shift",
+   "rarity": "starter",
+   "act": 1,
+   "text": "Eight hours. Pay as tier, +1 Joy.",
+   "joy": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "st_weekend",
+   "name": "Weekend Shift",
+   "type": "shift",
+   "rarity": "starter",
+   "act": 1,
+   "text": "Eight hours. +20% pay, -2 Joy.",
+   "pay_mult": 1.2,
+   "joy": -2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "st_float",
+   "name": "Float Shift",
+   "type": "shift",
+   "rarity": "starter",
+   "act": 1,
+   "text": "Pay as tier, -1 hour, +2 Clout.",
+   "clout": 2,
+   "hours_delta": -1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "st_training",
+   "name": "Paid Shadow Shift",
+   "type": "shift",
+   "rarity": "starter",
+   "act": 1,
+   "text": "Eight hours. -15% pay, +2 Credentials.",
+   "pay_mult": 0.85,
+   "cred": 2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "st_short",
+   "name": "Half-Day Fill-In",
+   "type": "shift",
+   "rarity": "starter",
+   "act": 1,
+   "text": "-3 hours, -25% pay. Home before rush hour.",
+   "pay_mult": 0.75,
+   "hours_delta": -3,
+   "exp_base_v2": true
+  },
+  {
+   "id": "st_studygroup",
+   "name": "Library Study Group",
+   "type": "study",
+   "rarity": "starter",
+   "act": 1,
+   "text": "Credential step at normal tuition; +2 Clout.",
+   "clout": 2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "st_auditclass",
+   "name": "Audit the Lecture",
+   "type": "study",
+   "rarity": "starter",
+   "act": 1,
+   "text": "Credential step at 75% tuition; +1 Joy.",
+   "tuition_mult": 0.75,
+   "joy": 1,
+   "exp_base_v2": true
   }
  ],
  "common": [
@@ -678,6 +754,472 @@
    "text": "0 hours, +2 Credentials. You understand interest rates, briefly.",
    "hours": 0,
    "cred": 2
+  },
+  {
+   "id": "c_graveyard",
+   "name": "Graveyard Shift",
+   "type": "shift",
+   "rarity": "common",
+   "act": 1,
+   "text": "Eight hours. +35% pay, -3 Joy.",
+   "pay_mult": 1.35,
+   "joy": -3,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_cross_train",
+   "name": "Cross-Train Shift",
+   "type": "shift",
+   "rarity": "common",
+   "act": 1,
+   "text": "Pay as tier, +2 Credentials, +1 Clout.",
+   "cred": 2,
+   "clout": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_open_close",
+   "name": "Open the Store",
+   "type": "shift",
+   "rarity": "common",
+   "act": 1,
+   "text": "Pay as tier, +$45 opening bonus.",
+   "cash": 45,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_storm_shift",
+   "name": "Rainy-Day Coverage",
+   "type": "shift",
+   "rarity": "common",
+   "act": 1,
+   "text": "+25% pay, +2 Clout. You crossed the bridge.",
+   "pay_mult": 1.25,
+   "clout": 2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_audit_prep",
+   "name": "Tidy the Back Room",
+   "type": "shift",
+   "rarity": "common",
+   "act": 1,
+   "text": "Pay as tier, -1 hour, shred 1 clutter.",
+   "hours_delta": -1,
+   "shred": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_bonus_rush",
+   "name": "Rush-Hour Shift",
+   "type": "shift",
+   "rarity": "common",
+   "act": 2,
+   "text": "+40% pay, 1 more hour. Good tips, sore feet.",
+   "pay_mult": 1.4,
+   "hours_delta": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_mentor_shift",
+   "name": "Pair With a Veteran",
+   "type": "shift",
+   "rarity": "common",
+   "act": 2,
+   "text": "Pay as tier, +3 Clout, +1 Joy.",
+   "clout": 3,
+   "joy": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_flea_stall",
+   "name": "Flea Market Table",
+   "type": "hustle",
+   "rarity": "common",
+   "act": 1,
+   "text": "3 hours. +$125. Your old toaster found a home.",
+   "hours": 3,
+   "cash": 125,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_plantsit",
+   "name": "House-Sit and Water Plants",
+   "type": "hustle",
+   "rarity": "common",
+   "act": 1,
+   "text": "2 hours. +$80 and +2 Joy.",
+   "hours": 2,
+   "cash": 80,
+   "joy": 2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_proofread",
+   "name": "Proofread a Thesis",
+   "type": "hustle",
+   "rarity": "common",
+   "act": 1,
+   "text": "3 hours. +$110 and +2 Credentials.",
+   "hours": 3,
+   "cash": 110,
+   "cred": 2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_bike_courier",
+   "name": "Evening Parcel Loop",
+   "type": "hustle",
+   "rarity": "common",
+   "act": 1,
+   "text": "3 hours. +$135. Good calves, cold ears.",
+   "hours": 3,
+   "cash": 135,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_lawn_trim",
+   "name": "Yard and Hedge Trim",
+   "type": "hustle",
+   "rarity": "common",
+   "act": 1,
+   "text": "4 hours. +$165 and +1 Joy.",
+   "hours": 4,
+   "cash": 165,
+   "joy": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_coatcheck",
+   "name": "Gala Coat Check",
+   "type": "hustle",
+   "rarity": "common",
+   "act": 2,
+   "text": "4 hours. +$180 and +3 Clout.",
+   "hours": 4,
+   "cash": 180,
+   "clout": 3,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_weekend_catering",
+   "name": "All-Day Catering Gig",
+   "type": "hustle",
+   "rarity": "common",
+   "act": 2,
+   "text": "10 hours. +$440 and +2 Clout.",
+   "hours": 10,
+   "cash": 440,
+   "clout": 2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_hallway_nod",
+   "name": "Remember Their Dog's Name",
+   "type": "network",
+   "rarity": "common",
+   "act": 1,
+   "text": "1 hour. +4 Clout. Small detail, huge mileage.",
+   "hours": 1,
+   "clout": 4,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_alumni_mix",
+   "name": "Northgate Alumni Mixer",
+   "type": "network",
+   "rarity": "common",
+   "act": 1,
+   "text": "3 hours, -$25. +6 Clout and +2 Credentials.",
+   "hours": 3,
+   "cash": -25,
+   "clout": 6,
+   "cred": 2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_thankyou_note",
+   "name": "Handwritten Thank-You",
+   "type": "network",
+   "rarity": "common",
+   "act": 1,
+   "text": "1 hour. +3 Clout, next Interview +1.",
+   "hours": 1,
+   "clout": 3,
+   "interview_bonus": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_softball",
+   "name": "Company Softball Game",
+   "type": "network",
+   "rarity": "common",
+   "act": 1,
+   "text": "3 hours. +4 Clout and +3 Joy.",
+   "hours": 3,
+   "clout": 4,
+   "joy": 3,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_panel_qa",
+   "name": "Ask the Smart Question",
+   "type": "network",
+   "rarity": "common",
+   "act": 2,
+   "text": "2 hours. +6 Clout. Everyone notes your name.",
+   "hours": 2,
+   "clout": 6,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_block_party",
+   "name": "Southside Block Party",
+   "type": "network",
+   "rarity": "common",
+   "act": 2,
+   "text": "4 hours, -$20. +5 Clout, +3 Joy, +1 Legacy.",
+   "hours": 4,
+   "cash": -20,
+   "clout": 5,
+   "joy": 3,
+   "legacy": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_bakery_run",
+   "name": "Warm Croissant Morning",
+   "type": "rest",
+   "rarity": "common",
+   "act": 1,
+   "text": "2 hours, -$10. +3 Joy and no Hangry this week.",
+   "hours": 2,
+   "cash": -10,
+   "joy": 3,
+   "no_hangry": true,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_boardwalk_bench",
+   "name": "Watch the Harbor Ducks",
+   "type": "rest",
+   "rarity": "common",
+   "act": 1,
+   "text": "2 hours. +3 Joy. Quiet water by the pier.",
+   "hours": 2,
+   "joy": 3,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_tidy_room",
+   "name": "Clean Desk, Clear Head",
+   "type": "rest",
+   "rarity": "common",
+   "act": 1,
+   "text": "2 hours. Shred 1 clutter and +1 Joy.",
+   "hours": 2,
+   "shred": 1,
+   "joy": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_early_bed",
+   "name": "In Bed by Nine",
+   "type": "rest",
+   "rarity": "common",
+   "act": 1,
+   "text": "3 hours. Shred 1 clutter, +2 Joy, no overtime.",
+   "hours": 3,
+   "shred": 1,
+   "joy": 2,
+   "no_overtime": true,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_museum_free",
+   "name": "Free Museum Thursday",
+   "type": "rest",
+   "rarity": "common",
+   "act": 1,
+   "text": "3 hours. +3 Joy and +2 Credentials.",
+   "hours": 3,
+   "joy": 3,
+   "cred": 2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_call_friend",
+   "name": "Long Catch-Up Call",
+   "type": "rest",
+   "rarity": "common",
+   "act": 2,
+   "text": "2 hours. +2 Joy, +2 Clout, shred 1 clutter.",
+   "hours": 2,
+   "joy": 2,
+   "clout": 2,
+   "shred": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_triple_espresso",
+   "name": "Triple-Shot Dare",
+   "type": "reckless",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. +4 hours this week, 1 Burnout.",
+   "hours": 0,
+   "bonus_hours": 4,
+   "burnout_cost": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_penny_tip",
+   "name": "Hot Tip From a Stranger",
+   "type": "reckless",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours, -$40. Roll d6: 5-6 = +$260.",
+   "hours": 0,
+   "cash": -40,
+   "cash_d6": [
+    0,
+    0,
+    0,
+    0,
+    260,
+    260
+   ],
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_payday_loan",
+   "name": "Quick Advance",
+   "type": "reckless",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. +$200 now; an Overdue Bill in 3 weeks (one-time).",
+   "hours": 0,
+   "cash": 200,
+   "delayed_clutter": "overdue_bill",
+   "retire_self": true,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_skip_lunch",
+   "name": "Work Through Lunch",
+   "type": "reckless",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. +3 hours this week; add 1 Hangry.",
+   "hours": 0,
+   "bonus_hours": 3,
+   "clutter": "hangry",
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_flask_brew",
+   "name": "Home-Brewed Flask",
+   "type": "perk",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. +$35 saved this week and +1 Joy.",
+   "hours": 0,
+   "cash": 35,
+   "joy": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_batch_errands",
+   "name": "Batch Your Errands",
+   "type": "perk",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. +2 hours this week.",
+   "hours": 0,
+   "bonus_hours": 2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_receipt_shoebox",
+   "name": "Sort the Receipts",
+   "type": "perk",
+   "rarity": "common",
+   "act": 1,
+   "text": "1 hour. +$55 and shred 1 clutter.",
+   "hours": 1,
+   "cash": 55,
+   "shred": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_auto_pay",
+   "name": "Auto-Pay Toggle",
+   "type": "perk",
+   "rarity": "common",
+   "act": 1,
+   "text": "1 hour. Shred 1 clutter and draw 1 card.",
+   "hours": 1,
+   "shred": 1,
+   "draw": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_spare_umbrella",
+   "name": "Check the Forecast",
+   "type": "perk",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. +1 Joy and draw 1 card.",
+   "hours": 0,
+   "joy": 1,
+   "draw": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_bodega_credit",
+   "name": "Bodega Regular's Nod",
+   "type": "perk",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. No Hangry this week and +1 Clout.",
+   "hours": 0,
+   "no_hangry": true,
+   "clout": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_coffee_prep",
+   "name": "Morning Index Cards",
+   "type": "perk",
+   "rarity": "common",
+   "act": 1,
+   "text": "2 hours. Draw 2 cards and +1 Joy.",
+   "hours": 2,
+   "draw": 2,
+   "joy": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_flashcards",
+   "name": "Bus-Stop Flashcards",
+   "type": "study",
+   "rarity": "common",
+   "act": 1,
+   "text": "1 hour. +3 Credentials.",
+   "hours": 1,
+   "cred": 3,
+   "exp_base_v2": true
+  },
+  {
+   "id": "c_workshop_pass",
+   "name": "Saturday Skill Clinic",
+   "type": "study",
+   "rarity": "common",
+   "act": 2,
+   "text": "Credential step at 50% tuition; +1 Joy.",
+   "tuition_mult": 0.5,
+   "joy": 1,
+   "exp_base_v2": true
   }
  ],
  "uncommon": [
@@ -869,6 +1411,214 @@
    "text": "0 hours. Replay the top half of any card you played this week.",
    "hours": 0,
    "replay": 1
+  },
+  {
+   "id": "u_side_retainer",
+   "name": "Monthly Retainer Client",
+   "type": "hustle",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "4 hours, -$80. +$55 passive weekly (one-time).",
+   "hours": 4,
+   "cash": -80,
+   "passive_weekly": 55,
+   "retire_self": true,
+   "exp_base_v2": true
+  },
+  {
+   "id": "u_headhunter",
+   "name": "Warm Introduction",
+   "type": "network",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "2 hours. +6 Clout and next Interview +3.",
+   "hours": 2,
+   "clout": 6,
+   "interview_bonus": 3,
+   "exp_base_v2": true
+  },
+  {
+   "id": "u_deep_clean_life",
+   "name": "Weekend Declutter",
+   "type": "rest",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "4 hours. Shred 2 clutter and +$80.",
+   "hours": 4,
+   "shred": 2,
+   "cash": 80,
+   "exp_base_v2": true
+  },
+  {
+   "id": "u_boot_camp_weekend",
+   "name": "Fourteen-Hour Cert Intensive",
+   "type": "study",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "14 hours, -$160. +16 Credentials and +2 Clout.",
+   "hours": 14,
+   "cash": -160,
+   "cred": 16,
+   "clout": 2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "u_split_lease",
+   "name": "Roommate Split",
+   "type": "perk",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "1h. Roll d20 + Clout/10 vs 13: rent -$80/mo (one-time). Fail: -2 Clout.",
+   "hours": 1,
+   "check": {
+    "dc": 13,
+    "stat": "clout"
+   },
+   "on_win": {
+    "rent_delta": -80
+   },
+   "on_fail": {
+    "clout": -2
+   },
+   "retire_self": true,
+   "exp_base_v2": true
+  },
+  {
+   "id": "u_double_shift_pro",
+   "name": "Paid Standby",
+   "type": "shift",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "+45% pay, -1 hour. Quiet desk, full rate.",
+   "pay_mult": 1.45,
+   "hours_delta": -1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "u_press_mention",
+   "name": "Herald Sidebar Quote",
+   "type": "network",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "1 hour. +8 Clout and draw 1 card.",
+   "hours": 1,
+   "clout": 8,
+   "draw": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "u_desk_reset",
+   "name": "Clear the Pipeline",
+   "type": "perk",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "2 hours. Draw 2 cards, +$90, and peek at next week's market.",
+   "hours": 2,
+   "draw": 2,
+   "cash": 90,
+   "peek_market": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "u_burnout_buffer",
+   "name": "Paced Schedule",
+   "type": "perk",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "2 hours. +4 hours this week, no overtime, +3 Joy.",
+   "hours": 2,
+   "bonus_hours": 4,
+   "no_overtime": true,
+   "joy": 3,
+   "exp_base_v2": true
+  },
+  {
+   "id": "u_marathon_contract",
+   "name": "Twelve-Hour Build Sprint",
+   "type": "hustle",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "12 hours. +$640, +4 Clout, 1 Burnout.",
+   "hours": 12,
+   "cash": 640,
+   "clout": 4,
+   "burnout_cost": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "u_night_audit",
+   "name": "Midtown Temp Gig",
+   "type": "reckless",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "4 hours. +$420, 2 Burnout.",
+   "hours": 4,
+   "cash": 420,
+   "burnout_cost": 2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "u_cabin_daytrip",
+   "name": "Harbor Ferry Day Trip",
+   "type": "rest",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "5 hours, -$60. +6 Joy and shred 2 clutter.",
+   "hours": 5,
+   "cash": -60,
+   "joy": 6,
+   "shred": 2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "u_study_grant",
+   "name": "Northgate Scholarship",
+   "type": "study",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "2 hours. +5 Credentials and +$120 stipend.",
+   "hours": 2,
+   "cred": 5,
+   "cash": 120,
+   "exp_base_v2": true
+  },
+  {
+   "id": "u_trim_fat",
+   "name": "Cut the Dead Weight",
+   "type": "perk",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "1 hour. Retire 1 card from your deck and draw 2.",
+   "hours": 1,
+   "retire": 1,
+   "draw": 2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "u_crisis_hero",
+   "name": "Save the Friday Deadline",
+   "type": "network",
+   "rarity": "uncommon",
+   "act": 3,
+   "text": "3 hours. +9 Clout, +$180, 1 Burnout.",
+   "hours": 3,
+   "clout": 9,
+   "cash": 180,
+   "burnout_cost": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "u_long_weekend",
+   "name": "Three-Day Weekend",
+   "type": "rest",
+   "rarity": "uncommon",
+   "act": 3,
+   "text": "8 hours. Shred 2 clutter, +6 Joy, +2 Clout.",
+   "hours": 8,
+   "shred": 2,
+   "joy": 6,
+   "clout": 2,
+   "exp_base_v2": true
   }
  ],
  "rare": [
@@ -961,6 +1711,123 @@
    "text": "0 hours. Change path, keep your tier. Everyone at the old job acts weird.",
    "hours": 0,
    "change_path": true
+  },
+  {
+   "id": "r_signing_bonus",
+   "name": "Competing Offer Match",
+   "type": "network",
+   "rarity": "rare",
+   "act": 3,
+   "text": "1 hour. +$600 and +10 Clout.",
+   "hours": 1,
+   "cash": 600,
+   "clout": 10,
+   "exp_base_v2": true
+  },
+  {
+   "id": "r_royalty_stream",
+   "name": "Licensed Side Tool",
+   "type": "perk",
+   "rarity": "rare",
+   "act": 3,
+   "text": "3 hours. +$160 passive weekly and +4 Credentials (one-time).",
+   "hours": 3,
+   "passive_weekly": 160,
+   "cred": 4,
+   "retire_self": true,
+   "exp_base_v2": true
+  },
+  {
+   "id": "r_masterclass_invite",
+   "name": "Crosstown Fellowship",
+   "type": "study",
+   "rarity": "rare",
+   "act": 3,
+   "text": "4 hours. +12 Credentials and +6 Clout.",
+   "hours": 4,
+   "cred": 12,
+   "clout": 6,
+   "exp_base_v2": true
+  },
+  {
+   "id": "r_golden_handshake",
+   "name": "Clean Slate Buyout",
+   "type": "perk",
+   "rarity": "rare",
+   "act": 3,
+   "text": "2 hours. Retire up to 2 cards, shred 2 clutter, +$350.",
+   "hours": 2,
+   "retire": 2,
+   "shred": 2,
+   "cash": 350,
+   "exp_base_v2": true
+  },
+  {
+   "id": "r_flash_windfall",
+   "name": "Boardwalk Jackpot",
+   "type": "reckless",
+   "rarity": "rare",
+   "act": 2,
+   "text": "0 hours, -$25. Roll d20: 20 = +$3,500; 15-19 = +$350.",
+   "hours": 0,
+   "cash": -25,
+   "cash_d20": {
+    "20": 3500,
+    "15": 350
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "r_clear_the_calendar",
+   "name": "Open-Ended Consulting Block",
+   "type": "hustle",
+   "rarity": "rare",
+   "act": 3,
+   "text": "Spend remaining regular hours (6h to 16h): +$58/hr and +4 Clout.",
+   "spend_remaining_hours": true,
+   "min_hours": 6,
+   "max_hours": 16,
+   "cash_per_hour": 58,
+   "clout": 4,
+   "exp_base_v2": true
+  },
+  {
+   "id": "r_four_day_week",
+   "name": "Four-Day Workweek",
+   "type": "perk",
+   "rarity": "rare",
+   "act": 3,
+   "text": "0 hours. Standard Shifts pay +$60 all season; +4 Joy (one-time).",
+   "hours": 0,
+   "standard_shift_bonus": 60,
+   "joy": 4,
+   "retire_self": true,
+   "exp_base_v2": true
+  },
+  {
+   "id": "r_quiet_sabbatical",
+   "name": "Harborline Retreat",
+   "type": "rest",
+   "rarity": "rare",
+   "act": 3,
+   "text": "12 hours. Shred ALL clutter, +9 Joy, +4 Clout.",
+   "hours": 12,
+   "shred": 99,
+   "joy": 9,
+   "clout": 4,
+   "exp_base_v2": true
+  },
+  {
+   "id": "r_double_encore",
+   "name": "Lightning Twice",
+   "type": "perk",
+   "rarity": "rare",
+   "act": 3,
+   "text": "0 hours. Replay your best card this week and draw 1.",
+   "hours": 0,
+   "replay": 1,
+   "draw": 1,
+   "exp_base_v2": true
   }
  ],
  "path": [
@@ -1373,6 +2240,41 @@
    "play": "Do the Chores: 3 hours; shred this card. +2 Joy (it's satisfying, annoyingly).",
    "hours": 3,
    "joy": 2
+  },
+  "parking_boot": {
+   "id": "parking_boot",
+   "name": "Parking Boot",
+   "type": "clutter",
+   "rarity": "common",
+   "act": 1,
+   "play": "Pay the Lot Clerk: pay $85; shred this card.",
+   "text": "Pay $85 to unlock it and shred this card.",
+   "cash": 85,
+   "exp_base_v2": true
+  },
+  "spam_inbox": {
+   "id": "spam_inbox",
+   "name": "400 Unread Alerts",
+   "type": "clutter",
+   "rarity": "common",
+   "act": 1,
+   "play": "Filter the Inbox: spend 2 hours; shred this card and +1 Joy.",
+   "text": "Spend 2 hours clearing filters; shred this card and +1 Joy.",
+   "hours": 2,
+   "joy": 1,
+   "exp_base_v2": true
+  },
+  "jury_duty": {
+   "id": "jury_duty",
+   "name": "Civic Summons",
+   "type": "clutter",
+   "rarity": "common",
+   "act": 2,
+   "play": "Serve Your Day: spend 4 hours at City Hall; shred this card and +2 Clout.",
+   "text": "Spend 4 hours at City Hall; shred this card and +2 Clout.",
+   "hours": 4,
+   "clout": 2,
+   "exp_base_v2": true
   }
  },
  "interaction": [
@@ -1659,6 +2561,311 @@
      "clout": -4
     }
    }
+  },
+  {
+   "id": "i_steal_spotlight",
+   "name": "Steal the Mic",
+   "type": "rival",
+   "aim": "steal",
+   "rarity": "common",
+   "act": 1,
+   "text": "1 hour. Aim: rival loses 3 Clout, you gain 3.",
+   "hours": 1,
+   "steal": {
+    "clout": 3
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_expense_split",
+   "name": "Put Lunch on Their Tab",
+   "type": "rival",
+   "aim": "steal",
+   "rarity": "common",
+   "act": 1,
+   "text": "1 hour. Aim: take $90 from a rival (or all they have).",
+   "hours": 1,
+   "steal": {
+    "cash": 90
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_corner_chair",
+   "name": "Claim Their Desk Chair",
+   "type": "rival",
+   "aim": "steal",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. Aim: take 3 Joy from a rival.",
+   "hours": 0,
+   "steal": {
+    "joy": 3
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_skim_retainer",
+   "name": "Undercut Their Quote",
+   "type": "rival",
+   "aim": "steal",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "2 hours. Aim: take $50 of a rival's passive pay for 3 weeks.",
+   "hours": 2,
+   "steal": {
+    "passive_weeks": 3,
+    "passive": 50
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_briefcase_mixup",
+   "name": "Briefcase Mix-Up",
+   "type": "rival",
+   "aim": "steal",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "1 hour. Aim: swap a random hand card with a rival.",
+   "hours": 1,
+   "steal": {
+    "card_swap": 1
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_pitch_poach",
+   "name": "Pitch Their Contact",
+   "type": "rival",
+   "aim": "steal",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "2 hours. Aim: d6 1-2 caught (-4 Clout); 3-6 take $160.",
+   "hours": 2,
+   "steal": {
+    "cash": 160
+   },
+   "risk_d6": {
+    "fail": "1-2",
+    "on_fail": {
+     "clout": -4
+    }
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_coffee_truce",
+   "name": "Buy Them a Coffee",
+   "type": "rival",
+   "aim": "pay",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. You and a rival each pay $40; both gain +3 Clout.",
+   "hours": 0,
+   "pay": {
+    "both": 40
+   },
+   "gain": {
+    "clout": 3
+   },
+   "both_gain": true,
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_finder_fee",
+   "name": "Finder's Fee",
+   "type": "rival",
+   "aim": "pay",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. Pay a rival $80; draw 2 cards.",
+   "hours": 0,
+   "pay": {
+    "to_target": 80
+   },
+   "draw": 2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_surge_rent",
+   "name": "Peak-Season Surcharge",
+   "type": "rival",
+   "aim": "pay",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "0 hours. Rivals landing on your deeds pay double rent.",
+   "hours": 0,
+   "toll_double": true,
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_office_collection",
+   "name": "Farewell Card Collection",
+   "type": "rival",
+   "aim": "pay",
+   "rarity": "common",
+   "act": 2,
+   "text": "1 hour. Every rival chips in $35.",
+   "hours": 1,
+   "pay": {
+    "from_all": 35
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_quiet_favor",
+   "name": "Cover Their Shift Quietly",
+   "type": "rival",
+   "aim": "pay",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "1 hour. Pay a rival $150; their next aimed card fizzles.",
+   "hours": 1,
+   "pay": {
+    "to_target": 150
+   },
+   "shield_from_target": true,
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_cc_manager",
+   "name": "CC Their Manager",
+   "type": "rival",
+   "aim": "sabotage",
+   "rarity": "common",
+   "act": 1,
+   "text": "1 hour. Aim: rival gains 1 Burnout.",
+   "hours": 1,
+   "sabotage": {
+    "clutter": "burnout",
+    "n": 1
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_mandatory_sync",
+   "name": "Monday 8 AM Standup",
+   "type": "rival",
+   "aim": "sabotage",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. Aim: rival loses 3 hours next week.",
+   "hours": 0,
+   "sabotage": {
+    "hours_next_week": -3
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_misfiled_invoice",
+   "name": "Misfile Their Expense Form",
+   "type": "rival",
+   "aim": "sabotage",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "1 hour. Aim: rival gains 1 Overdue Bill clutter.",
+   "hours": 1,
+   "sabotage": {
+    "clutter": "overdue_bill",
+    "n": 1
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_router_reset",
+   "name": "Reset the Office Router",
+   "type": "rival",
+   "aim": "sabotage",
+   "rarity": "common",
+   "act": 1,
+   "text": "0 hours. Aim: rival discards 1 random card from hand.",
+   "hours": 0,
+   "sabotage": {
+    "discard": 1
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_rumor_mill",
+   "name": "Whisper at QuickCup",
+   "type": "rival",
+   "aim": "sabotage",
+   "rarity": "rare",
+   "act": 3,
+   "text": "1 hour. Every rival loses 4 Clout; you lose 3 Joy.",
+   "hours": 1,
+   "sabotage": {
+    "all_clout": -4
+   },
+   "self": {
+    "joy": -3
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_panel_curveball",
+   "name": "Ask the Trick Question",
+   "type": "rival",
+   "aim": "sabotage",
+   "rarity": "rare",
+   "act": 3,
+   "text": "2 hours. Aim: rival's next Interview Check suffers -4.",
+   "hours": 2,
+   "sabotage": {
+    "interview": -4
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_polite_decline",
+   "name": "Decline the Invite",
+   "type": "rival",
+   "aim": "counter",
+   "rarity": "common",
+   "act": 1,
+   "text": "Reaction, 0 hours: cancel a card aimed at you.",
+   "hours": 0,
+   "counter": "cancel",
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_forward_thread",
+   "name": "Forward With Receipts",
+   "type": "rival",
+   "aim": "counter",
+   "rarity": "uncommon",
+   "act": 1,
+   "text": "Reaction, 0 hours: bounce the aimed card back onto sender.",
+   "hours": 0,
+   "counter": "reverse",
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_compliance_cc",
+   "name": "Loop In Compliance",
+   "type": "rival",
+   "aim": "counter",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "Reaction, 0 hours: cancel it and sender loses 4 Clout.",
+   "hours": 0,
+   "counter": "cancel_punish",
+   "punish": {
+    "clout": -4
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "i_do_not_disturb",
+   "name": "Do Not Disturb",
+   "type": "rival",
+   "aim": "counter",
+   "rarity": "rare",
+   "act": 2,
+   "text": "Reaction, 0 hours: nothing can be aimed at you until next week.",
+   "hours": 0,
+   "counter": "immune",
+   "exp_base_v2": true
   }
  ],
  "movement": [
@@ -1785,6 +2992,140 @@
    "move": {
     "plant_trap": true
    }
+  },
+  {
+   "id": "m_ferry_hop",
+   "name": "Harbor Ferry Hop",
+   "type": "move",
+   "rarity": "common",
+   "act": 1,
+   "text": "Instead of spin: move to any space in your district. -$20.",
+   "move": {
+    "to": "any_in_district"
+   },
+   "cash": -20,
+   "exp_base_v2": true
+  },
+  {
+   "id": "m_payday_dash",
+   "name": "Cut Through the Plaza",
+   "type": "move",
+   "rarity": "common",
+   "act": 1,
+   "text": "Instead of spin: move to the next Payday / Hustle space.",
+   "move": {
+    "to": "next_payday"
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "m_scenic_stroll",
+   "name": "Scenic Coffee Stroll",
+   "type": "move",
+   "rarity": "common",
+   "act": 1,
+   "text": "Instead of spin: move 1, 2, or 3 spaces. +2 Joy.",
+   "move": {
+    "choose": [
+     1,
+     2,
+     3
+    ]
+   },
+   "joy": 2,
+   "exp_base_v2": true
+  },
+  {
+   "id": "m_work_from_couch",
+   "name": "Work From the Couch",
+   "type": "move",
+   "rarity": "common",
+   "act": 1,
+   "text": "Stay put; skip space effect, +2 Joy, shred 1 clutter.",
+   "move": {
+    "stay": true
+   },
+   "joy": 2,
+   "shred": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "m_skybridge_pass",
+   "name": "Skybridge Badge Tap",
+   "type": "move",
+   "rarity": "uncommon",
+   "act": 1,
+   "text": "Take a shortcut from up to 2 spaces before it; cannot fail.",
+   "move": {
+    "shortcut_reach": 2,
+    "no_fail": true
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "m_crosstown_express",
+   "name": "Crosstown Express Cab",
+   "type": "move",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "Instead of spin: move to ANY space. -$50, 1 hour.",
+   "move": {
+    "to": "any"
+   },
+   "cash": -50,
+   "hours": 1,
+   "exp_base_v2": true
+  },
+  {
+   "id": "m_track_barnaby",
+   "name": "Follow the Suitcase",
+   "type": "move",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "Instead of spin: move straight to Barnaby Quill's space.",
+   "move": {
+    "to": "salesman"
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "m_office_shuffle",
+   "name": "Hot-Desk Shuffle",
+   "type": "move",
+   "aim": "move",
+   "rarity": "uncommon",
+   "act": 2,
+   "text": "Aim: swap board positions with a rival (both resolve spaces).",
+   "move": {
+    "swap_with_rival": true
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "m_bad_directions",
+   "name": "Bad Directions",
+   "type": "move",
+   "aim": "move",
+   "rarity": "common",
+   "act": 1,
+   "text": "Aim: move a rival back 3 spaces and resolve that space.",
+   "move": {
+    "rival_back": 3
+   },
+   "exp_base_v2": true
+  },
+  {
+   "id": "m_cone_detour",
+   "name": "Call In Roadwork",
+   "type": "move",
+   "aim": "move",
+   "rarity": "common",
+   "act": 2,
+   "text": "Aim: drop a Chores/detour snag on a rival's route.",
+   "move": {
+    "plant_trap": true
+   },
+   "exp_base_v2": true
   }
  ],
  "salesman": {

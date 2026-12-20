@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "id": "exp_nightmarket_v1_062",
+    "cli_flag": "--exp nightmarket",
+    "art_dir": "Drops/Art/GRINDLINE/exp_nightmarket/"
+  },
+  "entry_rule": {
+    "from_space_idx": 4,
+    "from_space_name": "Pawn & Refurb",
+    "cost_hours": 1,
+    "max_entries_per_week": 1,
+    "return_space_idx": 4
+  },
+  "spaces": [
+    {
+      "exp_idx": "nm_01",
+      "name": "Lantern Alley Entrance",
+      "kind": "entry_hub",
+      "art_file": "square_nm_01_lantern-alley.png",
+      "flavor": "String lights, sizzling oil, and prices that drop ten percent after midnight.",
+      "effect": {
+        "joy": 2,
+        "hours": 0
+      },
+      "roz_line": "Lantern Alley is open late tonight. Bring cash and a suspicious eyebrow."
+    },
+    {
+      "exp_idx": "nm_02",
+      "name": "The Midnight Dumpling Cart",
+      "kind": "food_stall",
+      "art_file": "square_nm_02_dumpling-cart.png",
+      "flavor": "Grandmother's recipe, folded by hand, worth every penny of the $35 plate.",
+      "effect": {
+        "hours": 0,
+        "cash": -35,
+        "joy": 6,
+        "shred": 1,
+        "clear_hangry": true
+      },
+      "roz_line": "Line's around the block at the Midnight Dumpling Cart. Worth the wait."
+    },
+    {
+      "exp_idx": "nm_03",
+      "name": "Benny's Back-Room Crate",
+      "kind": "bargain_flip",
+      "art_file": "square_nm_03_backroom-crate.png",
+      "flavor": "Sealed estate crates from Harborline (2 hours, $120 cash, 1/week): roll d6 ($20 to $280).",
+      "effect": {
+        "hours": 2,
+        "buy_in_cash": 120,
+        "max_uses_per_week": 1,
+        "flip_d6_cash": [
+          20,
+          60,
+          120,
+          140,
+          220,
+          280
+        ],
+        "flip_d6_labels": [
+          "Broken toaster",
+          "Box of mismatched lampshades",
+          "Break-even kitchenware",
+          "Clean resale lot",
+          "Solid vintage find",
+          "Harborline estate gem"
+        ]
+      },
+      "roz_line": "Someone cracked open a back-room crate at the Night Market."
+    },
+    {
+      "exp_idx": "nm_04",
+      "name": "The Neon Repair Bench",
+      "kind": "workshop",
+      "art_file": "square_nm_04_repair-bench.png",
+      "flavor": "Spend 2 hours and $40 to permanently strip the bargain flaw off any 1 gear item you own.",
+      "effect": {
+        "hours": 2,
+        "cash": -40,
+        "strip_bargain_flaw": 1
+      },
+      "roz_line": "The Night Market soldering bench fixed a bargain e-scooter."
+    },
+    {
+      "exp_idx": "nm_05",
+      "name": "Alleyway Swap Meet",
+      "kind": "card_swap",
+      "art_file": "square_nm_05_swap-meet.png",
+      "flavor": "Spend 2 hours to retire 1 clutter or plain shift card and draw 1 random Uncommon card.",
+      "effect": {
+        "hours": 2,
+        "retire_choice": 1,
+        "gain_uncommon": 1
+      },
+      "roz_line": "Traded an overdue bill's headache for a clean hustle at the Alleyway Swap Meet."
+    },
+    {
+      "exp_idx": "nm_06",
+      "name": "Barnaby's Velvet Stall",
+      "kind": "barnaby_exclusive",
+      "art_file": "square_nm_06_barnaby-stall.png",
+      "flavor": "Barnaby Quill has laid out two midnight exclusives under a velvet lamp.",
+      "effect": {
+        "open_barnaby_nightmarket_deals": true
+      },
+      "roz_line": "Barnaby Quill actually rented a table at the Night Market."
+    }
+  ],
+  "barnaby_exclusive_deals": [
+    {
+      "id": "nm_deal_velvet_folio",
+      "name": "Barnaby's Velvet Portfolio",
+      "cost_cash": 220,
+      "kind": "one_shot",
+      "effects": {
+        "peek_market": true,
+        "peek_herald": true,
+        "clout": 4
+      }
+    },
+    {
+      "id": "nm_deal_lucky_hat",
+      "name": "The Second-Best Felt Hat",
+      "cost_cash": 300,
+      "kind": "upgrade",
+      "effects": {
+        "interview_bonus": 2,
+        "haggle_bonus": 1,
+        "joy": 5,
+        "bargain_reroll_once": true
+      }
+    }
+  ]
+}

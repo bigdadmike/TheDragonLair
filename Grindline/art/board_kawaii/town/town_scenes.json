@@ -1,0 +1,13 @@
+{
+  "scenes": [
+    {
+      "file": "town_scene_fair.png",
+      "weeks": [
+        6,
+        12,
+        18,
+        24
+      ]
+    }
+  ]
+}

@@ -24,7 +24,8 @@ PLAIN_IDS = ("st_standard", "st_split", "st_class", "shift_1", "shift_2", "shift
 RETIRABLE = ("st_standard", "st_split", "shift_1", "shift_2", "shift_3", "shift_4", "shift_5")
 PAYDAYS = (5, 26)
 CLUTTER_NAMES = {"burnout": "Burnout", "hangry": "Hangry", "overdue_bill": "Overdue Bill", "chores": "Chores",
-                 "couch_surfing": "Couch Surfing", "knockoff": "Counterfeit Watch, Loudly Ticking"}
+                 "couch_surfing": "Couch Surfing", "knockoff": "Counterfeit Watch, Loudly Ticking",
+                 "parking_boot": "Parking Boot", "spam_inbox": "400 Unread Alerts", "jury_duty": "Civic Summons"}
 
 
 def fix_you(line):
@@ -43,7 +44,13 @@ def money(v):
 
 
 class Deck:
-    def __init__(self, ddata, data, seed, say=print, ask=input, auto=False):
+    def __init__(self, ddata, data, seed, say=print, ask=input, auto=False, use_062=True):
+        self.use_062 = bool(use_062)
+        if not self.use_062:
+            ddata = copy.deepcopy(ddata)
+            for _bk in ("starter", "common", "uncommon", "rare", "interaction", "movement"):
+                ddata[_bk] = [c for c in ddata.get(_bk, []) if not c.get("exp_base_v2")]
+            ddata["clutter_play"] = {k: v for k, v in ddata.get("clutter_play", {}).items() if not (isinstance(v, dict) and v.get("exp_base_v2"))}
         self.D, self.data = ddata, data
         self.rng = random.Random(seed * 977 + 3)
         self.say, self.auto = say, auto
@@ -110,6 +117,8 @@ class Deck:
             return c
         if c.get("change_path") or c.get("tier_jump"):
             c["type"] = "perk"
+        if c.get("spend_remaining_hours"):
+            c["hours"] = c.get("min_hours", 6)
         if c.get("hours", 4) <= 0 and c["type"] in ("hustle", "network", "reckless", "rest", "study"):
             c["type"] = "perk"
         if c["type"] == "reckless":
@@ -148,11 +157,21 @@ class Deck:
     # ---------- setup ----------
     def setup(self, players):
         self.players = players
-        starter = [self.norm(c) for c in self.D["starter"]]
-        for p in players:
-            keep = [c for c in p.deck if c.get("type") not in ("shift", "study")]
-            p.deck = keep + [copy.deepcopy(c) for c in starter]
-            self.rng.shuffle(p.deck)
+        raw_st = list(self.D["starter"])
+        if not self.use_062 or len(raw_st) <= 7:
+            starter = [self.norm(c) for c in raw_st]
+            for p in players:
+                keep = [c for c in p.deck if c.get("type") not in ("shift", "study")]
+                p.deck = keep + [copy.deepcopy(c) for c in starter]
+                self.rng.shuffle(p.deck)
+        else:
+            sh_pool = [c for c in raw_st if c.get("type") == "shift"]
+            st_pool = [c for c in raw_st if c.get("type") == "study"]
+            for p in players:
+                keep = [c for c in p.deck if c.get("type") not in ("shift", "study")]
+                picked = self.rng.sample(sh_pool, min(5, len(sh_pool))) + self.rng.sample(st_pool, min(2, len(st_pool)))
+                p.deck = keep + [self.norm(c) for c in picked]
+                self.rng.shuffle(p.deck)
 
     def week_open(self, week):
         self.week = week
@@ -203,7 +222,8 @@ class Deck:
         opts = []
         kinds = {"rival": 0, "move": 0}
         tries = 0
-        while len(opts) < 3 and tries < 60:
+        n_want = 4 if (self.use_062 and not tiers) else (len(tiers) if tiers else 3)
+        while len(opts) < n_want and tries < 80:
             tries += 1
             i = len(opts)
             if tiers:
@@ -245,7 +265,7 @@ class Deck:
         elif kind == "actend":
             first = not self.S(p).get("had_actend")
             self.S(p)["had_actend"] = True
-            opts = self._draw_opts(week, ("uncommon", "uncommon", "rare"), counter=first)
+            opts = self._draw_opts(week, ("uncommon", "uncommon", "uncommon", "rare") if self.use_062 else ("uncommon", "uncommon", "rare"), counter=first)
             self._offer(p, opts, f"ACT-END PACK (end of Act {self.act(wk)})")
         elif kind == "promo":
             mine = [c for c in self.paths if c.get("path") == p.path_id]
@@ -293,8 +313,8 @@ class Deck:
         pick = None
         try:
             while pick is None:
-                a = self.ask(" Keep which (1-3)? ").strip()
-                if a in ("1", "2", "3"):
+                a = self.ask(f" Keep which (1-{len(opts)})? ").strip()
+                if a.isdigit() and 1 <= int(a) <= len(opts):
                     pick = opts[int(a) - 1]
                 elif a == "":
                     pick = opts[0]
@@ -605,6 +625,11 @@ class Deck:
             if self.show(p):
                 self.say("   You take the whole week. The city carries on without you, which is the point.")
             self.log.append((self.week, f"You took a whole week off ({card['name']})."))
+        if c.get("retire_self"):
+            for _pl in (p.hand, p.discard, p.deck):
+                if card in _pl:
+                    _pl.remove(card)
+                    break
         s["played"] += [act, typ]
         card["_played_week"] = self.week
         return bh, cap

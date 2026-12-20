@@ -136,7 +136,7 @@ def test_parity_9way():
     for (mode, seed), expected in EXPECTED_060.items():
         lines, _ = pw4.run(
             seed=seed, weeks=4, diff="thick", path="corporate",
-            no_news=(mode == "no-news"), legacy=(mode == "legacy-053"),
+            no_news=(mode == "no-news"), legacy=(mode == "legacy-053"), legacy_061=True,
         )
         assert lines == expected, f"Parity mismatch for {mode} seed={seed}:\nGOT:\n{lines}\nEXP:\n{expected}"
     print("PASS: 9-way parity matches 0.6.0 exact baseline")

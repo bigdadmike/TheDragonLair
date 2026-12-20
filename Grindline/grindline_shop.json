@@ -58,7 +58,8 @@
     "power_bank",
     "refurb_laptop",
     "commuter_bike",
-    "side_quest_kit"
+    "side_quest_kit",
+    "smart_planner"
    ],
    "quirk": "The Upsell: every purchase offers an Extended Warranty (+20% price). With it, a Bargain item never fizzles and a gear flaw is ignored; without it, the clerk sighs audibly."
   },
@@ -423,6 +424,19 @@
     "rival_reset": 1
    },
    "why": "End one rival grudge (rival_reset is NEW): Small Claims and Reply-All HR can't target you next week. Bargain fizzle: the card is signed with the wrong name."
+  },
+  {
+   "id": "smart_planner",
+   "name": "Smart Planner",
+   "kind": "upgrade",
+   "buy_tier": 2,
+   "retail": 320,
+   "bargain": 240,
+   "effects": {
+    "hand_cap_plus": 1
+   },
+   "why": "+1 hand size (cap 8), or +1h/wk if already at 8.",
+   "exp_062": true
   }
  ],
  "events_add": [

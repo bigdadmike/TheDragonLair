@@ -1,0 +1,9 @@
+{
+ "_note": "0.7.4: the welcome sign that drops in when your piece walks into a district (grindline_ui074.py). Quill may rewrite the lines.",
+ "districts": {
+  "Southside":  {"sign": "SOUTHSIDE",  "line": "Walk-ups, laundry lines and the best cheap coffee in Crosstown."},
+  "Northgate":  {"sign": "NORTHGATE",  "line": "Campus lamps, trade halls and a very long line at the DMV."},
+  "Midtown":    {"sign": "MIDTOWN",    "line": "Glass towers, the Exchange bell and someone always on a call."},
+  "Harborline": {"sign": "HARBORLINE", "line": "Sea air, lofts with balconies and the Boardwalk wheel."}
+ }
+}

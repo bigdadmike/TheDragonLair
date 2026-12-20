@@ -836,7 +836,11 @@
       "rng_calls": 0
     },
     "turn_speed_toggle": {
-      "modes": ["1x", "2x", "Instant"],
+      "modes": [
+        "1x",
+        "2x",
+        "Instant"
+      ],
       "hotkey": "v",
       "cli_flag": "--turn-speed 1x|2x|instant",
       "affects": [
@@ -890,25 +894,70 @@
       "exclamation_marks_061_ui": 0
     },
     "top_stat_panel": {
-      "row1_buttons": ["News [N]", "Speed [V]", "Rivals [R]", "Stats [Tab]", "Help [?]", "Home", "Street/Mini [M]"],
-      "row2_meters": ["Bankroll", "Clout", "Credentials", "Joy", "Hours"],
+      "row1_buttons": [
+        "News [N]",
+        "Speed [V]",
+        "Rivals [R]",
+        "Stats [Tab]",
+        "Help [?]",
+        "Home",
+        "Street/Mini [M]"
+      ],
+      "row2_meters": [
+        "Bankroll",
+        "Clout",
+        "Credentials",
+        "Joy",
+        "Hours"
+      ],
       "promo_ticks_and_delta_arrows": true
     },
     "click_to_select_cards": {
-      "select_triggers": ["tray_hover", "tray_click", "keys_1_to_8", "left_right_arrows"],
-      "execute_triggers": ["inspector_play_card_button", "enter_on_selected_card"]
+      "select_triggers": [
+        "tray_hover",
+        "tray_click",
+        "keys_1_to_8",
+        "left_right_arrows"
+      ],
+      "execute_triggers": [
+        "inspector_play_card_button",
+        "enter_on_selected_card"
+      ]
     },
     "structured_menus": {
       "total_engine_menus": 24,
       "includes_passive_city_events": true,
-      "shop_bargain_tokens": ["b1", "b2", "b3", "b4"],
-      "setup_modal_flags": ["--dice own|system", "--no-setup"]
+      "shop_bargain_tokens": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "setup_modal_flags": [
+        "--dice own|system",
+        "--no-setup"
+      ]
     },
     "rival_replay_and_stat_sheet": {
-      "stat_sheet_hotkeys": ["tab", "1", "2", "3", "4", "escape"],
-      "stat_sheet_triggers": ["Standee click", "Ticker seat chip", "Top Bar Stats", "End of Week button"],
+      "stat_sheet_hotkeys": [
+        "tab",
+        "1",
+        "2",
+        "3",
+        "4",
+        "escape"
+      ],
+      "stat_sheet_triggers": [
+        "Standee click",
+        "Ticker seat chip",
+        "Top Bar Stats",
+        "End of Week button"
+      ],
       "rival_replay_skip_key": "space",
-      "help_modal_hotkeys": ["?", "f1"]
+      "help_modal_hotkeys": [
+        "?",
+        "f1"
+      ]
     },
     "shot_suite_061": [
       "061_shop_buttons.png",
@@ -920,6 +969,28 @@
       "061_end_of_week.png",
       "061_help_modal.png"
     ]
+  },
+  "ui_kit_v3": {
+    "version": "0.6.3",
+    "cream_fill": "#FBF6EA",
+    "zebra_alt": "#F2E8D5",
+    "espresso": "#2A1F1D",
+    "brass": "#C9A24D",
+    "brass_halo": "#E5C16C",
+    "emerald": "#1B8A5A",
+    "ticker_height_px": 38,
+    "min_font_px_1080p": 18,
+    "z_layers": {
+      "board": 0.0,
+      "top_hud": -0.02,
+      "ticker": -0.03,
+      "toast": -0.05,
+      "hover_card": -0.08,
+      "scrim": -0.1,
+      "modal_frame": -0.12,
+      "modal_content": -0.14,
+      "tooltip": -0.2
+    },
+    "walk_speed_1x_step_dt": 0.32
   }
 }
-

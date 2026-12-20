@@ -30,9 +30,10 @@ def money(v):
 
 
 class Shop:
-    def __init__(self, sdata, seed, say=print, ask=input, auto=False):
+    def __init__(self, sdata, seed, say=print, ask=input, auto=False, use_062=True):
+        self.use_062 = bool(use_062)
         self.d = sdata
-        self.items = {i["id"]: i for i in sdata["items"]}
+        self.items = {i["id"]: i for i in sdata["items"] if (self.use_062 or not i.get("exp_062"))}
         self.shops = sdata["shops"]
         self.by_space = {v["space"]: k for k, v in self.shops.items()}
         self.sets = sdata.get("sets", [])
@@ -91,6 +92,9 @@ class Shop:
     def _flawed(self, iid):
         b, w = self.up_flags.get(iid, (False, False))
         return b and not w
+
+    def hand_cap_bonus(self):
+        return sum(self._up(i).get("hand_cap_plus", 0) for i in self.upgrades)
 
     def hours_mod(self):
         h = sum(self._up(i).get("bonus_hours", 0) for i in self.upgrades)

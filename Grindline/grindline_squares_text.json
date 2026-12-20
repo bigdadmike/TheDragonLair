@@ -1,0 +1,592 @@
+{
+  "format": "grindline_squares_text/1",
+  "about": "GRINDLINE 0.7.3 square, landing popup, and 1d6 bump text overlay (P0_GEM-166). Pure ASCII, 0 exclamation marks, tokenized for Clock's GEM-165 values.",
+  "squares": [
+    {
+      "idx": 0,
+      "id": "walk_up_apts",
+      "name": "Walk-Up Apts",
+      "district": "Southside",
+      "text": {
+        "title": "Walk-Up Apts",
+        "flavor": [
+          "Four flights up, no lift, and the radiator sings bass.",
+          "Your neighbor left a polite note about your Tuesday shoes.",
+          "The mailbox lock works if you jiggle it like a safe."
+        ],
+        "result": "Home base. Safe from bumps, and a quiet breath before Monday."
+      }
+    },
+    {
+      "idx": 1,
+      "id": "life_crossroads_south",
+      "name": "Life Crossroads",
+      "district": "Southside",
+      "text": {
+        "title": "Life Crossroads",
+        "flavor": [
+          "Two buses pull up at once and neither shows its route.",
+          "A flyer on the lamppost promises fast cash or slow wisdom.",
+          "Southside never gives you an easy week, just an honest one."
+        ],
+        "result": "You weigh the corner and pick your play.",
+        "choices": [
+          {
+            "key": "a",
+            "label": "Take the odd gig",
+            "text": "Sweaty work, crisp bills. +{cash}."
+          },
+          {
+            "key": "b",
+            "label": "Help a neighbor move",
+            "text": "One stairwell sofa later, +{joy} Joy and +{clout} Clout."
+          }
+        ]
+      }
+    },
+    {
+      "idx": 2,
+      "id": "quickcup_coffee",
+      "name": "QuickCup Coffee",
+      "district": "Southside",
+      "text": {
+        "title": "QuickCup Coffee",
+        "flavor": [
+          "The barista spells your name wrong with real confidence.",
+          "One outlet works, and three laptops are already fighting for it.",
+          "The pastry case has one brave muffin left from yesterday."
+        ],
+        "result": "Caffeine and warm Wi-Fi. Pick your seat.",
+        "choices": [
+          {
+            "key": "a",
+            "label": "Large oat latte",
+            "text": "Foam art shaped like a tiny raise. +{joy} Joy."
+          },
+          {
+            "key": "b",
+            "label": "Work from the window seat",
+            "text": "Two hours of laptop rent paid in refills. +{cash}."
+          }
+        ]
+      }
+    },
+    {
+      "idx": 3,
+      "id": "gridlock_zone",
+      "name": "Gridlock Zone",
+      "district": "Southside",
+      "text": {
+        "title": "Gridlock Zone",
+        "flavor": [
+          "Every lane is the wrong lane, and the light just turned yellow.",
+          "A delivery van parked diagonally like it owns the borough.",
+          "Four horns honk in C-minor while nobody moves an inch."
+        ],
+        "result": "{joy} Joy, plus the usual toll or lost hours."
+      }
+    },
+    {
+      "idx": 4,
+      "id": "pawn_and_refurb",
+      "name": "Pawn & Refurb",
+      "district": "Southside",
+      "text": {
+        "title": "Pawn & Refurb",
+        "flavor": [
+          "Half the shelf is slightly haunted; all of it is half off.",
+          "The clerk tests every charger by squinting at the plug.",
+          "A sticker on the counter reads: Bargains come with stories."
+        ],
+        "result": "Free counter visit. Haggle smart and check the warranty."
+      }
+    },
+    {
+      "idx": 5,
+      "id": "payday_hustle_south",
+      "name": "Payday / Hustle",
+      "district": "Southside",
+      "text": {
+        "title": "Payday / Hustle",
+        "flavor": [
+          "Direct deposit hits before the rent notice finishes loading.",
+          "A crisp envelope under the counter and a nod from the boss.",
+          "For twelve glorious minutes, your balance looks respectable."
+        ],
+        "result": "Payday lands. +{cash} straight into your pocket."
+      }
+    },
+    {
+      "idx": 6,
+      "id": "corner_bodega",
+      "name": "Corner Bodega",
+      "district": "Southside",
+      "text": {
+        "title": "Corner Bodega",
+        "flavor": [
+          "The bodega cat is asleep on the warm receipt printer again.",
+          "Fresh dumplings, umbrellas, and batteries in one narrow aisle.",
+          "The bell over the door chimes like a tiny victory fanfare."
+        ],
+        "result": "Free counter visit. Pet the cat and grab a special."
+      }
+    },
+    {
+      "idx": 7,
+      "id": "northgate_campus",
+      "name": "Northgate Campus",
+      "district": "Northgate",
+      "text": {
+        "title": "Northgate Campus",
+        "flavor": [
+          "The syllabus is forty pages and the coffee cart is out of lids.",
+          "Someone is always handing out flyers for a study group.",
+          "Late-night library lamps make every credential feel earned."
+        ],
+        "result": "Audit a quick lecture on the quad. +{cred} Cred."
+      }
+    },
+    {
+      "idx": 8,
+      "id": "family_milestone_north",
+      "name": "Family Milestone",
+      "district": "Northgate",
+      "text": {
+        "title": "Family Milestone",
+        "flavor": [
+          "A folding table, paper plates, and somebody's proud speech.",
+          "You brought the good napkins and actually arrived on time.",
+          "Small moments outlast every spreadsheet in Crosstown."
+        ],
+        "result": "Time with your people. +{joy} Joy when you show up.",
+        "choices": [
+          {
+            "key": "a",
+            "label": "Stay for dinner",
+            "text": "Warm plates and loud laughs. +{joy} Joy."
+          },
+          {
+            "key": "b",
+            "label": "Drop off a gift",
+            "text": "Quick hug at the door, back on the clock. +{joy} Joy."
+          }
+        ]
+      }
+    },
+    {
+      "idx": 9,
+      "id": "trades_hall",
+      "name": "Trades Hall",
+      "district": "Northgate",
+      "text": {
+        "title": "Trades Hall",
+        "flavor": [
+          "Smells like pine sawdust, solder flux, and honest overtime.",
+          "The dispatch board has three good leads pinned in chalk.",
+          "Nobody here wears a tie, and everyone knows what a wrench costs."
+        ],
+        "result": "Pick up a practical tip at the bench. +{cred} Cred."
+      }
+    },
+    {
+      "idx": 10,
+      "id": "dmv_permit_office",
+      "name": "DMV / Permit Office",
+      "district": "Northgate",
+      "text": {
+        "title": "DMV / Permit Office",
+        "flavor": [
+          "Now serving ticket B-14. Your ticket is G-89.",
+          "The pen is chained to the desk and still has no ink.",
+          "You needed Form 4B, which is only issued at Window 2, now closed."
+        ],
+        "result": "Stuck in the queue. {hours}h lost to fluorescent waiting."
+      }
+    },
+    {
+      "idx": 11,
+      "id": "crosstown_clinic",
+      "name": "Crosstown Clinic",
+      "district": "Northgate",
+      "text": {
+        "title": "Crosstown Clinic",
+        "flavor": [
+          "The waiting-room magazine is from three mayors ago.",
+          "A kind nurse tells you water counts as a meal zero times.",
+          "Checkup complete: your posture is a cautionary tale."
+        ],
+        "result": "Catch your breath and reset. +{joy} Joy."
+      }
+    },
+    {
+      "idx": 12,
+      "id": "market_pulse_north",
+      "name": "Market Pulse",
+      "district": "Northgate",
+      "text": {
+        "title": "Market Pulse",
+        "flavor": [
+          "The campus ticker board flickers between panic and brunch.",
+          "Two econ majors argue over a chart turned upside down.",
+          "The big screen ticks. You roll to see which way."
+        ],
+        "result": "You rolled {roll}.",
+        "roll_results": [
+          {
+            "on": [
+              1
+            ],
+            "text": "A hype ticker bites back. {cash}."
+          },
+          {
+            "on": [
+              2,
+              3,
+              4
+            ],
+            "text": "Your steady holdings hum along. +{cash}."
+          },
+          {
+            "on": [
+              5,
+              6
+            ],
+            "text": "Green candles all morning. +{cash}, +{joy} Joy."
+          }
+        ]
+      }
+    },
+    {
+      "idx": 13,
+      "id": "gym_and_sauna",
+      "name": "Gym & Sauna",
+      "district": "Northgate",
+      "text": {
+        "title": "Gym & Sauna",
+        "flavor": [
+          "Eucalyptus steam erases forty percent of a bad Tuesday.",
+          "You only meant to stretch, and somehow ran two miles.",
+          "Clean towel, quiet locker room, zero unread emails."
+        ],
+        "result": "Sweat out the week. +{joy} Joy."
+      }
+    },
+    {
+      "idx": 14,
+      "id": "midtown_towers",
+      "name": "Midtown Towers",
+      "district": "Midtown",
+      "text": {
+        "title": "Midtown Towers",
+        "flavor": [
+          "The elevator plays jazz so smooth it could sign a lease.",
+          "Everyone in the lobby is walking fast with an empty folder.",
+          "A vice president nods at your badge like you belong here."
+        ],
+        "result": "Lobby visibility pays off. +{clout} Clout."
+      }
+    },
+    {
+      "idx": 15,
+      "id": "life_crossroads_midtown",
+      "name": "Life Crossroads",
+      "district": "Midtown",
+      "text": {
+        "title": "Life Crossroads",
+        "flavor": [
+          "A headhunter and a street musician wave from opposite corners.",
+          "Midtown offers shortcuts, all of them printed in six-point type.",
+          "Two calendars collide at the crosswalk. Pick your lane."
+        ],
+        "result": "Midtown puts an offer on the table.",
+        "choices": [
+          {
+            "key": "a",
+            "label": "Work the mixer",
+            "text": "Firm handshakes and tiny sandwiches. +{clout} Clout."
+          },
+          {
+            "key": "b",
+            "label": "Bill a quick consult",
+            "text": "One slide deck, clean invoice. +{cash}."
+          }
+        ]
+      }
+    },
+    {
+      "idx": 16,
+      "id": "ctse_exchange",
+      "name": "CTSE Exchange",
+      "district": "Midtown",
+      "text": {
+        "title": "CTSE Exchange",
+        "flavor": [
+          "Trading floor pass, free today. Nobody checks the lanyard.",
+          "XTWN and CLBX scroll overhead like weather for wallets.",
+          "A broker whispers a tip that was already in the Herald."
+        ],
+        "result": "Free Exchange floor access, plus +{clout} Clout for being seen."
+      }
+    },
+    {
+      "idx": 17,
+      "id": "audit_legal",
+      "name": "Audit / Legal",
+      "district": "Midtown",
+      "text": {
+        "title": "Audit / Legal",
+        "flavor": [
+          "A polite envelope with three stamps and zero exclamation marks.",
+          "Your shoebox of receipts is now a formal exhibit.",
+          "The clerk loves tidy margins and hates creative deductions."
+        ],
+        "result": "Books checked and stamped. {cash} settled on the spot."
+      }
+    },
+    {
+      "idx": 18,
+      "id": "fineprint_mutual",
+      "name": "FinePrint Mutual",
+      "district": "Midtown",
+      "text": {
+        "title": "FinePrint Mutual",
+        "flavor": [
+          "Section 4B is printed in polite grey ink on the back page.",
+          "The lobby fountain hums like a very calm deductible.",
+          "A shiny desk calendar reminds you that rain is optional."
+        ],
+        "result": "Free Insurance desk visit. Review your coverage before Sunday."
+      }
+    },
+    {
+      "idx": 19,
+      "id": "market_pulse_midtown",
+      "name": "Market Pulse",
+      "district": "Midtown",
+      "text": {
+        "title": "Market Pulse",
+        "flavor": [
+          "Midtown's glass ticker reflects thirty nervous coffee cups.",
+          "Closing bell buzzes and every phone on the block chimes at once.",
+          "The board flashes green and red. Roll for the tape."
+        ],
+        "result": "You rolled {roll}.",
+        "roll_results": [
+          {
+            "on": [
+              1
+            ],
+            "text": "Sudden dip right after lunch. {cash}."
+          },
+          {
+            "on": [
+              2,
+              3,
+              4
+            ],
+            "text": "Quiet dividend trickles in. +{cash}."
+          },
+          {
+            "on": [
+              5,
+              6
+            ],
+            "text": "Midtown rally lifts your boat. +{cash}, +{clout} Clout."
+          }
+        ]
+      }
+    },
+    {
+      "idx": 20,
+      "id": "city_hall_courts",
+      "name": "City Hall / Courts",
+      "district": "Midtown",
+      "text": {
+        "title": "City Hall / Courts",
+        "flavor": [
+          "Marble steps, brass doors, and a queue for notarizing queues.",
+          "The civic notice board lists three committees and one bake sale.",
+          "Somebody drops a gavel and three pigeons scatter off the ledge."
+        ],
+        "result": "Civic business awaits. Pick your counter.",
+        "choices": [
+          {
+            "key": "a",
+            "label": "File a clean permit",
+            "text": "Stamped in triplicate. +{clout} Clout and +{cred} Cred."
+          },
+          {
+            "key": "b",
+            "label": "Sit on a civic panel",
+            "text": "Free donuts and a good mention. +{clout} Clout."
+          }
+        ]
+      }
+    },
+    {
+      "idx": 21,
+      "id": "harborline_lofts",
+      "name": "Harborline Lofts",
+      "district": "Harborline",
+      "text": {
+        "title": "Harborline Lofts",
+        "flavor": [
+          "Salt breeze, exposed brick, and a balcony with real sun.",
+          "Even the seagulls here look like they have a retirement plan.",
+          "You can hear the ferries from the courtyard benches."
+        ],
+        "result": "Harbor air clears your head. +{joy} Joy."
+      }
+    },
+    {
+      "idx": 22,
+      "id": "family_milestone_harbor",
+      "name": "Family Milestone",
+      "district": "Harborline",
+      "text": {
+        "title": "Family Milestone",
+        "flavor": [
+          "Paper lanterns over the pier and a cake that survived the wind.",
+          "Someone snaps a photo right as a gull photobombs the frame.",
+          "Sea air and good company beat overtime every single week."
+        ],
+        "result": "Celebration by the water. +{joy} Joy when you make time.",
+        "choices": [
+          {
+            "key": "a",
+            "label": "Host the pier dinner",
+            "text": "Warm lights and full hearts. +{joy} Joy."
+          },
+          {
+            "key": "b",
+            "label": "Walk the seawall together",
+            "text": "Unrushed talk in the salt breeze. +{joy} Joy."
+          }
+        ]
+      }
+    },
+    {
+      "idx": 23,
+      "id": "auto_and_tech",
+      "name": "Auto & Tech",
+      "district": "Harborline",
+      "text": {
+        "title": "Auto & Tech",
+        "flavor": [
+          "Shiny scooters, dual monitors, and a mechanic who loves specs.",
+          "The showroom smells like new rubber and ambitious upgrades.",
+          "Every gadget promises to save three hours you will spend elsewhere."
+        ],
+        "result": "Free showroom visit. Browse gear and compare specs."
+      }
+    },
+    {
+      "idx": 24,
+      "id": "street_wildcard",
+      "name": "Street Wildcard",
+      "district": "Harborline",
+      "text": {
+        "title": "Street Wildcard",
+        "flavor": [
+          "Harborline's pop-up strip never has the same stall twice.",
+          "A street vendor waves a mystery box tied with brass twine.",
+          "Salt air, loud music, and a lucky break waiting on a roll."
+        ],
+        "result": "You rolled {roll}.",
+        "roll_results": [
+          {
+            "on": [
+              1
+            ],
+            "text": "A seagull steals your lunch right off the bench. {joy} Joy."
+          },
+          {
+            "on": [
+              2,
+              3
+            ],
+            "text": "Quick waterfront gig pays in cash. +{cash}."
+          },
+          {
+            "on": [
+              4,
+              5
+            ],
+            "text": "Local artist sketches your standee. +{clout} Clout, +{joy} Joy."
+          },
+          {
+            "on": [
+              6
+            ],
+            "text": "Jackpot pop-up find on the pier. +{cash}, +{joy} Joy."
+          }
+        ]
+      }
+    },
+    {
+      "idx": 25,
+      "id": "media_studio",
+      "name": "Media Studio",
+      "district": "Harborline",
+      "text": {
+        "title": "Media Studio",
+        "flavor": [
+          "Ring lights glow behind glass while a podcast mic checks levels.",
+          "The producer asks if you can sound upbeat in fifteen seconds.",
+          "Good lighting makes even a 48-hour week look effortless."
+        ],
+        "result": "Quick guest spot on the air. +{clout} Clout."
+      }
+    },
+    {
+      "idx": 26,
+      "id": "payday_hustle_harbor",
+      "name": "Payday / Hustle",
+      "district": "Harborline",
+      "text": {
+        "title": "Payday / Hustle",
+        "flavor": [
+          "Client invoice clears while the harbor ferry blows its horn.",
+          "Side hustle money tastes twice as sweet by the water.",
+          "A clean wire hits your account with zero surprise fees."
+        ],
+        "result": "Harborline payday clears. +{cash} added to your bankroll."
+      }
+    },
+    {
+      "idx": 27,
+      "id": "the_boardwalk",
+      "name": "The Boardwalk",
+      "district": "Harborline",
+      "text": {
+        "title": "The Boardwalk",
+        "flavor": [
+          "Warm pretzels, brass prize wheel, and neon on the waves.",
+          "The wheel clicks past the big prize with theatrical cruelty.",
+          "Everyone in Crosstown deserves one hour where nobody asks for a deck."
+        ],
+        "result": "Free Boardwalk visit. Spin the wheel or browse the stalls."
+      }
+    }
+  ],
+  "bump": {
+    "bumper": [
+      "{mover} elbows into {square} and sends {target} {n} back.",
+      "Excuse me, coming through. {mover} bumps {target} {n} squares.",
+      "{mover} claims the last seat at {square}. {target} rolls {n} back.",
+      "Crosstown etiquette: {mover} nudges {target} back {n} spaces.",
+      "{mover} takes the curb at {square} and bounces {target} {n} back.",
+      "No room for two on {square}. {mover} bumps {target} {n} spaces.",
+      "{mover} flashes a busy calendar and sends {target} {n} back.",
+      "Classic Crosstown shuffle: {mover} bumps {target} {n} squares."
+    ],
+    "bumped": [
+      "{mover} crowded you off {square}. You slide {n} spaces back.",
+      "Bumped at {square} by {mover}. Back {n} squares you go.",
+      "{mover} took your spot at {square}. Detour {n} spaces back.",
+      "Ouch. {mover} nudged you out of {square} and {n} squares back.",
+      "You yield the sidewalk at {square} to {mover} and step {n} back.",
+      "{mover} beat you to the door at {square}. Knocked {n} spaces back."
+    ]
+  }
+}

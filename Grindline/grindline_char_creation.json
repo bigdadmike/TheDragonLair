@@ -1,0 +1,443 @@
+{
+ "meta": {
+  "id": "GRL_char-creation_QUILL_v1",
+  "card": "P1_GEM-146_QUILL_grindline-character-creation-offers-gear-tokens-words",
+  "author": "Quill (Gemini)",
+  "date": "2026-12-18 23:36 PT",
+  "counts": {
+   "job_offers": 24,
+   "starter_gear": 8,
+   "tokens": 8,
+   "total": 40
+  }
+ },
+ "job_offers": [
+  {
+   "id": "jo_corp_a",
+   "path": "corporate",
+   "archetype": "steady",
+   "employer": "Midtown Mailroom & Logistics",
+   "title": "Steady Intern",
+   "flavor_line": "Sort forty floors of interoffice envelopes; pay clears every Friday on the dot.",
+   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
+   "tier1_shift_pay_delta": 15,
+   "signing_cash": 100
+  },
+  {
+   "id": "jo_corp_b",
+   "path": "corporate",
+   "archetype": "visibility",
+   "employer": "Crosstown Tower Executive Floor",
+   "title": "Visible Intern",
+   "flavor_line": "Lower pay, sharper lanyards, and three vice presidents who know your coffee order.",
+   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
+   "tier1_shift_pay_delta": -10,
+   "starting_standing_delta": 6,
+   "tier2_interview_bonus": 1
+  },
+  {
+   "id": "jo_corp_c",
+   "path": "corporate",
+   "archetype": "study",
+   "employer": "Northgate Civic Annex",
+   "title": "Part-Time Policy Intern",
+   "flavor_line": "Quiet desk near the reading room and a supervisor who leaves you time for night class.",
+   "effect_line": "T1 Shifts -$15 and -1h (7h); +5 starting Credentials.",
+   "tier1_shift_pay_delta": -15,
+   "tier1_shift_hours_delta": -1,
+   "starting_cred": 5
+  },
+  {
+   "id": "jo_tech_a",
+   "path": "tech",
+   "archetype": "steady",
+   "employer": "Crosstown Transit IT Desk",
+   "title": "Ticket-Queue Helpdesk",
+   "flavor_line": "Reset fare-gate terminals and badge printers; steady check and zero startup drama.",
+   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
+   "tier1_shift_pay_delta": 15,
+   "signing_cash": 100
+  },
+  {
+   "id": "jo_tech_b",
+   "path": "tech",
+   "archetype": "visibility",
+   "employer": "CloudBox Support Pod",
+   "title": "Launch-Team Helpdesk",
+   "flavor_line": "Lean starting wage, loud launch war-room, and direct sightlines to lead engineers.",
+   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
+   "tier1_shift_pay_delta": -10,
+   "starting_standing_delta": 6,
+   "tier2_interview_bonus": 1
+  },
+  {
+   "id": "jo_tech_c",
+   "path": "tech",
+   "archetype": "study",
+   "employer": "Northgate Campus Lab",
+   "title": "Night-Shift Helpdesk",
+   "flavor_line": "Short seven-hour lab watches with free server access between student printer jams.",
+   "effect_line": "T1 Shifts -$15 and -1h (7h); +5 starting Credentials.",
+   "tier1_shift_pay_delta": -15,
+   "tier1_shift_hours_delta": -1,
+   "starting_cred": 5
+  },
+  {
+   "id": "jo_trd_a",
+   "path": "trades",
+   "archetype": "steady",
+   "employer": "Southside Municipal Fleet",
+   "title": "Yard Apprentice",
+   "flavor_line": "Grease fittings, brake pads, and clean overtime slips straight from the city garage.",
+   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
+   "tier1_shift_pay_delta": 15,
+   "signing_cash": 100
+  },
+  {
+   "id": "jo_trd_b",
+   "path": "trades",
+   "archetype": "visibility",
+   "employer": "Harborline Tower Crew",
+   "title": "Commercial Apprentice",
+   "flavor_line": "Haul conduit beside the master foremen who hand out the next tier's union cards.",
+   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
+   "tier1_shift_pay_delta": -10,
+   "starting_standing_delta": 6,
+   "tier2_interview_bonus": 1
+  },
+  {
+   "id": "jo_trd_c",
+   "path": "trades",
+   "archetype": "study",
+   "employer": "Crosstown Union Hall",
+   "title": "Classroom-Track Apprentice",
+   "flavor_line": "Seven-hour shop floor shifts paired with afternoon blueprint drills at the Hall.",
+   "effect_line": "T1 Shifts -$15 and -1h (7h); +5 starting Credentials.",
+   "tier1_shift_pay_delta": -15,
+   "tier1_shift_hours_delta": -1,
+   "starting_cred": 5
+  },
+  {
+   "id": "jo_hlth_a",
+   "path": "healthcare",
+   "archetype": "steady",
+   "employer": "MedLoop Urgent Care",
+   "title": "Full-Shift Orderly",
+   "flavor_line": "Busy lobby, clean linoleum, and an extra fifteen bucks a shift plus signing cash.",
+   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
+   "tier1_shift_pay_delta": 15,
+   "signing_cash": 100
+  },
+  {
+   "id": "jo_hlth_b",
+   "path": "healthcare",
+   "archetype": "visibility",
+   "employer": "Harborline General",
+   "title": "Triage-Desk Orderly",
+   "flavor_line": "Front-desk intake beside senior charge nurses who remember steady hands under pressure.",
+   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
+   "tier1_shift_pay_delta": -10,
+   "starting_standing_delta": 6,
+   "tier2_interview_bonus": 1
+  },
+  {
+   "id": "jo_hlth_c",
+   "path": "healthcare",
+   "archetype": "study",
+   "employer": "Northgate Teaching Clinic",
+   "title": "Study-Track Orderly",
+   "flavor_line": "Shorter shifts across the quad from the medical library and five credits on day one.",
+   "effect_line": "T1 Shifts -$15 and -1h (9h); +5 starting Credentials.",
+   "tier1_shift_pay_delta": -15,
+   "tier1_shift_hours_delta": -1,
+   "starting_cred": 5
+  },
+  {
+   "id": "jo_crt_a",
+   "path": "creator",
+   "archetype": "steady",
+   "employer": "Crosstown Herald Classifieds",
+   "title": "Layout Assistant",
+   "flavor_line": "Paste ad blocks and proof obituaries; dull copy, dependable weekly envelope.",
+   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
+   "tier1_shift_pay_delta": 15,
+   "signing_cash": 100
+  },
+  {
+   "id": "jo_crt_b",
+   "path": "creator",
+   "archetype": "visibility",
+   "employer": "Harborline Studio Lot",
+   "title": "Production Runner",
+   "flavor_line": "Haul cables and cue cards on live sets where every showrunner learns your name.",
+   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
+   "tier1_shift_pay_delta": -10,
+   "starting_standing_delta": 6,
+   "tier2_interview_bonus": 1
+  },
+  {
+   "id": "jo_crt_c",
+   "path": "creator",
+   "archetype": "study",
+   "employer": "Public Access Channel 9",
+   "title": "Evening Booth Tech",
+   "flavor_line": "Five-hour studio shifts with free access to the editing bay once the broadcast ends.",
+   "effect_line": "T1 Shifts -$15 and -1h (5h); +5 starting Credentials.",
+   "tier1_shift_pay_delta": -15,
+   "tier1_shift_hours_delta": -1,
+   "starting_cred": 5
+  },
+  {
+   "id": "jo_fin_a",
+   "path": "finance",
+   "archetype": "steady",
+   "employer": "Southside Credit Union",
+   "title": "Counter Teller",
+   "flavor_line": "Count crisp bills behind clean brass bars; honest pay and a hundred-dollar welcome.",
+   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
+   "tier1_shift_pay_delta": 15,
+   "signing_cash": 100
+  },
+  {
+   "id": "jo_fin_b",
+   "path": "finance",
+   "archetype": "visibility",
+   "employer": "CTSE Floor Clearinghouse",
+   "title": "Runner & Clerk",
+   "flavor_line": "Carry XTWN and CRSC trade slips past senior brokers who promote from the floor.",
+   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
+   "tier1_shift_pay_delta": -10,
+   "starting_standing_delta": 6,
+   "tier2_interview_bonus": 1
+  },
+  {
+   "id": "jo_fin_c",
+   "path": "finance",
+   "archetype": "study",
+   "employer": "Northgate Tax Clinic",
+   "title": "Audit Prep Clerk",
+   "flavor_line": "Short seasonal shifts filing neighborhood returns while you study for your license.",
+   "effect_line": "T1 Shifts -$15 and -1h (7h); +5 starting Credentials.",
+   "tier1_shift_pay_delta": -15,
+   "tier1_shift_hours_delta": -1,
+   "starting_cred": 5
+  },
+  {
+   "id": "jo_hosp_a",
+   "path": "hospitality",
+   "archetype": "steady",
+   "employer": "QuickCup Midtown Flagship",
+   "title": "Opening Barista",
+   "flavor_line": "Five-thirty espresso rush, steady tip jar, and a hundred-dollar apron bonus up front.",
+   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
+   "tier1_shift_pay_delta": 15,
+   "signing_cash": 100
+  },
+  {
+   "id": "jo_hosp_b",
+   "path": "hospitality",
+   "archetype": "visibility",
+   "employer": "Harborline Grand Lounge",
+   "title": "Front-of-House Barista",
+   "flavor_line": "Pour cortados for hotel managers and regular food critics who open upstairs doors.",
+   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
+   "tier1_shift_pay_delta": -10,
+   "starting_standing_delta": 6,
+   "tier2_interview_bonus": 1
+  },
+  {
+   "id": "jo_hosp_c",
+   "path": "hospitality",
+   "archetype": "study",
+   "employer": "Northgate Bookshop Cafe",
+   "title": "Quiet-Shift Barista",
+   "flavor_line": "Six-hour afternoon pours with a quiet corner stool for textbooks between customers.",
+   "effect_line": "T1 Shifts -$15 and -1h (6h); +5 starting Credentials.",
+   "tier1_shift_pay_delta": -15,
+   "tier1_shift_hours_delta": -1,
+   "starting_cred": 5
+  },
+  {
+   "id": "jo_ent_a",
+   "path": "entrepreneur",
+   "archetype": "steady",
+   "employer": "Southside Flea & Delivery",
+   "title": "Weekend Reseller",
+   "flavor_line": "Flip tested lamps and run local parcels; reliable cash flow right out of the gate.",
+   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
+   "tier1_shift_pay_delta": 15,
+   "signing_cash": 100
+  },
+  {
+   "id": "jo_ent_b",
+   "path": "entrepreneur",
+   "archetype": "visibility",
+   "employer": "Midtown Co-Work Desk",
+   "title": "Pitch-Night Hustler",
+   "flavor_line": "Thin early margin, loud espresso bar, and six Crosstown angel contacts on your phone.",
+   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
+   "tier1_shift_pay_delta": -10,
+   "starting_standing_delta": 6,
+   "tier2_interview_bonus": 1
+  },
+  {
+   "id": "jo_ent_c",
+   "path": "entrepreneur",
+   "archetype": "study",
+   "employer": "Harborline Small-Biz Incubator",
+   "title": "Workshop Hustler",
+   "flavor_line": "Three-hour bench days plus free accounting clinics that kick off your credentials.",
+   "effect_line": "T1 Shifts -$15 and -1h (3h); +5 starting Credentials.",
+   "tier1_shift_pay_delta": -15,
+   "tier1_shift_hours_delta": -1,
+   "starting_cred": 5
+  }
+ ],
+ "starter_gear": [
+  {
+   "id": "sg_travel_mug",
+   "name": "Insulated Travel Flask",
+   "art": "sg_travel_mug.png",
+   "stat_focus": "Hours / Energy",
+   "starter_gear": true,
+   "max_pawn_value": 40,
+   "bonus_regular_hours_monday": 1,
+   "counts_for_idle_pay": false,
+   "effect_line": "+1 Regular Hour every Monday (41h base; no Idle Pay).",
+   "flavor_line": "Brushed steel flask that keeps morning roast hot past the Southside bridge."
+  },
+  {
+   "id": "sg_thrift_blazer",
+   "name": "Pressed Thrift Blazer",
+   "art": "sg_thrift_blazer.png",
+   "stat_focus": "Interviews / Clout",
+   "starter_gear": true,
+   "max_pawn_value": 40,
+   "interview_bonus": 1,
+   "starting_standing_delta": 1,
+   "effect_line": "+1 to all Promotion Interviews; +1 starting Standing.",
+   "flavor_line": "Clean navy wool from Pawn & Refurb with every brass button still stitched tight."
+  },
+  {
+   "id": "sg_used_tablet",
+   "name": "Refurbished Study Tablet",
+   "art": "sg_used_tablet.png",
+   "stat_focus": "Education",
+   "starter_gear": true,
+   "max_pawn_value": 40,
+   "study_tuition_discount_pct": 15,
+   "first_weekly_study_cred_bonus": 1,
+   "effect_line": "-15% Study tuition; +1 Cred on your first Study each week.",
+   "flavor_line": "Hairline corner crack, fresh battery, and every Northgate syllabus loaded."
+  },
+  {
+   "id": "sg_transit_card",
+   "name": "Reloadable Crosstown Pass",
+   "art": "sg_transit_card.png",
+   "stat_focus": "Movement / Cash",
+   "starter_gear": true,
+   "max_pawn_value": 40,
+   "weekly_upkeep_discount": 15,
+   "free_nudge_per_act": 1,
+   "effect_line": "-$15 weekly upkeep; 1 free +/-1 space nudge per Act.",
+   "flavor_line": "Scuffed green fare card that beeps clean even when the bus is already rolling."
+  },
+  {
+   "id": "sg_earbuds",
+   "name": "Noise-Canceling Earbuds",
+   "art": "sg_earbuds.png",
+   "stat_focus": "Joy / Burnout",
+   "starter_gear": true,
+   "max_pawn_value": 40,
+   "sunday_joy_bonus": 1,
+   "block_first_ot_burnout_season": true,
+   "effect_line": "+1 Joy every Sunday Upkeep; blocks 1st Overtime Burnout.",
+   "flavor_line": "Turns a packed Crosstown express car into a quiet room with decent music."
+  },
+  {
+   "id": "sg_pocket_ledger",
+   "name": "Pocket Ledger & Pen",
+   "art": "sg_pocket_ledger.png",
+   "stat_focus": "Market / CTSE",
+   "starter_gear": true,
+   "max_pawn_value": 40,
+   "free_manual_exchange_per_act": 1,
+   "ctse_dividend_bonus_pct": 5,
+   "effect_line": "1 free (0h) Exchange visit per Act; +5% CTSE dividends.",
+   "flavor_line": "Narrow ruled notebook tracking XTWN swings and every dividend down to the cent."
+  },
+  {
+   "id": "sg_folding_umbrella",
+   "name": "Compact Folding Umbrella",
+   "art": "sg_folding_umbrella.png",
+   "stat_focus": "Herald Counter",
+   "starter_gear": true,
+   "max_pawn_value": 40,
+   "cancel_first_weather_transit_herald_per_act": true,
+   "effect_line": "Cancels 1st negative Weather or Transit Herald each Act.",
+   "flavor_line": "Sturdy windproof ribs tucked in your bag for Crosstown's surprise downpours."
+  },
+  {
+   "id": "sg_tiffin_lunchbox",
+   "name": "Tiffin Lunchbox",
+   "art": "sg_tiffin_lunchbox.png",
+   "stat_focus": "Food / Hangry",
+   "starter_gear": true,
+   "max_pawn_value": 40,
+   "weekly_food_discount": 15,
+   "immune_hangry_act1": true,
+   "effect_line": "-$15 weekly food cost ($45); immune to Hangry in Act 1.",
+   "flavor_line": "Three stacked steel tins of home-cooked lunch that beat every vending machine."
+  }
+ ],
+ "tokens": [
+  {
+   "id": "tok_coffee",
+   "name": "Steaming Coffee Cup",
+   "art": "tok_coffee.png",
+   "bio_line": "Fuel for early shifts, late classes, and pretending Monday was your idea."
+  },
+  {
+   "id": "tok_duck",
+   "name": "Harborline Golden Duck",
+   "art": "tok_duck.png",
+   "bio_line": "Unbothered by deadlines, rent cycles, or anything happening in Midtown."
+  },
+  {
+   "id": "tok_briefcase",
+   "name": "Brass-Clasp Briefcase",
+   "art": "tok_briefcase.png",
+   "bio_line": "Holds three clean resumes, one spare tie, and a very ambitious calendar."
+  },
+  {
+   "id": "tok_laptop",
+   "name": "Sticker-Covered Laptop",
+   "art": "tok_laptop.png",
+   "bio_line": "Warm fan, bright screen, and forty open tabs that are all technically work."
+  },
+  {
+   "id": "tok_wrench",
+   "name": "Chrome Crescent Wrench",
+   "art": "tok_wrench.png",
+   "bio_line": "Fixes loose pipes, rattling fenders, and most problems that refuse to budge."
+  },
+  {
+   "id": "tok_bodega_cat",
+   "name": "Corner Bodega Cat",
+   "art": "tok_cat.png",
+   "bio_line": "Sleeps on the best specials and charges two minutes of ear scratches as tax."
+  },
+  {
+   "id": "tok_sneaker",
+   "name": "Marathon High-Top",
+   "art": "tok_sneaker.png",
+   "bio_line": "Built for catching the express bus and logging Sunday miles by the canal."
+  },
+  {
+   "id": "tok_plant",
+   "name": "Potted Desk Succulent",
+   "art": "tok_succulent.png",
+   "bio_line": "Thrives on fluorescent light, forgotten weekends, and quiet stubbornness."
+  }
+ ]
+}

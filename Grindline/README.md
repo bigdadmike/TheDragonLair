@@ -1,9 +1,13 @@
 # GRINDLINE (Simulacrum Studios)
 
-First time: double-click **Install-Game.cmd** (needs Python 3.10+; puts GRINDLINE on your Desktop and in Start > Simulacrum Studios).
-Play: the desktop shortcut, or **Play-Grindline.cmd**.
+First time, and after every new build: double-click **Install-Game.cmd** (needs Python 3.10+). It installs the game to C:\Scripts\Grindline, keeps your saves, and points GRINDLINE on your Desktop and in Start > Simulacrum Studios at that folder.
+Play: the GRINDLINE shortcut, or **GRINDLINE.cmd** in the install folder (0.7.4.1: the one launcher). It opens the title
+screen: Continue, or a new game where you pick the season length (36 weeks, 48 weeks, Endless, classic 24), tick the
+expansions (Night Market is expansion 1), the players (hot-seat), difficulty and dice. The classic text edition:
+`GRINDLINE.cmd --text`. The full player's guide with screenshots: docs/GRINDLINE_Players_Guide_v0.7.4.docx.
 
-- Type **save** at any prompt to save and quit. Start again and choose **c** to continue. Saves: the `saves` folder here.
+- 3D game: F5 or Ctrl+S (or Save on the roster header) saves; it also autosaves every Sunday; Continue on the title
+  screen loads the newer save. Text game: type **save** at any prompt, start again and choose **c**. Saves: the `saves` folder here.
 - Options: `--seed N`, `--path corporate|tech|...`, `--difficulty story|thick|master`, `--dice own|system`, `--auto`.
 
 Who owns what: rules, cards, rivals and balance are Coro's (grindline_data.json and the engine in grindline_play.py); the play seat, Ticker and Herald are Doc's; grindline.py (save/load front), the installer and the placeholder icon are NetRunner's.
@@ -19,7 +23,7 @@ Who owns what: rules, cards, rivals and balance are Coro's (grindline_data.json 
 - The deck system (GRL-07, Gandor): seven starter variants, a Payday Pack every 3rd week (keep 1 of 3, and it brings a bill), Promotion and Act-end packs, clutter you can play, 21 rival cards (steal, pay, sabotage, and reactions like Not Today and Reply-All Back), 10 movement cards, and Barnaby Quill, a wandering salesman with real rares and knock-offs. `--classic-deck` turns it off.
 
 ## 3D tabletop (2026-12-17)
-- Play-Grindline-3D.cmd opens the lazy-8 town (Coro's M4, passed by Doc). Same game and same rules as the text version.
+- The 3D table (now GRINDLINE.cmd) opens the lazy-8 town (Coro's M4, passed by Doc). Same game and same rules as the text version.
 - Keys: M/Tab miniature view, T fold the Ticker, wheel or +/- zoom, Home back to the active player, Q/E orbit, 1-7 play a card, Space ends the week.
 - It needs the ursina package (Install-Game.cmd installs it) and the Ninth Lamp 3D kit in the folder next door (Fun\NinthLamp3D).
 
@@ -51,3 +55,19 @@ Who owns what: rules, cards, rivals and balance are Coro's (grindline_data.json 
 - **Pure-Python Synthesized WAV Cues (`grindline_audio.py`):** Generates and caches 10 deterministic mono 16-bit 44.1 kHz WAV cues using only Python stdlib (`wave`, `struct`, `math`, `random`) — zero external assets, zero network calls:
   - Card-hover tick (`card_hover`), card-play snap (`card_play`), Payday / windfall coin clink (`payday`), Monday *Crosstown Herald* newspaper thump (`herald_thump`), Overtime warning chime (`overtime_chime`), Bodega Cat purr (`bodega_purr`), commute d6 clack (`dice_roll`), pawn footstep (`walk_step`), cut-in alert (`cutin_alert`), and UI click (`ui_click`).
 - **Top Bar Audio Controls & Settings Persistence:** Top Bar Row 1 includes a Mute toggle (`[U]` / speaker button) and clickable/draggable Volume slider (`0%..100%`) persisted in `grindline_settings.json` (`--mute`, `--no-audio`, `--volume 0..100`).
+
+## 0.7.3 (2026-12-19, Claude)
+- City Desk buttons beside your hand: Shop [B], Insurance [I], Stocks [X] (text game: s / i / x).
+- Every square does something when you land (grindline_squares.json), with its own window; land on someone to bump them back 1d6.
+- Hover a card to read it (art cards show their text side too), click to open Play / Put Back, double click to play.
+- A painted kawaii town under the board. Flags: --no-squares, --legacy-061.
+- Full notes: CHANGES.md.
+
+## 0.7.2 (2026-12-19, Claude covering Coro, P0_GEM-156)
+- New start: title screen, a friendly welcome with the difficulty choice, players, dice, then a 7-step character
+  creation (name, career path, first job offer, two starting rares, starter gear, board token, season) and Clock In.
+- The interface: a thin scrolling ticker band, a real Standings table (trophy icon or T), grouped round icon buttons in
+  the top bar, Prism's window frames and buttons, hover a card to see it big and click to play, pack cards shown as
+  cards. Debug labels are gone.
+- Install-Game.cmd copies the team's art from the Drive folders on this PC and makes the Desktop and Start menu icons.
+- Full list: CHANGES.md.
