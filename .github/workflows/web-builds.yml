@@ -8,7 +8,7 @@ on:
             'SplitHorizon/splithorizon/**', 'SplitHorizon/data/**', 'SplitHorizon/web/**',
             'NinthLamp/ninthlamp/**', 'NinthLamp/view/**', 'NinthLamp/data/**', 'NinthLamp/portraits/**', 'NinthLamp/web/**',
             'AlteredHorizon/altered/**', 'AlteredHorizon/view/**', 'AlteredHorizon/data/**', 'AlteredHorizon/portraits/**', 'AlteredHorizon/web/**',
-            'Phoenix/phoenix/**', 'Phoenix/view/**', 'Phoenix/data/**', 'Phoenix/art/**', 'Phoenix/web/**',
+            'Phoenix/phoenix/**', 'Phoenix/view/**', 'Phoenix/data/**', 'Phoenix/art/**', 'Phoenix/sound/**', 'Phoenix/web/**',
             'Clearance/clearance/**', 'Clearance/view/**', 'Clearance/web/**',
             '.github/workflows/web-builds.yml']
   workflow_dispatch:
@@ -37,8 +37,9 @@ jobs:
             cp "$game/web/websave.py" "$app/websave.py"
             [ -f "$game/web/webwrap.py" ] && cp "$game/web/webwrap.py" "$app/webwrap.py"
             find "$app" -name __pycache__ -prune -exec rm -rf {} +
-            rm -rf "$app/data/sound" "$app/data/music" "$app/view/shots"
-            find "$app" \( -name '*.wav' -o -name '*.ogg' -o -name '*.mp3' -o -name '*.onnx' \) -delete
+            rm -rf "$app/data/music" "$app/view/shots"
+            # 2026-12-20: a browser plays .ogg, so the .ogg files stay (the sound was silent in every browser copy); the .wav files are the PC's
+            find "$app" \( -name '*.wav' -o -name '*.mp3' -o -name '*.onnx' \) -delete
             pygbag --build --title "$title" "$app"
             rm -rf "$game/play"; mkdir -p "$game/play"; cp -r "$app/build/web/"* "$game/play/"
             v="${GITHUB_SHA::8}"                     # browsers cache the game file: a new build gets a new address
@@ -50,7 +51,7 @@ jobs:
           build SplitHorizon "Split Horizon" splithorizon data
           build NinthLamp "The Ninth Lamp" ninthlamp view data portraits
           build AlteredHorizon "Altered Horizon" altered view data portraits
-          build Phoenix "Children of the Rift" phoenix view data art
+          build Phoenix "Children of the Rift" phoenix view data art sound
           # CLEARANCE's first browser build (Webs WEB-02 wrapper). Last, and allowed to fail, so it never holds up the others.
           build Clearance "CLEARANCE" clearance view || echo "CLEARANCE browser build failed; the other games still ship"
       - name: Commit the builds
