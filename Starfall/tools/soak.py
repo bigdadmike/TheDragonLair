@@ -3,7 +3,7 @@ Bots: random (anything legal), trader (buys cheap, flies to where it sells, pays
 import random
 import sys
 
-from starfall import game, sector, trade
+from starfall import game, sector, talents, trade
 
 
 LETTERS = False                                         # SF-22: True = trader and merc take the paid letters (tools.soak ... letters)
@@ -46,13 +46,31 @@ def pick(state, view, bot, R):
     sub = state.get('Sub', '')
     ship = state['Ship']
     pc = state['Pc']
-    if (pc.get('Picks') or pc.get('AbilityPicks')):
+    if talents.pending_count(pc) > 0:
         if sub != 'train':
             return 'sub:train' if not sub else 'sub:'
-        if pc.get('AbilityPicks'):
-            return 'ability:INT'
-        want = 'Broker' if bot == 'trader' else 'Gunnery'
-        return 'train:' + want if 'train:' + want in cmds else [c for c in cmds if c.startswith('train:')][0]
+        ab_cmds = [c for c in cmds if c.startswith('ability:')]
+        if ab_cmds:
+            want_ab = 'INT' if bot == 'trader' else 'DEX'
+            return 'ability:' + want_ab if 'ability:' + want_ab in ab_cmds else ab_cmds[0]
+        tr_cmds = [c for c in cmds if c.startswith('train:')]
+        if tr_cmds:
+            want = 'Broker' if bot == 'trader' else 'Gunnery'
+            return 'train:' + want if 'train:' + want in tr_cmds else tr_cmds[0]
+        tl_cmds = [c for c in cmds if c.startswith('talent:')]
+        if tl_cmds:
+            prefs = (('trim-the-margin', 'clean-manifest', 'ear-to-the-dock', 'shadow-bulkhead', 'cold-calculation',
+                      'deep-range-plot', 'unshakeable-paper', 'name-on-the-hull') if bot == 'trader' else
+                     ('quick-burn', 'first-through-the-hatch', 'jury-rig', 'target-the-turret', 'field-surgeon',
+                      'wing-commander', 'fleet-tactician', 'name-on-the-hull'))
+            for p in prefs:
+                if 'talent:' + p in tl_cmds:
+                    return 'talent:' + p
+            return tl_cmds[0]
+        ms_cmds = [c for c in cmds if c.startswith('ms:')]
+        if ms_cmds:
+            want_ms = 'ms:mastery:Broker' if bot == 'trader' else 'ms:mastery:Gunnery'
+            return want_ms if want_ms in ms_cmds else ms_cmds[0]
     if sub == 'train':
         return 'sub:'
     step = state.setdefault('_bot', {'Port': None, 'Done': []})
@@ -180,21 +198,43 @@ def potential(state):
 def play(seed, turns, bot):
     R = random.Random(seed)
     state = game.new_game(seed)
+    lvl_days = {1: 1}
     for _ in range(turns):
         view = game.view(state)
         cmd = pick(state, view, bot, R)
         if cmd is None:
             break
         game.command(state, cmd)
+        lv = int((state.get('Pc') or {}).get('Level', 1))
+        for k in range(2, lv + 1):
+            lvl_days.setdefault(k, int(state.get('Day', 1)))
+    state.setdefault('_bot', {})['LevelDays'] = lvl_days
     return state
+
+
+def level_timeline(rows):
+    """Summary of levels by day across a bot campaign cohort."""
+    live = [s for s in rows if s.get('Ship')]
+    if not live:
+        return 'levels: none'
+    avg_lv = sum(int(s['Pc']['Level']) for s in live) / float(len(live))
+    max_lv = max(int(s['Pc']['Level']) for s in live)
+    reached = []
+    for lv in range(2, max_lv + 1):
+        days = [s.get('_bot', {}).get('LevelDays', {}).get(lv) for s in live]
+        days = [d for d in days if d is not None]
+        if days:
+            reached.append('L%d@d%d(%d/%d)' % (lv, sum(days) // len(days), len(days), len(live)))
+    return 'avg level %.1f (max L%d); levels by day: %s' % (avg_lv, max_lv, ', '.join(reached) if reached else 'L1')
 
 
 def main():
     global LETTERS
     LETTERS = 'letters' in sys.argv                     # SF-22: python -m tools.soak 20 600 trader letters
-    games = int(sys.argv[1]) if len(sys.argv) > 1 else 50
-    turns = int(sys.argv[2]) if len(sys.argv) > 2 else 600
-    for bot in ([sys.argv[3]] if len(sys.argv) > 3 else ['random', 'trader', 'merc']):
+    args = [a for a in sys.argv[1:] if a not in ('letters', '--levels')]
+    games = int(args[0]) if len(args) > 0 else 50
+    turns = int(args[1]) if len(args) > 1 else 600
+    for bot in ([args[2]] if len(args) > 2 else ['random', 'trader', 'merc']):
         rows = [play(seed, turns, bot) for seed in range(1, games + 1)]
         live = [s for s in rows if s.get('Ship')]
         n = float(len(live) or 1)
@@ -203,6 +243,7 @@ def main():
             '{:,}'.format(int(sum(400000 - s['Ship']['Balance'] for s in live) / n)), sum(s['Stats'].get('Wins', 0) for s in live) / n,
             sum(s['Stats'].get('Jobs', 0) for s in live) / n, sum(s['Stats'].get('Towed', 0) for s in live) / n,
             ''.join(sorted(__import__('starfall.commissions').commissions.rating(s) for s in live))[:40]))
+        print('        ' + level_timeline(rows))
 
 
 if __name__ == '__main__':

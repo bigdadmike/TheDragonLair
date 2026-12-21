@@ -33,7 +33,7 @@ Every button has its odds and its price. A card that cannot be played where she 
 hold for a deal, three jobs held already) draws nothing that time."""
 import zlib
 
-from . import core, dice, rng, sector, trade
+from . import core, dice, rng, sector, talents, trade
 
 LAND_IN, DAY_IN = 6, 4
 MIX = {
@@ -176,11 +176,11 @@ def _deal(state, system, k):
     return {}
 
 
-def _odds(state, skill, dc, who=None):
-    parts = core.skill_parts(who or state['Pc'], skill)
+def _odds(state, skill, dc, who=None, extra=(), adv=0):
+    parts = core.skill_parts(who or state['Pc'], skill) + list(extra)
     if state.get('Difficulty') == 'story':
         parts.append((2, 'story setting'))
-    return dice.odds(parts, dc)
+    return dice.odds_adv(parts, dc, adv) if adv else dice.odds(parts, dc)
 
 
 def body(state):
@@ -241,12 +241,13 @@ def options(state):
         o = []
         if state['Marks'] >= PRESS_PAY:
             o.append(('Pay them off. (%s)' % core.mk(PRESS_PAY), 'pc:pay'))
-        o.append(('Talk them off. (Leadership %d%%)' % _odds(state, 'Leadership', PRESS_DC), 'pc:talk'))
+        o.append(('Talk them off. (Leadership %d%%)' % _odds(state, 'Leadership', PRESS_DC, adv=talents.panic_adv(state)), 'pc:talk'))
         return o + [('Let them take %s. (the hand is gone)' % c['Who'], 'pc:no')]
     if k == 'friend':
         return [('A drink, for old times. (they know where something sells well)', 'pc:drink'), ('Not tonight.', 'pc:no')]
     if k == 'rival':
-        return [('Talk. (Persuade %d%%: they think better of you)' % _odds(state, 'Persuade', TALK_DC), 'pc:talk'), ('Finish your drink and leave.', 'pc:no')]
+        return [('Talk. (Persuade %d%%: they think better of you)' % _odds(state, 'Persuade', TALK_DC, extra=talents.diplomacy_parts(state)), 'pc:talk'),
+                ('Finish your drink and leave.', 'pc:no')]
     if k == 'deal':
         n = c['Lots'] - (sum(c['Short']) if c['Known'] else 0)      # buying knowing: only the honest lots
         cost = c['Price'] * n
@@ -264,26 +265,31 @@ def options(state):
         j = c['Job']
         o = []
         if not c['Known'] and not c.get('Read'):
-            o.append(('Ask around first. (Streetwise %d%%: its danger, and who is behind it)' % _odds(state, 'Streetwise', JOB_READ_DC, trade.best(state, 'Streetwise')), 'pc:read'))
+            if talents.has_talent(state, 'ear-to-the-dock'):
+                o.append(('Ask around first. (Ear to the Dock: automatic, no roll)', 'pc:read'))
+            else:
+                o.append(('Ask around first. (Streetwise %d%%: its danger, and who is behind it)' % _odds(state, 'Streetwise', JOB_READ_DC, trade.best(state, 'Streetwise')), 'pc:read'))
         return o + [('Take it. (%s, %d%% over the board\'s pay; now or never)' % (core.mk(j['Pay']), JOB_MORE), 'pc:take'), ('Not tonight.', 'pc:no')]
     if k == 'brawl':
         who = trade.best(state, 'Melee')
-        o = [('End it. (%s, Melee %d%%: +1 standing here. A miss: %s damages%s)' % (who['Name'], _odds(state, 'Melee', BRAWL_DC, who), core.mk(BRAWL_COST),
+        adv = talents.panic_adv(state)
+        o = [('End it. (%s, Melee %d%%: +1 standing here. A miss: %s damages%s)' % (who['Name'], _odds(state, 'Melee', BRAWL_DC, who, adv=adv), core.mk(BRAWL_COST),
                                                                                    ', and %s is hurt %d days' % (c['Who'], BRAWL_HURT_DAYS) if c['Who'] else ''), 'pc:fight')]
         if state['Marks'] >= BRAWL_COST:
             o.append(('Pay for the chair and walk. (%s)' % core.mk(BRAWL_COST), 'pc:pay'))
         if not c.get('Started'):
-            o.append(('Leave before it starts. (Streetwise %d%%: no cost. A miss: it starts)' % _odds(state, 'Streetwise', BRAWL_LEAVE_DC, trade.best(state, 'Streetwise')), 'pc:leave'))
+            o.append(('Leave before it starts. (Streetwise %d%%: no cost. A miss: it starts)' % _odds(state, 'Streetwise', BRAWL_LEAVE_DC, trade.best(state, 'Streetwise'), adv=adv), 'pc:leave'))
         return o
     if k == 'customs':
         if _dirty(state, here):
             return [('Open the hold. (the customs check on what you carry, as on landing)', 'pc:open')]
-        return [('Show your papers. (Admin %d%%: +1 on your next haggle here. A miss: half a day and %s)' % (_odds(state, 'Admin', CUSTOMS_DC), core.mk(CUSTOMS_COST)), 'pc:open')]
+        return [('Show your papers. (Admin %d%%: +1 on your next haggle here. A miss: half a day and %s)' % (
+            _odds(state, 'Admin', CUSTOMS_DC, adv=talents.customs_adv(state, False)), core.mk(CUSTOMS_COST)), 'pc:open')]
     if k == 'fare':
         to = sector.get(state, c['To'])['Name']
         o = []
         if not c['Asked']:
-            o.append(('Ask for more. (Persuade %d%%: %s. A miss loses nothing)' % (_odds(state, 'Persuade', FARE_DC), core.mk(FARE_MORE)), 'pc:more'))
+            o.append(('Ask for more. (Persuade %d%%: %s. A miss loses nothing)' % (_odds(state, 'Persuade', FARE_DC, extra=talents.diplomacy_parts(state)), core.mk(FARE_MORE)), 'pc:more'))
         return o + [('Take the fare to %s. (%s on arrival; a cabin; you must lift for %s within %d days)' % (to, core.mk(c['Pay']), to, FARE_DAYS), 'pc:take'),
                     ('No room, no time.', 'pc:no')]
     return [('Go on.', 'pc:no')]
@@ -326,7 +332,7 @@ def act(state, cmd):
             state['Marks'] -= PRESS_PAY
             out.append('%s changes hands, and so does %s. The club men count it twice.' % (core.mk(PRESS_PAY), c['Who']))
             return
-        if v == 'talk' and core.check(state, 'Leadership', PRESS_DC, 'talking the press gang down'):
+        if v == 'talk' and core.check(state, 'Leadership', PRESS_DC, 'talking the press gang down', adv=talents.panic_adv(state)):
             out.append('You put your hand on %s\'s shoulder and talk until the club men find someone easier.' % c['Who'])
             return
         crew = state['Ship']['Crew']
@@ -345,7 +351,7 @@ def act(state, cmd):
             r = rivals.by_id(state, c['Rival'])
             d = rivals.info(r) if r else None
             w = d['Words'] if d else {}
-            if r and core.check(state, 'Persuade', TALK_DC, 'talking shop'):
+            if r and core.check(state, 'Persuade', TALK_DC, 'talking shop', extra=talents.diplomacy_parts(state)):
                 line = rivals.feel(state, r, 1, 'you talked shop in a bar')
                 if w.get('BarWarm'):                       # Shakespeare 12-07 18:09: how the talk ended, in their voice
                     out.append('%s> "%s"' % (d['Captain'], w['BarWarm']))
@@ -371,7 +377,10 @@ def _stays(state, c, k, v):
         return True
     if k == 'stranger' and v == 'read' and not c.get('Read'):
         c['Read'] = True
-        if core.check(state, 'Streetwise', JOB_READ_DC, 'asking around about the stranger', who=trade.best(state, 'Streetwise')):
+        if talents.has_talent(state, 'ear-to-the-dock'):
+            c['Known'] = True
+            out.append('Ear to the Dock: one quiet word at the bar tells you who is paying and where it goes.')
+        elif core.check(state, 'Streetwise', JOB_READ_DC, 'asking around about the stranger', who=trade.best(state, 'Streetwise')):
             c['Known'] = True
             out.append('A word with the barkeep, and you know who is paying and where it goes.')
         else:
@@ -379,14 +388,14 @@ def _stays(state, c, k, v):
         return True
     if k == 'fare' and v == 'more' and not c['Asked']:
         c['Asked'] = True
-        if core.check(state, 'Persuade', FARE_DC, 'naming a higher fare'):
+        if core.check(state, 'Persuade', FARE_DC, 'naming a higher fare', extra=talents.diplomacy_parts(state)):
             c['Pay'] = FARE_MORE
             out.append('"%s. Fine. Just go."' % core.mk(FARE_MORE))
         else:
             out.append('"The rate and a half. That is the offer." It stays %s.' % core.mk(c['Pay']))
         return True
     if k == 'brawl' and v == 'leave' and not c.get('Started'):
-        if core.check(state, 'Streetwise', BRAWL_LEAVE_DC, 'reading the room', who=trade.best(state, 'Streetwise')):
+        if core.check(state, 'Streetwise', BRAWL_LEAVE_DC, 'reading the room', who=trade.best(state, 'Streetwise'), adv=talents.panic_adv(state)):
             return False                                 # she is out of the door: the card ends, no cost (act says so)
         c['Started'] = True
         out.append('Too slow. Somebody is between you and the door.')
@@ -435,7 +444,7 @@ def _g12(state, c, k, v):
             out.append('%s on the bar for the chair. Nobody follows you out.' % core.mk(BRAWL_COST))
         else:
             who = trade.best(state, 'Melee')
-            if core.check(state, 'Melee', BRAWL_DC, 'ending the brawl', who=who):
+            if core.check(state, 'Melee', BRAWL_DC, 'ending the brawl', who=who, adv=talents.panic_adv(state)):
                 fac = here.get('Faction')
                 if fac and fac != '-' and fac in state['Rep']:
                     state['Rep'][fac] = state['Rep'].get(fac, 0) + 1
@@ -456,7 +465,7 @@ def _g12(state, c, k, v):
             from . import specialty
             specialty.customs(state, here)
             trade.customs(state, here)
-        elif core.check(state, 'Admin', CUSTOMS_DC, 'a spot check on the pad'):
+        elif core.check(state, 'Admin', CUSTOMS_DC, 'a spot check on the pad', adv=talents.customs_adv(state, False)):
             state['PapersInOrder'] = here['Id']
             out.append('"Papers in order." The dealers here will hear of it: +1 on your next haggle at %s.' % here['Name'])
         else:

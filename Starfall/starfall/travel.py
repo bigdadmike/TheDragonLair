@@ -1,12 +1,13 @@
 """travel.py - a span takes seven days in the Long whatever the reach (RULINGS-G3 section 4).
 Astrogation DC 10, +2 per reach beyond the first; a miss is days late. Then the arrival roll: d20 plus the system's danger."""
-from . import commissions, core, dice, freight, quirks, rivals, rng, sector, ship as shipmod, shipfight, systems, trade
+from . import commissions, core, dice, freight, quirks, rivals, rng, sector, ship as shipmod, shipfight, systems, talents, trade
 
 DAYS = 7
 
 
-def can_go(state, target_id):
-    n = sector.reach(state, state['Ship']['Span']).get(target_id)
+def can_go(state, target_id, overpressure=False):
+    span = 2 if overpressure and talents.overpressure_ready(state) else state['Ship']['Span']
+    n = sector.reach(state, span).get(target_id)
     if n is None:
         return 'That is beyond one span for this ship.'
     if state['Ship']['Fuel'] < 1:
@@ -16,8 +17,8 @@ def can_go(state, target_id):
     return ''
 
 
-def depart(state, target_id):
-    why = can_go(state, target_id)
+def depart(state, target_id, overpressure=False):
+    why = can_go(state, target_id, overpressure=overpressure)
     if why:
         state['Out'].append(why)
         return
@@ -27,14 +28,17 @@ def depart(state, target_id):
             return
         if state.get('Pending'):                              # the first payment's scene first; then she lifts (scene_start's GoAfter)
             state['GoAfter'] = target_id
+            state['GoAfterOver'] = bool(overpressure)
             return
-        why = can_go(state, target_id)                        # the payment may have left too little for the fuel
+        why = can_go(state, target_id, overpressure=overpressure)    # the payment may have left too little for the fuel
         if why:
             state['Out'].append(why)
             return
     state.pop('Wreck', None)                                  # 18:20 2: one try at a wreck, before she lifts
     ship, out = state['Ship'], state['Out']
-    reaches = sector.reach(state, ship['Span'])[target_id]
+    eff_span = 2 if overpressure and talents.overpressure_ready(state) else ship['Span']
+    reaches = sector.reach(state, eff_span)[target_id]
+    pushed = bool(overpressure and reaches > ship['Span'])
     origin, dest = sector.here(state), sector.get(state, target_id)
     fares = trade.rules()['Fares']
     cab = ice = carried = late_n = 0
@@ -110,14 +114,37 @@ def depart(state, target_id):
     extra += quirks.plot_mod(state, dest)                              # SF-18: her old charts
     if 'plot-checked' in state['Flags']:
         state['Flags'].remove('plot-checked')
-    if not core.check(state, 'Astrogation', dc, 'plotting the span', who=who, extra=extra) and \
-            not (quirks.has(state, 'long-legs') and core.check(state, 'Astrogation', dc, 'plotting it again (long legs)', who=who, extra=extra)):
-        late = rng.randint(1, 3)
-    out.append('%s> Drive is hot. Seven days in the Long. Entered.' % ship['Name'])
+    deep_plot = reaches >= 2 and talents.has_talent(state, 'deep-range-plot')
+    astro_adv = 1 if deep_plot else 0
+    if not core.check(state, 'Astrogation', dc, 'plotting the span', who=who, extra=extra, adv=astro_adv) and \
+            not (quirks.has(state, 'long-legs') and core.check(state, 'Astrogation', dc, 'plotting it again (long legs)', who=who, extra=extra, adv=astro_adv)):
+        if deep_plot:
+            trim_mk = max(1, shipmod.span_fuel_cost(ship) // 10)
+            state['Marks'] = max(0, state['Marks'] - trim_mk)
+            out.append('  Deep-Range Plot: the course drifts, so she burns %s of reserve fuel trim and arrives on time.' % core.mk(trim_mk))
+        elif talents.edge_ready(state):
+            late = 1
+            if ship['Hp'] > 1:
+                ship['Hp'] -= 1
+            talents.use_edge(state, 'trimmed a missed span plot to 1 day late (-1 hull strain).')
+        else:
+            late = rng.randint(1, 3)
+    base_days = 5 if reaches >= 3 and talents.has_talent(state, 'chart-the-dark') else DAYS
+    out.append('%s> Drive is hot. %s days in the Long. Entered.' % (ship['Name'], 'Five' if base_days == 5 else 'Seven'))
+    if base_days == 5:
+        out.append('  Chart the Dark: five days in the Long across three reaches.')
+    if pushed:
+        state['Pc']['OverpressureSpan'] = talents.span_index(state) + 1
+        out.append('  Overpressure Drive: pushing a 1-span coil across two reaches.')
+        if not core.check(state, 'Mechanic', 14, 'cooling the overpressured drive', who=trade.best(state, 'Mechanic')):
+            ship['Hp'] = max(1, ship['Hp'] - 2)
+            out.append('  Overpressure Drive: a coil blows on exit. 2 hull damage (%d/%d).' % (ship['Hp'], ship['MaxHp']))
+        else:
+            out.append('  Overpressure Drive: the coils hold together on exit.')
     freight.on_depart(state, late)                                     # G10 3/4: freight and mail ride this span
     if late:
         out.append('The plot was a little off. She comes out %d day%s late.' % (late, '' if late == 1 else 's'))
-    days = DAYS + late + cold
+    days = base_days + late + cold
     state['Day'] += days
     state['At'] = target_id
     state['LandDay'] = int(state['Day'])                                 # Gandor G13 5: no price event starts where she lands, that day
@@ -232,10 +259,14 @@ def event_options(state):
     if ev == 'derelict':
         return [('Go aboard in a suit and see what is left. (Zero-G %d%%)' % core.odds(pc, 'Zero-G', 12), 'ev:board'), ('Leave the dead alone.', 'ev:pass')]
     if ev == 'customs':
-        dc = (12 if 'flagged' in state['Flags'] else 10) + trade.papers_dc(state, sector.here(state))   # s18.1: chemicals' papers
-        return [('Heave to and show your papers. (Admin %d%%)' % core.odds(pc, 'Admin', dc), 'ev:papers')]
+        has_cb = any(l['Id'] == 'contraband' for l in state['Ship'].get('Spec', []))
+        dc = (12 if 'flagged' in state['Flags'] else 10) + trade.papers_dc(state, sector.here(state)) - (2 if talents.has_decree(state, 'free-port-charter') else 0)
+        adv = talents.customs_adv(state, has_cb)
+        return [('Heave to and show your papers. (Admin %d%%%s)' % (core.odds(pc, 'Admin', dc, adv=adv), ', advantage' if adv > 0 else ''), 'ev:papers')]
     if ev == 'picket':
-        o = [('Pay the two thousand.', 'ev:toll')] if state['Marks'] >= 2000 else []
+        o = [('Invoke Name on the Hull: demand safe passage. (once a cycle, free)', 'ev:namehull')] if talents.name_hull_ready(state) else []
+        if state['Marks'] >= 2000:
+            o.append(('Pay the two thousand.', 'ev:toll'))
         return o + [('Fight the picket.', 'ev:fight'), ('Run the line. (Pilot %d%%)' % core.odds(trade.best(state, 'Pilot'), 'Pilot', 14), 'ev:runline')]
     if ev == 'rival':
         return [('Answer the hail and swap news.', 'ev:news'), ('Race them in. (Pilot %d%%)' % core.odds(trade.best(state, 'Pilot'), 'Pilot', 13), 'ev:race')]
@@ -282,11 +313,15 @@ def event_act(state, cmd):
             state['Ship']['Hp'] = max(1, state['Ship']['Hp'] - 1)
             out.append('A loose plate swings round and clips your own hull on the way back. 1 damage, and nothing to show for it.')
     elif cmd == 'ev:papers' and ev == 'customs':
-        if core.check(state, 'Admin', (12 if 'flagged' in state['Flags'] else 10) + trade.papers_dc(state, here), 'papers in order'):
+        has_cb = any(l['Id'] == 'contraband' for l in state['Ship'].get('Spec', []))
+        dc = (12 if 'flagged' in state['Flags'] else 10) + trade.papers_dc(state, here) - (2 if talents.has_decree(state, 'free-port-charter') else 0)
+        if core.check(state, 'Admin', dc, 'papers in order', adv=talents.customs_adv(state, has_cb)):
             out.append('"All in order, Captain. Fly safe."')
         else:
             state['Marks'] -= 2000 if 'flagged' in state['Flags'] else 500
             out.append('A stamp is missing. It is always a stamp. The fine is %s.' % core.mk(2000 if 'flagged' in state['Flags'] else 500))
+    elif cmd == 'ev:namehull' and ev == 'picket' and talents.invoke_name_hull_passage(state, 'the picket'):
+        pass
     elif cmd == 'ev:toll' and ev == 'picket':
         state['Marks'] -= 2000
         out.append('You pay. The drones roll aside like a gate.')
@@ -406,9 +441,10 @@ def land(state):
             out.append('The port office has your ship on a list. Nobody here will trade with you until day %s.' % law.reopens(state))
         from . import ledger                              # SF-31: the dock's prices go in the ledger as you land
         ledger.note_port(state, here)
-        fee = shipmod.berth_fee(here)
+        talents.veterans_ledger_on_land(state)
+        fee = shipmod.berth_fee(here, state)
         state['Marks'] -= fee
-        out.append('Berthing: %s.' % core.mk(fee))
+        out.append('Berthing: %s.' % (core.mk(fee) if fee else '0 mk (charter waived)'))
     else:
         out.append('%s holds station at %s. There is no port here.' % (ship['Name'], here['Name']))
     state['Fares'] = state['Thaw'] = 0

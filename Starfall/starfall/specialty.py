@@ -17,7 +17,7 @@ data's Sarai patrol question: Deceive or Admin DC 12 at a Sarai port, or Sarai -
 """
 import math
 
-from . import core, rng, sector, trade
+from . import core, rng, sector, talents, trade
 
 
 _TABLE = {}
@@ -339,6 +339,8 @@ def _customs_dc(state, here, cu):
     from . import quirks, law
     if quirks.has(state, 'false-bulkhead'):
         dc -= 4
+    if talents.has_decree(state, 'free-port-charter'):
+        dc -= 2
     return dc + law.customs_mod(state, here)                # G10 4: the law standing moves every customs DC
 
 
@@ -370,7 +372,7 @@ def on_land(state):
         return
     if here.get('Faction') == 'SA' and any(l['Id'] == 'data' for l in lots(state)):
         skill = _talker(state)
-        if core.check(state, skill, 12, 'a Sarai patrol asking where the data came from', who=trade.best(state, skill)):
+        if core.check(state, skill, 12, 'a Sarai patrol asking where the data came from', who=trade.best(state, skill), adv=talents.panic_adv(state)):
             out.append('The Sarai patrol logs your answer and lets the data by.')
         else:
             state['Rep']['SA'] = state['Rep'].get('SA', 0) - 1
@@ -388,27 +390,56 @@ def customs(state, here):
     """The customs check on every specialty good aboard that this port checks (lifted out of on_land unchanged, so a
     spot check on the pad, Gandor G12 4, is the same check)."""
     out = state['Out']
+    hidden_left = talents.shadow_hidden_lots(state)
+    has_cb = any(l['Id'] == 'contraband' for l in lots(state))
     for gid in sorted({l['Id'] for l in lots(state)}):
         cu = customs_for(state, here, gid)                   # s19: the first of a good's customs rules that applies here
         if not cu:
             continue
         dc = _customs_dc(state, here, cu)                      # SF-18: a false bulkhead takes 4 off
         skill = _talker(state)
-        if gid == 'contraband':                                # G10 4: -1 a lot carried through a customs roll, caught or not
+        shadow_applies = gid in ('contraband', 'arms', 'dreamleaf') and talents.has_talent(state, 'shadow-bulkhead')
+        adv = 1 if shadow_applies else (talents.customs_adv(state, has_cb) if skill == 'Admin' or talents.has_milestone(state, 'hardened-crew') else 0)
+        if gid == 'contraband' and not talents.shadow_covers_all(state):   # G10 4: -1 a lot carried through a customs roll, unless hidden in Shadow Bulkhead
             from . import law
-            law.move(state, -sum(1 for l in lots(state) if l['Id'] == gid), 'contraband carried into a customs house')   # SF-80: it read as if it got through
-        if core.check(state, skill, dc, 'customs on the %s' % good(gid)['Name'].lower(), who=trade.best(state, skill)):
+            exposed = max(0, sum(1 for l in lots(state) if l['Id'] == gid) - hidden_left)
+            if exposed:
+                law.move(state, -exposed, 'contraband carried into a customs house')
+        if core.check(state, skill, dc, 'customs on the %s' % good(gid)['Name'].lower(), who=trade.best(state, skill), adv=adv):
             out.append('Customs at %s look at the %s and look away.' % (here['Name'], good(gid)['Name'].lower()))
+            if shadow_applies:
+                hidden_left = max(0, hidden_left - sum(1 for l in lots(state) if l['Id'] == gid))
             continue
-        n = sum(1 for l in lots(state) if l['Id'] == gid and not l.get('Seal'))
-        state['Ship']['Spec'] = [l for l in lots(state) if l['Id'] != gid or l.get('Seal')]   # NetRunner 09:54: a seal passes any customs house
+        keep_hidden = min(hidden_left, sum(1 for l in lots(state) if l['Id'] == gid and not l.get('Seal'))) if shadow_applies else 0
+        hidden_left = max(0, hidden_left - keep_hidden)
+        kept_list, seized_n = [], 0
+        kept_shadow = 0
+        for l in lots(state):
+            if l['Id'] != gid or l.get('Seal'):
+                kept_list.append(l)
+            elif kept_shadow < keep_hidden:
+                kept_list.append(l)
+                kept_shadow += 1
+            else:
+                seized_n += 1
+        state['Ship']['Spec'] = kept_list
+        if seized_n == 0:
+            out.append('Shadow Bulkhead: customs search the hold at %s and miss %d hidden lot%s of %s.' % (
+                here['Name'], kept_shadow, '' if kept_shadow == 1 else 's', good(gid)['Name'].lower()))
+            continue
+        n = seized_n
+        if gid == 'contraband' and talents.shadow_covers_all(state):
+            from . import law
+            law.move(state, -n, 'contraband found by customs')
         fac, delta = cu['OnFail'].get('Standing', [None, 0])
         if fac == 'holder':
             fac = here['Faction'] if here['Faction'] != '-' else None
         if fac:
             state['Rep'][fac] = state['Rep'].get(fac, 0) + int(delta)
-        out.append('CUSTOMS at %s: %d lot%s of %s seized%s.' % (here['Name'], n, '' if n == 1 else 's', good(gid)['Name'].lower(),
-                                                                (', and %s standing %+d' % (core.group(fac)['Name'], delta)) if fac else ''))
+        out.append('CUSTOMS at %s: %d lot%s of %s seized%s%s.' % (
+            here['Name'], n, '' if n == 1 else 's', good(gid)['Name'].lower(),
+            (' (%d hidden in the shadow bulkhead)' % kept_shadow) if kept_shadow else '',
+            (', and %s standing %+d' % (core.group(fac)['Name'], delta)) if fac else ''))
         held = int(cu['OnFail'].get('HeldDays', 0))
         if held:                                              # s19: the Compact holds the ship while it files the seizure
             state['Day'] += held

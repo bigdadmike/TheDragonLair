@@ -50,6 +50,8 @@ def skill_parts(pc, skill, ability=None):
         t = gear.tool_bonus(pc, skill)
         if t:
             parts.append(t)
+    if pc.get('Mastery') == skill:                       # SF-96 Level 10: Second-Tier Mastery (+1 station tool bonus)
+        parts.append((1, 'second-tier mastery'))
     return parts
 
 
@@ -59,7 +61,7 @@ def rank(pc, skill):
     return lvl if lvl is not None else data()['Creation']['Untrained']
 
 
-def check(state, skill, dc, what='', who=None, extra=None, ability=None):
+def check(state, skill, dc, what='', who=None, extra=None, ability=None, adv=0):
     """Roll it, show it, and say whether it worked."""
     pc = who or state['Pc']
     parts = skill_parts(pc, skill, ability) + list(extra or [])
@@ -76,8 +78,16 @@ def check(state, skill, dc, what='', who=None, extra=None, ability=None):
         m = systems.life_mod(state['Ship'])
         if m:
             parts.append((m, 'stale air'))
-    roll = rng.randint(1, 20)
-    state['Out'] += dice.check_lines('%s, %s' % (pc['Name'], what or skill), roll, parts, dc)
+    note = ''
+    if adv > 0:
+        r1, r2 = rng.randint(1, 20), rng.randint(1, 20)
+        roll, note = max(r1, r2), ' (advantage: %d, %d)' % (r1, r2)
+    elif adv < 0:
+        r1, r2 = rng.randint(1, 20), rng.randint(1, 20)
+        roll, note = min(r1, r2), ' (disadvantage: %d, %d)' % (r1, r2)
+    else:
+        roll = rng.randint(1, 20)
+    state['Out'] += dice.check_lines('%s, %s' % (pc['Name'], what or skill), roll, parts, dc, note=note)
     return dice.passed(roll, parts, dc)
 
 
@@ -89,8 +99,9 @@ def ability_check(state, ability, dc, what='', who=None):
     return dice.passed(roll, parts, dc)
 
 
-def odds(pc, skill, dc, extra=None):
-    return dice.odds(skill_parts(pc, skill) + list(extra or []), dc)
+def odds(pc, skill, dc, extra=None, adv=0):
+    parts = skill_parts(pc, skill) + list(extra or [])
+    return dice.odds_adv(parts, dc, adv) if adv else dice.odds(parts, dc)
 
 
 def d(n, sides=6):
@@ -102,13 +113,20 @@ def mk(n):
     return '{:,} mk'.format(int(n))
 
 
-def learn(pc, skill, out=None, cap=6):
+def learn(pc, skill, out=None, cap=None):
+    if cap is None:
+        from . import talents
+        cap = talents.skill_cap(pc)
     cur = pc['Skills'].get(skill)
     if cur is not None and cur >= cap:
         ab = data()['Skills'][skill]
-        pc['Abilities'][ab] += 1
-        if out is not None:
-            out.append('  %s is as good as it gets for now: %s +1 instead.' % (skill, ab))
+        from . import talents
+        if pc['Abilities'][ab] < talents.ability_cap():
+            pc['Abilities'][ab] += 1
+            if out is not None:
+                out.append('  %s is as good as it gets for now: %s +1 instead.' % (skill, ab))
+        elif out is not None:
+            out.append('  %s is already at rank %d.' % (skill, cur))
         return
     pc['Skills'][skill] = 1 if cur is None else cur + 1
     if out is not None:
@@ -120,6 +138,7 @@ def need_xp(level):
 
 
 def gain_xp(state, n, why=''):
+    from . import talents
     pc = state['Pc']
     pc['Xp'] = pc.get('Xp', 0) + int(n)
     state['Out'].append('  +%d XP%s' % (n, (' (%s)' % why) if why else ''))
@@ -129,7 +148,8 @@ def gain_xp(state, n, why=''):
         pc['Picks'] = pc.get('Picks', 0) + 1
         if pc['Level'] in data()['Xp']['AbilityAt']:
             pc['AbilityPicks'] = pc.get('AbilityPicks', 0) + 1
-        state['Out'].append('*** LEVEL %d. You have something to train at the next port.' % pc['Level'])
+        got = talents.on_level_up(pc, pc['Level'])
+        state['Out'].append('*** LEVEL %d (%s). You have something to train at the next port.' % (pc['Level'], got))
 
 
 def group(ident):

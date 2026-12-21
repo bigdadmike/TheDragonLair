@@ -53,7 +53,16 @@ CARDS = [
         'A brawl: Melee 12 ends it (+1 standing here; a miss is 200 and a hand hurt 3 days). Or pay 200. Or leave first, Streetwise 8.',
         'Customs: with a clean hold, Admin 8 (papers in order: +1 on your next haggle here; a miss is half a day and 100). With something aboard, the landing check.',
         'A fare: 1,800 to a named port, or 2,400 on Persuade 12. A cabin, and you must lift for it within 2 days.']),
+    ('goover:', 'Overpressure Drive', ['Once per span cooldown, push a 1-span drive across a 2-reach jump. Pass Mechanic 14 on exit or take 2 hull damage.']),
     ('go:', 'Going Long', ['Seven days in the Long, whatever the distance, and a span of fuel each span. What waits at the far end is rolled when you arrive: danger and the port decide it.']),
+    ('sub:train', 'Training & Milestones', ['Each level grants +2 Personal HP (+3 if END modifier is +1 or more), +1 skill rank (cap 6 at Levels 1-10, 8 at Levels 11-20), and the level\'s talent or milestone.']),
+    ('sub:levels', 'Levels 1 to 20 & Talents', ['The complete level 1-20 milestone table, all four tiers of playable talents, and the tabletop-only rules listed side by side.']),
+    ('talent:', 'Choosing a Talent', ['Choose any talent from the unlocked tier or lower. Tabletop-only talents are listed for book parity and never waste a pick.']),
+    ('ms:', 'Level Milestone', ['A permanent milestone choice earned on the level table: Starting Favor (Level 3), Second-Tier Mastery (Level 10), or a Legend Charter (Level 20).']),
+    ('coldcalc:', 'Cold Calculation', ['Once per 28-day cycle, force a second look at a commission\'s terms for +10% pay or +1 Favor without spending a negotiation try.']),
+    ('juryrig', 'Jury-Rig', ['Once per span, patch 1 hull point or clear a damaged drive yourself without spending dock fees or spare parts.']),
+    ('namehull', 'Name on the Hull', ['Once per 28-day cycle, invoke your ship\'s name across the Tail for free berthing and half-price wholesale fuel, or safe passage past a picket.']),
+    ('favor:', 'Calling in a Favor', ['Spend 1 Favor from your ledger at a port for a true market tip and stamped papers (+1 on your next haggle here).']),
 ]
 
 

@@ -7,7 +7,9 @@ SECOND = ['Reach', 'Sprawl', 'Stack', 'Basin', 'Harbor', 'Spire', 'Grid', 'Marke
 POWERS = ['the Arcology Board', 'the Dock Unions', 'the Lantern Syndicate', 'the Free Clinics', 'the Transit Authority',
           'the Night Markets', 'the Old Families', 'the Open Channel']       # was the Signal Church: too near Ashfall's (Shakespeare 12-07)
 MOODS = ['curfewed', 'festive', 'starving', 'booming', 'flooded', 'watched', 'feuding', 'quiet - too quiet']
-CITY_NAMES = ['Meridian Low', 'New Calder', 'Saltgrid', 'Port Ostra', 'Lowmarch', 'Kessel Bay', 'Ironhaven', 'Port Halloran']   # Vantage is a Starfall world; Port Meridian is this game's own city; Port Halloran is Gandor's pick, H1 13
+CITY_NAMES = ['Meridian Low', 'New Calder', 'Saltgrid', 'Port Ostra', 'Lowmarch', 'Kessel Bay', 'Ironhaven', 'Port Halloran']   # Vantage is a Starfall world.
+# Port Halloran is Altered Horizon's canonical starting city (FirstCity); Port Meridian sits across the Gate in Split Horizon 2.
+# (Quill, GEM-203. Until Clock's GEM-204 rules on the start city, the seed still picks FirstCity from this list.)
 
 
 def generate(seed, districts=8):
@@ -47,7 +49,8 @@ def generate(seed, districts=8):
     return {'Name': name, 'Seed': seed, 'Districts': out, 'Carriers': deal_carriers(seed)}
 
 
-# THE CARRIERS (Gandor RULINGS-H2 s3; card AH-07): Meridian's five corporations (Shakespeare's STORY-AND-LORE-PASS line 19) sit behind the
+# The Five Carriers spanning Port Halloran, Port Meridian, and the Gate rail: Brightwater, Halvorsen-Kato, Aurelian, Corvid, Tessellate.
+# (Quill, GEM-203.) THE CARRIERS (Gandor RULINGS-H2 s3; card AH-07, Shakespeare's STORY-AND-LORE-PASS line 19) sit behind the
 # eight powers, dealt by the seed: every Carrier behind at least one power and at most two; at least one power with nobody behind it.
 # Same seed, same deal. No screen lists it: the player learns it from echoes only. Its own dice: the city is the one this seed always made.
 CARRIERS = ['Aurelian', 'Brightwater', 'Halvorsen-Kato', 'Corvid', 'Tessellate']

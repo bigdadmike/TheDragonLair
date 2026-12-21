@@ -1036,6 +1036,8 @@ class App(object):
     def sheet(self):
         if self.state is None or self.state['Screen'] == 'create':
             return self._note('The sheet opens once you have a ship.')
+        from . import boarding, talents
+        talents.ensure(self.state)
         pc, ship = self.state['Pc'], self.state['Ship']
         w = tk.Toplevel(self.root)
         w.title('Starfall - %s' % pc['Name'])
@@ -1055,8 +1057,9 @@ class App(object):
         car = next((c for c in core.data()['Careers'] if c['Id'] == pc.get('Career')), {})
         rank = (car.get('Ranks') or [''])[min(len(car.get('Ranks') or ['']) - 1, int(pc.get('Rank', 0)))]
         tk.Label(info, text=pc['Name'].upper(), bg='#070b16', fg=GOLD, font=('Consolas', 18, 'bold')).pack(anchor='w')
-        tk.Label(info, text='%s, %s.  Age %d.  Level %d.' % (car.get('Name', pc.get('Career', '')), rank, pc.get('Age', 18), pc.get('Level', 1)),
-                 bg='#070b16', fg=INK, font=('Consolas', 11)).pack(anchor='w')
+        tk.Label(info, text='%s, %s.  Age %d.  Level %d.  Personal HP %d.' % (
+            car.get('Name', pc.get('Career', '')), rank, pc.get('Age', 18), pc.get('Level', 1), boarding.captain_hp(pc)),
+            bg='#070b16', fg=INK, font=('Consolas', 11)).pack(anchor='w')
         row = tk.Frame(info, bg='#070b16')
         row.pack(anchor='w', pady=8)
         for a, v in pc['Abilities'].items():
@@ -1073,6 +1076,17 @@ class App(object):
             l.grid(row=i // 5, column=i % 5, sticky='w', padx=2, pady=2)
             l.bind('<Enter>', lambda e, n=name: self._card_soon(n, e.x_root + 12, e.y_root + 12), add='+')
             l.bind('<Leave>', lambda e: self._card_off(), add='+')
+        badges = ([talents.talent_by_id(t)['Name'] for t in (pc.get('Talents') or []) if talents.talent_by_id(t)]
+                  + [talents.milestone_info(m)['Name'] for m in (pc.get('Milestones') or []) if talents.milestone_info(m)])
+        if badges:
+            tk.Label(box, text='TALENTS & MILESTONES', bg='#070b16', fg=DIM, font=('Consolas', 9)).pack(anchor='w', pady=(8, 0))
+            tf = tk.Frame(box, bg='#070b16')
+            tf.pack(anchor='w')
+            for i, bname in enumerate(badges):
+                bl = tk.Label(tf, text=bname, bg=PANEL, fg=CYAN, font=('Consolas', 10), padx=6, pady=2)
+                bl.grid(row=i // 4, column=i % 4, sticky='w', padx=2, pady=2)
+                bl.bind('<Enter>', lambda e, n=bname: self._card_soon(n, e.x_root + 12, e.y_root + 12), add='+')
+                bl.bind('<Leave>', lambda e: self._card_off(), add='+')
         tk.Label(box, text='THE SHIP', bg='#070b16', fg=DIM, font=('Consolas', 9)).pack(anchor='w', pady=(10, 0))
         cv = tk.Canvas(box, bg='#05070f', width=760, height=172, highlightthickness=0)
         cv.pack(anchor='w')
@@ -1156,15 +1170,18 @@ class App(object):
         self._place(w)
 
     def _levelup(self):
+        from . import boarding, talents
         pc = self.state['Pc']
+        row = talents.level_row(pc.get('Level', 1))
         w, box, close = self._popup('LEVEL %d' % pc.get('Level', 1), CYAN)
         img = look.form_image(form.captain(pc), 128)
         lb = tk.Label(box, image=img, bg='#070b16')
         lb.image = img
         lb.pack(pady=6)
         tk.Label(box, text=pc.get('Name', ''), bg='#070b16', fg=GOLD, font=('Consolas', 14, 'bold')).pack()
-        tk.Label(box, text='You have something to train at the next port:\nthe port menu has Train. One skill up a rank.', bg='#070b16', fg=INK,
-                 font=('Consolas', 11), justify='center').pack(pady=6)
+        tk.Label(box, text='Personal HP %d  |  %s\nMilestone: %s\nOpen Train at the next port.' % (
+            boarding.captain_hp(pc), row['Window'], row['Reward']), bg='#070b16', fg=INK,
+            font=('Consolas', 11), justify='center', wraplength=480).pack(pady=6)
         tk.Button(box, text='Carry on  [Enter]', command=close, bg=PANEL, fg=GOLD, relief='flat', font=('Consolas', 11)).pack(pady=(6, 0))
         self._place(w)
 

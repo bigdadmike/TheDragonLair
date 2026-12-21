@@ -9,7 +9,7 @@ At a Trust office (a hub: "Pay at any Trust office (a hub)"), the Trust lends ag
   WHEN: once every 168 days, never while a payment is missed, and only while something is still owed and there is value
   to lend against.
 state['Refi'] = the day of the last refinance."""
-from . import core, dice, rng, ship as shipmod
+from . import core, dice, rng, ship as shipmod, talents
 
 FULL, SHORT = 15, 10
 FEE = 5
@@ -19,7 +19,7 @@ EVERY = 168
 
 def unmortgaged(state):
     ship = state['Ship']
-    return max(0, shipmod.price_used(ship['Hull']) - int(ship['Balance']))
+    return max(0, shipmod.price_used(ship['Hull']) - int(ship['Balance'])) + talents.collateral_bonus(state)
 
 
 def office(here):

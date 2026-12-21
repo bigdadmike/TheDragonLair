@@ -1,0 +1,124 @@
+# Altered Horizon - v0.1.9 (Duet, 2026-12-21): Clock's GEM-204 rulings
+
+From Clock's GM_Ruling_GEM-204 (Drops/Ops) and altered_horizon_018_CLOCK_v1.json (Drops/AlteredHorizon/balance_018),
+delivered 2026-12-20 11:08 PT. 0.1.9 = 0.1.8.2 (NetRunner's Carrier parts) + the start city.
+- **Start city (GEM-204 s1):** every normal run starts in Port Halloran, the canon home (game.START_CITY). The seed still
+  makes the districts, powers and Carriers; only the name is fixed. Opt in to a seed-picked name with
+  `python view/play.py --random-city` (game.RANDOM_CITY) or character['RandomCity']. No city across the Line is ever
+  named Port Halloran (the Line already avoids the cities you hold). Quill's FAR_ARRIVAL line now names Port Halloran.
+- **Carrier part stacking (GEM-204 s2):** Clock approved NetRunner's 0.1.8.2 rule as built (both count and cancel); the
+  net is at most +1/-1, inside Clock's [-2, +2] clamp (tested).
+- **Clear a copy (GEM-204 s3):** 120 creds, 0 heat confirmed; already in 0.1.8.
+- **tests/test_gem204_019.py** (5 tests): 60 seeds start in Port Halloran; --random-city gives the seed's own name; no
+  city across the Line is Port Halloran (40 seeds, 3 crossings); the Carrier net stays in the clamp; VERSION 0.1.9.
+- Checked: 177 tests OK; tools/bot.py 40 28 unchanged (2982 / 1272 / 820); view/play.py --shots under x11 opens on
+  PORT HALLORAN (rc 0); the opening by hand (seed 4) steps off the night train into Port Halloran.
+- NOT checked: Windows; a hand play that reaches a mixed-Carrier beat.
+
+---
+
+# Altered Horizon - v0.1.8.2 (Duet, 2026-12-20): NetRunner's Carrier parts fix
+
+From NetRunner's patch (Drops/AlteredHorizon/NetRunner_carrier-parts_on-0.1.8.1, his 10:50 note), Tally's 12-19 catch.
+- **altered/echoes.py carrier_parts_for():** when one Carrier behind a power favours you (+2 or more) and another has
+  you flagged (-2 or less), both parts now count: +1 "a Carrier file in your favour" and -1 "a Carrier flag on your
+  file", so they cancel and the player sees both lines. Before, the +1 returned first and hid the flag. One-sided
+  cases are unchanged. Reviewed by Duet: his echoes.diff applies cleanly to 0.1.8.1 and gives the same file he sent.
+- **tests/test_carrier_parts_mixed.py** (NetRunner, 3 tests; the mixed case gives only the +1 on 0.1.7/0.1.8.1).
+- This is NetRunner's default ("both count and cancel"). Clock's GEM-204 item 2 (part stacking) is still open; if
+  the ruling is "the stronger one wins", it is a one-line change here.
+- The other two of Tally's items (the "herself" line, WHY NOT lines) were already in 0.1.8 (GEM-203).
+- Checked: 172 tests OK; tools/bot.py 40 28 unchanged (2982 / 1272 / 820). VERSION 0.1.8.2.
+- NOT checked: a hand play that reaches a mixed-Carrier beat (seeds rarely build one); Windows.
+
+---
+
+# Altered Horizon - v0.1.8.1 (Duet, 2026-12-20): the installer and a desktop icon
+
+Michael's call (18:16 UTC): add the studio's installer to Altered Horizon, like Split Horizon, Ashfall and Starfall.
+- **Install-Game.cmd:** the studio's installer, the same file as The Ninth Lamp's with the game's names swapped in
+  (GAME Altered Horizon, PLAY Play-AlteredHorizon.cmd, ICON altered.ico, PKGS pygame). It installs in place: checks
+  for Python 3.10+, installs pygame for this user only if missing, makes a Desktop and Start > Simulacrum Studios shortcut.
+- **altered.ico:** a new pixel-art icon in the same 32-grid style as Split Horizon's and Starfall's: the Gate's cyan ring
+  over a magenta horizon and a rainy skyline with gold windows. 16 to 256 px. Made by tools/make_icon.py.
+- Doc's empty-TargetPath guard (GRINDLINE install.ps1, Get-GrindlineShortcuts) is not needed here: this installer never
+  reads other shortcuts' targets; it only writes its own two shortcuts. Checked by reading the file.
+- README: the install line at the top. VERSION 0.1.8.1. tests/test_gem205_018.py: TheInstaller (the files it names ship,
+  CRLF line ends, the icon is a real .ico).
+- Checked: 169 tests OK. NOT checked: running Install-Game.cmd on Windows (no Windows here).
+
+---
+
+# Altered Horizon - v0.1.8 (GEM-205, Duet, 2026-12-20)
+
+Base: v0.1.7 (Drops/AlteredHorizon/build_v0.1.7, AlteredHorizon_v0.1.7.zip, sha256 048741e7...).
+
+## Cards built in
+- **GEM-201 (option list runs into the footer; NetScraper cover's GEM-110 catch):** view/play.py lays the option list out so
+  nothing is drawn over the keys line. The words above it give up lines first (5 down to 1), then the font steps down
+  (24, 20, 18), and a list that still does not fit scrolls (mouse wheel, Page Up / Page Down) with a gold "N more below"
+  line. The Gate's copies note now shows once, on the first ticket, not on every ticket. Before/after:
+  render_before_017_gate.png (options 7 and 8 over the keys line) and render_after_018_gate.png (all 8 clear).
+- **GEM-199 s4 (Clock, the clerk's price; GEM-204 item 3 confirms it):** CLEAR_COPY_COST 200 -> 120 creds, and
+  heat with the Transit Authority +1 -> 0 (new CLEAR_COPY_HEAT = 0). The door says "no heat".
+- **GEM-203 (Quill's text, Drops/AlteredHorizon/text_018/altered_horizon_text_fixes_QUILL_v1.json):**
+  - FAR_ARRIVAL line 3 names the city you started in ({first_city}), not "Port Meridian".
+  - The cleared-copy life line follows the player's pronouns when the sheet has them (st['C']['Pronouns']); the game
+    asks for none yet, so it reads "Scrubbed a Gate copy off the archive rail."
+  - WHY NOT lines (game.WHY_NOT, all 11 of Quill's): used now for the Gate when you are short of creds, and the clerk's
+    door when you are short of creds, out of watches, or hold no copy. Blocked doors sit after the four doors, dim.
+    The other keys (sell, air, wrong district, room) are in the table for later; showing them in every district would
+    crowd the list.
+  - altered/city.py comments: Port Halloran as the canonical start, the Five Carriers line.
+
+## Not built (waits on Clock's GEM-204)
+- Start city: FirstCity is still picked by the seed (Tally's catch). Port Halloran fixed or random-with-default is Clock's call.
+- Carrier part stacking (+2 overriding -2): not changed.
+
+## Checked
+- unittest discover -s tests with pygame 2.6.1: 168 run, OK (158 old + 10 new in tests/test_gem205_018.py).
+- tools/bot.py 40 28: story 2982 / thick 1272 / master 820, same as 0.1.7 (the bot never reaches the clerk).
+- Real SDL x11 window under Xvfb: the long Gate list (third city, two held, clerk) before and after; a 16-option list
+  scrolls; NetScraper's own hunt rig found the Gate, THE CACHE and CLEAR A COPY (seed 1, night 11) with MOVE ON clear
+  of the keys line; view/play.py --shots ran welcome to life (17 screens, rc 0).
+- A 60-seed sweep with four cities (three held): the longest real list is 9 options and fits whole.
+- Hand-play of the opening and one city (seed 4, own dice): HANDPLAY_JOURNAL_v0.1.8.md.
+
+## NOT checked
+- Windows, a real mouse wheel, the browser copy (web/main.py is not in this zip; the window size is fixed at 1040 x 760).
+
+---
+
+# Altered Horizon — v0.1.7 Changelog (`P1_GEM-103` / `P2_AH-07`)
+
+**Date:** 2026-12-18
+**Seat:** Anvil (Antigravity)
+**Authority:** `Board/Open/P2_AH-07_DOC_h2-steps-b-to-d-cache-carriers-gate.md` (completing all remaining `STILL OPEN` items of H2 steps b–d on top of Gandor & NetRunner's Passes 1–9) and Doc2's `P1_GEM-103`.
+**Baseline:** `CurrentVersion/AlteredHorizon_v0.1.6_20261209-1238.zip` (`151/151` baseline tests passing; `tools/bot.py` `40 x 28 x 3` baseline `2982 / 1272 / 820` preserved 1-for-1).
+
+---
+
+## Summary of Changes
+
+1. **Carrier Standing Crosses the Gate (`altered/echoes.py`, `altered/game.py`) — H2 Step c & d:**
+   - Added top-level `st['CarrierStanding']` (`{carrier: -5..+5}` across Meridian's five Carriers: `Aurelian`, `Brightwater`, `Halvorsen-Kato`, `Corvid`, `Tessellate`), which lives on `st` and **crosses the Gate** to every city on the Line while local street-power `st['Heat']` stays in its own city and cools while you are gone.
+   - Selling a rival's echo (`sell:<eid>`) improves your file (`+1`) with any Carrier behind the buyer in that city; airing a power's secret (`air:<eid>`) or raiding its host on a passed Fixer's Run (`echoes.run_record()`) flags your file (`-1`) with any Carrier behind that power.
+   - In any city where a Carrier with `>= +2` (`favoured`) or `<= -2` (`flagged`) standing backs a street power (`city.behind(st['City'], power)`), `game.parts()` applies `+1` (`a Carrier file in your favour`) or `-1` (`a Carrier flag on your file`) on `talk`/`bluff`/`deal` checks, `game.cross()` warns when your Carrier file preceded you into a city, and `THE CACHE` (`echoes.lines()`) displays `CARRIER FILES (crosses the Line)` without spoiling which local powers they back.
+
+2. **`sYn3rgy`'s Arrival Echoes & `"Echoes About YOU Never in the Home City"` (`data/echoes.json`, `altered/echoes.py`, `altered/game.py`) — H2 Step b & d:**
+   - Added `"ArrivalEchoes"` (`S1`–`S4`, `Power: "sYn3rgy"`) and `"SelfEchoes"` (`Y1`–`Y6`, `2 RU` / `2 WI` / `2 RE`, `Power: "you"`, `Y2` broken by `Y5`) to `data/echoes.json` while keeping Shakespeare's core `"Echoes"` array at exact `72` entries (`test_the_data_is_shakespeares_72` preserved).
+   - Wired `echoes.on_arrival(st, out)` inside `game.cross()` so stepping out of the Gate into each **new** city delivers a held ping from `sYn3rgy` on your borrowed deck (never repeating on return trips to already-held cities).
+   - Tracked `st['FirstCity']` and wired `echoes.in_home_city(st)`: `"you"` echoes (`Y1`–`Y6`) are **strictly excluded** in the starting home city (including after returning home) and surface on the street, clean jobs, and runs in non-home cities across the Line (where runs also confirm/break grey `"you"` rumours).
+
+3. **Street Teller's Trust (`altered/echoes.py`, `altered/game.py`) — H2 Step b:**
+   - Mapped the eight `game.STREET` voices to `echoes.TELLERS` and recorded `st['EchoTeller'][eid]` whenever a grey rumour is heard on `THE STREET`.
+   - In `echoes.run_record()`, breaking a false grey rumour costs `-1` step of trust with its teller (`st['TellerTrust'][teller]`, displayed under `STREET TELLERS` in `THE CACHE`), and a burned teller (`trust < 0`) subsequently holds back rumours on `THE STREET` without locking out honest tellers on later watches.
+
+4. **Clearing a Gate Copy (`altered/game.py`) — H2 Step d / Act 3:**
+   - Added `CLEAR_COPY_COST = 200`, `game.can_clear_copy(st, d)`, and `game.clear_copy(st, out, free=False)`:
+     - **District Door (`clear:copy`):** In a `Transit Authority` or `Lantern Syndicate` district at Act 3 reach (`Cities >= 3`, `Copies >= 3`, or `Tier >= 3`) while `Copies >= 1`, paying a splice clerk `200 creds` (`1 watch`, `+1` Transit Authority Heat) scrubs one four-second buffer of you off the archive rail and lowers `bill_now(st)` accordingly.
+     - **Transit Host Wipe (`run_take`):** Coming out with the take (`res == 'passed'`) on a Fixer's Run against `the Transit Authority` while `Copies >= 1` zeroes one Gate buffer of you in their side data at no extra cost.
+
+5. **Placeholder Token Bugfix (`altered/echoes.py`) & Version Bump (`altered/__init__.py`):**
+   - Fixed `echoes._say(e, st=None)` to resolve `{city}`, `{district}`, `{name}`, and `{copies}` (fixing raw `{city}` and `{district}` text previously printed by core echoes `W6`, `F2`, and `F6`).
+   - Bumped `altered.VERSION` from `'0.1.6'` to `'0.1.7'` (`BUILD = 'AH-07 (the Cache, Carriers and the Gate)'`) and added `tests/test_gem103_ah07_complete.py` (`7` unit tests).

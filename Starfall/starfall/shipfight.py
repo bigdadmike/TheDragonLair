@@ -4,7 +4,7 @@ the gunners fire every turret, the engineer works the shields, the wing flies if
 A gun rolls d20 + Gunnery + the turret's grade against Defence: 10 + the pilot's rank + 2 if evading + the hull's agility.
 Shields soak first. A ship at a quarter of her hull is crippled; at nothing she is dead in space and towed. Nobody dies of it."""
 import re
-from . import core, dice, freight, loads, quirks, rng, ship as shipmod, systems, trade
+from . import core, dice, freight, loads, quirks, rng, ship as shipmod, systems, talents, trade
 
 BANDS = ['close', 'medium', 'long']
 FOES = {
@@ -269,9 +269,14 @@ def body(state):
     return lines
 
 
+def _aim_mod(state):
+    return -2 if talents.has_talent(state, 'target-the-turret') else -4
+
+
 def gun_odds(state, e):
-    aim = [(-4, 'aimed')] if (state['Fight'].get('Orders') or {}).get('aim') else []      # s21.2: a called shot
-    return dice.odds([(gun_rank(state)[0], 'Gunnery'), (band_mod(state), 'range')] + aim, foe_def(e))
+    aim = [(_aim_mod(state), 'aimed')] if (state['Fight'].get('Orders') or {}).get('aim') else []      # s21.2: a called shot
+    extra = [(1, 'Fleet Voice')] if state['Fight'].get('Out', 0) > 0 and talents.has_milestone(state, 'fleet-voice') else []
+    return dice.odds([(gun_rank(state)[0], 'Gunnery'), (band_mod(state), 'range')] + extra + aim, foe_def(e))
 
 
 def helm_dc(e):
@@ -395,14 +400,15 @@ def station_options(state, e):
         gun = at_station(state, 'guns')
         for a in AIMS:
             if o['aim'] != a and foe_sys(e, a) < 2 and not e['Kind'].startswith('wasp'):
-                out.append(('Gunner %s: aim at her %s. (-4 to hit; a hit takes it a step)' % (gun['Name'], a), 'set:aim:' + a))
+                out.append(('Gunner %s: aim at her %s. (%d to hit; a hit takes it a step)' % (gun['Name'], a, _aim_mod(state)), 'set:aim:' + a))
         if o['aim']:
             out.append(('Gunner %s: fire at her hull.' % gun['Name'], 'set:aim:none'))
     if loads.count(ship, 'sand') and ship['Canisters'] > 0 and not o.get('sand'):
         out.append(('Gunner: fire the sandcaster this round. (every hit on us soaks %d more; %d canister%s)' % (
             loads.SAND_SOAK, ship['Canisters'], '' if ship['Canisters'] == 1 else 's'), 'set:sand'))
     if not f.get('TacticsUsed') and not o['tactics']:
-        out.append(('Captain: call it early. (Tactics %d%%, once a fight: the gunners fire twice this round)' % core.odds(state['Pc'], 'Tactics', STANDARD), 'set:tactics'))
+        tac_ex = [(1, 'Fleet Voice')] if talents.has_milestone(state, 'fleet-voice') else []
+        out.append(('Captain: call it early. (Tactics %d%%, once a fight: the gunners fire twice this round)' % core.odds(state['Pc'], 'Tactics', STANDARD, tac_ex), 'set:tactics'))
     if not f.get('MovingTo'):                                          # STATIONS 1: the captain may change seats; it is her round
         me, s = state['Pc']['Name'], seats(state)
         old = next((k for k, v in s.items() if v == me), None)
@@ -452,7 +458,14 @@ def _station_roll(state, who, skill, dc, what, extra=()):
     roll = rng.randint(1, 20)
     parts = core.skill_parts(who, skill) + list(extra)
     state['Out'] += dice.check_lines('%s, %s' % (who['Name'], what), roll, parts, dc)
-    return dice.passed(roll, parts, dc), roll
+    ok = dice.passed(roll, parts, dc)
+    f = state.get('Fight') or {}
+    if not ok and talents.has_talent(state, 'fleet-tactician') and f.get('TacticianRerolls', 0) < 2:
+        f['TacticianRerolls'] = f.get('TacticianRerolls', 0) + 1
+        roll = rng.randint(1, 20)
+        state['Out'] += dice.check_lines('%s, %s (Fleet Tactician reroll)' % (who['Name'], what), roll, parts, dc)
+        ok = dice.passed(roll, parts, dc)
+    return ok, roll
 
 
 def _stations_act(state, e):
@@ -491,11 +504,20 @@ def _stations_act(state, e):
             bonus = [(2, 'sensor lock')]
         elif ok:
             jam = -2
+        elif talents.edge_ready(state):
+            f['Brace'] = max(0, f['Brace'] - 1)
+            if o['sensors'] == 'lock':
+                bonus = [(1, 'partial lock')]
+                talents.use_edge(state, 'drew power from shields for a +1 partial sensor lock.')
+            else:
+                jam = -1
+                talents.use_edge(state, 'drew power from shields for a -1 partial sensor jam.')
     volleys = 1
     if o['tactics'] and not f.get('TacticsUsed'):
         f['TacticsUsed'] = True
         o['tactics'] = False
-        ok, _ = _station_roll(state, state['Pc'], 'Tactics', STANDARD, 'calling it early')
+        tac_ex = [(1, 'Fleet Voice')] if talents.has_milestone(state, 'fleet-voice') else []
+        ok, _ = _station_roll(state, state['Pc'], 'Tactics', STANDARD, 'calling it early', tac_ex)
         out.append(_say('tactics', ok, name=at_station(state, 'guns')['Name'], **kw))
         volleys = 2 if ok else 1
     return bonus, jam, volleys
@@ -509,7 +531,10 @@ def _called(state, e, aim):
     out.append(_say('aimed' if sysd[aim] >= 2 else 'aimed1', True, name=at_station(state, 'guns')['Name'], foe=e['Ship'], system=aim))
     if aim == 'shields':
         e.setdefault('Soak0', e['Soak'])
-        e['Soak'] = 0 if sysd[aim] >= 2 else e['Soak0'] - e['Soak0'] // 2
+        half_drop = e['Soak0'] - e['Soak0'] // 2
+        if talents.has_talent(state, 'target-the-turret'):
+            half_drop = min(half_drop, max(0, e['Soak0'] - 2))
+        e['Soak'] = 0 if sysd[aim] >= 2 else half_drop
         if sysd[aim] >= 2:
             out.append(_say('unshielded', foe=e['Ship']))
     if aim == 'turrets' and sysd[aim] >= 2:
@@ -552,7 +577,10 @@ def options(state):
     if f['Hail'] and e['Faction'] in ('RW', 'LL'):                       # SF-46: the hail is a roll; the button says its odds
         pc = state['Pc']
         sk = 'Deceive' if core.rank(pc, 'Deceive') > core.rank(pc, 'Persuade') else 'Persuade'
-        o.append(('Hail them. (%s %d%%: talk them off; a miss and the fight goes on)' % (sk, core.odds(pc, sk, 15)), 'hail'))
+        if talents.name_hull_ready(state):
+            o.append(('Hail them and invoke Name on the Hull. (once a cycle: safe passage, no roll)', 'hail'))
+        else:
+            o.append(('Hail them. (%s %d%%: talk them off; a miss and the fight goes on)' % (sk, core.odds(pc, sk, 15, talents.diplomacy_parts(state))), 'hail'))
     elif f['Hail']:
         o.append(('Hail them.', 'hail'))
     if f['Band'] == 'long' and not crippled(ship['Hp'], ship['MaxHp']):
@@ -590,13 +618,25 @@ def _helm(state, e, cmd):
     j = i - 1 if cmd == 'close' else i + 1
     if not 0 <= j <= 2:
         return
+    if talents.has_talent(state, 'quick-burn'):
+        f['Evade'] = max(f['Evade'], 2)
     who = pilot(state)
     roll = rng.randint(1, 20)
     parts = [(helm(state), 'Pilot'), (state['Ship']['Agility'], 'agility')]
     out += dice.check_lines('%s, at the helm' % who['Name'], roll, parts, helm_dc(e))
-    if dice.passed(roll, parts, helm_dc(e)):
+    ok = dice.passed(roll, parts, helm_dc(e))
+    if not ok and talents.has_talent(state, 'fleet-tactician') and f.get('TacticianRerolls', 0) < 2:
+        f['TacticianRerolls'] = f.get('TacticianRerolls', 0) + 1
+        roll = rng.randint(1, 20)
+        out += dice.check_lines('%s, at the helm (Fleet Tactician reroll)' % who['Name'], roll, parts, helm_dc(e))
+        ok = dice.passed(roll, parts, helm_dc(e))
+    if ok:
         f['Band'] = BANDS[j]
         out.append('The range is now %s.' % f['Band'])
+    elif talents.edge_ready(state):
+        f['Band'] = BANDS[j]
+        f['Evade'] -= 1
+        talents.use_edge(state, 'forced the helm to %s range at -1 Defence this round.' % f['Band'])
     else:
         out.append('They match you turn for turn. The range holds.')
 
@@ -609,6 +649,8 @@ def act(state, cmd):
     if cmd.startswith('set:'):                       # s21.2: an order to a station; the round has not started
         return set_order(state, cmd)
     f['Evade'] = 0
+    f['TacticianRerolls'] = 0
+    f['WingIntercepted'] = False
     firing = True
     hits = 0
     if cmd == 'hail' and f['Hail']:
@@ -627,6 +669,8 @@ def act(state, cmd):
         out.append('Bay doors open. %d Wasp%s drop into the dark.' % (f['Out'], '' if f['Out'] == 1 else 's'))
     elif cmd == 'run' and f['Band'] == 'long' and not crippled(ship['Hp'], ship['MaxHp']):
         firing = False
+        if talents.has_talent(state, 'quick-burn'):
+            f['Evade'] = max(f['Evade'], 2)
         who = pilot(state)
         mine = rng.randint(1, 20)
         theirs = rng.randint(1, 20)
@@ -691,9 +735,11 @@ def act(state, cmd):
                 parts.append((-2, 'the sticky turret'))                # SF-18: the first shot of every fight
             if tmod:
                 parts.append((tmod, 'turrets damaged'))
+            if f['Out'] > 0 and talents.has_milestone(state, 'fleet-voice'):
+                parts.append((1, 'Fleet Voice'))
             parts += lock
             if aim:
-                parts.append((-4, 'aimed at her %s' % aim))
+                parts.append((_aim_mod(state), 'aimed at her %s' % aim))
             f['Shot'] = 1
             out += dice.check_lines('%s, turret %d at %s' % (gunner['Name'], g + 1, e['Ship']), roll, parts, foe_def(e), against='Defence', win='HIT', lose='MISS')
             if dice.passed(roll, parts, foe_def(e)):
@@ -734,6 +780,10 @@ def act(state, cmd):
                 parts.append((jam, 'jammed'))
             out += dice.check_lines('%s, turret %d' % (en['Ship'], g + 1), roll, parts, my_def(state), against='Defence', win='HIT', lose='MISS')
             if dice.passed(roll, parts, my_def(state)):
+                if f['Out'] > 0 and not f.get('WingIntercepted') and talents.has_talent(state, 'wing-commander'):
+                    f['WingIntercepted'] = True
+                    out.append('  Wing Commander: your wing cuts across the lane and intercepts the shot.')
+                    continue
                 dmg = roll_dice(en.get('Dmg', '2d6'))
                 soak = _hit_me(state, dmg, pierce=roll == 20)
                 out.append('  You take %s.' % _said(dmg, soak, roll == 20))
@@ -779,6 +829,10 @@ def _wings(state, e):
         roll = rng.randint(1, 20)
         target = w['Defence'] if theirs else foe_def(e)
         parts = [(w['Attack'], 'Wasp')]
+        if talents.has_talent(state, 'wing-commander'):
+            parts.append((2, 'Wing Commander'))
+        if talents.has_milestone(state, 'fleet-voice'):
+            parts.append((1, 'Fleet Voice'))
         out += dice.check_lines('Your wing at %s' % ('their wing' if theirs else e['Ship']), roll, parts, target, against='Defence', win='HIT', lose='MISS')
         if dice.passed(roll, parts, target):
             hits += 1
@@ -815,8 +869,11 @@ def _hail(state, e):
         toll = 2000
         pc = state['Pc']
         skill = 'Deceive' if core.rank(pc, 'Deceive') > core.rank(pc, 'Persuade') else 'Persuade'
-        out.append('A tired voice on the open channel: "Heave to and open your hatches, or we open them for you."')   # SF-46: not "This is the two Wasps." 
-        if core.check(state, skill, 15, 'talking down the %s' % re.sub(r'^(a|an) ', '', e['Ship'])):
+        out.append('A tired voice on the open channel: "Heave to and open your hatches, or we open them for you."')   # SF-46: not "This is the two Wasps."
+        if talents.invoke_name_hull_passage(state, 'the %s' % re.sub(r'^(a|an) ', '', e['Ship'])):
+            e['Gone'] = True
+            return _end(state, 'talked')
+        if core.check(state, skill, 15, 'talking down the %s' % re.sub(r'^(a|an) ', '', e['Ship']), extra=talents.diplomacy_parts(state)):
             if e['Faction'] == 'RW' and state['Marks'] >= toll:
                 state['Marks'] -= toll
                 out.append('You talk fast. The Red Wake keeps books: they take a toll of %s, log your name as paid, and go.' % core.mk(toll))
@@ -915,6 +972,8 @@ def _end(state, how):
         prize = sum(e['Prize'] for e in f['Foes'] if e.get('Dead'))
         share = then.get('Salvage', 100)
         got = prize * share // 100
+        if got and talents.has_decree(state, 'letters-of-marque'):
+            got = got * 125 // 100
         if got:
             state['Marks'] += got
             out.append('Salvage and prize money: %s%s.' % (core.mk(got), '' if share == 100 else ' (your %d%% share)' % share))

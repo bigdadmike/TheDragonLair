@@ -1,2 +1,2 @@
-VERSION = '0.15.5'
-BUILD = 'SF-97'
+VERSION = '0.15.6'
+BUILD = 'SF-96'

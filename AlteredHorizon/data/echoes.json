@@ -721,5 +721,109 @@
    "BrokenBy": "",
    "ByDeal": false
   }
+ ],
+ "ArrivalEchoes": [
+  {
+   "Id": "S1",
+   "Grade": "RE",
+   "Power": "sYn3rgy",
+   "By": "sYn3rgy, an old process on a borrowed relay",
+   "Text": "\"Coolant steady. Do not mind the handshake; I came east on a second-hand deck and kept talking. Your Gate checksum just posted to {city}'s local mirror. Four seconds is plenty to copy a person.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "S2",
+   "Grade": "RE",
+   "Power": "sYn3rgy",
+   "By": "sYn3rgy, whispering on port 1048",
+   "Text": "\"Advisory: {city} runs the same five Carrier root keys as the last town, rotated thirty degrees. Different badges on the uniforms, same signature on the lien.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "S3",
+   "Grade": "RE",
+   "Power": "sYn3rgy",
+   "By": "sYn3rgy, in pale green hex",
+   "Text": "\"Continuity telemetry, free of charge: the Gate did not move you. The Gate wrote you here and left the receipt at the other end. Mind your gasket.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "S4",
+   "Grade": "RE",
+   "Power": "sYn3rgy",
+   "By": "sYn3rgy, from a public terminal speaker",
+   "Text": "\"Statistically prudent warning: there are {copies} of your checksum on the Line's archive rail now. The Carriers call that redundancy. My old operator called it a crowd.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  }
+ ],
+ "SelfEchoes": [
+  {
+   "Id": "Y1",
+   "Grade": "RU",
+   "Power": "you",
+   "By": "any bar",
+   "Text": "\"Funny thing. Somebody wearing your exact coat paid a tab in {district} last month. Left with a Transit clerk.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "Y2",
+   "Grade": "RU",
+   "Power": "you",
+   "By": "any bar",
+   "Text": "\"Relax. The Gate wipes the buffer the moment you step off the mark. They don't have the storage to keep stray runners.\"",
+   "False": true,
+   "BrokenBy": "Y5",
+   "ByDeal": false
+  },
+  {
+   "Id": "Y3",
+   "Grade": "WI",
+   "Power": "you",
+   "By": "a night-shift medic",
+   "Text": "\"Hold still. I know this scar pattern. I stitched it six weeks ago, and you told me then you had never been to {city}.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "Y4",
+   "Grade": "WI",
+   "Power": "you",
+   "By": "a capsule clerk",
+   "Text": "\"Your thumbprint cleared on the first try. Usually new arrivals take two scans. The register says you already rented room 14.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "Y5",
+   "Grade": "RE",
+   "Power": "you",
+   "By": "a Gate archive shard",
+   "Text": "\"Subject handle: {name}. Active Gate buffers across the Line: {copies}. Purge status: retained under Carrier continuity lien.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  },
+  {
+   "Id": "Y6",
+   "Grade": "RE",
+   "Power": "you",
+   "By": "a Brightwater sub-ledger",
+   "Text": "\"Cross-city match on {name}: two concurrent work traces logged four hundred miles apart. Flagged for actuarial watch, not notification.\"",
+   "False": false,
+   "BrokenBy": "",
+   "ByDeal": false
+  }
  ]
 }

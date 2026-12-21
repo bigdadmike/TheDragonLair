@@ -14,7 +14,7 @@ The commission board is at every port with a board (Gandor: s9), not only hubs a
 The old clause sliders (pay for salvage, salvage for pay, support for pay) are replaced by these terms."""
 import zlib
 
-from . import core, dice, rng
+from . import core, dice, rng, talents
 
 DC, STEP_DC = 12, 2
 TRIES = 3
@@ -49,7 +49,7 @@ def dc(t):
 
 
 def _parts(state):
-    parts = core.skill_parts(state['Pc'], skill(state))
+    parts = core.skill_parts(state['Pc'], skill(state)) + talents.diplomacy_parts(state)
     d = {'story': 2}.get(state.get('Difficulty'), 0)
     if d:
         parts.append((d, 'story setting' if d > 0 else 'master setting'))
@@ -95,6 +95,9 @@ def options(state, t, i):
     """The buttons on one commission: sign, the terms that can still move, walk away."""
     ensure(t)
     o = [('Sign it.', 'sign:%d' % i)]
+    if talents.cold_calc_ready(state):
+        o.append(('Cold Calculation: force +10% pay. (once a cycle, no roll)', 'coldcalc:%d:pay' % i))
+        o.append(('Cold Calculation: bank +1 Favor. (once a cycle, no roll)', 'coldcalc:%d:favor' % i))
     if t['Tries'] > 0:
         pct = odds(state, t)
         for term in TERMS:

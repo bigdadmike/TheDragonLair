@@ -1,7 +1,7 @@
 """Altered Horizon - the window (AH-2, Doc 12-07). The house rule opens it (welcome, how to play, who rolls, make your
 person), then the city: a map of districts and routes, your token on it, the board of work, the journal.
 
-Run:   python view/play.py            keys: 1-9 pick, Up/Down and Enter on the start screens, J the journal, Esc quits
+Run:   python view/play.py  (add --random-city for a seed-picked start city)   keys: 1-9 pick, Up/Down and Enter on the start screens, J the journal, Esc quits
        python view/play.py --shots DIR   (no window: makes a person, plays, and saves pictures of what it saw)
 """
 import os
@@ -38,6 +38,8 @@ class View(object):
         self.screen = screen
         self.font = pygame.font.Font(None, 24)
         self.small = pygame.font.Font(None, 20)
+        self.tiny = pygame.font.Font(None, 18)          # 0.1.8 (GEM-201): the option list's last size before it scrolls
+        self.opt_top = 0
         self.big = pygame.font.Font(None, 34)
         self.c = career.new(seed)
         self.st = None
@@ -329,30 +331,34 @@ class View(object):
                     marks.link(scr, px + i * 112 - 8, px + i * 112, yy + 28, bool(got[i - 1]))
         else:
             self.text('A night is three watches. A job takes two. The bill is %d every seventh night.' % game.BILL, self.small, DIM, px, yy + 8, 330)
-        # the words
+        # the words and the options. 0.1.8 (GEM-201): the options always fit above the keys line. The words give up lines
+        # first, then the font shrinks, and a list that still does not fit scrolls (mouse wheel, Page Up / Page Down).
+        opts = game.options(st)
+        lay = self.fit_options(opts)
         y = MAP.bottom + 10
         lines = []
         for m in self.msgs[-6:]:
             lines += [(l, ROLL if dice.is_roll(m) else INK) for l in self.wrap(m, self.small, MAP.w)]
-        for l, col in lines[-5:]:
+        for l, col in (lines[-lay['msgs']:] if lay['msgs'] else []):
             self.screen.blit(self.small.render(l, True, col), (16, y))
             y += 21
-        # the options
-        y = MAP.bottom + 118
-        opts = game.options(st)[:9]
-        f = self.font if all(self.font.size('9  ' + t)[0] < W - 30 for t, _ in opts) else self.small
-        rows = [self.wrap('%d  %s' % (i + 1, t), f, W - 40) for i, (t, _) in enumerate(opts)]     # Dexter: a long line wraps, never runs off
-        step = 23 if y + 23 * sum(len(r) for r in rows) <= H - 22 else max(17, (H - 22 - y) // max(1, sum(len(r) for r in rows)))
-        for i, (t, cmd) in enumerate(opts):
-            r = pygame.Rect(12, y - 2, W - 24, step * len(rows[i]))
+        y, f, step = lay['top'], lay['font'], lay['step']
+        for i in lay['shown']:
+            t, cmd = opts[i]
+            rows = lay['rows'][i]
+            r = pygame.Rect(12, y - 2, W - 24, step * len(rows))
             if cmd != 'no' and r.collidepoint(pygame.mouse.get_pos()):
                 pygame.draw.rect(scr, (30, 34, 60), r)
             col = DIM if cmd == 'no' else (NEON if cmd.startswith(('take', 'beat', 'board')) else INK)
-            for k, line in enumerate(rows[i]):
+            for k, line in enumerate(rows):
                 scr.blit(f.render(('    ' if k else '') + line, True, col), (16, y))
                 y += step
             if cmd != 'no':
                 self.hot.append((r, ('cmd', cmd)))
+        if lay['above'] or lay['below']:                 # a list too long to show whole says so, and which way the rest is
+            more = '%s%s  (mouse wheel or Page Up / Page Down)' % ('%d more above   ' % lay['above'] if lay['above'] else '',
+                                                                 '%d more below' % lay['below'] if lay['below'] else '')
+            scr.blit(self.small.render(more, True, GOLD), (16, y))
         self.text(KEYS_LINE, self.small, DIM, 16, H - 17)          # AH-23: the browser copy sets its own (web/main.py)
         if self.journal_open:
             s = pygame.Surface((W - 160, H - 140), pygame.SRCALPHA)
@@ -380,6 +386,45 @@ class View(object):
                 bx, by = 170 + ((n - 1) % 10) * 52, 384 + ((n - 1) // 10) * 40
                 self.button(str(n), bx, by, ('die', n), w=44)
             self.button('Let the game roll', 170, 464, ('die', 0))
+
+    def fit_options(self, opts):
+        """0.1.8 (GEM-201, NetScraper's GEM-110 catch): lay the options out between the words and the keys line so that none is
+        drawn over the keys line. Tries, in order: the big font with five lines of words, the small font with five, four, three
+        or two lines of words, the smallest font with two or one. If none fits, the list scrolls (self.opt_top)."""
+        bottom = H - 20                                   # the keys line is drawn at H - 17
+        n = len(opts)
+        tries = [(self.font, 23, 5), (self.small, 21, 5), (self.small, 19, 4), (self.small, 19, 3), (self.small, 18, 2),
+                 (self.tiny, 17, 2), (self.tiny, 16, 1)]
+        for f, step, msgs in tries:
+            if f is self.font and not all(f.size('9  ' + t)[0] < W - 30 for t, _ in opts):
+                continue                                  # the big font only when every option is one line
+            rows = [self.wrap('%s  %s' % (i + 1 if i < 9 else '-', t), f, W - 40) for i, (t, _) in enumerate(opts)]
+            top = MAP.bottom + 13 + 21 * msgs
+            if top + step * sum(len(r) for r in rows) <= bottom:
+                self.opt_top = 0
+                return {'font': f, 'step': step, 'msgs': msgs, 'top': top, 'rows': rows, 'shown': list(range(n)), 'above': 0, 'below': 0}
+        f, step, msgs = tries[-1]                          # it scrolls: keep room for the "more" line
+        top = MAP.bottom + 13 + 21 * msgs
+        rows = [self.wrap('%s  %s' % (i + 1 if i < 9 else '-', t), f, W - 40) for i, (t, _) in enumerate(opts)]
+        room = (bottom - top) // step - 1
+        self.opt_top = max(0, min(getattr(self, 'opt_top', 0), n - 1))
+        shown, used = [], 0
+        for i in range(self.opt_top, n):
+            if used + len(rows[i]) > room and shown:
+                break
+            shown.append(i)
+            used += len(rows[i])
+        while self.opt_top > 0 and used + len(rows[self.opt_top - 1]) <= room and shown[-1] == n - 1:
+            self.opt_top -= 1                             # at the end of the list, fill the space back upwards
+            shown.insert(0, self.opt_top)
+            used += len(rows[self.opt_top])
+        return {'font': f, 'step': step, 'msgs': msgs, 'top': top, 'rows': rows, 'shown': shown,
+                'above': shown[0], 'below': n - 1 - shown[-1]}
+
+    def scroll(self, by):
+        """0.1.8 (GEM-201): scroll a long option list (mouse wheel, Page Up / Page Down)."""
+        if self.st is not None:
+            self.opt_top = max(0, getattr(self, 'opt_top', 0) + by)
 
     def do(self, cmd):
         st = self.st
@@ -425,6 +470,8 @@ class View(object):
             self.journal_open, self.life_open = not self.journal_open, False
         elif ev.key == pygame.K_l:
             self.life_open, self.journal_open = not self.life_open, False
+        elif ev.key in (pygame.K_PAGEDOWN, pygame.K_PAGEUP):   # 0.1.8 (GEM-201): a long option list scrolls
+            self.scroll(3 if ev.key == pygame.K_PAGEDOWN else -3)
         elif pygame.K_1 <= ev.key <= pygame.K_9:
             o = game.options(self.st)
             if ev.key - pygame.K_1 < len(o):
@@ -492,6 +539,8 @@ def main():
                 run = v.key(ev) and run
             elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
                 v.click(ev.pos)
+            elif ev.type == pygame.MOUSEWHEEL:              # 0.1.8 (GEM-201): a long option list scrolls
+                v.scroll(-ev.y)
         v.draw()
         clock.tick(30)
     pygame.quit()
@@ -576,6 +625,8 @@ def shots(folder, seed=7):
 
 
 if __name__ == '__main__':
+    if '--random-city' in sys.argv:                 # 0.1.9 (Clock, GEM-204 s1): opt in to a seed-picked start city
+        game.RANDOM_CITY = True
     if '--shots' in sys.argv:
         print('shots:', shots(sys.argv[sys.argv.index('--shots') + 1]))
     else:

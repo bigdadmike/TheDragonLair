@@ -2,7 +2,7 @@
 price = Base x (1 + the pattern's percent) x the move. Every lot you buy moves that good's price at that port up 4 percent;
 every lot you sell moves it down 4 percent. Stock comes back at 10 percent of the cap a day. A lot bought and sold back on the
 same dock comes out even: a port never pays more for a good than it sells it for."""
-from . import core, dice, freight, rng, sector
+from . import core, dice, freight, rng, sector, talents
 
 
 def rules():
@@ -69,20 +69,37 @@ def shoal_pct(state, system, gid):
     return SHOAL_BUYS[gid] if system['Id'] in near else 0
 
 
+def _trim_ready(state, system):
+    return (isinstance(state, dict) and bool(state.get('Pc')) and talents.has_talent(state, 'trim-the-margin')
+            and state.get('TrimVisit') != [system['Id'], int(state.get('Day', 1))])
+
+
+def _trim_nth(state, system, i):
+    return (0 if i < 2 else i - 1) if _trim_ready(state, system) else i
+
+
 def buy_price(state, system, gid, nth=0):
     """What the next lot costs you (nth = lots further on)."""
     pat = sector.pattern(system['Pattern'])
     p = _at(good(gid)['Base'], pat['Sells'][gid], system['Port'][gid]['Move'] + nth, system['Size'])
     from . import shocks                                  # Gandor 18:15 2: an event at the port moves the price
-    return int(p * (100 - edge(state, gid, 'buy')) / 100.0 * (100 + shoal_pct(state, system, gid)) / 100.0 * shocks.factor(system, gid))
+    val = int(p * (100 - edge(state, gid, 'buy')) / 100.0 * (100 + shoal_pct(state, system, gid)) / 100.0 * shocks.factor(system, gid))
+    if isinstance(state, dict) and state.get('Pc') and talents.has_decree(state, 'merchant-compact'):
+        val = max(1, val * 95 // 100)
+    return val
 
 
 def sell_price(state, system, gid, nth=0):
     """What the port pays for your next lot."""
     pat = sector.pattern(system['Pattern'])
     p = _at(good(gid)['Base'], pat['Buys'][gid], system['Port'][gid]['Move'] - 1 - nth, system['Size'])
-    if pat['Sells'].get(gid) is not None:                 # never more than it sells the same lot for
+    compact = isinstance(state, dict) and bool(state.get('Pc')) and talents.has_decree(state, 'merchant-compact')
+    if compact:
+        p = p * 105 // 100
+    if pat['Sells'].get(gid) is not None:                 # never more than it sells the same lot for (before a sell haggle)
         same = _at(good(gid)['Base'], pat['Sells'][gid], system['Port'][gid]['Move'] - 1 - nth, system['Size'])
+        if compact:
+            same = max(1, same * 95 // 100)
         if state.get('HaggleWay', {}).get(gid) == 'buy':  # ...for you: you bought it here with a haggle, so not more than that
             same = int(same * (100 - state.get('Haggle', {}).get(gid, 0)) / 100.0) - 1
         p = min(p, same)
@@ -105,11 +122,11 @@ def free_holds(state):
 
 
 def cost_of(state, system, gid, n):
-    return sum(buy_price(state, system, gid, i) for i in range(n))
+    return sum(buy_price(state, system, gid, _trim_nth(state, system, i)) for i in range(n))
 
 
 def take_of(state, system, gid, n):
-    return sum(sell_price(state, system, gid, i) for i in range(n))
+    return sum(sell_price(state, system, gid, _trim_nth(state, system, i)) for i in range(n))
 
 
 def can_buy(state, system, gid):
@@ -119,8 +136,8 @@ def can_buy(state, system, gid):
         return 0
     n, spent = 0, 0
     top = min(system['Port'][gid]['Stock'], free_holds(state))
-    while n < top and spent + buy_price(state, system, gid, n) <= state['Marks']:
-        spent += buy_price(state, system, gid, n)
+    while n < top and spent + buy_price(state, system, gid, _trim_nth(state, system, n)) <= state['Marks']:
+        spent += buy_price(state, system, gid, _trim_nth(state, system, n))
         n += 1
     return n
 
@@ -136,6 +153,7 @@ def buy(state, system, gid, n):
     n = max(0, min(int(n), can_buy(state, system, gid)))
     if n <= 0:
         return 0
+    trimmed = _trim_ready(state, system)
     cost = cost_of(state, system, gid, n)
     p = system['Port'][gid]
     held = state['Ship']['Cargo'].get(gid, 0)
@@ -144,13 +162,16 @@ def buy(state, system, gid, n):
     if edge(state, gid):
         state.setdefault('HaggleWay', {}).setdefault(gid, 'buy')
     p['Stock'] -= n
-    p['Move'] += n
+    p['Move'] += (0 if n < 2 else n - 1) if trimmed else n
+    if trimmed:
+        state['TrimVisit'] = [system['Id'], int(state.get('Day', 1))]
     state.setdefault('BoughtAt', {})[gid] = system['Id']        # G10 2: the pair you work (rivals.py)
     state['Ship']['Cargo'][gid] = held + n
     from . import ledger                                  # SF-31: the Captain's Ledger
     ledger.on_buy(state, system, gid, n)
-    state['Out'].append('Bought %d lot%s of %s for %s (%s a lot on average). The price here has gone up.' % (
-        n, '' if n == 1 else 's', name(gid).lower(), core.mk(cost), core.mk(cost // n)))
+    state['Out'].append('Bought %d lot%s of %s for %s (%s a lot on average).%s' % (
+        n, '' if n == 1 else 's', name(gid).lower(), core.mk(cost), core.mk(cost // n),
+        ' Trim the Margin held the first two lots steady.' if trimmed and n >= 2 else ' The price here has gone up.'))
     return n
 
 
@@ -158,13 +179,16 @@ def sell(state, system, gid, n):
     n = max(0, min(int(n), can_sell(state, system, gid)))
     if n <= 0:
         return 0
+    trimmed = _trim_ready(state, system)
     got = take_of(state, system, gid, n)
     p = system['Port'][gid]
     state['Marks'] += got
     if edge(state, gid):
         state.setdefault('HaggleWay', {}).setdefault(gid, 'sell')
     p['Room'] -= n
-    p['Move'] -= n
+    p['Move'] -= (0 if n < 2 else n - 1) if trimmed else n
+    if trimmed:
+        state['TrimVisit'] = [system['Id'], int(state.get('Day', 1))]
     state['Ship']['Cargo'][gid] -= n
     if not state['Ship']['Cargo'][gid]:
         del state['Ship']['Cargo'][gid]
@@ -433,7 +457,9 @@ def customs(state, here):
         outright = int(here.get('Law', 0)) >= int(grey.get('SeizedAtLaw', 99))       # Gandor 16:54: seized at Law 4+, no roll
         skill = specialty._talker(state)
         dc = specialty._customs_dc(state, here, {'Dc': grey['Dc']})
-        if not outright and core.check(state, skill, dc, 'customs on the %s' % name(gid).lower(), who=best(state, skill)):
+        has_cb = any(l['Id'] == 'contraband' for l in state['Ship'].get('Spec', []))
+        adv = talents.customs_adv(state, has_cb) if skill == 'Admin' or talents.has_milestone(state, 'hardened-crew') else 0
+        if not outright and core.check(state, skill, dc, 'customs on the %s' % name(gid).lower(), who=best(state, skill), adv=adv):
             out.append('Customs at %s look at the %s and look away.' % (here['Name'], name(gid).lower()))
             continue
         n = cargo.pop(gid)

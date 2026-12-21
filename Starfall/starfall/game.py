@@ -5,7 +5,7 @@ import json
 import re
 import os
 
-from . import VERSION, achieve, boarding, buoys, captlog, career, commissions, core, dens, exchange, freight, gear, journal, loads, jobs, law, ledger, mining, outposts, quirks, tech, rivals, negotiate, news, portdeck, rng, shocks, salvage, sector, selwood, ship as shipmod, trustdesk, shipfight, specialty, systems, trade, travel, uncle, life
+from . import VERSION, achieve, boarding, buoys, captlog, career, commissions, core, dens, exchange, freight, gear, journal, loads, jobs, law, ledger, mining, outposts, quirks, tech, rivals, negotiate, news, portdeck, rng, shocks, salvage, sector, selwood, ship as shipmod, talents, trustdesk, shipfight, specialty, systems, trade, travel, uncle, life
 
 _MODULES = {}
 
@@ -118,7 +118,8 @@ def _odds_tag(state, choice):
         return ''
     try:
         who = trade.best(state, ck['Skill']) if state.get('Ship') else state['Pc']
-        return ' (%s %d%%)' % (ck['Skill'], core.odds(who, ck['Skill'], int(ck['Dc'])))
+        extra = talents.diplomacy_parts(state) if ck['Skill'] in ('Persuade', 'Leadership') else None
+        return ' (%s %d%%)' % (ck['Skill'], core.odds(who, ck['Skill'], int(ck['Dc']), extra=extra))
     except Exception:
         return ''
 
@@ -180,7 +181,7 @@ def scene_start(state, target):
         if state.pop('LandAfter', None):
             travel.land(state)
         elif state.get('GoAfter'):
-            travel.depart(state, state.pop('GoAfter'))
+            travel.depart(state, state.pop('GoAfter'), overpressure=bool(state.pop('GoAfterOver', False)))
         return
     if mod == 'tut' and sid == 'pad' and state.get('UncleLines'):     # the letter, after the will (Shakespeare's BAD 1)
         state.setdefault('Out', []).extend(state.pop('UncleLines'))
@@ -438,7 +439,8 @@ def _scene_act(state, cmd):
         return
     if ch.get('Check'):
         ck = ch['Check']
-        ok = core.check(state, ck['Skill'], int(ck['Dc']), ck.get('What', ''))
+        extra = talents.diplomacy_parts(state) if ck['Skill'] in ('Persuade', 'Leadership') else None
+        ok = core.check(state, ck['Skill'], int(ck['Dc']), ck.get('What', ''), extra=extra)
         scene_start(state, ck['Pass'] if ok else ck['Fail'])
     else:
         scene_start(state, ch.get('Goto', 'end'))
@@ -581,8 +583,9 @@ def _port_body(state):
     if sub == 'chart':
         lines = head + ['']
         if ship['Fuel'] < 1:                             # SF-43 (owner 16:20 at Kettle, tanks dry, five Go Long buttons)
+            fcost = shipmod.span_fuel_cost(ship, state)
             lines += ['WHY NOT GO: the tanks are dry. A span of fuel is %s at the dock; you have %s.' % (
-                core.mk(shipmod.span_fuel_cost(ship)), core.mk(state['Marks'])) + (' Sell cargo first if you are short.' if state['Marks'] < shipmod.span_fuel_cost(ship) else ''), '']
+                core.mk(fcost), core.mk(state['Marks'])) + (' Sell cargo first if you are short.' if state['Marks'] < fcost else ''), '']
         adv = captlog.advice(state)
         if adv:
             lines += ['WHERE TO GO (from your hold, your cabins and your log):'] + ['  ' + a for a, _ in adv] + ['']
@@ -619,12 +622,14 @@ def _port_body(state):
         return ledger.lines(state)
     if sub == 'life':                                     # a life so far (owner 12-07 17:56; NetRunner: the engine side)
         return life.text(state)
+    if sub == 'levels':
+        return head + [''] + talents.table_lines(state)
     if sub == 'sheet':
         pc = state['Pc']
         k = core.by_id('Careers', pc['Career'])
         lines = ['CAPTAIN %s. Age %d. Level %d (%d of %d XP).' % (pc['Name'].upper(), pc['Age'] + state['Day'] // 365, pc['Level'], pc['Xp'], core.need_xp(pc['Level'])),
                  '  %s, %d term%s, paid off as %s.' % (k['Name'], len(pc['Terms']), '' if len(pc['Terms']) == 1 else 's', k['Ranks'][pc['Rank']]),
-                 '  ' + career.ability_line(pc), '  Skills: ' + career.skills_line(pc), law.sheet_line(state)] + [x for x in [selwood.sheet_line(state)] if x] + ['  Unit Rating %s.   Trade Rating %s (%d points).' % (commissions.rating(state), commissions.trade_rating(state), commissions.trade_points(state)), systems.lines(ship),
+                 '  ' + career.ability_line(pc), '  Skills: ' + career.skills_line(pc)] + talents.sheet_lines(state) + [law.sheet_line(state)] + [x for x in [selwood.sheet_line(state)] if x] + ['  Unit Rating %s.   Trade Rating %s (%d points).' % (commissions.rating(state), commissions.trade_rating(state), commissions.trade_points(state)), systems.lines(ship),
                  '  Contacts %d   Enemies %d%s%s' % (pc['Contacts'], pc['Enemies'], ('   Scars: ' + '; '.join(pc['Scars'])) if pc['Scars'] else '',
                                                    ('   Kit: ' + '; '.join(pc['Gear'])) if pc['Gear'] else ''),
                  '  Carries: ' + ('; '.join('%s (%s)' % (g['Id'], gear.what(g)) for g in gear.items(pc)) or 'nothing worth listing') + '.',
@@ -632,11 +637,7 @@ def _port_body(state):
         lines += ['  %-26s %+d' % (g['Name'], state['Rep'].get(g['Id'], 0)) for g in core.data()['Groups']]
         return lines + [''] + shipmod.sheet(state)
     if sub == 'train':
-        pc = state['Pc']
-        if pc.get('AbilityPicks'):
-            return ['A level like this one changes you. Raise one ability by 1.', '  ' + career.ability_line(pc)]
-        return ['You have %d skill pick%s to spend.' % (pc.get('Picks', 0), '' if pc.get('Picks', 0) == 1 else 's'), 'What do you put the hours into?',
-                '  Skills: ' + career.skills_line(pc)]
+        return talents.train_body(state)
     lines = head + ['', here.get('Line') or '', here.get('Note') or '', (here['Law'] <= 1 and LOW_LAW_LINES.get(here['Pattern'])) or PORT_LINES.get(here['Pattern'], 'Nothing here but a star, some rock, and whatever else came looking for quiet.'), '']
     lines.append('%s: hull %d/%d, fuel for %d span%s, %d of %d lots full. You have %s.' % (
         ship['Name'], ship['Hp'], ship['MaxHp'], ship['Fuel'], '' if ship['Fuel'] == 1 else 's', trade.used_holds(state), ship['Holds'], core.mk(state['Marks'])))
@@ -664,7 +665,9 @@ def _down(state, hid):
     used = shipmod.price_used(hid)
     equity = shipmod.price_used(ship['Hull']) - ship['Balance'] - selwood.stake_owed(state)     # 18:00 4: his stake comes out of her
     down = int(used * core.data()['Paper']['Down'])
-    return max(0, down - max(0, equity)), used - down + max(0, -equity)
+    raw_cash = max(0, down - max(0, equity))
+    col = min(raw_cash, talents.collateral_bonus(state))
+    return raw_cash - col, used - down + max(0, -equity) + col
 
 
 def _buoy_offers(state, here):
@@ -818,17 +821,22 @@ def _port_options(state):
     if sub == 'yard':
         o = []
         need = ship['MaxFuel'] - ship['Fuel']
+        fcost = shipmod.span_fuel_cost(ship, state)
         if need and here['Pattern']:
-            can = min(need, max(0, state['Marks']) // max(1, shipmod.span_fuel_cost(ship)))
+            can = min(need, max(0, state['Marks']) // max(1, fcost))
             if can >= need:
-                o.append(('Fill the tanks. (%d span%s of fuel, %s)' % (need, '' if need == 1 else 's', core.mk(need * shipmod.span_fuel_cost(ship))), 'fuel'))
+                o.append(('Fill the tanks. (%d span%s of fuel, %s)' % (need, '' if need == 1 else 's', core.mk(need * fcost)), 'fuel'))
             elif can:                                  # SF-8: say it buys what you can pay for (Doc's hand play)
-                o.append(('Fuel what you can afford. (%d of %d span%s, %s)' % (can, need, '' if need == 1 else 's', core.mk(can * shipmod.span_fuel_cost(ship))), 'fuel'))
-        if ship['Fuel'] < 1 and here['Pattern'] and state['Marks'] < shipmod.span_fuel_cost(ship):
-            o.append(('Ask the Trust\'s clerk to advance one span of fuel. (%s, twice the price, added to the paper)' % core.mk(2 * shipmod.span_fuel_cost(ship)),
+                o.append(('Fuel what you can afford. (%d of %d span%s, %s)' % (can, need, '' if need == 1 else 's', core.mk(can * fcost)), 'fuel'))
+        if ship['Fuel'] < 1 and here['Pattern'] and state['Marks'] < fcost:
+            o.append(('Ask the Trust\'s clerk to advance one span of fuel. (%s, twice the price, added to the paper)' % core.mk(2 * fcost),
                       'advance'))
         if need and here['Gas']:
             o.append(('Skim the gas giant. (free, Pilot %d%%; a miss costs a day)' % core.odds(trade.best(state, 'Pilot'), 'Pilot', 10), 'skim'))
+        if talents.jury_rig_ready(state):
+            o.append(('Jury-Rig: patch 1 hull point or clear a damaged drive, free. (once a span)', 'juryrig'))
+        if here['Pattern'] and talents.name_hull_ready(state):
+            o.append(('Invoke Name on the Hull: refund berthing and buy fuel at half-price cost. (once a cycle)', 'namehull'))
         dmg = ship['MaxHp'] - ship['Hp']
         if dmg and here['Pattern']:
             o.append(('Repair the hull. (%d point%s, %s)' % (dmg, '' if dmg == 1 else 's', core.mk(dmg * shipmod.repair_price(here, state))), 'repair'))
@@ -894,6 +902,11 @@ def _port_options(state):
             return ('  (%s)' % '; '.join(t)) if t else ''
         o = [('Go Long for %s.%s%s' % (sector.get(state, i)['Name'], _land_warn(state, sector.get(state, i)), why(i)), 'go:' + i)
              for i, n in sorted(sector.reach(state, ship['Span']).items(), key=lambda kv: (kv[1], sector.get(state, kv[0])['Name'].lower().replace('the ', '')))]
+        if talents.overpressure_ready(state):
+            r1 = set(sector.reach(state, 1))
+            r2 = sorted((i for i in sector.reach(state, 2) if i not in r1), key=lambda k: sector.get(state, k)['Name'].lower().replace('the ', ''))
+            o += [('Overpressure Drive for %s. (2 reaches; Mechanic DC 14 on exit or 2 hull)%s%s' % (
+                sector.get(state, i)['Name'], _land_warn(state, sector.get(state, i)), why(i)), 'goover:' + i) for i in r2]
         far = []                                          # SF-39: the log's far places, by autopilot
         for _, _, w, _ in captlog.entries(state):
             if w and w != state['At'] and w not in sector.reach(state, ship['Span']) and w not in far:
@@ -911,15 +924,14 @@ def _port_options(state):
                 far.append((len(r), s2['Name'], s2['Id']))
         return [('Autopilot to %s: %d spans.' % (nm, n), 'auto:' + sid) for n, nm, sid in sorted(far)] + [('Back to the chart.', 'sub:chart')]
     if sub == 'train':
-        if pc.get('AbilityPicks'):
-            ab = pc['Abilities']                     # SF-80: say which raise moves a modifier
-            return [(('%s %d to %d (modifier %+d to %+d)' % (a, ab[a], ab[a] + 1, core.mod(ab[a]), core.mod(ab[a] + 1)))
-                     if core.mod(ab[a] + 1) != core.mod(ab[a]) else ('%s %d to %d (modifier stays %+d)' % (a, ab[a], ab[a] + 1, core.mod(ab[a]))),
-                     'ability:' + a) for a in core.data()['Abilities']]
-        return [(s, 'train:' + s) for s in sorted(core.data()['Skills']) if pc['Skills'].get(s, 0) < 6] + back
+        return talents.train_options(state)
     if sub == 'freight':
         return freight.options(state)
-    if sub in ('news', 'sheet'):
+    if sub == 'sheet':
+        return [('Read the Level 1 to 20 table and talents.', 'sub:levels')] + back
+    if sub == 'levels':
+        return [('Look over yourself and the ship.', 'sub:sheet')] + back
+    if sub == 'news':
         return back
     o = []
     if _ashore_ok(state, here):                                     # Gandor G11 s13 3 (Shakespeare's button)
@@ -972,8 +984,9 @@ def _port_options(state):
     o += [('Open the chart and plan a span.', 'sub:chart'), ("Read the captain's log. (%d open)" % len(captlog.entries(state)), 'sub:log'),
           ('Look over yourself and the ship.', 'sub:sheet'), ("Read the captain's ledger.", 'sub:ledger'),
           ('A life so far. (%d line%s)' % (len(life.lines(state)), '' if len(life.lines(state)) == 1 else 's'), 'sub:life')]
-    if pc.get('Picks') or pc.get('AbilityPicks'):
-        o.append(('Train. (%d to spend)' % (pc.get('Picks', 0) + pc.get('AbilityPicks', 0)), 'sub:train'))
+    if talents.pending_count(pc) > 0:
+        o.append(('Train. (%d to spend)' % talents.pending_count(pc), 'sub:train'))
+    o += talents.favor_port_options(state, here)
     if here['Pattern']:
         o.append(('Wait a day in port.%s' % (' (1 in %d, something happens in port)' % portdeck.DAY_IN if here.get('Pattern') else ''), 'wait:1'))   # Gandor 18:15 4: odds shown       # SF-8 (Doc's hand play): a day, so a lockout or a due date can be met
         o.append(('Wait a week in port.%s' % (' (1 in %d a day, something happens in port)' % portdeck.DAY_IN if here.get('Pattern') else ''), 'wait'))
@@ -1078,16 +1091,27 @@ def _port_act(state, cmd):
         offers = commissions.offers(state, here)
         if int(parts[1]) < len(offers):
             negotiate.push(state, offers, offers[int(parts[1])], parts[2])
+    elif verb == 'coldcalc':
+        offers = commissions.offers(state, here)
+        if int(parts[1]) < len(offers):
+            talents.use_cold_calc(state, offers[int(parts[1])], parts[2])
+    elif verb == 'juryrig':
+        talents.use_jury_rig(state)
+    elif verb == 'namehull':
+        talents.invoke_name_hull_port(state)
+    elif verb == 'favor' and parts[1:] == ['port']:
+        talents.spend_favor_port(state, here)
     elif verb == 'fuel':
-        each = shipmod.span_fuel_cost(ship)
+        each = shipmod.span_fuel_cost(ship, state)
         n = min(ship['MaxFuel'] - ship['Fuel'], max(0, state['Marks']) // each)
         ship['Fuel'] += n
         state['Marks'] -= n * each
         out.append(('Fuel aboard for %d more span%s: %s.' % (n, '' if n == 1 else 's', core.mk(n * each))) if n else 'You cannot afford fuel.')
     elif verb == 'advance' and ship['Fuel'] < 1:
+        each = shipmod.span_fuel_cost(ship, state)
         ship['Fuel'] += 1                     # G3 v1.3 X6: no port is a dead end
-        ship['Balance'] += 2 * shipmod.span_fuel_cost(ship)
-        out.append('The Trust keeps an office here too. The clerk signs for one span of fuel and writes %s onto your paper.' % core.mk(2 * shipmod.span_fuel_cost(ship)))
+        ship['Balance'] += 2 * each
+        out.append('The Trust keeps an office here too. The clerk signs for one span of fuel and writes %s onto your paper.' % core.mk(2 * each))
         out.append('"The Trust is patient," the clerk says, "the way a tide is patient." Owing now: %s.' % core.mk(ship['Balance']))
     elif verb == 'skim' and here['Gas'] and ship['Fuel'] < ship['MaxFuel'] and tech.has(state, 'scoops'):
         ship['Fuel'] = ship['MaxFuel']                              # SF-36 tech: fuel scoops, no roll
@@ -1157,23 +1181,19 @@ def _port_act(state, cmd):
     elif verb == 'go':
         state['Sub'] = ''
         travel.depart(state, parts[1])
-    elif verb == 'ability' and state['Pc'].get('AbilityPicks') and parts[1] in core.data()['Abilities']:
-        state['Pc']['AbilityPicks'] -= 1
-        state['Pc']['Abilities'][parts[1]] += 1
-        out.append('  %s +1.' % parts[1])
-        if not state['Pc'].get('Picks'):
-            state['Sub'] = ''
-    elif verb == 'train' and state['Pc'].get('Picks') and parts[1] in core.data()['Skills']:
-        state['Pc']['Picks'] -= 1
-        core.learn(state['Pc'], parts[1], out)
-        if not state['Pc'].get('Picks'):
-            state['Sub'] = ''
+    elif verb == 'goover':
+        state['Sub'] = ''
+        travel.depart(state, parts[1], overpressure=True)
+    elif verb in ('ability', 'train', 'talent', 'ms'):
+        talents.train_act(state, cmd)
     elif verb == 'wait' and parts[1:] == ['1']:
         state['Day'] += 1
         trade.tick(state, 1)
-        fee = shipmod.berth_fee(here)
+        fee = shipmod.berth_fee(here, state)
         state['Marks'] -= fee
         out.append('A day in port. Berthing %s. Day %d.' % (core.mk(fee), state['Day']))
+        if here['Pattern'] and talents.has_talent(state, 'ear-to-the-dock'):
+            out.append('Ear to the Dock: "%s"' % trade.rumour(state))
         dens.tick(state)                                      # s23: the shark's calendar, Cotter's slips
         shipmod.settle(state)
         if state['Screen'] == 'port':
@@ -1185,9 +1205,11 @@ def _port_act(state, cmd):
         rivals.week(state)
         state['Haggle'] = {}
         state['HaggleWay'] = {}
-        fee = shipmod.berth_fee(here) * 7
+        fee = shipmod.berth_fee(here, state) * 7
         state['Marks'] -= fee
         out.append('A week of port coffee and small repairs. Berthing %s. Day %d.' % (core.mk(fee), state['Day']))
+        if here['Pattern'] and talents.has_talent(state, 'ear-to-the-dock'):
+            out.append('Ear to the Dock: "%s"' % trade.rumour(state))
         shipmod.settle(state)
         for _d in range(7):                                           # a week: at most one card (the first day it comes up)
             if state['Screen'] != 'port' or portdeck.draw(state, here, portdeck.DAY_IN):
@@ -1265,7 +1287,7 @@ def options(state):
     return _port_options(state)
 
 
-NOTHING_FREE = ('news', 'papers', 'journal', 'sheet', 'ledger', 'log', 'logitem', 'chart', 'life')    # screens you read: Back is all they need
+NOTHING_FREE = ('news', 'papers', 'journal', 'sheet', 'levels', 'ledger', 'log', 'logitem', 'chart', 'life')    # screens you read: Back is all they need
 
 
 def why_nothing(state, sub):
@@ -1789,4 +1811,5 @@ def load(path):
     sector.refresh_words(state)                               # SF-27: the chart's words as they are now
     sector.migrate_hexes(state)                               # SF-97: align pre-0.15.5 chart X/Y & Hex to axial coordinates
     sector.ensure_ports(state)                                # Gandor s18.1: an older save's ports get the five new goods
+    talents.ensure(state)                                     # SF-96: retroactive level 1-20 milestones & talents (0 RNG draws)
     return state

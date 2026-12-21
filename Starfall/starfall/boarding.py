@@ -20,7 +20,7 @@ No Tk, no file writes, no random: the dice are rng's.
 EVERY NUMBER IS A PLACEHOLDER until Gandor rules it. They are all in RULES, each with a name; data/tuning.json may
 override any of them under the group "Boarding".
 """
-from . import core, dice, freight, rng, trade, tuning
+from . import core, dice, freight, rng, talents, trade, tuning
 
 SCREEN = 'boarding'
 KEY = 'Boarding'
@@ -28,10 +28,12 @@ ROOMS = ('the lock', 'the corridor', 'the bridge')
 
 RULES = {
     'HandsMax': 3,            # hands who fight beside you
-    'HpBase': 10,             # your side's hit points start here
+    'HpBase': 10,             # level 1 hit points start here (REV-01 CHANGE 6: 10 + END mod + 2 per term)
     'OutnumberBy': 1,         # a party never sends more than your side plus this many through the lock (a lone captain meets two)
-    'HpPerLevel': 1,          # yours: + this for each level
-    'HpPerEndMod': 2,         # yours: + this for each point of END modifier
+    'HpPerTerm': 2,           # yours: + this for each career term served, in any career (REV-01 CHANGE 6)
+    'HpPerLevel': 2,          # yours: + this for each level gained past 1 (SF-91)
+    'HpPerLevelHighEnd': 3,   # yours: + this per level past 1 when END modifier is +1 or higher (SF-91)
+    'HpPerEndMod': 1,         # yours: + this for each point of END modifier at level 1 (REV-01 CHANGE 6)
     'HpPerHandLevel': 2,      # a hand's: + this for each level of their one skill
     'DefenceBase': 10,        # Defence = this + DEX modifier (you) or + hand level // 2 (a hand)
     'CoverDefence': 4,        # + to Defence behind cover (guns only; it counts for nothing in melee)
@@ -76,9 +78,18 @@ def roll_dice(text):
 
 # ---------------------------------------------------------------- who is in the fight
 
+def captain_hp(pc):
+    end_mod = core.mod(pc['Abilities']['END'])
+    terms = pc.get('Terms', 0)
+    n_terms = terms if isinstance(terms, int) else len(terms)
+    lvl = max(1, int(pc.get('Level', 1)))
+    per_lvl = rule('HpPerLevelHighEnd') if end_mod >= 1 else rule('HpPerLevel')
+    hp = rule('HpBase') + rule('HpPerEndMod') * end_mod + rule('HpPerTerm') * n_terms + per_lvl * (lvl - 1)
+    return max(4, hp)
+
+
 def _captain(pc):
-    hp = rule('HpBase') + rule('HpPerLevel') * int(pc.get('Level', 1)) + rule('HpPerEndMod') * core.mod(pc['Abilities']['END'])
-    hp = max(4, hp)
+    hp = captain_hp(pc)
     return {'Name': pc['Name'], 'You': True, 'Role': 'Captain', 'Hp': hp, 'MaxHp': hp, 'Down': False,
             'Gun': [(core.rank(pc, 'Gun Combat'), 'Gun Combat'), (core.mod(pc['Abilities']['DEX']), 'DEX')],
             'Melee': [(core.rank(pc, 'Melee'), 'Melee'), (core.mod(pc['Abilities']['STR']), 'STR')],
@@ -232,11 +243,19 @@ def options(state):
         o.append(('Fall back to %s. (They must come through the hatch after you.)' % ROOMS[f['Room'] + 1], 'back'))
     doc, who = medic(f), patient(f)
     if doc is not None and who is not None and who is not doc:
-        chance = dice.odds([(doc['Medic'], 'Medic')], rule('PatchDc'))
-        if doc['You']:
-            o.append(('Patch %s yourself. (Medic, DC %d, %d%%; you do not fire)' % (who['Name'], rule('PatchDc'), chance), 'patch'))
+        if talents.has_talent(state, 'field-surgeon'):
+            bonus = max(0, int(doc['Medic'] or 0))
+            if doc['You']:
+                o.append(('Patch %s yourself. (Field Surgeon: free action, 1d6+%d HP; you still fire)' % (who['Name'], bonus), 'patch'))
+            else:
+                o.append(('%s patches %s. (Field Surgeon: free action, 1d6+%d HP; %s still fires)' % (
+                    doc['Name'], 'you' if who['You'] else who['Name'], bonus, doc['Name']), 'patch'))
         else:
-            o.append(('%s patches %s. (Medic, DC %d, %d%%; %s does not fire)' % (doc['Name'], 'you' if who['You'] else who['Name'], rule('PatchDc'), chance, doc['Name']), 'patch'))
+            chance = dice.odds([(doc['Medic'], 'Medic')], rule('PatchDc'))
+            if doc['You']:
+                o.append(('Patch %s yourself. (Medic, DC %d, %d%%; you do not fire)' % (who['Name'], rule('PatchDc'), chance), 'patch'))
+            else:
+                o.append(('%s patches %s. (Medic, DC %d, %d%%; %s does not fire)' % (doc['Name'], 'you' if who['You'] else who['Name'], rule('PatchDc'), chance, doc['Name']), 'patch'))
     o.append(('Yield. (They take the cargo and %d%% of the strongbox, and go.)' % rule('YieldShare'), 'yield'))
     return o
 
@@ -269,7 +288,13 @@ def _volley(state, f, skip=None):
                                 against='Defence', win='HIT', lose='MISS')
         if dice.passed(roll, parts, e['Defence']):
             dmg = roll_dice(who.get('MeleeDice') or rule('MeleeDamage')) + rule('MeleeDamageBonus') if f['Melee'] else roll_dice(who.get('GunDice') or rule('GunDamage'))
+            if who.get('You') and not f.get('FirstStrikeDone') and talents.has_talent(state, 'first-through-the-hatch'):
+                f['FirstStrikeDone'] = True
+                dmg += 2
+                out.append('  First Through the Hatch: +2 damage on your opening strike.')
             _hurt(e, dmg, out, yours=False)
+        elif who.get('You') and not f.get('FirstStrikeDone') and talents.has_talent(state, 'first-through-the-hatch'):
+            f['FirstStrikeDone'] = True
 
 
 def _answer(state, f):
@@ -294,6 +319,14 @@ def _patch(state, f):
     out = state['Out']
     doc, who = medic(f), patient(f)
     if doc is None or who is None or who is doc:
+        return None
+    if talents.has_talent(state, 'field-surgeon'):
+        got = roll_dice('1d6') + max(0, int(doc['Medic'] or 0))
+        was_down = who['Down']
+        who['Hp'] = min(who['MaxHp'], who['Hp'] + got)
+        who['Down'] = False
+        out.append('  Field Surgeon: %s patches %s on the move (%s, %d of %d).' % (
+            doc['Name'], who['Name'], 'back on their feet' if was_down else 'steadier', who['Hp'], who['MaxHp']))
         return None
     roll = rng.randint(1, 20)
     parts = [(doc['Medic'], 'Medic')]

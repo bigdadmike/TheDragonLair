@@ -1,2 +1,2 @@
-VERSION = '0.1.6'
-BUILD = 'AH-9 (the late fee is a flat 25)'
+VERSION = '0.1.9'
+BUILD = 'AH-08 patch 2 (GEM-204: Port Halloran start, Carrier parts both count; GEM-205)'

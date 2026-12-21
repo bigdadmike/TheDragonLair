@@ -102,6 +102,17 @@ def entries():
     for k, lines in rules_words.items():
         if k not in out:
             out[k] = ('rule', k[0].upper() + k[1:], lines)
+    from . import talents as _talents
+    for t in _talents.data().get('Talents', []):
+        if t['Name'] not in out:
+            tag = ('Tabletop-only Tier %d talent.' if t.get('TabletopOnly') else 'Tier %d talent.') % int(t['Tier'])
+            out[t['Name']] = ('rule', t['Name'], [tag, t['Summary']])
+    for mid, m in _talents.data().get('Milestones', {}).items():
+        if m['Name'] not in out:
+            out[m['Name']] = ('rule', m['Name'], ['Level %d milestone.' % int(m['Level']), m['Summary']])
+    for d in _talents.data().get('Decrees', []):
+        if d['Name'] not in out:
+            out[d['Name']] = ('rule', d['Name'], ['Level 20 permanent charter.', d['Summary']])
     out['The paper'] = out['the paper']
     out.pop('', None)
     _CACHE.update({k: v for k, v in out.items() if len(k) >= 3})

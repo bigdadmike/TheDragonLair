@@ -1,3 +1,5 @@
+**To install (once, and after each update):** double-click `Install-Game.cmd`. It checks for Python, adds pygame for you if it is missing, and puts Altered Horizon on your Desktop and in Start > Simulacrum Studios with its own icon. Your saves stay in this folder. (0.1.8.1)
+
 # Altered Horizon - AH-3, the core loop (Doc, 2026-12-07 push; Gandor's ruling H1; Dexter's district pictures)
 
 **To play:** double-click `Play-AlteredHorizon.cmd`.

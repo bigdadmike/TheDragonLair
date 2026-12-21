@@ -13,10 +13,12 @@ def rules():
 
 
 def begin(state):
+    from . import talents
     state['Screen'] = 'create'
     state['Create'] = {'Step': 'welcome', 'Rerolls': 2, 'Cash': 0}     # SF-45 (owner 17:02): how you like to play, first
     state['Pc'] = {'Name': '', 'Abilities': {}, 'Skills': {}, 'Level': 1, 'Xp': 0, 'Age': 18, 'Terms': [], 'Rank': 0, 'Career': '', 'Home': '',
                    'Contacts': 0, 'Enemies': 0, 'Scars': [], 'Gear': [], 'Friends': [], 'Allies': []}
+    talents.init_pc(state['Pc'])
     state['Marks'] = 0
     state['Shares'] = 0
     _roll_abilities(state)

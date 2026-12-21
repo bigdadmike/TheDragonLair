@@ -80,9 +80,14 @@ def new_ship(hid, name, balance, payment):
             'Fighters': 0, 'Crew': [], 'Balance': int(balance), 'Payment': int(payment), 'Missed': 0}
 
 
-def span_fuel_cost(ship):
+def span_fuel_cost(ship, state=None):
     up = core.data()['Upkeep']
-    return int(ship['Tons'] * up['SpanBurn'] * up['FuelPerTon'])
+    cost = int(ship['Tons'] * up['SpanBurn'] * up['FuelPerTon'])
+    if state is not None:
+        from . import talents
+        if talents.name_hull_active_here(state):
+            cost = max(1, cost // 2)
+    return cost
 
 
 def repair_price(system, state=None):
@@ -94,7 +99,11 @@ def repair_price(system, state=None):
     return p
 
 
-def berth_fee(system):
+def berth_fee(system, state=None):
+    if state is not None:
+        from . import talents
+        if talents.has_decree(state, 'free-port-charter') or talents.name_hull_active_here(state, system):
+            return 0
     up = core.data()['Upkeep']
     return up['BerthAt'].get(system['Name'], up['Berth'])
 
@@ -213,6 +222,17 @@ def month_end(state, landing=False, lifting=False):
                 from . import life as lifemod          # (month_end has its own 'life': life support)
                 lifemod.add(state, "Made the last payment. The ship is nobody's but the captain's.")      # Shakespeare 19:15
         else:
+            from . import talents
+            would_rise = not in_grace or ship['Missed'] + 1 >= 2
+            if (would_rise or ship['Missed'] + 1 >= 3) and talents.has_talent(state, 'unshakeable-paper') and 'unshakeable-paper-used' not in state['Flags']:
+                state['Flags'].append('unshakeable-paper-used')
+                if core.check(state, 'Admin', 15, 'legal counter-filing (Unshakeable Paper)'):
+                    ship['Missed'] = 0
+                    if 'flagged' in state['Flags']:
+                        state['Flags'].remove('flagged')
+                    out.append('THE PAPER. Unshakeable Paper: your legal counter-filing stays the Trust notice. No 5%% penalty, and the balance remains %s.' % core.mk(ship['Balance']))
+                    continue
+                out.append('THE PAPER. Unshakeable Paper: the clerk rejects your counter-filing.')
             ship['Missed'] += 1
             state.setdefault('Stats', {})['PayRun'] = 0
             from . import life as lifemod          # (month_end has its own 'life': life support)

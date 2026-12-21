@@ -120,13 +120,13 @@ class StartTests(unittest.TestCase):
         s = new_state([MARINE, MEDIC, STEWARD], skills={'Gun Combat': 2, 'Medic': 0}, abilities={'DEX': 11, 'STR': 5, 'END': 11})
         boarding.start(s, 'raiders')
         you, marine, medic, steward = s['Boarding']['Side']
-        self.assertEqual((you['Hp'], you['MaxHp'], you['Defence'], you['You'], you['Role']), (10 + 1 + 2 * 2, 15, 10 + 2, True, 'Captain'))
+        self.assertEqual((you['Hp'], you['MaxHp'], you['Defence'], you['You'], you['Role']), (10 + 2, 12, 10 + 2, True, 'Captain'))
         self.assertEqual((you['Gun'], you['Melee'], you['Medic']), ([(2, 'Gun Combat'), (2, 'DEX')], [(-3, 'Melee'), (-1, 'STR')], 0))
         self.assertEqual((marine['Hp'], marine['Defence'], marine['Gun'], marine['Melee']), (14, 11, [(2, 'Gun Combat'), (2, 'Marine')], [(2, 'Melee'), (2, 'Marine')]))
         self.assertEqual((medic['Medic'], medic['Gun'], steward['Medic'], steward['Hp']), (2, [(0, 'no fighter')], None, 12))
         weak = new_state(abilities={'END': 2})
         boarding.start(weak, 'raiders')
-        self.assertEqual(weak['Boarding']['Side'][0]['Hp'], 5, '10 + 1 - 6')
+        self.assertEqual(weak['Boarding']['Side'][0]['Hp'], 7, '10 - 3 (REV-01 CHANGE 6)')
         untrained = new_state(skills={})
         boarding.start(untrained, 'raiders')
         self.assertEqual((untrained['Boarding']['Side'][0]['Gun'][0], untrained['Boarding']['Side'][0]['Medic']), ((-3, 'Gun Combat'), None))
@@ -159,7 +159,7 @@ class ScreenTests(unittest.TestCase):
         s = self.s
         lines = boarding.body(s)
         self.assertEqual(lines[0], 'ROUND 1. The lock. You are in the open.')
-        self.assertEqual(lines[2:6], ['YOUR SIDE', '  Ash Marlow         Captain   [######] 11/11  Defence 11', '  Bess Cole          Marine    [######] 14/14  Defence 11',
+        self.assertEqual(lines[2:6], ['YOUR SIDE', '  Ash Marlow         Captain   [######] 10/10  Defence 11', '  Bess Cole          Marine    [######] 14/14  Defence 11',
                                       '  Emre Pike          Medic     [######] 14/14  Defence 11'])
         self.assertEqual(lines[7], 'THEM: lowlane raiders')
         self.assertTrue(all(line.endswith('raider    [######] 6/6  Defence 11') for line in lines[8:]))
@@ -169,7 +169,7 @@ class ScreenTests(unittest.TestCase):
         f['Side'][1]['Hp'], f['Side'][1]['Down'] = 0, True
         lines = boarding.body(s)
         self.assertEqual(lines[0], 'ROUND 1. The bridge. You are behind cover. There is nowhere left to fall back to.')
-        self.assertEqual(lines[3:5], ['  Ash Marlow         Captain   [######] 11/11  Defence 15', '  Bess Cole          Marine    [------] 0/14  Defence 15  DOWN'])
+        self.assertEqual(lines[3:5], ['  Ash Marlow         Captain   [######] 10/10  Defence 15', '  Bess Cole          Marine    [------] 0/14  Defence 15  DOWN'])
         f['Melee'] = True
         self.assertEqual(boarding.body(s)[0][:44], 'ROUND 1. The bridge. You are hand to hand. T')
         self.assertTrue(boarding.body(s)[3].endswith('Defence 11'), 'cover counts for nothing in melee')
@@ -259,7 +259,7 @@ class RoundTests(unittest.TestCase):
         out = do(s, 'fire')
         self.assertEqual(out, ['[ROLL] Ash Marlow, gun at Scar: d20 15 +1 Gun Combat +1 DEX = 17 vs Defence 11. HIT.', '  4 damage. Scar has 2 left.',
                                '[ROLL] Bess Cole, gun at Scar: d20 3 +2 Gun Combat +2 Marine = 7 vs Defence 11. MISS.',
-                               '[ROLL] Scar, gun at Ash Marlow: d20 18 +1 Gun Combat = 19 vs Defence 11. HIT.', '  5 damage. Ash Marlow has 6 left.',
+                               '[ROLL] Scar, gun at Ash Marlow: d20 18 +1 Gun Combat = 19 vs Defence 11. HIT.', '  5 damage. Ash Marlow has 5 left.',
                                '[ROLL] Lodge, gun at Ash Marlow: d20 2 +1 Gun Combat = 3 vs Defence 11. MISS.',
                                '[ROLL] Stroop, gun at Ash Marlow: d20 9 +1 Gun Combat = 10 vs Defence 11. MISS.'])
         self.assertEqual((s['Boarding']['Round'], script.rolls), (2, []))
@@ -280,7 +280,7 @@ class RoundTests(unittest.TestCase):
         self.assertEqual(out[0], 'Heads down. Whatever is bolted to the deck is between you and them now.')
         self.assertEqual(out[1], '[ROLL] Ash Marlow, gun at Scar: d20 10 +1 Gun Combat +1 DEX -2 from cover = 10 vs Defence 11. MISS.')
         self.assertEqual(out[2:], ['[ROLL] Scar, gun at Ash Marlow: d20 13 +1 Gun Combat = 14 vs Defence 15. MISS.',
-                                   '[ROLL] Lodge, gun at Ash Marlow: d20 14 +1 Gun Combat = 15 vs Defence 15. HIT.', '  4 damage. Ash Marlow has 7 left.'])
+                                   '[ROLL] Lodge, gun at Ash Marlow: d20 14 +1 Gun Combat = 15 vs Defence 15. HIT.', '  4 damage. Ash Marlow has 6 left.'])
         self.assertTrue(s['Boarding']['Cover'])
 
     def test_closing_to_melee_hits_harder_and_cover_stops_counting(self):
@@ -294,7 +294,7 @@ class RoundTests(unittest.TestCase):
         self.assertEqual(out[0], 'You go in. Too close for anybody to hide now.')
         self.assertEqual(out[1:3], ['[ROLL] Ash Marlow, blade at Scar: d20 20 (natural 20) -3 Melee = 17 vs Defence 12. HIT.', '  7 damage. Scar has 1 left.'])
         self.assertEqual(out[3:5], ['[ROLL] Bess Cole, blade at Scar: d20 10 +2 Melee +2 Marine = 14 vs Defence 12. HIT.', '  4 damage. Scar is DOWN.'])
-        self.assertEqual(out[5:7], ['[ROLL] Lodge, blade at Ash Marlow: d20 8 +3 Melee = 11 vs Defence 11. HIT.', '  3 damage. Ash Marlow has 8 left.'])
+        self.assertEqual(out[5:7], ['[ROLL] Lodge, blade at Ash Marlow: d20 8 +3 Melee = 11 vs Defence 11. HIT.', '  3 damage. Ash Marlow has 7 left.'])
         self.assertIn('(natural 1)', out[7])
         self.assertEqual(script.rolls, [], 'the one who is down did not roll')
         f = s['Boarding']
@@ -321,7 +321,8 @@ class RoundTests(unittest.TestCase):
         self.assertNotIn('back', cmds(s))
 
     def test_at_zero_a_person_is_down_not_dead_and_is_left_alone(self):
-        s, script = self.start(crew=(MARINE,), abilities={'END': 2})          # the captain has 5
+        s, script = self.start(crew=(MARINE,), abilities={'END': 2})          # the captain has 7 max HP
+        s['Boarding']['Side'][0]['Hp'] = 5
         script.rolls += [2, 2,                           # yours miss
                          19, 6,                          # Scar hits the captain for 6
                          19, 2,                          # Lodge and Stroop now have only the marine to go for
@@ -332,7 +333,7 @@ class RoundTests(unittest.TestCase):
         f = s['Boarding']
         self.assertEqual((f['Side'][0]['Hp'], f['Side'][0]['Down'], s['Screen']), (0, True, 'boarding'), 'the fight goes on with the captain down')
         self.assertEqual(label(s, 'fire'), 'Fire. (1 of you, 70%)')
-        self.assertTrue(boarding.body(s)[3].endswith('0/5  Defence 11  DOWN'))
+        self.assertTrue(boarding.body(s)[3].endswith('0/7  Defence 11  DOWN'))
 
     def test_the_medic_patches_instead_of_firing(self):
         s, script = self.start(crew=(MARINE, MEDIC))
@@ -353,11 +354,11 @@ class RoundTests(unittest.TestCase):
         f['Side'][1]['Hp'] = 14
         script.rolls += [15, 4, 2, 2, 2, 2, 2]
         out = do(s, 'patch')
-        self.assertEqual(out[1], '  Ash Marlow is steadier, 9 of 11.')
-        f['Side'][0]['Hp'] = 10
+        self.assertEqual(out[1], '  Ash Marlow is steadier, 9 of 10.')
+        f['Side'][0]['Hp'] = 9
         script.rolls += [15, 4, 2, 2, 2, 2, 2]
         do(s, 'patch')
-        self.assertEqual(f['Side'][0]['Hp'], 11, 'never above the top')
+        self.assertEqual(f['Side'][0]['Hp'], 10, 'never above the top')
 
 
 class EndTests(unittest.TestCase):
@@ -435,6 +436,7 @@ class EndTests(unittest.TestCase):
 
     def lose(self, **kw):
         s, script = self.start(crew=(MARINE,), abilities={'END': 2}, **kw)
+        s['Boarding']['Side'][0]['Hp'] = 5
         s['Boarding']['Side'][1]['Hp'] = 1
         script.rolls += [2, 2, 19, 6, 19, 1]             # yours miss; the captain (5) and the marine (1) go down
         return s, do(s, 'fire')

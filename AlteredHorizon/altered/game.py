@@ -34,6 +34,65 @@ BILL = 250           # 150 on the deck's loan + 100 for the capsule, each 7th ni
 TICKET = 150         # H2 s2 (AH-07 step d): a crossing on the Line, 150 creds and one night
 COPY_BILL = 10       # H2 s2: the weekly bill +10 for each copy held past the first two
 FREE_COPIES = 2
+CLEAR_COPY_COST = 120  # AH-07 (act 3): pay a splice clerk to scrub one Gate buffer of you. 0.1.8: 200 -> 120 (Clock, GM_Ruling_GEM-199 s4)
+CLEAR_COPY_HEAT = 0    # 0.1.8: the clerk's way is the quiet way; heat with the Transit Authority +1 -> 0 (Clock, GEM-199 s4)
+
+# 0.1.8 (Quill, GEM-203): the life line for a cleared copy follows the player's pronouns when the game knows them
+CLEAR_COPY_LIFE = {'she': "Scrubbed a copy of herself off the Gate's archive rail.",
+                   'he': "Scrubbed a copy of himself off the Gate's archive rail.",
+                   'they': "Scrubbed a copy of themself off the Gate's archive rail.",
+                   'default': 'Scrubbed a Gate copy off the archive rail.'}
+
+# 0.1.8 (Quill, GEM-203): WHY NOT lines for a door that shows but cannot be used
+WHY_NOT = {'clear_copy_short_creds': 'WHY NOT: the splice clerk wants {cost} creds and you hold {creds}.',
+           'clear_copy_no_copies': 'WHY NOT: no extra Gate copy sits on the archive rail to scrub.',
+           'clear_copy_wrong_district': 'WHY NOT: only a Transit Authority district keeps a splice clerk on the rail.',
+           'clear_copy_no_watch': 'WHY NOT: scrubbing a copy takes 1 watch.',
+           'gate_short_creds': 'WHY NOT: a ticket on the Line costs {ticket} creds and you hold {creds}.',
+           'gate_new_bill_unpaid': 'WHY NOT: the departures board opens once you have paid one bill here.',
+           'gate_wrong_district': "WHY NOT: the Line only leaves from the Transit Authority's Gate district.",
+           'sell_no_echo': 'WHY NOT: you hold no confirmed echo about {rival} to sell here.',
+           'air_no_echo': 'WHY NOT: you hold no confirmed echo to broadcast on the Open Channel.',
+           'room_short_creds': 'WHY NOT: a quiet bed or street medic costs {cost} creds and you hold {creds}.',
+           'room_no_watch': 'WHY NOT: this takes {watches} watch; walk the street till the night turns.'}
+
+
+def why_not(key, **kw):
+    return WHY_NOT[key].format(**kw)
+
+
+def pronoun(st):
+    """'she', 'he' or 'they' when the character sheet holds one; None when the game was never told."""
+    p = str((st.get('C') or {}).get('Pronouns') or '').lower().split('/')[0].strip()
+    return p if p in ('she', 'he', 'they') else None
+
+
+def can_clear_copy(st, d=None):
+    """AH-07 (act 3): clearing a copy opens once you hold at least one copy and stand in a Transit Authority or Lantern Syndicate
+    district at Act 3 reach (third city on, three+ copies on the rail, or tier 3+ turf)."""
+    d = d or here(st)
+    if st.get('Copies', 0) < 1:
+        return False
+    if d['Power'] not in (city_mod.GATE_HOLDER, 'the Lantern Syndicate'):
+        return False
+    return st.get('Cities', 1) >= 3 or st.get('Copies', 0) >= 3 or tier(st, d) >= 3
+
+
+def clear_copy(st, out, free=False):
+    """Scrub one Gate copy of you from the Line's archive rail."""
+    if st.get('Copies', 0) < 1:
+        return False
+    st['Copies'] -= 1
+    st['ClearedCopies'] = st.get('ClearedCopies', 0) + 1
+    if free:
+        out.append('In the Transit host\'s side data, a four-second continuity buffer with your own handle on it. You zero the sector before you jack out. Copies held: %d. Weekly bill: %d.' % (
+            st['Copies'], bill_now(st)))
+    else:
+        out.append('In a back booth behind the shutters, a splice clerk pulls one four-second buffer of you off the archive rail and burns the parity strip. Copies held: %d. Weekly bill: %d.' % (
+            st['Copies'], bill_now(st)))
+    note(st, 'Cleared a Gate copy. Copies held: %d.' % st['Copies'])
+    life(st, CLEAR_COPY_LIFE.get(pronoun(st) or 'default'))
+    return True
 
 
 def bill_now(st):
@@ -49,7 +108,7 @@ LINE_WORDS = {   # Shakespeare, AH-42: the Gate's words on its doors (H3b s1)
 FAR_ARRIVAL = (   # Shakespeare, AH-42 (scribe\\ah42-the-line-words.md): arriving in a far city, one by the city's seed
     "{city} smells of a different ocean. The signs in the Gate hall are in the right letters and the wrong order, and every screen is showing the same face you have never seen, smiling.",
     "You come up out of the Gate into {city} at the wrong hour of the night. The money is the same money. Nothing else is, quite: the street names, the brands, the way people do not look at you.",
-    "{city} is where the Line starts to feel long. Nobody here has heard of Port Meridian. The kid at the noodle stall asks if it is a real place, and means it.")
+    "{city} is where the Line starts to feel long. Nobody here has heard of {first_city}. The kid at the noodle stall asks if it is a real place, and means it.")   # 0.1.8 (Quill, GEM-203): the city you started in
 
 
 def line(st):
@@ -74,6 +133,7 @@ def cross(st, out, to=None):
     AH-41 (H3b s1): to = a held city's name, or 'new'; None is H2's old door (a held city if there is one, else the new one)."""
     away = st.setdefault('Elsewhere', {})
     here_city = st['City']
+    st.setdefault('FirstCity', here_city['Name'])
     nxt = new_city(st) if to in (None, 'new') else None
     away[here_city['Name']] = {'City': here_city, 'Heat': st['Heat'], 'Seen': st['Seen'], 'Home': st['Home']}
     if to == 'new':
@@ -83,7 +143,8 @@ def cross(st, out, to=None):
     else:
         there = next((v for k, v in away.items() if k != here_city['Name']), None)
     far = False
-    if there is None:
+    is_new_city = there is None
+    if is_new_city:
         there = {'City': nxt or new_city(st), 'Heat': {}, 'Seen': [], 'Home': None}
         st['Cities'] = st.get('Cities', 1) + 1
         far = st['Cities'] >= 3                                     # AH-44 (Shakespeare's AH-42 words): a far city, the third on
@@ -99,8 +160,13 @@ def cross(st, out, to=None):
     st['Crossings'] = st.get('Crossings', 0) + 1
     out.append('You stand on the mark for four seconds. The Gate reads you, all of you, and somewhere a copy is kept. You step off the Line into %s.' % st['City']['Name'])
     if far:
-        out.append(FAR_ARRIVAL[random.Random('far|%s' % st['City']['Seed']).randrange(len(FAR_ARRIVAL))].replace('{city}', st['City']['Name']))
+        out.append(FAR_ARRIVAL[random.Random('far|%s' % st['City']['Seed']).randrange(len(FAR_ARRIVAL))].replace('{city}', st['City']['Name'])
+                   .replace('{first_city}', st.get('FirstCity') or here_city['Name']))
     out.append(city_mod.arrive(here(st)))
+    if echoes.carriers_active_here(st):                             # AH-07: street heat stays behind, Carrier files cross the Line
+        out.append('The street faces are new. On the Carrier trunk behind %s, your file was already here.' % st['City']['Name'])
+    if is_new_city:                                                 # AH-07: sYn3rgy's echo on arriving in a new city
+        echoes.on_arrival(st, out)
     if st['Copies'] > FREE_COPIES:
         out.append('Copies held: %d. The weekly bill is %d now.' % (st['Copies'], bill_now(st)))
     note(st, 'Crossed the Line to %s. Copies held: %d.' % (st['City']['Name'], st['Copies']))
@@ -133,13 +199,19 @@ STREET = (                                # AH-08 (Shakespeare's AH-9 s1): eight
     'A cop off duty, who should not be talking to you: "{d}. {Mood}. {P}. {n}, and you did not hear it from me."')
 
 
+START_CITY = 'Port Halloran'   # 0.1.9 (Clock, GM_Ruling_GEM-204 s1): every normal run starts in Port Halloran, the canon home
+RANDOM_CITY = False            # 0.1.9: opt in to a seed-picked start city (view/play.py --random-city, or character['RandomCity'])
+
+
 def new(character, seed=None):
     seed = character['Seed'] if seed is None else seed
     rng.init(seed)
     town = city_mod.generate(seed)
-    st = {'C': character, 'City': town, 'At': 0, 'Home': 0, 'Night': 1, 'Watch': 0, 'Creds': 100, 'Heat': {}, 'Hurt': 0,
+    if not (RANDOM_CITY or character.get('RandomCity')):
+        town['Name'] = START_CITY                   # the districts, powers and Carriers are still the seed's own
+    st = {'C': character, 'City': town, 'FirstCity': town['Name'], 'At': 0, 'Home': 0, 'Night': 1, 'Watch': 0, 'Creds': 100, 'Heat': {}, 'Hurt': 0,
           'Owed': 0, 'Journal': [], 'Out': [], 'Seen': [0], 'Done': [], 'Over': None, 'Mercy': 0, 'Own': [], 'Screen': 'district',
-          'Job': None, 'Paid': 0, 'Blown': 0, 'Life': []}
+          'Job': None, 'Paid': 0, 'Blown': 0, 'Life': [], 'CarrierStanding': {}, 'TellerTrust': {}, 'EchoTeller': {}}
     horizon(st, seed)
     d = here(st)
     st['Out'] += ['You step off the night train into %s.' % town['Name'], city_mod.arrive(d), career.last_line(character),
@@ -286,8 +358,9 @@ def ways(job, beat):
     return job['Out']
 
 
-def parts(st, ability, way='', mood=''):
-    """H1 4: ability modifier + 2 trained + 2 if it is your line of work's ability; Story +2; each hurt -1; festive talk and bluff +2."""
+def parts(st, ability, way='', mood='', power=''):
+    """H1 4: ability modifier + 2 trained + 2 if it is your line of work's ability; Story +2; each hurt -1; festive talk and bluff +2;
+    AH-07: Carrier standing file bonus/flag across cities on talk/bluff/deal."""
     c = st['C']
     p = [(career.mod(c['Scores'][ability]), ability), (2, 'trained')]
     if career.EDGES[c['Edge']][1] == ability:
@@ -300,6 +373,9 @@ def parts(st, ability, way='', mood=''):
         p.append((2, 'the festival'))
     if st['Job'] and st['Job'].get('Shaken'):
         p.append((-2, 'the last beat went badly'))
+    pw = power or (st['Job']['Power'] if st.get('Job') else '')
+    if pw:
+        p.extend(echoes.carrier_parts_for(st, pw, way))
     return p
 
 
@@ -328,7 +404,7 @@ def options(st):
         return [('Start again with a new face.', 'new')]
     if st.get('Strike') and echoes.strikable(st):         # THE LAST THREE: the player picks what the restore takes (AH-07)
         names = {'RU': 'rumour', 'WI': 'witness', 'RE': 'record'}
-        return [('Let it go: %s (%s, %s)' % (echoes._say(echoes.by_id(e)), names[echoes.by_id(e)['Grade']], echoes.cache(st)[e]), 'strike:%s' % e)
+        return [('Let it go: %s (%s, %s)' % (echoes._say(echoes.by_id(e), st), names[echoes.by_id(e)['Grade']], echoes.cache(st)[e]), 'strike:%s' % e)
                 for e in echoes.strikable(st)]
     if fight.on(st):                                     # H3 3: in a fight, only the fight
         return fight.options(st)
@@ -350,7 +426,7 @@ def options(st):
     if scr == 'board':
         out = []
         for j in board(st):
-            best = [max(dice.odds(parts(st, ab, w, j['Mood']), dc_for(st, j, b)) for w, ab in ways(j, b)) for b in range(3)]
+            best = [max(dice.odds(parts(st, ab, w, j['Mood'], j['Power']), dc_for(st, j, b)) for w, ab in ways(j, b)) for b in range(3)]
             if j.get('Run'):                             # H1 10: the whole night, 4 x the tier's pay; the take is the run
                 text = '%s. Tier %d, pays %d and what the side data sells for, THE WHOLE NIGHT. Your best odds: in %d%%, out %d%%; the take is a run.%s' % (
                     j['Text'], j['Tier'], j['Pay'], best[0], best[2], netrun.long_odds(st, j['Run']))
@@ -392,17 +468,32 @@ def options(st):
         return out + [('Back to the street corner.', 'back')]
     # the district: the same four doors, always (H1 2); and, when you hold something its rival wants, a fifth (H2 s4 SELL IT)
     sell = echoes.sellable(st, d['Power'])
+    blocked = []                                         # 0.1.8: doors here you cannot use yet, each with its WHY NOT, after the four
     extra = [('SELL what you know about %s to %s: %d creds, your heat with %s %d. (1 watch; the echo is spent)' % (
         echoes.RIVALS[d['Power']], d['Power'], echoes.SELL_PER_DANGER * d['Danger'], d['Power'], echoes.SELL_HEAT), 'sell:%s' % sell[0])] if sell and left(st) >= 1 else []
+    if d['Id'] == city_mod.gate_id(st['City']) and st['Creds'] < TICKET:          # 0.1.8 (Quill, GEM-203): the Gate, out of reach
+        blocked += [('THE GATE: ' + why_not('gate_short_creds', ticket=TICKET, creds=st['Creds']), 'no')]
     if d['Id'] == city_mod.gate_id(st['City']) and st['Creds'] >= TICKET and left(st) >= 1:     # H2 s2: the Gate (AH-07 step d)
         held_note = (' (copies held: %d; past %d, the bill is +%d a week each)' % (st.get('Copies', 0), FREE_COPIES, COPY_BILL)) if st.get('Copies') else ''
         ln = line(st)
         for i, (name, c) in enumerate(ln):              # AH-41 (H3b s1): every city you hold, and the new one when it is open;
             extra += [('THE GATE: a ticket on the Line to %s%s, %d creds and the night. The Gate keeps a copy of you%s.' % (   # the first keeps
-                name, LINE_WORDS['new'] if c == 'gate:new' else LINE_WORDS['back'], TICKET, held_note), 'gate' if i == 0 else c)]   # H2's 'gate'
+                name, LINE_WORDS['new'] if c == 'gate:new' else LINE_WORDS['back'], TICKET, held_note if i == 0 else ''), 'gate' if i == 0 else c)]   # H2's 'gate'
+                                                                # 0.1.8 (GEM-201): the copies note once, on the first ticket
         if ln and not any(c == 'gate:new' for _, c in ln):  # AH-44 (AH-42's words): the one-bill gate, said on the Gate's first door
             extra[-len(ln)] = (extra[-len(ln)][0] + LINE_WORDS['notyet'] % new_city(st)['Name'], extra[-len(ln)][1])
 
+    if left(st) >= 1 and can_clear_copy(st, d) and st['Creds'] >= CLEAR_COPY_COST:   # AH-07 (act 3): clearing a Gate copy
+        next_bill = BILL + COPY_BILL * max(0, st['Copies'] - 1 - FREE_COPIES)
+        extra += [('CLEAR A COPY: pay a splice clerk %d creds to scrub one Gate buffer of you (copies %d to %d, weekly bill %d; heat with %s +1; 1 watch).' % (
+            CLEAR_COPY_COST, st['Copies'], st['Copies'] - 1, next_bill, city_mod.GATE_HOLDER), 'clear:copy')] if CLEAR_COPY_HEAT else [(
+            'CLEAR A COPY: pay a splice clerk %d creds to scrub one Gate buffer of you (copies %d to %d, weekly bill %d; no heat; 1 watch).' % (
+                CLEAR_COPY_COST, st['Copies'], st['Copies'] - 1, next_bill), 'clear:copy')]
+    elif can_clear_copy(st, d):                          # 0.1.8 (Quill, GEM-203): the clerk is here, but not for you yet
+        blocked += [('CLEAR A COPY: the splice clerk is in. ' + (why_not('clear_copy_no_watch') if left(st) < 1 else
+                   why_not('clear_copy_short_creds', cost=CLEAR_COPY_COST, creds=st['Creds'])), 'no')]
+    elif d['Power'] in (city_mod.GATE_HOLDER, 'the Lantern Syndicate') and st.get('ClearedCopies') and not st.get('Copies'):
+        blocked += [('CLEAR A COPY: ' + why_not('clear_copy_no_copies'), 'no')]
     if left(st) >= 1:                                    # H2 s4 BROADCAST IT, in a district the Open Channel runs
         extra += [('BROADCAST what you know about %s through the Open Channel: their jobs pay +25%% for %d nights; your heat with %s +%d. (1 watch; the echo is spent)' % (
             p, echoes.BROADCAST_NIGHTS, p, echoes.BROADCAST_HEAT), 'air:%s' % eid) for p, eid in sorted(echoes.broadcastable(st, d['Power']).items())]
@@ -410,7 +501,7 @@ def options(st):
 
             ('THE STREET: listen for a rumour. (1 watch)', 'street'),
             ('A ROOM: lie low, mend, sleep.', 'room'),
-            ('MOVE ON: the joined districts.', 'move')]
+            ('MOVE ON: the joined districts.', 'move')] + blocked
 
 
 def roll(st):
@@ -600,10 +691,12 @@ def command(st, cmd):
             st['StreetHeard'].append(vi)
             out.append(STREET[vi].format(d=x['Name'], mood=x['Mood'], Mood=cap(x['Mood']), p=x['Power'], P=cap(x['Power']), n=x['Danger']))
             note(st, 'Heard about %s: %s, danger %d, %s.' % (x['Name'], x['Mood'], x['Danger'], x['Power']))
+            teller = echoes.TELLERS[vi]
         else:
             best = max(st['City']['Districts'], key=lambda x: pay_for(x, tier(st, x)))
             out.append('You know every district by name now. The talk tonight is that %s pays best, if you can stand it.' % best['Name'])
-        echoes.hear(st, d['Power'], out)                 # H2 s4: a watch of bar talk gives a rumour (Gandor AH-07)
+            teller = echoes.TELLERS[r.randrange(len(echoes.TELLERS))]
+        echoes.hear(st, d['Power'], out, teller=teller)  # H2 s4: a watch of bar talk gives a rumour, remembered by its teller
         spend(st, 1, out)
     elif cmd.startswith('run:') and st['Job'] and st['Job'].get('Run') and st['Job']['Beat'] == 1:
         run_take(st, cmd, out)
@@ -640,9 +733,10 @@ def command(st, cmd):
         pay = echoes.SELL_PER_DANGER * d['Danger']
         echoes.spend(st, eid)
         st['Creds'] += pay
-        out.append('In a back room that smells of solder, someone who works for %s listens to what you know: %s They pay %d creds, and write your face down next to it.' % (d['Power'], echoes._say(e), pay))   # Shakespeare 11:27
+        out.append('In a back room that smells of solder, someone who works for %s listens to what you know: %s They pay %d creds, and write your face down next to it.' % (d['Power'], echoes._say(e, st), pay))   # Shakespeare 11:27
         was = st['Heat'].get(d['Power'], 0)
         add_heat(st, d['Power'], echoes.SELL_HEAT)
+        echoes.move_carriers_behind(st, d['Power'], 1)
         st.setdefault('Sold', []).append(eid)
         out.append(('Your heat with %s: %d to %d.' % (d['Power'], was, st['Heat'][d['Power']])) if was else
                    '%s had no quarrel with you. Now they have a reason not to start one.' % cap(d['Power']))
@@ -654,9 +748,16 @@ def command(st, cmd):
         echoes.spend(st, eid)
         st.setdefault('Broadcast', {})[e['Power']] = st['Night'] + echoes.BROADCAST_NIGHTS
         out.append('The Open Channel puts it out on every screen in the city before the hour turns: %s Work against %s pays a quarter more for %d nights. They will know who it came from.' % (
-            echoes._say(e), e['Power'], echoes.BROADCAST_NIGHTS))
+            echoes._say(e, st), e['Power'], echoes.BROADCAST_NIGHTS))
         add_heat(st, e['Power'], echoes.BROADCAST_HEAT)
+        echoes.move_carriers_behind(st, e['Power'], -1)
         note(st, 'Aired what we knew about %s on the Open Channel.' % e['Power'])
+        spend(st, 1, out)
+    elif cmd == 'clear:copy' and can_clear_copy(st, d) and st['Creds'] >= CLEAR_COPY_COST and left(st) >= 1:
+        st['Creds'] -= CLEAR_COPY_COST
+        clear_copy(st, out, free=False)
+        if CLEAR_COPY_HEAT:
+            add_heat(st, city_mod.GATE_HOLDER, CLEAR_COPY_HEAT)
         spend(st, 1, out)
     elif (cmd == 'gate' or cmd.startswith('gate:')) and d['Id'] == city_mod.gate_id(st['City']) and st['Creds'] >= TICKET and left(st) >= 1 \
             and (cmd == 'gate' or cmd in [c for _, c in line(st)]):
@@ -789,6 +890,8 @@ def run_take(st, cmd, out):
         j['Loot'] = int(s['Loot'])
         note(st, '%s, the take: the run, out with it.' % j['Text'])
         echoes.run_record(st, j['Power'], out)           # H2 s4: a record, and the grey rumours about this power confirmed or broken
+        if j['Power'] == city_mod.GATE_HOLDER and st.get('Copies', 0) >= 1:
+            clear_copy(st, out, free=True)
         life(st, 'Ran %s\'s system and came out with it.' % j['Power'])
     elif res == 'short':
         j['Misses'] += 1
