@@ -152,7 +152,9 @@ class Keeper(object):
                 self.bar.say('Welcome back: your game is where you left it.')
             except Exception as e:
                 print('websave: the old save did not load', e)
-                self.bar.say('The old save did not load; a new game instead.')
+                put(self.key + ':bad', obj)                 # GEM-542: set aside, so the next visit does not trip on it
+                clear(self.key)
+                self.bar.say('The old save did not load. A copy is kept; here is a new game.')
 
     def moved(self):
         self.dirty = True
