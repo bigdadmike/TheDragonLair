@@ -19,16 +19,35 @@ const col3 = (c) => new THREE.Color(c[0] / 255, c[1] / 255, c[2] / 255);
 const METERS = [["bankroll", "Bankroll", "#16a34a"], ["clout", "Clout", "#e0662a"], ["credentials", "Credentials", "#2563eb"], ["joy", "Joy", "#db2777"]];
 
 // ------------------------------------------------------------------ engine (Web Worker)
-const worker = new Worker(new URL("./engine-worker.js?v=" + BUILD, import.meta.url), { type: "module" });
-let ready = false, reqId = 0;
+// A saved season is a list of answers, played again from the start, so it needs the rules it was played on. The page keeps
+// the rules of every version that has been live (rules/*.zip) and carries an older season on with its own.
+const versionOf = (v) => String(v || "").replace(/-\d{9,}$/, "");
+const HERE = versionOf(BUILD);
+let worker = null, rulesNow = null, ready = false, reqId = 0, OLD_RULES = [], onReady = null;
 const pending = new Map();
-worker.onmessage = (ev) => {
-  const m = ev.data;
-  if (m.type === "progress") { $("progBar").style.width = m.pct + "%"; $("progTxt").textContent = m.text; }
-  else if (m.type === "ready") { ready = true; $("progBar").style.width = "100%"; showTitle(); }
-  else if (m.type === "fatal") { $("loading").classList.add("hidden"); $("fatal").classList.remove("hidden"); $("fatalTxt").textContent = m.text; }
-  else if (m.type === "snap") { const p = pending.get(m.id); pending.delete(m.id); if (p) p(m); }
-};
+function useRules(v) {                      // resolves true when those rules are running
+  const want = v && v !== HERE && OLD_RULES.includes(v) ? v : "";
+  if (worker && rulesNow === want && ready) return Promise.resolve(true);
+  if (worker) worker.terminate();
+  pending.clear(); rulesNow = want; ready = false;
+  worker = new Worker(new URL("./engine-worker.js?v=" + BUILD + (want ? "&rules=" + encodeURIComponent(want) : ""), import.meta.url), { type: "module" });
+  return new Promise((ok) => {
+    onReady = ok;
+    worker.onmessage = (ev) => {
+      const m = ev.data;
+      if (m.type === "progress") { $("progBar").style.width = m.pct + "%"; $("progTxt").textContent = m.text; }
+      else if (m.type === "ready") { ready = true; $("progBar").style.width = "100%"; const f = onReady; onReady = null; if (f) f(true); }
+      else if (m.type === "fatal") {
+        const f = onReady; onReady = null;
+        if (want && f) { f(false); return; }
+        $("loading").classList.add("hidden"); $("fatal").classList.remove("hidden"); $("fatalTxt").textContent = m.text;
+      }
+      else if (m.type === "snap") { const p = pending.get(m.id); pending.delete(m.id); if (p) p(m); }
+    };
+  });
+}
+useRules("").then(() => showTitle());
+fetch("rules/list.json?v=" + BUILD).then((r) => r.ok ? r.json() : []).then((l) => { OLD_RULES = l; }).catch(() => {});
 function engine(argv, answers) {
   return new Promise((res) => { const id = ++reqId; pending.set(id, res); worker.postMessage({ type: "play", id, argv, answers }); });
 }
@@ -490,8 +509,9 @@ function frame() {
 let season = null;          // {argv, answers}
 let busy = false, snap = null, lastMs = 0;
 
+const myCash = (t) => { const me = t && (t.seats || []).find((x) => x.name === t.me); return me && me.cash != null ? Math.round(me.cash) : null; };
 function saveSeason(week, done) {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ argv: season.argv, answers: season.answers, week, done: !!done, ts: Date.now(), v: BUILD })); } catch (e) {}
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ argv: season.argv, answers: season.answers, week, done: !!done, cash: myCash(snap && snap.table), ts: Date.now(), v: season.v || BUILD })); } catch (e) {}
 }
 function loadSave() { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); } catch (e) { return null; } }
 
@@ -501,9 +521,16 @@ async function advance() {
   renderAsk(true);
   const r = await engine(season.argv, season.answers);
   clearTimeout(t); $("busy").style.display = "none"; busy = false;
+  if (season && season.restored && (r.error || !r.snap)) { cannotCarryOn(); return; }
   if (r.error || !r.snap) { showError(r.error || "no answer from the rules"); return; }
   const s = r.snap;
   lastMs = r.ms;
+  if (season.restored) {
+    // it does not fit these rules, or lands somewhere else: leave the save exactly as it was
+    const k = season.kept || {}, off = (k.week != null && s.table && s.table.week !== k.week) || (k.cash != null && myCash(s.table) !== k.cash);
+    if (s.error || s.stale || off || !k.known) { cannotCarryOn(); return; }
+    season.restored = false;
+  }
   if (s.stale && s.answers_used < season.answers.length) season.answers = season.answers.slice(0, s.answers_used);
   snap = s;
   if (s.error) { addFeed(s.lines, null); showError(s.error); return; }
@@ -886,7 +913,7 @@ function showTitle() {
   const cont = $("contRow"); cont.innerHTML = "";
   if (sv && sv.answers && !sv.done) {
     const b = Object.assign(document.createElement("button"), { className: "primary", textContent: `Continue your season (week ${sv.week || 1})` });
-    b.onclick = () => start(sv.argv, sv.answers);
+    b.onclick = () => start(sv.argv, sv.answers, sv.v, { week: sv.week, cash: sv.cash });
     cont.appendChild(b);
   }
   const modes = $("modes"); modes.innerHTML = "";
@@ -917,9 +944,27 @@ function showTitle() {
     start(argv, []);
   };
 }
-function start(argv, answers) {
+// a season that will not replay is put on one side, whole, and the player is told in a window with one button
+function cannotCarryOn() {
+  try { localStorage.setItem(SAVE_KEY + ":kept", localStorage.getItem(SAVE_KEY)); } catch (e) {}
+  season = null; snap = null;
+  const box = $("ask"); box.className = "panel"; box.classList.remove("hidden", "create", "night");
+  box.innerHTML = `<div class="title">This season cannot carry on here.</div><div class="sub">It was played on an older version of the rules that this page no longer has. Nothing has been changed: your season is still kept in this browser.</div>`;
+  const row = document.createElement("div"); row.className = "opts";
+  row.appendChild(Object.assign(document.createElement("button"), { className: "primary", textContent: "Title screen", onclick: () => showTitle() }));
+  box.appendChild(row);
+}
+async function start(argv, answers, v, kept) {
+  const began = answers.length ? versionOf(v) : "", old = began && began !== HERE && OLD_RULES.includes(began);
+  if (!ready || rulesNow !== (old ? began : "")) {
+    $("titleMenu").classList.add("hidden"); $("loading").classList.remove("hidden"); $("progBar").style.width = "0%";
+    $("progTxt").textContent = old ? "Fetching the rules your season began with" : "Fetching the rules";
+    const there = await useRules(old ? began : "");
+    $("loading").classList.add("hidden");
+    if (!there) { $("cover").classList.add("hidden"); cannotCarryOn(); return; }
+  }
   if (window.GLCreate) window.GLCreate.reset();
-  season = { argv: [...argv], answers: [...answers], lastAnswerLabel: answers.length ? "(season restored)" : null };
+  season = { v: old ? v : BUILD, restored: !!answers.length, kept: { ...(kept || {}), known: old || began === HERE }, argv: [...argv], answers: [...answers], lastAnswerLabel: answers.length ? "(season restored)" : null };
   for (const k of Object.keys(pieces)) { scene.remove(pieces[k].group); delete pieces[k]; }
   $("feed").innerHTML = ""; snap = null;
   $("cover").classList.add("hidden");

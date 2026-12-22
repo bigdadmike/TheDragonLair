@@ -34,6 +34,10 @@ else
   python3 "$here/tools/make_web_art.py" "${STANDEES:-$game/art/standees}" "${LOADING:-$game/art/loading}" "$out/art/web" "${CARDS_EXTRA:-$game/art/cards_extra}" "${STORES:-$game/art/stores}"
 fi
 cp "$rules/VERSION.txt" "$out/"
+# the rules of every version that has been live, for the seasons that began on them (tools/keep_rules.sh)
+mkdir -p "$out/rules"; now="$(tr -d '[:space:]' < "$rules/VERSION.txt")"
+for z in "$here"/rules/*.zip; do [ -f "$z" ] && [ "$(basename "$z" .zip)" != "$now" ] && cp "$z" "$out/rules/"; done
+(cd "$out/rules" && python3 -c "import glob,json; print(json.dumps(sorted(f[:-4] for f in glob.glob('*.zip'))))" > list.json)
 # libraries, pinned
 tmp="$(mktemp -d)"
 (cd "$tmp" && npm pack --silent "pyodide@$PYODIDE" "three@$THREE" >/dev/null)

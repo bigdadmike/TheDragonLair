@@ -11,3 +11,6 @@
 - Not in the browser copy yet: the PC 3D front's own screens (title art, character creation art, cut-ins) and sound. The PC game is unchanged.
 
 Local test: `Grindline/web/build.sh /tmp/gl/Grindline/play && (cd /tmp/gl && python3 -m http.server)` then open http://localhost:8000/Grindline/play/
+
+## Before a new version goes live
+A season saved in the browser is replayed from its answers, so new rules would change it. Run `tools/keep_rules.sh` on the version that is live now, before it is replaced. It adds `rules/<version>.zip`, and the page carries older seasons on with the rules they began with. A season whose rules are not kept, or that lands on a different week or cash, is left untouched and the player is told.

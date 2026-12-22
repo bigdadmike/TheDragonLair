@@ -3,6 +3,7 @@
 import { loadPyodide } from "./vendor/pyodide/pyodide.mjs";
 
 const BUILD = "__BUILD__";
+const RULES = new URL(self.location.href).searchParams.get("rules") || "";      // an older season runs on the rules it began with
 let play = null;
 
 function post(msg) { self.postMessage(msg); }
@@ -17,6 +18,15 @@ async function boot() {
     });
     post({ type: "progress", text: "Unpacking Crosstown", pct: 70 });
     const base = new URL("./", import.meta.url).href;
+    if (RULES) {
+      const z = await fetch(base + "rules/" + RULES + ".zip?v=" + BUILD);
+      if (!z.ok) throw new Error("the " + RULES + " rules are not here");
+      py.unpackArchive(await z.arrayBuffer(), "zip", { extractDir: "/" });      // /game/... and /bridge.py
+      py.runPython("import sys\nsys.path.insert(0, '/')\nimport bridge");
+      play = py.pyimport("bridge").play;
+      post({ type: "ready" });
+      return;
+    }
     const list = await (await fetch(base + "game/files.json?v=" + BUILD)).json();
     py.FS.mkdirTree("/game");
     let n = 0;
