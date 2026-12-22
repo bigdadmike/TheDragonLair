@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RADFALL: the Card Game — Print-and-Play Sheet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317181c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23e0b15a'%3ER%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --card-w: 63mm;
+    --card-h: 88mm;
+    --sheet-w: 215.9mm;
+    --sheet-h: 279.4mm;
+    --ink: #1a1816;
+    --muted: #544b43;
+    --paper: #fffdf8;
+    --brass: #b08938;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: #23262c;
+    color: #f4ecdc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #181a1f;
+    border-bottom: 2px solid var(--brass);
+    padding: 12px 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+  }
+  .controls-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ctrl-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .ctrl-top h1 { margin: 0; font-size: clamp(16px, 4.5vw, 19px); letter-spacing: 0.03em; color: #f6efe2; }
+  .ctrl-sub { font-size: 12.5px; color: #d6ccba; margin-top: 2px; }
+  .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #242830;
+    border: 1px solid #40444e;
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 12.5px;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .ctrl-group label { font-weight: 600; color: #e8decb; white-space: nowrap; }
+  select, input[type="text"], input[type="number"] {
+    background: #14161a;
+    color: #f6efe2;
+    border: 1px solid #525763;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 12.5px;
+    max-width: 100%;
+    min-width: 0;
+  }
+  input[type="file"] { font-size: 12px; color: #e2d8c5; max-width: 180px; min-width: 0; }
+  button {
+    background: var(--brass);
+    color: #161412;
+    border: 1px solid #d6b25e;
+    border-radius: 7px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  button.secondary {
+    background: #2c313b;
+    color: #f4ecdc;
+    border-color: #555b68;
+    font-weight: 600;
+  }
+  button:hover { filter: brightness(1.08); }
+  button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid #e6c675;
+    outline-offset: 2px;
+  }
+  .status-bar {
+    font-size: 12.5px;
+    color: #e6d9b8;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sheets-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 10px 28px;
+  }
+  #sheets {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    min-width: min-content;
+  }
+  .sheet {
+    position: relative;
+    width: var(--sheet-w);
+    height: var(--sheet-h);
+    flex-shrink: 0;
+    background: #ffffff;
+    color: var(--ink);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .sheet-meta {
+    position: absolute;
+    top: 2.2mm;
+    left: 13.45mm;
+    right: 13.45mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    color: #555;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .grid-wrap {
+    position: relative;
+    width: calc(var(--card-w) * 3);
+    height: calc(var(--card-h) * 3);
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, var(--card-w));
+    grid-template-rows: repeat(3, var(--card-h));
+    width: 100%;
+    height: 100%;
+  }
+
+  .cut-marks { position: absolute; inset: 0; pointer-events: none; }
+  .no-cuts .cut-marks { display: none; }
+  .cm-h, .cm-v { position: absolute; background: #000; }
+  .cm-h { height: 0.25mm; width: 4.5mm; }
+  .cm-v { width: 0.25mm; height: 4.5mm; }
+
+  .pcard {
+    width: var(--card-w);
+    height: var(--card-h);
+    padding: 2.6mm;
+    border: 0.2mm dashed #b8b0a4;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+  .pcard-inner {
+    flex: 1;
+    border: 0.55mm solid #2a2420;
+    border-top: 1.6mm solid var(--fc, #444);
+    border-radius: 1.8mm;
+    padding: 1.8mm 2mm 1.6mm;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4mm;
+    background: #fffdf9;
+    overflow: hidden;
+  }
+  .pcard-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5mm;
+    border-bottom: 0.3mm solid #cfc5b4;
+    padding-bottom: 1mm;
+  }
+  .pcard-name {
+    font-size: 7.8pt;
+    font-weight: 800;
+    line-height: 1.12;
+    color: var(--ink);
+    word-break: break-word;
+  }
+  .pcard-cost {
+    flex-shrink: 0;
+    font-size: 6.6pt;
+    font-weight: 800;
+    color: var(--ink);
+    background: #ede4d2;
+    border: 0.3mm solid #4b423a;
+    border-radius: 1mm;
+    padding: 0.4mm 1.2mm;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .pcard-art {
+    height: 29mm;
+    border: 0.35mm dashed #8c8275;
+    border-radius: 1.2mm;
+    background: repeating-linear-gradient(
+      -45deg,
+      #f6f1e6,
+      #f6f1e6 2mm,
+      #efe8d8 2mm,
+      #efe8d8 4mm
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5mm;
+    color: #5c5349;
+    font-size: 6.2pt;
+    line-height: 1.25;
+  }
+  .pcard-art strong {
+    font-size: 6.8pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #3d352e;
+  }
+  .pcard-type {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 6.5pt;
+    font-weight: 700;
+    background: #efe7d8;
+    border: 0.25mm solid #bfb49f;
+    border-radius: 0.9mm;
+    padding: 0.6mm 1.4mm;
+    color: #2a241f;
+  }
+  .pcard-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1mm;
+    overflow: hidden;
+  }
+  .pcard-rules {
+    font-size: 6.8pt;
+    line-height: 1.22;
+    color: var(--ink);
+    white-space: pre-line;
+  }
+  .pcard-flavor {
+    font-size: 6.1pt;
+    line-height: 1.18;
+    font-style: italic;
+    color: var(--muted);
+    border-top: 0.2mm solid #dcd3c2;
+    padding-top: 0.9mm;
+  }
+  .pcard-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 5.8pt;
+    color: #5c5349;
+    margin-top: auto;
+    padding-top: 0.5mm;
+  }
+  .pcard-stat {
+    font-size: 8.2pt;
+    font-weight: 900;
+    color: var(--ink);
+    background: #ede4d2;
+    border: 0.45mm solid #2a2420;
+    border-radius: 1mm;
+    padding: 0.3mm 1.6mm;
+    line-height: 1.05;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 13px;
+    color: #d6ccba;
+    padding: 14px 14px 28px;
+    border-top: 1px solid #35302a;
+    background: #181a1f;
+  }
+  footer a {
+    color: #e6c675;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    margin: 0 6px;
+  }
+  footer a:hover, footer a:focus-visible {
+    color: #f6efe2;
+  }
+
+  @page { size: letter portrait; margin: 0; }
+  @media print {
+    html, body { background: #fff; overflow: visible !important; }
+    .no-print { display: none !important; }
+    .sheets-scroll { overflow: visible !important; padding: 0 !important; }
+    #sheets { padding: 0; gap: 0; display: block; }
+    .sheet { box-shadow: none; margin: 0; width: 215.9mm; height: 279.4mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="controls no-print">
+  <div class="controls-inner">
+    <div class="ctrl-top">
+      <div>
+        <h1>RADFALL: the Card Game &mdash; Print-and-Play Sheet</h1>
+        <div class="ctrl-sub">9 poker-size cards (63 &times; 88 mm) per US Letter sheet with cut marks &middot; Print at <strong>100% / Actual Size</strong> &middot; All 8 factions &amp; Stockpile</div>
+      </div>
+      <div class="ctrl-row">
+        <button id="btnPrint" type="button">Print / Save PDF</button>
+        <button id="btnSample" type="button" class="secondary">Load 9-Card 8-Faction Sample</button>
+      </div>
+    </div>
+
+    <div class="ctrl-row">
+      <div class="ctrl-group">
+        <label for="fileCore">Card file:</label>
+        <input id="fileCore" type="file" accept=".json">
+      </div>
+      <div class="ctrl-group">
+        <label for="fileOverlay">Flavor text file:</label>
+        <input id="fileOverlay" type="file" accept=".json">
+      </div>
+      <div class="ctrl-group">
+        <label for="fGroup">Faction/Group:</label>
+        <select id="fGroup"><option value="all">All</option></select>
+      </div>
+      <div class="ctrl-group">
+        <label for="fType">Type:</label>
+        <select id="fType"><option value="all">All</option></select>
+      </div>
+      <div class="ctrl-group">
+        <label for="fSearch">Search:</label>
+        <input id="fSearch" type="text" placeholder="Name, ID, keyword" size="16">
+      </div>
+      <div class="ctrl-group">
+        <label for="fMaxSheets">Max Sheets:</label>
+        <input id="fMaxSheets" type="number" min="1" max="100" value="10" style="width:58px">
+      </div>
+      <div class="ctrl-group">
+        <label><input id="chkCuts" type="checkbox" checked> Cut marks</label>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="statusMsg">Loading card data...</span>
+      <span id="countMsg"></span>
+    </div>
+  </div>
+</div>
+
+<div class="sheets-scroll">
+  <main id="sheets"></main>
+</div>
+
+<footer class="no-print">
+  &copy; 2026 Simulacrum Studios &middot;
+  <a href="../index.html">The Dragon Lair</a> &middot;
+  <a href="../index.html#legal">Legal</a>
+</footer>
+
+<script>
+(function() {
+  "use strict";
+
+  var SAMPLE_CARDS = [
+    {
+      "id": "rf_hollow_001",
+      "name": "Wenna, Keeper of the Terraces",
+      "type": "Legend",
+      "rarity": "M",
+      "group": "hollow",
+      "factions": [
+        "Weirborn"
+      ],
+      "cost": {
+        "generic": 2,
+        "pips": {
+          "Weirborn": 2
+        },
+        "x": false,
+        "mv": 4
+      },
+      "cost_text": "{2}{Water}{Water}",
+      "power": "3",
+      "toughness": "5",
+      "text": "Rooted\nWhen this enters play, Purge 3.\nAt the start of your turn, you gain 1 Life.",
+      "flavor": "\"Salt eats the squash. I forgive him. I don't forgive the Glow.\""
+    },
+    {
+      "id": "rf_road_002",
+      "name": "Ma Malcolm, Clan Mother",
+      "type": "Legend",
+      "rarity": "R",
+      "group": "road",
+      "factions": [
+        "Raiders"
+      ],
+      "cost": {
+        "generic": 3,
+        "pips": {
+          "Raiders": 1
+        },
+        "x": false,
+        "mv": 4
+      },
+      "cost_text": "{3}{Fuel}",
+      "power": "3",
+      "toughness": "4",
+      "text": "Outrider\nRigs you control need 1 less Muscle (minimum 1).\nWhen this enters play, draw 1 card.",
+      "flavor": "Forty handcarts, twelve grandchildren, one rule: nobody walks."
+    },
+    {
+      "id": "rf_spire_046",
+      "name": "Halt",
+      "type": "Tactic",
+      "rarity": "C",
+      "group": "spire",
+      "factions": [
+        "The Sealed"
+      ],
+      "cost": {
+        "generic": 0,
+        "pips": {
+          "The Sealed": 1
+        },
+        "x": false,
+        "mv": 1
+      },
+      "cost_text": "{Seal}",
+      "text": "Spend target survivor.",
+      "flavor": "\"Nobody moves till the stamp's dry.\""
+    },
+    {
+      "id": "rf_ring_001",
+      "name": "Master Hobday, Cooper of the Ring",
+      "type": "Legend",
+      "rarity": "M",
+      "group": "ring",
+      "factions": [
+        "Collectors"
+      ],
+      "cost": {
+        "generic": 2,
+        "pips": {
+          "Collectors": 2
+        },
+        "x": false,
+        "mv": 4
+      },
+      "cost_text": "{2}{Scrap}{Scrap}",
+      "power": "4",
+      "toughness": "5",
+      "text": "Your Gear costs 1 less.\nUse: Sacrifice a Gear: draw 2 cards.",
+      "flavor": "\"Thin staves are a design choice. The heat is somebody else's problem.\""
+    },
+    {
+      "id": "rf_glow_001",
+      "name": "The Bloomvine Mother",
+      "type": "Legend",
+      "rarity": "M",
+      "group": "glow",
+      "factions": [
+        "The Changed"
+      ],
+      "cost": {
+        "generic": 3,
+        "pips": {
+          "The Changed": 2
+        },
+        "x": false,
+        "mv": 5
+      },
+      "cost_text": "{3}{Rads}{Rads}",
+      "power": "4",
+      "toughness": "4",
+      "text": "Glow 2\nAt the start of your turn, put a Bloomvine Tendril survivor token with 1 strike, 1 guard and Irradiate 1 into play.\nBloomvine Tendrils you control get +1 strike.",
+      "flavor": "It grows under the cisterns. It grows toward warmth. You are warm."
+    },
+    {
+      "id": "rf_glass_001",
+      "name": "Orrin of the Mirror Lock",
+      "type": "Legend",
+      "rarity": "M",
+      "group": "glass",
+      "factions": [
+        "The Lens"
+      ],
+      "cost": {
+        "generic": 2,
+        "pips": {
+          "The Lens": 2
+        },
+        "x": false,
+        "mv": 4
+      },
+      "cost_text": "{2}{Glint}{Glint}",
+      "power": "4",
+      "toughness": "4",
+      "text": "Spotter\nWhen this enters play, make 2 Shards.\nUse: Dig 2.",
+      "flavor": "\"Hold a shard to the sun and you see the road. Hold two and you see who is on it.\""
+    },
+    {
+      "id": "rf_rust_001",
+      "name": "Bramwel, Red-Ox Foreman",
+      "type": "Legend",
+      "rarity": "M",
+      "group": "rust",
+      "factions": [
+        "The Rusted"
+      ],
+      "cost": {
+        "generic": 3,
+        "pips": {
+          "The Rusted": 2
+        },
+        "x": false,
+        "mv": 5
+      },
+      "cost_text": "{3}{Silt}{Silt}",
+      "power": "4",
+      "toughness": "5",
+      "text": "When this enters play, Jam 2 on target Gear, Rig or Outpost an opponent controls.\nWhenever this attacks, Jam 1 on target Gear, Rig or Outpost an opponent controls.",
+      "flavor": "\"Everything made of iron wants to go back to dirt. I just hurry the paperwork.\""
+    },
+    {
+      "id": "rf_choir_001",
+      "name": "Cantor Nell of the Relay",
+      "type": "Legend",
+      "rarity": "M",
+      "group": "choir",
+      "factions": [
+        "The Choir"
+      ],
+      "cost": {
+        "generic": 2,
+        "pips": {
+          "The Choir": 2
+        },
+        "x": false,
+        "mv": 4
+      },
+      "cost_text": "{2}{Signal}{Signal}",
+      "power": "2",
+      "toughness": "5",
+      "text": "You may have two Refrains waiting instead of one.\nAt the start of your turn, Dig 1.",
+      "flavor": "\"One call fades in the dust. A call that answers itself crosses the whole basin.\""
+    },
+    {
+      "id": "rf_vault_001",
+      "name": "Old-World Medkit",
+      "type": "Stockpile-Tactic",
+      "rarity": "C",
+      "group": "vault",
+      "factions": [],
+      "cost": {
+        "keys": 1,
+        "generic": 0,
+        "pips": {},
+        "x": false,
+        "mv": 1
+      },
+      "cost_text": "1 Key",
+      "text": "You gain 5 Life.\nPurge 3.",
+      "flavor": "Sealed in 2051. Still sterile. Still smells like oranges."
+    }
+  ];
+
+  var FACTION_COLOR = {
+    hollow: "#3f7a44", weirborn: "#3f7a44",
+    road: "#b84a27", raiders: "#b84a27",
+    spire: "#757065", "the sealed": "#757065",
+    ring: "#b08938", collectors: "#b08938",
+    glow: "#4e9a2a", "the changed": "#4e9a2a",
+    glass: "#2c6e71", lens: "#2c6e71", "the lens": "#2c6e71",
+    rust: "#a0522d", "the rusted": "#a0522d",
+    choir: "#c99738", "the choir": "#c99738",
+    pair: "#6b5b7b",
+    neutral: "#5b626c",
+    site: "#6d5a43",
+    vault: "#2f4d6d", stockpile: "#2f4d6d"
+  };
+
+  var GROUP_LABEL = {
+    hollow: "Weirborn",
+    road: "Raiders",
+    spire: "The Sealed",
+    ring: "Collectors",
+    glow: "The Changed",
+    glass: "The Lens",
+    lens: "The Lens",
+    rust: "The Rusted",
+    choir: "The Choir",
+    pair: "Pair",
+    neutral: "Neutral",
+    site: "Site",
+    vault: "Stockpile",
+    stockpile: "Stockpile"
+  };
+
+  var FACTION_RESOURCE = {
+    hollow: "Water", weirborn: "Water",
+    road: "Fuel", raiders: "Fuel",
+    spire: "Seal", "the sealed": "Seal",
+    ring: "Scrap", collectors: "Scrap",
+    glow: "Rads", "the changed": "Rads",
+    glass: "Glint", lens: "Glint", "the lens": "Glint",
+    rust: "Silt", "the rusted": "Silt",
+    choir: "Signal", "the choir": "Signal"
+  };
+
+  var RARITY_LABEL = {
+    B: "Basic",
+    C: "Tin (C)",
+    U: "Copper (U)",
+    R: "Silver (R)",
+    M: "Glow-Green (M)"
+  };
+
+  var state = {
+    rawCore: null,
+    rawOverlay: null,
+    mergedCards: [],
+    sourceLabel: "Built-in 9-card 8-faction sample"
+  };
+
+  function el(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function normalizeFactionName(name) {
+    var low = String(name || "").trim().toLowerCase();
+    if (low === "hollow" || low === "weirborn") return "Weirborn";
+    if (low === "road" || low === "raiders") return "Raiders";
+    if (low === "spire" || low === "sealed" || low === "the sealed") return "The Sealed";
+    if (low === "ring" || low === "collectors") return "Collectors";
+    if (low === "glow" || low === "changed" || low === "the changed") return "The Changed";
+    if (low === "glass" || low === "lens" || low === "the lens") return "The Lens";
+    if (low === "rust" || low === "rusted" || low === "the rusted") return "The Rusted";
+    if (low === "choir" || low === "the choir") return "The Choir";
+    if (low === "vault" || low === "stockpile") return "Stockpile";
+    return String(name || "");
+  }
+
+  function normalizeType(t) {
+    return String(t || "Card").replace(/^Vault-/i, "Stockpile-");
+  }
+
+  function normalizeRulesText(text) {
+    var out = String(text || "").replace(/\\n/g, "\n");
+    out = out.replace(/\bEchoes\b/g, "Refrains").replace(/\bechoes\b/g, "refrains");
+    out = out.replace(/\bEcho\b/g, "Refrain").replace(/\becho\b/g, "refrain");
+    out = out.replace(/\bExiled\b/g, "Locked away").replace(/\bexiled\b/g, "locked away");
+    out = out.replace(/\bExile\b/g, "Lock away").replace(/\bexile\b/g, "lock away");
+    out = out.replace(/\{(\d+|X)\}/g, "$1");
+    return out;
+  }
+
+  function applyOverlay(cards, overlay) {
+    var fixes = (overlay && overlay.rules_text_fixes) ? overlay.rules_text_fixes : {};
+    var flavors = (overlay && overlay.flavor_overlay) ? overlay.flavor_overlay : {};
+    var fixCount = 0;
+    var flavCount = 0;
+    var out = cards.map(function(orig) {
+      var c = Object.assign({}, orig);
+      var fix = fixes[c.id];
+      if (fix && fix.field && typeof fix.new === "string") {
+        c[fix.field] = fix.new;
+        fixCount += 1;
+      }
+      if (Object.prototype.hasOwnProperty.call(flavors, c.id) && flavors[c.id]) {
+        c.flavor = flavors[c.id];
+        flavCount += 1;
+      }
+      return c;
+    });
+    return { cards: out, fixCount: fixCount, flavCount: flavCount };
+  }
+
+  function formatCost(c) {
+    if (c.cost && typeof c.cost === "object") {
+      if (c.cost.keys) return c.cost.keys + (c.cost.keys === 1 ? " Key" : " Keys");
+      var bits = [];
+      if (c.cost.x) bits.push("X");
+      if (c.cost.generic) bits.push(String(c.cost.generic));
+      if (c.cost.pips) {
+        Object.keys(c.cost.pips).forEach(function(k) {
+          var n = c.cost.pips[k];
+          if (!n) return;
+          var res = FACTION_RESOURCE[String(k).toLowerCase()] || k;
+          bits.push(n > 1 ? (n + " " + res) : res);
+        });
+      }
+      if (bits.length) return bits.join(" + ");
+    }
+    if (c.cost_text && String(c.cost_text).trim()) {
+      var ct = String(c.cost_text).trim();
+      if (ct.indexOf("{") !== -1) {
+        var tokens = [];
+        var re = /\{([^}]+)\}/g;
+        var m;
+        var counts = {};
+        var order = [];
+        while ((m = re.exec(ct)) !== null) {
+          var tok = m[1];
+          if (/^\d+$/.test(tok) || tok === "X") {
+            tokens.push(tok);
+          } else {
+            if (!counts[tok]) { counts[tok] = 0; order.push(tok); }
+            counts[tok] += 1;
+          }
+        }
+        order.forEach(function(tok) {
+          tokens.push(counts[tok] > 1 ? (counts[tok] + " " + tok) : tok);
+        });
+        if (tokens.length) return tokens.join(" + ");
+      }
+      return ct;
+    }
+    return "";
+  }
+
+  function factionKey(c) {
+    var g = c.group ? String(c.group).toLowerCase() : "";
+    if (g === "lens" || g === "the lens") g = "glass";
+    if (g === "vault") g = "stockpile";
+    if (g === "weirborn") g = "hollow";
+    if (g === "raiders") g = "road";
+    if (g === "the sealed") g = "spire";
+    if (g === "collectors") g = "ring";
+    if (g === "the changed") g = "glow";
+    if (g === "the rusted") g = "rust";
+    if (g === "the choir") g = "choir";
+    if (g) return g;
+    if (Array.isArray(c.factions) && c.factions.length === 1) {
+      var f0 = String(c.factions[0]).toLowerCase();
+      if (f0 === "weirborn") return "hollow";
+      if (f0 === "raiders") return "road";
+      if (f0 === "the sealed") return "spire";
+      if (f0 === "collectors") return "ring";
+      if (f0 === "the changed") return "glow";
+      if (f0 === "lens" || f0 === "the lens" || f0 === "glass") return "glass";
+      if (f0 === "the rusted") return "rust";
+      if (f0 === "the choir") return "choir";
+      return f0;
+    }
+    if (Array.isArray(c.factions) && c.factions.length > 1) return "pair";
+    return "neutral";
+  }
+
+  function rebuildFilters() {
+    var groups = {};
+    var types = {};
+    state.mergedCards.forEach(function(c) {
+      groups[factionKey(c)] = true;
+      types[normalizeType(c.type)] = true;
+    });
+
+    var gSel = el("fGroup");
+    var prevG = gSel.value || "all";
+    gSel.innerHTML = '<option value="all">All (' + state.mergedCards.length + ')</option>';
+    Object.keys(groups).sort(function(a, b) {
+      var la = GROUP_LABEL[a] || a;
+      var lb = GROUP_LABEL[b] || b;
+      return la.localeCompare(lb);
+    }).forEach(function(g) {
+      var opt = document.createElement("option");
+      opt.value = g;
+      opt.textContent = GROUP_LABEL[g] || (g.charAt(0).toUpperCase() + g.slice(1));
+      gSel.appendChild(opt);
+    });
+    gSel.value = groups[prevG] ? prevG : "all";
+
+    var tSel = el("fType");
+    var prevT = tSel.value || "all";
+    tSel.innerHTML = '<option value="all">All</option>';
+    Object.keys(types).sort().forEach(function(t) {
+      var opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t;
+      tSel.appendChild(opt);
+    });
+    tSel.value = types[prevT] ? prevT : "all";
+  }
+
+  function buildCutMarksHTML() {
+    var xs = [0, 63, 126, 189];
+    var ys = [0, 88, 176, 264];
+    var marks = [];
+    xs.forEach(function(x) {
+      marks.push('<span class="cm-v" style="left:' + x + 'mm;top:-5.5mm"></span>');
+      marks.push('<span class="cm-v" style="left:' + x + 'mm;top:265mm"></span>');
+    });
+    ys.forEach(function(y) {
+      marks.push('<span class="cm-h" style="left:-5.5mm;top:' + y + 'mm"></span>');
+      marks.push('<span class="cm-h" style="left:190mm;top:' + y + 'mm"></span>');
+    });
+    return '<div class="cut-marks" aria-hidden="true">' + marks.join("") + '</div>';
+  }
+
+  function renderCardHTML(c) {
+    var fk = factionKey(c);
+    var fc = FACTION_COLOR[fk] || "#444";
+    var cost = formatCost(c);
+    var facLabel = (Array.isArray(c.factions) && c.factions.length)
+      ? c.factions.map(normalizeFactionName).join(" / ")
+      : (GROUP_LABEL[fk] || (fk.charAt(0).toUpperCase() + fk.slice(1)));
+    var rar = RARITY_LABEL[c.rarity] || (c.rarity || "");
+    var stat = "";
+    if (c.power !== undefined && c.power !== "" && c.toughness !== undefined && c.toughness !== "") {
+      stat = String(c.power) + "/" + String(c.toughness);
+    } else if (c.equip !== undefined && c.equip !== "") {
+      stat = "Equip " + c.equip;
+    } else if (c.crew !== undefined && c.crew !== "") {
+      stat = "Crew " + c.crew;
+    }
+
+    var rulesText = normalizeRulesText(c.text);
+    var flavorText = String(c.flavor || "").trim();
+
+    return (
+      '<article class="pcard">' +
+        '<div class="pcard-inner" style="--fc:' + fc + '">' +
+          '<div class="pcard-head">' +
+            '<div class="pcard-name">' + esc(c.name || c.id) + '</div>' +
+            (cost ? '<div class="pcard-cost">' + esc(cost) + '</div>' : '') +
+          '</div>' +
+          '<div class="pcard-art">' +
+            '<strong>ART</strong>' +
+            '<span>' + esc(c.id || "card") + '.png</span>' +
+          '</div>' +
+          '<div class="pcard-type">' +
+            '<span>' + esc(normalizeType(c.type)) + ' &middot; ' + esc(facLabel) + '</span>' +
+            '<span>' + esc(rar) + '</span>' +
+          '</div>' +
+          '<div class="pcard-body">' +
+            '<div class="pcard-rules">' + esc(rulesText) + '</div>' +
+            (flavorText ? '<div class="pcard-flavor">' + esc(flavorText) + '</div>' : '') +
+          '</div>' +
+          '<div class="pcard-foot">' +
+            '<span>' + esc(c.id || "") + '</span>' +
+            (stat ? '<span class="pcard-stat">' + esc(stat) + '</span>' : '') +
+          '</div>' +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  function renderSheets() {
+    var gVal = el("fGroup").value;
+    var tVal = el("fType").value;
+    var q = (el("fSearch").value || "").trim().toLowerCase();
+    var maxSheets = Math.max(1, parseInt(el("fMaxSheets").value || "10", 10) || 10);
+    var showCuts = el("chkCuts").checked;
+
+    var filtered = state.mergedCards.filter(function(c) {
+      if (gVal !== "all" && factionKey(c) !== gVal) return false;
+      if (tVal !== "all" && normalizeType(c.type) !== tVal) return false;
+      if (q) {
+        var hay = (
+          (c.id || "") + " " + (c.name || "") + " " + normalizeType(c.type) + " " +
+          normalizeRulesText(c.text) + " " + (c.flavor || "") + " " +
+          ((c.factions || []).map(normalizeFactionName).join(" "))
+        ).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    var totalSheets = Math.max(1, Math.ceil(filtered.length / 9));
+    var cappedSheets = Math.min(totalSheets, maxSheets);
+    var container = el("sheets");
+    container.className = showCuts ? "" : "no-cuts";
+
+    if (!filtered.length) {
+      container.innerHTML = '<div style="padding:40px;color:#e4dac8">No cards match the current filter.</div>';
+      el("countMsg").textContent = "0 cards shown";
+      return;
+    }
+
+    var outHTML = [];
+    for (var p = 0; p < cappedSheets; p++) {
+      var slice = filtered.slice(p * 9, p * 9 + 9);
+      outHTML.push(
+        '<section class="sheet">' +
+          '<div class="sheet-meta">' +
+            '<span>RADFALL: the Card Game &middot; Print-and-Play (63 &times; 88 mm Poker)</span>' +
+            '<span>Sheet ' + (p + 1) + ' of ' + totalSheets + '</span>' +
+          '</div>' +
+          '<div class="grid-wrap">' +
+            buildCutMarksHTML() +
+            '<div class="card-grid">' + slice.map(renderCardHTML).join("") + '</div>' +
+          '</div>' +
+        '</section>'
+      );
+    }
+    container.innerHTML = outHTML.join("");
+
+    var shownCards = Math.min(filtered.length, cappedSheets * 9);
+    var capNote = totalSheets > cappedSheets ? (" (showing first " + cappedSheets + " of " + totalSheets + " sheets; raise Max Sheets to print all)") : "";
+    el("countMsg").textContent = shownCards + " of " + filtered.length + " matching cards \u00b7 " + cappedSheets + " Letter sheet(s)" + capNote;
+  }
+
+  function refreshMerged() {
+    var baseCards = state.rawCore ? (Array.isArray(state.rawCore) ? state.rawCore : (state.rawCore.cards || [])) : SAMPLE_CARDS;
+    var res = applyOverlay(baseCards, state.rawOverlay);
+    state.mergedCards = res.cards;
+    var overlayNote = state.rawOverlay
+      ? (" + flavor text file (" + res.fixCount + " rules fixes, " + res.flavCount + " flavor lines)")
+      : "";
+    el("statusMsg").textContent = "Loaded: " + state.sourceLabel + " (" + state.mergedCards.length + " cards)" + (state.rawCore ? overlayNote : "");
+    rebuildFilters();
+    renderSheets();
+  }
+
+  function readJsonFile(inputEl, onLoaded) {
+    var f = inputEl.files && inputEl.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function() {
+      try {
+        var obj = JSON.parse(String(reader.result));
+        onLoaded(obj, f.name);
+      } catch (err) {
+        el("statusMsg").textContent = "Could not parse " + f.name + ": " + err.message;
+      }
+    };
+    reader.readAsText(f);
+  }
+
+  el("fileCore").addEventListener("change", function() {
+    readJsonFile(this, function(obj, name) {
+      state.rawCore = obj;
+      state.sourceLabel = name;
+      refreshMerged();
+    });
+  });
+
+  el("fileOverlay").addEventListener("change", function() {
+    readJsonFile(this, function(obj) {
+      state.rawOverlay = obj;
+      refreshMerged();
+    });
+  });
+
+  el("btnPrint").addEventListener("click", function() { window.print(); });
+  el("btnSample").addEventListener("click", function() {
+    state.rawCore = null;
+    state.rawOverlay = null;
+    state.sourceLabel = "Built-in 9-card 8-faction sample";
+    refreshMerged();
+  });
+
+  ["fGroup", "fType", "fMaxSheets", "chkCuts"].forEach(function(id) {
+    el(id).addEventListener("change", renderSheets);
+  });
+  el("fSearch").addEventListener("input", renderSheets);
+
+  function tryAutoFetch() {
+    if (typeof window.fetch !== "function" || location.protocol === "file:") {
+      refreshMerged();
+      el("statusMsg").textContent = "Offline mode: showing built-in 9-card 8-faction sample. Pick a card file above to print the full set.";
+      return;
+    }
+    fetch("cards.json")
+      .then(function(r) {
+        if (!r.ok) throw new Error("not found");
+        return r.json();
+      })
+      .then(function(obj) {
+        state.rawCore = obj;
+        state.sourceLabel = "cards.json";
+        refreshMerged();
+      })
+      .catch(function() {
+        refreshMerged();
+        el("statusMsg").textContent = "Showing built-in 9-card 8-faction sample (no adjacent cards.json found). Pick a card file above to print the full set.";
+      });
+  }
+
+  tryAutoFetch();
+})();
+</script>
+</body>
+</html>

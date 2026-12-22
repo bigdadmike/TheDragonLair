@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RADFALL: the Card Game — How to Play</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317181c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23e0b15a'%3ER%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #17181c;
+    --paper: #f4ecdc;
+    --paper-deep: #e8dcc4;
+    --ink: #221d1a;
+    --muted: #52473e;
+    --rust: #b84a27;
+    --teal: #1f5c5f;
+    --brass: #b08938;
+    --border: #3a322c;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 14px 48px;
+  }
+  header.hero {
+    background: linear-gradient(160deg, #25272d 0%, #1d2629 100%);
+    color: #f6efe2;
+    border: 2px solid var(--brass);
+    border-radius: var(--radius);
+    padding: 20px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #e6c675;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 6vw, 32px);
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    color: #f6efe2;
+  }
+  .lead {
+    margin: 0 0 14px;
+    font-size: 15px;
+    color: #e8decb;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    display: inline-block;
+    background: #14171c;
+    border: 1px solid rgba(217,184,108,0.55);
+    color: #f6efe2;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  nav.toc a {
+    flex: 1 1 auto;
+    text-align: center;
+    text-decoration: none;
+    background: #24262c;
+    color: #f4ecdc;
+    border: 1px solid #45403b;
+    border-radius: 8px;
+    padding: 9px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  nav.toc a:hover, nav.toc a:focus-visible {
+    border-color: var(--brass);
+    background: #2f333b;
+    outline: 2px solid #e6c675;
+    outline-offset: 2px;
+  }
+  section.card {
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 16px 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--ink);
+    border-bottom: 2px solid var(--brass);
+    padding-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  p { margin: 0 0 10px; font-size: 15px; color: var(--ink); }
+  p:last-child { margin-bottom: 0; }
+  ol.steps { margin: 0; padding-left: 20px; }
+  ol.steps li { margin-bottom: 7px; font-size: 14.5px; color: var(--ink); }
+  ol.steps li:last-child { margin-bottom: 0; }
+  .note {
+    margin-top: 10px;
+    background: var(--paper-deep);
+    border: 1px solid #c6b89e;
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .note strong { color: var(--ink); }
+  .grid-types { display: grid; grid-template-columns: 1fr; gap: 7px; }
+  @media (min-width: 560px) { .grid-types { grid-template-columns: 1fr 1fr; } }
+  .titem {
+    background: #faf5ea;
+    color: var(--ink);
+    border: 1px solid #cfc2aa;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+  .titem .tname { font-weight: 800; color: var(--ink); }
+  .titem .ttag {
+    float: right;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--teal);
+    letter-spacing: 0.04em;
+  }
+  .win-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: 1fr; gap: 7px; }
+  @media (min-width: 560px) { .win-list { grid-template-columns: 1fr 1fr; } }
+  .win-list li {
+    background: #faf5ea;
+    color: var(--ink);
+    border: 1px solid #cfc2aa;
+    border-left: 4px solid var(--rust);
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  .citadel-win {
+    background: #23282e;
+    color: #f6efe2;
+    border: 2px solid var(--brass);
+    border-radius: 8px;
+    padding: 12px 13px;
+    font-size: 14px;
+  }
+  .citadel-win strong.title { display: block; color: #e6c675; font-size: 15px; margin-bottom: 5px; letter-spacing: 0.03em; }
+  .citadel-win p { color: #f6efe2; }
+  .citadel-win ul { margin: 6px 0 0; padding-left: 18px; }
+  .citadel-win li { margin-bottom: 3px; color: #f6efe2; }
+  .factions { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .factions li {
+    background: #faf5ea;
+    color: var(--ink);
+    border: 1px solid #cfc2aa;
+    border-left: 6px solid var(--fc, var(--brass));
+    border-radius: 7px;
+    padding: 8px 11px;
+    font-size: 14px;
+  }
+  .factions .fname { font-weight: 800; color: var(--ink); }
+  .factions .fres { font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+  .quickref { display: grid; grid-template-columns: 1fr; gap: 8px; font-size: 13.5px; }
+  @media (min-width: 560px) { .quickref { grid-template-columns: 1fr 1fr; } }
+  .quickref div { background: var(--paper-deep); color: var(--ink); border-radius: 6px; padding: 8px 10px; }
+  .quickref strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 2px; }
+  code { background: rgba(0,0,0,0.08); color: var(--ink); padding: 1px 4px; border-radius: 4px; font-size: 0.9em; }
+  footer {
+    text-align: center;
+    font-size: 13px;
+    color: #d6ccba;
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #35302a;
+  }
+  footer a {
+    color: #e6c675;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    margin: 0 6px;
+  }
+  footer a:hover, footer a:focus-visible {
+    color: #f6efe2;
+    outline: 2px solid #e6c675;
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Simulacrum Studios &middot; 3-Minute Rules Guide</div>
+    <h1>RADFALL: the Card Game</h1>
+    <p class="lead">You are a Chief. Your <strong>Citadel</strong> is ten cards you always have. Your deck is fifty more. Bring the other Citadel down, or make yours stand.</p>
+    <div class="pill-row">
+      <span class="pill">60-Card Deck (10 Citadel + 50 Main)</span>
+      <span class="pill">30 Life &middot; 0 Rads</span>
+      <span class="pill">Keys: 3 + 1d6</span>
+      <span class="pill">8 Factions &middot; Stockpile</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Jump to section">
+    <a href="#setup">Setup</a>
+    <a href="#turn">The Turn</a>
+    <a href="#types">Card Types</a>
+    <a href="#win">How You Win</a>
+    <a href="#factions">8 Factions</a>
+    <a href="#table">On the Table</a>
+  </nav>
+
+  <section class="card" id="setup">
+    <h2>1. Before You Start</h2>
+    <p>Start at <strong>30 Life</strong>, <strong>0 Rads</strong>, and <strong>3 + 1d6 Keys</strong>. Your <strong>Citadel</strong> sits beside the table: Chief, Lieutenant, Warden, two Relics, a Kit, a Rig, two Banners, and an Icon. You can cast them at any time you could cast a card from your hand.</p>
+    <p>Your <strong>Ground</strong> is two Sites, the Gate and the Well, waiting with your Citadel. Your <strong>Stockpile</strong> is five Old-World cards that cost Keys; the Stockpile opens on <strong>turn 5</strong>, and only while your Chief is in play. Shuffle your 50-card main deck and draw seven. The <strong>highest d20</strong> goes first and skips the first draw; whoever goes second may play <strong>two Sites on their third turn</strong>.</p>
+  </section>
+
+  <section class="card" id="turn">
+    <h2>2. Your Turn</h2>
+    <ol class="steps">
+      <li><strong>Ready:</strong> Ready everything you spent last turn. Survivors working a Rig step down.</li>
+      <li><strong>Draw:</strong> Resolve start-of-turn effects, check <em>The Citadel Stands</em>, and draw a card.</li>
+      <li><strong>Main:</strong> Play <strong>one Site</strong> (from your hand or your Ground). Sites pay for cards: a cost like <code>2 + Water</code> is one Water and two of anything. Cast survivors, Gear, Rigs, Outposts, Tactics, Plans, Citadel cards, or Stockpile cards.</li>
+      <li><strong>Fight:</strong> Send any ready survivors at the other player. Survivors that arrived this turn are <strong>Road-weary</strong> and stay home (unless they have <strong>Outrider</strong>). The defender may block each attacker with one ready survivor. Blocked survivors hit each other; unblocked ones hit the player.</li>
+      <li><strong>Main &amp; End:</strong> Cast more cards (no second Site), damage wears off, and discard down to seven.</li>
+    </ol>
+    <div class="note">
+      <strong>Three things that are different here:</strong> Your <strong>Chief</strong> returns to the Citadel if killed, costing 2 more each recast. <strong>Relics</strong> are free once, need a bearer (your Chief, Lieutenant, or Warden must be in play), and are locked away for good if they ever leave play. <strong>Rads</strong> come from cards and combat; ten Rads and you are out.
+    </div>
+  </section>
+
+  <section class="card" id="types">
+    <h2>3. The Card Types</h2>
+    <div class="grid-types">
+      <div class="titem"><span class="ttag">Stays</span><span class="tname">Site</span><br>Produces 1 resource per turn. Play one each turn (from your hand or your Ground).</div>
+      <div class="titem"><span class="ttag">Stays</span><span class="tname">Survivor / Legend</span><br>People, beasts, and machines with Strike / Guard. Legends are unique (1 per player).</div>
+      <div class="titem"><span class="ttag">Stays</span><span class="tname">Gear</span><br>Equipment attached to a Survivor by paying its Equip cost.</div>
+      <div class="titem"><span class="ttag">Stays</span><span class="tname">Rig</span><br>A vehicle that becomes a Survivor until end of turn when the Survivors you spend on it have total Strike of at least its Muscle.</div>
+      <div class="titem"><span class="ttag">Stays</span><span class="tname">Outpost</span><br>A lasting structure: walls, clinics, toll houses, signal towers.</div>
+      <div class="titem"><span class="ttag">One-Shot</span><span class="tname">Tactic</span><br>Play any time you have priority, even on an opponent's turn to answer a play.</div>
+      <div class="titem"><span class="ttag">One-Shot</span><span class="tname">Plan</span><br>Play only during your own Main step when nothing is waiting to resolve.</div>
+      <div class="titem"><span class="ttag">Citadel</span><span class="tname">Relic &amp; Icon</span><br>Relics are free-once heirloom Gear (locked away if removed); your Icon is your mythic champion.</div>
+      <div class="titem"><span class="ttag">Stockpile</span><span class="tname">Stockpile Card</span><br>Old-World tech opened once per game with Keys (1&ndash;4) from turn 5 on, while your Chief stands.</div>
+    </div>
+  </section>
+
+  <section class="card" id="win">
+    <h2>4. How It Ends</h2>
+    <p>You win when every opponent has lost. A player loses immediately when any of these four conditions hits:</p>
+    <ul class="win-list">
+      <li><strong>0 Life:</strong> Last One Standing (everyone starts at 30).</li>
+      <li><strong>15 Chief Fight Damage:</strong> One enemy Chief has dealt them 15 damage in fights.</li>
+      <li><strong>10 Rads:</strong> Glow Out (Weirborn can Purge Rads).</li>
+      <li><strong>Empty Deck:</strong> They must draw from an empty deck.</li>
+    </ul>
+    <div class="citadel-win">
+      <strong class="title">The Slow, Proud Win: The Citadel Stands</strong>
+      At the start of your turn, your Citadel is <strong>Standing</strong> if all of these are true:
+      <ul>
+        <li>Your <strong>Chief, Lieutenant, and Warden</strong> are in play.</li>
+        <li>Your Chief has dealt <strong>at least 3 combat damage</strong> this game.</li>
+        <li>Your <strong>Icon</strong> is in play and <strong>both Relics</strong> are in play.</li>
+        <li>Your <strong>Gate and Well</strong> are played.</li>
+        <li>You have <strong>20 Life or more</strong> and <strong>fewer than 5 Rads</strong>.</li>
+      </ul>
+      <p style="margin:8px 0 0">If it is <strong>still Standing at the start of your next turn</strong>, you win. The other player gets one turn to knock something down.</p>
+    </div>
+  </section>
+
+  <section class="card" id="factions">
+    <h2>5. The Eight Factions</h2>
+    <ul class="factions">
+      <li style="--fc:#3f7a44"><span class="fname">Weirborn</span><span class="fres">Water &middot; Moss Green</span> &mdash; Grow, heal, purge Rads, walls.</li>
+      <li style="--fc:#b84a27"><span class="fname">Raiders</span><span class="fres">Fuel &middot; Rust Red</span> &mdash; Fast survivors, Rigs, raids.</li>
+      <li style="--fc:#757065"><span class="fname">The Sealed</span><span class="fres">Seal &middot; Bone White</span> &mdash; Defenders, tolls, quarantine.</li>
+      <li style="--fc:#b08938"><span class="fname">Collectors</span><span class="fres">Scrap &middot; Tarnished Brass</span> &mdash; Debt, theft, recycled Gear.</li>
+      <li style="--fc:#4e9a2a"><span class="fname">The Changed</span><span class="fres">Rads &middot; Acid Green</span> &mdash; Mutation, Rads as a weapon.</li>
+      <li style="--fc:#2c6e71"><span class="fname">The Lens</span><span class="fres">Glint &middot; Slate Teal</span> &mdash; Makes Shard tokens. Break one to look ahead, or break several to cast a <em>Shardcast</em> card for nothing.</li>
+      <li style="--fc:#a0522d"><span class="fname">The Rusted</span><span class="fres">Silt &middot; Burnt Sienna</span> &mdash; <em>Jam</em> puts Rust on Gear, Rigs, and Outposts. Each Rust costs you 1 more to use it; two on a Gear, or three on a Rig or Outpost, and it is <em>Seized</em>. <em>Scrub</em> one off for 1.</li>
+      <li style="--fc:#c99738"><span class="fname">The Choir</span><span class="fres">Signal &middot; Pale Amber</span> &mdash; <em>Refrain</em>. The effect happens again at the start of your next turn.</li>
+    </ul>
+    <div class="note">
+      <strong>Rarity Tags:</strong> Tin (Common), Copper (Uncommon), Silver (Rare), Glow-Green (Mythic).
+    </div>
+  </section>
+
+  <section class="card" id="table">
+    <h2>6. On the Table</h2>
+    <div class="quickref">
+      <div><strong>Window</strong>Click a glowing card, or a line on the right. Hover a card to read it. Press <code>F1</code> for the short version of this page.</div>
+      <div><strong>Text Table</strong>Type the number. <code>e</code> ends the turn or says no. <code>f</code> starts the Fight. <code>h</code> reads your hand. <code>c 3</code> reads the card on line 3.</div>
+    </div>
+    <div class="note">
+      <strong>Red Card Lines:</strong> A line shown in red on a card is one the table does not carry out yet. The rest of the card works.
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Simulacrum Studios &middot;
+    <a href="../index.html">The Dragon Lair</a> &middot;
+    <a href="../index.html#legal">Legal</a>
+  </footer>
+</div>
+</body>
+</html>
