@@ -52,37 +52,46 @@ def clear(key):
             pass
 
 
-def download(key, filename):
-    """The slot as a file the player keeps (it is already in localStorage: the page reads it from there)."""
+def download(key, filename, obj=None):
+    """The save as a file the player keeps. It is made from the save itself, not from the browser's storage, so it is good
+    even when the browser refuses to store anything."""
     if WIN is None:
-        return
+        return False
+    text = json.dumps(obj if obj is not None else get(key))
     WIN.eval("""(function(){
-      var t = localStorage.getItem(%s) || '';
+      var t = %s;
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([t], {type: 'application/json'}));
       a.download = %s;
       document.body.appendChild(a); a.click();
       setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    })()""" % (json.dumps(PREFIX + key), json.dumps(filename)))
+    })()""" % (json.dumps(text), json.dumps(filename)))
+    return True
 
 
 def pick(key):
-    """Opens the file chooser; the chosen file lands in the slot '<key>:picked' for picked() to collect."""
+    """Opens the file chooser; the chosen file's text waits on the page for picked() to collect."""
     if WIN is None:
         return
     WIN.eval("""(function(){
+      window.__picked = null;
       var i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
       i.onchange = function(){ var f = i.files[0]; if (!f) return; var r = new FileReader();
-        r.onload = function(){ localStorage.setItem(%s, r.result); }; r.readAsText(f); };
+        r.onload = function(){ window.__picked = String(r.result); }; r.readAsText(f); };
       i.click();
-    })()""" % json.dumps(PREFIX + key + ':picked'))
+    })()""")
 
 
 def picked(key):
-    obj = get(key + ':picked')
-    if obj is not None:
-        clear(key + ':picked')
-    return obj
+    """The chosen file's text once it is there (it may be empty, cut short, or no save at all); None while there is none."""
+    try:
+        t = WIN.__picked
+    except Exception:
+        return None
+    if t is None or str(t) in ('null', 'undefined'):
+        return None
+    WIN.eval('window.__picked = null')
+    return str(t)
 
 
 def reload_page():
@@ -142,7 +151,16 @@ class Keeper(object):
     snapshot() -> a JSON-able dict, or None when there is nothing worth keeping yet; restore(obj) puts it back."""
     def __init__(self, key, filename, snapshot, restore, bar):
         self.key, self.filename, self.snapshot, self.restore, self.bar = key, filename, snapshot, restore, bar
-        self.dirty, self.wait, self.waiting_pick = False, 0, 0
+        self.dirty, self.wait, self.waiting_pick, self.refused = False, 0, 0, False
+
+    def store(self, obj):
+        """Puts the game in the slot. When the browser will not keep it, the page says so, and says what to do."""
+        if WIN is None or put(self.key, obj):
+            self.refused = False
+            return True
+        self.refused = True
+        self.bar.say('This browser is NOT keeping your game. Use Save file to keep it.', 600)
+        return False
 
     def start(self):
         obj = get(self.key)
@@ -152,7 +170,14 @@ class Keeper(object):
                 self.bar.say('Welcome back: your game is where you left it.')
             except Exception as e:
                 print('websave: the old save did not load', e)
-                self.bar.say('The old save did not load; a new game instead.')
+                put(self.key + ':bad', obj)                 # set aside, so the next visit does not trip on it
+                clear(self.key)
+                self.bar.say('The old save could not be read. A copy is kept; here is a new game.', 300)
+        elif WIN is not None and not put(self.key + ':test', 1):
+            self.refused = True
+            self.bar.say('This browser is NOT keeping your game. Use Save file to keep it.', 600)
+        else:
+            clear(self.key + ':test')
 
     def moved(self):
         self.dirty = True
@@ -164,7 +189,7 @@ class Keeper(object):
             if obj is not None:
                 self.waiting_pick = 0
                 try:
-                    self.restore(obj)
+                    self.restore(json.loads(obj))           # restore() leaves the running game alone when it refuses
                     self.moved()
                     self.bar.say('Loaded.')
                 except Exception as e:
@@ -182,7 +207,7 @@ class Keeper(object):
                 print('websave: snapshot failed', e)
                 obj = None
             if obj is not None:
-                put(self.key, obj)
+                self.store(obj)
 
     def click(self, pos):
         """True when the bar took the click."""
@@ -216,9 +241,9 @@ class Keeper(object):
             if obj is None:
                 self.bar.say('Nothing to save yet: start a game first.')
             else:
-                put(self.key, obj)
-                download(self.key, self.filename)
-                self.bar.say('Saved to a file in your downloads.')
+                kept = put(self.key, obj)
+                download(self.key, self.filename, obj)
+                self.bar.say('Saved to a file in your downloads.' + ('' if kept or WIN is None else ' (This browser is not keeping the game itself.)'), 300)
         elif act == 'load':
             pick(self.key)
             self.waiting_pick = 30 * 120             # two minutes to choose the file
