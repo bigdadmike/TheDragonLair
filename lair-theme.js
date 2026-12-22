@@ -10,8 +10,7 @@
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   var on = saved ? (saved === "on") : inSeason;
 
-  var header = d.querySelector("header");
-  if (!header) return;
+  var header = d.querySelector("header.lair-head");   // the shop front has one; reader pages do not
   // Date switch (GEM-377): outside Dec 1 - Jan 6 nothing below runs, whatever a visitor saved earlier.
   if (!inSeason) { b.classList.remove("holiday"); return; }
 
@@ -29,7 +28,7 @@
   g.className = "hol hol-garland";
   g.setAttribute("aria-hidden", "true");
   g.style.backgroundImage = "url(" + ART + "hol_garland.png)";
-  header.insertBefore(g, header.firstChild);
+  if (header) header.insertBefore(g, header.firstChild);
 
   var crest = d.querySelector(".lair-crest-wrap");
   if (crest) pic("hol_wreath.png", "hol-wreath", 400, 400, crest, crest.firstChild);
@@ -37,19 +36,19 @@
   var greet = d.createElement("div");
   greet.className = "hol hol-greet";
   greet.textContent = "Happy holidays from the Lair";
-  header.appendChild(greet);
+  if (header) header.appendChild(greet);
 
   var btn = d.createElement("button");
   btn.type = "button";
   btn.className = "hol-toggle";
-  header.appendChild(btn);
+  var foot = d.querySelector("footer");
+  (header || foot || b).appendChild(btn);
 
   // Holly on the vellum scroll (Welcome tab, article and story pages)
   var wl = d.querySelector(".wl, .page");
   if (wl) pic("hol_holly.png", "hol-holly", 240, 180, wl);
 
   // Stockings above the footer; the tree stands in the right margin on wide screens only
-  var foot = d.querySelector("footer");
   if (foot) pic("hol_stocking_row.png", "hol-stockings", 1000, 250, foot, foot.firstChild);
   pic("hol_tree.png", "hol-tree", 360, 540, b);
 

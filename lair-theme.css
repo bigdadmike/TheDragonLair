@@ -1122,3 +1122,16 @@ img.hol-tree { display: none !important; }
   body.holiday .lair-crest-wrap { margin: 20px auto 22px; }
   .wl-seal { width: 62px; height: 62px; }
 }
+
+/* Read shelf: a small plaque for each world above its row of books */
+.shelf-world {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 13.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  margin: 18px 0 6px;
+  padding-left: 12px;
+  border-left: 4px solid var(--c, var(--gold));
+}
+.shelf-world + .shelf { margin-top: 0; }
