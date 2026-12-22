@@ -1,22 +1,4 @@
-# webwrap.py - the one browser wrapper for every Dragon Lair pygame game (WEB-00, Doc 12-09).
-# The PC game is the master. A game's web/main.py only says how to make its view and how to save it:
-#
-#     import webwrap
-#     from phoenix import game
-#     import play
-#     webwrap.run('Children of the Rift', 'phoenix', 'ChildrenOfTheRift-save.json', (play.W, play.H),
-#                 make=lambda screen: play.View(screen, game.new_game()),
-#                 handle=lambda v, ev: play.handle(v, ev),
-#                 tick=lambda v, dt: v.tick(dt), draw=lambda v: v.draw(),
-#                 snapshot=lambda v: {'St': v.st}, restore=lambda v, obj: v.st.update(obj['St']),
-#                 keys=(('Type', 0), ('Log', pygame.K_l)))
-#
-# What it does for every game, so no game does it by hand again:
-#   - the async loop pygbag needs (yields to the browser each frame);
-#   - the mouse read from the page, in the canvas's own pixels (a scaled canvas sent clicks to the wrong place);
-#   - typing: a browser letter comes as TEXTINPUT, Shift is read from the page, each key lands once;
-#   - saves in the browser after every move, and the Menu / Save file / Load file / New game bar (websave.py);
-#   - Esc never ends the page (AH-06): only the PC window quits.
+# webwrap.py - shared browser wrapper for Dragon Lair pygame games (WEB-00 + P0_GEM-530).
 import asyncio
 import pygame
 import websave
@@ -25,18 +7,18 @@ try:
     import platform
     WIN = platform.window
     WIN.eval("""(function(){
-      function hook(){
-        const c = document.querySelector('canvas');
-        if (!c) { setTimeout(hook, 200); return; }
-        function h(e){ const r = c.getBoundingClientRect();
-          window.__nlm = [Math.round((e.clientX - r.left) * c.width / r.width), Math.round((e.clientY - r.top) * c.height / r.height)]; }
-        ['mousedown','mousemove','mouseup'].forEach(function(t){ c.addEventListener(t, h, true); });
-      }
-      hook();
-      window.__shift = false;
-      ['keydown','keyup'].forEach(function(t){ window.addEventListener(t, function(e){ window.__shift = !!e.shiftKey; }, true); });
+        function hook(){
+            const c = document.querySelector('canvas');
+            if (!c) { setTimeout(hook, 200); return; }
+            function h(e){ const r = c.getBoundingClientRect();
+                window.__nlm = [Math.round((e.clientX - r.left) * c.width / r.width), Math.round((e.clientY - r.top) * c.height / r.height)]; }
+            ['mousedown','mousemove','mouseup'].forEach(function(t){ c.addEventListener(t, h, true); });
+        }
+        hook();
+        window.__shift = false;
+        ['keydown','keyup'].forEach(function(t){ window.addEventListener(t, function(e){ window.__shift = !!e.shiftKey; }, true); });
     })()""")
-except Exception as e:                                   # not in a browser (a test): the game's own mouse
+except Exception:
     WIN = None
 
 _get_pos = pygame.mouse.get_pos
@@ -62,7 +44,6 @@ pygame.mouse.get_pos = lambda: page_pos() or _get_pos()
 
 
 def fix(ev):
-    """One event as the PC game expects it: the page's mouse position, one KEYDOWN per typed key, Shift honoured."""
     if WIN is not None and ev.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP, pygame.MOUSEMOTION):
         p = page_pos()
         if p:
@@ -95,14 +76,14 @@ def fix(ev):
     return ev
 
 
-def setup(title, key, filename, size, make, snapshot, restore, keys=(), bar_y=6):
-    """Make the screen, the view, the bar and the keeper; restore a saved game. Returns (screen, view, keeper)."""
+def setup(title, key, filename, size, make, snapshot, restore, keys=(), bar_y=6, needs_enter=None):
     pygame.init()
     pygame.display.set_caption(title)
     screen = pygame.display.set_mode(size)
     v = make(screen)
     bar = websave.Bar(pygame, size[0], keys=keys, y=bar_y)
-    keeper = websave.Keeper(key, filename, lambda: snapshot(v), lambda obj: restore(v, obj), bar)
+    ne_cb = (lambda: bool(needs_enter(v))) if callable(needs_enter) else None
+    keeper = websave.Keeper(key, filename, lambda: snapshot(v), lambda obj: restore(v, obj), bar, needs_enter=ne_cb)
     keeper.start()
     _flip = pygame.display.flip
 
@@ -120,10 +101,10 @@ async def loop(v, keeper, handle, tick=None, draw=None, fps=30):
         for ev in pygame.event.get():
             ev = fix(ev)
             if ev.type == pygame.QUIT:
-                continue                                   # a page cannot quit
+                continue
             if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and keeper.click(ev.pos):
                 continue
-            handle(v, ev)                                  # Esc's False ends the PC window, never the page (AH-06)
+            handle(v, ev)
             if ev.type in (pygame.MOUSEBUTTONDOWN, pygame.KEYDOWN):
                 keeper.moved()
         if tick:
@@ -135,6 +116,6 @@ async def loop(v, keeper, handle, tick=None, draw=None, fps=30):
         await asyncio.sleep(0)
 
 
-def run(title, key, filename, size, make, handle, snapshot, restore, tick=None, draw=None, keys=(), fps=30, bar_y=6):
-    screen, v, keeper = setup(title, key, filename, size, make, snapshot, restore, keys, bar_y)
+def run(title, key, filename, size, make, handle, snapshot, restore, tick=None, draw=None, keys=(), fps=30, bar_y=6, needs_enter=None):
+    screen, v, keeper = setup(title, key, filename, size, make, snapshot, restore, keys, bar_y, needs_enter=needs_enter)
     asyncio.run(loop(v, keeper, handle, tick, draw, fps))
