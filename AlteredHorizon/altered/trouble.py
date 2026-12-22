@@ -4,7 +4,7 @@ Heat was the only way trouble found a runner, so care switched the game's danger
 0 fights a week and 0 restores in 28 nights). Now: each watch spent OUT (not a whole-night sleep), one roll, chance
 P x the district's danger, that trouble finds you. The kind is one of those the district's danger allows, at random:
 a mugger crew from danger 1, a corp sweep that is not about you from 2, a rival runner from 3. It is a FIGHT
-(fight.start, taken_by_power=False): lost, they leave you in the gutter for the clinic: a restore, not the cell.
+(fight.start): lost, they leave you in the gutter for the clinic: a restore.
 Its own seeded stream ('trouble|city seed|night|watch'), so the game's dice stream is unchanged."""
 import random
 
@@ -28,7 +28,7 @@ WORDS = {
         'Lost': 'The last thing you hear is somebody counting your creds out loud and being disappointed.'},     # AH-26: every Lost line stops before the clinic; restore() wakes you
     'A corp sweep that is not about you': {
         'Open': ['Drones drop to roof height all along the block. A voice from everywhere says {district} is now a secured area, and you are standing in it.',
-                 '{Power} is sweeping {district} for somebody. It is not you. The men in the grey armour do not care about the difference.',
+                 'This is a sweep by {power}, and {district} is all inside it. It is not about you. The men in the grey armour do not care about the difference.',
                  'The street lights go to white, the doors lock themselves, and a line of riot shields comes round the corner at a walk.'],
         'Won': 'You are through the line and out the far side before it closes. Somewhere behind you, the somebody they wanted is not so lucky.',
         'Off': 'You go down a service stair the sweep forgot. It forgot it for a reason; you come out smelling of it.',
@@ -88,7 +88,7 @@ def check(st, d, tier, out):
     n = fight.threat_for(tier)                                   # one man on the mat for each threat, so the words count them the same (Dexter)
     if n != 3 and opener.startswith('Three grown men'):
         opener = opener.replace('Three', {2: 'Two', 4: 'Four', 5: 'Five'}.get(n, 'A few'), 1).replace('The middle one', 'The one in front')
-    out += fight.start(st, d['Power'], tier, opener or ('%s finds you on the street.' % who), taken_by_power=False)   # AH-26: the opener alone
+    out += fight.start(st, d['Power'], tier, opener or ('%s finds you on the street.' % who))   # AH-26: the opener alone
     st['Fight']['Trouble'] = t
     return True
 

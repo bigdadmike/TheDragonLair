@@ -89,12 +89,11 @@ class TheButtons(unittest.TestCase):
         self.assertNotIn('hits you', next(t for t, c in netrun.options(st) if c == 'run:move:' + nid))
         netrun.run_mod.move(st['Run'], nid)
         self.assertEqual(st['Run']['Health'], 2)
-        self.assertIn('A FLATLINE', next(t for t, c in netrun.options(st) if c == 'run:out'))
+        self.assertIn('A FLATLINE', next(t for t, c in netrun.options(st) if c == 'run:leave'))
 
     def test_a_shut_door_says_so(self):
         st, nid = next(self.beside(4, 'Barrier'))
-        text = next(t for t, c in netrun.options(st) if c == 'no')
-        self.assertIn('%s, ' % nid, text)
+        text = next(t for t, c in netrun.options(st) if c == 'no' and 'is shut' in t and t.startswith(nid + ','))
         self.assertIn('is shut. WHY NOT: %s is a Barrier' % system.node(st['Run']['System'], nid)['Ice']['Name'], text)
         before = copy.deepcopy(st['Run'])
         game.command(st, 'no')

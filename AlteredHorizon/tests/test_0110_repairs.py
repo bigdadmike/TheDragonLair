@@ -93,7 +93,7 @@ class OneSaveALife(Window):
         self.assertIn('on a job', self.saves.name_of(v.st))
         v = self.same_after_closing(v)                                        # a job
         v = self.living()
-        fight.start(v.st, 'the Dock Unions', 2, 'x', taken_by_power=False)
+        fight.start(v.st, 'the Dock Unions', 2, 'x')
         self.do(v, 'no')
         self.do(v, game.options(v.st)[0][1])
         self.assertIn('in a fight', self.saves.name_of(v.st))
@@ -316,7 +316,9 @@ class OwnDice(Window):
             if hit:
                 v.st['Run']['Ticks'] = v.st['Run']['TraceMax'] - 1
                 return hit
-            game.command(v.st, next(c for _, c in game.options(v.st) if c.startswith('run:move')))
+            game.command(v.st, 'run:use:scn-1:')                                 # GEM-707: a breaker needs ICE she has read
+            if not any(ch is not None for _, _, ch in netrun.uses(v.st)):
+                game.command(v.st, next(c for _, c in game.options(v.st) if c.startswith('run:move')))
         self.fail('no program that rolls')
 
     def test_a_die_the_trace_swallowed_is_put_away(self):
@@ -438,6 +440,7 @@ class Rules(unittest.TestCase):
         self.assertTrue(st['Job'] and st['Job']['Shaken'])
         game.command(st, 'run:start')
         for _ in range(60):
+            game.command(st, 'run:use:scn-1:')
             if any(c is not None for _, _, c in netrun.uses(st)):
                 break
             game.command(st, next(c for _, c in game.options(st) if c.startswith('run:move')))
@@ -470,9 +473,9 @@ class Launcher(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(ROOT, re.search('set "ICON=([^"]+)"', t).group(1))))
 
     def test_one_version(self):
-        self.assertEqual(altered.VERSION, '0.1.12')
+        self.assertEqual(altered.VERSION, '0.1.13')
         with open(os.path.join(ROOT, 'CHANGES.md'), encoding='utf-8') as h:
-            self.assertIn('v0.1.12', h.readline())
+            self.assertIn('v0.1.13', h.readline())
 
 
 if __name__ == '__main__':

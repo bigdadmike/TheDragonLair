@@ -188,7 +188,7 @@
   "Legal": true,
   "Price": 400,
   "Tier": 1,
-  "Description": "The next Sentry or Attack ICE chases a fake instead of you.",
+  "Description": "The next Sentry, Tracer, Attack or Black ICE chases a fake instead of you. A Barrier doesn't chase anything.",
   "Protocol": ""
  },
  {

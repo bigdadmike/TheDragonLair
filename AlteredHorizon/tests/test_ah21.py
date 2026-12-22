@@ -73,7 +73,7 @@ class HuntedFightTests(unittest.TestCase):
     def test_hunted_lost_fight_is_a_restore_not_the_cell(self):
         st = self.sweep(9)
         self.assertTrue(st.get('Fight'), 'a failed sweep starts a fight')
-        self.assertFalse(st['Fight']['Cell'])
+        self.assertFalse(hasattr(game, 'cell'))                       # GEM-707: Gandor took the cell out
 
 
 if __name__ == '__main__':

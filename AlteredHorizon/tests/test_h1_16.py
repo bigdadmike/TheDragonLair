@@ -39,13 +39,6 @@ class TheCity(unittest.TestCase):
 
 
 class TheCuts(unittest.TestCase):
-    def test_the_cell_is_a_fifth_and_20_at_least(self):
-        self.assertEqual([game.cell_cut(n) for n in (0, 12, 20, 60, 100, 400, 3090)], [0, 12, 20, 20, 20, 80, 618])
-        st = game.new(person())
-        st['Creds'] = 400
-        game.cell(st, 'the Dock Unions', [])
-        self.assertEqual((st['Creds'], st['Heat']['the Dock Unions'], st['Watch']), (320, 4, 3))
-
     def test_the_clinic_is_one_night_40_and_a_tenth(self):
         self.assertEqual([game.clinic_cut(n) for n in (0, 30, 40, 140, 1040)], [0, 30, 40, 50, 140])
         st = game.new(person())

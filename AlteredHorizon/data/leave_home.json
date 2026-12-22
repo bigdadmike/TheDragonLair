@@ -18,6 +18,16 @@
    "feuding": "is fighting with itself",
    "quiet - too quiet": "has gone quiet, and nobody likes it"
   },
+  "mood_again": {
+   "curfewed": "is under curfew as well",
+   "festive": "has lanterns up too",
+   "starving": "is no better off",
+   "booming": "is booming too",
+   "flooded": "is just as wet",
+   "watched": "is being watched as well",
+   "feuding": "is at it too",
+   "quiet - too quiet": "has gone quiet too"
+  },
   "older_life": "An older life starts with its next bill, with the same line."
  },
  "seller": {
@@ -42,6 +52,7 @@
   "body": "It holds 4. What you leave out stays on your shelf.",
   "room": "{used} of 4 used.",
   "full": "That won't fit beside the rest. WHY NOT: it takes {memory} and there is room for {free}.",
+  "no_scanner": "Nothing in there reads ICE, and you can't break what you haven't read. You can read it by hand. It takes twice as long.",
   "no_breaker": "Nothing in there will break a Barrier. You can still go in, and you can still walk out.",
   "go": "Jack in with these.",
   "same": "Same as last time."

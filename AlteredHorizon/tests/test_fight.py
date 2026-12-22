@@ -92,7 +92,7 @@ class ARound(unittest.TestCase):
         self.assertFalse(fight.on(st))
         self.assertEqual(st['Heat'][self.power], fight.OFF_HEAT)
 
-    def test_lost_to_a_power_is_the_cell_never_death(self):
+    def test_lost_to_a_power_is_the_clinic_never_death(self):
         st = self.st
         st['Creds'] = 400
         night = st['Night']
@@ -101,8 +101,8 @@ class ARound(unittest.TestCase):
             game.command(st, game.options(st)[0][1])
         self.assertFalse(fight.on(st))
         self.assertIsNone(st['Over'])
-        self.assertEqual((st['Creds'], st['Heat'][self.power], st['Night']), (320, 4, night + 1))       # H1 15: the cell takes a fifth of 400, not half
-        self.assertLess(st['Hurt'], game.HURT_MAX)                       # the cell, not the clinic as well
+        self.assertEqual((st['Creds'], st['Restores'], st['Night']), (400 - 40 - 36, 1, night + 1))       # GEM-707: the clinic's cut and a restore; the cell is out
+        self.assertLess(st['Hurt'], game.HURT_MAX)                       # and they mend her
 
     def test_the_mat_gets_plain_data(self):
         st = self.st

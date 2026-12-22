@@ -17,7 +17,7 @@ if '--shots' in sys.argv:
 
 import pygame  # noqa: E402
 
-from altered import career, dice, ending, game, looks, fight, netrun, rng, saves  # noqa: E402
+from altered import career, city, dice, ending, game, looks, fight, netrun, rng, saves  # noqa: E402
 import figures  # noqa: E402
 import fightmat  # noqa: E402
 import jobscene  # noqa: E402
@@ -416,6 +416,7 @@ class View(object):
                     live = st['At'] in (a['Id'], n)
                     if live:                                 # the roads are on the ground; only the ways out of here are lit
                         pygame.draw.line(scr, NEON, self.pos(a), self.pos(b), 2)
+        gate = city.gate_id(town)
         for a in town['Districts']:
             x, y = self.pos(a)
             seen = a['Id'] in st['Seen']
@@ -426,6 +427,9 @@ class View(object):
             name = a['Name'] if seen else '?'
             lab = (self.small if seen else self.font).render(name, True, INK if (a['Id'] == st['At'] or not seen) else DIM)
             scr.blit(lab, (x - lab.get_width() // 2, y + 4))
+            if a['Id'] == gate:                                     # GEM-707: the way out of the city is on the map from the first night
+                lab = self.small.render('THE GATE', True, GOLD)
+                scr.blit(lab, (x - lab.get_width() // 2, y + 24))
             if a['Id'] in d['Links'] and not game.on_a_job(st):
                 self.hot.append((pygame.Rect(x - 30, y - 40, 60, 62), ('cmd', 'go:%d' % a['Id'])))
         x, y = self.pos(d)
@@ -448,6 +452,13 @@ class View(object):
             for r, nid in netmap.draw(scr, MAP, st['Run'], self.font, self.small, self.t / 30.0, self.tiny):
                 if 'run:move:' + nid in page:
                     self.hot.append((r, ('cmd', 'run:move:' + nid)))
+                    k = page.index('run:move:' + nid) + 1                 # the key that goes there, on the node itself: a door's key changes with where you stand
+                    if k <= 9:
+                        cap = pygame.Rect(r.x - 9, r.y - 3, 21, 21)
+                        pygame.draw.rect(scr, (8, 8, 16), cap, 0, 5)
+                        pygame.draw.rect(scr, GOLD, cap, 2, 5)
+                        num = self.small.render(str(k), True, GOLD)
+                        scr.blit(num, (cap.centerx - num.get_width() // 2, cap.centery - num.get_height() // 2))
         elif game.on_a_job(st):         # Dexter 12-07: the job, seen, where the map was
             j = st['Job']
             jobscene.draw(scr, MAP, figures.hero_look(st['C']), j['Beat'], game.beat_marks(st), MOOD_COL[d['Mood']], j['Text'], self.t / 30.0)
@@ -464,7 +475,7 @@ class View(object):
             self.text('%-6s %2d (%+d)' % (a, c['Scores'][a], career.mod(c['Scores'][a])), self.small, INK, px + (i % 2) * 160, yy + (i // 2) * 22)
         yy += 76
         yy = self.text(d['Name'], self.font, MOOD_COL[d['Mood']], px, yy)
-        yy = self.text('%s. %s runs it.' % (d['Mood'].capitalize(), d['Power'][0].upper() + d['Power'][1:]), self.small, DIM, px, yy, 330)
+        yy = self.text('%s. Run by %s.' % (d['Mood'].capitalize(), d['Power']), self.small, DIM, px, yy, 330)
         for i in range(5):                                        # five danger pips (H1 12)
             pygame.draw.rect(scr, HOT if i < d['Danger'] else (50, 54, 80), (px + 70 + i * 14, yy + 6, 10, 10))
         self.text('Danger', self.small, DIM, px, yy + 2)
@@ -485,7 +496,7 @@ class View(object):
                 if i:
                     marks.link(scr, px + i * 112 - 8, px + i * 112, yy + 28, bool(got[i - 1]))
         else:
-            self.text('A night is three watches. A job takes two. The bill is %d every seventh night.' % game.BILL, self.small, DIM, px, yy + 8, 330)
+            self.text('A night is three watches. A job takes two. The bill is %d every seventh night.' % game.bill_now(self.st), self.small, DIM, px, yy + 8, 330)
         # the words and the options. 0.1.8 (GEM-201): the options always fit above the keys line. The words give up lines
         # first, then the font shrinks, and a list that still does not fit scrolls (mouse wheel, Page Up / Page Down).
         opts = game.options(st)
@@ -556,16 +567,20 @@ class View(object):
         """The words of the last move, wrapped: [(line, colour)]. A run's map is drawn, so its lines are not among them."""
         return [(l, ROLL if dice.is_roll(m) else INK) for m in netmap.plain(self.said) for l in self.wrap(m, self.small, wide)]
 
+    def arrived(self):
+        """The last move was a ticket on the Line: the first words of a city open on a page of their own. Five lines never held them."""
+        return any('You step off the Line into' in str(m) for m in self.said)
+
     def draw_said(self):
         """H: everything the last move said, on a page (0.1.12). Stepping off the Line into a new city says eleven lines and five show."""
         s = pygame.Surface((W - 160, H - 140), pygame.SRCALPHA)
         s.fill((8, 8, 16, 255))
         self.screen.blit(s, (80, 70))
         pygame.draw.rect(self.screen, GOLD, (80, 70, W - 160, H - 140), 2)
-        self.text('WHAT YOU JUST HEARD', self.big, GOLD, 100, 84)
+        self.text(self.st['City']['Name'].upper() if self.arrived() else 'WHAT YOU JUST HEARD', self.big, GOLD, 100, 84)
         for i, (l, col) in enumerate(self.said_lines(W - 210)[-24:]):
             self.screen.blit(self.small.render(l, True, col), (100, 126 + 21 * i))
-        self.text('H, Esc or a click closes it', self.small, DIM, 100, H - 96)
+        self.text('Space, H, Esc or a click: go on', self.small, DIM, 100, H - 96)
 
     def fit_options(self, opts):
         """0.1.8 (GEM-201, NetScraper's GEM-110 catch): lay the options out between the words and the keys line so that none is
@@ -620,7 +635,7 @@ class View(object):
         if ck and not self.ask:
             self.ask, self.typed = {'Cmd': cmd, 'Check': ck}, ''
             return
-        self.said, self.said_open = list(game.command(st, cmd)), False
+        self.said, self.said_open = list(game.command(st, cmd)), cmd.startswith('gate')
         self.msgs += self.said
         self.msgs = self.msgs[-40:]
         self.after()
@@ -672,6 +687,8 @@ class View(object):
             self.journal_open, self.life_open, self.said_open = not self.journal_open, False, False
         elif ev.key == pygame.K_l:
             self.life_open, self.journal_open, self.said_open = not self.life_open, False, False
+        elif self.said_open and ev.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER):
+            self.said_open = False
         elif ev.key == pygame.K_h and self.said and not self.st['Over']:                             # 0.1.12: what the last move said, whole
             self.said_open, self.journal_open, self.life_open = not self.said_open, False, False
         elif ev.key in (pygame.K_PAGEDOWN, pygame.K_PAGEUP):   # 0.1.8 (GEM-201): a long option list scrolls
@@ -687,7 +704,7 @@ class View(object):
         if 1 <= n <= 20:
             self.st['Own'].append(n)
         cmd, self.ask, self.typed = self.ask['Cmd'], None, ''
-        self.said, self.said_open = list(game.command(self.st, cmd)), False
+        self.said, self.said_open = list(game.command(self.st, cmd)), cmd.startswith('gate')
         self.msgs += self.said
         self.after()                                  # GEM-541: a die the move did not roll (the trace ran out first) is put away
 

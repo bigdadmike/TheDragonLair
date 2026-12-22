@@ -259,7 +259,7 @@ def run_record(st, power, out):
     e = _pick(st, 'RE', power, 'record|' + power)
     if e is not None:
         cache(st)[e['Id']] = 'held'
-        out.append('ECHO, a record, from the side data: %s' % _say(e, st))
+        out.append('ECHO, a record, from the system: %s' % _say(e, st))
     move_carriers_behind(st, power, -1)
     for eid, state in sorted(cache(st).items()):
         x = by_id(eid)

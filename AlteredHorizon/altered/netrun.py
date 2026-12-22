@@ -50,6 +50,7 @@ PLACES = ('Records Annex', 'Night Desk', 'Billing Host', 'Staging Cluster', 'Arc
           'Backup Vault', 'Transit Ledger', 'Clinic Intake')
 BRIEFS = ('Copy the quarterly ledger.', 'Copy the access roster.', 'Copy the shipping manifest.', 'Copy the claims file.',
           'Copy the maintenance log. Yes, really.', 'Copy the vendor contracts.', 'Copy the change calendar.')
+BY_HAND = 4                         # GEM-707: reading the ICE beside you with no scanner on the deck, twice TideGauge's ticks (Bollard and Stormwall leave no room for one)
 MAX_SHOWN = 9                       # the window shows nine options: more than that goes behind "More"
 _CACHE = {}
 
@@ -244,7 +245,9 @@ def paid_way_out(live, deck, broken=()):
     def cost(alarm, base):
         return max(1, base + alarm // 3)
     ticks = alarm = 0
-    for _ in broken:                                                         # one try each, and it holds
+    eyes = min((int(p['Ticks']) for p in deck if p['Category'] == 'Scanner'), default=BY_HAND)
+    for nid in broken:                                                       # read it (GEM-707), then one try, and it holds
+        ticks += cost(alarm, eyes) * (at[nid]['Ice']['Type'] != 'Barrier')         # a Barrier that shuts her way is read by her hand on it
         ticks += cost(alarm, int(breaker['Ticks'])) if breaker else 0
         alarm = min(10, alarm + (int(breaker['Noise']) if breaker else 0))
     # ticks first, so the quickest is looked at first: (ticks, alarm, node, copied, health, deck, shield, decoys, when each trick is ready)
@@ -316,7 +319,9 @@ def board_odds(st, o):
 
 def jack_in_words(st, job):
     t = job['Run']['System']
-    return 'Jack in to the %s. (%d nodes; the trace is %d ticks; the rest of the night)' % (t['Name'], len(t['Nodes']), TRACE)
+    loud = 'loud' in (job.get('Marks') or [])[:1]                            # Gandor by hand: the run was lost at the door, and the game did not say so
+    return 'Jack in to the %s. (%d nodes; the trace is %d ticks; the rest of the night)%s' % (
+        t['Name'], len(t['Nodes']), TRACE, ' They heard you come in. Everything in there takes longer tonight.' if loud else '')
 
 
 def running(st):
@@ -352,8 +357,59 @@ def _targets(run):
     return [run['Position']] + list(system.neighbors(live, run['Position']))
 
 
+def is_read(run, n):
+    """She knows what runs there: a scanner read it, she has stood on it, she missed it and it answered (Gandor, 2026-12-22 11:35), or it is
+    a Barrier that shuts her way (Gandor, 12:58)."""
+    return bool(n['Visited'] or n['Id'] in run['Scanned'] or _in_her_way(run, n))
+
+
+def _in_her_way(run, n):
+    return bool(n['Ice'] and n['Ice']['Type'] == 'Barrier' and run_mod.ice_active(n['Ice']) and n['Revealed'] and
+                n['Id'] in system.neighbors(run['System'], run['Position']))
+
+
+def _hand_on(run):
+    """A Barrier next to her stays read when she walks on. Returns a line for each new one (Shakespeare's)."""
+    out = []
+    for nid in sorted(system.neighbors(run['System'], run['Position']), key=_number):
+        n = system.node(run['System'], nid)
+        if nid not in run['Scanned'] and not n['Visited'] and _in_her_way(run, n):
+            run['Scanned'].append(nid)
+            out.append('%s at %s: you have your hand on it. That is as good as reading it.' % (n['Ice']['Name'], nid))
+    return out
+
+
+def aimed(run, p):
+    """(the nodes this Breaker or Stealth can be aimed at now, the ones next to her with something unread on them), in number order,
+    the one she stands on last: it is seldom the one in her way."""
+    can, dark = [], []
+    for nid in sorted(_targets(run), key=lambda i: (i == run['Position'], _number(i))):
+        n = system.node(run['System'], nid)
+        if not run_mod.ice_active(n['Ice']) or not n['Revealed']:
+            continue
+        if not is_read(run, n):
+            dark.append(nid)
+        elif p['Category'] == 'Breaker' or n['Ice']['Type'] == 'Sentry':
+            can.append(nid)
+    return can, dark
+
+
+def _dark(run):
+    """The nodes within reach that run something she has not read."""
+    at = [system.node(run['System'], nid) for nid in sorted(_targets(run), key=_number)]
+    return [n['Id'] for n in at if n['Revealed'] and run_mod.ice_active(n['Ice']) and not is_read(run, n)]
+
+
+def _and(ids):
+    return ids[0] if len(ids) == 1 else ', '.join(ids[:-1]) + ' and ' + ids[-1]
+
+
+def _number(nid):
+    return (int(''.join(c for c in nid if c.isdigit()) or 0), nid)
+
+
 def uses(st):
-    """Every program she can run now: [(program, target node id or '', percent or None)]."""
+    """Every program she can run now: [(program, target node id or '', percent or None)]. A Breaker (and a Stealth) only on ICE she has read."""
     run = st['Run']
     out = []
     for p in run['Loadout']:
@@ -361,10 +417,8 @@ def uses(st):
         if cat == 'Utility' or (p['Id'] in run['ReadyAt'] and run['Ticks'] < run['ReadyAt'][p['Id']]):
             continue
         if cat in ('Breaker', 'Stealth'):
-            for nid in _targets(run):
-                n = system.node(run['System'], nid)
-                if run_mod.ice_active(n['Ice']) and n['Revealed'] and (cat == 'Breaker' or n['Ice']['Type'] == 'Sentry'):
-                    out.append((p, nid, run_mod.match_chance(p, n['Ice'])))
+            for nid in aimed(run, p)[0]:
+                out.append((p, nid, run_mod.match_chance(p, system.node(run['System'], nid)['Ice'])))
         else:
             out.append((p, '', None))
     return out
@@ -420,7 +474,7 @@ def _ice_words(run, n):
         return '%s, broken' % ice['Name']
     if ice['Bypassed']:
         return '%s, slipped past' % ice['Name']
-    if n['Visited'] or n['Id'] in run['Scanned']:
+    if is_read(run, n):
         return '%s (%s, %s, strength %d)' % (ice['Name'], ice['Type'], ice['Protocol'] or 'no protocol', int(ice['Strength']))
     return 'something is running there'
 
@@ -447,59 +501,111 @@ def lines(st):
     return out
 
 
+def leaving_words(st):
+    """What jacking out now costs (Shakespeare, 0.1.13 r2): side data copied is half the pay, unless the way in was a miss already."""
+    if int(st['Run'].get('Loot') or 0) <= 0:
+        return 'Jack out, the job undone: no pay for it, and no other run this week.'
+    if int((st.get('Job') or {}).get('Misses') or 0) == 0:
+        return 'Jack out, the job undone: half the pay, for what you have copied. No other run this week.'
+    return 'Jack out, the job undone. That is the second miss: no pay for it, and no other run this week.'
+
+
 def options(st):
     """[(text, command)] while a run is on. Odds on every button that rolls."""
     run = st['Run']
     live = run['System']
     here = system.node(live, run['Position'])
     parts = _parts(st)
-    if st.get('RunSub') == 'prog':
-        o = []
-        for p, nid, chance in uses(st):
-            cost = run_mod.action_cost(run, int(p['Ticks']))
-            if chance is None:
-                o.append(('%s. (%s; %s)' % (p['Name'], p['Description'].rstrip('.'), _ticks(run, cost)), 'run:use:%s:' % p['Id']))
-            else:
-                ice = system.node(live, nid)['Ice']
-                o.append(('%s on %s at %s. (Tech %d%%; %s%s)' % (
-                    p['Name'], ice['Name'], nid, dice.odds(parts, dc_for(chance, st)), _ticks(run, cost),
-                    (('; alarm +%d' % int(p['Noise'])) if int(p['Noise']) else '') + _miss(run, p, ice)), 'run:use:%s:%s' % (p['Id'], nid)))
-        cool = cooling(run)
-        wait = [('Wait. %s. (%s)' % (', '.join('%s cools down in %d' % (p['Name'], n) for p, n in cool), _ticks(run, 1)), 'run:wait')] if cool else []
-        return _page(st, o, wait + [('Back.', 'run:back')])
-    o, shut = [], []
-    for nid in system.neighbors(live, run['Position']):
-        n = system.node(live, nid)
-        if not n['Revealed']:
-            continue
-        ice = n['Ice']
-        if run_mod.ice_active(ice) and ice['Type'] == 'Barrier':
-            read = n['Visited'] or n['Id'] in run['Scanned']
-            shut.append(('%s, %s is shut. WHY NOT: %s. Break it, or find a way round.' % (
-                nid, n['Kind'], '%s is a Barrier' % ice['Name'] if read else 'a Barrier stands there'), 'no'))
-            continue
-        cost = run_mod.action_cost(run, 1)
-        o.append(('Move to %s, %s. (%s; %s)' % (nid, n['Kind'], _ice_words(run, n), _ticks(run, cost) + (_step(run, ice) if n['Visited'] or nid in run['Scanned'] else '')), 'run:move:%s' % nid))
-    last = []
-    if uses(st) or cooling(run):
-        last.append(('Run a program.', 'run:prog'))
-    if here['Access'] < 2 and (here['Objective'] or int(here['Loot']) > 0) and not here['Looted']:
-        cost = run_mod.action_cost(run, 3)
-        last.append(('Get user access here. (%s)' % _ticks(run, cost), 'run:esc'))
-    if here['Access'] >= 2 and (here['Objective'] or int(here['Loot']) > 0) and not here['Looted']:
+    sub = str(st.get('RunSub') or '')
+    if sub == 'prog':
+        return _program_rows(st)
+    if sub.startswith('aim:'):
+        p = run_mod.loaded_program(run, sub[4:])
+        rows = [_use_row(st, p, nid, chance) for q, nid, chance in uses(st) if p and q['Id'] == p['Id']]
+        return rows + [('Back.', 'run:back')] if rows else _program_rows(st)
+    bite = (' (%s gets one more hit in%s)' % (here['Ice']['Name'], _step(run, here['Ice'], leaving=True))) if (
+        run_mod.ice_active(here['Ice']) and here['Ice']['Type'] in ('Attack', 'Black')) else ''
+    if sub == 'leave':              # Dexter, by hand on r2: 'Jack out' takes the number that 'Run a program' had one node back, and one key threw the week's run away
+        return [('Stay in.', 'run:back'), (leaving_words(st) + bite, 'run:out')]
+    # GEM-707: a key does the same thing all through a run. 1 is a program, 2 is the data here, 3 is the way out, and from 4 on they are doors.
+    head = [('Run a program.', 'run:prog')]
+    worth = here['Objective'] or int(here['Loot']) > 0
+    if worth and not here['Looted'] and here['Access'] < 2:
+        head.append(('Get user access here. (%s)' % _ticks(run, run_mod.action_cost(run, 3)), 'run:esc'))
+    elif worth and not here['Looted']:
         base = 4 if here['Objective'] else 2 + int(here['Loot']) // 50
         if any(p['Category'] == 'Utility' for p in run['Loadout']):
             base = (base + 1) // 2
-        last.append(('Copy %s. (%s)' % ('the objective' if here['Objective'] else 'the data here, worth %d' % int(here['Loot']), _ticks(run, run_mod.action_cost(run, base))), 'run:copy'))
-    hit = run_mod.ice_active(here['Ice']) and here['Ice']['Type'] in ('Attack', 'Black')
-    last.append(('Jack out%s.%s' % (' with the objective' if run['ObjectiveDone'] else ', the job undone',
-                                    (' (%s gets one more hit in%s)' % (here['Ice']['Name'], _step(run, here['Ice'], leaving=True))) if hit else ''), 'run:out'))
-    return _page(st, o + shut, last)
+        head.append(('Copy %s. (%s)' % ('the objective' if here['Objective'] else 'the data here, worth %d' % int(here['Loot']), _ticks(run, run_mod.action_cost(run, base))), 'run:copy'))
+    else:
+        head.append(('You have copied what was here.' if worth else 'There is nothing to copy at %s.' % here['Id'], 'no'))
+    head.append(('Jack out with the objective.%s' % bite, 'run:out') if run['ObjectiveDone'] else ('Jack out, the job undone. (it asks first)%s' % bite, 'run:leave'))
+    doors = []
+    for nid in sorted(system.neighbors(live, run['Position']), key=_number):         # by number, open or shut, so a door you break keeps its key
+        n = system.node(live, nid)
+        if not n['Revealed']:
+            continue
+        ice, known = n['Ice'], is_read(run, n)
+        if run_mod.ice_active(ice) and ice['Type'] == 'Barrier':
+            doors.append(('%s, %s is shut. WHY NOT: %s. Break it, or find a way round.' % (
+                nid, n['Kind'], '%s is a Barrier' % ice['Name'] if known else 'a Barrier stands there'), 'no'))
+            continue
+        doors.append(('Move to %s, %s. (%s; %s)' % (nid, n['Kind'], _ice_words(run, n), _ticks(run, run_mod.action_cost(run, 1)) + (_step(run, ice) if known else '')), 'run:move:%s' % nid))
+    return head + _page(st, doors, [], room=MAX_SHOWN - len(head))
 
 
-def _page(st, many, last, more='run:more'):
+def _use_row(st, p, nid, chance):
+    """One button that runs a program, with its odds and its price."""
+    run = st['Run']
+    cost = run_mod.action_cost(run, int(p['Ticks']))
+    if chance is None:
+        return ('%s. (%s; %s)' % (p['Name'], p['Description'].rstrip('.'), _ticks(run, cost)), 'run:use:%s:' % p['Id'])
+    ice = system.node(run['System'], nid)['Ice']
+    return ('%s on %s at %s. (Tech %d%%; %s%s)' % (
+        p['Name'], ice['Name'], nid, dice.odds(_parts(st), dc_for(chance, st)), _ticks(run, cost),
+        (('; alarm +%d' % int(p['Noise'])) if int(p['Noise']) else '') + _miss(run, p, ice)), 'run:use:%s:%s' % (p['Id'], nid))
+
+
+def _program_rows(st):
+    """GEM-707: a row for each program on the deck, always the same row, all through the run; one that cannot run says why."""
+    run = st['Run']
+    ready, cool, rows = {}, dict((p['Id'], n) for p, n in cooling(run)), []
+    for p, nid, chance in uses(st):
+        ready.setdefault(p['Id'], []).append((nid, chance))
+    mine = [p for p in run['Loadout'] if p['Category'] != 'Utility']
+    for p in mine:
+        can = ready.get(p['Id'], [])
+        if p['Id'] in cool:
+            rows.append(('%s. WHY NOT: it cools down in %d.' % (p['Name'], cool[p['Id']]), 'no'))
+        elif len(can) == 1:
+            rows.append(_use_row(st, p, *can[0]))
+        elif can:
+            rows.append(('%s: choose from %s.' % (p['Name'], ', '.join('%s at %s' % (system.node(run['System'], nid)['Ice']['Name'], nid) for nid, _ in can)), 'run:aim:%s' % p['Id']))
+        else:
+            rows.append((_no_aim(run, p), 'no'))
+    if not any(p['Category'] == 'Scanner' for p in mine):
+        dark = _dark(run)
+        rows.append(('Read what is next to you by hand: %s. (%s)' % (_and(dark), _ticks(run, run_mod.action_cost(run, BY_HAND))), 'run:read') if dark else
+                    ('Read by hand. WHY NOT: you know what runs next to you.', 'no'))
+    if any(int(p['Cooldown']) for p in mine):
+        rows.append(('Wait. %s. (%s)' % (', '.join('%s cools down in %d' % (p['Name'], n) for p, n in cooling(run)), _ticks(run, 1)), 'run:wait') if cool else
+                    ('Wait. WHY NOT: nothing is cooling down.', 'no'))
+    return rows + [('Back.', 'run:back')]
+
+
+def _no_aim(run, p):
+    """Why a Breaker or a Stealth has nothing to run on from here (Shakespeare's words for ICE she has not read)."""
+    dark = aimed(run, p)[1]
+    if not dark:
+        return '%s. WHY NOT: there is no %s next to you.' % (p['Name'], 'ICE' if p['Category'] == 'Breaker' else 'Sentry')
+    eyes = next((q for q in run['Loadout'] if q['Category'] == 'Scanner'), None)
+    return "%s on something you haven't read at %s. WHY NOT: %s" % (
+        p['Name'], _and(dark), '%s reads it first, for %s.' % (eyes['Name'], _ticks(run, run_mod.action_cost(run, int(eyes['Ticks'])))) if eyes else 'read it by hand first, for %s.' % _ticks(run, run_mod.action_cost(run, BY_HAND)))
+
+
+def _page(st, many, last, more='run:more', room=0):
     """Never more than MAX_SHOWN: the long list is paged, the last ones are always there."""
-    room = MAX_SHOWN - len(last)
+    room = room or MAX_SHOWN - len(last)
     if len(many) <= room:
         return many + last
     room -= 1
@@ -581,7 +687,7 @@ def start(st, job=None, way_in='clean'):
     if st['RunJob']['WayIn'] == 'loud':
         st['Run']['Alarm'] = LOUD_ALARM
         out.append('The way in was loud. The system is already awake: alarm %d.' % LOUD_ALARM)
-    return out + lines(st)
+    return out + _hand_on(st['Run']) + lines(st)
 
 
 def command(st, cmd):
@@ -595,8 +701,18 @@ def command(st, cmd):
     if what == 'prog':
         st['RunSub'], st['RunPage'] = 'prog', 0
         return out
+    if what == 'leave':
+        st['RunSub'], st['RunPage'] = 'leave', 0
+        return out
+    if what == 'aim' and len(bits) == 3:
+        st['RunSub'], st['RunPage'] = 'aim:' + bits[2], 0
+        return out
+    if what == 'use' and len(bits) == 4 and bits[3]:
+        p, nid = run_mod.loaded_program(run, bits[2]), bits[3]
+        if p and p['Category'] in ('Breaker', 'Stealth') and nid in aimed(run, p)[1]:
+            return ['(%s)' % _no_aim(run, p)]           # never from a button: only ICE she has read has one
     if what == 'back':
-        st['RunSub'], st['RunPage'] = '', 0
+        st['RunSub'], st['RunPage'] = 'prog' if str(st.get('RunSub') or '').startswith('aim:') else '', 0      # one step back: Esc uses this too
         return out
     if what == 'more':
         st['RunPage'] = int(st.get('RunPage', 0)) + 1
@@ -624,6 +740,10 @@ def command(st, cmd):
         res = run_mod.escalate(run)
     elif what == 'wait' and cooling(run):               # 0.1.11: Split Horizon's own wait. Without it one miss at a door ends the run
         res = run_mod.wait(run)
+    elif what == 'read' and _dark(run) and not any(p['Category'] == 'Scanner' for p in run['Loadout']):
+        st['RunSub'] = ''                                # as after TideGauge
+        res = run_mod.read_by_hand(run, _dark(run), BY_HAND)
+        res['Text'] = res['Text'] and 'You read %s by hand.' % _and(res['Read'])
     elif what == 'copy':
         res = run_mod.copy(run)
     elif what == 'out':
@@ -636,7 +756,7 @@ def command(st, cmd):
         out.append('(%s)' % res['Reason'])
     if run['Status'] != 'active':
         return out + finish(st)
-    return out + lines(st)
+    return out + _hand_on(run) + lines(st)
 
 
 def result(summary):

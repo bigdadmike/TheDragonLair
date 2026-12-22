@@ -11,7 +11,7 @@ A PASS takes 1 threat. A MISS gives that person 1 hurt. Threat 0: WON. Everybody
 BREAK OFF, any round: a way-out check, run (Reflex) or vanish (Wits). A pass: she is out, heat +2 with that power. A miss:
   a hurt, and the fight goes on.
 WON: heat +1 with that power (they remember).
-LOST is never death: the cell if a power took her (the sweep's cell: a night and a cut), the clinic otherwise.
+LOST is never death: the clinic, a restore and a night. (There was a cell once; HUNTED is the clinic since AH-21, and Gandor took it out, GEM-707.)
 v1 is ONE PERSON (AH-3 has no party yet): the state holds a list of people so a crew drops in.
 Her own die if she rolls her own. The ways are dealt by the game's dice."""
 from . import dice, rng
@@ -42,10 +42,10 @@ def deal():
     return [list(w) for w in rng.shuffled(WAYS)[:DEALT]]
 
 
-def start(st, power, tier, why, taken_by_power=True):
+def start(st, power, tier, why):
     """Begin a fight. why: the line that says what it is. Returns the lines to show."""
     t = threat_for(tier, 1)
-    st['Fight'] = {'Power': power, 'Tier': int(tier), 'Threat': t, 'Start': t, 'Round': 1, 'Dealt': deal(), 'Cell': bool(taken_by_power),
+    st['Fight'] = {'Power': power, 'Tier': int(tier), 'Threat': t, 'Start': t, 'Round': 1, 'Dealt': deal(),
                    'Back': st.get('Screen', 'district'), 'Last': ['', '']}
     st['Screen'] = 'fight'
     return [why, 'A FIGHT. Threat %d. Each round: pick a way. A pass takes one threat; a miss is a hurt. Or break off.' % t]
@@ -131,7 +131,7 @@ def command(st, cmd):
 def _end(st, result):
     f = st.pop('Fight')
     st['Screen'] = f['Back'] if f['Back'] != 'fight' else 'district'
-    st['FightResult'] = {'Result': result, 'Power': f['Power'], 'Cell': f['Cell'], 'Rounds': f['Round'], 'Trouble': f.get('Trouble')}
+    st['FightResult'] = {'Result': result, 'Power': f['Power'], 'Rounds': f['Round'], 'Trouble': f.get('Trouble')}
     return result
 
 

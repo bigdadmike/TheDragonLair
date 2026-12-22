@@ -23,7 +23,7 @@ def main(inp=input, out=print, seed=None):
     town = city.generate(c['Seed'])
     d0 = town['Districts'][0]
     out('')
-    out('You step off the night train into %s, %s district. %s runs it; the mood is %s.' % (town['Name'], d0['Name'], d0['Power'][0].upper() + d0['Power'][1:], d0['Mood']))
+    out('You step off the night train into %s, %s district. It is run by %s, and the mood is %s.' % (town['Name'], d0['Name'], d0['Power'], d0['Mood']))
     rng.init(c['Seed'])
     parts = career.check_parts(c, 'Nerve')
     dc = 10 + d0['Danger']

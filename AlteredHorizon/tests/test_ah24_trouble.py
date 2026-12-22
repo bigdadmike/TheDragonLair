@@ -38,7 +38,6 @@ class TroubleTests(unittest.TestCase):
             out = []
             if trouble.check(st, d, 3, out):
                 hits += 1
-                self.assertFalse(st['Fight']['Cell'])
                 opens = [o for k in trouble.WORDS.values() for o in k['Open']]          # AH-26: the opener alone, no tail
                 self.assertTrue(any(l.startswith(tuple(o.split('{')[0][:30] for o in opens)) or 'finds you on the street' in l for l in out))
         self.assertAlmostEqual(hits / 2000.0, trouble.P * 3, delta=0.03)
@@ -66,7 +65,6 @@ class TroubleTests(unittest.TestCase):
         finally:
             trouble.P = was
         self.assertTrue(st.get('Fight') and st['Fight'].get('Trouble'))
-        self.assertFalse(st['Fight']['Cell'])
 
     def test_same_watch_same_answer(self):
         st = game.new(person())

@@ -15,7 +15,8 @@ PRICES = {'brk-2': 200, 'brk-3': 600, 'brk-4': 600, 'brk-5': 1600, 'stl-1': 50, 
           'dcy-1': 150, 'dcy-2': 500, 'msk-1': 150, 'msk-2': 400, 'shd-1': 150, 'shd-2': 400, 'utl-1': 100}
 MORE = {                                                 # Duet's, plain, for what Shakespeare's file does not cover
     'fits': '{program} goes straight on the deck. {room}', 'no_room': 'The deck has no room for {program} as it is loaded. Choose what goes in before you jack in.',
-    'door': 'THE BACK OF THE BOARD: {door} (no time)', 'and': ' And {district} {mood}.'}
+    'door': 'THE BACK OF THE BOARD: {door} (no time)', 'and': ' And {district} {mood}.',
+    'gate': 'You could leave. The Gate is in {district}, and a ticket on the Line is {ticket} creds. Nobody here would ask where you went.'}
 _WORDS = {}
 
 
@@ -102,6 +103,8 @@ def deck_options(st):
     last = []
     if not any(p['Category'] == 'Breaker' for p in netrun.loadout(st)):
         last.append((words('load', 'no_breaker'), 'no'))
+    elif not any(p['Category'] == 'Scanner' for p in netrun.loadout(st)):          # GEM-707: a breaker is aimed only at ICE she has read
+        last.append((words('load', 'no_scanner'), 'no'))
     if st['Job']:                                        # opened just before a run
         last.append(('%s (%s)' % (words('load', 'go'), room_line(st).rstrip('.')), 'run:start'))
     return netrun._page(st, many, last + [('Done. %s' % room_line(st), 'back')], more='page:more')

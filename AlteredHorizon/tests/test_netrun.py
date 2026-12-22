@@ -180,8 +180,8 @@ class TheTake(unittest.TestCase):
         for _ in range(30):
             o = game.options(st)
             self.assertLessEqual(len(o), netrun.MAX_SHOWN)
-            self.assertTrue(all(c.startswith('run:') or c == 'no' and 'is shut' in t for t, c in o))
-            self.assertEqual(o[-1][1], 'run:out')
+            self.assertTrue(all(c.startswith('run:') or c == 'no' and ('is shut' in t or 'nothing to copy' in t or 'have copied' in t) for t, c in o))
+            self.assertEqual(o[2][1], 'run:leave')
             move = next((c for _, c in o if c.startswith('run:move:')), None)
             if not move:
                 break
@@ -215,6 +215,7 @@ class TheTake(unittest.TestCase):
             run = st['Run']
             target = next(n for n in run['System']['Nodes'] if n['Ice'] and n['Id'] in system.neighbors(run['System'], run['Position']))
             cmd = 'run:use:brk-1:%s' % target['Id']
+            self.assertEqual(target['Ice']['Type'], 'Barrier')                    # 0.1.13 r2: it shuts her way, so her hand on it has read it
             ck = game.needs_roll(st, cmd)
             self.assertEqual((ck['What'], ck['Dc']), ('Tech', netrun.dc_for(run_mod.match_chance(run['Loadout'][0], target['Ice']), st)))
             st['Own'].append(own)

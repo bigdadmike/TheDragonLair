@@ -54,10 +54,10 @@ def beat(surface, x, y, w, name, mark, now, font, t=0.0):
     box = pygame.Rect(x, y, w, 44)
     pygame.draw.rect(surface, (18, 20, 36), box)
     pygame.draw.rect(surface, c, box, 2 if (mark or now) else 1)
-    _icon(surface, mark, x + 17, y + 22, 12, now, t)
-    surface.blit(font.render(name, True, (230, 232, 244) if (mark or now) else (120, 126, 150)), (x + 31, y + 5))
+    _icon(surface, mark, x + 14, y + 22, 12, now, t)
+    surface.blit(font.render(name, True, (230, 232, 244) if (mark or now) else (120, 126, 150)), (x + 27, y + 5))
     if mark:
-        surface.blit(font.render(mark.upper(), True, c), (x + 31, y + 23))
+        surface.blit(font.render(mark.upper(), True, c), (x + 27, y + 23))
 
 
 def link(surface, x0, x1, y, done):

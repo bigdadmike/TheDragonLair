@@ -57,7 +57,7 @@ class TheCarrierParts(unittest.TestCase):
 
 class TheVersion(unittest.TestCase):
     def test_version_is_019(self):
-        self.assertIn(altered.VERSION, ('0.1.9', '0.1.10', '0.1.11', '0.1.12'))
+        self.assertIn(altered.VERSION, ('0.1.9', '0.1.10', '0.1.11', '0.1.12', '0.1.13'))
 
 
 if __name__ == '__main__':

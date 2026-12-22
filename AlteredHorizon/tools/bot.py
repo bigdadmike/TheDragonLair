@@ -170,15 +170,20 @@ def run_pick(st):
             h = prev[h]
         return out[::-1]
     path = way(True) or way(False)
-    if st.get('RunSub') == 'prog':
+    if st.get('RunSub'):                                         # the program page, or the page that asks which ICE
         hits = [c for c in o if c.startswith('run:use:brk') and c.endswith(':' + path[0])]
-        return hits[0] if hits else next((c for c in ('run:more', 'run:wait') if c in o), 'run:back')
+        there = system.node(live, path[0])
+        if not hits and run_mod.ice_active(there['Ice']) and not netrun.is_read(run, there):      # GEM-707: read it first
+            hits = [c for c in o if c.startswith('run:use:scn') or c == 'run:read']
+        return hits[0] if hits else next((c for c in o if c.startswith('run:aim:brk') or c == 'run:wait'), 'run:back')
     go = 'run:move:%s' % path[0]
     if go in o:
         ice = system.node(live, path[0])['Ice']                  # Black ICE hits on the way in and again on the way out: twice is a flatline
         if not (ice and ice['Type'] == 'Black' and run_mod.ice_active(ice) and any(p['Category'] == 'Breaker' for p in run['Loadout'])):
             return go
-    if any(p['Category'] == 'Breaker' and n == path[0] for p, n, _ in netrun.uses(st)):
+    there = system.node(live, path[0])
+    if any(p['Category'] == 'Breaker' and n == path[0] for p, n, _ in netrun.uses(st)) or (
+            run_mod.ice_active(there['Ice']) and not netrun.is_read(run, there) and any(p['Category'] == 'Breaker' for p in run['Loadout'])):
         return 'run:prog'
     if go in o and run['TraceMax'] - run['Ticks'] < 12:
         return go

@@ -20,6 +20,8 @@ import test_netrun as N  # noqa: E402
 import pygame  # noqa: E402
 import play  # noqa: E402
 
+pygame.init()                                            # so that this file runs by itself too
+
 PASSING = ('booming', 'quiet - too quiet')
 
 
@@ -92,7 +94,7 @@ class TheCityChangesItsMind(unittest.TestCase):
             game.change_moods(st, out)
             self.assertEqual(len(out), 1)
             for d, m in zip(st['City']['Districts'], was):
-                named = '%s %s' % (d['Name'], shop.words('bill_morning', 'mood')[d['Mood']]) in out[0]
+                named = any('%s %s' % (d['Name'], shop.words('bill_morning', w)[d['Mood']]) in out[0] for w in ('mood', 'mood_again'))
                 self.assertEqual(named, d['Mood'] != m)
             four += out[0].count(' And ') > 0
             self.assertNotRegex(out[0], r'[{}!]')
@@ -248,10 +250,12 @@ class TheDeck(unittest.TestCase):
         nid = system.neighbors(st['Run']['System'], st['Run']['Position'])[0]
         if not system.node(st['Run']['System'], nid)['Ice']:
             nid = st['Run']['Position']
+        netrun.command(st, 'run:read')                                        # GEM-707: no room for a scanner beside Bollard, so by hand
         netrun.command(st, 'run:use:brk-3:' + nid)
         self.assertIn('run:prog', [c for _, c in netrun.options(st)])
         netrun.command(st, 'run:prog')
-        self.assertEqual(netrun.options(st)[0], ('Wait. Bollard cools down in 1. (1 tick)', 'run:wait'))
+        self.assertIn(('Wait. Bollard cools down in 1. (1 tick)', 'run:wait'), netrun.options(st))
+        self.assertEqual(netrun.options(st)[0], ('Bollard. WHY NOT: it cools down in 1.', 'no'))
         t = st['Run']['Ticks']
         netrun.command(st, 'run:wait')
         self.assertEqual(st['Run']['Ticks'], t + 1)
@@ -274,7 +278,10 @@ class TheDeck(unittest.TestCase):
                 run['Position'], hit['Revealed'] = system.neighbors(run['System'], hit['Id'])[0], True
                 run['Health'] = 3 if seed % 2 else 1                        # Gandor 10:09: from full health the first hit leaves her at 1
                 price = netrun.run_mod.black_hit(run, hit['Ice']['Damage']) if hit['Ice']['Type'] == 'Black' else hit['Ice']['Damage']
+                run['Scanned'].append(hit['Id'])                            # GEM-707: she has read it
                 netrun.command(st, 'run:prog')
+                if 'run:aim:brk-3' in [c for _, c in netrun.options(st)]:
+                    netrun.command(st, 'run:aim:brk-3')
                 text = next(t for t, c in netrun.options(st) if c.endswith(':' + hit['Id']))
                 you, deck, st['Own'] = run['Health'], run['Integrity'], [1]
                 netrun.command(st, 'run:use:brk-3:' + hit['Id'])
@@ -295,10 +302,11 @@ class TheDeck(unittest.TestCase):
             if any(c.startswith('run:move') for _, c in netrun.options(st)):
                 continue
             wall = system.neighbors(st['Run']['System'], st['Run']['Position'])[0]
+            netrun.command(st, 'run:read')
             st['Own'] = [1]
             netrun.command(st, 'run:use:brk-3:' + wall)
             netrun.command(st, 'run:prog'), netrun.command(st, 'run:wait')
-            self.assertIn('run:use:brk-3:' + wall, [c for _, c in netrun.options(st)])
+            self.assertIn(wall, [n for p, n, _ in netrun.uses(st)])
             stuck += 1
         self.assertGreater(stuck, 3)
     def test_a_beginner_is_not_asked(self):
@@ -345,7 +353,11 @@ class TheBoardsLine(unittest.TestCase):
                     node['Revealed'] = True
                     st['Run']['Position'] = system.neighbors(st['Run']['System'], node['Id'])[0]
                     break
-            game_text = [t for t, _ in (netrun.command(st, 'run:prog') or netrun.options(st)) if node['Ice']['Name'] in t and t.startswith(breaker['Name'])]
+            st['Run']['Scanned'] += [n['Id'] for n in st['Run']['System']['Nodes']]
+            netrun.command(st, 'run:prog')
+            if 'run:aim:' + breaker['Id'] in [c for _, c in netrun.options(st)]:
+                netrun.command(st, 'run:aim:' + breaker['Id'])
+            game_text = [t for t, _ in netrun.options(st) if node['Ice']['Name'] in t and t.startswith(breaker['Name'])]
             self.assertIn('Tech %d%%' % n, ' '.join(game_text))
             checked += 1
         self.assertGreater(checked, 10)

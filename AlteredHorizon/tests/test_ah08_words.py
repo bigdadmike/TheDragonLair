@@ -35,7 +35,7 @@ class Words(unittest.TestCase):
         self.assertIn('the patrols of {power}', city.ARRIVE['curfewed'])
         d = {'Name': 'Glass Grid', 'Mood': 'booming', 'Power': 'the Open Channel'}
         line = city.ARRIVE['booming'].format(district=d['Name'], power='the Open Channel', Power='The Open Channel')
-        self.assertIn('The Open Channel is hiring', line)
+        self.assertIn('There is work with the Open Channel', line)
 
     def test_heat_line_is_the_word(self):
         self.assertEqual(game.heat_line('the Dock Unions', 2), 'Heat with the Dock Unions: nobody yet.')

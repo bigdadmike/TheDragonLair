@@ -12,9 +12,9 @@ def fresh(seed=7):
     return game.new(person(seed))
 
 
-def lose_fight(st, cell):
+def lose_fight(st):
     st['Creds'] = 400
-    out = fight.start(st, game.here(st)['Power'], 1, 'Test.', taken_by_power=cell)
+    out = fight.start(st, game.here(st)['Power'], 1, 'Test.')
     for _ in range(3):
         st['Own'].append(1)
         game.command(st, game.options(st)[0][1])
@@ -63,16 +63,10 @@ class Horizon(unittest.TestCase):
 
 
 class FightRestores(unittest.TestCase):
-    def test_lost_to_a_power_is_the_cell_not_a_restore(self):
-        st = fresh()
-        lose_fight(st, cell=True)
-        self.assertFalse(fight.on(st))
-        self.assertEqual(st.get('Restores', 0), 0)
-
     def test_lost_with_nobody_to_take_you_is_a_restore(self):
         st = fresh()
         night = st['Night']
-        lose_fight(st, cell=False)
+        lose_fight(st)
         self.assertFalse(fight.on(st))
         self.assertEqual((st['Restores'], st['Hurt'], st['Night']), (1, 0, night + 1))
         self.assertEqual(st['Creds'], 400 - 40 - (360 * netrun.CLINIC_TENTH // 100))

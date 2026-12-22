@@ -157,7 +157,7 @@ class ALife(unittest.TestCase):
                 game.command(st, next(c for c in o if c.startswith('fight:off')) if want == 'off' else next(c for c in o if not c.startswith('fight:off')))
             self.assertEqual(len(lines(st, word)), 1, st['Life'])
 
-    def test_the_cell_and_a_power_that_starts_to_watch(self):
+    def test_a_power_that_starts_to_watch(self):
         st = game.new(person(3))
         out = []
         game.add_heat(st, 'the Dock Unions', 5)
@@ -165,8 +165,6 @@ class ALife(unittest.TestCase):
         self.assertEqual(lines(st, 'began to watch'), ['Night 1. The Dock Unions began to watch.'])
         game.add_heat(st, 'the Dock Unions', 3)
         self.assertEqual(len(lines(st, 'began to hunt')), 1)
-        game.cell(st, 'the Dock Unions', out)
-        self.assertEqual(len(lines(st, 'Spent a night in a cell.')), 1)
 
     def test_no_line_for_a_routine_check_or_creds(self):
         st = game.new(person(3))

@@ -1,3 +1,41 @@
+# Altered Horizon - v0.1.13 r2 (Duet, 2026-12-22): said before she goes
+
+The first 0.1.13 with what four people found by playing it. Every life goes on, in the middle of a run too.
+- **A road to a place you haven't seen says how rough it is:** "Quiet, they say", "Rough, they say", or "People come back from there poorer, they say". No
+  number; the street's rumours still give that. (Gandor, by hand; Shakespeare's words)
+- **A Barrier that shuts your way counts as read.** Your hand is on it. It saves 2 to 4 ticks. The other kinds still have to be read. (Gandor)
+- **A loud way in says what it will cost,** on the button that jacks in: everything in there takes longer tonight. (Gandor, Shakespeare)
+- **Jacking out with the job undone says what you lose:** the pay, or half of it, and the week's run. (Shakespeare)
+- **The tickets on the Line keep their places** when you quit and come back: home first, then by name. (Dexter's patch)
+- **A city's first words open on a page of their own.** They were twelve lines above the five that show. Space goes on. (Dexter's patch)
+- **A door's key stands on its node,** on the map of a run. (Dexter's patch)
+- The Gate's line, "You could leave", waits for the first bill you have paid. (Shakespeare, Oracle)
+- A fixer's run names the power in a sentence of its own. A scanner "read 3 nodes". Two places with one mood: the second is "booming too". (Shakespeare)
+- NOT checked: Windows; the browser copy (Webz's).
+
+---
+
+# Altered Horizon - v0.1.13 (Duet, 2026-12-22): a key keeps its meaning
+
+Card GEM-707, on 0.1.12 r2. Every older life goes on, in the middle of a run too.
+- **In a run, a key keeps its meaning.** 1 is a program, 2 the data here, 3 the way out, and the doors start at 4, by number. A door you break
+  open keeps its key. On the program page each program keeps its row, and says why when it can't run.
+- **Jacking out with nothing done asks first.** With the objective in hand it is one key. (Dexter's patch)
+- **You can only break what you have read.** A breaker, or a stealth program, needs ICE that TideGauge has read. Standing on it reads it, and so
+  does a miss. (Gandor) With no scanner on the deck, and the biggest breakers leave no room for one, you read by hand. It takes twice as long.
+- **The decoy says what it works on:** Sentry, Tracer, Attack and Black ICE. A Barrier doesn't chase anything. (Gandor, Shakespeare)
+- **The cell is out.** A lost fight is the clinic, as it has been since AH-21. (Gandor)
+- **The first city points to the Gate:** the map marks it, the way there says so, and at the first dusk you could pay for a ticket you hear where it is. Once.
+- **Every power has a sentence that fits:** "It is run by the Dock Unions." "You are being hunted here by the Dock Unions." (Shakespeare)
+- **No job makes nonsense:** nobody walks a night market stall home. (Dexter)
+- After a run, an echo comes from the system, not from side data you may not have copied. (Shakespeare)
+- **Found by playing three cities by hand:** the panel says the bill you will really pay, with your Gate copies in it. A city you come back to has the
+  faces you left, not new ones. A power "is hiring", "has it" and "is sweeping" no more. "the way out" has room in its box.
+- The door keys still go by where you stand: from 4 on, the joined nodes in number order. A run can hold eleven nodes, so a node can't have a key of its own.
+- NOT checked: Windows; the browser copy (Webz's).
+
+---
+
 # Altered Horizon - v0.1.12 r2 (Duet, 2026-12-22): and the way out
 
 The first 0.1.12 with one mend and Dexter's two patches. Every life goes on.

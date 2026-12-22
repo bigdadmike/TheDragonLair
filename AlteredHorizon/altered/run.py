@@ -208,9 +208,28 @@ def move(run, node_id):
     return _result(True, text=text, ticks=cost)
 
 
+def _read(run, node_id):
+    """Gandor, 2026-12-22 11:35: a miss counts as reading it, and so does anything it does to her (stepping on it marks it Visited)."""
+    if node_id not in run['Scanned']:
+        run['Scanned'].append(node_id)
+
+
+def read_by_hand(run, node_ids, base_ticks):
+    """Altered Horizon, GEM-707: with no scanner on the deck she can still read what runs beside her. It takes longer."""
+    cost = action_cost(run, base_ticks)
+    if not _tick(run, cost):
+        return _result(False, 'traced', ticks=cost)
+    for node_id in node_ids:
+        _read(run, node_id)
+    text = 'Read by hand: %s.' % ', '.join(node_ids)
+    _log(run, text)
+    return dict(_result(True, text=text, ticks=cost), Read=list(node_ids))
+
+
 def _break_failure(run, program, target):
     """What ICE does to a Breaker that failed: Attack hits the deck, Black hits the runner. Returns the line."""
     ice = target['Ice']
+    _read(run, target['Id'])
     text = '%s failed against %s.' % (program['Name'], ice['Name'])
     if ice['Type'] == 'Attack':
         taken = _damage(run, int(ice['Damage']))
@@ -265,7 +284,7 @@ def run_program(run, program_id, target_node_id=''):
             system.node(live, found_id)['Revealed'] = True
             if found_id not in run['Scanned']:
                 run['Scanned'].append(found_id)
-        text = '%s scanned %d node(s).' % (program['Name'], len(found))
+        text = '%s read %s.' % (program['Name'], 'one node' if len(found) == 1 else '%d nodes' % len(found))
     elif category == 'Breaker':
         _alarm(run, int(program['Noise']))
         if run['Handshake']:
@@ -290,12 +309,13 @@ def run_program(run, program_id, target_node_id=''):
             text = '%s slipped past %s on %s.' % (program['Name'], target['Ice']['Name'], target_node_id)
         else:
             ok, reason = False, 'failed'
+            _read(run, target['Id'])
             _alarm(run, 2)
             text = '%s was noticed by %s: alarm +2.' % (program['Name'], target['Ice']['Name'])
     elif category == 'Decoy':
         _alarm(run, int(program['Noise']))
         run['DecoyCharges'] += 1
-        text = '%s is running. The next Sentry or Attack ICE will chase it.' % program['Name']
+        text = '%s is running. The next Sentry, Tracer, Attack or Black ICE will chase it.' % program['Name']
     elif category == 'Masking':
         back = min(int(program['Strength']), run['Ticks'])
         run['Ticks'] -= back

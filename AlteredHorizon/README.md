@@ -1,5 +1,8 @@
 **To install (once, and after each update):** double-click `Install-Game.cmd`. It checks for Python, adds pygame for you if it is missing, and puts Altered Horizon on your Desktop and in Start > Simulacrum Studios with its own icon. Your saves stay in this folder. (0.1.8.1)
 
+**New in 0.1.13:** in a run 1, 2 and 3 always mean the same thing, leaving with nothing done asks first, a breaker needs ICE you have read, and the first city
+shows you where the Gate is. The second copy (r2) says how rough a new district is before you walk in, and gives a new city's first words a page of their own.
+
 **New in 0.1.12:** what the board says about a run is true, the way out included, Black ICE says its price before you step, and H shows everything the last move said.
 
 **New in 0.1.11:** dangerous districts pay much more, the city's moods move after every bill, somebody at the back of the board sells
@@ -16,8 +19,8 @@ NEW IN AH-3 (Gandor's RULINGS-H1, sections 1-8 and 12):
 - **A job is three beats:** the way in (slip, talk, break or force), the take, the way out (run, bluff, hold or vanish).
   For each beat you pick the way and the price of a miss - LOUD (heat), HURT, or SHORT (half pay, the take only) - and
   both are on the button with the odds. Two misses and the job is blown. A clean job cools you a point.
-- **Heat is per power:** nobody, NOTICED, WATCHED (their boards shrink, their rooms cost double), HUNTED (sweeps, and a
-  cell if one catches you). It cools each night you spend outside their districts. That is why you move.
+- **Heat is per power:** nobody, NOTICED, WATCHED (their boards shrink, their rooms cost double), HUNTED (sweeps, and the
+  clinic if you lose to one). It cools each night you spend outside their districts. That is why you move.
 - **The bill:** 250 creds every seventh night for the deck's loan and your capsule. Miss it and it rolls over with fifty on top.
 - **Moods change a rule each:** booming pays more, starving less, a festival helps talk and bluff, watched makes LOUD
   louder, flooded makes moving slow, too quiet has one hard job at double pay, curfew hardens the way in after dusk.
@@ -51,7 +54,7 @@ What is in AH-2:
   runs it and a danger. Shakespeare's arrival line plays when you walk in. Districts you have not seen show as "?".
 - **Work:** three small jobs a day on each district's board. A job is one shown d20 check on the ability it needs; your
   line of work adds +2 where it fits; the odds are on the button. Danger pays more and is harder.
-- **Heat and hurt:** a miss raises one of them. Lie low or see a street medic. Go too far and a clinic or a cell takes a
+- **Heat and hurt:** a miss raises one of them. Lie low or see a street medic. Go too far and a clinic takes a
   cut and puts you back on the street. Nobody dies.
 - **Your own dice:** the game shows the roll it needs and you type your d20.
 - **The journal** (J): numbered entries, Gold Box style.

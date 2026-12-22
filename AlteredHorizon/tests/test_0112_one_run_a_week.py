@@ -45,13 +45,13 @@ class HuntedSaysTheClinic(unittest.TestCase):
         st = at(3)
         power = game.here(st)['Power']
         st['Heat'][power], st['Hurt'], st['Creds'] = 9, 0, 859
-        said = [t for t in game.near_lines(st) if 'hunting you here' in t]
+        said = [t for t in game.near_lines(st) if 'being hunted here' in t]
         self.assertEqual(len(said), 1)
         self.assertNotIn('cell', said[0])
         cut = game.clinic_cut(859)
         self.assertIn('(%d as you stand)' % cut, said[0])
         st['Heat'][power], before = 9, st['Restores'] if 'Restores' in st else 0
-        out = fight.start(st, power, 3, 'x', taken_by_power=False)          # as spend() starts it for a hunted player
+        out = fight.start(st, power, 3, 'x')          # as spend() starts it for a hunted player
         st['Hurt'] = 2
         from altered import rng
         for seed in range(200):

@@ -135,9 +135,9 @@ ARRIVE = {
     'curfewed': "{district} is under curfew. The shutters are down, the drones are up, and the patrols of {power} want to know why you are not at home.",
     'festive': "{district} is having a festival. Lanterns, drums, fried everything. Half the district is drunk and the other half is working the crowd.",
     'starving': "{district} is hungry. The stalls are empty and the queues are long, and everyone looks at your bag before they look at your face.",
-    'booming': "{district} is booming. New towers, new money, scaffolding on everything. {Power} is hiring, and not asking what you did before.",
+    'booming': "{district} is booming. New towers, new money, scaffolding on everything. There is work with {power}, and nobody asks what you did before.",
     'flooded': "{district} is under a hand of water. People wade to work with their shoes round their necks. The lower levels are somebody else's problem now.",
-    'watched': "{district} is watched. A lens on every corner turns to follow you, politely. {Power} already knows what you had for breakfast.",
+    'watched': "{district} is watched. A lens on every corner turns to follow you, politely. Somebody at {power} already knows what you had for breakfast.",
     'feuding': "{district} is at war with itself. Two colours of paint on every wall, and you are wearing neither. Choose a side of the street.",
     'quiet - too quiet': "{district} is quiet. No hawkers, no music, no kids. A place this size is never quiet by accident.",
 }
