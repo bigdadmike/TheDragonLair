@@ -1,7 +1,7 @@
 # Ninth Lamp - browser build (pygbag). Same game as view/play.py; the loop yields to the browser each frame.
 # Doc 12-08: the page scales the canvas, and clicks landed on the wrong tile. The mouse is read from the page here,
 # in the canvas's own pixels, and handed to the game as if pygame had said it.
-import asyncio, os, sys
+import asyncio, os, sys, traceback
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'view'))
@@ -95,6 +95,7 @@ def fix(ev):
 
 
 play.SAVE = os.path.join(tempfile.gettempdir(), 'ninthlamp_web.json')
+play.KEYS_LINE = play.WEB_KEYS_LINE          # GEM-525: no F5, F9 or "Esc quit" on a page
 
 
 async def main():
@@ -111,11 +112,39 @@ async def main():
         with open(play.SAVE, encoding='utf-8') as h:
             return json.load(h)
 
+    def draw_only():
+        """One frame, not shown and not saved: does this game draw?"""
+        flip_now, pygame.display.flip = pygame.display.flip, lambda: None
+        try:
+            v.draw()
+        finally:
+            pygame.display.flip = flip_now
+
     def restore(obj):
-        with open(play.SAVE, 'w', encoding='utf-8') as h:
-            json.dump(obj, h)
-        play.load(v.w)
-        v.setup = None
+        """GEM-525: the save goes into a new world and is drawn there first; if it cannot be, the running game is untouched."""
+        if not isinstance(obj, dict) or not isinstance(obj.get('party'), list) or not obj['party'] or 'map_id' not in obj:
+            raise ValueError('not a Ninth Lamp save')
+        kept, style = dict(v.__dict__), play.rules.STYLE
+        try:
+            with open(play.SAVE, 'w', encoding='utf-8') as h:
+                json.dump(obj, h)
+            nw = world.World()
+            play.load(nw)
+            if not (0 <= nw.y < len(nw.m(nw.map_id)['Rows']) and 0 <= nw.x < len(nw.m(nw.map_id)['Rows'][nw.y])):
+                raise ValueError('that place is off the map')
+            v.w, v.setup, v.journal_open, v.life_open, v.ask_die, v.typed = nw, None, False, None, None, ''
+            v.stop_walk()
+            draw_only()
+            v.life_open = 0                                   # the company's pages read what the map does not
+            draw_only()
+            v.life_open, v.journal_open = None, True
+            draw_only()
+            v.journal_open = False
+        except Exception:
+            v.__dict__.clear()
+            v.__dict__.update(kept)
+            play.rules.STYLE = style
+            raise
         v.say(['Welcome back. The lamp is where you left it.'])
 
     bar = websave.Bar(pygame, play.W, keys=(('Type', 0), ('Talk', pygame.K_t), ('Journal', pygame.K_j), ('Lives', pygame.K_l)))
@@ -129,23 +158,46 @@ async def main():
         _flip()
     pygame.display.flip = flip
     clock = pygame.time.Clock()
-    run = True
-    while run:
-        for ev in pygame.event.get():
-            ev = fix(ev)
-            if ev.type == pygame.QUIT:
-                run = False
-                continue
-            if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and keeper.click(ev.pos):
-                continue
-            run = play.handle(v, v.w, ev) and run
-            if ev.type in (pygame.MOUSEBUTTONDOWN, pygame.KEYDOWN):
+    good, trips = snapshot(), 0                               # the last calm moment that drew
+    where = lambda: (getattr(v.w, 'map_id', None), getattr(v.w, 'x', None), getattr(v.w, 'y', None))
+    while True:
+        try:
+            acted = False
+            for ev in pygame.event.get():
+                ev = fix(ev)
+                if ev.type == pygame.QUIT or (ev.type == pygame.KEYDOWN and ev.key in (pygame.K_F5, pygame.K_F9)):
+                    continue                                  # the PC's file keys: the page keeps the game itself
+                if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and keeper.click(ev.pos):
+                    continue
+                play.handle(v, v.w, ev)                       # GEM-525: Esc says "quit" to the PC window; a page has nothing to quit to
+                acted = acted or ev.type in (pygame.MOUSEBUTTONDOWN, pygame.KEYDOWN)
+            at = where()
+            v.walk_tick()
+            acted = acted or where() != at                    # NL-05 (NetRunner): a clicked walk steps over many frames; save where it ends
+            if acted:
+                draw_only()                                   # it draws, so it may be saved
                 keeper.moved()
-        at = (getattr(v.w, 'map_id', None), getattr(v.w, 'x', None), getattr(v.w, 'y', None))
-        v.walk_tick()
-        if (getattr(v.w, 'map_id', None), getattr(v.w, 'x', None), getattr(v.w, 'y', None)) != at:
-            keeper.moved()                                # NL-05 (NetRunner): a clicked walk steps over many frames; save where it ends
-        v.draw()
+                good = snapshot() or good
+            v.draw()
+            trips = 0
+        except Exception:                                     # GEM-525: a step that cannot be shown does not stop the page
+            traceback.print_exc()
+            trips += 1
+            keeper.dirty = False
+            try:
+                if good is None or trips > 2:
+                    raise ValueError('nothing good to go back to')
+                restore(good)
+                websave.put(keeper.key, good)
+                bar.say('That step did not work. Your game is back where it was.', 300)
+            except Exception:
+                if good is not None:
+                    websave.put(keeper.key + ':bad', good)
+                websave.clear(keeper.key)
+                v.__init__(screen, world.World())
+                v.setup = looks.new_setup()
+                good, trips = None, 0
+                bar.say('That game could not go on. A copy is kept; here is a new one.', 300)
         clock.tick(30)
         await asyncio.sleep(0)
 

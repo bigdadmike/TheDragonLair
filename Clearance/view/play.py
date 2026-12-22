@@ -28,6 +28,7 @@ ART = os.path.join(ROOT, '..', 'art')
 if not os.path.isdir(ART):
     ART = os.path.join(ROOT, 'art')
 SAVE = os.path.join(ROOT, 'saves', 'clearance.json')
+SAVE_PILL = 'F5 Save · F9 Load'                        # the browser copy sets its own (web/main.py)
 AUTO = os.path.join(ROOT, 'saves', 'clearance_autosave.json')
 
 W, H = 1920, 1080
@@ -363,7 +364,7 @@ class View(object):
 
         rx = clip_r.right - 12
         for txt, fg_c in (
-            ('F5 Save · F9 Load', DIM),
+            (SAVE_PILL, DIM),
             ('Own d20' if w.own_dice else 'SUNNY Rolls', WELL if not w.own_dice else SUN),
             (rules.STYLE_NAME.get(w.style, 'In the Thick of It'), INK),
         ):
