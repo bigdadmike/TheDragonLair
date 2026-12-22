@@ -33,6 +33,6 @@ The levels are a guide, not a wall. Foes in the far regions are tougher. Every t
 
 **Quests you left.** If you are knocked out or walk away, an open quest's link stays on its board with "(pick it up again)". It disappears only once the quest is done.
 
-**Saving.** The game saves itself to "autosave" when you rest, travel or change place. Continue from the title screen. Ctrl+S saves by your character's name.
+**Saving.** The game saves itself when you rest, travel or change place. Continue from the title screen. Ctrl+S saves too. Each wanderer has saves of their own.
 
 **Inside a Deep Place.** With pictures on, a Deep Place is drawn from inside, the way you see it: the walls running away from you, an opening on the left or right, a door ahead, a stair cut into the floor, and the way back. Click a way to take it. When something waits ahead to be fought, its eyes shine in the dark. Every way is also a reply below.

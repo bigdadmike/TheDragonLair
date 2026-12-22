@@ -195,8 +195,10 @@ def scene(state, town, name, home):
                 ch.append(gm._fight(htext, [['tollthug', max(1, min(4, lv // 2 + 1))]], key + '-fixed', home))
             else:
                 ch.append(gm._ck(htext, skill, dc + gm.tier(state), key + '-fixed', key + '-fail', what='help with the ' + kind))
-    else:
+    elif t.get('HandDay') != state['Day']:                    # 1.9.66 (GEM-508): once a day in each town
         ch.append({'Text': 'Lend a hand around town for the day (it all helps).', 'Do': {'xp': 10 * lv}, 'Goto': key + '-hand'})
+    else:
+        text.append('You have lent a hand here today. There will be more to do tomorrow.')
     if t['Mood'] >= 80 and t.get('Helped', 0) >= 2 and ('gm-gift-%s' % town) not in state['Flags']:
         ch.insert(0, {'Text': 'Accept the town\'s thanks.', 'Do': {'flag': 'gm-gift-%s' % town, 'artifact': 1, 'give': {'Water': 4, 'Stim': 2}, 'xp': 50 * lv}, 'Goto': home})
         text.append('People stop you in the street to say thank you. The council has something for you.')
@@ -229,6 +231,7 @@ def settle(state):
             t['Helped'] = t.get('Helped', 0) + 1
             t['Signs'] = (t['Signs'] + ['the day you helped with the %s' % crisis])[-4:]
         elif kind == 'hand':
+            t['HandDay'] = state['Day']
             push(t, 'Mood', 1, 0)
             push(t, 'Stores', 1, 0)
         state['Flags'].remove(f)

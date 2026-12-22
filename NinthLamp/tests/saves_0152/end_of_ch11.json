@@ -1,0 +1,272 @@
+{
+ "map_id": "wickmere",
+ "x": 9,
+ "y": 8,
+ "facing": "E",
+ "flags": [
+  "seen=wickmere"
+ ],
+ "played": [
+  "ch11:s01",
+  "ch11:s08"
+ ],
+ "items": [],
+ "steps": 0,
+ "since_send": 99,
+ "sends": 0,
+ "dark_on": false,
+ "scene": null,
+ "talking": null,
+ "over": true,
+ "last_journal": "",
+ "style": "thick",
+ "own_dice": false,
+ "party": [
+  {
+   "Name": "Galen",
+   "Species": "Human",
+   "Class": "Fighter",
+   "Level": 1,
+   "Abilities": {
+    "STR": 15,
+    "CON": 14,
+    "DEX": 13,
+    "WIS": 12,
+    "CHA": 10,
+    "INT": 8
+   },
+   "Skills": [
+    "Athletics",
+    "Perception"
+   ],
+   "Stance": "hold the line",
+   "Threads": {
+    "person": "Morwen, his sister, who keeps the ferry at home and has never once let him pay the fare.",
+    "place": "the mill pond at home, where he learned to swim, and later taught Morwen.",
+    "promise": "to bring the ferry rope back. He took it when he left, to tie his pack, and she has been using a worse one since."
+   },
+   "First": "I am not clever. I am in the way. That is usually enough.",
+   "Memory": "Breakfast at the ferry house: porridge, and Morwen stealing the honey.",
+   "MaxHp": 12,
+   "Hp": 12,
+   "Life": [
+    "A Human Fighter. Set out on the King's Road from the sea."
+   ]
+  },
+  {
+   "Name": "Elspet",
+   "Species": "Dwarf",
+   "Class": "Cleric",
+   "Level": 1,
+   "Abilities": {
+    "WIS": 15,
+    "CON": 14,
+    "STR": 13,
+    "CHA": 12,
+    "INT": 10,
+    "DEX": 8
+   },
+   "Skills": [
+    "Medicine",
+    "Religion"
+   ],
+   "Stance": "mend",
+   "Threads": {
+    "person": "Father Hywel, the old priest who taught her letters and prayers, both badly, and both with great patience.",
+    "place": "the chapel under the hill, where the candles were never allowed to go out.",
+    "promise": "to say Father Hywel's name every dusk, so that someone does."
+   },
+   "First": "Hold still. It will hurt more if you are brave about it.",
+   "Memory": "The smell of the chapel candles on a cold morning.",
+   "MaxHp": 10,
+   "Hp": 10,
+   "Life": [
+    "A Dwarf Cleric. Set out on the King's Road from the sea."
+   ]
+  },
+  {
+   "Name": "Celyn",
+   "Species": "Halfling",
+   "Class": "Rogue",
+   "Level": 1,
+   "Abilities": {
+    "DEX": 15,
+    "CON": 14,
+    "WIS": 13,
+    "INT": 12,
+    "CHA": 10,
+    "STR": 8
+   },
+   "Skills": [
+    "Stealth",
+    "Sleight of Hand",
+    "Perception",
+    "Investigation"
+   ],
+   "Stance": "skirmish",
+   "Threads": {
+    "person": "Nesta, her oldest friend, who lent her a silver coin when they were nine and has never once asked for it back.",
+    "place": "the roof of the tannery, where you can see the whole town and nobody thinks to look up.",
+    "promise": "to give Nesta back her coin, which Celyn has carried, unspent, for twenty years."
+   },
+   "First": "Nobody saw me. That is the whole trick. Nobody ever looks up.",
+   "Memory": "Sitting on the tannery roof at sunset, eating a pear that was not hers.",
+   "MaxHp": 10,
+   "Hp": 10,
+   "Life": [
+    "A Halfling Rogue. Set out on the King's Road from the sea."
+   ]
+  },
+  {
+   "Name": "Idwal",
+   "Species": "Elf",
+   "Class": "Wizard",
+   "Level": 1,
+   "Abilities": {
+    "INT": 15,
+    "DEX": 14,
+    "CON": 13,
+    "WIS": 12,
+    "CHA": 10,
+    "STR": 8
+   },
+   "Skills": [
+    "Arcana",
+    "History"
+   ],
+   "Stance": "bear the light",
+   "Threads": {
+    "person": "Mistress Gwenllian, the teacher who sent him away from her school, for his own good she said, and was right.",
+    "place": "her library, which has one window, and one chair by it that was his.",
+    "promise": "to finish her book. She wrote eleven chapters on the lamps of the King's Road, and died before the twelfth."
+   },
+   "First": "I have read about this. Not enough. Nobody has read enough about this.",
+   "Memory": "The sound of rain on the library's one window.",
+   "MaxHp": 7,
+   "Hp": 7,
+   "Life": [
+    "An Elf Wizard. Set out on the King's Road from the sea."
+   ]
+  }
+ ],
+ "chapter": "ch11",
+ "journal": {
+  "lines": [
+   {
+    "Id": 1,
+    "Who": "Galen",
+    "Kind": "thread",
+    "Text": "person: Morwen, his sister, who keeps the ferry at home and has never once let him pay the fare.",
+    "Gone": false
+   },
+   {
+    "Id": 2,
+    "Who": "Galen",
+    "Kind": "thread",
+    "Text": "place: the mill pond at home, where he learned to swim, and later taught Morwen.",
+    "Gone": false
+   },
+   {
+    "Id": 3,
+    "Who": "Galen",
+    "Kind": "thread",
+    "Text": "promise: to bring the ferry rope back. He took it when he left, to tie his pack, and she has been using a worse one since.",
+    "Gone": false
+   },
+   {
+    "Id": 4,
+    "Who": "Galen",
+    "Kind": "memory",
+    "Text": "Breakfast at the ferry house: porridge, and Morwen stealing the honey.",
+    "Gone": false
+   },
+   {
+    "Id": 5,
+    "Who": "Elspet",
+    "Kind": "thread",
+    "Text": "person: Father Hywel, the old priest who taught her letters and prayers, both badly, and both with great patience.",
+    "Gone": false
+   },
+   {
+    "Id": 6,
+    "Who": "Elspet",
+    "Kind": "thread",
+    "Text": "place: the chapel under the hill, where the candles were never allowed to go out.",
+    "Gone": false
+   },
+   {
+    "Id": 7,
+    "Who": "Elspet",
+    "Kind": "thread",
+    "Text": "promise: to say Father Hywel's name every dusk, so that someone does.",
+    "Gone": false
+   },
+   {
+    "Id": 8,
+    "Who": "Elspet",
+    "Kind": "memory",
+    "Text": "The smell of the chapel candles on a cold morning.",
+    "Gone": false
+   },
+   {
+    "Id": 9,
+    "Who": "Celyn",
+    "Kind": "thread",
+    "Text": "person: Nesta, her oldest friend, who lent her a silver coin when they were nine and has never once asked for it back.",
+    "Gone": false
+   },
+   {
+    "Id": 10,
+    "Who": "Celyn",
+    "Kind": "thread",
+    "Text": "place: the roof of the tannery, where you can see the whole town and nobody thinks to look up.",
+    "Gone": false
+   },
+   {
+    "Id": 11,
+    "Who": "Celyn",
+    "Kind": "thread",
+    "Text": "promise: to give Nesta back her coin, which Celyn has carried, unspent, for twenty years.",
+    "Gone": false
+   },
+   {
+    "Id": 12,
+    "Who": "Celyn",
+    "Kind": "memory",
+    "Text": "Sitting on the tannery roof at sunset, eating a pear that was not hers.",
+    "Gone": false
+   },
+   {
+    "Id": 13,
+    "Who": "Idwal",
+    "Kind": "thread",
+    "Text": "person: Mistress Gwenllian, the teacher who sent him away from her school, for his own good she said, and was right.",
+    "Gone": false
+   },
+   {
+    "Id": 14,
+    "Who": "Idwal",
+    "Kind": "thread",
+    "Text": "place: her library, which has one window, and one chair by it that was his.",
+    "Gone": false
+   },
+   {
+    "Id": 15,
+    "Who": "Idwal",
+    "Kind": "thread",
+    "Text": "promise: to finish her book. She wrote eleven chapters on the lamps of the King's Road, and died before the twelfth.",
+    "Gone": false
+   },
+   {
+    "Id": 16,
+    "Who": "Idwal",
+    "Kind": "memory",
+    "Text": "The sound of rain on the library's one window.",
+    "Gone": false
+   }
+  ],
+  "unnoticed": [],
+  "next": 17
+ },
+ "heard": {}
+}

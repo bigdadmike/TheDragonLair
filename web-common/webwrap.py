@@ -17,6 +17,7 @@
 #   - typing: a browser letter comes as TEXTINPUT, Shift is read from the page, each key lands once;
 #   - saves in the browser after every move, and the Menu / Save file / Load file / New game bar (websave.py);
 #   - Esc never ends the page (AH-06): only the PC window quits.
+import traceback
 import asyncio
 import pygame
 import websave
@@ -115,22 +116,45 @@ def setup(title, key, filename, size, make, snapshot, restore, keys=(), bar_y=6)
 
 
 async def loop(v, keeper, handle, tick=None, draw=None, fps=30):
+    """One frame after another. A step that cannot be shown does not stop the page: the game goes back to the last one that could."""
     clock = pygame.time.Clock()
+    good, trips = keeper.snapshot(), 0
     while True:
-        for ev in pygame.event.get():
-            ev = fix(ev)
-            if ev.type == pygame.QUIT:
-                continue                                   # a page cannot quit
-            if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and keeper.click(ev.pos):
-                continue
-            handle(v, ev)                                  # Esc's False ends the PC window, never the page (AH-06)
-            if ev.type in (pygame.MOUSEBUTTONDOWN, pygame.KEYDOWN):
+        try:
+            acted = False
+            for ev in pygame.event.get():
+                ev = fix(ev)
+                if ev.type == pygame.QUIT:
+                    continue                                   # a page cannot quit
+                if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and keeper.click(ev.pos):
+                    continue
+                handle(v, ev)                                  # Esc's False ends the PC window, never the page (AH-06)
+                if ev.type in (pygame.MOUSEBUTTONDOWN, pygame.KEYDOWN):
+                    acted = True
+            if tick:
+                tick(v, clock.get_time() / 1000.0)
+            if draw:
+                draw(v)
+            if acted:                                          # it drew, so it may be saved
                 keeper.moved()
-        if tick:
-            tick(v, clock.get_time() / 1000.0)
-        if draw:
-            draw(v)
-        pygame.display.flip()
+                good = keeper.snapshot() or good
+            pygame.display.flip()
+            trips = 0
+        except Exception:
+            traceback.print_exc()
+            trips += 1
+            keeper.dirty = False
+            if good is None or trips > 2:                      # nothing good to go back to: a copy is kept, and a fresh start
+                if good is not None:
+                    websave.put(keeper.key + ':bad', good)
+                websave.clear(keeper.key)
+                keeper.bar.say('That game could not go on. A copy is kept; here is a new one.', 300)
+                websave.reload_page()
+                good, trips = None, 0
+            else:
+                keeper.restore(good)
+                websave.put(keeper.key, good)
+                keeper.bar.say('That step did not work. Your game is back where it was.', 300)
         clock.tick(fps)
         await asyncio.sleep(0)
 

@@ -429,6 +429,8 @@ def command(st, cmd):
             dc = dc_for(chance, st)
             r = _roll(st)
             out.extend(dice.check_lines('%s, Tech' % st['C']['Name'], r, parts, dc))
+            if st.get('Job'):
+                st['Job']['Shaken'] = False             # GEM-541: "the next beat is at -2" is one roll, here as on the street
             return dice.passed(r, parts, dc)
         keep, run_mod.beats = run_mod.beats, shown
         try:

@@ -29,8 +29,13 @@ if not defined PY (
   if not errorlevel 1 set "PY=python"
 )
 if not defined PY goto nopython
+rem Windows' own stand-in answers to "python" without being Python, so ask it to run, and ask its version.
+%PY% -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>nul
+if errorlevel 1 goto nopython
 echo   Python found.
+set "FAILED="
 for %%P in (%PKGS%) do call :need %%P
+if defined FAILED goto nopkg
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$w = New-Object -ComObject WScript.Shell; $here = $env:HERE; $desk = [Environment]::GetFolderPath('Desktop'); $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Simulacrum Studios'; New-Item -ItemType Directory -Force $menu | Out-Null; foreach ($p in @(@($env:GAME, $env:PLAY, $env:ICON), @($env:GAME2, $env:PLAY2, $env:ICON2))) { if ($p[0] -and (Test-Path (Join-Path $here $p[1]))) { foreach ($dir in @($desk, $menu)) { $s = $w.CreateShortcut((Join-Path $dir ($p[0] + '.lnk'))); $s.TargetPath = (Join-Path $here $p[1]); $s.WorkingDirectory = $here; if (Test-Path (Join-Path $here $p[2])) { $s.IconLocation = (Join-Path $here $p[2]) + ',0' }; $s.WindowStyle = 7; $s.Description = $p[0] + ' (Simulacrum Studios)'; $s.Save() }; Write-Host ('   Shortcut: ' + $p[0]) } }; foreach ($o in @($env:OLD1, $env:OLD2)) { if ($o) { Remove-Item -LiteralPath (Join-Path $desk $o) -ErrorAction SilentlyContinue } }"
 if errorlevel 1 goto noshortcut
 echo.
@@ -46,10 +51,21 @@ goto :eof
 if not errorlevel 1 goto :eof
 echo   %GAME% needs %1, which is not on this PC yet. Installing it for you only...
 %PY% -m pip install --user %1
+%PY% -c "import %1" >nul 2>nul
+if errorlevel 1 set "FAILED=%1"
 goto :eof
 
 :nofolder
 echo   I cannot find %PLAY% next to me. Unzip the whole game folder first, then run me from inside it.
+echo.
+pause
+goto :eof
+
+:nopkg
+echo.
+echo   Not finished: %FAILED% could not be installed, and %GAME% needs it to run.
+echo   Check that this PC is online, then double-click me again.
+echo   If it still fails, your Python may be too new for it: install "Python 3.13" from the Microsoft Store and try once more.
 echo.
 pause
 goto :eof

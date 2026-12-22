@@ -3,49 +3,49 @@
  "People": {
   "king": {
    "Where": "the Arrears",
-   "Look": "The king (Scenes 4 to 12)",
+   "Look": "The king.",
    "Words": {
     "NAME": [
-     null
+     "I had one. It is the only thing I have not kept."
     ],
     "JOB": [
-     null
+     "I keep. I was to have ruled. Keeping turned out to be what there was."
     ],
     "CROWN": [
-     null
+     "It is in seven pieces and you are carrying most of them. I do not want it back. I want it to stop."
     ],
     "LAMPS": [
-     null
+     "They lit them against me, with my own name. I am told I stood and watched the first. Ask me why tomorrow."
     ],
     "DEBT": [
-     null
+     "Nobody owes me. Everybody owes each other, and I hold the book."
     ],
     "WIFE": [
-     null
+     "Hers, not mine. I never had one. I had a road."
     ],
     "BYE": [
-     null
+     "Good evening. Mind the third step; it is not always there."
     ],
     "UNKNOWN": [
-     null
+     "It will be on a shelf. Everything is."
     ]
    }
   },
   "amabel": {
    "Where": "the Arrears",
-   "Look": "Amabel (Scene 6, if awake or woken)",
+   "Look": "Amabel.",
    "Words": {
     "NAME": [
-     null
+     "Amabel. Write it on his hand."
     ],
     "OSWIN": [
-     null
+     "Forty years, and he will not have changed his boots."
     ],
     "LAMP": [
-     null
+     "I never minded it. It was him I sat up for."
     ],
     "BYE": [
-     null
+     "I know the way. It is uphill."
     ],
     "UNKNOWN": [
      "Ask me something I have kept."
@@ -54,19 +54,19 @@
   },
   "ysmay": {
    "Where": "the Arrears",
-   "Look": "Ysmay (Scenes 9 to 12)",
+   "Look": "Ysmay.",
    "Words": {
     "NAME": [
-     null
+     "Ysmay. All of it, now. Every year."
     ],
     "YEARS": [
-     null
+     "I wanted them back so much. Nobody tells you they come back empty."
     ],
     "KING": [
-     null
+     "He is not wicked. I wish he were. I could have robbed a wicked man."
     ],
     "BYE": [
-     null
+     "Go on. I am thinking."
     ],
     "UNKNOWN": [
      "Ask me something I have kept."

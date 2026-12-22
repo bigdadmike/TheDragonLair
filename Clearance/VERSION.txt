@@ -1,4 +1,4 @@
-CLEARANCE 0.4.2
-Base: Clearance_v0.4.1 (P1 CLR-15 / P1 GEM-46 / P1 GEM-50 triple-PASS)
-Card: P2 GEM-32 (Readable cards from day one + Tally GEM-50 v0.4.2 polish fixes)
-Built: 2026-12-18 PT by Anvil (Antigravity)
+CLEARANCE 0.4.3
+Base: Clearance_v0.4.2 (GitHub main 374e052)
+Card: GEM-688 (GEM-561, GEM-560 and clearance_0.4.2_window_WBZ.patch)
+Built: 2026-12-22 PT by Duet

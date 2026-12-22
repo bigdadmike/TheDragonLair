@@ -532,6 +532,8 @@ def spend(st, n, out, whole=False):
     for _ in range(n):
         st['Watch'] += 1
         d = here(st)
+        if st['Hurt'] >= HURT_MAX:                           # GEM-541: at three hurts the clinic has her; no sweep and no trouble finds her
+            continue
         if heat(st, d) >= 8 and not st['Over'] and not whole:
             ab = max(('Nerve', 'Reflex'), key=lambda a: st['C']['Scores'][a])
             p, dc = parts(st, ab), 12 + tier(st, d)
@@ -849,7 +851,7 @@ def beat(st, cmd, out):
         else:
             j['Short'] = True
             out.append('The take comes up SHORT: half the pay.')
-        if j['Shaken']:
+        if j['Shaken'] and j['Beat'] < 2 and j['Misses'] < 2:    # GEM-541: only while a beat is still to come
             out.append('It went badly: the next beat is at -2.')
         note(st, '%s, %s: missed (%s).' % (j['Text'], BEATS[b], price))
     j['Beat'] += 1
@@ -901,6 +903,7 @@ def run_take(st, cmd, out):
         note(st, '%s, the take: the run came out short.' % j['Text'])
     else:
         j['Misses'] = 2
+        j['RunLost'] = True                              # GEM-541: the run itself blew the job, whatever the way in was
         j['Marks'].append('loud' if s['Status'] == 'traced' else 'hurt')
         if s['Status'] == 'traced':
             add_heat(st, j['Power'], loud(j))
@@ -909,6 +912,7 @@ def run_take(st, cmd, out):
             cut = min(st['Creds'], netrun.CLINIC_CUT)
             cut += (st['Creds'] - cut) * netrun.CLINIC_TENTH // 100
             restore(st, cut, out, 'Flatlined in a run.')
+            j['Restored'] = True
             life(st, 'Flatlined in a system, and was brought back.')
         elif s['Status'] == 'deckfail':
             st['Hurt'] += netrun.DECKFAIL_HURT
@@ -925,8 +929,8 @@ def wrap(st, out):
     if j['Misses'] >= 2 or j['Beat'] >= 3:
         if j['Misses'] >= 2:
             st['Blown'] += 1
-            out.append('Two misses: the job is BLOWN. No pay.')
-            if j['Tier'] >= 3:
+            out.append('%s: the job is BLOWN. No pay.' % ('The run is lost' if j.get('RunLost') else 'Two misses'))
+            if j['Tier'] >= 3 and not j.get('Restored'):     # GEM-541: a restore has just cleared her hurts; it does not add one
                 st['Hurt'] += 1
                 out.append('And at this tier it costs a hurt on the way out: %d of %d.' % (st['Hurt'], HURT_MAX))
             note(st, '%s: blown.' % j['Text'])

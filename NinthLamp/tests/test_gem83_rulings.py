@@ -1,7 +1,7 @@
 """P1 GEM-83 (Anvil 12-18): Clock's locked GM_Ruling_GEM-41_NinthLamp_CLOCK.md fixes in The Ninth Lamp v0.15.2.
 
 Verifies:
-1. VERSION == '0.15.2'.
+1. VERSION is 0.15.2 or later (the rulings stay in).
 2. ch02:s05 Reply 2 ("Keep the hand-lamp lit all night and sit close.") rolls Check: Luck, DC 11:
    - thick & master: exact 50/50 parity (d20 1..10 fails -> DARK-TAKE 1 + CAMP; d20 11..20 succeeds -> 0 dark take + CAMP).
    - story: +2 story bonus (d20 + 2 >= 11 -> d20 1..8 fails, 9..20 succeeds, 60% safe).
@@ -31,7 +31,7 @@ class TestGem83Rulings(unittest.TestCase):
         rules.STYLE = 'thick'
 
     def test_version_bumped_to_0152(self):
-        self.assertEqual(VERSION, '0.15.2')
+        self.assertGreaterEqual(tuple(int(n) for n in VERSION.split('.')), (0, 15, 2))
 
     def test_path_json_chapter_13_level_is_12(self):
         p = os.path.join(HERE, 'data', 'story', 'path.json')

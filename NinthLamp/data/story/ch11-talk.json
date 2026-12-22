@@ -3,49 +3,49 @@
  "People": {
   "oswin": {
    "Where": "Wickmere Cross",
-   "Look": "Oswin",
+   "Look": "Oswin.",
    "Words": {
     "NAME": [
-     null
+     "Oswin. Still, I think."
     ],
     "JOB": [
-     null
+     "I keep the LAMP lit. That is the whole of it."
     ],
     "LAMP": [
-     null
+     "The Eighth. Forty years. It never went out."
     ],
     "WIFE": [
-     null
+     "I cannot say it. Fetch it for me."
     ],
     "DOOR": [
-     null
+     "Under the lamp. I never opened it."
     ],
     "WEATHER": [
-     null
+     "I told you every night. Did you hear?"
     ],
     "BYE": [
-     null
+     "Come back. Again."
     ],
     "UNKNOWN": [
-     null
+     "I have forgotten that, I expect. Most things go, at my age."
     ]
    }
   },
   "captain": {
    "Where": "Wickmere Cross",
-   "Look": "Captain Brassey",
+   "Look": "Captain Brassey.",
    "Words": {
     "NAME": [
-     null
+     "Brassey."
     ],
     "JOB": [
-     null
+     "I sail the Patience now. Somebody has to."
     ],
     "TOWNS": [
-     null
+     "I count boats. I do not choose between towns."
     ],
     "BYE": [
-     null
+     "Mind the weed on the steps."
     ],
     "UNKNOWN": [
      "Ask me that at dawn."

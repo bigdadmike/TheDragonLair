@@ -36,6 +36,8 @@ BG = (10, 10, 18)                # BG #0A0A12
 PANEL = (11, 11, 16)             # PANEL #0B0B10
 RULE = (60, 58, 78)              # panel rule #3C3A4E
 SAVE = os.path.join(HERE, '..', 'saves', 'quick.json')
+BROWSER_MODE = False      # GEM-530: web/main.py sets this True; the PC game never does
+CHOICE_BOTTOM = H - 10    # GEM-530: web/main.py lifts this above the page's button bar
 CUT_SECONDS = 6.0
 
 LOOKS = {                        # a cutscene frame's backdrop, until Dexter's frames: two colours and a shape
@@ -80,6 +82,12 @@ class View(object):
             self.log = self.log[-400:]
         self.cut_t = 0.0
 
+    def options(self):
+        """The choices on screen. In a browser there is no city to go on to, so the Prelude ends on its own last page (GEM-530)."""
+        if BROWSER_MODE and self.st.get('Screen') in ('end', 'tocity'):
+            return [('Play the Prelude again.', 'restart')]
+        return game.options(self.st)
+
     def key(self, ev):
         st = self.st
         self.sfx.wake()   # POP-05: a browser lets sound start on the first key or click
@@ -111,7 +119,7 @@ class View(object):
                 self.do('typed:' + self.typed)
                 self.typed = ''
             return
-        opts = game.options(st)
+        opts = self.options()
         if ev.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER) and opts:
             self.do(opts[0][1])
             return
@@ -330,6 +338,10 @@ class View(object):
                 y2 = self.text(['%s "%s"' % (h["Line"], h["Quote"])], self.small, INK, x + 70, y + 18, wd - 70, 2)
                 y = max(y + 62, y2 + 4)
             y = self.text(['', 'Building your own from the book (Chapters 3 and 4) comes in the next build. These four are ready for the Underveil.'], self.small, DIM, x, y, wd)
+        elif BROWSER_MODE and sc in ('end', 'tocity'):          # GEM-530: the page stopped for good here
+            y = self.text(['THE END OF THE PRELUDE', '', 'Greta is still in the Iron Spire, and the Spire is still listening.', '',
+                           'Elysium Drift, the city and Act 1, is in the PC game. It is free on The Dragon Lair, under PC downloads.', ''], self.font, INK, x, y, wd, 6)
+            y = self.text(['What you carry forward:'] + self.carried(), self.small, INK, x, y, wd, 3)
         elif sc == 'end':
             from phoenix import BUILD                         # Dexter SHIP2-PX 12-09: the end screen still said P-1's "That is the next build" after P-4
             last = BUILD == 'P-4'
@@ -607,21 +619,36 @@ class View(object):
     def draw_choices(self, x, y, wd):
         st, s = self.st, self.screen
         mouse = pygame.mouse.get_pos() if pygame.mouse.get_focused() else (-1, -1)
-        for i, (label, cmd) in enumerate(game.options(st)[:9]):
-            lines = self.wrap('%d  %s' % (i + 1, label), self.small, wd - 24)
-            hgt = 10 + len(lines) * 20
-            r = pygame.Rect(x, y, wd, hgt)
-            if y + hgt > H - 10:
+        opts, layouts = self.options()[:9], [(10, 20, 6, 1, self.small)]
+        if BROWSER_MODE:                                         # GEM-530: a long list closes up, then goes to two columns, so that
+            opts = self.options()                                # every choice is on screen, above the bar, with no words cut
+            tiny = getattr(self, 'tiny', None) or pygame.font.Font(None, 18)
+            tinier = getattr(self, 'tinier', None) or pygame.font.Font(None, 17)
+            self.tiny, self.tinier = tiny, tinier                # made once, not on every frame
+            layouts += [(6, 17, 3, 1, self.small), (6, 17, 3, 2, self.small), (5, 15, 3, 2, tiny), (4, 14, 2, 3, tiny), (3, 13, 1, 3, tinier)]
+        for pad, lead, gap, cols, face in layouts:
+            cw = (wd - 8 * (cols - 1)) // cols
+            rows = [(self.wrap('%d  %s' % (i + 1, label), face, cw - 24), cmd) for i, (label, cmd) in enumerate(opts)]
+            per = -(-len(rows) // cols)
+            chunks = [rows[k:k + per] for k in range(0, len(rows), per)] if rows else []
+            if all(y + sum(pad + len(ls) * lead + gap for ls, _c in ch) - gap <= CHOICE_BOTTOM for ch in chunks):
                 break
-            hot = r.collidepoint(mouse)
-            pygame.draw.rect(s, (60, 24, 70) if hot else PANEL, r, border_radius=6)
-            pygame.draw.rect(s, INK if hot else RULE, r, 1, border_radius=6)
-            yy = y + 6
-            for ln in lines:
-                s.blit(self.small.render(ln, True, INK), (x + 12, yy))
-                yy += 20
-            self.buttons.append((r, cmd))
-            y += hgt + 6
+        for c, chunk in enumerate(chunks):
+            cx, cy = x + c * (cw + 8), y
+            for lines, cmd in chunk:
+                hgt = pad + len(lines) * lead
+                r = pygame.Rect(cx, cy, cw, hgt)
+                if cy + hgt > CHOICE_BOTTOM:
+                    break
+                hot = r.collidepoint(mouse)
+                pygame.draw.rect(s, (60, 24, 70) if hot else PANEL, r, border_radius=6)
+                pygame.draw.rect(s, INK if hot else RULE, r, 1, border_radius=6)
+                yy = cy + pad // 2 + 1
+                for ln in lines:
+                    s.blit(face.render(ln, True, INK), (cx + 12, yy))
+                    yy += lead
+                self.buttons.append((r, cmd))
+                cy += hgt + gap
 
     def draw_breach(self, f):
         """Dexter PX-25, the Breach Cut: black except the character; a green line runs across the portrait from where the mark

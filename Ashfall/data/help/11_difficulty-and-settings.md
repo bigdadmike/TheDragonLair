@@ -22,7 +22,7 @@ You can change difficulty at any time.
 - **Text size.** Larger or smaller.
 - **Full screen.** F11 or Alt+Enter.
 
-**Saving.** Press Ctrl+S, or Save on the Game tab. The game keeps your wanderer in its saves folder. It also saves itself (autosave) when you rest, travel or change place, and when you quit. F5 is a quick save. **Load** shows your saved games as slots, newest first, each with its party's faces, the wanderer and level, the place, the day and when it was saved. Click Load, or double-click a slot. **Other file...** opens any save.
+**Saving.** Press Ctrl+S, or Save on the Game tab. The game keeps your wanderer in its saves folder. It also saves itself (autosave) when you rest, travel or change place, when you start or open another game, and when you quit. Each wanderer has saves of their own, so a new one never replaces an old one. **Continue** opens the newest save and names it. F5 is a quick save. **Load** shows your saved games as slots, newest first, each with its party's faces, the wanderer and level, the place, the day and when it was saved. Click Load, or double-click a slot. **Other file...** opens any save.
 
 **Example.** On Normal a locked hatch has DC 15. On Hard it is DC 17. On Master it is DC 19.
 

@@ -8,6 +8,7 @@ A target is 'scene' in the same module or 'module:scene'. The UI only calls view
 import re
 import json
 import os
+import zlib
 
 from . import muts
 from . import barter, bill, chargen, dice, fight, gm, pulse, puzzle, rng, rules, scrap, seams, sky, vault, wear
@@ -448,11 +449,73 @@ def _scrap_start(state, what):
     return scrap.board(state['Scrap'])
 
 
+# ---------------------------------------------------------------- a story reward is paid once (1.9.66, GEM-508)
+GAINS = ('xp', 'give', 'artifact')
+BY_CHANCE = ('ruins', 'life', 'road', 'season', 'bounty')       # whole modules drawn at random, a day at a time
+HAD = '(You have already had what there was to have here.)'
+
+
+def leads(choice):
+    """The scenes a reply can lead to."""
+    ck, fg = choice.get('Check') or {}, choice.get('Fight') or {}
+    pz = choice.get('Puzzle') or {}
+    return [t for t in (choice.get('Goto'), ck.get('Pass'), ck.get('Fail'), fg.get('Win'), fg.get('Flee'), fg.get('Talk'), pz.get('Then')) if t]
+
+
+def _walked():
+    """The '-ev-' scenes you can simply walk to from a town's own replies, with no luck and no day in it."""
+    if 'walked' not in _M:
+        found = set()
+        for mid, m in modules().items():
+            todo = [t for sid, s in m['Scenes'].items() if '-ev-' not in sid for c in s.get('Choices', []) for t in leads(c)]
+            while todo:
+                t = todo.pop()
+                mod, sid = t.split(':', 1) if ':' in t else (mid, t)
+                if '-ev-' not in sid or (mod, sid) in found or sid not in (modules().get(mod) or {}).get('Scenes', {}):
+                    continue
+                found.add((mod, sid))
+                todo += ['%s:%s' % (mod, x) if ':' not in x else x for c in modules()[mod]['Scenes'][sid].get('Choices', []) for x in leads(c)]
+        _M['walked'] = found
+    return _M['walked']
+
+
+def by_chance(module, scene_id):
+    """A scene that comes up by the luck of the day, and costs the day: it may pay again on another day."""
+    return module in BY_CHANCE or ('-ev-' in scene_id and (module, scene_id) not in _walked())
+
+
+def pays(do):
+    """Does this give the party something it could come back for?"""
+    return bool(do) and (any(do.get(k) for k in GAINS) or any(int(n) > 0 for n in (do.get('rep') or {}).values()))
+
+
+def first_time(state, module, scene_id, choice, part, do):
+    """What a reply does, less what it has already paid. A reward in the story is paid once a save; one that comes by chance,
+    once a day; the rest of the reply (flags, quests, a wound, the way on) works every time.
+    part: 'Do', 'PassDo', 'FailDo' or 'WinDo'. A trade (take and give) that is done is not done again: nothing is taken."""
+    if not pays(do):
+        return do
+    if module == gm.GM:                                         # a made-up place: it lives in the save, so its reply carries the mark
+        if do.get('take'):
+            return do                                           # a town's standing trade: scrap for water, scrap for a charged cell
+        had = choice.setdefault('Had', {})
+    else:
+        had = state.setdefault('Had', {}).setdefault('%s:%s' % (module, scene_id), {})
+    prize = json.dumps({k: do[k] for k in GAINS + ('rep',) if do.get(k)}, sort_keys=True)     # two replies of one scene with one prize
+    key = '%s-%08x' % (part, zlib.crc32(prize.encode('utf-8')))                                # are one reward told two ways
+    if key not in had or (by_chance(module, scene_id) and had[key] != state['Day']):
+        had[key] = state['Day']
+        return do
+    return dict({k: v for k, v in do.items() if k not in GAINS + ('rep', 'take', 'take_half')}, had=1)
+
+
 def effects(state, do):
     lines = []
     ch = you(state)
     if do.get('scrap'):
         lines += _scrap_start(state, do['scrap'])
+    if do.get('had'):
+        lines.append(HAD)
     vault.took(state, do.get('give'))
     for k, q in (do.get('give') or {}).items():
         chargen.add_item(ch, k, q)
@@ -1292,9 +1355,10 @@ def _choose(state, index, mut=False):
         c = dict(c, Text='%s. (%s)' % (text, name), Check=dict(c['Check'], Dc=int(c['Check']['Dc']) - muts.EASIER, Who=who['Id'],
                                                          What=(c['Check'].get('What') or 'it') + ', by ' + name))
     lines = ['> ' + fmt(state, c['Text'])]
+    here = (state['Module'], state['Scene'], choices[index])  # the reply itself, not a mutation's copy of it
     _moment(state, 'first-reply')
     if c.get('Do'):
-        lines += effects(state, c['Do'])
+        lines += effects(state, first_time(state, *here, 'Do', c['Do']))
     if c.get('Check'):
         ck = c['Check']
         who = _checker(state, ck, c.get('If'))
@@ -1311,14 +1375,14 @@ def _choose(state, index, mut=False):
         elif ok and ck.get('Pass') != ck.get('Fail') and ck['Skill'] in TALK_SAID:
             lines.append(SAID[ck['Skill']][0])   # AF-60 (Shakespeare, AF-52's sweep): a talked-down foe must not read as beaten
         if ok and ck.get('PassDo'):
-            lines += effects(state, ck['PassDo'])
+            lines += effects(state, first_time(state, *here, 'PassDo', ck['PassDo']))
         if not ok and ck.get('FailDo'):
-            lines += effects(state, ck['FailDo'])
+            lines += effects(state, first_time(state, *here, 'FailDo', ck['FailDo']))
         return lines + goto(state, ck['Pass'] if ok else ck['Fail'])
     if c.get('Fight'):
         fg = dict(c['Fight'])
         fg['Foes'] = _fight_foes(state, fg)
-        state['FightNext'] = {'WinDo': fg.get('WinDo'), 'Win': fg['Win'], 'Lose': fg.get('Lose', 'hollow:clinic'), 'Flee': fg.get('Flee') or fg['Win'], 'Talk': fg.get('Talk') or fg['Win']}
+        state['FightNext'] = {'WinDo': fg.get('WinDo'), 'From': [state['Module'], state['Scene'], index], 'Win': fg['Win'], 'Lose': fg.get('Lose', 'hollow:clinic'), 'Flee': fg.get('Flee') or fg['Win'], 'Talk': fg.get('Talk') or fg['Win']}
         for r in fg.get('Allies') or []:              # someone the story says is at your side fights at your side (1.9.7: Nessa at the ladder)
             if not any(m['Id'] == r['Id'] for m in state['Party']):
                 mate = make_companion(state, r)
@@ -1412,6 +1476,16 @@ def _fight_cmd(state, cmd):
     return lines + _fight_end(state)
 
 
+def _won(state, nxt):
+    """The prize for a fight won, once (first_time). A fight begun before 1.9.66 does not say where it came from: it pays."""
+    try:
+        module, scene_id, index = nxt['From']
+        s = gm.scenes(state)[scene_id] if module == gm.GM else modules()[module]['Scenes'][scene_id]
+        return first_time(state, module, scene_id, s['Choices'][index], 'WinDo', nxt['WinDo'])
+    except (KeyError, IndexError, TypeError):
+        return nxt['WinDo']
+
+
 def _fight_end(state):
     res = fight.over(state)
     if not res:
@@ -1424,10 +1498,11 @@ def _fight_end(state):
         xp, each = fight.rewards(state)
         lines.append('THE FIGHT IS WON. %d XP%s.' % (xp, '' if each == xp else ' (%d each)' % each))
         if nxt.get('WinDo'):
-            lines += effects(state, nxt['WinDo'])
+            lines += effects(state, _won(state, nxt))
     for c in state['Party']:
         if c['Hp']['cur'] <= 0 and not c.get('Dead') and res != 'lost':
             c['Hp']['cur'] = 1
+            c.pop('Stable', None)                     # 1.9.66 (GEM-507)
             lines.append('%s comes round with 1 HP.' % c['Name'])
     lines += wear.after_fight(state)                  # s13.2 (NetRunner): a fight wears what was used in it
     state['Fight'] = None
@@ -1507,4 +1582,14 @@ def migrate(state):
     for p in [state.get('Puzzle')] + list((state.get('PuzzleKept') or {}).values()):
         if p:                                     # JSON saved the shown places as "0".."3": the window and the solver want numbers
             p['Shown'] = {int(k): v for k, v in (p.get('Shown') or {}).items()}
+    for c in state['Party'] + list((state.get('Roster') or {}).values()):
+        if fight.up(c):                           # 1.9.66 (GEM-507): on their feet and still marked "stable", they never got a turn
+            c.pop('Stable', None)
+    f = state.get('Fight')
+    if f and f.get('Status') == 'on' and f.get('Order') and not fight.over(state):
+        for step in range(len(f['Order'])):       # a save made inside a stuck fight: the turn goes to the next who can take it
+            who = fight.member(state, f['Order'][(f['Turn'] + step) % len(f['Order'])])
+            if who is not None and not who.get('Dead') and not who.get('Stable'):
+                f['Turn'] += step
+                break
     return state
