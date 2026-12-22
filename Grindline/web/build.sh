@@ -7,6 +7,7 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 game="$(cd "$here/.." && pwd)"
 out="$1"
+rules="${GAME:-$game}"        # GAME=<unzipped build folder> builds the page on a newer game than the one in the repo
 PYODIDE=314.0.8
 THREE=0.187.0
 rm -rf "$out"
@@ -14,11 +15,11 @@ mkdir -p "$out/game" "$out/vendor/pyodide" "$out/art"
 cp "$here/skin.css" "$here/create.js" "$here/phone.js" "$out/"
 cp "$here/index.html" "$here/game.js" "$here/engine-worker.js" "$here/bridge.py" "$out/"
 # the rules: every .py that needs no desktop library (the 3D/Ursina window and its kits stay on the PC), every .json
-for f in "$game"/*.py; do
+for f in "$rules"/*.py; do
   if grep -qE "^\s*(from|import) (ursina|PIL|tkinter|pygame)" "$f"; then continue; fi
   cp "$f" "$out/game/"
 done
-cp "$game"/*.json "$out/game/"
+cp "$rules"/*.json "$out/game/"
 (cd "$out/game" && ls | python3 -c "import json,sys; print(json.dumps(sorted(l.strip() for l in sys.stdin if l.strip() and l.strip()!='files.json')))" > files.json)
 cp "$game/art/board_kawaii/board_mat_v03.jpg" "$out/art/"
 # GEM-372: the pictures, shrunk for the web. Standees and loading scenes are Prism's (Drops/Art/GRINDLINE/standees and
@@ -31,7 +32,7 @@ if [ -f "$here/artpack/art-manifest.json" ]; then
 else
   python3 "$here/tools/make_web_art.py" "${STANDEES:-$game/art/standees}" "${LOADING:-$game/art/loading}" "$out/art/web" "${CARDS_EXTRA:-$game/art/cards_extra}" "${STORES:-$game/art/stores}"
 fi
-cp "$game/VERSION.txt" "$out/"
+cp "$rules/VERSION.txt" "$out/"
 # libraries, pinned
 tmp="$(mktemp -d)"
 (cd "$tmp" && npm pack --silent "pyodide@$PYODIDE" "three@$THREE" >/dev/null)
@@ -50,6 +51,6 @@ three.js $THREE (MIT, see LICENSE-three.txt) and Pyodide $PYODIDE (MPL-2.0, http
 copied unchanged from npm by Grindline/web/build.sh.
 NOTE
 rm -rf "$tmp"
-v="$(cat "$game/VERSION.txt" | tr -d '[:space:]')-$(date +%s)"
+v="$(cat "$rules/VERSION.txt" | tr -d '[:space:]')-$(date +%s)"
 sed -i "s/__BUILD__/$v/g" "$out/index.html" "$out/game.js" "$out/engine-worker.js"
 echo "GRINDLINE browser copy: $(du -sh "$out" | cut -f1) in $out"

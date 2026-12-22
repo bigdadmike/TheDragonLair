@@ -108,3 +108,5 @@ button.ctile:disabled { opacity: .55; }
 @media (min-width: 821px) { #ask:has(#hand) { max-height: 62vh; } }
 /* phone: creation sits below the button bar, so a tall step (careers) never hides its own title */
 @media (max-width: 820px) { #ask.create { top: 106px; bottom: auto; transform: translateX(-50%); max-height: calc(100vh - 114px); max-height: calc(100dvh - 114px); } }
+/* the lifted card at either end of the hand grows inward, so its edge is not cut off */
+#hand .card:first-child { transform-origin: left bottom; } #hand .card:last-child { transform-origin: right bottom; }

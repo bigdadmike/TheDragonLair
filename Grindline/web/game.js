@@ -514,7 +514,7 @@ function trimForFeed(s) {
   }
   if (m && m.id === "human_pick") lines = lines.filter((l) => !/^\s*(YOU |Hand: |Hours left: )/.test(l) && !/^\s{2,}(\(|\[)?[A-Z][^.]*\b(dead card|clutter, playable|played or can't play now)/.test(l));
   // GEM-378: lines that only make sense at a keyboard prompt (typed commands, launch switches) stay out of the browser story
-  lines = lines.filter((l) => !CLI_LINE.test(l)).map((l) => l.replace(/\s*\((?:press )?Enter (?:for|to)[^)]*\)\s*$/i, ""));
+  lines = lines.filter((l) => !CLI_LINE.test(l)).map((l) => l.replace(/\s*\((?:press )?Enter (?:for|to)[^)]*\)\s*$/i, "").replace(/:\s*y = [^,]+, Enter = .*$/i, ""));
   return lines;
 }
 function addFeed(lines, said) {
@@ -659,8 +659,8 @@ function renderAsk(waiting) {
   if (m && (m.title || m.subtitle)) {
     box.insertAdjacentHTML("beforeend", `<div class="title">${esc(m.title || "")}</div>${m.subtitle ? `<div class="sub">${esc(m.subtitle)}</div>` : ""}`);
   }
-  const weekDone = /^\s*\(enter for next week\)\s*$/i.test(prompt || "");   // GEM-378: a keyboard hint, not a question
-  box.insertAdjacentHTML("beforeend", `<div class="prompt">${esc(weekDone ? "That's the week." : prompt)}</div>`);
+  const weekDone = /^\s*\(enter for next week\)\s*$/i.test(prompt || ""), justGo = /^\s*(\((press )?enter[^)]*\)|continue\?)\s*$/i.test(prompt || "");   // GEM-378: a keyboard hint, not a question
+  box.insertAdjacentHTML("beforeend", `<div class="prompt">${esc(weekDone ? "That's the week." : justGo ? "" : prompt)}</div>`);
   const row = document.createElement("div"); row.className = "opts"; box.appendChild(row);
   let n = 0;
   const textOnly = m && (m.input_mode === "text");
@@ -703,7 +703,8 @@ function renderAsk(waiting) {
   const go = Object.assign(document.createElement("button"), { textContent: "Send", disabled: busy });
   go.onclick = () => answer(inp.value.trim());
   inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); answer(inp.value.trim()); } };
-  free.append(inp, go); if (!weekDone) box.appendChild(free);
+  free.append(inp, go); const allButtons = !textOnly && n > 0 && (rng || (m && Array.isArray(m.options) && m.options.length));
+  if (!weekDone && !justGo && !allButtons) box.appendChild(free);   // no typing box where the buttons are the whole answer
   if (textOnly) setTimeout(() => inp.focus(), 30);
   if (waiting) for (const b of box.querySelectorAll("button,input")) b.disabled = true;
 }
@@ -758,12 +759,8 @@ function renderHand(box, m, prompt) {
 
     const cost = esc((o && o.cost) || hc.cost || "");
     const eff = esc((o && (o.effect || o.effect_line)) || hc.effect || hc.effect_line || "");
-    // GEM-378: the engine words a card already played this week as "Not enough hours" (an engine finding for 0.7.15).
-    // When the hours left would cover it, the page says what really happened.
     let reason = (!o && hc.disabled_reason) || (o && o.disabled && o.disabled_reason) || "";
-    const hrsLeft = parseInt((/(\d+)h left/.exec(m.subtitle || "") || [])[1] || "-1", 10);
-    const hrsNeed = parseInt((/(\d+)h/.exec(String(hc.cost || "")) || [])[1] || "-1", 10);
-    const played = /not enough hours/i.test(reason) && hrsLeft >= 0 && hrsNeed >= 0 && hrsNeed <= hrsLeft;
+    const played = /already played this week/i.test(reason);                 // the engine says so itself from 0.7.16
     if (played) reason = "Played this week";
     const why = reason ? `<div class="why">${esc(reason)}</div>` : "";
     c.className = "card" + (url ? " face" : "") + (off ? " off" : "") + (played ? " played" : "") + (o && o.overtime ? " ot" : "");
