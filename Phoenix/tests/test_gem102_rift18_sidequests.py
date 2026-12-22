@@ -270,7 +270,8 @@ class Gem102Rift18SideQuests(unittest.TestCase):
         # Verify clipped long STORY/MISSION check-round buttons never clip "(check round, DC XX)"
         import re
         mw = view_city.W - view_city.SIDE
-        opts = v.options()
+        self.assertFalse([x for x in v.options() if re.search(r'\bDC \d', x['label'])])      # 0.8.0: Master is told no DC, in the city either
+        opts = city._options(c)                                                              # and where they are told, a clipped line keeps it
         self.assertGreater(len(opts), 10)
         checked_clipped = 0
         for x in opts:

@@ -142,7 +142,8 @@ class Everything(unittest.TestCase):
                 self.fail('seed %d never ended' % seed)
         self.assertGreater(most, 9)                                  # the walk met lists that nine keys could not reach
         self.assertLessEqual(most, len(play.KEYS))                   # and every choice has a key of its own
-        self.assertTrue(all(h >= v.small.get_height() for _, h in faces), faces)      # in letters of the usual size
+        self.assertTrue(all(h >= v.tiny.get_height() for _, h in faces), faces)       # in letters of the usual size, or one size down where
+        # this machine's fonts run wide (Webz, 0.7.6); never in the last resort's
 
     def test_the_tenth_and_eleventh_choice_have_keys(self):
         v = play.View(self.scr, game.new_game(3))

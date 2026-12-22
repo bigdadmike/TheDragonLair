@@ -267,6 +267,9 @@ class TheIcons(Case):
                 self.assertEqual(app.trail, ['ELYSIUM DRIFT'])
                 yield key
                 yield None
+                self.assertEqual(app.page.lines[0][0], 'Who rolls the dice?')      # GEM-703
+                yield '2'
+                yield None
             app = self.run_icon('city', script)
             c = self.shelf().open('auto-city', 'city')[0]
             self.assertEqual((c['difficulty'], c['style'], c['credits'], c['day']), (style, style, city.COLD_CREDITS, 4))
@@ -353,11 +356,11 @@ class TheIcons(Case):
             yield F9
             yield None
             self.assertIn('day 4', app.v.ask.lines[0][0])
-            yield '2'                                                # stay
+            yield '1'                                                # stay: the safe answer comes first (GEM-703)
             yield None
             self.assertEqual(app.v.c['day'], 5)
             yield F9
-            yield '1'
+            yield '2'
             yield None
             self.assertEqual(app.v.c['day'], 4)
         self.run_icon('city', script)

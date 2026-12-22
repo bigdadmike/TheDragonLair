@@ -6,7 +6,7 @@ P-1 is Chapter 15, *Secrets of the Underveil*, Parts 1 to 3: the cold open, the 
 the iconic crew, three check rounds, the dive into the Riftnet and the fight at the node, four cutscenes kept in Memories.
 
 Install: double-click `Install-Game.cmd` once after unzipping. It puts two icons on your Desktop: **Children of the Rift** (the Prelude)
-and **Children of the Rift - Elysium Drift** (the living city). To update, unzip the new version over the old folder and run it again.
+and **Children of the Rift - Elysium Drift** (the living city, with Acts 1 and 2 of the story). To update, unzip the new version over the old folder and run it again.
 
 Run: the icons, or `Play-ChildrenOfTheRift.cmd` and `Play-ElysiumDrift.cmd` (Windows), or `python view/play.py` and `python view/city.py`.
 In the browser: the Dragon Lair page.

@@ -383,6 +383,11 @@
   },
   "ACT": {
    "day_past_16": "Day {day}. The Spire still waits, and the city does not. Every clock moves a little further today.",
+   "over": [
+    "Act 1 is over. The skyrail to New Jerusalem leaves every morning. Take it when you are ready.",
+    "The city stays open. There are jobs on the board, side quests in the districts, and somewhere to dive, for as long as you like."
+   ],
+   "rests": "The story rests here. The city doesn't.",
    "all_three": "You have the key, the voice and the reason. Nobody has ever had all three. Tonight, for the first time in eleven years, the needle on the horizon is not entirely dark.",
    "done_1": "One of the three needs is met.",
    "done_2": "Two of the three needs are met.",

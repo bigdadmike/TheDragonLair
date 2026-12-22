@@ -45,7 +45,7 @@ class Lines(unittest.TestCase):
     def test_act_end_flags_go_to_the_log(self):
         c = C(340); n = needs.start(c); n['flags'] = ['FAVOUR-OWED', 'BRANNOCK-ANSWER=B']
         out = needs.end_act(c)
-        self.assertIn('Act 1 is over.', out)
+        self.assertTrue(any(l.startswith('Act 1 is over.') for l in out))
         self.assertFalse(any('Flags carried' in l for l in out))
         self.assertTrue(any('BRANNOCK-ANSWER=B' in l for l in n['log']))
 

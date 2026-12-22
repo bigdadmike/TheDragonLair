@@ -20,7 +20,9 @@ BLACK, GLASS = (2, 3, 7), (14, 30, 46)
 CYAN, WHITE, VIOLET, RED, AMBER, DIM, GREEN, COLD = (70, 225, 255), (235, 248, 255), (165, 95, 255), (255, 60, 70), (255, 180, 70), (130, 136, 154), (90, 255, 160), (220, 230, 255)
 HOLDER = {'GridCorp': CYAN, 'Syndicate': AMBER, 'Resistance': COLD, 'Riftguard': VIOLET, 'Zion': (255, 96, 160)}
 PLACE = {'the-upper-spires': (0.47, 0.06), 'the-forgotten-plaza': (0.54, 0.35), 'the-underveil': (0.47, 0.65), 'the-riftnet': (0.54, 0.94),      # three columns:
-         'the-melted-circuit': (0.0, 0.50), 'the-blacklight-shipping-yards': (1.0, 0.20), 'the-outer-districts': (1.0, 0.52)}                   # plates never meet
+         'the-melted-circuit': (0.0, 0.50), 'the-blacklight-shipping-yards': (1.0, 0.20), 'the-outer-districts': (1.0, 0.52),
+         'the-obelisk-ridge': (0.5, 0.0), 'the-terrace': (0.5, 0.29), 'the-dust-gate': (0.5, 0.71), 'the-karnak-field': (0.5, 1.0),             # New Jerusalem, 0.8.0
+         'the-old-city-archive': (0.0, 0.63), 'the-uplink-wards': (1.0, 0.36), 'the-circuit': (1.0, 0.65), 'the-scarab-yards': (1.0, 0.94)}                   # plates never meet
 PW, PH = 214, 46                                                     # a district's plate, at full width
 
 

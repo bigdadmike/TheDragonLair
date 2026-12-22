@@ -1,3 +1,66 @@
+# Children of the Rift 0.8.0: Act 2, New Jerusalem
+
+On top of 0.7.6 (GEM-704). Your saves open, and a city past the end of Act 1 walks straight into Act 2. December 22, 2026.
+
+This is the second copy. The first one's opening told you something the act means you to find out. It also has New Jerusalem's own words for thin lines, nobody robs you there after a job, and a card that is taken away brings nobody to the door.
+
+**The road south**
+- When Act 1 is over, the skyrail to New Jerusalem leaves every morning. The game asks once more before you go, because it is one way until Act 3.
+- Your crew takes its money, its things, its oaths and its name with it. Elysium Drift stays as you left it.
+- New Jerusalem has eight districts, ten people, its own map, its own three clocks and six side quests.
+
+**The story, first scene to last**
+- Six days of story, from the Audience to the way home, with the two cuts between them.
+- Three ways to end it: you are trusted, you pay for it (or owe for it), or you steal it. A crew that steals it has to leave the city.
+- At Karnak you walk a stair. When a round goes badly you choose what it costs you.
+- You have sixteen days. The city tells you on day 14, and after day 16 every clock moves faster.
+
+**The four lines**
+- Missions 2, 3 and 4 of the Resistance, Zion, the Riftguard and the Syndicate. Mission 2, the oath, is in Elysium Drift. Missions 3 and 4 are in New Jerusalem.
+- What you did in a side quest is what a mission finds when it comes to the same place.
+
+**Notice**
+- New Jerusalem watches you. Notice goes from 0 to 5, and a bar on the page shows it with what it does to you. Three quiet days bring it down by one. At 5, somebody calls.
+
+**Nights are real now, in both cities**
+- Street trouble, pressure and kill squads are met, not only told. Talk, lean on them, slip away, pay, or fight. A lost fight costs two days and never a life.
+- In New Jerusalem a letter comes first.
+- The two notes that said this was not in the game are gone.
+
+**Also**
+- Help: the least sure of you backs the surest, on every check round of Act 2.
+- On Master, the city no longer shows a DC or the odds, as in the Prelude. You still see the skill, who rolls, and what it costs.
+- People speak of what you did the first time you meet them, too.
+
+Not in it: Act 3 and the finales. (Words: Shakespeare. Numbers: Gandor. Pictures: Dexter.)
+
+---
+
+# Children of the Rift 0.7.6: the game says where the story stops
+
+On top of 0.7.5. Your saves open. No new side stories, no new jobs. December 22, 2026.
+
+- When Act 1 ends, the game says so: that is as far as the story goes in this version. Act 2 is written, and it is not in the game yet. The city stays open.
+- After that, "The story rests here. The city doesn't." stands beside the name of the place, once a day.
+- Trouble in the night, and a kill squad, now say how they ended. Two notes that were meant for the people who make the game are gone. (Shakespeare's words)
+
+---
+
+# Children of the Rift 0.7.5: you can roll your own dice in the city
+
+On top of 0.7.4 r2 (first half of GEM-703). Your saves from 0.7.4 open. No new side stories, no new jobs. December 22, 2026.
+
+- A new city asks who rolls the dice, like the Prelude does. If you roll your own, each check your crew makes asks for your d20: type it, or press the number.
+- With advantage you roll two, and both are shown. In a chase you see how the last roll went before the next one is asked for.
+- Fights, and everything the city does, still roll themselves in sight, as in the Prelude.
+- A crew that comes from the Prelude keeps the answer it gave there. A city you started on 0.7.4 goes on as it was: the game rolls.
+- Leave in the middle of a roll, and you come back to just before that choice.
+- "Go back to your F5 save?" starts on "Stay here."
+- The city's top line says the day once.
+- The welcome no longer promises a pause menu. (Shakespeare's words)
+
+---
+
 # Children of the Rift 0.7.4: what was mended
 
 On top of 0.7.3 (cards GEM-532 and GEM-531). Repairs only: no new side stories, no new jobs. Your saves from 0.7.3 open. December 22, 2026.

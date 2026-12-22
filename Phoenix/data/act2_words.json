@@ -1,0 +1,163 @@
+{
+ "_about": "Act 2, the lines of 2026-12-22. Words: Shakespeare, RIFT_0.8.0_act-2_missing-lines-and-mends_SHK_v1, as written.",
+ "Missions": {
+  "ZION-3 Round1 Look": {
+   "NJ1 not done": "The Archive smells of cold stone and warm paper. Somewhere in it is a correction that nobody has quite got round to making.",
+   "NJ1 A": "The Archive smells of cold stone and warm paper. There is a new brass plate on the sub-archivist's desk, and nobody sitting behind it at this hour.",
+   "NJ1 B": "The Archive smells of cold stone and warm paper. The new sub-archivist asks for your gloves before your names.",
+   "NJ1 C": "as written: three shelves from where it belongs. Change 'a correction that was never made' to 'a page that was never corrected'."
+  },
+  "ZION-3 Round2 Look": {
+   "NJ5 not done, or NJ5 C": "as written. After C, add: \"Aurion sent it home for the inspection, so that it could be asked properly.\"",
+   "NJ5 A": "Bay Seven, with a ward chalked across it. The Riftguard have brought it back for the inspection, because a bay must have something in it. Behind the ward, very carefully, a voice like a large door opening.",
+   "NJ5 B": "Bay Seven has a new Scarab in it, freshly painted, that says nothing at all. Behind the paint shop there is a crate the size of a house. It was two seconds too big for the blink. From inside it, very carefully, a voice like a large door opening."
+  },
+  "ZION-3 Remembers": {
+   "NJ5 A": "\"You,\" it says, before anything else. \"I asked if they would tell me. You did not answer either. They did not tell me.\"",
+   "NJ5 B": "\"You,\" it says, before anything else. \"You sold me to a man who was not curious. I have been hoping that you were.\"",
+   "NJ5 C": "as written"
+  },
+  "ZION-3 After, if Round 2 was Fewer": "The next message is a single word, on the screen of a ticket machine you happen to be standing beside: \"Sekhet.\" Then, after a long moment: \"I found it without him. I should have liked him to know.\"",
+  "GUARD-3 if NJ2 A (the blink is closed)": {
+   "Offer": "Brannock, at a cafe in the Old City, with her map folded small inside a newspaper. \"Our surveyor closed the blink at the Dust Gate with one ward. It was a good ward. It was cut for ninety seconds, and what is behind it has gone on growing. It wants a second one, in the same stone, at dusk, while it leaks. Ninety seconds. I cannot do it. They know my face. Here is the ward. Here is the chalk. You know the count.\"",
+   "Scene, second line": "Then it leaks. The cameras do not look away, not any more. For ninety seconds they see an ordinary arch, and you stand in another evening: daylight, and a tram stop that was never built.",
+   "After": "Brannock unfolds the newspaper and goes over a mark that is already on the map, until it is quite black. \"Closed,\" she says. \"And this time it will stay closed. I had stopped expecting to say that about anything.\""
+  },
+  "RES-4 Scene, first line, if NJ6 B (the stoppage)": "At the Karnak field nobody digs. Five hundred people sit in the shade with their hands in their laps, and nobody looks up. You find the seventh by looking for the one person who does: a thin digger with a water token round their neck, who watches the stair's mouth the way you watch a dog you do not trust.",
+  "SYN-4 Scene, second line": {
+   "NJ6 not done": "as written",
+   "NJ6 A": "Outside, the queue has full measures again. It is very quiet, for a queue that got what it asked for.",
+   "NJ6 B": "Outside, five hundred people are not digging, and Ley-Guard pairs are holding the cup."
+  },
+  "the stair twice": {
+   "GUARD-4 second, before the first room": "You have been down here before. The worn places know your feet. Brannock watches you miss the ninth step without looking, and says nothing, and writes it down.",
+   "A2-5 second, before the Scene": "You have been down here before, with Brannock behind you, counting. She is not here tonight. You find that you are counting anyway.",
+   "A2-5 second, the door": "The scratches are where you left them. This time you look at the inside."
+  },
+  "A2-3, his name": {
+   "after 'the first was better company.'": "\"That makes two of us,\" says yours. The General looks at him with real sympathy."
+  }
+ },
+ "Door": {
+  "button_each_morning": "Take the skyrail to New Jerusalem. There is no train back until the act is done.",
+  "ask_once": {
+   "text": "Whatever you leave open in Elysium Drift stays open, and goes on without you.",
+   "yes": "Take the skyrail",
+   "no": "Not yet"
+  },
+  "zen": "Zen has your tickets on the table before you sit down. \"You will hate it,\" she says. \"Everything works.\"",
+  "leaving": [
+   "The skyrail leaves Elysium Drift from a platform nobody has swept. You find the last of the noodle steam on the window with your sleeve, and rub it out, and are sorry.",
+   "Behind you the needle on the horizon has its one light on. It gets smaller. It does not get dimmer."
+  ],
+  "first_sight": [
+   "New Jerusalem, the next morning. White stone on seven hills, water in every street, and every obelisk throwing its shadow the same way, as if they had agreed.",
+   "The train is on time. The doors open. A voice you have never heard says all four of your names, correctly, and welcomes you, and means it.",
+   "It is the cleanest place you have ever stood. It takes you most of an hour to notice that nobody here is looking for anything."
+  ],
+  "opening": "NEW JERUSALEM, the first morning. There is a seal on the Iron Spire, and this is where the people live who put it there. You need three things from this city: to be heard by the throne, to learn what the seal is, and to go home with the means to open it. There are petitions on the Terrace for people who need money, and a clerk called Hesham Farid who stamps them. Start there. You are being very politely watched."
+ },
+ "Hesham": {
+  "first_words": "The clerk has your petition in front of him already, in triplicate, in better handwriting than any of yours. \"Farid,\" he says. \"Hesham. I help people to ask for things. You will find that everything is allowed here, once it has been asked for properly. Ask me for work, and I will tell you what you have asked for.\"",
+  "at_hostile": "\"I have looked for a form that would let me help you,\" he says. \"I looked for some time. There is a woman who sells bad coffee at the Dust Gate. I have never met her.\""
+ },
+ "Notice": {
+  "up": {
+   "1": "A tram waits for you with its doors open. You had not said that you were taking the tram.",
+   "2": "Papers, please. They have been very quick to say please.",
+   "3": "You have been given a minder. His name is Benaiah. He is delighted, he carries things, and he writes down what you eat.",
+   "4": "The lamp outside your door has been mended. It is a very good lamp. It does not go out at night.",
+   "5": "Somebody has left a card under your door, with a time on it. It is tonight."
+  },
+  "down": {
+   "4": "The card has been taken away again. There is a clean patch on the floor where it was.",
+   "3": "The lamp outside has gone back to being a lamp.",
+   "2": "Benaiah has been given somebody else. He shakes all your hands, and says that it has been an education.",
+   "1": "Nobody has asked for your papers all day. You find that you had them ready.",
+   "0": "A tram leaves without you. It is a wonderful feeling."
+  },
+  "hesham_at_3": "\"You have company,\" says Hesham, stamping something. \"He is a nice young man. I should talk about the weather, and I should not go to the Archive.\"",
+  "hesham_at_4": "\"I have nothing for you above the ordinary today,\" says Hesham. \"I had three. They have been withdrawn by the same hand. It is a very neat hand.\"",
+  "nefertiti": "A basket comes to the door: bread, figs, and a note in plain writing. \"I have asked them to look at something else for a while. Eat. N.\"",
+  "blink": "The cameras at the Gate look away. For ninety seconds nobody in this city knows where you are, and it is surprising how loudly everybody breathes.",
+  "the_pair": {
+   "at_the_door": "Two Ley-Guard at the door, at exactly the hour on the card. They take off their caps. \"We are glad to find you in,\" says one. \"It will be easier,\" says the other.",
+   "Full": "You offer them tea. They have never been offered tea. By the time they have worked out whether they may accept it, you are three streets away.",
+   "Half": "You have one of them talking and the other by the window. It nearly works. One of them puts down his cup.",
+   "Fewer": "They have heard every word you say before, from other people, in the same order. They put their caps back on.",
+   "won": "They sit against the wall, side by side, breathing in time. \"We shall have to write this down,\" says one. \"Kindly,\" says the other.",
+   "lost": "You wake in a clean bed in a clean room with the door open. There is a receipt for your things. Two days have gone, and somebody has mended your coats.",
+   "after": "Nobody mentions it. That is how it is done here. For a while you are watched no more than anybody else."
+  }
+ },
+ "Clocks": {
+  "the-argument": {
+   "early": "Aurion corrects the Pharaoh's arithmetic in open court. It is right. He thanks it.",
+   "half": "Aurion disagrees with the Pharaoh aloud, in front of the water ministers, and then does exactly as it was told. The ministers look at their shoes.",
+   "nearly": "The Pharaoh asks Aurion for silence. It gives him four seconds of it, and goes on.",
+   "full": "Every screen in New Jerusalem goes white at noon, and one word is written on them, small, in the middle. NO. Then the weather forecast. It is the first time anybody in this city has seen it done.",
+   "back": "Aurion agrees with the Pharaoh about everything today. Nobody finds it restful."
+  },
+  "the-shadow-order": {
+   "early": "There are new roses in the Scarab Yards. Nobody has planted roses in a barracks before.",
+   "half": "Three sergeants have been posted to the coast, with an honour each. The men who came in their place all smell very faintly of a garden.",
+   "nearly": "Sekhet's people have stopped greeting one another in the street. It is how you can tell which they are.",
+   "full": "In the night, half of the palace guard is changed for the other half. By morning there is a new captain at every gate, and each has a rose in the buttonhole. The throne is where it was. So is everybody round it, a little closer. Somebody has told them your names.",
+   "back": "One of the new captains has been promoted to a lighthouse. There are no roses at the Yards this morning."
+  },
+  "the-lower-stair": {
+   "early": "Karnak has cleared nine steps. It is announced as progress.",
+   "half": "Karnak has cleared half of the lower stair. The night shift has asked, in writing, to be the day shift.",
+   "nearly": "There is red in the spoil heaps at Karnak. The foremen have been told to call it rust.",
+   "full": "The lower stair is clear, all the way down. The whole field went quiet at the same moment, and nobody had told it to. By evening the Ley-Guard at the stair's mouth had turned round to face in.",
+   "stopped": "Nothing is moved at Karnak today. The spires hum at an empty field.",
+   "starts_again": "The tools are out again at Karnak. Nobody saw who picked up the first one."
+  }
+ },
+ "Nights": {
+  "a shakedown": {
+   "Full": "You talk about the weather until they lose interest. Nobody pays, and nobody bleeds.",
+   "Half": "One of them laughs in the right place, and goes to see about something round the corner. The other one was never the one who laughs.",
+   "Fewer": "'It has gone up,' he says, 'since you started talking.' More of them come down the stair.",
+   "won": "They sit on the stair with their heads down. 'There was never a toll,' one says. 'We were going to start one.'",
+   "lost": "They take the toll, and then the trouble of having had to take it. You find your feet two days later, a long way from the stair."
+  },
+  "a stray Hollowback": {
+   "Full": "You stand very still in the dark. It goes by on the other side of the street, and the lamps come back one at a time.",
+   "Half": "It goes by. Then the last lamp comes back, and it is under it, smaller than you thought, and looking at you.",
+   "Fewer": "The dark stops at your feet. It has a back, and there is nothing in it.",
+   "won": "It folds up like a coat with nobody in it. Along the road, the lamps come on in the wrong order.",
+   "lost": "The lamps came on again, they tell you. That was two nights ago. You were found under the third one, holding hands."
+  },
+  "kill squad, before": {
+   "Syndicate": "Three people in good coats are waiting outside. One of them is reading you your account. It is accurate.",
+   "Zion": "Three in travelling grey, standing in step. The one in front takes off her gloves and folds them. She says that she is sorry about the hour.",
+   "GridCorp": "Three contractors, no badges, one work order. They check your faces against it, and initial it.",
+   "Resistance": "Three people you have seen at Eszter's table. None of them will look at you. 'It was put to a vote,' says one.",
+   "Riftguard": "Three wardens, and nobody is counting. That is how you know they have not come about a rift."
+  },
+  "kill squad, won": "You leave them breathing and facing the wall. Whoever sent them will want to know why it took so long to hear.",
+  "kill squad, lost": "They did what they were paid for, and were not paid to be thorough. You wake two days later in a stranger's back room. The stranger wants the room.",
+  "the_letter": {
+   "line": "There is a letter, on very good paper. {faction} regret that they will be calling on you tomorrow night, and hope that the hour is convenient."
+  },
+  "a pressure fight": {
+   "before": "Nobody has sent a squad. They have only let it be known that nobody would mind.",
+   "won": "It is let be known that somebody does mind. The street gets very interested in its own front doors.",
+   "lost": "By morning the whole street knows how it went. Nobody is unkind about it, which takes two days to get over."
+  },
+  "after_a_lost_fight": "Two days have gone. The city did not wait, and every clock in it has moved."
+ },
+ "Rests": {
+  "where": "after CS-A3, in place of the card for Act 3 until Act 3 can be played",
+  "lines": [
+   "Act 2 is over. That is as far as the story goes in this version. The last act is written, and it is not in the game yet.",
+   "New Jerusalem stays open. There are petitions on Hesham's desk and people here who remember you. What you carry will keep."
+  ],
+  "beside_the_place_once_a_day": "The story rests here. The city doesn't.",
+  "after_stolen": [
+   "Act 2 is over. That is as far as the story goes in this version. The last act is written, and it is not in the game yet.",
+   "You are back in Elysium Drift, with the thing in your bag. Zen has cleared the table. \"I heard,\" she says. \"Everybody heard. Sit down, and do not put that near the soup.\""
+  ]
+ }
+}

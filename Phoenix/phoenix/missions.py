@@ -10,7 +10,7 @@ Mission 1 done sets c['missions'][faction] = 1 (R12's cap reads mission 2, which
 The city calls options(c) and act(c, cmd) for 'mission <ID> <WAY>'. State: c['lines'] (factions whose line the crew holds),
 c['missions'], c['mission_flags'], c['mission_wait'] (a lost First Mark may be asked again after two days)."""
 import json, os
-from . import rules
+from . import rules, missions2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TRUSTED = 4
@@ -88,8 +88,12 @@ def odds(c, skills, dc):
 
 def options(c):
     _st(c)
-    if c.get('job') or c.get('act_over'):
+    if c.get('job'):
         return []
+    if c.get('mission_ask') or c.get('delve'):
+        return missions2.options(c)
+    if c['data'].get('Act') == 2:                                     # 0.8.0: the first missions are the first city's
+        return missions2.options(c)
     if c['mission_pending']:                                          # ZION-1: the answer, read or carried sealed (same day)
         P = W()['ZION-1']
         return [{'cmd': 'mission ZION-1 read', 'label': 'MISSION: %s' % P['Lines'].get('read_button', 'Read the answer.'), 'pct': None},          # Shakespeare 19:12 (4)
@@ -121,7 +125,7 @@ def options(c):
                 od = odds(c, SYN_SKILLS[a['Id']], DC['SYN-1'][a['Id']])
                 o.append({'cmd': 'mission SYN-1 %s' % a['Id'], 'label': head + '%s %s (check round, DC %d)' % (a['Text'], a['Risk'], DC['SYN-1'][a['Id']]),
                           'pct': od['Full'], 'odds': od})
-    return o
+    return o + missions2.options(c)
 
 
 def _round(c, skills, dc, bands, out):
@@ -161,6 +165,8 @@ def _paid(c, mid, out, extra=0, why=''):
 
 def act(c, cmd):
     _st(c)
+    if cmd.split()[1][-1] != '1':
+        return missions2.act(c, cmd)
     _, mid, way = cmd.split()
     city = _city()
     out = []

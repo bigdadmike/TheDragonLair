@@ -157,7 +157,7 @@ class Keeper(object):
         except saves.SaveRefused as no:
             return v.tell('%s Your game goes on as it was.' % no)
         v.ask = ask('GO BACK TO YOUR F5 SAVE?', ['It is at %s. What you have done since then is given up.' % saves.label_of(v.kind, saves.built(v.kind, state))],
-                    [('Go back.', 'f9'), ('Stay here.', 'stay')], 'stay')
+                    [('Stay here.', 'stay'), ('Go back.', 'f9')], 'stay')
 
     def go_back(self, v):
         try:
@@ -170,7 +170,7 @@ class Keeper(object):
 
     # -------------------------------------------------------------- questions
     def ask_leave(self, v):
-        lines = [v.LEAVE if v.now() is not None else v.LEAVE_NOW]
+        lines = [getattr(v, 'LEAVE_ROLL', None) if getattr(v, 'roll', None) else v.LEAVE if v.now() is not None else v.LEAVE_NOW]
         v.ask = ask('LEAVE THE GAME?', lines, [('Go on playing.', 'stay'), ('Leave.', 'quit'), ('Go to the first screen.', 'front')], 'stay')
 
     def ask_again(self, v):
@@ -290,11 +290,19 @@ def front(first, shelf, bad=()):
 
 
 def welcome_city():
-    """A new city asks what the Prelude asks. The city rolls its own dice in sight, so it does not ask who rolls."""
+    """A new city asks what the Prelude asks: this page, and then who_rolls()."""
     w = game.data('cutscenes').get('Welcome', {})
     lines = [(t, INK) for t in (w.get('Text') or [])[:3]] + [(w.get('Difficulty', {}).get('Ask', 'How do you want tonight to feel?'), AMBER)]
     lines.append(('It saves itself after every move. F5 keeps a moment of your own, and F9 goes back to it.', DIM))
     return Page('ELYSIUM DRIFT', lines, [('%s. (%s)' % (n, say.strip()), 'style:' + k) for k, n, say in game.styles()], esc='quit')
+
+
+def who_rolls():
+    """The second question at the city's door (GEM-703). A crew from the Prelude has answered it already."""
+    w = game.data('cutscenes').get('Welcome', {}).get('Dice', {})
+    return Page('ELYSIUM DRIFT', [(w.get('Ask', 'Who rolls the dice?'), AMBER), (w.get('After', ''), INK),
+                                  ('Your own dice are for what your crew try. Fights and the city roll themselves, in sight.', DIM)],
+                [('%s (%s)' % (x['Text'], x['Say']), 'dice:' + {'mine': 'own'}.get(x['Id'], x['Id'])) for x in w['Choices']], esc='back')
 
 
 def show(screen, page):
@@ -347,11 +355,15 @@ def run(first, seed=None, load=False, folder=None):
             if kind == 'prelude':
                 go = play.loop(screen, play.View(screen, game.new_game(seed)), Keeper(shelf, fresh=True))
                 continue
-            style = show(screen, welcome_city())
-            if style == 'quit':
+            who = 'back'
+            while who == 'back':                                       # Esc at the second question: the first one again
+                style = show(screen, welcome_city())
+                who = show(screen, who_rolls()) if style != 'quit' else 'quit'
+            if who == 'quit':
                 go = 'quit'
                 continue
             c = city.new_city(seed=seed if seed is not None else new_seed(), credits=city.COLD_CREDITS, difficulty=style.split(':')[1])
+            c['own_dice'] = who == 'dice:own'
             go = cityview.loop(screen, cityview.View(screen, c=c), Keeper(shelf, fresh=True))
         elif go.startswith('open:'):
             slot = go[5:]

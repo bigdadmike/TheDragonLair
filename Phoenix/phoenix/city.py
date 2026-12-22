@@ -15,9 +15,9 @@ No pygame, no screen: options(c) says what can be done here and now, act(c, cmd)
   bot(c, style, days)                 lives in it; journal(c) is its shorthand log
 A job that is a dive hands back a Metasphere site (phoenix.metasphere): the city and the net are one world.
 """
-import json, os, random
+import json, os, random, re
 from fractions import Fraction
-from . import rules, metasphere, needs, missions
+from . import rules, metasphere, needs, missions, act2, nights, rounds
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -267,7 +267,7 @@ def board(c, day=None):
             rival = c['data']['Rivals'].get(who)
             hit = rival if rival and r.random() < 0.6 else r.choice([f for f in F if f != who])
         kind = 'dive' if r.random() < 1 / 3 else 'street'
-        major = i == major_i
+        major = i == major_i and c.get('notice', 0) < 4                               # 0.8.0: at Notice 4 nothing above the crew's rank is offered
         rk = max(1, c['level'] - 1) + (1 if major else 0) + (1 if rank(c) >= 3 and i == 0 else 0)   # tables 4: the crew's level less one, one job in
                                                                                     # four a rank higher (read as: the major one); R8 rank 3: rank-plus-one work
         places = [d['Id'] for d in c['data']['Districts'] if not d['Dive']]
@@ -323,11 +323,18 @@ def job_bonuses(c, job):
     return [(h['name'], max(skills, key=lambda s: rules.skill_bonus(h, s)), max(rules.skill_bonus(h, s) for s in skills)) for h in c['crew']]
 
 
+def job_entries(c, job):
+    """0.8.0: the same round, with what Notice does to it (a minder makes Stealth harder)."""
+    return rounds.entries(c['crew'], ['Stealth', 'Investigation', 'Persuasion', 'Athletics', 'Tech', 'Insight'], act2.heat_dis(c, job['at']))
+
+
+def job_dc(c, job, loud=False, gate=False):
+    return job['dc'] - (2 if loud else 0) - (2 if gate else 0) + act2.heat_dc(c, job['at'])
+
+
 def job_odds(c, job, loud=False, gate=False):
     """The odds on the button: the chance of Full (clean or works), Half (at a cost) and Fewer (a turn)."""
-    dc = job['dc'] - (2 if loud else 0) - (2 if gate else 0)
-    o = rules.round_odds([b for _, _, b in job_bonuses(c, job)], dc)
-    return {'Full': round(100 * (o['clean'] + o['works'])), 'Half': round(100 * o['cost']), 'Fewer': round(100 * o['turn'])}
+    return rounds.odds(job_entries(c, job), job_dc(c, job, loud, gate))
 
 
 def settle(c, job, result, loud=False, seen=None):
@@ -352,7 +359,7 @@ def settle(c, job, result, loud=False, seen=None):
         took = min(pay, c['owed'] - OWED_TAKEN)                                       # Gandor 19:51: only the part over 200
         c['owed'] -= took
         pay -= took
-        out.append('Zen takes %d off the top for what you owe. %d still owed.' % (took, c['owed']))
+        out.append('%s takes %d off the top for what you owe. %d still owed.' % (c['data']['Fixer']['Called'], took, c['owed']))
     c['credits'] += pay
     out.append({'Full': 'Paid in full: %d credits.', 'Half': 'Paid three quarters: %d credits. It went at a cost.',
                 'Fewer': 'You keep the advance: %%d credits. %s do not say anything. That is worse.' % _the(job['who'])}[result] % pay)
@@ -382,6 +389,7 @@ def settle(c, job, result, loud=False, seen=None):
             out += move(c, job['hit'], -2, 'loud on %s' % job['id'], board_job=not LOUD_BREAKS_CAP)
         elif seen:
             out += move(c, job['hit'], -1, 'seen on %s' % job['id'], board_job=True)
+    act2.notice(c, 2 if loud else 1 if (seen if job['hit'] else result != 'Full') else 0, 'a job went loud' if loud else 'you were seen', out)   # Gandor 12-14 14:40
     if job['hit'] == 'GridCorp' and result != 'Fewer' and L(c, 'Remember', 'ignatius-corbett'):
         remember(c, 'ignatius-corbett', c['data']['Lines']['Remember']['ignatius-corbett'].get('any choice that hurt GridCorp'))
     if result == 'Full':
@@ -394,6 +402,11 @@ def settle(c, job, result, loud=False, seen=None):
 
 
 # ---------------------------------------------------------------------------- the city's weather and its clocks (Gandor's tables 2 and 3)
+def flux_look(c, did, band):
+    """What thin lines look like here: the district's own words if it has them (the dig is no street), else the city's."""
+    return ((c['data'].get('Lines') or {}).get('FluxLookAt') or {}).get(did, {}).get(band) or L(c, 'FluxLook', band) or FLUX_LOOK[band]
+
+
 def flux_move(c, did, n, why):
     """Move a district's Fluctuation (1 to 10). At 10 the green tide: the district is CLOSED for one day, then falls to 7. Returns lines."""
     if did not in c['flux'] or not n:
@@ -409,7 +422,9 @@ def flux_move(c, did, n, why):
     name = district(c, did)['Name']
     out = []
     if flux_band(now) != flux_band(was):
-        out.append('%s is %s now (%s). %s' % (name, flux_word(now), why, L(c, 'FluxLook', flux_band(now)) or FLUX_LOOK[flux_band(now)]))
+        low = lambda x: x[0].lower() + x[1:] if x.startswith('The ') else x
+        head = 'The green tide is in at %s (%s).' % (low(name), low(why)) if now == 10 else '%s is %s now (%s).' % (name, flux_word(now), why)
+        out.append('%s %s' % (head, flux_look(c, did, flux_band(now))))
     if now == 10:
         c['closed'][did] = c['day'] + 1
         out.append('%s is CLOSED until the tide goes out.' % name)
@@ -422,13 +437,17 @@ def clock_move(c, cid, n, why):
     k = next(x for x in c['data']['Clocks'] if x['Id'] == cid)
     if cid in c['filled']:
         return []
-    c['clocks'][cid] = max(0, min(k['Segments'], c['clocks'][cid] + n))
+    was = c['clocks'][cid]
+    c['clocks'][cid] = max(0, min(k['Segments'], was + n))
     _note(c, 'CLOCK %s %+d = %d/%d (%s)' % (cid, n, c['clocks'][cid], k['Segments'], why))
     out = []
     if c['clocks'][cid] >= k['Segments']:
         c['filled'].append(cid)
         out.append('%s. %s' % (k['Name'].upper(), L(c, 'Clocks', cid) or ('It has happened: %s.' % k['What'])))
         out += flux_move(c, k['Home'], +3, '%s filled' % k['Name'])
+        act2.clock_filled(c, cid, out)
+    elif act2.here(c) and c['clocks'][cid] != was:
+        out += act2.clock_line(c, k, c['clocks'][cid] < was)
     return out
 
 
@@ -445,6 +464,8 @@ def street_trouble(c, salt=''):
     c['night_at'] = None
     r = random.Random('trouble|%s|%s|%d%s' % (c['data']['Id'], c['seed'], c['day'], salt))
     rate = d['Trouble']
+    if not any(x['Trouble'] for x in c['data']['Districts']):              # nobody robs you in New Jerusalem, after a job either (Gandor R4; Shakespeare 12-22 11:54)
+        return None
     if after_job and d['Id'] != c['data']['Fixer']['At']:
         rate = max(rate * TROUBLE_AFTER_JOB[0], TROUBLE_AFTER_JOB[1])
     if r.random() * 100 >= rate:
@@ -524,15 +545,17 @@ def _after(c, a):
 
 
 def arrive(c):
+    if nights.now(c):                                                                 # 0.8.0: the night is not over
+        return []
     d = district(c)
     fb = flux_band(c['flux'][d['Id']])
-    out = ['%s, %s, day %d (Part %d of %d). The lines here: %s.' % (d['Name'].upper(), 'night' if night(c) else 'day', c['day'], c['part'], PARTS_A_DAY, flux_word(c['flux'][d['Id']]))]
+    out = ['%s, %s %d (Part %d of %d). The lines here: %s.' % (d['Name'].upper(), 'night of day' if night(c) else 'day', c['day'], c['part'], PARTS_A_DAY, flux_word(c['flux'][d['Id']]))]
     out.append(d['Night'] if night(c) else d['Day'])
     more = d.get('NightMore' if night(c) else 'DayMore')                              # Shakespeare 19:29: one more line of the district, by the day
     if more:
         out.append(more if isinstance(more, str) else random.Random('more|%s|%s|%d|%d' % (c['seed'], d['Id'], c['day'], c['part'] > NIGHT_FROM)).choice(more))
     if c['flux'][d['Id']] >= 7:
-        out.append(L(c, 'FluxLook', fb) or FLUX_LOOK[fb])
+        out.append(flux_look(c, d['Id'], fb))
         if has_thimble(c):                                                        # RIFT-18 (SQ4): warm whenever the crew stands in a thin place
             out.append("In a pocket, the old man's brass thimble is warm.")
     out += ['After what you did: %s' % _after(c, a) for a in c['after'].get(d['Id'], [])]     # a side quest's choice, shown (step 4)
@@ -688,10 +711,11 @@ def street_chase(c, pursuer='the patrol', foe_bonus=None):
     while 0 < steps < metasphere.CHASE_FAR and rnd < 20:
         rnd += 1
         while True:
-            mine, _ = c['dice'].d20(what='%s %s (street chase)' % (runner['name'], sk))
+            mine, _ = c['dice'].mine(what='%s %s (street chase)' % (runner['name'], sk), who=runner['name'], skill=sk, bonus=rb, against=pursuer)
             theirs, _ = c['dice'].d20(what='%s (street chase)' % pursuer)
             out.append('[ROLL] The chase: %s (%s) d20 %d %+d = %d against %s d20 %d %+d = %d.' % (
                 runner['name'], sk, mine, rb, mine + rb, pursuer, theirs, fb, theirs + fb))
+            c['dice'].say(out[-1])
             if mine + rb != theirs + fb:
                 break
         if mine + rb > theirs + fb:
@@ -700,6 +724,7 @@ def street_chase(c, pursuer='the patrol', foe_bonus=None):
         else:
             steps -= 1
             out.append('They close a step (%d between you).' % steps if steps > 0 else 'Cut off at the corner: they are on you.')
+        c['dice'].say(out[-1])
     res = 'away' if steps >= metasphere.CHASE_FAR else 'caught'
     _note(c, 'STREET_CHASE %s r%d' % (res, rnd))
     c['log'] += out
@@ -717,6 +742,16 @@ def remember_line(mine, q, ch):
     return mine[max(hits, key=len)] if hits else mine.get('%s any' % q['Id'])
 
 
+def speaks(name, line):
+    """A person's line, said. Two who finish each other's sentences bring their own marks; '(a new sub-archivist)' is who says it now."""
+    if line.startswith('(a '):
+        who, line = line[1:].split(') ', 1)
+        name = who[0].upper() + who[1:]
+    elif line.startswith('('):
+        return '%s remembers. %s' % (name, line)
+    return '%s: %s' % (name, line.replace('" / "', '" "') if line.startswith('"') else '"%s"' % line)
+
+
 def remember(c, pid, what):
     """A person keeps hold of one thing about the crew (Shakespeare: the game brings it back at least once)."""
     c['remembers'][pid] = what
@@ -725,12 +760,45 @@ def remember(c, pid, what):
     _note(c, 'REMEMBER %s: %s' % (pid, what))
 
 
+# ---------------------------------------------------------------------------- Master (0.8.0): "DCs are never shown", as the welcome says and the Prelude keeps
+_DC = [(re.compile(x), y) for x, y in ((r' vs DC \d+', ''), (r' \(DC \d+\)', ''), (r'\(DC \d+; ', '('), (r',? ?\bDC \d+(?=[,);])', ''))]
+
+
+def hidden(c):
+    return (c.get('difficulty') or c.get('style')) == 'master'
+
+
+def plain(text):
+    for x, y in _DC:
+        text = x.sub(y, text)
+    return text
+
+
+def shown(c, o):
+    """The buttons as this player may see them: on Master no DC and no odds."""
+    return [dict({k: v for k, v in x.items() if k != 'odds'}, label=plain(x['label']), pct=None) for x in o] if hidden(c) else o
+
+
+def told(c, lines):
+    return [plain(x) for x in lines] if hidden(c) else lines
+
+
 def options(c):
+    return shown(c, _options(c))
+
+
+def _options(c):
     if c['over']:
         return []
     o = []
     if needs.start(c).get('descent'):                                             # RIFT-24: the stair waits for the crew's choice: nothing else
         return needs.options(c)
+    if nights.now(c):                                                            # 0.8.0: somebody is there, and nothing else can be done first
+        return nights.options(c)
+    if c.get('delve') or c.get('act2', {}).get('ask') or c.get('leaving'):
+        return act2.options(c)
+    if c.get('mission_ask'):
+        return missions.options(c)
     if c.get('mission_pending'):                                                 # RIFT-16: the dive's answer is waiting: read it or carry it sealed
         return missions.options(c)
     if c['day'] in c['story_days'] and not c['job']:
@@ -743,24 +811,25 @@ def options(c):
                 o.append({'cmd': 'job dive chair', 'label': "  ...from Yusra's best chair (one use: start with Integrity whole)", 'pct': None})
         else:
             q, l = job_odds(c, j), job_odds(c, j, loud=True)
-            o.append({'cmd': 'job quiet', 'label': 'Do it quietly (check round, DC %d)' % j['dc'], 'pct': q['Full'], 'odds': q})
+            o.append({'cmd': 'job quiet', 'label': 'Do it quietly (check round, DC %d)' % job_dc(c, j), 'pct': q['Full'], 'odds': q})
             if j['at'] == YARDS_ID and has_thing(c, 'q42'):
                 qg = job_odds(c, j, gate=True)
-                o.append({'cmd': 'job quiet gate', 'label': "  ...by Marisol's side gate (one use: check round, DC %d)" % (j['dc'] - 2), 'pct': qg['Full'], 'odds': qg})
+                o.append({'cmd': 'job quiet gate', 'label': "  ...by Marisol's side gate (one use: check round, DC %d)" % job_dc(c, j, gate=True), 'pct': qg['Full'], 'odds': qg})
             if j['hit']:
-                o.append({'cmd': 'job loud', 'label': 'Go loud (DC %d; %s will know: -2)' % (j['dc'] - 2, _the(j['hit']).replace('The ', 'the ')), 'pct': l['Full'], 'odds': l})
+                o.append({'cmd': 'job loud', 'label': 'Go loud (DC %d; %s will know: -2)' % (job_dc(c, j, loud=True), _the(j['hit']).replace('The ', 'the ')), 'pct': l['Full'], 'odds': l})
                 if j['at'] == YARDS_ID and has_thing(c, 'q42'):
                     lg = job_odds(c, j, loud=True, gate=True)
-                    o.append({'cmd': 'job loud gate', 'label': "  ...loud, by Marisol's side gate (one use: DC %d; %s will know: -2)" % (j['dc'] - 4, _the(j['hit']).replace('The ', 'the ')), 'pct': lg['Full'], 'odds': lg})
+                    o.append({'cmd': 'job loud gate', 'label': "  ...loud, by Marisol's side gate (one use: DC %d; %s will know: -2)" % (job_dc(c, j, loud=True, gate=True), _the(j['hit']).replace('The ', 'the ')), 'pct': lg['Full'], 'odds': lg})
         o.append({'cmd': 'job drop', 'label': 'Hand the job back', 'pct': None})
         return o
-    o += needs.options(c)                                                        # RIFT-15: act 1's three needs (each takes the day)
+    o += needs.options(c) if not act2.here(c) else []                            # RIFT-15: act 1's three needs (each takes the day)
+    o += act2.options(c)                                                         # 0.8.0: the way to Act 2, and its six story days
     o += missions.options(c)                                                     # RIFT-16: the four first questline missions, at Trusted
     d = district(c)
     for p in people_here(c):
         o.append({'cmd': 'talk %s' % p['Id'], 'label': 'Talk to %s, %s' % (p['Name'], p['What']), 'pct': None})
     if c['at'] == c['data']['Fixer']['At']:
-        o.append({'cmd': 'fixer', 'label': 'The back booth: %s' % c['data']['Fixer']['Called'], 'pct': None})
+        o.append({'cmd': 'fixer', 'label': '%s: %s' % (c['data']['Fixer'].get('Booth', 'The back booth'), c['data']['Fixer']['Called']), 'pct': None})
         if has_thing(c, 'q43') and c.get('fourth_job_day') != c['day'] and c['day'] not in c['story_days']:
             o.append({'cmd': 'thing q43', 'label': 'Say the thirteenth name to %s (one use: a fourth job on the wall today)' % c['data']['Fixer']['Called'], 'pct': None})
     if True:
@@ -773,11 +842,11 @@ def options(c):
             if q['Id'] not in c['heard']:
                 if q.get('Skills'):
                     od = quest_odds(c, q)
-                    o.append({'cmd': 'hear %s' % q['Id'], 'label': 'Trouble here: %s. Hear it out (check round, DC %d)' % (q['Title'], SQ_DC), 'pct': od['Full'], 'odds': od})
+                    o.append({'cmd': 'hear %s' % q['Id'], 'label': 'Trouble here: %s. Hear it out (check round, DC %d)' % (q['Title'], sq_dc(c, q)), 'pct': od['Full'], 'odds': od})
                     hp = quest_help_pair(c, q)
                     if hp:
                         od_h = quest_odds(c, q, help_=True)
-                        o.append({'cmd': 'hear %s help' % q['Id'], 'label': '  ...with Help: %s backs %s (advantage, check round, DC %d)' % (hp[2][0], hp[3][0], SQ_DC), 'pct': od_h['Full'], 'odds': od_h})
+                        o.append({'cmd': 'hear %s help' % q['Id'], 'label': '  ...with Help: %s backs %s (advantage, check round, DC %d)' % (hp[2][0], hp[3][0], sq_dc(c, q)), 'pct': od_h['Full'], 'odds': od_h})
                 else:
                     o.append({'cmd': 'hear %s' % q['Id'], 'label': 'Trouble here: %s. Hear it out' % q['Title'], 'pct': None})
                 continue
@@ -785,7 +854,12 @@ def options(c):
             for i, ch in enumerate(q['Choices']):
                 o.append({'cmd': 'quest %s %d' % (q['Id'], i + 1), 'label': '%s: %s' % (q['Title'], _way_text(ch, band)), 'pct': None})
     for l in d['Links']:
-        if l in c['closed']:
+        ride = max(d.get('Ride', 0), district(c, l).get('Ride', 0))                # 0.8.0: the skyrail, half a day each way
+        if ride and c['part'] + ride > PARTS_A_DAY and l not in c['closed']:
+            o.append({'cmd': None, 'label': 'The skyrail to %s takes half a day: too late today' % district(c, l)['Name'].replace('The ', 'the '), 'pct': None})
+        elif ride and l not in c['closed']:
+            o.append({'cmd': 'go %s' % l, 'label': 'Take the skyrail to %s (half a day)' % district(c, l)['Name'].replace('The ', 'the '), 'pct': None})
+        elif l in c['closed']:
             o.append({'cmd': None, 'label': '%s is closed: the green tide' % district(c, l)['Name'], 'pct': None})
         else:
             o.append({'cmd': 'go %s' % l, 'label': 'Walk to %s' % district(c, l)['Name'], 'pct': None})
@@ -799,47 +873,25 @@ def quest_bonuses(c, q):
     return [(h['name'], max(skills, key=lambda s: rules.skill_bonus(h, s)), max(rules.skill_bonus(h, s) for s in skills)) for h in c['crew']]
 
 
+def sq_dc(c, q=None):
+    """RIFT-18 (Gandor 17:12): DC 14 in Elysium Drift; R13: 15 in New Jerusalem, and what Notice adds at an office."""
+    return c['data'].get('QuestDC', SQ_DC) + (act2.heat_dc(c, q['At']) if q else 0)
+
+
+def quest_entries(c, q):
+    return rounds.entries(c['crew'], q['Skills'], act2.heat_dis(c, q['At']))
+
+
 def quest_help_pair(c, q):
-    """RIFT-18 (Gandor 17:12): one Help in a side quest's check round — the lowest roller backs the sharpest."""
-    bs = quest_bonuses(c, q)
-    if len(bs) < 2:
-        return None
-    lo_i = min(range(len(bs)), key=lambda i: bs[i][2])
-    hi_i = max([i for i in range(len(bs)) if i != lo_i], key=lambda i: bs[i][2])
-    return lo_i, hi_i, bs[lo_i], bs[hi_i]
+    """RIFT-18 (Gandor 17:12): one Help in a side quest's check round: the lowest roller backs the sharpest."""
+    es = quest_entries(c, q)
+    p = rounds.pair(es)
+    return p and (p[0], p[1]) + tuple((es[i]['name'], es[i]['skill'], es[i]['bonus']) for i in p)
 
 
 def quest_odds(c, q, help_=False):
-    """Exact Full / Half / Fewer odds for a side quest's DC 14 check round (with or without one Help)."""
-    bs = quest_bonuses(c, q)
-    if not help_ or len(bs) < 2:
-        o = rules.round_odds([b for _, _, b in bs], SQ_DC)
-        return {'Full': round(100 * (o['clean'] + o['works'])), 'Half': round(100 * o['cost']), 'Fewer': round(100 * o['turn'])}
-    lo_i, hi_i, _, _ = quest_help_pair(c, q)
-    dist = {0: Fraction(1)}
-    for i, (_, _, b) in enumerate(bs):
-        if i == lo_i:
-            continue
-        nd = {}
-        if i == hi_i:
-            for r1 in range(1, 21):
-                for r2 in range(1, 21):
-                    r = max(r1, r2)
-                    ok = r + b >= SQ_DC
-                    s = ((2 if r == 20 else 1) + 1) if ok else 0
-                    for k, p in dist.items():
-                        nd[k + s] = nd.get(k + s, 0) + p / 400
-        else:
-            for r in range(1, 21):
-                ok = r + b >= SQ_DC
-                s = (2 if r == 20 else 1) if ok else 0
-                for k, p in dist.items():
-                    nd[k + s] = nd.get(k + s, 0) + p / 20
-        dist = nd
-    out = {k: Fraction(0) for k in rules.OUTCOMES}
-    for k, p in dist.items():
-        out[rules.outcome_of(k, len(bs))] += p
-    return {'Full': round(100 * float(out['clean'] + out['works'])), 'Half': round(100 * float(out['cost'])), 'Fewer': round(100 * float(out['turn']))}
+    """Exact Full / Half / Fewer odds for a side quest's check round (with or without one Help)."""
+    return rounds.odds(quest_entries(c, q), sq_dc(c, q), help_)
 
 
 def _look(c, q, out, help_=False):
@@ -847,46 +899,23 @@ def _look(c, q, out, help_=False):
     It never decides the choice: it decides what the crew SEES of each way, and what looking costs."""
     out += q.get('Scene', [])
     out.append(q.get('Goal', ''))
-    res = []
-    hp = quest_help_pair(c, q) if help_ else None
-    if hp:
-        lo_i, hi_i, lo_b, hi_b = hp
-        out.append('%s helps %s.' % (lo_b[0], hi_b[0]))
-        res_by_i = {}
-        for i, h in enumerate(c['crew']):
-            if i == lo_i:
-                continue
-            sk = max(q['Skills'], key=lambda s: rules.skill_bonus(h, s))
-            adv = i == hi_i
-            r = rules.check(c['dice'], rules.skill_bonus(h, sk), SQ_DC, adv=adv, who=h['name'], skill=sk)
-            res_by_i[i] = r
-            adv_txt = (' (advantage: %d and %d)' % (r['rolls'][0], r['rolls'][1])) if adv and len(r['rolls']) == 2 else ''
-            out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d%s. %s' % (h['name'], sk, r['d20'], r['bonus'], r['total'], SQ_DC, adv_txt, 'SUCCESS' if r['ok'] else 'FAILED'))
-            if adv:
-                out.append("  %s steadies %s's hand. It is enough." % (lo_b[0], h['name']) if r['ok'] else '  Two pairs of eyes, and both missed it.')
-                res_by_i[lo_i] = {'who': lo_b[0], 'skill': 'Help', 'd20': r['d20'], 'bonus': lo_b[2], 'total': r['total'], 'dc': SQ_DC,
-                                  'ok': r['ok'], 'successes': 1 if r['ok'] else 0}
-        res = [res_by_i[i] for i in range(len(c['crew']))]
-    else:
-        for h in c['crew']:
-            sk = max(q['Skills'], key=lambda s: rules.skill_bonus(h, s))
-            r = rules.check(c['dice'], rules.skill_bonus(h, sk), SQ_DC, who=h['name'], skill=sk)
-            res.append(r)
-            out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d. %s' % (h['name'], sk, r['d20'], r['bonus'], r['total'], SQ_DC, 'SUCCESS' if r['ok'] else 'FAILED'))
-    o_ = rules.outcome_of(sum(r['successes'] for r in res), len(res))
-    band = {'clean': 'FULL', 'works': 'FULL', 'cost': 'HALF', 'turn': 'FEWER'}[o_]
-    missed = [r['who'] for r in res if not r['ok']]
-    out.append(q['Bands'][{'clean': 'all', 'works': 'all_but_one', 'cost': 'half', 'turn': 'fewer'}[o_]].replace('{missed}', missed[0] if missed else 'One of you'))
+    band, key, missed, total = rounds.roll(c['dice'], quest_entries(c, q), sq_dc(c, q), out, help_)
+    hp = help_
+    out.append(rounds.said(q['Bands'], key, missed))
     c.setdefault('sq_band', {})[q['Id']] = band
     if band == 'HALF':
-        lo = min(c['crew'], key=lambda h: next(r['total'] for r in res if r['who'] == h['name']))
+        lo = min(c['crew'], key=lambda h: total[h['name']])
         lo['hd'] = max(0, lo.get('hd', 0) - 1)
         out.append('(%s spends a hit die. You will see what each way costs, but not what it leaves behind.)' % lo['name'])
     elif band == 'FEWER':
         for h in c['crew']:
             h['hd'] = max(0, h.get('hd', 0) - 1)
-        c['trouble_twice'] = q['At']
-        out.append('(Every one of you spends a hit die, and %s will be twice as rough tonight. You will see only the ways themselves.)' % district(c, q['At'])['Name'].replace('The ', 'the '))
+        if c['data'].get('Heat'):                                          # R13 s2: in New Jerusalem a Fewer is noticed instead
+            out.append('(Every one of you spends a hit die, and you have been noticed. You will see only the ways themselves.)')
+            act2.notice(c, 1, 'you asked too many questions', out)
+        else:
+            c['trouble_twice'] = q['At']
+            out.append('(Every one of you spends a hit die, and %s will be twice as rough tonight. You will see only the ways themselves.)' % district(c, q['At'])['Name'].replace('The ', 'the '))
     else:
         out.append('(You will see what each way costs and what it leaves behind.)')
     _note(c, 'LOOK %s %s%s' % (q['Number'], band, ' help' if hp else ''))
@@ -918,11 +947,12 @@ def _spend(c, parts, out):
     c['part'] += parts
     if c['part'] > PARTS_A_DAY:
         _new_day(c, out)
-        out += arrive(c)
+        out += arrive(c)                                                           # nothing, while somebody is in the way of the night
         return
     if night(c) and not was_night:
         out.append('Night comes down on %s.' % district(c)['Name'])
         out.append(district(c)['Night'])
+        out += act2.dusk(c)
 
 
 def rest(c):
@@ -949,8 +979,28 @@ def _new_day(c, out):
     for tr in [x for x in trs if x]:
         out.append('%s. ' % ('In the night' if tr['at'] == c['at'] else 'On the way home through %s' % district(c, tr['at'])['Name'].replace('The ', 'the '))
                    + (L(c, 'Trouble', tr['what'], lost=tr.get('lost', 0)) or tr['what']))
-        if tr['what'] != 'a pickpocket':
-            out.append('(%s: the game\'s to run.)' % ('A fight' if 'foes' in tr else 'A check round or a fight'))
+        if tr['what'] != 'a pickpocket':                                              # 0.8.0 (GEM-704): it is met, not only said
+            nights.trouble(c, tr)
+    if not nights.now(c):
+        _dawn(c, out)
+
+
+def _clocks_alone(c, out):
+    """The morning's own ticks. A lost fight's two days have them too, a day at a time (Gandor 12-22 11:29: not twice over)."""
+    for k in c['data']['Clocks']:                                                     # a clock left alone ticks every four days
+        if k['Id'] not in c['filled'] and c['day'] - c['clock_day'][k['Id']] >= k.get('Days', CLOCK_DAYS):
+            c['clock_day'][k['Id']] = c['day']
+            if c['clock_hold'].pop(k['Id'], None):                                    # addendum 5: stopped, this once
+                _note(c, 'CLOCK %s held' % k['Id'])
+                continue
+            if c.get('stair_held') and k['Id'] == 'the-lower-stair':                # NJ6, hidden: the stoppage is over
+                c.pop('stair_held')
+                out.append(act2.T('Clocks', k['Id'], 'starts_again'))
+            out += clock_move(c, k['Id'], +1, 'left alone')
+
+
+def _dawn(c, out):
+    """The rest of the night, and the morning after it."""
     c['day'] += 1
     c['part'] = 1
     out.append('-- Day %d --' % c['day'])
@@ -974,25 +1024,29 @@ def _new_day(c, out):
             c['flux_day'][did] = c['day']
             out += flux_move(c, did, -1, 'seven quiet days')
             c['flux_day'][did] = c['day']
-    for k in c['data']['Clocks']:                                                     # a clock left alone ticks every four days
-        if k['Id'] not in c['filled'] and c['day'] - c['clock_day'][k['Id']] >= CLOCK_DAYS:
-            c['clock_day'][k['Id']] = c['day']
-            if c['clock_hold'].pop(k['Id'], None):                                    # addendum 5: stopped, this once
-                _note(c, 'CLOCK %s held' % k['Id'])
-                continue
-            out += clock_move(c, k['Id'], +1, 'left alone')
+    _clocks_alone(c, out)
     _cool(c, out)
-    needs.on_new_day(c, out)                                                          # RIFT-15: past day 16 the clocks do not wait
-    ev = hunt_roll(c)
+    if act2.here(c):
+        act2.on_dawn(c, out)
+        nights.letter_due(c, out)
+    else:
+        needs.on_new_day(c, out)                                                      # RIFT-15: past day 16 the clocks do not wait
+    ev = hunt_roll(c) if not (nights.now(c) or c.get('letter')) else None
     if ev:
-        if ev['kind'] == 'kill squad':
-            out.append('%s have sent a KILL SQUAD: three of them (rank %s), in their own style. (The fight is the game\'s to run.)' % (_the(ev['faction']), ', '.join(str(x['rank']) for x in ev['foes'])))
-        else:
+        if ev['kind'] != 'kill squad':
             out.append('%s lean on you. %s' % (_the(ev['faction']), L(c, 'Pressure', ev['what']) or (ev['what'] + '.')))
+        nights.hunt(c, ev, out)                                                       # 0.8.0 (GEM-704): they come, and it is met
     c['last_event'] = ev
 
 
 def act(c, cmd, result=None):
+    n = len(c['log'])
+    out = _act(c, cmd, result)
+    c['log'][n:] = told(c, c['log'][n:])
+    return told(c, out)
+
+
+def _act(c, cmd, result=None):
     """Do one thing. result: for 'job dive', what the dive came to ('Full' | 'Half' | 'Fewer') when the caller has run it
     (phoenix.metasphere); left out, the engine's careful bot dives. Returns the lines."""
     if c['over']:
@@ -1014,11 +1068,16 @@ def act(c, cmd, result=None):
         return ['You cannot do that here.']
     out = []
     D = c['data']
-    if cmd.startswith('mission ') or cmd.startswith('need '):              # RIFT-16 / RIFT-15: missions.py and needs.py turn the day
+    if cmd.startswith('night '):                                           # 0.8.0: the night's trouble or the morning's, met
+        nights.act(c, cmd, out)
+        out += arrive(c)
+        c['log'] += out
+        return out
+    if cmd.split()[0] in ('mission', 'need', 'act2', 'delve'):             # RIFT-16 / RIFT-15 / 0.8.0: missions, needs and act2 turn the day
         day0 = c['day']
         c['story_night'] = True                                            # R15 addendum 6: no upkeep the night after (popped at dawn)
-        out += (missions if cmd.startswith('mission ') else needs).act(c, cmd)
-        if c['day'] == day0:                                               # the step did not end the day: the night is not the story's yet
+        out += {'mission': missions, 'need': needs}.get(cmd.split()[0], act2).act(c, cmd)
+        if c['day'] == day0 and not nights.now(c):                         # the step did not end the day: the night is not the story's yet
             c.pop('story_night', None)
         c['log'] += out
         return out
@@ -1029,32 +1088,39 @@ def act(c, cmd, result=None):
         _new_day(c, out)
         out += arrive(c)
     elif cmd.startswith('go '):
+        ride = max(district(c).get('Ride', 0), district(c, cmd[3:]).get('Ride', 0))
         c['at'] = cmd[3:]
         _note(c, '@%s' % c['at'])
+        act2.on_the_way(c)
+        if ride:
+            _spend(c, ride, out)
         out += arrive(c)
     elif cmd.startswith('talk '):
         p = next(x for x in D['People'] if x['Id'] == cmd[5:])
         if p['Id'] not in c['met']:
             c['met'].append(p['Id'])
-            out.append('%s, %s. "%s"' % (p['Name'], p['What'], p['First']))
+            now = c['remembers'].get(p['Id']) if act2.here(c) else None        # met after what you did here: they do not say it is as it was
+            out.append(speaks('%s, %s' % (p['Name'], p['What']), now) if now else '%s, %s. "%s"' % (p['Name'], p['What'], p['First']))
             _note(c, 'MET %s' % p['Id'])
         elif p['Id'] not in c['reminded'] and p['Id'] in c['remembers']:
             c['reminded'].append(p['Id'])                                  # what you did, said once, the next time you speak
             line = c['remembers'][p['Id']]
-            out.append('%s: "%s"' % (p['Name'], line) if not line.startswith('(') else '%s remembers. %s' % (p['Name'], line))
+            out.append(speaks(p['Name'], line))
             _note(c, 'REMINDED %s' % p['Id'])
         else:                                                              # Doc RIFT-09 BAD 5: once they know you they KEEP knowing you (their default line)
             known = (c['data'].get('Lines', {}).get('Remember', {}).get(p['Id']) or {}).get('default')
-            out.append('%s: "%s"' % (p['Name'], known or p['First']))
+            if act2.here(c):                                                   # Shakespeare 12-22: what they lived through stays with them
+                known = c['remembers'].get(p['Id']) or known
+            out.append(speaks(p['Name'], known or p['First']))
     elif cmd == 'fixer':
         f = D['Fixer']
-        out.append('%s: "%s"' % (f['Called'], f['Lines'][rank(c)]))
+        out += act2.hesham(c) if act2.here(c) else ['%s: "%s"' % (f['Called'], f['Lines'][rank(c)])]
         if 'a fixer who will not answer' in c['pressure']:
             c['pressure'].remove('a fixer who will not answer')
-            out.append('(She did not answer yesterday. She does not say why.)')
+            out.append('(She did not answer yesterday. She does not say why.)' if not act2.here(c) else '(The desk was closed to you yesterday. Nobody says why.)')
         today = [j for j in board(c) if j['id'] not in c['jobs_done']]
-        out += ['    on the wall, %d cr%s: %s%s%s' % (j['pay'], (' (major: %d on a Full)' % int(j['pay'] * MAJOR_BONUS)) if j['major'] else '', j['text'],
-                                                    '' if c['at'] in posted(c, j) else ' Ask for it at %s.' % _or([district(c, x)['Name'].replace('The ', 'the ') for x in posted(c, j)]), '' if hires(c, j) else '   [%s will not hire you]' % _the(j['who']).replace('The ', 'the ')) for j in today] or ['  The wall is bare today.']
+        out += ['    %s, %d cr%s: %s%s%s' % (f.get('Wall', 'on the wall'), j['pay'], (' (major: %d on a Full)' % int(j['pay'] * MAJOR_BONUS)) if j['major'] else '', j['text'],
+                                                    '' if c['at'] in posted(c, j) else ' Ask for it at %s.' % _or([district(c, x)['Name'].replace('The ', 'the ') for x in posted(c, j)]), '' if hires(c, j) else '   [%s will not hire you]' % _the(j['who']).replace('The ', 'the ')) for j in today] or ['  ' + f.get('Bare', 'The wall is bare today.')]
     elif cmd == 'thing q43':
         use_thing(c, 'q43')
         c['fourth_job_day'] = c['day']
@@ -1076,16 +1142,12 @@ def act(c, cmd, result=None):
         gate = cmd.endswith(' gate') or (j['at'] == YARDS_ID and pop_armed_thing(c, 'q42'))
         if cmd.endswith(' gate'):
             use_thing(c, 'q42')
-        dc = j['dc'] - (2 if loud else 0) - (2 if gate else 0)
+        dc = job_dc(c, j, loud, gate)
         if gate:
             out.append("Marisol left the customs shed's side gate on the latch. You start already inside (DC %d)." % dc)
-        r = rules.check_round(c['dice'], job_bonuses(c, j), dc)
-        for x in r['checks']:
-            out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d. %s' % (x['who'], x['skill'], x['d20'], x['bonus'], x['total'], x['dc'], 'SUCCESS' if x['ok'] else 'FAILED'))
-        res = {'clean': 'Full', 'works': 'Full', 'cost': 'Half', 'turn': 'Fewer'}[r['outcome']]
+        band, _, _, _ = rounds.roll(c['dice'], job_entries(c, j), dc, out)
+        res = {'FULL': 'Full', 'HALF': 'Half', 'FEWER': 'Fewer'}[band]
         got = settle(c, j, res, loud=loud)
-        if not L(c, 'Ends', 'street'):
-            out.append(r['text'])
         out += ['%s (%s)' % (got[0], res)] + got[1:]
         _home(c, j)
         c['job'] = None
@@ -1144,6 +1206,13 @@ def act(c, cmd, result=None):
             c['after'].setdefault(q['At'], []).append(seen)                # and shows nothing in the city
             out.append('After: %s' % _after(c, seen))
             out += add_influence(c, 1, 'a district changed')              # R8
+        act2.notice(c, ch.get('Notice', 0), 'what you carried out', out)    # 0.8.0: New Jerusalem's quests move its heat and its clock
+        for k, n in ch.get('Clock', {}).items():
+            out += clock_move(c, k, n, q['Title'])
+        for k, n in ch.get('Hold', {}).items():
+            c['clock_day'][k] += n                                             # stopped for n days
+            c['stair_held'] = True
+            out.append(act2.T('Clocks', k, 'stopped'))
         if ch.get('Seals'):
             out += flux_move(c, q['At'], -2, 'it was sealed')              # tables 2: a side quest's "seal it" choice: -2
         if QUEST_PAY:
@@ -1216,6 +1285,9 @@ def bot(c, style='careful', days=16):
         o = {x['cmd']: x for x in options(c) if x['cmd']}
         if 'story' in o:
             act(c, 'story')
+            continue
+        if nights.now(c):
+            act(c, nights.bot_pick(c, style))
             continue
         if c['job']:
             act(c, 'job dive' if 'job dive' in o else ('job loud' if style == 'loud' and 'job loud' in o else 'job quiet'))
@@ -1371,7 +1443,7 @@ def _fill(c):
 
 def from_plain(obj, data=None):
     c = dict(obj)
-    c['data'] = data or load()
+    c['data'] = data or load(str(obj.get('_city') or 'elysium_drift').replace('-', '_'))
     c['story_days'] = set(obj.get('story_days', []))
     c['dice'] = rules.Dice(c.get('seed', 1))
     if obj.get('_dice'):

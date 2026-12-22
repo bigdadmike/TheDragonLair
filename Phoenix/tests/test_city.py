@@ -1,13 +1,22 @@
 """RIFT-00 step 2 (NetRunner 12-14): the living city. Gandor's R3/R5/R6/R8 numbers and Shakespeare's Elysium Drift data."""
 import os, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
-from phoenix import city, rules
+from phoenix import city, nights, rules
 
 D = city.load()
 
 
 def C(seed=1, **k):
     return city.new_city(D, seed=seed, **k)
+
+
+def bed(c):
+    """A night in which whoever comes goes away again (0.8.0: a night is met; test_080 meets them). These tests are of other things."""
+    out = city.act(c, 'sleep')
+    while nights.now(c):
+        if c['nights'].pop(0)['when'] == 'night' and not nights.now(c):
+            city._dawn(c, out)
+    return out
 
 
 class Data(unittest.TestCase):
@@ -74,13 +83,13 @@ class Standing(unittest.TestCase):
     def test_cooling(self):
         c = C(); f = D['Factions'][0]
         c['standing'][f] = -5; c['last_loss'][f] = c['day']
-        for _ in range(9): city.act(c, 'sleep')
+        for _ in range(9): bed(c)
         self.assertEqual(c['standing'][f], -5)
-        city.act(c, 'sleep'); self.assertEqual(c['standing'][f], -4)
-        for _ in range(20): city.act(c, 'sleep')
+        bed(c); self.assertEqual(c['standing'][f], -4)
+        for _ in range(20): bed(c)
         self.assertEqual(c['standing'][f], -2)                                            # stops at Wary
         c['standing'][f] = -7; c['last_loss'][f] = c['day']
-        for _ in range(30): city.act(c, 'sleep')
+        for _ in range(30): bed(c)
         self.assertEqual(c['standing'][f], -7)                                            # never while Hunted
         self.assertTrue(city.amends(c, f, 'a debt paid')); self.assertEqual(c['standing'][f], -5)
 
@@ -147,7 +156,7 @@ class Play(unittest.TestCase):
         c = C()
         self.assertFalse(city.night(c)); self.assertIn(city.district(c)['Day'], c['log'])
         c['part'] = 5; self.assertTrue(city.night(c)); self.assertIn(city.district(c)['Night'], city.arrive(c))
-        city.act(c, 'sleep'); self.assertEqual((c['day'], c['part']), (5, 1))
+        bed(c); self.assertEqual((c['day'], c['part']), (5, 1))
 
     def test_a_job_takes_the_day_one_a_day(self):
         c = C(5); c['at'] = 'the-forgotten-plaza'                                          # every envoy is on the Plaza
@@ -271,12 +280,12 @@ class Tables(unittest.TestCase):
     def test_upkeep(self):
         c = C(); c['credits'] = 100
         for f in c['standing']: c['standing'][f] = 0
-        city.act(c, 'sleep'); self.assertEqual(c['credits'], 60)
-        city.act(c, 'sleep'); city.act(c, 'sleep'); self.assertEqual((c['credits'], c['owed']), (0, 20))
+        bed(c); self.assertEqual(c['credits'], 60)
+        bed(c); bed(c); self.assertEqual((c['credits'], c['owed']), (0, 20))
         c['credits'] = 100; c['standing']['Resistance'] = 4
-        city.act(c, 'sleep'); self.assertEqual(c['credits'], 80)                          # Gandor 14:55: at Trusted a safe house halves it
+        bed(c); self.assertEqual(c['credits'], 80)                          # Gandor 14:55: at Trusted a safe house halves it
         c['standing']['Resistance'] = 6
-        city.act(c, 'sleep'); self.assertEqual(c['credits'], 80)                          # waived at Sworn
+        bed(c); self.assertEqual(c['credits'], 80)                          # waived at Sworn
 
     def test_a_full_for_the_resistance_sets_the_abyss_back_once_in_four_days(self):
         c = C(3); j = dict(city.board(c)[0], who='Resistance', hit=None, kind='street', major=False)
@@ -284,9 +293,9 @@ class Tables(unittest.TestCase):
         city.settle(c, j, 'Full'); self.assertEqual(c['clocks']['project-abyss'], 4); self.assertTrue(c['clock_hold']['project-abyss'])   # addendum 5 (Gandor 16:15): it takes nothing off; it STOPS THE NEXT TICK
         city.settle(c, j, 'Full'); self.assertEqual(c['clocks']['project-abyss'], 4)        # once: one tick held, not two
         c['clock_day']['project-abyss'] = c['day'] - city.CLOCK_DAYS + 1
-        city.act(c, 'sleep'); self.assertEqual(c['clocks']['project-abyss'], 4); self.assertFalse(c['clock_hold'].get('project-abyss'))   # the tick that did not come
+        bed(c); self.assertEqual(c['clocks']['project-abyss'], 4); self.assertFalse(c['clock_hold'].get('project-abyss'))   # the tick that did not come
         c['clock_day']['project-abyss'] = c['day'] - city.CLOCK_DAYS + 1
-        city.act(c, 'sleep'); self.assertEqual(c['clocks']['project-abyss'], 5)             # the next one does
+        bed(c); self.assertEqual(c['clocks']['project-abyss'], 5)             # the next one does
         city.settle(c, dict(j, who='Zion', hit='GridCorp'), 'Full'); self.assertEqual(c['clocks']['project-abyss'], 4)   # a Full AGAINST GridCorp still takes one off
         city.settle(c, dict(j, who='Zion', hit='GridCorp'), 'Full'); self.assertEqual(c['clocks']['project-abyss'], 4)   # one at most in any four days
 
@@ -322,7 +331,7 @@ class Tables(unittest.TestCase):
         self.assertIn('took half the room with it', out[0])
         c = C(4); c['at'] = 'the-underveil'; c['credits'] = 500; out = []
         while not any('In the night' in l for l in out):
-            out = city.act(c, 'sleep')
+            out = bed(c)
         self.assertTrue(any(l.startswith('In the night. ') and '{' not in l for l in out))
 
     def test_fluctuation_bands(self):
@@ -343,18 +352,18 @@ class Tables(unittest.TestCase):
         out = city.flux_move(c, P, +7, 't')
         self.assertTrue(any('CLOSED' in l for l in out))
         self.assertNotIn('go ' + P, [o['cmd'] for o in city.options(c)])
-        city.act(c, 'sleep'); self.assertIn(P, c['closed'])
-        city.act(c, 'sleep'); self.assertNotIn(P, c['closed']); self.assertEqual(c['flux'][P], 7)
-        for _ in range(7): city.act(c, 'sleep')
+        bed(c); self.assertIn(P, c['closed'])
+        bed(c); self.assertNotIn(P, c['closed']); self.assertEqual(c['flux'][P], 7)
+        for _ in range(7): bed(c)
         self.assertEqual(c['flux'][P], 6)
-        for _ in range(40): city.act(c, 'sleep')
+        for _ in range(40): bed(c)
         self.assertEqual(c['flux'][P], 3)                                                   # never below where it started
 
     def test_clocks(self):
         c = C()
         for f in c['standing']: c['standing'][f] = 0
         self.assertEqual(c['clocks'], {'riftflare-crossroads': 0, 'the-splinter': 0, 'project-abyss': 4})   # R2 addendum 7 (Gandor 12-14 17:10): starts at 4
-        for _ in range(4): city.act(c, 'sleep')
+        for _ in range(4): bed(c)
         self.assertEqual(c['clocks'], {'riftflare-crossroads': 1, 'the-splinter': 1, 'project-abyss': 5})
         j = dict(city.board(c)[0], who='Zion', hit='GridCorp', kind='dive', major=False)
         city.settle(c, j, 'Half'); self.assertEqual(c['clocks']['project-abyss'], 4)
@@ -398,7 +407,7 @@ class Hunt(unittest.TestCase):
     def test_no_enemy_no_hunt(self):
         c = C()
         for f in c['standing']: c['standing'][f] = 0
-        for _ in range(60): city.act(c, 'sleep')
+        for _ in range(60): bed(c)
         self.assertEqual(c['hunts'], [])
 
     def _rate(self, n, days=3000):

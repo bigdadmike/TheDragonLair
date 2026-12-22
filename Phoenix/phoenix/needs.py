@@ -587,13 +587,13 @@ def end_act(c):
     cs = W()['CS-A1']
     out = [] if n['flags'] and 'BRANNOCK-ANSWER=LOUD' in n['flags'] else [W()['Parts']['ACT']['all_three']]
     out += ['', 'CS-A1. %s' % cs['Title'].upper()] + ['  ' + l for l in cs['Lines']]
-    out.append('Act 1 is over.')                                     # RIFT-26 (Gandor 12:10): the flags go to the log, not the screen
+    out += W()['Parts']['ACT']['over']                               # 0.7.6 (Shakespeare): the game says where the story stops. RIFT-26 (Gandor 12:10): the flags go to the log, not the screen
     n['log'].append('act 1 over; flags carried: %s' % (', '.join(f for f in n['flags'] if f not in ('VOICE-GATE', 'REASON-GATE', 'REASON-HARD', 'VOICE-CARRIED')) or 'none'))
     c['act_over'] = True
     return out
 
 
-def on_new_day(c, out):
+def late(c, out):
     """R15 s0: each day past 16 before the third need is done: every clock ticks once more."""
     n = start(c)
     if n['over'] or c['day'] <= DEADLINE or done(c) == 3:
@@ -602,6 +602,10 @@ def on_new_day(c, out):
     out.append(W()['Parts']['ACT']['day_past_16'].replace('{day}', str(c['day'])))
     for k in c['data']['Clocks']:
         out += city.clock_move(c, k['Id'], +1, 'past day 16')
+
+
+def on_new_day(c, out):
+    late(c, out)
 
 
 # ---------------------------------------------------------------------------- the bot

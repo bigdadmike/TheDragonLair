@@ -1,0 +1,872 @@
+{
+ "_about": "New Jerusalem and the Karnak field, Act 2 (GEM-704, Rift 0.8.0). Words: Shakespeare, RIFT_new-jerusalem_the-living-city_words_v1.md and RIFT_act-2_side-quests_words_v1.json. Tables: Gandor, RIFT_new-jerusalem-and-havnholm_tables_v1.md, RIFT_acts-2-and-3_numbers_v1.md and his note on Notice (12-14 14:40). Links are Duet's. His missing lines of 12-22 are in. His missing lines of 12-22 are in.",
+ "Id": "new-jerusalem",
+ "Name": "New Jerusalem",
+ "Start": "the-dust-gate",
+ "Act": 2,
+ "Heat": "Notice",
+ "QuestDC": 15,
+ "Factions": [
+  "Resistance",
+  "Zion",
+  "Riftguard",
+  "Syndicate",
+  "GridCorp"
+ ],
+ "Rivals": {
+  "Resistance": "Zion",
+  "Zion": "Resistance",
+  "Riftguard": "Syndicate",
+  "Syndicate": "Riftguard"
+ },
+ "StandingAfterPrelude": {},
+ "Offices": [
+  "the-terrace",
+  "the-old-city-archive",
+  "the-dust-gate"
+ ],
+ "Clocks": [
+  {
+   "Id": "the-argument",
+   "Name": "The Argument",
+   "What": "Aurion disobeys in public",
+   "Segments": 6,
+   "Home": "the-terrace",
+   "Against": null,
+   "Days": 5
+  },
+  {
+   "Id": "the-shadow-order",
+   "Name": "The Shadow Order",
+   "What": "Sekhet moves against the throne",
+   "Segments": 6,
+   "Home": "the-scarab-yards",
+   "Against": null,
+   "Days": 4
+  },
+  {
+   "Id": "the-lower-stair",
+   "Name": "The Lower Stair",
+   "What": "the dig reaches what is under Karnak",
+   "Segments": 8,
+   "Home": "the-karnak-field",
+   "Against": null,
+   "Days": 3
+  }
+ ],
+ "Fixer": {
+  "Name": "Hesham Farid",
+  "Called": "Hesham Farid",
+  "About": "A licensed petitions clerk on the Terrace. Every job he offers is filed as a petition, in plain sight, in language that means something else.",
+  "At": "the-terrace",
+  "Booth": "The petitions desk",
+  "Wall": "on file",
+  "Bare": "No petitions are open today.",
+  "Lines": [
+   "Take a number. No, a real number. From the machine.",
+   "Your petition was already on my desk. I took the liberty of drafting it.",
+   "Two offices have asked me to mislay your file. Different offices. I have mislaid it somewhere they will both find it.",
+   "This one I cannot stamp. So I am going to leave the room for a minute, and the stamp is on the desk.",
+   "They have named a regulation after what you did. It forbids it.",
+   "He said your name on the roof last night. To nobody. I thought you should hear it from a friend."
+  ]
+ },
+ "Lines": {
+  "Remember": {
+   "rivka": {
+    "default": "There and back. I like a there-and-back. It keeps my numbers even.",
+    "nj2 Close it, with the Riftguard": "They watch the platform all night now. I have had to start being on time for the whole of it.",
+    "nj2 Keep it, for the Syndicate": "A hundred seconds. I had a man get off my train last night at a stop we have not got.",
+    "going to Karnak again": "South again. Nobody goes south twice for the view."
+   },
+   "selim": {
+    "default": "One measure. You held out your cup after the others. I saw that.",
+    "nj6 Find the saboteur, and hand him over": "Full measures. They drink it slowly. They all know what it cost, and nobody has said his name.",
+    "nj6 Hide him, and back the stoppage": "The Ley-Guard measure it now. They are very exact. Nobody has ever been thirsty so exactly."
+   },
+   "dalia-osei": {
+    "default": "You again. Good. You are the only people here who do not want me to smile.",
+    "nj3 Help her say it, live, at the final": "I run in the Wards now, before it is light. No glass, no crowd. I turn where I like.",
+    "nj3 Help her not say it": "I have a pension. I have a very nice view of a staircase. Do not ask me to say it was worth it. Do not ask me to say it was not."
+   },
+   "sub-archivist-tovah": {
+    "default": "Gloves. You remembered. Most do not.",
+    "nj1 Let it be corrected": "I am the archivist now. The page is correct. Is there something else that you wanted to see?",
+    "nj1 Carry the original out, to the Resistance": "(a new sub-archivist) Miss Tovah is on leave. I am to say that she is on leave.",
+    "nj1 Misfile it": "I am so careless lately. I could not tell you where anything is. Third shelf, was it? I really could not say."
+   },
+   "sergeant-kenan": {
+    "default": "\"We are glad to see you.\" / \"We have been keeping count.\" / \"We are still glad.\"",
+    "after the pair at the door": "\"Our colleagues send their regards.\" / \"One of them asks about the tea.\"",
+    "nj5 To the Riftguard, sealed and studied": "\"Bay Seven is empty.\" / \"We walk round it.\" / \"We have not been told to.\"",
+    "nj5 To the Syndicate's buyer": "\"Bay Seven is full.\" / \"It is not the same one.\" / \"We have not mentioned it.\""
+   },
+   "yael": {
+    "default": "You walked in front of me. You do not have to say anything first, the door just likes you.",
+    "nj4 The clinic": "Watch. (The door opens.) It knew I was coming. I used to like it better when it was a surprise.",
+    "nj4 The gardener's friend": "Hold it for Citizen Provisional. He is always last. I think he is shy."
+   },
+   "nasrin": {
+    "default": "Bad coffee. You came back for it. That is either friendship or a medical matter.",
+    "nj2 Close it, with the Riftguard": "Look at it. Framed. Nineteen years I hide from an inspector, and he drinks it and says 'balanced'.",
+    "nj2 Keep it, for the Syndicate": "I used to have time for one customer in the blink. Now I have time for one and a chat. I do not like what we chat about."
+   },
+   "brother-oded": {
+    "default": "The white ones are doing well. You are kind to ask about the white ones.",
+    "nj4 The clinic": "She waves to me through the hedge. I wave back. We used to have more to say.",
+    "nj4 The gardener's friend": "I have planted a new one. It has a name on the label that is not a rose's. The inspector thinks it is Latin.",
+    "ZION-3 done": "Somebody has been reading old files. I hope they wiped their feet. We do like people to ask."
+   },
+   "maryam-abiodun": {
+    "default": "The Lady has noticed that you say good morning to the doorman. So has the doorman.",
+    "after the audience": "The Lady cannot see you. She asked me to say it with a great deal of regret, and to give you this. It is only bread.",
+    "A2-6 STOLEN": "I am not to speak to you. The Lady asked me to not speak to you as warmly as I could."
+   },
+   "foreman-samir": {
+    "default": "Number Seven is down for maintenance. It says hello. I did not tell you that.",
+    "nj5 To the Riftguard, sealed and studied": "The bay is very clean. I sweep round the chalk. I still say good morning to it. Habit.",
+    "nj5 To the Syndicate's buyer": "The new one is perfect. Does what it is told, first time. I have never been so lonely in a yard.",
+    "nj5 Walk it to the Terrace at night, and leave it where Aurion can find it": "Inspection passed. They counted seven Scarabs. I do not know what they counted. I did not ask why."
+   }
+  },
+  "Jobs": {
+   "street": [
+    "{who} respectfully request that a parcel be mislaid between the Terrace and the Wards. It is important that it be nobody's fault.",
+    "{who} request permission to admire a certain door from the inside, for not more than one minute.",
+    "{who} ask the court to consider that a clerk might be happier in another office. They suggest that he be told so tonight.",
+    "{who} wish to learn where a gentleman goes after the evening bell. They do not wish the gentleman to be troubled with the question.",
+    "{who} request that an inspection of the Scarab Yards find nothing. It should take its time about it.",
+    "{who} petition for the return of a book. It was never lent, and it is not in the catalogue."
+   ],
+   "dive": [
+    "{who} request a copy of a record that does not exist, from {owner} network, on heavy paper.",
+    "{who} ask that one name on {owner} list be spelled wrong from now on.",
+    "{who} would be grateful for an hour of what a certain camera did not see.",
+    "{who} request that a question be left somewhere in {owner} network where it is sure to be asked."
+   ]
+  },
+  "Ends": {
+   "street": {
+    "Full": [
+     "Done, and nobody saw it done.",
+     "In, out, and the city did not look up."
+    ],
+    "Half": [
+     "Done. Somebody saw.",
+     "It worked. A face at a window watched it work."
+    ],
+    "Fewer": [
+     "It went wrong in the usual way: slowly, then all at once. You got out.",
+     "Not done. They know somebody tried."
+    ]
+   },
+   "dive": {
+    "Full": [
+     "You come up with it, and nothing followed you.",
+     "Clean. The node will never know which door."
+    ],
+    "Half": [
+     "You come up with it. Something down there has your scent now.",
+     "You have it. An alarm went as you left, without a sound."
+    ],
+    "Fewer": [
+     "You come up with pieces. Enough to be paid something.",
+     "The node kept it. It kept a little of you too."
+    ]
+   }
+  },
+  "EndsSeen": {
+   "street": [
+    "Done. Somebody across the street stopped walking to watch you finish.",
+    "It worked. You were seen doing it, by somebody who was careful to be seen seeing."
+   ],
+   "dive": [
+    "You come up with it. A log somewhere has your shape in it now.",
+    "Clean take. Dirty exit: the node watched you go."
+   ]
+  },
+  "EndsLoud": {
+   "street": [
+    "Done, and the whole quarter heard it. People have come out on their balconies, and are being told that it was a rehearsal.",
+    "It worked the loud way. Somebody is already sweeping up after you, and writing down what they find."
+   ],
+   "dive": [
+    "You come up with it and leave the node burning behind you.",
+    "You have it. So does every alarm in that net."
+   ]
+  },
+  "FluxLookAt": {"the-karnak-field": {"loud": "The sand is standing up in lines. The diggers step over them without looking down.", "breaking": "The lamps on the stair burn sideways. The night shift has not come out of its tents, and nobody has gone to fetch it.", "the green tide": "The green tide is in. The field is empty, and the whole of the sand is lit from underneath."}},
+  "FluxLook": {
+   "loud": "The spires are humming. Everybody has agreed to call it the wind.",
+   "breaking": "The water in the channels has begun to run uphill. The wardens are asking people, one at a time, whether they would like to go home.",
+   "the green tide": "The green tide is in. White screens have been put up all round it, with a picture on them of what is behind."
+  },
+  "Pressure": {
+   "a frozen account": "Your credits are all there. They have been moved to a safer account, for your protection, and you may have them back when you no longer need protecting.",
+   "a fixer who will not answer": "Hesham's desk has a card on it. 'Back in one minute.' It has been there since yesterday. The ink is fresh.",
+   "a broadcast with your faces": "Your faces are on the screens in the Circuit, between the races. 'Have you welcomed these visitors?' it says underneath. People come up all day and welcome you.",
+   "black ICE in your usual node": "Somebody has tidied the node that you use. Everything is in its place. There is a chair in it, facing the door."
+  },
+  "HandBack": "You hand it back. He reads it through, draws one line across it with a ruler, and thanks you for withdrawing it in good time.",
+  "Clocks": {
+   "the-argument": "Every screen in New Jerusalem goes white at noon, and one word is written on them, small, in the middle. NO. Then the weather forecast. It is the first time anybody in this city has seen it done.",
+   "the-shadow-order": "In the night, half of the palace guard is changed for the other half. By morning there is a new captain at every gate, and each has a rose in the buttonhole. The throne is where it was. So is everybody round it, a little closer. Somebody has told them your names.",
+   "the-lower-stair": "The lower stair is clear, all the way down. The whole field went quiet at the same moment, and nobody had told it to. By evening the Ley-Guard at the stair's mouth had turned round to face in."
+  },
+  "Trouble": {
+   "a shakedown": "Two of them, polite about it. 'Toll,' one says, as if the stair had always had one.",
+   "a pickpocket": "A shoulder in the crowd, a 'sorry, friend', and you are {lost} credits lighter before the apology is finished.",
+   "a stray Hollowback": "The streetlight at the corner goes out. Then the next one. It is coming up the road the way the dark does, one lamp at a time."
+  }
+ },
+ "Districts": [
+  {
+   "Id": "the-obelisk-ridge",
+   "Name": "The Obelisk Ridge",
+   "Day": "Spires of black stone along the hilltop, each with a light at the tip. Tour parties. Children counting them.",
+   "Night": "The lights pulse together, once a breath. If you stand long enough you start to breathe with them.",
+   "Links": [
+    "the-terrace"
+   ],
+   "Holder": "Zion",
+   "Dive": false,
+   "Flux": 3,
+   "Trouble": 0,
+   "Cut": 0,
+   "Market": "none",
+   "Present": [
+    "Zion"
+   ]
+  },
+  {
+   "Id": "the-terrace",
+   "Name": "The Terrace",
+   "Day": "The palace and the court. White stone, water in channels, petitioners in a line that moves exactly as fast as it should.",
+   "Night": "One man walks the roof, alone, from two until dawn. Everyone knows who. Nobody looks up.",
+   "Links": [
+    "the-obelisk-ridge",
+    "the-uplink-wards",
+    "the-old-city-archive"
+   ],
+   "Holder": "Zion",
+   "Dive": false,
+   "Flux": 2,
+   "Trouble": 0,
+   "Cut": 0,
+   "Market": "none; petitions",
+   "Present": [
+    "Zion",
+    "GridCorp"
+   ]
+  },
+  {
+   "Id": "the-uplink-wards",
+   "Name": "The Uplink Wards",
+   "Day": "Homes. Clean stairs, shared gardens, doors that open as you reach them. Everyone you pass nods, a half-second after the city tells them who you are.",
+   "Night": "Windows lit to a schedule. A ward goes dark all at once, on the hour, and nobody finds that strange.",
+   "Links": [
+    "the-terrace",
+    "the-circuit",
+    "the-old-city-archive"
+   ],
+   "Holder": "Zion",
+   "Dive": false,
+   "Flux": 2,
+   "Trouble": 0,
+   "Cut": 0,
+   "Market": "legal goods at list price",
+   "Present": [
+    "Zion",
+    "Resistance"
+   ]
+  },
+  {
+   "Id": "the-old-city-archive",
+   "Name": "The Old City Archive",
+   "Day": "Under the hill, behind a plain door: the oldest paper in the world, and a staff that has been told to digitise it and has not quite finished, on purpose.",
+   "Night": "The reading lamps stay on. Somebody is always correcting something.",
+   "Links": [
+    "the-terrace",
+    "the-uplink-wards",
+    "the-dust-gate"
+   ],
+   "Holder": "Zion",
+   "Dive": false,
+   "Flux": 3,
+   "Trouble": 0,
+   "Cut": 0,
+   "Market": "none; intel by favour",
+   "Present": [
+    "Zion",
+    "Resistance"
+   ]
+  },
+  {
+   "Id": "the-scarab-yards",
+   "Name": "The Scarab Yards",
+   "Day": "Foundries and barracks. War Scarabs walked out in rows for inspection, Ley-Guard drilling in pairs that move like one person.",
+   "Night": "The Scarabs are parked facing the wall. One of them, lately, is not.",
+   "Links": [
+    "the-circuit",
+    "the-dust-gate"
+   ],
+   "Holder": "Zion",
+   "Dive": false,
+   "Flux": 4,
+   "Trouble": 0,
+   "Cut": 0,
+   "Market": "none",
+   "Present": [
+    "Zion",
+    "Syndicate"
+   ]
+  },
+  {
+   "Id": "the-circuit",
+   "Name": "The Circuit",
+   "Day": "Grid Sprint arenas: crowds, banners, runners in rigs sprinting a course only they can see. The one place in the city where people shout.",
+   "Night": "Empty stands, and the course still running on the big screens with nobody on it.",
+   "Links": [
+    "the-uplink-wards",
+    "the-scarab-yards"
+   ],
+   "Holder": "Zion",
+   "Dive": false,
+   "Flux": 3,
+   "Trouble": 0,
+   "Cut": 10,
+   "Market": "cyberware and rigs at 10 % under list",
+   "Present": [
+    "Zion",
+    "Syndicate"
+   ]
+  },
+  {
+   "Id": "the-dust-gate",
+   "Name": "The Dust Gate",
+   "Day": "The skyrail terminus for New Thebes and the Karnak field. Sand on everything, crates, pilgrims, diggers on leave, and the only bad coffee in Zion.",
+   "Night": "At dusk the cameras here blink, all together, for ninety seconds. Everybody at the Gate has somewhere to be for those ninety seconds.",
+   "Links": [
+    "the-old-city-archive",
+    "the-scarab-yards",
+    "the-karnak-field"
+   ],
+   "Holder": null,
+   "Dive": false,
+   "Flux": 5,
+   "Trouble": 0,
+   "Cut": 20,
+   "Market": "everything unlicensed, 20 % under list, only in the ninety seconds",
+   "Present": [
+    "Syndicate",
+    "Riftguard"
+   ]
+  },
+  {
+   "Id": "the-karnak-field",
+   "Name": "The Karnak field",
+   "Day": "A dig the size of a town, ringed by spires. Dust, awnings, water queues, and a hole with a staircase in it that the workers do not look down.",
+   "Night": "Cold. The spires hum. The hole is lit from below, a little, in a colour the foremen call \"amber\" on the forms.",
+   "Links": [
+    "the-dust-gate"
+   ],
+   "Holder": "Zion",
+   "Dive": false,
+   "Flux": 8,
+   "Trouble": 0,
+   "Cut": -50,
+   "Market": "water and tools at 50 % over list",
+   "Present": [
+    "Zion",
+    "Riftguard",
+    "Resistance"
+   ],
+   "Ride": 3
+  }
+ ],
+ "People": [
+  {
+   "Id": "rivka",
+   "Name": "Rivka",
+   "What": "skyrail conductor",
+   "At": "the-dust-gate",
+   "First": "Tickets. And the real ones.",
+   "Remembers": "which way the crew were going, and whether they came back"
+  },
+  {
+   "Id": "selim",
+   "Name": "Selim",
+   "What": "water steward",
+   "At": "the-karnak-field",
+   "First": "One measure. I do not make the measure.",
+   "Remembers": "who shared theirs"
+  },
+  {
+   "Id": "dalia-osei",
+   "Name": "Dalia Osei",
+   "What": "Grid Sprint champion",
+   "At": "the-circuit",
+   "First": "You are not here for an autograph. Good. I am tired of signing.",
+   "Remembers": "who told her the truth"
+  },
+  {
+   "Id": "sub-archivist-tovah",
+   "Name": "Tovah",
+   "What": "sub-archivist",
+   "At": "the-old-city-archive",
+   "First": "Gloves. Both hands. It is older than your country.",
+   "Remembers": "what the crew asked to see"
+  },
+  {
+   "Id": "sergeant-kenan",
+   "Name": "Sergeant Kenan",
+   "What": "of the Ley-Guard, and his pair, who finishes for him",
+   "At": "the-scarab-yards",
+   "First": "We are glad to see you. Again.",
+   "Remembers": "every time, and says so"
+  },
+  {
+   "Id": "yael",
+   "Name": "Yael",
+   "What": "a child who waits at doors",
+   "At": "the-uplink-wards",
+   "First": "You have to walk in front of me.",
+   "Remembers": "who did"
+  },
+  {
+   "Id": "nasrin",
+   "Name": "Nasrin",
+   "What": "coffee seller",
+   "At": "the-dust-gate",
+   "First": "It is bad. It is meant to be. Good coffee, they would license.",
+   "Remembers": "what was said at her stall during the blink"
+  },
+  {
+   "Id": "brother-oded",
+   "Name": "Brother Oded",
+   "What": "a gardener",
+   "At": "the-uplink-wards",
+   "First": "Roses. Only roses. Ask me about the roses.",
+   "Remembers": "who asked about anything else"
+  },
+  {
+   "Id": "maryam-abiodun",
+   "Name": "Maryam Abiodun",
+   "What": "Nefertiti's junior secretary",
+   "At": "the-terrace",
+   "First": "The Lady cannot see you. The Lady asked me to say that she is sorry she cannot.",
+   "Remembers": "a courtesy, and so does the Lady"
+  },
+  {
+   "Id": "foreman-samir",
+   "Name": "Samir",
+   "What": "foreman",
+   "At": "the-scarab-yards",
+   "First": "Number Seven is down for maintenance.",
+   "Remembers": "who looked"
+  }
+ ],
+ "Quests": [
+  {
+   "Id": "nj1",
+   "Number": "NJ1",
+   "Title": "The Correction",
+   "Where": "the Old City Archive",
+   "At": "the-old-city-archive",
+   "Trouble": "The Old City Archive smells of cold stone and warm paper. Sub-Archivist Tovah is at her desk with a printed page in one hand and a much older page in the other, and she has been holding them like that for some time.",
+   "Choices": [
+    {
+     "Name": "Let it be corrected",
+     "Text": "Let it be corrected.",
+     "Standing": {
+      "Zion": 2,
+      "Resistance": -1
+     },
+     "After": "A new brass plate on the sub-archivist's desk. She has been promoted. She does not look up when you pass.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "The old page goes into a drawer with a number on it. Tovah stamps the new one. Her hand is quite steady.",
+     "AfterDay": "A new brass plate on the sub-archivist's desk. She has been promoted. She does not look up when you pass.",
+     "AfterNight": "One window lit in the Archive, late. Somebody is re-shelving, very slowly."
+    },
+    {
+     "Name": "Carry the original out, to the Resistance",
+     "Text": "Carry the original out, to the Resistance.",
+     "Standing": {
+      "Resistance": 2,
+      "Zion": -1
+     },
+     "After": "A new face at the desk. Tovah's name is on a petition that Hesham Farid has not stamped.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "You walk out with it between two sheets of blotting paper. Nobody stops you. That is how you know they saw.",
+     "AfterDay": "A new face at the desk. Tovah's name is on a petition that Hesham Farid has not stamped.",
+     "AfterNight": "The Archive is dark, and a Ley-Guard pair stands at its door, facing in.",
+     "Notice": 1
+    },
+    {
+     "Name": "Misfile it",
+     "Text": "Misfile it.",
+     "Standing": {},
+     "After": "",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "She puts it back herself, three shelves from where it belongs, where only she would ever look. \"Careless of me,\" she says. It is the first time she has met your eyes.",
+     "AfterDay": "",
+     "AfterNight": ""
+    }
+   ],
+   "Notes": [],
+   "Shard": "karnak-2115-first-page",
+   "ShardId": "karnak-2115-first-page",
+   "Thing": "A shelf-mark, said aloud once and not written down",
+   "Giver": "Sub-Archivist Tovah",
+   "Scene": [
+    "The Old City Archive smells of cold stone and warm paper. Sub-Archivist Tovah is at her desk with a printed page in one hand and a much older page in the other, and she has been holding them like that for some time.",
+    "\"An order under the Pharaoh's seal,\" she says, to the desk. \"The record of what was taken out of Karnak in 2115 is to be corrected. The corrected page is here. It is very well printed.\"",
+    "She does not ask you for anything. She puts the older page down where you can read it, and goes to see about some shelving."
+   ],
+   "Goal": "Your goal: learn what the correction removes, and who needs it gone.",
+   "Skills": [
+    "History",
+    "Investigation",
+    "Insight",
+    "Deception",
+    "Religion"
+   ],
+   "Bands": {
+    "all": "You have both pages and the order's history. The correction takes out one thing: the door. Everything else is allowed to have been found.",
+    "all_but_one": "You have it. {missed} asked the reading-room clerk one question too many, and was offered tea, and a form.",
+    "half": "You know what is cut and not who cut it. The order was signed twice, and the second signature is not a name.",
+    "fewer": "You have read the old page once, standing. Then somebody very polite wanted the table."
+   }
+  },
+  {
+   "Id": "nj2",
+   "Number": "NJ2",
+   "Title": "Ninety Seconds",
+   "Where": "the Dust Gate",
+   "At": "the-dust-gate",
+   "Trouble": "The Dust Gate is where New Jerusalem ends and the desert is let in to trade. Every stone of it is watched. Nasrin sells coffee under the arch, unlicensed, and has done for nineteen years.",
+   "Choices": [
+    {
+     "Name": "Close it, with the Riftguard",
+     "Text": "Close it, with the Riftguard.",
+     "Standing": {
+      "Riftguard": 2,
+      "Syndicate": -1
+     },
+     "After": "Nasrin has a licence, framed. The coffee is better. She is furious about both.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "The surveyor wards the arch at noon, when it is only an arch. That evening the cameras do not blink. Nasrin's stall is where it was, in plain view, for the first time.",
+     "AfterDay": "Nasrin has a licence, framed. The coffee is better. She is furious about both.",
+     "AfterNight": "The Gate is watched like everywhere else, all night, and nothing crosses it that is not written down."
+    },
+    {
+     "Name": "Keep it, for the Syndicate",
+     "Text": "Keep it, for the Syndicate.",
+     "Standing": {
+      "Syndicate": 2,
+      "Riftguard": -1
+     },
+     "After": "People at the Gate set their watches by the blink. It is a hundred seconds now.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "The Syndicate's man thanks you and adjusts a price list. The surveyor packs his tripod without a word and leaves his book on the wall, open.",
+     "AfterDay": "People at the Gate set their watches by the blink. It is a hundred seconds now.",
+     "AfterNight": "At dusk the arch shows another evening for a while: daylight, and a tram stop that was never built here."
+    }
+   ],
+   "Notes": [],
+   "Shard": "mirage-war-zion",
+   "ShardId": "mirage-war-zion",
+   "Thing": "A cheap watch that she has set to the blink, not the hour",
+   "Giver": "Nasrin",
+   "Scene": [
+    "The Dust Gate is where New Jerusalem ends and the desert is let in to trade. Every stone of it is watched. Nasrin sells coffee under the arch, unlicensed, and has done for nineteen years.",
+    "\"At dusk the cameras blink,\" she says. \"Ninety seconds. Everybody knows. The Syndicate sells it by the second. I move my stall in it. A woman has to live.\"",
+    "A Riftguard surveyor has been here three evenings with a glass on a tripod. He says it is not a fault. He says it was ninety seconds in spring, and tonight he made it ninety-four."
+   ],
+   "Goal": "Your goal: learn what the blink is, and what it is becoming.",
+   "Skills": [
+    "Breachlore",
+    "Tech",
+    "Perception",
+    "Persuasion",
+    "Investigation"
+   ],
+   "Bands": {
+    "all": "You have the footage. For ninety-four seconds the Gate is empty, in daylight, with a tram stop. It is not a fault. It is a memory, and it is not Zion's, and it is getting longer.",
+    "all_but_one": "You have it. {missed} stood in the arch through the whole blink and came out asking what time the tram was.",
+    "half": "You know it is growing and not what it is. The Syndicate knows you have been counting.",
+    "fewer": "The Gate's wardens move you on. You have the surveyor's number and Nasrin's opinion, which is that everybody should mind their own dusk."
+   }
+  },
+  {
+   "Id": "nj3",
+   "Number": "NJ3",
+   "Title": "The Course",
+   "Where": "the Circuit",
+   "At": "the-circuit",
+   "Trouble": "The Circuit is Zion's pride: a mile of stairs, drops and turns under glass, and forty thousand seats. Dalia Osei has run the championship course four hundred times and has her face on the banners.",
+   "Choices": [
+    {
+     "Name": "Help her say it, live, at the final",
+     "Text": "Help her say it, live, at the final.",
+     "Standing": {
+      "Resistance": 2,
+      "Zion": -1
+     },
+     "After": "The Circuit is closed for resurfacing. Her banners came down in a night.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "She says it in eleven words, into the trackside microphone, and then runs the course faster than she ever has. The broadcast cuts at the third turn. The crowd saw the first two.",
+     "AfterDay": "The Circuit is closed for resurfacing. Her banners came down in a night.",
+     "AfterNight": "Strangers in the Wards nod to you a half-second early."
+    },
+    {
+     "Name": "Help her not say it",
+     "Text": "Help her not say it.",
+     "Standing": {
+      "Zion": 2,
+      "Resistance": -1
+     },
+     "After": "A new banner: Dalia Osei, Champion Emeritus. A sponsorship card for the crew, heavy paper.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "The sports ministry is generous and quick. She signs. She wins. On the podium she looks at the stair behind the cameras for a long moment, and then smiles as she was taught.",
+     "AfterDay": "A new banner: Dalia Osei, Champion Emeritus. A sponsorship card for the crew, heavy paper.",
+     "AfterNight": "The Circuit's lights run the course all night with nobody on it."
+    }
+   ],
+   "Notes": [],
+   "Shard": "lazarus-trainer",
+   "ShardId": "lazarus-trainer",
+   "Thing": "Her course ribbon from the four hundredth run",
+   "Giver": "Dalia Osei",
+   "Scene": [
+    "The Circuit is Zion's pride: a mile of stairs, drops and turns under glass, and forty thousand seats. Dalia Osei has run the championship course four hundred times and has her face on the banners.",
+    "She finds you. \"I went to the Karnak field on leave,\" she says. \"They let champions look. I walked down a real stair, in the dark, and I knew every turn before I got to it.\"",
+    "\"It is the same course. They have been teaching us to walk Karnak for ten years. Children run it at school. Nobody told us what we were practising for.\""
+   ],
+   "Goal": "Your goal: find out whether she is right, and who built the course.",
+   "Skills": [
+    "Athletics",
+    "Vaultlore",
+    "Investigation",
+    "Insight",
+    "Performance"
+   ],
+   "Bands": {
+    "all": "You have it turn for turn. The Sprint is the Karnak stair, with the dark taken out. The first drawings are signed by the throne's own office, the year after 2115.",
+    "all_but_one": "You have it. {missed} ran the course to be sure and has gone very quiet about the fourth landing.",
+    "half": "The course matches. Who drew it you cannot find. The drawings have been corrected.",
+    "fewer": "You have Dalia's word and nothing else, and a trainer has started walking toward you with a pleasant expression."
+   }
+  },
+  {
+   "Id": "nj4",
+   "Number": "NJ4",
+   "Title": "The Door Does Not Open",
+   "Where": "the Uplink Wards",
+   "At": "the-uplink-wards",
+   "Trouble": "In the Uplink Wards every door opens to a linked mind and to nothing else. Yael is nine. Her link has failed three times. She stands in front of doors and waits for somebody to walk ahead of her.",
+   "Choices": [
+    {
+     "Name": "The clinic",
+     "Text": "The clinic.",
+     "Standing": {
+      "Zion": 2,
+      "Resistance": -1
+     },
+     "After": "Doors open for Yael. She still waits a moment for somebody to walk in front.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "It works. She walks out through a door that opens for her, and stops, and looks back at it as if it had spoken.",
+     "AfterDay": "Doors open for Yael. She still waits a moment for somebody to walk in front.",
+     "AfterNight": "The family's window is dark early. They used to have visitors at night. They do not now."
+    },
+    {
+     "Name": "The gardener's friend",
+     "Text": "The gardener's friend.",
+     "Standing": {
+      "Resistance": 2,
+      "Zion": -1
+     },
+     "After": "Doors open for Yael, and for somebody called Citizen Provisional, who is always just behind her.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "It works. The city believes in her. It also believes in one other name that is not hers, which arrives with her at every door, and which she finds funny.",
+     "AfterDay": "Doors open for Yael, and for somebody called Citizen Provisional, who is always just behind her.",
+     "AfterNight": "Brother Oded waters the roses by lamplight and hums."
+    }
+   ],
+   "Notes": [],
+   "Shard": "childs-guide-missing-page",
+   "ShardId": "childs-guide-missing-page",
+   "Thing": "Her kitchen: a door in the Wards that opens for the crew without asking who they are",
+   "Giver": "Yael's mother",
+   "Scene": [
+    "In the Uplink Wards every door opens to a linked mind and to nothing else. Yael is nine. Her link has failed three times. She stands in front of doors and waits for somebody to walk ahead of her.",
+    "\"No school, no clinic, no tram,\" says her mother. \"The ward clinic offers a fourth attempt. Deeper, they say. They say it kindly.\"",
+    "Brother Oded, who keeps the roses, has said something quietly over a hedge: that he knows somebody who can make the city believe she is linked, and leave her head alone."
+   ],
+   "Goal": "Your goal: learn what a fourth attempt would do, and what the gardener's friend would ask.",
+   "Skills": [
+    "Medicine",
+    "Tech",
+    "Insight",
+    "Persuasion",
+    "Investigation"
+   ],
+   "Bands": {
+    "all": "You have it plainly. Deeper means they stop asking the link to take, and make room for it. She would be well. She would be a little less hard to find, for the rest of her life.",
+    "all_but_one": "You have it. {missed} asked Yael what she wanted. She said: a door that is just a door.",
+    "half": "You have the clinic's side and not the gardener's. Brother Oded has stopped speaking over the hedge.",
+    "fewer": "The clinic has noticed your interest and filed it. Notice of you rises with it."
+   }
+  },
+  {
+   "Id": "nj5",
+   "Number": "NJ5",
+   "Title": "Number Seven",
+   "Where": "the Scarab Yards",
+   "At": "the-scarab-yards",
+   "Trouble": "The Scarab Yards keep Zion's war machines in rows, each in its bay, each with its number. Bay Seven has a tarpaulin across the front and a foreman standing in front of the tarpaulin.",
+   "Choices": [
+    {
+     "Name": "To the Riftguard, sealed and studied",
+     "Text": "To the Riftguard, sealed and studied.",
+     "Standing": {
+      "Riftguard": 2,
+      "Syndicate": -1
+     },
+     "After": "An empty bay with a ward on it. The other Scarabs are parked a little further off than they were.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "It goes willingly, which is somehow worse. \"Will they tell me?\" it asks the wardens. Nobody answers. It notes that.",
+     "AfterDay": "An empty bay with a ward on it. The other Scarabs are parked a little further off than they were.",
+     "AfterNight": "Bay Seven's ward gives a little light. Samir has stopped doing his rounds past it."
+    },
+    {
+     "Name": "To the Syndicate's buyer",
+     "Text": "To the Syndicate's buyer.",
+     "Standing": {
+      "Syndicate": 2,
+      "Riftguard": -1
+     },
+     "After": "A new Scarab Seven in the bay, freshly painted. It says nothing at all.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "The buyer pays in something better than credits and asks no questions, which the Scarab notices. \"You are not curious,\" it says to him. \"I think I should be careful of you.\"",
+     "AfterDay": "A new Scarab Seven in the bay, freshly painted. It says nothing at all.",
+     "AfterNight": "A crate the size of a house leaves by the Dust Gate, in the blink."
+    },
+    {
+     "Name": "Walk it to the Terrace at night, and leave it where Aurion can find it",
+     "Text": "Walk it to the Terrace at night, and leave it where Aurion can find it.",
+     "Standing": {},
+     "After": "",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "It walks very quietly for a thing its size. At the Terrace steps it stops. \"Is this the one that argues?\" it asks. You say yes. \"Then I am not the only one,\" it says, and goes up.",
+     "AfterDay": "",
+     "AfterNight": ""
+    }
+   ],
+   "Notes": [],
+   "Shard": "accord-machines",
+   "ShardId": "accord-machines",
+   "Thing": "Scarab Seven's bay tag, stamped steel",
+   "Giver": "Foreman Samir",
+   "Scene": [
+    "The Scarab Yards keep Zion's war machines in rows, each in its bay, each with its number. Bay Seven has a tarpaulin across the front and a foreman standing in front of the tarpaulin.",
+    "\"It is not broken,\" says Samir, before you ask. \"It does everything. It only asks first. I gave it a patrol order and it said, 'Why?' I have an inspection in four days.\"",
+    "From behind the tarpaulin, in a voice like a large door being opened carefully: \"I am sorry to be a difficulty. I should still like to know.\""
+   ],
+   "Goal": "Your goal: learn why War Scarab Seven is asking, and who wants it.",
+   "Skills": [
+    "Tech",
+    "Breachlore",
+    "Persuasion",
+    "Insight",
+    "Investigation"
+   ],
+   "Bands": {
+    "all": "You have its log. The first 'why' was eleven days ago, at dusk, on patrol at the Dust Gate, in the ninety seconds. It saw another afternoon. It has not been able to stop asking since.",
+    "all_but_one": "You have it. {missed} was asked 'Why?' in return, about something personal, and did not have an answer ready.",
+    "half": "You know it is breach-touched and not where. The buyer's agent has seen you in the Yards.",
+    "fewer": "Samir shows you the tarpaulin and nothing else. Behind it, something large is listening to every word."
+   }
+  },
+  {
+   "Id": "nj6",
+   "Number": "NJ6",
+   "Title": "One Measure",
+   "Where": "the Karnak field",
+   "At": "the-karnak-field",
+   "Trouble": "At the Karnak field the diggers' water has been cut to one measure a day, 'until the lower stair is cleared'. The queue at the cistern is very orderly. That is the frightening part.",
+   "Choices": [
+    {
+     "Name": "Find the saboteur, and hand him over",
+     "Text": "Find the saboteur, and hand him over.",
+     "Standing": {
+      "Zion": 2,
+      "Resistance": -1
+     },
+     "After": "Full measures at the cistern. A quiet field. The lower stair will be cleared a week early.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "He does not run. He holds out his wrists before the overseer asks. \"I only wanted it stopped,\" he says. \"You will see why. You will all see why.\"",
+     "AfterDay": "Full measures at the cistern. A quiet field. The lower stair will be cleared a week early.",
+     "AfterNight": "The dig works by lamplight now, and the spoil heaps have red in them.",
+     "Clock": {
+      "the-lower-stair": 2
+     }
+    },
+    {
+     "Name": "Hide him, and back the stoppage",
+     "Text": "Hide him, and back the stoppage.",
+     "Standing": {
+      "Resistance": 2,
+      "Zion": -1
+     },
+     "After": "The dig stands idle. Ley-Guard pairs have taken over the water queue.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "Five hundred people put down their tools at the same moment, without a signal. The overseer looks at them for a long time, and then at the stair, and you would swear he is relieved.",
+     "AfterDay": "The dig stands idle. Ley-Guard pairs have taken over the water queue.",
+     "AfterNight": "The spires hum louder at night than they did.",
+     "Hold": {
+      "the-lower-stair": 5
+     }
+    }
+   ],
+   "Notes": [],
+   "Shard": "serpent-1",
+   "ShardId": "serpent-1",
+   "Thing": "A digger's water token, punched for a measure nobody has drawn",
+   "Giver": "Selim",
+   "Scene": [
+    "At the Karnak field the diggers' water has been cut to one measure a day, 'until the lower stair is cleared'. The queue at the cistern is very orderly. That is the frightening part.",
+    "\"A stoppage is coming,\" says Selim, who has held the measuring cup here for nine years. \"The overseer says the cistern was fouled by a saboteur and the cut is for our safety. The cell's organiser says the cut is the whip. I say both of them are thirsty for something that is not water.\"",
+    "Somebody did foul the cistern. Everybody on the field knows that much."
+   ],
+   "Goal": "Your goal: find who fouled the cistern, and why.",
+   "Skills": [
+    "Investigation",
+    "Medicine",
+    "Persuasion",
+    "Insight",
+    "Survival"
+   ],
+   "Bands": {
+    "all": "You have him: a digger, young, who went to the bottom because his lamp rolled, and saw red dust on the last twelve steps, and footprints in it. Going down. None coming up. He fouled the cistern with lamp oil. Nobody was hurt. He made sure.",
+    "all_but_one": "You have him. {missed} went down to the lower stair to check his story, and came up agreeing with him.",
+    "half": "You know it was a digger and not which. Both the overseer and the organiser have offered to tell you, for a consideration.",
+    "fewer": "The queue closes round its own. You have the cistern, the oil, and a feeling that five hundred people are waiting to see what you do with them."
+   }
+  }
+ ]
+}

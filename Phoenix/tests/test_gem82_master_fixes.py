@@ -132,13 +132,13 @@ class TestGem82MasterFixes(unittest.TestCase):
             while c['day'] < 5:
                 city.act(c, 'sleep')
             c['credits'] = 400
-            opts = {o['cmd']: o for o in city.options(c) if o['cmd'] and o['cmd'].startswith('need KEY-1')}
+            opts = {o['cmd']: o for o in city._options(c) if o['cmd'] and o['cmd'].startswith('need KEY-1')}      # as the engine has them: Master is not told (0.8.0)
             self.assertEqual(opts['need KEY-1 A1']['dc'], want_a1)
             self.assertEqual(opts['need KEY-1 B']['dc'], want_b)
             self.assertEqual(opts['need KEY-1 LOUD']['dc'], want_loud)
             self.assertIn(f'DC {want_b}', opts['need KEY-1 B']['label'])
 
-            out = city.act(c, 'need KEY-1 B')
+            out = city._act(c, 'need KEY-1 B')
             rolls = [l for l in out if l.startswith('[ROLL]') and 'vs DC ' in l]
             # First 4 rolls are KEY-1 B; next 4 are Shaft; next 4 are Flooded; next 4 are Tide line
             self.assertEqual(len(rolls), 16)

@@ -1,0 +1,51 @@
+{
+ "_about": "Act 2's two cutscenes. Words: Shakespeare, RIFT_cutscenes_act-ends_v1.md, as written. Pictures: Dexter (art/look_a2_*, look_a3_*).",
+ "CS-A2": {
+  "Title": "What Zion took",
+  "Shots": [
+   "1. The Karnak stair, from the top, looking down. Lamps every tenth step, then none.",
+   "2. The crew's light going down. The dust on the steps turns from grey to red on one cut.",
+   "3. The foot of the stair. A door frame in the rock, standing open on darkness, and on its inner face the scar where something round was lifted away.",
+   "4. A slow push toward the scar. It is the size of a person.",
+   "5. Cut to the palace roof, New Jerusalem, the same night. One man walking. He stops, and looks south, as if somebody had said his name.",
+   "- Card: \"They did not take a treasure. They took a lock.\""
+  ],
+  "Rubbing": [
+   "1. A charcoal rubbing unrolled on Nasrin's counter during the blink, the scar drawn in a frightened hand.",
+   "5. Cut to the palace roof, New Jerusalem, the same night. One man walking. He stops, and looks south, as if somebody had said his name.",
+   "- Card: \"They did not take a treasure. They took a lock.\""
+  ],
+  "Pictures": {
+   "1": "a2_stair_top",
+   "2": "a2_dust_red",
+   "3": "a2_frame",
+   "4": "a2_scar",
+   "5": "a2_roof"
+  },
+  "RubbingPicture": "a2_rubbing"
+ },
+ "CS-A3": {
+  "Title": "Leaving Zion",
+  "Ways": {
+   "GIVEN": [
+    "1. The Terrace at dawn. Ramses, back to camera, at the rail. The glass is already in the crew's hands. The skyrail pulls out past ranks of Ley-Guard at salute.",
+    "- Card: \"Open it for me. I find I would rather you did.\"",
+    "- Card: \"END OF ACT 2.\""
+   ],
+   "BARGAINED": [
+    "1. Hesham Farid's desk. A stamp comes down. He slides the paper across and, for the first time, looks straight at them.",
+    "- Card: \"Leave by the Dust Gate. At dusk. I did not say that.\"",
+    "- Card: \"END OF ACT 2.\""
+   ],
+   "STOLEN": [
+    "1. The skyrail at full speed. Behind it, across the whole ridge, the obelisk lights turn from white to red one after another, like a hand closing.",
+    "- Card: \"END OF ACT 2.\""
+   ]
+  },
+  "Pictures": {
+   "GIVEN": "a3_given",
+   "BARGAINED": "a3_bargained",
+   "STOLEN": "a3_stolen"
+  }
+ }
+}

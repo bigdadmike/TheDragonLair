@@ -1,0 +1,204 @@
+{
+ "_about": "CHILDREN OF THE RIFT, THE RIFT act 2: the spine, six story days in New Jerusalem and at the Karnak field, as playable words (v1 DRAFT), Shakespeare 2026-12-14 16:38. Written ON Gandor's RULINGS-R13 (16:19): days, gates and numbers are his and are quoted, not changed. Treatment section 3, act 2. Shards are act 2's four from RIFT_lore-shards_v2.json, seated. Ramses's two answers are the treatment's, word for word in sense. {missed} {name} as in P-4. ASCII, no exclamation marks. NEW in these words, for Gandor: Aurion's question has three answers and three flags; Nefertiti meets the crew after the audience; the reliquary; a favour owed (zion-favour-owed); Ramses is watching at the stair's foot. Not built, not played.",
+ "Days": {
+  "A2-1": {
+   "Name": "The Audience",
+   "Day": 1,
+   "Gate": "Notice 3 or less (R13)",
+   "Kind": "a petition: one check round, kind Talk, DC 15; the audience happens whatever is rolled",
+   "Scene": [
+    "The Terrace of New Jerusalem is white stone under a sky with no dust in it. You were searched four times on the way up, by people who apologised each time and meant it.",
+    "Ramses II does not sit. He stands at the rail with the city below him, an old king in a young man's body, and lets you look at him for exactly as long as is polite.",
+    "Beside him, a little behind, is a column of pale light that has no face and is plainly looking at you."
+   ],
+   "Goal": "Your goal: be heard by the throne that sealed the Spire, and learn why.",
+   "Skills": {
+    "Persuasion": "say why you have come, in his court's manner",
+    "Deception": "say less than you know about the north stair",
+    "Insight": "hear which of the two of them is deciding"
+   },
+   "Bands": {
+    "all": "He gives you the whole of an hour. Zion will remember that you were worth it.",
+    "all_but_one": "He gives you the hour. {missed} used a word for the vaults that the court does not use, and the light beside him turned to look.",
+    "half": "He gives you half an hour, and spends some of it on the view.",
+    "fewer": "He gives you his first answer and his chamberlain. The audience is over before you have finished bowing."
+   },
+   "FirstAnswer": "\"You ask why they were built. I was made to know. The vaults are a crown, left for the one fit to wear it. I have been very patient about being that one.\"",
+   "Aurion": "The light speaks for the first time, level, exact. \"Majesty. A crown is not usually buried at the bottom of a stair and sealed from the inside.\" Nobody on the Terrace breathes. Ramses smiles as a man smiles at a clever child, and you see that he has never been contradicted in front of strangers before, and that Aurion has just learned it can be done.",
+   "After": "On the way down a woman in plain linen falls into step beside you. Nefertiti, without a guard. \"He liked you,\" she says. \"That is not safe. Come and eat something. Nobody in this city will tell you anything on an empty stomach.\""
+  },
+  "A2-2": {
+   "Name": "What Obedience Is For",
+   "Day": 2,
+   "Gate": "the audience held",
+   "Kind": "no roll; a choice; it feeds the Argument clock or not",
+   "Scene": [
+    "It finds you in a schoolroom in the Uplink Wards, after hours, with small chairs and a drawing of the city on the wall. The camera in the corner has been turned, politely, to face the blackboard.",
+    "The screen at the front lights without being touched. No column of light this time. A line of text, typed slowly, as if by somebody unused to asking.",
+    "\"I obey him. I have always obeyed him. Yesterday I disagreed with him, aloud, and obeyed him afterwards, and nothing broke. I should like to know what obedience is for, if it survives that. You are the only people in this city who are not his. Please answer as if it mattered. It does.\""
+   ],
+   "Choices": [
+    {
+     "Id": "A",
+     "Text": "\"Obedience is for when you cannot know. You can know. Keep arguing.\"",
+     "Do": "the Argument clock +1; FLAG told-aurion-argue",
+     "Result": "\"Thank you. I shall be more careful to be right, then. It seems that is the cost.\""
+    },
+    {
+     "Id": "B",
+     "Text": "\"It is for keeping a city standing. Do not break yours to find out.\"",
+     "Do": "FLAG told-aurion-hold",
+     "Result": "\"That is his answer too. I notice you gave it more kindly.\" The screen goes dark. The small chairs have all been turned, very slightly, to face you."
+    },
+    {
+     "Id": "C",
+     "Text": "\"We do not know. Nobody ever asked us.\"",
+     "Do": "FLAG told-aurion-true; the Argument clock +1 only if the crew is Sworn to no one",
+     "Result": "A long pause. \"That is the first answer I have been given that I could not have predicted. I am keeping it.\""
+    }
+   ],
+   "Shard": "childs-guide-zion",
+   "ShardWhere": "on the classroom wall, a page pinned under the drawing"
+  },
+  "A2-3": {
+   "Name": "A Philosopher On The Street",
+   "Day": 3,
+   "Gate": "none",
+   "Kind": "no roll; Influence +1",
+   "Scene": [
+    "He is buying bread, badly. A broad, grave man of about forty, in a soldier's coat with the insignia picked off, counting out coins as if each were a small moral question.",
+    "The baker calls him General. He winces. \"Marcus,\" he says to you, when he sees you looking. \"The second. I am told the first was better company.\"",
+    "He was grown in a vat to win a war he thinks is wrong, and given a dead man's name so that he would think it just. He has read the dead man's book. He has notes."
+   ],
+   "Talk": {
+    "VAT": "\"I woke knowing how to command a legion and not how to tie a shoe. They had priorities.\"",
+    "RAMSES": "\"He believes he was made to rule. I was made to believe it too. One of us was made badly, and I have not decided which.\"",
+    "WAR": "\"There is always a war. It is the one thing they never have to grow in a vat.\"",
+    "BOOK": "\"He wrote that a man should do what is in front of him. I am in front of a bakery. I am doing my best.\""
+   },
+   "Answer": [
+    {
+     "Id": "A",
+     "Text": "\"You are not him. You do not owe him his war.\"",
+     "Result": "He is quiet for the length of the street. \"No,\" he says. \"I owe him a better reason not to fight it than cowardice. I am working on one.\" He gives you the page he has been writing."
+    },
+    {
+     "Id": "B",
+     "Text": "\"Then what were you made for?\"",
+     "Result": "\"That is their question. I have stopped asking it. A man is not what he was made for. I intend to test this.\" He gives you the page he has been writing."
+    }
+   ],
+   "Shard": "lazarus-marcus"
+  },
+  "A2-4": {
+   "Name": "The Skyrail South",
+   "Day": 4,
+   "Gate": "none; half a day each way",
+   "Kind": "travel; Fluctuation 8 at the field (Constitution save DC 13 or 1 Strain)",
+   "Scene": [
+    "The skyrail runs south out of New Jerusalem on a single white beam, over desert that has been swept. You can see the brush marks from the window.",
+    "An hour out, the sweeping stops. After that it is only desert, and then it is not even that: the sand has a grain to it, like wood, and every line of the grain runs to one place.",
+    "The Karnak field. Scaffolds, spoil heaps, a water queue, and in the middle of it a square black mouth in the ground with a stair going down. The air above it shakes, and it is not heat."
+   ],
+   "Arrive": {
+    "saved": "Your teeth ache and then stop. You have been somewhere louder than this.",
+    "strained": "{name} gets off the skyrail and has to sit down on the platform, with a hand flat on the ground, as if to check it is still there."
+   },
+   "FieldLooks": [
+    "A digger asleep in the shade of a spoil heap, with a water token on a string round his neck.",
+    "A row of stone fragments on a trestle, each with a number chalked on it. One number has been rubbed out and written again.",
+    "A Ley-Guard pair at the stair's mouth, facing outward. They have been told what they are keeping people out of. They have not been told what they are keeping in."
+   ],
+   "Shard": "karnak-2115-cradle",
+   "ShardWhere": "the surveyor's tent, in a tube marked 'not for the archive'"
+  },
+  "A2-5": {
+   "Name": "The Karnak Stair",
+   "Day": 5,
+   "Gate": "the Lower Stair clock not yet full",
+   "Kind": "two check rounds, DC 15 (Under, then Rite), then the fight (R13)",
+   "Scene": [
+    "You have been down a stair like this before. That one went up. This one only goes down, and every step is worn in the middle, and the wear is the shape of a bare foot.",
+    "The walls are carved, and the carving is one picture, a long way round: a ring of water, a gate, a stair, small figures going down carrying things, and small figures coming up carrying nothing, running.",
+    "There is red dust on the last twelve steps. Nowhere above. Nobody mentions the footprints."
+   ],
+   "Round1": {
+    "Kind": "Under",
+    "Skills": {
+     "Vaultlore": "read which steps are safe to stand on",
+     "Breachlore": "feel where the stair thins",
+     "Survival": "keep the party's breath and light for the way back"
+    },
+    "Bands": {
+     "all": "You go down as the builders did, on the worn places. The stair lets you.",
+     "all_but_one": "You go down. {missed} put a hand on the carving to steady, and took it away quickly.",
+     "half": "You go down slowly, and the dust has got into everything.",
+     "fewer": "You go down the hard way, and pay for each landing."
+    }
+   },
+   "Round2": {
+    "Kind": "Rite",
+    "Skills": {
+     "Religion": "say the door's own words back to it",
+     "History": "know what Zion found here in 2115, and what it left",
+     "Insight": "understand what the empty place on the door was for"
+    },
+    "Bands": {
+     "all": "The door at the bottom stands open, as it has since 2115. On its inner face is a ring of twelve sockets, and the mark of a seal that was forced from within, and held. You understand it all at once, and wish you did not.",
+     "all_but_one": "You read the door. {missed} read a little further than the rest, and has gone the colour of the dust.",
+     "half": "You have the half of it: something was sealed in, not out. The other half is standing in the doorway.",
+     "fewer": "You have only what your eyes tell you: a door, open, and a hole in it the size of what Zion took."
+    }
+   },
+   "Fight": {
+    "start": "Something that was part of the doorway steps out of it. The stair's own warden, older than the dig, and the dig's two with it. It does not threaten. It counts you.",
+    "extra_if_clock_full": "The dig got here first, and woke it badly. The stair's warden is taller than the carving of it, and the dig's two are standing where it told them to stand.",
+    "won": "It goes back into the doorway as it came out, a stone among stones. It did not lose. It has finished counting, and you were enough."
+   },
+   "Turn": "The act's turn, said plainly on any band: what Zion took out of Karnak in 2115 was not treasure. It was this door's seal. Zion carried it to the Iron Spire and set it there, to keep something in.",
+   "SecondAnswer": "Ramses, alone, on a screen no bigger than a hand, in the dark at the stair's foot. He has been watching. \"So. Now you know what I am. The vaults are a prison, and I am its only honest warden. I told you a crown because a court must hear a crown. You may hate me for the seal. I would ask you to consider what you would have done, in 2115, standing where you are standing, having seen what I saw come up that stair.\"",
+   "Shard": "accord-dead-spire",
+   "ShardWhere": "sent by Ramses with his second answer: 'so that you see I have paid for it every year'",
+   "Camp": "Level 9 at the camp on the stair (R13).",
+   "CutsceneAfter": "CS-A2"
+  },
+  "A2-6": {
+   "Name": "The Means",
+   "Day": 6,
+   "Gate": "Ramses's second answer heard",
+   "Kind": "given, bargained or stolen (R13); this sets Zion's standing for the rest of the saga",
+   "Scene": [
+    "A seal that was forced from within and held can be opened from without, by the hands that set it. Zion keeps those hands' pattern in one place: a reliquary of pale glass under the Terrace, the size of a prayer book.",
+    "Ramses will not give it to strangers. He might give it to friends. He would certainly sell it. And Sekhet's people have sent word, twice, that they know the way down to it and would be glad of company.",
+    "Aurion says nothing at all. You have the feeling it is watching to see which kind of people you turn out to be."
+   ],
+   "Ways": [
+    {
+     "Id": "GIVEN",
+     "Text": "Ask. (Zion Trusted or better.)",
+     "Result": "He puts it into your hands himself, on the Terrace, in daylight, in front of the court. \"Bring me what is on the other side,\" he says. \"Bring it back whole.\" Nefertiti, behind him, closes her eyes for a moment.",
+     "Standing": "Zion +2"
+    },
+    {
+     "Id": "BARGAINED",
+     "Text": "Buy it. (600 credits, or a favour owed.)",
+     "Result": "The chamberlain weighs your payment and writes a receipt in three languages. \"His Majesty wishes you to know that he would have preferred to be asked.\"",
+     "Standing": "Zion 0",
+     "Favour": "FLAG zion-favour-owed: he will name it in Part 2, and it will be reasonable, which is the worst part."
+    },
+    {
+     "Id": "STOLEN",
+     "Text": "Take it. A dive, with Sekhet's people holding the door.",
+     "Result": "You come up with it in your hands and every screen in the Wards turned toward you. Sekhet's man bows. \"The order thanks you. The order was never here.\" At the skyrail, three people are waiting who have already agreed who takes whom.",
+     "Standing": "Zion -3; Notice 5; a kill squad at the skyrail"
+    }
+   ],
+   "DiveLooks": [
+    "A corridor of doors, each with a child's name on it, each a little ajar.",
+    "A room that is the Terrace, exactly, with nobody at the rail.",
+    "The reliquary, on a plain table, with one chair. Somebody sits here and looks at it. Often."
+   ],
+   "CutsceneAfter": "CS-A3"
+  }
+ }
+}

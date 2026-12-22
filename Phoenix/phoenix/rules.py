@@ -16,11 +16,28 @@ import math, random
 from fractions import Fraction
 
 # ---------------------------------------------------------------------------- dice
+class YourRoll(Exception):
+    """The player rolls their own, and this one is not typed yet (GEM-703). who, skill, bonus; dc or against; which and of: 1 of 2 with advantage."""
+    def __init__(self, **ask):
+        Exception.__init__(self, "%(who)s, %(skill)s" % ask)
+        self.ask = ask
+
+class Hand:
+    """What the player has typed for one choice, in order. The choice is played on a copy of the game; when a die is missing it stops there
+    (YourRoll), the player rolls, and it is played again from its start with one die more. said: the rolls so far, for the screen."""
+    def __init__(self, typed=()):
+        self.typed, self.i, self.said = list(typed), 0, []
+    def take(self, **ask):
+        if self.i >= len(self.typed): raise YourRoll(**ask)
+        self.i += 1
+        return self.typed[self.i - 1]
+
 class Dice:
     """Seeded dice. Same seed, same game. Each roll is kept in .log as (what, rolls, total) for the screen."""
     def __init__(self, seed=None, rng=None):
         self.r = rng if rng is not None else random.Random(seed)
         self.log = []
+        self.hand = None                                            # a Hand while the player rolls their own
     def randint(self, a, b): return self.r.randint(a, b)
     def random(self): return self.r.random()
     def choice(self, seq): return self.r.choice(seq)
@@ -38,6 +55,19 @@ class Dice:
         self.log.append((what, rolls, kept))
         return kept, rolls
 
+    def mine(self, adv=False, dis=False, what="d20", **ask):
+        """A d20 of the crew's: the player's own when they roll, or d20()."""
+        if self.hand is None: return self.d20(adv, dis, what=what)
+        if adv and dis: adv = dis = False
+        n = 2 if adv or dis else 1
+        rolls = [self.hand.take(which=k + 1, of=n, keep="better" if adv else "worse" if dis else "", **ask) for k in range(n)]
+        kept = max(rolls) if adv else min(rolls)
+        self.log.append((what, rolls, kept))
+        return kept, rolls
+    def say(self, line):
+        """A roll the player should see before the next one is asked for."""
+        if self.hand is not None: self.hand.said.append(line)
+
 def mod(score): return (score - 10) // 2
 def prof(level): return 2 + (level - 1) // 4
 
@@ -54,11 +84,13 @@ def round_dc(base, level=3, difficulty="thick"):
     return base + (0 if level <= 4 else 1 if level <= 8 else 2) + DIFFICULTY[difficulty]["dc"]
 
 # ---------------------------------------------------------------------------- checks
-def check(dice, bonus, dc, adv=False, dis=False, who="", skill=""):
-    """One check. A natural 1 is a complication even on a success (it is NOT an automatic miss: Chapter 10)."""
-    kept, rolls = dice.d20(adv, dis, what="%s %s" % (who, skill))
+def check(dice, bonus, dc, adv=False, dis=False, who="", skill="", secret=False):
+    """One check. secret: the game rolls it even when the player rolls their own. A natural 1 is a complication even on a success (it is NOT an automatic miss: Chapter 10)."""
+    own = getattr(dice, "hand", None) is not None and not secret
+    kept, rolls = dice.mine(adv, dis, what="%s %s" % (who, skill), who=who, skill=skill, bonus=bonus, dc=dc) if own else dice.d20(adv, dis, what="%s %s" % (who, skill))
     total = kept + bonus
     ok = total >= dc
+    if own: dice.say("%s, %s: %s %+d = %d vs DC %d. %s" % (who, skill, " and ".join(str(x) for x in rolls), bonus, total, dc, "SUCCESS" if ok else "FAILED"))
     return {"who": who, "skill": skill, "rolls": rolls, "d20": kept, "bonus": bonus, "total": total, "dc": dc, "ok": ok,
             "nat20": kept == 20, "nat1": kept == 1, "successes": (2 if kept == 20 else 1) if ok else 0,
             "complication": kept == 1}

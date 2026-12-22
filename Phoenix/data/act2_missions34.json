@@ -215,7 +215,7 @@
    "Scene": [
     "The palace roof at night is a garden: lemon trees in stone tubs, a pool that holds the stars still, and no guards at all, because nobody has ever needed them up here.",
     "Ramses comes up alone, in a plain robe, and stands at the parapet. The column of light that is Aurion is already there. Neither of them speaks for a while.",
-    "You are in the dark between the lemon trees, at the highest Notice in the game, trying very hard to be part of the garden."
+    "You are in the dark between the lemon trees, trying very hard to be part of the garden."
    ],
    "Goal": "Your goal: hear the argument. Do not be the argument.",
    "Skills": {
@@ -264,9 +264,9 @@
    "Line": "The Riftguard",
    "Act": 2,
    "Kind": "ONE check round, kind Fix, DC 15, no second try that day; Full: the ward is set; Half: set, and Notice +2; Fewer: not set, the day is spent (R14)",
-   "Offer": "Brannock, at a café in the Old City, with her map folded small inside a newspaper. \"The blink at the Dust Gate is on my map. So is Karnak, and the line between them. I need a ward set inside the blink. Ninety seconds. In the most watched city on Earth. I cannot do it. They know my face. Here is the ward. Here is the chalk. You know the count.\"",
+   "Offer": "Brannock, at a caf\u00e9 in the Old City, with her map folded small inside a newspaper. \"The blink at the Dust Gate is on my map. So is Karnak, and the line between them. I need a ward set inside the blink. Ninety seconds. In the most watched city on Earth. I cannot do it. They know my face. Here is the ward. Here is the chalk. You know the count.\"",
    "Scene": [
-    "The Dust Gate at dusk. Nasrin's coffee, or Nasrin's empty corner, depending on what you did. Traders, camels, a skyrail cable overhead, and every stone of the arch watched.",
+    "The Dust Gate at dusk. Nasrin's coffee, licensed or not. Traders, camels, a skyrail cable overhead, and every stone of the arch watched.",
     "Then the blink. The cameras look away, all at once, and for ninety seconds the Gate is another evening: daylight, and a tram stop that was never built.",
     "(With FLAG kept-the-blink) It is a hundred seconds now, and you are not the only thing standing in it. A figure at the tram stop, polite, in an old-fashioned coat, waiting for a tram that does not come."
    ],

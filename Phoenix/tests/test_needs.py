@@ -1,7 +1,7 @@
 """RIFT-15 (NetRunner 12-14): act 1's three needs (Gandor's RULINGS-R15 v1.1, Shakespeare's words)."""
 import os, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-from phoenix import city, needs, rules
+from phoenix import nights, city, needs, rules
 
 D = city.load()
 
@@ -74,7 +74,7 @@ class Needs(unittest.TestCase):
             c = C(seed); g = 0
             while not needs.start(c)['over'] and g < 40:
                 g += 1
-                city.act(c, needs.bot_pick(c) or 'sleep')
+                city.act(c, nights.bot_pick(c) if nights.now(c) else needs.bot_pick(c) or 'sleep')      # 0.8.0: a night is met
             self.assertEqual(needs.start(c)['over'], 'CS-A1', seed)
             self.assertEqual(sorted(c['shards']), ['deep-tap-vault-43', 'riven-sky-guide', 'sky-burning-2'])
 

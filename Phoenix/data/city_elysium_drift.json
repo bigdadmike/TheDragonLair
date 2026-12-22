@@ -174,6 +174,11 @@
    "a pickpocket": "A shoulder in the crowd, a 'sorry, friend', and you are {lost} credits lighter before the apology is finished.",
    "a stray Hollowback": "The streetlight at the corner goes out. Then the next one. It is coming up the road the way the dark does, one lamp at a time."
   },
+  "TroubleOver": {
+   "a shakedown": "You talk about the weather until they lose interest. Nobody pays, and nobody bleeds.",
+   "a stray Hollowback": "You stand very still in the dark. It goes by on the other side of the street, and the lamps come back one at a time."
+  },
+  "KillSquad": "{faction} have sent a kill squad: three of them, and they know what you look like. You see them first, and spend the night on somebody's roof.",
   "HandBack": "You hand it back. Zen does not look up. She turns the page of something.",
   "FluxLook": {
    "loud": "The conduits are singing. Everybody is pretending not to hear it.",

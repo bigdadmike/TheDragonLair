@@ -442,7 +442,7 @@ def _check(d, a, skill, bonus, dc, out, adv=False, dis=False, secret=False):
     """secret: the voice's way: two dice are rolled and only the kept one is shown, so nobody can tell advantage from its opposite."""
     if adv and dis:
         adv = dis = False
-    r = rules.check(d['dice'], bonus, dc, adv=adv, dis=dis, who=a['name'], skill=skill)
+    r = rules.check(d['dice'], bonus, dc, adv=adv, dis=dis, who=a['name'], skill=skill, secret=secret)      # the voice rolls its two where nobody sees
     both = (' (advantage: %s)' % ' and '.join(str(x) for x in r['rolls'])) if (adv and not secret) else ''
     out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d%s. %s' % (a['name'], skill, r['d20'], bonus, r['total'], dc, both, 'SUCCESS' if r['ok'] else 'FAILED'))
     return r
@@ -720,13 +720,15 @@ def _chase_round(d, out, adv=False):
     C, L = d['chase'], lead(d)
     sb = 3 + d['site']['sentry']['rank']
     while True:
-        mine, _ = d['dice'].d20(what='%s Metasphere (chase)' % L['name'])
+        ask = dict(who=L['name'], skill='Metasphere', bonus=L['meta'], against='the sentries')
+        mine, _ = d['dice'].mine(what='%s Metasphere (chase)' % L['name'], **ask)
         if adv:                                                    # R2 addendum 6: the chase roll takes a Breach Point like every other dive roll
-            second, _ = d['dice'].d20(what='%s Metasphere (chase, the Breach Point)' % L['name'])
+            second, _ = d['dice'].mine(what='%s Metasphere (chase, the Breach Point)' % L['name'], second=True, **ask)
             out.append('[ROLL] With advantage: d20 %d and %d, the better kept.' % (mine, second))
             mine = max(mine, second)
         theirs, _ = d['dice'].d20(what='the sentries (chase)')
         out.append('[ROLL] The chase: %s d20 %d %+d = %d against the sentries d20 %d %+d = %d.' % (L['name'], mine, L['meta'], mine + L['meta'], theirs, sb, theirs + sb))
+        d['dice'].say(out[-1])
         if mine + L['meta'] != theirs + sb:
             break
     if 1 in (mine, theirs):
