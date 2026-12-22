@@ -48,9 +48,7 @@ header,#side,#note{display:none}#wrap{display:block}body{background:#fff;color:#
 <script>
 "use strict";
 /* SSGMS Map Forge v0.8 (Dexter, 2026-12-08 push, board SS-12: the Inked hex world and town, battlemap save for print and VTT 70 px; on v0.7 ce900695)
-   SSGMS Map Forge v0.7 (Doc, 2026-12-07; owner: "world maps and towns should use the hex graph ... dungeons, inns, shrines,
-   temples should all be square graph ... fully explore donjon"). One file, no network, our own words and tables.
-   What donjon offers is the checklist (docs/DONJON-CATALOGUE.md); nothing here is copied from it. */
+   v0.7: worlds and towns on hexes; dungeons, inns, shrines and temples on squares. One file, no network, our own words and tables. */
 
 // ---------------------------------------------------------------- seeded dice
 function hash(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return (h^(h>>>16))>>>0}

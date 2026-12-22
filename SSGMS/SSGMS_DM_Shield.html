@@ -211,7 +211,7 @@ body.dark .enh-banner{background:#1a140e}
 <script>
 var KEY="ssgms-dm-shield-v1";
 var COND=["Blinded","Charmed","Deafened","Frightened","Grappled","Incapacitated","Invisible","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious","Concentrating","Hidden"];
-var TABS=[["combat","Combat"],["monsters","Monsters"],["spells","Spells"],["items","Magic items"],["screen","DM Screen"],["party","Party"],["rules","Rules quick ref"],["dice","Dice"],["notes","Notes"],["wiki","Wiki search"],["hooks","Hooks"],["campaign","Campaign tools"],["data","Save / Load"]];
+var TABS=[["combat","Combat"],["monsters","Monsters"],["spells","Spells"],["items","Magic items"],["screen","DM Screen"],["party","Party"],["rules","Rules quick ref"],["dice","Dice"],["notes","Notes"],["wiki","Rules search"],["hooks","Hooks"],["campaign","Campaign tools"],["data","Save / Load"]];
 var LETH0={tab:"combat",round:0,turn:null,nid:10,combat:[],party:[],sample:"leth",
  notes:{
   session:"SESSION 1 — THE LOST LIBRARY OF LETHCHAUNTOS (DALELANDS)\n- Opening: Dawn outside the moss-choked stone arch of Lethchauntos in the Dalelands. Kaelen & Ash spot fresh Zhentarim bootprints; Torin checks the threshold; Vespera preps wards; Vaelen & Pyra arrive ready to ignite Flame Blade.\n- Goal: Reach the inner archive before Zhentarim agents break the arcane seal, recover the Star-Ember Codex, and uncover why the village boundary ward-stone went cold.",
@@ -374,7 +374,7 @@ function renderTop(){
  var act=S.combat.filter(function(c){return c.id===S.turn})[0];
  $("#top").innerHTML='<h1>DM Shield</h1><div class="stat"><small>Round</small><b>'+(S.round||"-")+'</b></div>'+
   '<div class="stat"><small>Now acting</small><b>'+(act?esc(act.n):"-")+'</b></div>'+
-  '<button class="alt" data-a="prev" title="Back one turn">Prev</button><button data-a="next">Next turn</button><input type="text" id="tq" placeholder="Search wiki" style="width:130px;background:#44301f;color:#f3e9d2;border-color:#5a4a31"><button class="alt" data-a="tsearch" title="Search the 5e 2024 wiki">Go</button><a class="alt" href="https://www.dndbeyond.com/" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid #5a4a31;border-radius:6px;color:#f3e9d2" title="Open D&amp;D Beyond">D&amp;D Beyond</a><button class="alt" data-a="bsearch" title="Search D&amp;D Beyond for the text in the box">DDB search</button><button class="alt" data-a="dtraypop" title="Open popup Dice Tray">Dice tray</button><button class="alt" data-a="fs">'+(isFS()?"Exit full":"Full screen")+'</button><button class="alt" data-a="theme">'+(S.dark?"Light":"Dark")+'</button><a class="alt noprint" href="SSGMS_Start.html" style="text-decoration:none;padding:6px 10px;border:1px solid #5a4a31;border-radius:6px;color:#f3e9d2" title="Back to Suite Start Hub">Start Hub</a><button class="alt noprint" data-a="printtab" title="Print or save this tab as PDF">Print</button>';
+  '<button class="alt" data-a="prev" title="Back one turn">Prev</button><button data-a="next">Next turn</button><input type="text" id="tq" placeholder="Search rules" style="width:130px;background:#44301f;color:#f3e9d2;border-color:#5a4a31"><button class="alt" data-a="tsearch" title="Search the free rules (SRD 5.2)">Go</button><a class="alt" href="https://www.dndbeyond.com/" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid #5a4a31;border-radius:6px;color:#f3e9d2" title="Open D&amp;D Beyond">D&amp;D Beyond</a><button class="alt" data-a="bsearch" title="Search D&amp;D Beyond for the text in the box">DDB search</button><button class="alt" data-a="dtraypop" title="Open popup Dice Tray">Dice tray</button><button class="alt" data-a="fs">'+(isFS()?"Exit full":"Full screen")+'</button><button class="alt" data-a="theme">'+(S.dark?"Light":"Dark")+'</button><a class="alt noprint" href="SSGMS_Start.html" style="text-decoration:none;padding:6px 10px;border:1px solid #5a4a31;border-radius:6px;color:#f3e9d2" title="Back to Suite Start Hub">Start Hub</a><button class="alt noprint" data-a="printtab" title="Print or save this tab as PDF">Print</button>';
 }
 function renderNav(){$("#nav").innerHTML=TABS.map(function(t){return '<button class="'+(S.tab===t[0]?"on":"")+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join("")}
 function render(){if(S.pv&&S.pvOn){$("#top").innerHTML="";$("#nav").innerHTML="";$("#main").innerHTML=playerView();return}var y=window.scrollY;renderTop();renderNav();if(S.tab==="campaign" && typeof tCampaign==="function"){$("#main").innerHTML=tCampaign();renderLog();window.scrollTo(0,y);return}
@@ -414,7 +414,7 @@ function tParty(){
  return h;
 }
 function tRules(){
- var h='<div class="card"><input type="text" id="rq" placeholder="Search the quick reference (e.g. prone, cover, DC, falling)"></div><div id="rbody">'+rulesHtml("")+'</div><div class="mut" style="margin-top:10px"><small>Short summaries of the 2024 rules for table use. Check your rulebook for exact wording. Full rules: <a href="https://dnd2024.wikidot.com/" target="_blank" rel="noopener">5e 2024 wiki</a>.</small> <button class="alt sm" data-a="rwiki">Search the wiki for this</button></div>';
+ var h='<div class="card"><input type="text" id="rq" placeholder="Search the quick reference (e.g. prone, cover, DC, falling)"></div><div id="rbody">'+rulesHtml("")+'</div><div class="mut" style="margin-top:10px"><small>Short summaries of the 2024 rules for table use. Check your rulebook for exact wording. Free rules: <a href="https://5e24srd.com/" target="_blank" rel="noopener">SRD 5.2</a>.</small> <button class="alt sm" data-a="rwiki">Search the free rules for this</button></div>';
  return h;
 }
 function rulesHtml(q){
@@ -649,17 +649,16 @@ function tNotes(){
  var N=[["session","Session notes"],["plot","Plot and story threads"],["npcs","NPCs"],["loot","Loot and rewards"],["secrets","Secrets and traps"]];
  return sessHtml() + (typeof wiki_panel_html !== 'undefined' ? wiki_panel_html : '') + '<div class="grid">'+N.map(function(n){return '<div class="card"><h2>'+n[1]+'</h2><textarea data-note="'+n[0]+'" rows="9">'+esc(S.notes[n[0]])+'</textarea></div>'}).join("")+'</div><p class="mut"><small>Everything saves in this browser as you type.</small></p>';
 }
-var WIKI="https://dnd2024.wikidot.com/";
-function wikiUrl(q,kind){q=String(q||"").trim();if(!q)return WIKI;
- if(kind==="spell")return WIKI+"spell:"+q.toLowerCase().replace(/['\u2019]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
- if(kind==="own")return WIKI+"search:site/q/"+encodeURIComponent(q);
- return "https://www.google.com/search?q="+encodeURIComponent("site:dnd2024.wikidot.com "+q)}
+var RULES_SITE="https://5e24srd.com/";
+function wikiUrl(q,kind){q=String(q||"").trim();if(!q)return RULES_SITE;
+ if(kind==="spell")return RULES_SITE+"spells/spell-descriptions.html#"+q.toLowerCase().replace(/['\u2019]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+ return "https://www.google.com/search?q="+encodeURIComponent("site:5e24srd.com "+q)}
 function openWiki(q,kind){window.open(wikiUrl(q,kind),"_blank","noopener")}
 function tWiki(){
- return '<div class="card"><h2>Search the 5e 2024 wiki</h2><div class="row"><input type="text" id="wq" placeholder="Search a rule, spell, class, feat or item (press Enter)"><button data-a="wsearch" style="flex:0 0 auto">Search wiki</button></div>'+
- '<div class="row" style="margin-top:8px"><button class="alt" data-a="wspell">Open as a spell page</button><button class="alt" data-a="wown">Wiki\'s own search</button><button class="alt" data-a="wddb">Search D&amp;D Beyond</button></div>'+
- '<div class="mut" style="margin-top:6px"><small>Search wiki uses a web search limited to dnd2024.wikidot.com, which works even when the wiki\'s own search box is down (it was unavailable when I last checked). Open as a spell page jumps straight to a spell, e.g. type Cure Wounds. Results open in a new tab.</small></div></div>'+
- '<div class="card"><h2>Quick links</h2>'+[["D&D Beyond","https://www.dndbeyond.com/"],["DDB My Collection","https://www.dndbeyond.com/my-collection"],["DDB Monsters","https://www.dndbeyond.com/monsters"],["DDB Spells","https://www.dndbeyond.com/spells"],["DDB Encounter Builder","https://www.dndbeyond.com/encounter-builder"],["Wiki home","https://dnd2024.wikidot.com/"],["Cleric","https://dnd2024.wikidot.com/cleric:main"],["Paladin","https://dnd2024.wikidot.com/paladin:main"],["Adventuring gear","https://dnd2024.wikidot.com/equipment:adventuring-gear"],["Armor","https://dnd2024.wikidot.com/equipment:armor"],["Weapons","https://dnd2024.wikidot.com/equipment:weapon"]].map(function(l){return '<a class="chip" href="'+l[1]+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">'+l[0]+'</a>'}).join("")+'</div>';
+ return '<div class="card"><h2>Search the free rules (SRD 5.2)</h2><div class="row"><input type="text" id="wq" placeholder="Search a rule, spell, class, feat or item (press Enter)"><button data-a="wsearch" style="flex:0 0 auto">Search rules</button></div>'+
+ '<div class="row" style="margin-top:8px"><button class="alt" data-a="wspell">Find it in the spell list</button><button class="alt" data-a="wddb">Search D&amp;D Beyond</button></div>'+
+ '<div class="mut" style="margin-top:6px"><small>Search rules is a web search kept to 5e24srd.com, a free web copy of the SRD 5.2. Find it in the spell list opens the page of spell descriptions, e.g. type Cure Wounds. Results open in a new tab.</small></div></div>'+
+ '<div class="card"><h2>Quick links</h2>'+[["D&D Beyond","https://www.dndbeyond.com/"],["DDB My Collection","https://www.dndbeyond.com/my-collection"],["DDB Monsters","https://www.dndbeyond.com/monsters"],["DDB Spells","https://www.dndbeyond.com/spells"],["DDB Encounter Builder","https://www.dndbeyond.com/encounter-builder"],["Free rules","https://5e24srd.com/"],["Cleric","https://5e24srd.com/classes/cleric.html"],["Paladin","https://5e24srd.com/classes/paladin.html"],["Adventuring gear","https://5e24srd.com/equipment/adventuring-gear.html"],["Spells","https://5e24srd.com/spells/spell-descriptions.html"]].map(function(l){return '<a class="chip" href="'+l[1]+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">'+l[0]+'</a>'}).join("")+'</div>';
 }
 function tHooks(){
  return '<div class="card"><h2>The Lost Library of Lethchauntos: Story Hooks</h2><p class="mut"><small>Tailored for Vaelen and your three Wood Elf companions.</small></p>'+
@@ -717,7 +716,6 @@ document.addEventListener("click",function(e){
  if(a2==="wsearch"){openWiki($("#wq").value);return}
  if(a2==="wspell"){openWiki($("#wq").value,"spell");return}
  if(a2==="wddb"){var q2=(($("#wq")||{}).value||"").trim();window.open(q2?"https://www.dndbeyond.com/search?q="+encodeURIComponent(q2):"https://www.dndbeyond.com/","_blank","noopener");return}
- if(a2==="wown"){openWiki($("#wq").value,"own");return}
  if(a2==="troll"){scrRoll(id);return}
  if(a2==="trow"){scrRow(id,Number(t.getAttribute("data-i")));return}
  if(a2==="scsec"){var k=t.getAttribute("data-k");S.scrq=(S.scrq===k?"":k);save();render();return}
@@ -2214,7 +2212,7 @@ var CAMP_GEN = window.CAMP_GEN || {
     moduleTitle: "",
     seed: "",
     size: "medium",
-    layoutStyle: "donjon-grid",
+    layoutStyle: "square-grid",
     levelMode: "party",
     customLevel: 3,
     archetype: "necromancer",
@@ -2517,7 +2515,7 @@ function campBuildWanderingMonsters(archetype, lvlInfo, rngObj){
   return rows;
 }
 
-function campGenDonjonStyleSite(kind, seedObj){
+function campGenGridSite(kind, seedObj){
   var pg = CAMP_GEN.pregen || {};
   var sObj = seedObj || campMakeSeed("", "dj-" + kind);
   var rng = sObj.rng;
@@ -2639,13 +2637,13 @@ function campGenDonjonStyleSite(kind, seedObj){
     wandering: wandRows,
     parts: [
       {
-        label: "General Site Specs (Donjon-Style)",
+        label: "General Site Specs",
         body: "Size: " + genSpecs.sizeText +
           "\nWalls: " + genSpecs.walls +
           "\nFloor: " + genSpecs.floor +
           "\nTemperature: " + genSpecs.temperature +
           "\nIllumination: " + genSpecs.illumination +
-          "\nLayout: " + (pg.layoutStyle || "donjon-grid") +
+          "\nLayout: " + (pg.layoutStyle || "square-grid") +
           "\nScaling: " + genSpecs.scaling
       },
       {
@@ -2699,11 +2697,11 @@ function campGenSettlement(scale, seedObj){
 }
 
 function campGenDungeon(kind, seedObj){
-  return campGenDonjonStyleSite(kind || "dungeon", seedObj);
+  return campGenGridSite(kind || "dungeon", seedObj);
 }
 
 function campGenKeep(seedObj){
-  return campGenDonjonStyleSite("keep", seedObj);
+  return campGenGridSite("keep", seedObj);
 }
 
 function campGenAdventureSeed(seedObj){
@@ -2781,7 +2779,7 @@ function campGenMapSvg(kind, title, detailText, seedObj, customRooms){
     }
   }
 
-  if((pg.layoutStyle === "donjon-grid" || pg.layoutStyle === "loop") && boxes.length >= 4){
+  if((pg.layoutStyle === "square-grid" || pg.layoutStyle === "loop") && boxes.length >= 4){
     var pA = boxes[0], pB = boxes[boxes.length - 1];
     var ax0 = Math.round(pA.x + pA.w / 2), ay0 = Math.round(pA.y + pA.h / 2);
     var bx0 = Math.round(pB.x + pB.w / 2), by0 = Math.round(pB.y + pB.h / 2);
@@ -2864,7 +2862,7 @@ function campCreateModule(forceNewSeed){
 
   var baseBundle = (arch === "village" || arch === "town" || arch === "city")
     ? campGenSettlement(arch.charAt(0).toUpperCase() + arch.slice(1), sObj)
-    : campGenDonjonStyleSite(arch, sObj);
+    : campGenGridSite(arch, sObj);
 
   var modName = (pg.moduleTitle && pg.moduleTitle.trim())
     ? pg.moduleTitle.trim()
@@ -2884,7 +2882,7 @@ function campCreateModule(forceNewSeed){
         body: "Title: " + modName +
           "\nSeed: " + sObj.seed +
           "\nArchetype: " + arch + " | Subtype: " + (pg.subtype || "default") +
-          "\nSize & Layout: " + (pg.size || "medium") + " (" + campRoomCount(pg.size || "medium") + " rooms, " + (pg.layoutStyle || "donjon-grid") + ")" +
+          "\nSize & Layout: " + (pg.size || "medium") + " (" + campRoomCount(pg.size || "medium") + " rooms, " + (pg.layoutStyle || "square-grid") + ")" +
           "\nScaling: " + lvlInfo.label +
           "\nOpening Hook: " + hook +
           "\nAntagonist / Villain: " + villain
@@ -2904,7 +2902,7 @@ function campCreateModule(forceNewSeed){
     archetype: arch,
     subtype: pg.subtype || "",
     size: pg.size || "medium",
-    layoutStyle: pg.layoutStyle || "donjon-grid",
+    layoutStyle: pg.layoutStyle || "square-grid",
     levelInfo: lvlInfo,
     hook: hook,
     villain: villain,
@@ -3029,14 +3027,14 @@ function campSyncPregen(){
 
 function tCampaign(){
   var pg = CAMP_GEN.pregen || (CAMP_GEN.pregen = {
-    moduleTitle: "", seed: "", size: "medium", layoutStyle: "donjon-grid", levelMode: "party", customLevel: 3, archetype: "necromancer", subtype: "necromancer-undead"
+    moduleTitle: "", seed: "", size: "medium", layoutStyle: "square-grid", levelMode: "party", customLevel: 3, archetype: "necromancer", subtype: "necromancer-undead"
   });
   var lvlInfo = campGetPartyAndLevel();
 
   if(!CAMP_GEN.lastTitle){
     var initSeed = campMakeSeed(pg.seed || "RC16-SANCTUM-1", "init");
     pg.seed = initSeed.seed;
-    campSetBundleWithMap(campGenDonjonStyleSite(pg.archetype || "necromancer", initSeed), pg.archetype || "necromancer", initSeed);
+    campSetBundleWithMap(campGenGridSite(pg.archetype || "necromancer", initSeed), pg.archetype || "necromancer", initSeed);
   }
 
   var pieces = [
@@ -3088,7 +3086,7 @@ function tCampaign(){
 
   var pregenCard =
     '<div class="card" id="camp-pregen-card">' +
-      '<h2>Donjon-Style Multi-Factor Site &amp; Module Builder (5.2-Aligned)</h2>' +
+      '<h2>Quick Generators: Sites &amp; Modules (5.2-Aligned)</h2>' +
       '<p class="mut"><small>Answer pregen questions (dungeon/site size, party or level scaling, archetype &amp; subtype, layout &amp; seed) and click <b>Create Module</b>. Active scaling: <b>' + esc(lvlInfo.label) + '</b>.</small></p>' +
       '<div class="row" style="gap:8px;flex-wrap:wrap">' +
         '<div style="flex:2;min-width:170px"><span class="lbl">Module / Sanctum Name (optional)</span><input id="cg-mod-title" type="text" value="' + esc(pg.moduleTitle || "") + '" placeholder="e.g. The Lost Sanctum of Fradaba"></div>' +
@@ -3099,7 +3097,7 @@ function tCampaign(){
           '<option value="large"' + (pg.size === "large" ? " selected" : "") + '>Large (14 Rooms)</option>' +
         '</select></div>' +
         '<div style="flex:1;min-width:125px"><span class="lbl">Layout / Corridors</span><select id="cg-layout">' +
-          '<option value="donjon-grid"' + (pg.layoutStyle === "donjon-grid" ? " selected" : "") + '>Donjon Grid + Loops</option>' +
+          '<option value="square-grid"' + (pg.layoutStyle === "square-grid" ? " selected" : "") + '>Square Grid + Loops</option>' +
           '<option value="semi-sym"' + (pg.layoutStyle === "semi-sym" ? " selected" : "") + '>Semi-Symmetrical</option>' +
           '<option value="branch"' + (pg.layoutStyle === "branch" ? " selected" : "") + '>Branching Delve</option>' +
         '</select></div>' +
@@ -3224,7 +3222,7 @@ document.addEventListener("click", function(e){
     var activeArch = CAMP_GEN.lastMapKind || pg.archetype || "necromancer";
     var rebuilt = (activeArch === "village" || activeArch === "town" || activeArch === "city")
       ? campGenSettlement(activeArch.charAt(0).toUpperCase() + activeArch.slice(1), freshS)
-      : campGenDonjonStyleSite(activeArch, freshS);
+      : campGenGridSite(activeArch, freshS);
     campSetBundleWithMap(rebuilt, activeArch, freshS);
     save(); render();
     return;
@@ -3251,7 +3249,7 @@ document.addEventListener("click", function(e){
     else if(kind === "town") b = campGenSettlement("Town", sObj);
     else if(kind === "city") b = campGenSettlement("City", sObj);
     else if(kind === "seed") b = campGenAdventureSeed(sObj);
-    else b = campGenDonjonStyleSite(kind, sObj);
+    else b = campGenGridSite(kind, sObj);
     if(b){ campSetBundleWithMap(b, kind || "necromancer", sObj); save(); render(); }
     return;
   }

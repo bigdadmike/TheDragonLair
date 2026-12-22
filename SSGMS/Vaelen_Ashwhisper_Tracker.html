@@ -809,8 +809,13 @@ function tMount(){
  return h;
 }
 
-var WK="https://dnd2024.wikidot.com/", SRD="https://5e24srd.com/";
-function G(t,k,s,u){return {t:t,k:k,s:s,u:u||WK}}
+var WK="look:", SRD="https://5e24srd.com/";
+/* Where a glossary entry's link goes in the free rules (SRD 5.2): a spell, a class, or a search of that site for the name. */
+function srdLink(u,t){u=String(u||"");if(u.indexOf(WK)!==0)return u||SRD;var a=u.slice(WK.length).split(":");
+ if(a[0]==="spell"&&a[1])return SRD+"spells/spell-descriptions.html#"+a[1];
+ if(/^(barbarian|bard|cleric|druid|fighter|monk|paladin|ranger|rogue|sorcerer|warlock|wizard)$/.test(a[0]))return SRD+"classes/"+a[0]+".html";
+ return "https://www.google.com/search?q="+encodeURIComponent("site:5e24srd.com "+String(t||"").replace(/\s*\(.*$/,""))}
+function G(t,k,s,u){return {t:t,k:k,s:s,u:srdLink(u,t)}}
 var GLOSS={
  "strength":G("Strength","Ability","Physical power. Used for Athletics, melee attack and damage with most weapons, and carrying and forcing things.",SRD),
  "dexterity":G("Dexterity","Ability","Agility and reflexes. Used for Acrobatics, Sleight of Hand, Stealth, initiative, ranged attacks and Dex saves.",SRD),
@@ -961,11 +966,11 @@ function gk(k){return GLOSS[String(k).toLowerCase()]}
 function ic(k){return gk(k)?'<span class="info" data-info="'+esc(String(k).toLowerCase())+'" title="'+esc(gk(k).s)+'">i</span>':''}
 function guess(name){var n=String(name).toLowerCase(),best="";Object.keys(GLOSS).forEach(function(k){if(n.indexOf(k)>=0&&k.length>best.length)best=k});return best}
 function showPop(k){var g=gk(k);if(!g)return;$("#ptitle").textContent=g.t;$("#pkind").textContent=g.k;$("#pbody").textContent=g.s;
- $("#plink").innerHTML='<a href="'+g.u+'" target="_blank" rel="noopener">'+(g.u.indexOf("5e24srd")>=0?"Open the 5e 2024 free rules (search for the term)":"Open on the 5e 2024 wiki")+'</a><br><small class="mut">A short summary for table use. Check your book for exact wording.</small>';
+ $("#plink").innerHTML='<a href="'+g.u+'" target="_blank" rel="noopener">'+"Look it up in the free rules (SRD 5.2)"+'</a><br><small class="mut">A short summary for table use. Check your book for exact wording.</small>';
  $("#pop").classList.add("on")}
 function hidePop(){$("#pop").classList.remove("on")}
 function tRef(){
- var h='<div class="card"><h2>Look something up</h2><div class="row"><input id="lk" list="lkl" placeholder="Type a skill, spell, feature or condition"><button data-a="lookup" style="flex:0 0 auto">Open</button></div><datalist id="lkl">'+Object.keys(GLOSS).sort().map(function(k){return '<option value="'+esc(k)+'">'}).join("")+'</datalist><p class="mut"><small>Tap or hover any (i) mark on the sheet, or any chip below, for a quick summary and a link to the wiki.</small></p></div>';
+ var h='<div class="card"><h2>Look something up</h2><div class="row"><input id="lk" list="lkl" placeholder="Type a skill, spell, feature or condition"><button data-a="lookup" style="flex:0 0 auto">Open</button></div><datalist id="lkl">'+Object.keys(GLOSS).sort().map(function(k){return '<option value="'+esc(k)+'">'}).join("")+'</datalist><p class="mut"><small>Tap or hover any (i) mark on the sheet, or any chip below, for a quick summary and a link to the free rules.</small></p></div>';
  var R=REFS[DATA.cur]||{};
  var mine=SKILLS.filter(function(x){return S.skillProf[x[0]]});
  function skChip(x){var k=x[0].toLowerCase(),p=S.skillProf[x[0]]||0;return '<span class="refchip" data-info="'+esc(k)+'" title="'+esc(gk(k)?gk(k).s:x[0])+'"'+(p?' style="font-weight:700"':'')+'>'+esc(x[0])+' '+sg(skillBonus(x[0],x[1]))+' <small>('+x[1].toUpperCase()+(p?', proficient':'')+')</small></span>'}
@@ -983,22 +988,21 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")hidePop()});
 
 /* LOOK UP ANYTHING (Doc, 2026-12-07; owner: "party tracker should have a spells tab like dm shield so they can look up anything").
    Additive only. Offline first: everything this page carries (spells, conditions, skills, rules, feats, features) filters as you type.
-   For anything it does not carry, the same wiki and D&D Beyond searches as the DM Shield's Wiki tab, in a new tab. */
+   For anything it does not carry, the same free rules and D&D Beyond searches as the DM Shield's Rules search tab, in a new tab. */
 function tCards(){var who=(typeof DATA!=="undefined"&&DATA&&DATA.cur)||"",nm=(typeof S!=="undefined"&&S&&S.name)||"this character";
  return '<div class="card"><h2>Cards for '+esc(nm)+'</h2><p>Assemble a deck from this character: spell cards, magic item cards and attack cards, nine to a page, ready to print and cut.</p><div class="row"><a href="SSGMS_Card_Forge.html?who='+encodeURIComponent(who)+'" target="_blank" rel="noopener" style="flex:0 0 auto;text-decoration:none"><button type="button">Assemble '+esc(nm)+'&rsquo;s cards</button></a><a href="SSGMS_Card_Forge.html" target="_blank" rel="noopener" style="flex:0 0 auto;text-decoration:none"><button type="button" class="alt">Open the Card Forge</button></a></div><p class="mut"><small>The Card Forge reads the characters saved in this Party Tracker on this computer. Save here first if you have just changed something.</small></p></div>'}
 var LKU={q:"",kind:"All"};
-var LKU_WIKI="https://dnd2024.wikidot.com/";
 function lkuKind(k){k=String(k||"");if(/spell|cantrip/i.test(k))return "Spells";if(/condition/i.test(k))return "Conditions";if(/skill|ability/i.test(k))return "Skills";if(/rule|mastery/i.test(k))return "Rules";if(/feat\b/i.test(k))return "Feats";return "Features"}
-function lkuUrl(q,kind){q=String(q||"").trim();if(!q)return LKU_WIKI;
- if(kind==="spell")return LKU_WIKI+"spell:"+q.toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+function lkuUrl(q,kind){q=String(q||"").trim();if(!q)return SRD;
+ if(kind==="spell")return SRD+"spells/spell-descriptions.html#"+q.toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
  if(kind==="ddb")return "https://www.dndbeyond.com/search?q="+encodeURIComponent(q);
- return "https://www.google.com/search?q="+encodeURIComponent("site:dnd2024.wikidot.com "+q)}
+ return "https://www.google.com/search?q="+encodeURIComponent("site:5e24srd.com "+q)}
 function lkuResults(){var q=LKU.q.trim().toLowerCase(),keys=Object.keys(GLOSS).sort(),out=[],n=0;
  keys.forEach(function(k){var g=GLOSS[k],kd=lkuKind(g.k);if(LKU.kind!=="All"&&kd!==LKU.kind)return;
   var hay=(k+" "+g.t+" "+g.k+" "+g.s).toLowerCase();if(q&&hay.indexOf(q)<0)return;n++;
   var mine=(typeof S!=="undefined"&&S&&JSON.stringify(S.spells||S.spellList||"").toLowerCase().indexOf(g.t.toLowerCase())>=0&&kd==="Spells");
-  out.push('<div class="card" style="margin:6px 0;padding:8px 10px"><b>'+esc(g.t)+'</b> <small class="mut">'+esc(g.k)+(mine?' &middot; on this sheet':'')+'</small><div style="margin-top:3px">'+esc(g.s)+'</div><small><a href="'+esc(kd==="Spells"?lkuUrl(g.t,"spell"):g.u)+'" target="_blank" rel="noopener">Full text on the wiki</a></small></div>')});
- var online='<div class="card" style="margin:6px 0;padding:8px 10px"><b>'+(n?'Want the full wording, or something not listed?':'Not in this page\'s book.')+'</b><div class="row" style="margin-top:6px"><button data-a="lku-open" data-k="spell" style="flex:0 0 auto">Open &ldquo;'+esc(LKU.q||"...")+'&rdquo; as a spell page</button><button class="alt" data-a="lku-open" data-k="wiki" style="flex:0 0 auto">Search the 5e 2024 wiki</button><button class="alt" data-a="lku-open" data-k="ddb" style="flex:0 0 auto">Search D&amp;D Beyond</button></div><small class="mut">These open in a new tab and need the internet. Everything above works offline.</small></div>';
+  out.push('<div class="card" style="margin:6px 0;padding:8px 10px"><b>'+esc(g.t)+'</b> <small class="mut">'+esc(g.k)+(mine?' &middot; on this sheet':'')+'</small><div style="margin-top:3px">'+esc(g.s)+'</div><small><a href="'+esc(kd==="Spells"?lkuUrl(g.t,"spell"):g.u)+'" target="_blank" rel="noopener">Look it up in the free rules</a></small></div>')});
+ var online='<div class="card" style="margin:6px 0;padding:8px 10px"><b>'+(n?'Want the full wording, or something not listed?':'Not in this page\'s book.')+'</b><div class="row" style="margin-top:6px"><button data-a="lku-open" data-k="spell" style="flex:0 0 auto">Open &ldquo;'+esc(LKU.q||"...")+'&rdquo; in the spell list</button><button class="alt" data-a="lku-open" data-k="srd" style="flex:0 0 auto">Search the free rules</button><button class="alt" data-a="lku-open" data-k="ddb" style="flex:0 0 auto">Search D&amp;D Beyond</button></div><small class="mut">These open in a new tab and need the internet. Everything above works offline.</small></div>';
  return '<p class="mut"><small>'+n+' of '+keys.length+' entries'+(q?' match &ldquo;'+esc(LKU.q)+'&rdquo;':'')+'.</small></p>'+(q&&!n?online+out.join(""):out.slice(0,60).join("")+(n>60?'<p class="mut"><small>Showing the first 60. Type to narrow it.</small></p>':'')+online)}
 function tLookup(){var kinds=["All","Spells","Conditions","Skills","Rules","Feats","Features"];
  return '<div class="card"><h2>Look up anything</h2><div class="row"><input type="text" id="lkuq" value="'+esc(LKU.q)+'" placeholder="Type a spell, condition, skill, rule or feature" autocomplete="off"></div>'+
@@ -1007,7 +1011,7 @@ document.addEventListener("input",function(e){if(e.target&&e.target.id==="lkuq")
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="lkuq"&&LKU.q.trim())window.open(lkuUrl(LKU.q,"spell"),"_blank","noopener")});
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-a^=lku-]");if(!t)return;var a=t.getAttribute("data-a"),k=t.getAttribute("data-k");
  if(a==="lku-kind"){LKU.kind=k;var r=document.getElementById("lkur");if(r)r.innerHTML=lkuResults();var b=document.querySelectorAll("#lkuk button");for(var i=0;i<b.length;i++)b[i].className=(b[i].getAttribute("data-k")===k?"":"alt")+" sm";return}
- if(a==="lku-open"){var q=(LKU.q||"").trim();if(!q){ptNeed("#lkuq","Type what to look up first");return}window.open(lkuUrl(q,k==="wiki"?"":k),"_blank","noopener")}});
+ if(a==="lku-open"){var q=(LKU.q||"").trim();if(!q){ptNeed("#lkuq","Type what to look up first");return}window.open(lkuUrl(q,k==="srd"?"":k),"_blank","noopener")}});
 
 
 var COST={8:0,9:1,10:2,11:3,12:4,13:5,14:7,15:9};
@@ -3160,7 +3164,7 @@ document.addEventListener("click", function(e){
   }, true);
 })();
 
-/* ==================== SSGMS PERSONAL TRACKER UPGRADE: PAPER SHEET + AUTO-GLOSSARY + 2024 WIKI LORE ==================== */
+/* ==================== SSGMS PERSONAL TRACKER UPGRADE: PAPER SHEET + AUTO-GLOSSARY + RULES LORE ==================== */
 /* SSGMS-PartyTracker-3 (NetRunner 12-08): moved here from the four <Name>_Tracker.html files, word for word but for the Start Hub line,
    so the one-character trackers can be built from this file and lose nothing. In party mode it follows whoever is chosen (S). */
 (function(){
@@ -3168,7 +3172,7 @@ document.addEventListener("click", function(e){
     TABS.splice(1, 0, ["paper", "Paper Sheet"]);
   }
 
-  var WIKI_2024_EXTRA = {
+  var RULES_EXTRA = {
     /* 12 SRD 5.2 / 2024 Classes */
     "barbarian": G("Barbarian (2024 Class)", "Class • d12 Hit Die", "Primary: Strength & Constitution. Saves: STR, CON. Key features: Rage (Bonus Action: +2 to +4 melee damage, resistance to Bludgeoning/Piercing/Slashing, Adv on STR checks/saves), Unarmored Defense (10 + DEX + CON), Weapon Mastery (2-4 weapons), Danger Sense, Reckless Attack, Extra Attack (Lv 5), Brutal Strike (Lv 9).", WK + "barbarian:main"),
     "bard": G("Bard (2024 Class)", "Class • d8 Hit Die", "Primary: Charisma. Saves: DEX, CHA. Full caster (CHA). Key features: Bardic Inspiration (Bonus Action: d6 scaling to d12, lasts 1 hr), Expertise, Jack of All Trades (+half PB to non-proficient checks), Font of Inspiration (Lv 5: SR recharge), Magical Secrets (Lv 10: pick spells from Cleric/Druid/Wizard lists).", WK + "bard:main"),
@@ -3252,8 +3256,8 @@ document.addEventListener("click", function(e){
     "web": G("Web", "2nd-level Conjuration", "Action, 60 ft (20-ft cube), Conc 1 hr: Difficult Terrain, lightly obscured; DEX save or Restrained.", WK + "spell:web")
   };
 
-  Object.keys(WIKI_2024_EXTRA).forEach(function(k){
-    if(!GLOSS[k]) GLOSS[k] = WIKI_2024_EXTRA[k];
+  Object.keys(RULES_EXTRA).forEach(function(k){
+    if(!GLOSS[k]) GLOSS[k] = RULES_EXTRA[k];
   });
 
   function buildDynamicGlossaryForChar(ch){
@@ -3332,7 +3336,7 @@ document.addEventListener("click", function(e){
     return groups;
   }
 
-  /* Upgrade Reference tab to display the auto-built character-specific keyword glossary + 2024 Wiki Cards */
+  /* Upgrade Reference tab to display the auto-built character-specific keyword glossary + rules cards */
   var origTRef = tRef;
   tRef = function(){
     var dynGroups = buildDynamicGlossaryForChar(S);
@@ -3348,8 +3352,8 @@ document.addEventListener("click", function(e){
     });
 
     var h = '<div class="card" style="border:2px solid var(--gold)">' +
-      '<h2>2024 Rules &amp; Wiki Lore — ' + esc(S.name) + '</h2>' +
-      '<p class="mut"><small>Automatically compiled from 2024 rules &amp; wiki data for your specific species, class, subclass, spells, masteries, skills, and gear.</small></p>' +
+      '<h2>Rules Lore — ' + esc(S.name) + '</h2>' +
+      '<p class="mut"><small>Put together from the rules for your specific species, class, subclass, spells, masteries, skills, and gear.</small></p>' +
       (loreCards.length ? loreCards.join("") : "") +
     '</div>';
 
@@ -3475,7 +3479,7 @@ document.addEventListener("click", function(e){
 
       /* Character-Specific Keyword Glossary Appendix right on the Paper Sheet */
       '<div style="margin-top:16px;border-top:3px double #b08a3e;padding-top:12px">' +
-        '<h2 style="color:#8b1d12">Character Keyword Glossary (2024 Rules &amp; Wiki Reference)</h2>' +
+        '<h2 style="color:#8b1d12">Character Keyword Glossary (Rules Reference)</h2>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-top:8px">' +
           allGlossaryKeys.map(function(k){
             var g = GLOSS[k];
