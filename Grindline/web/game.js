@@ -503,6 +503,7 @@ function fmtLine(l) {
 }
 // the buttons already show the numbered choices and the hand; the story keeps the story
 const OPT_LINE = /^\s{1,6}([0-9]{1,2}|[a-z]|b[0-9])\.\s+/;
+const CLI_LINE = /^\s*(Buy: a number\b|.*Start the game with --|Type a number, b and a number)/;
 function trimForFeed(s) {
   let lines = (s.lines || []).slice();
   const m = s.menu;
@@ -512,6 +513,8 @@ function trimForFeed(s) {
     lines = lines.slice(0, k);
   }
   if (m && m.id === "human_pick") lines = lines.filter((l) => !/^\s*(YOU |Hand: |Hours left: )/.test(l) && !/^\s{2,}(\(|\[)?[A-Z][^.]*\b(dead card|clutter, playable|played or can't play now)/.test(l));
+  // GEM-378: lines that only make sense at a keyboard prompt (typed commands, launch switches) stay out of the browser story
+  lines = lines.filter((l) => !CLI_LINE.test(l)).map((l) => l.replace(/\s*\((?:press )?Enter (?:for|to)[^)]*\)\s*$/i, ""));
   return lines;
 }
 function addFeed(lines, said) {
@@ -656,7 +659,8 @@ function renderAsk(waiting) {
   if (m && (m.title || m.subtitle)) {
     box.insertAdjacentHTML("beforeend", `<div class="title">${esc(m.title || "")}</div>${m.subtitle ? `<div class="sub">${esc(m.subtitle)}</div>` : ""}`);
   }
-  box.insertAdjacentHTML("beforeend", `<div class="prompt">${esc(prompt)}</div>`);
+  const weekDone = /^\s*\(enter for next week\)\s*$/i.test(prompt || "");   // GEM-378: a keyboard hint, not a question
+  box.insertAdjacentHTML("beforeend", `<div class="prompt">${esc(weekDone ? "That's the week." : prompt)}</div>`);
   const row = document.createElement("div"); row.className = "opts"; box.appendChild(row);
   let n = 0;
   const textOnly = m && (m.input_mode === "text");
@@ -699,7 +703,7 @@ function renderAsk(waiting) {
   const go = Object.assign(document.createElement("button"), { textContent: "Send", disabled: busy });
   go.onclick = () => answer(inp.value.trim());
   inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); answer(inp.value.trim()); } };
-  free.append(inp, go); box.appendChild(free);
+  free.append(inp, go); if (!weekDone) box.appendChild(free);
   if (textOnly) setTimeout(() => inp.focus(), 30);
   if (waiting) for (const b of box.querySelectorAll("button,input")) b.disabled = true;
 }
@@ -721,6 +725,16 @@ function showPreview(hc, o, url) {
   row.appendChild(no); p.appendChild(row);
   p.classList.remove("hidden");
 }
+// GEM-378: the engine labels a dream step just "Milestone". Its real name is in the typed-menu line; the art id and the step count come from the game's own dream list.
+let DREAMS = null;
+fetch("./game/grindline_heart.json").then((r) => r.json()).then((d) => { DREAMS = d.ambitions || []; }).catch(() => {});
+function dreamStep(o) {
+  const mm = /^DREAM\s+(.+?):\s+(.+?),\s*\d+h/.exec(o.cli_text || "");
+  if (!mm) return null;
+  const amb = (DREAMS || []).find((a) => a.name === mm[1]);
+  const ms = amb && (amb.milestones || []).find((x) => x.name === mm[2]);
+  return { name: mm[2], line: ms ? `${mm[1]} · step ${ms.n} of ${amb.milestones.length}` : mm[1], card_id: ms ? `${amb.id}_m${ms.n}` : "", pitch: amb ? amb.pitch || "" : "" };
+}
 function renderHand(box, m, prompt) {
   selKey = null;
   box.insertAdjacentHTML("beforeend", `<div class="title">${esc(m.title || "Your Week")} <small style="font-weight:normal;color:#6b6259">${esc(m.subtitle || "")}</small></div>`);
@@ -729,7 +743,11 @@ function renderHand(box, m, prompt) {
   for (const o of m.options || []) if (o.hand_idx >= 0 && !(o.hand_idx in byIdx)) byIdx[o.hand_idx] = o;
   const cards = [];
   for (const hc of m.hand_cards || []) cards.push({ hc, o: hc.playable ? (byIdx[hc.idx] || (m.options || []).find((x) => x.key === hc.key)) : null });
-  for (const o of m.options || []) if (o.hand_idx < 0 && o.key && o.key !== "e") cards.push({ hc: { name: o.label, type: o.act || "", card_id: o.card_id }, o });
+  for (const o of m.options || []) if (o.hand_idx < 0 && o.key && o.key !== "e") {
+    const d = o.act === "milestone" ? dreamStep(o) : null;      // GEM-378: the dream step gets its own name and painted face
+    if (d) cards.push({ hc: { name: d.name, type: "milestone", card_id: d.card_id }, o: Object.assign({}, o, { label: d.name, effect: d.line, effect_line: d.line, flavor: d.pitch }) });
+    else cards.push({ hc: { name: o.label, type: o.act || "", card_id: o.card_id }, o });
+  }
   const tableMe = lastTable && (lastTable.seats || []).find((s) => s.name === lastTable.me);
   const dist = tableMe && SQ[tableMe.pos] ? SQ[tableMe.pos].district : "Southside";
   for (const { hc, o } of cards) {
@@ -737,10 +755,18 @@ function renderHand(box, m, prompt) {
     const off = !o || o.disabled || busy;
     const face = cardFace(hc.card_id || (o && o.card_id));
     const url = face && face.url;
-    c.className = "card" + (url ? " face" : "") + (off ? " off" : "") + (o && o.overtime ? " ot" : "");
+
     const cost = esc((o && o.cost) || hc.cost || "");
     const eff = esc((o && (o.effect || o.effect_line)) || hc.effect || hc.effect_line || "");
-    const why = !o && hc.disabled_reason ? `<div class="why">${esc(hc.disabled_reason)}</div>` : (o && o.disabled && o.disabled_reason ? `<div class="why">${esc(o.disabled_reason)}</div>` : "");
+    // GEM-378: the engine words a card already played this week as "Not enough hours" (an engine finding for 0.7.15).
+    // When the hours left would cover it, the page says what really happened.
+    let reason = (!o && hc.disabled_reason) || (o && o.disabled && o.disabled_reason) || "";
+    const hrsLeft = parseInt((/(\d+)h left/.exec(m.subtitle || "") || [])[1] || "-1", 10);
+    const hrsNeed = parseInt((/(\d+)h/.exec(String(hc.cost || "")) || [])[1] || "-1", 10);
+    const played = /not enough hours/i.test(reason) && hrsLeft >= 0 && hrsNeed >= 0 && hrsNeed <= hrsLeft;
+    if (played) reason = "Played this week";
+    const why = reason ? `<div class="why">${esc(reason)}</div>` : "";
+    c.className = "card" + (url ? " face" : "") + (off ? " off" : "") + (played ? " played" : "") + (o && o.overtime ? " ot" : "");
     if (url) {
       c.innerHTML = `<div class="art"><img loading="lazy" src="${url}" alt="${esc(hc.name || "")}">${face.untitled || (hc.name && !ART.cards.has(hc.card_id || "") ) ? `<span class="ribbon">${esc(hc.name || "")}</span>` : ""}${cost ? `<span class="badge">${cost}</span>` : ""}${o && o.overtime ? `<span class="badge ot">OT</span>` : ""}</div>
         <div class="eff">${eff}</div>${why}`;

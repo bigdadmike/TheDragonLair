@@ -87,3 +87,12 @@ button.ctile small { font-size: 12.5px; color: #5a4634; line-height: 1.3; }
 @media (hover: none) { button { -webkit-tap-highlight-color: rgba(245,203,92,.35); } }
 #ask.create .cnote { font-size: 13px; color: #5a4634; margin: 2px auto 4px; max-width: 60ch; }
 button.ctile:disabled { opacity: .55; }
+/* a card already played this week: stamped, so it does not read as "you cannot afford this" */
+.card.played { position: relative; }
+.card.played::after { content: "PLAYED"; position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%) rotate(-12deg);
+  font-weight: 900; letter-spacing: 2px; font-size: 15px; color: #7a1f14; border: 3px solid #7a1f14; border-radius: 6px; padding: 2px 8px; background: rgba(255,248,234,.9); }
+.card.played .why { color: #5a4634; }
+/* a green button that cannot be pressed must not look pressable */
+#ask button.primary:disabled { filter: grayscale(1); opacity: .5; }
+/* shop, desk and draft tiles carry a picture and a button: give the panel room so the button is not below the fold */
+@media (min-width: 821px) { #ask:has(.tiles) { max-height: 64vh; } }
