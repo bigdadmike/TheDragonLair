@@ -1,3 +1,28 @@
+# Children of the Rift 0.7.4: what was mended
+
+On top of 0.7.3 (cards GEM-532 and GEM-531). Repairs only: no new side stories, no new jobs. Your saves from 0.7.3 open. December 22, 2026.
+
+**Your game is kept (GEM-532)**
+- The Prelude and the city keep your place after every move. The first screen has Go on, with the part or the day it will open.
+- Each icon opens its own half. A new Prelude never writes over your city, and a new city never writes over your Prelude's end.
+- Esc asks before it leaves, also in a fight. F5 keeps a moment of your own. F9 asks before it goes back.
+- A save that is cut off, or not this game's, is named on the first screen, never deleted, and the one before it opens.
+- A city from an older version gets the parts it lacks, with everything it had.
+- The city can carry on after a dive: the dive itself starts over, and the game says so first.
+
+**You can read all of it (GEM-531)**
+- Every choice is on the screen, up to twelve, with a key each: 1 to 9, 0, - and =.
+- Every new line is on the screen. When a page turns before you could read it, a page called "Before you go on" shows it. Longer ones scroll.
+- The Intermission shows its rolls.
+- "The act ends tonight." comes first, in red, on the choice that ends the act.
+- In the city, Up and Down show a choice whole above the list, and Enter takes it. A click still takes it at once.
+- Tab gives the city map the whole lower screen.
+
+**The installer**
+- It checks that Python really runs and is 3.10 or later, and says so when pygame could not be installed.
+
+---
+
 # Children of the Rift — v0.7.3 Changelog (`P1_GEM-102` / `P1_RIFT-18`)
 
 **Date:** 2026-12-18

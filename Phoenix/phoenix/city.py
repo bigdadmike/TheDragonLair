@@ -1326,27 +1326,50 @@ def from_prelude(st, data=None):
     return c
 
 
-def save_city(c, path):
-    """The city to a file: everything but the data (read again from the data file) and the dice (their state is kept)."""
+def to_plain(c):
+    """The city as plain data: everything but the data (read again from the data file) and the dice (their state is kept)."""
     out = {k: v for k, v in c.items() if k not in ('data', 'dice')}
     out['story_days'] = sorted(c.get('story_days', ()))
     st = c['dice'].r.getstate()
     out['_dice'] = [st[0], list(st[1]), st[2]]
     out['_city'] = c['data'].get('Id', 'elysium_drift')
     out['_version'] = 1
+    return out
+
+
+def save_city(c, path):
+    """The city to a file, written beside the old one and swapped in."""
     d = os.path.dirname(path)
     if d:
         os.makedirs(d, exist_ok=True)
     tmp = path + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as h:
-        json.dump(out, h)
+        json.dump(to_plain(c), h)
     os.replace(tmp, path)
     return path
 
 
-def load_city(path, data=None):
-    with open(path, encoding='utf-8') as h:
-        obj = json.load(h)
+BY_ID = ('standing', 'last_loss', 'flux', 'flux_day', 'clocks', 'clock_day', 'needs', 'missions')   # one entry for each faction, district, clock or need
+
+
+def _fill(c):
+    """GEM-532: what an older version did not keep is filled in from a fresh city of the same day, so a missing part does not close
+    the window days later (flux_day and last_loss did). What is there is not touched."""
+    new = new_city(data=c['data'], seed=c.get('seed', 1), day=c['day'], difficulty=c.get('difficulty') or c.get('style') or 'thick', opening=False)
+    for k, v in new.items():
+        if k not in c:
+            c[k] = v if k not in ('log', 'journal') else []
+        elif k in BY_ID and isinstance(c[k], dict):
+            for x, y in v.items():
+                if (k, x) != ('needs', 'shards'):                      # that list joined the one list
+                    c[k].setdefault(x, y)
+    for h in c['crew']:                                                # a hero's own sheet has the parts a later version added
+        k = h.get('key') or next((k for k in rules.ORDER if rules.sheet(k)['name'] == h['name']), None)
+        for x, y in (rules.new_crew([k], level=h.get('level', c['level']))[0] if k else {}).items():
+            h.setdefault(x, y)
+
+
+def from_plain(obj, data=None):
     c = dict(obj)
     c['data'] = data or load()
     c['story_days'] = set(obj.get('story_days', []))
@@ -1360,4 +1383,11 @@ def load_city(path, data=None):
     c['shards'] = [byprose.get(x) or x for x in c.get('shards', [])]
     old = (c.get('needs') or {}).pop('shards', None) or []             # and needs.py's own list joins the one list
     c['shards'] += [x for x in old if x not in c['shards']]
+    _fill(c)
     return c
+
+
+def load_city(path, data=None):
+    with open(path, encoding='utf-8') as h:
+        obj = json.load(h)
+    return from_plain(obj, data)

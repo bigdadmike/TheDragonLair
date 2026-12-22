@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(HERE, 'view'))
 import pygame
 import webwrap
 import play
-from phoenix import game
+from phoenix import game, saves
 
 play.SAVE = os.path.join(tempfile.gettempdir(), 'phoenix_web.json')
 play.BROWSER_MODE = True
@@ -69,6 +69,11 @@ def restore(v, obj):
     # C-01: if an older browser save sat at 'tocity', land cleanly on the browser end page
     if clean_st.get('Screen') == 'tocity':
         clean_st['Screen'] = 'end'
+    if clean_st['Screen'] != 'end':          # 0.7.4: the PC game's own door tries a copy first; parts an older save lacks are filled in
+        try:
+            clean_st = saves.built('prelude', {'Kind': 'prelude', 'St': clean_st})
+        except saves.SaveRefused as no:
+            raise ValueError(str(no))
     v.st.clear()
     v.st.update(clean_st)
     v.log = list(log)

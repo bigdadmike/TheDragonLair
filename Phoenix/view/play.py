@@ -1,6 +1,7 @@
 """Children of the Rift, P-1: the window (Doc, 12-08). Draws the state from phoenix/game.py and listens.
 
-Run:  python view/play.py          mouse or keys: click a choice or press its number; Space goes on; F5 save, F9 load, Esc quits
+Run:  python view/play.py          mouse or keys: click a choice or press its key; Space goes on; Page Up or the wheel reads back;
+                                   it saves itself after every move; F5 keeps a moment, F9 goes back to it, Esc asks before it leaves
       python view/play.py --shots DIR   (no window: plays P-1 by itself and saves a picture of each screen)
 All drawing is our own, in code, until Dexter's art lands in art/ (a portrait art/<Name>.png is used when it is there).
 """
@@ -17,8 +18,9 @@ if '--shots' in sys.argv:
 
 import pygame  # noqa: E402
 
-from phoenix import BUILD, VERSION, game  # noqa: E402
+from phoenix import BUILD, VERSION, dice, game, saves  # noqa: E402
 sys.path.insert(0, HERE)
+import door  # noqa: E402  GEM-532: the first screen, the saves and the way out (the PC game only)
 from fx import FX, bars  # noqa: E402  POP-03: the motion; PX-93: the crew's bar
 from sfx import Sfx  # noqa: E402  POP-05: the sound
 
@@ -39,6 +41,9 @@ SAVE = os.path.join(HERE, '..', 'saves', 'quick.json')
 BROWSER_MODE = False      # GEM-530: web/main.py sets this True; the PC game never does
 CHOICE_BOTTOM = H - 10    # GEM-530: web/main.py lifts this above the page's button bar
 CUT_SECONDS = 6.0
+KEYS = '1234567890-='      # GEM-531: a choice's own key; the tenth is 0, then - and =
+OLDER = (170, 176, 192)    # what was said before the last thing you did
+CARRY = []                 # GEM-532: the Prelude whose crew goes on to the city
 
 LOOKS = {                        # a cutscene frame's backdrop, until Dexter's frames: two colours and a shape
     'black': ((0, 0, 0), (8, 8, 12), None), 'city': ((10, 14, 30), (30, 40, 70), 'city'), 'green': ((6, 30, 14), (60, 200, 90), 'city'),
@@ -49,6 +54,11 @@ LOOKS = {                        # a cutscene frame's backdrop, until Dexter's f
 
 
 class View(object):
+    kind = 'prelude'
+    NOT_YET = 'Nothing to save yet: the crew comes first.'
+    LEAVE = 'Your game is kept as it stands. Go on opens it here again.'
+    LEAVE_NOW = 'Nothing is kept yet: the crew comes first.'
+
     def __init__(self, screen, st):
         self.screen, self.st = screen, st
         self.font = pygame.font.Font(None, 26)
@@ -58,6 +68,11 @@ class View(object):
         self.buttons = []                  # (rect, cmd)
         self.log = []                      # what happened, newest last
         self.typed = ''
+        self.keep, self.ask, self.note = None, None, None      # GEM-532: door.Keeper on a PC (None in a browser and in tests), a question, a word
+        self.fresh = 0                     # GEM-531: how many of the newest lines came from the last thing done
+        self.back_up = 0                   # how far the player has read back in the words, in lines
+        self.wrapped = {}
+        self.reading = []                  # words the next screen would not show: read first, then Go on
         self.t = 0.0
         self.cut_t = 0.0
         self.pics = {}
@@ -69,6 +84,22 @@ class View(object):
     def do(self, cmd):
         if cmd == 'noop':
             return
+        if cmd.startswith('log:'):                               # a press on "more lines above" or "below"
+            return self.read_back(5 if cmd == 'log:up' else -5)
+        if self.reading:
+            self.reading, self.back_up, self.cut_t = [], 0, 0.0
+            if self.keep:
+                self.keep.moved(self)
+            return
+        if self.keep and cmd == 'restart':
+            return self.keep.ask_again(self)
+        if self.keep and cmd == 'tocity' and self.keep.ask_city(self):
+            return
+        self.really(cmd)
+
+    def really(self, cmd):
+        if cmd == 'restart':
+            self.log = []
         before = self.st.get('LastRoll')
         snap = self.fx.snap(self.st)   # POP-03
         heard = self.sfx.snap(self.st)   # POP-05
@@ -80,10 +111,49 @@ class View(object):
         if self.st['Out']:
             self.log += self.st['Out']
             self.log = self.log[-400:]
+        self.fresh, self.back_up = len(self.st['Out']), 0
+        if self.st['Screen'] not in ('assign', 'roll', 'outcome', 'fight') and not self.resting() and any(x.strip() for x in self.st['Out']):
+            self.reading = list(self.st['Out'])                  # GEM-531: what "Go on" says; the next screen has no room for it
+            while not self.reading[0].strip():
+                self.reading.pop(0)
         self.cut_t = 0.0
+        if self.keep:
+            self.keep.moved(self)
+
+    def resting(self):
+        """The Intermission, once something has been done in it: its rolls are shown where its words were (GEM-531)."""
+        st = self.st
+        return st['Screen'] == 'part' and bool(game.part(st).get('Downtime')) and bool(st.get('Rested') or st.get('Downtime'))
+
+    # -------------------------------------------------------------- GEM-532: what the keeper asks of this window
+    def now(self):
+        return (saves.prelude_state(self.st, self.log, self.reading), saves.prelude_place(self.st)) if self.st['Crew'] else None
+
+    def back(self, st, state):
+        st = dict(st)
+        self.st.clear()
+        self.st.update(st)
+        if state.get('Dice'):
+            dice.set_state(state['Dice'])
+        self.log, self.reading = list(state.get('Log') or []), list(state.get('Page') or [])
+        self.typed, self.cut_t, self.die_t, self.back_up, self.fresh = '', 0.0, 99.0, 0, len(st.get('Out') or [])
+
+    def tell(self, words):
+        door.note(self, words)
+
+    def shut(self):
+        if self.st['Screen'] == 'fight' and getattr(self, 'show_log', False):
+            self.show_log, self.back_up = False, 0
+            return True
+        return False
+
+    def read_back(self, n):
+        self.back_up = max(0, self.back_up + n)                  # the drawing holds it to what there is
 
     def options(self):
         """The choices on screen. In a browser there is no city to go on to, so the Prelude ends on its own last page (GEM-530)."""
+        if self.reading:
+            return [('Go on.', 'read:on')]
         if BROWSER_MODE and self.st.get('Screen') in ('end', 'tocity'):
             return [('Play the Prelude again.', 'restart')]
         return game.options(self.st)
@@ -95,7 +165,10 @@ class View(object):
             self.log.append(self.sfx.toggle())
             return
         if ev.key == pygame.K_l and not getattr(self, 'typed', ''):            # Dexter PX-12: L shows the whole fight log (Gandor 17:26, 4)
-            self.show_log = not getattr(self, 'show_log', False)
+            self.show_log, self.back_up = not getattr(self, 'show_log', False), 0
+            return
+        if ev.key in (pygame.K_PAGEUP, pygame.K_PAGEDOWN):       # GEM-531
+            self.read_back(8 if ev.key == pygame.K_PAGEUP else -8)
             return
         if ev.key == pygame.K_m and not getattr(self, 'typed', ''):   # POP-03: the one Motion setting
             self.log.append(self.fx.toggle())
@@ -106,11 +179,16 @@ class View(object):
             return
         if ev.key == pygame.K_F9:
             if os.path.exists(SAVE):
+                try:
+                    new = game.load(SAVE)                        # GEM-532: read whole before the running game is touched
+                except (ValueError, OSError):
+                    self.log.append('That save could not be read.')
+                    return
                 self.st.clear()
-                self.st.update(game.load(SAVE))
+                self.st.update(new)
                 self.log.append('Loaded.')
             return
-        if st['Screen'] == 'roll':
+        if st['Screen'] == 'roll' and not self.reading:
             if ev.unicode.isdigit() and len(self.typed) < 2:
                 self.typed += ev.unicode
             elif ev.key == pygame.K_BACKSPACE:
@@ -123,7 +201,8 @@ class View(object):
         if ev.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER) and opts:
             self.do(opts[0][1])
             return
-        n = {pygame.K_1: 0, pygame.K_2: 1, pygame.K_3: 2, pygame.K_4: 3, pygame.K_5: 4, pygame.K_6: 5, pygame.K_7: 6, pygame.K_8: 7, pygame.K_9: 8}.get(ev.key)
+        n = {pygame.K_1: 0, pygame.K_2: 1, pygame.K_3: 2, pygame.K_4: 3, pygame.K_5: 4, pygame.K_6: 5, pygame.K_7: 6, pygame.K_8: 7, pygame.K_9: 8,
+             pygame.K_0: 9, pygame.K_MINUS: 10, pygame.K_EQUALS: 11}.get(ev.key)
         if n is not None and n < len(opts):
             self.do(opts[n][1])
 
@@ -132,7 +211,7 @@ class View(object):
         for r, cmd in self.buttons:
             if r.collidepoint(pos):
                 return self.do(cmd)
-        if self.st['Screen'] == 'cut':
+        if self.st['Screen'] == 'cut' and not self.reading:
             self.do('cut:next')
 
     def tick(self, dt):
@@ -140,7 +219,7 @@ class View(object):
         self.die_t += dt
         self.fx.update(dt)   # POP-03
         self.sfx.update(dt)   # POP-05
-        if self.st['Screen'] == 'cut':
+        if self.st['Screen'] == 'cut' and not self.reading and not self.ask:
             self.cut_t += dt
             if self.cut_t >= max(2.5, float(game.cut_frame(self.st).get('Dur') or CUT_SECONDS)):
                 self.do('cut:next')
@@ -296,20 +375,23 @@ class View(object):
         self.fx.begin()
         self.draw_screen()
         self.fx.finish(self.screen)
+        door.toast(self.screen, self, W - SIDE, 50)
+        if self.ask:
+            self.ask.draw(self.screen, over=True)
 
     def draw_screen(self):
         st, s = self.st, self.screen
         s.fill(BG)
         self.buttons = []
-        if st['Screen'] == 'cut':
+        if st['Screen'] == 'cut' and not self.reading:
             return self.draw_cut()
         main_w = W - SIDE
         self.draw_top(main_w)
         self.draw_side(main_w)
-        body = pygame.Rect(16, 64, main_w - 32, 380)
+        body = pygame.Rect(16, 64, main_w - 32, self.body_height(main_w - 32))
         pygame.draw.rect(s, PANEL, body, border_radius=8)
         bg_look = (({0: 'underveil', 1: 'tower', 2: 'net'}.get(st['Part']) or game.part(st).get('Look'))
-                   if st['Screen'] in ('part', 'assign', 'roll', 'outcome') and st['Crew'] else None)   # Dexter PX-07: Part 2 the tower, Part 3 the Riftnet corridor; PX-43: P-2 Parts carry their Look
+                   if st['Screen'] in ('part', 'assign', 'roll', 'outcome') and st['Crew'] and st['Part'] < len(game.data('parts')['Parts']) else None)   # Dexter PX-07: Part 2 the tower, Part 3 the Riftnet corridor; PX-43: P-2 Parts carry their Look
         if st['Screen'] in ('welcome', 'style', 'dice', 'crew'):
             bg_look = 'spire'                                # Dexter PX-31: CS-0 "HOLD. The welcome (style, dice, creation) begins over this frame." 
         pic = self.look_pic(bg_look, (body.w, body.h)) if bg_look else None
@@ -321,10 +403,15 @@ class View(object):
         y = body.y + 14
         x, wd = body.x + 16, body.w - 32
         sc = st['Screen']
-        if sc == 'welcome':
+        if self.reading:                                         # GEM-531: what "Go on" said, before the next screen
+            s.blit(self.big.render('BEFORE YOU GO ON', True, INK), (x, y))
+            self.draw_words(self.reading, len(self.reading), x, y + 44, wd, body.bottom - 14)
+        elif sc == 'welcome':
             s.blit(self.huge.render('CHILDREN OF THE RIFT', True, INK), (x, y))
             y += 64
             y = self.text(game.data('cutscenes').get('Welcome', {}).get('Text', []) + ['', 'Click a choice or press its number.'], self.font, INK, x, y, wd, 8)
+            if self.keep:
+                self.text(['It saves itself after every move. F5 keeps a moment of your own, F9 goes back to it, and Esc leaves.'], self.small, DIM, x, y + 4, wd, 3)
         elif sc == 'style':
             y = self.text([game.data('cutscenes').get('Welcome', {}).get('Difficulty', {}).get('Ask', 'How do you want tonight to feel?').upper()], self.font, INK, x, y, wd, 8)
         elif sc == 'dice':
@@ -353,7 +440,10 @@ class View(object):
             s.blit(self.big.render(p['Title'].upper(), True, INK), (x, y))
             s.blit(self.small.render(p['Time'], True, DIM), (x + self.big.size(p['Title'].upper())[0] + 14, y + 10))
             y += 44
-            if sc == 'part':
+            if self.resting():                                   # GEM-531: the Intermission shows its rolls
+                y = self.text(['GOAL: ' + p['Goal']], self.small, AMBER, x, y, wd, 4) + 8
+                self.draw_words(self.log, self.fresh, x, y, wd, body.bottom - 14)
+            elif sc == 'part':
                 y = self.text(p['Text'], self.small, INK, x, y, wd, 3) + 8
                 y = self.text(['GOAL: ' + p['Goal'], 'How do you go at it?'], self.font, AMBER, x, y, wd, 4)
             elif sc in ('assign', 'roll'):
@@ -366,14 +456,85 @@ class View(object):
                     head += ['', '%s, what do you do?' % who]
                 die_w = 190 if st.get('LastRoll') and self.die_t < 6 else 0     # PX-93: the header wraps short of the die box
                 y = self.text(head, self.font, INK, x, y, wd - die_w, 6)
-                y = self.text([''] + self.log[-8:], self.small, INK, x, y + 4, wd - 190, 3, maxy=body.bottom - 20)
+                self.draw_words(self.log, self.fresh, x, y + 10, wd - 190, body.bottom - 14)
             elif sc == 'outcome':
-                y = self.text(self.log[-14:], self.small, INK, x, y, wd - (190 if st.get('LastRoll') and self.die_t < 6 else 0), 3, maxy=body.bottom - 20)
+                self.draw_words(self.log, self.fresh, x, y, wd - (190 if st.get('LastRoll') else 0), body.bottom - 14)
             if sc in ('assign', 'roll', 'outcome') and st.get('LastRoll') and self.die_t < 6:
                 self.draw_die(pygame.Rect(body.right - 186, body.y + 60, 170, 200))
             elif sc == 'fight':
                 self.draw_fight(x, y, wd, body)
-        self.draw_choices(16, 456, main_w - 32)
+        self.draw_choices(16, body.bottom + 12, main_w - 32)
+
+    # -------------------------------------------------------------- GEM-531: the newest words, always, and all of them within reach
+    def ink(self, raw, plain=INK):
+        if raw.startswith('[ROLL]') and ('mutation die' in raw or 'Strain' in raw.split(':')[0]):
+            return GREEN
+        if raw.startswith('[ROLL]'):
+            return CYAN
+        return AMBER if raw.startswith(('CLOCK', 'THE ROUND', 'FIGHT', 'LEVEL')) else plain
+
+    def words(self, lines, new, width):
+        """[(line, colour, new?)], wrapped. The lines from before the last thing done are in a softer white."""
+        out, first = [], len(lines) - new
+        for i, raw in enumerate(lines):
+            if not raw and (not out or not out[-1][0]):
+                continue
+            key = (raw, width)
+            if key not in self.wrapped:                          # measured once, not on every frame
+                if len(self.wrapped) > 3000:
+                    self.wrapped = {}
+                self.wrapped[key] = self.wrap(raw, self.small, width) if raw else ['']
+            for ln in self.wrapped[key]:
+                out.append((ln, self.ink(raw, INK if i >= first else OLDER), i >= first))
+        return out
+
+    def draw_words(self, lines, new, x, y, width, bottom, marks=True):
+        """The newest lines that fit. Page Up, the wheel or a press on the mark reads back. Returns how many new ones are above."""
+        lh = self.small.get_height() + 3
+        rows = self.words(lines[-400:], new, width)
+        fit = max(1, (bottom - y) // lh)
+        self.back_up = min(self.back_up, max(0, len(rows) - fit))
+        end = len(rows) - self.back_up
+        at = max(0, end - fit)
+        show = rows[at:end]
+        hidden = sum(1 for r in rows[:at] if r[2] and r[0])
+        self.seen, self.new_rows = (at, end, len(rows)), sum(1 for r in rows if r[2])      # for the test that walks every line
+        for i, (ln, col, _) in enumerate(show):
+            mark = None
+            if marks and i == 0 and (hidden or self.back_up) and at > 0:
+                mark, cmd = 'more lines above: Page Up, or the wheel', 'log:up'
+            elif marks and i == len(show) - 1 and self.back_up:
+                mark, cmd = 'more lines below: Page Down, or the wheel', 'log:down'
+            if mark:
+                self.screen.blit(self.small.render('... ' + mark, True, AMBER), (x, y))
+                self.buttons.append((pygame.Rect(x, y - 2, width, lh), cmd))
+            else:
+                self.screen.blit(self.small.render(ln, True, col), (x, y))
+            y += lh
+        return hidden
+
+    def body_height(self, wd):
+        """The words have 380 pixels and the choices the rest; whichever needs more takes what the other leaves."""
+        st, sc = self.st, self.st['Screen']
+        tall = CHOICE_BOTTOM - 64 - 12
+        choices = sum(10 + 20 * len(self.wrap('%s  %s' % ('0', label), self.small, wd - 24)) + 6 for label, _ in self.options()) - 6
+        if self.reading or sc == 'outcome' or (sc == 'part' and self.resting()):
+            lines, new = (self.reading, len(self.reading)) if self.reading else (self.log, self.fresh)
+            rows = [r for r in self.words(lines[-400:], new, wd - 32 - (190 if st.get('LastRoll') and not self.reading and sc == 'outcome' else 0)) if r[2]]
+            need = 14 + 44 + (70 if sc == 'part' and not self.reading else 0) + (len(rows) + 1) * (self.small.get_height() + 3) + 14
+            steps = min(-(-(need - 380) // 40), (tall - choices - 380) // 40)      # in steps, so that a picture is not made again for every height
+            return 380 + 40 * max(0, steps)
+        if sc in ('assign', 'roll') and not BROWSER_MODE and choices > tall - 380:
+            return max(280, 380 - 20 * -(-(380 - (tall - choices)) // 20))
+        if sc == 'fight' and not BROWSER_MODE and len(self.options()) > 8:      # two columns of the usual letters; the board gives up a little
+            hs = [6 + 17 * len(self.wrap('0  %s' % label, self.small, (wd - 8) // 2 - 24)) + 3 for label, _ in self.options()]
+            per = -(-len(hs) // 2)
+            two = max(sum(hs[:per]), sum(hs[per:])) - 3
+            return max(300, 380 - 20 * max(0, -(-(two - (tall - 380)) // 20)))
+        if sc == 'fight' and not BROWSER_MODE and st['Fight']['Id'] in self.BOARDS:      # few choices: the room goes to what just happened, not to the board
+            rows = [r for r in self.words(self.log, self.fresh, wd - 32 - 150) if r[2]]
+            return 380 + 20 * max(0, min(len(rows) - 4, (tall - choices - 380) // 20))
+        return 380
 
     def carried(self):
         st = self.st
@@ -551,16 +712,17 @@ class View(object):
         s.blit(self.font.render('%s, round %d%s' % (fd['Title'], f['Round'], ('   the node: %d of %d pulled' % (f['Pulls'], fd['Node']['Need'])) if fd.get('Node') else ''),
                                 True, CYAN), (x, y))
         y += 30
+        if getattr(self, 'show_log', False):
+            s.blit(self.small.render('L: back to the fight', True, DIM), (x + wd - 150, y - 26))
+            self.draw_words(self.log, self.fresh, x, y, wd, body.bottom - 8)
+            return
         if f['Id'] in self.BOARDS and os.path.exists(os.path.join(HERE, '..', 'art', self.BOARDS[f['Id']][0])):
             y -= 8
-            if getattr(self, 'show_log', False):
-                s.blit(self.small.render('L: back to the board', True, DIM), (x + wd - 150, y - 26))
-                self.text(self.log[-16:], self.small, INK, x, y, wd, 3, maxy=body.bottom - 8)
-                return
-            lines = 4 * (self.small.get_linesize() + 1) + 2
+            lines = 4 * (self.small.get_linesize() + 1) + 2 + max(0, body.height - 380)
             by = self.draw_board(x, y, wd, body.bottom - 12 - lines - y)
-            self.text(self.log[-4:], self.small, INK, x, by + 4, wd - 130, 1, maxy=body.bottom - 4)
-            s.blit(self.small.render('L: the whole log', True, DIM), (x + wd - 120, by + 8))
+            more = self.draw_words(self.log, self.fresh, x, by + 4, wd - 150, body.bottom - 2, marks=False)
+            hint = 'L: the whole log' if not more else 'L: %d more line%s' % (more, '' if more == 1 else 's')
+            s.blit(self.small.render(hint, True, AMBER if more else DIM), (x + wd - 134, by + 8))
             return
         for i, foe in enumerate(f['Foes']):
             fx = x + i * 150
@@ -592,7 +754,7 @@ class View(object):
             if at:
                 s.blit(self.small.render(', '.join(at), True, CYAN), (nx + 4, y + 82))
         y += 100
-        self.text(self.log[-9:], self.small, INK, x, y, wd, 3, maxy=body.bottom - 20)
+        self.draw_words(self.log, self.fresh, x, y, wd, body.bottom - 14)
 
     def draw_die(self, r):
         s, lr = self.screen, self.st['LastRoll']
@@ -619,20 +781,21 @@ class View(object):
     def draw_choices(self, x, y, wd):
         st, s = self.st, self.screen
         mouse = pygame.mouse.get_pos() if pygame.mouse.get_focused() else (-1, -1)
-        opts, layouts = self.options()[:9], [(10, 20, 6, 1, self.small)]
-        if BROWSER_MODE:                                         # GEM-530: a long list closes up, then goes to two columns, so that
-            opts = self.options()                                # every choice is on screen, above the bar, with no words cut
-            tiny = getattr(self, 'tiny', None) or pygame.font.Font(None, 18)
-            tinier = getattr(self, 'tinier', None) or pygame.font.Font(None, 17)
-            self.tiny, self.tinier = tiny, tinier                # made once, not on every frame
-            layouts += [(6, 17, 3, 1, self.small), (6, 17, 3, 2, self.small), (5, 15, 3, 2, tiny), (4, 14, 2, 3, tiny), (3, 13, 1, 3, tinier)]
+        # GEM-530 for the browser, GEM-531 for the PC: a long list closes up, then goes to two columns, so that every choice is on
+        # screen with no words cut. The smallest letters are the last resort.
+        opts = self.options()
+        tiny = getattr(self, 'tiny', None) or pygame.font.Font(None, 18)
+        tinier = getattr(self, 'tinier', None) or pygame.font.Font(None, 17)
+        self.tiny, self.tinier = tiny, tinier                    # made once, not on every frame
+        layouts = [(10, 20, 6, 1, self.small), (6, 17, 3, 1, self.small), (6, 17, 3, 2, self.small), (5, 15, 3, 2, tiny), (4, 14, 2, 3, tiny), (3, 13, 1, 3, tinier)]
         for pad, lead, gap, cols, face in layouts:
             cw = (wd - 8 * (cols - 1)) // cols
-            rows = [(self.wrap('%d  %s' % (i + 1, label), face, cw - 24), cmd) for i, (label, cmd) in enumerate(opts)]
+            rows = [(self.wrap('%s  %s' % (KEYS[i] if i < len(KEYS) else '*', label), face, cw - 24), cmd) for i, (label, cmd) in enumerate(opts)]
             per = -(-len(rows) // cols)
             chunks = [rows[k:k + per] for k in range(0, len(rows), per)] if rows else []
             if all(y + sum(pad + len(ls) * lead + gap for ls, _c in ch) - gap <= CHOICE_BOTTOM for ch in chunks):
                 break
+        self.layout = (cols, face)
         for c, chunk in enumerate(chunks):
             cx, cy = x + c * (cw + 8), y
             for lines, cmd in chunk:
@@ -797,42 +960,43 @@ class View(object):
 
 
 def handle(v, ev):
+    """The browser copy hands every event here, and Esc is False there as it always was. On a PC door.event has Esc, F5 and F9."""
     if ev.type == pygame.KEYDOWN:
         if ev.key == pygame.K_ESCAPE:
             return False
         v.key(ev)
     elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
         v.click(ev.pos)
+    elif ev.type == pygame.MOUSEWHEEL:
+        v.read_back(3 if ev.y > 0 else -3)
     return True
 
 
-def main():
-    pygame.init()
-    pygame.display.set_caption('Children of the Rift  (P-1)')
-    screen = pygame.display.set_mode((W, H))
-    v = View(screen, game.new_game())
+def loop(screen, v, keep):
+    """The Prelude's window, until the player leaves. Returns where to: 'quit', 'front', 'carry' (on to the city) or 'open:<save>'."""
+    pygame.display.set_caption('Children of the Rift')
+    v.keep = keep
     clock = pygame.time.Clock()
-    run = True
-    while run:
+    while True:
         for ev in pygame.event.get():
-            if ev.type == pygame.QUIT:
-                run = False
-            else:
-                run = handle(v, ev) and run
-        if v.st.get('Screen') == 'tocity':                         # RIFT-23: the prelude is done; the same window opens the city with this crew
-            import city as cityview                                 # view\city.py (the city's screen)
-            from phoenix import city as citycore
-            c = citycore.from_prelude(v.st)
+            left = door.event(v, ev)
+            if left is None:
+                handle(v, ev)
+            elif not left:
+                return keep.leave
+        if v.st.get('Screen') == 'tocity' and not v.reading:       # RIFT-23: the prelude is done; the same window opens the city with this crew
             v.st['Screen'] = 'end'
-            game.save(v.st, SAVE)                                   # the prelude's last state stays on F9
-            citycore.save_city(c, cityview.SAVE)                    # and the city starts saved: Play-ElysiumDrift --load opens it
-            cityview.loop(screen, cityview.View(screen, c=c))
-            return
+            keep.moved(v)                                          # the prelude's last page stays on the first screen
+            CARRY[:] = [v.st]
+            return 'carry'
         v.tick(clock.get_time() / 1000.0)
         v.draw()
         pygame.display.flip()
         clock.tick(30)
-    pygame.quit()
+
+
+def main():
+    door.run('prelude')
 
 
 def shots(folder, seed=7):
@@ -850,10 +1014,10 @@ def shots(folder, seed=7):
             v.draw()
             pygame.image.save(screen, os.path.join(folder, '%02d_%s.png' % (n, key.replace(':', '_'))))
             n += 1
-        if st['Screen'] == 'end':
+        if st['Screen'] == 'end' and not v.reading:
             break
-        opts = game.options(st)
-        if st['Screen'] == 'roll':
+        opts = v.options()
+        if st['Screen'] == 'roll' and not v.reading:
             v.do('typed:12')
         else:
             v.do(opts[0][1])

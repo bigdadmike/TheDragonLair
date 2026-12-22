@@ -36,7 +36,7 @@ class FixedDice(rules.Dice):
 
 class Gem102Rift18SideQuests(unittest.TestCase):
     def test_version_is_073(self):
-        self.assertEqual(phoenix.VERSION, '0.7.3')
+        self.assertGreaterEqual(tuple(int(n) for n in phoenix.VERSION.split('.')), (0, 7, 3))
 
     def test_all_six_side_quests_check_round_odds_help_result_shard_and_thing(self):
         for q in D['Quests']:
