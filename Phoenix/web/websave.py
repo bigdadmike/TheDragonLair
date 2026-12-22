@@ -18,6 +18,7 @@ except Exception:
 
 PREFIX = 'dragonlair:'
 _MISSING = object()
+NOT_KEPT = 'This browser is NOT keeping your game. Use Save file to keep it.'
 
 
 def ok():
@@ -79,36 +80,44 @@ def clear(key):
             pass
 
 
-def download(key, filename):
+def download(key, filename, obj=None):
+    """The file is made from the save itself, not from the browser's storage: it is good even when the browser stores nothing."""
     if WIN is None:
         return
+    text = json.dumps(obj if obj is not None else get(key))
     WIN.eval("""(function(){
-        var t = localStorage.getItem(%s) || '';
+        var t = %s;
         var a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([t], {type: 'application/json'}));
         a.download = %s;
         document.body.appendChild(a); a.click();
         setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    })()""" % (json.dumps(PREFIX + key), json.dumps(filename)))
+    })()""" % (json.dumps(text), json.dumps(filename)))
 
 
 def pick(key):
+    """The chosen file's text waits on the page (not in storage) for picked_raw() to collect."""
     if WIN is None:
         return
     WIN.eval("""(function(){
+        window.__picked = null;
         var i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
         i.onchange = function(){ var f = i.files[0]; if (!f) return; var r = new FileReader();
-            r.onload = function(){ localStorage.setItem(%s, r.result); }; r.readAsText(f); };
+            r.onload = function(){ window.__picked = String(r.result); }; r.readAsText(f); };
         i.click();
-    })()""" % json.dumps(PREFIX + key + ':picked'))
+    })()""")
 
 
 def picked_raw(key):
     """C-02: Return raw picked file text (including empty or cut-off text) or _MISSING."""
-    raw = get_raw(key + ':picked')
-    if raw is not _MISSING:
-        clear(key + ':picked')
-    return raw
+    try:
+        raw = WIN.__picked
+    except Exception:
+        return _MISSING
+    if raw is None or str(raw) in ('null', 'undefined'):
+        return _MISSING
+    WIN.eval('window.__picked = null')
+    return str(raw)
 
 
 def picked(key):
@@ -180,10 +189,19 @@ class Keeper(object):
         self.needs_enter = needs_enter
         self.dirty, self.wait, self.waiting_pick = False, 0, 0
 
+    def store(self, obj):
+        """Puts the game in the slot. When the browser will not keep it, the page says so, and says what to do."""
+        if not put(self.key, obj) and WIN is not None:
+            self.bar.say(NOT_KEPT, 600)
+
     def start(self):
         """C-02: Load kept save; if unreadable or invalid, quarantine to '<key>:bad' and start fresh."""
         raw = get_raw(self.key)
         if raw is _MISSING:
+            if WIN is not None and not put(self.key + ':test', 1):
+                self.bar.say(NOT_KEPT, 600)
+            else:
+                clear(self.key + ':test')
             return
         try:
             if not raw.strip():
@@ -229,7 +247,7 @@ class Keeper(object):
                 print('websave: snapshot failed', e)
                 obj = None
             if obj is not None:
-                put(self.key, obj)
+                self.store(obj)
 
     def _should_send_enter(self):
         if callable(self.needs_enter):
@@ -282,9 +300,9 @@ class Keeper(object):
             if obj is None:
                 self.bar.say('Nothing to save yet: start a game first.')
             else:
-                put(self.key, obj)
-                download(self.key, self.filename)
-                self.bar.say('Saved to a file in your downloads.')
+                kept = put(self.key, obj)
+                download(self.key, self.filename, obj)
+                self.bar.say('Saved to a file in your downloads.' + ('' if kept or WIN is None else ' (This browser is not keeping the game itself.)'), 300)
         elif act == 'load':
             pick(self.key)
             self.waiting_pick = 30 * 120

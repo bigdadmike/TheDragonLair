@@ -623,8 +623,9 @@ class View(object):
         if BROWSER_MODE:                                         # GEM-530: a long list closes up, then goes to two columns, so that
             opts = self.options()                                # every choice is on screen, above the bar, with no words cut
             tiny = getattr(self, 'tiny', None) or pygame.font.Font(None, 18)
-            self.tiny = tiny
-            layouts += [(6, 17, 3, 1, self.small), (6, 17, 3, 2, self.small), (5, 15, 3, 2, tiny), (4, 14, 2, 3, tiny), (3, 13, 1, 3, pygame.font.Font(None, 17))]
+            tinier = getattr(self, 'tinier', None) or pygame.font.Font(None, 17)
+            self.tiny, self.tinier = tiny, tinier                # made once, not on every frame
+            layouts += [(6, 17, 3, 1, self.small), (6, 17, 3, 2, self.small), (5, 15, 3, 2, tiny), (4, 14, 2, 3, tiny), (3, 13, 1, 3, tinier)]
         for pad, lead, gap, cols, face in layouts:
             cw = (wd - 8 * (cols - 1)) // cols
             rows = [(self.wrap('%d  %s' % (i + 1, label), face, cw - 24), cmd) for i, (label, cmd) in enumerate(opts)]
