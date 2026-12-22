@@ -10,11 +10,11 @@ DIS = 4                                  # what disadvantage is worth when a her
 def entry(h, skills, dis=()):
     """h rolls the best of the skills. dis: the skills that roll at disadvantage today (Notice 3: Stealth)."""
     sk = max(skills, key=lambda s: rules.skill_bonus(h, s) - (DIS if s in dis else 0))
-    return {'name': h['name'], 'skill': sk, 'bonus': rules.skill_bonus(h, sk), 'dis': sk in dis}
+    return {'name': h['name'], 'skill': sk, 'bonus': rules.skill_bonus(h, sk), 'dis': sk in dis, 'why': skills[sk] if isinstance(skills, dict) else ''}
 
 
 def entries(crew, skills, dis=()):
-    return [entry(h, list(skills), dis) for h in crew]
+    return [entry(h, skills if isinstance(skills, dict) else list(skills), dis) for h in crew]
 
 
 def pair(es):
@@ -56,17 +56,18 @@ def odds(es, dc, help_=False):
     return {'Full': round(100 * float(out['clean'] + out['works'])), 'Half': round(100 * float(out['cost'])), 'Fewer': round(100 * float(out['turn']))}
 
 
-def roll(dice, es, dc, out, help_=False):
-    """Every die is shown. Returns (band, the key of its words, who missed, each one's total by name)."""
+def roll(dice, es, dc, out, help_=False, why=''):
+    """Every die is shown. why: what hangs on the round, where a skill has no word of its own for it. Returns (band, the key of its words, who missed, each one's total by name)."""
     p = pair(es) if help_ else None
     if p:
         out.append('%s helps %s.' % (es[p[0]]['name'], es[p[1]]['name']))
     n, missed, total = 0, [], {}
+    dice.round_of(sum(2 if (bool(p) and i == p[1]) != e['dis'] else 1 for i, e in enumerate(es) if not (p and i == p[0])))
     for i, e in enumerate(es):
         if p and i == p[0]:
             continue
         adv = bool(p) and i == p[1]
-        r = rules.check(dice, e['bonus'], dc, adv=adv and not e['dis'], dis=e['dis'] and not adv, who=e['name'], skill=e['skill'])
+        r = rules.check(dice, e['bonus'], dc, adv=adv and not e['dis'], dis=e['dis'] and not adv, who=e['name'], skill=e['skill'], why=e.get('why') or why)
         two = ' (%s: %d and %d)' % ('advantage' if adv else 'disadvantage', r['rolls'][0], r['rolls'][1]) if len(r['rolls']) == 2 else ''
         out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d%s. %s' % (e['name'], e['skill'], r['d20'], e['bonus'], r['total'], dc, two, 'SUCCESS' if r['ok'] else 'FAILED'))
         n += r['successes']

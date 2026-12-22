@@ -145,6 +145,11 @@ def journal(c):
     return list(c['journal'])
 
 
+def _in(name):
+    """A name in the middle of a line: The Karnak field, and \"out of the Karnak field\"."""
+    return 'the ' + name[4:] if name.startswith('The ') else name
+
+
 def district(c, did=None):
     return next(d for d in c['data']['Districts'] if d['Id'] == (did or c['at']))
 
@@ -423,8 +428,11 @@ def flux_move(c, did, n, why):
     out = []
     if flux_band(now) != flux_band(was):
         low = lambda x: x[0].lower() + x[1:] if x.startswith('The ') else x
+        look = flux_look(c, did, flux_band(now))
+        if now == 10 and look.startswith('The green tide is in.'):                    # said once (Dexter, Shakespeare)
+            look = look[len('The green tide is in.'):].strip()
         head = 'The green tide is in at %s (%s).' % (low(name), low(why)) if now == 10 else '%s is %s now (%s).' % (name, flux_word(now), why)
-        out.append('%s %s' % (head, flux_look(c, did, flux_band(now))))
+        out.append(('%s %s' % (head, look)).strip())
     if now == 10:
         c['closed'][did] = c['day'] + 1
         out.append('%s is CLOSED until the tide goes out.' % name)
@@ -558,7 +566,9 @@ def arrive(c):
         out.append(flux_look(c, d['Id'], fb))
         if has_thimble(c):                                                        # RIFT-18 (SQ4): warm whenever the crew stands in a thin place
             out.append("In a pocket, the old man's brass thimble is warm.")
-    out += ['After what you did: %s' % _after(c, a) for a in c['after'].get(d['Id'], [])]     # a side quest's choice, shown (step 4)
+    kept = act2.chose(c, 'nj2') == 'B' and act2.ward_set(c) and d['Id'] == 'the-dust-gate'      # 0.8.1: the blink they kept has been closed since
+    out += ['After what you did: %s' % _after(c, a) for a in c['after'].get(d['Id'], []) if not kept]     # a side quest's choice, shown (step 4)
+    out += act2.left_behind(c)
     if d['Holder']:
         out.append('%s hold this district. They are %s toward the crew.' % (_the(d['Holder']), band(c['standing'][d['Holder']]).upper()))
     return out
@@ -569,7 +579,7 @@ def people_here(c):
 
 
 def quests_here(c):
-    return [q for q in c['data']['Quests'] if q['At'] == c['at'] and q['Id'] not in c['quests']]
+    return [q for q in c['data']['Quests'] if q['At'] == c['at'] and q['Id'] not in c['quests'] and not act2.gone(c, q['Id'])]
 
 
 # ---------------------------------------------------------------------------- lore shards (Gandor's journal spec 12-15 10:45, section 1 and 4)
@@ -592,11 +602,14 @@ def shard_found(c, sid):
     S = shards()
     if sid not in S:                                                  # a prose shard from an old file: say it as it was, keep nothing unknown
         return ['A shard: %s' % sid]
+    shut = act2.keep_shut(c, sid)
     lst = c.setdefault('shards', [])
     if sid not in lst:
         lst.append(sid)
     s = S[sid]
     have = sum(1 for x in lst if x in S and S[x]['Set'] == s['Set'])
+    if shut:
+        return [act2.T('ByHand', 'shut', sid), '(%s %d of 5.)' % (act2.T('ByHand', 'in_the_journal'), have)]
     lines = ['A lore shard: %s, %s.' % (s['Set'], s['Title'])]
     if s.get('Text'):
         lines.append(s['Text'])
@@ -764,8 +777,13 @@ def remember(c, pid, what):
 _DC = [(re.compile(x), y) for x, y in ((r' vs DC \d+', ''), (r' \(DC \d+\)', ''), (r'\(DC \d+; ', '('), (r',? ?\bDC \d+(?=[,);])', ''))]
 
 
+def table(c):
+    """The difficulty this life is played at: 'story', 'thick' or 'master'."""
+    return c.get('difficulty') or c.get('style') or 'thick'
+
+
 def hidden(c):
-    return (c.get('difficulty') or c.get('style')) == 'master'
+    return table(c) == 'master'
 
 
 def plain(text):
@@ -795,7 +813,7 @@ def _options(c):
         return needs.options(c)
     if nights.now(c):                                                            # 0.8.0: somebody is there, and nothing else can be done first
         return nights.options(c)
-    if c.get('delve') or c.get('act2', {}).get('ask') or c.get('leaving'):
+    if c.get('great') or c.get('delve') or c.get('act2', {}).get('ask') or c.get('leaving'):
         return act2.options(c)
     if c.get('mission_ask'):
         return missions.options(c)
@@ -852,7 +870,7 @@ def _options(c):
                 continue
             band = c.get('sq_band', {}).get(q['Id'], 'FULL')
             for i, ch in enumerate(q['Choices']):
-                o.append({'cmd': 'quest %s %d' % (q['Id'], i + 1), 'label': '%s: %s' % (q['Title'], _way_text(ch, band)), 'pct': None})
+                o.append({'cmd': 'quest %s %d' % (q['Id'], i + 1), 'label': '%s: %s' % (q['Title'], _way_text(ch, band, act2.quest_after(c, q['Id'], i))), 'pct': None})
     for l in d['Links']:
         ride = max(d.get('Ride', 0), district(c, l).get('Ride', 0))                # 0.8.0: the skyrail, half a day each way
         if ride and c['part'] + ride > PARTS_A_DAY and l not in c['closed']:
@@ -862,7 +880,7 @@ def _options(c):
         elif l in c['closed']:
             o.append({'cmd': None, 'label': '%s is closed: the green tide' % district(c, l)['Name'], 'pct': None})
         else:
-            o.append({'cmd': 'go %s' % l, 'label': 'Walk to %s' % district(c, l)['Name'], 'pct': None})
+            o.append({'cmd': 'go %s' % l, 'label': 'Walk to %s' % _in(district(c, l)['Name']), 'pct': None})
     o.append({'cmd': 'sleep', 'label': 'Find a bed: the day ends', 'pct': None})
     return o
 
@@ -897,7 +915,7 @@ def quest_odds(c, q, help_=False):
 def _look(c, q, out, help_=False):
     """RIFT-18 (Gandor 17:12): the side quest's check round, on hearing it out (no Part of its own: the choice pays the one Part).
     It never decides the choice: it decides what the crew SEES of each way, and what looking costs."""
-    out += q.get('Scene', [])
+    out += act2.quest_scene(c, q)
     out.append(q.get('Goal', ''))
     band, key, missed, total = rounds.roll(c['dice'], quest_entries(c, q), sq_dc(c, q), out, help_)
     hp = help_
@@ -924,7 +942,7 @@ def _look(c, q, out, help_=False):
 SQ_DC = 14                              # RIFT-18 (Gandor 17:12): a side quest's check round, DC 14, the quest's five skills
 
 
-def _way_text(ch, band):
+def _way_text(ch, band, now=''):
     """RIFT-18: what the crew sees of a way, by the band: FULL its Standing and its After; HALF its Standing only; FEWER its own words only."""
     words = ch['Text'].split(':')[0] if ':' in ch['Text'] else ch['Text']
     st = ', '.join('%s %+d' % (f, v) for f, v in ch['Standing'].items()) or 'no standing, no Influence'
@@ -932,7 +950,7 @@ def _way_text(ch, band):
         return words
     if band == 'HALF':
         return '%s (%s)' % (words, st)
-    aft = ch.get('AfterDay') or ch.get('After') or 'nothing the city will show'
+    aft = now or ch.get('AfterDay') or ch.get('After') or 'nothing the city will show'
     return '%s (%s; after: %s)' % (words, st, aft)
 
 
@@ -950,7 +968,7 @@ def _spend(c, parts, out):
         out += arrive(c)                                                           # nothing, while somebody is in the way of the night
         return
     if night(c) and not was_night:
-        out.append('Night comes down on %s.' % district(c)['Name'])
+        out.append('Night comes down on %s.' % _in(district(c)['Name']))
         out.append(district(c)['Night'])
         out += act2.dusk(c)
 
@@ -1017,7 +1035,7 @@ def _dawn(c, out):
             del c['closed'][did]
             c['flux'][did] = 7
             c['flux_day'][did] = c['day']
-            out.append('The tide has gone out of %s. It is %s, and open.' % (district(c, did)['Name'], flux_word(7)))
+            out.append('The tide has gone out of %s. It is %s, and open.' % (_in(district(c, did)['Name']), flux_word(7)))
     for did, n in c['flux'].items():                                                  # seven quiet days: -1, never below where it started
         start = district(c, did)['Flux']
         if did not in c['closed'] and n > start and c['day'] - c['flux_day'][did] >= FLUX_QUIET:
@@ -1026,6 +1044,7 @@ def _dawn(c, out):
             c['flux_day'][did] = c['day']
     _clocks_alone(c, out)
     _cool(c, out)
+    act2.open_page(c, out)
     if act2.here(c):
         act2.on_dawn(c, out)
         nights.letter_due(c, out)
@@ -1074,10 +1093,9 @@ def _act(c, cmd, result=None):
         c['log'] += out
         return out
     if cmd.split()[0] in ('mission', 'need', 'act2', 'delve'):             # RIFT-16 / RIFT-15 / 0.8.0: missions, needs and act2 turn the day
-        day0 = c['day']
         c['story_night'] = True                                            # R15 addendum 6: no upkeep the night after (popped at dawn)
         out += {'mission': missions, 'need': needs}.get(cmd.split()[0], act2).act(c, cmd)
-        if c['day'] == day0 and not nights.now(c):                         # the step did not end the day: the night is not the story's yet
+        if not nights.now(c):                                              # the step did not end the day, or it was a day's ride (Oracle: the next night is the city's)
             c.pop('story_night', None)
         c['log'] += out
         return out
@@ -1119,7 +1137,8 @@ def _act(c, cmd, result=None):
             c['pressure'].remove('a fixer who will not answer')
             out.append('(She did not answer yesterday. She does not say why.)' if not act2.here(c) else '(The desk was closed to you yesterday. Nobody says why.)')
         today = [j for j in board(c) if j['id'] not in c['jobs_done']]
-        out += ['    %s, %d cr%s: %s%s%s' % (f.get('Wall', 'on the wall'), j['pay'], (' (major: %d on a Full)' % int(j['pay'] * MAJOR_BONUS)) if j['major'] else '', j['text'],
+        wall = f.get('Wall', 'on the wall')
+        out += ['    %s, %d cr%s: %s%s%s' % (wall[0].upper() + wall[1:], j['pay'], (' (major: %d on a Full)' % int(j['pay'] * MAJOR_BONUS)) if j['major'] else '', j['text'],
                                                     '' if c['at'] in posted(c, j) else ' Ask for it at %s.' % _or([district(c, x)['Name'].replace('The ', 'the ') for x in posted(c, j)]), '' if hires(c, j) else '   [%s will not hire you]' % _the(j['who']).replace('The ', 'the ')) for j in today] or ['  ' + f.get('Bare', 'The wall is bare today.')]
     elif cmd == 'thing q43':
         use_thing(c, 'q43')
@@ -1128,7 +1147,7 @@ def _act(c, cmd, result=None):
         out.append('You say the name Eszter did not sign for. %s looks at you once, reaches under the bar, and pins a fourth card to the far wall.' % f['Called'])
         j4 = next((j for j in board(c) if j.get('fourth')), None)
         if j4:
-            out.append('    on the far wall, %d cr%s: %s' % (j4['pay'], (' (major: %d on a Full)' % int(j4['pay'] * MAJOR_BONUS)) if j4['major'] else '', j4['text']))
+            out.append('    On the far wall, %d cr%s: %s' % (j4['pay'], (' (major: %d on a Full)' % int(j4['pay'] * MAJOR_BONUS)) if j4['major'] else '', j4['text']))
     elif cmd.startswith('take '):
         c['job'] = dict(next(j for j in board(c) if j['id'] == cmd[5:]), given_at=c['at'])
         out.append('You take it. %s' % c['job']['text'])
@@ -1164,7 +1183,7 @@ def _act(c, cmd, result=None):
         if use_chair:
             out.append("Half an hour on Yusra's best chair first: every diver goes under with Integrity whole.")
         if result is None:
-            dv = metasphere.bot(metasphere.start(metasphere.generate(j['dive']['seed'], j['dive']['depth'], j['dive']['owner']), c['crew'], seed=j['dive']['seed'],
+            dv = metasphere.bot(metasphere.start(metasphere.generate(j['dive']['seed'], j['dive']['depth'], j['dive']['owner'], difficulty=table(c)), c['crew'], seed=j['dive']['seed'],
                                                  chair=use_chair, loose_page=has_thing(c, 'q46'), thimble=has_thimble(c)), 'careful')
             if dv.get('loose_page_used'):
                 use_thing(c, 'q46')
@@ -1202,7 +1221,8 @@ def _act(c, cmd, result=None):
         for f, v in ch['Standing'].items():
             out += move(c, f, v, 'quest %s' % q['Number'], floor=True)     # R3: a side quest's +2 is not capped; its -1 stops at -5 (Gandor 14:55)
         if ch['After'] and ch['Standing']:                                 # Gandor 14:22: a choice that moves no standing earns no Influence
-            seen = {'Any': ch['After'], 'Day': ch.get('AfterDay'), 'Night': ch.get('AfterNight')}
+            now = act2.quest_after(c, qid, int(n) - 1)
+            seen = {'Any': now} if now else {'Any': ch['After'], 'Day': ch.get('AfterDay'), 'Night': ch.get('AfterNight')}
             c['after'].setdefault(q['At'], []).append(seen)                # and shows nothing in the city
             out.append('After: %s' % _after(c, seen))
             out += add_influence(c, 1, 'a district changed')              # R8
@@ -1210,6 +1230,8 @@ def _act(c, cmd, result=None):
         for k, n in ch.get('Clock', {}).items():
             out += clock_move(c, k, n, q['Title'])
         for k, n in ch.get('Hold', {}).items():
+            if k in c['filled']:                                               # 0.8.1: there is nothing left to stop
+                continue
             c['clock_day'][k] += n                                             # stopped for n days
             c['stair_held'] = True
             out.append(act2.T('Clocks', k, 'stopped'))

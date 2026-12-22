@@ -134,9 +134,10 @@ def _round(c, part, dc, out, dis_lowest=False, way=None):
         lo = min(range(len(checks)), key=lambda i: checks[i][2])
         checks = [x + ((False,) if i != lo else ()) for i, x in enumerate(checks)]
     res = []
+    c['dice'].round_of(len(checks) + (1 if dis_lowest else 0))
     for i, x in enumerate(checks):
         dis = dis_lowest and len(x) == 3
-        r = rules.check(c['dice'], x[2], dc, dis=dis, who=x[0], skill=x[1])
+        r = rules.check(c['dice'], x[2], dc, dis=dis, who=x[0], skill=x[1], why=W()['Parts'][part]['Check']['Skills'].get(x[1], ''))
         res.append(r)
         out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d. %s%s' % (x[0], x[1], r['d20'], x[2], r['total'], dc, 'SUCCESS' if r['ok'] else 'FAILED',
                                                                    ' (disadvantage: the holder\'s people are behind you)' if dis else ''))
@@ -386,8 +387,9 @@ def descent(c, third=False, dis=False, start_at=0):
         lo = min(range(len(checks)), key=lambda k: checks[k][2]) if (dis and i == 0) else None
         res = []
         step_dc = need_dc(c, SHAFT_DC if i == 0 else DESCENT_DC)
+        c['dice'].round_of(len(checks) + (lo is not None))
         for k, x in enumerate(checks):
-            r = rules.check(c['dice'], x[2], step_dc, dis=(k == lo), who=x[0], skill=x[1])
+            r = rules.check(c['dice'], x[2], step_dc, dis=(k == lo), who=x[0], skill=x[1], why=rd['Skills'].get(x[1], ''))
             res.append(r)
         s = sum(r['successes'] for r in res)
         band = band_of(rules.outcome_of(s, len(res)))

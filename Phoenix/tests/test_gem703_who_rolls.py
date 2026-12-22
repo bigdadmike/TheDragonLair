@@ -43,6 +43,9 @@ class WhoRolls(unittest.TestCase):
         return cityview.View(self.scr, c=c)
 
     def type(self, v, n):
+        while v.roll['reading']:                                           # 0.8.1: the page before the die is read first
+            v.draw()
+            v.key(Key(pygame.K_SPACE, ' '))
         for ch in str(n):
             v.key(Key(0, ch))
         v.key(Key(pygame.K_RETURN))
@@ -182,6 +185,8 @@ class WhoRolls(unittest.TestCase):
 
     def test_esc_and_what_is_not_a_die(self):
         v = self.to_a_roll()
+        while v.roll['reading']:
+            v.key(Key(pygame.K_SPACE, ' '))
         for ch in ('0', 'x', '-', '²', ''):
             v.key(Key(0, ch))
         self.assertEqual(v.typed, '')
@@ -200,6 +205,8 @@ class WhoRolls(unittest.TestCase):
 
     def test_a_press_on_the_number(self):
         v = self.to_a_roll()
+        while v.roll['reading']:
+            v.key(Key(pygame.K_SPACE, ' '))
         v.draw()
         rect = next(r for r, n in v.buttons if n == 17)
         cmd = v.roll['cmd']

@@ -14,6 +14,7 @@ import traceback
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'view'))
+sys.path.append(os.path.join(HERE, 'web'))               # the page's own files: the build puts only some of them beside this one
 FOLDER = os.path.join(tempfile.gettempdir(), 'rift_saves')
 
 import pygame

@@ -138,6 +138,19 @@ def warn_first(label):
     return label
 
 
+def told_so_far(tb):
+    """0.8.1 (Oracle): what a choice had said before it stopped for the player's die. Every function that tells keeps its words in a list
+    called out; they are read from the outermost one in."""
+    out, seen = [], set()
+    while tb:
+        mine = tb.tb_frame.f_locals.get('out')
+        if isinstance(mine, list) and id(mine) not in seen:
+            seen.add(id(mine))
+            out += [x for x in mine if isinstance(x, str) and x]
+        tb = tb.tb_next
+    return out
+
+
 class View(object):
     kind = 'city'
     NOT_YET = 'Come out of the dive first: the city saves, the net does not.'
@@ -161,7 +174,8 @@ class View(object):
         self.pointer = None                # where the pointer was: it chooses only once it moves
         self.big_map, self.cut_off, self.tall_rows, self.tall_fit = False, False, [], 10
         self.back_up = None                # reading back: the first line on the tall page, or None
-        self.roll, self.typed = None, ''   # GEM-703: {'cmd', 'typed', 'ask', 'said'} while the player's own die is asked for; the digits so far
+        self.roll, self.typed = None, ''   # GEM-703: {'cmd', 'typed', 'ask', 'said', 'told', 'read', 'reading'} while the player's own die is asked for; the digits so far
+        self.hold = False                  # 0.8.1 (Oracle): the last die has fallen; no number chooses anything before the player goes on
 
     # -------------------------------------------------------------- what can be done, and doing it
     def options(self):
@@ -172,6 +186,7 @@ class View(object):
     def do(self, cmd):
         if cmd is None or self.roll:
             return
+        self.hold = False
         if cmd == 'log:up':
             return self.read_back(-1)
         self.at, self.back_up = None, None
@@ -183,12 +198,12 @@ class View(object):
     def now(self):
         if self.d:
             return None                                                # the city as it was before the dive stays on the shelf
-        return saves.city_state(self.c, self.said, (self.part_read, self.page_at) if self.pages else None), saves.city_place(self.c)
+        return saves.city_state(self.c, self.said, (self.part_read, self.page_at) if self.pages and not self.roll else None), saves.city_place(self.c)
 
     def back(self, c, state):
         self.c, self.d, self.pages, self.page_at = c, None, [], 0
         self.said = list(state.get('Said') or []) or list(c['log'][-3:])
-        self.at, self.back_up, self.map_on, self.roll, self.typed = None, None, False, None, ''
+        self.at, self.back_up, self.map_on, self.roll, self.typed, self.hold = None, None, False, None, '', False
         if state.get('Page'):                                          # in the middle of a story day: at the same page
             self.part_read = state['Page'][0]
             self.pages = self.paginate(story_sections(self.said, self.part_read))
@@ -200,9 +215,14 @@ class View(object):
     def shut(self):
         """Esc closes what is open over the city first."""
         if self.roll:
+            if self.roll['reading']:
+                self.roll['reading'] = False                       # the page is read: the die
+                return True
             if self.roll['typed']:
                 return False
-            self.roll, self.typed = None, ''                       # nothing is rolled yet: back to the choices
+            self.roll, self.typed, self.pages, self.page_at = None, '', [], 0      # nothing is rolled yet: back to the choices
+        elif self.hold and not self.pages:
+            self.hold = False
         elif self.pages:
             self.pages, self.page_at = [], 0
             if self.keep:
@@ -227,9 +247,13 @@ class View(object):
 
     def really(self, cmd, typed=()):
         """The choice, done. When the player rolls their own (GEM-703) it is played on a copy with the dice typed so far. If one more is
-        needed the copy is dropped and the die is asked for; when none is, the copy is the game. The game's own dice fall the same each time."""
+        needed the copy is dropped and the die is asked for; when none is, the copy is the game. The game's own dice fall the same each time.
+        0.8.1 (Oracle): what the copy told before it stopped is read first, and then the die is asked for."""
         if not self.c.get('own_dice'):
             return self.carry_out(cmd)
+        read, last = (self.roll['read'] if self.roll else 0), self.roll['told'] if self.roll else []
+        part, look = self.story_part(cmd) if not self.d else None, self.look_for(cmd)
+        self.pages, self.page_at = [], 0
         was = (self.c, self.d, self.said, self.part_read, self.pages, self.page_at)
         data, hand = self.c['data'], rules.Hand(typed)
         self.c, self.d = copy.deepcopy((self.c, self.d), {id(data): data})
@@ -238,14 +262,45 @@ class View(object):
             x.hand = hand
         try:
             self.carry_out(cmd)
-            self.roll = None
+            self.roll, self.hold = None, bool(typed)
+            if self.pages and typed:                                   # the page goes on from where the dice stopped it
+                self.page_at = self.fresh_page(self.paginate(story_sections(last[:read], self.part_read)) if read else [])
         except rules.YourRoll as need:
+            told = city.told(self.c, told_so_far(need.__traceback__))
             self.c, self.d, self.said, self.part_read, self.pages, self.page_at = was
-            self.roll = {'cmd': cmd, 'typed': list(typed), 'ask': need.ask, 'said': hand.said}
+            self.roll = {'cmd': cmd, 'typed': list(typed), 'ask': need.ask, 'said': hand.said, 'told': told, 'read': len(told), 'reading': False, 'words': []}
+            cut = (lambda x: self.paginate(story_sections(x, part))) if part else (lambda x: self.paginate([(look, x)]))
+            new = [x for x in told[read:] if not x.lstrip().startswith('[ROLL]')]
+            room = sum(len(self.wrap(x, self.small, 660)) for x in new)
+            few = not part and room <= 5
+            if new and (few or (typed and room <= 2)):                 # a line between two dice ("It is enough.") is said on the box: no page to turn for it
+                self.roll['words'] = [x.strip() for x in new]
+                if part:
+                    self.pages = cut(told)
+                    self.page_at = max(0, len(self.pages) - 1)
+            elif new:
+                self.pages = cut(told)
+                self.page_at = self.fresh_page(cut(told[:read]) if read else [])
+                self.roll['reading'] = True
+            elif part or read:
+                self.pages = cut(told) if told and (part or last) and not few else []
+                self.page_at = max(0, len(self.pages) - 1)
         finally:
             for x in dice:
                 x.hand = None
         self.typed = ''
+
+    def fresh_page(self, old):
+        """The first of self.pages with something on it that was not on the old ones."""
+        n = next((i for i, x in enumerate(self.pages) if i >= len(old) or x != old[i]), len(self.pages) - 1)
+        return max(0, n)
+
+    def look_for(self, cmd):
+        """The picture a page of the city's own is read under: the trouble's, or the district's."""
+        v = (cmd or '').split()
+        if v[:1] == ['hear'] and SQ_LOOK.get(v[1]) and self.has_art(SQ_LOOK[v[1]]):
+            return SQ_LOOK[v[1]]
+        return self.city_look()[0] if not self.d else 'net'
 
     def rolled(self, n):
         """The player's die shows n."""
@@ -259,6 +314,8 @@ class View(object):
         if ch and ch in '0123456789':
             if 1 <= int(self.typed + ch) <= 20:                        # nothing a d20 cannot show
                 self.typed += ch
+        elif ev.key == pygame.K_PAGEUP and self.pages:                 # read it once more
+            self.roll['reading'] = True
         elif ev.key == pygame.K_BACKSPACE:
             self.typed = self.typed[:-1]
         elif ev.key in (pygame.K_RETURN, pygame.K_KP_ENTER) and self.typed:
@@ -274,8 +331,14 @@ class View(object):
             line = ('Two d20s, and the %s is kept. ' % a['keep']) + ('The first one:' if a['which'] == 1 else 'You rolled %d. The second one:' % self.roll['typed'][-1])
         else:
             line = 'Roll your d20.'
-        said = [x for raw in city.told(self.c, self.roll['said'][-5:]) for x in self.wrap(raw, self.small, wd - 40)][-7:]
-        high = 224 + 20 * len(said) + (10 if said else 0)
+        if a.get('dice'):                                              # which of the round's dice this is (Oracle)
+            line += '   Die %d of %d.' % (a['die'], a['dice'])
+        goal = next((x for x in reversed(self.roll['told']) if x.startswith('Your goal')), '') or (self.c['job'] or {}).get('text', '') * self.roll['cmd'].startswith('job ')
+        top = [(x, INK) for raw in self.roll['words'] + [goal] * (goal not in self.roll['words']) if raw for x in self.wrap(raw, self.small, wd - 40)][:7]
+        said = [(x, None) for raw in city.told(self.c, self.roll['said'][-5:]) for x in self.wrap(raw, self.small, wd - 40)][-7:]
+        why = self.wrap((a['why'][0].upper() + a['why'][1:] if a['why'].startswith('if ') else '%s: %s' % (a['skill'], a['why'])) + '.', self.small, wd - 40)[:2] if a.get('why') else []
+        said = top + [('', None)] * bool(top and said) + said
+        high = 224 + 20 * len(said) + (10 if said else 0) + 20 * len(why)
         dark = pygame.Surface((W, H), pygame.SRCALPHA)
         dark.fill((0, 0, 0, 150))
         s.blit(dark, (0, 0))
@@ -283,11 +346,14 @@ class View(object):
         pygame.draw.rect(s, PANEL, box, border_radius=8)
         pygame.draw.rect(s, AMBER, box, 1, border_radius=8)
         x, y = box.x + 20, box.y + 16
-        for ln in said:
-            s.blit(self.small.render(ln, True, GREEN if ln.endswith('SUCCESS') else DIM), (x, y))
+        for ln, col in said:
+            s.blit(self.small.render(ln, True, col or (GREEN if ln.endswith('SUCCESS') else DIM)), (x, y))
             y += 20
         y += 10 if said else 0
         s.blit(self.big.render(head, True, INK), (x, y)) if self.big.size(head)[0] <= wd - 40 else s.blit(self.font.render(head, True, INK), (x, y + 6))
+        for ln in why:                                                 # what the hero is doing, in Shakespeare's words
+            s.blit(self.small.render(ln, True, INK), (x, y + 36))
+            y += 20
         s.blit(self.font.render(line, True, AMBER), (x, y + 40))
         self.buttons = []
         w, mouse = (wd - 40) // 10, pygame.mouse.get_pos()
@@ -299,7 +365,7 @@ class View(object):
             t = self.font.render(str(n), True, INK)
             s.blit(t, (r.centerx - t.get_width() // 2, r.centery - t.get_height() // 2))
             self.buttons.append((r, n))
-        hint = 'Type it and press Enter: %s_      or press the number.' % self.typed + ('      Esc: not yet' if not self.roll['typed'] else '')
+        hint = 'Type it and press Enter: %s_      or press the number.' % self.typed + ('      Esc: not yet' if not self.roll['typed'] else '') + ('      Page Up: the page' if self.pages else '')
         s.blit(self.small.render(hint, True, DIM), (x, y + 164))
 
     def carry_out(self, cmd):
@@ -323,7 +389,7 @@ class View(object):
                     h.get('integrity') is not None and h['integrity'] < rules.integrity_max(h['hp_max'], rules.prof(h['level']), h.get('net_native', False))
                     for h in self.c['crew']):
                 use_chair = city.use_thing(self.c, 'q45')
-            self.d = metasphere.start(metasphere.generate(j['seed'], j['depth'], j['owner']), self.c['crew'], seed=j['seed'],
+            self.d = metasphere.start(metasphere.generate(j['seed'], j['depth'], j['owner'], difficulty=city.table(self.c)), self.c['crew'], seed=j['seed'],
                                       chair=use_chair, loose_page=city.has_thing(self.c, 'q46'), thimble=city.has_thimble(self.c))
             self.said = city.told(self.c, list(self.d['log']))
             return
@@ -342,6 +408,8 @@ class View(object):
         if v[0] == 'delve':                                           # 0.8.0: a stair goes on
             return self.c['delve']['id']
         if v[0] == 'act2':
+            if v[1] == 'stand':                                       # 0.8.1: the great fight goes on
+                return self.c['great']['then']
             return {'leave': 'leave', 'means': 'A2-6', 'answer': self.c['act2']['ask'] if v[1] == 'answer' else None}.get(v[1], v[1] if v[1].startswith('A2-') else None)
         return None
 
@@ -396,6 +464,13 @@ class View(object):
         return pages
 
     def read_on(self):
+        if self.roll:                                                  # 0.8.1: the page was read before a die
+            if self.page_at + 1 < len(self.pages):
+                self.page_at += 1
+            else:
+                self.roll['reading'] = False
+            return
+        self.hold = False
         self.page_at += 1
         if self.page_at >= len(self.pages):
             self.pages, self.page_at = [], 0
@@ -404,8 +479,13 @@ class View(object):
 
     def key(self, ev):
         k5 = getattr(ev, 'key', None)
-        if self.roll:
+        if self.roll and not self.roll['reading']:
             return self.roll_key(ev)
+        if (self.roll or self.hold) and (getattr(ev, 'unicode', '') or ' ') in '0123456789':
+            return                                                     # a die too many, or too early: it starts nothing (Oracle)
+        if self.hold and not self.pages and self.back_up is None and k5 not in (pygame.K_PAGEUP, pygame.K_TAB):
+            self.hold = False                                          # Space, or anything that is not a number, goes on
+            return
         if self.back_up is not None and not self.pages:    # the tall page: Page Up and Down turn it, anything else puts it away
             if k5 in (pygame.K_PAGEUP, pygame.K_UP):
                 return self.read_back(-1)
@@ -458,9 +538,12 @@ class View(object):
                 self.do(rest[k.index(ch)]['cmd'])
 
     def click(self, pos):
-        if self.roll:
+        if self.roll and not self.roll['reading']:
             n = next((n for r, n in self.buttons if r.collidepoint(pos)), None)
             return self.rolled(n) if n else None
+        if self.hold and not self.pages:
+            self.hold = False
+            return
         if self.pages:                     # Dexter RIFT-21: a click reads on
             return self.read_on()
         if self.back_up is not None:
@@ -483,7 +566,7 @@ class View(object):
             tail = '   [%d%% Full, %d%% Half, %d%% Fewer]' % (x['odds']['Full'], x['odds']['Half'], x['odds']['Fewer'])
         elif x.get('pct') is not None:
             tail = '   [%d%%]' % x['pct']
-        raw_head = warn_first(x['label'].strip()).replace('STORY (it takes the day): ', 'STORY: ').replace(' (it takes the day)', '')
+        raw_head = re.sub(r' ?\([^()]*it takes the day[^()]*\)', '', warn_first(x['label'].strip()))      # 0.8.1 (Dexter): a mission's name is not what gets cut
         if self.small.size(raw_head + tail)[0] <= max_w:
             return raw_head + tail
         m_dc = re.search(r'\((?:[^()]*\bDC \d+[^()]*)\)', raw_head)
@@ -524,7 +607,7 @@ class View(object):
     def ink(self, raw):
         if raw.startswith('[ROLL]'):
             return GREEN if 'mutation die' in raw else CYAN
-        if raw.startswith('After') or raw.startswith('-- Day') or raw.startswith('THE DIVE') or raw.startswith('Round '):
+        if raw.startswith('After') or raw.startswith('THE FIGHT') or raw.startswith('-- Day') or raw.startswith('THE DIVE') or raw.startswith('Round '):
             return AMBER
         if raw.startswith('In the night') or 'lean on you' in raw or 'kill squad' in raw or 'CLOSED' in raw:
             return RED
@@ -539,7 +622,8 @@ class View(object):
                 src = pygame.image.load(path).convert()
                 sw, sh = src.get_size()
                 hh = min(sh, int(sw * rect[3] / float(rect[2])))                 # a wide band out of the plate's middle
-                pic = pygame.transform.smoothscale(src.subsurface((0, (sh - hh) // 2, sw, hh)), (rect[2], rect[3]))
+                ww = min(sw, int(round(sh * rect[2] / float(rect[3]))))          # and for a whole window, its middle: a round door stays round
+                pic = pygame.transform.smoothscale(src.subsurface(((sw - ww) // 2, (sh - hh) // 2, ww, hh)), (rect[2], rect[3]))
             self.pics[key] = pic
         if self.pics[key] is not None:
             self.screen.blit(self.pics[key], (rect[0], rect[1]))
@@ -567,7 +651,7 @@ class View(object):
             for i, (ln, col) in enumerate(lines):
                 t = self.big.render(ln, True, (255, 255, 255))
                 s.blit(t, ((W - t.get_width()) // 2, H // 2 - 20 + i * 44))
-            hint = 'Space' if self.page_at + 1 < len(self.pages) else 'Space: back to the city'
+            hint = 'Space' if self.page_at + 1 < len(self.pages) else 'Space: your roll' if self.roll else 'Space: go on'
             s.blit(self.small.render(hint, True, DIM), (W - 24 - self.small.size(hint)[0], H - 30))
             self.buttons = []
             return
@@ -578,7 +662,7 @@ class View(object):
         for ln, col in lines:
             s.blit(self.font.render(ln, True, col), (30, y))
             y += fh
-        hint = ('Space: read on   PgUp: back   (%d of %d)' % (self.page_at + 1, len(self.pages))) if self.page_at + 1 < len(self.pages) else ('PgUp: back   Space: back to the city' if self.page_at else 'Space: back to the city')
+        hint = ('Space: read on   PgUp: back   (%d of %d)' % (self.page_at + 1, len(self.pages))) if self.page_at + 1 < len(self.pages) else ('PgUp: back   ' if self.page_at else '') + ('Space: your roll' if self.roll else 'Space: go on')
         s.blit(self.small.render(hint, True, AMBER), (mw - 24 - self.small.size(hint)[0], H - 30))
         self.buttons = []
 
@@ -588,11 +672,41 @@ class View(object):
             self.draw_page()
         else:
             self.draw_city()
-        if self.roll:
+        if self.roll and not self.roll['reading']:
             self.draw_roll()
         door.toast(self.screen, self, W - SIDE, 6)
         if self.ask:
             self.ask.draw(self.screen, over=True)
+
+    def has_art(self, look):
+        return os.path.exists(os.path.join(HERE, '..', 'art', 'look_%s.png' % look))
+
+    def waiting(self):
+        """(the plate, the title) of the scene that waits for the crew's answer, or None: the city is theirs."""
+        c = self.c
+        if c.get('great'):
+            return ('a2_frame', 'THE KARNAK STAIR') if c['great']['where'] == 'karnak' else ('d_dust-gate_night', 'THE SKYRAIL')
+        if c.get('delve'):
+            return 'a2_stair_top', 'THE KARNAK STAIR'
+        if needs.start(c).get('descent'):
+            return 'vault43_shaft', 'VAULT 43'
+        ask = c.get('act2', {}).get('ask')
+        return (STORY_LOOK[ask], act2.W(ask)['Name'].upper()) if ask else None
+
+    def city_look(self):
+        """(the plate over the city's screen, its title)."""
+        c = self.c
+        if self.waiting():                                             # 0.8.1 (Dexter): a scene waits for an answer: its own place, not the street above it
+            return self.waiting()
+        dd = city.district(c)
+        look, title = LOOK.get(dd['Id'], 'city'), dd['Name'].upper()
+        card = 'd_%s_%s' % (dd['Id'][4:] if dd['Id'].startswith('the-') else dd['Id'], 'night' if city.night(c) else 'day')
+        if self.has_art(card):                                         # Dexter RIFT-12: the district's own card, by day and by night
+            look = card
+        sq_open = next((q for q in city.quests_here(c) if q['Id'] in c['heard'] and SQ_LOOK.get(q['Id'])), None)
+        if sq_open and self.has_art(SQ_LOOK[sq_open['Id']]):
+            look = SQ_LOOK[sq_open['Id']]
+        return look, title
 
     def draw_city(self):
         s, c, d = self.screen, self.c, self.d
@@ -605,14 +719,8 @@ class View(object):
             sub = 'under, for %s' % c['job']['who']
         else:
             dd = city.district(c)
-            look, title = LOOK.get(dd['Id'], 'city'), dd['Name'].upper()
-            card = 'd_%s_%s' % (dd['Id'][4:] if dd['Id'].startswith('the-') else dd['Id'], 'night' if city.night(c) else 'day')
-            if os.path.exists(os.path.join(HERE, '..', 'art', 'look_%s.png' % card)):      # Dexter RIFT-12: the district's own card, by day and by night
-                look = card
-            sq_open = next((q for q in city.quests_here(c) if q['Id'] in c['heard'] and SQ_LOOK.get(q['Id'])), None)
-            if sq_open and os.path.exists(os.path.join(HERE, '..', 'art', 'look_%s.png' % SQ_LOOK[sq_open['Id']])):
-                look = SQ_LOOK[sq_open['Id']]
-            sub = '%s %d, Part %d of %d.   The lines here: %s.' % ('Night of day' if city.night(c) else 'Day', c['day'], min(c['part'], city.PARTS_A_DAY), city.PARTS_A_DAY,
+            look, title = self.city_look()
+            sub = 'Day %d.' % c['day'] if self.waiting() else '%s %d, Part %d of %d.   The lines here: %s.' % ('Night of day' if city.night(c) else 'Day', c['day'], min(c['part'], city.PARTS_A_DAY), city.PARTS_A_DAY,
                                                                       city.flux_band(c['flux'][dd['Id']]))
         top = 150
         if d:                              # under: Dexter's map of what the divers know, in place of the plate
@@ -623,7 +731,7 @@ class View(object):
         else:
             self.plate(look, (0, 0, mw, 150))
             shade = pygame.Surface((mw, 62), pygame.SRCALPHA)
-            shade.fill((0, 0, 0, 150))
+            shade.fill((0, 0, 0, 205))
             s.blit(shade, (0, 88))
             s.blit(self.big.render(title, True, INK), (18, 94))
             s.blit(self.small.render(sub, True, AMBER), (20, 128))
@@ -708,6 +816,14 @@ class View(object):
         if moved and self.at is not None and not (lines and pygame.Rect(10, top_of_choices, mw - 20, H).collidepoint(mouse)):
             self.at = None                                           # the pointer has left the choices
         pygame.draw.line(s, RULE, (10, top_of_choices - 6), (mw - 10, top_of_choices - 6))
+        if self.hold and lines:            # 0.8.1 (Oracle): the dice are in, and no number chooses anything before the player goes on
+            veil = pygame.Surface((mw - 4, H - top_of_choices + 4), pygame.SRCALPHA)
+            veil.fill(BG + (215,))
+            s.blit(veil, (0, top_of_choices - 4))
+            box = pygame.Rect(10, top_of_choices + 4, mw - 20, 34)
+            pygame.draw.rect(s, (24, 18, 34), box, border_radius=6)
+            pygame.draw.rect(s, AMBER, box, 1, border_radius=6)
+            s.blit(self.font.render('That was your last die. Space: go on.', True, INK), (20, top_of_choices + 12))
         # what just happened: the newest lines that fit between the plate and the choices
         fh = self.font.get_height() + 3
         out = []
@@ -743,7 +859,7 @@ class View(object):
         for ln, col in out:
             s.blit(self.font.render(ln, True, col), (20, yy))
             yy += fh
-        if not d and not tall and not self.map_on and top_of_choices - 14 - (yy + 10) >= 250:     # Dexter RIFT-12 play note: few words leave the
+        if not d and not tall and not self.map_on and not self.waiting() and top_of_choices - 14 - (yy + 10) >= 250:     # Dexter RIFT-12 play note: few words leave the
             self.map_hits = citymap.draw(s, (10, yy + 10, mw - 20, top_of_choices - 14 - (yy + 10)), c, self.t, self.font, self.small)   # middle empty: the map fills it
         if hover_full:                     # RIFT-27, GEM-531: the whole of the choice under the pointer or the arrow keys, just above the
             full = self.wrap(hover_full, self.font, mw - 60)                            # choices, however little room the words have
@@ -852,7 +968,7 @@ def handle(v, ev):
         v.key(ev)
     elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
         v.click(ev.pos)
-    elif v.roll:
+    elif v.roll and not v.roll['reading']:
         return                                                         # GEM-703: only a die answers a roll
     elif ev.type == pygame.MOUSEWHEEL and v.pages:                     # Dexter RIFT-21: the wheel turns the story's pages
         if ev.y > 0:

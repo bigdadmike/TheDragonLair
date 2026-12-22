@@ -25,6 +25,7 @@ CUT_DC = 13             # Chapter 8: cut a virus out, Metasphere DC 13
 FIND_PUBLIC, FIND_HIDDEN = 10, 15      # Chapter 8, the Surface
 BREAK_DC = {'company': 15, 'power': 18}   # Chapter 8, the Deep
 GATE_DC = 18            # Chapter 8, Gates: Vaultlore DC 18
+MASTER_DC = 2           # Gandor 12-22 12:29: on Master the net's own DCs (find, break, gate, the save, cutting a virus out) are 2 harder, as everywhere else
 CHASE_FAR, CHASE_START = 4, 2          # R2 addendum 6 (Gandor 12-14 16:46): FOUR steps apart you are gone (Chapter 8 said five: 64 % away in 6.0 rolls; four is 69 % in 3.8). A chase starts two apart
 ALARM_TURNS = 4         # spike: after an alarm, the sentries reach your node in four actions
 SENTRY_RANK = {'company': 2, 'power': 3}  # sentries by the site's owner (rules.foe ranks)
@@ -46,6 +47,11 @@ def line(key, **kw):
     if key in ('chase_start', 'chase_gone'):                       # RIFT-17 hand-play: the words still said "Five" after R2 addendum 6 made it four
         t = t.replace('Five', {3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six'}.get(CHASE_FAR, str(CHASE_FAR)))
     return t
+
+
+def net_dc(base, difficulty):
+    """One of the net's own DCs at this table. A sentry's watch is not one of them: that goes by its rank."""
+    return base + (MASTER_DC if difficulty == 'master' else 0)
 
 
 # ---------------------------------------------------------------------------- the site
@@ -83,7 +89,7 @@ def generate(seed, depth='deep', owner='company', difficulty='thick', sentries=N
     p1 = add('plaza')
     p2 = add('plaza')
     link(p1, p2)
-    fw = add('firewall', dc=BREAK_DC[owner], locked=True)
+    fw = add('firewall', dc=net_dc(BREAK_DC[owner], difficulty), locked=True)
     link(p2, fw)
     se = add('sentry', rank=rank, foes=many, seen=False)
     link(fw, se)
@@ -102,7 +108,7 @@ def generate(seed, depth='deep', owner='company', difficulty='thick', sentries=N
         link(hz, ec)
         mi = add('mirror')
         link(ec, mi)
-        ga = add('gate', dc=GATE_DC, open=False)
+        ga = add('gate', dc=net_dc(GATE_DC, difficulty), open=False)
         link(mi, ga)
         hz2 = add('storm' if nodes[hz]['kind'] == 'virus' else 'virus')   # the other hazard, on a way round the mirror
         link(ec, hz2)
@@ -222,8 +228,9 @@ def _hurt(d, a, dmg, out):
 
 
 def _save(d, a, what, out):
-    r = rules.check(d['dice'], a['save'], SAVE_DC, who=a['name'], skill='Intelligence save')
-    out.append('[ROLL] %s, Intelligence save (%s): d20 %d %+d = %d vs DC %d. %s' % (a['name'], what, r['d20'], a['save'], r['total'], SAVE_DC, 'SUCCESS' if r['ok'] else 'FAILED'))
+    dc = net_dc(SAVE_DC, d['site']['difficulty'])
+    r = rules.check(d['dice'], a['save'], dc, who=a['name'], skill='Intelligence save')
+    out.append('[ROLL] %s, Intelligence save (%s): d20 %d %+d = %d vs DC %d. %s' % (a['name'], what, r['d20'], a['save'], r['total'], dc, 'SUCCESS' if r['ok'] else 'FAILED'))
     return r['ok']
 
 
@@ -336,6 +343,7 @@ def options(d):
     o = []
     n = here(d)
     L = lead(d)
+    at = lambda base: net_dc(base, d['site']['difficulty'])      # noqa: E731
     if d['fight']:
         f = min([x for x in d['fight']['foes'] if x['hp'] > 0] or d['fight']['foes'], key=lambda x: x['hp'])   # Doc RIFT-09: the one they will strike, not one already down
         o.append({'cmd': 'fight', 'label': 'Fight: every avatar strikes, %s first (the chance is your best diver\'s to hit)' % f['n'].replace('The ', 'the '), 'pct': pct(max(a['atk'] for a in standing(d)), f['ac'])})
@@ -350,14 +358,14 @@ def options(d):
         o.append({'cmd': 'out', 'label': 'Come out: an action; each of them gets a swing first', 'pct': None})
         return _with_bp(d, n, L, o)                                # R2 addendum 6: the chase roll offers a Breach Point too
     if any(a['virus'] for a in standing(d)):
-        o.append({'cmd': 'cut', 'label': 'Cut the virus out (Metasphere DC %d)' % CUT_DC, 'pct': pct(L['meta'], CUT_DC)})
+        o.append({'cmd': 'cut', 'label': 'Cut the virus out (Metasphere DC %d)' % at(CUT_DC), 'pct': pct(L['meta'], at(CUT_DC))})
     k = n['kind']
     blocked = k == 'sentry' and not n.get('passed') and not n.get('cleared')
     if k == 'plaza':
         if not d['mapped']:
-            o.append({'cmd': 'find', 'label': 'Find what is public here (Metasphere DC %d)' % FIND_PUBLIC, 'pct': pct(L['meta'], FIND_PUBLIC)})
+            o.append({'cmd': 'find', 'label': 'Find what is public here (Metasphere DC %d)' % at(FIND_PUBLIC), 'pct': pct(L['meta'], at(FIND_PUBLIC))})
         if n['hidden'] and not n.get('searched'):
-            o.append({'cmd': 'find deep', 'label': 'Find what is NOT public (Metasphere DC %d)' % FIND_HIDDEN, 'pct': pct(L['meta'], FIND_HIDDEN)})
+            o.append({'cmd': 'find deep', 'label': 'Find what is NOT public (Metasphere DC %d)' % at(FIND_HIDDEN), 'pct': pct(L['meta'], at(FIND_HIDDEN))})
     if k == 'firewall' and n['locked']:
         o.append({'cmd': 'break', 'label': 'Break the firewall (Metasphere DC %d; fail by 5 and an alarm goes)' % n['dc'], 'pct': pct(L['meta'], n['dc'])})
     if blocked:
@@ -365,7 +373,7 @@ def options(d):
         o.append({'cmd': 'hide', 'label': 'Hide: pass the sentry unseen (Metasphere DC %d)' % dc, 'pct': pct(L['meta'], dc)})
         o.append({'cmd': 'attack', 'label': 'Fight the sentry', 'pct': None})
     if k == 'archive' and not n['done']:
-        o.append({'cmd': 'find', 'label': 'Find the file (Metasphere DC %d)' % FIND_HIDDEN, 'pct': pct(L['meta'], FIND_HIDDEN)})
+        o.append({'cmd': 'find', 'label': 'Find the file (Metasphere DC %d)' % at(FIND_HIDDEN), 'pct': pct(L['meta'], at(FIND_HIDDEN))})
     if k == 'gate' and not n['open']:
         V = lead(d, 'vault')
         adv = d['intel'] > 0
@@ -457,6 +465,7 @@ def act(d, cmd):
     if cmd not in ok:
         return ['You cannot do that here.']
     n, L = here(d), lead(d)
+    at = lambda base: net_dc(base, d['site']['difficulty'])      # noqa: E731
     d['turns'] += 1
     bp = voice = False
     if cmd.endswith(' bp'):
@@ -509,7 +518,7 @@ def act(d, cmd):
     elif cmd == 'turn':
         _fight_start(d, _sentries(d), out)
     elif cmd == 'cut':
-        r = _check(d, L, 'Metasphere', L['meta'], CUT_DC, out, **K)
+        r = _check(d, L, 'Metasphere', L['meta'], at(CUT_DC), out, **K)
         if r['ok']:
             for a in standing(d):
                 if a['virus']:
@@ -519,7 +528,7 @@ def act(d, cmd):
         else:
             out.append(line('virus_cut_fail'))
     elif cmd == 'find' and n['kind'] == 'plaza':
-        r = _check(d, L, 'Metasphere', L['meta'], FIND_PUBLIC, out, **K)
+        r = _check(d, L, 'Metasphere', L['meta'], at(FIND_PUBLIC), out, **K)
         if r['ok']:
             d['mapped'] = True
             out.append(line('find_public'))
@@ -527,7 +536,7 @@ def act(d, cmd):
             out.append(line('find_nothing'))
         _note(d, 'FIND public %s' % ('ok' if r['ok'] else 'no'))
     elif cmd == 'find deep':
-        r = _check(d, L, 'Metasphere', L['meta'], FIND_HIDDEN, out, **K)
+        r = _check(d, L, 'Metasphere', L['meta'], at(FIND_HIDDEN), out, **K)
         n['searched'] = True                                                # one try a plaza (spike)
         if r['ok']:
             for h in n['hidden']:
@@ -566,7 +575,7 @@ def act(d, cmd):
         _fight_start(d, _sentries(d, n['foes']), out)
         d['fight']['node'] = n['id']
     elif cmd == 'find' and n['kind'] == 'archive':
-        r = _check(d, L, 'Metasphere', L['meta'], FIND_HIDDEN, out, **K)
+        r = _check(d, L, 'Metasphere', L['meta'], at(FIND_HIDDEN), out, **K)
         if r['ok']:
             n['done'] = True
             if n['holds'] == 'file':

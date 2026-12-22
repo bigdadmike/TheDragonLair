@@ -54,6 +54,14 @@ def bed(c):
     return out
 
 
+def take(c, way, stand='press'):
+    """0.8.1: the page first, then the way, and the fight at the skyrail asks once."""
+    if c['act2'].get('ask') != 'A2-6':
+        city.act(c, 'act2 A2-6 go')
+    out = city.act(c, 'act2 means %s' % way)
+    return out + (city.act(c, 'act2 stand %s' % stand) if c.get('great') else [])
+
+
 def go_on(c, until, r, limit=400):
     """The first way on, until until(c)."""
     out = []
@@ -119,7 +127,7 @@ class TheStory(unittest.TestCase):
                     if c['part'] != 1 or nights.now(c):
                         out = city.act(c, nights.bot_pick(c) if nights.now(c) else 'sleep')
                         continue
-                    out = city.act(c, 'act2 means %s' % way)
+                    out = take(c, way)
                 self.assertIn('CS-A3. LEAVING ZION', out)
                 self.assertTrue([x for x in out if 'END OF ACT 2.' in x] and not [x for x in out if 'ACT 3. THE DOOR' in x])
                 self.assertTrue(c['act2_over'])
@@ -159,6 +167,8 @@ class TheStory(unittest.TestCase):
                         self.assertTrue(all(h['strain'] in (x + 1, 0) for h, x in zip(c['crew'], st)))           # 0: it turned into a mutation
                     else:
                         self.assertEqual([h['hd'] for h in c['crew']], [x - 2 for x in hd])
+            if c.get('great'):
+                city.act(c, 'act2 stand hold')
             self.assertEqual((c['act2']['done'], c['level']), (5, 9))
         self.assertEqual(seen, {'delve dice', 'delve strain'})
 
@@ -395,7 +405,7 @@ class TheCity(unittest.TestCase):
             c['act2']['done'] = 5
             act2.level_up(c, 9)
             z = c['standing']['Zion']
-            out = city.act(c, 'act2 means STOLEN')
+            out = take(c, 'STOLEN')
             won = c['act2']['over'] == 'STOLEN'
             n[won] += 1
             self.assertEqual(c['standing']['Zion'], z - 3 if won else z)
@@ -433,7 +443,7 @@ class TheCity(unittest.TestCase):
             a, b, k = city.flux_look(drift, 'the-underveil', band), city.flux_look(c, 'the-terrace', band), city.flux_look(c, 'the-karnak-field', band)
             self.assertEqual(len({a, b, k}), 3)
         c['flux']['the-karnak-field'] = 9
-        self.assertTrue(city.flux_move(c, 'the-karnak-field', 1, 'The Lower Stair filled')[0].startswith('The green tide is in at the Karnak field (the Lower Stair filled). The green tide is in. The field is empty'))
+        self.assertTrue(city.flux_move(c, 'the-karnak-field', 1, 'The Lower Stair filled')[0].startswith('The green tide is in at the Karnak field (the Lower Stair filled). The field is empty'))
 
     def test_the_first_morning_gives_nothing_away(self):
         said = ' '.join(act2.T('Door', 'opening').split())

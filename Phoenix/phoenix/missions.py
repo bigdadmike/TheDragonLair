@@ -128,11 +128,12 @@ def options(c):
     return o + missions2.options(c)
 
 
-def _round(c, skills, dc, bands, out):
+def _round(c, skills, dc, bands, out, why=None):
     res = []
+    c['dice'].round_of(len(c['crew']))
     for h in c['crew']:
         sk = max(skills, key=lambda s: rules.skill_bonus(h, s))
-        r = rules.check(c['dice'], rules.skill_bonus(h, sk), dc, who=h['name'], skill=sk)
+        r = rules.check(c['dice'], rules.skill_bonus(h, sk), dc, who=h['name'], skill=sk, why=(why or {}).get(sk, ''))
         res.append(r)
         out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d. %s' % (h['name'], sk, r['d20'], r['bonus'], r['total'], dc, 'SUCCESS' if r['ok'] else 'FAILED'))
     o = rules.outcome_of(sum(r['successes'] for r in res), len(res))
@@ -181,7 +182,7 @@ def act(c, cmd):
 
 def _RES_1(c, way, out):
     P = W()['RES-1']
-    band, missed = _round(c, RES_SKILLS, DC['RES-1']['go'], P['Bands'], out)
+    band, missed = _round(c, RES_SKILLS, DC['RES-1']['go'], P['Bands'], out, P.get('Skills'))
     if band == 'HALF':
         flag(c, 'ROLL-CALL-SEEN')
         out.append(P['Lines']['roll_call_seen'].replace('{missed}', missed[0] if missed else 'One of you'))
@@ -207,7 +208,7 @@ def _ZION_1(c, way, out, result=None):
                 h.get('integrity') is not None and h['integrity'] < rules.integrity_max(h['hp_max'], rules.prof(h['level']), h.get('net_native', False))
                 for h in c['crew']):
             use_chair = city.use_thing(c, 'q45')
-        dv = metasphere.bot(metasphere.start(metasphere.generate(seed, 'deep', 'company', sentries=ZION_SENTRIES), c['crew'], seed=seed,
+        dv = metasphere.bot(metasphere.start(metasphere.generate(seed, 'deep', 'company', difficulty=city.table(c), sentries=ZION_SENTRIES), c['crew'], seed=seed,
                                              chair=use_chair, loose_page=city.has_thing(c, 'q46'), thimble=city.has_thimble(c)), 'careful')
         if use_chair:
             out.append("Half an hour on Yusra's best chair first: every diver goes under with Integrity whole.")
@@ -344,7 +345,7 @@ def _GUARD_1(c, way, out):
 def _SYN_1(c, way, out):
     city = _city()
     P = W()['SYN-1']
-    band, missed = _round(c, SYN_SKILLS[way], DC['SYN-1'][way], P['Bands'], out)
+    band, missed = _round(c, SYN_SKILLS[way], DC['SYN-1'][way], P['Bands'], out, P.get('Skills'))
     flag(c, 'collected-kind' if way == 'SOFT' else 'collected-hard')
     if band == 'FULL':
         out.append(P['Lines']['seller_named'])

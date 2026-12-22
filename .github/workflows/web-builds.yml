@@ -28,7 +28,7 @@ jobs:
           python-version: '3.12'
       - name: Build every game
         run: |
-          pip install pygbag==0.9.3
+          pip install pygbag==0.9.3 pillow
           build() {   # build <Game folder> <title> <dirs to copy...>
             game="$1"; title="$2"; shift 2
             app="/tmp/app_$game"; rm -rf "$app"; mkdir -p "$app"
@@ -41,6 +41,8 @@ jobs:
             rm -rf "$app/data/music" "$app/view/shots"
             # 2026-12-20: a browser plays .ogg, so the .ogg files stay (the sound was silent in every browser copy); the .wav files are the PC's
             find "$app" \( -name '*.wav' -o -name '*.mp3' -o -name '*.onnx' \) -delete
+            # a browser loads every picture before the first screen: the Rift's 76 MB of paintings go in at about 14 (the PC's stay as they are)
+            if [ "$game" = Phoenix ]; then python tools/site/light_pictures.py "$app/art"; fi
             pygbag --build --title "$title" "$app"
             rm -rf "$game/play"; mkdir -p "$game/play"; cp -r "$app/build/web/"* "$game/play/"
             v="${GITHUB_SHA::8}"                     # browsers cache the game file: a new build gets a new address

@@ -159,5 +159,84 @@
    "Act 2 is over. That is as far as the story goes in this version. The last act is written, and it is not in the game yet.",
    "You are back in Elysium Drift, with the thing in your bag. Zen has cleared the table. \"I heard,\" she says. \"Everybody heard. Sit down, and do not put that near the soup.\""
   ]
+ },
+ "AfterAMission": {
+  "_about": "Shakespeare 2026-12-22, RIFT_after-0.8.0-r2_words_SHK_v1.json: what a mission did to a side quest that comes after it.",
+  "nj5 put down": {
+   "there": "Bay Seven is empty, and very clean. Somebody has left the tarpaulin folded on the floor, with the corners square.",
+   "says": "Number Seven is down. Not for maintenance. I told them it had stopped asking. It had not."
+  },
+  "nj5 answered": [
+   "\"They came,\" says Samir. \"They looked at it, they wrote 'satisfactory', and they will be back in four days. It knows now that it is allowed to ask. That is worse. It has started asking the others why they do not.\"",
+   "From behind the tarpaulin, in a voice like a large door being opened carefully: \"You again. I am glad. I have thought of eleven more.\""
+  ],
+  "nj2 closed": {
+   "there": "At dusk everybody at the Gate has somewhere to be, and goes there, and stops. The cameras have not blinked. There is a little chalk on one stone of the arch.",
+   "says": "No blink. Nineteen years I complained about it. Now I miss it like a tooth."
+  },
+  "nj6 stair clear": {
+   "first": "At the Karnak field the diggers' water was cut to one measure a day, 'until the lower stair is cleared'. The lower stair is clear. The water has not come back. The queue at the cistern is very orderly. That is the frightening part.",
+   "A after": "Full measures at the cistern. A quiet field. Nobody is digging, and nobody has been told to stop."
+  }
+ },
+ "ByHand": {
+  "_about": "Shakespeare, RIFT_0.8.1_from-act-2-by-hand_words v1 (12-22), as is.",
+  "fight": {
+   "karnak": {
+    "it_stops": "For a breath, nothing on the stair moves. It is counting again. You have time to say one thing to each other.",
+    "press": {
+     "button": "Press them.",
+     "tip": "You all hit at +2, and so do they.",
+     "said": "Nobody says it. You all go forward at once."
+    },
+    "hold": {
+     "button": "Hold the doorway.",
+     "tip": "Only one of them can reach you each round.",
+     "said": "You make yourselves as narrow as the stair, and let it come to you."
+    },
+    "cover": {
+     "button": "Cover {name}.",
+     "tip": "Nobody can hit {name}, and {name} doesn't strike. A little strength comes back each round.",
+     "said": "You close up in front of {name}. There is a wall at your back and somebody to stand for."
+    },
+    "cover_done": "{name} is up, and steps back into the line.",
+    "cover_alone": "Cover. WHY NOT: there is nobody left to do it."
+   },
+   "skyrail": {
+    "it_stops": "The whistle goes. The three of them look at the train, and then at one another, and you have as long as that takes.",
+    "press": {
+     "button": "Press them.",
+     "said": "The doors are open. You go through them, and through whoever is in front of them."
+    },
+    "hold": {
+     "button": "Hold the carriage door.",
+     "said": "One door, one step, and one of them at a time."
+    },
+    "cover": {
+     "button": "Cover {name}.",
+     "said": "You put {name} down on the seat by the window and stand in the aisle."
+    }
+   }
+  },
+  "nefertiti, fewer": "On the way down a woman in plain linen falls into step beside you. Nefertiti, without a guard. \"He gave you his chamberlain,\" she says. \"He does that when he means to go on thinking about somebody. That is not safe either. Come and eat something. Nobody in this city will tell you anything on an empty stomach.\"",
+  "shut": {
+   "karnak-2115-first-page": "Tovah has folded the old page small and written on the outside: \"Not before you have seen the stair.\" You find that you believe her.",
+   "karnak-2115-carriers": "The seventh gives you a work order, folded, and keeps a hand on it. \"Go down first,\" the seventh says. \"Then read it. You would only think you knew.\"",
+   "karnak-2115-policy": "The schedule is sealed with wax, which nobody has done for a hundred years. It says when it may be opened: \"by a person who has been to the bottom.\""
+  },
+  "in_the_journal": "Karnak 2115: a page you have not opened yet.",
+  "opened": "You open the page you were told to keep.",
+  "syn4 before the stair": {
+   "old": "since the year it moved the seal",
+   "new": "since 2115",
+   "after_the_stair": "as it is"
+  },
+  "some_full": "Day {n} in New Jerusalem. Nobody has asked you to leave. They have asked if you are comfortable. What has not happened yet comes a little closer today.",
+  "all_full": "Day {n} in New Jerusalem. Nobody asks if you are comfortable any more. Everything that was going to happen without you has happened.",
+  "strain": {
+   "two_or_more": "{names} get off the skyrail and have to sit down on the platform, each with a hand flat on the ground, as if to check it is still there.",
+   "all_four": "All of you get off the skyrail and sit down on the platform in a row, each with a hand flat on the ground. The guard has seen it before. He looks at the timetable."
+  },
+  "owed": "The chamberlain writes a receipt in three languages, and leaves the sum blank in all of them. \"His Majesty wishes you to know that he would have preferred to be asked.\""
  }
 }

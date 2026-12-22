@@ -59,8 +59,13 @@ def pay(c):
     return missions.pay(c)
 
 
+def _why(words, skills):
+    """Each skill with Shakespeare's word for what it does here, for the player who rolls it."""
+    return {s: (words or {}).get(s, '') for s in skills}
+
+
 def _es(c, mid, skills):
-    return rounds.entries(c['crew'], list(skills), act2.heat_dis(c, PLACE.get(mid)) if mid in PLACE else ())
+    return rounds.entries(c['crew'], skills if isinstance(skills, dict) else list(skills), act2.heat_dis(c, PLACE.get(mid)) if mid in PLACE else ())
 
 
 def first_round(mid, way=None):
@@ -146,6 +151,8 @@ def options(c):
             if not r:
                 o.append({'cmd': 'mission %s %s' % (mid, way), 'pct': None if mid == 'GUARD-4' else DIVE,
                           'label': '%s (%s)' % (text, 'a stair: three check rounds, then a fight' if mid == 'GUARD-4' else 'a dive: a company net, two sentries of rank 5')})
+                if mid == 'GUARD-4':
+                    o.append({'cmd': 'mission GUARD-4 %s help' % way, 'label': act2.stair_help(c, mid), 'pct': None})
                 continue
             es, d = _es(c, mid, r[0]), dc(c, mid, r[1])
             for h in (False, True):
@@ -182,7 +189,7 @@ def act(c, cmd):
 
 
 def _round(c, mid, skills, base, bands, help_, out, dis_lowest=False):
-    es = _es(c, mid, skills)
+    es = _es(c, mid, _why(W(mid).get('Skills') or W(mid).get('Talk', {}).get('Skills') or W(mid).get('Round1', {}).get('Skills'), skills))
     if dis_lowest:
         min(es, key=lambda e: e['bonus'])['dis'] = True
     band, key, missed, _ = rounds.roll(c['dice'], es, dc(c, mid, base), out, help_)
@@ -196,7 +203,8 @@ def _done(c, mid, out, why='', shard=True):
     f, n, P = faction(mid), int(mid[-1]), W(mid)
     c['missions'][f] = n
     if P.get('Turn'):
-        out.append(P['Turn'])
+        x = act2.T('ByHand', 'syn4 before the stair')
+        out.append(P['Turn'].replace(x['old'], x['new']) if not act2.told_yet(c) else P['Turn'])      # what Zion moved is the stair's to tell
     if shard and P.get('Shard'):
         out += city.shard_found(c, P['Shard'])
     a = P.get('After')
@@ -232,7 +240,7 @@ def _dive(c, mid, out):
     D = W(mid)['Dive']
     out.append(D['SentryTalk'])
     seed = '%s|%s|%d' % (c['seed'], mid, c['day'])
-    dv = metasphere.bot(metasphere.start(metasphere.generate(seed, 'deep', 'company', sentries=SENTRIES), c['crew'], seed=seed,
+    dv = metasphere.bot(metasphere.start(metasphere.generate(seed, 'deep', 'company', difficulty=city.table(c), sentries=SENTRIES), c['crew'], seed=seed,
                                          loose_page=city.has_thing(c, 'q46'), thimble=city.has_thimble(c)), 'careful')
     if dv.get('loose_page_used'):
         city.use_thing(c, 'q46')
@@ -326,7 +334,7 @@ def _ZION_3(c, P, way, help_, out):
     n = act2.chose(c, 'nj5')
     if n:
         out.append(P['Remembers'].split(': ', 1)[1] if n == 'C' else _t('ZION-3 Remembers', 'NJ5 ' + n))
-    es = rounds.entries(c['crew'], R[1]['Skills'], act2.heat_dis(c, 'the-scarab-yards'))
+    es = rounds.entries(c['crew'], _why(P['Round2']['Skills'], R[1]['Skills']), act2.heat_dis(c, 'the-scarab-yards'))
     band, key, missed, _ = rounds.roll(c['dice'], es, act2.dc(c, R[1]['DC'], 'the-scarab-yards'), out, help_)
     out.append(rounds.said(P['Round2']['Bands'], key, missed))
     if band == 'FEWER':
@@ -367,7 +375,7 @@ def rooms(mid):
 def _GUARD_4(c, P, way, help_, out):
     if 'A2-5' in c.get('stairs', []):
         out.append(_t('the stair twice', 'GUARD-4 second, before the first room'))
-    act2.delve(c, 'GUARD-4', out)
+    act2.delve(c, 'GUARD-4', out, help_=help_)
 
 
 def bottom(c, mid, out):

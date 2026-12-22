@@ -174,6 +174,83 @@ def fight(c, ranks, name, out):
     return r['result']
 
 
+# ---------------------------------------------------------------------------- the act's great fights: told round by round, with one choice in the middle
+def _foes(c, ranks, names):
+    return [rules.foe(r, n, _diff(c)) for r, n in zip(ranks, names)]
+
+
+def _tell(f, frm, words, out):
+    """The rounds since frm, one after another, from the fight's own log."""
+    while not f.over and f.rnd < frm + 2:
+        n, m = len(f.log), f.rnd
+        f.round()
+        out.append('Round %d.' % (m + 1))
+        got = [x for x in f.log[n:] if x != 'COVER DONE']
+        out.append(' '.join(x[0].upper() + x[1:] + '.' for x in got) if got else 'Nobody gets through to anybody.')
+        if 'COVER DONE' in f.log[n:]:
+            out.append(words['cover_done'].format(name=f.covered))
+
+
+def standing(c, foes):
+    """Every hero's hit points, and what still stands."""
+    crew = ', '.join('%s %d of %d' % (h['name'], h['hp'], h['hp_max']) if h['hp'] > 0 else '%s is down' % h['name'] for h in c['crew'])
+    return 'You: %s. Still standing: %s.' % (crew, ', '.join('%s (%d of %d)' % (f['n'], f['hp'], f['hp_max']) for f in foes if f['hp'] > 0))
+
+
+def worst(c):
+    """The hero worst hurt of those still up."""
+    up = [h for h in c['crew'] if h['hp'] > 0]
+    return min(up, key=lambda h: h['hp'] / float(h['hp_max'])) if up else None
+
+
+def great(c, ranks, names, title, where, then, out):
+    """Two rounds, and then the crew is asked, once. Returns 'won' or 'lost' when it is over by then, or None: c['great'] waits."""
+    from . import act2
+    W_ = act2.T('ByHand', 'fight')
+    f = rules.Fight(c['crew'], _foes(c, ranks, names), dice=c['dice'])
+    _tell(f, 0, W_['karnak'], out)
+    x = {'where': where, 'then': then, 'title': title, 'ranks': list(ranks), 'foes': f.foes, 'rnd': f.rnd, 'downs': f.downs}
+    if f.over:
+        return _end(c, f, x, out)
+    c['great'] = x
+    out += [W_[where]['it_stops'], standing(c, f.foes)]
+    return None
+
+
+def stands(c):
+    """The three buttons. The tips are the same in both places."""
+    from . import act2
+    x = c['great']
+    W_, tips = act2.T('ByHand', 'fight', x['where']), act2.T('ByHand', 'fight', 'karnak')
+    h, alone = worst(c), sum(1 for p in c['crew'] if p['hp'] > 0) < 2
+    o = []
+    for way in ('press', 'hold', 'cover'):
+        no = way == 'cover' and alone
+        o.append({'cmd': None if no else 'act2 stand %s' % way, 'pct': None,
+                  'label': tips['cover_alone'] if no else '%s (%s)' % (W_[way]['button'].format(name=h['name']), tips[way]['tip'].format(name=h['name']).rstrip('.'))})
+    return o
+
+
+def stand(c, way, out):
+    """The answer holds to the end of the fight (Gandor). Returns (what comes after it, 'won' or 'lost')."""
+    from . import act2
+    x, who = c.pop('great'), worst(c)['name']
+    W_ = act2.T('ByHand', 'fight', x['where'])
+    out.append(W_[way]['said'].format(name=who))
+    f = rules.Fight(c['crew'], x['foes'], dice=c['dice'])
+    f.rnd, f.downs, f.stand, f.covered = x['rnd'], x['downs'], way, who
+    while not f.over:
+        _tell(f, f.rnd, act2.T('ByHand', 'fight', 'karnak'), out)
+    return x['then'], _end(c, f, x, out)
+
+
+def _end(c, f, x, out):
+    rules.after_fight(c['crew'])
+    out.append('THE FIGHT: %s (rank %s). %s in %d round%s%s.' % (x['title'], ', '.join(str(r) for r in x['ranks']), 'WON' if f.over == 'won' else 'LOST',
+                                                               f.rnd, '' if f.rnd == 1 else 's', (', %d of you went down' % f.downs) if f.downs else ', nobody went down'))
+    return f.over
+
+
 def cool(c, f, out):
     """A faction's anger cools one step, and no further than Neutral."""
     if f and c['standing'].get(f, 0) < 0:
@@ -205,7 +282,7 @@ def act(c, cmd, out):
     way = cmd.split()[1]
     ranks, meet = list(x['ranks']), way == 'fight'
     if way in WAYS:
-        band, _, _, _ = rounds.roll(c['dice'], rounds.entries(c['crew'], WAYS[way][1]), dc(c), out)
+        band, _, _, _ = rounds.roll(c['dice'], rounds.entries(c['crew'], WAYS[way][1]), dc(c), out, why='if it goes wrong: a fight')
         out.append(said(x, band.capitalize()))
         if band != 'FULL':
             meet = True

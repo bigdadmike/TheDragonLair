@@ -27,7 +27,10 @@ class Hand:
     (YourRoll), the player rolls, and it is played again from its start with one die more. said: the rolls so far, for the screen."""
     def __init__(self, typed=()):
         self.typed, self.i, self.said = list(typed), 0, []
+        self.round = None                                           # (how many of this check round's dice have fallen, how many it has)
     def take(self, **ask):
+        n = self.round
+        if n and n[0] < n[1]: ask["die"], ask["dice"] = n[0] + 1, n[1]; self.round = (n[0] + 1, n[1])
         if self.i >= len(self.typed): raise YourRoll(**ask)
         self.i += 1
         return self.typed[self.i - 1]
@@ -64,6 +67,9 @@ class Dice:
         kept = max(rolls) if adv else min(rolls)
         self.log.append((what, rolls, kept))
         return kept, rolls
+    def round_of(self, n):
+        """A check round of n dice begins: the screen can say which of them this is."""
+        if self.hand is not None: self.hand.round = (0, n) if n > 1 else None
     def say(self, line):
         """A roll the player should see before the next one is asked for."""
         if self.hand is not None: self.hand.said.append(line)
@@ -84,10 +90,10 @@ def round_dc(base, level=3, difficulty="thick"):
     return base + (0 if level <= 4 else 1 if level <= 8 else 2) + DIFFICULTY[difficulty]["dc"]
 
 # ---------------------------------------------------------------------------- checks
-def check(dice, bonus, dc, adv=False, dis=False, who="", skill="", secret=False):
-    """One check. secret: the game rolls it even when the player rolls their own. A natural 1 is a complication even on a success (it is NOT an automatic miss: Chapter 10)."""
+def check(dice, bonus, dc, adv=False, dis=False, who="", skill="", secret=False, why=""):
+    """One check. why: what hangs on it, for the player who rolls it. secret: the game rolls it even when the player rolls their own. A natural 1 is a complication even on a success (it is NOT an automatic miss: Chapter 10)."""
     own = getattr(dice, "hand", None) is not None and not secret
-    kept, rolls = dice.mine(adv, dis, what="%s %s" % (who, skill), who=who, skill=skill, bonus=bonus, dc=dc) if own else dice.d20(adv, dis, what="%s %s" % (who, skill))
+    kept, rolls = dice.mine(adv, dis, what="%s %s" % (who, skill), who=who, skill=skill, bonus=bonus, dc=dc, why=why) if own else dice.d20(adv, dis, what="%s %s" % (who, skill))
     total = kept + bonus
     ok = total >= dc
     if own: dice.say("%s, %s: %s %+d = %d vs DC %d. %s" % (who, skill, " and ".join(str(x) for x in rolls), bonus, total, dc, "SUCCESS" if ok else "FAILED"))
@@ -113,6 +119,7 @@ def outcome_of(successes, n):
 
 def check_round(dice, checks, dc):
     """checks: list of (who, skill, bonus) or (who, skill, bonus, adv). One check each; a natural 20 counts two."""
+    dice.round_of(sum(2 if len(c) > 3 and c[3] else 1 for c in checks))
     res = [check(dice, c[2], dc, adv=(len(c) > 3 and c[3]), who=c[0], skill=c[1]) for c in checks]
     s = sum(x["successes"] for x in res)
     o = outcome_of(s, len(res))
@@ -400,6 +407,15 @@ class Fight:
         self.crew, self.foes, self.hazard = crew, [dict(f) for f in foes], hazard
         self.difficulty = difficulty
         self.dice = dice or Dice(); self.rnd = 0; self.downs = 0; self.log = []; self.over = None
+        self.stand, self.covered = None, None                          # 0.8.1 (Gandor 12-22 12:56): what the crew chose in the middle of a great fight
+    def edge(self):
+        """Press them: everybody hits at +2, and so do they."""
+        return 2 if self.stand == "press" else 0
+    def _behind(self):
+        """The hero who is covered: does not strike and cannot be hit, while somebody else is up to do it."""
+        if self.stand != "cover": return None
+        p = next((x for x in self.crew if x["name"] == self.covered), None)
+        return p if p and p["hp"] > 0 and any(x["hp"] > 0 for x in self.crew if x is not p) else None
     def _crew_turn(self, p):
         if p.get("level", 3) >= 6: return self._crew_turn_sheet(p)     # Gandor 15:34: from level 6 the fight reads the sheet row
         D, foes = self.dice, self.foes                                 # levels 3 to 5: exactly as shipped, draw for draw
@@ -449,11 +465,11 @@ class Fight:
         def strike(bonus, dice, plus, adv=False, word="hits", extra=None):
             t = weakest()
             if not t: return
-            h, c = _atk(D, bonus, t["ac"], adv=adv and t["construct"])
+            h, c = _atk(D, bonus + self.edge(), t["ac"], adv=adv and t["construct"])
             if h:
                 dm = _dd(D, dice[0] * (2 if c else 1), dice[1]) + plus
                 if extra: dm += extra(t, c, dm)
-                t["hp"] -= dm; self.log.append("%s %s %s for %d" % (p["name"], word, t["n"], dm))
+                t["hp"] -= dm; self.log.append("%s%s %s for %d" % (p["name"], word if word.startswith("'") else " " + word, t["n"], dm))
         if not weakest(): return
         key, n = p["key"], a.get("attacks", 1)
         if key == "marcus":
@@ -486,14 +502,17 @@ class Fight:
         """One round. Returns None while the fight goes on, else 'won' or 'lost' (all four down)."""
         if self.over: return self.over
         D = self.dice; self.rnd += 1
+        behind = self._behind()
         for p in self.crew:
-            if p["hp"] > 0: self._crew_turn(p)
+            if p["hp"] > 0 and p is not behind: self._crew_turn(p)
         if all(f["hp"] <= 0 for f in self.foes): self.over = "won"; return self.over
-        for f in self.foes:
-            if f["hp"] <= 0: continue
-            up = [p for p in self.crew if p["hp"] > 0]
+        reach = [f for f in self.foes if f["hp"] > 0]
+        if self.stand == "hold": reach = reach[:1]                     # one door, and one of them in it: the first that still stands
+        for f in reach:
+            behind = self._behind()
+            up = [p for p in self.crew if p["hp"] > 0 and p is not behind]
             if not up: self.over = "lost"; return self.over
-            p = D.choice(up); h, c = _atk(D, f["atk"], p["ac"])
+            p = D.choice(up); h, c = _atk(D, f["atk"] + self.edge(), p["ac"])
             if h:
                 dm = round(D.uniform(.5, 1.5) * f["dmg"]) * (2 if c else 1)
                 p["hp"] -= dm; self.log.append("%s hits %s for %d" % (f["n"], p["name"], dm))
@@ -507,6 +526,12 @@ class Fight:
                 p["hp"] -= dm; self.log.append("the hazard: %s takes %d" % (p["name"], dm))
                 if p["hp"] <= 0: p["hp"] = 0; self.downs += 1; self.log.append("%s is down" % p["name"])
         if not any(p["hp"] > 0 for p in self.crew): self.over = "lost"; return self.over
+        behind = self._behind()
+        if behind:                                                     # a hit die a round comes back, until they stand at 60 % again
+            if behind["hd"] > 0:
+                behind["hd"] -= 1; n = min(behind["hdie"], behind["hp_max"] - behind["hp"]); behind["hp"] += n
+                self.log.append("%s gets %d back (a hit die)" % (behind["name"], n))
+            if behind["hp"] >= .6 * behind["hp_max"] or behind["hd"] <= 0: self.stand = None; self.log.append("COVER DONE")
         if self.rnd >= 30: self.over = "won"     # the sims stop at 30 rounds and count it as not lost
         return self.over
     def run(self):

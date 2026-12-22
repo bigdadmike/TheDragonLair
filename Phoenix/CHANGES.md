@@ -1,3 +1,30 @@
+# Children of the Rift 0.8.1: what you did is what you find
+
+On top of 0.8.0, second copy (GEM-709). Your saves open. December 22, 2026.
+
+- **The net on Master is properly hard.** A dive never knew which table it was at: a story table and a Master table both met the middle one's sentries. Now it does. On Master the net's own checks (find, break, the gate, the save, cutting a virus out) are two harder as well, like everything else there. A story table meets gentler sentries, and the middle one has not changed. (Gandor)
+- **A side quest knows what a mission did to its place.** If Number Seven was put down, its bay is empty and nobody asks you to help it. If Brannock's ward is set, the Dust Gate does not blink any more, and there is nothing left to close. When the lower stair is clear, the diggers' water is still not back. (Shakespeare)
+- "The tide has gone out of the Karnak field", with a small "the", and the same wherever a place is named in the middle of a line. (NetRunner)
+
+**From playing Act 2 by hand** (Oracle, Dexter, Gandor; words by Shakespeare)
+- **Your own dice.** You read the scene first, and then the box asks for the die. It says what is at stake and which die it is, "Die 2 of 4". After the last one, numbers do nothing until you press Space, so one die too many chooses nothing.
+- **The two great fights ask you something.** At the foot of the Karnak stair, and at the skyrail if you steal the means, you see two rounds, and then you choose once: press them, hold the doorway, or cover the one who is hurt worst.
+- **The Karnak stair can be walked with Help**, like every other check round. So can Brannock's.
+- When the stair asks what it costs you, the buttons show everybody's hit dice and Strain.
+- **The Means:** you read what it would take, and then you choose, or say "Not today." Owing Ramses has a line of its own.
+- Three pages about Karnak stay shut until you have been to the bottom of the stair. Then you open one each morning.
+- A question you have asked stays where it was, in grey, so the numbers beside the others do not move.
+- A scene that waits for your answer keeps its own picture and its own name.
+- The night after a story day is still free, and the free night no longer waits for a second one. After the ride to New Jerusalem you slept a night too many for nothing.
+- If you stay past day 16, the city says something else once a clock has run out, and stops when all three have.
+- When two missions are offered side by side, you can read their names. The green tide comes in once in a line, not twice. When several of you are shaken at Karnak, it is one sentence.
+- **76 pictures are new**: Act 1 from the first need to the roof, the side stories, Act 2, and every street of both cities by day and by night. The whole game is in one hand now. (Dexter)
+
+Not in it: Act 3 and the finales.
+
+
+---
+
 # Children of the Rift 0.8.0: Act 2, New Jerusalem
 
 On top of 0.7.6 (GEM-704). Your saves open, and a city past the end of Act 1 walks straight into Act 2. December 22, 2026.
