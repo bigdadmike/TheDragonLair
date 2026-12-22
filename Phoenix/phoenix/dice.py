@@ -8,6 +8,16 @@ def seed(n):
     _R.seed(n)
 
 
+def state():
+    """Where the dice stand, as plain data for a save (GEM-532): the same roll waits after a load."""
+    v, words, g = _R.getstate()
+    return [v, list(words), g]
+
+
+def set_state(s):
+    _R.setstate((s[0], tuple(s[1]), s[2]))
+
+
 def d(sides):
     return _R.randint(1, sides)
 

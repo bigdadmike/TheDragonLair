@@ -1,13 +1,14 @@
 """Children of the Rift: Elysium Drift and the dive, in a window (NetRunner 12-14, RIFT-00). A FIRST SCREEN: it draws what
 phoenix/city.py and phoenix/metasphere.py say and listens; no rule lives here. It is not the campaign (view/play.py is).
 
-Run:  python view/city.py [--seed 7]      click a choice or press its key (1-9, 0, then a-z); Esc quits
+Run:  python view/city.py [--seed 7] [--load]   click a choice or press its key (1-9, 0, then a-z), or Up, Down and Enter
+                                          Page Up or the wheel reads back; it saves itself after every move; F5, F9, Esc (door.py)
       python view/city.py --shots DIR     (no window: plays a few days by itself and saves a picture of each kind of screen)
 A dive job from the wall opens the dive here; what the dive comes to is what the job comes to.
 Dexter's plates are used when they are in art/ (look_<name>.png); until a district has its own, it borrows the nearest look.
 Dexter 12-14 (RIFT-12): a district's own day or night card (art/look_d_<district>_<day|night>.png) is its plate when it is there;
 Tab swaps the words for the city's map (view/citymap.py); a click on a district you can walk to walks there.
-NOT here yet: saving, the crew's sheets, buying, a hunt or street trouble as a fight (the engine raises them; this prints them).
+NOT here yet: saving inside a dive, the crew's sheets, buying, a hunt or street trouble as a fight (the engine raises them; this prints them).
 """
 import os
 import re
@@ -21,10 +22,11 @@ if '--shots' in sys.argv:
 
 import pygame  # noqa: E402
 
-from phoenix import city, metasphere, needs, rules  # noqa: E402
+from phoenix import city, metasphere, needs, rules, saves  # noqa: E402
 sys.path.insert(0, HERE)
 import divemap  # noqa: E402  Dexter's node map of the dive
 import citymap  # noqa: E402  Dexter's map of the city (RIFT-09): Tab shows it
+import door  # noqa: E402  GEM-532: the first screen, the saves and the way out
 
 W, H = 1024, 720
 SIDE = 250
@@ -84,7 +86,19 @@ def story_sections(lines, first):
 SAVE = os.path.join(HERE, '..', 'saves', 'city.json')     # RIFT-23: F5 saves the city, F9 loads it
 
 
+def warn_first(label):
+    """GEM-531: what cannot be undone is said first, so it is read before the press however long the choice is."""
+    if 'ACT ENDS TONIGHT' in label:
+        label = 'THE ACT ENDS TONIGHT. ' + label.replace(', and the ACT ENDS TONIGHT', '').replace('; the ACT ENDS TONIGHT', '')
+    return label
+
+
 class View(object):
+    kind = 'city'
+    NOT_YET = 'Come out of the dive first: the city saves, the net does not.'
+    LEAVE = 'Your game is kept as it stands. Go on opens it here again.'
+    LEAVE_NOW = 'Come out of the dive first if you want to keep it. The city is kept as it was before you went under, and the dive starts over.'
+
     def __init__(self, screen, seed=7, c=None):
         self.screen = screen
         self.font, self.small, self.big = pygame.font.Font(None, 25), pygame.font.Font(None, 21), pygame.font.Font(None, 38)
@@ -95,6 +109,12 @@ class View(object):
         self.hits, self.t = [], 0.0        # the dive map's nodes, for a click; seconds, for its flow
         self.map_on, self.map_hits = False, []   # Dexter RIFT-12: the city's map in place of the words (Tab)
         self.pages, self.page_at = [], 0         # Dexter RIFT-21: a story day's pages, and the one being read
+        self.part_read = None                    # the story part the pages are of (kept with the game)
+        self.keep, self.ask, self.note = None, None, None      # GEM-532: door.Keeper, a question, a word
+        self.at = None                     # GEM-531: the choice under the arrow keys or the pointer, by its place in options()
+        self.pointer = None                # where the pointer was: it chooses only once it moves
+        self.big_map, self.cut_off, self.tall_rows, self.tall_fit = False, False, [], 10
+        self.back_up = None                # reading back: the first line on the tall page, or None
 
     # -------------------------------------------------------------- what can be done, and doing it
     def options(self):
@@ -105,6 +125,56 @@ class View(object):
     def do(self, cmd):
         if cmd is None:
             return
+        if cmd == 'log:up':
+            return self.read_back(-1)
+        self.at, self.back_up = None, None
+        self.really(cmd)
+        if self.keep and not self.d:                                   # after every move; not under the net (the dive is one sitting)
+            self.keep.moved(self)
+
+    # -------------------------------------------------------------- GEM-532: what the keeper asks of this window
+    def now(self):
+        if self.d:
+            return None                                                # the city as it was before the dive stays on the shelf
+        return saves.city_state(self.c, self.said, (self.part_read, self.page_at) if self.pages else None), saves.city_place(self.c)
+
+    def back(self, c, state):
+        self.c, self.d, self.pages, self.page_at = c, None, [], 0
+        self.said = list(state.get('Said') or []) or list(c['log'][-3:])
+        self.at, self.back_up, self.map_on = None, None, False
+        if state.get('Page'):                                          # in the middle of a story day: at the same page
+            self.part_read = state['Page'][0]
+            self.pages = self.paginate(story_sections(self.said, self.part_read))
+            self.page_at = min(int(state['Page'][1]), len(self.pages) - 1)
+
+    def tell(self, words):
+        door.note(self, words)
+
+    def shut(self):
+        """Esc closes what is open over the city first."""
+        if self.pages:
+            self.pages, self.page_at = [], 0
+            if self.keep:
+                self.keep.moved(self)
+        elif self.back_up is not None:
+            self.back_up = None
+        elif self.map_on:
+            self.map_on = False
+        else:
+            return False
+        return True
+
+    def read_back(self, n):
+        """GEM-531: the words of the day on a tall page of their own, from the first line. n: pages on (1) or back (-1)."""
+        if self.back_up is None:
+            if n < 0 and self.cut_off:
+                self.back_up = 0
+            return
+        self.back_up = max(0, self.back_up + n * (self.tall_fit - 2))
+        if n > 0 and self.back_up >= len(self.tall_rows):
+            self.back_up = None
+
+    def really(self, cmd):
         if self.d:
             self.said = metasphere.act(self.d, cmd)
             if self.d['over']:
@@ -131,7 +201,8 @@ class View(object):
             return
         self.said = city.act(self.c, cmd)
         if cmd.startswith(('need ', 'mission ')) and self.said:       # Dexter RIFT-21: the day is read as pages (missions too, NetRunner 19:12)
-            self.pages = self.paginate(story_sections(self.said, cmd.split()[1]))
+            self.part_read = cmd.split()[1]
+            self.pages = self.paginate(story_sections(self.said, self.part_read))
             self.page_at = 0
 
     def paginate(self, sections):
@@ -177,22 +248,17 @@ class View(object):
         self.page_at += 1
         if self.page_at >= len(self.pages):
             self.pages, self.page_at = [], 0
+        if self.keep:
+            self.keep.moved(self)
 
     def key(self, ev):
         k5 = getattr(ev, 'key', None)
-        if k5 == pygame.K_F5:                                          # RIFT-23: save the city (not under the net: the dive is one sitting)
-            if self.d:
-                self.said = ['Come out of the dive first: the city saves, the net does not.']
-            else:
-                city.save_city(self.c, SAVE)
-                self.said = ['Saved. Day %d, %d credits.' % (self.c['day'], self.c['credits'])]
-            return
-        if k5 == pygame.K_F9:
-            if os.path.exists(SAVE):
-                self.c, self.d, self.pages = city.load_city(SAVE), None, []
-                self.said = ['Loaded. Day %d.' % self.c['day']] + list(self.c['log'][-3:])
-            else:
-                self.said = ['No city save yet (F5 saves).']
+        if self.back_up is not None and not self.pages:    # the tall page: Page Up and Down turn it, anything else puts it away
+            if k5 in (pygame.K_PAGEUP, pygame.K_UP):
+                return self.read_back(-1)
+            if k5 in (pygame.K_PAGEDOWN, pygame.K_DOWN, pygame.K_SPACE):
+                return self.read_back(1)
+            self.back_up = None
             return
         if self.pages:                     # Dexter RIFT-21: Space, Enter, PgDn or any key reads on; PgUp goes back; Esc closes the day
             k = getattr(ev, 'key', None)
@@ -204,7 +270,21 @@ class View(object):
                 self.read_on()
             return
         if getattr(ev, 'key', None) == pygame.K_TAB:   # Dexter RIFT-12: the city's map, up and away
-            self.map_on = not self.map_on
+            self.map_on, self.at = not self.map_on, None
+            return
+        if k5 == pygame.K_PAGEUP:                          # GEM-531: the words that did not fit
+            return self.read_back(-1)
+        if k5 in (pygame.K_UP, pygame.K_DOWN, pygame.K_RETURN, pygame.K_KP_ENTER) and not self.big_map:
+            o = self.options()                             # GEM-531: Up and Down go from choice to choice, and each is shown whole
+            live = [i for i, x in enumerate(o) if x['cmd'] is not None]
+            if not live:
+                return
+            if k5 in (pygame.K_RETURN, pygame.K_KP_ENTER):
+                return self.do(o[self.at]['cmd']) if self.at in live else None
+            step = 1 if k5 == pygame.K_DOWN else -1
+            self.at = live[(live.index(self.at) + step) % len(live)] if self.at in live else live[0 if step == 1 else -1]
+            return
+        if self.big_map:                                   # the map has the whole of the lower screen: no choice is on it
             return
         ch = ev.unicode.lower() if ev.unicode else ''
         o = self.options()
@@ -227,6 +307,8 @@ class View(object):
     def click(self, pos):
         if self.pages:                     # Dexter RIFT-21: a click reads on
             return self.read_on()
+        if self.back_up is not None:
+            return self.read_back(1)
         for rect, cmd in self.buttons:
             if rect.collidepoint(pos):
                 return self.do(cmd)
@@ -245,7 +327,7 @@ class View(object):
             tail = '   [%d%% Full, %d%% Half, %d%% Fewer]' % (x['odds']['Full'], x['odds']['Half'], x['odds']['Fewer'])
         elif x.get('pct') is not None:
             tail = '   [%d%%]' % x['pct']
-        raw_head = x['label'].strip().replace('STORY (it takes the day): ', 'STORY: ').replace(' (it takes the day)', '')
+        raw_head = warn_first(x['label'].strip()).replace('STORY (it takes the day): ', 'STORY: ').replace(' (it takes the day)', '')
         if self.small.size(raw_head + tail)[0] <= max_w:
             return raw_head + tail
         m_dc = re.search(r'\((?:[^()]*\bDC \d+[^()]*)\)', raw_head)
@@ -262,6 +344,15 @@ class View(object):
         while head and self.small.size(head.rstrip(' ,.;:') + ' ...' + tail)[0] > max_w:
             head = head[:-1]
         return head.rstrip(' ,.;:') + ' ...' + tail
+
+    def whole(self, x):
+        """A choice with none of its words cut, and its odds."""
+        tail = ''
+        if x.get('odds'):
+            tail = '   [%d%% Full, %d%% Half, %d%% Fewer]' % (x['odds']['Full'], x['odds']['Half'], x['odds']['Fewer'])
+        elif x.get('pct') is not None:
+            tail = '   [%d%%]' % x['pct']
+        return warn_first(x['label'].strip()) + tail
 
     def wrap(self, text, font, width):
         out, line = [], ''
@@ -336,9 +427,16 @@ class View(object):
         self.buttons = []
 
     def draw(self):
+        self.big_map = False
         if self.pages:                     # Dexter RIFT-21: a story day being read
             self.draw_page()
-            return
+        else:
+            self.draw_city()
+        door.toast(self.screen, self, W - SIDE, 6)
+        if self.ask:
+            self.ask.draw(self.screen, over=True)
+
+    def draw_city(self):
         s, c, d = self.screen, self.c, self.d
         s.fill(BG)
         mw = W - SIDE
@@ -371,7 +469,7 @@ class View(object):
             s.blit(shade, (0, 88))
             s.blit(self.big.render(title, True, INK), (18, 94))
             s.blit(self.small.render(sub, True, AMBER), (20, 128))
-            hint = 'Tab: the words' if self.map_on else 'Tab: the map, large'
+            hint = ('F5 save   F9 go back   Esc leave   ' if self.keep else '') + ('Tab: the words' if self.map_on else 'Tab: the map')
             s.blit(self.small.render(hint, True, DIM), (mw - 16 - self.small.size(hint)[0], 128))
         if not d and city.night(c) and not look.startswith('d_'):     # a night card is already night
             dark = pygame.Surface((mw, 88), pygame.SRCALPHA)
@@ -394,7 +492,7 @@ class View(object):
                 i += x['cmd'] not in FIXED
         lines = []
         for key, x in rows:
-            label = x['label'].strip()
+            label = warn_first(x['label'].strip())
             if x.get('odds'):
                 label += '   [%d%% Full, %d%% Half, %d%% Fewer]' % (x['odds']['Full'], x['odds']['Half'], x['odds']['Fewer'])
             elif x.get('pct') is not None:
@@ -403,6 +501,7 @@ class View(object):
             lines.append((key, x, wr))
         lh = self.small.get_height() + 2
         need = sum(len(wr) * lh + 4 for _, _, wr in lines)
+        self.shown_whole = None
         need_cut, hover_full = False, None
         most = int((H - 10 - (top + 10)) * 0.62)                 # RIFT-30 (Dexter 14:06): the choices keep to the lower part, so what just happened stays readable
         if need > most:                                          # too many: each choice on one line, cut with '...', its odds kept at the end
@@ -416,25 +515,37 @@ class View(object):
             need = sum(len(wr) * lh + 4 for _, _, wr in lines)
         y = H - 10 - need
         top_of_choices = y
+        room = top_of_choices - 14 - (top + 10)
+        tall = self.back_up is not None and not self.map_on
+        self.big_map = self.map_on and not d and room < citymap.MIN_H    # GEM-531: 26 choices left the map no room at all, and the window closed
+        if self.big_map or tall:
+            lines, top_of_choices = [], H - 4
+            room = top_of_choices - 14 - (top + 10)
+            y = H
         mouse = pygame.mouse.get_pos()
-        for key, x, wr in lines:
+        moved, self.pointer = self.pointer is not None and mouse != self.pointer, mouse
+        for i, (key, x, wr) in enumerate(lines):
             hgt = len(wr) * lh + 4
             rect = pygame.Rect(10, y, mw - 20, hgt)
             live = x['cmd'] is not None
-            if live and rect.collidepoint(mouse):
-                pygame.draw.rect(s, (24, 24, 40), rect)
-                if wr and wr[-1].find(' ...') >= 0 and len(wr) == 1 and need_cut:
-                    hover_full = x['label'].strip()                  # RIFT-27: a cut choice shows whole above while the mouse is on it
+            if moved and rect.collidepoint(mouse):
+                self.at = i
+            if i == self.at:
+                pygame.draw.rect(s, (40, 30, 62), rect)
+                if need_cut and wr[0] != self.whole(x):
+                    hover_full = self.shown_whole = self.whole(x)                       # RIFT-27: a cut choice shows whole above while it is the one chosen
             sub_choice = x['label'].startswith('  ')
             s.blit(self.small.render(key + '.', True, AMBER if live else DIM), (16 + (14 if sub_choice else 0), y + 2))
-            for i, ln in enumerate(wr):
-                s.blit(self.small.render(ln, True, (GREEN if 'Breach Point' in x['label'] else INK) if live else DIM), (44 + (14 if sub_choice else 0), y + 2 + i * lh))
+            for k, ln in enumerate(wr):
+                col = (RED if ln.startswith('THE ACT ENDS') else GREEN if 'Breach Point' in x['label'] else INK) if live else DIM
+                s.blit(self.small.render(ln, True, col), (44 + (14 if sub_choice else 0), y + 2 + k * lh))
             if live:
                 self.buttons.append((rect, x['cmd']))
             y += hgt
+        if moved and self.at is not None and not (lines and pygame.Rect(10, top_of_choices, mw - 20, H).collidepoint(mouse)):
+            self.at = None                                           # the pointer has left the choices
         pygame.draw.line(s, RULE, (10, top_of_choices - 6), (mw - 10, top_of_choices - 6))
         # what just happened: the newest lines that fit between the plate and the choices
-        room = top_of_choices - 14 - (top + 10)
         fh = self.font.get_height() + 3
         out = []
         for raw in self.said:
@@ -443,21 +554,39 @@ class View(object):
             col = self.ink(raw)
             for ln in (self.wrap(raw, self.font, mw - 40) if raw else ['']):
                 out.append((ln, col))
-        if hover_full:                     # RIFT-27: the whole of the choice under the mouse, in place of the day's lines
-            out = [(ln, AMBER) for ln in self.wrap(hover_full, self.font, mw - 40)]
         self.map_hits = []
         if self.map_on and not d:          # Dexter RIFT-12: the map in place of the words
             self.map_hits = citymap.draw(s, (10, top + 8, mw - 20, room - 4), c, self.t, self.font, self.small)
             out = []
         fit = max(0, room // fh)
-        if len(out) > fit:                 # RIFT-30 (Dexter 14:06): out[-0:] is the WHOLE list, so a full choice list drew every line over it
-            out = ([('...', DIM)] + out[-(fit - 1):]) if fit > 1 else out[-fit:] if fit else []
+        self.cut_off = False
+        if tall:                           # GEM-531: the whole of the day's words, from the first line, on a page as tall as the window
+            self.tall_rows, self.tall_fit = out, fit - 1
+            self.back_up = min(self.back_up, max(0, len(out) - self.tall_fit))
+            more = len(out) - self.back_up - self.tall_fit
+            out = out[self.back_up:self.back_up + self.tall_fit]
+            hint = 'Page Down: read on (%d more line%s)' % (more, '' if more == 1 else 's') if more > 0 else 'Space: back to the choices'
+            s.blit(self.small.render(hint, True, AMBER), (mw - 20 - self.small.size(hint)[0], H - 24))
+        elif len(out) > fit:               # RIFT-30 (Dexter 14:06): out[-0:] is the WHOLE list, so a full choice list drew every line over it
+            self.cut_off = True
+            self.tall_rows, self.tall_fit = out, max(4, (H - 28 - (top + 10)) // fh - 1)
+            above = len(out) - max(0, fit - 1)
+            out = ([('... %d lines above: Page Up, the wheel, or press here' % above, AMBER)] + (out[-(fit - 1):] if fit > 1 else [])) if fit else []
+            if fit:
+                self.buttons.append((pygame.Rect(16, top + 8, mw - 40, fh), 'log:up'))
         yy = top + 10
         for ln, col in out:
             s.blit(self.font.render(ln, True, col), (20, yy))
             yy += fh
-        if not d and not self.map_on and top_of_choices - 14 - (yy + 10) >= 250:     # Dexter RIFT-12 play note: few words leave the
+        if not d and not tall and not self.map_on and top_of_choices - 14 - (yy + 10) >= 250:     # Dexter RIFT-12 play note: few words leave the
             self.map_hits = citymap.draw(s, (10, yy + 10, mw - 20, top_of_choices - 14 - (yy + 10)), c, self.t, self.font, self.small)   # middle empty: the map fills it
+        if hover_full:                     # RIFT-27, GEM-531: the whole of the choice under the pointer or the arrow keys, just above the
+            full = self.wrap(hover_full, self.font, mw - 60)                            # choices, however little room the words have
+            box = pygame.Rect(10, top_of_choices - 12 - len(full) * fh - 10, mw - 20, len(full) * fh + 10)
+            pygame.draw.rect(s, (24, 18, 34), box, border_radius=6)
+            pygame.draw.rect(s, AMBER, box, 1, border_radius=6)
+            for i, ln in enumerate(full):
+                s.blit(self.font.render(ln, True, INK), (box.x + 10, box.y + 6 + i * fh))
         # the side
         pygame.draw.rect(s, PANEL, (mw, 0, SIDE, H))
         pygame.draw.line(s, RULE, (mw, 0), (mw, H))
@@ -516,37 +645,48 @@ class View(object):
             if unused_things:
                 bits.append('Things: %d' % unused_things)
             s.blit(self.small.render('   '.join(bits), True, DIM), (x0, y))
+            y += 20
+        if need_cut and lines and y <= H - 70:                       # GEM-531: how to read a choice that is cut, with or without a mouse
+            s.blit(self.small.render('Up, Down: a choice, whole', True, DIM), (x0, H - 48))
+            s.blit(self.small.render('Enter: take it', True, DIM), (x0, H - 28))
 
 
-def main(seed, load=False):
-    pygame.init()
+def main(seed=None, load=False):
+    door.run('city', seed=seed, load=load)
+
+
+def loop(screen, v, keep):
+    """The city's window, until the player leaves. Returns where to: 'quit', 'front' or 'open:<save>' (view/door.py)."""
     pygame.display.set_caption('Children of the Rift: Elysium Drift')
-    screen = pygame.display.set_mode((W, H))
-    v = View(screen, seed, c=city.load_city(SAVE) if load and os.path.exists(SAVE) else None)
-    loop(screen, v)
-
-
-def loop(screen, v):
-    """The city's window loop (RIFT-23: the prelude's window hands its screen and crew to this)."""
-    pygame.display.set_caption('Children of the Rift: Elysium Drift')
+    v.keep = keep
+    if keep.fresh:                                                     # a new city is kept from its first morning
+        keep.moved(v)
     clock = pygame.time.Clock()
-    run = True
-    while run:
+    while True:
         for ev in pygame.event.get():
-            if ev.type == pygame.QUIT or (ev.type == pygame.KEYDOWN and ev.key == pygame.K_ESCAPE):
-                run = False
-            elif ev.type == pygame.KEYDOWN:
-                v.key(ev)
-            elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
-                v.click(ev.pos)
-            elif ev.type == pygame.MOUSEWHEEL and v.pages:              # Dexter RIFT-21: the wheel turns the story's pages
-                v.page_at = max(0, v.page_at - 1) if ev.y > 0 else v.page_at
-                if ev.y < 0: v.read_on()
+            left = door.event(v, ev)
+            if left is None:
+                handle(v, ev)
+            elif not left:
+                return keep.leave
         v.t += clock.get_time() / 1000.0
         v.draw()
         pygame.display.flip()
         clock.tick(30)
-    pygame.quit()
+
+
+def handle(v, ev):
+    if ev.type == pygame.KEYDOWN:
+        v.key(ev)
+    elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
+        v.click(ev.pos)
+    elif ev.type == pygame.MOUSEWHEEL and v.pages:                     # Dexter RIFT-21: the wheel turns the story's pages
+        if ev.y > 0:
+            v.page_at = max(0, v.page_at - 1)
+        elif ev.y < 0:
+            v.read_on()
+    elif ev.type == pygame.MOUSEWHEEL:                                 # GEM-531: and the day's words
+        v.read_back(-1 if ev.y > 0 else 1)
 
 
 def shots(folder, seed=7):
@@ -618,8 +758,8 @@ def shots(folder, seed=7):
 
 
 if __name__ == '__main__':
-    seed = int(sys.argv[sys.argv.index('--seed') + 1]) if '--seed' in sys.argv else 7
+    seed = int(sys.argv[sys.argv.index('--seed') + 1]) if '--seed' in sys.argv else None      # GEM-532: a new city is a new one
     if '--shots' in sys.argv:
-        print('shots:', shots(sys.argv[sys.argv.index('--shots') + 1], seed))
+        print('shots:', shots(sys.argv[sys.argv.index('--shots') + 1], 7 if seed is None else seed))
     else:
         main(seed, load='--load' in sys.argv)

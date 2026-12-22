@@ -21,7 +21,25 @@ WAY_KEYS = {'force': 'force', 'shoot or dodge': 'shoot', 'jam': 'jam', 'stare do
 WAY_COL = {'force': (255, 120, 80), 'shoot': (255, 208, 96), 'jam': (90, 220, 255), 'stare': (200, 140, 255),
            'think': (120, 230, 170), 'talk': (255, 150, 200)}
 GREEN, RED, DIMC = (90, 220, 150), (255, 80, 120), (70, 74, 100)
-FOE_LOOK = {'Build': 'broad', 'Skin': 'tan', 'Hair': 'black', 'HairCut': 'short', 'Armor': 'armour vest', 'Color': 'red', 'Cloak': 'none', 'Hand': 'baton'}
+
+
+def _who(build, skin, hair, cut, wear, colour, hand, wrap='none'):
+    return {'Build': build, 'Skin': skin, 'Hair': hair, 'HairCut': cut, 'Armor': wear, 'Color': colour, 'Cloak': wrap, 'Weapon': hand}
+
+
+# Who comes at you (0.1.11). The words name them, so the mat shows them: altered/trouble.who gives the key. Until now every foe was the same
+# man in a suit with nothing in his hand: the look asked for 'Hand' and 'broad', and figures knows 'Weapon' and 'sturdy'.
+FOES = {'heavies': [_who('sturdy', 'tan', 'black', 'short', 'armour vest', 'red', 'baton'), _who('sturdy', 'brown', 'none', 'short', 'armour vest', 'red', 'baton'),
+                    _who('sturdy', 'fair', 'brown', 'short', 'armour vest', 'red', 'long gun')],
+        'pipes': [_who('sturdy', 'tan', 'white', 'short', 'street clothes', 'olive', 'pipe'), _who('sturdy', 'brown', 'none', 'short', 'jacket', 'red', 'pipe'),
+                  _who('slim', 'fair', 'black', 'hood up', 'street clothes', 'blue', 'pipe')],
+        'crew': [_who('slim', 'brown', 'black', 'hood up', 'street clothes', 'grey', 'blade'), _who('sturdy', 'tan', 'none', 'short', 'jacket', 'orange', 'pipe'),
+                 _who('slim', 'olive', 'black', 'long', 'jacket', 'purple', 'blade')],
+        'armour': [_who('sturdy', 'tan', 'none', 'short', 'plating', 'grey', 'long gun'), _who('sturdy', 'dark', 'black', 'short', 'plating', 'grey', 'baton')],
+        'shields': [_who('sturdy', 'tan', 'black', 'short', 'plating', 'black', 'none')],
+        'rival': [_who('slim', 'olive', 'white', 'tied back', 'long coat', 'teal', 'deck')],
+        'drones': []}
+ALONE = ('rival',)                                                # one person, however much threat they are
 
 
 def way_key(name):
@@ -105,7 +123,70 @@ def _stand(s, look, x, y, zoom, flip, frame, down=False, pale=False):
     s.blit(f, (x - 8 * zoom, y - 24 * zoom))
 
 
-def draw(surface, rect, people, threat, start, dealt, font, t=0.0, picked=None):
+def _pipe(s, x, y, zoom, flip):
+    """A length of pipe, held up over the shoulder."""
+    d = -1 if flip else 1
+    a = (x + d * 5 * zoom, y - 9 * zoom)
+    b = (x + d * 9 * zoom, y - 20 * zoom)
+    pygame.draw.line(s, (24, 26, 34), a, b, 7)
+    pygame.draw.line(s, (168, 176, 190), a, b, 4)
+    pygame.draw.circle(s, (206, 212, 224), b, 4)
+
+
+def _shield(s, x, y, zoom, flip):
+    """A riot shield, waist to brow, with a slot to look through."""
+    d = -1 if flip else 1
+    box = pygame.Rect(0, 0, 9 * zoom, 17 * zoom)
+    box.center = (x + d * 4 * zoom, y - 10 * zoom)
+    glass = pygame.Surface(box.size, pygame.SRCALPHA)
+    glass.fill((120, 160, 200, 120))
+    s.blit(glass, box)
+    pygame.draw.rect(s, (176, 200, 226), box, 2)
+    pygame.draw.rect(s, (24, 28, 40), (box.x + 4, box.y + 6, box.w - 8, 6))
+    pygame.draw.rect(s, (40, 46, 62), (box.x + 3, box.centery, box.w - 6, 9))
+
+
+def _drone(s, x, y, i, t, down):
+    """A drone at roof height with its lamp on you; one that is out of it lies on the street and smokes."""
+    if down:
+        pygame.draw.ellipse(s, (8, 8, 16), (x - 24, y - 4, 48, 8))
+        pygame.draw.polygon(s, (44, 48, 62), [(x - 18, y - 4), (x - 8, y - 14), (x + 12, y - 11), (x + 18, y - 3)])
+        pygame.draw.line(s, (70, 76, 96), (x - 24, y - 12), (x - 6, y - 8), 3)
+        for k in range(3):
+            up = (t * 14 + k * 14) % 42
+            pygame.draw.circle(s, (54, 56, 74), (int(x + 4 * math.sin(t + k)), int(y - 16 - up)), 3 + int(up / 9), 1)
+        return
+    hy = y - 74 + int(5 * math.sin(t * 2.4 + i * 1.9))
+    lamp = pygame.Surface((90, 84), pygame.SRCALPHA)
+    pygame.draw.polygon(lamp, (255, 90, 110, 38), [(58, 0), (66, 0), (46, 84), (0, 84)])
+    s.blit(lamp, (x - 62, hy + 8))
+    pygame.draw.ellipse(s, (8, 8, 16), (x - 16, y - 4, 32, 7))
+    for side in (-1, 1):                                          # two arms, and the blur of a rotor over each
+        pygame.draw.line(s, (70, 76, 96), (x, hy), (x + side * 24, hy - 7), 4)
+        w = 20 + int(8 * abs(math.sin(t * 21 + i + side)))
+        pygame.draw.ellipse(s, (150, 160, 186), (x + side * 24 - w // 2, hy - 13, w, 5), 1)
+    pygame.draw.ellipse(s, (54, 60, 78), (x - 17, hy - 9, 34, 19))
+    pygame.draw.ellipse(s, (104, 112, 138), (x - 17, hy - 9, 34, 19), 2)
+    pygame.draw.circle(s, (255, 70, 96) if math.sin(t * 6 + i) > -.6 else (120, 40, 60), (x - 8, hy + 2), 4)
+
+
+def foe_figure(s, foe, i, x, y, zoom, frame, down, t):
+    """One of them, facing left."""
+    if foe == 'drones':
+        return _drone(s, x, y, i, t, down)
+    looks_ = FOES.get(foe) or FOES['heavies']
+    look = dict(looks_[i % len(looks_)])
+    pipe = look['Weapon'] == 'pipe'
+    if pipe:
+        look['Weapon'] = 'nothing'
+    _stand(s, look, x, y, zoom, True, frame, down=down)
+    if not down and pipe:
+        _pipe(s, x, y, zoom, True)
+    if not down and foe == 'shields':
+        _shield(s, x, y, zoom, True)
+
+
+def draw(surface, rect, people, threat, start, dealt, font, t=0.0, picked=None, foe='heavies'):
     rect = pygame.Rect(rect)
     clip = surface.get_clip()
     surface.set_clip(rect)
@@ -113,10 +194,13 @@ def draw(surface, rect, people, threat, start, dealt, font, t=0.0, picked=None):
     zoom = 3
     step = int(t * 2.5) % 2
     foes = spots(rect, max(start, threat), foes=True)             # the threat: one figure for each point of it
+    if foe in ALONE:                                              # but a rival is one person: the pips say how much is left of them
+        foes = [spots(rect, 2, foes=True)[1]] * len(foes)
     order = sorted(range(len(foes)), key=lambda i: foes[i][1])
-    for i in order:
+    for i in (order[:1] if foe in ALONE else order):
         x, y = foes[i]
-        _stand(surface, FOE_LOOK, x, y, zoom, True, (step + i) % 2 if i < threat else 0, down=i >= threat)
+        up = threat > 0 if foe in ALONE else i < threat
+        foe_figure(surface, foe, i, x, y, zoom, (step + i) % 2 if up else 0, not up, t)
     mine = spots(rect, len(people))
     for i in sorted(range(len(people)), key=lambda i: mine[i][1]):
         p = people[i]

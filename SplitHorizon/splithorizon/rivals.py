@@ -146,7 +146,8 @@ def settle(state, content, job, won):
         return ['SHOWDOWN WON. %s is finished: their stash, %d, is yours. Street rep +10.' % (foe['Name'], stash)]
     foe['Grudge'] = 2
     foe['Rep'] = int(foe['Rep']) + 100
-    lost = next((p for p in state['Deck']['Loaded'] if p not in ('brk-1', 'scn-1')), '')
+    from .world import STARTER_PROGRAMS
+    lost = next((p for p in state['Deck']['Loaded'] if p not in STARTER_PROGRAMS), '')
     phone.text(state, 'The Commons board', '%s beat you in their own rig. The board is laughing.' % foe['Name'])
     out = ['SHOWDOWN LOST. %s laughs at you on every board in Meridian.' % foe['Name']]
     if lost:

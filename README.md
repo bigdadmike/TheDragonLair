@@ -7,9 +7,9 @@ Michael Knight's games and game tools, made with his Claude team (Simulacrum Stu
 | `SSGMS/` | Simulacrum Studios GM Suite: offline DM and player tools (DM Shield, Map Forge, Journey Forge, Campaign Tracker, Party Tracker, Character Forge, Card Forge, Table) | Open `SSGMS/SSGMS_Start.html` in a browser, or the website's SSGMS link |
 | `Starfall/` | Starfall (v0.15.6): a trading and starship life sim | Python 3 + Tk: `Play-Starfall.cmd`, or `python -m starfall` |
 | `NinthLamp/` | The Ninth Lamp (v0.15.3): a fantasy campaign on the 5.2 rules, chapter 1 | Python 3 + pygame: `Play-NinthLamp.cmd` |
-| `AlteredHorizon/` | Altered Horizon (v0.1.10): a cyberpunk runner's nights, jobs and net runs | Python 3 + pygame: `Play-AlteredHorizon.cmd` |
-| `SplitHorizon/` | Split Horizon 2 (SH2-35, v4.0.0): the hacking game that came first | Python 3: see `SplitHorizon/README.md` |
-| `Phoenix/` | Children of the Rift (v0.7.3): a science-fantasy party RPG, the prelude and the city of Elysium Drift | Python 3 + pygame: `Play-ChildrenOfTheRift.cmd` or `Play-ElysiumDrift.cmd` |
+| `AlteredHorizon/` | Altered Horizon (v0.1.11): a cyberpunk runner's nights, jobs and net runs | Python 3 + pygame: `Play-AlteredHorizon.cmd` |
+| `SplitHorizon/` | Split Horizon 2 (SH2-36, v4.0.0): the hacking game that came first | Python 3: see `SplitHorizon/README.md` |
+| `Phoenix/` | Children of the Rift (v0.7.4): a science-fantasy party RPG, the prelude and the city of Elysium Drift | Python 3 + pygame: `Play-ChildrenOfTheRift.cmd` or `Play-ElysiumDrift.cmd` |
 | `Grindline/` | GRINDLINE (v0.7.12): a card-driven modern life sim on a 3D town board | Python 3 + Ursina: `Install-Game.cmd`, then `GRINDLINE.cmd` |
 | `Clearance/` | CLEARANCE (v0.4.3): a comedy d20 game on a framed card table | Python 3 + pygame: `Install-Game.cmd`, then `Play-Clearance.cmd` |
 | `Ashfall/` | Ashfall (v1.9.66): a post-collapse wasteland sim | Python 3 + Tk: `Play-Ashfall.cmd`. The spoken voices (Piper) are not included; the game runs without them |

@@ -499,7 +499,8 @@ def _take(game, number_text, approach=''):
     need = jobs.special_needs(state, content, job)
     if need:
         return ['! %s wants a %s on the crew for this one. Seat one (crew) and come back.' % (job['Special']['From'], need)]
-    loadout = [economy.as_run(state, content, crew.tuned_record(state, p)) for p in (find_program(content['Programs'], program_id) for program_id in state['Deck']['Loaded']) if p is not None]
+    # a copy of each record: what this run adds to a program is this run's, not the program's (GEM-551)
+    loadout = [dict(economy.as_run(state, content, crew.tuned_record(state, p))) for p in (find_program(content['Programs'], program_id) for program_id in state['Deck']['Loaded']) if p is not None]
     live = system.new_instance(job, content['Ice'])
     from . import perks
     harder = perks.value(state, 'TargetIce', str(job.get('Faction', '')), content)
@@ -554,6 +555,7 @@ def _take(game, number_text, approach=''):
     game['Run'] = run_module.new_run(live, loadout, trace_max=trace_max + int(mods['Trace']), integrity=int(state['Deck']['Integrity']) + int(mods['Integrity']),
                                      perks=perks, handshake=state['Classic'] is not True)
     game['Run']['Mods'] = mods
+    game['JobLevel'] = difficulty.level(state)             # the job pays by the level it was taken at (GEM-551)
     from . import party as party_module
     net_hand = party_module.holder(state, content, 'decker')
     if net_hand is not None and not net_hand['You'] and not net_hand.get('Freelance'):     # SH2: her skills on your deck
@@ -675,6 +677,9 @@ def _start_floor(game, job, run):
     state, content = game['State'], game['Content']
     from . import party
     gun = crew._seated(state, content, 'Gun')
+    if gun is None:                                       # your Gun walked: the wage is due as the job starts, and you did not have it
+        game['Run'], run['Status'] = run, 'jackedout'
+        return ['There is nobody left to go in first. You call it off.'] + _settle_after(game, run)
     game['Fight'] = fight_module.new_fight(state, content, job, gun, run)
     game['Run'] = None
     kind = crew.obstacle(state, content, job)
@@ -1297,6 +1302,11 @@ def _stairs_over(game, fight):
     return lines
 
 
+def on_a_job(game):
+    """True from the moment a job is taken until it is settled."""
+    return any(game.get(part) for part in ('Run', 'Fight', 'Desk', 'Ritual', 'Getaway'))
+
+
 def _command_setting(game, words):
     state = game['State']
     # a run keeps the lock it was opened with: said, so nobody thinks the setting did not take (Gandor 2026-11-30)
@@ -1312,6 +1322,8 @@ def _command_setting(game, words):
             return ['Classic mode ON: Breakers roll dice (strength and protocol set the odds). classic off brings the puzzles back.' + later]
         return ['Classic mode OFF: Breakers open the ICE\'s puzzle. classic on brings the dice back.' + later]
     from . import difficulty
+    if words[1:2] and words[1] in difficulty.ORDER and on_a_job(game):
+        return ['! The difficulty changes on the board, not in the middle of a job. This job is on %s.' % difficulty.name(state, game['Content'])]
     return difficulty.command(state, game['Content'], words[1:])
 
 

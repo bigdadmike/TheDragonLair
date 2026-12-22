@@ -1,0 +1,57 @@
+{
+ "_about": "Altered Horizon 0.1.11 (GEM-695): words for Gandor's page AH_0.1.11_a-reason-to-leave-home_GAN_v1.md. Shakespeare, 2026-12-22. British spelling.",
+ "bill_morning": {
+  "when": "the morning of each bill, once, after the bill's own line. One line for the three districts that changed.",
+  "line": [
+   "The talk on the stairs, the morning of the bill: {a} {mood_a}, {b} {mood_b}, and {c} {mood_c}.",
+   "Three things you hear before breakfast. {a} {mood_a}. {b} {mood_b}. {c} {mood_c}.",
+   "The delivery kid does the news for a biscuit: {a} {mood_a}, {b} {mood_b}, {c} {mood_c}. He has another biscuit and says it again.",
+   "Somebody has rubbed out half the board downstairs and chalked it in again. {a} {mood_a}. {b} {mood_b}. {c} {mood_c}."
+  ],
+  "mood": {
+   "curfewed": "is under curfew",
+   "festive": "has put its lanterns up",
+   "starving": "has run out of nearly everything",
+   "booming": "is booming",
+   "flooded": "is up to its shins in water",
+   "watched": "is being watched",
+   "feuding": "is fighting with itself",
+   "quiet - too quiet": "has gone quiet, and nobody likes it"
+  },
+  "older_life": "An older life starts with its next bill, with the same line."
+ },
+ "seller": {
+  "door": "Ask at the back of the board who sells programs.",
+  "door_no": "Nobody sells programs here. WHY NOT: it is too quiet a place. Try a district of danger 2 or more.",
+  "arrive": {
+   "2": "Behind the board there's a folding table, and a woman who doesn't look up from her soldering. \"Small ones,\" she says. \"They do what it says on them.\"",
+   "3": "She has two trays tonight, and a cloth over the second. \"You can look under it,\" she says. \"Don't breathe on it.\"",
+   "4": "She has three trays, and one eye on the stairs. \"Nobody calls the third one legal,\" she says. \"I don't call it anything. I just say the price.\""
+  },
+  "row": "{program}. {creds} creds. Takes {memory} of your deck's 4. {description}",
+  "buy": "Buy {program}, {creds} creds. You will have {left}.",
+  "bought": "She wipes it, wraps it and hands it over. \"No returns,\" she says. \"Not from you. From in there.\"",
+  "poor": "{program} is {creds} creds and you have {have}. WHY NOT: she has heard every other way of paying.",
+  "have_it": "You own this one already.",
+  "leave": "Leave it for tonight.",
+  "note": "No watch is spent. She buys nothing back.",
+  "own_all": "\"That's the lot,\" she says. \"Go and use them.\""
+ },
+ "load": {
+  "title": "What goes in the deck tonight?",
+  "body": "It holds 4. What you leave out stays on your shelf.",
+  "room": "{used} of 4 used.",
+  "full": "That won't fit beside the rest. WHY NOT: it takes {memory} and there is room for {free}.",
+  "no_breaker": "Nothing in there will break a Barrier. You can still go in, and you can still walk out.",
+  "go": "Jack in with these.",
+  "same": "Same as last time."
+ },
+ "run_line": {
+  "replaces": "' Your Tech against its hardest ICE: about N% a try.' in netrun.long_odds",
+  "barrier": " Something in there has to be broken: about {n}% a try with {program}.",
+  "barrier_no_breaker": " Something in there has to be broken, and you have nothing to break it with.",
+  "no_barrier": " Nothing in there has to be broken.",
+  "black_ice": " There is Black ICE. It hits you, not the deck.",
+  "order": "barrier line, then Black ICE, then the long odds sentence as it is"
+ }
+}

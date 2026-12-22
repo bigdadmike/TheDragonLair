@@ -681,9 +681,12 @@ def _screen_trade(game):
         out.append(move('Bribe the sniffer (%d cr, %d%%)' % (o['bribe'][1], o['bribe'][0]), 'goods bribe'))
         out.append(move('Hack the flag out of the log (Intrusion, %d%%)' % o['hack'][0], 'goods hack'))
         out.append(move('Talk your way out (Negotiation, %d%%)' % o['talk'][0], 'goods talk'))
-        out.append(move('Dump the cargo', 'goods dump', 'You lose the goods but keep your name.'))
+        if trade.ensure(state)['Stop'].get('Sold'):
+            out.append(move('Hand the money back', 'goods dump', 'The sale is off: %d goes back, and you keep your name.' % int(trade.ensure(state)['Stop']['Sold'])))
+        else:
+            out.append(move('Dump the cargo', 'goods dump', 'You lose the goods but keep your name.'))
         out.append(move('Pay the fine (%d cr, heat)' % o['fine'][1], 'goods fine'))
-        return {'Title': 'STOPPED. A Port Authority sniffer has your cargo.', 'Moves': out, 'Keypad': None}
+        return {'Title': 'STOPPED. A Port Authority sniffer has %s.' % ('flagged your sale' if t['Stop'].get('Sold') else 'your cargo'), 'Moves': out, 'Keypad': None}
     if t['Offer']:
         said = trade.offer_text(state, content)
         out.append(move('Yes: %s' % said[2].split('(')[1].split(')')[0], 'goods yes'))
@@ -837,7 +840,7 @@ def _screen_den(game):
     small = min(50, int(state['Credits']))
     if small >= 10:
         for stat_id in ('breakins', 'snuffouts'):
-            if stat_id in city.stats(game['Content']):
+            if stat_id in city.stats(game['Content']) and city.book_open(state, game['Content'], stat_id):
                 s = city.stats(game['Content'])[stat_id]
                 for side in ('over', 'under'):
                     out.append(move('Numbers: %d on %s %s %d' % (small, s['Name'].lower(), side, city.line(state, game['Content'], stat_id)), 'numbers %d %s %s' % (small, stat_id, side)))

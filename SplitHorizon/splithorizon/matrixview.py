@@ -780,7 +780,7 @@ class MatrixView:
                                          'mines': 'Left-click probes a cell (the number counts the kill-switches touching it). Right-click flags. Clear a lane from the left edge to the right.'}[b['Kind']],
                       anchor='nw', width=136, fill=HUD['Dim'], font=self._font(8))
         if int(b.get('Hints', 0)) > 0:
-            self._button(bx, py + ph - 100, 130, 24, 'HINT (%d)' % int(b['Hints']), 'hint', fill=HUD['Gold'])
+            self._button(bx, py + ph - 100, 130, 24, 'HINT (%d)' % int(b['Hints']), 'hint', fill=HUD['Gold'], ink='#14181B')
         self._button(bx, py + ph - 68, 130, 24, 'ABORT', 'abort', fill='#5C1010', ink='#FFFFFF')
         c.create_text(px + 16, py + ph - 18, text=b['Title'], anchor='w', fill=HUD['Text'], font=self._font(8), width=pw - 40)
 

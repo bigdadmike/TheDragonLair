@@ -35,6 +35,11 @@ def data(name):
 def new_game(seed=None):
     seed = seed if seed is not None else int.from_bytes(os.urandom(4), 'big')
     dice.seed(seed)
+    return blank(seed)
+
+
+def blank(seed):
+    """A game's first moment. The dice are not touched, so a save can be filled in from one while a game runs (GEM-532)."""
     st = {'Version': VERSION, 'Seed': seed, 'Screen': 'cut', 'Cut': {'Id': 'cs0', 'Frame': 0, 'Then': 'welcome'}, 'Style': 'thick', 'OwnDice': False,
           'Crew': [], 'Flags': [], 'Clocks': {k: 0 for k in data('parts')['Clocks']}, 'Part': 0, 'Out': [], 'Journal': [], 'Memories': ['cs0']}
     return st
@@ -1500,10 +1505,18 @@ def run_away(st):
 
 def save(st, path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, 'w', encoding='utf-8') as h:
+    tmp = path + '.tmp'                                           # GEM-532: beside the old file, then swapped in
+    with open(tmp, 'w', encoding='utf-8') as h:
         json.dump(st, h, indent=1)
+    os.replace(tmp, path)
 
 
 def load(path):
+    """The state from a file. Raises ValueError when it is not one; the caller's running game is never touched."""
     with open(path, encoding='utf-8') as h:
-        return json.load(h)
+        st = json.load(h)
+    if not isinstance(st, dict) or not isinstance(st.get('Screen'), str):
+        raise ValueError('That save could not be read: it is not a Prelude.')
+    for k, v in blank(st.get('Seed', 1)).items():                 # GEM-532: a part an older version did not have yet
+        st.setdefault(k, v)
+    return st

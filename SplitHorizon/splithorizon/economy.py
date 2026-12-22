@@ -189,8 +189,9 @@ def repossess(state):
     parts = list(deck.get('Parts', []))
     for part in parts:
         deck['Parts'] = [p for p in deck['Parts'] if p != part]
-    lost = [p for p in deck['Owned'] if p not in deck['Loaded']]
-    deck['Owned'] = [p for p in deck['Owned'] if p in deck['Loaded']]
+    from .world import STARTER_PROGRAMS                 # GEM-552: a starter program is free, and the shop never sells it again
+    lost = [p for p in deck['Owned'] if p not in deck['Loaded'] and p not in STARTER_PROGRAMS]
+    deck['Owned'] = [p for p in deck['Owned'] if p not in lost]
     ensure(state)['Loan'] = {'Owed': 0, 'Weekly': 0, 'Missed': 0}
     return ['Gone: %s.' % ', '.join(parts + lost) if parts or lost else 'There was nothing left to take.']
 
@@ -703,10 +704,11 @@ def flat_rest(state, content):
     rules = data(content).get('Flat') or {}
     if not rules or not flat_room(state, content):
         return []
-    for member_id in crew.ensure(state)['Roster']:
+    from . import party
+    for member_id in list(crew.ensure(state)['Roster']) + (['you'] if party.primary(state) == 'mage' else []):
         record = crew.member_record(content, member_id) or {}
         cond = crew.condition(state, member_id)
-        if record.get('School') and int(cond['Burnout']) > 0:
+        if (record.get('School') or member_id == 'you') and int(cond['Burnout']) > 0:
             cond['Burnout'] = max(0, int(cond['Burnout']) - int(rules.get('RestBurnout', 1)))
     return []
 

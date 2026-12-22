@@ -26,9 +26,10 @@ WHAT IT HANDS BACK (RULED, H4 3): PASSED, out with the objective: the beat is cl
   with the job. SHORT, out without the objective but with side data: a miss, half the pay. BLOWN, anything else: the job
   is blown. TRACED is heat with the power as a LOUD miss; a failed deck is a hurt. A FLATLINE is a RESTORE (H2 s1): the
   job is blown, she wakes in a clinic (the night, 40 creds and a tenth of what is left, her hurts cleared), Restores +1.
-A button that would finish the trace says so. The board says when her best breaker is weaker than the system's ICE.
-NOT BUILT: the handshake (Jedi's code-breaking puzzle: it needs typed digits in the window); buying programs and
-  parts (so tiers 4 and 5 are out of reach); perks; the story's own systems; a node map drawn in the window."""
+A button that would finish the trace says so. The board says what has to be broken and her odds on it, and when her best
+  breaker is weaker than the system's ICE. Programs are bought at the back of the board, and the deck's 4 memory is held to (shop.py, 0.1.11).
+NOT BUILT: the handshake (Jedi's code-breaking puzzle: it needs typed digits in the window); parts for the deck; perks;
+  the story's own systems."""
 import json
 import os
 import zlib
@@ -139,33 +140,80 @@ def offer(st, d=None):
     return {'Key': key, 'Tier': tier, 'System': template}
 
 
+def owned(st):
+    return st.setdefault('Programs', list(STARTER))
+
+
+def loaded(st):
+    """The ids on the deck: her last choice (0.1.11). A life from before that has what it always had, up to the deck's memory."""
+    if 'Loaded' not in st:
+        room, st['Loaded'] = MEMORY, []
+        for p in programs():
+            if p['Id'] in owned(st) and int(p['MemoryCost']) <= room:
+                st['Loaded'].append(p['Id'])
+                room -= int(p['MemoryCost'])
+    return st['Loaded']
+
+
 def loadout(st):
-    have = st.setdefault('Programs', list(STARTER))
+    have = loaded(st)
     return [dict(p) for p in programs() if p['Id'] in have]
 
 
 def long_odds(st, o):
-    """' Your best breaker is strength 3 and its ICE is strength 6: long odds.' or ''."""
+    """The board's line about a run (Gandor, a-reason-to-leave-home s4): what has to be broken and her odds on it, the Black ICE,
+    and ' Your best breaker is strength 3 and its ICE is strength 6: long odds.' when it is."""
+    from . import shop
     t = o['System']
     hardest = max([int(i['Strength']) for i in ice_catalog() if int(i['Tier']) == int(t['Tier'])] or [0])
     mine = best_breaker(st)
-    n = board_odds(st, o)                              # Gandor AH-10: the board card says the run's odds before the night is spent
-    said = (' Your Tech against its hardest ICE: about %d%% a try.' % n) if n is not None else ''
-    return said + ('' if mine >= hardest else ' Your best breaker is strength %d and its ICE is strength %d: long odds.' % (mine, hardest))
+    say = shop.words('run_line')
+    if not has_to_break(o):
+        said = say['no_barrier']
+    else:
+        breaker, n = board_odds(st, o)
+        said = say['barrier'].format(n=n, program=breaker['Name']) if breaker else say['barrier_no_breaker']
+    if any(n['Ice'] and n['Ice']['Type'] == 'Black' for n in as_run(o)['Nodes']):
+        said += say['black_ice']
+    return said + ('' if mine >= hardest or not mine else ' Your best breaker is strength %d and its ICE is strength %d: long odds.' % (mine, hardest))
+
+
+def as_run(o):
+    """The system of an offer as the run will find it, the Black ICE put in as start() puts it."""
+    live = system.new_instance(o['System'], ice_catalog())
+    black_on_the_path(live, int(o.get('Tier', 2)))
+    return live
+
+
+def has_to_break(o):
+    """The hardest Barrier she cannot walk round on her way to the objective, or None. Only a Barrier stops her (options())."""
+    live = as_run(o)
+    seen, todo = {live['Entry']}, [live['Entry']]
+    while todo:
+        for nid in system.neighbors(live, todo.pop()):
+            if nid in seen:
+                continue
+            seen.add(nid)
+            n = system.node(live, nid)
+            if n['Ice'] and n['Ice']['Type'] == 'Barrier':
+                continue                                  # stopped there
+            if n['Objective']:
+                return None
+            todo.append(nid)
+    every = [n['Ice'] for n in live['Nodes'] if n['Ice'] and n['Ice']['Type'] == 'Barrier']
+    return max(every, key=lambda i: int(i['Strength'])) if every else None
 
 
 def board_odds(st, o):
-    """AH-10 (Gandor, 2026-12-08): before the run is taken, the odds of her best breaker against this system's hardest ICE, as the
-    run's own button will show them (heat with the power not counted: it is "about"). None when the system has no ICE."""
-    ids = set(n.get('IceId') for n in o['System']['Nodes'] if n.get('IceId'))
-    ices = [i for i in ice_catalog() if i['Id'] in ids]
-    if not ices:
-        return None
-    hardest = max(ices, key=lambda i: int(i['Strength']))
+    """(her best loaded breaker against that Barrier, the percent a try), as the run's own button will show it (heat with the power
+    not counted: it is "about"). (None, None) when nothing has to be broken, or there is no breaker on the deck."""
+    wall = has_to_break(o)
     breakers = [p for p in loadout(st) if p['Category'] == 'Breaker']
-    chance = max([run_mod.match_chance(p, hardest) for p in breakers] or [5])
-    dc = dc_for(chance) + RUN_DC_MORE + (1 if st['C']['Style'] == 'master' else 0)
-    return dice.odds(_parts(st), dc)
+    if not wall or not breakers:
+        return None, None
+    best = max(breakers, key=lambda p: run_mod.match_chance(p, wall))
+    dc = dc_for(run_mod.match_chance(best, wall)) + RUN_DC_MORE + (1 if st['C']['Style'] == 'master' else 0)
+    return best, dice.odds(_parts(st), dc)
 
 
 def jack_in_words(st, job):
@@ -222,6 +270,23 @@ def uses(st):
         else:
             out.append((p, '', None))
     return out
+
+
+def cooling(run):
+    """[(program, ticks left)]: what is loaded and has just run (0.1.11: the programs she starts with never cool; the ones for sale do)."""
+    left = [(p, int(run['ReadyAt'].get(p['Id'], 0)) - int(run['Ticks'])) for p in run['Loadout'] if p['Category'] != 'Utility']
+    return [(p, n) for p, n in left if n > 0]
+
+
+def _miss(run, p, ice):
+    """What a miss costs, on the button (0.1.11): from tier 4 one miss against Black ICE is a flatline, and nothing said so."""
+    if p['Category'] != 'Breaker' or ice['Type'] not in ('Attack', 'Black') or run['BufferLeft'] > 0 and ice['Type'] == 'Black':
+        return ''
+    hit = int(ice['Damage'])
+    if ice['Type'] == 'Black':
+        return '; a miss hits you for %d%s' % (hit, ', A FLATLINE' if hit >= run['Health'] else '')
+    hit = max(0, hit - run['ShieldPoints'])
+    return '; a miss hits the deck for %d%s' % (hit, ', AND THAT IS THE DECK' if hit >= run['Integrity'] else '') if hit else ''
 
 
 def _ticks(run, cost):
@@ -285,8 +350,10 @@ def options(st):
                 ice = system.node(live, nid)['Ice']
                 o.append(('%s on %s at %s. (Tech %d%%; %s%s)' % (
                     p['Name'], ice['Name'], nid, dice.odds(parts, dc_for(chance, st)), _ticks(run, cost),
-                    ('; alarm +%d' % int(p['Noise'])) if int(p['Noise']) else ''), 'run:use:%s:%s' % (p['Id'], nid)))
-        return _page(st, o, [('Back.', 'run:back')])
+                    (('; alarm +%d' % int(p['Noise'])) if int(p['Noise']) else '') + _miss(run, p, ice)), 'run:use:%s:%s' % (p['Id'], nid)))
+        cool = cooling(run)
+        wait = [('Wait. %s. (%s)' % (', '.join('%s cools down in %d' % (p['Name'], n) for p, n in cool), _ticks(run, 1)), 'run:wait')] if cool else []
+        return _page(st, o, wait + [('Back.', 'run:back')])
     o = []
     for nid in system.neighbors(live, run['Position']):
         n = system.node(live, nid)
@@ -298,7 +365,7 @@ def options(st):
         cost = run_mod.action_cost(run, 1)
         o.append(('Move to %s, %s. (%s; %s)' % (nid, n['Kind'], _ice_words(run, n), _ticks(run, cost)), 'run:move:%s' % nid))
     last = []
-    if uses(st):
+    if uses(st) or cooling(run):
         last.append(('Run a program.', 'run:prog'))
     if here['Access'] < 2 and (here['Objective'] or int(here['Loot']) > 0) and not here['Looted']:
         cost = run_mod.action_cost(run, 3)
@@ -314,7 +381,7 @@ def options(st):
     return _page(st, o, last)
 
 
-def _page(st, many, last):
+def _page(st, many, last, more='run:more'):
     """Never more than MAX_SHOWN: the long list is paged, the last ones are always there."""
     room = MAX_SHOWN - len(last)
     if len(many) <= room:
@@ -323,7 +390,7 @@ def _page(st, many, last):
     page = int(st.get('RunPage', 0))
     if page * room >= len(many):
         page = st['RunPage'] = 0
-    return many[page * room:(page + 1) * room] + [('More.', 'run:more')] + last
+    return many[page * room:(page + 1) * room] + [('More.', more)] + last
 
 
 def needs_roll(st, cmd):
@@ -439,6 +506,8 @@ def command(st, cmd):
             run_mod.beats = keep
     elif what == 'esc':
         res = run_mod.escalate(run)
+    elif what == 'wait' and cooling(run):               # 0.1.11: Split Horizon's own wait. Without it one miss at a door ends the run
+        res = run_mod.wait(run)
     elif what == 'copy':
         res = run_mod.copy(run)
     elif what == 'out':

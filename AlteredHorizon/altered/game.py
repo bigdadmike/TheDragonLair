@@ -16,6 +16,8 @@ from . import career, city as city_mod, dice, rng
 from . import netrun                      # H1 10: the run is THE TAKE of a big job (NetRunner, 12-07)
 from . import fight                       # H3 3: the fight, a set piece (NetRunner, 12-07)
 from . import trouble                     # AH-24: street trouble (Gandor 11:03, 11:28)
+from . import shop                        # 0.1.11: somebody sells programs, and the deck holds four (Gandor, GEM-695)
+from . import ending                      # 0.1.11: the ending is a page (Shakespeare, GEM-695)
 from . import echoes                      # H2 s4: the Echo Cache, first slice (Gandor AH-07)
 
 WATCHES = ('dusk', 'deep', 'grey')
@@ -296,6 +298,11 @@ def deck_held(st):
     return st.get('MissedRun', 0) >= 2
 
 
+def on_a_job(st):
+    """In the middle of a job, its deck page included (0.1.11): no walking off."""
+    return bool(st['Job']) and st['Screen'] in ('job', 'deck')
+
+
 def room_cost(st):
     """A night's roof: her capsule is free at home, unless it is let (three bills missed running: H1 16); a room is 20,
     double where she is WATCHED."""
@@ -318,8 +325,11 @@ def tier(st, d=None):
     return min(5, d['Danger'] + (1 if d['Mood'] == 'quiet - too quiet' else 0))
 
 
+PAY = {1: 100, 2: 150, 3: 250, 4: 380, 5: 540}            # 0.1.11 (Gandor, GEM-695 s1): danger pays. It was 50 + 50 a tier
+
+
 def pay_for(d, t):
-    p = 50 + 50 * t
+    p = PAY[t]
     return int(p * {'booming': 1.25, 'starving': 0.75, 'quiet - too quiet': 2}.get(d['Mood'], 1))
 
 
@@ -401,7 +411,7 @@ def options(st):
     """[(text, command)]. Every button says its watches; a button that rolls says its odds and the price of a miss.
     A door you cannot use says why, with the command 'no' (H1 12: a WHY NOT line)."""
     if st['Over']:
-        return [('Start again with a new face.', 'new')]
+        return list(zip(ending.buttons(), ('new', 'life')))
     if st.get('Strike') and echoes.strikable(st):         # THE LAST THREE: the player picks what the restore takes (AH-07)
         names = {'RU': 'rumour', 'WI': 'witness', 'RE': 'record'}
         return [('Let it go: %s (%s, %s)' % (echoes._say(echoes.by_id(e), st), names[echoes.by_id(e)['Grade']], echoes.cache(st)[e]), 'strike:%s' % e)
@@ -409,10 +419,14 @@ def options(st):
     if fight.on(st):                                     # H3 3: in a fight, only the fight
         return fight.options(st)
     d, scr = here(st), st['Screen']
+    if scr == 'deck':
+        return shop.deck_options(st)
+    if scr == 'shop':
+        return shop.shop_options(st, d)
     if scr == 'job' and st['Job']:
         j, b = st['Job'], st['Job']['Beat']
         if j.get('Run') and b == 1:                      # the take of a fixer's job is the run itself
-            return netrun.options(st) if netrun.running(st) else [(netrun.jack_in_words(st, j), 'run:start')]
+            return netrun.options(st) if netrun.running(st) else [(netrun.jack_in_words(st, j), 'run:start')] + shop.deck_door(st)
         out = []
         for way, ab in ways(j, b):
             p = parts(st, ab, way, j['Mood'])
@@ -438,7 +452,7 @@ def options(st):
             out.append(('The fixers have nothing for you: your deck is HELD until the bill is clear. WHY NOT: two bills missed running.', 'no'))
         if not out:
             out.append(('The board is bare tonight. It is new each night.', 'no'))
-        return out + [('Back to the street corner.', 'back')]
+        return out + shop.door(st, d) + shop.deck_door(st) + [('Back to the street corner.', 'back')]
     if scr == 'room':
         cost = room_cost(st)
         what = 'your capsule' if not cost else 'a room, %d creds' % cost
@@ -624,7 +638,7 @@ def new_night(st, out):
     st['Watch'] = 0
     st['Mercy'] = 0
     st.pop('NearSaid', None)
-    if st['Screen'] in ('room', 'board', 'move'):               # H1 16: after any command that turns the night, the screen is the district
+    if st['Screen'] in ('room', 'board', 'move', 'shop', 'deck'):               # H1 16: after any command that turns the night, the screen is the district
         st['Screen'] = 'district'
     out.append('--- Night %d, dusk. %s' % (st['Night'], ('The bill is due tonight.' if to_bill(st) == 0 else '%d night%s to the bill.' % (to_bill(st), '' if to_bill(st) == 1 else 's'))))
     if (st['Night'] - 1) % 7 == 0:                              # billing night was last night
@@ -658,6 +672,31 @@ def new_night(st, out):
                 out.append('Three bills missed running: the capsule is LET to someone else. A room is %d a night, here as anywhere, until you are clear.' % ROOM)
             note(st, 'Could not meet the bill. %d owed.' % st['Owed'])
             life(st, 'Could not meet the bill on the deck.')
+        change_moods(st, out)
+
+
+MOVERS = 3                                               # 0.1.11 (Gandor, GEM-695 s2): the city changes its mind
+PASSING = ('booming', 'quiet - too quiet')               # what pays most never stays
+
+
+def change_moods(st, out):
+    """The morning of each bill: three districts of the city she stands in get a new mood, every booming and every too-quiet one
+    among them (all of those, when there are more than three). Never the mood it had. Its own dice."""
+    r = random.Random('moods|%s|%s' % (st['City']['Seed'], st['Night']))
+    town = st['City']['Districts']
+    go = [d for d in town if d['Mood'] in PASSING]
+    rest = [d for d in town if d['Mood'] not in PASSING]
+    go += r.sample(rest, max(0, min(len(rest), MOVERS - len(go))))
+    for d in go:
+        d['Mood'] = r.choice([m for m in city_mod.MOODS if m != d['Mood']])
+    go.sort(key=lambda d: d['Id'] not in st['Seen'])      # the ones she knows first
+    say = shop.words('bill_morning')
+    names = {}
+    for k, d in zip('abc', go):
+        names[k], names['mood_' + k] = d['Name'], say['mood'][d['Mood']]
+    week = (st['Night'] - 1) // 7
+    out.append(say['line'][(random.Random('talk|%s' % st['City']['Seed']).randrange(99) + week) % len(say['line'])].format(**names) +          # no line twice running
+               ''.join(shop.MORE['and'].format(district=d['Name'], mood=say['mood'][d['Mood']]) for d in go[3:]))
 
 
 # ------------------------------------------------------------------ commands
@@ -677,10 +716,34 @@ def command(st, cmd):
     if fight.on(st):
         if cmd.startswith('fight:'):
             fight_round(st, cmd, out)
-    elif cmd in ('board', 'room', 'move'):
+    elif cmd in ('board', 'room', 'move') and not on_a_job(st):
         st['Screen'] = cmd
-    elif cmd == 'back':
+    elif cmd == 'back' and st['Screen'] == 'deck':       # 0.1.11: the deck's page goes back to where it was opened
+        st['Screen'], st['RunPage'] = st.pop('DeckFrom', 'board'), 0
+    elif cmd == 'back' and st['Screen'] == 'shop':
+        if st.pop('ShopLook', None) is None:             # with a program in hand, Back puts it down
+            st['Screen'], st['RunPage'] = 'board', 0
+    elif cmd == 'back' and not on_a_job(st):
         st['Screen'] = 'district'
+    elif cmd == 'shop' and st['Screen'] == 'board' and d['Danger'] >= shop.FROM_DANGER:
+        st['Screen'], st['RunPage'] = 'shop', 0
+        st.pop('ShopLook', None)
+        out += shop.arrive(st, d)
+    elif cmd.startswith('look:') and st['Screen'] == 'shop' and any(p['Id'] == cmd[5:] for p in shop.stock(st, d)):
+        st['ShopLook'] = cmd[5:]
+    elif cmd == 'deck' and st['Screen'] in ('board', 'shop', 'job') and shop.deck_door(st) and not netrun.running(st):
+        st['DeckFrom'], st['Screen'], st['RunPage'] = st['Screen'], 'deck', 0
+        out.append('%s %s' % (shop.words('load', 'title'), shop.words('load', 'body')))
+    elif cmd == 'page:more' and st['Screen'] in ('shop', 'deck'):
+        st['RunPage'] = int(st.get('RunPage', 0)) + 1
+    elif cmd.startswith('buy:') and st['Screen'] == 'shop':
+        if shop.buy(st, d, cmd[4:], out):
+            st.pop('ShopLook', None)
+            note(st, 'Bought %s for %d.' % (shop.by_id(cmd[4:])['Name'], shop.PRICES[cmd[4:]]))
+            if not shop.stock(st, d):
+                out.append(shop.words('seller', 'own_all'))
+    elif cmd.startswith('load:') and st['Screen'] == 'deck':
+        shop.load(st, cmd[5:])
     elif cmd == 'street':
         r = random.Random('street|%s|%s|%s|%s' % (st['City']['Seed'], d['Id'], st['Night'], st['Watch']))
         unseen = [x for x in st['City']['Districts'] if x['Id'] not in st['Seen']]
@@ -715,7 +778,7 @@ def command(st, cmd):
         beat(st, cmd, out)
     elif cmd.startswith('lever:') and st['Job'] and not (st['Job'].get('Run') and st['Job']['Beat'] == 1):
         lever(st, cmd, out)
-    elif cmd.startswith('go:') and int(cmd[3:]) in d['Links']:
+    elif cmd.startswith('go:') and int(cmd[3:]) in d['Links'] and not on_a_job(st):
         x = st['City']['Districts'][int(cmd[3:])]
         w = 2 if 'flooded' in (d['Mood'], x['Mood']) else 1
         st['At'] = x['Id']
@@ -805,8 +868,6 @@ def command(st, cmd):
         spend(st, 0, out, whole=True)
     if st['Creds'] >= GOAL and not st['Over']:
         st['Over'] = 'noticed'
-        out.append('%d creds, and people in %s say your street name before you walk in. The city has noticed you. '
-                   'That is the end of this frame, and the start of the real trouble.' % (st['Creds'], st['City']['Name']))
         note(st, 'The city noticed.')
         life(st, 'The city noticed.')
     if st['Screen'] == 'district' and not st['Over'] and not fight.on(st):      # H1 15: said once a night, and again when it changes
@@ -879,6 +940,8 @@ def run_take(st, cmd, out):
     clean beat), SHORT (half the pay) or BLOWN (the job is blown). Traced: heat with the power as a LOUD miss."""
     j = st['Job']
     if cmd == 'run:start' and not netrun.running(st):
+        st['Screen'] = 'job'                             # 0.1.11: it may be pressed on the deck's page
+        st.pop('DeckFrom', None)
         mark = j['Marks'][0] if j['Marks'] else 'clean'
         out += netrun.start(st, j['Run'], way_in=mark if mark in ('loud', 'hurt') else 'clean')
         return

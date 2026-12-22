@@ -16,7 +16,7 @@ from test_ah07_gate import at_gate
 
 class Gem103Ah07Complete(unittest.TestCase):
     def test_version_is_017(self):
-        self.assertIn(altered.VERSION, ('0.1.7', '0.1.8', '0.1.8.1', '0.1.8.2', '0.1.9', '0.1.10'))     # 0.1.8 (GEM-205) builds on 0.1.7
+        self.assertIn(altered.VERSION, ('0.1.7', '0.1.8', '0.1.8.1', '0.1.8.2', '0.1.9', '0.1.10', '0.1.11'))     # 0.1.8 (GEM-205) builds on 0.1.7
 
     def test_all_echo_texts_are_ascii_no_exclamation_and_format_tokens(self):
         self.assertEqual(len(echoes.data()), 72)

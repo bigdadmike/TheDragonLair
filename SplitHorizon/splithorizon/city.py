@@ -128,6 +128,16 @@ def chances(content, stat_id):
     return (int(round(100 * p.get(0, 0.0))), int(round(100 * near)), int(round(100 * sum(v for k, v in p.items() if k > 0))))
 
 
+def book_open(state, content, stat_id):
+    """The weekly book takes tickets on the week's first day only: after that most of the count is known (GEM-551)."""
+    return stats(content)[stat_id]['Period'] == 'day' or (int(state['Day']) - 1) % 7 == 0
+
+
+def opens_on(state):
+    """The first day of the next week."""
+    return week_of(state['Day']) * 7 + 1
+
+
 def numbers_text(state, content):
     from . import underworld
     n = rules(content).get('Numbers') or {}
@@ -136,6 +146,8 @@ def numbers_text(state, content):
     for key, s in stats(content).items():
         when = 'today' if s['Period'] == 'day' else 'this week (settles day %d)' % (week_of(state['Day']) * 7)
         extra = '' if so_far(state, content, key) is None else ', %d so far' % so_far(state, content, key)
+        if not book_open(state, content, key):
+            extra += '. CLOSED: this week\'s book opens again on day %d' % opens_on(state)
         b, (exact, near, over) = book(content, key), chances(content, key)
         lines.append('  %-11s %s %s: line %d%s (over or under: wins about %d in 100)' % (key, s['Name'], when, line(state, content, key), extra, over))
         lines.append('              the number: wins about %d in 100, pays %s to 1.  near (within %d): wins about %d in 100, pays %s to 1.'
@@ -159,6 +171,8 @@ def play_numbers(state, content, words):
     stake, stat_id, pick = int(words[0]), words[1], words[2]
     if stat_id not in stats(content):
         return ['? no number called %s. %s' % (stat_id, ', '.join(stats(content)))]
+    if not book_open(state, content, stat_id):
+        return ['! Mother Tally closes the week\'s book on %s after its first day. It opens again on day %d.' % (stats(content)[stat_id]['Name'], opens_on(state))]
     if (near and not pick.isdigit()) or (pick not in ('over', 'under') and not pick.isdigit()):
         return ['? a number, near a number, over or under']
     if stake <= 0 or stake > int(state['Credits']):

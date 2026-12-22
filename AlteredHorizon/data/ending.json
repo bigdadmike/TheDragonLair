@@ -1,0 +1,337 @@
+{
+ "_about": "Altered Horizon 0.1.11 (GEM-695): the ending, as a page. Shakespeare, 2026-12-22. Read by ending_page.py beside this file: each part takes the FIRST line whose test is true. British spelling, no exclamation marks. Every fact comes from the state the game already keeps. {name} {city} {home} {night} {creds} {kept} {blown} {bills} {copies} {restores} {power} are filled in.",
+ "title": "THE CITY NOTICED",
+ "button_new": "Start again with a new face.",
+ "button_life": "Read your life so far.",
+ "street_opener_change": {
+  "where": "altered/trouble.py, WORDS, A mugger crew, Open, the first of three",
+  "from": "Three kids with a pipe each step out of a doorway in {district}. The middle one says \"Creds or kneecaps,\" like he practised it.",
+  "to": "Three grown men with a pipe each step out of a doorway in {district}. The middle one says \"Creds or kneecaps,\" like he practised it.",
+  "why": "Family table: no children in a fight. My own old line."
+ },
+ "parts": {
+  "opening": [
+   {
+    "if": "away",
+    "text": "Night {night}, {city}. You are a long way from {home}. You give your name at a door, and the man on it says he knows. You didn't know this city had your name in it."
+   },
+   {
+    "if": "crossed",
+    "text": "Night {night}, back in {city}. You give your name at a door, and the man on it says he knows. He says it the way people say the name of a street."
+   },
+   {
+    "if": "soon",
+    "text": "Night {night}, {city}. It hasn't been a month since you came off the train with a hundred creds and somebody else's deck. You give your name at a door. The man on it says he knows."
+   },
+   {
+    "text": "Night {night}, {city}. You came off the night train with a hundred creds and somebody else's deck. Tonight you give your name at a door, and the man on it says he knows."
+   }
+  ],
+  "work": [
+   {
+    "if": "never_blown",
+    "text": "{Kept} jobs, and not one of them went bad. People don't believe that. You have stopped telling them."
+   },
+   {
+    "if": "mostly_blown",
+    "text": "{Kept} jobs kept and {blown} blown. Nobody tells the story of the ones that went right. You are, it turns out, a very good story."
+   },
+   {
+    "if": "some_blown",
+    "text": "{Kept} jobs kept, {blown} blown. You remember the {blown} better."
+   },
+   {
+    "if": "one_blown",
+    "text": "{Kept} jobs kept, and one that wasn't. You could still walk somebody through that one, door by door."
+   },
+   {
+    "text": "It didn't take many jobs. It took the right ones."
+   }
+  ],
+  "echo_pair": [
+   {
+    "has": [
+     "O5",
+     "O6",
+     "O7"
+    ],
+    "text": "They told you an heir ran off with a docker, once, and the Family let her go. You know how it went. She deleted every copy of herself the night she left, and died at seventy-one, and it was the only thing she ever owned outright. You think about her more than you think about the money."
+   },
+   {
+    "has": [
+     "O5",
+     "O6"
+    ],
+    "text": "They told you an heir ran off with a docker, once, and the Family let her go. They didn't let her. She deleted every copy of herself, by her own hand, the night she left. You think about her more than you think about the money."
+   },
+   {
+    "has": [
+     "O5",
+     "O7"
+    ],
+    "text": "They told you an heir ran off with a docker, once. You met the widow. The heir died at seventy-one, one time only, and said it was the only thing she ever owned outright. You think about her more than you think about the money."
+   },
+   {
+    "has": [
+     "F5"
+    ],
+    "any": [
+     "F6",
+     "F7"
+    ],
+    "text": "They told you about the clinic doctor who never lost a patient. She loses them all the time. She just never leaves them. You have gone past that clinic twice this week without needing to."
+   },
+   {
+    "has": [
+     "C5"
+    ],
+    "any": [
+     "C6",
+     "C7"
+    ],
+    "text": "They told you the Channel knows when you'll default before you do. It does. It reads the numbers out, so that people can get away in time. You leave it on at night now, low, and listen for yours."
+   },
+   {
+    "has": [
+     "D5"
+    ],
+    "any": [
+     "D6",
+     "D7"
+    ],
+    "text": "They told you the Unions sink a boat every winter, full of something. You know what's in it. You haven't told anybody. When the barge goes out, you mean to stand on the dock with the rest of them and take your hat off."
+   },
+   {
+    "has": [
+     "N5",
+     "N6"
+    ],
+    "text": "They told you the Markets move so the Authority can't find them. The Authority stamps the schedule, and the pitch fees are paid for ninety years. You still go. The noodles are good, and everybody needs something to believe about their dinner."
+   },
+   {
+    "has": [
+     "N5",
+     "N7"
+    ],
+    "text": "They told you the Markets move so the Authority can't find them. The law knows where they are. The law shops there. You still go. The noodles are good, and everybody needs something to believe about their dinner."
+   },
+   {
+    "has": [
+     "T5",
+     "T7"
+    ],
+    "text": "They told you there's a carriage on the Line with no windows. There is. It stops at four in the morning, and nobody gets on, and the doors open anyway. You don't take the train any more if you can walk."
+   },
+   {
+    "has": [
+     "C1",
+     "C2"
+    ],
+    "text": "They told you the Channel was a kid with a transmitter. It's one voice, and three hundred and forty people are speaking with it. Some nights you think you hear one you know."
+   },
+   {
+    "has": [
+     "A1",
+     "A2",
+     "A3"
+    ],
+    "text": "They told you the Board were dead, and it was all recordings. They're alive. Nine people at one table, brought back a hundred and thirty-nine times between them, and the one at the head calls her daughter by her own name. You'd rather have had the recordings."
+   },
+   {
+    "has": [
+     "A1",
+     "A2"
+    ],
+    "text": "They told you the Board were dead, and it was all recordings. They're alive. Nine people at one table, brought back a hundred and thirty-nine times between them. You'd rather have had the recordings."
+   },
+   {
+    "has": [
+     "L5",
+     "L6"
+    ],
+    "text": "They told you nobody has seen the boss of the Syndicate twice with the same face. Neither has the boss. You looked in the mirror for a while after you read that."
+   },
+   {
+    "has": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "text": "They told you the Free Clinics were the only ones who don't copy you. Then you read who paid for the machines. The nurse said to ask her on a different day if she'd do it again. You haven't asked."
+   },
+   {
+    "has": [
+     "F1",
+     "F2"
+    ],
+    "text": "They told you the Free Clinics were the only ones who don't copy you. Then you read who paid for the machines, and where the readings go at night. You still go there when you're hurt. Everybody does. That's how it works."
+   },
+   {
+    "has": [
+     "O1"
+    ],
+    "any": [
+     "O2",
+     "O3",
+     "O4"
+    ],
+    "text": "They told you the Families go back two hundred years. They do. It's the same man. He seems to be enjoying it."
+   },
+   {
+    "has": [
+     "D1",
+     "D2"
+    ],
+    "text": "They told you dockers are too cheap to buy cover. It's the first rule they ever wrote down: no copies, not for anyone. They mean to do this once. You used to think that was sad."
+   },
+   {
+    "has": [
+     "W1",
+     "W2"
+    ],
+    "text": "They told you there's somewhere out between the cities, where people go when they're past their horizon. Forty-one thousand get on the Line, and forty-one thousand get off. There is nowhere to get off between. You were sorry about that one."
+   },
+   {
+    "if": "many_echoes",
+    "text": "You know {echoes} things about this city that somebody would rather you didn't. One of them you keep coming back to. {quote}"
+   },
+   {
+    "if": "some_echoes",
+    "text": "You wrote down what you were told, and there's a line in there you keep coming back to. {quote}"
+   },
+   {
+    "text": "There was talk in every bar you walked through, and you were always on your way to work. It's a small regret. You have the money for a few evenings now."
+   }
+  ],
+  "what_you_did_with_it": [
+   {
+    "if": "aired_and_sold",
+    "text": "One of them you put on the air for nothing. One of them you sold. You can still say which felt better, and that's worth something."
+   },
+   {
+    "if": "aired",
+    "text": "One of them you gave to the Channel, and for seven nights the whole city knew it too. {Power} have not forgotten who was talking."
+   },
+   {
+    "if": "sold",
+    "text": "You sold one. It was a good price. The people who bought it smiled, and you have been careful around them since."
+   },
+   {
+    "if": "kept_them",
+    "text": "You never sold any of it, and you never put it on the air. You just know."
+   },
+   {
+    "text": ""
+   }
+  ],
+  "trust_yes": [
+   {
+    "teller": "the noodle seller",
+    "text": "The noodle seller starts your bowl when she sees you turn the corner."
+   },
+   {
+    "teller": "the delivery kid",
+    "text": "The delivery kid asks how much you'd charge to teach him. You told him to stay on the bike."
+   },
+   {
+    "teller": "the old men at the game board",
+    "text": "The old men at the game board moved a crate over, so there's somewhere to sit. Nobody said anything about it."
+   },
+   {
+    "teller": "the clinic orderly",
+    "text": "The clinic orderly nods when you go by on your own two feet. It's the best nod you get."
+   },
+   {
+    "teller": "the street preacher",
+    "text": "The street preacher has put you in a verse. You don't come out of it badly."
+   },
+   {
+    "teller": "the doorway courier",
+    "text": "The courier in the doorway keeps the dry step for you."
+   },
+   {
+    "teller": "the busker",
+    "text": "The busker plays you in, two bars, and lets the next one start before anybody can clap."
+   },
+   {
+    "teller": "the off-duty cop",
+    "text": "The off-duty cop pays for his own coffee when you're there. He'd like you to notice, so you do."
+   }
+  ],
+  "trust_no": [
+   {
+    "teller": "the noodle seller",
+    "text": "The noodle seller gives you your change and nothing else. She was wrong once, and you knew it, and she knows you know."
+   },
+   {
+    "teller": "the delivery kid",
+    "text": "The delivery kid crosses over when he sees you. He's quick about it. He's quick about everything."
+   },
+   {
+    "teller": "the old men at the game board",
+    "text": "The old men at the game board go on playing. The talk starts again when you're past."
+   },
+   {
+    "teller": "the clinic orderly",
+    "text": "The clinic orderly finds something to do with his cigarette."
+   },
+   {
+    "teller": "the street preacher",
+    "text": "The street preacher skips a verse when you walk by."
+   },
+   {
+    "teller": "the doorway courier",
+    "text": "The courier in the doorway looks at her shoes until you've gone."
+   },
+   {
+    "teller": "the busker",
+    "text": "The busker still plays. It isn't for you."
+   },
+   {
+    "teller": "the off-duty cop",
+    "text": "The off-duty cop says good evening, like a cop."
+   }
+  ],
+  "trust_open": "The street still talks to you. Nobody down there has decided yet if you're worth the breath, but they go on talking, and you go on stopping to listen.",
+  "trust_nobody": "You don't know the name of anybody who sells you anything. It didn't seem to matter until tonight.",
+  "body": [
+   {
+    "if": "altered",
+    "text": "You have been brought back {restores} times, and that is past where they stop counting. You're quicker than you were. People who knew you before look at you for a second too long. You look back, and try to remember what you were like."
+   },
+   {
+    "if": "near_horizon",
+    "text": "You have been brought back {restores} times. They've started asking what you could do without. It's a hard question to answer, and harder to remember answering."
+   },
+   {
+    "if": "restored_once",
+    "text": "You have been brought back once. They say you don't feel any different. You've stopped saying it."
+   },
+   {
+    "if": "restored",
+    "text": "You have been brought back {restores} times. They say you don't feel any different. You've stopped saying it."
+   },
+   {
+    "if": "copies",
+    "text": "Nobody ever had to bring you back. All the same, there {copies_are} of you on file at the Gates, taken in four seconds, kept for good. You wonder sometimes if they'd like the noodles."
+   },
+   {
+    "text": "Nobody ever had to bring you back. Whoever you were on the night train, that's who is standing here. In this city that's nearly a trade secret."
+   }
+  ],
+  "closing": [
+   {
+    "if": "hunted",
+    "text": "{Power} want a word with you, and they aren't hiding it. So you keep your coat on. But the door is open, and it's warm inside, and they already know what you drink."
+   },
+   {
+    "if": "let_go_of_home",
+    "text": "They let your capsule to somebody else weeks ago. It doesn't matter. The door is open, and it's warm inside, and they already know what you drink."
+   },
+   {
+    "text": "The door is open. It's warm inside, and they already know what you drink."
+   }
+  ],
+  "last_line": "Outside, the rain goes on, and somebody new is getting off the night train."
+ }
+}
