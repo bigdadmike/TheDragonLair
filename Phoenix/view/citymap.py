@@ -54,10 +54,15 @@ def _band(n):
     return C.flux_band(n)
 
 
+MIN_H = 250          # GEM-531: with less than this the plates sit on each other, and with none the window closed with an error
+
+
 def draw(surface, rect, c, t=0.0, font=None, small=None):
     """Draw the city into rect. Returns the districts' hit boxes."""
     from phoenix import city as C
     rect = pygame.Rect(rect)
+    if rect.h < MIN_H or rect.w < MIN_H:
+        return []
     font = font or pygame.font.Font(None, 22)
     small = small or pygame.font.Font(None, 18)
     night = C.night(c)
