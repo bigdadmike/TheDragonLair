@@ -12,6 +12,7 @@ import websave
 _SEEN = {}
 _TOLD = set()
 LOST = 'The saves kept in this browser could not be read. A copy is set aside, and the game starts without them.'
+NO_COPY = 'The saves kept in this browser could not be read, and there is no room for a copy of them. The next save takes their place.'
 NOT_KEPT = 'This browser is NOT keeping your saves. They will be gone when you close or reload this page.'
 
 
@@ -36,10 +37,11 @@ def restore(game, folder):
     if torn is not None or not isinstance(data, (dict, type(None))):        # not ours to read: kept aside before the next save goes over it
         try:
             websave.WIN.localStorage.setItem(websave.PREFIX + _key(game) + ':bad', torn if torn is not None else websave.json.dumps(data))
-        except Exception as e:
+            websave.clear(_key(game))
+            tell(LOST)
+        except Exception as e:                                              # no room for a copy: say that, and leave the old text where it is
             print('webfiles: could not set it aside', e)
-        websave.clear(_key(game))
-        tell(LOST)
+            tell(NO_COPY)
         data = None
     n = 0
     for name, text in (data or {}).items():
