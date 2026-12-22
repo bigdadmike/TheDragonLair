@@ -75,6 +75,7 @@ class World(object):
         self.over = False
         self.log = []
         self._light_cache = {}
+        self.company = getattr(carry, 'company', '')            # GEM-521: which company's saves this game keeps (its slot name)
         if carry is not None:         # NL-105: what the last chapter hands on is here BEFORE the first scene opens (chapter 9 opens on STRUCK-NAME)
             self.journal = carry.journal
             self.flags += [f for f in carry.flags if not f.startswith('seen=') and f not in self.flags]
@@ -1460,17 +1461,21 @@ class World(object):
             return [self.BELLAMY, '(The lamp house is the door at the north-east corner of the green. Or walk onto the green.)']
         if nxt == 'end':
             self.over = True
-            n = int(self.chapter[2:]) if self.chapter[2:].isdigit() else 1
-            out = ['END OF %s %d.' % ('INTERLUDE' if self.chapter.startswith('in') else 'CHAPTER', n)]   # NL-71: in02 said "END OF CHAPTER 2"
-            nid = self.next_chapter_id()
-            if nid:                                                  # NL-71: after interlude 3 it is chapter 5, not 4
-                out.append('(Enter, or a click: on to %s %d.)' % ('interlude' if nid.startswith('in') else 'chapter', int(nid[2:])))      # NL-43: the road goes on
-            return out
+            return self.end_lines()
         if nxt and nxt in self.scenes and (nxt not in self.triggered() or nxt in self.played):
             return self.scene_start(nxt)
         if nxt and nxt in self.triggered():
             return ['(%s)' % self._where_next(nxt)]
         return []
+
+    def end_lines(self):
+        """What a chapter's end says (and says again when a save made there is opened, GEM-521)."""
+        n = int(self.chapter[2:]) if self.chapter[2:].isdigit() else 1
+        out = ['END OF %s %d.' % ('INTERLUDE' if self.chapter.startswith('in') else 'CHAPTER', n)]   # NL-71: in02 said "END OF CHAPTER 2"
+        nid = self.next_chapter_id()
+        if nid:                                                  # NL-71: after interlude 3 it is chapter 5, not 4
+            out.append('(Enter, or a click: on to %s %d.)' % ('interlude' if nid.startswith('in') else 'chapter', int(nid[2:])))      # NL-43: the road goes on
+        return out
 
     CARRY_FLAGS = ('ninth-lit', 'river-road-lead', 'receiver-face')      # NL-43: what chapter 1 hands chapter 2 (the interlude's FACTs; K12 s4)
 
@@ -1821,10 +1826,36 @@ class World(object):
         return out
 
     # ------------------------------------------------------------------ talk (Ultima's keyword talk, Shakespeare's words)
+    NO_WORDS = 'They nod to you, and have nothing to say.'      # GEM-520 STAND-IN for Shakespeare: a person with no words of their own
+
+    def talk_entry(self, pid):
+        """GEM-520: a person's words, from the file the person on the map names ("ch01-talk.json:bellamy"), not only from this
+        chapter's: Aldersford stands in chapters 2 to 6 too, and its people speak chapter 1's words. This map's person first."""
+        here = self.data['Maps'].get(self.map_id, {})
+        for m in [here] + [x for x in self.data['Maps'].values() if x is not here]:
+            for p in m.get('People', []):
+                name, _, who = p.get('Talk', '').rpartition(':')
+                if who == pid and name:
+                    try:
+                        got = json.loads(_load(name)).get('People', {}).get(pid)
+                    except (IOError, OSError, ValueError):
+                        got = None
+                    if got:
+                        return got
+        return self.talk_data.get(pid, {})
+
+    @staticmethod
+    def _said(lines):
+        """An answer's lines without the empty ones."""
+        return [l for l in ([lines] if isinstance(lines, str) else (lines or [])) if isinstance(l, str) and l.strip()]
+
     def talk_start(self, person):
-        pid = person['Talk'].split(':', 1)[1]
+        pid = (person.get('Talk') or person.get('Id') or '' if isinstance(person, dict) else str(person)).split(':', 1)[-1]
+        t = self.talk_entry(pid)
+        if not any(self._said(l) for l in t.get('Words', {}).values()):       # no words: one plain line, and no box to be shut in
+            self.talking = None
+            return [t.get('Look') or self.NO_WORDS]
         self.talking = pid
-        t = self.talk_data.get(pid, {})
         return ['%s' % t.get('Look', 'Someone.'), '(Type a word and press Enter: NAME, JOB, or anything they mention. BYE to leave.)']
 
     def known_words(self):
@@ -1837,10 +1868,13 @@ class World(object):
         if not self.talking:
             return []
         w = word.strip().upper()
-        t = self.talk_data.get(self.talking, {})
+        t = self.talk_entry(self.talking)
         words = t.get('Words', {})
+        if w in ('BYE', 'ESC'):                                 # GEM-520: these two always end a talk, whoever it is
+            self.talking = None
+            return self._said(words.get('BYE'))
         key = w if w in words else next((k for k in words if k.startswith(w[:4]) and len(w) >= 4), None)
-        lines = words.get(key) or words.get('UNKNOWN') or ['...']
+        lines = self._said(words.get(key)) or self._said(words.get('UNKNOWN')) or ['...']
         heard = self.__dict__.setdefault('_heard', {}).setdefault(self.talking, set())
         for l in lines:
             heard.update(x for x in re.findall(r'\b([A-Z]{3,})\b', l) if x in words and x not in ('NAME', 'JOB', 'BYE'))
@@ -1848,12 +1882,39 @@ class World(object):
             self.flags.append('met=%s' % self.talking)
             nm = re.split(r'[.,!?;]', lines[0])[0].strip() if lines else self.talking.title()
             for h in self.party:
-                self.life(h['Name'], 'Met %s, at %s.' % (nm, t.get('Where', self.m()['Name'])))
-        dos = t.get('Do', {}).get(key, []) if isinstance(t.get('Do'), dict) else []
-        out = list(lines) + self._effects(dos)
-        if key == 'BYE':
-            self.talking = None
-        return out
+                self.life(h['Name'], 'Met %s, at %s.' % (nm, self._met_at(t)))
+        return list(lines) + self._talk_effects(self.talking, key, t)
+
+    def _met_at(self, t):
+        """Where a person is met, for the Lives page: the writer's own notes ("Scene 5", "(from scene 12, if ask-gwilym)") left out."""
+        at = re.sub(r'\s*\([^)]*\)', '', t.get('Where', ''))
+        at = re.sub(r',?\s*(?:after )?\b[Ss]cenes? \d.*$', '', at).strip(' ,')
+        return at or self.m()['Name']
+
+    def _talk_effects(self, pid, key, t):
+        """GEM-520: what an answer sets, written in the talk file as {"MILLER": {"FLAG": "ask-gwilym"}}: key and value, once a person.
+        Read as a list it set a flag with no name, and nothing ever came of it."""
+        dos = (t.get('Do') or {}).get(key) if isinstance(t.get('Do'), dict) else None
+        if not dos:
+            return []
+        if isinstance(dos, dict):
+            known = {l.get('Text') or l.get('Kept') for l in self.journal.lines}      # a scene may have written the same words already, and a line paid stays paid
+            dos = ['%s %s' % (k, '"%s"' % v if k == 'JOURNAL-LINE' else v) for k, v in dos.items() if k != 'JOURNAL-LINE' or v not in known]
+        once = 'told=%s:%s' % (pid, key)
+        if once in self.flags:
+            return []
+        self.flags.append(once)
+        return self._effects(dos)
+
+    # ------------------------------------------------------------------ saves (GEM-521): the work is in saves.py
+    def to_dict(self):
+        from . import saves
+        return saves.state_of(self)
+
+    @classmethod
+    def from_dict(cls, state):
+        from . import saves
+        return saves.world_from(state)
 
     # ------------------------------------------------------------------ where am I
     def where(self):

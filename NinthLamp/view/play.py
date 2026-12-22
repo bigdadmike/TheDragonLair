@@ -5,7 +5,8 @@ people you talk to by keyword; the chapter's scenes over the map. All art is dra
 borrowed tiles or fonts). The rules and the words live in ninthlamp/ (world.py); this file only draws and listens.
 
 Run:   python view/play.py                 (a window; arrows or WASD walk, T talks to who is next to you,
-                                            1-3 pick a reply, Space goes on, J the journal, F5 save, F9 load, Esc quits)
+                                            1-3 pick a reply, Space goes on, J the journal, L the lives, F5 save, F9 load,
+                                            Esc closes what is open, then asks before it quits)
        python view/play.py --shots DIR     (no window: plays chapter 1 by itself and writes PNGs of what it saw)
 """
 import json
@@ -24,7 +25,7 @@ if '--shots' in sys.argv:
 
 import pygame  # noqa: E402
 
-from ninthlamp import fight as fight_mod, looks, rules, speech, world  # noqa: E402
+from ninthlamp import fight as fight_mod, looks, rng, rules, saves, speech, world  # noqa: E402
 try:                                                            # ART-09
     from view.light2d import ShadowCache, solid_of, rim, blocked  # noqa: E402
 except ImportError:
@@ -47,6 +48,9 @@ W, H = COLS * TS, ROWS * TS + PANEL
 SAVE = os.path.join(HERE, '..', 'saves', 'quick.json')
 KEYS_LINE = 'Click or arrows walk   T talk   J journal   L lives   F5 save   F9 load   Esc quit'   # the PC's key line (NL-44)
 WEB_KEYS_LINE = 'Click or arrows walk   T talk   J journal   L lives   The game saves itself; Save file keeps a copy'
+FILE_KEYS = (pygame.K_F5, pygame.K_F9)                           # GEM-521: read before a scene, a talk or a die takes the key
+PAGE_KEYS = (pygame.K_j, pygame.K_l)                             # the journal and the lives: in a scene too
+CARRY_ROWS = 5                                                   # how many companies the first screen shows at once
 
 PAL = {
     'grass': [(62, 92, 48), (70, 102, 52), (56, 84, 44), (78, 110, 58)],
@@ -689,6 +693,81 @@ class View(object):
         self.fight_geom = None            # (ox, oy, cs) of the fight board on screen, for the mouse
         self.fight_buttons = []           # [(pygame.Rect, 'attack' | 'light' | 'end')] under the board
         self.price_rects = []             # [(pygame.Rect, choice index)] of the lamp's price
+        self.shelf = None                 # GEM-521: the saves on this PC (saves.Shelf), set by main(); None in the browser and in tests
+        self.kept = []                    # [(company, name, when)] for "Carry on" on the first screen, newest first
+        self.kept_at = 0                  # which row the first screen is on; the last row is a new company
+        self.auto_seen = None             # the moment the game last kept by itself
+        self.auto_said = ''               # a failed autosave is said once, not at every scene
+        self.leaving = False              # the question before the window closes
+        self.leave_rects = []             # [(pygame.Rect, True leave | False stay)]
+        self.setup_note = ''              # one line on the first screen: a save that would not open
+
+    # ---------------------------------------------------------------- saves (GEM-521)
+    def page_open(self):
+        return self.journal_open or self.life_open is not None
+
+    def look_for_saves(self):
+        """The companies kept on this PC, for the first screen."""
+        if self.shelf is None:
+            return
+        try:
+            self.kept = self.shelf.companies()
+        except (saves.SaveRefused, OSError):
+            self.kept = []
+        self.kept_at = 0
+
+    def take(self, nw, dice=None, lines=()):
+        """A world read from a save becomes the running game, once it has drawn a frame. If it cannot, nothing changes."""
+        old, style, was = dict(self.__dict__), rules.STYLE, rng.state()
+        flip, pygame.display.flip = pygame.display.flip, lambda: None
+        try:
+            self.w, self.setup, self.journal_open, self.life_open, self.ask_die, self.typed, self.leaving = nw, None, False, None, None, '', False
+            self.stop_walk()
+            self.fx = []                                     # a blow in flight belongs to the fight left behind
+            rules.STYLE = nw.style
+            if dice:
+                rng.init(dice['Seed'], dice['Draws'])
+            self.draw()
+        except Exception as e:
+            self.__dict__.clear()
+            self.__dict__.update(old)
+            rules.STYLE = style
+            rng.init(was['Seed'], was['Draws'])
+            raise saves.SaveRefused('That save could not be read: it cannot be shown (%s).' % e.__class__.__name__)
+        finally:
+            pygame.display.flip = flip
+        self.auto_seen = self.moment()
+        self.msgs = []
+        self.say(list(lines) + (nw.end_lines() if nw.over else []))
+
+    def carry_on(self, i):
+        """The first screen: open the i-th company."""
+        try:
+            nw, dice, info = self.shelf.carry_on(self.kept[i][0])
+            self.take(nw, dice, ([info.why] if info.why else []) + ['Carried on. %s.' % saves.name_of(nw)])
+        except saves.SaveRefused as no:
+            self.setup_note = str(no)
+
+    def moment(self):
+        """What counts as somewhere new to keep: another chapter, another place, a scene opened or answered, a chapter's end."""
+        w = self.w
+        return (id(w), w.chapter, w.map_id, w.over, (w.scene or {}).get('Id'), (w.scene or {}).get('Stage'), bool((w.scene or {}).get('Oil')))
+
+    def autosave(self, now=False):
+        """Once a frame (main): the game keeps itself whenever a scene opens or is answered, and on the way out (now)."""
+        if self.shelf is None or self.setup or not saves.can_keep(self.w):
+            return
+        m = self.moment()
+        if m == self.auto_seen and not now:
+            return
+        self.auto_seen = m
+        try:
+            self.shelf.autokeep(self.w)
+            self.auto_said = ''
+        except saves.SaveRefused as no:
+            if str(no) != self.auto_said:
+                self.auto_said = str(no)
+                self.say([str(no)])
 
     def say(self, lines):
         for l in lines:
@@ -923,11 +1002,20 @@ class View(object):
                 for ll in self.wrap(l, self.font, W - 80):
                     scr.blit(self.font.render(ll, True, INK), (40, y))
                     y += 28
-            img = self.font.render('Enter  begin', True, GOLD)
-            scr.blit(img, (40, y + 30))
-            r = pygame.Rect(30, y + 20, img.get_width() + 40, img.get_height() + 20)
-            pygame.draw.rect(scr, GOLD, r, 1, border_radius=6)
-            self.setup_rects.append((r, ('key', pygame.K_RETURN)))
+            if self.kept:                                      # GEM-521: somebody has been here before
+                y = self.draw_carry_on(y + 18)
+            else:
+                img = self.font.render('Enter  begin', True, GOLD)
+                scr.blit(img, (40, y + 30))
+                r = pygame.Rect(30, y + 20, img.get_width() + 40, img.get_height() + 20)
+                pygame.draw.rect(scr, GOLD, r, 1, border_radius=6)
+                self.setup_rects.append((r, ('key', pygame.K_RETURN)))
+                y += 80
+            note = self.setup_note or ('%d save%s here could not be read. Nothing was deleted.' % (self.shelf.unread, '' if self.shelf.unread == 1 else 's')
+                                       if self.shelf is not None and self.shelf.unread else '')
+            for ll in self.wrap(note, self.small, W - 80) if note else []:
+                scr.blit(self.small.render(ll, True, (240, 170, 120)), (40, y + 6))
+                y += 20
         elif step in ('style', 'dice'):
             q = 'How do you want the road to treat you?' if step == 'style' else 'Who rolls the dice?'
             scr.blit(self.font.render(q, True, INK), (40, y))
@@ -1015,7 +1103,67 @@ class View(object):
                     'Pictures: %d in the portraits folder. Drop in any picture of your own (png or jpg) and it is offered here.' % n]
             for i, l in enumerate(hint):
                 scr.blit(self.small.render(l, True, DIM), (40, H - 56 + i * 20))
+        if self.leaving:
+            self.draw_leave()
         pygame.display.flip()
+
+    def draw_leave(self):
+        """GEM-521: Esc never closes the game by itself. What is kept is said before the player answers."""
+        w = self.w
+        x, y, wd = 150, 200, W - 300
+        if self.setup:
+            said = ('Your companies are kept as they are.' if self.kept else 'Nothing is lost: no company has set out yet.') if self.setup['Step'] == 'welcome' else 'The company you are making has not set out, so it is not kept.'
+        elif saves.can_keep(w):
+            said = 'Your company is kept as it stands. "Carry on" brings you back here.'
+        elif w.fight:
+            said = 'A fight is not kept. "Carry on" brings you back to just before it.'
+        else:
+            said = 'The price is not paid yet. "Carry on" brings you back to just before it.'
+        rows = self.wrap(said, self.font, wd - 40)
+        self.box(x, y, wd, 112 + 26 * len(rows))
+        self.screen.blit(self.big.render('LEAVE THE GAME?', True, GOLD), (x + 20, y + 14))
+        yy = y + 50
+        for l in rows:
+            self.screen.blit(self.font.render(l, True, INK), (x + 20, yy))
+            yy += 26
+        self.leave_rects = []
+        hover = pygame.mouse.get_pos() if pygame.mouse.get_focused() else (-1, -1)
+        bx = x + 20
+        for text, go in (('Y  leave', True), ('Esc  stay', False)):
+            r = pygame.Rect(bx, yy + 12, self.font.size(text)[0] + 32, 34)
+            pygame.draw.rect(self.screen, (70, 52, 26) if r.collidepoint(hover) else (30, 26, 32), r, border_radius=6)
+            pygame.draw.rect(self.screen, GOLD, r, 1, border_radius=6)
+            self.screen.blit(self.font.render(text, True, GOLD), (r.x + 16, r.y + 8))
+            self.leave_rects.append((r, go))
+            bx += r.w + 14
+
+    def draw_carry_on(self, y):
+        """The first screen when companies are kept here: each on a row, and a new one under them."""
+        scr = self.screen
+        scr.blit(self.font.render('Carry on with', True, INK), (40, y))
+        y += 34
+        n = len(self.kept)
+        first = min(max(0, self.kept_at - CARRY_ROWS + 1), max(0, n - CARRY_ROWS)) if self.kept_at < n else max(0, n - CARRY_ROWS)
+        rows = [(i, '%d  %s' % (i + 1, self.kept[i][1]), self.kept[i][2]) for i in range(first, min(n, first + CARRY_ROWS))]
+        rows.append((n, 'N  A new company', 'Your kept companies stay as they are.'))
+        for i, text, when in rows:
+            on = i == self.kept_at
+            if i == n:
+                y += 14
+            r = pygame.Rect(30, y - 6, W - 60, 50)
+            pygame.draw.rect(scr, (54, 42, 26) if on else (28, 24, 30), r, border_radius=6)
+            pygame.draw.rect(scr, GOLD if on else (90, 86, 78), r, 1, border_radius=6)
+            while self.font.size(text)[0] > r.w - 40:
+                text = text[:-5] + '...'
+            scr.blit(self.font.render(text, True, GOLD if on else INK), (48, y))
+            scr.blit(self.small.render(when, True, DIM), (68, y + 23))
+            self.setup_rects.append((r, ('carry', i)))
+            y += 58
+        if first or first + CARRY_ROWS < n:
+            scr.blit(self.small.render('%d companies are kept here. Up and Down show the others.' % n, True, DIM), (48, y))
+            y += 24
+        scr.blit(self.small.render('Up and Down choose   Enter go on   Esc leave', True, DIM), (40, H - 40))
+        return y
 
     def draw_ask_die(self):
         ck = self.ask_die['Check']
@@ -1180,16 +1328,18 @@ class View(object):
         self.draw_panel()
         if w.scene and w.scene.get('Stage') == 'fight' and w.fight:
             self.draw_fight()
+        elif self.journal_open:                                      # GEM-521: over a scene too, and over the price
+            self.draw_journal()
+        elif self.life_open is not None:
+            self.draw_life()
         elif w.scene and w.scene.get('Stage') == 'choose':
             self.draw_choose()
         elif w.scene:
             self.draw_scene()
-        elif self.journal_open:
-            self.draw_journal()
-        elif self.life_open is not None:
-            self.draw_life()
         if self.ask_die:
             self.draw_ask_die()
+        if self.leaving:
+            self.draw_leave()
         pygame.display.flip()
 
     def draw_panel(self):
@@ -1713,31 +1863,31 @@ class View(object):
 
 
 
+def on_page():
+    """True in the browser copy: the page keeps the game itself, and has no window to close."""
+    return sys.platform == 'emscripten' or KEYS_LINE == WEB_KEYS_LINE
+
+
 def save(w):
+    """The game as one plain file at SAVE: what the browser copy (web/main.py) hands to the page. The PC keeps its saves on v.shelf."""
     os.makedirs(os.path.dirname(SAVE), exist_ok=True)
-    keep = {k: getattr(w, k) for k in ('map_id', 'x', 'y', 'facing', 'flags', 'played', 'items', 'steps', 'since_send', 'sends', 'dark_on', 'scene', 'talking', 'over', 'last_journal', 'style', 'own_dice')}
-    keep['party'] = w.party
-    keep['chapter'] = w.chapter                              # NL-43: a save knows its chapter
-    keep['journal'] = {'lines': w.journal.lines, 'unnoticed': w.journal.unnoticed, 'next': w.journal._next}
-    keep['heard'] = {k: sorted(v) for k, v in w.__dict__.get('_heard', {}).items()}
+    text = json.dumps(saves.state_of(w), indent=1)
     with open(SAVE, 'w', encoding='utf-8') as h:
-        json.dump(keep, h, indent=1)
+        h.write(text)
 
 
 def load(w):
+    """The plain file at SAVE, into this world. False when there is none; saves.SaveRefused, and w as it was, when it is no good."""
     if not os.path.exists(SAVE):
         return False
-    with open(SAVE, encoding='utf-8') as h:
-        d = json.load(h)
-    if d.get('chapter', 'ch01') != w.chapter:                # NL-43: a save from another chapter rebuilds that chapter first
-        w.__init__(chapter=d.get('chapter', 'ch01'), heroes=d['party'], style=d.get('style', 'thick'), own_dice=d.get('own_dice', False))
-    for k, v in d.items():
-        if k not in ('party', 'journal', 'heard', 'chapter'):
-            setattr(w, k, v)
-    w.party = d['party']
-    w.journal.lines, w.journal.unnoticed, w.journal._next = d['journal']['lines'], d['journal']['unnoticed'], d['journal']['next']
-    w._heard = {k: set(v) for k, v in d.get('heard', {}).items()}
-    w._light_cache = {}
+    try:
+        with open(SAVE, encoding='utf-8') as h:
+            d = json.load(h)
+    except (OSError, ValueError):
+        raise saves.SaveRefused('That save could not be read. It looks cut off or damaged.')
+    nw = saves.world_from(d)
+    w.__dict__.clear()
+    w.__dict__.update(nw.__dict__)
     rules.STYLE = getattr(w, 'style', 'thick')
     return True
 
@@ -1754,15 +1904,28 @@ def handle_setup(v, ev):
     if ev.key == pygame.K_ESCAPE:
         order = ['welcome', 'style', 'dice', 'seats']
         if step == 'welcome':
-            return False
+            return ask_leave(v)
         if step == 'seats' and st['Seat'] > 0:
             st['Seat'] -= 1
         else:
             st['Step'] = order[order.index(step) - 1]
         return True
     if step == 'welcome':
-        if ev.key in (pygame.K_RETURN, pygame.K_SPACE):
+        n = len(v.kept)
+        if ev.key in (pygame.K_UP, pygame.K_DOWN) and n:
+            v.kept_at = (v.kept_at + (-1 if ev.key == pygame.K_UP else 1)) % (n + 1)
+        elif ev.key == pygame.K_n and n:
             st['Step'] = 'style'
+        elif pygame.K_1 <= ev.key <= pygame.K_9 and ev.key - pygame.K_1 < n:
+            v.kept_at = ev.key - pygame.K_1
+            v.carry_on(v.kept_at)
+        elif ev.key == pygame.K_F9 and n:
+            v.carry_on(0)
+        elif ev.key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_KP_ENTER):
+            if v.kept_at < n:
+                v.carry_on(v.kept_at)
+            else:
+                st['Step'] = 'style'
     elif step in ('style', 'dice'):
         keys = [k for k, _, _ in looks.STYLES] if step == 'style' else [k for k, _ in looks.DICE]
         field = 'Style' if step == 'style' else 'Dice'
@@ -1785,6 +1948,8 @@ def handle_setup(v, ev):
                 v.w = world.World(heroes=looks.build_party(st), style=st['Style'], own_dice=(st['Dice'] == 'mine'))
                 v.setup = None
                 v.msgs = []
+                if v.shelf is not None:
+                    v.shelf.new_company(v.w)                     # GEM-521: a file of its own, so the company before it stays
         if ev.key == pygame.K_UP:
             st['Row'] = (st['Row'] - 1) % len(rows)
         elif ev.key == pygame.K_DOWN:
@@ -1833,6 +1998,9 @@ def click_setup(v, pos):
             continue
         if what == 'key':
             key(n)
+        elif what == 'carry':
+            v.kept_at = n
+            key(pygame.K_RETURN)
         elif what == 'pick':
             keys = [k for k, _, _ in looks.STYLES] if st['Step'] == 'style' else [k for k, _ in looks.DICE]
             st['Style' if st['Step'] == 'style' else 'Dice'] = keys[n]
@@ -1853,6 +2021,12 @@ def click_setup(v, pos):
 def handle_click(v, pos):
     """The left mouse button (NetRunner, click to move): a reply in a scene, 'go on', or a tile to walk to."""
     w = v.w
+    if v.leaving:
+        for rect, go in v.leave_rects:
+            if rect.collidepoint(pos):
+                v.leaving = False
+                return not go
+        return
     if v.setup:
         return click_setup(v, pos)
     if v.ask_die or w.talking or v.journal_open or v.life_open is not None:
@@ -1885,8 +2059,54 @@ def next_chapter(v):
     return True
 
 
+def ask_leave(v):
+    """Esc with nothing open: the question, not the door. On a web page there is no window to close, so it says "quit" as it always did."""
+    if on_page():
+        return False
+    v.leaving = True
+    return True
+
+
+def file_key(v, key):
+    """F5 and F9, anywhere past the start screens: in a scene, in a talk, on the map."""
+    w = v.w
+    if v.shelf is None:                                      # no shelf (a test, or the page): the one plain file
+        if key == pygame.K_F5:
+            if not saves.can_keep(w):
+                return v.say(['Not in the middle of this. Save when it is over.'])
+            save(w)
+            return v.say(['Saved.'])
+        try:
+            return v.say(['Loaded.'] if load(w) else ['No save yet.'])
+        except saves.SaveRefused as no:
+            return v.say([str(no)])
+    try:
+        if key == pygame.K_F5:
+            if not saves.can_keep(w):
+                return v.say(['Not in the middle of this. Save when it is over.'])
+            v.shelf.keep(w)
+            return v.say(['Saved.'])
+        got = v.shelf.open_kept(w)
+        if got is None:
+            return v.say(['No save yet: F5 makes one. The game also keeps itself, for "Carry on" on the first screen.'])
+        nw, _dice, info = got
+        v.take(nw, None, ([info.why] if info.why else []) + ['Loaded. %s.' % saves.name_of(nw)])     # the dice run on, as they always have
+    except saves.SaveRefused as no:
+        v.say([str(no)])
+
+
 def handle(v, w, ev):
-    if w.over and ((ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1) or (ev.type == pygame.KEYDOWN and ev.key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_KP_ENTER))):
+    if v.leaving:                                            # GEM-521: the question takes every key until it is answered
+        if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
+            return handle_click(v, ev.pos) is not False
+        if ev.type == pygame.KEYDOWN:
+            if ev.key == pygame.K_y:
+                v.leaving = False
+                return False
+            if ev.key in (pygame.K_ESCAPE, pygame.K_n):
+                v.leaving = False
+        return True
+    if w.over and not w.talking and not v.page_open() and ((ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1) or (ev.type == pygame.KEYDOWN and ev.key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_KP_ENTER))):
         if next_chapter(v):
             return True
     if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
@@ -1895,12 +2115,15 @@ def handle(v, w, ev):
         return True
     if ev.type != pygame.KEYDOWN:
         return True
-    if ev.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER) and v.plate_done():
+    if ev.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER) and not v.page_open() and v.plate_done():
         return True
     v.stop_walk()                                            # any key ends a clicked walk
     if v.setup:
         return handle_setup(v, ev)
     w = v.w
+    if ev.key in FILE_KEYS:
+        file_key(v, ev.key)
+        return True
     if v.ask_die:                                            # NL 0.3.0: the player's own d20 for a story check
         if ev.key == pygame.K_RETURN:
             if v.typed.strip().isdigit() and 1 <= int(v.typed) <= 20:
@@ -1927,10 +2150,10 @@ def handle(v, w, ev):
             v.typed += ev.unicode
         return True
     if ev.key == pygame.K_ESCAPE:
-        if v.journal_open or v.life_open is not None:
+        if v.page_open():
             v.journal_open, v.life_open = False, None
             return True
-        return False
+        return ask_leave(v)
     if w.scene and w.scene['Stage'] == 'fight':
         moves = {pygame.K_UP: (0, -1), pygame.K_w: (0, -1), pygame.K_DOWN: (0, 1), pygame.K_s: (0, 1), pygame.K_LEFT: (-1, 0),
                  pygame.K_RIGHT: (1, 0), pygame.K_d: (1, 0)}
@@ -1947,6 +2170,16 @@ def handle(v, w, ev):
             now = w.fight.current() if w.fight and w.fight.hero_turn() else None
             if now and now != was:
                 v.hero_says(now, 'Select')                   # Shakespeare 12-07: the hero whose turn begins answers
+        return True
+    if w.scene and (v.page_open() or ev.key in PAGE_KEYS):   # GEM-521: the pages open over a scene; behind one, no reply is picked
+        if ev.key == pygame.K_j:
+            v.journal_open, v.life_open = not v.journal_open, None
+        elif ev.key == pygame.K_l:
+            v.life_open, v.journal_open = (None if v.life_open is not None else 0), False
+        elif v.life_open is not None and ev.key in (pygame.K_LEFT, pygame.K_RIGHT, pygame.K_TAB):
+            v.life_open = (v.life_open + (-1 if ev.key == pygame.K_LEFT else 1)) % len(w.party)
+        elif ev.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER):
+            v.journal_open, v.life_open = False, None
         return True
     if w.scene and w.scene['Stage'] == 'choose':
         if pygame.K_1 <= ev.key <= pygame.K_9:
@@ -1974,14 +2207,6 @@ def handle(v, w, ev):
         v.life_open, v.journal_open = (None if v.life_open is not None else 0), False
     elif ev.key == pygame.K_j:
         v.journal_open, v.life_open = not v.journal_open, None
-    elif ev.key == pygame.K_F5:
-        if w.fight or (w.scene and w.scene.get('Stage') == 'choose'):
-            v.say(['Not in the middle of this. Save when it is over.'])
-        else:
-            save(w)
-            v.say(['Saved.'])
-    elif ev.key == pygame.K_F9:
-        v.say(['Loaded.'] if load(w) else ['No save yet.'])
     return True
 
 
@@ -1991,6 +2216,8 @@ def main():
     screen = pygame.display.set_mode((W, H))
     v = View(screen, world.World())
     v.setup = looks.new_setup()                              # the house rule: welcome, how to play, who rolls, your heroes
+    v.shelf = saves.Shelf(os.path.dirname(os.path.abspath(SAVE)))
+    v.look_for_saves()                                       # GEM-521: "Carry on" when a company is kept here
     clock = pygame.time.Clock()
     run = True
     while run:
@@ -2000,8 +2227,10 @@ def main():
             else:
                 run = handle(v, v.w, ev) and run
         v.walk_tick()
+        v.autosave()
         v.draw()
         clock.tick(30)
+    v.autosave(now=True)                                     # the way out, by the question or by the window's own X
     pygame.quit()
 
 

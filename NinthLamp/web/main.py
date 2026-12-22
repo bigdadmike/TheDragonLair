@@ -9,7 +9,7 @@ import pygame
 import json, tempfile
 import play
 import websave
-from ninthlamp import looks, world
+from ninthlamp import looks, saves, world
 
 try:
     import platform
@@ -106,8 +106,8 @@ async def main():
     v.setup = looks.new_setup()
 
     def snapshot():
-        if v.setup is not None or v.w.fight:
-            return None                                   # still making the company, or mid-fight: the last calm moment stays
+        if v.setup is not None or not saves.can_keep(v.w):
+            return None                                   # still making the company, mid-fight or at the price: the last calm moment stays
         play.save(v.w)
         with open(play.SAVE, encoding='utf-8') as h:
             return json.load(h)

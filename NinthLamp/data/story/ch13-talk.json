@@ -3,22 +3,22 @@
  "People": {
   "king": {
    "Where": "inside the oldest lamp",
-   "Look": "The king (Scenes 1 to 5)",
+   "Look": "The king.",
    "Words": {
     "NAME": [
-     null
+     "You have it. I do not. It is a strange thing to be outnumbered about."
     ],
     "LAMP": [
-     null
+     "It only ever wanted a name. They gave it mine. I let them."
     ],
     "DEATH": [
-     null
+     "I am three hundred years overdue. I should like it noted that I never once charged myself interest."
     ],
     "CROWN": [
-     null
+     "A desk, in seven pieces. Whoever takes it will be very good at it."
     ],
     "BYE": [
-     null
+     "Good evening. Whichever it is."
     ],
     "UNKNOWN": [
      "Not now. Choose."
@@ -27,19 +27,19 @@
   },
   "ysmay": {
    "Where": "inside the oldest lamp",
-   "Look": "Ysmay (Scenes 4 to 9, with ysmay-will-go)",
+   "Look": "Ysmay.",
    "Words": {
     "NAME": [
-     null
+     "Ysmay. Say it kindly, if you are going to say it."
     ],
     "KING": [
-     null
+     "I robbed him for three hundred years and he kept the receipts and never sent the bill."
     ],
     "COAT": [
-     null
+     "Aldwin's. He would want it back. He will not get it."
     ],
     "BYE": [
-     null
+     "Go on. Choose. I am only sitting here."
     ],
     "UNKNOWN": [
      "Not now. Choose."
