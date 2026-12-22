@@ -410,7 +410,7 @@ function tParty(){
  var h='<div class="grid">'+S.party.map(function(p){return '<div class="card"><h2>'+esc(p.n)+'</h2><div class="mut">'+esc(p.d)+'</div>'+
   '<div class="row" style="margin-top:6px;text-align:center"><div><span class="lbl">AC</span><b class="big">'+p.ac+'</b></div><div><span class="lbl">HP</span><b class="big">'+p.hp+'</b></div><div><span class="lbl">Speed</span><b class="big">'+p.speed+'</b></div><div><span class="lbl">Passive Perc.</span><b class="big">'+p.pp+'</b></div><div><span class="lbl">Spell DC</span><b class="big">'+(p.dc===""?"-":p.dc)+'</b></div><div><span class="lbl">Init</span><b class="big">'+sg(p.ib)+'</b></div></div>'+
   pSaves(p)+'<div class="mut" style="margin-top:6px"><small>'+esc(p.notes)+'</small></div>'+pLevelDesk(p)+'<div class="row noprint" style="margin-top:6px"><button class="alt sm" data-a="pinit" data-id="'+p.id+'">Add to combat</button><button class="alt sm" data-a="prm" data-id="'+p.id+'">Remove</button></div></div>'}).join("")+'</div>';
- h+='<div class="card"><h2>Add or update a party member</h2><p class="mut"><small>Ask each player to open the Save / Load tab of their tracker, press Show backup text, and send you the text. Paste it here and press Import. A new tracker updates the existing entry with the same name.</small></p><textarea id="imp" rows="5" placeholder="Paste a tracker backup or session export here"></textarea><div class="row" style="margin-top:6px"><button data-a="import">Import</button><button class="alt" data-a="dmexpparty">Export party for Party Tracker (.json)</button></div><p style="margin-top:10px"><b>Or pick the export files the players emailed you</b> (the .json files from their Send to Kev button). You can pick several at once.</p><input type="file" id="impfile" accept=".json,.txt,application/json" multiple><p id="imsg" class="mut"></p></div>';
+ h+='<div class="card"><h2>Add or update a party member</h2><p class="mut"><small>Ask each player to open the Save / Load tab of their tracker, press Show backup text, and send you the text. Paste it here and press Import. A new tracker updates the existing entry with the same name.</small></p><textarea id="imp" rows="5" placeholder="Paste a tracker backup or session export here"></textarea><div class="row" style="margin-top:6px"><button data-a="import">Import</button><button class="alt" data-a="dmexpparty">Export party for Party Tracker (.json)</button></div><p style="margin-top:10px"><b>Or pick the export files the players emailed you</b> (the .json files from their Send to DM button). You can pick several at once.</p><input type="file" id="impfile" accept=".json,.txt,application/json" multiple><p id="imsg" class="mut"></p></div>';
  return h;
 }
 function tRules(){
@@ -1438,7 +1438,7 @@ document.addEventListener("click",function(e){var t=e.target.closest("[data-a]")
   // Format "knight-dm-packet-v1". Loot and rewards only (NOT level-up gating: that is an owner/Kev decision).
   TK.PACKET = "knight-dm-packet-v1";
   TK.makePacket = function (o) {
-    var p = { format: TK.PACKET, id: o.id || ("pk-" + Date.now().toString(36) + "-" + TK.rng(1e6)), from: o.from || "Kev", to: o.to || "", date: o.date || new Date().toISOString().slice(0, 10),
+    var p = { format: TK.PACKET, id: o.id || ("pk-" + Date.now().toString(36) + "-" + TK.rng(1e6)), from: o.from || "the DM", to: o.to || "", date: o.date || new Date().toISOString().slice(0, 10),
       coins: {}, items: [], inspiration: !!o.inspiration, xp: Number(o.xp) || 0, note: String(o.note || "") };
     ["cp", "sp", "ep", "gp", "pp"].forEach(function (k) { var v = Number((o.coins || {})[k]) || 0; if (v) p.coins[k] = v; });
     (o.items || []).forEach(function (x) { if (x && String(x.n || "").trim()) p.items.push({ n: String(x.n).trim(), q: Math.max(1, Number(x.q) || 1), w: Number(x.w) || 0, c: String(x.c || ""), p: Number(x.p) || 0 }); });
@@ -3689,7 +3689,7 @@ function fcAttack(c,t,mode){var n=fcNums(c),out=[];for(var i=0;i<n.n;i++){if(t.h
 /* What it does now (Gandor's ruling 19:13): our own beasts read their want and "when it goes badly". Any other foe: the d20 is SHOWN,
    ONE roll a band (kept on the row until it crosses into another band), the LAST ONE STANDING reads one band worse, and a
    "never runs" tick strikes terms and getting away. */
-function fcNow(c){var half=c.hp*2<=c.max,low=c.hp*4<=c.max;if(c.obWant){return half?"It is hurt ("+c.hp+" of "+c.max+"). As written, when it goes badly they "+c.obBad+".":"It still wants "+c.obWant+". "+c.obTrait}
+function fcNow(c){var half=c.hp*2<=c.max,low=c.hp*4<=c.max;if(c.obWant){return half?"It is hurt ("+c.hp+" of "+c.max+"). As written, when it goes badly "+(/^\w+s\b/.test(c.obBad)?"it ":"they ")+c.obBad+".":"It still wants "+c.obWant+". "+c.obTrait}
  if(c.side!=="foe")return "A party member or ally: theirs to say.";
  var last=S.combat.filter(function(x){return x.side==="foe"&&x.hp>0}).length<=1&&c.hp>0,band=low?2:half?1:0;if(last)band=Math.min(2,band+1);
  if(!c.fnow||c.fnow.band!==band)c.fnow={band:band,roll:d(20)};var r=c.fnow.roll,nr=!!c.neverRuns,pre="d20 "+r+": "+(last?"the last one standing. ":"");

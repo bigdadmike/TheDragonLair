@@ -1651,7 +1651,7 @@ document.addEventListener("change",function(e){if(e.target.id!=="impfile")return
     11: [["Ring of Resistance", "Resistance to one damage type, set by its gem (attunement)"], ["Boots of Speed", "Bonus action: double speed for 10 minutes (attunement)"]],
     17: [["Amulet of Health", "Constitution becomes 19 (attunement)"], ["Cloak of Displacement", "Attacks against you have disadvantage until you are hit (attunement)"]]
   };
-  var CASTER_ITEM = { 5: ["Wand of the War Mage, +1", "+1 to spell attack rolls (attunement by a spellcaster)"], 11: ["Wand of the War Mage, +2", "+2 to spell attack rolls"], 17: ["Rod of the Pact Keeper or Wand of the War Mage, +3", "+3 to spell attacks and spell DC (warlock rod) - Kev's call"] };
+  var CASTER_ITEM = { 5: ["Wand of the War Mage, +1", "+1 to spell attack rolls (attunement by a spellcaster)"], 11: ["Wand of the War Mage, +2", "+2 to spell attack rolls"], 17: ["Rod of the Pact Keeper or Wand of the War Mage, +3", "+3 to spell attacks and spell DC (warlock rod) - the DM's call"] };
   var GOLD = [[1, 0], [5, 500], [11, 5000], [17, 20000]];
   var PACK = {
     Barbarian: "Explorer's Pack", Bard: "Entertainer's Pack", Cleric: "Priest's Pack", Druid: "Explorer's Pack", Fighter: "Dungeoneer's Pack", Monk: "Explorer's Pack",
@@ -1793,7 +1793,7 @@ document.addEventListener("change",function(e){if(e.target.id!=="impfile")return
     var wonder = []; [5, 11, 17].forEach(function (t) { if (l >= t) wonder = wonder.concat(WONDER[t]); });
     if (C.cast && C.cast !== "half" && l >= 5) wonder.push(upto(CASTER_ITEM, l));
     wonder = wonder.filter(function (w) { return !(w[0] === "Cloak of Protection" && false); });
-    wonder.forEach(function (w) { items.push([w[0], 1, 1, w[1] + " - magic item: confirm with Kev", 0]); });
+    wonder.forEach(function (w) { items.push([w[0], 1, 1, w[1] + " - magic item: confirm with your DM", 0]); });
     var pots = l >= 11 ? 3 : 2;
     items.push(["Potion of Healing", pots, 0.5, "Bonus Action to drink it or give it to a creature within 5 ft: regain 2d4 + 2 HP.", 50]);
     if (l >= 5) items.push(["Potion of Greater Healing", l >= 11 ? 2 : 1, 0.5, "Regain 4d4 + 4 HP.", 100]);
@@ -1808,7 +1808,7 @@ document.addEventListener("change",function(e){if(e.target.id!=="impfile")return
     var feats = [], fl = Object.keys(C.f).map(Number).sort(function (a, b) { return a - b; });
     fl.forEach(function (k) { if (k <= l) feats.push("L" + k + ": " + C.f[k].join("; ")); });
     var asiL = (C.asi || ASI).filter(function (x) { return x <= l; });
-    if (asiL.length) feats.push("Ability Score Improvement at " + asiL.join(", ") + " (could be a feat instead: Kev's call)");
+    if (asiL.length) feats.push("Ability Score Improvement at " + asiL.join(", ") + " (could be a feat instead: the DM's call)");
     var spT = SPx.traits.slice();
     if (LIN.sp) spT.push(lin + " spells: " + LIN.sp.join(", "));
     var origin = [BG.feat]; if (SPx.featExtra) origin.push(opts.cls === "Wizard" || opts.cls === "Sorcerer" ? "Alert" : "Tough");
@@ -2138,7 +2138,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   // Format "knight-dm-packet-v1". Loot and rewards only (NOT level-up gating: that is an owner/Kev decision).
   TK.PACKET = "knight-dm-packet-v1";
   TK.makePacket = function (o) {
-    var p = { format: TK.PACKET, id: o.id || ("pk-" + Date.now().toString(36) + "-" + TK.rng(1e6)), from: o.from || "Kev", to: o.to || "", date: o.date || new Date().toISOString().slice(0, 10),
+    var p = { format: TK.PACKET, id: o.id || ("pk-" + Date.now().toString(36) + "-" + TK.rng(1e6)), from: o.from || "the DM", to: o.to || "", date: o.date || new Date().toISOString().slice(0, 10),
       coins: {}, items: [], inspiration: !!o.inspiration, xp: Number(o.xp) || 0, note: String(o.note || "") };
     ["cp", "sp", "ep", "gp", "pp"].forEach(function (k) { var v = Number((o.coins || {})[k]) || 0; if (v) p.coins[k] = v; });
     (o.items || []).forEach(function (x) { if (x && String(x.n || "").trim()) p.items.push({ n: String(x.n).trim(), q: Math.max(1, Number(x.q) || 1), w: Number(x.w) || 0, c: String(x.c || ""), p: Number(x.p) || 0 }); });
