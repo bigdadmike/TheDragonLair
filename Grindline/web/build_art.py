@@ -19,10 +19,14 @@ import time
 from PIL import Image
 
 # group -> (source sub-folders in priority order, longest side in px, WebP quality, also make a thumb this size or 0)
+# TRIM groups are cut to the painted figure first (standees stand on the table by their feet).
+TRIM = {"standees": 384}   # group -> finished height in px
 GROUPS = {
     # card faces: the banner-title frame (v3) wins over the older full-art frame (v2) for the same card
-    "cards": (["cards_banner_v3", "cards_base_v2"], 540, 80, 216),
+    "cards": (["cards_banner_v3", "cards_base_v2"], 640, 80, 320),
     "standees": (["standees"], 420, 84, 0),
+    # 0.7.4 set: store fronts, stock tickers, portraits, policies, season and district plates
+    "extras": (["074"], 512, 84, 0),
     "loading": (["loading"], 1600, 80, 0),
     "chrome": (["ui_chrome_v4"], 1024, 86, 0),
     "kit": (["ui_kit_v3"], 1024, 86, 0),
@@ -41,12 +45,17 @@ GROUPS = {
 }
 
 
-def shrink(src, dst, side, q):
+def shrink(src, dst, side, q, trim=0):
     with Image.open(src) as im:
         im.load()
         has_alpha = im.mode in ("RGBA", "LA", "P") and "A" in im.convert("RGBA").getbands() and im.convert("RGBA").getextrema()[3][0] < 255
         im = im.convert("RGBA" if has_alpha else "RGB")
-        if max(im.size) > side:
+        if trim and has_alpha:
+            box = im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox()
+            if box:
+                im = im.crop(box)
+            im = im.resize((max(1, round(im.width * trim / im.height)), trim), Image.LANCZOS)
+        elif max(im.size) > side:
             im.thumbnail((side, side), Image.LANCZOS)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         im.save(dst, "WEBP", quality=q, method=4)
@@ -74,7 +83,7 @@ def main(argv):
                 continue
             for fn in sorted(os.listdir(d)):
                 key = os.path.splitext(fn)[0]
-                if fn.lower().endswith((".png", ".jpg", ".jpeg")) and " (" not in fn and key not in seen:
+                if fn.lower().endswith((".png", ".jpg", ".jpeg")) and " (" not in fn and not fn.startswith("sheet_") and key not in seen:
                     seen[key] = os.path.join(d, fn)
         entries = man.get(g, {})
         for key, src in seen.items():
@@ -85,7 +94,7 @@ def main(argv):
                 left += 1
                 continue
             try:
-                w, h = shrink(src, dst, side, q)
+                w, h = shrink(src, dst, side, q, TRIM.get(g, 0))
                 e = {"f": "%s/%s.webp" % (g, key), "w": w, "h": h, "b": os.path.getsize(dst)}
                 if thumb:
                     tw, th = shrink(src, os.path.join(out, g, "t", key + ".webp"), thumb, 74)
