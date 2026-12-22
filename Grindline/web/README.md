@@ -4,7 +4,7 @@
 
 - **Rules:** the game's own `grindline_play.py` and its modules run unchanged in Pyodide (Python in the browser), in a Web Worker (`engine-worker.js`).
 - **How it waits for you:** a season is decided by its seed and your answers (the text edition's save design). Each answer replays the season from the start and stops at the next question (`bridge.py`). A whole season replays in about a quarter of a second, so late-season answers take ~0.3 s.
-- **Board:** `game.js` draws the painted mat (`art/board_kawaii/board_mat_v03.jpg`, 43 x 27.75 units), a building on every lot in `grindline_lots.json`, and a piece for every seat and Barnaby on the squares in `grindline_style_tokens.json`, with three.js.
+- **Board:** `game.js` draws the painted town (`web/board/board_ground_v04.jpg`, 43 x 27.75 units, lots and names but no road), the road and its numbered squares on top of it (`addRoad`), a building on every lot in `grindline_lots.json`, and a piece for every seat and Barnaby on the squares in `grindline_style_tokens.json`, with three.js.
 - **Question:** the engine's structured menus (`set_menu`) become buttons and cards; anything else gets the numbered choices from the text, Yes/No, Continue and a text box.
 - **Saves:** your seed and answers, in the browser's local storage, after every answer. Back one step takes back the last answer.
 - three.js 0.187.0 and Pyodide 314.0.8 come from npm at build time (pinned in `build.sh`); the repo carries none of their files.

@@ -144,7 +144,7 @@ scene.add(town);
 function addTable() {
   const base = new THREE.Mesh(new THREE.BoxGeometry(MAT_W + 1.4, 0.5, MAT_H + 1.3), new THREE.MeshStandardMaterial({ color: 0x3a2a1e, roughness: 0.8 }));
   base.position.y = -0.27; base.receiveShadow = true; town.add(base);
-  const tex = new THREE.TextureLoader().load("art/board_mat_v03.jpg?v=" + BUILD);
+  const tex = new THREE.TextureLoader().load("art/board_ground.jpg?v=" + BUILD);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const mat = new THREE.Mesh(new THREE.PlaneGeometry(MAT_W, MAT_H), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 }));
@@ -226,7 +226,38 @@ function building(idx, dist, shop) {
   return g;
 }
 
-// squares: invisible pick discs (the mat already paints the squares) and a ring that marks where things are
+// the road and its numbered squares, drawn over the painted ground (the painting carries the lots and names, not the track).
+// The line is the PC board's own figure eight; the squares sit where the rules file puts them.
+const KIND_MARK = { crossroads: "?", sticky_trap: "!", payday: "$", family: "\u2665", market_pulse: "%", audit: "\u00a7", wildcard: "\u2605" };
+function addRoad() {
+  const W = Math.min(3440, renderer.capabilities.maxTextureSize, innerWidth < 700 ? 2048 : 3440), H = Math.round(W * MAT_H / MAT_W), k = W / MAT_W;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d"); g.lineJoin = "round";
+  const at = (x, z) => [(x + MAT_W / 2) * k, (-z + MAT_H / 2) * k];
+  const curve = (a, b) => { const o = []; for (let i = 0; i <= 200; i++) { const u = a + (b - a) * i / 200; o.push(at(-18 * Math.sin(u), -9 * Math.sin(2 * u))); } return o; };
+  const line = (pts, w, col, dash) => { g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.setLineDash((dash || []).map((d) => d * k)); g.lineWidth = w * k; g.strokeStyle = col; g.stroke(); g.setLineDash([]); };
+  const road = (pts) => { line(pts, 1.86, "#2b2440"); line(pts, 1.72, "#fffaf0"); line(pts, 1.56, "#cfc6da"); line(pts, 0.06, "#ffd166", [0.42, 0.34]); };
+  const whole = curve(0, 2 * Math.PI), over = curve(-0.44, 0.44);      // the second pass is the bridge: 27 to 00 crosses on top
+  line(whole, 2.5, "rgba(178,222,150,.85)"); road(whole);
+  g.save(); g.translate(0.12 * k, 0.16 * k); line(over, 2.0, "rgba(43,36,64,.28)"); g.restore(); road(over);
+  g.textAlign = "center"; g.textBaseline = "middle";
+  for (const s of TOKENS.lazy8_track.spaces) {
+    const [x, y] = at(s.x, s.z), main = s.idx < 28, R = (main ? 0.7 : 0.52) * k;
+    const disc = (cx, cy, rr, fill) => { g.beginPath(); g.arc(cx, cy, rr, 0, 7); g.fillStyle = fill; g.fill(); };
+    disc(x, y, R, "#2b2440"); disc(x, y, R * 0.92, "#fffaf0"); disc(x, y, R * 0.78, rgb(DCOL[s.district] || [90, 90, 110]));
+    g.font = `900 ${R * 0.82}px Trebuchet MS, sans-serif`; g.lineWidth = R * 0.16; g.strokeStyle = "#2b2440"; g.fillStyle = "#fffaf0";
+    const n = String(s.idx).padStart(2, "0"); g.strokeText(n, x, y + R * 0.04); g.fillText(n, x, y + R * 0.04);
+    if (KIND_MARK[s.kind]) {
+      const bx = x + R * 0.68, by = y - R * 0.68; disc(bx, by, R * 0.4, "#2b2440"); disc(bx, by, R * 0.33, "#ffe08a");
+      g.font = `900 ${R * 0.5}px Trebuchet MS, sans-serif`; g.fillStyle = "#2b2440"; g.fillText(KIND_MARK[s.kind], bx, by + R * 0.03);
+    }
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(MAT_W, MAT_H), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.95, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.012; m.receiveShadow = true; town.add(m);
+}
+
+// squares: invisible pick discs (addRoad draws the squares) and a ring that marks where things are
 const SQ = {};           // idx -> {pos: Vector3, name, district}
 const pickables = [];
 const ringGeo = new THREE.RingGeometry(0.5, 0.66, 40);
@@ -911,7 +942,7 @@ canvas.addEventListener("pointerdown", () => { if (season) introSpin = false; })
       $("cover").querySelector(".tag").insertAdjacentHTML("afterend", `<p><small><b>Your browser has 3D graphics (WebGL) turned off, so the season plays without the board.</b> Turning on hardware acceleration in the browser's settings brings the board back.</small></p>`);
     } else {
       addTable();
-      if (TOKENS && TOKENS.lazy8_track) { addSquares(); addBuildings(); }
+      if (TOKENS && TOKENS.lazy8_track) { addRoad(); addSquares(); addBuildings(); }
     }
   } catch (e) {
     console.error("GRINDLINE board:", e);

@@ -21,7 +21,8 @@ for f in "$rules"/*.py; do
 done
 cp "$rules"/*.json "$out/game/"
 (cd "$out/game" && ls | python3 -c "import json,sys; print(json.dumps(sorted(l.strip() for l in sys.stdin if l.strip() and l.strip()!='files.json')))" > files.json)
-cp "$game/art/board_kawaii/board_mat_v03.jpg" "$out/art/"
+cp "$game/art/board_kawaii/board_mat_v03.jpg" "$out/art/"      # a page still in a player's browser cache asks for this one
+cp "$here/board/board_ground_v04.jpg" "$out/art/board_ground.jpg"      # the painted town; game.js draws the road on it
 # GEM-372: the pictures, shrunk for the web. Standees and loading scenes are Prism's (Drops/Art/GRINDLINE/standees and
 # .../loading); pass their folders as STANDEES= and LOADING= (they are not in the repo yet). Without them the page
 # keeps pawns and a plain cover, and every card face still shows. CARDS_EXTRA= (starter faces) and STORES= (store fronts)
