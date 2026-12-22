@@ -1,5 +1,5 @@
 {
- "_about": "SSGMS words as data (Shakespeare, SS-09, 2026-12-08). MasterSays[boss] = [IN, TERMS, HALF, LAST], keyed by the Map Forge BOSS string exactly; a line in [square brackets] is what a beast DOES. Names: places FRONT+BACK by land, people FIRST + a byname by land, inns in two shapes, the street SAY for each FACT_B. Tracker: news lines in three registers. The Forge and Tracker read none of this yet: Doc or NetRunner wires it. check_ssgms_words.py checks it.",
+ "_about": "SSGMS words as data (2026-12-08). MasterSays[boss] = [IN, TERMS, HALF, LAST], keyed by the Map Forge BOSS string exactly; a line in [square brackets] is what a beast DOES. Names: places FRONT+BACK by land, people FIRST + a byname by land, inns in two shapes, the street SAY for each FACT_B. Tracker: news lines in three registers. The Forge and Tracker read none of this yet. check_ssgms_words.py checks it.",
  "MasterSays": {
   "an ogre who has learned to count": [
    "Seven of you. No. Five. Ogre counts twice. Five.",

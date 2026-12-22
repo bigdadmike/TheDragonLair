@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1b1a17">
-<title>Torin Ironstride - Personal Character Tracker (Michael (DM))</title>
+<title>Torin Ironstride | SSGMS</title>
 <style>
 :root{--bg:#f3e9d2;--panel:#fbf4e2;--ink:#2b1d12;--mut:#7a6648;--red:#8b1d12;--gold:#b08a3e;--line:#c9b27c;--ok:#2f6a4f;--bad:#a32;}
 *{box-sizing:border-box}
@@ -238,6 +238,7 @@ body.dark .enh-banner{background:#1a140e}
 .dt-die.nat1 svg polygon,.dt-die.nat1 svg rect{stroke:#ff6b5b!important;stroke-width:3.6!important;filter:drop-shadow(0 0 10px #ff6b5b99)}
 .dt-die.nat1 b{color:#ff8a7a}
 
+body.dark button:not(.alt):not(.dmg):not(.tmp):not(.on):not(nav button):not([style*="background"]){color:#17120d}body.dark nav button{color:#f0e6cf}
 </style>
 </head>
 <body>
@@ -252,7 +253,7 @@ var SKILLS=[["Acrobatics","dex"],["Animal Handling","wis"],["Arcana","int"],["At
 var CONDS=["Blinded","Charmed","Deafened","Frightened","Grappled","Incapacitated","Invisible","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious","Concentrating"];
 var TABS=[["sheet","Sheet"],["build","Build & Math"],["combat","Combat & Resources"],["effects","Effects"],["player","Player Screen"],["spells","Spells & Gear"],["lookup","Look Up Anything"],["cards","Cards"],["mount","Mount"],["ref","Reference"],["bio","Bio & Story"],["summary","Summary"],["notes","Notes"],["dice","Dice"],["roster","Party management"],["data","Save / Load"]];
 
-/* ---------------- Effects tab (Doc 2026-11-26) ---------------- */
+/* ---------------- Effects tab ---------------- */
 // [key, name, group, short rules text (2024, paraphrased), {ac, sp (speed), conc, dur ("fight"|"long"), die}]
 var FXDEF=[
  ["bardic","Bardic Inspiration","Help & luck","Add the die to one failed d20 test within an hour, then it is gone.",{dur:"long",die:["d6","d8","d10","d12"]}],
@@ -359,7 +360,7 @@ var IMG={};
 function portrait(w,kind){var o=IMG[DATA.cur];if(o&&o[kind||"p"])return '<img src="'+o[kind||"p"]+'" style="max-width:'+w+'px;border-radius:10px;border:2px solid var(--gold);flex:0 0 '+w+'px" alt="portrait">';var n=String((S&&S.name)||"?").split(/\s+/).map(function(x){return x.charAt(0)}).join("").slice(0,2).toUpperCase();return '<div style="width:'+Math.min(w,120)+'px;height:'+Math.min(w,120)+'px;border-radius:10px;border:2px solid var(--gold);flex:0 0 '+Math.min(w,120)+'px;display:flex;align-items:center;justify-content:center;font:700 40px Georgia,serif;background:var(--in)">'+esc(n)+'</div>'}
 function mountDef(n){return {name:n,hp:{cur:19,max:19},ac:11,speed:60,mounted:false,notes:""}}
 function baseDef(){return {
-  name:"",race:"Dwarf",cls:"",sub:"",level:3,bg:"",align:"Lawful Good",xp:0,player:"Michael",
+  name:"",race:"Dwarf",cls:"",sub:"",level:3,bg:"",align:"Lawful Good",xp:0,player:"",
   abil:{str:10,dex:10,con:10,int:10,wis:10,cha:10},saveProf:{},skillProf:{},
   ac:10,speed:30,initBonus:0,
   hp:{cur:10,max:10,temp:0},hd:{max:3,used:0,die:8},ds:{s:0,f:0},insp:false,exh:0,cond:{},
@@ -372,9 +373,9 @@ function defaults(id){
 
  if(id==="vaelen"){
   return Object.assign(b,{
-   name:"Vaelen Ashwhisper",race:"Wood Elf",cls:"Sorcerer",sub:"Draconic Sorcery",level:3,bg:"Wayfarer",align:"Chaotic Good",player:"",hpPer:1,noMount:true,
+   name:"Vaelen Ashwhisper",race:"Wood Elf",cls:"Sorcerer",sub:"Draconic Sorcery",level:3,bg:"Wayfarer (custom)",align:"Chaotic Good",player:"",hpPer:1,noMount:true,
    base:{str:8,dex:14,con:14,int:10,wis:12,cha:15},bonus:{str:0,dex:0,con:1,int:0,wis:0,cha:2},
-   mathNotes:"27-point buy: Str 8 (0) + Dex 14 (7) + Con 14 (7) + Int 10 (2) + Wis 12 (4) + Cha 15 (9) = 29? Wait: Str 8 (0), Dex 14 (7), Con 13 (5), Int 10 (2), Wis 12 (4), Cha 15 (9) = 27! Background Wayfarer gives +2 Cha (17 -> 16 with +1) and +1 Con (14). Final: Str 8, Dex 14, Con 14, Int 10, Wis 12, Cha 16.\nAC: 12 unarmored (10 + Dex 2), or 13 with Cloak of Protection (+1 AC & saves), or 15 with Mage Armor (16 with Cloak of Protection).\nHP 23 = Level 1: 6 + Con 2 + 1 (Draconic Resilience) = 9; Levels 2 & 3: (4 + 2 + 1) x 2 = 14. Total 23.\nSpell Save DC 13 base (14 during Innate Sorcery), Spell Attack +5 (Advantage during Innate Sorcery).\nFamiliar: Pyra (red pseudodragon, via Find Familiar / Dragon-touched companion).\nEquipment budget: 500 gp + Weapon (Dagger), Cloak (Cloak of Protection), Magic Ring (Ring of Warmth).",
+   mathNotes:"27-point buy: Str 8 (0) + Dex 14 (7) + Con 14 (7) + Int 10 (2) + Wis 12 (4) + Cha 15 (9) = 29? Wait: Str 8 (0), Dex 14 (7), Con 13 (5), Int 10 (2), Wis 12 (4), Cha 15 (9) = 27! His own background gives +2 Cha (17 -> 16 with +1) and +1 Con (14). Final: Str 8, Dex 14, Con 14, Int 10, Wis 12, Cha 16.\nAC: 12 unarmored (10 + Dex 2), or 13 with Cloak of Protection (+1 AC & saves), or 15 with Mage Armor (16 with Cloak of Protection).\nHP 23 = Level 1: 6 + Con 2 + 1 (Draconic Resilience) = 9; Levels 2 & 3: (4 + 2 + 1) x 2 = 14. Total 23.\nSpell Save DC 13 base (14 during Innate Sorcery), Spell Attack +5 (Advantage during Innate Sorcery).\nFamiliar: Pyra (red pseudodragon, via Find Familiar / Dragon-touched companion).\nEquipment budget: 500 gp + Weapon (Dagger), Cloak (Cloak of Protection), Magic Ring (Ring of Warmth).",
    abil:{str:8,dex:14,con:14,int:10,wis:12,cha:16},saveProf:{con:1,cha:1},
    skillProf:{"Arcana":1,"Insight":1,"Perception":1,"Persuasion":1,"Stealth":1},
    ac:13,speed:35,hp:{cur:23,max:23,temp:0},hd:{max:3,used:0,die:6},spellAb:"cha",
@@ -383,16 +384,16 @@ function defaults(id){
    attacks:[{n:"Flame Blade (2nd-lvl spell)",b:"cha",d:"3d6 fire",x:"Bonus Action summon, Concentration 10 min, melee spell attack, bright light 10 ft + dim 10 ft"},{n:"Fire Bolt",b:"cha",d:"1d10 fire",x:"Cantrip, 120 ft, ranged spell attack"},{n:"Dagger",b:"dex",d:"1d4+2 piercing",x:"Finesse, light, thrown 20/60; Mastery: Nick"}],
    spells:"Cantrips: Fire Bolt, Blade Ward, Mage Hand, Control Flames\nLevel 1 (4 slots): Burning Hands, Chromatic Orb, Mage Armor, Shield\nLevel 2 (2 slots): Flame Blade, Scorching Ray, Misty Step\nSpell Save DC 13 (14 with Innate Sorcery), Spell Attack +5 (Advantage with Innate Sorcery).",
    equip:"Dagger, Quarterstaff (arcane focus), Cloak of Protection (+1 AC & saves), Ring of Warmth (cold resistance), 2 Potions of Healing, Bullseye lantern, 6 oil flasks, tinderbox, rope (50 ft), backpack, bedroll, rations (5), waterskin.",
-   features:"Wood Elf: Darkvision 60 ft, Elven Lineage (35 ft speed, Druidcraft, Longstrider at L3), Fey Ancestry (advantage vs Charmed), Keen Senses (Perception), Trance (4 hr long rest).\nSorcerer 3 (Draconic Sorcery): Spellcasting, Innate Sorcery (2/long rest: +1 DC, Adv on spell attacks), Font of Magic (3 Sorcery Points), Metamagic (Quickened Spell, Careful Spell), Draconic Resilience (+1 HP/level).\nOrigin Feat (Wayfarer): Lucky (2 Luck Points/long rest).\nFamiliar: Pyra (Red Pseudodragon — AC 13, HP 7, Fly 60 ft, Keen Senses, Magic Resistance, Telepathy 100 ft).",
+   features:"Wood Elf: Darkvision 60 ft, Elven Lineage (35 ft speed, Druidcraft, Longstrider at L3), Fey Ancestry (advantage vs Charmed), Keen Senses (Perception), Trance (4 hr long rest).\nSorcerer 3 (Draconic Sorcery): Spellcasting, Innate Sorcery (2/long rest: +1 DC, Adv on spell attacks), Font of Magic (3 Sorcery Points), Metamagic (Quickened Spell, Careful Spell), Draconic Resilience (+1 HP/level).\nCustom feat: Lucky (2 Luck Points/long rest).\nFamiliar: Pyra (Red Pseudodragon — AC 13, HP 7, Fly 60 ft, Keen Senses, Magic Resistance, Telepathy 100 ft).",
    traits:"Ideal: A bright flame lights the dark—as long as you don't burn down the whole room.\nBond: Pyra, his red pseudodragon hatchling, and his kin from the village.\nFlaw: Given half a chance to set something dramatic on fire instead of picking a lock, he will seriously consider the fire.",
    backstory:"Raised in a hidden Wood Elf village on the edge of the Dalelands, Vaelen never cared for quiet woodland routines—his blood ran hot with untamed fire magic. After scorching an elder's tapestry during a 'controlled' spark test, he rescued a tiny crimson pseudodragon hatchling named Pyra near an old forest shrine. Now, with Zhentarim agents hunting relics in The Lost Library of Lethchauntos, Vaelen is ready to prove his Flame Blade can protect his village.",
    mount:mountDef("None")});
  }
  if(id==="kaelen"){
   return Object.assign(b,{
-   name:"Kaelen Thornmantle",race:"Wood Elf",cls:"Ranger",sub:"Beast Bond",level:3,bg:"Guide",align:"Neutral Good",player:"Michael (DM)",hpPer:0,noMount:true,
+   name:"Kaelen Thornmantle",race:"Wood Elf",cls:"Ranger",sub:"Beast Bond",level:3,bg:"Guide (custom)",align:"Neutral Good",player:"DM",hpPer:0,noMount:true,
    base:{str:12,dex:15,con:12,int:10,wis:14,cha:10},bonus:{str:0,dex:2,con:0,int:0,wis:1,cha:0},
-   mathNotes:"27-point buy: Str 12 (4) + Dex 15 (9) + Con 12 (4) + Int 10 (2) + Wis 14 (7) + Cha 10 (2) = 28 -> Str 11 (3) + Dex 15 (9) + Con 12 (4) + Int 10 (2) + Wis 14 (7) + Cha 10 (2) = 27. Background Guide: +2 Dex (17 -> 16), +1 Wis (15). Final: Str 11, Dex 16, Con 12, Int 10, Wis 15, Cha 10.\nAC 15 = Studded Leather (12) + Dex (3).\nHP 25 = 10 + 1 + (6 + 1) x 2 = 25. Hit dice: 3d10.\nSpell Save DC 12, Spell Attack +4.\nEquipment: Longbow, Shortsword, Cloak of Elvenkind, Ring of Jumping.",
+   mathNotes:"27-point buy: Str 12 (4) + Dex 15 (9) + Con 12 (4) + Int 10 (2) + Wis 14 (7) + Cha 10 (2) = 28 -> Str 11 (3) + Dex 15 (9) + Con 12 (4) + Int 10 (2) + Wis 14 (7) + Cha 10 (2) = 27. His own background: +2 Dex (17 -> 16), +1 Wis (15). Final: Str 11, Dex 16, Con 12, Int 10, Wis 15, Cha 10.\nAC 15 = Studded Leather (12) + Dex (3).\nHP 25 = 10 + 1 + (6 + 1) x 2 = 25. Hit dice: 3d10.\nSpell Save DC 12, Spell Attack +4.\nEquipment: Longbow, Shortsword, Cloak of Elvenkind, Ring of Jumping.",
    abil:{str:11,dex:16,con:12,int:10,wis:15,cha:10},saveProf:{str:1,dex:1},
    skillProf:{"Perception":1,"Stealth":2,"Survival":1,"Nature":1,"Animal Handling":1,"Investigation":1},
    ac:15,speed:35,hp:{cur:25,max:25,temp:0},hd:{max:3,used:0,die:10},spellAb:"wis",
@@ -401,16 +402,16 @@ function defaults(id){
    attacks:[{n:"Longbow (Archery +2)",b:"5",d:"1d8+3 piercing",x:"Range 150/600, Heavy, Two-Handed; Mastery: Slow"},{n:"Shortsword",b:"dex",d:"1d6+3 piercing",x:"Finesse, Light; Mastery: Vex"},{n:"Ash (Bonded Beast)",b:"4",d:"1d8+2 slashing",x:"Bonus Action command; AC 14, HP 20, Speed 40 ft, Charge/Maul"}],
    spells:"Always Prepared: Hunter's Mark (2 free casts/long rest)\nLevel 1 (3 slots): Cure Wounds, Ensnaring Strike, Fog Cloud, Goodberry\nWood Elf Lineage: Druidcraft, Longstrider (1/long rest)\nSpell Save DC 12, Spell Attack +4.",
    equip:"Longbow, Shortsword, Quiver (40 arrows), Studded Leather Armor, Cloak of Elvenkind (Adv on Stealth), Ring of Jumping (cast Jump at will), Explorer's Pack, Cartographer's Tools, 2 Potions of Healing.",
-   features:"Wood Elf: Darkvision 60 ft, Elven Lineage (35 ft speed, Druidcraft, Longstrider), Fey Ancestry, Keen Senses, Trance.\nRanger 3 (Beast Bond): Spellcasting, Favored Enemy (Hunter's Mark), Weapon Mastery (Longbow Slow, Shortsword Vex), Deft Explorer (Expertise in Stealth), Fighting Style: Archery (+2 ranged attacks), Bonded Beast (Ash — land beast: AC 14, HP 20, Speed 40 ft, Maul +4 for 1d8+2 + Charge knock-prone).\nOrigin Feat (Guide): Magic Initiate (Druid).",
+   features:"Wood Elf: Darkvision 60 ft, Elven Lineage (35 ft speed, Druidcraft, Longstrider), Fey Ancestry, Keen Senses, Trance.\nRanger 3 (Beast Bond): Spellcasting, Favored Enemy (Hunter's Mark), Weapon Mastery (Longbow Slow, Shortsword Vex), Deft Explorer (Expertise in Stealth), Fighting Style: Archery (+2 ranged attacks), Bonded Beast (Ash — land beast: AC 14, HP 20, Speed 40 ft, Maul +4 for 1d8+2 + Charge knock-prone).\nOrigin Feat: Magic Initiate (Druid).",
    traits:"Ideal: The woods remember every footstep; read them well and protect the trail.\nBond: Ash, his bonded forest predator, and keeping his kin safe.\nFlaw: Trusts animals faster than strangers.",
    backstory:"A seasoned border-scout who patrols the misty timberlines of the Dalelands. When a fierce forest lynx-wolf named Ash was caught in a corrupted snare near an ancient ward-stone, Kaelen freed and healed her, forging a Bonded Beast bond. Tracking fresh Zhentarim bootprints toward The Lost Library of Lethchauntos, Kaelen leads the way—and keeps an eye on Vaelen's sparks.",
    mount:mountDef("None")});
  }
  if(id==="torin"){
   return Object.assign(b,{
-   name:"Torin Ironstride",race:"Wood Elf",cls:"Fighter",sub:"Field Captain",level:3,bg:"Soldier",align:"Lawful Good",player:"Michael (DM)",hpPer:0,noMount:true,
+   name:"Torin Ironstride",race:"Wood Elf",cls:"Fighter",sub:"Field Captain",level:3,bg:"Soldier",align:"Lawful Good",player:"DM",hpPer:0,noMount:true,
    base:{str:15,dex:12,con:13,int:10,wis:12,cha:10},bonus:{str:2,dex:0,con:1,int:0,wis:0,cha:0},
-   mathNotes:"27-point buy: Str 15 (9) + Dex 12 (4) + Con 13 (5) + Int 10 (2) + Wis 12 (4) + Cha 10 (2) = 26 -> Con 14 (7) gives 27! Background Soldier: +2 Str (17), +1 Con (15 -> 14 if base Con 13). Final: Str 17, Dex 12, Con 14, Int 10, Wis 12, Cha 10.\nAC 18 = Chain Mail (16) + Defense Fighting Style (+1) + Cloak of Protection (+1).\nHP 31 = 10 + 2 + (6 + 2) x 2 = 28 + 3 (tough build/soldier) = 28 (or 31 with Tough). Set to 28.\nWeapon Mastery: Greatsword (Graze — deals 3 slashing damage even on a miss!), Handaxe (Vex), Javelin (Slow).\nEquipment: Greatsword, Cloak of Protection, Ring of Mind Shielding.",
+   mathNotes:"27-point buy: Str 15 (9) + Dex 12 (4) + Con 13 (5) + Int 10 (2) + Wis 12 (4) + Cha 10 (2) = 26 -> Con 14 (7) gives 27! Background Soldier: +2 Str (17), +1 Con (15 -> 14 if base Con 13). Final: Str 17, Dex 12, Con 14, Int 10, Wis 12, Cha 10.\nAC 18 = Chain Mail (16) + Defense Fighting Style (+1) + Cloak of Protection (+1).\nHP 31 = 10 + 2 + (6 + 2) x 2 = 28.\nWeapon Mastery: Greatsword (Graze — deals 3 slashing damage even on a miss!), Handaxe (Vex), Javelin (Slow).\nEquipment: Greatsword, Cloak of Protection, Ring of Mind Shielding.",
    abil:{str:17,dex:12,con:14,int:10,wis:12,cha:10},saveProf:{str:1,con:1},
    skillProf:{"Athletics":1,"Intimidation":1,"Perception":1,"Survival":1,"Acrobatics":1},
    ac:18,speed:35,hp:{cur:28,max:28,temp:0},hd:{max:3,used:0,die:10},spellAb:"int",
@@ -426,7 +427,7 @@ function defaults(id){
  }
  if(id==="vespera"){
   return Object.assign(b,{
-   name:"Sister Vespera Goldvein",race:"Wood Elf",cls:"Cleric",sub:"Battle Faith",level:3,bg:"Acolyte",align:"Lawful Neutral",player:"Michael (DM)",hpPer:0,noMount:true,
+   name:"Sister Vespera Goldvein",race:"Wood Elf",cls:"Cleric",sub:"Battle Faith",level:3,bg:"Acolyte",align:"Lawful Neutral",player:"DM",hpPer:0,noMount:true,
    base:{str:14,dex:10,con:13,int:10,wis:15,cha:10},bonus:{str:0,dex:0,con:1,int:0,wis:2,cha:0},
    mathNotes:"27-point buy: Str 14 (7) + Dex 10 (2) + Con 13 (5) + Int 10 (2) + Wis 15 (9) + Cha 10 (2) = 27. Background Acolyte: +2 Wis (17 -> 16), +1 Con (14). Final: Str 14, Dex 10, Con 14, Int 10, Wis 16, Cha 10.\nAC 19 = Chain Mail (16) + Shield (+2) + Cloak of Protection (+1).\nHP 24 = 8 + 2 + (5 + 2) x 2 = 24. Hit dice: 3d8.\nSpell Save DC 13, Spell Attack +5.\nEquipment: Warhammer, Shield, Chain Mail, Cloak of Protection, Ring of Spell Storing (Healing Word & Shield of Faith).",
    abil:{str:14,dex:10,con:14,int:10,wis:16,cha:10},saveProf:{wis:1,cha:1},
@@ -448,7 +449,7 @@ function defaults(id){
 var ONLY="torin";
 var KEY2="ssgms-personal-tracker-torin-v1", OLDKEY="ssgms-personal-tracker-torin-v1-old";
 var IDS=[ONLY];
-var INITIAL_CHAR={"name": "Torin Ironstride", "race": "Wood Elf", "cls": "Fighter", "sub": "Field Captain", "level": 3, "bg": "Soldier", "align": "Lawful Good", "player": "Michael (DM)", "hpPer": 0, "noMount": true, "base": {"str": 15, "dex": 12, "con": 13, "int": 10, "wis": 12, "cha": 10}, "bonus": {"str": 2, "dex": 0, "con": 1, "int": 0, "wis": 0, "cha": 0}, "abil": {"str": 17, "dex": 12, "con": 14, "int": 10, "wis": 12, "cha": 10}, "saveProf": {"str": 1, "con": 1}, "skillProf": {"Athletics": 1, "Intimidation": 1, "Perception": 1, "Survival": 1, "Acrobatics": 1}, "ac": 18, "speed": 35, "hp": {"cur": 28, "max": 28, "temp": 0}, "hd": {"max": 3, "used": 0, "die": 10}, "spellAb": "int", "res": [{"name": "Tactic Dice (d8 \u2014 Trip, Precision, Goading)", "max": 4, "used": 0, "rest": "short"}, {"name": "Second Wind (1d10+3 HP)", "max": 2, "used": 0, "rest": "short"}, {"name": "Action Surge", "max": 1, "rest": "short"}], "slots": [{"max": 0, "used": 0}, {"max": 0, "used": 0}, {"max": 0, "used": 0}, {"max": 0, "used": 0}, {"max": 0, "used": 0}], "attacks": [{"n": "Greatsword (Heavy)", "b": "", "d": "2d6+3 slashing", "x": "Mastery: Graze (deals 3 slashing damage even on a miss!)"}, {"n": "Javelin (x6)", "b": "", "d": "1d6+3 piercing", "x": "Thrown 30/120; Mastery: Slow (-10 ft speed)"}, {"n": "Handaxe (x2)", "b": "", "d": "1d6+3 slashing", "x": "Light, thrown 20/60; Mastery: Vex"}], "spells": "Wood Elf Lineage: Druidcraft, Longstrider (1/long rest).", "equip": "Greatsword, 6 Javelins, 2 Handaxes, Chain Mail, Cloak of Protection (+1 AC & saves), Ring of Mind Shielding, Dungeoneer's Pack, 2 Potions of Healing.", "items": [{"n": "Greatsword", "q": 1, "w": 6, "c": "Heavy, two-handed; Mastery: Graze.", "p": 50}, {"n": "Javelins", "q": 6, "w": 2, "c": "Thrown 30/120; Mastery: Slow.", "p": 0.5}, {"n": "Chain Mail", "q": 1, "w": 55, "c": "AC 16.", "p": 75}, {"n": "Cloak of Protection", "q": 1, "w": 1, "c": "+1 AC & saves.", "p": 0}, {"n": "Ring of Mind Shielding", "q": 1, "w": 0, "c": "Immune to thought reading.", "p": 0}, {"n": "Potion of Healing", "q": 2, "w": 0.5, "c": "Heal 2d4+2 HP.", "p": 50}], "coins": {"cp": 0, "sp": 0, "ep": 0, "gp": 250, "pp": 0}, "features": "Wood Elf: Darkvision 60 ft, Elven Lineage (35 ft speed, Druidcraft, Longstrider), Fey Ancestry, Keen Senses, Trance.\nFighter 3 (Field Captain): Fighting Style: Defense (+1 AC), Second Wind (2/short rest, 1d10+3), Weapon Mastery (Greatsword Graze, Javelin Slow, Handaxe Vex), Action Surge (1/short rest), Tactics (4d8 Tactic Dice, DC 13; Maneuvers: Sweep, Steady Aim, Taunt).\nOrigin Feat (Soldier): Savage Attacker.", "traits": "Ideal: Hold the line so the fire-wielders and healers have room to work.\nBond: Sworn shield-brother to his village kin.\nFlaw: Refuses to retreat until every ally is clear of danger.", "backstory": "A stalwart vanguard who forged his greatsword from old Dalelands iron."};
+var INITIAL_CHAR={"name": "Torin Ironstride", "race": "Wood Elf", "cls": "Fighter", "sub": "Field Captain", "level": 3, "bg": "Soldier", "align": "Lawful Good", "player": "DM", "hpPer": 0, "noMount": true, "base": {"str": 15, "dex": 12, "con": 13, "int": 10, "wis": 12, "cha": 10}, "bonus": {"str": 2, "dex": 0, "con": 1, "int": 0, "wis": 0, "cha": 0}, "abil": {"str": 17, "dex": 12, "con": 14, "int": 10, "wis": 12, "cha": 10}, "saveProf": {"str": 1, "con": 1}, "skillProf": {"Athletics": 1, "Intimidation": 1, "Perception": 1, "Survival": 1, "Acrobatics": 1}, "ac": 18, "speed": 35, "hp": {"cur": 28, "max": 28, "temp": 0}, "hd": {"max": 3, "used": 0, "die": 10}, "spellAb": "int", "res": [{"name": "Tactic Dice (d8 \u2014 Trip, Precision, Goading)", "max": 4, "used": 0, "rest": "short"}, {"name": "Second Wind (1d10+3 HP)", "max": 2, "used": 0, "rest": "short"}, {"name": "Action Surge", "max": 1, "rest": "short"}], "slots": [{"max": 0, "used": 0}, {"max": 0, "used": 0}, {"max": 0, "used": 0}, {"max": 0, "used": 0}, {"max": 0, "used": 0}], "attacks": [{"n": "Greatsword (Heavy)", "b": "", "d": "2d6+3 slashing", "x": "Mastery: Graze (deals 3 slashing damage even on a miss!)"}, {"n": "Javelin (x6)", "b": "", "d": "1d6+3 piercing", "x": "Thrown 30/120; Mastery: Slow (-10 ft speed)"}, {"n": "Handaxe (x2)", "b": "", "d": "1d6+3 slashing", "x": "Light, thrown 20/60; Mastery: Vex"}], "spells": "Wood Elf Lineage: Druidcraft, Longstrider (1/long rest).", "equip": "Greatsword, 6 Javelins, 2 Handaxes, Chain Mail, Cloak of Protection (+1 AC & saves), Ring of Mind Shielding, Dungeoneer's Pack, 2 Potions of Healing.", "items": [{"n": "Greatsword", "q": 1, "w": 6, "c": "Heavy, two-handed; Mastery: Graze.", "p": 50}, {"n": "Javelins", "q": 6, "w": 2, "c": "Thrown 30/120; Mastery: Slow.", "p": 0.5}, {"n": "Chain Mail", "q": 1, "w": 55, "c": "AC 16.", "p": 75}, {"n": "Cloak of Protection", "q": 1, "w": 1, "c": "+1 AC & saves.", "p": 0}, {"n": "Ring of Mind Shielding", "q": 1, "w": 0, "c": "Immune to thought reading.", "p": 0}, {"n": "Potion of Healing", "q": 2, "w": 0.5, "c": "Heal 2d4+2 HP.", "p": 50}], "coins": {"cp": 0, "sp": 0, "ep": 0, "gp": 250, "pp": 0}, "features": "Wood Elf: Darkvision 60 ft, Elven Lineage (35 ft speed, Druidcraft, Longstrider), Fey Ancestry, Keen Senses, Trance.\nFighter 3 (Field Captain): Fighting Style: Defense (+1 AC), Second Wind (2/short rest, 1d10+3), Weapon Mastery (Greatsword Graze, Javelin Slow, Handaxe Vex), Action Surge (1/short rest), Tactics (4d8 Tactic Dice, DC 13; Maneuvers: Sweep, Steady Aim, Taunt).\nOrigin Feat (Soldier): Savage Attacker.", "traits": "Ideal: Hold the line so the fire-wielders and healers have room to work.\nBond: Sworn shield-brother to his village kin.\nFlaw: Refuses to retreat until every ally is clear of danger.", "backstory": "A stalwart vanguard who forged his greatsword from old Dalelands iron."};
 var defaults0=defaults; defaults=function(id){return id===ONLY?Object.assign(baseDef(),INITIAL_CHAR):defaults0(id)};
 var DATA={cur:ONLY,chars:{}}; DATA.chars[ONLY]=defaults(ONLY);
 try{
@@ -511,7 +512,7 @@ function pips(kind,i,max,used,cls){var h="";for(var k=0;k<max;k++)h+='<span clas
 
 function renderTop(){
  var h=S.hp;
- $("#top").innerHTML='<span class="stat" style="background:#5a1710;border:1px solid var(--gold)"><small>Suite</small><b style="font-size:13px">SSGMS - Simulacrum Studios Gm Suite</b></span>'+(ONLY?'':'<div id="who" style="display:flex;gap:4px;flex-wrap:wrap">'+IDS.map(function(id){return '<button class="'+(DATA.cur===id?"":"alt")+'" data-who="'+id+'">'+(({vaelen:"Vaelen",kaelen:"Kaelen",torin:"Torin",vespera:"Vespera"})[id]||esc(String(DATA.chars[id].name).split(" ")[0]))+'</button>'}).join('')+'</div>')+'<div class="nm">'+esc(S.name)+'<small>'+esc(S.race)+' '+esc(S.cls)+' '+esc(S.level)+'</small></div>'+
+ $("#top").innerHTML='<span class="stat" style="background:#5a1710;border:1px solid var(--gold)"><small>Suite</small><b style="font-size:13px">SSGMS - Simulacrum Studios GM Suite</b></span>'+(ONLY?'':'<div id="who" style="display:flex;gap:4px;flex-wrap:wrap">'+IDS.map(function(id){return '<button class="'+(DATA.cur===id?"":"alt")+'" data-who="'+id+'">'+(({vaelen:"Vaelen",kaelen:"Kaelen",torin:"Torin",vespera:"Vespera"})[id]||esc(String(DATA.chars[id].name).split(" ")[0]))+'</button>'}).join('')+'</div>')+'<div class="nm">'+esc(S.name)+'<small>'+esc(S.race)+' '+esc(S.cls)+' '+esc(S.level)+'</small></div>'+
  '<div class="stat"><small>HP</small><b id="hpv">'+h.cur+' / '+h.max+(h.temp?' (+'+h.temp+')':'')+'</b></div>'+
  '<div id="hpq"><input id="amt" type="number" min="0" placeholder="amt"><button class="dmg" data-a="dmg">Damage</button><button class="heal" data-a="heal">Heal</button><button class="tmp" data-a="temp">Temp</button></div>'+
  '<div class="stat"'+(fxAC()?' title="'+esc(S.ac)+' on the sheet, '+(fxAC()>0?"+":"")+fxAC()+' from effects" style="outline:2px solid #2f6a4f"':'')+'><small>AC'+(fxAC()?' (fx)':'')+'</small><b data-tab="effects" style="cursor:pointer">'+((Number(S.ac)||0)+fxAC())+'</b></div>'+
@@ -593,7 +594,7 @@ function lvlCard(){
 }
 function featPicker(){var cur=LV.feat||"",known=CLS12.feats.indexOf(cur)>=0;
  return '<div style="margin-top:4px"><select id="lvfeatsel"><option value="">Choose a feat...</option>'+CLS12.feats.filter(function(f){return f!=="Ability Score Improvement"}).map(function(f){return '<option'+(cur===f?" selected":"")+'>'+esc(f)+'</option>'}).join("")+'<option value="*"'+(cur&&!known?" selected":"")+'>Other feat (type it)</option></select>'+
-  '<input type="text" id="lvfeat" placeholder="Feat name (e.g. Heavy Weapon Expert)" style="margin-top:4px;'+(cur&&!known?"":"display:none")+'" value="'+esc(known?"":cur)+'">'+
+  '<input type="text" id="lvfeat" placeholder="Feat name, from your own book" style="margin-top:4px;'+(cur&&!known?"":"display:none")+'" value="'+esc(known?"":cur)+'">'+
   '<div id="lvfeattx" class="mut" style="margin-top:4px"><small>'+(known?'<button class="alt sm" data-a="lvfeatread">Read the SRD text</button> <span id="lvfeatbody"></span>':'The list is the 17 SRD 5.2 feats; a feat from another book: choose Other and type it.')+'</small></div></div>'}
 function featSlug(f){return String(f).toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
 function featRead(){var f=LV&&LV.feat,b=$("#lvfeatbody");if(!f||!b)return;var key="pt-feat-"+featSlug(f),c=null;try{c=localStorage.getItem(key)}catch(x){}
@@ -644,7 +645,7 @@ function tSheet(){
  h+='</div><div>';
  h+='<div class="card"><h2>Skills</h2>'+SKILLS.map(function(s){var p=S.skillProf[s[0]]||0;return '<div class="line"><span class="chip'+(p?" on":"")+'" style="padding:0 7px" data-sk="'+esc(s[0])+'" title="click: proficient / expertise / none">'+(p==2?"★":(p?"●":"○"))+'</span><span class="v" data-calc="skill:'+esc(s[0])+'"></span><span class="n" data-roll="skill:'+esc(s[0])+'" title="'+esc((gk(s[0])?gk(s[0]).s:s[0])+'  [click to roll; tap the i for the full popup]')+'">'+s[0]+' <small>('+s[1]+')</small></span>'+ic(s[0])+'</div>'}).join("")+'</div>';
  h+='</div><div>';
- h+='<div class="card"><h2>Defences &amp; speed</h2><div class="row"><div><span class="lbl">AC</span>'+inp("ac","number")+'</div><div><span class="lbl">Speed</span>'+inp("speed","number")+'</div><div><span class="lbl">Init bonus</span>'+inp("initBonus","number")+'</div></div></div>';
+ h+='<div class="card"><h2>Defenses &amp; speed</h2><div class="row"><div><span class="lbl">AC</span>'+inp("ac","number")+'</div><div><span class="lbl">Speed</span>'+inp("speed","number")+'</div><div><span class="lbl">Init bonus</span>'+inp("initBonus","number")+'</div></div></div>';
  h+='<div class="card"><h2>Features &amp; traits</h2>'+ta("features",7)+'<span class="lbl" style="margin-top:6px">Personality / ideals</span>'+ta("traits",5)+'</div>';
  h+='</div></div>';
  return h;
@@ -777,8 +778,8 @@ function tSummary(){
 }
 var STORY={"t": "The Nine Days at the Kettle Gate", "p": ["Dunmarrow keeps its winters in the stone. By the time the first snow reached the surface road, the hold had already gone quiet and warm, and the dwarves of Clan Ironvow were at their anvils, hammering binding-rings for the spring treaties. Thorgrim Ironvow, nineteen winters old and not yet allowed to hammer anything that mattered, stood the night watch at the Kettle Gate and hummed a hymn badly to keep himself awake. His hair, red as a forge mouth, had never taken a comb. The gate-sergeant said it was the only part of him that was ever early.", "Helja was eight winters behind him and already wiser. She had been given to the chapel of Ostren at six, and she spent that autumn carrying lamp oil and clean linen between the chapel and the gate infirmary, because the priests said a healer who has never seen a wound is only a singer. Her hair was the same fire, and the midwives, who count such things, still called her \"one more ember in the grate.\" She called her brother Thor when she wanted something and Thorgrim when she was cross. That autumn she used both.", "The caravan came up the surface road on the ninth day of the first snow: wagons, pilgrims, tinkers, two hundred souls by Helja's later count, all of them looking for the one warm door in the mountain. The warband came behind them. The scouts called it a hundred raiders under a black-and-ochre banner. The gate-captain looked at the road, looked at the doors, and gave the order that every captain in Dunmarrow's history had been trained to give: bar the Kettle Gate. Half the caravan was still outside.", "Thorgrim did not bar the gate. He walked into the gap with a borrowed axe, a shield he had not yet earned the right to paint, and a very bad temper. The captain shouted his name twice. The second time he did not turn around.", "For nine days he held the doors open. He slept standing, ate what Helja pushed into his hand, and counted the dead on the other side as carefully as the living on this one. The warband broke on the gap again and again, and each time it broke it left something behind: a spear, a banner shard, a name Thorgrim refused to forget. Behind him the caravan came in through the narrow stone throat, one family at a time, and behind them Helja worked.", "She laid the wounded in rows on the infirmary floor and mended them with salves, hymns and a stubbornness the elders later blamed on her family. She counted each one aloud as she finished, quietly, like a prayer: one, two, three. When the count reached two hundred, the doors of the Kettle Gate finally shut, and the sound they made was the loudest silence either of them had ever heard.", "Not everyone reached the gate. Thorgrim knew the number. He never said it. That night, when the infirmary was dark, he sat on the chapel steps and braided two knots into his beard with fingers that would not stay steady. Helja found him there, and she sat down beside him, and she did not ask what the knots were for. She has never asked since. She knows. Some things a sister carries without being told.", "The captain called it disobedience, and had the right to. The hold called it a feast, and set a table that ran from the gate to the great hearth. Thorgrim called it Tuesday, because he could not call it anything else and keep standing. A week later he laid his axe before the white shield of Ostren in the hold chapel and swore the Oath of Devotion, binding it into a ring of his own making: no road shall be unguarded while I can stand on it. The ring on his anvil is still unfinished. He says he is waiting for the last vow to be kept.", "In the chapel stables, the winter after, a white sow farrowed a litter of brown and black piglets and one pale one. The stablemaster called her ill luck and meant to give her away. Helja named her Mercy on the spot and carried her out in her robe. Mercy has followed her ever since. Not long after, Thorgrim cut a squealing brown piglet from a poacher's snare on the surface road, and the piglet bit him, and he named it Grudge, and that was that. The siblings have a saying about their boars: Mercy forgives everything and Grudge forgives nothing, and between them you have a fair judge.", "Now they ride out together under the sign of Ostren, god of duty and loyalty: the wall and the hearth, the shield and the salve, two heads of fire-red hair that no comb has ever tamed. Thorgrim guards the road. Helja counts everyone who walks it. Neither has said it aloud, but both of them are still counting the ones they did not reach, and both of them intend to keep walking until the number stops growing."]};
 var BIO={
- "vaelen":{"title":"Vaelen Ashwhisper","lines":[["Species","Wood Elf"],["Class","Sorcerer 3 (Draconic Sorcery)"],["Background","Wayfarer"],["Alignment","Chaotic Good"],["Familiar","Pyra (Red Pseudodragon)"],["Magic Gear","Cloak of Protection, Ring of Warmth, Dagger"],["Ideal","A bright flame lights the dark—as long as you don't burn down the whole room."],["Bond","Pyra and his kin."],["Flaw","Given half a chance to set something dramatic on fire instead of picking a lock, he will seriously consider the fire."]]},
- "kaelen":{"title":"Kaelen Thornmantle","lines":[["Species","Wood Elf"],["Class","Ranger 3 (Beast Bond)"],["Background","Guide"],["Alignment","Neutral Good"],["Companion","Ash (Bonded Forest Predator)"],["Magic Gear","Longbow, Shortsword, Cloak of Elvenkind, Ring of Jumping"],["Role","Scout, tracker, ranged support, and Ash's handler."]]},
+ "vaelen":{"title":"Vaelen Ashwhisper","lines":[["Species","Wood Elf"],["Class","Sorcerer 3 (Draconic Sorcery)"],["Background","Wayfarer (custom)"],["Alignment","Chaotic Good"],["Familiar","Pyra (Red Pseudodragon)"],["Magic Gear","Cloak of Protection, Ring of Warmth, Dagger"],["Ideal","A bright flame lights the dark—as long as you don't burn down the whole room."],["Bond","Pyra and his kin."],["Flaw","Given half a chance to set something dramatic on fire instead of picking a lock, he will seriously consider the fire."]]},
+ "kaelen":{"title":"Kaelen Thornmantle","lines":[["Species","Wood Elf"],["Class","Ranger 3 (Beast Bond)"],["Background","Guide (custom)"],["Alignment","Neutral Good"],["Companion","Ash (Bonded Forest Predator)"],["Magic Gear","Longbow, Shortsword, Cloak of Elvenkind, Ring of Jumping"],["Role","Scout, tracker, ranged support, and Ash's handler."]]},
  "torin":{"title":"Torin Ironstride","lines":[["Species","Wood Elf"],["Class","Fighter 3 (Field Captain)"],["Background","Soldier"],["Alignment","Lawful Good"],["Magic Gear","Greatsword (Graze), Cloak of Protection, Ring of Mind Shielding"],["Role","Frontline greatsword tank and tactical trip/disarm specialist."]]},
  "vespera":{"title":"Sister Vespera Goldvein","lines":[["Species","Wood Elf"],["Class","Cleric 3 (Battle Faith)"],["Background","Acolyte"],["Alignment","Lawful Neutral"],["Magic Gear","Warhammer (Push), Cloak of Protection, Ring of Spell Storing"],["Role","Battle-hardened combat medic with a sharp tongue and heavy hammer."]]}
 };
@@ -808,8 +809,13 @@ function tMount(){
  return h;
 }
 
-var WK="https://dnd2024.wikidot.com/", SRD="https://5e24srd.com/";
-function G(t,k,s,u){return {t:t,k:k,s:s,u:u||WK}}
+var WK="look:", SRD="https://5e24srd.com/";
+/* Where a glossary entry's link goes in the free rules (SRD 5.2): a spell, a class, or a search of that site for the name. */
+function srdLink(u,t){u=String(u||"");if(u.indexOf(WK)!==0)return u||SRD;var a=u.slice(WK.length).split(":");
+ if(a[0]==="spell"&&a[1])return SRD+"spells/spell-descriptions.html#"+a[1];
+ if(/^(barbarian|bard|cleric|druid|fighter|monk|paladin|ranger|rogue|sorcerer|warlock|wizard)$/.test(a[0]))return SRD+"classes/"+a[0]+".html";
+ return "https://www.google.com/search?q="+encodeURIComponent("site:5e24srd.com "+String(t||"").replace(/\s*\(.*$/,""))}
+function G(t,k,s,u){return {t:t,k:k,s:s,u:srdLink(u,t)}}
 var GLOSS={
  "strength":G("Strength","Ability","Physical power. Used for Athletics, melee attack and damage with most weapons, and carrying and forcing things.",SRD),
  "dexterity":G("Dexterity","Ability","Agility and reflexes. Used for Acrobatics, Sleight of Hand, Stealth, initiative, ranged attacks and Dex saves.",SRD),
@@ -920,8 +926,6 @@ var GLOSS={
  "fey ancestry":G("Fey Ancestry","Species trait","You have advantage on saving throws to avoid or end the Charmed condition.",WK+"species:elf"),
  "keen senses":G("Keen Senses","Species trait","You are proficient in Insight, Perception or Survival (your choice at creation).",WK+"species:elf"),
  "trance":G("Trance","Species trait","You do not need sleep, and magic cannot put you to sleep. You finish a long rest in 4 hours of trancing.",WK+"species:elf"),
- "familiar friend":G("Familiar Friend (Origin feat)","Feat","From Arcana Unleashed: you always have Find Familiar prepared and can cast it once without a slot per day. Check your book for the exact bonuses to your familiar.",WK+"feats:familiar-friend")
-,
  "control flames":G("Control Flames","Cantrip","Action, 60 ft: expand, extinguish, double brightness, or animate nonmagical flame within a 5-ft cube.",WK+"spell:control-flames"),
  "shield":G("Shield","1st-level spell","Reaction when hit by an attack or targeted by Magic Missile: +5 AC until the start of your next turn.",WK+"spell:shield"),
  "scorching ray":G("Scorching Ray","2nd-level spell","Action, 120 ft: create three rays of fire and hurl them at one or more targets. Make a ranged spell attack for each ray (2d6 fire damage per ray).",WK+"spell:scorching-ray"),
@@ -933,13 +937,12 @@ var GLOSS={
  "longstrider":G("Longstrider","1st-level spell","Action, touch, 1 hour: target's speed increases by 10 feet.",WK+"spell:longstrider"),
  "death knell":G("Death Knell","Cantrip","Action, 60 ft: Wis save or take 1d8 necrotic damage (1d12 if the target is missing any HP).",WK+"spell:toll-the-dead"),
  "magic weapon":G("Magic Weapon","2nd-level spell","Bonus action, touch, 1 hour: a nonmagical weapon becomes a +1 magic weapon.",WK+"spell:magic-weapon"),
- "lucky":G("Lucky (Origin feat)","Feat","You have Luck Points equal to your Proficiency Bonus (2). Spend 1 point to give yourself Advantage on a d20 Test or impose Disadvantage on an attack roll against you.",WK+"feat:lucky"),
  "graze":G("Graze (Weapon Mastery)","Weapon mastery","If your attack roll with a Greatsword misses a creature, you still deal damage to it equal to your Strength modifier (+3).",WK+"equipment:weapon"),
  "push":G("Push (Weapon Mastery)","Weapon mastery","If you hit a Large or smaller creature with your Warhammer, you can push it up to 10 feet straight away from you.",WK+"equipment:weapon"),
  "vex":G("Vex (Weapon Mastery)","Weapon mastery","If you hit a creature with this weapon and deal damage, you have Advantage on your next attack roll against it before the end of your next turn.",WK+"equipment:weapon")
 };
 var REFS={
- vaelen:{"Features":["spellcasting (sorcerer)","innate sorcery","font of magic","metamagic","lucky"],
+ vaelen:{"Features":["spellcasting (sorcerer)","innate sorcery","font of magic","metamagic"],
    "Wood Elf":["darkvision (60 ft)","elven lineage","fey ancestry","keen senses","trance"],
    "Spells":["fire bolt","blade ward","mage hand","control flames","burning hands","chromatic orb","mage armor","shield","flame blade","scorching ray","misty step","druidcraft","longstrider"],
    "Rules":["concentrating","bloodied","prone","death saves","short rest","long rest","proficiency bonus","passive perception","exhaustion","inspiration"]},
@@ -960,17 +963,17 @@ function gk(k){return GLOSS[String(k).toLowerCase()]}
 function ic(k){return gk(k)?'<span class="info" data-info="'+esc(String(k).toLowerCase())+'" title="'+esc(gk(k).s)+'">i</span>':''}
 function guess(name){var n=String(name).toLowerCase(),best="";Object.keys(GLOSS).forEach(function(k){if(n.indexOf(k)>=0&&k.length>best.length)best=k});return best}
 function showPop(k){var g=gk(k);if(!g)return;$("#ptitle").textContent=g.t;$("#pkind").textContent=g.k;$("#pbody").textContent=g.s;
- $("#plink").innerHTML='<a href="'+g.u+'" target="_blank" rel="noopener">'+(g.u.indexOf("5e24srd")>=0?"Open the 5e 2024 free rules (search for the term)":"Open on the 5e 2024 wiki")+'</a><br><small class="mut">A short summary for table use. Check your book for exact wording.</small>';
+ $("#plink").innerHTML='<a href="'+g.u+'" target="_blank" rel="noopener">'+"Look it up in the free rules (SRD 5.2)"+'</a><br><small class="mut">A short summary for table use. Check your book for exact wording.</small>';
  $("#pop").classList.add("on")}
 function hidePop(){$("#pop").classList.remove("on")}
 function tRef(){
- var h='<div class="card"><h2>Look something up</h2><div class="row"><input id="lk" list="lkl" placeholder="Type a skill, spell, feature or condition"><button data-a="lookup" style="flex:0 0 auto">Open</button></div><datalist id="lkl">'+Object.keys(GLOSS).sort().map(function(k){return '<option value="'+esc(k)+'">'}).join("")+'</datalist><p class="mut"><small>Tap or hover any (i) mark on the sheet, or any chip below, for a quick summary and a link to the wiki.</small></p></div>';
+ var h='<div class="card"><h2>Look something up</h2><div class="row"><input id="lk" list="lkl" placeholder="Type a skill, spell, feature or condition"><button data-a="lookup" style="flex:0 0 auto">Open</button></div><datalist id="lkl">'+Object.keys(GLOSS).sort().map(function(k){return '<option value="'+esc(k)+'">'}).join("")+'</datalist><p class="mut"><small>Tap or hover any (i) mark on the sheet, or any chip below, for a quick summary and a link to the free rules.</small></p></div>';
  var R=REFS[DATA.cur]||{};
  var mine=SKILLS.filter(function(x){return S.skillProf[x[0]]});
  function skChip(x){var k=x[0].toLowerCase(),p=S.skillProf[x[0]]||0;return '<span class="refchip" data-info="'+esc(k)+'" title="'+esc(gk(k)?gk(k).s:x[0])+'"'+(p?' style="font-weight:700"':'')+'>'+esc(x[0])+' '+sg(skillBonus(x[0],x[1]))+' <small>('+x[1].toUpperCase()+(p?', proficient':'')+')</small></span>'}
  h+='<div class="card"><h2>My skills (proficient)</h2>'+(mine.length?mine.map(skChip).join(""):'<span class="mut">None marked on the Sheet tab.</span>')+'<p class="mut"><small>Bonus = ability modifier + proficiency. Tap a skill for its rules. Change proficiencies on the Sheet tab.</small></p></div>';
  h+='<div class="card"><h2>All skills</h2>'+SKILLS.map(skChip).join("")+'</div>';
- h+='<p class="mut"><small>Rules basis: SRD 5.2.1. This work includes material from the System Reference Document 5.2.1 (&quot;SRD 5.2.1&quot;) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.</small></p>'; /* SS-14 (Paralegal SS-01 item 4): the full attribution, once a page */
+ h+='<p class="mut"><small>Rules basis: SRD 5.2.1. This work includes material from the System Reference Document 5.2.1 (&quot;SRD 5.2.1&quot;) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.</small></p>'; /* the full attribution, once a page */
  Object.keys(R).forEach(function(sec){if(sec==="Spells"){h+='<div class="card"><h2>Spells</h2><span class="mut">All spells are on the Spells &amp; Gear tab, with hover text and popups.</span></div>';return}h+='<div class="card"><h2>'+sec+'</h2>'+R[sec].map(function(k){return '<span class="refchip" data-info="'+esc(k)+'" title="'+esc(gk(k).s)+'">'+esc(gk(k).t)+'</span>'}).join("")+'</div>'});
  h+='<div class="card"><h2>Conditions</h2>'+CONDS.filter(function(c){return gk(c)}).map(function(c){return '<span class="refchip" data-info="'+c.toLowerCase()+'" title="'+esc(gk(c).s)+'">'+c+'</span>'}).join("")+'</div>';
  return h;
@@ -980,24 +983,23 @@ document.addEventListener("click",function(e){var t=e.target.closest("[data-info
  var l=e.target.closest("[data-a=lookup]");if(l){var v=$("#lk").value.trim().toLowerCase();if(gk(v))showPop(v);else{$("#lk").value="";ptNeed("#lk",v?"Not in this book: try another word":"Type what to look up first")}}},true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape")hidePop()});
 
-/* LOOK UP ANYTHING (Doc, 2026-12-07; owner: "party tracker should have a spells tab like dm shield so they can look up anything").
+/* LOOK UP ANYTHING.
    Additive only. Offline first: everything this page carries (spells, conditions, skills, rules, feats, features) filters as you type.
-   For anything it does not carry, the same wiki and D&D Beyond searches as the DM Shield's Wiki tab, in a new tab. */
+   For anything it does not carry, the same free rules and D&D Beyond searches as the DM Shield's Rules search tab, in a new tab. */
 function tCards(){var who=(typeof DATA!=="undefined"&&DATA&&DATA.cur)||"",nm=(typeof S!=="undefined"&&S&&S.name)||"this character";
  return '<div class="card"><h2>Cards for '+esc(nm)+'</h2><p>Assemble a deck from this character: spell cards, magic item cards and attack cards, nine to a page, ready to print and cut.</p><div class="row"><a href="SSGMS_Card_Forge.html?who='+encodeURIComponent(who)+'" target="_blank" rel="noopener" style="flex:0 0 auto;text-decoration:none"><button type="button">Assemble '+esc(nm)+'&rsquo;s cards</button></a><a href="SSGMS_Card_Forge.html" target="_blank" rel="noopener" style="flex:0 0 auto;text-decoration:none"><button type="button" class="alt">Open the Card Forge</button></a></div><p class="mut"><small>The Card Forge reads the characters saved in this Party Tracker on this computer. Save here first if you have just changed something.</small></p></div>'}
 var LKU={q:"",kind:"All"};
-var LKU_WIKI="https://dnd2024.wikidot.com/";
 function lkuKind(k){k=String(k||"");if(/spell|cantrip/i.test(k))return "Spells";if(/condition/i.test(k))return "Conditions";if(/skill|ability/i.test(k))return "Skills";if(/rule|mastery/i.test(k))return "Rules";if(/feat\b/i.test(k))return "Feats";return "Features"}
-function lkuUrl(q,kind){q=String(q||"").trim();if(!q)return LKU_WIKI;
- if(kind==="spell")return LKU_WIKI+"spell:"+q.toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+function lkuUrl(q,kind){q=String(q||"").trim();if(!q)return SRD;
+ if(kind==="spell")return SRD+"spells/spell-descriptions.html#"+q.toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
  if(kind==="ddb")return "https://www.dndbeyond.com/search?q="+encodeURIComponent(q);
- return "https://www.google.com/search?q="+encodeURIComponent("site:dnd2024.wikidot.com "+q)}
+ return "https://www.google.com/search?q="+encodeURIComponent("site:5e24srd.com "+q)}
 function lkuResults(){var q=LKU.q.trim().toLowerCase(),keys=Object.keys(GLOSS).sort(),out=[],n=0;
  keys.forEach(function(k){var g=GLOSS[k],kd=lkuKind(g.k);if(LKU.kind!=="All"&&kd!==LKU.kind)return;
   var hay=(k+" "+g.t+" "+g.k+" "+g.s).toLowerCase();if(q&&hay.indexOf(q)<0)return;n++;
   var mine=(typeof S!=="undefined"&&S&&JSON.stringify(S.spells||S.spellList||"").toLowerCase().indexOf(g.t.toLowerCase())>=0&&kd==="Spells");
-  out.push('<div class="card" style="margin:6px 0;padding:8px 10px"><b>'+esc(g.t)+'</b> <small class="mut">'+esc(g.k)+(mine?' &middot; on this sheet':'')+'</small><div style="margin-top:3px">'+esc(g.s)+'</div><small><a href="'+esc(kd==="Spells"?lkuUrl(g.t,"spell"):g.u)+'" target="_blank" rel="noopener">Full text on the wiki</a></small></div>')});
- var online='<div class="card" style="margin:6px 0;padding:8px 10px"><b>'+(n?'Want the full wording, or something not listed?':'Not in this page\'s book.')+'</b><div class="row" style="margin-top:6px"><button data-a="lku-open" data-k="spell" style="flex:0 0 auto">Open &ldquo;'+esc(LKU.q||"...")+'&rdquo; as a spell page</button><button class="alt" data-a="lku-open" data-k="wiki" style="flex:0 0 auto">Search the 5e 2024 wiki</button><button class="alt" data-a="lku-open" data-k="ddb" style="flex:0 0 auto">Search D&amp;D Beyond</button></div><small class="mut">These open in a new tab and need the internet. Everything above works offline.</small></div>';
+  out.push('<div class="card" style="margin:6px 0;padding:8px 10px"><b>'+esc(g.t)+'</b> <small class="mut">'+esc(g.k)+(mine?' &middot; on this sheet':'')+'</small><div style="margin-top:3px">'+esc(g.s)+'</div><small><a href="'+esc(kd==="Spells"?lkuUrl(g.t,"spell"):g.u)+'" target="_blank" rel="noopener">Look it up in the free rules</a></small></div>')});
+ var online='<div class="card" style="margin:6px 0;padding:8px 10px"><b>'+(n?'Want the full wording, or something not listed?':'Not in this page\'s book.')+'</b><div class="row" style="margin-top:6px"><button data-a="lku-open" data-k="spell" style="flex:0 0 auto">Open &ldquo;'+esc(LKU.q||"...")+'&rdquo; in the spell list</button><button class="alt" data-a="lku-open" data-k="srd" style="flex:0 0 auto">Search the free rules</button><button class="alt" data-a="lku-open" data-k="ddb" style="flex:0 0 auto">Search D&amp;D Beyond</button></div><small class="mut">These open in a new tab and need the internet. Everything above works offline.</small></div>';
  return '<p class="mut"><small>'+n+' of '+keys.length+' entries'+(q?' match &ldquo;'+esc(LKU.q)+'&rdquo;':'')+'.</small></p>'+(q&&!n?online+out.join(""):out.slice(0,60).join("")+(n>60?'<p class="mut"><small>Showing the first 60. Type to narrow it.</small></p>':'')+online)}
 function tLookup(){var kinds=["All","Spells","Conditions","Skills","Rules","Feats","Features"];
  return '<div class="card"><h2>Look up anything</h2><div class="row"><input type="text" id="lkuq" value="'+esc(LKU.q)+'" placeholder="Type a spell, condition, skill, rule or feature" autocomplete="off"></div>'+
@@ -1006,7 +1008,7 @@ document.addEventListener("input",function(e){if(e.target&&e.target.id==="lkuq")
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="lkuq"&&LKU.q.trim())window.open(lkuUrl(LKU.q,"spell"),"_blank","noopener")});
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-a^=lku-]");if(!t)return;var a=t.getAttribute("data-a"),k=t.getAttribute("data-k");
  if(a==="lku-kind"){LKU.kind=k;var r=document.getElementById("lkur");if(r)r.innerHTML=lkuResults();var b=document.querySelectorAll("#lkuk button");for(var i=0;i<b.length;i++)b[i].className=(b[i].getAttribute("data-k")===k?"":"alt")+" sm";return}
- if(a==="lku-open"){var q=(LKU.q||"").trim();if(!q){ptNeed("#lkuq","Type what to look up first");return}window.open(lkuUrl(q,k==="wiki"?"":k),"_blank","noopener")}});
+ if(a==="lku-open"){var q=(LKU.q||"").trim();if(!q){ptNeed("#lkuq","Type what to look up first");return}window.open(lkuUrl(q,k==="srd"?"":k),"_blank","noopener")}});
 
 
 var COST={8:0,9:1,10:2,11:3,12:4,13:5,14:7,15:9};
@@ -1288,7 +1290,7 @@ document.addEventListener("click",function(e){
  if(a2==="import"){try{var o2=JSON.parse($("#json").value);S=Object.assign(defaults(DATA.cur),o2);DATA.chars[DATA.cur]=S;save();render();}catch(x){$("#datamsg").textContent="That text could not be read."}return}
  if(a2==="reset"){if($("#datamsg").getAttribute("data-arm")==="1"){S=defaults(DATA.cur);DATA.chars[DATA.cur]=S;save();render();}else{$("#datamsg").setAttribute("data-arm","1");$("#datamsg").textContent="Press Reset again to wipe this sheet and start over."}return}
 });
-/* NetRunner 12-07 (Gandor's walkthrough: "roll results vanish after a few seconds"): off the Roll log's own tab a roll was
+/* off the Roll log's own tab a roll was
    shown for 3.5 seconds and gone. It now stays, with the two rolls before it, until it is tapped away or the next roll comes. */
 function flashLog(){var l=$("#log");if(l)return;var b=document.getElementById("roll-flash");if(!b){b=document.createElement("div");b.id="roll-flash";b.title="Tap to close";b.style.cssText="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#2b1d12;color:#f3e9d2;padding:10px 16px;border-radius:10px;z-index:99;box-shadow:0 2px 10px #0008;max-width:92vw;cursor:pointer";b.addEventListener("click",function(){b.remove()});document.body.appendChild(b)}
  b.innerHTML=logLines.slice(0,3).map(function(x,i){return '<div style="'+(i?'opacity:.6;font-size:.9em':'')+'">'+x+'</div>'}).join("")+'<div style="opacity:.55;font-size:.75em;margin-top:4px">Tap to close. The whole list is under Roll log.</div>'}
@@ -1364,7 +1366,7 @@ function exportStylizedPdfSheet(ch){
   var purseParts=["pp","gp","ep","sp","cp"].filter(function(k){return Number(coins[k])>0;}).map(function(k){return Number(coins[k])+" "+k;});
   var purseTxt=purseParts.length?purseParts.join(", "):"0 gp";
 
-  var htmlDoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSGMS - Simulacrum Studios Gm Suite - Party Tracker</title><style>'+
+  var htmlDoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSGMS - Simulacrum Studios GM Suite - Party Tracker</title><style>'+
     '@page{size:letter;margin:0.45in}'+
     '*{box-sizing:border-box}'+
     'body{margin:0;background:#efe4c8;color:#24170e;font:13.5px/1.4 Georgia,"Times New Roman",serif}'+
@@ -1493,9 +1495,7 @@ function impExports(items){
 document.addEventListener("change",function(e){if(e.target.id!=="impfile")return;var fs=[].slice.call(e.target.files||[]),items=[],n=0;if(!fs.length)return;
  fs.forEach(function(f){var r=new FileReader();r.onload=function(){items.push({name:f.name,text:String(r.result)});if(++n===fs.length)impExports(items)};r.onerror=function(){items.push({name:f.name,text:""});if(++n===fs.length)impExports(items)};r.readAsText(f)})});
 
-/* Character Forge v1 - one-tap pre-generated characters for the Party Tracker (Doc, 2026-11-26, owner 16:31:
-   "a ... button that just makes them a character based on species and class they specify and level, it should scale
-   equipment items and all character aspects ... they fill in name and any backstory").
+/* Character Forge v1 - one-tap pre-generated characters for the Party Tracker.
    Pure: CharForge.build(opts) returns a character object in the Party Tracker's own shape (baseDef fields). No DOM.
    Rules basis: SRD 5.2.1. Feature and trait lines are short paraphrases for table use, not book text.
    Choices a player would make (spells, feats, subclass) are made sensibly and listed in mathNotes as "picked for you". */
@@ -1529,21 +1529,9 @@ document.addEventListener("change",function(e){if(e.target.id!=="impfile")return
   /* ------------------------------------------------------------------ BACKGROUNDS (2024: three abilities, two skills, tool, origin feat) */
   CF.BACKGROUNDS = {
     "Acolyte": { ab: ["int", "wis", "cha"], sk: ["Insight", "Religion"], tool: "Calligrapher's Supplies", feat: "Magic Initiate (Cleric)" },
-    "Artisan": { ab: ["str", "dex", "int"], sk: ["Investigation", "Persuasion"], tool: "Artisan's Tools (one kind)", feat: "Crafter" },
-    "Charlatan": { ab: ["dex", "con", "cha"], sk: ["Deception", "Sleight of Hand"], tool: "Forgery Kit", feat: "Skilled" },
     "Criminal": { ab: ["dex", "con", "int"], sk: ["Sleight of Hand", "Stealth"], tool: "Thieves' Tools", feat: "Alert" },
-    "Entertainer": { ab: ["str", "dex", "cha"], sk: ["Acrobatics", "Performance"], tool: "Musical Instrument", feat: "Musician" },
-    "Farmer": { ab: ["str", "con", "wis"], sk: ["Animal Handling", "Nature"], tool: "Carpenter's Tools", feat: "Tough" },
-    "Guard": { ab: ["str", "int", "wis"], sk: ["Athletics", "Perception"], tool: "Gaming Set", feat: "Alert" },
-    "Guide": { ab: ["dex", "con", "wis"], sk: ["Stealth", "Survival"], tool: "Cartographer's Tools", feat: "Magic Initiate (Druid)" },
-    "Hermit": { ab: ["con", "wis", "cha"], sk: ["Medicine", "Religion"], tool: "Herbalism Kit", feat: "Healer" },
-    "Merchant": { ab: ["con", "int", "cha"], sk: ["Animal Handling", "Persuasion"], tool: "Navigator's Tools", feat: "Lucky" },
-    "Noble": { ab: ["str", "int", "cha"], sk: ["History", "Persuasion"], tool: "Gaming Set", feat: "Skilled" },
     "Sage": { ab: ["con", "int", "wis"], sk: ["Arcana", "History"], tool: "Calligrapher's Supplies", feat: "Magic Initiate (Wizard)" },
-    "Sailor": { ab: ["str", "dex", "wis"], sk: ["Acrobatics", "Perception"], tool: "Navigator's Tools", feat: "Brawler" },
-    "Scribe": { ab: ["dex", "int", "wis"], sk: ["Investigation", "Perception"], tool: "Calligrapher's Supplies", feat: "Skilled" },
-    "Soldier": { ab: ["str", "dex", "con"], sk: ["Athletics", "Intimidation"], tool: "Gaming Set", feat: "Savage Attacker" },
-    "Wayfarer": { ab: ["dex", "wis", "cha"], sk: ["Insight", "Stealth"], tool: "Thieves' Tools", feat: "Lucky" }
+    "Soldier": { ab: ["str", "dex", "con"], sk: ["Athletics", "Intimidation"], tool: "Gaming Set", feat: "Savage Attacker" }
   };
 
   /* ------------------------------------------------------------------ SPELL PICKS (recommended, by spell level) ---------- */
@@ -1578,7 +1566,7 @@ document.addEventListener("change",function(e){if(e.target.id!=="impfile")return
     warlock: [["Eldritch Blast", "Minor Illusion", "Mage Hand", "Prestidigitation", "Chill Touch"],
       ["Hex", "Armor of Agathys", "Hellish Rebuke", "Protection from Evil and Good", "Charm Person"],
       ["Misty Step", "Hold Person", "Invisibility", "Mirror Image", "Suggestion"],
-      ["Counterspell", "Hunger of Hadar", "Fly", "Dispel Magic", "Summon Fiend"], ["Banishment", "Dimension Door", "Shadow of Moil"], ["Hold Monster", "Synaptic Static", "Scrying"],
+      ["Counterspell", "Hypnotic Pattern", "Fly", "Dispel Magic", "Summon Fiend"], ["Banishment", "Dimension Door", "Shadow of Moil"], ["Hold Monster", "Synaptic Static", "Scrying"],
       ["Arcane Gate", "Circle of Death"], ["Finger of Death", "Plane Shift"], ["Power Word Stun", "Demiplane"], ["Foresight", "Imprisonment"]],
     paladin: [[], ["Bless", "Cure Wounds", "Shield of Faith", "Command", "Heroism", "Divine Favor", "Protection from Evil and Good"],
       ["Aid", "Find Steed", "Lesser Restoration", "Zone of Truth", "Magic Weapon"], ["Revivify", "Aura of Vitality", "Dispel Magic", "Remove Curse", "Blinding Smite"],
@@ -1599,34 +1587,34 @@ document.addEventListener("change",function(e){if(e.target.id!=="impfile")return
     Barbarian: { hd: 12, pri: ["str", "con", "dex", "wis", "cha", "int"], saves: ["str", "con"], skN: 2, sk: ["Athletics", "Perception", "Survival", "Intimidation", "Animal Handling", "Nature"], armor: "medium", shield: true, wpn: [["Greataxe", "1d12", "slashing", "str", "Heavy, two-handed; mastery Cleave"], ["Handaxe (x4)", "1d6", "slashing", "str", "Light, thrown 20/60; mastery Vex"]], mastery: 2, bg: "Soldier", sub: "Path of the Berserker", unarmored: "con",
       res: function (l) { return [{ name: "Rage", max: at([2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6], l), rest: "long", note: "Regain one on a short rest" }]; },
       f: { 1: ["Rage (bonus action: extra damage on Str attacks, resistance to bludgeoning, piercing and slashing, advantage on Str checks and saves)", "Unarmored Defense (AC 10 + Dex + Con)", "Weapon Mastery (2 weapons)"], 2: ["Danger Sense (advantage on Dex saves you can see coming)", "Reckless Attack"], 3: ["Path of the Berserker: Frenzy (extra damage on Reckless turns)", "Primal Knowledge (one more skill; Str for some checks while raging)"], 5: ["Extra Attack", "Fast Movement (+10 ft)"], 6: ["Mindless Rage (immune to Charmed and Frightened while raging)"], 7: ["Feral Instinct (advantage on initiative)", "Instinctive Pounce"], 9: ["Brutal Strike (forgo advantage for +1d10 and an effect)"], 10: ["Retaliation (reaction attack when hit in melee)"], 11: ["Relentless Rage (Con save to stay at 1 HP)"], 13: ["Improved Brutal Strike"], 14: ["Intimidating Presence"], 15: ["Persistent Rage"], 17: ["Improved Brutal Strike (2d10, two effects)"], 18: ["Indomitable Might"], 20: ["Primal Champion (Str and Con +4, max 25)"] } },
-    Bard: { hd: 8, pri: ["cha", "dex", "con", "wis", "int", "str"], saves: ["dex", "cha"], skN: 3, sk: ["Persuasion", "Deception", "Performance", "Insight", "Perception", "Acrobatics", "Stealth"], armor: "light", wpn: [["Rapier", "1d8", "piercing", "dex", "Finesse; mastery Vex"], ["Dagger", "1d4", "piercing", "dex", "Finesse, light, thrown 20/60"]], bg: "Entertainer", sub: "College of Lore", cast: "full", ab: "cha", list: "bard", cants: [2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+    Bard: { hd: 8, pri: ["cha", "dex", "con", "wis", "int", "str"], saves: ["dex", "cha"], skN: 3, sk: ["Persuasion", "Deception", "Performance", "Insight", "Perception", "Acrobatics", "Stealth"], armor: "light", wpn: [["Rapier", "1d8", "piercing", "dex", "Finesse; mastery Vex"], ["Dagger", "1d4", "piercing", "dex", "Finesse, light, thrown 20/60"]], bg: "Acolyte", sub: "College of Lore", cast: "full", ab: "cha", list: "bard", cants: [2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
       res: function (l, m) { return [{ name: "Bardic Inspiration (d" + upto({ 1: 6, 5: 8, 10: 10, 15: 12 }, l) + ")", max: Math.max(1, m.cha), rest: l >= 5 ? "short" : "long" }]; },
       f: { 1: ["Bardic Inspiration", "Spellcasting"], 2: ["Expertise (two skills)", "Jack of All Trades (half proficiency on other checks)"], 3: ["College of Lore: Bonus Proficiencies (three skills)", "Cutting Words (reaction: spend Inspiration to reduce a roll)"], 5: ["Font of Inspiration (Inspiration back on a short rest)"], 6: ["Magical Discoveries (two spells from any class list)"], 7: ["Countercharm"], 9: ["Expertise (two more skills)"], 10: ["Magical Secrets (choose spells from any list)"], 14: ["Peerless Skill"], 18: ["Superior Inspiration"], 20: ["Words of Creation"] } },
     Cleric: { hd: 8, pri: ["wis", "con", "str", "cha", "dex", "int"], saves: ["wis", "cha"], skN: 2, sk: ["Insight", "Medicine", "Persuasion", "Religion", "History"], armor: "heavy", shield: true, wpn: [["Mace", "1d6", "bludgeoning", "str", "Mastery Sap"]], bg: "Acolyte", sub: "Life Domain", cast: "full", ab: "wis", list: "divine", cants: [3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], always: { 3: ["Aid", "Bless", "Cure Wounds", "Lesser Restoration"], 5: ["Mass Healing Word", "Revivify"], 7: ["Aura of Life", "Death Ward"], 9: ["Greater Restoration", "Mass Cure Wounds"] },
       res: function (l) { return [{ name: "Channel Divinity (Divine Spark, Turn Undead" + (l >= 3 ? ", Preserve Life" : "") + ")", max: l < 2 ? 0 : upto({ 2: 2, 6: 3, 18: 4 }, l), rest: "cd" }]; },
       f: { 1: ["Spellcasting", "Divine Order: Protector (martial weapons, heavy armor)"], 2: ["Channel Divinity: Divine Spark (heal or harm 1d8 + Wis)", "Channel Divinity: Turn Undead"], 3: ["Life Domain: Disciple of Life (healing spells heal 2 + slot level more)", "Life Domain Spells (always prepared)", "Preserve Life (Channel Divinity: divide 5 x level HP)"], 5: ["Sear Undead"], 6: ["Blessed Healer (heal yourself when you heal others)"], 7: ["Blessed Strikes: Potent Spellcasting (+Wis to cantrip damage)"], 10: ["Divine Intervention"], 14: ["Improved Blessed Strikes"], 17: ["Supreme Healing (healing dice are maximum)"], 20: ["Greater Divine Intervention"] } },
-    Druid: { hd: 8, pri: ["wis", "con", "dex", "int", "cha", "str"], saves: ["int", "wis"], skN: 2, sk: ["Nature", "Perception", "Survival", "Animal Handling", "Insight", "Medicine"], armor: "light", shield: true, wpn: [["Quarterstaff", "1d6", "bludgeoning", "str", "Versatile 1d8; mastery Topple"], ["Sickle", "1d4", "slashing", "str", "Light"]], bg: "Guide", sub: "Circle of the Land", cast: "full", ab: "wis", list: "druid", cants: [2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+    Druid: { hd: 8, pri: ["wis", "con", "dex", "int", "cha", "str"], saves: ["int", "wis"], skN: 2, sk: ["Nature", "Perception", "Survival", "Animal Handling", "Insight", "Medicine"], armor: "light", shield: true, wpn: [["Quarterstaff", "1d6", "bludgeoning", "str", "Versatile 1d8; mastery Topple"], ["Sickle", "1d4", "slashing", "str", "Light"]], bg: "Sage", sub: "Circle of the Land", cast: "full", ab: "wis", list: "druid", cants: [2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
       res: function (l) { return [{ name: "Wild Shape", max: l < 2 ? 0 : upto({ 2: 2, 6: 3, 17: 4 }, l), rest: "cd" }]; },
       f: { 1: ["Spellcasting", "Druidic", "Primal Order: Magician (extra cantrip, +Wis to Arcana/Nature)"], 2: ["Wild Shape", "Wild Companion (Find Familiar with a Wild Shape use)"], 3: ["Circle of the Land: Circle Spells (by land type)", "Land's Aid (Wild Shape use: damage and healing)"], 5: ["Wild Resurgence"], 6: ["Natural Recovery"], 7: ["Elemental Fury: Potent Spellcasting"], 10: ["Nature's Ward"], 14: ["Nature's Sanctuary"], 15: ["Improved Elemental Fury"], 18: ["Beast Spells (cast in Wild Shape)"], 20: ["Archdruid"] } },
     Fighter: { hd: 10, pri: ["str", "con", "dex", "wis", "cha", "int"], saves: ["str", "con"], skN: 2, sk: ["Athletics", "Perception", "Intimidation", "Survival", "Acrobatics", "Insight"], armor: "heavy", shield: true, wpn: [["Longsword", "1d8", "slashing", "str", "Versatile 1d10; mastery Sap"], ["Javelin (x8)", "1d6", "piercing", "str", "Thrown 30/120; mastery Slow"]], mastery: 3, bg: "Soldier", sub: "Champion", asi: [4, 6, 8, 12, 14, 16],
       res: function (l) { return [{ name: "Second Wind (1d10 + level HP)", max: upto({ 1: 2, 4: 3, 10: 4 }, l), rest: "short", note: "One back on a short rest" }, { name: "Action Surge", max: l < 2 ? 0 : (l >= 17 ? 2 : 1), rest: "short" }, { name: "Indomitable (reroll a save)", max: l < 9 ? 0 : upto({ 9: 1, 13: 2, 17: 3 }, l), rest: "long" }]; },
       f: { 1: ["Fighting Style: Defense (+1 AC in armor, included)", "Second Wind", "Weapon Mastery (3 weapons)"], 2: ["Action Surge", "Tactical Mind (spend Second Wind to add 1d10 to a failed check)"], 3: ["Champion: Improved Critical (crit on 19-20)", "Remarkable Athlete"], 5: ["Extra Attack", "Tactical Shift"], 7: ["Champion: Additional Fighting Style"], 9: ["Indomitable", "Tactical Master"], 10: ["Champion: Heroic Warrior"], 11: ["Two Extra Attacks (3 attacks)"], 13: ["Studied Attacks"], 15: ["Champion: Superior Critical (crit on 18-20)"], 18: ["Champion: Survivor"], 20: ["Three Extra Attacks (4 attacks)"] } },
-    Monk: { hd: 8, pri: ["dex", "wis", "con", "str", "int", "cha"], saves: ["str", "dex"], skN: 2, sk: ["Acrobatics", "Stealth", "Insight", "Athletics", "Perception", "History"], armor: "none", wpn: [["Unarmed Strike", "md", "bludgeoning", "dex", "Martial Arts die"], ["Spear", "1d6", "piercing", "dex", "Monk weapon; uses Martial Arts die if higher"]], bg: "Hermit", sub: "Warrior of the Open Hand", unarmored: "wis",
+    Monk: { hd: 8, pri: ["dex", "wis", "con", "str", "int", "cha"], saves: ["str", "dex"], skN: 2, sk: ["Acrobatics", "Stealth", "Insight", "Athletics", "Perception", "History"], armor: "none", wpn: [["Unarmed Strike", "md", "bludgeoning", "dex", "Martial Arts die"], ["Spear", "1d6", "piercing", "dex", "Monk weapon; uses Martial Arts die if higher"]], bg: "Criminal", sub: "Warrior of the Open Hand", unarmored: "wis",
       res: function (l) { return [{ name: "Focus Points", max: l < 2 ? 0 : l, rest: "short", pool: true }]; },
       f: { 1: ["Martial Arts (die d6, d8 at 5, d10 at 11, d12 at 17; bonus action unarmed strike)", "Unarmored Defense (AC 10 + Dex + Wis)"], 2: ["Monk's Focus: Flurry of Blows, Patient Defense, Step of the Wind", "Unarmored Movement (+10 ft)", "Uncanny Metabolism"], 3: ["Deflect Attacks", "Open Hand Technique (Flurry hits can push, topple or stop reactions)"], 4: ["Slow Fall"], 5: ["Extra Attack", "Stunning Strike"], 6: ["Empowered Strikes", "Wholeness of Body"], 7: ["Evasion"], 9: ["Acrobatic Movement"], 10: ["Heightened Focus", "Self-Restoration"], 11: ["Fleet Step"], 13: ["Deflect Energy"], 14: ["Disciplined Survivor"], 15: ["Perfect Focus"], 17: ["Quivering Palm"], 18: ["Superior Defense"], 20: ["Body and Mind (Dex and Wis +4, max 25)"] } },
-    Paladin: { hd: 10, pri: ["str", "cha", "con", "wis", "dex", "int"], saves: ["wis", "cha"], skN: 2, sk: ["Athletics", "Persuasion", "Insight", "Religion", "Intimidation", "Medicine"], armor: "heavy", shield: true, wpn: [["Longsword", "1d8", "slashing", "str", "Versatile 1d10; mastery Sap"], ["Javelin (x6)", "1d6", "piercing", "str", "Thrown 30/120; mastery Slow"]], mastery: 2, bg: "Noble", sub: "Oath of Devotion", cast: "half", ab: "cha", list: "paladin", always: { 2: ["Divine Smite"], 3: ["Protection from Evil and Good", "Shield of Faith"], 5: ["Aid", "Zone of Truth", "Find Steed"], 9: ["Beacon of Hope", "Dispel Magic"], 13: ["Freedom of Movement", "Guardian of Faith"], 17: ["Commune", "Flame Strike"] },
+    Paladin: { hd: 10, pri: ["str", "cha", "con", "wis", "dex", "int"], saves: ["wis", "cha"], skN: 2, sk: ["Athletics", "Persuasion", "Insight", "Religion", "Intimidation", "Medicine"], armor: "heavy", shield: true, wpn: [["Longsword", "1d8", "slashing", "str", "Versatile 1d10; mastery Sap"], ["Javelin (x6)", "1d6", "piercing", "str", "Thrown 30/120; mastery Slow"]], mastery: 2, bg: "Soldier", sub: "Oath of Devotion", cast: "half", ab: "cha", list: "paladin", always: { 2: ["Divine Smite"], 3: ["Protection from Evil and Good", "Shield of Faith"], 5: ["Aid", "Zone of Truth", "Find Steed"], 9: ["Beacon of Hope", "Dispel Magic"], 13: ["Freedom of Movement", "Guardian of Faith"], 17: ["Commune", "Flame Strike"] },
       res: function (l) { return [{ name: "Lay on Hands (HP pool)", max: 5 * l, rest: "long", pool: true }, { name: "Channel Divinity (Divine Sense, Sacred Weapon)", max: l < 3 ? 0 : (l >= 11 ? 3 : 2), rest: "cd" }]; },
       f: { 1: ["Lay on Hands", "Spellcasting", "Weapon Mastery (2 weapons)"], 2: ["Fighting Style: Defense (+1 AC in armor, included)", "Paladin's Smite (Divine Smite always prepared)"], 3: ["Channel Divinity: Divine Sense", "Oath of Devotion: Sacred Weapon (Cha to attack rolls, 10 minutes)", "Oath Spells (always prepared)"], 5: ["Extra Attack", "Faithful Steed (Find Steed always prepared)"], 6: ["Aura of Protection (+Cha to saves within 10 ft)"], 7: ["Aura of Devotion (immune to Charmed in the aura)"], 9: ["Abjure Foes"], 10: ["Aura of Courage"], 11: ["Radiant Strikes (+1d8 radiant on melee hits)"], 14: ["Restoring Touch"], 15: ["Smite of Protection"], 18: ["Aura Expansion (30 ft)"], 20: ["Holy Nimbus"] } },
-    Ranger: { hd: 10, pri: ["dex", "wis", "con", "str", "int", "cha"], saves: ["str", "dex"], skN: 3, sk: ["Perception", "Stealth", "Survival", "Nature", "Insight", "Athletics", "Animal Handling"], armor: "medium", wpn: [["Longbow", "1d8", "piercing", "dex", "Range 150/600, two-handed; mastery Slow"], ["Shortsword (x2)", "1d6", "piercing", "dex", "Finesse, light; mastery Vex"]], mastery: 2, bg: "Guide", sub: "Hunter", cast: "half", ab: "wis", list: "ranger", always: { 1: ["Hunter's Mark"] },
+    Ranger: { hd: 10, pri: ["dex", "wis", "con", "str", "int", "cha"], saves: ["str", "dex"], skN: 3, sk: ["Perception", "Stealth", "Survival", "Nature", "Insight", "Athletics", "Animal Handling"], armor: "medium", wpn: [["Longbow", "1d8", "piercing", "dex", "Range 150/600, two-handed; mastery Slow"], ["Shortsword (x2)", "1d6", "piercing", "dex", "Finesse, light; mastery Vex"]], mastery: 2, bg: "Soldier", sub: "Hunter", cast: "half", ab: "wis", list: "ranger", always: { 1: ["Hunter's Mark"] },
       res: function (l) { return [{ name: "Favored Enemy (Hunter's Mark free casts)", max: upto({ 1: 2, 5: 3, 9: 4, 13: 5, 17: 6 }, l), rest: "long" }]; },
       f: { 1: ["Favored Enemy (Hunter's Mark always prepared)", "Spellcasting", "Weapon Mastery (2 weapons)"], 2: ["Deft Explorer (Expertise in one skill, two languages)", "Fighting Style: Archery (+2 to ranged attacks, included)"], 3: ["Hunter: Hunter's Lore", "Hunter's Prey (Colossus Slayer or Horde Breaker)"], 5: ["Extra Attack"], 6: ["Roving (+10 ft, climb and swim speed)"], 7: ["Hunter: Defensive Tactics"], 9: ["Expertise (two skills)"], 10: ["Tireless"], 11: ["Hunter: Superior Hunter's Prey"], 13: ["Relentless Hunter"], 14: ["Nature's Veil"], 15: ["Hunter: Superior Hunter's Defense"], 17: ["Precise Hunter"], 18: ["Feral Senses"], 20: ["Foe Slayer"] } },
     Rogue: { hd: 8, pri: ["dex", "con", "int", "wis", "cha", "str"], saves: ["dex", "int"], skN: 4, sk: ["Stealth", "Perception", "Acrobatics", "Sleight of Hand", "Deception", "Investigation", "Insight"], armor: "light", wpn: [["Rapier", "1d8", "piercing", "dex", "Finesse; mastery Vex"], ["Shortbow", "1d6", "piercing", "dex", "Range 80/320; mastery Vex"], ["Dagger (x2)", "1d4", "piercing", "dex", "Finesse, light, thrown 20/60; mastery Nick"]], mastery: 2, bg: "Criminal", sub: "Thief", asi: [4, 8, 10, 12, 16],
       res: function () { return []; },
       f: { 1: ["Expertise (two skills)", "Sneak Attack", "Thieves' Cant", "Weapon Mastery (2 weapons)"], 2: ["Cunning Action (bonus action Dash, Disengage or Hide)"], 3: ["Thief: Fast Hands", "Second-Story Work", "Steady Aim"], 5: ["Cunning Strike", "Uncanny Dodge"], 6: ["Expertise (two more)"], 7: ["Evasion", "Reliable Talent"], 9: ["Thief: Supreme Sneak"], 11: ["Improved Cunning Strike"], 13: ["Thief: Use Magic Device"], 14: ["Devious Strikes"], 15: ["Slippery Mind"], 17: ["Thief: Thief's Reflexes"], 18: ["Elusive"], 20: ["Stroke of Luck"] } },
-    Sorcerer: { hd: 6, pri: ["cha", "con", "dex", "wis", "int", "str"], saves: ["con", "cha"], skN: 2, sk: ["Arcana", "Persuasion", "Deception", "Insight", "Intimidation", "Religion"], armor: "none", wpn: [["Dagger (x2)", "1d4", "piercing", "dex", "Finesse, light, thrown 20/60"]], bg: "Sage", sub: "Draconic Sorcery", cast: "full", ab: "cha", list: "sorc", cants: [4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], prep: [2, 4, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 17, 18, 18, 19, 20, 21, 22], always: { 3: ["Alter Self", "Chromatic Orb", "Command", "Dragon's Breath"], 5: ["Fear", "Fly"], 7: ["Arcane Eye", "Charm Monster"], 9: ["Legend Lore", "Summon Dragon"] }, draconic: true,
+    Sorcerer: { hd: 6, pri: ["cha", "con", "dex", "wis", "int", "str"], saves: ["con", "cha"], skN: 2, sk: ["Arcana", "Persuasion", "Deception", "Insight", "Intimidation", "Religion"], armor: "none", wpn: [["Dagger (x2)", "1d4", "piercing", "dex", "Finesse, light, thrown 20/60"]], bg: "Acolyte", sub: "Draconic Sorcery", cast: "full", ab: "cha", list: "sorc", cants: [4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], prep: [2, 4, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 17, 18, 18, 19, 20, 21, 22], always: { 3: ["Alter Self", "Chromatic Orb", "Command", "Dragon's Breath"], 5: ["Fear", "Fly"], 7: ["Arcane Eye", "Charm Monster"], 9: ["Legend Lore", "Summon Dragon"] }, draconic: true,
       res: function (l) { return [{ name: "Sorcery Points", max: l < 2 ? 0 : l, rest: "long", pool: true }, { name: "Innate Sorcery", max: 2, rest: "long" }]; },
       f: { 1: ["Spellcasting", "Innate Sorcery (+1 spell DC, advantage on spell attacks, 1 minute)"], 2: ["Font of Magic", "Metamagic (two options: Quickened Spell, Twinned Spell)"], 3: ["Draconic Sorcery: Draconic Resilience (+1 HP per level; AC 10 + Dex + Cha unarmored, included)", "Draconic Spells (always prepared)"], 5: ["Sorcerous Restoration"], 6: ["Elemental Affinity (+Cha to one damage type, resistance)"], 7: ["Sorcery Incarnate"], 10: ["Metamagic (two more)"], 14: ["Dragon Wings"], 17: ["Metamagic (two more)"], 18: ["Dragon Companion"], 20: ["Arcane Apotheosis"] } },
-    Warlock: { hd: 8, pri: ["cha", "con", "dex", "wis", "int", "str"], saves: ["wis", "cha"], skN: 2, sk: ["Arcana", "Deception", "Intimidation", "Investigation", "History", "Nature"], armor: "light", wpn: [["Dagger (x2)", "1d4", "piercing", "dex", "Finesse, light, thrown 20/60"], ["Light Crossbow", "1d8", "piercing", "dex", "Range 80/320"]], bg: "Charlatan", sub: "Fiend Patron", cast: "pact", ab: "cha", list: "warlock", cants: [2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], prep: [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15], always: { 3: ["Burning Hands", "Command", "Scorching Ray", "Suggestion"], 5: ["Fireball", "Stinking Cloud"], 7: ["Fire Shield", "Wall of Fire"], 9: ["Geas", "Insect Plague"] },
+    Warlock: { hd: 8, pri: ["cha", "con", "dex", "wis", "int", "str"], saves: ["wis", "cha"], skN: 2, sk: ["Arcana", "Deception", "Intimidation", "Investigation", "History", "Nature"], armor: "light", wpn: [["Dagger (x2)", "1d4", "piercing", "dex", "Finesse, light, thrown 20/60"], ["Light Crossbow", "1d8", "piercing", "dex", "Range 80/320"]], bg: "Acolyte", sub: "Fiend Patron", cast: "pact", ab: "cha", list: "warlock", cants: [2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], prep: [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15], always: { 3: ["Burning Hands", "Command", "Scorching Ray", "Suggestion"], 5: ["Fireball", "Stinking Cloud"], 7: ["Fire Shield", "Wall of Fire"], 9: ["Geas", "Insect Plague"] },
       res: function (l) { return [{ name: "Magical Cunning (regain half pact slots)", max: l < 2 ? 0 : 1, rest: "long" }]; },
       f: { 1: ["Eldritch Invocations (Agonizing Blast, Armor of Shadows)", "Pact Magic"], 2: ["Magical Cunning"], 3: ["Fiend Patron: Dark One's Blessing (temp HP when you drop a foe)", "Patron spells (always prepared)"], 5: ["Invocations: Eldritch Spear or Repelling Blast"], 6: ["Fiend: Dark One's Own Luck"], 9: ["Contact Patron"], 10: ["Fiend: Fiendish Resilience"], 11: ["Mystic Arcanum (6th level)"], 13: ["Mystic Arcanum (7th)"], 14: ["Fiend: Hurl Through Hell"], 15: ["Mystic Arcanum (8th)"], 17: ["Mystic Arcanum (9th)"], 20: ["Eldritch Master"] } },
     Wizard: { hd: 6, pri: ["int", "con", "dex", "wis", "cha", "str"], saves: ["int", "wis"], skN: 2, sk: ["Arcana", "Investigation", "History", "Insight", "Medicine", "Religion"], armor: "none", wpn: [["Quarterstaff", "1d6", "bludgeoning", "str", "Versatile 1d8"], ["Dagger", "1d4", "piercing", "dex", "Finesse, light, thrown 20/60"]], bg: "Sage", sub: "Evoker", cast: "full", ab: "int", list: "arcane", cants: [3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], prep: [4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 18, 19, 21, 22, 23, 24, 25], mageArmor: true,
@@ -1650,7 +1638,7 @@ document.addEventListener("change",function(e){if(e.target.id!=="impfile")return
     11: [["Ring of Resistance", "Resistance to one damage type, set by its gem (attunement)"], ["Boots of Speed", "Bonus action: double speed for 10 minutes (attunement)"]],
     17: [["Amulet of Health", "Constitution becomes 19 (attunement)"], ["Cloak of Displacement", "Attacks against you have disadvantage until you are hit (attunement)"]]
   };
-  var CASTER_ITEM = { 5: ["Wand of the War Mage, +1", "+1 to spell attack rolls (attunement by a spellcaster)"], 11: ["Wand of the War Mage, +2", "+2 to spell attack rolls"], 17: ["Rod of the Pact Keeper or Wand of the War Mage, +3", "+3 to spell attacks and spell DC (warlock rod) - Kev's call"] };
+  var CASTER_ITEM = { 5: ["Wand of the War Mage, +1", "+1 to spell attack rolls (attunement by a spellcaster)"], 11: ["Wand of the War Mage, +2", "+2 to spell attack rolls"], 17: ["Rod of the Pact Keeper or Wand of the War Mage, +3", "+3 to spell attacks and spell DC (warlock rod) - the DM's call"] };
   var GOLD = [[1, 0], [5, 500], [11, 5000], [17, 20000]];
   var PACK = {
     Barbarian: "Explorer's Pack", Bard: "Entertainer's Pack", Cleric: "Priest's Pack", Druid: "Explorer's Pack", Fighter: "Dungeoneer's Pack", Monk: "Explorer's Pack",
@@ -1705,9 +1693,9 @@ document.addEventListener("change",function(e){if(e.target.id!=="impfile")return
     Object.keys(skills).filter(function (k) { return C.sk.indexOf(k) >= 0 || BG.sk.indexOf(k) >= 0; }).slice(0, exN).forEach(function (k) { skills[k] = 2; });
 
     // HP
-    var conM = M.con, per = (SPx.hpPer || 0) + (C.draconic && l >= 3 ? 1 : 0) + (BG.feat === "Tough" ? 2 : 0);
+    var conM = M.con, per = (SPx.hpPer || 0) + (C.draconic && l >= 3 ? 1 : 0);
     var hpMax = C.hd + conM + (l - 1) * (Math.floor(C.hd / 2) + 1 + conM) + per * l;
-    notes.push("HP " + hpMax + " = level 1: d" + C.hd + " max (" + C.hd + ") + Con " + sg(conM) + (l > 1 ? "; levels 2-" + l + ": average " + (Math.floor(C.hd / 2) + 1) + " + Con " + sg(conM) + " each" : "") + (per ? "; +" + per + " per level (" + [SPx.hpPer ? "Dwarven Toughness" : "", C.draconic && l >= 3 ? "Draconic Resilience" : "", BG.feat === "Tough" ? "Tough" : ""].filter(Boolean).join(", ") + ")" : "") + ".");
+    notes.push("HP " + hpMax + " = level 1: d" + C.hd + " max (" + C.hd + ") + Con " + sg(conM) + (l > 1 ? "; levels 2-" + l + ": average " + (Math.floor(C.hd / 2) + 1) + " + Con " + sg(conM) + " each" : "") + (per ? "; +" + per + " per level (" + [SPx.hpPer ? "Dwarven Toughness" : "", C.draconic && l >= 3 ? "Draconic Resilience" : ""].filter(Boolean).join(", ") + ")" : "") + ".");
 
     // armor & AC
     var arm = null, acNote, ac, items = [], am = armorMagic(l), wm = magic(l), shield = !!C.shield && opts.cls !== "Ranger";
@@ -1792,7 +1780,7 @@ document.addEventListener("change",function(e){if(e.target.id!=="impfile")return
     var wonder = []; [5, 11, 17].forEach(function (t) { if (l >= t) wonder = wonder.concat(WONDER[t]); });
     if (C.cast && C.cast !== "half" && l >= 5) wonder.push(upto(CASTER_ITEM, l));
     wonder = wonder.filter(function (w) { return !(w[0] === "Cloak of Protection" && false); });
-    wonder.forEach(function (w) { items.push([w[0], 1, 1, w[1] + " - magic item: confirm with Kev", 0]); });
+    wonder.forEach(function (w) { items.push([w[0], 1, 1, w[1] + " - magic item: confirm with your DM", 0]); });
     var pots = l >= 11 ? 3 : 2;
     items.push(["Potion of Healing", pots, 0.5, "Bonus Action to drink it or give it to a creature within 5 ft: regain 2d4 + 2 HP.", 50]);
     if (l >= 5) items.push(["Potion of Greater Healing", l >= 11 ? 2 : 1, 0.5, "Regain 4d4 + 4 HP.", 100]);
@@ -1801,17 +1789,16 @@ document.addEventListener("change",function(e){if(e.target.id!=="impfile")return
     items.push([BG.tool, 1, 5, "From your background.", 10]);
     var gp = upto({ 1: 15, 5: 500, 11: 5000, 17: 20000 }, l) + 0;
     var magicCount = wonder.length + (wm ? 1 : 0) + (am ? 1 : 0);
-    notes.push("Gear for level " + l + ": class kit" + (l >= 3 && C.armor === "light" ? " (armor upgraded)" : "") + (wm ? "; +" + wm + " main weapon" : "") + (am ? "; +" + am + " armor" : "") + (wonder.length ? "; " + wonder.map(function (w) { return w[0]; }).join(", ") : "") + "; " + gp + " gp. Doc's own tier guide (not a book table): " + magicCount + " magic items at this level. Your DM approves or swaps every magic item.");
+    notes.push("Gear for level " + l + ": class kit" + (l >= 3 && C.armor === "light" ? " (armor upgraded)" : "") + (wm ? "; +" + wm + " main weapon" : "") + (am ? "; +" + am + " armor" : "") + (wonder.length ? "; " + wonder.map(function (w) { return w[0]; }).join(", ") : "") + "; " + gp + " gp. Our own tier guide (not a book table): " + magicCount + " magic items at this level. Your DM approves or swaps every magic item.");
 
     // features
     var feats = [], fl = Object.keys(C.f).map(Number).sort(function (a, b) { return a - b; });
     fl.forEach(function (k) { if (k <= l) feats.push("L" + k + ": " + C.f[k].join("; ")); });
     var asiL = (C.asi || ASI).filter(function (x) { return x <= l; });
-    if (asiL.length) feats.push("Ability Score Improvement at " + asiL.join(", ") + " (could be a feat instead: Kev's call)");
+    if (asiL.length) feats.push("Ability Score Improvement at " + asiL.join(", ") + " (could be a feat instead: the DM's call)");
     var spT = SPx.traits.slice();
     if (LIN.sp) spT.push(lin + " spells: " + LIN.sp.join(", "));
-    var origin = [BG.feat]; if (SPx.featExtra) origin.push(opts.cls === "Wizard" || opts.cls === "Sorcerer" ? "Alert" : "Tough");
-    if (origin.indexOf("Tough") >= 0 && BG.feat !== "Tough") { hpMax += 2 * l; notes.push("Tough (Human Versatile): +" + 2 * l + " HP included."); }
+    var origin = [BG.feat]; if (SPx.featExtra) origin.push(BG.feat === "Alert" ? "Skilled" : "Alert");
     var res = C.res(l, M).filter(function (r) { return r.max > 0; }).map(function (r) { return { name: r.name, max: r.max, used: 0, rest: r.rest, pool: !!r.pool }; });
     (SPx.res || []).forEach(function (r) { var mx = r.max === "pb" ? P : r.max; res.push({ name: r.name, max: mx, used: 0, rest: r.rest, pool: false }); });
     if (opts.species === "Dragonborn" && l < 5) spT = spT.filter(function (t) { return !/Draconic Flight/.test(t); });
@@ -1857,7 +1844,7 @@ document.addEventListener("change",function(e){if(e.target.id!=="impfile")return
 })(this);
 
 
-/* ---------------- Character Forge UI (Doc 2026-11-26) ---------------- */
+/* ---------------- Character Forge UI ---------------- */
 var FG={species:"Dwarf",lineage:"",cls:"Fighter",level:3,bg:"",name:"",player:"",align:"",story:""};
 try{var _fg=JSON.parse(localStorage.getItem(KEY2+"-forge")||"null");if(_fg)FG=Object.assign(FG,_fg,{name:"",story:""})}catch(e){}
 function fgOpts(list,cur,blank){return (blank?'<option value="">'+blank+'</option>':'')+list.map(function(x){return '<option'+(x===cur?' selected':'')+'>'+esc(x)+'</option>'}).join("")}
@@ -1876,8 +1863,8 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 });
 
 
-/* ===== Doc's Table Kit v1.0.0 (CharacterForge\tablekit.js, sha256 39a53361...), pasted unchanged ===== */
-/* Table Kit v1 - drop-in engine for DM Shield / Party Tracker (Doc, 2026-11-26, owner 16:14 "list additional features ... help").
+ 
+/* Table Kit v1 - drop-in engine for DM Shield / Party Tracker.
    Pure logic: no DOM, no storage, no network. Every function takes plain objects and returns plain results; the page
    renders, logs and saves. ES5 so it pastes straight into the existing single-file pages (inside one script tag).
 
@@ -2133,11 +2120,11 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
     return s;
   };
 
-  /* ------------------------------------------------------------------ 5. KEV'S PACKET (DM -> player) ---------------------- */
-  // Format "knight-dm-packet-v1". Loot and rewards only (NOT level-up gating: that is an owner/Kev decision).
+  /* ------------------------------------------------------------------ 5. THE DM'S PACKET (DM -> player) ---------------------- */
+  // Format "knight-dm-packet-v1". Loot and rewards only.
   TK.PACKET = "knight-dm-packet-v1";
   TK.makePacket = function (o) {
-    var p = { format: TK.PACKET, id: o.id || ("pk-" + Date.now().toString(36) + "-" + TK.rng(1e6)), from: o.from || "Kev", to: o.to || "", date: o.date || new Date().toISOString().slice(0, 10),
+    var p = { format: TK.PACKET, id: o.id || ("pk-" + Date.now().toString(36) + "-" + TK.rng(1e6)), from: o.from || "the DM", to: o.to || "", date: o.date || new Date().toISOString().slice(0, 10),
       coins: {}, items: [], inspiration: !!o.inspiration, xp: Number(o.xp) || 0, note: String(o.note || "") };
     ["cp", "sp", "ep", "gp", "pp"].forEach(function (k) { var v = Number((o.coins || {})[k]) || 0; if (v) p.coins[k] = v; });
     (o.items || []).forEach(function (x) { if (x && String(x.n || "").trim()) p.items.push({ n: String(x.n).trim(), q: Math.max(1, Number(x.q) || 1), w: Number(x.w) || 0, c: String(x.c || ""), p: Number(x.p) || 0 }); });
@@ -2242,11 +2229,8 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   if (typeof module !== "undefined" && module.exports) module.exports = TK; else root.TableKit = TK;
 })(this);
 
-/* ================= Party Tracker: spell picker + subclass step at level up (2026-11-26) =================
-   From the class record of The DM's Toolkit API (/api/2024/classes/<slug>, SRD 5.2, CC BY 4.0 Wizards of the Coast).
-   Shape per Doc's live check 17:47: properties.tables[] - spell lists are the tables whose headers are Spell/School/Special,
-   in level order (cantrips first); the subclass's always-prepared spells are a table headed "<Class> Level"/"Spells";
-   tables[0] has no rows. Optional: nothing changes unless the player picks something. */
+
+
 var PTCLS={};
 function clsSpellData(rec){var d=(rec&&rec.data)||rec||{},p=d.properties||{},T=Array.isArray(p.tables)?p.tables:(Array.isArray(d.tables)?d.tables:[]),lists=[],sub=null;
  T.forEach(function(t){if(!t||!Array.isArray(t.rows)||!t.rows.length)return;var h=(t.headers||[]).map(function(x){return String(x).trim()});
@@ -2291,8 +2275,8 @@ document.addEventListener("click",function(e){var t=e.target.closest("[data-a]")
  if(a==="lvsp"){var nm=t.getAttribute("data-n");LV.sp=LV.sp||{};if(LV.sp[nm]!=null)delete LV.sp[nm];else LV.sp[nm]=Number(t.getAttribute("data-l"));render();return}
  if(a==="lvsub"){var sn=t.getAttribute("data-n");LV.sub=LV.sub===sn?"":sn;render();return}});
 document.addEventListener("input",function(e){if(e.target.id==="lvsubtx"&&LV)LV.sub=e.target.value.trim()});
-/* ================= Party Tracker: "Add a DM packet" (2026-11-26, Block 5) =================
-   Reads the "knight-dm-packet-v1" text DM Shield makes (Doc's Table Kit, pasted above) and adds the coins, items,
+/* ================= Party Tracker: "Add a DM packet" =================
+   Reads the "knight-dm-packet-v1" text DM Shield makes and adds the coins, items,
    Heroic Inspiration, XP and a session-notes line to the character you are on. The same packet twice is refused. */
 var TKP=window.TableKit;
 (function(){var old=tData;tData=function(){return '<div class="card"><h2>Add a DM packet</h2><p>Your DM can send you loot as a block of text that starts with <b>-----BEGIN KNIGHT DM PACKET-----</b>. Paste all of it here, or pick the file, and press Add. It is added to '+esc(S.name||DATA.cur)+'.</p><textarea id="pktin" rows="4" placeholder="Paste the DM packet here"></textarea><div class="row" style="margin-top:6px"><button data-a="pkadd">Add</button><input type="file" id="pkfile" accept=".txt,.json,text/plain,application/json"></div><p id="pkmsg" class="mut"></p></div>'+old()}})();
@@ -2945,7 +2929,7 @@ function exportPartyQuickBookPdf(targetIds){
     '</div>';
 
   var bookTitle = chList.length === 1 ? (chList[0].name + " — Character Sheet & Glossary") : "Party Quick Book & Keyword Glossary";
-  var htmlDoc = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSGMS - Simulacrum Studios Gm Suite - Party Tracker</title><style>' +
+  var htmlDoc = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSGMS - Simulacrum Studios GM Suite - Party Tracker</title><style>' +
     '@page{size:letter;margin:0.45in}' +
     '*{box-sizing:border-box}' +
     'body{margin:0;background:#efe4c8;color:#24170e;font:13.5px/1.4 Georgia,"Times New Roman",serif}' +
@@ -3159,15 +3143,15 @@ document.addEventListener("click", function(e){
   }, true);
 })();
 
-/* ==================== SSGMS PERSONAL TRACKER UPGRADE: PAPER SHEET + AUTO-GLOSSARY + 2024 WIKI LORE ==================== */
-/* SSGMS-PartyTracker-3 (NetRunner 12-08): moved here from the four <Name>_Tracker.html files, word for word but for the Start Hub line,
+/* ==================== SSGMS PERSONAL TRACKER UPGRADE: PAPER SHEET + AUTO-GLOSSARY + RULES LORE ==================== */
+/* SSGMS-PartyTracker-3: moved here from the four <Name>_Tracker.html files, word for word but for the Start Hub line,
    so the one-character trackers can be built from this file and lose nothing. In party mode it follows whoever is chosen (S). */
 (function(){
   if(typeof TABS !== "undefined" && !TABS.some(function(t){ return t[0] === "paper"; })){
     TABS.splice(1, 0, ["paper", "Paper Sheet"]);
   }
 
-  var WIKI_2024_EXTRA = {
+  var RULES_EXTRA = {
     /* 12 SRD 5.2 / 2024 Classes */
     "barbarian": G("Barbarian (2024 Class)", "Class • d12 Hit Die", "Primary: Strength & Constitution. Saves: STR, CON. Key features: Rage (Bonus Action: +2 to +4 melee damage, resistance to Bludgeoning/Piercing/Slashing, Adv on STR checks/saves), Unarmored Defense (10 + DEX + CON), Weapon Mastery (2-4 weapons), Danger Sense, Reckless Attack, Extra Attack (Lv 5), Brutal Strike (Lv 9).", WK + "barbarian:main"),
     "bard": G("Bard (2024 Class)", "Class • d8 Hit Die", "Primary: Charisma. Saves: DEX, CHA. Full caster (CHA). Key features: Bardic Inspiration (Bonus Action: d6 scaling to d12, lasts 1 hr), Expertise, Jack of All Trades (+half PB to non-proficient checks), Font of Inspiration (Lv 5: SR recharge), Magical Secrets (Lv 10: pick spells from Cleric/Druid/Wizard lists).", WK + "bard:main"),
@@ -3232,9 +3216,6 @@ document.addEventListener("click", function(e){
 
     /* Additional Common Spells & Feats */
     "alert": G("Alert (Origin Feat)", "Origin Feat", "Initiative Proficiency (add your Proficiency Bonus to Initiative rolls) and Initiative Swap (immediately swap Initiative with one willing ally after rolling).", WK + "feat:alert"),
-    "tough": G("Tough (Origin Feat)", "Origin Feat", "Your Hit Point maximum increases by an amount equal to twice your character level when you gain this feat, and by +2 every time you gain a level thereafter.", WK + "feat:tough"),
-    "battle caster": G("Battle Caster (General Feat)", "General Feat", "+1 INT/WIS/CHA, Advantage on CON saves to maintain Concentration, perform somatic components with weapons/shield, and cast a 1-action spell as an Opportunity Attack.", WK + "feat:war-caster"),
-    "heavy weapon expert": G("Heavy Weapon Expert (General Feat)", "General Feat", "+1 STR, Heavy Weapon Mastery (+PB damage on your turn with Heavy weapons), and Hew (Bonus Action melee attack after scoring a Crit or reducing a target to 0 HP).", WK + "feat:great-weapon-master"),
     "magic missile": G("Magic Missile", "1st-level Evocation", "Action, 120 ft: create three glowing darts of magical force; each dart automatically hits a creature of your choice for 1d4 + 1 force damage.", WK + "spell:magic-missile"),
     "fireball": G("Fireball", "3rd-level Evocation", "Action, 150 ft (20-ft-radius sphere): DEX save or 8d6 fire damage (half on success). Ignites flammable objects not worn or carried.", WK + "spell:fireball"),
     "counterspell": G("Counterspell", "3rd-level Abjuration", "Reaction when a creature within 60 ft casts a spell: target makes a CON save or the spell fails and has no effect (spell slot is not expended).", WK + "spell:counterspell"),
@@ -3251,8 +3232,8 @@ document.addEventListener("click", function(e){
     "web": G("Web", "2nd-level Conjuration", "Action, 60 ft (20-ft cube), Conc 1 hr: Difficult Terrain, lightly obscured; DEX save or Restrained.", WK + "spell:web")
   };
 
-  Object.keys(WIKI_2024_EXTRA).forEach(function(k){
-    if(!GLOSS[k]) GLOSS[k] = WIKI_2024_EXTRA[k];
+  Object.keys(RULES_EXTRA).forEach(function(k){
+    if(!GLOSS[k]) GLOSS[k] = RULES_EXTRA[k];
   });
 
   function buildDynamicGlossaryForChar(ch){
@@ -3331,7 +3312,7 @@ document.addEventListener("click", function(e){
     return groups;
   }
 
-  /* Upgrade Reference tab to display the auto-built character-specific keyword glossary + 2024 Wiki Cards */
+  /* Upgrade Reference tab to display the auto-built character-specific keyword glossary + rules cards */
   var origTRef = tRef;
   tRef = function(){
     var dynGroups = buildDynamicGlossaryForChar(S);
@@ -3347,8 +3328,8 @@ document.addEventListener("click", function(e){
     });
 
     var h = '<div class="card" style="border:2px solid var(--gold)">' +
-      '<h2>2024 Rules &amp; Wiki Lore — ' + esc(S.name) + '</h2>' +
-      '<p class="mut"><small>Automatically compiled from 2024 rules &amp; wiki data for your specific species, class, subclass, spells, masteries, skills, and gear.</small></p>' +
+      '<h2>Rules Lore — ' + esc(S.name) + '</h2>' +
+      '<p class="mut"><small>Put together from the rules for your specific species, class, subclass, spells, masteries, skills, and gear.</small></p>' +
       (loreCards.length ? loreCards.join("") : "") +
     '</div>';
 
@@ -3423,7 +3404,7 @@ document.addEventListener("click", function(e){
       /* Ornate Top Banner */
       '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;border-bottom:3px double #b08a3e;padding-bottom:12px;margin-bottom:14px;gap:12px">' +
         '<div>' +
-          '<div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8b1d12;font-weight:bold">Official Character Record &bull; 2024 Rules</div>' +
+          '<div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8b1d12;font-weight:bold">Character Record &bull; SRD 5.2.1</div>' +
           '<h1 style="font-size:28px;color:#2b1d12;margin:2px 0">' + esc(S.name) + '</h1>' +
           '<div style="font-size:13.5px;color:#5c4930"><b>' + esc(S.race) + '</b> &bull; <b>' + esc(S.cls) + ' ' + lv + '</b>' + (S.sub ? ' (' + esc(S.sub) + ')' : '') + (S.bg ? ' &bull; ' + esc(S.bg) : '') + '</div>' +
         '</div>' +
@@ -3474,7 +3455,7 @@ document.addEventListener("click", function(e){
 
       /* Character-Specific Keyword Glossary Appendix right on the Paper Sheet */
       '<div style="margin-top:16px;border-top:3px double #b08a3e;padding-top:12px">' +
-        '<h2 style="color:#8b1d12">Character Keyword Glossary (2024 Rules &amp; Wiki Reference)</h2>' +
+        '<h2 style="color:#8b1d12">Character Keyword Glossary (Rules Reference)</h2>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-top:8px">' +
           allGlossaryKeys.map(function(k){
             var g = GLOSS[k];
@@ -3523,5 +3504,6 @@ document.addEventListener("click", function(e){
 })();
 
 </script>
+<script src="ssgms_suite.js"></script>
 </body>
 </html>

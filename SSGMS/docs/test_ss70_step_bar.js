@@ -1,4 +1,4 @@
-// SS-70 check (Dexter 2026-12-09): the Character Forge's step pills go to their step (SS-51) AND, on a wide screen, the step bar stays
+// Check 70: the Character Forge's step pills go to their step AND, on a wide screen, the step bar stays
 // in reach under the title bar as you scroll; a phone keeps its screen (the bar scrolls away). Dark theme: the light buttons are readable.
 // Run beside a copy of SSGMS_Character_Forge.html named cf.html: node test_ss70_step_bar.js
 const { chromium } = require('playwright');
@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
         return {n, active: [...document.querySelectorAll('.step-pill.active')].map(x => x.getAttribute('data-step')).join(','),
                 focus: document.activeElement.id, barOnScreen: bar.bottom > 0 && bar.top < innerHeight}; }, n));
     }
-    await p.click('text=Dark / Light'); await p.waitForTimeout(300);
+    await p.click('#ssb-dark'); await p.waitForTimeout(300);
     const dark = await p.evaluate(() => [...document.querySelectorAll('button.alt')].every(b => getComputedStyle(b).color !== 'rgb(23, 18, 13)'));
     o[w] = {steps, dark, errs};
     await p.close();

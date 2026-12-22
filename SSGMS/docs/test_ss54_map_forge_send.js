@@ -1,4 +1,4 @@
-// SS-54 check (Shakespeare 2026-12-08): the Map Forge's Module tab sends its fights to the DM Shield (ssgms_tonight), and the
+// Check 54: the Map Forge's Module tab sends its fights to the DM Shield (ssgms_tonight), and the
 // Shield's Combat tab puts each group in the list with its own count, AC and HP. Run beside copies SSGMS_Map_Forge.html and shield.html.
 const { chromium } = require('playwright');
 (async () => {

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SSGMS - Simulacrum Studios GM Suite - Start Hub</title>
+<title>SSGMS: Simulacrum Studios GM Suite</title>
+<meta name="description" content="Ten free tools for running a tabletop game: a DM screen, maps, adventures, a living campaign, character sheets and cards. No account, works offline.">
 <style>
 :root{
   --bg:#f3e9d2;--panel:#fbf4e2;--ink:#2b1d12;--mut:#7a6648;--red:#8b1d12;--red2:#5c110a;
@@ -97,7 +98,7 @@ main{max-width:1220px;margin:0 auto;padding:18px 16px 56px}
   background:linear-gradient(180deg,var(--red),var(--red2));
   color:#fff;font-weight:bold;font-size:13.5px;border:1px solid rgba(227,193,111,.45);
 }
-body.dark .tcard-cta{color:#fff7e6}
+body.dark .tcard-cta{color:#fff7e6;background:linear-gradient(180deg,#8f2516,#5f140b)}
 .tcard:hover .tcard-cta{box-shadow:0 4px 12px rgba(139,29,18,.35)}
 
 /* Install Directory & Player Scrolls Panel */
@@ -150,12 +151,45 @@ body.dark .scard{background:linear-gradient(180deg,#2b2116 0%,#1f170f 100%)}
   flex:1;text-align:center;padding:7px 10px;border-radius:7px;
   background:var(--red);color:#fff;font-weight:bold;font-size:13px;
 }
-body.dark .scard-open{color:#fff7e6}
+body.dark .scard-open{color:#fff7e6;background:#8f2516}
 .scard-sub{
   padding:7px 10px;border-radius:7px;background:var(--in);color:var(--ink);
   border:1px solid var(--line);font-size:12.5px;
 }
 .status-strip{margin-top:10px;font-size:12.5px;color:var(--mut)}
+
+/* 2026-12-21: three shelves, real pictures, the table right now, and one place to keep everything safe */
+#hero{padding:26px 20px 24px}
+a.top-btn{border-radius:8px;text-decoration:none;font-size:14.5px;padding:9px 14px}
+main .sec-hdr:first-of-type{margin-top:18px}
+.brand h1{font-size:30px;line-height:1.12}
+.brand .sub{font-size:15.5px;margin-top:6px;color:#ecd9ab;max-width:62ch}
+.crest{width:72px;height:72px;flex:0 0 72px}
+.sec-hdr{margin:30px 0 14px}.sec-hdr h2{font-size:19px;letter-spacing:.02em;text-transform:none}.sec-hdr .hint{font-size:14px}
+.tracker-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tcard{padding:0;justify-content:flex-start;border-width:1px;border-color:var(--gold)}
+.tcard::before{display:none}
+.tcard .pic{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border-bottom:1px solid var(--gold);background:#2b1d12}
+.tcard .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.tcard-title{font-size:20px}
+.tcard-desc{font-size:15px;opacity:1;margin:0;flex:1}
+.tcard-cta{font-size:14.5px;padding:9px 13px;margin-top:4px}
+.tcard-cta small{font-weight:normal;font-size:12.5px;color:#f3dcb4}
+.tcard:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.now{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:20px}
+.now>*{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:11px 14px;color:var(--ink);text-decoration:none;display:block}
+.now a:hover{border-color:var(--gold)}.now b{display:block;color:var(--red);font-size:16px;margin-bottom:2px}.now span{font-size:14px;color:var(--ink)}
+.keep{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.keep .box{background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.keep h3{color:var(--red);font-size:18px;margin-bottom:6px}.keep p{margin:0 0 12px;font-size:15px}
+.keep .row{display:flex;gap:9px;flex-wrap:wrap}.keep .row button,.keep .row label{font-size:14.5px;padding:9px 14px;border-radius:8px}
+#keep-msg{margin-top:12px;font-size:15px}#keep-msg:empty{display:none}
+#keep-msg .plan{background:var(--in);border:1px solid var(--line);border-radius:10px;padding:12px 16px}#keep-msg ul{margin:8px 0 12px;padding-left:20px;max-height:260px;overflow:auto}#keep-msg li{margin:3px 0}
+.scard-tag{font-size:12px;letter-spacing:0;text-transform:none}.scard-meta,.scard-sub{font-size:14px}.scard-open{font-size:14px}.scard-name{font-size:18px}
+details.more{margin-top:14px;font-size:14.5px}details.more summary{cursor:pointer;color:var(--red);padding:6px 0}
+footer.sf{max-width:1220px;margin:0 auto;padding:18px 16px 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}footer.sf a{color:var(--red)}
+@media(max-width:900px){.tracker-grid{grid-template-columns:1fr 1fr}.keep{grid-template-columns:1fr}}
+@media(max-width:620px){.tracker-grid{grid-template-columns:1fr}.brand h1{font-size:23px}.brand .sub{font-size:14.5px}.crest{width:52px;height:52px;flex-basis:52px}.brand{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -168,172 +202,161 @@ body.dark .scard-open{color:#fff7e6}
         <circle cx="32" cy="31" r="6" fill="#e3c16f"/>
       </svg>
       <div>
-        <h1>SSGMS &mdash; Simulacrum Studios GM Suite</h1>
-        <div class="sub">Unified Tabletop Launcher &bull; Trackers, Forges &amp; Auto-Populated Player Scrolls</div>
+        <h1>Simulacrum Studios GM Suite</h1>
+        <div class="sub">Ten tools for running a tabletop game, from the first map to the last roll. Free, with no account, and they work offline.</div>
       </div>
     </div>
     <div class="hero-actions">
       <button class="top-btn" id="st-theme" type="button">Dark / Light</button>
-      <a class="top-btn primary" href="SSGMS_DM_Shield.html">Launch DM Shield &rarr;</a>
+      <a class="top-btn" href="docs/SSGMS_Walkthrough.html" target="ssgms_walkthrough">Read the walkthrough</a>
     </div>
   </div>
 </header>
 
 <main>
-  <div class="sec-hdr">
-    <h2>Core Suite Trackers &amp; Forges</h2>
-    <span class="hint">Launch any module in your browser — all tools share your local roster &amp; exports</span>
-  </div>
+  <div class="now" id="now" aria-live="polite" hidden></div>
 
+  <div class="sec-hdr">
+    <h2>Run the game</h2>
+    <span class="hint">What you keep open at the table</span>
+  </div>
   <div class="tracker-grid">
     <a class="fbtn tcard" href="SSGMS_DM_Shield.html">
-      <div>
-        <div class="tcard-top">
-          <div class="tcard-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e3c16f" stroke-width="2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
-          </div>
-          <div>
-            <div class="tcard-title">DM Shield</div>
-            <div class="tcard-badge">Combat &bull; Encounters &bull; Library</div>
-          </div>
-        </div>
-        <div class="tcard-desc">Initiative tracker, monster &amp; spell lookups, encounter difficulty budget, DM loot packets, campaign cards, and auto-compiled session recaps.</div>
+      <img class="pic" src="img/dm_shield.webp" width="640" height="360" alt="The DM Shield with a fight under way" loading="lazy">
+      <div class="in">
+        <div class="tcard-title">DM Shield</div>
+        <div class="tcard-desc">Who goes next, monsters and spells to look up, how hard the fight is, loot, notes and a recap of the session.</div>
+        <div class="tcard-cta"><span>Open DM Shield</span><small>its own tab</small></div>
       </div>
-      <div class="tcard-cta"><span>Open DM Shield</span><span>&rarr;</span></div>
-    </a>
-
-    <a class="fbtn tcard" href="SSGMS_Party_Tracker.html">
-      <div>
-        <div class="tcard-top">
-          <div class="tcard-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e3c16f" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <div>
-            <div class="tcard-title">Party Tracker</div>
-            <div class="tcard-badge">Sheets &bull; Slots &bull; Level-Up &bull; Dice</div>
-          </div>
-        </div>
-        <div class="tcard-desc">Interactive 2024 character sheets for Vaelen, Kaelen, Torin, and Vespera with HP/slot pips, 3D polyhedral dice tray, level-up wizard, and Quick-Book PDF.</div>
-      </div>
-      <div class="tcard-cta"><span>Open Party Tracker</span><span>&rarr;</span></div>
-    </a>
-
-    <a class="fbtn tcard" href="SSGMS_Character_Forge.html">
-      <div>
-        <div class="tcard-top">
-          <div class="tcard-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e3c16f" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <div>
-            <div class="tcard-title">Character Forge</div>
-            <div class="tcard-badge">2024 Builder &bull; Level 1&ndash;20 Scaler</div>
-          </div>
-        </div>
-        <div class="tcard-desc">Build and customize 2024 characters from level 1 to 20 with species lineages, feats, weapon masteries, companions, and instant JSON export.</div>
-      </div>
-      <div class="tcard-cta"><span>Open Character Forge</span><span>&rarr;</span></div>
-    </a>
-
-    <a class="fbtn tcard" href="SSGMS_Map_Forge.html">
-      <div>
-        <div class="tcard-top">
-          <div>
-            <div class="tcard-title">Map Forge</div>
-            <div class="tcard-badge">Maps &bull; Modules &bull; Campaigns</div>
-          </div>
-        </div>
-        <div class="tcard-desc">Square-grid dungeons, inns, shrines, temples and keeps. Hex towns and worlds. A whole module with its player scroll in one step. A whole campaign with shops, people and powers.</div>
-      </div>
-      <div class="tcard-cta"><span>Open Map Forge</span><span>&rarr;</span></div>
-    </a>
-    <a class="fbtn tcard" href="SSGMS_Journey_Forge.html">
-      <div>
-        <div class="tcard-top">
-          <div>
-            <div class="tcard-title">Journey Forge</div>
-            <div class="tcard-badge">Above ground &bull; Travel &bull; Weather &bull; Beasts</div>
-          </div>
-        </div>
-        <div class="tcard-desc">Eight kinds of adventure under the sky (trek, hunt, siege, fair, mystery, escort, wreck, rescue), the journey day by day, weather, meetings by day and night, people, and a book of beasts with their numbers. Gandor&rsquo;s.</div>
-      </div>
-      <div class="tcard-cta"><span>Open Journey Forge</span><span>&rarr;</span></div>
-    </a>
-    <a class="fbtn tcard" href="SSGMS_Card_Forge.html">
-      <div>
-        <div class="tcard-top">
-          <div>
-            <div class="tcard-title">Card Forge</div>
-            <div class="tcard-badge">Spell &bull; Item &bull; Attack cards</div>
-          </div>
-        </div>
-        <div class="tcard-desc">Pick a character, press Assemble, print nine cards to a page: spells, magic items and attacks, from the Party Tracker&rsquo;s saved characters. Gandor&rsquo;s.</div>
-      </div>
-      <div class="tcard-cta"><span>Open Card Forge</span><span>&rarr;</span></div>
-    </a>
-    <a class="fbtn tcard" href="SSGMS_Table.html">
-      <div>
-        <div class="tcard-top">
-          <div>
-            <div class="tcard-title">Table</div>
-            <div class="tcard-badge">DM &bull; Player &bull; Table screen</div>
-          </div>
-        </div>
-        <div class="tcard-desc">One page, three roles: the DM&rsquo;s scene clock and the party at a glance, a player&rsquo;s hero on a phone, and a screen for the TV. Run Start-Table.cmd first to share it on the house Wi-Fi. Gandor&rsquo;s.</div>
-      </div>
-      <div class="tcard-cta"><span>Open Table</span><span>&rarr;</span></div>
     </a>
     <a class="fbtn tcard" href="SSGMS_Campaign_Tracker.html">
-      <div>
-        <div class="tcard-top">
-          <div>
-            <div class="tcard-title">Campaign Tracker</div>
-            <div class="tcard-badge">Run the living campaign</div>
-          </div>
-        </div>
-        <div class="tcard-desc">Day by day: where the party is, who they have met, what the powers are doing, what is waiting on the road. Takes the campaign the Map Forge makes.</div>
+      <img class="pic" src="img/campaign_tracker.webp" width="640" height="360" alt="The Campaign Tracker showing a town and its shops" loading="lazy">
+      <div class="in">
+        <div class="tcard-title">Campaign Tracker</div>
+        <div class="tcard-desc">The land, day by day: where the party is, who they have met, what the shops have, and what the powers are up to.</div>
+        <div class="tcard-cta"><span>Open Campaign Tracker</span><small>its own tab</small></div>
       </div>
-      <div class="tcard-cta"><span>Open Campaign Tracker</span><span>&rarr;</span></div>
     </a>
-    <a class="fbtn tcard" href="SSGMS_Campaign_Forge.html">
-      <div>
-        <div class="tcard-top">
-          <div class="tcard-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e3c16f" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-          </div>
-          <div>
-            <div class="tcard-title">Campaign Forge</div>
-            <div class="tcard-badge">World Generator &bull; Maps &amp; Book</div>
-          </div>
-        </div>
-        <div class="tcard-desc">Generate settlements, dungeons, keeps, NPCs, tactical SVG maps, encounter presets, and printable Scroll PDFs or Campaign Book manuscripts.</div>
+    <a class="fbtn tcard" href="SSGMS_Table.html">
+      <img class="pic" src="img/table.webp" width="640" height="360" alt="The Table page" loading="lazy">
+      <div class="in">
+        <div class="tcard-title">Table</div>
+        <div class="tcard-desc">One page for three screens: the DM, each player on a phone, and the TV. Run Start-Table.cmd on your computer to share it on your Wi-Fi.</div>
+        <div class="tcard-cta"><span>Open Table</span><small>its own tab</small></div>
       </div>
-      <div class="tcard-cta"><span>Open Campaign Forge</span><span>&rarr;</span></div>
     </a>
   </div>
 
   <div class="sec-hdr">
-    <h2>Player Scrolls (Auto-Populated from Install Directory)</h2>
-    <span class="hint">Dedicated quick-reference scrolls for every player in your install folder</span>
+    <h2>Make the world</h2>
+    <span class="hint">Press Generate, change what you like, print it or send it on</span>
+  </div>
+  <div class="tracker-grid">
+    <a class="fbtn tcard" href="SSGMS_Map_Forge.html">
+      <img class="pic" src="img/map_forge.webp" width="640" height="360" alt="A hand-inked dungeon map from the Map Forge" loading="lazy">
+      <div class="in">
+        <div class="tcard-title">Map Forge</div>
+        <div class="tcard-desc">Dungeons, inns, shrines and keeps on squares. Towns and worlds on hexes. A whole module, or a whole campaign, in one step.</div>
+        <div class="tcard-cta"><span>Open Map Forge</span><small>its own tab</small></div>
+      </div>
+    </a>
+    <a class="fbtn tcard" href="SSGMS_Journey_Forge.html">
+      <img class="pic" src="img/journey_forge.webp" width="640" height="360" alt="An adventure from the Journey Forge" loading="lazy">
+      <div class="in">
+        <div class="tcard-title">Journey Forge</div>
+        <div class="tcard-desc">Adventures under the sky: treks, hunts, sieges and rescues, with weather, meetings on the road, people and beasts.</div>
+        <div class="tcard-cta"><span>Open Journey Forge</span><small>its own tab</small></div>
+      </div>
+    </a>
+    <a class="fbtn tcard" href="SSGMS_Campaign_Forge.html">
+      <img class="pic" src="img/campaign_forge.webp" width="640" height="360" alt="The Campaign Forge with its overview map" loading="lazy">
+      <div class="in">
+        <div class="tcard-title">Campaign Forge</div>
+        <div class="tcard-desc">Villages, ruins, keeps and the people in them, as many as you ask for, with a campaign book to print.</div>
+        <div class="tcard-cta"><span>Open Campaign Forge</span><small>its own tab</small></div>
+      </div>
+    </a>
   </div>
 
-  <div class="dir-panel">
-    <div class="dir-bar">
-      <div>
-        <div style="font-weight:bold;font-size:13.5px;color:var(--red)">Install Directory &amp; Player Scroll Discovery</div>
-        <div class="dir-path" id="dir-path-lbl"></div>
+  <div class="sec-hdr">
+    <h2>For the players</h2>
+    <span class="hint">Hand them the link</span>
+  </div>
+  <div class="tracker-grid">
+    <a class="fbtn tcard" href="SSGMS_Character_Forge.html">
+      <img class="pic" src="img/character_forge.webp" width="640" height="360" alt="A character being built in the Character Forge" loading="lazy">
+      <div class="in">
+        <div class="tcard-title">Character Forge</div>
+        <div class="tcard-desc">Build a character from level 1 to 20 by the 2024 rules, with feats, spells and a companion.</div>
+        <div class="tcard-cta"><span>Open Character Forge</span><small>its own tab</small></div>
       </div>
-      <div class="dir-btns">
-        <button class="btn-gold" id="btn-scan-dir" type="button">Scan Install Folder</button>
-        <label class="fbtn btn-outline" style="margin:0">Pick Folder (Fallback)<input type="file" id="inp-dir-fallback" webkitdirectory directory multiple style="display:none"></label>
-        <a class="fbtn btn-outline" href="SSGMS_Player_Scroll.html">Universal Scroll</a>
+    </a>
+    <a class="fbtn tcard" href="SSGMS_Party_Tracker.html">
+      <img class="pic" src="img/party_tracker.webp" width="640" height="360" alt="A character sheet in the Party Tracker" loading="lazy">
+      <div class="in">
+        <div class="tcard-title">Party Tracker</div>
+        <div class="tcard-desc">Live character sheets: hit points, spell slots, gear, level-ups, and a dice tray to roll on.</div>
+        <div class="tcard-cta"><span>Open Party Tracker</span><small>its own tab</small></div>
+      </div>
+    </a>
+    <a class="fbtn tcard" href="SSGMS_Card_Forge.html">
+      <img class="pic" src="img/card_forge.webp" width="640" height="360" alt="A deck of spell cards from the Card Forge" loading="lazy">
+      <div class="in">
+        <div class="tcard-title">Card Forge</div>
+        <div class="tcard-desc">Spell, item and attack cards for one character, nine to a page, ready to print and cut.</div>
+        <div class="tcard-cta"><span>Open Card Forge</span><small>its own tab</small></div>
+      </div>
+    </a>
+  </div>
+
+  <div class="sec-hdr">
+    <h2>Keep it safe</h2>
+    <span class="hint">Your saves live in this browser, on this computer, and nowhere else</span>
+  </div>
+  <div class="keep">
+    <div class="box">
+      <h3>Back up everything</h3>
+      <p>Every tool&rsquo;s saves in one file. Load it on another computer to carry on there.</p>
+      <div class="row">
+        <button class="btn-gold" id="k-back" type="button">Save a backup</button>
+        <label class="fbtn btn-outline">Load a backup<input type="file" id="k-load" accept=".json,application/json" hidden></label>
       </div>
     </div>
-
-    <div class="scroll-grid" id="player-scroll-grid"></div>
-    <div class="status-strip" id="dir-status"></div>
+    <div class="box">
+      <h3>Work on it as a spreadsheet</h3>
+      <p>Your party, places, people, powers and adventures, a sheet for each. Edit them in Google Sheets or Excel, then load the workbook back.</p>
+      <div class="row">
+        <button class="btn-gold" id="k-sheet" type="button">Save as a spreadsheet</button>
+        <label class="fbtn btn-outline">Load a spreadsheet<input type="file" id="k-sheetin" accept=".xlsx" hidden></label>
+      </div>
+    </div>
   </div>
-</main>
+  <div id="keep-msg" role="status"></div>
 
+  <div class="sec-hdr">
+    <h2>Player scrolls</h2>
+    <span class="hint">A one-page handout for each character in your party</span>
+  </div>
+  <div class="scroll-grid" id="player-scroll-grid"></div>
+  <details class="more">
+    <summary>Find more scrolls and character files in a folder</summary>
+    <div class="dir-panel" style="margin-top:8px">
+      <div class="dir-bar">
+        <div><div class="dir-path" id="dir-path-lbl"></div></div>
+        <div class="dir-btns">
+          <button class="btn-gold" id="btn-scan-dir" type="button">Look in a folder</button>
+          <label class="fbtn btn-outline" style="margin:0">Choose it another way<input type="file" id="inp-dir-fallback" webkitdirectory directory multiple style="display:none"></label>
+          <a class="fbtn btn-outline" href="SSGMS_Player_Scroll.html">Blank scroll</a>
+        </div>
+      </div>
+      <div class="status-strip" id="dir-status"></div>
+    </div>
+  </details>
+</main>
+<footer class="sf">&copy; 2026 Simulacrum Studios &middot; <a href="../index.html">The Dragon Lair</a> &middot; <a href="../index.html#legal">Legal</a><br>
+This work includes material from the System Reference Document 5.2.1 (&ldquo;SRD 5.2.1&rdquo;) by Wizards of the Coast LLC, available at <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener">dndbeyond.com/srd</a>, licensed under the <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International License</a>.</footer>
+
+<script src="ssgms_save.js"></script>
 <script>
 "use strict";
 function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -346,34 +369,34 @@ var DEFAULT_SCROLLS = [
     player: "",
     role: "Wood Elf Sorcerer 3 (Draconic Sorcery)",
     stats: "AC 13 (16 Mage Armor) • HP 23 • Flame Blade & Pyra",
-    source: "Installed Scroll"
+    source: "Ready-made"
   },
   {
     id: "kaelen",
     file: "SSGMS_Player_Scroll_Kaelen.html", trackerFile: "Kaelen_Thornmantle_Tracker.html",
     name: "Kaelen Thornmantle",
-    player: "Michael (DM)",
+    player: "",
     role: "Wood Elf Ranger 3 (Beast Bond)",
     stats: "AC 15 • HP 25 • Longbow +7 & Ash Companion",
-    source: "Installed Scroll"
+    source: "Ready-made"
   },
   {
     id: "torin",
     file: "SSGMS_Player_Scroll_Torin.html", trackerFile: "Torin_Ironstride_Tracker.html",
     name: "Torin Ironstride",
-    player: "Michael (DM)",
+    player: "",
     role: "Wood Elf Fighter 3 (Field Captain)",
     stats: "AC 18 • HP 28 • Greatsword (Graze) & 4d8 Maneuvers",
-    source: "Installed Scroll"
+    source: "Ready-made"
   },
   {
     id: "vespera",
     file: "SSGMS_Player_Scroll_Vespera.html", trackerFile: "Sister_Vespera_Goldvein_Tracker.html",
     name: "Sister Vespera Goldvein",
-    player: "Michael (DM)",
+    player: "",
     role: "Wood Elf Cleric 3 (Battle Faith)",
     stats: "AC 19 • HP 24 • Warhammer (Push) & Ring of Spell Storing",
-    source: "Installed Scroll"
+    source: "Ready-made"
   }
 ];
 
@@ -433,7 +456,7 @@ function loadCachedAndRosterScrolls(){
             player: c.player || "Party Roster",
             role: (c.race || "") + " " + (c.cls || "") + " " + (c.level || 1),
             stats: "AC " + (c.ac || 10) + " • HP " + (c.hp ? c.hp.cur + "/" + c.hp.max : "10"),
-            source: "Roster / JSON"
+            source: "From your party"
           };
         }
       });
@@ -451,7 +474,7 @@ function renderStartGrid(){
   if(!grid) return;
 
   grid.innerHTML = DISCOVERED_SCROLLS.map(function(s){
-    var isJson = s.source === "Roster / JSON" || s.file.indexOf("?char=") >= 0;
+    var isJson = s.source === "From your party" || s.file.indexOf("?char=") >= 0;
     return '<div class="scard">' +
       '<div>' +
         '<div class="scard-hdr">' +
@@ -464,15 +487,15 @@ function renderStartGrid(){
         '</div>' +
       '</div>' +
       '<div class="scard-foot">' +
-        '<a class="fbtn scard-open" href="' + esc(s.file) + '">Open Player Scroll &rarr;</a>' +
-        '<a class="fbtn scard-sub" href="' + esc(s.trackerFile || "SSGMS_Party_Tracker.html") + '" title="Open Personal Tracker">Personal Tracker</a>' +
+        '<a class="fbtn scard-open" href="' + esc(s.file) + '">Open the scroll</a>' +
+        '<a class="fbtn scard-sub" href="' + esc(s.trackerFile || "SSGMS_Party_Tracker.html") + '" title="The character sheet">Sheet</a>' +
       '</div>' +
     '</div>';
   }).join("");
 
   var st = document.getElementById("dir-status");
   if(st){
-    st.textContent = SCAN_NOTE || ("Showing " + DISCOVERED_SCROLLS.length + " player scrolls detected in your suite directory & party roster.");
+    st.textContent = SCAN_NOTE || (DISCOVERED_SCROLLS.length + " player scrolls, from this folder and your party.");
   }
 }
 
@@ -491,7 +514,7 @@ function parseScrollHtmlText(filename, htmlText){
     player: "",
     role: sub,
     stats: filename,
-    source: "Installed Scroll"
+    source: "Ready-made"
   };
 }
 
@@ -543,11 +566,11 @@ function ingestDirectoryFiles(fileList){
           player: c.player || "JSON Export",
           role: (c.race || "") + " " + (c.cls || "") + " " + (c.level || 1),
           stats: "AC " + (c.ac || 10) + " • HP " + (c.hp ? c.hp.max : 10),
-          source: "Roster / JSON"
+          source: "From your party"
         });
       }
     });
-    SCAN_NOTE = "Scanned install folder: found " + foundScrolls.length + " player scroll HTML file(s) and " + Object.keys(dynChars).length + " character JSON sheet(s).";
+    SCAN_NOTE = "Looked in that folder: found " + foundScrolls.length + " player scroll HTML file(s) and " + Object.keys(dynChars).length + " character JSON sheet(s).";
     renderStartGrid();
   });
 }
@@ -557,11 +580,12 @@ document.getElementById("btn-scan-dir").onclick = function(){
     window.showDirectoryPicker().then(function(dirHandle){
       var files = [];
       function walk(handle){
-        var p = [];
         return (async function(){
           for await (const entry of handle.values()){
             if(entry.kind === "file"){
               files.push(await entry.getFile());
+            }else if(entry.kind === "directory" && !/^(_Delete|node_modules|\.)/.test(entry.name)){
+              await walk(entry);
             }
           }
         })();
@@ -584,13 +608,60 @@ document.getElementById("inp-dir-fallback").onchange = function(e){
 };
 
 document.getElementById("st-theme").onclick = function(){
-  document.body.classList.toggle("dark");
+  document.body.classList.toggle("dark");                      /* used only when ssgms_suite.js is not beside this page */
   try{ localStorage.setItem("ssgms-start-dark", document.body.classList.contains("dark") ? "1" : "0"); }catch(e){}
 };
 try{ if(localStorage.getItem("ssgms-start-dark") === "1") document.body.classList.add("dark"); }catch(e){}
 
 loadCachedAndRosterScrolls();
 renderStartGrid();
+
+/* the table right now: what the tools have saved in this browser */
+function renderNow(){
+  function rd(k){ try{ return JSON.parse(localStorage.getItem(k) || "null"); }catch(e){ return null; } }
+  var out = [], c = rd("ssgms_campaign_live"), p = rd("ssgms-party-tracker-v1"), d = rd("ssgms-dm-shield-v1"), t = rd("ssgms_tonight");
+  if(localStorage.getItem("ssgms_campaign_inbox")) out.push(["SSGMS_Campaign_Tracker.html","A new campaign is waiting","Open the Campaign Tracker to begin it."]);
+  if(c && c.name) out.push(["SSGMS_Campaign_Tracker.html", c.name, "Day " + (c.day || 1) + (c.at ? ". The party is in " + c.at + "." : ".")]);
+  if(d && Array.isArray(d.combat) && d.combat.length) out.push(["SSGMS_DM_Shield.html","A fight is under way", (d.round ? "Round " + d.round + ", " : "") + d.combat.length + " in it."]);
+  if(t && Array.isArray(t.places)){ var f = t.places.filter(function(x){ return x && x.fight; }).length; if(f) out.push(["SSGMS_DM_Shield.html", f + (f === 1 ? " fight" : " fights") + " ready for tonight", "Sent to the DM Shield" + (t.from ? " from the " + t.from : "") + "."]); }
+  if(p && p.chars){ var ids = (p.ids || Object.keys(p.chars)).filter(function(i){ return p.chars[i]; }), hurt = ids.filter(function(i){ var h = p.chars[i].hp || {}; return h.cur < h.max; }).length;
+    if(ids.length) out.push(["SSGMS_Party_Tracker.html","The party", ids.map(function(i){ return String(p.chars[i].name).replace(/^(Sister|Brother|Father|Mother|Sir|Lady|Lord|Dame|Captain|The)\s+/i, "").split(" ")[0]; }).slice(0,6).join(", ") + (hurt ? ". " + hurt + " hurt." : ".")]); }
+  var n = document.getElementById("now"); n.hidden = !out.length;
+  n.innerHTML = out.map(function(o){ return '<a href="' + o[0] + '"><b>' + esc(o[1]) + '</b><span>' + esc(o[2]) + '</span></a>'; }).join("");
+}
+try{ renderNow(); }catch(e){}
+window.addEventListener("storage", function(){ try{ renderNow(); loadCachedAndRosterScrolls(); renderStartGrid(); }catch(e){} });
+document.addEventListener("visibilitychange", function(){ if(!document.hidden){ try{ renderNow(); }catch(e){} } });
+
+/* keep it safe */
+(function(){
+  var K = window.SSGMSSave, msg = document.getElementById("keep-msg"); if(!K) return;
+  function say(t){ msg.textContent = t; }
+  function ask(title, list, yes, go){
+    msg.innerHTML = '<div class="plan"><b>' + esc(title) + '</b>' + (list.length ? '<ul>' + list.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : '<br><br>') + '<div class="row"><button class="btn-gold" type="button">' + esc(yes) + '</button> <button class="btn-outline" type="button">Leave it as it is</button></div></div>';
+    var b = msg.querySelectorAll("button"); b[0].onclick = go; b[1].onclick = function(){ say("Nothing was changed."); }; b[0].focus();
+  }
+  function refresh(){ try{ renderNow(); loadCachedAndRosterScrolls(); renderStartGrid(); if(window.SSGMS) SSGMS.theme(localStorage.getItem("ssgms_dark") === "1"); }catch(e){} }
+  document.getElementById("k-back").onclick = function(){ var n = K.backup(); say(n ? "Saved a backup to your downloads. Keep it somewhere safe." : "There is nothing saved in this browser yet."); };
+  document.getElementById("k-load").onchange = function(e){
+    var f = e.target.files[0]; e.target.value = ""; if(!f) return;
+    f.text().then(function(t){ var b = K.checkBackup(t); if(!b){ say("That file is not an SSGMS backup. Nothing was changed."); return; }
+      ask("This replaces everything the suite has saved in this browser with the backup" + (b.at ? " from " + new Date(b.at).toLocaleString() : "") + ".", [], "Load the backup", function(){
+        if(K.restore(b)){ refresh(); say("The backup is loaded. Any tools you have open have been refreshed."); } else say("There was not enough room in this browser for that backup. Your saves are as they were."); }); });
+  };
+  document.getElementById("k-sheet").onclick = function(){ say(K.saveSheet() ? "Saved the workbook to your downloads. In Google Sheets, use File, Import to open it." : "There is no party or campaign saved in this browser yet. Open the Party Tracker, or make a campaign in the Map Forge, then come back."); };
+  document.getElementById("k-sheetin").onchange = function(e){
+    var f = e.target.files[0]; e.target.value = ""; if(!f) return;
+    f.arrayBuffer().then(K.compare).then(function(r){
+      if(!r){ say("That workbook did not come from here. Nothing was changed."); return; }
+      var left = r.skipped.length ? r.skipped.length + (r.skipped.length === 1 ? " row or box" : " rows or boxes") + " could not be used: " + r.skipped.slice(0,5).join("; ") + "." : "";
+      if(!r.changes.length){ say("The workbook matches what you have. " + left); return; }
+      ask(r.changes.length + (r.changes.length === 1 ? " change" : " changes") + " in that workbook. " + left, r.changes.map(function(c){ return c.say; }), "Make the changes", function(){
+        if(K.apply(r)){ refresh(); say("Done. Any tools you have open have been refreshed."); } else say("There was not enough room in this browser. Nothing was changed."); });
+    }).catch(function(){ say("That file could not be read as a workbook. Save it as .xlsx and try again. Nothing was changed."); });
+  };
+})();
 </script>
+<script src="ssgms_suite.js"></script>
 </body>
 </html>

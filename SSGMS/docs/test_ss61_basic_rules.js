@@ -1,4 +1,4 @@
-// SS-61 check (NetRunner 12-08; Doc 18:42): "Basic Rules" records are not open content: never shown as open text, labelled "(not open)".
+// Check 61: "Basic Rules" records are not open content: never shown as open text, labelled "(not open)".
 // Run beside a copy of SSGMS_DM_Shield.html named shield.html: node test_ss61_basic_rules.js   (Node + Playwright with Chromium)
 const { chromium } = require('playwright');
 (async () => {

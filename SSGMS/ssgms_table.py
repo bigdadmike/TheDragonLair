@@ -31,7 +31,7 @@ DM_CODE = os.environ.get('SSGMS_DM_CODE') or '%06d' % random.randint(0, 999999)
 
 class H(BaseHTTPRequestHandler):
     server_version = 'SSGMSTable/0.4'
-    timeout = 15              # a silent connection is dropped (NetRunner 5.3)
+    timeout = 15              # a silent connection is dropped
     def log_message(self, f, *a):
         if getattr(self, 'command', '') == 'PUT': sys.stderr.write('%s  %s\n' % (time.strftime('%H:%M:%S'), f % a))
     def send(self, code, body=b'', ctype='application/json'):
@@ -48,7 +48,7 @@ class H(BaseHTTPRequestHandler):
         if b[0] and now - b[2] > LOCK: b = [0, 0, 0]          # old wrong tries are forgotten by time only
         given = self.headers.get('X-Table-Code', '')
         if given == DM_CODE:
-            BAD.pop(ip, None); return True                    # only the DM code wipes the count (NetRunner 12)
+            BAD.pop(ip, None); return True                    # only the DM code wipes the count
         if given == CODE:
             if not dm: return True                            # a seated player: count neither raised nor wiped
             self.send(403, '{"error":"dm code needed"}'); return False
