@@ -1,0 +1,43 @@
+THE DRAGON LAIR: WHAT THE BROWSER GAMES ARE BUILT WITH
+
+The games, words, pictures, sounds and music are by Simulacrum Studios.
+(c) 2026 Michael Knight / Simulacrum Studios. The parts below belong to
+their own makers, and we use them unchanged. Thank you, all of you.
+
+
+ASHFALL, STARFALL, SPLIT HORIZON 2, THE NINTH LAMP, ALTERED HORIZON,
+CHILDREN OF THE RIFT and CLEARANCE
+
+  pygbag 0.9.3, runs a Python game in a web page
+    MIT License. https://github.com/pygame-web/pygbag
+  pygame-ce, the drawing, sound and keys
+    GNU Lesser General Public License, version 2.1
+    https://github.com/pygame-community/pygame-ce
+  Python (CPython)
+    Python Software Foundation License. https://www.python.org
+  Your browser fetches these three from the makers' own server,
+  pygame-web.github.io, when a game starts.
+
+
+GRINDLINE
+
+  three.js, the 3D board
+    MIT License. https://threejs.org
+    The license text is in Grindline/play/vendor/LICENSE-three.txt
+  Pyodide, Python in a web page
+    Mozilla Public License 2.0. https://github.com/pyodide/pyodide
+
+
+FONTS
+
+  DejaVu Sans and DejaVu Sans Mono
+    Bitstream Vera license, with DejaVu's changes in the public domain
+    https://dejavu-fonts.github.io
+    The license text is in web-common/fonts/LICENSE-DejaVu.txt
+  Share Tech Mono (Carrois Type Design) and VT323 (The VT323 Project
+  Authors), in Split Horizon 2
+    SIL Open Font License 1.1
+    The license texts are in SplitHorizon/data/fonts
+
+
+Something missing or wrong? Write to mtkinsac@gmail.com.
