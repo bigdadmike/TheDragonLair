@@ -97,6 +97,8 @@ def strike(state, ch, a, x, extra=(), adv=0, mult=1, what=''):
         adv = max(adv, 1)
     if ch.pop('Helped', None):
         adv = max(adv, 1)
+    from .fight import used
+    used(ch, a.get('Item'))
     roll, note = rules.d20(adv if adv else (-1 if ch.get('Frightened') else 0))
     ok = dice.passed(roll, parts, x['Ac'])
     lines = dice.check_lines('%s %s %s with %s' % (ch['Name'], what or 'attacks', x['Name'], a['Name']), roll, parts, x['Ac'], against='AC', win='HIT', lose='MISS', note=note)
@@ -110,6 +112,12 @@ def strike(state, ch, a, x, extra=(), adv=0, mult=1, what=''):
                                                          x['Name'], 'goes down' if x['Hp'] <= 0 else 'has %d of %d HP' % (x['Hp'], x['Max'])))
         if a.get('Item') and (rules.item(a['Item']) or {}).get('Ammo'):
             ch['Inventory']['Ammo'] = max(0, ch['Inventory'].get('Ammo', 0) - 1)
+    full = (rules.item(a.get('Item')) or {}).get('Charges') if a.get('Item') else 0
+    if full:                                                       # 1.9.66 (GEM-507): an aimed or a held shot spends its charge too
+        left = max(0, ch.setdefault('Charges', {}).get(a['Item'], full) - 1)
+        ch['Charges'][a['Item']] = left
+        if not left:
+            lines.append('The %s whines and goes dark: out of charge. (A power cell recharges it: Ctrl+G after the fight.)' % a['Item'])
     return ok, lines
 
 

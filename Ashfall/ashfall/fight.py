@@ -194,6 +194,10 @@ def new_fight(state, foes, flee_ok=True, glow=0):
     """foes: [(creature id, count)]. Returns the fight dict (state['Fight'])."""
     fs = foes_of(state, foes)
     tactics.end_of_fight(state)                                    # s21.2: cover and help do not carry over
+    for c in state['Party']:
+        c.pop('Fought', None)
+        if up(c):                                                  # 1.9.66 (GEM-507): on their feet, so no longer "stable" and out of it
+            c.pop('Stable', None)
     met = state.setdefault('Met', [])
     for cid, n, *_ in foes:
         if cid not in met:
@@ -236,6 +240,13 @@ def member(state, ident):
 
 def foe(f, ident):
     return next((x for x in f['Foes'] if x['Id'] == ident), None)
+
+
+def used(ch, item_id):
+    """1.9.66 (Gandor s13.2: "a weapon or armour used in a fight"): a weapon is used once it attacks, armour once its wearer
+    is attacked, hit or miss. wear.after_fight() reads it."""
+    if item_id and item_id not in ch.setdefault('Fought', []):
+        ch['Fought'].append(item_id)
 
 
 def up(ch):
@@ -339,6 +350,7 @@ def act(state, cmd):
         if f.get('Murk') and int(a.get('Range') or 5) > 5:
             a['Parts'] = list(a['Parts']) + [(-f['Murk'], 'weather')]
         adv = 1 if (x['Status'].pop('prone', 0) | bool(ch.pop('Helped', None))) else (-1 if ch.get('Frightened') else 0)   # s21.2: prone, helped
+        used(ch, a.get('Item'))
         roll, note = rules.d20(adv)
         ok = dice.passed(roll, a['Parts'], x['Ac'])
         lines += dice.check_lines('%s attacks %s with %s' % (ch['Name'], x['Name'], a['Name']), roll, a['Parts'], x['Ac'], against='AC', win='HIT', lose='MISS', note=note)
@@ -452,6 +464,7 @@ def act(state, cmd):
 def _heal(m, amount, how):
     if m['Hp']['cur'] <= 0:
         m['DeathSaves'] = {'s': 0, 'f': 0}
+    m.pop('Stable', None)                                          # 1.9.66 (GEM-507): healed, so they take their turns again
     before = m['Hp']['cur']
     m['Hp']['cur'] = min(m['Hp']['max'], max(0, m['Hp']['cur']) + int(amount))
     return ['%s = %d. %s HP %d -> %d.' % (how, int(amount), m['Name'], max(0, before), m['Hp']['cur'])]
@@ -500,6 +513,7 @@ def _foe_turn(state, x):
     if not targets:
         return []
     t = targets[rng.randint(0, len(targets) - 1)]
+    used(t, (t.get('Equipped') or {}).get('armor'))
     ac, _ = rules.armor_class(t)
     ac += tactics.foe_ac_bonus(t)                                  # s21.2: in cover
     adv = -1 if x['Status'].pop('shaken', 0) else 0

@@ -78,7 +78,10 @@ def price_sell(state, item_id):
     if state.get('Seams'):                                    # AF-40 step 3: a store on a dark Glowline makes a quarter less (S17 2 at 4)
         from . import game, seams
         bv = bv * seams.store_pct(state, state.get('Module'), game.knots()) / 100.0
-    return int(bv * 0.5 * (100 + state['Shop']['Deal']) / 100.0)
+    p = int(bv * 0.5 * (100 + state['Shop']['Deal']) / 100.0)
+    if item_id in _shop(state).get('Stock', []):              # 1.9.66 (GEM-508): never as much as it asks for the same thing
+        p = min(p, max(0, price_buy(state, item_id) - 1))
+    return p
 
 
 def kind_line(state):
@@ -137,6 +140,7 @@ def buy(state, buyer, item_id):
     taken = _pay(state, p)
     from .chargen import add_item
     add_item(buyer, item_id, 1)
+    (buyer.get('Wear') or {}).pop(item_id, None)              # 1.9.66 (GEM-508): a new one is not as worn as the old one
     return ['Bought %s for %d bv (paid: %s).' % (item_id, p, ', '.join('%d %s' % (q, k) for k, q in taken.items()))]
 
 

@@ -29,20 +29,24 @@ def _set(ch, item_id, step):
 
 
 def after_fight(state):
-    """Each fighter's weapon and armour: 1 in 20 to drop a step. Returns the lines."""
+    """Each fighter's weapon and armour: 1 in 20 to drop a step. Returns the lines.
+    1.9.66: in a fight, only what was used in it (fight.used() marks it); a talk, or a run before a blow, wears nothing."""
     lines = []
+    used = bool(state.get('Fight'))
     for c in state['Party']:
         if c.get('Dead') or c.get('Temp'):
             continue
         for slot in ('weapon', 'armor'):
             k = (c.get('Equipped') or {}).get(slot)
-            if not k or cond(c, k) == 'BROKEN':
+            if not k or cond(c, k) == 'BROKEN' or (used and k not in c.get('Fought', [])):
                 continue
             if rng.randint(1, DROP_IN) == 1:
                 step = STEPS[STEPS.index(cond(c, k)) + 1]
                 _set(c, k, step)
                 lines.append("%s's %s is %s now.%s" % (c['Name'], k, step.lower(),
                                                        ' It will do nothing until it is mended.' if step == 'BROKEN' else ''))
+    for c in state['Party']:
+        c.pop('Fought', None)
     return lines
 
 

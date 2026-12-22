@@ -5,10 +5,11 @@ import math
 import os
 import sys
 import re
+import traceback
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from . import sky, art, barter, battle, form, glossary, pixel, chargen, dice, fight, game, mapview, puzzle, rng, rules, sound, speech
+from . import sky, art, barter, battle, form, glossary, pixel, chargen, dice, fight, game, mapview, puzzle, rng, rules, saves, sound, speech, wear
 from . import tutorial
 from . import settings as settings_mod
 
@@ -131,11 +132,11 @@ class App:
         """The ribbon: one tab per menu, big plates for the things you do most. (label, command, tip, enabled?)"""
         ingame = self.state is not None
         story = ingame and game.mode(self.state) == 'story'
-        cont = os.path.exists(os.path.join(SAVES, 'autosave.json'))
+        cont = self.shelf().any()
         reader_on = self.settings.get('Reader')
         return [
             ('GAME', [('New game', self.title_screen, 'Start a new wanderer.', True),
-                      ('Continue', self.continue_game, 'Pick up your last autosave.', cont),
+                      ('Continue', self.continue_game, 'Go on from your newest save.', cont),
                       ('Save', self.save, 'Save your game (Ctrl+S).', ingame),
                       ('Quick save', self.quick_save, 'Save to the quick slot (F5).', ingame),
                       ('Load', self.load, 'Load a saved game.', True),
@@ -332,20 +333,48 @@ class App:
     def quick_save(self):
         if not self.state:
             return
-        os.makedirs(SAVES, exist_ok=True)
-        game.save(self.state, os.path.join(SAVES, 'quicksave.json'))
-        self.saved_at = 'Day %d (quick)' % self.state['Day']
-        self.show(['-- Quick saved.'])
-        self.update_status()
+        if self.keep('quick'):
+            self.saved_at = 'Day %d (quick)' % self.state['Day']
+            self.show(['-- Quick saved.'])
+            self.update_status()
+
+    # 1.9.66 (GEM-506): every wanderer has saves of their own (saves.py)
+    def shelf(self):
+        if getattr(self, '_shelf', None) is None or self._shelf.folder != SAVES:
+            self._shelf = saves.Shelf(SAVES)
+        return self._shelf
+
+    def keep(self, kind, quiet=False):
+        """Write one of this wanderer's three saves. True when it is written; if not, the player is told why."""
+        try:
+            self.shelf().keep(self.state, kind)
+            self._save_failed = False
+            return True
+        except saves.SaveRefused as no:
+            if not (quiet and getattr(self, '_save_failed', False)):     # the game's own saves say it once, not on every move
+                messagebox.showwarning('Not saved', str(no), parent=self.root)
+            self._save_failed = True
+            return False
+
+    def leave_game(self, question):
+        """Before a running game is put away: save it. If that fails, the player decides. True: go ahead."""
+        if not self.state or self.autosave():
+            return True
+        return messagebox.askyesno('Not saved', '%s could not be saved.\n\n%s' % (self.state['Party'][0]['Name'], question), icon='warning', default='no', parent=self.root)
 
     def continue_game(self):
-        p = os.path.join(SAVES, 'autosave.json')
-        if os.path.exists(p):
-            self.load(p)
+        if not self.leave_game('Go on from the newest save anyway?'):
+            return
+        try:
+            st, info = self.shelf().carry_on()
+        except saves.SaveRefused as no:
+            messagebox.showwarning('No save opened', str(no), parent=self.root)
+            return
+        self.play_on(st, info.why)
 
     def quit(self):
-        if self.state:
-            self.autosave()
+        if not self.leave_game('Quit anyway?'):
+            return
         self.hush()
         sound.stop()
         self.root.destroy()
@@ -449,7 +478,7 @@ class App:
         g.add_separator()
         g.add_command(label='Quit', command=self.root.destroy)
         g.entryconfigure(4, command=self.quit)
-        g.insert_command(1, label='Continue (autosave)', command=self.continue_game)
+        g.insert_command(1, label='Continue (your newest save)', command=self.continue_game)
         g.insert_command(4, label='Quick save', command=self.quick_save, accelerator='F5')
         g.config(postcommand=lambda: self.set_tab('GAME'))
         m.add_cascade(label='Game', menu=g)
@@ -563,6 +592,8 @@ class App:
 
     # ------------------------------------------------------------ title
     def title_screen(self):
+        if not self.leave_game('Leave this game anyway?'):
+            return
         self.clear()
         self.state = None
         sound.stop()
@@ -571,10 +602,10 @@ class App:
         self.title_art(f)
         self.label(f, TITLE, FT, C['rust2']).pack()
         self.label(f, 'a d20 tale of the fallen world', ('Georgia', 14, 'italic'), C['dim']).pack(pady=(0, 30))
-        auto = os.path.join(SAVES, 'autosave.json')
-        if os.path.exists(auto):
-            self.button(f, 'Continue (autosave)', lambda: self.load(auto), accent=True, width=44).pack(pady=5)
-        for t, cmd, acc in (('New character', lambda: self.welcome(self.wizard), not os.path.exists(auto)), ('Quick play (pick a ready-made wanderer for any role)', lambda: self.welcome(self.quick_start), False),
+        last = self.shelf().newest()
+        if last:
+            self.button(f, 'Continue: %s' % last.label, self.continue_game, accent=True, width=max(44, min(70, int(len(last.label) * 0.75) + 10))).pack(pady=5)
+        for t, cmd, acc in (('New character', lambda: self.welcome(self.wizard), not last), ('Quick play (pick a ready-made wanderer for any role)', lambda: self.welcome(self.quick_start), False),
                             ('Load a saved game', self.load, False), ('Settings', self.settings_window, False), ('Help: start here', lambda: self.help('00_start-here.md'), False),
                             ('Quit', self.quit, False)):
             self.button(f, t, cmd, accent=acc, width=44).pack(pady=5)
@@ -1437,6 +1468,7 @@ class App:
         if not rng.started():
             rng.init(int(os.urandom(3).hex(), 16) + 1)
         self.state, lines = game.new_game(ch, self.settings['Difficulty'], seed=rng.seed(), tutor=self.settings['Tutor'])
+        self.saved_at = ''                              # the last wanderer's save is not this one's
         self.build_game()
         self.show(lines)
         self.render()
@@ -2195,8 +2227,9 @@ class App:
         self._last_cmd = cmd
         if not self.state or getattr(self, '_cut', None):    # 1.9.58: a cut scene playing takes no choice
             return
-        if cmd == 'bot' and game.mode(self.state) != 'fight':
-            return                                          # 1.9.24: a bot's timer from a fight that is over (or a game since loaded) does nothing
+        if cmd == 'bot' and (game.mode(self.state) != 'fight' or not any(c == 'bot' for _, c in game.options(self.state))):
+            return                                          # 1.9.24: a bot's timer from a fight that is over (or a game since loaded) does nothing;
+                                                            # 1.9.66 (GEM-507): nor does one that comes due in a turn that is yours
         if self.settings.get('RollMyself') and not getattr(self, '_rolling', False) and self.rolls_for_me(cmd):
             return self.await_roll(cmd)                     # 1.9.25: the die waits for your click
         if cmd.startswith('rest') and game.mode(self.state) != 'story':
@@ -2488,6 +2521,9 @@ class App:
         self.draw_ribbon()
         if v['Mode'] == 'fight':
             cur = fight.member(st, fight.current(st))
+            if self.bot_job:                                # 1.9.66 (GEM-507): one timer, never two
+                self.root.after_cancel(self.bot_job)
+                self.bot_job = None
             if cur is not None and cur.get('Bot') and cur['Id'] not in st['Driving']:
                 self.bot_job = self.root.after(700, lambda: (setattr(self, 'bot_job', None), self.do('bot')))
 
@@ -3753,7 +3789,7 @@ class App:
                 self.label(side, 'Click a thing to see it.' if items else 'The pack is empty.', F, C['dim'], bg=C['panel']).pack(anchor='w')
                 return
             it = rules.item(k) or {}
-            self.label(side, k, FB, C['rust2'], bg=C['panel'], wraplength=300).pack(anchor='w')
+            self.label(side, k + wear.tag(c, k), FB, C['rust2'], bg=C['panel'], wraplength=300).pack(anchor='w')
             facts = [it.get('Kind', '').title()]
             if it.get('Dice'):
                 facts.append('%s damage%s' % (it['Dice'], (', range %d ft' % it['Range']) if it.get('Range') else ''))
@@ -3858,7 +3894,7 @@ class App:
                 cv._imgs.append(ic)
                 cv.create_image(40, y + 25, image=ic)
             cv.create_text(70, y + 14, anchor='w', text=word.upper(), fill=C['dim'], font=('Consolas', 8))
-            cv.create_text(70, y + 32, anchor='w', text=name or '(nothing)', fill=C['text'] if name else C['dim'], font=('Segoe UI', 10))
+            cv.create_text(70, y + 32, anchor='w', text=(name + wear.tag(c, name)) if name else '(nothing)', fill=C['text'] if name else C['dim'], font=('Segoe UI', 10))
         n = sum(q for q in c['Inventory'].values() if q > 0)
         cv.create_text(14, 584, anchor='w', text='PACK  %d things' % n, fill=C['amber'], font=FB)
         held = [k for k, q in sorted(c['Inventory'].items()) if q > 0][:14]
@@ -3894,7 +3930,10 @@ class App:
             t.insert('end', '%s%-12s %s   (%s)\n' % ('* ' if s in c['Skills'] else '  ', s, rules.sg(dice.total(0, parts)), dice.bonus_text(parts) or '+0'))
         t.insert('end', '\nATTACKS\n', 'h2')
         for at in rules.attacks(c):
-            t.insert('end', '%s: %s to hit, %s %s damage\n' % (at['Name'], rules.sg(dice.total(0, at['Parts'])), at['Dice'], rules.sg(rules.amod(c, at['Abil']))))
+            t.insert('end', '%s: %s to hit, %s %s damage\n' % (at['Name'] + (wear.tag(c, at['Item']) if at.get('Item') else ''), rules.sg(dice.total(0, at['Parts'])), at['Dice'], rules.sg(rules.amod(c, at['Abil']))))
+        for k in (c['Equipped'].get('weapon'), c['Equipped'].get('armor')):      # 1.9.66 (GEM-508): the sheet says so
+            if k and wear.cond(c, k) == 'BROKEN':
+                t.insert('end', '%s is broken. It does nothing until it is mended (Ctrl+G).\n' % k)
         t.insert('end', '\nORIGIN AND ROLE\n', 'h2')
         t.insert('end', '- ' + '\n- '.join(o['Traits']) + '\n- ' + r['Feature'] + '\n')
         for m in c.get('Modules', []):
@@ -3906,7 +3945,7 @@ class App:
                 mm = rules.get('Mutations', m)
                 t.insert('end', '%s (%s)\n  Power: %s\n  Quirk: %s\n' % (mm['Name'], mm['Kind'], mm['Power'], mm['Quirk']))
         t.insert('end', '\nPACK\n', 'h2')
-        t.insert('end', ', '.join('%s x%d' % kv for kv in sorted(c['Inventory'].items())) + '\nWielding: %s\n' % ', '.join('%s: %s' % kv for kv in c['Equipped'].items()))
+        t.insert('end', ', '.join('%s x%d' % kv for kv in sorted(c['Inventory'].items())) + '\nWielding: %s\n' % ', '.join('%s: %s%s' % (s, k, wear.tag(c, k)) for s, k in c['Equipped'].items()))
         t.tag_config('h', font=FH, foreground=C['rust2'])
         t.tag_config('h2', font=FB, foreground=C['amber'])
         self.mark_terms(t)                                    # 1.9.23: hover any ability, skill, item or mutation
@@ -3951,13 +3990,10 @@ class App:
 
     def autosave(self):
         """True when it saved (AF-53: the caller says so in the log)."""
-        try:
-            os.makedirs(SAVES, exist_ok=True)
-            game.save(self.state, os.path.join(SAVES, 'autosave.json'))
+        if self.keep('auto', quiet=True):
             self.saved_at = 'Day %d' % self.state['Day']
             return True
-        except OSError:
-            return False
+        return False
 
     def credits(self):
         st = self.state
@@ -4003,17 +4039,16 @@ class App:
     def save(self):
         if not self.state:
             return
-        os.makedirs(SAVES, exist_ok=True)
-        path = os.path.join(SAVES, '%s.json' % re.sub(r'[^A-Za-z0-9_-]', '_', self.state['Party'][0]['Name']))
-        game.save(self.state, path)
-        self.show(['-- Saved to %s' % path])
+        if self.keep('keep'):
+            self.saved_at = 'Day %d' % self.state['Day']
+            self.show(['-- Saved: %s.' % saves.name_of(self.state)])
+            self.update_status()
 
     def load_window(self):
         """1.9.32: the saved games as slots, newest first: each with its party's faces, the wanderer, level, place, day
         and when it was saved. Click Load (or double-click a slot). Other file... still opens any save."""
         import datetime
-        os.makedirs(SAVES, exist_ok=True)
-        files = sorted((os.path.join(SAVES, f) for f in os.listdir(SAVES) if f.endswith('.json')), key=os.path.getmtime, reverse=True)
+        files = self.shelf().list()
         w = tk.Toplevel(self.root, bg=C['bg'])
         w.title('Saved games')
         w.geometry('760x620')
@@ -4033,33 +4068,32 @@ class App:
         w._imgs = []
 
         def go(p):
-            w.destroy()
-            self.load(p)
+            if self.load(p):
+                w.destroy()
 
         def drop(p):
             """1.9.60 (owner 2026-12-02 17:08 "a saves manager so they can delete old saves"): asked first, then moved to
-            saves\\_deleted, so a slip can be undone by moving the file back."""
-            if not messagebox.askyesno('Delete this save?', 'Delete "%s"?\n\nIt moves to the saves\\_deleted folder, so you can still '
-                                       'move it back if you change your mind.' % os.path.basename(p), parent=w):
+            saves\\_Delete, so a slip can be undone by moving the file back."""
+            if not messagebox.askyesno('Delete this save?', 'Delete "%s"?\n\nIt moves to the saves\\_Delete folder, so you can still '
+                                       'move it back if you change your mind.' % p.label, parent=w):
                 return
-            bin_ = os.path.join(SAVES, '_deleted')
-            os.makedirs(bin_, exist_ok=True)
-            dest = os.path.join(bin_, os.path.basename(p))
-            if os.path.exists(dest):
-                base, ext = os.path.splitext(dest)
-                dest = '%s_%d%s' % (base, int(os.path.getmtime(p)), ext)
-            os.replace(p, dest)
+            try:
+                self.shelf().remove(p.slot)
+            except OSError as e:
+                messagebox.showwarning('Not deleted', 'That save could not be moved (%s).' % (e.strerror or e), parent=w)
+                return
             w.destroy()
             self.load_window()
+            if not self.state:
+                self.title_screen()                         # its Continue button may have named this one
         shown = 0
         for p in files:
             try:
-                with open(p, encoding='utf-8') as h:
-                    d = json.load(h)
-                party = d.get('Party') or []
-                lead = party[0]
-            except (OSError, ValueError, IndexError, KeyError, TypeError):
+                d = self.shelf().open(p.slot)[0]
+            except saves.SaveRefused as no:
+                self.label(inner, '%s: %s' % (p.label or p.slot, no), F, C['dim'], wraplength=690).pack(anchor='w', padx=8, pady=4)
                 continue
+            party, lead = d['Party'], d['Party'][0]
             card = tk.Frame(inner, bg=C['panel'], highlightthickness=1, highlightbackground=C['line'], cursor='hand2')
             card.pack(fill='x', pady=4)
             faces = tk.Frame(card, bg=C['panel'])
@@ -4071,9 +4105,10 @@ class App:
                     tk.Label(faces, image=img, bg=C['panel']).pack(side='left', padx=1)
             info = tk.Frame(card, bg=C['panel'])
             info.pack(side='left', fill='x', expand=True, padx=6)
-            mod = (game.modules().get(d.get('Module', '')) or {}).get('Title') or d.get('Module', '')
-            kind = {'autosave.json': 'Autosave', 'quicksave.json': 'Quick save'}.get(os.path.basename(p), 'Saved game')
-            when = datetime.datetime.fromtimestamp(os.path.getmtime(p)).strftime('%d %b, %H:%M')
+            mod = saves.place(d)
+            mod = mod[:1].upper() + mod[1:]
+            kind = saves.KINDS[saves.Shelf.split(p.slot)[1]]
+            when = datetime.datetime.fromtimestamp(p.saved_at).strftime('%d %b, %H:%M')
             self.label(info, '%s  -  level %s %s' % (lead.get('Name', '?'), lead.get('Level', '?'), (rules.get('Roles', lead.get('Role', '')) or {}).get('Name', '')),
                        FB, C['amber'], bg=C['panel']).pack(anchor='w')
             self.label(info, '%s, day %s, %s' % (mod, d.get('Day', '?'), str(d.get('Difficulty', '')).title()), F, C['text'], bg=C['panel']).pack(anchor='w')
@@ -4085,11 +4120,15 @@ class App:
             shown += 1
         if not shown:
             self.label(inner, 'No saved games yet. Ctrl+S saves; the game also saves itself as you go.', F, C['dim']).pack(anchor='w', pady=20)
+        bad = self.shelf().damaged()                        # 1.9.66: a save that will not open is named, not passed over in silence
+        for f, why in bad:
+            self.label(inner, 'Will not open: %s. %s The file is kept.' % (f, why), F, C['dim'], wraplength=690).pack(anchor='w', padx=8, pady=4)
         row = tk.Frame(w, bg=C['bg'])
         row.pack(fill='x', padx=14, pady=10)
 
         def other():
-            path = filedialog.askopenfilename(initialdir=SAVES, filetypes=[('Ashfall saves', '*.json')])
+            os.makedirs(SAVES, exist_ok=True)
+            path = filedialog.askopenfilename(initialdir=SAVES, filetypes=[('Ashfall saves', '*.json *.bak *.pre-savekit')])
             if path:
                 go(path)
         self.button(row, 'Other file...', other).pack(side='left')
@@ -4098,12 +4137,54 @@ class App:
         return w
 
     def load(self, path=None):
-        os.makedirs(SAVES, exist_ok=True)
+        """path: a save of the list, or a file from anywhere. True when it is open. The new game is read and checked first, then
+        the running one is saved, and only then does it give way (1.9.66, GEM-506)."""
         if not path:
             return self.load_window()                       # 1.9.32: the save slots
-        if not path:
-            return
-        self.state = game.load(path)
+        shelf = self.shelf()
+        try:
+            if isinstance(path, str):
+                st, why = shelf.open_file(path), ''
+            else:
+                st, info = shelf.open(path.slot)
+                why = info.why
+        except saves.SaveRefused as no:
+            messagebox.showwarning('That save will not open', str(no), parent=self.root)
+            return False
+        own = self.state and not isinstance(path, str) and path.slot == shelf.slot(shelf.id_of(self.state), 'auto')
+        if own:                                             # back to this wanderer's own autosave: saving first would write over it
+            if not messagebox.askyesno('Go back?', 'Go back to %s?\n\nWhat happened since then is lost.' % path.label, parent=self.root):
+                return False
+        elif not self.leave_game('Open the other save anyway?'):
+            return False
+        return self.play_on(st, why)
+
+    def play_on(self, st, why=''):
+        """Show a game that was opened. If the window cannot show it, the running one comes back untouched."""
+        was, dice_were, hard = self.state, (rng.state() if rng.started() else None), self.settings['Difficulty']
+        try:
+            self._show_loaded(st)
+        except Exception:
+            _crash_log('opening a save: ' + traceback.format_exc())
+            self.state = was
+            self.settings['Difficulty'] = hard
+            if dice_were:
+                rng.init(dice_were['Seed'], dice_were['Draws'])
+            messagebox.showwarning('That save will not open', 'That save could not be shown. It is kept as it is.', parent=self.root)
+            if was:
+                self.build_game()
+                self.show(was['Log'][-80:])
+                self.render()
+            else:
+                self.title_screen()
+            return False
+        if why:
+            messagebox.showinfo('An earlier save', why, parent=self.root)
+        return True
+
+    def _show_loaded(self, st):
+        saves.start_dice(st)
+        self.state = st
         for m in self.state.get('Party', []) + list((self.state.get('Roster') or {}).values() if isinstance(self.state.get('Roster'), dict) else []):
             if isinstance(m, dict) and not m.get('Form') and m.get('Origin'):
                 m['Form'] = form.for_character(m)          # 1.9.33: an older save's people get their faces (looks only)
@@ -4111,7 +4192,7 @@ class App:
         self.build_game()
         self.show(self.state['Log'][-80:])
         self.render()
-        self.saved_at = 'loaded'
+        self.saved_at = 'Day %d' % self.state['Day']
         sc = game.scene(self.state) if game.mode(self.state) == 'story' else None
         if sc:
             self.read_lines(['Day %d. %s' % (self.state['Day'], game.view(self.state)['Title'])] + [game.fmt(self.state, t) if hasattr(game, 'fmt') else t for t in sc.get('Text', [])])

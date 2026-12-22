@@ -1071,6 +1071,7 @@ def settlement(state, terrain, region, exit_to, night=False):
             ch.append({'Text': 'Have the tinkers charge a power cell for you (4 scrap).', 'If': {'item': 'Scrap'}, 'Do': {'take': {'Scrap': 4}, 'give': {'Power cell': 1}}, 'Goto': base + '-in'})
         if service == 'lore':
             ch.append(_ck('Ask the lore-keepers about the devices you carry.', 'Lore', 12, base + '-lore', base + '-in', what='learn from the lore-keepers'))
+            ch[-1]['If'] = {'noflag': 'gm-e-v-lore'}          # 1.9.66 (GEM-508): they pay for it once
     ch.append({'Text': 'Rent a corner to sleep in (3 scrap): a long rest.', 'If': {'item': 'Scrap'}, 'Do': {'take': {'Scrap': 3}}, 'Rest': 'long', 'Goto': base + '-in'})
     job = make_job(state, town=nm, region=region, source=nm)
     job['Patron'] = '%s of %s' % (job['Patron'], nm)
@@ -1078,7 +1079,7 @@ def settlement(state, terrain, region, exit_to, night=False):
     ch.append({'Text': 'Move on.', 'Goto': exit_to})
     sc[base + '-in'] = _sc(['Inside %s.%s' % (nm, (' Prices here run %d%% %s.' % (abs(deal), 'kind' if deal > 0 else 'dear')) if deal else '')], ch)
     sc[base + '-lore'] = _sc(['An old woman turns your finds over in her hands and tells you what she remembers of them. It helps.'],
-                             [{'Text': 'Thank her.', 'Do': {'xp': 25 * lv}, 'Goto': base + '-in'}])
+                             [{'Text': 'Thank her.', 'Do': {'xp': 25 * lv, 'flag': 'gm-e-v-lore'}, 'Goto': base + '-in'}])
     sc[base + '-job'] = _sc(['"There is something," says someone at the well: %s' % job['Rumour']],
                             [{'Text': 'Note it down (an odd job; follow it up from any town).', 'Do': {'quest': {job['Quest']: 'open'}}, 'Goto': base + '-in'},
                              {'Text': 'Not now.', 'Goto': base + '-in'}])
