@@ -1,0 +1,1173 @@
+/* The Dragon Lair — Unified Storefront Theme (Webs, GEM-355, 2026-12-21)
+   Stone-and-ember lair, brass shop-sign tabs, vellum scroll Welcome,
+   6 semantic item frames (gamebox, cinema, book, tool, crate, noticeboard),
+   holiday trimmings under body.holiday, and 400px phone-first layout.
+   Prism GEM-354 final art drops into art/storefront/ by exact filename. */
+
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap");
+
+:root {
+  --stone: #14100d;
+  --stone2: #211914;
+  --stone3: #2c2119;
+  --ember: #e2632a;
+  --gold: #e0b15a;
+  --gold2: #f6dc9a;
+  --brass: #8a6a2f;
+  --vel: #efe1bd;
+  --vel2: #e2cf9f;
+  --vel-edge: #b79a5f;
+  --sepia: #3a2a17;
+  --sepia2: #6b5233;
+  --wax: #8f1d1d;
+  --pine: #1f5b3a;
+  --berry: #c2242b;
+
+  /* Base token overrides for seamless inheritance across all site pages */
+  --bg: var(--stone);
+  --panel: #1c1511;
+  --line: #4a3a25;
+  --amber: var(--gold);
+  --cyan: #e8c77a;
+  --neon: var(--ember);
+  --dim: #b9aa90;
+  --ink: #f3ead8;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background-color: var(--stone);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.5;
+  min-height: 100vh;
+  background:
+    radial-gradient(960px 460px at 50% -6%, rgba(122, 44, 16, 0.36), transparent 62%),
+    radial-gradient(720px 520px at 0% 100%, rgba(58, 26, 10, 0.42), transparent 60%),
+    radial-gradient(720px 520px at 100% 100%, rgba(42, 22, 12, 0.42), transparent 60%),
+    var(--stone);
+}
+
+/* Subtle stone masonry grain (Prism lair_backdrop.jpg drops into body.has-lair-bg) */
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 140px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.14) 0 1px, transparent 1px 64px);
+}
+
+body.has-lair-bg {
+  background-image:
+    linear-gradient(90deg, rgba(20,16,13,0.45), rgba(20,16,13,0.88) 18%, rgba(20,16,13,0.88) 82%, rgba(20,16,13,0.45)),
+    url("art/storefront/lair_backdrop.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+}
+
+.wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 16px 44px;
+}
+
+/* Accessible focus ring everywhere */
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--gold2);
+  outline-offset: 2px;
+}
+
+/* ==================== STOREFRONT HEADER ==================== */
+header.lair-head {
+  text-align: center;
+  padding: 20px 8px 10px;
+  position: relative;
+}
+
+.lair-crest-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  border: 2px solid var(--brass);
+  background: radial-gradient(circle at 35% 30%, #3a2617, #1a110b 75%);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.55), inset 0 0 0 3px rgba(246,220,154,0.12);
+}
+
+.lair-crest-svg {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+
+.logo {
+  font-family: "Cinzel", "EB Garamond", Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(28px, 6.8vw, 60px);
+  letter-spacing: 0.14em;
+  margin: 0;
+  line-height: 1.06;
+  background: linear-gradient(180deg, var(--gold2), var(--gold) 48%, #a8742a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.65));
+}
+
+.sub {
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--gold);
+  letter-spacing: 0.24em;
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+.sub:before, .sub:after {
+  content: "\2726";
+  margin: 0 10px;
+  color: var(--ember);
+}
+
+.press {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--gold2);
+  letter-spacing: 0.22em;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fbline {
+  text-align: center;
+  color: var(--dim);
+  font-size: 15px;
+  margin: 8px 0 4px;
+}
+.fbline a, .legal a, .lead a, .banner-foot a {
+  color: var(--gold2);
+  text-decoration-color: rgba(246,220,154,0.45);
+}
+.fbline a:hover, .legal a:hover, .lead a:hover, .banner-foot a:hover {
+  color: #fff;
+}
+
+/* ==================== BRASS SHOP-SIGN TABS ==================== */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+  margin: 14px 0 10px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 10px 6px;
+  background: rgba(20, 16, 13, 0.96);
+  border-top: 1px solid rgba(138,106,47,0.35);
+  border-bottom: 2px solid var(--brass);
+  box-shadow: 0 8px 18px -6px rgba(0,0,0,0.8);
+}
+
+.tabs button, .tabs a.tab-link {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gold2);
+  background: linear-gradient(180deg, #3a2c1b, #231910);
+  border: 1px solid var(--brass);
+  border-radius: 4px 4px 10px 10px;
+  padding: 9px 14px;
+  min-height: 42px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 3px 0 rgba(0,0,0,0.55);
+  transition: transform 0.12s, border-color 0.12s, background 0.12s;
+}
+
+.tabs button:hover, .tabs a.tab-link:hover {
+  color: #fff;
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.tabs button[aria-selected="true"], .tabs a.tab-link.active {
+  color: #261507;
+  background: linear-gradient(180deg, var(--gold2), var(--gold) 62%, #b98a3a);
+  border-color: #6d4f1c;
+  box-shadow: 0 0 18px rgba(224,177,90,0.4), 0 3px 0 rgba(0,0,0,0.55);
+}
+
+.js .panel { display: none; }
+.js .panel.on { display: block; }
+
+/* Section dividers */
+h2.row {
+  margin: 26px 0 14px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 0.22em;
+  color: var(--gold2);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+h2.row:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--brass), transparent);
+}
+.panel > h2.row:first-child { margin-top: 14px; }
+
+/* Shared CTA button inside cards */
+.btn-lair {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #241406;
+  background: linear-gradient(180deg, var(--gold2), var(--gold) 65%, #b88735);
+  border: 1px solid #6b4c18;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 0 rgba(0,0,0,0.55);
+  transition: filter 0.12s, transform 0.12s;
+}
+.btn-lair:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-lair.btn-secondary {
+  color: var(--gold2);
+  background: linear-gradient(180deg, #322418, #1f160f);
+  border-color: var(--brass);
+}
+
+/* ==================== FRAME 0: VELLUM SCROLL (WELCOME) ==================== */
+#p-welcome { padding: 24px 0 28px; }
+
+.wl {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto 28px;
+  padding: 46px clamp(18px, 5vw, 58px) 52px;
+  color: var(--sepia);
+  background:
+    radial-gradient(120% 80% at 50% 0%, #fff7db 0, transparent 55%),
+    linear-gradient(90deg, var(--vel2), var(--vel) 12%, #f6ebcb 50%, var(--vel) 88%, var(--vel2));
+  box-shadow: inset 0 0 60px rgba(154,122,58,0.35), inset 0 0 6px rgba(107,82,51,0.35), 0 18px 40px -12px rgba(0,0,0,0.75);
+  border-left: 1px solid var(--vel-edge);
+  border-right: 1px solid var(--vel-edge);
+}
+
+.wl:before, .wl:after {
+  content: "";
+  position: absolute;
+  left: -16px;
+  right: -16px;
+  height: 30px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #8d6a36, #f0dba6 30%, #d8bd80 55%, #7b5a2b);
+  box-shadow: 0 6px 12px -4px rgba(0,0,0,0.7), inset 0 -2px 3px rgba(0,0,0,0.35);
+}
+.wl:before { top: -15px; }
+.wl:after { bottom: -15px; }
+
+.wl h3 {
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--wax);
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  margin: 24px 0 8px;
+  border-bottom: 1px solid rgba(183,154,95,0.55);
+  padding-bottom: 4px;
+}
+
+.wl p, .wl li {
+  color: var(--sepia);
+  font-size: 18.5px;
+  line-height: 1.58;
+  margin: 0 0 10px;
+}
+.wl > p.wl-drop:first-letter {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 3em;
+  float: left;
+  line-height: 0.88;
+  padding: 4px 8px 0 0;
+  color: var(--wax);
+}
+.wl a { color: #7a1f14; text-decoration-color: rgba(122,31,20,0.45); font-weight: 600; }
+.wl-list { padding-left: 20px; margin: 0 0 12px; }
+.wl-list li { margin-bottom: 5px; }
+
+.wl-hero {
+  position: relative;
+  border: 6px solid #f6ebcb;
+  outline: 1px solid var(--vel-edge);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px -6px rgba(58,42,23,0.65);
+  margin-bottom: 18px;
+}
+.wl-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: sepia(0.28) brightness(0.66);
+}
+.wl-hero-t {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 18px 22px;
+  background: linear-gradient(transparent, rgba(28,18,9,0.92));
+}
+.wl-hero-t h2 {
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--gold2);
+  margin: 0 0 5px;
+  font-size: clamp(20px, 4.5vw, 28px);
+  letter-spacing: 0.06em;
+}
+.wl-hero-t p {
+  margin: 0;
+  color: #f3ead8;
+  font-size: 16.5px;
+  line-height: 1.4;
+}
+
+.wl-seal {
+  position: absolute;
+  right: clamp(14px, 4vw, 42px);
+  bottom: 22px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #c93a3a, var(--wax) 60%, #5a0f0f);
+  color: var(--gold2);
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.55), inset 0 0 0 4px rgba(255,255,255,0.12), inset 0 -6px 10px rgba(0,0,0,0.4);
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+/* ==================== FRAME 1: GAME BOXES ON A SHELF (PLAY & WORLDS) ==================== */
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.frame-gamebox {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(165deg, #281e16, #18110c);
+  border: 2px solid var(--brass);
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 10px 22px -10px rgba(0,0,0,0.85), inset 0 1px 0 rgba(246,220,154,0.18);
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.frame-gamebox:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold2);
+  box-shadow: 0 14px 28px -10px rgba(224,177,90,0.35);
+}
+.frame-gamebox .gb-top {
+  height: 5px;
+  background: var(--c, var(--gold));
+}
+.frame-gamebox .gb-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #120d0a;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(138,106,47,0.5);
+}
+.frame-gamebox .gb-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.frame-gamebox .gb-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 13px 14px 14px;
+}
+.frame-gamebox h3, .frame-gamebox h4 {
+  font-family: "Cinzel", Georgia, serif;
+  margin: 0 0 2px;
+  font-size: 18.5px;
+  line-height: 1.2;
+  color: var(--gold2);
+}
+.frame-gamebox .gb-tag {
+  font-size: 11.5px;
+  font-family: "Cinzel", Georgia, serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c, var(--gold));
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.frame-gamebox p {
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  line-height: 1.42;
+  color: #dfd4be;
+  flex: 1;
+}
+.frame-gamebox .gb-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.frame-gamebox .gb-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(138,106,47,0.3);
+  font-size: 12.5px;
+  color: var(--dim);
+}
+.frame-gamebox .gb-meta a { color: var(--gold2); }
+
+/* Framed stand-in thumbnail placeholder (for Prism ART-NEEDED.md items) */
+.art-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(224,177,90,0.22), transparent 65%),
+    repeating-linear-gradient(-45deg, #211812, #211812 10px, #1a120d 10px, #1a120d 20px);
+  color: var(--gold2);
+}
+.art-placeholder .ap-badge {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ember);
+  border: 1px solid rgba(226,99,42,0.55);
+  border-radius: 999px;
+  padding: 2px 9px;
+  margin-bottom: 6px;
+}
+.art-placeholder .ap-title {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--gold2);
+}
+.art-placeholder .ap-sub {
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 3px;
+}
+
+/* ==================== FRAME 2: THEATRE / FILM-REEL FRAME (CINEMA) ==================== */
+.cin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.cin-nav a {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  background: #231912;
+  border: 1px solid var(--brass);
+  border-radius: 999px;
+  padding: 6px 13px;
+  text-decoration: none;
+}
+.cin-nav a:hover { border-color: var(--gold2); color: #fff; }
+
+.cin-h {
+  font-family: "Cinzel", Georgia, serif;
+  margin: 24px 0 12px;
+  font-size: 16.5px;
+  color: var(--gold2);
+  letter-spacing: 0.08em;
+}
+.cin-h small {
+  font-family: "EB Garamond", Georgia, serif;
+  color: var(--dim);
+  font-weight: 400;
+  font-size: 15px;
+  margin-left: 8px;
+  letter-spacing: 0;
+}
+
+.reel {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+}
+.reel.reel-shorts {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+}
+.reel.reel-how {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+}
+
+.frame-cinema {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: #18120e;
+  border: 2px solid var(--brass);
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px -10px rgba(0,0,0,0.85);
+}
+.frame-cinema:before {
+  content: "";
+  display: block;
+  height: 10px;
+  background: repeating-linear-gradient(90deg, #100c09 0 8px, #3b2c1b 8px 18px, #100c09 18px 26px);
+  border-bottom: 1px solid var(--brass);
+}
+.frame-cinema .yt {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.frame-cinema .yt.yt-short {
+  aspect-ratio: 9 / 16;
+  max-height: 400px;
+  margin: 0 auto;
+}
+.frame-cinema .yt iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.frame-cinema figcaption {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 11px 13px 13px;
+  font-size: 15px;
+}
+.frame-cinema figcaption b {
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--gold2);
+  font-size: 15px;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+.frame-cinema figcaption span {
+  color: #d6cbb5;
+  flex: 1;
+  margin-bottom: 10px;
+}
+.frame-cinema .aud-wrap {
+  padding: 0 13px 10px;
+}
+.frame-cinema audio {
+  width: 100%;
+}
+
+/* ==================== FRAME 3: BOOK COVERS ON SHELVES (READ) ==================== */
+.shelf-h {
+  font-family: "Cinzel", Georgia, serif;
+  margin: 22px 0 6px;
+  font-size: 14.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.shelf-note {
+  margin: 0 0 10px;
+  color: var(--dim);
+  font-size: 15.5px;
+}
+.shelf {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 14px 10px 0;
+  margin: 0 0 12px;
+  scroll-snap-type: x proximity;
+  border-bottom: 12px solid #422c19;
+  box-shadow: 0 10px 14px -6px rgba(0,0,0,0.85), inset 0 -2px 0 rgba(246,220,154,0.2);
+  background: linear-gradient(transparent 84%, rgba(255,255,255,0.04));
+  scrollbar-width: thin;
+  scrollbar-color: var(--brass) transparent;
+}
+.frame-book {
+  flex: 0 0 152px;
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 12px;
+}
+.frame-book img {
+  width: 152px;
+  height: 214px;
+  object-fit: cover;
+  border-radius: 3px 7px 7px 3px;
+  border: 1px solid var(--brass);
+  box-shadow: -4px 0 0 rgba(0,0,0,0.45) inset, 0 6px 14px rgba(0,0,0,0.7);
+  transition: transform 0.15s, border-color 0.15s;
+}
+.frame-book:hover img, .frame-book:focus-visible img {
+  transform: translateY(-5px);
+  border-color: var(--gold2);
+}
+.frame-book b {
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--gold2);
+  font-size: 13px;
+  line-height: 1.24;
+  margin-top: 8px;
+}
+.frame-book span {
+  font-size: 13px;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+/* ==================== FRAME 4: TOOL-RACK PLAQUE (GM TOOLS & ARTICLES) ==================== */
+.frame-tool {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, #251d1a, #171210);
+  border: 2px solid var(--brass);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 3px rgba(138,106,47,0.18), 0 8px 18px -10px rgba(0,0,0,0.8);
+}
+.frame-tool .tool-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--brass);
+  overflow: hidden;
+  background: #140f0c;
+}
+.frame-tool .tool-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.frame-tool .tool-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 13px 14px 14px;
+}
+.frame-tool h3, .frame-tool h4 {
+  font-family: "Cinzel", Georgia, serif;
+  margin: 0 0 4px;
+  font-size: 17px;
+  color: var(--gold2);
+}
+.frame-tool .tool-tag {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 6px;
+}
+.frame-tool p {
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  color: #dfd4be;
+  flex: 1;
+}
+.frame-tool .tool-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--dim);
+  margin-top: 8px;
+}
+.frame-tool .tool-meta a { color: var(--gold2); }
+
+/* ==================== FRAME 5: SUPPLY CRATE (PC DOWNLOADS) ==================== */
+.frame-crate {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 44px),
+    linear-gradient(160deg, #2b1e13, #19110b);
+  border: 3px solid var(--brass);
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: inset 0 0 0 4px rgba(0,0,0,0.35), 0 12px 26px -10px rgba(0,0,0,0.85);
+  display: grid;
+  grid-template-columns: minmax(0, 260px) 1fr;
+  gap: 20px;
+  align-items: center;
+}
+@media (max-width: 680px) {
+  .frame-crate { grid-template-columns: 1fr; }
+}
+.frame-crate .crate-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 2px solid var(--brass);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.frame-crate h2 {
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--gold2);
+  margin: 0 0 8px;
+  font-size: 19px;
+  letter-spacing: 0.08em;
+}
+.frame-crate ol { margin: 10px 0 14px; padding-left: 22px; }
+.frame-crate li { margin-bottom: 5px; }
+.frame-crate a.inline-link { color: var(--gold2); }
+
+/* ==================== FRAME 6: NOTICE BOARD (NEW, COMING, FEEDBACK, LEGAL) ==================== */
+.frame-noticeboard {
+  margin: 10px 0 24px;
+  border: 3px solid var(--brass);
+  border-radius: 10px;
+  padding: 18px 20px;
+  background:
+    radial-gradient(circle at 14px 14px, var(--gold) 0 4px, transparent 5px),
+    radial-gradient(circle at calc(100% - 14px) 14px, var(--gold) 0 4px, transparent 5px),
+    linear-gradient(165deg, #211812, #15100c);
+  box-shadow: inset 0 0 0 3px rgba(0,0,0,0.38), 0 12px 24px -12px rgba(0,0,0,0.85);
+  color: #e6dcc6;
+}
+.frame-noticeboard h2 {
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--gold2);
+  margin: 14px 0 8px;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid rgba(138,106,47,0.45);
+  padding-bottom: 4px;
+}
+.frame-noticeboard h2:first-child { margin-top: 0; }
+.frame-noticeboard dt {
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 15.5px;
+  margin-top: 12px;
+}
+.frame-noticeboard dd {
+  margin: 3px 0 0;
+  line-height: 1.55;
+  color: #dfd4be;
+}
+.frame-noticeboard code {
+  background: rgba(255,255,255,0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+
+.lite-banner {
+  margin: 6px 0 18px;
+  border: 1px solid var(--brass);
+  border-left: 5px solid var(--gold);
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: #1f170f;
+  color: #eadfc9;
+  font-size: 16px;
+}
+.lite-banner a { color: var(--gold2); }
+
+/* ==================== FOOTER ==================== */
+.banner-foot {
+  margin-top: 34px;
+  padding: 18px 14px;
+  border-top: 2px solid var(--brass);
+  background: linear-gradient(90deg, rgba(224,177,90,0.08), rgba(226,99,42,0.08), rgba(224,177,90,0.08));
+  border-radius: 10px;
+  text-align: center;
+  color: var(--dim);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.banner-foot .bf-links { font-family: "Cinzel", Georgia, serif; font-weight: 700; font-size: 13.5px; }
+.banner-foot .bf-copy { margin-top: 4px; }
+.banner-foot .bf-note { margin-top: 4px; font-size: 13px; opacity: 0.88; }
+
+/* ==================== HOLIDAY TRIMMINGS (body.holiday) ==================== */
+.hol-toggle {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--gold2);
+  background: rgba(34, 24, 16, 0.85);
+  border: 1px solid var(--brass);
+  border-radius: 999px;
+  padding: 7px 16px;
+  min-height: 36px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.hol-toggle:hover { border-color: var(--gold2); color: #fff; }
+
+.hol { display: none; }
+body.holiday .hol { display: block; }
+
+.hol-garland {
+  width: 100%;
+  height: auto;
+  max-height: 68px;
+  margin: -10px 0 6px;
+  pointer-events: none;
+}
+
+.hol-greet {
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--gold2);
+  letter-spacing: 0.18em;
+  font-size: 13px;
+  margin-top: 8px;
+}
+.hol-greet:before, .hol-greet:after {
+  content: "\2744";
+  color: #cfe6ff;
+  margin: 0 10px;
+}
+
+body.holiday .tabs button[aria-selected="true"] {
+  box-shadow: 0 0 18px rgba(224,177,90,0.45), 0 3px 0 rgba(0,0,0,0.55), inset 0 -3px 0 var(--berry);
+}
+body.holiday .wl:before, body.holiday .wl:after {
+  box-shadow: 0 6px 12px -4px rgba(0,0,0,0.7), inset 0 -2px 3px rgba(0,0,0,0.35), 0 0 0 3px var(--pine), 0 0 0 4px var(--berry);
+}
+
+#hol-snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hol-holly {
+  position: absolute;
+  left: clamp(8px, 3vw, 32px);
+  top: 20px;
+  width: 56px;
+  height: auto;
+  pointer-events: none;
+}
+
+/* ==================== PHONE-FIRST RESPONSIVE (400px SAFE) ==================== */
+@media (max-width: 980px) {
+  .wl:before, .wl:after { left: -6px; right: -6px; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 12px 10px 36px; }
+  .tabs { gap: 5px; padding: 8px 4px; }
+  .tabs button, .tabs a.tab-link { padding: 8px 10px; font-size: 11px; letter-spacing: 0.06em; min-height: 38px; }
+  .wl { padding: 38px 16px 64px; }
+  .wl p, .wl li { font-size: 17px; }
+  .wl-seal { width: 54px; height: 54px; font-size: 16px; bottom: 14px; right: 14px; }
+  .hol-holly { width: 40px; top: 14px; left: 10px; }
+  .frame-book { flex: 0 0 132px; }
+  .frame-book img { width: 132px; height: 186px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hol-snow { display: none !important; }
+  .frame-gamebox, .frame-book img, .btn-lair, .tabs button { transition: none !important; }
+}
+
+
+/* ==================== STOREFRONT V2 (Webz, GEM-377): Prism's painted art, one-row sign bar ==================== */
+/* Backdrop: the painted lair shows at the sides, the reading column stays dark and quiet */
+body.has-lair-bg {
+  background-color: var(--stone);
+  background-image:
+    linear-gradient(90deg, rgba(20,16,13,0.30), rgba(20,16,13,0.90) 20%, rgba(20,16,13,0.93) 50%, rgba(20,16,13,0.90) 80%, rgba(20,16,13,0.30)),
+    url("art/storefront/lair_backdrop.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+}
+body.has-lair-bg:before { opacity: 0.35; }
+@media (max-width: 900px) {
+  /* phones: fixed backgrounds jump on scroll, and the column fills the screen anyway */
+  body.has-lair-bg {
+    background-attachment: scroll;
+    background-size: 900px auto;
+    background-repeat: no-repeat;
+    background-image:
+      linear-gradient(180deg, rgba(20,16,13,0.55), rgba(20,16,13,0.86) 260px, var(--stone) 480px),
+      url("art/storefront/lair_backdrop.jpg");
+  }
+}
+
+/* Crest: Prism's medallion in place of the stand-in */
+.lair-crest-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  margin-bottom: 6px;
+}
+.lair-crest {
+  display: block;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.7));
+  position: relative;
+  z-index: 1;
+}
+
+/* "Come in. Pick a world." on the hanging sign */
+.press.lair-sign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(340px, 86vw);
+  aspect-ratio: 4 / 1;
+  margin: 12px auto 0;
+  padding: 0;
+  background: url("art/storefront/sign_plank.png") center / 100% 100% no-repeat;
+}
+.press.lair-sign span {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(13px, 3.6vw, 15.5px);
+  letter-spacing: 0.14em;
+  color: #fbe9bd;
+  text-shadow: 0 1px 0 #2a1608, 0 2px 6px rgba(0,0,0,0.8);
+  padding-top: 9%;
+}
+
+/* Vellum scroll: Prism's vellum and her rollers */
+.wl, .page {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255,250,228,0.55) 0, transparent 55%),
+    linear-gradient(90deg, rgba(160,124,62,0.30), transparent 9%, transparent 91%, rgba(160,124,62,0.30)),
+    url("art/storefront/vellum_tile.jpg") center top / 640px 640px;
+}
+.wl:before, .wl:after, .page:before, .page:after {
+  left: -34px;
+  right: -34px;
+  height: 46px;
+  border-radius: 0;
+  background: url("art/storefront/scroll_roller.png") center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 6px 6px rgba(0,0,0,0.6));
+}
+.wl:before, .page:before { top: -24px; }
+.wl:after, .page:after { bottom: -24px; }
+body.holiday .wl:before, body.holiday .wl:after { box-shadow: none; }
+@media (max-width: 980px) {
+  .wl:before, .wl:after, .page:before, .page:after { left: -9px; right: -9px; height: 34px; }
+  .wl:before, .page:before { top: -18px; }
+  .wl:after, .page:after { bottom: -18px; }
+}
+.wl-seal {
+  background: url("art/storefront/lair_crest.png") center / cover no-repeat;
+  color: transparent;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.55);
+  width: 84px;
+  height: 84px;
+}
+
+/* Sign bar: one row on a desktop, one row that slides sideways on a phone (Doc 12-21 15:10, item c) */
+.tabs { flex-wrap: nowrap; gap: 6px; }
+.tabs button, .tabs a.tab-link {
+  white-space: nowrap;
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  padding: 9px 11px;
+}
+@media (max-width: 1150px) {
+  .tabs {
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--brass) transparent;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    padding-left: 10px;
+    padding-right: 10px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 26px), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 26px), transparent);
+  }
+  .tabs button, .tabs a.tab-link { scroll-snap-align: center; }
+}
+
+/* Thumbnails always fill their frame */
+.gb-thumb img, .tool-thumb img, .crate-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Holiday trimmings, painted (all under body.holiday; lair-theme.js adds none of it after Jan 6) */
+.hol-garland {
+  height: clamp(40px, 9vw, 96px);
+  max-height: none;
+  margin: -14px -8px 2px;
+  background-repeat: repeat-x;
+  background-position: center top;
+  background-size: auto 100%;
+}
+img.hol-wreath {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 178px;
+  height: 178px;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6));
+}
+body.holiday .lair-crest-wrap { margin: 30px auto 34px; }
+body.holiday .lair-crest { width: 92px; height: 92px; margin: 10px; }
+img.hol-holly {
+  position: absolute;
+  left: clamp(-10px, 1vw, 10px);
+  top: 4px;
+  width: 92px;
+  height: auto;
+  z-index: 2;
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.45));
+}
+img.hol-stockings {
+  width: min(520px, 92%);
+  height: auto;
+  margin: 0 auto 10px;
+  pointer-events: none;
+}
+img.hol-tree { display: none !important; }
+@media (min-width: 1500px) {
+  body.holiday img.hol-tree {
+    display: block !important;
+    position: fixed;
+    right: max(12px, calc((100vw - 1120px) / 2 - 190px));
+    bottom: 0;
+    width: 170px;
+    height: auto;
+    z-index: 1;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.7));
+  }
+}
+@media (max-width: 560px) {
+  img.hol-holly { width: 62px; top: 6px; left: -4px; }
+  img.hol-wreath { width: 150px; height: 150px; }
+  body.holiday .lair-crest { width: 78px; height: 78px; margin: 17px; }
+  body.holiday .lair-crest-wrap { margin: 20px auto 22px; }
+  .wl-seal { width: 62px; height: 62px; }
+}
+
+/* Read shelf: a small plaque for each world above its row of books */
+.shelf-world {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 13.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  margin: 18px 0 6px;
+  padding-left: 12px;
+  border-left: 4px solid var(--c, var(--gold));
+}
+.shelf-world + .shelf { margin-top: 0; }
+
+/* What's new strip (fed by whats-new.json) and the seasonal GRINDLINE banner */
+.wn-strip { margin: 0 0 22px; }
+.wn-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.wn-item {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 14px 16px 12px;
+  text-decoration: none; color: var(--ink);
+  background: linear-gradient(180deg, #2a1f16, #1c1511);
+  border: 1px solid var(--brass); border-left: 5px solid var(--gold);
+  border-radius: 4px;
+  box-shadow: 0 10px 20px -12px rgba(0,0,0,0.85);
+  transition: transform 0.12s, border-color 0.12s;
+}
+.wn-item:hover, .wn-item:focus-visible { transform: translateY(-2px); border-color: var(--gold2); }
+.wn-item b { font-family: "Cinzel", Georgia, serif; font-size: 15.5px; letter-spacing: 0.04em; color: var(--gold2); }
+.wn-item span { font-size: 16.5px; line-height: 1.4; color: var(--ink); flex: 1; }
+.wn-item em { font-style: normal; font-family: "Cinzel", Georgia, serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+a.hol-banner { display: none; }
+body.holiday a.hol-banner {
+  display: grid; grid-template-columns: minmax(120px, 240px) 1fr auto; align-items: center; gap: 16px;
+  margin: 0 0 24px; padding: 10px 16px 10px 10px;
+  text-decoration: none; color: var(--ink);
+  background: linear-gradient(90deg, #1f3d2b, #23180f 70%);
+  border: 1px solid var(--brass); border-radius: 6px;
+  box-shadow: 0 0 0 3px rgba(31,91,58,0.55), 0 12px 24px -12px rgba(0,0,0,0.85);
+}
+a.hol-banner img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 4px solid #fbf4dd; display: block; }
+a.hol-banner span { font-size: 17px; line-height: 1.4; }
+a.hol-banner span b { display: block; font-family: "Cinzel", Georgia, serif; font-size: clamp(15px, 2.4vw, 19px); color: var(--gold2); margin-bottom: 3px; }
+a.hol-banner em { font-style: normal; font-family: "Cinzel", Georgia, serif; font-weight: 800; font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #241406; background: linear-gradient(180deg, var(--gold2), var(--gold) 65%, #b88735); border: 1px solid #6b4c18; border-radius: 4px 4px 10px 10px; padding: 10px 14px; white-space: nowrap; }
+@media (max-width: 640px) {
+  body.holiday a.hol-banner { grid-template-columns: 1fr; padding: 10px; text-align: center; }
+  a.hol-banner em { justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .wn-item { transition: none; } }
