@@ -127,6 +127,26 @@ def _table(gp):
             "last_roll": _clean(gp.PLAY.get("last_roll")), "win": _clean(gp.PLAY.get("win"))}
 
 
+def _letters():
+    """A window with no letter cannot be opened by a typed answer, and this page answers by typing. The 401k (0.7.17) came
+    without one. It gets "k" here, on the page's side only: the rules' files stay the desktop's, and if they give it a
+    letter of their own, theirs is used. Rules without this part are left alone."""
+    try:
+        import grindline_rules0717 as r17
+    except ImportError:
+        return
+    plain = r17.Rules0717.desk_options
+
+    def lettered(self, p, ctx=None):
+        out = plain(self, p, ctx)
+        used = {o.get("letter") for o in out}
+        for o in out:
+            if o.get("key") == "k401" and not o.get("letter") and "k" not in used:
+                o["letter"] = "k"
+        return out
+    r17.Rules0717.desk_options = lettered
+
+
 def play(argv_json, answers_json):
     """Play the season from the start with these answers. Returns a JSON snapshot of the next question."""
     argv = json.loads(argv_json)
@@ -164,6 +184,7 @@ def play(argv_json, answers_json):
         with contextlib.redirect_stdout(out):
             import grindline_play as gp
             gp.ask = answer
+            _letters()
             try:
                 gp.main()
                 result["done"] = True

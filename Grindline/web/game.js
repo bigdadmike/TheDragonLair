@@ -617,11 +617,27 @@ function drawTable(t) {
 }
 
 // ------------------------------------------------------------------ the question
-const DESK_LETTER = { shop: "s", insurance: "i", stocks: "x", night: "l", nightmarket: "l" };
+const DESK_LETTER = { career: "j", shop: "s", insurance: "i", stocks: "x", night: "l", nightmarket: "l", projects: "o" };
+// The windows this week offers, as the rules list them. A window the page has never heard of still gets its button,
+// as long as the rules gave it a letter and will take that letter now.
+function deskList() {
+  const m = snap && snap.menu; if (!m) return [];
+  const takes = new Set((snap.choices || []).map((c) => c.key)), out = [];
+  for (const d of m.desk || []) {
+    const letter = d.letter || DESK_LETTER[d.key];
+    if (letter && (d.disabled || takes.has(letter)) && !out.some((x) => x.letter === letter)) out.push({ letter, label: d.label, hours: d.hours, note: d.note, disabled: d.disabled, reason: d.reason });
+  }
+  if (m.property) out.push({ letter: "p", label: "Property", hours: 0, note: m.property.note || "" });
+  if (takes.has("w") && !out.some((x) => x.letter === "w")) out.push({ letter: "w", label: "Weekly Draw", hours: 0, note: "Tickets for Monday's draw" });
+  return out;
+}
 function optButton(label, sub, key, shown, disabled, primary) {
   const b = document.createElement("button");
   b.innerHTML = esc(label) + (sub ? `<small>${esc(sub)}</small>` : "");
-  if (primary) b.className = "primary";
+  // the green button is one painted strip: it holds one line, so longer words get the plain button. A desk window lists
+  // things to weigh, so none of them is held up as the one to press.
+  const mid = (snap && snap.menu && snap.menu.id) || "";
+  if (primary && (String(label).length + String(sub || "").length) <= 40 && !/^(desk_|project)/.test(mid)) b.className = "primary";
   b.disabled = !!disabled || busy;
   b.onclick = () => answer(key, shown ?? label);
   return b;
@@ -655,6 +671,8 @@ function renderCardMenu(box, m, prompt) {
   // how each share moved this week: the rules print it beside the price, and the tile is where a player looks
   const moved = {};
   if (m.id === "desk_stocks") for (const l of m.__lines || []) { const x = /^\s*b\d+\.\s*Buy (\w+)\b.*?\((up|down) (\$[\d,]+) this week\)/.exec(l); if (x) moved[x[1]] = [x[2], x[3]]; }
+  // the Exchange of 0.7.17 says it all on the option itself: the name, the move, the reason, what you hold
+  if (m.id === "desk_stocks") for (const o of opts) if (o.category === "buy" && typeof o.change === "number" && o.change) moved[o.ticker] = [o.change > 0 ? "up" : "down", money(Math.abs(o.change))];
   let tiles = 0;
   for (const o of opts) {
     const plain = o.key === "" || o.category === "leave" || o.category === "action" || /^(pass|never mind|leave shop|walk on|stay lean)/i.test(o.label || "");
@@ -662,10 +680,10 @@ function renderCardMenu(box, m, prompt) {
     if ((o.category === "bargain" || o.category === "sell") && ik(o) && opts.some((x) => ik(x) === ik(o) && x.category === "buy")) continue;
     const t = document.createElement("div");
     t.className = "tile" + (o.disabled ? " off" : "");
-    const name = String(o.label || "").replace(/^(Buy|Bargain|Sell|Cancel)\s+/, "").replace(/\s*\((common|uncommon|rare|legendary)\)$/i, "");
+    const name = String(o.label || "").replace(/^(Buy|Bargain|Sell|Cancel)\s+/, "").replace(/\s*\((common|uncommon|rare|legendary)\)$/i, "") + (m.id === "desk_stocks" && o.name ? ` · ${o.name}` : "");
     const rarity = (/\((common|uncommon|rare|legendary)\)$/i.exec(o.label || "") || [])[1];
     const get = o.effect || "";
-    const detail = o.detail || "";
+    const detail = [o.detail, m.id === "desk_stocks" ? o.news_line : "", m.id === "desk_stocks" && o.own ? `You own ${o.own}, worth ${money(o.worth)}` : ""].filter(Boolean).join(" · ");
     t.innerHTML = tileHead(o, m.title) + `<div class="tn">${esc(name)}${rarity ? ` <em>${esc(rarity)}</em>` : ""}</div>
       ${o.cost ? `<div class="pay"><b>You pay</b> ${esc(o.cost)}</div>` : ""}
       ${moved[ik(o)] ? `<div class="mv ${moved[ik(o)][0]}">${moved[ik(o)][0] === "up" ? "&#9650; Up" : "&#9660; Down"} ${esc(moved[ik(o)][1])} this week</div>` : m.id === "desk_stocks" && o.ticker ? `<div class="mv">No change this week</div>` : ""}
@@ -846,14 +864,9 @@ function renderHand(box, m, prompt) {
     hand.appendChild(c);
   }
   const desk = document.createElement("div"); desk.className = "desk"; box.appendChild(desk);
-  for (const d of m.desk || []) {
-    const letter = DESK_LETTER[d.key];
-    if (!letter) continue;
-    const b = optButton(`${d.label}${d.hours ? ` (${d.hours}h)` : ""}`, "", letter, d.label, d.disabled || busy, false);
+  for (const d of deskList()) {
+    const b = optButton(`${d.label}${d.hours ? ` (${d.hours}h)` : ""}`, "", d.letter, d.label, d.disabled || busy, false);
     b.title = d.disabled ? (d.reason || "") : (d.note || ""); b.className = "small"; desk.appendChild(b);
-  }
-  if (m.property) {
-    const b = optButton("Property", "", "p", "Property", busy, false); b.className = "small"; b.title = m.property.note || ""; desk.appendChild(b);
   }
   desk.appendChild(Object.assign(document.createElement("span"), { className: "sp" }));
   const end = optButton("End the week", "", "e", "End the week", busy, false); desk.appendChild(end);
@@ -887,7 +900,7 @@ addEventListener("keydown", (e) => {
     }
     const keys = new Set();
     if (snap.menu && snap.menu.options) for (const o of snap.menu.options) if (o.key && !o.disabled) keys.add(o.key);
-    if (snap.menu && snap.menu.id === "human_pick") { for (const d of snap.menu.desk || []) if (!d.disabled && DESK_LETTER[d.key]) keys.add(DESK_LETTER[d.key]); if (snap.menu.property) keys.add("p"); }
+    if (snap.menu && snap.menu.id === "human_pick") for (const d of deskList()) if (!d.disabled) keys.add(d.letter);
     for (const c of snap.choices || []) keys.add(c.key);
     if (keys.has(e.key.toLowerCase())) { e.preventDefault(); answer(e.key.toLowerCase()); }
   }
