@@ -47,6 +47,22 @@ def page_pos():
         return None
 
 
+def yes_no(question):
+    """GEM-550: the game's own card waits for an answer, and a page cannot wait, so every question answered itself "No".
+    The browser's own yes-or-no box can."""
+    return bool(WIN.confirm(str(question)))
+
+
+def board_mark(app):
+    """Something worth keeping has changed on the board (None in a run, or with no runner)."""
+    g = app.game
+    if g is None or not g['SavePath'] or g['Run'] is not None or app.busy is not None:
+        return None
+    st = g['State']
+    return (g['SavePath'], int(st['Day']), int(st['Level']), int(st['Credits']), int(st['Runs']),
+            repr(st.get('Pending')), repr(st.get('PendingEvent')))
+
+
 SIZE = (1440, 880)                # the rig's own size (window.py opens at up to 1440 x 880)
 FONTS = os.path.join(console.DATA, 'fonts')
 
@@ -61,10 +77,15 @@ async def main():
     pgsound.install(sound, speech)
     while True:
         root = tk.Tk()
-        app = window.App(root, tk, threaded=False, audio_process=False)
+        app = window.App(root, tk, threaded=False, audio_process=False, confirm=yes_no if WIN is not None else None)
         app.start()
+        kept = None
         while root._alive:
             pgtk.step()
+            mark = board_mark(app)
+            if mark is not None and mark != kept:             # GEM-550: closing the tab is how people leave a page, so the
+                kept = mark                                   # board saves itself after creation, a scene, a day or a purchase
+                app._save_game()
             webfiles.keep('splithorizon', window.SAVES)
             await asyncio.sleep(0)
         webfiles.keep('splithorizon', window.SAVES, every=0)

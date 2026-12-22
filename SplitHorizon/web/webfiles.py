@@ -38,7 +38,7 @@ def restore(game, folder):
 def _stamp(folder):
     try:
         return tuple(sorted((f, os.path.getsize(os.path.join(folder, f)), int(os.path.getmtime(os.path.join(folder, f)) * 1000))
-                            for f in os.listdir(folder) if f.endswith(('.json', '.txt'))))
+                            for f in os.listdir(folder) if f.endswith(('.json', '.txt', '.qsave'))))   # .qsave: F9's quicksave, so F10 works after a reload
     except OSError:
         return ()
 
