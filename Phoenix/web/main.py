@@ -215,24 +215,26 @@ def old_page(obj):
 
 
 def games_in(text):
-    """{kind: (state, label)} of a file: this page's, one PC save, or an older page's. Newest first where there are two of a kind."""
+    """{kind: [(state, label, own)]} of a file: this page's, one PC save, or an older page's. The newest is last. A game can have two:
+    the one kept after every move, and the player's own [Keep]."""
     obj, found = json.loads(text), []
     if isinstance(obj, dict) and obj.get('format') == webshelf.FORMAT and isinstance(obj.get('files'), dict):
-        found = [json.loads(t) for n, t in obj['files'].items() if isinstance(t, str) and n.endswith('.json')]
+        found = [(json.loads(t), not n.startswith('auto-')) for n, t in obj['files'].items() if isinstance(t, str) and n.endswith('.json')]
     elif isinstance(obj, dict) and 'savekit' in obj:
-        found = [obj]
+        found = [(obj, False)]
     if not found:
         s = old_page(obj)
-        return {'prelude': (s, saves.label_of('prelude', saves.built('prelude', s)))}
+        return {'prelude': [(s, saves.label_of('prelude', saves.built('prelude', s)), False)]}
     out = {}
-    for env in sorted([e for e in found if isinstance(e, dict)], key=lambda e: -float(e.get('saved_at') or 0)):
+    for env, own in sorted([e for e in found if isinstance(e[0], dict)], key=lambda e: float(e[0].get('saved_at') or 0)):
         s = env.get('state')
         kind = s.get('Kind') if isinstance(s, dict) else None
-        if kind in saves.KINDS and kind not in out:
+        if kind in saves.KINDS and not any(x[2] == own for x in out.get(kind, [])):
             try:
-                out[kind] = (s, saves.label_of(kind, saves.built(kind, s)))
+                out.setdefault(kind, []).append((s, saves.label_of(kind, saves.built(kind, s)), own))
             except saves.SaveRefused as no:
                 print('that one does not open:', no)
+    out = dict((k, g) for k, g in out.items() if g)
     if not out:
         raise saves.SaveRefused('That file holds no game that opens here')
     return out
@@ -247,7 +249,8 @@ async def take_file(pg, shelf):
         print('that file did not load', repr(no))
         return 'That is not a Children of the Rift save. Your games are as they were.'
     said = []
-    for kind, (state, label) in got.items():
+    for kind, two in got.items():
+        label = two[-1][1]
         old = next((k for k in shelf.look()[0] if k.kind == kind), None)
         if old is not None:
             a = await show(pg, door.Page('OPEN THE GAME IN THIS FILE?', [('It is %s, %s.' % (door.TITLES[kind], label), door.INK),
@@ -256,7 +259,13 @@ async def take_file(pg, shelf):
             if a != 'yes':
                 continue
         shelf.clear(kind)
-        shelf.keep(kind, state, label)
+        now = shelf.kit.clock
+        try:
+            for i, (state, word, own) in enumerate(two):
+                shelf.kit.clock = lambda at=now() - len(two) + 1 + i: at      # the newer of the two stays the newer
+                shelf.keep(kind, state, word, own=own)
+        finally:
+            shelf.kit.clock = now
         said.append(label)
     pg.bar.say('Loaded.' if said else 'Nothing was changed.')
     return None
@@ -274,10 +283,11 @@ def move_in(shelf):
         word = None
     except Exception as no:
         print('the older save did not open', repr(no))
-        word = 'The game this page kept before could not be read. A copy is set aside.'
+        word = 'The game this page kept before could not be read.'
     if websave.put_raw(FILE_KEY + ':old', raw):
         websave.clear(FILE_KEY)
-    return word
+        return word and word + ' A copy is set aside.'
+    return word and word + ' It is left where it is.'
 
 
 # ------------------------------------------------------------------ door.run
@@ -347,6 +357,7 @@ async def run(pg, first='prelude'):
         except Exception:                                # a step that cannot be shown does not stop the page: the last kept move is on the first screen
             traceback.print_exc()
             bad, go = ['Something went wrong there. Your game is kept as it was before that step.'], 'front'
+            await asyncio.sleep(0)                       # were the first screen itself to fail, the tab would still answer
 
 
 async def main():
@@ -354,7 +365,7 @@ async def main():
     pygame.display.set_caption('Children of the Rift')
     pg = Page(pygame.display.set_mode((door.W, door.H + STRIP)))
     if SHELF.lost:
-        pg.bar.say('The saves kept in this browser could not be read. A copy is set aside.', 600)
+        pg.bar.say(SHELF.lost, 600)
     elif SHELF.refused:
         pg.bar.say(websave.NOT_KEPT, 600)
     await run(pg)

@@ -9,26 +9,22 @@ import websave
 KEY = 'phoenix:files'
 GOOD = re.compile(r'^[A-Za-z0-9_.-]{1,80}\.json$')         # not the .bak files: a browser keeps all or nothing, and has little room
 FORMAT = 'rift-shelf'
+LOST = 'The saves kept in this browser could not be read. A copy is set aside.'
+NO_COPY = 'The saves kept in this browser could not be read, and there is no room for a copy of them. The next save takes their place.'
 
 
 class Shelf(object):
     def __init__(self, folder):
-        self.folder, self.seen, self.refused, self.lost = folder, None, False, False
+        self.folder, self.seen, self.refused, self.lost = folder, None, False, ''      # lost: the sentence to say
         os.makedirs(folder, exist_ok=True)
-        kept = websave.get(KEY)
-        if kept is not None:
-            if not self.put_back(kept):
-                websave.put(KEY + ':bad', kept)          # set aside, so the next visit does not trip on it
+        kept, raw = websave.get(KEY), self.raw()
+        if raw and not (kept is not None and self.put_back(kept)):      # it is cut short, or holds nothing of ours
+            if websave.put_raw(KEY + ':bad', raw):       # set aside, so the next visit does not trip on it
                 websave.clear(KEY)
-                self.lost = True
-        elif self.raw():                                 # something is there, but it is cut short
-            try:
-                websave.WIN.localStorage.setItem(websave.PREFIX + KEY + ':bad', self.raw())
-            except Exception:
-                pass
-            websave.clear(KEY)
-            self.lost = True
-        elif websave.WIN is not None:
+                self.lost = LOST
+            else:                                        # no room for a copy: the old text stays where it is
+                self.lost = NO_COPY
+        elif not raw and websave.WIN is not None:
             self.refused = not websave.put(KEY + ':test', 1)
             websave.clear(KEY + ':test')
         self.seen = self.stamp()
