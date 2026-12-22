@@ -242,10 +242,10 @@
   <section class="card" id="turn">
     <h2>2. Your Turn</h2>
     <ol class="steps">
-      <li><strong>Ready:</strong> Ready everything you spent last turn. Survivors working a Rig step down.</li>
+      <li><strong>Ready:</strong> Ready everything you spent last turn. Rigs stop fighting as survivors.</li>
       <li><strong>Draw:</strong> Resolve start-of-turn effects, check <em>The Citadel Stands</em>, and draw a card.</li>
       <li><strong>Main:</strong> Play <strong>one Site</strong> (from your hand or your Ground). Sites pay for cards: a cost like <code>2 + Water</code> is one Water and two of anything. Cast survivors, Gear, Rigs, Outposts, Tactics, Plans, Citadel cards, or Stockpile cards.</li>
-      <li><strong>Fight:</strong> Send any ready survivors at the other player. Survivors that arrived this turn are <strong>Road-weary</strong> and stay home (unless they have <strong>Outrider</strong>). The defender may block each attacker with one ready survivor. Blocked survivors hit each other; unblocked ones hit the player.</li>
+      <li><strong>Fight:</strong> Send any ready survivors at the other player. Survivors that arrived this turn are <strong>Road-weary</strong> and stay home (unless they have <strong>Outrider</strong>). The defender may block each attacker with one ready survivor. Blocked survivors hit each other; unblocked ones hit the player. After blocks the attacker may act, then the defender, until both pass.</li>
       <li><strong>Main &amp; End:</strong> Cast more cards (no second Site), damage wears off, and discard down to seven.</li>
     </ol>
     <div class="note">
@@ -259,12 +259,12 @@
       <div class="titem"><span class="ttag">Stays</span><span class="tname">Site</span><br>Produces 1 resource per turn. Play one each turn (from your hand or your Ground).</div>
       <div class="titem"><span class="ttag">Stays</span><span class="tname">Survivor / Legend</span><br>People, beasts, and machines with Strike / Guard. Legends are unique (1 per player).</div>
       <div class="titem"><span class="ttag">Stays</span><span class="tname">Gear</span><br>Equipment attached to a Survivor by paying its Equip cost.</div>
-      <div class="titem"><span class="ttag">Stays</span><span class="tname">Rig</span><br>A vehicle that becomes a Survivor until end of turn when the Survivors you spend on it have total Strike of at least its Muscle.</div>
+      <div class="titem"><span class="ttag">Stays</span><span class="tname">Rig</span><br>A vehicle with a Muscle number. Spend survivors with that much Strike between them, and it fights as a survivor until the turn ends.</div>
       <div class="titem"><span class="ttag">Stays</span><span class="tname">Outpost</span><br>A lasting structure: walls, clinics, toll houses, signal towers.</div>
       <div class="titem"><span class="ttag">One-Shot</span><span class="tname">Tactic</span><br>Play any time you have priority, even on an opponent's turn to answer a play.</div>
       <div class="titem"><span class="ttag">One-Shot</span><span class="tname">Plan</span><br>Play only during your own Main step when nothing is waiting to resolve.</div>
       <div class="titem"><span class="ttag">Citadel</span><span class="tname">Relic &amp; Icon</span><br>Relics are free-once heirloom Gear (locked away if removed); your Icon is your mythic champion.</div>
-      <div class="titem"><span class="ttag">Stockpile</span><span class="tname">Stockpile Card</span><br>Old-World tech opened once per game with Keys (1&ndash;4) from turn 5 on, while your Chief stands.</div>
+      <div class="titem"><span class="ttag">Stockpile</span><span class="tname">Stockpile Card</span><br>Old-World tech opened once per game with Keys (1&ndash;4) from turn 5 on, while your Chief is in play.</div>
     </div>
   </section>
 
@@ -298,7 +298,7 @@
       <li style="--fc:#b84a27"><span class="fname">Raiders</span><span class="fres">Fuel &middot; Rust Red</span> &mdash; Fast survivors, Rigs, raids.</li>
       <li style="--fc:#757065"><span class="fname">The Sealed</span><span class="fres">Seal &middot; Bone White</span> &mdash; Defenders, tolls, quarantine.</li>
       <li style="--fc:#b08938"><span class="fname">Collectors</span><span class="fres">Scrap &middot; Tarnished Brass</span> &mdash; Debt, theft, recycled Gear.</li>
-      <li style="--fc:#4e9a2a"><span class="fname">The Changed</span><span class="fres">Rads &middot; Acid Green</span> &mdash; Mutation, Rads as a weapon.</li>
+      <li style="--fc:#4e9a2a"><span class="fname">The Changed</span><span class="fres">Heat &middot; Acid Green</span> &mdash; Mutation, Rads as a weapon.</li>
       <li style="--fc:#2c6e71"><span class="fname">The Lens</span><span class="fres">Glint &middot; Slate Teal</span> &mdash; Makes Shard tokens. Break one to look ahead, or break several to cast a <em>Shardcast</em> card for nothing.</li>
       <li style="--fc:#a0522d"><span class="fname">The Rusted</span><span class="fres">Silt &middot; Burnt Sienna</span> &mdash; <em>Jam</em> puts Rust on Gear, Rigs, and Outposts. Each Rust costs you 1 more to use it; two on a Gear, or three on a Rig or Outpost, and it is <em>Seized</em>. <em>Scrub</em> one off for 1.</li>
       <li style="--fc:#c99738"><span class="fname">The Choir</span><span class="fres">Signal &middot; Pale Amber</span> &mdash; <em>Refrain</em>. The effect happens again at the start of your next turn.</li>
