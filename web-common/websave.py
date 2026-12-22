@@ -44,6 +44,22 @@ def get(key):
         return None
 
 
+def unread(key):
+    """The slot's text when there is some and it is no save at all (cut off, or not ours to read); else None."""
+    if WIN is None:
+        return None
+    try:
+        v = WIN.localStorage.getItem(PREFIX + key)
+        if v is None or str(v) in ('', 'null', 'undefined'):
+            return None
+        json.loads(str(v))
+        return None
+    except ValueError:
+        return str(v)
+    except Exception:
+        return None
+
+
 def clear(key):
     if WIN is not None:
         try:
@@ -163,8 +179,16 @@ class Keeper(object):
         return False
 
     def start(self):
-        obj = get(self.key)
-        if obj is not None:
+        torn = unread(self.key)
+        obj = get(self.key) if torn is None else None
+        if torn is not None:                                # NetRunner 12-22: kept aside as it is, and said, like any save that will not open
+            try:
+                WIN.localStorage.setItem(PREFIX + self.key + ':bad', torn)
+            except Exception as e:
+                print('websave: could not set it aside', e)
+            clear(self.key)
+            self.bar.say('The old save could not be read. A copy is kept; here is a new game.', 300)
+        elif obj is not None:
             try:
                 self.restore(obj)
                 self.bar.say('Welcome back: your game is where you left it.')

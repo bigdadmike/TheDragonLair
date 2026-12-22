@@ -1,7 +1,8 @@
 """Altered Horizon - the window (AH-2, Doc 12-07). The house rule opens it (welcome, how to play, who rolls, make your
 person), then the city: a map of districts and routes, your token on it, the board of work, the journal.
 
-Run:   python view/play.py  (add --random-city for a seed-picked start city)   keys: 1-9 pick, Up/Down and Enter on the start screens, J the journal, Esc quits
+Run:   python view/play.py  (add --random-city for a seed-picked start city)   keys: 1-9 pick, Up/Down and Enter on the start screens, J the journal, Esc goes back or asks before it quits
+       The game saves itself after every move (saves/), and the first screen offers Go on.
        python view/play.py --shots DIR   (no window: makes a person, plays, and saves pictures of what it saw)
 """
 import os
@@ -16,7 +17,7 @@ if '--shots' in sys.argv:
 
 import pygame  # noqa: E402
 
-from altered import career, dice, game, looks, fight  # noqa: E402
+from altered import career, dice, game, looks, fight, rng, saves  # noqa: E402
 import figures  # noqa: E402
 import fightmat  # noqa: E402
 import jobscene  # noqa: E402
@@ -24,6 +25,8 @@ import marks  # noqa: E402
 import tiles  # noqa: E402
 
 W, H = 1040, 760
+SAVES = os.path.join(os.path.dirname(HERE), 'saves')            # GEM-540: this PC's lives
+LIVES = 5                                                       # how many Go on lines the first screen shows at once
 KEYS_LINE = '1-9 or click   click a joined district to go there   J journal   L a life so far   Esc quit   (in the browser: the Sheet and Journal buttons)'   # the PC's (AH-23)
 WEB_KEYS_LINE = '1-9 or tap   tap a joined district to go there   the Sheet and Journal buttons above   the game saves itself'
 MAP = pygame.Rect(16, 56, 660, 420)
@@ -50,6 +53,111 @@ class View(object):
         self.ask = None                 # {'Cmd', 'Check'} while the player types their own d20
         self.t = 0
         self.hot = []                   # [(rect, command)] for the mouse
+        self.shelf = getattr(self, 'shelf', None)       # GEM-540: this PC's saves (saves.Shelf), set by main(); None on a page
+        self.slot = ''                  # the file this life is kept in
+        self.lives, self.lives_top = [], 0              # what the first screen offers to go on with
+        self.leaving = False            # Esc's question is up
+        self.running = True
+        self.notice = ''                # a word about the saves, on the first screen
+        self.unsaved = ''               # why the last move could not be kept
+
+    # ------------------------------------------------------------------ one save a life (GEM-540)
+    def look_for_lives(self):
+        """The first screen: Go on with every life kept here, the newest first."""
+        if self.shelf is None:
+            return
+        try:
+            self.lives = self.shelf.lives()
+        except (saves.SaveRefused, OSError):
+            self.lives, self.notice = [], 'The saves folder could not be read.'
+            return
+        n = self.shelf.unread
+        if n:
+            self.notice = '%s in the saves folder could not be read. Nothing was deleted.' % ('One file' if n == 1 else '%d files' % n)
+
+    def setup_prompt(self):
+        """career.prompt, with the lives kept here in front of it on the first screen."""
+        lines, opts = career.prompt(self.c)
+        if self.c['Step'] != 'welcome' or not self.lives:
+            return lines, opts
+        shown = self.lives[self.lives_top:self.lives_top + LIVES]
+        on = [('Go on: %s' % name, 'on:%s' % slot) for slot, name, _ in shown]
+        if len(self.lives) > LIVES:
+            on.append(('Older lives (%d kept here)' % len(self.lives), 'older'))
+        return lines, on + [('Begin with someone new', 'go')]
+
+    def keep(self):
+        """After every move. True when the life is on the disk (or there is nothing to keep)."""
+        if self.shelf is None or self.st is None:
+            return True
+        try:
+            self.slot = self.slot or self.shelf.new_slot(self.st['C']['Name'])
+            self.shelf.keep(self.slot, self.st, self.msgs)
+            self.unsaved = ''
+            return True
+        except (saves.SaveRefused, OSError) as no:
+            if str(no) != self.unsaved:                         # said once, not after every move
+                self.unsaved = str(no)
+                self.msgs.append(self.unsaved)
+            return False
+
+    def go_on(self, slot):
+        """Opens a life at the place it was left. If it cannot be read or drawn, the first screen stays, and says why."""
+        was, dice_was = dict(self.__dict__), rng.state() if rng.started() else None
+        try:
+            st, msgs, (seed, draws), info = self.shelf.go_on(slot)
+            self.st, self.c, self.slot = st, st['C'], slot
+            self.msgs = msgs + ([info.why] if info.why else []) + [saves.WELCOME_BACK]
+            self.ask, self.typed, self.opt_top, self.notice = None, '', 0, ''
+            rng.init(seed, draws)
+            self.paint()                                        # a life that cannot be shown is not opened
+        except Exception as no:
+            self.__dict__.clear()
+            self.__dict__.update(was)
+            if dice_was:
+                rng.init(dice_was['Seed'], dice_was['Draws'])
+            self.notice = str(no) if isinstance(no, saves.SaveRefused) else 'That save could not be read: it cannot be shown (%s).' % no.__class__.__name__
+
+    def leave(self):
+        """The window's X, or yes to Esc's question. The life is kept first; if it cannot be, the question says so once."""
+        told = self.leaving and self.unsaved
+        if (self.slot and not self.unsaved) or self.keep() or told:     # kept after the last move: not again, so .bak stays the move before
+            self.running = False
+        else:
+            self.leaving = True
+
+    def go_back(self):
+        """Esc: closes what is open, takes the Back that is on the screen, and otherwise asks before it closes the window."""
+        if self.leaving:
+            self.leaving = False
+        elif self.journal_open or self.ask or self.life_open:
+            self.journal_open, self.ask, self.life_open = False, None, False
+        elif self.st is not None and any(c in ('back', 'run:back') for _, c in game.options(self.st)):
+            self.do(next(c for _, c in game.options(self.st) if c in ('back', 'run:back')))
+        elif self.shelf is not None:                            # a page keeps the game itself and has nothing to close
+            self.leaving = True
+
+    def draw_leaving(self):
+        s = pygame.Surface((W - 300, 200), pygame.SRCALPHA)
+        s.fill((8, 8, 16, 255))
+        self.screen.blit(s, (150, 270))
+        pygame.draw.rect(self.screen, NEON, (150, 270, W - 300, 200), 2)
+        self.text('Leave the city?', self.big, NEON, 170, 284)
+        if self.unsaved:
+            words = self.unsaved
+        elif self.st is not None:
+            words = '%s is kept: %s Go on, on the first screen, brings you back here.' % (self.st['C']['Name'], saves.place(self.st).rstrip('.') + '.')
+        else:
+            words = 'Nobody has stepped off the train yet, so there is nothing to keep.' if self.c['Step'] != 'welcome' else 'The city will be here.'
+        self.text(words, self.font, INK, 170, 326, W - 340)
+        self.hot = []                                           # nothing behind the question answers a click
+        r = self.button('Stay  (Esc)', 170, 420, ('leave', False))
+        self.button('Leave  (Enter)', r.right + 16, 420, ('leave', True))
+
+    def after(self):
+        """What every move ends with: no typed die is left for the next roll (GEM-541), and the life is kept (GEM-540)."""
+        self.st['Own'] = []
+        self.keep()
 
     # ------------------------------------------------------------------ helpers
     def wrap(self, text, font, width):
@@ -120,7 +228,7 @@ class View(object):
             self.text('Pictures: %d in the portraits folder. Drop in any picture of your own (png or jpg) and it is offered here.' % len(looks.portraits()), self.small, DIM, 40, H - 34)
             return
         self.draw_sheet()
-        lines, opts = career.prompt(c)
+        lines, opts = self.setup_prompt()
         for l in lines:
             if l == 'ALTERED HORIZON':
                 continue
@@ -138,6 +246,8 @@ class View(object):
             y0 = y
             y = self.text(('> ' if on else '   ') + '%d  %s' % (i + 1, t), self.font, HOT if on else INK, 40, y, W - 100) + 10
             self.hot.append((pygame.Rect(30, y0 - 2, W - 60, y - y0), ('opt', i)))
+        if self.notice:
+            self.text(self.notice, self.small, GOLD, 40, y + 6, W - 80)
         self.text('Up and Down choose   Enter go on   (or click)', self.small, DIM, 40, H - 34)
 
     def draw_road(self, x, y):
@@ -209,7 +319,7 @@ class View(object):
                 else:
                     self.row = (self.row + 1) % len(rows)
             return
-        lines, opts = career.prompt(c)
+        lines, opts = self.setup_prompt()
         if c['Step'] == 'name':
             if ev.key == pygame.K_RETURN and self.typed.strip():
                 career.answer(c, self.typed)
@@ -231,10 +341,17 @@ class View(object):
 
     def setup_pick(self):
         c = self.c
-        lines, opts = career.prompt(c)
+        lines, opts = self.setup_prompt()
         if opts:
-            career.answer(c, opts[self.sel][1])
-            self.sel = 0
+            what, self.sel = opts[self.sel][1], 0
+            if what.startswith('on:'):
+                self.go_on(what[3:])
+                return
+            if what == 'older':
+                self.lives_top = self.lives_top + LIVES if self.lives_top + LIVES < len(self.lives) else 0
+                return
+            career.answer(c, what)
+            self.notice = ''
         if c['Step'] == 'done':                    # the choices are made: now the look, then the city
             c['Look'] = looks.default_look(c)
             c['Step'] = 'look'
@@ -244,6 +361,12 @@ class View(object):
         self.c['Step'] = 'done'
         self.st = game.new(self.c)
         self.msgs = list(self.st['Out'])
+        if self.shelf is not None:
+            try:
+                self.shelf.clear_finished()                     # GEM-540: a finished life goes once a new person is made
+            except (saves.SaveRefused, OSError):
+                pass                                            # it only stays on the list
+        self.keep()
 
     # ------------------------------------------------------------------ the city
     def pos(self, d):
@@ -430,6 +553,8 @@ class View(object):
         st = self.st
         if cmd == 'new':
             self.__init__(self.screen)
+            self.look_for_lives()
+            self.sel = len(self.setup_prompt()[1]) - 1          # a new face was asked for: the cursor starts there
             return
         ck = game.needs_roll(st, cmd) if st['C']['Dice'] == 'mine' else None
         if ck and not self.ask:
@@ -437,24 +562,34 @@ class View(object):
             return
         self.msgs += game.command(st, cmd)
         self.msgs = self.msgs[-40:]
+        self.after()
 
     # ------------------------------------------------------------------ in and out
     def draw(self):
         self.t += 1
+        self.paint()
+        pygame.display.flip()
+
+    def paint(self):
         self.screen.fill(BG)
         self.hot = []
         if self.st is None:
             self.draw_setup()
         else:
             self.draw_city()
-        pygame.display.flip()
+        if self.leaving:
+            self.draw_leaving()
 
     def key(self, ev):
         if ev.key == pygame.K_ESCAPE:
-            if self.journal_open or self.ask or self.life_open:
-                self.journal_open, self.ask, self.life_open = False, None, False
-                return True
-            return False
+            self.go_back()
+            return True
+        if self.leaving:
+            if ev.key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_y):
+                self.leave()
+            elif ev.key == pygame.K_n:
+                self.leaving = False
+            return True
         if self.st is None:
             self.setup_key(ev)
             return True
@@ -484,6 +619,7 @@ class View(object):
             self.st['Own'].append(n)
         cmd, self.ask, self.typed = self.ask['Cmd'], None, ''
         self.msgs += game.command(self.st, cmd)
+        self.after()                                  # GEM-541: a die the move did not roll (the trace ran out first) is put away
 
     def button(self, label, x, y, what, w=None):
         """A drawn button that a click or a tap presses (AH-04: nothing is keyboard-only)."""
@@ -500,6 +636,13 @@ class View(object):
 
     def click(self, pos):
         hit = next((what for r, what in reversed(self.hot) if r.collidepoint(pos)), None)
+        if self.leaving:                              # GEM-540: only the question's own two buttons
+            if hit and hit[0] == 'leave':
+                if hit[1]:
+                    self.leave()
+                else:
+                    self.leaving = False
+            return
         if self.ask:                                  # AH-04: only the die buttons answer while the roll box is up
             if hit and hit[0] == 'die':
                 self.answer_die(hit[1])
@@ -529,14 +672,15 @@ def main():
     pygame.init()
     pygame.display.set_caption('Altered Horizon')
     v = View(pygame.display.set_mode((W, H)))
+    v.shelf = saves.Shelf(SAVES)
+    v.look_for_lives()                                      # GEM-540: Go on, when a life is kept here
     clock = pygame.time.Clock()
-    run = True
-    while run:
+    while v.running:
         for ev in pygame.event.get():
             if ev.type == pygame.QUIT:
-                run = False
+                v.leave()
             elif ev.type == pygame.KEYDOWN:
-                run = v.key(ev) and run
+                v.key(ev)
             elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
                 v.click(ev.pos)
             elif ev.type == pygame.MOUSEWHEEL:              # 0.1.8 (GEM-201): a long option list scrolls

@@ -1,3 +1,24 @@
+# Altered Horizon - v0.1.10 (Duet, 2026-12-22): one save a life, and the own-dice repairs
+
+Cards GEM-540 (built as GEM-617 rules it, on the studio's shared save kit) and GEM-541. Repairs only.
+- **The PC game saves itself (GEM-540).** One file a life, written after every move into `saves/`, swapped in whole, with the
+  one before kept as `.bak`. The kit (`altered/savekit.py`) is taken as it is; `altered/saves.py` is the game's side of it.
+- **Go on**, on the first screen, with the name, the night and the city, the newest life first. A new person never writes
+  over an old one. A finished life leaves the list once a new person steps off the train (its file moves to `saves/_Delete`).
+- **A damaged save** opens the one before it and says so. A wrong or newer file is refused in plain words; nothing is deleted.
+- **Esc** takes the Back that is on the screen, closes an open page, and otherwise asks before it closes the window. The
+  window's X keeps the life and closes.
+- **Own dice (GEM-541).** A typed die that a move did not roll (the trace ran out first) no longer waits for the next roll.
+- **Three hurts:** no sweep and no street trouble starts once hurts are at three, so nobody wakes in the clinic in a fight.
+- **A flatline in a run** clears the hurts and no longer adds one. A job the run itself lost says "The run is lost", not "Two misses".
+- **"The next beat is at -2"** is said only while a beat is still to come, and counts for one roll in a run, as on the street.
+- `Play-AlteredHorizon.cmd` looks for `py -3` first, as the installer does. `Install-Game.cmd` has Webz's checks: the Python
+  version, and that pygame really went in.
+- tests/test_0110_repairs.py. The web files are Webz's (GEM-542) and are not touched.
+- NOT checked: Windows.
+
+---
+
 # Altered Horizon - v0.1.9 (Duet, 2026-12-21): Clock's GEM-204 rulings
 
 From Clock's GM_Ruling_GEM-204 (Drops/Ops) and altered_horizon_018_CLOCK_v1.json (Drops/AlteredHorizon/balance_018),
