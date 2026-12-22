@@ -1,3 +1,34 @@
+# Altered Horizon - v0.1.11 (Duet, 2026-12-22): a reason to leave home
+
+Card GEM-695. The rules are Gandor's (AH_0.1.11_a-reason-to-leave-home_GAN_v1), the ending Shakespeare's, the run's picture and the
+fight's people Dexter's. Built on 0.1.10 r2. An older life goes on; its next bill is the first that moves the city.
+- **Danger pays.** Jobs pay 100, 150, 250, 380 and 540 by tier (they paid 100, 150, 200, 250, 300). A run is still three times the job.
+- **The city changes its mind.** After each bill three districts of the city you stand in get a new mood. Every booming and every
+  too-quiet one is among them. One line of talk says what changed. It rolls none of the game's dice.
+- **Somebody sells programs,** at the back of the board from danger 2, better ones at 3 and 4. Sixteen programs; LogRake and Pager are
+  not sold, as nothing here does what they say yet. You see the price and what you will have left before you buy. Buying takes no
+  time and nothing is bought back.
+- **The deck holds 4 memory,** and now that is checked. Once you own a third program, THE DECK is a page (from the board, the seller, or
+  just before you jack in) where you choose what is on it. Your last choice is kept. In a run, a program that has just run and is
+  still cooling down says so, and you can wait for it, a tick at a time, with the trace running: Split Horizon's own wait, which
+  0.1.10 had no need of (the two programs you start with never cool). Without it one miss at the front door ended the run.
+- **The board says what a run asks of you:** whether something in there has to be broken, your odds a try and with which program, and
+  whether there is Black ICE. It counts the way round: when no Barrier is in the way it says nothing has to be broken.
+- **A break says what a miss costs you.** From tier 4 one miss against Black ICE is a flatline from full health, and the button never
+  said so. Now it does, and for ICE that hits the deck too.
+- **The ending is a page,** THE CITY NOTICED: how you did it, what you know, who still trusts you. "Read your life so far" is on it too.
+  A life that ended in 0.1.10 gets its page. The old one-line ending is gone.
+- **The run is drawn** where the city map was, with the trace, the alarm, the deck and you always on top. A click on a joined node moves there.
+- **No children in a fight.** The mugger crew is three grown men, in the words and on the mat.
+- For testers: `python tools/bot.py 40 28 roam` plays people who go where the money is, buy breakers and take the fixer's runs. A careful
+  bot could sit for ever at a bare board in a too-quiet street; it goes to bed now.
+- The words are Shakespeare's: data/leave_home.json and data/ending.json, both as they came. Four short joining lines are Duet's
+  (shop.MORE).
+- tests/test_0111_leave_home.py, 33 tests; Dexter's test_foes.py and test_netmap.py.
+- NOT checked: Windows; the browser copy (Webz's).
+
+---
+
 # Altered Horizon - v0.1.10 (Duet, 2026-12-22): one save a life, and the own-dice repairs
 
 **0.1.10 r2 (Duet, 2026-12-22, on Doc's 09:10 ruling):** a hero whose name starts with "Auto" (Auto, Automaton) froze the game at the first save. The shared save kit now goes round that start. `savekit.py` and one new test, `tests/test_r2_auto_names.py`; nothing else in the game is changed, and every older save opens.

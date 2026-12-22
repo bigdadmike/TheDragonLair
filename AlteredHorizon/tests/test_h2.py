@@ -177,8 +177,9 @@ class RunCardOdds(unittest.TestCase):
         j = run_job(st)
         game.command(st, 'board')
         text = next(t for t, c in game.options(st) if c == 'take:%s' % j['Key'])
-        self.assertRegex(text, r'Your Tech against its hardest ICE: about \d+% a try\.')
-        self.assertEqual(netrun.board_odds(st, j['Run']), int(text.split('about ')[1].split('%')[0]))
+        self.assertRegex(text, r'Something in there has to be broken: about \d+% a try with RustKey\.')      # 0.1.11 (Gandor, GEM-695 s4)
+        breaker, n = netrun.board_odds(st, j['Run'])
+        self.assertEqual((breaker['Name'], n), ('RustKey', int(text.split('about ')[1].split('%')[0])))
 
 
 class Leverage(unittest.TestCase):

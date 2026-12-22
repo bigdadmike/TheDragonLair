@@ -9,7 +9,7 @@ import pygame
 import json
 import play
 import websave
-from altered import rng
+from altered import rng, saves
 
 try:
     import platform
@@ -129,7 +129,10 @@ async def main():
         before = snapshot()
         parts = (v.st, v.c, v.msgs, rng.state() if rng.started() else None)
         try:
-            put_back(json.loads(json.dumps(obj)))
+            obj = json.loads(json.dumps(obj))
+            obj['St'].setdefault('C', obj['C'])
+            st, _, _ = saves.life_from(obj)                   # 0.1.11: the PC game's own check first; it also puts the cities back in the order you left them
+            put_back({'St': st, 'C': st['C'], 'Msgs': obj.get('Msgs'), 'Rng': obj.get('Rng')})
             draw_only()
             v.life_open = True                                # the life page reads fields the street does not
             draw_only()

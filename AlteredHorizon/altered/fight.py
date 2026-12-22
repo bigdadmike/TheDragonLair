@@ -139,6 +139,6 @@ def mat(st):
     from . import game
     f = st['Fight']
     c = st['C']
-    return {'people': [{'Look': c.get('Look'), 'Name': c['Name'], 'Hurt': st['Hurt'], 'HurtMax': game.HURT_MAX, 'Way': f['Last'][0], 'Result': f['Last'][1]}],
+    return {'foe': trouble.who(f.get('Trouble')), 'people': [{'Look': c.get('Look'), 'Name': c['Name'], 'Hurt': st['Hurt'], 'HurtMax': game.HURT_MAX, 'Way': f['Last'][0], 'Result': f['Last'][1]}],
             'threat': f['Threat'], 'start': f['Start'],
             'dealt': [(w, '%s %d%%' % (w.capitalize(), dice.odds(_parts(st, ab), dc(st)))) for w, ab in f['Dealt']]}      # Dexter 17:24: the way's name on the card. Way and odds only: with the ability too, 'Shoot or dodge' runs off his 190-wide card

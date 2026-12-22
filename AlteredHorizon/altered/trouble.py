@@ -20,7 +20,7 @@ SWEEP_COOLS = 1                              # a won corp sweep pays nothing, bu
 # Shakespeare's words (scribe\ah-street-trouble-three-kinds.md, e2d3daff; AH-25): three openers a kind, and its own ends.
 WORDS = {
     'A mugger crew': {
-        'Open': ['Three kids with a pipe each step out of a doorway in {district}. The middle one says "Creds or kneecaps," like he practised it.',
+        'Open': ['Three grown men with a pipe each step out of a doorway in {district}. The middle one says "Creds or kneecaps," like he practised it.',
                  'Somebody falls into step on your left, somebody else on your right. In {district}, at this hour, that is a sentence, not a coincidence.',
                  'A crew is working the street ahead of you, wallet by wallet. You are next, and they have seen you see them.'],
         'Won': 'They scatter the way they came, one of them limping. The street goes back to pretending it saw nothing.',
@@ -54,6 +54,16 @@ def say(t, key, d=None, pick=0):
             .replace('{Power}', power[:1].upper() + power[1:]).replace('{power}', power))
 
 
+WHO = {'A mugger crew': ('pipes', 'crew', 'crew'), SWEEP: ('drones', 'armour', 'shields'), 'A rival runner': ('rival', 'rival', 'rival')}
+
+
+def who(t):
+    """Who the opener speaks of, for the fight mat: a key of view/fightmat.FOES. A fight that is no street trouble is a power's own people."""
+    if not t:
+        return 'heavies'
+    return WHO.get(t.get('Kind'), ('heavies',) * 3)[int(t.get('Open', 1)) % 3]        # a life saved before 0.1.11 has no Open
+
+
 def kinds(danger):
     return [name for need, name in KINDS if int(danger) >= need]
 
@@ -71,7 +81,8 @@ def check(st, d, tier, out):
         return False
     who = r.choice(ks)
     t = {'Kind': who, 'Danger': danger, 'Name': d.get('Name', ''), 'Mood': d.get('Mood', ''), 'Power': d['Power']}
-    opener = say(t, 'Open', pick=r.randrange(3))                      # AH-25: Shakespeare's opener, from the trouble's own stream
+    t['Open'] = r.randrange(3)                                          # kept: the mat draws who the opener speaks of (Dexter, 0.1.11)
+    opener = say(t, 'Open', pick=t['Open'])                      # AH-25: Shakespeare's opener, from the trouble's own stream
     out += fight.start(st, d['Power'], tier, opener or ('%s finds you on the street.' % who), taken_by_power=False)   # AH-26: the opener alone
     st['Fight']['Trouble'] = t
     return True

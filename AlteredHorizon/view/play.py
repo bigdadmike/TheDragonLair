@@ -17,10 +17,11 @@ if '--shots' in sys.argv:
 
 import pygame  # noqa: E402
 
-from altered import career, dice, game, looks, fight, rng, saves  # noqa: E402
+from altered import career, dice, ending, game, looks, fight, netrun, rng, saves  # noqa: E402
 import figures  # noqa: E402
 import fightmat  # noqa: E402
 import jobscene  # noqa: E402
+import netmap  # noqa: E402
 import marks  # noqa: E402
 import tiles  # noqa: E402
 
@@ -44,6 +45,7 @@ class View(object):
         self.tiny = pygame.font.Font(None, 18)          # 0.1.8 (GEM-201): the option list's last size before it scrolls
         self.opt_top = 0
         self.big = pygame.font.Font(None, 34)
+        self.page_fonts = [pygame.font.Font(None, 29), pygame.font.Font(None, 26)]      # 0.1.11: the ending's page
         self.c = career.new(seed)
         self.st = None
         self.sel, self.row, self.typed = 0, 0, ''
@@ -250,6 +252,28 @@ class View(object):
             self.text(self.notice, self.small, GOLD, 40, y + 6, W - 80)
         self.text('Up and Down choose   Enter go on   (or click)', self.small, DIM, 40, H - 34)
 
+    def draw_ending(self):
+        """THE CITY NOTICED (Shakespeare, 0.1.11): the ending as a page of its own, from ending.page. It reads the life and changes nothing."""
+        self.rain()
+        self.text(ending.title(), self.big, NEON, 100, 34)
+        paid = next((m for m in reversed(self.msgs) if m.startswith('PAID')), '')       # what the last job paid: the page comes up straight after it
+        top = self.text(paid, self.small, DIM, 100, 66, W - 200) + 12 if paid else 84
+        words = ending.page(self.st)
+        for f, gap in ((self.page_fonts[0], 15), (self.page_fonts[1], 12), (self.font, 12), (self.font, 7), (self.small, 8)):          # the longest is 291 words; it fits whatever she did
+            rows = [self.wrap(p, f, W - 200) for p in words]
+            step = f.get_height() + 4
+            if top + sum(len(r) * step + gap for r in rows) < H - 90:
+                break
+        y = top
+        for r in rows:
+            for l in r:
+                self.screen.blit(f.render(l, True, INK), (100, y))
+                y += step
+            y += gap
+        x = 100
+        for i, (t, cmd) in enumerate(game.options(self.st)):
+            x = self.button('%d  %s' % (i + 1, t), x, H - 66, cmd).right + 16
+
     def draw_road(self, x, y):
         """THE ROAD IS SHOWN (Doc 18:00): every step of making her, along the top. Done steps are ticked, this one is hot."""
         for name, state in career.step_bar(self.c):
@@ -380,7 +404,7 @@ class View(object):
         pygame.draw.rect(scr, PANEL, MAP)
         tiles.ground(scr, MAP, [self.pos(a) + ((MOOD_COL[a['Mood']] if a['Id'] in st['Seen'] else None),) for a in town['Districts']],
                      [(self.pos(a), self.pos(town['Districts'][n])) for a in town['Districts'] for n in a['Links'] if n > a['Id']],
-                     (town['Name'], tuple(sorted(st['Seen']))))          # Dexter: the city under the districts
+                     (town['Name'], tuple(sorted(st['Seen'])), tuple(a['Mood'] for a in town['Districts'])))          # Dexter: the city under the districts
         self.rain()
         pygame.draw.rect(scr, (40, 44, 70), MAP, 1)
         for a in town['Districts']:
@@ -400,7 +424,7 @@ class View(object):
             name = a['Name'] if seen else '?'
             lab = (self.small if seen else self.font).render(name, True, INK if (a['Id'] == st['At'] or not seen) else DIM)
             scr.blit(lab, (x - lab.get_width() // 2, y + 4))
-            if a['Id'] in d['Links'] and st['Screen'] != 'job':
+            if a['Id'] in d['Links'] and not game.on_a_job(st):
                 self.hot.append((pygame.Rect(x - 30, y - 40, 60, 62), ('cmd', 'go:%d' % a['Id'])))
         x, y = self.pos(d)
         fig = figures.figure(figures.hero_look(st['C']), frame=(self.t // 14) % 2)
@@ -413,10 +437,16 @@ class View(object):
             m = fight.mat(st)
             for p_ in m['people']:
                 p_['Look'] = p_.get('Look') or figures.hero_look(st['C'])
-            cards = fightmat.draw(scr, MAP, m['people'], m['threat'], m['start'], m['dealt'], self.small, self.t / 30.0)
+            cards = fightmat.draw(scr, MAP, m['people'], m['threat'], m['start'], m['dealt'], self.small, self.t / 30.0, foe=m.get('foe', 'heavies'))
             for r, (way, _) in zip(cards, m['dealt']):
                 self.hot.append((r, ('cmd', 'fight:%s' % way)))
-        elif st['Job'] and st['Screen'] == 'job':                 # Dexter 12-07: the job, seen, where the map was
+        elif netrun.running(st):                                  # Dexter 12-22: the run, seen. A click on a joined node moves there
+            self.hot = [h for h in self.hot if not (h[1][0] == 'cmd' and h[1][1].startswith('go:'))]
+            page = [c for _, c in netrun.options(st)]
+            for r, nid in netmap.draw(scr, MAP, st['Run'], self.font, self.small, self.t / 30.0, self.tiny):
+                if 'run:move:' + nid in page:
+                    self.hot.append((r, ('cmd', 'run:move:' + nid)))
+        elif game.on_a_job(st):         # Dexter 12-07: the job, seen, where the map was
             j = st['Job']
             jobscene.draw(scr, MAP, figures.hero_look(st['C']), j['Beat'], game.beat_marks(st), MOOD_COL[d['Mood']], j['Text'], self.t / 30.0)
         # the right panel: who you are, where you are
@@ -460,7 +490,7 @@ class View(object):
         lay = self.fit_options(opts)
         y = MAP.bottom + 10
         lines = []
-        for m in self.msgs[-6:]:
+        for m in (netmap.plain(self.msgs) if netrun.running(st) else self.msgs)[-6:]:
             lines += [(l, ROLL if dice.is_roll(m) else INK) for l in self.wrap(m, self.small, MAP.w)]
         for l, col in (lines[-lay['msgs']:] if lay['msgs'] else []):
             self.screen.blit(self.small.render(l, True, col), (16, y))
@@ -556,6 +586,9 @@ class View(object):
             self.look_for_lives()
             self.sel = len(self.setup_prompt()[1]) - 1          # a new face was asked for: the cursor starts there
             return
+        if cmd == 'life':                                       # 0.1.11: from the ending's page; L or Esc comes back to it
+            self.life_open = True
+            return
         ck = game.needs_roll(st, cmd) if st['C']['Dice'] == 'mine' else None
         if ck and not self.ask:
             self.ask, self.typed = {'Cmd': cmd, 'Check': ck}, ''
@@ -575,6 +608,12 @@ class View(object):
         self.hot = []
         if self.st is None:
             self.draw_setup()
+        elif self.st['Over'] and not self.journal_open:
+            if self.life_open:                                  # one page at a time
+                self.rain()
+                self.draw_life()
+            else:
+                self.draw_ending()
         else:
             self.draw_city()
         if self.leaving:
@@ -607,7 +646,7 @@ class View(object):
             self.life_open, self.journal_open = not self.life_open, False
         elif ev.key in (pygame.K_PAGEDOWN, pygame.K_PAGEUP):   # 0.1.8 (GEM-201): a long option list scrolls
             self.scroll(3 if ev.key == pygame.K_PAGEDOWN else -3)
-        elif pygame.K_1 <= ev.key <= pygame.K_9:
+        elif pygame.K_1 <= ev.key <= pygame.K_9 and not (self.journal_open or self.life_open):      # 0.1.11: as clicks do, numbers wait while a page is open
             o = game.options(self.st)
             if ev.key - pygame.K_1 < len(o):
                 self.do(o[ev.key - pygame.K_1][1])

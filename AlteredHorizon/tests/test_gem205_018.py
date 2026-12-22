@@ -34,7 +34,7 @@ def third_city_gate(seed=1, creds=900):
 
 class TheVersion(unittest.TestCase):
     def test_version_is_018(self):
-        self.assertIn(altered.VERSION, ('0.1.8', '0.1.8.1', '0.1.8.2', '0.1.9', '0.1.10'))   # 0.1.8 line and its 0.1.9 rulings patch
+        self.assertIn(altered.VERSION, ('0.1.8', '0.1.8.1', '0.1.8.2', '0.1.9', '0.1.10', '0.1.11'))   # 0.1.8 line and its 0.1.9 rulings patch
 
 
 class TheClerk(unittest.TestCase):          # Clock, GM_Ruling_GEM-199 s4

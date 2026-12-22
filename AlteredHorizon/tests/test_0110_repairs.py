@@ -343,7 +343,7 @@ class OwnDice(Window):
             v.c['Look'] = play.looks.default_look(v.c)
             v.begin()
             for _ in range(250):
-                o = [c for _, c in game.options(v.st) if c not in ('no', 'new')]
+                o = [c for _, c in game.options(v.st) if c not in ('no', 'new', 'life')]
                 if not o:
                     break
                 w = [c for c in o if c.startswith(('run:', 'take:run'))]
@@ -470,9 +470,9 @@ class Launcher(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(ROOT, re.search('set "ICON=([^"]+)"', t).group(1))))
 
     def test_one_version(self):
-        self.assertEqual(altered.VERSION, '0.1.10')
+        self.assertEqual(altered.VERSION, '0.1.11')
         with open(os.path.join(ROOT, 'CHANGES.md'), encoding='utf-8') as h:
-            self.assertIn('v0.1.10', h.readline())
+            self.assertIn('v0.1.11', h.readline())
 
 
 if __name__ == '__main__':
