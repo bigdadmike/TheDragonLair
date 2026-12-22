@@ -2,7 +2,7 @@
 // Crosstown thinks. It holds Pyodide (Python in the browser) and the game's own .py and .json files.
 import { loadPyodide } from "./vendor/pyodide/pyodide.mjs";
 
-const BUILD = "0.7.12-1797888941";
+const BUILD = "0.7.12-1797900486";
 let play = null;
 
 function post(msg) { self.postMessage(msg); }
