@@ -1,4 +1,4 @@
-# CLEARANCE 0.4.2 - browser build (pygbag).
+# CLEARANCE 0.4.3 - browser build (pygbag).
 # The PC game (view/play.py + clearance/) is the master: this file wraps the 1920x1080
 # five-panel framed card table with webwrap.run (async loop, scaled canvas mouse,
 # browser typing + own-dice 1-20 entry, localStorage + Save/Load file bar, Esc guard).
@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.join(HERE, 'view'))
 import pygame
 import webwrap
 import play
+from clearance import saves
 from clearance.world import World
 
 # Keep F5/F9 and debrief autosaves inside the browser page's writable temp disk
@@ -93,7 +94,7 @@ def restore(v, obj):
     keys = ('w', 'said', 'pending', 'typed', 'scroll', '_last_state_sig', 'note', 'sel_idx', 'tray_page')
     kept = dict((k, getattr(v, k)) for k in keys if hasattr(v, k))
     try:
-        v.w = World.from_json(obj['world'] if 'world' in obj else obj)
+        v.w, _ = saves.world_from(obj if 'world' in obj else {'world': obj})      # 0.4.3: the game's own check of a save
         said = obj.get('said')
         v.said = [str(x) for x in said[-160:]] if isinstance(said, list) and said else ['GLADHAVEN MUNICIPAL RECORDS \u2014 FILE RESTORED.']
         v.pending, v.typed, v.scroll, v._last_state_sig, v.sel_idx, v.tray_page = None, '', 0, None, 0, 0

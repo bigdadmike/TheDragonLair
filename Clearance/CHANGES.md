@@ -1,3 +1,34 @@
+# CLEARANCE v0.4.3 Changelog (GEM-688: cards GEM-561 and GEM-560, and Webz's window patch)
+
+**Date:** 2026-12-22. **Seat:** Duet (builder). **Review:** NetRunner.
+**Built on:** 0.4.2 as it stands on GitHub main (374e052), the same files as `Clearance_v0.4.2.zip`.
+Repairs only. No new mission, card, rule or number.
+
+## GEM-561, the card you pick is the card you play
+1. **The mouse lights a card and chooses nothing.** Only a click or a key chooses. From any of the five places in the tray, a straight line to PLAY CARD plays the card you clicked. The wheel turns the page and chooses nothing.
+2. **A double click plays one card.** A second click on PLAY CARD within a third of a second does nothing. Clicking a card first makes the next PLAY CARD count at once.
+3. **Every number key shows first and plays second**, card 1 like the rest, every time.
+4. **Health numbers can be read on every bar**, 4.5 to 1 or better: Webz's patch, plus a slightly lighter foe bar (it was 4.39). FILE VOLUNTEER NAME is dark on green too.
+5. **The whole game can be played with the mouse.** The name box has "Suggest a name". When you roll your own dice, the twenty numbers can be clicked and the card can be put back.
+
+## GEM-560, never lose a campaign
+1. **The game saves itself after every card**, from the moment your volunteer has a name.
+2. **The first screen has a Continue card** with the newest save on top. Older files wait beside it, and a new volunteer never writes over an old one.
+3. **"Go home" saves and goes to the first screen**, called "Home for today". Continue opens the same debrief. After mission 6 it does the same, and the window stays open.
+4. **Esc opens a small menu:** carry on, save, back to the first screen, leave. The window's own X opens it too; a second X leaves.
+5. **F5 keeps a save of your own**, apart from the game's, so you can go back with F9 and try another card.
+6. **A loaded game shows its story**, and a die that was waiting is put away.
+7. **Empty, cut off, changed, newer and wrong files are refused in plain words.** The save before it is opened when there is one. Nothing is deleted. This is the studio's shared save kit (GEM-610), used unchanged as `clearance/savekit.py`.
+8. **Your 0.4.2 saves come along**, F5 and autosave as one campaign. The old files stay beside them, renamed `.pre-savekit`. They kept no story text, so the scene you stand in is told again.
+
+## Webz's patch (clearance_0.4.2_window_WBZ.patch)
+All of it: the health numbers, `SAVE_PILL`, and "Home for today" instead of "campaign complete" after mission 1. `Install-Game.cmd` is Webz's version too: it checks for Python 3.10 and pygame.
+
+## Tests
+`tests/test_043_repairs.py` (37 new) and five real 0.4.2 saves in `tests/saves_042`. One old test changed: `test_clr15` asked for exactly version 0.4.2 and now asks for that or later.
+
+---
+
 # CLEARANCE v0.4.2 Changelog (`P2 GEM-32`)
 
 **Seat:** Anvil (Antigravity) · **Date:** 2026-12-18 PT · **Card:** `P2_GEM-32_ANVIL_clearance-readable-cards.md`

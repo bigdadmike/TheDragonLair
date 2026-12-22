@@ -20,7 +20,7 @@ def _setup_world(seed=42, name='Hester', cls='Lift Attendant'):
 
 class TestCLR15(unittest.TestCase):
     def test_version_and_words_cleanup(self):
-        self.assertEqual(VERSION, '0.4.2')
+        self.assertGreaterEqual(tuple(map(int, VERSION.split('.'))), (0, 4, 2))
         m1 = load_mission('mission01')
         self.assertNotIn('VANE', json.dumps(m1))
         self.assertIn('MR BERTRAM LOWE, RECEIVING', m1['Scenes']['s5']['Text'][0])

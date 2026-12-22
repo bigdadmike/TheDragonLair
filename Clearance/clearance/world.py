@@ -174,7 +174,7 @@ class World(object):
                     rv.append(('Ask SUNNY for a bolstered Review (spend %d Smiles; d20 + %d vs 10: up a star).' % (sp, extra), 'review %d' % sp))
             if self.mi + 1 < len(self.missions):
                 nxt = data(self.missions[self.mi + 1])
-                return rv + [('Next: Mission %d, %s.' % (self.mi + 2, nxt['Title']), 'next'), ('Go home. (Stop here; F5 keeps the team.)', 'end')]
+                return rv + [('Next: Mission %d, %s.' % (self.mi + 2, nxt['Title']), 'next'), ('Go home. (Stop here for today.)', 'end')]
             return rv + [('Go home. (The end of the missions so far.)', 'end')]
         return []
 
@@ -1571,11 +1571,11 @@ class World(object):
                     'Mission %d: %s' % (self.mi + 2, nxt['Title']), 'All Volunteers', 'Rest + Deploy',
                     'Rests in the bunks (restoring HP and per-mission features) and deploys to Mission %d.' % (self.mi + 2),
                     lbl_n))
-                lbl_e = 'Go home. (Stop here; F5 keeps the team.)'
+                lbl_e = 'Go home. (Stop here for today.)'
                 playable.append(self._make_card(
                     'end', lbl_e, 'END-SAVE', 'Debrief',
                     'Stand Down for Today', 'Session Exit', 'End Session',
-                    'Ends the current play session cleanly (use F5 in the window first to save your team).',
+                    'Ends today\'s session. Your team is kept as it stands, and you can carry on from this same debrief.',
                     lbl_e))
             else:
                 lbl_e = 'Go home. (The end of the missions so far.)'
@@ -1591,9 +1591,10 @@ class World(object):
         return {
             'seed': self.seed, 'dice': self.dice.state(), 'screen': self.screen, 'style': self.style,
             'own_dice': self.own_dice, 'team': copy.deepcopy(self.team), 'form': copy.deepcopy(self.form),
-            'scene': self.scene, 'done': [list(x) for x in self.done], 'flags': sorted(self.flags),
+            'scene': self.scene, 'done': sorted((list(x) for x in self.done), key=str), 'flags': sorted(self.flags),
             'fight': None if not self.fight else copy.deepcopy(dict(self.fight, acted=sorted(self.fight['acted']))),
             'day': self.day, 'mi': self.mi,
+            'log': list(self.log[-200:]),                        # GEM-560: a loaded game shows its story
         }
 
     @classmethod
@@ -1608,6 +1609,7 @@ class World(object):
         w.mission = data(w.missions[w.mi])
         w.done = set(tuple(x) for x in j['done'])
         w.flags = set(j['flags'])
+        w.log = [str(x) for x in j.get('log') or []]            # 0.4.2 kept none
         if j['fight']:
             f_copy = copy.deepcopy(j['fight'])
             f_copy['acted'] = set(f_copy['acted'])
@@ -1615,9 +1617,12 @@ class World(object):
         return w
 
     def save(self, path):
+        """One plain file. It is written beside the old one and swapped in, so a write cut short never costs the save before it.
+        The PC window keeps its saves through saves.Shelf."""
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, 'w', encoding='utf-8') as f:
+        with open(path + '.tmp', 'w', encoding='utf-8') as f:
             json.dump(self.to_json(), f)
+        os.replace(path + '.tmp', path)
 
     @classmethod
     def load(cls, path):

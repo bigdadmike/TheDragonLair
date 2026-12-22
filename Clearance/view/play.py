@@ -1,11 +1,12 @@
 r"""CLEARANCE in its own 1080p tabletop card window (CLR-03 + GEM-32 readable cards).
 Draws clearance.world.World (shared rules module with play_text.py); decides zero game rules.
 Controls:
-  - Hover / Single-Click a miniature card (or Left/Right/Tab, or 1-9/a-z): highlight & read full-size card
-  - Click 'PLAY CARD [Enter]' on the full-size card (or press Enter, or press a selected card's key again): play card
+  - Hover lights a miniature card. A click (or Left/Right/Tab, or 1-9/a-z) chooses it & shows it full size
+  - Click 'PLAY CARD [Enter]' on the full-size card (or press Enter, or press the same number key again): play card
   - Dimmed unplayable cards can be highlighted and read in full, showing why they cannot currently be played
-  - Type name + Enter on Box 1; type d20 (1-20) + Enter in Own-Dice mode; Up/Down or Wheel scrolls transcript
-  - F5 save, F9 load (autosaves each debrief to saves/clearance_autosave.json), Esc quits
+  - Type name + Enter on Box 1, or click 'Suggest a name'; type or click a d20 (1-20) in Own-Dice mode
+  - Up/Down or Wheel scrolls transcript
+  - The game saves itself after every card. F5 keeps a save of your own, F9 goes back to it, Esc opens a small menu
 CLI:
   python view/play.py                  interactive 1920x1080 window (auto-fits smaller displays)
   python view/play.py --shots DIR      headless dummy-driver campaign & GEM-32 showcase 1920x1080 PNG renders"""
@@ -22,18 +23,22 @@ os.environ.setdefault('PYGAME_HIDE_SUPPORT_PROMPT', '1')
 
 import pygame
 from clearance.world import World
-from clearance import rules
+from clearance import rules, saves
 
 ART = os.path.join(ROOT, '..', 'art')
 if not os.path.isdir(ART):
     ART = os.path.join(ROOT, 'art')
-SAVE = os.path.join(ROOT, 'saves', 'clearance.json')
-SAVE_PILL = 'F5 Save · F9 Load'                        # the browser copy sets its own (web/main.py)
+SAVE = os.path.join(ROOT, 'saves', 'clearance.json')            # the one file of 0.4.2; the PC window keeps its saves on v.shelf now
+SAVE_PILL = 'F5 Save · F9 Load · Esc Menu'               # the browser copy sets its own (web/main.py)
 AUTO = os.path.join(ROOT, 'saves', 'clearance_autosave.json')
 
 W, H = 1920, 1080
 KEYS = '123456789abcdefghijklmnopqrstuvwxyz'
 TRAY_PAGE_SIZE = 5
+TWICE = 333                                              # GEM-561: a second click on PLAY CARD this soon (ms) is the same click
+WELCOME_BACK = 'SUNNY: "Welcome back, helper. Your file is right where we left it."'
+NAMES = ('Dora Quill', 'Hester Pym', 'Pippa Marl', 'Tobias Fenn', 'Winifred Oake', 'Rufus Tansy',
+         'Mabel Crisp', 'Edwin Thrupp', 'Olive Peckham', 'Barnaby Loom', 'Nell Hatherley', 'Percy Duffel')
 
 HEADER_RECT = pygame.Rect(16, 14, 1428, 114)
 LOG_RECT = pygame.Rect(16, 140, 876, 594)
@@ -138,6 +143,10 @@ def draw_pill(surf, x, y, text, font, fg=INK, bg=(46, 53, 68), border=RULE, pad_
     return r
 
 
+METER_INK = (12, 14, 20)
+FOE_BAR = (208, 98, 86)
+
+
 def draw_meter(surf, rect, cur, maximum, fill_col, label_text, font, temp_val=0):
     pygame.draw.rect(surf, (18, 21, 28), rect, border_radius=5)
     if maximum > 0 and cur > 0:
@@ -147,8 +156,21 @@ def draw_meter(surf, rect, cur, maximum, fill_col, label_text, font, temp_val=0)
         tw = max(6, min(rect.w - 4, int((rect.w - 4) * min(0.45, float(temp_val) / float(maximum)))))
         pygame.draw.rect(surf, SHIELD_COL, pygame.Rect(rect.right - 2 - tw, rect.y + 2, tw, rect.h - 4), border_radius=4)
     pygame.draw.rect(surf, RULE, rect, width=1, border_radius=5)
-    ts = font.render(label_text, True, INK)
-    surf.blit(ts, (rect.x + 8, rect.y + (rect.h - ts.get_height()) // 2))
+    # Webz (clearance_0.4.2_window_WBZ.patch): pale words on the dark track, dark words on the colored bar, split where the bar ends.
+    at = (rect.x + 8, rect.y + (rect.h - font.get_height()) // 2)
+    surf.blit(font.render(label_text, True, INK), at)
+    lit = []
+    if maximum > 0 and cur > 0:
+        lit.append(pygame.Rect(rect.x + 2, rect.y + 2, fw, rect.h - 4))
+    if temp_val > 0 and maximum > 0:
+        lit.append(pygame.Rect(rect.right - 2 - tw, rect.y + 2, tw, rect.h - 4))
+    ts = font.render(label_text, True, METER_INK)
+    for bar in lit:
+        part = bar.clip(ts.get_rect(topleft=at))
+        if part.w > 0 and part.h > 0:
+            col = surf.get_at((bar.x + bar.w // 2, bar.y + 1))
+            pygame.draw.rect(surf, col, part)
+            surf.blit(ts, part.topleft, part.move(-at[0], -at[1]))
 
 
 class View(object):
@@ -168,10 +190,20 @@ class View(object):
         self.font_card_title = pygame.font.SysFont(faces, 26, bold=True)
         self.font_title = pygame.font.SysFont(faces, 32, bold=True)
 
-        self.said = [
-            'GLADHAVEN MUNICIPAL INTAKE — LEVEL 39 DESK',
-            'Select a miniature form card in the bottom tray to inspect its full text on the right, then press PLAY CARD [Enter].',
-        ]
+        self.said = self.first_words()
+        self.shelf = None                 # GEM-560: the saves on this PC (saves.Shelf, over the studio's savekit), set by main(); None on a page
+        self.kept = []                    # the campaigns kept there, newest first: the Continue cards on the first screen
+        self.home = ''                    # what the first screen is called after "Go home"
+        self.menu = False                 # Esc's small menu
+        self.menu_rects = []
+        self.running = True
+        self.hover = None                 # the card under the mouse: lit, never chosen
+        self.key_sel = None               # the card a number key showed last: only the same key again plays it
+        self.last_play = -10 ** 6         # when a click last played a card
+        self.name_btn_rect = None
+        self.names = 0
+        self.die_rects = []
+        self.die_back_rect = None
         self.typed = ''
         self.pending = None
         self.note = ''
@@ -198,6 +230,188 @@ class View(object):
         self.fig['press'] = img('figures', 'fig_press_0.png', scale=(52, 42))
         self.plates = {}
         self.title_img = img('title_screen.png')
+
+    @staticmethod
+    def first_words():
+        return [
+            'GLADHAVEN MUNICIPAL INTAKE — LEVEL 39 DESK',
+            'Click a miniature form card in the bottom tray to read its full text on the right, then press PLAY CARD [Enter].',
+        ]
+
+    # ---------------------------------------------------------------- saves (GEM-560)
+    def look_for_saves(self):
+        """The first screen: a Continue card for every campaign kept here, the newest first."""
+        self.kept = []
+        if self.shelf is None:
+            return
+        try:
+            self.kept = self.shelf.campaigns()
+        except (saves.SaveRefused, OSError):
+            self.note = 'The saves folder could not be read.'
+        if self.shelf.unread:
+            n = self.shelf.unread
+            self.said.append('(%s in the saves folder could not be read. Nothing was deleted.)' % ('One file' if n == 1 else '%d files' % n))
+        self._last_state_sig = None
+
+    def cards(self):
+        cards = self.w.card_options()
+        if self.w.screen != 'welcome' or not self.kept:
+            return cards
+        front = []
+        for i, (campaign, name, when) in enumerate(self.kept):
+            who, _, at = name.partition('. ')
+            c = dict(self.w._make_card(
+                'carry %s' % campaign, 'Continue. %s' % name, 'FILE-%02d' % (i + 1), 'Intake',
+                'Continue: %s' % who if i == 0 else 'Open an older file: %s' % who, who, when,
+                '%s. Saved %s.' % (at, when), 'Goes on exactly where you left it.'))
+            front.append(c)
+        return front + [dict(c, title='New volunteer: ' + c['title']) for c in cards]
+
+    def said_to_keep(self):
+        return [x for x in self.said if x != WELCOME_BACK]
+
+    def autosave(self):
+        """After every card. The game's own file; F5's is never written over."""
+        if self.shelf is None or not saves.can_keep(self.w):
+            return True
+        try:
+            self.shelf.autokeep(self.w, self.said_to_keep())
+            return True
+        except saves.SaveRefused as no:
+            self.note = str(no)
+            return False
+
+    def take(self, w, said, note):
+        """A loaded game takes the place of this one, once it has been drawn. If it cannot be drawn, nothing changes."""
+        was = dict(self.__dict__)
+        try:
+            self.w, self.said, self.note = w, list(said) + [WELCOME_BACK], note
+            self.pending, self.typed, self.scroll, self.home, self.menu = None, '', 0, '', False
+            self.hover = self.key_sel = None
+            self.sel_idx = self.tray_page = 0
+            self._last_state_sig = None
+            self.draw()
+        except Exception as e:
+            self.__dict__.clear()
+            self.__dict__.update(was)
+            raise saves.SaveRefused('That save could not be read: it cannot be shown (%s).' % e.__class__.__name__)
+
+    def carry_on(self, campaign):
+        try:
+            w, said, info = self.shelf.carry_on(campaign)
+            self.take(w, said, info.why or 'Welcome back.')
+        except saves.SaveRefused as no:
+            self.note = str(no)
+
+    def save_now(self):
+        if self.shelf is None:
+            self.w.save(SAVE)
+            self.note = 'Saved.'
+            return
+        if not saves.can_keep(self.w):
+            self.note = 'Nothing to save yet. Put a name on the form first.'
+            return
+        try:
+            self.shelf.keep(self.w, self.said_to_keep())
+            self.note = 'Saved. F9 comes back to this card.'
+        except saves.SaveRefused as no:
+            self.note = str(no)
+
+    def load_now(self):
+        try:
+            if self.shelf is None:
+                if os.path.exists(SAVE):
+                    w = World.load(SAVE)
+                    self.take(w, w.log or saves.story(w), 'Loaded.')
+                return
+            got = self.shelf.open_kept(self.w)
+            if got is None:
+                self.note = 'Choose a Continue card to open a file.' if self.kept and self.w.screen == 'welcome' else 'No save to go back to yet. F5 makes one.'
+                return
+            w, said, info = got
+            self.take(w, said, info.why or 'Loaded your F5 save.')
+            self.autosave()                                     # Continue opens what is on the table now, not the branch just left
+        except (saves.SaveRefused, OSError, ValueError) as no:
+            self.note = str(no) if isinstance(no, saves.SaveRefused) else 'That save could not be read.'
+
+    def first_screen(self, home='', words=()):
+        """Back to the desk on level 39, with the campaign kept."""
+        self.w = World(int.from_bytes(os.urandom(2), 'big'))
+        self.said = self.first_words() + list(words)
+        self.pending, self.typed, self.scroll, self.home, self.menu, self.note = None, '', 0, home, False, ''
+        self.hover = self.key_sel = None
+        self.look_for_saves()
+
+    def go_home(self):
+        """The Go home card: the debrief is kept as it stands, and Continue opens it again."""
+        if not self.autosave():
+            return                                                # it could not be kept, so nobody is sent home
+        who, last = saves.who(self.w), self.w.mi + 1 >= len(self.w.missions)
+        self.first_screen('Gladhaven campaign complete' if last else 'Home for today',
+                          ["%s's file is kept. Continue opens it at the same debrief." % who])
+
+    def ask_to_leave(self):
+        """The window's own X: the menu first, so that no mission ends by a slip. With the menu up, it closes."""
+        if self.menu or self.shelf is None or self.w.screen in saves.BEFORE_NAME:
+            self.running = False
+        else:
+            self.menu = True
+
+    # ---------------------------------------------------------------- the small menu
+    def menu_items(self):
+        out = [('Carry on', 'Esc', self.menu_close)]
+        if saves.can_keep(self.w):
+            out += [('Save here', 'F5', self.menu_save), ('Back to the first screen', '3', self.menu_home)]
+        return out + [('Leave the game', str(len(out) + 1), self.menu_leave)]
+
+    def menu_close(self):
+        self.menu = False
+
+    def menu_save(self):
+        self.menu = False
+        self.save_now()
+
+    def menu_home(self):
+        if self.autosave():
+            self.first_screen('', ["%s's file is kept. Continue opens it at the same card." % saves.who(self.w)])
+        self.menu = False
+
+    def menu_leave(self):
+        if self.autosave():
+            self.running = False
+        self.menu = False
+
+    def menu_key(self, e):
+        if e.key in (pygame.K_ESCAPE, pygame.K_RETURN, pygame.K_KP_ENTER):
+            self.menu_close()
+        elif e.key == pygame.K_F5:
+            self.menu_save()
+        elif e.unicode and e.unicode in '1234':
+            items = self.menu_items()
+            if int(e.unicode) <= len(items):
+                items[int(e.unicode) - 1][2]()
+
+    def _draw_menu(self):
+        s, items = self.s, self.menu_items()
+        veil = pygame.Surface((W, H), pygame.SRCALPHA)
+        veil.fill((8, 10, 16, 170))
+        s.blit(veil, (0, 0))
+        box = pygame.Rect(0, 0, 620, 150 + 62 * len(items))
+        box.center = (W // 2, H // 2)
+        draw_framed_panel(s, box, title='A SHORT PAUSE', accent=SUN, fill=PANEL, font_hdr=self.font_hdr, font_meta=self.font_xs)
+        kept = saves.can_keep(self.w)
+        s.blit(self.font_body.render('Your file is saved after every card.' if kept else 'No file has been started yet.', True, INK), (box.x + 30, box.y + 60))
+        self.menu_rects, mouse, y = [], self._logical_mouse(), box.y + 104
+        for i, (words, key, fn) in enumerate(items):
+            r = pygame.Rect(box.x + 28, y, box.w - 56, 50)
+            pygame.draw.rect(s, CARD_SEL_BG if r.collidepoint(mouse) else CARD_BG, r, border_radius=8)
+            pygame.draw.rect(s, SUN if r.collidepoint(mouse) else RULE, r, width=2, border_radius=8)
+            s.blit(self.font_sm_b.render('%d   %s' % (i + 1, words), True, INK), (r.x + 18, r.y + 12))
+            if not key.isdigit():
+                k = self.font_xs.render(key, True, DIM)
+                s.blit(k, (r.right - 18 - k.get_width(), r.y + 14))
+            self.menu_rects.append((r, fn))
+            y += 62
 
     def fonts_all(self):
         return (
@@ -239,6 +453,7 @@ class View(object):
             self._last_state_sig = sig
             first_play = next((i for i, c in enumerate(cards) if c['playable']), 0)
             self.sel_idx = first_play
+            self.key_sel = self.hover = None
             self.tray_page = self.sel_idx // TRAY_PAGE_SIZE
             self.scroll = 0
         if not cards:
@@ -254,19 +469,27 @@ class View(object):
             return
         self._last_state_sig = self._state_sig(cards)
         self.sel_idx = max(0, min(idx, len(cards) - 1))
+        self.key_sel = None
         self.tray_page = self.sel_idx // TRAY_PAGE_SIZE
 
     def rolls(self, cmd, label):
         return cmd.startswith(('fight hit', 'fight talk', 'fight act')) or (cmd.startswith('pick ') and '[' in label)
 
     def choose(self, cmd, label=''):
+        self.key_sel = None
+        if cmd.startswith('carry '):
+            self.carry_on(cmd.split(' ', 1)[1])
+            return
+        if cmd == 'end' and self.shelf is not None:
+            self.go_home()
+            return
         if self.w.own_dice and self.rolls(cmd, label):
             self.pending, self.typed = (cmd, label), ''
             return
         self.do(cmd)
 
     def activate_selected(self):
-        cards = self.w.card_options()
+        cards = self.cards()
         self._sync_selection(cards)
         if not cards:
             return False
@@ -291,15 +514,16 @@ class View(object):
         self.said += self.w.act(cmd)
         self.said = self.said[-240:]
         self.scroll = 0
-        if self.w.screen == 'debrief' and before != 'debrief' and '--shots' not in sys.argv:
-            try:
-                self.w.save(AUTO)
-                self.note = 'Autosaved.'
-            except OSError:
-                self.note = 'Could not autosave.'
+        self.home = ''
+        if self.autosave() and self.shelf is not None and self.w.screen == 'debrief' and before != 'debrief':
+            self.note = 'Autosaved.'
 
     def title(self):
         w = self.w
+        if w.screen == 'over' and w.mi + 1 < len(w.missions):
+            return 'Home for today'
+        if w.screen == 'welcome' and self.home:
+            return self.home
         if w.screen in ('scene', 'fight') and w.scene:
             return w.mission['Scenes'][w.scene]['Title']
         return {
@@ -377,8 +601,9 @@ class View(object):
         s.blit(self.font_title.render(t_str, True, INK), (clip_r.x + 14, clip_r.y + 50))
 
         if self.note:
-            nw = self.font_xs_b.size(self.note)[0] + 24
-            draw_pill(s, clip_r.right - 12 - nw, clip_r.y + 54, self.note, self.font_xs_b,
+            note = self.ellipsize(self.note, self.font_xs_b, clip_r.w - 60)
+            nw = self.font_xs_b.size(note)[0] + 24
+            draw_pill(s, clip_r.right - 12 - nw, clip_r.y + 54, note, self.font_xs_b,
                       fg=SUN, bg=(48, 40, 30), border=SUN)
 
     def _draw_log(self):
@@ -430,7 +655,8 @@ class View(object):
         count_txt = ('Card %d of %d' % (self.sel_idx + 1, len(cards))) if cards else 'No Active Cards'
         draw_framed_panel(s, READER_RECT, title='FULL-SIZE CARD READER', right_text=count_txt,
                           accent=RULE_BRIGHT, fill=PANEL, font_hdr=self.font_hdr, font_meta=self.font_xs)
-        self.play_btn_rect = None
+        self.play_btn_rect = self.name_btn_rect = self.die_back_rect = None
+        self.die_rects = []
         if not cards:
             msg = self.font_body.render('No cards remain on the desk.', True, DIM)
             s.blit(msg, (READER_RECT.x + 24, READER_RECT.y + 72))
@@ -494,7 +720,18 @@ class View(object):
 
         # Full Card Body (22px, up to 4 lines)
         body_y = perf_y + 10
-        for ln in self.wrap(card['body'], self.font_body, c_rect.w - 32)[:4]:
+        if self.pending:                                    # GEM-561: a die can be put in with the mouse, too
+            cw = (c_rect.w - 28 - 9 * 4) // 10
+            for n in range(1, 21):
+                r = pygame.Rect(c_rect.x + 14 + (n - 1) % 10 * (cw + 4), body_y + (n - 1) // 10 * 42, cw, 38)
+                on = self.typed == str(n)
+                pygame.draw.rect(s, SUN if on else (CARD_BG if not r.collidepoint(self._logical_mouse()) else PANEL_HI), r, border_radius=6)
+                pygame.draw.rect(s, SUN if on else RULE, r, width=1, border_radius=6)
+                ns = self.font_sm_b.render(str(n), True, (20, 22, 28) if on else INK)
+                s.blit(ns, (r.centerx - ns.get_width() // 2, r.centery - ns.get_height() // 2))
+                self.die_rects.append((r, n))
+            self.die_back_rect = draw_pill(s, c_rect.x + 14, body_y + 86, 'Put the card back  [Esc]', self.font_xs_b, fg=DIM, bg=CARD_BG, border=RULE)
+        for ln in [] if self.pending else self.wrap(card['body'], self.font_body, c_rect.w - 32)[:4]:
             s.blit(self.font_body.render(ln, True, INK if playable else DIM), (c_rect.x + 16, body_y))
             body_y += self.font_body.get_height() + 3
 
@@ -514,6 +751,8 @@ class View(object):
             ntxt = 'Type Name:  %s_' % self.typed
             s.blit(self.font_body.render(self.ellipsize(ntxt, self.font_body, n_box.w - 20), True, SUN),
                    (n_box.x + 12, n_box.y + 11))
+            lbl = 'Suggest a name' if not self.names else 'Suggest another'
+            self.name_btn_rect = draw_pill(s, n_box.x, n_box.y - 44, lbl, self.font_sm_b, fg=SUN, bg=CARD_BG, border=SUN)
         elif not playable:
             r_box = pygame.Rect(c_rect.x + 14, foot_y - 6, c_rect.w - 28, 54)
             pygame.draw.rect(s, (52, 28, 30), r_box, border_radius=6)
@@ -536,15 +775,15 @@ class View(object):
         if self.pending:
             pygame.draw.rect(s, (226, 176, 66) if hovered else (198, 150, 52), btn_r, border_radius=8)
             pygame.draw.rect(s, INK, btn_r, width=2, border_radius=8)
-            b_lbl = 'CONFIRM d20 ROLL  [Enter]'
+            b_lbl = 'CONFIRM d20 ROLL  [Enter]' if self.typed else 'LET SUNNY ROLL  [Enter]'
             bs = self.font_hdr.render(b_lbl, True, (20, 22, 28))
             s.blit(bs, (btn_r.centerx - bs.get_width() // 2, btn_r.centery - bs.get_height() // 2))
         elif w.screen == 'name':
             ok_nm = bool(self.typed.strip())
-            pygame.draw.rect(s, (76, 162, 118) if ok_nm else (48, 52, 62), btn_r, border_radius=8)
+            pygame.draw.rect(s, (78, 176, 126) if ok_nm else (48, 52, 62), btn_r, border_radius=8)
             pygame.draw.rect(s, WELL if ok_nm else RULE, btn_r, width=2, border_radius=8)
             b_lbl = 'FILE VOLUNTEER NAME  [Enter]' if ok_nm else 'TYPE YOUR NAME ABOVE'
-            bs = self.font_sm_b.render(b_lbl, True, INK if ok_nm else DIM)
+            bs = self.font_sm_b.render(b_lbl, True, (16, 22, 20) if ok_nm else DIM)
             s.blit(bs, (btn_r.centerx - bs.get_width() // 2, btn_r.centery - bs.get_height() // 2))
         elif playable:
             bg_c = (78, 176, 126) if hovered else (58, 146, 102)
@@ -567,7 +806,7 @@ class View(object):
         total_pages = max(1, (len(cards) + TRAY_PAGE_SIZE - 1) // TRAY_PAGE_SIZE)
         hdr_title = 'MINIATURE CARD TRAY  (%d Playable%s)' % (
             n_play, (', %d Dimmed' % n_dim) if n_dim else '')
-        hint = 'Click/Arrows: Inspect · Enter: Play' if total_pages > 1 else 'Hover/Click or Arrows: Inspect  ·  Play Card [Enter]: Act'
+        hint = 'Click/Arrows: Choose · Enter: Play' if total_pages > 1 else 'Click or Arrows: Choose  ·  Play Card [Enter]: Act'
         draw_framed_panel(s, TRAY_RECT, title=hdr_title, right_text=hint,
                           accent=RULE_BRIGHT, fill=PANEL, font_hdr=self.font_hdr, font_meta=self.font_xs)
 
@@ -619,7 +858,7 @@ class View(object):
                 glow = r.inflate(6, 6)
                 pygame.draw.rect(s, SUN if playable else FROWN, glow, width=2, border_radius=10)
 
-            hovered = r.collidepoint(mouse)
+            hovered = r.collidepoint(mouse) and not self.menu
             bg = (CARD_SEL_BG if (selected or hovered) else CARD_BG) if playable else (
                 (32, 34, 44) if (selected or hovered) else CARD_DIM_BG)
             pygame.draw.rect(s, bg, r, border_radius=8)
@@ -666,7 +905,7 @@ class View(object):
             if playable:
                 who_str = self.ellipsize(card['who'], self.font_xs, foot_r.w - 8)
                 s.blit(self.font_xs.render(who_str, True, DIM), (foot_r.x + 4, foot_r.y + 2))
-                st_txt = 'SELECTED — Enter to Play' if selected else 'Click to inspect'
+                st_txt = 'SELECTED — Enter to Play' if selected else 'Click to read'
                 st_col = SUN if selected else (122, 162, 138)
                 s.blit(self.font_xs_b.render(self.ellipsize(st_txt, self.font_xs_b, foot_r.w - 8), True, st_col),
                        (foot_r.x + 4, foot_r.y + 23))
@@ -807,7 +1046,7 @@ class View(object):
 
                 m_rect = pygame.Rect(fr.x + 10, fr.bottom - 28, fr.w - 20, 22)
                 lbl = 'DOWN (0/%d)' % foe['max'] if foe['down'] else 'HP %d/%d' % (foe['hp'], foe['max'])
-                draw_meter(s, m_rect, foe['hp'], foe['max'], (196, 86, 76), lbl, self.font_xs_b)
+                draw_meter(s, m_rect, foe['hp'], foe['max'], FOE_BAR, lbl, self.font_xs_b)
                 fy += row_h
         else:
             draw_framed_panel(s, sub_r, title='MISSION DOSSIER',
@@ -842,13 +1081,15 @@ class View(object):
 
     def draw(self):
         self.s.fill(BG)
-        cards = self.w.card_options()
+        cards = self.cards()
         self._sync_selection(cards)
         self._draw_header()
         self._draw_log()
         self._draw_full_card_reader(cards)
         self._draw_tray(cards)
         self._draw_sidebar()
+        if self.menu:
+            self._draw_menu()
 
     def present(self):
         if self.display_surface is not self.s:
@@ -860,14 +1101,9 @@ class View(object):
         pygame.display.flip()
 
     def motion(self, pos):
-        lx, ly = self._to_logical(pos)
-        if self.pending:
-            return
-        cards = self.w.card_options()
-        for r, idx in self.mini_rects:
-            if r.collidepoint((lx, ly)) and idx != self.sel_idx:
-                self.select_card(idx, cards)
-                return
+        """GEM-561: the mouse lights the card under it and chooses nothing. On the way to PLAY CARD it crosses other cards."""
+        at = self._to_logical(pos)
+        self.hover = next((idx for r, idx in self.mini_rects if r.collidepoint(at)), None)
 
     def _to_logical(self, pos):
         dw, dh = self.display_surface.get_size()
@@ -877,29 +1113,25 @@ class View(object):
 
     def key(self, e):
         w = self.w
-        cards = w.card_options()
+        cards = self.cards()
         self._sync_selection(cards)
 
+        if self.menu:
+            self.menu_key(e)
+            return
         if e.key == pygame.K_F5:
-            w.save(SAVE)
-            self.note = 'Saved.'
+            self.save_now()
             return
         if e.key == pygame.K_F9:
-            if os.path.exists(SAVE):
-                self.w = World.load(SAVE)
-                self.note = 'Loaded.'
-                self.said.append('(Loaded.)')
-                self._last_state_sig = None
+            self.load_now()
+            return
+        if e.key == pygame.K_ESCAPE and not self.pending:
+            self.menu = self.shelf is not None              # a page has no menu: it keeps the game itself, and cannot be left
             return
 
         if self.pending:
             if e.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
-                cmd = self.pending[0]
-                if self.typed.isdigit() and 1 <= int(self.typed) <= 20:
-                    w.dice.forced = [int(self.typed)]
-                    self.said.append('(You roll %s.)' % self.typed)
-                self.pending, self.typed = None, ''
-                self.do(cmd)
+                self.roll_pending()
             elif e.key == pygame.K_BACKSPACE:
                 self.typed = self.typed[:-1]
             elif e.key == pygame.K_ESCAPE:
@@ -950,29 +1182,53 @@ class View(object):
         if ch and ch in KEYS:
             idx = KEYS.index(ch)
             if idx < len(cards):
-                if self.sel_idx == idx:
-                    self.activate_selected()
+                if self.key_sel == idx == self.sel_idx:
+                    self.activate_selected()                # the same key a second time
                 else:
-                    self.select_card(idx, cards)
+                    self.select_card(idx, cards)            # the first press only ever shows, card 1 like the rest
+                    self.key_sel = idx
+
+    def roll_pending(self):
+        cmd = self.pending[0]
+        if self.typed.isdigit() and 1 <= int(self.typed) <= 20:
+            self.w.dice.forced = [int(self.typed)]
+            self.said.append('(You roll %s.)' % self.typed)
+        self.pending, self.typed = None, ''
+        self.do(cmd)
 
     def click(self, pos):
         lx, ly = self._to_logical(pos)
-        cards = self.w.card_options()
+        cards = self.cards()
         self._sync_selection(cards)
+        now = pygame.time.get_ticks()
+
+        if self.menu:
+            hit = next((fn for r, fn in self.menu_rects if r.collidepoint((lx, ly))), None)
+            if hit:
+                self.last_play = now
+                hit()
+            return
 
         if self.play_btn_rect and self.play_btn_rect.collidepoint((lx, ly)):
+            if now - self.last_play < TWICE:
+                return                                      # the second half of a double click plays nothing
+            self.last_play = now
             if self.pending:
-                cmd = self.pending[0]
-                if self.typed.isdigit() and 1 <= int(self.typed) <= 20:
-                    self.w.dice.forced = [int(self.typed)]
-                    self.said.append('(You roll %s.)' % self.typed)
-                self.pending, self.typed = None, ''
-                self.do(cmd)
+                self.roll_pending()
             else:
                 self.activate_selected()
             return
 
         if self.pending:
+            for r, n in self.die_rects:
+                if r.collidepoint((lx, ly)):
+                    self.typed = str(n)
+            if self.die_back_rect and self.die_back_rect.collidepoint((lx, ly)):
+                self.pending, self.typed = None, ''
+            return
+        if self.w.screen == 'name' and self.name_btn_rect and self.name_btn_rect.collidepoint((lx, ly)):
+            self.typed = NAMES[self.names % len(NAMES)]
+            self.names += 1
             return
 
         if self.page_prev_rect and self.page_prev_rect.collidepoint((lx, ly)) and self.tray_page > 0:
@@ -990,15 +1246,17 @@ class View(object):
         for r, idx in self.mini_rects:
             if r.collidepoint((lx, ly)):
                 self.select_card(idx, cards)
+                self.last_play = -10 ** 6                   # a card was chosen on purpose: the next PLAY CARD is meant
                 return
 
     def wheel(self, dy, pos):
         lx, ly = self._to_logical(pos)
-        cards = self.w.card_options()
+        cards = self.cards()
+        if self.menu or not dy:
+            return
         if TRAY_RECT.collidepoint((lx, ly)) and cards:
             max_p = max(0, (len(cards) - 1) // TRAY_PAGE_SIZE)
-            self.tray_page = max(0, min(max_p, self.tray_page - (1 if dy > 0 else -1)))
-            self.sel_idx = min(len(cards) - 1, self.tray_page * TRAY_PAGE_SIZE)
+            self.tray_page = max(0, min(max_p, self.tray_page - (1 if dy > 0 else -1)))      # turns the page; chooses nothing
         else:
             self.scroll = max(0, self.scroll + (2 if dy > 0 else -2))
 
@@ -1031,13 +1289,14 @@ def main():
         pygame.display.set_icon(ico)
 
     v = View(canvas, display_surface=disp)
+    v.shelf = saves.Shelf(os.path.dirname(os.path.abspath(SAVE)))
+    v.look_for_saves()                                    # GEM-560: Continue, when a campaign is kept here
     clock = pygame.time.Clock()
-    while v.w.screen != 'over':
+    while v.running:
         for e in pygame.event.get():
-            if e.type == pygame.QUIT or (e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE and not v.pending):
-                pygame.quit()
-                return
-            if e.type == pygame.VIDEORESIZE:
+            if e.type == pygame.QUIT:
+                v.ask_to_leave()
+            elif e.type == pygame.VIDEORESIZE:
                 disp = pygame.display.set_mode((max(960, e.w), max(540, e.h)), pygame.RESIZABLE)
                 v.display_surface = disp
                 if disp.get_size() == (W, H):
