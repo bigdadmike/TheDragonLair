@@ -488,7 +488,7 @@ async function advance() {
 function answer(a, shown) {
   if (busy || !season) return;
   hidePreview(); selKey = null;
-  season.answers.push(String(a));
+  season.answers.push(...(Array.isArray(a) ? a.map(String) : [String(a)]));   // character creation hands its four answers over together
   season.lastAnswerLabel = shown != null ? shown : (a === "" ? "(Enter)" : a);
   advance();
 }
@@ -807,8 +807,13 @@ function showError(text) {
   b.onclick = () => back(); box.appendChild(b);
 }
 function back() {
-  if (busy || !season || !season.answers.length) return;
-  season.answers.pop(); season.lastAnswerLabel = "(took back the last answer)"; advance();
+  if (busy || !season) return;
+  if (window.GLCreate && window.GLCreate.back(snap)) return;                  // still inside character creation
+  if (!season.answers.length) return;
+  const made = window.GLCreate ? window.GLCreate.asked() : 0;
+  if (made && season.answers.length <= made) { season.answers = []; window.GLCreate.reset(); }   // back into creation: start it again in our order
+  else season.answers.pop();
+  season.lastAnswerLabel = "(took back the last answer)"; advance();
 }
 
 // keyboard: numbers and letters answer, Enter continues
@@ -817,6 +822,10 @@ addEventListener("keydown", (e) => {
   if (e.key === "Escape") { hidePreview(); selKey = null; return; }
   if (e.key === "Enter") { const p = document.querySelector("#preview:not(.hidden) button.primary:not(:disabled)") || document.querySelector("#ask button.primary:not(:disabled)"); if (p) { e.preventDefault(); p.click(); } return; }
   if (/^[0-9a-z]$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    if ($("ask").classList.contains("create")) {                               // creation tiles: 1, 2, 3 pick the tile you see
+      const t = document.querySelectorAll("#ask .ctile")[+e.key - 1]; if (t && !t.disabled) { e.preventDefault(); t.click(); }
+      return;
+    }
     const keys = new Set();
     if (snap.menu && snap.menu.options) for (const o of snap.menu.options) if (o.key && !o.disabled) keys.add(o.key);
     if (snap.menu && snap.menu.id === "human_pick") { for (const d of snap.menu.desk || []) if (!d.disabled && DESK_LETTER[d.key]) keys.add(DESK_LETTER[d.key]); if (snap.menu.property) keys.add("p"); }
@@ -877,6 +886,7 @@ function showTitle() {
   };
 }
 function start(argv, answers) {
+  if (window.GLCreate) window.GLCreate.reset();
   season = { argv: [...argv], answers: [...answers], lastAnswerLabel: answers.length ? "(season restored)" : null };
   for (const k of Object.keys(pieces)) { scene.remove(pieces[k].group); delete pieces[k]; }
   $("feed").innerHTML = ""; snap = null;
