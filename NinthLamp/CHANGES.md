@@ -1,5 +1,7 @@
 # The Ninth Lamp - v0.15.3 (GEM-688: cards GEM-520 and GEM-521)
 
+**0.15.3 r2 (Duet, 2026-12-22, on Doc's 09:10 ruling):** a hero whose name starts with "Auto" (Auto, Automaton) froze the game at the first save. The shared save kit now goes round that start. `savekit.py` and one new test, `tests/test_r2_auto_names.py`; nothing else in the game is changed, and every older save opens.
+
 **Date:** 2026-12-22. **Seat:** Duet (builder). **Review:** NetRunner.
 **Built on:** 0.15.2 as it stands on GitHub main (374e052), which matches `Drops/NinthLamp` 0.15.2 file for file, one comic panel aside.
 Repairs only. No new story, scene, fight or rule.

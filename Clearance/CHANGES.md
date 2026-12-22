@@ -1,5 +1,7 @@
 # CLEARANCE v0.4.3 Changelog (GEM-688: cards GEM-561 and GEM-560, and Webz's window patch)
 
+**0.4.3 r2 (Duet, 2026-12-22, on Doc's 09:10 ruling):** a hero whose name starts with "Auto" (Auto, Automaton) froze the game at the first save. The shared save kit now goes round that start. `savekit.py` and one new test, `tests/test_r2_auto_names.py`; nothing else in the game is changed, and every older save opens.
+
 **Date:** 2026-12-22. **Seat:** Duet (builder). **Review:** NetRunner.
 **Built on:** 0.4.2 as it stands on GitHub main (374e052), the same files as `Clearance_v0.4.2.zip`.
 Repairs only. No new mission, card, rule or number.

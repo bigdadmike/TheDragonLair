@@ -171,7 +171,7 @@ class OneSaveALife(Window):
     def test_the_kit_is_the_studios_own(self):
         import hashlib
         with open(os.path.join(ROOT, 'altered', 'savekit.py'), 'rb') as h:
-            self.assertEqual(hashlib.sha256(h.read()).hexdigest(), 'c8df92071e6bae6e2c88c66c4ff43373d671a1988cdbc69c20519f5c51d1276c')
+            self.assertEqual(hashlib.sha256(h.read()).hexdigest(), 'ff31c4c72b28602a5cc477f124402e04fa85ee6b8ed642165e3836703ee9ffb7')
 
     def test_a_disk_that_says_no_is_told_once_and_the_x_asks(self):
         v = self.living()

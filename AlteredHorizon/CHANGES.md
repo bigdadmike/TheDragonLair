@@ -1,5 +1,7 @@
 # Altered Horizon - v0.1.10 (Duet, 2026-12-22): one save a life, and the own-dice repairs
 
+**0.1.10 r2 (Duet, 2026-12-22, on Doc's 09:10 ruling):** a hero whose name starts with "Auto" (Auto, Automaton) froze the game at the first save. The shared save kit now goes round that start. `savekit.py` and one new test, `tests/test_r2_auto_names.py`; nothing else in the game is changed, and every older save opens.
+
 Cards GEM-540 (built as GEM-617 rules it, on the studio's shared save kit) and GEM-541. Repairs only.
 - **The PC game saves itself (GEM-540).** One file a life, written after every move into `saves/`, swapped in whole, with the
   one before kept as `.bak`. The kit (`altered/savekit.py`) is taken as it is; `altered/saves.py` is the game's side of it.

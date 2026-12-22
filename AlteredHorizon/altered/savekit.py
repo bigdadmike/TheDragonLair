@@ -79,9 +79,12 @@ class SaveKit:
 
     def new_slot(self, name):
         """A slot name no other save has: the name, tidied, and a short id. Two heroes called Anna get two files."""
+        name = _slug(name)
+        if name.startswith(AUTO):                       # "Automaton": that start is the autosaves' own, so go round it
+            name = "x-" + name
         while True:
-            slot = "%s-%s" % (_slug(name), uuid.uuid4().hex[:4])
-            if not slot.startswith(AUTO) and not os.path.exists(self.path(slot)):
+            slot = "%s-%s" % (name, uuid.uuid4().hex[:4])
+            if not os.path.exists(self.path(slot)):
                 return slot
 
     def auto_slot(self, key=""):
