@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
         return {n, active: [...document.querySelectorAll('.step-pill.active')].map(x => x.getAttribute('data-step')).join(','),
                 focus: document.activeElement.id, barOnScreen: bar.bottom > 0 && bar.top < innerHeight}; }, n));
     }
-    await p.click('text=Dark / Light'); await p.waitForTimeout(300);
+    await p.click('#ssb-dark'); await p.waitForTimeout(300);
     const dark = await p.evaluate(() => [...document.querySelectorAll('button.alt')].every(b => getComputedStyle(b).color !== 'rgb(23, 18, 13)'));
     o[w] = {steps, dark, errs};
     await p.close();

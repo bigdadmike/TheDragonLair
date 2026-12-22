@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2b1d12">
-<title>SSGMS - Simulacrum Studios Gm Suite - DM Shield</title>
+<title>DM Shield | SSGMS</title>
 <style>
 :root{--bg:#f3e9d2;--panel:#fbf4e2;--ink:#2b1d12;--mut:#7a6648;--red:#8b1d12;--gold:#b08a3e;--line:#c9b27c;--ok:#2f6a4f;--bad:#a32;--in:#fffdf6}
 body.dark{--bg:#17120d;--panel:#261e15;--ink:#f0e6cf;--mut:#b6a47e;--red:#e0705a;--gold:#c9a24c;--line:#5a4a31;--ok:#5fc08a;--bad:#ff7a6a;--in:#1a140e}
@@ -206,7 +206,7 @@ body.dark .enh-banner{background:#1a140e}
 .cep-foe{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-bottom:1px dotted var(--line);font-size:14px}
 
 </style></head>
-<body><div style="background:#2b1d12;color:#f3e9d2;padding:6px 14px;font-family:Georgia,serif;border-bottom:2px solid #b08a3e;display:flex;justify-content:space-between;align-items:center"><b>SSGMS - Simulacrum Studios Gm Suite - DM Shield</b><span style="font-size:12px;color:#e7d5a8">GM Screen &amp; Combat</span></div>
+<body><div style="background:#2b1d12;color:#f3e9d2;padding:6px 14px;font-family:Georgia,serif;border-bottom:2px solid #b08a3e;display:flex;justify-content:space-between;align-items:center"><b>SSGMS - Simulacrum Studios GM Suite - DM Shield</b><span style="font-size:12px;color:#e7d5a8">GM Screen &amp; Combat</span></div>
 <div id="top"></div><nav id="nav"></nav><main id="main"></main>
 <script>
 var KEY="ssgms-dm-shield-v1";
@@ -3375,7 +3375,7 @@ document.addEventListener("click", function(e){
     if(typeof libOpenPrintableDoc === "function" && CAMP_GEN.lastText){
       libOpenPrintableDoc(CAMP_GEN.lastTitle || "Campaign Module", CAMP_GEN.lastText);
     }else{
-      window.open("Campaign_Generator_Module.html", "_blank", "noopener");
+      window.open("SSGMS_Campaign_Forge.html", "_blank");
     }
     return;
   }
@@ -3385,7 +3385,7 @@ document.addEventListener("click", function(e){
 /* CAMP_SCROLL_PDF_JS */
 
 function campBuildScrollHtml(){
-  var title = CAMP_GEN.lastTitle || "SSGMS - Simulacrum Studios Gm Suite — Campaign Scroll";
+  var title = CAMP_GEN.lastTitle || "SSGMS - Simulacrum Studios GM Suite — Campaign Scroll";
   var parts = CAMP_GEN.lastParts || [];
   var enc = CAMP_GEN.encPreset || null;
   var savedEncs = CAMP_GEN.savedPresets || [];
@@ -3441,7 +3441,7 @@ function campBuildScrollHtml(){
   if(notesObj.secrets) extraNotes.push("<b>Secrets &amp; Wards:</b> " + esc(notesObj.secrets));
   var appNotesHtml = extraNotes.length ? ('<div class="scr-note-box">' + extraNotes.join("<br><br>") + '</div>') : "";
 
-  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSGMS - Simulacrum Studios Gm Suite - DM Shield</title><style>' +
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSGMS - Simulacrum Studios GM Suite - DM Shield</title><style>' +
     'body{margin:0;padding:24px;background:#e6d7b5;color:#2b180c;font:15px/1.55 Georgia,"Times New Roman",serif}' +
     '.scroll-sheet{max-width:860px;margin:0 auto;background:linear-gradient(180deg,#fdf6e2 0%,#f7ebd0 50%,#fbf2dc 100%);border:2px solid #8c6239;border-radius:12px;padding:32px 38px;box-shadow:0 10px 30px rgba(43,24,12,.22)}' +
     '.scroll-roller{height:14px;background:linear-gradient(90deg,#6e4726,#b08a3e,#6e4726);border-radius:8px;margin:0 -12px 20px}' +
@@ -3749,7 +3749,7 @@ function campSnap(party){var s=JSON.parse(JSON.stringify(S));delete s.lk;delete 
  return {format:"ssgms-campaign-v1",id:"a"+Date.now()+Math.floor(Math.random()*1000),name:campName(),saved:Date.now(),party:!!party,shield:s,keys:k}}
 function campFile(c){return "campaign_"+(String(c.name).replace(/[^A-Za-z0-9 _-]/g,"").trim().replace(/\s+/g,"_").slice(0,40)||"untitled")+"_"+(function(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)})(new Date(c.saved))+".json"}
 function campStore(c){var l=campList();l.unshift(c);if(campPut(l))return true;dlFile(campFile(c),JSON.stringify(c),"application/json");return false}
-function campClear(party){CAMP.KEYS.concat(party?[CAMP.PARTY]:[]).forEach(function(n){try{localStorage.removeItem(n)}catch(e){}})}
+function campClear(party){CAMP.KEYS.concat(party?[CAMP.PARTY,"ssgms-dynamic-scrolls-v1","ssgms-install-scrolls-v1"]:[]).forEach(function(n){try{localStorage.removeItem(n)}catch(e){}})}
 function campKeep(){return {dark:S.dark,pvOn:S.pvOn,lk:S.lk,campParty:S.campParty,lastBackup:S.lastBackup,lastBackupFile:S.lastBackupFile}}
 function campFresh(){var party=campWithParty(),had=!isBlank(),ok=true,nm=campName();
  if(had)ok=campStore(campSnap(party));
@@ -3786,4 +3786,5 @@ document.addEventListener("change",function(e){if(e.target.id!=="campfile")retur
  if(!c||c.format!=="ssgms-campaign-v1"||!c.shield){CAMP.msg="That file is not a campaign from the DM Shield's archive.";render();return}
  c.id="a"+Date.now()+Math.floor(Math.random()*1000);if(confirm("Load “"+c.name+"” from the file?"+(isBlank()?"":" “"+campName()+"” goes into the archive first.")))campLoad(c)};r.readAsText(f)});
 </script>
+<script src="ssgms_suite.js"></script>
 </body></html>

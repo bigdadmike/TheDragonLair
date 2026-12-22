@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1b1a17">
-<title>Sister Vespera Goldvein - Personal Character Tracker (Michael (DM))</title>
+<title>Sister Vespera Goldvein | SSGMS</title>
 <style>
 :root{--bg:#f3e9d2;--panel:#fbf4e2;--ink:#2b1d12;--mut:#7a6648;--red:#8b1d12;--gold:#b08a3e;--line:#c9b27c;--ok:#2f6a4f;--bad:#a32;}
 *{box-sizing:border-box}
@@ -238,6 +238,7 @@ body.dark .enh-banner{background:#1a140e}
 .dt-die.nat1 svg polygon,.dt-die.nat1 svg rect{stroke:#ff6b5b!important;stroke-width:3.6!important;filter:drop-shadow(0 0 10px #ff6b5b99)}
 .dt-die.nat1 b{color:#ff8a7a}
 
+body.dark button:not(.alt):not(.dmg):not(.tmp):not(.on):not(nav button):not([style*="background"]){color:#17120d}body.dark nav button{color:#f0e6cf}
 </style>
 </head>
 <body>
@@ -511,7 +512,7 @@ function pips(kind,i,max,used,cls){var h="";for(var k=0;k<max;k++)h+='<span clas
 
 function renderTop(){
  var h=S.hp;
- $("#top").innerHTML='<span class="stat" style="background:#5a1710;border:1px solid var(--gold)"><small>Suite</small><b style="font-size:13px">SSGMS - Simulacrum Studios Gm Suite</b></span>'+(ONLY?'':'<div id="who" style="display:flex;gap:4px;flex-wrap:wrap">'+IDS.map(function(id){return '<button class="'+(DATA.cur===id?"":"alt")+'" data-who="'+id+'">'+(({vaelen:"Vaelen",kaelen:"Kaelen",torin:"Torin",vespera:"Vespera"})[id]||esc(String(DATA.chars[id].name).split(" ")[0]))+'</button>'}).join('')+'</div>')+'<div class="nm">'+esc(S.name)+'<small>'+esc(S.race)+' '+esc(S.cls)+' '+esc(S.level)+'</small></div>'+
+ $("#top").innerHTML='<span class="stat" style="background:#5a1710;border:1px solid var(--gold)"><small>Suite</small><b style="font-size:13px">SSGMS - Simulacrum Studios GM Suite</b></span>'+(ONLY?'':'<div id="who" style="display:flex;gap:4px;flex-wrap:wrap">'+IDS.map(function(id){return '<button class="'+(DATA.cur===id?"":"alt")+'" data-who="'+id+'">'+(({vaelen:"Vaelen",kaelen:"Kaelen",torin:"Torin",vespera:"Vespera"})[id]||esc(String(DATA.chars[id].name).split(" ")[0]))+'</button>'}).join('')+'</div>')+'<div class="nm">'+esc(S.name)+'<small>'+esc(S.race)+' '+esc(S.cls)+' '+esc(S.level)+'</small></div>'+
  '<div class="stat"><small>HP</small><b id="hpv">'+h.cur+' / '+h.max+(h.temp?' (+'+h.temp+')':'')+'</b></div>'+
  '<div id="hpq"><input id="amt" type="number" min="0" placeholder="amt"><button class="dmg" data-a="dmg">Damage</button><button class="heal" data-a="heal">Heal</button><button class="tmp" data-a="temp">Temp</button></div>'+
  '<div class="stat"'+(fxAC()?' title="'+esc(S.ac)+' on the sheet, '+(fxAC()>0?"+":"")+fxAC()+' from effects" style="outline:2px solid #2f6a4f"':'')+'><small>AC'+(fxAC()?' (fx)':'')+'</small><b data-tab="effects" style="cursor:pointer">'+((Number(S.ac)||0)+fxAC())+'</b></div>'+
@@ -1364,7 +1365,7 @@ function exportStylizedPdfSheet(ch){
   var purseParts=["pp","gp","ep","sp","cp"].filter(function(k){return Number(coins[k])>0;}).map(function(k){return Number(coins[k])+" "+k;});
   var purseTxt=purseParts.length?purseParts.join(", "):"0 gp";
 
-  var htmlDoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSGMS - Simulacrum Studios Gm Suite - Party Tracker</title><style>'+
+  var htmlDoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSGMS - Simulacrum Studios GM Suite - Party Tracker</title><style>'+
     '@page{size:letter;margin:0.45in}'+
     '*{box-sizing:border-box}'+
     'body{margin:0;background:#efe4c8;color:#24170e;font:13.5px/1.4 Georgia,"Times New Roman",serif}'+
@@ -2945,7 +2946,7 @@ function exportPartyQuickBookPdf(targetIds){
     '</div>';
 
   var bookTitle = chList.length === 1 ? (chList[0].name + " — Character Sheet & Glossary") : "Party Quick Book & Keyword Glossary";
-  var htmlDoc = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSGMS - Simulacrum Studios Gm Suite - Party Tracker</title><style>' +
+  var htmlDoc = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSGMS - Simulacrum Studios GM Suite - Party Tracker</title><style>' +
     '@page{size:letter;margin:0.45in}' +
     '*{box-sizing:border-box}' +
     'body{margin:0;background:#efe4c8;color:#24170e;font:13.5px/1.4 Georgia,"Times New Roman",serif}' +
@@ -3523,5 +3524,6 @@ document.addEventListener("click", function(e){
 })();
 
 </script>
+<script src="ssgms_suite.js"></script>
 </body>
 </html>

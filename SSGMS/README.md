@@ -1,6 +1,10 @@
 # SSGMS: Simulacrum Studios GM Suite
 
-Open `SSGMS_Start.html`. Every tool is one offline HTML file and links from there. (As of 2026-12-07, 20:00 PT.)
+Open `SSGMS_Start.html`. Every tool is an offline HTML file. (As of 2026-12-21.)
+
+- `ssgms_suite.js` puts the same bar on every tool, opens each tool in its own browser tab (and goes back to that tab if it is already open), and keeps one dark or light setting for the whole suite. Keep it beside the tools. A tool copied out on its own still works, with its own header.
+- `ssgms_save.js` is used by the Start page: one backup file of every tool's saves, and the party and campaign as a spreadsheet (.xlsx) to edit in Google Sheets or Excel and load back. The Start page shows every change and asks before it makes them. Saves stay in the browser; nothing is sent anywhere.
+- `img/` holds the Start page's pictures of the tools.
 
 ## For the DM
 - `SSGMS_DM_Shield.html`: combat tracker, offline beasts, the Focus tray, notes, campaign tools.

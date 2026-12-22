@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SSGMS Campaign Tracker</title>
+<title>Campaign Tracker | SSGMS</title>
 <style>
 :root{--bg:#16171d;--panel:#1e2029;--ink:#e8e2d0;--dim:#9a957f;--gold:#e0b55a;--line:#3a3d4a;--good:#7fc48a;--bad:#d9796c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Georgia,'Times New Roman',serif}
@@ -20,7 +20,7 @@ table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:3px 9p
 #log p{margin:2px 0}#empty{max-width:640px}
 @media print{nav,button,header .row{display:none}body{background:#fff;color:#000}.card{background:#fff;border-color:#999}h1,h2,h3,.day{color:#000}}
 </style></head><body>
-<header><h1>SSGMS Campaign Tracker</h1><span class="dim" id="sub">Run the land the Campaign tab made: day by day, town by town.</span></header>
+<header><h1>Campaign Tracker</h1><span class="dim" id="sub">Run the land the Campaign tab made: day by day, town by town.</span></header>
 <nav id="nav"></nav><main id="main"></main>
 <input type="file" id="file" accept=".json,application/json" style="display:none">
 <script>
@@ -210,4 +210,5 @@ var h=document.querySelector('header');if(!h)return;
 if(!h.querySelector('a[href="SSGMS_Start.html"]')){var a=document.createElement('a');a.href='SSGMS_Start.html';a.textContent='Start Hub';h.appendChild(a)}
 var b=document.createElement('button');b.className='hs';b.textContent='Dark / Light';b.onclick=function(){var d=document.body.classList.toggle('dark');try{localStorage.setItem(k,d?'1':'0')}catch(e){}};h.appendChild(b)})();</script>
 
+<script src="ssgms_suite.js"></script>
 </body></html>

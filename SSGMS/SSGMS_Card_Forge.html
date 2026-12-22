@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SSGMS Card Forge</title>
+<title>Card Forge | SSGMS</title>
 <style>
 :root{--bg:#14161c;--panel:#1c1f28;--line:#2c3140;--ink:#e6e3da;--dim:#9a988f;--gold:#e0b45c}
 *{box-sizing:border-box}
@@ -79,7 +79,7 @@ footer{color:var(--dim);font-size:12px;padding:10px 22px 26px}
 </style>
 </head>
 <body>
-<header><h1>SSGMS Card Forge</h1><span>Spell cards, magic item cards and attack cards for the players' hands. Assemble a character's deck in one click.</span><a href="SSGMS_Start.html">Start Hub</a> <a href="SSGMS_Party_Tracker.html">Party Tracker</a></header>
+<header><h1>Card Forge</h1><span>Spell cards, magic item cards and attack cards for the players' hands. Assemble a character's deck in one click.</span><a href="SSGMS_Start.html">Start Hub</a> <a href="SSGMS_Party_Tracker.html">Party Tracker</a></header>
 <div class="wrap">
 <aside>
 <label>Whose deck</label>
@@ -284,5 +284,6 @@ canvas{background:var(--panel)!important}
 var h=document.querySelector('header');if(!h)return;
 if(!h.querySelector('a[href="SSGMS_Start.html"]')){var a=document.createElement('a');a.href='SSGMS_Start.html';a.textContent='Start Hub';h.appendChild(a)}
 var b=document.createElement('button');b.className='hs';b.textContent='Dark / Light';b.onclick=function(){var d=document.body.classList.toggle('dark');try{localStorage.setItem(k,d?'1':'0')}catch(e){}};h.appendChild(b)})();</script>
+<script src="ssgms_suite.js"></script>
 </body>
 </html>

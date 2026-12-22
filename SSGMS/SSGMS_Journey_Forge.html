@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SSGMS Journey Forge</title>
+<title>Journey Forge | SSGMS</title>
 <style>
 :root{--bg:#14161c;--panel:#1c1f28;--line:#2c3140;--ink:#e6e3da;--dim:#9a988f;--gold:#e0b45c;--red:#c2523c;--green:#7fae6a;--paper:#f4ecd8;--paperink:#2a2418}
 *{box-sizing:border-box}
@@ -48,7 +48,7 @@ footer{color:var(--dim);font-size:12px;padding:10px 22px 26px}
 </style>
 </head>
 <body>
-<header><h1>SSGMS Journey Forge</h1><span>The road, the weather, the wild and the people in it. Adventures that are not under the ground. Same seed, same adventure.</span><a href="SSGMS_Start.html">Start Hub</a></header>
+<header><h1>Journey Forge</h1><span>The road, the weather, the wild and the people in it. Adventures that are not under the ground. Same seed, same adventure.</span><a href="SSGMS_Start.html">Start Hub</a></header>
 <div class="wrap">
 <aside>
 <div class="tabs" id="tabs"></div>
@@ -550,7 +550,7 @@ document.getElementById('prs').addEventListener('click',function(){var c=tab==='
 document.getElementById('json').addEventListener('click',function(){if(!last){sndSay('Nothing to save yet: press Generate first.');return}var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(last.data,null,1)],{type:'application/json'}));a.download='ssgms_'+last.data.kind+'_'+(last.data.opts.seed)+'.json';a.click()});
 
 /* ============================================================ v0.8: send tonight to the table; battlemaps for a VTT */
-var SSGMSLink=(function(){var http=/^http/.test(location.protocol);function code(){try{return localStorage.getItem('ssgms_table_code')||''}catch(e){return ''}}
+var SSGMSLink=(function(){var http=location.protocol==='http:';function code(){try{return localStorage.getItem('ssgms_table_code')||''}catch(e){return ''}}
  return{http:http,put:async function(name,obj){if(!http)return false;var r=await fetch('/table/'+name,{method:'PUT',headers:{'X-Table-Code':code()},body:JSON.stringify(obj)});if(r.status===429)return false;if(r.status===403){var c=prompt('The DM code (six digits; the server window shows it):','');if(c){try{localStorage.setItem('ssgms_table_code',c.trim())}catch(e){}return this.put(name,obj)}return false}return r.ok}}})();
 function tonightData(){if(!last||last.data.kind!=='adventure')return null;var out=document.getElementById('out'),D=last.data,T={kind:'tonight',title:D.title,opts:D.opts,places:[],people:[],clock:null,rumours:D.rumours||[]};
  (D.people||[]).forEach(function(p){T.people.push({name:p.Name,trade:p.Trade,mood:p.Mood,wants:p.Wants,fears:p.Fears,knows:p.Knows,speech:p.Speech,tie:p.Tie||''})});
@@ -612,5 +612,6 @@ canvas{background:var(--panel)!important}
 var h=document.querySelector('header');if(!h)return;
 if(!h.querySelector('a[href="SSGMS_Start.html"]')){var a=document.createElement('a');a.href='SSGMS_Start.html';a.textContent='Start Hub';h.appendChild(a)}
 var b=document.createElement('button');b.className='hs';b.textContent='Dark / Light';b.onclick=function(){var d=document.body.classList.toggle('dark');try{localStorage.setItem(k,d?'1':'0')}catch(e){}};h.appendChild(b)})();</script>
+<script src="ssgms_suite.js"></script>
 </body>
 </html>

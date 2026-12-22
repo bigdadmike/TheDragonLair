@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SSGMS Map Forge</title>
+<title>Map Forge | SSGMS</title>
 <style>
 :root{--bg:#14161c;--panel:#1d2029;--ink:#e6e2d6;--dim:#9a988e;--gold:#e0b45a;--line:#343846}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Georgia,'Times New Roman',serif}
@@ -36,7 +36,7 @@ body.mod #cv,body.mod #key,body.mod #bm,body.mod #bmsave{display:none}body:not(.
 header,#side,#note{display:none}#wrap{display:block}body{background:#fff;color:#000}#key h2,#key h3{color:#000}canvas{border:0}#key .dim{color:#444}}
 @media (max-width:820px){#wrap{grid-template-columns:1fr}#side{border-right:0;border-bottom:1px solid var(--line)}}
 </style></head><body>
-<header><h1>SSGMS Map Forge</h1><span>Hex for the world and its towns. Squares for everything with a roof or a ceiling. Same seed, same map.</span></header>
+<header><h1>Map Forge</h1><span>Hex for the world and its towns. Squares for everything with a roof or a ceiling. Same seed, same map.</span></header>
 <div id="wrap"><div id="side">
 <div class="tabs" id="tabs"></div>
 <div id="opts"></div>
@@ -932,4 +932,5 @@ var h=document.querySelector('header');if(!h)return;
 if(!h.querySelector('a[href="SSGMS_Start.html"]')){var a=document.createElement('a');a.href='SSGMS_Start.html';a.textContent='Start Hub';h.appendChild(a)}
 var b=document.createElement('button');b.className='hs';b.textContent='Dark / Light';b.onclick=function(){var d=document.body.classList.toggle('dark');try{localStorage.setItem(k,d?'1':'0')}catch(e){}};h.appendChild(b)})();</script>
 
+<script src="ssgms_suite.js"></script>
 </body></html>
