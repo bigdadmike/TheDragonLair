@@ -291,7 +291,7 @@ var RAW0=null;try{var raw=localStorage.getItem(KEY);RAW0=raw;if(raw){var p=JSON.
 S.tab="combat";
 /* The two migrations below write back only when a save was read: a page that read nothing never writes defaults over a save (seen in tests: a reload straight after a save can read empty). */
 /* v2 (2026-11-26): additive only - lookups state, spell pins, a note per combatant. Nothing is removed. */
-try{if(!S.migV2){S.lk=S.lk||{ns:"legacy"};["monsters","spells","items"].forEach(function(k){S.lk[k]=S.lk[k]||{}});if(!S.lk.ns)S.lk.ns="legacy";S.pins=S.pins||[];(S.combat||[]).forEach(function(c){if(c.note==null)c.note="";c.cond=c.cond||{}});S.migV2=1;if(RAW0)localStorage.setItem(KEY,JSON.stringify(S))}}catch(e){}
+try{if(!S.migV2){S.lk=S.lk||{ns:"srd"};["monsters","spells","items"].forEach(function(k){S.lk[k]=S.lk[k]||{}});if(!S.lk.ns)S.lk.ns="srd";S.pins=S.pins||[];(S.combat||[]).forEach(function(c){if(c.note==null)c.note="";c.cond=c.cond||{}});S.migV2=1;if(RAW0)localStorage.setItem(KEY,JSON.stringify(S))}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function $(q,r){return (r||document).querySelector(q)}
 function $$(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))}
@@ -668,7 +668,7 @@ function tHooks(){
  ["Sister Vespera Goldvein (Wood Elf Battle Faith Cleric 3)",["Has a sharp 'bite'—she heckles arrogant Zhentarim thugs and punishes anyone who slips past Torin to threaten Vaelen.","Wears a Ring of Spell Storing pre-loaded with Healing Word and Shield of Faith so she never runs dry in a pinch."]]].map(function(g){return '<h3 style="margin-top:8px;color:var(--red)">'+g[0]+'</h3><ul style="margin:4px 0 0 18px">'+g[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'}).join("")+'</div>'+
  '<div class="card"><h2>Companion Stat Blocks (Pyra &amp; Ash)</h2><div class="kv"><b>Pyra (Vaelen\'s Red Pseudodragon Familiar).</b> Tiny Dragon. AC 13, HP 7 (2d4+2), Speed 15 ft., fly 60 ft. Blindsight 10 ft., Darkvision 60 ft., Passive Perception 13. <b>Magic Resistance:</b> Advantage on saves vs. spells/magic. <b>Help Action:</b> Grants Vaelen or an ally Advantage on an attack roll. <b>Sting:</b> +4 to hit, 1d4+2 piercing + DC 11 Con save or Poisoned 1 hr.</div><div class="kv"><b>Ash (Kaelen\'s Bonded Beast — land beast).</b> Medium Beast. AC 14, HP 20, Speed 40 ft., climb 40 ft. Passive Perception 14. <b>Primal Bond:</b> +2 to all checks and saves. <b>Maul:</b> +4 to hit, 1d8+2 slashing (+1d6 and DC 12 Str save or Prone if Ash moves 20 ft. straight first).</div></div>';
 }
-function tData(){return '<div class="card"><h2>Save / load</h2><p>Your screen saves automatically in this browser. For a backup, copy the text below. To restore it, paste it back and press Load.</p><textarea id="json" rows="10" style="font-family:Consolas,monospace;font-size:12px"></textarea><div class="row" style="margin-top:8px"><button data-a="export">Show backup text</button><button class="alt" data-a="loadj">Load from text</button><button class="alt" data-a="reset">Reset everything</button><button class="alt" data-a="loadleth">Load Lethchauntos</button></div><p class="mut"><small>A new campaign starts blank. Load Lethchauntos puts the Lost Library campaign (party, notes, encounters, cards) on the screen.</small></p></div><div class="card"><h2>Settings</h2><div class="row"><label class="chip'+(S.pvOn?" on":"")+'" data-a="pvtoggle">'+(S.pvOn?"Player view button: on":"Player view button: off")+'</label></div><div class="mut"><small>The Player view shows the initiative order, round and conditions without enemy HP numbers, for a second screen facing the players. It is a snapshot of this screen, not a live link.</small></div></div><div class="card"><h2>About</h2><p class="mut"><small>DM Shield v2 (2026-11-26). Monster, spell and item lookups come from The DM\'s Toolkit API (apisearch.thedmstoolkit.com), cached in this browser so they still work offline. SRD 5.2 content is &copy; Wizards of the Coast, licensed CC BY 4.0. Legacy SRD content is under the OGL 1.0a; the API\'s added data is MIT. DM Shield is unofficial fan content, not approved by Wizards of the Coast; D&amp;D is a trademark of Wizards of the Coast.</small></p></div>'}
+function tData(){return '<div class="card"><h2>Save / load</h2><p>Your screen saves automatically in this browser. For a backup, copy the text below. To restore it, paste it back and press Load.</p><textarea id="json" rows="10" style="font-family:Consolas,monospace;font-size:12px"></textarea><div class="row" style="margin-top:8px"><button data-a="export">Show backup text</button><button class="alt" data-a="loadj">Load from text</button><button class="alt" data-a="reset">Reset everything</button><button class="alt" data-a="loadleth">Load Lethchauntos</button></div><p class="mut"><small>A new campaign starts blank. Load Lethchauntos puts the Lost Library campaign (party, notes, encounters, cards) on the screen.</small></p></div><div class="card"><h2>Settings</h2><div class="row"><label class="chip'+(S.pvOn?" on":"")+'" data-a="pvtoggle">'+(S.pvOn?"Player view button: on":"Player view button: off")+'</label></div><div class="mut"><small>The Player view shows the initiative order, round and conditions without enemy HP numbers, for a second screen facing the players. It is a snapshot of this screen, not a live link.</small></div></div><div class="card"><h2>About</h2><p class="mut"><small>DM Shield v2 (2026-11-26). Monster, spell and item lookups come from The DM\'s Toolkit API (apisearch.thedmstoolkit.com), cached in this browser so they still work offline. SRD 5.1 and SRD 5.2.1 content is used under CC BY 4.0. This work includes material from the System Reference Document 5.2.1 (&quot;SRD 5.2.1&quot;) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. The API\'s added data is MIT. DM Shield is unofficial fan content, not approved by Wizards of the Coast; D&amp;D is a trademark of Wizards of the Coast.</small></p></div>'}
 
 /* ---------------- logic ---------------- */
 function addC(nm,side,ac,hp,ib,init){var c={id:"c"+(S.nid++),n:nm,side:side,ac:ac,hp:hp,max:hp,temp:0,ib:ib,init:init,cond:{}};S.combat.push(c);return c}
@@ -813,7 +813,9 @@ document.addEventListener("change",function(e){if(e.target.id!=="impfile")return
  function done(){if(++n<fs.length)return;if(ok.length)log("Imported: "+esc(ok.join(", ")));render();var m=$("#imsg");if(m)m.textContent=(ok.length?"Imported: "+ok.join(", ")+". ":"")+(bad.length?"Could not read: "+bad.join(", ")+".":"")}});
 /* ================= DM Shield v2: lookups on the DM's Toolkit API (stage 1) =================
    Data: https://apisearch.thedmstoolkit.com (unofficial fan service, reads need no key).
-   SRD 5.2 content: CC BY 4.0, Wizards of the Coast. Legacy: OGL 1.0a (SRD content) and MIT (added data).
+   SRD 5.1 and SRD 5.2.1 content: CC BY 4.0, Wizards of the Coast. The API's added data: MIT.
+   Lists and searches use the free rules only (the "2024" set, SRD 5.2). The other two names stay so that a spell pinned in an
+   older campaign keeps its name; its text and numbers are not shown.
    This tool is unofficial fan content. D&D is a trademark of Wizards of the Coast.
    Rules followed: lists are loaded once and searched here (the API has no search parameter);
    requests are queued under 60 a minute; a 429 waits for Retry-After; every answer is kept in
@@ -914,7 +916,7 @@ var NORM={monsters:normMonster,spells:normSpell,items:normItem};
    numbers and a link to D&D Beyond (design 4: "do not paste long passages from non-SRD books"). */
 /* the D&D Beyond Basic Rules are NOT open content: a "Basic Rules" record is never shown as open text (numbers and the book line only), and its source reads "Basic Rules (not open)". */
 function isOpen(o){if(o.ns==="srd")return true;var s=String(o.src||"");if(/Basic Rules/i.test(s))return false;if(/SRD|System Reference/i.test(s))return true;if(o.ns==="expanded"&&/homebrew/i.test(s))return true;return false}
-function closedNote(o){return '<div class="lkst">Not SRD content ('+esc(o.src||"unknown book")+(/Basic Rules/i.test(String(o.src||""))&&!/not open/i.test(String(o.src||""))?" (not open)":"")+'): the numbers are shown here; read the full text in the book or on <a href="https://www.dndbeyond.com/search?q='+encodeURIComponent(o.name)+'" target="_blank" rel="noopener">D&amp;D Beyond</a>.</div>'}
+function closedNote(o){return '<div class="lkst">Not SRD content ('+esc(o.src||"unknown book")+(/Basic Rules/i.test(String(o.src||""))&&!/not open/i.test(String(o.src||""))?" (not open)":"")+'): read it in the book or on <a href="https://www.dndbeyond.com/search?q='+encodeURIComponent(o.name)+'" target="_blank" rel="noopener">D&amp;D Beyond</a>.</div>'}
 
 /* ---- small Markdown for description_md; plain text otherwise ---- */
 function mdLite(t){var out=[],list=false;String(t||"").split(/\r?\n/).forEach(function(line){var l=esc(line);
@@ -926,11 +928,9 @@ function txtHtml(o){return o.md?mdLite(o.text):String(o.text||"").split(/\r?\n/)
 
 /* ---- lookup state (lists in memory; the chosen namespace, pins and filters in S) ---- */
 var LK={lists:{},status:{},detail:{},busy:{}};
-function lkNs(){S.lk=S.lk||{};return S.lk.ns&&API.ns[S.lk.ns]?S.lk.ns:"legacy"}
+function lkNs(){S.lk=S.lk||{};if(S.lk.ns!=="srd"){S.lk.ns="srd";["monsters","spells","items"].forEach(function(k){var f=S.lk[k];if(f){f.src="";if(f.sel&&f.sel.ns!=="srd")delete f.sel}})}return "srd"}
 function lkPub(){S.lk=S.lk||{};if(lkNs()!=="legacy")return "";var p=String(S.lk.tp&&S.lk.pub?S.lk.pub:"Wizards*").trim();return p||"Wizards*"}
 function lkKey(kind){return lkNs()+"/"+kind+(lkPub()?"@"+lkPub():"")}
-/* Legacy is huge (11,463 monsters, 15,749 items): it is never asked for whole. Default publisher Wizards*;
-   third-party is one toggle away and then needs a publisher name (starts-with), per Coro's track (decision 5). */
 function lkListQuery(){var q="fields=name,slug,source,book,publisher";var p=lkPub();return p?q+"&publisher="+encodeURIComponent(p).replace(/%2A/g,"*"):q}
 function lkEnsureList(kind,force){var k=lkKey(kind),ns=lkNs();if(LK.lists[k]&&!force)return Promise.resolve(LK.lists[k]);if(LK.busy[k])return LK.busy[k];
  LK.status[k]={state:"loading"};
@@ -968,15 +968,13 @@ function lkResults(kind){var e=$("#lkres");if(!e)return;var hit=lkFilter(kind),m
 function lkSources(kind){var L=LK.lists[lkKey(kind)]||[],m={};L.forEach(function(x){if(x.src)m[x.src]=(m[x.src]||0)+1});return Object.keys(m).sort()}
 function lkHead(kind,title){S.lk=S.lk||{};S.lk[kind]=S.lk[kind]||{};var f=S.lk[kind];lkEnsureList(kind);
  return '<div class="card"><h2>'+title+'</h2><div class="row"><div style="flex:1 1 100%"><input type="text" id="lkq" data-k="'+kind+'" placeholder="Type part of a name" value="'+esc(f.q||"")+'"></div>'+
-  '<div><select id="lkns" title="Which data set">'+Object.keys(API.ns).map(function(n){return '<option value="'+n+'"'+(lkNs()===n?" selected":"")+'>'+API.nsName[n]+'</option>'}).join("")+'</select></div>'+
   '<div><select id="lksrc" data-k="'+kind+'">'+lkSrcOptions(kind)+'</select></div></div>'+
-  (lkNs()==="legacy"?'<div class="row" style="margin-top:6px"><label class="chip'+(S.lk.tp?" on":"")+'" data-a="lktp">'+(S.lk.tp?"Third-party shown":"Third-party hidden")+'</label>'+(S.lk.tp?'<div style="flex:2"><input type="text" id="lkpub" placeholder="Publisher name, e.g. Kobold Press (starts with)" value="'+esc(S.lk.pub||"")+'"></div><button class="alt sm" data-a="lkpubgo">Load</button>':'<span class="mut"><small>Wizards of the Coast books only</small></span>')+'</div>':'')+
   '<div id="lkstatus">'+lkStatusHtml(kind)+'</div></div>'}
-function lkCredit(){return '<div class="mut credit"><small>Lookups: <a href="https://apisearch.thedmstoolkit.com" target="_blank" rel="noopener">The DM\'s Toolkit API</a> (unofficial). SRD 5.2 content is &copy; Wizards of the Coast, CC BY 4.0. Legacy SRD content is under the OGL 1.0a; added data MIT. DM Shield is unofficial fan content; D&amp;D is a trademark of Wizards of the Coast.</small></div>'}
+function lkCredit(){return '<div class="mut credit"><small>Lookups: <a href="https://apisearch.thedmstoolkit.com" target="_blank" rel="noopener">The DM\'s Toolkit API</a> (unofficial). SRD 5.1 and SRD 5.2.1 content is used under CC BY 4.0. This work includes material from the System Reference Document 5.2.1 (&quot;SRD 5.2.1&quot;) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Added data MIT. DM Shield is unofficial fan content; D&amp;D is a trademark of Wizards of the Coast.</small></div>'}
 
 /* ---- the three lookup tabs ---- */
 function kvRow(k,v){return v===""||v==null?"":'<div class="kv"><b>'+esc(k)+'</b> '+esc(v)+'</div>'}
-function monBlock(o){var st=o.stats||{},ab=["str","dex","con","int","wis","cha"];
+function monBlock(o){if(!isOpen(o))return '<div class="sb"><h3>'+esc(o.name)+'</h3>'+closedNote(o)+'</div>';var st=o.stats||{},ab=["str","dex","con","int","wis","cha"];
  var cap=function(s){s=String(s||"");return s.charAt(0).toUpperCase()+s.slice(1)};
  var h='<div class="sb"><h3>'+esc(o.name)+'</h3><div class="mut"><i>'+esc(cap([o.size,o.type].filter(Boolean).join(" "))+(o.align?", "+o.align:""))+'</i></div>'+
   kvRow("AC",o.acText)+kvRow("HP",o.hpText)+kvRow("Speed",o.speed)+kvRow("Initiative",o.init!=null?sg(o.init):"")+
@@ -989,12 +987,13 @@ function monBlock(o){var st=o.stats||{},ab=["str","dex","con","int","wis","cha"]
  var txt=txtHtml(o);if(txt)h+='<details'+((o.sections||[]).some(function(s){return s[1].length})?'':' open')+'><summary>Full text from the record</summary>'+txt+'</details>';
  return h+'<div class="mut"><small>'+esc(o.src||API.nsName[o.ns])+(o.from==="stale"?" - cached (API unreachable)":"")+'</small></div></div>'}
 function spellBlock(o){var pin=(S.pins||[]).some(function(p){return p.slug===o.slug&&p.ns===o.ns});
+ if(!isOpen(o))return '<div class="sb"><h3>'+esc(o.name)+'</h3>'+closedNote(o)+(pin?'<div class="row noprint"><button data-a="pin" data-id="'+esc(o.slug)+'">Unpin</button></div>':'')+'</div>';
  return '<div class="sb"><h3>'+esc(o.name)+'</h3><div class="mut"><i>'+(o.level?"Level "+o.level+" ":"Cantrip ")+esc(o.school)+(o.ritual?" (ritual)":"")+'</i></div>'+
   kvRow("Casting Time",o.cast)+kvRow("Range",o.range)+kvRow("Components",o.comp)+kvRow("Duration",(o.conc&&!/concentration/i.test(o.dur)?"Concentration, ":"")+o.dur)+kvRow("Classes",o.classes)+
   o.extra.map(function(x){return kvRow(x[0],x[1])}).join("")+(isOpen(o)?txtHtml(o):closedNote(o))+(isOpen(o)&&o.higher?'<p><b><i>Higher levels.</i></b> '+esc(o.higher)+'</p>':'')+
   '<div class="row noprint"><button data-a="pin" data-id="'+esc(o.slug)+'">'+(pin?"Unpin":"Pin for the party")+'</button><button class="alt" data-a="spddb" data-id="'+esc(o.name)+'">D&amp;D Beyond</button></div>'+
   '<div class="mut"><small>'+esc(o.src||API.nsName[o.ns])+(o.from==="stale"?" - cached (API unreachable)":"")+'</small></div></div>'}
-function itemBlock(o){return '<div class="sb"><h3>'+esc(o.name)+'</h3><div class="mut"><i>'+esc([o.type,o.rarity].filter(Boolean).join(", ")+(o.attune?" ("+o.attune+")":""))+'</i></div>'+
+function itemBlock(o){if(!isOpen(o))return '<div class="sb"><h3>'+esc(o.name)+'</h3>'+closedNote(o)+'</div>';return '<div class="sb"><h3>'+esc(o.name)+'</h3><div class="mut"><i>'+esc([o.type,o.rarity].filter(Boolean).join(", ")+(o.attune?" ("+o.attune+")":""))+'</i></div>'+
   o.extra.map(function(x){return kvRow(x[0],x[1])}).join("")+(isOpen(o)?txtHtml(o):closedNote(o))+'<div class="mut"><small>'+esc(o.src||API.nsName[o.ns])+(o.from==="stale"?" - cached (API unreachable)":"")+'</small></div></div>'}
 var LKSEL={};
 function lkDetailCard(kind){var sel=(S.lk[kind]||{}).sel;if(!sel)return '<div class="card mut" id="lkdet">Pick a name on the left to see it here.</div>';
@@ -1033,8 +1032,6 @@ function encPanel(){var L=encSaved();return '<div class="card"><h2>Saved encount
  (L.length?L.map(function(x,i){return '<div class="row" style="margin-top:4px"><div style="flex:3"><b>'+esc(x.name)+'</b> <small class="mut">'+x.list.length+' creature'+(x.list.length===1?"":"s")+'</small></div><button class="alt sm" data-a="encload" data-i="'+i+'">Add to the fight</button><button class="alt sm" data-a="encdel" data-i="'+i+'">Delete</button></div>'}).join(""):'<div class="mut"><small>Nothing saved yet.</small></div>')+'</div>'}
 function condRules(c){var on=COND.filter(function(k){return c.cond&&c.cond[k]});if(!on.length)return "";return '<div class="condtx">'+on.map(function(k){return '<div><b>'+esc(k)+':</b> '+esc(condTip(k))+'</div>'}).join("")+'</div>'}
 document.addEventListener("click",function(e){var t=e.target.closest("[data-a]");if(!t)return;var a=t.getAttribute("data-a"),id=t.getAttribute("data-id"),k=t.getAttribute("data-k");
- if(a==="lktp"){S.lk.tp=!S.lk.tp;save();render();return}
- if(a==="lkpubgo"){S.lk.pub=(($("#lkpub")||{}).value||"").trim();save();render();return}
  if(a==="undo"){if(!UNDO.length)return;REDO.push(encSnap());encRestore(UNDO.pop());log("Undo");save();render();return}
  if(a==="redo"){if(!REDO.length)return;UNDO.push(encSnap());encRestore(REDO.pop());log("Redo");save();render();return}
  if(a==="encsave"){var nm=(($("#encname")||{}).value||"").trim()||("Encounter "+(encSaved().length+1));var foes=S.combat.filter(function(c){return c.side==="foe"}).map(function(c){return {n:c.n.replace(/ \d+$/,""),side:c.side,ac:c.ac,hp:c.max,ib:c.ib,ref:c.ref||null,xp:(typeof c.xp==="number"?c.xp:null)}});if(!foes.length){alert("Add some enemies to the fight first.");return}encSaved().push({name:nm,list:foes,t:Date.now()});log("Saved encounter: "+esc(nm));save();render();return}
@@ -1059,7 +1056,7 @@ document.addEventListener("input",function(e){var t=e.target;
  if(t.getAttribute&&t.getAttribute("data-f")==="note"){var c=find(t.getAttribute("data-id"));if(c){c.note=t.value;save()}}});
 document.addEventListener("change",function(e){var t=e.target;
  if(t.id==="lksrc"){var k=t.getAttribute("data-k");S.lk[k].src=t.value;save();lkResults(k);return}
- if(t.id==="lkns"){S.lk.ns=t.value;save();render();return}});
+});
 
 /* ================= DM Shield v2, Block 4 =================
    Encounter builder: the 2024 rules' XP Budget per Character (Low / Moderate / High, levels 1-20), as in
