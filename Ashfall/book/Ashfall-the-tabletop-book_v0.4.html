@@ -1,186 +1,22 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
-<head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Ashfall: a d20 tale of the fallen world (v0.4)</title>
-  <style>
-    html {
-      color: #1a1a1a;
-      background-color: #fdfdfd;
-    }
-    body {
-      margin: 0 auto;
-      max-width: 36em;
-      padding-left: 50px;
-      padding-right: 50px;
-      padding-top: 50px;
-      padding-bottom: 50px;
-      hyphens: auto;
-      overflow-wrap: break-word;
-      text-rendering: optimizeLegibility;
-      font-kerning: normal;
-    }
-    @media (max-width: 600px) {
-      body {
-        font-size: 0.9em;
-        padding: 12px;
-      }
-      h1 {
-        font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
-    p {
-      margin: 1em 0;
-    }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
-    }
-    img {
-      max-width: 100%;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      margin-top: 1.4em;
-    }
-    h5, h6 {
-      font-size: 1em;
-      font-style: italic;
-    }
-    h6 {
-      font-weight: normal;
-    }
-    ol, ul {
-      padding-left: 1.7em;
-      margin-top: 1em;
-    }
-    li > ol, li > ul {
-      margin-top: 0;
-    }
-    blockquote {
-      margin: 1em 0 1em 1.7em;
-      padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
-      color: #606060;
-    }
-    code {
-      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
-      font-size: 85%;
-      margin: 0;
-      hyphens: manual;
-    }
-    pre {
-      margin: 1em 0;
-      overflow: auto;
-    }
-    pre code {
-      padding: 0;
-      overflow: visible;
-      overflow-wrap: normal;
-    }
-    .sourceCode {
-     background-color: transparent;
-     overflow: visible;
-    }
-    hr {
-      background-color: #1a1a1a;
-      border: none;
-      height: 1px;
-      margin: 1em 0;
-    }
-    table {
-      margin: 1em 0;
-      border-collapse: collapse;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    table caption {
-      margin-bottom: 0.75em;
-    }
-    tbody {
-      margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
-    }
-    th {
-      border-top: 1px solid #1a1a1a;
-      padding: 0.25em 0.5em 0.25em 0.5em;
-    }
-    td {
-      padding: 0.125em 0.5em 0.25em 0.5em;
-    }
-    header {
-      margin-bottom: 4em;
-      text-align: center;
-    }
-    #TOC li {
-      list-style: none;
-    }
-    #TOC ul {
-      padding-left: 1.3em;
-    }
-    #TOC > ul {
-      padding-left: 0;
-    }
-    #TOC a:not(:hover) {
-      text-decoration: none;
-    }
-    code{white-space: pre-wrap;}
-    span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
-  <style type="text/css">:root{--bg:#f8f5ef;--fg:#1d1b18;--mut:#5f5a52;--acc:#a8641c;--rule:#d9d1c2;--code:#efe9de}
-  @media (prefers-color-scheme:dark){:root{--bg:#161412;--fg:#e9e5de;--mut:#aaa397;--acc:#e3a35a;--rule:#33302b;--code:#211e1a}}
-  body{background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Iowan Old Style',serif;max-width:46rem;margin:0 auto;padding:2rem 16px}
-  h1{font-family:system-ui,sans-serif;color:var(--acc);border-bottom:2px solid var(--rule);padding-top:2rem;page-break-before:always}
-  h2,h3{font-family:system-ui,sans-serif}
-  table{border-collapse:collapse;width:100%;font:14px/1.4 system-ui,sans-serif;margin:1rem 0;display:block;overflow-x:auto}
-  th,td{border:1px solid var(--rule);padding:.35rem .5rem;vertical-align:top;text-align:left}
-  th{background:var(--code)}
-  blockquote{border-left:3px solid var(--acc);margin-left:0;padding-left:1rem;color:var(--mut)}
-  nav#TOC{font:14px system-ui,sans-serif;border:1px solid var(--rule);padding:1rem;margin-bottom:2rem}
-  @media print{body{max-width:none;font-size:11pt}}
-  </style>
-</head>
-<body>
-<header id="title-block-header">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashfall: a d20 tale of the fallen world (v0.4) | The Dragon Lair</title>
+<meta name="description" content="Ashfall: a d20 tale of the fallen world (v0.4): free to read at The Dragon Lair.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Dragon Lair">
+<meta property="og:title" content="Ashfall: a d20 tale of the fallen world (v0.4)">
+<meta property="og:description" content="Ashfall: a d20 tale of the fallen world (v0.4): free to read at The Dragon Lair.">
+<meta property="og:url" content="https://bigdadmike.github.io/TheDragonLair/Ashfall/book/Ashfall-the-tabletop-book_v0.4.html">
+<meta property="og:image" content="https://bigdadmike.github.io/TheDragonLair/img/welcome/radfall.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../art/storefront/lair_crest.png">
+<link rel="stylesheet" href="../../lair-theme.css">
+<link rel="stylesheet" href="../../lair-pages.css">
+</head><body class="has-lair-bg lair-sub">
+<nav class="lair-bar" aria-label="The Dragon Lair"><a class="home" href="../../index.html"><img src="../../art/storefront/lair_crest.png" width="44" height="44" alt="">THE DRAGON LAIR</a><a href="../../index.html#read">&larr; Back to the bookshelf</a></nav>
+<article class="page reader book" style="--c:#ffaa46">
 <h1 class="title">Ashfall: a d20 tale of the fallen world (v0.4)</h1>
-</header>
-<nav id="TOC" role="doc-toc">
+<details class="book-toc"><summary>Contents</summary><nav id="TOC" role="doc-toc" aria-label="Contents">
 <ul>
 <li><a href="#chapter-1.-welcome-and-making-a-survivor"
 id="toc-chapter-1.-welcome-and-making-a-survivor">Chapter 1. Welcome,
@@ -301,7 +137,7 @@ id="toc-a.-five-ready-survivors">A. Five ready survivors</a></li>
 <li><a href="#c.-legal" id="toc-c.-legal">C. Legal</a></li>
 </ul></li>
 </ul>
-</nav>
+</nav></details>
 <h1 id="chapter-1.-welcome-and-making-a-survivor">Chapter 1. Welcome,
 and making a survivor</h1>
 <blockquote>
@@ -341,16 +177,15 @@ costs.</p>
 two questions before the door opens</h2>
 <p>Before anyone makes a character, the GM asks the table two things, in
 the caretaker’s voice if they like. Both can change later.</p>
-<p><strong>How do you like to play?</strong> | Choice | The caretaker
-says | What changes | |—|—|—| | <strong>For the story</strong> (Easy) |
-“You want the road and the people on it. The wasteland will go a little
-easier on you. Not easy. Easier.” | every DC -2 | | <strong>In the thick
-of it</strong> (Normal) | “You want it the way it is out there. Fair
-dice, hard roads, water that runs out.” | as written | | <strong>A
-master</strong> (Master) | “You want it the way it was for the first
-ones who walked out. Nobody will carry you. Good luck. I mean that.” |
-every DC +4; foes have half again their hit points; no free mutation
-reroll |</p>
+<p><strong>How do you like to play?</strong></p>
+<table>
+<thead><tr><th>Choice</th><th>The caretaker says</th><th>What changes</th></tr></thead>
+<tbody>
+<tr><td><strong>For the story</strong> (Easy)</td><td>“You want the road and the people on it. The wasteland will go a little easier on you. Not easy. Easier.”</td><td>every DC -2</td></tr>
+<tr><td><strong>In the thick of it</strong> (Normal)</td><td>“You want it the way it is out there. Fair dice, hard roads, water that runs out.”</td><td>as written</td></tr>
+<tr><td><strong>A master</strong> (Master)</td><td>“You want it the way it was for the first ones who walked out. Nobody will carry you. Good luck. I mean that.”</td><td>every DC +4; foes have half again their hit points; no free mutation reroll</td></tr>
+</tbody>
+</table>
 <p>There is a fourth setting between Normal and Master for groups who
 want it: <strong>Hard</strong> (every DC +2, foes +25% hit points).</p>
 <p><strong>Who rolls the dice?</strong> At a table, everyone rolls their
@@ -1576,7 +1411,7 @@ to be this. You are this.”</em></td>
 <p><strong>GM’s note (v1 of this book):</strong> the gifts at 7 and the
 capstones at 10, and the exact numbers behind the gifts at 3 (how much
 harder the Reaver hits, what the Broker’s pay is), are not ruled yet.
-They are ruled and measured before this chapter is final (card AF-91).
+They are ruled and measured before this chapter is final.
 Until then, a GM can give a gift at 7 that doubles the gift at 3, and a
 capstone that a player chooses with the GM.</p>
 </blockquote>
@@ -1585,40 +1420,58 @@ capstone that a player chooses with the GM.</p>
 plain +1. There are four branches anyone may take, at three tiers: tier
 1 at any level; tier 2 from level 4 with two talents in that branch;
 tier 3 from level 8 with four.</p>
-<p><strong>Survivor</strong> | Talent | Tier | Rule | |—|—|—| | Hard to
-Kill | 1 | the first time a fight would drop you, you stay up at 1 HP |
-| Iron Gut | 1 | bad food and bad water never make you sick | |
-Rad-Sense | 1 | you feel the Glow before you step in: the GM tells you
-its number | | Second Breath | 2 | once a day, a short rest heals you
-fully | | Packhorse | 2 | carry half again as much | | Scar Tissue | 2 |
-Sickness never stacks on you | | Unkillable | 3 | a death save of 10 or
-more stands you up |</p>
-<p><strong>Scavenger</strong> | Talent | Tier | Rule | |—|—|—| | Eye for
-It | 1 | a room already searched may be searched once more, free | | Old
-World Hands | 1 | Tech checks on doors and lockers: roll twice, keep the
-better | | Light Fingers | 1 | one thing from a stall each visit:
-Stealth against the keeper | | Salvager | 2 | scrap from every fight | |
-Cache Sense | 2 | one hidden cache on every road day (Perception to find
-it) | | Bargain Bin | 2 | a trader buys from you at three quarters, not
-half | | Vault-Opener | 3 | a sealed door is a choice, never a wall: pay
-its cost and go in |</p>
-<p><strong>Brawler</strong> | Talent | Tier | Rule | |—|—|—| | Dirty
-Fighting | 1 | once a fight, a foe you hit loses its next turn | |
-Shield Wall | 1 | allies next to you have +1 AC | | Quick Draw | 1 | you
-act first in round one | | Cleave | 2 | when you drop a foe, a free
-attack on the next one in reach | | Ugly | 2 | Intimidate uses STR | |
-Bodyguard | 2 | take a hit meant for a companion next to you | | Last
-One Standing | 3 | when you are the only one of your side up, +2 to hit
-and AC |</p>
-<p><strong>Speaker of the Road</strong> (social; anyone may take it) |
-Talent | Tier | Rule | |—|—|—| | Friendly Face | 1 | a town’s people
-start one step warmer toward you | | Haggler | 1 | one more try at a
-price | | Rumourmonger | 1 | one true rumour in every town | |
-Peacemaker | 2 | anyone in the party may try to talk down a foe with a
-reason, at disadvantage | | Known on the Road | 2 | a faction’s standing
-moves one more step each time it moves | | Storyteller | 2 | camp talk
-twice a long rest | | A Name in Every Town | 3 | the board offers you
-its best job first |</p>
+<p><strong>Survivor</strong></p>
+<table>
+<thead><tr><th>Talent</th><th>Tier</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Hard to Kill</td><td>1</td><td>the first time a fight would drop you, you stay up at 1 HP</td></tr>
+<tr><td>Iron Gut</td><td>1</td><td>bad food and bad water never make you sick</td></tr>
+<tr><td>Rad-Sense</td><td>1</td><td>you feel the Glow before you step in: the GM tells you its number</td></tr>
+<tr><td>Second Breath</td><td>2</td><td>once a day, a short rest heals you fully</td></tr>
+<tr><td>Packhorse</td><td>2</td><td>carry half again as much</td></tr>
+<tr><td>Scar Tissue</td><td>2</td><td>Sickness never stacks on you</td></tr>
+<tr><td>Unkillable</td><td>3</td><td>a death save of 10 or more stands you up</td></tr>
+</tbody>
+</table>
+<p><strong>Scavenger</strong></p>
+<table>
+<thead><tr><th>Talent</th><th>Tier</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Eye for It</td><td>1</td><td>a room already searched may be searched once more, free</td></tr>
+<tr><td>Old World Hands</td><td>1</td><td>Tech checks on doors and lockers: roll twice, keep the better</td></tr>
+<tr><td>Light Fingers</td><td>1</td><td>one thing from a stall each visit: Stealth against the keeper</td></tr>
+<tr><td>Salvager</td><td>2</td><td>scrap from every fight</td></tr>
+<tr><td>Cache Sense</td><td>2</td><td>one hidden cache on every road day (Perception to find it)</td></tr>
+<tr><td>Bargain Bin</td><td>2</td><td>a trader buys from you at three quarters, not half</td></tr>
+<tr><td>Vault-Opener</td><td>3</td><td>a sealed door is a choice, never a wall: pay its cost and go in</td></tr>
+</tbody>
+</table>
+<p><strong>Brawler</strong></p>
+<table>
+<thead><tr><th>Talent</th><th>Tier</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Dirty Fighting</td><td>1</td><td>once a fight, a foe you hit loses its next turn</td></tr>
+<tr><td>Shield Wall</td><td>1</td><td>allies next to you have +1 AC</td></tr>
+<tr><td>Quick Draw</td><td>1</td><td>you act first in round one</td></tr>
+<tr><td>Cleave</td><td>2</td><td>when you drop a foe, a free attack on the next one in reach</td></tr>
+<tr><td>Ugly</td><td>2</td><td>Intimidate uses STR</td></tr>
+<tr><td>Bodyguard</td><td>2</td><td>take a hit meant for a companion next to you</td></tr>
+<tr><td>Last One Standing</td><td>3</td><td>when you are the only one of your side up, +2 to hit and AC</td></tr>
+</tbody>
+</table>
+<p><strong>Speaker of the Road</strong> (social; anyone may take it)</p>
+<table>
+<thead><tr><th>Talent</th><th>Tier</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Friendly Face</td><td>1</td><td>a town’s people start one step warmer toward you</td></tr>
+<tr><td>Haggler</td><td>1</td><td>one more try at a price</td></tr>
+<tr><td>Rumourmonger</td><td>1</td><td>one true rumour in every town</td></tr>
+<tr><td>Peacemaker</td><td>2</td><td>anyone in the party may try to talk down a foe with a reason, at disadvantage</td></tr>
+<tr><td>Known on the Road</td><td>2</td><td>a faction’s standing moves one more step each time it moves</td></tr>
+<tr><td>Storyteller</td><td>2</td><td>camp talk twice a long rest</td></tr>
+<tr><td>A Name in Every Town</td><td>3</td><td>the board offers you its best job first</td></tr>
+</tbody>
+</table>
 <p><strong>Mutation steps.</strong> From level 4, a Changed human or an
 uplifted beast may take a <strong>mutation step</strong> in place of a
 talent: one mutation gets one more use per rest, or loses its quirk.</p>
@@ -1642,12 +1495,15 @@ encounter (a glow-mite swarm, a leaking drum, a Seam), every survivor
 makes a <strong>CON save against DC 8 + 2 x the Glow</strong> (DC 10 at
 Glow 1, DC 18 at Glow 5). Fail, and you take <strong>rads equal to the
 Glow</strong>.</p>
-<p><strong>Rads</strong> add up, and they do not go away by themselves.
-| Rads | What happens | |—|—| | 10 | <strong>Sick 1:</strong> -1 on
-every d20 test until your rads come down | | 20 | <strong>Sick
-2:</strong> -2 on every d20 test | | 30 | <strong>You mutate:</strong>
-roll a new mutation (flip a coin: physical or mental), and your rads
-fall back to 15 |</p>
+<p><strong>Rads</strong> add up, and they do not go away by themselves.</p>
+<table>
+<thead><tr><th>Rads</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>10</td><td><strong>Sick 1:</strong> -1 on every d20 test until your rads come down</td></tr>
+<tr><td>20</td><td><strong>Sick 2:</strong> -2 on every d20 test</td></tr>
+<tr><td>30</td><td><strong>You mutate:</strong> roll a new mutation (flip a coin: physical or mental), and your rads fall back to 15</td></tr>
+</tbody>
+</table>
 <p><strong>Bringing rads down.</strong> A <strong>Purge tab</strong>
 takes away 10 rads; a <strong>Scrubber</strong> 25; a
 <strong>clinic</strong> takes them all, for a price in barter.</p>
@@ -3529,7 +3385,7 @@ core to aim at (chapter 6).</p>
 points; on Master, half again.</p>
 <blockquote>
 <p>The bands are by XP; how many make a fair fight was measured with the
-ready survivors (card AF-92).</p>
+ready survivors.</p>
 </blockquote>
 <p>Every creature in the game, by how much it is worth. <strong>A fair
 fight</strong> (someone down in a third of fights or fewer, measured
@@ -7292,8 +7148,7 @@ Warden faces 2 x <strong>Rust-hound whelp</strong> (HP 8, AC 12, +3,
 1d6, XP 35)). The party strikes first. Win:
 <strong>after-hounds</strong>. Lose: the clinic (chapter 6). Flee:
 <strong>glowpatch</strong>. <em>Battle map:</em> ruins, with cover to
-take (chapter 6); the foes start at the party’s side, surprised; a map
-is card AF-93.</li>
+take (chapter 6); the foes start at the party’s side, surprised.</li>
 <li>(with Fear pulse or Sleep whisper or Mirage mind or Echo voice or
 Ink gland) <em>“Show them what you are.”</em> Go to
 <strong>hounds-fear</strong>.</li>
@@ -7318,7 +7173,7 @@ Warden faces 2 x <strong>Rust-hound whelp</strong> (HP 8, AC 12, +3,
 1d6, XP 35)). Win: <strong>after-hounds</strong>. Lose: the clinic
 (chapter 6). Flee: <strong>glowpatch</strong>. <em>Battle map:</em>
 ruins, with cover to take (chapter 6); the foes start 30 feet off,
-between the party and the way on; a map is card AF-93.</li>
+between the party and the way on.</li>
 <li>(with Jerky) <em>“Crouch, go quiet, and hold out the jerky.”</em>
 <strong>Persuade DC 12</strong>: pass, <strong>hounds-jerky</strong>;
 miss, <strong>hounds-jerky-fail</strong>. (spend Jerky)</li>
@@ -7420,7 +7275,7 @@ whelp</strong> (HP 8, AC 12, +3, 1d6, XP 35)). Win:
 <strong>after-hounds</strong>. Lose: the clinic (chapter 6). Flee:
 <strong>glowpatch</strong>. <em>Battle map:</em> ruins, with cover to
 take (chapter 6); the foes start 30 feet off, between the party and the
-way on; a map is card AF-93.</li>
+way on.</li>
 </ul>
 <h4 id="hounds-fire2">hounds-fire2</h4>
 <blockquote>
@@ -7445,7 +7300,7 @@ you.</p>
 whelp</strong> (HP 8, AC 12, +3, 1d6, XP 35)). Win:
 <strong>after-hounds</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> ruins, with cover to take (chapter 6); the foes start 30 feet
-off, between the party and the way on; a map is card AF-93.</li>
+off, between the party and the way on.</li>
 </ul>
 <h4 id="bridge">bridge</h4>
 <blockquote>
@@ -7534,7 +7389,7 @@ thug</strong> (HP 16, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>bridge-won</strong>. Lose: <strong>bridge-lost</strong>. Flee:
 <strong>bridge</strong>. <em>Battle map:</em> ruins, with cover to take
 (chapter 6); the foes start 30 feet off, between the party and the way
-on; a map is card AF-93.</li>
+on.</li>
 <li>(with Water) <em>“All right. Half the water.” Pay the toll after
 all.</em> Go to <strong>bridge-paid</strong>.</li>
 </ul>
@@ -7711,7 +7566,7 @@ here is narrow, and there is no way round. You must go through them.</p>
 swarm</strong> (HP 8, AC 11, +3, 1d4+1, Glow 1, XP 25). Win:
 <strong>hills-4</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> glass hills, with cover to take (chapter 6); the foes start 30
-feet off, between the party and the way on; a map is card AF-93.</li>
+feet off, between the party and the way on.</li>
 <li>(Warden only) <em>“I set my feet, raise my guard, and walk the swarm
 back, step by step.”</em> Go to <strong>hills-4</strong>. (25 XP)</li>
 </ul>
@@ -7793,7 +7648,7 @@ car stands open.</p>
 drone</strong> (HP 18, AC 15, +5, 2d6, XP 200). Win:
 <strong>rail-4</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> rail line, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 <li><em>“Pat your pockets, find an old scrap of paper, and hand it over
 like a ticket.”</em> <strong>Persuade DC 13</strong>: pass,
 <strong>rail-3-ticket</strong>; miss, <strong>rail-3-no</strong>.</li>
@@ -7872,7 +7727,7 @@ raft.</p>
 <strong>Reedsnapper</strong> (HP 18, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>river-4</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> river bank, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 <li><em>“I calm them, as a beast-keeper would.”</em> <strong>Beastcraft
 DC 14</strong>: pass, <strong>river-4</strong>; miss,
 <strong>river-4</strong>.</li>
@@ -8081,8 +7936,7 @@ take no for an answer.</p>
 thug</strong> (HP 16, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>emb2-gate</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> farmyard and ridge, with cover to take (chapter 6); the foes
-start 30 feet off, between the party and the way on; a map is card
-AF-93.</li>
+start 30 feet off, between the party and the way on.</li>
 <li>(Speaker only) <em>“I talk them down. A toll for a toll, and I know
 whose name to drop.”</em> Go to <strong>emb2-gate</strong>. (50 XP;
 free-traders-league +1)</li>
@@ -8127,8 +7981,7 @@ vine. It is a very confident one.</p>
 <strong>Bloomvine</strong> (HP 20, AC 10, +4, 1d6+2, XP 100). Win:
 <strong>emb2-hall</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> farmyard and ridge, with cover to take (chapter 6); the foes
-start 30 feet off, between the party and the way on; a map is card
-AF-93.</li>
+start 30 feet off, between the party and the way on.</li>
 <li><em>“I back away from the well, and go to the door.”</em> Go to
 <strong>emb2-hall</strong>.</li>
 </ul>
@@ -8247,8 +8100,7 @@ still.</p>
 thug</strong> (HP 16, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>emb2-scoutfound</strong>. Lose: the clinic (chapter 6).
 <em>Battle map:</em> farmyard and ridge, with cover to take (chapter 6);
-the foes start 30 feet off, between the party and the way on; a map is
-card AF-93.</li>
+the foes start 30 feet off, between the party and the way on.</li>
 <li>(Speaker only) <em>“I stand in the stairs and talk the dicing guards
 out of their post.”</em> Go to <strong>emb2-scoutfound</strong>. (50
 XP)</li>
@@ -8352,8 +8204,7 @@ raises a long whip and cracks it in the air. “Whoever you are,” he says,
 boss</strong> (HP 32, AC 14, +5, 1d10+3, XP 300). Win:
 <strong>emb2-aftermath</strong>. Lose: the clinic (chapter 6).
 <em>Battle map:</em> farmyard and ridge, with cover to take (chapter 6);
-the foes start 30 feet off, between the party and the way on; a map is
-card AF-93.</li>
+the foes start 30 feet off, between the party and the way on.</li>
 <li>(Speaker only) <em>“I hold up the tape, and name every deed on
 it.”</em> Go to <strong>emb2-aftermath</strong>. (100 XP;
 free-traders-league +1)</li>
@@ -8521,8 +8372,7 @@ head. This is the village’s last kind of horror.</p>
 <strong>Cinderhound</strong> (HP 9, AC 11, +3, 1d6, XP 50). Win:
 <strong>emb3-orrin</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> village and woods, with cover to take (chapter 6); the foes
-start 30 feet off, between the party and the way on; a map is card
-AF-93.</li>
+start 30 feet off, between the party and the way on.</li>
 <li>(Uplifted beast only) <em>“I bare my teeth, and speak to them in
 dog.”</em> <strong>Beastcraft DC 12</strong>: pass,
 <strong>emb3-orrin</strong>; miss, <strong>emb3-dogs2</strong>.</li>
@@ -8538,8 +8388,7 @@ Only the leader is left, ribs and fury.</p>
 <strong>Cinderhound</strong> (HP 9, AC 11, +3, 1d6, XP 50). Win:
 <strong>emb3-orrin</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> village and woods, with cover to take (chapter 6); the foes
-start 30 feet off, between the party and the way on; a map is card
-AF-93.</li>
+start 30 feet off, between the party and the way on.</li>
 </ul>
 <h4 id="emb3-children">emb3-children</h4>
 <blockquote>
@@ -8664,8 +8513,7 @@ worse. Behind him a barn burns slowly, as if it had all day.</p>
 <strong>Paleguard</strong> (HP 18, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>emb3-thornby</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> village and woods, with cover to take (chapter 6); the foes
-start 30 feet off, between the party and the way on; a map is card
-AF-93.</li>
+start 30 feet off, between the party and the way on.</li>
 <li>(Speaker only) <em>“I stall them. ‘Seed-business? I’m the
 auditor.’”</em> <strong>Persuade DC 14</strong>: pass,
 <strong>emb3-thornby</strong>; miss, <strong>emb3-guard2</strong>.</li>
@@ -8685,8 +8533,7 @@ like a lantern.</p>
 <strong>Paleguard</strong> (HP 18, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>emb3-thornby</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> village and woods, with cover to take (chapter 6); the foes
-start 30 feet off, between the party and the way on; a map is card
-AF-93.</li>
+start 30 feet off, between the party and the way on.</li>
 </ul>
 <h4 id="emb3-thornby">emb3-thornby</h4>
 <blockquote>
@@ -8846,8 +8693,7 @@ the cookpot.</p>
 drone</strong> (HP 18, AC 15, +5, 2d6, XP 200). Win:
 <strong>emb3-rest</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> village and woods, with cover to take (chapter 6); the foes
-start 30 feet off, between the party and the way on; a map is card
-AF-93.</li>
+start 30 feet off, between the party and the way on.</li>
 <li>(Tinker only) <em>“I slip behind it, and pop its power cell.”</em>
 <strong>Tech DC 14</strong>: pass, <strong>emb3-rest</strong>; miss,
 <strong>emb3-night2</strong>.</li>
@@ -8866,8 +8712,7 @@ duck inside their tents. It is all up to you.</p>
 1 x <strong>Rusted sentry drone</strong> (HP 18, AC 15, +5, 2d6, XP
 200). Win: <strong>emb3-rest</strong>. Lose: the clinic (chapter 6).
 <em>Battle map:</em> village and woods, with cover to take (chapter 6);
-the foes start 30 feet off, between the party and the way on; a map is
-card AF-93.</li>
+the foes start 30 feet off, between the party and the way on.</li>
 </ul>
 <h4 id="emb3-rest">emb3-rest</h4>
 <blockquote>
@@ -8915,7 +8760,7 @@ great sadness, and its arm-gun swings up.</p>
 <strong>Rusted sentry drone</strong> (HP 18, AC 15, +5, 2d6, XP 200).
 Win: <strong>rail-4</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> rail line, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 </ul>
 <h2 id="part-4.-the-spire-act-2">Part 4. The Spire (act 2)</h2>
 <blockquote>
@@ -9109,7 +8954,7 @@ way a cat looks at a bird.</p>
 scuttler</strong> (HP 13, AC 13, +4, 1d8+1, XP 75). Win:
 <strong>spr2-street</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> ruined plain, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 <li><em>“I back away slowly and ease the door shut.”</em>
 <strong>Stealth DC 12</strong>: pass, <strong>spr2-street</strong>;
 miss, <strong>spr2-street</strong>.</li>
@@ -9289,7 +9134,7 @@ going to get good,” he says.</p>
 <strong>Palewarden</strong> (HP 18, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>spr2-tent</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> ruined plain, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 <li><em>“I give ground and run for the ridge.”</em> <strong>Athletics DC
 14</strong>: pass, <strong>spr2-calm</strong>; miss,
 <strong>spr2-tent</strong>.</li>
@@ -9367,7 +9212,7 @@ at her feet. When she sees you, she does not beg. She only says,
 <strong>Ash-wolf</strong> (HP 13, AC 13, +4, 2d4+2, XP 100). Win:
 <strong>scout-talk</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> ruined plain, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 <li>(Uplifted beast only) <em>“I step forward and speak to the wolves in
 their own old tongue.”</em> Go to <strong>scout-talk</strong>. (50
 XP)</li>
@@ -9438,7 +9283,7 @@ them. You could also teach them a lesson.</p>
 thug</strong> (HP 16, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>spr4-start</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> ruined plain, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 <li><em>“I circle wide, and slip past them.”</em> <strong>Stealth DC
 13</strong>: pass, <strong>spr4-start</strong>; miss,
 <strong>spr4-start</strong>.</li>
@@ -9519,7 +9364,7 @@ glints in the nest.</p>
 scuttler</strong> (HP 13, AC 13, +4, 1d8+1, XP 75). Win:
 <strong>spr4-dunmere</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> ruined plain, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 <li>(Uplifted beast only) <em>“I chitter and growl in an old tongue.
 They back away.”</em> Go to <strong>spr4-dunmere</strong>. (50 XP; gain
 Jerky)</li>
@@ -9571,7 +9416,7 @@ district is closed.” It is, to be fair, quite dead.</p>
 drone</strong> (HP 18, AC 15, +5, 2d6, XP 200). Win:
 <strong>spr4-dunmere</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> ruined plain, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 <li>(Woken machine only) <em>“I speak its old code: Shift is over. Stand
 down.”</em> Go to <strong>spr4-dunmere</strong>. (50 XP; gain Scrap
 x2)</li>
@@ -9608,7 +9453,7 @@ dead, shifts her head toward you.</p>
 <strong>Gridhound</strong> (HP 18, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>spr4-grid-pylons</strong>. Lose: the clinic (chapter 6).
 <em>Battle map:</em> ruined plain, open ground; the foes start 30 feet
-off, between the party and the way on; a map is card AF-93.</li>
+off, between the party and the way on.</li>
 <li><em>“I sneak between the pylons, away from her eye.”</em>
 <strong>Stealth DC 13</strong>: pass, <strong>spr4-grid-pylons</strong>;
 miss, <strong>spr4-grid-pylons</strong>.</li>
@@ -9805,7 +9650,7 @@ quick, before they wake the camp!”</p>
 <strong>Palewarden</strong> (HP 18, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>spr4-lines-pass</strong>. Lose: the clinic (chapter 6).
 <em>Battle map:</em> ruined plain, open ground; the foes start 30 feet
-off, between the party and the way on; a map is card AF-93.</li>
+off, between the party and the way on.</li>
 <li><em>“I drop a smoke bomb of ash, and bolt for the gap.”</em>
 <strong>Athletics DC 14</strong>: pass,
 <strong>spr4-lines-pass</strong>; miss,
@@ -9887,7 +9732,7 @@ like lamps.</p>
 thug</strong> (HP 16, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>spr4-raid-after</strong>. Lose: the clinic (chapter 6).
 <em>Battle map:</em> ruined plain, open ground; the foes start 30 feet
-off, between the party and the way on; a map is card AF-93.</li>
+off, between the party and the way on.</li>
 <li>(Speaker only) <em>“I stand in the lane and call out the
 lieutenant’s name, loud.”</em> <strong>Intimidate DC 14</strong>: pass,
 <strong>spr4-raid-after</strong>; miss,
@@ -9924,7 +9769,7 @@ is the oldest, and the cleanest. A captain.</p>
 <strong>Toll boss</strong> (HP 32, AC 14, +5, 1d10+3, XP 300). Win:
 <strong>spr4-raid-after</strong>. Lose: the clinic (chapter 6).
 <em>Battle map:</em> ruined plain, open ground; the foes start 30 feet
-off, between the party and the way on; a map is card AF-93.</li>
+off, between the party and the way on.</li>
 </ul>
 <h4 id="spr4-dawn">spr4-dawn</h4>
 <blockquote>
@@ -10037,7 +9882,7 @@ It does not like visitors. It lunges, and the cage sways.</p>
 wisp</strong> (HP 18, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>lift-4</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> the Spire’s lift, open ground; the foes start 30 feet off,
-between the party and the way on; a map is card AF-93.</li>
+between the party and the way on.</li>
 <li>(Tinker only) <em>“I cut the power to the shaft, and starve it of
 light.”</em> Go to <strong>lift-4</strong>. (50 XP)</li>
 </ul>
@@ -10082,7 +9927,7 @@ them.</p>
 <strong>Reedsnapper</strong> (HP 18, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>tunnel-3</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> tunnels under the Spire, open ground; the foes start 30 feet
-off, between the party and the way on; a map is card AF-93.</li>
+off, between the party and the way on.</li>
 <li><em>“I calm them, as a beast-keeper would.”</em> <strong>Beastcraft
 DC 14</strong>: pass, <strong>tunnel-3</strong>; miss,
 <strong>tunnel-3</strong>.</li>
@@ -10120,7 +9965,7 @@ miss, <strong>inside-hall</strong>.</li>
 scuttler</strong> (HP 13, AC 13, +4, 1d8+1, XP 75). Win:
 <strong>inside-hall</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> tunnels under the Spire, open ground; the foes start 30 feet
-off, between the party and the way on; a map is card AF-93.</li>
+off, between the party and the way on.</li>
 </ul>
 <h4 id="inside-riders">inside-riders</h4>
 <blockquote>
@@ -10135,7 +9980,7 @@ are in the way.” Her riders shift.</p>
 <strong>Toll gang thug</strong> (HP 16, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>vault-lock</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> the seed vault, open ground; the foes start 30 feet off,
-between the party and the way on; a map is card AF-93.</li>
+between the party and the way on.</li>
 <li><em>“I say nothing, and slip past her guards.”</em> <strong>Stealth
 DC 14</strong>: pass, <strong>vault-lock</strong>; miss, the clinic
 (chapter 6).</li>
@@ -10172,7 +10017,7 @@ arm, and the arm is a gun.</p>
 warden</strong> (HP 52, AC 15, +6, 2d6+4, XP 700). Win:
 <strong>vault-choice</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> ruined plain, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 <li>(Speaker only) <em>“I answer it in the old formal speech, and plead
 our case.”</em> <strong>Persuade DC 16</strong>: pass,
 <strong>vault-choice</strong>; miss, the clinic (chapter 6).</li>
@@ -10259,7 +10104,7 @@ still polite. “Theft is discouraged,” it says.</p>
 warden</strong> (HP 52, AC 15, +6, 2d6+4, XP 700). Win:
 <strong>spr3-seeds-2</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> ruined plain, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 <li>(Speaker only) <em>“I say the seeds are a gift to the world, and the
 Spire’s own makers would approve.”</em> <strong>Persuade DC 14</strong>:
 pass, <strong>spr3-seeds-2</strong>; miss,
@@ -10285,7 +10130,7 @@ guardian to stand down.”</em> <strong>Persuade DC 14</strong>: pass,
 warden</strong> (HP 52, AC 15, +6, 2d6+4, XP 700). Win:
 <strong>spr3-woken-2</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> ruined plain, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 </ul>
 <h4 id="spr3-deal-1">spr3-deal-1</h4>
 <blockquote>
@@ -10301,7 +10146,7 @@ problem.</p>
 warden</strong> (HP 52, AC 15, +6, 2d6+4, XP 700). Win:
 <strong>spr3-deal-2</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> ruined plain, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 <li>(Speaker only) <em>“I speak to the guardian in the old formal way,
 and vouch for the riders.”</em> <strong>Persuade DC 15</strong>: pass,
 <strong>spr3-deal-2</strong>; miss, <strong>spr3-deal-2</strong>.</li>
@@ -10357,7 +10202,7 @@ and tries to shut a wall on you.</p>
 warden</strong> (HP 52, AC 15, +6, 2d6+4, XP 700). Win:
 <strong>spr3-statues</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> ruined plain, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 <li>(Rover only) <em>“I take the high gallery, and drop in behind
 it.”</em> Go to <strong>spr3-gallery</strong>.</li>
 <li><em>“I dash between the falling arches.”</em> <strong>Athletics DC
@@ -10424,7 +10269,7 @@ rattles.</p>
 wisp</strong> (HP 18, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>spr3-bridge</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> ruined plain, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 <li>(Tinker only) <em>“I pull the panel, and feed it a clean line of
 current.”</em> Go to <strong>spr3-bridge</strong>. (50 XP)</li>
 <li>(Psion only) <em>“I hum to it, a soft, steady note, until it drifts
@@ -10717,7 +10562,7 @@ cargo!” she bellows. “I will not lose a day’s food to dogs!”</p>
 <strong>Dustjackal</strong> (HP 9, AC 11, +3, 1d6, XP 50). Win:
 <strong>spr0-after-jackals</strong>. Lose: the clinic (chapter 6).
 <em>Battle map:</em> ruined plain, open ground; the foes start 30 feet
-off, between the party and the way on; a map is card AF-93.</li>
+off, between the party and the way on.</li>
 <li>(Speaker only) <em>“I bark a command so sharp the jackals
 freeze.”</em> <strong>Intimidate DC 12</strong>: pass,
 <strong>spr0-after-jackals</strong>; miss,
@@ -10898,8 +10743,7 @@ DC 14</strong>: pass, <strong>spr0-mutiny-won</strong>; miss,
 <strong>FIGHT</strong>: 2 x <strong>Toll gang thug</strong> (HP 16, AC
 13, +4, 1d8+2, XP 100). Win: <strong>spr0-mutiny-end</strong>. Lose: the
 clinic (chapter 6). <em>Battle map:</em> ruined plain, open ground; the
-foes start 30 feet off, between the party and the way on; a map is card
-AF-93.</li>
+foes start 30 feet off, between the party and the way on.</li>
 </ul>
 <h4 id="spr0-mutiny-fight">spr0-mutiny-fight</h4>
 <blockquote>
@@ -10914,7 +10758,7 @@ throw.</p>
 <strong>Toll gang thug</strong> (HP 16, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>spr0-mutiny-end</strong>. Lose: the clinic (chapter 6).
 <em>Battle map:</em> ruined plain, open ground; the foes start 30 feet
-off, between the party and the way on; a map is card AF-93.</li>
+off, between the party and the way on.</li>
 </ul>
 <h4 id="spr0-mutiny-won">spr0-mutiny-won</h4>
 <blockquote>
@@ -10984,7 +10828,7 @@ horse straight at the lead wagon.</p>
 <strong>Emberblade</strong> (HP 18, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>spr0-river</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> ruined plain, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 </ul>
 <h4 id="spr0-river-glow-1">spr0-river (Glow 1)</h4>
 <blockquote>
@@ -11034,7 +10878,7 @@ wagon thumps onto the stones.</p>
 <strong>FIGHT</strong>: 2 x <strong>Floodrat</strong> (HP 9, AC 11, +3,
 1d6, XP 50). Win: <strong>spr0-cross</strong>. Lose: the clinic (chapter
 6). <em>Battle map:</em> ruined plain, open ground; the foes start 30
-feet off, between the party and the way on; a map is card AF-93.</li>
+feet off, between the party and the way on.</li>
 </ul>
 <h4 id="spr0-cross">spr0-cross</h4>
 <blockquote>
@@ -11061,7 +10905,7 @@ open.</p>
 <strong>Reedsnapper</strong> (HP 18, AC 13, +4, 1d8+2, XP 100). Win:
 <strong>spr0-camp2</strong>. Lose: the clinic (chapter 6). <em>Battle
 map:</em> ruined plain, open ground; the foes start 30 feet off, between
-the party and the way on; a map is card AF-93.</li>
+the party and the way on.</li>
 <li>(Uplifted beast only) <em>“I whisper to the snapper in its own slow
 tongue. It sinks away.”</em> Go to <strong>spr0-camp2</strong>. (50
 XP)</li>
@@ -11433,5 +11277,10 @@ places, creatures and words) are original work of Simulacrum Studios.
 Ashfall takes only genre ideas, which nobody owns, and expresses them in
 its own words, names and rules. It uses no text, table, stat block, name
 or setting detail from any other publisher’s game.</p>
-</body>
-</html>
+</article>
+<footer class="banner-foot">
+  <div class="bf-links"><a href="../../index.html#legal">Legal and privacy</a> &middot; <a href="mailto:mtkinsac@gmail.com?subject=Dragon%20Lair%20feedback">Feedback: mtkinsac@gmail.com</a> &middot; <a href="https://www.youtube.com/@SimulacrumStudios-MTK" target="_blank" rel="noopener">YouTube</a> &middot; <a href="https://github.com/bigdadmike/TheDragonLair">GitHub</a></div>
+  <div class="bf-copy">&copy; 2026 Michael Knight / Simulacrum Studios &middot; Free for personal, non-commercial use &middot; Made by a person with a team of AIs (Claude, Gemini, NotebookLM)</div>
+</footer>
+<script src="../../lair-theme.js"></script>
+</body></html>
