@@ -1,4 +1,4 @@
-// SS-42 check (NetRunner 12-08): a NEW DM Shield starts blank; "Load Lethchauntos" puts the sample back; a saved screen loads as before;
+// Check 42: a NEW DM Shield starts blank; "Load Lethchauntos" puts the sample back; a saved screen loads as before;
 // scene card 3 says whose ward-stone. Run beside a copy of SSGMS_DM_Shield.html named shield.html: node test_ss42_blank_and_load.js
 // Needs Node and Playwright with Chromium. Every tab is opened and every button on the Data and Notes tabs that is safe is pressed.
 const { chromium } = require('playwright');

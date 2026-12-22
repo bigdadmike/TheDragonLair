@@ -1,4 +1,4 @@
-// SS-03 check (Shakespeare 2026-12-08): the Campaign Tracker's week moves the market (caravans, lean, the notable shelf) and the
+// Check 03: the Campaign Tracker's week moves the market (caravans, lean, the notable shelf) and the
 // spell shops (scrolls sell and arrive, auctions over 8, never under 3), and the Today page shows them.
 // Run beside copies of SSGMS_Map_Forge.html and SSGMS_Campaign_Tracker.html: node test_ss03_tracker_market.js
 const { chromium } = require('playwright');

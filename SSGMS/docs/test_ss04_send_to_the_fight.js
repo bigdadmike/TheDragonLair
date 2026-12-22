@@ -1,5 +1,5 @@
-// SS-04 check (Shakespeare 2026-12-08): the Journey Forge's "Send" keeps tonight's adventure; the DM Shield's Combat tab
-// shows its places with a fight, and "Send to the fight" puts that place's foes in the combat list; Undo takes them back (SS-53).
+// Check 04: the Journey Forge's "Send" keeps tonight's adventure; the DM Shield's Combat tab
+// shows its places with a fight, and "Send to the fight" puts that place's foes in the combat list; Undo takes them back.
 // Run beside copies named journey.html and shield.html: node test_ss04_send_to_the_fight.js
 const { chromium } = require('playwright');
 (async () => {
@@ -17,7 +17,7 @@ const { chromium } = require('playwright');
   o.buttons = await s.$$eval('[data-a="tn-send"]', bs => bs.length);
   if (o.buttons) { await s.click('[data-a="tn-send"]'); await s.waitForTimeout(300);
     o.combat = await s.evaluate(() => S.combat.map(c => c.n + ' AC' + c.ac + ' HP' + c.hp + ' i' + c.init)); }
-  // SS-53: Undo takes the sent fight back
+  // Undo takes the sent fight back
   if (o.buttons) { await s.click('[data-a="undo"]'); await s.waitForTimeout(300); o.afterUndo = await s.evaluate(() => S.combat.length); }
   await s.screenshot({ path: 'tonight.png' });
   o.pass = o.sent && o.card && o.buttons === o.fights && (o.combat || []).length > 0 && o.afterUndo === 0 && errs.length === 0;

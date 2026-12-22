@@ -253,7 +253,7 @@ var SKILLS=[["Acrobatics","dex"],["Animal Handling","wis"],["Arcana","int"],["At
 var CONDS=["Blinded","Charmed","Deafened","Frightened","Grappled","Incapacitated","Invisible","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious","Concentrating"];
 var TABS=[["sheet","Sheet"],["build","Build & Math"],["combat","Combat & Resources"],["effects","Effects"],["player","Player Screen"],["spells","Spells & Gear"],["lookup","Look Up Anything"],["cards","Cards"],["mount","Mount"],["ref","Reference"],["bio","Bio & Story"],["summary","Summary"],["notes","Notes"],["dice","Dice"],["roster","Party management"],["data","Save / Load"]];
 
-/* ---------------- Effects tab (Doc 2026-11-26) ---------------- */
+/* ---------------- Effects tab ---------------- */
 // [key, name, group, short rules text (2024, paraphrased), {ac, sp (speed), conc, dur ("fight"|"long"), die}]
 var FXDEF=[
  ["bardic","Bardic Inspiration","Help & luck","Add the die to one failed d20 test within an hour, then it is gone.",{dur:"long",die:["d6","d8","d10","d12"]}],
@@ -360,7 +360,7 @@ var IMG={};
 function portrait(w,kind){var o=IMG[DATA.cur];if(o&&o[kind||"p"])return '<img src="'+o[kind||"p"]+'" style="max-width:'+w+'px;border-radius:10px;border:2px solid var(--gold);flex:0 0 '+w+'px" alt="portrait">';var n=String((S&&S.name)||"?").split(/\s+/).map(function(x){return x.charAt(0)}).join("").slice(0,2).toUpperCase();return '<div style="width:'+Math.min(w,120)+'px;height:'+Math.min(w,120)+'px;border-radius:10px;border:2px solid var(--gold);flex:0 0 '+Math.min(w,120)+'px;display:flex;align-items:center;justify-content:center;font:700 40px Georgia,serif;background:var(--in)">'+esc(n)+'</div>'}
 function mountDef(n){return {name:n,hp:{cur:19,max:19},ac:11,speed:60,mounted:false,notes:""}}
 function baseDef(){return {
-  name:"",race:"Dwarf",cls:"",sub:"",level:3,bg:"",align:"Lawful Good",xp:0,player:"Michael",
+  name:"",race:"Dwarf",cls:"",sub:"",level:3,bg:"",align:"Lawful Good",xp:0,player:"",
   abil:{str:10,dex:10,con:10,int:10,wis:10,cha:10},saveProf:{},skillProf:{},
   ac:10,speed:30,initBonus:0,
   hp:{cur:10,max:10,temp:0},hd:{max:3,used:0,die:8},ds:{s:0,f:0},insp:false,exh:0,cond:{},
@@ -391,7 +391,7 @@ function defaults(id){
  }
  if(id==="kaelen"){
   return Object.assign(b,{
-   name:"Kaelen Thornmantle",race:"Wood Elf",cls:"Ranger",sub:"Beast Bond",level:3,bg:"Guide",align:"Neutral Good",player:"Michael (DM)",hpPer:0,noMount:true,
+   name:"Kaelen Thornmantle",race:"Wood Elf",cls:"Ranger",sub:"Beast Bond",level:3,bg:"Guide",align:"Neutral Good",player:"DM",hpPer:0,noMount:true,
    base:{str:12,dex:15,con:12,int:10,wis:14,cha:10},bonus:{str:0,dex:2,con:0,int:0,wis:1,cha:0},
    mathNotes:"27-point buy: Str 12 (4) + Dex 15 (9) + Con 12 (4) + Int 10 (2) + Wis 14 (7) + Cha 10 (2) = 28 -> Str 11 (3) + Dex 15 (9) + Con 12 (4) + Int 10 (2) + Wis 14 (7) + Cha 10 (2) = 27. Background Guide: +2 Dex (17 -> 16), +1 Wis (15). Final: Str 11, Dex 16, Con 12, Int 10, Wis 15, Cha 10.\nAC 15 = Studded Leather (12) + Dex (3).\nHP 25 = 10 + 1 + (6 + 1) x 2 = 25. Hit dice: 3d10.\nSpell Save DC 12, Spell Attack +4.\nEquipment: Longbow, Shortsword, Cloak of Elvenkind, Ring of Jumping.",
    abil:{str:11,dex:16,con:12,int:10,wis:15,cha:10},saveProf:{str:1,dex:1},
@@ -409,7 +409,7 @@ function defaults(id){
  }
  if(id==="torin"){
   return Object.assign(b,{
-   name:"Torin Ironstride",race:"Wood Elf",cls:"Fighter",sub:"Field Captain",level:3,bg:"Soldier",align:"Lawful Good",player:"Michael (DM)",hpPer:0,noMount:true,
+   name:"Torin Ironstride",race:"Wood Elf",cls:"Fighter",sub:"Field Captain",level:3,bg:"Soldier",align:"Lawful Good",player:"DM",hpPer:0,noMount:true,
    base:{str:15,dex:12,con:13,int:10,wis:12,cha:10},bonus:{str:2,dex:0,con:1,int:0,wis:0,cha:0},
    mathNotes:"27-point buy: Str 15 (9) + Dex 12 (4) + Con 13 (5) + Int 10 (2) + Wis 12 (4) + Cha 10 (2) = 26 -> Con 14 (7) gives 27! Background Soldier: +2 Str (17), +1 Con (15 -> 14 if base Con 13). Final: Str 17, Dex 12, Con 14, Int 10, Wis 12, Cha 10.\nAC 18 = Chain Mail (16) + Defense Fighting Style (+1) + Cloak of Protection (+1).\nHP 31 = 10 + 2 + (6 + 2) x 2 = 28 + 3 (tough build/soldier) = 28 (or 31 with Tough). Set to 28.\nWeapon Mastery: Greatsword (Graze — deals 3 slashing damage even on a miss!), Handaxe (Vex), Javelin (Slow).\nEquipment: Greatsword, Cloak of Protection, Ring of Mind Shielding.",
    abil:{str:17,dex:12,con:14,int:10,wis:12,cha:10},saveProf:{str:1,con:1},
@@ -427,7 +427,7 @@ function defaults(id){
  }
  if(id==="vespera"){
   return Object.assign(b,{
-   name:"Sister Vespera Goldvein",race:"Wood Elf",cls:"Cleric",sub:"Battle Faith",level:3,bg:"Acolyte",align:"Lawful Neutral",player:"Michael (DM)",hpPer:0,noMount:true,
+   name:"Sister Vespera Goldvein",race:"Wood Elf",cls:"Cleric",sub:"Battle Faith",level:3,bg:"Acolyte",align:"Lawful Neutral",player:"DM",hpPer:0,noMount:true,
    base:{str:14,dex:10,con:13,int:10,wis:15,cha:10},bonus:{str:0,dex:0,con:1,int:0,wis:2,cha:0},
    mathNotes:"27-point buy: Str 14 (7) + Dex 10 (2) + Con 13 (5) + Int 10 (2) + Wis 15 (9) + Cha 10 (2) = 27. Background Acolyte: +2 Wis (17 -> 16), +1 Con (14). Final: Str 14, Dex 10, Con 14, Int 10, Wis 16, Cha 10.\nAC 19 = Chain Mail (16) + Shield (+2) + Cloak of Protection (+1).\nHP 24 = 8 + 2 + (5 + 2) x 2 = 24. Hit dice: 3d8.\nSpell Save DC 13, Spell Attack +5.\nEquipment: Warhammer, Shield, Chain Mail, Cloak of Protection, Ring of Spell Storing (Healing Word & Shield of Faith).",
    abil:{str:14,dex:10,con:14,int:10,wis:16,cha:10},saveProf:{wis:1,cha:1},
@@ -641,7 +641,7 @@ function tSheet(){
  h+='</div><div>';
  h+='<div class="card"><h2>Skills</h2>'+SKILLS.map(function(s){var p=S.skillProf[s[0]]||0;return '<div class="line"><span class="chip'+(p?" on":"")+'" style="padding:0 7px" data-sk="'+esc(s[0])+'" title="click: proficient / expertise / none">'+(p==2?"★":(p?"●":"○"))+'</span><span class="v" data-calc="skill:'+esc(s[0])+'"></span><span class="n" data-roll="skill:'+esc(s[0])+'" title="'+esc((gk(s[0])?gk(s[0]).s:s[0])+'  [click to roll; tap the i for the full popup]')+'">'+s[0]+' <small>('+s[1]+')</small></span>'+ic(s[0])+'</div>'}).join("")+'</div>';
  h+='</div><div>';
- h+='<div class="card"><h2>Defences &amp; speed</h2><div class="row"><div><span class="lbl">AC</span>'+inp("ac","number")+'</div><div><span class="lbl">Speed</span>'+inp("speed","number")+'</div><div><span class="lbl">Init bonus</span>'+inp("initBonus","number")+'</div></div></div>';
+ h+='<div class="card"><h2>Defenses &amp; speed</h2><div class="row"><div><span class="lbl">AC</span>'+inp("ac","number")+'</div><div><span class="lbl">Speed</span>'+inp("speed","number")+'</div><div><span class="lbl">Init bonus</span>'+inp("initBonus","number")+'</div></div></div>';
  h+='<div class="card"><h2>Features &amp; traits</h2>'+ta("features",7)+'<span class="lbl" style="margin-top:6px">Personality / ideals</span>'+ta("traits",5)+'</div>';
  h+='</div></div>';
  return h;
@@ -972,7 +972,7 @@ function tRef(){
  function skChip(x){var k=x[0].toLowerCase(),p=S.skillProf[x[0]]||0;return '<span class="refchip" data-info="'+esc(k)+'" title="'+esc(gk(k)?gk(k).s:x[0])+'"'+(p?' style="font-weight:700"':'')+'>'+esc(x[0])+' '+sg(skillBonus(x[0],x[1]))+' <small>('+x[1].toUpperCase()+(p?', proficient':'')+')</small></span>'}
  h+='<div class="card"><h2>My skills (proficient)</h2>'+(mine.length?mine.map(skChip).join(""):'<span class="mut">None marked on the Sheet tab.</span>')+'<p class="mut"><small>Bonus = ability modifier + proficiency. Tap a skill for its rules. Change proficiencies on the Sheet tab.</small></p></div>';
  h+='<div class="card"><h2>All skills</h2>'+SKILLS.map(skChip).join("")+'</div>';
- h+='<p class="mut"><small>Rules basis: SRD 5.2.1. This work includes material from the System Reference Document 5.2.1 (&quot;SRD 5.2.1&quot;) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.</small></p>'; /* SS-14 (Paralegal SS-01 item 4): the full attribution, once a page */
+ h+='<p class="mut"><small>Rules basis: SRD 5.2.1. This work includes material from the System Reference Document 5.2.1 (&quot;SRD 5.2.1&quot;) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.</small></p>'; /* the full attribution, once a page */
  Object.keys(R).forEach(function(sec){if(sec==="Spells"){h+='<div class="card"><h2>Spells</h2><span class="mut">All spells are on the Spells &amp; Gear tab, with hover text and popups.</span></div>';return}h+='<div class="card"><h2>'+sec+'</h2>'+R[sec].map(function(k){return '<span class="refchip" data-info="'+esc(k)+'" title="'+esc(gk(k).s)+'">'+esc(gk(k).t)+'</span>'}).join("")+'</div>'});
  h+='<div class="card"><h2>Conditions</h2>'+CONDS.filter(function(c){return gk(c)}).map(function(c){return '<span class="refchip" data-info="'+c.toLowerCase()+'" title="'+esc(gk(c).s)+'">'+c+'</span>'}).join("")+'</div>';
  return h;
@@ -982,7 +982,7 @@ document.addEventListener("click",function(e){var t=e.target.closest("[data-info
  var l=e.target.closest("[data-a=lookup]");if(l){var v=$("#lk").value.trim().toLowerCase();if(gk(v))showPop(v);else{$("#lk").value="";ptNeed("#lk",v?"Not in this book: try another word":"Type what to look up first")}}},true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape")hidePop()});
 
-/* LOOK UP ANYTHING (Doc, 2026-12-07; owner: "party tracker should have a spells tab like dm shield so they can look up anything").
+/* LOOK UP ANYTHING.
    Additive only. Offline first: everything this page carries (spells, conditions, skills, rules, feats, features) filters as you type.
    For anything it does not carry, the same free rules and D&D Beyond searches as the DM Shield's Rules search tab, in a new tab. */
 function tCards(){var who=(typeof DATA!=="undefined"&&DATA&&DATA.cur)||"",nm=(typeof S!=="undefined"&&S&&S.name)||"this character";
@@ -1289,7 +1289,7 @@ document.addEventListener("click",function(e){
  if(a2==="import"){try{var o2=JSON.parse($("#json").value);S=Object.assign(defaults(DATA.cur),o2);DATA.chars[DATA.cur]=S;save();render();}catch(x){$("#datamsg").textContent="That text could not be read."}return}
  if(a2==="reset"){if($("#datamsg").getAttribute("data-arm")==="1"){S=defaults(DATA.cur);DATA.chars[DATA.cur]=S;save();render();}else{$("#datamsg").setAttribute("data-arm","1");$("#datamsg").textContent="Press Reset again to wipe this sheet and start over."}return}
 });
-/* NetRunner 12-07 (Gandor's walkthrough: "roll results vanish after a few seconds"): off the Roll log's own tab a roll was
+/* off the Roll log's own tab a roll was
    shown for 3.5 seconds and gone. It now stays, with the two rolls before it, until it is tapped away or the next roll comes. */
 function flashLog(){var l=$("#log");if(l)return;var b=document.getElementById("roll-flash");if(!b){b=document.createElement("div");b.id="roll-flash";b.title="Tap to close";b.style.cssText="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#2b1d12;color:#f3e9d2;padding:10px 16px;border-radius:10px;z-index:99;box-shadow:0 2px 10px #0008;max-width:92vw;cursor:pointer";b.addEventListener("click",function(){b.remove()});document.body.appendChild(b)}
  b.innerHTML=logLines.slice(0,3).map(function(x,i){return '<div style="'+(i?'opacity:.6;font-size:.9em':'')+'">'+x+'</div>'}).join("")+'<div style="opacity:.55;font-size:.75em;margin-top:4px">Tap to close. The whole list is under Roll log.</div>'}
@@ -1494,9 +1494,7 @@ function impExports(items){
 document.addEventListener("change",function(e){if(e.target.id!=="impfile")return;var fs=[].slice.call(e.target.files||[]),items=[],n=0;if(!fs.length)return;
  fs.forEach(function(f){var r=new FileReader();r.onload=function(){items.push({name:f.name,text:String(r.result)});if(++n===fs.length)impExports(items)};r.onerror=function(){items.push({name:f.name,text:""});if(++n===fs.length)impExports(items)};r.readAsText(f)})});
 
-/* Character Forge v1 - one-tap pre-generated characters for the Party Tracker (Doc, 2026-11-26, owner 16:31:
-   "a ... button that just makes them a character based on species and class they specify and level, it should scale
-   equipment items and all character aspects ... they fill in name and any backstory").
+/* Character Forge v1 - one-tap pre-generated characters for the Party Tracker.
    Pure: CharForge.build(opts) returns a character object in the Party Tracker's own shape (baseDef fields). No DOM.
    Rules basis: SRD 5.2.1. Feature and trait lines are short paraphrases for table use, not book text.
    Choices a player would make (spells, feats, subclass) are made sensibly and listed in mathNotes as "picked for you". */
@@ -1579,7 +1577,7 @@ document.addEventListener("change",function(e){if(e.target.id!=="impfile")return
     warlock: [["Eldritch Blast", "Minor Illusion", "Mage Hand", "Prestidigitation", "Chill Touch"],
       ["Hex", "Armor of Agathys", "Hellish Rebuke", "Protection from Evil and Good", "Charm Person"],
       ["Misty Step", "Hold Person", "Invisibility", "Mirror Image", "Suggestion"],
-      ["Counterspell", "Hunger of Hadar", "Fly", "Dispel Magic", "Summon Fiend"], ["Banishment", "Dimension Door", "Shadow of Moil"], ["Hold Monster", "Synaptic Static", "Scrying"],
+      ["Counterspell", "Hypnotic Pattern", "Fly", "Dispel Magic", "Summon Fiend"], ["Banishment", "Dimension Door", "Shadow of Moil"], ["Hold Monster", "Synaptic Static", "Scrying"],
       ["Arcane Gate", "Circle of Death"], ["Finger of Death", "Plane Shift"], ["Power Word Stun", "Demiplane"], ["Foresight", "Imprisonment"]],
     paladin: [[], ["Bless", "Cure Wounds", "Shield of Faith", "Command", "Heroism", "Divine Favor", "Protection from Evil and Good"],
       ["Aid", "Find Steed", "Lesser Restoration", "Zone of Truth", "Magic Weapon"], ["Revivify", "Aura of Vitality", "Dispel Magic", "Remove Curse", "Blinding Smite"],
@@ -1802,7 +1800,7 @@ document.addEventListener("change",function(e){if(e.target.id!=="impfile")return
     items.push([BG.tool, 1, 5, "From your background.", 10]);
     var gp = upto({ 1: 15, 5: 500, 11: 5000, 17: 20000 }, l) + 0;
     var magicCount = wonder.length + (wm ? 1 : 0) + (am ? 1 : 0);
-    notes.push("Gear for level " + l + ": class kit" + (l >= 3 && C.armor === "light" ? " (armor upgraded)" : "") + (wm ? "; +" + wm + " main weapon" : "") + (am ? "; +" + am + " armor" : "") + (wonder.length ? "; " + wonder.map(function (w) { return w[0]; }).join(", ") : "") + "; " + gp + " gp. Doc's own tier guide (not a book table): " + magicCount + " magic items at this level. Your DM approves or swaps every magic item.");
+    notes.push("Gear for level " + l + ": class kit" + (l >= 3 && C.armor === "light" ? " (armor upgraded)" : "") + (wm ? "; +" + wm + " main weapon" : "") + (am ? "; +" + am + " armor" : "") + (wonder.length ? "; " + wonder.map(function (w) { return w[0]; }).join(", ") : "") + "; " + gp + " gp. Our own tier guide (not a book table): " + magicCount + " magic items at this level. Your DM approves or swaps every magic item.");
 
     // features
     var feats = [], fl = Object.keys(C.f).map(Number).sort(function (a, b) { return a - b; });
@@ -1858,7 +1856,7 @@ document.addEventListener("change",function(e){if(e.target.id!=="impfile")return
 })(this);
 
 
-/* ---------------- Character Forge UI (Doc 2026-11-26) ---------------- */
+/* ---------------- Character Forge UI ---------------- */
 var FG={species:"Dwarf",lineage:"",cls:"Fighter",level:3,bg:"",name:"",player:"",align:"",story:""};
 try{var _fg=JSON.parse(localStorage.getItem(KEY2+"-forge")||"null");if(_fg)FG=Object.assign(FG,_fg,{name:"",story:""})}catch(e){}
 function fgOpts(list,cur,blank){return (blank?'<option value="">'+blank+'</option>':'')+list.map(function(x){return '<option'+(x===cur?' selected':'')+'>'+esc(x)+'</option>'}).join("")}
@@ -1877,8 +1875,8 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 });
 
 
-/* ===== Doc's Table Kit v1.0.0 (CharacterForge\tablekit.js, sha256 39a53361...), pasted unchanged ===== */
-/* Table Kit v1 - drop-in engine for DM Shield / Party Tracker (Doc, 2026-11-26, owner 16:14 "list additional features ... help").
+ 
+/* Table Kit v1 - drop-in engine for DM Shield / Party Tracker.
    Pure logic: no DOM, no storage, no network. Every function takes plain objects and returns plain results; the page
    renders, logs and saves. ES5 so it pastes straight into the existing single-file pages (inside one script tag).
 
@@ -2134,8 +2132,8 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
     return s;
   };
 
-  /* ------------------------------------------------------------------ 5. KEV'S PACKET (DM -> player) ---------------------- */
-  // Format "knight-dm-packet-v1". Loot and rewards only (NOT level-up gating: that is an owner/Kev decision).
+  /* ------------------------------------------------------------------ 5. THE DM'S PACKET (DM -> player) ---------------------- */
+  // Format "knight-dm-packet-v1". Loot and rewards only.
   TK.PACKET = "knight-dm-packet-v1";
   TK.makePacket = function (o) {
     var p = { format: TK.PACKET, id: o.id || ("pk-" + Date.now().toString(36) + "-" + TK.rng(1e6)), from: o.from || "the DM", to: o.to || "", date: o.date || new Date().toISOString().slice(0, 10),
@@ -2243,11 +2241,8 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   if (typeof module !== "undefined" && module.exports) module.exports = TK; else root.TableKit = TK;
 })(this);
 
-/* ================= Party Tracker: spell picker + subclass step at level up (2026-11-26) =================
-   From the class record of The DM's Toolkit API (/api/2024/classes/<slug>, SRD 5.2, CC BY 4.0 Wizards of the Coast).
-   Shape per Doc's live check 17:47: properties.tables[] - spell lists are the tables whose headers are Spell/School/Special,
-   in level order (cantrips first); the subclass's always-prepared spells are a table headed "<Class> Level"/"Spells";
-   tables[0] has no rows. Optional: nothing changes unless the player picks something. */
+
+
 var PTCLS={};
 function clsSpellData(rec){var d=(rec&&rec.data)||rec||{},p=d.properties||{},T=Array.isArray(p.tables)?p.tables:(Array.isArray(d.tables)?d.tables:[]),lists=[],sub=null;
  T.forEach(function(t){if(!t||!Array.isArray(t.rows)||!t.rows.length)return;var h=(t.headers||[]).map(function(x){return String(x).trim()});
@@ -2292,8 +2287,8 @@ document.addEventListener("click",function(e){var t=e.target.closest("[data-a]")
  if(a==="lvsp"){var nm=t.getAttribute("data-n");LV.sp=LV.sp||{};if(LV.sp[nm]!=null)delete LV.sp[nm];else LV.sp[nm]=Number(t.getAttribute("data-l"));render();return}
  if(a==="lvsub"){var sn=t.getAttribute("data-n");LV.sub=LV.sub===sn?"":sn;render();return}});
 document.addEventListener("input",function(e){if(e.target.id==="lvsubtx"&&LV)LV.sub=e.target.value.trim()});
-/* ================= Party Tracker: "Add a DM packet" (2026-11-26, Block 5) =================
-   Reads the "knight-dm-packet-v1" text DM Shield makes (Doc's Table Kit, pasted above) and adds the coins, items,
+/* ================= Party Tracker: "Add a DM packet" =================
+   Reads the "knight-dm-packet-v1" text DM Shield makes and adds the coins, items,
    Heroic Inspiration, XP and a session-notes line to the character you are on. The same packet twice is refused. */
 var TKP=window.TableKit;
 (function(){var old=tData;tData=function(){return '<div class="card"><h2>Add a DM packet</h2><p>Your DM can send you loot as a block of text that starts with <b>-----BEGIN KNIGHT DM PACKET-----</b>. Paste all of it here, or pick the file, and press Add. It is added to '+esc(S.name||DATA.cur)+'.</p><textarea id="pktin" rows="4" placeholder="Paste the DM packet here"></textarea><div class="row" style="margin-top:6px"><button data-a="pkadd">Add</button><input type="file" id="pkfile" accept=".txt,.json,text/plain,application/json"></div><p id="pkmsg" class="mut"></p></div>'+old()}})();
@@ -3161,7 +3156,7 @@ document.addEventListener("click", function(e){
 })();
 
 /* ==================== SSGMS PERSONAL TRACKER UPGRADE: PAPER SHEET + AUTO-GLOSSARY + RULES LORE ==================== */
-/* SSGMS-PartyTracker-3 (NetRunner 12-08): moved here from the four <Name>_Tracker.html files, word for word but for the Start Hub line,
+/* SSGMS-PartyTracker-3: moved here from the four <Name>_Tracker.html files, word for word but for the Start Hub line,
    so the one-character trackers can be built from this file and lose nothing. In party mode it follows whoever is chosen (S). */
 (function(){
   if(typeof TABS !== "undefined" && !TABS.some(function(t){ return t[0] === "paper"; })){

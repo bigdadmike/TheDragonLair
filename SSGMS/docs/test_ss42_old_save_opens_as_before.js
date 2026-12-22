@@ -1,5 +1,5 @@
-// SS-42 check (NetRunner 12-08). Run beside old.html (the Shield before SS-42) and shield.html (after): node test_ss42_old_save_opens_as_before.js
-// A screen saved by the OLD Shield (before SS-42) opens in the new one exactly as it was, scene cards included.
+// Check 42. Run beside old.html (the Shield before that change) and shield.html (after): node test_ss42_old_save_opens_as_before.js
+// A screen saved by the OLD Shield (before that change) opens in the new one exactly as it was, scene cards included.
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(); const ctx = await b.newContext(); const p = await ctx.newPage(); const errs = [];
