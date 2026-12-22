@@ -66,10 +66,14 @@
       var glyph = ["\u2615", "\u23F0", "\u26A1"];
       choices.forEach(function (c, j) { var hr = split(c.label); row.appendChild(tile(glyph[j] || "\u2022", hr[0], hr[1], function () { answer(c.key, hr[0]); }, busy)); });
     } else if (step.id === "players") {
+      // The browser's rules engine plays a two-to-four player season as bare dice rolls with no hands or choices
+      // (the real pass-the-mouse table is in the PC game's 3D front), so only the solo season is offered here.
       [1, 2, 3, 4].forEach(function (n) {
         var id = n === 1 ? (look() || "standee_you") : "standee_player_" + (n);
-        row.appendChild(tile(standee(art, build, id) || String(n), n === 1 ? "Just me" : n + " players", n === 1 ? "Three rivals played by the city" : "Pass the mouse between turns", function () { answer(String(n), n === 1 ? "Just me" : n + " players"); }, busy));
+        var t = tile(standee(art, build, id) || String(n), n === 1 ? "Just me" : n + " players", n === 1 ? "Three rivals played by the city" : "On the PC game for now", function () { answer("1", "Just me"); }, busy || n > 1);
+        row.appendChild(t);
       });
+      box.appendChild(el("div", "cnote", "Pass-the-mouse play for two to four is in the PC version. It comes to the browser when the full table does."));
     } else {
       row.appendChild(tile("\uD83C\uDFB2", "I roll my own dice", "Roll a real d20 and type what you got", function () { answer("y", "I roll my own dice"); }, busy));
       row.appendChild(tile("\uD83E\uDD16", "The game rolls", "Same odds, rolled for you", function () { answer("n", "The game rolls"); }, busy));
