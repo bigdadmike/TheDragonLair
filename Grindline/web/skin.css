@@ -96,3 +96,13 @@ button.ctile:disabled { opacity: .55; }
 #ask button.primary:disabled { filter: grayscale(1); opacity: .5; }
 /* shop, desk and draft tiles carry a picture and a button: give the panel room so the button is not below the fold */
 @media (min-width: 821px) { #ask:has(.tiles) { max-height: 64vh; } }
+/* Michael, 12-21: the writing on cards is too small. Bigger words on hand cards and shop tiles; cards a little wider to carry them. */
+.card.face { width: 156px; }
+.card.face .eff { font-size: 13.5px; line-height: 1.3; }
+.card.face .why, .card .why { font-size: 12.5px; }
+.card.face .badge { font-size: 14px; }
+.card .eff { font-size: 13.5px; }
+.tile .pay, .tile .get, .tile .dt, .tile .why { font-size: 13.5px; }
+.tile .tn { font-size: 15px; }
+@media (max-width: 820px) { .card.face { width: 132px; } .card.face .eff { font-size: 13px; } }
+@media (min-width: 821px) { #ask:has(#hand) { max-height: 62vh; } }
