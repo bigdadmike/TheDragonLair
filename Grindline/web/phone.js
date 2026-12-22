@@ -20,6 +20,7 @@
   function press(id) { var x = d.getElementById(id); if (x) x.click(); }
   var players = btn("Players", "Everyone's money and meters", function () { sheet("roster"); });
   var story = btn("Story", "What just happened", function () { sheet("story"); });
+  btn("Goals", "The five ways to win", function () { press("btnGoals"); });
   btn("\u21B6 Back", "Take back your last answer", function () { press("btnBack"); });
   btn("\uD83C\uDFE0 Town", "Put the camera back", function () { press("btnView"); });
   btn("\u2630", "Title screen (the season is saved)", function () { press("btnMenu"); });

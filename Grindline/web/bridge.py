@@ -127,6 +127,67 @@ def _table(gp):
             "last_roll": _clean(gp.PLAY.get("last_roll")), "win": _clean(gp.PLAY.get("win"))}
 
 
+def _goals(gp):
+    """The Goals page (0.7.17's, on the PC in grindline_ui0717_pages.py): what each of the five wins asks for, what is met,
+    and how close every seat is. Reads only: the same table the game judges by, no dice, nothing kept."""
+    import grindline076
+    play, me = gp.PLAY, gp.PLAY.get("me")
+    data, prices, deeds = play.get("data"), play.get("prices"), play.get("deeds_by_id")
+    if me is None or not data or not prices:
+        return None
+    wk, swing, div = int(play.get("week") or 1), int(play.get("market_swing", 6) or 6), gp.TUNE.get("bankdiv", 100)
+    wc, m, bad = data["win_conditions"], me.meters(data, prices, deeds), me.count_burnout_hangry()
+    worth, r17 = me.net_worth(prices, deeds), getattr(gp, "R17", None)
+
+    def usd(n):
+        return ("-" if n < 0 else "") + f"${abs(int(n)):,}"
+
+    def money(marks):
+        return [f"Worth {usd(worth)} of {usd(marks * div)}", m["bankroll"] >= marks]
+
+    def upto(name, have, want):
+        return [f"{name} {int(have)} of {int(want)}", have >= want]
+    clean = ["no Burnout or Hangry cards", bad <= 0]
+    er, co, pm, ms, fm = (wc.get(k) or {} for k in ("early_retirement", "corner_office", "polymath", "market_singularity", "four_meter"))
+    t = wc["standard_target"]
+    mk = r17.get("market") if r17 is not None else None
+    liquid = me.cash + me.portfolio_value(prices) + (mk.net_worth(me) if mk is not None else 0)
+    homes = {1: "a Midtown Studio or better", 2: "a Northgate Condo or better", 3: "the Harborline Loft"}
+    need = {"four_meter": [money(t), upto("Clout", m["clout"], t), upto("Credentials", m["credentials"], t), upto("Joy", m["joy"], t)]
+            + ([clean, ["no debt", me.debt <= 0]] if fm.get("clean_required") else []),
+            "early_retirement": [money(er["bankroll"]), upto("Joy", m["joy"], er["joy"]), ["own the Harborline Loft", bool(me.loft_owned)],
+                                 ["no debt", me.debt <= er["max_debt"]]],
+            "corner_office": [upto("Tier", me.tier, co["min_tier"]), upto("Clout", m["clout"], co["clout"]), money(co["bankroll"]),
+                              upto("Joy", m["joy"], co.get("min_joy", 0)),
+                              [homes.get(co.get("min_housing_idx", 0), "a home"), me.housing_idx >= co.get("min_housing_idx", 0)]],
+            "polymath": [upto("Credentials", m["credentials"], pm["credentials"]), upto("Study tracks", len(me.completed_tracks), pm["min_tracks"]),
+                         upto("Tier", me.tier, pm.get("min_tier", 0)), money(pm.get("min_bankroll", 0)), upto("Joy", m["joy"], pm["joy"]), clean],
+            "market_singularity": [[f"Worth {usd(worth)} of {usd(ms['net_worth'])}", m["net_worth"] >= ms["net_worth"]],
+                                   upto("Different shares or funds", sum(1 for q in me.portfolio.values() if q > 0), ms["min_tickers_held"]),
+                                   ["then a good week on the Exchange" if r17 is not None else "a boom week", swing >= 10]]}
+    if er.get("min_liquid_after_loft"):
+        need["early_retirement"].append([f"{usd(er['min_liquid_after_loft'])} in cash, shares and 401k", liquid >= er["min_liquid_after_loft"]])
+    if co["max_week"] < 999:
+        need["corner_office"].append([f"by week {co['max_week']}", wk <= co["max_week"]])
+    if me.fired_count or me.evicted_count:
+        need["corner_office"].append(["never fired, never evicted", False])
+    names = {"early_retirement": "Early Retirement", "corner_office": "Corner Office", "polymath": "Polymath",
+             "four_meter": "Four-Meter Finish", "market_singularity": "Market Singularity"}
+    mine = grindline076.race(me, data, prices, deeds, wk, swing)["paths"]
+    order = sorted(names, key=lambda k: (mine[k]["closed"], -mine[k]["pct"]))
+    seats, brink = [], play.get("brink") or {}
+    for p in play.get("players") or []:
+        r, q = grindline076.race(p, data, prices, deeds, wk, swing), p.meters(data, prices, deeds)
+        titles = (getattr(p, "path", None) or {}).get("titles") or []
+        seats.append({"name": p.name, "you": bool(getattr(p, "human", False)), "job": titles[p.tier - 1] if 0 < p.tier <= len(titles) else "",
+                      "tier": int(p.tier), "worth": int(p.net_worth(prices, deeds)), "cash": int(p.cash),
+                      "clout": int(q["clout"]), "credentials": int(q["credentials"]), "joy": int(q["joy"]),
+                      "goal": names[r["best"]], "pct": r["paths"][r["best"]]["pct"], "brink": bool(brink.get(p.name))})
+    seats.sort(key=lambda s: -s["pct"])
+    return {"wins": [{"id": k, "name": names[k], "pct": mine[k]["pct"], "closed": bool(mine[k]["closed"]),
+                      "needs": [[w, bool(ok)] for w, ok in need[k]]} for k in order], "seats": seats}
+
+
 def _letters():
     """A window with no letter cannot be opened by a typed answer, and this page answers by typing. The 401k (0.7.17) came
     without one. It gets "k" here, on the page's side only: the rules' files stay the desktop's, and if they give it a
@@ -217,4 +278,9 @@ def play(argv_json, answers_json):
         except Exception as e:
             result["table"] = None
             result["table_error"] = str(e)
+        try:
+            result["goals"] = _goals(gp)
+        except Exception as e:                   # an older season's rules may lack a part: the page then hides its button
+            result["goals"] = None
+            result["goals_error"] = str(e)
     return json.dumps(result)

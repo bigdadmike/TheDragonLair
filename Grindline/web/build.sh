@@ -12,7 +12,7 @@ PYODIDE=314.0.8
 THREE=0.187.0
 rm -rf "$out"
 mkdir -p "$out/game" "$out/vendor/pyodide" "$out/art"
-cp "$here/skin.css" "$here/create.js" "$here/phone.js" "$out/"
+cp "$here/skin.css" "$here/create.js" "$here/phone.js" "$here/goals.js" "$out/"
 cp "$here/index.html" "$here/game.js" "$here/engine-worker.js" "$here/bridge.py" "$out/"
 # the rules: every .py that needs no desktop library (the 3D/Ursina window and its kits stay on the PC), every .json
 for f in "$rules"/*.py; do
