@@ -71,6 +71,7 @@ class View(object):
         self.keep, self.ask, self.note = None, None, None      # GEM-532: door.Keeper on a PC (None in a browser and in tests), a question, a word
         self.fresh = 0                     # GEM-531: how many of the newest lines came from the last thing done
         self.back_up = 0                   # how far the player has read back in the words, in lines
+        self.page = 8                      # the lines on show without the two marks: no step back goes further (Webz, 0.7.4 r2)
         self.wrapped = {}
         self.reading = []                  # words the next screen would not show: read first, then Go on
         self.t = 0.0
@@ -148,6 +149,7 @@ class View(object):
         return False
 
     def read_back(self, n):
+        n = max(-self.page, min(self.page, n))
         self.back_up = max(0, self.back_up + n)                  # the drawing holds it to what there is
 
     def options(self):
@@ -493,6 +495,7 @@ class View(object):
         lh = self.small.get_height() + 3
         rows = self.words(lines[-400:], new, width)
         fit = max(1, (bottom - y) // lh)
+        self.page = max(1, fit - 2)
         self.back_up = min(self.back_up, max(0, len(rows) - fit))
         end = len(rows) - self.back_up
         at = max(0, end - fit)

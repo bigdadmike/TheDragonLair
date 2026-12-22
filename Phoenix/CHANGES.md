@@ -13,6 +13,7 @@ On top of 0.7.3 (cards GEM-532 and GEM-531). Repairs only: no new side stories, 
 **You can read all of it (GEM-531)**
 - Every choice is on the screen, up to twelve, with a key each: 1 to 9, 0, - and =.
 - Every new line is on the screen. When a page turns before you could read it, a page called "Before you go on" shows it. Longer ones scroll.
+- Second copy (r2): Page Up never skips a line, however short the box is. Webz found it.
 - The Intermission shows its rolls.
 - "The act ends tonight." comes first, in red, on the choice that ends the act.
 - In the city, Up and Down show a choice whole above the list, and Enter takes it. A click still takes it at once.

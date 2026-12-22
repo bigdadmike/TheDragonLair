@@ -78,6 +78,26 @@ class Everything(unittest.TestCase):
         v.back_up = 0
         return got
 
+    def test_a_short_box_skips_nothing(self):
+        """Webz, 0.7.4: with a box of 8 lines, Page Up went back 8 and the two marks covered 2 that were never shown."""
+        lines = ['line number %d.' % i for i in range(60)]
+        for rows in range(3, 16):
+            for step in ('key', 'press', 'wheel'):
+                v = self.spy(play.View(self.scr, game.new_game(1)))
+                lh = v.small.get_height() + 3
+                for _ in range(80):
+                    v.draw_words(lines, len(lines), 0, 0, 600, rows * lh)
+                    if v.seen[0] == 0:
+                        break
+                    if step == 'key':
+                        v.key(Key(pygame.K_PAGEUP))
+                    elif step == 'press':
+                        v.do('log:up')
+                    else:
+                        v.read_back(3)
+                missing = [ln for ln in lines if not any(ln in s for s in Ink.seen)]
+                self.assertEqual(missing, [], '%d rows, by %s' % (rows, step))
+
     def test_sixty_preludes(self):
         most, faces, met = 0, set(), set()                           # met: a list or a result seen once is not drawn again
         for seed in range(60):
