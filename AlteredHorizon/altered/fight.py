@@ -108,7 +108,8 @@ def command(st, cmd):
         return out, _end(st, 'off')
     if ok:
         f['Threat'] -= 1
-        out.append('%s: one of them is out of it. Threat %d of %d.' % (way.capitalize(), f['Threat'], f['Start']))
+        alone = (f.get('Trouble') or {}).get('Kind') == 'A rival runner'             # one person on the mat, so nobody is "one of them" (Dexter)
+        out.append('%s: %s Threat %d of %d.' % (way.capitalize(), 'that one landed.' if alone else 'one of them is out of it.', f['Threat'], f['Start']))
     else:
         st['Hurt'] += 1
         out.append('%s: it costs you. Hurt %d of %d%s.' % (way.capitalize(), st['Hurt'], game.HURT_MAX, ', and the fight goes on' if off else ''))

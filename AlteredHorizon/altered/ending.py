@@ -43,19 +43,21 @@ def facts(st):
     home = st.get('FirstCity') or st['City']['Name']
     heat = sorted(((v, k) for k, v in (st.get('Heat') or {}).items() if v >= 8), reverse=True)
     aired = sorted((st.get('Broadcast') or {}).items(), key=lambda kv: (-kv[1], kv[0]))
+    on_air, sold = len(aired), len(st.get('Sold') or [])
     known = sorted((GRADE.get(echo_words(e)[0], 9), e) for e in you if ec[e] != 'broken' and '{' not in echo_words(e)[1])   # witness, record, rumour
     best = [e for g, e in known if g == known[0][0]] if known else []                              # one of the best grade she holds, by the city's seed
     restores, copies = st.get('Restores', 0), st.get('Copies', 0)
     t = {'away': st['City']['Name'] != home, 'crossed': bool(st.get('Elsewhere')), 'soon': st['Night'] <= 21,
          'never_blown': kept >= 5 and blown == 0, 'mostly_blown': blown > kept > 1, 'some_blown': blown > 1 and kept > 1, 'one_blown': blown == 1 and kept > 1,
          'many_echoes': bool(known) and len(you) >= 5, 'some_echoes': bool(known),
+         'aired_and_sold_more': on_air > 0 and sold > 0 and on_air + sold > 2, 'aired_more': on_air > 1 and not sold, 'sold_more': sold > 1 and not on_air,      # 0.1.12: counted
          'aired_and_sold': bool(aired and st.get('Sold')), 'aired': bool(aired), 'sold': bool(st.get('Sold')), 'kept_them': len(you) >= 3,
          'altered': bool(st.get('Altered')), 'near_horizon': 'Horizon' in st and restores > 0 and restores >= st['Horizon'] - 2,
          'restored_once': restores == 1, 'restored': restores > 1, 'copies': copies > 0,
          'hunted': bool(heat), 'let_go_of_home': st.get('MissedRun', 0) >= 3}
     f = {'name': st['C']['Name'], 'city': st['City']['Name'], 'home': home, 'night': st['Night'], 'creds': st['Creds'], 'kept': word(kept), 'Kept': cap(word(kept)),
          'blown': word(blown), 'bills': word(st.get('Paid', 0)), 'copies': word(copies), 'copies_are': 'is one' if copies == 1 else 'are ' + word(copies),
-         'restores': word(restores), 'echoes': word(len(you)), 'quote': echo_words(random.Random('ending|%s' % st['City']['Seed']).choice(best))[1] if known else ''}
+         'restores': word(restores), 'echoes': word(len(you)), 'aired': word(on_air), 'sold': word(sold), 'quote': echo_words(random.Random('ending|%s' % st['City']['Seed']).choice(best))[1] if known else ''}
     return t, f, (aired[0][0] if aired else ''), (heat[0][1] if heat else ''), ec
 
 

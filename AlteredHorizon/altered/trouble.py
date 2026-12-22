@@ -50,6 +50,8 @@ def say(t, key, d=None, pick=0):
     line = w[pick % len(w)] if isinstance(w, list) else w
     d = d or t
     power = str(d.get('Power', 'somebody'))
+    if power.endswith('s'):                                      # the Night Markets' logo, not the Night Markets's
+        line = line.replace("{power}'s", "{power}'").replace("{Power}'s", "{Power}'")
     return (line.replace('{district}', str(d.get('Name', 'the street'))).replace('{mood}', str(d.get('Mood', '')).lower())
             .replace('{Power}', power[:1].upper() + power[1:]).replace('{power}', power))
 
@@ -83,6 +85,9 @@ def check(st, d, tier, out):
     t = {'Kind': who, 'Danger': danger, 'Name': d.get('Name', ''), 'Mood': d.get('Mood', ''), 'Power': d['Power']}
     t['Open'] = r.randrange(3)                                          # kept: the mat draws who the opener speaks of (Dexter, 0.1.11)
     opener = say(t, 'Open', pick=t['Open'])                      # AH-25: Shakespeare's opener, from the trouble's own stream
+    n = fight.threat_for(tier)                                   # one man on the mat for each threat, so the words count them the same (Dexter)
+    if n != 3 and opener.startswith('Three grown men'):
+        opener = opener.replace('Three', {2: 'Two', 4: 'Four', 5: 'Five'}.get(n, 'A few'), 1).replace('The middle one', 'The one in front')
     out += fight.start(st, d['Power'], tier, opener or ('%s finds you on the street.' % who), taken_by_power=False)   # AH-26: the opener alone
     st['Fight']['Trouble'] = t
     return True

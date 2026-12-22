@@ -205,6 +205,18 @@
   ],
   "what_you_did_with_it": [
    {
+    "if": "aired_and_sold_more",
+    "text": "Some of them you gave away on the air, and some of them you sold. You can still say which felt better, and that's worth something."
+   },
+   {
+    "if": "aired_more",
+    "text": "You gave {aired} of them to the Channel, a week at a time, and the whole city knew them too. Nobody you talked about has forgotten who was talking."
+   },
+   {
+    "if": "sold_more",
+    "text": "You sold {sold} of them, and the prices were good. The people who bought them smiled, and you have been careful around them since."
+   },
+   {
     "if": "aired_and_sold",
     "text": "One of them you put on the air for nothing. One of them you sold. You can still say which felt better, and that's worth something."
    },

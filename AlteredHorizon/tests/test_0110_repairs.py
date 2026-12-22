@@ -470,9 +470,9 @@ class Launcher(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(ROOT, re.search('set "ICON=([^"]+)"', t).group(1))))
 
     def test_one_version(self):
-        self.assertEqual(altered.VERSION, '0.1.11')
+        self.assertEqual(altered.VERSION, '0.1.12')
         with open(os.path.join(ROOT, 'CHANGES.md'), encoding='utf-8') as h:
-            self.assertIn('v0.1.11', h.readline())
+            self.assertIn('v0.1.12', h.readline())
 
 
 if __name__ == '__main__':

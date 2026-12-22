@@ -51,6 +51,7 @@ class View(object):
         self.sel, self.row, self.typed = 0, 0, ''
         self.msgs = []
         self.journal_open = False
+        self.said, self.said_open = [], False           # 0.1.12: the words of the last move, and H, the page that shows them whole
         self.life_open = False          # L: a life so far (the face, the sheet, what she has done)
         self.ask = None                 # {'Cmd', 'Check'} while the player types their own d20
         self.t = 0
@@ -132,8 +133,8 @@ class View(object):
         """Esc: closes what is open, takes the Back that is on the screen, and otherwise asks before it closes the window."""
         if self.leaving:
             self.leaving = False
-        elif self.journal_open or self.ask or self.life_open:
-            self.journal_open, self.ask, self.life_open = False, None, False
+        elif self.journal_open or self.ask or self.life_open or self.said_open:
+            self.journal_open, self.ask, self.life_open, self.said_open = False, None, False, False
         elif self.st is not None and any(c in ('back', 'run:back') for _, c in game.options(self.st)):
             self.do(next(c for _, c in game.options(self.st) if c in ('back', 'run:back')))
         elif self.shelf is not None:                            # a page keeps the game itself and has nothing to close
@@ -385,6 +386,7 @@ class View(object):
         self.c['Step'] = 'done'
         self.st = game.new(self.c)
         self.msgs = list(self.st['Out'])
+        self.said = list(self.msgs)
         if self.shelf is not None:
             try:
                 self.shelf.clear_finished()                     # GEM-540: a finished life goes once a new person is made
@@ -490,9 +492,14 @@ class View(object):
         lay = self.fit_options(opts)
         y = MAP.bottom + 10
         lines = []
-        for m in (netmap.plain(self.msgs) if netrun.running(st) else self.msgs)[-6:]:
+        for m in netmap.plain(self.msgs)[-6:]:
             lines += [(l, ROLL if dice.is_roll(m) else INK) for l in self.wrap(m, self.small, MAP.w)]
-        for l, col in (lines[-lay['msgs']:] if lay['msgs'] else []):
+        lines = lines[-lay['msgs']:] if lay['msgs'] else []
+        hidden = len(self.said_lines()) - lay['msgs']             # 0.1.12: the last move said more than there is room for
+        if hidden > 0 and lines:
+            lines[0] = ('%d more lines above. Press H, or click here, to read it all.' % (hidden + 1), GOLD)
+            self.hot.append((pygame.Rect(12, y - 2, MAP.w, 21), ('said', '')))
+        for l, col in lines:
             self.screen.blit(self.small.render(l, True, col), (16, y))
             y += 21
         y, f, step = lay['top'], lay['font'], lay['step']
@@ -512,7 +519,10 @@ class View(object):
             more = '%s%s  (mouse wheel or Page Up / Page Down)' % ('%d more above   ' % lay['above'] if lay['above'] else '',
                                                                  '%d more below' % lay['below'] if lay['below'] else '')
             scr.blit(self.small.render(more, True, GOLD), (16, y))
-        self.text(KEYS_LINE, self.small, DIM, 16, H - 17)          # AH-23: the browser copy sets its own (web/main.py)
+        if netrun.running(st):                                    # 0.1.12: in there they are nodes
+            self.text(KEYS_LINE.replace('joined district', 'joined node'), self.small, DIM, 16, H - 17)
+        else:
+            self.text(KEYS_LINE, self.small, DIM, 16, H - 17)          # AH-23: the browser copy sets its own (web/main.py)
         if self.journal_open:
             s = pygame.Surface((W - 160, H - 140), pygame.SRCALPHA)
             s.fill((8, 8, 16, 240))
@@ -525,6 +535,8 @@ class View(object):
             self.text('J or Esc closes it (in the browser: the Journal button)', self.small, DIM, 100, H - 96)
         if self.life_open:
             self.draw_life()
+        if self.said_open:
+            self.draw_said()
         if self.ask:
             ck = self.ask['Check']
             s = pygame.Surface((W - 300, 260), pygame.SRCALPHA)
@@ -539,6 +551,21 @@ class View(object):
                 bx, by = 170 + ((n - 1) % 10) * 52, 384 + ((n - 1) // 10) * 40
                 self.button(str(n), bx, by, ('die', n), w=44)
             self.button('Let the game roll', 170, 464, ('die', 0))
+
+    def said_lines(self, wide=MAP.w):
+        """The words of the last move, wrapped: [(line, colour)]. A run's map is drawn, so its lines are not among them."""
+        return [(l, ROLL if dice.is_roll(m) else INK) for m in netmap.plain(self.said) for l in self.wrap(m, self.small, wide)]
+
+    def draw_said(self):
+        """H: everything the last move said, on a page (0.1.12). Stepping off the Line into a new city says eleven lines and five show."""
+        s = pygame.Surface((W - 160, H - 140), pygame.SRCALPHA)
+        s.fill((8, 8, 16, 255))
+        self.screen.blit(s, (80, 70))
+        pygame.draw.rect(self.screen, GOLD, (80, 70, W - 160, H - 140), 2)
+        self.text('WHAT YOU JUST HEARD', self.big, GOLD, 100, 84)
+        for i, (l, col) in enumerate(self.said_lines(W - 210)[-24:]):
+            self.screen.blit(self.small.render(l, True, col), (100, 126 + 21 * i))
+        self.text('H, Esc or a click closes it', self.small, DIM, 100, H - 96)
 
     def fit_options(self, opts):
         """0.1.8 (GEM-201, NetScraper's GEM-110 catch): lay the options out between the words and the keys line so that none is
@@ -593,7 +620,8 @@ class View(object):
         if ck and not self.ask:
             self.ask, self.typed = {'Cmd': cmd, 'Check': ck}, ''
             return
-        self.msgs += game.command(st, cmd)
+        self.said, self.said_open = list(game.command(st, cmd)), False
+        self.msgs += self.said
         self.msgs = self.msgs[-40:]
         self.after()
 
@@ -641,12 +669,14 @@ class View(object):
                 self.typed += ev.unicode
             return True
         if ev.key == pygame.K_j:
-            self.journal_open, self.life_open = not self.journal_open, False
+            self.journal_open, self.life_open, self.said_open = not self.journal_open, False, False
         elif ev.key == pygame.K_l:
-            self.life_open, self.journal_open = not self.life_open, False
+            self.life_open, self.journal_open, self.said_open = not self.life_open, False, False
+        elif ev.key == pygame.K_h and self.said and not self.st['Over']:                             # 0.1.12: what the last move said, whole
+            self.said_open, self.journal_open, self.life_open = not self.said_open, False, False
         elif ev.key in (pygame.K_PAGEDOWN, pygame.K_PAGEUP):   # 0.1.8 (GEM-201): a long option list scrolls
             self.scroll(3 if ev.key == pygame.K_PAGEDOWN else -3)
-        elif pygame.K_1 <= ev.key <= pygame.K_9 and not (self.journal_open or self.life_open):      # 0.1.11: as clicks do, numbers wait while a page is open
+        elif pygame.K_1 <= ev.key <= pygame.K_9 and not (self.journal_open or self.life_open or self.said_open):      # 0.1.11: as clicks do, numbers wait while a page is open
             o = game.options(self.st)
             if ev.key - pygame.K_1 < len(o):
                 self.do(o[ev.key - pygame.K_1][1])
@@ -657,7 +687,8 @@ class View(object):
         if 1 <= n <= 20:
             self.st['Own'].append(n)
         cmd, self.ask, self.typed = self.ask['Cmd'], None, ''
-        self.msgs += game.command(self.st, cmd)
+        self.said, self.said_open = list(game.command(self.st, cmd)), False
+        self.msgs += self.said
         self.after()                                  # GEM-541: a die the move did not roll (the trace ran out first) is put away
 
     def button(self, label, x, y, what, w=None):
@@ -686,6 +717,9 @@ class View(object):
             if hit and hit[0] == 'die':
                 self.answer_die(hit[1])
             return
+        if self.said_open:                            # 0.1.12: any click closes it, so a finger can too
+            self.said_open = False
+            return
         if self.journal_open or self.life_open:       # clicks wait while a page is open (test_life); its own key or button closes it
             return
         if not hit:
@@ -693,6 +727,8 @@ class View(object):
         kind, what = hit
         if kind == 'cmd':
             self.do(what)
+        elif kind == 'said':
+            self.said_open = True
         elif kind == 'look':
             row, step = what
             self.row = row

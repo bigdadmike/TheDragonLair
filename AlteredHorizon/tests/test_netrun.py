@@ -180,7 +180,7 @@ class TheTake(unittest.TestCase):
         for _ in range(30):
             o = game.options(st)
             self.assertLessEqual(len(o), netrun.MAX_SHOWN)
-            self.assertTrue(all(c.startswith('run:') for _, c in o))
+            self.assertTrue(all(c.startswith('run:') or c == 'no' and 'is shut' in t for t, c in o))
             self.assertEqual(o[-1][1], 'run:out')
             move = next((c for _, c in o if c.startswith('run:move:')), None)
             if not move:

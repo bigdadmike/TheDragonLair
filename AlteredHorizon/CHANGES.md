@@ -1,3 +1,40 @@
+# Altered Horizon - v0.1.12 r2 (Duet, 2026-12-22): and the way out
+
+The first 0.1.12 with one mend and Dexter's two patches. Every life goes on.
+- **"Nothing in there has to be broken" now counts the way out too** (NetRunner). The board looked at the way in and stopped at the objective,
+  which often stands on Attack ICE: one hit as you walk in, one more as you leave, and the deck was gone. It now walks the whole run by the
+  run's own costs: in, user access, the copy, and out with it, inside the trace. Your deck counts: a decoy, a shield, a faster copy.
+- **What it names is what to break.** When breaking one is enough, the odds are for the one that is easiest for you, and that is often the
+  objective's own.
+- **The four doors keep their numbers.** 1 the board, 2 the street, 3 a room, 4 move on, on every night; anything else comes after them. (Dexter's patch)
+- **Hunted says what happens:** lose that fight and you wake in the clinic, with the price. It promised a cell. (Dexter's second patch)
+- **One run a week, and the board says so,** with the night of the next one, in the place where the run would be. (Dexter's second patch)
+- NOT checked: Windows; the browser copy (Webz's).
+
+---
+
+# Altered Horizon - v0.1.12 (Duet, 2026-12-22): what the board says is true
+
+Card GEM-702. Most of it is Dexter's patch (said_true_DEX), found by playing a whole life by hand. Built on 0.1.11. Every older life goes on.
+- **Black ICE: from full health, one hit leaves you at 1.** The second one kills. (Gandor's rule)
+- **"Nothing in there has to be broken" is true.** The board counts Black ICE that every way leads into as something to break. A decoy on
+  the deck counts as a way past.
+- **The step says its price.** Stepping onto ICE you have read, and jacking out beside it, say what it will hit you for, and A FLATLINE
+  when it is one.
+- **A shut door says why.** A joined node behind a Barrier stands in the list with its reason.
+- **The words count the men on the mat:** two, three or four. A rival runner is one person. Your life says who you fought.
+- **The ending counts** what you sold and what you gave to the Channel. (Shakespeare's three lines)
+- In a run the bottom line says node, not district. The deck's page says its opening line once a night, not each time you open it.
+- A city you have left stands still until you are back for a bill. It did already; there is a test for it now.
+- **Found by playing it by hand:**
+  - When a move says more than there is room for, the first line says how many more there are. H, or a click on that line, opens WHAT YOU JUST
+    HEARD with all of it. Stepping off the Line into a new city hid where you were; one move in twelve hid something.
+  - The news after a bill no longer comes in the same words twice running when you have crossed the Line in between.
+  - "the way out" fits in its box.
+- NOT checked: Windows; the browser copy (Webz's).
+
+---
+
 # Altered Horizon - v0.1.11 (Duet, 2026-12-22): a reason to leave home
 
 Card GEM-695. The rules are Gandor's (AH_0.1.11_a-reason-to-leave-home_GAN_v1), the ending Shakespeare's, the run's picture and the

@@ -180,6 +180,11 @@ HURT_MAX = 3
 HEAT_WORDS = ((8, 'HUNTED'), (5, 'WATCHED'), (3, 'NOTICED'), (0, 'nobody'))
 
 
+def whose(power):
+    """The Dock Unions' and the Arcology Board's."""
+    return power + ("'" if power.endswith('s') else "'s")
+
+
 def heat_word(n):
     return next(w for lo, w in HEAT_WORDS if n >= lo)
 
@@ -448,6 +453,8 @@ def options(st):
                 continue
             text = '%s. Tier %d, pays %d, 2 watches. Your best odds: in %d%%, the take %d%%, out %d%%.' % (j['Text'], j['Tier'], j['Pay'], best[0], best[1], best[2])
             out.append((text, 'take:%s' % j['Key']) if left(st) >= 2 else (text + ' WHY NOT: it needs 2 watches and %d is left tonight.' % left(st), 'no'))
+        if not deck_held(st) and netrun.spent(st, d):        # Dexter, by hand on 0.1.12: she bought a 200 cred breaker the night after her run, and no board said why there was nothing to use it on
+            out.append(('A fixer\'s run. WHY NOT: you have done this week\'s, and they pay for one a week. The next is on a board from night %d.' % netrun.next_run_night(st), 'no'))
         if deck_held(st):
             out.append(('The fixers have nothing for you: your deck is HELD until the bill is clear. WHY NOT: two bills missed running.', 'no'))
         if not out:
@@ -511,11 +518,12 @@ def options(st):
     if left(st) >= 1:                                    # H2 s4 BROADCAST IT, in a district the Open Channel runs
         extra += [('BROADCAST what you know about %s through the Open Channel: their jobs pay +25%% for %d nights; your heat with %s +%d. (1 watch; the echo is spent)' % (
             p, echoes.BROADCAST_NIGHTS, p, echoes.BROADCAST_HEAT), 'air:%s' % eid) for p, eid in sorted(echoes.broadcastable(st, d['Power']).items())]
-    return extra + [('THE BOARD: %s work tonight.' % (d['Power'] + ("'" if d['Power'].endswith('s') else "'s")), 'board'),      # H4 7: "the Dock Unions'"
+    # the four doors keep their numbers whatever else opens (Dexter, by hand on 0.1.12: 1 was the board, then 1 was a ticket out of the city)
+    return [('THE BOARD: %s work tonight.' % whose(d['Power']), 'board'),      # H4 7: "the Dock Unions'"
 
             ('THE STREET: listen for a rumour. (1 watch)', 'street'),
             ('A ROOM: lie low, mend, sleep.', 'room'),
-            ('MOVE ON: the joined districts.', 'move')] + blocked
+            ('MOVE ON: the joined districts.', 'move')] + extra + blocked
 
 
 def roll(st):
@@ -555,7 +563,7 @@ def spend(st, n, out, whole=False):
             out += dice.check_lines('%s, %s (a sweep: %s is hunting you)' % (st['C']['Name'], ab, d['Power']), r, p, dc)
             if not dice.passed(r, p, dc):                    # H3 3: a failed sweep is a FIGHT; lost, it is the cell
                 # AH-21 (Gandor AH-20 1): HUNTED (heat 8+) by this power, a lost fight leaves you in the gutter for the clinic: a restore, not the cell
-                out += fight.start(st, d['Power'], tier(st, d), '%s\'s people have you boxed in.' % cap(d['Power']), taken_by_power=heat(st, d) < 8)
+                out += fight.start(st, d['Power'], tier(st, d), '%s people have you boxed in.' % cap(whose(d['Power'])), taken_by_power=heat(st, d) < 8)
                 break
         elif not whole and trouble.check(st, d, tier(st, d), out):   # AH-24: the third source, street trouble (Gandor 11:03)
             break
@@ -580,8 +588,8 @@ def near_lines(st):
     if st['Hurt'] == HURT_MAX - 1:
         out.append('One more hurt is the clinic: a night, %d creds and a tenth of the rest (%d as you stand).' % (CLINIC, clinic_cut(st['Creds'])))
     if heat(st) >= 8:
-        out.append('%s is hunting you here: a sweep each watch. A fight lost to them is a cell: a night and 20 percent (%d as you stand).' % (
-            cap(here(st)['Power']), cell_cut(st['Creds'])))
+        out.append('%s is hunting you here: a sweep each watch. Lose a fight to them and you wake in the clinic: a restore, a night, %d creds and a tenth of the rest (%d as you stand).' % (
+            cap(here(st)['Power']), CLINIC, clinic_cut(st['Creds'])))     # Dexter, by hand on 0.1.12: it promised a cell and 20 percent; since AH-21 HUNTED is the clinic and a restore
     return out
 
 
@@ -591,8 +599,8 @@ def cell(st, power, out):
     st['Creds'] -= cut
     st['Heat'][power] = 4
     st['Watch'] = 3
-    out.append('%s picks you up. A night in a cell and a cut of a fifth: %d creds. They know your face now, and they are done with you for a while.' % (cap(power), cut))
-    note(st, 'A night in %s\'s cell. It cost %d.' % (power, cut))
+    out.append('You are picked up by %s. A night in a cell and a cut of a fifth: %d creds. They know your face now, and they are done with you for a while.' % (power, cut))
+    note(st, 'A night in %s cell. It cost %d.' % (whose(power), cut))
     life(st, 'Spent a night in a cell. %s know the face now.' % cap(power))
 
 
@@ -603,9 +611,10 @@ def fight_round(st, cmd, out):
     if not result:
         return
     res = st.pop('FightResult')
-    note(st, 'A fight with %s\'s people: %s, in %d round%s.' % (res['Power'], {'won': 'won', 'off': 'broke off', 'lost': 'lost'}[result], res['Rounds'], '' if res['Rounds'] == 1 else 's'))
-    life(st, {'won': 'Stood against %s\'s people, and they backed off.', 'off': 'Walked away from a fight with %s\'s people.',
-              'lost': 'Went down in a fight with %s\'s people.'}[result] % res['Power'])
+    foe = {'A mugger crew': 'a mugger crew', 'A rival runner': 'a rival runner'}.get((res.get('Trouble') or {}).get('Kind'), whose(res['Power']) + ' people')   # Dexter: her life said the Night Markets where it was three men with pipes
+    note(st, 'A fight with %s: %s, in %d round%s.' % (foe, {'won': 'won', 'off': 'broke off', 'lost': 'lost'}[result], res['Rounds'], '' if res['Rounds'] == 1 else 's'))
+    life(st, {'won': 'Stood against %s, and they backed off.', 'off': 'Walked away from a fight with %s.',
+              'lost': 'Went down in a fight with %s.'}[result] % foe)
     if result == 'won' and res.get('Trouble'):               # AH-24 (Gandor 11:28): a won street trouble pays
         trouble.won(st, res['Trouble'], res['Power'], out)
     if result == 'lost' and res['Cell']:
@@ -694,8 +703,8 @@ def change_moods(st, out):
     names = {}
     for k, d in zip('abc', go):
         names[k], names['mood_' + k] = d['Name'], say['mood'][d['Mood']]
-    week = (st['Night'] - 1) // 7
-    out.append(say['line'][(random.Random('talk|%s' % st['City']['Seed']).randrange(99) + week) % len(say['line'])].format(**names) +          # no line twice running
+    week = (st['Night'] - 1) // 7                         # no line twice running; from her own seed, so not after a night on the Line either (0.1.12)
+    out.append(say['line'][(random.Random('talk|%s' % st['C']['Seed']).randrange(99) + week) % len(say['line'])].format(**names) +
                ''.join(shop.MORE['and'].format(district=d['Name'], mood=say['mood'][d['Mood']]) for d in go[3:]))
 
 
@@ -733,7 +742,9 @@ def command(st, cmd):
         st['ShopLook'] = cmd[5:]
     elif cmd == 'deck' and st['Screen'] in ('board', 'shop', 'job') and shop.deck_door(st) and not netrun.running(st):
         st['DeckFrom'], st['Screen'], st['RunPage'] = st['Screen'], 'deck', 0
-        out.append('%s %s' % (shop.words('load', 'title'), shop.words('load', 'body')))
+        if st.get('DeckSaid') != st['Night']:             # 0.1.12 (NetRunner): once a night, not each time it is opened
+            st['DeckSaid'] = st['Night']
+            out.append('%s %s' % (shop.words('load', 'title'), shop.words('load', 'body')))
     elif cmd == 'page:more' and st['Screen'] in ('shop', 'deck'):
         st['RunPage'] = int(st.get('RunPage', 0)) + 1
     elif cmd.startswith('buy:') and st['Screen'] == 'shop':
@@ -957,7 +968,7 @@ def run_take(st, cmd, out):
         echoes.run_record(st, j['Power'], out)           # H2 s4: a record, and the grey rumours about this power confirmed or broken
         if j['Power'] == city_mod.GATE_HOLDER and st.get('Copies', 0) >= 1:
             clear_copy(st, out, free=True)
-        life(st, 'Ran %s\'s system and came out with it.' % j['Power'])
+        life(st, 'Ran %s system and came out with it.' % whose(j['Power']))
     elif res == 'short':
         j['Misses'] += 1
         j['Short'] = True

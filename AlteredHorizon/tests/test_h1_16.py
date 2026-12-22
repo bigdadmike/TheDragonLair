@@ -61,7 +61,7 @@ class TheCuts(unittest.TestCase):
         self.assertTrue(any(l.startswith('One more hurt is the clinic: a night, 40 creds and a tenth') for l in out))
         self.assertFalse(any('One more hurt' in l for l in game.command(st, 'back')))          # not again this night
         st['Heat'][game.here(st)['Power']] = 8
-        self.assertTrue(any('a cell: a night and 20 percent' in l for l in game.command(st, 'back')))
+        self.assertTrue(any('you wake in the clinic: a restore, a night' in l for l in game.command(st, 'back')))
 
 
 class TheBill(unittest.TestCase):

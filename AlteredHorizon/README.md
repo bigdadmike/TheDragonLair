@@ -1,5 +1,7 @@
 **To install (once, and after each update):** double-click `Install-Game.cmd`. It checks for Python, adds pygame for you if it is missing, and puts Altered Horizon on your Desktop and in Start > Simulacrum Studios with its own icon. Your saves stay in this folder. (0.1.8.1)
 
+**New in 0.1.12:** what the board says about a run is true, the way out included, Black ICE says its price before you step, and H shows everything the last move said.
+
 **New in 0.1.11:** dangerous districts pay much more, the city's moods move after every bill, somebody at the back of the board sells
 better programs for your deck (it holds 4 memory), a run is drawn as you play it, and the ending is a page of its own.
 The game saves itself after every move; Go on, on the first screen, brings you back.
@@ -53,6 +55,7 @@ What is in AH-2:
   cut and puts you back on the street. Nobody dies.
 - **Your own dice:** the game shows the roll it needs and you type your d20.
 - **The journal** (J): numbered entries, Gold Box style.
+- **What you just heard** (H): all of the last move's words, when there are more than the window has room for.
 - The frame ends when you hold 5,000 creds: "the city has noticed you".
 Every number in altered/game.py is a first draft for Gandor to rule. Mouse: click an option, or a district to go there.
 CHECKED (Linux): 11 tests (12 seeds played to the end by a bot; own dice; Story's one mercy); the window played by its

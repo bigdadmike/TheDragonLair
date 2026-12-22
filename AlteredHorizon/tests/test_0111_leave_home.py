@@ -272,12 +272,14 @@ class TheDeck(unittest.TestCase):
                 if not hit:
                     continue
                 run['Position'], hit['Revealed'] = system.neighbors(run['System'], hit['Id'])[0], True
+                run['Health'] = 3 if seed % 2 else 1                        # Gandor 10:09: from full health the first hit leaves her at 1
+                price = netrun.run_mod.black_hit(run, hit['Ice']['Damage']) if hit['Ice']['Type'] == 'Black' else hit['Ice']['Damage']
                 netrun.command(st, 'run:prog')
                 text = next(t for t, c in netrun.options(st) if c.endswith(':' + hit['Id']))
                 you, deck, st['Own'] = run['Health'], run['Integrity'], [1]
                 netrun.command(st, 'run:use:brk-3:' + hit['Id'])
                 lost = you - run['Health'] if hit['Ice']['Type'] == 'Black' else deck - run['Integrity']
-                self.assertIn('a miss hits %s for %d' % ('you' if hit['Ice']['Type'] == 'Black' else 'the deck', max(lost, hit['Ice']['Damage'])), text)
+                self.assertIn('a miss hits %s for %d' % ('you' if hit['Ice']['Type'] == 'Black' else 'the deck', max(lost, price)), text)
                 self.assertEqual('FLATLINE' in text, bool(run['Flatline']))
                 for k in told:
                     told[k] += k in text
@@ -322,8 +324,9 @@ class TheBoardsLine(unittest.TestCase):
                         if n not in seen and not (i and i['Type'] == 'Barrier'):
                             seen.add(n), todo.append(n)
                 text = netrun.long_odds(st, j['Run'])
-                self.assertEqual('Nothing in there has to be broken.' in text, goal in seen)
-                self.assertEqual('has to be broken: about' in text, goal not in seen)
+                free = goal in seen and netrun.paid_way_out(live, netrun.loadout(st))     # 0.1.12 r2: and she gets out with it (test_0112 plays it)
+                self.assertEqual('Nothing in there has to be broken.' in text, free)
+                self.assertEqual('has to be broken: about' in text, not free)
                 self.assertEqual('There is Black ICE.' in text, any(n['Ice'] and n['Ice']['Type'] == 'Black' for n in live['Nodes']))
                 both.add(goal in seen)
         self.assertEqual(both, {True, False})

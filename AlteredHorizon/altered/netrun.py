@@ -30,6 +30,8 @@ A button that would finish the trace says so. The board says what has to be brok
   breaker is weaker than the system's ICE. Programs are bought at the back of the board, and the deck's 4 memory is held to (shop.py, 0.1.11).
 NOT BUILT: the handshake (Jedi's code-breaking puzzle: it needs typed digits in the window); parts for the deck; perks;
   the story's own systems."""
+import heapq
+import itertools
 import json
 import os
 import zlib
@@ -124,6 +126,17 @@ def key_for(st):
     return 'run:week%d' % week_of(st)
 
 
+def spent(st, d=None):
+    """True where a run would be on this board (tier 2 up) had she not taken this week's."""
+    d = d or st['City']['Districts'][st['At']]
+    return key_for(st) in st['Done'] and tier_of(st, d) >= RUN_FROM_TIER
+
+
+def next_run_night(st):
+    """The first night of next week, when the boards have a run again."""
+    return (week_of(st) + 1) * 7 + 1
+
+
 def offer(st, d=None):
     """This week's run, as this district's fixer offers it: {'Key', 'Tier', 'System' (a template)}; None if she has
     taken one this week or the district is tier 1. (The pay is the board's: 4 x the tier's pay there.)"""
@@ -168,7 +181,7 @@ def long_odds(st, o):
     hardest = max([int(i['Strength']) for i in ice_catalog() if int(i['Tier']) == int(t['Tier'])] or [0])
     mine = best_breaker(st)
     say = shop.words('run_line')
-    if not has_to_break(o):
+    if not has_to_break(o, st):
         said = say['no_barrier']
     else:
         breaker, n = board_odds(st, o)
@@ -185,29 +198,114 @@ def as_run(o):
     return live
 
 
-def has_to_break(o):
-    """The hardest Barrier she cannot walk round on her way to the objective, or None. Only a Barrier stops her (options())."""
+def has_to_break(o, st=None):
+    """The ICE she cannot do the job without breaking, or None when there is a way in, the copy, and a way out with it, all on what her
+    deck and she can take, inside the trace (NetRunner, 0.1.12: the first count stopped at the objective, and it often stands on Attack ICE
+    that hits the deck once as she walks in and once more as she leaves). When breaking one is enough it is the one that is easiest for
+    her, the objective's own first; when it takes more than one, the hardest of the easiest lot."""
     live = as_run(o)
-    seen, todo = {live['Entry']}, [live['Entry']]
+    deck = loadout(st) if st is not None else []
+    key = (json.dumps(live, sort_keys=True), tuple(p['Id'] for p in deck))
+    if key not in _BREAKS:
+        if len(_BREAKS) > 200:
+            _BREAKS.clear()
+        _BREAKS[key] = _lot(live, deck)
+    return _BREAKS[key]
+
+
+_BREAKS = {}
+
+
+def _lot(live, deck):
+    if paid_way_out(live, deck):
+        return None
+    mine = [p for p in deck if p['Category'] == 'Breaker']
+    stands = [n for n in live['Nodes'] if n['Ice'] and n['Ice']['Type'] in ('Barrier', 'Attack', 'Black')]
+
+    def hard(n):
+        odds = max([run_mod.match_chance(p, n['Ice']) for p in mine] or [0])
+        return (-odds, int(n['Ice']['Strength']), not n['Objective'])
+    for size in (1, 2, 3):
+        lots = [sorted(lot, key=hard) for lot in itertools.combinations(stands, size) if paid_way_out(live, deck, [n['Id'] for n in lot])]
+        if lots:
+            return min(lots, key=lambda lot: [hard(n) for n in reversed(lot)])[-1]['Ice']
+    return max(stands, key=hard)['Ice'] if stands else None
+
+
+def paid_way_out(live, deck, broken=()):
+    """Can she walk in, copy the objective and leave with it, and break nothing but these? run.py's own costs and hits, counted without
+    dice: a decoy eats one hit on the way in (never the one on leaving), a shield soaks for the deck, a Utility halves the copy."""
+    at = {n['Id']: n for n in live['Nodes']}
+    ways = {i: system.neighbors(live, i) for i in at}
+    tricks = [p for p in deck if p['Category'] in ('Decoy', 'Shield')]
+    copy_ticks = 2 if any(p['Category'] == 'Utility' for p in deck) else 4
+    breaker = min((p for p in deck if p['Category'] == 'Breaker'), key=lambda p: int(p['Ticks']), default=None)
+
+    def cost(alarm, base):
+        return max(1, base + alarm // 3)
+    ticks = alarm = 0
+    for _ in broken:                                                         # one try each, and it holds
+        ticks += cost(alarm, int(breaker['Ticks'])) if breaker else 0
+        alarm = min(10, alarm + (int(breaker['Noise']) if breaker else 0))
+    # ticks first, so the quickest is looked at first: (ticks, alarm, node, copied, health, deck, shield, decoys, when each trick is ready)
+    todo = [(ticks, alarm, live['Entry'], False, run_mod.FULL_HEALTH, INTEGRITY, 0, 0, (0,) * len(tricks))]
+    seen = {}
     while todo:
-        for nid in system.neighbors(live, todo.pop()):
-            if nid in seen:
+        ticks, alarm, here, copied, health, whole, shield, decoys, ready = heapq.heappop(todo)
+        key = (-ticks, -alarm, health, whole, shield, decoys) + tuple(-max(r - ticks, 0) for r in ready)
+        old = seen.setdefault((here, copied), [])
+        if any(all(x >= y for x, y in zip(k, key)) for k in old):
+            continue
+        old.append(key)
+        ice = at[here]['Ice'] if here not in broken else None
+        if copied:
+            left = [health, whole + shield]
+            if ice and ice['Type'] == 'Attack':
+                left[1] -= int(ice['Damage'])
+            if ice and ice['Type'] == 'Black':
+                left[0] -= run_mod.black_hit({'Health': health}, ice['Damage'])
+            if min(left) > 0:
+                return True
+        after = []
+        if at[here]['Objective'] and not copied:
+            t = ticks + cost(alarm, 3) * (int(at[here]['Access']) < 2)
+            after.append((t + cost(alarm, copy_ticks), alarm, here, True, health, whole, shield, decoys, ready))
+        for i, p in enumerate(tricks):
+            if (decoys > 2 if p['Category'] == 'Decoy' else shield > 8):
                 continue
-            seen.add(nid)
-            n = system.node(live, nid)
-            if n['Ice'] and n['Ice']['Type'] == 'Barrier':
-                continue                                  # stopped there
-            if n['Objective']:
-                return None
-            todo.append(nid)
-    every = [n['Ice'] for n in live['Nodes'] if n['Ice'] and n['Ice']['Type'] == 'Barrier']
-    return max(every, key=lambda i: int(i['Strength'])) if every else None
+            t = max(ticks, ready[i]) + cost(alarm, int(p['Ticks']))
+            again = ready[:i] + (t + int(p['Cooldown']),) + ready[i + 1:]
+            if p['Category'] == 'Decoy':
+                after.append((t, min(10, alarm + int(p['Noise'])), here, copied, health, whole, shield, decoys + 1, again))
+            else:
+                after.append((t, alarm, here, copied, health, whole, shield + int(p['Strength']), decoys, again))
+        for nid in ways[here]:
+            ice = at[nid]['Ice'] if nid not in broken else None
+            if ice and ice['Type'] == 'Barrier':
+                continue
+            t, a, h, w, sh, d = ticks + cost(alarm, 1), alarm, health, whole, shield, decoys
+            if ice and d:
+                d -= 1
+            elif ice and ice['Type'] == 'Sentry':
+                a = min(10, a + 3)
+            elif ice and ice['Type'] == 'Tracer':
+                t += 3
+            elif ice and ice['Type'] == 'Attack':
+                soaked = min(sh, int(ice['Damage']))
+                sh, w = sh - soaked, w - (int(ice['Damage']) - soaked)
+            elif ice and ice['Type'] == 'Black':
+                h -= run_mod.black_hit({'Health': h}, ice['Damage'])
+            after.append((t, a, nid, copied, h, w, sh, d, ready))
+        for s in after:
+            if s[0] < TRACE and s[4] > 0 and s[5] > 0:
+                heapq.heappush(todo, s)
+    return False
 
 
 def board_odds(st, o):
-    """(her best loaded breaker against that Barrier, the percent a try), as the run's own button will show it (heat with the power
+    """(her best loaded breaker against that ICE, the percent a try), as the run's own button will show it (heat with the power
     not counted: it is "about"). (None, None) when nothing has to be broken, or there is no breaker on the deck."""
-    wall = has_to_break(o)
+    wall = has_to_break(o, st)
     breakers = [p for p in loadout(st) if p['Category'] == 'Breaker']
     if not wall or not breakers:
         return None, None
@@ -284,9 +382,24 @@ def _miss(run, p, ice):
         return ''
     hit = int(ice['Damage'])
     if ice['Type'] == 'Black':
+        hit = run_mod.black_hit(run, hit)
         return '; a miss hits you for %d%s' % (hit, ', A FLATLINE' if hit >= run['Health'] else '')
     hit = max(0, hit - run['ShieldPoints'])
     return '; a miss hits the deck for %d%s' % (hit, ', AND THAT IS THE DECK' if hit >= run['Integrity'] else '') if hit else ''
+
+
+def _step(run, ice, leaving=False):
+    """What the ICE's own hit costs her, on the button, when she steps onto it or jacks out beside it. Only for ICE she has read."""
+    if not ice or not run_mod.ice_active(ice) or ice['Type'] not in ('Attack', 'Black'):
+        return ''
+    hit = int(ice['Damage'])
+    if run['DecoyCharges'] > 0 and not leaving:                  # run.py sends any ICE after a decoy, Black ICE too
+        return ''
+    if ice['Type'] == 'Black':
+        hit = run_mod.black_hit(run, hit)
+        return '' if run['BufferLeft'] > 0 else '; it hits you for %d%s' % (hit, ', A FLATLINE' if hit >= run['Health'] else '')
+    hit = max(0, hit - run['ShieldPoints'])
+    return '; it hits the deck for %d%s' % (hit, ', AND THAT IS THE DECK' if hit >= run['Integrity'] else '') if hit else ''
 
 
 def _ticks(run, cost):
@@ -354,16 +467,19 @@ def options(st):
         cool = cooling(run)
         wait = [('Wait. %s. (%s)' % (', '.join('%s cools down in %d' % (p['Name'], n) for p, n in cool), _ticks(run, 1)), 'run:wait')] if cool else []
         return _page(st, o, wait + [('Back.', 'run:back')])
-    o = []
+    o, shut = [], []
     for nid in system.neighbors(live, run['Position']):
         n = system.node(live, nid)
         if not n['Revealed']:
             continue
         ice = n['Ice']
         if run_mod.ice_active(ice) and ice['Type'] == 'Barrier':
-            continue                                       # blocked: lines() says by what; break it first
+            read = n['Visited'] or n['Id'] in run['Scanned']
+            shut.append(('%s, %s is shut. WHY NOT: %s. Break it, or find a way round.' % (
+                nid, n['Kind'], '%s is a Barrier' % ice['Name'] if read else 'a Barrier stands there'), 'no'))
+            continue
         cost = run_mod.action_cost(run, 1)
-        o.append(('Move to %s, %s. (%s; %s)' % (nid, n['Kind'], _ice_words(run, n), _ticks(run, cost)), 'run:move:%s' % nid))
+        o.append(('Move to %s, %s. (%s; %s)' % (nid, n['Kind'], _ice_words(run, n), _ticks(run, cost) + (_step(run, ice) if n['Visited'] or nid in run['Scanned'] else '')), 'run:move:%s' % nid))
     last = []
     if uses(st) or cooling(run):
         last.append(('Run a program.', 'run:prog'))
@@ -377,8 +493,8 @@ def options(st):
         last.append(('Copy %s. (%s)' % ('the objective' if here['Objective'] else 'the data here, worth %d' % int(here['Loot']), _ticks(run, run_mod.action_cost(run, base))), 'run:copy'))
     hit = run_mod.ice_active(here['Ice']) and here['Ice']['Type'] in ('Attack', 'Black')
     last.append(('Jack out%s.%s' % (' with the objective' if run['ObjectiveDone'] else ', the job undone',
-                                    (' (%s gets one more hit in)' % here['Ice']['Name']) if hit else ''), 'run:out'))
-    return _page(st, o, last)
+                                    (' (%s gets one more hit in%s)' % (here['Ice']['Name'], _step(run, here['Ice'], leaving=True))) if hit else ''), 'run:out'))
+    return _page(st, o + shut, last)
 
 
 def _page(st, many, last, more='run:more'):

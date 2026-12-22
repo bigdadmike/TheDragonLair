@@ -122,11 +122,20 @@ def _damage(run, amount):
     return left
 
 
+FULL_HEALTH = 3
+
+
+def black_hit(run, amount):
+    """Gandor, 2026-12-22 10:09: from full health one hit never takes the last point. It leaves her at 1; the second one kills."""
+    return min(int(amount), FULL_HEALTH - 1) if run['Health'] >= FULL_HEALTH else int(amount)
+
+
 def _health_damage(run, amount):
     """Black ICE hurts the runner, not the deck. At 0 health the runner flatlines. Returns what was taken."""
     if run['BufferLeft'] > 0:
         run['BufferLeft'] -= 1
         return 0
+    amount = black_hit(run, amount)
     run['Health'] -= amount
     if run['Health'] <= 0:
         run['Health'] = 0
