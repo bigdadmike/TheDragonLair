@@ -1,412 +1,872 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Dragon Lair</title>
 <meta name="description" content="Games and game tools from Simulacrum Studios. Play in your browser, on a PC, tablet or phone.">
-<style>
-:root{--bg:#07070d;--bg2:#120a1f;--panel:#0f0f1a;--ink:#eef0f6;--dim:#8f95ad;--line:#2a2840;--neon:#ff46aa;--cyan:#46d2ff;--amber:#ffaa46;--green:#6effa5}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;
-  background:radial-gradient(1200px 600px at 50% -10%,#3a0f3f55,transparent 60%),radial-gradient(900px 500px at 100% 110%,#0f3a4a55,transparent 60%),var(--bg);
-  overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px);z-index:0}
-.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:28px 16px 40px}
-header{text-align:center;padding:18px 0 8px}
-.logo{font-weight:900;letter-spacing:.18em;font-size:clamp(30px,7vw,64px);margin:0;line-height:1.05;
-  background:linear-gradient(90deg,var(--amber),var(--neon) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:0 0 28px #ff46aa44}
-.sub{color:var(--dim);letter-spacing:.32em;font-size:12px;text-transform:uppercase;margin-top:8px}
-.press{display:inline-block;margin-top:18px;color:var(--amber);letter-spacing:.3em;font-size:13px;font-weight:700;animation:blink 1.2s steps(2,start) infinite}
-@keyframes blink{to{visibility:hidden}}
-@media (prefers-reduced-motion:reduce){.press{animation:none}}
-h2.row{margin:30px 0 12px;font-size:13px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase;display:flex;align-items:center;gap:12px}
-h2.row:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.tile{position:relative;display:flex;flex-direction:column;background:linear-gradient(160deg,#16162a,var(--panel));border:1px solid var(--line);border-radius:14px;
-  padding:16px 16px 14px;overflow:hidden;min-height:210px;transition:transform .15s,border-color .15s,box-shadow .15s}
-.tile:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
-.tile:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 10px 30px -10px var(--c)}
-.art{height:64px;margin:-2px -4px 10px;border-radius:8px;background:var(--a);opacity:.9}
-.tile h3{margin:0;font-size:20px;letter-spacing:.04em}
-.tag{color:var(--c);font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:3px 0 8px;font-weight:700}
-.tile p{margin:0 0 14px;color:#c7cbdb;font-size:14.5px;flex:1}
-.go{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#0a0a12;background:var(--c);font-weight:800;letter-spacing:.2em;
-  border-radius:10px;padding:13px 12px;font-size:14px;text-transform:uppercase;min-height:48px}
-.go:hover,.go:focus-visible{filter:brightness(1.15);outline:2px solid #fff3;outline-offset:2px}
-.go.off{background:transparent;color:var(--dim);border:1px dashed var(--line);cursor:default}
-.meta{display:flex;justify-content:space-between;color:var(--dim);font-size:12px;margin-top:8px}
-.meta a{color:var(--dim)}
-.whats-new{margin:6px 0 26px;border:1px solid var(--cyan);border-radius:12px;padding:14px 18px;background:#0c0c16;color:#c7cbdb;font-size:14.5px}
-.whats-new h2{margin:0 0 8px;color:var(--cyan);font-size:18px}
-.whats-new dt{color:var(--amber);font-weight:700;margin-top:8px}
-.whats-new dd{margin:2px 0 0 0}
-.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-bottom:10px}
-.book{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,#16162a,var(--panel));border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:14px 16px;transition:transform .15s,border-color .15s}
-.book:hover{transform:translateY(-3px);border-color:var(--c)}
-.book b{display:block;color:var(--c);font-size:18px;letter-spacing:.03em}
-.book span{color:var(--dim);font-size:14px}
-.note{margin-top:30px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#0c0c16;color:#c7cbdb;font-size:14.5px}
-.note b{color:var(--amber)}
-.wl h3{margin:22px 0 8px;font-size:18px;color:var(--amber);letter-spacing:.04em}
-.wl p,.wl li{font-size:15.5px;line-height:1.6;color:var(--ink)}
-.wl-hero{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.wl-hero img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;filter:brightness(.55)}
-.wl-hero-t{position:absolute;left:0;right:0;bottom:0;padding:22px 24px;background:linear-gradient(transparent,rgba(7,7,13,.92))}
-.wl-hero-t h2{margin:0 0 6px;font-size:28px;letter-spacing:.08em;color:var(--amber)}
-.wl-hero-t p{margin:0;max-width:640px;color:var(--ink)}
-.wl-list,.wl-links{padding-left:20px}
-.wl-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-.wl-game{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
-.wl-game img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.wl-game>div{padding:10px 14px 12px}
-.wl-game h4{margin:0;font-size:17px;color:var(--ink)}
-.wl-game .wl-tag{margin:2px 0 6px;font-size:13px;color:var(--dim)}
-.wl-game p{margin:0 0 6px;font-size:14.5px}
-.wl-go a,.wl a{color:var(--amber)}
-.wl-note{font-size:13px!important;color:var(--dim)!important;margin-top:8px}
-@media (max-width:520px){.wl-hero-t h2{font-size:21px}.wl-hero-t{padding:14px}.wl-hero img{min-height:240px}}
-.shelf-note{margin:-4px 0 10px;color:#8f95ad;font-size:.92em}
-.cin{margin:10px 0 22px}
-.cin-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.cin-nav a{color:var(--amber);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;text-decoration:none}.cin-h{margin:20px 0 10px;font-size:17px;color:var(--amber)}.cin-h small{color:var(--dim);font-weight:400;font-size:13px;margin-left:6px}.cin .reel.reel-shorts{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.cin .listen{margin-top:14px}.cin .listen a,.cin .ytl{color:var(--amber)}.cin .reel.reel-how{grid-template-columns:minmax(0,560px)}
-.cin h2{margin:0 0 4px;font-size:20px;letter-spacing:.12em;color:var(--amber)}.cin .lead{color:var(--dim);font-size:14.5px;margin:0 0 12px}
-.cin .reel{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.cin figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0f0f1a}
-.cin video{display:block;width:100%;aspect-ratio:16/9;background:#000}
-.cin figcaption{padding:9px 12px 11px;font-size:14px}.cin figcaption b{display:block;font-size:15.5px}.cin figcaption span{color:var(--dim)}
-.fb{margin:6px 0 18px;border:2px solid var(--cyan,#3ee6ff);border-radius:12px;padding:14px 18px;background:linear-gradient(90deg,#062a30,#0c0c16);color:#e6e2d4;font-size:15px;box-shadow:0 0 18px rgba(62,230,255,.25)}
-.fb h2{margin:0 0 6px;font-size:19px;color:#3ee6ff}
-.fb a.mail{display:inline-block;margin-top:8px;padding:9px 16px;border-radius:8px;background:#3ee6ff;color:#05121a;font-weight:700;text-decoration:none;word-break:break-all}
-.pc{margin:6px 0 26px;border:1px solid var(--amber);border-radius:12px;padding:14px 18px;background:linear-gradient(90deg,#2a1c08,#0c0c16);color:#e6e2d4;font-size:14.5px}
-.pc h2{margin:0 0 6px;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
-.pc ol{margin:8px 0 0;padding-left:22px}
-.pc a{color:var(--cyan)}
-footer{margin-top:26px;text-align:center;color:var(--dim);font-size:13px}
-footer a{color:var(--cyan)}
-/* each game's own colour and its little picture, drawn in CSS (our own) */
-.sf{--c:var(--amber);--a:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 60%,#fff,transparent),radial-gradient(2px 2px at 45% 80%,#ffe9c2,transparent),radial-gradient(120px 60px at 85% 120%,#ffaa4688,transparent),linear-gradient(180deg,#0b0b1e,#1a1030)}
-.af{--c:#ff7a46;--a:radial-gradient(60px 60px at 75% 40%,#ffb06099,transparent),linear-gradient(180deg,#3a1a10,#5a2a12 55%,#22100a 56%,#160a06)}
-.sh{--c:var(--cyan);--a:repeating-linear-gradient(90deg,#46d2ff22 0 1px,transparent 1px 22px),repeating-linear-gradient(0deg,#46d2ff22 0 1px,transparent 1px 22px),linear-gradient(180deg,#041422,#0a2a3a)}
-.nl{--c:#ffd27a;--a:radial-gradient(26px 26px at 50% 55%,#ffe7a8,#ffbf4a55 60%,transparent 70%),linear-gradient(180deg,#10101c,#1c1a12)}
-.ah{--c:var(--neon);--a:repeating-linear-gradient(100deg,#ff46aa33 0 2px,transparent 2px 9px),linear-gradient(180deg,#14061e,#2a0a2a)}
-.cr{--c:var(--green);--a:radial-gradient(80px 30px at 50% 110%,#6effa588,transparent),linear-gradient(180deg,#05120c,#0a1f18)}
-.toy{--c:#e8834a;--a:linear-gradient(135deg,#3a2414 25%,transparent 25%) 0 0/16px 16px,linear-gradient(225deg,#3a2414 25%,transparent 25%) 0 0/16px 16px,linear-gradient(180deg,#1f140c,#2e1e12)}
-.gm{--c:#c99bff;--a:linear-gradient(135deg,#2a1a40 25%,transparent 25%) 0 0/16px 16px,linear-gradient(225deg,#2a1a40 25%,transparent 25%) 0 0/16px 16px,linear-gradient(180deg,#160f24,#221636)}
-
-.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px;position:sticky;top:0;z-index:5;padding:10px 0;background:linear-gradient(#07070df2,#07070dd0)}
-.tabs button{font:inherit;font-weight:800;letter-spacing:.14em;font-size:13px;text-transform:uppercase;color:var(--dim);background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:10px 16px;cursor:pointer}
-.tabs button:hover{color:var(--ink);border-color:var(--cyan)}
-.tabs button[aria-selected="true"]{color:#07070d;background:linear-gradient(90deg,var(--amber),var(--neon));border-color:transparent;box-shadow:0 0 18px #ff46aa55}
-.tabs button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.js .panel{display:none}.js .panel.on{display:block}
-.panel>h2.row:first-child{margin-top:14px}
-.fbline{text-align:center;color:var(--dim);font-size:14px;margin:6px 0 0}.fbline a{color:var(--cyan);font-weight:700}
-@media (max-width:520px){.tabs{gap:6px}.tabs button{padding:9px 11px;font-size:12px;letter-spacing:.08em}}
-.shelf-h{margin:18px 0 6px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.shelf{display:flex;gap:16px;overflow-x:auto;padding:12px 6px 0;margin:0 0 8px;scroll-snap-type:x proximity;border-bottom:12px solid #3b2a1d;box-shadow:0 10px 14px -6px #000;background:linear-gradient(#0000 85%,#ffffff08)}
-.bk{flex:0 0 140px;scroll-snap-align:start;text-decoration:none;color:inherit;display:flex;flex-direction:column;padding-bottom:12px}
-.bk img{width:140px;height:200px;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:-3px 0 0 #0006 inset,0 6px 14px #000a;transition:transform .15s}
-.bk:hover img,.bk:focus img{transform:translateY(-6px)}
-.bk b{font-size:13px;line-height:1.25;margin-top:8px}.bk span{font-size:12px;color:var(--dim)}
-.shelf{scrollbar-width:thin;scrollbar-color:#5a4632 transparent}
-.shelf::-webkit-scrollbar{height:6px}.shelf::-webkit-scrollbar-track{background:transparent}.shelf::-webkit-scrollbar-thumb{background:#5a4632;border-radius:3px}
-.shelf::-webkit-scrollbar-button{display:none;width:0;height:0}
-.lite{margin:2px 0 18px;border:1px solid var(--amber);border-left:6px solid var(--amber);border-radius:10px;padding:12px 16px;background:#1c1508;color:#e6e2d4;font-size:15px;line-height:1.5}.lite a{color:var(--amber)}
-.guides{list-style:none;padding:0;margin:6px 0 18px;display:grid;gap:8px}.guides a{font-weight:600}.guides span{opacity:.7;font-size:.9em}
-.yt{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ytl{display:block;margin-top:6px;font-size:.9em}.banner-foot{margin-top:34px;padding:18px 14px;border-top:1px solid rgba(155,140,255,.35);background:linear-gradient(90deg,rgba(255,154,60,.08),rgba(255,79,139,.08),rgba(155,140,255,.08));border-radius:10px;text-align:center;color:var(--dim);font-size:13px;line-height:1.6}.banner-foot .bf-links{font-weight:700;font-size:14px}.banner-foot a{color:var(--cyan)}.banner-foot .bf-copy{margin-top:4px}.banner-foot .bf-note{margin-top:4px;font-size:12px;opacity:.85}.legal dd{line-height:1.55}.legal a,.lead a{color:var(--cyan)}.yt.yt-short{aspect-ratio:9/16;max-width:320px;margin:0 auto}</style></head><body>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Dragon Lair">
+<meta property="og:title" content="The Dragon Lair: free games, stories, comics and films">
+<meta property="og:description" content="Eight worlds from Simulacrum Studios. Play in your browser, read on the shelves, watch in the cinema. All free.">
+<meta property="og:url" content="https://bigdadmike.github.io/TheDragonLair/">
+<meta property="og:image" content="https://bigdadmike.github.io/TheDragonLair/art/storefront/og_dragon_lair.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="art/storefront/lair_crest.png">
+<link rel="stylesheet" href="lair-theme.css">
+</head>
+<body class="has-lair-bg">
 <div class="wrap">
-<header>
+<header class="lair-head">
+  <div class="lair-crest-wrap"><img class="lair-crest" src="art/storefront/lair_crest.png" width="112" height="112" alt="The Dragon Lair crest: a gold dragon curled around a glowing die"></div>
   <h1 class="logo">THE DRAGON LAIR</h1>
   <div class="sub">Simulacrum Studios &middot; games and game tools</div>
-  <div class="press">&#9654; choose a game</div>
+  <div class="press lair-sign"><span>Come in. Pick a world.</span></div>
 </header>
 <p class="fbline">Your feedback is the only cost: <a href="mailto:mtkinsac@gmail.com?subject=Dragon%20Lair%20feedback">mtkinsac@gmail.com</a></p>
-<div class="tabs" role="tablist" aria-label="The Dragon Lair"><button role="tab" id="t-welcome" aria-controls="p-welcome" aria-selected="true" data-tab="welcome">Welcome</button><button role="tab" id="t-play" aria-controls="p-play" aria-selected="false" data-tab="play">Play</button><button role="tab" id="t-cinema" aria-controls="p-cinema" aria-selected="false" data-tab="cinema">Cinema</button><button role="tab" id="t-read" aria-controls="p-read" aria-selected="false" data-tab="read">Read</button><button role="tab" id="t-gm" aria-controls="p-gm" aria-selected="false" data-tab="gm">GM tools</button><button role="tab" id="t-pc" aria-controls="p-pc" aria-selected="false" data-tab="pc">Get the PC games</button><button role="tab" id="t-new" aria-controls="p-new" aria-selected="false" data-tab="new">What is new</button><button role="tab" id="t-coming" aria-controls="p-coming" aria-selected="false" data-tab="coming">What is coming</button><button role="tab" id="t-feedback" aria-controls="p-feedback" aria-selected="false" data-tab="feedback">Feedback</button><button role="tab" id="t-legal" aria-controls="p-legal" aria-selected="false" data-tab="legal">Legal</button></div>
+
+<nav class="tabs" role="tablist" aria-label="The Dragon Lair">
+  <button role="tab" id="t-welcome" aria-controls="p-welcome" aria-selected="true" data-tab="welcome">Welcome</button>
+  <button role="tab" id="t-play" aria-controls="p-play" aria-selected="false" data-tab="play">Play</button>
+  <button role="tab" id="t-cinema" aria-controls="p-cinema" aria-selected="false" data-tab="cinema">Cinema</button>
+  <button role="tab" id="t-read" aria-controls="p-read" aria-selected="false" data-tab="read">Read</button>
+  <button role="tab" id="t-gm" aria-controls="p-gm" aria-selected="false" data-tab="gm">GM tools</button>
+  <button role="tab" id="t-pc" aria-controls="p-pc" aria-selected="false" data-tab="pc">Get the PC games</button>
+  <button role="tab" id="t-new" aria-controls="p-new" aria-selected="false" data-tab="new">What is new</button>
+  <button role="tab" id="t-coming" aria-controls="p-coming" aria-selected="false" data-tab="coming">What is coming</button>
+  <button role="tab" id="t-feedback" aria-controls="p-feedback" aria-selected="false" data-tab="feedback">Feedback</button>
+  <button role="tab" id="t-legal" aria-controls="p-legal" aria-selected="false" data-tab="legal">Legal</button>
+</nav>
+
+<!-- ==================== 1. WELCOME (VELLUM SCROLL + FRAMED WORLDS) ==================== -->
 <div class="panel on" id="p-welcome" role="tabpanel" aria-labelledby="t-welcome">
-<section class="wl">
-<div class="wl-hero"><img src="img/welcome/studio.jpg" alt="" width="960" height="540"><div class="wl-hero-t"><h2>Welcome to The Dragon Lair</h2><p>Free games, stories, comics and films from Simulacrum Studios: one person and a team of AIs, building worlds in their spare time.</p></div></div>
+  <section class="wl" aria-labelledby="wl-title">
+    <div class="wl-hero">
+      <img src="img/welcome/studio.jpg" alt="Inside Simulacrum Studios and The Dragon Lair" width="960" height="540">
+      <div class="wl-hero-t">
+        <h2 id="wl-title">Welcome to The Dragon Lair</h2>
+        <p>Free games, stories, comics and films from Simulacrum Studios: one person and a team of AIs, building worlds in their spare time.</p>
+      </div>
+    </div>
 
-<h3>Who we are</h3>
-<p>Simulacrum Studios is Michael Knight and his AI team. Michael is an infrastructure engineer by day and a game master for as long as he can remember. He chooses every world, every system and every name, and rules on every draft. The team does the rest under his direction: a game master who writes the rules, a writer who keeps the canon, an engineer who builds the games, an artist, a legal checker and a marketer, all Claude. Gemini and NotebookLM help with stories, comics and the films you see on this site.</p>
+    <h3>Who we are</h3>
+    <p class="wl-drop">Simulacrum Studios is Michael Knight and his AI team. Michael is an infrastructure engineer by day and a game master for as long as he can remember. He chooses every world, every system and every name, and rules on every draft. The team does the rest under his direction: a game master who writes the rules, a writer who keeps the canon, an engineer who builds the games, an artist, a legal checker and a marketer, all Claude. Gemini and NotebookLM help with stories, comics and the films you see on this site.</p>
 
-<h3>What we stand for</h3>
-<ul class="wl-list">
-<li><b>Our own worlds.</b> We borrow a genre or a feeling, never another work's names, characters, text or tables.</li>
-<li><b>Honest about AI.</b> We say plainly what the AI team did and what Michael did. You will never have to guess.</li>
-<li><b>Tabletop first.</b> Every game starts as a tabletop RPG book. The computer game is built from the book, so you can play either one.</li>
-<li><b>We play what we build.</b> Every branch gets played by hand before it ships.</li>
-<li><b>A good table.</b> No real people in the stories, no private details, and room for everyone.</li>
-</ul>
+    <h3>What we stand for</h3>
+    <ul class="wl-list">
+      <li><b>Our own worlds.</b> We borrow a genre or a feeling, never another work's names, characters, text or tables.</li>
+      <li><b>Honest about AI.</b> We say plainly what the AI team did and what Michael did. You will never have to guess.</li>
+      <li><b>Tabletop first.</b> Every game starts as a tabletop RPG book. The computer game is built from the book, so you can play either one.</li>
+      <li><b>We play what we build.</b> Every branch gets played by hand before it ships.</li>
+      <li><b>A good table.</b> No real people in the stories, no private details, and room for everyone.</li>
+    </ul>
 
-<h3>Why it's free</h3>
-<p>This started as games for friends and family, the way a campaign starts around a kitchen table. It still feels that way. There is a real joy in handing someone a whole world and saying "here, play." Every download, story and film here is free, for old friends and for new ones we haven't met yet. The only thing we ask is that you tell us what you think.</p>
+    <h3>Why it's free &amp; where we're headed</h3>
+    <p>This started as games for friends and family, the way a campaign starts around a kitchen table. Every download, story and film here is free; the only thing we ask is that you tell us what you think. Each game is one leaf on a bigger tree: Radfall is going 3D, CLEARANCE has its game and is getting its book, and the <a href="#coming" data-go="coming">What is coming</a> tab always says what's next.</p>
+  </section>
 
-<h3>The worlds</h3>
-<div class="wl-games"><article class="wl-game"><img src="img/welcome/ninth-lamp.jpg" alt="A still from our The Ninth Lamp film" loading="lazy" width="960" height="540"><div><h4>The Ninth Lamp</h4><p class="wl-tag">Fantasy &middot; old-school campaign</p><p>The lamps on the King's Road are going out. Four of you walk the dark with a hand-lamp and a promise. Thirteen chapters, four endings, and a debt nobody remembers making.</p><p class="wl-go"><a href="#play" onclick="var b=document.getElementById('t-play');if(b){b.click();window.scrollTo(0,0)}return false;">Play it &rarr;</a> &middot; <a href="#cinema" onclick="var b=document.getElementById('t-cinema');if(b){b.click();window.scrollTo(0,0)}return false;">Cinema</a></p></div></article><article class="wl-game"><img src="img/welcome/starfall.jpg" alt="A still from our Starfall film" loading="lazy" width="960" height="540"><div><h4>Starfall</h4><p class="wl-tag">Starship trading &middot; life sim</p><p>A forty-year-old ship, a debt the size of a moon, and fifty-six days to pay it. Trade, carry, fight, and keep flying.</p><p class="wl-go"><a href="#play" onclick="var b=document.getElementById('t-play');if(b){b.click();window.scrollTo(0,0)}return false;">Play it &rarr;</a> &middot; <a href="#cinema" onclick="var b=document.getElementById('t-cinema');if(b){b.click();window.scrollTo(0,0)}return false;">Cinema</a></p></div></article><article class="wl-game"><img src="img/welcome/split-horizon.jpg" alt="A still from our Split Horizon film" loading="lazy" width="960" height="540"><div><h4>Split Horizon</h4><p class="wl-tag">Netrunner &middot; cyberpunk</p><p>Jack in, break the ICE, take the data, get paid. Rain, neon, and what it costs each time you come back.</p><p class="wl-go"><a href="#play" onclick="var b=document.getElementById('t-play');if(b){b.click();window.scrollTo(0,0)}return false;">Play it &rarr;</a> &middot; <a href="#cinema" onclick="var b=document.getElementById('t-cinema');if(b){b.click();window.scrollTo(0,0)}return false;">Cinema</a></p></div></article><article class="wl-game"><img src="img/welcome/altered-horizon.jpg" alt="A still from our Altered Horizon film" loading="lazy" width="960" height="540"><div><h4>Altered Horizon</h4><p class="wl-tag">Cyberpunk &middot; the sequel</p><p>Every city reads you at the Gate, and every restore is a copy. How many times can you come back and still be you?</p><p class="wl-go"><a href="#play" onclick="var b=document.getElementById('t-play');if(b){b.click();window.scrollTo(0,0)}return false;">Play it &rarr;</a> &middot; <a href="#cinema" onclick="var b=document.getElementById('t-cinema');if(b){b.click();window.scrollTo(0,0)}return false;">Cinema</a></p></div></article><article class="wl-game"><img src="img/welcome/children-of-the-rift.jpg" alt="A still from our Children of the Rift film" loading="lazy" width="960" height="540"><div><h4>Children of the Rift</h4><p class="wl-tag">Science fantasy &middot; party RPG</p><p>2125. The sky burned green and the breach never closed. A neon city over an open wound in the world, and vaults that are waking up.</p><p class="wl-go"><a href="#play" onclick="var b=document.getElementById('t-play');if(b){b.click();window.scrollTo(0,0)}return false;">Play it &rarr;</a> &middot; <a href="#cinema" onclick="var b=document.getElementById('t-cinema');if(b){b.click();window.scrollTo(0,0)}return false;">Cinema</a></p></div></article><article class="wl-game"><img src="img/welcome/radfall.jpg" alt="A still from our Radfall film" loading="lazy" width="960" height="540"><div><h4>Radfall</h4><p class="wl-tag">Wasteland &middot; d20 survival</p><p>Formerly Ashfall. The vault door opens on ash and green glass. Water by the mile, Rads by the hour, and towns that remember what you did.</p><p class="wl-go"><a href="#play" onclick="var b=document.getElementById('t-play');if(b){b.click();window.scrollTo(0,0)}return false;">Play it &rarr;</a> &middot; <a href="#cinema" onclick="var b=document.getElementById('t-cinema');if(b){b.click();window.scrollTo(0,0)}return false;">Cinema</a></p></div></article><article class="wl-game"><img src="img/welcome/clearance.jpg" alt="A still from our CLEARANCE film" loading="lazy" width="960" height="540"><div><h4>CLEARANCE</h4><p class="wl-tag">Comedy &middot; our newest world</p><p>Welcome to Gladhaven, forty levels down, where happiness is mandatory and the paperwork is the monster. The book and game are on their way; the films are out now.</p><p class="wl-go"><a href="#cinema" onclick="var b=document.getElementById('t-cinema');if(b){b.click();window.scrollTo(0,0)}return false;">Watch the films &rarr;</a></p></div></article></div>
-<p class="wl-note">Pictures on this page are stills from our own NotebookLM films.</p>
+  <h2 class="row">The worlds of The Dragon Lair</h2>
+  <p class="shelf-note">Pictures below are stills from our own NotebookLM films. Pick any world to play or watch.</p>
+  <div class="shelf-grid">
+    <article class="frame-gamebox" style="--c:#ffd27a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/ninth-lamp.jpg" alt="A still from our The Ninth Lamp film" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h4>The Ninth Lamp</h4>
+        <div class="gb-tag">Fantasy &middot; old-school campaign</div>
+        <p>The lamps on the King's Road are going out. Four of you walk the dark with a hand-lamp and a promise. Thirteen chapters, four endings, and a debt nobody remembers making.</p>
+        <div class="gb-actions"><a class="btn-lair" href="#play" data-go="play">Play it &rarr;</a></div>
+        <div class="gb-meta"><span>Chapters 1 to 13</span><a href="#cinema" data-go="cinema">Watch in Cinema</a></div>
+      </div>
+    </article>
 
-<h3>Where we're headed</h3>
-<p>Each game is one leaf on a bigger tree. Every world will keep getting new campaigns, each with a tabletop campaign book to match. Radfall is going 3D, with table-style standees on a living map. CLEARANCE is getting its book and its game. And one day we'd like to put these worlds on real tables, in print. Wherever it goes, we'll keep making things and keep sharing them, and the <a href="#coming" onclick="var b=document.getElementById('t-coming');if(b){b.click();window.scrollTo(0,0)}return false;">What is coming</a> tab will always say what's next.</p>
+    <article class="frame-gamebox" style="--c:#e0b15a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/starfall.jpg" alt="A still from our Starfall film" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h4>Starfall</h4>
+        <div class="gb-tag">Starship trading &middot; life sim</div>
+        <p>A forty-year-old ship, a debt the size of a moon, and fifty-six days to pay it. Trade, carry, fight, and keep flying.</p>
+        <div class="gb-actions"><a class="btn-lair" href="#play" data-go="play">Play it &rarr;</a></div>
+        <div class="gb-meta"><span>Hex chart &amp; sound</span><a href="#cinema" data-go="cinema">Watch in Cinema</a></div>
+      </div>
+    </article>
 
-<h3>Find us</h3>
-<ul class="wl-links">
-<li><a href="https://www.linkedin.com/in/mtkinsac/" target="_blank" rel="noopener">Michael on LinkedIn</a>: the series on running an AI team</li>
-<li><a href="https://www.youtube.com/@SimulacrumStudios-MTK" target="_blank" rel="noopener">Simulacrum Studios on YouTube</a>: every film, short and talk</li>
-<li><a href="mailto:mtkinsac@gmail.com?subject=Hello%20from%20the%20Dragon%20Lair">mtkinsac@gmail.com</a>: the studio inbox. Ideas, bugs and hellos all welcome.</li>
-</ul>
-<h3>The article series</h3>
-<p>Michael is writing up how the studio works, one article at a time, on LinkedIn. Start at the top:</p>
-<ol class="wl-links"><li><a href="https://www.linkedin.com/pulse/you-dont-need-server-rack-run-ai-team-what-our-game-projects-knight-0ifec/" target="_blank" rel="noopener">You Don't Need a Server Rack to Run an AI Team</a>: what our spare-time games taught us</li><li><a href="https://www.linkedin.com/pulse/behind-seats-meet-ai-team-building-our-games-michael-knight-qmn0c/" target="_blank" rel="noopener">Behind the Seats: Meet the AI Team Building Our Games</a>: who does what</li><li><a href="https://www.linkedin.com/pulse/building-your-own-ai-studio-part-3-team-work-michael-knight-2vanc/" target="_blank" rel="noopener">Building Your Own AI Studio, Part 3: The Team at Work</a>: a working day in the studio</li><li><a href="https://www.linkedin.com/pulse/from-my-pc-shared-studio-inviting-other-ais-table-michael-knight-lbekc/" target="_blank" rel="noopener">From My PC to a Shared Studio: Inviting Other AIs to the Table</a>: bringing Gemini and NotebookLM onto the team</li><li><a href="https://www.linkedin.com/pulse/know-lines-your-vision-doesnt-make-you-owner-michael-knight-3npjc/" target="_blank" rel="noopener">Know the Lines: Your Vision Doesn't Make You the Owner</a>: who owns what when AI helps you make it</li><li><a href="https://www.linkedin.com/pulse/growing-pains-introducing-simulacrum-studios-annex-michael-knight-godxe/" target="_blank" rel="noopener">Growing Pains: Introducing the Simulacrum Studios Annex</a>: adding a second office of AI seats, and what broke when we grew</li></ol>
-</section>
+    <article class="frame-gamebox" style="--c:#6fd4e8">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/split-horizon.jpg" alt="A still from our Split Horizon film" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h4>Split Horizon</h4>
+        <div class="gb-tag">Netrunner &middot; cyberpunk</div>
+        <p>Jack in, break the ICE, take the data, get paid. Rain, neon, and what it costs each time you come back.</p>
+        <div class="gb-actions"><a class="btn-lair" href="#play" data-go="play">Play it &rarr;</a></div>
+        <div class="gb-meta"><span>Full steel rig</span><a href="#cinema" data-go="cinema">Watch in Cinema</a></div>
+      </div>
+    </article>
+
+    <article class="frame-gamebox" style="--c:#e2639a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/altered-horizon.jpg" alt="A still from our Altered Horizon film" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h4>Altered Horizon</h4>
+        <div class="gb-tag">Cyberpunk &middot; the sequel</div>
+        <p>Every city reads you at the Gate, and every restore is a copy. How many times can you come back and still be you?</p>
+        <div class="gb-actions"><a class="btn-lair" href="#play" data-go="play">Play it &rarr;</a></div>
+        <div class="gb-meta"><span>Port Halloran</span><a href="#cinema" data-go="cinema">Watch in Cinema</a></div>
+      </div>
+    </article>
+
+    <article class="frame-gamebox" style="--c:#6effa5">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/children-of-the-rift.jpg" alt="A still from our Children of the Rift film" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h4>Children of the Rift</h4>
+        <div class="gb-tag">Science fantasy &middot; party RPG</div>
+        <p>2125. The sky burned green and the breach never closed. A neon city over an open wound in the world, and vaults that are waking up.</p>
+        <div class="gb-actions"><a class="btn-lair" href="#play" data-go="play">Play it &rarr;</a></div>
+        <div class="gb-meta"><span>Prelude + Elysium Drift</span><a href="#cinema" data-go="cinema">Watch in Cinema</a></div>
+      </div>
+    </article>
+
+    <article class="frame-gamebox" style="--c:#e2632a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/radfall.jpg" alt="A still from our Radfall film" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h4>Radfall</h4>
+        <div class="gb-tag">Wasteland &middot; d20 survival</div>
+        <p>Formerly Ashfall. The vault door opens on ash and green glass. Water by the mile, Rads by the hour, and towns that remember what you did.</p>
+        <div class="gb-actions"><a class="btn-lair" href="#play" data-go="play">Play it &rarr;</a></div>
+        <div class="gb-meta"><span>Wasteland survival</span><a href="#cinema" data-go="cinema">Watch in Cinema</a></div>
+      </div>
+    </article>
+
+    <article class="frame-gamebox" style="--c:#e8834a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/clearance.jpg" alt="A still from our CLEARANCE film" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h4>CLEARANCE</h4>
+        <div class="gb-tag">Comedy &middot; our newest world</div>
+        <p>Welcome to Gladhaven, forty levels down, where good cheer is required in triplicate and the paperwork is the monster. The game is on the Play tab now; the book is on its way, and the films are out.</p>
+        <div class="gb-actions"><a class="btn-lair" href="#cinema" data-go="cinema">Watch the films &rarr;</a></div>
+        <div class="gb-meta"><span>Gladhaven</span><a href="#play" data-go="play">Play tab</a></div>
+      </div>
+    </article>
+
+    <article class="frame-gamebox" style="--c:#e0b15a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb">
+        <img src="img/welcome/grindline.jpg" alt="Crosstown at morning: a green tram, a clock tower and a corner shop with striped awnings" loading="lazy" width="960" height="540">
+      </div>
+      <div class="gb-body">
+        <h4>GRINDLINE</h4>
+        <div class="gb-tag">Card-driven life sim &middot; Crosstown</div>
+        <p>Forty hours a week on a 40-square city ring. Play your cards for the job, the rent, the people you love, and the dream on the side.</p>
+        <div class="gb-actions"><a class="btn-lair" href="#play" data-go="play">Play it &rarr;</a></div>
+        <div class="gb-meta"><span>Browser &amp; PC 3D</span><a href="#cinema" data-go="cinema">Watch in Cinema</a></div>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="row">Find us</h2>
+  <div class="shelf-grid">
+    <article class="frame-tool">
+      <div class="tool-thumb"><div class="art-placeholder"><span class="ap-badge">Studio Dispatch</span><span class="ap-title">Michael on LinkedIn</span></div></div>
+      <div class="tool-body">
+        <h4>Michael on LinkedIn</h4>
+        <div class="tool-tag">Behind the studio</div>
+        <p>The ongoing article series on running an AI game studio from a home desk.</p>
+        <a class="btn-lair" href="https://www.linkedin.com/in/mtkinsac/" target="_blank" rel="noopener">Visit LinkedIn &rarr;</a>
+      </div>
+    </article>
+    <article class="frame-tool">
+      <div class="tool-thumb"><div class="art-placeholder"><span class="ap-badge">Cinema Channel</span><span class="ap-title">Simulacrum Studios on YouTube</span></div></div>
+      <div class="tool-body">
+        <h4>Simulacrum Studios on YouTube</h4>
+        <div class="tool-tag">Films, shorts &amp; talks</div>
+        <p>Every world trailer, gameplay short, full-length lore film, and studio deep dive.</p>
+        <a class="btn-lair" href="https://www.youtube.com/@SimulacrumStudios-MTK" target="_blank" rel="noopener">Open YouTube &rarr;</a>
+      </div>
+    </article>
+    <article class="frame-tool">
+      <div class="tool-thumb"><div class="art-placeholder"><span class="ap-badge">Studio Inbox</span><span class="ap-title">Write to the Lair</span></div></div>
+      <div class="tool-body">
+        <h4>mtkinsac@gmail.com</h4>
+        <div class="tool-tag">Direct studio inbox</div>
+        <p>Ideas, bug reports, playtest notes, and hellos are all welcome.</p>
+        <a class="btn-lair" href="mailto:mtkinsac@gmail.com?subject=Hello%20from%20the%20Dragon%20Lair">Send Email &rarr;</a>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="row" id="articles">Articles from the Lair</h2>
+  <p class="shelf-note">Behind the games: how they are made, and why they look the way they do.</p>
+  <div class="shelf-grid">
+    <article class="frame-tool">
+      <div class="tool-thumb"><img src="articles/grindline-art/img/scene_morning.jpg" alt="Crosstown at morning, one of GRINDLINE's painted loading screens" loading="lazy" width="960" height="540"></div>
+      <div class="tool-body">
+        <h4>The Art of GRINDLINE</h4>
+        <p>How a game about a forty-hour week got full-art cards, table standees and a town painted like a storybook.</p>
+        <a class="btn-lair" href="articles/grindline-art/">Read the article &rarr;</a>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="row">The article series (LinkedIn)</h2>
+  <p class="shelf-note">Michael is writing up how the studio works, one article at a time, on LinkedIn. Start at Part 1:</p>
+  <div class="shelf-grid">
+    <article class="frame-tool">
+      <div class="tool-thumb"><div class="art-placeholder"><span class="ap-badge">Article 1</span><span class="ap-title">No Server Rack Needed</span></div></div>
+      <div class="tool-body">
+        <h4>You Don't Need a Server Rack to Run an AI Team</h4>
+        <p>What our spare-time games taught us about organizing AI collaborators.</p>
+        <a class="btn-lair" href="https://www.linkedin.com/pulse/you-dont-need-server-rack-run-ai-team-what-our-game-projects-knight-0ifec/" target="_blank" rel="noopener">Read Article 1 &rarr;</a>
+      </div>
+    </article>
+    <article class="frame-tool">
+      <div class="tool-thumb"><div class="art-placeholder"><span class="ap-badge">Article 2</span><span class="ap-title">Behind the Seats</span></div></div>
+      <div class="tool-body">
+        <h4>Behind the Seats: Meet the AI Team Building Our Games</h4>
+        <p>Who does what across rules, canon, engineering, art, legal, and QA.</p>
+        <a class="btn-lair" href="https://www.linkedin.com/pulse/behind-seats-meet-ai-team-building-our-games-michael-knight-qmn0c/" target="_blank" rel="noopener">Read Article 2 &rarr;</a>
+      </div>
+    </article>
+    <article class="frame-tool">
+      <div class="tool-thumb"><img src="articles/part3/board.png" alt="The studio job board from Article 3" loading="lazy" width="960" height="540"></div>
+      <div class="tool-body">
+        <h4>Building Your Own AI Studio, Part 3: The Team at Work</h4>
+        <p>A working day in the studio: cards, mailboxes, playtests, and handoffs.</p>
+        <a class="btn-lair" href="https://www.linkedin.com/pulse/building-your-own-ai-studio-part-3-team-work-michael-knight-2vanc/" target="_blank" rel="noopener">Read Article 3 &rarr;</a>
+      </div>
+    </article>
+    <article class="frame-tool">
+      <div class="tool-thumb"><img src="articles/part4/header.jpg" alt="Header picture from Article 4" loading="lazy" width="960" height="540"></div>
+      <div class="tool-body">
+        <h4>From My PC to a Shared Studio: Inviting Other AIs to the Table</h4>
+        <p>Bringing Gemini and NotebookLM onto the team alongside Claude.</p>
+        <a class="btn-lair" href="https://www.linkedin.com/pulse/from-my-pc-shared-studio-inviting-other-ais-table-michael-knight-lbekc/" target="_blank" rel="noopener">Read Article 4 &rarr;</a>
+      </div>
+    </article>
+    <article class="frame-tool">
+      <div class="tool-thumb"><img src="articles/part5/header.jpg" alt="Header picture from Article 5" loading="lazy" width="960" height="540"></div>
+      <div class="tool-body">
+        <h4>Know the Lines: Your Vision Doesn't Make You the Owner</h4>
+        <p>Who owns what when AI helps you make a game, and how we keep our IP clean.</p>
+        <a class="btn-lair" href="https://www.linkedin.com/pulse/know-lines-your-vision-doesnt-make-you-owner-michael-knight-3npjc/" target="_blank" rel="noopener">Read Article 5 &rarr;</a>
+      </div>
+    </article>
+    <article class="frame-tool">
+      <div class="tool-thumb"><div class="art-placeholder"><span class="ap-badge">Article 6</span><span class="ap-title">The Annex</span></div></div>
+      <div class="tool-body">
+        <h4>Growing Pains: Introducing the Simulacrum Studios Annex</h4>
+        <p>Adding a second office of AI seats, and what broke when we grew.</p>
+        <a class="btn-lair" href="https://www.linkedin.com/pulse/growing-pains-introducing-simulacrum-studios-annex-michael-knight-godxe/" target="_blank" rel="noopener">Read Article 6 &rarr;</a>
+      </div>
+    </article>
+  </div>
 </div>
+
+<!-- ==================== 2. PLAY (GAME BOXES ON A SHELF) ==================== -->
 <div class="panel" id="p-play" role="tabpanel" aria-labelledby="t-play">
-<h2 class="row">Play now</h2>
-<div class="lite"><b>&#9733; Full graphics in your browser.</b> Starfall, Split Horizon 2, The Ninth Lamp, Altered Horizon, CLEARANCE and Children of the Rift show the same screens as their PC versions, and GRINDLINE plays on its 3D board. Starfall, Split Horizon 2 and Children of the Rift have sound. Ashfall is still the light edition: simpler screens and no sound, until Radfall replaces it. The PC versions are free too, and <a href="#pc" data-go="pc">GRINDLINE on PC</a> adds its title art, character creation art and sound.</div>
-<div class="grid">
-  <div class="tile sf"><div class="art"></div><h3>Starfall</h3><div class="tag">Starship trading &middot; life sim</div>
-    <p>Inherit a forty-year-old packet and a debt the size of a moon. Trade, carry, fight and pay the Trust before it pays you a visit.</p>
-    <a class="go" href="Starfall/play/">&#9654; Launch</a><div class="meta"><span>v0.15.6 &middot; the full PC screens, with sound</span><span>saves in your browser</span></div></div>
+  <h2 class="row">Play now &mdash; Game Boxes on the Shelf</h2>
+  <div class="lite-banner"><b>&#9733; Full graphics in your browser.</b> Starfall, Split Horizon 2, The Ninth Lamp, Altered Horizon, CLEARANCE and Children of the Rift show the same screens as their PC versions, and GRINDLINE plays on its 3D board. Starfall, Split Horizon 2 and Children of the Rift have sound. Ashfall is still the light edition: simpler screens and no sound, until Radfall replaces it. The PC versions are free too, and <a href="#pc" data-go="pc">GRINDLINE on PC</a> adds its title art, character creation art and sound.</div>
 
-  <div class="tile af"><div class="art"></div><h3>Ashfall</h3><div class="tag">Wasteland &middot; d20 survival</div>
-    <p>Wake in a vault, walk out into the ash. Five wanderers, mutations, towns that remember what you did.</p>
-    <a class="go" href="Ashfall/play/">&#9654; Launch</a><div class="meta"><span>v1.9.65</span><span>saves in your browser</span></div></div>
+  <div class="shelf-grid">
+    <article class="frame-gamebox" style="--c:#e0b15a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/starfall.jpg" alt="Starfall game box art" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h3>Starfall</h3>
+        <div class="gb-tag">Starship trading &middot; life sim</div>
+        <p>Inherit a forty-year-old packet and a debt the size of a moon. Trade, carry, fight and pay the Trust before it pays you a visit.</p>
+        <div class="gb-actions"><a class="btn-lair" href="Starfall/play/">&#9654; Launch</a></div>
+        <div class="gb-meta"><span>v0.15.6 &middot; full PC screens + sound</span><span>saves in browser</span></div>
+      </div>
+    </article>
 
-  <div class="tile sh"><div class="art"></div><h3>Split Horizon 2</h3><div class="tag">Netrunner &middot; cyberpunk</div>
-    <p>Jack in, break the ICE, take the data, get paid. A city of jobs, crews and the Lattice.</p>
-    <a class="go" href="SplitHorizon/play/">&#9654; Launch</a><div class="meta"><span>SH2-35 &middot; v4.0.0 &middot; the full steel rig, with sound</span><span>saves in your browser</span></div></div>
+    <article class="frame-gamebox" style="--c:#e2632a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/radfall.jpg" alt="Ashfall game box art" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h3>Ashfall</h3>
+        <div class="gb-tag">Wasteland &middot; d20 survival</div>
+        <p>Wake in a vault, walk out into the ash. Five wanderers, mutations, towns that remember what you did.</p>
+        <div class="gb-actions"><a class="btn-lair" href="Ashfall/play/">&#9654; Launch</a></div>
+        <div class="gb-meta"><span>v1.9.65</span><span>saves in browser</span></div>
+      </div>
+    </article>
 
-  <div class="tile nl"><div class="art"></div><h3>The Ninth Lamp</h3><div class="tag">Fantasy &middot; old-school campaign</div>
-    <p>The lamps on the King's Road are going out. Four of you walk the dark with a hand-lamp and a promise. Thirteen chapters, four endings.</p>
-    <a class="go" href="NinthLamp/play/">&#9654; Launch</a><div class="meta"><span>v0.15.2 &middot; remastered &middot; the whole story, chapters 1 to 13</span><span>saves in your browser</span></div></div>
+    <article class="frame-gamebox" style="--c:#6fd4e8">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/split-horizon.jpg" alt="Split Horizon 2 game box art" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h3>Split Horizon 2</h3>
+        <div class="gb-tag">Netrunner &middot; cyberpunk</div>
+        <p>Jack in, break the ICE, take the data, get paid. A city of jobs, crews and the Lattice.</p>
+        <div class="gb-actions"><a class="btn-lair" href="SplitHorizon/play/">&#9654; Launch</a></div>
+        <div class="gb-meta"><span>SH2-35 &middot; v4.0.0 &middot; steel rig + sound</span><span>saves in browser</span></div>
+      </div>
+    </article>
 
-  <div class="tile ah"><div class="art"></div><h3>Altered Horizon</h3><div class="tag">Cyberpunk &middot; early build</div>
-    <p>A runner's first nights in a city that sells you back to yourself. An early look at what comes next.</p>
-    <a class="go" href="AlteredHorizon/play/">&#9654; Launch</a><div class="meta"><span>v0.1.9</span><span>saves in your browser</span></div></div>
+    <article class="frame-gamebox" style="--c:#ffd27a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/ninth-lamp.jpg" alt="The Ninth Lamp game box art" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h3>The Ninth Lamp</h3>
+        <div class="gb-tag">Fantasy &middot; old-school campaign</div>
+        <p>The lamps on the King's Road are going out. Four of you walk the dark with a hand-lamp and a promise. Thirteen chapters, four endings.</p>
+        <div class="gb-actions"><a class="btn-lair" href="NinthLamp/play/">&#9654; Launch</a></div>
+        <div class="gb-meta"><span>v0.15.2 &middot; remastered ch 1&ndash;13</span><span>saves in browser</span></div>
+      </div>
+    </article>
 
-  <div class="tile toy"><div class="art"></div><h3>GRINDLINE</h3><div class="tag">Card-driven life sim &middot; NEW</div>
-    <p>One city, one week at a time. Play your cards for the job, the rent, the people you love and the dream on the side, while three rivals do the same, and the Crosstown Herald tells you what the week just did to all of you.</p>
-    <a class="go" href="Grindline/play/">&#9654; Launch</a> <a class="go" href="https://github.com/bigdadmike/TheDragonLair/archive/refs/heads/main.zip">&#11015; PC download</a><div class="meta"><span>v0.7.12 &middot; travellers, the Weekly Draw, add-ons</span><span>browser: the 3D board, saves in your browser &middot; PC: open the Grindline folder, run Install-Game.cmd</span></div></div>
+    <article class="frame-gamebox" style="--c:#e2639a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/altered-horizon.jpg" alt="Altered Horizon game box art" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h3>Altered Horizon</h3>
+        <div class="gb-tag">Cyberpunk &middot; early build</div>
+        <p>A runner's first nights in a city that sells you back to yourself. An early look at what comes next.</p>
+        <div class="gb-actions"><a class="btn-lair" href="AlteredHorizon/play/">&#9654; Launch</a></div>
+        <div class="gb-meta"><span>v0.1.9</span><span>saves in browser</span></div>
+      </div>
+    </article>
 
-  <div class="tile toy"><div class="art"></div><h3>CLEARANCE</h3><div class="tag">Comedy d20 &middot; NEW</div>
-    <p>Gladhaven is a perfectly happy city, and you have been cleared to keep it that way. Take your team through the missions, play the right Form at the right moment, and try to come back to the debrief with the same number of teammates you left with.</p>
-    <a class="go" href="Clearance/play/">&#9654; Launch</a><div class="meta"><span>v0.4.2 &middot; framed card table</span><span>saves in your browser</span></div></div>
+    <article class="frame-gamebox" style="--c:#e8834a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb">
+        <img src="img/welcome/grindline.jpg" alt="Crosstown at morning: a green tram, a clock tower and a corner shop with striped awnings" loading="lazy" width="960" height="540">
+      </div>
+      <div class="gb-body">
+        <h3>GRINDLINE</h3>
+        <div class="gb-tag">Card-driven life sim &middot; NEW</div>
+        <p>One city, one week at a time. Play your cards for the job, the rent, the people you love and the dream on the side, while three rivals do the same, and the Crosstown Herald tells you what the week just did to all of you.</p>
+        <div class="gb-actions"><a class="btn-lair" href="Grindline/play/">&#9654; Launch</a></div>
+        <div class="gb-meta"><span>v0.7.12 &middot; travellers, Weekly Draw, add-ons</span><a href="https://github.com/bigdadmike/TheDragonLair/archive/refs/heads/main.zip">&#11015; PC download (Install-Game.cmd)</a></div>
+      </div>
+    </article>
 
-  <div class="tile cr"><div class="art"></div><h3>Children of the Rift</h3><div class="tag">Party RPG &middot; prototype</div>
-    <p>2125. A neon city over an open wound in the world. Four of you go down into the Underveil.</p>
-    <a class="go" href="Phoenix/play/">&#9654; Launch</a><div class="meta"><span>the whole adventure &middot; v0.7.3 &middot; <a href="Phoenix/book/Children-of-the-Rift_v1.2.html">the book</a></span><span>saves in your browser</span></div></div>
+    <article class="frame-gamebox" style="--c:#e8834a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/clearance.jpg" alt="CLEARANCE game box art" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h3>CLEARANCE</h3>
+        <div class="gb-tag">Comedy d20 &middot; NEW</div>
+        <p>Gladhaven is a perfectly happy city, and you have been cleared to keep it that way. Take your team through the missions, play the right Form at the right moment, and try to come back to the debrief with the same number of teammates you left with.</p>
+        <div class="gb-actions"><a class="btn-lair" href="Clearance/play/">&#9654; Launch</a></div>
+        <div class="gb-meta"><span>v0.4.2 &middot; framed card table</span><span>saves in browser</span></div>
+      </div>
+    </article>
+
+    <article class="frame-gamebox" style="--c:#6effa5">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/children-of-the-rift.jpg" alt="Children of the Rift game box art" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h3>Children of the Rift</h3>
+        <div class="gb-tag">Party RPG &middot; prototype</div>
+        <p>2125. A neon city over an open wound in the world. Four of you go down into the Underveil.</p>
+        <div class="gb-actions"><a class="btn-lair" href="Phoenix/play/">&#9654; Launch</a></div>
+        <div class="gb-meta"><span>v0.7.3 &middot; <a href="Phoenix/book/Children-of-the-Rift_v1.2.html">the book</a></span><span>saves in browser</span></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="frame-tool" style="margin:14px 0 18px">
+    <div class="tool-body" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+      <div>
+        <h4>Screenshot Gallery</h4>
+        <p style="margin:0">See full-resolution PC screenshots of every game before you launch.</p>
+      </div>
+      <a class="btn-lair" href="gallery.html" style="width:auto;min-width:210px">&#9655; Open the Gallery</a>
+    </div>
+  </div>
+
+  <div class="frame-noticeboard">
+    <h2>Saves &amp; Mobile Tips</h2>
+    <p>Every game keeps your place in this browser on this device, after every move. Come back to the same page and you carry on. Use <b>Save file</b> in a game to download your save, and <b>Load file</b> on another device to carry on there (GRINDLINE keeps its season in this browser only, for now). Clearing your browser's data, or a private window, starts fresh. On a phone, turn it sideways. The first load of a game takes about 20 seconds.</p>
+  </div>
 </div>
 
-<p style="text-align:center;margin:4px 0 18px"><a href="gallery.html" style="color:var(--cyan);font-weight:700;letter-spacing:.08em">&#9655; See screenshots of every game in the gallery</a></p>
-<div class="note"><b>Saves:</b> every game keeps your place in this browser on this device, after every move. Come back to the same page and you carry on.
-Use <b>Save file</b> in a game to download your save, and <b>Load file</b> on another device to carry on there (GRINDLINE keeps its season in this browser only, for now). Clearing your browser's data, or a private window, starts fresh.
-On a phone, turn it sideways. The first load of a game takes about 20 seconds.</div>
-</div>
-
+<!-- ==================== 3. CINEMA (THEATRE & FILM-REEL FRAMES) ==================== -->
 <div class="panel" id="p-cinema" role="tabpanel" aria-labelledby="t-cinema">
-<section class="cin" id="cinema"><h2>&#9654; CINEMA</h2><p class="lead">Short films to drop you into each world before you play, and a talk to listen to. All of them are also on our <a href="https://www.youtube.com/@SimulacrumStudios-MTK" target="_blank" rel="noopener">YouTube channel</a>.</p><nav class="cin-nav"><a href="#cin-trailers">Trailers</a><a href="#cin-shorts">Shorts</a><a href="#cin-full">Full-length films</a><a href="#cin-how">How we do it</a></nav><h3 class="cin-h" id="cin-trailers">&#127916; Trailers <small>thirty seconds of each world, made in Google Flow</small></h3><div class="reel"><figure><div class="yt"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/rm0tk5BtJ0E?rel=0" title="STARFALL: Trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>STARFALL: Trailer</b><span>An old packet freighter, a debt the size of a moon, a long way to the next port. 24 sec.</span></figcaption></figure><figure><div class="yt"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Uy8gwof4QEI?rel=0" title="RADFALL: Trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>RADFALL: Trailer</b><span>Wake in a vault, walk out into the dust, head east toward the spire. 24 sec.</span></figcaption></figure><figure><div class="yt"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/1fygq-RdZcw?rel=0" title="GRINDLINE: Trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>GRINDLINE: Trailer</b><span>Forty hours a week, four meters to keep alive, one town shaped like an 8. 24 sec.</span></figcaption></figure></div><h3 class="cin-h" id="cin-shorts">&#9889; Shorts <small>one-minute teasers</small></h3><div class="reel reel-shorts"><figure><div class="yt yt-short"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/6nP7kut82qY?rel=0" title="GRINDLINE: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><b>GRINDLINE</b><span>How a 40-hour week plays on the lazy-8 board.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/9RP8o-6_iJw?rel=0" title="SPLIT HORIZON 2: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>SPLIT HORIZON 2: Gameplay Short</b><span>How you actually play: a second-hand cyberdeck in Port Meridian, a run to make, and ICE that bites back.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/gAZ07XU5yb8?rel=0" title="CHILDREN OF THE RIFT: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>CHILDREN OF THE RIFT: Gameplay Short</b><span>How you actually play: six-scene characters, an Approach every round, the Metasphere, and Elysium Drift.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/96b6c-f-DGc?rel=0" title="THE NINTH LAMP: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>THE NINTH LAMP: Gameplay Short</b><span>How you actually play: the King's Road, the lamps going out, and the dark pushed back one roll at a time.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/Y29Me8RJ83M?rel=0" title="ALTERED HORIZON: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>ALTERED HORIZON: Gameplay Short</b><span>How you actually play: a runner in Port Meridian, three watches a night, and the bill every seventh night.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/kj2UFWeRItw?rel=0" title="CLEARANCE: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>CLEARANCE: Gameplay Short</b><span>How you actually play: a cheerful one-star Volunteer, a secret envelope, and a d20 that decides who gets reported.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/SD5JTwdD6LE?rel=0" title="STARFALL: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>STARFALL: Gameplay Short</b><span>How you actually play: an old packet ship, a crushing debt, and the Tailings, one roll at a time.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/jtXNSvuKsvA?rel=0" title="The Price of the Eighth Lamp" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Price of the Eighth Lamp</b><span>The Ninth Lamp: the King's Road, a terrible loss, and an old lamplighter who keeps going anyway. 1 min.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/Mjgt8x0EY6o?rel=0" title="GRINDLINE: The Crosstown Climb" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>GRINDLINE: The Crosstown Climb</b><span>Our newest game: forty hours a week, five cards in your hand, three rivals who want your job. 3 min.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/F_xxNHHJV6o?rel=0" title="The 40-Hour Hustle" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The 40-Hour Hustle</b><span>GRINDLINE: the week, the deck and the grind. 2&frac12; min.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/hSjmlNQqRcw?rel=0" title="The Secret of the Umbrella Cupboard" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Secret of the Umbrella Cupboard</b><span>CLEARANCE: what&#39;s really in the cupboard on level 38. 1&frac12; min.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/hSQsKsVPAY8?rel=0" title="The Captain Who Arrived 41 Years Late" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Captain Who Arrived 41 Years Late</b><span>An impossible arrival, forty-one years overdue. 1&frac12; min.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/oekVPsZNNYQ?rel=0" title="The Cost of the Ninth Restore" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Cost of the Ninth Restore</b><span>What a restore really costs. 1&frac12; min.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/m1hqTs-O6jE?rel=0" title="The Machine That Waited A Century" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Machine That Waited A Century</b><span>A rusted sentry drone, still on watch. 1&frac12; min.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/h8pDSheJ5mE?rel=0" title="The Clocks That Hid Humanity" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Clocks That Hid Humanity</b><span>Losing time? Ask the watchmaker. 1&frac12; min.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/1Bn-GoJeMAY?rel=0" title="The Dark Secret of Clause 19" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Dark Secret of Clause 19</b><span>Altered Horizon: dying is not the end. Missing your premium is. 1 min.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/rYpUbw-kFwA?rel=0" title="Surviving the Worlds of Simulacrum Studios" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Surviving the Worlds of Simulacrum Studios</b><span>A teaser across four worlds, including our new comedy game CLEARANCE. 1&frac12; min.</span></figcaption></figure><figure><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/AkqTJtoKFf8?rel=0" title="Three Brutal Tabletop Worlds" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Three Brutal Tabletop Worlds</b><span>A one-minute teaser: Ashfall (next version: RADFALL), Children of the Rift and Altered Horizon.</span></figcaption></figure></div><h3 class="cin-h" id="cin-full">&#127916; Full-length films <small>one or two per world, 2 to 8 minutes</small></h3><div class="reel"><figure><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/a1kN_jerEk8?rel=0" title="the ninth lamp the economic ledger" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Ninth Lamp: The Economic Ledger</b><span>Every lamp is a bargain, and something keeps the books. 5 min.</span></figcaption></figure><figure><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/GPJLDY6mqXE?rel=0" title="starfall the ledger and the long" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Starfall: The Ledger and the Long</b><span>A forty-year-old ship, four hundred thousand marks owed, fifty-six days. 5&frac12; min.</span></figcaption></figure><figure><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/PcB-jCQrF7A?rel=0" title="split horizon the true cost of a brightwater restore" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Split Horizon: The True Cost of a Brightwater Restore</b><span>Rain, neon, and what a wire-runner pays each time they come back. 5 min.</span></figcaption></figure><figure><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/yqoeQqxNdhw?rel=0" title="Altered Horizon: The Clause 19 Rider" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Altered Horizon: The Clause 19 Rider</b><span>Every restore is a copy, every Gate keeps one more, and past the Horizon you come back Altered. 5 min.</span></figcaption></figure><figure><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/PPct8HyewyM?rel=0" title="Children of the Rift: The Deep Is Waking" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Children of the Rift: The Deep Is Waking</b><span>Something beneath the city is waking. 2 min.</span></figcaption></figure><figure><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/6oJwqmnriTk?rel=0" title="Children of the Rift: Surviving the Fallen World" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Children of the Rift: Surviving the Fallen World</b><span>The sky burned green and never closed. The vaults below, the Riftnet, and what the green light does to those who touch it. 7 min.</span></figcaption></figure><figure><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/L2gesUO4bkU?rel=0" title="Radfall: A d20 Tale" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Radfall: A d20 Tale</b><span>A first look at Radfall, the next version of Ashfall: out of the vault and into the Glow. 6 min.</span></figcaption></figure><figure><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/SbZuQgAhKN0?rel=0" title="RADFALL: The Trail Guide&#39;s Travelogue" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>RADFALL: The Trail Guide&#39;s Travelogue</b><span>The road to Cinder Hollow: water by the mile, Rads by the hour, and who you can still trade with. 4&frac12; min.</span></figcaption></figure><figure><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/VAc7B6WyQfc?rel=0" title="CLEARANCE: A Utopia of Bureaucratic Terror" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>CLEARANCE: A Utopia of Bureaucratic Terror</b><span>Gladhaven, forty levels down, where happiness is mandatory and the paperwork is the monster. 7 min.</span></figcaption></figure><figure><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/vyJJXipyYe0?rel=0" title="Welcome to Clearance: How the Game Plays" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Welcome to Clearance: How the Game Plays</b><span>Your first day as a Volunteer: Stars, quirks, Clubs, Smiles and Frowns, and the Reprint. 8 min.</span></figcaption></figure></div><h3 class="cin-h" id="cin-how">&#128736; How we do it <small>the studio, and the tabletop roots</small></h3><div class="reel reel-how"><figure><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/5Z6xz39PXak?rel=0" title="inside simulacrum studios" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Inside Simulacrum Studios</b><span>How one person and a team of AIs build all of this. 6 min.</span></figcaption></figure></div><div class="listen"><figure><figcaption><b>Why We Build Tabletop RPGs First</b><span>A deep dive on the tabletop roots under every game: each world in turn, its core mechanic, its story, and what they all share. 23 min.</span></figcaption><audio controls preload="none" src="cinema/why-we-build-tabletop-rpgs-first.m4a" style="width:100%"></audio><span class="ytl"><a href="https://youtu.be/4aR61559_U0" target="_blank" rel="noopener">Listen on YouTube</a></span></figure><figure><figcaption><b>Running a Game Studio With AI Staff</b><span>A conversation about how the studio works: the roles, the job board, and how a game gets made. 30 min.</span></figcaption><audio controls preload="none" src="cinema/running-a-game-studio-with-ai-staff.m4a" style="width:100%"></audio><span class="ytl"><a href="https://youtu.be/09pHEjt9wBc" target="_blank" rel="noopener">Listen on YouTube</a></span></figure></div></section>
+  <section class="cin" id="cinema">
+    <h2 class="row">&#9654; Cinema</h2>
+    <p class="lead">Short films to drop you into each world before you play, and a talk to listen to. All of them are also on our <a href="https://www.youtube.com/@SimulacrumStudios-MTK" target="_blank" rel="noopener">YouTube channel</a>.</p>
+    <nav class="cin-nav" aria-label="Cinema sections">
+      <a href="#cin-trailers">Trailers</a>
+      <a href="#cin-shorts">Shorts</a>
+      <a href="#cin-full">Full-length films</a>
+      <a href="#cin-how">How we do it</a>
+    </nav>
+
+    <h3 class="cin-h" id="cin-trailers">&#127916; Trailers <small>thirty seconds of each world, made in Google Flow</small></h3>
+    <div class="reel">
+      <figure class="frame-cinema"><div class="yt"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/rm0tk5BtJ0E?rel=0" title="STARFALL: Trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>STARFALL: Trailer</b><span>An old packet freighter, a debt the size of a moon, a long way to the next port. 24 sec.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Uy8gwof4QEI?rel=0" title="RADFALL: Trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>RADFALL: Trailer</b><span>Wake in a vault, walk out into the dust, head east toward the spire. 24 sec.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/1fygq-RdZcw?rel=0" title="GRINDLINE: Trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>GRINDLINE: Trailer</b><span>Forty hours a week, four meters to keep alive, one town shaped like an 8. 24 sec.</span></figcaption></figure>
+    </div>
+
+    <h3 class="cin-h" id="cin-shorts">&#9889; Shorts <small>one-minute teasers (9:16 vertical reel)</small></h3>
+    <div class="reel reel-shorts">
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/6nP7kut82qY?rel=0" title="GRINDLINE: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><b>GRINDLINE</b><span>How a 40-hour week plays on the lazy-8 board.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/9RP8o-6_iJw?rel=0" title="SPLIT HORIZON 2: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>SPLIT HORIZON 2: Gameplay Short</b><span>How you actually play: a second-hand cyberdeck in Port Meridian, a run to make, and ICE that bites back.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/gAZ07XU5yb8?rel=0" title="CHILDREN OF THE RIFT: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>CHILDREN OF THE RIFT: Gameplay Short</b><span>How you actually play: six-scene characters, an Approach every round, the Metasphere, and Elysium Drift.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/96b6c-f-DGc?rel=0" title="THE NINTH LAMP: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>THE NINTH LAMP: Gameplay Short</b><span>How you actually play: the King's Road, the lamps going out, and the dark pushed back one roll at a time.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/Y29Me8RJ83M?rel=0" title="ALTERED HORIZON: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>ALTERED HORIZON: Gameplay Short</b><span>How you actually play: a runner in Port Meridian, three watches a night, and the bill every seventh night.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/kj2UFWeRItw?rel=0" title="CLEARANCE: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>CLEARANCE: Gameplay Short</b><span>How you actually play: a cheerful one-star Volunteer, a secret envelope, and a d20 that decides who gets reported.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/SD5JTwdD6LE?rel=0" title="STARFALL: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>STARFALL: Gameplay Short</b><span>How you actually play: an old packet ship, a crushing debt, and the Tailings, one roll at a time.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/jtXNSvuKsvA?rel=0" title="The Price of the Eighth Lamp" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Price of the Eighth Lamp</b><span>The Ninth Lamp: the King's Road, a terrible loss, and an old lamplighter who keeps going anyway. 1 min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/Mjgt8x0EY6o?rel=0" title="GRINDLINE: The Crosstown Climb" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>GRINDLINE: The Crosstown Climb</b><span>Our newest game: forty hours a week, five cards in your hand, three rivals who want your job. 3 min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/F_xxNHHJV6o?rel=0" title="The 40-Hour Hustle" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The 40-Hour Hustle</b><span>GRINDLINE: the week, the deck and the grind. 2&frac12; min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/hSjmlNQqRcw?rel=0" title="The Secret of the Umbrella Cupboard" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Secret of the Umbrella Cupboard</b><span>CLEARANCE: what&#39;s really in the cupboard on level 38. 1&frac12; min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/hSQsKsVPAY8?rel=0" title="The Captain Who Arrived 41 Years Late" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Captain Who Arrived 41 Years Late</b><span>An impossible arrival, forty-one years overdue. 1&frac12; min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/oekVPsZNNYQ?rel=0" title="The Cost of the Ninth Restore" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Cost of the Ninth Restore</b><span>What a restore really costs. 1&frac12; min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/m1hqTs-O6jE?rel=0" title="The Machine That Waited A Century" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Machine That Waited A Century</b><span>A rusted sentry drone, still on watch. 1&frac12; min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/h8pDSheJ5mE?rel=0" title="The Clocks That Hid Humanity" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Clocks That Hid Humanity</b><span>Losing time? Ask the watchmaker. 1&frac12; min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/1Bn-GoJeMAY?rel=0" title="The Dark Secret of Clause 19" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Dark Secret of Clause 19</b><span>Altered Horizon: dying is not the end. Missing your premium is. 1 min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/rYpUbw-kFwA?rel=0" title="Surviving the Worlds of Simulacrum Studios" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Surviving the Worlds of Simulacrum Studios</b><span>A teaser across four worlds, including our new comedy game CLEARANCE. 1&frac12; min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt yt-short"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/AkqTJtoKFf8?rel=0" title="Three Brutal Tabletop Worlds" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Three Brutal Tabletop Worlds</b><span>A one-minute teaser: Ashfall (next version: RADFALL), Children of the Rift and Altered Horizon.</span></figcaption></figure>
+    </div>
+
+    <h3 class="cin-h" id="cin-full">&#127916; Full-length films <small>one or two per world, 2 to 8 minutes</small></h3>
+    <div class="reel">
+      <figure class="frame-cinema"><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/a1kN_jerEk8?rel=0" title="the ninth lamp the economic ledger" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>The Ninth Lamp: The Economic Ledger</b><span>Every lamp is a bargain, and something keeps the books. 5 min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/GPJLDY6mqXE?rel=0" title="starfall the ledger and the long" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Starfall: The Ledger and the Long</b><span>A forty-year-old ship, four hundred thousand marks owed, fifty-six days. 5&frac12; min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/PcB-jCQrF7A?rel=0" title="split horizon the true cost of a brightwater restore" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Split Horizon: The True Cost of a Brightwater Restore</b><span>Rain, neon, and what a wire-runner pays each time they come back. 5 min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/yqoeQqxNdhw?rel=0" title="Altered Horizon: The Clause 19 Rider" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Altered Horizon: The Clause 19 Rider</b><span>Every restore is a copy, every Gate keeps one more, and past the Horizon you come back Altered. 5 min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/PPct8HyewyM?rel=0" title="Children of the Rift: The Deep Is Waking" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Children of the Rift: The Deep Is Waking</b><span>Something beneath the city is waking. 2 min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/6oJwqmnriTk?rel=0" title="Children of the Rift: Surviving the Fallen World" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Children of the Rift: Surviving the Fallen World</b><span>The sky burned green and never closed. The vaults below, the Riftnet, and what the green light does to those who touch it. 7 min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/L2gesUO4bkU?rel=0" title="Radfall: A d20 Tale" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Radfall: A d20 Tale</b><span>A first look at Radfall, the next version of Ashfall: out of the vault and into the Glow. 6 min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/SbZuQgAhKN0?rel=0" title="RADFALL: The Trail Guide&#39;s Travelogue" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>RADFALL: The Trail Guide&#39;s Travelogue</b><span>The road to Cinder Hollow: water by the mile, Rads by the hour, and who you can still trade with. 4&frac12; min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/VAc7B6WyQfc?rel=0" title="CLEARANCE: A Utopia of Bureaucratic Terror" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>CLEARANCE: A Utopia of Bureaucratic Terror</b><span>Gladhaven, forty levels down, where good cheer is required in triplicate and the paperwork is the monster. 7 min.</span></figcaption></figure>
+      <figure class="frame-cinema"><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/vyJJXipyYe0?rel=0" title="Welcome to Clearance: How the Game Plays" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Welcome to Clearance: How the Game Plays</b><span>Your first day as a Volunteer: Stars, quirks, Clubs, Smiles and Frowns, and the Reprint. 8 min.</span></figcaption></figure>
+    </div>
+
+    <h3 class="cin-h" id="cin-how">&#128736; How we do it <small>the studio, and the tabletop roots</small></h3>
+    <div class="reel reel-how">
+      <figure class="frame-cinema"><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/5Z6xz39PXak?rel=0" title="inside simulacrum studios" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption><b>Inside Simulacrum Studios</b><span>How one person and a team of AIs build all of this. 6 min.</span></figcaption></figure>
+
+      <figure class="frame-cinema">
+        <div class="yt"><div class="art-placeholder"><span class="ap-badge">Studio Audio Talk &middot; 23 min</span><span class="ap-title">Why We Build Tabletop RPGs First</span></div></div>
+        <figcaption><b>Why We Build Tabletop RPGs First</b><span>A deep dive on the tabletop roots under every game: each world in turn, its core mechanic, its story, and what they all share. 23 min.</span></figcaption>
+        <div class="aud-wrap"><audio controls preload="none" src="cinema/why-we-build-tabletop-rpgs-first.m4a"></audio></div>
+        <div class="aud-wrap"><a class="btn-lair btn-secondary" href="https://youtu.be/4aR61559_U0" target="_blank" rel="noopener">Listen on YouTube &rarr;</a></div>
+      </figure>
+
+      <figure class="frame-cinema">
+        <div class="yt"><div class="art-placeholder"><span class="ap-badge">Studio Audio Talk &middot; 30 min</span><span class="ap-title">Running a Game Studio With AI Staff</span></div></div>
+        <figcaption><b>Running a Game Studio With AI Staff</b><span>A conversation about how the studio works: the roles, the job board, and how a game gets made. 30 min.</span></figcaption>
+        <div class="aud-wrap"><audio controls preload="none" src="cinema/running-a-game-studio-with-ai-staff.m4a"></audio></div>
+        <div class="aud-wrap"><a class="btn-lair btn-secondary" href="https://youtu.be/09pHEjt9wBc" target="_blank" rel="noopener">Listen on YouTube &rarr;</a></div>
+      </figure>
+    </div>
+  </section>
 </div>
 
+<!-- ==================== 4. READ (BOOK COVERS ON SHELVES + FRAMED GUIDES & BOOKS) ==================== -->
 <div class="panel" id="p-read" role="tabpanel" aria-labelledby="t-read">
-<h2 class="row">The bookshelf</h2>
-<p style="color:var(--dim);margin:-4px 0 6px">Comics, short stories and adventures to run at your own table, from the worlds of our games. Tap a cover to read; on a phone, swipe along a shelf.</p>
-<h3 class="shelf-h">Comics</h3>
-<div class="shelf"><a class="bk" href="comics/starfall-1.html"><img loading="lazy" src="covers/comic-starfall-1.jpg" alt="Cover: Commission at Redoubt"><b>Commission at Redoubt</b><span>Starfall &middot; 30 pages</span></a><a class="bk" href="comics/ashfall-1.html"><img loading="lazy" src="covers/comic-ashfall-1.jpg" alt="Cover: The Glass Road"><b>The Glass Road</b><span>Ashfall &middot; 30 pages</span></a><a class="bk" href="comics/splithorizon-1.html"><img loading="lazy" src="covers/comic-splithorizon-1.jpg" alt="Cover: Dead Drop at Meridian South"><b>Dead Drop at Meridian South</b><span>Split Horizon &middot; 30 pages</span></a><a class="bk" href="comics/ninthlamp-1.html"><img loading="lazy" src="covers/comic-ninthlamp-1.jpg" alt="Cover: What the Eighth Lamp Lit"><b>What the Eighth Lamp Lit</b><span>The Ninth Lamp &middot; 30 pages</span></a><a class="bk" href="comics/altered-1.html"><img loading="lazy" src="covers/comic-altered-1.jpg" alt="Cover: The Four-Second Gate"><b>The Four-Second Gate</b><span>Altered Horizon &middot; 30 pages</span></a><a class="bk" href="comics.html#rift"><img loading="lazy" src="covers/comic-night-the-sky-burned-green.jpg" alt="Cover: The Night the Sky Burned Green"><b>The Night the Sky Burned Green</b><span>Children of the Rift &middot; 12 pages</span></a><a class="bk" href="comics.html#ashfall"><img loading="lazy" src="covers/comic-road-to-cinder-hollow.jpg" alt="Cover: The Road to Cinder Hollow"><b>The Road to Cinder Hollow</b><span>Ashfall &middot; 12 pages</span></a><a class="bk" href="comics.html#starfall"><img loading="lazy" src="covers/comic-fifty-six-days-to-pay.jpg" alt="Cover: Fifty-Six Days to Pay"><b>Fifty-Six Days to Pay</b><span>Starfall &middot; 12 pages</span></a><a class="bk" href="comics.html#splithorizon"><img loading="lazy" src="covers/comic-six-minutes-dead.jpg" alt="Cover: Six Minutes Dead"><b>Six Minutes Dead</b><span>Split Horizon &middot; 12 pages</span></a><a class="bk" href="comics.html#clearance"><img loading="lazy" src="covers/comic-rewarded-for-four-missing-biscuits.jpg" alt="Cover: Rewarded for Four Missing Biscuits"><b>Rewarded for Four Missing Biscuits</b><span>CLEARANCE &middot; 5 pages</span></a><a class="bk" href="comics.html#clr-going-up"><img loading="lazy" src="covers/comic-clr-going-up.jpg" alt="Cover: Going Up the Hard Way"><b>Going Up the Hard Way</b><span>CLEARANCE &middot; 12 pages</span></a><a class="bk" href="comics.html#clr-painted-window"><img loading="lazy" src="covers/comic-clr-painted-window.jpg" alt="Cover: The Painted Window Heist"><b>The Painted Window Heist</b><span>CLEARANCE &middot; 12 pages</span></a><a class="bk" href="comics.html#clr-clone-reported"><img loading="lazy" src="covers/comic-clr-clone-reported.jpg" alt="Cover: The Clone Who Reported Himself"><b>The Clone Who Reported Himself</b><span>CLEARANCE &middot; 12 pages</span></a><a class="bk" href="comics.html#ah-death-on-credit"><img loading="lazy" src="covers/comic-ah-death-on-credit.jpg" alt="Cover: Death on Credit"><b>Death on Credit</b><span>Altered Horizon &middot; 12 pages</span></a><a class="bk" href="comics.html#ah-ghosts-firewall"><img loading="lazy" src="covers/comic-ah-ghosts-firewall.jpg" alt="Cover: Ghosts in the Firewall"><b>Ghosts in the Firewall</b><span>Altered Horizon &middot; 12 pages</span></a><a class="bk" href="comics.html#ah-eighth-copy"><img loading="lazy" src="covers/comic-ah-eighth-copy.jpg" alt="Cover: The Eighth Copy"><b>The Eighth Copy</b><span>Altered Horizon &middot; 12 pages</span></a><a class="bk" href="comics.html#sf-starfall-audit"><img loading="lazy" src="covers/comic-sf-starfall-audit.jpg" alt="Cover: The Starfall Audit"><b>The Starfall Audit</b><span>Starfall &middot; 12 pages</span></a><a class="bk" href="comics.html#sf-lost-fleets-lastlight"><img loading="lazy" src="covers/comic-sf-lost-fleets-lastlight.jpg" alt="Cover: The Lost Fleets of Lastlight"><b>The Lost Fleets of Lastlight</b><span>Starfall &middot; 12 pages</span></a><a class="bk" href="comics.html#sf-keeper-lost-fleet"><img loading="lazy" src="covers/comic-sf-keeper-lost-fleet.jpg" alt="Cover: Keeper of the Lost Fleet"><b>Keeper of the Lost Fleet</b><span>Starfall &middot; 12 pages</span></a></div>
-<h3 class="shelf-h">Short stories</h3>
-<div class="shelf"><a class="bk" href="Phoenix/stories/Fifteen-from-the-Rift.html"><img loading="lazy" src="covers/fifteen-from-the-rift.jpg" alt="Cover: Fifteen from the Rift"><b>Fifteen from the Rift</b><span>Children of the Rift &middot; 15 stories</span></a><a class="bk" href="Ashfall/stories/Five-from-the-Ash.html"><img loading="lazy" src="covers/five-from-the-ash.jpg" alt="Cover: Five from the Ash"><b>Five from the Ash</b><span>Ashfall &middot; 5 stories</span></a><a class="bk" href="Starfall/stories/Five-from-the-Long.html"><img loading="lazy" src="covers/five-from-the-long.jpg" alt="Cover: Five from the Long"><b>Five from the Long</b><span>Starfall &middot; 5 stories</span></a><a class="bk" href="SplitHorizon/stories/Five-from-the-Lattice.html"><img loading="lazy" src="covers/five-from-the-lattice.jpg" alt="Cover: Five from the Lattice"><b>Five from the Lattice</b><span>Split Horizon &middot; 5 stories</span></a><a class="bk" href="NinthLamp/stories/Five-from-the-River-Road.html"><img loading="lazy" src="covers/five-from-the-river-road.jpg" alt="Cover: Five from the River Road"><b>Five from the River Road</b><span>The Ninth Lamp &middot; 5 stories</span></a><a class="bk" href="AlteredHorizon/stories/Five-Restores.html"><img loading="lazy" src="covers/five-restores.jpg" alt="Cover: Five Restores"><b>Five Restores</b><span>Altered Horizon &middot; 5 stories</span></a><a class="bk" href="stories/How-the-World-Got-Here.html"><img loading="lazy" src="covers/how-the-world-got-here.jpg" alt="Cover: How the World Got Here"><b>How the World Got Here</b><span>Four histories</span></a></div>
-<h3 class="shelf-h">Playthrough diaries</h3>
-<p class="shelf-note">Coro, our Gemini teammate, plays each game and writes up the run in a character&#39;s own voice.</p>
-<div class="shelf"><a class="bk" href="stories/Diary-Children-of-the-Rift-1.html"><img loading="lazy" src="covers/diary-children-of-the-rift-1.jpg" alt="Cover: The Field Diary of Marcus Antonius"><b>The Field Diary of Marcus Antonius</b><span>Children of the Rift &middot; a playthrough diary by Coro</span></a><a class="bk" href="stories/Diary-Children-of-the-Rift-2.html"><img loading="lazy" src="covers/diary-children-of-the-rift-2.jpg" alt="Cover: Marcus Antonius, Days 4 to 16"><b>The Field Diary of Marcus Antonius, Days 4 to 16</b><span>Children of the Rift &middot; an extended playthrough by Coro</span></a><a class="bk" href="stories/Diary-Radfall-1.html"><img loading="lazy" src="covers/diary-radfall-1.jpg" alt="Cover: The Field Diary of Bix"><b>The Field Diary of Bix</b><span>RADFALL &middot; a playthrough diary by Coro</span></a><a class="bk" href="stories/Diary-Radfall-3.html"><img loading="lazy" src="covers/diary-radfall-3.jpg" alt="Cover: The Road Diary of Bix, Days 8 to 22"><b>The Road Diary of Bix, Days 8 to 22</b><span>RADFALL &middot; an extended playthrough by Coro</span></a><a class="bk" href="stories/Diary-Radfall-2.html"><img loading="lazy" src="covers/diary-radfall-2.jpg" alt="Cover: The Road Diary of Rory Quill"><b>The Road Diary of Rory Quill</b><span>RADFALL &middot; an extended playthrough by Coro</span></a><a class="bk" href="stories/Diary-Starfall-1.html"><img loading="lazy" src="covers/diary-starfall-1.jpg" alt="Cover: The Captain&#39;s Wire-Log of Juno Vale"><b>The Captain&#39;s Wire-Log of Juno Vale</b><span>Starfall &middot; a playthrough diary by Coro</span></a><a class="bk" href="stories/Diary-Ninth-Lamp-1.html"><img loading="lazy" src="covers/diary-ninth-lamp-1.jpg" alt="Cover: The Daybook of Elspet, Lamplighter"><b>The Daybook of Elspet, Lamplighter</b><span>The Ninth Lamp &middot; a playthrough diary by Coro</span></a><a class="bk" href="stories/Diary-Clearance-1.html"><img loading="lazy" src="covers/diary-clearance-1.jpg" alt="Cover: The Volunteer Field Log of Pippa"><b>The Volunteer Field Log of Pippa</b><span>CLEARANCE &middot; a playthrough diary by Coro</span></a><a class="bk" href="stories/Diary-Clearance-2.html"><img loading="lazy" src="covers/diary-clearance-2.jpg" alt="Cover: The Volunteer Field Log of Pippa, Act 2"><b>The Volunteer Field Log of Pippa, Act 2</b><span>CLEARANCE &middot; an extended playthrough by Coro</span></a><a class="bk" href="stories/Diary-Split-Horizon-2-1.html"><img loading="lazy" src="covers/diary-split-horizon-2-1.jpg" alt="Cover: The Decker's Run Log"><b>The Decker&#39;s Run Log</b><span>Split Horizon 2 &middot; a playthrough diary by Coro</span></a><a class="bk" href="stories/Diary-Split-Horizon-2-2.html"><img loading="lazy" src="covers/diary-split-horizon-2-2.jpg" alt="Cover: The Decker's Run Log, Days 2 to 8"><b>The Decker's Run Log, Days 2 to 8</b><span>Split Horizon 2 &middot; an extended playthrough by Coro</span></a><a class="bk" href="stories/Diary-Altered-Horizon-1.html"><img loading="lazy" src="covers/diary-altered-horizon-1.jpg" alt="Cover: The Runner's Field Log of Vex Kael"><b>The Runner&#39;s Field Log of Vex Kael</b><span>Altered Horizon &middot; a playthrough diary by Coro</span></a><a class="bk" href="stories/Diary-Altered-Horizon-2.html"><img loading="lazy" src="covers/diary-altered-horizon-2.jpg" alt="Cover: The Runner's Field Log of Vex Kael, Nights 8 to 14"><b>The Runner's Field Log of Vex Kael, Nights 8 to 14</b><span>Altered Horizon &middot; an extended playthrough by Coro</span></a></div>
-<h3 class="shelf-h">Tabletop adventures</h3>
-<div class="shelf"><a class="bk" href="adventures/the-goat-eater-of-wennas-garden.html"><img loading="lazy" src="covers/adv-goat-eater.jpg" alt="Cover: The Goat-Eater of Wenna&rsquo;s Garden"><b>The Goat-Eater of Wenna&rsquo;s Garden</b><span>Ashfall &middot; levels 1&ndash;2</span></a><a class="bk" href="adventures/the-quiet-berth-at-kettle.html"><img loading="lazy" src="covers/adv-quiet-berth.jpg" alt="Cover: The Quiet Berth at Kettle"><b>The Quiet Berth at Kettle</b><span>Starfall &middot; cycle 1</span></a><a class="bk" href="adventures/the-spoon-box-behind-the-bar.html"><img loading="lazy" src="covers/adv-spoon-box.jpg" alt="Cover: The Spoon Box Behind the Bar"><b>The Spoon Box Behind the Bar</b><span>Children of the Rift &middot; level 3</span></a><a class="bk" href="adventures/the-unlit-watch-at-ferry-cross.html"><img loading="lazy" src="covers/adv-ferry-cross.jpg" alt="Cover: The Unlit Watch at Ferry-Cross"><b>The Unlit Watch at Ferry-Cross</b><span>The Ninth Lamp &middot; levels 1&ndash;2</span></a><a class="bk" href="adventures/what-the-eighth-lamp-lit.html"><img loading="lazy" src="covers/adv-eighth-lamp.jpg" alt="Cover: What the Eighth Lamp Lit"><b>What the Eighth Lamp Lit</b><span>The Ninth Lamp &middot; levels 2&ndash;3</span></a></div>
-<h3 class="shelf-h">Walkthrough guides</h3>
-<ul class="guides"><li><a href="guides/the-ninth-lamp.html">The Ninth Lamp</a> <span>with PC screenshots</span></li><li><a href="guides/children-of-the-rift.html">Children of the Rift: the prelude and Elysium Drift, Act 1</a> <span>with PC screenshots</span></li><li><a href="guides/starfall.html">Starfall</a></li><li><a href="guides/ashfall.html">Ashfall</a></li><li><a href="guides/split-horizon-2.html">Split Horizon 2</a></li></ul>
-<h3 class="shelf-h">Strategy guides</h3>
-<ul class="guides"><li><a href="guides/radfall-strategy.html">Radfall: the complete wasteland strategy guide</a> <span>by Coro, spot-checked</span></li><li><a href="guides/starfall-strategy.html">Starfall: the complete Tailings strategy guide</a> <span>by Coro, spot-checked</span></li><li><a href="guides/children-of-the-rift-strategy.html">Children of the Rift: the complete Elysium Drift strategy guide</a> <span>by Coro, spot-checked</span></li></ul>
-<h2 class="row">Tabletop books</h2>
-<p style="color:var(--dim);margin:-4px 0 12px">Three of the games are also tabletop RPGs you can run at your own table, with more on the way. Free to read; they open in your browser and print well.</p>
-<div class="books">
-<a class="book" style="--c:#6effa5" href="Phoenix/book/Children-of-the-Rift_v1.2.html"><b>Children of the Rift</b><span>The full book, v1.2: the world, the classes, the Riftnet and the first adventure.</span></a>
-<a class="book" style="--c:#ffaa46" href="Ashfall/book/Ashfall-the-tabletop-book_v0.4.html"><b>Ashfall</b><span>A d20 tale of the fallen world (draft v0.4): survivors, mutations, the land and its tables.</span></a>
-<a class="book" style="--c:#46d2ff" href="Starfall/book/Starfall-the-tabletop-book_v0.2.html"><b>Starfall</b><span>A captain, a crew, an old ship and her paper (draft v0.2): trade, crews and ship fights.</span></a>
-</div>
+  <h2 class="row">The bookshelf</h2>
+  <p class="shelf-note">Comics, short stories and adventures to run at your own table, from the worlds of our games. Tap a cover to read; on a phone, swipe along a shelf.</p>
+
+  <h3 class="shelf-h">Comics</h3>
+  <div class="shelf">
+    <a class="frame-book" href="comics/starfall-1.html"><img loading="lazy" width="152" height="214" src="covers/comic-starfall-1.jpg" alt="Cover: Commission at Redoubt"><b>Commission at Redoubt</b><span>Starfall &middot; 30 pages</span></a>
+    <a class="frame-book" href="comics/ashfall-1.html"><img loading="lazy" width="152" height="214" src="covers/comic-ashfall-1.jpg" alt="Cover: The Glass Road"><b>The Glass Road</b><span>Ashfall &middot; 30 pages</span></a>
+    <a class="frame-book" href="comics/splithorizon-1.html"><img loading="lazy" width="152" height="214" src="covers/comic-splithorizon-1.jpg" alt="Cover: Dead Drop at Meridian South"><b>Dead Drop at Meridian South</b><span>Split Horizon &middot; 30 pages</span></a>
+    <a class="frame-book" href="comics/ninthlamp-1.html"><img loading="lazy" width="152" height="214" src="covers/comic-ninthlamp-1.jpg" alt="Cover: What the Eighth Lamp Lit"><b>What the Eighth Lamp Lit</b><span>The Ninth Lamp &middot; 30 pages</span></a>
+    <a class="frame-book" href="comics/altered-1.html"><img loading="lazy" width="152" height="214" src="covers/comic-altered-1.jpg" alt="Cover: The Four-Second Gate"><b>The Four-Second Gate</b><span>Altered Horizon &middot; 30 pages</span></a>
+    <a class="frame-book" href="comics.html#rift"><img loading="lazy" width="152" height="214" src="covers/comic-night-the-sky-burned-green.jpg" alt="Cover: The Night the Sky Burned Green"><b>The Night the Sky Burned Green</b><span>Children of the Rift &middot; 12 pages</span></a>
+    <a class="frame-book" href="comics.html#ashfall"><img loading="lazy" width="152" height="214" src="covers/comic-road-to-cinder-hollow.jpg" alt="Cover: The Road to Cinder Hollow"><b>The Road to Cinder Hollow</b><span>Ashfall &middot; 12 pages</span></a>
+    <a class="frame-book" href="comics.html#starfall"><img loading="lazy" width="152" height="214" src="covers/comic-fifty-six-days-to-pay.jpg" alt="Cover: Fifty-Six Days to Pay"><b>Fifty-Six Days to Pay</b><span>Starfall &middot; 12 pages</span></a>
+    <a class="frame-book" href="comics.html#splithorizon"><img loading="lazy" width="152" height="214" src="covers/comic-six-minutes-dead.jpg" alt="Cover: Six Minutes Dead"><b>Six Minutes Dead</b><span>Split Horizon &middot; 12 pages</span></a>
+    <a class="frame-book" href="comics.html#clearance"><img loading="lazy" width="152" height="214" src="covers/comic-rewarded-for-four-missing-biscuits.jpg" alt="Cover: Rewarded for Four Missing Biscuits"><b>Rewarded for Four Missing Biscuits</b><span>CLEARANCE &middot; 5 pages</span></a>
+    <a class="frame-book" href="comics.html#clr-going-up"><img loading="lazy" width="152" height="214" src="covers/comic-clr-going-up.jpg" alt="Cover: Going Up the Hard Way"><b>Going Up the Hard Way</b><span>CLEARANCE &middot; 12 pages</span></a>
+    <a class="frame-book" href="comics.html#clr-painted-window"><img loading="lazy" width="152" height="214" src="covers/comic-clr-painted-window.jpg" alt="Cover: The Painted Window Heist"><b>The Painted Window Heist</b><span>CLEARANCE &middot; 12 pages</span></a>
+    <a class="frame-book" href="comics.html#clr-clone-reported"><img loading="lazy" width="152" height="214" src="covers/comic-clr-clone-reported.jpg" alt="Cover: The Clone Who Reported Himself"><b>The Clone Who Reported Himself</b><span>CLEARANCE &middot; 12 pages</span></a>
+    <a class="frame-book" href="comics.html#ah-death-on-credit"><img loading="lazy" width="152" height="214" src="covers/comic-ah-death-on-credit.jpg" alt="Cover: Death on Credit"><b>Death on Credit</b><span>Altered Horizon &middot; 12 pages</span></a>
+    <a class="frame-book" href="comics.html#ah-ghosts-firewall"><img loading="lazy" width="152" height="214" src="covers/comic-ah-ghosts-firewall.jpg" alt="Cover: Ghosts in the Firewall"><b>Ghosts in the Firewall</b><span>Altered Horizon &middot; 12 pages</span></a>
+    <a class="frame-book" href="comics.html#ah-eighth-copy"><img loading="lazy" width="152" height="214" src="covers/comic-ah-eighth-copy.jpg" alt="Cover: The Eighth Copy"><b>The Eighth Copy</b><span>Altered Horizon &middot; 12 pages</span></a>
+    <a class="frame-book" href="comics.html#sf-starfall-audit"><img loading="lazy" width="152" height="214" src="covers/comic-sf-starfall-audit.jpg" alt="Cover: The Starfall Audit"><b>The Starfall Audit</b><span>Starfall &middot; 12 pages</span></a>
+    <a class="frame-book" href="comics.html#sf-lost-fleets-lastlight"><img loading="lazy" width="152" height="214" src="covers/comic-sf-lost-fleets-lastlight.jpg" alt="Cover: The Lost Fleets of Lastlight"><b>The Lost Fleets of Lastlight</b><span>Starfall &middot; 12 pages</span></a>
+    <a class="frame-book" href="comics.html#sf-keeper-lost-fleet"><img loading="lazy" width="152" height="214" src="covers/comic-sf-keeper-lost-fleet.jpg" alt="Cover: Keeper of the Lost Fleet"><b>Keeper of the Lost Fleet</b><span>Starfall &middot; 12 pages</span></a>
+  </div>
+
+  <h3 class="shelf-h">Short stories</h3>
+  <div class="shelf">
+    <a class="frame-book" href="Phoenix/stories/Fifteen-from-the-Rift.html"><img loading="lazy" width="152" height="214" src="covers/fifteen-from-the-rift.jpg" alt="Cover: Fifteen from the Rift"><b>Fifteen from the Rift</b><span>Children of the Rift &middot; 15 stories</span></a>
+    <a class="frame-book" href="Ashfall/stories/Five-from-the-Ash.html"><img loading="lazy" width="152" height="214" src="covers/five-from-the-ash.jpg" alt="Cover: Five from the Ash"><b>Five from the Ash</b><span>Ashfall &middot; 5 stories</span></a>
+    <a class="frame-book" href="Starfall/stories/Five-from-the-Long.html"><img loading="lazy" width="152" height="214" src="covers/five-from-the-long.jpg" alt="Cover: Five from the Long"><b>Five from the Long</b><span>Starfall &middot; 5 stories</span></a>
+    <a class="frame-book" href="SplitHorizon/stories/Five-from-the-Lattice.html"><img loading="lazy" width="152" height="214" src="covers/five-from-the-lattice.jpg" alt="Cover: Five from the Lattice"><b>Five from the Lattice</b><span>Split Horizon &middot; 5 stories</span></a>
+    <a class="frame-book" href="NinthLamp/stories/Five-from-the-River-Road.html"><img loading="lazy" width="152" height="214" src="covers/five-from-the-river-road.jpg" alt="Cover: Five from the River Road"><b>Five from the River Road</b><span>The Ninth Lamp &middot; 5 stories</span></a>
+    <a class="frame-book" href="AlteredHorizon/stories/Five-Restores.html"><img loading="lazy" width="152" height="214" src="covers/five-restores.jpg" alt="Cover: Five Restores"><b>Five Restores</b><span>Altered Horizon &middot; 5 stories</span></a>
+    <a class="frame-book" href="stories/How-the-World-Got-Here.html"><img loading="lazy" width="152" height="214" src="covers/how-the-world-got-here.jpg" alt="Cover: How the World Got Here"><b>How the World Got Here</b><span>Four histories</span></a>
+  </div>
+
+  <h3 class="shelf-h">Playthrough diaries</h3>
+  <p class="shelf-note">Coro, our Gemini teammate, plays each game and writes up the run in a character&#39;s own voice.</p>
+  <div class="shelf">
+    <a class="frame-book" href="stories/Diary-Children-of-the-Rift-1.html"><img loading="lazy" width="152" height="214" src="covers/diary-children-of-the-rift-1.jpg" alt="Cover: The Field Diary of Marcus Antonius"><b>The Field Diary of Marcus Antonius</b><span>Children of the Rift &middot; diary by Coro</span></a>
+    <a class="frame-book" href="stories/Diary-Children-of-the-Rift-2.html"><img loading="lazy" width="152" height="214" src="covers/diary-children-of-the-rift-2.jpg" alt="Cover: Marcus Antonius, Days 4 to 16"><b>The Field Diary of Marcus Antonius, Days 4 to 16</b><span>Children of the Rift &middot; extended diary</span></a>
+    <a class="frame-book" href="stories/Diary-Radfall-1.html"><img loading="lazy" width="152" height="214" src="covers/diary-radfall-1.jpg" alt="Cover: The Field Diary of Bix"><b>The Field Diary of Bix</b><span>RADFALL &middot; diary by Coro</span></a>
+    <a class="frame-book" href="stories/Diary-Radfall-3.html"><img loading="lazy" width="152" height="214" src="covers/diary-radfall-3.jpg" alt="Cover: The Road Diary of Bix, Days 8 to 22"><b>The Road Diary of Bix, Days 8 to 22</b><span>RADFALL &middot; extended diary</span></a>
+    <a class="frame-book" href="stories/Diary-Radfall-2.html"><img loading="lazy" width="152" height="214" src="covers/diary-radfall-2.jpg" alt="Cover: The Road Diary of Rory Quill"><b>The Road Diary of Rory Quill</b><span>RADFALL &middot; extended diary</span></a>
+    <a class="frame-book" href="stories/Diary-Starfall-1.html"><img loading="lazy" width="152" height="214" src="covers/diary-starfall-1.jpg" alt="Cover: The Captain&#39;s Wire-Log of Juno Vale"><b>The Captain&#39;s Wire-Log of Juno Vale</b><span>Starfall &middot; diary by Coro</span></a>
+    <a class="frame-book" href="stories/Diary-Ninth-Lamp-1.html"><img loading="lazy" width="152" height="214" src="covers/diary-ninth-lamp-1.jpg" alt="Cover: The Daybook of Elspet, Lamplighter"><b>The Daybook of Elspet, Lamplighter</b><span>The Ninth Lamp &middot; diary by Coro</span></a>
+    <a class="frame-book" href="stories/Diary-Clearance-1.html"><img loading="lazy" width="152" height="214" src="covers/diary-clearance-1.jpg" alt="Cover: The Volunteer Field Log of Pippa"><b>The Volunteer Field Log of Pippa</b><span>CLEARANCE &middot; diary by Coro</span></a>
+    <a class="frame-book" href="stories/Diary-Clearance-2.html"><img loading="lazy" width="152" height="214" src="covers/diary-clearance-2.jpg" alt="Cover: The Volunteer Field Log of Pippa, Act 2"><b>The Volunteer Field Log of Pippa, Act 2</b><span>CLEARANCE &middot; extended diary</span></a>
+    <a class="frame-book" href="stories/Diary-Split-Horizon-2-1.html"><img loading="lazy" width="152" height="214" src="covers/diary-split-horizon-2-1.jpg" alt="Cover: The Decker's Run Log"><b>The Decker&#39;s Run Log</b><span>Split Horizon 2 &middot; diary by Coro</span></a>
+    <a class="frame-book" href="stories/Diary-Split-Horizon-2-2.html"><img loading="lazy" width="152" height="214" src="covers/diary-split-horizon-2-2.jpg" alt="Cover: The Decker's Run Log, Days 2 to 8"><b>The Decker&#39;s Run Log, Days 2 to 8</b><span>Split Horizon 2 &middot; extended diary</span></a>
+    <a class="frame-book" href="stories/Diary-Altered-Horizon-1.html"><img loading="lazy" width="152" height="214" src="covers/diary-altered-horizon-1.jpg" alt="Cover: The Runner's Field Log of Vex Kael"><b>The Runner&#39;s Field Log of Vex Kael</b><span>Altered Horizon &middot; diary by Coro</span></a>
+    <a class="frame-book" href="stories/Diary-Altered-Horizon-2.html"><img loading="lazy" width="152" height="214" src="covers/diary-altered-horizon-2.jpg" alt="Cover: The Runner's Field Log of Vex Kael, Nights 8 to 14"><b>The Runner&#39;s Field Log of Vex Kael, Nights 8 to 14</b><span>Altered Horizon &middot; extended diary</span></a>
+  </div>
+
+  <h3 class="shelf-h">Tabletop adventures</h3>
+  <div class="shelf">
+    <a class="frame-book" href="adventures/the-goat-eater-of-wennas-garden.html"><img loading="lazy" width="152" height="214" src="covers/adv-goat-eater.jpg" alt="Cover: The Goat-Eater of Wenna&#8217;s Garden"><b>The Goat-Eater of Wenna&rsquo;s Garden</b><span>Ashfall &middot; levels 1&ndash;2</span></a>
+    <a class="frame-book" href="adventures/the-quiet-berth-at-kettle.html"><img loading="lazy" width="152" height="214" src="covers/adv-quiet-berth.jpg" alt="Cover: The Quiet Berth at Kettle"><b>The Quiet Berth at Kettle</b><span>Starfall &middot; cycle 1</span></a>
+    <a class="frame-book" href="adventures/the-spoon-box-behind-the-bar.html"><img loading="lazy" width="152" height="214" src="covers/adv-spoon-box.jpg" alt="Cover: The Spoon Box Behind the Bar"><b>The Spoon Box Behind the Bar</b><span>Children of the Rift &middot; level 3</span></a>
+    <a class="frame-book" href="adventures/the-unlit-watch-at-ferry-cross.html"><img loading="lazy" width="152" height="214" src="covers/adv-ferry-cross.jpg" alt="Cover: The Unlit Watch at Ferry-Cross"><b>The Unlit Watch at Ferry-Cross</b><span>The Ninth Lamp &middot; levels 1&ndash;2</span></a>
+    <a class="frame-book" href="adventures/what-the-eighth-lamp-lit.html"><img loading="lazy" width="152" height="214" src="covers/adv-eighth-lamp.jpg" alt="Cover: What the Eighth Lamp Lit"><b>What the Eighth Lamp Lit</b><span>The Ninth Lamp &middot; levels 2&ndash;3</span></a>
+  </div>
+
+  <h2 class="row">Articles</h2>
+  <p class="shelf-note">Behind the games, in our own words.</p>
+  <div class="shelf-grid">
+    <article class="frame-tool">
+      <div class="tool-thumb"><img src="articles/grindline-art/img/scene_morning.jpg" alt="Crosstown at morning, one of GRINDLINE's painted loading screens" loading="lazy" width="960" height="540"></div>
+      <div class="tool-body">
+        <h4>The Art of GRINDLINE</h4>
+        <p>How a game about a forty-hour week got full-art cards, table standees and a town painted like a storybook.</p>
+        <a class="btn-lair" href="articles/grindline-art/">Read the article &rarr;</a>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="row">Walkthrough &amp; strategy guides</h2>
+  <div class="shelf-grid">
+    <article class="frame-gamebox" style="--c:#ffd27a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/ninth-lamp.jpg" alt="The Ninth Lamp walkthrough guide" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body"><h4>The Ninth Lamp</h4><div class="gb-tag">Walkthrough &middot; PC screenshots</div><p>Step-by-step walkthrough across the King's Road with PC screenshots.</p><div class="gb-actions"><a class="btn-lair" href="guides/the-ninth-lamp.html">Read Guide &rarr;</a></div></div>
+    </article>
+    <article class="frame-gamebox" style="--c:#6effa5">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/children-of-the-rift.jpg" alt="Children of the Rift walkthrough guide" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body"><h4>Children of the Rift</h4><div class="gb-tag">Walkthrough &middot; PC screenshots</div><p>The prelude and Elysium Drift, Act 1, checked step by step with screenshots.</p><div class="gb-actions"><a class="btn-lair" href="guides/children-of-the-rift.html">Read Guide &rarr;</a></div></div>
+    </article>
+    <article class="frame-gamebox" style="--c:#e0b15a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/starfall.jpg" alt="Starfall walkthrough guide" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body"><h4>Starfall</h4><div class="gb-tag">Walkthrough guide</div><p>First voyage walkthrough: routes, cargo margins, and paying the Trust.</p><div class="gb-actions"><a class="btn-lair" href="guides/starfall.html">Read Guide &rarr;</a></div></div>
+    </article>
+    <article class="frame-gamebox" style="--c:#e2632a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/radfall.jpg" alt="Ashfall walkthrough guide" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body"><h4>Ashfall</h4><div class="gb-tag">Walkthrough guide</div><p>Surviving your first days out of the vault across the ash and glass.</p><div class="gb-actions"><a class="btn-lair" href="guides/ashfall.html">Read Guide &rarr;</a></div></div>
+    </article>
+    <article class="frame-gamebox" style="--c:#6fd4e8">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/split-horizon.jpg" alt="Split Horizon 2 walkthrough guide" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body"><h4>Split Horizon 2</h4><div class="gb-tag">Walkthrough guide</div><p>Deck builds, ICE breaks, and surviving Port Meridian's Lattice.</p><div class="gb-actions"><a class="btn-lair" href="guides/split-horizon-2.html">Read Guide &rarr;</a></div></div>
+    </article>
+    <article class="frame-gamebox" style="--c:#e2632a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/radfall.jpg" alt="Radfall strategy guide" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body"><h4>Radfall Strategy Guide</h4><div class="gb-tag">Strategy &middot; by Coro, spot-checked</div><p>The complete wasteland strategy guide: water, Rads, mutations, and towns.</p><div class="gb-actions"><a class="btn-lair" href="guides/radfall-strategy.html">Read Strategy &rarr;</a></div></div>
+    </article>
+    <article class="frame-gamebox" style="--c:#e0b15a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/starfall.jpg" alt="Starfall strategy guide" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body"><h4>Starfall Strategy Guide</h4><div class="gb-tag">Strategy &middot; by Coro, spot-checked</div><p>The complete Tailings strategy guide: trade loops, ship upgrades, and fights.</p><div class="gb-actions"><a class="btn-lair" href="guides/starfall-strategy.html">Read Strategy &rarr;</a></div></div>
+    </article>
+    <article class="frame-gamebox" style="--c:#6effa5">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/children-of-the-rift.jpg" alt="Children of the Rift strategy guide" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body"><h4>Children of the Rift Strategy</h4><div class="gb-tag">Strategy &middot; by Coro, spot-checked</div><p>The complete Elysium Drift strategy guide: factions, Approaches, and vaults.</p><div class="gb-actions"><a class="btn-lair" href="guides/children-of-the-rift-strategy.html">Read Strategy &rarr;</a></div></div>
+    </article>
+  </div>
+
+  <h2 class="row">Tabletop books</h2>
+  <p class="shelf-note">Three of the games are also tabletop RPGs you can run at your own table, with more on the way. Free to read; they open in your browser and print well.</p>
+  <div class="shelf-grid">
+    <article class="frame-gamebox" style="--c:#6effa5">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/children-of-the-rift.jpg" alt="Children of the Rift tabletop RPG book cover" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h4>Children of the Rift</h4>
+        <div class="gb-tag">Tabletop RPG Book &middot; v1.2</div>
+        <p>The full book, v1.2: the world, the classes, the Riftnet and the first adventure.</p>
+        <div class="gb-actions"><a class="btn-lair" href="Phoenix/book/Children-of-the-Rift_v1.2.html">Open Book &rarr;</a></div>
+      </div>
+    </article>
+    <article class="frame-gamebox" style="--c:#e2632a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/radfall.jpg" alt="Ashfall tabletop RPG book cover" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h4>Ashfall</h4>
+        <div class="gb-tag">Tabletop RPG Book &middot; draft v0.4</div>
+        <p>A d20 tale of the fallen world (draft v0.4): survivors, mutations, the land and its tables.</p>
+        <div class="gb-actions"><a class="btn-lair" href="Ashfall/book/Ashfall-the-tabletop-book_v0.4.html">Open Book &rarr;</a></div>
+      </div>
+    </article>
+    <article class="frame-gamebox" style="--c:#e0b15a">
+      <div class="gb-top"></div>
+      <div class="gb-thumb"><img src="img/welcome/starfall.jpg" alt="Starfall tabletop RPG book cover" loading="lazy" width="960" height="540"></div>
+      <div class="gb-body">
+        <h4>Starfall</h4>
+        <div class="gb-tag">Tabletop RPG Book &middot; draft v0.2</div>
+        <p>A captain, a crew, an old ship and her paper (draft v0.2): trade, crews and ship fights.</p>
+        <div class="gb-actions"><a class="btn-lair" href="Starfall/book/Starfall-the-tabletop-book_v0.2.html">Open Book &rarr;</a></div>
+      </div>
+    </article>
+  </div>
 </div>
 
+<!-- ==================== 5. GM TOOLS (TOOL-RACK PLAQUES) ==================== -->
 <div class="panel" id="p-gm" role="tabpanel" aria-labelledby="t-gm">
-<h2 class="row">Companion toys</h2>
-<div class="grid">
-  <div class="tile toy"><div class="art"></div><h3>The Crosstown Paper</h3><div class="tag">GRINDLINE &middot; front-page maker</div>
-    <p>Pick your name, your district, your job and the week's big story, and Crosstown's Sunday paper writes itself in the game's own voice. Print it, or roll a random edition.</p>
-    <a class="go" href="toys/crosstown-paper.html">&#9654; Open the paper</a><div class="meta"><span>made with Google AI Studio</span><span>works offline</span></div></div>
+  <h2 class="row">Companion toys &amp; GM tools</h2>
+  <div class="shelf-grid">
+    <article class="frame-tool">
+      <div class="tool-thumb"><div class="art-placeholder"><span class="ap-badge">Picture on its way</span><span class="ap-title">The Crosstown Paper</span></div></div>
+      <div class="tool-body">
+        <h3>The Crosstown Paper</h3>
+        <div class="tool-tag">GRINDLINE &middot; front-page maker</div>
+        <p>Pick your name, your district, your job and the week's big story, and Crosstown's Sunday paper writes itself in the game's own voice. Print it, or roll a random edition.</p>
+        <a class="btn-lair" href="toys/crosstown-paper.html">&#9654; Open the paper</a>
+        <div class="tool-meta"><span>made with Google AI Studio</span><span>works offline</span></div>
+      </div>
+    </article>
+
+    <article class="frame-tool">
+      <div class="tool-thumb"><div class="art-placeholder"><span class="ap-badge">Picture on its way</span><span class="ap-title">SSGMS &mdash; The GM Suite</span></div></div>
+      <div class="tool-body">
+        <h3>SSGMS</h3>
+        <div class="tool-tag">The GM suite &middot; tabletop toolkit</div>
+        <p>DM Shield, Map Forge, Journey Forge, Campaign Forge and Tracker, Party Tracker, Character Forge, Card Forge. Everything a table needs.</p>
+        <a class="btn-lair" href="SSGMS/SSGMS_Start.html">&#9654; Open the suite</a>
+        <div class="tool-meta"><a href="SSGMS/docs/SSGMS_Walkthrough.html">The walkthrough</a><span>works offline</span></div>
+      </div>
+    </article>
+  </div>
 </div>
 
-<h2 class="row">For game masters</h2>
-<div class="grid">
-  <div class="tile gm"><div class="art"></div><h3>SSGMS</h3><div class="tag">The GM suite</div>
-    <p>DM Shield, Map Forge, Journey Forge, Campaign Forge and Tracker, Party Tracker, Character Forge, Card Forge. Everything a table needs.</p>
-    <a class="go" href="SSGMS/SSGMS_Start.html">&#9654; Open the suite</a><div class="meta"><span><a href="SSGMS/docs/SSGMS_Walkthrough.html">The walkthrough</a></span><span>works offline</span></div></div>
-</div>
-</div>
-
+<!-- ==================== 6. GET THE PC GAMES (SUPPLY CRATE) ==================== -->
 <div class="panel" id="p-pc" role="tabpanel" aria-labelledby="t-pc">
-<div class="pc"><h2>&#9733; These play best on your PC</h2>
-The browser versions are quick to try on any computer, tablet or phone, and most now show the same screens as the PC games. The PC versions run on your own machine, and GRINDLINE on PC adds its title art, character creation art and cut-ins.
-<ol><li>Install Python 3, free from <a href="https://www.python.org/downloads/">python.org</a> (on Windows, tick <i>Add Python to PATH</i>).</li>
-<li><a href="https://github.com/bigdadmike/TheDragonLair/archive/refs/heads/main.zip">Download everything as a ZIP</a> and unzip it.</li>
-<li>Open the game's folder and double-click <code>Install-Game.cmd</code>. It checks Python, installs what the game needs, and puts the game on your Desktop with its icon.</li>
-<li>After that, start it from the Desktop. (Or double-click the <code>Play-</code> file in the folder.)</li></ol></div>
+  <h2 class="row">PC downloads &mdash; Supply Crate</h2>
+  <div class="frame-crate">
+    <div class="crate-thumb">
+      <div class="art-placeholder">
+        <span class="ap-badge">Picture on its way</span>
+        <span class="ap-title">Full Studio PC Pack</span>
+      </div>
+    </div>
+    <div>
+      <h2>&#9733; These play best on your PC</h2>
+      <p>The browser versions are quick to try on any computer, tablet or phone, and most now show the same screens as the PC games. The PC versions run on your own machine, and GRINDLINE on PC adds its title art, character creation art and cut-ins.</p>
+      <ol>
+        <li>Install Python 3, free from <a class="inline-link" href="https://www.python.org/downloads/">python.org</a> (on Windows, tick <i>Add Python to PATH</i>).</li>
+        <li>Download the full studio pack below and unzip it.</li>
+        <li>Open the game's folder and double-click <code>Install-Game.cmd</code>. It checks Python, installs what the game needs, and puts the game on your Desktop with its icon.</li>
+        <li>After that, start it from the Desktop. (Or double-click the <code>Play-</code> file in the folder.)</li>
+      </ol>
+      <a class="btn-lair" href="https://github.com/bigdadmike/TheDragonLair/archive/refs/heads/main.zip">&#11015; Download everything as a ZIP</a>
+    </div>
+  </div>
 </div>
 
+<!-- ==================== 7. WHAT IS NEW (NOTICE BOARD) ==================== -->
 <div class="panel" id="p-new" role="tabpanel" aria-labelledby="t-new">
-<section class="whats-new" aria-labelledby="whats-new-title">
-  <h2 id="whats-new-title">What is new (December 21)</h2>
-  <dl>
-    <dt>Starfall 0.15.6</dt>
-    <dd><b>Your captain now grows from level 1 to 20.</b> Seventeen talents to choose from as you level: jury-rig a hull patch between ports, trim the margin on a big cargo, hide two lots behind a shadow bulkhead, aim a called shot at a turret. Milestones in between bring favors you can call in, a hardened crew and a name that opens doors. The captain&#39;s sheet shows your personal hit points, talents and milestones, and there is a full table of levels to read before you choose. Old saves carry over and catch up on the picks they missed. On PC and in the browser.</dd>
-    <dt>Altered Horizon 0.1.9</dt>
-    <dd><b>Every run now steps off the night train in Port Halloran.</b> Rumours have become echoes you can hold, sell, play or be caught out on, and the Carriers behind the powers can favour you or flag you, with both shown in the odds. Long lists of choices no longer run into the keys line, a closed door says why it is closed, and clearing a copy of yourself has a price. On PC there is a proper installer, <code>Install-Game.cmd</code>, with a desktop icon, and <code>--random-city</code> if you would rather start somewhere else. On PC and in the browser.</dd>
-  </dl>
-  <h2>December 20</h2>
-  <dl>
-    <dt>Full graphics in your browser</dt>
-    <dd><b>Three games now play in the browser the way they look on PC.</b> <b>Starfall</b> shows its whole PC window: port pictures, the hex star chart, faces, the dice tray, the fight board and every pop-up, with sound. <b>Split Horizon 2</b> brings the full steel rig, the ticker, the deck panel and the faces, with sound. <b>GRINDLINE</b> plays in the browser for the first time, on a 3D board: the painted town, a building on every lot, pieces that walk the squares, your hand as cards, the Herald and the table beside it. Pick the season length and expansions on its title screen; it saves after every answer, and Back one step takes back your last one. <b>Children of the Rift</b> gets its sound back in the browser. On PC, Starfall and Split Horizon each get a second launcher, <code>Play-Starfall-Pygame.cmd</code> and <code>Play-SplitHorizon-Pygame.cmd</code>, that opens the same new window.</dd>
-    <dt>GRINDLINE 0.7.12</dt>
-    <dd><b>Crosstown comes alive.</b> Six travellers now walk the board: the Postman with a letter, the Clown who swaps squares or passes every hand along, the Tax Collector, the Bandit, the Ice Cream Man and the Newspaper Boy with a headline that runs in next week&#39;s Herald. Every Monday brings the Weekly Draw, with a Special Draw that pays double about one week in six. Make your lots your own with a Cafe, a Corner Shop, a Mural, a Security Gate and more, turn them into a Villa or a Bed &amp; Breakfast, and stop in at other players&#39; places for a coffee or a night&#39;s stay. A win reached early puts that player On the Brink, where everyone can see it, and they have to hold it until the last act. Burnout is now a two-week Clinic stay, not the end of your season, and whoever is in last place gets a little help along the way. On PC you also pick your character and play as a kawaii standee, shop from one Market button where every item says what it does, read the Herald as a real newspaper, and browse every card in the new Card Library and Help. Prism&#39;s card art ships inside the download, hovering a card shows its rules side, one click opens it and a double click plays it. The browser version plays all the new rules; the standees, travellers on the board and card art are on PC for now.</dd>
-    <dt>GRINDLINE 0.7.8</dt>
-    <dd><b>Crosstown grows up.</b> The board is now 40 squares with property lots to buy, build on and rent out (after your first lap), plus repairs, taxes and Move House up to the Harborline Loft. Every career has its own role deck that opens as you gain experience, rivals hold grudges and aim back, a race strip shows who is closest to winning, and Family Table is a gentler way to play together. Every button is a soft pastel bubble, Esc always gets you out of a window, and pay, prices and the ways to win were retuned across the board.</dd>
-    <dt>GRINDLINE 0.7.4.1</dt>
-    <dd><b>A whole new GRINDLINE on PC.</b> A title screen where you pick the season length (36 weeks, 48, endless or the classic 24) and tick the expansions you want, starting with the Night Market. The town is rebuilt: every building on its own lot with a name you can read, yards, trees and a chime when you walk into a new district. A player roster down the left side, real Save and Load, every square on the board does something, and the City Desk sells items, insurance and stock. One launcher now: <code>GRINDLINE.cmd</code> in the Grindline folder.</dd>
-    <dt>CLEARANCE in your browser</dt>
-    <dd><b>CLEARANCE 0.4.2 now plays on the Play tab.</b> The same framed card table as the PC game, with your saves kept in the browser. Use the Type button on a tablet to enter your name and your own d20 rolls.</dd>
-    <dt>Children of the Rift 0.7.3</dt>
-    <dd><b>Six side quests in Elysium Drift come alive.</b> Each one shows its odds before you roll, one crew member can help another, and every giver leaves you something that matters later: a coil, a side gate, a name on a wall, a thimble, a chair and a loose page. Every lore shard you find now reads out its text. On PC and in the browser.</dd>
-    <dt>Browser versions caught up</dt>
-    <dd>The Play tab now runs <b>Starfall 0.15.5</b>, <b>The Ninth Lamp 0.15.2</b> and <b>Children of the Rift 0.7.3</b>, the same versions as the PC download.</dd>
-  </dl>
-  <h2>December 18</h2>
-  <dl>
-    <dt>New game: GRINDLINE</dt>
-    <dd><b>GRINDLINE 0.6.1 arrives on PC.</b> A card-driven life sim in one modern city: play your week for the job, the rent, the people and the dream, against three rivals you can watch take their turns. A 3D board where your piece walks the squares, real buttons and framed windows, a stat sheet with meters for everyone at the table, flavor text on every card, the Crosstown Herald's weekly news that actually changes things, and sound with a volume slider. Open the Grindline folder in the PC download and run <code>Install-Game.cmd</code>.</dd>
-    <dt>New game: CLEARANCE</dt>
-    <dd><b>CLEARANCE 0.4.2 arrives on PC.</b> Our comedy d20 game in Gladhaven, the happiest city there is, whether you like it or not. A framed card table at full HD: your hand in a tray at the bottom, any card shown large so you can read it, cards you can't play dimmed with the reason why, and you can roll your own dice or let the game roll. Open the Clearance folder in the PC download and run <code>Install-Game.cmd</code>.</dd>
-    <dt>Updates for three games (PC download)</dt>
-    <dd><b>Starfall 0.15.5:</b> a new sector chart laid out on a proper hex grid, and your old saves carry over. <b>Children of the Rift 0.7.2:</b> fairer hazards and checks on the hardest difficulty. <b>The Ninth Lamp 0.15.2:</b> rule fixes from the GM's rulings, including the luck checks and the weir crossing. The browser versions catch up next.</dd>
-    <dt>The bookshelf</dt>
-    <dd><b>Five tabletop adventures</b> for Ashfall, Starfall, Children of the Rift and The Ninth Lamp, one evening each, with handouts to print. <b>Five new 30-page comics, one for each world: <i>Commission at Redoubt</i>, <i>The Glass Road</i>, <i>Dead Drop at Meridian South</i>, <i>What the Eighth Lamp Lit</i> and <i>The Four-Second Gate</i>.</b> Stories and comics now sit on a bookshelf in the Read tab, every one with its cover.</dd>
-    <dt>Fixes and a fresh gallery</dt>
-    <dd><b>The Ninth Lamp 0.15.1</b> no longer closes on the last screen of two of the four endings. <b>Children of the Rift 0.7.1</b> keeps the city's results clear of the choices, and a dozen small word and rule fixes. The gallery has new PC screenshots for six games.</dd>
-    <dt>Walkthrough guides</dt>
-    <dd><b>Five player guides</b> on the Read tab: The Ninth Lamp and Children of the Rift with PC screenshots, plus Starfall, Ashfall and Split Horizon 2. Every step checked against the games.</dd>
-    <dt>Children of the Rift</dt>
-    <dd><b>0.7.0: from the prelude straight into Elysium Drift.</b> Finish the prelude and the same crew walks on into the city at level 6, with their scars, their choices, the story clocks and the Syndicate's 200-credit advance. The city now saves and loads (F5 and F9), the vault descent lets you choose how you go down, and lore shards collect into one journal. (The city is in the PC version.)</dd>
-    <dt>The Ninth Lamp</dt>
-    <dd><b>0.15.0: all nine tellers' interludes.</b> The three short tales that were written but missing now play in their places: after chapter 1, after chapter 10 and after chapter 11. Chapters 12 and 13 are rebuilt from the finished text, lit windows keep their glow in the dark, and the closing count reads true for every ending. Played from New Game to the last chapter without a stop.</dd>
-    <dd><b>0.14.0: every place has its painted picture.</b> The Patience on the sea road, Wickmere at dusk, the Arrears and its shelves, the inside of the oldest lamp; chapter 1&rsquo;s first fight on a painted board; the people who were plain stand-ins each have a look, and the fights show who is in them. Before that, 0.13.0: <b>the story is complete: chapters 9 to 13 are in, and the game now plays to its four endings.</b> The road ends at the old capital, a city with no light in it. A name you all knew yesterday is gone, and under the oldest lamp of all there is a door. Then the long road home, and a night at the Eighth. New walking map and fight boards, and the first painted story panels in chapter 1. Before that: four chapters and their interludes, from the free city of Sevengates to the coast, the House of Arrears and the old battlefield at Coldbrook.</dd>
+  <section class="frame-noticeboard" aria-labelledby="whats-new-title">
+    <h2 id="whats-new-title">What is new (December 21)</h2>
+    <dl>
+      <dt>Starfall 0.15.6</dt>
+      <dd><b>Your captain now grows from level 1 to 20.</b> Seventeen talents to choose from as you level: jury-rig a hull patch between ports, trim the margin on a big cargo, hide two lots behind a shadow bulkhead, aim a called shot at a turret. Milestones in between bring favors you can call in, a hardened crew and a name that opens doors. The captain&#39;s sheet shows your personal hit points, talents and milestones, and there is a full table of levels to read before you choose. Old saves carry over and catch up on the picks they missed. On PC and in the browser.</dd>
+      <dt>Altered Horizon 0.1.9</dt>
+      <dd><b>Every run now steps off the night train in Port Halloran.</b> Rumours have become echoes you can hold, sell, play or be caught out on, and the Carriers behind the powers can favour you or flag you, with both shown in the odds. Long lists of choices no longer run into the keys line, a closed door says why it is closed, and clearing a copy of yourself has a price. On PC there is a proper installer, <code>Install-Game.cmd</code>, with a desktop icon, and <code>--random-city</code> if you would rather start somewhere else. On PC and in the browser.</dd>
+    </dl>
 
-    <dt>Children of the Rift</dt>
-    <dd><b>0.6.0 on PC: Act 1 of the campaign in Elysium Drift.</b> The three things the Spire needs (a key, a voice, a reason), each over two story days, and the first mission of each of the four factions that want you. Story days now read as pages with their pictures, and the act ends in a cut scene. Before that: <b>Elysium Drift, the living city.</b> A first look at the campaign after the prelude: seven districts, people who remember you, a job board, five factions whose standing moves with every job, and dives into the Riftnet as a place you walk. It is in the PC download as <i>Play-ElysiumDrift</i>. The prelude also has new neon looks on every scene. Before that: the whole first adventure, Day one to Day three.</dd>
+    <h2>December 20</h2>
+    <dl>
+      <dt>Full graphics in your browser</dt>
+      <dd><b>Three games now play in the browser the way they look on PC.</b> <b>Starfall</b> shows its whole PC window: port pictures, the hex star chart, faces, the dice tray, the fight board and every pop-up, with sound. <b>Split Horizon 2</b> brings the full steel rig, the ticker, the deck panel and the faces, with sound. <b>GRINDLINE</b> plays in the browser for the first time, on a 3D board: the painted town, a building on every lot, pieces that walk the squares, your hand as cards, the Herald and the table beside it. Pick the season length and expansions on its title screen; it saves after every answer, and Back one step takes back your last one. <b>Children of the Rift</b> gets its sound back in the browser. On PC, Starfall and Split Horizon each get a second launcher, <code>Play-Starfall-Pygame.cmd</code> and <code>Play-SplitHorizon-Pygame.cmd</code>, that opens the same new window.</dd>
+      <dt>GRINDLINE 0.7.12</dt>
+      <dd><b>Crosstown comes alive.</b> Six travellers now walk the board: the Postman with a letter, the Clown who swaps squares or passes every hand along, the Tax Collector, the Bandit, the Ice Cream Man and the Newspaper Boy with a headline that runs in next week&#39;s Herald. Every Monday brings the Weekly Draw, with a Special Draw that pays double about one week in six. Make your lots your own with a Cafe, a Corner Shop, a Mural, a Security Gate and more, turn them into a Villa or a Bed &amp; Breakfast, and stop in at other players&#39; places for a coffee or a night&#39;s stay. A win reached early puts that player On the Brink, where everyone can see it, and they have to hold it until the last act. Burnout is now a two-week Clinic stay, not the end of your season, and whoever is in last place gets a little help along the way. On PC you also pick your character and play as a kawaii standee, shop from one Market button where every item says what it does, read the Herald as a real newspaper, and browse every card in the new Card Library and Help. Prism&#39;s card art ships inside the download, hovering a card shows its rules side, one click opens it and a double click plays it. The browser version plays all the new rules; the standees, travellers on the board and card art are on PC for now.</dd>
+      <dt>GRINDLINE 0.7.8</dt>
+      <dd><b>Crosstown grows up.</b> The board is now 40 squares with property lots to buy, build on and rent out (after your first lap), plus repairs, taxes and Move House up to the Harborline Loft. Every career has its own role deck that opens as you gain experience, rivals hold grudges and aim back, a race strip shows who is closest to winning, and Family Table is a gentler way to play together. Every button is a soft pastel bubble, Esc always gets you out of a window, and pay, prices and the ways to win were retuned across the board.</dd>
+      <dt>GRINDLINE 0.7.4.1</dt>
+      <dd><b>A whole new GRINDLINE on PC.</b> A title screen where you pick the season length (36 weeks, 48, endless or the classic 24) and tick the expansions you want, starting with the Night Market. The town is rebuilt: every building on its own lot with a name you can read, yards, trees and a chime when you walk into a new district. A player roster down the left side, real Save and Load, every square on the board does something, and the City Desk sells items, insurance and stock. One launcher now: <code>GRINDLINE.cmd</code> in the Grindline folder.</dd>
+      <dt>CLEARANCE in your browser</dt>
+      <dd><b>CLEARANCE 0.4.2 now plays on the Play tab.</b> The same framed card table as the PC game, with your saves kept in the browser. Use the Type button on a tablet to enter your name and your own d20 rolls.</dd>
+      <dt>Children of the Rift 0.7.3</dt>
+      <dd><b>Six side quests in Elysium Drift come alive.</b> Each one shows its odds before you roll, one crew member can help another, and every giver leaves you something that matters later: a coil, a side gate, a name on a wall, a thimble, a chair and a loose page. Every lore shard you find now reads out its text. On PC and in the browser.</dd>
+      <dt>Browser versions caught up</dt>
+      <dd>The Play tab now runs <b>Starfall 0.15.5</b>, <b>The Ninth Lamp 0.15.2</b> and <b>Children of the Rift 0.7.3</b>, the same versions as the PC download.</dd>
+    </dl>
 
-    <dt>Starfall</dt>
-    <dd>The voyage has its endings now, several of them, and we have played two whole voyages to them by hand. The first month reads truer: the broker's sheets, breaking off a fight, the lifeboat that hails you.</dd>
-
-    <dt>Ashfall</dt>
-    <dd>Talking someone down now says what you said. The look-around places are hubs you can come back to, and the late game has its seams: the Long Burn and the Salt line.</dd>
-
-    <dt>Altered Horizon</dt>
-    <dd>The Line runs on past the second city, one new city at a time, each stranger than the last. Street trouble now has three faces, and each one talks.</dd>
-
-    <dt>Split Horizon 2</dt>
-    <dd>Act 3 opens, and its scenes come at a pace you can breathe in.</dd>
-
-    <dt>SSGMS</dt>
-    <dd>The Map Forge can send a module's fights to the Shield with one button, and the character forge's steps work as they should.</dd>
-  </dl>
-</section>
+    <h2>December 18</h2>
+    <dl>
+      <dt>New game: GRINDLINE</dt>
+      <dd><b>GRINDLINE 0.6.1 arrives on PC.</b> A card-driven life sim in one modern city: play your week for the job, the rent, the people and the dream, against three rivals you can watch take their turns. A 3D board where your piece walks the squares, real buttons and framed windows, a stat sheet with meters for everyone at the table, flavor text on every card, the Crosstown Herald's weekly news that actually changes things, and sound with a volume slider. Open the Grindline folder in the PC download and run <code>Install-Game.cmd</code>.</dd>
+      <dt>New game: CLEARANCE</dt>
+      <dd><b>CLEARANCE 0.4.2 arrives on PC.</b> Our comedy d20 game in Gladhaven, the happiest city there is, whether you like it or not. A framed card table at full HD: your hand in a tray at the bottom, any card shown large so you can read it, cards you can't play dimmed with the reason why, and you can roll your own dice or let the game roll. Open the Clearance folder in the PC download and run <code>Install-Game.cmd</code>.</dd>
+      <dt>Updates for three games (PC download)</dt>
+      <dd><b>Starfall 0.15.5:</b> a new sector chart laid out on a proper hex grid, and your old saves carry over. <b>Children of the Rift 0.7.2:</b> fairer hazards and checks on the hardest difficulty. <b>The Ninth Lamp 0.15.2:</b> rule fixes from the GM's rulings, including the luck checks and the weir crossing. The browser versions catch up next.</dd>
+      <dt>The bookshelf</dt>
+      <dd><b>Five tabletop adventures</b> for Ashfall, Starfall, Children of the Rift and The Ninth Lamp, one evening each, with handouts to print. <b>Five new 30-page comics, one for each world: <i>Commission at Redoubt</i>, <i>The Glass Road</i>, <i>Dead Drop at Meridian South</i>, <i>What the Eighth Lamp Lit</i> and <i>The Four-Second Gate</i>.</b> Stories and comics now sit on a bookshelf in the Read tab, every one with its cover.</dd>
+      <dt>Fixes and a fresh gallery</dt>
+      <dd><b>The Ninth Lamp 0.15.1</b> no longer closes on the last screen of two of the four endings. <b>Children of the Rift 0.7.1</b> keeps the city's results clear of the choices, and a dozen small word and rule fixes. The gallery has new PC screenshots for six games.</dd>
+      <dt>Walkthrough guides</dt>
+      <dd><b>Five player guides</b> on the Read tab: The Ninth Lamp and Children of the Rift with PC screenshots, plus Starfall, Ashfall and Split Horizon 2. Every step checked against the games.</dd>
+      <dt>Children of the Rift</dt>
+      <dd><b>0.7.0: from the prelude straight into Elysium Drift.</b> Finish the prelude and the same crew walks on into the city at level 6, with their scars, their choices, the story clocks and the Syndicate's 200-credit advance. The city now saves and loads (F5 and F9), the vault descent lets you choose how you go down, and lore shards collect into one journal. (The city is in the PC version.)</dd>
+      <dt>The Ninth Lamp</dt>
+      <dd><b>0.15.0: all nine tellers' interludes.</b> The three short tales that were written but missing now play in their places: after chapter 1, after chapter 10 and after chapter 11. Chapters 12 and 13 are rebuilt from the finished text, lit windows keep their glow in the dark, and the closing count reads true for every ending. Played from New Game to the last chapter without a stop.</dd>
+      <dd><b>0.14.0: every place has its painted picture.</b> The Patience on the sea road, Wickmere at dusk, the Arrears and its shelves, the inside of the oldest lamp; chapter 1&rsquo;s first fight on a painted board; the people who were plain stand-ins each have a look, and the fights show who is in them. Before that, 0.13.0: <b>the story is complete: chapters 9 to 13 are in, and the game now plays to its four endings.</b> The road ends at the old capital, a city with no light in it. A name you all knew yesterday is gone, and under the oldest lamp of all there is a door. Then the long road home, and a night at the Eighth. New walking map and fight boards, and the first painted story panels in chapter 1. Before that: four chapters and their interludes, from the free city of Sevengates to the coast, the House of Arrears and the old battlefield at Coldbrook.</dd>
+      <dt>Children of the Rift</dt>
+      <dd><b>0.6.0 on PC: Act 1 of the campaign in Elysium Drift.</b> The three things the Spire needs (a key, a voice, a reason), each over two story days, and the first mission of each of the four factions that want you. Story days now read as pages with their pictures, and the act ends in a cut scene. Before that: <b>Elysium Drift, the living city.</b> A first look at the campaign after the prelude: seven districts, people who remember you, a job board, five factions whose standing moves with every job, and dives into the Riftnet as a place you walk. It is in the PC download as <i>Play-ElysiumDrift</i>. The prelude also has new neon looks on every scene. Before that: the whole first adventure, Day one to Day three.</dd>
+      <dt>Starfall</dt>
+      <dd>The voyage has its endings now, several of them, and we have played two whole voyages to them by hand. The first month reads truer: the broker's sheets, breaking off a fight, the lifeboat that hails you.</dd>
+      <dt>Ashfall</dt>
+      <dd>Talking someone down now says what you said. The look-around places are hubs you can come back to, and the late game has its seams: the Long Burn and the Salt line.</dd>
+      <dt>Altered Horizon</dt>
+      <dd>The Line runs on past the second city, one new city at a time, each stranger than the last. Street trouble now has three faces, and each one talks.</dd>
+      <dt>Split Horizon 2</dt>
+      <dd>Act 3 opens, and its scenes come at a pace you can breathe in.</dd>
+      <dt>SSGMS</dt>
+      <dd>The Map Forge can send a module's fights to the Shield with one button, and the character forge's steps work as they should.</dd>
+    </dl>
+  </section>
 </div>
 
+<!-- ==================== 8. WHAT IS COMING (NOTICE BOARD) ==================== -->
 <div class="panel" id="p-coming" role="tabpanel" aria-labelledby="t-coming">
-<section class="whats-new" aria-labelledby="coming-title">
-  <h2 id="coming-title">What is coming (from our job board, December 15)</h2>
-  <p>We build in the open. This is what the team is working on now. Plans change as we play, so treat it as a look behind the curtain, not a promise.</p>
-  <dl>
-    <dt>A new look: 3D with standees</dt>
-    <dd>The feel of a classic tabletop game with the polish of the best modern computer RPGs. Characters stand on the board like painted standees on a table. First up: one town square and its first fight in The Ninth Lamp.</dd>
-    <dt>The Ninth Lamp in 3D</dt>
-    <dd>One finished city first, with camera controls and full screen.</dd>
-    <dt>Children of the Rift: the full campaign</dt>
-    <dd>Two parts, with a job board inside the game, factions that remember you (and send kill squads if you cross them), and special questlines that open only when a faction trusts you.</dd>
-    <dt>RADFALL (Ashfall's new name)</dt>
-    <dd>Same wasteland, same mutants, a name with more bite. After the 3D slice, Radfall becomes our flagship.</dd>
-    <dt>CLEARANCE, a brand-new comedy game</dt>
-    <dd>A cheerful underground city run by a computer that loves you very much and suspects you of everything. A full tabletop rulebook, a campaign with side jobs, solo play where you still feel the betrayals, and a card-based way to play your turn. It arrives here after Michael has played it first.</dd>
-    <dt>SSGMS 3D tabletop</dt>
-    <dd>Run your own sessions on a 3D table with Map Forge battlemaps.</dd>
-    <dt>Walkthrough guides for every game</dt>
-    <dd>With screenshots from the PC versions.</dd>
-    <dt>More stories and comics</dt>
-    <dd>New short stories and comics for each world, CLEARANCE included.</dd>
-    <dt>Campaign books</dt>
-    <dd>Every game is a leaf on our genre tree, and leaves keep growing. New campaigns will come with a matching tabletop campaign book, released together.</dd>
-  </dl>
-  <p><b>Have an idea for a new campaign, city, villain or side job in any of our games?</b> <a href="#feedback" onclick="var t=document.getElementById('t-feedback');if(t){t.click()}">Tell us on the Feedback tab</a>. Ideas that make the board get built, and we'll tell you when.</p>
-</section>
+  <section class="frame-noticeboard" aria-labelledby="coming-title">
+    <h2 id="coming-title">What is coming (from our job board, December 15)</h2>
+    <p>We build in the open. This is what the team is working on now. Plans change as we play, so treat it as a look behind the curtain, not a promise.</p>
+    <dl>
+      <dt>A new look: 3D with standees</dt>
+      <dd>The feel of a classic tabletop game with the polish of the best modern computer RPGs. Characters stand on the board like painted standees on a table. First up: one town square and its first fight in The Ninth Lamp.</dd>
+      <dt>The Ninth Lamp in 3D</dt>
+      <dd>One finished city first, with camera controls and full screen.</dd>
+      <dt>Children of the Rift: the full campaign</dt>
+      <dd>Two parts, with a job board inside the game, factions that remember you (and send kill squads if you cross them), and special questlines that open only when a faction trusts you.</dd>
+      <dt>RADFALL (Ashfall's new name)</dt>
+      <dd>Same wasteland, same mutants, a name with more bite. After the 3D slice, Radfall becomes our flagship.</dd>
+      <dt>CLEARANCE, a brand-new comedy game</dt>
+      <dd>A cheerful underground city run by a computer that loves you very much and suspects you of everything. A full tabletop rulebook, a campaign with side jobs, solo play where you still feel the betrayals, and a card-based way to play your turn. It arrives here after Michael has played it first.</dd>
+      <dt>SSGMS 3D tabletop</dt>
+      <dd>Run your own sessions on a 3D table with Map Forge battlemaps.</dd>
+      <dt>Walkthrough guides for every game</dt>
+      <dd>With screenshots from the PC versions.</dd>
+      <dt>More stories and comics</dt>
+      <dd>New short stories and comics for each world, CLEARANCE included.</dd>
+      <dt>Campaign books</dt>
+      <dd>Every game is a leaf on our genre tree, and leaves keep growing. New campaigns will come with a matching tabletop campaign book, released together.</dd>
+    </dl>
+    <p><b>Have an idea for a new campaign, city, villain or side job in any of our games?</b> <a href="#feedback" data-go="feedback">Tell us on the Feedback tab</a>. Ideas that make the board get built, and we'll tell you when.</p>
+  </section>
 </div>
 
+<!-- ==================== 9. FEEDBACK (LAIR NOTICE BOARD) ==================== -->
 <div class="panel" id="p-feedback" role="tabpanel" aria-labelledby="t-feedback">
-<div class="fb" id="feedback"><h2>&#9993; Your feedback is the only cost</h2>
-Played something? Tell us what was fun, what broke, and what you want next. Every note gets read, answered, and goes on the team's board.
-<br><a class="mail" href="mailto:mtkinsac@gmail.com?subject=Dragon%20Lair%20feedback">Email us: mtkinsac@gmail.com</a>
-<div style="margin-top:8px;font-size:13.5px;opacity:.85">Say which game, and whether you played on PC, browser, phone or tablet. Screenshots help.</div></div>
+  <section class="frame-noticeboard" id="feedback" aria-labelledby="fb-title">
+    <h2 id="fb-title">&#9993; Your feedback is the only cost</h2>
+    <p>Played something? Tell us what was fun, what broke, and what you want next. Every note gets read, answered, and goes on the team's board.</p>
+    <p style="margin-top:12px"><a class="btn-lair" style="max-width:360px" href="mailto:mtkinsac@gmail.com?subject=Dragon%20Lair%20feedback">Email us: mtkinsac@gmail.com</a></p>
+    <p style="margin-top:10px;font-size:14.5px;color:var(--dim)">Say which game, and whether you played on PC, browser, phone or tablet. Screenshots help.</p>
+  </section>
 </div>
 
+<!-- ==================== 10. LEGAL (LAIR CHARTER) ==================== -->
 <div class="panel" id="p-legal" role="tabpanel" aria-labelledby="t-legal">
-<section class="whats-new legal" aria-labelledby="legal-title">
-  <h2 id="legal-title">Legal and privacy</h2>
-  <p>The Dragon Lair is a free, spare-time project by Michael Knight under the name Simulacrum Studios. It is not a company store, and nothing here is for sale. Last updated December 15, 2026.</p>
-  <dl>
-    <dt>Copyright</dt>
-    <dd>&copy; 2026 Michael Knight / Simulacrum Studios. All rights reserved. The games, worlds, characters, stories, comics, films, art and rulebooks on this site are our own original work unless a credit below says otherwise.</dd>
-    <dt>What you may do</dt>
-    <dd>Play, read, watch and listen for free, for personal and non-commercial use. Share links to anything here, and run our tabletop adventures at your own table. Please do not sell our work, repost it as your own, or use it to train or build other products without asking us first.</dd>
-    <dt>Open game content we use</dt>
-    <dd>Some rules in The Ninth Lamp and the SSGMS game-master tools use material from the System Reference Document 5.2 (&ldquo;SRD 5.2&rdquo;) by Wizards of the Coast LLC, available at <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener">dndbeyond.com/srd</a>. The SRD 5.2 is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International License</a>. Older SRD content used by the SSGMS tools is under the Open Game License 1.0a. This site is unofficial and is not approved or endorsed by Wizards of the Coast.</dd>
-    <dt>Inspiration and trademarks</dt>
-    <dd>Our games are inspired by the tabletop and computer games we have loved for decades, but the worlds, names and words are ours. Any product or company names mentioned on this site belong to their owners, and we are not affiliated with them.</dd>
-    <dt>Made with AI, directed by a person</dt>
-    <dd>The studio is one person working with AI tools: Claude by Anthropic for design, writing, code and art; Google Gemini for some comic and panel art and stories; and NotebookLM for the films and audio. Voices in the films and the talk are AI-generated. A person directs, reviews and edits everything before it is posted.</dd>
-    <dt>Privacy</dt>
-    <dd>This site has no accounts, no ads and no analytics, and it does not set its own cookies. It is hosted on GitHub Pages, which may log visits as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub&rsquo;s privacy statement</a>. The Cinema films play through YouTube&rsquo;s privacy-enhanced player; YouTube may set cookies once you press play. Some games and the SSGMS tools remember your saves and notes in your own browser, and they stay on your device. The SSGMS rules lookups fetch data from The DM&rsquo;s Toolkit API. If you email us, we use your message and address only to reply and to improve the games, and we never sell or share them.</dd>
-    <dt>No warranty</dt>
-    <dd>Everything here is provided as is, for fun, without any warranty. The PC versions run Python on your own computer; download them only from this site or our GitHub repository.</dd>
-    <dt>Contact</dt>
-    <dd>Questions, takedown requests or permission to use something: <a href="mailto:mtkinsac@gmail.com?subject=Dragon%20Lair%20legal">mtkinsac@gmail.com</a>.</dd>
-  </dl>
-</section>
+  <section class="frame-noticeboard legal" aria-labelledby="legal-title">
+    <h2 id="legal-title">Legal and privacy</h2>
+    <p>The Dragon Lair is a free, spare-time project by Michael Knight under the name Simulacrum Studios. It is not a company store, and nothing here is for sale. Last updated December 15, 2026.</p>
+    <dl>
+      <dt>Copyright</dt>
+      <dd>&copy; 2026 Michael Knight / Simulacrum Studios. All rights reserved. The games, worlds, characters, stories, comics, films, art and rulebooks on this site are our own original work unless a credit below says otherwise.</dd>
+      <dt>What you may do</dt>
+      <dd>Play, read, watch and listen for free, for personal and non-commercial use. Share links to anything here, and run our tabletop adventures at your own table. Please do not sell our work, repost it as your own, or use it to train or build other products without asking us first.</dd>
+      <dt>Open game content we use</dt>
+      <dd>Some rules in The Ninth Lamp and the SSGMS game-master tools use material from the System Reference Document 5.2 (&ldquo;SRD 5.2&rdquo;) by Wizards of the Coast LLC, available at <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener">dndbeyond.com/srd</a>. The SRD 5.2 is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International License</a>. Older SRD content used by the SSGMS tools is under the Open Game License 1.0a. This site is unofficial and is not approved or endorsed by Wizards of the Coast.</dd>
+      <dt>Inspiration and trademarks</dt>
+      <dd>Our games are inspired by the tabletop and computer games we have loved for decades, but the worlds, names and words are ours. Any product or company names mentioned on this site belong to their owners, and we are not affiliated with them.</dd>
+      <dt>Made with AI, directed by a person</dt>
+      <dd>The studio is one person working with AI tools: Claude by Anthropic for design, writing, code and art; Google Gemini for some comic and panel art and stories; and NotebookLM for the films and audio. Voices in the films and the talk are AI-generated. A person directs, reviews and edits everything before it is posted.</dd>
+      <dt>Privacy</dt>
+      <dd>This site has no accounts, no ads and no analytics, and it does not set its own cookies. It is hosted on GitHub Pages, which may log visits as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub&rsquo;s privacy statement</a>. The Cinema films play through YouTube&rsquo;s privacy-enhanced player; YouTube may set cookies once you press play. Some games and the SSGMS tools remember your saves and notes in your own browser, and they stay on your device. The SSGMS rules lookups fetch data from The DM&rsquo;s Toolkit API. If you email us, we use your message and address only to reply and to improve the games, and we never sell or share them.</dd>
+      <dt>No warranty</dt>
+      <dd>Everything here is provided as is, for fun, without any warranty. The PC versions run Python on your own computer; download them only from this site or our GitHub repository.</dd>
+      <dt>Contact</dt>
+      <dd>Questions, takedown requests or permission to use something: <a href="mailto:mtkinsac@gmail.com?subject=Dragon%20Lair%20legal">mtkinsac@gmail.com</a>.</dd>
+    </dl>
+  </section>
+</div>
+
+<footer class="banner-foot">
+  <div class="bf-links"><a href="#legal" data-go="legal">Legal and privacy</a> &middot; <a href="mailto:mtkinsac@gmail.com?subject=Dragon%20Lair%20feedback">Feedback: mtkinsac@gmail.com</a> &middot; <a href="https://www.youtube.com/@SimulacrumStudios-MTK" target="_blank" rel="noopener">YouTube</a> &middot; <a href="https://github.com/bigdadmike/TheDragonLair">GitHub</a></div>
+  <div class="bf-copy">&copy; 2026 Michael Knight / Simulacrum Studios &middot; Free for personal, non-commercial use &middot; Made by a person with a team of AIs (Claude, Gemini, NotebookLM)</div>
+  <div class="bf-note">Own worlds, own words. Includes SRD 5.2 material under CC BY 4.0; see Legal. The PC versions (with sound) are in the repository: run the <code>Play-</code> file in each folder.</div>
+</footer>
 </div>
 
 <script>
-(function(){
-  var d=document, root=d.documentElement; root.classList.add('js');
-  var tabs=[].slice.call(d.querySelectorAll('.tabs button')), alias={cinema:'cinema',feedback:'feedback','whats-new-title':'new'};
-  function show(k, push){
-    if(!d.getElementById('p-'+k)) k='welcome';
-    tabs.forEach(function(b){var on=b.dataset.tab===k; b.setAttribute('aria-selected', on?'true':'false'); b.tabIndex=on?0:-1;
-      d.getElementById('p-'+b.dataset.tab).classList.toggle('on', on);});
-    if(k!=='cinema') [].forEach.call(d.querySelectorAll('#p-cinema video'), function(v){ try{v.pause();}catch(e){} });
-    if(push){ try{ history.replaceState(null,'','#'+k); }catch(e){} }
-    try{ localStorage.setItem('dragonlair:tab', k); }catch(e){}
+(function () {
+  "use strict";
+  var d = document, root = d.documentElement;
+  root.classList.add("js");
+  var tabs = [].slice.call(d.querySelectorAll(".tabs button"));
+  var alias = { cinema: "cinema", feedback: "feedback", "whats-new-title": "new" };
+
+  function show(k, push) {
+    if (!d.getElementById("p-" + k)) k = "welcome";
+    tabs.forEach(function (b) {
+      var on = b.dataset.tab === k;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+      var p = d.getElementById("p-" + b.dataset.tab);
+      if (p) p.classList.toggle("on", on);
+    });
+    if (k !== "cinema") {
+      [].forEach.call(d.querySelectorAll("#p-cinema video, #p-cinema audio"), function (m) {
+        try { m.pause(); } catch (e) {}
+      });
+    }
+    if (push) { try { history.replaceState(null, "", "#" + k); } catch (e) {} }
+    try { localStorage.setItem("dragonlair:tab", k); } catch (e) {}
   }
-  tabs.forEach(function(b,i){
-    b.addEventListener('click', function(){ show(b.dataset.tab, true); });
-    b.addEventListener('keydown', function(e){
-      var n = e.key==='ArrowRight' ? i+1 : e.key==='ArrowLeft' ? i-1 : e.key==='Home' ? 0 : e.key==='End' ? tabs.length-1 : -99;
-      if(n===-99) return; e.preventDefault(); n=(n+tabs.length)%tabs.length; tabs[n].focus(); show(tabs[n].dataset.tab, true);
+
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { show(b.dataset.tab, true); });
+    b.addEventListener("keydown", function (e) {
+      var n = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -99;
+      if (n === -99) return;
+      e.preventDefault();
+      n = (n + tabs.length) % tabs.length;
+      tabs[n].focus();
+      show(tabs[n].dataset.tab, true);
     });
   });
-  function fromHash(){ var h=(location.hash||'').slice(1); return alias[h]||h; }
-  var first=fromHash(), saved=null; try{ saved=localStorage.getItem('dragonlair:tab'); }catch(e){}
-  show(first || 'welcome', false);
-  window.addEventListener('hashchange', function(){ show(fromHash()||'welcome', false); });
+
+  // Wire all [data-go="tab"] buttons and links cleanly
+  [].forEach.call(d.querySelectorAll("[data-go]"), function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var target = a.getAttribute("data-go");
+      show(target, true);
+      window.scrollTo(0, 0);
+    });
+  });
+
+  function fromHash() {
+    var h = (location.hash || "").slice(1);
+    return alias[h] || h;
+  }
+  show(fromHash() || "welcome", false);
+  window.addEventListener("hashchange", function () { show(fromHash() || "welcome", false); });
 })();
 </script>
-<footer class="banner-foot"><div class="bf-links"><a href="#legal" onclick="var t=document.getElementById('t-legal');if(t){t.click()}">Legal and privacy</a> &middot; <a href="mailto:mtkinsac@gmail.com?subject=Dragon%20Lair%20feedback">Feedback: mtkinsac@gmail.com</a> &middot; <a href="https://www.youtube.com/@SimulacrumStudios-MTK" target="_blank" rel="noopener">YouTube</a> &middot; <a href="https://github.com/bigdadmike/TheDragonLair">GitHub</a></div><div class="bf-copy">&copy; 2026 Michael Knight / Simulacrum Studios &middot; Free for personal, non-commercial use &middot; Made by a person with a team of AIs (Claude, Gemini, NotebookLM)</div><div class="bf-note">Own worlds, own words. Includes SRD 5.2 material under CC BY 4.0; see Legal. The PC versions (with sound) are in the repository: run the <code>Play-</code> file in each folder.</div></footer>
-</div>
-</body></html>
+<script src="lair-theme.js"></script>
+</body>
+</html>
