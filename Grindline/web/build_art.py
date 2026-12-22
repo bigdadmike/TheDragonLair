@@ -21,6 +21,7 @@ from PIL import Image
 # group -> (source sub-folders in priority order, longest side in px, WebP quality, also make a thumb this size or 0)
 # TRIM groups are cut to the painted figure first (standees stand on the table by their feet).
 TRIM = {"standees": 384}   # group -> finished height in px
+CROP = {"chrome", "kit"}    # cut to the painted part after shrinking (frames and buttons come on big clear canvases)
 GROUPS = {
     # card faces: the banner-title frame (v3) wins over the older full-art frame (v2) for the same card
     "cards": (["cards_banner_v3", "cards_base_v2"], 640, 80, 320),
@@ -45,7 +46,7 @@ GROUPS = {
 }
 
 
-def shrink(src, dst, side, q, trim=0):
+def shrink(src, dst, side, q, trim=0, crop=False):
     with Image.open(src) as im:
         im.load()
         has_alpha = im.mode in ("RGBA", "LA", "P") and "A" in im.convert("RGBA").getbands() and im.convert("RGBA").getextrema()[3][0] < 255
@@ -57,6 +58,10 @@ def shrink(src, dst, side, q, trim=0):
             im = im.resize((max(1, round(im.width * trim / im.height)), trim), Image.LANCZOS)
         elif max(im.size) > side:
             im.thumbnail((side, side), Image.LANCZOS)
+        if crop and has_alpha:
+            box = im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox()
+            if box:
+                im = im.crop(box)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         im.save(dst, "WEBP", quality=q, method=4)
         return im.size
@@ -94,7 +99,7 @@ def main(argv):
                 left += 1
                 continue
             try:
-                w, h = shrink(src, dst, side, q, TRIM.get(g, 0))
+                w, h = shrink(src, dst, side, q, TRIM.get(g, 0), g in CROP)
                 e = {"f": "%s/%s.webp" % (g, key), "w": w, "h": h, "b": os.path.getsize(dst)}
                 if thumb:
                     tw, th = shrink(src, os.path.join(out, g, "t", key + ".webp"), thumb, 74)

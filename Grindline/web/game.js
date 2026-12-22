@@ -88,7 +88,7 @@ function standeeFor(name) {
   // PC rule (grindline_ui0710.seat_picture): rivals and Barnaby have their own; you are the first player character
   const c = CHARS || {};
   let f = ((c.rivals || {})[name] || (c.npcs || {})[name] || {}).file;
-  if (!f && (name === "You" || name === (lastTable && lastTable.me))) f = ((c.players || [])[0] || {}).file;
+  if (!f && (name === "You" || name === (lastTable && lastTable.me))) f = (window.GLCreate && window.GLCreate.look()) || ((c.players || [])[0] || {}).file;   // GEM-378: your chosen look
   if (!f && lastTable) {
     const humans = (lastTable.seats || []).filter((s) => s.human).map((s) => s.name);
     const i = humans.indexOf(name);
@@ -623,6 +623,7 @@ function renderAsk(waiting) {
   const box = $("ask");
   if (!snap) { box.classList.add("hidden"); return; }
   box.classList.remove("hidden");
+  box.classList.remove("create");
   box.innerHTML = "";
   const m = snap.menu, prompt = (snap.prompt || "").trim();
   box.classList.toggle("night", isNight(m));
@@ -650,6 +651,8 @@ function renderAsk(waiting) {
     if (waiting) for (const b of box.querySelectorAll("button,input")) b.disabled = true;
     return;
   }
+  // GEM-378: the first four questions are drawn as character creation (create.js); anything else falls through
+  if (window.GLCreate && window.GLCreate.render(box, snap, answer, ART, BUILD, waiting || busy)) { box.classList.add("create"); return; }
   if (m && (m.title || m.subtitle)) {
     box.insertAdjacentHTML("beforeend", `<div class="title">${esc(m.title || "")}</div>${m.subtitle ? `<div class="sub">${esc(m.subtitle)}</div>` : ""}`);
   }
