@@ -109,7 +109,7 @@ def cues(before, after, lines):
         out.append('alarm')
     if after['Jacked'] and before['Jacked'] and after['TraceShare'] >= 0.75 > before['TraceShare']:
         out.append('warn')
-    for word in ('closes her eyes', 'lays a ward', 'calls something', 'puts a hand on your deck', 'burns the crossing', 'draws on the cut stone'):
+    for word in ('closes her eyes', 'closes both eyes', 'lays a ward', 'calls something', 'puts a hand on your deck', 'burns the crossing', 'You ask it for everything', 'draws on the cut stone'):
         if word in text:
             out.append('spell')
             break

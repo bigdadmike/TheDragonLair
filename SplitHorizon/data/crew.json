@@ -10,6 +10,7 @@
  ],
  "Seats": 4,
  "BurnoutMax": 10,
+ "BurnWords": {"ask": "Burn this crossing? It will be gone for good, and the hum with it. Burnout +4, and your crew won't like it.", "ask_alone": "Burn this crossing? It will be gone for good, and the hum with it. Burnout +4.", "yes": "Burn it", "no": "Leave it be", "done": "You ask it for everything, once. It gives you everything, once. When you can hear again there is nothing here to hear.", "crew": "Nobody says anything on the way out. That is how you know.", "_by": "Shakespeare 2026-12-22 (GEM-703)"},
  "RestBurnout": 3,
  "ClinicDays": 2,
  "Members": [
@@ -262,7 +263,7 @@
    "Burnout": 1,
    "Ticks": 1,
    "Move": "read the ley under this system",
-   "Text": "{who} closes her eyes. The ley lines under {system} come up like a second map."
+   "Text": "{who} closes both eyes. The ley lines under {system} come up like a second map."
   },
   {
    "Id": "ward",

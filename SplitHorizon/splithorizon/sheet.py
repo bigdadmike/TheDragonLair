@@ -10,6 +10,7 @@ import re
 import time
 
 from . import chrome, contracts, journal, perks, portrait, story
+from . import state as state_module
 from .dossier import dossier_model
 
 
@@ -237,7 +238,7 @@ def write(game, saves_folder, data_folder):
     font = os.path.abspath(os.path.join(data_folder, 'fonts', 'ShareTechMono-Regular.ttf'))
     font_url = 'file:///' + font.replace('\\', '/').lstrip('/') if os.path.isfile(font) else ''
     name = re.sub(r'[^A-Za-z0-9_-]', '_', str(game['State']['Handle'])) or 'runner'
-    path = os.path.join(folder, '%s.html' % name)
+    path = os.path.join(folder, '%s.html' % state_module.file_name(name))
     with open(path, 'w', encoding='utf-8') as handle:
         handle.write(tracker.build(game, font_url))
     return path

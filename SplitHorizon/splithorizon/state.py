@@ -19,6 +19,14 @@ class StateError(Exception):
     pass
 
 
+NOT_FILES = {'con', 'prn', 'aux', 'nul', 'settings'} | {kind + digit for kind in ('com', 'lpt') for digit in '0123456789'}
+
+
+def file_name(handle):
+    """A handle as a file's name: as it is, or with a dash after it where Windows or the game keeps the name for itself."""
+    return handle + '-' if handle.lower() in NOT_FILES else handle
+
+
 def _defaults():
     return {
         'Level': 1, 'Xp': 0, 'Heat': 0, 'Humanity': 100, 'Insurance': 'none', 'Premium': 0, 'Debt': 0,

@@ -145,11 +145,14 @@ def delete_save(folder, path):
 
 
 def valid_handle(text):
-    return re.match(r'^[A-Za-z0-9_-]{1,20}$', str(text).strip()) is not None
+    """A new runner's name. Not one that ends in a dash: "con" is kept as con-.json, and "con-" would be the same file (GEM-709)."""
+    return re.match(r'^[A-Za-z0-9_-]{0,19}[A-Za-z0-9_]$', str(text).strip()) is not None
 
 
 def save_path_for(folder, handle):
-    return os.path.join(folder, str(handle).strip().lower() + '.json')
+    """The runner's file. Windows keeps con, nul and a few more for itself, and settings.json is the game's own: those runners get
+    a dash after the name (GEM-703)."""
+    return os.path.join(folder, state_module.file_name(str(handle).strip().lower()) + '.json')
 
 
 # ---------------------------------------------------------------- what the window shows (no tkinter)
@@ -649,6 +652,8 @@ class App:
         is no. It waits for the answer the way a message box does."""
         tk = self.tk
         from . import rig
+        burn = ((self.game or {}).get('Content') or {}).get('Crew', {}).get('BurnWords') or {}
+        yes, no = (burn['yes'], burn['no']) if burn and question in (burn['ask'], burn['ask_alone']) else ('Yes', 'No')      # its own words (Shakespeare)
         card = tk.Frame(self.root, bg=rig.PALETTE['Glass'], highlightthickness=3, highlightbackground=rig.PALETTE['Magenta'], padx=28, pady=22)
         card.place(relx=0.5, rely=0.4, anchor='center')       # over the game (Tk has no see-through shade); it holds the input
         shade = card
@@ -657,8 +662,8 @@ class App:
         answer = tk.IntVar(self.root, value=-1)
         row = tk.Frame(card, bg=rig.PALETTE['Glass'])
         row.pack(anchor='e')
-        rig.make_button(self, row, '  YES  ', lambda: answer.set(1), main=True).pack(side='left', padx=(0, 8))
-        rig.make_button(self, row, '  NO  ', lambda: answer.set(0)).pack(side='left')
+        rig.make_button(self, row, '  %s  ' % yes.upper(), lambda: answer.set(1), main=True).pack(side='left', padx=(0, 8))
+        rig.make_button(self, row, '  %s  ' % no.upper(), lambda: answer.set(0)).pack(side='left')
         shade.bind('<Return>', lambda e: (answer.set(1), 'break')[1])
         shade.bind('<Escape>', lambda e: (answer.set(0), 'break')[1])      # Esc is this card's No, and nothing else's
         try:
@@ -761,6 +766,7 @@ class App:
         self._button(name_row, 'start this runner', lambda: self.new_runner(self.name.get()), 'Accent')    # up here too: always in reach
         if 'sh2' in VERSION:
             self._button(name_row, 'watch a heist (demo)', self.showcase)
+        self.boot_note = self._label(box, problem, 'Money', 11)               # beside the name it is about (GEM-709): it stood under the faces, off the screen
         self.name.bind('<Return>', lambda event: self.new_runner(self.name.get()))
         self.name.focus_set()
         # who the runner was before the deck (Wasteland pass 2): one click, shown with what it gives
@@ -783,7 +789,6 @@ class App:
         row = self.tk.Frame(box, bg=self.colors['Back'])
         row.pack(anchor='w', pady=(6, 0))
         self._button(row, 'start this runner', lambda: self.new_runner(self.name.get()), 'Accent')
-        self.boot_note = self._label(box, problem, 'Money', 11)
         row = self.tk.Frame(box, bg=self.colors['Back'])
         row.pack(anchor='w', pady=(14, 0))
         if saves:
@@ -1213,7 +1218,7 @@ class App:
         import time
         handle = str(handle).strip()
         if not valid_handle(handle):
-            self.boot_note.configure(text='That name will not do: letters, digits, - and _, 20 at most.')
+            self.boot_note.configure(text='That name will not do: letters, digits, - and _, 20 at most, and not a - at the end.')
             return
         path = save_path_for(self.saves, handle)
         if os.path.exists(path):

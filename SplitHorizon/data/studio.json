@@ -177,9 +177,10 @@
    7
   ]
  },
+ "Words": {"first_two": "{name} is stronger for it. Strength +1.", "later": "It's cleaner, and no stronger. You have taken it as far as it goes.", "fewer_buyers": "Fewer people pay for this one. Most of them were happy with the last.", "_by": "Shakespeare 2026-12-22 (GEM-703)"},
  "Sequels": {
-  "_about": "Sequels and updates (owner, approved 15:08). craft sequel <release>: a new project in the same category; a hit (reviews 7+) gives FanPoints a day and the sequel sells x FanSales/100. update <release>: two days (Code, Test) on something you released; a program gets strength +1, an app's reviews +1, and its sales start fresh (as a new week one). Piracy: each billing week a release two weeks old or more may be cracked (CrackChance in 100, more for a hit); a cracked release sells CrackedPct percent until you update it.",
-  "FanPoints": 2,
+  "_about": "Sequels and updates (owner, approved 15:08). craft sequel <release>: a new project in the same category; a hit (reviews 7+) gives FanPoints a day and the sequel sells x FanSales/100. update <release>: two days (Code, Test) on something you released; a program gets strength +1 (the first two times), an app's reviews +1, and its sales start fresh, to fewer people. Piracy: each billing week a release two weeks old or more may be cracked (CrackChance in 100, more for a hit); a cracked release sells CrackedPct percent until you update it.",
+  "_rule": "Gandor 2026-12-22 11:29 (GEM-551 point 4): the first UpdateStrengthTimes updates give a program +1 strength each, later ones none; no program of yours goes above StrengthMax, the shop's best; each update sells to UpdateSalesPct percent as many people as the one before.", "UpdateStrengthTimes": 2, "StrengthMax": 9, "UpdateSalesPct": 50, "FanPoints": 2,
   "FanSales": 130,
   "CrackChance": 15,
   "HitCrack": 10,

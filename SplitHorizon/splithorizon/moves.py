@@ -692,7 +692,7 @@ def _screen_trade(game):
         out.append(move('Yes: %s' % said[2].split('(')[1].split(')')[0], 'goods yes'))
         out.append(move('No thanks', 'goods no'))
         return {'Title': '%s %s' % (said[0], said[1].strip()), 'Moves': out, 'Keypad': None}
-    here = trade.here(state, content)
+    here, full = trade.here(state, content), []
     goods = trade.goods(content)
     room = trade.space(state, content) - trade.used(state, content)
     for q in t['Quests']:
@@ -706,9 +706,14 @@ def _screen_trade(game):
             g = goods[gid]
             if g.get('Illegal') and not here['Black']:
                 continue
-            each = trade.sell_price(state, content, here, g)
-            gain = each * int(stack['Qty']) - int(stack['Paid'])
-            out.append(move('Sell all %d %s at %d (%+d)' % (int(stack['Qty']), g['Name'].lower(), each, gain), 'goods sell %s all' % gid))
+            each, have, n = trade.sell_price(state, content, here, g), int(stack['Qty']), trade.left(state, content, here, gid)
+            if n <= 0:                                   # said, not found out by a refusal (Gandor 2026-12-22)
+                full.append('%s: %s' % (g['Name'], trade.left_text(state, content, here, gid, False)))
+                continue
+            q = min(have, n)
+            gain = each * q - int(stack['Paid']) * q // max(1, have)
+            out.append(move('Sell %s %s at %d (%+d).%s' % ('all %d' % q if q == have else '%d of your %d' % (q, have), g['Name'].lower(), each, gain,
+                                                           '' if q == have else ' ' + trade.left_text(state, content, here, gid, False)), 'goods sell %s %d' % (gid, q)))
         if here['Broker'] and t['Intel']:
             out.append(move('Sell your intel here (%d file%s)' % (len(t['Intel']), '' if len(t['Intel']) == 1 else 's'), 'goods intel all'))
         cheap = []
@@ -716,19 +721,22 @@ def _screen_trade(game):
             if g.get('Illegal') and not here['Black']:
                 continue
             each = trade.price(state, content, here, gid)
-            top = max(trade.price(state, content, s, gid) for s in trade.sites(content) if s['Black'] or not g.get('Illegal'))
-            cheap.append((each * 100 // max(1, top), gid, each, top))
+            top = max(trade.sell_price(state, content, s, g) for s in trade.sites(content) if s['Black'] or not g.get('Illegal'))
+            if top * 94 > each * 100:                    # worth the trip even if the price slips 6% on the way (it drifts every two hours)
+                cheap.append((each * 100 // max(1, top), gid, each, top))
         for share, gid, each, top in sorted(cheap)[:4]:
             g = goods[gid]
-            qty = min(room // int(g.get('Size', 1)), int(state['Credits']) // max(1, each))
+            qty = min(room // int(g.get('Size', 1)), int(state['Credits']) // max(1, each), trade.left(state, content, here, gid))
             if qty > 0:
-                out.append(move('Buy %d %s at %d (sells up to %d today)%s' % (qty, g['Name'].lower(), each, top, ' CONTRABAND' if g.get('Illegal') else ''),
+                out.append(move('Buy %d %s at %d (sells up to %d now)%s. %s' % (qty, g['Name'].lower(), each, top, ' CONTRABAND' if g.get('Illegal') else '',
+                                                                                                    trade.left_text(state, content, here, gid, True)),
                                 'goods buy %s %d' % (gid, qty)))
     for gid in sorted(t['Cargo']):
         g = goods[gid]
-        best = max((s for s in trade.sites(content) if s['Black'] or not g.get('Illegal')), key=lambda s: trade.price(state, content, s, gid))
+        best = max((s for s in trade.sites(content) if s['Black'] or not g.get('Illegal')),
+                   key=lambda s: (trade.left(state, content, s, gid) > 0, trade.price(state, content, s, gid)))
         if here is None or best['Id'] != here['Id']:
-            out.append(move('Go to %s: %s sells at %d (fee %d)' % (best['Name'], g['Name'].lower(), trade.price(state, content, best, gid), best['Fee']),
+            out.append(move('Go to %s: %s sells at %d now (fee %d)' % (best['Name'], g['Name'].lower(), trade.sell_price(state, content, best, g), best['Fee']),
                             'goods go %d' % best['Number']))
     if here is None or not t['Cargo']:
         for s in (trade.site(content, '17'), trade.site(content, '49'), trade.site(content, '20')):
@@ -742,8 +750,8 @@ def _screen_trade(game):
     if t['Warehouse'] != 'none':
         out.append(move('Warehouse upgrades', 'goods upgrade'))
     ev = trade.event(state, content)
-    title = 'THE TRADE NET. %s%s Space %d of %d.' % (('At %s. ' % here['Name']) if here else 'Not connected. ', (ev['Text'] + ' ') if ev else '',
-                                                    trade.used(state, content), trade.space(state, content))
+    title = 'THE TRADE NET. %s%s Space %d of %d.%s' % (('At %s. ' % here['Name']) if here else 'Not connected. ', (ev['Text'] + ' ') if ev else '',
+                                                      trade.used(state, content), trade.space(state, content), ''.join(' ' + x for x in full[:2]))
     return {'Title': title, 'Moves': out, 'Keypad': None}
 
 

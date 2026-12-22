@@ -30,7 +30,11 @@ class TradeTests(unittest.TestCase):
         self.assertEqual(trade.used(state, content), 6, 'pockets hold six')
         console.command(game, 'goods rent locker')
         console.command(game, 'goods buy protein 100')
-        self.assertEqual(trade.used(state, content), 20)
+        self.assertEqual(trade.used(state, content), 12, "sh2.37: a market deals in 500 credits' worth a day")
+        console.command(game, 'goods buy water 100')
+        self.assertEqual(trade.used(state, content), 12 + 5)
+        console.command(game, 'goods buy vatcoffee 100')
+        self.assertEqual(trade.used(state, content), 20, 'the locker is full')
         console.command(game, 'goods upgrade dock')
         self.assertEqual(trade.space(state, content), 30)
         self.assertEqual(trade.weekly(state, content), 40 + 40)
@@ -57,6 +61,7 @@ class TradeTests(unittest.TestCase):
         if trade.ensure(state)['Stop']:
             console.command(game, 'goods fine')
         heat, street = int(state['Heat']), int(state['Rep']['Street'])
+        state['Day'] = int(state['Day']) + 1                          # sh2.37: what they sold you today they will not buy back today
         console.command(game, 'goods sell glow all')
         if trade.ensure(state)['Stop']:
             console.command(game, 'goods dump')

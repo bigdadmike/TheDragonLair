@@ -51,6 +51,7 @@ def ensure(state):
     t.setdefault('Offer', None)          # a side quest someone just put to you (goods yes / goods no)
     t.setdefault('Quests', [])           # accepted: deliveries and couriers with a site and a due day
     t.setdefault('Tip', None)            # a paid look at the next market event
+    t.setdefault('Dealt', {'Day': 0, 'Units': {}})       # what each market has dealt in with you today: '<site>|<good>' -> units
     return t
 
 
@@ -84,9 +85,48 @@ def site(content, key):
     return None
 
 
-def demand(state, the_site, good_id):
-    """How much a site wants a good: -35..+35 percent, fixed for the site (so each site has goods it pays for)."""
-    return int(_hash(state, 'demand', the_site['Id'], good_id) % 71) - 35
+def limits(content):
+    return rules(content).get('Limits') or {}
+
+
+def demand(state, the_site, good_id, content=None):
+    """How much a site wants a good: -15..+15 percent, fixed for the site (Gandor 2026-12-22; it was 35 each way)."""
+    most = int((limits(content) if content is not None else {}).get('Demand', 15))
+    return int(_hash(state, 'demand', the_site['Id'], good_id) % (2 * most + 1)) - most
+
+
+def daily(state, content, good_id):
+    """How many of a good one market deals in with you in a day (Gandor 2026-12-22): about 500 credits' worth at the base price, at
+    least one; twice that for contraband; more with a bigger warehouse."""
+    g = goods(content)[good_id]
+    house = next((w for w in rules(content).get('Warehouses', []) if w['Id'] == ensure(state)['Warehouse']), {})
+    worth = int(house.get('Daily', 500)) * (int(limits(content).get('ContrabandPct', 200)) if g.get('Illegal') else 100) // 100
+    return max(1, worth // int(g['Base']))
+
+
+def left(state, content, the_site, good_id):
+    """How many of a good this market will still buy from you or sell to you today."""
+    dealt = ensure(state)['Dealt']
+    done = int(dealt['Units'].get('%s|%s' % (the_site['Id'], good_id), 0)) if int(dealt['Day']) == int(state['Day']) else 0
+    return max(0, daily(state, content, good_id) - done)
+
+
+def _deal(state, the_site, good_id, qty):
+    dealt = ensure(state)['Dealt']
+    if int(dealt['Day']) != int(state['Day']):
+        dealt['Day'], dealt['Units'] = int(state['Day']), {}
+    key = '%s|%s' % (the_site['Id'], good_id)
+    dealt['Units'][key] = int(dealt['Units'].get(key, 0)) + int(qty)
+
+
+def left_text(state, content, the_site, good_id, buying):
+    """What they will still do today, in a sentence."""
+    n, w = left(state, content, the_site, good_id), rules(content)['Words']
+    if n <= 0:
+        return w['none_buy' if buying else 'none_sell']
+    if goods(content)[good_id].get('Illegal'):
+        return w['contraband'].format(n=n)
+    return w['buy' if buying else 'sell'].format(n=n)
 
 
 def event(state, content, day=None):
@@ -107,7 +147,7 @@ def price(state, content, the_site, good_id, day=None, hour=None):
     wave = int(_hash(state, 'swing', good_id, day) % (2 * swing + 1)) - swing
     ev = event(state, content, day) or {}
     shift = int((ev.get('Up') or {}).get(good_id, 0)) + int((ev.get('Down') or {}).get(good_id, 0))
-    value = int(g['Base']) * (100 + demand(state, the_site, good_id)) * (100 + wave // 2) * (100 + shift) // 1000000
+    value = int(g['Base']) * (100 + demand(state, the_site, good_id, content)) * (100 + wave // 2) * (100 + shift) // 1000000
     if hour is None and day == int(state['Day']):
         from . import pulse
         hour = pulse.hour(state)
@@ -211,8 +251,9 @@ def text(state, content):
         if good.get('Illegal') and not s['Black']:
             continue
         mark = '  (contraband)' if good.get('Illegal') else ''
-        lines.append('  %-26s %5d   size %d   you hold %d%s' % (good['Name'], price(state, content, s, gid), int(good.get('Size', 1)),
-                                                               int(t['Cargo'].get(gid, {}).get('Qty', 0)), mark))
+        lines.append('  %-26s %5d   size %d   you hold %d   %d more today%s' % (good['Name'], price(state, content, s, gid), int(good.get('Size', 1)),
+                                                                             int(t['Cargo'].get(gid, {}).get('Qty', 0)), left(state, content, s, gid), mark))
+    lines.append('They keep %d%% of what you sell.' % int(limits(content).get('Keeps', 10)))
     lines.append('goods buy <good> <how many>, goods sell <good> <how many|all>, goods intel, goods rent <storage>, goods upgrade <name>.')
     return lines
 
@@ -253,7 +294,8 @@ def best(state, content, good_key):
     if g is None:
         return ['! no such good']
     ranked = sorted(((price(state, content, s, g['Id']), s) for s in sites(content) if s['Black'] or not g.get('Illegal')), key=lambda x: -x[0])
-    return ['Where %s sells highest today:' % g['Name'].lower()] + ['  %d at %s (site %d)' % (p, s['Name'], s['Number']) for p, s in ranked[:5]] + \
+    return ['Where %s sells highest today (what you are paid):' % g['Name'].lower()] + \
+           ['  %d at %s (site %d)' % (sell_price(state, content, s, g), s['Name'], s['Number']) for p, s in ranked[:5]] + \
            ['and lowest (to buy):'] + ['  %d at %s (site %d)' % (p, s['Name'], s['Number']) for p, s in ranked[-3:]]
 
 
@@ -278,16 +320,20 @@ def buy(state, content, good_key, qty):
     if g.get('Illegal') and not s['Black']:
         return ['! %s only trades on the grey boards' % g['Name'].lower()]
     each = price(state, content, s, g['Id'])
+    if left(state, content, s, g['Id']) <= 0:
+        return ['! ' + left_text(state, content, s, g['Id'], True)]
     room = (space(state, content) - used(state, content)) // int(g.get('Size', 1))
     qty = int(qty) if str(qty).isdigit() else min(room, int(state['Credits']) // max(1, each))
-    qty = min(qty, room, int(state['Credits']) // max(1, each))
+    qty = min(qty, room, int(state['Credits']) // max(1, each), left(state, content, s, g['Id']))
     if qty <= 0:
         return ['! no room or no money: %d space free, %d each' % (space(state, content) - used(state, content), each)]
     journal.add_credits(state, -each * qty, 'trade', 'bought %d %s' % (qty, g['Name'].lower()))
+    _deal(state, s, g['Id'], qty)
     stack = t['Cargo'].setdefault(g['Id'], {'Qty': 0, 'Paid': 0})
     stack['Qty'] = int(stack['Qty']) + qty
     stack['Paid'] = int(stack['Paid']) + each * qty
-    lines = ['Bought %d %s at %d. %d of %d space used.' % (qty, g['Name'].lower(), each, used(state, content), space(state, content))]
+    lines = ['Bought %d %s at %d. %d of %d space used.' % (qty, g['Name'].lower(), each, used(state, content), space(state, content)),
+             '  ' + left_text(state, content, s, g['Id'], True)]
     if g.get('Illegal'):
         lines += _maybe_stop(state, content, s, g, qty, each)
     return lines
@@ -306,12 +352,16 @@ def sell(state, content, good_key, qty):
     if g.get('Illegal') and not s['Black']:
         return ['! %s only trades on the grey boards' % g['Name'].lower()]
     have = int(t['Cargo'][g['Id']]['Qty'])
+    if left(state, content, s, g['Id']) <= 0:
+        return ['! ' + left_text(state, content, s, g['Id'], False)]
     qty = have if str(qty) in ('all', '') else min(have, int(qty) if str(qty).isdigit() else have)
     each = sell_price(state, content, s, g)
-    sold, paid = _remove(t, g['Id'], qty)
+    sold, paid = _remove(t, g['Id'], min(qty, left(state, content, s, g['Id'])))
+    _deal(state, s, g['Id'], sold)
     journal.add_credits(state, each * sold, 'trade', 'sold %d %s' % (sold, g['Name'].lower()))
     gain = each * sold - paid
-    lines = ['Sold %d %s at %d: %d. %s %d on what you paid.' % (sold, g['Name'].lower(), each, each * sold, 'Up' if gain >= 0 else 'Down', abs(gain))]
+    lines = ['Sold %d %s at %d: %d. %s %d on what you paid.' % (sold, g['Name'].lower(), each, each * sold, 'Up' if gain >= 0 else 'Down', abs(gain)),
+             '  ' + left_text(state, content, s, g['Id'], False)]
     lines += _consequences(state, content, g, sold)
     if g.get('Illegal'):
         lines += _maybe_stop(state, content, s, g, sold, each, each * sold)
@@ -319,10 +369,11 @@ def sell(state, content, good_key, qty):
 
 
 def sell_price(state, content, the_site, g):
-    """What the site pays you: its price, then your life path (contraband and your old trade's goods sell higher)."""
+    """What the site pays you: its price, then your life path (contraband and your old trade's goods sell higher), less the tenth the
+    market keeps (Gandor 2026-12-22)."""
     from . import perks
     bonus = perks.value(state, 'GoodsPct', g['Id'], content) + (perks.value(state, 'GreyPct', content=content) if g.get('Illegal') else 0)
-    return perks.pct(price(state, content, the_site, g['Id']), bonus)
+    return max(1, perks.pct(price(state, content, the_site, g['Id']), bonus) * (100 - int(limits(content).get('Keeps', 10))) // 100)
 
 
 def _consequences(state, content, g, qty):
@@ -685,8 +736,8 @@ def rent(state, content, key):
     t = ensure(state)
     house = next((w for w in rules(content).get('Warehouses', []) if key and (w['Id'] == key or key in w['Name'].lower())), None)
     if house is None:
-        return ['Storage you can rent:'] + ['  %-8s %-30s space %3d   rent %3d a week   deposit %d' % (w['Id'], w['Name'], int(w['Space']), int(w.get('Rent', 0)), int(w.get('Deposit', 0)))
-                                             for w in rules(content).get('Warehouses', [])] + ['goods rent <id> moves your goods there.']
+        return ['Storage you can rent:'] + ['  %-8s %-30s space %3d   rent %3d a week   deposit %4d   deals %4d' % (w['Id'], w['Name'], int(w['Space']), int(w.get('Rent', 0)), int(w.get('Deposit', 0)), int(w.get('Daily', 500)))
+                                             for w in rules(content).get('Warehouses', [])] + ['deals: how many credits\' worth of one good a market does with you in a day. goods rent <id> moves your goods there.']
     room = int(house['Space']) * (3 if 'dock' in t['Upgrades'] else 2) // 2
     if used(state, content) > room:
         return ['! %s holds %d; you have %d in stock' % (house['Name'], room, used(state, content))]
@@ -697,7 +748,8 @@ def rent(state, content, key):
         journal.add_credits(state, -deposit, 'warehouse', 'deposit on ' + house['Name'])
     t['Warehouse'] = house['Id']
     return ['You rent %s: room for %d. Rent %d a week from billing day.%s' % (house['Name'], space(state, content), int(house.get('Rent', 0)),
-                                                                             (' Deposit %d.' % deposit) if deposit else '')]
+                                                                             (' Deposit %d.' % deposit) if deposit else '')] + \
+        ([rules(content)['Words']['warehouse'].format(n=int(house['Daily']))] if int(house.get('Daily', 500)) > 500 else [])
 
 
 def upgrade(state, content, key):

@@ -112,7 +112,7 @@ def trade_report(state, content):
             if g is None:
                 continue
             best = max(trade.sites(content), key=lambda s: trade.price(state, content, s, gid) if (s['Black'] or not g.get('Illegal')) else 0)
-            each = trade.price(state, content, best, gid)
+            each = trade.sell_price(state, content, best, g)
             worth += each * int(stack['Qty'])
             held.append('%d %s (best %d at %s)' % (int(stack['Qty']), g['Name'].lower(), each, best['Name']))
         paid = sum(int(s['Paid']) for s in t['Cargo'].values())

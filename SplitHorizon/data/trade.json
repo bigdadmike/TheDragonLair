@@ -1,5 +1,7 @@
 {
  "_about": "The trade network (owner 2026-11-25 23:41-23:46): commodities bought and sold across fifty market sites on the net, a rented warehouse that sets how much you can hold, contraband that moves your reputation, market events that push some goods up and others down, interdictions you can bribe, hack or talk your way out of, and intel of four rarities from your runs for the brokers. Numbers are Doc's first pass for Gandor.",
+ "Words": {"buy": "They have {n} to sell today.", "sell": "They'll take {n} more today.", "none_buy": "That's all they have. There will be more in the morning.", "none_sell": "They have all of that they want today. Try them in the morning, or try somebody else.", "warehouse": "A bigger warehouse, and people bring you bigger lots: {n} credits' worth of one good a day.", "contraband": "{n} more, and then even they get nervous.", "_by": "Shakespeare 2026-12-22 (GEM-703)"},
+ "Limits": {"_about": "Gandor 2026-12-22 11:29 (GEM-551 point 3). A market deals in about Daily credits' worth of one good a day, bought and sold together, counted at the good's base price, at least one; contraband ContrabandPct percent of that. The warehouse you rent sets Daily. Demand moves a price this many percent each way, and the market keeps Keeps percent of a sale. 23: Duet's count for the result he asked for (an all-day trader under 10,000 on day 14; 10 percent gives 70,000), his yes 11:53.", "Demand": 15, "Keeps": 23, "ContrabandPct": 200},
  "Commodities": [
   {
    "Id": "protein",
@@ -265,12 +267,14 @@
   {
    "Id": "none",
    "Name": "No storage (your pockets)",
+   "Daily": 500,
    "Space": 6,
    "Rent": 0
   },
   {
    "Id": "locker",
    "Name": "Locker in the Wash",
+   "Daily": 500,
    "Space": 20,
    "Rent": 40,
    "Deposit": 80
@@ -278,6 +282,7 @@
   {
    "Id": "lockup",
    "Name": "Lockup under the Docks",
+   "Daily": 600,
    "Space": 60,
    "Rent": 120,
    "Deposit": 240
@@ -285,6 +290,7 @@
   {
    "Id": "bay",
    "Name": "Loading bay, Corvid",
+   "Daily": 750,
    "Space": 150,
    "Rent": 260,
    "Deposit": 600
@@ -292,6 +298,7 @@
   {
    "Id": "hangar",
    "Name": "Hangar under the Spires",
+   "Daily": 1000,
    "Space": 400,
    "Rent": 600,
    "Deposit": 1500

@@ -358,7 +358,8 @@ def _run_command(game, line):
             lines.append(_gauges(run))
         return lines
     elif verb in crew.SPELL_ORDER:
-        lines = crew.cast(game['State'], game['Content'], run, verb, arguments[0] if arguments else '')
+        lines = crew.cast(game['State'], game['Content'], run, verb, arguments[0] if arguments else '',
+                          sure=[str(a).lower() for a in arguments[1:]] == ['yes'])
         if verb == 'ward' and lines and not lines[0].startswith('!') and hunter.hold(run, int(hunter.rules(game['Content']).get('WardHold', 4))):
             lines.append('  The ward holds the hunter where it is.')
         if verb == 'ward' and lines and not lines[0].startswith('!') and meatside.ward(run, int(meatside.rules(game['Content']).get('WardTicks', 5))):

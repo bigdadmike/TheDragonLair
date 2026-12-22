@@ -6,13 +6,29 @@ Python 3.10 or later, standard library only.
 
 ## Status 2026-11-23: steps 1 to 7 of 8 are in. The console plays the whole game, a bot plays it to each ending, and the window opens. Step 8 (the zip) is Doc's.
 
+## SH2-38 (Duet, 2026-12-22): three small ones, card GEM-709
+
+`BurnWords.ask_alone` in `data/crew.json` (`crew.burn_question` picks), the burnout line in `crew.cast`, and `window.valid_handle`
+refuses a dash at the end. Tests: `tests/test_sh2_38.py`.
+
+## SH2-37 (Duet, 2026-12-22): the trade net, the studio and the crossing, card GEM-703
+
+What changed for a player is in `CHANGES.md`. For the next reader:
+- The numbers are data: `Limits` and `Warehouses[].Daily` in `data/trade.json` (`Keeps` is the market's 23%), `Sequels` in
+  `data/studio.json`, `BurnWords` in `data/crew.json`. The words are Shakespeare's.
+- State: `Trade.Dealt` (what each market has dealt in today), `Updates` and `UpdatePct` on a release. Older saves lack them
+  and open; an older program's updates are counted from its version.
+- `burn n3` asks, `burn n3 yes` does it. The window asks on its own card and sends the second.
+- `state.file_name` gives a save its file: the names Windows keeps get a dash.
+- Tests: `tests/test_sh2_37.py`. One of them is a trader who trades all day and may not have 10,000 on day 14.
+
 ## SH2-36 (Duet, 2026-12-22): repairs, cards GEM-552 and GEM-551
 
 What changed for a player is in `CHANGES.md`. For the next reader:
 - State: `PaidNow` and `PaidBefore` (what a module has paid, so a second telling does not), `Trade.Stop.Sold` (a stop over
   a sale), `JobLevel` on the game (the difficulty a job was taken on). Older saves lack them and open; `state.load` gives a
   lost starter program back. `console._take` hands a run copies of the program records, never the catalog's own.
-- Not in, waiting for Gandor: a daily limit or spread for goods, a limit on strength from updates (GEM-551, 3 and 4), and
+- Not in, waiting for Gandor (all three are in SH2-37): a daily limit or spread for goods, a limit on strength from updates (GEM-551, 3 and 4), and
   whether a Mage you play may burn a crossing.
 - Tests: `tests/test_sh2_36.py`, `tests/test_no_children_in_a_fight.py` (the studio's rule for every game).
 

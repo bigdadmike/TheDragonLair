@@ -56,7 +56,7 @@ class MageTests(unittest.TestCase):
         _take(game)
         run = game['Run']
         said = console.command(game, 'burn %s' % run['Position'])
-        self.assertIn('You will not burn a crossing', ' '.join(said))
+        self.assertTrue(said and said[0].startswith('!'), said)       # sh2.37: she may, on a crossing (tests/test_sh2_37.py)
         self.assertIs(game['Run'], run)
 
     def test_the_crews_mages_answer_as_before(self):

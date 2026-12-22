@@ -214,6 +214,7 @@ def release(state, content):
     s['Project'] = None
     s['Made'] = int(s['Made']) + 1
     avg = score(state, content, project)
+    top = int((r.get('Sequels') or {}).get('StrengthMax', 9))
     reviews = [max(1, min(10, avg + (_hash(state, 'review', s['Made'], name) % 3) - 1)) for name in r.get('Reviews', [])]
     tier = min(3, int(state['Act']))
     name = ('%s %s' % (project['Sequel'], ['II', 'III', 'IV', 'V'][min(3, int(project.get('Generation', 2)) - 2)])) if project.get('Sequel') else _name(state, project)
@@ -223,7 +224,7 @@ def release(state, content):
         base = table(r.get('Programs'))[project['Category']]
         ax = project['Axes']
         record = {'Id': 'my-%d-%d' % (int(state['Rng']['Seed']) % 100000, s['Made']), 'Name': name, 'Category': project['Category'], 'Version': 1,
-                  'Strength': int(base['Strength']) + 2 * (tier - 1) + int(ax.get('power', 0)) // 3,
+                  'Strength': min(top, int(base['Strength']) + 2 * (tier - 1) + int(ax.get('power', 0)) // 3),        # Gandor 2026-12-22: nothing above the shop's best
                   'MemoryCost': max(1, int(base['MemoryCost']) - int(ax.get('light', 0)) // 4),
                   'Ticks': max(1, int(base['Ticks']) - int(ax.get('fast', 0)) // 4),
                   'Cooldown': 1, 'Noise': max(0, int(base['Noise']) - int(ax.get('quiet', 0)) // 4) + (1 if int(project['Bugs']) >= 3 else 0),
@@ -298,7 +299,7 @@ def week_sales(state, content):
         copies = market * demand(state, item['Category'], week(state)) // 100 * int(item['Score']) ** 2 // 100
         for _ in range(age):
             copies = copies * decay // 100
-        copies = copies * int(item.get('Fans', 100)) // 100 * int(item.get('MarketPct', 100)) // 100
+        copies = copies * int(item.get('Fans', 100)) // 100 * int(item.get('MarketPct', 100)) // 100 * int(item.get('UpdatePct', 100)) // 100
         seq = r.get('Sequels') or {}
         if not item.get('Cracked') and age >= 2:          # piracy (owner, approved 15:08)
             chance = int(seq.get('CrackChance', 15)) + (int(seq.get('HitCrack', 10)) if int(item['Score']) >= 7 else 0)
@@ -398,14 +399,22 @@ def finish_update(state, content):
     item['Score'] = min(10, int(item['Score']) + (1 if int(project['Bugs']) <= 1 else 0))
     item['Week'] = week(state)
     item['Cracked'] = False
-    lines = ['UPDATED: %s. Reviews now %d; sales start fresh; the crack is closed.' % (item['Name'], int(item['Score']))]
+    seq = rules(content).get('Sequels') or {}
+    words = rules(content)['Words']
     record = next((p for p in s['Programs'] if p['Name'] == item['Name']), None)
+    done = int(item.get('Updates', int(record.get('Version', 1)) - 1 if record is not None else 0))      # an older save counted versions only
+    item['Updates'] = done + 1
+    item['UpdatePct'] = max(1, int(item.get('UpdatePct', 100)) * int(seq.get('UpdateSalesPct', 50)) // 100)     # half as many people as the one before
+    lines = ['UPDATED: %s. Reviews now %d; sales start fresh; the crack is closed.' % (item['Name'], int(item['Score']))]
+    lines.append(words['fewer_buyers'])
     if record is not None:
-        record['Strength'] = int(record['Strength']) + 1
+        stronger = done < int(seq.get('UpdateStrengthTimes', 2)) and int(record['Strength']) < int(seq.get('StrengthMax', 9))
+        record['Strength'] = int(record['Strength']) + (1 if stronger else 0)
         record['Version'] = int(record.get('Version', 1)) + 1
         for p in content['Programs']:
             if p['Id'] == record['Id']:
                 p.update(record)
+        lines.append(words['first_two'].format(name=item['Name']) if stronger else words['later'])
         lines.append('%s is version %d: strength %d.' % (item['Name'], int(record['Version']), int(record['Strength'])))
     phone.text(state, 'The Grid', '%s update is live. Users noticed.' % item['Name'])
     return lines

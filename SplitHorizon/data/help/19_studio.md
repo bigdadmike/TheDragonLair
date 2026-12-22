@@ -14,6 +14,8 @@ When it is done, four reviewers score it: Lattice Weekly, Deck and Dagger, Wash 
 
 A program of your own is yours. Load it like any other. Programs and apps both go on the Grid, the store you buy from. The Grid keeps thirty percent. A release sells every billing week, and sells less each week. What is hot on the Grid changes weekly. Sales texts come to your phone.
 
+Updates. You can open a release up again: two days, code and test. It closes a crack, and sales start fresh, but each update sells to half as many people as the one before. The first two updates make a program one point stronger each. After that it only gets cleaner. Nothing you build goes above strength 9, the best the store sells.
+
 Commissions. Factions order work. For example, a decoy program with reviews of seven or better, for nine hundred credits. What you build for them is theirs. You cannot load it or sell it. They pay you and remember you for it. Fall short of the score, and they pay half, with very little standing.
 
 Making things costs money. Setting up a program costs a quarter of its store price at your tier; an app costs 150. Every working day costs cloud time and coffee: 30, plus 10 an act. A faction's commission pays the set-up for you.

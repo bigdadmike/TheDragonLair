@@ -357,7 +357,7 @@ def can_cast(run, content, spell_id, target=''):
     if spell_id == 'mend' and int(run['Integrity']) >= int(run['IntegrityMax']):
         return 'The deck is whole.'
     if spell_id == 'burn':
-        if not who['Burns']:
+        if not (who['Burns'] or who.get('You')):          # Gandor 2026-12-22: a Mage you play may, and is asked once
             return 'refuses'
         if target not in [run['Position']] + system.neighbors(live, run['Position']):
             return 'Burn a crossing here or on a linked node.'
@@ -378,21 +378,37 @@ def burnable(run, content):
     return [n for n in [run['Position']] + system.neighbors(live, run['Position']) if can_cast(run, content, 'burn', n) == '']
 
 
-def cast(state, content, run, spell_id, target=''):
-    """Casts a spell. Returns the lines to print. Costs ticks like any action and burnout on the mage."""
+def alone(run):
+    """Nobody but you is on the job."""
+    return not any(m['Id'] != 'you' for m in run.get('Crew', []))
+
+
+def burn_question(run, content):
+    """What you are asked before you burn a crossing: a Mage who went in alone is not told about a crew (Shakespeare, GEM-709)."""
+    words = data(content)['BurnWords']
+    return words['ask_alone'] if alone(run) else words['ask']
+
+
+def cast(state, content, run, spell_id, target='', sure=False):
+    """Casts a spell. Returns the lines to print. Costs ticks like any action and burnout on the mage. sure: you, the Mage, were asked
+    whether to burn the crossing, and said yes."""
     why = can_cast(run, content, spell_id, target)
     who = mage(run)
     if why == 'refuses':
-        if who.get('You'):                                # GEM-552: you, the Mage. Whether you may is Gandor's to say; until then, an answer
-            return ['! You will not burn a crossing. It would be gone for good, and the hum with it.']
         return [member_record(content, who['Id']).get('Refuses') or '%s will not do that.' % who['Name']]
     if why:
         return ['! %s' % why]
     record = spell(content, spell_id)
+    own_burn = spell_id == 'burn' and bool(who.get('You'))
+    if own_burn and not sure:
+        w = data(content)['BurnWords']
+        return ['! ' + burn_question(run, content), '  burn %s yes: %s. Anything else: %s.' % (target, w['yes'].lower(), w['no'].lower())]
     live = run['System']
     cost = run_module.action_cost(run, int(record.get('Ticks', 1)))
     run['Ticks'] += cost
     lines = [record['Text'].replace('{who}', who['Name']).replace('{system}', str(live.get('Name', 'the system'))).replace('{node}', target)]
+    if own_burn:
+        lines = [data(content)['BurnWords']['done']]
     if spell_id == 'look':
         live['LeyKnown'] = True
         if 'ley-seen' not in state['Flags']:
@@ -419,13 +435,15 @@ def cast(state, content, run, spell_id, target=''):
         node['Ice']['Broken'] = True
         node['Ley'] = 0
         ensure(state)['Burned'].append('%s:%s' % (live.get('Id', live.get('Name', '')), target))
+        if own_burn and not alone(run):
+            lines.append(data(content)['BurnWords']['crew'])
         lines.extend(feel(state, content, 'burned'))
         lines.extend(leavers(state, content))
     who['Burnout'] = min(int(data(content)['BurnoutMax']), who['Burnout'] + int(record['Burnout']))
     lines.append('  %s: burnout %d of %d.' % (who['Name'], who['Burnout'], int(data(content)['BurnoutMax'])))
     if who['Burnout'] >= int(data(content)['BurnoutMax']):
         who['Down'] = True
-        lines.append('  %s goes down in the street. She is out for the rest of this job.' % who['Name'])
+        lines.append('  %s goes down in the street, and is out for the rest of this job.' % who['Name'])
     if run['Ticks'] >= run['TraceMax']:
         run['Ticks'] = run['TraceMax']
         run['Status'] = 'traced'
@@ -471,8 +489,8 @@ def spell_moves(run, content):
         if spell_id == 'burn':
             for node_id in burnable(run, content):
                 label = '%s: %s (forever; burnout +%d, trace +%d)' % (who['Name'], record['Move'].replace('{node}', node_id), int(record['Burnout']), cost)
-                out.append({'Label': label, 'Command': 'burn %s' % node_id, 'Kind': 'spell',
-                            'Confirm': 'This kills the crossing under %s for good. The ICE drops. Burn it?' % node_id})
+                out.append({'Label': label, 'Command': 'burn %s%s' % (node_id, ' yes' if who.get('You') else ''), 'Kind': 'spell',
+                            'Confirm': burn_question(run, content) if who.get('You') else 'This kills the crossing under %s for good. The ICE drops. Burn it?' % node_id})
             continue
         if can_cast(run, content, spell_id) != '':
             continue
