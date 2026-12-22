@@ -68,7 +68,7 @@ class Maker(object):
             text = ['What the Glow wrote on you: %d physical, %d mental.' % (want.get('physical', 0), want.get('mental', 0)), ''] + self.said
             for m in d['Mutations']:
                 mm = rules.get('Mutations', m)
-                text.append('%s (%s): %s' % (mm['Name'], mm['Kind'], mm.get('Text', mm.get('What', ''))))
+                text += ['%s (%s)' % (mm['Name'], mm['Kind']), '  Power: %s' % mm['Power'].replace('Power: ', '', 1), '  Quirk: %s' % mm['Quirk'], '']   # GEM-511
             if d['Mutations']:
                 opts = [{'Text': 'Keep them. Go on.', 'Cmd': 'mk:next'}]
                 if chargen.can_reroll(d):

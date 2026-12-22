@@ -1,7 +1,7 @@
 # Ashfall - browser build (pygbag): the game's own engine under a tablet-first window (web/textfront.py).
 # Doc 12-08: the page scales the canvas, and clicks landed on the wrong tile. The mouse is read from the page here,
 # in the canvas's own pixels, and handed to the game as if pygame had said it.
-import asyncio, os, sys
+import asyncio, os, sys, traceback
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'web'))
@@ -99,6 +99,15 @@ STYLES = (('For the story', 'easy', 'You are here for the people, the places and
           ('I am a master', 'master', 'You have walked this road before. The ash does not forgive.'))
 
 
+def page_words(line):
+    """The game names the PC's keys; a page has buttons (GEM-511)."""
+    line = str(line)
+    for pc, page in (('Companions, Ctrl+P, to call', 'Use the Camp button to call'), ('Ctrl+G after the fight', 'the Pack button, after the fight'),
+                     (', or have it read aloud (Ctrl+R)', ''), (' (Ctrl+F)', '')):
+        line = line.replace(pc, page)
+    return line
+
+
 class Web(object):
     """The welcome (how you like to play), a ready wanderer, then the game's own view()/command()."""
     def __init__(self):
@@ -127,14 +136,16 @@ class Web(object):
             return self.sheet_view()
         if self.page == 'pack':
             return self.pack_view()
+        if self.page == 'camp':
+            return self.camp_view()
         if self.page == 'map':
             return self.map_view()
         v = game.view(self.st)
         lead = self.st['Party'][0]
         rib = [('Day', str(self.st['Day']))] + [(m['Name'], 'HP %d/%d' % (m['Hp']['cur'], m['Hp']['max'])) for m in self.st['Party']]
-        out = {'Title': v['Title'], 'Text': list(self.st.get('Log') or [])[-300:], 'Ribbon': rib,
+        out = {'Title': v['Title'], 'Text': [page_words(t) for t in list(self.st.get('Log') or [])[-300:]], 'Ribbon': rib,
                'Options': self.street_options([(l, c) for l, c in v['Options'] if c != 'bot']),
-               'Keys': {'c': 'web:sheet', 'i': 'web:pack', 'm': 'web:map'}}
+               'Keys': {'c': 'web:sheet', 'i': 'web:pack', 'm': 'web:map', 'r': 'web:camp'}}
         if game.mode(self.st) == 'fight':                 # AF-02: the fight drawn, as the PC's fight board; the newest lines under it
             import fightboard
             out['Draw'] = fightboard.draw(pygame, self.st, list(self.st.get('Log') or []))
@@ -280,7 +291,7 @@ class Web(object):
             t += ['', 'MUTATIONS']
             for m in c['Mutations']:
                 mm = rules.get('Mutations', m)
-                t += ['%s (%s)' % (mm['Name'], mm['Kind']), '  Power: %s' % mm['Power'], '  Quirk: %s' % mm['Quirk']]
+                t += ['%s (%s)' % (mm['Name'], mm['Kind']), '  Power: %s' % mm['Power'].replace('Power: ', '', 1), '  Quirk: %s' % mm['Quirk']]
         t += ['', 'PACK', rules.pack_line(c), ', '.join('%s x%d' % kv for kv in sorted(c['Inventory'].items()) if kv[1] > 0) or '(empty)']
         opts = [{'Text': 'Open the pack', 'Cmd': 'web:pack:%d' % self.idx}] + self.tabs('sheet') + [{'Text': 'Back to the game', 'Cmd': 'web:back'}]
         return {'Title': 'Character sheet: %s' % c['Name'], 'Text': t, 'Options': opts, 'Top': True,
@@ -307,6 +318,33 @@ class Web(object):
         opts = acts + [{'Text': 'Character sheet', 'Cmd': 'web:sheet:%d' % self.idx}] + self.tabs('pack') + [{'Text': 'Back to the game', 'Cmd': 'web:back'}]
         return {'Title': 'Pack: %s' % c['Name'], 'Text': t, 'Options': opts, 'Top': True,
                 'Keys': {'c': 'web:sheet:%d' % self.idx, 'i': 'web:back'}}
+
+    def camp_view(self):
+        """GEM-511: the PC's rest buttons and its Companions window, as one page."""
+        st = self.st
+        free, ro = game.mode(st) == 'story', game.roster(st)
+        t = ['CAMP', '', 'Day %d.' % st.get('Day', 1), '', 'TRAVELING WITH YOU (%d of 3)' % len(st['Party'])]
+        for m in st['Party']:
+            t.append('%s   HP %d/%d%s' % (m['Name'], m['Hp']['cur'], m['Hp']['max'], '   (fallen)' if m.get('Dead') else ''))
+        t += ['', 'WAITING FOR YOU (%d)' % len(ro)]
+        for _i, c in sorted(ro.items()):
+            t += [chargen.summary(c)] + (['  ' + c['Bio']] if c.get('Bio') else [])
+        if not ro:
+            t.append('Nobody yet. People you help in the regions may ask to travel with you.')
+        if self.said:
+            t += [''] + [page_words(x) for x in self.said]
+        opts = []
+        if not free:
+            t += ['', 'Resting and changing companions wait until you are out of this.']
+        else:
+            t += ['', 'A short rest gives half your HP back, and your powers. A long rest gives all of it, and a day passes.']
+            opts = [{'Text': 'Short rest', 'Cmd': 'web:do:rest short'}, {'Text': 'Long rest: sleep, and a day passes', 'Cmd': 'web:do:rest long'}]
+            if len(st['Party']) < 3:
+                opts += [{'Text': 'Ask %s to join you' % c['Name'], 'Cmd': 'web:do:join %s' % i} for i, c in sorted(ro.items())]
+            elif ro:
+                t.append('Your party is full (three at most). Ask someone to wait first.')
+            opts += [{'Text': ('Leave %s to rest' if c.get('Dead') else 'Ask %s to wait') % c['Name'], 'Cmd': 'web:do:leave %s' % c['Id']} for c in st['Party'][1:]]
+        return {'Title': 'Camp', 'Text': t, 'Options': opts + [{'Text': 'Back to the game', 'Cmd': 'web:back'}], 'Top': True, 'Keys': {'r': 'web:back'}}
 
     def web_cmd(self, cmd):
         w = cmd.split(':', 2)
@@ -369,30 +407,70 @@ async def main():
     w = Web()
 
     def snapshot():
+        """The PC's own save file, plus how you like to play: "Save file" makes one the PC can open (GEM-511)."""
         if w.st is None:
             return None
         game.save(w.st, TMP)
         with open(TMP, encoding='utf-8') as h:
-            return {'State': json.load(h), 'Diff': w.diff}
+            return dict(json.load(h), WebDiff=w.diff)
 
     def restore(obj):
-        with open(TMP, 'w', encoding='utf-8') as h:
-            json.dump(obj['State'], h)
-        w.st = game.load(TMP)
-        w.diff, w.step, w.page = obj.get('Diff', 'normal'), 'game', None
-        w.companions()
+        """Takes this page's saves, old and new, and the PC's. It goes in only if the game can show it; if not, nothing changes."""
+        old = obj.get('State') if isinstance(obj, dict) else None
+        state = old if isinstance(old, dict) else obj
+        if not (isinstance(state, dict) and isinstance(state.get('Party'), list) and state['Party'] and 'Scene' in state and 'Seed' in state):
+            raise ValueError('not an Ashfall save')
+        kept = (w.st, w.diff, w.step, w.page, w.idx, w.said)
+        dice_then = rng.state() if rng.started() else None
+        try:
+            with open(TMP, 'w', encoding='utf-8') as h:
+                json.dump(dict((k, x) for k, x in state.items() if k != 'WebDiff'), h)
+            w.st = game.load(TMP)
+            w.diff, w.step, w.idx, w.said = state.get('WebDiff') or obj.get('Diff') or 'normal', 'game', 0, []
+            for w.page in ('sheet', 'pack', 'camp', None):
+                w.view()
+            w.companions()
+        except Exception:
+            w.st, w.diff, w.step, w.page, w.idx, w.said = kept
+            if dice_then is not None:
+                rng.init(int(dice_then['Seed']), int(dice_then['Draws']))
+            raise
         w.st['Log'] = list(w.st.get('Log') or [])[-300:] + ['', 'Welcome back, wanderer. Day %d.' % w.st.get('Day', 1)]
         front.refresh()
 
-    bar = websave.Bar(pygame, textfront.W, keys=(('Map', pygame.K_m), ('Sheet', pygame.K_c), ('Pack', pygame.K_i)))
+    bar = websave.Bar(pygame, textfront.W, keys=(('Map', pygame.K_m), ('Sheet', pygame.K_c), ('Pack', pygame.K_i), ('Camp', pygame.K_r)))
     keeper = websave.Keeper('ashfall', 'Ashfall-save.json', snapshot, restore, bar)
     front = textfront.TextFront(screen, w.view, w.command, 'Ashfall', accent=(230, 120, 70), keeper=keeper)
     keeper.start()
     clock = pygame.time.Clock()
+    good, trips = snapshot(), 0                               # the last game that could be shown
     while True:
-        for ev in pygame.event.get():
-            textfront.handle(front, fix(ev))
-        front.draw()
+        try:
+            events = pygame.event.get()
+            for ev in events:
+                textfront.handle(front, fix(ev))
+            front.draw()
+            if any(ev.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONUP, pygame.MOUSEBUTTONDOWN) for ev in events):
+                good = snapshot()
+            trips = 0
+        except Exception:                                     # GEM-511: a step that cannot be shown does not stop the page
+            traceback.print_exc()
+            trips += 1
+            keeper.dirty = False
+            try:
+                if good is None or trips > 2:
+                    raise ValueError('nothing good to go back to')
+                restore(good)
+                websave.put(keeper.key, good)
+                bar.say('That step did not work. Your game is back where it was.')
+            except Exception:
+                if good is not None:
+                    websave.put(keeper.key + ':bad', good)
+                websave.clear(keeper.key)
+                w.__init__()
+                front.refresh()
+                good, trips = None, 0
+                bar.say('That game could not go on. A copy is kept; here is a new one.')
         clock.tick(30)
         await asyncio.sleep(0)
 

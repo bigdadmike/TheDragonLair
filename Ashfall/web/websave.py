@@ -152,7 +152,9 @@ class Keeper(object):
                 self.bar.say('Welcome back: your game is where you left it.')
             except Exception as e:
                 print('websave: the old save did not load', e)
-                self.bar.say('The old save did not load; a new game instead.')
+                put(self.key + ':bad', obj)                 # GEM-511: set aside, so the first move does not write over it
+                clear(self.key)
+                self.bar.say('The old save did not load. A copy is kept; here is a new game.')
 
     def moved(self):
         self.dirty = True
@@ -181,8 +183,8 @@ class Keeper(object):
             except Exception as e:
                 print('websave: snapshot failed', e)
                 obj = None
-            if obj is not None:
-                put(self.key, obj)
+            if obj is not None and not put(self.key, obj) and WIN is not None:
+                self.bar.say('This browser is NOT saving your game. Use Save file to keep it.', 600)   # GEM-511
 
     def click(self, pos):
         """True when the bar took the click."""
