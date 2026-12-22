@@ -186,3 +186,15 @@ body.lair-sub > #hol-snow { position: fixed; z-index: 1; }
 .page.reader code { font-family: ui-monospace, Consolas, monospace; font-size: 0.82em; overflow-wrap: anywhere; white-space: pre-wrap; }
 .page.reader pre { background: rgba(58,42,23,0.08); border: 1px solid var(--vel-edge); padding: 10px 12px; overflow-x: auto; max-width: 100%; }
 .page.reader pre code { white-space: pre; overflow-wrap: normal; }
+
+/* The older reader pages (diaries, histories, guides, issue-1 comics), dressed by tools/site/dress_readers.py */
+.page.reader .dsub { font-style: normal; font-size: 21px; margin: 0 0 8px; }
+.page.reader .meta { font-style: normal; font-size: 16.5px; line-height: 1.5; }
+.page.reader .warn { background: #f6dc9a; border: 1px solid #8a6a2f; border-left: 5px solid #8c2f1b; padding: 10px 16px; font-size: 17px; line-height: 1.5; max-width: none; }
+.page.reader .q { font-style: italic; color: var(--sepia2); }
+.page.reader .m { background: rgba(255,255,255,0.35); border-left: 4px solid var(--c, var(--wax)); padding: 8px 14px; font-size: 17.5px; line-height: 1.6; max-width: none; }
+.page.reader hr { border: 0; border-top: 1px solid rgba(183,154,95,0.7); margin: 28px 0; }
+.page.reader figure { margin: 20px 0; }
+.page.reader figure img { display: block; width: 100%; height: auto; border: 6px solid #fbf4dd; outline: 1px solid var(--vel-edge); background: #1a120d; box-sizing: border-box; }
+.page.reader figcaption { font-size: 16px; line-height: 1.45; color: var(--sepia2); margin-top: 8px; }
+.page.comic h1 + .g { margin: 0 0 20px; font-size: 15px; letter-spacing: 0.08em; color: var(--sepia); }
