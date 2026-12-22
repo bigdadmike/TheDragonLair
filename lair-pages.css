@@ -197,4 +197,4 @@ body.lair-sub > #hol-snow { position: fixed; z-index: 1; }
 .page.reader figure { margin: 20px 0; }
 .page.reader figure img { display: block; width: 100%; height: auto; border: 6px solid #fbf4dd; outline: 1px solid var(--vel-edge); background: #1a120d; box-sizing: border-box; }
 .page.reader figcaption { font-size: 16px; line-height: 1.45; color: var(--sepia2); margin-top: 8px; }
-.page.comic h1 + .g { margin: 0 0 20px; }
+.page.comic h1 + .g { margin: 0 0 20px; font-size: 15px; letter-spacing: 0.08em; color: var(--sepia); }
