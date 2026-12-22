@@ -144,11 +144,6 @@ scene.add(town);
 function addTable() {
   const base = new THREE.Mesh(new THREE.BoxGeometry(MAT_W + 1.4, 0.5, MAT_H + 1.3), new THREE.MeshStandardMaterial({ color: 0x3a2a1e, roughness: 0.8 }));
   base.position.y = -0.27; base.receiveShadow = true; town.add(base);
-  const tex = new THREE.TextureLoader().load("art/board_ground.jpg?v=" + BUILD);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const mat = new THREE.Mesh(new THREE.PlaneGeometry(MAT_W, MAT_H), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 }));
-  mat.rotation.x = -Math.PI / 2; mat.receiveShadow = true; town.add(mat);
 }
 
 // facades: one painted window texture per district
@@ -226,13 +221,15 @@ function building(idx, dist, shop) {
   return g;
 }
 
-// the road and its numbered squares, drawn over the painted ground (the painting carries the lots and names, not the track).
+// the painted town with the road and its numbered squares drawn on it, as one picture (the painting carries the lots and names, not the track).
 // The line is the PC board's own figure eight; the squares sit where the rules file puts them.
 const KIND_MARK = { crossroads: "?", sticky_trap: "!", payday: "$", family: "\u2665", market_pulse: "%", audit: "\u00a7", wildcard: "\u2605" };
-function addRoad() {
-  const W = Math.min(3440, renderer.capabilities.maxTextureSize, innerWidth < 700 ? 2048 : 3440), H = Math.round(W * MAT_H / MAT_W), k = W / MAT_W;
+const picture = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+function addRoad(ground) {
+  const W = Math.min(3440, renderer.capabilities.maxTextureSize, Math.min(screen.width, screen.height) < 700 ? 2048 : 3440), H = Math.round(W * MAT_H / MAT_W), k = W / MAT_W;
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d"); g.lineJoin = "round";
+  if (ground) g.drawImage(ground, 0, 0, W, H); else { g.fillStyle = "#c9dcae"; g.fillRect(0, 0, W, H); }      // no picture: plain grass, and the track still shows
   const at = (x, z) => [(x + MAT_W / 2) * k, (-z + MAT_H / 2) * k];
   const curve = (a, b) => { const o = []; for (let i = 0; i <= 200; i++) { const u = a + (b - a) * i / 200; o.push(at(-18 * Math.sin(u), -9 * Math.sin(2 * u))); } return o; };
   const line = (pts, w, col, dash) => { g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.setLineDash((dash || []).map((d) => d * k)); g.lineWidth = w * k; g.strokeStyle = col; g.stroke(); g.setLineDash([]); };
@@ -253,8 +250,8 @@ function addRoad() {
     }
   }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(MAT_W, MAT_H), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.95, depthWrite: false }));
-  m.rotation.x = -Math.PI / 2; m.position.y = 0.012; m.receiveShadow = true; town.add(m);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(MAT_W, MAT_H), new THREE.MeshStandardMaterial({ map: t, roughness: 0.95 }));
+  m.rotation.x = -Math.PI / 2; m.receiveShadow = true; town.add(m);
 }
 
 // squares: invisible pick discs (addRoad draws the squares) and a ring that marks where things are
@@ -545,6 +542,8 @@ function trimForFeed(s) {
   }
   if (m && m.id === "human_pick") lines = lines.filter((l) => !/^\s*(YOU |Hand: |Hours left: )/.test(l) && !/^\s{2,}(\(|\[)?[A-Z][^.]*\b(dead card|clutter, playable|played or can't play now)/.test(l));
   // GEM-378: lines that only make sense at a keyboard prompt (typed commands, launch switches) stay out of the browser story
+  if (m && m.id === "desk_stocks") { m.__lines = s.lines || []; lines = lines.filter((l) => !/^\s*[bs]\d+\.\s/.test(l)); }      // the tiles say all of it
+  if (m && CARD_MENUS.has(m.id)) lines = lines.filter((l) => !OPT_LINE.test(l));                  // ...in every shop, wherever the list sits in the text
   lines = lines.filter((l) => !CLI_LINE.test(l)).map((l) => l.replace(/\s*\((?:press )?Enter (?:for|to)[^)]*\)\s*$/i, "").replace(/:\s*y = [^,]+, Enter = .*$/i, ""));
   return lines;
 }
@@ -626,6 +625,9 @@ function renderCardMenu(box, m, prompt) {
   const ik = (o) => o.item_id || o.ticker || null;
   const bargainOf = {};
   for (const o of opts) if ((o.category === "bargain" || o.category === "sell") && ik(o)) bargainOf[ik(o)] = o;
+  // how each share moved this week: the rules print it beside the price, and the tile is where a player looks
+  const moved = {};
+  if (m.id === "desk_stocks") for (const l of m.__lines || []) { const x = /^\s*b\d+\.\s*Buy (\w+)\b.*?\((up|down) (\$[\d,]+) this week\)/.exec(l); if (x) moved[x[1]] = [x[2], x[3]]; }
   let tiles = 0;
   for (const o of opts) {
     const plain = o.key === "" || o.category === "leave" || o.category === "action" || /^(pass|never mind|leave shop|walk on|stay lean)/i.test(o.label || "");
@@ -639,6 +641,7 @@ function renderCardMenu(box, m, prompt) {
     const detail = o.detail || "";
     t.innerHTML = tileHead(o, m.title) + `<div class="tn">${esc(name)}${rarity ? ` <em>${esc(rarity)}</em>` : ""}</div>
       ${o.cost ? `<div class="pay"><b>You pay</b> ${esc(o.cost)}</div>` : ""}
+      ${moved[ik(o)] ? `<div class="mv ${moved[ik(o)][0]}">${moved[ik(o)][0] === "up" ? "&#9650; Up" : "&#9660; Down"} ${esc(moved[ik(o)][1])} this week</div>` : m.id === "desk_stocks" && o.ticker ? `<div class="mv">No change this week</div>` : ""}
       ${get ? `<div class="get"><b>You get</b> ${esc(get).replace(/\n/g, "<br>")}</div>` : ""}
       ${detail ? `<div class="dt">${esc(detail)}</div>` : ""}
       ${o.disabled && o.disabled_reason ? `<div class="why">${esc(o.disabled_reason)}</div>` : ""}`;
@@ -696,15 +699,16 @@ function renderAsk(waiting) {
   let n = 0;
   const textOnly = m && (m.input_mode === "text");
   if (m && Array.isArray(m.options) && m.options.length && !textOnly) {
+    const dice = m.input_mode === "number" && Array.isArray(m.input_range);      // a die the player rolls: no number is the suggested one
     for (const o of m.options) {
       if (o.key == null) continue;
       const lbl = o.button_label || o.label || (o.key === "" ? "Continue" : o.key);
       const sub = o.disabled ? (o.disabled_reason || "") : (o.button_label ? "" : o.effect || o.cost || "");
-      row.appendChild(optButton(o.key === "" && !o.label ? "Continue" : lbl, sub, o.key, o.label || lbl, o.disabled, n === 0)); n++;
+      row.appendChild(optButton(o.key === "" && !o.label ? "Continue" : lbl, sub, o.key, o.label || lbl, o.disabled, n === 0 && !dice)); n++;
     }
-    if (m.input_mode === "number" && Array.isArray(m.input_range)) {
+    if (dice) {
       const [lo, hi] = m.input_range;
-      const b = optButton(`🎲 Roll it for me (${lo}-${hi})`, "", "", "", false, false);
+      const b = optButton(`🎲 Roll it for me (${lo}-${hi})`, "", "", "", false, true);
       b.onclick = () => { const v = lo + Math.floor(Math.random() * (hi - lo + 1)); answer(String(v), "Rolled " + v); };
       row.appendChild(b);
     }
@@ -942,7 +946,7 @@ canvas.addEventListener("pointerdown", () => { if (season) introSpin = false; })
       $("cover").querySelector(".tag").insertAdjacentHTML("afterend", `<p><small><b>Your browser has 3D graphics (WebGL) turned off, so the season plays without the board.</b> Turning on hardware acceleration in the browser's settings brings the board back.</small></p>`);
     } else {
       addTable();
-      if (TOKENS && TOKENS.lazy8_track) { addRoad(); addSquares(); addBuildings(); }
+      if (TOKENS && TOKENS.lazy8_track) { addRoad(await picture("art/board_ground.jpg?v=" + BUILD)); addSquares(); addBuildings(); }
     }
   } catch (e) {
     console.error("GRINDLINE board:", e);
