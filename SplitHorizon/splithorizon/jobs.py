@@ -159,14 +159,15 @@ def take_special(state, job):
         state['Specials'] = [s for s in state.get('Specials', []) if s['Job']['Id'] != job['Id']]
 
 
-def pay_for(state, content, job, base):
-    """What a job pays you: Negotiation, then your life path and the client's regard (perks.py)."""
+def pay_for(state, content, job, base, taken_at=''):
+    """What a job pays you: Negotiation, then your life path and the client's regard (perks.py), then the difficulty:
+    the one the job was taken at, when it is one you are on."""
     from . import briefing, perks
     pay = pay_with_negotiation(state, base)
     client = briefing.client_of(job)
     bonus = perks.value(state, 'JobPayPct', content=content) + (perks.value(state, 'ClientPct', client, content) if client else 0)
     from . import difficulty
-    return difficulty.pct(state, perks.pct(pay, bonus), 'PayPct', content)      # harder levels pay more (owner 00:53)
+    return difficulty.pct({'Difficulty': taken_at or difficulty.level(state)}, perks.pct(pay, bonus), 'PayPct', content)      # harder levels pay more (owner 00:53)
 
 
 def pay_with_negotiation(state, payout):
@@ -229,7 +230,7 @@ def complete_job(game, summary, job):
     earned, outcome = 0, summary['Status']
     from . import economy
     from . import contracts                              # the terms you bargained for (owner 00:09)
-    payout = economy.perform_pay(state, content, pay_for(state, content, job, contracts.pay(state, content, job, int(job['Payout']))))     # satisfaction (the economy pass)
+    payout = economy.perform_pay(state, content, pay_for(state, content, job, contracts.pay(state, content, job, int(job['Payout'])), game.pop('JobLevel', '')))     # satisfaction (the economy pass)
     salvage = contracts.salvage(state, content, job)
     payout, terms_lines = contracts.settle(state, content, job, payout, int(summary.get('Alarm', 0)), summary.get('Success') is True and summary['Status'] == 'jackedout')
     if state['Rush'] is True:

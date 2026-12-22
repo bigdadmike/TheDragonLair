@@ -6,6 +6,16 @@ Python 3.10 or later, standard library only.
 
 ## Status 2026-11-23: steps 1 to 7 of 8 are in. The console plays the whole game, a bot plays it to each ending, and the window opens. Step 8 (the zip) is Doc's.
 
+## SH2-36 (Duet, 2026-12-22): repairs, cards GEM-552 and GEM-551
+
+What changed for a player is in `CHANGES.md`. For the next reader:
+- State: `PaidNow` and `PaidBefore` (what a module has paid, so a second telling does not), `Trade.Stop.Sold` (a stop over
+  a sale), `JobLevel` on the game (the difficulty a job was taken on). Older saves lack them and open; `state.load` gives a
+  lost starter program back. `console._take` hands a run copies of the program records, never the catalog's own.
+- Not in, waiting for Gandor: a daily limit or spread for goods, a limit on strength from updates (GEM-551, 3 and 4), and
+  whether a Mage you play may burn a crossing.
+- Tests: `tests/test_sh2_36.py`, `tests/test_no_children_in_a_fight.py` (the studio's rule for every game).
+
 ## SH2-24 (Doc, 2026-12-02): the floor's own music; the flaky test
 
 A fight on the floor, the stairs or the way out plays its own loop: `fight` (a driving minor chiptune with drums) with

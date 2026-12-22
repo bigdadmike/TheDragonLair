@@ -18,6 +18,8 @@ Every puzzle has a move budget from the ICE's strength against your program, the
 (the same sources as the code's guesses), and costs a tick every second move as you work: a solved puzzle breaks the ICE; running out is a
 failed break (the ICE gets its hit in). The puzzle is made from the run's own dice when it opens, so a save replays it.
 Commands (the Lattice view's clicks send these): rot <row> <col>, pick <row> <col>, tune <f|a|p> <+|->, probe <row> <col>, flag <row> <col>, hint, abort."""
+import re
+
 from . import rng
 
 DIRS = 'NESW'
@@ -399,6 +401,8 @@ def act(run, words):
         return run_module._result(False, 'no puzzle open')
     verb = words[0] if words else ''
     nums = [w for w in words[1:]]
+    if verb in ('rot', 'pick', 'probe', 'flag') and not all(re.fullmatch(r'[0-9]{1,3}', n) for n in nums):
+        return run_module._result(False, 'type the cell as the board says it, like %s B2' % verb)
     note = ''
     if p['Kind'] == 'circuit' and verb == 'rot' and len(nums) == 2 and all(n.isdigit() for n in nums):
         r, c = int(nums[0]), int(nums[1])
@@ -417,7 +421,7 @@ def act(run, words):
         p['Line'] = ('col', c) if axis == 'row' else ('row', r)
         note = 'picked %s' % p['Grid'][r][c]
         cost = 1 if p['Moves'] % 2 == 1 else 0          # a tick every second pick (a code guess is a tick, and takes longer to think)
-    elif p['Kind'] == 'wave' and verb == 'tune' and len(nums) == 2 and nums[0] in 'fap' and nums[1] in '+-':
+    elif p['Kind'] == 'wave' and verb == 'tune' and len(nums) == 2 and nums[0] in ('f', 'a', 'p') and nums[1] in ('+', '-'):
         key, way = nums[0], 1 if nums[1] == '+' else -1
         if key in p.get('Locked', []):
             return run_module._result(False, 'that dial is locked on')
@@ -431,6 +435,8 @@ def act(run, words):
         cost = 1 if p['Moves'] % 2 == 1 else 0          # a tick every second nudge
     elif p['Kind'] == 'mines' and verb == 'flag' and len(nums) == 2 and all(n.isdigit() for n in nums):
         cell = [int(nums[0]), int(nums[1])]
+        if not (0 <= cell[0] < p['Rows'] and 0 <= cell[1] < p['Cols']):
+            return run_module._result(False, 'not a cell on this board')
         if cell in p['Open']:
             return run_module._result(False, 'that cell is already probed')
         if cell in p['Flags']:

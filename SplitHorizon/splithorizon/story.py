@@ -312,7 +312,7 @@ def resolve_scene_choice(state, content, scenes, number):
     if str(scene['Id']) == 'a3-juno':
         state['JunoDay'] = int(state['Day'])                  # SH-74 (Gandor 14:27): Act 4's 8-day fallback counts from here
     lines.append('> %s' % choice['Text'])
-    lines.extend(apply_effects(state, content, choice.get('Effects')))
+    lines.extend(pay_once(state, content, str(scene['Id']) if scene.get('Module') else '', choice.get('Effects')))
     lines.extend(open_scene_encounter(state, scene))
     lines.extend(complete_module_if_done(state))
     if 'ending' in state['Flags']:
@@ -482,7 +482,41 @@ def start_module(state, content, prefix):
     state['Module'] = str(module['Prefix'])
     state['ModuleDay'] = int(state['Day'])
     state['ModuleWins'] = 0
-    return ['Side-campaign started: %s.' % module['Title']]
+    again = any(str(key).startswith(str(module['Prefix']) + '-') for key in state['PaidBefore'])
+    return ['Side-campaign started: %s.%s' % (module['Title'], ' What it has paid you before, it does not pay twice.' if again else '')]
+
+
+def costs_only(effects):
+    """What is left of a scene's effects when it has paid you before: the story and the costs, none of the gains."""
+    kept = {}
+    for key, value in effects.items():
+        if key in ('credits', 'xp', 'humanity', 'memory'):
+            if int(value) >= 0:
+                continue
+        elif key in ('heat', 'premium'):
+            if int(value) <= 0:
+                continue
+        elif key == 'rep':
+            value = {name: amount for name, amount in value.items() if int(amount) < 0}
+            if not value:
+                continue
+        elif key in ('program', 'implant', 'crew'):      # crew: they said what they think of it the first time
+            continue
+        kept[key] = value
+    return kept
+
+
+def pay_once(state, content, key, effects):
+    """Applies the effects of a side-campaign's scene or job. One that has paid in an earlier try (you left, and began
+    again) keeps its costs and its story and pays nothing (GEM-551). key '' is the main story: it cannot be left."""
+    if key == '' or not effects:
+        return apply_effects(state, content, effects)
+    if key in state['PaidBefore']:
+        kept = costs_only(effects)
+        return apply_effects(state, content, kept) + (['(This paid you the first time. It does not pay twice.)'] if kept != effects else [])
+    if key not in state['PaidNow']:
+        state['PaidNow'] = list(state['PaidNow']) + [key]
+    return apply_effects(state, content, effects)
 
 
 def leave_module(state):
@@ -493,6 +527,11 @@ def leave_module(state):
     left = str(state['Module'])
     mark = left + '-'
     state['Module'] = ''
+    # what this try has paid, under a name of its own: everything else that begins with the mark is wiped below. The scenes
+    # and jobs are read too, for a save from before 4.0.0-sh2.36, which has no PaidNow.
+    paid = [str(s) for s in state['Scenes'] if str(s).startswith(mark)] + [str(f)[:-5] for f in state['Flags'] if str(f).startswith(mark) and str(f).endswith('-done')]
+    state['PaidBefore'] = sorted(set(state['PaidBefore']) | set(paid) | {k for k in state['PaidNow'] if str(k).startswith(mark)})
+    state['PaidNow'] = []
     for key in ('Scenes', 'Flags', 'OpenEncounters'):
         state[key] = [item for item in state[key] if not str(item).startswith(mark)]
     for key in ('Counters', 'Clocks'):
@@ -509,6 +548,7 @@ def complete_module_if_done(state):
     done = str(state['Module'])
     state['ModulesDone'] = list(state['ModulesDone']) + [done]
     state['Module'] = ''
+    state['PaidNow'] = []
     return ['Side-campaign finished: %s.' % done]
 
 
@@ -633,7 +673,7 @@ def complete_encounter(state, content, job, success):
         state['ModuleWins'] = int(state['ModuleWins']) + 1
         lines.append('DONE: %s' % job['Brief'])
         if encounter is not None:
-            lines.extend(apply_effects(state, content, encounter.get('Reward')))
+            lines.extend(pay_once(state, content, encounter_id, encounter.get('Reward')))
     else:
         state['Flags'] = state['Flags'] + [encounter_id + '-failed']
         lines.append('FAILED: %s' % job['Brief'])

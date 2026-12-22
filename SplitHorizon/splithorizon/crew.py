@@ -225,9 +225,9 @@ def bench(state, content, member_id):
 
 
 def rest(state, content):
-    """A day of rest takes burnout down."""
+    """A day of rest takes burnout down: the crew's, and yours when you are the Mage (GEM-552)."""
     lines = []
-    for member_id in ensure(state)['Roster']:
+    for member_id in list(ensure(state)['Roster']) + ['you']:
         cond = condition(state, member_id)
         if int(cond['Burnout']) > 0:
             cond['Burnout'] = max(0, int(cond['Burnout']) - int(data(content).get('RestBurnout', 3)))
@@ -383,6 +383,8 @@ def cast(state, content, run, spell_id, target=''):
     why = can_cast(run, content, spell_id, target)
     who = mage(run)
     if why == 'refuses':
+        if who.get('You'):                                # GEM-552: you, the Mage. Whether you may is Gandor's to say; until then, an answer
+            return ['! You will not burn a crossing. It would be gone for good, and the hum with it.']
         return [member_record(content, who['Id']).get('Refuses') or '%s will not do that.' % who['Name']]
     if why:
         return ['! %s' % why]
@@ -710,7 +712,8 @@ def raid(state, content):
         taken //= 2                                       # the loft's safe
     if taken:
         journal.add_credits(state, -taken, 'raid', 'a corp team took it from the capsule')
-    spare = [p for p in state['Deck']['Owned'] if p not in state['Deck']['Loaded']]      # never what is loaded: a raid hurts, it does not end the game
+    from .world import STARTER_PROGRAMS
+    spare = [p for p in state['Deck']['Owned'] if p not in state['Deck']['Loaded'] and p not in STARTER_PROGRAMS]      # never what is loaded, nor a starter: a raid hurts, it does not end the game
     lost = ''
     if spare:
         lost = spare[(roll // 10) % len(spare)]

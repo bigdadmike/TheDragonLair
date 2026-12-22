@@ -314,7 +314,7 @@ def sell(state, content, good_key, qty):
     lines = ['Sold %d %s at %d: %d. %s %d on what you paid.' % (sold, g['Name'].lower(), each, each * sold, 'Up' if gain >= 0 else 'Down', abs(gain))]
     lines += _consequences(state, content, g, sold)
     if g.get('Illegal'):
-        lines += _maybe_stop(state, content, s, g, sold, each)
+        lines += _maybe_stop(state, content, s, g, sold, each, each * sold)
     return lines
 
 
@@ -496,7 +496,7 @@ def quests_text(state, content):
 
 # ---------------------------------------------------------------- interdiction
 
-def _maybe_stop(state, content, s, g, qty, each):
+def _maybe_stop(state, content, s, g, qty, each, sold=0):
     t = ensure(state)
     r = rules(content).get('Interdiction', {})
     t['Seq'] = int(t['Seq']) + 1
@@ -524,6 +524,8 @@ def _maybe_stop(state, content, s, g, qty, each):
         return shown + ['The %s goes through the reader, and the reader likes it. The officer waves you on. (The card is spent.)' % card['Name']]
     worth = each * qty
     t['Stop'] = {'Site': s['Id'], 'Good': g['Id'], 'Qty': int(qty), 'Worth': int(worth), 'Security': s['Security'], 'Seq': t['Seq']}
+    if sold:
+        t['Stop']['Sold'] = int(sold)                     # stopped over a sale: the goods are gone, so the money is what they take (GEM-551)
     return shown + stop_text(state, content)
 
 
@@ -589,12 +591,12 @@ def stop_text(state, content):
     stop = t['Stop']
     g = goods(content)[stop['Good']]
     o = stop_options(state, content)
-    what = 'the package you are carrying' if stop.get('Package') else 'your %d %s' % (stop['Qty'], g['Name'].lower())
+    what = 'the package you are carrying' if stop.get('Package') else ('the sale of ' if stop.get('Sold') else 'your ') + '%d %s' % (stop['Qty'], g['Name'].lower())
     return ['STOPPED. A Port Authority sniffer has flagged %s (worth about %d). What do you do?' % (what, stop['Worth']),
             '  goods bribe   pay %d to look away (%d%% it takes it)%s' % (o['bribe'][1], o['bribe'][0], _crew_note(state, content, 'bribe')),
             '  goods hack    wipe the flag from the log, Intrusion (%d%%)%s' % (o['hack'][0], _crew_note(state, content, 'hack')),
             '  goods talk    talk your way out, Negotiation (%d%%)%s' % (o['talk'][0], _crew_note(state, content, 'talk')),
-            '  goods dump    lose the cargo, keep your name',
+            '  goods dump    %s, keep your name' % ('hand back the %d' % int(stop['Sold']) if stop.get('Sold') else 'lose the cargo'),
             '  goods fine    pay the fine of %d and take the heat' % o['fine'][1]]
 
 
@@ -621,6 +623,8 @@ def answer(state, content, how):
         if stop.get('Package'):
             _drop_package(t)
             return ['You drop the package down a dead drop. The sniffer finds nothing. Whoever was waiting for it will not be pleased.']
+        if stop.get('Sold'):
+            return ['You call the sale off. %s Your name stays clean.' % _hand_back(state, stop, 'the sale is off')]
         held = int(t['Cargo'].get(g['Id'], {}).get('Qty', 0))
         if held:
             _remove(t, g['Id'], min(held, stop['Qty']))
@@ -649,6 +653,9 @@ def answer(state, content, how):
             from . import world
             lines += world.use_skill(state, content, skill, 'beat an interdiction')
         return lines + ['Clear. The flag is gone and so are you.']
+    if stop.get('Sold'):
+        journal.add_heat(state, int(r.get('Heat', 3)) + 1, 'caught with contraband')
+        return lines + ['It does not work. They seize the money from the sale and log your face. %s Heat +%d.' % (_hand_back(state, stop, 'seized: a contraband sale'), int(r.get('Heat', 3)) + 1)]
     if stop.get('Package'):
         _drop_package(t)
     else:
@@ -657,6 +664,13 @@ def answer(state, content, how):
             _remove(t, g['Id'], min(held, stop['Qty']))
     journal.add_heat(state, int(r.get('Heat', 3)) + 1, 'caught with contraband')
     return lines + ['It does not work. They seize %s and log your face. Heat +%d.' % ('the package' if stop.get('Package') else 'the ' + g['Name'].lower(), int(r.get('Heat', 3)) + 1)]
+
+
+def _hand_back(state, stop, why):
+    """The money of a stopped sale leaves your account; what is already spent goes on the debt. Returns the line."""
+    from . import economy
+    short = economy.charge(state, int(stop['Sold']), 'trade', why)
+    return '%d goes back%s.' % (int(stop['Sold']), ', %d of it on your debt' % short if short > 0 else '')
 
 
 def _drop_package(t):

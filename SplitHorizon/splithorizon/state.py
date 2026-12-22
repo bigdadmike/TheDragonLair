@@ -31,6 +31,7 @@ def _defaults():
         'Rivals': [], 'Feed': [], 'WorldLog': [], 'WorldSeq': 0, 'Pending': '', 'PendingEvent': '',
         'Companion': True, 'Rush': False, 'EventDay': -1, 'Classic': False,
         'Module': '', 'ModuleDay': 0, 'ModulesDone': [], 'ModuleWins': 0, 'OpenEncounters': [],
+        'PaidNow': [], 'PaidBefore': [],                 # side-campaign scenes and jobs that have paid: in this try, in one you left
         'Counters': {}, 'Clocks': {},
         'Skills': {}, 'SkillPoints': 0, 'SkillUsed': {}, 'Journal': [],
         'Crew': {'Roster': [], 'Seated': [], 'Members': {}, 'Burned': []}, 'Items': [], 'Tuned': {}, 'Rumours': [],
@@ -43,6 +44,9 @@ def _deck_defaults():
             'Owned': [], 'Loaded': []}
 
 
+STARTERS = ('brk-1', 'stl-1', 'scn-1')                     # every runner's own three: free, never sold, never taken
+
+
 def new_state(handle, seed, start_skills=None):
     """A new runner. start_skills: {skill id: rank} the runner begins with (data/skills.json, _start)."""
     trimmed = str(handle).strip()
@@ -51,7 +55,7 @@ def new_state(handle, seed, start_skills=None):
     state = {
         'SaveVersion': SAVE_VERSION, 'Handle': trimmed, 'Credits': 400, 'Day': 1,
         'Rng': {'Seed': int(seed), 'Draws': 0},
-        'Deck': {'Owned': ['brk-1', 'stl-1', 'scn-1'], 'Loaded': ['brk-1', 'scn-1']},
+        'Deck': {'Owned': list(STARTERS), 'Loaded': ['brk-1', 'scn-1']},
         'Flags': [],
         'Skills': {str(k): int(v) for k, v in (start_skills or {}).items() if int(v) > 0},
     }
@@ -125,7 +129,10 @@ def load(path):
     if problems:
         raise StateError('Save file is not valid: %s' % problems[0])
     rng.init(int(state['Rng']['Seed']), int(state['Rng'].get('Draws', 0)))
-    return upgrade(state)
+    upgrade(state)
+    owned = state['Deck']['Owned']                        # GEM-552: a starter program lost before 4.0.0-sh2.36 comes back
+    state['Deck']['Owned'] = [p for p in STARTERS if p not in owned] + list(owned)
+    return state
 
 
 def clone(state):

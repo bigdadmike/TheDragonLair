@@ -103,9 +103,10 @@ def clinic(state, content):
         lines.append('The black-box shunt held. This flatline costs you no humanity. (Once a week.)')
     else:
         journal.add_humanity(state, -4, 'a flatline')
-    state['Day'] = int(state['Day']) + 2
     lines.append('Two days gone. The rent did not stop.')
     lines.extend(unlock_achievement(state, content, 'flatline'))
+    for _ in range(2):                                    # GEM-552: they are days like any other, so a billing day in them bills
+        lines.extend(new_day(state, content))
     return lines
 
 

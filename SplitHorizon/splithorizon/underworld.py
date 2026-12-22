@@ -214,7 +214,8 @@ def _break_something(state, content):
         gone = mine[_hash(state, state['Day'], 'break') % len(mine)]
         econ['Goods'] = [g for g in econ['Goods'] if g != gone['Id']]
         return gone['Name'].lower()
-    spare = [p for p in state['Deck']['Owned'] if p not in state['Deck']['Loaded']]
+    from .world import STARTER_PROGRAMS
+    spare = [p for p in state['Deck']['Owned'] if p not in state['Deck']['Loaded'] and p not in STARTER_PROGRAMS]
     if spare:
         gone = spare[_hash(state, state['Day'], 'break') % len(spare)]
         state['Deck']['Owned'] = [p for p in state['Deck']['Owned'] if p != gone]
