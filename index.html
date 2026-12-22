@@ -67,6 +67,16 @@
     <p>This started as games for friends and family, the way a campaign starts around a kitchen table. Every download, story and film here is free; the only thing we ask is that you tell us what you think. Each game is one leaf on a bigger tree: Radfall is going 3D, CLEARANCE has its game and is getting its book, and the <a href="#coming" data-go="coming">What is coming</a> tab always says what's next.</p>
   </section>
 
+  <section class="wn-strip" aria-labelledby="wn-title">
+    <h2 class="row" id="wn-title">What's new at the Lair</h2>
+    <div class="wn-list" id="wn-list">
+      <a class="wn-item" href="#welcome" data-go="welcome"><b>The shop has a new front</b><span>The Dragon Lair is rebuilt as a storefront: a vellum welcome, game boxes on a shelf, and a frame for everything.</span><em>Look around &rarr;</em></a>
+      <a class="wn-item" href="#read" data-go="read"><b>Twenty-five new stories</b><span>Three for every world, three new collections, two tabletop adventures and CLEARANCE Issue 4, all on the Read tab.</span><em>To the bookshelf &rarr;</em></a>
+      <a class="wn-item" href="articles/grindline-art/"><b>The Art of GRINDLINE</b><span>How a game about a forty-hour week got full-art cards, table standees and a storybook town.</span><em>Read the article &rarr;</em></a>
+    </div>
+  </section>
+  <a class="hol hol-banner" href="#play" data-go="play"><img src="img/welcome/grindline.jpg" alt="" width="960" height="540" loading="lazy"><span><b>Home for the holidays? Spend a week in Crosstown.</b>GRINDLINE plays free in your browser: one city, one week at a time.</span><em>Play GRINDLINE &rarr;</em></a>
+
   <h2 class="row">The worlds of The Dragon Lair</h2>
   <p class="shelf-note">Pictures below are stills from our own NotebookLM films. Pick any world to play or watch.</p>
   <div class="shelf-grid">
@@ -923,6 +933,29 @@
   }
   show(fromHash() || "welcome", false);
   window.addEventListener("hashchange", function () { show(fromHash() || "welcome", false); });
+})();
+</script>
+<script>
+/* What's new strip: one small file, whats-new.json, feeds it. The three items written into the page are the fallback. */
+(function () {
+  var box = document.getElementById("wn-list");
+  if (!box || !window.fetch || location.protocol === "file:") return;
+  fetch("whats-new.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !j.items || !j.items.length) return;
+    var frag = document.createDocumentFragment();
+    j.items.slice(0, 3).forEach(function (it) {
+      var a = document.createElement("a"), b = document.createElement("b"), s = document.createElement("span"), e = document.createElement("em");
+      a.className = "wn-item"; a.href = /^(#|[A-Za-z0-9_.\/-]+$)/.test(it.link || "") ? it.link : "#new";
+      b.textContent = it.title || ""; s.textContent = it.text || ""; e.textContent = (it.label || "See more") + " \u2192";
+      a.appendChild(b); a.appendChild(s); a.appendChild(e);
+      if (a.getAttribute("href").charAt(0) === "#") a.addEventListener("click", function (ev) {
+        var t = document.getElementById("t-" + a.getAttribute("href").slice(1));
+        if (t) { ev.preventDefault(); t.click(); window.scrollTo(0, 0); }
+      });
+      frag.appendChild(a);
+    });
+    box.textContent = ""; box.appendChild(frag);
+  }).catch(function () {});
 })();
 </script>
 <script src="lair-theme.js"></script>

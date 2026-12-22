@@ -1,0 +1,33 @@
+{
+  "_how": "Newest first. The front page shows the first three. link is a tab (#read) or a page; keep text to one or two sentences.",
+  "items": [
+    {
+      "date": "2026-12-21",
+      "title": "The shop has a new front",
+      "text": "The Dragon Lair is rebuilt as a storefront: a vellum welcome, game boxes on a shelf, and a frame for everything.",
+      "link": "#welcome",
+      "label": "Look around"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Twenty-five new stories",
+      "text": "Three for every world, three new collections, two tabletop adventures and CLEARANCE Issue 4, all on the Read tab.",
+      "link": "#read",
+      "label": "To the bookshelf"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "The Art of GRINDLINE",
+      "text": "How a game about a forty-hour week got full-art cards, table standees and a storybook town.",
+      "link": "articles/grindline-art/",
+      "label": "Read the article"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Starfall 0.15.6",
+      "text": "Your captain now grows from level 1 to 20, with seventeen talents to choose from.",
+      "link": "#new",
+      "label": "What is new"
+    }
+  ]
+}
