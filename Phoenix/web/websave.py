@@ -135,6 +135,12 @@ def reload_page():
         WIN.location.reload()
 
 
+def out_of_kit(obj):
+    """A PC save from the studio's save kit is an envelope with the game inside; a page's own save is the game itself.
+    Either may be chosen with Load file. Whether it is this game's is for restore() to judge."""
+    return obj['state'] if isinstance(obj, dict) and 'savekit' in obj and isinstance(obj.get('state'), dict) else obj
+
+
 class Bar(object):
     """Small control buttons along top-right or bottom-right, plus a status toast."""
     LABELS = (('Menu', 'menu'), ('Save file', 'save'), ('Load file', 'load'), ('New game', 'new'))
@@ -228,7 +234,7 @@ class Keeper(object):
                     if not raw.strip():
                         raise ValueError('That is not a Children of the Rift save')
                     obj = json.loads(raw)
-                    self.restore(obj)
+                    self.restore(out_of_kit(obj))
                     self.moved()
                     self.bar.say('Loaded.')
                 except Exception as e:

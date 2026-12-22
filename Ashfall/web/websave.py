@@ -115,6 +115,12 @@ def reload_page():
         WIN.location.reload()
 
 
+def out_of_kit(obj):
+    """A PC save from the studio's save kit is an envelope with the game inside; a page's own save is the game itself.
+    Either may be chosen with Load file. Whether it is this game's is for restore() to judge."""
+    return obj['state'] if isinstance(obj, dict) and 'savekit' in obj and isinstance(obj.get('state'), dict) else obj
+
+
 class Bar(object):
     """Three small buttons along the top right, drawn over any game, and a line that says what happened."""
     LABELS = (('Menu', 'menu'), ('Save file', 'save'), ('Load file', 'load'), ('New game', 'new'))
@@ -213,7 +219,7 @@ class Keeper(object):
             if obj is not None:
                 self.waiting_pick = 0
                 try:
-                    self.restore(json.loads(obj))           # restore() leaves the running game alone when it refuses
+                    self.restore(out_of_kit(json.loads(obj)))           # restore() leaves the running game alone when it refuses
                     self.moved()
                     self.bar.say('Loaded.')
                 except Exception as e:
