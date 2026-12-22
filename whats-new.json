@@ -2,6 +2,13 @@
   "_how": "Newest first. The front page shows the first three. link is a tab (#read) or a page; keep text to one or two sentences.",
   "items": [
     {
+      "date": "2026-12-23",
+      "title": "Children of the Rift, Act 2",
+      "text": "The skyrail goes south to New Jerusalem, and the whole game now plays in your browser.",
+      "link": "Phoenix/play/",
+      "label": "Play it"
+    },
+    {
       "date": "2026-12-21",
       "title": "The shop has a new front",
       "text": "The Dragon Lair is rebuilt as a storefront: a vellum welcome, game boxes on a shelf, and a frame for everything.",
