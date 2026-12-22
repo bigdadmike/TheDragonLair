@@ -1,0 +1,6 @@
+/* GRINDLINE in the browser: the skin (Webz, GEM-378). Loaded after the page's own styles.
+   Part 1: card faces keep their painted shape. The banner-title cards are 2:3, the older full-art cards 3:4. */
+#hand { align-items: flex-end; }
+.card.face .art { aspect-ratio: auto; min-height: 120px; }
+.card.face .art img { height: auto; object-fit: contain; }
+#preview .pv img { width: min(260px, 42vw); aspect-ratio: auto; height: auto; object-fit: contain; }

@@ -11,6 +11,7 @@ PYODIDE=314.0.8
 THREE=0.187.0
 rm -rf "$out"
 mkdir -p "$out/game" "$out/vendor/pyodide" "$out/art"
+cp "$here/skin.css" "$out/"
 cp "$here/index.html" "$here/game.js" "$here/engine-worker.js" "$here/bridge.py" "$out/"
 # the rules: every .py that needs no desktop library (the 3D/Ursina window and its kits stay on the PC), every .json
 for f in "$game"/*.py; do
@@ -20,6 +21,16 @@ done
 cp "$game"/*.json "$out/game/"
 (cd "$out/game" && ls | python3 -c "import json,sys; print(json.dumps(sorted(l.strip() for l in sys.stdin if l.strip() and l.strip()!='files.json')))" > files.json)
 cp "$game/art/board_kawaii/board_mat_v03.jpg" "$out/art/"
+# GEM-372: the pictures, shrunk for the web. Standees and loading scenes are Prism's (Drops/Art/GRINDLINE/standees and
+# .../loading); pass their folders as STANDEES= and LOADING= (they are not in the repo yet). Without them the page
+# keeps pawns and a plain cover, and every card face still shows. CARDS_EXTRA= (starter faces) and STORES= (store fronts)
+# are Prism's too, from Drops/Art/GRINDLINE/cards_base_v2 and its store_*.png.
+if [ -f "$here/artpack/art-manifest.json" ]; then
+  # GEM-378: the whole art pack is in the repo (Grindline/web/artpack, built by build_art.py on a PC with the game installed)
+  python3 "$here/tools/pack_page_art.py" "$out/art/web"
+else
+  python3 "$here/tools/make_web_art.py" "${STANDEES:-$game/art/standees}" "${LOADING:-$game/art/loading}" "$out/art/web" "${CARDS_EXTRA:-$game/art/cards_extra}" "${STORES:-$game/art/stores}"
+fi
 cp "$game/VERSION.txt" "$out/"
 # libraries, pinned
 tmp="$(mktemp -d)"

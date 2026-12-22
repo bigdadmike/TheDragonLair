@@ -19,8 +19,12 @@ import contextlib
 GAME_DIR = "/game"
 
 
-class _Ask(Exception):
-    """Raised at the first question past the answers we have."""
+class _Ask(BaseException):
+    """Raised at the first question past the answers we have.
+
+    GEM-372: a BaseException, not an Exception. The travellers wrap each meeting in `except Exception` ("a traveller
+    must never stop a turn"), which used to swallow this stop: the page skipped the Postman's letter and showed the
+    hand, and the next answers went to the letter instead of the hand."""
 
 
 def _fresh_modules():
@@ -100,6 +104,16 @@ def _table(gp):
     deck = getattr(gp, "DECK", None)
     if deck is not None and getattr(deck, "vance", None) is not None:
         barnaby = {"name": getattr(deck, "sname", "Barnaby Quill"), "pos": int(deck.vance)}
+    travellers = []
+    tv = getattr(gp, "TRAVELLERS", None)
+    if tv is not None:
+        try:
+            for t in getattr(tv, "list", []) or []:
+                if t.get("id") in (getattr(tv, "pos", {}) or {}):
+                    travellers.append({"id": t["id"], "name": t.get("name", t["id"]), "art": t.get("art", ""),
+                                       "pos": int(tv.pos[t["id"]])})
+        except Exception:
+            travellers = []
     spaces = [{"name": s.get("name", ""), "type": s.get("type", s.get("kind", ""))}
               for s in (data.get("board_spaces") or [])]
     order = []
@@ -109,7 +123,7 @@ def _table(gp):
     except Exception:
         pass
     return {"week": gp.PLAY.get("week", 0), "max_weeks": meta.get("max_weeks"), "seats": seats,
-            "me": getattr(me, "name", None), "hand": hand, "barnaby": barnaby, "spaces": spaces, "order": order,
+            "me": getattr(me, "name", None), "hand": hand, "barnaby": barnaby, "travellers": travellers, "spaces": spaces, "order": order,
             "last_roll": _clean(gp.PLAY.get("last_roll")), "win": _clean(gp.PLAY.get("win"))}
 
 

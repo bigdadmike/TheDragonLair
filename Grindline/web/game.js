@@ -34,7 +34,69 @@ function engine(argv, answers) {
 }
 
 // ------------------------------------------------------------------ data the page reads itself
-let TOKENS = null, LOTS = null, MODES = null, XPS = null;
+let TOKENS = null, LOTS = null, MODES = null, XPS = null, CHARS = null;
+// GEM-372: the game's own pictures, shrunk for the web by tools/make_web_art.py; art/web/manifest.json lists them
+let ART = { cards: new Set(), untitled: new Set(), stores: new Set(), standees: {}, loading: [], nightmarket: new Set(), other: new Set() };
+async function loadArt() {
+  try {
+    const r = await fetch("art/web/manifest.json?v=" + BUILD);
+    if (!r.ok) return;
+    const m = await r.json();
+    ART.cards = new Set(m.cards || []);
+    ART.untitled = new Set(m.untitled || []);
+    ART.stores = new Set(m.stores || []);
+    for (const s of m.standees || []) ART.standees[s.id] = s;
+    ART.loading = m.loading || [];
+    ART.nightmarket = new Set(m.nightmarket || []);
+    ART.other = new Set(m.other || []);
+    ART.pack = !!m.pack;   // GEM-378: the full art pack (cards_big/, art-manifest.json) is on the page
+  } catch (e) { /* no pictures: the page keeps its plain cards and pawns */ }
+}
+const stem = (f) => String(f || "").split(/[\\/]/).pop().replace(/\.(png|jpe?g|webp)$/i, "");
+// same stand-ins as the PC's FULL_ART_ALIASES: a card with no face of its own borrows its twin's
+const CARD_ALIAS = { shift_1: "st_standard", shift_2: "st_standard", shift_3: "st_standard", shift_4: "st_standard", shift_5: "st_standard",
+  study_1: "st_class", study_2: "st_class", c_birthday: "c_bday", c_dogs: "c_dogwalk", c_doubleback: "c_double", c_assembly: "c_ikea",
+  c_linkedup: "c_linkedin", c_trainee: "c_train_new", i_hr: "i_hr_cc", i_bounce: "i_reply_back", i_spreadsheet: "i_leak", i_monitor: "i_unplug" };
+function cardFace(id) {
+  if (!id) return null;
+  const f = ART.cards.has(id) ? id : (CARD_ALIAS[id] && ART.cards.has(CARD_ALIAS[id]) ? CARD_ALIAS[id] : null);
+  return f ? { url: `art/web/cards/${f}.webp?v=${BUILD}`, untitled: ART.untitled.has(f) } : null;
+}
+function cardArt(id) { const f = cardFace(id); return f ? f.url : null; }
+// a store's front, by its name: "The Boardwalk" -> store_boardwalk, "Gear & Big Buys" -> store_gear_big_buys
+function storeArt(name) {
+  const k = "store_" + String(name || "").toLowerCase().replace(/^the\s+/, "").replace(/&/g, " ").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+  return ART.stores.has(k) ? `art/web/stores/${k}.webp?v=${BUILD}` : null;
+}
+function itemArt(o) {
+  // a shop item, policy or share has a card picture when Prism drew one (same names as the PC's _item_art)
+  const ids = [];
+  if (o.card_id) ids.push(o.card_id);
+  if (o.policy) ids.push("ins_" + o.policy);
+  if (o.ticker) ids.push("stk_" + String(o.ticker).toLowerCase());
+  if (o.item_id) ids.push("gear_" + o.item_id, o.item_id);
+  for (const i of ids) { const u = cardArt(i); if (u) return { url: u, kind: "card" }; }
+  if (o.art) {
+    const st = stem(o.art);
+    if (ART.standees[st]) return { url: `art/web/standees/${st}.webp?v=${BUILD}`, kind: "standee" };
+    if (ART.nightmarket.has(st)) return { url: `art/web/nightmarket/${st}.webp?v=${BUILD}`, kind: "square" };
+    for (const d of ["homes", "property"]) if (ART.other.has(d + "/" + st)) return { url: `art/web/${d}/${st}.webp?v=${BUILD}`, kind: "square" };
+  }
+  return null;
+}
+function standeeFor(name) {
+  // PC rule (grindline_ui0710.seat_picture): rivals and Barnaby have their own; you are the first player character
+  const c = CHARS || {};
+  let f = ((c.rivals || {})[name] || (c.npcs || {})[name] || {}).file;
+  if (!f && (name === "You" || name === (lastTable && lastTable.me))) f = ((c.players || [])[0] || {}).file;
+  if (!f && lastTable) {
+    const humans = (lastTable.seats || []).filter((s) => s.human).map((s) => s.name);
+    const i = humans.indexOf(name);
+    if (i > 0) f = ((c.players || [])[i % Math.max(1, (c.players || []).length)] || {}).file;
+  }
+  const st = stem(f);
+  return st && ART.standees[st] ? ART.standees[st] : null;
+}
 async function loadJSON(f) { const r = await fetch("game/" + f + "?v=" + BUILD); return r.ok ? r.json() : null; }
 
 // ------------------------------------------------------------------ three.js scene
@@ -205,7 +267,27 @@ function label(text, colour) {
   sp.scale.set(w / 64 * 0.42, 0.42, 1); sp.renderOrder = 10;
   return sp;
 }
-function makePiece(name, colour, hat) {
+const texLoader = new THREE.TextureLoader();
+function addStandee(g, art, height) {
+  // a cut-out picture on a clear acrylic foot, turned to face the camera every frame (like the PC's standees)
+  texLoader.load(`art/web/standees/${art.id}.webp?v=${BUILD}`, (tex) => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    const h = height, w = h * art.w / art.h;
+    const geo = new THREE.PlaneGeometry(w, h); geo.translate(0, h / 2, 0);
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide });
+    const plane = new THREE.Mesh(geo, mat);
+    plane.castShadow = true;
+    plane.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.35 });
+    plane.position.y = 0.02;
+    for (const ch of g.children) if (ch.isMesh) ch.visible = false;       // the pawn steps aside
+    g.add(plane);
+    g.userData.standee = plane;
+    g.userData.labelY = h + 0.22;
+    if (g.userData.label) g.userData.label.position.y = g.userData.labelY + (g.userData.lift || 0);
+  }, undefined, () => { /* missing picture: keep the pawn */ });
+}
+function makePiece(name, colour, hat, art, height) {
   const g = new THREE.Group();
   const m = new THREE.MeshStandardMaterial({ color: col3(colour), roughness: 0.35, metalness: 0.05 });
   const base = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 0.1, 28), m); base.position.y = 0.05;
@@ -222,8 +304,8 @@ function makePiece(name, colour, hat) {
   }
   g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
   g.scale.setScalar(1.55);
-  const lb = label(name, colour); lb.position.y = hat ? 1.45 : 1.25; g.add(lb);
-  g.userData.label = lb;
+  if (name) { const lb = label(name, colour); lb.position.y = hat ? 1.45 : 1.25; g.userData.labelY = lb.position.y; g.add(lb); g.userData.label = lb; }
+  if (art) addStandee(g, art, (height || 1.9) / 1.55);
   return g;
 }
 const youRing = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85, side: THREE.DoubleSide }));
@@ -236,7 +318,8 @@ function slot(idx, k, n) {
   const sq = SQ[idx]; if (!sq) return new THREE.Vector3();
   if (n <= 1) return sq.pos.clone();
   const a = (k / n) * Math.PI * 2 + 0.6;
-  return sq.pos.clone().add(new THREE.Vector3(Math.cos(a) * 0.45, 0, Math.sin(a) * 0.45));
+  const r = Object.keys(ART.standees).length ? 0.8 : 0.45;     // standees are wider than pawns: give them room
+  return sq.pos.clone().add(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r));
 }
 
 let ORDER = [];
@@ -253,16 +336,27 @@ function placePieces(table) {
   const who = [];
   (table.seats || []).forEach((s, i) => who.push({ name: s.name, short: s.short_name || s.name, pos: s.pos, colour: seatColour(s.name, i), me: s.name === table.me || s.human }));
   if (table.barnaby) who.push({ name: table.barnaby.name, short: table.barnaby.name, pos: table.barnaby.pos, colour: [120, 70, 150], hat: true });
+  for (const tv of table.travellers || []) {
+    const st = stem(tv.art);
+    who.push({ name: "tv:" + tv.id, short: tv.name, pos: tv.pos, colour: [140, 130, 120], traveller: true, art: ART.standees[st] || null });
+  }
   const at = {};
   who.forEach((w) => { (at[w.pos] = at[w.pos] || []).push(w.name); });
   for (const w of who) {
     let pc = pieces[w.name];
     if (!pc) {
-      pc = pieces[w.name] = { group: makePiece(w.short === "You" ? "You" : w.short.split(" ")[0], w.colour, w.hat), sq: w.pos, queue: [], t: 0 };
+      const art = w.traveller ? w.art : standeeFor(w.name);
+      const nm = w.traveller ? "" : (w.short === "You" ? "You" : w.short.split(" ")[0]);
+      pc = pieces[w.name] = { group: makePiece(nm, w.colour, w.hat, art, w.traveller ? 2.2 : 2.8), sq: w.pos, queue: [], t: 0, traveller: !!w.traveller };
+      if (w.traveller && !art) pc.group.scale.setScalar(1.1);
       pc.group.position.copy(slot(w.pos, at[w.pos].indexOf(w.name), at[w.pos].length));
       scene.add(pc.group);
     }
     const target = slot(w.pos, at[w.pos].indexOf(w.name), at[w.pos].length);
+    // GEM-372: names on a shared square step up so they don't sit on top of each other (travellers carry no name)
+    const named = at[w.pos].filter((n) => !n.startsWith("tv:"));
+    const ud = pc.group.userData; ud.lift = named.length > 1 ? Math.max(0, named.indexOf(w.name)) * 0.32 : 0;
+    if (ud.label) ud.label.position.y = (ud.labelY || ud.label.position.y) + ud.lift;
     if (pc.sq !== w.pos) {
       const path = pathBetween(pc.sq, w.pos).map((q) => (q === w.pos ? target : SQ[q] ? SQ[q].pos.clone() : target));
       pc.queue.push(...path); pc.sq = w.pos;
@@ -304,6 +398,7 @@ canvas.addEventListener("pointermove", (ev) => {
   if (lastTable) {
     for (const s of lastTable.seats || []) if (s.pos === idx) here.push(s.short_name || s.name);
     if (lastTable.barnaby && lastTable.barnaby.pos === idx) here.push(lastTable.barnaby.name);
+    for (const tv of lastTable.travellers || []) if (tv.pos === idx) here.push(tv.name);
   }
   tip.innerHTML = `<b>${esc(sp ? sp.name : sq.name)}</b> <small>#${idx} · ${esc(sq.district)}${sp && sp.type ? " · " + esc(sp.type) : ""}</small>` +
     (here.length ? `<br><small>Here: ${esc(here.join(", "))}</small>` : "");
@@ -338,6 +433,10 @@ let ringT = 0, frameT = 0;
 function frame() {
   const dt = Math.min(0.05, clock.getDelta());
   stepPieces(dt);
+  for (const pc of Object.values(pieces)) {
+    const sp = pc.group.userData.standee;
+    if (sp) sp.rotation.y = Math.atan2(camera.position.x - pc.group.position.x, camera.position.z - pc.group.position.z) - pc.group.rotation.y;
+  }
   ringT += dt;
   const me = Object.values(pieces).find((p) => p.me);
   if (me) {
@@ -388,6 +487,7 @@ async function advance() {
 
 function answer(a, shown) {
   if (busy || !season) return;
+  hidePreview(); selKey = null;
   season.answers.push(String(a));
   season.lastAnswerLabel = shown != null ? shown : (a === "" ? "(Enter)" : a);
   advance();
@@ -466,12 +566,68 @@ function optButton(label, sub, key, shown, disabled, primary) {
   b.onclick = () => answer(key, shown ?? label);
   return b;
 }
+const CARD_MENUS = new Set(["shop_visit", "news_counter_shop", "property_visit", "property_lot", "property_list", "deck_pack",
+  "role_draft", "desk_gear", "desk_insurance", "desk_stocks", "desk_shop", "desk_home", "desk_nightmarket", "nm_barnaby",
+  "nm_repair", "nm_swap", "shop_haggle_pick", "deck_barnaby_card", "lottery_tickets", "deck_retire", "deck_retire_plain",
+  "role_retire", "shop_warranty"]);
+const isNight = (m) => !!m && (/^nm_|nightmarket/.test(m.id || "") || /night market|lantern alley/i.test((m.title || "") + " " + (m.subtitle || "")));
+const KIND_ICON = { buy: "🛍️", bargain: "🏷️", upgrade: "⬆️", sell: "💵", cancel: "✖️", role: "🧰", policy: "🛡️", ticker: "📈", lot: "🏠", deed: "🏠" };
+function tileHead(o, title) {
+  const shop = /shops?$/i.test(title || "") ? storeArt(String(o.label || "").split(" · ")[0]) : null;
+  if (shop) return `<div class="pic store"><img loading="lazy" src="${shop}" alt=""></div>`;
+  const a = itemArt(o);
+  if (a) return `<div class="pic ${a.kind}"><img loading="lazy" src="${a.url}" alt=""></div>`;
+  const k = o.policy ? "policy" : o.ticker ? "ticker" : (o.category || "");
+  const icon = KIND_ICON[k] || (/property|lot/i.test(title || "") ? "🏠" : /counter|herald/i.test(title || "") ? "☂️" : /night/i.test(title || "") ? "🏮" : /pack/i.test(title || "") ? "🎴" : "🃏");
+  return `<div class="pic plain"><span>${icon}</span></div>`;
+}
+function renderCardMenu(box, m, prompt) {
+  const front = m.id === "shop_visit" ? storeArt(m.shop || m.title) : null;
+  box.insertAdjacentHTML("beforeend", `<div class="mhead">${front ? `<img class="front" src="${front}" alt="">` : ""}<div><div class="title">${esc(m.title || "")}</div>${m.subtitle ? `<div class="sub">${esc(m.subtitle)}</div>` : ""}</div></div>`);
+  const grid = document.createElement("div"); grid.className = "tiles"; box.appendChild(grid);
+  const row = document.createElement("div"); row.className = "opts"; box.appendChild(row);
+  const opts = (m.options || []).filter((o) => o.key != null);
+  // a bargain is the same item at the lower price: one tile with two buttons
+  // ...and a share's Sell sits beside its Buy (one tile per ticker)
+  const ik = (o) => o.item_id || o.ticker || null;
+  const bargainOf = {};
+  for (const o of opts) if ((o.category === "bargain" || o.category === "sell") && ik(o)) bargainOf[ik(o)] = o;
+  let tiles = 0;
+  for (const o of opts) {
+    const plain = o.key === "" || o.category === "leave" || o.category === "action" || /^(pass|never mind|leave shop|walk on|stay lean)/i.test(o.label || "");
+    if (plain) { row.appendChild(optButton(o.label || "Continue", o.key === "" ? "" : (o.effect || ""), o.key, o.label || "Continue", o.disabled, false)); continue; }
+    if ((o.category === "bargain" || o.category === "sell") && ik(o) && opts.some((x) => ik(x) === ik(o) && x.category === "buy")) continue;
+    const t = document.createElement("div");
+    t.className = "tile" + (o.disabled ? " off" : "");
+    const name = String(o.label || "").replace(/^(Buy|Bargain|Sell|Cancel)\s+/, "").replace(/\s*\((common|uncommon|rare|legendary)\)$/i, "");
+    const rarity = (/\((common|uncommon|rare|legendary)\)$/i.exec(o.label || "") || [])[1];
+    const get = o.effect || "";
+    const detail = o.detail || "";
+    t.innerHTML = tileHead(o, m.title) + `<div class="tn">${esc(name)}${rarity ? ` <em>${esc(rarity)}</em>` : ""}</div>
+      ${o.cost ? `<div class="pay"><b>You pay</b> ${esc(o.cost)}</div>` : ""}
+      ${get ? `<div class="get"><b>You get</b> ${esc(get).replace(/\n/g, "<br>")}</div>` : ""}
+      ${detail ? `<div class="dt">${esc(detail)}</div>` : ""}
+      ${o.disabled && o.disabled_reason ? `<div class="why">${esc(o.disabled_reason)}</div>` : ""}`;
+    const btns = document.createElement("div"); btns.className = "tb";
+    const verb = o.category === "buy" ? "Buy" : o.category === "sell" ? "Sell" : o.category === "cancel" ? "Cancel" : o.category === "upgrade" ? "Upgrade" : (m.id === "deck_pack" || m.id === "role_draft") ? "Keep" : "Choose";
+    btns.appendChild(optButton(`${verb}${o.cost && o.category === "buy" ? " " + o.cost : ""}`, "", o.key, o.label, o.disabled, !tiles));
+    const bg = ik(o) && o.category === "buy" ? bargainOf[ik(o)] : null;
+    if (bg) { const b = optButton(`${bg.category === "sell" ? "Sell" : "Bargain"} ${bg.category === "sell" ? "" : (bg.cost || "")}`, bg.effect || "", bg.key, bg.label, bg.disabled, false); b.title = bg.disabled_reason || bg.effect || ""; btns.appendChild(b); }
+    t.appendChild(btns);
+    grid.appendChild(t); tiles++;
+  }
+  if (!row.children.length) row.remove();
+}
+
 function renderAsk(waiting) {
   const box = $("ask");
   if (!snap) { box.classList.add("hidden"); return; }
   box.classList.remove("hidden");
   box.innerHTML = "";
   const m = snap.menu, prompt = (snap.prompt || "").trim();
+  box.classList.toggle("night", isNight(m));
+  if (isNight(m) && ART.loading.some((x) => x.includes("night"))) box.style.setProperty("--nightbg", `url("art/web/loading/${ART.loading.find((x) => x.includes("night"))}.webp?v=${BUILD}")`);
+  hidePreview();
   if (snap.done) {
     box.innerHTML = `<div class="title">The season is over.</div><div class="sub">The story panel has how it ended. Your last season stays saved in this browser.</div>`;
     const row = document.createElement("div"); row.className = "opts";
@@ -479,6 +635,21 @@ function renderAsk(waiting) {
     box.appendChild(row); return;
   }
   if (m && m.id === "human_pick") { renderHand(box, m, prompt); return; }
+  if (m && m.id === "traveller_meet") {
+    // GEM-372: a traveller stops you on the road: their standee beside what they say, the choices under it
+    const st = stem(m.art);
+    const pic = ART.standees[st] ? `<img class="meetpic" src="art/web/standees/${st}.webp?v=${BUILD}" alt="">` : "";
+    box.insertAdjacentHTML("beforeend", `<div class="meet">${pic}<div><div class="title">${esc(m.title || "On the road")}</div>${m.subtitle ? `<div class="sub">${esc(m.subtitle)}</div>` : ""}</div></div>`);
+    const row = document.createElement("div"); row.className = "opts"; box.appendChild(row);
+    (m.options || []).filter((o) => o.key != null).forEach((o, i) =>
+      row.appendChild(optButton(o.button_label || o.label || "Carry on", o.effect || "", o.key, o.label || "Carry on", o.disabled || waiting, i === 0)));
+    return;
+  }
+  if (m && Array.isArray(m.options) && m.input_mode !== "text" && (CARD_MENUS.has(m.id) || m.options.some((o) => itemArt(o)))) {
+    renderCardMenu(box, m, prompt);
+    if (waiting) for (const b of box.querySelectorAll("button,input")) b.disabled = true;
+    return;
+  }
   if (m && (m.title || m.subtitle)) {
     box.insertAdjacentHTML("beforeend", `<div class="title">${esc(m.title || "")}</div>${m.subtitle ? `<div class="sub">${esc(m.subtitle)}</div>` : ""}`);
   }
@@ -530,27 +701,60 @@ function renderAsk(waiting) {
   if (waiting) for (const b of box.querySelectorAll("button,input")) b.disabled = true;
 }
 
+let selKey = null;
+function hidePreview() { const p = $("preview"); if (p) p.classList.add("hidden"); }
+function showPreview(hc, o, url) {
+  const p = $("preview");
+  if (url && ART.pack) url = url.replace("/cards/", "/cards_big/");   // GEM-378: the preview shows the big face
+  p.innerHTML = `<div class="pv">${url ? `<img src="${url}" alt="">` : `<div class="noart">${esc(hc.name || o.label)}</div>`}
+    <div class="pt"><div class="tn">${esc(hc.name || o.label)}</div>
+    <div class="pay"><b>Costs</b> ${esc(o.cost || hc.cost || "0h")}${o.overtime ? " · overtime" : ""}</div>
+    <div class="get"><b>Does</b> ${esc(o.effect_line || o.effect || "")}</div>
+    ${o.flavor ? `<div class="fl">${esc(o.flavor)}</div>` : ""}</div></div>`;
+  const row = document.createElement("div"); row.className = "opts";
+  row.appendChild(optButton(`Play ${hc.name || o.label}`, "", o.key, "Played " + (hc.name || o.label), false, true));
+  const no = Object.assign(document.createElement("button"), { textContent: "Not this one" });
+  no.onclick = () => { selKey = null; hidePreview(); for (const c of document.querySelectorAll("#hand .card.sel")) c.classList.remove("sel"); };
+  row.appendChild(no); p.appendChild(row);
+  p.classList.remove("hidden");
+}
 function renderHand(box, m, prompt) {
+  selKey = null;
   box.insertAdjacentHTML("beforeend", `<div class="title">${esc(m.title || "Your Week")} <small style="font-weight:normal;color:#6b6259">${esc(m.subtitle || "")}</small></div>`);
   const hand = document.createElement("div"); hand.id = "hand"; box.appendChild(hand);
   const byIdx = {};
   for (const o of m.options || []) if (o.hand_idx >= 0 && !(o.hand_idx in byIdx)) byIdx[o.hand_idx] = o;
   const cards = [];
   for (const hc of m.hand_cards || []) cards.push({ hc, o: hc.playable ? (byIdx[hc.idx] || (m.options || []).find((x) => x.key === hc.key)) : null });
-  for (const o of m.options || []) if (o.hand_idx < 0 && o.key && o.key !== "e") cards.push({ hc: { name: o.label, type: o.act || "" }, o });
+  for (const o of m.options || []) if (o.hand_idx < 0 && o.key && o.key !== "e") cards.push({ hc: { name: o.label, type: o.act || "", card_id: o.card_id }, o });
   const tableMe = lastTable && (lastTable.seats || []).find((s) => s.name === lastTable.me);
   const dist = tableMe && SQ[tableMe.pos] ? SQ[tableMe.pos].district : "Southside";
   for (const { hc, o } of cards) {
     const c = document.createElement("div");
     const off = !o || o.disabled || busy;
-    c.className = "card" + (off ? " off" : "") + (o && o.overtime ? " ot" : "");
-    const stripe = hc.type === "clutter" ? "#9ca3af" : hc.type === "rival" ? "#f43f5e" : hc.type === "move" ? "#38bdf8" : rgb(DCOL[dist] || DCOL.Southside);
-    c.innerHTML = `<div class="stripe" style="background:${stripe}"></div><div class="cn">${esc(hc.name || (o && o.label) || "?")}</div>
-      <div class="cost">${esc((o && o.cost) || hc.cost || "")}${o && o.overtime ? " · overtime" : ""}</div>
-      <div class="eff">${esc((o && (o.effect || o.effect_line)) || hc.effect || hc.effect_line || "")}</div>
-      ${!o && hc.disabled_reason ? `<div class="why">${esc(hc.disabled_reason)}</div>` : ""}
-      <div class="fl">${esc((o && o.flavor) || hc.flavor || "")}</div>`;
-    if (!off) c.onclick = () => answer(o.key, "Played " + (hc.name || o.label));
+    const face = cardFace(hc.card_id || (o && o.card_id));
+    const url = face && face.url;
+    c.className = "card" + (url ? " face" : "") + (off ? " off" : "") + (o && o.overtime ? " ot" : "");
+    const cost = esc((o && o.cost) || hc.cost || "");
+    const eff = esc((o && (o.effect || o.effect_line)) || hc.effect || hc.effect_line || "");
+    const why = !o && hc.disabled_reason ? `<div class="why">${esc(hc.disabled_reason)}</div>` : (o && o.disabled && o.disabled_reason ? `<div class="why">${esc(o.disabled_reason)}</div>` : "");
+    if (url) {
+      c.innerHTML = `<div class="art"><img loading="lazy" src="${url}" alt="${esc(hc.name || "")}">${face.untitled || (hc.name && !ART.cards.has(hc.card_id || "") ) ? `<span class="ribbon">${esc(hc.name || "")}</span>` : ""}${cost ? `<span class="badge">${cost}</span>` : ""}${o && o.overtime ? `<span class="badge ot">OT</span>` : ""}</div>
+        <div class="eff">${eff}</div>${why}`;
+    } else {
+      const stripe = hc.type === "clutter" ? "#9ca3af" : hc.type === "rival" ? "#f43f5e" : hc.type === "move" ? "#38bdf8" : rgb(DCOL[dist] || DCOL.Southside);
+      c.innerHTML = `<div class="stripe" style="background:${stripe}"></div><div class="cn">${esc(hc.name || (o && o.label) || "?")}</div>
+        <div class="cost">${cost}${o && o.overtime ? " · overtime" : ""}</div><div class="eff">${eff}</div>${why}
+        <div class="fl">${esc((o && o.flavor) || hc.flavor || "")}</div>`;
+    }
+    c.title = (hc.name || (o && o.label) || "") + (o && o.flavor ? " — " + o.flavor : "");
+    if (!off) c.onclick = () => {
+      if (selKey === o.key) { answer(o.key, "Played " + (hc.name || o.label)); return; }   // a second click plays it
+      selKey = o.key;
+      for (const x of hand.querySelectorAll(".card.sel")) x.classList.remove("sel");
+      c.classList.add("sel");
+      showPreview(hc, o, url);
+    };
     hand.appendChild(c);
   }
   const desk = document.createElement("div"); desk.className = "desk"; box.appendChild(desk);
@@ -564,7 +768,7 @@ function renderHand(box, m, prompt) {
     const b = optButton("Property", "", "p", "Property", busy, false); b.className = "small"; b.title = m.property.note || ""; desk.appendChild(b);
   }
   desk.appendChild(Object.assign(document.createElement("span"), { className: "sp" }));
-  const end = optButton("End the week", "", "e", "End the week", busy, true); desk.appendChild(end);
+  const end = optButton("End the week", "", "e", "End the week", busy, false); desk.appendChild(end);
 }
 
 function showError(text) {
@@ -581,7 +785,8 @@ function back() {
 // keyboard: numbers and letters answer, Enter continues
 addEventListener("keydown", (e) => {
   if (!snap || busy || !season || e.target.tagName === "INPUT") return;
-  if (e.key === "Enter") { const p = document.querySelector("#ask button.primary:not(:disabled)"); if (p) { e.preventDefault(); p.click(); } return; }
+  if (e.key === "Escape") { hidePreview(); selKey = null; return; }
+  if (e.key === "Enter") { const p = document.querySelector("#preview:not(.hidden) button.primary:not(:disabled)") || document.querySelector("#ask button.primary:not(:disabled)"); if (p) { e.preventDefault(); p.click(); } return; }
   if (/^[0-9a-z]$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const keys = new Set();
     if (snap.menu && snap.menu.options) for (const o of snap.menu.options) if (o.key && !o.disabled) keys.add(o.key);
@@ -594,8 +799,15 @@ addEventListener("keydown", (e) => {
 // ------------------------------------------------------------------ title screen
 let chosenMode = null;
 const chosenXp = new Set();
+function coverScene(prefer) {
+  if (!ART.loading.length) return;
+  const pick = (prefer && ART.loading.find((x) => x.includes(prefer))) || ART.loading[Math.floor(Math.random() * ART.loading.length)];
+  $("cover").style.backgroundImage = `linear-gradient(rgba(246,236,217,.12), rgba(246,236,217,.12)), url("art/web/loading/${pick}.webp?v=${BUILD}")`;
+  $("cover").classList.add("scene");
+}
 function showTitle() {
   $("cover").classList.remove("hidden");
+  coverScene();
   $("loading").classList.add("hidden");
   $("titleMenu").classList.remove("hidden");
   for (const id of ["top", "roster", "story", "ask", "tools"]) $(id).classList.add("hidden");
@@ -655,7 +867,9 @@ canvas.addEventListener("pointerdown", () => { if (season) introSpin = false; })
 // ------------------------------------------------------------------ boot
 (async () => {
   try {
-    [TOKENS, LOTS, MODES, XPS] = await Promise.all(["grindline_style_tokens.json", "grindline_lots.json", "grindline_modes.json", "grindline_expansions.json"].map(loadJSON));
+    await loadArt();
+    coverScene("morning");
+    [TOKENS, LOTS, MODES, XPS, CHARS] = await Promise.all(["grindline_style_tokens.json", "grindline_lots.json", "grindline_modes.json", "grindline_expansions.json", "grindline_characters.json"].map(loadJSON));
     try { $("ver").textContent = (await (await fetch("VERSION.txt?v=" + BUILD)).text()).trim(); } catch (e) {}
     if (NO3D) {
       $("cover").querySelector(".tag").insertAdjacentHTML("afterend", `<p><small><b>Your browser has 3D graphics (WebGL) turned off, so the season plays without the board.</b> Turning on hardware acceleration in the browser's settings brings the board back.</small></p>`);

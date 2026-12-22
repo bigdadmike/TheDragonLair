@@ -97,18 +97,69 @@ button.small { padding:3px 10px; font-size:13px; }
 #tools { position:fixed; left:10px; bottom:10px; width:250px; padding:8px; display:flex; flex-wrap:wrap; gap:6px; z-index:4; }
 #busy { position:fixed; left:50%; top:62px; transform:translateX(-50%); padding:4px 14px; z-index:7; display:none; font-size:13px; }
 #tip { position:fixed; pointer-events:none; padding:5px 9px; font-size:13px; z-index:9; display:none; }
+/* GEM-372: real card faces */
+.card.face { width:138px; min-height:0; padding:0; gap:0; overflow:hidden; background:#fffaf0; }
+.card.face .art { position:relative; width:100%; aspect-ratio:3/4; background:#efe6d6; }
+.card.face .art img { width:100%; height:100%; object-fit:cover; display:block; }
+.card.face .badge { position:absolute; right:6px; bottom:6px; background:rgba(28,25,23,.82); color:#fff; font-weight:bold;
+  font-size:12px; padding:2px 7px; border-radius:999px; }
+.card.face .badge.ot { right:auto; left:6px; background:#f59e0b; }
+.card.face .ribbon { position:absolute; left:6px; right:6px; top:6px; background:rgba(255,250,240,.92); color:#3b2a1a; font-weight:bold; font-size:12px; text-align:center; border-radius:6px; padding:2px 4px; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+.meet { display:flex; gap:14px; align-items:flex-end; } .meet .meetpic { height:150px; width:auto; flex:none; filter:drop-shadow(0 3px 4px rgba(0,0,0,.25)); }
+.mhead { display:flex; gap:12px; align-items:center; } .mhead .front { height:72px; width:auto; flex:none; }
+.tile .pic.store { background:#fdf6ea; } .tile .pic.store img { object-fit:contain; }
+@media (max-width:820px) { .meet .meetpic { height:96px; } }
+.card.face .eff { font-size:11.5px; padding:5px 7px 7px; line-height:1.25; }
+.card.face .why { font-size:11px; padding:0 7px 6px; }
+.card.face:hover:not(.off) { transform:translateY(-14px) scale(1.18); z-index:3; box-shadow:0 10px 26px rgba(40,28,16,.35); }
+.card.sel { border-color:var(--brass); box-shadow:0 0 0 3px var(--brass-hi), 0 3px 0 #d9c9ad; transform:translateY(-10px); }
+#hand { padding-top:18px; }
+#preview { position:fixed; left:50%; bottom:calc(min(48vh, 420px) + 18px); transform:translateX(-50%); z-index:8; padding:12px;
+  width:min(560px, 94vw); }
+#preview .pv { display:flex; gap:12px; }
+#preview .pv img, #preview .noart { width:180px; aspect-ratio:3/4; border-radius:10px; object-fit:cover; flex:none; background:#efe6d6;
+  display:flex; align-items:center; justify-content:center; font-weight:bold; text-align:center; padding:6px; }
+#preview .tn { font-weight:bold; font-size:18px; margin-bottom:6px; }
+#preview .pay, #preview .get { margin:4px 0; }
+#preview .fl { color:var(--muted); font-style:italic; font-size:13px; margin-top:8px; }
+#preview .opts { display:flex; gap:8px; margin-top:10px; justify-content:flex-end; }
+/* shops, packs and property as cards */
+.tiles { display:flex; gap:10px; overflow-x:auto; padding:4px 2px 8px; }
+.tile { flex:none; width:178px; background:#fff; border:2px solid #d9c9ad; border-radius:12px; box-shadow:0 3px 0 #d9c9ad;
+  display:flex; flex-direction:column; overflow:hidden; }
+.tile.off { opacity:.55; }
+.tile .pic { height:120px; background:#f3ead9; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.tile .pic img { width:100%; height:100%; object-fit:cover; }
+.tile .pic.standee img, .tile .pic.square img { object-fit:contain; padding:4px; }
+.tile .pic.plain span { font-size:44px; }
+.tile .tn { font-weight:bold; padding:6px 8px 2px; font-size:14px; }
+.tile .tn em { font-weight:normal; color:var(--muted); font-size:11px; }
+.tile .pay, .tile .get, .tile .dt, .tile .why { padding:1px 8px; font-size:12px; }
+.tile .pay b, .tile .get b, #preview b { color:#9a3412; font-size:11px; text-transform:uppercase; letter-spacing:.5px; margin-right:3px; }
+.tile .dt { color:var(--muted); font-style:italic; }
+.tile .why { color:#b91c1c; }
+.tile .tb { margin-top:auto; padding:8px; display:flex; flex-wrap:wrap; gap:6px; }
+.tile .tb button { padding:4px 10px; font-size:13px; }
+/* loading scenes and the Night Market */
+#cover.scene { background-size:cover; background-position:center; }
+#ask.night { background:linear-gradient(rgba(24,16,40,.80), rgba(24,16,40,.86)), var(--nightbg, none) center/cover; color:#fdf4e3; border-color:#6d4c9f; }
+#ask.night .sub, #ask.night .tile .dt { color:#d8c9f0; }
+#ask.night .tile { color:var(--ink); }
 .hidden { display:none !important; }
 @media (max-width: 1100px) {
   #story { width:300px; }
   #ask { right:320px; }
 }
 @media (max-width: 820px) {
+  .card.face { width:112px; } .tile { width:150px; } .tile .pic { height:96px; }
+  #preview { bottom:auto; top:70px; } #preview .pv img, #preview .noart { width:120px; }
   #roster { width:180px; } #roster .meters { display:none; }
   #story { top:auto; bottom:52%; left:200px; width:auto; height:28%; }
   #ask { left:10px; right:10px; max-height:46vh; }
   #tools { display:none; }
 }
 </style>
+<link rel="stylesheet" href="skin.css">
 </head>
 <body>
 <canvas id="scene"></canvas>
@@ -122,6 +173,7 @@ button.small { padding:3px 10px; font-size:13px; }
   <button class="small" id="btnFollow" title="Keep the camera on your piece">&#128205; Follow me</button>
   <button class="small" id="btnMenu" title="Title screen (the season is saved)">&#9776; Title</button>
 </div>
+<div id="preview" class="panel hidden"></div>
 <div id="busy" class="panel">Crosstown is thinking&hellip;</div>
 <div id="tip" class="panel"></div>
 <div id="cover"><div class="box panel">
