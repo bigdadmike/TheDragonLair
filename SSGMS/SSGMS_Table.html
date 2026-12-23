@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SSGMS Table</title><!-- v0.6 -->
+<title>Table | SSGMS</title><!-- v0.6 -->
 <style>
 :root{--bg:#f3e9d2;--card:#fffaf0;--ink:#2a1d12;--mut:#6d5a45;--line:#cdb48a;--acc:#8a1c12;--ok:#2f6a4f;--dk:#2a1d12;--dki:#f3e9d2;--bad:#a3271b}
 body.dark{--bg:#16120e;--card:#211b15;--ink:#eee3cc;--mut:#b7a68c;--line:#4a3c2b;--acc:#e0a13a;--ok:#5fae87;--dk:#0e0b08;--bad:#e2685b}
@@ -38,7 +38,7 @@ details{border-top:1px dotted var(--line);padding:7px 0}details:first-of-type{bo
 .hide{display:none!important}
 body.screen main{max-width:1500px}body.screen .clock .n{font-size:140px}body.screen .pc .nm,body.screen .pc .hp{font-size:26px}body.screen .feed div{font-size:22px}
 </style></head><body>
-<header><h1>SSGMS Table</h1><span id="st">not connected</span><span class="sp"></span>
+<header><h1>Table</h1><span id="st">not connected</span><span class="sp"></span>
 <button data-role="dm">DM</button><button data-role="player">Player</button><button data-role="screen">Table screen</button>
 <button id="thm">Dark / Light</button><a href="SSGMS_Start.html">Start Hub</a></header>
 <main id="main"></main>
@@ -46,7 +46,7 @@ body.screen main{max-width:1500px}body.screen .clock .n{font-size:140px}body.scr
 "use strict";
 /* ---------- SSGMSLink: one small put / get layer. Server when the page came over http; a picked folder otherwise. One file per writer. */
 var SSGMSLink=(function(){
- var http=/^http/.test(location.protocol),dir=null,L=localStorage;
+ var http=location.protocol==='http:',dir=null,L=localStorage;
  function code(){try{return L.getItem('ssgms_table_code')||''}catch(e){return ''}}
  function mode(){return http?'server':dir?'folder':'none'}
  async function put(name,obj){var body=JSON.stringify(obj);
@@ -170,7 +170,7 @@ function vNight(){var has=T.table&&T.table.lines&&T.table.lines.length;return'<d
 function vConnect(){var m=SSGMSLink.mode(),h='<div class="card"><h2>The table</h2>';
  if(m==='server')h+='<p>Connected to the table server at <b>'+esc(location.host)+'</b>. Everybody opens <b>'+esc(location.origin+'/SSGMS_Table.html')+'</b> on the same Wi-Fi.</p>';
  else if(m==='folder')h+='<p>Connected to a shared folder. It moves as fast as the folder syncs.</p>';
- else h+='<p>This page was opened as a file, so it is not connected to anyone. Two ways to share a table:</p><p><b>1. The DM\'s computer.</b> Double-click <b>Start-Table.cmd</b> in the SSGMS folder and open the address it prints. Works on phones.</p><p><b>2. A shared, synced folder</b> (Chrome or Edge on a computer). Everyone picks the same <b>table</b> folder: <button data-a="folder">Connect to the table folder</button></p>';
+ else h+='<p>'+(location.protocol==='https:'?'This is the copy on the website, so it is not connected to anyone. To share a table, the DM needs <a href="https://github.com/bigdadmike/TheDragonLair/tree/main/SSGMS" target="_blank" rel="noopener">the SSGMS folder</a> on a computer. Then there are two ways:':'This page was opened as a file, so it is not connected to anyone. Two ways to share a table:')+'</p><p><b>1. The DM\'s computer.</b> Double-click <b>Start-Table.cmd</b> in the SSGMS folder and open the address it prints. Works on phones.</p><p><b>2. A shared, synced folder</b> (Chrome or Edge on a computer). Everyone picks the same <b>table</b> folder: <button data-a="folder">Connect to the table folder</button></p>';
  if(role==='dm'&&m!=='none')h+='<div class="row"><button class="go" data-a="pub">Publish the party</button><span class="mut">Reads the Party Tracker in this browser and puts the heroes on the table for the players to pick.</span></div>';
  return h+'</div>'}
 function vPlayer(){var cs=(T.party&&T.party.chars)||[],c=myChar(),h='',cl=openCall(),hp=c&&helper();
@@ -214,4 +214,5 @@ document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id=
 try{if(localStorage.getItem('ssgms_dark')==='1')document.body.classList.add('dark')}catch(x){}
 if(!T.tonight){var kept=LS.get('ssgms_tonight',null);if(kept&&kept.title)T.tonight=kept}
 render();pull();setInterval(pull,SSGMSLink.http?2000:4000);
-</script></body></html>
+</script><script src="ssgms_suite.js"></script>
+</body></html>

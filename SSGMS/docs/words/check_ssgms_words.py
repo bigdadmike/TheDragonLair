@@ -1,4 +1,4 @@
-"""Checks ssgms-words_v1.json against the SSGMS tools as they stand (Shakespeare, SS-09). Exit 0 = green."""
+"""Checks ssgms-words_v1.json against the SSGMS tools as they stand. Exit 0 = green."""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')

@@ -1,4 +1,4 @@
-// SS-33 check (Shakespeare 2026-12-08): orders in the Campaign Tracker: a caravan order lands with the next caravan; an
+// Check 33: orders in the Campaign Tracker: a caravan order lands with the next caravan; an
 // asked-for scroll comes or the money comes back; Milange's rumour goes in the log; empty boxes say what they need.
 // Run beside copies of SSGMS_Map_Forge.html and SSGMS_Campaign_Tracker.html: node test_ss33_tracker_orders.js
 const { chromium } = require('playwright');

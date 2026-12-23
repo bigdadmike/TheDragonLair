@@ -1,187 +1,23 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
-<head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Starfall: a captain, a crew, an old ship and her paper (v0.2)</title>
-  <style>
-    html {
-      color: #1a1a1a;
-      background-color: #fdfdfd;
-    }
-    body {
-      margin: 0 auto;
-      max-width: 36em;
-      padding-left: 50px;
-      padding-right: 50px;
-      padding-top: 50px;
-      padding-bottom: 50px;
-      hyphens: auto;
-      overflow-wrap: break-word;
-      text-rendering: optimizeLegibility;
-      font-kerning: normal;
-    }
-    @media (max-width: 600px) {
-      body {
-        font-size: 0.9em;
-        padding: 12px;
-      }
-      h1 {
-        font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
-    p {
-      margin: 1em 0;
-    }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
-    }
-    img {
-      max-width: 100%;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      margin-top: 1.4em;
-    }
-    h5, h6 {
-      font-size: 1em;
-      font-style: italic;
-    }
-    h6 {
-      font-weight: normal;
-    }
-    ol, ul {
-      padding-left: 1.7em;
-      margin-top: 1em;
-    }
-    li > ol, li > ul {
-      margin-top: 0;
-    }
-    blockquote {
-      margin: 1em 0 1em 1.7em;
-      padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
-      color: #606060;
-    }
-    code {
-      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
-      font-size: 85%;
-      margin: 0;
-      hyphens: manual;
-    }
-    pre {
-      margin: 1em 0;
-      overflow: auto;
-    }
-    pre code {
-      padding: 0;
-      overflow: visible;
-      overflow-wrap: normal;
-    }
-    .sourceCode {
-     background-color: transparent;
-     overflow: visible;
-    }
-    hr {
-      background-color: #1a1a1a;
-      border: none;
-      height: 1px;
-      margin: 1em 0;
-    }
-    table {
-      margin: 1em 0;
-      border-collapse: collapse;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    table caption {
-      margin-bottom: 0.75em;
-    }
-    tbody {
-      margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
-    }
-    th {
-      border-top: 1px solid #1a1a1a;
-      padding: 0.25em 0.5em 0.25em 0.5em;
-    }
-    td {
-      padding: 0.125em 0.5em 0.25em 0.5em;
-    }
-    header {
-      margin-bottom: 4em;
-      text-align: center;
-    }
-    #TOC li {
-      list-style: none;
-    }
-    #TOC ul {
-      padding-left: 1.3em;
-    }
-    #TOC > ul {
-      padding-left: 0;
-    }
-    #TOC a:not(:hover) {
-      text-decoration: none;
-    }
-    code{white-space: pre-wrap;}
-    span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
-  <style type="text/css">:root{--bg:#f8f5ef;--fg:#1d1b18;--mut:#5f5a52;--acc:#2f6f8f;--rule:#d9d1c2;--code:#efe9de}
-  @media (prefers-color-scheme:dark){:root{--bg:#161412;--fg:#e9e5de;--mut:#aaa397;--acc:#7fb8d6;--rule:#33302b;--code:#211e1a}}
-  body{background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Iowan Old Style',serif;max-width:46rem;margin:0 auto;padding:2rem 16px}
-  h1{font-family:system-ui,sans-serif;color:var(--acc);border-bottom:2px solid var(--rule);padding-top:2rem;page-break-before:always}
-  h2,h3{font-family:system-ui,sans-serif}
-  table{border-collapse:collapse;width:100%;font:14px/1.4 system-ui,sans-serif;margin:1rem 0;display:block;overflow-x:auto}
-  th,td{border:1px solid var(--rule);padding:.35rem .5rem;vertical-align:top;text-align:left}
-  th{background:var(--code)}
-  blockquote{border-left:3px solid var(--acc);margin-left:0;padding-left:1rem;color:var(--mut)}
-  nav#TOC{font:14px system-ui,sans-serif;border:1px solid var(--rule);padding:1rem;margin-bottom:2rem}
-  @media print{body{max-width:none;font-size:11pt}}
-  </style>
-</head>
-<body>
-<header id="title-block-header">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starfall: a captain, a crew, an old ship and her paper (v0.2) | The Dragon Lair</title>
+<meta name="description" content="Starfall: a captain, a crew, an old ship and her paper (v0.2): free to read at The Dragon Lair.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Dragon Lair">
+<meta property="og:title" content="Starfall: a captain, a crew, an old ship and her paper (v0.2)">
+<meta property="og:description" content="Starfall: a captain, a crew, an old ship and her paper (v0.2): free to read at The Dragon Lair.">
+<meta property="og:url" content="https://bigdadmike.github.io/TheDragonLair/Starfall/book/Starfall-the-tabletop-book_v0.2.html">
+<meta property="og:image" content="https://bigdadmike.github.io/TheDragonLair/img/welcome/starfall.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../art/storefront/lair_crest.png">
+<link rel="stylesheet" href="../../lair-theme.css">
+<link rel="stylesheet" href="../../lair-pages.css">
+</head><body class="has-lair-bg lair-sub">
+<nav class="lair-bar" aria-label="The Dragon Lair"><a class="home" href="../../index.html"><img src="../../art/storefront/lair_crest.png" width="44" height="44" alt="">THE DRAGON LAIR</a><a href="../../index.html#read">&larr; Back to the bookshelf</a></nav>
+<article class="page reader book" style="--c:#46c2ef">
 <h1 class="title">Starfall: a captain, a crew, an old ship and her paper
 (v0.2)</h1>
-</header>
-<nav id="TOC" role="doc-toc">
+<details class="book-toc"><summary>Contents</summary><nav id="TOC" role="doc-toc" aria-label="Contents">
 <ul>
 <li><a href="#chapter-1.-welcome-and-making-a-captain"
 id="toc-chapter-1.-welcome-and-making-a-captain">Chapter 1. Welcome, and
@@ -286,7 +122,7 @@ id="toc-a.-three-ready-captains">A. Three ready captains</a></li>
 <li><a href="#c.-legal" id="toc-c.-legal">C. Legal</a></li>
 </ul></li>
 </ul>
-</nav>
+</nav></details>
 <h1 id="chapter-1.-welcome-and-making-a-captain">Chapter 1. Welcome, and
 making a captain</h1>
 <blockquote>
@@ -317,15 +153,15 @@ keep the higher or the lower. Every roll is said out loud with its
 parts: <em>“d20 13, +3 Broker, +1 SOC: 17 against DC 15. It goes your
 way.”</em></p>
 <h2 id="the-welcome-two-questions">The welcome: two questions</h2>
-<p><strong>How do you like to play?</strong> | Choice | The Marigold
-says | What changes | |—|—|—| | <strong>For the story</strong> | “The
-log will be gentle with the dice. You are here for the people and the
-Long and what is out past the Shoal. The paper will still be paid.” | +2
-on every check | | <strong>In the thick of it</strong> | “The log will
-keep the dice honest. Some days the Long is kind and some days it is
-not.” | as written | | <strong>A master</strong> | “The log will not be
-gentle. The dice are hard, the prices are sharp, and the Trust does not
-wait.” | foes a step tougher; the Trust gives no grace |</p>
+<p><strong>How do you like to play?</strong></p>
+<table>
+<thead><tr><th>Choice</th><th>The Marigold says</th><th>What changes</th></tr></thead>
+<tbody>
+<tr><td><strong>For the story</strong></td><td>“The log will be gentle with the dice. You are here for the people and the Long and what is out past the Shoal. The paper will still be paid.”</td><td>+2 on every check</td></tr>
+<tr><td><strong>In the thick of it</strong></td><td>“The log will keep the dice honest. Some days the Long is kind and some days it is not.”</td><td>as written</td></tr>
+<tr><td><strong>A master</strong></td><td>“The log will not be gentle. The dice are hard, the prices are sharp, and the Trust does not wait.”</td><td>foes a step tougher; the Trust gives no grace</td></tr>
+</tbody>
+</table>
 <p><strong>Who rolls the dice?</strong> <em>“Roll at your own table and
 tell the log what came up. The log will believe you.”</em> Every roll
 shows its odds first, either way.</p>
@@ -816,8 +652,8 @@ d20 + the ability’s modifier.</p>
 new system visited 50 (surveyed, 100). Each <strong>100 XP</strong> is a
 level; at levels 4, 8, 12, 16 and 19, +1 to an ability.</p>
 <blockquote>
-<p><strong>GM’s note (v1):</strong> what a level gives besides is not
-yet ruled (card SF-91). Until then, give a skill rank at each level,
+<p><strong>GM’s note (v1):</strong> what a level gives besides is a
+draft, and may change in the next edition. Until then, give a skill rank at each level,
 from the captain’s career list.</p>
 </blockquote>
 <h1 id="chapter-3.-the-paper-and-upkeep">Chapter 3. The paper, and
@@ -883,7 +719,7 @@ Trust offers you a bigger paper the same day.</li>
 </tr>
 <tr class="odd">
 <td>Repossession asks</td>
-<td>the lesser of 24,000 mk and what is left on the paper (SF-70)</td>
+<td>the lesser of 24,000 mk and what is left on the paper</td>
 </tr>
 </tbody>
 </table>
@@ -5256,5 +5092,10 @@ dealt fair.</td>
 places, ships and words) are original work of Simulacrum Studios.
 Classic starship games were a model for structure only; nothing in this
 book is taken from them.</p>
-</body>
-</html>
+</article>
+<footer class="banner-foot">
+  <div class="bf-links"><a href="../../index.html#legal">Legal and privacy</a> &middot; <a href="mailto:mtkinsac@gmail.com?subject=Dragon%20Lair%20feedback">Feedback: mtkinsac@gmail.com</a> &middot; <a href="https://www.youtube.com/@SimulacrumStudios-MTK" target="_blank" rel="noopener">YouTube</a> &middot; <a href="https://github.com/bigdadmike/TheDragonLair">GitHub</a></div>
+  <div class="bf-copy">&copy; 2026 Michael Knight / Simulacrum Studios &middot; Free for personal, non-commercial use &middot; Made by a person with a team of AIs (Claude, Gemini, NotebookLM)</div>
+</footer>
+<script src="../../lair-theme.js"></script>
+</body></html>

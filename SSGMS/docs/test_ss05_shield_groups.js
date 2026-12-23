@@ -1,4 +1,4 @@
-// SS-05 check (Shakespeare 2026-12-08): "one initiative" makes copies share one roll; off, each rolls its own.
+// Check 05: "one initiative" makes copies share one roll; off, each rolls its own.
 // Run beside a copy of SSGMS_DM_Shield.html named shield.html: node test_ss05_shield_groups.js
 const { chromium } = require('playwright');
 (async () => {

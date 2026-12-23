@@ -1,4 +1,4 @@
-// SS-08 check (Shakespeare 2026-12-08): the DM Shield's empty-box buttons now say what they need.
+// Check 08: the DM Shield's empty-box buttons now say what they need.
 // Run beside a copy of SSGMS_DM_Shield.html named shield.html: node test_ss08_shield_empty_boxes.js
 // Needs Node and Playwright with Chromium. Results 12-08 17:35: all four say their line; no page errors.
 const { chromium } = require('playwright');

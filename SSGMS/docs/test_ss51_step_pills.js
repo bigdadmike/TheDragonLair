@@ -1,4 +1,4 @@
-// SS-51 check (Shakespeare 2026-12-08): each Character Forge step pill takes you to its part of the sheet and marks itself active.
+// Check 51: each Character Forge step pill takes you to its part of the sheet and marks itself active.
 // Run beside a copy of SSGMS_Character_Forge.html named cf.html: node test_ss51_step_pills.js
 const { chromium } = require('playwright');
 (async () => {
