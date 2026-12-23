@@ -49,7 +49,7 @@ jobs:
             sed -i -E "s/(app_[a-z]+\.(apk|tar\.gz))\"/\1?v=$v\"/g" "$game/play/index.html"
             echo "$game: $(du -sh $game/play | cut -f1)"
           }
-          build Starfall "Starfall" starfall data
+          build Starfall "The Marigold Compact" starfall data
           build Ashfall "Ashfall" ashfall data
           build SplitHorizon "Split Horizon" splithorizon data
           build NinthLamp "The Ninth Lamp" ninthlamp view data portraits

@@ -3,6 +3,13 @@
   "items": [
     {
       "date": "2026-12-23",
+      "title": "Starfall is now The Marigold Compact",
+      "text": "A new name for our space trading game. Same game, same address, and your saves are where you left them.",
+      "link": "Starfall/play/",
+      "label": "Play it"
+    },
+    {
+      "date": "2026-12-23",
       "title": "Children of the Rift, Act 2",
       "text": "The skyrail goes south to New Jerusalem, and the whole game now plays in your browser.",
       "link": "Phoenix/play/",
