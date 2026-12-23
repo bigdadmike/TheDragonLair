@@ -332,7 +332,7 @@ class TheBoardsLine(unittest.TestCase):
                         if n not in seen and not (i and i['Type'] == 'Barrier'):
                             seen.add(n), todo.append(n)
                 text = netrun.long_odds(st, j['Run'])
-                free = goal in seen and netrun.paid_way_out(live, netrun.loadout(st))     # 0.1.12 r2: and she gets out with it (test_0112 plays it)
+                free = goal in seen and bool(netrun.paid_way_out(live, netrun.loadout(st)))     # 0.1.12 r2: and she gets out with it (test_0112 plays it)
                 self.assertEqual('Nothing in there has to be broken.' in text, free)
                 self.assertEqual('has to be broken: about' in text, not free)
                 self.assertEqual('There is Black ICE.' in text, any(n['Ice'] and n['Ice']['Type'] == 'Black' for n in live['Nodes']))

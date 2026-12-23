@@ -1,5 +1,9 @@
 **To install (once, and after each update):** double-click `Install-Game.cmd`. It checks for Python, adds pygame for you if it is missing, and puts Altered Horizon on your Desktop and in Start > Simulacrum Studios with its own icon. Your saves stay in this folder. (0.1.8.1)
 
+**New in 0.1.16:** if you roll your own dice, you roll your own six numbers too when you make a person.
+
+**New in 0.1.15:** the board says how long a run takes beside the odds, and the arrows and Enter choose in the city too.
+
 **New in 0.1.13:** in a run 1, 2 and 3 always mean the same thing, leaving with nothing done asks first, a breaker needs ICE you have read, and the first city
 shows you where the Gate is. The second copy (r2) says how rough a new district is before you walk in, and gives a new city's first words a page of their own.
 

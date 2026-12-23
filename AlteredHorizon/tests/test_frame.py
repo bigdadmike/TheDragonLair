@@ -8,7 +8,7 @@ class Frame(unittest.TestCase):
         self.assertEqual(career.STEPS[:3], ['welcome', 'style', 'dice'])
 
     def test_full_creation_and_first_check(self):
-        feed = iter(['1', '3', '2', 'Vex', '1', '1', '3', '14'])
+        feed = iter(['1', '3', '2', 'Vex', '1', '2 5 5 3', '14', '', '', '', '', '1', '3', '14'])
         said = []
         c, town = play.main(inp=lambda p='': next(feed), out=said.append, seed=7)
         self.assertEqual((c['Style'], c['Dice'], c['Root'], c['Edge']), ('master', 'mine', 'street', 'splicer'))

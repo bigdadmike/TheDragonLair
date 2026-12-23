@@ -63,6 +63,7 @@
   "barrier_no_breaker": " Something in there has to be broken, and you have nothing to break it with.",
   "no_barrier": " Nothing in there has to be broken.",
   "black_ice": " There is Black ICE. It hits you, not the deck.",
-  "order": "barrier line, then Black ICE, then the long odds sentence as it is"
+  "time": " This way takes about {ticks} ticks. You have {have}.",
+  "order": "barrier line, then Black ICE, then the time (Gandor, 17:59 Dec 22; a stand-in until Shakespeare's words come), then the long odds sentence as it is"
  }
 }

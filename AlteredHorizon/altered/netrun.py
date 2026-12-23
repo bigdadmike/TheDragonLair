@@ -189,7 +189,11 @@ def long_odds(st, o):
         said = say['barrier'].format(n=n, program=breaker['Name']) if breaker else say['barrier_no_breaker']
     if any(n['Ice'] and n['Ice']['Type'] == 'Black' for n in as_run(o)['Nodes']):
         said += say['black_ice']
-    return said + ('' if mine >= hardest or not mine else ' Your best breaker is strength %d and its ICE is strength %d: long odds.' % (mine, hardest))
+    ticks = plan_ticks(st, o)
+    if ticks:
+        said += say['time'].format(ticks=ticks, have=TRACE)
+    # nothing to break, nothing to say about breakers (Gandor, 18:41 Dec 22, for 0.1.16)
+    return said + ('' if mine >= hardest or not mine or not has_to_break(o, st) else ' Your best breaker is strength %d and its ICE is strength %d: long odds.' % (mine, hardest))
 
 
 def as_run(o):
@@ -199,11 +203,29 @@ def as_run(o):
     return live
 
 
+def plan_ticks(st, o):
+    """About how many ticks the job takes her, for the board (Gandor, 0.1.15): the way has_to_break() counts, and for each ICE on it as many
+    tries as her odds ask for. None when she has no way in and out at all, or nothing to break it with."""
+    ice, lot, ticks = _way(o, st)
+    breakers = [p for p in loadout(st) if p['Category'] == 'Breaker']
+    if not ticks or (lot and not breakers):
+        return None
+    for wall in lot:
+        best, n = _odds_on(st, wall, breakers)
+        ticks += (100.0 / max(5, n) - 1) * int(best['Ticks'])
+    return int(ticks + 0.5)
+
+
 def has_to_break(o, st=None):
     """The ICE she cannot do the job without breaking, or None when there is a way in, the copy, and a way out with it, all on what her
     deck and she can take, inside the trace (NetRunner, 0.1.12: the first count stopped at the objective, and it often stands on Attack ICE
     that hits the deck once as she walks in and once more as she leaves). When breaking one is enough it is the one that is easiest for
     her, the objective's own first; when it takes more than one, the hardest of the easiest lot."""
+    return _way(o, st)[0]
+
+
+def _way(o, st=None):
+    """(the ICE has_to_break() names, all the ICE that has to be broken that way, the ticks it takes when each breaks at the first try)."""
     live = as_run(o)
     deck = loadout(st) if st is not None else []
     key = (json.dumps(live, sort_keys=True), tuple(p['Id'] for p in deck))
@@ -218,8 +240,9 @@ _BREAKS = {}
 
 
 def _lot(live, deck):
-    if paid_way_out(live, deck):
-        return None
+    way = paid_way_out(live, deck)
+    if way:
+        return None, [], way
     mine = [p for p in deck if p['Category'] == 'Breaker']
     stands = [n for n in live['Nodes'] if n['Ice'] and n['Ice']['Type'] in ('Barrier', 'Attack', 'Black')]
 
@@ -229,12 +252,13 @@ def _lot(live, deck):
     for size in (1, 2, 3):
         lots = [sorted(lot, key=hard) for lot in itertools.combinations(stands, size) if paid_way_out(live, deck, [n['Id'] for n in lot])]
         if lots:
-            return min(lots, key=lambda lot: [hard(n) for n in reversed(lot)])[-1]['Ice']
-    return max(stands, key=hard)['Ice'] if stands else None
+            lot = min(lots, key=lambda lot: [hard(n) for n in reversed(lot)])
+            return lot[-1]['Ice'], [n['Ice'] for n in lot], paid_way_out(live, deck, [n['Id'] for n in lot])
+    return (max(stands, key=hard)['Ice'] if stands else None), [], False
 
 
 def paid_way_out(live, deck, broken=()):
-    """Can she walk in, copy the objective and leave with it, and break nothing but these? run.py's own costs and hits, counted without
+    """The ticks it takes her to walk in, copy the objective and leave with it, breaking nothing but these, or False if she can't. run.py's own costs and hits, counted without
     dice: a decoy eats one hit on the way in (never the one on leaving), a shield soaks for the deck, a Utility halves the copy."""
     at = {n['Id']: n for n in live['Nodes']}
     ways = {i: system.neighbors(live, i) for i in at}
@@ -268,7 +292,7 @@ def paid_way_out(live, deck, broken=()):
             if ice and ice['Type'] == 'Black':
                 left[0] -= run_mod.black_hit({'Health': health}, ice['Damage'])
             if min(left) > 0:
-                return True
+                return ticks                                                 # the quickest first, so this is how long it takes (0.1.15)
         after = []
         if at[here]['Objective'] and not copied:
             t = ticks + cost(alarm, 3) * (int(at[here]['Access']) < 2)
@@ -312,6 +336,10 @@ def board_odds(st, o):
     breakers = [p for p in loadout(st) if p['Category'] == 'Breaker']
     if not wall or not breakers:
         return None, None
+    return _odds_on(st, wall, breakers)
+
+
+def _odds_on(st, wall, breakers):
     best = max(breakers, key=lambda p: run_mod.match_chance(p, wall))
     dc = dc_for(run_mod.match_chance(best, wall)) + RUN_DC_MORE + (1 if st['C']['Style'] == 'master' else 0)
     return best, dice.odds(_parts(st), dc)

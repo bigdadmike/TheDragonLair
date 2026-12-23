@@ -55,7 +55,8 @@ def beat(surface, x, y, w, name, mark, now, font, t=0.0):
     pygame.draw.rect(surface, (18, 20, 36), box)
     pygame.draw.rect(surface, c, box, 2 if (mark or now) else 1)
     _icon(surface, mark, x + 14, y + 22, 12, now, t)
-    surface.blit(font.render(name, True, (230, 232, 244) if (mark or now) else (120, 126, 150)), (x + 27, y + 5))
+    word = font.render(name, True, (230, 232, 244) if (mark or now) else (120, 126, 150))
+    surface.blit(word, (max(x + 22, min(x + 27, x + w - 5 - word.get_width())), y + 5))        # 'the way out' stays inside its box
     if mark:
         surface.blit(font.render(mark.upper(), True, c), (x + 27, y + 23))
 

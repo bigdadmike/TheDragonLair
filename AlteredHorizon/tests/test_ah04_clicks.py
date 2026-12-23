@@ -41,6 +41,9 @@ class Clicks(unittest.TestCase):
                 self.assertNotEqual(before, (c['Look'], c.get('Portrait')))
                 go = v.look_rows().index('Go')
                 v.click(hot(v, 'look', (go, 0)))              # step off the train
+            elif c['Step'] == 'roll' and len(c.get('Rolled', [])) < 6 and dice == 'mine':      # her own six numbers, by taps (0.1.16)
+                for n in ('5', '5', '2', '3', 'ok'):
+                    v.click(hot(v, 'six', n))
             else:
                 from altered import career
                 _, opts = career.prompt(c)

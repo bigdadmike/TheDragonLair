@@ -43,6 +43,28 @@ def ability_rolls(seed):
     return out
 
 
+def own_numbers(c):
+    """True while a player who rolls their own dice still has numbers to roll (0.1.16: the game used to roll these six for them)."""
+    return c['Step'] == 'roll' and c['Dice'] == 'mine' and len(c.get('Rolled', [])) < len(ABILITIES)
+
+
+def four_dice(typed):
+    """What a player typed for one number, as (total, the dice): four dice (2 5 5 3, or 2553), of which the lowest is dropped, or the
+    total of the best three (14). None when it can be neither."""
+    typed = str(typed).replace(',', ' ').strip()
+    if not typed.replace(' ', '').isdigit():
+        return None
+    d = [int(x) for x in typed.split()] if ' ' in typed else [int(x) for x in typed] if len(typed) == 4 else []
+    if d:
+        return (sum(sorted(d)[1:]), sorted(d)) if len(d) == 4 and all(1 <= x <= 6 for x in d) else None
+    return (int(typed), []) if len(typed) <= 2 and 3 <= int(typed) <= 18 else None
+
+
+def six_numbers(c):
+    """[(total, dice)]: hers where she rolled them, the game's where it did."""
+    return list(c.get('Rolled', [])) + ability_rolls(c['Seed'])[len(c.get('Rolled', [])):]
+
+
 def mod(score):
     return (score - 10) // 2
 
@@ -61,9 +83,14 @@ def prompt(c):
         return ['Where were you raised? It shapes what you are good at.'], [
             ('%s (%s) - %s' % (v[0], ', '.join('+%d %s' % (n, a) for a, n in v[1].items()), v[2]), k) for k, v in ROOTS.items()]
     if s == 'roll':
-        rolls = ability_rolls(c['Seed'])
-        lines = ['Your six numbers (4d6, the lowest die dropped):'] + ['  %2d  from %s' % (t, d) for t, d in rolls]
-        return lines + ['They go to %s in order; your raising adds to them.' % ', '.join(ABILITIES)], [('Keep them', 'keep')]
+        got = c.get('Rolled', [])
+        if own_numbers(c):
+            return ['Roll four d6 for %s, number %d of six.' % (ABILITIES[len(got)], len(got) + 1),
+                    'Type the four dice (2 5 5 3). Or drop the lowest yourself and type the total of the other three (13).'] + [
+                    '  %s %d%s' % (a, t, '  from %s' % d if d else '') for a, (t, d) in zip(ABILITIES, got)], []
+        lines = ['Your six numbers (4d6, the lowest die dropped):'] + ['  %s %d, %s' % (a, t, 'from %s' % d if d else 'as you rolled it') for a, (t, d) in zip(ABILITIES, six_numbers(c))]
+        return lines + ['Your raising adds to them.'], [('Keep them', 'keep')] + (
+            [('Type them again', 'again')] if c['Dice'] == 'mine' else [])
     if s == 'edge':
         return ['What do you do for money?'], [('%s - %s' % (v[0], v[2]), k) for k, v in EDGES.items()]
     return sheet(c), []
@@ -81,8 +108,16 @@ def answer(c, value):
         c['Name'] = str(value).strip()[:24]; c['Step'] = 'root'
     elif s == 'root' and value in ROOTS:
         c['Root'] = value; c['Step'] = 'roll'
+    elif s == 'roll' and value == 'again':
+        c['Rolled'] = []
+    elif own_numbers(c) and value != 'keep':
+        one = four_dice(value) if str(value).strip() else ability_rolls(c['Seed'])[len(c.get('Rolled', []))]      # nothing typed: the game rolls this one
+        if one is None:
+            return False
+        c['Rolled'] = c.get('Rolled', []) + [one]
     elif s == 'roll':
-        sc = {a: t for a, (t, _) in zip(ABILITIES, ability_rolls(c['Seed']))}
+        sc = {a: t for a, (t, _) in zip(ABILITIES, six_numbers(c))}
+        c.pop('Rolled', None)
         for a, n in ROOTS[c['Root']][1].items():
             sc[a] += n
         c['Scores'] = sc; c['Step'] = 'edge'

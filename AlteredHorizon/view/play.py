@@ -28,7 +28,7 @@ import tiles  # noqa: E402
 W, H = 1040, 760
 SAVES = os.path.join(os.path.dirname(HERE), 'saves')            # GEM-540: this PC's lives
 LIVES = 5                                                       # how many Go on lines the first screen shows at once
-KEYS_LINE = '1-9 or click   click a joined district to go there   J journal   L a life so far   Esc quit   (in the browser: the Sheet and Journal buttons)'   # the PC's (AH-23)
+KEYS_LINE = '1-9, the arrows and Enter, or click   click a joined district to go there   J journal   L a life so far   F11 window or whole screen   Esc quit'   # the PC's (AH-23)
 WEB_KEYS_LINE = '1-9 or tap   tap a joined district to go there   the Sheet and Journal buttons above   the game saves itself'
 MAP = pygame.Rect(16, 56, 660, 420)
 INK, DIM, BG, PANEL = (222, 226, 236), (130, 140, 160), (10, 10, 18), (20, 20, 34)
@@ -39,18 +39,15 @@ MOOD_COL = {'curfewed': (110, 120, 160), 'festive': (240, 170, 70), 'starving': 
 
 class View(object):
     def __init__(self, screen, seed=None):
-        self.screen = screen
-        self.font = pygame.font.Font(None, 24)
-        self.small = pygame.font.Font(None, 20)
-        self.tiny = pygame.font.Font(None, 18)          # 0.1.8 (GEM-201): the option list's last size before it scrolls
+        self.set_screen(screen)
         self.opt_top = 0
-        self.big = pygame.font.Font(None, 34)
-        self.page_fonts = [pygame.font.Font(None, 29), pygame.font.Font(None, 26)]      # 0.1.11: the ending's page
         self.c = career.new(seed)
         self.st = None
         self.sel, self.row, self.typed = 0, 0, ''
+        self.at = None                                          # the option the arrows stand on, in the city (0.1.15)
         self.msgs = []
         self.journal_open = False
+        self.back_by = 0                # how many lines back the journal is being read
         self.said, self.said_open = [], False           # 0.1.12: the words of the last move, and H, the page that shows them whole
         self.life_open = False          # L: a life so far (the face, the sheet, what she has done)
         self.ask = None                 # {'Cmd', 'Check'} while the player types their own d20
@@ -63,6 +60,20 @@ class View(object):
         self.running = True
         self.notice = ''                # a word about the saves, on the first screen
         self.unsaved = ''               # why the last move could not be kept
+
+    window = None                       # bigscreen.Window, set by main(); None in the tests and in the browser
+
+    def set_screen(self, screen):
+        """What to draw on, and the writing for it: a plain Surface, or a bigscreen.Canvas with its own sharp faces (0.1.14)."""
+        self.screen = screen
+        face = getattr(screen, 'face', None) or (lambda size: pygame.font.Font(None, size))
+        self.font, self.small, self.big = face(24), face(20), face(34)
+        self.tiny = face(18)                            # 0.1.8 (GEM-201): the option list's last size before it scrolls
+        self.page_fonts = [face(29), face(26)]          # 0.1.11: the ending's page
+
+    def mouse(self):
+        at = pygame.mouse.get_pos()
+        return self.window.spot(at) if self.window else at
 
     # ------------------------------------------------------------------ one save a life (GEM-540)
     def look_for_lives(self):
@@ -213,7 +224,7 @@ class View(object):
                 if r == 'Go':
                     label, val = 'Step off the train', ''
                 elif r == 'Portrait':
-                    label, val = 'Picture', c['Portrait'] or '(your token)'
+                    label, val = 'Picture', os.path.splitext(c['Portrait'])[0].replace('-', ' ').replace('_', ' ') or '(your token)'
                 else:
                     label, val = looks.LAYER_NAMES[r], c['Look'][r]
                 scr.blit(self.font.render(('> ' if on else '   ') + label, True, HOT if on else INK), (470, ry))
@@ -243,6 +254,19 @@ class View(object):
                 self.button('That is my name', 40, y + 48, ('name', 'ok'))
             self.text('Type it, then Enter (or tap the button).', self.small, DIM, 40, H - 34)
             return
+        if career.own_numbers(c):                        # her own dice, for her own six numbers (0.1.16)
+            self.text('> ' + self.typed + ('_' if (self.t // 15) % 2 else ''), self.big, HOT, 40, y)
+            x = 40
+            for n in range(1, 7):
+                x = self.button(' %d ' % n, x, y + 48, ('six', str(n))).right + 10
+            if self.typed.strip():
+                self.button('That is my roll', x + 14, y + 48, ('six', 'ok'))
+            else:
+                self.button('The game rolls this one', x + 14, y + 48, ('six', 'ok'))
+            if self.notice:
+                self.text(self.notice, self.small, GOLD, 40, y + 92, W - 80)
+            self.text('Type or tap your dice, then Enter.   Enter with nothing typed and the game rolls this one.', self.small, DIM, 40, H - 34)
+            return
         self.sel = min(self.sel, max(0, len(opts) - 1))
         for i, (t, cmd) in enumerate(opts):
             on = i == self.sel
@@ -251,7 +275,7 @@ class View(object):
             self.hot.append((pygame.Rect(30, y0 - 2, W - 60, y - y0), ('opt', i)))
         if self.notice:
             self.text(self.notice, self.small, GOLD, 40, y + 6, W - 80)
-        self.text('Up and Down choose   Enter go on   (or click)', self.small, DIM, 40, H - 34)
+        self.text('Up and Down choose   Enter go on   (or click)' + ('   F11 window or whole screen   Esc quit' if self.window else ''), self.small, DIM, 40, H - 34)
 
     def draw_ending(self):
         """THE CITY NOTICED (Shakespeare, 0.1.11): the ending as a page of its own, from ending.page. It reads the life and changes nothing."""
@@ -321,7 +345,7 @@ class View(object):
             lines = lines[-(room - 1):]
         for l in lines:
             yy = self.text(l, self.small, INK, 100, yy, W - 210)
-        self.text('L or Esc closes it (in the browser: the Sheet button)', self.small, DIM, 100, H - 96)
+        self.text('L or Esc closes it' + ('' if self.window else ' (in the browser: the Sheet button)'), self.small, DIM, 100, H - 96)
 
     def setup_key(self, ev):
         c = self.c
@@ -354,6 +378,14 @@ class View(object):
             elif ev.unicode and (ev.unicode.isalnum() or ev.unicode in " '-") and len(self.typed) < 16:
                 self.typed += ev.unicode
             return
+        if career.own_numbers(c):
+            if ev.key == pygame.K_RETURN:
+                self.own_number()
+            elif ev.key == pygame.K_BACKSPACE:
+                self.typed = self.typed[:-1]
+            elif ev.unicode and ev.unicode in '0123456789 ,' and len(self.typed) < 7:
+                self.typed += ev.unicode
+            return
         if ev.key == pygame.K_UP:
             self.sel = (self.sel - 1) % len(opts)
         elif ev.key == pygame.K_DOWN:
@@ -363,6 +395,15 @@ class View(object):
             self.setup_pick()
         elif ev.key in (pygame.K_RETURN, pygame.K_SPACE):
             self.setup_pick()
+
+    def own_number(self, tapped='ok'):
+        """One of her six numbers, typed or tapped die by die."""
+        if tapped != 'ok':
+            self.typed = (self.typed + tapped)[:7]
+            return
+        done = career.answer(self.c, self.typed)
+        self.notice = '' if done else 'Four dice, each 1 to 6, or a total from 3 to 18. You typed %s.' % self.typed.strip()
+        self.typed = ''
 
     def setup_pick(self):
         c = self.c
@@ -518,8 +559,10 @@ class View(object):
             t, cmd = opts[i]
             rows = lay['rows'][i]
             r = pygame.Rect(12, y - 2, W - 24, step * len(rows))
-            if cmd != 'no' and r.collidepoint(pygame.mouse.get_pos()):
+            if cmd != 'no' and (r.collidepoint(self.mouse()) or i == self.at):
                 pygame.draw.rect(scr, (30, 34, 60), r)
+            if i == self.at:
+                pygame.draw.rect(scr, HOT, r, 1)
             col = DIM if cmd == 'no' else (NEON if cmd.startswith(('take', 'beat', 'board')) else INK)
             for k, line in enumerate(rows):
                 scr.blit(f.render(('    ' if k else '') + line, True, col), (16, y))
@@ -534,16 +577,11 @@ class View(object):
             self.text(KEYS_LINE.replace('joined district', 'joined node'), self.small, DIM, 16, H - 17)
         else:
             self.text(KEYS_LINE, self.small, DIM, 16, H - 17)          # AH-23: the browser copy sets its own (web/main.py)
+        if self.journal_open or self.life_open or self.said_open:     # 0.1.14: one page at a time, and nothing of the city round its edges
+            scr.fill(BG)
+            self.rain()
         if self.journal_open:
-            s = pygame.Surface((W - 160, H - 140), pygame.SRCALPHA)
-            s.fill((8, 8, 16, 240))
-            scr.blit(s, (80, 70))
-            pygame.draw.rect(scr, GOLD, (80, 70, W - 160, H - 140), 2)
-            self.text('THE JOURNAL', self.big, GOLD, 100, 84)
-            yy = 126
-            for e in st['Journal'][-22:]:
-                yy = self.text(e, self.small, INK, 100, yy, W - 210)
-            self.text('J or Esc closes it (in the browser: the Journal button)', self.small, DIM, 100, H - 96)
+            self.draw_journal()
         if self.life_open:
             self.draw_life()
         if self.said_open:
@@ -563,9 +601,32 @@ class View(object):
                 self.button(str(n), bx, by, ('die', n), w=44)
             self.button('Let the game roll', 170, 464, ('die', 0))
 
-    def said_lines(self, wide=MAP.w):
+    JOURNAL_ROWS = 24
+
+    def draw_journal(self):
+        """J: every entry of this life, the newest at the foot; Up, Down, Page Up, Page Down and the wheel go back through it (0.1.14)."""
+        pygame.draw.rect(self.screen, PANEL, (80, 70, W - 160, H - 140))
+        pygame.draw.rect(self.screen, GOLD, (80, 70, W - 160, H - 140), 2)
+        self.text('THE JOURNAL', self.big, GOLD, 100, 84)
+        lines = [l for e in self.st['Journal'] for l in self.wrap(e, self.small, W - 210)]
+        self.back_by = max(0, min(self.back_by, len(lines) - self.JOURNAL_ROWS))
+        end = len(lines) - self.back_by
+        for i, l in enumerate(lines[max(0, end - self.JOURNAL_ROWS):end]):
+            self.screen.blit(self.small.render(l, True, INK), (100, 126 + 21 * i))
+        more = 'Up and Down (or the wheel) read the rest.   ' if len(lines) > self.JOURNAL_ROWS else ''
+        self.text(more + 'J or Esc closes it' + ('' if self.window else ' (in the browser: the Journal button)'), self.small, DIM, 100, H - 96)
+
+    def said_page(self):
+        """(font, step, lines) for the page of what was just said: the large writing when it all fits, the small when it doesn't (0.1.15)."""
+        for f, step in ((self.font, 26), (self.small, 21)):
+            lines = self.said_lines(W - 210, f)
+            if 126 + step * len(lines) < H - 100:
+                break
+        return f, step, lines[-((H - 226) // step):]
+
+    def said_lines(self, wide=MAP.w, font=None):
         """The words of the last move, wrapped: [(line, colour)]. A run's map is drawn, so its lines are not among them."""
-        return [(l, ROLL if dice.is_roll(m) else INK) for m in netmap.plain(self.said) for l in self.wrap(m, self.small, wide)]
+        return [(l, ROLL if dice.is_roll(m) else INK) for m in netmap.plain(self.said) for l in self.wrap(m, font or self.small, wide)]
 
     def arrived(self):
         """The last move was a ticket on the Line: the first words of a city open on a page of their own. Five lines never held them."""
@@ -578,8 +639,9 @@ class View(object):
         self.screen.blit(s, (80, 70))
         pygame.draw.rect(self.screen, GOLD, (80, 70, W - 160, H - 140), 2)
         self.text(self.st['City']['Name'].upper() if self.arrived() else 'WHAT YOU JUST HEARD', self.big, GOLD, 100, 84)
-        for i, (l, col) in enumerate(self.said_lines(W - 210)[-24:]):
-            self.screen.blit(self.small.render(l, True, col), (100, 126 + 21 * i))
+        f, step, lines = self.said_page()
+        for i, (l, col) in enumerate(lines):
+            self.screen.blit(f.render(l, True, col), (100, 126 + step * i))
         self.text('Space, H, Esc or a click: go on', self.small, DIM, 100, H - 96)
 
     def fit_options(self, opts):
@@ -618,10 +680,29 @@ class View(object):
 
     def scroll(self, by):
         """0.1.8 (GEM-201): scroll a long option list (mouse wheel, Page Up / Page Down)."""
-        if self.st is not None:
+        if self.journal_open:
+            self.back_by = max(0, self.back_by - 3 * by)
+        elif self.st is not None:
             self.opt_top = max(0, getattr(self, 'opt_top', 0) + by)
 
+    def move_on(self, by):
+        """Up and Down in the city, as on the pages before it (0.1.15): the next option that can be picked, round the ends, kept in view."""
+        opts = game.options(self.st)
+        can = [i for i, (_, cmd) in enumerate(opts) if cmd != 'no']
+        if not can:
+            return
+        if self.at in can:
+            self.at = can[(can.index(self.at) + by) % len(can)]
+        else:
+            self.at = can[0] if by > 0 else can[-1]
+        for _ in range(len(opts)):
+            shown = self.fit_options(opts)['shown']
+            if self.at in shown:
+                break
+            self.opt_top += -1 if self.at < shown[0] else 1
+
     def do(self, cmd):
+        self.at = None
         st = self.st
         if cmd == 'new':
             self.__init__(self.screen)
@@ -644,7 +725,10 @@ class View(object):
     def draw(self):
         self.t += 1
         self.paint()
-        pygame.display.flip()
+        if self.window:
+            self.window.show()
+        else:
+            pygame.display.flip()
 
     def paint(self):
         self.screen.fill(BG)
@@ -663,6 +747,10 @@ class View(object):
             self.draw_leaving()
 
     def key(self, ev):
+        if pygame.K_KP1 <= ev.key <= pygame.K_KP9 and (ev.unicode or '').isdigit():        # the number pad's keys are the same keys (0.1.14)
+            ev = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_1 + ev.key - pygame.K_KP1, unicode=ev.unicode)
+        elif ev.key == pygame.K_KP_ENTER:
+            ev = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, unicode=ev.unicode)
         if ev.key == pygame.K_ESCAPE:
             self.go_back()
             return True
@@ -683,7 +771,11 @@ class View(object):
             elif ev.unicode and ev.unicode.isdigit() and len(self.typed) < 2:
                 self.typed += ev.unicode
             return True
-        if ev.key == pygame.K_j:
+        if self.journal_open and ev.key in (pygame.K_UP, pygame.K_DOWN, pygame.K_PAGEUP, pygame.K_PAGEDOWN, pygame.K_HOME, pygame.K_END):
+            self.back_by = {pygame.K_UP: self.back_by + 1, pygame.K_DOWN: self.back_by - 1, pygame.K_PAGEUP: self.back_by + self.JOURNAL_ROWS - 1,
+                            pygame.K_PAGEDOWN: self.back_by - self.JOURNAL_ROWS + 1, pygame.K_HOME: 10 ** 6, pygame.K_END: 0}[ev.key]
+        elif ev.key == pygame.K_j:
+            self.back_by = 0
             self.journal_open, self.life_open, self.said_open = not self.journal_open, False, False
         elif ev.key == pygame.K_l:
             self.life_open, self.journal_open, self.said_open = not self.life_open, False, False
@@ -693,6 +785,12 @@ class View(object):
             self.said_open, self.journal_open, self.life_open = not self.said_open, False, False
         elif ev.key in (pygame.K_PAGEDOWN, pygame.K_PAGEUP):   # 0.1.8 (GEM-201): a long option list scrolls
             self.scroll(3 if ev.key == pygame.K_PAGEDOWN else -3)
+        elif ev.key in (pygame.K_UP, pygame.K_DOWN) and not (self.life_open or self.said_open or self.st['Over']):
+            self.move_on(-1 if ev.key == pygame.K_UP else 1)
+        elif ev.key == pygame.K_RETURN and self.at is not None and not (self.journal_open or self.life_open or self.said_open):
+            o = game.options(self.st)
+            if self.at < len(o):
+                self.do(o[self.at][1])
         elif pygame.K_1 <= ev.key <= pygame.K_9 and not (self.journal_open or self.life_open or self.said_open):      # 0.1.11: as clicks do, numbers wait while a page is open
             o = game.options(self.st)
             if ev.key - pygame.K_1 < len(o):
@@ -713,7 +811,7 @@ class View(object):
         f = self.font
         w = w or f.size(label)[0] + 24
         r = pygame.Rect(x, y, w, 32)
-        hover = r.collidepoint(pygame.mouse.get_pos())
+        hover = r.collidepoint(self.mouse())
         pygame.draw.rect(self.screen, (40, 34, 70) if hover else PANEL, r)
         pygame.draw.rect(self.screen, HOT, r, 1)
         t = f.render(label, True, INK)
@@ -753,6 +851,8 @@ class View(object):
                 self.setup_key(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_LEFT if step < 0 else pygame.K_RIGHT, unicode=''))
             elif self.look_rows()[row] == 'Go':
                 self.begin()
+        elif kind == 'six':
+            self.own_number(what)
         elif kind == 'name':
             self.setup_key(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, unicode=''))
         elif kind == 'opt':
@@ -763,7 +863,12 @@ class View(object):
 def main():
     pygame.init()
     pygame.display.set_caption('Altered Horizon')
-    v = View(pygame.display.set_mode((W, H)))
+    import winicon                              # view/winicon.py: our icon, not the snake
+    winicon.put_on('altered.ico')
+    import bigscreen                            # the whole screen, with the writing set at its real size (0.1.14)
+    window = bigscreen.Window((W, H), os.path.join(SAVES, 'window.txt'), BG)
+    v = View(window.canvas)
+    v.window = window
     v.shelf = saves.Shelf(SAVES)
     v.look_for_lives()                                      # GEM-540: Go on, when a life is kept here
     clock = pygame.time.Clock()
@@ -771,10 +876,14 @@ def main():
         for ev in pygame.event.get():
             if ev.type == pygame.QUIT:
                 v.leave()
+            elif ev.type == pygame.KEYDOWN and ev.key == pygame.K_F11:
+                v.set_screen(window.change())
+            elif ev.type == pygame.VIDEORESIZE:
+                v.set_screen(window.fit())
             elif ev.type == pygame.KEYDOWN:
                 v.key(ev)
             elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
-                v.click(ev.pos)
+                v.click(window.spot(ev.pos))
             elif ev.type == pygame.MOUSEWHEEL:              # 0.1.8 (GEM-201): a long option list scrolls
                 v.scroll(-ev.y)
         v.draw()

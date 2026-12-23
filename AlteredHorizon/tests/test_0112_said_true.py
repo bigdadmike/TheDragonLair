@@ -129,7 +129,7 @@ class TheWords(unittest.TestCase):
             v.st, v.msgs = st, []
             said.clear()
             v.draw_city()
-            line = next(t for t in said if t.startswith('1-9 or'))
+            line = next(t for t in said if t.startswith('1-9'))
             self.assertEqual(('joined node' in line, 'joined district' in line), (running, not running))
 
     def test_the_decks_page_says_its_line_once_a_night(self):

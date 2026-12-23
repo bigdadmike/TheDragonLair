@@ -460,22 +460,23 @@ class Launcher(unittest.TestCase):
         self.assertEqual(raw.count(b'\n'), raw.count(b'\r\n'))
         return raw.decode('ascii')
 
-    def test_play_looks_for_py_first(self):
+    def test_play_looks_for_py_first(self):                 # GEM-717: the pick is a file of its own; tests/test_717_launchers.py walks it
+        t = self.text(os.path.join('tools', 'pick-python.cmd'))
+        self.assertLess(t.index('"py -3"'), t.index('"python"'))
         t = self.text('Play-AlteredHorizon.cmd')
-        self.assertLess(t.index('PY=py -3'), t.index('PY=python'))
         self.assertIn('%PY% view\\play.py', t)
 
     def test_the_installer_checks_what_it_says(self):
         t = self.text('Install-Game.cmd')
-        self.assertIn('sys.version_info >= (3, 10)', t)
+        self.assertIn('sys.version_info >= (3, 10)', self.text(os.path.join('tools', 'pick-python.cmd')))
         self.assertIn('if defined FAILED goto nopkg', t)
         self.assertIn('set "PLAY=Play-AlteredHorizon.cmd"', t)
         self.assertTrue(os.path.exists(os.path.join(ROOT, re.search('set "ICON=([^"]+)"', t).group(1))))
 
     def test_one_version(self):
-        self.assertEqual(altered.VERSION, '0.1.13')
+        self.assertGreaterEqual([int(n) for n in altered.VERSION.split('.')], [0, 1, 15])
         with open(os.path.join(ROOT, 'CHANGES.md'), encoding='utf-8') as h:
-            self.assertIn('v0.1.13', h.readline())
+            self.assertIn('v' + altered.VERSION, h.readline())
 
 
 if __name__ == '__main__':

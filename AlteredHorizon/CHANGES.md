@@ -1,3 +1,57 @@
+# Altered Horizon - v0.1.16 (Duet, 2026-12-22): your dice, from the first number
+
+Found by playing a life on my own dice. No price or save changed. Every life goes on.
+- **"My dice, my hand" now means the six numbers too.** The game used to roll them for you, whatever you had answered. Now it asks for each one by name:
+  type the four dice (2 5 5 3), or tap them, or type the total of your best three. Enter with nothing typed and the game rolls that one, as it does for a d20.
+  You see all six before you keep them, and can type them again. The rule is the same: four d6, the lowest dropped, in order.
+- **The six numbers stand beside their names,** Grit to Tech, for everybody.
+- **The board says nothing about breakers when nothing has to be broken** (Gandor). It could say "Nothing in there has to be broken" and "long odds" in one breath.
+- For the next reader: `career.own_numbers`, `four_dice`, `six_numbers`; `View.own_number`.
+- NOT checked: Windows, the browser copy.
+
+---
+
+# Altered Horizon - v0.1.15 (Duet, 2026-12-22): how long it takes
+
+Two small things and one word on the board. No price, roll or save changed. Every life goes on.
+- **The board says how long a fixer's run takes** (Gandor): "This way takes about 10 ticks. You have 40." It counts the quickest way in and out on
+  what is in your deck, and as many tries as your odds ask for. When that is more ticks than the trace has, it says so just as plainly.
+  The words are a stand-in until Shakespeare's come: `run_line.time` in `data/leave_home.json`.
+- **The arrows and Enter choose in the city,** as they did on the pages where you make a person. What you can't pick is stepped over. Enter does nothing
+  until you have moved, so a stray Enter costs no night. Numbers and clicks work as before.
+- **The page of what you just heard** (a new city, or H) is in the larger writing when it all fits.
+- **CREDITS.txt** is in the folder (Paralegal, GEM-723).
+- For the next reader: `netrun.plan_ticks`, and `_way` behind it and `has_to_break`; `View.move_on`, `View.said_page`.
+- NOT checked: Windows, the browser copy.
+
+---
+
+# Altered Horizon - v0.1.14 (Duet, 2026-12-22): the whole screen
+
+Mends only, found by playing it. No rule, price or save changed. Every life goes on.
+- **The game fills the screen.** It opened in a small window that could not be made larger. The writing is set at your screen's own size, so it is
+  bigger and still sharp. F11 changes to a window and back, the window can be dragged to any size, and the game remembers which you like.
+- **The journal reads back to the first night.** It showed the last 22 lines and no more. Up, Down, Page Up, Page Down, Home, End and the wheel move through it.
+- **One page at a time.** The journal and "a life so far" lay over the city with its edges showing. Now each has the screen to itself.
+- **The number pad works** the same as the numbers above the letters, and so does its Enter.
+- "The way out" stays inside its box. A picture is called "chrome face", not "chrome-face.png". The PC's lines no longer mention a browser's buttons.
+- For the next reader: `view/bigscreen.py` is a Canvas that takes the calls a Surface does and draws them larger. The tests and the browser copy draw on a plain Surface as before.
+- NOT checked: Windows, a screen with two monitors, sound (the game has none).
+
+---
+
+# Altered Horizon - v0.1.13 r3 (Duet, 2026-12-22): it starts on Windows
+
+Card GEM-717, found by PC-Ops on Windows. No rule, word or save changed.
+- **The game starts on a PC with a brand-new Python.** The launcher took the newest Python there, 3.15, and pygame has no ready copy for that one,
+  so no window came. Now it takes a Python that already has pygame, or else 3.13 first. The pick is one small file, `tools/pick-python.cmd`,
+  the same in every pygame game, and `Install-Game.cmd` uses it too.
+- **If pygame can't be added, it says so** and says what to do, instead of stopping at an error.
+- **The window wears the game's own icon,** not pygame's snake.
+- NOT checked: Windows itself. `tests/test_717_launchers.py` walks the files on a make-believe PC.
+
+---
+
 # Altered Horizon - v0.1.13 r2 (Duet, 2026-12-22): said before she goes
 
 The first 0.1.13 with what four people found by playing it. Every life goes on, in the middle of a run too.

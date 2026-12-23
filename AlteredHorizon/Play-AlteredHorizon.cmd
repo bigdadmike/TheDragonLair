@@ -1,23 +1,45 @@
 @echo off
-rem Altered Horizon - double-click to play. Needs Python 3.10 or later; adds pygame the first time if it is missing.
+rem Altered Horizon, in its own window (pygame). Needs Python 3.10 or later and pygame.
 setlocal
 cd /d "%~dp0"
-set "PY="
-where py >nul 2>nul
-if not errorlevel 1 set "PY=py -3"
-if not defined PY (
-  where python >nul 2>nul
-  if not errorlevel 1 set "PY=python"
-)
+if not exist "tools\pick-python.cmd" goto nofolder
+call "tools\pick-python.cmd"
 if not defined PY goto nopython
-%PY% -c "import pygame" >nul 2>nul || %PY% -m pip install --user pygame
+%PY% -c "import pygame" >nul 2>nul
+if not errorlevel 1 goto start
+echo.
+echo  Altered Horizon draws its window with pygame, which is not on this PC yet.
+echo  Installing it now for you only: %PY% -m pip install --user pygame
+echo.
+%PY% -m pip install --user --only-binary pygame pygame
+%PY% -c "import pygame" >nul 2>nul
+if errorlevel 1 goto nopygame
+
+:start
 %PY% view\play.py
 if errorlevel 1 pause
 goto :eof
 
+:nofolder
+echo.
+echo  I cannot find the rest of the game next to me. Unzip the whole folder first, then double-click me inside it.
+echo.
+pause
+goto :eof
+
+:nopygame
+echo.
+echo  pygame could not be installed, so Altered Horizon cannot open its window.
+echo  Check that this PC is online, then double-click this file again.
+echo  If it still fails, your Python may be too new for pygame: install "Python 3.13" from the Microsoft Store.
+echo  It can sit beside the one you have, and the game will find it.
+echo.
+pause
+goto :eof
+
 :nopython
 echo.
-echo   Altered Horizon needs Python 3.10 or later, and this PC does not seem to have it.
-echo   Get it from https://www.python.org/downloads/ and tick "Add python.exe to PATH". Then double-click me again.
+echo  Altered Horizon needs Python 3.10 or later, and this PC does not seem to have it.
+echo  Install "Python 3.13" from the Microsoft Store, then double-click this file again.
 echo.
 pause
