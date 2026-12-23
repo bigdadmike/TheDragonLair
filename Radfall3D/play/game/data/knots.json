@@ -1,0 +1,80 @@
+{
+ "_about": "AF-40: built by tools\\build_knots.py from the map by Gandor's rule (RULINGS-S17, addendum AF-40). Do not edit by hand: rebuild.",
+ "Knots": [
+  {
+   "Id": "knot-seams",
+   "Name": "the Knot at Hinge",
+   "Region": "seams",
+   "Levels": "8-12",
+   "Town": "",
+   "BillDirect": true,
+   "Line": "the Long Burn",
+   "OnLine": [
+    "seams"
+   ],
+   "Place": "Hinge",
+   "Places": [
+    "Hinge",
+    "the White Pan",
+    "Tallow Cross",
+    "Limewash Gate",
+    "Signal Hill",
+    "Cold Reach",
+    "Rivermouth",
+    "the Green Vault",
+    "Greenhollow"
+   ],
+   "First": true
+  },
+  {
+   "Id": "knot-north",
+   "Name": "the Knot at Cold Reach",
+   "Region": "north",
+   "Levels": "7-10",
+   "Town": "",
+   "BillDirect": true,
+   "Line": "the Northlight line",
+   "OnLine": [
+    "north"
+   ],
+   "Place": "Cold Reach",
+   "Places": [
+    "Cold Reach",
+    "Limewash Gate",
+    "Signal Hill",
+    "Tallow Cross",
+    "the Green Vault",
+    "Greenhollow",
+    "Rivermouth",
+    "Hinge",
+    "the White Pan"
+   ],
+   "First": false
+  },
+  {
+   "Id": "knot-salt",
+   "Name": "the Knot at the White Pan",
+   "Region": "salt",
+   "Levels": "6-8",
+   "Town": "",
+   "BillDirect": true,
+   "Line": "the Salt line",
+   "OnLine": [
+    "salt"
+   ],
+   "Place": "the White Pan",
+   "Places": [
+    "the White Pan",
+    "Hinge",
+    "Tallow Cross",
+    "Limewash Gate",
+    "Signal Hill",
+    "Rivermouth",
+    "Cold Reach",
+    "the Green Vault",
+    "Greenhollow"
+   ],
+   "First": false
+  }
+ ]
+}

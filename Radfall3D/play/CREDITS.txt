@@ -1,0 +1,13 @@
+RADFALL 3D in the browser                                                  Simulacrum Studios
+
+The game, its rules, words, pictures and sound are (c) 2026 Michael Knight / Simulacrum Studios.
+
+The browser copy runs with the help of other people's work, used under their licences:
+
+  Pyodide          Python in the browser. Mozilla Public License 2.0.       https://pyodide.org
+  Python           Python Software Foundation License.                      https://www.python.org
+  three.js         Draws the table. MIT License. (c) 2010-2026 three.js authors.   https://threejs.org
+  Open Sans        The game's letters. Apache License 2.0. (c) Steve Matteson / Google.
+
+The PC game is built on Ursina (MIT) and Panda3D (Modified BSD). Neither is in the browser copy; a small
+stand-in of our own takes their place.

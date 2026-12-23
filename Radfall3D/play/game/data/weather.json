@@ -1,0 +1,16 @@
+{
+ "Table": [
+  {"Lo": 1, "Hi": 8, "Id": "clear", "Text": "The sky is the color of old tin, and nothing falls from it. A good day for walking."},
+  {"Lo": 9, "Hi": 12, "Id": "heat", "Text": "The sun hammers the road flat. Everyone drinks twice what they should.", "Water": 2},
+  {"Lo": 13, "Hi": 15, "Id": "wind", "Text": "A hard wind pushes at your backs and fills your teeth with grit, but it moves you along.", "Faster": 1},
+  {"Lo": 16, "Hi": 18, "Id": "duststorm", "Text": "A brown wall of dust rolls over the hills. You can't see your own feet.", "Check": {"Skill": "Survival", "Dc": 12, "Fail": "You walk in a circle for hours. The day is lost.", "Pass": "You keep your bearings by the feel of the wind."}},
+  {"Lo": 19, "Hi": 19, "Id": "acidrain", "Text": "The rain stings. It smells like a battery. Everyone takes cover too late.", "Damage": "1d4"},
+  {"Lo": 20, "Hi": 20, "Id": "glowstorm", "Text": "The clouds turn green and the air hums. A glowstorm passes over.", "Glow": 2}
+ ],
+ "Terrain": {
+  "glass hills": {"Encounter": 3, "Glow": 1},
+  "rail line": {"Encounter": 2},
+  "river": {"Encounter": 2},
+  "ruins": {"Encounter": 3}
+ }
+}

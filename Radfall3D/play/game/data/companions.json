@@ -1,0 +1,74 @@
+[
+ {
+  "Id": "nib",
+  "Name": "Nib Tarn",
+  "Flag": "mall-companion",
+  "Region": "mall",
+  "Origin": "beast",
+  "Stock": "otter",
+  "Modules": [],
+  "Role": "rover",
+  "Background": "scavver",
+  "Bio": "Slow is life. Fast is a funeral. A former Lamprey diver left on a stair when her air line fouled, she carries her lost brother's compass and does not want to dive alone anymore."
+ },
+ {
+  "Id": "bracken",
+  "Name": "Bracken Quickfoot",
+  "Flag": "orchard-companion",
+  "Region": "orchard",
+  "Origin": "beast",
+  "Stock": "hare",
+  "Modules": [],
+  "Role": "rover",
+  "Background": "wanderer",
+  "Bio": "I carry what I'm given. A hare-kin courier of the blight hamlets with no family left but the post, she knows every back path in the woods and would rather have a friend at her back."
+ },
+ {
+  "Id": "brackenhale",
+  "Name": "Bramble Rue",
+  "Flag": "psalm-companion",
+  "Region": "psalm",
+  "Origin": "beast",
+  "Stock": "hound",
+  "Modules": [],
+  "Role": "warden",
+  "Background": "wanderer",
+  "Bio": "Seven years I carried other people's words. A hound-kin Church courier who lost her mate and her post, she has a good nose and a bad name and wants to see what her own words sound like."
+ },
+ {
+  "Id": "ketta",
+  "Name": "Kite Swift",
+  "Flag": "salt-companion",
+  "Region": "salt",
+  "Origin": "beast",
+  "Stock": "hare",
+  "Modules": [],
+  "Role": "rover",
+  "Background": "caravan",
+  "Bio": "I fly a sled better than anyone here, and I owe you a life. A hare-kin wind-wagon pilot who reads the wind the way others read faces."
+ },
+ {
+  "Id": "nettle",
+  "Name": "Nettle Quill",
+  "Flag": "north-companion",
+  "Region": "north",
+  "Origin": "pure",
+  "Stock": "",
+  "Modules": [],
+  "Role": "rover",
+  "Background": "tribe",
+  "Bio": "I am quick. I can scout, climb, carry. A rope-handy girl of the northern town who has heard the dish sing in her ears since she was small and wants to know why."
+ },
+ {
+  "Id": "ketch",
+  "Name": "Ketch",
+  "Flag": "cross-companion",
+  "Region": "cross",
+  "Origin": "beast",
+  "Stock": "raptor",
+  "Modules": [],
+  "Role": "rover",
+  "Background": "pit",
+  "Bio": "I scout, I fight, I fetch. A raptor-kin freed from Slade's fighting pit who reads old signs, owes a life, and will be very fast."
+ }
+]

@@ -1,0 +1,210 @@
+{
+ "hollow-market": {
+  "Name": "The Hollow market",
+  "Text": "Trader Clem sits behind a counter made from a car hood. \"No coin here, friend. Goods for goods.\"",
+  "Stock": [
+   "Water",
+   "Stim",
+   "Healing herbs",
+   "Purge tab",
+   "Ammo",
+   "Power cell",
+   "Rope",
+   "Rebar club",
+   "Machete",
+   "Pipe pistol",
+   "Hunting bow",
+   "Scrap mail",
+   "Leather scraps",
+   "Oilskin tarp",
+   "Fur cloak"
+  ]
+ },
+ "open-hand": {
+  "Name": "The Open Hand stall",
+  "Text": "A clean table under a blue awning. The trader taps a stamped tin badge. \"Friends of the League pay fair. Fairer than fair.\"",
+  "Stock": [
+   "Water",
+   "Stim",
+   "Healing herbs",
+   "Purge tab",
+   "Ammo",
+   "Power cell",
+   "Rope",
+   "Rebar club",
+   "Machete",
+   "Pipe pistol",
+   "Hunting bow",
+   "Scrap mail",
+   "Leather scraps"
+  ],
+  "Deal": 15
+ },
+ "relics": {
+  "Name": "The relic trader",
+  "Text": "A canvas stall hung with dead screens and humming boxes. The trader, a woman with three rings on every finger, never says what anything does. \"If I knew,\" she says, \"it would cost more.\"",
+  "Stock": [
+   "Humming cylinder",
+   "Warm black box",
+   "Silver ring with a button",
+   "Cold rod with a trigger",
+   "Heavy handle with a coil",
+   "Bent tube with a grip",
+   "Glass baton",
+   "Fat pistol with a dial",
+   "Long gun of white plastic",
+   "Spiked glove",
+   "Folded silver cloth",
+   "Plates that click together",
+   "Power cell",
+   "Purge tab"
+  ]
+ },
+ "wayside": {
+  "Deal": 15,
+  "Name": "A wayside trade",
+  "Text": "A blanket on the ground, goods laid out in rows. Everything is for sale, and everything is a little worn.",
+  "Stock": [
+   "Water",
+   "Jerky",
+   "Ration bar",
+   "Healing herbs",
+   "Stim",
+   "Rope",
+   "Ammo",
+   "Purge tab",
+   "Map scrap",
+   "Snare kit",
+   "Oilskin tarp",
+   "Fur cloak"
+  ]
+ },
+ "settle-farm": {
+  "Name": "A farm stall",
+  "Text": "Baskets of roots, strings of dried peppers, a cask of water that tastes of stone.",
+  "Stock": [
+   "Water",
+   "Jerky",
+   "Ration bar",
+   "Seeds",
+   "Healing herbs",
+   "Rope",
+   "Oilskin tarp",
+   "Fur cloak",
+   "Hides"
+  ],
+  "Kind": "farm",
+  "Makes": [
+   "Jerky",
+   "Seeds",
+   "Hides"
+  ],
+  "Wants": [
+   "Ammo",
+   "Scrap",
+   "Toolkit"
+  ]
+ },
+ "settle-meds": {
+  "Name": "The healer's shelf",
+  "Text": "Jars, bandages boiled white, a smell of vinegar and something green.",
+  "Stock": [
+   "Stim",
+   "Healing herbs",
+   "Purge tab",
+   "Med-spray",
+   "Mender patch",
+   "Water"
+  ],
+  "Kind": "meds",
+  "Makes": [
+   "Stim",
+   "Healing herbs",
+   "Purge tab"
+  ],
+  "Wants": [
+   "Water",
+   "Seeds",
+   "Power cell"
+  ]
+ },
+ "settle-arms": {
+  "Name": "An armourer's bench",
+  "Text": "Blades on a rack, a pipe rifle half-assembled, a box of mismatched shells.",
+  "Stock": [
+   "Ammo",
+   "Knife",
+   "Machete",
+   "Rebar club",
+   "Pipe pistol",
+   "Pipe rifle",
+   "Hunting bow",
+   "Padded coat",
+   "Scrap mail"
+  ],
+  "Kind": "arms",
+  "Makes": [
+   "Ammo",
+   "Knife",
+   "Machete",
+   "Pipe pistol",
+   "Pipe rifle"
+  ],
+  "Wants": [
+   "Scrap",
+   "Hides",
+   "Chemicals"
+  ]
+ },
+ "settle-tech": {
+  "Name": "A tinker's booth",
+  "Text": "Wire, solder, salvaged boards and a woman who can tell what a thing was for by tapping it.",
+  "Stock": [
+   "Power cell",
+   "Toolkit",
+   "Key card",
+   "Voice box",
+   "Scrap",
+   "Snare kit",
+   "Scrubber"
+  ],
+  "Kind": "tech",
+  "Makes": [
+   "Power cell",
+   "Scrubber",
+   "Toolkit"
+  ],
+  "Wants": [
+   "Scrap",
+   "Wire"
+  ],
+  "WantsOldWorld": 2
+ },
+ "settle-salvage": {
+  "Name": "A salvage heap with prices",
+  "Text": "Everything anyone ever dragged out of a ruin, priced by how heavy it is.",
+  "Stock": [
+   "Scrap",
+   "Rope",
+   "Trade goods",
+   "Map scrap",
+   "Old World wristwatch",
+   "Ammo",
+   "Leather scraps",
+   "Wire",
+   "Glass"
+  ],
+  "Kind": "salvage",
+  "Makes": [
+   "Scrap",
+   "Wire",
+   "Glass"
+  ],
+  "Wants": [
+   "Water",
+   "Jerky",
+   "Ammo"
+  ]
+ },
+ "_s18": "Gandor GM-DESIGN s18.1 (Ashfall, 2026-12-02 16:03; NetRunner): a town's KIND sets what it MAKES (it sells them at x0.6) and what it WANTS (it pays x1.5 for them; a tech town pays x2 for Old World things). New bulk goods in core.json: Hides 2, Wire 3, Glass 2, Salt 2, Chemicals 4. NOT BUILT: s15's water bands, Salt's source (the White Pan) and the farm's butchering month, Chemicals' maker and the Clean Line's grey."
+}
