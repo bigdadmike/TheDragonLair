@@ -17,7 +17,7 @@ from .savekit import SaveRefused  # noqa: F401  (the window asks for it here)
 
 KEYS = ('map_id', 'x', 'y', 'facing', 'flags', 'played', 'items', 'steps', 'since_send', 'sends', 'dark_on', 'scene', 'talking', 'over',
         'last_journal', 'style', 'own_dice')                    # what 0.15.2 kept, by the same names, so its saves open here
-LATER = ('company', 'dark_since_scene', 'dark_last', 'dark_a')  # kept since 0.15.3; a save without them is a good save
+LATER = ('company', 'dark_since_scene', 'dark_last', 'dark_a', 'dark_b', 'own_fight', 'began', 'felled', 'grow_now')  # kept since 0.15.3; a save without them is a good save
 STAGES = ('pick', 'choose', 'after')                            # a scene can be opened in these; a fight is never saved
 
 
@@ -56,6 +56,10 @@ def _build(d):
         if k in d:
             setattr(w, k, d[k])
     w.party = d['party']
+    if not isinstance(d.get('began'), dict) or not all(isinstance(n, int) for n in d['began'].values()):
+        w.began = {}                                            # a save of 0.15.10 or before
+    if not isinstance(d.get('felled'), dict) or not all(isinstance(n, int) for n in d['felled'].values()):
+        w.felled = {}
     w.journal.lines, w.journal.unnoticed = d['journal']['lines'], d['journal'].get('unnoticed', [])
     w.journal._next = d['journal'].get('next', max([l['Id'] for l in w.journal.lines] or [0]) + 1)
     w._heard = {k: set(v) for k, v in d.get('heard', {}).items()}
@@ -177,7 +181,17 @@ class Shelf(object):
             if c not in best or i.saved_at > best[c].saved_at:
                 best[c] = i
         self.unread = len(bad - set(best)) + os.path.exists(os.path.join(self.folder, self.OLD))
-        return [(c, i.label, i.when()) for c, i in sorted(best.items(), key=lambda ci: -ci[1].saved_at)]
+        return [(c, i.label, i.when() + self.who_else(i.slot)) for c, i in sorted(best.items(), key=lambda ci: -ci[1].saved_at)]
+
+    def who_else(self, slot):
+        """0.18.2 (hand-play: three "Galen's company. Chapter 6, Morning At The Fourteenth" one under another): '   Level 5, Master, with Elspet, Celyn and Idwal'."""
+        try:
+            d = self.kit.load(slot)[0]
+            names = [str(h['Name'])[:14] for h in d['party'][1:]]
+            style = {'story': 'Story', 'thick': 'In the thick of it', 'master': 'Master'}[d['style']]
+            return '   Level %d, %s%s' % (d['party'][0]['Level'], style, ', with %s and %s' % (', '.join(names[:-1]), names[-1]) if len(names) > 1 else '')
+        except Exception:
+            return ''
 
     def take_in_old(self):
         """A save from 0.15.2 or before (saves/quick.json) becomes a company's own save. The old file stays, renamed."""

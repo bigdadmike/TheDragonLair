@@ -372,5 +372,72 @@
     "Src": "Gandor K6 2.1"
    }
   }
+ },
+ "SceneMaps": {
+  "_how": "0.15.9 (hand-play): the company stands where the scene is told, so the map behind it follows the story (as chapter 6 does).",
+  "ch07:s02": {
+   "Map": "house",
+   "At": [
+    12,
+    9
+   ],
+   "Facing": "W"
+  },
+  "ch07:s03": {
+   "Map": "house",
+   "At": [
+    8,
+    9
+   ],
+   "Facing": "W"
+  },
+  "ch07:s04": {
+   "Map": "house",
+   "At": [
+    8,
+    4
+   ],
+   "Facing": "S"
+  },
+  "ch07:s05": {
+   "Map": "house",
+   "At": [
+    5,
+    3
+   ],
+   "Facing": "W"
+  },
+  "ch07:s07": {
+   "Map": "house",
+   "At": [
+    10,
+    4
+   ],
+   "Facing": "E"
+  },
+  "ch07:s10": {
+   "Map": "house",
+   "At": [
+    8,
+    4
+   ],
+   "Facing": "S"
+  },
+  "ch07:s11": {
+   "Map": "house",
+   "At": [
+    7,
+    7
+   ],
+   "Facing": "S"
+  },
+  "ch07:s12": {
+   "Map": "house",
+   "At": [
+    16,
+    10
+   ],
+   "Facing": "S"
+  }
  }
 }

@@ -1,0 +1,174 @@
+{
+ "_about": "0.15.11, Duet: STAND-IN life lines for the checks no life-lines file rules yet; the engine wrote 'Force it.: tried, and could not.' into a life. For Shakespeare to write for good: a scene that gets its own life-lines entry is no longer read here.",
+ "Checks": {
+  "ch04:s01": [
+   {
+    "Reply": "\"{hero}, look at the odd stone.\"",
+    "Life": [
+     "Saw that one stone under the toll bridge was a door.",
+     null
+    ]
+   }
+  ],
+  "ch04:s04": [
+   {
+    "Reply": "Force it.",
+    "Life": [
+     "Put a shoulder to a door three hundred years old, and the door gave first.",
+     "Put a shoulder to a door three hundred years old. The door gave second."
+    ]
+   }
+  ],
+  "ch04:s06": [],
+  "ch05:s03": [
+   {
+    "Reply": "\"{hero}, what are they counting?\"",
+    "Life": [
+     "Worked out what the census in Sevengates was counting: the owed dead, by the house they owe.",
+     null
+    ]
+   }
+  ],
+  "ch08:s03": [
+   {
+    "Reply": "Go round the valley, toward the dark lamp.",
+    "Life": [
+     "Went round the valley at Coldbrook in the dark, behind the backs of an army, and not one of them turned.",
+     "Tried to go round an army at Coldbrook. A whole rank of it turned to look."
+    ]
+   }
+  ],
+  "ch08:s08": [
+   {
+    "Reply": "Speak the lamp words to it, all three lines.",
+    "Life": [
+     "Said the lamp words to a dead captain under Coldbrook, and he bowed and stood aside.",
+     "Said the lamp words to a dead captain under Coldbrook. He had heard promises before."
+    ]
+   }
+  ],
+  "ch09:s02": [
+   {
+    "Reply": "(With FLAG struck-years) \"{hero:years} carried her bill. She gave the name to the king, to pay her own.\"",
+    "Life": [
+     "Said aloud what had been traded for the struck name, and was right, and it did not help.",
+     "Said aloud what had been traded for the struck name, and nobody answered."
+    ]
+   }
+  ],
+  "ch09:s07": [
+   {
+    "Reply": "\"Can it unwrite the gap?\"",
+    "Life": [
+     "Learned what the Folio cannot do: it mends records, not debts.",
+     "Bent over a leaf of the Folio half the night, and it would not be read."
+    ]
+   }
+  ],
+  "ch09:s10": [
+   {
+    "Reply": "(With FLAG offered-ysmay) \"Then step aside now.\"",
+    "Life": [
+     "Asked Ysmay to stand aside, and she lowered her hand.",
+     "Asked Ysmay to stand aside. She shook her head, gently."
+    ]
+   }
+  ],
+  "ch10:s07": [
+   {
+    "Reply": "\"{hero}, who wrote 'Not yet'?\"",
+    "Life": [
+     "Knew the hand that had scratched \"Not yet\" beside the sixth door: Aldwin's, grown old.",
+     null
+    ]
+   }
+  ],
+  "ch11:s02": [
+   {
+    "Reply": "Count the dead, as the novice did.",
+    "Life": [
+     "Counted the dead on both banks from the rail of the Patience, a rank at a time.",
+     null
+    ]
+   }
+  ],
+  "ch11:s07": [
+   {
+    "Reply": "(Without FLAG stopped-at-aldersford) Walk through, all together, hand in hand.",
+    "Life": [
+     "Led the four through the ring at the last lamp, hand in hand, and nobody lost a thing.",
+     "Led the four through the ring at the last lamp, hand in hand, and came out lighter than they went in."
+    ]
+   },
+   {
+    "Reply": "(With FLAG stopped-at-aldersford) Walk through, all together, hand in hand.",
+    "Life": [
+     "Led the four through the ring at the last lamp, hand in hand, and nobody lost a thing.",
+     "Led the four through the ring at the last lamp, hand in hand, and came out lighter than they went in."
+    ]
+   }
+  ],
+  "ch12:s02": [
+   {
+    "Reply": "Read the labels as you pass.",
+    "Life": [
+     "Read the labels in the Arrears, all in one careful hand, and would know that hand again.",
+     "Read the labels in the Arrears until they were too sad to go on with."
+    ]
+   }
+  ],
+  "ch12:s08": [
+   {
+    "Reply": "(With FLAG captain-trusts) Find the Host's captain in the front rank. \"One at a time. In order. As you were taught.\"",
+    "Life": [
+     "Told a dead army to wait its turn, and a third of it did.",
+     "Told a dead army to wait its turn. It could not hear."
+    ]
+   }
+  ],
+  "ch12:s09": [
+   {
+    "Reply": "Leave her on her step, and find the bottom yourselves.",
+    "Life": [
+     "Found the bottom of the Arrears by a hand-lamp, the one place there that is not a shelf.",
+     "Found the bottom of the Arrears by a hand-lamp, the long way, and it took its toll."
+    ]
+   }
+  ],
+  "ch12:s10": [
+   {
+    "Reply": "Watch the child's mouth.",
+    "Life": [
+     "Watched a child call a name three hundred years ago, and caught the shape of it.",
+     "Watched a child call a name three hundred years ago, too far off to hear."
+    ]
+   }
+  ],
+  "ch13:s02": [
+   {
+    "Reply": "(With FLAG read-the-shape) Put the shape you already have against the Chandler's mouth.",
+    "Life": [
+     "Read a king's name off a Chandler's lips, and did not say it.",
+     "Read a king's name off a Chandler's lips, slowly, on a very cold floor, and did not say it."
+    ]
+   },
+   {
+    "Reply": "(Without FLAG read-the-shape) Read the Chandler's mouth.",
+    "Life": [
+     "Read a king's name off a Chandler's lips, and did not say it.",
+     "Read a king's name off a Chandler's lips, slowly, on a very cold floor, and did not say it."
+    ]
+   }
+  ],
+  "ch05:s06": [
+   {
+    "Reply": "\"{hero}, get us in quietly.\"",
+    "Life": [
+     "Crept past two clerks and a game of cards to have a look at a very large book.",
+     null
+    ]
+   }
+  ]
+ },
+ "Kept": "Kept hold of the reason in a room that takes reasons, and led the way to the box."
+}

@@ -60,15 +60,15 @@ class Chapter13(unittest.TestCase):
         w._effects(['BREAK-PROMISE nobody-whole']); self.assertNotIn('wife-walks', w.flags); self.assertIn('wife-taken-back', w.flags)
         back = [l for l in w.journal.lines if l.get('Bought')]; self.assertEqual(len(back), 2)
         out = w._effects(['BREAK-PROMISE no-crown'])
-        self.assertTrue(all(l['Gone'] and l['Text'] is None and l.get('Kept') for l in back)); self.assertTrue(any('2 lines go back' in l for l in out))
+        self.assertTrue(all(l['Gone'] and l['Text'] is None and l.get('Kept') for l in back)); self.assertTrue(any('Two lines go back' in l for l in out))
         self.assertFalse(any(f.startswith('bought=') for f in w.flags))
         self.assertEqual(w._effects(['BREAK-PROMISE no-crown'])[1:], [])               # nothing left to take
 
     def test_the_crown_is_asked_twice_and_one_of_you_stays(self):
         w = at(W(), 'ch13:s08'); w.pick(0)
-        self.assertEqual(w.scene['Stage'], 'choose'); self.assertEqual(len(w.price_choices()), 4)
+        self.assertEqual(w.scene['Stage'], 'choose'); self.assertEqual(len(w.price_choices()), 5)     # 0.15.5: the four, and "None of us"
         name = w.party[2]['Name']; w.choose_price(2); self.assertEqual(len(w.price_choices()), 2); self.assertEqual(len(w.party), 4)
-        w.choose_price(1); self.assertEqual(len(w.price_choices()), 4)                  # "No": choose again
+        w.choose_price(1); self.assertEqual(len(w.price_choices()), 5)                  # "No": choose again
         w.choose_price(2); w.choose_price(0)
         self.assertEqual([h['Name'] for h in w.party].count(name), 0); self.assertEqual(len(w.party), 3); self.assertIn('crowned=%s' % name, w.flags)
         self.assertEqual(w.scene['Stage'], 'after')

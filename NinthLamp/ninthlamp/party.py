@@ -4,7 +4,7 @@ Owner decisions (11-30): four heroes built by the player; a ready party offered;
 The READY party's names are SAMPLES for the mockup and the tests only (Galen, Elspet, Celyn, Idwal; Brannoc renamed Idwal by Shakespeare 12-02, names pass by Gandor 09:54). They passed
 Gandor's names check on 12-02 09:54 (K9 9).
 """
-from . import rules
+from . import growth, rules
 
 READY = [
     {'Name': 'Galen', 'Species': 'Human', 'Class': 'Fighter', 'Order': ('STR', 'CON', 'DEX', 'WIS', 'CHA', 'INT'),
@@ -41,12 +41,35 @@ def build(spec, level=1):
     hero = {'Name': spec['Name'], 'Species': spec['Species'], 'Class': spec['Class'], 'Level': level,
             'Abilities': scores, 'Skills': tuple(spec['Skills']), 'Stance': spec.get('Stance', 'hold the line'),
             'Threads': dict(spec['Threads']), 'First': spec.get('First', ''), 'Memory': spec.get('Memory', '')}
-    hero['MaxHp'] = hero['Hp'] = rules.max_hp(hero['Class'], level, scores['CON'])
+    hero['MaxHp'] = hero['Hp'] = growth.max_hp(hero)
+    for key, got in (spec.get('Made') or {}).items():               # 0.18.0: what the player answered on the first pages
+        if key in growth.due(hero) and not (key == 'people' and got['Skills'][0] in hero['Skills']):       # it came another way meanwhile
+            growth.put(hero, key, got)
     return hero
 
 
+def make(specs, level=1, leave=None):
+    """0.18.0: the four from their specs, every question answered: by the player where they did ('Made'), as it is lit where they did not.
+    A class's skill that the background gives already makes room for another of the class's. leave: (which of them, a question not to answer), for its page."""
+    from . import skills
+    out = []
+    for i, s in enumerate(specs):
+        got = s.get('Made') or {}
+        bare = build(dict(s, Made=None), level)
+        back = got.get('back') or growth.Page(bare, 'back').got()
+        s = dict(s, Made=dict(got, back=back), Skills=skills.theirs(s, s.get('Suggested') or s['Skills'], growth.BACKGROUNDS[back['Name']][0]))
+        if leave and leave[0] == i:
+            s['Made'].pop(leave[1], None)
+        out.append(build(s, level))
+    for i, h in enumerate(out):
+        growth.as_lit(h, keys=[k for k in growth.due(h) if k != leave[1]] if leave and leave[0] == i else None, others=[k for o in out if o is not h for k in o['Skills']])
+        h['Hp'] = h['MaxHp']
+    return out
+
+
 def ready_party(level=1):
-    return [build(s, level) for s in READY]
+    """The four as they come."""
+    return make(READY, level)
 
 
 def write_threads(journal, hero):

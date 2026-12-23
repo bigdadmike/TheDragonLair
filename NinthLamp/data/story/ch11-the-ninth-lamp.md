@@ -16,7 +16,7 @@ Replies:
 - "Eight days. Go."  
   Leads to: Do: FLAG sea-road; LEVEL-UP 10. Then Scene 2.
 - (With FLAG ysmay-with-us) "Can a tithe-ship carry the living?"  
-  Leads to: "She has carried worse," says Ysmay. Then Scene 2.
+  Leads to: "She has carried worse," says Ysmay. Do: FLAG sea-road; LEVEL-UP 10. Then Scene 2.
 
 ### Scene 2: The Banks
 
@@ -38,7 +38,7 @@ On the sixth night, rounding the headland, you see two things at once. Up the ri
 
 Replies:
 
-- Put in at Aldersford. Mother Bellamy, the tenth child, the ones you lit it for.  
+- Put in at Aldersford. Mother Bellamy, and Ninth, and the ones you lit it for.  
   Leads to: Tags: MERCY, GENEROUS, BIG. Do: FLAG stopped-at-aldersford. Then Scene 4.
 - (Without FLAG struck-oswin) Sail on to Wickmere. You made Oswin a promise first.  
   Leads to: Tags: LOYAL, BIG. Do: FLAG straight-to-wickmere. Then Scene 5.
@@ -47,7 +47,7 @@ Replies:
 
 ### Scene 4: Aldersford Again
 
-The ring round the Ninth is thinner than you feared: the village has lit every candle it owns and stands in the light with them. Mother Bellamy meets you at the green with her sleeves rolled up. "We kept it," she says. "The children kept it, mostly. They say the words with it every dusk now. They are not supposed to know them." The tenth child, the girl from the first week, is standing at the foot of the lamp with her hand on the stone.
+The ring round the Ninth is thinner than you feared: the village has lit every candle it owns and stands in the light with them. Mother Bellamy meets you at the green with her sleeves rolled up. "We kept it," she says. "The children kept it, mostly. They say the words with it every dusk now. They are not supposed to know them." Ninth, the girl from the first week, is standing at the foot of the lamp with her hand on the stone.
 
 Replies:
 
@@ -122,7 +122,7 @@ Replies:
 
 ### Scene 10: The Ring Closes
 
-At dusk the ring stands up, all of it, and comes one step closer, and then another. It is not the walk of the last nights. The Reckoning has reached the sea, and the sea's debts are being called in all at once, and the Eighth is the only great lamp still burning on the whole King's Road. "Keep it lit until dawn," he says, getting slowly to his feet. "That is the whole of the job. It always was. And do not stand here with me. A lamp is not a wall. Meet them where the light ends." He starts to say the words.
+At dusk the ring stands up, all of it, and comes one step closer, and then another. It is not the walk of the last nights. The Reckoning has reached the sea, and the sea's debts are being called in all at once, and of all the great lamps on the King's Road only two still burn, the Ninth and this one. "Keep it lit until dawn," he says, getting slowly to his feet. "That is the whole of the job. It always was. And do not stand here with me. A lamp is not a wall. Meet them where the light ends." He starts to say the words.
 
 Replies:
 

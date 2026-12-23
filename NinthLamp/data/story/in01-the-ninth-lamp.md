@@ -34,7 +34,7 @@ She climbs the rungs as if she has done it a hundred times. She takes a grey clo
 Replies:
 
 - Hold still. Do not breathe.  
-  Leads to: Check: Luck, DC 10. Success: nobody in the ring turns your way. Failure: one of them does, a boy with a slate, and looks at you for a long moment, and then looks away, politely. Then Scene 4.
+  Leads to: Check: Luck, DC 10. Success: nobody in the ring turns your way. Failure: one of them does, an old schoolmaster with a slate, and looks at you for a long moment, and then looks away, politely. Then Scene 4.
 - Shut the door.  
   Leads to: Scene 4.
 
@@ -49,7 +49,7 @@ Replies:
 
 ### Scene 5: What Gwilym Does
 
-The woman in grey is walking away, west, toward the river, with her slate under her arm and the dark all round her as if it were a coat. Behind you, your daughter is safe and still asleep; you will find in the morning that she has kept her name, and that the girl next door has not. This is the last thing you decide tonight, and you will not get to decide it again.
+The woman in grey is walking away, toward the river, with her slate under her arm and the dark all round her as if it were a coat. Behind you, your daughter is safe and still asleep; you will find in the morning that she has kept her name, and that the girl next door has not. This is the last thing you decide tonight, and you will not get to decide it again.
 
 Replies:
 

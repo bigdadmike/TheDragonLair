@@ -41,8 +41,8 @@ class Chapter12(unittest.TestCase):
         w.journal.strike(b)                                             # struck in a lost fight: not chosen
         before = w.journal.memories(c); w.journal.dark_takes(1)
         out = w._effects(['UNBURN-CHOSEN 1'])
-        self.assertTrue(any(words in l for l in out)); self.assertEqual(mine['Text'], words); self.assertFalse(mine['Gone'])
-        self.assertTrue(any(l.startswith('%s looks along the shelf' % b) for l in out))
+        self.assertTrue(any(words.split(': ', 1)[-1] in l for l in out)); self.assertEqual(mine['Text'], words); self.assertFalse(mine['Gone'])
+        self.assertTrue(any(b in l and 'along the shelf' in l for l in out))
         self.assertEqual(sum(1 for l in out if 'takes one down' in l), 1)
         self.assertIsNone(w.journal.unburn(a))                          # one line each, once
 

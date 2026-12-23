@@ -1,4 +1,5 @@
 {
+ "Past": "LONG AGO.",
  "_about": "NL-68 (Gandor desk 12-09): interlude 2 (Leofric), told in scenes on chapter 3's maps with no triggers but its start.",
  "Chapter": "in02",
  "Start": {
@@ -142,6 +143,23 @@
    "Cost": 1,
    "Enter": true,
    "Tile": "roof"
+  },
+  "b": {
+   "Name": "the toll bridge",
+   "Walk": true,
+   "Cost": 1,
+   "Board": ".",
+   "Tile": "cobble"
+  },
+  "g": {
+   "Name": "an old stone, nearly sunk",
+   "Walk": false,
+   "Tile": "shrine"
+  },
+  "G": {
+   "Name": "an old stone, nearly sunk",
+   "Walk": false,
+   "Tile": "shrine"
   },
   "D": {
    "Name": "a way down",
@@ -525,6 +543,97 @@
     "AppearsAt": "the edge of sight",
     "Src": "Gandor K6 2.1"
    }
+  },
+  "tollbridge": {
+   "Kind": "town",
+   "Name": "the toll bridge, three hundred years ago",
+   "Picture": "tollbridge.png",
+   "_about": "Duet 0.15.5: the scene is told here, so the picture behind it is this place.",
+   "Rows": [
+    "TTTTTTTTTTTTT~~~TTTTTTTT",
+    "TTTTT.....T.T~~~T.T.T.T.",
+    ".\"\"\"\"\"\"\".....~~~.\"\"\"\"\"\".",
+    ".\"\"\"\"\"\"\".....~~~.\"\"\"\"\"\".",
+    ".\"\"\"\"\"\"\".###.~~~.\"\"\"\"\"\".",
+    ".........###.~~~........",
+    ".........#/#.~~~..===...",
+    "=============bbb===L====",
+    "......-.....D~~~..===...",
+    "..||||-||||..~~~........",
+    "..|##..gg.|..~~~........",
+    "..|#/.g..G|..~~~........",
+    "..|##g.g..|..~~~........",
+    ".T|||||||||..~~~T.......",
+    "TTTTTTTTTTTTT~~~TTTTTTTT"
+   ],
+   "Exit": "edge",
+   "EdgeNote": "Not that way. The bridge, the toll-man and the churchyard are all here.",
+   "Lamps": [
+    {
+     "Id": "fourteenth",
+     "Name": "the Fourteenth",
+     "At": [
+      19,
+      7
+     ],
+     "Lit": false,
+     "LightsWholeMap": true,
+     "LitBy": "scene:in02:s04"
+    }
+   ],
+   "Places": [
+    {
+     "Id": "tollhouse",
+     "Name": "the toll house",
+     "Area": [
+      [
+       9,
+       4
+      ],
+      [
+       11,
+       6
+      ]
+     ],
+     "Goes": null
+    },
+    {
+     "Id": "churchyard",
+     "Name": "the churchyard",
+     "Area": [
+      [
+       2,
+       9
+      ],
+      [
+       10,
+       13
+      ]
+     ],
+     "Goes": null
+    },
+    {
+     "Id": "footing",
+     "Name": "the footing under the first arch",
+     "Area": [
+      [
+       12,
+       8
+      ],
+      [
+       12,
+       8
+      ]
+     ],
+     "Goes": null
+    }
+   ],
+   "People": [],
+   "Triggers": [],
+   "Posts": [],
+   "Gates": [],
+   "Tokens": [],
+   "Touches": []
   }
  },
  "Words": {
@@ -540,5 +649,48 @@
  "Player": {
   "Look": "leofric",
   "_how": "play.py draws this one figure on the map in place of the party (Dexter NL-129)"
+ },
+ "SceneMaps": {
+  "_how": "Duet 0.15.5: the scene is told here, so the picture behind it is this place.",
+  "in02:s01": {
+   "Map": "tollbridge",
+   "At": [
+    11,
+    8
+   ],
+   "Facing": "N"
+  },
+  "in02:s02": {
+   "Map": "tollbridge",
+   "At": [
+    11,
+    8
+   ],
+   "Facing": "N"
+  },
+  "in02:s03": {
+   "Map": "tollbridge",
+   "At": [
+    11,
+    8
+   ],
+   "Facing": "N"
+  },
+  "in02:s04": {
+   "Map": "tollbridge",
+   "At": [
+    17,
+    7
+   ],
+   "Facing": "E"
+  },
+  "in02:s05": {
+   "Map": "tollbridge",
+   "At": [
+    14,
+    7
+   ],
+   "Facing": "E"
+  }
  }
 }

@@ -26,7 +26,7 @@ Replies:
 - Join the queue.  
   Leads to: Scene 3.
 - Go to the head of the queue and show your sashes.  
-  Leads to: Check: Persuasion, DC 14. Success: the queue lets you by, out of respect for the lamps. Failure: the queue lets you by out of fear of them, and nobody looks at you. Do: FLAG kelpmouth-afraid. Then Scene 3.
+  Leads to: Check: Persuasion, DC 14. Success: the queue lets you by, out of respect for the lamps. Failure: the queue lets you by out of fear of the sashes, and nobody looks at you. Do: FLAG kelpmouth-afraid. Then Scene 3.
 
 ### Scene 3: The Woman In The Queue
 
@@ -119,7 +119,7 @@ When it is done, the low black door is standing open on the grey, and nothing mo
 
 Replies:
 
-- Shut the door with {hero}'s hand-lamp lit.  
+- Shut the door with {hero:bearer}'s hand-lamp lit.  
   Leads to: It shuts. Do: FLAG door-shut; JOURNAL-LINE "We shut the door at the House of Arrears with a hand-lamp lit. It stayed shut." Then Scene 11.
 - Leave it open, and look through.  
   Leads to: Check: Wisdom save, DC 15. Success: you see a long grey road, and very far down it, a single great lamp, unlit, and someone sitting under it. Then you shut it. Do: FLAG looked-through. Failure: the grey looks back at {hero}, and something small goes out into it. Then you shut it. Do: DARK-TAKE 1; FLAG looked-through. Then Scene 11.
@@ -138,7 +138,8 @@ Replies:
 
 ### Scene 12: The Host
 
-Sister Ebba, the newest of Mother Eluned's grey people, catches you at the gate before you go. She is out of breath. "Abbess says to tell you. The owed dead that came through the door last night: there are more of them on the other side than there were. Many more. They are gathering at the old field of Coldbrook, in the east, where the great battle was. A host, she says. She says the king is counting." She hands you a receipt, signed with a candle in a ring.
+(Without FLAG bell-left) Sister Ebba, the newest of Mother Eluned's grey people, catches you at the gate before you go. She is out of breath. "Abbess says to tell you. The owed dead that came through the door last night: there are more of them on the other side than there were. Many more. They are gathering at the old field of Coldbrook, in the east, where the great battle was. A host, she says. She says the king is counting." She hands you a receipt, signed with a candle in a ring.
+(With FLAG bell-left) Sister Ebba, the newest of Mother Eluned's grey people, catches you at the gate before you go. She is out of breath. "Abbess says to tell you. The owed dead behind the door: they stopped calling last night, and this morning there are more of them than there were. Many more. They are gathering at the old field of Coldbrook, in the east, where the great battle was. A host, she says. She says the king is counting." She hands you a receipt, signed with a candle in a ring.
 
 Replies:
 

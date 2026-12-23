@@ -38,8 +38,10 @@ class Board(object):
         self.tokens[tid] = tok
         return tok
 
+    still = False                         # 0.18.0: whoever moves now cannot: every free square reads as taken
+
     def at(self, x, y):
-        return next((t for t, v in self.tokens.items() if v['X'] == x and v['Y'] == y and not v['Down']), None)
+        return next((t for t, v in self.tokens.items() if v['X'] == x and v['Y'] == y and not v['Down']), 'nobody' if self.still else None)
 
     def move(self, tid, x, y, speed=6):
         t = self.tokens[tid]

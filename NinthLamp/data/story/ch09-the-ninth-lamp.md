@@ -61,7 +61,7 @@ Replies:
 
 ### Scene 5: The Workshop
 
-Under the old capital, down a stair that smells of wax, is the workshop where seven Chandlers once sat round a table with a list. It is exactly as the interlude showed it, except that three hundred years have happened to it. The candles are stubs. The table is dust. On the table, held down by a pewter candlestick, is a single loose page in a hand you have seen in the margins of a court's book. It is not dusty at all.
+Under the old capital, down a stair that smells of wax, is the workshop where seven Chandlers once sat round a table with a list. It is just as they left it, except that three hundred years have happened to it. The candles are stubs. The table is dust. On the table, held down by a pewter candlestick, is a single loose page in a hand you have seen in the margins of a court's book. It is not dusty at all.
 
 Replies:
 
@@ -124,12 +124,14 @@ Replies:
 
 ### Scene 10: The Turning
 
-"He will want you stopped," says Ysmay. "He has paid me. So I will stop you, a little, for form's sake, and then I will step aside, because I am tired, and because I would like, before my new years start, to have done one honest thing." She lifts her hand. Out of the dark streets, from every side of the square, the owed dead begin to come: the third of the Host who would not stand down, and the fleet's drowned crews among them. The dark comes in with them, between the dead lamps. It is hungry here, in his own city, but it is not greedy: three things, the old stories say, and then it has had its due.
+(With FLAG host-stood-down) "He will want you stopped," says Ysmay. "He has paid me. So I will stop you, a little, for form's sake, and then I will step aside, because I am tired, and because I would like, before my new years start, to have done one honest thing." She lifts her hand. Out of the dark streets, from every side of the square, the owed dead begin to come: the third of the Host who would not stand down, and the fleet's drowned crews among them. The dark comes in with them, between the dead lamps. It is hungry here, in his own city, but it is not greedy: three things, the old stories say, and then it has had its due.
+
+(Without FLAG host-stood-down) "He will want you stopped," says Ysmay. "He has paid me. So I will stop you, a little, for form's sake, and then I will step aside, because I am tired, and because I would like, before my new years start, to have done one honest thing." She lifts her hand. Out of the dark streets, from every side of the square, the owed dead begin to come: the Host, whom nobody has let off, and the fleet's drowned crews among them. The dark comes in with them, between the dead lamps. It is hungry here, in his own city, but it is not greedy: three things, the old stories say, and then it has had its due.
 
 Replies:
 
 - (With FLAG offered-ysmay) "Then step aside now."  
-  Leads to: Check: Persuasion, DC 16. Success: she lowers her hand; the owed dead stop at the edge of the square and wait. Do: FLAG ysmay-stood-aside. Failure: she shakes her head, gently, and does not lower her hand. FIGHT first-lamp-square. Then Scene 11.
+  Leads to: Check: Persuasion or Performance, DC 16. Success: she lowers her hand; the owed dead stop at the edge of the square and wait. Do: FLAG ysmay-stood-aside. Failure: she shakes her head, gently, and does not lower her hand. FIGHT first-lamp-square. Then Scene 11.
 - Stand and light your hand-lamp.  
   Leads to: FIGHT first-lamp-square. Then Scene 11.
 

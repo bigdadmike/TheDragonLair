@@ -20,7 +20,7 @@ class Life(unittest.TestCase):
     def test_still_as_they_came_shrinks_as_you_choose(self):
         st = looks.new_setup()
         s = st['Seats'][0]
-        self.assertEqual(looks.as_they_came(s), ['name', 'kind', 'abilities', 'picture', 'voice', 'look', 'threads'])
+        self.assertEqual(looks.as_they_came(s), ['name', 'kind', 'abilities', 'background', 'skills', 'picture', 'voice', 'look', 'threads'])
         s['Name'] = 'Bryn'
         st['Row'] = looks.SEAT_ROWS.index('Class')
         looks.change(st, 'Class', 1)

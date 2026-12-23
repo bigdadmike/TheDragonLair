@@ -8,12 +8,18 @@ THE COMPANY: Viggo Ashdown, human fighter, the leader, easy and tired; Florian, 
 
 ### Scene 1: An Hour Behind, Again
 
-You are Viggo Ashdown, and you have been an hour late your whole life. The company walks west under the lamps toward Sevengates with nothing to show for a week's work. Florian is writing it all down by lamp light as he walks. Mina is saying a grace for a supper you do not have. Bertil is walking backwards, watching the road behind. "They had the box," says Florian, without looking up. "And the one with the box nearly used it on us. On you."
+You are Viggo Ashdown, and you have been an hour late your whole life. The company takes the long way round to Sevengates, under the lamps, with nothing to show for a week's work. Florian is writing it all down by lamp light as he walks. Mina is saying a grace for a supper you do not have. Bertil is walking backwards, watching the road behind.
+
+(Without FLAG weighed-the-patron) "They had the box," says Florian, without looking up. "And the one with the box nearly used it on us. On you."
+
+(With FLAG weighed-the-patron) "They had the box," says Florian, without looking up. "And they used it. On the man who pays us. They know what he owes now, and we do not."
 
 Replies:
 
-- "They did not. They let us go."  
+- (Without FLAG weighed-the-patron) "They did not. They let us go."  
   Leads to: Do: FACT-NUDGE company-doubting. Then Scene 2.
+- (With FLAG weighed-the-patron) "Then we should ask him."  
+  Leads to: Nobody says anything for a while. Do: FACT-NUDGE company-doubting. Then Scene 2.
 - "Next time we will be first."  
   Leads to: Do: FACT-NUDGE company-loyal. Then Scene 2.
 - Ask Bertil what he saw.  
@@ -58,7 +64,7 @@ Replies:
 
 ### Scene 5: On The Wall
 
-Late, the four of you sit on the ring wall above the third gate. Below you the city is being counted: men with candles and slates go from door to door, and at each door they make a mark. Florian is writing it down. Mina is not praying. Bertil says, "That is not a census. A census counts the living." Nobody asks him what he means. You look back east along the King's Road, at the line of great lamps going away into the dark, and you count them, for something to do.
+Late, the four of you sit on the ring wall above the third gate. Below you the city is being counted: men with candles and slates go from door to door, and at each door they make a mark. Florian is writing it down. Mina is not praying. Bertil says, "That is not a census. A census counts the living." Nobody asks him what he means. You look back along the King's Road, at the line of great lamps going away into the dark, and you count them, for something to do.
 
 Replies:
 

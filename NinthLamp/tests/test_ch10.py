@@ -99,12 +99,12 @@ class TollKey(unittest.TestCase):
         place = next(l['Text'] for l in w.journal.lines if l['Who'] == h['Name'] and (l['Text'] or '').startswith('place:'))
         out = w.pick(0)
         self.assertEqual(w.scene['Stage'], 'after')                          # no window: there is no choice
-        self.assertIn('The price, shown once: "%s"' % place, out)
+        self.assertIn('The price, shown once: "%s"' % w.whose(h['Name'], place.split(': ', 1)[1]), out)      # 0.15.4: without its label
         self.assertTrue(any('place: ----' in l for l in out))
         self.assertFalse(any((l['Text'] or '').startswith('place:') and l['Who'] == h['Name'] and not l['Gone'] for l in w.journal.lines))
         self.assertIn('the-toll-key', w.items)
         self.assertEqual(w.flags_value('key-holder'), h['Name'])
-        self.assertLess(out.index('The price, shown once: "%s"' % place), next(i for i, l in enumerate(out) if 'You have the Toll Key.' in l))
+        self.assertLess(out.index('The price, shown once: "%s"' % w.whose(h['Name'], place.split(': ', 1)[1])), next(i for i, l in enumerate(out) if 'You have the Toll Key.' in l))
 
     def test_a_hero_with_no_place_cannot_hold_it_another_takes_it(self):
         w = door()
@@ -171,7 +171,7 @@ class Door(unittest.TestCase):
         self.assertIsInstance(f, fight_mod.DoorFight)
         foes = [t for t in f.b.tokens.values() if t['Side'] == 'foe']
         self.assertEqual(len(foes), 6)
-        self.assertTrue(all(t['Hp'] == 24 and t['Ac'] == 13 for t in foes))
+        self.assertTrue(all(t['Hp'] == 93 and t['Ac'] == 13 for t in foes))
         self.assertEqual((fight_mod.DOOR_GUARD['Atk'], fight_mod.DOOR_GUARD['Dmg']), (5, (1, 8, 2)))
         self.assertEqual(len(f.order), 10)
 
@@ -201,16 +201,16 @@ class Door(unittest.TestCase):
             f = stair(w)
             while not f.hero_turn():
                 w.fight_do('end')
-            k, g = self._next_to(f, (3, 3))
+            k, g = self._next_to(f, (3, 4))
             self.assertTrue(f.can_light())
             out = f.light()
             roll = next(l for l in out if 'Athletics' in l)
             self.assertIn('DC 13', roll)
             text = ' '.join(out)
-            ok = 'goes back two squares' in text                              # K20 addendum 2 (NL-116): up to two
+            ok = 'goes back three squares' in text                            # 0.18.2 (Gandor 08:31): up to three
             self.assertNotEqual(ok, 'does not move' in text)
             seen.add(ok)
-            self.assertNotEqual(f.current(), k)                              # a shove is the hero's action: the turn passes
+            self.assertEqual(f.current() == k, k == 'Celyn')                 # 0.18.0: a thief's hands are quick; for the others a shove is the hero's action: the turn passes
         self.assertEqual(seen, {True, False})
 
     def test_where_a_shove_sends_a_guard(self):
@@ -273,7 +273,7 @@ class Door(unittest.TestCase):
         with open(os.path.join(HERE, 'view', 'play.py'), encoding='utf-8') as h:
             src = h.read()
         self.assertIn('THE SIXTH DOOR   round %d   pushed back %d', src)
-        self.assertIn('L shove a guard back toward the door: Athletics DC %d', src)
+        self.assertIn("'L push a guard %s: Athletics DC %d' % ('out of the door' if f.out_with() else 'three squares back', f.SHOVE_DC)", src)
 
 
 class Reckoning(unittest.TestCase):

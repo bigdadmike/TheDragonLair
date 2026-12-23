@@ -16,7 +16,7 @@ class Looks(unittest.TestCase):
     def test_house_rule_order_and_three_styles(self):
         self.assertEqual(looks.new_setup()['Step'], 'welcome')
         self.assertEqual([k for k, _, _ in looks.STYLES], ['story', 'thick', 'master'])
-        self.assertEqual([k for k, _ in looks.DICE], ['game', 'mine'])
+        self.assertEqual([k for k, _ in looks.DICE], ['game', 'mine', 'all'])
 
     def test_every_class_can_be_made_and_can_fight(self):
         for cls in rules.CLASSES:
@@ -40,6 +40,7 @@ class Looks(unittest.TestCase):
 
     def test_every_layer_cycles_through_its_options(self):
         st = looks.new_setup()
+        st['Seats'][0]['Figure'] = 'drawn'                       # a painted one is never bald
         for layer, options in looks.LAYERS:
             seen = set()
             for _ in options:
@@ -108,7 +109,7 @@ class K9(unittest.TestCase):
         for _ in range(len(looks.SWAPS)):
             looks.change(st, 'Swap', 1)
             h = looks.build_party(st)[0]
-            self.assertEqual(sorted(h['Abilities'].values()), sorted(rules.STANDARD_ARRAY))
+            self.assertEqual(sorted(h['Base'].values()), sorted(rules.STANDARD_ARRAY))            # 0.18.0: and three points of the background on them
 
     def test_offered_threads_and_voice_lines(self):
         self.assertEqual({k: len(v) for k, v in looks.offered().items()}, {'Person': 6, 'Place': 6, 'Promise': 6, 'Memory': 6})

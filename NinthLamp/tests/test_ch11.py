@@ -73,7 +73,7 @@ class Chapter11(unittest.TestCase):
         self.assertIsInstance(f, F.EighthFight); self.assertEqual(len(f.standing('foe')), 6); self.assertEqual(f.late, 2); self.assertTrue(f.lamp_lit)
         self.assertEqual(len(self._fight(('stopped-at-aldersford',)).fight.standing('foe')), 8)
         self.assertEqual(self._fight(style='master').fight.late, 3)
-        self.assertEqual((F.RING_DEAD['Hp'], F.RING_DEAD['Ac'], F.RING_DEAD['Atk'], F.RING_DEAD['Dmg']), (20, 14, 7, (1, 10, 4)))
+        self.assertEqual((F.RING_DEAD['Hp'], F.RING_DEAD['Ac'], F.RING_DEAD['Atk'], F.RING_DEAD['Dmg']), (26, 14, 7, (1, 10, 4)))
 
     def test_midnight_always_closes_and_it_cannot_be_torn(self):
         w = self._fight(); f = w.fight

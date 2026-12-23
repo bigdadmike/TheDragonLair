@@ -35,7 +35,7 @@ class Taps(unittest.TestCase):
         for _ in range(4):                       # the Next row, four heroes: the road starts
             if v.setup is None:
                 break
-            rows = len(play.looks.SEAT_ROWS)
+            rows = len(play.looks.seat_rows(v.setup['Seats'][v.setup['Seat']]))
             tap(v, ('row', rows))
         self.assertIsNone(v.setup, 'set out on the road by taps alone')
 

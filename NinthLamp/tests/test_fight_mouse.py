@@ -46,8 +46,8 @@ class ThePath(unittest.TestCase):
         self.assertTrue(steps)
         at = (t['X'], t['Y'])
         for dx, dy in steps:
-            self.assertEqual(abs(dx) + abs(dy), 1)
-            at = (at[0] + dx, at[1] + dy)
+            self.assertEqual(max(abs(dx), abs(dy)), 1)            # 0.15.8: at a slant too, and past a friend
+            at = f._landing(at[0], at[1], dx, dy)[:2]
             self.assertTrue(f.walkable(*at) and not f.b.at(*at))
         self.assertEqual(at, goal)
 
@@ -122,7 +122,7 @@ class TheMouse(unittest.TestCase):
     def test_click_a_foe_out_of_reach_says_so_and_a_foe_in_reach_is_struck(self):
         f = self.f
         me = f.tok(f.current())
-        far = [k for k in f.standing('foe') if k not in f.targets()]
+        far = [k for k in f.standing('foe') if k not in f.targets() and not f.walk_up(k)]      # 0.15.9: one she can walk up to, she walks up to
         if far:
             e = f.tok(far[0])
             self.click(self.square(e['X'], e['Y']))

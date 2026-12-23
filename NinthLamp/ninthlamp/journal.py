@@ -80,9 +80,23 @@ class Journal(object):
         if not pool:
             return False
         l = pool[-1]
+        l['Lost'] = l['Text']         # 0.15.5: for home(), and for nothing else
         l['Gone'] = True
         l['Text'] = None
         return True
+
+    def home(self):
+        """0.15.5: the ending where the king is named. Every line goes back to whoever held it, chosen, struck or taken. Returns how many.
+        A line an older save lost has no words left to give back, and stays a gap."""
+        n = 0
+        for l in self.lines:
+            words = l.get('Kept') or l.get('Lost')
+            if l['Gone'] and words:
+                l['Text'], l['Gone'] = words, False
+                n += 1
+            for k in ('Kept', 'Lost', 'Bought'):
+                l.pop(k, None)
+        return n
 
     def memories(self, who):
         return sum(1 for l in self.lines if not l['Gone'] and l['Kind'] == 'memory' and l['Who'] == who)
@@ -95,6 +109,7 @@ class Journal(object):
         for _ in range(min(n, len(pool))):
             l = rng.choice(pool)
             pool.remove(l)
+            l['Lost'] = l['Text']
             l['Gone'] = True
             l['Text'] = None
             self.unnoticed.append(l['Id'])
@@ -106,8 +121,17 @@ class Journal(object):
         n, self.unnoticed = len(self.unnoticed), []
         if not n:
             return []
-        return ['Somebody stops in the middle of a story. There was something here, and it is gone.'] if n == 1 else \
-               ['Over the fire you try to remember together, and there are %d places where nobody can.' % n]
+        lost = sum(1 for l in self.lines if l.get('Lost'))         # 0.18.2: the same sentence came at every camp
+        return [self.ONE_GONE[max(0, lost - 1) % len(self.ONE_GONE)]] if n == 1 else [self.MORE_GONE[lost % len(self.MORE_GONE)] % n]
+
+    ONE_GONE = ('Somebody stops in the middle of a story. There was something here, and it is gone.',
+                'Somebody hums the first half of a tune, and looks round for the rest of it, and nobody has it.',      # these and the next: Duet's stand-ins, Shakespeare's to change
+                'Somebody laughs at one of your own old jokes, and asks who made it.',
+                'Two of you tell the same evening two ways, and then one goes quiet, and lets the other have it.',
+                'In the night somebody says, "What was I going to tell you?" and nobody can help.')
+    MORE_GONE = ('Over the fire you try to remember together, and there are %d places where nobody can.',
+                 'Somebody goes through all of it from the beginning, aloud, the way you count sheep. %d of them are not there.',
+                 'You read the journal to each other by the fire, and %d times the reader turns the page and has nothing to say.')
 
     def recap(self, who=None):
         return [(GAP if l['Gone'] else l['Text']) for l in self.lines if who is None or l['Who'] == who]

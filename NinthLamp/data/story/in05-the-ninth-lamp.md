@@ -56,7 +56,7 @@ Replies:
 
 Replies:
 
-- Go back to the party.  
+- Come back to your own time.  
   Leads to: END OF CHAPTER.
 
 ## FACTS (read by later chapters)

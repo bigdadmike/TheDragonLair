@@ -22,7 +22,7 @@ Replies:
 ### Scene 2: The Slope Bears You
 
 The grey slope takes your weight. It is like walking on a frozen pond that has decided to trust you. The light is the inside of a pearl, and it comes from nowhere, and the hand-lamp looks small and yellow and honest in it. Shelves begin at once, on both sides, and go down farther than the eye does.
-(With FLAG ysmay-with-us) Ysmay walks a little ahead. With every twenty steps she is a year younger. By the first landing she is a woman of fifty, and she will not look at her hands.
+(With FLAG ysmay-with-us) Ysmay walks a little ahead. With every twenty steps she is a year younger. By the first landing her coat has begun to be too big for her, and she will not look at her hands.
 (With FLAG ysmay-sleeps) The step of the oldest lamp was empty when you passed it. Her coat was folded on it. She has gone down ahead of you.
 
 Replies:
@@ -114,7 +114,9 @@ Replies:
 
 ### Scene 8: The Debts Come Home
 
-There is a sound like rain, above, and then it is on the slope. The owed dead have reached the end of the road and turned round. They are coming down past the door in their thousands, the Host's last third in its ranks and the tithe-fleet's crews behind, and they have not come to pay. They have come for what is theirs. They do not want yours. But they are not reading labels, and a crowd that size will have every shelf on the slope down in an hour, the living's with the dead's: every burned line of everyone still breathing on the King's Road, trodden into the grey.
+(With FLAG host-stood-down) There is a sound like rain, above, and then it is on the slope. The owed dead have reached the end of the road and turned round. They are coming down past the door in their thousands, the Host's last third in its ranks and the tithe-fleet's crews behind, and they have not come to pay. They have come for what is theirs. They do not want yours. But they are not reading labels, and a crowd that size will have every shelf on the slope down in an hour, the living's with the dead's: every burned line of everyone still breathing on the King's Road, trodden into the grey.
+
+(Without FLAG host-stood-down) There is a sound like rain, above, and then it is on the slope. The owed dead have reached the end of the road and turned round. They are coming down past the door in their thousands, the Host in its ranks and the tithe-fleet's crews behind, and they have not come to pay. They have come for what is theirs. They do not want yours. But they are not reading labels, and a crowd that size will have every shelf on the slope down in an hour, the living's with the dead's: every burned line of everyone still breathing on the King's Road, trodden into the grey.
 The king has gone white. He does not call for anyone. He has nobody to call. He steps in front of the nearest shelf himself, with his arms out, like a man in front of a bookcase in a flood.
 "Do not fight them," he says, quite steadily. "They are owed. They are only in a hurry. Stand at a shelf and it stands. Leave one and it goes over. It is the shelves that want keeping, not the dead that want killing."
 
@@ -123,7 +125,7 @@ Replies:
 - Stand with him. Hold the shelves.  
   Leads to: FIGHT the-arrears. Then Scene 9.
 - (With FLAG captain-trusts) Find the Host's captain in the front rank. "One at a time. In order. As you were taught."  
-  Leads to: Check: Persuasion, DC 15. Success: he looks at you, and at the shelves, and remembers being a soldier. A third of the front falls into file. Do: FLAG host-in-file. Failure: he cannot hear you over the rest. Then FIGHT the-arrears. Then Scene 9.
+  Leads to: Check: Persuasion or Intimidation, DC 15. Success: he looks at you, and at the shelves, and remembers being a soldier. A third of the front falls into file. Do: FLAG host-in-file. Failure: he cannot hear you over the rest. Then FIGHT the-arrears. Then Scene 9.
 - (With FLAG chandler4-cut-the-back) Hold up the Seal: "Every debt here is acknowledged. Wait your turn."  
   Leads to: The front rank stops as if it had walked into a counter. It will not hold them all, and it will not hold them long. Do: FLAG seal-held-the-front. Then FIGHT the-arrears. Then Scene 9.
 

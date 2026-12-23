@@ -66,7 +66,7 @@ class TestGem83Rulings(unittest.TestCase):
                 # CAMP always restores full HP; items stay untouched (no untracked oil inventory mutation)
                 self.assertTrue(all(h['Hp'] == h['MaxHp'] for h in w.party))
                 self.assertEqual(w.items, before_items)
-                self.assertTrue(any('CAMP.' in ln for ln in out), out)
+                self.assertTrue(any('Everyone sleeps' in ln for ln in out), out)
                 self.assertEqual(w.scene['Next'], 'ch02:s06')
 
                 min_pass_face = 9 if style == 'story' else 11

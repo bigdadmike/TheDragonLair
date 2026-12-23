@@ -57,7 +57,7 @@ class Talk(unittest.TestCase):
                 w.ask(leave)
                 self.assertIsNone(w.talking, at)
                 n += 1
-        self.assertEqual(n, 48 * 3)
+        self.assertEqual(n, 49 * 3)                                  # 0.15.5: and Oswin on his step at the end
 
     def test_everybody_through_the_windows_own_keys(self):
         for ch, mid, p in everybody():

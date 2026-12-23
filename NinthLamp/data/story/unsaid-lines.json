@@ -1,0 +1,89 @@
+{
+ "_": "0.15.11, Duet: STAND-IN lines for the checks whose scene says nothing back (Quill or Shakespeare to write them for good). Key: the reply as the chapter has it.",
+ "ch01:s04": {
+  "Unhook the horse from the cart first.": {
+   "Failure": "The horse will not have it. It stands with its ears back and its eyes on the dark, and every buckle you touch it pulls tight again. In the end you leave it where the light is."
+  }
+ },
+ "ch01:s09": {
+  "\"{hero}, look at the knot.\"": {
+   "Failure": "It is a knot. It is a very neat one. Beyond that it keeps its own counsel."
+  },
+  "\"{hero}, keep watch while we work.\"": {
+   "Failure": "The green is empty. The green goes on being empty, right up until it is not."
+  }
+ },
+ "ch01:s10": {
+  "\"What do you owe?\"": {
+   "Failure": "Nobody answers. They look at you the way people look at a clock."
+  }
+ },
+ "ch02:s02": {
+  "\"{hero}, how far before nightfall?\"": {
+   "Failure": "Hard to say. The river bends, the willows all look like the same willow, and the light is going."
+  }
+ },
+ "ch02:s03": {
+  "\"{hero}, watch the ploughmen.\"": {
+   "Failure": "Six men, six horses, and a very straight furrow. Whatever they are doing it for, it does not show from here."
+  }
+ },
+ "ch02:s06": {
+  "\"{hero}, look at the cord.\"": {
+   "Failure": "You have seen that knot before, and you cannot think where. It is like having a name on the tip of your tongue."
+  },
+  "\"{hero}, search the reeds.\"": {
+   "Failure": "Reeds, mud, and a moorhen with strong opinions. If there is anything else in there, the river has it."
+  }
+ },
+ "ch02:s08": {
+  "\"Who told you it would come back?\"": {
+   "Failure": "\"People who know,\" she says, and pours. Her face tells you nothing. She has had forty years of children trying to read it."
+  }
+ },
+ "ch03:s01": {
+  "\"{hero}, what do the posts have in common?\"": {
+   "Failure": "They are mile-posts, with cord on them. If there is a rule to which ones, it walks along beside you all morning and does not introduce itself."
+  }
+ },
+ "ch03:s04": {
+  "Push to the front, where you can see the book.": {
+   "Failure": "Nobody pushes back. They only do not move, with their candles held very straight, and you listen from where you are."
+  }
+ },
+ "ch03:s05": {
+  "\"{hero}, watch the magistrate.\"": {
+   "Failure": "She sits with her hands folded and her face as still as a page. Whatever she is thinking, she has thought it before, and often."
+  }
+ },
+ "ch04:s01": {
+  "\"{hero}, look at the odd stone.\"": {
+   "Failure": "A different stone, from a different quarry. Bridges get mended. You think no more about it, and then you do, and it is still only a stone."
+  }
+ },
+ "ch04:s06": {
+  "(With FLAG undercroft-bare) Leave the nest be, and reach past it.": {
+   "Success": "Something in the nest turns over, sighs, and goes back to sleep. The box comes away from the floor without a sound."
+  }
+ },
+ "ch06:s02": {
+  "\"{hero}, what are the flags?\"": {
+   "Failure": "Grey, square, and the same on every quay. You were told what that means once, by somebody who was sure you would not need it."
+  }
+ },
+ "ch08:s08": {
+  "Speak the lamp words to it, all three lines.": {
+   "Failure": "It listens to all three lines, with its head on one side. \"Promise,\" it says again, and it does not step aside."
+  }
+ },
+ "ch10:s07": {
+  "\"{hero}, who wrote 'Not yet'?\"": {
+   "Failure": "Somebody with a nail, an unsteady hand, and a reason. The scratches do not say who."
+  }
+ },
+ "ch11:s02": {
+  "Count the dead, as the novice did.": {
+   "Failure": "You get as far as four hundred, and one of them looks up, and you have to start again. After the third time you stop."
+  }
+ }
+}

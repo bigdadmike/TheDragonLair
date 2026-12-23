@@ -525,6 +525,110 @@
     "AppearsAt": "the edge of sight",
     "Src": "Gandor K6 2.1"
    }
+  },
+  "sevengates": {
+   "Kind": "town",
+   "Name": "Sevengates",
+   "Picture": "sevengates.png",
+   "_about": "Duet 0.15.5: the scene is told here, so the picture behind it is this place.",
+   "Rows": [
+    "#########################",
+    "#\"\"\"\"#......#....#\"\"\"\"\"\"#",
+    "#\"\"\"\"#......#....#\"\"\"\"\"\"#",
+    "#.....=====...=====....##",
+    "#.###.=...........=.##.##",
+    "#.#/#.=...####....=.#/.##",
+    "#.....=...#..#....=....##",
+    "#==========#/#=========##",
+    "#.....=...........=....##",
+    "#.##..=...........=.##.##",
+    "#.#/..=...........=.#/.##",
+    "#.....=====...=====....##",
+    "#..........===.........##",
+    "###########=L=###########"
+   ],
+   "Exit": "edge",
+   "EdgeNote": "Not that way. The ring wall goes all the way round, and tonight the city is the whole of it.",
+   "Lamps": [
+    {
+     "Id": "third-gate",
+     "Name": "the lamp over the Third Gate",
+     "At": [
+      12,
+      13
+     ],
+     "Lit": true,
+     "LightsWholeMap": true
+    }
+   ],
+   "Places": [
+    {
+     "Id": "council",
+     "Name": "the council hall",
+     "Area": [
+      [
+       10,
+       5
+      ],
+      [
+       13,
+       7
+      ]
+     ],
+     "Goes": null
+    },
+    {
+     "Id": "ferrand",
+     "Name": "Alderman Ferrand's house",
+     "Area": [
+      [
+       1,
+       4
+      ],
+      [
+       4,
+       6
+      ]
+     ],
+     "Goes": null
+    },
+    {
+     "Id": "counting-house",
+     "Name": "the counting house, the old wool hall",
+     "Area": [
+      [
+       19,
+       4
+      ],
+      [
+       22,
+       6
+      ]
+     ],
+     "Goes": null
+    },
+    {
+     "Id": "third-gate",
+     "Name": "the Third Gate",
+     "Area": [
+      [
+       11,
+       12
+      ],
+      [
+       13,
+       13
+      ]
+     ],
+     "Goes": null
+    }
+   ],
+   "People": [],
+   "Triggers": [],
+   "Posts": [],
+   "Gates": [],
+   "Tokens": [],
+   "Touches": []
   }
  },
  "Words": {
@@ -540,5 +644,48 @@
  "Player": {
   "Look": "viggo",
   "_how": "play.py draws this one figure on the map in place of the party (Dexter NL-129)"
+ },
+ "SceneMaps": {
+  "_how": "Duet 0.15.5: the scene is told here, so the picture behind it is this place.",
+  "in03:s01": {
+   "Map": "overworld",
+   "At": [
+    42,
+    6
+   ],
+   "Facing": "W"
+  },
+  "in03:s02": {
+   "Map": "overworld",
+   "At": [
+    49,
+    6
+   ],
+   "Facing": "W"
+  },
+  "in03:s03": {
+   "Map": "sevengates",
+   "At": [
+    12,
+    11
+   ],
+   "Facing": "N"
+  },
+  "in03:s04": {
+   "Map": "sevengates",
+   "At": [
+    12,
+    11
+   ],
+   "Facing": "N"
+  },
+  "in03:s05": {
+   "Map": "sevengates",
+   "At": [
+    12,
+    11
+   ],
+   "Facing": "N"
+  }
  }
 }

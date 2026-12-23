@@ -43,7 +43,7 @@ At dawn the owed dead do not go. They step back from the edge of the light by ex
 
 Replies:
 
-- Write to the party. (You do not know where they are.)  
+- Write to the four of them. (You do not know where they are.)  
   Leads to: You write it anyway, and put it in the lamp house, under the stone where you keep the spare wick. Do: FLAG oswin-wrote. END OF CHAPTER.
 - Go to bed. There is tomorrow's dusk to keep.  
   Leads to: Do: FLAG oswin-slept. END OF CHAPTER.

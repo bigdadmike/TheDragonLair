@@ -72,7 +72,7 @@ class NL116(unittest.TestCase):
         out = f.result(w.journal); self.assertFalse(any('It took' in l for l in out))
 
     def test_the_door(self):
-        self.assertEqual((F.DoorFight.SHOVE_SQUARES, F.DoorFight.DARK_CAP, F.OLDEST_LAMP_DARK_CAP, F.DoorFight.TURN_ON_STRIKER), (2, 3, 3, False))
+        self.assertEqual((F.DoorFight.SHOVE_SQUARES, F.DoorFight.DARK_CAP, F.OLDEST_LAMP_DARK_CAP, F.DoorFight.TURN_ON_STRIKER), (3, 3, 3, False))      # 0.18.2: three squares
         w = W('ch10', lvl=9); rows = F.parse_rows(world._load('ch10-the-ninth-lamp.md'), 'sixth-door')
         f = F.DoorFight(w.party, rows, bearer='')
         self.assertTrue(f.TURN_ON_STRIKER is False)
@@ -81,8 +81,10 @@ class NL116(unittest.TestCase):
         for k in list(f.b.tokens):
             if f.tok(k)['Side'] == 'foe' and k != e['Name']:
                 f.tok(k)['Down'] = True
-        e['X'], e['Y'] = f.door[0], 4; t['X'], t['Y'] = f.door[0], 5; f.SHOVE_DC = -50
-        out = f.light(); self.assertTrue(any('two squares' in l for l in out)); self.assertEqual(e['Y'], 2)
+        e['X'], e['Y'] = f.door[0], 5; t['X'], t['Y'] = f.door[0], 6; f.SHOVE_DC = -50
+        out = f.light(); self.assertTrue(any('three squares' in l for l in out)); self.assertEqual(e['Y'], 2)
+        if f.hero_turn() and f.current() == t['Name']:
+            out += f.end_turn()                                       # 0.18.0: a thief's shove costs no turn
         self.assertTrue(any('is getting up the way the dead do' in l for l in out)); self.assertFalse(e.get('Shoved'))   # it lost that turn, and only that one
 
     def test_the_square_starts_gathered(self):
@@ -124,11 +126,11 @@ class NL116(unittest.TestCase):
         self.assertEqual(len(w.journal.shelf(a)), 2); self.assertEqual(len(w.journal.shelf(b)), 1); self.assertEqual(w.journal.shelf(c), [])
         w.scene = {'Id': 'ch12:s07', 'Stage': 'pick', 'Said': []}
         out = w._effects(['UNBURN-CHOSEN 1'])
-        self.assertTrue(any('only of %s' % b in l for l in out)); self.assertTrue(any(l.startswith('%s looks along the shelf' % c) for l in out))
+        self.assertTrue(any(('only of %s' % b).lower() in l.lower() for l in out)); self.assertTrue(any(l.startswith('%s looks along the shelf' % c) for l in out))
         self.assertEqual(w.scene['ChooseUnburn'], [a]); self.assertTrue(w.scene['Choose'])
         w.scene['Stage'] = 'choose'
         ch = w.price_choices(); self.assertEqual([x['Text'] for x in ch], ['first of %s' % a, 'second of %s' % a])
-        out = w.choose_price(0); self.assertTrue(any('first of %s' % a in l for l in out)); self.assertEqual(w.scene['Stage'], 'after')
+        out = w.choose_price(0); self.assertTrue(any('irst of %s' % a in l for l in out)); self.assertEqual(w.scene['Stage'], 'after')
         self.assertEqual([l['Kept'] for l in w.journal.shelf(a)], ['second of %s' % a])
 
 
@@ -143,6 +145,7 @@ class NL116(unittest.TestCase):
         finally:
             rules.STYLE = old
         hs = {h['Class']: h for h in party.ready_party(11)}
+        hs['Cleric'] = party.build(party.READY[1], 11)               # as Gandor counted it: 0.18.0 gives them more Strength by then
         self.assertEqual(F.shelf_parts(hs['Fighter'])[1], 'Athletics'); self.assertEqual(F.shelf_parts(hs['Cleric'])[1], 'by will, WIS')
         self.assertGreater(sum(a for a, _ in F.shelf_parts(hs['Wizard'])[0]), sum(a for a, _ in rules.skill_parts(hs['Wizard'], 'Athletics')))
         w = W('ch13', lvl=11); w.count_set(12000, 9000, 40, 62); w.flags.append('reckoning=54')

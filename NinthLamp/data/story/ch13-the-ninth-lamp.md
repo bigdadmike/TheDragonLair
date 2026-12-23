@@ -168,7 +168,8 @@ Replies:
 ### Scene 10: Home
 
 It is a thousand miles, and you walk it, because none of you wants to arrive quickly.
-At the first camp on the road home you read the journal back, all of it, aloud, a page each. Where a line was burned you read the gap, and nobody fills it in.
+(Without FLAG ending-named) At the first camp on the road home you read the journal back, all of it, aloud, a page each. Where a line was burned you read the gap, and nobody fills it in.
+(With FLAG ending-named) At the first camp on the road home you read the journal back, all of it, aloud, a page each. Where a line was burned the words are there again, in the same hand, and whoever is reading stops, and reads it twice.
 (With FLAG ending-relit) The count of the owed dead stands where it stood. They have gone back to their work. They will be working when your grandchildren are old.
 (With FLAG ending-named) The count of the owed dead reads nothing. Somebody has ruled a line under it, in a small upright hand, and written: paid.
 (With FLAG ending-crowned) The count of the owed dead has not changed by one. But it has stopped rising, and under it, in a hand you know, is written: held.

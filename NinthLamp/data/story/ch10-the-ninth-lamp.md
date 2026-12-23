@@ -40,7 +40,9 @@ Replies:
 
 ### Scene 3: The Captain's Chest
 
-Captain Brassey is where he said he would be, on the quay, counting nothing. He takes you aboard the Patience himself. In the stern cabin, under Ysmay's chair, there is a sea-chest with a name burned into the lid: ALDWIN. Inside, folded very small, is an old Chandler's coat, a pair of spectacles, a letter in Ysmay's hand that begins "Dear heart", and on a cord, a key of plain dark iron that is warm to the touch.
+(Without FLAG knows-the-workshop) Captain Brassey is where he said he would be, on the quay, counting nothing. He takes you aboard the Patience himself.
+(With FLAG knows-the-workshop) Captain Brassey is sitting on the quay with his boots in the river, counting nothing. He followed her up from Kelpmouth; somebody had to. He takes you aboard the Patience himself.
+In the stern cabin, under Ysmay's chair, there is a sea-chest with a name burned into the lid: ALDWIN. Inside, folded very small, is an old Chandler's coat, a pair of spectacles, a letter in Ysmay's hand that begins "Dear heart", and on a cord, a key of plain dark iron that is warm to the touch.
 
 Replies:
 

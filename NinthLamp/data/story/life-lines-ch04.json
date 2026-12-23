@@ -4,7 +4,8 @@
  "Moments": {
   "ch04:s06": [
    {
-    "Reply": "(With FLAG undercroft-bare) Leave the nest be, and reach past it.",
+    "Reply": "(With FLAG undercroft-forgetting) Tie yourselves together with the grey cord, and say aloud, each step, why you came.",
+    "Who": "forgot",
     "Life": "Forgot, for a while, why we came, and was led by the hand."
    },
    {
@@ -15,6 +16,7 @@
   "ch04:s09": [
    {
     "Reply": "Use the Scale on Viggo's patron.",
+    "Who": "payer",
     "Life": "Weighed a stranger's debt on the Scale, and paid with the memory of a kindness."
    }
   ],

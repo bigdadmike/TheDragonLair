@@ -41,8 +41,8 @@ class Swing(unittest.TestCase):
     def test_the_roll_line_is_read(self):
         m = play.SWUNG.match('[ROLL] the shepherd, cold hands at Galen: d20 14 +3 attack = 17 vs AC 16. HIT.')
         self.assertEqual(m.groups(), ('the shepherd', 'Galen', 'HIT'))
-        m = play.SWUNG.match('[ROLL] Galen, longsword at the boy with the slate: d20 3 +5 attack = 8 vs AC 12 (advantage out of the dark: 3 and 1). MISS.')
-        self.assertEqual(m.groups(), ('Galen', 'the boy with the slate', 'MISS'))
+        m = play.SWUNG.match('[ROLL] Galen, longsword at the schoolmaster with the slate: d20 3 +5 attack = 8 vs AC 12 (advantage out of the dark: 3 and 1). MISS.')
+        self.assertEqual(m.groups(), ('Galen', 'the schoolmaster with the slate', 'MISS'))
         self.assertIsNone(play.SWUNG.match('[ROLL] Galen, initiative: d20 12 +1 DEX = 13'))
 
 

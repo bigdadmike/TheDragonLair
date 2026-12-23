@@ -23,7 +23,7 @@ Replies:
 
 ### Scene 2: Where The Road Ends
 
-Below the ford the river road leaves the King's Road and goes its own way, between willows, toward the coast. Mother Bellamy walks you to the turning. "Past here there are no lamps," she says. "There never were. Folk live down there, mind. They always have. They manage." She does not say how. The great lamp's light lies across the turning like a doorstep. Beyond it the willows are only shapes. {hero} has the hand-lamp, and it looks very small.
+Below the ford the river road leaves the King's Road and goes its own way, between willows, toward the coast. Mother Bellamy walks you to the turning. "Past here there are no lamps," she says. "There never were. Folk live down there, mind. They always have. They manage." She does not say how. The great lamp's light lies across the turning like a doorstep. Beyond it the willows are only shapes. {hero:bearer} has the hand-lamp, and it looks very small.
 
 Replies:
 
@@ -32,7 +32,7 @@ Replies:
 - "How do folk manage, down there?"  
   Leads to: Mother Bellamy says, "They keep their debts paid. Every one. They are very particular about it." Then Scene 3, with DARK-ON.
 - "{hero}, how far before nightfall?"  
-  Leads to: Check: Survival, DC 11. Success: a day's walk to the drowned mill, and a farm halfway where you might sleep under a roof. Do: FLAG knows-the-farm. Then Scene 3, with DARK-ON.
+  Leads to: Check: Survival or Nature, DC 11. Success: a day's walk to the drowned mill, and a farm halfway where you might sleep under a roof. Do: FLAG knows-the-farm. Then Scene 3, with DARK-ON.
 
 ### Scene 3: Fields At Dusk
 
@@ -71,7 +71,7 @@ Replies:
 - Sleep, and keep a watch.  
   Leads to: CAMP. A long rest outside the light: Do: DARK-TAKE 1 (unchosen, unshown). The camp scene is where the gaps are NOTICED; each hero who has burned a thread says their CampAfterBurn line. Then Scene 6.
 - Keep the hand-lamp lit all night and sit close.  
-  Leads to: Check: Luck, DC 11. Success: The hand-lamp holds until morning. The oil is spent. Do: CAMP. Failure: Before dawn the wick gutters, and the dark reaches in while everyone is still. The oil is spent. Do: DARK-TAKE 1; CAMP. Then Scene 6.
+  Leads to: Check: Luck, DC 11. Success: The hand-lamp holds until morning. The night's oil is spent. Do: CAMP. Failure: Before dawn the wick gutters, and the dark reaches in while everyone is still. The night's oil is spent. Do: DARK-TAKE 1; CAMP. Then Scene 6.
 
 ### Scene 6: The Drowned Mill
 

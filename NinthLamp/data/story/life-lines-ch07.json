@@ -33,6 +33,7 @@
   "ch07:s05": [
    {
     "Reply": "{hero:lighter} picks up what they burned first.",
+    "Who": "lighter",
     "Life": "Held, for a moment, something the lamps had burned. Did not know what it was."
    }
   ],

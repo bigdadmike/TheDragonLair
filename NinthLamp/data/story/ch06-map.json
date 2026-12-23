@@ -268,6 +268,81 @@
   }
  },
  "Maps": {
+  "patience": {
+   "Kind": "town",
+   "Name": "the Patience",
+   "Picture": "patience.png",
+   "Rows": [
+    "^^^^^^^^^^^^^^^^^^^^^^^^",
+    "~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~##############~~~~~",
+    "~~~~#,,,,,,,,,,,,,,##~~~",
+    "~~~#,,,,,,,,,,,,,,,,,#~~",
+    "~~~#,,,,,,,,x,,,,,,,,,#~",
+    "~~~#,,,,,,,,,,,,,,,,,,#~",
+    "~~~#,,,,,,,,,,,,,,,,,#~~",
+    "~~~~#,,,,,,,,,,,,,,##~~~",
+    "~~~~~##############~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~",
+    "^^^^^^^^^^^^^^^^^^^^^^^^"
+   ],
+   "Exit": "edge",
+   "_about": "Duet 0.15.5: the deck in chapter 6, scenes 7 to 10, on the picture Dexter made for chapter 11.",
+   "EdgeNote": "The rail. Below it the black water of the harbour.",
+   "Lamps": [
+    {
+     "Id": "patience",
+     "Name": "the Patience's lanterns",
+     "At": [
+      7,
+      6
+     ],
+     "Lit": true,
+     "LightsWholeMap": true,
+     "Sprite": false
+    }
+   ],
+   "Places": [
+    {
+     "Id": "helm",
+     "Name": "the helm",
+     "Area": [
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       7
+      ]
+     ],
+     "Goes": null
+    },
+    {
+     "Id": "rail",
+     "Name": "the rail",
+     "Area": [
+      [
+       8,
+       4
+      ],
+      [
+       16,
+       4
+      ]
+     ],
+     "Goes": null
+    }
+   ],
+   "People": [],
+   "Posts": [],
+   "Gates": [],
+   "Tokens": [],
+   "Touches": [],
+   "Triggers": []
+  },
   "aldersford": {
    "Kind": "town",
    "Name": "Aldersford",
@@ -585,7 +660,8 @@
       19,
       7
      ],
-     "Lit": true,
+     "Lit": false,
+     "LitBy": "flag:iverson-knocked|flag:iverson-refused|flag:fourteenth-lit-again|scene:ch06:s02",
      "LightsWholeMap": true
     }
    ],
@@ -791,6 +867,54 @@
    "At": [
     12,
     9
+   ],
+   "Facing": "S"
+  },
+  "ch06:s07": {
+   "Map": "patience",
+   "At": [
+    11,
+    6
+   ],
+   "Facing": "N"
+  },
+  "ch06:s08": {
+   "Map": "patience",
+   "At": [
+    6,
+    6
+   ],
+   "Facing": "W"
+  },
+  "ch06:s09": {
+   "Map": "patience",
+   "At": [
+    6,
+    6
+   ],
+   "Facing": "W"
+  },
+  "ch06:s10": {
+   "Map": "patience",
+   "At": [
+    6,
+    6
+   ],
+   "Facing": "W"
+  },
+  "ch06:s11": {
+   "Map": "kelpmouth",
+   "At": [
+    12,
+    9
+   ],
+   "Facing": "S"
+  },
+  "ch06:s12": {
+   "Map": "kelpmouth",
+   "At": [
+    12,
+    4
    ],
    "Facing": "S"
   }

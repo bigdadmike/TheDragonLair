@@ -1,4 +1,5 @@
 {
+ "Past": "LONG AGO.",
  "Touches": {
   "_how": "A tile that says one line when the party steps on it or bumps it (old-school: look at what you walk past). Says is empty until the words track writes it; an empty Says is silent. If, when present, must be true for the line to be said (the mile-stone waits until scene 6 has described it once)."
  },
@@ -306,7 +307,7 @@
       2
      ],
      "Lit": false,
-     "LitBy": "flag:coldbrook-lit"
+     "_lit": "0.15.9: three hundred years before the company lit it; it was lit on this map because a flag of today said so."
     }
    ],
    "Places": [

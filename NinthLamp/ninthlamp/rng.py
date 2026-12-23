@@ -136,6 +136,23 @@ def pop():
     return used
 
 
+def mark():
+    """The place of the stream in front, to come back to with back(): for trying something out (0.15.11)."""
+    s = _need()
+    return s, s.draws, s._r.getstate()
+
+
+def back(place):
+    s, s.draws, state = place
+    s._r.setstate(state)
+
+
+def aside(n, minimum, maximum):
+    """The nth number beside the stream from where it stands: nothing is drawn, and asked again it is the same number."""
+    s = _need()
+    return minimum + ((_Stream(day_seed(s.seed, s.draws * 8 + n + 1)).raw() * (maximum - minimum + 1)) >> 31)
+
+
 def is_pushed():
     return _held is not None
 

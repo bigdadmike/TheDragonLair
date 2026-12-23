@@ -64,7 +64,7 @@ class TheDeck(unittest.TestCase):
     def test_four_sailors_two_now_two_from_below(self):
         f, w = deck()
         self.assertEqual(len(f.standing('foe')), 2)
-        self.assertEqual(f.tok('a drowned sailor')['Hp'], 36)
+        self.assertEqual(f.tok('a drowned sailor')['Hp'], 64)       # 0.18.1: 46 in 0.16.0, 36 before the class abilities
         while f.round < 2 and not f.over:
             w.fight = f
             w.auto('fight') if f.hero_turn() else None

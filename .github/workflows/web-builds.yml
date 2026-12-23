@@ -52,7 +52,7 @@ jobs:
           build Starfall "The Marigold Compact" starfall data
           build Ashfall "Ashfall" ashfall data
           build SplitHorizon "Split Horizon" splithorizon data
-          build NinthLamp "The Ninth Lamp" ninthlamp view data portraits
+          build NinthLamp "The Ninth Lamp" ninthlamp view data portraits art
           build AlteredHorizon "Altered Horizon" altered view data portraits
           build Phoenix "Children of the Rift" phoenix view data art sound
           # CLEARANCE's first browser build (Webs WEB-02 wrapper). Last, and allowed to fail, so it never holds up the others.

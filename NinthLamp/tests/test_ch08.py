@@ -94,7 +94,7 @@ class ChapterEight(unittest.TestCase):
         for fid in ('coldbrook-ford', 'coldbrook-undercroft'):
             down, won = measure(fid, 60)
             self.assertLessEqual(down, 21, (fid, down))           # 35 % of 60
-            self.assertEqual(won, 60, fid)
+            self.assertGreaterEqual(won, 59, fid)                 # 0.16.0: 98 of 100 of a careless player's, as it was before (300 fights each)
 
 
 if __name__ == '__main__':

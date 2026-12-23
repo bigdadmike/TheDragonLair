@@ -306,7 +306,8 @@
       2
      ],
      "Lit": false,
-     "LitBy": "flag:coldbrook-lit"
+     "LitBy": "flag:coldbrook-lit",
+     "LightsWholeMap": true
     }
    ],
    "Places": [
@@ -370,6 +371,41 @@
     "AppearsAt": "the edge of sight",
     "Src": "Gandor K6 2.1"
    }
+  }
+ },
+ "SceneMaps": {
+  "_how": "0.15.9 (hand-play): the company stands where the scene is told, so the map behind it follows the story (as chapter 6 does).",
+  "ch08:s02": {
+   "Map": "coldbrook",
+   "At": [
+    5,
+    8
+   ],
+   "Facing": "E"
+  },
+  "ch08:s03": {
+   "Map": "coldbrook",
+   "At": [
+    8,
+    8
+   ],
+   "Facing": "N"
+  },
+  "ch08:s04": {
+   "Map": "coldbrook",
+   "At": [
+    11,
+    6
+   ],
+   "Facing": "N"
+  },
+  "ch08:s07": {
+   "Map": "coldbrook",
+   "At": [
+    19,
+    3
+   ],
+   "Facing": "N"
   }
  }
 }

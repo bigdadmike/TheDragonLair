@@ -152,8 +152,7 @@ class Window(unittest.TestCase):
         self.assertEqual(len(v.reply_rects), len(w.replies()))
         rect, i = v.reply_rects[0]
         play.handle(v, w, pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=rect.center))
-        self.assertEqual(w.scene['Stage'], 'after')
-        play.handle(v, w, pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(5, 5)))       # anywhere: go on
+        self.assertNotEqual((w.scene or {}).get('Id'), 'ch01:s01')          # 0.15.5: this reply says nothing back, so it goes straight on
         self.assertTrue(w.scene is None or w.scene['Stage'] != 'after' or w.scene['Id'] != 'ch01:s01')
 
     def test_a_click_on_the_tile_beside_her_is_the_arrow_key(self):

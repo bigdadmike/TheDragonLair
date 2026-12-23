@@ -469,6 +469,71 @@
    "Tokens": [],
    "Touches": [],
    "Triggers": []
+  },
+  "wickmere": {
+   "Kind": "town",
+   "Name": "Wickmere Cross",
+   "Rows": [
+    "TTTTTTTTTT,,TTTTTTTTTT",
+    "T..####...,,..####...T",
+    "T..#,,#...,,..#,,#...T",
+    "T..##/#...,,..##/#...T",
+    "T.........,,.........T",
+    "T..####..,,,,..####..T",
+    "T..#,,#..,LL,..#,,/..T",
+    "T..#,,/,,,LL,,,#,,#..T",
+    "=====,,,,,,,,,,,,,====",
+    "T......,,,,,,,,......T",
+    "T..####..,,,,..####..T",
+    "T..#,,#...,,...#,,#..T",
+    "T..##/#...,,...##/#..T",
+    "T.........,,.........T",
+    "TTTTTTTTTT,,TTTTTTTTTT"
+   ],
+   "Exit": "none",
+   "Lamps": [
+    {
+     "Id": "eighth",
+     "Name": "the Eighth",
+     "At": [
+      10,
+      6
+     ],
+     "Lit": true,
+     "LightsWholeMap": true,
+     "OutBy": "flag:ending-named|flag:ending-crowned"
+    }
+   ],
+   "Places": [
+    {
+     "Id": "lamp-house",
+     "Name": "the lamp house",
+     "Area": [
+      [
+       3,
+       5
+      ],
+      [
+       6,
+       7
+      ]
+     ],
+     "Goes": null
+    }
+   ],
+   "People": [
+    {
+     "Id": "oswin",
+     "At": [
+      9,
+      7
+     ],
+     "Talk": "ch11-talk.json:oswin"
+    }
+   ],
+   "Triggers": [],
+   "Picture": "wickmere-dusk.png",
+   "_about": "Duet 0.15.5: the end of the road. The Eighth stands dark where that ending says the lamps are out."
   }
  },
  "SceneMaps": {
@@ -542,6 +607,14 @@
    "At": [
     11,
     9
+   ],
+   "Facing": "N"
+  },
+  "ch13:s10": {
+   "Map": "wickmere",
+   "At": [
+    10,
+    8
    ],
    "Facing": "N"
   }

@@ -20,7 +20,7 @@ STANDARD_ARRAY = (15, 14, 13, 12, 10, 8)
 
 
 STYLE = 'thick'            # NL 0.3.0, the house rule: 'story' (+2 to the heroes' checks and attacks), 'thick', 'master'
-OWN_D20 = []               # the player's own rolls, typed in, used before the game's dice (story checks only)
+OWN_D20 = []               # the player's own rolls, typed in, used before the game's dice
 
 
 def d20():
@@ -28,6 +28,29 @@ def d20():
     if OWN_D20:
         return max(1, min(20, int(OWN_D20.pop(0))))
     return rng.randint(1, 20)
+
+
+# SRD 5.2.1: the two saving throws each class is trained in. 0.15.11 (hand-play): the save asked for 'Saves' on a hero, and nobody had ever been given any.
+SAVES = {'Barbarian': ('STR', 'CON'), 'Bard': ('DEX', 'CHA'), 'Cleric': ('WIS', 'CHA'), 'Druid': ('INT', 'WIS'), 'Fighter': ('STR', 'CON'),
+         'Monk': ('STR', 'DEX'), 'Paladin': ('WIS', 'CHA'), 'Ranger': ('STR', 'DEX'), 'Rogue': ('DEX', 'INT'), 'Sorcerer': ('CON', 'CHA'),
+         'Warlock': ('WIS', 'CHA'), 'Wizard': ('INT', 'WIS')}
+
+
+class DieWanted(Exception):
+    """0.15.11: a hero's d20 in a fight that the player has not rolled yet. World.fight_ask tries the order on a copy to find it."""
+    def __init__(self, hero, what, parts, dc, own, against):
+        Exception.__init__(self, hero)
+        self.check = {'Hero': hero, 'Skill': what, 'Parts': list(parts), 'Dc': dc, 'Own': bool(own), 'Against': against}
+
+
+ASKING = [False]            # True only while World.fight_ask tries an order
+
+
+def hero_d20(hero, what, parts, dc=None, own=True, against='DC'):
+    """One d20 of a hero's in a fight. own: rolled for what the hero does on their own turn; else a foe calls for it."""
+    if ASKING[0] and not OWN_D20:
+        raise DieWanted(hero, what, parts, dc, own, against)
+    return d20()
 
 
 def style_parts():

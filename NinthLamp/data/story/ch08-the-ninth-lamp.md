@@ -81,7 +81,7 @@ Replies:
 
 ### Scene 6: The Ford
 
-(Only if the party drew steel in Scene 4.) The ranks come down to the stream in good order, without hurry, the way soldiers do who have been doing this a very long time. They do not shout. Captain Roderick Amory fights beside them with an old sword and an apologetic face. In the middle of it, he calls across the water to you: "When you have had enough, say so, and we will stop. There is still the seal. There is still the lamp. I would still rather talk."
+The ranks come down to the stream in good order, without hurry, the way soldiers do who have been doing this a very long time. They do not shout. Captain Roderick Amory fights beside them with an old sword and an apologetic face. In the middle of it, he calls across the water to you: "When you have had enough, say so, and we will stop. There is still the seal. There is still the lamp. I would still rather talk."
 
 Replies:
 
@@ -92,18 +92,22 @@ Replies:
 
 ### Scene 7: The Dark Lamp Of Coldbrook
 
-The great lamp of Coldbrook stands on the far side of the valley on a mound that was a battlefield grave. It is dark; not wrapped, not put out, but dark as if it had never been lit. There is a door in its base, low and iron, and the words cut above it are the lamp words, the same as on every lamp on the road, but someone has scratched out the last line: "and one for whoever comes after". Behind the door is a stair going down.
+(Without FLAG rested-on-the-mound) The great lamp of Coldbrook stands on the far side of the valley on a mound that was a battlefield grave. It is dark; not wrapped, not put out, but dark as if it had never been lit. There is a door in its base, low and iron, and the words cut above it are the lamp words, the same as on every lamp on the road, but someone has scratched out the last line: "and one for whoever comes after". Behind the door is a stair going down.
+
+(With FLAG rested-on-the-mound) The lamp stands over you, dark as if it had never been lit, and the low iron door is where it was. Somebody ties the last knot, and somebody else says that it is too tight, and it is. Then there is nothing left to do up here.
 
 Replies:
 
 - Light the lamp first.  
-  Leads to: {hero:lighter} says the words, and pays. The lamp lights, and the Host on the field turns its faces away from it, all at once, like a field of grass in the wind. Do: BURN-CHOSEN; FLAG coldbrook-lit. Then Scene 8.
+  Leads to: {hero:lighter} says the words. The lamp lights, and the Host on the field turns its faces away from it, all at once, like a field of grass in the wind. Do: BURN-CHOSEN; FLAG coldbrook-lit. Then Scene 8.
 - Go down in the dark.  
   Leads to: Do: DARK-ON. Then Scene 8.
+- (Without FLAG rested-on-the-mound) Sit down on the mound first, backs to the stone, and see to yourselves.  
+  Leads to: Nobody on the field minds. Bread goes round, and the last of the clean linen. Down by the stream the ranks stand and wait, as they have for three hundred years, and an hour is nothing to them. Do: SHORT-REST; FLAG rested-on-the-mound. Then Scene 7.
 
 ### Scene 8: The Undercroft
 
-The undercroft is round and dry and smells of old wax. In the middle of the floor is a stone table, and on it, under a cloth, a seal of black iron as large as a man's palm. Around the walls, standing very still, are seven owed dead in the old king's livery, and one more, larger, in front of the table, who has been waiting longest. When your light comes down the stair it lifts its head. "Promise," it says. It is the only word it has.
+The undercroft is round and dry and smells of old wax. In the middle of the floor is a stone table, and on it, under a cloth, a seal of black iron as large as a man's palm. Around the walls, standing very still, are six owed dead in the old king's livery, and one more, larger, in front of the table, who has been waiting longest. When your light comes down the stair it lifts its head. "Promise," it says. It is the only word it has.
 
 Replies:
 
@@ -114,7 +118,7 @@ Replies:
 
 ### Scene 9: The Price Of The Seal
 
-The Seal is cold and heavy and has a crown cut into its face, upside down. When {hero:lighter} touches it, every promise that hero ever made comes up in them at once, small and large, kept and broken. To take the Seal, one of them must go. Not a broken one. A kept one. The kind that was the reason for everything after it. You know which before anyone says it: the promise in this hero's thread, the one they made before they ever lit a lamp.
+The Seal is cold and heavy and has a crown cut into its face, upside down. When {hero:lighter} touches it, every promise that hero ever made comes up in them at once, small and large, kept and broken. To take the Seal, one of them must go. Not a broken one. A kept one. The kind that was the reason for everything after it. You know which before anyone says it: the one they made before they ever lit a lamp.
 
 Replies:
 

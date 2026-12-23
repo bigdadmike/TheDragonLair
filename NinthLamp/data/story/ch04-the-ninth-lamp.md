@@ -83,8 +83,6 @@ Replies:
 
 ### Scene 6: What Leofric Left
 
-The rest of the room:
-
 (With FLAG undercroft-guardian) Not empty. A figure in a court coat stands in front of a small iron box, very upright, the way a man stands who has been told to stand there and has not been told he may stop. "You are not him," it says. "Good. He said whoever came would not be him. Show me you mean to keep it lit." It does not wait for an answer.
 (With FLAG undercroft-forgetting) Marked on the floor with old chalk in a ring round a small iron box. The first of you to step over the chalk stops, and turns round, and says, "Why are we down here?"
 (With FLAG undercroft-bare) A small iron box on the floor, and in the corner a nest of something that has been living here a long time and does not want to be disturbed.

@@ -396,5 +396,72 @@
    "Tokens": [],
    "Touches": []
   }
+ },
+ "SceneMaps": {
+  "_how": "0.15.9 (hand-play): the company stands where the scene is told, so the map behind it follows the story (as chapter 6 does).",
+  "ch05:s02": {
+   "Map": "sevengates",
+   "At": [
+    11,
+    8
+   ],
+   "Facing": "N"
+  },
+  "ch05:s03": {
+   "Map": "sevengates",
+   "At": [
+    6,
+    8
+   ],
+   "Facing": "N"
+  },
+  "ch05:s04": {
+   "Map": "sevengates",
+   "At": [
+    4,
+    7
+   ],
+   "Facing": "W"
+  },
+  "ch05:s05": {
+   "Map": "sevengates",
+   "At": [
+    5,
+    7
+   ],
+   "Facing": "E"
+  },
+  "ch05:s06": {
+   "Map": "sevengates",
+   "At": [
+    19,
+    7
+   ],
+   "Facing": "E"
+  },
+  "ch05:s08": {
+   "Map": "sevengates",
+   "At": [
+    4,
+    7
+   ],
+   "Facing": "W"
+  },
+  "ch05:s09": {
+   "Map": "sevengates",
+   "At": [
+    12,
+    11
+   ],
+   "Facing": "S"
+  },
+  "ch05:s11": {
+   "Map": "sevengates",
+   "At": [
+    12,
+    11
+   ],
+   "Facing": "N"
+  }
  }
 }

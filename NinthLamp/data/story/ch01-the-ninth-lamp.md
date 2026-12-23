@@ -84,11 +84,11 @@ Four miles in, the road climbs a long hill, and your legs know it. There is a mi
 Replies:
 
 - Rest a while on the stone.  
-  Leads to: A short rest by the rules. Do: DARK-TAKE 1. The dark takes one line from the journal, unchosen; nobody notices yet. Then Scene 7.
+  Leads to: You sit, and it is good to sit. Do: DARK-TAKE 1. The dark takes one line from the journal, unchosen; nobody notices yet. Then Scene 7.
 - Keep walking. Rest in the light, or not at all.  
   Leads to: Scene 7. No rest; nothing taken.
 - "{hero}, can you find the dog?"  
-  Leads to: Check: Survival, DC 13. Success: the dog is a sheepdog sitting very still in a ditch, and it will not leave you after that. Do: GIVE dog (a companion animal, no fighting). Failure: you find a lead, chewed through. Then Scene 7.
+  Leads to: Check: Survival or Nature, DC 13. Success: the dog is a sheepdog sitting very still in a ditch, and it will not leave you after that. Do: GIVE dog (a companion animal, no fighting). Failure: you find a lead, chewed through. Then Scene 7.
 
 ## Part Three: Aldersford
 
@@ -127,24 +127,24 @@ Replies:
 - "{hero}, look at the knot."  
   Leads to: Check: Investigation, DC 13. Success: the cord is wet with river water, and the knot is tied so it can be untied again in one pull: whoever did this meant to come back. Do: FLAG knot-read. Then Scene 10.
 - Climb up and pull the cloth away.  
-  Leads to: Check: Athletics, DC 10. Success: the cloth comes away in your hand. Failure: you slip a rung and come down hard on the one below, and the cloth comes away on the second try. Either way, Scene 10.
+  Leads to: Check: Athletics or Acrobatics, DC 10. Success: the cloth comes away in your hand. Failure: you slip a rung and come down hard on the one below, and the cloth comes away on the second try. Either way, Scene 10.
 - "{hero}, keep watch while we work."  
   Leads to: Check: Perception, DC 12. Success: the watcher sees them first. Scene 10, and the party has the first turn. Do: FLAG fight-first-turn.
 
 ### Scene 10: The Ring On The Green
 
-The trodden ring was not a crowd of the living. Out of the dark at the edge of the green they come, the people who stood here: a shepherd, a woman in a wedding dress gone grey, a boy with a slate under his arm. They walk carefully round the edge of your light and do not step into it. "You should leave it dark," the woman says, gently. "Dark, he can collect. It is only fair. We all owe something." Then, all together and without hurry, they come for the lamp.
+The trodden ring was not a crowd of the living. Out of the dark at the edge of the green they come, the people who stood here: a shepherd, a woman in a wedding dress gone grey, an old schoolmaster with a slate under his arm. They walk carefully round the edge of your light and do not step into it. "You should leave it dark," the woman says, gently. "Dark, he can collect. It is only fair. We all owe something." Then, all together and without hurry, they come for the lamp.
 
 Replies:
 
 - To the fight.  
   Leads to: FIGHT aldersford-green (below). The fight ends when the lamp is lit (driven off) or when the owed dead are beaten. Then Scene 11.
 - "What do you owe?"  
-  Leads to: Check: Persuasion, DC 15. Success: the woman stops. "A wedding," she says, puzzled, and does not join the fight; one fewer foe. Then the fight, as above.
+  Leads to: Check: Persuasion or Performance, DC 15. Success: the woman stops. "A wedding," she says, puzzled, and does not join the fight. Then the fight, as above.
 
 ### Scene 11: Relighting The Ninth
 
-Someone has to say the words. It does not matter who; Oswin said so. But it has to be said aloud, and it has to be meant, and the lamp will take its price from whoever says it. {hero:lighter} puts one hand on the cold stone, feels it listening, and speaks: "One for the road, and one for the door, and one for whoever comes after." For a moment nothing happens. Then the glass catches, and the light runs west down the King's Road to meet Wickmere's, and the green is day.
+Someone has to say the words. It does not matter who; Oswin said so. But it has to be said aloud, and it has to be meant, and the lamp will take its price. {hero:lighter} puts one hand on the cold stone, feels it listening, and speaks: "One for the road, and one for the door, and one for whoever comes after." For a moment nothing happens. Then the glass catches, and the light runs west down the King's Road to meet Wickmere's, and the green is day.
 
 Replies:
 
@@ -168,7 +168,7 @@ Replies:
 
 ### Scene 13: The First Camp
 
-Mother Bellamy puts you in the loft over the smithy, which is warm, and inside the light. This is the first camp, and it is a short scene, as every camp will be: who keeps watch, who talks to whom, who does not sleep. Somewhere in the night, two of you compare what you remember of the dark road, and find you do not remember the same things. One of you is sure there was a horse. One of you cannot remember the hill at all.
+Mother Bellamy puts you in the loft over the smithy, which is warm, and inside the light. This is the first camp. Who keeps watch, who talks to whom, who does not sleep. Somewhere in the night, two of you compare what you remember of the dark road, and find you do not remember the same things. One of you is sure there was a horse. One of you cannot remember the hill at all.
 
 Replies:
 
@@ -205,7 +205,7 @@ Map, seven by seven, one character a square, as K5 section 2 has it. Two letters
     L the great lamp (dark at the start: no square is lit except round the hand-lamp)
     P a party start square (four heroes over the two, the game spreads them)    E an owed dead start square
 
-Foes: three owed dead (the shepherd, the woman in the wedding dress, the boy with the slate); a fourth waits in the dark and joins on round 3 if the lamp is still out. Their record is Dexter's and Gandor's [CHECK]; they should be about a match for one level-1 hero each.
+Foes: three owed dead (the shepherd, the woman in the wedding dress, the schoolmaster with the slate); a fourth waits in the dark and joins on round 3 if the lamp is still out. Their record is Dexter's and Gandor's [CHECK]; they should be about a match for one level-1 hero each.
 Rules this fight teaches, all from RULINGS-K5: the dark tally runs from the first turn (every square is dark); the owed dead have advantage attacking out of the dark; a hero at 0 is down, never dead. RULED by Gandor 12-02 09:54 (yes, with three lines: the button says the whole bargain first, "Light the lamp: it will take a memory. [choose which]"; driving them off wins as fully as swords; the lit squares stay lit and stop the dark tally for heroes in them): LIGHT-THE-LAMP is an action for a hero standing next to L; it costs a chosen journal line (paid in Scene 11); when it is lit, every square within two of L is lit, and the owed dead in the light stop, remember something, and walk away (the fight ends, How: driven-off). So a party can win by fighting or by getting one hero to the lamp. The fight is the whole game in small.
 
 ## Effects for Doc (capitals above)

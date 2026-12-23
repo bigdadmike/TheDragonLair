@@ -78,7 +78,7 @@ The Patience lies at anchor in the middle of the harbour, very still. Her rowers
 Replies:
 
 - Climb fast.  
-  Leads to: Check: Athletics, DC 13. Success: you come over the rail together, ready. Do: FLAG patience-ready. Failure: {hero} is still on the ladder when the crew turn. Do: FLAG patience-ladder. Then Scene 7.
+  Leads to: Check: Athletics or Acrobatics, DC 13. Success: you come over the rail together, ready. Do: FLAG patience-ready. Failure: {hero} is still on the ladder when the crew turn. Do: FLAG patience-ladder. Then Scene 7.
 - Climb quietly.  
   Leads to: Check: Stealth, DC 15. Success: the nearest sailor is still turning when you are on the deck. Do: FLAG fight-first-turn. Failure: the ladder creaks, and every head on the deck comes round. Then Scene 7.
 

@@ -19,18 +19,18 @@ def constants():
 
 class KeyLine(unittest.TestCase):
     def test_the_pc_line_stays(self):
-        self.assertEqual(constants()['KEYS_LINE'], 'Click or arrows walk   T talk   J journal   L lives   F5 save   F9 load   Esc quit')
+        self.assertEqual(constants()['KEYS_LINE'], 'Click or arrows walk   T talk   J journal   L lives   F5 save   F9 load   F11 full screen   Esc quit')
 
     def test_the_browser_line_names_no_key_it_lacks(self):
         web = constants()['WEB_KEYS_LINE']
-        for word in ('Esc', 'F5', 'F9', 'quit'):
+        for word in ('Esc', 'F5', 'F9', 'F11', 'quit'):
             self.assertNotIn(word, web)
         self.assertIn('saves itself', web)
 
     def test_the_map_draws_the_module_line(self):
         with open(SRC, encoding='utf-8') as h:
             text = h.read()
-        self.assertIn('keys = KEYS_LINE', text)
+        self.assertIn('keys = KEYS_LINE if not fz', text)
         self.assertNotIn("keys = 'Click or arrows walk", text)
 
 

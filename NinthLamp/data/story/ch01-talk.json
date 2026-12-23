@@ -34,7 +34,7 @@
     "CORD": ["Nobody here ties a knot like that. Nobody here uses grey cord. Try the RIVER road."],
     "RIVER": ["The drowned mill road, down past the ford. Things wash up there that nobody can account for."],
     "BYE": ["Mind the edge of the light."],
-    "UNKNOWN": ["Ask me in the morning. Tonight I have children to count."]
+    "UNKNOWN": ["Ask me in the morning. I have children to count."]
    },
    "Do": {"MILLER": {"FLAG": "ask-gwilym"}}
   },

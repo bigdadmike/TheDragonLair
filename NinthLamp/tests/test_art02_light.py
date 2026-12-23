@@ -47,7 +47,7 @@ class FrameLight(unittest.TestCase):
         self.assertEqual([(L['X'], L['Y'], bool(L.get('Cold'))) for L in ls], [(2, 5, False), (3, 0, True)])
         lit = self.arrears(True)
         ox, oy, cs = lit.fight_geom
-        lamp_near = (ox + 1 * cs + cs // 2, oy + 5 * cs + cs // 2)        # the square west of the hand-lamp
+        lamp_near = (ox + 1 * cs + cs // 2, oy + 5 * cs + cs // 4)        # the square west of the hand-lamp
         door_front = (ox + 3 * cs + cs // 2, oy + 1 * cs + 10)            # just under the black door
         a, b = bright(self.scr, *lamp_near), bright(self.scr, *door_front)
         self.arrears(False)

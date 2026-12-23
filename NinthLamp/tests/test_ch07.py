@@ -23,7 +23,7 @@ def walk(w, picks, plan='fight'):
         out += w.pick(i)
         while w.fight:
             out += w.auto(plan) if w.fight.hero_turn() else w.fight_do('end')
-        if w.scene and w.scene['Stage'] == 'choose':
+        while w.scene and w.scene['Stage'] == 'choose':         # 0.16.0: who takes a relic in hand, and then what it takes
             out += w.choose_price(0)
         if w.scene and w.scene['Stage'] == 'after':
             out += w.go_on()

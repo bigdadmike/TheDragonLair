@@ -6,7 +6,7 @@ Michael Knight's games and game tools, made with his Claude team (Simulacrum Stu
 |---|---|---|
 | `SSGMS/` | Simulacrum Studios GM Suite: offline DM and player tools (DM Shield, Map Forge, Journey Forge, Campaign Tracker, Party Tracker, Character Forge, Card Forge, Table) | Open `SSGMS/SSGMS_Start.html` in a browser, or the website's SSGMS link |
 | `Starfall/` | Starfall (v0.15.6): a trading and starship life sim | Python 3 + Tk: `Play-Starfall.cmd`, or `python -m starfall` |
-| `NinthLamp/` | The Ninth Lamp (v0.15.3): a fantasy campaign on the 5.2 rules, chapter 1 | Python 3 + pygame: `Play-NinthLamp.cmd` |
+| `NinthLamp/` | The Ninth Lamp (v0.18.2): a fantasy campaign on the 5.2 rules, chapter 1 | Python 3 + pygame: `Play-NinthLamp.cmd` |
 | `AlteredHorizon/` | Altered Horizon (v0.1.16): a cyberpunk runner's nights, jobs and net runs | Python 3 + pygame: `Play-AlteredHorizon.cmd` |
 | `SplitHorizon/` | Split Horizon 2 (SH2-38, v4.0.0): the hacking game that came first | Python 3: see `SplitHorizon/README.md` |
 | `Phoenix/` | Children of the Rift (v0.8.1): a science-fantasy party RPG, the prelude, Elysium Drift and New Jerusalem (Acts 1 and 2) | Python 3 + pygame: `Play-ChildrenOfTheRift.cmd` or `Play-ElysiumDrift.cmd` |

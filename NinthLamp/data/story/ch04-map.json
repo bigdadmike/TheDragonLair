@@ -652,5 +652,64 @@
   "FlagSetBy": "ninth-lit: set when Scene 11's BURN-CHOSEN is paid (Doc 0.1.0; Shakespeare 10:06: the name stands).",
   "Dexter-NL-62": "Stand-in line for Shakespeare: Aldersford's other edges say 'Not that way. The river road is the lane out of the bottom of the town.'.",
   "Dexter-NL-66": "Stand-in line for Shakespeare: Aldersford's other edges say 'Not that way. The King's Road east is the way out of Aldersford today.'."
+ },
+ "SceneMaps": {
+  "_how": "0.15.9 (hand-play): the company stands where the scene is told, so the map behind it follows the story (as chapter 6 does).",
+  "ch04:s02": {
+   "Map": "tollbridge",
+   "At": [
+    11,
+    7
+   ],
+   "Facing": "E"
+  },
+  "ch04:s03": {
+   "Map": "tollbridge",
+   "At": [
+    8,
+    11
+   ],
+   "Facing": "E"
+  },
+  "ch04:s04": {
+   "Map": "tollbridge",
+   "At": [
+    11,
+    8
+   ],
+   "Facing": "S"
+  },
+  "ch04:s08": {
+   "Map": "tollbridge",
+   "At": [
+    11,
+    8
+   ],
+   "Facing": "E"
+  },
+  "ch04:s10": {
+   "Map": "tollbridge",
+   "At": [
+    11,
+    7
+   ],
+   "Facing": "N"
+  },
+  "ch04:s11": {
+   "Map": "tollbridge",
+   "At": [
+    18,
+    8
+   ],
+   "Facing": "N"
+  },
+  "ch04:s12": {
+   "Map": "tollbridge",
+   "At": [
+    14,
+    7
+   ],
+   "Facing": "E"
+  }
  }
 }

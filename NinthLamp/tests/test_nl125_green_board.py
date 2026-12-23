@@ -29,7 +29,7 @@ class GreenBoard(unittest.TestCase):
         self.assertEqual([str(r) for r in rows], play.GREEN_ROWS)
         pygame.init()
         w = world.World(chapter='ch01', seed=5)
-        w.fight = F.Fight(w.party, rows, bearer=w.party[-1]['Name'], foes=['the shepherd', 'the woman in the wedding dress', 'the boy with the slate'])
+        w.fight = F.Fight(w.party, rows, bearer=w.party[-1]['Name'], foes=['the shepherd', 'the woman in the wedding dress', 'the schoolmaster with the slate'])
         v = play.View(pygame.display.set_mode((play.W, play.H)), w)
         seen = []
         keep = v.board_picture

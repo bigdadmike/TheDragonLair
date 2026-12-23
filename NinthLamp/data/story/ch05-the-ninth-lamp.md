@@ -84,7 +84,7 @@ Replies:
 - "{hero}, get us in quietly."  
   Leads to: Check: Stealth, DC 14. Success: the card-players never look up, and you are in. Failure: the clerks look up, and are polite, and show you out; you see the book through the door as you go. Then Scene 7. (Advantage With FLAG bertil-guides.)
 - Knock, and ask to see the book.  
-  Leads to: Check: Persuasion, DC 15. Success: they let you look; nobody has ever asked before. Failure: "Not tonight," says one, kindly, and you watch the book through the window instead. Then Scene 7.
+  Leads to: Check: Persuasion or Deception, DC 15. Success: they let you look; nobody has ever asked before. Failure: "Not tonight," says one, kindly, and you watch the book through the window instead. Then Scene 7.
 - Watch from outside until morning.  
   Leads to: You see the total carried out at dawn. Then Scene 7.
 

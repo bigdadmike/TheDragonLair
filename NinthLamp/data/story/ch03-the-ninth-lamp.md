@@ -56,7 +56,7 @@ Replies:
 - Stand at the back and listen.  
   Leads to: Scene 5.
 - Push to the front, where you can see the book.  
-  Leads to: Check: Stealth or Persuasion, DC 12. Success: you are near enough to read the page. Do: FLAG near-the-book. Then Scene 5.
+  Leads to: Check: Stealth or Persuasion or Deception, DC 12. Success: you are near enough to read the page. Do: FLAG near-the-book. Then Scene 5.
 
 ### Scene 5: The Reading
 
@@ -89,7 +89,7 @@ The magistrate speaks for the first time to anyone but the clerk. "Lamplighters,
 Replies:
 
 - "I stand against it. What the lamps take, they take to keep the dark out."  
-  Leads to: Check: Persuasion, DC 14. Success: a murmur, and three or four candles go out of their own accord as people lower them. Do: FLAG spoke-in-court; STANDING Receivers -1. Failure: nobody looks at you again. Then Scene 8.
+  Leads to: Check: Persuasion or Performance, DC 14. Success: a murmur, and three or four candles go out of their own accord as people lower them. Do: FLAG spoke-in-court; STANDING Receivers -1. Failure: nobody looks at you again. Then Scene 8.
 - "Where does the book come from?"  
   Leads to: "From where everything owed is written," says the magistrate. "Sit down." Then Scene 8.
 - Say nothing. Leave quietly.  
@@ -141,7 +141,7 @@ Replies:
 
 ### Scene 12: The Fourteenth Lamp
 
-You camp at the foot of the next great lamp, inside the light, and nobody sleeps much. Who is Leofric? What is a Chandler? What king? {hero}, who reads the most, turns the page over and over. "Owed: one king," someone says aloud, and the words sit in the firelight like a stone in a shoe. In the morning the road goes on east, toward the Fourteenth lamp and a toll bridge, and none of you has ever heard of a king being owed.
+You camp at the foot of the next great lamp, inside the light, and nobody sleeps much. Who is Leofric? What is a Chandler? What king? {hero:reader}, who reads the most, turns the page over and over. "Owed: one king," someone says aloud, and the words sit in the firelight like a stone in a shoe. In the morning the road goes on east, toward the Fourteenth lamp and a toll bridge, and none of you has ever heard of a king being owed.
 
 Replies:
 

@@ -54,7 +54,7 @@ class Push1(unittest.TestCase):
         f = fight.Fight(w.party, rows, owed=['a drowned ferryman', 'a girl with a basket', "the miller's boy"])
         names = sorted(t['Name'] for t in f.b.tokens.values() if t['Side'] == 'foe')
         self.assertEqual(names, sorted(['a drowned ferryman', 'a girl with a basket', "the miller's boy"]))
-        self.assertEqual(f.fourth_name, 'a fourth, out of the dark')
+        self.assertEqual(f.fourth_name, 'the one out of the dark')
 
 
 if __name__ == '__main__':
