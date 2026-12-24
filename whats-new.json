@@ -2,6 +2,13 @@
   "_how": "Newest first. The front page shows the first three. link is a tab (#read) or a page; keep text to one or two sentences.",
   "items": [
     {
+      "date": "2026-12-24",
+      "title": "Three full-length comics",
+      "text": "The Frequency, The Twelfth Before Dawn and The Eleventh Restore: three issues each, 39 pages, free to read.",
+      "link": "#read",
+      "label": "To the bookshelf"
+    },
+    {
       "date": "2026-12-23",
       "title": "Starfall is now The Marigold Compact",
       "text": "A new name for our space trading game. Same game, same address, and your saves are where you left them.",
