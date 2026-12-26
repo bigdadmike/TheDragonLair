@@ -1,0 +1,1923 @@
+{
+  "title": "The Count",
+  "words_by": "Duet, first draft 2026-12-22. Passed by Shakespeare 2026-12-22 with one line mended (sides/road/do/1/lose). The code reads this file and holds no story words of its own.",
+  "numbers_by": "Duet, stand-ins for Gandor: every life, keys, rads and days below, and the block called numbers.",
+  "numbers": {
+    "days": 27,
+    "chapter": 2,
+    "again": 1,
+    "round": 2,
+    "job": 1,
+    "sorry": 1,
+    "friend_life": 2,
+    "last_life": 6,
+    "council": 3,
+    "roll": 11,
+    "easy_acts": 1,
+    "wakes": 10,
+    "toll": {
+      "keys": 2,
+      "life": 2
+    }
+  },
+  "easy": "They aren't taking you seriously yet. This early on the road, the rival plays an easy-going game, until turn ten.",
+  "order": [
+    "road",
+    "ring",
+    "rust",
+    "hollow",
+    "glass",
+    "choir",
+    "glow",
+    "spire"
+  ],
+  "acts": [
+    [
+      "Act 1: Dig In",
+      2
+    ],
+    [
+      "Act 2: The Run",
+      3
+    ],
+    [
+      "Act 3: The Reckoning",
+      2
+    ]
+  ],
+  "intro": [
+    "On the first cold night of the year the dead band wakes up. Every radio in the basin that still holds a charge says the same thing, in the same flat voice: twenty-eight. Then it goes quiet.",
+    "The next night it says twenty-seven.",
+    "It comes from the Glassfall, out where the ground melted and nobody farms. By breakfast, eight Citadels are packing carts. Nobody agrees on what happens when it gets to nothing. Everybody agrees on being there first."
+  ],
+  "people": {
+    "road": "Your clans say it's a finish line. Nobody has told them there was a race. They are already winning it.",
+    "ring": "Somebody in the Ring has started selling tickets. You look into it, and it turns out to be you.",
+    "rust": "Your foremen say that anything that counts down is a machine, and that any machine still running since the Fall is worth the walk, if only to see the bearings.",
+    "hollow": "Your people say it's the weather. They have been wrong about the weather before, but never all at once.",
+    "glass": "You hold a shard to the south light and see the road. You hold up two and see eight sets of wheel tracks on it. The glass won't show you the end.",
+    "choir": "Your mast heard it first. It isn't one of yours. In all the years of calling into the dark, this is the first time the dark has called back.",
+    "glow": "Your people didn't need the radio. They have felt it in their teeth for a week, and they think it sounds lonely.",
+    "spire": "Your wardens have opened a ledger page for it. The heading is blank. That has never happened before, and two of them have asked to sit down."
+  },
+  "form": {
+    "by": "Duet, 0.4.31: words for Shakespeare and numbers for Gandor to rule on. Three questions before the first chapter, a d6 each, rolled or picked. knack: what it adds to a d20 on the road, by what the roll is about. give: what it does once. mid: one line on the road after the fourth chapter. end: one line on the last page.",
+    "title": "Who's asking?",
+    "text": [
+      "There's a form. Nobody remembers who wrote it, but the quartermaster won't open the gate until it's filled in, and it has three questions."
+    ],
+    "roll": "Roll the d6, and let it decide",
+    "own": "Roll your own d6, or pick the one you like.",
+    "about": {
+      "hands": "your hands",
+      "heart": "people",
+      "wits": "your wits"
+    },
+    "asks": [
+      {
+        "key": "did",
+        "ask": "The first one says: what did you do, before any of this?",
+        "line": "Before this, %s.",
+        "ways": [
+          {
+            "name": "You drove a cart",
+            "short": "your years with a cart",
+            "knack": {
+              "hands": 2,
+              "wits": 1
+            },
+            "say": "The quartermaster writes: cart. Then looks at your boots, and underlines it."
+          },
+          {
+            "name": "You dug wells",
+            "short": "your years down wells",
+            "knack": {
+              "hands": 2,
+              "heart": 1
+            },
+            "say": "\"Find any water?\" says the quartermaster. You say that you mostly found where it wasn't. It goes on the form as experience."
+          },
+          {
+            "name": "You sat with the sick",
+            "short": "your nights with the sick",
+            "knack": {
+              "heart": 2,
+              "hands": 1
+            },
+            "say": "The quartermaster doesn't write anything for a moment. Then: \"You sat with my brother.\" It goes on the form as yes."
+          },
+          {
+            "name": "You taught school in a bus",
+            "short": "your years of teaching",
+            "knack": {
+              "heart": 2,
+              "wits": 1
+            },
+            "say": "\"Did it go anywhere?\" says the quartermaster. You say that some of them did."
+          },
+          {
+            "name": "You kept a card table",
+            "short": "your years at the card table",
+            "knack": {
+              "wits": 2,
+              "heart": 1
+            },
+            "say": "The quartermaster asks if it was an honest table. You say that it had four legs. It goes on the form as a question mark."
+          },
+          {
+            "name": "You carried the post",
+            "short": "your years with the post",
+            "knack": {
+              "wits": 2,
+              "hands": 1
+            },
+            "say": "\"There's a letter I never got,\" says the quartermaster. You say that you know. You both look at the form for a while."
+          }
+        ]
+      },
+      {
+        "key": "coat",
+        "ask": "The second one says: what's in your coat?",
+        "line": "In your coat: %s.",
+        "ways": [
+          {
+            "name": "A key on a string",
+            "does": "You start your first game with 1 more Key.",
+            "give": {
+              "keys": 1
+            },
+            "say": "You don't know what it opens. You've tried it on most things."
+          },
+          {
+            "name": "A tin of clean bandages",
+            "does": "You start your first game with 3 more Life.",
+            "give": {
+              "life": 3
+            },
+            "say": "It says BISCUITS on the lid, and it has disappointed a great many people."
+          },
+          {
+            "name": "A watch that runs",
+            "does": "You have 1 more day on the road.",
+            "give": {
+              "days": 1
+            },
+            "say": "It's the only one for forty miles. You're asked the time a lot, and nobody can check."
+          },
+          {
+            "name": "A rabbit's foot",
+            "does": "Once, when a d20 on the road lets you down, you can roll it again.",
+            "give": {
+              "reroll": 1
+            },
+            "say": "The rabbit got away. That's what's lucky about it."
+          },
+          {
+            "name": "A map with a hole in it",
+            "does": "The first time you win a card, you pick from four and not three.",
+            "give": {
+              "offer": 1
+            },
+            "say": "The hole is where everybody wants to go. You've learned a lot from what's round the edges."
+          },
+          {
+            "name": "A letter from somebody important",
+            "does": "The first time you lose a game, trying again costs no day.",
+            "give": {
+              "again": 1
+            },
+            "say": "You've never opened it. It works better that way."
+          }
+        ]
+      },
+      {
+        "key": "owe",
+        "echo": "You owe %s.",
+        "ask": "The third one says: what do you still owe? The quartermaster says that you needn't answer. The pen stays where it is.",
+        "line": "You owe %s.",
+        "note": "This one does nothing at the table. It comes along anyway.",
+        "ways": [
+          {
+            "name": "Somebody an apology",
+            "say": "It's eleven years late. You've got as far as \"Dear\".",
+            "mid": "You sat up with the letter again last night. You've got as far as the comma.",
+            "end": "You finish the letter that night. It takes four lines. It was always going to take four lines."
+          },
+          {
+            "name": "A neighbour one goat",
+            "say": "It was a loan. It was also, briefly, a stew.",
+            "mid": "There's a field of goats beside the road. You find that you're walking on the other side of it.",
+            "end": "You send your neighbour two goats, both clean. A note comes back. It says: about time."
+          },
+          {
+            "name": "Your mother a visit",
+            "say": "You told her you'd be home by the weekend. You didn't say which.",
+            "mid": "It's Saturday. You decide that it isn't the one you meant.",
+            "end": "You get home on a Saturday, wet through. She has kept a plate warm. \"There you are,\" she says, as if you'd been out to see to the hens."
+          },
+          {
+            "name": "Nobody anything",
+            "say": "You've been through the list twice. You couldn't say why you keep a list.",
+            "mid": "You take out your list and look at it. It's still empty. You fold it up with more care than it needs.",
+            "end": "You take out your list to write down who lent you a dry coat. You're surprised by how pleased you are to have somebody on it."
+          },
+          {
+            "name": "A friend the end of a story",
+            "say": "They fell asleep before the good part, and you left in the morning.",
+            "mid": "You try the end of the story out loud, to see if you've still got it. A drover behind you says: \"And then what?\"",
+            "end": "You tell your friend how the story ends. It has rain in it now. This time they stay awake."
+          },
+          {
+            "name": "A grave a flower",
+            "say": "You went back once to put one there. Nothing grows on that hill.",
+            "mid": "Somebody by the road is selling flowers made of paper. You stand there longer than you mean to. You don't buy one.",
+            "end": "It rains on the hill too. When you get there you haven't brought a flower. You look down, and you don't need one."
+          }
+        ]
+      }
+    ],
+    "done": "So that's you",
+    "sign": "Sign it, and load the carts",
+    "tear": "Tear it up and start again",
+    "sorry": "It let you down. There's a rabbit's foot in your coat.",
+    "rub": "Rub it, and roll again",
+    "leave": "Leave it for a worse day"
+  },
+  "chapters": {
+    "road": {
+      "title": "The Road Is Shut",
+      "place": "The Malcolm wagon circle, on the Glass Road",
+      "scene": [
+        "Forty handcarts stand nose to tail across the Glass Road, and there's soup on. Garrick Salt is sitting on the lead axle with a mug.",
+        "\"Morning,\" says Garrick. \"Road's shut. Whoever gets to that crater gets there behind us.\"",
+        "You point out that there's a good deal of room to go round. Garrick looks at the broken glass on either side, which would take the feet off an ox. \"Is there,\" says Garrick."
+      ],
+      "ways": [
+        {
+          "label": "Have the soup, and argue afterwards",
+          "say": "You eat. They relax. So do you, a little. It's good soup, and it's a long argument.",
+          "you": {
+            "life": 4
+          }
+        },
+        {
+          "label": "Roll at the gap while they're still eating",
+          "say": "Two carts go over before anybody has put down a spoon. The soup goes over too. You'll hear about the soup.",
+          "rival": {
+            "life": -6
+          },
+          "hard": true
+        }
+      ],
+      "won": [
+        "The lead cart goes over slowly, with a sound like a drawer of spoons. Garrick walks round it twice and comes back nodding.",
+        "\"Drive like that at the crater,\" says Garrick, \"and I'll have to take you seriously.\""
+      ],
+      "share": [
+        "Ask Garrick to come along",
+        "\"With you,\" says Garrick, trying it out. \"Not behind you. With.\" By noon there are forty carts going your way, and somebody has handed you more soup."
+      ],
+      "sorry": "It takes a day to make another pot, and you stir.",
+      "toll": [
+        "Take the best wheels and go",
+        "They help you load. That's the worst of it. Ma Malcolm even ties the knots."
+      ],
+      "lost": "You wake up in a cart that's pointing the wrong way. Somebody has put a blanket over you, and a bill under the blanket.",
+      "round": "You go round. It takes two days and a pair of boots. From the carts, somebody waves.",
+      "coda": {
+        "share": "Garrick Salt parks forty carts along the rim, wheels out, and tells anyone who asks that the road was never shut. It was resting.",
+        "toll": "The Malcolms come late, on bad wheels. They nod to you. They don't stop.",
+        "round": "Garrick Salt still says you'd have been quicker going through."
+      }
+    },
+    "ring": {
+      "title": "Shares in Nothing",
+      "place": "The Cooperage Gate, in the Ring",
+      "scene": [
+        "The Ring has put up a stall. The board on it says THE END OF THE COUNT, and under that, SHARES. Master Hobday has sold two hundred since Tuesday, and has no idea what they're shares in.",
+        "\"Neither has anybody,\" says Hobday, delighted. \"It's the purest trade I ever saw.\"",
+        "It comes out that the toll through the gate is also paid in shares, that the price went up while you were reading the board, and that all sales are final. So are all fights."
+      ],
+      "ways": [
+        {
+          "label": "Buy a share. You never know",
+          "say": "It's a square of tin with a number punched in it. Hobday shakes your hand for slightly too long. Nobody fights a customer very hard.",
+          "you": {
+            "keys": -1
+          },
+          "rival": {
+            "life": -3
+          },
+          "flag": "share"
+        },
+        {
+          "label": "Ask to see the books, loudly",
+          "say": "Ledger Moss turns the books round without a word. They're beautiful, and they don't add up. The queue goes home, and Hobday stops smiling.",
+          "rival": {
+            "life": -2,
+            "keys": -2
+          },
+          "hard": true
+        }
+      ],
+      "won": [
+        "Hobday sits down on a barrel and looks at the board for a while.",
+        "\"Well,\" says Hobday. \"There goes confidence in the market.\""
+      ],
+      "share": [
+        "Ask Hobday to come and see what's been sold",
+        "It takes Hobday a moment. In thirty years of trade nobody has asked for delivery. \"I'd better bring barrels,\" says Hobday."
+      ],
+      "sorry": "It takes a day, and you have to say in front of the queue that the books were fine.",
+      "toll": [
+        "Take the cash box",
+        "It's lighter than you'd hoped. Most of what's in it is other people's shares."
+      ],
+      "lost": "You owe the Ring for the fight, the floor, and a chair. The chair was antique. They were all antique.",
+      "round": "You go round by the pumping station, two days, and pay a toll to a goat. The goat had a ticket roll.",
+      "coda": {
+        "share": "Master Hobday brings two hundred barrels and gives out two hundred shares, at last, of something. It comes to a barrel each.",
+        "toll": "The stall in the Ring has a new board. It has your name on it, and the word WANTED, and under that, in smaller letters, PRICES RISING.",
+        "round": "Somewhere in the Ring there's a share with your name on it. It has doubled twice."
+      }
+    },
+    "rust": {
+      "title": "Good Iron",
+      "place": "The bridge at Red-Ox Works",
+      "scene": [
+        "There used to be a bridge here. The Red-Ox crews have had it a week, and most of it is in heaps, sorted by thread.",
+        "\"Everything made of iron wants to go back to dirt,\" says Bramwel. \"This one asked nicely.\"",
+        "You need the bridge. Bramwel needs the bolts. The river underneath is silt to the elbow, and it ate a wagon in spring and hasn't given it back."
+      ],
+      "ways": [
+        {
+          "label": "Carry bolts for an hour while you talk it over",
+          "say": "Bramwel watches how you stack. It's the closest thing to an interview you've had in years. \"You lift with your knees,\" says Bramwel, and it's a compliment.",
+          "you": {
+            "life": 2,
+            "keys": 1
+          },
+          "rival": {
+            "life": 2
+          }
+        },
+        {
+          "label": "Run the carts over what's left of it, now",
+          "say": "The bridge says something long and low. You get two carts on it before Bramwel's whistle goes.",
+          "rival": {
+            "life": -4
+          },
+          "hard": true
+        }
+      ],
+      "won": [
+        "Bramwel puts one hand flat on the last girder, the way you'd settle a horse.",
+        "\"She'd have come down by summer,\" says Bramwel. \"I was only trying to be there for it.\""
+      ],
+      "share": [
+        "Ask Bramwel to come and look at a machine that never stopped",
+        "\"Never?\" says Bramwel. \"Not once?\" Tam is already packing the good spanners."
+      ],
+      "sorry": "It takes a day to put back the bolts you shook loose. Bramwel counts them.",
+      "toll": [
+        "Take the sorted bolts",
+        "They're beautifully sorted. By nightfall they're all in one sack, and you can feel Bramwel knowing it from four miles off."
+      ],
+      "lost": "They fish you out with a boat hook, hose you down, and put you in the heap marked ODDS. It's warm in there.",
+      "round": "You go round by the ford. It takes two days, and the silt keeps one boot from everybody, as a sort of tax.",
+      "coda": {
+        "share": "Bramwel spends the first night with an ear against the station wall, listening to the bearings. In the morning Bramwel oils them. It's the only machine in the basin that has ever got that.",
+        "toll": "Bramwel's crews never come. A month later the first bolt falls out of your gate. Then the second.",
+        "round": "The bridge at Red-Ox Works comes down in summer. Bramwel was there for it."
+      }
+    },
+    "hollow": {
+      "title": "The White Gate",
+      "place": "The terraces of Cinder Hollow",
+      "scene": [
+        "The paint on the gate is still wet. Behind it are nine terraces of squash, and forty people with hoes who would sooner be weeding.",
+        "\"Every few years somebody goes to look at something in that crater,\" says Wenna. \"And every few years I dig the holes for what comes back. I'm tired of digging. The squash wants the room.\"",
+        "It isn't a threat. That's what makes it hard to answer."
+      ],
+      "ways": [
+        {
+          "label": "Wash at the gate, all of you, as you're asked",
+          "say": "It takes an hour, and the water is cold enough to have opinions. Wenna watches every hand. Something in the way the hoes are held changes.",
+          "you": {
+            "life": 4
+          },
+          "rival": {
+            "life": 2
+          }
+        },
+        {
+          "label": "Go through the squash",
+          "say": "It's the straight way. It's also most of the winter. Nobody shouts. You'd have liked it better if somebody had shouted.",
+          "rival": {
+            "life": -5
+          },
+          "hard": true
+        }
+      ],
+      "won": [
+        "Wenna leans the hoe against the wall and looks at the crater road for a long time.",
+        "\"Then somebody should go with you who knows when to turn round,\" says Wenna."
+      ],
+      "share": [
+        "Say that you'd be glad of it",
+        "Wenna brings Doc Sallow, a sack of seed, and a spade. You look at the spade. \"For planting,\" says Wenna. \"This time I thought I'd be hopeful.\""
+      ],
+      "sorry": "It takes a day to replant what can be replanted. Nobody thanks you, and somebody brings you water.",
+      "toll": [
+        "Take what's in the cellar and go",
+        "Jars of it, in rows, with dates on. You eat well for a week. Everything tastes of somebody else's April."
+      ],
+      "lost": "You come round under a clean sheet, with Doc Sallow taking your pulse. \"Eggs or thread,\" says the Doc. \"You're paid up till Thursday.\"",
+      "round": "You go round by the ash flats. Two days, wet cloths over your faces, and behind you the white gate stays in sight the whole first day.",
+      "coda": {
+        "share": "Wenna plants the first row a yard from the water. It's squash. Of course it's squash.",
+        "toll": "There's still a white gate at Cinder Hollow. When you go by, they don't close it. They don't look up, either.",
+        "round": "Wenna digs no holes that year. You think about that more than you expected to."
+      }
+    },
+    "glass": {
+      "title": "What Orrin Saw",
+      "place": "The Mirror Lock, on the black shelves",
+      "scene": [
+        "There are two chairs out in front of the Mirror Lock, and Orrin is in one of them. The other one has been warmed.",
+        "\"I held one shard to the sun and saw the road,\" says Orrin. \"I held up two and saw you on it. Then I held up three.\"",
+        "Orrin folds a cloth over something and puts it away. \"I'd take it as a kindness if you went home.\""
+      ],
+      "ways": [
+        {
+          "label": "Sit down and ask what was in the third shard",
+          "say": "\"You,\" says Orrin, \"standing at a gate with your hand on it. I couldn't see whether you were opening it.\" You both think about that for a while. Then you fight, because the road still goes through here.",
+          "you": {
+            "keys": 2
+          },
+          "rival": {
+            "keys": 1
+          },
+          "flag": "third"
+        },
+        {
+          "label": "Turn their own mirrors so the sun's in their eyes",
+          "say": "It works. A wall of white light goes across the shelves, and somewhere behind it you hear one good pane break, and somebody say a very short word.",
+          "rival": {
+            "life": -4
+          },
+          "hard": true
+        }
+      ],
+      "won": [
+        "Orrin picks up both chairs.",
+        "\"I knew you'd win,\" says Orrin. \"I was hoping to be wrong. It would have been the first time, and I'd have liked to know how it feels.\""
+      ],
+      "share": [
+        "Ask Orrin to come and see it with bare eyes",
+        "Orrin laughs out loud, and looks as surprised as anybody. Sola brings the good lenses all the same."
+      ],
+      "sorry": "It takes a day to cut a new pane. Sola makes you hold the other end of it the whole time.",
+      "toll": [
+        "Take the lenses off the wall",
+        "You can see for thirty miles now. Mostly you see people keeping out of your way."
+      ],
+      "lost": "You wake up in the second chair with a blanket on. Orrin doesn't say it. Orrin has it written on a card, and turns the card face down.",
+      "round": "You go round the shelves at night, two nights, feeling for the edge with a stick. In the morning there's a lantern at every bad step. Nobody owns up to it.",
+      "coda": {
+        "share": "Orrin has thrown the third shard into the water. \"It was only ever a window,\" says Orrin. \"I kept treating it like a wall.\"",
+        "toll": "Some days the sun comes off the black shelves and finds you, wherever you are. It's probably just the hour.",
+        "round": "Orrin keeps the second chair out. You never hear who it's for."
+      }
+    },
+    "choir": {
+      "title": "The Second Voice",
+      "place": "The Relay Mast",
+      "scene": [
+        "The mast has been answering. Every night the voice says its number, and every night Cantor Nell says it back, one higher.",
+        "\"I thought I might slow it down,\" says Nell. \"I know how that sounds.\" Half the basin is a day out by now. There are carts turning round on the road below, going home to wait for a number that has already gone by.",
+        "\"We've called into the dark every night since this mast went up,\" says Nell. \"It's the only thing that ever called back. And it's going to stop.\""
+      ],
+      "ways": [
+        {
+          "label": "Stay the night, and listen to it with them",
+          "say": "Nobody talks. The voice says its number, and it does sound tired, now you're listening. In the morning Nell shakes your hand, and then bars the door, because some things still have to be done properly.",
+          "you": {
+            "life": 3,
+            "keys": 1
+          },
+          "rival": {
+            "life": 3
+          }
+        },
+        {
+          "label": "Cut a guy-wire, and see how high they can sing",
+          "say": "The mast comes round a hand's breadth and groans. Fenn is halfway up it. Fenn will be all right. Fenn will also remember.",
+          "rival": {
+            "life": -5
+          },
+          "hard": true
+        }
+      ],
+      "won": [
+        "Nell switches off the set. It's the first quiet night at the Relay in longer than anybody can say.",
+        "\"You could ask it,\" says Nell. \"When you get there. You could just ask it who it was talking to.\""
+      ],
+      "share": [
+        "Tell Nell to come and ask it",
+        "They bring the set in a pram. Every few miles somebody turns it on to be sure the voice is still there, and then everybody walks a little faster."
+      ],
+      "sorry": "It takes a day to splice the wire. Fenn holds the tape, and doesn't let go of you either until it's done.",
+      "toll": [
+        "Take the batteries",
+        "They come out warm. Behind you, one by one, the lamps on the mast go out."
+      ],
+      "lost": "You wake up to somebody humming. They've written down your name and your number, and that night they send it out, in case anyone is missing you.",
+      "round": "You go round by the salt track, two days. The number the mast gives out is wrong the whole way, and after a while you catch yourself hoping it's right.",
+      "coda": {
+        "share": "Cantor Nell asked it who it was talking to. It said, \"Anyone.\" Nell has written that on the mast.",
+        "toll": "The Relay is dark now. When you try the band at night, there's only you.",
+        "round": "The Choir still sends out a number every night. It isn't counting anything. People like to hear it."
+      }
+    },
+    "glow": {
+      "title": "It Grows Toward Warmth",
+      "place": "The last five miles",
+      "scene": [
+        "The last five miles are vines. They've come up through the glass as thick as your leg, and they lean when you walk past.",
+        "Sister Kel does the talking. \"It's been listening too,\" says Kel. \"It can't count. It thinks the voice is something small that got left out in the cold.\"",
+        "Out ahead the whole mass of it is wound around something at the lip of the crater, quite gently, the way you'd hold an egg. It isn't going to let you near enough to see."
+      ],
+      "ways": [
+        {
+          "label": "Put the lamps out, and go in slowly",
+          "say": "It leans in and finds you're about as warm as anything else out here. It's curious more than it's angry. The air tastes of pennies.",
+          "you": {
+            "rads": 1
+          },
+          "rival": {
+            "life": -4
+          }
+        },
+        {
+          "label": "Burn a way in",
+          "say": "It has never been this warm in its life, and it comes to you from all sides at once, and it's glad. That's the part you'll keep.",
+          "rival": {
+            "life": -6
+          },
+          "hard": true
+        }
+      ],
+      "won": [
+        "The vines let go, one coil at a time. Kel stands with a hand on the thickest of them.",
+        "\"It wants to know if the small thing will be all right,\" says Kel. \"I said I'd ask you.\""
+      ],
+      "share": [
+        "Say yes, and ask it to come and see",
+        "It comes behind you the whole way at a walking pace, putting out leaves. You keep your lamps lit for it."
+      ],
+      "sorry": "It takes a day to put the fires out. The vine helps, which is worse.",
+      "toll": [
+        "Cut the best of it for the jars",
+        "It'll keep for years. It turns, very slowly, to face whoever's holding the jar."
+      ],
+      "lost": "You wake up in a hammock of leaves at the edge of it, warm as toast, with a mild headache and a glow you could read by.",
+      "round": "You go round by the culverts, two days underground with your lamps out. Something large walks beside you the whole way, and at the end it seems sorry to see you go.",
+      "coda": {
+        "share": "The Bloomvine Mother has grown a roof over the little station. It leaves the cup uncovered. Kel says it asked first.",
+        "toll": "On cold nights the jars on your shelf all lean the same way, toward the crater.",
+        "round": "Something has grown over the culvert you came through. It has flowers on. Nobody planted those."
+      },
+      "last": [
+        "Kel says the vine has understood about the rain. That's the trouble. It has waited in the dark under this glass since the Fall, and it has never once had enough to drink.",
+        "It's wound three deep around the whole bowl. If the rain falls on it now, the vine takes every drop, and by spring it'll be the only thing in the basin that isn't thirsty. \"It would be sorry afterwards,\" says Kel. \"It's always sorry afterwards.\""
+      ]
+    },
+    "spire": {
+      "title": "The White Line",
+      "place": "The rim of the Glassfall",
+      "scene": [
+        "Archivist Idony got here first. Idony generally does. There's a white line painted all the way round the rim, and a desk on it, and rope for a queue.",
+        "\"It will fill to the brim,\" says Idony. \"I've been over the figures twice. It will be the largest clean cistern anyone has ever seen, and by the end of the first week somebody will have put a goat in it.\"",
+        "Idony squares a stack of blank cards. \"Somebody has to decide who drinks. It had better be somebody who keeps records.\""
+      ],
+      "ways": [
+        {
+          "label": "Fill in a card, and hand it over",
+          "say": "Under PURPOSE OF VISIT you write: rain. Idony reads it, and for a moment has nothing to stamp it with. Then the gate sergeants step up to the line.",
+          "you": {
+            "life": 3
+          },
+          "rival": {
+            "keys": -1
+          }
+        },
+        {
+          "label": "Put your boot on the line and rub",
+          "say": "It smears. Every pen on the rim stops. You've started fights with less, but never one that was this quiet.",
+          "rival": {
+            "life": -4
+          },
+          "hard": true
+        }
+      ],
+      "won": [
+        "Idony caps the pen, and sets it down exactly parallel to the edge of the desk.",
+        "\"I'd have let them all in,\" says Idony. \"In order.\" And you see that it's true."
+      ],
+      "share": [
+        "Ask Idony to stay, and write it all down",
+        "\"Write down what?\" says Idony. \"Who came,\" you say. Idony takes the cap off the pen again."
+      ],
+      "sorry": "You paint the line back first. It's the only apology Idony has a form for.",
+      "toll": [
+        "Send Idony home",
+        "The Sealed go in good order, two by two, and carry the desk."
+      ],
+      "lost": "You're put down for next Thursday. When you say there may not be a next Thursday, they find you a chair, and a form about it.",
+      "round": "You wait in the queue two days. You're the only one in it. On the third morning the rope is down, and nobody will say who did that.",
+      "coda": {
+        "share": "Archivist Idony kept the list: everyone who came to the water in the first year, by name. There's no column for whether they were allowed.",
+        "toll": "In the Spire there's a report on you. It's fair. That's the trouble with it.",
+        "round": "Idony's report says you waited your turn. In the Spire they still show it to visitors."
+      }
+    }
+  },
+  "beside": {
+    "by": "Duet, 0.4.33: before the last game one of the Chiefs who came along takes the chair beside you. words for Shakespeare and numbers for Gandor to rule on. once: a button in the Main step, once in that game. end: a line on the last page.",
+    "title": "Who sits beside you?",
+    "text": [
+      "There's one more chair on your side of the table. Everybody who came this far with you is looking at it, and trying not to be seen looking at it."
+    ],
+    "empty": {
+      "label": "Leave the chair empty",
+      "does": "You put your coat on it.",
+      "say": "You put your coat on the chair. It's a good coat. It has come as far as anybody.",
+      "end": "You kept your coat on that chair the whole game. It was a good game. Once or twice you turned to say something to it."
+    },
+    "who": {
+      "road": {
+        "name": "Garrick's cousins",
+        "does": "Once a game, two Raiders (1/1, Outrider) turn up. They can attack at once.",
+        "word": "two Raiders (1/1, Outrider)",
+        "do": [
+          {
+            "do": "token",
+            "args": [
+              "Raider",
+              "1/1",
+              "Outrider",
+              "x2"
+            ]
+          }
+        ],
+        "say": "Garrick Salt turns the chair round and sits on it backwards. \"Say when,\" says Garrick.",
+        "end": "Garrick tells the story of that last table to anyone with a cup. In it there are forty cousins."
+      },
+      "ring": {
+        "name": "Hobday makes an offer",
+        "does": "Once a game, take a Gear of theirs that costs 3 or less.",
+        "word": "take a Gear of theirs that costs 3 or less",
+        "do": [
+          {
+            "do": "steal",
+            "args": [
+              "gear_to_3"
+            ]
+          }
+        ],
+        "say": "Hobday looks the chair over, offers to buy it, and sits down when you say no. \"Everything on that side of the table is for sale,\" says Hobday. \"They just haven't been told.\"",
+        "end": "The chair Hobday sat on turns up in the Ring a month later, with a price on it. The card says: AS SEEN AT THE END OF THE COUNT."
+      },
+      "rust": {
+        "name": "Bramwel finds the loose bolt",
+        "does": "Once a game, Jam 2 on a Gear, a Rig or an Outpost of theirs.",
+        "word": "Jam 2 on a Gear, a Rig or an Outpost of theirs",
+        "do": [
+          {
+            "do": "jam",
+            "args": [
+              "2",
+              "their_kit"
+            ]
+          }
+        ],
+        "say": "Bramwel tips the chair over, tightens one leg, and sits down. \"Everything over there has a bolt in it somewhere,\" says Bramwel.",
+        "end": "Bramwel never does mention the chair. But all four legs touch the floor now, and they didn't before."
+      },
+      "hollow": {
+        "name": "Wenna's jar of water",
+        "does": "Once a game, Purge 3 and gain 5 Life.",
+        "word": "Purge 3 and gain 5 Life",
+        "do": [
+          {
+            "do": "purge",
+            "args": [
+              "3"
+            ]
+          },
+          {
+            "do": "gain_life",
+            "args": [
+              "5"
+            ]
+          }
+        ],
+        "say": "Wenna sits down with a jar of water, and puts it where you can reach it. \"You'll forget to drink,\" says Wenna. \"People do.\"",
+        "end": "Wenna's jar is still on that table. Somebody fills it every morning. You've never found out who."
+      },
+      "glass": {
+        "name": "Ask Orrin, once",
+        "does": "Once a game, draw 2 cards.",
+        "word": "draw 2 cards",
+        "do": [
+          {
+            "do": "draw",
+            "args": [
+              "2"
+            ]
+          }
+        ],
+        "say": "Orrin sits down and shuts both eyes. \"I've stopped looking,\" says Orrin. \"But I did look at this one, a long time ago. Ask me once.\"",
+        "end": "You ask Orrin whether you were always going to win that last one. Orrin thinks about it for a long time. \"No,\" says Orrin. \"That's why I sat down.\""
+      },
+      "choir": {
+        "name": "Nell hums it",
+        "does": "Once a game, all your survivors get +1 strike and +1 guard until the turn ends.",
+        "word": "all your survivors get +1 strike and +1 guard until the turn ends",
+        "do": [
+          {
+            "do": "pump",
+            "args": [
+              "+1/+1",
+              "all_own",
+              "eot"
+            ]
+          }
+        ],
+        "say": "Nell doesn't say anything. After a while everybody on your side of the table is breathing at the same time.",
+        "end": "You still catch yourself humming what Nell hummed at that table. So does the other side."
+      },
+      "glow": {
+        "name": "The Mother leans in",
+        "does": "Once a game, the rival gets 2 Rads.",
+        "word": "the rival gets 2 Rads",
+        "do": [
+          {
+            "do": "rads",
+            "args": [
+              "2",
+              "opp"
+            ]
+          }
+        ],
+        "say": "It doesn't fit the chair. It grows round it. Across the table, somebody moves their cup.",
+        "end": "The chair is a small tree now. It has put out one leaf on each side, as if it were about to say something."
+      },
+      "spire": {
+        "name": "Idony reads the small print",
+        "does": "Once a game, spend one of their survivors. It stays spent through their next turn.",
+        "word": "spend one of their survivors, until after their next turn",
+        "do": [
+          {
+            "do": "tapx",
+            "args": [
+              "surv",
+              "lock"
+            ]
+          }
+        ],
+        "say": "Idony squares up a stack of forms, takes the cap off a pen, and asks the other side how they're spelling that.",
+        "end": "Idony's report on the last table runs to one line. It says: \"I was there.\" It's the only one Idony ever signed."
+      }
+    }
+  },
+  "reveal": {
+    "title": "At the Lip of the Crater",
+    "pic": "rf_site_016",
+    "body": [
+      "From the rim you can see all of it. The bowl is black glass, a mile across, and as clean as the inside of a cup. In the middle there's a concrete hut no bigger than a goat shed, with a dish on its roof, and beside the dish a little brass funnel, the kind that measures rain.",
+      "There's a card behind the window, still legible. It says that this is an unattended weather station. It says that when instruments show the upper air clear enough for clean rainfall, the station will give notice on the open band, day by day, to anyone in the area who may wish to make arrangements.",
+      "Somebody set that up, before. Then came the Fall, and it went on checking the sky every morning, all this time, with nobody to tell. Twenty-eight days ago the numbers finally came out right.",
+      "It isn't a weapon, and it isn't a door. It's going to rain."
+    ],
+    "late": "And it has begun without you. The voice stopped while you were still on the road, and there's already a hand of water in the bottom of the bowl, with the sky in it."
+  },
+  "ends": {
+    "ask": "The line, the gate and the water are yours to settle now. The first drops are coming down on the glass.",
+    "open": {
+      "label": "No gate. It's rain",
+      "text": [
+        "You take the gate off its post and lay it down flat, and it makes a perfectly good bench.",
+        "People come. They come with barrels and pans and one bath. They stand about at the edge with their hats off, not sure who to ask. After a while somebody's grandmother wades in up to the knees in her good boots, and that's that."
+      ]
+    },
+    "council": {
+      "label": "A gate with every Citadel's hand on it",
+      "need": "Needs three Chiefs who came with you.",
+      "text": [
+        "You put up one gate with a lock for every Chief who walked here with you, and hang the keys on one nail, on the outside.",
+        "The first meeting lasts nine hours, and settles where to put the goats. It's the longest any of you have sat at one table without a fight. Somebody suggests doing it again next month. Nobody can think of a reason not to."
+      ]
+    },
+    "keep": {
+      "label": "Your gate. Your water",
+      "text": [
+        "You keep the gate. Somebody has to, and you've come a long way.",
+        "You're fair about it, mostly. There's a line by morning. Every face in it looks up at you the same way, and it takes you until evening to remember where you've seen it: it's how you looked at that radio."
+      ]
+    },
+    "company": [
+      {
+        "least": 5,
+        "text": "When it really starts to come down, there are tents of every kind along the rim, and one fire, because nobody could keep a second one lit. You've fought most of the people round it. They budge up."
+      },
+      {
+        "least": 2,
+        "text": "When it really starts to come down, there are a few of you at the fire who weren't with you when you set out. It's enough to need a bigger pot."
+      },
+      {
+        "least": 0,
+        "text": "When it really starts to come down, it's you and yours, and a great deal of dark all round. You find you've set out more cups than you need."
+      }
+    ],
+    "late": "You missed the first of it. The people who were here say that it was so quiet that you could hear it land.",
+    "ontime": "You're there for the first of it. It makes a small sound on the glass, like somebody putting down a cup very carefully so as not to wake you.",
+    "share": "That night you find Hobday's square of tin in your coat. It entitles the bearer to one full share in whatever's at the end of the count. You hold it out flat, and let the rain fill it, and drink your share.",
+    "third": "It comes to you that this is what Orrin saw in the third shard: you, at a gate, with your hand on it.",
+    "last": "The voice comes on one more time, a week later. It says: light rain, clearing by noon. It has said something every morning since. People set their clocks by it. Nobody has ever turned it off."
+  },
+  "sides": {
+    "road": {
+      "title": "Nobody Walks",
+      "text": [
+        "There's a handcart down in a rut, and an old drover sitting on it who won't leave it and won't be carried. It's the clan's one rule, and the drover made it up."
+      ],
+      "do": [
+        {
+          "label": "Mend the axle",
+          "say": "It takes all day, and advice. The drover gives you a tin with something rattling in it. \"For the next one who tells you to walk.\"",
+          "get": {
+            "keys": 2
+          }
+        },
+        {
+          "label": "Lift the cart with the drover still on it",
+          "roll": "hands",
+          "win": "Six of you, one shout, and it comes up out of the rut like a tooth. The drover hasn't spilled the tea. You're shown what's under the tarpaulin, and told to choose.",
+          "get": {
+            "card": 1
+          },
+          "lose": "It comes up, and goes down again on the other side. Nobody's hurt but you. All of you.",
+          "cost": {
+            "life": -2
+          }
+        }
+      ]
+    },
+    "ring": {
+      "title": "The Quiet Barrel",
+      "text": [
+        "Madame Tallow has a barrel that wants to go one town further, and pays well for carters who don't ask. It's light, and it rustles."
+      ],
+      "do": [
+        {
+          "label": "Deliver it, and don't ask",
+          "say": "A woman at the other end signs for it, takes a careful look up and down the street, and pays you double.",
+          "get": {
+            "keys": 2
+          }
+        },
+        {
+          "label": "Have a look inside",
+          "roll": "wits",
+          "win": "It's the post. Letters from before the Fall, hundreds of them, still sealed. Tallow has been paying carters for twenty years to take them one town further. You put the lid back very gently. When you hand it over, you say nothing at all, and Tallow gives you the pick of the shelf.",
+          "get": {
+            "card": 1
+          },
+          "lose": "The lid squeaks. You're explaining yourself in an alley for quite some time, and at the end of it you still don't know.",
+          "cost": {
+            "life": -2
+          }
+        }
+      ]
+    },
+    "rust": {
+      "title": "The Ox That Wouldn't",
+      "text": [
+        "Miri's lead ox has sat down in the ford and is thinking it over. There's a dredger's pay packet on the wagon behind, and the river's coming up."
+      ],
+      "do": [
+        {
+          "label": "Unload the wagon by hand",
+          "say": "By dark it's done. The ox gets up, looks at the empty wagon, and walks home. Miri pays you out of the wet packet.",
+          "get": {
+            "keys": 1,
+            "life": 2
+          }
+        },
+        {
+          "label": "Have a word with the ox",
+          "roll": "heart",
+          "win": "You're never sure what you said. The ox stands up, wagon and all, and walks out of that river like a church. Miri lets you into the good store.",
+          "get": {
+            "card": 1
+          },
+          "lose": "The ox listens to all of it. Then it lies down.",
+          "cost": {
+            "life": -1,
+            "keys": -1
+          }
+        }
+      ]
+    },
+    "hollow": {
+      "title": "The Doc's Round",
+      "text": [
+        "Doc Sallow has four farms to see and two bad knees. \"It's only a walk,\" says the Doc. The far one is on the ash side, where the clinic flag has been up since yesterday."
+      ],
+      "do": [
+        {
+          "label": "Do the three near farms",
+          "say": "Two coughs and a splinter. You're paid in eggs, and somebody's aunt knits at you until you take the scarf.",
+          "get": {
+            "life": 4
+          }
+        },
+        {
+          "label": "Go to the far one",
+          "roll": "heart",
+          "win": "They'd run out of clean cloths, and hope, and you had cloths. By morning all five of them are arguing about breakfast. They empty a shelf for you.",
+          "get": {
+            "card": 1,
+            "life": 2
+          },
+          "lose": "They're all right. They'd put the flag up to dry it. You've walked through the ash for that, and you'll be glowing gently till the weekend.",
+          "cost": {
+            "rads": 1
+          }
+        }
+      ]
+    },
+    "glass": {
+      "title": "A Pane for Sola",
+      "text": [
+        "Sola has one sheet of clear glass left from before, and wants it cut in two. It'll go right once. Sola's own hands have been shaking since the fight, and won't say so."
+      ],
+      "do": [
+        {
+          "label": "Hold the sheet steady while Sola cuts",
+          "say": "It takes one long breath. When it's done, neither of you moves for a moment. Sola gives you the offcut, which is worth more than your cart.",
+          "get": {
+            "keys": 2
+          }
+        },
+        {
+          "label": "Make the cut yourself",
+          "roll": "hands",
+          "win": "It goes like a boat leaving. Sola holds a half up to the light for a long time, looking for something to say about it, and can't find anything. You get the run of the workshop.",
+          "get": {
+            "card": 1
+          },
+          "lose": "It goes. Then it goes on going. Sola sweeps up, and says that it was only glass, and that's the kindest lie you're told all year.",
+          "cost": {
+            "keys": -1
+          }
+        }
+      ]
+    },
+    "choir": {
+      "title": "Fenn's Ladder",
+      "text": [
+        "There's a splice gone near the top of the mast, and a wind getting up. Fenn has climbed it every morning for years, and today Fenn's hand is in a sling."
+      ],
+      "do": [
+        {
+          "label": "Hold the ladder, and talk Fenn's helper up it",
+          "say": "The helper sings the whole way, badly, and it helps. The set comes back on halfway through somebody's supper order, forty miles off.",
+          "get": {
+            "life": 3
+          }
+        },
+        {
+          "label": "Go up yourself",
+          "roll": "hands",
+          "win": "From up there you can see all of it: every lamp in the basin, and how few there are, and how they're nearly in a line. You tape the splice. You stay a minute longer than you need to. Fenn has something put by for you.",
+          "get": {
+            "card": 1
+          },
+          "lose": "You get two thirds of the way. It's a good place to be brave from. They talk you down very nicely.",
+          "cost": {
+            "life": -2
+          }
+        }
+      ]
+    },
+    "glow": {
+      "title": "Kel Can't Sleep",
+      "text": [
+        "There's a camp of salt carters a mile off with a good fire going, and the vine has started to lean that way. Kel has been awake for three nights, talking it out of it, and would give a lot to lie down."
+      ],
+      "do": [
+        {
+          "label": "Go and ask the carters to put their fire out",
+          "say": "They take some persuading. You leave them your own blankets, and sleep cold. In the morning there's a leaf on every one of you, laid on very neatly.",
+          "get": {
+            "life": 3
+          }
+        },
+        {
+          "label": "Sit up with it yourself",
+          "roll": "heart",
+          "win": "You tell it about your day. Then you tell it some other things. It stops leaning around two in the morning, and at dawn it has put something from down in the deep culverts by your hand.",
+          "get": {
+            "card": 1
+          },
+          "lose": "You're warm, and it's fond of you. That turns out to be the problem.",
+          "cost": {
+            "rads": 1
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "title": "The Dry Well",
+      "text": [
+        "A farm by the road has a well that stopped in spring. There's a rope, a bucket, and a family being polite about how thirsty they are."
+      ],
+      "do": [
+        {
+          "label": "Leave them two of your barrels",
+          "say": "It's a dull thing to do, and it takes the rest of the day to stop feeling pleased about it.",
+          "get": {
+            "life": 3
+          }
+        },
+        {
+          "label": "Go down and look",
+          "roll": "hands",
+          "win": "It's a cartwheel, jammed flat, with a foot of leaves on top. When it goes, the water comes up faster than you do. They've something of their grandfather's for you.",
+          "get": {
+            "card": 1
+          },
+          "lose": "It's a well. It's dry. You're in it. They're very good about getting you out.",
+          "cost": {
+            "life": -2
+          }
+        }
+      ]
+    },
+    {
+      "title": "A Cart With No Driver",
+      "text": [
+        "A handcart is rolling gently along the road by itself, uphill. Nobody in the last three villages will talk about it."
+      ],
+      "do": [
+        {
+          "label": "Let it pass, and lift your hat",
+          "say": "It slows down a little as it goes by. Later you find a Key in your hatband.",
+          "get": {
+            "keys": 1
+          }
+        },
+        {
+          "label": "Climb on",
+          "roll": "wits",
+          "win": "It's a dog. It's a very large dog, under the boards, and it has been going to market on its own since its owner died. You walk with it. At the market they've kept his stall for him, and they give you his discount.",
+          "get": {
+            "card": 1,
+            "keys": 1
+          },
+          "lose": "It stops. Something under the boards sighs. You have the strong feeling that you've been rude.",
+          "cost": {
+            "keys": -1
+          }
+        }
+      ]
+    },
+    {
+      "title": "The Sign",
+      "text": [
+        "Two villages have been arguing for eleven years over an old billboard that stands exactly between them. It says DON'T MISS OUT, and the rest is gone."
+      ],
+      "do": [
+        {
+          "label": "Judge it: half each",
+          "say": "One village gets DON'T MISS and the other gets OUT. They're both furious. They're furious at you, together, over a very good lunch.",
+          "get": {
+            "life": 3
+          }
+        },
+        {
+          "label": "Turn it round, and paint the back",
+          "roll": "heart",
+          "win": "Now it says WELCOME on both sides, whichever way you come. There's a silence. Then somebody goes to get the good bottle, and somebody else opens a shed.",
+          "get": {
+            "card": 1
+          },
+          "lose": "You're no painter. It says WELCOM. They're still arguing over whose E it was.",
+          "cost": {
+            "life": -1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Goat Arithmetic",
+      "text": [
+        "A herder has thirty-one goats and swears there were thirty last night. It's bad luck to walk with one you haven't counted, and there's a gate toll by the head."
+      ],
+      "do": [
+        {
+          "label": "Pay for the extra goat",
+          "say": "The herder is so relieved that you end up with a cheese the size of a wheel. It does very well as a wheel, too, for a day or so.",
+          "get": {
+            "life": 3
+          }
+        },
+        {
+          "label": "Find out which one isn't a goat",
+          "roll": "wits",
+          "win": "The one in the middle is a tax man from the Ring, on his third week. He's very happy. You agree that you never saw him, and he agrees to be generous about it.",
+          "get": {
+            "keys": 3
+          },
+          "lose": "They're all goats. You've accused every one of them, and they have long memories.",
+          "cost": {
+            "life": -2
+          }
+        }
+      ]
+    },
+    {
+      "title": "Number Please",
+      "text": [
+        "A man at a crossroads has built a radio out of a bedstead, and it's nearly right. He only wants to hear the number once, to see if it's true. He needs a battery, and you've got one."
+      ],
+      "do": [
+        {
+          "label": "Give him the battery",
+          "say": "It's true. He listens to it, nods, and turns the set off. \"Well,\" he says. \"There is somebody.\" He walks with you as far as the hill.",
+          "get": {
+            "life": 4
+          },
+          "cost": {
+            "keys": -1
+          }
+        },
+        {
+          "label": "Mend the bedstead instead",
+          "roll": "hands",
+          "win": "It turns out that he had two wires crossed at the headboard. The thing runs on nothing at all, and always will. He gives you the first set that he ever built, and it's better.",
+          "get": {
+            "card": 1
+          },
+          "lose": "It picks up one thing, very clearly, and that's a goat.",
+          "cost": {
+            "keys": -1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Toll House Rules",
+      "text": [
+        "The keeper of an empty toll house has nobody to play cards with, and says so before you've even stopped. The toll is one game. The stakes are whatever's in your pockets."
+      ],
+      "do": [
+        {
+          "label": "Lose on purpose",
+          "say": "You make it close. The keeper crows about it for an hour, and makes up beds for all of you with clean straw.",
+          "get": {
+            "life": 4
+          }
+        },
+        {
+          "label": "Play to win",
+          "roll": "wits",
+          "win": "You take the last trick with the last card. The keeper looks at it for a while and puts out a hand to shake. \"Best night I've had since the road closed.\"",
+          "get": {
+            "keys": 3
+          },
+          "lose": "The keeper has been practising alone for nine years. You leave with your boots, by agreement.",
+          "cost": {
+            "keys": -1,
+            "life": -1
+          }
+        }
+      ]
+    }
+  ],
+  "learn": {
+    "by": "Duet, 0.4.30: words for Shakespeare and numbers for Gandor to rule on. One is learned after every chapter that's won. give: what the next games start with. road: what changes between them.",
+    "title": "What did it teach you?",
+    "text": [
+      "You've sat across a table from a Chief and won. You're not quite who you were when you loaded the carts, and the people behind you can tell."
+    ],
+    "own_by": "Duet, 0.4.32: what each of the eight peoples teaches its own Chief. words for Shakespeare and numbers for Gandor to rule on. opens: on the table when a game starts. once: a button in the Main step, once a game. do: the engine's own effects.",
+    "own": {
+      "hollow": {
+        "name": "What the terraces know",
+        "ranks": [
+          {
+            "name": "Something green by the gate",
+            "does": "A Sapling (0 strike, 2 guard, Rooted) is on the table when a game starts.",
+            "give": {
+              "opens": [
+                {
+                  "name": "Something green by the gate",
+                  "say": "",
+                  "do": [
+                    {
+                      "do": "token",
+                      "args": [
+                        "Sapling",
+                        "0/2",
+                        "Rooted"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "The good well",
+            "does": "Once a game, Purge 4 and gain 3 Life.",
+            "give": {
+              "once": [
+                {
+                  "name": "The good well",
+                  "say": "Purge 4 and gain 3 Life",
+                  "do": [
+                    {
+                      "do": "purge",
+                      "args": [
+                        "4"
+                      ]
+                    },
+                    {
+                      "do": "gain_life",
+                      "args": [
+                        "3"
+                      ]
+                    }
+                  ],
+                  "does": "Once a game, Purge 4 and gain 3 Life."
+                }
+              ]
+            }
+          },
+          {
+            "name": "Goats for everybody",
+            "does": "Once a game, two Goats (2/2) turn up.",
+            "give": {
+              "once": [
+                {
+                  "name": "Goats for everybody",
+                  "say": "two Goats (2/2)",
+                  "do": [
+                    {
+                      "do": "token",
+                      "args": [
+                        "Goat",
+                        "2/2",
+                        "x2"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "road": {
+        "name": "What the clans know",
+        "ranks": [
+          {
+            "name": "A cousin with a truck",
+            "does": "The Rig in your Citadel costs 1 less.",
+            "give": {
+              "rig": 1
+            }
+          },
+          {
+            "name": "Rake the roof",
+            "does": "Once a game, deal 2 damage to one of their survivors.",
+            "give": {
+              "once": [
+                {
+                  "name": "Rake the roof",
+                  "say": "deal 2 damage to one of their survivors",
+                  "do": [
+                    {
+                      "do": "damage",
+                      "args": [
+                        "2",
+                        "surv"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "The clan turns up",
+            "does": "Once a game, two Raiders (1/1, Outrider) turn up. They can attack at once.",
+            "give": {
+              "once": [
+                {
+                  "name": "The clan turns up",
+                  "say": "two Raiders (1/1, Outrider)",
+                  "do": [
+                    {
+                      "do": "token",
+                      "args": [
+                        "Raider",
+                        "1/1",
+                        "Outrider",
+                        "x2"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "spire": {
+        "name": "What the gate knows",
+        "ranks": [
+          {
+            "name": "One more at the door",
+            "does": "A Recruit (1/1, Spotter) is on the table when a game starts.",
+            "give": {
+              "opens": [
+                {
+                  "name": "One more at the door",
+                  "say": "",
+                  "do": [
+                    {
+                      "do": "token",
+                      "args": [
+                        "Recruit",
+                        "1/1",
+                        "Spotter"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Papers, please",
+            "does": "Once a game, spend one of their survivors. It stays spent through their next turn.",
+            "give": {
+              "once": [
+                {
+                  "name": "Papers, please",
+                  "say": "spend one of their survivors, until after their next turn",
+                  "do": [
+                    {
+                      "do": "tapx",
+                      "args": [
+                        "surv",
+                        "lock"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Somebody finds a suit",
+            "does": "Once a game, a Hazmat Trooper (2/3, Hardened 1) turns up.",
+            "give": {
+              "once": [
+                {
+                  "name": "Somebody finds a suit",
+                  "say": "a Hazmat Trooper (2/3, Hardened 1)",
+                  "do": [
+                    {
+                      "do": "token",
+                      "args": [
+                        "Hazmat_Trooper",
+                        "2/3",
+                        "Hardened_1"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "ring": {
+        "name": "What the market knows",
+        "ranks": [
+          {
+            "name": "Petty cash",
+            "does": "A Scrap token is on the table when a game starts.",
+            "give": {
+              "opens": [
+                {
+                  "name": "Petty cash",
+                  "say": "",
+                  "do": [
+                    {
+                      "do": "text",
+                      "args": [
+                        "Put",
+                        "a",
+                        "Scrap",
+                        "token",
+                        "into",
+                        "play."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "On the slate",
+            "does": "Once a game, the rival takes on 2 Debt.",
+            "give": {
+              "once": [
+                {
+                  "name": "On the slate",
+                  "say": "the rival takes on 2 Debt",
+                  "do": [
+                    {
+                      "do": "debt",
+                      "args": [
+                        "2",
+                        "opp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "It fell off a cart",
+            "does": "Once a game, take a Gear of theirs that costs 3 or less.",
+            "give": {
+              "once": [
+                {
+                  "name": "It fell off a cart",
+                  "say": "take a Gear of theirs that costs 3 or less",
+                  "do": [
+                    {
+                      "do": "steal",
+                      "args": [
+                        "gear_to_3"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "glow": {
+        "name": "What the glow knows",
+        "ranks": [
+          {
+            "name": "Something in the jar",
+            "does": "A Glowmoth (1/1, Aloft) is on the table when a game starts.",
+            "give": {
+              "opens": [
+                {
+                  "name": "Something in the jar",
+                  "say": "",
+                  "do": [
+                    {
+                      "do": "token",
+                      "args": [
+                        "Glowmoth",
+                        "1/1",
+                        "Aloft"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "It's catching",
+            "does": "Once a game, the rival gets 2 Rads.",
+            "give": {
+              "once": [
+                {
+                  "name": "It's catching",
+                  "say": "the rival gets 2 Rads",
+                  "do": [
+                    {
+                      "do": "rads",
+                      "args": [
+                        "2",
+                        "opp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "You get used to it",
+            "does": "Once a game, Purge 3 and draw a card.",
+            "give": {
+              "once": [
+                {
+                  "name": "You get used to it",
+                  "say": "Purge 3 and draw a card",
+                  "do": [
+                    {
+                      "do": "purge",
+                      "args": [
+                        "3"
+                      ]
+                    },
+                    {
+                      "do": "draw",
+                      "args": [
+                        "1"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "glass": {
+        "name": "What the shelves know",
+        "ranks": [
+          {
+            "name": "A sliver in your pocket",
+            "does": "You start every game with a Shard.",
+            "give": {
+              "opens": [
+                {
+                  "name": "A sliver in your pocket",
+                  "say": "",
+                  "do": [
+                    {
+                      "do": "shard",
+                      "args": [
+                        "1"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Ground by hand",
+            "does": "Once a game, make 2 Shards.",
+            "give": {
+              "once": [
+                {
+                  "name": "Ground by hand",
+                  "say": "make 2 Shards",
+                  "do": [
+                    {
+                      "do": "shard",
+                      "args": [
+                        "2"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "The long glass",
+            "does": "Once a game, draw 2 cards.",
+            "give": {
+              "once": [
+                {
+                  "name": "The long glass",
+                  "say": "draw 2 cards",
+                  "do": [
+                    {
+                      "do": "draw",
+                      "args": [
+                        "2"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "rust": {
+        "name": "What the works know",
+        "ranks": [
+          {
+            "name": "A bucket of bolts",
+            "does": "A Scrap token is on the table when a game starts.",
+            "give": {
+              "opens": [
+                {
+                  "name": "A bucket of bolts",
+                  "say": "",
+                  "do": [
+                    {
+                      "do": "text",
+                      "args": [
+                        "Put",
+                        "a",
+                        "Scrap",
+                        "token",
+                        "into",
+                        "play."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Salt water",
+            "does": "Once a game, Jam 2 on a Gear, a Rig or an Outpost of theirs.",
+            "give": {
+              "once": [
+                {
+                  "name": "Salt water",
+                  "say": "Jam 2 on a Gear, a Rig or an Outpost of theirs",
+                  "do": [
+                    {
+                      "do": "jam",
+                      "args": [
+                        "2",
+                        "their_kit"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "It'll hold",
+            "does": "Once a game, gain 4 Life and draw a card.",
+            "give": {
+              "once": [
+                {
+                  "name": "It'll hold",
+                  "say": "gain 4 Life and draw a card",
+                  "do": [
+                    {
+                      "do": "gain_life",
+                      "args": [
+                        "4"
+                      ]
+                    },
+                    {
+                      "do": "draw",
+                      "args": [
+                        "1"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "choir": {
+        "name": "What the masts know",
+        "ranks": [
+          {
+            "name": "Somebody humming",
+            "does": "A Chorister (1/1) is on the table when a game starts.",
+            "give": {
+              "opens": [
+                {
+                  "name": "Somebody humming",
+                  "say": "",
+                  "do": [
+                    {
+                      "do": "token",
+                      "args": [
+                        "Chorister",
+                        "1/1"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Once more from the top",
+            "does": "Once a game, two Choristers (1/1) turn up.",
+            "give": {
+              "once": [
+                {
+                  "name": "Once more from the top",
+                  "say": "two Choristers (1/1)",
+                  "do": [
+                    {
+                      "do": "token",
+                      "args": [
+                        "Chorister",
+                        "1/1",
+                        "x2"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Everybody sings",
+            "does": "Once a game, all your survivors get +1 strike and +1 guard until the turn ends.",
+            "give": {
+              "once": [
+                {
+                  "name": "Everybody sings",
+                  "say": "all your survivors get +1/+1 until the turn ends",
+                  "do": [
+                    {
+                      "do": "pump",
+                      "args": [
+                        "+1/+1",
+                        "all_own",
+                        "eot"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "trades": [
+      {
+        "key": "gate",
+        "name": "Keeping a gate",
+        "ranks": [
+          {
+            "name": "A door that shuts",
+            "does": "You start every game with 2 more Life.",
+            "give": {
+              "life": 2
+            }
+          },
+          {
+            "name": "Somebody awake",
+            "does": "Your Warden costs 1 less.",
+            "give": {
+              "warden": 1
+            }
+          },
+          {
+            "name": "A dry cellar",
+            "does": "You start every game with 3 more Life.",
+            "give": {
+              "life": 3
+            }
+          }
+        ]
+      },
+      {
+        "key": "locks",
+        "name": "Old-World locks",
+        "ranks": [
+          {
+            "name": "A feel for tumblers",
+            "does": "You start every game with 1 more Key.",
+            "give": {
+              "keys": 1
+            }
+          },
+          {
+            "name": "The night before",
+            "does": "Your Stockpile opens a turn sooner.",
+            "give": {
+              "early": 1
+            }
+          },
+          {
+            "name": "Every cupboard twice",
+            "does": "You start every game with 1 more Key.",
+            "give": {
+              "keys": 1
+            }
+          }
+        ]
+      },
+      {
+        "key": "road",
+        "name": "Reading the road",
+        "ranks": [
+          {
+            "name": "The long look",
+            "does": "Before a game you look at your top 2 cards, and may put them on the bottom.",
+            "give": {
+              "look": 2
+            }
+          },
+          {
+            "name": "Turn the carts round",
+            "does": "Your first mulligan costs you no card.",
+            "give": {
+              "again": 1
+            }
+          },
+          {
+            "name": "Packed light",
+            "does": "You start every game with 1 more card.",
+            "give": {
+              "hand": 1
+            }
+          }
+        ]
+      },
+      {
+        "key": "company",
+        "name": "Good company",
+        "ranks": [
+          {
+            "name": "A name for fairness",
+            "does": "You add 2 to every d20 on the road. And once a game, one of your spent survivors gets back up.",
+            "table": "Once a game, one of your spent survivors gets back up.",
+            "road": {
+              "roll": 2
+            },
+            "give": {
+              "stand": 1
+            }
+          },
+          {
+            "name": "Known at the wells",
+            "does": "People show you the short way. You have 2 more days.",
+            "road": {
+              "days": 2
+            }
+          },
+          {
+            "name": "Room at the fire",
+            "does": "Every Chief who came with you is worth 1 more Life in the last game.",
+            "road": {
+              "friend_life": 1
+            }
+          }
+        ]
+      },
+      {
+        "key": "orders",
+        "name": "Giving orders",
+        "ranks": [
+          {
+            "name": "They know your voice",
+            "does": "Your Lieutenant costs 1 less.",
+            "give": {
+              "lieutenant": 1
+            }
+          },
+          {
+            "name": "Back on your feet",
+            "does": "When your Chief falls, coming back costs 1 more each time and not 2.",
+            "give": {
+              "toll": 1
+            }
+          },
+          {
+            "name": "First through the door",
+            "does": "Your Chief costs 1 less the first time.",
+            "give": {
+              "chief": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

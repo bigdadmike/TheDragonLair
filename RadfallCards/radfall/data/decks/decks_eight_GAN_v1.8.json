@@ -1,0 +1,776 @@
+{
+ "format": "radfall_decks/1",
+ "version": "0.4.19",
+ "rules": "10-card Citadel (weight <= 32) + 50-card main deck + 2-Site Ground",
+ "unique_cards": 216,
+ "decks": [
+  {
+   "faction": "Weirborn",
+   "faction_id": "hollow",
+   "chief": "Wenna, Keeper of the Terraces",
+   "citadel": {
+    "chief": "Wenna, Keeper of the Terraces",
+    "lieutenant": "Doc Sallow, Hollow Medic",
+    "warden": "Mags of the Limewash Gate",
+    "relics": [
+     "Wenna's Pruning Hook",
+     "Limewash Bucket"
+    ],
+    "kit": "Filter Mask",
+    "rig": "Hay Wain",
+    "banners": [
+     "Old Billboard",
+     "Signal Fire"
+    ],
+    "icon": "Terrace Titan",
+    "weight": 31
+   },
+   "ground": [
+    "Cinder Hollow Well",
+    "The Ashfield"
+   ],
+   "main": [
+    {
+     "name": "Lantern Carrier",
+     "count": 2
+    },
+    {
+     "name": "Rootfolk Sprout",
+     "count": 2
+    },
+    {
+     "name": "Cistern Digger",
+     "count": 2
+    },
+    {
+     "name": "Ditch Warden",
+     "count": 2
+    },
+    {
+     "name": "Sap-Tapper",
+     "count": 2
+    },
+    {
+     "name": "Compost Turner",
+     "count": 2
+    },
+    {
+     "name": "Gate Painter",
+     "count": 2
+    },
+    {
+     "name": "Hollow Goatherd",
+     "count": 2
+    },
+    {
+     "name": "Brine Hound",
+     "count": 2
+    },
+    {
+     "name": "Furrow-Bound Ox",
+     "count": 2
+    },
+    {
+     "name": "Clean Water",
+     "count": 2
+    },
+    {
+     "name": "Hold the Gate",
+     "count": 2
+    },
+    {
+     "name": "Spring Planting",
+     "count": 2
+    },
+    {
+     "name": "Rain Barrel",
+     "count": 2
+    },
+    {
+     "name": "Water Cart",
+     "count": 2
+    },
+    {
+     "name": "Limewash Gate",
+     "count": 2
+    },
+    {
+     "name": "Terrace",
+     "count": 18
+    }
+   ]
+  },
+  {
+   "faction": "Raiders",
+   "faction_id": "road",
+   "chief": "Garrick Salt, Old Drover",
+   "citadel": {
+    "chief": "Garrick Salt, Old Drover",
+    "lieutenant": "Ma Malcolm, Clan Mother",
+    "warden": "Cutter, Glass Road Scout",
+    "relics": [
+     "Garrick's Cask Hook",
+     "Malcolm Clan Banner"
+    ],
+    "kit": "Glass-Tread Boots",
+    "rig": "Handcart",
+    "banners": [
+     "Old Billboard",
+     "Signal Fire"
+    ],
+    "icon": "Sunset Wagon Train",
+    "weight": 29
+   },
+   "ground": [
+    "Glassfall Crater",
+    "Malcolm Wagon Circle"
+   ],
+   "main": [
+    {
+     "name": "Glassblind Scout",
+     "count": 2
+    },
+    {
+     "name": "Handcart Runner",
+     "count": 2
+    },
+    {
+     "name": "Fuel Can Freddie",
+     "count": 2
+    },
+    {
+     "name": "Glare Spotter",
+     "count": 2
+    },
+    {
+     "name": "Glass Road Drover",
+     "count": 2
+    },
+    {
+     "name": "Barrel Roller",
+     "count": 2
+    },
+    {
+     "name": "Caravan Cook",
+     "count": 2
+    },
+    {
+     "name": "Hitch Rider",
+     "count": 2
+    },
+    {
+     "name": "Dust Biker",
+     "count": 2
+    },
+    {
+     "name": "Malcolm Raiding Party",
+     "count": 2
+    },
+    {
+     "name": "Floor It",
+     "count": 2
+    },
+    {
+     "name": "Blowout",
+     "count": 2
+    },
+    {
+     "name": "Load Up",
+     "count": 2
+    },
+    {
+     "name": "Wind Goggles",
+     "count": 2
+    },
+    {
+     "name": "Sand Skiff",
+     "count": 2
+    },
+    {
+     "name": "Roadhouse Stable",
+     "count": 2
+    },
+    {
+     "name": "Roadhouse",
+     "count": 18
+    }
+   ]
+  },
+  {
+   "faction": "The Sealed",
+   "faction_id": "spire",
+   "chief": "Archivist Idony of the Green Vault",
+   "citadel": {
+    "chief": "Archivist Idony of the Green Vault",
+    "lieutenant": "Warden Brigg, Gate Sergeant",
+    "warden": "Quartermaster Pell",
+    "relics": [
+     "Idony's Lead Seal",
+     "Spire Signet"
+    ],
+    "kit": "Lead Apron",
+    "rig": "Gatehouse Wagon",
+    "banners": [
+     "Old Billboard",
+     "Watch Post"
+    ],
+    "icon": "The Last Gate-Captain",
+    "weight": 29
+   },
+   "ground": [
+    "The Limewash Gate",
+    "The Spire Stair"
+   ],
+   "main": [
+    {
+     "name": "Gate-Warden Recruit",
+     "count": 2
+    },
+    {
+     "name": "Dial-Reader",
+     "count": 2
+    },
+    {
+     "name": "Barley Jar Bearer",
+     "count": 2
+    },
+    {
+     "name": "Gate Ledger Clerk",
+     "count": 2
+    },
+    {
+     "name": "Seed Clerk",
+     "count": 2
+    },
+    {
+     "name": "Archive Runner",
+     "count": 2
+    },
+    {
+     "name": "Decon Scrubber",
+     "count": 2
+    },
+    {
+     "name": "Quarantine Officer",
+     "count": 2
+    },
+    {
+     "name": "Lead-Glass Sentry",
+     "count": 2
+    },
+    {
+     "name": "Spire Mason",
+     "count": 2
+    },
+    {
+     "name": "Halt",
+     "count": 2
+    },
+    {
+     "name": "Paperwork Delay",
+     "count": 2
+    },
+    {
+     "name": "Census of the Gate",
+     "count": 2
+    },
+    {
+     "name": "Seal Stamp",
+     "count": 2
+    },
+    {
+     "name": "Armored Seed Hauler",
+     "count": 2
+    },
+    {
+     "name": "Toll House",
+     "count": 2
+    },
+    {
+     "name": "Checkpoint",
+     "count": 18
+    }
+   ]
+  },
+  {
+   "faction": "Collectors",
+   "faction_id": "ring",
+   "chief": "Master Hobday, Cooper of the Ring",
+   "citadel": {
+    "chief": "Master Hobday, Cooper of the Ring",
+    "lieutenant": "Madame Tallow, Fence",
+    "warden": "Ledger Moss",
+    "relics": [
+     "Tallow's Pry Bar",
+     "Golden Contract"
+    ],
+    "kit": "Brass Knuckles",
+    "rig": "Pushcart",
+    "banners": [
+     "Old Billboard",
+     "Pawn Shop"
+    ],
+    "icon": "The Auctioneer",
+    "weight": 28
+   },
+   "ground": [
+    "The Cooperage Gate",
+    "The Old Pumping Station"
+   ],
+   "main": [
+    {
+     "name": "Loan Shark's Clerk",
+     "count": 2
+    },
+    {
+     "name": "Copper Bus Stripper",
+     "count": 2
+    },
+    {
+     "name": "Rivet Gun Thug",
+     "count": 2
+    },
+    {
+     "name": "Weighbridge Thug",
+     "count": 2
+    },
+    {
+     "name": "Bonded Laborers",
+     "count": 2
+    },
+    {
+     "name": "Debt Runner",
+     "count": 2
+    },
+    {
+     "name": "Ring Bruiser",
+     "count": 2
+    },
+    {
+     "name": "Contract Enforcer",
+     "count": 2
+    },
+    {
+     "name": "Crane-Strut Walker",
+     "count": 2
+    },
+    {
+     "name": "Scrap Hound Pack",
+     "count": 2
+    },
+    {
+     "name": "Call in the Debt",
+     "count": 2
+    },
+    {
+     "name": "Split Stave",
+     "count": 2
+    },
+    {
+     "name": "Strip the Wreck",
+     "count": 2
+    },
+    {
+     "name": "Lucky Washer",
+     "count": 2
+    },
+    {
+     "name": "Scrapper's Crawler",
+     "count": 2
+    },
+    {
+     "name": "Hobday Cooperage",
+     "count": 2
+    },
+    {
+     "name": "Scrapyard",
+     "count": 18
+    }
+   ]
+  },
+  {
+   "faction": "The Changed",
+   "faction_id": "glow",
+   "chief": "The Bloomvine Mother",
+   "citadel": {
+    "chief": "The Bloomvine Mother",
+    "lieutenant": "Sister Kel, Psion of the Ashfield",
+    "warden": "Ash-Eyed Josiah",
+    "relics": [
+     "Kel's Glass Crown",
+     "Fused Glass Plate"
+    ],
+    "kit": "Glass Shiv",
+    "rig": "Glass Sled",
+    "banners": [
+     "Old Billboard",
+     "Hotspot Nest"
+    ],
+    "icon": "Glow Leviathan",
+    "weight": 30
+   },
+   "ground": [
+    "Glassfall Crater",
+    "The Ashfield"
+   ],
+   "main": [
+    {
+     "name": "Ashfield Squatter",
+     "count": 2
+    },
+    {
+     "name": "Bloomvine Tendril",
+     "count": 2
+    },
+    {
+     "name": "Ash Prophet",
+     "count": 2
+    },
+    {
+     "name": "Changed Laborer",
+     "count": 2
+    },
+    {
+     "name": "Cinder Wretch",
+     "count": 2
+    },
+    {
+     "name": "Glass-Stalker",
+     "count": 2
+    },
+    {
+     "name": "Glowmoth Swarm",
+     "count": 2
+    },
+    {
+     "name": "Hotspot Dweller",
+     "count": 2
+    },
+    {
+     "name": "Drift Crawler",
+     "count": 2
+    },
+    {
+     "name": "Mutant Bull",
+     "count": 2
+    },
+    {
+     "name": "Flash of Green",
+     "count": 2
+    },
+    {
+     "name": "Ashfall Drift",
+     "count": 2
+    },
+    {
+     "name": "Feed the Bloom",
+     "count": 2
+    },
+    {
+     "name": "Tin Dial Charm",
+     "count": 2
+    },
+    {
+     "name": "Rad Crawler",
+     "count": 2
+    },
+    {
+     "name": "Lead Cellar",
+     "count": 2
+    },
+    {
+     "name": "Hotspot",
+     "count": 18
+    }
+   ]
+  },
+  {
+   "faction": "The Lens",
+   "faction_id": "glass",
+   "chief": "Orrin of the Mirror Lock",
+   "citadel": {
+    "chief": "Orrin of the Mirror Lock",
+    "lieutenant": "Lens-Warden Sola",
+    "warden": "Vesper, Caliper-Maker",
+    "relics": [
+     "Orrin's Mirror Key",
+     "Sola's Burning Lens"
+    ],
+    "kit": "Smoked Lenses",
+    "rig": "Silica Skiff",
+    "banners": [
+     "Old Billboard",
+     "Signal Fire"
+    ],
+    "icon": "The Thousand-Pane Colossus",
+    "weight": 29
+   },
+   "ground": [
+    "The Mirror Lock",
+    "Glassworks"
+   ],
+   "main": [
+    {
+     "name": "Shard Sweeper",
+     "count": 2
+    },
+    {
+     "name": "Glass-Grinder",
+     "count": 2
+    },
+    {
+     "name": "Shelf Walker",
+     "count": 2
+    },
+    {
+     "name": "Silica Duelist",
+     "count": 2
+    },
+    {
+     "name": "Furnace Twins",
+     "count": 2
+    },
+    {
+     "name": "Refraction Adept",
+     "count": 2
+    },
+    {
+     "name": "Glare Lancer",
+     "count": 2
+    },
+    {
+     "name": "The Clear-Eyed",
+     "count": 2
+    },
+    {
+     "name": "Glassfall Oracle",
+     "count": 2
+    },
+    {
+     "name": "Mirror-Lock Keeper",
+     "count": 2
+    },
+    {
+     "name": "Refraction Snare",
+     "count": 2
+    },
+    {
+     "name": "Read the Pane",
+     "count": 2
+    },
+    {
+     "name": "Glass-Blower's Oath",
+     "count": 2
+    },
+    {
+     "name": "Glass Spear",
+     "count": 2
+    },
+    {
+     "name": "Mirror Barge",
+     "count": 2
+    },
+    {
+     "name": "Cullet Heap",
+     "count": 2
+    },
+    {
+     "name": "Glassworks",
+     "count": 18
+    }
+   ]
+  },
+  {
+   "faction": "The Rusted",
+   "faction_id": "rust",
+   "chief": "Bramwel, Red-Ox Foreman",
+   "citadel": {
+    "chief": "Bramwel, Red-Ox Foreman",
+    "lieutenant": "Scale-Scraper Miri",
+    "warden": "Old Dredger Tam",
+    "relics": [
+     "Bramwel's Ox-Goad",
+     "Miri's Scale Knife"
+    ],
+    "kit": "Corrode-Spanner",
+    "rig": "Flake-Cart",
+    "banners": [
+     "Old Billboard",
+     "Signal Fire"
+    ],
+    "icon": "The Red Rot",
+    "weight": 28
+   },
+   "ground": [
+    "Red-Ox Works",
+    "Dredge Works"
+   ],
+   "main": [
+    {
+     "name": "Bilge Rat",
+     "count": 2
+    },
+    {
+     "name": "Flake Scraper",
+     "count": 2
+    },
+    {
+     "name": "Dredge Hand",
+     "count": 2
+    },
+    {
+     "name": "Rust-Monger",
+     "count": 2
+    },
+    {
+     "name": "Ox-Team Driver",
+     "count": 2
+    },
+    {
+     "name": "Corrosion Witch",
+     "count": 2
+    },
+    {
+     "name": "Dredge Boss",
+     "count": 2
+    },
+    {
+     "name": "Salvage Diver",
+     "count": 2
+    },
+    {
+     "name": "Red-Ox Team",
+     "count": 2
+    },
+    {
+     "name": "Oxide Assessor",
+     "count": 2
+    },
+    {
+     "name": "Seized Coupling",
+     "count": 2
+    },
+    {
+     "name": "Grit in the Gears",
+     "count": 2
+    },
+    {
+     "name": "Silt Up",
+     "count": 2
+    },
+    {
+     "name": "Silt Boots",
+     "count": 2
+    },
+    {
+     "name": "Dredge Barge",
+     "count": 2
+    },
+    {
+     "name": "Rust Flats",
+     "count": 2
+    },
+    {
+     "name": "Dredge Works",
+     "count": 18
+    }
+   ]
+  },
+  {
+   "faction": "The Choir",
+   "faction_id": "choir",
+   "chief": "Cantor Nell of the Relay",
+   "citadel": {
+    "chief": "Cantor Nell of the Relay",
+    "lieutenant": "Brother Fenn, Mast-Keeper",
+    "warden": "Wire-Harpist Ilse",
+    "relics": [
+     "Nell's Copper Baton",
+     "Fenn's Mast-Hook"
+    ],
+    "kit": "Tuning Fork",
+    "rig": "Push-Wagon Relay",
+    "banners": [
+     "Old Billboard",
+     "Signal Fire"
+    ],
+    "icon": "The Great Mast",
+    "weight": 27
+   },
+   "ground": [
+    "The Relay Mast",
+    "Mast"
+   ],
+   "main": [
+    {
+     "name": "Roof Listener",
+     "count": 2
+    },
+    {
+     "name": "Copper-Bell Ringer",
+     "count": 2
+    },
+    {
+     "name": "Relay Runner",
+     "count": 2
+    },
+    {
+     "name": "Wire Splicer",
+     "count": 2
+    },
+    {
+     "name": "Choir Novice",
+     "count": 2
+    },
+    {
+     "name": "Hymn Carrier",
+     "count": 2
+    },
+    {
+     "name": "Mast Climber",
+     "count": 2
+    },
+    {
+     "name": "Dish Turner",
+     "count": 2
+    },
+    {
+     "name": "Mast-Singer Prime",
+     "count": 2
+    },
+    {
+     "name": "Antenna Rigger",
+     "count": 2
+    },
+    {
+     "name": "Delayed Dispatch",
+     "count": 2
+    },
+    {
+     "name": "Feedback",
+     "count": 2
+    },
+    {
+     "name": "Morning Broadcast",
+     "count": 2
+    },
+    {
+     "name": "Copper-Bell Choir",
+     "count": 2
+    },
+    {
+     "name": "Harmonic Rig",
+     "count": 2
+    },
+    {
+     "name": "Relay Hut",
+     "count": 2
+    },
+    {
+     "name": "Mast",
+     "count": 18
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+  "version": "1.0",
+  "source_folder": "CurrentVersion/Radfall3D_v0.4.7/sound (1VZrDp82K5u5smuvDbZbtfvyLPMgirG2x)",
+  "count": 15,
+  "assets": [
+    {
+      "file": "bell.ogg",
+      "source": "CurrentVersion/Radfall3D_v0.4.7/sound/bell.ogg",
+      "bytes": 18634,
+      "role": "Turn change, phase advance, and fight horn",
+      "type": "sfx"
+    },
+    {
+      "file": "card.ogg",
+      "source": "CurrentVersion/Radfall3D_v0.4.7/sound/card.ogg",
+      "bytes": 8770,
+      "role": "Card draw, slide, and play",
+      "type": "sfx"
+    },
+    {
+      "file": "click.ogg",
+      "source": "CurrentVersion/Radfall3D_v0.4.7/sound/click.ogg",
+      "bytes": 4347,
+      "role": "UI button and navigation click",
+      "type": "sfx"
+    },
+    {
+      "file": "coin.ogg",
+      "source": "CurrentVersion/Radfall3D_v0.4.7/sound/coin.ogg",
+      "bytes": 9123,
+      "role": "Caps earned, Key gained, or job completed",
+      "type": "sfx"
+    },
+    {
+      "file": "crit.ogg",
+      "source": "CurrentVersion/Radfall3D_v0.4.7/sound/crit.ogg",
+      "bytes": 12743,
+      "role": "Heavy impact and Chief combat damage",
+      "type": "sfx"
+    },
+    {
+      "file": "down.ogg",
+      "source": "CurrentVersion/Radfall3D_v0.4.7/sound/down.ogg",
+      "bytes": 11924,
+      "role": "Survivor falls or Life drops",
+      "type": "sfx"
+    },
+    {
+      "file": "hit.ogg",
+      "source": "CurrentVersion/Radfall3D_v0.4.7/sound/hit.ogg",
+      "bytes": 8951,
+      "role": "Combat damage and creature hit",
+      "type": "sfx"
+    },
+    {
+      "file": "lose.ogg",
+      "source": "CurrentVersion/Radfall3D_v0.4.7/sound/lose.ogg",
+      "bytes": 43392,
+      "role": "Defeat sting",
+      "type": "sfx"
+    },
+    {
+      "file": "miss.ogg",
+      "source": "CurrentVersion/Radfall3D_v0.4.7/sound/miss.ogg",
+      "bytes": 5701,
+      "role": "Blocked strike or unpayable action",
+      "type": "sfx"
+    },
+    {
+      "file": "mus_camp.ogg",
+      "source": "CurrentVersion/Radfall3D_v0.4.7/sound/mus_camp.ogg",
+      "bytes": 854143,
+      "role": "Deck shelf and card collection music loop",
+      "type": "music"
+    },
+    {
+      "file": "mus_fight.ogg",
+      "source": "CurrentVersion/Radfall3D_v0.4.7/sound/mus_fight.ogg",
+      "bytes": 840988,
+      "role": "Table combat background music loop",
+      "type": "music"
+    },
+    {
+      "file": "mus_title.ogg",
+      "source": "CurrentVersion/Radfall3D_v0.4.7/sound/mus_title.ogg",
+      "bytes": 668518,
+      "role": "Home screen background music loop",
+      "type": "music"
+    },
+    {
+      "file": "page.ogg",
+      "source": "CurrentVersion/Radfall3D_v0.4.7/sound/page.ogg",
+      "bytes": 6009,
+      "role": "Deck shelf and collection page turn",
+      "type": "sfx"
+    },
+    {
+      "file": "shot.ogg",
+      "source": "CurrentVersion/Radfall3D_v0.4.7/sound/shot.ogg",
+      "bytes": 15531,
+      "role": "Ranged strike, tactic cast, and ability trigger",
+      "type": "sfx"
+    },
+    {
+      "file": "win.ogg",
+      "source": "CurrentVersion/Radfall3D_v0.4.7/sound/win.ogg",
+      "bytes": 36548,
+      "role": "Victory fanfare",
+      "type": "sfx"
+    }
+  ]
+}

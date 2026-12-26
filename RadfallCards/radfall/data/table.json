@@ -1,0 +1,46 @@
+{
+ "note": "How the window paints each faction. A faction with no colour here uses the colour name from its card file (colour_names), and failing that one made from its name. New factions need no entry.",
+ "colours": {},
+ "colour_names": {
+  "moss green": [
+   96,
+   168,
+   110
+  ],
+  "rust red": [
+   214,
+   110,
+   62
+  ],
+  "bone white": [
+   214,
+   208,
+   190
+  ],
+  "tarnished brass": [
+   176,
+   150,
+   96
+  ],
+  "acid green": [
+   150,
+   210,
+   70
+  ],
+  "slate teal": [
+   84,
+   160,
+   170
+  ],
+  "burnt sienna": [
+   190,
+   96,
+   60
+  ],
+  "pale amber": [
+   232,
+   196,
+   120
+  ]
+ }
+}

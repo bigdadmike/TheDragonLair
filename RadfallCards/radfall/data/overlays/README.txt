@@ -1,0 +1,1 @@
+Drop overlay files here: renames, rules-text fixes and flavour by card id. See radfall/cards.py load_cards. Empty in 0.2.0: Gandor's v0.3 card file already carries Quill's flavour and Clock's renames.

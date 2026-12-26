@@ -1,0 +1,917 @@
+{
+ "format": "radfall_cards/1",
+ "set": "test fixture: a made-up ninth faction",
+ "count": 33,
+ "cards": [
+  {
+   "id": "tx_kiln_001",
+   "name": "Test Chief of the Kiln",
+   "type": "Legend",
+   "rarity": "M",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 2,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 3
+   },
+   "cost_text": "{2}{Embers}",
+   "mv": 3,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "3",
+   "toughness": "4"
+  },
+  {
+   "id": "tx_kiln_002",
+   "name": "Test Lieutenant of the Kiln",
+   "type": "Legend",
+   "rarity": "R",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 2,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 3
+   },
+   "cost_text": "{2}{Embers}",
+   "mv": 3,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "2",
+   "toughness": "3"
+  },
+  {
+   "id": "tx_kiln_003",
+   "name": "Test Warden of the Kiln",
+   "type": "Legend",
+   "rarity": "U",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 2,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 3
+   },
+   "cost_text": "{2}{Embers}",
+   "mv": 3,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "2",
+   "toughness": "2"
+  },
+  {
+   "id": "tx_kiln_004",
+   "name": "Test Icon of the Kiln",
+   "type": "Icon",
+   "rarity": "M",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 4,
+    "pips": {
+     "Kiln": 2
+    },
+    "mv": 6
+   },
+   "cost_text": "{4}{Embers}{Embers}",
+   "mv": 6,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "6",
+   "toughness": "6"
+  },
+  {
+   "id": "tx_kiln_005",
+   "name": "Test Kiln Gear 0",
+   "type": "Gear",
+   "rarity": "U",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 1,
+    "pips": {},
+    "mv": 1
+   },
+   "cost_text": "{1}",
+   "mv": 1,
+   "keywords": [],
+   "effects": [
+    {
+     "on": "static",
+     "do": "buff",
+     "args": [
+      "+1/+0",
+      "own"
+     ]
+    }
+   ],
+   "flavor": "",
+   "text": "Equipped survivor gets +1/+0.\nEquip {1}",
+   "equip": 1
+  },
+  {
+   "id": "tx_kiln_006",
+   "name": "Test Kiln Gear 1",
+   "type": "Gear",
+   "rarity": "U",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 1,
+    "pips": {},
+    "mv": 1
+   },
+   "cost_text": "{1}",
+   "mv": 1,
+   "keywords": [],
+   "effects": [
+    {
+     "on": "static",
+     "do": "buff",
+     "args": [
+      "+1/+0",
+      "own"
+     ]
+    }
+   ],
+   "flavor": "",
+   "text": "Equipped survivor gets +1/+0.\nEquip {1}",
+   "equip": 1
+  },
+  {
+   "id": "tx_kiln_007",
+   "name": "Test Kiln Gear 2",
+   "type": "Gear",
+   "rarity": "U",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 1,
+    "pips": {},
+    "mv": 1
+   },
+   "cost_text": "{1}",
+   "mv": 1,
+   "keywords": [],
+   "effects": [
+    {
+     "on": "static",
+     "do": "buff",
+     "args": [
+      "+1/+0",
+      "own"
+     ]
+    }
+   ],
+   "flavor": "",
+   "text": "Equipped survivor gets +1/+0.\nEquip {1}",
+   "equip": 1
+  },
+  {
+   "id": "tx_kiln_008",
+   "name": "Test Kiln Rig",
+   "type": "Rig",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 2,
+    "pips": {},
+    "mv": 2
+   },
+   "cost_text": "{2}",
+   "mv": 2,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "3",
+   "toughness": "3",
+   "crew": 1
+  },
+  {
+   "id": "tx_kiln_009",
+   "name": "Test Kiln Outpost 0",
+   "type": "Outpost",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 1,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 2
+   },
+   "cost_text": "{1}{Embers}",
+   "mv": 2,
+   "keywords": [],
+   "effects": [
+    {
+     "on": "upkeep",
+     "do": "gain_life",
+     "args": [
+      "1"
+     ]
+    }
+   ],
+   "flavor": "",
+   "text": "At the start of your turn, gain 1 Life."
+  },
+  {
+   "id": "tx_kiln_010",
+   "name": "Test Kiln Outpost 1",
+   "type": "Outpost",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 1,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 2
+   },
+   "cost_text": "{1}{Embers}",
+   "mv": 2,
+   "keywords": [],
+   "effects": [
+    {
+     "on": "upkeep",
+     "do": "gain_life",
+     "args": [
+      "1"
+     ]
+    }
+   ],
+   "flavor": "",
+   "text": "At the start of your turn, gain 1 Life."
+  },
+  {
+   "id": "tx_kiln_011",
+   "name": "Test Kiln Cutter 0",
+   "type": "Survivor",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 0,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 1
+   },
+   "cost_text": "{Embers}",
+   "mv": 1,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "1",
+   "toughness": "1"
+  },
+  {
+   "id": "tx_kiln_012",
+   "name": "Test Kiln Cutter 1",
+   "type": "Survivor",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 1,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 2
+   },
+   "cost_text": "{1}{Embers}",
+   "mv": 2,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "2",
+   "toughness": "2"
+  },
+  {
+   "id": "tx_kiln_013",
+   "name": "Test Kiln Cutter 2",
+   "type": "Survivor",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 2,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 3
+   },
+   "cost_text": "{2}{Embers}",
+   "mv": 3,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "3",
+   "toughness": "3"
+  },
+  {
+   "id": "tx_kiln_014",
+   "name": "Test Kiln Cutter 3",
+   "type": "Survivor",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 3,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 4
+   },
+   "cost_text": "{3}{Embers}",
+   "mv": 4,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "4",
+   "toughness": "1"
+  },
+  {
+   "id": "tx_kiln_015",
+   "name": "Test Kiln Cutter 4",
+   "type": "Survivor",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 0,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 1
+   },
+   "cost_text": "{Embers}",
+   "mv": 1,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "1",
+   "toughness": "2"
+  },
+  {
+   "id": "tx_kiln_016",
+   "name": "Test Kiln Cutter 5",
+   "type": "Survivor",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 1,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 2
+   },
+   "cost_text": "{1}{Embers}",
+   "mv": 2,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "2",
+   "toughness": "3"
+  },
+  {
+   "id": "tx_kiln_017",
+   "name": "Test Kiln Cutter 6",
+   "type": "Survivor",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 2,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 3
+   },
+   "cost_text": "{2}{Embers}",
+   "mv": 3,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "3",
+   "toughness": "1"
+  },
+  {
+   "id": "tx_kiln_018",
+   "name": "Test Kiln Cutter 7",
+   "type": "Survivor",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 3,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 4
+   },
+   "cost_text": "{3}{Embers}",
+   "mv": 4,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "4",
+   "toughness": "2"
+  },
+  {
+   "id": "tx_kiln_019",
+   "name": "Test Kiln Cutter 8",
+   "type": "Survivor",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 0,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 1
+   },
+   "cost_text": "{Embers}",
+   "mv": 1,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "1",
+   "toughness": "3"
+  },
+  {
+   "id": "tx_kiln_020",
+   "name": "Test Kiln Cutter 9",
+   "type": "Survivor",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 1,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 2
+   },
+   "cost_text": "{1}{Embers}",
+   "mv": 2,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "2",
+   "toughness": "1"
+  },
+  {
+   "id": "tx_kiln_021",
+   "name": "Test Kiln Cutter 10",
+   "type": "Survivor",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 2,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 3
+   },
+   "cost_text": "{2}{Embers}",
+   "mv": 3,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "3",
+   "toughness": "2"
+  },
+  {
+   "id": "tx_kiln_022",
+   "name": "Test Kiln Cutter 11",
+   "type": "Survivor",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 3,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 4
+   },
+   "cost_text": "{3}{Embers}",
+   "mv": 4,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "4",
+   "toughness": "3"
+  },
+  {
+   "id": "tx_kiln_023",
+   "name": "Test Kiln Cutter 12",
+   "type": "Survivor",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 0,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 1
+   },
+   "cost_text": "{Embers}",
+   "mv": 1,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "1",
+   "toughness": "1"
+  },
+  {
+   "id": "tx_kiln_024",
+   "name": "Test Kiln Cutter 13",
+   "type": "Survivor",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 1,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 2
+   },
+   "cost_text": "{1}{Embers}",
+   "mv": 2,
+   "keywords": [],
+   "effects": [],
+   "flavor": "",
+   "text": "",
+   "power": "2",
+   "toughness": "2"
+  },
+  {
+   "id": "tx_kiln_025",
+   "name": "Test Kiln Trick 0",
+   "type": "Tactic",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 0,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 1
+   },
+   "cost_text": "{Embers}",
+   "mv": 1,
+   "keywords": [],
+   "effects": [
+    {
+     "on": "cast",
+     "do": "damage",
+     "args": [
+      "2",
+      "any"
+     ]
+    }
+   ],
+   "flavor": "",
+   "text": "Deal 2 damage to any target."
+  },
+  {
+   "id": "tx_kiln_026",
+   "name": "Test Kiln Trick 1",
+   "type": "Tactic",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 0,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 1
+   },
+   "cost_text": "{Embers}",
+   "mv": 1,
+   "keywords": [],
+   "effects": [
+    {
+     "on": "cast",
+     "do": "damage",
+     "args": [
+      "2",
+      "any"
+     ]
+    }
+   ],
+   "flavor": "",
+   "text": "Deal 2 damage to any target."
+  },
+  {
+   "id": "tx_kiln_027",
+   "name": "Test Kiln Trick 2",
+   "type": "Tactic",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 0,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 1
+   },
+   "cost_text": "{Embers}",
+   "mv": 1,
+   "keywords": [],
+   "effects": [
+    {
+     "on": "cast",
+     "do": "damage",
+     "args": [
+      "2",
+      "any"
+     ]
+    }
+   ],
+   "flavor": "",
+   "text": "Deal 2 damage to any target."
+  },
+  {
+   "id": "tx_kiln_028",
+   "name": "Test Kiln Trick 3",
+   "type": "Tactic",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 0,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 1
+   },
+   "cost_text": "{Embers}",
+   "mv": 1,
+   "keywords": [],
+   "effects": [
+    {
+     "on": "cast",
+     "do": "damage",
+     "args": [
+      "2",
+      "any"
+     ]
+    }
+   ],
+   "flavor": "",
+   "text": "Deal 2 damage to any target."
+  },
+  {
+   "id": "tx_kiln_029",
+   "name": "Test Kiln Plan 0",
+   "type": "Plan",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 1,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 2
+   },
+   "cost_text": "{1}{Embers}",
+   "mv": 2,
+   "keywords": [],
+   "effects": [
+    {
+     "on": "cast",
+     "do": "draw",
+     "args": [
+      "2"
+     ]
+    }
+   ],
+   "flavor": "",
+   "text": "Draw 2 cards."
+  },
+  {
+   "id": "tx_kiln_030",
+   "name": "Test Kiln Plan 1",
+   "type": "Plan",
+   "rarity": "C",
+   "group": "kiln",
+   "factions": [
+    "Kiln"
+   ],
+   "cost": {
+    "generic": 1,
+    "pips": {
+     "Kiln": 1
+    },
+    "mv": 2
+   },
+   "cost_text": "{1}{Embers}",
+   "mv": 2,
+   "keywords": [],
+   "effects": [
+    {
+     "on": "cast",
+     "do": "draw",
+     "args": [
+      "2"
+     ]
+    }
+   ],
+   "flavor": "",
+   "text": "Draw 2 cards."
+  },
+  {
+   "id": "tx_site_001",
+   "name": "Test Shardfield",
+   "type": "Site",
+   "rarity": "C",
+   "group": "site",
+   "factions": [],
+   "cost": {
+    "generic": 0,
+    "pips": {},
+    "mv": 0
+   },
+   "cost_text": "",
+   "mv": 0,
+   "keywords": [],
+   "effects": [
+    {
+     "on": "tap",
+     "do": "text",
+     "args": [
+      "Add",
+      "one",
+      "Shards."
+     ]
+    }
+   ],
+   "flavor": "",
+   "text": "{T}: Add one Embers."
+  },
+  {
+   "id": "tx_site_002",
+   "name": "Test Kiln Gate",
+   "type": "Site",
+   "rarity": "C",
+   "group": "site",
+   "factions": [],
+   "cost": {
+    "generic": 0,
+    "pips": {},
+    "mv": 0
+   },
+   "cost_text": "",
+   "mv": 0,
+   "keywords": [],
+   "effects": [
+    {
+     "on": "tap",
+     "do": "text",
+     "args": [
+      "Add",
+      "one",
+      "Shards",
+      "or",
+      "Water."
+     ]
+    }
+   ],
+   "flavor": "",
+   "text": "{T}: Add one Embers or Water."
+  },
+  {
+   "id": "tx_site_003",
+   "name": "Test Kiln Well",
+   "type": "Site",
+   "rarity": "C",
+   "group": "site",
+   "factions": [],
+   "cost": {
+    "generic": 0,
+    "pips": {},
+    "mv": 0
+   },
+   "cost_text": "",
+   "mv": 0,
+   "keywords": [],
+   "effects": [
+    {
+     "on": "tap",
+     "do": "text",
+     "args": [
+      "Add",
+      "one",
+      "Shards",
+      "or",
+      "Fuel."
+     ]
+    }
+   ],
+   "flavor": "",
+   "text": "{T}: Add one Embers or Fuel."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "by": "Duet, 0.4.33: the wall of everything you've won. Words for Shakespeare, and Gandor may move any number in a rule.",
+ "title": "The wall",
+ "text": "Somebody at every waystation keeps a wall for this. You bring the news, and they bring the chalk.",
+ "empty": "Nothing on it yet. It's a good clean wall.",
+ "marks": [
+  {"key": "first", "name": "The first one", "how": "Win a game.", "done": "Everybody starts somewhere. You started by winning."},
+  {"key": "quick", "name": "Home before dark", "how": "Win in round 6 or sooner.", "done": "They'd hardly sat down."},
+  {"key": "long", "name": "It got late", "how": "Win in round 15 or later.", "done": "Somebody had to fill the lamp twice."},
+  {"key": "whisker", "name": "By a whisker", "how": "Win with 3 Life or less.", "done": "You're asked not to do that again. You will."},
+  {"key": "stands", "name": "Not a brick out of place", "how": "Win with The Citadel Stands.", "done": "Slow and proud. You could see it from the road."},
+  {"key": "rads", "name": "Ten Rads", "how": "Win because the other side took 10 Rads.", "done": "They wave when you pass. You can see them do it at night."},
+  {"key": "reck", "name": "In person", "how": "Win by The Reckoning.", "done": "Your Chief went over and had a word."},
+  {"key": "starved", "name": "Nothing left to draw", "how": "Win because the other side's deck ran out.", "done": "They looked under the table. It wasn't there either."},
+  {"key": "ledger", "name": "Paid in full", "how": "Win because the other side owed too much.", "done": "You kept the receipts."},
+  {"key": "two", "name": "Two together", "how": "Win with two peoples in one deck.", "done": "They still argue about whose idea it was."},
+  {"key": "own", "name": "Made it yourself", "how": "Win with a deck you built.", "done": "It isn't pretty. It's yours, and it goes."},
+  {"key": "all", "name": "Round the whole map", "how": "Win a game as each of the eight peoples.", "of": 8, "done": "There isn't a gate out there where they don't know your knock."},
+  {"key": "master", "name": "The hard way", "how": "Win a game on Master.", "done": "Nobody let you have that one."},
+  {"key": "all_master", "name": "The whole map, the hard way", "how": "Win on Master as each of the eight.", "of": 8, "done": "Whoever keeps this wall has asked you to sign it."},
+  {"key": "story", "name": "The end of the count", "how": "Finish the story.", "done": "It rained. You were there."},
+  {"key": "six", "name": "A full fire", "how": "Finish the story with six Chiefs who came along.", "done": "Nobody could find the second kettle, so you shared."},
+  {"key": "ends", "name": "Three kinds of gate", "how": "Read all three endings of the story.", "of": 3, "done": "You've seen how it goes, every way it goes."},
+  {"key": "chair", "name": "Somebody in the chair", "how": "Win the last table with a Chief beside you.", "done": "It's a better game with two chairs on your side."}
+ ]
+}

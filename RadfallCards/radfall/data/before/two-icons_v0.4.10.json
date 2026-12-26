@@ -1,0 +1,116 @@
+{
+ "version": "0.4.10",
+ "about": "These two Icons as they were before card file v0.4.11. A game that was left on an older card file is played out with them (radfall/saves.py). New games never read this folder.",
+ "keyword_names": {
+  "Echo": "Refrain",
+  "Exile": "Lock away"
+ },
+ "cards": [
+  {
+   "id": "rf_spire_032",
+   "name": "The Last Gate-Captain",
+   "type": "Icon",
+   "rarity": "M",
+   "group": "spire",
+   "factions": [
+    "The Sealed"
+   ],
+   "cost": {
+    "generic": 5,
+    "pips": {
+     "The Sealed": 2
+    },
+    "x": false,
+    "mv": 7
+   },
+   "cost_text": "{5}{Seal}{Seal}",
+   "mv": 7,
+   "keywords": [
+    "Hardened 2",
+    "Spotter"
+   ],
+   "effects": [
+    {
+     "on": "enter",
+     "do": "text",
+     "args": [
+      "Lock",
+      "away",
+      "each",
+      "survivor",
+      "with",
+      "Power",
+      "2",
+      "or",
+      "less",
+      "your",
+      "opponents",
+      "control",
+      "until",
+      "this",
+      "leaves",
+      "play."
+     ]
+    }
+   ],
+   "flavor": "Has held the upper landing since the day the last elevator stopped.",
+   "power": "6",
+   "toughness": "6",
+   "text": "Hardened 2, Spotter\nWhen this enters play, lock away each survivor with 2 strike or less your opponents control until this leaves play.",
+   "cost_total": 7
+  },
+  {
+   "id": "rf_ring_032",
+   "name": "The Auctioneer",
+   "type": "Icon",
+   "rarity": "M",
+   "group": "ring",
+   "factions": [
+    "Collectors"
+   ],
+   "cost": {
+    "generic": 4,
+    "pips": {
+     "Collectors": 2
+    },
+    "x": false,
+    "mv": 6
+   },
+   "cost_text": "{4}{Scrap}{Scrap}",
+   "mv": 6,
+   "keywords": [],
+   "effects": [
+    {
+     "on": "upkeep",
+     "do": "text",
+     "args": [
+      "Reveal",
+      "the",
+      "top",
+      "card",
+      "of",
+      "each",
+      "player's",
+      "deck.",
+      "You",
+      "may",
+      "cast",
+      "one",
+      "of",
+      "them",
+      "this",
+      "turn,",
+      "paying",
+      "2",
+      "more."
+     ]
+    }
+   ],
+   "flavor": "Holds up a tin box, taps the gavel once, and watches the whole Ring lean in.",
+   "power": "4",
+   "toughness": "4",
+   "text": "At the start of your turn, reveal the top card of each player's deck. You may cast one of them this turn, paying 2 more.",
+   "cost_total": 6
+  }
+ ]
+}
