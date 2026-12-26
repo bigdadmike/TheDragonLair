@@ -74,6 +74,19 @@ def other_city(first, avoid=()):
     return c
 
 
+def own_names(town, taken):
+    """0.1.18 (Duet, by hand: Ash Reach in Port Halloran, and then Ash Reach in Ironhaven): a district called as one she knows from
+    another city keeps its second word and takes another first. Its own dice; nothing else about the city moves."""
+    taken = set(taken)
+    for d in town['Districts']:
+        if d['Name'] in taken:
+            mine, second = {x['Name'] for x in town['Districts']}, d['Name'].split(' ')[-1]
+            free = [f for f in FIRST if '%s %s' % (f, second) not in taken | mine]
+            if free:
+                d['Name'] = '%s %s' % (random.Random('name|%s|%s' % (town['Seed'], d['Id'])).choice(free), second)
+    return town
+
+
 def deal_carriers(seed):
     """{carrier: [power, ...]} with 1 or 2 powers each; at least one power is left with nobody behind it."""
     r = random.Random('carriers|%s' % seed)
@@ -142,9 +155,24 @@ ARRIVE = {
     'quiet - too quiet': "{district} is quiet. No hawkers, no music, no kids. A place this size is never quiet by accident.",
 }
 
+# 0.1.18 (Duet, by hand: the same three sentences each time she walked back into the same street). The second time and after, while the
+# mood holds, a short one. Stand-in words, for Shakespeare.
+AGAIN = {
+    'curfewed': "{district}, still under curfew. The patrols have learned your walk.",
+    'festive': "{district}. The drums are still going, and so is everyone.",
+    'starving': "{district}, still hungry. The queue has not moved.",
+    'booming': "{district}, still booming. There is a new tower since last time, or the old one has grown.",
+    'flooded': "{district}, still under water. You know which steps are missing now.",
+    'watched': "{district}, still watched. The lenses find you one after another.",
+    'feuding': "{district}, still at war with itself. There is fresh paint on the old paint.",
+    'quiet - too quiet': "{district}, still quiet. You find you are walking on your toes.",
+}
 
-def arrive(d):
+
+def arrive(d, again=False):
     p = d['Power']
+    if again:
+        return AGAIN[d['Mood']].format(district=d['Name']) + (' ' + GATE_LINE if p == GATE_HOLDER else '')
     line = ARRIVE[d['Mood']].format(district=d['Name'], power=p[0].upper() + p[1:] if ARRIVE[d['Mood']].startswith('{power}') else p,
                                     Power=p[0].upper() + p[1:])          # AH-08: a power that starts a sentence
     return line + (' ' + GATE_LINE if p == GATE_HOLDER else '')          # AH-07: the Gate (a crossing from here: game.py 'gate')

@@ -1,0 +1,44 @@
+{
+  "format": "grindline_shakespeare_screen_fixes/1",
+  "about": "GRINDLINE text fixes from Shakespeare's 2026-12-20 10:34 PT screen (GEM-21 Ripples, GEM-22 Cut-ins, GEM-23 Night Market Roz punchlines). Pure ASCII, 0 exclamation marks.",
+  "gem22_cutins": {
+    "target_file": "grindline_cutins.json",
+    "devon_cho_steal_replace": {
+      "old": "Got a 'sure thing' with your name on it. Barnaby would be proud.",
+      "new_in_steal": "Borrowed your lunch slot. And your lunch.",
+      "optional_move_to_con_bucket": "Got a 'sure thing' with your name on it. Barnaby would be proud."
+    },
+    "i_not_today_replace": {
+      "old_phrase": "shut the door cleanly",
+      "new_phrase": "shut the door before the nonsense even lands."
+    }
+  },
+  "gem23_nightmarket": {
+    "target_file": "exp_nightmarket.json",
+    "roz_lines_restored": {
+      "nm_03_crate": "Someone cracked open a back-room crate at the Night Market. Either rent's paid or they own twelve lampshades.",
+      "nm_04_bench": "The Night Market soldering bench fixed a bargain e-scooter that hasn't climbed a hill since spring.",
+      "nm_06_velvet_stall": "Barnaby Quill actually rented a table at the Night Market. The suitcase must be getting heavy."
+    },
+    "paralegal_own_ip_addition": "Benny's Back-Room Crate"
+  },
+  "gem21_ripples": {
+    "target_file": "grindline_ripples (unwired v1 \u2014 apply before wiring)",
+    "deks_replaced": {
+      "crowded_kitchen": {
+        "dek_default": "With half of Crosstown working the same counter shifts, tips have flattened from Canal Street to the river.",
+        "dek_if_entrepreneur_kept": "With half of Crosstown working the same counter shifts, tips have flattened from Canal Street to the river, and the food trucks feel it too.",
+        "tooltip_note": "If Gandor drops Entrepreneur from Crowded Kitchen's tooltip, use dek_default; if Entrepreneur stays, use dek_if_entrepreneur_kept."
+      },
+      "overtime_backlash": {
+        "dek": "Heavy overtime has filled Northgate waiting rooms. Clinic staff say a day off is cheaper than a week in a bed."
+      },
+      "deed_audit": {
+        "dek": "Two deeds changed hands in one week, and City Hall has sent inspectors to check every permit on the block."
+      },
+      "office_gossip": {
+        "dek": "After a week of rival digs, HR is reading every calendar invite twice."
+      }
+    }
+  }
+}

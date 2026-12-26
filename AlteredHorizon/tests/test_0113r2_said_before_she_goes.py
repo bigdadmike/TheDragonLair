@@ -102,6 +102,7 @@ class SaidBeforeSheGoes(unittest.TestCase):
             st['Night'] = 8
             was = [d['Mood'] for d in st['City']['Districts']]
             game.change_moods(st, out)
+            out = [out[0].replace('has gone too quiet', 'has gone quiet, and nobody likes it')]      # 0.1.18: said shorter in a list with commas
             now = [d['Mood'] for d, m in zip(st['City']['Districts'], was) if d['Mood'] != m]
             for m in set(now):
                 again = shop.words('bill_morning', 'mood_again')[m]

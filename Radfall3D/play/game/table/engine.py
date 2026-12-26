@@ -354,7 +354,7 @@ class Game(Compass, Act4, Act3, Act2, Fight3):
             plays = {p['Name'].lower(): p for p in chargen.PREMADES}
             out = [opt('lead:' + c['Id'], '%s, %s %s' % (c['Name'], rules.get('Origins', c['Origin'])['Name'], rules.get('Roles', c['Role'])['Name']),
                        plays[c['Id']]['Plays'] + '\n' + chargen.summary(c)) for c in st['Bench']]
-            return out + [opt('build', 'Build your own, step by step', 'Origin, role, background, abilities, mutations, skills, look and name: Ashfall\'s own character maker.')]
+            return out + [opt('build', 'Build your own, step by step', 'Origin, role, background, abilities, mutations, skills, look and name: Radfall\'s own character maker.')]
         out = [opt('go:start', 'Deal us in', 'Doc Sallow is waiting with the bill.')]
         for c in st['Party'][1:]:
             out.append(opt('home:' + c['Id'], 'Send %s home' % c['Name'], chargen.summary(c)))
@@ -619,7 +619,7 @@ class Game(Compass, Act4, Act3, Act2, Fight3):
         if self.does('bed'):
             b = self._bed()
             shut = 'The tarps are not for you tonight, says Peck. Ask again when it is dry.' if st['Town'] == 'garden' and st['Standing']['root'] <= -3 and st['Weather'] == 'acid' else ''
-            out.append(opt('bed', 'Sleep here (%s)' % ('free: you are friends of the house' if not b else '%s bv' % bill._bv(b)), 'A night. All HP and powers back, %s. Day %d becomes day %d.' % ('all Grit back' if st['Table'] == 'story' else '%d Grit each' % BED_GRIT, st['Day'], st['Day'] + 1), shut or self._need_bv(b)))
+            out.append(opt('bed', 'Sleep here (%s)' % (('free: you are friends of the house' if st['Town'] in ('hollow', 'garden') else 'free: the Commons have an arrangement here') if not b else '%s bv' % bill._bv(b)), 'A night. All HP and powers back, %s. Day %d becomes day %d.' % ('all Grit back' if st['Table'] == 'story' else '%d Grit each' % BED_GRIT, st['Day'], st['Day'] + 1) + (self.hand_over(b) if b else ''), shut or self._need_bv(b)))
         if self.does('bench'):
             for c in st['Bench']:
                 out.append(opt('call:' + c['Id'], 'Ask %s along' % c['Name'], chargen.summary(c), 'The table seats %d.' % PARTY_MAX if len(st['Party']) >= PARTY_MAX else ''))
@@ -631,13 +631,13 @@ class Game(Compass, Act4, Act3, Act2, Fight3):
                 d = st['Debt']
                 out.append(opt('debt:all', 'Pay the ledger: %s bv' % bill._bv(d), 'You carry %d bv in goods. Paying it off is +1 with the Commons.' % self.wealth() + self.hand_over(d), self._need_bv(d)))
                 if d > 6:
-                    out.append(opt('debt:6', 'Pay 6 bv of it', 'Every bit gets written down.', self._need_bv(6)))
+                    out.append(opt('debt:6', 'Pay 6 bv of it', 'Every bit gets written down.' + self.hand_over(6), self._need_bv(6)))
         if self.does('flush'):
             for c in self.living():
                 s = rules.sickness(c)
                 if c.get('Rads') and not rules.has(c, 'rad_immune'):
                     cost = self._clinic(pr['Flush2'] if s >= 2 else pr['Flush1'])
-                    out.append(opt('flush:' + c['Id'], 'Flush the Glow out of %s: %s bv%s' % (c['Name'], bill._bv(cost), ', and a day' if s >= 2 else ''), 'Rads %d. Sick at %d.' % (c['Rads'], rules.tune('Glow', 'Sick1', 10)), self._need_bv(cost)))
+                    out.append(opt('flush:' + c['Id'], 'Flush the Glow out of %s: %s bv%s' % (c['Name'], bill._bv(cost), ', and a day' if s >= 2 else ''), 'Rads %d. Sick at %d.' % (c['Rads'], rules.tune('Glow', 'Sick1', 10)) + self.hand_over(cost), self._need_bv(cost)))
             hurt = [c for c in self.living() if c['Hp']['cur'] < c['Hp']['max']]
             if hurt:
                 cost = self._clinic(2 * len(hurt))
@@ -694,7 +694,7 @@ class Game(Compass, Act4, Act3, Act2, Fight3):
                 out.append(opt('collect', 'The road is open: collect 30 bv', 'He counts it out before you finish the sentence.'))
             if not self.flag('map'):
                 c = M['Prices']['Map']
-                out.append(opt('map', 'Buy his map of the Glass Road: %d bv' % c, 'Shows the road and everything beside it.', self._need_bv(c)))
+                out.append(opt('map', 'Buy his map of the Glass Road: %d bv' % c, 'Shows the road and everything beside it.' + self.hand_over(c), self._need_bv(c)))
         for d in self.town()['Places'][p]:
             out += self._act2_opts(d) + self._act3_opts(d) + self._act4_opts(d)
         if self.does('depart'):
@@ -817,6 +817,9 @@ class Game(Compass, Act4, Act3, Act2, Fight3):
         st['Say'] = ''
         if verb == 'place':
             st['Place'] = rest
+            side = {'office': 'heard-clean', 'crane': 'heard-salt'}.get(rest)
+            if side and not self.flag(side):
+                st['Flags'].append(side)
             self.emit('place', id=rest)
         elif verb == 'street':
             st['Place'] = None
@@ -853,6 +856,7 @@ class Game(Compass, Act4, Act3, Act2, Fight3):
             if sick2:
                 self.rest_up(True)
                 self._dawn()
+                self._gate_bill()
         elif verb == 'patch':
             hurt = [c for c in self.living() if c['Hp']['cur'] < c['Hp']['max']]
             self.pay(self._clinic(2 * len(hurt)))
@@ -958,6 +962,11 @@ class Game(Compass, Act4, Act3, Act2, Fight3):
         roster = {}
         self.log(*bill.at_gate(self.state, roster))
         self.state['Bench'] += list(roster.values())
+
+    def _town_bill(self):
+        """A night that a story takes inside the walls: the day box said 'due at the next gate' to people who had not left the last one (hand play, 0.4.6)."""
+        if self.state['Back'] == 'hub':
+            self._gate_bill()
 
     def _town_map(self):
         return {'hollow': 'glass', 'garden': 'basin', 'camp': 'crown'}.get(self.state['Town'], 'salt')
@@ -1490,6 +1499,8 @@ class Game(Compass, Act4, Act3, Act2, Fight3):
             if 'Why' in ch:
                 tip, why = ch['Tip'], ch['Why']
             out.append(opt('c:%d' % i, label, tip, why, pct))
+            if ch.get('Note') and not why:                                         # what must be read before it is pressed is printed on the button, not only under the pointer
+                out[-1].update(note=ch['Note'], plain=bool(ch.get('Plain')))
             if ch.get('Do') == 'leave' and self._at_big() and (self.hurt_line('Road') or self.ammo_line()):       # printed on the button itself
                 out[-1].update(tip=M['Hurt']['Tip'][st['Card']['Id']], note=' '.join(x for x in (self.hurt_line('Road'), self.ammo_line()) if x))
         return out
@@ -1568,6 +1579,7 @@ class Game(Compass, Act4, Act3, Act2, Fight3):
         if o.get('Night'):
             self.rest_up(True)
             self._dawn()
+            self._town_bill()
         if o.get('DebtCut') and st['Debt'] > 0:
             cut = min(st['Debt'], o['DebtCut'])
             st['Debt'] -= cut

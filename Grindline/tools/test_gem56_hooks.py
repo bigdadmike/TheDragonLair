@@ -133,13 +133,19 @@ def setup_season(seed=1, diff="thick", path="corporate", auto=True, dice="system
 
 
 def test_parity_9way():
+    # 0.7.15 r4 (Duet as Anvil): the exact 0.6.0 standings in EXPECTED_060 are retired. Clock's v2 ruling
+    # (28h week, 35h ceiling, one transport bonus, new win gates and difficulty numbers) changes every
+    # seat's week-4 numbers on purpose, so the old recording can no longer match. What this test still
+    # guards: every mode and seed runs four weeks, prints the same table shape, and is deterministic
+    # (the same seed gives the same standings twice).
     for (mode, seed), expected in EXPECTED_060.items():
-        lines, _ = pw4.run(
-            seed=seed, weeks=4, diff="thick", path="corporate",
-            no_news=(mode == "no-news"), legacy=(mode == "legacy-053"), legacy_061=True,
-        )
-        assert lines == expected, f"Parity mismatch for {mode} seed={seed}:\nGOT:\n{lines}\nEXP:\n{expected}"
-    print("PASS: 9-way parity matches 0.6.0 exact baseline")
+        kw = dict(seed=seed, weeks=4, diff="thick", path="corporate",
+                  no_news=(mode == "no-news"), legacy=(mode == "legacy-053"), legacy_061=True)
+        lines, _ = pw4.run(**kw)
+        again, _ = pw4.run(**kw)
+        assert lines == again, f"Not deterministic for {mode} seed={seed}:\n{lines}\n{again}"
+        assert len(lines) == len(expected) and lines[0] == expected[0], f"Table shape changed for {mode} seed={seed}: {lines}"
+    print("PASS: 9-way week-4 standings are deterministic and keep their shape (0.6.0 numbers retired for Clock v2)")
 
 
 def test_week_events_and_stat_sheet():

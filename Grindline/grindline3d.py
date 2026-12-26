@@ -341,9 +341,12 @@ def _discover_search_dirs():
 
 
 SEARCH_DIRS = _discover_search_dirs()
-for _d in reversed(SEARCH_DIRS):
+if HERE in sys.path:
+    sys.path.remove(HERE)
+sys.path.insert(0, HERE)                          # this folder's own code always wins
+for _d in SEARCH_DIRS:                            # art and old working folders only fill gaps
     if _d not in sys.path:
-        sys.path.insert(0, _d)
+        sys.path.append(_d)
 
 import grindline_play as gp
 
@@ -535,10 +538,31 @@ if KIT_JSON:
         KIT_PIECES = {}
 
 Texture.default_filtering = None
-app = Ursina(title="GRINDLINE 3D — The Lazy-8 of Crosstown", borderless=False, development_mode=False)
+app = Ursina(title="GRINDLINE 3D — The Lazy-8 of Crosstown", borderless=False, fullscreen=(not ANY_SHOT and "--window" not in ARG), development_mode=False)
+import grindline_fonts as _FONTS16
+_FONTS16.install_default()          # 0.7.16 r2: the game's own typeface for all window text
 if KIT_ROOT:
     application.asset_folder = pathlib.Path(KIT_ROOT)
 
+# 0.7.13.3_immediate_early_boot: paint 16:9 loading screen BEFORE WAV synthesis!
+window.color = color.rgb32(44, 66, 94)
+window.exit_button.visible = False
+window.input_entity.ignore_input = True          # Ursina's own F10 / F11 / F12 developer keys stay off; F11 is ours
+try:
+    import grindline_loading0713 as _GL_LOAD0713
+    _GL_LOAD0713.early_boot(globals())
+except Exception as _e_boot0713:
+    _GL_LOAD0713 = None
+    print(f'[grindline_loading0713] early_boot: {_e_boot0713}')
+_BOOTLOG = None
+if BOT_WEEKS is None and not ANY_SHOT:
+    try:                                          # 0.7.16 (GEM-613 item 17): boot.log says where a stuck start-up is standing
+        import grindline_bootlog as _BOOTLOG
+        _BOOTLOG.arm()
+        _BOOTLOG.mark("window open, loading screen up")
+    except Exception as _e_bootlog:
+        _BOOTLOG = None
+        print(f"[grindline3d] boot log off: {_e_bootlog}")
 AUDIO = None
 if grindline_audio is not None:
     try:
@@ -1268,6 +1292,8 @@ def _spaces_for_expansions_075(docs):
               "district": info.get("district", SPACE_BY_IDX[prev].get("district", "Southside")),
               "kind": info.get("type", "event"),
               "building_xyz": [round(x - tz * 2.4, 3), 0.05, round(z + tx * 2.4, 3)]}
+        if BOARD082:
+            _BD82.level([sp])
         LAZY8_SPACES.append(sp)
         SPACE_BY_IDX[sid] = sp
     BOARD_N = max(_GB.BOARD.size, len(LAZY8_SPACES))
@@ -1292,6 +1318,12 @@ if "--legacy-lots" not in ARG:
         print(f"[grindline3d] lots: {_le}")
         LOTS074 = {}
 
+# 0.8.2 (Michael, 12-22 22:08): the redrawn board. Level road and plots, so no square is cut (grindline_board082.py).
+import grindline_board082 as _BD82
+BOARD082 = bool(LOTS074) and _BD82.ready() and not ({"--voxel-buildings", "--flat-mat"} & set(ARG))
+if BOARD082:
+    _BD82.level(LAZY8_SPACES)
+
 ROAD_A = 18.0
 ROAD_B = 9.0
 
@@ -1300,6 +1332,8 @@ def lazy8_point(u):
     um = u % (2.0 * math.pi)
     x = -ROAD_A * math.sin(um)
     z = -ROAD_B * math.sin(2.0 * um)
+    if BOARD082:
+        return x, _BD82.ROAD_Y, z
     bridge_arch = 0.62 * math.exp(-((min(um, 2.0 * math.pi - um)) / 0.26) ** 2)
     campus_hill = 0.30 * math.exp(-((um - 0.72 * math.pi) / 0.35) ** 2)
     midtown_hill = 0.85 * math.exp(-((um - 1.28 * math.pi) / 0.38) ** 2)
@@ -1518,7 +1552,7 @@ def make_stop_tile_textures():
     from PIL import Image, ImageDraw, ImageFont
     f_num = ImageFont.load_default()
     f_gl = ImageFont.load_default()
-    for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/consolab.ttf"):
+    for p in _FONTS16.first("symbols", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/seguisym.ttf", "C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/consolab.ttf"):
         if os.path.exists(p):
             try:
                 f_num = ImageFont.truetype(p, 38)
@@ -1961,10 +1995,28 @@ def frame_stop_disc_as_board_square(disc_pil, sp_meta):
     if disc_pil is not None:
         disc_r = disc_pil.convert("RGBA").resize((176, 176))
         im.alpha_composite(disc_r, (40, 18))
+    else:
+        # 0.7.16 (GEM-613 item 11): with neither Prism's square picture nor a stop disc on this PC the tile was an
+        # empty frame. It now carries the square's number, large, so the picture box in the square window is filled.
+        try:
+            f_big = None
+            for fp in _FONTS16.first("bold", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf",
+                       "C:/Windows/Fonts/segoeuib.ttf"):
+                if os.path.exists(fp):
+                    f_big = ImageFont.truetype(fp, 104)
+                    break
+            if f_big is None:
+                raise RuntimeError("no large font")
+            num_s = f"{idx:02d}"
+            tbn = d.textbbox((0, 0), num_s, font=f_big)
+            d.ellipse([58, 28, 198, 168], fill=(255, 252, 244, 235), outline=th["trim"] + (255,), width=5)
+            d.text((128 - (tbn[2] - tbn[0]) // 2 - tbn[0], 98 - (tbn[3] - tbn[1]) // 2 - tbn[1]), num_s, fill=INK_RGB + (255,), font=f_big)
+        except Exception:
+            pass
     # Cute bottom name banner pill on the board square
     d.rounded_rectangle([22, 198, 234, 234], radius=12, fill=(255, 252, 244, 248), outline=INK_RGB + (255,), width=3)
     f_lbl = ImageFont.load_default()
-    for fp in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf"):
+    for fp in _FONTS16.first("bold", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf"):
         if os.path.exists(fp):
             try:
                 f_lbl = ImageFont.truetype(fp, 17)
@@ -2045,7 +2097,7 @@ def make_procedural_kawaii_stickers():
     from PIL import Image, ImageDraw, ImageFont
     f_big = ImageFont.load_default()
     f_sm = ImageFont.load_default()
-    for fp in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf"):
+    for fp in _FONTS16.first("bold", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf"):
         if os.path.exists(fp):
             try:
                 f_big = ImageFont.truetype(fp, 24)
@@ -2251,7 +2303,10 @@ def load_all_textures():
         return tx
 
     mat_p = find_file(
-        *(() if not LOTS074 else (os.path.join("art", "board_kawaii", "board_mat_v03.png"),
+        *((os.path.join("art", "board_kawaii", "board_mat_v05.jpg"),) if BOARD082 else ()),
+        *(() if not LOTS074 else (os.path.join("art", "board_kawaii", "board_mat_v04.jpg"),   # 0.7.17: the painted town
+                                  os.path.join("art", "board_kawaii", "board_mat_v04.png"),
+                                  os.path.join("art", "board_kawaii", "board_mat_v03.png"),
                                   os.path.join("art", "board_kawaii", "board_mat_v03.jpg"))),
         os.path.join("art", "board_kawaii", "board_mat_v02_nobuildings.png"),
         os.path.join("Grindline", "art", "board_kawaii", "board_mat_v02_nobuildings.png"),
@@ -2271,6 +2326,8 @@ def load_all_textures():
         try:
             BOARD_MAT_TEX = _hires_tex(Image.open(mat_p).convert("RGBA"))
             BOARD_MAT_NAME = os.path.basename(mat_p)
+            if BOARD_MAT_NAME.startswith(("board_mat_v04", "board_mat_v05")) and LOTS074:
+                LOTS074["trees"] = []        # 0.7.17: the painting has its own trees; the old dots land on names
         except Exception:
             pass
 
@@ -2288,6 +2345,7 @@ def load_all_textures():
     prism_squares_loaded = 0
     kawaii_stops_loaded = 0
     for sp in LAZY8_SPACES:
+        if globals().get('_GL_LOAD0713') and hasattr(_GL_LOAD0713, 'maybe_pump'): _GL_LOAD0713.maybe_pump(0.22, 'Painting Crosstown board squares...')
         idx = sp["idx"]
         kind_k = "shop" if idx in SHOP_SPACES else sp["kind"]
         # 1. Check Prism's illustrated board-game square (`art/board_kawaii/squares/square_<NN>.png`) first!
@@ -2368,13 +2426,16 @@ def load_all_textures():
     _skip_sheets = {"sampler"}
     for base_d in SEARCH_DIRS:
         for sub_rel in (
-            os.path.join("art", "cards_kawaii"),
-            os.path.join("Grindline", "art", "cards_kawaii"),
+            os.path.join("art", "cards_banner_v3"),
             os.path.join("art", "cards_base_v2"),
             os.path.join("Grindline", "art", "cards_base_v2"),
             os.path.join("Drops", "Art", "GRINDLINE", "cards_base_v2"),
             os.path.join("art", "cards_role"),
             os.path.join("Drops", "Art", "GRINDLINE", "cards_role"),
+            # 0.8.2 (Michael: "some of the art has a different style, like dots not anime eyes"): the old drawn cards stood
+            # before 220 newer paintings; they come last now, only where no painting is
+            os.path.join("art", "cards_kawaii"),
+            os.path.join("Grindline", "art", "cards_kawaii"),
         ):
             kc_dir = os.path.join(base_d, sub_rel)
             if os.path.isdir(kc_dir):
@@ -2384,6 +2445,7 @@ def load_all_textures():
                     stem = os.path.splitext(fn)[0].lower()
                     if stem in _skip_sheets or stem.startswith("sheet_"):
                         continue
+                    if globals().get('_GL_LOAD0713') and hasattr(_GL_LOAD0713, 'maybe_pump'): _GL_LOAD0713.maybe_pump(0.34, 'Unpacking Crosstown card deck art...')
                     full_p = os.path.join(kc_dir, fn)
                     if stem == "card_back":
                         if CARD_BACK_TEX is None:
@@ -2458,10 +2520,16 @@ CARD_TYPE_PALETTE = {
 }
 
 
-def _load_ui_font(sz, bold=True, italic=False):
+def _load_ui_font(sz, bold=True, italic=False, symbols=False):
     from PIL import ImageFont
-    if italic:
-        cands = (
+    if symbols:                       # 0.7.16 r2: star, heart, diamond, clock and cup come from the bundled symbol face
+        cands = _FONTS16.first("symbols") + (
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            "C:/Windows/Fonts/seguisym.ttf",
+            "C:/Windows/Fonts/arialbd.ttf",
+        )
+    elif italic:
+        cands = _FONTS16.first("italic") + (
             "/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf",
             "/usr/share/fonts/truetype/freefont/FreeSansOblique.ttf",
             "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Oblique.ttf",
@@ -2469,14 +2537,14 @@ def _load_ui_font(sz, bold=True, italic=False):
             "C:/Windows/Fonts/segoeuii.ttf",
         )
     elif bold:
-        cands = (
+        cands = _FONTS16.first("bold") + (
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
             "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
             "C:/Windows/Fonts/arialbd.ttf",
             "C:/Windows/Fonts/segoeuib.ttf",
         )
     else:
-        cands = (
+        cands = _FONTS16.first("rules") + (
             "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
             "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
             "C:/Windows/Fonts/arial.ttf",
@@ -2494,13 +2562,13 @@ def _load_ui_font(sz, bold=True, italic=False):
 def _load_panda_font(bold=False, italic=False):
     from panda3d.core import FontPool, Filename
     cands = (
-        (
+        _FONTS16.first("italic") + (
             "/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf",
             "/usr/share/fonts/truetype/freefont/FreeSansOblique.ttf",
             "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Oblique.ttf",
             "C:/Windows/Fonts/ariali.ttf",
             "C:/Windows/Fonts/segoeuii.ttf",
-        ) if italic else (
+        ) if italic else _FONTS16.first("bold") + (
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
             "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
             "C:/Windows/Fonts/arialbd.ttf",
@@ -2664,11 +2732,12 @@ def _describe_promise_fallback_061(card_id="", card_name=""):
 
 
 def _esc_tags(s):
-    return str(s or "").replace("<", "(").replace(">", ")")
+    # 0.7.16: "Barista -> Hospitality Group" used to print as "Barista -) Hospitality Group"
+    return re.sub(r"\s*-+>\s*", " to ", str(s or "")).replace("<", "(").replace(">", ")")
 
 
 _GAIN_RE = re.compile(
-    r"(\+\$[0-9,]+(?:\s*x\s*roll)?|\+[0-9]+(?:\.[0-9]+)?%?(?:h|/[a-z]+)?(?:\s+(?:Joy|Clout|Cred|Credentials|Legacy|Tier|Step|Dream step|Interview|dividends|shift pay))?|"
+    r"(\+\$[0-9,]+(?:\s*x\s*roll)?|\+[0-9]+(?:\.[0-9]+)?%?(?:h|/[a-z]+)?(?:\s+(?:Joy|Clout|Credentials|Cred|Legacy|Tier|Step|Dream step|Interview|dividends|shift pay))?|"
     r"shred\s+\d+|shields?(?:\s+one)?(?:\s+flood)?|25%\s+off|Keep\s+Promise|Free(?:\s+\w+)?)",
     re.IGNORECASE,
 )
@@ -2712,10 +2781,10 @@ def _apply_rich_text(txt_ent, text_str, base_color=None, bold=False, italic=Fals
     txt_ent.text_colors.update({
         "default": bc,
         "ink": color.rgb32(36, 26, 24),
-        "gain": color.rgb32(15, 118, 110),
-        "loss": color.rgb32(190, 24, 93),
+        "gain": color.rgb32(9, 88, 82),          # 0.7.16: the three accents are darker, so they read on gold pills too
+        "loss": color.rgb32(157, 23, 77),
         "muted": color.rgb32(92, 74, 68),
-        "gold": color.rgb32(180, 110, 12),
+        "gold": color.rgb32(140, 82, 8),
         "cream": color.rgb32(254, 250, 242),
     })
     txt_ent.color = bc
@@ -2909,7 +2978,7 @@ def make_kawaii_meter_icon_pil(kind):
     }.get(kind, ((253, 224, 71), (202, 138, 4)))
     d.ellipse([6, 6, 122, 122], fill=(255, 255, 255, 255), outline=ink, width=5)
     d.ellipse([15, 15, 113, 113], fill=pal[0] + (255,), outline=pal[1] + (255,), width=4)
-    f_ic = _load_ui_font(54, bold=True)
+    f_ic = _load_ui_font(54, bold=True, symbols=True)
     sym = {"bankroll": "$", "clout": "★", "credentials": "◆", "joy": "♥", "hours": "◷"}.get(kind, "★")
     try:
         tb = d.textbbox((0, 0), sym, font=f_ic)
@@ -2974,7 +3043,10 @@ def _draw_colored_pil_line(d, x, y, text_s, font):
         d.text((cx, y), text_s[pos:], fill=ink, font=font)
 
 
-def paint_procedural_kawaii_card_pil(card, act="shift", ch=4, eff_str="", rules_txt="", cc=0, flavor_txt=""):
+CARD_FIT_0716 = {}
+
+
+def paint_procedural_kawaii_card_pil(card, act="shift", ch=4, eff_str="", rules_txt="", cc=0, flavor_txt="", painted=None):
     """GEM-07 #2 + GEM-55: Paint a 480x670 (63:88) kawaii card face with cost icons, green/red effect & italic flavor."""
     from PIL import Image, ImageDraw
     ctype = str(card.get("type") or act or "shift").lower()
@@ -3010,16 +3082,63 @@ def paint_procedural_kawaii_card_pil(card, act="shift", ch=4, eff_str="", rules_
         d.text((W - 108, 57), f"-${int(cc)}", fill=(190, 24, 93, 255), font=f_cc)
 
     cname = _no_bang(str(card.get("name") or act.title()))
-    max_tw = 13 if (cc and int(cc) > 0) else 18
-    f_title = _load_ui_font(23 if len(cname) <= max_tw else 19, bold=True)
-    t_lines = textwrap.wrap(cname, width=max_tw)[:2]
-    for li, tln in enumerate(t_lines):
-        yy = (54 if len(t_lines) == 1 else 42 + li * 23)
-        d.text((104, yy), tln, fill=ink, font=f_title)
 
-    # 3. Kawaii Art Window (y = 112..314) with custom mascot expression & type prop
-    d.rounded_rectangle([40, 112, W - 41, 314], radius=20, fill=pal["chip"] + (255,), outline=ink, width=4)
-    d.ellipse([136, 126, 344, 304], fill=(255, 255, 255, 185))
+    def _wrap_px(text_s, font, max_w):
+        out_l, cur = [], ""
+        for word in str(text_s).split():
+            trial = word if not cur else cur + " " + word
+            if cur and d.textlength(trial, font=font) > max_w:
+                out_l.append(cur)
+                cur = word
+            else:
+                cur = trial
+        if cur:
+            out_l.append(cur)
+        return out_l
+
+    # 0.7.16: the title is fitted by its measured width (was a fixed 13 or 18 letters a line at 23 or 19 px):
+    # one line at up to 27 px when it fits, else two lines at the largest size that holds the whole name.
+    title_w = (W - 130 if (cc and int(cc) > 0) else W - 56) - 116
+    f_title, t_lines = None, []
+    for tsz in (27, 25, 23):
+        f_title = _load_ui_font(tsz, bold=True)
+        if d.textlength(cname, font=f_title) <= title_w:
+            t_lines = [cname]
+            break
+    if not t_lines:
+        for tsz in (24, 22, 20, 18, 16):
+            f_title = _load_ui_font(tsz, bold=True)
+            t_lines = _wrap_px(cname, f_title, title_w)
+            if len(t_lines) <= 2:
+                break
+        t_lines = t_lines[:2]
+    for li, tln in enumerate(t_lines):
+        yy = (52 if len(t_lines) == 1 else 41 + li * 25)
+        d.text((114, yy), tln, fill=ink, font=f_title)
+
+    # GEM-716 (Michael: "the art is not centered in the card frame when you hover"): a painted card's window was a thin
+    # strip cut across a tall painting, so heads and hands were cut off. The words now take only the room they need,
+    # and the painting gets the rest: up to 2.2 times as tall, with the people in its middle.
+    more = 0
+    if painted is not None:
+        _b16 = _no_bang(rules_txt or str(card.get("text") or eff_str or cname))
+        for sz in (28, 26, 24):                      # the words stay at 24 or more: the picture never costs them size
+            _fe, _ff = _load_ui_font(sz, bold=True), _load_ui_font(max(15, min(22, sz - 5)), bold=False, italic=True)
+            _nl = len(_wrap_px(_b16, _fe, W - 112)) * (sz + 6)
+            if flavor_txt:
+                _nl += 14 + len(_wrap_px(f"\"{_no_bang(flavor_txt)}\"", _ff, W - 112)) * (max(15, min(22, sz - 5)) + 5)
+            more = max(more, min(150, 236 - _nl))
+            if more >= 76:
+                break
+
+    # 3. Kawaii Art Window. 0.7.16 (Michael, 12-21: "the writing needs to be larger so folks dont struggle to read
+    # the cards"): the mascot window is 44 px shorter (y = 112..270) and the text box 44 px taller, so the rules
+    # text goes from 20 px to as much as 28 px on the 480-wide face, the flavor line from 17 to 22, the title from
+    # 23 to 26 and the bottom pill from 21 to 24. The mascot is painted on a scratch layer and set in at 78%.
+    d.rounded_rectangle([40, 112, W - 41, 270], radius=20, fill=pal["chip"] + (255,), outline=ink, width=4)
+    scratch = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ds = ImageDraw.Draw(scratch)
+    ds.ellipse([136, 126, 344, 304], fill=(255, 255, 255, 185))
     mood_map = {
         "clutter": "sigh", "reckless": "starry", "rival": "wink", "aim": "wink",
         "rest": "happy", "network": "joy", "study": "scholar", "hustle": "money",
@@ -3029,53 +3148,85 @@ def paint_procedural_kawaii_card_pil(card, act="shift", ch=4, eff_str="", rules_
     body_c = pal["frame"] + (255,)
     if ctype == "clutter":
         for bx_o, by_o, br in ((200, 224, 48), (280, 224, 48), (240, 192, 56), (240, 242, 50)):
-            d.ellipse([bx_o - br, by_o - br, bx_o + br, by_o + br], fill=(214, 206, 222, 255), outline=ink, width=4)
-        d.ellipse([184, 174, 296, 268], fill=(228, 222, 235, 255))
-        _draw_kawaii_face(d, 240, 222, "sigh", (244, 138, 158))
-        d.rounded_rectangle([198, 126, 282, 160], radius=12, fill=pal["band"] + (255,), outline=ink, width=3)
+            ds.ellipse([bx_o - br, by_o - br, bx_o + br, by_o + br], fill=(214, 206, 222, 255), outline=ink, width=4)
+        ds.ellipse([184, 174, 296, 268], fill=(228, 222, 235, 255))
+        _draw_kawaii_face(ds, 240, 222, "sigh", (244, 138, 158))
+        ds.rounded_rectangle([198, 126, 282, 160], radius=12, fill=pal["band"] + (255,), outline=ink, width=3)
         f_tag_s = _load_ui_font(17, bold=True)
-        d.text((212, 133), "SHRED", fill=(255, 255, 255, 255), font=f_tag_s)
+        ds.text((212, 133), "SHRED", fill=(255, 255, 255, 255), font=f_tag_s)
     else:
-        d.polygon([(174, 188), (188, 136), (224, 164)], fill=body_c, outline=ink)
-        d.polygon([(306, 188), (292, 136), (256, 164)], fill=body_c, outline=ink)
-        d.ellipse([170, 158, 310, 286], fill=body_c, outline=ink, width=5)
-        _draw_kawaii_face(d, 240, 222, mood, (249, 138, 148))
-        d.ellipse([306, 232, 370, 296], fill=(255, 252, 240, 255), outline=ink, width=4)
-        f_em = _load_ui_font(28, bold=True)
+        ds.polygon([(174, 188), (188, 136), (224, 164)], fill=body_c, outline=ink)
+        ds.polygon([(306, 188), (292, 136), (256, 164)], fill=body_c, outline=ink)
+        ds.ellipse([170, 158, 310, 286], fill=body_c, outline=ink, width=5)
+        _draw_kawaii_face(ds, 240, 222, mood, (249, 138, 148))
+        ds.ellipse([306, 232, 370, 296], fill=(255, 252, 240, 255), outline=ink, width=4)
+        f_em = _load_ui_font(28, bold=True, symbols=True)
         prop_sym = {
             "network": "★", "rest": "☕", "hustle": "$", "study": "◆",
             "promise": "♥", "milestone": "★", "move": "»", "item": "*",
         }.get(ctype, "★")
-        d.text((324, 246), prop_sym, fill=pal["band"] + (255,), font=f_em)
+        ds.text((324, 246), prop_sym, fill=pal["band"] + (255,), font=f_em)
 
-    # 4. Type & Rarity Ribbon (y = 322..360)
+    _m = scratch.crop((120, 116, 380, 312))
+    _m = _m.resize((int(_m.width * 0.78), int(_m.height * 0.78)), Image.LANCZOS)
+    if painted is None:
+        im.alpha_composite(_m, (W // 2 - _m.width // 2, 191 - _m.height // 2))
+    else:
+        d.rounded_rectangle([40, 112, W - 41, 270 + more], radius=20, fill=pal["chip"] + (255,), outline=ink, width=4)
+        _pw, _ph = W - 88, 151 + more                # inside the frame's line: x 44..435, y 116..266 + more
+        _pm = Image.new("L", (_pw, _ph), 0)
+        ImageDraw.Draw(_pm).rounded_rectangle([0, 0, _pw - 1, _ph - 1], 17, fill=255)
+        im.paste(painted(_pw, _ph).convert("RGBA"), (44, 116), _pm)
+
+    # 4. Type & Rarity Ribbon (y = 278..316)
     rar = str(card.get("rarity", "starter" if ctype != "clutter" else "clutter")).upper()
-    d.rounded_rectangle([40, 322, W - 41, 360], radius=12, fill=pal["band"] + (255,), outline=ink, width=3)
-    f_rib = _load_ui_font(18, bold=True)
+    d.rounded_rectangle([40, 278 + more, W - 41, 316 + more], radius=12, fill=pal["band"] + (255,), outline=ink, width=3)
+    f_rib = _load_ui_font(19, bold=True)
     rib_txt = f"{pal['tag']}  ·  {rar}"
     try:
         tb = d.textbbox((0, 0), rib_txt, font=f_rib)
-        d.text((W // 2 - (tb[2] - tb[0]) // 2, 330), rib_txt, fill=(255, 255, 255, 255), font=f_rib)
+        d.text((W // 2 - (tb[2] - tb[0]) // 2, 286 + more), rib_txt, fill=(255, 255, 255, 255), font=f_rib)
     except Exception:
-        d.text((90, 330), rib_txt, fill=(255, 255, 255, 255), font=f_rib)
+        d.text((90, 286 + more), rib_txt, fill=(255, 255, 255, 255), font=f_rib)
 
-    # 5. Effect + Italic Flavor Text Box (y = 368..578)
-    d.rounded_rectangle([40, 368, W - 41, 578], radius=16, fill=(255, 253, 248, 255), outline=ink, width=3)
-    f_eff = _load_ui_font(20, bold=True)
-    f_flav = _load_ui_font(17, bold=False, italic=True)
+    # 5. Effect + Italic Flavor Text Box (y = 324..578): the largest type that shows the whole rules text
+    d.rounded_rectangle([40, 324 + more, W - 41, 578], radius=16, fill=(255, 253, 248, 255), outline=ink, width=3)
     body_s = _no_bang(rules_txt or str(card.get("text") or eff_str or cname))
-    eff_lines = textwrap.wrap(body_s, width=31)[:3]
+    box_w, box_h = W - 112, 236 - more
+    eff_lines, fl_lines, f_eff, f_flav, eff_step, fl_step = [], [], None, None, 30, 24
+
+    for sz in (28, 26, 24, 22, 20, 18, 16):
+        f_eff = _load_ui_font(sz, bold=True)
+        eff_step = sz + 6
+        eff_lines = _wrap_px(body_s, f_eff, box_w)
+        fl_sz = max(15, min(22, sz - 5))
+        f_flav = _load_ui_font(fl_sz, bold=False, italic=True)
+        fl_step = fl_sz + 5
+        fl_lines = _wrap_px(f"\"{ _no_bang(flavor_txt) }\"", f_flav, box_w) if flavor_txt else []
+        need = len(eff_lines) * eff_step + ((14 + len(fl_lines) * fl_step) if fl_lines else 0)
+        if need <= box_h:
+            break
+        if sz <= 20 and fl_lines:                    # small type and still too long: the rules outrank the flavor
+            room = box_h - len(eff_lines) * eff_step - 14
+            fl_lines = fl_lines[:max(0, room // fl_step)]
+            if len(eff_lines) * eff_step + ((14 + len(fl_lines) * fl_step) if fl_lines else 0) <= box_h:
+                break
+    try:                                             # kept for tools/test_0716_text.py: type size and whether all of it fits
+        CARD_FIT_0716[cname] = (int(getattr(f_eff, "size", 0) or 0), len(eff_lines),
+                                len(eff_lines) * eff_step <= box_h, len(fl_lines))
+    except Exception:
+        pass
     for li, rln in enumerate(eff_lines):
-        _draw_colored_pil_line(d, 56, 380 + li * 26, rln, f_eff)
-    if flavor_txt:
-        d.line([(56, 480), (W - 56, 480)], fill=(214, 204, 186, 255), width=2)
-        fl_lines = textwrap.wrap(f"\"{ _no_bang(flavor_txt) }\"", width=37)[:3]
+        _draw_colored_pil_line(d, 56, 336 + more + li * eff_step, rln, f_eff)
+    if fl_lines:
+        fy = 336 + more + len(eff_lines) * eff_step + 6
+        d.line([(56, fy), (W - 56, fy)], fill=(214, 204, 186, 255), width=2)
         for li, fln in enumerate(fl_lines):
-            d.text((56, 492 + li * 24), fln, fill=(92, 74, 68, 255), font=f_flav)
+            d.text((56, fy + 8 + li * fl_step), fln, fill=(92, 74, 68, 255), font=f_flav)
 
     # 6. Bottom Cost & Effect Pill (y = 588..634)
     d.rounded_rectangle([40, 588, W - 41, 634], radius=14, fill=pal["chip"] + (255,), outline=ink, width=4)
-    f_chip = _load_ui_font(21, bold=True)
+    f_chip = _load_ui_font(24, bold=True)
     cost_bits = [f"{ch}h"] + ([f"-${int(cc)}"] if cc and int(cc) > 0 else [])
     chip_s = _no_bang(f"{' / '.join(cost_bits)}  ·  {eff_str}" if eff_str else " / ".join(cost_bits))
     try:
@@ -3083,7 +3234,16 @@ def paint_procedural_kawaii_card_pil(card, act="shift", ch=4, eff_str="", rules_
         cx_p = max(52, W // 2 - (tb[2] - tb[0]) // 2)
     except Exception:
         cx_p = 72
-    _draw_colored_pil_line(d, cx_p, 598, chip_s, f_chip)
+    try:                                             # a long cost line steps down in size before it leaves the pill
+        for _csz in (24, 22, 20, 18, 16):
+            f_chip = _load_ui_font(_csz, bold=True)
+            _cw = d.textlength(chip_s, font=f_chip)
+            if _cw <= W - 104:
+                break
+        cx_p = max(52, int(W // 2 - _cw // 2))
+    except Exception:
+        pass
+    _draw_colored_pil_line(d, cx_p, 597, chip_s, f_chip)
     return im
 
 
@@ -3105,6 +3265,99 @@ def alias_full_art_cards(table):
             table[alias] = table[src]
             n += 1
     return n
+
+
+RACK_FACE_CACHE_0716 = {}
+
+
+def paint_rack_face_0716(card, act="shift", ch=4, cc=0):
+    """0.7.16 r2 (Michael: "the text is not a good size"; Dexter's design point of 12-21): the small card in the
+    hand rack. The rack card is about 140 px wide, so the full face's rules text came out at 6 px and nobody
+    could read it. The rack face carries only what can be read at that size: the hours, the name in large
+    letters, and the picture. The rules are one hover away, on the large card."""
+    from PIL import Image, ImageDraw
+    ctype = str(card.get("type") or act or "shift").lower()
+    if act in ("promise", "milestone", "item", "clutter", "aim"):
+        ctype = act
+    pal = CARD_TYPE_PALETTE.get(ctype, CARD_TYPE_PALETTE["perk"])
+    W, H = 480, 670
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    ink = INK_RGB + (255,)
+    cream = (254, 250, 242, 255)
+    d.rounded_rectangle([4, 4, W - 5, H - 5], radius=36, fill=(255, 255, 255, 255), outline=ink, width=6)
+    d.rounded_rectangle([14, 14, W - 15, H - 15], radius=28, fill=pal["frame"] + (255,), outline=ink, width=4)
+    d.rounded_rectangle([26, 26, W - 27, H - 27], radius=22, fill=cream, outline=pal["band"] + (220,), width=3)
+    # the name: up to three lines, as large as holds the whole name
+    cname = _no_bang(str(card.get("name") or act.title()))
+    box_w, box_top, box_bot = W - 84, 40, 262
+    d.rounded_rectangle([36, box_top - 6, W - 37, box_bot], radius=20, fill=pal["chip"] + (255,), outline=ink, width=4)
+
+    def _wrap(font):
+        out_l, cur = [], ""
+        for word in cname.split():
+            trial = word if not cur else cur + " " + word
+            if cur and d.textlength(trial, font=font) > box_w:
+                out_l.append(cur)
+                cur = word
+            else:
+                cur = trial
+        if cur:
+            out_l.append(cur)
+        return out_l
+
+    f_t, lines = None, [cname]
+    for tsz in (66, 62, 58, 54, 50, 46, 42, 38):
+        f_t = _load_ui_font(tsz, bold=True)
+        lines = _wrap(f_t)
+        if len(lines) <= 3 and all(d.textlength(ln, font=f_t) <= box_w for ln in lines) and len(lines) * (tsz + 6) <= (box_bot - box_top - 8):
+            break
+    lh = f_t.size + 6
+    y0 = box_top + ((box_bot - box_top) - lh * len(lines)) // 2 - 4
+    for li, ln in enumerate(lines[:3]):
+        tw = d.textlength(ln, font=f_t)
+        d.text((W // 2 - tw // 2, y0 + li * lh), ln, fill=ink, font=f_t)
+    # the picture: the type's mascot, large
+    scratch = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ds = ImageDraw.Draw(scratch)
+    mood_map = {
+        "clutter": "sigh", "reckless": "starry", "rival": "wink", "aim": "wink",
+        "rest": "happy", "network": "joy", "study": "scholar", "hustle": "money",
+        "promise": "happy", "milestone": "starry", "item": "joy", "move": "curious",
+    }
+    body_c = pal["frame"] + (255,)
+    if ctype == "clutter":
+        for bx_o, by_o, br in ((200, 224, 48), (280, 224, 48), (240, 192, 56), (240, 242, 50)):
+            ds.ellipse([bx_o - br, by_o - br, bx_o + br, by_o + br], fill=(214, 206, 222, 255), outline=ink, width=4)
+        ds.ellipse([184, 174, 296, 268], fill=(228, 222, 235, 255))
+        _draw_kawaii_face(ds, 240, 222, "sigh", (244, 138, 158))
+    else:
+        ds.polygon([(174, 188), (188, 136), (224, 164)], fill=body_c, outline=ink)
+        ds.polygon([(306, 188), (292, 136), (256, 164)], fill=body_c, outline=ink)
+        ds.ellipse([170, 158, 310, 286], fill=body_c, outline=ink, width=5)
+        _draw_kawaii_face(ds, 240, 222, mood_map.get(ctype, "happy"), (249, 138, 148))
+    _m = scratch.crop((120, 116, 380, 312))
+    _m = _m.resize((int(_m.width * 1.02), int(_m.height * 1.02)), Image.LANCZOS)
+    im.alpha_composite(_m, (W // 2 - _m.width // 2, 372 - _m.height // 2))
+    # the kind of card, as a coloured band (the words are on the large card)
+    d.rounded_rectangle([36, 478, W - 37, 520], radius=14, fill=pal["band"] + (255,), outline=ink, width=3)
+    f_rib = _load_ui_font(30, bold=True)
+    rib = str(pal.get("tag") or ctype).upper()
+    tw = d.textlength(rib, font=f_rib)
+    d.text((W // 2 - tw // 2, 481), rib, fill=(255, 255, 255, 255), font=f_rib)
+    return im
+
+
+def get_rack_face_tex_0716(card, act="shift", ch=4, cc=0):
+    key = (str(card.get("id", "")).lower() or str(card.get("name", "")), act, str(card.get("rarity", "")))
+    if key not in RACK_FACE_CACHE_0716:
+        tx = Texture(paint_rack_face_0716(card, act=act, ch=ch, cc=cc))
+        try:
+            tx.filtering = "mipmap"
+        except Exception:
+            tx.filtering = "bilinear"
+        RACK_FACE_CACHE_0716[key] = tx
+    return RACK_FACE_CACHE_0716[key]
 
 
 def get_or_make_kawaii_card_tex(card, act="shift", ch=4, eff_str="", rules_txt="", cc=0, flavor_txt=""):
@@ -3634,8 +3887,11 @@ def load_ui_frame_kit():
         print(f"[grindline3d] Kawaii UI Frame Kit: {ext_hits} external GEM-16 PNGs + {len(UI_KIT_TEX) - ext_hits} procedural kawaii frames")
 
 init_kawaii_roof_meshes()
+if globals().get('_GL_LOAD0713'): _GL_LOAD0713.pump(0.18, 'Loading Crosstown cards and standees...')
 load_all_textures()
+if globals().get('_GL_LOAD0713'): _GL_LOAD0713.pump(0.46, 'Painting Crosstown storefronts and roofs...')
 build_kawaii_building_textures()
+if globals().get('_GL_LOAD0713'): _GL_LOAD0713.pump(0.62, 'Mounting carved wood and brass frames...')
 load_ui_frame_kit()
 
 DATA_PATH = find_file("grindline_data.json")
@@ -3661,6 +3917,9 @@ if BOARD_MAT_TEX is not None:
                            color=color.white, **LIT)
     if HAS_KIT_LIGHT:
         board_mat_ent.set_shader_input("glow", 0.52)
+    if BOARD082:
+        board_mat_ent.shader = None
+        board_mat_ent.unlit = True
 
 KAWAII_3D_ACTIVE = (not FORCE_VOXEL_BUILDINGS) and (not FLAT_MAT_ONLY)
 KAWAII_MAT_ACTIVE = (BOARD_MAT_TEX is not None) and (not FORCE_VOXEL_BUILDINGS)
@@ -3677,7 +3936,9 @@ harbor_water = Entity(parent=town_root, model="cube", texture=wat_tex, position=
 harbor_boats = []
 spinning_props = []
 
-if not FORCE_VOXEL_BUILDINGS:
+if str(BOARD_MAT_NAME).startswith(("board_mat_v04", "board_mat_v05")) and not FORCE_VOXEL_BUILDINGS:
+    pass        # 0.7.17: trees, cottages, boats and ducks are painted; the old 3D ones stand on streets and names
+elif not FORCE_VOXEL_BUILDINGS:
     # 1. Northgate Kawaii Puffball Park Trees + Cherry Blossom Accent (M12 / GEM-07 #4: Perimeter-placed so "NORTHGATE" mat banner is 100% unobstructed!)
     for _tx, _tz, _ts, _cfol in [
         (-15.0, 2.5, 0.98, color.rgb32(118, 204, 148)),
@@ -3749,7 +4010,10 @@ else:
 # ---------------------------------------------------------------------
 # Continuous Raised Lazy-8 Road Ribbon (168 Segments + Warm Cream-Sandstone Retaining Walls + Brass Overpass)
 # ---------------------------------------------------------------------
-N_ROAD = 168
+N_ROAD = 0 if BOARD082 else 168
+if BOARD082:
+    _BD82.install(globals())
+    _BD82.build_road(town_root, lazy8_point, lazy8_tangent)
 for i in range(N_ROAD):
     u0 = 2.0 * math.pi * i / N_ROAD
     u1 = 2.0 * math.pi * (i + 1) / N_ROAD
@@ -3801,9 +4065,12 @@ for i in range(N_ROAD):
 # Center Crossing (z = -2.85): M9 Grand Kawaii Crosstown Station & 7.5u 4-Faced Clock Tower
 # ---------------------------------------------------------------------
 station_root = Entity(parent=town_root, position=(0, 0.02, -2.85))
-SIGHTLINE_LOTS.append((station_root, 0.0, -2.85))
+if not (BOARD082 and _BD82.build_station()):
+    SIGHTLINE_LOTS.append((station_root, 0.0, -2.85))
 
-if not FORCE_VOXEL_BUILDINGS:
+if BOARD082 and len(SIGHTLINE_LOTS):
+    pass                                       # 0.8.2: the painted clock tower stands there
+elif not FORCE_VOXEL_BUILDINGS:
     klit(Entity(parent=station_root, model="cube", position=(0, 0.06, 0), scale=(2.85, 0.12, 2.15), color=BRASS, **LIT), 0.45)
     klit(Entity(parent=station_root, model="cube", position=(0, 0.15, 0), scale=(2.68, 0.10, 1.98), color=color.rgb32(250, 243, 228), **LIT), 0.48)
     klit(Entity(parent=station_root, model="cube", texture=KAWAII_WALL_TEX.get(("fluted", "Harborline")),
@@ -4131,6 +4398,8 @@ def build_kawaii_3d_stop_building(lot, sp_meta):
 
 
 def build_bespoke_stop(sp_meta):
+    if BOARD082:
+        return _BD82.build_stop(sp_meta)
     idx = sp_meta["idx"]
     rx, ry, rz = sp_meta["x"], sp_meta["y"], sp_meta["z"]
     bx, by, bz = sp_meta["building_xyz"]
@@ -4195,7 +4464,9 @@ def build_bespoke_stop(sp_meta):
         deed_flags[sp_meta["deed"]] = fl
 
 
+if globals().get('_GL_LOAD0713'): _GL_LOAD0713.pump(0.76, 'Building the Lazy-8 road and arch bridge...')
 for _sp in LAZY8_SPACES:
+    if globals().get('_GL_LOAD0713') and hasattr(_GL_LOAD0713, 'maybe_pump'): _GL_LOAD0713.maybe_pump(0.82, 'Raising 3D Crosstown storefronts...')
     build_bespoke_stop(_sp)
 
 
@@ -4213,8 +4484,8 @@ BLANK_MAT_STICKER_ANCHORS = [
 
 def scatter_kawaii_board_stickers():
     """Scatter 20 seeded die-cut kawaii stickers on blank mat areas using an isolated RNG (never touches game dice!)."""
-    if FLAT_MAT_ONLY or FORCE_VOXEL_BUILDINGS or not STICKER_TEX_LIST:
-        return
+    if FLAT_MAT_ONLY or FORCE_VOXEL_BUILDINGS or not STICKER_TEX_LIST or str(BOARD_MAT_NAME).startswith(("board_mat_v04", "board_mat_v05")):
+        return                              # 0.7.17: no loose stickers on the painted town
     st_rng = random.Random(SEED * 173 + 29)
     anchors = list(BLANK_MAT_STICKER_ANCHORS)
     if LOTS074:
@@ -4254,9 +4525,10 @@ scatter_kawaii_board_stickers()
 # ---------------------------------------------------------------------
 # 2D Cutout Standees (`1.12u` tall — Dexter #6) + White-Rimmed Base Discs (Dexter #2) + Barnaby Purveyor Standee (Doc #5)
 # ---------------------------------------------------------------------
+MINI_DIST, MINI_POS = 65.0, (-3.1, 0.25, 0.55)      # 0.7.17: whole-board view: every district name clear of the bars and roster
 CAM = {
     "mini": VIEW_INIT.startswith("mini"),
-    "dist": 58.0 if VIEW_INIT.startswith("mini") else 11.4,
+    "dist": MINI_DIST if VIEW_INIT.startswith("mini") else 11.4,
     "tilt": 60.0 if VIEW_INIT.startswith("mini") else 38.0,
     "yaw_offset": 0.0,
     "active_who": "You",
@@ -4323,6 +4595,8 @@ class Standee3D(Entity):
                                    color=color.white, billboard=True, enabled=False, unlit=True)
         self.mini_pin = Entity(parent=self, model="quad", position=(0, 3.12, -0.02), scale=(0.88, 0.88),
                                color=rcol, billboard=True, enabled=False, unlit=True)
+        if BOARD082:
+            _BD82.round_standee(self)
         self._apply_u(self.curr_u, walking=False)
         self.apply_mini_visuals()
 
@@ -4443,7 +4717,7 @@ class Standee3D(Entity):
         stage = 0 if p.tier <= 2 else (1 if p.tier == 3 else (2 if p.tier <= 5 else 3))
         if self.who in STANDEE_TEX:
             self.figure.texture = STANDEE_TEX[self.who][stage]
-        short = "You" if getattr(p, "human", False) else p.name.split()[0]
+        short = "You" if getattr(p, "human", False) and gp.PLAY.get("table") is None else p.name.split()[0]
         self.tag.text = f"{short} T{p.tier}"
 
         hand_c = [c.get("id") for c in p.hand if c.get("type") == "clutter"]
@@ -4534,6 +4808,10 @@ purveyor_mini_pin = Entity(parent=purveyor_tok, model="quad", position=(0, 2.87,
                            color=BRASS_HI, billboard=True, enabled=CAM["mini"], unlit=True)
 
 
+if BOARD082:
+    _BD82.round_quads(purveyor_mini_rim, purveyor_mini_pin, *[e for e in purveyor_tok.children if getattr(e, "rotation_x", 0) == 90])
+
+
 def sync_purveyor_mini():
     _far = bool(CAM.get("mini") or CAM.get("dist", 11.4) >= 30.0)
     purveyor_mini_stem.enabled = _far
@@ -4622,7 +4900,7 @@ def update_sightline_occlusion():
         t = ((lx - cx) * dx + (lz - cz) * dz) / seg_l2
         if 0.08 < t < 0.92:
             px, pz = cx + t * dx, cz + t * dz
-            if math.hypot(lx - px, lz - pz) < 2.65:
+            if math.hypot(lx - px, lz - pz) < (1.25 if BOARD082 else 2.65):      # 0.8.2: flat pictures hide less than houses did
                 lot_e.enabled = False
                 continue
         if not lot_e.enabled:
@@ -4631,7 +4909,7 @@ def update_sightline_occlusion():
 
 def apply_camera_transform():
     """GEM-15 #4f: Enforce hard tilt & world-Y floor (`y >= 1.35`) so the camera NEVER dips under or into the board!"""
-    CAM["dist"] = max(7.0, min(62.0, float(CAM["dist"])))
+    CAM["dist"] = max(7.0, min(68.0, float(CAM["dist"])))
     min_sin = max(math.sin(math.radians(24.0)), (1.35 - float(pivot.y)) / max(7.0, CAM["dist"]))
     min_tilt_deg = math.degrees(math.asin(min(0.95, max(0.35, min_sin))))
     CAM["tilt"] = max(min_tilt_deg, min(78.0, float(CAM["tilt"])))
@@ -4647,8 +4925,8 @@ def toggle_miniature(force=None):
     CAM["mini"] = (not CAM["mini"]) if force is None else bool(force)
     CAM["focus_tile_idx"] = None
     if CAM["mini"]:
-        CAM["goal_dist"], CAM["goal_tilt"], CAM["yaw_offset"] = 58.0, 60.0, 0.0
-        CAM["dist"], CAM["tilt"] = 58.0, 60.0
+        CAM["goal_dist"], CAM["goal_tilt"], CAM["yaw_offset"] = MINI_DIST, 60.0, 0.0
+        CAM["dist"], CAM["tilt"] = MINI_DIST, 60.0
         if "set_ticker_folded" in globals() and not was_mini:
             set_ticker_folded(True)
     else:
@@ -4702,7 +4980,7 @@ def focus_on_tile(sp_idx):
 
 def zoom_camera(factor):
     """GEM-15 #4f: Smooth interpolated zoom target (`goal_dist`, `goal_tilt`) clamped safely above the board."""
-    CAM["goal_dist"] = max(7.2, min(60.0, CAM.get("goal_dist", CAM["dist"]) * factor))
+    CAM["goal_dist"] = max(7.2, min(MINI_DIST, CAM.get("goal_dist", CAM["dist"]) * factor))
     t = max(0.0, min(1.0, (CAM["goal_dist"] - 11.4) / 44.6))
     CAM["goal_tilt"] = 36.0 + t * 24.0
     if CAM["goal_dist"] >= 44.0:
@@ -4724,7 +5002,7 @@ def update_camera_rig(dt):
     CAM["tilt"] = CAM["tilt"] + (CAM.get("goal_tilt", CAM["tilt"]) - CAM["tilt"]) * z_lerp
 
     if CAM["mini"] or CAM["dist"] >= 44.0:
-        goal_pos = Vec3(0.0, 0.25, -0.35)
+        goal_pos = Vec3(*MINI_POS)
         goal_yaw = CAM["yaw_offset"]
     elif CAM.get("focus_tile_idx") is not None:
         fsp = SPACE_BY_IDX[CAM["focus_tile_idx"]]
@@ -4735,7 +5013,7 @@ def update_camera_rig(dt):
         tx, tz = lazy8_tangent(st.curr_u)
         blend = max(0.0, min(1.0, (CAM["dist"] - 16.0) / 26.0))
         street_pos = Vec3(st.x + tx * 0.85, max(0.45, st.y + 0.55), st.z + tz * 0.85)
-        goal_pos = street_pos * (1.0 - blend) + Vec3(0.0, 0.25, -0.35) * blend
+        goal_pos = street_pos * (1.0 - blend) + Vec3(*MINI_POS) * blend
         goal_yaw = CAM["yaw_offset"]
 
     spd_mode = globals().get("TURN_SPEED_MODE", "1x")
@@ -4750,7 +5028,7 @@ def update_camera_rig(dt):
 
 
 if CAM["mini"]:
-    pivot.position = Vec3(0.0, 0.25, -0.35)
+    pivot.position = Vec3(*MINI_POS)
 apply_camera_transform()
 
 # ---------------------------------------------------------------------
@@ -4765,7 +5043,7 @@ MUTED_INK = color.rgb32(92, 74, 68)
 # 1. Framed Kawaii Top Stat Panel (`y` in `[+0.376 .. +0.498]`, Row 1 headline+buttons, Row 2 five 0-100 meter bars)
 top_bar = Entity(parent=camera.ui, model="quad", texture=UI_KIT_TEX.get("top_bar"),
                  color=color.white, scale=(UI_ASPECT - 0.02, 0.122), position=(0, 0.437), z=0.05)
-hud_title = Text("GRINDLINE · T1 · Cash $350 · Crosstown",
+hud_title = Text("GRINDLINE · Crosstown",      # r2: no made-up tier and cash before a game exists
                  parent=camera.ui, position=(UI_LEFT + 0.024, 0.479), scale=0.64, color=INK_DARK, z=-0.01)
 
 
@@ -4845,7 +5123,7 @@ hrs_ghost = Entity(parent=camera.ui, model="quad", color=color.rgba32(253, 224, 
                    position=(BAR_LEFT, 0.397), origin=(-0.5, 0), z=-0.001, enabled=False, unlit=True)
 hrs_divider = Entity(parent=camera.ui, model="quad", color=CREAM_HI, scale=(0.003, 0.017),
                      position=(BAR_LEFT + BAR_W * 0.833, 0.397), z=-0.003, unlit=True)
-hrs_txt = Text("Hours: 0/40h (+8h OT)", parent=camera.ui, position=(BAR_LEFT, 0.431), scale=0.61, color=INK_DARK, z=-0.02)
+hrs_txt = Text("Hours: set after your move", parent=camera.ui, position=(BAR_LEFT, 0.431), scale=0.61, color=INK_DARK, z=-0.02)
 
 # Row 1 Right-Aligned Utility Cluster (`y = 0.469`): Mute [U], Volume Slider, News, Speed, Rivals, Stats [Tab], Help [?], Home, Street/Mini [M]
 BTN_ROW1_Y = 0.469
@@ -5078,7 +5356,7 @@ TICKER_TOP_Y = 0.362
 TICKER_HD_H = 0.036
 TICKER_SCROLL_X = 0.0
 TICKER_PAUSED = False
-TICKER_STREAM_TEXT = "CTSE: Market Open  ◆  Click ticker to open The Crosstown Herald"
+TICKER_STREAM_TEXT = "CTSE: Market Open  ·  Click ticker to open The Crosstown Herald"
 TICKER_FOLDED = bool(CAM["mini"])
 TICKER_BODY_LINES = 8
 
@@ -5157,7 +5435,7 @@ ticker_hd.on_click = toggle_ticker_fold
 
 # 4. Framed Fading "What Just Happened" Action Toast (`GEM-15` #4e) + Mini-View Tile Hover Pill (`GEM-07` #3)
 toast_root = Entity(parent=camera.ui, enabled=False, z=-0.05)
-toast_bg   = Entity(parent=toast_root, model="quad", texture=UI_KIT_TEX.get("toast"),
+toast_bg   = Entity(parent=toast_root, model="quad", texture=UI_KIT_TEX.get("hint_pill") or UI_KIT_TEX.get("toast"),      # r2: dark ink needs the cream pill
                     scale=(0.66, 0.062), position=(0.12, 0.328, 0.02), color=color.white, unlit=True)
 toast_txt  = Text("", parent=toast_root, position=(0.12, 0.328, -0.01), origin=(0, 0), scale=0.70, color=INK_DARK)
 TOAST_STATE = {"until": 0.0, "fade_dur": 0.65, "queue": (gch.ToastQueueState(max_visible=2, fade_dur=0.65) if "gch" in globals() and hasattr(gch, "ToastQueueState") else None)}
@@ -5168,15 +5446,28 @@ def show_action_toast(msg, hold_sec=3.2):
         return
     spd = globals().get("TURN_SPEED_MODE", "1x")
     scale_t = 0.42 if spd == "Instant" else (0.62 if spd == "2x" else 1.0)
-    toast_txt.text = _no_bang(str(msg))[:78]
+    # 0.8.0 step 3, hand play: a long line was made so small that nobody could read it, and then cut. Two lines at one size now.
+    _tl = wrap_to_width_0716(" ".join(_no_bang(str(msg)).split()), 0.72, 0.86)
+    toast_txt.text = chr(10).join(_tl[:2]) if len(_tl) < 3 else chr(10).join(wrap_to_width_0716(" ".join(_no_bang(str(msg)).split()), 0.80, 0.76)[:2])
+    toast_txt.scale = 0.86 if len(_tl) < 3 else 0.76
+    _tw = text_width_0716(toast_txt.text, toast_txt.scale[0])
     TOAST_STATE["until"] = time.time() + max(0.8, hold_sec * scale_t)
     toast_bg.color = color.white
     toast_txt.color = INK_DARK
+    # r2, hand play: "Pick one of the choices to go on." lay unseen behind the window it was about
+    _over = bool(globals().get("modal_root") is not None and modal_root.enabled)
+    if _over:                                # 0.7.18, hand play: at the Instant speed this hint was gone in under a second
+        TOAST_STATE["until"] = time.time() + max(3.0, hold_sec)
+    if _over and len(_tl) == 1:              # 0.8.0 (Dexter): over a window in large print the hint is large too
+        toast_txt.scale, toast_bg.scale = 1.05, (0.86, 0.084, 1)
+    else:
+        toast_bg.scale = (max(0.40, _tw + 0.11), 0.062 if len(_tl) == 1 else 0.092, 1)
+    toast_root.z, toast_root.y = (-0.50, 0.048) if _over else (-0.05, 0.0)
     toast_root.enabled = True
 
 
 tile_inspect_root = Entity(parent=camera.ui, enabled=False, z=-0.05)
-tile_inspect_bg   = Entity(parent=tile_inspect_root, model="quad", texture=UI_KIT_TEX.get("toast"),
+tile_inspect_bg   = Entity(parent=tile_inspect_root, model="quad", texture=UI_KIT_TEX.get("hint_pill") or UI_KIT_TEX.get("toast"),
                            scale=(0.62, 0.058), position=(0.0, -0.268, 0.02), color=color.white, unlit=True)
 tile_inspect_txt  = Text("", parent=tile_inspect_root, position=(0.0, -0.268, -0.01), origin=(0, 0), scale=0.68, color=INK_DARK)
 HOVERED_TILE_IDX = None
@@ -5186,7 +5477,11 @@ MM_W, MM_H = 0.244, 0.142
 mm_root  = Entity(parent=camera.ui, position=(UI_RIGHT - MM_W * 0.5, -0.228), z=0.04)
 mm_frame = Entity(parent=mm_root, model="quad", texture=UI_KIT_TEX.get("minimap_frame"),
                   scale=(MM_W + 0.012, MM_H + 0.014), color=color.white, z=0.02, unlit=True)
-mm_title = Text("BOARD MAP", parent=camera.ui, position=(UI_RIGHT - MM_W + 0.014, -0.170), scale=0.68, color=CREAM_HI, z=-0.01)
+# 0.7.16: the title sits on its own dark strip (cream on the amber frame was contrast 2.5, dark ink 3.8)
+# 0.7.16 r2: the dark strip did not line up with the frame's own gold header, so the title is now dark ink on the header
+mm_title_bg = Entity(parent=camera.ui, model="quad", color=color.rgb32(36, 26, 24), unlit=True, visible=False,
+                     scale=(0.128, 0.026), position=(UI_RIGHT - MM_W + 0.014 + 0.058, -0.170 - 0.0125, -0.005))
+mm_title = Text("BOARD MAP", parent=camera.ui, position=(UI_RIGHT - MM_W + 0.014, -0.170), scale=0.62, color=INK_DARK, z=-0.01)
 
 for _mi in range(52):
     _mu = 2.0 * math.pi * _mi / 52.0
@@ -5213,7 +5508,9 @@ dock_bg = Entity(parent=camera.ui, model="quad", texture=UI_KIT_TEX.get("tray"),
                  color=color.white, scale=(TRAY_W, 0.056), position=(UI_LEFT + TRAY_W * 0.5, -0.466), z=0.05)
 dock_hint_bg = Entity(parent=camera.ui, model="quad", texture=UI_KIT_TEX.get("hint_pill"),
                       color=color.white, scale=(1.02, 0.036), position=(UI_LEFT + 0.525, -0.466), z=0.01, enabled=False, unlit=True)
-dock_hint = Text("Hover a card to read it  ·  Click to open  ·  Double-click to play  ·  End Week when done",
+DOCK_HINT_OPEN_0716 = "Hover a card to read it  ·  Click to open  ·  Double-click to play  ·  End Week when done"
+DOCK_HINT_SHUT_0716 = "Your cards are put away for now  ·  They come back when it is your turn to play"
+dock_hint = Text(DOCK_HINT_OPEN_0716,
                  parent=camera.ui, position=(UI_LEFT + 0.022, -0.456), scale=0.66, color=INK_DARK, z=-0.01)
 
 deck_back_pile = Entity(parent=camera.ui, model="quad", texture=CARD_BACK_TEX,
@@ -5247,35 +5544,35 @@ big_card_art  = Button(text="", parent=big_card_root, model="quad",
                        scale=(0.300, 0.420), position=(-0.235, 0.018, 0.01),
                        color=color.white, highlight_color=color.rgb32(255, 252, 236))
 big_info_bg   = Entity(parent=big_card_root, model="quad", texture=UI_KIT_TEX.get("panel_large"),
-                       scale=(0.60, 0.465), position=(0.245, 0.018, 0.02), color=color.white, unlit=True)
-big_title_txt = Text("", parent=big_card_root, position=(-0.016, 0.210, -0.01), scale=0.80, color=INK_DARK)
-big_tags_txt  = Text("", parent=big_card_root, position=(-0.016, 0.168, -0.01), scale=0.66, color=MUTED_INK)
-big_stats_txt = Text("", parent=big_card_root, position=(-0.016, 0.124, -0.01), scale=0.72, color=INK_DARK)
-big_rules_txt = Text("", parent=big_card_root, position=(-0.016, 0.074, -0.01), scale=0.68, color=INK_DARK)
-big_flavor_txt = Text("", parent=big_card_root, position=(-0.016, -0.038, -0.01), scale=0.64, color=MUTED_INK)
-big_warn_txt  = Text("", parent=big_card_root, position=(-0.016, -0.104, -0.01), scale=0.66, color=color.rgb32(190, 24, 93))
+                       scale=(0.66, 0.585), position=(0.275, 0.034, 0.02), color=color.white, unlit=True)
+big_title_txt = Text("", parent=big_card_root, position=(-0.018, 0.286, -0.01), scale=1.12, color=INK_DARK)
+big_tags_txt  = Text("", parent=big_card_root, position=(-0.018, 0.236, -0.01), scale=0.92, color=MUTED_INK)
+big_stats_txt = Text("", parent=big_card_root, position=(-0.018, 0.188, -0.01), scale=1.08, color=INK_DARK)
+big_rules_txt = Text("", parent=big_card_root, position=(-0.018, 0.104, -0.01), scale=1.02, color=INK_DARK)
+big_flavor_txt = Text("", parent=big_card_root, position=(-0.018, -0.050, -0.01), scale=0.92, color=MUTED_INK)
+big_warn_txt  = Text("", parent=big_card_root, position=(-0.018, -0.126, -0.01), scale=0.94, color=color.rgb32(190, 24, 93))
 big_play_btn  = Button(text="", parent=big_card_root, model="quad", texture=UI_KIT_TEX.get("play_normal"),
-                       scale=(0.295, 0.058), position=(0.135, -0.162, -0.01), color=color.white, highlight_color=CREAM_HI)
-big_play_txt  = Text("Play Card", parent=big_card_root, position=(0.135, -0.162, -0.02), origin=(0, 0), scale=0.66, color=INK_DARK)
+                       scale=(0.330, 0.070), position=(0.150, -0.198, -0.01), color=color.white, highlight_color=CREAM_HI)
+big_play_txt  = Text("Play Card", parent=big_card_root, position=(0.150, -0.198, -0.02), origin=(0, 0), scale=0.90, color=INK_DARK)
 big_close_btn = Button(text="", parent=big_card_root, model="quad", texture=UI_KIT_TEX.get("panel_small"),
-                       scale=(0.195, 0.056), position=(0.405, -0.162, -0.01), color=color.white, highlight_color=CREAM_HI)
-big_close_txt = Text("Put Back", parent=big_card_root, position=(0.405, -0.162, -0.02), origin=(0, 0), scale=0.66, color=INK_DARK)
+                       scale=(0.225, 0.068), position=(0.452, -0.198, -0.01), color=color.white, highlight_color=CREAM_HI)
+big_close_txt = Text("Put Back", parent=big_card_root, position=(0.452, -0.198, -0.02), origin=(0, 0), scale=0.84, color=INK_DARK)
 
 # 8. Unused-Hours End Week Confirmation Prompt (`GEM-15` #4c: "End with 12 hours unused?")
 endweek_confirm_root = Entity(parent=camera.ui, enabled=False, z=-0.12)
 Entity(parent=endweek_confirm_root, model="quad", color=color.rgba32(12, 16, 24, 175), scale=(2.4, 1.4), position=(0, 0, 0.04))
 Entity(parent=endweek_confirm_root, model="quad", texture=UI_KIT_TEX.get("panel_small"),
-       scale=(0.66, 0.25), position=(0, 0.02, 0.02), color=color.white, unlit=True)
+       scale=(0.78, 0.33), position=(0, 0.02, 0.02), color=color.white, unlit=True)      # 0.8.0 r2 (PC-Ops): larger words
 endweek_confirm_title = Text("End with 12 hours unused?", parent=endweek_confirm_root,
-                             position=(0, 0.088, -0.01), origin=(0, 0), scale=0.86, color=INK_DARK)
+                             position=(0, 0.122, -0.01), origin=(0, 0), scale=1.16, color=INK_DARK)
 endweek_confirm_sub   = Text("You still have playable cards that fit in your regular 40-hour week.",
-                             parent=endweek_confirm_root, position=(0, 0.036, -0.01), origin=(0, 0), scale=0.70, color=MUTED_INK)
+                             parent=endweek_confirm_root, position=(0, 0.044, -0.01), origin=(0, 0), scale=0.92, color=INK_DARK)
 endweek_yes_btn = Button(text="", parent=endweek_confirm_root, model="quad", texture=UI_KIT_TEX.get("end_normal"),
-                         scale=(0.26, 0.068), position=(-0.145, -0.046, -0.01), color=color.white, highlight_color=CREAM_HI)
-Text("End Week", parent=endweek_confirm_root, position=(-0.145, -0.046, -0.02), origin=(0, 0), scale=0.70, color=INK_DARK)
+                         scale=(0.30, 0.082), position=(-0.168, -0.070, -0.01), color=color.white, highlight_color=CREAM_HI)
+Text("End Week", parent=endweek_confirm_root, position=(-0.168, -0.070, -0.02), origin=(0, 0), scale=0.92, color=INK_DARK)
 endweek_no_btn  = Button(text="", parent=endweek_confirm_root, model="quad", texture=UI_KIT_TEX.get("panel_small"),
-                         scale=(0.26, 0.068), position=(0.155, -0.046, -0.01), color=color.white, highlight_color=CREAM_HI)
-Text("Keep Playing", parent=endweek_confirm_root, position=(0.155, -0.046, -0.02), origin=(0, 0), scale=0.70, color=INK_DARK)
+                         scale=(0.30, 0.082), position=(0.168, -0.070, -0.01), color=color.white, highlight_color=CREAM_HI)
+Text("Keep Playing", parent=endweek_confirm_root, position=(0.168, -0.070, -0.02), origin=(0, 0), scale=0.92, color=INK_DARK)
 
 
 def _sync_pile_badges_pos(expanded):
@@ -5315,22 +5612,36 @@ def set_dock_expanded(expanded):
         dock_hint_bg.x = UI_LEFT + 0.485
         dock_hint_bg.y = -0.278
         dock_hint.y = -0.269
+        if getattr(dock_hint, "_mode0716", "") not in ("open", "promo"):
+            dock_hint._mode0716 = "open"
+            dock_hint.text = DOCK_HINT_OPEN_0716
         mm_root.y = -0.224
-        mm_title.y = -0.164
+        mm_title.y = -0.1605
+        mm_title_bg.y = mm_title.y - 0.0125
     else:
         dock_bg.scale_y = 0.056
         dock_bg.y = -0.466
-        dock_hint_bg.enabled = False
+        # 0.7.16 r2 (hand play): with the hand put away the hint lay straight on the wooden shelf, hard to read, and
+        # still told you to hover cards that were not there. It keeps its pill and says what is going on.
+        dock_hint_bg.enabled = True
+        dock_hint_bg.x = UI_LEFT + 0.485
+        dock_hint_bg.y = -0.465
         dock_hint.y = -0.456
+        if getattr(dock_hint, "_mode0716", "") != "shut":
+            dock_hint._mode0716 = "shut"
+            dock_hint.text = DOCK_HINT_SHUT_0716
         mm_root.y = -0.365
-        mm_title.y = -0.305
+        mm_title.y = -0.3015
+        mm_title_bg.y = mm_title.y - 0.0125
     _sync_pile_badges_pos(expanded)
 
 
 set_dock_expanded(False)
 
 # 9. Framed Kawaii Choice Modal (`GEM-15` #3 & #4g — >=18.4px readable text at 1080p!)
-modal_root  = Entity(parent=camera.ui, enabled=False, z=-0.10)
+# 0.7.16 r2: windows sit 65 px lower so they no longer cover the top bar's meters (cash, hours) while they are open
+MODAL_Y_0716 = -0.060
+modal_root  = Entity(parent=camera.ui, enabled=False, z=-0.10, y=MODAL_Y_0716)
 Entity(parent=modal_root, model="quad", color=color.rgba32(10, 14, 22, 192), scale=(2.4, 1.4), position=(0, 0, 0.04))
 Entity(parent=modal_root, model="quad", texture=UI_KIT_TEX.get("panel_large"),
        scale=(1.14, 0.68), position=(0, 0.03, 0.02), color=color.white, unlit=True)
@@ -5396,10 +5707,9 @@ herald_fold_txt   = Text("Fold the Paper", parent=herald_paper_root,
 HERALD_ANIM = {"active": False, "start": 0.0, "dur": 0.26}
 
 # 11. Dedicated Framed "INCOMING!" Rival & Barnaby Quill Kawaii Cut-In Panel (`P1 GEM-23`)
-cutin_root = Entity(parent=camera.ui, enabled=False, z=-0.115)
+cutin_root = Entity(parent=camera.ui, enabled=False, z=-0.115, y=-0.030)      # r2: clear of the meters
 Entity(parent=cutin_root, model="quad", color=color.rgba32(10, 14, 22, 196), scale=(2.8, 1.6), position=(0, 0, 0.06))
-Entity(parent=cutin_root, model="quad", texture=UI_KIT_TEX.get("panel_large"),
-       scale=(1.26, 0.74), position=(0, 0.02, 0.03), color=color.white, unlit=True)
+# r2 (Dexter): a second gold frame stood behind this window's own frame, and its header line poked out at both sides
 cutin_sheet_ent = Entity(parent=cutin_root, model="quad", texture=make_cutin_sheet_tex("sabotage", False),
                          scale=(1.14, 0.64), position=(0, 0.02, 0.02), color=color.white, unlit=True)
 cutin_portrait_ent = Entity(parent=cutin_root, model="quad", texture=STANDEE_TEX.get("Tanner Vance", [None])[0],
@@ -5436,7 +5746,7 @@ finale_date_l_txt = Text("WEEK 24 · ACT FOUR", parent=finale_root,
 finale_dist_txt   = Text("SOUTHSIDE EDITION", parent=finale_root,
                          position=(0.0, 0.258, -0.02), origin=(0, 0), scale=0.68, color=CREAM_HI)
 finale_date_r_txt = Text("SEED #1 · PRICE: ONE SMILE OR $2", parent=finale_root,
-                         position=(0.604, 0.268, -0.02), origin=(0.5, 0), scale=0.64, color=INK_DARK)
+                         position=(0.604, 0.258, -0.02), origin=(0.5, 0), scale=0.64, color=INK_DARK)
 finale_kicker_txt = Text("CROSSTOWN SPECIAL EDITION", parent=finale_root,
                          position=(-0.606, 0.228, -0.02), scale=0.68, color=color.rgb32(180, 75, 22))
 finale_head_txt   = Text("", parent=finale_root, position=(-0.606, 0.200, -0.02), scale=0.92, color=INK_DARK)
@@ -5452,15 +5762,15 @@ finale_ctse_txt   = Text("CTSE CLOSING TAPE:", parent=finale_root, position=(-0.
 
 finale_new_btn    = Button(text="", parent=finale_root, model="quad", texture=UI_KIT_TEX.get("play_normal"),
                            scale=(0.34, 0.064), position=(-0.34, -0.292, -0.01), color=color.white, highlight_color=CREAM_HI)
-finale_new_txt    = Text("Play Again (New Seed)", parent=finale_root,
+finale_new_txt    = Text("Play Again", parent=finale_root,
                          position=(-0.34, -0.292, -0.02), origin=(0, 0), scale=0.68, color=INK_DARK)
 finale_same_btn   = Button(text="", parent=finale_root, model="quad", texture=UI_KIT_TEX.get("end_normal"),
                            scale=(0.34, 0.064), position=(0.02, -0.292, -0.01), color=color.white, highlight_color=CREAM_HI)
-finale_same_txt   = Text("Replay Same Seed", parent=finale_root,
+finale_same_txt   = Text("Same Town Again", parent=finale_root,
                          position=(0.02, -0.292, -0.02), origin=(0, 0), scale=0.68, color=INK_DARK)
 finale_quit_btn   = Button(text="", parent=finale_root, model="quad", texture=UI_KIT_TEX.get("panel_small"),
                            scale=(0.24, 0.062), position=(0.36, -0.292, -0.01), color=color.white, highlight_color=CREAM_HI)
-finale_quit_txt   = Text("Quit Table", parent=finale_root,
+finale_quit_txt   = Text("Quit to Desktop", parent=finale_root,
                          position=(0.36, -0.292, -0.02), origin=(0, 0), scale=0.68, color=INK_DARK)
 
 # 13. Start-of-Game Dice Mode Setup Panel (0.6.1 Interactive Setup)
@@ -5484,16 +5794,16 @@ setup_sys_btn = Button(text="", parent=setup_modal_root, model="quad", texture=U
 setup_sys_hd  = Text("The Game Rolls", parent=setup_modal_root,
                      position=(-0.255, 0.025, -0.02), origin=(0, 0), scale=0.74, color=INK_DARK)
 setup_sys_sub = Text("Animated d6 commute & d20 interview\nrolls handled on screen automatically.",
-                     parent=setup_modal_root, position=(-0.255, -0.036, -0.02), origin=(0, 0), scale=0.62, color=MUTED_INK)
+                     parent=setup_modal_root, position=(-0.255, -0.036, -0.02), origin=(0, 0), scale=0.62, color=INK_DARK)
 
 setup_own_btn = Button(text="", parent=setup_modal_root, model="quad", texture=UI_KIT_TEX.get("end_normal"),
                        scale=(0.48, 0.165), position=(0.255, -0.018, -0.01), color=color.white, highlight_color=CREAM_HI)
 setup_own_hd  = Text("I Roll My Own Dice", parent=setup_modal_root,
                      position=(0.255, 0.025, -0.02), origin=(0, 0), scale=0.74, color=INK_DARK)
 setup_own_sub = Text("Enter rolls from your own physical dice\nwith 1-6 commute and 1-20 interview keys.",
-                     parent=setup_modal_root, position=(0.255, -0.036, -0.02), origin=(0, 0), scale=0.62, color=MUTED_INK)
+                     parent=setup_modal_root, position=(0.255, -0.036, -0.02), origin=(0, 0), scale=0.62, color=INK_DARK)
 
-setup_sec3_txt = Text("Tip: You can press Tab for Stat Sheet or ? for Help at any time.",
+setup_sec3_txt = Text("Tip: You can press Tab for your Stats or ? for Help at any time.",
                       parent=setup_modal_root, position=(0, -0.185, -0.01), origin=(0, 0), scale=0.66, color=MUTED_INK)
 
 # 14. Animated Commute Die Display & Step-by-Step Board Square Highlight Rings
@@ -5519,10 +5829,11 @@ stat_sheet_root = Entity(parent=camera.ui, enabled=False, z=-0.118)
 Entity(parent=stat_sheet_root, model="quad", color=color.rgba32(10, 14, 22, 196), scale=(2.8, 1.6), position=(0, 0, 0.06))
 Entity(parent=stat_sheet_root, model="quad", texture=UI_KIT_TEX.get("panel_large"),
        scale=(1.32, 0.78), position=(0, 0.005, 0.03), color=color.white, unlit=True)
-Entity(parent=stat_sheet_root, model="quad", scale=(1.24, 0.060), position=(0, 0.348, 0.015),
+# 0.7.16 r2: the dark title bar lay on the frame's top edge and poked out of its notched corners (same as Week Closed).
+Entity(parent=stat_sheet_root, model="quad", scale=(1.21, 0.048), position=(0, 0.337, 0.015),
        color=color.rgb32(36, 26, 24), unlit=True)
-ss_title_txt = Text("STAT SHEET", parent=stat_sheet_root, position=(-0.596, 0.358, -0.01), scale=0.80, color=CREAM_HI)
-ss_hand_txt  = Text("0 cards in hand", parent=stat_sheet_root, position=(0.596, 0.358, -0.01), origin=(0.5, 0), scale=0.68, color=BRASS_HI)
+ss_title_txt = Text("STAT SHEET", parent=stat_sheet_root, position=(-0.590, 0.349, -0.01), scale=0.78, color=CREAM_HI)
+ss_hand_txt  = Text("0 cards in hand", parent=stat_sheet_root, position=(0.590, 0.338, -0.01), origin=(0.5, 0), scale=0.66, color=BRASS_HI)
 
 ss_seat_tabs = []
 for _sti, (_stwho, _stlbl) in enumerate([("You", "You"), ("Tanner Vance", "Tanner"), ("Sloane Mercer", "Sloane"), ("Devon Cho", "Devon")]):
@@ -5540,7 +5851,8 @@ Entity(parent=stat_sheet_root, model="quad", scale=(0.590, 0.255), position=(-0.
 ss_meter_rows = {}
 for _smi, (_smk, _sml, _, _, _smf, _) in enumerate(METER_SPECS):
     _sry = 0.168 - _smi * 0.054
-    _slbl = Text(f"{_sml}: 0", parent=stat_sheet_root, position=(-0.580, _sry + 0.014, -0.01), scale=0.64, color=INK_DARK)
+    # r2: the labels sat on their bars once the type grew; they stand 8 thousandths higher
+    _slbl = Text(f"{_sml}: 0", parent=stat_sheet_root, position=(-0.580, _sry + 0.023, -0.01), scale=0.64, color=INK_DARK)
     _sdelt = Text("", parent=stat_sheet_root, position=(-0.036, _sry + 0.014, -0.01), origin=(0.5, 0), scale=0.62, color=color.rgb32(15, 118, 110))
     _strk = Entity(parent=stat_sheet_root, model="quad", scale=(0.540, 0.015), position=(-0.310, _sry - 0.008, 0.006),
                    color=color.rgb32(34, 38, 48), unlit=True)
@@ -5605,9 +5917,11 @@ eow_modal_root = Entity(parent=camera.ui, enabled=False, z=-0.116)
 Entity(parent=eow_modal_root, model="quad", color=color.rgba32(10, 14, 22, 194), scale=(2.8, 1.6), position=(0, 0, 0.06))
 Entity(parent=eow_modal_root, model="quad", texture=UI_KIT_TEX.get("panel_large"),
        scale=(1.14, 0.68), position=(0, 0.01, 0.03), color=color.white, unlit=True)
-Entity(parent=eow_modal_root, model="quad", scale=(1.06, 0.060), position=(0, 0.300, 0.015),
+# 0.7.16 r2: the dark title bar sat on the frame's top edge and poked out of its notched corners; it is a little
+# narrower and lower so it lies inside the frame.
+Entity(parent=eow_modal_root, model="quad", scale=(1.045, 0.052), position=(0, 0.292, 0.015),
        color=color.rgb32(36, 26, 24), unlit=True)
-eow_title_txt = Text("WEEK 1 CLOSED", parent=eow_modal_root, position=(-0.505, 0.310, -0.01), scale=0.82, color=CREAM_HI)
+eow_title_txt = Text("WEEK 1 CLOSED", parent=eow_modal_root, position=(-0.505, 0.304, -0.01), scale=0.80, color=CREAM_HI)
 eow_sec1_hd   = Text("ROZ'S LINE", parent=eow_modal_root, position=(-0.505, 0.250, -0.01), scale=0.66, color=MUTED_INK)
 eow_roz_txt   = Text("", parent=eow_modal_root, position=(-0.505, 0.220, -0.01), scale=0.68, color=INK_DARK)
 eow_sec2_hd   = Text("THIS WEEK'S NUMBERS", parent=eow_modal_root, position=(-0.505, 0.118, -0.01), scale=0.66, color=MUTED_INK)
@@ -5617,7 +5931,7 @@ eow_nums_txt  = Text("", parent=eow_modal_root, position=(-0.490, 0.080, -0.01),
 eow_sec3_hd   = Text("NEXT", parent=eow_modal_root, position=(-0.505, -0.172, -0.01), scale=0.66, color=MUTED_INK)
 eow_stat_btn  = Button(text="", parent=eow_modal_root, model="quad", texture=UI_KIT_TEX.get("panel_small"),
                        scale=(0.28, 0.064), position=(-0.30, -0.248, -0.01), color=color.white, highlight_color=CREAM_HI)
-eow_stat_txt  = Text("Stat Sheet", parent=eow_modal_root, position=(-0.30, -0.248, -0.02), origin=(0, 0), scale=0.68, color=INK_DARK)
+eow_stat_txt  = Text("My Stats", parent=eow_modal_root, position=(-0.30, -0.248, -0.02), origin=(0, 0), scale=0.68, color=INK_DARK)
 eow_cont_btn  = Button(text="", parent=eow_modal_root, model="quad", texture=UI_KIT_TEX.get("play_normal"),
                        scale=(0.40, 0.066), position=(0.24, -0.248, -0.01), color=color.white, highlight_color=CREAM_HI)
 eow_cont_txt  = Text("Start Week 2", parent=eow_modal_root, position=(0.24, -0.248, -0.02), origin=(0, 0), scale=0.70, color=INK_DARK)
@@ -5780,12 +6094,13 @@ def relayout_hud():
     fit_ticker_panel()
     mm_root.x = UI_RIGHT - MM_W * 0.5
     mm_title.x = UI_RIGHT - MM_W + 0.014
+    mm_title_bg.x = mm_title.x + 0.058
     TRAY_W = (UI_RIGHT - UI_LEFT) - RIGHT_WING_W - 0.012
     dock_bg.scale_x = TRAY_W
     dock_bg.x = UI_LEFT + TRAY_W * 0.5
     dock_hint_bg.x = UI_LEFT + 0.525
     dock_hint.x = UI_LEFT + 0.022
-    _sync_pile_badges_pos(bool(LATEST_STATE.get("waiting_pick")))
+    _sync_pile_badges_pos(bool(LATEST_STATE.get("waiting_pick")) or dock_bg.scale_y > 0.1)     # 0.7.18: they lay on the eighth card between two plays
 
 
 def update_minimap():
@@ -5819,22 +6134,32 @@ def format_badge_audit(week, players):
     return f"WEEK {week} BADGE CHECK | " + " ; ".join(parts)
 
 
+import grindline_rules0717 as _R17M
+# 0.7.17: which rules this season is played with. A season saved in 0.7.16 is continued with the 0.7.16 rules.
+NEW_SEASON_RULES = ("0.7.16" if "--rules-0716" in ARG else _R17M.FIRST_0717 if "--rules-0717" in ARG else _R17M.R0718 if "--rules-0718" in ARG else _R17M.EDITION)
+RULES_EDITION = NEW_SEASON_RULES          # a season saved in the first 0.7.17 keeps that one's numbers
+
+
 def _save_options():
     return {"seed": int(SEED), "path": PATH_CHOICE, "difficulty": DIFF_CHOICE, "dice": DICE_CHOICE,
             "players": int(globals().get("PLAYERS_COUNT", 0) or 0), "multiplayer": bool(globals().get("MULTIPLAYER_LAUNCH")),
             "mode": MODE_CHOICE, "expansions": list(EXPANSIONS_CHOICE or []), "skip_setup": bool(SKIP_SETUP), "no_news": bool(NO_NEWS), "no_squares": bool(NO_SQUARES),
-            "legacy_053": bool(LEGACY_053), "legacy_061": bool(LEGACY_061)}
+            "legacy_053": bool(LEGACY_053), "legacy_061": bool(LEGACY_061), "rules": RULES_EDITION}
 
 
 def _begin_continue(doc):
     """Title screen Continue: restore the saved options, then replay the saved answers from the first screen."""
     global SEED, PATH_CHOICE, DIFF_CHOICE, DICE_CHOICE, PLAYERS_COUNT, MULTIPLAYER_LAUNCH, MODE_CHOICE, EXPANSIONS_CHOICE
     global NO_NEWS, NO_SQUARES, LEGACY_053, LEGACY_061
-    if not SAVE074.compatible(doc, GAME_VERSION):
+    global RULES_EDITION
+    if not _R17M.can_continue(doc, GAME_VERSION):
         LATEST_STATE["save_notice"] = (f"That save was made with GRINDLINE {doc.get('game_version', '?')} and can't be "
                                        f"continued in {GAME_VERSION}. Starting a new game.")
         return False
     o = doc.get("options") or {}
+    RULES_EDITION = _R17M.edition_of_save(doc)
+    # r2: a season saved before r2 keeps its old event price rule, so its replay lands on the saved numbers
+    gp.PLAY["boost_per_seat"] = bool(o.get("boost_per_seat", True))
     SEED = int(o.get("seed", SEED))
     PATH_CHOICE = o.get("path") or PATH_CHOICE
     DIFF_CHOICE = o.get("difficulty") or DIFF_CHOICE
@@ -5849,6 +6174,7 @@ def _begin_continue(doc):
     LEGACY_053 = bool(o.get("legacy_053")); LEGACY_061 = bool(o.get("legacy_061"))
     SAVE_REC.start_replay(doc.get("answers") or [])
     LATEST_STATE["restore_fp"] = doc.get("fingerprint")
+    LATEST_STATE["restore_holiday"] = o.get("holiday_event")
     LATEST_STATE["restore_label"] = doc.get("label") or ""
     LATEST_STATE["restoring"] = True
     return True
@@ -5872,6 +6198,10 @@ def _save_label():
         wl, ml = f"Week {wk}", ""
     nm = LATEST_STATE.get("player_display_name") or "You"
     cash = f" · ${int(me_p.cash):,}" if me_p is not None else ""
+    _t81 = gp.PLAY.get("table") if hasattr(gp, "PLAY") else None
+    if _t81 is not None:                                   # everybody's names, and nobody's money
+        ns = [q.name.split()[0] for q in _t81.seats]
+        nm, cash = ", ".join(ns[:-1]) + " and " + ns[-1], ""
     return f"{nm} · {ml} · {wl}{cash}"
 
 
@@ -5884,6 +6214,7 @@ def save_game(slot="slot1", quiet=False):
     if not SAVE_REC.answers or not (gp.PLAY.get("me") is not None):
         return False, "Nothing to save yet: start the season first."
     try:
+        SAVE_REC.options["boost_per_seat"] = bool(gp.PLAY.get("boost_per_seat"))
         SAVE074.write(SAVE074.slot_path(slot), SAVE_REC, _save_label(), LATEST_STATE.get("week"),
                       SAVE_REC.fp_last or _season_fp(), GAME_VERSION)
         LATEST_STATE["last_save"] = (slot, time.time())
@@ -5903,6 +6234,8 @@ def _on_live_put(kind):
 
 
 def _on_replay_done():
+    if gp.PLAY.get("table") is not None and globals().get("_UI081") is not None:
+        _UI081.coming_back()                     # opened in the middle of somebody's turn: their page comes first
     LATEST_STATE["restoring"] = False
     LATEST_STATE["restore_check_pending"] = True
     LATEST_STATE["restore_done"] = True
@@ -5912,6 +6245,66 @@ if SAVE_REC is not None:
     SAVE_REC.fp_fn = _season_fp
     SAVE_REC.on_live_put = _on_live_put
     SAVE_REC.on_replay_done = _on_replay_done
+
+
+SAME_PEOPLE_081 = {}
+
+
+def _people_081(ask_menu, data, n, first_flow, wf, deck_json, mode):
+    """0.8.1: two to four people at one computer. Everybody makes a character; the first one also says how hard it is. Back on a first page goes back a person.
+    Returns {"rivals": bool, "people": [{"name", "path", "person", "character", "token", "got", "flow"}]}."""
+    import grindline_table081 as _t81
+    import grindline_welcome080 as _w8
+    fam = "family_table" in (EXPANSIONS_CHOICE or [])
+    rivals = True
+    if n < 4:
+        k = 4 - n
+        rivals = str(ask_menu({"id": "table_rivals", "title": "Who takes the empty chairs?", "input_mode": "buttons",
+                               "subtitle": f"{n} of you are playing. " + ("A rival can take the last chair." if k == 1 else f"Rivals can take the other {k} chairs."),
+                               "options": [{"key": "y", "label": "Rivals play too", "button_label": "Rivals play too: " + ("Tanner" if k == 1 else "Tanner and Sloane"),
+                                            "cost": "", "effect": "", "disabled": False, "disabled_reason": None},
+                                           {"key": "n", "label": "Only the people here", "button_label": "Only the people here", "cost": "", "effect": "", "disabled": False,
+                                            "disabled_reason": None}, {"key": "back", "label": "Back", "button_label": "Back", "cost": "", "effect": "", "disabled": False,
+                                                                       "disabled_reason": None}]}) or "y")
+        if rivals == "back":
+            return None
+        rivals = rivals != "n"
+    flows, pages, out = [first_flow], [], []
+    again = SAME_PEOPLE_081.pop("go", None) and list(SAME_PEOPLE_081.get("p") or [])     # "Same People Again" on the last page
+    again = again if again and len(again) == n else None
+    i = 0
+    while i < n:
+        if i == len(flows):
+            f = wf.WelcomeFlow(data, deck_json, seed=_t81.seed_for(SEED, i), default_path=PATH_CHOICE, default_diff=first_flow.difficulty)
+            f.mode_id, f.expansions = first_flow.mode_id, list(first_flow.expansions or [])
+            flows.append(f)
+        if i:
+            ask_menu({"id": "pass_new", "title": "Pass the mouse", "people": {"i": i, "of": n, "rivals": rivals and n < 4, "names": [q["name"].split()[0] for q in out]}, "options": []})
+        taken = {q["character"] for q in out}
+        if i == len(pages):
+            pages.append(_w8.Welcome(flows[i], data, _t81.seed_for(SEED, i), people=n, family=fam, dice="game", difficulty=DIFF_CHOICE if i == 0 else first_flow.difficulty,
+                                     table=mode.get("short") or mode.get("label") or "", skills_on="--no-skills" not in ARG, nth=i, taken=taken))
+            if again:
+                pages[i].recall(again[i])
+        pages[i].taken = taken
+        if pages[i].p["character"] in taken:
+            pages[i].p["character"] = next(c["id"] for c in flows[i].wiz.characters() if c["id"] not in taken)
+        ans = str(ask_menu({"id": "welcome080", "title": "Welcome to Crosstown", "page": pages[i], "options": []}) or "")
+        if not ans:
+            if not i:
+                return _people_081(ask_menu, data, n, first_flow, wf, deck_json, mode) if n < 4 else None
+            i -= 1
+            out.pop()
+            continue
+        got = _w8.Welcome.take(flows[i], ans)
+        st = flows[i].wiz.state
+        if i == 0:
+            first_flow.difficulty = st["difficulty"] = "story" if fam else first_flow.difficulty
+        out.append({"name": st.get("player_name") or f"Player {i + 1}", "path": st["path"], "person": {k: got[k] for k in ("skills_on", "skills", "feats", "dream")},
+                    "character": st.get("character_id"), "token": st.get("token_id"), "got": got, "flow": flows[i]})
+        i += 1
+    SAME_PEOPLE_081.update(n=n, p=[dict(q.p) for q in pages[:n]])
+    return {"rivals": rivals, "people": out}
 
 
 class _ContinueGame(Exception):
@@ -5924,14 +6317,18 @@ def engine_worker():
     if SAVE_REC is not None:
         if not SAVE_REC.replaying:
             SAVE_REC.reset()
+            gp.PLAY["boost_per_seat"] = False
+            globals()["RULES_EDITION"] = NEW_SEASON_RULES     # a new season after an old save
         SAVE_REC.options = _save_options()
     data = gp.load_data(DATA_PATH)
     layers = gp.parse_layers("all")
     is_bot = BOT_WEEKS is not None
     dice_choice = DICE_CHOICE or "system"
     human_count = int(globals().get("PLAYERS_COUNT", 0) or 0)
-    CC_FLOW = None
+    CC_FLOW = TABLE81 = None
     LATEST_STATE["cc_flow"] = None
+    gp.PLAY["person"] = {"skills_on": "--no-skills" not in ARG}
+    _new80 = _R17M.at_least(RULES_EDITION, "0.8.0") and not (LEGACY_053 or LEGACY_061)     # 0.8.0: nine pages in place of the old questions
     if (not is_bot) and (not SKIP_SETUP):
         import grindline_hotseat as _hs
         # 0.7.2 (GEM-145/156): Title screen -> friendly welcome + difficulty -> players -> dice -> character creation.
@@ -5952,11 +6349,13 @@ def engine_worker():
                 _sp, _sdoc = SAVE074.newest()
                 if _sdoc:
                     _save_info = {"path": _sp, "doc": _sdoc, "label": _sdoc.get("label") or f"Week {_sdoc.get('week', '?')}",
-                                  "ok": SAVE074.compatible(_sdoc, GAME_VERSION)}
-            _title_ans = CC_FLOW.run_title(_ask_menu, save_info=_save_info)
+                                  "ok": _R17M.can_continue(_sdoc, GAME_VERSION), "from": _R17M.edition_of_save(_sdoc)}
+            _title_ans = "new" if SAME_PEOPLE_081.get("go") else CC_FLOW.run_title(_ask_menu, save_info=_save_info)
             if _title_ans == "quit":
                 REQ_Q.put(("quit_game",))
                 return
+            if _title_ans == "new" and _save_info and not _save_info["ok"]:
+                SAVE074.keep_old(_save_info["from"])          # a new season writes to the same file: the old one gets a name of its own first
             if _title_ans == "continue" and _save_info:
                 if _begin_continue(_save_info["doc"]):
                     raise _ContinueGame()
@@ -5964,37 +6363,42 @@ def engine_worker():
             try:
                 import grindline_modes as _gmodes
                 import grindline_expansions as _gx
-                _step = "season"
-                while True:
-                    if _step == "season":
-                        _mans = str(_ask_menu(_gmodes.menu(MODE_CHOICE)) or "").strip()
-                        if _mans and _gmodes.get(_mans):
-                            globals()["MODE_CHOICE"] = _mans
-                            CC_FLOW.mode_id = _mans
-                            _step = "expansions" if _gx.available() else "done"
+                def _season_pages(_step):                # 0.8.1: a function, because Back on the players page comes here again
+                    while True:
+                        if _step == "season":
+                            _mans = str(_ask_menu(_gmodes.menu(MODE_CHOICE)) or "").strip()
+                            if _mans and _gmodes.get(_mans):
+                                globals()["MODE_CHOICE"] = _mans
+                                CC_FLOW.mode_id = _mans
+                                _step = "expansions" if _gx.available() else "done"
+                                continue
+                            _t2 = CC_FLOW.run_title(_ask_menu, save_info=_save_info)
+                            if _t2 == "quit":
+                                REQ_Q.put(("quit_game",))
+                                return "quit"
+                            if _t2 == "continue" and _save_info and _begin_continue(_save_info["doc"]):
+                                raise _ContinueGame()
                             continue
-                        _t2 = CC_FLOW.run_title(_ask_menu, save_info=_save_info)
-                        if _t2 == "quit":
-                            REQ_Q.put(("quit_game",))
-                            return
-                        if _t2 == "continue" and _save_info and _begin_continue(_save_info["doc"]):
-                            raise _ContinueGame()
-                        continue
-                    if _step == "expansions":
-                        _m = _gmodes.get(MODE_CHOICE) or {}
-                        _xs = _gx.choose(_ask_menu, EXPANSIONS_CHOICE,
-                                         f"{_m.get('label', '')} ({_m.get('short', '')})".strip())
-                        if _xs is None:
-                            _step = "season"
-                            continue
-                        globals()["EXPANSIONS_CHOICE"] = _xs
-                        CC_FLOW.expansions = list(_xs)
-                    break
+                        if _step == "expansions":
+                            _m = _gmodes.get(MODE_CHOICE) or {}
+                            _xs = _gx.choose(_ask_menu, EXPANSIONS_CHOICE,
+                                             f"{_m.get('label', '')} ({_m.get('short', '')})".strip())
+                            if _xs is None:
+                                _step = "season"
+                                continue
+                            globals()["EXPANSIONS_CHOICE"] = _xs
+                            CC_FLOW.expansions = list(_xs)
+                        break
+                    return "ok"
+                if _season_pages("season") == "quit":
+                    return
             except _ContinueGame:
                 raise
             except Exception as _md_exc:
                 print(f"[grindline3d] new-game setup menu: {_md_exc}")
-            if "family_table" in (EXPANSIONS_CHOICE or []):
+            if _new80:
+                pass                                    # 0.8.0: how hard is the first of the nine pages
+            elif "family_table" in (EXPANSIONS_CHOICE or []):
                 # 0.7.6 Family Table plays at Story pace (Clock GEM-185): no difficulty question
                 CC_FLOW.difficulty = "story"
                 CC_FLOW.wiz.state["difficulty"] = "story"
@@ -6006,41 +6410,101 @@ def engine_worker():
         except Exception as _cc_exc:
             print(f"[grindline3d] Welcome flow unavailable, using classic setup: {_cc_exc}")
             CC_FLOW = None
-        if human_count <= 0:
+        if human_count <= 0 and SAME_PEOPLE_081.get("go"):
+            human_count = int(SAME_PEOPLE_081.get("n") or 1)
+
+        def _ask_players():
+            """How many people. 0 is Back: the expansions page again."""
             REQ_Q.put(("setup_players", {
                 "title": _hs.WELCOME_PLAYERS_PROMPT,
                 "default_multiplayer": bool(globals().get("MULTIPLAYER_LAUNCH", False)),
                 "difficulty": DIFF_CHOICE,
                 "seed": SEED,
+                "back": _new80 and CC_FLOW is not None,
             }))
             ans_p = str(ANS_Q.get() or "1").strip()
-            human_count = int(ans_p) if ans_p in ("1", "2", "3", "4") else (2 if globals().get("MULTIPLAYER_LAUNCH", False) else 1)
+            return 0 if ans_p == "back" else int(ans_p) if ans_p in ("1", "2", "3", "4") else (2 if globals().get("MULTIPLAYER_LAUNCH", False) else 1)
+        try:
+            while human_count <= 0:
+                human_count = _ask_players()
+                if human_count <= 0 and _season_pages("expansions") == "quit":
+                    return
+        except _ContinueGame:
+            return engine_worker()
+        if not _new80:
+            human_count = 1
         LATEST_STATE["human_count"] = human_count
-        REQ_Q.put(("setup_dice", {
-            "path": PATH_CHOICE,
-            # 0.7.5: character creation picks the path after this screen, so name no path here yet
-            "path_name": ("" if CC_FLOW is not None else
-                          (data.get("paths", {}).get(PATH_CHOICE, {}) or {}).get("name", PATH_CHOICE.title())),
-            "path_pending": CC_FLOW is not None,
-            "difficulty": DIFF_CHOICE,
-            "seed": SEED,
-            "human_count": human_count,
-            "dice_options": _hs.build_dice_options(human_count),
-            "dice_lock_reason": _hs.DICE_LOCK_REASON if human_count >= 2 else None,
-        }))
-        ans_dice = str(ANS_Q.get() or "system").strip().lower()
-        dice_choice = "system" if human_count >= 2 else ("own" if ans_dice == "own" else "system")
-        if CC_FLOW is not None:
+        TABLE81 = None
+        _page8 = _ans8 = None
+        if _new80 and CC_FLOW is not None:         # 0.8.1: everybody makes their own character. Back on the first page goes back to how many you are
+            import grindline_welcome080 as _w8
             try:
-                CC_FLOW.run_character(_ask_menu)
-                PATH_CHOICE = CC_FLOW.wiz.state.get("path", PATH_CHOICE)
-                LATEST_STATE["player_display_name"] = CC_FLOW.wiz.state.get("player_name") or "You"
-                LATEST_STATE["cc_token"] = CC_FLOW.wiz.state.get("token_id")
-                LATEST_STATE["cc_character"] = CC_FLOW.wiz.state.get("character_id")   # 0.7.10 standee pick
-                LATEST_STATE["cc_flow"] = CC_FLOW
-            except Exception as _cc_exc2:
-                print(f"[grindline3d] Character creation skipped: {_cc_exc2}")
-                CC_FLOW = None
+                while True:
+                    _m8 = _gmodes.get(MODE_CHOICE) or {}
+                    if human_count >= 2:
+                        TABLE81 = _people_081(_ask_menu, data, human_count, CC_FLOW, _wf, _deck_json, _m8)
+                        if TABLE81 is not None:
+                            break
+                    elif human_count == 1:
+                        if _page8 is None:
+                            _page8 = _w8.Welcome(CC_FLOW, data, SEED, people=1, family="family_table" in (EXPANSIONS_CHOICE or []), dice="own" if DICE_CHOICE == "own" else "game",
+                                                 difficulty=DIFF_CHOICE, table=_m8.get("short") or _m8.get("label") or "", skills_on="--no-skills" not in ARG)
+                        else:
+                            _page8.table = _m8.get("short") or _m8.get("label") or ""
+                            _page8.set_family("family_table" in (EXPANSIONS_CHOICE or []))
+                        _ans8 = str(_ask_menu({"id": "welcome080", "title": "Welcome to Crosstown", "page": _page8, "options": []}) or "")
+                        if _ans8:
+                            break
+                    human_count = _ask_players()
+                    if human_count <= 0 and _season_pages("expansions") == "quit":
+                        return
+            except _ContinueGame:
+                return engine_worker()
+            LATEST_STATE["human_count"] = human_count
+        if TABLE81 is not None:
+            _got8 = TABLE81["people"][0]["got"]
+            DIFF_CHOICE = CC_FLOW.difficulty
+            dice_choice = "system"
+            gp.PLAY["person"] = TABLE81["people"][0]["person"]
+            PATH_CHOICE = CC_FLOW.wiz.state.get("path", PATH_CHOICE)
+            LATEST_STATE["cc_flow"] = CC_FLOW
+        elif _new80 and CC_FLOW is not None:
+            _got8 = _w8.Welcome.take(CC_FLOW, _ans8)
+            DIFF_CHOICE = "story" if "family_table" in (EXPANSIONS_CHOICE or []) else CC_FLOW.difficulty
+            CC_FLOW.difficulty = CC_FLOW.wiz.state["difficulty"] = DIFF_CHOICE
+            dice_choice = "system" if human_count >= 2 else _got8["dice"]
+            gp.PLAY["person"] = {k: _got8[k] for k in ("skills_on", "skills", "feats", "dream")}
+            PATH_CHOICE = CC_FLOW.wiz.state.get("path", PATH_CHOICE)
+            LATEST_STATE["player_display_name"] = CC_FLOW.wiz.state.get("player_name") or "You"
+            LATEST_STATE["cc_token"] = CC_FLOW.wiz.state.get("token_id")
+            LATEST_STATE["cc_character"] = CC_FLOW.wiz.state.get("character_id")
+            LATEST_STATE["cc_flow"] = CC_FLOW
+        else:
+            REQ_Q.put(("setup_dice", {
+                "path": PATH_CHOICE,
+                # 0.7.5: character creation picks the path after this screen, so name no path here yet
+                "path_name": ("" if CC_FLOW is not None else
+                              (data.get("paths", {}).get(PATH_CHOICE, {}) or {}).get("name", PATH_CHOICE.title())),
+                "path_pending": CC_FLOW is not None,
+                "difficulty": DIFF_CHOICE,
+                "seed": SEED,
+                "human_count": human_count,
+                "dice_options": _hs.build_dice_options(human_count),
+                "dice_lock_reason": _hs.DICE_LOCK_REASON if human_count >= 2 else None,
+            }))
+            ans_dice = str(ANS_Q.get() or "system").strip().lower()
+            dice_choice = "system" if human_count >= 2 else ("own" if ans_dice == "own" else "system")
+            if CC_FLOW is not None:
+                try:
+                    CC_FLOW.run_character(_ask_menu)
+                    PATH_CHOICE = CC_FLOW.wiz.state.get("path", PATH_CHOICE)
+                    LATEST_STATE["player_display_name"] = CC_FLOW.wiz.state.get("player_name") or "You"
+                    LATEST_STATE["cc_token"] = CC_FLOW.wiz.state.get("token_id")
+                    LATEST_STATE["cc_character"] = CC_FLOW.wiz.state.get("character_id")   # 0.7.10 standee pick
+                    LATEST_STATE["cc_flow"] = CC_FLOW
+                except Exception as _cc_exc2:
+                    print(f"[grindline3d] Character creation skipped: {_cc_exc2}")
+                    CC_FLOW = None
     LATEST_STATE["dice_mode"] = dice_choice
 
     gp.PLAY.update({
@@ -6049,10 +6513,11 @@ def engine_worker():
         "path": PATH_CHOICE,
         "dice": dice_choice,
         "split_commute": (not is_bot),
-        "start_bonus": {"story": 400, "thick": 0, "master": -200}.get(DIFF_CHOICE, 0),   # 0.7.7 (Clock GEM-182)
-        "me": None, "log": [], "events": [], "snap": {}, "win": None,
+        "start_bonus": {"story": 400, "thick": 0, "master": -100}.get(DIFF_CHOICE, 0),   # 0.7.13 (Clock v2)
+        "me": None, "log": [], "events": [], "snap": {}, "win": None, "table": None,
     })
     gp.PLAY["gear_names"] = {g["id"]: g["name"] for g in data["gear"]}
+    gp.BRINK_ON = not (LEGACY_053 or LEGACY_061)     # as grindline_play.main() does
 
     here_live = os.path.dirname(os.path.abspath(gp.__file__))
     # 0.7.5 (Clock GEM-191): #5 and #7 resolve first, then the shortcut is a choice; legacy rules keep the old order
@@ -6089,13 +6554,18 @@ def engine_worker():
         if not is_me:
             if LATEST_STATE.get("human_turn_active") and LATEST_STATE.get("rivals_held"):
                 if ev_type in ("move", "shortcut") and ev_dict.get("to_sq") is not None:
-                    LATEST_STATE["rival_hold_pos"][seat_name] = int(ev_dict["to_sq"]) % BOARD_N
+                    pass  # 0.7.15_r2: keep start-of-week hold_pos until forward rival replay
             return
         LATEST_STATE["human_turn_active"] = True
         if ev_type == "roll":
             REQ_Q.put(("commute_rolled", dict(ev_dict)))
             ANS_Q.get()
         elif ev_type in ("move", "shortcut"):
+            if ev_dict.get("kind") == "detour" and ev_dict.get("event_id"):
+                # hand play, week 16: Mom Needs Help Moving, the Off-Site Retreat and Wrong Train took hours and moved the
+                # piece, but are recorded as a move, so the window written for them never opened
+                REQ_Q.put(("city_event", dict(ev_dict, unsaved16=True), int(LATEST_STATE.get("week", 1) or 1)))
+                ANS_Q.get()
             REQ_Q.put(("walk_seq", "You", dict(ev_dict)))
             ANS_Q.get()
         elif ev_type == "event" and ev_dict.get("event_id"):
@@ -6196,7 +6666,7 @@ def engine_worker():
             gp.apply_deck_tuning(data, DIFF_CHOICE)
         except TypeError:
             gp.apply_deck_tuning(data)
-    if CC_FLOW is not None and gp.DECK is not None:
+    if CC_FLOW is not None and gp.DECK is not None and TABLE81 is None:
         import grindline_welcome072 as _wf2
         _orig_deck_setup = gp.DECK.setup
 
@@ -6220,6 +6690,11 @@ def engine_worker():
         gp.HEART.V = _vhd
     if gp.DECK is not None:
         gp.DECK.V = _vhd
+    if TABLE81 is not None:
+        import grindline_table081 as _t81
+        gp.PLAY["rival_docs"] = data["rivals"]
+        gp.PLAY["table"] = _t81.Table(gp, _t81.belongings(gp, TABLE81["people"], SEED, DIFF_CHOICE, gui_say, gui_ask, is_bot, here_live, _vhd, [q["flow"] for q in TABLE81["people"]]),
+                                      rivals=TABLE81["rivals"], state=LATEST_STATE)
 
     # 0.6.0 (Anvil + Lift GEM-18): GEM-20 rules and The Crosstown Herald, the exact shared rules module!
     if hasattr(gp, "apply_060_rules"):
@@ -6267,6 +6742,10 @@ def engine_worker():
     try:
         if not (NO_TRAVELLERS or LEGACY_053 or LEGACY_061):
             import grindline_travellers as _gtv
+            _hol = LATEST_STATE.pop("restore_holiday", None)
+            _gtv.SEASON_HOLIDAY = bool(_gtv.holiday_event_enabled(here_live) if _hol is None else _hol)
+            if SAVE_REC is not None:
+                SAVE_REC.options["holiday_event"] = _gtv.SEASON_HOLIDAY   # Santa is part of the season, so the save keeps it
             _tv_doc = _gtv.load(here_live)
             if _tv_doc:
                 gp.TRAVELLERS = _gtv.Travellers(_tv_doc, SEED, say=gui_say, ask=gui_ask, auto=is_bot,
@@ -6301,7 +6780,8 @@ def engine_worker():
         _xids = list(EXPANSIONS_CHOICE if EXPANSIONS_CHOICE is not None else ([] if SKIP_SETUP else _gx2.defaults()))
         if _xids and not (LEGACY_053 or LEGACY_061):
             gp.EXPANSIONS = _gx2.start(_xids, here=here_live, seed=SEED, desk=gp.DESK, squares=gp.SQUARES,
-                                       say=gui_say, ask=gui_ask, auto=is_bot)
+                                       say=gui_say, ask=gui_ask, auto=is_bot,
+                                       season_mode=(data.get("meta") or {}).get("mode_id"))
             LATEST_STATE["expansions"] = list(gp.EXPANSIONS.keys())
             if SAVE_REC is not None:
                 SAVE_REC.options["expansions"] = list(_xids)
@@ -6322,6 +6802,9 @@ def engine_worker():
         LATEST_STATE["family_table"] = _fam076
     except Exception as _g076_exc:
         print(f"[grindline3d] 0.7.6 rules not started: {_g076_exc}")
+    # 0.7.17: 8 stocks, 4 funds, the 401k, Weekend Projects and the other new rules; None for an older season
+    _R17M.install(gp, data, SEED, DIFF_CHOICE, family=LATEST_STATE["family_table"], auto=is_bot, say=gui_say, ask=gui_ask,
+                  here=here_live, on=(_R17M.has_new_rules(RULES_EDITION) and not (LEGACY_053 or LEGACY_061)), edition=RULES_EDITION)
 
     def _capture_herald_snapshot():
         _nw = getattr(gp, "NEWS", None)
@@ -6395,6 +6878,33 @@ def engine_worker():
     def hooked_ticker_open(week, d_obj):
         SAY_BUFFER.clear()
         LATEST_STATE["week"] = week
+        T81 = gp.PLAY.get("table")
+        if T81 is not None:
+            T81.on_turn = lambda s, w, d: _my_monday(w)
+        else:
+            _my_gear(week)
+        LATEST_STATE["players"] = list(SEASON_PLAYERS)
+        LATEST_STATE["week_rival_aims"] = {}
+        LATEST_STATE["human_turn_active"] = False
+        LATEST_STATE["rival_hold_pos"] = {
+            q.name: int(q.pos) for q in SEASON_PLAYERS if not getattr(q, "person", False)
+        }
+        LATEST_STATE["rivals_held"] = (not is_bot)
+        RIVAL_WEEK_START.clear()
+        for q in SEASON_PLAYERS:
+            if not getattr(q, "human", False):
+                RIVAL_WEEK_START[q.name] = _snap_rival_state(q)
+        if T81 is None:
+            _my_paper(week)
+
+    def _my_monday(week):
+        """0.8.1: Monday as one person at the table sees it, when the mouse comes round."""
+        SAY_BUFFER.clear()
+        LATEST_STATE["cc_rebate_note"] = None
+        _my_gear(week)
+        _my_paper(week)
+
+    def _my_gear(week):
         _me_cc = gp.PLAY.get("me")
         if _me_cc is not None and getattr(_me_cc, "cc_state", None):
             import grindline_welcome072 as _wf3
@@ -6409,19 +6919,10 @@ def engine_worker():
                 # 0.7.8: the earbuds' Sunday +1 Joy moved into the engine's Sunday (grindline_play), so the text game gets it too
             except Exception as _gg_exc:
                 print(f"[grindline3d] starter gear hooks: {_gg_exc}")
-        LATEST_STATE["players"] = list(SEASON_PLAYERS)
-        LATEST_STATE["week_rival_aims"] = {}
-        LATEST_STATE["human_turn_active"] = False
-        LATEST_STATE["rival_hold_pos"] = {
-            q.name: int(q.pos) for q in SEASON_PLAYERS if not getattr(q, "human", False)
-        }
-        LATEST_STATE["rivals_held"] = (not is_bot)
+
+    def _my_paper(week):
         me_p = gp.PLAY.get("me")
         LATEST_STATE["week_open_cash"] = float(getattr(me_p, "cash", 0.0) or 0.0) if me_p is not None else 0.0
-        RIVAL_WEEK_START.clear()
-        for q in SEASON_PLAYERS:
-            if not getattr(q, "human", False):
-                RIVAL_WEEK_START[q.name] = _snap_rival_state(q)
         _capture_herald_snapshot()
         _nw = getattr(gp, "NEWS", None)
         if _nw and _nw.enabled and _nw.active and not is_bot:
@@ -6436,10 +6937,14 @@ def engine_worker():
             "players": list(SEASON_PLAYERS) or [p],
             "data": d_obj, "prices": dict(prices), "deeds_by_id": deeds_by_id,
             "hours": hours, "hours_spent": hours_spent, "max_spendable": max_spendable,
+            "hours_week": LATEST_STATE.get("week"),
         })
         _capture_herald_snapshot()
         REQ_Q.put(("pick", p, list(candidates), hours, hours_spent, max_spendable, shift_pay))
-        return ANS_Q.get()
+        while True:                    # r2: only a card, a desk or End Week answers a pick; a stray Continue press is dropped
+            ans = ANS_Q.get()
+            if ans is None or (isinstance(ans, tuple) and len(ans) == 6):
+                return ans
 
     def _summarize_rivals_week(players, d_obj):
         gear_names = gp.PLAY.get("gear_names") or {g["id"]: g["name"] for g in d_obj.get("gear", [])}
@@ -6518,10 +7023,16 @@ def engine_worker():
         if not is_bot and gp.SHOP is not None:
             gp.SHOP.ticker = []
 
-        ev_names = [e.get("name", "?") for e in gp.PLAY.get("events", [])]
+        _in80 = gp.PLAY.get("instead_me") or {}                       # the one that came, not the one that fell through (Oracle, week 4)
+        ev_names = [_in80.get((week, e.get("id"))) or e.get("name", "?") for e in gp.PLAY.get("events", [])]
         st_lines = format_standings(week, players, d_obj, prices, deeds_by_id)
         b_audit = format_badge_audit(week, players)
         combined_news = ([f"Events: {', '.join(ev_names)}"] if ev_names else []) + deck_notes + [l.strip() for l in news[:2]]
+        try:
+            import grindline_deck as _gd16
+            combined_news = [_gd16.fix_you(x) for x in combined_news]      # "Mind the hallway, You.", "You waves from ..."
+        except Exception:
+            pass
         rival_rows = _summarize_rivals_week(players, d_obj)
         _capture_herald_snapshot()
         LATEST_STATE.update({
@@ -6537,8 +7048,10 @@ def engine_worker():
             me_p = gp.PLAY.get("me")
             rival_queues = [
                 (q.name, list(gp.week_events(q, week) or []))
-                for q in players if not getattr(q, "human", False) and hasattr(gp, "week_events")
+                for q in players if not getattr(q, "person", False) and hasattr(gp, "week_events")
             ]
+            if gp.PLAY.get("table") is not None and gp.PLAY["table"].seat(me_p).i > 0:
+                rival_queues = []                     # the table saw the rivals' week with the first page
             open_cash = float(LATEST_STATE.get("week_open_cash", getattr(me_p, "cash", 0.0) if me_p else 0.0))
             cur_cash = float(getattr(me_p, "cash", 0.0) or 0.0) if me_p else 0.0
             nw_val = float(me_p.net_worth(prices, deeds_by_id)) if me_p else 0.0
@@ -6550,8 +7063,14 @@ def engine_worker():
                 "$0 (Loft owned)" if (me_p and getattr(me_p, "loft_owned", False))
                 else f"Schedule ${sched_rent:,}/mo (due Wk {((week - 1)//4 + 1)*4})" if me_p else "$0"
             )
-            roz_s = "  ".join(combined_news) if combined_news else f"Week {week} settles across Crosstown."
+            roz_s = " ".join(x.strip() if re.search(r"[.!?)][\"'\u201d\u2019]?$", x.strip()) else x.strip() + "." for x in combined_news if x.strip()) if combined_news else f"Week {week} settles across Crosstown."
             season_over = (week >= int(data["meta"].get("max_weeks", 24)))
+            season_may_end = False           # someone meets a goal this Sunday: there may be no next week to start
+            try:
+                season_may_end = not gp.finishing() and any(gp.check_win(q, d_obj, prices, deeds_by_id, week, int(gp.PLAY.get("market_swing") or 6), gp.parse_layers("all"))[0]
+                                     for q in players if not getattr(q, "burnout_lost", False))
+            except Exception:
+                pass
             eow_payload = {
                 "week": int(week),
                 "cash": cur_cash,
@@ -6562,6 +7081,7 @@ def engine_worker():
                 "hours_max": h_max,
                 "roz_line": roz_s,
                 "is_final": bool(season_over),
+                "may_end": bool(season_may_end),
                 "herald_line": (LATEST_STATE.get("herald_lines") or [""])[0],
             }
             REQ_Q.put(("sunday_replay_and_eow", week, rival_queues, eow_payload, st_lines, b_audit))
@@ -6645,11 +7165,17 @@ def engine_worker():
                         "act": int(gp.DECK.act(gp.DECK.week or 1)),
                         "tip_used": bool(gp.DECK.S(p).get("tip_used")),
                     }
+            def _pack16():
+                return (round(float(p.cash)), bool(gp.DECK.S(p).get("tip_used")),
+                        sorted(id(c) for pile in ("hand", "deck", "discard") for c in getattr(p, pile, []) or []))
+            _before16 = _pack16() if gp.DECK.human(p) else None
             _orig_vance_visit(p, ctx)
             if (not is_bot) and gp.DECK.human(p) and SAY_BUFFER:
                 _tail = [ln.strip() for ln in SAY_BUFFER if ln.strip()]
-                if _tail:
-                    LATEST_STATE["barnaby_outcome_toast"] = f"{gp.DECK.sname.split()[0]}: {_tail[-1]}"
+                # only when a deal was really made: the picture tour showed a square's own line under his name
+                if _tail and _pack16() != _before16:
+                    # hand play, week 17: the toast was gone before the hand came up, so his free tip said nothing
+                    gp.tell(p, gp.DECK.sname, [_tail[-1]], menu_id="notice_r2")
                 SAY_BUFFER.clear()
 
         gp.DECK._react = _hooked_deck_react
@@ -6663,7 +7189,19 @@ def engine_worker():
             import traceback as _tb_r
             _tb_r.print_exc()
             LATEST_STATE["restoring"] = False
-            LATEST_STATE["save_notice"] = "That save couldn't be replayed in this build. Starting a new game instead."
+            _kept = ""
+            try:                                       # the new game's autosave would write over it
+                import shutil as _sh, time as _tm
+                _src = SAVE074.slot_path("autosave")
+                if os.path.isfile(_src):
+                    _kept = "kept_" + _tm.strftime("%Y%m%d-%H%M%S") + ".json"
+                    _sh.copyfile(_src, os.path.join(os.path.dirname(_src), _kept))
+            except Exception:
+                _kept = ""
+            gp.PLAY["me"] = None                       # no "Cash $1,574" of the old season on the title screen
+            gp.PLAY["table"] = None                    # 0.8.1: and no player's name tag
+            LATEST_STATE["save_notice"] = ("The game has changed too much to open your saved season, so this is the start screen for a new one."
+                                           + (f" Nothing is lost: a copy of the old season is in the saves folder, named {_kept}." if _kept else ""))
             SAVE_REC.reset()
             globals()["MODE_CHOICE"] = None
             globals()["EXPANSIONS_CHOICE"] = None
@@ -6672,6 +7210,28 @@ def engine_worker():
     LATEST_STATE["done"] = True
     LATEST_STATE["result"] = res
     REQ_Q.put(("done", res))
+
+
+def _engine_worker_guarded():
+    """A rules error must never freeze the table: log it, then the window says so and names the save."""
+    try:
+        engine_worker()
+    except Exception:
+        import traceback as _tb_w
+        _txt = _tb_w.format_exc()
+        print(_txt)
+        try:
+            with open(os.path.join(HERE, "grindline_error.log"), "a", encoding="utf-8") as _fh:
+                _fh.write(time.strftime("%Y-%m-%d %H:%M:%S ") + f"v{GAME_VERSION} seed {SEED} week {LATEST_STATE.get('week')}\n{_txt}\n")
+        except Exception:
+            pass
+        LATEST_STATE["engine_error"] = _txt.strip().splitlines()[-1][:120]
+
+
+def _show_engine_error():
+    LATEST_STATE["engine_error_shown"] = True
+    LATEST_STATE["waiting_pick"] = False
+    show_action_toast("Something broke. Your autosave is safe: press Esc, then pick Continue.", 36000.0)
 
 
 def clear_hand_ui():
@@ -6721,6 +7281,7 @@ def clear_modal_ui():
         _destroy_quiet(b)
     modal_btns.clear()
     modal_root.enabled = False
+    modal_root.y = MODAL_Y_0716
     LATEST_STATE["waiting_modal"] = False
     LATEST_STATE["waiting_city_event"] = False
     LATEST_STATE["city_event_blocking"] = False
@@ -6731,6 +7292,7 @@ def clear_modal_ui():
 
 
 def answer_modal(val):
+    LATEST_STATE["answered_at"] = time.time()
     meta = dict(LATEST_STATE.get("modal_meta") or {})
     mid = meta.get("id")
     if mid == "city_event" or val == "__CE_OK__":
@@ -6761,32 +7323,76 @@ def answer_modal(val):
     ANS_Q.put(val)
 
 
+def _herald_stock_bits_0716():
+    """hand play, week 16: "All five stocks +12%. On You: nothing changes for you" to a player holding 20 shares."""
+    out = []
+    try:
+        me = gp.PLAY.get("me")
+        held = [t for t, q in (getattr(me, "portfolio", {}) or {}).items() if int(q) > 0]
+        if not held or gp.NEWS is None:
+            return out
+        pct, div = {}, 0.0
+        _tk = ((gp.PLAY.get("data") or {}).get("market") or {}).get("tickers") or {}
+        for en in gp.NEWS.active or []:
+            it = en.get("item") or {}
+            if int(en.get("weeks_left", 1)) != max(1, int(it.get("duration", 1))):    # a price moves once, in the first week
+                continue
+            e = it.get("effect") or {}
+            for t in held:
+                v = float(e.get("ticker_pct_all") or 0) + float((e.get("ticker_pct") or {}).get(t) or 0)
+                mk17 = gp.R17.get("market") if getattr(gp, "R17", None) is not None else None
+                if mk17 is not None:                    # 0.7.17: the paper moves a price by the signed part of it
+                    v *= float(mk17.m["news_strength"])
+                if v:
+                    pct[t] = pct.get(t, 0.0) + v
+                if float(e.get("dividend_mult") or 1) != 1 and t in (e.get("tickers") or []):
+                    div += int(me.portfolio[t]) * float(_tk[t]["dividend"]) * (float(e["dividend_mult"]) - 1.0)
+        if pct and len(pct) == len(held) and len(set(pct.values())) == 1:
+            out.append(f"Your stocks {list(pct.values())[0] * 100:+.0f}%")
+        else:
+            out.extend(f"Your {t} {v * 100:+.0f}%" for t, v in pct.items())
+        if div:
+            out.append(f"Extra dividends +${div:,.0f}")
+    except Exception:
+        return []
+    return out
+
+
+def _paper_is_bad_17(eff):
+    """True when this week's paper takes something away (a shop item only helps then)."""
+    e = eff or {}
+    down = any(float(e.get(k) or 0) < 0 for k in ("hours", "shift_pay", "joy", "clout", "cash", "interview"))
+    up = any(float(v or 0) > 0 for k, v in e.items() if (k in ("rent", "shift_hours") or str(k).startswith("move_hours")) and isinstance(v, (int, float)))
+    return down or up
+
+
 def _format_herald_net_mods(eff):
     if not eff:
         return "Applies citywide rules from the current paper."
     bits = []
+    money16 = lambda v: ("+$" if int(v) >= 0 else "-$") + str(abs(int(v)))      # r2: was "Cash -45$"
     if eff.get("hours"):
-        bits.append(f"Week {int(eff['hours']):+d}h")
+        bits.append(f"Hours this week {int(eff['hours']):+d}")
     if eff.get("shift_pay"):
-        bits.append(f"Shift Pay {int(eff['shift_pay']):+d}$")
+        bits.append(f"Pay per shift {money16(eff['shift_pay'])}")
     if eff.get("shift_hours"):
-        bits.append(f"Shift {int(eff['shift_hours']):+d}h")
+        bits.append(f"Each shift {int(eff['shift_hours']):+d}h")
     if eff.get("move_hours"):
-        bits.append(f"Move {int(eff['move_hours']):+d}h")
+        bits.append(f"Commute {int(eff['move_hours']):+d}h")
     for dk in ("Southside", "Northgate", "Midtown", "Harborline"):
         mv = eff.get("move_hours_" + dk)
         if mv:
-            bits.append(f"{dk} Move {int(mv):+d}h")
+            bits.append(f"{dk} commute {int(mv):+d}h")
     if eff.get("rent"):
-        bits.append(f"Rent +${int(eff['rent'])}")
+        bits.append(f"Rent {money16(eff['rent'])}")
     if eff.get("joy"):
         bits.append(f"Joy {int(eff['joy']):+d}")
     if eff.get("clout"):
         bits.append(f"Clout {int(eff['clout']):+d}")
     if eff.get("cash"):
-        bits.append(f"Cash {int(eff['cash']):+d}$")
+        bits.append(f"Cash {money16(eff['cash'])}")
     if eff.get("interview"):
-        bits.append(f"Interview {int(eff['interview']):+d}")
+        bits.append(f"Interview roll {int(eff['interview']):+d}")
     if eff.get("rest_joy"):
         bits.append(f"Rest +{int(eff['rest_joy'])} Joy")
     if eff.get("study_cred"):
@@ -6794,18 +7400,19 @@ def _format_herald_net_mods(eff):
     if eff.get("hustle_cash"):
         bits.append(f"Hustle +${int(eff['hustle_cash'])}")
     if eff.get("network_clout"):
-        bits.append(f"Net +{int(eff['network_clout'])} Clout")
+        bits.append(f"Networking +{int(eff['network_clout'])} Clout")
     if eff.get("tuition_mult"):
-        bits.append(f"Tuition x{eff['tuition_mult']:.2f}")
+        bits.append(f"Study costs {abs(round((1 - eff['tuition_mult']) * 100))}% " + ("less" if eff['tuition_mult'] < 1 else "more"))
     if eff.get("deed_income_mult"):
-        bits.append(f"Deeds x{eff['deed_income_mult']:.2f}")
+        bits.append(f"Property income {abs(round((1 - eff['deed_income_mult']) * 100))}% " + ("less" if eff['deed_income_mult'] < 1 else "more"))
     if eff.get("free_trade"):
-        bits.append("0h Trade")
+        bits.append("Stock trades take 0h")
     if eff.get("max_ot") is not None:
-        bits.append(f"Max OT {int(eff['max_ot'])}h")
+        bits.append(f"Overtime at most {int(eff['max_ot'])}h" if int(eff['max_ot']) else "No overtime")
     if eff.get("extra_ot_burnout"):
-        bits.append(f"OT +{int(eff['extra_ot_burnout'])} Burnout")
-    return " · ".join(bits) if bits else "No net penalty on You right now"
+        bits.append(f"Overtime +{int(eff['extra_ot_burnout'])} Burnout")
+    bits.extend(_herald_stock_bits_0716())
+    return " · ".join(bits) if bits else "no change this week"
 
 
 def _update_herald_top_badge():
@@ -6848,7 +7455,7 @@ def _show_herald_tooltip(tx=None, ty=0.235):
         if en.get("protected_by"):
             lines.append(f"  SHIELDED by {', '.join(en['protected_by'])} (negatives blocked)")
     eff = LATEST_STATE.get("herald_eff") or {}
-    lines.extend(textwrap.wrap(f"On You now: {_format_herald_net_mods(eff)}", width=58)[:2])
+    lines.extend(textwrap.wrap(f"For you now: {_format_herald_net_mods(eff)}", width=58)[:2])
     owned = LATEST_STATE.get("herald_counters_owned") or []
     if owned:
         lines.append(f"Counters owned: {', '.join(owned)}")
@@ -6893,7 +7500,7 @@ def open_herald_paper_ui(week, entries, eff=None, owned_counters=None, blocking=
     eff_lines = textwrap.wrap(f"WHAT CHANGED: {lead.get('tooltip', '')}", width=68)[:2]
     net_s = _format_herald_net_mods(eff if eff is not None else LATEST_STATE.get("herald_eff"))
     roz_q = lead.get("roz_ticker_line", "")
-    sub_ln = f"On You: {net_s}" + (f"  |  Roz: \"{roz_q}\"" if roz_q else "")
+    sub_ln = f"For you: {net_s}" + (f"  |  Roz: \"{roz_q}\"" if roz_q else "")
     eff_lines.extend(textwrap.wrap(sub_ln, width=68)[:2])
     herald_eff_txt.text = chr(10).join(eff_lines[:3])
 
@@ -6915,10 +7522,9 @@ def open_herald_paper_ui(week, entries, eff=None, owned_counters=None, blocking=
     else:
         needed = lead.get("needed_counters") or []
         owned = owned_counters if owned_counters is not None else (LATEST_STATE.get("herald_counters_owned") or [])
-        c_msg = (f"Counters that block bad effects: {', '.join(needed)} (sold at Crosstown shops)."
-                 if needed else "No shop counter blocks this edition.")
+        c_msg = f"The shops sell something for bad weeks like this: {', '.join(needed)}." if needed and _paper_is_bad_17(eff) else ""
         if owned:
-            c_msg += f" Owned: {', '.join(owned)}."
+            c_msg = f"You own {', '.join(owned)}."
         sh_lines.extend(textwrap.wrap(c_msg, width=68)[:2])
         herald_shield_txt.color = MUTED_INK
     herald_shield_txt.text = chr(10).join(sh_lines[:2])
@@ -7097,7 +7703,9 @@ def _describe_incoming_card_impact(card, src_name):
     if vhd_ln:
         try:
             fmt_v = _no_bang(vhd_ln.format(**{"from": src_name.split()[0], "to": "You", "you": "you"}))
-            lines.extend(textwrap.wrap(f"Table note: {fmt_v}", width=58)[:2])
+            if gp.DECK is not None:
+                fmt_v = sys.modules[type(gp.DECK).__module__].fix_you(fmt_v)
+            lines.extend(textwrap.wrap(f"{fmt_v}", width=58)[:2])
         except Exception:
             pass
     return chr(10).join(lines[:5])
@@ -7189,9 +7797,10 @@ def open_cutin_ui(mode, payload, blocking=True):
                 btn.on_click = Func(show_action_toast, d_rsn or "Unavailable right now", 2.2)
             else:
                 btn.on_click = Func(answer_cutin, tok)
-            short_b = textwrap.shorten(lbl_s, width=22, placeholder=".")
-            lbl = Text(short_b if not dis else d_rsn[:18], parent=cutin_root, position=(bx, -0.214, -0.02),
-                       origin=(0, 0), scale=0.56 if n_d >= 5 else 0.60,
+            # 0.7.16 r2 (Dexter's tested patch): Barnaby's buttons fit their whole words and prices; they were chopped at 22 characters
+            short_b, _sb = fit_label_0716((d_rsn or lbl_s) if dis else lbl_s, bw, 0.072, 0.56, room=bw * 0.86)
+            lbl = Text(short_b, parent=cutin_root, position=(bx, -0.214, -0.02),
+                       origin=(0, 0), scale=_sb,
                        color=color.rgb32(100, 116, 139) if dis else INK_DARK)
             cutin_btns.extend([btn, lbl])
 
@@ -7310,13 +7919,16 @@ def open_cutin_ui(mode, payload, blocking=True):
             cutin_btns.extend([pass_btn, pass_lbl])
             LATEST_STATE["cutin_tokens"] = toks
         else:
-            cutin_cta_hint_txt.text = "No Reaction counter in hand (Not Today / Reply-All Back / HR Was CC'd / Out of Office)."
+            # r2: "no card can stop this" and "Brace for Impact" also greeted a rival who was paying you
+            _good16 = seed_k == "gift"
+            cutin_cta_hint_txt.text = ("Good news for once. Nothing to do here." if _good16 else
+                                       "You have no card that can stop this. (Not Today, Reply-All Back, HR Was CC'd and Out of Office can.)")
             cutin_cta_hint_txt.color = MUTED_INK
             ok_btn = Button(text="", parent=cutin_root, model="quad", texture=UI_KIT_TEX.get("end_normal"),
                             scale=(0.38, 0.072), position=(0.0, -0.214, -0.01),
                             color=color.white, highlight_color=CREAM_HI)
             ok_btn.on_click = Func(answer_cutin, "")
-            ok_lbl = Text("Brace for Impact", parent=cutin_root, position=(0.0, -0.214, -0.02),
+            ok_lbl = Text("Thank You" if _good16 else "Brace for Impact", parent=cutin_root, position=(0.0, -0.214, -0.02),
                           origin=(0, 0), scale=0.70, color=INK_DARK)
             cutin_btns.extend([ok_btn, ok_lbl])
             LATEST_STATE["cutin_tokens"] = []
@@ -7339,6 +7951,48 @@ def open_cutin_ui(mode, payload, blocking=True):
         play_sfx("cutin_alert", min_interval=0.08)
 
 
+def _window_note_0716(note, subtitle, opts=None):
+    """0.7.16 (GEM-385): the line the text game printed before a prompt is shown in a window only when it is news.
+    Key instructions ("y = take it, Enter = stay"), option lists ("m. All I can afford"), a repeat of the
+    subtitle, and a repeat of a button are dropped; a leading console tag ("MOVE ") is removed."""
+    n = " ".join(str(note or "").split())
+    if not n:
+        return ""
+    if re.search(r"\b(?:Enter|Esc|Space)\b\s*(?:=|to\b|/)|\b[a-z0-9]\s*=\s*[A-Za-z]", n) or re.match(r"^[a-z0-9_]{1,12}[.)]\s", n):
+        return ""
+    if re.search(r"\(\s*y\s*[,/]\s*n|\[[A-Za-z0-9]\]", n):
+        return ""
+    n = re.sub(r"^[A-Z]{3,}(?:\s+[A-Z]{3,})*\s+(?=[A-Z][a-z])", "", n)
+    def _w(s):
+        return set(re.findall(r"[a-z0-9']+", str(s or "").lower()))
+    wn, ws = _w(n), _w(subtitle)
+    if wn and len(wn & ws) >= 0.6 * len(wn):
+        return ""
+    if len(ws) >= 4 and len(wn & ws) >= 0.8 * len(ws):       # the note is the subtitle said again at more length
+        return ""
+    for o in (opts or []):
+        wl = _w(o.get("button_label") or o.get("label") or "")
+        if wn and wl and len(wn & wl) >= 0.8 * len(wn):
+            return ""
+    return n
+
+
+def news_lines_0716(say_lines, subtitle="", opts=None, keep=2):
+    """The outcome lines the game printed since the last window (a roll, a purchase, a refusal), newest last,
+    with prompts and option lists removed. Windows that draw themselves use this to show what just happened."""
+    out = []
+    for ln in (say_lines or []):
+        s_ln = _no_bang(str(ln or "").strip())
+        if not s_ln or re.match(r"^\d+\.", s_ln) or s_ln.startswith(("Buy:", "Play a ", "Pick a")) or s_ln.endswith(":"):
+            continue                                 # a list number, a typing hint, or a heading for the list that follows
+        s_ln = _window_note_0716(s_ln, subtitle, opts)
+        if s_ln and s_ln not in out:
+            out.append(s_ln)
+    # "You land on Corner Bodega. Corner Bodega (Midnight Markdown: 25% off)." says the name twice
+    out = [x for x in out if not (x.startswith("You land on ") and any(y.startswith(x[12:].rstrip(". ")) for y in out + [str(subtitle or "")]))]
+    return out[-int(keep):]
+
+
 def _add_modal_box(w, h, x=0.0, y=0.01, z=0.016, fill=None, tex=None):
     ent = Entity(parent=modal_root, model="quad", scale=(w, h), position=(x, y, z),
                  color=fill or color.rgba32(255, 253, 246, 242), unlit=True)
@@ -7351,8 +8005,156 @@ def _add_modal_box(w, h, x=0.0, y=0.01, z=0.016, fill=None, tex=None):
 def _add_modal_txt(text_str, x, y, scale=0.66, origin=(-0.5, 0), col=None, bold=False, italic=False, colorize=True, z=-0.02):
     t = Text("", parent=modal_root, position=(x, y, z), origin=origin, scale=scale, color=col or INK_DARK)
     _apply_rich_text(t, text_str, base_color=col or INK_DARK, bold=bold, italic=italic, colorize=colorize)
+    if x <= -0.55 and y > 0.24 and str(text_str).count(chr(10)) <= 1:
+        # 0.7.16 r2 (Dexter's tested patch; Michael: "the text is not a good size"): window titles and one or two
+        # line intros a fifth larger, never wider than the window (all text is already a tenth larger in r2)
+        try:
+            wide = text_width_0716(text_str, 1.0, bold)
+            t.scale = max(scale, min(scale * 1.2, 0.92 / wide if wide > 0 else scale))
+        except Exception:
+            pass
     modal_btns.append(t)
     return t
+
+
+DISABLED_INK_0716 = color.rgb32(45, 55, 72)       # 0.7.16: greyed labels still read (was 100,116,139: under 3 to 1 on the grey pill)
+_FIT_NODE_0716 = {}
+
+
+def text_width_0716(text_str, scale=1.0, bold=False):
+    """Width, in interface units, of the widest line of text_str at this scale (tags ignored)."""
+    try:
+        from panda3d.core import TextNode as _TN
+        key = "b" if (bold and BOLD_PANDA_FONT is not None) else "r"
+        nd = _FIT_NODE_0716.get(key)
+        if nd is None:
+            nd = _TN("fit0716")
+            fnt = BOLD_PANDA_FONT if key == "b" else getattr(Text(""), "_font", None)
+            if fnt is None:
+                fnt = loader.loadFont(Text.default_font)
+            nd.setFont(fnt)
+            _FIT_NODE_0716[key] = nd
+        plain = re.sub(r"<[^>]*>", "", str(text_str or ""))
+        return max((nd.calcWidth(ln) for ln in plain.split(chr(10))), default=0.0) * Text.size * float(scale)
+    except Exception:
+        plain = re.sub(r"<[^>]*>", "", str(text_str or ""))
+        return max((len(ln) for ln in plain.split(chr(10))), default=0) * 0.0125 * float(scale)
+
+
+PLAY_ROOM = 0.575                    # the play window's words, from its left margin to its frame
+
+
+def _play_note(words):
+    """The line above Play Card, made to fit: smaller first, then two lines in the place of the card's joke. Hand play, week 24:
+    "You are at the top already: this only takes a rival's Clout." ran out of the frame."""
+    big_warn_txt.scale, big_warn_txt.y = 0.94, -0.126
+    if text_width_0716(words, 0.94) <= PLAY_ROOM:
+        return words
+    ls = wrap_to_width_0716(words, PLAY_ROOM, 0.90)
+    big_warn_txt.scale, big_warn_txt.y = 0.90, -0.126 + 0.030 * (len(ls) - 1)
+    if len(ls) > 1:
+        big_flavor_txt.text = ""
+    return chr(10).join(ls[:3])
+
+
+def wrap_to_width_0716(text_str, max_w, scale, bold=False):
+    """Greedy word wrap by measured width. Returns the list of lines."""
+    out = []
+    for para in str(text_str or "").split(chr(10)):
+        cur = ""
+        for word in para.split(" "):
+            trial = word if not cur else cur + " " + word
+            if cur and text_width_0716(trial, scale, bold) > max_w:
+                out.append(cur)
+                cur = word
+            else:
+                cur = trial
+        out.append(cur)
+    return out
+
+
+def fit_label_0716(text_str, w, h, base_scale, bold=False, min_scale=0.40, room=None):
+    """Fit a button label inside its pill: whole text, wrapped then shrunk. Returns (text, scale)."""
+    s_txt = " ".join(str(text_str or "").split())
+    face_w = room if room is not None else max(float(w) * 0.62, float(w) - 1.5 * float(h))
+    sc = float(base_scale)
+    if len(s_txt) <= 16:                                          # "Buy $120", "Leave Shop": one line, made smaller if need be
+        w_now = text_width_0716(s_txt, sc, bold)
+        if w_now > face_w > 0:
+            sc = max(0.30, sc * face_w / w_now)
+        return s_txt, sc
+    while True:
+        line_h = Text.size * sc * 1.05
+        max_lines = max(1, int((float(h) * 0.64) / line_h))
+        lines = wrap_to_width_0716(s_txt, face_w, sc, bold)
+        widest = max((text_width_0716(ln, sc, bold) for ln in lines), default=0.0)
+        if (len(lines) <= max_lines and widest <= face_w * 1.02) or sc <= min_scale:
+            break
+        sc = max(min_scale, sc - 0.03)
+    if len(lines) > max_lines or widest > face_w * 1.02:          # still too long at the smallest size: keep shrinking
+        while sc > 0.28:
+            sc -= 0.02
+            line_h = Text.size * sc * 1.05
+            max_lines = max(1, int((float(h) * 0.70) / line_h))
+            lines = wrap_to_width_0716(s_txt, face_w, sc, bold)
+            if len(lines) <= max_lines and max((text_width_0716(ln, sc, bold) for ln in lines), default=0.0) <= face_w * 1.02:
+                break
+    return chr(10).join(lines), sc
+
+
+def wrap_lines_0716(text, width, max_lines=2):
+    """0.7.16 (GEM-613 item 5): show the whole line on up to max_lines lines instead of cutting it with "...".
+    Only a text too long for max_lines lines is still cut, and it then ends with an ellipsis."""
+    t = " ".join(str(text or "").split())
+    if len(t) <= width:
+        return t
+    parts = textwrap.wrap(t, width=width)
+    if len(parts) > max_lines:
+        parts = parts[:max_lines]
+        parts[-1] = parts[-1][:max(1, width - 2)].rstrip(" ,;:.") + " …"     # 0.7.16 r2: no padding left in the text
+    return chr(10).join(parts)
+
+
+def jump_note_0716(card):
+    """hand play, week 13: The Poach said "Skip one Tier now" and only after it was spent said tier 6 opens in week 19."""
+    try:
+        if not (card or {}).get("tier_jump"):
+            return ""
+        me = gp.PLAY.get("me")
+        if me.tier >= 6:
+            return "You are at the top already: this only takes a rival's Clout."
+        r = (gp.PLAY.get("data") or data)["meta"].get("rules_060") or {}
+        w = int((r.get("tier_open_week") or {}).get(str(me.tier + 1), 0) or 0)
+        if int(LATEST_STATE.get("week") or 1) < w:
+            return f"Tier {me.tier + 1} opens in week {w}. Save this card until then."
+    except Exception:
+        pass
+    return ""
+
+
+def set_fitted_0716(ent, text, max_chars, floor=0.62):
+    """0.7.16 (GEM-613 item 5): put the whole text on a one-line label by making long text smaller (never below
+    floor x its normal size; past that it goes onto two lines) instead of cutting it with "..."."""
+    t = " ".join(str(text or "").split())
+    try:
+        base = getattr(ent, "_base_sc_0716", None)
+        if base is None:
+            sc = ent.scale
+            base = float(sc[0] if hasattr(sc, "__getitem__") else sc)
+            ent._base_sc_0716 = base
+        n = max(1, len(t))
+        ratio = min(1.0, float(max_chars) / n)
+        if ratio < floor:
+            parts = textwrap.wrap(t, width=max(8, (n + 1) // 2 + 2))[:2]
+            longest = max(len(x) for x in parts) if parts else 1
+            ratio = max(floor * 0.9, min(1.0, float(max_chars) / max(1, longest)))
+            t = chr(10).join(parts)
+        ent.text = t
+        ent.scale = base * ratio
+    except Exception:
+        ent.text = t
+    return t
+
 
 
 def _strip_hotkey_hint(label_s):
@@ -7385,13 +8187,22 @@ def _add_modal_btn(label, tok, x, y, w, h, disabled=False, reason="", primary=Fa
         txt_s = f"{main_s}  ·  { _no_bang(secondary_txt) }"
     else:
         txt_s = main_s
-    max_chars = max(34, int(w * 92))
-    shown_s = textwrap.shorten(txt_s, width=max_chars, placeholder="...")
+    # 0.7.16 (GEM-385): a label is never cut with "...". It is measured with the real font, wrapped onto as many
+    # lines as the pill is tall, and only then made smaller, so every choice can be read without a hover.
+    # r2 (Dexter's tested patch): button words about 45 percent larger than 0.7.16; fit_label_0716 still wraps and
+    # shrinks them to the pill. (0.74 here x the r2 text size of 1.10 = Dexter's 0.80.)
+    base_sc = 0.74 if w < 0.45 else (0.80 if w < 0.55 else 0.86)
+    shown_s, fit_sc = fit_label_0716(txt_s, w, h, base_sc, bold=primary and not disabled)
     lbl = _add_modal_txt(
-        shown_s, x, y, scale=0.52 if w < 0.45 else (0.58 if w < 0.55 else 0.64), origin=(0, 0),
-        col=color.rgb32(100, 116, 139) if disabled else INK_DARK,
-        bold=primary and not disabled, colorize=not disabled, z=-0.025,
+        shown_s, x, y, scale=fit_sc, origin=(0, 0),
+        col=DISABLED_INK_0716 if disabled else INK_DARK,
+        bold=primary and not disabled, colorize=(not disabled) and (not primary), z=-0.025,
     )
+    try:
+        lbl._fit_0716 = True
+        btn._full_label_0716 = txt_s
+    except Exception:
+        pass
     return btn, lbl
 
 
@@ -7407,6 +8218,22 @@ def open_structured_menu_ui(menu, say_lines=None, prompt=""):
     input_mode = str(menu.get("input_mode") or "buttons")
     me_p = gp.PLAY.get("me")
     cash_str = f"Cash {_fmt_money(me_p.cash)}" if me_p is not None else ""
+
+    if mid in ("notice_0716", "notice_r2", "square_bumped_notice"):
+        # 0.7.16: a notice (a roll's result, "a rival moved your piece") is a small window with one button
+        modal_title.text = ""
+        modal_body.text = ""
+        n_lines = [ln for t in (menu.get("story_lines") or [menu.get("subtitle") or ""]) for ln in wrap_to_width_0716(_no_bang(t), 0.80, 0.70)][:10]
+        n_h = 0.30 + 0.0185 * max(0, len(n_lines) - 1)
+        _add_modal_box(0.98, n_h, 0.0, 0.02, z=0.018, fill=color.white, tex=UI_KIT_TEX.get("panel_large"))
+        _add_modal_txt(_no_bang(menu.get("title") or "Crosstown"), -0.41, 0.02 + n_h * 0.5 - 0.062, scale=0.82, origin=(-0.5, 0),
+                       col=INK_DARK, bold=True, colorize=False)
+        _add_modal_txt(chr(10).join(n_lines), -0.41, 0.02 + n_h * 0.5 - 0.108, scale=0.70, origin=(-0.5, 0.5), col=INK_DARK)
+        _add_modal_btn(str((opts[0].get("button_label") if opts else "") or "Continue"), "", 0.0, 0.02 - n_h * 0.5 + 0.068, 0.36, 0.066, primary=True)
+        LATEST_STATE["modal_tokens"] = []
+        LATEST_STATE["modal_meta"] = {"id": mid, "tok_map": {}, "enter_val": "", "input_mode": "buttons"}
+        modal_root.enabled = True
+        return
 
     # Clean large framed card over modal_root base
     modal_title.text = ""
@@ -7427,6 +8254,9 @@ def open_structured_menu_ui(menu, say_lines=None, prompt=""):
     top_note = note_lines[-1] if note_lines else ""
     if _same_words(top_note, sub_raw):
         top_note = ""                    # GEM-200 follow-up: the say line often repeats the subtitle word for word
+    top_note = _window_note_0716(top_note, sub_raw, opts)
+    if top_note and any(top_note.strip() == " ".join(str(b).split()) for b in (menu.get("body_lines") or [])):
+        top_note = ""                              # 0.7.16: the window already lists this line in its own panel
 
     # --- CASE 1: SHOP VISIT (`shop_visit`) ---
     if mid == "shop_visit":
@@ -7439,7 +8269,7 @@ def open_structured_menu_ui(menu, say_lines=None, prompt=""):
 
         quirk = s_wt.get("quirk_caption") or ""
         md_tag = "Midnight Markdown: 25% off tonight. " if menu.get("markdown") else ""
-        story_s = chr(10).join(textwrap.wrap(f"{md_tag}{quirk}" + (f"  |  {top_note}" if top_note else ""), width=84)[:2])
+        story_s = chr(10).join(textwrap.wrap(f"{md_tag}{quirk}", width=84)[:2] + (textwrap.wrap(top_note, width=84)[:2] if top_note else []))
         _add_modal_txt(story_s or sub_raw, -0.575, 0.285, scale=0.62, origin=(-0.5, 0), col=MUTED_INK)
 
         _add_modal_txt(secs[0], -0.575, 0.236, scale=0.62, origin=(-0.5, 0), col=MUTED_INK, bold=True, colorize=False)
@@ -7514,7 +8344,7 @@ def open_structured_menu_ui(menu, say_lines=None, prompt=""):
                 _add_modal_btn(f"Roll {d_val} [{d_val}]", str(d_val), dx, -0.058, 0.156, 0.062, primary=(d_val == 6))
                 tok_map[str(d_val)] = str(d_val)
             LATEST_STATE["modal_tokens"] = list(tok_map.keys())
-            LATEST_STATE["modal_meta"] = {"id": mid, "tok_map": tok_map, "enter_val": "1", "input_mode": "number", "range": [1, 6]}
+            LATEST_STATE["modal_meta"] = {"id": mid, "tok_map": tok_map, "enter_val": None, "input_mode": "number", "range": [1, 6]}   # Enter was a 1 (0.8.0, hand play)
         else:
             die_e = Entity(parent=modal_root, model="quad", texture=make_die_face_tex(0),
                            scale=(0.185, 0.185), position=(0.0, 0.088, -0.01), color=color.white, unlit=True)
@@ -7527,20 +8357,42 @@ def open_structured_menu_ui(menu, say_lines=None, prompt=""):
     # --- CASE 3: INTERVIEW D20 ROLL (`interview_roll`) ---
     elif mid == "interview_roll":
         _add_modal_txt(title_raw, -0.575, 0.348, scale=0.80, origin=(-0.5, 0), col=CREAM_HI, bold=True, colorize=False)
-        _add_modal_txt("OWN DICE · D20", 0.575, 0.348, scale=0.70, origin=(0.5, 0), col=BRASS_HI, bold=True, colorize=False)
-        _add_modal_txt(sub_raw or "Pick your natural d20 roll (1-20).", -0.575, 0.278, scale=0.68, origin=(-0.5, 0), col=INK_DARK)
-        _add_modal_box(1.18, 0.44, 0.0, 0.01, z=0.010, fill=color.rgba32(255, 253, 246, 240))
+        # 0.7.16: the same window takes any die the player rolls (haggle d20, Prize Wheel d12): plain_roll menus
+        # show the bare numbers, the interview keeps its Pass / Fail labels.
+        n_sides = int((menu.get("input_range") or [1, 20])[1])
+        plain_roll = bool(menu.get("plain_roll"))
+        _add_modal_txt(f"OWN DICE · D{n_sides}", 0.575, 0.348, scale=0.70, origin=(0.5, 0), col=BRASS_HI, bold=True, colorize=False)
+        strip = None
+        if menu.get("helps"):                     # 0.7.17 (Dexter): what to roll, the odds, and every bonus by name
+            try:
+                import grindline_bonus_strip as _bs
+                strip = _bs.paint(menu["helps"])
+            except Exception as exc:
+                print("[dice window] strip:", repr(exc))
+        top_y, pitch_y, b_h = 0.165, 0.094, 0.072
+        if strip is not None:
+            s_h = 1.18 * strip.height / strip.width
+            s_e = Entity(parent=modal_root, model="quad", texture=Texture(strip), scale=(1.18, s_h), position=(0.0, 0.292 - s_h * 0.5, -0.01),
+                         color=color.white, unlit=True)
+            modal_btns.append(s_e)
+            top_y = 0.292 - s_h - 0.050
+            pitch_y = min(0.094, (top_y + 0.222) / 3.0)
+            b_h = min(0.072, pitch_y - 0.012)
+        else:
+            sub_fit = chr(10).join(textwrap.wrap(sub_raw or f"Pick your natural d{n_sides} roll (1-{n_sides}).", width=84)[:3])
+            _add_modal_txt(sub_fit, -0.575, 0.268, scale=0.66, origin=(-0.5, 0), col=INK_DARK)
+            _add_modal_box(1.18, 0.44, 0.0, 0.01, z=0.010, fill=color.rgba32(255, 253, 246, 240))
         for k_i, o in enumerate(opts[:20]):
             c_i = k_i % 5
             r_i = k_i // 5
             bx = -0.46 + c_i * 0.23
-            by = 0.165 - r_i * 0.094
+            by = top_y - r_i * pitch_y
             is_pass = "Pass" in str(o.get("effect", ""))
-            lbl = f"{o.get('key')} · {'Pass' if is_pass else 'Fail'}"
-            _add_modal_btn(lbl, str(o.get("key")), bx, by, 0.208, 0.072, primary=is_pass)
-        _add_modal_txt("Type 1-20 then Enter, or click your rolled die value.", 0.0, -0.278, scale=0.64, origin=(0, 0), col=MUTED_INK)
+            lbl = str(o.get("key")) if plain_roll else f"{o.get('key')} · {'Pass' if is_pass else 'Fail'}"
+            _add_modal_btn(lbl, str(o.get("key")), bx, by, 0.208, b_h, primary=is_pass)
+        _add_modal_txt("Roll your own die, then press its number. We add the rest." if strip is not None else f"Type 1-{n_sides} then Enter, or click your rolled die value.", 0.0, -0.285, scale=0.64, origin=(0, 0), col=MUTED_INK)
         LATEST_STATE["modal_tokens"] = []
-        LATEST_STATE["modal_meta"] = {"id": mid, "tok_map": {}, "enter_val": None, "input_mode": "number", "range": [1, 20]}
+        LATEST_STATE["modal_meta"] = {"id": mid, "tok_map": {}, "enter_val": None, "input_mode": "number", "range": [1, n_sides]}
 
     # --- CASE 4: TEXT INPUT (`heart_rename_input`) ---
     elif input_mode == "text":
@@ -7570,7 +8422,9 @@ def open_structured_menu_ui(menu, say_lines=None, prompt=""):
 
         if _same_words(top_note, sub_raw):
             top_note = ""
-        story_lines = textwrap.wrap(sub_raw + (f"  |  {top_note}" if top_note else ""), width=80)[:4]
+        story_lines = textwrap.wrap(sub_raw, width=80)[:4]
+        if top_note:                                           # 0.7.16: news goes on its own line, never after " | "
+            story_lines = story_lines[:3] + textwrap.wrap(top_note, width=80)[:2]
         _add_modal_txt(chr(10).join(story_lines) or "Choose how to handle this.", -0.575, 0.262, scale=0.66, origin=(-0.5, 0), col=INK_DARK)
 
         leave_opts = [o for o in opts if str(o.get("key", "")) == ""]
@@ -7579,13 +8433,24 @@ def open_structured_menu_ui(menu, say_lines=None, prompt=""):
 
         tok_map = {}
         first_enabled_tok = None
+        # 0.7.16 (GEM-385): a window may carry body_lines, shown whole inside the panel above its one or two buttons
+        # (Your People lists all five people this way; before, only the last line the text game printed was shown).
+        by0 = 0.088
+        body_lines = [_no_bang(str(x)) for x in (menu.get("body_lines") or []) if x]
+        if body_lines and len(pick_opts) <= 2:
+            yy = 0.112
+            for bl in body_lines[:6]:
+                wl = textwrap.wrap(bl, width=104)[:2]
+                _add_modal_txt(chr(10).join(wl), -0.565, yy, scale=0.56, origin=(-0.5, 0.5), col=INK_DARK)
+                yy -= 0.0150 * len(wl) + 0.011
+            by0 = min(0.088, yy - 0.048)
         if len(pick_opts) <= 4:
             for idx_o, o in enumerate(pick_opts):
                 tok = str(o.get("key", ""))
                 dis = bool(o.get("disabled"))
                 rsn = o.get("disabled_reason") or ""
                 b_lbl = o.get("button_label") or f"{o.get('label', '')} · {o.get('cost', '')} · {o.get('effect', '')}".strip(" ·")
-                by = 0.088 - idx_o * 0.082
+                by = by0 - idx_o * 0.082
                 _add_modal_btn(f"[{tok.upper()}] {b_lbl}", tok, 0.0, by, 1.13, 0.068,
                                disabled=dis, reason=rsn, primary=(idx_o == 0 and not dis))
                 if not dis and tok:
@@ -7598,12 +8463,15 @@ def open_structured_menu_ui(menu, say_lines=None, prompt=""):
                 col_i = idx_o % 2
                 row_i = idx_o // 2
                 bx = -0.292 + col_i * 0.584
-                by = 0.095 - row_i * 0.056
+                _rows = max(1, (len(shown_o) + 1) // 2)      # r2 (Dexter): taller pills when there are few rows
+                _pitch = min(0.102, 0.326 / _rows)   # 0.7.17: three rows get room for two lines
+                _ph = _pitch - 0.010
+                by = 0.119 - _ph * 0.5 - row_i * _pitch
                 tok = str(o.get("key", ""))
                 dis = bool(o.get("disabled"))
                 rsn = o.get("disabled_reason") or ""
                 b_lbl = o.get("button_label") or f"{o.get('label', '')} · {o.get('effect', '')}".strip(" ·")
-                _add_modal_btn(f"[{tok.upper()}] {b_lbl}", tok, bx, by, 0.555, 0.048,
+                _add_modal_btn(f"[{tok.upper()}] {b_lbl}", tok, bx, by, 0.555, _ph,
                                disabled=dis, reason=rsn, primary=(idx_o == 0 and not dis))
                 if not dis and tok:
                     tok_map[tok.lower()] = tok
@@ -7788,11 +8656,17 @@ def open_stat_sheet(seat_name="You"):
     for st_tab in ss_seat_tabs:
         is_sel = (st_tab["who"] == seat_name) or (seat_name == "You" and st_tab["who"] == "You")
         st_tab["btn"].texture = UI_KIT_TEX.get("play_normal" if is_sel else "panel_small")
-        st_tab["btn"].on_click = Func(open_stat_sheet, st_tab["who"])
+        st_tab["btn"].on_click = lambda w=st_tab["who"]: open_stat_sheet(w)
 
     title_tmpl = wt_ss.get("title") or "{name} · Tier {tier} {job}"
     ss_title_txt.text = _no_bang(title_tmpl.format(name=ss.get("name", seat_name), tier=ss.get("tier", 1), job=ss.get("job", "")))
-    ss_hand_txt.text = _no_bang((wt_ss.get("hand_count") or "{count} cards in hand").format(count=ss.get("hand_count", 0)))
+    _hc = int(ss.get("hand_count", 0) or 0)
+    try:                                   # r2 (Dexter: "7 cards in hand" with more on the table): count what is shown
+        if str(seat_name) == "You" and tray_entries:
+            _hc = max(_hc, len(tray_entries))
+    except Exception:
+        pass
+    ss_hand_txt.text = _no_bang((wt_ss.get("hand_count") or "{count} cards in hand").format(count=_hc))
     pos_i = ss.get("pos")
     if pos_i is not None and (int(pos_i) % BOARD_N) in SPACE_BY_IDX:
         _sp_m = SPACE_BY_IDX[int(pos_i) % BOARD_N]
@@ -7834,7 +8708,17 @@ def open_stat_sheet(seat_name="You"):
 
     if pt and pt.get("next_tier"):
         lock_s = f" (Opens Wk {pt['open_week']})" if pt.get("gate_locked") else ""
-        ss_promo_txt.text = f"Next: T{pt['next_tier']} {pt.get('next_job', '')} · Clout {pt.get('clout', 0)} · Cred {pt.get('credentials', 0)} · DC {pt.get('interview_dc', 10)}{lock_s}"
+        # r2: in words a new player can follow (was "Next: T2 Editor · Clout 20 · Cred 15 · DC 12")
+        lock_s = f" (from week {pt['open_week']})" if pt.get("gate_locked") else ""
+        ss_promo_txt.text = (f"Next job: {pt.get('next_job', '')}. Needs Clout {pt.get('clout', 0)}, "
+                             f"Credentials {pt.get('credentials', 0)}, roll {pt.get('interview_dc', 10)}+{lock_s}")
+        ss_promo_txt.scale = 0.62
+        try:
+            _w16 = ss_promo_txt.width * 0.62           # keep it inside the left panel, whatever the job is called
+            if _w16 > 0.585:
+                ss_promo_txt.scale = 0.62 * 0.585 / _w16
+        except Exception:
+            pass
     else:
         ss_promo_txt.text = "Top career tier reached."
 
@@ -7861,10 +8745,24 @@ def open_stat_sheet(seat_name="You"):
     deeds = [x for x in deeds if x]
     if deeds:
         gear_lines.extend(textwrap.wrap("Deeds: " + ", ".join(deeds), width=46)[:2])
+    # 0.7.16 r2 (Dexter: the starter item was not listed): the item chosen at the start leads the list
+    try:
+        _who_obj = gp.PLAY.get("me") if str(seat_name) == "You" else None
+        _sg = (getattr(_who_obj, "starter_gear_item", None) or {}).get("name") if _who_obj is not None else None
+        if _sg:
+            gear_lines.insert(0, f"Starter item: {_sg}")
+    except Exception:
+        pass
     holds = ss.get("holdings") or {}
-    h_bits = [f"{qty}x {tk}" for tk, qty in holds.items() if qty]
+    h_bits = [f"{qty} {tk}" for tk, qty in holds.items() if qty]
     if h_bits:
-        gear_lines.append("Stocks: " + " · ".join(h_bits))
+        # r2 (Michael: "stock market stuff is not updated"): the shares with what they are worth at today's prices
+        try:
+            _prs = gp.PLAY.get("prices") or {}
+            _val = sum(int(q) * float(_prs.get(t, 0)) for t, q in holds.items() if q)
+            gear_lines.append("Stocks: " + ", ".join(h_bits) + (f", worth ${_val:,.0f} today" if _val else ""))
+        except Exception:
+            gear_lines.append("Stocks: " + ", ".join(h_bits))
     if not gear_lines:
         gear_lines = [wt_ss.get("no_items") or "No gear or stocks yet."]
     _apply_rich_text(ss_gear_txt, chr(10).join(gear_lines[:5]), base_color=INK_DARK, colorize=False)
@@ -7894,7 +8792,7 @@ def open_stat_sheet(seat_name="You"):
                 elif act_p == "move":
                     eff_p = "Board move"
             line = f"Wk {wk_p} · {nm_p}" + (f" · {cost_p}" if cost_p else "") + (f" · {eff_p}" if eff_p else "")
-            p_lines.append(textwrap.shorten(_no_bang(line), width=88, placeholder="..."))
+            p_lines.append(wrap_lines_0716(_no_bang(line), 88, 2))
         _apply_rich_text(ss_plays_txt, chr(10).join(p_lines), base_color=INK_DARK, colorize=True)
     else:
         ss_plays_txt.text = wt_ss.get("no_plays") or "No plays recorded yet."
@@ -7919,7 +8817,7 @@ def open_help_modal():
             hhd.text = _no_bang(sc.get("heading", ""))
             raw_lines = list((sc.get("lines") or [])[:3])
             if idx_h == 2 and len(raw_lines) >= 2 and "U:" not in " ".join(raw_lines):
-                raw_lines[1] = raw_lines[1].replace("Tab: toggle stat sheet.", "Tab: stat sheet. U: mute SFX.")
+                raw_lines[1] = raw_lines[1].replace("Tab: toggle stat sheet.", "Tab: your Stats. U: mute SFX.")
             lines = [textwrap.shorten(_no_bang(ln), width=78, placeholder="...") for ln in raw_lines]
             _apply_rich_text(hbd, chr(10).join(lines), base_color=INK_DARK, colorize=False)
         else:
@@ -7948,16 +8846,23 @@ def close_eow_modal(send_ans=True):
         ANS_Q.put(None)
 
 
+EOW_HELD_0716 = {}          # week -> {ticker: shares} at that week's close, for "up $40 this week" on shares held
+
+
 def open_eow_modal(eow_payload, blocking=True):
     wt_eow = WINDOW_TEXT_061.get("end_of_week") or {}
     wk = int(eow_payload.get("week", 1) or 1)
     secs = wt_eow.get("sections") or ["ROZ'S LINE", "THIS WEEK'S NUMBERS", "NEXT"]
     eow_title_txt.text = _no_bang((wt_eow.get("title") or "Week {week} Closed").format(week=wk)).upper()
+    _me_eow = getattr(gp.PLAY.get("me"), "name", "You")
+    _t81 = gp.PLAY.get("table")
     eow_sec1_hd.text = secs[0]
     eow_sec2_hd.text = secs[1]
     eow_sec3_hd.text = secs[2]
 
-    roz_wrap = chr(10).join(textwrap.wrap(_no_bang(eow_payload.get("roz_line") or f"Week {wk} settles across Crosstown."), width=62)[:3])
+    # hand play: three narrow lines cut Roz in mid-sentence while half the window stood empty
+    _roz16 = re.sub(r"([.!?)])?\s{2,}", lambda m: (m.group(1) or ".") + " ", _no_bang(eow_payload.get("roz_line") or f"Week {wk} settles across Crosstown.").strip())
+    roz_wrap = wrap_lines_0716(_roz16, 98, 3)
     _apply_rich_text(eow_roz_txt, roz_wrap, base_color=INK_DARK, colorize=True)
 
     cash_v = float(eow_payload.get("cash", 0.0) or 0.0)
@@ -7977,8 +8882,74 @@ def open_eow_modal(eow_payload, blocking=True):
     hl_raw = str(eow_payload.get("herald_line") or "").strip()
     if hl_raw.upper().startswith("HERALD:"):
         hl_raw = hl_raw[7:].strip()
+    # 0.7.16 r2 (hand play as a 12-year-old; Michael: "stock market stuff is not updated"): the week's numbers in
+    # plain words, with the shares and the regular/overtime hours that the window left out.
+    hl_raw = hl_raw.rstrip(" |").replace(" | ", ": ")
     hl_row = f"Herald: {_no_bang(hl_raw)}" if hl_raw else ""
-    num_lines = [cash_row, rent_row, hrs_row, nw_row] + ([textwrap.shorten(hl_row, width=62, placeholder="...")] if hl_row else [])
+    m_rent = re.match(r"^Rent:\s*Schedule\s*(\$[0-9,]+)/mo\s*\(due Wk (\d+)\)", rent_row)
+    if m_rent:
+        rent_row = (f"Rent: {m_rent.group(1)}, paid this week" if int(m_rent.group(2)) == wk
+                    else f"Rent: {m_rent.group(1)} a month, next due in week {m_rent.group(2)}")
+    try:
+        _sp = int(eow_payload.get("hours_spent", 0))
+        _reg = int(LATEST_STATE.get("hours") or 0)
+        if _reg > 0:
+            hrs_row = (f"Hours worked: {_sp} ({_sp - _reg} of them overtime, which adds Burnout)" if _sp > _reg
+                       else f"Hours worked: {_sp} of your {_reg}")
+    except Exception:
+        pass
+    # r2: on a rent week some $200 more than the rent left the purse and no window said for what
+    bills_row = ""
+    try:
+        _bl = dict(getattr(gp.PLAY.get("me"), "sunday_bills16", None) or {})
+        _out = [f"{k} ${-v:,}" for k, v in _bl.items() if v < 0]
+        _in = [f"{k} ${v:,}" for k, v in _bl.items() if v > 0]
+        # one row each: joined up, a rent week ran past two lines and lost what Sunday paid you
+        bills_row = chr(10).join(x for x in (
+            wrap_lines_0716("Sunday's bills: " + ", ".join(_out), 98, 3) if _out else "",
+            wrap_lines_0716("Sunday paid you: " + ", ".join(_in), 98, 2) if _in else "") if x)
+    except Exception:
+        bills_row = ""
+    stock_row = ""
+    try:
+        _me = gp.PLAY.get("me")
+        _pr = gp.PLAY.get("prices") or {}
+        _pv = gp.PLAY.get("prices_prev") or {}
+        _held = {t: int(q) for t, q in (getattr(_me, "portfolio", {}) or {}).items() if int(q) > 0}
+        if _held:
+            _now = sum(q * float(_pr.get(t, 0)) for t, q in _held.items())
+            # only shares you already held last Sunday can have gained or lost this week (shares bought this
+            # week were bought at this week's price)
+            _old = EOW_HELD_0716.get((_me_eow, wk - 1)) or {}
+            _d = sum(min(q, int(_old.get(t, 0))) * (float(_pr.get(t, 0)) - float(_pv.get(t, _pr.get(t, 0))))
+                     for t, q in _held.items())
+            _mv = (f" (up ${_d:,.0f} this week)" if _d > 0.5 else (f" (down ${-_d:,.0f} this week)" if _d < -0.5 else ""))
+            stock_row = "Stocks: " + ", ".join(f"{q} {t}" for t, q in _held.items()) + f", worth ${_now:,.0f}{_mv}"
+        EOW_HELD_0716[(_me_eow, wk)] = dict(_held)
+    except Exception:
+        stock_row = ""
+    _debt16 = float(getattr(gp.PLAY.get("me"), "debt", 0) or 0)
+    nw_row = (f"Everything you own: {_fmt_money(eow_payload.get('net_worth', 0.0))}"
+              + (f", after ${_debt16:,.0f} of debt" if _debt16 > 0 else ""))
+    # r2 (Dexter; hand play): Roz tells the rivals' promotions and never yours
+    promo_row = ""
+    try:
+        for _ev in (gp.PLAY.get("week_events_by_week") or {}).get(wk, {}).get(getattr(gp.PLAY.get("me"), "name", "You"), []) or []:
+            if _ev.get("type") == "promo":
+                promo_row = f"Your promotion: Tier {_ev.get('tier')}, {_ev.get('job')}"
+    except Exception:
+        promo_row = ""
+    # 0.7.17: the 401k's Sunday line and what Auto-Invest did on Monday
+    r17_row = ""
+    try:
+        if gp.R17 is not None:
+            _ls17 = gp.R17.sunday_lines(gp.PLAY.get("me"))
+            r17_row = chr(10).join(wrap_lines_0716(x, 98, 2) for x in _ls17 if x)
+    except Exception:
+        r17_row = ""
+    num_lines = (([promo_row] if promo_row else []) + [cash_row] + ([bills_row] if bills_row else [])
+                 + ([] if bills_row and "rent $" in bills_row else [rent_row]) + [hrs_row] + ([wrap_lines_0716(stock_row, 98, 2)] if stock_row else []) + ([r17_row] if r17_row else []) + [nw_row]
+                 + ([wrap_lines_0716(hl_row, 98, 2)] if hl_row else []))
     _apply_rich_text(eow_nums_txt, chr(10).join(num_lines), base_color=INK_DARK, colorize=True)
 
     eow_stat_txt.text = _no_bang(wt_eow.get("stat_sheet_button") or "Stat Sheet")
@@ -7989,6 +8960,13 @@ def open_eow_modal(eow_payload, blocking=True):
         c_lbl = wt_eow.get("finish_season_button") or "Read Final Herald"
     else:
         c_lbl = (wt_eow.get("continue_button") or "Start Week {next_week}").format(next_week=wk + 1)
+        if eow_payload.get("may_end"):
+            c_lbl = "See What Happens"       # Dexter: "Start Week 15" was a promise the game did not keep
+    if _t81 is not None:                                    # everybody reads their own week, one after the other
+        _left = [q for q in _t81.people() if not getattr(q, "burnout_lost", False)]
+        _i = next((i for i, q in enumerate(_left) if q.name == _me_eow), len(_left))
+        if _i + 1 < len(_left):
+            c_lbl = f"Next: {_left[_i + 1].name.split()[0]}"
     eow_cont_txt.text = f"{_no_bang(c_lbl)}"
     eow_cont_btn.on_click = Func(close_eow_modal, True)
 
@@ -8001,20 +8979,21 @@ def _format_rival_event_caption(who_short, ev):
     wt_r = (WINDOW_TEXT_061.get("rival_turn_captions") or {}).get("templates") or {}
     et = str(ev.get("type") or "")
     raw_cap = _no_bang(str(ev.get("caption") or ""))
-    if raw_cap:
-        return textwrap.shorten(raw_cap, width=62, placeholder="...")
+    if raw_cap:                                      # 0.8.0 r2 (PC-Ops): "Sloane landed on Market Pulse: You rolled 2" was Sloane's roll
+        raw_cap = re.sub(r"\bYou rolled\b", f"{who_short} rolled", raw_cap)
+        return wrap_lines_0716(raw_cap, 62, 2)
     if et == "move":
         t = wt_r.get("move") or "{name} walked to {space}."
-        return textwrap.shorten(_no_bang(t.format(name=who_short, roll=ev.get("roll", "?"), space=ev.get("space", "Crosstown"))), width=62, placeholder="...")
+        return wrap_lines_0716(_no_bang(t.format(name=who_short, roll=ev.get("roll", "?"), space=ev.get("space", "Crosstown"))), 62, 2)
     if et == "shortcut":
         t = wt_r.get("shortcut") or "{name} cut across Crosstown Station to {space}."
-        return textwrap.shorten(_no_bang(t.format(name=who_short, space=ev.get("space", "Crosstown"))), width=62, placeholder="...")
+        return wrap_lines_0716(_no_bang(t.format(name=who_short, space=ev.get("space", "Crosstown"))), 62, 2)
     if et == "card":
         t = wt_r.get("card_played") or "{name} played {card} ({effect_short})."
-        return textwrap.shorten(_no_bang(t.format(name=who_short, card=ev.get("name", "Card"), effect_short=ev.get("effect_text", "resolved"))), width=62, placeholder="...")
+        return wrap_lines_0716(_no_bang(t.format(name=who_short, card=ev.get("name", "Card"), effect_short=ev.get("effect_text", "resolved"))), 62, 2)
     if et == "promo":
         t = wt_r.get("promoted") or "{name} promoted to Tier {tier}: {job}."
-        return textwrap.shorten(_no_bang(t.format(name=who_short, tier=ev.get("tier", ""), job=ev.get("job", ""))), width=62, placeholder="...")
+        return wrap_lines_0716(_no_bang(t.format(name=who_short, tier=ev.get("tier", ""), job=ev.get("job", ""))), 62, 2)
     return f"{who_short} took a turn in Crosstown."
 
 
@@ -8070,6 +9049,13 @@ def _show_rival_replay_step(step_info):
         c_tex, _ = get_or_make_kawaii_card_tex(c_dict, act=act_ev, ch=ch_val, eff_str=eff_s, rules_txt=rules_s, cc=cc_val)
         rival_inset_art.texture = c_tex
         rival_card_inset.enabled = True
+        try:                                                     # 0.8.2: the same whole card you see beside your own play window
+            import grindline_fullart080 as _fa82
+            _f_tx, _f_ratio = _fa82.texture(c_dict, act_ev, cname)
+            rival_inset_art.texture = _f_tx
+            rival_inset_art.scale = (0.330 * _f_ratio, 0.330)
+        except Exception as _f_exc:
+            print(f"[grindline3d] rival's whole card: {_f_exc}")
         _raw_cost_s = str(ev.get("cost") or "").strip()
         if cc_val > 0 and _raw_cost_s:
             _cost_disp = re.sub(r"(?<![+-])\$(\d)", r"-$\1", _raw_cost_s)
@@ -8272,7 +9258,7 @@ def _refresh_rivals_card():
             who_nm, line = rows[i]
             rivals_row_dots[i].color = RIVAL_COL.get(who_nm, BRASS_HI)
             rivals_row_dots[i].enabled = True
-            rivals_row_txts[i].text = textwrap.shorten(str(line), width=53, placeholder="...")
+            set_fitted_0716(rivals_row_txts[i], str(line), 53)
             rivals_row_txts[i].enabled = True
         else:
             rivals_row_dots[i].enabled = False
@@ -8419,13 +9405,92 @@ def _extract_heart_finale(heart_obj, money):
     ][:2]
     return {
         "shape": shape,
-        "shape_line": sh.get("line", ""),
+        "shape_line": sh.get("line", "").replace("Twenty-four weeks", f"{int(LATEST_STATE.get('week') or 24)} weeks"),
         "milestones": ms,
         "dream_line": dream_line,
         "money_line": money_line,
         "cast_lines": cast_lines,
         "mem_lines": mem_lines,
     }
+
+
+_FINALE_WORDS = {                                        # Shakespeare, grindline_brink-and-last-page_words_SHK_v1.json
+    "buttons": {"new": "Play Again", "same": "Same Town Again", "quit": "Quit to Desktop"},
+    "how_won": {"Four-Meter Finish": "Money, Clout, Study and Joy, all at the top at once.",
+                "Early Retirement": "The Loft, no debt, plenty put by, and happy about it.",
+                "Corner Office": "The top job, the name to go with it, and the money.",
+                "Polymath": "Top marks in {tracks} subjects, and a life besides.",
+                "Market Singularity": "A fortune in shares, and one very good week."}}
+
+
+def _tie_words(tie, my_name):
+    """r2: two got there on the same Sunday. One line for the last page, in Shakespeare's words; "" when you were not in it."""
+    rows = (tie or {}).get("rows") or []
+    if len(rows) < 2 or my_name not in [r[0] for r in rows]:
+        return ""
+    win = rows[0]
+    you = win[0] == my_name
+    other = max(rows[1:], key=lambda r: (-r[1], r[2])) if you else win
+    who, (_n, week_w, money_w), (_m, week_l, money_l) = str(other[0]).split()[0], win, (other if you else next(r for r in rows if r[0] == my_name))
+    if tie.get("brink_first") and week_w < week_l:
+        return f"{who} got there too, but you were On the Brink first." if you else f"You got there too, but {who} was On the Brink first."
+    n = int(round(money_w - money_l))
+    end = f"{'You' if you else who} had ${n:,} more, not counting keepsakes." if n >= 1 else f"{'Your' if you else who + chr(39) + 's'} four meters were better."
+    return (f"You and {who} got there the same week. " + end)
+
+
+def _paint_finale_page(res, me, nw, prices, deeds_by_id, district, win_wk, win_name, heart):
+    """0.7.17 (Dexter): the last page is painted as one picture: who you became, the people, then who won. If anything
+    is missing the old page stays, so a season always gets an ending."""
+    old = [finale_ear_l_txt, finale_ear_r_txt, finale_mast_txt, finale_date_l_txt, finale_dist_txt, finale_date_r_txt,
+           finale_kicker_txt, finale_head_txt, finale_deck_txt, finale_byline_txt, finale_story_txt, finale_box1_hd,
+           finale_standings_txt, finale_box2_hd, finale_roz_txt, finale_ctse_txt]
+    try:
+        import grindline_finale_page as _fp
+        data = LATEST_STATE.get("data") or gp.PLAY.get("data") or DATA
+        seats = []
+        for q in (LATEST_STATE.get("players") or SEASON_PLAYERS or []):
+            m = q.meters(data, prices, deeds_by_id)               # Gandor 12-22: the same numbers as the top bar ...
+            jk = max(0, q.meters(data, prices, deeds_by_id, include_legacy=True)["joy"] - m["joy"])     # ... and the keepsakes beside them
+            job = ""
+            try:
+                job = q.path["titles"][q.tier - 1]
+            except Exception:
+                pass
+            seats.append(dict(name=str(q.name).split()[0], you=q is me, job=job, worth=q.net_worth(prices, deeds_by_id, include_legacy=True),
+                              meters=[m["bankroll"], m["clout"], m["credentials"], m["joy"]], joy_keep=int(jk)))
+        cash, stocks = float(me.cash), float(me.portfolio_value(prices))
+        keep = float(sum(v for k, v in me.legacy_tiles if k == "cash")); debt = float(me.debt)
+        k401 = float(gp.R17.net_worth(me)) if gp.R17 is not None else 0.0
+        rest = nw - cash - stocks - keep - k401 + debt
+        parts = [("cash", cash)] + [(n, v) for n, v in (("stocks", stocks), ("401k", k401), ("home and property", rest), ("keepsakes", keep), ("debt", -debt)) if abs(v) >= 1]
+        how = str((res or {}).get("win_cond") or "")
+        why = ""
+        n_tr = int(((data.get("win_conditions") or {}).get("polymath") or {}).get("min_tracks") or 3)
+        how_line = str(_FINALE_WORDS["how_won"].get(how, how)).replace("{tracks}", {2: "two", 3: "three", 4: "four"}.get(n_tr, str(n_tr)))
+        you = bool(win_name) and me is not None and win_name == me.name
+        part = (lambda k: gp.R17.get(k) if gp.R17 is not None else None)
+        story18, fin18 = part("story"), part("finish")                                # 0.7.18: how the story came out, and the weeks after the win
+        gp.PLAY["player_name"] = str(LATEST_STATE.get("player_display_name") or "You")
+        lines18 = story18.last_page() if story18 is not None else []
+        two18 = fin18.last_page(int(getattr(gp.HEART, "milestone", 0) or 0) >= 3) if fin18 is not None else None
+        why = _tie_words(gp.PLAY.get("tie"), me.name if me is not None else "")
+        h = heart or {"shape": how or "The Season Is Over", "shape_line": "Every receipt tells the story."}
+        im = _fp.paint(dict(week=win_wk, weeks=int((LATEST_STATE.get("mode") or {}).get("weeks") or 0), district=district,
+                            shape=h["shape"], shape_line=h.get("shape_line") or "", dream=h.get("dream_line"), people=list(h.get("cast_lines") or []) + lines18[1:], story=(lines18 or [None])[0],
+                            memory=None if lines18 else (h.get("mem_lines") or [None])[0], headline=(two18 or {}).get("headline"), under=(two18 or {}).get("under"),
+                            now=int(LATEST_STATE.get("week") or win_wk) if two18 else win_wk, money_line=h.get("money_line"), winner=win_name, win_how=how_line, win_why=why,
+                            you_won=you, reader=(str(me.name).split()[0] if gp.PLAY.get("table") is not None and me is not None else None), worth=nw, worth_parts=parts, seats=seats))
+        finale_sheet_ent.texture = Texture(im)
+        for t in old:
+            t.enabled = False
+        for e in FINALE_CELLS_0716:                  # hand play, week 22: the old table of numbers lay on top of the new page
+            destroy(e)
+        FINALE_CELLS_0716.clear()
+    except Exception as exc:
+        print("[finale page] kept the old page:", repr(exc))
+        for t in old:
+            t.enabled = True
 
 
 def show_herald_finale(res, preview_mode=False):
@@ -8474,19 +9539,19 @@ def show_herald_finale(res, preview_mode=False):
             "CROSSTOWN SPECIAL EDITION · SUNDAY FINALE PREVIEW"
         )
         headline = f"WEEK {win_wk} EDITION — EVERY RECEIPT TELLS THE STORY"
-    finale_head_txt.text = textwrap.shorten(headline, width=54, placeholder="...")
+    set_fitted_0716(finale_head_txt, headline, 54)
 
     heart_info = _extract_heart_finale(getattr(gp, "HEART", None), nw)
     if heart_info:
         dek = f"Life Shape: {heart_info['shape']}  ·  Dream: {heart_info['milestones']}/3  ·  Your Net Worth: ${nw:,.0f}"
     else:
         dek = f"Season Standings Sealed  ·  Your Net Worth: ${nw:,.0f}"
-    finale_deck_txt.text = textwrap.shorten(dek, width=82, placeholder="...")
+    set_fitted_0716(finale_deck_txt, dek, 82)
     finale_byline_txt.text = f"BY THE HERALD DESK · REPORTED FROM {district.upper()}, CROSSTOWN"
 
     story_paras = []
     if win_name:
-        story_paras.append(f"{win_name} crossed the tape via {(res or {}).get('win_cond', 'Crosstown milestones')} in Week {win_wk}.")
+        story_paras.extend(_finale_why_0716(win_name, str((res or {}).get("win_cond") or ""), win_wk))
     else:
         _n_f = int((LATEST_STATE.get("mode") or {}).get("weeks") or 24) or win_wk
         story_paras.append(f"{_n_f} weeks across Crosstown closed with ledgers stamped and lights on along the avenue.")
@@ -8499,13 +9564,18 @@ def show_herald_finale(res, preview_mode=False):
             story_paras.append(heart_info["money_line"])
         if heart_info["cast_lines"]:
             story_paras.append(heart_info["cast_lines"][0])
+        if gp.R17 is not None and gp.R17.get("story") is not None:
+            story_paras.extend(gp.R17.get("story").last_page()[:1])
         for mline in heart_info["mem_lines"][:1]:
             story_paras.append(f"* {mline}")
 
     wrapped_story = []
     for para in story_paras:
-        wrapped_story.extend(textwrap.wrap(para, width=52) or [""])
-    finale_story_txt.text = chr(10).join(wrapped_story[:9])
+        _w16 = textwrap.wrap(para, width=66) or [""]
+        if len(wrapped_story) + len(_w16) <= 13:            # a paragraph goes in whole or not at all
+            wrapped_story.extend(_w16)
+    finale_story_txt.scale = 0.72
+    finale_story_txt.text = chr(10).join(wrapped_story)
 
     st_lines = list(LATEST_STATE.get("standings_lines") or [])
     compact_st = []
@@ -8515,7 +9585,7 @@ def show_herald_finale(res, preview_mode=False):
         else:
             compact_st.append(sl.strip())
     finale_standings_txt.scale = 0.62
-    finale_standings_txt.text = chr(10).join(compact_st[:5]) or "Standings sealed."
+    finale_standings_txt.text = "" if _finale_table_0716(compact_st) else (chr(10).join(compact_st[:5]) or "Standings sealed.")
 
     roz_bits = []
     for _hl in list(LATEST_STATE.get("herald_lines") or [])[:1]:
@@ -8526,8 +9596,8 @@ def show_herald_finale(res, preview_mode=False):
         roz_bits.append("Roz Tuttle on the Sunday desk: Crosstown remembers every errand, every late shift, every kept promise.")
     wrapped_roz = []
     for rb in roz_bits:
-        wrapped_roz.extend(textwrap.wrap(rb, width=38) or [""])
-    finale_roz_txt.text = chr(10).join(wrapped_roz[:4])
+        wrapped_roz.append(wrap_lines_0716(str(rb).replace(" | ", ": "), 44, 3 if len(roz_bits) == 1 else 2))
+    finale_roz_txt.text = chr(10).join(wrapped_roz)
 
     stock_bits = []
     for s_obj in (LATEST_STATE.get("data", DATA).get("stocks") or []):
@@ -8539,14 +9609,72 @@ def show_herald_finale(res, preview_mode=False):
             stock_bits.append(f"{tk} ${pv:,.0f}")
     ctse_line = "CTSE CLOSING TAPE:  " + ("   ·   ".join(stock_bits) if stock_bits else "EXCHANGE CLOSED")
     finale_ctse_txt.position = (-0.594, -0.214, -0.02)
-    finale_ctse_txt.text = textwrap.shorten(ctse_line, width=86, placeholder="...")
+    set_fitted_0716(finale_ctse_txt, ctse_line, 86)
 
+    _paint_finale_page(res, me, nw, prices, deeds_by_id, district, win_wk, win_name, heart_info)
     finale_new_btn.on_click = Func(restart_season, None)
     finale_same_btn.on_click = Func(restart_season, SEED)
     finale_quit_btn.on_click = application.quit
     tooltip_root.enabled = False
     herald_tooltip_root.enabled = False
     finale_root.enabled = True
+
+
+FINALE_CELLS_0716 = []
+WIN_WHY_0716 = {
+    "Four-Meter Finish": "That takes Bankroll, Clout, Credentials and Joy all full in the same week.",
+    "Early Retirement": "That takes a full Bankroll, a lot of Joy, no debt, and the Harborline Loft paid for.",
+    "Corner Office": "That takes a Tier 6 job, top Clout, and a high Bankroll and Joy.",
+    "Polymath": "That takes full Credentials, three study tracks, and a high Bankroll and Joy.",
+    "Market Singularity": "That takes a fortune in stocks, cashed in on a boom week.",
+}
+
+
+def _finale_why_0716(win_name, win_cond, win_wk):
+    """Hand play, week 18: the season ended on "crossed the tape via Early Retirement" with no word on what that is or
+    how close the player had been."""
+    you = win_name.upper() == "YOU"
+    nice = win_cond or "the best season"
+    out = [f"{'You win' if you else win_name + ' wins'} the season in week {win_wk} with {nice}. "
+           + next((v for k, v in WIN_WHY_0716.items() if k.lower().replace("-", " ") in nice.lower().replace("-", " ")), "")]
+    if not you:
+        try:
+            import grindline_ui076 as _u76
+            mine = next((x for x in _u76._rows() if x.get("is_you")), None)
+            if mine:
+                b = _u76._badge_words(mine.get("badge"))
+                out.append(f"You were {mine['pct']}% of the way to {mine['label']}" + (f" ({b})." if b else "."))
+        except Exception:
+            pass
+    return [x.strip() for x in out]
+
+
+def _finale_table_0716(rows):
+    """The final standings in real columns: they were one text with spaces, so no number stood under its heading."""
+    for e in FINALE_CELLS_0716:
+        destroy(e)
+    FINALE_CELLS_0716.clear()
+    got = []
+    for ln in rows:
+        m = re.match(r"^(.+?)\s+(\d)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(-?\$?-?[\d,]+)\s*$", str(ln))
+        if m:
+            got.append(m.groups())
+    if not got:
+        return False
+    xs = (0.122, 0.262, 0.330, 0.392, 0.448, 0.504, 0.592)
+    heads = ("", "Tier", "Bankroll", "Clout", "Cred", "Joy", "Cash")
+
+    def cell(t, x, y, right, sc, col):
+        FINALE_CELLS_0716.append(Text(str(t), parent=finale_root, position=(x, y, -0.02), origin=(0.5 if right else -0.5, 0),
+                                      scale=sc, color=col))
+    for x, h in zip(xs, heads):
+        cell(h, x, 0.072, h != "", 0.54, MUTED_INK)
+    for i, g_ in enumerate(got[:5]):
+        y = 0.048 - i * (0.024 if len(got) <= 4 else 0.0195)
+        cash = str(g_[6]).replace("$", "")
+        for j, (x, v) in enumerate(zip(xs, g_[:6] + ((f"-${cash[1:]}" if cash.startswith("-") else f"${cash}"),))):
+            cell(v, x, y, j > 0, 0.64, INK_DARK)
+    return True
 
 
 def _drain_queue(q_obj):
@@ -8593,6 +9721,9 @@ def restart_season(new_seed=None):
     gp.PROPERTY = None
     gp.TRAVELLERS = None
     gp.LOTTERY = None
+    for _seen in ((globals().get("UI073_STATE") or {}).get("seen_bumps"), (globals().get("UI075_STATE") or {}).get("seen")):
+        if _seen is not None:
+            _seen.clear()                    # weeks start again: last season's bumps and rents are not these
 
     SEASON_PLAYERS.clear()
     SAY_BUFFER.clear()
@@ -8655,7 +9786,7 @@ def restart_season(new_seed=None):
     toast_root.enabled = False
 
     hud_title.text = f"GRINDLINE · WK 1 · S{SEED}"
-    WORKER_THREAD = threading.Thread(target=engine_worker, daemon=True)
+    WORKER_THREAD = threading.Thread(target=_engine_worker_guarded, daemon=True)
     WORKER_THREAD.start()
 
 
@@ -8692,6 +9823,9 @@ def _emit_post_play_toast(p):
         bits.append(f"-{dh}h")
     if dcash != 0:
         bits.append(f"+${dcash:,}" if dcash > 0 else f"-${-dcash:,}")
+    k80 = int((getattr(p, "k401", None) or {}).get("you_total", 0) or 0) - int(snap_old.get("k401", 0) or 0)
+    if k80 > 0 and dcash > 0:                                 # Oracle, week 4: the card said +$224 and $217 came
+        bits[-1] += f" after ${k80:,} into your 401k"
     if dclt != 0:
         bits.append(f"Clout {dclt:+d}")
     if dcrd != 0:
@@ -8707,7 +9841,11 @@ def _emit_post_play_toast(p):
         play_sfx("payday", min_interval=0.15)
     if "CLEAN_HUD" in globals() and CLEAN_HUD is not None:
         CLEAN_HUD.spawn_deltas(cash=dcash, joy=djoy, clout=dclt, cred=dcrd, x=0.0, y=0.12)
-    show_action_toast(f"Played {cname}: {summary}")
+    _ov80 = ""
+    if gp.RL.on() is not None and gp.RL.on().new080:                      # 0.8.0 (Oracle): points over the top were paid in cash without a word
+        _e80, _w80 = gp.RL.on().take_over()
+        _ov80 = ". " + " and ".join(f"{n} {dict(joy='Joy', clout='Clout', cred='Cred')[k]}" for k, n in _e80.items()) + " didn't fit, so you got cash instead" if _w80 else ""
+    show_action_toast(f"Played {cname}: {summary}{_ov80}", 4.2 if _ov80 else 3.2)
 
 
 def choose_candidate(cand):
@@ -8718,6 +9856,7 @@ def choose_candidate(cand):
         sn = _snapshot_player_for_toast(me_p) or {}
         sn["card_name"] = card.get("name") or act.title()
         sn["ch"] = ch
+        sn["k401"] = (getattr(me_p, "k401", None) or {}).get("you_total", 0) if me_p else 0
         LATEST_STATE["pending_play_snap"] = sn
         play_sfx("card_play", min_interval=0.04)
         _hb = int(LATEST_STATE.get("hours", 40) or 40)
@@ -8730,6 +9869,17 @@ def choose_candidate(cand):
     LATEST_STATE["waiting_pick"] = False
     clear_hand_ui()
     ANS_Q.put(cand)
+
+
+def spare_hours_words_0717(spare, lead=True):
+    import grindline_ux0713 as _ux
+    me_p, wk = gp.PLAY.get("me"), int(LATEST_STATE.get("week", 1) or 1)
+    part = gp.R17.get("projects") if gp.R17 is not None else None
+    ap = part.active(me_p) if part is not None and me_p is not None else None
+    return _ux.spare_hours_line(spare, idle_cap=getattr(gp.SYS062, "idle_cap", None),
+                                extra_shift=getattr(me_p, "extra_shift_week", 0) != wk,
+                                project=bool(ap and part.why_not_work(me_p, spare) is None), lead=lead,
+                                spent=LATEST_STATE.get("hours_spent"))
 
 
 def request_end_week(force=False):
@@ -8745,12 +9895,13 @@ def request_end_week(force=False):
     )
     if (not force) and unused_base > 0 and (has_playable_in_base or unused_base >= 4):
         endweek_confirm_title.text = f"End with {unused_base} hours unused?"
-        if has_playable_in_base:
-            endweek_confirm_sub.text = f"You still have playable cards that fit in your {hrs}h regular week."
-        else:
-            endweek_confirm_sub.text = f"You have {unused_base}h of regular time left before Sunday."
+        sub_s = ("You can still play a card. " if has_playable_in_base else "") + spare_hours_words_0717(unused_base, lead=False)
+        endweek_confirm_sub.scale = 0.92
+        endweek_confirm_sub.text = chr(10).join(wrap_to_width_0716(sub_s, 0.68, 0.92))
         endweek_confirm_root.enabled = True
         return
+    if (not force) and unused_base > 0 and not endweek_confirm_root.enabled:
+        show_action_toast(spare_hours_words_0717(unused_base), 2.6)        # a hint on the way out, no question
     endweek_confirm_root.enabled = False
     choose_candidate(None)
 
@@ -8761,6 +9912,29 @@ def cancel_end_week_prompt():
 
 endweek_yes_btn.on_click = Func(request_end_week, True)
 endweek_no_btn.on_click = cancel_end_week_prompt
+
+
+def _overtime_facts_0717(ch):
+    """The numbers the engine will judge this card by (grindline_play keeps them in PLAY["overtime"])."""
+    o = gp.PLAY.get("overtime") or {}
+    me_p = gp.PLAY.get("me")
+    st = getattr(me_p, "gear074", None) or {}
+    ear = "earbuds" if getattr(me_p, "_gear074", None) == "sg_earbuds" and not st.get("earbud_block_used") else ""
+    return dict(new_total=int(LATEST_STATE.get("hours_spent", 0)) + int(ch), reg_hours=int(LATEST_STATE.get("hours", 28)),
+                burnout_cards=int(o.get("cards", 0)), free_hours=int(o.get("free", 0)),
+                family_table=bool(getattr(getattr(gp, "G076", None), "family", False))), ear, bool(o.get("off"))
+
+
+def overtime_burnout_0717(ch):
+    import grindline_ux0713 as _ux
+    kw, ear, off = _overtime_facts_0717(ch)
+    return 0 if (off or ear) else _ux.overtime_burnout(**kw)[1]
+
+
+def overtime_words_0717(ch):
+    import grindline_ux0713 as _ux
+    kw, ear, off = _overtime_facts_0717(ch)
+    return "Overtime, and no Burnout this week." if off else _ux.overtime_note(blocked=ear, **kw)
 
 
 def update_hours_bar_and_ghost(preview_ch=0, playable=True):
@@ -8801,13 +9975,20 @@ def update_hours_bar_and_ghost(preview_ch=0, playable=True):
         if not playable:
             hrs_txt.text = f"{hs} -> {new_tot} / {hb}h (Needs {preview_ch}h)"
         elif enters_ot:
-            b_add = max(1, ot_added // 2)
-            hrs_txt.text = f"{hs} -> {new_tot} / {hb}h (+{ot_added}h OT · +{b_add} Burnout)"
+            b_add = overtime_burnout_0717(preview_ch)         # 0.7.17: one Burnout a card, not one for every two hours
+            hrs_txt.text = f"{hs} + {preview_ch} of {hb} hours: overtime, " + (f"+{b_add} Burnout" if b_add else "no Burnout")
         else:
             hrs_txt.text = f"{hs} -> {new_tot} / {hb}h (Cost: {preview_ch}h)"
     else:
         hrs_ghost.enabled = False
-        hrs_txt.text = f"Hours: {hs}/{hb}h (+{max(0, hm - hb)}h OT)"
+        hrs_txt.text = f"Hours: {hs} of {hb} (+{max(0, hm - hb)} overtime)"
+    if LATEST_STATE.get("hours_week") != LATEST_STATE.get("week"):
+        # 0.7.16 (GEM-613 item 10, NetRunner): before the week's cards are dealt the bar read "0/40h" and then
+        # changed to the real figure (28h, 29h...) once the commute and the headline had taken their hours.
+        hrs_ghost.enabled = False
+        hrs_std.scale_x = 0.002
+        hrs_ot.scale_x = 0.001
+        hrs_txt.text = "Hours: set after your move"
 
 
 def set_highlighted_card(slot_i):
@@ -8841,6 +10022,14 @@ def set_highlighted_card(slot_i):
     card_obj = sel.get("card") or {}
     c_inf = _card_info_061(card_obj.get("id", ""), sel["name"])
     eff_061 = c_inf.get("effect_line") or sel["eff"]
+    # hand play: a starting rare pays half in Act 1 and three quarters in Act 2; the written line kept the full price
+    # (Competing Offer Match read "+$600" here, "+$450" in the hand, and paid $450)
+    try:
+        _pay16 = int(card_obj.get("cash") or 0)
+        if _pay16 > 0 and eff_061.count("+$") == 1:
+            eff_061 = re.sub(r"\+\$[0-9,]*[0-9]", f"+${_pay16:,}", eff_061)
+    except Exception:
+        pass
     flav_061 = c_inf.get("flavor") or ""
 
     big_card_art.texture = sel["tex"]
@@ -8851,41 +10040,56 @@ def set_highlighted_card(slot_i):
     cost_bits = [f"{sel['ch']}h"]
     if sel.get("cc", 0) > 0:
         cost_bits.append(f"-${sel['cc']:,}")
+    # 0.7.16 r2 (hand play; Dexter saw the same on Night Class): the written card lines assume an 8-hour shift, so
+    # Closing Shift read "10h" here while the hand card said 8h and the game took 8h. A shift now shows the hours and
+    # pay the game will really use; any other card whose written line starts with hours gets its real hours.
+    if sel.get("act") == "shift" and sel.get("eff"):
+        eff_061 = f"{sel['ch']}h · {sel['eff']}"
+    elif eff_061 and re.match(r"^\d+h\b", eff_061):
+        eff_061 = re.sub(r"^\d+h\b", f"{sel['ch']}h", eff_061)
     if eff_061 and re.match(r"^\d+h\b", eff_061):
-        stats_line = eff_061 + ("  ·  OVERTIME" if sel["ot"] else "")
+        stats_line = eff_061
     else:
-        stats_line = f"Cost: {' · '.join(cost_bits)}" + (f"  ·  {eff_061}" if eff_061 else "") + ("  ·  OVERTIME" if sel["ot"] else "")
-    _apply_rich_text(big_stats_txt, stats_line, base_color=INK_DARK, bold=True, colorize=True)
+        stats_line = f"Cost: {' · '.join(cost_bits)}" + (f"  ·  {eff_061}" if eff_061 else "")
+    # 0.7.17: a long effect goes onto a second line (it ran out of the frame), and is not said twice
+    _st_lines = wrap_to_width_0716(stats_line, PLAY_ROOM, 1.08, bold=True)[:3]
+    _apply_rich_text(big_stats_txt, chr(10).join(_st_lines), base_color=INK_DARK, bold=True, colorize=True)
 
-    wrapped_rules = chr(10).join(textwrap.wrap(_no_bang(sel["rules"]), width=42)[:3])
+    wrapped_rules = chr(10).join(wrap_to_width_0716(" ".join(_no_bang(sel["rules"]).split()), PLAY_ROOM, 1.02)[:4])
+    if len(_st_lines) > 1 and " ".join(str(sel["rules"]).split()) in " ".join(_st_lines):
+        wrapped_rules = ""
+    big_rules_txt.y = 0.104 - 0.036 * max(0, len(_st_lines) - 2)
     _apply_rich_text(big_rules_txt, wrapped_rules, base_color=INK_DARK, colorize=True)
 
     if flav_061:
-        wrapped_flav = chr(10).join(textwrap.wrap(f"\"{_no_bang(flav_061)}\"", width=46)[:2])
+        wrapped_flav = chr(10).join(wrap_to_width_0716(f"\"{_no_bang(flav_061)}\"", PLAY_ROOM, 0.92)[:2])
         _apply_rich_text(big_flavor_txt, wrapped_flav, base_color=MUTED_INK, italic=True, colorize=False)
     else:
         big_flavor_txt.text = ""
 
     if sel["playable"]:
-        warn_s = "Overtime alert: adds Burnout next cycle." if sel["ot"] else "Ready to play · Click Play Card"
+        warn_s = (overtime_words_0717(sel["ch"]) or "Overtime") if sel["ot"] else "Ready to play · Click Play Card"
+        _jump16 = jump_note_0716(card_obj)
+        if _jump16:
+            warn_s = _jump16
         _apply_rich_text(
-            big_warn_txt, warn_s,
-            base_color=color.rgb32(217, 119, 6) if sel["ot"] else color.rgb32(15, 118, 110),
+            big_warn_txt, _play_note(warn_s),
+            base_color=color.rgb32(150, 66, 0) if (sel["ot"] or _jump16) else color.rgb32(15, 118, 110),
             colorize=False,
         )
         big_play_btn.texture = UI_KIT_TEX.get("play_normal")
         big_play_btn.color = color.white
-        big_play_txt.text = "Play Card"
+        set_fitted_0716(big_play_txt, "Play Card", 21)
         big_play_txt.color = INK_DARK
         big_play_btn.on_click = Func(choose_candidate, sel["cand"])
         big_card_art.on_click = Func(choose_candidate, sel["cand"])
     else:
         rsn_s = _no_bang(sel.get("reason") or "Not playable right now")
-        _apply_rich_text(big_warn_txt, f"Cannot play: {rsn_s}", base_color=color.rgb32(190, 24, 93), colorize=False)
+        _apply_rich_text(big_warn_txt, _play_note(f"Cannot play: {rsn_s}"), base_color=color.rgb32(190, 24, 93), colorize=False)
         big_play_btn.texture = UI_KIT_TEX.get("end_disabled")
         big_play_btn.color = color.rgb32(215, 220, 230)
         short_rsn = rsn_s.split(":")[0].split("(")[0].strip()
-        big_play_txt.text = textwrap.shorten(short_rsn or "Locked", width=24, placeholder="...")
+        set_fitted_0716(big_play_txt, short_rsn or "Locked", 21)
         big_play_txt.color = color.rgb32(100, 116, 139)
         big_play_btn.on_click = Func(show_action_toast, f"Cannot play {sel['name']}: {rsn_s}", 2.2)
         big_card_art.on_click = big_play_btn.on_click
@@ -8894,7 +10098,7 @@ def set_highlighted_card(slot_i):
     update_hours_bar_and_ghost(sel["ch"], sel["playable"])
 
 
-big_close_btn.on_click = Func(set_highlighted_card, None)
+big_close_btn.on_click = lambda: set_highlighted_card(None)      # live lookup: later layers wrap it
 
 
 def _describe_card_for_ui(p, card, act, payload, ch, cc, shift_pay, playable=True, reason=""):
@@ -8912,6 +10116,11 @@ def _describe_card_for_ui(p, card, act, payload, ch, cc, shift_pay, playable=Tru
         rules = card.get("text") or f"Work a {ch}h shift on your {p.path['name']} ladder for +${pay_v} (+1 Clout)."
     elif act == "study" or (not playable and ctype == "study"):
         cr_gain = payload.get("cred", 6) if isinstance(payload, dict) and "cred" in payload else card.get("cred", 6)
+        try:                                 # r2 (Dexter; traced in hand play): the Credentials the game really adds
+            if playable and isinstance(payload, dict) and "cred" in payload and hasattr(gp, "study_gain_shown"):
+                cr_gain = int(gp.study_gain_shown(p, payload))
+        except Exception:
+            pass
         tr_nm = f" ({payload.get('track')} track)" if isinstance(payload, dict) and payload.get("track") else ""
         eff = f"+{cr_gain} Cred" + (f" -${cc}" if cc > 0 else "")
         rules = (card.get("text") or "Complete a night class step.") + f" Gains +{cr_gain} Credentials{tr_nm}" + (f", tuition ${cc}." if cc else ".")
@@ -8922,7 +10131,7 @@ def _describe_card_for_ui(p, card, act, payload, ch, cc, shift_pay, playable=Tru
         rules = gp.HEART.label("promise", payload, LATEST_STATE["week"]) if gp.HEART else f"Keep promise '{card.get('name')}' (due Wk {due_wk})."
     elif act == "milestone":
         ms = payload.get("ms", card)
-        eff = f"Dream {payload.get('part', 1)}/{payload.get('of', 1)}"
+        eff = f"Dream {payload.get('part', 1)}/{payload.get('of', 1)}" if int(payload.get("of", 1) or 1) > 1 else "Dream step"
         rules = gp.HEART.label("milestone", payload, LATEST_STATE["week"]) if gp.HEART else f"Advance your secret Ambition: {ms.get('name', 'Milestone')}."
     elif act == "item" or ctype == "item":
         eff = "USE ITEM"
@@ -8933,15 +10142,18 @@ def _describe_card_for_ui(p, card, act, payload, ch, cc, shift_pay, playable=Tru
         eff = f"-${cc} Shred" if cc > 0 else "Shred Self"
         rules = cp.get("play") or ("Sell watch: 1h, shred it, +$20." if cid == "knockoff" else "Spend time or cash to shred this clutter card from your deck.")
     elif ctype == "reckless":
-        bc = card.get("burnout_cost", 1)
-        eff = f"+${card.get('cash', 240)} +{bc}Burn"
-        rules = card.get("text") or f"Fast cash (+${card.get('cash', 240)}), but adds {bc} Burnout (-{5*bc} Joy until shredded)."
+        bc = int(card.get("burnout_cost", 0 if card.get("text") else 1) or 0)
+        ca = int(card.get("cash") or (0 if card.get("text") else 240))     # 0.7.17: "+6 hours" said "+$240" on its face
+        ebits = ([f"+${ca}" if ca > 0 else f"-${-ca}"] if ca else []) + ([f"+{card['bonus_hours']}h"] if card.get("bonus_hours") else []) \
+            + ([f"+{card['clout']} Clout"] if card.get("clout") else [])
+        eff = " ".join(ebits[:2] + ([f"+{bc}Burn"] if bc else []))
+        rules = card.get("text") or f"Fast cash (+${ca}), but adds {bc} Burnout (-{5*bc} Joy until shredded)."
     else:
         ebits = []
         if card.get("cash", 0) > 0:
             ebits.append(f"+${card['cash']}")
-        elif cc > 0:
-            ebits.append(f"-${cc}")
+        elif cc > 0 or card.get("cash", 0) < 0:                # 0.8.1, hand play: A Good Hour took $80 and its face didn't say so
+            ebits.append(f"-${cc if cc > 0 else -int(card['cash'])}")
         if card.get("clout"):
             ebits.append(f"+{card['clout']} Clout")
         if card.get("joy"):
@@ -8955,6 +10167,19 @@ def _describe_card_for_ui(p, card, act, payload, ch, cc, shift_pay, playable=Tru
         eff = " ".join(ebits[:2]) or act.upper()
         rules = card.get("text") or f"{card.get('name', act.title())}: {eff}."
 
+    if playable and act in ("study", "rest", "network"):      # 0.7.17, hand play week 13: "+6 Clout" with Clout full paid $60
+        try:
+            _rl17 = gp.RL.on()
+            line17 = gp._full_meter_line(p, act, card, payload) if _rl17 is not None and _rl17.pays_when_full() else None
+            if line17:
+                pay17 = re.search(r"\$[\d,]+", line17)
+                eff = f"+{pay17.group(0)} Full" if pay17 else eff
+                st17 = re.search(r"step (\d) of 2 on the (.+?) study", line17)
+                if st17 and pay17:
+                    eff = f"+{pay17.group(0)} Track {st17.group(1)}/2"
+                rules = line17.rstrip(".") + "."
+        except Exception as exc:
+            print(f"[full meter words] {exc}")
     return eff, rules, "  ·  ".join(tag_bits)
 
 
@@ -8976,9 +10201,14 @@ def _explain_unplayable_hand_card(p, card, rem_h, shift_h):
     elif ctype == "shift":
         ch = int(gp.DECK.shift_hours(card, shift_h) if gp.DECK else shift_h)
         reason = f"Not enough hours: needs {ch}h ({rem_h}h left incl. Overtime)."
+        if gp.HEART and "no_shift" in getattr(gp.HEART, "week_acts", ()):       # r2: 12h left and "needs 8h" read as a lie
+            reason = "You are away on your dream this week, so no shifts."
     elif ctype == "study":
         ch = 8
-        reason = "Already studied this week, or short on hours/tuition reserve." if rem_h >= 6 else f"Not enough hours: needs ~{ch}h ({rem_h}h left)."
+        if p.credentials >= 100:
+            reason = "Your Credentials are already full."
+        else:
+            reason = "One study card a week, and it needs enough hours and money." if rem_h >= 6 else f"Not enough hours ({rem_h}h left)."
     elif ctype == "clutter":
         cid = card.get("id", "burnout")
         cp = (gp.DECK.cp.get(cid, {}) if gp.DECK else {})
@@ -8989,18 +10219,20 @@ def _explain_unplayable_hand_card(p, card, rem_h, shift_h):
         else:
             reason = f"Not enough hours to clear: needs {ch}h ({rem_h}h left)."
     elif ctype == "reckless":
-        ch = int(card.get("hours", 4) or 4) + 4
+        ch = int(card["hours"] if card.get("hours") is not None else 4) + 4
         reason = f"Not enough hours (needs {ch}h) or clutter ratio too high."
     elif ctype == "rest":
-        ch = int(card.get("hours", 4) or 4)
+        ch = int(card["hours"] if card.get("hours") is not None else 4)
         reason = f"Not enough hours: needs {ch}h ({rem_h}h left)." if rem_h < ch else "Joy is already 100 with 0 clutter."
     elif ctype == "network":
-        ch = int(card.get("hours", 4) or 4)
-        reason = f"Not enough hours: needs {ch}h ({rem_h}h left)." if rem_h < ch else "Workplace Standing is already maxed (30/30)."
+        ch = int(card["hours"] if card.get("hours") is not None else 4)
+        reason = f"Not enough hours: needs {ch}h ({rem_h}h left)." if rem_h < ch else "Not enough hours."
     else:
-        ch = int(card.get("hours", 4) or 4)
+        ch = int(card["hours"] if card.get("hours") is not None else 4)
         cc = max(0, -int(card.get("cash", 0) or 0))
-        reason = f"Needs ${cc} cash." if cc > p.cash else f"Not enough hours: needs {ch}h ({rem_h}h left)."
+        reason = ("Needs cash in hand: you owe the bank." if cc <= 0 else f"Needs ${cc} cash.") if cc > p.cash else f"Not enough hours: needs {ch}h ({rem_h}h left)."
+    if card.get("tier_jump") and rem_h >= ch and gp.DECK is not None:         # The Poach plays as a perk, whatever its file says
+        reason = gp.DECK.jump_needs(p, card) or reason
     return ch, reason
 
 
@@ -9008,7 +10240,10 @@ def build_hand_ui(p, candidates, hours, hours_spent, max_spendable, shift_pay):
     """M12 (`GEM-15` #1, #2, #3, #4b): Framed Kawaii Card Tray with Miniature Rack Cards + Dimmed Unplayable Cards + End Week Wing."""
     global end_wk_btn, end_wk_txt
     _emit_post_play_toast(p)
-    if LATEST_STATE.get("barnaby_outcome_toast") and not toast_root.enabled:
+    _w80 = gp.RL.on().take_over()[1] if gp.RL.on() is not None and not LATEST_STATE.get("barnaby_outcome_toast") else ""      # 0.8.0: what did not fit since the last hand, and nobody has said
+    if _w80 and not toast_root.enabled:
+        show_action_toast(_w80, 4.2)
+    elif LATEST_STATE.get("barnaby_outcome_toast") and not toast_root.enabled:
         show_action_toast(LATEST_STATE.pop("barnaby_outcome_toast"), 4.2)
     else:
         LATEST_STATE["barnaby_outcome_toast"] = None
@@ -9062,9 +10297,9 @@ def build_hand_ui(p, candidates, hours, hours_spent, max_spendable, shift_pay):
                     raw_items.append((h_card, act, payload, ch, cc, True, "", cand))
                 else:
                     # Check if this card was already played earlier this week (if its id is in discard/used, skip; if still unplayed in hand, show dimmed!)
-                    if h_card.get("_played_week") == LATEST_STATE["week"]:
-                        continue
                     uch, ureason = _explain_unplayable_hand_card(p, h_card, rem_h, s_hrs)
+                    if h_card.get("_played_week") == LATEST_STATE["week"]:
+                        ureason = "Already played this week"     # 0.7.16 (GEM-613 item 12): it said "Not enough hours"
                     ucc = max(0, -int(h_card.get("cash", 0) or 0))
                     raw_items.append((h_card, str(h_card.get("type", "perk")), h_card, uch, ucc, False, ureason, None))
             for cand in special_cands:
@@ -9072,7 +10307,9 @@ def build_hand_ui(p, candidates, hours, hours_spent, max_spendable, shift_pay):
                 p_card = {"id": payload.get("id", act), "name": payload.get("name") or payload.get("ms", {}).get("name", act.title()), "type": act, "rarity": "heart"}
                 raw_items.append((p_card, act, payload, ch, cc, True, "", cand))
 
-    shown = raw_items[:8]
+    # 0.7.16 (GEM-385): every card in hand is drawn. The tray stopped at 8, so a ninth card (a Dream, a promise)
+    # was invisible until another card was played. Past 8 the cards sit a little closer together.
+    shown = raw_items[:14]
     n = max(1, len(shown))
     left_pad = 0.124 if (CARD_BACK_TEX is not None or gp.PLAY.get("me") is not None) else 0.018
     TRAY_W_NOW = (UI_RIGHT - UI_LEFT) - RIGHT_WING_W - 0.012
@@ -9085,15 +10322,26 @@ def build_hand_ui(p, candidates, hours, hours_spent, max_spendable, shift_pay):
 
     for i, (card, act, payload, ch, cc, playable, reason, cand) in enumerate(shown):
         cname = str(card.get("name") or act.title())
+        if act == "reckless" and playable:
+            # 0.7.16 r2 (hand play): a reckless card takes its printed hours plus 4 (the engine's own display figure),
+            # but the hand, the card window and the overtime warning all used the printed 4h. Margin Gamble read "4h",
+            # took 8h and ran into overtime with no warning.
+            ch = int(ch) + 4
         eff, rules, tag_line = _describe_card_for_ui(p, card, act, payload, ch, cc, shift_pay, playable=playable, reason=reason)
-        tx, _ = get_or_make_kawaii_card_tex(card, act=act, ch=ch, eff_str=eff, rules_txt=rules)
+        tx, _tx_full = get_or_make_kawaii_card_tex(card, act=act, ch=ch, eff_str=eff, rules_txt=rules)
+        rack_tx = tx
+        if not _tx_full:                      # 0.7.16 r2: a drawn card shows its large-print rack face in the hand
+            try:
+                rack_tx = get_rack_face_tex_0716(card, act=act, ch=ch, cc=cc)
+            except Exception:
+                rack_tx = tx
         ot_flag = playable and ((hours_spent + ch) > hours)
         bx = start_x + i * step_x
 
         rim = Entity(parent=camera.ui, model="quad", scale=(card_w + 0.008, card_h + 0.008),
                      position=(bx, base_y, -0.005),
                      color=INK_DARK if playable else color.rgb32(120, 124, 138), unlit=True)
-        btn = Button(text="", parent=camera.ui, model="quad", texture=tx,
+        btn = Button(text="", parent=camera.ui, model="quad", texture=rack_tx,
                      scale=(card_w, card_h), position=(bx, base_y, -0.01),
                      color=color.white if playable else color.rgb32(148, 152, 166),
                      highlight_color=color.rgb32(255, 252, 235) if playable else color.rgb32(175, 180, 194))
@@ -9102,11 +10350,18 @@ def build_hand_ui(p, candidates, hours, hours_spent, max_spendable, shift_pay):
         badge_w = card_w * 1.02
         _two_line = playable and len(f"{ch}h " + _no_bang(eff).strip()) > 16 and _no_bang(eff).strip() != "Shred Self"
         badge_bg = Entity(parent=camera.ui, model="quad", scale=(badge_w, 0.046 if _two_line else 0.029),
-                          position=(bx, base_y + card_h * 0.5 - (0.018 if _two_line else 0.010), -0.015),
+                          position=(bx, base_y - card_h * 0.5 + (0.023 if _two_line else 0.015), -0.015),
                           color=color.rgba32(28, 22, 20, 236) if playable else color.rgba32(71, 85, 105, 232), unlit=True)
         _b_prefix = f"{ch}h "
         if not playable:
-            _b_label, _b_scale = f"{_b_prefix}LOCK", 0.68
+            # 0.7.16 r2 (hand play): "8h LOCK" on a card I had just played told a child nothing. The strip now says
+            # what is true: PLAYED, or how many hours it needs.
+            if "already played" in str(reason).lower():
+                _b_label, _b_scale = "PLAYED", 0.68
+            elif "hours" in str(reason).lower():
+                _b_label, _b_scale = f"needs {ch}h", 0.66
+            else:
+                _b_label, _b_scale = "not now", 0.66
         else:
             _eff_clean = _no_bang(eff).strip()
             if _eff_clean == "Shred Self":
@@ -9126,7 +10381,7 @@ def build_hand_ui(p, candidates, hours, hours_spent, max_spendable, shift_pay):
                 _b_scale = 0.52
         badge_col = (color.rgb32(251, 146, 60) if ot_flag else BRASS_HI) if playable else color.rgb32(226, 232, 240)
         badge_txt = Text(_b_label, parent=camera.ui,
-                         position=(bx, base_y + card_h * 0.5 - (0.018 if _two_line else 0.010), -0.02),
+                         position=(bx, base_y - card_h * 0.5 + (0.023 if _two_line else 0.015), -0.02),
                          origin=(0, 0), scale=_b_scale, color=badge_col)
         try:
             _tw_now = float(getattr(badge_txt, "width", 0.0) or 0.0) * float(_b_scale)
@@ -9143,7 +10398,7 @@ def build_hand_ui(p, candidates, hours, hours_spent, max_spendable, shift_pay):
             "slot": i, "btn": btn, "rim": rim, "base_y": base_y,
             "name": cname, "card": card, "act": act, "payload": payload,
             "ch": ch, "cc": cc, "eff": eff, "rules": rules, "tag_line": tag_line,
-            "ot": ot_flag, "playable": playable, "reason": reason, "cand": cand, "tex": tx,
+            "ot": ot_flag, "playable": playable, "reason": reason, "cand": cand, "tex": tx, "badge_bg": badge_bg, "badge_txt": badge_txt, "badge_off_y": (-card_h * 0.5 + (0.023 if _two_line else 0.015)),
         })
 
     # Framed 4-State Kawaii End Week Button in the dedicated Right Wing (`UI_RIGHT - 0.120`) — Zero overlap!
@@ -9154,7 +10409,7 @@ def build_hand_ui(p, candidates, hours, hours_spent, max_spendable, shift_pay):
     end_wk_btn.on_click = Func(request_end_week, False)
     end_wk_txt = Text("End Week" + chr(10) + f"({unused_b}h left)",
                       parent=camera.ui, position=(UI_RIGHT - RIGHT_WING_W * 0.5, -0.412, -0.02),
-                      origin=(0, 0), scale=0.68, color=INK_DARK)
+                      origin=(0, 0), scale=0.76, color=INK_DARK)
     update_hours_bar_and_ghost(0, True)
 
 
@@ -9248,7 +10503,14 @@ def refresh_board_and_hud(jump=False):
                 _mw["_tl"], _mw["_tw"] = _tl, _tw
 
             tgt = pt.get(_mk) if _mk in ("clout", "credentials") else None
-            _mw["txt"].text = f"{_mw['label']}: {_val}/{tgt}" if tgt else f"{_mw['label']}: {_val}"
+            # r2: a meter that cannot rise any further says so (a +10 Clout card used to do nothing, with no word why)
+            _full16 = _val >= 100
+            if _mk == "clout" and not _full16:
+                try:
+                    _full16 = int(getattr(gp.PLAY.get("me"), "standing", 0) or 0) >= 30
+                except Exception:
+                    _full16 = False
+            _mw["txt"].text = (f"{_mw['label']}: {_val}/{tgt}" if tgt else f"{_mw['label']}: {_val}") + (" · full" if _full16 else "")
             _mw["bar"].scale_x = max(0.002, _tw * (_val / 100.0))
             if _mk == "joy" and _val < 25:
                 _mw["bar"].color = color.rgb32(190, 24, 93)
@@ -9278,7 +10540,7 @@ def refresh_board_and_hud(jump=False):
     if me is not None:
         deck_count_txt.text = f"Deck ({len(getattr(me, 'deck', []))})"
         discard_count_txt.text = f"Disc ({len(getattr(me, 'discard', []))})"
-        _sync_pile_badges_pos(bool(LATEST_STATE.get("waiting_pick")))
+        _sync_pile_badges_pos(bool(LATEST_STATE.get("waiting_pick")) or dock_bg.scale_y > 0.1)     # 0.7.18: they lay on the eighth card between two plays
     else:
         deck_count_txt.text = "Deck (0)"
         discard_count_txt.text = "Disc (0)"
@@ -9326,7 +10588,7 @@ def _update_hover_tooltips_and_tiles():
     if herald_top_btn.enabled and (0.445 <= my <= 0.494) and abs(mx - herald_top_btn.x) <= (herald_top_btn.scale_x * 0.52):
         hit_herald = True
         _show_herald_tooltip(tx=herald_top_btn.x + 0.08, ty=0.220)
-    elif (not TICKER_FOLDED) and LATEST_STATE.get("herald_entries"):
+    elif (not TICKER_FOLDED) and ticker_bg.enabled and LATEST_STATE.get("herald_entries"):   # 0.7.17: not over a hidden ticker
         if (UI_LEFT <= mx <= UI_LEFT + TICKER_W) and ((TICKER_TOP_Y - 0.085) <= my <= (TICKER_TOP_Y - 0.015)):
             hit_herald = True
             _show_herald_tooltip(tx=UI_LEFT + TICKER_W + 0.46, ty=0.220)
@@ -9371,7 +10633,15 @@ def _update_hover_tooltips_and_tiles():
     # 2. 4-State End Week Button Texture (`GEM-16` / `GEM-15` #3)
     if end_wk_btn is not None:
         in_end = (abs(mx - end_wk_btn.x) <= (RIGHT_WING_W * 0.48) and abs(my - end_wk_btn.y) <= 0.065)
-        end_wk_btn.texture = UI_KIT_TEX.get("end_hover" if in_end else "end_normal")
+        # 0.7.16 r2 (Michael: "the end turn button constantly flickers"): this line put the old picture back on
+        # every frame and the bubble skin put its own back on every tenth, so the button blinked between two looks
+        # six times a second. The picture is now set only when the pointer enters or leaves, and never while the
+        # bubble skin owns the button (its hover is the button's own highlight).
+        if getattr(end_wk_btn, "_hover0716", None) != in_end:
+            end_wk_btn._hover0716 = in_end
+            _bub16 = sys.modules.get("grindline_bubble")
+            if not (_bub16 is not None and end_wk_btn in (_bub16._ST.get("styled") or [])):
+                end_wk_btn.texture = UI_KIT_TEX.get("end_hover" if in_end else "end_normal")
 
     # 3. Tray Card Mouse Hover (fallback for environments where `on_mouse_enter` only fires on collider tick)
     _thh = globals().get("TRAY_HOVER_HOOK")
@@ -9445,7 +10715,13 @@ bot_done_printed = False
 
 def update():
     global bot_done_printed, AUDIO_DRAG_ACTIVE
+    if globals().get("_UI081") is not None:
+        _UI081.step()
+    if globals().get("_TIPS082") is not None:
+        _TIPS082.step()
     relayout_hud()
+    if LATEST_STATE.get("engine_error") and not LATEST_STATE.get("engine_error_shown"):
+        _show_engine_error()
 
     if AUDIO_DRAG_ACTIVE:
         if mouse.left:
@@ -9665,18 +10941,21 @@ def update():
             refresh_board_and_hud(jump=True)
             import grindline_hotseat as _hs
             _wm = _hs.build_welcome_players_menu(bool(sp_info.get("default_multiplayer")))
+            _solo_words = "Everybody makes a character and plays their own week, then passes the mouse. The game rolls the dice when there are two or more of you."
+            _n_words = {"1": "Just me, with three rivals", "2": "2 people", "3": "3 people", "4": "4 people"}
             open_structured_menu_ui(
                 {
                     "id": "welcome_players",
                     "title": _wm["title"],
-                    "subtitle": _wm["subtitle"],
+                    "subtitle": _solo_words,
                     "input_mode": "buttons",
                     "options": [
-                        {"key": o["key"], "label": o["label"], "cost": "", "effect": "", "button_label": o["label"], "disabled": False}
+                        {"key": o["key"], "label": _n_words[o["key"]], "cost": "", "effect": "", "button_label": _n_words[o["key"]], "disabled": False,
+                         "disabled_reason": None}
                         for o in _wm["options"]
-                    ],
+                    ] + ([{"key": "back", "label": "Back", "cost": "", "effect": "", "button_label": "Back", "disabled": False, "disabled_reason": None}] if sp_info.get("back") else []),
                 },
-                [_wm["subtitle"]],
+                [_solo_words],
                 _wm["title"],
             )
             break
@@ -9871,7 +11150,7 @@ def update():
                             _st.apply_mini_visuals()
                         sync_purveyor_mini()
                         if CAM["mini"]:
-                            pivot.position = Vec3(0.0, 0.25, -0.35)
+                            pivot.position = Vec3(*MINI_POS)
                         else:
                             st_you = standees["You"]
                             tx, tz = lazy8_tangent(st_you.curr_u)
@@ -10004,8 +11283,8 @@ def update():
                                      "button_label": "Buy Noise-Cancel Buds · $420 · +4 Joy/wk", "disabled": False, "disabled_reason": None, "category": "buy", "item_id": "buds"},
                                     {"key": "b2", "label": "Bargain Buds", "cost": "$315", "effect": "1-in-6 flaw",
                                      "button_label": "Bargain Buds · $315 · 1-in-6 flaw", "disabled": False, "disabled_reason": None, "category": "bargain", "item_id": "buds"},
-                                    {"key": "3", "label": "Buy Used Vespa", "cost": "$1,400", "effect": "Move +2 sq",
-                                     "button_label": "Buy Used Vespa · $1,400 · Move +2 sq", "disabled": True, "disabled_reason": "Need $750 more", "category": "buy", "item_id": "vespa"},
+                                    {"key": "3", "label": "Buy City Scooter", "cost": "$1,400", "effect": "Move +2 sq",
+                                     "button_label": "Buy City Scooter · $1,400 · Move +2 sq", "disabled": True, "disabled_reason": "Need $750 more", "category": "buy", "item_id": "scooter"},
                                     {"key": "p", "label": "Pet the Cat", "cost": "1 Rest card", "effect": "+2 Joy",
                                      "button_label": "Pet the Cat · 1 Rest card · +2 Joy", "disabled": False, "disabled_reason": None, "category": "action"},
                                     {"key": "", "label": "Leave Shop", "cost": "", "effect": "", "button_label": "Leave Shop", "disabled": False, "disabled_reason": None, "category": "leave"},
@@ -10120,7 +11399,7 @@ def update():
                                 AUDIO.set_volume(0.45, persist=False, auto_unmute=False)
                                 AUDIO.set_muted(True, persist=False)
                             sync_audio_controls()
-                            show_action_toast("Audio muted (press U or click SFX to unmute · Slider 45%)", 2.4)
+                            show_action_toast("Audio muted (click Sound to unmute · Slider 45%)", 2.4)
                         def _close_audio_shot(_p=SHOT_AUDIO_PATH):
                             _save_frame(_p)
                             toast_root.enabled = False
@@ -10192,7 +11471,7 @@ def _pick_standee_under_mouse():
         return None
     if LATEST_STATE.get("waiting_pick") and my < -0.25:
         return None
-    if big_card_root.enabled and (-0.42 <= mx <= 0.56) and (-0.22 <= my <= 0.27):
+    if big_card_root.enabled and (-0.52 <= mx <= 0.61) and (-0.26 <= my <= 0.33):
         return None
     asp = UI_ASPECT
     tilt_r = math.radians(CAM["tilt"])
@@ -10229,9 +11508,6 @@ def input(key):
             AUDIO.save_settings()
         play_sfx("ui_click", min_interval=0.0)
         return
-    if key == "u" and not LATEST_STATE.get("heart_text_active"):
-        toggle_audio_mute(True, True)
-        return
     if help_modal_root.enabled:
         if key in ("escape", "enter", "?", "f1", "/"):
             close_help_modal()
@@ -10240,8 +11516,9 @@ def input(key):
         if key in ("escape", "tab", "enter"):
             close_stat_sheet()
         elif key in ("1", "2", "3", "4"):
-            seats = ("You", "Tanner Vance", "Sloane Mercer", "Devon Cho")
-            open_stat_sheet(seats[int(key) - 1])
+            seats = ("You", "Tanner Vance", "Sloane Mercer", "Devon Cho") if gp.PLAY.get("table") is None else tuple(q.name for q in gp.PLAY["players"])
+            if int(key) <= len(seats):
+                open_stat_sheet(seats[int(key) - 1])
         return
     if setup_modal_root.enabled:
         if key in ("1", "enter", "space"):
@@ -10270,6 +11547,8 @@ def input(key):
         cutin_root.enabled or herald_paper_root.enabled or pile_modal_root.enabled
         or finale_root.enabled or modal_root.enabled or endweek_confirm_root.enabled
     )
+    if _panel_over_table():                         # Standings or the Market sit on top: the table under them is off
+        return
     if key == "left mouse down" and _no_blocker:
         _hit_who = _pick_standee_under_mouse()
         if _hit_who is not None:
@@ -10334,7 +11613,7 @@ def input(key):
         open_pile_modal("discard", 0)
     elif key == "home" and not _overlay_blocked:
         snap_to_active()
-    elif key in ("f", "f11") and not LATEST_STATE.get("heart_text_active"):
+    elif key == "f11" or (key == "f" and not _overlay_blocked):
         window.fullscreen = not window.fullscreen
     elif endweek_confirm_root.enabled:
         if key == "escape":
@@ -10361,7 +11640,7 @@ def input(key):
                     tw.text = cur if cur else "(Type a name, or press Enter for default)"
                     tw.color = INK_DARK if cur else MUTED_INK
             elif key == "space" or (len(key) == 1 and key.isprintable()):
-                ch = " " if key == "space" else key
+                ch = " " if key == "space" else (key.upper() if held_keys["shift"] else key)
                 if len(cur) < 24:
                     cur += ch
                     LATEST_STATE["heart_text_input"] = cur
@@ -10390,23 +11669,31 @@ def input(key):
             if len(key) == 1 and key.lower() in LATEST_STATE["modal_tokens"]:
                 answer_modal(key.lower())
             return
-        if imode == "number" and meta.get("range") == [1, 20]:
+        _top80 = int((meta.get("range") or [1, 0])[1])
+        if imode == "number" and _top80 > 6:                        # 0.8.0 (Oracle): the d12 page said "type it" and only the d20 listened
             buf = str(LATEST_STATE.get("num_input_buf") or "")
             if len(key) == 1 and key.isdigit():
                 nb = (buf + key)[-2:]
-                if int(nb) > 20:
+                if int(nb) > _top80:
                     nb = key
                 LATEST_STATE["num_input_buf"] = nb
-                show_action_toast(f"d20 Roll typed: {nb} (press Enter to confirm)", 1.5)
+                show_action_toast(f"You rolled {nb}? Press Enter.", 1.5)
             elif key == "backspace":
                 LATEST_STATE["num_input_buf"] = buf[:-1]
-            elif key == "enter" and buf.isdigit() and 1 <= int(buf) <= 20:
+            elif key == "enter" and buf.isdigit() and 1 <= int(buf) <= _top80:
                 answer_modal(buf)
+            return
+        if key in ("enter", "escape") and meta.get("range") == [1, 6]:
+            show_action_toast("Roll your die and press its number, 1 to 6.", 2.5)
             return
         if key == "escape":
             # 0.7.7 (Michael: "Esc did not work"): Esc leaves any window that can be left; a forced choice says so
             ev = meta.get("enter_val")
-            if ev is None and meta.get("id") not in ESC_FORCED_CHOICE:
+            if "" in (meta.get("tok_map") or {}):
+                ev = ""                                  # the window has a Back / Leave: Esc is that button
+            elif meta.get("id") in ESC_FORCED_CHOICE or (enter_must_ask(meta) and meta.get("id") != "shop_haggle_pick"):   # Esc swapped hands with Tanner too
+                ev = None
+            elif ev is None:
                 ev = ""
             if ev is not None:
                 answer_modal(ev)
@@ -10414,7 +11701,11 @@ def input(key):
                 show_action_toast("Pick one of the choices to go on.", 2.0)
         elif key == "enter":
             ev = meta.get("enter_val")
-            if ev is not None:
+            if ev == "" and str(meta.get("id") or "").startswith("cc_step_"):
+                show_action_toast("Pick one of the choices to go on. Esc goes back a step.", 2.0)   # Enter was Back here
+            elif enter_must_ask(meta) or ev is None:                 # 0.8.0, hand play: Enter said nothing at a story choice
+                show_action_toast("Pick one of the choices to go on.", 2.0)
+            elif ev is not None:
                 answer_modal(ev)
         elif key == "space" and meta.get("id") in ("commute_roll", "city_event", "fallback"):
             answer_modal(meta.get("enter_val", ""))
@@ -10453,12 +11744,42 @@ def input(key):
             if idx < len(tray_entries):
                 set_highlighted_card(idx)
     elif key == "escape":
-        application.quit()
+        if time.time() < ESC_QUIT["until"]:
+            application.quit()
+        else:
+            ESC_QUIT["until"] = time.time() + 3.0
+            show_action_toast("Press Esc again to quit.", 3.0)
+
+
+ESC_QUIT = {"until": 0.0}
+
+
+def _panel_over_table():
+    """True while the Standings window or the Market is open (their own layers handle the keys and clicks)."""
+    m072, m0710 = sys.modules.get("grindline_ui072"), sys.modules.get("grindline_ui0710")
+    return bool((m072 is not None and m072._STATE.get("standings") is not None)
+                or (m0710 is not None and m0710._ST.get("hub") is not None))
 
 
 CLEAN_HUD = None
 ESC_FORCED_CHOICE = ("heart_dilemma", "heart_intake_dream", "deck_pack", "title_screen", "title_mode", "title_expansions",
-                     "welcome_difficulty", "welcome_players")      # these need a pick; Esc tells you so instead
+                     "welcome_difficulty", "welcome_players", "career_offer", "cc_receipt",
+                     "role_retire", "role_draft", "deck_target", "deck_replay")      # these need a pick; Esc tells you so instead
+# r2 (Dexter): Esc or Enter on these four quietly took the first one: a card thrown away, a card kept, a rival aimed at, a card copied
+# 0.7.18 (Oracle, week 5: Enter chose a career track for the season; Dexter read every window that asks): seven more. Enter used to take the
+# Prestige Track, swap your hand with the first rival (the Clown), spend a won haggle, turn a favor down for the act, pick who comes with
+# you, sell a repair for cash, and choose a square.
+ENTER_FORCED_CHOICE = ("role_retire", "role_draft", "deck_target", "deck_replay",
+                       "career_offer", "traveller_meet", "shop_haggle_pick", "favor_offer", "heart_bring_one", "keepsake_choice", "deck_space")
+
+
+def enter_must_ask(meta):
+    """True when Enter would choose for you. A window with one answer ("Carry on") still takes Enter."""
+    toks = {str(v) for v in (meta.get("tok_map") or {}).values() if str(v)}
+    return meta.get("id") in ENTER_FORCED_CHOICE and (len(toks) > 1 or (meta.get("id") == "shop_haggle_pick" and len(toks) == 1) or
+                                                      (meta.get("id") in ("role_retire", "role_draft", "deck_target", "deck_replay") and meta.get("enter_val") in ("", None)))
+
+
 if _CLEAN_HUD_MOD is not None:
     try:
         CLEAN_HUD = _CLEAN_HUD_MOD.CleanHudOverlay(camera.ui, ui_right=UI_RIGHT)
@@ -10466,6 +11787,7 @@ if _CLEAN_HUD_MOD is not None:
     except Exception:
         CLEAN_HUD = None
 
+if globals().get('_GL_LOAD0713'): _GL_LOAD0713.pump(0.90, 'Laying out town backdrop and table HUD...')
 try:
     import grindline_ui072 as _UI072
     _UI072.install(globals())
@@ -10523,8 +11845,113 @@ try:
 except Exception as _u11_exc:
     print(f"[grindline3d] 0.7.11 lot standees failed to load: {_u11_exc}")
 
-WORKER_THREAD = threading.Thread(target=engine_worker, daemon=True)
+# --- GRINDLINE 0.7.15 / 0.7.13.3 UI Chrome, Shop Cards, LibHelp, Music & Loading Gate ---
+import importlib as _il0713
+for _m0713, _alias0713 in (("grindline_ui0713_shopcards", "_UI0713_CARDS"), ("grindline_ui0713_chrome", "_UI0713_CHROME"),
+                           ("grindline_libhelp0713", "_UI0713_LIBHELP"), ("grindline_loading0713", "_UI0713_LOAD"),
+                           ("grindline_music", "_UI0713_MUSIC")):
+    try:                                          # each layer on its own: one failure must not stop the others
+        if _BOOTLOG is not None:
+            _BOOTLOG.mark(f"layer {_m0713}")
+        globals()[_alias0713] = _il0713.import_module(_m0713)
+        globals()[_alias0713].install(globals())
+    except Exception as _e0713:
+        import traceback as _tb0713
+        _tb0713.print_exc()
+        print(f"[grindline3d] {_m0713} failed to load: {_e0713}")
+if _BOOTLOG is not None:
+    _BOOTLOG.mark("layer grindline_ui0714 (music player, Sound & Music, Holiday Event)")
+try:
+    import grindline_ui0714 as _UI0714           # 0.7.14: music, Sound & Music panel, Holiday Event (GEM-235/236)
+    _UI0714.install(globals())
+except Exception as _u14_exc:
+    print(f"[grindline3d] 0.7.14 music and Holiday Event failed to load: {_u14_exc}")
+
+try:
+    import grindline_ui0716 as _UI0716           # 0.7.16: one owner for window depth (no window draws through another), Pause
+    _UI0716.install(globals())
+except Exception as _u16_exc:
+    print(f"[grindline3d] 0.7.16 window order failed to load: {_u16_exc}")
+try:
+    import grindline_ui0717_projects as _UI0717P     # 0.7.17: Weekend Projects, Rival Favors, the signposts
+    _UI0717P.install(globals())
+except Exception as _u17p_exc:
+    print(f"[grindline3d] 0.7.17 projects and signposts failed to load: {_u17p_exc}")
+try:
+    import grindline_ui0717_market as _UI0717M      # 0.7.17: the exchange, the 401k, Auto-Invest, the Market window
+    _UI0717M.install(globals())
+except Exception as _u17m_exc:
+    print(f"[grindline3d] 0.7.17 exchange windows failed to load: {_u17m_exc}")
+try:
+    import grindline_art0717 as _ART0717         # 0.7.17: every painted picture in its place
+    _ART0717.install(globals())
+except Exception as _a17_exc:
+    print(f"[grindline3d] 0.7.17 art failed to load: {_a17_exc}")
+try:
+    import grindline_ui0717_table as _UI0717T       # 0.7.17: the big top bar and the picture cards in the hand (Dexter)
+    _UI0717T.install(globals())
+except Exception as _t17_exc:
+    print(f"[grindline3d] 0.7.17 top bar and hand cards failed to load: {_t17_exc}")
+try:
+    import grindline_ui0717_pages as _UI0717G       # 0.7.17: the Goals and Stats windows in large print
+    _UI0717G.install(globals())
+except Exception as _g17_exc:
+    print(f"[grindline3d] 0.7.17 Goals and Stats windows failed to load: {_g17_exc}")
+try:
+    import grindline_ui0718 as _UI0718           # 0.7.18: Finish My Season in the window
+    _UI0718.install(globals())
+except Exception as _u18_exc:
+    print(f"[grindline3d] 0.7.18 Finish My Season windows failed to load: {_u18_exc}")
+try:
+    import grindline_bigprint as _BIGPRINT          # 0.7.18: the windows in large print, with the paintings (Dexter)
+    _BIGPRINT.install(globals())
+except Exception as _bp_exc:
+    print(f"[grindline3d] 0.7.18 large print windows failed to load: {_bp_exc}")
+try:
+    import grindline_fullart080 as _FULLART080       # GEM-716: the whole painted card beside the play window
+    _FULLART080.install(globals())
+except Exception as _fa_exc:
+    print(f"[grindline3d] full card beside the play window failed to load: {_fa_exc}")
+try:
+    import grindline_ui080 as _UI080             # 0.8.0: the welcome, feats and your own page
+    _UI080.install(globals())
+except Exception as _u80_exc:
+    print(f"[grindline3d] 0.8.0 welcome and skills windows failed to load: {_u80_exc}")
+try:
+    import grindline_ui081 as _UI081             # 0.8.1: two to four people at one computer
+    _UI081.install(globals())
+except Exception as _u81_exc:
+    _UI081 = None
+    print(f"[grindline3d] 0.8.1 table for more people failed to load: {_u81_exc}")
+try:
+    import grindline_keys081 as _KEYS081         # 0.8.1: the keyboard works every first screen
+    _KEYS081.install(globals())
+except Exception as _k81_exc:
+    print(f"[grindline3d] 0.8.1 keys failed to load: {_k81_exc}")
+try:
+    import grindline_tips082 as _TIPS082         # 0.8.2: a note on every button the pointer rests on
+    _TIPS082.install(globals())
+except Exception as _t82_exc:
+    _TIPS082 = None
+    print(f"[grindline3d] 0.8.2 button notes failed to load: {_t82_exc}")
+if _BOOTLOG is not None:
+    _BOOTLOG.mark("layers loaded; freezing the town's props")
+    _BOOTLOG.install(globals())
+
+
+def _still(ent):
+    """The town's props never move by themselves: spare Ursina from visiting each of them every frame."""
+    for _c in ent.children:
+        if type(_c) in (Entity, Text) and not callable(getattr(_c, "update", None)):
+            _c.ignore = True
+        _still(_c)
+
+
+_still(town_root)
+WORKER_THREAD = threading.Thread(target=_engine_worker_guarded, daemon=True)
 WORKER_THREAD.start()
+if _BOOTLOG is not None:
+    _BOOTLOG.mark("start-up code finished, entering the main loop")
 app.run()
 
 # 0.7.2: the 0.6.3 "UI Kit v3 hooks" that sat here, after app.run(), never executed. Their work now lives in

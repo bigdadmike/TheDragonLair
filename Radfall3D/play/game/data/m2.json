@@ -5024,6 +5024,12 @@
   "gs-not": {
    "Say": "\"No,\" says Wenna. \"Of course.\" She goes back up the stair. She does not sound angry. She sounds as if she had been told the time."
   },
+  "gs-poor": {
+   "Say": "\"I know,\" says Wenna. \"I can see your pack from here.\" She does not go back up the stair yet. \"Goods are one way to shut a hole. The old way costs breath, and I only teach it to friends of this house. Be one.\""
+  },
+  "gs-song": {
+   "Say": "\"I know,\" says Wenna. \"I can see your pack from here.\" She sits down on the bottom step and makes room. \"Then do it the old way. It costs breath. Stand where it opens and hum what I hummed, and do not stop because you feel foolish.\""
+  },
   "wing-suttner": {
    "Say": "It goes by a carter who cannot read. Six days later two white drums come back with no letter, no stamp and no sender. Sealant, the good kind.\n\nInside one lid there is a chalk mark, a single line, and somebody has rubbed a gap in it with a thumb.",
    "Flag": [
@@ -7158,12 +7164,12 @@
     [
      "film_glow",
      [
-      0.6,
-      0.7,
+      0.5,
+      0.5,
       1.0,
-      0.65,
-      0.75,
-      1.25
+      0.62,
+      0.42,
+      1.12
      ],
      "It goes past the pump house. It goes past the graves. It does not go round anything."
     ],
@@ -7212,10 +7218,10 @@
      "film_glow",
      [
       0.65,
-      0.75,
-      1.2,
+      0.42,
+      1.12,
       0.5,
-      0.6,
+      0.5,
       1.0
      ],
      "At the bottom there are fields of light that nobody planted. By the second evening you can count three cracks."
@@ -7240,11 +7246,11 @@
     [
      "film_glow",
      [
-      0.6,
-      0.7,
-      1.2,
-      0.55,
-      0.55,
+      0.65,
+      0.42,
+      1.12,
+      0.5,
+      0.5,
       1.0
      ],
      "All over the basin the needles come round, one after the other, like people turning to look at a door."
@@ -7647,6 +7653,9 @@
   "toll": "Next: the Tollhouse, at the far end of the Glass Road.",
   "gate": "Next: Limewash Gate, where the Glass Road ends.",
   "gate-paid": "Next: Limewash Gate, where the Glass Road ends. Bardon Oakes still owes you 30 bv for it.",
+  "word": "Next: Magistrate Suttner wants a word with you about water, in the office at Limewash Gate.",
+  "deal-clean": "Next: shake hands on the core with Magistrate Suttner at Limewash Gate, or hear what the Compact has to say first, at Saltpan Depot.",
+  "deal-salt": "Next: shake hands on the core with Idony Crake at Saltpan Depot, or hear what the Gate has to say first, at the Magistrate's office.",
   "deal": "Next: shake hands on the core. Magistrate Suttner wants it at Limewash Gate, and Idony Crake wants it at Saltpan Depot.",
   "convoy": "Next: the stalled hauler, under the fuel canopy.",
   "crack": "Next: the crack in the salt. Any gate on the flats is a way down after it.",
@@ -7812,6 +7821,9 @@
   },
   "Seam": {
    "shut": "%s: you shut it. There is grass on it.",
+   "too": "%s: you shut that one too. The grass came up in a week.",
+   "rite": "%s: you sang it shut, a little flat. There is a sapling on it.",
+   "burn": "%s: you burned it out, and the old line with it. The lamps out that way never came back on.",
    "held": "%s: you propped it open, and worked it, and took what came up.",
    "open": "%s: you left it open, and it followed you here."
   },

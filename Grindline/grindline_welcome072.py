@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-"""GRINDLINE 0.7.2 welcome flow: title screen, friendly welcome with difficulty, and character creation.
-
-Pure Python (no Ursina), so it can be unit-tested. The 3D client hands in an `ask(menu) -> answer` function
-that shows a structured menu and returns the clicked option's key (or typed text for a text menu).
-
-Order (owner rule for every Simulacrum game):
-  1. Title screen (Start New Game / Field Guide / Quit)
-  2. Friendly welcome + difficulty (story-heavy / in the thick of it / master)
-  3. How many players at this computer?  (existing 0.7.1 hot-seat step, run by grindline3d)
-  4. Dice: the game rolls, or roll my own   (existing 0.7.1 step, run by grindline3d)
-  5. Character creation for your seat: name, career path, first job offer, 2 starting rares,
-     starter gear, board token, season length, then a receipt with "Clock In".
-
-Bypassed by --bot, --shot*, --no-setup and --dice (SKIP_SETUP), so every automated test stays byte-identical.
-"""
+"""GRINDLINE 0.7.2 welcome flow (0.7.13.2: Master blurb, Field Guide, P1_GEM-296 18 town tickets / +$25 rollover)."""
 from __future__ import annotations
 
 import copy
@@ -22,27 +8,26 @@ import random
 import grindline_char_creation as gcc
 
 DIFFICULTIES = (
-    ("story", "Story-Heavy", "Gentle start with a $400 cushion. Take your time and enjoy Crosstown's stories."),
-    ("thick", "In the Thick of It", "The standard grind. Rent is due, rivals are hungry, and every hour counts."),
-    ("master", "Master", "A lean start ($150 less) and sharper rivals. For players who know the board."),
+    ("story", "Story-Heavy", "A gentle start: $400 extra, easier interviews, softer rivals, and more room before Burnout sends you to the Clinic."),
+    ("thick", "In the Thick of It", "The normal game. Rent is due, rivals are hungry, and every hour counts."),
+    ("master", "Master", "A lean start: $100 less, food costs $10 more a week, sharper rivals, and less room before the Clinic."),
 )
 
-# Starter gear whose rules the 0.7.2 engine applies. The others stay visible but dimmed until the engine supports them.
-LIVE_GEAR = {     # 0.7.4: all eight are wired (grindline_gear074.py adds the hooks the 0.7.2 engine lacked)
-    "sg_travel_mug": "Applied: +1 hour every week.",
-    "sg_thrift_blazer": "Applied: +1 to promotion interviews, +1 starting Standing.",
+LIVE_GEAR = {
+    "sg_travel_mug": "Applied: +1 hour every week (stacks with Transport gear).",
+    "sg_thrift_blazer": "Applied: +1 to promotion interviews, +1 starting Clout.",
     "sg_used_tablet": "Applied: -15% tuition; +1 Credential on your first Study each week.",
     "sg_transit_card": "Applied: +$15 back every week; once per Act, move your commute 1 square more or less.",
     "sg_earbuds": "Applied: +1 Joy every Sunday; your first overtime Burnout card never arrives.",
-    "sg_pocket_ledger": "Applied: one free Exchange visit per Act; +10% CTSE dividends.",
+    "sg_pocket_ledger": "Applied: one free Exchange visit per Act; your shares pay you 10% more.",
     "sg_folding_umbrella": "Applied: cancels the first bad Weather or Transit headline each Act.",
     "sg_tiffin_lunchbox": "Applied: +$15 back every week on food; no Hangry cards in Act 1.",
 }
 GEAR_LATER_REASON = "Arrives in a later build"
 ROLL_TOKEN = "__ROLL__"
 
+
 def _season_choices():
-    """0.7.4: the season lengths come from grindline_modes.json (all playable on the 3D table)."""
     try:
         import grindline_modes as _gm
         return tuple((m["id"], f"{m['label']} ({m.get('short', '')})", m.get("blurb", ""), False, None) for m in _gm.modes())
@@ -53,81 +38,64 @@ def _season_choices():
 SEASON_CHOICES = _season_choices()
 
 FIELD_GUIDE_LINES = (
-    "You have 40 hours a week (plus up to 8 overtime). Play cards to work, study, rest and network.",
-    "Four meters decide the season: Bankroll, Clout, Credentials and Joy. Max all four, or reach a special win.",
-    "Each Monday The Crosstown Herald changes the rules a little. Shops sell counters for the bad news.",
-    "Promotions need Clout and Credentials, then an interview roll. Overtime adds Burnout cards.",
+    "Your week: you have 28 regular hours. Every card costs some. You can go up to 8 hours over; each card that runs into overtime adds a Burnout card to your deck, at most 2 a week (1 at the Family Table). A ride and the Travel Flask give you more regular hours, up to 35.",
+    "Four meters decide the season: Bankroll, Clout, Credentials and Joy. There are five ways to win; Goals [T] shows the one you are closest to. A win only counts near the end, so hold on to it.",
+    "The Career Desk [J] is where you apply for a promotion (4 hours, and you see your chance first). It also has an Extra Shift, a Night Study and other ways to use spare hours.",
+    "The Market [K] has a tile for everything you can buy or start: Shop, Insurance, Stocks, Property, Career, the Weekly Draw and Projects. Property [P] opens once you have gone round the board once.",
+    "Stocks [X]: 8 companies and 4 funds. Prices move every Monday. Your 401k saves a small part of your pay each Sunday, and your boss adds the same.",
+    "Weekend Projects [O]: from week 3, pick one and work on it once a week for 3 weeks. You get a keepsake card that is yours for the season. Now and then a rival offers you a favor, too.",
+    "Six travelers walk the board: the Postman, the Clown, the Tax Collector, the Bandit, the Ice Cream Man and the Newspaper Boy. Things that stop the Bandit or halve the tax are sold in the shops you land on, not in the Market.",
+    "Every Monday opens with the Weekly Draw and the Crosstown Herald, whose headline changes a rule for the week. Press F1 for Help, C for the Card Library, and F5 to save. Continue on the title screen brings you back.",
 )
 
 
 def _opt(key, label, effect="", disabled=False, reason=None, **extra):
     o = {"key": str(key), "label": label, "cost": "", "effect": effect,
-         "button_label": label + (f"  ·  {effect}" if effect else ""),
+         "button_label": label + (f" · {effect}" if effect else ""),
          "disabled": bool(disabled), "disabled_reason": reason}
     o.update(extra)
     return o
+
+
+def _old_season(v):
+    """The words before the colon stand on the button; the rest comes when you press it."""
+    return f"This season was begun in {v or 'an older version'} and stays there. Start a new one here."      # Oracle, 12-22 20:25
 
 
 def title_menu(save_info=None):
     if save_info and save_info.get("ok"):
         cont = _opt("continue", f"Continue · {save_info.get('label', 'saved game')}")
     elif save_info:
-        cont = _opt("continue", "Continue", disabled=True, reason="Your save is from an older build")
+        cont = _opt("continue", "Continue", disabled=True, reason=_old_season(save_info.get("from")))
     else:
         cont = _opt("continue", "Continue", disabled=True, reason="No saved game yet: F5 saves during play")
     return {
-        "id": "title_screen",
-        "title": "GRINDLINE",
+        "id": "title_screen", "title": "GRINDLINE",
         "subtitle": "Climb the ladder, trade the market, and keep a life worth coming home to.",
         "input_mode": "buttons",
-        "options": [
-            _opt("new", "Start New Game"),
-            cont,
-            _opt("guide", "Field Guide"),
-            _opt("library", "Card Library"),
-            _opt("help", "Help"),
-            _opt("quit", "Quit to Desktop"),
-        ],
+        "options": [_opt("new", "Start New Game"), cont, _opt("guide", "Field Guide"), _opt("library", "Card Library"), _opt("help", "Help"), _opt("quit", "Quit to Desktop")],
     }
 
 
 def field_guide_menu():
-    return {
-        "id": "field_guide",
-        "title": "Field Guide",
-        "subtitle": "  ".join(FIELD_GUIDE_LINES),
-        "input_mode": "buttons",
-        "options": [_opt("back", "Back to the Title Screen")],
-    }
+    return {"id": "field_guide", "title": "Field Guide", "subtitle": " ".join(FIELD_GUIDE_LINES),
+            "input_mode": "buttons", "options": [_opt("back", "Back to the Title Screen")]}
 
 
 def welcome_difficulty_menu(default="thick"):
-    opts = []
-    for key, label, blurb in DIFFICULTIES:
-        opts.append(_opt(key, label + (" (Default)" if key == default else ""), blurb))
-    return {
-        "id": "welcome_difficulty",
-        "title": "Welcome to Crosstown",
-        "subtitle": ("Glad you're here. Crosstown runs on rent, rumors and a season of short weeks. "
-                     "First, how would you like to play?"),
-        "input_mode": "buttons",
-        "options": opts,
-    }
+    opts = [_opt(key, label + (" (Default)" if key == default else ""), blurb) for key, label, blurb in DIFFICULTIES]
+    return {"id": "welcome_difficulty", "title": "Welcome to Crosstown",
+            "subtitle": "Glad you're here. Crosstown runs on rent, rumors and a season of short weeks. First, how would you like to play?",
+            "input_mode": "buttons", "options": opts}
 
 
 def name_menu(default_name):
-    return {
-        "id": "cc_name",
-        "title": "Step 1 of 6 · Your Name",
-        "subtitle": f"Type the name Crosstown will know you by and press Enter, or roll one. Current pick: {default_name}",
-        "input_mode": "text",
-        "options": [_opt(ROLL_TOKEN, "Roll a Crosstown Name")],
-    }
+    return {"id": "cc_name", "title": "Step 1 of 6 · Your Name",
+            "subtitle": f"Type the name Crosstown will know you by and press Enter, or roll one. Current pick: {default_name}",
+            "input_mode": "text", "options": [_opt(ROLL_TOKEN, "Roll a Crosstown Name")]}
 
 
 class WelcomeFlow:
-    """Runs the welcome + character creation menus through `ask` and returns the choices."""
-
     STEP_TITLES = {
         1: "Step 2 of 6 · Career Path",
         2: "Step 3 of 6 · First Job Offer",
@@ -161,15 +129,13 @@ class WelcomeFlow:
         self.wiz.state["player_name"] = self.name_rng.choice(gcc.CROSSTOWN_NAMES)
         self.difficulty = self.wiz.state["difficulty"]
 
-    # ---- menus -------------------------------------------------------------------------------------
     def step_menu(self, step):
         m = copy.deepcopy(self.wiz.build_step_menu(step))
         m["title"] = self.STEP_TITLES.get(step, m.get("title", ""))
         if step == 3:
             need = 2 - len(self.wiz.state["rare_ids"])
             m["title"] = f"Step 4 of 6 · Pick {need} Starting Rare" + ("s" if need != 1 else "")
-            m["subtitle"] = ("Two rares join your Week-1 deck. Cash rares pay half in Act 1, three-quarters in Act 2, "
-                             "and full from Act 3.")
+            m["subtitle"] = "A season has four acts. Pick two rare cards to start with. The ones that pay cash pay half in Act 1, three-quarters in Act 2, and all of it after that."
         if step == 4:
             for o in m["options"]:
                 gid = o.get("gear_id")
@@ -177,21 +143,22 @@ class WelcomeFlow:
                     o["disabled"] = True
                     o["disabled_reason"] = "coming in a later build"
                     o["button_label"] = o.get("label", gid)
-                else:
-                    o["button_label"] = o.get("label", gid)
-                o["detail"] = o.get("effect", "")
+                else:                              # 0.7.16: the button says what the item does; labels wrap now
+                    eff = str(o.get("effect", "") or "")
+                    o["button_label"] = f"{o.get('label', gid)}  ·  {eff}" if eff else o.get("label", gid)
+                    o["detail"] = eff
         if step == 5 and m.get("id") == "cc_step_character":
-            m["title"] = "Step 6 of 6 · Who You Are"         # 0.7.10: a standee, not a token
+            m["title"] = "Step 6 of 6 · Who You Are"
             m["subtitle"] = "Pick the character who walks the board for you. The look never changes the numbers."
         elif step == 5:
             m["subtitle"] = "Your token rides above your piece on the board. The look never changes the numbers."
             for o in m["options"]:
-                o["button_label"] = o.get("label", "")
-                o["detail"] = o.get("effect", "")
+                eff = str(o.get("effect", "") or "")
+                o["button_label"] = f"{o.get('label', '')}  ·  {eff}" if eff else o.get("label", "")
+                o["detail"] = eff
         if step in (1, 2, 3):
             for o in m["options"]:
                 o.setdefault("detail", o.get("effect", ""))
-        # Back button (key "") on steps after the first choice
         m["options"].append(_opt("", "Back"))
         return m
 
@@ -208,27 +175,25 @@ class WelcomeFlow:
         gear = self.wiz.selected_gear()
         tok = self.wiz.selected_token()
         rares = [c["name"] for c in self.wiz.dealt_rares if c["id"] in st["rare_ids"]]
+        who = f"Character: {self.wiz.selected_character().get('label', '')}." if self.wiz.characters() else f"Token: {tok.get('name', '')}."
         diff_lbl = {k: lbl for k, lbl, _ in DIFFICULTIES}.get(self.difficulty, "In the Thick of It")
         path_nm = ((self.wiz.game_data.get("paths") or {}).get(st["path"]) or {}).get("name", st["path"].title())
-        sub = (f"{st['player_name']}, {off.get('title', 'Intern')} at {off.get('employer', 'Crosstown')} ({path_nm}).  "
-               f"Rares: {', '.join(rares)}.  Gear: {gear.get('name', '')}.  Token: {tok.get('name', '')}.  "
-               f"Difficulty: {diff_lbl}.  Game: {self.mode_label()}.")
+        # 0.7.16 r2: three short lines, so the last fact ("Game: ...") is no longer cut off.
+        sub = (f"{st['player_name']}, {off.get('title', 'Intern')} at {off.get('employer', 'Crosstown')}.\n"
+               f"Rares: {', '.join(rares)}. Gear: {gear.get('name', '')}.\n"
+               f"{who} Difficulty: {diff_lbl}. Game: {self.mode_label()}.")
         return {"id": "cc_receipt", "title": "Ready to Clock In?", "subtitle": sub, "input_mode": "buttons",
                 "options": [_opt("go", "Clock In"), _opt("redo", "Start Character Over")]}
 
-    # ---- runner ------------------------------------------------------------------------------------
     def run_title(self, ask, save_info=None):
-        """Returns 'new', 'continue' or 'quit'."""
         while True:
             a = str(ask(title_menu(save_info)) or "new").strip().lower()
             if a == "guide":
                 ask(field_guide_menu())
                 continue
             if a in ("library", "help"):
-                # 0.7.10.1: in 3D these open over the title screen and never reach here; the text game says where
                 ask({"id": "field_guide", "title": "Card Library and Help",
-                     "subtitle": "The Card Library (C or F2) and Help (F1 or ?) open in the 3D game. "
-                                 "In the text game, the Field Guide has the rules.",
+                     "subtitle": "The Card Library (C or F2) and Help (F1 or ?) open in the 3D game. In the text game, the Field Guide has the rules.",
                      "input_mode": "buttons", "options": [_opt("back", "Back to the Title Screen")]})
                 continue
             if a == "quit":
@@ -245,7 +210,6 @@ class WelcomeFlow:
         return self.difficulty
 
     def run_character(self, ask):
-        """Seven steps with Back. Returns the wizard state dict."""
         step = 0
         while True:
             if step == 0:
@@ -265,6 +229,8 @@ class WelcomeFlow:
                     if step == 3 and self.wiz.state["rare_ids"]:
                         self.wiz.state["rare_ids"].pop()
                         continue
+                    if step == 4 and self.wiz.state["rare_ids"]:
+                        self.wiz.state["rare_ids"].pop()      # back to "Pick 1", never a third rare
                     step -= 1
                     continue
                 nxt = self.wiz.apply_step_answer(step, a)
@@ -273,7 +239,6 @@ class WelcomeFlow:
                 step = nxt
                 continue
             if step == 6:
-                # 0.7.4: the season length is chosen on the title screen (grindline_modes.json), so no step 7
                 self.wiz.state["season_mode"] = self.mode_id or "standard_36"
                 step = 7
                 continue
@@ -285,9 +250,7 @@ class WelcomeFlow:
             return dict(self.wiz.state)
 
 
-# ---- applying the choices to the engine's human seat ------------------------------------------------
 def apply_to_human(me, wiz, deck_obj=None, shop_obj=None):
-    """Apply job offer, starting rares and starter gear to the human RivalState. Touches no RNG."""
     off = wiz.selected_offer() or {}
     gear = wiz.selected_gear() or {}
     applied = []
@@ -303,7 +266,6 @@ def apply_to_human(me, wiz, deck_obj=None, shop_obj=None):
     if st_add:
         me.standing = min(30, int(me.standing) + st_add)
         applied.append(f"+{st_add} Standing")
-    # Tier-1 shift pay / hours live on the seat's own copy of its path, so they end at Tier 2 by themselves.
     pay_d = int(off.get("tier1_shift_pay_delta", 0) or 0)
     hrs_d = int(off.get("tier1_shift_hours_delta", 0) or 0)
     if pay_d or hrs_d:
@@ -313,7 +275,6 @@ def apply_to_human(me, wiz, deck_obj=None, shop_obj=None):
         if hrs_d:
             me.path["shift_hours"][0] = max(3, int(me.path["shift_hours"][0]) + hrs_d)
         applied.append(f"Tier-1 shifts {pay_d:+d}$" + (f" {hrs_d:+d}h" if hrs_d else ""))
-    # Starting rares go straight into the Week-1 deck.
     for c in wiz.dealt_rares:
         if c["id"] in wiz.state["rare_ids"]:
             rc = deck_obj.norm(copy.deepcopy(c)) if (deck_obj is not None and hasattr(deck_obj, "norm")) else copy.deepcopy(c)
@@ -321,20 +282,18 @@ def apply_to_human(me, wiz, deck_obj=None, shop_obj=None):
             if rc.get("cash"):
                 rc["cc_rare_base_cash"] = int(rc["cash"])
                 rc["cash"] = gcc.scale_starting_rare_cash(rc["cc_rare_base_cash"], 1)
+                _rare_words16(rc)
             me.deck.append(rc)
             applied.append(f"Rare: {c['name']}")
-    # Starter gear: applied through the seat itself and small hooks (it is not a shop item, so it can't be sold
-    # or bought by rivals). Travel flask +1h/week via the deck's hours hook; earbuds +1 Joy via bonus_joy.
     gid = gear.get("id")
     if gid in LIVE_GEAR:
-        me.starter_gear_item = dict(gear)      # earbuds: +1 Joy each Sunday now (grindline_gear074), not once
+        me.starter_gear_item = dict(gear)
         applied.append(f"Gear: {gear.get('name', gid)}")
     me.cc_bonus_hours = 1 if gid == "sg_travel_mug" else 0
     if deck_obj is not None and me.cc_bonus_hours and not getattr(deck_obj, "_cc_hours_wrapped", False):
         _orig_hm = deck_obj.hours_mod
-
         def _hm(p, _orig=_orig_hm):
-            return _orig(p) + (int(getattr(p, "cc_bonus_hours", 0) or 0) if p is me else 0)
+            return _orig(p) + int(getattr(p, "cc_bonus_hours", 0) or 0)            # only a person has any
         deck_obj.hours_mod = _hm
         deck_obj._cc_hours_wrapped = True
     me.cc_state = dict(wiz.state)
@@ -345,7 +304,6 @@ def apply_to_human(me, wiz, deck_obj=None, shop_obj=None):
 
 
 def _season_weeks():
-    """Act length for starting-rare scaling follows the season (Clock GEM-191): 24, 36, 48; Endless uses its 36-week year."""
     try:
         import sys as _sys
         gm = _sys.modules.get("grindline_modes")
@@ -355,26 +313,30 @@ def _season_weeks():
         return 24
 
 
+def _rare_words16(c):
+    """0.7.16 r2 follow-up: the card said +$600 while it paid +$300 (half in Act 1). Its words now follow its pay."""
+    c.setdefault("cc_rare_base_text", c.get("text"))
+    if c.get("cc_rare_base_text"):
+        c["text"] = str(c["cc_rare_base_text"]).replace(f"+${int(c['cc_rare_base_cash']):,}", f"+${int(c['cash']):,}", 1)
+
+
 def rescale_starting_rares(me, week):
-    """Act-scale starting-rare cash (50% Act 1, 75% Act 2, full Act 3+). Call at each week open."""
     for pile in (getattr(me, "deck", []), getattr(me, "discard", []), getattr(me, "hand", [])):
         for c in pile:
             if isinstance(c, dict) and c.get("cc_rare") and c.get("cc_rare_base_cash"):
                 c["cash"] = gcc.scale_starting_rare_cash(c["cc_rare_base_cash"], week, _season_weeks())
+                _rare_words16(c)
 
 
 def wrap_interview_bonus(shop_obj, me):
-    """Add the blazer's +1 and the High-Visibility offer's +1 (Tier 1 -> 2 only) to the human's interviews."""
     if shop_obj is None or getattr(shop_obj, "_cc_wrapped", False):
         return
     orig = shop_obj.interview_bonus
-
     def _ib(p):
         b = orig(p)
-        if p is me:
-            b += int(getattr(me, "cc_interview_bonus", 0) or 0)
-            if int(getattr(me, "tier", 1)) == 1:
-                b += int(getattr(me, "cc_t2_interview_bonus", 0) or 0)
+        b += int(getattr(p, "cc_interview_bonus", 0) or 0)                              # only a person has any
+        if int(getattr(p, "tier", 1)) == 1:
+            b += int(getattr(p, "cc_t2_interview_bonus", 0) or 0)
         return b
     shop_obj.interview_bonus = _ib
     shop_obj._cc_wrapped = True

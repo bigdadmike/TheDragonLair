@@ -1,0 +1,22 @@
+{
+ "Id": "caught",
+ "Title": "Caught",
+ "_about": "Shakespeare, push-G10-scenes.md (a0b5b842) scene G6; JSON by NetRunner (G10 4). {reopens} is the day the port knows your ship again. One word changed: her word for what you hand over is on test_core's banned list, so 'a fare'.",
+ "Scenes": {
+  "g6": {
+   "Text": [
+    "The watch changes on time, and then, for the first time in a year, it changes back. Three port officers are standing in the warehouse door when you come out of it with a lot of somebody else's machinery. Nobody draws anything. The senior one just holds out her hand for your papers, the way you would for a fare. \"Seven days in the lock-up,\" she says. \"A fine. And this port does not know your ship for a month. Next time, Captain, buy it.\"",
+    "{ship}> The log has the fine. The log has seven days. The log has this port closed to us until day {reopens}. The log has the law standing down three."
+   ],
+   "Choices": [
+    {
+     "Text": "Pay, and sit it out.",
+     "Goto": "end",
+     "Do": {
+      "caught": true
+     }
+    }
+   ]
+  }
+ }
+}

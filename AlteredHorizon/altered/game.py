@@ -18,6 +18,8 @@ from . import fight                       # H3 3: the fight, a set piece (NetRun
 from . import trouble                     # AH-24: street trouble (Gandor 11:03, 11:28)
 from . import shop                        # 0.1.11: somebody sells programs, and the deck holds four (Gandor, GEM-695)
 from . import ending                      # 0.1.11: the ending is a page (Shakespeare, GEM-695)
+from . import beats                       # 0.1.18: a line of story for each beat of a job
+from . import skills                      # PROTOTYPE
 from . import echoes                      # H2 s4: the Echo Cache, first slice (Gandor AH-07)
 
 WATCHES = ('dusk', 'deep', 'grey')
@@ -38,6 +40,11 @@ def job_words(verbs, verb, thing):
     while (verb, thing) in NOT_SAID:
         verb = verbs[(verbs.index(verb) + 1) % len(verbs)]
     return '%s %s' % (verb, thing)
+
+
+def job_name(j):
+    """The job inside a sentence of the journal: no full stop, and no second thought ('Copy the maintenance log. Yes, really, the way in: clean.')."""
+    return j['Text'].replace(' Yes, really.', '').rstrip('.')
 
 
 WAYS_IN = [('slip', 'Reflex'), ('talk', 'Charm'), ('break', 'Tech'), ('force', 'Grit')]
@@ -111,7 +118,7 @@ def clear_copy(st, out, free=False):
 
 def bill_now(st):
     """H2 s2: the week's bill, 250, +10 for each copy the Gate holds of you past the first two."""
-    return BILL + COPY_BILL * max(0, st.get('Copies', 0) - FREE_COPIES)
+    return BILL + COPY_BILL * max(0, st.get('Copies', 0) - FREE_COPIES) - (40 if skills.has(st, 'landlord') else 0)
 
 
 LINE_WORDS = {   # Shakespeare, AH-42: the Gate's words on its doors (H3b s1)
@@ -139,7 +146,8 @@ def line(st):
 def new_city(st):
     """The Line's next new city from where you stand: never one you hold (H3b s1). The first crossing is H2's other_city, as before."""
     held = set(st.get('Elsewhere') or {}) | {st['City']['Name']}
-    return city_mod.other_city(st['City'], avoid=held)
+    known = [st['City']] + [v['City'] for v in (st.get('Elsewhere') or {}).values()]
+    return city_mod.own_names(city_mod.other_city(st['City'], avoid=held), {d['Name'] for c in known for d in c['Districts']})
 
 
 def cross(st, out, to=None):
@@ -171,27 +179,40 @@ def cross(st, out, to=None):
     st['Home'] = there['Home'] if there['Home'] is not None else gate
     if gate not in st['Seen']:
         st['Seen'].append(gate)
-    st['Copies'] = st.get('Copies', 0) + 1
+    clean_paper = skills.clean_papers_ready(st)
+    if clean_paper:
+        st['CleanPaperBill'] = st['Paid']
+        st['Copies'] = st.get('Copies', 0)
+    else:
+        st['Copies'] = st.get('Copies', 0) + 1
     st['Crossings'] = st.get('Crossings', 0) + 1
-    out.append('You stand on the mark for four seconds. The Gate reads you, all of you, and somewhere a copy is kept. You step off the Line into %s.' % st['City']['Name'])
+    if clean_paper:
+        out.append('You stand on the mark for four seconds. Your clean papers clear the scanner before the rail writes you down: no copy is kept. You step off the Line into %s.' % st['City']['Name'])
+    else:
+        out.append('You stand on the mark for four seconds. The Gate reads you, all of you, and somewhere a copy is kept. You step off the Line into %s.' % st['City']['Name'])
     if far:
         out.append(FAR_ARRIVAL[random.Random('far|%s' % st['City']['Seed']).randrange(len(FAR_ARRIVAL))].replace('{city}', st['City']['Name'])
                    .replace('{first_city}', st.get('FirstCity') or here_city['Name']))
-    out.append(city_mod.arrive(here(st)))
+    out.append(walk_in(st, here(st)))
     if echoes.carriers_active_here(st):                             # AH-07: street heat stays behind, Carrier files cross the Line
         out.append('%s On the Carrier trunk behind %s, your file was already here.' % (
             'The street faces are new.' if is_new_city else 'The street faces are the ones you left.', st['City']['Name']))
     if is_new_city:                                                 # AH-07: sYn3rgy's echo on arriving in a new city
-        echoes.on_arrival(st, out)
+        echoes.on_arrival(st, out, clean_paper=clean_paper)
     if st['Copies'] > FREE_COPIES:
         out.append('Copies held: %d. The weekly bill is %d now.' % (st['Copies'], bill_now(st)))
-    note(st, 'Crossed the Line to %s. Copies held: %d.' % (st['City']['Name'], st['Copies']))
+    note(st, 'Crossed the Line to %s%s. Copies held: %d.' % (st['City']['Name'], ' (Clean Papers: no copy)' if clean_paper else '', st['Copies']))
     life(st, 'Crossed to %s through the Gate.' % st['City']['Name'])
 CLINIC, ROOM = 40, 20
 KEEP = 50            # H1 16: a missed bill leaves her 50 to work with
 LATE_FEE = 25        # H1 17: a tenth of one bill, flat, each time one is missed ("three bills and three late fees")
 HURT_MAX = 3
 HEAT_WORDS = ((8, 'HUNTED'), (5, 'WATCHED'), (3, 'NOTICED'), (0, 'nobody'))
+
+
+def mend_cost(st):
+    """The street medic takes 40. A street medic pays half for their own hurts: the work is theirs, the supplies are not free (Gandor 2026-12-23)."""
+    return (CLINIC // 2 if st['C'].get('Edge') == 'medic' else CLINIC) // (2 if skills.has(st, 'own-stitches') else 1)
 
 
 def whose(power):
@@ -211,15 +232,16 @@ def heat_line(power, n):
 
 STREET = (                                # AH-08 (Shakespeare's AH-9 s1): eight voices; a night does not hear one twice
     'A noodle seller talks while she works. "{d}? {Mood}, these days. It\'s {p} who run it. Danger, call it {n} of five."',
-    'A kid on a delivery bike, not stopping: "{d}? {Mood}. It belongs to {p}. {n} out of five, and I\'d go round."',
-    'Two old men at a game board, not looking up: "{d}," says one. "{Mood}," says the other. "{P}," says the first. Neither will give you a number, but one of them holds up {n} fingers.',
+    'A kid on a delivery bike, not stopping: "{d}? {Mood}. It belongs to {p}. {N} out of five, and I\'d go round."',
+    'Two old men at a game board, not looking up: "{d}," says one. "{Mood}," says the other. "{P}," says the first. Neither will give you a number, but one of them holds up {n} finger{s}.',
     'A clinic orderly on a smoke break: "We get a lot from {d} lately. {Mood}. It\'s {p} who run it. Call it a {n}, and bring your own bandages."',
-    'A street preacher, between verses: "{d} is {mood}, with {p} sitting on it like a hen. {n} of five, brother. Pray or pay."',
+    'A street preacher, between verses: "{d} is {mood}, with {p} sitting on it like a hen. {N} of five, brother. Pray or pay."',
     'A tired courier in a doorway, checking her feet: "{d}? Did a drop there last night. {Mood}. {P}. I\'d call it a {n}. I\'d call it a lot of things."',
     'A busker who works the info in between songs, for a coin: "{d}, {mood}, run by {p}, {n} of five. That one\'s free. The next one\'s a song."',
-    'A cop off duty, who should not be talking to you: "{d}. {Mood}. {P}. {n}, and you did not hear it from me."')
+    'A cop off duty, who should not be talking to you: "{d}. {Mood}. {P}. {N}, and you did not hear it from me."')
 
 
+NUMBER = ('nothing', 'one', 'two', 'three', 'four', 'five')          # 0.1.18: they talk; '3 of five, brother' was half a sign
 START_CITY = 'Port Halloran'   # 0.1.9 (Clock, GM_Ruling_GEM-204 s1): every normal run starts in Port Halloran, the canon home
 RANDOM_CITY = False            # 0.1.9: opt in to a seed-picked start city (view/play.py --random-city, or character['RandomCity'])
 
@@ -233,8 +255,11 @@ def new(character, seed=None):
     st = {'C': character, 'City': town, 'FirstCity': town['Name'], 'At': 0, 'Home': 0, 'Night': 1, 'Watch': 0, 'Creds': 100, 'Heat': {}, 'Hurt': 0,
           'Owed': 0, 'Journal': [], 'Out': [], 'Seen': [0], 'Done': [], 'Over': None, 'Mercy': 0, 'Own': [], 'Screen': 'district',
           'Job': None, 'Paid': 0, 'Blown': 0, 'Life': [], 'CarrierStanding': {}, 'TellerTrust': {}, 'EchoTeller': {}}
+    if 'Known' in character:                         # the two skills chosen on the way in; a person made before 0.1.18 has none yet (skills.owed)
+        skills.begin(st, character['Known'])
     horizon(st, seed)
     d = here(st)
+    st['Told'] = {'%s|%s' % (town['Name'], d['Id']): d['Mood']}
     st['Out'] += ['You step off the night train into %s.' % town['Name'], city_mod.arrive(d), career.last_line(character),
                   'Your capsule is here in %s. The deck is on loan. The bill is %d creds every seventh night.' % (d['Name'], BILL)]
     note(st, 'Arrived in %s, %s district. It is run by %s.' % (town['Name'], d['Name'], d['Power']))
@@ -249,6 +274,14 @@ def cap(s):
 
 def here(st):
     return st['City']['Districts'][st['At']]
+
+
+def walk_in(st, x):
+    """0.1.18: the street in full the first time you see it in this mood, and in a line after that."""
+    told, key = st.setdefault('Told', {}), '%s|%s' % (st['City']['Name'], x['Id'])
+    again = told.get(key) == x['Mood']
+    told[key] = x['Mood']
+    return city_mod.arrive(x, again)
 
 
 def heat(st, d=None):
@@ -308,6 +341,7 @@ def life_page(st):
     c = st['C']
     head = ['%s. %s, working as %s.' % (c['Name'], career.ROOTS[c['Root']][0], career.a_job(c))]
     head += [l for l in career.sheet_so_far(c) if not l.startswith(('They call you', 'Still to choose'))]
+    head += skills.page(st)
     head.append('Jobs kept %d, blown %d. Bills paid %d.' % (st.get('Kept', 0), st.get('Blown', 0), st.get('Paid', 0)))
     return head, list(st.get('Life', [])) or ['Nothing yet. The city has not noticed you.']
 
@@ -394,10 +428,16 @@ def parts(st, ability, way='', mood='', power=''):
     p = [(career.mod(c['Scores'][ability]), ability), (2, 'trained')]
     if career.EDGES[c['Edge']][1] == ability:
         p.append((2, career.EDGES[c['Edge']][0]))
+    p.extend(skills.part(st, way))
     if c['Style'] == 'story':
         p.append((2, 'story setting'))
-    if st['Hurt']:
-        p.append((-st['Hurt'], 'hurt'))
+    if way == 'sweep' and skills.has(st, 'soft-steps'):
+        p.append((3, 'Soft Steps'))
+    if way == 'run program' and skills.has(st, 'quick-fingers'):
+        p.append((1, 'Quick Fingers'))
+    hurt = st['Hurt'] - (1 if skills.has(st, 'thick-skin') else 0)
+    if hurt > 0:
+        p.append((-hurt, 'hurt'))
     if mood == 'festive' and way in ('talk', 'bluff'):
         p.append((2, 'the festival'))
     if st['Job'] and st['Job'].get('Shaken'):
@@ -410,18 +450,18 @@ def parts(st, ability, way='', mood='', power=''):
 
 def dc_for(st, job, beat):
     """H1 4: DC 10 + tier; Master +1; +1 for each 3 heat with the power; curfew: the way in is a tier harder after dusk."""
-    dc = 10 + job['Tier'] + (1 if st['C']['Style'] == 'master' else 0) + st['Heat'].get(job['Power'], 0) // 3
+    dc = 10 + job['Tier'] + skills.push(st) + (1 if st['C']['Style'] == 'master' else 0) + st['Heat'].get(job['Power'], 0) // 3
     if beat == 0 and job['Mood'] == 'curfewed' and st['Watch'] >= 1:
         dc += 1
     return dc
 
 
 def loud(job):
-    return 1 + (job['Tier'] + 1) // 2 + (1 if job['Mood'] == 'watched' else 0)
+    return 1 + (job['Tier'] + 1) // 2 + (1 if job['Mood'] == 'watched' else 0) - (1 if job.get('Quiet') else 0)
 
 
 def prices(job, beat):
-    return [('loud', 'LOUD: heat +%d' % loud(job)), ('hurt', 'HURT: a hurt, -1 to every check')] + (
+    return [('loud', 'LOUD: heat +%d' % loud(job)), ('hurt', 'HURT: -1 to every check')] + (
         [('short', 'SHORT: half the pay')] if beat == 1 else [])
 
 
@@ -431,6 +471,8 @@ def options(st):
     A door you cannot use says why, with the command 'no' (H1 12: a WHY NOT line)."""
     if st['Over']:
         return list(zip(ending.buttons(), ('new', 'life')))
+    if skills.waiting(st):
+        return skills.picks(st)
     if st.get('Strike') and echoes.strikable(st):         # THE LAST THREE: the player picks what the restore takes (AH-07)
         names = {'RU': 'rumour', 'WI': 'witness', 'RE': 'record'}
         return [('Let it go: %s (%s, %s)' % (echoes._say(echoes.by_id(e), st), names[echoes.by_id(e)['Grade']], echoes.cache(st)[e]), 'strike:%s' % e)
@@ -444,6 +486,10 @@ def options(st):
         return shop.shop_options(st, d)
     if scr == 'job' and st['Job']:
         j, b = st['Job'], st['Job']['Beat']
+        if j.get('PendingMiss'):
+            pm = j['PendingMiss']
+            return [('Call in a marker (%s): turn this miss into a pass that is LOUD (heat +%d with %s).' % (skills.marker_rate_words(), loud(j), j['Power']), 'marker:use'),
+                    ('Take the miss (%s).' % dict(prices(j, b))[pm['Price']], 'marker:no')]
         if j.get('Run') and b == 1:                      # the take of a fixer's job is the run itself
             return netrun.options(st) if netrun.running(st) else [(netrun.jack_in_words(st, j), 'run:start')] + shop.deck_door(st)
         out = []
@@ -490,8 +536,13 @@ def options(st):
             out.append(('A clinic reading: how many more times they can bring you back. (%d creds, 1 watch)' % READING, 'reading') if st['Creds'] >= READING else
                        ('A clinic reading is %d creds and you have %d.' % (READING, st['Creds']), 'no'))
         if st['Hurt']:
-            out.append(('See the street medic. (%d creds, 1 watch; your hurts go)' % CLINIC, 'mend') if st['Creds'] >= CLINIC else
-                       ('The street medic wants %d creds and you have %d.' % (CLINIC, st['Creds']), 'no'))
+            cost = mend_cost(st)
+            if st['C'].get('Edge') == 'medic':
+                out.append(('Mend yourself. (%d creds of supplies, 1 watch; your hurts go)' % cost, 'mend') if st['Creds'] >= cost else
+                           ('Mending yourself takes %d creds of supplies and you have %d.' % (cost, st['Creds']), 'no'))
+            else:
+                out.append(('See the street medic. (%d creds, 1 watch; your hurts go)' % cost, 'mend') if st['Creds'] >= cost else
+                           ('The street medic wants %d creds and you have %d.' % (cost, st['Creds']), 'no'))
         return out + [('Back to the street corner.', 'back')]
     if scr == 'move':
         out = []
@@ -499,7 +550,7 @@ def options(st):
             x = st['City']['Districts'][n]
             w = 2 if 'flooded' in (d['Mood'], x['Mood']) else 1
             gate = ' The Gate is there, and the Line out of the city.' if n == city_mod.gate_id(st['City']) else ''       # GEM-707: something in the first city points to it
-            know = ('%s, danger %d, run by %s, your heat there: %s' % (x['Mood'], x['Danger'], x['Power'], heat_word(heat(st, x)))) if n in st['Seen'] else unseen(x)
+            know = ('%s, danger %d, run by %s, your heat there: %s' % (x['Mood'].replace(' -', ','), x['Danger'], x['Power'], heat_word(heat(st, x)))) if n in st['Seen'] else unseen(x)
             out.append(('%s: %s.%s (%d watch%s)' % (x['Name'], know, gate, w, '' if w == 1 else 'es'), 'go:%d' % n))
         return out + [('Back to the street corner.', 'back')]
     # the district: the same four doors, always (H1 2); and, when you hold something its rival wants, a fifth (H2 s4 SELL IT)
@@ -512,9 +563,10 @@ def options(st):
     if d['Id'] == city_mod.gate_id(st['City']) and st['Creds'] >= TICKET and left(st) >= 1:     # H2 s2: the Gate (AH-07 step d)
         held_note = (' (copies held: %d; past %d, the bill is +%d a week each)' % (st.get('Copies', 0), FREE_COPIES, COPY_BILL)) if st.get('Copies') else ''
         ln = line(st)
+        copy_words = 'Clean Papers: this crossing leaves no copy' if skills.clean_papers_ready(st) else 'The Gate keeps a copy of you'
         for i, (name, c) in enumerate(ln):              # AH-41 (H3b s1): every city you hold, and the new one when it is open;
-            extra += [('THE GATE: a ticket on the Line to %s%s, %d creds and the night. The Gate keeps a copy of you%s.' % (   # the first keeps
-                name, LINE_WORDS['new'] if c == 'gate:new' else LINE_WORDS['back'], TICKET, held_note if i == 0 else ''), 'gate' if i == 0 else c)]   # H2's 'gate'
+            extra += [('THE GATE: a ticket on the Line to %s%s, %d creds and the night. %s%s.' % (   # the first keeps
+                name, LINE_WORDS['new'] if c == 'gate:new' else LINE_WORDS['back'], TICKET, copy_words, held_note if i == 0 else ''), 'gate' if i == 0 else c)]   # H2's 'gate'
                                                                 # 0.1.8 (GEM-201): the copies note once, on the first ticket
         if ln and not any(c == 'gate:new' for _, c in ln):  # AH-44 (AH-42's words): the one-bill gate, said on the Gate's first door
             extra[-len(ln)] = (extra[-len(ln)][0] + LINE_WORDS['notyet'] % new_city(st)['Name'], extra[-len(ln)][1])
@@ -566,14 +618,16 @@ def needs_roll(st, cmd):
 def spend(st, n, out, whole=False):
     """n watches pass (whole: the rest of the night). Hunted: a sweep each watch in their districts. Then the night turns."""
     n = left(st) if whole else n
+    said = len(out)
     for _ in range(n):
         st['Watch'] += 1
+        said = len(out)
         d = here(st)
         if st['Hurt'] >= HURT_MAX:                           # GEM-541: at three hurts the clinic has her; no sweep and no trouble finds her
             continue
         if heat(st, d) >= 8 and not st['Over'] and not whole:
             ab = max(('Nerve', 'Reflex'), key=lambda a: st['C']['Scores'][a])
-            p, dc = parts(st, ab), 12 + tier(st, d)
+            p, dc = parts(st, ab, 'sweep'), 12 + tier(st, d) + skills.push(st)
             r = rng.randint(1, 20)
             out += dice.check_lines('%s, %s (a sweep: you are being hunted by %s)' % (st['C']['Name'], ab, d['Power']), r, p, dc)
             if not dice.passed(r, p, dc):                    # H3 3: a failed sweep is a FIGHT; lost, it is the clinic and a restore
@@ -582,7 +636,12 @@ def spend(st, n, out, whole=False):
         elif not whole and trouble.check(st, d, tier(st, d), out):   # AH-24: the third source, street trouble (Gandor 11:03)
             break
     if st['Watch'] >= 3:                                 # (a fight begun on the night's last watch is fought at the next dusk)
+        late = out[said:] if fight.on(st) else []        # 0.1.18 (Duet, by hand): the night and its bill are said first, then who steps
+        if late:                                         # out of the rain: it read 'A FIGHT', then the bill, then the fight
+            del out[said:]
+            st['Fight']['Back'] = 'district'
         new_night(st, out)
+        out += late
 
 
 def clinic_cut(creds):
@@ -628,9 +687,10 @@ def fight_round(st, cmd, out):
 
 
 def new_night(st, out):
+    paid = st['Paid']
     here_power = here(st)['Power']
     for p in list(st['Heat']):
-        if p != here_power and st['Heat'][p] > 0:
+        if (p != here_power or (skills.has(st, 'cold-trail') and st['Night'] % 2 == 0)) and st['Heat'][p] > 0:
             st['Heat'][p] -= 1                                  # H1 7: -1 each night you spend outside their districts
     for kept in (st.get('Elsewhere') or {}).values():           # H2 s2: heat stays in its city and cools a point a night while you are gone
         for p in list(kept['Heat']):
@@ -676,6 +736,8 @@ def new_night(st, out):
             life(st, 'Could not meet the bill on the deck.')
         change_moods(st, out)
     gate_line(st, out)
+    if st['Paid'] > paid:                                       # said last, so it stands over the three
+        skills.paid(st, out)
 
 
 def unseen(x):
@@ -699,6 +761,10 @@ MOVERS = 3                                               # 0.1.11 (Gandor, GEM-6
 PASSING = ('booming', 'quiet - too quiet')               # what pays most never stays
 
 
+def _and(xs):
+    return ', '.join(xs[:-1]) + ' and ' + xs[-1] if len(xs) > 1 else xs[0]
+
+
 def change_moods(st, out):
     """The morning of each bill: three districts of the city she stands in get a new mood, every booming and every too-quiet one
     among them (all of those, when there are more than three). Never the mood it had. Its own dice."""
@@ -718,8 +784,12 @@ def change_moods(st, out):
     for k, d, words in zip('abc', go, told):
         names[k], names['mood_' + k] = d['Name'], words
     week = (st['Night'] - 1) // 7                         # no line twice running; from her own seed, so not after a night on the Line either (0.1.12)
-    out.append(say['line'][(random.Random('talk|%s' % st['C']['Seed']).randrange(99) + week) % len(say['line'])].format(**names) +
-               ''.join(shop.MORE['and'].format(district=d['Name'], mood=words) for d, words in zip(go[3:], told[3:])))
+    line = say['line'][(random.Random('talk|%s' % st['C']['Seed']).randrange(99) + week) % len(say['line'])]
+    if ', {b}' in line:                                   # 0.1.18: 'Glass Harbor has gone quiet, and nobody likes it, and Rust Spire ...': one breath, so shorter
+        names = {k: v.replace('has gone quiet, and nobody likes it', 'has gone too quiet') for k, v in names.items()}
+    out.append(line.format(**names) +
+               (' And %s.' % _and(['%s %s' % (d['Name'], w.replace('has gone quiet, and nobody likes it', 'has gone too quiet'))
+                                     for d, w in zip(go[3:], told[3:])]) if go[3:] else ''))    # one sentence, not 'And ... And ... And ...'
 
 
 # ------------------------------------------------------------------ commands
@@ -727,6 +797,9 @@ def command(st, cmd):
     out = st['Out'] = []
     c, d = st['C'], here(st)
     if st['Over'] or cmd == 'no':
+        return out
+    if skills.waiting(st):
+        skills.choose(st, cmd, out)
         return out
     if st.get('Strike') and echoes.strikable(st):         # THE LAST THREE: nothing else until the pick is made
         if cmd.startswith('strike:') and echoes.strike(st, cmd[7:], out):
@@ -736,7 +809,9 @@ def command(st, cmd):
             out.append('First choose what the restore takes.')
         return out
     st['Strike'] = False
-    if fight.on(st):
+    if st.get('Job') and st['Job'].get('PendingMiss'):
+        resolve_marker(st, cmd, out)
+    elif fight.on(st):
         if cmd.startswith('fight:'):
             fight_round(st, cmd, out)
     elif cmd in ('board', 'room', 'move') and not on_a_job(st):
@@ -779,7 +854,8 @@ def command(st, cmd):
                 st['StreetNight'], st['StreetHeard'] = st['Night'], []
             vi = r.choice([i for i in range(len(STREET)) if i not in st['StreetHeard']] or list(range(len(STREET))))
             st['StreetHeard'].append(vi)
-            out.append(STREET[vi].format(d=x['Name'], mood=x['Mood'], Mood=cap(x['Mood']), p=x['Power'], P=cap(x['Power']), n=x['Danger']))
+            out.append(STREET[vi].format(d=x['Name'], mood=x['Mood'].replace(' -', ','), Mood=cap(x['Mood'].replace(' -', ',')), p=x['Power'], P=cap(x['Power']), n=NUMBER[x['Danger']], N=cap(NUMBER[x['Danger']]),
+                                          s='' if x['Danger'] == 1 else 's'))
             note(st, 'Heard about %s: %s, danger %d, %s.' % (x['Name'], x['Mood'], x['Danger'], x['Power']))
             teller = echoes.TELLERS[vi]
         else:
@@ -795,7 +871,7 @@ def command(st, cmd):
         if j and j.get('Run') and left(st) < 3:
             j = None                                     # a run needs the whole night
         if j:
-            st['Job'] = dict(j, Beat=0, Misses=0, Short=False, Shaken=False, Marks=[])
+            st['Job'] = dict(j, **({'Quiet': 1} if skills.has(st, 'quiet-miss') else {}), Beat=0, Misses=0, Short=False, Shaken=False, Marks=[])
             st['Done'].append(j['Key'])
             st['Screen'] = 'job'
             out.append(('%s It is against %s.' % (j['Text'] if j['Text'][-1:] in '.!?' else j['Text'] + '.', j['Power']) if j.get('Run') else '%s, for %s.' % (j['Text'], j['Power'])) +
@@ -812,7 +888,7 @@ def command(st, cmd):
         first = x['Id'] not in st['Seen']
         if first:
             st['Seen'].append(x['Id'])
-        out.append(city_mod.arrive(x))
+        out.append(walk_in(st, x))
         out.append('It is run by %s. Danger %d. Your heat with them: %s.' % (x['Power'], x['Danger'], heat_word(heat(st, x))))
         if first:
             note(st, 'First time in %s: %s, danger %d. It is run by %s.' % (x['Name'], x['Mood'], x['Danger'], x['Power']))
@@ -867,10 +943,10 @@ def command(st, cmd):
         spend(st, 1, out)
     elif cmd in ('low', 'sleep', 'mend'):
         cost = room_cost(st)
-        if cmd == 'mend' and st['Hurt'] and st['Creds'] >= CLINIC:
-            st['Creds'] -= CLINIC
+        if cmd == 'mend' and st['Hurt'] and st['Creds'] >= mend_cost(st):
+            st['Creds'] -= mend_cost(st)
             st['Hurt'] = 0
-            out.append('A stairwell, a strip light, a steady hand. %d creds. You walk out whole.' % CLINIC)
+            out.append('A stairwell, a strip light, %s steady hand. %d creds. You walk out whole.' % ('your own' if st['C'].get('Edge') == 'medic' else 'a', mend_cost(st)))
             spend(st, 1, out)
         elif cmd in ('low', 'sleep') and st['Creds'] >= cost:
             st['Creds'] -= cost
@@ -898,10 +974,59 @@ def command(st, cmd):
         life(st, 'The city noticed.')
     if st['Screen'] == 'district' and not st['Over'] and not fight.on(st):      # H1 15: said once a night, and again when it changes
         near = near_lines(st)
-        if near and [l.split('(')[0] for l in near] != st.get('NearSaid'):
-            out += near
+        out += [l for l in near if l.split('(')[0] not in (st.get('NearSaid') or [])]                # only the one that is new (by hand, hunted: the long line came back with every hurt)
         st['NearSaid'] = [l.split('(')[0] for l in near]
     return out
+
+
+def tell(out, line):
+    if line:
+        out.append(line)
+
+
+def _apply_miss(st, j, b, price, shaken, line, out):
+    j['Misses'] += 1
+    j['Marks'].append(price)
+    tell(out, line)
+    if shaken:
+        j['Shaken'] = True
+    if price == 'loud':
+        add_heat(st, j['Power'], loud(j))
+        out.append('%s goes LOUD. %s' % (cap(BEATS[b]), heat_line(j['Power'], st['Heat'][j['Power']])))
+    elif price == 'hurt':
+        st['Hurt'] += 1
+        out.append('%s costs you: hurt %d of %d, and -1 to every check until a medic sees it.' % (cap(BEATS[b]), st['Hurt'], HURT_MAX))
+    else:
+        j['Short'] = True
+        out.append('The take comes up SHORT: half the pay.')
+    if j['Shaken'] and j['Beat'] < 2 and j['Misses'] < 2:    # GEM-541: only while a beat is still to come
+        out.append('It went badly: the next beat is at -2.')
+    note(st, '%s, %s: missed (%s).' % (job_name(j), BEATS[b], price))
+    j['Beat'] += 1
+    wrap(st, out)
+
+
+def resolve_marker(st, cmd, out):
+    """Resolve a pending Call In a Marker decision on a missed job beat (Gandor 2026-12-23 12:19)."""
+    j = st['Job']
+    pm = j.get('PendingMiss')
+    if not pm or cmd not in ('marker:use', 'marker:no'):
+        out.append('First choose whether to call in your marker or take the miss.')
+        return
+    j.pop('PendingMiss')
+    b = pm['Beat']
+    if cmd == 'marker:use':
+        st['MarkerBill'] = st['Paid']
+        j['NotClean'] = True
+        j['Shaken'] = False
+        j['Marks'].append('loud')
+        add_heat(st, j['Power'], loud(j))
+        out.append('You call in a marker: %s passes, LOUD. %s' % (cap(BEATS[b]), heat_line(j['Power'], st['Heat'][j['Power']])))
+        note(st, '%s, %s: passed on a marker (LOUD).' % (job_name(j), BEATS[b]))
+        j['Beat'] += 1
+        wrap(st, out)
+    else:
+        _apply_miss(st, j, b, pm['Price'], pm['Shaken'], pm['Line'], out)
 
 
 def beat(st, cmd, out):
@@ -918,31 +1043,26 @@ def beat(st, cmd, out):
     j['Shaken'] = False
     if dice.passed(r, p, dc):
         j['Marks'].append('clean')
+        tell(out, beats.line(st, j, b, way, 'clean'))
         out.append('%s: done clean.' % cap(BEATS[b]))
-        note(st, '%s, %s: clean.' % (j['Text'], BEATS[b]))
+        note(st, '%s, %s: clean.' % (job_name(j), BEATS[b]))
+        tell(out, skills.used(st, way))
+        j['Beat'] += 1
+        wrap(st, out)
     elif c['Style'] == 'story' and not st['Mercy']:
         st['Mercy'] = 1
         j['Marks'].append('forgiven')
         out.append('%s goes wrong, and the city looks the other way. Once a night. That was tonight\'s.' % cap(BEATS[b]))
+        j['Beat'] += 1
+        wrap(st, out)
     else:
-        j['Misses'] += 1
-        j['Marks'].append(price)
-        if dice.total(r, p) <= dc - 5:
-            j['Shaken'] = True
-        if price == 'loud':
-            add_heat(st, j['Power'], loud(j))
-            out.append('%s goes LOUD. %s' % (cap(BEATS[b]), heat_line(j['Power'], st['Heat'][j['Power']])))
-        elif price == 'hurt':
-            st['Hurt'] += 1
-            out.append('%s costs you: hurt %d of %d, and -1 to every check until a medic sees it.' % (cap(BEATS[b]), st['Hurt'], HURT_MAX))
-        else:
-            j['Short'] = True
-            out.append('The take comes up SHORT: half the pay.')
-        if j['Shaken'] and j['Beat'] < 2 and j['Misses'] < 2:    # GEM-541: only while a beat is still to come
-            out.append('It went badly: the next beat is at -2.')
-        note(st, '%s, %s: missed (%s).' % (j['Text'], BEATS[b], price))
-    j['Beat'] += 1
-    wrap(st, out)
+        shaken = dice.total(r, p) <= dc - 5 and not skills.has(st, 'shake-it-off')
+        line = beats.line(st, j, b, way, price)
+        if skills.marker_ready(st):
+            j['PendingMiss'] = {'Beat': b, 'Way': way, 'Price': price, 'Shaken': shaken, 'Line': line}
+            out.append('%s missed. Call in a marker (%s) to turn it into a pass that is LOUD, or take the miss.' % (cap(BEATS[b]), skills.marker_rate_words()))
+            return
+        _apply_miss(st, j, b, price, shaken, line, out)
 
 
 def lever(st, cmd, out):
@@ -956,7 +1076,7 @@ def lever(st, cmd, out):
     j['Shaken'] = False
     j['Marks'].append('clean')
     out.append('You say what you know, quietly. %s: done clean, no roll. The echo is spent.' % cap(BEATS[b]))
-    note(st, '%s, %s: clean, on an echo (%s).' % (j['Text'], BEATS[b], eid))
+    note(st, '%s, %s: clean, on an echo.' % (job_name(j), BEATS[b]))
     j['Beat'] += 1
     wrap(st, out)
 
@@ -979,7 +1099,7 @@ def run_take(st, cmd, out):
     if res == 'passed':
         j['Marks'].append('clean')
         j['Loot'] = int(s['Loot'])
-        note(st, '%s, the take: the run, out with it.' % j['Text'])
+        note(st, '%s, the take: the run, out with it.' % job_name(j))
         echoes.run_record(st, j['Power'], out)           # H2 s4: a record, and the grey rumours about this power confirmed or broken
         if j['Power'] == city_mod.GATE_HOLDER and st.get('Copies', 0) >= 1:
             clear_copy(st, out, free=True)
@@ -989,7 +1109,7 @@ def run_take(st, cmd, out):
         j['Short'] = True
         j['Marks'].append('short')
         out.append('The take comes up SHORT: half the pay.')
-        note(st, '%s, the take: the run came out short.' % j['Text'])
+        note(st, '%s, the take: the run came out short.' % job_name(j))
     else:
         j['Misses'] = 2
         j['RunLost'] = True                              # GEM-541: the run itself blew the job, whatever the way in was
@@ -1006,7 +1126,7 @@ def run_take(st, cmd, out):
         elif s['Status'] == 'deckfail':
             st['Hurt'] += netrun.DECKFAIL_HURT
             out.append('Hurt %d of %d.' % (st['Hurt'], HURT_MAX))
-        note(st, '%s, the take: the run was %s.' % (j['Text'], 'traced' if s['Status'] == 'traced' else 'lost'))
+        note(st, '%s, the take: the run was %s.' % (job_name(j), 'traced' if s['Status'] == 'traced' else 'lost'))
     j['Beat'] += 1
     wrap(st, out)
 
@@ -1022,26 +1142,27 @@ def wrap(st, out):
             if j['Tier'] >= 3 and not j.get('Restored'):     # GEM-541: a restore has just cleared her hurts; it does not add one
                 st['Hurt'] += 1
                 out.append('And at this tier it costs a hurt on the way out: %d of %d.' % (st['Hurt'], HURT_MAX))
-            note(st, '%s: blown.' % j['Text'])
+            note(st, '%s: blown.' % job_name(j))
             if j['Power'] not in st.setdefault('LostWith', []):        # Gandor 18:39: its own line only the first time with each power
                 st['LostWith'].append(j['Power'])
-                life(st, 'Took a job %s %s and did not keep it: %s.' % ('against' if j.get('Run') else 'for', j['Power'], j['Text'].rstrip('.')))
+                life(st, 'Took a job %s %s and did not keep it: %s.' % ('against' if j.get('Run') else 'for', j['Power'], job_name(j)))
             else:
                 st.setdefault('WeekLost', []).append(j['Power'])        # the rest are written by the week
         else:
-            pay = (j['Pay'] // 2 if j['Short'] else j['Pay']) + int(j.get('Loot', 0))      # a run's side data sells with the job
+            clean_job = not j['Misses'] and not j.get('NotClean')
+            pay = (j['Pay'] // 2 if j['Short'] else j['Pay']) + (40 if clean_job and skills.has(st, 'clean-work') else 0) + int(j.get('Loot', 0))      # a run's side data sells with the job
             st['Creds'] += pay
-            if not j['Misses']:
+            if clean_job:
                 add_heat(st, j['Power'], -1)
             out.append('PAID: %d creds%s. You have %d. Heat with %s: %s. Hurts: %d.' % (
-                pay, ', and a CLEAN job cools you a point' if not j['Misses'] else '', st['Creds'], j['Power'], heat_word(st['Heat'].get(j['Power'], 0)), st['Hurt']))
-            note(st, '%s: paid %d.' % (j['Text'], pay))
-            if not j['Misses'] and not j.get('Run'):
+                pay, ', and a CLEAN job cools you a point' if clean_job else '', st['Creds'], j['Power'], heat_word(st['Heat'].get(j['Power'], 0)), st['Hurt']))
+            note(st, '%s: paid %d.' % (job_name(j), pay))
+            if clean_job and not j.get('Run'):
                 echoes.witness(st, j['Power'], out, j['Key'])   # H2 s4: a clean job, one in three
             st['Kept'] = st.get('Kept', 0) + 1
             if j['Power'] not in st.setdefault('Worked', []):          # the first job kept with each power is a line; the rest are the count
                 st['Worked'].append(j['Power'])
-                life(st, 'Kept a first job %s %s: %s.' % ('against' if j.get('Run') else 'for', j['Power'], j['Text'].rstrip('.')))
+                life(st, 'Kept a first job %s %s: %s.' % ('against' if j.get('Run') else 'for', j['Power'], job_name(j)))
         st['Job'] = None
         st['Screen'] = 'district'
         if j.get('Run'):
@@ -1076,11 +1197,13 @@ def horizon_words(st):
 def restore(st, cut, out, how):
     """H2 s1: a flatline brought back (in a run, or a fight lost with nobody to take you). The clinic's cut, hurts cleared,
     Restores +1; past the horizon she is ALTERED. Nothing takes a restore back."""
+    if skills.has(st, 'clinic-friend') and not st.get('FreeBed'):
+        st['FreeBed'], cut = 1, 0
     st['Creds'] -= cut
     st['Hurt'] = 0
     st['Restores'] = st.get('Restores', 0) + 1
-    out.append('They restore you. You wake in a clinic with the night gone and the bill paid for you: %d creds. Restores: %d%s.' % (
-        cut, st['Restores'], (' ' + horizon_words(st)) if horizon_words(st) else ''))
+    out.append('They restore you. You wake in a clinic. The night is gone, and %s. Restores: %d%s.' % (
+        'so are %d creds for the bed' % cut if cut else 'nobody mentions the bed' if st.get('FreeBed') else 'you had nothing for the bed', st['Restores'], (' ' + horizon_words(st)) if horizon_words(st) else ''))
     note(st, '%s Restored. Restore %d.' % (how, st['Restores']))
     if 'Horizon' in st and st['Horizon'] - 2 <= st['Restores'] <= st['Horizon']:      # THE LAST THREE (NetRunner AH-07; RULINGS-H2 s1)
         if echoes.strikable(st):                                                      # stand-in words, for Shakespeare
@@ -1096,8 +1219,9 @@ def restore(st, cut, out, how):
 
 
 def status(st):
-    return 'Night %d, %s   %d creds%s   hurt %d/%d   bill in %d%s' % (st['Night'], WATCHES[min(2, st['Watch'])], st['Creds'],
-                                                                 ('  (owed %d)' % st['Owed']) if st['Owed'] else '', st['Hurt'], HURT_MAX, to_bill(st),
+    return 'Night %d, %s   %d creds%s   hurt %d/%d   %s%s' % (st['Night'], WATCHES[min(2, st['Watch'])], st['Creds'],
+                                                                 ('  (owed %d)' % st['Owed']) if st['Owed'] else '', st['Hurt'], HURT_MAX,
+                                                                 'bill in %d' % to_bill(st) if to_bill(st) else 'bill due tonight',
                                                                  ('   restores %d %s' % (st['Restores'], horizon_words(st))).rstrip() if st.get('Restores') else '')      # H4 3
 
 

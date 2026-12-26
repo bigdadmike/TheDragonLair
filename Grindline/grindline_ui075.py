@@ -167,6 +167,17 @@ def _build_lots():
         _ST["lots"][lot["id"]] = {"root": root, "plinth": plinth, "lawn": lawn, "sign": sign, "flag": flag,
                                   "pole": pole, "bld": bld, "block": block, "roof": roof, "state": None,
                                   "district": lot.get("district")}
+        if _g("BOARD082"):                                  # 0.8.2: the plot is painted; the painted building stands on it
+            for e in (plinth, lawn, block, roof, pole):
+                e.color = color.clear
+                e.scale = 0
+            bd = _g("_BD82")
+            _, q = bd.stand(root, "", 0, -0.18, 1.55, 1.60, y=-0.02)
+            sign.scale, sign.position = 0.46, (0.60, 0.26, -0.16)
+            sign.setDepthOffset(8)
+            flag.scale, flag.position = (0.78 * bd.flag_tex()[1], 0.78), (-0.62, 0.37, -0.30)
+            flag.setDepthOffset(8)
+            _ST["lots"][lot["id"]]["stand"] = q
     _ST["checks"]["lots_built"] = len(_ST["lots"])
 
 
@@ -174,7 +185,32 @@ def _sign_tex(locked):
     t = _art("sign_locked" if locked else "sign_for_sale")
     if t is not None:
         return t, color.white
+    k = ("drawn_sign", bool(locked))                 # 0.7.17: a drawn board where the painting is missing (it was a bare grey square)
+    if k not in _ST:
+        try:
+            _ST[k] = _drawn_sign(locked)
+        except Exception:
+            _ST[k] = None
+    if _ST[k] is not None:
+        return _ST[k], color.white
     return None, (color.rgb32(148, 163, 184) if locked else color.rgb32(52, 211, 153))
+
+
+def _drawn_sign(locked):
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    ink = (58, 40, 30, 255)
+    d.rectangle((118, 150, 138, 250), fill=(150, 108, 70, 255), outline=ink, width=5)
+    d.rounded_rectangle((14, 40, 242, 164), radius=20, fill=(255, 250, 236, 255), outline=ink, width=8)
+    d.rounded_rectangle((26, 52, 230, 84), radius=10, fill=(176, 164, 150, 255) if locked else (74, 176, 110, 255))
+    d.text((128, 122), "LATER" if locked else "FOR SALE", font=_g("_load_ui_font")(46 if locked else 42, bold=True), fill=ink, anchor="mm")
+    t = Texture(im)
+    try:
+        t.filtering = "mipmap"
+    except Exception:
+        pass
+    return t
 
 
 def _refresh_lots():
@@ -191,6 +227,9 @@ def _refresh_lots():
         if st == e["state"]:
             continue
         e["state"] = st
+        if e.get("stand") is not None:
+            d82 = str(e["district"] or "southside").lower()
+            _g("_BD82").dress(e["stand"], os.path.join(_g("_BD82").BK, "property", f"bld_{d82}_{min(lv, 2) if owner is not None else 0}.png"), 1.62, 1.66)
         if owner is None:
             tex, col = _sign_tex(not unlocked)
             e["sign"].enabled = True
@@ -201,13 +240,15 @@ def _refresh_lots():
             continue
         e["sign"].enabled = False
         oc = rcol.get(getattr(owner, "name", ""), color.azure)
-        ft = _art("flag_owner")
+        ft = _g("_BD82").flag_tex()[0] if _g("BOARD082") else _art("flag_owner")     # 0.8.2: a pennant on a pole, not a bare square
         e["flag"].texture = ft
         e["flag"].color = oc
         e["flag"].enabled = True
         e["pole"].enabled = True
         bt = _art(f"bld_{str(e['district'] or '').lower()}_{lv}")
-        if bt is not None:
+        if e.get("stand") is not None:
+            pass
+        elif bt is not None:
             e["bld"].texture = bt
             e["bld"].enabled = True
             e["block"].enabled = e["roof"].enabled = False
@@ -322,7 +363,7 @@ def _open_lot_window(menu):
     nb = g.get("_no_bang") or (lambda s: s)
     me = _me()
     fill = DISTRICT_RGB.get(menu.get("district") or "", (255, 253, 246))
-    box(1.20, 0.70, 0.0, 0.01, z=0.018, fill=color.white, tex=(g.get("UI_KIT_TEX") or {}).get("panel_large"))
+    box(1.20, 0.78, 0.0, 0.0, z=0.018, fill=color.white, tex=(g.get("UI_KIT_TEX") or {}).get("panel_large"))
     box(1.12, 0.060, 0.0, 0.31, z=0.008, fill=color.rgb32(36, 26, 24))
     kind = menu.get("title_kind") or "Property"
     txt(f"{kind}:  {nb(menu.get('title') or '')}", -0.54, 0.31, scale=0.80, origin=(-0.5, 0), col=g["CREAM_HI"],
@@ -332,7 +373,7 @@ def _open_lot_window(menu):
             colorize=False)
     # picture: Prism's postcard, else the building for the current level, else a district panel
     dist = str(menu.get("district") or "").lower()
-    pic = _art(f"prop_card_{dist}") or _art(f"bld_{dist}_{int(menu.get('level', 0) or 0)}")
+    pic = _art(f"prop_card_{dist or 'northgate'}") or _art(f"bld_{dist}_{int(menu.get('level', 0) or 0)}")
     box(0.40, 0.30, -0.34, 0.12, z=0.012, fill=color.rgb32(*fill))
     if pic is not None:
         ent = Entity(parent=g["modal_root"], model="quad", texture=pic, scale=(0.38, 0.28),
@@ -340,23 +381,30 @@ def _open_lot_window(menu):
         g["modal_btns"].append(ent)
     sub = nb(str(menu.get("subtitle") or ""))
     if sub:
-        txt("\n".join(textwrap.wrap(sub, width=44)[:4]), -0.10, 0.25, scale=0.62, origin=(-0.5, 0.5),
+        txt("\n".join(textwrap.wrap(sub, width=62)[:4 if menu.get("levels") else 7]), -0.10, 0.25, scale=0.62, origin=(-0.5, 0.5),
             col=g["INK_DARK"], colorize=True)
     # level table (single lot) or the lots on this road (crossing)
     y = 0.08
     rows = menu.get("levels") or []
-    if rows:
-        txt("Level            Rent    Tenants   Upkeep", -0.10, y + 0.035, scale=0.52, origin=(-0.5, 0),
-            col=g["MUTED_INK"], colorize=False)
+    if rows and callable(g.get("ART0717_LEVELS")):          # 0.7.17: columns that line up, with the painted icons
+        g["ART0717_LEVELS"](rows, _money, y)
+    elif rows:
+        # 0.7.16 r2: real columns. The table was lined up with spaces, which only works in a typewriter font, and
+        # building names were cut at 16 letters.
+        _cx = (0.27, 0.38, 0.49)
+        txt("Building", -0.10, y + 0.035, scale=0.54, origin=(-0.5, 0), col=g["MUTED_INK"], colorize=False)
+        for _x, _h in zip(_cx, ("Rent", "Tenants", "Upkeep")):
+            txt(_h, _x, y + 0.035, scale=0.54, origin=(0.5, 0), col=g["MUTED_INK"], colorize=False)
         for r in rows[:3]:
-            mark = "> " if r.get("current") else "   "
-            line = f"{mark}{r['name'][:16]:<16}  {_money(r['rent']):>5}   {_money(r.get('income', 0)):>5}   {_money(r['upkeep']):>4}"
-            txt(line, -0.10, y, scale=0.56, origin=(-0.5, 0), col=g["INK_DARK"], bold=bool(r.get("current")),
-                colorize=False)
+            _b = bool(r.get("current"))
+            txt(str(r["name"]) + (" (now)" if _b else ""), -0.10, y, scale=0.60, origin=(-0.5, 0), col=g["INK_DARK"], bold=_b, colorize=False)
+            for _x, _v in zip(_cx, (r["rent"], r.get("income", 0), r["upkeep"])):
+                txt(_money(_v), _x, y, scale=0.60, origin=(0.5, 0), col=g["INK_DARK"], bold=_b, colorize=False)
             y -= 0.034
     for r in (menu.get("rows") or [])[:4]:
         who = "yours" if r.get("owner_is_you") else _money(r.get("price", r.get("value", 0)))
-        txt(f"{r['name'][:22]:<22}  {who}", -0.10, y, scale=0.56, origin=(-0.5, 0), col=g["INK_DARK"], colorize=False)
+        txt(str(r["name"]), -0.10, y, scale=0.60, origin=(-0.5, 0), col=g["INK_DARK"], colorize=False)
+        txt(who, 0.49, y, scale=0.60, origin=(0.5, 0), col=g["INK_DARK"], colorize=False)
         y -= 0.032
     bill = menu.get("sunday_bill_after")
     if bill is not None:
@@ -367,12 +415,13 @@ def _open_lot_window(menu):
     leave = [o for o in opts if str(o.get("key", "")) == ""]
     tok_map = {}
     by = -0.12
-    for k, o in enumerate(pick[:6]):
+    xs, bw, bh, step = ((-0.29, 0.29), 0.56, 0.058, 0.068) if len(pick) <= 6 else ((-0.386, 0.0, 0.386), 0.372, 0.042, 0.048)
+    for k, o in enumerate(pick[:12]):           # three lots x (build, add-ons, maintain, sell)
         tok = str(o.get("key"))
-        col_x = -0.29 if k % 2 == 0 else 0.29
-        row_y = by - (k // 2) * 0.068
+        col_x = xs[k % len(xs)]
+        row_y = by - (k // len(xs)) * step
         lbl = o.get("button_label") or o.get("label") or tok
-        btn(f"[{k + 1}] {lbl}", tok, col_x, row_y, 0.56, 0.058, disabled=bool(o.get("disabled")),
+        btn(f"[{k + 1}] {lbl}", tok, col_x, row_y, bw, bh, disabled=bool(o.get("disabled")),
             reason=o.get("disabled_reason") or "", primary=(k == 0 and not o.get("disabled")))
         if not o.get("disabled"):
             tok_map[str(k + 1)] = tok

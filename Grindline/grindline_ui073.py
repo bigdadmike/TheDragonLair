@@ -34,7 +34,6 @@ _ST = {
     "desk": {"btns": {}, "root": None, "note": None, "last_refresh": 0.0, "opts": []},
     "hover": {"idx": None, "front": None, "back": None, "glow": None, "label": None},
     "click": {"slot": None, "t": 0.0, "pending": None},
-    "flip": {"on": False, "front": None, "back": None, "hint": None},
     "text_tex": {},
     "town": {"base": None, "overlays": [], "scenes": [], "week": None},
     "seen_bumps": set(),
@@ -112,6 +111,8 @@ def _load_town():
         return
     try:
         im = Image.open(base_p).convert("RGB")
+        if _g("BOARD082"):                          # 0.8.2: the town around the table is paler than the board, so the board is what you see
+            im = Image.blend(im, Image.new("RGB", im.size, (222, 230, 196)), 0.46)
         ent = Entity(model="quad", texture=_tex_from_pil(im), position=(0, TOWN_Y, 0), rotation_x=90,
                      scale=(TOWN_W, TOWN_D), color=color.rgb32(236, 236, 236), unlit=True)
         _ST["town"]["base"] = ent
@@ -120,7 +121,7 @@ def _load_town():
         print(f"[grindline_ui073] town backdrop not loaded: {exc}")
         return
     sc_p = _find(os.path.join("art", "board_kawaii", "town", "town_scenes.json"))
-    if sc_p:
+    if sc_p and not str(_g("BOARD_MAT_NAME") or "").startswith(("board_mat_v04", "board_mat_v05")):   # 0.7.17: grindline_art0717 lays them on the board
         try:
             with open(sc_p, encoding="utf-8") as f:
                 scenes = json.load(f).get("scenes") or []
@@ -308,7 +309,9 @@ def open_desk(kind):
         _toast(f"{DESK_ICON.get(kind, kind)} opens on your turn, while your hand is out.")
         return False
     _refresh_desk(force=True)
-    o = (_ST["desk"]["opts"] or {}).get(kind) or {}
+    o = (_ST["desk"]["opts"] or {}).get(kind)
+    if o is None:                                   # that desk isn't in this game: the key does nothing here
+        return False
     if o.get("disabled"):
         _toast(f"{DESK_ICON.get(kind, kind)}: {o.get('reason') or 'not available now'}.")
         return False
@@ -337,6 +340,12 @@ def _is_full_art(e):
     return bool(cid) and cid in (_g("KAWAII_FULL_CARD_TEX") or {})
 
 
+# 0.7.16 (Michael: "the writing needs to be larger so folks dont struggle to read the cards"): the card you get
+# by hovering a hand card was 0.30 x 0.42 of the screen's height (324 x 454 px at 1920x1080); it is now 0.36 x
+# 0.5025 (389 x 543 px), and the face itself is painted with larger type (see paint_procedural_kawaii_card_pil).
+HOVER_W, HOVER_H = 0.36, 0.5025
+
+
 def _text_side_tex(e):
     card = e.get("card") or {}
     key = (str(card.get("id", "")) or e.get("name", ""), e.get("act"), int(e.get("ch") or 0))
@@ -363,10 +372,10 @@ def _build_hover():
     kit = _g("UI_KIT_TEX") or {}
     hv = _ST["hover"]
     hv["glow"] = Entity(parent=camera.ui, model="quad", texture=kit.get("big_card_glow"), color=color.white,
-                        scale=(0.33, 0.45), position=(0, -0.10, -0.084), enabled=False)
-    hv["front"] = Entity(parent=camera.ui, model="quad", color=color.white, scale=(0.30, 0.42),
+                        scale=(HOVER_W * 1.10, HOVER_H * 1.07), position=(0, -0.10, -0.084), enabled=False)
+    hv["front"] = Entity(parent=camera.ui, model="quad", color=color.white, scale=(HOVER_W, HOVER_H),
                          position=(0, -0.10, -0.09), enabled=False)
-    hv["back"] = Entity(parent=camera.ui, model="quad", color=color.white, scale=(0.30, 0.42),
+    hv["back"] = Entity(parent=camera.ui, model="quad", color=color.white, scale=(HOVER_W, HOVER_H),
                         position=(0, -0.10, -0.09), enabled=False)
     hv["label"] = Text("", parent=camera.ui, position=(0, -0.325, -0.095), origin=(0, 0), scale=0.56,
                        color=_g("CREAM_HI", color.white), enabled=False)
@@ -399,9 +408,9 @@ def _hover_on(i):
     full = _is_full_art(e)
     ui_l = float(_g("UI_LEFT", -0.88))
     ui_r = float(_g("UI_RIGHT", 0.88))
-    width = 0.30
+    width = HOVER_W
     cx = max(ui_l + width * 0.5 + 0.01, min(ui_r - width * 0.5 - 0.26, float(e["btn"].x)))
-    y = -0.07
+    y = -0.036
     dim = color.white if e.get("playable") else color.rgb32(205, 208, 218)
     # 0.7.9 (Michael): hover shows the normal card, the text side, so the art in the rack stays clean
     side = _text_side_tex(e) if full else None
@@ -414,7 +423,7 @@ def _hover_on(i):
     hv["front"].enabled = True
     hv["glow"].position = (hv["front"].x, y, -0.084)
     hv["glow"].enabled = bool(e.get("playable"))
-    hv["label"].position = (cx, y - 0.225, -0.095)
+    hv["label"].position = (cx, y - HOVER_H * 0.5 - 0.015, -0.095)
     hv["label"].enabled = bool(hv["label"].text)
     if _g("HIGHLIGHT_IDX") != i:
         e["btn"].y = e["rim"].y = float(e["base_y"]) + 0.012
@@ -527,49 +536,6 @@ def _wrap_hand():
     _G["clear_hand_ui"] = _ch
 
 
-def _wrap_flip():
-    orig = _G["set_highlighted_card"]
-    fl = _ST["flip"]
-    root = _g("big_card_root")
-    if root is not None:
-        fl["hint"] = Text("", parent=root, position=(-0.235, 0.27, -0.02), origin=(0, 0), scale=0.56,
-                          color=_g("CREAM_HI", color.white))
-
-    def _flip():
-        art = _g("big_card_art")
-        if art is None or fl["back"] is None:
-            return
-        fl["on"] = not fl["on"]
-        art.texture = fl["back"] if fl["on"] else fl["front"]
-        if fl["hint"] is not None:
-            fl["hint"].text = "Click the card to read it" if fl["on"] else "Click the card to see the art"
-        _ST["checks"]["flipped"] = fl["on"]
-
-    def _set(slot_i, *a, **k):
-        res = orig(slot_i, *a, **k)
-        fl.update({"on": False, "front": None, "back": None})
-        art = _g("big_card_art")
-        entries = _g("tray_entries") or []
-        if slot_i is not None and 0 <= slot_i < len(entries) and art is not None:
-            e = entries[slot_i]
-            _hover_off(None)
-            if _is_full_art(e):
-                # 0.7.9: the window opens on the normal card (text side); a click on it shows the art
-                side = _text_side_tex(e)
-                fl["front"] = side if side is not None else e.get("tex")
-                fl["back"] = e.get("tex") if side is not None else None
-                art.texture = fl["front"]
-                art.on_click = Func(_flip)
-                if fl["hint"] is not None:
-                    fl["hint"].text = "Click the card to see the art" if side is not None else ""
-            else:
-                if fl["hint"] is not None:
-                    fl["hint"].text = ""
-        return res
-    _G["set_highlighted_card"] = _set
-    _G["flip_big_card"] = _flip
-
-
 # --------------------------------------------------------------------------------------------------
 # Landing and bump windows
 # --------------------------------------------------------------------------------------------------
@@ -641,11 +607,11 @@ def _open_bump_window(menu):
     LS = g["LATEST_STATE"]
     LS["waiting_modal"] = True
     box, txt, btn = g["_add_modal_box"], g["_add_modal_txt"], g["_add_modal_btn"]
-    box(0.90, 0.40, 0.0, 0.02, z=0.018, fill=color.white, tex=(g.get("UI_KIT_TEX") or {}).get("panel_large"))
-    box(0.84, 0.060, 0.0, 0.17, z=0.008, fill=color.rgb32(36, 26, 24))
-    txt(g["_no_bang"](menu.get("title") or "Someone is on your square"), -0.40, 0.17, scale=0.78, origin=(-0.5, 0),
-        col=g["CREAM_HI"], bold=True, colorize=False)
-    txt("\n".join(textwrap.wrap(g["_no_bang"](menu.get("subtitle") or ""), width=56)[:2]), -0.40, 0.09, scale=0.66,
+    # 0.7.16 (GEM-385): laid out for the one window frame (the small ornate frame hid half of this text)
+    box(0.96, 0.44, 0.0, 0.02, z=0.018, fill=color.white, tex=(g.get("UI_KIT_TEX") or {}).get("panel_large"))
+    txt(g["_no_bang"](menu.get("title") or "Someone is on your square"), -0.40, 0.165, scale=0.78, origin=(-0.5, 0),
+        col=g["INK_DARK"], bold=True, colorize=False)
+    txt("\n".join(textwrap.wrap(g["_no_bang"](menu.get("subtitle") or ""), width=62)[:3]), -0.40, 0.105, scale=0.64,
         origin=(-0.5, 0.5), col=g["INK_DARK"], colorize=False)
     opts = list(menu.get("options") or [])
     tok_map = {}
@@ -653,7 +619,7 @@ def _open_bump_window(menu):
     for o in opts:
         tok = str(o.get("key", ""))
         lbl = (o.get("button_label") or o.get("label") or "") + (" [B]" if tok == "b" else " [Enter]")
-        btn(lbl, tok, bx, -0.08, 0.38, 0.066, primary=(tok == "b"))
+        btn(lbl, tok, bx, -0.10, 0.38, 0.066, primary=(tok == "b"))
         if tok:
             tok_map[tok] = tok
         bx += 0.40
@@ -743,6 +709,9 @@ class _UI073Driver(Entity):
         if LS.get("heart_text_active") or (_g("modal_root") is not None and _g("modal_root").enabled):
             return
         if key in DESK_KEYS and LS.get("waiting_pick"):
+            u16 = _g("_UI0716")
+            if u16 is not None and u16.pause_is_open():          # hand play, week 20: Esc, then B, opened the Shop behind the Menu
+                return
             open_desk(DESK_KEYS[key])
 
 
@@ -754,7 +723,6 @@ def install(g):
     _build_desk()
     _build_hover()
     _wrap_hand()
-    _wrap_flip()
     _G["TRAY_HOVER_HOOK"] = _tray_hover
     _G["card_text_side_tex"] = card_text_side_tex
     _wrap_menus()

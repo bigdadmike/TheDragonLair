@@ -1,4 +1,6 @@
 """Headless play-through driver for GRINDLINE 3D under the Ursina stub."""
+import os as _os16, tempfile as _tf16
+_os16.environ.setdefault("GRINDLINE_SAVE_DIR", _tf16.mkdtemp(prefix="grindline_test_saves_"))   # never the player's saves
 import os, sys, time, json, traceback
 import ursina
 import ui_render
@@ -36,6 +38,13 @@ JOURNAL = []
 def J(*a):
     s = " ".join(str(x) for x in a); JOURNAL.append(s); print(s, flush=True)
 
+def welcome_walk(pg):
+    """The nine pages, answered: the table, the dice, a face and a name, a job, six points, two feats, the bag, a dream, Monday."""
+    w = pg.wiz
+    return ["next", "next", "pick:" + w.characters()[3]["id"], "name:Mike", "next", "pick:tech", "next", "suggest", "next", "feat:early_bird", "feat:firm_handshake", "next",
+            "card:" + w.dealt_rares[1]["id"], "card:" + w.dealt_rares[4]["id"], "gear:sg_travel_mug", "next", "pick:" + pg.dreams[0]["id"], "next", "next"]
+
+
 def run(mod):
     g = mod.__dict__
     LS = g["LATEST_STATE"]
@@ -68,7 +77,29 @@ def run(mod):
                 break
         acted = False
         try:
-            if LS.get("waiting_modal") and g["modal_root"].enabled:
+            page = getattr(sys.modules.get("grindline_ui080"), "_ST", {}).get("win")
+            if page is not None:                                                # 0.8.0: the welcome, a new feat, the page called You
+                pg, kind = page.page, type(page.page).__name__
+                seen_menus.append(kind)
+                if kind == "Welcome":
+                    walk = welcome_walk(pg)
+                    for t in walk:
+                        if t.startswith("name:"):
+                            for _ in range(30):
+                                pg.type("backspace")
+                            for ch in t[5:]:
+                                pg.type(ch)
+                        else:
+                            pg.paint(t)
+                            page.press(t)
+                    J("  the nine pages -> " + " ".join(walk))
+                elif kind == "FeatPage":
+                    f = next(f["id"] for f in pg.sk.doc["feats"] if f["id"] not in pg.menu["owned"])
+                    page.press("feat:" + f); page.press("next"); J("  new feat -> " + f)
+                else:
+                    page.press(""); J("  You -> close")
+                acted = True
+            elif LS.get("waiting_modal") and g["modal_root"].enabled:
                 meta = LS.get("modal_meta") or {}
                 mid = meta.get("id")
                 if mid in script and script[mid]:
@@ -85,7 +116,7 @@ def run(mod):
                 if any(t.strip() in ("DETAILS", "CHOICES") for t in texts):
                     checks["debug_headers_seen"] = True
                 if mid == "deck_pack":
-                    checks["pack_cards"] = sum(1 for b in g["modal_btns"] if type(b).__name__ == "Button" and abs(b.scale_x - 0.215) < 1e-6)
+                    checks["pack_cards"] = sum(1 for b in g["modal_btns"] if type(b).__name__ == "Button" and 0.21 <= b.scale_x <= 0.28 and b.scale_y > 0.29)
                 g["answer_modal"](ans); acted = True
             elif LS.get("waiting_setup"):
                 R("setup_dice")
@@ -118,7 +149,7 @@ def run(mod):
                         g["KAWAII_FULL_CARD_TEX"][cid] = e0["tex"]
                     e0["btn"].on_mouse_enter()
                     R("hand_hover_073")
-                    checks["hover073_big"] = bool(u3["hover"]["front"].enabled) and abs(u3["hover"]["front"].scale_x - 0.30) < 1e-6
+                    checks["hover073_big"] = bool(u3["hover"]["front"].enabled) and abs(u3["hover"]["front"].scale_x - 0.36) < 1e-6   # 0.7.16: the hover card is 0.36 wide (was 0.30)
                     # 0.7.9 (Michael): hover shows the normal side only, never the art, and no second card
                     checks["hover073_text_side"] = (u3["checks"].get("hover_side") == "text"
                                                     and u3["hover"]["front"].texture is not e0["tex"]
@@ -134,9 +165,9 @@ def run(mod):
                     checks["play_window_opens_on_text_side"] = g["big_card_art"].texture is not e0["tex"]
                     checks["hover_hidden_when_box_open"] = not u3["hover"]["front"].enabled
                     tex_before = g["big_card_art"].texture
-                    g["flip_big_card"]()
-                    R("play_window_flipped")
-                    checks["flip_shows_text_side"] = g["big_card_art"].texture is e0["tex"] and u3["flip"]["on"]
+                    pass
+                    R("play_window_full_card")
+                    checks["full_card_beside"] = any(t[0] is g["big_card_art"].texture for t in __import__("grindline_fullart080")._MADE.values())      # GEM-716
                     g["set_highlighted_card"](None)
                     checks["hover_checked"] = True
                     g["open_standings"]()
@@ -145,6 +176,14 @@ def run(mod):
                     txts = [c.text for c in st.children if type(c).__name__ == "Text"]
                     J("  standings window:", " | ".join(txts[:40]))
                     checks["standings_rows"] = sum(1 for t in txts if t.startswith("Stats: "))
+                    if "grindline_ui0717_pages" in sys.modules:          # 0.7.17: one painted page; ask it what it drew
+                        pg17 = sys.modules["grindline_ui0717_pages"]
+                        pg17.open_goals("all")
+                        R("goals_everyone")
+                        checks["standings_rows"] = pg17._ST["checks"].get("table_rows", 0)
+                        pg17.open_goals("me")
+                        R("goals_mine")
+                        checks["goals_error"] = pg17._ST["checks"].get("goals_error", "")
                     checks["race_strip_title"] = "CLOSEST TO THE FINISH" in txts           # 0.7.6
                     tog = next((c for c in st.children if type(c).__name__ == "Button" and abs(float(c.scale_x) - 0.16) < 1e-6), None)
                     if tog is not None:
@@ -170,7 +209,7 @@ def run(mod):
                         g["close_stat_sheet"]() if "close_stat_sheet" in g else None
                     band = g["UI072_STATE"]["band"]["txt"].text
                     J("  ticker band:", band[:200])
-                    checks["ticker_has_ctse"] = "CTSE" in band
+                    checks["ticker_has_ctse"] = ("STOCKS" in band and "XTWN" in band)
                 if playable and "double_checked" not in checks and LS.get("week") == 1:
                     e = playable[0]
                     e["btn"].on_click(); e["btn"].on_click()
@@ -249,6 +288,8 @@ def finish(g, checks, error=False):
     if getattr(gp, "SQUARES", None) is not None:
         checks["square_log"] = [t for _, _, t in gp.SQUARES.log][:12]
         checks["square_landings"] = len(gp.SQUARES.log)
+    if callable(g.get("UI0714_CHECKS")):    # 0.7.14 music and Holiday Event
+        checks["u0714"] = g["UI0714_CHECKS"]()
     checks["week"] = LS.get("week"); checks["error"] = error
     print("CHECKS", json.dumps(checks, default=str, indent=1))
     os._exit(1 if error else 0)

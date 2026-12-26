@@ -13,7 +13,7 @@ os.environ.setdefault('SDL_AUDIODRIVER', 'dummy')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for p in (ROOT, os.path.join(ROOT, 'view'), os.path.join(ROOT, 'tests'), os.path.join(ROOT, 'tools')):
     sys.path.insert(0, p)
-from altered import city, ending, game, netrun, rng, saves, shop, system  # noqa: E402
+from altered import city, ending, game, netrun, rng, saves, shop, skills, system  # noqa: E402
 import bot  # noqa: E402
 import test_netrun as N  # noqa: E402
 
@@ -93,6 +93,7 @@ class TheCityChangesItsMind(unittest.TestCase):
             st['Night'], was, out = 8, self.moods(st), []
             game.change_moods(st, out)
             self.assertEqual(len(out), 1)
+            out = [out[0].replace('has gone too quiet', 'has gone quiet, and nobody likes it')]      # 0.1.18: said shorter in a list with commas
             for d, m in zip(st['City']['Districts'], was):
                 named = any('%s %s' % (d['Name'], shop.words('bill_morning', w)[d['Mood']]) in out[0] for w in ('mood', 'mood_again'))
                 self.assertEqual(named, d['Mood'] != m)
@@ -445,6 +446,7 @@ class OlderLives(unittest.TestCase):
         self.addCleanup(shutil.rmtree, folder, True)
         shelf = saves.Shelf(folder)
         st = at(3)
+        skills.begin(st, ['doors', 'small-talk'])            # a life of 0.1.18; an older one is given its two when it is opened
         for k, moves in enumerate((['shop'], ['look:brk-3'], ['buy:brk-3'], ['deck'], ['load:brk-1', 'load:scn-1', 'load:brk-3'])):
             for m in moves:
                 game.command(st, m)

@@ -1,0 +1,507 @@
+{
+ "_about": "STARFALL gear v0 (Dexter, track X5, 2026-11-30): forty things a person carries. Shape follows Ashfall's items (Kind weapon / armor / heal / tool; Dice, Abil, Ac, DexCap, Heal, Range) so the personal fight and the shops can read it; Price is in marks. Skill names are G3's nineteen. LawLimit: carried openly, it is illegal where the system's Law is that number or higher (6 = legal everywhere; G3 9 says arms are legal below Law 3). Every number is mine and unruled.",
+ "Gear": [
+  {
+   "Id": "Deck knife",
+   "Kind": "weapon",
+   "Dice": "1d4",
+   "Abil": "DEX",
+   "Skill": "Melee",
+   "Range": "close",
+   "Price": 40,
+   "LawLimit": 5,
+   "Says": "Every hand has one. It opens crates, tins and arguments."
+  },
+  {
+   "Id": "Cargo hook",
+   "Kind": "weapon",
+   "Dice": "1d6",
+   "Abil": "STR",
+   "Skill": "Melee",
+   "Range": "close",
+   "Price": 60,
+   "LawLimit": 6,
+   "Says": "A tool until somebody says otherwise."
+  },
+  {
+   "Id": "Shock stick",
+   "Kind": "weapon",
+   "Dice": "1d6",
+   "Abil": "STR",
+   "Skill": "Melee",
+   "Range": "close",
+   "Price": 250,
+   "LawLimit": 4,
+   "Says": "A steward's persuader. Puts a man on the deck without a hole in him.",
+   "Stun": true
+  },
+  {
+   "Id": "Boarding axe",
+   "Kind": "weapon",
+   "Dice": "1d10",
+   "Abil": "STR",
+   "Skill": "Melee",
+   "Range": "close",
+   "Price": 300,
+   "LawLimit": 3,
+   "Says": "Cuts cable, hatches and people. Marines issue it and never ask for it back."
+  },
+  {
+   "Id": "Holdout pistol",
+   "Kind": "weapon",
+   "Dice": "1d6",
+   "Abil": "DEX",
+   "Skill": "Gun Combat",
+   "Range": "short",
+   "Price": 300,
+   "LawLimit": 4,
+   "Says": "Small enough to forget you are carrying. Customs does not forget."
+  },
+  {
+   "Id": "Service pistol",
+   "Kind": "weapon",
+   "Dice": "1d8",
+   "Abil": "DEX",
+   "Skill": "Gun Combat",
+   "Range": "short",
+   "Price": 500,
+   "LawLimit": 3,
+   "Says": "Charter issue, forty years of it. Parts in every port."
+  },
+  {
+   "Id": "Scatter gun",
+   "Kind": "weapon",
+   "Dice": "2d6",
+   "Abil": "DEX",
+   "Skill": "Gun Combat",
+   "Range": "close",
+   "Price": 700,
+   "LawLimit": 3,
+   "Says": "Made for corridors. Will not hole a hull, which is the point.",
+   "ShipSafe": true
+  },
+  {
+   "Id": "Carbine",
+   "Kind": "weapon",
+   "Dice": "1d10",
+   "Abil": "DEX",
+   "Skill": "Gun Combat",
+   "Range": "medium",
+   "Price": 900,
+   "LawLimit": 3,
+   "Says": "A rifle cut down to get through a hatch."
+  },
+  {
+   "Id": "Long rifle",
+   "Kind": "weapon",
+   "Dice": "1d12",
+   "Abil": "DEX",
+   "Skill": "Gun Combat",
+   "Range": "long",
+   "Price": 1400,
+   "LawLimit": 3,
+   "Says": "For open ground. There is not much of that aboard."
+  },
+  {
+   "Id": "Rivet gun",
+   "Kind": "weapon",
+   "Dice": "1d8",
+   "Abil": "STR",
+   "Skill": "Mechanic",
+   "Range": "short",
+   "Price": 350,
+   "LawLimit": 6,
+   "Says": "A yard tool that throws hot steel six paces. Rockjacks swear by it and at it."
+  },
+  {
+   "Id": "Line thrower",
+   "Kind": "weapon",
+   "Dice": "1d4",
+   "Abil": "DEX",
+   "Skill": "Zero-G",
+   "Range": "medium",
+   "Price": 200,
+   "LawLimit": 6,
+   "Says": "Fires a cable. Saves more lives than it takes.",
+   "Grapple": true
+  },
+  {
+   "Id": "Stun grenade",
+   "Kind": "weapon",
+   "Dice": "2d6",
+   "Abil": "DEX",
+   "Skill": "Tactics",
+   "Range": "short",
+   "Price": 150,
+   "LawLimit": 3,
+   "Says": "Light and noise. One use. Everybody in the compartment, friends too.",
+   "Stun": true,
+   "Uses": 1
+  },
+  {
+   "Id": "Work coverall",
+   "Kind": "armor",
+   "Ac": 11,
+   "DexCap": 99,
+   "Price": 80,
+   "LawLimit": 6,
+   "Says": "Padded at the knees and elbows. Stops burns, not bullets."
+  },
+  {
+   "Id": "Dock leathers",
+   "Kind": "armor",
+   "Ac": 12,
+   "DexCap": 99,
+   "Price": 250,
+   "LawLimit": 6,
+   "Says": "A longshoreman's jacket with plates sewn in. Passes as clothing."
+  },
+  {
+   "Id": "Vacuum suit",
+   "Kind": "armor",
+   "Ac": 12,
+   "DexCap": 2,
+   "Price": 1200,
+   "LawLimit": 6,
+   "Says": "Keeps the Long out. Clumsy, and worth every mark the day the seals go.",
+   "Vacuum": true
+  },
+  {
+   "Id": "Mesh vest",
+   "Kind": "armor",
+   "Ac": 13,
+   "DexCap": 99,
+   "Price": 600,
+   "LawLimit": 4,
+   "Says": "Worn under a shirt. Turns a knife and argues with a pistol."
+  },
+  {
+   "Id": "Marine half-plate",
+   "Kind": "armor",
+   "Ac": 15,
+   "DexCap": 2,
+   "Price": 2000,
+   "LawLimit": 3,
+   "Says": "Chest, back, thighs. Charter surplus with somebody else's name inside."
+  },
+  {
+   "Id": "Boarding plate",
+   "Kind": "armor",
+   "Ac": 17,
+   "DexCap": 0,
+   "Price": 5000,
+   "LawLimit": 3,
+   "Says": "Sealed, armoured, heavy. You do not run in it; you arrive.",
+   "Vacuum": true
+  },
+  {
+   "Id": "Rockjack hardsuit",
+   "Kind": "armor",
+   "Ac": 14,
+   "DexCap": 1,
+   "Price": 2400,
+   "LawLimit": 6,
+   "Says": "Built for the belts. Slow, sealed, and a claim-holder's whole house.",
+   "Vacuum": true
+  },
+  {
+   "Id": "Riot shield",
+   "Kind": "armor",
+   "Ac": 2,
+   "DexCap": 99,
+   "Price": 400,
+   "LawLimit": 4,
+   "Says": "Adds to whatever else you wear. Takes one hand.",
+   "Adds": true
+  },
+  {
+   "Id": "Patch kit",
+   "Kind": "heal",
+   "Heal": "1d6+1",
+   "Price": 60,
+   "LawLimit": 6,
+   "Says": "Glue, gauze and a strip of something that stings."
+  },
+  {
+   "Id": "Medic's pack",
+   "Kind": "heal",
+   "Heal": "2d6+2",
+   "Price": 400,
+   "LawLimit": 6,
+   "Says": "Ten uses. Needs Medic 1 to be more than bandages.",
+   "Uses": 10,
+   "NeedsSkill": {
+    "Medic": 1
+   }
+  },
+  {
+   "Id": "Stim",
+   "Kind": "heal",
+   "Heal": "1d8",
+   "Price": 120,
+   "LawLimit": 6,
+   "Says": "Gets you up. You pay for it tomorrow: -1 on checks the next day.",
+   "SideEffect": "-1 to all checks the day after"
+  },
+  {
+   "Id": "Thaw shot",
+   "Kind": "heal",
+   "Heal": "0",
+   "Price": 150,
+   "LawLimit": 6,
+   "Says": "For a sleeper coming off ice: the Medic check on thaw is made with advantage.",
+   "OnThaw": "advantage"
+  },
+  {
+   "Id": "Burn gel",
+   "Kind": "heal",
+   "Heal": "1d4+2",
+   "Price": 90,
+   "LawLimit": 6,
+   "Says": "For drive burns and steam. Engineers buy it by the case."
+  },
+  {
+   "Id": "Trauma cradle",
+   "Kind": "heal",
+   "Heal": "4d6",
+   "Price": 3000,
+   "LawLimit": 6,
+   "Says": "A ship's fitting, not a carry: heals at a day's rest, needs a medic. One patient.",
+   "ShipFitting": true,
+   "NeedsSkill": {
+    "Medic": 2
+   }
+  },
+  {
+   "Id": "Tool roll",
+   "Kind": "tool",
+   "Skill": "Mechanic",
+   "Bonus": 1,
+   "Price": 200,
+   "LawLimit": 6,
+   "Says": "Without one, Mechanic checks on a ship are at -2.",
+   "WithoutPenalty": -2
+  },
+  {
+   "Id": "Engineer's slate",
+   "Kind": "tool",
+   "Skill": "Engineer",
+   "Bonus": 1,
+   "Price": 800,
+   "LawLimit": 6,
+   "Says": "The drive's own diagnostics, on a board you can hold."
+  },
+  {
+   "Id": "Broker's ledger",
+   "Kind": "tool",
+   "Skill": "Broker",
+   "Bonus": 1,
+   "Price": 600,
+   "LawLimit": 6,
+   "Says": "A year of somebody's prices for one group's ports. +1 to haggle there.",
+   "Scope": "one group's ports"
+  },
+  {
+   "Id": "Hand scanner",
+   "Kind": "tool",
+   "Skill": "Sensors",
+   "Bonus": 1,
+   "Price": 700,
+   "LawLimit": 6,
+   "Says": "Reads a hold, a hull or a pocket from ten paces."
+  },
+  {
+   "Id": "Forged manifest",
+   "Kind": "tool",
+   "Skill": "Deceive",
+   "Bonus": 2,
+   "Price": 900,
+   "LawLimit": 1,
+   "Says": "One customs stop. Then it is evidence.",
+   "Uses": 1
+  },
+  {
+   "Id": "Sealed papers",
+   "Kind": "tool",
+   "Skill": "Admin",
+   "Bonus": 2,
+   "Price": 500,
+   "LawLimit": 6,
+   "Says": "One group's stamps, in order. +2 at that group's customs for a cycle.",
+   "Scope": "one group, one cycle"
+  },
+  {
+   "Id": "Chart case",
+   "Kind": "tool",
+   "Skill": "Astrogation",
+   "Bonus": 1,
+   "Price": 1000,
+   "LawLimit": 6,
+   "Says": "Paper charts with a navigator's pencil notes. The Orrery sells the good ones."
+  },
+  {
+   "Id": "Magnetic boots",
+   "Kind": "tool",
+   "Skill": "Zero-G",
+   "Bonus": 1,
+   "Price": 300,
+   "LawLimit": 6,
+   "Says": "Lets the clumsy stand up outside. No bonus if your Zero-G is 3 or more.",
+   "MaxSkill": 2
+  },
+  {
+   "Id": "Cutting torch",
+   "Kind": "tool",
+   "Skill": "Mechanic",
+   "Bonus": 2,
+   "Price": 650,
+   "LawLimit": 6,
+   "Says": "Through a hatch in three rounds. +2 on salvage; loud.",
+   "Scope": "hatches and salvage"
+  },
+  {
+   "Id": "Comm bead",
+   "Kind": "tool",
+   "Skill": "Tactics",
+   "Bonus": 1,
+   "Price": 250,
+   "LawLimit": 6,
+   "Says": "The crew hears you in a fight: the captain's order works from another compartment."
+  },
+  {
+   "Id": "Pocket still",
+   "Kind": "tool",
+   "Skill": "Survival",
+   "Bonus": 1,
+   "Price": 180,
+   "LawLimit": 6,
+   "Says": "Water from anything. Tastes of the anything."
+  },
+  {
+   "Id": "Lockpicks",
+   "Kind": "tool",
+   "Skill": "Streetwise",
+   "Bonus": 1,
+   "Price": 220,
+   "LawLimit": 3,
+   "Says": "Old locks only. Carried openly, a reason to be searched."
+  },
+  {
+   "Id": "Deck of cards",
+   "Kind": "tool",
+   "Skill": "Persuade",
+   "Bonus": 1,
+   "Price": 20,
+   "LawLimit": 6,
+   "Says": "Marked or not. A week in the Long is long, and crews remember who dealt fair.",
+   "Scope": "morale scenes aboard"
+  },
+  {
+   "Id": "Good coffee",
+   "Kind": "tool",
+   "Skill": "Leadership",
+   "Bonus": 1,
+   "Price": 300,
+   "LawLimit": 6,
+   "Says": "Redlamp beans, one cycle's worth. Morale +1 while it lasts.",
+   "Uses": 1,
+   "Scope": "one cycle"
+  }
+ ],
+ "Kits": {
+  "_how": "G3 1c: a Benefits roll of 1-4 is the career's kit, priced 1,500 to 3,000 mk. Contents are from the list above; kit names are Shakespeare's to write, so Name is empty.",
+  "Charter Navy": [
+   "Service pistol",
+   "Vacuum suit",
+   "Comm bead",
+   "Patch kit"
+  ],
+  "Marines": [
+   "Carbine",
+   "Mesh vest",
+   "Deck knife",
+   "Patch kit",
+   "Comm bead"
+  ],
+  "Survey Service": [
+   "Chart case",
+   "Hand scanner",
+   "Vacuum suit"
+  ],
+  "Merchant Line": [
+   "Broker's ledger",
+   "Dock leathers",
+   "Holdout pistol",
+   "Sealed papers",
+   "Deck of cards"
+  ],
+  "Rockjack": [
+   "Rivet gun",
+   "Tool roll",
+   "Magnetic boots",
+   "Cutting torch",
+   "Burn gel",
+   "Work coverall"
+  ],
+  "Agent": [
+   "Holdout pistol",
+   "Mesh vest",
+   "Hand scanner",
+   "Lockpicks"
+  ],
+  "Portside": [
+   "Shock stick",
+   "Dock leathers",
+   "Lockpicks",
+   "Forged manifest",
+   "Deck of cards"
+  ],
+  "Scholar": [
+   "Medic's pack",
+   "Hand scanner",
+   "Engineer's slate",
+   "Thaw shot"
+  ]
+ },
+ "SoldAt": {
+  "_how": "A port's shop stocks a kind if its pattern is listed. An item whose LawLimit is at or under the system's Law is not on the shelf there (it is not legal to carry openly). Tier by port size: small ports stock items up to 500 mk, medium up to 2,000, large all. A Haven sells anything of its kinds, whatever the law or the price.",
+  "weapon": [
+   "hub",
+   "depot",
+   "haven",
+   "yard"
+  ],
+  "armor": [
+   "hub",
+   "depot",
+   "haven",
+   "yard",
+   "mine"
+  ],
+  "heal": [
+   "hub",
+   "depot",
+   "market",
+   "farm",
+   "mine",
+   "foundry",
+   "yard",
+   "haven"
+  ],
+  "tool": [
+   "hub",
+   "depot",
+   "market",
+   "yard",
+   "foundry",
+   "haven"
+  ],
+  "PriceCapBySize": {
+   "small": 500,
+   "medium": 2000,
+   "large": 99999
+  },
+  "HavenIgnoresLaw": true,
+  "HavenIgnoresPriceCap": true
+ }
+}

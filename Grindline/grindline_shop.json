@@ -119,7 +119,7 @@
      400
     ]
    },
-   "why": "A gamble for $20: most weeks nothing, one in six a real win. (cash_d6 is NEW: roll d6, take that entry.)"
+   "why": "A small gamble: most weeks nothing, one in six a real win. (cash_d6 is NEW: roll d6, take that entry.)"
   },
   {
    "id": "spa_day",
@@ -251,7 +251,7 @@
     "cash": 30,
     "joy": 1
    },
-   "why": "4 uses: skip takeout, keep $30 and feel organised. Small, steady."
+   "why": "4 uses: skip takeout, keep $30 and feel organized. Small, steady."
   },
   {
    "id": "power_bank",
@@ -435,7 +435,7 @@
    "effects": {
     "hand_cap_plus": 1
    },
-   "why": "+1 hand size (cap 8), or +1h/wk if already at 8.",
+   "why": "+1 hand size.",
    "exp_062": true
   }
  ],

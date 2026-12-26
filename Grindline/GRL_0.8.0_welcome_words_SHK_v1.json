@@ -1,0 +1,102 @@
+{
+ "_about": "GRINDLINE 0.8.0 (GEM-694 item 5): the welcome, in Michael's order for every game: how hard, whose dice, then making your person. Shakespeare, 2026-12-22. American spelling. Goes with GRL_skills-words_SHK_v1.json. The names of the skills, feats and careers stay as they are there.",
+ "order": [
+  "hello",
+  "difficulty",
+  "dice",
+  "look",
+  "name",
+  "career",
+  "first_job",
+  "skills",
+  "feats",
+  "dream",
+  "ready"
+ ],
+ "order_note": "Season Length and Expansions are about the table and not about you, so they come before hello, right after New Game, as now. Every step has Back, and Back keeps what was picked.",
+ "hello": {
+  "title": "Welcome to Crosstown",
+  "text": "You've just stepped off the train with one bag and not much money. Two quick questions, and then we'll work out who you are.",
+  "button": "Hello"
+ },
+ "difficulty": {
+  "title": "How Do You Want It?",
+  "story": [
+   "Story-heavy",
+   "A soft landing. The city is kind, and so are the numbers. Come for the people."
+  ],
+  "thick": [
+   "In the Thick of It",
+   "Crosstown as it is: fair, busy, and not especially interested in you."
+  ],
+  "master": [
+   "Master",
+   "Short on rent, long on nerve. The other three are a little better at this than you'd like."
+  ]
+ },
+ "dice": {
+  "title": "Who Rolls the Dice?",
+  "own": [
+   "I'll roll my own",
+   "Roll at your table and press the number. When a skill gives you a second die, we'll ask for that one too."
+  ],
+  "game": [
+   "The game rolls",
+   "You'll see every die land."
+  ]
+ },
+ "look": {
+  "title": "Who Got Off the Train?",
+  "sub": "This is you on the board. Nobody will mention the hair."
+ },
+ "name": {
+  "title": "What Do People Call You?",
+  "sub": "It goes on your badge, your mailbox and, now and then, the front page of the Herald."
+ },
+ "career": {
+  "title": "What Do You Want to Do All Day?",
+  "sub": "Eight careers. You can change your mind later. It costs you, the way it does."
+ },
+ "first_job": {
+  "title": "Your First Job",
+  "sub": "It won't be your last. Look at the pay and the hours, not the title."
+ },
+ "skills": {
+  "title": "What Are You Good At?",
+  "sub": "Six points. Nobody is good at everything. Some people are very good at one thing.",
+  "left": "{n} points left",
+  "none_left": "That's all six.",
+  "undo": "Take one back",
+  "suggest": "Suggest for Me"
+ },
+ "feats": {
+  "title": "What Do People Say About You?",
+  "sub": "Pick two. They stay with you.",
+  "left": {
+   "2": "Pick two",
+   "1": "Pick one more",
+   "0": "That's you."
+  }
+ },
+ "dream": {
+  "title": "And the Thing You Don't Mention at Work?",
+  "sub": "Pick one dream. You won't get much time for it. That's what makes it one."
+ },
+ "ready": {
+  "title": "Here You Are",
+  "text": "{name}. {career}. Best skill: {skill}. People say: {feat}. Would like, one day, to {dream}.",
+  "button": "Monday Morning",
+  "back": "Change something",
+  "dream_note": "{dream} needs a short form that follows 'to': open a food truck, pay off Mom's house, get the band back together, finish the degree, run the Crosstown Marathon, buy the lake cabin, write the novel, coach the kids' team, start the community garden, see the northern lights."
+ },
+ "no_skills": {
+  "when": "skills are switched off",
+  "text": "skip skills and feats; ready reads: {name}. {career}. Would like, one day, to {dream}."
+ },
+ "older_season": "This season began before you could be good at things. It plays on as it was. Your next one will ask.",
+ "own_dice_with_a_skill": {
+  "second_die": "{skill} gives you a second die. Roll it, and press that number too. The higher one counts.",
+  "reroll": "{skill} lets you roll again. Keep the new number, whatever it is.",
+  "bonus": "You rolled {n}, and {skill} adds {b}. That makes {total}."
+ }
+}

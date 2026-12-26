@@ -7,12 +7,12 @@ import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-from altered import career, game, netrun, shop, system, run as run_mod  # noqa: E402
+from altered import career, game, skills, netrun, shop, system, run as run_mod  # noqa: E402
 
 
-def person(seed, style='thick', edge='runner', root='street'):
+def person(seed, style='thick', edge='runner', root='street', known=('doors', 'small-talk')):
     c = career.new(seed)
-    for v in ['go', style, 'game', 'Bot', root, 'keep', edge]:
+    for v in ['go', style, 'game', 'Bot', root, 'keep', edge] + list(known):
         assert career.answer(c, v), v
     return c
 
@@ -31,6 +31,8 @@ def pick(st):
     o = game.options(st)
     cmds = [c for _, c in o]
     scr = st['Screen']
+    if skills.waiting(st):
+        return cmds[0]
     if st.get('Fight'):                                   # H3 3 (NetRunner): the careful fighter takes the best odds dealt
         ways = [tc for tc in o if not tc[1].startswith('fight:off')]
         return max(ways, key=lambda tc: int(re.search(r'(\d+)%', tc[0]).group(1)))[1]
@@ -40,6 +42,17 @@ def pick(st):
         return 'run:start'
     if st.get('Strike'):
         return cmds[0]
+    if scr == 'job' and st['Job'].get('PendingMiss'):
+        mode = st.get('BotMarker', 'careful')
+        if mode == 'never':
+            return 'marker:no'
+        if mode == 'always':
+            return 'marker:use'
+        j = st['Job']
+        pm = j['PendingMiss']
+        would_hunt = st['Heat'].get(j['Power'], 0) + game.loud(j) >= 8
+        want = j['Misses'] >= 1 or (pm['Price'] == 'hurt' and st['Hurt'] >= 1) or pm['Price'] == 'short'
+        return 'marker:use' if (want and not would_hunt) else 'marker:no'
     if scr == 'job':
         best = max([tc for tc in o if re.search(r'(\d+)%', tc[0])], key=lambda tc: int(re.search(r'(\d+)%', tc[0]).group(1)))   # AH-07: a lever (no roll) is not a way
         way = best[1].split(':')[1]

@@ -1,14 +1,28 @@
 @echo off
-rem GRINDLINE - the one launcher. Opens the title screen: Continue, or a new game (season length,
-rem expansions such as Night Market, players and hot-seat, difficulty, dice).
-rem   GRINDLINE.cmd --text   plays the classic text edition in this window instead.
-cd /d "%~dp0"
-if /i "%~1"=="--text" goto text
-py -3 grindline3d.py %*
-if errorlevel 1 python grindline3d.py %*
-exit /b
-:text
-shift
-py -3 grindline.py %1 %2 %3 %4 %5 %6 %7 %8 %9
-if errorlevel 1 python grindline.py %1 %2 %3 %4 %5 %6 %7 %8 %9
+setlocal EnableExtensions
+title GRINDLINE 3D -- The Lazy-8 of Crosstown
+set "HERE=%~dp0"
+if "%HERE:~-1%"=="\" set "HERE=%HERE:~0,-1%"
+cd /d "%HERE%"
+call "%HERE%\tools\pick-python.cmd"
+if not defined PY goto :nopython
+%PY% -c "import ursina" >nul 2>nul
+if errorlevel 1 goto :nopython
+%PY% "%HERE%\grindline3d.py" %*
+if errorlevel 1 goto :crashed
+exit /b 0
+
+:nopython
+echo ====================================================================
+echo [ERROR] No Python 3.12, 3.13 or 3.14 on this PC can run ursina.
+echo Python 3.15 has no Panda3D build yet. Run Install-Game.cmd to set it up.
+echo ====================================================================
 pause
+exit /b 1
+
+:crashed
+echo.
+echo [ERROR] GRINDLINE stopped with an error - see the message above.
+echo Your autosave is safe: start the game again and pick Continue.
+pause
+exit /b 1

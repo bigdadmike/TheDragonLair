@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """0.7.3: drive grindline3d.py headless (stub Ursina) for 4 weeks; check the City Desk, landing windows, bump,
-card hover / click / double click / flip, and the town backdrop. The stub is not Ursina: it proves the flows run and
+card hover / click / double click / whole card, and the town backdrop. The stub is not Ursina: it proves the flows run and
 the right windows open, not how they look."""
 import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -14,13 +14,13 @@ u3 = c.get("u3") or {}
 need = {
     "no crash": not c.get("error"),
     "reached week 5": (c.get("week") or 0) >= 5,
-    "hover shows a big card (0.30 wide) and no Play box": c.get("hover073_big") is True and c.get("hover073_no_play_box") is True,
+    "hover shows a big card (0.36 wide since 0.7.16) and no Play box": c.get("hover073_big") is True and c.get("hover073_no_play_box") is True,
     "hover on a full-art card shows its normal text side, not the art (0.7.9)": c.get("hover073_text_side") is True,
     "one click waits out the double-click time (0.7.9)": c.get("click_waits_for_double") is True,
     "the Play window opens on the normal side (0.7.9)": c.get("play_window_opens_on_text_side") is True,
     "single click then opens the Play window": c.get("click_opens_play_window") is True,
     "hover preview hides while the Play window is open": c.get("hover_hidden_when_box_open") is True,
-    "clicking a full-art card in the Play window flips it": c.get("flip_shows_text_side") is True,
+    "the whole card stands beside the Play window (GEM-716)": c.get("full_card_beside") is True,
     "a double click plays the card from the rack (0.7.9)": c.get("double_click_plays") is True,
     "Insurance, Stocks and Shop buttons each opened their window": u3.get("desk_opened") == ["insurance", "stocks", "shop"],
     "insurance bought through the window": (c.get("me_policies") or {}).get("care") == "standard",

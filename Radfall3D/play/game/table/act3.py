@@ -90,10 +90,12 @@ class Act3:
             for c in self.living():
                 self._glow_field(c)
 
-    def _shut_seam(self, k):
+    def _shut_seam(self, k, how=''):
         s = self.seams().get(k)
         if s and not s['Shut']:
             s['Shut'], s['Held'] = True, False
+            if how in ('rite', 'burn'):                          # the last pages remember which way it went (hand play, 0.4.7)
+                s['How'] = how
             left = len(self.open_seams())
             self.log('%s is shut. %s' % (M['Seams'][k]['Name'][:1].upper() + M['Seams'][k]['Name'][1:], 'That was the last of them.' if not left else '%d still open.' % left))
             self.emit('seam', id=k, n=0)
@@ -129,10 +131,17 @@ class Act3:
                 c['Text'] = 'In the grey light you can see where they came from: a long way off, and all night. The ground under the lettuces is shut, and has grass on it.\n\nWenna counts you, and gets the number she wanted.'
                 c['Choices'] = [{'Label': 'Go and find some breakfast', 'Do': 'leave'}]
             else:
-                c['Choices'] = [x for x in self._ways_to_shut('gs-shut', 'gs-drum', 'seam-noburn', False) if not x.get('Check')] + [{'Label': 'Tell her that you cannot spare it', 'Do': 'gs-not'}]
+                c['Choices'] = [x for x in self._ways_to_shut('gs-shut', 'gs-drum', 'seam-noburn', False) if not x.get('Check')] + [self._no_goods()]
         elif ident == 'valve':
             st['AtSeam'] = 'relay'
             c['Choices'] = self._ways_to_shut('pit-capped', 'pit-capped', 'valve-nohands', False) + [{'Label': 'Take the capacitor, and run', 'Do': 'pit-flooded'}]
+
+    def _no_goods(self):
+        """0.4.7 (hand play): a crew with 19 bv could only say that it could not spare 40. With nothing to give, that is what you say, and Wenna knows another way."""
+        st = self.state
+        if st.get('Sealant', 0) > 0 or self.wealth() >= M['Prices']['Seal']:
+            return {'Label': 'Tell her that you cannot spare it', 'Do': 'gs-not'}
+        return {'Label': 'Tell her that you have not got it', 'Do': 'gs-song' if st['Standing']['root'] >= 3 else 'gs-poor'}
 
     def _paid_with(self, ch):
         """A choice that spends something other than goods, before it is carried out."""
@@ -144,9 +153,10 @@ class Act3:
         """What Act 3's outcomes do besides the ordinary things."""
         st = self.state
         if ident in SHUTS:
-            self._shut_seam(st.get('AtSeam') or 'relay')
+            self._shut_seam(st.get('AtSeam') or 'relay', ident.partition('-')[2])
             if st.pop('Burning', None):
                 self.stand('saltpan', -1)
+                self.seams().get(st.get('AtSeam') or 'relay', {})['How'] = 'burn'
         elif ident == 'seam-hold':
             self.seams()[st['AtSeam']]['Held'] = True
         if o.get('Work'):
@@ -160,6 +170,7 @@ class Act3:
             self.log("You have %d drums of the Gate's sealant." % st['Sealant'])
         if o.get('Dawn'):                                    # you were up all night
             self._dawn()
+            self._town_bill()
         if o.get('Look'):
             self._look(o['Look'] - 2, tuple(st['Hex']))
         if o.get('Tanks'):
@@ -184,7 +195,7 @@ class Act3:
                 if t == 'camp' and st['Act'] < 4:
                     continue
                 n0, broke = M['Prices']['Wagon'], self.wealth() < M['Prices']['Wagon']
-                out.append(opt('wagon:' + t, 'Ride the post wagon to %s: %s, %d days' % (M['Towns'][t]['Name'], 'work your passage' if broke else '%d bv' % n0, n + broke), ('You carry the bags, and it takes a day longer. ' if broke else 'You sleep on the mail. ') + 'HP and powers back. The Seams do not wait.'))
+                out.append(opt('wagon:' + t, 'Ride the post wagon to %s: %s, %d days' % (M['Towns'][t]['Name'], 'work your passage' if broke else '%d bv' % n0, n + broke), ('You carry the bags, and it takes a day longer. ' if broke else 'You sleep on the mail. ') + 'HP and powers back. The Seams do not wait.' + ('' if broke else self.hand_over(n0))))
         if d == 'depart' and self.can_go_east():
             out.append(opt('east', 'Go after the crack, down off the salt', 'Act 3. Two days east, to where the ground is lit from underneath.'))
         return out

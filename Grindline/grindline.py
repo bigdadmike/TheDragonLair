@@ -19,7 +19,8 @@ class SaveAndQuit(Exception):
 def main():
     import grindline_play as gp
     real_input = builtins.input
-    state = {"argv": [], "answers": []}
+    import grindline_travellers as gtv
+    state = {"argv": [], "answers": [], "holiday": bool(gtv.holiday_event_enabled(HERE))}
     replay = []
     if os.path.exists(SAVE) and "--auto" not in sys.argv:
         try:
@@ -30,6 +31,8 @@ def main():
             c = real_input("A saved season is waiting (week %s). Continue it (c) or start new (n)? " % old.get("week", "?")).strip().lower()
             if not c.startswith("n"):
                 state["argv"], replay = old["argv"], list(old["answers"])
+                state["holiday"] = bool(old.get("holiday", state["holiday"]))
+    gtv.SEASON_HOLIDAY = state["holiday"]          # Santa is part of the season, so the save keeps it
     if not state["argv"]:
         seed = random.randrange(1, 10**6)
         args = sys.argv[1:]
@@ -53,8 +56,9 @@ def main():
         a = real_input(prompt)
         if a.strip().lower() == "save":
             os.makedirs(os.path.dirname(SAVE), exist_ok=True)
-            json.dump({"argv": state["argv"], "answers": state["answers"], "week": week["n"]},
-                      open(SAVE, "w", encoding="utf-8"), indent=1)
+            with open(SAVE + ".tmp", "w", encoding="utf-8") as f:
+                json.dump({"argv": state["argv"], "answers": state["answers"], "week": week["n"], "holiday": state["holiday"]}, f, indent=1)
+            os.replace(SAVE + ".tmp", SAVE)
             raise SaveAndQuit()
         state["answers"].append(a)
         return a
@@ -67,6 +71,7 @@ def main():
 
     gp.ticker_open = ticker_open
     builtins.input = recorded_input
+    gp.ask = recorded_input          # grindline_play took its own copy of input() when it was imported
     sys.argv = [sys.argv[0]] + state["argv"]
     if replay:
         quiet.__enter__()
@@ -77,7 +82,7 @@ def main():
     except SaveAndQuit:
         print("\nSaved (week %d). Start GRINDLINE again and choose Continue." % week["n"])
     finally:
-        builtins.input = real_input
+        builtins.input = gp.ask = real_input
 
 
 if __name__ == "__main__":

@@ -89,7 +89,7 @@ class TestHotSeat071(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(HERE, "GRINDLINE.cmd")))
         with open(os.path.join(HERE, "grindline_play.py"), "r", encoding="utf-8") as f:
             gp_txt = f.read()
-        self.assertIn("prompt_cli_hotseat_setup", gp_txt)
+        self.assertIn("How many people at this computer?", gp_txt)
         self.assertIn("--players", gp_txt)
         with open(os.path.join(HERE, "grindline3d.py"), "r", encoding="utf-8") as f:
             g3_txt = f.read()

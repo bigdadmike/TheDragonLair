@@ -1,0 +1,320 @@
+{
+ "_about": "What a life in the city teaches (Gandor's rulings, 2026-12-23 01:36, 12:19, 13:06). 18 skills learned by doing, two chosen at the start; two ranks, at 6 and 16 passes (Field Medicine and Bargaining: 3 and 8). 14 feats, one chosen of three when the 1st, 3rd and 6th bill is paid. PushBill: the bill after which every DC is one higher (Story has none). MarkerEvery: bills between uses of Call In a Marker (1 = once a bill; 2 = once every second bill if noticed > 62% alone).",
+ "Ranks": [
+  6,
+  16
+ ],
+ "MarkerEvery": 1,
+ "Skills": [
+  {
+   "Id": "doors",
+   "Name": "Doors",
+   "Ability": "Grit",
+   "Ways": [
+    "force"
+   ],
+   "What": "Forcing a way in",
+   "Said": "You look at the hinge, and not the lock.",
+   "Said2": "Doors have started to look like suggestions."
+  },
+  {
+   "Id": "standing-ground",
+   "Name": "Standing Ground",
+   "Ability": "Grit",
+   "Ways": [
+    "hold"
+   ],
+   "What": "Holding a door, a stall or a witness",
+   "Said": "You take up more room than you did.",
+   "Said2": "They plan round you now, like a wall."
+  },
+  {
+   "Id": "brawling",
+   "Name": "Brawling",
+   "Ability": "Grit",
+   "Ways": [
+    "fight force"
+   ],
+   "What": "Force in a fight",
+   "Said": "You have stopped closing your eyes.",
+   "Said2": "It is quiet in there now. You have time to choose."
+  },
+  {
+   "Id": "quiet-feet",
+   "Name": "Quiet Feet",
+   "Ability": "Reflex",
+   "Ways": [
+    "slip"
+   ],
+   "What": "Slipping in",
+   "Said": "You know which stair creaks before you are on it.",
+   "Said2": "You have to cough, so that friends know you are in the room."
+  },
+  {
+   "Id": "running",
+   "Name": "Running",
+   "Ability": "Reflex",
+   "Ways": [
+    "run",
+    "get away"
+   ],
+   "What": "Running, and carrying",
+   "Said": "You know the city by its short cuts.",
+   "Said2": "The city runs out before you do."
+  },
+  {
+   "Id": "footwork",
+   "Name": "Footwork",
+   "Ability": "Reflex",
+   "Ways": [
+    "fight shoot or dodge"
+   ],
+   "What": "Shooting and dodging in a fight",
+   "Said": "You are already somewhere else.",
+   "Said2": "They shoot at where a good runner would be. You are better than that."
+  },
+  {
+   "Id": "field-medicine",
+   "Name": "Field Medicine",
+   "Ability": "Wits",
+   "Ways": [
+    "mend"
+   ],
+   "What": "Mending",
+   "Ranks": [
+    3,
+    8
+   ],
+   "Note": "Comes up on fewer jobs, and is learned faster.",
+   "Said": "You ask where it hurts, and you know already.",
+   "Said2": "They stop being afraid when you come in. That is half of it."
+  },
+  {
+   "Id": "disappearing",
+   "Name": "Disappearing",
+   "Ability": "Wits",
+   "Ways": [
+    "vanish"
+   ],
+   "What": "Vanishing",
+   "Said": "You are nobody, quicker than you were.",
+   "Said2": "You have been standing next to people who were looking for you."
+  },
+  {
+   "Id": "reading-a-fight",
+   "Name": "Reading a Fight",
+   "Ability": "Wits",
+   "Ways": [
+    "fight out-think"
+   ],
+   "What": "Out-thinking in a fight",
+   "Said": "You see the second punch while they throw the first.",
+   "Said2": "You know how it ends. You are only waiting for them to get there."
+  },
+  {
+   "Id": "steady-hands",
+   "Name": "Steady Hands",
+   "Ability": "Nerve",
+   "Ways": [
+    "steady hands"
+   ],
+   "What": "Steady hands at the take",
+   "Said": "They used to shake. You do not remember when they stopped.",
+   "Said2": "Other people hold their breath. You go on talking."
+  },
+  {
+   "Id": "the-long-look",
+   "Name": "The Long Look",
+   "Ability": "Nerve",
+   "Ways": [
+    "fight stare down",
+    "sweep"
+   ],
+   "What": "Staring down, and walking past a sweep",
+   "Said": "You have learned to wait longer than other people.",
+   "Said2": "Dogs sit down."
+  },
+  {
+   "Id": "small-talk",
+   "Name": "Small Talk",
+   "Ability": "Charm",
+   "Ways": [
+    "talk"
+   ],
+   "What": "Talking your way in",
+   "Said": "People tell you about their knees.",
+   "Said2": "They walk you to the door they are guarding, so as not to lose the thread."
+  },
+  {
+   "Id": "straight-face",
+   "Name": "A Straight Face",
+   "Ability": "Charm",
+   "Ways": [
+    "bluff"
+   ],
+   "What": "Bluffing your way out",
+   "Said": "You could sell the guard his own torch.",
+   "Said2": "You tell the truth now and then, to rest."
+  },
+  {
+   "Id": "bargaining",
+   "Name": "Bargaining",
+   "Ability": "Charm",
+   "Ways": [
+    "deal"
+   ],
+   "What": "Deals",
+   "Ranks": [
+    3,
+    8
+   ],
+   "Note": "Comes up on fewer jobs, and is learned faster.",
+   "Said": "You hear the number behind the number.",
+   "Said2": "They name your number for you, and thank you for it."
+  },
+  {
+   "Id": "cooling-down",
+   "Name": "Cooling Down",
+   "Ability": "Charm",
+   "Ways": [
+    "fight talk down"
+   ],
+   "What": "Talking somebody down in a fight",
+   "Said": "You ask the question that puts the fist away.",
+   "Said2": "Two of them have sent you a card since."
+  },
+  {
+   "Id": "locks",
+   "Name": "Locks and Panels",
+   "Ability": "Tech",
+   "Ways": [
+    "break",
+    "break in"
+   ],
+   "What": "Breaking in",
+   "Said": "Your hands know the make before you do.",
+   "Said2": "You keep the good ones, for company."
+  },
+  {
+   "Id": "signals",
+   "Name": "Signals",
+   "Ability": "Tech",
+   "Ways": [
+    "fight jam"
+   ],
+   "What": "Jamming in a fight",
+   "Said": "You hear the street's wires hum.",
+   "Said2": "You can tell the make of a handset by how it is frightened."
+  },
+  {
+   "Id": "lattice",
+   "Name": "The Lattice",
+   "Ability": "Tech",
+   "Ways": [
+    "run program"
+   ],
+   "What": "Programs on a fixer's run",
+   "Said": "You see the wall before it is drawn.",
+   "Said2": "The ICE is very old, some of it, and very lonely. You go round it kindly."
+  }
+ ],
+ "FeatBills": [
+  1,
+  3,
+  6
+ ],
+ "Feats": [
+  {
+   "Id": "quiet-miss",
+   "Name": "A Quiet Miss",
+   "Does": "A LOUD miss is one heat less.",
+   "Said": "You have learned how to drop a tray without looking up."
+  },
+  {
+   "Id": "thick-skin",
+   "Name": "Thick Skin",
+   "Does": "Your first hurt takes nothing off your checks.",
+   "Said": "It hurts. You have stopped telling people."
+  },
+  {
+   "Id": "clinic-friend",
+   "Name": "A Friend at the Clinic",
+   "Does": "The first time you are brought back, the bed costs nothing.",
+   "Said": "She has the night desk, and a very bad memory for bills."
+  },
+  {
+   "Id": "landlord",
+   "Name": "The Landlord Likes You",
+   "Does": "The week's bill is 40 creds less.",
+   "Said": "You fixed the stair light once. It has not been forgotten."
+  },
+  {
+   "Id": "own-stitches",
+   "Name": "Your Own Stitches",
+   "Does": "A mend costs you half.",
+   "Said": "You bring your own thread, and you hold your own lamp."
+  },
+  {
+   "Id": "soft-steps",
+   "Name": "Soft Steps",
+   "Does": "+3 when a sweep comes past.",
+   "Said": "You are a coat on a hook. You are a shadow with somewhere to be."
+  },
+  {
+   "Id": "shake-it-off",
+   "Name": "Shake It Off",
+   "Does": "A beat that goes badly never puts the next one at -2.",
+   "Said": "That was that. This is this."
+  },
+  {
+   "Id": "back-to-the-wall",
+   "Name": "Back to the Wall",
+   "Does": "A fight starts with one threat less.",
+   "Said": "You picked the wall before they picked you."
+  },
+  {
+   "Id": "quick-fingers",
+   "Name": "Quick Fingers",
+   "Does": "+1 to every program on a run.",
+   "Said": "Your hands are done before you have finished the thought."
+  },
+  {
+   "Id": "cold-trail",
+   "Name": "A Cold Trail",
+   "Does": "Your heat cools every second night, even where you sleep.",
+   "Said": "Nobody can say who told them you had moved on."
+  },
+  {
+   "Id": "clean-work",
+   "Name": "Clean Work",
+   "Does": "A job with no miss pays 40 creds on top.",
+   "Said": "Somebody leaves an envelope. There is no name on it."
+  },
+  {
+   "Id": "fast-learner",
+   "Name": "A Fast Learner",
+   "Does": "Every rank comes two passes sooner.",
+   "Said": "You only need to see it done wrong once."
+  },
+  {
+   "Id": "clean-papers",
+   "Name": "Clean Papers",
+   "Does": "The first crossing after each bill leaves no copy.",
+   "Said": "The clerk stamps the pass without looking up, and the rail forgets you came through."
+  },
+  {
+   "Id": "call-marker",
+   "Name": "Call In a Marker",
+   "Does": "Once a bill, turn a miss on a job into a pass that is LOUD.",
+   "Said": "Somebody owes you a quiet hour, and today you spend it loud."
+  }
+ ],
+ "Start": 2,
+ "PushBill": {
+  "thick": 6,
+  "master": 6
+ },
+ "Offer": "Another week paid for, and you are not who you were. Choose one thing that is yours now.",
+ "Pushed": "Six weeks paid for. The city has your measure now: everything you try is one harder from here.",
+ "Owed": "You have been here a while, and it has taught you things. Say which two you knew first."
+}

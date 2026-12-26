@@ -116,7 +116,7 @@
       "bnb": {
         "name": "Bed & Breakfast",
         "tagline": "A lively guest house fed by Crosstown's comings and goings.",
-        "summary": "1.1x build cost, {slots} add-on slots, Sunday guest nights paid by the bank ({rate}/guest, 2x Fair Week), Stay the Night for visitors, and Traveller lodging perks."
+        "summary": "1.1x build cost, {slots} add-on slots, Sunday guest nights paid by the bank ({rate}/guest, 2x Fair Week), Stay the Night for visitors, and Traveler lodging perks."
       }
     },
     "district_level_names": {

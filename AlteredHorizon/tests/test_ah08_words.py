@@ -27,7 +27,7 @@ class Words(unittest.TestCase):
         self.assertEqual(len(st['StreetHeard']), len(set(st['StreetHeard'])))
         self.assertEqual(len(set(s.split(':')[0].split('"')[0] for s in said)), len(said))
         for v in game.STREET:                       # every voice fills its tokens
-            s = v.format(d='Glass Grid', mood='booming', Mood='Booming', p='the Dock Unions', P='The Dock Unions', n=3)
+            s = v.format(d='Glass Grid', mood='booming', Mood='Booming', p='the Dock Unions', P='The Dock Unions', n='three', N='Three', s='s')
             self.assertNotIn('{', s)
             self.assertTrue(s.isascii() and '!' not in s)
 

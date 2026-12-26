@@ -543,11 +543,11 @@ def build_running_ticker_stream(prices, prev_prices=None, base_prices=None, hera
             p_now = float(val)
             p_ref = float(prev_prices.get(tk, p_now))
             if p_now > p_ref + 0.01:
-                arr_r = f"<tgain>▲ +${p_now - p_ref:,.0f}<tcream>"
-                arr_p = f"▲ +${p_now - p_ref:,.0f}"
+                arr_r = f"<tgain>+${p_now - p_ref:,.0f}<tcream>"
+                arr_p = f"+${p_now - p_ref:,.0f}"
             elif p_now < p_ref - 0.01:
-                arr_r = f"<tloss>▼ -${p_ref - p_now:,.0f}<tcream>"
-                arr_p = f"▼ -${p_ref - p_now:,.0f}"
+                arr_r = f"<tloss>-${p_ref - p_now:,.0f}<tcream>"
+                arr_p = f"-${p_ref - p_now:,.0f}"
             else:
                 arr_r = "•"
                 arr_p = "•"
@@ -576,7 +576,7 @@ def build_running_ticker_stream(prices, prev_prices=None, base_prices=None, hera
         segments_plain.append(fb)
         segments_rich.append(fb)
 
-    sep = "     ◆     "
+    sep = "     ·     "
     plain_loop = sep.join(segments_plain) + sep
     rich_loop = sep.join(segments_rich) + sep
     return plain_loop, rich_loop

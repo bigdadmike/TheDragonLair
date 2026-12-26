@@ -1,0 +1,42 @@
+{
+ "Id": "late",
+ "Title": "You Are Late",
+ "_about": "Shakespeare, Fun\\Starfall\\scribe\\push-G10-scenes.md (a0b5b842) scene G3; JSON by NetRunner (Gandor 13:45 item 5). Changes: the rival's name stands where the scene said 'she' and 'her' (rivals have no pronoun in the data, and R04 and R05 are men); 'three days ago' is the real count ({ago}); the rival's own attitude line plays after hers ({rivalhail}).",
+ "Scenes": {
+  "g3": {
+   "Text": [
+    "The berth you always take is taken. Captain {rivalcaptain} of the {rivalship} is on the gantry with a mug of something hot, watching you dock, and raises it. \"You are late,\" {rivalcaptain} calls down. \"I left you the dregs.\" The exchange behind says it too: the price you came for, a long way down.",
+    "{rivalhail}",
+    "{ship}> The log has the {rivalship}. The log has the {rivalship} at this port {ago}, and the price down since."
+   ],
+   "Choices": [
+    {
+     "Text": "\"There will be other pairs.\"",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "{rivalcaptain} shrugs and goes aboard."
+      ]
+     }
+    },
+    {
+     "Text": "\"Then I will be early next time.\"",
+     "Goto": "end",
+     "Do": {
+      "racing": true,
+      "say": [
+       "\"Try it,\" says {rivalcaptain}."
+      ]
+     }
+    },
+    {
+     "Text": "Buy {rivalcaptain} a drink at the bar.",
+     "Goto": "end",
+     "Do": {
+      "drink": true
+     }
+    }
+   ]
+  }
+ }
+}

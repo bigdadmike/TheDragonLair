@@ -25,6 +25,14 @@ import os
 import random
 import sys
 
+import grindline_rulings0717 as RL  # 0.7.17 rules fixes; RL.on() is None under older rules
+import grindline_skills080 as SK
+
+
+def _seasons083():
+    import grindline_seasons083 as SE
+    return SE.on()
+
 try:
     import grindline_board as _GB
 except ImportError:          # pragma: no cover
@@ -48,7 +56,7 @@ UI_DEFAULTS = {
     "max_level": "Fully built",
     "own_lot": "Your {level}. The tenants wave. Or they're shooing a pigeon.",
     "rent": ["{payer} paid {owner} {rent} rent at {lot}."],
-    "rent_capped": "(capped)",
+    "rent_capped": "(The most a lot can ask of you.)",
     "rent_half": "(half rent, last place)",
     "rent_set": "(whole district: x{mult})",
     "bill_line": "Property: upkeep {upkeep} + tax {tax} on {n} lots.",
@@ -234,6 +242,7 @@ class Property:
         self.week_events = []    # town events fired this week (for the UI)
         self.tax_due = {}        # id(seat) -> one-time tax pct due on Sunday
         self._seats = []
+        self.permit = {}         # id(seat) -> (week, share off) from the Builder Permit Holiday
         self.discount = {}       # id(seat) -> share off the next lot bought (property-event deck)
         self.ext = None          # 0.7.11: grindline_improve.Improvements (add-ons, signature builds, visits)
         if self.doc.get("lots") and not self.doc.get("_no_improvements"):
@@ -404,7 +413,8 @@ class Property:
         lv = int(self.level.get(lot["id"], 0))
         base = float(lot.get("price", 0)) + sum(float(x) for x in (lot.get("upgrade_cost") or [])[:lv])
         add = self.ext.value_add(lot) if self.ext is not None else 0.0
-        return base * self.market * self.infl() + add * self.market
+        v = base * self.market * self.infl() + add * self.market
+        return v if RL.on() is None else v * RL.on().district_value(lot)      # 0.7.17: murals lift their district
 
     def seat_value(self, p):
         return sum(self.lot_value(l) for l in self.lots_of(p))
@@ -448,6 +458,8 @@ class Property:
         base = float(lot.get("price", 0)) * self.market * self.infl()
         if p is not None and self.discount.get(id(p)):
             base *= (1.0 - float(self.discount[id(p)]))
+        if p is not None and SK.of(p) is not None:
+            base = SK.of(p).lot_price(p, base)           # 0.8.0: Fine Print
         return int(round(base))
 
     def upgrade_price(self, lot):
@@ -455,7 +467,8 @@ class Property:
         costs = lot.get("upgrade_cost") or []
         if lv >= len(costs):
             return None
-        return int(round(float(costs[lv]) * self.market * self.infl()))
+        wk, off = self.permit.get(id(self.owner.get(lot["id"])), (None, 0.0))
+        return int(round(float(costs[lv]) * self.market * self.infl() * (1.0 - (off if wk == self.week else 0.0))))
 
     def upgrade_block(self, p, lot):
         if self.owner.get(lot["id"]) is not p:
@@ -469,7 +482,7 @@ class Property:
         if cost is None:
             return self.ui["max_level"]
         if p.cash < cost:
-            return self.ui["no_cash"]
+            return f"Need {money(cost - p.cash)} more"
         return None
 
     # ------------------------------------------------------------------ rent
@@ -486,6 +499,17 @@ class Property:
             except Exception:
                 return getattr(q, "cash", 0)
         return min(live, key=nw) is payer
+
+    def _rent_said(self, lot, k):
+        """The rent a page names for a level: what a visitor would be asked today, add-ons and rising prices included. It
+        said $15 and took $18 (Oracle, week 12)."""
+        rents = lot.get("rent") or [0]
+        if k >= len(rents):
+            return 0
+        if self.ext is None or RL.on() is None:
+            return int(rents[k])
+        add = self.ext.rent_add(lot) if k == int(self.level.get(lot["id"], 0)) else 0
+        return int(round((float(rents[k]) + add) * self.infl()))
 
     def rent_for(self, lot, payer, players=None, ctx=None):
         """(amount, notes) the payer owes on landing. Never more than the caps allow."""
@@ -510,12 +534,16 @@ class Property:
             amt *= 0.5
             notes.append(self.ui["rent_half"])
         easy_pct = (self.rules.get("bots") or {}).get("easy_mode_rival_rent_to_human_pct")
-        if easy_pct is not None and getattr(payer, "human", False) and not getattr(owner, "human", False) \
+        if easy_pct is not None and getattr(payer, "human", False) and not (getattr(owner, "human", False) or getattr(owner, "person", False)) \
                 and self.difficulty in ("story", "easy"):
             amt *= float(easy_pct)
         fam = getattr(self, "rent_mult_to_human", None)          # 0.7.6 Family Table (Clock GEM-185): half rent
-        if fam is not None and getattr(payer, "human", False) and not getattr(owner, "human", False):
+        if fam is not None and getattr(payer, "human", False) and not (getattr(owner, "human", False) or getattr(owner, "person", False)):
             amt *= float(fam)
+        dk = getattr(_gp(), "DECK", None)                 # Toll Road / Peak-Season Surcharge: double rent on your lots
+        if dk is not None and dk.toll(owner) > 1:
+            amt *= dk.toll(owner)
+            notes.append("Double rent this week.")
         cap = float(r.get("cap_per_landing", 1e9))
         cap_pct = r.get("cap_pct_of_payer_cash")
         if cap_pct is not None:
@@ -545,10 +573,10 @@ class Property:
         ev = {"type": "property", "kind": "rent", "lot": lot["id"], "amount": amt, "owner": getattr(owner, "name", "?"),
               "payer": getattr(payer, "name", "?"), "caption": line}
         self._record(payer, ev)
-        if getattr(owner, "human", False) or getattr(payer, "human", False):
+        if getattr(owner, "human", False) or getattr(payer, "human", False) or getattr(owner, "person", False):
             if not self._live(payer) and not self.auto:
                 self.say(" " + line)
-            if getattr(owner, "human", False):
+            if getattr(owner, "human", False) or getattr(owner, "person", False):
                 self._record(owner, dict(ev, side="in"))
         return amt
 
@@ -792,7 +820,7 @@ class Property:
         for k in range(maxl + 1):
             incs = list(lot.get("income") or []) + [0, 0, 0]
             rows.append({"level": k, "name": self.level_name(lot, k),
-                         "rent": int(rents[k]) if k < len(rents) else 0, "income": int(incs[k]),
+                         "rent": self._rent_said(lot, k), "income": int(incs[k]),
                          "upkeep": int((((self.rules.get("sunday_bill") or {}).get("upkeep_per_level") or [0, 0, 0])
                                         + [0, 0, 0])[k]),
                          "current": (owner is not None and k == lv)})
@@ -865,10 +893,38 @@ class Property:
         self._ask(menu, " Continue? ")
 
     # ------------------------------------------------------------------ manage (Properties window)
-    def list_menu(self, p):
+    def _lot_upkeep(self, lot):
+        ups = list((self.rules.get("sunday_bill") or {}).get("upkeep_per_level") or [0, 0, 0]) + [0, 0, 0]
+        base = ups[int(self.level.get(lot["id"], 0))]
+        return float(self.ext.upkeep_for(lot, base)) if self.ext is not None else float(base)
+
+    def maintain_saving(self, lot):
+        return int(round(self._lot_upkeep(lot) * 0.5))
+
+    @staticmethod
+    def maintain_hours(p):
+        """0.8.0: Handy saves an hour, and Fix It Myself does the week's work for nothing."""
+        return SK.of(p).maintenance_hours(p) if SK.of(p) is not None else 2
+
+    def maintain_block(self, p, lot, rem=None):
+        """0.7.13 Hands-On Maintenance (Clock core overhaul v2): 2h, one chosen lot a week."""
+        if getattr(p, "maint_week", 0) == self.week:
+            return "Done this week"
+        h = self.maintain_hours(p)
+        if rem is not None and int(rem) < h:
+            return f"Needs {h}h"
+        return None
+
+    def list_menu(self, p, rem=None):
         opts = []
         mine = self.lots_of(p)
         anywhere = bool(self.rules.get("upgrade_from_window", True))
+        here = self._lot_here(p)
+        if here is not None:
+            why = self.buy_block(p, here)
+            bl = f"Buy {self.lot_name(here)}, where you stand · {money(self.price(here, p))}"
+            opts.append({"key": "b", "label": bl, "button_label": bl, "cost": money(self.price(here, p)), "disabled": bool(why),
+                         "disabled_reason": why, "category": "buy", "lot_id": here["id"]})
         for n, l in enumerate(mine[:9], 1):
             if anywhere:
                 lv = int(self.level.get(l["id"], 0))
@@ -883,16 +939,24 @@ class Property:
                 opts.append({"key": f"a{n}", "label": f"Add-ons at {self.lot_name(l)}: {ao['label']}",
                              "button_label": f"Add-ons · {self.lot_name(l)}", "disabled": False, "disabled_reason": None,
                              "category": "addon", "lot_id": l["id"]})
+            hw = self.maintain_block(p, l, rem)
+            save = self.maintain_saving(l)
+            mh = self.maintain_hours(p)
+            hl = f"Maintain {self.lot_name(l)} ({mh}h): save {money(save)} upkeep, no repairs this week, +1 Joy"
+            opts.append({"key": f"h{n}", "label": hl, "button_label": f"Maintain ({mh}h) · {self.lot_name(l)}", "cost": f"{mh}h",
+                         "disabled": bool(hw), "disabled_reason": hw, "category": "maintain", "lot_id": l["id"]})
             sv = self.sell_value(l)
             lbl = self._fmt(self.ui["sell"], {"lot": self.lot_name(l), "value": sv})
             opts.append({"key": f"s{n}", "label": lbl, "button_label": lbl, "cost": "+" + money(sv),
                          "disabled": False, "disabled_reason": None, "category": "sell", "lot_id": l["id"]})
+        if RL.on() is not None:                      # 0.7.17: the rooftop party and the Villa weekend, once an act
+            opts += RL.on().party_options(p, rem)
         opts.append({"key": "", "label": "Close", "button_label": "Close", "disabled": False,
                      "disabled_reason": None, "category": "leave"})
         led = self.L(p)
         rows = [{"lot_id": l["id"], "name": self.lot_name(l), "district": l.get("district"),
                  "level": int(self.level.get(l["id"], 0)), "level_name": self.level_name(l, int(self.level.get(l["id"], 0))),
-                 "value": int(round(self.lot_value(l))), "rent": int((l.get("rent") or [0])[min(int(self.level.get(l["id"], 0)), len(l.get("rent") or [0]) - 1)])}
+                 "value": int(round(self.lot_value(l))), "rent": self._rent_said(l, int(self.level.get(l["id"], 0)))}
                 for l in mine]
         sub = (self.ui["list_empty"] + self._for_sale_hint(p) if not mine else
                f"Worth {money(self.seat_value(p))}. Rent this week +{money(led['week_rent_in'])} in, "
@@ -928,19 +992,49 @@ class Property:
             return " Every lot in town is taken."
         bits = [f"{self.lot_name(l)} ({l.get('district')}, {money(self.price(l, p))}) {d} square{'s' if d != 1 else ''} ahead"
                 for d, l in ahead[:3]]
+        here = self._lot_here(p)
+        if here is not None:
+            return f" You are standing on one for sale: {self.lot_name(here)}. Next along the road: " + "; ".join(bits) + "."
         return " Land on a lot for sale to buy it. Next along the road: " + "; ".join(bits) + "."
+
+    def _lot_here(self, p):
+        """0.8.0 step 3 (Oracle, weeks 6 and 9): the lot for sale you stand on, however you came there, also after you sold a
+        share for it. None when it is taken, or before lots go on sale."""
+        rl = RL.on()
+        if rl is None or not rl.is_on("buy_where_you_stand") or not self.is_unlocked(p):
+            return None
+        i = int(getattr(p, "pos", 0) or 0)
+        lot = self.by_front.get(i) or next((l for l in self.lots if l.get("fronts", l.get("square")) == i), None)
+        return lot if lot is not None and self.owner.get(lot["id"]) is None else None
 
     def manage(self, p, ctx=None):
         """The human's Properties window (0h). Returns hours spent (0)."""
-        menu = self.list_menu(p)
+        menu = self.list_menu(p, (ctx or {}).get("rem"))
         self.say(f" {menu['title']}: {menu['subtitle']}")
         a = self._ask(menu, " Build or sell? " if self.lots_of(p) else " (Enter to close) ")
         hit = next((o for o in menu["options"] if o.get("key") and o["key"] == a and not o.get("disabled")), None)
         if hit and hit.get("lot_id") in self.by_id:
-            if hit["category"] == "upgrade":
+            if hit["category"] == "buy":
+                self.buy(p, self.by_id[hit["lot_id"]])
+            elif hit["category"] == "upgrade":
                 self.upgrade(p, self.by_id[hit["lot_id"]])
             elif hit["category"] == "sell":
                 self.sell(p, self.by_id[hit["lot_id"]])
+            elif hit["category"] == "party":
+                return RL.on().host_party(p)
+            elif hit["category"] == "villa_weekend":
+                return RL.on().villa_weekend(p, self.by_id[hit["lot_id"]])
+            elif hit["category"] == "maintain":
+                import grindline_overhaul0713 as _ov
+                lot = self.by_id[hit["lot_id"]]
+                ok, msg = _ov.hands_on_maintenance_lot(p, lot["id"], self.week, self.lot_name(lot))
+                self.say("  " + msg)
+                if ok:
+                    self._record(p, {"type": "property", "kind": "maintain", "lot": lot["id"], "caption": msg})
+                    mh = self.maintain_hours(p)
+                    if mh == 0:
+                        SK.of(p).fix_it(p, "the property work")
+                    return mh
             elif hit["category"] == "addon" and self.ext is not None:
                 lot = self.by_id[hit["lot_id"]]
                 have = self.ext.lot_addons(lot)
@@ -963,7 +1057,7 @@ class Property:
         if not mine:
             self.tax_due.pop(id(p), None)
             return 0
-        if self.rules.get("upgrade_from_window", True) and not self._live(p) and not getattr(p, "human", False):
+        if self.rules.get("upgrade_from_window", True) and not self._live(p) and not getattr(p, "human", False) and not getattr(p, "person", False):
             for l in sorted(mine, key=lambda x: -float(x.get("price", 0))):
                 if self.bot_upgrade(p, l, ctx):
                     self.upgrade(p, l)
@@ -975,7 +1069,8 @@ class Property:
         ups = list(sb.get("upkeep_per_level") or [0, 0, 0]) + [0, 0, 0]
         upkeep = sum(int(ups[int(self.level.get(l["id"], 0))]) for l in mine)
         if self.ext is not None:
-            upkeep = int(round(sum(self.ext.upkeep_for(l, ups[int(self.level.get(l["id"], 0))]) for l in mine)))
+            upkeep = int(round(sum(apply_0713_lot_maintenance(p, l, self.week, self.ext.upkeep_for(
+                l, ups[int(self.level.get(l["id"], 0))]))[0] for l in mine)))
         tax_pct = float(sb.get("property_tax_pct_of_value", 0.0)) + float(self.tax_due.pop(id(p), 0.0))
         tax = int(round(sum(self.lot_value(l) for l in mine) * tax_pct))
         repairs = 0
@@ -986,13 +1081,19 @@ class Property:
             lv = int(self.level.get(l["id"], 0))
             roll = self.rng.random()
             ch = float(chances[lv]) * (self.ext.repair_mult(l) if self.ext is not None else 1.0)
+            _s83 = _seasons083()
+            if _s83 is not None and ch > 0:
+                ch += _s83.repair()               # 0.8.3: winter is hard on a lot nobody maintains
+            if apply_0713_lot_maintenance(p, l, self.week, 0)[1]:
+                ch = 0.0                      # 0.7.13: a maintained lot skips its repair roll this Sunday
             if roll < ch:
                 pool = [e for e in self.events if e.get("kind") == "repair" and lv in (e.get("levels") or [0, 1, 2])]
                 if self.ext is not None:
                     pool = [e for e in pool if not self.ext.repair_blocked(l, e.get("id"))]
                 if pool:
                     e = pool[self.rng.randrange(len(pool))]
-                    cost, cover_note = self._insured(p, int(e.get("cost", 0)))
+                    cost, cover_note = self._insured(p, int(e.get("cost", 0))) if not (SK.of(p) is not None and SK.of(p).fix_it(p, "the repair")) \
+                        else (0, " You mended it yourself, so it costs nothing.")
                     repairs += cost
                     tx = e.get("text") or {}
                     rep_lines.append((l, e, cost, self._fmt(f"{tx.get('title', 'Repair')} at {self.lot_name(l)}: "
@@ -1005,9 +1106,13 @@ class Property:
                     do = e.get("do") or {}
                     p.cash += int(do.get("cash", 0))
                     if do.get("joy"):
+                        RL.over(p, joy=int(do["joy"]))
                         p.bonus_joy = max(-25, min(25, p.bonus_joy + int(do["joy"])))
                     if do.get("clout"):
+                        RL.over(p, clout=int(do["clout"]))
                         p.standing = max(0, min(30, p.standing + int(do["clout"])))
+                    if do.get("upgrade_discount_pct"):          # fires on Sunday, so it is good for the coming week
+                        self.permit[id(p)] = (self.week + 1, float(do["upgrade_discount_pct"]))
                     tx = e.get("text") or {}
                     line = self._fmt(f"{tx.get('title', 'Good week')}: {tx.get('body', '')}",
                                      {"cash": int(do.get("cash", 0)), "joy": int(do.get("joy", 0)),
@@ -1018,6 +1123,8 @@ class Property:
         for l in mine:
             inc = list(l.get("income") or []) + [0, 0, 0]
             base_inc = int(inc[int(self.level.get(l["id"], 0))])
+            if RL.on() is not None and RL.on().income_mult(l) == 0.0:
+                continue                      # 0.7.17: you spent the weekend at the Villa yourself
             income += int(round(self.ext.income_for(l, base_inc))) if self.ext is not None else base_inc
         if self.ext is not None:
             self.ext.sunday(p, mine)          # the bank pays B&B guests; owner Joy and Clout (capped)
@@ -1082,7 +1189,8 @@ class Property:
         if tier == "standard":
             paid = int(round(cost * (1 - float(hp.get("standard_cover_pct", 0.75)))))
             return paid, f" Harborline Shield paid {money(cost - paid)}."
-        if self.rng.randint(1, 6) <= int(hp.get("cut_rate_section_4b_denial_d6", 1)):
+        if not (SK.of(p) is not None and SK.of(p).claim_always_pays(p)) and RL.roll(p, self.rng, 6, "Harborline Shield (Cut-Rate)", f"A repair costs {money(cost)}. Roll your d6: on a 1 your claim is refused.") \
+                <= int(hp.get("cut_rate_section_4b_denial_d6", 1)):
             fee = int(hp.get("cut_rate_denial_fee", 35))
             return cost + fee, f" Cut-Rate claim denied under Section 4B (+{money(fee)} fee)."
         paid = int(round(cost * (1 - float(hp.get("cut_rate_cover_pct", 0.5)))))
@@ -1132,8 +1240,10 @@ class Property:
             return ""
         e = pool[self.rng.randrange(len(pool))]
         do = e.get("do") or {}
-        vals = {}
+        vals = {"lot": self.lot_name(max(self.lots_of(p), key=self.lot_value))} if owns else {}
         cash = int(do.get("cash", 0))
+        if RL.on() is not None:
+            cash *= RL.on().draw_mult(p, e.get("id"))       # 0.7.17: a Solar Roof doubles the utility credit
         if do.get("repair_worst_lot") and owns:
             worst = max(self.lots_of(p), key=self.lot_value)
             cash -= int(do["repair_worst_lot"])
@@ -1143,9 +1253,11 @@ class Property:
             p.cash += cash
             vals["cash"] = cash
         if do.get("joy"):
+            RL.over(p, joy=int(do["joy"]))
             p.bonus_joy = max(-25, min(25, p.bonus_joy + int(do["joy"])))
             vals["joy"] = int(do["joy"])
         if do.get("clout"):
+            RL.over(p, clout=int(do["clout"]))
             p.standing = max(0, min(30, p.standing + int(do["clout"])))
             vals["clout"] = int(do["clout"])
         if do.get("value_multiplier"):
@@ -1217,3 +1329,16 @@ class Property:
                         "value": int(round(self.seat_value(q))), "rent_in": led["rent_in"], "rent_out": led["rent_out"],
                         "bills": led["bills"], "repairs": led["repairs"], "unlocked": self.is_unlocked(q)})
         return out
+
+def apply_0713_lot_maintenance(player, lot, week, upkeep):
+    if getattr(player, 'maint_week', 0) == int(week) and getattr(player, 'maint_lot_id', None) == lot.get('id'):
+        return upkeep * 0.5, True
+    return upkeep, False
+
+def notify_living0714_forced_sale(lots):
+    try:
+        import grindline_play as _gp
+        if getattr(_gp, 'LIVING', None) is not None:
+            _gp.LIVING.on_forced_sale(lots)
+    except Exception:
+        pass

@@ -1,0 +1,240 @@
+{
+  "format": "grindline_help_and_library_text/1",
+  "date": "2026-12-20",
+  "author": "Quill (Gemini - Writer)",
+  "directive": "Owner 2026-12-20 19:33 PT + P1_GEM-297 (art/ui_0715 & art/exp_nightmarket) + P1_GEM-296 (+$25 rollover / 18 town tickets).",
+  "about": "In-game Help text (a second, shorter Help the game falls back to) and Card Library groups. Checked against build 0.7.17. The Help the player opens with F1 is grindline_libhelp/help_topics.json.",
+  "help_ui": {
+    "modal_crest_title": "Crosstown Help & Rules",
+    "search_placeholder": "Search rules, keys, or topics",
+    "close_button": "Close (Esc)",
+    "card_library_button": "Card Library"
+  },
+  "help_topics": [
+    {
+      "id": "week_and_hours",
+      "tab_label": "Week & Hours",
+      "title": "The Week and Your Hours",
+      "summary": "You have 28 regular hours a week, and up to 8 hours of overtime.",
+      "bullets": [
+        "Monday opens with the Weekly Draw, the Crosstown Herald and your new hand of cards.",
+        "You start with 28 regular hours. A Scooter adds 2, a Hatchback 4 and an SUV 6 (only your best ride counts), and the Travel Flask adds 1. A better ride gives you half the price of the old one back.",
+        "Each card that runs into overtime adds 1 Burnout card, at most 2 a week, or 1 a week at the Family Table. The card tells you before you play it.",
+        "Regular hours you do not use pay $5 each on Sunday. You can also spend them at the Career Desk [J], on a Weekend Project [O] or on one of your lots [P].",
+        "Sunday settles rent, food, insurance, property bills and loans. Too much Burnout sends you to the Clinic for two weeks: 15% of your cash, 5 Clout, and all Burnout is gone. On Story-Heavy and at the Family Table it is one quiet week."
+      ]
+    },
+    {
+      "id": "career_and_desk",
+      "tab_label": "Career [J]",
+      "title": "The Career Desk [J] and Promotions",
+      "summary": "You apply for promotions yourself, and you see your chance first.",
+      "bullets": [
+        "Apply for a promotion (4 hours, once a week). You see your exact chance before you go. A miss still gives +2 Clout and +1 on every later try.",
+        "At Tier 3 and Tier 5 you choose between two offers. The Fast Track: 10% more pay, shifts 1 hour longer, a signing bonus. The Prestige Track: shifts 1 hour shorter, more Clout and Joy.",
+        "Career Pivot (4 hours, from Act 2, once a season): change to another career. You keep half of your Experience and your old role cards.",
+        "Extra Shift (4 hours, once a week): half a shift's pay and +1 Experience.",
+        "Night Study (3 hours and $25, once a week): +3 Credentials and +1 Experience.",
+        "Hands-On Maintenance (2 hours, one lot a week, in the Property window): half that lot's Sunday upkeep, no repairs this week, and +1 Joy."
+      ]
+    },
+    {
+      "id": "decks_and_packs",
+      "tab_label": "Decks & Cards",
+      "title": "Your Deck, Role Cards, Payday Packs and Keepsakes",
+      "summary": "Play your cards, pick new ones every third week, and keep your best ones safe.",
+      "bullets": [
+        "Hover a card to read it, click it to open it, and press Play Card. A double-click plays it straight away.",
+        "Role cards: as you climb tiers and gain Experience, cards made for your career unlock.",
+        "Payday Packs: every third week you pick a new card. The player in last place keeps two.",
+        "Your signature, role, starter and keepsake cards are safe from the Bandit and from the Clown's swaps."
+      ]
+    },
+    {
+      "id": "market_and_shops",
+      "tab_label": "Market [K]",
+      "title": "The Market [K], Shops and Stocks",
+      "summary": "Every shop item, big buy, policy and stock is a card that says what it does and what it costs.",
+      "bullets": [
+        "The Market [K] has a tile for each place: Shop, Insurance, Stocks, Property, Career, Weekly Draw and Projects.",
+        "A bargain costs half, but 1 in 6 has a flaw. The card says so.",
+        "Haggle once a visit: a good roll takes 25% off everything in that shop, a very bad one adds 10%.",
+        "Insurance: Care (health), Shield (car, gear and property) and Continuity (work and income). Cut-Rate costs half, but 1 claim in 6 is turned down.",
+        "Things that stop the Bandit or halve the tax are sold in the shops on the board, when you land on them: the Heavy Bike Lock at Auto & Tech, the Bodyguard at The Boardwalk, the Accountant on Retainer at Pawn & Refurb.",
+        "Stocks [X]: 8 companies and 4 funds, and your 401k. Prices move every Monday."
+      ]
+    },
+    {
+      "id": "board_property_and_visits",
+      "tab_label": "Property [P]",
+      "title": "The Board, Property and Visits",
+      "summary": "Walk the 40 squares, buy lots after your first lap, build them up, and stop in at your neighbors.",
+      "bullets": [
+        "The board has 40 squares in four districts: Southside, Northgate, Midtown and Harborline. Twelve of them, on the two roads through the middle, are 8 lots and 4 event squares.",
+        "You can buy lots once you have gone round the board once. The game never buys one for you.",
+        "At level 2 a lot becomes a Nice Place, a Villa or a Bed & Breakfast.",
+        "Add-ons for your lots: Corner Cafe, Corner Shop, Community Garden, Neighborhood Mural, Solar Roof, Rooftop Deck and Security Gate.",
+        "Once a week you may stop in at a neighbor's improved lot that you pass or land on. You get something nice, and the owner gets a little money."
+      ]
+    },
+    {
+      "id": "travellers_herald_and_lottery",
+      "tab_label": "City & News",
+      "title": "Travelers, the Herald and the Weekly Draw",
+      "summary": "Six travelers walk the board, the Herald changes each week's rules, and the Weekly Draw picks a ticket on Monday.",
+      "bullets": [
+        "The travelers: Arthur Bell (Postman), Pippo Grin (Clown), Milton Ledger (Tax Collector), Ricky Slate (Bandit), Sal Marino (Ice Cream Man) and the Newspaper Boy. Road Watch tells you when the Bandit or the Tax Collector is close ahead.",
+        "The Holiday Event is a button on the title screen: a lit tree, carols, Santa with gifts, and holiday headlines.",
+        "The Crosstown Herald prints one headline a week. Twelve items, like a Desk Fan or a Folding Umbrella, protect you from the bad ones. Each shop sells its own when you land on it.",
+        "The Weekly Draw: up to 3 tickets at $15 each. The town has 18 tickets of its own. A 6 on the die pays double. When the town wins, $25 more goes into the next pot, up to $600."
+      ]
+    },
+    {
+      "id": "heart_rivals_and_winning",
+      "tab_label": "Winning",
+      "title": "Your People, Rivals and How to Win",
+      "summary": "Keep your promises, watch your four meters, and hold on to a win until the last act.",
+      "bullets": [
+        "You have one secret dream and five people in your life: Sam, Robin, Marcus, Ruth and Mrs. Okafor. Their Promise cards want hours too.",
+        "Five ways to win: all four meters full, Early Retirement (own the Loft), the Corner Office (Tier 6), the Polymath (three fields of study), or Market Singularity (very rich, with four stocks, and then a good week).",
+        "Reaching a win puts you On the Brink: hold on for a week and you win. If two players win on the same Sunday, whoever was On the Brink first takes it. If you got there together, the richer player wins, then the higher total of the four meters. If that is even too, you win.",
+        "Seasons: 36 weeks, 48 weeks, 24 weeks or Endless. The Family Table is the gentle way to play: no bumping, no grudges, and the Bandit leaves you alone."
+      ]
+    },
+    {
+      "id": "weekend_projects_and_favors",
+      "tab_label": "Projects [O]",
+      "title": "Weekend Projects and Rival Favors",
+      "summary": "Build something of your own, and now and then a rival does you a favor.",
+      "bullets": [
+        "From week 3 pick one of four projects. Work on it once a week: 2 regular hours and $25, or free in its home district.",
+        "After 3 weeks of work you get a keepsake card for your deck. The Bandit and the Clown cannot take it. Two projects a season.",
+        "Once in each act a rival offers you a favor. Take it, or say no thanks. Saying no costs nothing.",
+        "Taking a favor ends that rival's grudge against you."
+      ]
+    },
+    {
+      "id": "living_crosstown_and_projects",
+      "tab_label": "Living Town",
+      "title": "Living Crosstown",
+      "summary": "Year themes, plaques and block partners. Not in this version yet.",
+      "bullets": [
+        "Annual City Themes (Endless Year 2+): Every new year rotates a citywide theme - Year of Green Crosstown, Small Business, the Commute, or Arts & Press.",
+        "Civic Milestones: Unlock lasting Endless plaques - Neighborhood Pillar (Y2), Master of Crafts (Y3), Crosstown Patron (Y4), and Key to the Clock Tower (Y5+).",
+        "Block Partners & District Rivalry: Complementary lots on the same block create Block Partners; rival lots trigger friendly Block Showdowns (or Friendly Block Showcases in Family Table)."
+      ]
+    },
+    {
+      "id": "expansions_guide",
+      "tab_label": "Expansions",
+      "title": "Expansions",
+      "summary": "Mix and match any combination of GRINDLINE's five expansions at New Game and track them via Expansions [V].",
+      "bullets": [
+        "The Night Market: Lantern Alley opens after dark with rare stalls and odd bargains [L].",
+        "Expansion 2 - Crosstown Council [C]: Build Civic Pull at City Hall, run for the Council Chair sash, and vote on 8 citywide Ordinances (or Co-Op Town Committee in Family Table).",
+        "Expansion 3 - Seasons & Festivals [F]: Four Act-aligned Seasons (Spring, Summer, Autumn, Winter) shift town art and rules, each closing with a 2-booth Festival.",
+        "Expansion 4 - The Crosstown Co-Op [O]: Buy up to 4 Co-Op Shares across 4 district guilds, run Supply Routes for Sunday Bonus Dividends, and unlock Partner Perks.",
+        "Expansion 5 - Crosstown Express [T]: Upgrade non-stacking Rail Passes at #15 Crosstown Station (0 extra weekly hours) for free shortcuts, +1 movement nudges, and 4 Suburban Stops."
+      ]
+    },
+    {
+      "id": "controls_and_library",
+      "tab_label": "Controls",
+      "title": "Keys, Saving and the Card Library",
+      "summary": "The keys for every window, saving with F5, and the Card Library.",
+      "bullets": [
+        "On your turn: [K] Market | [J] Career Desk | [O] Projects | [X] Stocks | [P] Property | [B] Shop | [I] Insurance.",
+        "Look things up: [F1] Help | [C] Card Library | [N] the Herald | [T] Goals | [Tab] Stats | [A] You: skills, feats and your weekly ability.",
+        "[F5] Save. The game also saves every Sunday. | [Esc] Close a window | [R] Fold the roster | [M] Board view.",
+        "The Card Library shows every card, item, headline and place. Click one to see its other side."
+      ]
+    }
+  ],
+  "card_library_updates": {
+    "modal_crest_title": "Crosstown Card Library",
+    "search_placeholder": "Search cards, items, travelers, news & expansions",
+    "flip_hint": "Click card to flip | Esc to close",
+    "art_missing_label": "Picture to come",
+    "art_resolver_priority": [
+      "art/cards_banner_v3",
+      "art/cards_base_v2",
+      "art/holiday",
+      "art/ui_0715",
+      "art/ui_0714",
+      "art/exp_council",
+      "art/exp_seasons",
+      "art/exp_coop",
+      "art/exp_rail",
+      "art/property",
+      "art/standees",
+      "art/ui_0710",
+      "art/exp_nightmarket",
+      "art/cards"
+    ],
+    "new_library_groups": [
+      {
+        "id": "grp_headline_deck",
+        "label": "Headline Deck",
+        "category": "Headlines",
+        "where_you_get_it": "Drawn whenever you meet the Newspaper Boy on the ring (24-card street deck).",
+        "rules_topic_id": "travellers_herald_and_lottery"
+      },
+      {
+        "id": "grp_holiday_gifts",
+        "label": "Holiday Gifts",
+        "category": "Events",
+        "where_you_get_it": "Handed out by Crosstown Santa when the optional Holiday Event toggle is ON (12 Gift cards + 3 festive headlines).",
+        "rules_topic_id": "travellers_herald_and_lottery"
+      },
+      {
+        "id": "grp_property_addons",
+        "label": "Property Add-Ons",
+        "category": "Upgrades",
+        "where_you_get_it": "Built on owned crossover lots via Properties [P] (7 standee add-ons + Nice Place, Villa, and B&B).",
+        "rules_topic_id": "board_property_and_visits"
+      },
+      {
+        "id": "grp_keepsakes_projects",
+        "label": "Weekend Keepsakes",
+        "category": "Cards",
+        "where_you_get_it": "Finish a Weekend Project [O]. Safe from the Bandit and the Clown.",
+        "rules_topic_id": "weekend_projects_and_favors"
+      },
+      {
+        "id": "grp_living_crosstown",
+        "label": "Civic Plaques",
+        "category": "Events",
+        "where_you_get_it": "Unlocked in Endless Year 2+ (4 Annual Themes, 4 Civic Milestones, and Block Showdown badges).",
+        "rules_topic_id": "living_crosstown_and_projects"
+      },
+      {
+        "id": "grp_exp_council",
+        "label": "Council Ordinances",
+        "category": "Events",
+        "where_you_get_it": "Voted into law at City Hall Chamber [C] when Expansion 2 (Crosstown Council) is enabled (8 Ordinances + Council Chair).",
+        "rules_topic_id": "expansions_guide"
+      },
+      {
+        "id": "grp_exp_seasons",
+        "label": "Seasons & Fairs",
+        "category": "Events",
+        "where_you_get_it": "Rotates each Act with 4 Act-end Festival [F] booths when Expansion 3 (Seasons & Festivals) is enabled.",
+        "rules_topic_id": "expansions_guide"
+      },
+      {
+        "id": "grp_exp_coop",
+        "label": "Co-Op Guilds",
+        "category": "Market",
+        "where_you_get_it": "Join up to 4 District Guilds at Co-Op Hall [O] when Expansion 4 (The Crosstown Co-Op) is enabled.",
+        "rules_topic_id": "expansions_guide"
+      },
+      {
+        "id": "grp_exp_rail",
+        "label": "Express & Suburbs",
+        "category": "Places",
+        "where_you_get_it": "Board at #15 Crosstown Station [T] when Expansion 5 (Crosstown Express) is enabled (3 Rail Passes + 4 Suburban Stops).",
+        "rules_topic_id": "expansions_guide"
+      }
+    ]
+  }
+}

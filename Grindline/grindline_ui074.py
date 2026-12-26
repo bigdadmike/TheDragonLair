@@ -20,6 +20,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import time as _pytime
 
 from ursina import Button, Entity, Func, Text, Texture, camera, color
@@ -58,7 +59,7 @@ def _seat_key(q):
 # --------------------------------------------------------------------------------------------------
 # Roster (left column)
 # --------------------------------------------------------------------------------------------------
-R_W = 0.300
+R_W = 0.330                # 0.7.16: wider, so the larger roster lines are not shrunk to fit (was 0.300)
 R_ROW_H = 0.074
 R_FOLD_H = 0.040
 
@@ -75,14 +76,14 @@ def _build_roster():
                     color=color.rgba32(36, 26, 24, 228), unlit=True)
     hdr = Text("PLAYERS", parent=root, position=(ui_l + 0.012, _roster_top() + 0.001, -0.01), origin=(-0.5, 0),
                scale=0.56, color=_g("BRASS_HI", color.yellow))
-    hint = Text("R folds", parent=root,
-                position=(ui_l + R_W - 0.092, _roster_top() + 0.001, -0.01), origin=(0.5, 0), scale=0.46,
+    hint = Text("", parent=root,
+                position=(ui_l + R_W - 0.112, _roster_top() + 0.001, -0.01), origin=(0.5, 0), scale=0.54,
                 color=color.rgb32(214, 200, 176))
-    save_btn = Button(text="", parent=root, model="quad", scale=(0.074, 0.024),
-                      position=(ui_l + R_W - 0.042, _roster_top(), -0.005),
+    save_btn = Button(text="", parent=root, model="quad", scale=(0.094, 0.026),
+                      position=(ui_l + R_W - 0.052, _roster_top(), -0.005),
                       color=_g("BRASS_HI", color.yellow), highlight_color=color.rgb32(255, 236, 160))
-    save_txt = Text("Save  F5", parent=root, origin=(0, 0), scale=0.46, color=_g("INK_DARK", color.black),
-                    position=(ui_l + R_W - 0.042, _roster_top() + 0.001, -0.012))
+    save_txt = Text("Save  F5", parent=root, origin=(0, 0), scale=0.54, color=_g("INK_DARK", color.black),
+                    position=(ui_l + R_W - 0.052, _roster_top() + 0.001, -0.012))
     save_btn.on_click = Func(_do_save)
     _ST["roster"]["save_btn"] = save_btn
     _ST["roster"]["save_txt"] = save_txt
@@ -93,6 +94,15 @@ def _build_roster():
     _layout_roster()
 
 
+def _roster_tip(row, who):
+    """0.8.2: the note on a player's row: the lines on it, in full."""
+    import grindline_tips082 as tips
+    me = str(row.get("name").text or who)
+    if str(row.get("who") or who) == "You":
+        return me, "This is you. Click for your whole page: job, money, cards, home and skills."
+    return tips.for_tag("roster", who=me)
+
+
 def _build_row(root, i, who, ui_l, ink):
     rc = (_g("RIVAL_COL") or {}).get(who, _g("BRASS_HI", color.yellow))
     kit = _g("UI_KIT_TEX") or {}
@@ -100,6 +110,7 @@ def _build_row(root, i, who, ui_l, ink):
     row["bg"] = Button(text="", parent=root, model="quad", texture=kit.get("panel_small"),
                        scale=(R_W, R_ROW_H - 0.006), position=(ui_l + R_W * 0.5, 0, 0.01), color=color.white,
                        highlight_color=color.rgb32(255, 244, 214))
+    row["bg"]._bubble_skip = True
     row["bar"] = Entity(parent=root, model="quad", scale=(0.008, R_ROW_H - 0.020), color=rc, unlit=True,
                         position=(ui_l + 0.012, 0, -0.005))
     row["pic_bg"] = Entity(parent=root, model="quad", scale=(0.052, 0.052), color=color.rgb32(255, 250, 240), unlit=True,
@@ -108,13 +119,14 @@ def _build_row(root, i, who, ui_l, ink):
                         position=(ui_l + 0.046, 0, -0.008))
     row["name"] = Text(who.split()[0], parent=root, origin=(-0.5, 0), scale=0.62, color=ink,
                        position=(ui_l + 0.080, 0, -0.01))
-    row["stats"] = Text("", parent=root, origin=(-0.5, 0), scale=0.50, color=_g("MUTED_INK", color.gray),
+    row["stats"] = Text("", parent=root, origin=(-0.5, 0), scale=0.56, color=_g("INK_DARK", color.black),
                         position=(ui_l + 0.080, 0, -0.01))
-    row["note"] = Text("", parent=root, origin=(-0.5, 0), scale=0.44, color=color.rgb32(120, 96, 84),
+    row["note"] = Text("", parent=root, origin=(-0.5, 0), scale=0.52, color=color.rgb32(96, 74, 62),
                        position=(ui_l + 0.080, 0, -0.01))
     osh = _g("open_stat_sheet")
     if callable(osh):
-        row["bg"].on_click = Func(osh, who)
+        row["bg"].on_click = lambda w=who: _g("open_stat_sheet")(w)     # looked up at click time (0.7.6 wraps it)
+        row["bg"].tip082 = lambda r=row, w=who: _roster_tip(r, w)
     return row
 
 
@@ -123,14 +135,17 @@ def _layout_roster():
     folded = st["folded"]
     y = _roster_top() - 0.015 - (0.026 if folded else 0.040)
     h = R_FOLD_H if folded else R_ROW_H
+    ui_l = float(_g("UI_LEFT", -0.86))
     for row in st["rows"]:
+        row["bg"].x, row["bar"].x = ui_l + R_W * 0.5, ui_l + 0.012       # follow the window's left edge
+        row["pic_bg"].x = row["pic"].x = ui_l + 0.046
         row["bg"].scale_y = h - 0.006
         row["bg"].y = y
         row["bar"].y = y
         row["bar"].scale_y = h - 0.018
         for k in ("pic_bg", "pic"):
             row[k].y = y
-            row[k].enabled = not folded
+            row[k].enabled = not folded and row["who"] != "(nobody)"
         if folded:
             row["name"].y = y
             row["name"].x = row["bar"].x + 0.016
@@ -157,6 +172,9 @@ def _fit(txt_ent, max_w, base):
         lines = str(getattr(txt_ent, "raw_text", None) or txt_ent.text).split(chr(10))
         n = max(len(ln) for ln in lines) if lines else 0
         w = n * 0.0108 * base
+        tw = _g("text_width_0716")             # r2: measured with the real font; the estimate let notes run off the row
+        if callable(tw):
+            w = max(float(tw(ln, base, False)) for ln in lines)
         if w > max_w and w > 0:
             txt_ent.scale = max(base * 0.72, base * max_w / w)
     except Exception:
@@ -218,17 +236,23 @@ def _refresh_roster(force=False):
         except Exception:
             joy = None
         if st["folded"]:
-            row["stats"].text = f"T{tier}  ·  ${cash:,}"
-            _fit(row["stats"], R_W - 0.115, 0.50)
+            row["stats"].text = f"tier {tier}  ·  " + (f"-${-cash:,}" if cash < 0 else f"${cash:,}")
+            _fit(row["stats"], R_W - 0.115, 0.56)
         else:
-            bits = [f"T{tier} {job}".strip(), f"${cash:,}"]
+            bits = [str(job).strip() or f"tier {tier}", f"-${-cash:,}" if cash < 0 else f"${cash:,}"]
             if joy is not None:
                 bits.append(f"Joy {joy}")
             row["stats"].text = "  ·  ".join(bits)
-            _fit(row["stats"], R_W - 0.092, 0.50)
+            _fit(row["stats"], R_W - 0.092, 0.56)
             row["note"].text = notes.get(getattr(q, "name", ""), "") if row["who"] != "You" else (
-                f"on #{int(getattr(q, 'pos', 0)):02d} {(_g('SPACE_BY_IDX') or {}).get(int(getattr(q, 'pos', 0)), {}).get('short', '')}")
-            _fit(row["note"], R_W - 0.092, 0.44)
+                f"at {(_g('SPACE_BY_IDX') or {}).get(int(getattr(q, 'pos', 0)), {}).get('short', '')}")
+            _nt, _tw16 = str(row["note"].text), _g("text_width_0716")
+            if callable(_tw16):                # two pieces of news that cannot fit a readable line: keep the newer
+                while ", " in _nt and float(_tw16(_nt, 0.52 * 0.86, False)) > R_W - 0.092:
+                    _nt = _nt.split(", ", 1)[1]
+                if _nt != str(row["note"].text):
+                    row["note"].text = _nt
+            _fit(row["note"], R_W - 0.092, 0.52)
             row["note"].enabled = True
         stn = standees.get(row["who"])
         if stn is not None and not st["folded"]:
@@ -244,6 +268,8 @@ def _refresh_roster(force=False):
 def _toggle_roster(open_flag=None, user_action=False):
     st = _ST["roster"]
     st["folded"] = (not st["folded"]) if open_flag is None else (not bool(open_flag))
+    if user_action:
+        _G["RIVALS_USER_PINNED"] = not st["folded"]                       # remember the player's own choice
     _layout_roster()
     _refresh_roster(force=True)
 
@@ -263,7 +289,7 @@ def _stagger_tags():
             groups.setdefault(int(s.pos_idx), []).append(s)
         except Exception:
             continue
-    base, step = (3.92, 0.46) if mini else (1.28, 0.22)
+    base, step = (3.92, 0.88) if mini else (1.28, 0.52)          # 0.7.18 (NetRunner): the tags still covered each other
     for grp in groups.values():
         grp.sort(key=lambda s: getattr(s, "slot_i", 0))
         for k, s in enumerate(grp):
@@ -297,7 +323,7 @@ def _build_mask():
 def _step_minimap():
     cam = _g("CAM") or {}
     mini = bool(cam.get("mini")) or float(cam.get("dist", 0)) > 40.0
-    for nm in ("mm_root", "mm_title"):
+    for nm in ("mm_root", "mm_title", "mm_title_bg"):
         e = _g(nm)
         if e is not None and e.enabled == mini:
             e.enabled = not mini
@@ -371,7 +397,8 @@ def _step_district():
             dist = sp_by[int(st.pos_idx)]["district"]
         except Exception:
             dist = None
-        if dist and dist != d["last"]:
+        busy = getattr(_g("roll_banner_root"), "enabled", False)
+        if dist and dist != d["last"] and not busy:        # 0.7.18: the sign waits for a message in the same place
             if d["last"] is not None:
                 _show_district(dist)
             d["last"] = dist
@@ -395,7 +422,7 @@ def _build_life():
     if town is None:
         return
     lots = _g("LOTS074") or {}
-    for k in range(4):
+    for k in range(0 if _g("BOARD082") else 4):                    # 0.8.2: up close these birds were white blocks over the squares
         body = Entity(parent=town, model="sphere", scale=(0.16, 0.12, 0.22),
                       color=color.rgb32(255, 255, 255) if k % 2 == 0 else color.rgb32(255, 236, 160), unlit=True)
         wl = Entity(parent=body, model="quad", scale=(1.9, 0.5, 1), position=(-0.9, 0.1, 0), color=body.color,
@@ -438,7 +465,8 @@ def _do_save():
     ok, msg = fn("slot1")
     tf = _g("show_action_toast")
     if callable(tf):
-        tf(msg if ok else msg, 2.8)
+        tf(msg, 4.5)
+        (_g("TOAST_STATE") or {})["until"] = _pytime.time() + 4.5      # PC-Ops: gone in a second at the Instant speed
     _ST["checks"]["manual_saves"] = _ST["checks"].get("manual_saves", 0) + (1 if ok else 0)
     _ST["checks"]["last_save_msg"] = msg
 
@@ -472,7 +500,7 @@ def _step_save_notes():
             if res == "ok":
                 tf(f"Welcome back. {lbl}", 3.2)
             else:
-                tf("This save didn't load exactly as it was saved; the season carries on from here.", 4.5)
+                _note("Your season is back, with a difference", "The game has changed since you saved, so a few numbers may not be the ones you left. The season carries on from here.")
     if LS.get("autosave_msg"):
         msg = LS.pop("autosave_msg")
         _ST["checks"]["autosaves"] = _ST["checks"].get("autosaves", 0) + 1
@@ -486,12 +514,23 @@ def _step_save_notes():
         if sb is not None:
             sb.text = "Save  F5"
     if LS.get("save_notice") and callable(tf):
-        tf(LS.pop("save_notice"), 4.5)
+        _note("About your saved season", LS.pop("save_notice"))
+
+
+def _note(title, words):
+    """0.7.17: something about a save is said in a window with one button. As a line at the top of the screen it was gone
+    before anyone had read it (Dexter, NetRunner)."""
+    fn = _g("note_window_0717")
+    if callable(fn):
+        fn(title, words)
+    elif callable(_g("show_action_toast")):
+        _g("show_action_toast")(words, 6.0)
 
 
 class _UI074Driver(Entity):
     def input(self, key):
-        if key in ("f5", "control+s", "ctrl+s"):
+        from ursina import held_keys
+        if key == "f5" or (key == "s" and held_keys["control"]):
             _do_save()
 
     def update(self):
@@ -514,6 +553,7 @@ class _UI074Driver(Entity):
 CARD_MENUS = {"desk_shop", "desk_gear", "desk_insurance", "desk_stocks", "desk_nightmarket", "nm_barnaby",
               "title_mode", "title_expansions", "property_addons", "property_signature", "property_visit",
               "lottery_tickets"}
+PICK_BTN_0716 = {"role_draft": "Keep this card", "role_retire": "Let This One Go", "title_mode": "Play this length", "desk_shop": "Go in"}
 CARD_ACCENT = {"store": (122, 196, 170), "buy": (122, 196, 170), "stall": (240, 170, 92), "deal": (196, 142, 214),
                "expansion": (240, 170, 92), "sell": (231, 132, 120)}
 CHAR_W = 0.0118 * 1.18                      # width of one glyph per unit of Text scale (generous, so text never runs over)   # 0.7.10: lines ran past the card edge in the Insurance window
@@ -622,11 +662,15 @@ def _open_card_window(menu):
     sub_lines = _wrap(sub, 1.15, 0.60, 2)
     txt(chr(10).join(sub_lines), -0.575, 0.300, scale=0.60, origin=(-0.5, 0.5), col=ink)
     cols = n if n <= 5 else (4 if n <= 8 else 5)
+    if mid == "title_expansions" and n in (5, 6):
+        cols = 3                              # wider cards, so each expansion's line fits
     rows = (n + cols - 1) // cols
     gap = 0.022
     area_top, area_bot = 0.228, -0.232
+    if not bottom and not leave:
+        area_bot = -0.340                     # r2: nothing under the cards, so they may use that room (Retire a card)
     cw = min(0.36, (1.16 - gap * (cols - 1)) / cols)
-    ch = min(0.40 if mid not in ("desk_stocks", "desk_insurance") else 0.30, (area_top - area_bot - gap * (rows - 1)) / rows)
+    ch = min(0.40 if mid != "desk_insurance" else 0.30, (area_top - area_bot - gap * (rows - 1)) / rows)   # r2: stocks get the full height
     total_w = cols * cw + (cols - 1) * gap
     tok_map = {}
     first = None
@@ -670,24 +714,42 @@ def _open_card_window(menu):
             ah = min(ch * 0.30, (cw - 0.03) * art[1])
             box(ah / art[1], ah, cx, y - ah * 0.5, z=0.002, fill=color.white, tex=art[0])
             y -= ah + 0.012
-        bottom_y = cy - ch * 0.5 + (0.070 if card["group"] else 0.034)
+        # 0.7.16 r2 (hand play as a 12-year-old): a card you choose by clicking it showed no sign of that. Role Draft
+        # had one card and one button ("Stay lean"), so the button looked like the only way on. These windows now
+        # put a real button on each card.
+        pick_lbl = PICK_BTN_0716.get(mid) if (not card["group"] and not all_dis) else None
+        bottom_y = cy - ch * 0.5 + (0.070 if (card["group"] or pick_lbl) else (0.034 if all_dis else 0.012))
         if not card["group"]:
-            cost = str(o0.get("cost") or "")
-            if cost and cost != "None":
-                txt(cost, left, y, scale=0.74, origin=(-0.5, 0.5), col=color.rgb32(176, 120, 36), bold=True,
+            cost = str(o0.get("cost") or "") if not (mid == "title_expansions" and rows > 1) else ""   # [x] says it
+            if cost and cost != "None" and not re.match(r"^B\d$", cost):      # r2: "B1" is the deck's own shelf mark
+                txt(cost, left, y, scale=0.74, origin=(-0.5, 0.5), col=color.rgb32(122, 72, 8), bold=True,
                     colorize=False, z=-0.02)
                 y -= LH * 0.74 + 0.010
             eff = str(o0.get("effect") or "")
-            detail = str(o0.get("detail") or "")
+            detail = str(o0.get("detail") or "") if not (mid == "title_expansions" and rows > 1) else ""
             sep = chr(10) if mid.startswith("property_") else " "        # 0.7.11: facts on their own lines
             body = eff + ((sep + detail) if detail and detail != eff else "")
         else:
             body = str(o0.get("effect") or "")
             if mid == "desk_stocks":
+                # 0.7.16 r2 (Michael: "stock market stuff is not updated"): the price in large print, this week's
+                # change in green or red, what you hold and what it is worth, then the company in a line or two.
                 own = next((str(o.get("effect") or "") for o in subs if str(o.get("key", "")).startswith("s")), "")
-                body = f"Price {o0.get('cost', '')}" + (f" · {own}" if own else "") + chr(10) + str(o0.get("effect") or "")
-        bs = 0.62
-        room = max(1, int((y - bottom_y - 0.010) / (LH * bs)))
+                txt(f"{o0.get('cost', '')} a share", left, y, scale=0.84, origin=(-0.5, 0.5),
+                    col=color.rgb32(122, 72, 8), bold=True, colorize=False, z=-0.02)
+                y -= LH * 0.84 + 0.008
+                chg = str(o0.get("change") or "")
+                if chg:
+                    cdir = int(o0.get("change_dir") or 0)
+                    ccol = color.rgb32(21, 128, 61) if cdir > 0 else (color.rgb32(185, 28, 28) if cdir < 0 else muted)
+                    txt(chg, left, y, scale=0.64, origin=(-0.5, 0.5), col=ccol, bold=True, colorize=False, z=-0.02)
+                    y -= LH * 0.64 + 0.008
+                if own:
+                    txt(chr(10).join(_wrap(own, cw - 0.03, 0.62, 2)), left, y, scale=0.62, origin=(-0.5, 0.5), col=ink,
+                        colorize=False, z=-0.02)
+                    y -= LH * 0.62 * len(_wrap(own, cw - 0.03, 0.62, 2)) + 0.010
+        bs = 0.62 if mid != "desk_stocks" else 0.56
+        room = max(1, int((y - bottom_y - 0.010) / (LH * bs))) + (3 if mid == "desk_stocks" else 0)   # r2: the lines print closer than LH
         e_lines = []
         for para in body.split(chr(10)):
             e_lines += _wrap(para, cw - 0.03, bs, room - len(e_lines))
@@ -703,7 +765,10 @@ def _open_card_window(menu):
         if not card["group"]:
             if all_dis and o0.get("disabled_reason"):
                 txt(_wrap(o0["disabled_reason"], cw - 0.03, 0.58, 1)[0], left, cy - ch * 0.5 + 0.024, scale=0.58,
-                    origin=(-0.5, 0), col=color.rgb32(176, 64, 56), colorize=False, z=-0.02)
+                    origin=(-0.5, 0), col=color.rgb32(150, 30, 40), colorize=False, z=-0.02)
+            elif pick_lbl:
+                g["_add_modal_btn"](pick_lbl, str(o0.get("key", "")), cx, cy - ch * 0.5 + 0.036, cw - 0.030, 0.050,
+                                    disabled=False, reason="", primary=True)
         else:
             k = len(subs)
             bw = (cw - 0.024 - 0.010 * (k - 1)) / k
@@ -742,6 +807,8 @@ def _open_card_window(menu):
         enter_val = next((str(o["key"]) for c in cards for o in c["subs"] if o.get("primary")), first)
     else:
         enter_val = "" if leave else None
+    if leave:
+        tok_map[""] = ""                       # Esc means Back / Leave, Enter keeps its own default
     LS["modal_tokens"] = list(tok_map.keys())
     LS["modal_meta"] = {"id": mid, "tok_map": tok_map, "enter_val": enter_val, "input_mode": "buttons", "cards": n}
     g["modal_root"].enabled = True

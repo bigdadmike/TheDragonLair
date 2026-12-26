@@ -244,7 +244,7 @@ def test_family_table():
 def test_grl10_levers():
     data, g = fresh(heart=True)
     co = data["win_conditions"]["corner_office"]
-    assert (co["clout"], co["bankroll"], co["min_joy"]) == (88, 78, 78), co      # 0.7.12: Clock GEM-207
+    assert (co["clout"], co["bankroll"], co["min_joy"]) == (98, 95, 92), co      # 0.7.15 r4: Clock v2 ruling (was GEM-207 88/78/78)
     h = gp.HEART
     assert h.close == {"partner": 1, "kid": 1, "friend": 1, "parent": 0, "mentor": 0}
     h.week = 3

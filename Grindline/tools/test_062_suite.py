@@ -22,12 +22,13 @@ pack4 = dk._draw_opts(3)
 assert len(pack4) == 4 and len({c["id"] for c in pack4}) == 4, f"Expected 4 distinct cards in 0.6.2 pack, got {pack4}"
 
 # 2. Verify Idle-Hour Pay ($5/hr capped at <=40h base), Insurance Standard vs Cut-Rate Section 4B, and Endless inflation
-assert gsys.calc_idle_pay(40, 28) == (12, 60)
+assert gsys.calc_idle_pay(40, 28) == (0, 0)      # 0.7.15 r4: Clock v2 idle pay $5 an hour up to the 28h week
+assert gsys.calc_idle_pay(40, 20) == (8, 40)
 assert gsys.calc_idle_pay(44, 42) == (0, 0)
 assert gsys.endless_inflation_mult(24) == 1.0
 assert gsys.endless_inflation_mult(36) == 1.1
 assert gsys.endless_inflation_mult(200) == 2.0
-assert gsys.format_season_week(25, "endless") == "Year 2 · Week 1"
+assert gsys.format_season_week(37, "endless") == "Year 2 · Week 1"   # 0.7.5: Endless years are 36 weeks (Clock)
 
 sys062 = gsys.Systems062(seed=1, enabled=True, auto=True)
 sys062.week_open(5)
@@ -35,7 +36,7 @@ p.cash = 500.0
 sys062.S(p)["policies"]["care"] = "standard"
 cov, tag = sys062.try_cover_claim(p, "care", "Flu Wave")
 assert cov and tag == "standard_covered"
-idle_c, prem_c = sys062.apply_week_close_idle_and_upkeep(p, 40, 32, 5)
+idle_c, prem_c = sys062.apply_week_close_idle_and_upkeep(p, 40, 20, 5)   # 0.7.15 r4: 8 idle hours under the 28h cap (Clock v2)
 assert idle_c == 40 and prem_c == 35
 
 # Test Cut-Rate Section 4B denial + clean Sunday lapse

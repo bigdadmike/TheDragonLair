@@ -214,7 +214,8 @@ class ThePointerToTheGate(unittest.TestCase):
             x, y = v.pos(v.st['City']['Districts'][city.gate_id(v.st['City'])])
             v.t = 0
             v.draw()
-            box = pygame.Rect(x - 30, y + 24, 60, 16).clip(v.screen.get_rect())
+            top = max(play.MAP.y + 3, y - (72 if v.st['At'] == city.gate_id(v.st['City']) else 56))      # over the district since 0.1.17
+            box = pygame.Rect(x - 30, top, 60, 16).clip(v.screen.get_rect())
             gold = sum(v.screen.get_at((i, j))[:3] == play.GOLD[:3] for i in range(box.left, box.right) for j in range(box.top, box.bottom))
             self.assertGreater(gold, 20, seed)
 

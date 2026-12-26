@@ -13,6 +13,17 @@
    "default_on": false
   },
   {
+   "id": "seasons",
+   "n": 3,
+   "label": "Seasons & Festivals",
+   "tagline": "Four seasons, one for each act. Each helps with something and takes a little. In the last week of each act there is a fair.",
+   "module": "grindline_seasons083",
+   "class": "Ticket",
+   "data": "exp_seasons.json",
+   "adds": "The Fair joins the Market, and each player picks one booth.",
+   "default_on": false
+  },
+  {
    "id": "family_table",
    "n": 90,
    "kind": "house_rule",
@@ -20,7 +31,7 @@
    "tagline": "Friendly Crosstown play for all ages: no sabotage, no bumps on players, and gentler news.",
    "module": "grindline076",
    "class": "FamilyTable",
-   "adds": "A house rule (0.7.6, Clock GEM-185): no sabotage or steal cards, no bumps, no grudges, gentler Herald, +$150 to start, Story pace, and a sabbatical instead of the Burnout Clinic.",
+   "adds": "Also no grudges, +$150 to start, Story pace, and a sabbatical instead of the Burnout Clinic.",
    "default_on": false
   }
  ],

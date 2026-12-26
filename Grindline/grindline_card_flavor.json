@@ -1,23 +1,23 @@
 {
   "shift_1": {
-    "flavor": "Eight hours, one lunch break, zero surprises. Probably.",
-    "effect_line": "8h · Earn your current tier's base shift pay."
+    "flavor": "One lunch break, zero surprises. Probably.",
+    "effect_line": "Shift · Pays your shift wage."
   },
   "shift_2": {
     "flavor": "Eight hours under fluorescent lights that hum in B-flat.",
-    "effect_line": "8h · Earn your current tier's base shift pay."
+    "effect_line": "Shift · Pays your shift wage."
   },
   "shift_3": {
     "flavor": "Clock in, keep your head down, watch the minute hand crawl.",
-    "effect_line": "8h · Earn your current tier's base shift pay."
+    "effect_line": "Shift · Pays your shift wage."
   },
   "shift_4": {
     "flavor": "Same desk, same mug, same small triumph at five o'clock.",
-    "effect_line": "8h · Earn your current tier's base shift pay."
+    "effect_line": "Shift · Pays your shift wage."
   },
   "shift_5": {
     "flavor": "Nothing glamorous, just rent money earned the honest way.",
-    "effect_line": "8h · Earn your current tier's base shift pay."
+    "effect_line": "Shift · Pays your shift wage."
   },
   "study_1": {
     "flavor": "Two hours, a plastic chair, and the person who always asks one more question.",
@@ -49,15 +49,15 @@
   },
   "reckless_1": {
     "flavor": "More hours, more money, more of that twitch in your eye.",
-    "effect_line": "6h, +2 Burnout · +$320 ($480 in classic mode)."
+    "effect_line": "6h, +2 Burnout · +$320."
   },
   "reckless_2": {
     "flavor": "Borrowed money, borrowed confidence. Both are due back.",
-    "effect_line": "4h, +1 Burnout · +$240 ($360 in classic mode)."
+    "effect_line": "4h, +1 Burnout · +$240."
   },
   "sig_corp_2": {
     "flavor": "Nobody eats at a networking lunch. Everyone remembers who paid.",
-    "effect_line": "4h, -$30 · +8 Clout."
+    "effect_line": "4h · +8 Clout."
   },
   "sig_corp_4": {
     "flavor": "The fine art of making your job someone else's opportunity.",
@@ -65,7 +65,7 @@
   },
   "sig_corp_6": {
     "flavor": "A soft landing, handsomely padded, signed in advance.",
-    "effect_line": "0h · +$450, +6 Clout."
+    "effect_line": "0h · +$650, +6 Clout."
   },
   "sig_tech_2": {
     "flavor": "Twelve hours writing a script that saves you five minutes a week. Worth it.",
@@ -77,7 +77,7 @@
   },
   "sig_tech_6": {
     "flavor": "Paper money turns into real money. Don't spend it twice.",
-    "effect_line": "0h · +$550."
+    "effect_line": "0h · +$650."
   },
   "sig_trades_2": {
     "flavor": "Long day, good pay, sore shoulders. A classic.",
@@ -101,7 +101,7 @@
   },
   "sig_health_6": {
     "flavor": "Your name on the door. Your rules. Your paperwork, too.",
-    "effect_line": "6h · +$850, +8 Clout."
+    "effect_line": "6h · +$700, +8 Clout."
   },
   "sig_cre_2": {
     "flavor": "Thirty seconds about a mattress you've never slept on.",
@@ -141,15 +141,15 @@
   },
   "sig_ent_2": {
     "flavor": "A second job you chose. That makes it different. Apparently.",
-    "effect_line": "4h · +$120 passive weekly income."
+    "effect_line": "4h · +$75 every week from now on."
   },
   "sig_ent_4": {
     "flavor": "More staff, more stock, more sleepless nights.",
-    "effect_line": "6h · +$250 passive weekly income."
+    "effect_line": "6h · +$140 every week from now on."
   },
   "sig_ent_6": {
     "flavor": "Someone wants what you built. Enough to pay for it.",
-    "effect_line": "4h · +$1,200."
+    "effect_line": "4h · +$750."
   },
   "escooter": {
     "flavor": "Zips past traffic; occasionally dies on hills out of spite.",
@@ -184,24 +184,24 @@
     "effect_line": "Permanent ($900/$450) · +9 Joy, +1 card draw (flaw: -$40)."
   },
   "st_standard": {
-    "flavor": "Eight honest hours and a break room with two working chairs.",
-    "effect_line": "8h · Earn your tier's base shift pay."
+    "flavor": "An honest day and a break room with two working chairs.",
+    "effect_line": "Shift · Pays your shift wage."
   },
   "st_early": {
     "flavor": "The 4:40 bus is a ghost ship, and the coffee is still waking up.",
-    "effect_line": "8h · +15% shift pay, -2 Joy."
+    "effect_line": "Shift · +15% pay, -2 Joy."
   },
   "st_late": {
     "flavor": "You mop the exact floor you mopped yesterday, under dimmer lights.",
-    "effect_line": "10h · +25% shift pay."
+    "effect_line": "Shift, 2h longer · +25% pay."
   },
   "st_cover": {
     "flavor": "Dee owes you a favor now, and Dee actually remembers.",
-    "effect_line": "8h · Base shift pay, +3 Clout."
+    "effect_line": "Shift · Pays your shift wage, +3 Clout."
   },
   "st_split": {
     "flavor": "Four hours on, a long nap in the car, four hours back.",
-    "effect_line": "6h · -10% shift pay, +2 Joy."
+    "effect_line": "Shift, 2h shorter · -10% pay, +2 Joy."
   },
   "st_class": {
     "flavor": "One more night at Northgate, one step closer to a better badge.",
@@ -213,27 +213,27 @@
   },
   "c_doubleback": {
     "flavor": "You are a machine. Unfortunately, machines rust.",
-    "effect_line": "Shift · +$60 if you worked a shift this week; +1 Burnout."
+    "effect_line": "Shift · Your shift pay, +$60 if you already worked this week, +1 Burnout."
   },
   "c_trainee": {
     "flavor": "You explain the copier twice and feel oddly wise.",
-    "effect_line": "6h shift · Base pay, +4 Clout."
+    "effect_line": "Shift, 2h shorter · Pays your shift wage, +4 Clout."
   },
   "c_inventory": {
     "flavor": "Four thousand identical bolts, counted by fluorescent light.",
-    "effect_line": "8h shift · +30% pay, -3 Joy."
+    "effect_line": "Shift · +30% pay, -3 Joy."
   },
   "c_holiday": {
     "flavor": "Double pay if the calendar smiles; an ordinary shift if it blinks.",
-    "effect_line": "8h shift · Double pay on payday weeks (every 4th)."
+    "effect_line": "Shift · Double pay in a payday week (every 4th)."
   },
   "c_quiet": {
     "flavor": "Nobody came in, so you sorted the pens by mood.",
-    "effect_line": "8h shift · Base pay, +2 Joy."
+    "effect_line": "Shift · Pays your shift wage, +2 Joy."
   },
   "c_clopen": {
     "flavor": "Close tonight, open tomorrow, forget which day it is.",
-    "effect_line": "8h shift · +50% pay, +1 Burnout."
+    "effect_line": "Shift · +50% pay, +1 Burnout."
   },
   "c_flip": {
     "flavor": "Someone on Canal Street threw out a perfectly good lamp.",
@@ -257,7 +257,7 @@
   },
   "c_rideshare": {
     "flavor": "Late-night fares tip well when you know when to listen.",
-    "effect_line": "4h · +$140 (scales with Clout in text description)."
+    "effect_line": "4h · +$140."
   },
   "c_tutor": {
     "flavor": "Turns out teaching fractions finally taught you fractions.",
@@ -341,7 +341,7 @@
   },
   "c_inbox": {
     "flavor": "The little red number finally vanishes. Pure peace.",
-    "effect_line": "1h · Shred 1 clutter."
+    "effect_line": "1h · Shred 1 clutter card."
   },
   "c_boundaries": {
     "flavor": "Coat on at five sharp. The building survives without you.",
@@ -357,7 +357,7 @@
   },
   "c_secondjob": {
     "flavor": "Another apron, another register, another rent check closer.",
-    "effect_line": "Shift · Tier 1 shift pay (+1 Burnout if working OT)."
+    "effect_line": "Shift · Tier 1 pay on any path, +1 Burnout."
   },
   "c_mentorhour": {
     "flavor": "Ten minutes with someone who already made your mistakes.",
@@ -369,15 +369,15 @@
   },
   "u_raise": {
     "flavor": "You brought receipts, calm breathing, and a fresh collar.",
-    "effect_line": "2h · Clout check DC 15: +10% shift pay all game (fail: -4 Clout)."
+    "effect_line": "2h · Roll d20 + Clout/10, need 15: +10% shift pay all game (fail: -4 Clout)."
   },
   "u_sidegig": {
     "flavor": "A small storefront that actually pays its own light bill.",
-    "effect_line": "4h, -$100 · +$60 passive weekly income."
+    "effect_line": "4h, -$100 · +$60 every week from now on."
   },
   "u_secondwind": {
     "flavor": "A deep breath on Wednesday morning, and the fog lifts.",
-    "effect_line": "3h · Shred 1 Burnout."
+    "effect_line": "3h · Shred 1 clutter card."
   },
   "u_recruiter": {
     "flavor": "A polite message that starts with 'saw your work in Midtown'.",
@@ -389,7 +389,7 @@
   },
   "u_vacation": {
     "flavor": "By Thursday you genuinely forget what Tuesday looks like.",
-    "effect_line": "40h (skip week) · Shred 2 clutter, +7 Joy."
+    "effect_line": "Your whole week · Shred 2 clutter cards, +7 Joy."
   },
   "u_side_project": {
     "flavor": "Built for nobody in particular, which is why it turned out well.",
@@ -405,7 +405,7 @@
   },
   "u_haggle": {
     "flavor": "You bring comparable listings and your politest deadpan.",
-    "effect_line": "1h · Clout check DC 14: rent -$100/mo (fail: +$25/mo)."
+    "effect_line": "1h · Roll d20 + Clout/10, need 14: rent -$100/mo (fail: +$25/mo)."
   },
   "u_automate": {
     "flavor": "A neat little script that quietly does the boring hour.",
@@ -437,15 +437,15 @@
   },
   "r_angel": {
     "flavor": "Checks clear on Monday; quarterly calls run long on Friday.",
-    "effect_line": "4h · +$200 passive weekly income."
+    "effect_line": "4h · +$200 every week from now on."
   },
   "r_poach": {
     "flavor": "A rival's loss is your new keycard and corner window.",
-    "effect_line": "2h · Jump +1 Tier if Clout floor met; rival -6 Clout."
+    "effect_line": "2h · Go up 1 Tier if you meet its Clout, Credentials and Act; a rival loses 6 Clout."
   },
   "r_sabbatical": {
     "flavor": "A whole week off the clock, and you come back taller.",
-    "effect_line": "40h (skip week) · Shred all clutter, +10 Joy, +6 Cred."
+    "effect_line": "Your whole week · Shred all clutter, +10 Joy, +6 Credentials."
   },
   "r_lottery": {
     "flavor": "Five dollars for a paper ticket and a wild Tuesday morning.",
@@ -505,7 +505,7 @@
   },
   "p_trades_3": {
     "flavor": "Somebody's basement is a lake, and your rate just climbed.",
-    "effect_line": "10h shift · +40% pay."
+    "effect_line": "Shift, 2h longer · +40% pay."
   },
   "p_trades_4": {
     "flavor": "Showing the new hand the right way makes your own work sharper.",
@@ -581,7 +581,7 @@
   },
   "p_entrepreneur_2": {
     "flavor": "First payroll hurts; first real help feels like magic.",
-    "effect_line": "4h, -$300 · +$90 passive weekly income."
+    "effect_line": "4h, -$300 · +$90 every week from now on."
   },
   "p_entrepreneur_3": {
     "flavor": "Drop what stalled, keep what worked, tell the board it was planned.",
@@ -673,7 +673,7 @@
   },
   "i_con": {
     "flavor": "Sold as a sure thing. Sure things rarely are.",
-    "effect_line": "2h · Aim: take $120 (d6 1-2: caught, you lose Clout)."
+    "effect_line": "2h · Pick a rival, roll a d6. 3 to 6: take $120. 1 or 2: you lose 4 Clout, they gain 4."
   },
   "m_cab": {
     "flavor": "Meter running, windows down, driver full of city politics.",
@@ -713,7 +713,7 @@
   },
   "m_gridlock": {
     "flavor": "Pure civic duty, filed right onto your rival's commute.",
-    "effect_line": "Aim move · Plant Gridlock or Permit trap on rival's next space."
+    "effect_line": "Pick a rival: put 1 Chores card in their deck."
   },
   "burnout": {
     "flavor": "Your eyes blur at noon and the coffee stopped helping.",
@@ -829,7 +829,7 @@
   },
   "thrift_blazer": {
     "flavor": "Sharp shoulders, two spare buttons, smells faintly of cedar.",
-    "effect_line": "Permanent ($50/$25) · +4 Clout, +1 Interview."
+    "effect_line": "Plays once ($50/$25) · +4 Clout, +1 on your next interview."
   },
   "secondhand_textbooks": {
     "flavor": "Previous owner highlighted the exact paragraphs on the exam.",
@@ -840,7 +840,7 @@
     "effect_line": "One-shot ($200) · +2 Joy; d6 cash ($0 to $900)."
   },
   "side_quest_kit": {
-    "flavor": "Paints, yarn, or solder — something nobody pays you to finish.",
+    "flavor": "Paints, yarn, or solder -- something nobody pays you to finish.",
     "effect_line": "Permanent ($180/$90) · +3 Joy (Level 2: $400)."
   },
   "burner_calendar": {
@@ -896,7 +896,7 @@
     "effect_line": "Counter ($130/$70) · Shields Reply-All Clout hit (rivals take note)."
   },
   "cnt_barnaby_punch_card": {
-    "flavor": "Signed in fountain pen by Barnaby himself — almost official.",
+    "flavor": "Signed in fountain pen by Barnaby himself -- almost official.",
     "effect_line": "Counter ($110/$55) · Shields Barnaby, Markdown, and Street Fair hits."
   },
   "pr_sam_dinner": {
@@ -909,7 +909,7 @@
   },
   "pr_sam_weekend": {
     "flavor": "Two nights out of town, with a terrible horse painting on the wall.",
-    "effect_line": "Promise (12h, due 3w) · Keep: +12 Joy, shred 2, Sam +2. Miss: Sam -2."
+    "effect_line": "Promise (12h, due in 3 weeks) · Keep: +12 Joy, shred 2, Sam +2. Miss: Sam -1."
   },
   "pr_sam_talk": {
     "flavor": "Four words that make the coffee go cold until you sit down.",
@@ -961,7 +961,7 @@
   },
   "pr_parent_recipes": {
     "flavor": "Flour on the index cards and a pinch that means half a spoon.",
-    "effect_line": "Promise (4h, due 4w) · Keep: +10 Joy, Mom +2. Miss: Mom -2."
+    "effect_line": "Promise (4h, due in 4 weeks) · Keep: +10 Joy, Mom +2. Miss: no recipes, Mom stays the same."
   },
   "pr_mentor_coffee": {
     "flavor": "'Bring questions, not complaints.' You brought both; kept the good ones.",
@@ -969,7 +969,7 @@
   },
   "pr_mentor_report": {
     "flavor": "She said she wouldn't ask just anyone. Nicest thing in Crosstown.",
-    "effect_line": "Promise (6h, due 1w) · Keep: +4 Clout, +1 Burnout, Mrs. Okafor +2."
+    "effect_line": "Promise (6h, due next week) · Keep: +4 Clout, +1 Burnout, Mrs. Okafor +2. Miss: Mrs. Okafor -1."
   },
   "pr_mentor_truth": {
     "flavor": "Two chairs, closed door, and an honest answer that costs something.",
@@ -981,27 +981,27 @@
   },
   "st_midday": {
     "name": "Midday Shift",
-    "effect_line": "8h. Pay as tier, +1 Joy.",
+    "effect_line": "8h. Pays your shift wage, +1 Joy.",
     "flavor": "You actually saw sunlight on your lunch break. The harbor looks decent at noon."
   },
   "st_weekend": {
     "name": "Weekend Shift",
-    "effect_line": "8h. +20% shift pay, -2 Joy.",
+    "effect_line": "Shift · +20% pay, -2 Joy.",
     "flavor": "Everyone else is at The Boardwalk while you wipe down the counter."
   },
   "st_float": {
     "name": "Float Shift",
-    "effect_line": "7h. Pay as tier, +2 Clout.",
+    "effect_line": "7h. Pays your shift wage, +2 Clout.",
     "flavor": "Different desk, same lanyard, and now two floors know your first name."
   },
   "st_training": {
     "name": "Paid Shadow Shift",
-    "effect_line": "8h. -15% shift pay, +2 Credentials.",
+    "effect_line": "Shift · -15% pay, +2 Credentials.",
     "flavor": "You mostly watch, nod, and copy down the shortcuts nobody puts in the manual."
   },
   "st_short": {
     "name": "Half-Day Fill-In",
-    "effect_line": "5h. -25% shift pay.",
+    "effect_line": "Shift, 3h shorter · -25% pay.",
     "flavor": "Short check, empty train, and you still beat the Midtown bridge backup."
   },
   "st_studygroup": {
@@ -1016,37 +1016,37 @@
   },
   "c_graveyard": {
     "name": "Graveyard Shift",
-    "effect_line": "8h. +35% shift pay, -3 Joy.",
+    "effect_line": "Shift · +35% pay, -3 Joy.",
     "flavor": "At 3 AM the lobby vending machine hums in a key only night workers hear."
   },
   "c_cross_train": {
     "name": "Cross-Train Shift",
-    "effect_line": "8h. Pay as tier, +2 Credentials, +1 Clout.",
+    "effect_line": "8h. Pays your shift wage, +2 Credentials, +1 Clout.",
     "flavor": "You learned the backup register and the quiet art of looking indispensable."
   },
   "c_open_close": {
     "name": "Open the Store",
-    "effect_line": "8h. Pay as tier, +$45.",
+    "effect_line": "8h. Pays your shift wage, +$45.",
     "flavor": "Unlocking the shutter before the street wakes up is worth forty-five bucks."
   },
   "c_storm_shift": {
     "name": "Rainy-Day Coverage",
-    "effect_line": "8h. +25% shift pay, +2 Clout.",
+    "effect_line": "Shift · +25% pay, +2 Clout.",
     "flavor": "Half the roster called in dry. Management remembered who showed up damp."
   },
   "c_audit_prep": {
     "name": "Tidy the Back Room",
-    "effect_line": "7h. Pay as tier, shred 1 clutter.",
+    "effect_line": "7h. Pays your shift wage, shred 1 clutter.",
     "flavor": "Three missing invoices turned up behind the spare mop bucket."
   },
   "c_bonus_rush": {
     "name": "Rush-Hour Shift",
-    "effect_line": "9h. +40% shift pay.",
+    "effect_line": "Shift, 1h longer · +40% pay.",
     "flavor": "Every commuter in Crosstown hit the counter at once, and your drawer loved it."
   },
   "c_mentor_shift": {
     "name": "Pair With a Veteran",
-    "effect_line": "8h. Pay as tier, +3 Clout, +1 Joy.",
+    "effect_line": "Shift · Pays your shift wage, +3 Clout, +1 Joy.",
     "flavor": "Twenty years on the floor teaches you which rules matter and which just squeak."
   },
   "c_flea_stall": {
@@ -1156,7 +1156,7 @@
   },
   "c_payday_loan": {
     "name": "Quick Advance",
-    "effect_line": "0h. +$200 now; Overdue Bill in 3 weeks (retires).",
+    "effect_line": "0h. +$200 now; Overdue Bill in 3 weeks (you use it once).",
     "flavor": "The neon window sign smiles warmly today and sends a sharper envelope later."
   },
   "c_skip_lunch": {
@@ -1211,7 +1211,7 @@
   },
   "u_side_retainer": {
     "name": "Monthly Retainer Client",
-    "effect_line": "4h, -$80. Gain +$55 passive weekly (retires).",
+    "effect_line": "4h, -$80. Gain +$55 every week from now on (you use it once).",
     "flavor": "Small neighborhood firm, steady check every Monday, and zero drama."
   },
   "u_headhunter": {
@@ -1231,12 +1231,12 @@
   },
   "u_split_lease": {
     "name": "Roommate Split",
-    "effect_line": "1h. Clout check DC 13: rent -$80/mo (retires on play).",
+    "effect_line": "1h · Clout check, 13: rent -$80 a month. Miss: -2 Clout. Plays once.",
     "flavor": "If they do their own dishes, this lease just got eighty dollars lighter."
   },
   "u_double_shift_pro": {
     "name": "Paid Standby",
-    "effect_line": "7h. +45% shift pay.",
+    "effect_line": "Shift, 1h shorter · +45% pay.",
     "flavor": "Nothing broke all afternoon, so you got paid time-and-a-half to read."
   },
   "u_press_mention": {
@@ -1296,7 +1296,7 @@
   },
   "r_royalty_stream": {
     "name": "Licensed Side Tool",
-    "effect_line": "3h. +$160 passive weekly, +4 Credentials (retires).",
+    "effect_line": "3h. +$160 every week from now on, +4 Credentials (you use it once).",
     "flavor": "A tidy utility you wrote on a rainy Sunday now pays your groceries."
   },
   "r_masterclass_invite": {
@@ -1321,7 +1321,7 @@
   },
   "r_four_day_week": {
     "name": "Four-Day Workweek",
-    "effect_line": "0h. Standard Shifts +$60 all season; +4 Joy (retires).",
+    "effect_line": "0h. Standard Shifts +$60 all season; +4 Joy (you use it once).",
     "flavor": "Same output in four crisp days, and Friday finally belongs to you again."
   },
   "r_quiet_sabbatical": {
@@ -1361,7 +1361,7 @@
   },
   "i_pitch_poach": {
     "name": "Pitch Their Contact",
-    "effect_line": "2h. Aim: d6 1-2 = -4 Clout; 3-6 = take $160.",
+    "effect_line": "2h · Pick a rival, roll a d6. 3 to 6: take $160. 1 or 2: you lose 4 Clout, they gain 4.",
     "flavor": "You caught their buyer in the lobby while they were still hunting parking."
   },
   "i_coffee_truce": {
@@ -1486,7 +1486,7 @@
   },
   "m_cone_detour": {
     "name": "Call In Roadwork",
-    "effect_line": "Aim: plant a detour trap on a rival's next space.",
+    "effect_line": "Pick a rival: put 1 Chores card in their deck.",
     "flavor": "Six orange cones and one fresh clipboard turn a shortcut into a parking lot."
   },
   "parking_boot": {
@@ -1506,7 +1506,7 @@
   },
   "smart_planner": {
     "name": "Smart Planner",
-    "effect_line": "Permanent ($320/$240) · +1 hand size (cap 8), or +1h/wk if already at 8.",
+    "effect_line": "Permanent ($320/$240) · +1 hand size.",
     "flavor": "Color-coded tabs, brass clip, and room for one more plan before Monday."
   }
 }

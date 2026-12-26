@@ -25,7 +25,7 @@ K = pygame
 
 def person(seed=7, dice='game', style='thick', name='Vex', edge='splicer'):
     c = career.new(seed)
-    for v in ['go', style, dice, name, 'street', 'keep', edge]:
+    for v in ['go', style, dice, name, 'street', 'keep', edge, 'doors', 'small-talk']:
         assert career.answer(c, v), v
     return c
 
@@ -282,6 +282,8 @@ class Esc(Window):
     def test_while_a_person_is_being_made(self):
         v = self.opened()
         self.key(v, K.K_RETURN)
+        self.key(v, K.K_ESCAPE)                                 # 0.1.17: one page back first
+        self.assertTrue(not v.leaving and v.c['Step'] == 'welcome')
         self.key(v, K.K_ESCAPE)
         self.assertTrue(v.leaving and v.running)
 

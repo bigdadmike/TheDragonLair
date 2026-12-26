@@ -402,9 +402,21 @@ class GrindlineAudio:
         }
         for path in (self.settings_path, self.fallback_settings_path):
             try:
+                # 0.7.14: keep the other keys in the file (music volume, Holiday Event) instead of rewriting it
+                merged = {}
+                if os.path.isfile(path):
+                    try:
+                        with open(path, encoding="utf-8") as f:
+                            merged = json.load(f)
+                        if not isinstance(merged, dict):
+                            merged = {}
+                    except Exception:
+                        merged = {}
+                merged.update(payload)
+                payload_out = merged
                 tmp = f"{path}.{os.getpid()}.tmp"
                 with open(tmp, "w", encoding="utf-8") as f:
-                    json.dump(payload, f, indent=2, sort_keys=True)
+                    json.dump(payload_out, f, indent=2, sort_keys=True)
                     f.write("\n")
                 os.replace(tmp, path)
                 return path

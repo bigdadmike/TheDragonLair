@@ -4,7 +4,6 @@
   "version": "0.3.0",
   "setting": "Crosstown",
   "max_weeks": 24,
-  "base_hours_per_week": 40,
   "max_overtime_hours": 8,
   "burnout_per_ot_hours": 2,
   "hand_size": 5,
@@ -1319,7 +1318,7 @@
   },
   {
    "id": "ev_train",
-   "name": "Wrong Train!",
+   "name": "Wrong Train",
    "kind": "detour",
    "offset": 14,
    "hours": -4

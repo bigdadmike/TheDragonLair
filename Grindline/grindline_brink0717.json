@@ -1,0 +1,47 @@
+{
+ "_about": "GRINDLINE 0.7.17, On the Brink: nobody wins without a week's warning. Rule and numbers: Gandor, GRL_nobody-wins-without-a-warning_GAN_v1.md. Words: Shakespeare, grindline_brink-and-last-page_words_SHK_v1.json. The slack is win_marks.notice_slack in grindline_payday0718.json. {who} a seat's short name, {week} the soonest week it can end.",
+ "title": "{who} Is On the Brink",
+ "title_you": "You Are On the Brink",
+ "roads": {
+  "Four-Meter Finish": {"rival": "{who} has all four meters where they need to be. If that holds, the season ends in week {week}.", "you": "All four of your meters are where they need to be. Hold them until week {week} and Crosstown is yours."},
+  "Corner Office": {"rival": "{who} is measuring the big office for curtains. If nothing changes, the season ends in week {week}.", "you": "They are painting your name on the big door. Hold on until week {week} and it stays there."},
+  "Early Retirement": {"rival": "{who} has the Loft, no debt and a very calm look. If that holds, the season ends in week {week}.", "you": "You could stop. You really could. Hold on until week {week}, and you do."},
+  "Polymath": {"rival": "{who} knows a bit of everything, and has the papers to prove it. If that holds, the season ends in week {week}.", "you": "You know a bit of everything, and it's all framed. Hold on until week {week} and the season is yours."},
+  "Market Singularity": {"rival": "{who} has the money. The next good week on the Exchange ends the season, from week {week} on.", "you": "You have the money. The next good week on the Exchange ends the season, from week {week} on, and you win it."}
+ },
+ "stop_heading": "What would stop {who}:",
+ "stop_heading_you": "What could stop you:",
+ "stop": {
+  "bankroll": "Money is the weak spot. {who} is worth {have}, and it can't drop below {least}.",
+  "bankroll_you": "Money is the weak spot. You are worth {have}, and it can't drop below {least}.",
+  "clout": "Clout is the weak spot: {n} now, and it can't drop below {floor}.",
+  "joy": "Joy is the weak spot: {n} now, and it can't drop below {floor}.",
+  "card": "{card} takes some.",
+  "card_in_hand": "You are holding {card}.",
+  "tax_collector": "The Tax Collector heads for {who}.",
+  "tax_collector_you": "The Tax Collector heads for you.",
+  "market": "A bad week on the Exchange, or anything that costs {who} money.",
+  "market_you": "A bad week on the Exchange, or anything that costs you money."
+ },
+ "stop_cards_by_meter": {
+  "bankroll": ["i_client", "i_con", "i_pitch_poach", "i_expense_split"],
+  "clout": ["i_take_credit", "i_steal_spotlight", "i_spreadsheet", "i_rumor_mill"],
+  "joy": ["i_pastry", "i_corner_chair"]
+ },
+ "both": {
+  "same": "You and {who} are both On the Brink. If you both hold on, whoever is worth more wins. You: {mine}. {who}: {theirs}.",
+  "you_first": "{who} is On the Brink too, but you were here first. If you both hold on, you win.",
+  "they_first": "{who} was On the Brink first. If you both hold on, {who} wins."
+ },
+ "button": "Not If I Can Help It",
+ "button_you": "Hold On",
+ "slipped": {
+  "title": "{who} Slipped", "line": "{who} is off the Brink. {why} The season goes on.",
+  "title_you": "You Slipped", "line_you": "You are off the Brink. {why} You know how to get there now.",
+  "why": "{meter} fell to {n}.",
+  "why_money": "{who} is worth {have} now, and it takes {least}.",
+  "why_money_you": "You are worth {have} now, and it takes {least}."
+ },
+ "last_week": {"title": "The Last Week", "line": "This is the last week. Whoever reaches a win by Sunday takes it. Call your mother either way."},
+ "ticker": "{who} is On the Brink: {road}."
+}

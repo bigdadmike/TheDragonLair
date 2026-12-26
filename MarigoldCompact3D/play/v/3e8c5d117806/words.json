@@ -1,0 +1,45 @@
+{
+  "about": "Words the 3D page adds round the game's own text. Captions, tips and tooltips: Quill, as corrected by Shakespeare (LOADING_CAPTIONS_STARFALL-3D_SHK_v2, SF3D_tutorial-tooltips-and-loading-tips_SHK_v2). Tips 4 and 9 of that file describe 0.16 rules and are left out. Shakespeare passed the hints as they stand here (Dec 22).",
+  "captions": {
+    "redoubt": ["redoubt", "Redoubt keeps forty years of struck flags folded in cedar, and charges dockage by the hour."],
+    "customs": ["quay", "SHIP LOG: Kettle Customs Shed. Please present manifests in triplicate; the clerk still accepts brass stamps."],
+    "long": ["bridge", "Out past the last relay buoy, the Long keeps its own calendar and never sends a receipt."],
+    "span": ["span", "SHIP LOG: Span drive cycling. Cabin chimes are out of service; hold onto your coffee."],
+    "boarding": ["boarding", "Airlock seals hiss, boots hit the deck plates, and the ledger waits to see who walks back."],
+    "berth": ["pad", "SHIP LOG: Berth clamps locked. Hull paint is rated fair, tea kettle is missing, and the Trust note ticks on."]
+  },
+  "hints": {
+    "tut_01": ["The will and the paper", "An uncle you never met left you a freighter, and the Greyline Trust's paper on her. Sign your name and claim the hull."],
+    "tut_02": ["Your standee on the table", "Every choice you make fills in your captain's sheet and standee. Skills decide real d20 odds on every dock, span, and fight."],
+    "tut_03": ["Dockside", "Click any standee on the quay to talk business. The factor buys and sells cargo, the broker has work, and hands for hire wait by the rail."],
+    "tut_04": ["Read the odds before you commit", "Every reply shows its exact price or real pass odds on the right edge. The story log stays open beside your replies so nothing scrolls out of sight."],
+    "tut_05": ["The chart table", "This is your bridge table. Click a world to see the span cost in days and fuel before you burn a drop. Wheel to come closer."],
+    "tut_06": ["Plotting a span", "The gold line is the leg. Click again to commit. Never leave port without checking whether your destination sells fuel."],
+    "tut_07": ["Seven days in the Long", "Between worlds, your crew lives in the hold and the galley. The week is long and they will talk; answer them."],
+    "tut_08": ["The Engagement", "Ship combat plays across three range rings. Split power between drive, shields, and guns, and watch where the other hull shifts."],
+    "tut_10": ["Day {day} and the Ledger", "Your next payment to the Trust is {sum} mk, due on Day {day}, and there is one every 28 days. Open the Ledger from the top strip any time to check debts, wages, and standing."]
+  },
+  "tooltips": {
+    "at": "The world you are at.",
+    "day": "Current day on the Tailings clock. Trust cycles run 28 days; your first note falls due on Day 56.",
+    "marks": "Liquid marks (mk) on hand for fuel, cargo, repairs, bribes, and crew wages.",
+    "paper": "Next Greyline Trust payment sum and due day. Miss it and arrears begin accruing.",
+    "hull": "Structural hull integrity. Zero hull means losing the boat in the dark.",
+    "shield": "Shield {n} takes {n} off every hit.",
+    "fuel": "Fuel spans remaining in the tanks. Reaching zero without a depot leaves you waiting on an expensive tow.",
+    "hold": "Cargo lots currently stowed versus total hold capacity.",
+    "ledger": "Open the full-screen Ledger book: debts, contracts, standing, and past dispatches. Closing returns you straight to the table."
+  },
+  "tips": [
+    "Your first Greyline Trust note falls due on Day 56. Use the shakedown month to build working capital, not to sightsee.",
+    "Never plot a span on your last drop of fuel unless you know for certain the far port runs a pump.",
+    "Every reply shows honest d20 odds for the hand actually rolling. If the number looks ugly, hire better or walk away.",
+    "Watch your crew's wage days on the left rail. A mechanic who walks off the quay in Kettle is hard to replace before you clear the berth.",
+    "Redoubt asks no questions about a hull, which means the people berthed beside you are not answering any either.",
+    "Splitting power in an Engagement is a zero-sum trade: full guns win fast fights and lose slow ones.",
+    "Close range lets you board, but it also lets every point turret on the other hull find your weak plates.",
+    "Empty berths save wages on paper and kill you when two systems break in the same week.",
+    "Keep a quiet reserve before buying speculative cargo. The Tailings market turns faster than an old freighter.",
+    "Read the story log on every span. Your crew say more in the Long than they ever will in port."
+  ]
+}

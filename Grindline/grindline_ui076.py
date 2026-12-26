@@ -113,8 +113,8 @@ def _draw_strip(root, rows, n_table_rows):
         seat = r["seat"]
         if r["is_you"]:
             dn = str((_g("LATEST_STATE") or {}).get("player_display_name") or "You")
-            seat = (dn if dn != "You" else "You") + "  (you)"
-        Text(seat, parent=root, origin=(-0.5, 0), scale=0.60,
+            seat = (dn.split()[0][:15] if len(dn) > 15 else dn) + ("  (you)" if dn != "You" else "")
+        _seat_t = Text(seat, parent=root, origin=(-0.5, 0), scale=0.60,
              position=(-W * 0.5 + 0.015, y, -0.02), color=ink)
         if _ST["show_all"]:
             txt = "  ".join(f"{WIN_SHORT[k].split()[0]} {v}%" + (" x" if r["closed"].get(k) else "")
@@ -129,14 +129,16 @@ def _draw_strip(root, rows, n_table_rows):
                 Entity(parent=root, model="quad", color=color.rgb32(201, 162, 77), origin=(-0.5, 0),
                        scale=(bar_w * pct / 100.0, 0.012), position=(bar_x0, y, -0.015))
             Text(f"{pct}%", parent=root, origin=(-0.5, 0), scale=0.58, position=(bar_x0 + bar_w + 0.012, y, -0.02), color=ink)
-            badge = "ON THE BRINK" if r.get("brink") else r.get("badge")    # 0.7.11
+            badge = "ON THE BRINK" if r.get("brink") else _badge_words(r.get("badge"))    # 0.7.11
             if badge:
                 Text(str(badge), parent=root, origin=(-0.5, 0), scale=0.50, position=(bar_x0 + bar_w + 0.075, y, -0.02),
-                     color=color.rgb32(196, 72, 60) if r.get("brink") else color.rgb32(176, 120, 36))
+                     color=color.rgb32(176, 40, 40) if r.get("brink") else color.rgb32(122, 72, 8))
                 if r.get("brink"):
                     _ST["checks"]["strip_brink"] = True
         if r.get("grudge"):
-            Text(f"grudge: {r['grudge']}", parent=root, origin=(0.5, 0), scale=0.50, position=(W * 0.5 - 0.015, y, -0.02),
+            # beside the name: at the right edge it ran into "1 of 3 study tracks" (seen in week 14 by hand)
+            Text(f"grudge: {r['grudge']}", parent=root, origin=(-0.5, 0), scale=0.50,
+                 position=(-W * 0.5 + 0.015 + float(getattr(_seat_t, "width", 0.06) or 0.06) + 0.012, y, -0.02),
                  color=color.rgb32(176, 64, 56))
     _ST["checks"]["strip_rows"] = len(lines)
 
@@ -176,30 +178,50 @@ def _wrap_standings():
 def _build_hud():
     t = Text("", parent=camera.ui, origin=(-0.5, 0), scale=0.62, position=(float(_g("UI_LEFT", -0.88)) + 0.03, -0.236, -0.02),
              color=_g("CREAM_HI", color.white))
-    try:
-        t.background = True                # a dark pill behind it, so it reads over the town
-    except Exception:
-        pass
     _ST["hud"] = t
+
+
+def _badge_words(b):
+    """r2: the finish-line badges in plain words ("Wk <= 23" even printed as "Wk = 23": the font drops the <)."""
+    import re
+    b = str(b or "")
+    b = re.sub(r"^Wk <= (\d+)$", r"by week \1", b)
+    b = re.sub(r"^TRACKS (\d+)/(\d+)$", r"\1 of \2 study tracks", b)
+    return {"LOFT + $0 DEBT": "needs the Loft, no debt", "BOOM LIVE": "boom week now", "WAIT: BOOM": "waits for a good week on the Exchange",
+            "CLOSED": "too late now"}.get(b, b)
 
 
 def _step_hud():
     ls = _g("LATEST_STATE") or {}
     wk = ls.get("week")
-    if wk == _ST["hud_week"] or _ST["hud"] is None:
+    seat = getattr((_g("gp").PLAY or {}).get("me"), "name", None)        # 0.8.1: with two or more at the table, the line is about whoever sits here
+    if (wk, seat) == _ST["hud_week"] or _ST["hud"] is None:
         return
-    _ST["hud_week"] = wk
     rows = _rows()
+    _ST["hud"].enabled = bool(rows)
+    if not rows:
+        return                              # seats or prices not in yet: try again next frame
     me = next((r for r in rows if r["is_you"]), None)
-    txt = f"Closest finish: {me['label']} {me['pct']}%" + (f" ({me['badge']})" if me.get("badge") else "") \
+    if me is None:                          # between two people nobody sits here
+        _ST["hud"].enabled = False
+        return
+    _ST["hud_week"] = (wk, seat)
+    bdg16 = _badge_words(me.get("badge")) if me else ""
+    txt = f"Closest finish: {me['label']} {me['pct']}%" + (f" ({bdg16})" if bdg16 else "") \
         if me else ""
     on = [r for r in rows if r.get("brink")]
     if on:                                  # 0.7.11: everyone sees who is On the Brink and until when
         gp = _g("gp")
         until = int((getattr(gp, "PLAY", {}) or {}).get("brink_until") or 0)
         who = ", ".join(("You" if r["is_you"] else r["seat"]) for r in on)
-        txt += f"   ·   On the Brink: {who}" + (f" (holds until week {until})" if until else "")
+        txt += f"   ·   On the Brink: {who}" + (f" (hold it until week {until})" if until else "")
+    _fin18 = _g("gp").R17.get("finish") if getattr(_g("gp"), "R17", None) is not None else None
+    if _fin18 is not None and _fin18.on:
+        txt = _fin18.ribbon()                # 0.7.18: the season is won; no more race
     _ST["hud"].text = txt
+    if txt:
+        _ST["hud"].background = True        # resize the pill to the words
+    _ST["hud"].enabled = bool(txt)          # no words, no pill (taking a background off fails in this Ursina)
 
 
 class _Driver(Entity):

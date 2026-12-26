@@ -14,7 +14,7 @@ WON: heat +1 with that power (they remember).
 LOST is never death: the clinic, a restore and a night. (There was a cell once; HUNTED is the clinic since AH-21, and Gandor took it out, GEM-707.)
 v1 is ONE PERSON (AH-3 has no party yet): the state holds a list of people so a crew drops in.
 Her own die if she rolls her own. The ways are dealt by the game's dice."""
-from . import dice, rng
+from . import beats, dice, rng
 
 WAYS = [('force', 'Grit'), ('shoot or dodge', 'Reflex'), ('jam', 'Tech'), ('stare down', 'Nerve'), ('out-think', 'Wits'), ('talk down', 'Charm')]
 OFF = [('run', 'Reflex'), ('vanish', 'Wits')]
@@ -44,7 +44,8 @@ def deal():
 
 def start(st, power, tier, why):
     """Begin a fight. why: the line that says what it is. Returns the lines to show."""
-    t = threat_for(tier, 1)
+    from . import skills
+    t = max(1, threat_for(tier, 1) - (1 if skills.has(st, 'back-to-the-wall') else 0))
     st['Fight'] = {'Power': power, 'Tier': int(tier), 'Threat': t, 'Start': t, 'Round': 1, 'Dealt': deal(),
                    'Back': st.get('Screen', 'district'), 'Last': ['', '']}
     st['Screen'] = 'fight'
@@ -53,12 +54,13 @@ def start(st, power, tier, why):
 
 def dc(st):
     f = st['Fight']
-    return 10 + f['Tier'] + (1 if st['C']['Style'] == 'master' else 0)
+    from . import skills
+    return 10 + f['Tier'] + skills.push(st) + (1 if st['C']['Style'] == 'master' else 0)
 
 
-def _parts(st, ability):
+def _parts(st, ability, way=''):
     from . import game
-    return game.parts(st, ability)
+    return game.parts(st, ability, way if way in ('run', 'vanish') else 'fight ' + way if way else '')
 
 
 def options(st):
@@ -68,11 +70,11 @@ def options(st):
     out = []
     for way, ab in f['Dealt']:
         out.append(('%s (%s, %d%%). A pass: threat %d to %d. A miss: a hurt.' % (
-            way.capitalize(), ab, dice.odds(_parts(st, ab), dc(st)), f['Threat'], f['Threat'] - 1), 'fight:%s' % way))
+            way.capitalize(), ab, dice.odds(_parts(st, ab, way), dc(st)), f['Threat'], f['Threat'] - 1), 'fight:%s' % way))
     for way, ab in OFF:
-        out.append((('Break off: %s (%s, %d%%). A pass: out. A miss: a hurt, and it goes on.' % (way, ab, dice.odds(_parts(st, ab), dc(st)))) if _streets(f) else
+        out.append((('Break off: %s (%s, %d%%). A pass: out. A miss: a hurt, and it goes on.' % (way, ab, dice.odds(_parts(st, ab, way), dc(st)))) if _streets(f) else
                     ('Break off: %s (%s, %d%%). A pass: out, heat +%d with %s. A miss: a hurt, and it goes on.' % (
-                        way, ab, dice.odds(_parts(st, ab), dc(st)), OFF_HEAT, f['Power'])), 'fight:off:%s' % way))
+                        way, ab, dice.odds(_parts(st, ab, way), dc(st)), OFF_HEAT, f['Power'])), 'fight:off:%s' % way))
     return out
 
 
@@ -83,7 +85,7 @@ def needs_roll(st, cmd):
     ab = dict(OFF).get(bits[2]) if bits[1] == 'off' and len(bits) == 3 else dict((w, a) for w, a in st['Fight']['Dealt']).get(bits[1])
     if not ab:
         return None
-    return {'Who': st['C']['Name'], 'What': '%s, %s' % (bits[-1], ab), 'Parts': _parts(st, ab), 'Dc': dc(st)}
+    return {'Who': st['C']['Name'], 'What': '%s, %s' % (bits[-1], ab), 'Parts': _parts(st, ab, bits[-1]), 'Dc': dc(st)}
 
 
 def command(st, cmd):
@@ -99,19 +101,25 @@ def command(st, cmd):
     out += dice.check_lines('%s, %s' % (st['C']['Name'], ck['What']), r, ck['Parts'], ck['Dc'])
     ok = dice.passed(r, ck['Parts'], ck['Dc'])
     f['Last'] = [way, 'pass' if ok else 'miss']
+    from . import skills
+    up = skills.used(st, way if off else 'fight ' + way) if ok else ''      # a new rank is said after what it did, as on a job
     if off and ok:
         if _streets(f):
             out.append(('You are out of it, and gone. ' + trouble.say(f['Trouble'], 'Off')).strip())
         else:
             game.add_heat(st, f['Power'], OFF_HEAT)
             out.append('You are out of it, and gone. ' + game.heat_line(f['Power'], st['Heat'][f['Power']]))
+        game.tell(out, up)
         return out, _end(st, 'off')
     if ok:
         f['Threat'] -= 1
         alone = (f.get('Trouble') or {}).get('Kind') == 'A rival runner'             # one person on the mat, so nobody is "one of them" (Dexter)
+        game.tell(out, beats.fight(st, way, 'alone' if alone or not f['Threat'] else 'crew'))
         out.append('%s: %s Threat %d of %d.' % (way.capitalize(), 'that one landed.' if alone else 'one of them is out of it.', f['Threat'], f['Start']))
+        game.tell(out, up)
     else:
         st['Hurt'] += 1
+        game.tell(out, beats.fight(st, way, 'miss'))
         out.append('%s: it costs you. Hurt %d of %d%s.' % (way.capitalize(), st['Hurt'], game.HURT_MAX, ', and the fight goes on' if off else ''))
     if f['Threat'] <= 0:
         if _streets(f):
@@ -121,7 +129,7 @@ def command(st, cmd):
             out.append('WON. They will remember it. ' + game.heat_line(f['Power'], st['Heat'][f['Power']]))
         return out, _end(st, 'won')
     if st['Hurt'] >= game.HURT_MAX:
-        out.append(('LOST. Three hurts, and the floor. ' + (trouble.say(f['Trouble'], 'Lost') if f.get('Trouble') else '')).strip())
+        out.append(('LOST. Three hurts, and the floor. ' + (trouble.say(f['Trouble'], 'Lost', pick=st['Night']) if f.get('Trouble') else '')).strip())
         return out, _end(st, 'lost')
     f['Round'] += 1
     f['Dealt'] = deal()
@@ -142,4 +150,4 @@ def mat(st):
     c = st['C']
     return {'foe': trouble.who(f.get('Trouble')), 'people': [{'Look': c.get('Look'), 'Name': c['Name'], 'Hurt': st['Hurt'], 'HurtMax': game.HURT_MAX, 'Way': f['Last'][0], 'Result': f['Last'][1]}],
             'threat': f['Threat'], 'start': f['Start'],
-            'dealt': [(w, '%s %d%%' % (w.capitalize(), dice.odds(_parts(st, ab), dc(st)))) for w, ab in f['Dealt']]}      # Dexter 17:24: the way's name on the card. Way and odds only: with the ability too, 'Shoot or dodge' runs off his 190-wide card
+            'dealt': [(w, '%s %d%%' % (w.capitalize(), dice.odds(_parts(st, ab, w), dc(st)))) for w, ab in f['Dealt']]}      # Dexter 17:24: the way's name on the card. Way and odds only: with the ability too, 'Shoot or dodge' runs off his 190-wide card

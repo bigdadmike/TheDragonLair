@@ -177,14 +177,14 @@ def _wrap_seat_marker(gp, me):
 
 
 def _ask_nudge(gp, p, spin, data, st):
-    size = len(data.get("board_spaces") or []) or 28
+    import grindline_board as _GB
     names = [s.get("name", "") for s in data.get("board_spaces") or []]
     opts = []
     for key, d in (("b", -1), ("k", 0), ("f", +1)):
         n = max(1, spin + d)
         if d and n == spin:
             continue
-        to = (p.pos + n) % size
+        to = _GB.BOARD.step(p.pos, n)      # road order: the 40-square road does not run 0, 1, 2 ... 39
         lab = {"b": "One square less", "k": "Keep the roll", "f": "One square more"}[key]
         opts.append({"key": key, "label": lab, "cost": "free" if d else "",
                      "effect": f"Move {n} to {names[to] if to < len(names) else to}",

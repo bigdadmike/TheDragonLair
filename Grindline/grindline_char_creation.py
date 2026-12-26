@@ -22,7 +22,7 @@ import random
 
 CROSSTOWN_NAMES = (
     "Alex Rivera", "Jordan Park", "Samira Patel", "Casey Lin",
-    "Morgan Reyes", "Riley Okafor", "Taylor Novak", "Robin Sato",
+    "Morgan Reyes", "Riley Bennett", "Taylor Novak", "Parker Sato",      # 0.7.18: no Robin and no Okafor, they are in your life already
     "Avery Chen", "Quinn Morales", "Jamie Kovacs", "Rowan Ellis",
 )
 
@@ -134,7 +134,10 @@ def scale_starting_rare(card, week=1, season_weeks=24):
     c = dict(card or {})
     for k in ("cash", "passive_weekly", "cash_per_hour"):
         if isinstance(c.get(k), (int, float)) and c[k] > 0:
+            full = c[k]
             c[k] = scale_starting_rare_cash(c[k], week, season_weeks)
+            if c[k] != full and c.get("text"):        # r2: the card must say what it pays now, not its full price
+                c["text"] = str(c["text"]).replace(f"${int(full):,}", f"${int(c[k]):,}", 1)
     return c
 
 
@@ -161,9 +164,15 @@ def load_characters(here=None):
     p = os.path.join(here or os.path.dirname(os.path.abspath(__file__)), "grindline_characters.json")
     try:
         with open(p, "r", encoding="utf-8") as fh:
-            return _json.load(fh)
+            doc = _json.load(fh)
     except Exception:
         return None
+    try:                        # GEM-318: the wizard must know every standee the picker shows, or the pick is lost
+        import grindline_ui0713_chrome as _chrome
+        doc["players"] = _chrome.discover_extra_player_standees(here, doc.get("players"))
+    except Exception:
+        pass
+    return doc
 
 
 def assign_rival_tokens(player_token_id, cc_data=None):
@@ -280,7 +289,7 @@ class CharacterCreationWizard:
                 "id": "cc_step_path",
                 "step": 1,
                 "title": "CHARACTER CREATION (1/6) · CAREER PATH",
-                "subtitle": "Choose one of Crosstown's eight career ladders.",
+                "subtitle": "Choose one of eight careers.",
                 "input_mode": "buttons",
                 "options": opts,
             }
@@ -299,7 +308,7 @@ class CharacterCreationWizard:
                 "id": "cc_step_offer",
                 "step": 2,
                 "title": "CHARACTER CREATION (2/6) · FIRST JOB OFFER",
-                "subtitle": "Choose your Tier-1 starting offer. Shift modifiers apply during Tier 1.",
+                "subtitle": "Pick your first job. Its pay and hours last until your first promotion.",
                 "input_mode": "buttons",
                 "options": opts,
             }
@@ -322,7 +331,7 @@ class CharacterCreationWizard:
                 "id": "cc_step_rares",
                 "step": 3,
                 "title": f"CHARACTER CREATION (3/6) · PICK {need} STARTING RARE" + ("S" if need != 1 else ""),
-                "subtitle": "Shuffled into your Week-1 deck (Act 1: 50% cash, Act 2: 75%, Act 3+: full power).",
+                "subtitle": "A season has four acts. Pick two rare cards to start with. The ones that pay cash pay half in Act 1, three-quarters in Act 2, and all of it after that.",
                 "input_mode": "buttons",
                 "options": opts,
             }

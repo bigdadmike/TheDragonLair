@@ -35,6 +35,7 @@ LIB_TABS = [("All", None), ("Cards", "Card"), ("Items", "Item"), ("Upgrades", "U
             ("Life", "Life"), ("Setup", "Setup")]
 ROWS = 15
 GROUP_ROWS = 13
+FACT_SC = 0.58             # 0.7.16: the facts beside the pictures (was 0.50)
 HELP_ROWS = 17
 
 
@@ -114,7 +115,8 @@ class _Bubble:
             self.btn.pressed_color = _rgb(236, 230, 214)
         except Exception:
             pass
-        self.btn.on_click = on_click
+        if on_click is not None:                # ursina 8.3 raises TypeError on None
+            self.btn.on_click = on_click
         self.label = Text(str(label), parent=parent, position=(x, y + 0.004, z - 0.005), origin=(0, 0), scale=scale,
                           color=_ink())
         self.base_scale = scale
@@ -263,6 +265,14 @@ def _info_back(e):
 
 def _art_file(e):
     from PIL import Image
+    try:
+        import grindline_libhelp0713 as _lh0713
+        for _cand_id in ([e.get('id')] + list(e.get('art_ids') or [])):
+            _hit_p, _is_b = _lh0713.resolve_library_art(_cand_id, _here())
+            if _hit_p and os.path.isfile(_hit_p):
+                return Image.open(_hit_p).convert('RGBA')
+    except Exception:
+        pass
     for rel in e.get("art_files") or []:
         for base in (_here(),):
             p = os.path.join(base, rel)
@@ -368,8 +378,8 @@ class _Frame:
         self.scrim = _box(r, 4.0, 2.4, 0, 0, 0.05, (20, 16, 24, 200), collider=True)
         kit = _g("UI_KIT_TEX") or {}
         _box(r, PANEL_W - 0.05, PANEL_H - 0.05, 0, 0, 0.045, CREAM + (255,))     # opaque: nothing shows through
-        self.panel = _box(r, PANEL_W, PANEL_H, 0, 0, 0.04, CREAM + (255,), tex=kit.get("panel_large"))
-        if kit.get("panel_large") is None:
+        self.panel = _box(r, PANEL_W, PANEL_H, 0, 0, 0.04, CREAM + (255,), tex=None if _g("UI_CHROME_V4") else kit.get("panel_large"))
+        if _g("UI_CHROME_V4") or kit.get("panel_large") is None:   # the 0.7.13 crest frame sits on top of the search row
             self.panel.color = _rgb(*CREAM)
         _box(r, PANEL_W - 0.06, 0.066, 0, PANEL_H / 2 - 0.05, 0.03, ESPRESSO + (255,))
         self.title = _txt(r, title, -PANEL_W / 2 + 0.06, PANEL_H / 2 - 0.05, 0.92,
@@ -383,7 +393,7 @@ class _Frame:
         _box(r, 0.72, 0.058, -PANEL_W / 2 + 0.40, sy, 0.03, (214, 196, 170, 255))
         _box(r, 0.712, 0.050, -PANEL_W / 2 + 0.40, sy, 0.025, (255, 255, 255, 255))
         self.search_txt = _txt(r, "", -PANEL_W / 2 + 0.06, sy, 0.70, _ink(), origin=(-0.5, 0))
-        self.hint = _txt(r, hint, PANEL_W / 2 - 0.05, sy, 0.54, _muted(), origin=(0.5, 0))
+        self.hint = _txt(r, hint, PANEL_W / 2 - 0.05, sy - 0.026, 0.58, _muted(), origin=(0.5, 0))
         self.query = ""
         self.placeholder = "Type to search"
 
@@ -397,7 +407,7 @@ class _Frame:
 class Library:
     def __init__(self):
         self.cat = _cat.catalog(_here(), fresh=True)
-        self.f = _Frame("Card Library", "Type to search · ↑↓ to pick · click a card to flip")
+        self.f = _Frame("Card Library", "Type to search · arrows to pick · click a card to flip")
         self.f.placeholder = "Search every card, item, square and headline"
         r = self.f.root
         self.kind = None
@@ -414,20 +424,20 @@ class Library:
         ty = PANEL_H / 2 - 0.195
         for i, (lbl, k) in enumerate(LIB_TABS):
             x = -PANEL_W / 2 + 0.04 + tw / 2 + i * (tw + 0.008)
-            self.tabs.append((_Bubble(r, lbl, tw, 0.05, x, ty, "normal", on_click=self._tab_fn(k), scale=0.5), k))
+            self.tabs.append((_Bubble(r, lbl, tw, 0.05, x, ty, "normal", on_click=self._tab_fn(k), scale=0.56), k))
         # left: deck groups
         gx, self.gy0 = -PANEL_W / 2 + 0.155, PANEL_H / 2 - 0.262
-        _txt(r, "Decks and groups", -PANEL_W / 2 + 0.05, self.gy0 + 0.030, 0.52, _muted(), origin=(-0.5, 0))
+        _txt(r, "Decks and groups", -PANEL_W / 2 + 0.05, self.gy0 + 0.030, 0.58, _muted(), origin=(-0.5, 0))
         self.gbtns = []
         for i in range(GROUP_ROWS):
             b = _Bubble(r, "", 0.23, 0.044, gx, self.gy0 - 0.012 - i * 0.049, "normal", on_click=self._group_fn(i),
-                        scale=0.5)
+                        scale=0.56)
             self.gbtns.append(b)
         # middle: results list
         lx, self.ly0 = -PANEL_W / 2 + 0.30, PANEL_H / 2 - 0.262
         self.list_x = lx
         self.list_w = 0.50
-        self.res_head = _txt(r, "", lx, self.ly0 + 0.030, 0.52, _muted(), origin=(-0.5, 0))
+        self.res_head = _txt(r, "", lx, self.ly0 + 0.030, 0.58, _muted(), origin=(-0.5, 0))
         self.rows = []
         for i in range(ROWS):
             y = self.ly0 - 0.012 - i * 0.0435
@@ -435,15 +445,15 @@ class Library:
                         scale=(self.list_w, 0.041), position=(lx + self.list_w / 2, y, -0.01))
             bg.on_click = self._row_fn(i)
             dot = _box(r, 0.014, 0.024, lx + 0.014, y, -0.015, (200, 200, 200, 255))
-            name = _txt(r, "", lx + 0.030, y + 0.009, 0.56, _ink(), origin=(-0.5, 0))
-            sub = _txt(r, "", lx + 0.030, y - 0.010, 0.42, _muted(), origin=(-0.5, 0))
+            name = _txt(r, "", lx + 0.030, y + 0.0095, 0.60, _ink(), origin=(-0.5, 0), z=-0.02)      # in front of the row
+            sub = _txt(r, "", lx + 0.030, y - 0.0105, 0.52, _muted(), origin=(-0.5, 0), z=-0.02)
             self.rows.append({"bg": bg, "dot": dot, "name": name, "sub": sub})
-        self.more = _txt(r, "", lx + self.list_w / 2, self.ly0 - 0.012 - ROWS * 0.0435 + 0.012, 0.46, _muted(), origin=(0, 0))
+        self.more = _txt(r, "", lx + self.list_w / 2, self.ly0 - 0.012 - ROWS * 0.0435 + 0.012, 0.54, _muted(), origin=(0, 0))
         # right: detail
         dx0 = lx + self.list_w + 0.03
         self.dx0 = dx0
         self.dw = PANEL_W / 2 - 0.04 - dx0
-        cw, chh = 0.205, 0.286
+        cw, chh = 0.25, 0.349           # 0.7.16: the two card pictures are 22% larger (were 0.205 x 0.286)
         cy = PANEL_H / 2 - 0.262 - chh / 2 + 0.01
         self.card_front = Button(text="", parent=r, model="quad", color=color.white, scale=(cw, chh),
                                  position=(dx0 + cw / 2, cy, -0.02))
@@ -451,19 +461,20 @@ class Library:
                                 position=(dx0 + cw * 1.5 + 0.02, cy, -0.02))
         self.card_front.on_click = self._zoom_fn("front")
         self.card_back.on_click = self._zoom_fn("back")
-        self.cap_front = _txt(r, "Front", dx0 + cw / 2, cy - chh / 2 - 0.016, 0.46, _muted(), origin=(0, 0))
-        self.cap_back = _txt(r, "Back: the normal card", dx0 + cw * 1.5 + 0.02, cy - chh / 2 - 0.016, 0.46, _muted(), origin=(0, 0))
+        self.cap_front = _txt(r, "Front", dx0 + cw / 2, cy - chh / 2 - 0.016, 0.54, _muted(), origin=(0, 0))
+        self.cap_back = _txt(r, "Back: the normal card", dx0 + cw * 1.5 + 0.02, cy - chh / 2 - 0.016, 0.54, _muted(), origin=(0, 0))
         tx = dx0 + cw * 2 + 0.045
         self.side_x = tx
         self.side_w = PANEL_W / 2 - 0.04 - tx
         self.d_name = _txt(r, "", tx, PANEL_H / 2 - 0.255, 0.74, _ink())
-        self.d_facts = _txt(r, "", tx, PANEL_H / 2 - 0.33, 0.50, _ink())
+        self.d_facts = _txt(r, "", tx, PANEL_H / 2 - 0.33, FACT_SC, _ink())
         self.badge = _box(r, 0.17, 0.034, tx + 0.085, PANEL_H / 2 - 0.565, -0.01, (255, 214, 170, 255))
-        self.badge_t = _txt(r, "", tx + 0.085, PANEL_H / 2 - 0.563, 0.44, _ink(), origin=(0, 0))
+        self.badge_t = _txt(r, "", tx + 0.085, PANEL_H / 2 - 0.563, 0.52, _ink(), origin=(0, 0), z=-0.02)
         by = cy - chh / 2 - 0.045
-        self.d_body = _txt(r, "", dx0, by, 0.54, _ink())
+        self.body_y = by
+        self.d_body = _txt(r, "", dx0, by, 0.64, _ink())
         self.body_w = PANEL_W / 2 - 0.05 - dx0
-        self.help_link = _Bubble(r, "", 0.46, 0.046, dx0 + 0.23, -PANEL_H / 2 + 0.05, "accent", scale=0.5)
+        self.help_link = _Bubble(r, "", 0.50, 0.046, dx0 + 0.25, -PANEL_H / 2 + 0.05, "accent", scale=0.56)
         self.help_link.set(enabled=False)
         # zoom view
         self.zroot = Entity(parent=r, position=(0, 0, -0.06), enabled=False)
@@ -571,13 +582,13 @@ class Library:
             if not on:
                 continue
             e = res[j]
-            row["name"].text = _wrap(e["name"], self.list_w - 0.05, 0.56, 1)[0]
+            row["name"].text = _wrap(e["name"], self.list_w - 0.05, 0.60, 1)[0]
             sub = " · ".join(x for x in (e["deck"], e["type"] if e["type"] and e["type"] not in e["deck"] else "") if x)
-            row["sub"].text = _wrap(sub, self.list_w - 0.05, 0.42, 1)[0]
+            row["sub"].text = _wrap(sub, self.list_w - 0.05, 0.52, 1)[0]
             row["dot"].color = _rgb(*_palette(e.get("paint")))
             row["bg"].color = _rgb(*LILAC) if j == self.sel else _rgb(*(ZEBRA if i % 2 else CREAM))
         more = len(res) - (self.top + ROWS)
-        self.more.text = f"{more} more below · scroll or ↓" if more > 0 else ""
+        self.more.text = f"{more} more below · scroll or arrow down" if more > 0 else ""
 
     def show_detail(self):
         if not self.results:
@@ -602,21 +613,30 @@ class Library:
         lines = []
         for k, v in facts:
             if v:
-                lines.extend(_wrap(f"{k}: {v}", self.side_w, 0.50, 2))
+                lines.extend(_wrap(f"{k}: {v}", self.side_w, FACT_SC, 2))
         nl = len(self.d_name.text.split("\n"))
         self.d_facts.y = self.d_name.y - nl * LINE_H * 0.74 - 0.012
         self.d_facts.text = "\n".join(lines[:9])
         st = e.get("status")
         self.badge.enabled = self.badge_t.enabled = st == "preview"
         self.badge_t.text = "Next build" if st == "preview" else ""
-        body = []
-        if e["effect"]:
-            body += ["What it does"] + _wrap(e["effect"], self.body_w, 0.54, 6)
-        if e["flavor"]:
-            body += [""] + _wrap(f"\u201c{e['flavor']}\u201d", self.body_w, 0.54, 3)
-        if e["how"]:
-            body += ["", "Where you get it"] + _wrap(e["how"], self.body_w, 0.54, 4)
-        self.d_body.text = "\n".join(body[:16])
+        # 0.7.16 (Michael: "the writing needs to be larger"): the text under the pictures was 0.54 (15 px on a
+        # 1920x1080 screen). It is set at the largest of 0.66 to 0.52 that shows every line above the Rules button.
+        room = self.body_y - (-PANEL_H / 2 + 0.085)
+        body, body_sc = [], 0.66
+        for body_sc in (0.66, 0.62, 0.58, 0.54, 0.52):
+            body = []
+            if e["effect"]:
+                body += ["What it does"] + _wrap(e["effect"], self.body_w, body_sc, 8)
+            if e["flavor"]:
+                body += [""] + _wrap(f"\u201c{e['flavor']}\u201d", self.body_w, body_sc, 3)
+            if e["how"]:
+                body += ["", "Where you get it"] + _wrap(e["how"], self.body_w, body_sc, 5)
+            if len(body) * LINE_H * body_sc <= room:
+                break
+        self.d_body.scale = body_sc
+        self.d_body.text = "\n".join(body[:int(room / (LINE_H * body_sc))])
+        _ST["checks"]["lib_body_scale"] = body_sc
         tid = _topic_for_entry(e)
         if tid:
             t = help_index().get(tid)
@@ -697,7 +717,7 @@ def _char(key):
 class HelpScreen:
     def __init__(self):
         self.h = help_index()
-        self.f = _Frame("Help", "Type to search · ↑↓ to pick · Esc to close")
+        self.f = _Frame("Help", "Type to search · arrows to pick · Esc to close")
         self.f.placeholder = "Search the rules: rent, Burnout, Villa, Bandit..."
         r = self.f.root
         self.mode = "topics"           # topics | az
@@ -720,21 +740,21 @@ class HelpScreen:
             bg = Button(text="", parent=r, model="quad", color=_rgb(*CREAM), scale=(self.list_w, 0.036),
                         position=(lx + self.list_w / 2, y, -0.01))
             bg.on_click = self._row_fn(i)
-            t = _txt(r, "", lx + 0.012, y, 0.52, _ink(), origin=(-0.5, 0))
+            t = _txt(r, "", lx + 0.012, y, 0.58, _ink(), origin=(-0.5, 0), z=-0.02)
             self.rows.append({"bg": bg, "t": t})
-        self.more = _txt(r, "", lx + self.list_w / 2, self.ly0 - HELP_ROWS * 0.0385 + 0.006, 0.44, _muted(), origin=(0, 0))
+        self.more = _txt(r, "", lx + self.list_w / 2, self.ly0 - HELP_ROWS * 0.0385 + 0.006, 0.54, _muted(), origin=(0, 0))
         tx = lx + self.list_w + 0.04
         self.tx = tx
         self.tw = PANEL_W / 2 - 0.05 - tx
         self.t_title = _txt(r, "", tx, PANEL_H / 2 - 0.235, 0.86, _ink())
         self.badge = _box(r, 0.30, 0.036, tx + 0.15, PANEL_H / 2 - 0.300, -0.01, (255, 214, 170, 255))
-        self.badge_t = _txt(r, "", tx + 0.15, PANEL_H / 2 - 0.298, 0.46, _ink(), origin=(0, 0))
-        self.t_body = _txt(r, "", tx, PANEL_H / 2 - 0.33, 0.56, _ink())
-        self.rel_head = _txt(r, "", tx, -PANEL_H / 2 + 0.165, 0.50, _muted())
-        self.rel = [_Bubble(r, "", 0.205, 0.044, tx + 0.105 + i * 0.215, -PANEL_H / 2 + 0.125, "normal", scale=0.48)
+        self.badge_t = _txt(r, "", tx + 0.15, PANEL_H / 2 - 0.298, 0.54, _ink(), origin=(0, 0), z=-0.02)
+        self.t_body = _txt(r, "", tx, PANEL_H / 2 - 0.33, 0.66, _ink())
+        self.rel_head = _txt(r, "", tx, -PANEL_H / 2 + 0.165, 0.56, _muted())
+        self.rel = [_Bubble(r, "", 0.205, 0.044, tx + 0.105 + i * 0.215, -PANEL_H / 2 + 0.125, "normal", scale=0.54)
                     for i in range(4)]
-        self.card_head = _txt(r, "", tx, -PANEL_H / 2 + 0.090, 0.50, _muted())
-        self.cardl = [_Bubble(r, "", 0.205, 0.044, tx + 0.105 + i * 0.215, -PANEL_H / 2 + 0.050, "accent", scale=0.48)
+        self.card_head = _txt(r, "", tx, -PANEL_H / 2 + 0.090, 0.56, _muted())
+        self.cardl = [_Bubble(r, "", 0.205, 0.044, tx + 0.105 + i * 0.215, -PANEL_H / 2 + 0.050, "accent", scale=0.54)
                       for i in range(4)]
         self.f.close.set(on_click=close_help)
 
@@ -802,12 +822,12 @@ class HelpScreen:
             if not on:
                 continue
             lbl, tid, hdr = self.items[j]
-            row["t"].text = _wrap(lbl, self.list_w - 0.02, 0.52, 1)[0]
+            row["t"].text = _wrap(lbl, self.list_w - 0.02, 0.58, 1)[0]
             row["t"].color = _muted() if hdr else _ink()
             row["bg"].color = (_rgb(*LILAC) if (j == self.sel and tid) else
                                _rgb(*PEACH) if hdr else _rgb(*(ZEBRA if i % 2 else CREAM)))
         more = len(self.items) - (self.top + HELP_ROWS)
-        self.more.text = f"{more} more below · scroll or ↓" if more > 0 else ""
+        self.more.text = f"{more} more below · scroll or arrow down" if more > 0 else ""
 
     def show(self, tid):
         t = self.h.get(tid)
@@ -823,13 +843,23 @@ class HelpScreen:
         self.badge.y = by - 0.016
         self.badge_t.y = by - 0.014
         self.t_body.y = by - (0.046 if st else 0.006)
-        avail_lines = int((self.t_body.y - (-PANEL_H / 2 + 0.19)) / (LINE_H * 0.56))
-        lines = []
-        for p in t["paras"]:
-            lines += _wrap(p, self.tw, 0.56) + [""]
+        # 0.7.16: Help's body text was 0.56 (15 px at 1920x1080). It is now the largest of 0.66 to 0.50 that shows
+        # the whole topic; only a topic too long for the smallest size is still cut, and it ends with " …".
+        lines, sc = [], 0.66
+        for sc in (0.66, 0.62, 0.58, 0.54, 0.50):
+            avail_lines = int((self.t_body.y - (-PANEL_H / 2 + 0.19)) / (LINE_H * sc))
+            lines = []
+            for p in t["paras"]:
+                lines += _wrap(p, self.tw, sc) + [""]
+            while lines and not lines[-1]:
+                lines.pop()
+            if len(lines) <= avail_lines:
+                break
         if len(lines) > avail_lines:
             lines = lines[: max(1, avail_lines)]
             lines[-1] = lines[-1].rstrip() + " …"
+        self.t_body.scale = sc
+        _ST["checks"]["help_body_scale"] = sc
         self.t_body.text = "\n".join(lines).rstrip()
         rel = [r for r in t.get("related") or [] if self.h.get(r)][:4]
         self.rel_head.text = "Related" if rel else ""
@@ -965,11 +995,17 @@ def _push(name):
 
 
 def _order():
-    """The screen opened last sits in front."""
+    """The screen opened last is the only one drawn.
+    0.7.16 (Michael's screenshot, 12-21): Help and the Card Library were both drawn when one was opened from the
+    other. Each was pushed 0.02 forward of the one before, but a screen's own parts span more depth than that, so
+    the text and buttons of the one behind came through the panel of the one in front. Now the screen underneath
+    is switched off while another is on top, and comes back as it was when the top one closes."""
+    last = len(_ST["open"]) - 1
     for i, name in enumerate(_ST["open"]):
         scr = _ST.get("lib" if name == "library" else "help")
         if scr is not None:
-            scr.f.root.z = Z - 0.02 * i
+            scr.f.root.z = Z
+            scr.f.root.enabled = (i == last)
 
 
 def open_library(query="", kind=None, group=None, select=None):
@@ -1000,6 +1036,7 @@ def _close(name):
         _ST["open"].remove(name)
     if not _ST["open"]:
         _text_guard(False)
+    _order()                                   # 0.7.16: the screen underneath, if any, is drawn again
     _sfx()
 
 

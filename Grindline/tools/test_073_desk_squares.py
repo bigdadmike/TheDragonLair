@@ -118,8 +118,9 @@ def test_desk_stocks():
 def test_desk_options_shape():
     data, players, me, desk, sysm, shop, prices, ask = make_world()
     o = desk.options(me, {"week": 3, "rem": 0, "prices": prices})
-    assert [x["key"] for x in o] == ["shop", "insurance", "stocks"]
-    assert o[0]["disabled"] and o[2]["disabled"] and not o[1]["disabled"], o
+    assert [x["key"] for x in o] == ["career", "shop", "insurance", "stocks"]   # 0.7.13: Career desk first
+    k = {x["key"]: x["disabled"] for x in o}
+    assert k["shop"] and k["stocks"] and not k["insurance"] and not k["career"], o
     print("PASS: desk buttons grey out Shop and Stocks with no hours left, Insurance stays open")
 
 

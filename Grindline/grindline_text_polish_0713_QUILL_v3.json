@@ -1,0 +1,178 @@
+{
+  "format": "grindline_text_polish_0713/3",
+  "date": "2026-12-20",
+  "author": "Quill (Gemini - Writer)",
+  "card": "P1_GEM-270 + P1_GEM-296 (Framed UI Chrome v4 Micro-Copy Trim + +$25 Weekly Draw Rollover)",
+  "about": "Trimmed 0.7.13.1/0.7.13.2 player-facing micro-copy for Prism's ui_chrome_v4 carved-wood & brass frames (P1_GEM-270 + Gamerz P0_GEM-268 ceilings + Clock P1_GEM-296 +$25 rollover). Zero truncation, zero '...', pure ASCII, 0 exclamation marks, own-IP clean.",
+  "char_ceilings": {
+    "modal_crest_title": 28,
+    "small_ribbon_title": 26,
+    "folder_tab": 14,
+    "pill_button": 18,
+    "shop_card_title": 26,
+    "shop_card_body": 115,
+    "disabled_reason": 30,
+    "bargain_flaw": 56,
+    "footer_haggle_pill": 46,
+    "tooltip": 140
+  },
+  "loading_screen_0713_1": {
+    "loading_status": "Loading Crosstown...",
+    "press_any_key": "Press any key or click to continue",
+    "captions": {
+      "loading_01_morning_commute": "Morning tram on Canal Street. The Bodega cat has the best seat.",
+      "loading_02_harborline_sunset": "Golden hour on Harborline. Salt air and quiet boardwalk lights.",
+      "loading_03_night_market": "Lantern Alley wakes up behind Pawn & Refurb after dusk.",
+      "loading_04_midtown_plaza": "Midtown Plaza at noon. Lanyards, fountains, and the Exchange bell."
+    }
+  },
+  "modal_crest_titles": {
+    "market_hub": "Crosstown Market Hub",
+    "shop_bodega": "Corner Bodega",
+    "shop_pawn": "Pawn & Refurb",
+    "shop_auto": "Auto & Tech",
+    "shop_boardwalk": "The Boardwalk",
+    "insurance": "FinePrint Insurance",
+    "stocks": "CTSE Stock Exchange",
+    "career_desk": "Career & Job Board",
+    "properties": "Crosstown Properties",
+    "weekly_draw": "Crosstown Weekly Draw",
+    "night_market": "Lantern Alley Market",
+    "standings": "Crosstown Standings",
+    "help_f1": "Crosstown Quick Guide",
+    "move_house": "Move House",
+    "competing_offers": "Tier {tier} Job Offers"
+  },
+  "small_ribbon_titles": {
+    "traveller_stop": "Street Encounter",
+    "square_stop": "Crosstown Stop",
+    "stop_in": "Stop In at {lot}",
+    "career_pivot": "Career Pivot",
+    "clinic_stay": "Crosstown Clinic Stay",
+    "holiday_gift": "Holiday Gift",
+    "confirm_trade": "Trade-In Upgrade"
+  },
+  "folder_tabs": {
+    "tab_shop": "Shop",
+    "tab_big_buys": "Big Buys",
+    "tab_insurance": "Insurance",
+    "tab_stocks": "Stocks",
+    "tab_property": "Property",
+    "tab_counters": "Counters",
+    "tab_lottery": "Weekly Draw",
+    "tab_nightmarket": "Night Market",
+    "tab_career": "Career",
+    "tab_sinks": "Extra Hours"
+  },
+  "pill_buttons": {
+    "play_card": "Play Card",
+    "end_week": "End Week",
+    "buy_retail": "Buy Retail",
+    "buy_bargain": "Buy Bargain",
+    "trade_in": "Trade In",
+    "apply_promo": "Apply (4h)",
+    "extra_shift": "Extra Shift (4h)",
+    "night_study": "Night Study (3h)",
+    "maintain_lot": "Maintain (2h)",
+    "career_pivot": "Career Pivot (4h)",
+    "fast_track": "Fast Track",
+    "prestige_track": "Prestige Track",
+    "buy_lot": "Buy Lot",
+    "upgrade_lot": "Upgrade Lot",
+    "sell_lot": "Sell to Bank",
+    "buy_ticket": "Buy Ticket ($15)",
+    "wave_walk_on": "Wave & Walk On",
+    "stay_put": "Stay Put",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "save_f5": "Save (F5)",
+    "help_f1": "Help (F1)",
+    "continue_game": "Continue",
+    "new_season": "New Season",
+    "promo_ready_badge": "[J] Promo Ready"
+  },
+  "footer_haggle_pill": {
+    "ready": "Haggle (d20+Clout/10 vs 14: -25% / +10%)",
+    "won": "Haggled: 25% off all items this visit",
+    "lost": "Haggle missed: +10% prices this visit",
+    "used": "Already haggled on this visit"
+  },
+  "disabled_reasons": {
+    "short_cash": "Need {need} (have {have})",
+    "short_hours": "Need {need}h (have {have}h)",
+    "locked_act": "Opens in Act {act}",
+    "locked_tier": "Requires Tier {tier}",
+    "locked_lap1": "Pass START once (or Act 2)",
+    "sold_out": "Sold out this week",
+    "already_owned": "Already owned",
+    "limit_reached": "Limit reached ({held}/{max})",
+    "already_tried": "Tried once this week",
+    "max_tier": "Top Tier 6 reached",
+    "pivot_used": "1 pivot/season used",
+    "no_lots": "Buy a lot first",
+    "maint_used": "1 lot/week limit used",
+    "maint_done": "Maintained this week"
+  },
+  "bargain_flaws": {
+    "generic_card": "Half price. 1-in-6 chance each play fizzles.",
+    "escooter": "Half price. Battery hiccup can cost 2h.",
+    "hatchback": "Half price. Garage repair can hit for $100.",
+    "espresso": "Half price. Steam valve can cost 2h.",
+    "smarthome": "Half price. App fee can nick you for $40.",
+    "refurb_laptop": "Half price. Weak battery costs -1h/wk.",
+    "commuter_bike": "Half price. Slipping chain costs $40/mo."
+  },
+  "shop_cards_compact": {
+    "care": {
+      "title": "Care Health Policy",
+      "body": "Covers illness & clinic hits. Standard $35/wk; Cut-Rate $18/wk (1-in-6 Sec 4B denial)."
+    },
+    "shield": {
+      "title": "Shield Property Policy",
+      "body": "Covers gear, car & lot repairs. Standard $30/wk; Cut-Rate $15/wk (1-in-6 denial)."
+    },
+    "continuity": {
+      "title": "Continuity Income Policy",
+      "body": "Covers audits, strikes & hour shocks. Standard $30/wk; Cut-Rate $15/wk (1-in-6 denial)."
+    },
+    "escooter": {
+      "title": "Electric Scooter",
+      "body": "Transport (non-stacking): +2h Regular/wk, +2 Joy. 50% trade-in on upgrade."
+    },
+    "hatchback": {
+      "title": "Used Hatchback",
+      "body": "Transport (non-stacking): +4h Regular/wk, +6 Joy. 50% trade-in on upgrade."
+    },
+    "suv": {
+      "title": "Crosstown SUV",
+      "body": "Transport (non-stacking): +6h Regular/wk (35h max), +15 Joy, Transit Strike immunity."
+    },
+    "cnt_press_pass": {
+      "title": "Herald Press Pass",
+      "body": "Traveler counter: softens bad Newspaper Boy headlines (halves cash loss, blocks Burnout)."
+    },
+    "cnt_bike_lock": {
+      "title": "Heavy Bike Lock",
+      "body": "Traveler counter: blocks 1 Bandit ambush automatically (single use)."
+    },
+    "cnt_bodyguard": {
+      "title": "Bodyguard (4 Weeks)",
+      "body": "Traveler counter: Gus blocks every Bandit ambush for 4 weeks."
+    },
+    "cnt_accountant": {
+      "title": "Accountant on Retainer",
+      "body": "Traveler counter: cuts every Tax Collector bill in half."
+    }
+  },
+  "tooltips_trimmed": {
+    "hour_bar": "28h Base + {transport_h}h Transport + {flask_h}h Flask = {reg_cap}h Regular (35h max) + 8h OT. Unused Regular pays $5/h.",
+    "ot_normal": "Enters Overtime (+1 Burnout; {ot_b_used}/{ot_b_cap} cap this week).",
+    "ot_earbuds": "Enters Overtime (1st Burnout blocked by Earbuds).",
+    "ot_capped": "Enters Overtime (weekly Burnout cap reached).",
+    "fast_track": "+10% pay, +1h shifts, +${bonus} bonus. Note: +1h shifts push harder into Overtime.",
+    "prestige_track": "-1h shifts (min 4h), +{clout} Clout. Frees weekly hours for Property, Study, or Heart.",
+    "pivot_receipt": "1/season | Tier {old_tier}->{new_tier} | 50% Exp | Past Role Cards stay as keepsakes; T3/5 lump sums once/tier.",
+    "weekly_draw": "Drum: {your_tickets}/{total_tickets} (~{pct}%) | Pot: {pot}. Town win rolls over +$25 (cap $600); d6=6 pays DOUBLE.",
+    "on_the_brink": "Tied On the Brink: 1. Net Worth -> 2. 4-Meter Sum -> 3. Earliest Brink Wk -> 4. Human."
+  }
+}

@@ -106,8 +106,8 @@ def _format_tokens(text, st=None):
                 .replace('{copies}', copies))
 
 
-def _say(e, st=None):
-    txt = _format_tokens(e['Text'], st)
+def _say(e, st=None, text_override=None):
+    txt = _format_tokens(text_override if text_override is not None else e['Text'], st)
     by = e.get('By') or ''
     if not by or by.startswith('any '):
         return txt
@@ -182,7 +182,7 @@ def witness(st, power, out, key=''):
     return e['Id']
 
 
-def on_arrival(st, out):
+def on_arrival(st, out, clean_paper=False):
     """AH-07 (H2 s4/s5): sYn3rgy's echo on arriving in a new city across the Gate."""
     have = cache(st)
     pool = [e for e in arrival_data() if e['Id'] not in have]
@@ -190,7 +190,12 @@ def on_arrival(st, out):
         return None
     e = pool[0]
     have[e['Id']] = 'held'
-    out.append('ECHO, on your deck, %s' % _say(e, st))
+    txt = None
+    if clean_paper and e.get('TextClean'):
+        txt = e['TextClean']
+    elif int(st.get('Copies', 0) or 0) == 0 and e.get('TextZeroCopies'):
+        txt = e['TextZeroCopies']
+    out.append('ECHO, on your deck, %s' % _say(e, st, text_override=txt))
     return e['Id']
 
 
@@ -272,8 +277,8 @@ def run_record(st, power, out):
             if teller:
                 tr = st.setdefault('TellerTrust', {})
                 tr[teller] = tr.get(teller, 0) - 1
-                out.append('BROKEN: the system says otherwise. %s (%s loses a step of your trust: %s.)' % (
-                    _say(x, st), teller[0].upper() + teller[1:], teller_word(tr[teller])))
+                out.append('BROKEN: the system says otherwise. %s (%s %s a step of your trust: %s.)' % (
+                    _say(x, st), teller[0].upper() + teller[1:], 'lose' if teller.startswith('the old men') else 'loses', teller_word(tr[teller])))
             else:
                 out.append('BROKEN: the system says otherwise. %s' % _say(x, st))
         else:
@@ -350,6 +355,15 @@ def _power_label(p):
     return p
 
 
+def worth(st, p):
+    """0.1.18 (Duet, by hand: three echoes held on night 24, and nothing on the page said what one is for). Stand-in words, for Shakespeare."""
+    buyer = next(k for k, v in RIVALS.items() if v == p)
+    known = [d['Name'] for d in st['City']['Districts'] if d['Power'] == buyer and d['Id'] in st.get('Seen', [])]
+    return 'ABOUT %s, spent once: %s will pay for it%s. Or, on a job for %s, or a run against them, a talk or a bluff passes with no roll.%s' % (
+        p.upper(), buyer, ' (%s)' % ', '.join(known) if known else '', p,
+        '' if p == CHANNEL else ' Or the Open Channel airs it.')
+
+
 def lines(st):
     """THE CACHE, as words: held, then grey, then broken, plus any Carrier file or street-teller trust marks."""
     out = []
@@ -362,6 +376,8 @@ def lines(st):
                 tag = 'SOLD' if label == 'PLAYED' and eid in st.get('Sold', []) else label
                 out.append('%s (%s, %s): %s' % (tag, {'RU': 'rumour', 'WI': 'witness', 'RE': 'record'}[e['Grade']],
                                                 _power_label(e['Power']), _say(e, st)))
+    for p in sorted({by_id(eid)['Power'] for eid, state in cache(st).items() if state == 'held'} & set(RIVALS)):
+        out.append(worth(st, p))
     if not cache(st):
         out.append('Nothing yet. The street talks; a run remembers.')
     cs = {k: v for k, v in (st.get('CarrierStanding') or {}).items() if v}

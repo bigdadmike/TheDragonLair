@@ -1,0 +1,130 @@
+{
+ "Id": "lastlight",
+ "Title": "Lastlight",
+ "_about": "act2-lastlight.md (12299984), act II beat 5. Fires at Lastlight (S39), day 84+, once. Doc SF-30.",
+ "Scenes": {
+  "ll-1": {
+   "Text": [
+    "Lastlight is a rock with a beacon on it and nothing past it but the dark. The beacon is the old Charter kind, a tower of antennae as tall as a mast, and it has been on for nine years without a relief. Its keeper meets you at the lock himself, because there is nobody else to do it. Warrant Officer Edmund Pryce is past sixty, neat as a parade, his Charter blue mended at both elbows. He has laid out two cups. He was expecting someone, eventually."
+   ],
+   "Choices": [
+    {
+     "Text": "\"We were told you had not been relieved.\"",
+     "Goto": "ll-2",
+     "Do": {
+      "say": [
+       "\"Nine years,\" he says. \"Relief is on its way. It has been on its way for nine years.\""
+      ]
+     }
+    },
+    {
+     "Text": "Accept the cup.",
+     "Goto": "ll-2",
+     "Do": {
+      "say": [
+       "It is the Redlamp coffee, the good kind, and he has been saving it."
+      ]
+     }
+    }
+   ]
+  },
+  "ll-2": {
+   "Text": [
+    {
+     "Text": "You hand him the astronomer's sealed copy. He reads it once and sets it down. \"She drew the curve,\" he says. \"I only counted.\"",
+     "If": {
+      "flag": "letter-to-lastlight"
+     }
+    },
+    "He takes you up into the beacon. \"Everybody thinks it guides ships out,\" he says. \"To the edge, and back. It does not. It listens. It was built to hear one thing: a ship coming in from the Long on fleet codes. It has heard two hundred and six of them, counting the boats. Thirty-one of them were ships of the line, and we have seen nine. I write each one down.\"",
+    {
+     "Text": "{ship}> The log has the beacon's band. It is the band of the call the Captain answered.",
+     "If": {
+      "flag": "boat-found"
+     }
+    }
+   ],
+   "Choices": [
+    {
+     "Text": "\"Who did you tell?\"",
+     "Goto": "ll-3"
+    },
+    {
+     "Text": "\"Two hundred and six. Where are they?\"",
+     "Goto": "ll-3",
+     "Do": {
+      "say": [
+       "\"In the Shoal, mostly. Wrecked, or met. Some went to the Wake.\""
+      ]
+     }
+    }
+   ]
+  },
+  "ll-3": {
+   "Text": [
+    "\"I told my relief,\" he says. \"Nine years ago. He came out on the Remnant's cutter to take the station, and I showed him the book, and he read it all, and the next morning he went back on the same cutter and I have not been relieved since.\" He turns a page of the book: neat columns, a date and a time and a hull number for every one. \"I understood the order. Nobody comes here who could be told. So I have counted, and I have waited for somebody to come who already knew.\""
+   ],
+   "Choices": [
+    {
+     "Text": "\"We know. We found one of them.\"",
+     "Goto": "ll-4",
+     "Do": {
+      "say": [
+       "He asks to meet her. She salutes him; he weeps, briefly, and apologises for it."
+      ],
+      "flag": "keeper-met-survivor"
+     },
+     "If": {
+      "flag": "told-nobody"
+     }
+    },
+    {
+     "Text": "\"Then give us the book.\"",
+     "Goto": "ll-4"
+    }
+   ]
+  },
+  "ll-4": {
+   "Text": [
+    "Warrant Officer Edmund Pryce closes the book and puts both hands flat on it, the way a man does with a thing he has kept a long time. \"If I give you this, there is no secret,\" he says. \"Every arrival, every hull, every number, nine years of it. The Remnant will say I broke my oath. They will be right.\" He waits. \"Or you can leave it, and come back for it, and I will keep counting.\"",
+    "{ship}> The log has the book, if the Captain takes it. The log does not have a relief for this station."
+   ],
+   "Choices": [
+    {
+     "Text": "Take the book.",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "\"Bring me news,\" he says."
+      ],
+      "flag": "has-the-book",
+      "rep": [
+       "CH",
+       -2
+      ]
+     }
+    },
+    {
+     "Text": "Leave it with him.",
+     "Goto": "end",
+     "Do": {
+      "flag": "keeper-keeps-counting"
+     }
+    },
+    {
+     "Text": "Offer him passage home.",
+     "Goto": "ll-4",
+     "Do": {
+      "say": [
+       "He looks at the beacon a long time. \"Who would count?\" he says. He stays."
+      ],
+      "flag": "keeper-offered-passage"
+     },
+     "If": {
+      "noflag": "keeper-offered-passage"
+     }
+    }
+   ]
+  }
+ }
+}

@@ -2,7 +2,7 @@
 of it / master), then "roll your own dice or not", then an engaged character creation where every step is a choice
 with a reason. d20 throughout (owner 16:09). Our own words; no other game's terms."""
 import random
-from . import dice
+from . import dice, skills
 
 # words: Shakespeare, words-AH1.md (12-07)
 STYLES = {'story': ('Story', 2, 'For the tale. Your checks get +2, and when you miss, the city looks the other way. Once.'),
@@ -17,9 +17,9 @@ ROOTS = {'street': ('Raised on the street', {'Reflex': 2, 'Nerve': 1}, 'You know
 EDGES = {'runner': ('Runner', 'Reflex', 'Fast in, fast out, and gone before the door finishes closing. +2 to get away.'),
          'fixer': ('Fixer', 'Charm', 'Everyone owes you a little, and you never call it all in at once. +2 to deals.'),
          'splicer': ('Splicer', 'Tech', 'Locks, nets and vending machines open for you out of something like respect. +2 to break in.'),
-         'medic': ('Street medic', 'Wits', 'You keep people alive in stairwells, on credit. +2 to mend.'),
+         'medic': ('Street medic', 'Wits', 'You keep people alive in stairwells, on credit. +2 to mend, and your own hurts cost half.'),
          'enforcer': ('Enforcer', 'Grit', 'You stand in the door. Most arguments end there. +2 to hold it.')}
-STEPS = ['welcome', 'style', 'dice', 'name', 'root', 'roll', 'edge', 'done']
+STEPS = ['welcome', 'style', 'dice', 'name', 'root', 'roll', 'edge', 'skill', 'done']
 
 WELCOME = ['ALTERED HORIZON', '',
            'It is raining, and the rain is warm, and every sign on the street is trying to sell you to yourself.',
@@ -52,7 +52,7 @@ def four_dice(typed):
     """What a player typed for one number, as (total, the dice): four dice (2 5 5 3, or 2553), of which the lowest is dropped, or the
     total of the best three (14). None when it can be neither."""
     typed = str(typed).replace(',', ' ').strip()
-    if not typed.replace(' ', '').isdigit():
+    if not typed.replace(' ', '').isdecimal():
         return None
     d = [int(x) for x in typed.split()] if ' ' in typed else [int(x) for x in typed] if len(typed) == 4 else []
     if d:
@@ -87,12 +87,17 @@ def prompt(c):
         if own_numbers(c):
             return ['Roll four d6 for %s, number %d of six.' % (ABILITIES[len(got)], len(got) + 1),
                     'Type the four dice (2 5 5 3). Or drop the lowest yourself and type the total of the other three (13).'] + [
-                    '  %s %d%s' % (a, t, '  from %s' % d if d else '') for a, (t, d) in zip(ABILITIES, got)], []
-        lines = ['Your six numbers (4d6, the lowest die dropped):'] + ['  %s %d, %s' % (a, t, 'from %s' % d if d else 'as you rolled it') for a, (t, d) in zip(ABILITIES, six_numbers(c))]
+                    '  %s %d%s' % (a, t, '  from %s' % ', '.join(map(str, d)) if d else '') for a, (t, d) in zip(ABILITIES, got)], []
+        lines = ['Your six numbers (4d6, the lowest die dropped):'] + ['  %s %d, %s' % (a, t, 'from %s' % ', '.join(map(str, d)) if d else 'as you rolled it') for a, (t, d) in zip(ABILITIES, six_numbers(c))]
         return lines + ['Your raising adds to them.'], [('Keep them', 'keep')] + (
             [('Type them again', 'again')] if c['Dice'] == 'mine' else [])
     if s == 'edge':
         return ['What do you do for money?'], [('%s - %s' % (v[0], v[2]), k) for k, v in EDGES.items()]
+    if s == 'skill':                                     # 0.1.18 (Gandor 2026-12-23): two of the eighteen, and the city teaches the rest
+        known = c.get('Known', [])
+        return ['What are you already good at? Choose %s. Each starts you at +1, and the rest you learn by doing.' % ('two' if not known else 'one more')], [
+            ('%s (%s) - %s%s' % (k['Name'], k['Ability'], k['What'], ('. ' + k['Note']) if k.get('Note') else ''), k['Id'])
+            for k in skills.data()['Skills'] if k['Id'] not in known]
     return sheet(c), []
 
 
@@ -122,7 +127,11 @@ def answer(c, value):
             sc[a] += n
         c['Scores'] = sc; c['Step'] = 'edge'
     elif s == 'edge' and value in EDGES:
-        c['Edge'] = value; c['Step'] = 'done'
+        c['Edge'] = value; c['Step'] = 'skill'
+    elif s == 'skill' and value in [v for _, v in prompt(c)[1]]:
+        c['Known'] = c.get('Known', []) + [value]
+        if len(c['Known']) == skills.data()['Start']:
+            c['Step'] = 'done'
     else:
         return False
     return True
@@ -141,12 +150,14 @@ def sheet(c):
     out = ['%s - %s, %s' % (c['Name'], EDGES[c['Edge']][0], ROOTS[c['Root']][0].lower()),
            'Play: %s. Dice: %s' % (STYLES[c['Style']][0], DICE[c['Dice']])]
     out += ['  %-6s %2d (%+d)' % (a, c['Scores'][a], mod(c['Scores'][a])) for a in ABILITIES]
+    if c.get('Known'):
+        out.append('Good at: %s' % ', '.join(k['Name'] for k in skills.data()['Skills'] if k['Id'] in c['Known']))
     return out
 
 
 # ---- the road, and the sheet as you choose (Doc 18:00, owner approved 17:56: the same three as the Ninth Lamp) ----
 ROAD = [('welcome', 'Welcome'), ('style', 'The city'), ('dice', 'The dice'), ('name', 'A name'), ('root', 'Raised'),
-        ('roll', 'Numbers'), ('edge', 'Work'), ('look', 'The look'), ('done', 'The train')]
+        ('roll', 'Numbers'), ('edge', 'Work'), ('skill', 'Skills'), ('look', 'The look'), ('done', 'The train')]
 
 
 def step_bar(c):
@@ -182,6 +193,8 @@ def sheet_so_far(c):
     if c.get('Edge'):
         e = EDGES[c['Edge']]
         out.append('Work: %s, +2 on %s when the work calls for it.' % (e[0], e[1]))
+    if c.get('Known'):
+        out.append('Already good at: %s.' % ', '.join('%s (+1 to %s)' % (k['Name'], k['What'][0].lower() + k['What'][1:]) for i in c['Known'] for k in skills.data()['Skills'] if k['Id'] == i))
     left = still_to_choose(c)
     if left and c['Step'] != 'welcome':
         out.append('Still to choose: %s.' % ', '.join(x[0].lower() + x[1:] for x in left))

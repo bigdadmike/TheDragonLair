@@ -21,7 +21,7 @@ class Compass:
         if st['Act'] == 2:
             if f('convoy-done'):
                 return ('crack', 'salt', None)
-            return ('convoy', 'salt', spot('the fuel canopy', 'salt')) if st.get('Deal') else ('deal', 'salt', None)
+            return ('convoy', 'salt', spot('the fuel canopy', 'salt')) if st.get('Deal') else (self.deal_key(), 'salt', None)
         if st['Act'] == 3:
             if f('pit-done'):
                 return ('north', 'basin', town('garden', 'basin'))
@@ -34,6 +34,11 @@ class Compass:
         if not f('fence-done'):
             return ('fence', 'crown', spot('the outer fence', 'crown'))
         return ('console' if f('hall-left') else 'spire', 'crown', spot('the Ash Crown', 'crown'))
+
+    def deal_key(self):
+        """Both sides want the core, and neither is named here before one of them has told you so (hand play on the story table, 0.4.6)."""
+        a, b = self.flag('heard-clean'), self.flag('heard-salt')
+        return 'deal' if a and b else 'deal-clean' if a else 'deal-salt' if b else 'word'
 
     def way_to(self, h):
         """'3 hexes northwest', from where the crew stands."""

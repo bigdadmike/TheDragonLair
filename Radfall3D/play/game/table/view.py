@@ -1081,10 +1081,27 @@ class View(Entity):
             if not (self.busy() and st['Mode'] == 'fight'):
                 self.panel(a)
         self.corner(a)
+        if not self.modal and not in_fight and st['Mode'] not in ('welcome', 'party', 'create', 'end'):
+            self.table_legend(a)
         if self.modal:
             getattr(self, 'show_' + self.modal)(a)
         elif st['Pend'] and not self.busy():
             self.show_pend(a)
+
+    def table_legend(self, a):
+        """0.4.8 (P1_GEM-735): compact 1-line camera and control legend on the 3D table."""
+        line = 'Click a standee or spot to act  |  Drag to turn table  |  Scroll to zoom  |  F1 Help'
+        lw, lh = measure(line, .018)
+        lx, ly = -a + .014, -.452
+        paper(self.base, lx, ly, lw + .028, lh + .016, (.09, .08, .07, .86), GOLD, .0018, .006, 0)
+        Words(self.base, line, lx + .014, ly - .006, .018, CREAM)
+
+    def toggle_start_dice(self):
+        """0.4.8 (P1_GEM-735): toggle Own-Dice right on the 3D start card."""
+        st = self.g.state
+        st['Dice'] = 'own' if st.get('Dice', 'app') == 'app' else 'app'
+        self.sound.play('click')
+        self.hud()
 
     def corner(self, a):
         x = a - .012
@@ -1112,6 +1129,7 @@ class View(Entity):
         tx, ty, tw = x + .024, y - .020, w - .048
         face = pg.get('who')
         naming = st['Mode'] == 'create' and st['Step'] == 'name'
+        start_dice = st['Mode'] == 'welcome' and st['Step'] == 'difficulty'
         top = tw * .72 * .2625 + .008 if st['Mode'] == 'welcome' else max(measure(pg['title'], .034, tw - (.16 if face else 0))[1], .112 if face else 0) + .008
         size = .026 if self.set['big'] else .0235
         room = h * (.60 if len(opts) <= 4 else .47)
@@ -1121,7 +1139,7 @@ class View(Entity):
         pins.sort(key=lambda o: o['id'] == 'next')
         opts = [o for o in opts if o not in pins]
         rows = sum(r[2] + .006 for r in self.rows(opts, tw)) + (.068 if pins else 0)
-        need = .020 + top + measure(pg['text'], size, tw)[1] + .014 + (.134 if naming else 0) + rows + .022
+        need = .020 + top + measure(pg['text'], size, tw)[1] + .014 + (.134 if naming else 0) + (.068 if start_dice else 0) + rows + .022
         while need > h and size > .0192:                     # smaller words before a hidden choice
             was = measure(pg['text'], size, tw)[1]
             size -= .0006
@@ -1150,7 +1168,13 @@ class View(Entity):
             for i, o in enumerate(pins):
                 self.button(self.base, tx + i * (k + .008), y - h + .078, k, .062, o['label'], lambda c=o['id']: self.send(c), o['tip'], o['why'], o['id'], .023, sub=o['why'] if len(o['why']) < 30 else '', align='c',
                             fill=(1, .88, .58, 1) if o['id'] == 'next' else (.90, .86, .77, 1))
-        self.choices(opts, tx, ty, tw, ty - (y - h) - .010 - (.076 if pins else 0))
+        self.choices(opts, tx, ty, tw, ty - (y - h) - .010 - (.076 if pins else 0) - (.068 if start_dice else 0))
+        if start_dice:
+            own = st.get('Dice', 'app') == 'own'
+            dlbl = 'Dice: Roll my own dice (click to switch)' if own else 'Dice: The game rolls (click to roll your own)'
+            self.button(self.base, tx, y - h + .074, tw, .056, dlbl, self.toggle_start_dice,
+                        'Switch between app-rolled dice and rolling your own physical dice at the desk.',
+                        ident='start_dice', size=.020, align='c', fill=(.92, .88, .79, 1))
 
     def offer(self):
         """The panel's choices, with Continue on top of the welcome when there is a table to come back to."""
@@ -1199,7 +1223,9 @@ class View(Entity):
         i, top = self.scroll if more else 0, y
         while i < len(rows) and y - rows[i][2] >= top - room - .0005:
             o, sub, h = rows[i]
-            self.button(parent, x, y, w, h, o['label'], lambda c=o['id']: self.send(c), (o['tip'][len(sub):].lstrip('\n') if show and sub and o['tip'].startswith(sub) else o['tip']), o['why'], o['id'], .023, sub=sub, lay=lay, subcol=(.50, .12, .08, 1) if o.get('note') else None, fill=(1, .88, .58, 1) if o['id'] in ('walk', 'on', 'go:start', 'continue', 'east', 'north') or o['label'].startswith('Turn the page') or o['id'] == 'stay' and not any(q['id'] == 'east' for q in opts) else ((.90, .86, .77, 1) if o['group'] in ('Nav', 'Sell') else KRAFT))
+            st = self.g.state
+            gold = o['id'] in ('walk', 'on', 'go:start', 'continue', 'east', 'north') or o['label'].startswith('Turn the page') or o['id'] == 'stay' and not any(q['id'] == 'east' for q in opts) or (st['Mode'] == 'welcome' and st['Step'] == 'dice' and o['id'] == 'dice:' + st.get('Dice', 'app'))
+            self.button(parent, x, y, w, h, o['label'], lambda c=o['id']: self.send(c), (o['tip'][len(sub):].lstrip('\n') if show and sub and o['tip'].startswith(sub) else o['tip']), o['why'], o['id'], .023, sub=sub, lay=lay, subcol=(.50, .12, .08, 1) if o.get('note') and not o.get('plain') else None, fill=(1, .88, .58, 1) if gold else ((.90, .86, .77, 1) if o['group'] in ('Nav', 'Sell') else KRAFT))
             y -= h + .006
             i += 1
         self.can_scroll = more
@@ -1894,6 +1920,14 @@ def calm(scene):
     scene.clearFog()
 
 
+def plain(glass):
+    """Take Ursina's shader off the glass. It puts a picture down whole, whatever part of it a card asks for: on a PC no film ever moved, the rain and the
+    dust stood still, and an upright picture was pulled wide to fill its frame. The board never had one either. (In the browser the glass is no Entity
+    and has none to take off.)"""
+    if isinstance(glass, Entity):
+        glass.setShaderOff(1)
+
+
 def run(seed=None, slot=None, size=(1280, 720), full=False, drive=None):
     """Open the window. drive: a function called with the view each frame, for the test driver."""
     import os
@@ -1903,6 +1937,7 @@ def run(seed=None, slot=None, size=(1280, 720), full=False, drive=None):
     ico = os.path.join(HERE, 'radfall3d.ico')
     app = Ursina(title=TITLE, icon=Filename.fromOsSpecific(ico) if os.path.exists(ico) else 'textures/ursina.ico', borderless=False, fullscreen=full, size=size, development_mode=False, editor_ui_enabled=False)
     calm(scene)
+    plain(camera.ui)
     window.color = (.13, .10, .09, 1)
     v = View(app, seed, slot)
     if drive:

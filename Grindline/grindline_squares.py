@@ -23,6 +23,8 @@ import json
 import os
 import random
 import grindline_board as _GB  # 0.7.5 board: size and road order come from grindline_squares.json
+import grindline_rulings0717 as RL  # 0.7.17 rules fixes; RL.on() is None under older rules
+import grindline_skills080 as SK
 import sys
 
 
@@ -182,12 +184,36 @@ class Squares:
             return False
         return True
 
+    def gain_words(self, do, p=None):
+        """Plain words for a flat effect, with the same numbers apply() will use."""
+        out = []
+        cash = int(do.get("cash", 0)) + int(do.get("cash_per_tier", 0)) * int(getattr(p, "tier", 1) or 1)
+        if cash:
+            out.append(f"{'+' if cash > 0 else '-'}${abs(cash)}")
+        for key, word in (("joy", "Joy"), ("clout", "Clout"), ("cred", "Credentials")):
+            v = int(do.get(key, 0) or 0)
+            if v:
+                out.append(f"{v:+d} {word}")
+        if do.get("shred"):
+            out.append(f"clears {int(do['shred'])} clutter card{'s' if int(do['shred']) != 1 else ''}")
+        if do.get("burnout"):
+            out.append(f"adds {int(do['burnout'])} Burnout card{'s' if int(do['burnout']) != 1 else ''}")
+        if do.get("hours"):
+            out.append(f"{int(do['hours']):+d}h")
+        if do.get("move"):
+            out.append(f"move {int(do['move'])} spaces")
+        return ", ".join(out)
+
     def apply(self, p, do, off_turn=False):
         """Apply a flat effect dict. Returns (hours_delta, applied_values)."""
         vals = {}
         hours = 0
         if not do:
             return 0, vals
+        if RL.on() is not None and RL.on().is_on("bought_pays_nothing") and hasattr(p, "meters"):
+            RL.on().unfit(p, {k: do.get(k, 0) for k in ("joy", "clout", "cred")}, keep=True)
+        elif RL.on() is not None and RL.on().pays_when_full() and hasattr(p, "meters"):
+            RL.on().spill(p, {k: do.get(k, 0) for k in ("joy", "clout", "cred")})
         cash = int(do.get("cash", 0)) + int(do.get("cash_per_tier", 0)) * int(getattr(p, "tier", 1))
         if cash:
             p.cash += cash
@@ -250,6 +276,9 @@ class Squares:
         if sq.get("type") == "property":
             return 0          # 0.7.5: a property square; grindline_property.py handles buy / build / rent
         eff = sq.get("effect") or {}
+        sk = SK.of(p)
+        if sk is not None:
+            eff = sk.square(p, idx, eff)            # 0.8.0: the square as this player gets it
         txt = sq.get("text") or {}
         live = self._live(p) and not off_turn
         rem = ctx.get("rem")
@@ -267,7 +296,17 @@ class Squares:
         roll_n = None
         if isinstance(eff.get("roll"), dict):
             die = int(eff["roll"].get("die", 6))
-            roll_n = self.rng.randint(1, die)
+            _t80 = (f"You were moved to {sq.get('name')}. " if off_turn else "") + f"Roll your d{die} to see what happens here."
+            if sk is not None:
+                roll_n = sk.square_roll(p, idx, die, sq.get("name", "Roll"), _t80)
+                if roll_n is None:
+                    roll_n = sk.two_outcomes(p, idx, die, eff["roll"].get("results", []), sq.get("name", "Roll"), _t80)
+                if roll_n is None and idx == 24 and sk.rank(p, "street_smarts"):       # a 1 here is trouble on the street
+                    roll_n = RL.roll(p, self.rng, die, sq.get("name", "Roll"), _t80)
+                    if roll_n == 1 and sk.escape(p, "wildcard", "get out of trouble: a 1 becomes a 2"):
+                        roll_n = 2
+            if roll_n is None:
+                roll_n = RL.roll(p, self.rng, die, sq.get("name", "Roll"), _t80)
             vals["roll"] = roll_n
             for res in eff["roll"].get("results", []):
                 if roll_n in res.get("on", []):
@@ -285,6 +324,19 @@ class Squares:
                 if _dl:
                     lines.append(_dl)
         res_line = self._fmt(txt.get("result", ""), vals)
+        # hand play: nine squares gave or took something their words left out (Pawn & Refurb's $15, the Boardwalk's Joy)
+        _t16 = str(txt.get("result", "")).lower()
+        _left16 = {k: v2 for k, v2 in flat.items() if k != "move" and v2 and not any(
+            w in _t16 for w in {"cash": ("{cash}", "$"), "cash_per_tier": ("{cash}", "$"), "shred": ("clutter", "shred", "clear"),
+                                "hours": ("{hours}", "hour"), "cred": ("cred",)}.get(k, (k,)))}
+        if _left16:
+            res_line = (res_line + " " + self.gain_words(_left16, p) + ".").strip()
+        if ctx.get("built_in") and not off_turn:
+            lines.append(str(ctx.get("built_in")))      # 0.7.16 r2: what the square's built-in rule just did
+        if live and RL.on() is not None:
+            _lost81 = RL.on().lost_words()              # 0.8.1: what the square gave past the limit
+            if _lost81:
+                lines.append(_lost81)
         # choice
         picked = None
         choices = eff.get("choice") if isinstance(eff.get("choice"), list) else None
@@ -306,6 +358,8 @@ class Squares:
                 cv = dict(vals)
                 cv.update(v)
                 lines.append(self._fmt(picked.get("text", ""), cv))
+                if sk is not None and idx == 2 and (picked.get("pay") or {}).get("cash"):
+                    sk.latte(p)
             if live and open_now and self.desk is not None and opens:
                 if opens.startswith("shop:") and shop_obj is not None and opens[5:] in shop_obj.shops:
                     shop_obj._visit(p, opens[5:])
@@ -337,8 +391,15 @@ class Squares:
             pay = c.get("pay") or {}
             ok = self.can_pay(p, pay, rem)
             cost = " + ".join(([money(pay["cash"])] if pay.get("cash") else []) + ([f"{pay['hours']}h"] if pay.get("hours") else [])) or "free"
+            # 0.7.16 r2 (a 12-year-old asks "why would I buy a latte?"): the button says what you get, not only the price.
+            gain = self.gain_words(c.get("do") or {}, p)
+            if RL.on() is not None and RL.on().is_on("bought_pays_nothing") and gain:        # hand play: $6 for +2 Joy with no room for it
+                for k81, w81 in (("joy", "Joy"), ("clout", "Clout"), ("cred", "Credentials")):
+                    if int((c.get("do") or {}).get(k81, 0) or 0) > 0 and RL.on().room(p, k81) <= 0:
+                        gain = gain.replace(f" {w81}", f" {w81}, but {'yours is' if w81 != 'Credentials' else 'yours are'} full", 1)
             opts.append({"key": c.get("key", ""), "label": c.get("label", ""), "cost": cost,
-                         "effect": c.get("text", ""), "button_label": f"{c.get('label', '')} · {cost}",
+                         "effect": c.get("text", ""),
+                         "button_label": f"{c.get('label', '')} · {cost}" + (f" · {gain}" if gain else ""),
                          "disabled": not ok, "disabled_reason": None if ok else "Not enough cash or hours",
                          "category": "choice"})
         if opens:
@@ -381,11 +442,14 @@ class Squares:
             return False
         if getattr(target, "bankrupt", False) or getattr(target, "burnout_lost", False):
             return False
+        _gp18 = sys.modules.get("grindline_play")
+        if getattr(target, "human", False) and not getattr(mover, "human", False) and hasattr(_gp18, "finishing") and _gp18.finishing():
+            return False                                  # 0.7.18: the season is won; nobody bumps you
         return True
 
     def bot_wants_bump(self, mover, target, ctx):
         pol = self.bump_rule.get("bot_policy") or {}
-        if getattr(target, "human", False) and self.difficulty in ("story", "easy") and not pol.get("bump_human_on_easy", False):
+        if (getattr(target, "human", False) or getattr(target, "person", False)) and self.difficulty in ("story", "easy") and not pol.get("bump_human_on_easy", False):
             return False
         _g = getattr(sys.modules.get("grindline_play"), "G076", None)
         if _g is not None and _g.wants_bump(mover, target):
@@ -413,7 +477,13 @@ class Squares:
                 want = self.bot_wants_bump(mover, t, ctx)
             if not want:
                 continue
-            n = self.rng.randint(1, int(self.bump_rule.get("die", 6)))
+            _die = int(self.bump_rule.get("die", 6))
+            _gp16 = _gp()
+            if self._live(mover) and _gp16 is not None and hasattr(_gp16, "own_roll"):
+                n = _gp16.own_roll(mover, self.rng, _die, f"Bump {self._who(t)}",
+                                   f"Roll your d{_die}: {self._who(t)} goes back that many squares.")
+            else:
+                n = self.rng.randint(1, _die)
             frm = here
             t.pos = self.board.step(here, -n)
             self.bumped_week[id(t)] = self.week
@@ -425,11 +495,13 @@ class Squares:
             line = self._fmt(bl[self.rng.randrange(len(bl))], vals)
             if getattr(t, "human", False):
                 bd = self.bump_text.get("bumped") or ["{mover} bumped you back {n} squares to {square}."]
-                line = self._fmt(bd[self.rng.randrange(len(bd))], vals)
+                line = self._fmt(bd[self.rng.randrange(len(bd))], dict(vals, square=(self.square(frm) or sq_to).get("name")))      # 0.8.0 (Oracle): the spot that was taken, not where you were sent
+                line += f" You are at {sq_to.get('name')} now."
             elif not getattr(mover, "human", False):
                 line = f"{self._who(mover)} bumped {self._who(t)} back {n} squares to {sq_to.get('name')}."
             else:                                       # 0.7.8: "You bumps Sloane" read wrong; your own bump in your words
                 line = f"You bumped {self._who(t)} back {n} squares to {sq_to.get('name')}."
+            line = line.replace("back 1 squares", "back 1 square")
             self._record(t, {"type": "move", "kind": "bump", "from_sq": frm, "to_sq": t.pos, "path": path,
                              "space": sq_to.get("name"), "by": getattr(mover, "name", "?"), "n": n,
                              "caption": line})
@@ -438,21 +510,49 @@ class Squares:
             self.log.append((self.week, getattr(mover, "name", "?"), line))
             if getattr(mover, "human", False) or getattr(t, "human", False):
                 self.say(" " + line)
+            # 0.7.16 (GEM-385): a bump is never silent. Your own bump shows its roll at once; a rival's bump on
+            # you is kept and shown in a window before your next move (it used to be one line on the ticker).
+            if self._live(mover) and _gp16 is not None and hasattr(_gp16, "tell"):
+                _gp16.tell(mover, f"You rolled {n}", [line])
+            elif self._live(t):
+                if not hasattr(self, "pending_bumped"):
+                    self.pending_bumped = []
+                self.pending_bumped.append((self.week, line))
             out.append((t, n, t.pos))
             _g = getattr(sys.modules.get("grindline_play"), "G076", None)
             if _g is not None:
-                _g.on_hit(mover, t, "a 1d6 bump", kind="bump")   # 0.7.6: bumps start (or settle) grudges
+                _g.on_hit(mover, t, "a bump", kind="bump")   # 0.7.6: bumps start (or settle) grudges
             if self.bump_rule.get("bumped_seat_triggers_square", True):
                 self.land(t, t.pos, ctx, off_turn=True)
         return out
 
+    def tell_bumped(self, p):
+        """0.7.16: before a live player's move, show every bump rivals landed on them since their last turn."""
+        if not self._live(p):
+            return
+        gp = _gp()
+        # 0.7.16 r2 (hand play): a rival's Clown swapped my piece twelve squares away and nothing said so. Moves by
+        # travellers are told here too, as their own notice (id notice_r2: its Continue press is never stored, so
+        # a save from the first 0.7.16 build still replays press for press).
+        pend2 = list(getattr(self, "pending_moved_r2", []) or [])
+        if pend2:
+            self.pending_moved_r2 = []
+            if gp is not None and hasattr(gp, "tell"):
+                gp.tell(p, "Your piece was moved", [ln for _w, ln in pend2], menu_id="notice_r2")
+        pend = list(getattr(self, "pending_bumped", []) or [])
+        if not pend:
+            return
+        self.pending_bumped = []
+        if gp is not None and hasattr(gp, "tell"):
+            gp.tell(p, "Your piece was moved", [ln for _w, ln in pend], menu_id="square_bumped_notice")
+
     def _ask_bump(self, mover, t):
         nm = self._who(t)
         menu = {"id": "square_bump", "title": f"{nm} is on your square",
-                "subtitle": f"Bump {nm} back 1d6 squares? They'll land wherever the die sends them.",
+                "subtitle": f"Bump {nm} back 1 to 6 squares? The die says how far.",
                 "input_mode": "buttons",
-                "options": [{"key": "b", "label": f"Bump {nm}", "cost": "free", "effect": "back 1d6",
-                             "button_label": f"Bump {nm} back 1d6", "disabled": False, "disabled_reason": None,
+                "options": [{"key": "b", "label": f"Bump {nm}", "cost": "free", "effect": "back 1 to 6 squares",
+                             "button_label": f"Bump {nm} back 1 to 6 squares", "disabled": False, "disabled_reason": None,
                              "category": "bump", "target": getattr(t, "name", "?")},
                             {"key": "", "label": "Leave them be", "button_label": "Leave them be",
                              "disabled": False, "disabled_reason": None, "category": "leave"}],

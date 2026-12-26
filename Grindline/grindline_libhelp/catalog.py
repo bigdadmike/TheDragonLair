@@ -42,7 +42,7 @@ KIND_BLURB = {
     "Upgrade": "Things that make your life bigger for good: big buys, shop upgrades, credentials, homes and property levels.",
     "Event": "Things that happen to you: city events, property events, life dilemmas and visits.",
     "Headline": "The Crosstown Herald's Monday headlines and what each one changes.",
-    "Traveller": "People who walk the board: Barnaby the purveyor and the travellers.",
+    "Traveller": "People who walk the board: Barnaby the purveyor and the travelers.",
     "Place": "Board squares, lots you can buy, shops and Night Market stalls.",
     "Market": "Insurance, stocks, deeds and subscriptions.",
     "Life": "The Heart: your dream and the people in your life.",
@@ -263,6 +263,7 @@ class Catalog:
         self._signatures()
         self._roles()
         self._heart()
+        self._keepsakes()
         self._shop()
         self._herald()
         self._gear_and_market()
@@ -393,6 +394,39 @@ class Catalog:
                        "flavor": c.get("flavor", ""),
                        "how": f"Role Draft at the end of a week, once unlocked ({un})." if un else "Role Draft at the end of a week.",
                        "paint": paint, "hours": c.get("cost_h"), "source": "grindline_role_decks.json · cards"})
+
+    def _keepsakes(self):
+        """0.7.17: the four keepsake cards of the Weekend Projects (numbers from Clock's file, words from Quill's)."""
+        nums = (self._load("grindline_projects_favors_0715_CLOCK_v1.json") or {}).get("projects") or {}
+        text = (self._load("grindline_0715_projects_favors_text_QUILL_v1.json") or {}).get("projects") or {}
+        for pid, pr in nums.items():
+            ks = pr.get("keepsake") or {}
+            if not ks.get("id"):
+                continue
+            e = ks.get("effect") or {}
+            bits = []
+            if e.get("hustle_cash"):
+                bits.append(f"+{_money(e['hustle_cash'])}, or fix the flaw in a bargain you bought")
+            if e.get("clear_burnout"):
+                bits.append(f"Clear {e['clear_burnout']} Burnout")
+            if e.get("clout"):
+                bits.append(f"+{e['clout']} Clout")
+            if e.get("joy"):
+                bits.append(f"+{e['joy']} Joy")
+            if e.get("sunday_food_discount"):
+                bits.append(f"{_money(e['sunday_food_discount'])} off this Sunday's food")
+            if e.get("next_interview_bonus"):
+                bits.append(f"+{e['next_interview_bonus']} on your next interview roll")
+            if e.get("draw"):
+                bits.append("draw a card")
+            if e.get("clear_grudge"):
+                bits.append("one rival forgets a grudge")
+            self._add({"uid": f"keepsake:{ks['id']}", "id": ks["id"], "name": ks.get("name"), "kind": "Card",
+                       "deck": "Weekend Keepsakes", "deck_group": "Weekend Keepsakes", "type": "Keepsake",
+                       "rarity": "Keepsake", "cost": _cost(ks.get("hours"), None), "effect": ", ".join(bits) + ".",
+                       "flavor": ((text.get(pid) or {}).get("keepsake") or {}).get("flavor", ""),
+                       "how": f"Finish the Weekend Project {pr.get('title')} (Projects, O). Safe from the Bandit and the Clown.",
+                       "paint": "milestone", "art_ids": [ks["id"], pid], "source": "Weekend Projects"})
 
     def _heart(self):
         d = self._load("grindline_heart.json") or {}
@@ -589,7 +623,23 @@ class Catalog:
                        "effect": f"Pays {_money(dd.get('passive_mo'))} a month while you hold it.",
                        "how": "Bought on the deed's square.", "paint": "hustle", "art_ids": [],
                        "source": "grindline_data.json · deeds"})
-        for tk, t in ((d.get("market") or {}).get("tickers") or {}).items():
+        mk = self._load("grindline_market0717.json") or {}          # 0.7.17: 8 companies and 4 funds, in plain words
+        pd = (self._load("grindline_payday0718.json") or {}).get("market") or {}
+        temper = mk.get("temper") or {}
+        few = {"Safe": "Never falls.", "Steady": "Usually moves only a little.", "Bumpy": "Goes up and down.",
+               "Quick": "Rises fast and falls fast.", "Wild": "Big jumps. It can also halve."}
+        for kind, rows in (("Stock", pd.get("companies") or {}), ("Fund", pd.get("funds") or {})):
+            for tk, t in rows.items():
+                tm = temper.get(tk, "")
+                self._add({"uid": f"stock:{tk}", "id": tk, "name": f"{t.get('name', tk)} ({tk})", "kind": "Market",
+                           "deck": f"{kind}s", "deck_group": "Stocks", "type": kind, "rarity": tm,
+                           "cost": f"starts at {_money(t.get('base'))}",
+                           "effect": f"{tm}. {few.get(tm, '')} "
+                                     + (f"Pays {_money(t['dividend'])} a share every 4th Sunday." if t.get("dividend") else "Pays no dividend."),
+                           "flavor": t.get("what", ""),
+                           "how": "Stocks window (X)." + (" A fund is a basket of many things." if kind == "Fund" else ""),
+                           "paint": "hustle", "art_ids": [], "source": "grindline_payday0718.json"})
+        for tk, t in ({} if pd.get("companies") else ((d.get("market") or {}).get("tickers") or {})).items():
             desc, flav = self._market_words(tk)
             vol = t.get("vol", 0)
             jump = "very jumpy" if vol >= 0.4 else "jumpy" if vol >= 0.2 else "steady-ish" if vol >= 0.1 else "steady"
@@ -847,7 +897,7 @@ class Catalog:
             eff = n.get("desc") or n.get("effect_line") or n.get("text") or ""
             if not eff:
                 eff = (f"{title} walks the board a few squares every week. "
-                       "What happens when you meet them is in Help, under Travellers.")
+                       "What happens when you meet them is in Help, under Travelers.")
             mv = n.get("move") or n.get("movement")
             if not eff and isinstance(mv, dict):
                 eff = f"Walks {mv.get('squares', mv.get('dice', ''))} a week."
@@ -862,7 +912,7 @@ class Catalog:
                 continue
             desc, flav = self._market_words(sid)
             self._add({"uid": f"counter:{sid}", "id": sid, "name": s.get("name", sid), "kind": "Item",
-                       "deck": "Traveller counters", "deck_group": "Herald counters", "type": "Counter",
+                       "deck": "Traveler counters", "deck_group": "Herald counters", "type": "Counter",
                        "effect": desc or s.get("desc", ""), "flavor": flav or s.get("flavor", ""),
                        "how": "Shop window.", "paint": "item", "status": status,
                        "source": "grindline_travellers_text.json · shop_items"})

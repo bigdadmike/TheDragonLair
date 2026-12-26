@@ -21,6 +21,15 @@ import os
 import random
 import sys
 
+import grindline_rulings0717 as RL  # 0.7.17 rules fixes; RL.on() is None under older rules
+import grindline_skills080 as SK
+
+
+def _winter83(h):
+    """0.8.3: a promise takes an hour less in winter, with Seasons & Festivals ticked."""
+    import grindline_seasons083 as SE
+    return SE.on().promise_hours(h) if SE.on() is not None else h
+
 
 def _gp():
     return sys.modules.get("grindline_play")
@@ -40,11 +49,11 @@ def load(path=None):
         return json.load(f)
 
 
+ACT_WEEKS = {1: (1, 6), 2: (7, 12), 3: (13, 18), 4: (19, 24)}      # grindline_modes.apply_mode swaps in the season's acts
+
+
 def act_of(week):
-    return 1 if week <= 6 else 2 if week <= 12 else 3 if week <= 18 else 4
-
-
-ACT_WEEKS = {1: (1, 6), 2: (7, 12), 3: (13, 18), 4: (19, 24)}
+    return max(a for a in (1, 2, 3, 4) if a == 1 or week >= ACT_WEEKS[a][0])
 
 
 class Heart:
@@ -99,35 +108,12 @@ class Heart:
     def intake(self, me):
         self.me = me
         offers = self.rng.sample(self.d["ambitions"], 2)
+        g80 = _gp()
+        chosen = ((g80.PLAY.get("person") or {}).get("dream") or "") if g80 is not None else ""       # 0.8.0: picked on the welcome's eighth page
         if self.auto:
             self.amb = offers[0]
         else:
-            self.say("")
-            self.say(" Before the first shift: two dreams are dealt to you, face down. Keep one. Nobody else will know.")
-            for i, a in enumerate(offers, 1):
-                self.say(f"   {i}. {a['name']}: {a['pitch']}")
-            _set_menu({
-                "id": "heart_intake_dream",
-                "title": "Choose Your Ambition",
-                "subtitle": "Two dreams are dealt face down. Keep one.",
-                "input_mode": "buttons",
-                "options": [
-                    {
-                        "key": str(i),
-                        "label": a["name"],
-                        "cost": "",
-                        "effect": a["pitch"],
-                        "button_label": f"{a['name']} · {a['pitch']}",
-                        "disabled": False,
-                        "disabled_reason": None,
-                        "ambition_id": a["id"],
-                    } for i, a in enumerate(offers, 1)
-                ],
-            })
-            try:
-                c = self.ask(" Keep which dream (1 or 2)? ").strip()
-            finally:
-                _set_menu(None)
+            c = str([a["id"] for a in offers].index(chosen) + 1) if chosen in [a["id"] for a in offers] else self._ask_dream(offers)
             self.amb = offers[1] if c == "2" else offers[0]
             self.say(f" You keep {self.amb['name']}. Three steps: " + ", then ".join(m["name"] for m in self.amb["milestones"]) + ".")
             self.say("")
@@ -137,11 +123,12 @@ class Heart:
             _set_menu({
                 "id": "heart_rename_confirm",
                 "title": "Your People",
-                "subtitle": "Keep default cast names or rename them.",
+                "subtitle": "Five people who are part of your life whether you have time or not. Keep their names or rename them.",
+                "body_lines": [f"{self.names[cid]}, your {ROLE[cid]}. {c['wants']}" for cid, c in self.cast.items()],
                 "input_mode": "buttons",
                 "options": [
-                    {"key": "", "label": "Keep Names", "cost": "", "effect": "Use default names", "button_label": "Keep Names", "disabled": False, "disabled_reason": None},
-                    {"key": "y", "label": "Rename Cast", "cost": "", "effect": "Enter custom names", "button_label": "Rename Cast", "disabled": False, "disabled_reason": None},
+                    {"key": "", "label": "Keep Names", "cost": "", "effect": "Use default names", "button_label": "Keep These Names", "disabled": False, "disabled_reason": None},
+                    {"key": "y", "label": "Rename Cast", "cost": "", "effect": "Enter custom names", "button_label": "Rename", "disabled": False, "disabled_reason": None},
                 ],
             })
             try:
@@ -167,6 +154,35 @@ class Heart:
                         self.names[cid] = n[:24]
         self._plan()
 
+    def _ask_dream(self, offers):
+        self.say("")
+        self.say(" Before the first shift: two dreams are dealt to you. Keep one. Nobody else will know.")
+        for i, a in enumerate(offers, 1):
+            self.say(f"   {i}. {a['name']}: {a['pitch']}")
+        _set_menu({
+            "id": "heart_intake_dream",
+            "title": "Choose Your Ambition",
+            "subtitle": "Two dreams are on the table. Keep one.",
+            "input_mode": "buttons",
+            "options": [
+                {
+                    "key": str(i),
+                    "label": a["name"],
+                    "cost": "",
+                    "effect": a["pitch"],
+                    "button_label": f"{a['name']} · {a['pitch']}",
+                    "disabled": False,
+                    "disabled_reason": None,
+                    "ambition_id": a["id"],
+                } for i, a in enumerate(offers, 1)
+            ],
+        })
+        try:
+            c = self.ask(" Keep which dream (1 or 2)? ").strip()
+        finally:
+            _set_menu(None)
+        return c
+
     def _plan(self):
         due_shift = 1 if self.diff == "story" else 0
         for cid, c in self.cast.items():
@@ -179,7 +195,7 @@ class Heart:
                     asks.append(extra)
             for a in asks:
                 if a.get("repeats"):
-                    for w in range(3, 25, 3):
+                    for w in range(3, ACT_WEEKS[4][1] + 1, 3):
                         self.schedule.setdefault(w, []).append((cid, dict(a, id=f"{a['id']}_{w}", _base=a["id"])))
                     continue
                 act = a.get("act") or 1
@@ -228,6 +244,9 @@ class Heart:
         if isinstance(eff.get("closeness"), int):              # a promise's closeness is the asker's
             eff = dict(eff, closeness={who: eff["closeness"]} if who else {})
         half = (self.diff == "story")
+        rl = RL.on()
+        if rl is not None and rl.pays_when_full():          # points that do not fit on a full meter are paid out
+            rl.spill(me, {k: eff.get(k, 0) for k in ("joy", "clout", "cred")})
         if eff.get("joy"):
             me.bonus_joy = max(-10, min(25, me.bonus_joy + eff["joy"]))
         if eff.get("cash"):
@@ -292,7 +311,8 @@ class Heart:
                     })
         if eff.get("job_lost"):
             me.tier = max(1, me.tier - 1)
-            me.standing = max(0, me.standing - 6)
+            if SK.of(me) is None or not SK.of(me).clout_safe(me, 6):
+                me.standing = max(0, me.standing - 6)
             if not self.auto:
                 self.say(f"   You're out of that job. Back to {me.path['titles'][me.tier - 1]}, and a little less standing at work.")
             self.life.append((self.week, f"You lost the job and started again as {me.path['titles'][me.tier - 1]}."))
@@ -308,23 +328,34 @@ class Heart:
                 self._break(pc)
         if eff.get("keep_promise"):
             for pc in [x for x in self.live if x["_base"] == eff["keep_promise"]]:
-                self.hours_fx.append((self.week, -pc["hours"]))     # going costs the promise's hours this week
+                self.hours_fx.append((self.week, -_winter83(pc["hours"])))     # going costs the promise's hours this week
                 self._keep(pc, played=False)
+
+    def _cheap_rival_deed(self):
+        """The cheapest lot of a rival that you can pay for at half price: (id, owner, price), or None."""
+        c = self.ctx
+        for did, owner in sorted(c.get("deed_owners", {}).items(), key=lambda kv: c["deeds_by_id"][kv[0]]["cost"]):
+            cost = c["deeds_by_id"][did]["cost"] / 2.0
+            if owner is not self.me and self.me.cash >= cost:
+                return did, owner, cost
+        return None
 
     def _buy_rival_deed(self):
         c = self.ctx
         owners = c.get("deed_owners", {})
-        for did, owner in sorted(owners.items(), key=lambda kv: c["deeds_by_id"][kv[0]]["cost"]):
-            if owner is not self.me:
-                cost = c["deeds_by_id"][did]["cost"] / 2.0
-                if self.me.cash >= cost:
-                    owner.deeds.pop(did, None)
-                    owner.cash += cost
-                    self.me.cash -= cost
-                    self.me.deeds[did] = {"mortgaged": False}
-                    owners[did] = self.me
-                    self.say(f" You buy {owner.name.split()[0]}'s {c['deeds_by_id'][did].get('name', 'deed')} for ${cost:,.0f}.")
-                    return
+        got = self._cheap_rival_deed()
+        if got:
+            did, owner, cost = got
+            owner.deeds.pop(did, None)
+            owner.cash += cost
+            self.me.cash -= cost
+            self.me.deeds[did] = {"mortgaged": False}
+            owners[did] = self.me
+            line = f"You buy {owner.name.split()[0]}'s {c['deeds_by_id'][did].get('name', 'deed')} for ${cost:,.0f}."
+            self.say(" " + line)
+            if RL.on() is not None and RL.on().is_on("deed_named"):       # 0.8.0 step 3, hand play: nothing said what was bought
+                self._tell_r2("The deed is yours", [line + " Its rent comes to you from now on."])
+            return
         self.say(" There's nothing of theirs you can afford this week. The moment passes.")
 
     # ------------------------------------------------------------------ the week
@@ -335,6 +366,7 @@ class Heart:
         act = act_of(week)
         if week == ACT_WEEKS[act][0] and act > 1:
             self._act_laters(act)
+            self._word_kept(act - 1)
         self._life_beats(week)
         story_shift = 1 if self.diff == "story" else 0
         for cid, a in self.schedule.get(week, []):
@@ -387,9 +419,13 @@ class Heart:
                 lines.append(L("partner_dinner_out", f"{self.nm('partner')} has been eating dinner at a friend's most nights.", "partner"))
         if week == 12 and c["kid"] <= 0:
             lines.append(L("kid_grows", f"{self.nm('kid')} grew an inch this act.", "kid"))
-        if week == 14:
-            r = self.cosign_roll if self.cosign_roll is not None else self.rng.randint(1, 6)
-            if r >= 4:
+        if week == ACT_WEEKS[3][0] + 1 and "took_credit" in self.flags and RL.on() is not None:
+            self._reply_all()
+        if week == ACT_WEEKS[3][0] + 1:         # the week after a co-signed loan comes due (14 in the 24-week season)
+            r = self.cosign_roll if self.cosign_roll is not None else RL.roll(
+                self.me, self.rng, 6, f"{self.nm('friend')}'s startup", "Roll your d6 for luck. 4 or more and the startup gets its first client.")
+            up = (r >= 3) if self.cosign_roll is not None else (r >= 4)   # Gandor 12-20 1c: a loan that didn't default means the startup made it
+            if up:
                 lines.append(L("friend_startup_up", f"{self.nm('friend')}'s startup landed its first real client.", "friend")
                              + (" He called you first." if c["friend"] >= 1 else ""))
                 self.flag("startup_took_off")
@@ -409,7 +445,7 @@ class Heart:
             if week == wk and self.vl(sec, key):
                 self.ticker.append(self.vl(sec, key))
         if week == 15 and self.ctx.get("players"):
-            rv = [q for q in self.ctx["players"] if not getattr(q, "human", False)]
+            rv = [q for q in self.ctx["players"] if not (getattr(q, "human", False) or getattr(q, "person", False))]
             if rv and max(rv, key=lambda q: q.count_burnout_hangry()).name == "Sloane Mercer" and self.vl("rival_heart", "sloane_burnout"):
                 self.ticker.append(self.vl("rival_heart", "sloane_burnout"))
         if week == 20 and self.ctx.get("players"):
@@ -420,23 +456,57 @@ class Heart:
             self.ticker.append(l)
             self.life.append((week, l))
 
+    def _tell_r2(self, title, lines):
+        """0.7.16 r2 follow-up: money that moves at an act's start got only a ticker line, so -$1,500 was easy to miss."""
+        try:
+            g = _gp()
+            if g is not None:
+                g.tell(self.me, title, lines, menu_id="notice_r2")
+        except Exception:
+            pass
+
+    def _reply_all(self):
+        """0.7.17, Gandor 12-22: "Take the credit" is remembered. Second week of Act 3: a d20 plus a tenth of your Clout, 14 to get
+        away with it. Words: Shakespeare, grindline_rulings-0142_words_SHK_v1.json."""
+        w = RL.on().doc.get("reply_all")
+        gp = _gp()
+        if not w or gp is None:
+            return
+        ck = int(self.meters()["clout"]) // 10
+        pr = SK.of(self.me).dispute(self.me) if SK.of(self.me) is not None else 0             # People Reading
+        add, need = ck + pr, int(w["need"])
+        gp.tell(self.me, "Reply All", [w["line"], w["ask"].format(add=add, need=need) + (f" {pr} of that is People Reading." if pr else "")], menu_id="notice_r2", button="Read the Replies")
+        roll = gp.own_roll(self.me, self.rng, 20, "Reply All", w["ask"].format(add=add, need=need),
+                           helps={"parts": ([(f"Clout {int(self.meters()['clout'])}", ck)] if ck else []) + ([("People Reading", pr)] if pr else []), "target": need, "die": 20,
+                                  "passes": max(0, min(20, 21 + add - need)), "note": w["note"]})
+        r = w["blows_over"] if roll + add >= need else w["sticks"]
+        self.apply(r["effects"], r["title"])
+        self.ticker.append(r["ticker"])
+        self._tell_r2(r["title"], [r["line"].format(roll=roll, add=add), r["amounts"]])
+
     def _act_laters(self, act):
         if act == 2 and "returned_wallet" in self.flags:
             self.interview += 3
             self.ticker.append("The wallet's owner runs the Trades Hall. He remembers you. (+3 on your next interview.)")
         if act == 3 and "cosigned" in self.flags:
             self.flag("cosign_settled")  # GEM-09: the loan has come due; only now does it become a memory
-            r = self.rng.randint(1, 6)
+            r = RL.roll(self.me, self.rng, 6, f"{self.nm('friend')}'s loan is due",
+                        "You signed for it. Roll your d6: 1 or 2 and you pay $1,500, 3 and it is even, 4 or more and you get $800.")
             self.cosign_roll = r         # GEM-19: link Week 13 co-sign outcome with Week 14 startup fate
             if r <= 2:
                 self.me.cash -= 1500
                 self.ticker.append(f"{self.nm('friend')}'s loan came due and the startup couldn't pay. Your name was on it: -$1,500.")
+                self._tell_r2(f"{self.nm('friend')}'s loan came due", ["The startup could not pay it back, and you signed for it. You pay $1,500."])
             elif r >= 4:
                 self.me.cash += 800
                 self.ticker.append(f"{self.nm('friend')} paid you $800. \"Interest, you idiot.\"")
+                self._tell_r2(f"{self.nm('friend')} paid you $800", ["The loan you signed for is paid back. \"Interest, you idiot.\""])
+            else:
+                self._tell_r2(f"{self.nm('friend')}'s loan is paid", ["The startup paid the bank back on time. You owe nothing."])
         if act == 4 and "helped_rival" in self.flags:
             self.me.cash += 1000
             self.ticker.append("The rival you lent money to paid you back $1,000, with a note.")
+            self._tell_r2("Paid back", ["The rival you helped pays you back $1,000, with a note."])
 
     def _dilemma(self, dl):
         if dl["id"] in self.done_dl:
@@ -444,6 +514,11 @@ class Heart:
         opts = list(dl["options"])
         if dl["id"] == "dl_rival_drowning" and not any(o is not self.me for o in self.ctx.get("deed_owners", {}).values()):
             opts = [o for o in opts if not o["effects"].get("deed_half_price")]
+        _deed = None
+        if dl["id"] == "dl_rival_drowning" and not self.auto and RL.on() is not None and RL.on().is_on("deed_named"):
+            _deed = self._cheap_rival_deed()                 # hand play: "Buy the deed, half price" named no deed and no price
+            if _deed is None:
+                opts = [o for o in opts if not o["effects"].get("deed_half_price")]
         self.done_dl.add(dl["id"])
         if self.auto:
             def score(o):
@@ -467,7 +542,18 @@ class Heart:
             for i, o in enumerate(opts, 1):
                 lbl = self._names_in(o["label"])
                 eff_s = gp._dilemma_effect_summary(o.get("effects")) if gp and hasattr(gp, "_dilemma_effect_summary") else ""
-                blbl = wt_opts.get(o["label"]) or (f"{lbl} · {eff_s}" if eff_s else lbl)
+                for _cid in (o.get("effects") or {}).get("closeness") or {}:      # hand play: "Kid -1, Partner -1" for Robin and Sam
+                    eff_s = eff_s.replace(f"{_cid.title()} ", f"{self.nm(_cid)} ")
+                eff_s = eff_s.replace("h/wk", " hours a week")
+                _lt80 = SK.of(self.me).later(self.me, o, dl["id"]) if SK.of(self.me) is not None else ""      # People Reading
+                if _lt80:
+                    eff_s = f"{eff_s}. {_lt80}" if eff_s else _lt80
+                blbl = self._names_in(wt_opts.get(o["label"]) or "") or (f"{lbl} · {eff_s}" if eff_s else lbl)
+                if _deed and (o.get("effects") or {}).get("deed_half_price"):
+                    _dd = self.ctx["deeds_by_id"][_deed[0]].get("name", "lot")
+                    eff_s = f"${_deed[2]:,.0f}, half price, {int(o['effects'].get('joy', 0)):+d} Joy"
+                    lbl = f"Buy {_deed[1].name.split()[0]}'s {_dd}"
+                    blbl = f"{lbl} · {eff_s}"
                 menu_opts.append({
                     "key": str(i),
                     "label": lbl,
@@ -497,7 +583,11 @@ class Heart:
         eff = dict(pick["effects"])
         if dl["id"] == "dl_found_wallet" and pick["label"] == "Return it":
             self.flag("returned_wallet")
+        _tier16 = int(getattr(self.me, "tier", 0) or 0)
         self.apply(eff, why=dl["id"])
+        if not self.auto and int(getattr(self.me, "tier", 0) or 0) > _tier16:
+            if _gp() is not None and hasattr(_gp(), "tell_promotion"):
+                _gp().tell_promotion(self.me, _tier16)
         gp = _gp()
         if gp and hasattr(gp, "record_event") and self.me is not None:
             gp.record_event(self.me, {
@@ -608,10 +698,11 @@ class Heart:
                 continue
             if self.auto and self.temper == "grinder" and (pc["due"] > week or pc.setdefault("_coin", self.rng.random()) < 0.5):
                 continue                       # a grinder bot only keeps half its last-minute promises
-            if rem >= pc["hours"]:
+            _h83 = _winter83(pc["hours"])
+            if rem >= _h83:
                 urgency = 3.0 if pc["due"] <= week else 1.2
                 urgency *= {"grinder": 0.15, "balanced": 0.6, "heart": 1.0}.get(self.temper, 1.0)
-                candidates.append((urgency + 0.15 * max(0, 3 - self.close[pc["who"]]), -1, "promise", pc, pc["hours"], 0))
+                candidates.append((urgency + 0.15 * max(0, 3 - self.close[pc["who"]]), -1, "promise", pc, _h83, 0))
         ms = self._ms()
         if ms and self.parts_week != week:
             n = self._parts(ms)
@@ -636,6 +727,8 @@ class Heart:
                 self._advance()
             elif not self.auto:
                 self.say(f" You put in the hours: {payload['ms']['name']}, part {self.parts} of {payload['of']}.")
+                self._show16(f"Your dream: {self.amb['name']}",
+                             [f"You put in the hours for {payload['ms']['name']}. That is part {self.parts} of {payload['of']}."])
 
     def after_play(self, me, act, payload, week):
         self.week_acts.add(act)
@@ -653,8 +746,12 @@ class Heart:
         if not self.auto:
             self.say(f" DREAM  {line}")
             ml = (self.V.get("ambition_milestone") or {}).get(self.amb["id"]) or []
+            _ln16 = ""
             if len(ml) >= self.milestone and self.milestone < 3:
-                self.say(f"   {self._names_in(ml[self.milestone - 1])}")
+                _ln16 = self._names_in(ml[self.milestone - 1])
+                self.say(f"   {_ln16}")
+            if self.milestone < 3:
+                self._show16(f"Your dream: {self.amb['name']}", [f"{ms['name']} is done. Step {self.milestone} of 3.", _ln16])
         if ms.get("cash", 0) > 0:
             self.me.cash += ms["cash"]
         if self.amb["id"] == "amb_coach" and self.milestone == 2 and not free:
@@ -697,9 +794,12 @@ class Heart:
                 done = (self._names_in(ml[2]) if len(ml) >= 3 else None) or (self.amb.get("ending_line") or {}).get("3")
                 if done:
                     self.say(f"   {done}")
+                self._show16(f"Your dream came true: {self.amb['name']}", [f"{ms['name']} is done. Step 3 of 3.", done or ""])
             rw = dict(self.amb["milestones"][2].get("reward") or {})
             if rw.get("cash_d6"):
-                rw["cash"] = rw["cash_d6"][self.rng.randint(1, 6) - 1]
+                rw["cash"] = rw["cash_d6"][RL.roll(self.me, self.rng, 6, "A publisher reads your novel",
+                                                   "Roll your d6. The higher, the bigger the check: "
+                                                   + ", ".join(f"{i} = ${v:,}" for i, v in enumerate(rw["cash_d6"], 1)) + ".") - 1]
                 if rw["cash"]:
                     self.ticker.append(f"A publisher wrote back about the novel: ${rw['cash']:,}.")
             self.apply(rw)
@@ -709,24 +809,81 @@ class Heart:
         if pc in self.live:
             self.live.remove(pc)
         self.kept.append(pc)
+        pc["_week80"] = self.week
         t = self.tune076
-        if t and pc.get("id") == "pr_parent_call" and self.close.get("parent", 0) >= t["parent_cap"]:
+        if t and pc.get("_base") == "pr_parent_call" and self.close.get("parent", 0) >= t["parent_cap"]:
             pc["keep"] = dict(pc.get("keep") or {}, closeness=0, joy=t["parent_joy"])   # GRL-10 lever 3
         if pc.get("coach"):
             self.coach_left = max(0, self.coach_left - 1)
             if self.coach_left == 0 and self.milestone == 1:
                 self._advance()
+        rl = RL.on()
+        if rl is not None:
+            rl.take_over()                       # this window speaks of this promise only
         self.apply(pc.get("keep"), who=pc["who"])
+        _sk80, _help80, _more80 = SK.of(self.me), [], {}
+        if _sk80 is not None:
+            _n80 = len(_sk80.of(self.me)["helped"])
+            _sk80.nothing, _sk80.partly = [], []
+            _j80, _c80 = _sk80.promise_kept(self.me)          # Neighborly, Promise Keeper
+            _help80, _more80 = _sk80.of(self.me)["helped"][_n80:], {"joy": _j80, "clout": _c80}
         if not self.auto and played:
             self.say(f" KEPT  {pc['name']} with {self.nm(pc['who'])}.")
-            line = self.vl("promise_kept", pc["who"], name=self.nm(pc["who"]))
+            line = self._kept_line(pc, self.vl("promise_kept", pc["who"], name=self.nm(pc["who"])))
             if line:
                 self.say(f"      {line}")
+            self._show16(f"Promise kept: {pc['name']}", [line or f"{self.nm(pc['who'])} will remember it."] + self._gain80(pc.get("keep"), _more80, _help80, _sk80))
+
+    def _kept_line(self, pc, line):
+        """0.8.0 (Shakespeare: "Robin waved 'mid-song' at a volcano"): the line that belongs to this promise, or the plain one."""
+        r17 = getattr(sys.modules.get("grindline_play"), "R17", None)
+        paper = r17.get("paper") if r17 is not None else None
+        if paper is None or pc.get("coach"):
+            return line
+        w, who = paper.w["a_kept_promise"], pc["who"]
+        pool = (self.V.get("promise_kept") or {}).get(who) or []
+        mine = [pool[i] for i in w["own"].get(pc.get("_base"), []) if i < len(pool)]
+        if not mine:
+            return self._names_in(w["plain"].get(who) or line)
+        k = self.__dict__.setdefault("_kept_n", {})
+        k[pc["_base"]] = k.get(pc["_base"], -1) + 1            # the same promise twice: the next line
+        return self._names_in(mine[k[pc["_base"]] % len(mine)])
+
+    def _gain80(self, keep, more, helped, sk=None):
+        """0.8.0 (Oracle): everything you really got, who helped, and what did not fit. It said +2 Clout when it was +6."""
+        rl, eff = RL.on(), dict(keep or {})
+        each, words = rl.take_over() if rl is not None else ({}, "")
+        if rl is None or not rl.new080:
+            return [self._gain16(keep)]
+        names, own = (("joy", "Joy"), ("clout", "Clout"), ("cred", "Credentials")), dict(eff)
+        for k, n in (more or {}).items():
+            eff[k] = (eff.get(k) or 0) + n
+        for k, n in each.items():
+            eff[k] = max(0, (eff.get(k) or 0) - n)
+        idle = sk.nothing_line(bool(words)) if sk is not None else ""
+        if not helped:
+            return [self._gain16(eff), words, idle]
+        say = lambda e: " and ".join(f"+{int(e[k])} {w}" for k, w in names if (e.get(k) or 0) > 0)
+        return [self._gain16(own), f"{' and '.join(n for n, _ in helped)} added {say(more)}.", f"In all: {say(eff)}." if say(eff) else "", words, idle]     # Shakespeare's lines
+
+    def _gain16(self, eff):
+        out = [f"{int(v):+d} {w}" for k, w in (("joy", "Joy"), ("clout", "Clout"), ("cred", "Credentials"), ("legacy", "Legacy"))
+               for v in [(eff or {}).get(k, 0) or 0] if v]
+        b = int((eff or {}).get("burnout", 0) or 0) + max(0, -int((eff or {}).get("shred", 0) or 0))           # 0.7.17: the late night's Burnout came with no word
+        return " ".join(x for x in (("You gain " + ", ".join(out) + ".") if out else "", f"It also puts {b} Burnout card{'' if b == 1 else 's'} in your deck." if b else "") if x)
+
+    def _show16(self, title, lines):
+        """0.7.16 r2 (Dexter; hand play): a kept promise and a dream step used to answer only in the console, so the
+        hours went and the window said nothing. notice_r2 is never stored in a save."""
+        g = _gp()
+        if g is not None and hasattr(g, "tell") and not self.auto:
+            g.tell(self.me, title, [x for x in lines if x], menu_id="notice_r2")
 
     def _break(self, pc):
         if pc in self.live:
             self.live.remove(pc)
         self.broken.append(pc)
+        pc["_week80"] = self.week
         if pc.get("coach"):
             self.coach_broken = True
             self.coach_left = max(0, self.coach_left - 1)
@@ -737,10 +894,32 @@ class Heart:
         self.visited.add(me.pos)
         for pc in [x for x in self.live if x["due"] <= week]:
             self._break(pc)
+        if week == ACT_WEEKS[4][1]:
+            self._word_kept(4)
+
+    word_act, word_plus = 0, 0          # the act whose promises you all kept, and what that is worth at interviews in the next one
+
+    def _word_kept(self, act):
+        """0.8.0 step 3 (Gandor, Shakespeare's words): who kept every promise that came due in an act, two at least, gets +2 on
+        every interview in the next act. It does not stack."""
+        rl = RL.on()
+        self.word_act = self.word_plus = 0
+        if rl is None or not rl.is_on("kept_word"):
+            return
+        lo, hi = ACT_WEEKS[act]
+        mine = lambda pile: [x for x in pile if lo <= x.get("_week80", 0) <= hi and not x.get("coach")]
+        n = len(mine(self.kept))
+        if n < int(rl.m["kept_word"]["least"]) or mine(self.broken):
+            return
+        plus = int(rl.m["kept_word"]["bonus"])
+        if act < 4:
+            self.word_act, self.word_plus = act, plus
+        self._show16("You Kept Your Word", [f"{n} promises came due this act, and you kept them all. " +
+                                            (f"People talk. +{plus} on every interview in Act {act + 1}." if act < 4 else "Nobody will forget it.")])
 
     def interview_bonus(self):
         b, self.interview = self.interview, 0
-        return b
+        return b + self.word_plus
 
     # ------------------------------------------------------------------ display
     def hud(self):
@@ -755,19 +934,23 @@ class Heart:
 
     def label(self, act, payload, week):
         if act == "promise":
-            due = "due THIS WEEK" if payload["due"] <= week else f"due week {payload['due']}"
+            due = "Do it this week" if payload["due"] <= week else f"Do it by week {payload['due']}"
             keep = payload.get("keep", {})
-            bits = []
-            if keep.get("joy"):
-                bits.append(f"Joy +{keep['joy']}")
             short = self.nm(payload['who']).split(' (')[0]
-            bits.append(f"{short} closer" if self.close.get(payload['who'], 0) < 5 else f"{short} already as close as can be")
-            return f"PROMISE to {self.nm(payload['who'])}: {payload['name']}, {payload['hours']}h, {due} ({', '.join(bits)})"
+            h = int(payload['hours'])
+            out = f"A promise to {self.nm(payload['who'])}: {payload['name']}. {due}; it takes {h} hour{'' if h == 1 else 's'}."
+            gain = ([f"+{keep['joy']} Joy"] if keep.get("joy") else []) + \
+                   ([f"{short} feels closer to you"] if self.close.get(payload['who'], 0) < 5 else [])
+            tired = max(0, -int(keep.get("shred") or 0)) + int(keep.get("burnout") or 0)         # 0.8.0 step 3 (Oracle): said before you say yes
+            cost = f" It also puts {tired} Burnout card{'' if tired == 1 else 's'} in your deck." if tired else ""
+            return out + (f" Keep it: {' and '.join(gain)}." if gain else f" {short} is already as close as can be.") + cost
         if act == "milestone":
-            ms = payload["ms"]
-            part = f" part {payload['part']} of {payload['of']}," if payload["of"] > 1 else ""
-            cost = f", ${payload['cash']:,}" if payload["cash"] else ""
-            return f"DREAM  {self.amb['name']}: {ms['name']},{part} {payload['hours']}h{cost}"
+            ms = payload["ms"]                    # r2: whole sentences (was "DREAM  See the Northern Lights: Go, 24h, $600")
+            part = f" (part {payload['part']} of {payload['of']})" if payload["of"] > 1 else ""
+            h = int(payload['hours'])
+            cost = f" and costs ${payload['cash']:,}" if payload["cash"] else ""
+            return (f"Your dream: {self.amb['name']}. The next step is \"{ms['name']}\"{part}. "
+                    f"It takes {h} hour{'' if h == 1 else 's'}{cost}.")
         return act
 
     def blocked_note(self):
@@ -792,7 +975,11 @@ class Heart:
         f = set(self.flags)
         t = self.tune076
         full_min = t["full_table_min"] if t else 15
-        if "followed_sam" in f or ("walked_out" in f and not (t and t["lwh_sam_only"])):
+        won = False                               # 0.7.17: a winner gets their own ending, also after "Go with Sam"
+        if RL.on() is not None:
+            w = (getattr(_gp(), "PLAY", {}) or {}).get("win")
+            won = bool(w and w[0] in ("You", getattr(self.me, "name", "You")))
+        if ("followed_sam" in f or ("walked_out" in f and not (t and t["lwh_sam_only"]))) and not won:
             shape = "The Long Way Home"
         elif ms == 2 and "stayed_one_more" in f:
             shape = "Almost"
@@ -839,6 +1026,16 @@ class Heart:
             say("")
             for m in mem:
                 say(" - " + self._names_in(m))
+        try:                                                 # 0.7.18: how the story came out, and the weeks after the win
+            import grindline_play as _gpl
+            r = getattr(_gpl, "R17", None)
+            for ln in (r.get("story").last_page() if r is not None and r.get("story") is not None else []):
+                say(" " + ln)
+            two = r.get("finish").last_page(ms >= 3) if r is not None and r.get("finish") is not None else None
+            if two:
+                say(""); say(f" {two['headline']}. {two['under']}")
+        except Exception:
+            pass
         say("-" * 66)
         return shape
 

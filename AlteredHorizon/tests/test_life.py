@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(HERE, 'view'))
 sys.path.insert(0, os.path.join(HERE, 'tools'))
 from altered import career, fight, game  # noqa: E402
 
-ANSWERS = ['go', 'thick', 'game', 'Vex', 'street', 'keep', 'runner']
+ANSWERS = ['go', 'thick', 'game', 'Vex', 'street', 'keep', 'runner', 'doors', 'small-talk']
 
 
 def person(seed=7, upto=len(ANSWERS)):
@@ -29,9 +29,9 @@ class TheRoad(unittest.TestCase):
     def test_every_step_is_on_the_bar_and_one_is_on(self):
         for n in range(len(ANSWERS) + 1):
             bar = career.step_bar(person(upto=n))
-            self.assertEqual(len(bar), 9)
-            at = n if n < len(ANSWERS) else 8                 # the last answer ends the questions; the text game has no look step
-            self.assertEqual([s for _, s in bar], ['done'] * at + ['on'] + ['todo'] * (8 - at))
+            self.assertEqual(len(bar), 10)
+            at = min(n, 7) if n < len(ANSWERS) else 9         # two skills on one page; the last answer ends the questions; the text game has no look step
+            self.assertEqual([s for _, s in bar], ['done'] * at + ['on'] + ['todo'] * (9 - at))
         c = person()
         c['Step'] = 'look'                                    # the view's own step, after the last question
         self.assertEqual([n for n, s in career.step_bar(c) if s == 'on'], ['The look'])
@@ -48,7 +48,7 @@ class TheSheet(unittest.TestCase):
         before = ' '.join(career.sheet_so_far(person(upto=5)))          # raised, but the numbers not yet kept
         self.assertIn('Raised on the street: +2 Reflex, +1 Nerve.', before)
         self.assertNotIn('Grit', before)
-        self.assertIn('Still to choose: numbers, work, the look.', before)
+        self.assertIn('Still to choose: numbers, work, skills, the look.', before)
         full = career.sheet_so_far(person())
         c = person()
         for a in career.ABILITIES:
@@ -173,7 +173,7 @@ class ALife(unittest.TestCase):
 
     def test_an_enforcer_not_a_enforcer(self):
         c = career.new(3)
-        for v in ANSWERS[:-1] + ['enforcer']:
+        for v in ANSWERS[:-3] + ['enforcer', 'doors', 'small-talk']:
             career.answer(c, v)
         st = game.new(c)
         self.assertIn('working as an enforcer.', st['Life'][0])
@@ -210,7 +210,7 @@ class TheWindow(unittest.TestCase):
             self.key(K.K_RETURN); v.draw()
         for ch in 'Vex':
             self.key(K.K_v, ch)
-        for _ in range(4):
+        for _ in range(6):
             self.key(K.K_RETURN); v.draw()
         self.assertEqual(v.c['Step'], 'look')
         v.draw()

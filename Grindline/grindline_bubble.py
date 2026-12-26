@@ -31,6 +31,9 @@ BUTTON_SLOTS = {
     "v3_btn_cream": "normal", "v3_btn_secondary_cream": "normal", "v3_btn_primary": "primary",
     "panel_small": "normal",
 }
+# 0.7.13: Prism's carved-wood pills (art/ui_chrome_v4) win when they are on this PC, then art/ui_077, then the drawn pill
+CHROME_V4 = {"normal": "btn_secondary_cream.png", "primary": "btn_primary_green.png", "end": "btn_accent_coral.png",
+             "accent": "btn_accent_lilac.png", "disabled": "btn_disabled_grey.png"}
 WIDE_KIND = {"normal": "normal", "primary": "primary", "disabled": "disabled"}
 
 
@@ -81,7 +84,7 @@ def _sprite_bubble(path, aspect, h=128):
     (one height wide each) and stretch only the straight middle, so short buttons don't get squashed ends."""
     from PIL import Image
     src = Image.open(path).convert("RGBA")
-    bbox = src.getbbox() or (0, 0, src.width, src.height)
+    bbox = src.split()[3].point(lambda v: 255 if v > 128 else 0).getbbox() or (0, 0, src.width, src.height)   # stray faint pixels off-centre the pill
     src = src.crop(bbox)
     sh = src.height
     src = src.resize((max(2, int(src.width * h / sh)), h), Image.LANCZOS)
@@ -99,7 +102,9 @@ def bubble_tex(kind, aspect):
     kind = kind if kind in KINDS else "normal"
     key = (kind, round(max(1.0, min(14.0, aspect)) * 2) / 2.0)
     if key not in _ST["cache"]:
-        art = os.path.join(HERE, "art", "ui_077", f"bubble_{kind}.png")
+        art = os.path.join(HERE, "art", "ui_chrome_v4", CHROME_V4[kind])
+        if not os.path.isfile(art):
+            art = os.path.join(HERE, "art", "ui_077", f"bubble_{kind}.png")
         try:
             if os.path.isfile(art):                 # Prism's sprite (GEM-206), stretched by its middle only
                 pil = _sprite_bubble(art, key[1])
@@ -148,6 +153,8 @@ def style(btn, kind=None):
         sx, sy = float(btn.scale_x), float(btn.scale_y)
         if sy <= 0 or sx > 1.6 or sy > 0.2:
             return False                            # click shades and big panels keep their look
+        if kind == "normal" and sy > 0.062 and sx / sy < 5.5:
+            return False                            # the roster rows are little panels with three lines of text
         bt = bubble_tex(kind, sx / sy)
         if bt is None:
             return False

@@ -1,0 +1,521 @@
+{
+ "_about": "One line of story for each beat of a job (0.1.18). Duet's stand-ins: Shakespeare's to write. 'in' and 'out' go by the way that was picked, 'take' by the thing the job is about, and by the kind of work when it goes wrong. Second person, no names, true of every job. 'fight' goes by the way and by who is there: 'crew' for more than one of them, 'alone' for a rival runner or the last of them, 'miss' when it costs you.",
+ "in": {
+  "slip": {
+   "clean": [
+    "You go in behind a man with groceries, one step inside his shadow.",
+    "The camera turns. You count four, and you are past it before it turns back.",
+    "Up the fire stair, and through the window somebody leaves open for the cat.",
+    "You wait for the tram to pass, and you are in before the noise is.",
+    "The back gate squeaks. You lift it a finger's width, and it doesn't.",
+    "Between one guard yawning and the other one catching it, you are through."
+   ],
+   "loud": [
+    "A bottle goes off the sill and takes its time landing. Lights come on.",
+    "The cat knows you. The dog does not, and tells the whole street.",
+    "You close the window behind you. The window says so to the whole floor.",
+    "A mop bucket, in the dark, at the top of a stair."
+   ],
+   "hurt": [
+    "The drainpipe holds, and then it does not. You land on your side.",
+    "There is wire along the top of the wall. You find it with your hand.",
+    "The gap was made for somebody with one less rib.",
+    "The ledge is wet, and it is a story lower than you hoped."
+   ]
+  },
+  "talk": {
+   "clean": [
+    "You ask the doorman about his knee. He talks for two minutes and holds the door.",
+    "You say a name you have every right to say, and it opens.",
+    "\"Still raining?\" says the woman on the desk. You talk about the rain, and you are in.",
+    "You carry two coffees. Nobody has ever stopped two coffees.",
+    "You tell the desk you are late, which is true, and they hurry you in.",
+    "\"They said you would know,\" you say. Nobody wants to be the one who doesn't."
+   ],
+   "loud": [
+    "You pick the wrong name. He repeats it, loudly, into a handset.",
+    "She was being polite. She was also pressing the button.",
+    "You are told to wait here. You know what that means about a second too late.",
+    "You have the right floor and the wrong year. They look it up out loud."
+   ],
+   "hurt": [
+    "He lets you finish the sentence. Then he puts you down the steps.",
+    "You are still smiling when the door comes back at you.",
+    "\"One moment,\" the voice says, and the moment arrives from behind.",
+    "They ask you to repeat that. They ask you against the wall."
+   ]
+  },
+  "break": {
+   "clean": [
+    "The lock still has its factory code. Nobody ever changes it.",
+    "Two wires, one breath, and the panel goes green.",
+    "The door thinks you are the cleaner. It says good evening.",
+    "You give the reader a card from a noodle bar. It thinks about it, and gives you the door.",
+    "The lock is good. The screws that hold it on are not.",
+    "You ask the panel for its service page. It is glad that somebody asked."
+   ],
+   "loud": [
+    "The panel goes green, and then it tells everybody.",
+    "The lock opens. So does the alarm it was holding shut.",
+    "It opens on the third try. It counted the first two.",
+    "Every light in the hall comes on to see who it is."
+   ],
+   "hurt": [
+    "The panel was live. For a minute your arm is somebody else's.",
+    "The shutter comes down faster than it went up, and finds your shoulder.",
+    "The spring in the lock has been waiting years for a thumb.",
+    "You cut the blue one. It was the other blue one."
+   ]
+  },
+  "force": {
+   "clean": [
+    "One shoulder, once, at the hinge. The frame was older than the lock.",
+    "You stand very close to the man on the door until he remembers an errand.",
+    "You lift the gate off its runners, step in, and put it back.",
+    "The chain is new. The post it goes round is not.",
+    "You put your back to the door and your feet to the wall, and you stand up.",
+    "You pick the bolt cutters up off the ground outside. Somebody else had the same idea and less time."
+   ],
+   "loud": [
+    "The door goes in, and the whole stairwell hears how.",
+    "The gate comes off its runners and keeps going.",
+    "The lock gives with a crack like a dropped plate. Then you drop the lock.",
+    "It takes three goes. Everybody hears two of them coming."
+   ],
+   "hurt": [
+    "The door gives. Something behind it does not.",
+    "There were two men on the door. You had counted one.",
+    "The door swings back harder than you sent it.",
+    "You win the argument with the gate. It has the last word."
+   ]
+  }
+ },
+ "out": {
+  "run": {
+   "clean": [
+    "Down three flights and out through a kitchen. Somebody hands you a dumpling.",
+    "Over the wall, along the pipe, and onto the last tram as it moves.",
+    "You run into the rain, and nobody follows anybody into that.",
+    "You take the stairs four at a time, and the street as it comes.",
+    "There is a bridge going up. You are on the right side of it when it does.",
+    "You let them see you turn left. Then you turn left twice more."
+   ],
+   "loud": [
+    "You are fast. The siren is faster, and it knows the street.",
+    "You go through a flower stall. People will remember the flowers.",
+    "You set off a dog, then a street of dogs.",
+    "You take the short way, through somebody's dinner. They stand up to tell people about it."
+   ],
+   "hurt": [
+    "The last jump is a foot too long. You make most of it.",
+    "Wet steps, and all of them at once.",
+    "The fence is chain up to your chest, and wire after that.",
+    "You look back once. The wall was in front."
+   ]
+  },
+  "bluff": {
+   "clean": [
+    "You walk out carrying a ladder. Nobody stops a ladder.",
+    "\"Evening,\" you say, and sign the book with somebody's name.",
+    "You ask the guard for directions, and you take them.",
+    "You hold the door open for the people who are looking for you. They thank you.",
+    "You walk out in the middle of an argument, on the side that is winning.",
+    "You complain about the wait. They are so sorry that they walk you to the street."
+   ],
+   "loud": [
+    "The guard laughs, nods, and describes you into his collar.",
+    "You sign the book. It is not that kind of book.",
+    "They wave you through. Then they wave at the camera, and point.",
+    "You say you are with the band. There has not been a band here for years."
+   ],
+   "hurt": [
+    "He believes every word. The one behind him does not listen.",
+    "You talk your way to the gate. The gate is not a talker.",
+    "\"After you,\" the guard says. It was not good manners.",
+    "They check your story with a colleague. The colleague is not a talker either."
+   ]
+  },
+  "hold": {
+   "clean": [
+    "You stand in the doorway until everybody who wanted it has changed their mind.",
+    "Three of them look at you. You look at the one in the middle. They go home.",
+    "You pull the shutter down with one hand and keep it there while the street empties.",
+    "You set a chair in the door and sit on it. After a while they go and bother another door.",
+    "Somebody asks who you are. \"The door,\" you say.",
+    "They try it once, to see. Then they have seen."
+   ],
+   "loud": [
+    "You hold the door. It takes a while, and it draws a crowd.",
+    "They stop, they stand back, and they make a call.",
+    "It holds, and so does the shouting, and so do the lights upstairs.",
+    "You keep them out. They tell the whole street what they are being kept out of."
+   ],
+   "hurt": [
+    "You hold it. It costs what it costs.",
+    "You hold the door. Somebody on the other side has a pipe.",
+    "You are still standing at the end of it. That is most of what can be said.",
+    "They go away one at a time. Each one leaves you something first."
+   ]
+  },
+  "vanish": {
+   "clean": [
+    "You turn your jacket inside out and wait for a tram with the rest of them.",
+    "You are a person eating noodles. They run past the noodles.",
+    "Into the market, and out of the market. Somewhere in the middle you stop being anybody.",
+    "You take an umbrella from a stand and become an umbrella.",
+    "There is a queue. You join it. They go past the queue, looking for somebody in a hurry.",
+    "You step into a doorway and think about nothing. It works better than it should."
+   ],
+   "loud": [
+    "You are gone. Your face stays, on a shop screen, nice and large.",
+    "An old man wishes you good night by name, across the whole square.",
+    "You lose the ones behind you. The ones above you have a drone.",
+    "You fade into the crowd just as the crowd goes home."
+   ],
+   "hurt": [
+    "The dark place you picked already had somebody in it.",
+    "You wait it out under the pier. The tide does not wait.",
+    "You go down the service hatch. The ladder stops before the hatch does.",
+    "You lie flat on the roof of a tram. The bridge is lower than the tram thinks."
+   ]
+  }
+ },
+ "take": {
+  "a sealed case": [
+   "The case is lighter than it should be. You do not shake it.",
+   "They check the seal twice. You had checked it three times.",
+   "It changes hands under a table, between two bowls. Neither bowl spills.",
+   "Something inside turns over once, on the stairs. You carry it more level after that."
+  ],
+  "a hot drive": [
+   "The drive is warm the whole way, like something asleep.",
+   "It goes from your hand to a glove. The glove does not say thank you.",
+   "You keep it against your chest, under the coat, like something you mean to feed.",
+   "The light on it goes from red to green at the door. You were not told about the light."
+  ],
+  "a message nobody will write down": [
+   "You say it word for word. They close their eyes to keep it.",
+   "Eleven words. You carry them with your mouth shut.",
+   "You say it to the person, not to the room. The person sits down.",
+   "You practise it on the stairs until it stops sounding like you."
+  ],
+  "a debt": [
+   "One wants all of it. One wants a month. You find them three weeks.",
+   "You get the number down to one that can be said out loud at home.",
+   "You leave the room with a number, a date and two handshakes. The date is the hard part.",
+   "They have argued about the money for a year. You ask what it was for. It goes quiet, then well."
+  ],
+  "a truce for one night": [
+   "They will not shake hands. They both look at the clock, and that will do.",
+   "One night. You write down when it ends, so that nobody has to guess.",
+   "Each side puts something on the table that it would hate to lose. You keep the table.",
+   "They agree on the street, the hour and the noodle bar. The noodle bar takes the longest."
+  ],
+  "a favour between two people who hate each other": [
+   "They agree to it through you, in two rooms. You leave out the adjectives.",
+   "Neither of them says please. You tell each one that the other did.",
+   "You let each of them think it was your idea. It is a small price.",
+   "They will never speak of it. That was the first thing that they agreed on."
+  ],
+  "a clinic lockbox": [
+   "The box opens. You take what was asked for and leave the rest in order.",
+   "Four old tumblers. The last one gives like somebody tired.",
+   "You read the labels twice. Somebody will be glad that you did.",
+   "It opens on the owner's birthday. It is written on a card, on the wall, with balloons."
+  ],
+  "a transit office after hours": [
+   "The day's take is in a biscuit tin. You leave the biscuits.",
+   "The drawer is locked. The key is under the plant. It is always under the plant.",
+   "The clock is eleven minutes slow. Now you know about the trams.",
+   "You take the bag and leave the lost umbrellas. There are two hundred lost umbrellas."
+  ],
+  "a vending wall": [
+   "The wall gives up its coin box and, for no reason, a hot soup.",
+   "You tell the wall it is being serviced. It believes you, and opens.",
+   "You press seven buttons in the order that the engineer does. It gives you everything in a paper cup.",
+   "Behind the noodles is a small grey door. Behind the door is why they fill it twice a day."
+  ],
+  "a dock hand": [
+   "The shoulder goes back in. There is swearing, then laughing, then sleep.",
+   "Nine stitches under a work lamp. You count them out loud together.",
+   "You find the break by the way they stop talking. Then you get them talking again.",
+   "\"Will it work?\" they ask. You put a mug in the hand, and it does."
+  ],
+  "a courier with a fever": [
+   "The fever breaks before the window goes grey. The first question is about the parcel.",
+   "You keep the cloth cold and the talk boring. It works.",
+   "You change the sheet, the water and the subject. By the third time they are cooler.",
+   "They tell you the whole route in their sleep. You forget it for them."
+  ],
+  "somebody the clinics turned away": [
+   "You do not ask for a card. You ask where it hurts.",
+   "It was never hard to treat. It was only expensive.",
+   "They keep asking what they owe. You keep answering a different question.",
+   "You write down what to take, and when, in big letters, and you do not write down who."
+  ],
+  "a night market stall": [
+   "Nobody robs the stall. Two people even pay who were not going to.",
+   "You stand there looking like weather. Trade is good.",
+   "You are given an apron. You do not need to put it on, but you do.",
+   "Two men come to look at the stall, look at you, and buy some socks."
+  ],
+  "a witness": [
+   "The witness holds your sleeve at every corner, and lets go at the door.",
+   "You take the long way round, and it is a quiet one.",
+   "You talk about food all the way. It is the best thing to be frightened next to.",
+   "You walk on the outside. They notice, and say nothing, and walk a bit straighter."
+  ],
+  "a card game that must not be robbed": [
+   "Somebody comes in to rob it, sees you, and asks to be dealt in.",
+   "The pot stays on the table till the last hand. You never learn who won.",
+   "You watch hands all night. One pair goes under the table, and comes back when you cough.",
+   "Around four somebody asks if you play. \"I do this instead,\" you say."
+  ]
+ },
+ "missed": {
+  "get away": {
+   "short": [
+    "It gets there late. Late is worth half.",
+    "They wanted it an hour ago, and they say so in money.",
+    "Half of it gets there. The other half is in the canal, and it is a deep canal.",
+    "You are at the right door at the wrong hour. They take it, and they take something off."
+   ],
+   "loud": [
+    "Somebody is following you, and is not shy about it.",
+    "Two streets from the end, somebody shouts what you are carrying.",
+    "You are stopped, and let go, and written down.",
+    "A drone keeps you company for the last mile."
+   ],
+   "hurt": [
+    "They try to take it from you at the tram stop. You keep it.",
+    "The car does not stop at the corner. You stop at the car.",
+    "You fall down one flight with it held over your head. It is fine.",
+    "Somebody grabs the strap. You keep the strap, and lose some skin."
+   ]
+  },
+  "deal": {
+   "short": [
+    "They agree to half. You are paid for half.",
+    "One of them walks out early. What is left is worth something.",
+    "They sign the first page. The second page is where the money was.",
+    "You get a maybe. A maybe pays half."
+   ],
+   "loud": [
+    "They shout. The whole stair learns the terms.",
+    "Somebody walks out and says why, on the pavement, to everybody.",
+    "They call a cousin each. Each cousin brings a friend.",
+    "It ends well enough. It is on three people's phones by the time it ends."
+   ],
+   "hurt": [
+    "The table goes over, with you on the wrong side of it.",
+    "You step between them at the wrong moment. There was only ever going to be a wrong moment.",
+    "A cup is thrown. It was not thrown at you, and you caught it anyway.",
+    "They agree on one thing, for a second, and it is you."
+   ]
+  },
+  "break in": {
+   "short": [
+    "Somebody was here first. You take what they left.",
+    "You hear feet, and you leave with one hand full.",
+    "The good tray has a second lock, and there is no second hour.",
+    "What you came for is there. The rest of what you came for is not."
+   ],
+   "loud": [
+    "It plays a tune when it opens. It is a long tune.",
+    "You put everything back but the bell.",
+    "It opens for you, prints a receipt, and sends a copy upstairs.",
+    "The hinge has been waiting all year to say that."
+   ],
+   "hurt": [
+    "It closes on your fingers before it opens for good.",
+    "There was a needle in the catch. Your hand goes to sleep first, and badly.",
+    "You get the drawer. The cabinet gets you.",
+    "The fan was off. That was the timer."
+   ]
+  },
+  "mend": {
+   "short": [
+    "It will hold for tonight. Tonight is worth half.",
+    "You run out of thread before you run out of work.",
+    "You get the one hurt they told you about. There was another one.",
+    "They get up and leave before you are done, and pay for what they stayed for."
+   ],
+   "loud": [
+    "You have to send out for supplies, and people ask who for.",
+    "The neighbour knocks to ask if everything is all right. Everything is loud.",
+    "They shout a name you did not want to know. Now the stairs know it too.",
+    "You ask for more light. The light can be seen from the street."
+   ],
+   "hurt": [
+    "You are kicked, hard, by somebody who will not remember it.",
+    "They wake up fighting something. You are nearer than it is.",
+    "Your hand slips. It is your own blood this time.",
+    "Somebody comes in who does not want them mended. You have to talk to that person first."
+   ]
+  },
+  "hold": {
+   "short": [
+    "Nothing is lost that cannot be counted. They count it.",
+    "It holds until the last ten minutes. They saw the last ten minutes.",
+    "You keep it safe. You do not keep all of it.",
+    "They send you home early, and pay you as far as the clock had got."
+   ],
+   "loud": [
+    "It comes to shouting, and shouting opens windows.",
+    "You ask somebody to leave. They leave by telling everybody.",
+    "It was going to be a quiet night. Somebody brought a horn.",
+    "You say no to the wrong person. That person has a very loud car."
+   ],
+   "hurt": [
+    "Somebody swings. You were standing there, which was the job.",
+    "They came for what was behind you, and they came the short way.",
+    "You stop the first one. You are still stopping the first one when the second one gets there.",
+    "A bottle comes over the heads at the front. You are the one looking the other way."
+   ]
+  }
+ },
+ "fight": {
+  "force": {
+   "crew": [
+    "You get a collar and a belt, and the wall does the rest.",
+    "You shove the front one into the second. There is not much room.",
+    "You walk forward and do not stop. One of them is standing where you are going.",
+    "You pick up the nearest one and give that one to the others.",
+    "You lean on whatever is between you until it moves. One of them was behind it."
+   ],
+   "alone": [
+    "Shoulder first. You both hear the breath go.",
+    "You take the wrist, and keep it until the hand opens.",
+    "You catch the arm and turn round, and the floor does the rest.",
+    "It is short and close, and nobody would call it pretty. You are the one who gets up."
+   ],
+   "miss": [
+    "You swing first, and wide. The answer is short.",
+    "You push. What you push pushes back.",
+    "You hit the coat. It is a very thick coat.",
+    "You put your weight into it. The weight goes past, and you go with it."
+   ]
+  },
+  "shoot or dodge": {
+   "crew": [
+    "You step left. One of them keeps going, over the bins.",
+    "One shot into the lamp above them. One of them was only brave with the light on.",
+    "You fire at the ground by one pair of boots. The boots leave.",
+    "You drop, and the swing over your head finds a friend of theirs.",
+    "You put one through the water pipe above them. One of them has had enough of being wet."
+   ],
+   "alone": [
+    "The swing goes past your ear. Yours does not go past theirs.",
+    "You are not where you were. That settles this round.",
+    "You fire once, wide, to see which way they jump. Then you know.",
+    "They reach. You are already past the reach."
+   ],
+   "miss": [
+    "You dodge the first one. There was a second one.",
+    "Wet floor. Your foot goes, and the rest of you follows it.",
+    "The gun clicks. It is a small sound, and everybody hears it.",
+    "You go left. So do they."
+   ]
+  },
+  "jam": {
+   "crew": [
+    "You turn an earpiece into one long scream. Its owner sits down.",
+    "The lamp bursts on your word, right over the loud one.",
+    "You open every car alarm in the street at once. One of them drops everything to cover both ears.",
+    "You wake the shutter behind them. One of them is standing on the wrong side of it.",
+    "You call every handset they have, all at once. One of them answers."
+   ],
+   "alone": [
+    "Their optics fill with adverts. They fight the adverts for a while.",
+    "You kill the signal to the best thing they own. It was expensive, and it is still attached.",
+    "You tell the only light in the place that it is noon. It believes you, and they do not see the rest.",
+    "Something they are holding asks for an update. It is a long update."
+   ],
+   "miss": [
+    "The jammer coughs and does nothing. They let you try it twice.",
+    "You look down at the keys for one second. It is a long second.",
+    "The signal goes out, and bounces, and comes home to your own ear.",
+    "You jam the street light, the tram bell and a shop door. You do not jam them."
+   ]
+  },
+  "stare down": {
+   "crew": [
+    "You do not move. One of them remembers having somewhere to be.",
+    "You look at the one at the back, because nobody ever does. Off they go.",
+    "You take off your gloves, slowly, and fold them. One of them has seen that before.",
+    "You yawn. One of them was hoping for something else.",
+    "You take one step in, and stop. One of them takes three steps back, and does not stop."
+   ],
+   "alone": [
+    "You say nothing, and wait. It is the waiting that does it.",
+    "You look at them until they look at the exit.",
+    "You see the moment when they start to count what this is worth. You let them count.",
+    "You say their price out loud, and then you shake your head."
+   ],
+   "miss": [
+    "They do not look away. They were not looking at your face.",
+    "You hold the stare a moment longer than you hold your guard.",
+    "You blink. It is a small thing to lose by.",
+    "You look hard as nails. They have brought a hammer."
+   ]
+  },
+  "out-think": {
+   "crew": [
+    "You tell them how many friends you have behind them. You have none. One of them turns to count.",
+    "You kick the loose grating you stepped over on the way in. One of them finds the hole.",
+    "You count them out loud, and get to one more than there are. One of them runs.",
+    "You hand one of them your empty wallet, very politely. The others want to know what is in it.",
+    "You stand so that each of them is in the way of another. One of them works it out and leaves."
+   ],
+   "alone": [
+    "You let them have the corner they wanted. It is the one with the drain.",
+    "They lead with the left every time. You wait for the left.",
+    "You let them see you look at the roof. There is nobody on the roof.",
+    "You give ground as far as the wet tiles. They come on. The tiles do the rest."
+   ],
+   "miss": [
+    "It is a good plan. It needed four more seconds.",
+    "You work out what they will do, a moment after they do it.",
+    "You had an answer for all of that but the last bit.",
+    "You see the trap. You see it from inside."
+   ]
+  },
+  "talk down": {
+   "crew": [
+    "\"What are they paying you?\" you ask. One of them does the sum and goes home.",
+    "You know one of them from the noodle bar, and you ask after the family. That is one fewer.",
+    "\"Your ride left without you,\" you say. One of them goes to look.",
+    "You ask which of them has to carry the others home. There is a look, and then there is one fewer.",
+    "\"It is my birthday,\" you say. It is not. One of them says many happy returns, and means it."
+   ],
+   "alone": [
+    "\"We will both be sore tomorrow,\" you say. \"For whose money?\" The hands come down an inch.",
+    "You tell them the truth about the job. It lands harder than a punch.",
+    "\"I will say you won,\" you tell them. You can see that they like how that sounds.",
+    "You talk about the rain until it is a conversation. It is hard to hit somebody in a conversation."
+   ],
+   "miss": [
+    "You are halfway through a good sentence.",
+    "They listen politely. It was a way of getting closer.",
+    "You find exactly the right word. They have heard it before.",
+    "\"Can we talk about this,\" you say. That was a no."
+   ]
+  },
+  "run": {
+   "miss": [
+    "You get ten steps. One of them gets eleven.",
+    "The alley you picked is a wall.",
+    "You run well. You run well into a cart of melons.",
+    "The street goes on, and the ground is a step lower than the street."
+   ]
+  },
+  "vanish": {
+   "miss": [
+    "You step into the dark. The dark has a torch.",
+    "You hold your breath. Your jacket does not hold its light.",
+    "You slip behind the stall. It is on wheels, and somebody moves it.",
+    "You are nobody at all, until your handset rings."
+   ]
+  }
+ }
+}

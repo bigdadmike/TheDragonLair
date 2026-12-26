@@ -288,7 +288,7 @@ def open_traveller_window(menu):
     g = _G
     t = _traveller(menu.get("traveller"))
     opts = list(menu.get("options") or [])
-    _modal_frame(menu.get("title") or t.get("name", "A traveller"), "", w=1.20, h=0.70)
+    _modal_frame(menu.get("title") or t.get("name", "A traveler"), "", w=1.20, h=0.70)
     im, real = _standee_pil(menu.get("art") or t.get("art"), (230, 200, 160), t.get("name", ""))
     h_img = 0.46
     w_img = h_img * im.width / float(max(1, im.height))
@@ -297,16 +297,23 @@ def open_traveller_window(menu):
     g["modal_btns"].append(pic)
     import textwrap
     body = g["_no_bang"](menu.get("subtitle") or "")
-    g["_add_modal_txt"]("\n".join(textwrap.wrap(body, width=52)[:7]), -0.20, 0.22, scale=0.66, origin=(-0.5, 0.5),
+    g["_add_modal_txt"]("\n".join(textwrap.wrap(body, width=50)[:7]), -0.20, 0.22, scale=0.90, origin=(-0.5, 0.5),
                         col=g["INK_DARK"])
     toks = {}
     live = [o for o in opts]
-    y = -0.02 - max(0, len(live) - 3) * 0.0
+    # hand play, week 15: six cards to choose from ran off the bottom of the frame and two labels sat on each other
+    n_lines = len(textwrap.wrap(body, width=50)[:7])
+    cols = 1 if len(live) <= 4 else 2
+    rows = max(1, (len(live) + cols - 1) // cols)
+    top = min(0.02, 0.22 - n_lines * 0.034 - 0.012)
+    pitch = min(0.075, (top + 0.305) / rows)
     for i, o in enumerate(live):
         tok = str(o.get("key", ""))
-        g["_add_modal_btn"](o.get("button_label") or o.get("label", ""), tok, 0.17, y - i * 0.075, 0.70, 0.058,
+        bw = 0.70 if cols == 1 else 0.372
+        bx = 0.17 if cols == 1 else (-0.018 if i % 2 == 0 else 0.362)
+        g["_add_modal_btn"](o.get("button_label") or o.get("label", ""), tok, bx, top - pitch * (i // cols + 0.5), bw, pitch - 0.014,
                             disabled=bool(o.get("disabled")), reason=o.get("disabled_reason") or "",
-                            primary=(i == 0 and not o.get("disabled")))
+                            primary=(i == 0 and cols == 1 and not o.get("disabled")))
         toks[tok.lower()] = tok
     ls = g["LATEST_STATE"]
     ls["modal_tokens"] = list(toks)
@@ -361,7 +368,7 @@ def _build_traveller(t):
                   color=color.rgba32(14, 18, 24, 230))
     Text(str(t.get("name", "")).replace("The ", ""), parent=pill, position=(0, 0.02, -0.03), scale=(4.8, 22.0),
          origin=(0, 0), color=_g("BRASS_HI", color.yellow))
-    return {"root": root, "fig": fig, "real": real, "sq": None}
+    return {"root": root, "fig": fig, "pill": pill, "real": real, "sq": None}
 
 
 def step_travellers():
@@ -479,7 +486,7 @@ def _icon_pil(kind, rgb):
     d = ImageDraw.Draw(im)
     r, g2, b = rgb
     d.rounded_rectangle((8, 8, S - 8, S - 8), radius=56, fill=(r, g2, b, 255), outline=(255, 255, 255, 255), width=8)
-    d.rounded_rectangle((20, 14, S - 20, 70), radius=30, fill=(255, 255, 255, 70))
+    d.rounded_rectangle((20, 14, S - 20, 70), radius=30, fill=tuple(int(c + (255 - c) * .27) for c in (r, g2, b)) + (255,))
     ink = (60, 46, 40, 255)
     W = (255, 252, 244, 255)
     if kind == "shop":
@@ -596,7 +603,8 @@ def open_market():
 def close_market():
     h = _ST.get("hub")
     if h is not None:
-        destroy(h)
+        import grindline_ui072 as u2
+        u2.destroy_tree(h)
     _ST["hub"] = None
 
 
@@ -629,18 +637,29 @@ def _build_market_button():
     kit = _g("UI_KIT_TEX") or {}
     xs, y, w = u3._desk_layout(3)
     x = xs[-1]
-    w = max(w, 0.20)
+    w = max(w, 0.250)            # 0.7.16 r2: a wider, taller pill so both lines sit inside its frame
+    y = y + 0.006
+    try:                                           # 0.7.16: the button stops short of the Board Map (they overlapped by 20 px)
+        _mm_left = float(_g("UI_RIGHT", 0.88)) - float(_g("MM_W", 0.25)) - 0.012
+        x = min(x, _mm_left - w * 0.5 - 0.012)
+    except Exception:
+        pass
     root = Entity(parent=camera.ui, z=-0.03)
-    rim = Entity(parent=root, model="quad", scale=(w + 0.008, 0.060), position=(x, y, 0.01),
-                 color=_g("INK_DARK", color.black), unlit=True)
+    # 0.7.16 r2 (Michael: "market is not on its frame very well"): the pill is Prism's rounded button, and the old
+    # square dark rim behind it showed as a black box around it. The rim is gone and the pill is tall enough for
+    # its two lines.
+    rim = Entity(parent=root, model="quad", scale=(w + 0.008, 0.080), position=(x, y, 0.01),
+                 color=_g("INK_DARK", color.black), unlit=True, enabled=False)
     b = Button(text="", parent=root, model="quad", texture=kit.get("v3_btn_cream") or kit.get("panel_small"),
-               scale=(w, 0.052), position=(x, y, 0), color=color.white, highlight_color=_g("BRASS_HI", color.yellow))
-    icon = Entity(parent=root, model="quad", texture=_tex(_icon_pil("button", (120, 200, 170))), scale=(0.040, 0.040),
-                  position=(x - w * 0.5 + 0.030, y, -0.01))
-    t = Text("Market [K]", parent=root, position=(x + 0.014, y + 0.008, -0.01), origin=(0, 0), scale=0.64,
+               scale=(w, 0.078), position=(x, y, 0), color=color.white, highlight_color=_g("BRASS_HI", color.yellow))
+    b._bubble_skip = True
+    b.texture = kit.get("v3_btn_cream") or kit.get("panel_small")
+    icon = Entity(parent=root, model="quad", texture=_tex(_icon_pil("button", (120, 200, 170))), scale=(0.038, 0.038),
+                  position=(x - w * 0.5 + 0.040, y + 0.001, -0.01))
+    t = Text("Market [K]", parent=root, position=(x + 0.020, y + 0.012, -0.01), origin=(0, 0), scale=0.70,
              color=_g("INK_DARK", color.black))
-    sub = Text("shop · insurance · stocks · property", parent=root, position=(x + 0.014, y - 0.013, -0.01),
-               origin=(0, 0), scale=0.40, color=_g("MUTED_INK", color.gray))
+    sub = Text("shops · stocks · homes", parent=root, position=(x + 0.020, y - 0.013, -0.01),
+               origin=(0, 0), scale=0.57, color=_g("INK_DARK", color.black))
     b.on_click = Func(open_market)
     _ST["market_btn"] = {"root": root, "btn": b}
 
@@ -713,6 +732,8 @@ class _Driver(Entity):
             step_travellers()
             _refresh_market_button()
             _hide_old_desk()
+            import grindline_labels080 as _lb          # a name label is whole, or it is put away
+            _lb.step(_G, _ST)
             if _ST.get("hub") is not None and not (_g("LATEST_STATE") or {}).get("waiting_pick"):
                 close_market()
         except Exception as exc:
@@ -726,6 +747,8 @@ class _Driver(Entity):
             close_market()
             return
         if ls.get("heart_text_active") or (_g("modal_root") is not None and _g("modal_root").enabled):
+            return
+        if key == "k" and _g("_UI0716") is not None and _g("_UI0716").pause_is_open():
             return
         if key == "k" and ls.get("waiting_pick"):
             open_market()
@@ -830,17 +853,17 @@ def _build_herald_extras():
     h = _g("herald_head_txt")
     h.position, h.scale, h.color = (HERALD_DX - 0.532, 0.152, -0.02), 0.92, ink
     dk = _g("herald_dek_txt")
-    dk.position, dk.scale = (HERALD_DX - 0.262, 0.066, -0.02), 0.62
+    dk.position, dk.scale = (HERALD_DX - 0.262, 0.066, -0.02), 0.66
     ef = _g("herald_eff_txt")
-    ef.position, ef.scale = (HERALD_DX - 0.262, -0.010, -0.02), 0.58
+    ef.position, ef.scale = (HERALD_DX - 0.526, -0.207, -0.02), 0.66       # 0.8.0: what changed has the wide box to itself
     sh = _g("herald_shield_txt")
-    sh.position, sh.scale = (HERALD_DX - 0.526, -0.210, -0.02), 0.56
+    sh.position, sh.scale = (HERALD_DX - 0.262, -0.052, -0.02), 0.58
     # lead photo: the story's category picture in the photo box
     _ST["herald_photo"] = Entity(parent=root, model="quad", texture=None, scale=(0.20, 0.135),
                                  position=(HERALD_DX - 0.432, 0.000, -0.01), color=color.white, unlit=True)
     _ST["herald_brief_head"] = Text("IN BRIEF", parent=root, origin=(0, 0), position=(HERALD_DX + 0.373, 0.181, -0.02),
                                     scale=0.66, color=_g("CREAM_HI", color.white))
-    _ST["herald_brief_txt"] = Text("", parent=root, position=(HERALD_DX + 0.196, 0.130, -0.02), scale=0.56, color=ink)
+    _ST["herald_brief_txt"] = Text("", parent=root, position=(HERALD_DX + 0.196, 0.130, -0.02), scale=0.62, color=ink)
     # the reporter beside the page, with a speech bubble
     im, real = _reporter_pil()
     asp = im.width / max(1, im.height)
@@ -849,7 +872,7 @@ def _build_herald_extras():
     _ST["herald_reporter_real"] = real
     _ST["herald_bubble"] = Entity(parent=root, model="quad", color=color.rgba32(255, 252, 244, 240),
                                   scale=(0.27, 0.11), position=(0.645, 0.20, -0.01))
-    _ST["herald_bubble_txt"] = Text("", parent=root, origin=(0, 0), position=(0.645, 0.20, -0.02), scale=0.54, color=ink)
+    _ST["herald_bubble_txt"] = Text("", parent=root, origin=(0, 0), position=(0.645, 0.20, -0.02), scale=0.66, color=ink)
     fb, ft = _g("herald_fold_btn"), _g("herald_fold_txt")
     fb.position = (HERALD_DX, -0.335, fb.z)
     ft.position = (HERALD_DX, -0.335, ft.z)
@@ -880,15 +903,19 @@ def _wrap_herald():
             _g("herald_sheet_ent").texture = _tex(_newspaper_pil())
             entries2 = entries or _g("LATEST_STATE", {}).get("herald_entries") or []
             lead = entries2[0] if entries2 else {}
-            act_n = min(4, 1 + (max(1, int(week)) - 1) // 6)
+            import grindline_modes as _gm
+            act_n = _gm.act_of(_gm.ACTIVE.get("mode"), max(1, int(week)))
             _g("herald_mast_txt").text = "The Crosstown Herald"
             _g("herald_edition_txt").text = f"MONDAY · WEEK {week} · ACT {act_n} · ONE DOLLAR · ALL THE NEWS THAT FITS"
             _g("herald_head_txt").text = _wrap(lead.get("headline", ""), 44)
-            _g("herald_dek_txt").text = _wrap(lead.get("dek", ""), 48)
+            _g("herald_dek_txt").text = _wrap(lead.get("dek", ""), 44)
             et = _g("herald_eff_txt")
-            et.text = _wrap(et.text.replace(chr(10), " "), 48)
+            _ent_eff = eff if eff is not None else (_g("LATEST_STATE") or {}).get("herald_eff")
+            net = str(_g("_format_herald_net_mods")(_ent_eff) or "") if _ent_eff else ""      # 0.8.0: nothing for you, nothing said
+            et.text = _wrap(f"WHAT CHANGED: {lead.get('tooltip', '')}" + (f" For you: {net}" if net and "citywide" not in net else ""), 86)   # Roz speaks in her bubble
             st = _g("herald_shield_txt")
-            st.text = _wrap(st.text.replace(chr(10), " "), 120)
+            keep = [ln for ln in st.text.split(chr(10)) if not ln.startswith("STILL RUNNING")]       # 0.8.0: In Brief says it whole
+            st.text = _wrap(" ".join(keep), 48)
             mk = _g("make_herald_icon_tex")
             if mk is not None:
                 _ST["herald_photo"].texture = mk(lead.get("category", "market"), False, 1)
@@ -899,12 +926,12 @@ def _wrap_herald():
                 briefs = ["A quiet week on the wire. The Newspaper Boy is out there somewhere."]
             body = []
             for b in briefs[:4]:
-                body.append(_wrap("· " + b, 30))
+                body.append(_wrap("· " + b, 28))
             _ST["herald_brief_txt"].text = (chr(10) * 2).join(body)
             roz = lead.get("roz_ticker_line") or "Read all about it."
-            _ST["herald_bubble_txt"].text = _wrap(roz, 30)
+            _ST["herald_bubble_txt"].text = _wrap(roz, 27)
             n_lines = _ST["herald_bubble_txt"].text.count(chr(10)) + 1
-            _ST["herald_bubble"].scale_y = 0.04 + 0.026 * n_lines
+            _ST["herald_bubble"].scale_y = 0.04 + 0.031 * n_lines
         except Exception as exc:
             print(f"[grindline_ui0710] herald page: {exc}")
 
@@ -935,6 +962,19 @@ def _wrap_title_library():
     _G["answer_modal"] = answer_modal
 
 
+def _wrap_input():
+    """With the Market or Standings up, Enter, Space, digits and arrows must not reach the hand behind them."""
+    orig = _G.get("input")
+
+    def _input(key, *a, **k):
+        up = _ST.get("hub") is not None or (_g("UI072_STATE") or {}).get("standings") is not None
+        if up and (key in ("enter", "space", "left arrow", "right arrow", "a", "d") or (len(str(key)) == 1 and str(key).isdigit())):
+            return None
+        return orig(key, *a, **k)
+    if callable(orig):
+        _G["input"] = _input
+
+
 def install(g):
     """Called once by grindline3d.py with its globals() after grindline_ui076.install()."""
     global _G
@@ -945,6 +985,7 @@ def install(g):
     _wrap_herald()
     _wrap_title_extras_safe = _wrap_title_library
     _wrap_title_extras_safe()
+    _wrap_input()
     try:
         _build_market_button()
     except Exception as exc:

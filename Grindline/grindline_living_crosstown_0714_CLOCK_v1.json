@@ -1,0 +1,156 @@
+{
+  "format": "grindline_living_crosstown/1",
+  "date": "2026-12-20",
+  "card": "P1_GEM-244",
+  "author": "Clock (GM covering Gandor) - 1:1 synced to Gamerz v2 & Quill v1",
+  "about": "GM-locked numbers for GRINDLINE 0.7.14 Living Crosstown (Endless Year-2+ Annual City Themes, 4 Civic Milestones, Block Partners & District Rivalry + Family Table Friendly Block Showcase). 100% 1:1 key parity with grindline_0714_living_crosstown_text_QUILL_v1.json and GRL_0714_living-crosstown_schema-and-events_GAMERZ_v2.md. Strictly gated off under --legacy-053 and --legacy-061.",
+  "gated_off_under": [
+    "--legacy-053",
+    "--legacy-061"
+  ],
+  "endless_annual_city_themes": {
+    "year_green_crosstown": {
+      "start_year_min": 2,
+      "effects": {
+        "addon_income_mult_by_id": {
+          "community_garden": 1.1,
+          "solar_roof": 1.1
+        },
+        "hands_on_maintenance_extra_joy": 1
+      }
+    },
+    "year_small_business": {
+      "start_year_min": 2,
+      "effects": {
+        "addon_income_mult_by_id": {
+          "cafe": 1.1,
+          "corner_shop": 1.1
+        },
+        "bnb_guest_rate_mult": 1.1,
+        "nightmarket_discount_pct": 0.1
+      }
+    },
+    "year_commute": {
+      "start_year_min": 2,
+      "effects": {
+        "station_shortcut_fare_mult": 0.5,
+        "traveller_step_delta": 1
+      }
+    },
+    "year_arts_and_press": {
+      "start_year_min": 2,
+      "effects": {
+        "addon_income_mult_by_id": {
+          "mural": 1.15
+        },
+        "grudge_decay_extra_weeks": 1,
+        "paperboy_good_clout_bonus": 1
+      }
+    }
+  },
+  "endless_civic_milestones": {
+    "ms_year2_neighborhood_pillar": {
+      "year": 2,
+      "plaque_icon": "plaque_pillar.png",
+      "requirements": {
+        "improved_lots_same_district": 2,
+        "clean_burnout_streak_weeks": 4
+      },
+      "reward": {
+        "free_festival_all_joy": 2,
+        "owner_clout": 3
+      }
+    },
+    "ms_year3_master_of_crafts": {
+      "year": 3,
+      "plaque_icon": "plaque_crafts.png",
+      "requirements": {
+        "tier_6_any_or_pivoted_tier_5": true
+      },
+      "reward": {
+        "permanent_interview_and_event_bonus": 1
+      }
+    },
+    "ms_year4_crosstown_patron": {
+      "year": 4,
+      "plaque_icon": "plaque_patron.png",
+      "requirements": {
+        "heart_milestones_min": 2,
+        "civic_endowment_cash_base": 8000,
+        "family_table_cash_mult": 0.5
+      },
+      "reward": {
+        "inflation_exempt_lots": 1
+      }
+    },
+    "ms_year5_clock_tower_key": {
+      "year": 5,
+      "repeatable_annually": true,
+      "plaque_icon": "plaque_clock_key.png",
+      "requirements": {
+        "full_year_at_max_inflation": true,
+        "all_meters_min": 85
+      },
+      "reward": {
+        "final_herald_gold_stars_add": 1
+      }
+    }
+  },
+  "district_rivalry_and_partners": {
+    "crossover_event_squares": {
+      "Northgate": 29,
+      "Midtown": 32,
+      "Harborline": 35,
+      "Southside": 38
+    },
+    "block_partners": {
+      "sunday_footfall_add": 6,
+      "respects_property_joy_cap": true,
+      "max_per_district_per_week": 1,
+      "local_favorite_choice": {
+        "hours": 0,
+        "visitor_joy": 1,
+        "owner_bonus": 6
+      }
+    },
+    "district_rivalry": {
+      "family_table_override": "friendly_block_showcase",
+      "friendly_block_showcase": {
+        "owner_joy": 1,
+        "owner_cash": 10,
+        "visitor_joy": 1,
+        "max_per_week": 1
+      },
+      "block_showdown_events": {
+        "showdown_price_war": {
+          "truce_clear_grudge": true,
+          "truce_joy": 1,
+          "push_cash": 25,
+          "push_clout": 1,
+          "rival_footfall": 15
+        },
+        "showdown_chalk_off": {
+          "truce_clear_grudge": true,
+          "truce_joy": 2,
+          "push_cash": 20,
+          "push_clout": 1,
+          "rival_footfall": 15
+        },
+        "showdown_zoning_vote": {
+          "truce_clear_grudge": true,
+          "truce_joy": 1,
+          "push_cash": 15,
+          "push_clout": 2,
+          "rival_footfall": 15
+        },
+        "showdown_morning_rush": {
+          "truce_clear_grudge": true,
+          "truce_joy": 1,
+          "push_cash": 25,
+          "push_clout": 1,
+          "rival_footfall": 15
+        }
+      }
+    }
+  }
+}

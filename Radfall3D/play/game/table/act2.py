@@ -211,6 +211,8 @@ class Act2:
             for key, d, who in (('suttner', 'clean', 'Magistrate Suttner'), ('crake', 'salt', 'Idony Crake')):
                 if does == key and st.get('Deal') != d:
                     out.append(opt('deal:' + d, 'Shake on it: the core for %s, %d bv' % (who, M['Prices']['Core']), 'You decide what happens to it when it is in your hands.' if not st.get('Deal') else 'You already shook on this with somebody else. Changing sides costs you 1 standing with them.'))
+                    if st.get('Deal'):
+                        out[-1]['note'] = out[-1]['tip']
         if does == 'eleven' and not self.flag('yard-done') and '6,1' not in [('%d,%d' % tuple(h)) for h in st['Known']]:
             out.append(opt('yardmap', 'Ask where the yard is', 'It goes on your map.'))
         if does == 'fever' and not self.flag('fever-done'):

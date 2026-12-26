@@ -1,0 +1,7 @@
+{
+ "about": "The ship gives the date wrong by twenty-nine years, once, and corrects herself (Shakespeare, 17:40, note 4). Shakespeare's lines (Dec 22) are here as [[speaker, words], ...], and it prints in the story log on the first span, once a captain.",
+ "lines": [
+  ["{ship}", "Span complete. Seven days in the log. By the calendar, year twelve."],
+  ["{ship}", "Correction. Year forty-one. The log has the right number now."]
+ ]
+}

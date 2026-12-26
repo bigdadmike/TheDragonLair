@@ -1,0 +1,163 @@
+{
+ "Id": "won",
+ "Title": "Who Won",
+ "_about": "act2-who-won.md (829e9d87), act II beat 1. Fires at a port with a doctor (a hub, Pale or Kindling) with the survivor aboard, or anywhere once her berth's thirty days run out. Doc SF-30.",
+ "Scenes": {
+  "won-1": {
+   "Text": [
+    "The berth opens the way berths do, all at once, with a sound like a breath let out after a very long time. Lieutenant Ada Corwen sits up too fast, coughs, and reaches for a sidearm she is not wearing. Then she sees you, and the hold, and the bird-class rivets, and she goes very still. She is a professional. She makes her report first, in order, the way she was taught: name, rank, ship, the breach, the boats. Then she asks the only question she has. \"Who won?\"",
+    "{ship}> Lieutenant. The log has your ship. The log does not have who won."
+   ],
+   "Choices": [
+    {
+     "Text": "\"Nobody. Nobody won.\"",
+     "Goto": "won-2"
+    },
+    {
+     "Text": "\"What year do you think it is?\"",
+     "Goto": "won-2",
+     "Do": {
+      "say": [
+       "She tells you. It is forty-one years ago."
+      ]
+     }
+    },
+    {
+     "Text": "Give her a minute, and a coffee.",
+     "Goto": "won-2",
+     "Do": {
+      "say": [
+       "She drinks it like a ration. \"Thank you. Who won?\""
+      ]
+     }
+    }
+   ]
+  },
+  "won-2": {
+   "Text": [
+    "You tell her as gently as you can, which is not very. The two fleets went Long for the battle that would end the war, and they never came out, and the war ended anyway because there was nobody left to fight it. The Charter is a remnant with six ships. Halden is free. The Varn have her fleet's old fortress. Everyone she knew is forty-one years older, or dead. She listens to all of it without moving. When you finish she says, \"Seven days. I was under for seven days.\"",
+    "{ship}> The log has seven days for you, Lieutenant. The log has forty-one years for everyone else."
+   ],
+   "Choices": [
+    {
+     "Text": "\"I know. I am sorry.\"",
+     "Goto": "won-3",
+     "Do": {
+      "flag": "survivor-told-gently"
+     }
+    },
+    {
+     "Text": "\"There are more of you. The lights over the Shoal.\"",
+     "Goto": "won-3",
+     "Do": {
+      "flag": "survivor-told-starfall",
+      "say": [
+       "She looks at you for a long time. \"Then the fleet is still coming.\""
+      ]
+     }
+    }
+   ]
+  },
+  "won-3": {
+   "Text": [
+    "Lieutenant Ada Corwen asks to see your chart, and you show her. She finds Anchorhold, and Hollowell, and the Shoal, which on her old charts was a staging point and is now a field of wrecks. She asks about the Charter Remnant, and you tell her. She asks about the Trust, and you tell her about the paper on your ship. \"Then I am salvage,\" she says. \"And my back pay is forty-one years of interest on somebody's books.\" She almost laughs. \"Who gets told I am here, {title}?\"",
+    "{ship}> The log has her as cargo, one lot. The log has her as crew, if the Captain signs her."
+   ],
+   "Choices": [
+    {
+     "Text": "Go on.",
+     "Goto": "won-4"
+    }
+   ]
+  },
+  "won-4": {
+   "Text": [
+    "There is no way to keep her secret for long, and you both know it. Every faction heard the call. Somebody has to be told first, and whoever it is will take it from there. She leaves the choice to you, which is a soldier's courtesy and also a test. \"Choose well,\" she says. \"I would rather not be salvaged twice.\""
+   ],
+   "Choices": [
+    {
+     "Text": "The Charter Remnant, at Anchorhold. She is theirs.",
+     "Goto": "won-5",
+     "Do": {
+      "flag": "told-remnant",
+      "rep": [
+       "CH",
+       2
+      ]
+     }
+    },
+    {
+     "Text": "The Sarai Directorate, at Vellum. They will know what to ask.",
+     "Goto": "won-5",
+     "Do": {
+      "flag": "told-sarai",
+      "rep": [
+       "SA",
+       2
+      ]
+     }
+    },
+    {
+     "Text": "The Trust. Let them try to repossess a lieutenant.",
+     "Goto": "won-5",
+     "Do": {
+      "flag": "told-trust",
+      "paper": 10000
+     }
+    },
+    {
+     "Text": "Nobody. She signs on as crew, and you keep the uniform in a locker.",
+     "Goto": "won-5",
+     "Do": {
+      "flag": "told-nobody",
+      "hire": [
+       {
+        "Name": "Lieutenant Ada Corwen",
+        "Role": "Gunner",
+        "Level": 2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "won-5": {
+   "On": {
+    "flag": "survivor-known"
+   },
+   "Text": [
+    {
+     "Text": "At Anchorhold six old men in Charter blue come down to the berth and salute her before they say a word. She salutes back. Then she walks away between them without looking round.",
+     "If": {
+      "flag": "told-remnant"
+     }
+    },
+    {
+     "Text": "At Vellum two quiet women in good coats take her up the long stair, and she looks back at you once from the top.",
+     "If": {
+      "flag": "told-sarai"
+     }
+    },
+    {
+     "Text": "At the Trust's counter a clerk enters her in a ledger as an asset recovered, and she signs it, and asks for a receipt.",
+     "If": {
+      "flag": "told-trust"
+     }
+    },
+    {
+     "Text": "She folds the uniform with the bars on top, puts it in a locker, and takes the night watch.",
+     "If": {
+      "flag": "told-nobody"
+     }
+    },
+    "{ship}> The log has the Lieutenant. The log will keep her."
+   ],
+   "Choices": [
+    {
+     "Text": "On.",
+     "Goto": "end"
+    }
+   ]
+  }
+ }
+}

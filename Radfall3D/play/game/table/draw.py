@@ -134,8 +134,7 @@ SHIFT = (MARGIN - 2) / PPU                                    # Panda sets a let
 
 def font():
     if _font[0] is None:
-        import ursina
-        f = DynamicTextFont(Filename.fromOsSpecific(os.path.join(os.path.dirname(ursina.__file__), 'fonts', 'OpenSans-Regular.ttf')))
+        f = DynamicTextFont(Filename.fromOsSpecific(os.path.join(HERE, 'fonts', 'OpenSans-Regular.ttf')))      # the game's own copy (Oracle's done-list, line 29)
         f.clear()
         f.setFg((.996, .996, .996, 1))                       # not pure white: an alpha-only glyph page comes out black under GL 3.2
         f.setBg((.996, .996, .996, 0))

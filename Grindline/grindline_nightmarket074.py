@@ -20,6 +20,8 @@ import json
 import os
 import random
 
+import grindline_rulings0717 as RL  # 0.7.17 rules fixes; RL.on() is None under older rules
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENTRY_SQUARE_DEFAULT = 4
 
@@ -166,9 +168,10 @@ class NightMarket:
             hub = self.stalls.get("nm_01", {})
             joy = int((hub.get("effect") or {}).get("joy", 0))
             if joy:
+                _w81 = RL.over(p, joy=joy, bought=True)
                 p.bonus_joy = max(-25, min(25, p.bonus_joy + joy))
             self.say(f" NIGHT MARKET  {hub.get('flavor', 'Lantern Alley is open.')}"
-                     + (f" (+{joy} Joy)" if joy else ""))
+                     + (f" (+{joy} Joy){_w81}" if joy else ""))
             self._record(p, {"type": "nightmarket", "stall": "nm_01", "line": hub.get("roz_line", "")})
         rem = int(ctx.get("rem", 99)) - used
         while True:
@@ -188,18 +191,18 @@ class NightMarket:
         s = self.S(p)
         opts = []
 
-        def add(key, sid, label, cost, effect, why=None):
+        def add(key, sid, label, cost, effect, why=None, do=None, words=None):
             st = self.stalls.get(sid, {})
             opts.append({"key": key, "label": label, "cost": cost, "effect": effect,
                          "button_label": f"{label} · {cost} · {effect}", "flavor": st.get("flavor", ""),
                          "art": (os.path.join("art", "exp_nightmarket", st["art_file"]) if st.get("art_file") else None), "disabled": bool(why), "disabled_reason": why,
-                         "category": "stall"})
+                         "category": "stall", "do": do, "words": words or effect})
 
         d = (self.stalls.get("nm_02") or {}).get("effect", {})
         price = -int(d.get("cash", -35))
         add("1", "nm_02", "Midnight Dumpling Cart", money(price), f"+{d.get('joy', 6)} Joy, shreds a Hangry card",
             ("One plate a week" if (d.get("max_uses_per_week") and s.get("dumpling_week") == wk) else
-             (None if p.cash >= price else "Not enough cash")))
+             (None if p.cash >= price else "Not enough cash")), do=f"Eat, {money(price)}")
         c = (self.stalls.get("nm_03") or {}).get("effect", {})
         why = None
         if s.get("crate_week") == wk:
@@ -210,14 +213,16 @@ class NightMarket:
             why = "Not enough cash"
         lo, hi = min(c.get("flip_d6_cash", [20])), max(c.get("flip_d6_cash", [280]))
         add("2", "nm_03", "Benny's Back-Room Crate", f"{c.get('hours', 2)}h, {money(c.get('buy_in_cash', 120))}",
-            f"roll 1d6: {money(lo)} to {money(hi)} back", why)
+            f"roll 1d6: {money(lo)} to {money(hi)} back", why, do=f"Open one, {money(c.get('buy_in_cash', 120))}",
+            words=f"Takes {c.get('hours', 2)} hours. Roll a die: what's in it sells for {money(lo)} to {money(hi)}.")
         r = (self.stalls.get("nm_04") or {}).get("effect", {})
         flawed = self.flawed_gear(p)
         why = ("No bargain gear to fix" if not flawed else
                ("Not enough hours" if rem < int(r.get("hours", 2)) else
                 ("Not enough cash" if p.cash < -int(r.get("cash", -40)) else None)))
         add("3", "nm_04", "Neon Repair Bench", f"{r.get('hours', 2)}h, {money(-int(r.get('cash', -40)))}",
-            "fixes the flaw on one bargain gear item", why)
+            "fixes the flaw on one bargain gear item", why, do=f"Fix it, {money(-int(r.get('cash', -40)))}",
+            words=f"Takes {r.get('hours', 2)} hours. Fixes the flaw on one bargain you own.")
         w = (self.stalls.get("nm_05") or {}).get("effect", {})
         fee = -int(w.get("cash", 0) or 0)
         why = ("One swap a week" if (w.get("max_uses_per_week") and s.get("swap_week") == wk) else
@@ -226,15 +231,17 @@ class NightMarket:
                  ("Not enough cash" if p.cash < fee else
                   ("Swap meet needs the full deck rules" if self._deck() is None else None)))))
         add("4", "nm_05", "Alleyway Swap Meet", f"{w.get('hours', 2)}h" + (f", {money(fee)}" if fee else ""),
-            "trade a clutter or plain shift for an Uncommon card", why)
+            "trade a clutter or plain shift for an Uncommon card", why, do="Swap" + (f", {money(fee)}" if fee else ""),
+            words=f"Takes {w.get('hours', 2)} hours. Trade a clutter card or a plain shift for a random Uncommon card.")
         left = [dd for did, dd in self.deals.items() if did not in s["deals"]]
         add("5", "nm_06", "Barnaby's Velvet Stall", "browse",
             (f"{len(left)} midnight exclusive{'s' if len(left) != 1 else ''}" if left else "sold out to you"),
-            None if left else "You bought both exclusives")
+            None if left else "You bought both exclusives", do="Have a look",
+            words="Two things he sells nowhere else." if len(left) == 2 else "One thing left that he sells nowhere else.")
         opts.append({"key": "", "label": "Leave the market", "button_label": "Leave the market", "disabled": False,
                      "disabled_reason": None, "category": "leave"})
         return {"id": "desk_nightmarket", "title": "Lantern Alley Night Market",
-                "subtitle": f"String lights and sizzling oil. Cash: {money(p.cash)} · Hours left: {max(0, rem)}",
+                "subtitle": f"String lights and sizzling oil. You have {max(0, rem)} hours left, overtime included.",
                 "input_mode": "buttons", "options": opts}
 
     def stall(self, p, a, ctx, rem):
@@ -253,9 +260,10 @@ class NightMarket:
             s["dumpling_week"] = wk
             p.cash += int(e.get("cash", -35))
             s["spent_cash"] += -int(e.get("cash", -35))
+            _w81 = RL.over(p, joy=int(e.get("joy", 6)), bought=True)
             p.bonus_joy = max(-25, min(25, p.bonus_joy + int(e.get("joy", 6))))
             gone = self._shred_hangry(p) or (p.shred_clutter(int(e.get("shred", 1))) if hasattr(p, "shred_clutter") else 0)
-            self.say(f" Dumplings, folded by hand. +{e.get('joy', 6)} Joy" + (", and a clutter card is gone." if gone else "."))
+            self.say(f" Dumplings, folded by hand. +{e.get('joy', 6)} Joy" + (", and a clutter card is gone." if gone else ".") + _w81)
             self._record(p, {"type": "nightmarket", "stall": "nm_02", "line": self.stalls["nm_02"].get("roz_line", "")})
             return int(e.get("hours", 0))
         if a == "2":
@@ -264,7 +272,8 @@ class NightMarket:
             p.cash -= buy
             s["spent_cash"] += buy
             s["crate_week"] = wk
-            roll = self.rng.randint(1, 6)
+            roll = RL.roll(p, self.rng, 6, "Benny's crate", "Roll your d6: " + ", ".join(
+                f"{i} = {money(v)}" for i, v in enumerate(e["flip_d6_cash"], 1)) + ".")
             win = int(e["flip_d6_cash"][roll - 1])
             what = e.get("flip_d6_labels", [""] * 6)[roll - 1]
             p.cash += win
@@ -405,10 +414,12 @@ class NightMarket:
         p.cash -= cost
         s["spent_cash"] += cost
         s["deals"].append(d["id"])
-        e = d.get("effects", {})
+        e, _l81 = d.get("effects", {}), ""
         if e.get("clout"):
+            _l81 = RL.over(p, clout=int(e["clout"]), bought=True)
             p.standing = max(0, min(30, p.standing + int(e["clout"])))
         if e.get("joy"):
+            _l81 += RL.over(p, joy=int(e["joy"]), bought=True)
             p.bonus_joy = max(-25, min(25, p.bonus_joy + int(e["joy"])))
         if e.get("interview_bonus"):
             s["hat"] = True
@@ -419,7 +430,7 @@ class NightMarket:
                 dk.peek_pending = True        # 0.7.8 (GEM-196): next week's prices land in Sunday's ticker
         if e.get("peek_herald"):
             s["peek_herald"] = self._peek_herald(ctx)
-        self.say(f" Barnaby wraps the {d['name']} in tissue. {self.deal_text(d)}.")
+        self.say(f" Barnaby wraps the {d['name']} in tissue. {self.deal_text(d)}.{_l81}")
         if s.get("peek_herald"):
             self.say(f" Tucked inside is Monday's Herald, still warm: \"{s['peek_herald']}\"")
         self._record(p, {"type": "nightmarket", "stall": "nm_06", "deal": d["id"],

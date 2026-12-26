@@ -130,6 +130,10 @@ class Entity(_Transformish):
     def look_at(self, *a, **k): pass
     def look_at_2d(self, *a, **k): pass
     def lookAt(self, *a, **k): pass
+    def setDepthOffset(self, *a, **k): pass
+    def setBin(self, *a, **k): pass
+    def isEmpty(self): return False
+    def isHidden(self): return False
     def setShaderInput(self, *a, **k): pass
     def set_shader_input(self, *a, **k): pass
     def get_position(self, relative_to=None): return self._pos

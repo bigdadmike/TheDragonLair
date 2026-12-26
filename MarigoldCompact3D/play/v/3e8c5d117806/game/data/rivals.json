@@ -1,0 +1,868 @@
+{
+ "_about": "STARFALL rival crews v0 (Dexter, track X4, 2026-11-30). Twelve rival crews on Gandor's twelve rolled captains (G3 v1.3, research\\roll_creation.py, seed 1). The Captain block is his roll, copied. Everything else is mine and unruled. Name and ShipName are Shakespeare's (S4), read from story\\rivals-text.json by Id; his looks, voices and hails stay in that file. On ships.json and sector.json as of this date.",
+ "Rules": {
+  "_how": "How a rival crew behaves, for Doc to code. A rival is a ship on the chart with a purse; it moves one span a week along its Haunts, does what Does says, and leaves a mark the player can meet: a port's price already moved, a commission already bid on, a customs house already wary.",
+  "attitude": {
+   "range": [
+    -5,
+    5
+   ],
+   "start": 0,
+   "_how": "Each rival keeps one number for the player. MeetsYou lists what moves it. At +3 a rival offers work or help; at -3 it works against the player when it can; at -5 it is an enemy and says so."
+  },
+  "memory": "Every change of attitude is written to the journal with the day and the reason, so the Captains' Board can show why a rival is cold.",
+  "meeting": "When the arrival roll says 'a rival crew' (G3 4: a natural 20), the rival is the one whose Haunts include this system, the nearest first; if none, the nearest by reaches.",
+  "wake": "A hauler or speculator that visited a port in the last two days leaves its trade in the port's stock: the player sees the moved price, not the ship.",
+  "purse": "A rival pays its own cycle (CyclesCost) from its own income. Income by style per cycle, v0: hauler 18,000-24,000; speculator 14,000-26,000; smuggler 10,000-30,000; merc by its commissions; pirate 0-40,000; hunter 8,000 + bounties. A rival that misses three payments loses its ship: it is on the Captains' Board as 'paid off, ashore' and its captain can be hired.",
+  "kids_rule": "A rival never taunts on a win. It says one line (Shakespeare's) and the log shows what it took."
+ },
+ "Rivals": [
+  {
+   "Id": "R01",
+   "Captain": {
+    "Career": "Charter Navy",
+    "Terms": 4,
+    "Age": 34,
+    "Rank": 3,
+    "TopSkills": {
+     "Admin": 3,
+     "Gunnery": 3,
+     "Tactics": 3
+    },
+    "Abilities": {
+     "STR": 11,
+     "DEX": 8,
+     "END": 14,
+     "INT": 10,
+     "EDU": 8,
+     "SOC": 13
+    },
+    "Cash": 13000,
+    "Shares": 2
+   },
+   "Style": "hunter",
+   "Hull": "skua",
+   "Quirk": "q07",
+   "Crew": [
+    "pilot",
+    "engineer",
+    "gunner",
+    "gunner",
+    "medic"
+   ],
+   "Home": "Anchorhold",
+   "Haunts": [
+    "Anchorhold",
+    "Tollgate",
+    "Galleon Deep",
+    "Widow's Lane",
+    "Hollowell"
+   ],
+   "Aggression": 3,
+   "Honesty": 5,
+   "Leans": {
+    "CH": 3,
+    "RW": -4,
+    "LL": -2
+   },
+   "Does": "Takes Charter bounties. Sits on the lanes into Widow's Lane and stops anything the Charter has flagged.",
+   "MeetsYou": {
+    "clean": "hails, checks your papers, lets you go; offers a share of a bounty if you will be the bait",
+    "flagged or Charter -3": "demands surrender; fights if refused",
+    "you beat a pirate first": "attitude +1: you are doing the work"
+   },
+   "Name": "Annika Corliss",
+   "ShipName": "Due Process",
+   "TextSrc": "story\\rivals-text.json (Shakespeare, S4), joined by Id",
+   "CyclesCost": {
+    "wages": 5400,
+    "life": 900,
+    "fuel": 3000,
+    "berthing": 1200,
+    "overhaul": 2769,
+    "paper": 16000,
+    "all_in": 29269,
+    "_how": "Used hull on Trust paper (price over fifty, less 50,000 a share), the crew listed at the ruled wages, three spans a cycle."
+   },
+   "Growth": {
+    "day_84": "one more crew place filled, or the shields to the hull's limit",
+    "day_168": "a grade II gun on every hardpoint and Charter +5"
+   }
+  },
+  {
+   "Id": "R02",
+   "Captain": {
+    "Career": "Marines",
+    "Terms": 3,
+    "Age": 30,
+    "Rank": 1,
+    "TopSkills": {
+     "Gun Combat": 2,
+     "Tactics": 2,
+     "Zero-G": 1
+    },
+    "Abilities": {
+     "STR": 11,
+     "DEX": 8,
+     "END": 8,
+     "INT": 15,
+     "EDU": 8,
+     "SOC": 9
+    },
+    "Cash": 16000,
+    "Shares": 0,
+    "Note": "invalided out"
+   },
+   "Style": "merc",
+   "Hull": "tern",
+   "Quirk": "q13",
+   "Crew": [
+    "pilot",
+    "engineer",
+    "marine",
+    "marine",
+    "marine",
+    "marine"
+   ],
+   "Home": "Carrow Gap",
+   "Haunts": [
+    "Carrow Gap",
+    "Tessal",
+    "Ironholt",
+    "Redoubt"
+   ],
+   "Aggression": 3,
+   "Honesty": 3,
+   "Leans": {
+    "VA": 2,
+    "HA": -1
+   },
+   "Does": "One squad of four. Takes garrison and picket commissions on the Varn border and bids low to get them.",
+   "MeetsYou": {
+    "you bid on the same commission": "undercuts you by 10 percent once; attitude -1 if you undercut back",
+    "you are the other side's hire": "fights to the commission, not to the death; ransom, not wreck",
+    "you paid a ransom for one of theirs": "attitude +2"
+   },
+   "Name": "Emeric Farrow",
+   "ShipName": "Small Mercy",
+   "TextSrc": "story\\rivals-text.json (Shakespeare, S4), joined by Id",
+   "CyclesCost": {
+    "wages": 5600,
+    "life": 1050,
+    "fuel": 1500,
+    "berthing": 1200,
+    "overhaul": 1230,
+    "paper": 8000,
+    "all_in": 18580,
+    "_how": "Used hull on Trust paper (price over fifty, less 50,000 a share), the crew listed at the ruled wages, three spans a cycle."
+   },
+   "Growth": {
+    "day_84": "one more crew place filled, or the shields to the hull's limit",
+    "day_168": "rating D and a second squad"
+   }
+  },
+  {
+   "Id": "R03",
+   "Captain": {
+    "Career": "Survey Service",
+    "Terms": 6,
+    "Age": 42,
+    "Rank": 2,
+    "TopSkills": {
+     "Sensors": 5,
+     "Zero-G": 4,
+     "Pilot": 2
+    },
+    "Abilities": {
+     "STR": 7,
+     "DEX": 9,
+     "END": 9,
+     "INT": 14,
+     "EDU": 5,
+     "SOC": 5
+    },
+    "Cash": 17000,
+    "Shares": 0
+   },
+   "Style": "speculator",
+   "Hull": "tern",
+   "Quirk": "q19",
+   "Crew": [
+    "engineer",
+    "steward"
+   ],
+   "Home": "Orrery",
+   "Haunts": [
+    "Orrery",
+    "Lanternfall",
+    "Vellum",
+    "Vantage",
+    "Murkfield",
+    "Drowning"
+   ],
+   "Aggression": 1,
+   "Honesty": 4,
+   "Leans": {
+    "SA": 1,
+    "CH": 1
+   },
+   "Does": "Flies herself. Buys Data and Relics at Lanternfall and sells at Vantage; charts the empty systems for the 50 XP nobody else wants. Has a two-span drive.",
+   "MeetsYou": {
+    "you carry Data to the same buyer": "gets there first if her route is shorter; the price is already down 4 percent a lot",
+    "you ask": "sells a chart note: one system's arrival roll is at -2 for you for a cycle (1,000 mk)",
+    "you jump her claim on a derelict": "attitude -2"
+   },
+   "Name": "Ottilie Pascoe",
+   "ShipName": "Fair Copy",
+   "TextSrc": "story\\rivals-text.json (Shakespeare, S4), joined by Id",
+   "CyclesCost": {
+    "wages": 1800,
+    "life": 450,
+    "fuel": 1500,
+    "berthing": 1200,
+    "overhaul": 1230,
+    "paper": 8000,
+    "all_in": 14180,
+    "_how": "Used hull on Trust paper (price over fifty, less 50,000 a share), the crew listed at the ruled wages, three spans a cycle."
+   },
+   "Growth": {
+    "day_84": "one more crew place filled, or the shields to the hull's limit",
+    "day_168": "a two-span drive, or a second route"
+   }
+  },
+  {
+   "Id": "R04",
+   "Captain": {
+    "Career": "Merchant Line",
+    "Terms": 3,
+    "Age": 30,
+    "Rank": 2,
+    "TopSkills": {
+     "Engineer": 4,
+     "Broker": 2,
+     "Admin": 1
+    },
+    "Abilities": {
+     "STR": 13,
+     "DEX": 12,
+     "END": 14,
+     "INT": 7,
+     "EDU": 8,
+     "SOC": 13
+    },
+    "Cash": 4000,
+    "Shares": 0
+   },
+   "Style": "hauler",
+   "Hull": "puffin",
+   "Quirk": "q16",
+   "Crew": [
+    "pilot",
+    "steward",
+    "gunner"
+   ],
+   "Home": "Kettle",
+   "Haunts": [
+    "Kettle",
+    "Saltmere",
+    "Anchorhold",
+    "Tessal",
+    "Vantage"
+   ],
+   "Aggression": 1,
+   "Honesty": 4,
+   "Leans": {
+    "HA": 2,
+    "FH": 1
+   },
+   "Does": "Works the learning loop: provisions from Kettle to Saltmere, sixteen lots at a time. The player meets this captain's wake before the captain: Saltmere's price is already down.",
+   "MeetsYou": {
+    "you run the same loop": "the port has had 16 lots sold into it within the last two days, one visit in three",
+    "you ask at the bar": "tells you straight that the loop does not pay a packet without passengers",
+    "you undercut on a charter": "attitude -1"
+   },
+   "Name": "Cormac Odell",
+   "ShipName": "Honest Weight",
+   "TextSrc": "story\\rivals-text.json (Shakespeare, S4), joined by Id",
+   "CyclesCost": {
+    "wages": 2800,
+    "life": 600,
+    "fuel": 2250,
+    "berthing": 1200,
+    "overhaul": 1692,
+    "paper": 11000,
+    "all_in": 19542,
+    "_how": "Used hull on Trust paper (price over fifty, less 50,000 a share), the crew listed at the ruled wages, three spans a cycle."
+   },
+   "Growth": {
+    "day_84": "one more crew place filled, or the shields to the hull's limit",
+    "day_168": "trades up one hull (Tern to Puffin, Puffin to Heron)"
+   }
+  },
+  {
+   "Id": "R05",
+   "Captain": {
+    "Career": "Rockjack",
+    "Terms": 5,
+    "Age": 38,
+    "Rank": 2,
+    "TopSkills": {
+     "Pilot": 3,
+     "Sensors": 3,
+     "Zero-G": 2
+    },
+    "Abilities": {
+     "STR": 7,
+     "DEX": 6,
+     "END": 9,
+     "INT": 16,
+     "EDU": 12,
+     "SOC": 14
+    },
+    "Cash": 10000,
+    "Shares": 2
+   },
+   "Style": "hauler",
+   "Hull": "puffin",
+   "Quirk": "q08",
+   "Crew": [
+    "engineer",
+    "gunner",
+    "steward"
+   ],
+   "Home": "the Pits",
+   "Haunts": [
+    "the Pits",
+    "Slag",
+    "Dolan",
+    "Culver"
+   ],
+   "Aggression": 2,
+   "Honesty": 3,
+   "Leans": {
+    "DO": 2,
+    "FH": 1
+   },
+   "Does": "Owns the rich loop the way a regular owns a stool: machinery from Slag to the Pits, ore back. Knows every Combine clerk by first name.",
+   "MeetsYou": {
+    "you run the same loop": "Slag has had 16 lots of machinery bought out of it within the last two days, one visit in two",
+    "Combine standing below 0": "the clerks serve this captain first: you wait a day",
+    "you bring medicine to the Pits": "attitude +1"
+   },
+   "Name": "Mungo Leith",
+   "ShipName": "Good Neighbour",
+   "TextSrc": "story\\rivals-text.json (Shakespeare, S4), joined by Id",
+   "CyclesCost": {
+    "wages": 2800,
+    "life": 600,
+    "fuel": 2250,
+    "berthing": 1200,
+    "overhaul": 1692,
+    "paper": 9000,
+    "all_in": 17542,
+    "_how": "Used hull on Trust paper (price over fifty, less 50,000 a share), the crew listed at the ruled wages, three spans a cycle."
+   },
+   "Growth": {
+    "day_84": "one more crew place filled, or the shields to the hull's limit",
+    "day_168": "trades up one hull (Tern to Puffin, Puffin to Heron)"
+   }
+  },
+  {
+   "Id": "R06",
+   "Captain": {
+    "Career": "Agent",
+    "Terms": 4,
+    "Age": 34,
+    "Rank": 2,
+    "TopSkills": {
+     "Streetwise": 3,
+     "Persuade": 3,
+     "Sensors": 1
+    },
+    "Abilities": {
+     "STR": 13,
+     "DEX": 10,
+     "END": 10,
+     "INT": 11,
+     "EDU": 10,
+     "SOC": 11
+    },
+    "Cash": 14000,
+    "Shares": 0
+   },
+   "Style": "smuggler",
+   "Hull": "tern",
+   "Quirk": "q04",
+   "Crew": [
+    "pilot",
+    "engineer"
+   ],
+   "Home": "Tidewater",
+   "Haunts": [
+    "Tidewater",
+    "Spindle",
+    "Tessal",
+    "Carrow Gap",
+    "Causeway",
+    "Saltmere"
+   ],
+   "Aggression": 2,
+   "Honesty": 2,
+   "Leans": {
+    "SA": 1,
+    "HA": -1,
+    "FH": 1
+   },
+   "Does": "Arms from Spindle into Halden space, where they are illegal, in a hidden lot. Reports to somebody in the Directorate and sells what it hears twice.",
+   "MeetsYou": {
+    "you are stopped by Halden customs the same day": "the inspector has been told to look for arms: your customs DC is +2",
+    "you take a contact from this captain": "a real lead and a Sarai file with your name in it",
+    "you inform on them": "Halden +2, attitude -3, and they remember"
+   },
+   "Name": "Silas Adair",
+   "ShipName": "Kind Regards",
+   "TextSrc": "story\\rivals-text.json (Shakespeare, S4), joined by Id",
+   "CyclesCost": {
+    "wages": 2400,
+    "life": 450,
+    "fuel": 1500,
+    "berthing": 1200,
+    "overhaul": 1230,
+    "paper": 8000,
+    "all_in": 14780,
+    "_how": "Used hull on Trust paper (price over fifty, less 50,000 a share), the crew listed at the ruled wages, three spans a cycle."
+   },
+   "Growth": {
+    "day_84": "one more crew place filled, or the shields to the hull's limit",
+    "day_168": "a false bulkhead and a Haven stamp for life"
+   }
+  },
+  {
+   "Id": "R07",
+   "Captain": {
+    "Career": "Portside",
+    "Terms": 4,
+    "Age": 34,
+    "Rank": 0,
+    "TopSkills": {
+     "Streetwise": 3,
+     "Broker": 2,
+     "Deceive": 2
+    },
+    "Abilities": {
+     "STR": 9,
+     "DEX": 9,
+     "END": 11,
+     "INT": 10,
+     "EDU": 13,
+     "SOC": 6
+    },
+    "Cash": 11000,
+    "Shares": 0
+   },
+   "Style": "smuggler",
+   "Hull": "tern",
+   "Quirk": "q06",
+   "Crew": [
+    "pilot",
+    "engineer",
+    "gunner"
+   ],
+   "Home": "Scuttle",
+   "Haunts": [
+    "Scuttle",
+    "Lowlane",
+    "Galleon Deep",
+    "Ostrel Hub",
+    "Derrick",
+    "Anchorhold"
+   ],
+   "Aggression": 2,
+   "Honesty": 2,
+   "Leans": {
+    "RW": 2,
+    "CH": -2,
+    "OS": -1
+   },
+   "Does": "Contraband and Dreamleaf out of Scuttle to the Hubs and Markets, with a Haven stamp. Pays the Wake's toll and never fights it.",
+   "MeetsYou": {
+    "you carry the same lot to the same port": "customs there is already on its guard: DC +2 for a cycle",
+    "you need a Haven stamp": "sells one (1,500 mk): contraband customs DC 12, not 18",
+    "you pay their fine": "attitude +2 and a favour"
+   },
+   "Name": "Jago Sefton",
+   "ShipName": "Wet Paint",
+   "TextSrc": "story\\rivals-text.json (Shakespeare, S4), joined by Id",
+   "CyclesCost": {
+    "wages": 3400,
+    "life": 600,
+    "fuel": 1500,
+    "berthing": 1200,
+    "overhaul": 1230,
+    "paper": 8000,
+    "all_in": 15930,
+    "_how": "Used hull on Trust paper (price over fifty, less 50,000 a share), the crew listed at the ruled wages, three spans a cycle."
+   },
+   "Growth": {
+    "day_84": "one more crew place filled, or the shields to the hull's limit",
+    "day_168": "a false bulkhead and a Haven stamp for life"
+   }
+  },
+  {
+   "Id": "R08",
+   "Captain": {
+    "Career": "Scholar",
+    "Terms": 4,
+    "Age": 34,
+    "Rank": 1,
+    "TopSkills": {
+     "Medic": 3,
+     "Sensors": 2,
+     "Persuade": 1
+    },
+    "Abilities": {
+     "STR": 10,
+     "DEX": 9,
+     "END": 7,
+     "INT": 9,
+     "EDU": 10,
+     "SOC": 11
+    },
+    "Cash": 9000,
+    "Shares": 0
+   },
+   "Style": "speculator",
+   "Hull": "tern",
+   "Quirk": "q14",
+   "Crew": [
+    "pilot",
+    "engineer",
+    "medic"
+   ],
+   "Home": "Pale",
+   "Haunts": [
+    "Pale",
+    "Kindling",
+    "Slag",
+    "the Pits",
+    "Causeway",
+    "Bellwether"
+   ],
+   "Aggression": 0,
+   "Honesty": 5,
+   "Leans": {
+    "SA": 1,
+    "FH": 2,
+    "DO": 1
+   },
+   "Does": "Medicine from Pale to where it is short, and treats whoever is on the dock when it lands. Reads Bellwether's price board before every leg.",
+   "MeetsYou": {
+    "you carry Medicine to the same world": "one of you gets +40, the other +15: first to dock",
+    "your crew is hurt": "treats them at cost: 300 mk a head, no questions",
+    "you sell medicine short-weight": "attitude -2 and the Hands hear of it"
+   },
+   "Name": "Vashti Kilbride",
+   "ShipName": "Second Sitting",
+   "TextSrc": "story\\rivals-text.json (Shakespeare, S4), joined by Id",
+   "CyclesCost": {
+    "wages": 3400,
+    "life": 600,
+    "fuel": 1500,
+    "berthing": 1200,
+    "overhaul": 1230,
+    "paper": 8000,
+    "all_in": 15930,
+    "_how": "Used hull on Trust paper (price over fifty, less 50,000 a share), the crew listed at the ruled wages, three spans a cycle."
+   },
+   "Growth": {
+    "day_84": "one more crew place filled, or the shields to the hull's limit",
+    "day_168": "a two-span drive, or a second route"
+   }
+  },
+  {
+   "Id": "R09",
+   "Captain": {
+    "Career": "Charter Navy",
+    "Terms": 4,
+    "Age": 34,
+    "Rank": 3,
+    "TopSkills": {
+     "Zero-G": 2,
+     "Sensors": 2,
+     "Astrogation": 2
+    },
+    "Abilities": {
+     "STR": 10,
+     "DEX": 10,
+     "END": 8,
+     "INT": 7,
+     "EDU": 6,
+     "SOC": 9
+    },
+    "Cash": 12000,
+    "Shares": 0
+   },
+   "Style": "pirate",
+   "Hull": "skua",
+   "Quirk": "q18",
+   "Crew": [
+    "pilot",
+    "engineer",
+    "gunner",
+    "gunner",
+    "gunner",
+    "marine",
+    "marine"
+   ],
+   "Home": "Blacktide",
+   "Haunts": [
+    "Blacktide",
+    "Widow's Lane",
+    "Scuttle",
+    "Galleon Deep",
+    "Coldberth"
+   ],
+   "Aggression": 4,
+   "Honesty": 2,
+   "Leans": {
+    "RW": 3,
+    "CH": -4,
+    "OS": -2,
+    "CV": -2
+   },
+   "Does": "A Charter officer who took a ship with him. Flies for the Red Wake, taxes Widow's Lane, and takes cargo, not lives.",
+   "MeetsYou": {
+    "Red Wake standing 0 or better": "robs you politely: all cargo and a tenth of cash (G3 5)",
+    "Red Wake -3 or worse": "takes the ship",
+    "you paid the Wake's toll this cycle": "lets you pass",
+    "you beat them": "attitude -2, and a bounty on you at Blacktide"
+   },
+   "Name": "Caius Zeller",
+   "ShipName": "Bitter End",
+   "TextSrc": "story\\rivals-text.json (Shakespeare, S4), joined by Id",
+   "CyclesCost": {
+    "wages": 7000,
+    "life": 1200,
+    "fuel": 3000,
+    "berthing": 1200,
+    "overhaul": 2769,
+    "paper": 18000,
+    "all_in": 33169,
+    "_how": "Used hull on Trust paper (price over fifty, less 50,000 a share), the crew listed at the ruled wages, three spans a cycle."
+   },
+   "Growth": {
+    "day_84": "one more crew place filled, or the shields to the hull's limit",
+    "day_168": "a Wasp wing, or dead"
+   }
+  },
+  {
+   "Id": "R10",
+   "Captain": {
+    "Career": "Marines",
+    "Terms": 1,
+    "Age": 22,
+    "Rank": 0,
+    "TopSkills": {
+     "Mechanic": 1,
+     "Melee": 1
+    },
+    "Abilities": {
+     "STR": 10,
+     "DEX": 11,
+     "END": 11,
+     "INT": 8,
+     "EDU": 9,
+     "SOC": 9
+    },
+    "Cash": 10000,
+    "Shares": 0,
+    "Note": "invalided out"
+   },
+   "Style": "pirate",
+   "Hull": "tern",
+   "Quirk": "q01",
+   "Crew": [
+    "pilot",
+    "gunner",
+    "marine"
+   ],
+   "Home": "Lowlane",
+   "Haunts": [
+    "Lowlane",
+    "Murkfield",
+    "Widow's Lane",
+    "Drowning"
+   ],
+   "Aggression": 3,
+   "Honesty": 1,
+   "Leans": {
+    "LL": 2,
+    "RW": -1
+   },
+   "Does": "Twenty-two, one term, a ship that barely starts. A lowlaner who hits packets coming out of the Long alone and runs from anything with two guns.",
+   "MeetsYou": {
+    "you are in a Tern with one gun": "attacks at long range; breaks off at a quarter hull",
+    "you have a Skua or better, or a wing": "runs",
+    "you spare them when crippled": "attitude +3: the one rival who can be turned into crew"
+   },
+   "Name": "Fintan Tavish",
+   "ShipName": "Borrowed Time",
+   "TextSrc": "story\\rivals-text.json (Shakespeare, S4), joined by Id",
+   "CyclesCost": {
+    "wages": 3000,
+    "life": 600,
+    "fuel": 1500,
+    "berthing": 1200,
+    "overhaul": 1230,
+    "paper": 8000,
+    "all_in": 15530,
+    "_how": "Used hull on Trust paper (price over fifty, less 50,000 a share), the crew listed at the ruled wages, three spans a cycle."
+   },
+   "Growth": {
+    "day_84": "one more crew place filled, or the shields to the hull's limit",
+    "day_168": "a Wasp wing, or dead"
+   }
+  },
+  {
+   "Id": "R11",
+   "Captain": {
+    "Career": "Survey Service",
+    "Terms": 3,
+    "Age": 30,
+    "Rank": 1,
+    "TopSkills": {
+     "Sensors": 3,
+     "Astrogation": 2,
+     "Engineer": 1
+    },
+    "Abilities": {
+     "STR": 13,
+     "DEX": 9,
+     "END": 9,
+     "INT": 9,
+     "EDU": 11,
+     "SOC": 13
+    },
+    "Cash": 20000,
+    "Shares": 1
+   },
+   "Style": "merc",
+   "Hull": "tern",
+   "Quirk": "q12",
+   "Crew": [
+    "pilot",
+    "gunner",
+    "marine",
+    "marine",
+    "marine",
+    "marine"
+   ],
+   "Home": "Causeway",
+   "Haunts": [
+    "Causeway",
+    "Bellwether",
+    "Saltmere",
+    "Derrick",
+    "Tollgate"
+   ],
+   "Aggression": 2,
+   "Honesty": 4,
+   "Leans": {
+    "FH": 2,
+    "OS": 1
+   },
+   "Does": "Escort and courier commissions for the Hands and for Ostrel; never a raid. Keeps a clean rating and means to reach C before anyone.",
+   "MeetsYou": {
+    "you bid on the same commission": "offers to split it: two ships, two thirds of the pay each",
+    "you break a commission": "attitude -2: the Hands hear of it from this captain",
+    "you fight beside them": "attitude +2"
+   },
+   "Name": "Niall Kasimir",
+   "ShipName": "Clean Slate",
+   "TextSrc": "story\\rivals-text.json (Shakespeare, S4), joined by Id",
+   "CyclesCost": {
+    "wages": 5400,
+    "life": 1050,
+    "fuel": 1500,
+    "berthing": 1200,
+    "overhaul": 1230,
+    "paper": 7000,
+    "all_in": 17380,
+    "_how": "Used hull on Trust paper (price over fifty, less 50,000 a share), the crew listed at the ruled wages, three spans a cycle."
+   },
+   "Growth": {
+    "day_84": "one more crew place filled, or the shields to the hull's limit",
+    "day_168": "rating D and a second squad"
+   }
+  },
+  {
+   "Id": "R12",
+   "Captain": {
+    "Career": "Merchant Line",
+    "Terms": 4,
+    "Age": 34,
+    "Rank": 1,
+    "TopSkills": {
+     "Computers": 3,
+     "Astrogation": 2,
+     "Broker": 2
+    },
+    "Abilities": {
+     "STR": 12,
+     "DEX": 15,
+     "END": 5,
+     "INT": 6,
+     "EDU": 10,
+     "SOC": 8
+    },
+    "Cash": 4000,
+    "Shares": 0
+   },
+   "Style": "hauler",
+   "Hull": "tern",
+   "Quirk": "q15",
+   "Crew": [
+    "pilot",
+    "engineer",
+    "steward"
+   ],
+   "Home": "Tollgate",
+   "Haunts": [
+    "Tollgate",
+    "Ostrel Hub",
+    "Derrick",
+    "Anchorhold",
+    "Vey's Landing"
+   ],
+   "Aggression": 0,
+   "Honesty": 3,
+   "Leans": {
+    "OS": 2,
+    "FH": -1
+   },
+   "Does": "On an Ostrel Line route: the Line holds the paper and takes half the gross. Mail, passengers and whatever the Line loads. Not allowed in a Free Hands port.",
+   "MeetsYou": {
+    "you carry passengers on the same leg": "the board at that port has one cabin passenger fewer",
+    "Ostrel standing +2": "offers you the same Line route (Gandor's G2 add, when it is ruled)",
+    "a corp war is on": "requisitioned: gone from the lanes for a cycle"
+   },
+   "Name": "Pernille Blaise",
+   "ShipName": "Plain Dealer",
+   "TextSrc": "story\\rivals-text.json (Shakespeare, S4), joined by Id",
+   "CyclesCost": {
+    "wages": 3000,
+    "life": 600,
+    "fuel": 1500,
+    "berthing": 1200,
+    "overhaul": 1230,
+    "paper": 8000,
+    "all_in": 15530,
+    "_how": "Used hull on Trust paper (price over fifty, less 50,000 a share), the crew listed at the ruled wages, three spans a cycle."
+   },
+   "Growth": {
+    "day_84": "one more crew place filled, or the shields to the hull's limit",
+    "day_168": "trades up one hull (Tern to Puffin, Puffin to Heron)"
+   }
+  }
+ ]
+}

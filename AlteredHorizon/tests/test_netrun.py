@@ -217,7 +217,7 @@ class TheTake(unittest.TestCase):
             cmd = 'run:use:brk-1:%s' % target['Id']
             self.assertEqual(target['Ice']['Type'], 'Barrier')                    # 0.1.13 r2: it shuts her way, so her hand on it has read it
             ck = game.needs_roll(st, cmd)
-            self.assertEqual((ck['What'], ck['Dc']), ('Tech', netrun.dc_for(run_mod.match_chance(run['Loadout'][0], target['Ice']), st)))
+            self.assertEqual((ck['What'], ck['Dc']), ('%s on %s, Tech' % (run['Loadout'][0]['Name'], target['Ice']['Name']), netrun.dc_for(run_mod.match_chance(run['Loadout'][0], target['Ice']), st)))
             st['Own'].append(own)
             out = game.command(st, cmd)
             self.assertTrue(any(dice.is_roll(l) for l in out), out)

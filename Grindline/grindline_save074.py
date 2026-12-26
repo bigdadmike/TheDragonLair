@@ -32,10 +32,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FORMAT = "grindline-save"
 FORMAT_VERSION = 2
 PASS_THROUGH = {"quit_game", "done", "sunday"}       # engine messages that are not answered
+UNRECORDED_MENU_IDS = {"notice_r2"}                  # 0.7.16 r2: notices whose Continue press is never stored
 _LOCK = threading.Lock()
 
 
 def save_dir():
+    alt = os.environ.get("GRINDLINE_SAVE_DIR")          # r2: tests save here, never over the player's own season
+    if alt:
+        os.makedirs(alt, exist_ok=True)
+        return alt
     d = os.path.join(HERE, "saves")
     try:
         os.makedirs(d, exist_ok=True)
@@ -100,13 +105,31 @@ class Recorder:
                 print(f"[save074] live put hook: {exc}")
         return self._orig_put(item, *a, **k)
 
+    def _unrecorded(self):
+        """0.7.16 r2: a notice window whose one Continue press is not part of the saved season (see gp.tell)."""
+        req = self.last_req
+        try:
+            if (isinstance(req, tuple) and len(req) > 1 and req[0] == "city_event" and isinstance(req[1], dict)
+                    and req[1].get("unsaved16")):
+                return True                   # an event window added after the first 0.7.16 build (found in hand play:
+                                              # storing it made a season saved before it land on the wrong answers)
+            return (isinstance(req, tuple) and len(req) > 1 and req[0] == "menu_modal" and isinstance(req[1], dict)
+                    and str(req[1].get("id") or "") in UNRECORDED_MENU_IDS)
+        except Exception:
+            return False
+
     def _get(self, *a, **k):
+        if self._unrecorded():
+            if self.replaying and self.replay:
+                return ""                     # nothing was stored for it, so nothing is taken from the replay
+            return self._orig_get(*a, **k)    # live: shown and answered, not stored
         if self.replaying and self.replay:
             enc = self.replay.pop(0)
             ans = self.decode(enc)
             if os.environ.get("GRINDLINE_SAVE_DEBUG"):
                 print(f"[save074] replay {self.replay_total - len(self.replay)}/{self.replay_total}: "
-                      f"{(self.last_req or ('?',))[0]} <- {enc!r}", flush=True)
+                      f"{(self.last_req or ('?',))[0]} "
+                      f"{(self.last_req[1].get('id') if len(self.last_req or ()) > 1 and isinstance(self.last_req[1], dict) else '')} <- {enc!r}", flush=True)
             with _LOCK:
                 self.answers.append(enc)
             if not self.replay:
@@ -125,6 +148,9 @@ class Recorder:
             return ans
         ans = self._orig_get(*a, **k)
         enc = self.encode(ans)
+        if os.environ.get("GRINDLINE_SAVE_DEBUG"):
+            print(f"[save074] live {len(self.answers) + 1}: {(self.last_req or ('?',))[0]} "
+                  f"{(self.last_req[1].get('id') if len(self.last_req or ()) > 1 and isinstance(self.last_req[1], dict) else '')} -> {enc!r}", flush=True)
         with _LOCK:
             self.answers.append(enc)
         return ans
@@ -231,6 +257,30 @@ def newest():
             if t > best[2]:
                 best = (p, doc, t)
     return best[0], best[1]
+
+
+def keep_old(version):
+    """0.8.1 (PC-Ops, Michael's 0.7.15 season): a season this build can't open is copied to kept_<version>_... before a new one is saved. Returns the names."""
+    out = []
+    for nm in ("slot1", "autosave"):
+        src = slot_path(nm)
+        if not os.path.isfile(src):
+            continue
+        dst = os.path.join(os.path.dirname(src), f"kept_{version or 'old'}_{nm}.json")
+        n = 2
+        with open(src, "rb") as f:
+            body = f.read()
+        while os.path.isfile(dst):
+            with open(dst, "rb") as f:
+                if f.read() == body:
+                    break
+            dst = os.path.join(os.path.dirname(src), f"kept_{version or 'old'}_{nm}_{n}.json")
+            n += 1
+        else:
+            with open(dst, "wb") as f:
+                f.write(body)
+            out.append(os.path.basename(dst))
+    return out
 
 
 def compatible(doc, game_version):

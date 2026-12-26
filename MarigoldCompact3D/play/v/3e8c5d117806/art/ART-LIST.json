@@ -1,0 +1,415 @@
+{
+ "format": "art_list/1",
+ "game": "The Marigold Compact 3D",
+ "about": "What the 3D page asks for. by: standin = a cut from the studio comics in _standin/, prism or crystal = a painted final under the same name beside it, wanted = nothing yet (a pawn or another stand-in shows).",
+ "pictures": [
+  {
+   "id": "berth",
+   "kind": "scene",
+   "width": 1100,
+   "height": 1309,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "boarding",
+   "kind": "scene",
+   "width": 1344,
+   "height": 756,
+   "transparent": false,
+   "by": "crystal"
+  },
+  {
+   "id": "bridge",
+   "kind": "scene",
+   "width": 1356,
+   "height": 308,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "captain",
+   "kind": "scene",
+   "width": 1100,
+   "height": 1319,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "corridor",
+   "kind": "scene",
+   "width": 1100,
+   "height": 1268,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "engine",
+   "kind": "scene",
+   "width": 1006,
+   "height": 489,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "exchange",
+   "kind": "scene",
+   "width": 1484,
+   "height": 303,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "flight",
+   "kind": "scene",
+   "width": 1578,
+   "height": 307,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "galley",
+   "kind": "scene",
+   "width": 1100,
+   "height": 1261,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "kiteout",
+   "kind": "scene",
+   "width": 1100,
+   "height": 822,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "outer",
+   "kind": "scene",
+   "width": 1100,
+   "height": 587,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "pad",
+   "kind": "scene",
+   "width": 1344,
+   "height": 756,
+   "transparent": false,
+   "by": "crystal"
+  },
+  {
+   "id": "paper",
+   "kind": "scene",
+   "width": 1100,
+   "height": 647,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "quay",
+   "kind": "scene",
+   "width": 1344,
+   "height": 756,
+   "transparent": false,
+   "by": "crystal"
+  },
+  {
+   "id": "redoubt",
+   "kind": "scene",
+   "width": 1344,
+   "height": 756,
+   "transparent": false,
+   "by": "crystal"
+  },
+  {
+   "id": "shoal",
+   "kind": "scene",
+   "width": 1100,
+   "height": 1218,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "signing",
+   "kind": "scene",
+   "width": 1100,
+   "height": 609,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "span",
+   "kind": "scene",
+   "width": 1344,
+   "height": 756,
+   "transparent": false,
+   "by": "crystal"
+  },
+  {
+   "id": "stamp",
+   "kind": "scene",
+   "width": 1100,
+   "height": 773,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "trust",
+   "kind": "scene",
+   "width": 800,
+   "height": 1767,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "undock",
+   "kind": "scene",
+   "width": 1538,
+   "height": 239,
+   "transparent": false,
+   "by": "standin"
+  },
+  {
+   "id": "yard",
+   "kind": "scene",
+   "width": 1378,
+   "height": 860,
+   "transparent": false,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-astronomer",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-auditor",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-averill",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-brandis",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-corwen",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-elder",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-factor",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-fence",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-fleet",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-keeper",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-officer",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-postmaster",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-rigger",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-suit",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-trooper",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "contact-varn",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "crew-captain",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "crew-captain-man-3",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "crew-captain-woman-1",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "crew-captain-woman-2",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "crew-halloran",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "crew-prew",
+   "kind": "standee",
+   "width": 683,
+   "height": 1024,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "foe-courier",
+   "kind": "standee",
+   "width": 1152,
+   "height": 768,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "foe-cruiser",
+   "kind": "standee",
+   "width": 1152,
+   "height": 768,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "foe-kite",
+   "kind": "standee",
+   "width": 1152,
+   "height": 768,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "foe-tern",
+   "kind": "standee",
+   "width": 1152,
+   "height": 768,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "ship-marigold",
+   "kind": "standee",
+   "width": 1152,
+   "height": 768,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "ship-marigold-dock",
+   "kind": "standee",
+   "width": 1152,
+   "height": 768,
+   "transparent": true,
+   "by": "crystal"
+  },
+  {
+   "id": "ship-tern",
+   "kind": "standee",
+   "width": 1152,
+   "height": 768,
+   "transparent": true,
+   "by": "crystal"
+  }
+ ]
+}

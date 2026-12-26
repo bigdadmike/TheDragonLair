@@ -1,6 +1,10 @@
 **To install (once, and after each update):** double-click `Install-Game.cmd`. It checks for Python, adds pygame for you if it is missing, and puts Altered Horizon on your Desktop and in Start > Simulacrum Studios with its own icon. Your saves stay in this folder. (0.1.8.1)
 
-**New in 0.1.16:** if you roll your own dice, you roll your own six numbers too when you make a person.
+**New in 0.1.19:** Field Medicine and Bargaining rank faster (at 3 and 8 passes, marked on the skills page). Two new feats join the list (fourteen total): Clean Papers (first Gate crossing after each bill leaves no copy) and Call In a Marker (once a bill, turn a miss on a job into a pass that is LOUD).
+
+**New in 0.1.18:** you choose two things you are good at, learn sixteen more by doing them, and earn a feat after the first, third and sixth bill. After the sixth, the city pushes back. Every step of a job and every round of a fight has a line of story.
+
+**New in 0.1.17:** your own die says what number it takes before you roll. Esc goes back a page while you make a person. The whole game can be played without the mouse.
 
 **New in 0.1.15:** the board says how long a run takes beside the odds, and the arrows and Enter choose in the city too.
 

@@ -72,8 +72,8 @@
       "title": "The Bandit",
       "hello": "Nice briefcase. I will just borrow the shiny card on top.",
       "landing_lines": [
-        "Ricky Slate steps out of the alley shadow, lifts {card} cleanly from your hand, and leaves you scrambling.",
-        "A smooth bump on the corner and {card} is gone. You lose your next step chasing Ricky down the block.",
+        "Ricky Slate steps out of the alley shadow, lifts {card} cleanly from your bag, and it is gone from your deck for good.",
+        "A smooth bump on the corner and {card} is gone from your deck for good. You chase Ricky down the block and lose him.",
         "Ricky tips his collar, pockets {card}, and vanishes into the crowd before you can call a cab."
       ],
       "roz_district_line": "Roz Tuttle: Hold onto your best cards - Ricky Slate was just spotted slipping into {district}.",

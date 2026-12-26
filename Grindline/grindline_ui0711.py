@@ -38,7 +38,8 @@ def _drawn(label, rgb):
     d.rounded_rectangle((44, 34, 156, 150), radius=22, fill=(r, g, b, 255))
     try:
         from PIL import ImageFont
-        f = ImageFont.truetype("DejaVuSans-Bold.ttf", 72)
+        import grindline_fonts as _gf16
+        f = _gf16.pil(72) or ImageFont.truetype("DejaVuSans-Bold.ttf", 72)
     except Exception:
         f = None
     d.text((100, 92), (label or "?")[:1].upper(), fill=(255, 255, 255, 255), anchor="mm", font=f)
@@ -91,7 +92,9 @@ def _refresh():
         adds = tuple(pr.ext.lot_addons(lot)) if pr.owner.get(lid) is not None else ()
         st = (sig, adds)
         old = _ST["made"].get(lid)
-        if old is not None and old["state"] == st:
+        big = e["stand"] if _g("BOARD082") and e.get("stand") is not None else e["bld"]   # 0.8.2: the big build takes the place of the house
+        lost = sig in ("villa", "bnb") and big.texture is not _ST["tex"].get(sig, (None,))[0]   # 0.7.5 redrew the lot
+        if old is not None and old["state"] == st and not lost:
             shown += len(old["ents"])
             continue
         if old is not None:
@@ -104,18 +107,27 @@ def _refresh():
         root = e["root"]
         if sig in ("villa", "bnb"):
             t, ar = _tex_for(sig, pr.ext.name(sig), "building")
-            e["bld"].texture = t
-            e["bld"].color = color.white
-            e["bld"].scale = (0.86 / max(0.5, ar) if ar > 1 else 0.86, 0.86 * ar if ar <= 1 else 0.86)
-            e["bld"].enabled = True
-            e["block"].enabled = e["roof"].enabled = False
+            big.texture = t
+            big.color = color.white
+            if big is e["bld"]:
+                e["bld"].scale = (0.86 / max(0.5, ar) if ar > 1 else 0.86, 0.86 * ar if ar <= 1 else 0.86)
+                e["bld"].enabled = True
+                e["block"].enabled = e["roof"].enabled = False
+            else:
+                h = min(1.62, 1.70 * ar)
+                big.scale, big.y = (h / ar, h), h * 0.5
         for aid in adds:
             fam = str((pr.ext.add.get(aid) or {}).get("family") or "storefront")
             sx, sz = (spots.get(fam) or [0.0, -0.4])[:2]
             t, ar = _tex_for(aid, pr.ext.name(aid), fam)
             h = 0.34
+            if _g("BOARD082"):                               # 0.8.2: a row on the front lawn, large enough to see what you built
+                h = 0.52
+                sx, sz = -0.30 + 0.42 * len(ents), -0.52
             ent = Entity(parent=root, model="quad", texture=t, color=color.white, unlit=True, billboard=True,
                          double_sided=True, scale=(h / max(0.3, ar), h), position=(float(sx) * 0.8, 0.07 + h * 0.5, float(sz) * 0.8))
+            if _g("BOARD082"):
+                ent.setDepthOffset(9)
             ents.append(ent)
         _ST["made"][lid] = {"state": st, "ents": ents}
         shown += len(ents)

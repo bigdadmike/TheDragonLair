@@ -3,7 +3,7 @@
 The words live in help_topics.json (beside this file). Every number in them is a token that is read from the game's
 own data files when the help opens, so a rule change in the data shows up in Help without anyone editing the text:
 
-    {@data.meta.base_hours_per_week}         -> 40
+    {@data.meta.max_overtime_hours}          -> 8
     {@prop.rules.rent.cap_per_landing|$}     -> $90
     {@prop.rules.rent.cap_pct_of_payer_cash|%} -> 25%
     {@modes.modes[id=standard_36].singularity_nw|$}
@@ -26,6 +26,7 @@ FILES = {
     "sq": "grindline_squares.json", "trav": "grindline_travellers.json", "nm": "exp_nightmarket.json",
     "shop": "grindline_shop.json", "herald": "grindline_herald.json", "heart": "grindline_heart.json",
     "roles": "grindline_role_decks.json", "exp": "grindline_expansions.json",
+    "mk": "grindline_market0717.json", "pd": "grindline_payday0718.json", "ru": "grindline_rulings0717.json", "b78": "grindline_078_balance.json", "pf": "grindline_projects_favors_0715_CLOCK_v1.json",
 }
 STATUS_LABEL = {"in_build": "", "next_build": "Coming in the next build", "designed": "Designed, not built yet"}
 _TOK = re.compile(r"\{@([a-z0-9_]+)\.([^}|?]+)(?:\?([^}|]*))?(?:\|([$%a-z]+))?\}")
@@ -94,7 +95,7 @@ class Help:
                     cur = cur[i] if i < len(cur) else None
                 else:
                     cur = None
-            elif isinstance(cur, dict):
+            elif isinstance(cur, dict) and (part in cur or part != "length"):
                 cur = cur.get(part)
             elif isinstance(cur, (list, dict)) and part == "length":
                 cur = len(cur)

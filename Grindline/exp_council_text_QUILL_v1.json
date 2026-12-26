@@ -1,0 +1,112 @@
+{
+  "format": "grindline_exp_council_text/1",
+  "date": "2026-12-20",
+  "author": "Quill (Gemini - Writer)",
+  "card": "P2_GEM-256",
+  "about": "GRINDLINE Expansion 2: Crosstown Council player-facing copy (P2_GEM-256, Quill). 1:1 synced to Clock's exp_council_CLOCK_v1.json & Gamerz's GRL_expansion-02_crosstown-council_GAMERZ_v1.md. Warm, wry Crosstown civic comedy; zero real-world politics/brands; pure ASCII; 0 exclamation marks; own-IP clean.",
+  "expansion_picker": {
+    "title": "Crosstown Council",
+    "tagline": "Step into City Hall: build Civic Pull, vote on 8 citywide Ordinances, and run for the Council Chair sash.",
+    "adds": "Adds City Hall Chamber [C] (0h on City Hall / 1h remote), 3 Civic Actions, scheduled Elections, and 8 Ordinances."
+  },
+  "chamber_ui": {
+    "modal_crest_title": "City Hall Chamber",
+    "subtitle": "Earn Civic Pull (0-10) and spend up to 5 Pull on Election Weeks to pass a City Ordinance for the whole Act.",
+    "landing_bonus_toast": "You stepped right onto City Hall / Courts: +1 Civic Pull and free Chamber entry this week.",
+    "ballot_header": "Election Ballot (Week {week})",
+    "cast_ballot_button": "Cast Ballot (0h)",
+    "pull_label": "Civic Pull: {pull}/10",
+    "chair_badge": "Council Chair",
+    "chair_perk_line": "Council Chair Perk: 1 free remote desk errand each week and +1 Clout every Sunday.",
+    "chair_won_toast": "Council Chair sash awarded to {winner}: 1 free remote errand/wk and +1 Sunday Clout.",
+    "chair_vacant_line": "No seat reached the quorum this term. The Council Chair sash stays hung on the brass hook until next election.",
+    "family_table_coop_header": "Co-Op Town Committee",
+    "family_table_coop_line": "Pool 6+ Civic Pull together to unlock a neighborhood grant (+$40 cash, +2 Joy for every player) with zero Ordinance trade-offs.",
+    "family_table_coop_grant_toast": "Co-Op Town Committee goal reached ({total_pull}/6 Pull). City Hall awards +$40 cash and +2 Joy to every neighbor."
+  },
+  "actions": {
+    "canvass_block": {
+      "button": "Canvass Block (2h)",
+      "desc": "Walk the stoops with a clipboard and warm smiles: +2 Civic Pull and +1 Joy (allows Overtime).",
+      "toast": "Friendly porch chats all down the block: +2 Civic Pull and +1 Joy."
+    },
+    "town_hall_speech": {
+      "button": "Town Speech (3h)",
+      "desc": "Take the brass mic at City Hall (requires 25 Clout; d20 + Clout/10 vs 12): +3 Pull & +2 Clout on pass; +1 Pull & +1 Standing on miss.",
+      "disabled_clout": "Requires 25 Clout to speak",
+      "pass_toast": "Standing nod from the wooden benches: +3 Civic Pull and +2 Clout.",
+      "fail_toast": "The microphone squeaked twice, yet folks respected the effort: +1 Civic Pull and +1 Standing."
+    },
+    "sponsor_civic_grant": {
+      "button": "Civic Grant (1h)",
+      "desc": "Chip in {cost} for neighborhood benches and flyers: +2 Civic Pull, +1 Joy, and +$25 added to Monday's Weekly Draw pot.",
+      "toast": "Fresh benches on the corner and +$25 in Monday's Weekly Draw drum: +2 Civic Pull and +1 Joy."
+    }
+  },
+  "ordinances": {
+    "ord_green_rebate": {
+      "title": "Green Roof Rebate",
+      "effect": "Community Garden & Solar Roof upkeep cut in half; Hands-On Maintenance grants +1 extra Joy.",
+      "tradeoff": "Trade-off: Storefront add-on upkeep rises +$2/wk.",
+      "family_table_line": "Family Table: Full green-roof rebate and maintenance Joy with zero storefront fee.",
+      "herald_ballot_pitch": "Trim solar and garden upkeep in half and reward hands-on landlords, funded by a tiny $2 storefront trim.",
+      "roz_winner_ticker": "Roz Tuttle: Green Roof Rebate passed at City Hall. Solar panels and cedar garden beds are smiling all week."
+    },
+    "ord_small_biz": {
+      "title": "Small Business Saturday",
+      "effect": "Cafes, Corner Shops, and B&Bs earn +$8 Sunday footfall; Shop Haggle DC drops by 1.",
+      "tradeoff": "Trade-off: Extra Shift pay trims by 10%.",
+      "family_table_line": "Family Table: Extra storefront footfall and friendlier haggling with full Extra Shift pay.",
+      "herald_ballot_pitch": "Boost neighborhood Cafes, Corner Shops, and B&Bs every Sunday while softening counter haggles.",
+      "roz_winner_ticker": "Roz Tuttle: Small Business Saturday carried the vote. Expect lively counters and friendlier haggling across the ring."
+    },
+    "ord_commuter_pass": {
+      "title": "Crosstown Transit Act",
+      "effect": "Crosstown Station shortcuts are free, plus 1 free +/-1 square movement nudge per Act.",
+      "tradeoff": "Trade-off: The Tax Collector walks +1 square faster.",
+      "family_table_line": "Family Table: Free Station shortcuts and a bonus movement nudge with normal Traveler pace.",
+      "herald_ballot_pitch": "Open Crosstown Station transfers for free and give commuters a handy movement nudge each Act.",
+      "roz_winner_ticker": "Roz Tuttle: Crosstown Transit Act passed. Free Station transfers are live - though Milton Ledger got a faster bus pass too."
+    },
+    "ord_work_life": {
+      "title": "Right to Unplug",
+      "effect": "Your 1st Overtime card each week adds 0 Burnout; all Rest cards grant +1 extra Joy.",
+      "tradeoff": "Trade-off: Weekly Overtime cap trims from 8h to 6h.",
+      "family_table_line": "Family Table: Burnout-free first Overtime card and extra-refreshing Rest with full hours intact.",
+      "herald_ballot_pitch": "Protect Crosstown's evenings with a Burnout-free first Overtime card and warmer Rest breaks.",
+      "roz_winner_ticker": "Roz Tuttle: Right to Unplug won the chamber. Shorter overtime caps, deeper naps, and calmer Mondays."
+    },
+    "ord_night_school": {
+      "title": "Open Campus Grant",
+      "effect": "Night Study costs $0 cash; all Study card tuition is 15% off.",
+      "tradeoff": "Trade-off: Weekly food levy rises +$5.",
+      "family_table_line": "Family Table: Free Night Study and 15% off Study tuition with zero food levy.",
+      "herald_ballot_pitch": "Waive Night Study fees and trim tuition by 15% across Northgate Campus.",
+      "roz_winner_ticker": "Roz Tuttle: Open Campus Grant passed. Night Study is free this Act, so grab a good lamp at Northgate."
+    },
+    "ord_watch_charter": {
+      "title": "Neighborhood Watch Charter",
+      "effect": "Every player gets 1 citywide Bandit block; Security Gates grant +1 Sunday Joy.",
+      "tradeoff": "Trade-off: Pippo Grin's Clown swap radius widens by +1 square.",
+      "family_table_line": "Family Table: Extra neighborhood protection and Security Gate Joy with calm streets.",
+      "herald_ballot_pitch": "Give every resident a citywide Bandit block and cheer up gated stoops across all four districts.",
+      "roz_winner_ticker": "Roz Tuttle: Neighborhood Watch Charter is law. Ricky Slate is sulking, and Pippo Grin is taking wider laps."
+    },
+    "ord_fair_tax": {
+      "title": "Small-Holder Tax Cap",
+      "effect": "Tax Collector bills cap at $300; Monday's Weekly Draw base pot starts +$30 higher.",
+      "tradeoff": "Trade-off: 1% CTSE stock sell fee (waived for Finance path).",
+      "family_table_line": "Family Table: Capped Tax Collector bills and a richer Weekly Draw pot with zero stock fee.",
+      "herald_ballot_pitch": "Cap municipal tax visits at $300 and sweeten Monday's Weekly Draw drum by +$30.",
+      "roz_winner_ticker": "Roz Tuttle: Small-Holder Tax Cap carried the ballot. Milton Ledger's ceiling just dropped and Monday's drum got heavier."
+    },
+    "ord_street_fair": {
+      "title": "Citywide Street Fair",
+      "effect": "Ice Cream cones drop to $7, Postman letters pay +$30 extra, and crossover events grant +1 Joy.",
+      "tradeoff": "Trade-off: Act-end Sunday upkeep adds +$15.",
+      "family_table_line": "Family Table: $7 cones, richer mail, and joyful crossover stops with zero Act-end fee.",
+      "herald_ballot_pitch": "Turn the whole ring into a festival with $7 cones, extra Postman cash, and joyful crossover corners.",
+      "roz_winner_ticker": "Roz Tuttle: Citywide Street Fair passed by a landslide. Cheap cones, cheerful mail, and string lights on every block."
+    }
+  }
+}

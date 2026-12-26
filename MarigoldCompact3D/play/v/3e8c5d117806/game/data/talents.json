@@ -1,0 +1,365 @@
+{
+ "_about": "Starfall levels 1-20 milestones and talents (SF-00 / SF-96; Note's rev2 Chapter 2 table as ruled by Gandor in REV-01 sections 1 and 4).",
+ "SkillCap": {
+  "Tier1To2": 6,
+  "Tier3To4": 8,
+  "Tier3FromLevel": 11
+ },
+ "AbilityCap": 16,
+ "Levels": [
+  {
+   "Level": 1,
+   "TotalXp": 0,
+   "Tier": 1,
+   "Window": "Tier 1: The Shakedown (Days 1-150)",
+   "Reward": "Starting ship station and career kit"
+  },
+  {
+   "Level": 2,
+   "TotalXp": 100,
+   "Tier": 1,
+   "Window": "Tier 1: The Shakedown",
+   "Reward": "Tier 1 Talent",
+   "TalentTier": 1
+  },
+  {
+   "Level": 3,
+   "TotalXp": 300,
+   "Tier": 1,
+   "Window": "Tier 1: The Shakedown",
+   "Reward": "+1 Starting Favor with one port or rival",
+   "MilestonePick": "favor"
+  },
+  {
+   "Level": 4,
+   "TotalXp": 600,
+   "Tier": 1,
+   "Window": "Tier 1: The Shakedown",
+   "Reward": "+1 Ability Score + Tier 1 Talent",
+   "Ability": 1,
+   "TalentTier": 1
+  },
+  {
+   "Level": 5,
+   "TotalXp": 1000,
+   "Tier": 1,
+   "Window": "Tier 1: The Shakedown",
+   "Reward": "Signature Edge (once a cycle, turn a failed station roll into a partial success at a cost)",
+   "Milestone": "signature-edge"
+  },
+  {
+   "Level": 6,
+   "TotalXp": 1500,
+   "Tier": 2,
+   "Window": "Tier 2: The Paper War (Days 150-450)",
+   "Reward": "Tier 2 Talent",
+   "TalentTier": 2
+  },
+  {
+   "Level": 7,
+   "TotalXp": 2100,
+   "Tier": 2,
+   "Window": "Tier 2: The Paper War",
+   "Reward": "Hardened Crew (advantage on checks to resist panic, bribes, or customs intimidation)",
+   "Milestone": "hardened-crew"
+  },
+  {
+   "Level": 8,
+   "TotalXp": 2800,
+   "Tier": 2,
+   "Window": "Tier 2: The Paper War",
+   "Reward": "+1 Ability Score + Tier 2 Talent",
+   "Ability": 1,
+   "TalentTier": 2
+  },
+  {
+   "Level": 9,
+   "TotalXp": 3600,
+   "Tier": 2,
+   "Window": "Tier 2: The Paper War",
+   "Reward": "Brokered Name (+1 to all Diplomacy and Patron negotiation checks)",
+   "Milestone": "brokered-name"
+  },
+  {
+   "Level": 10,
+   "TotalXp": 4500,
+   "Tier": 2,
+   "Window": "Tier 2: The Paper War",
+   "Reward": "Second-Tier Mastery (upgrade one trained skill's station tool bonus by +1)",
+   "MilestonePick": "mastery"
+  },
+  {
+   "Level": 11,
+   "TotalXp": 5500,
+   "Tier": 3,
+   "Window": "Tier 3: The Long Game (Post-Starfall)",
+   "Reward": "Tier 3 Talent (skill rank cap rises from 6 to 8)",
+   "TalentTier": 3
+  },
+  {
+   "Level": 12,
+   "TotalXp": 6600,
+   "Tier": 3,
+   "Window": "Tier 3: The Long Game",
+   "Reward": "+1 Ability Score + Tier 3 Talent",
+   "Ability": 1,
+   "TalentTier": 3
+  },
+  {
+   "Level": 13,
+   "TotalXp": 7800,
+   "Tier": 3,
+   "Window": "Tier 3: The Long Game",
+   "Reward": "Fleet Voice (coordinate wings and turrets at +1; multi-ship squadron play is tabletop only)",
+   "Milestone": "fleet-voice"
+  },
+  {
+   "Level": 14,
+   "TotalXp": 9100,
+   "Tier": 3,
+   "Window": "Tier 3: The Long Game",
+   "Reward": "Tier 3 Talent",
+   "TalentTier": 3
+  },
+  {
+   "Level": 15,
+   "TotalXp": 10500,
+   "Tier": 3,
+   "Window": "Tier 3: The Long Game",
+   "Reward": "Veteran's Ledger (once a span, learn a rival crew's true port, rating, and board)",
+   "Milestone": "veterans-ledger"
+  },
+  {
+   "Level": 16,
+   "TotalXp": 12000,
+   "Tier": 4,
+   "Window": "Tier 4: Beyond Lastlight",
+   "Reward": "+1 Ability Score + Tier 4 Talent",
+   "Ability": 1,
+   "TalentTier": 4
+  },
+  {
+   "Level": 17,
+   "TotalXp": 13600,
+   "Tier": 4,
+   "Window": "Tier 4: Beyond Lastlight",
+   "Reward": "Sector Standing (your ship's word counts as collateral up to 25,000 mk at friendly hubs)",
+   "Milestone": "sector-standing"
+  },
+  {
+   "Level": 18,
+   "TotalXp": 15300,
+   "Tier": 4,
+   "Window": "Tier 4: Beyond Lastlight",
+   "Reward": "Tier 4 Talent",
+   "TalentTier": 4
+  },
+  {
+   "Level": 19,
+   "TotalXp": 17100,
+   "Tier": 4,
+   "Window": "Tier 4: Beyond Lastlight",
+   "Reward": "+1 Ability Score + Tier 4 Talent",
+   "Ability": 1,
+   "TalentTier": 4
+  },
+  {
+   "Level": 20,
+   "TotalXp": 19000,
+   "Tier": 4,
+   "Window": "Tier 4: Beyond Lastlight",
+   "Reward": "Legend of the Tail (+1 to any two abilities, and one permanent sector-wide decree or charter)",
+   "Milestone": "legend-of-the-tail",
+   "LegendAbilities": 2,
+   "MilestonePick": "decree"
+  }
+ ],
+ "Milestones": {
+  "signature-edge": {
+   "Name": "Signature Edge",
+   "Level": 5,
+   "Summary": "Once per 28-day cycle, turn a failed ship-station or span-plot roll into a partial success at a cost."
+  },
+  "hardened-crew": {
+   "Name": "Hardened Crew",
+   "Level": 7,
+   "Summary": "Advantage on checks to resist press-gang panic, bar brawls, bribes, or customs intimidation."
+  },
+  "brokered-name": {
+   "Name": "Brokered Name",
+   "Level": 9,
+   "Summary": "+1 to all Diplomacy, hail, rival-talk, and Patron or commission negotiation checks."
+  },
+  "fleet-voice": {
+   "Name": "Fleet Voice",
+   "Level": 13,
+   "Summary": "+1 to your fighter wing and +1 to ship turrets while your wing is flying, plus +1 to Captain's Tactics. (Commanding a second player ship is tabletop only.)"
+  },
+  "veterans-ledger": {
+   "Name": "Veteran's Ledger",
+   "Level": 15,
+   "Summary": "Once per span on landing, automatically learn one rival captain's true port, rating, and price board. (GM secret faction clocks are tabletop only.)"
+  },
+  "sector-standing": {
+   "Name": "Sector Standing",
+   "Level": 17,
+   "Summary": "Your ship's word counts as 25,000 mk of collateral at friendly hubs for Trust refinancing and hull trade-ins."
+  },
+  "legend-of-the-tail": {
+   "Name": "Legend of the Tail",
+   "Level": 20,
+   "Summary": "+1 to any two abilities (uncapped past 16), plus one permanent sector-wide charter or decree."
+  }
+ },
+ "Decrees": [
+  {
+   "Id": "free-port-charter",
+   "Name": "Free-Port Charter",
+   "Summary": "Permanent waived berthing fees at every port and -2 to customs DCs across all forty systems."
+  },
+  {
+   "Id": "merchant-compact",
+   "Name": "Merchant Compact",
+   "Summary": "Permanent 5% better bulk buy and sell margins on every port exchange across the Tail."
+  },
+  {
+   "Id": "letters-of-marque",
+   "Name": "Letters of Marque",
+   "Summary": "Permanent +25% prize and salvage money from beaten raiders and +1 standing with the four polities."
+  }
+ ],
+ "Talents": [
+  {
+   "Id": "trim-the-margin",
+   "Name": "Trim the Margin",
+   "Tier": 1,
+   "TabletopOnly": false,
+   "Summary": "Once per port visit, when buying or selling bulk goods, prevent the exchange price from moving against you on the first two lots."
+  },
+  {
+   "Id": "jury-rig",
+   "Name": "Jury-Rig",
+   "Tier": 1,
+   "TabletopOnly": false,
+   "Summary": "Once per span, patch 1 hull point or clear a damaged drive, at the service dock or stranded where there is none, without repair fees or spare parts."
+  },
+  {
+   "Id": "clean-manifest",
+   "Name": "Clean Manifest",
+   "Tier": 1,
+   "TabletopOnly": false,
+   "Summary": "Gain Advantage on Admin checks to clear customs when carrying legal or grey-market freight (no contraband aboard)."
+  },
+  {
+   "Id": "quick-burn",
+   "Name": "Quick Burn",
+   "Tier": 1,
+   "TabletopOnly": false,
+   "Summary": "When rolling Pilot in ship combat to shift range bands or break off, add +2 to Defence until your next round even if the roll fails."
+  },
+  {
+   "Id": "ear-to-the-dock",
+   "Name": "Ear to the Dock",
+   "Tier": 1,
+   "TabletopOnly": false,
+   "Summary": "Waiting a day in port or asking around in a port bar needs no Streetwise roll; you automatically hear an active market shift or trade tip."
+  },
+  {
+   "Id": "first-through-the-hatch",
+   "Name": "First Through the Hatch",
+   "Tier": 1,
+   "TabletopOnly": false,
+   "Summary": "Act at the head of your boarding party and add +2 damage on your first hit in every boarding fight."
+  },
+  {
+   "Id": "shadow-bulkhead",
+   "Name": "Shadow Bulkhead",
+   "Tier": 2,
+   "TabletopOnly": false,
+   "Summary": "Hide up to 2 lots of Contraband, Arms, or Dreamleaf from standard customs scans: you roll with Advantage, and up to 2 lots stay hidden if searched."
+  },
+  {
+   "Id": "cold-calculation",
+   "Name": "Cold Calculation",
+   "Tier": 2,
+   "TabletopOnly": false,
+   "Summary": "Once per 28-day cycle, when negotiating a commission, force a second look at the terms for +10% pay or +1 Favor with no roll."
+  },
+  {
+   "Id": "overpressure-drive",
+   "Name": "Overpressure Drive",
+   "Tier": 2,
+   "TabletopOnly": false,
+   "Summary": "Once per span cooldown, push a 1-span drive across a 2-reach jump; pass Mechanic DC 14 afterward or take 2 hull damage."
+  },
+  {
+   "Id": "target-the-turret",
+   "Name": "Target the Turret",
+   "Tier": 2,
+   "TabletopOnly": false,
+   "Summary": "In ship combat, called shots at a foe's turrets, shields, or drive take -2 to hit (instead of -4), and shield hits drop soak by at least 2."
+  },
+  {
+   "Id": "field-surgeon",
+   "Name": "Field Surgeon",
+   "Tier": 2,
+   "TabletopOnly": false,
+   "Summary": "In a boarding fight, patching a hurt or downed ally is a free action (the medic still fires) and automatically restores 1d6 + Medic HP."
+  },
+  {
+   "Id": "coalition-broker",
+   "Name": "Coalition Broker",
+   "Tier": 3,
+   "TabletopOnly": true,
+   "Summary": "Hold competing pacts with two rival powers at once without suspicion until one is betrayed. (Tabletop only: multi-patron suspicion clocks are a table GM rule.)"
+  },
+  {
+   "Id": "wing-commander",
+   "Name": "Wing Commander",
+   "Tier": 3,
+   "TabletopOnly": false,
+   "Summary": "When flying a fighter wing, your wing gains +2 to hit and intercepts one incoming missile or turret hit against your hull each round."
+  },
+  {
+   "Id": "deep-range-plot",
+   "Name": "Deep-Range Plot",
+   "Tier": 3,
+   "TabletopOnly": false,
+   "Summary": "Gain Advantage on Astrogation checks for 2- and 3-reach spans; on a miss, arrive on time at 10% extra fuel cost instead of losing days."
+  },
+  {
+   "Id": "unshakeable-paper",
+   "Name": "Unshakeable Paper",
+   "Tier": 3,
+   "TabletopOnly": false,
+   "Summary": "Once per campaign, negate a missed-payment penalty or Trust repossession notice outright through legal counter-filing (Admin DC 15)."
+  },
+  {
+   "Id": "chart-the-dark",
+   "Name": "Chart the Dark",
+   "Tier": 4,
+   "TabletopOnly": false,
+   "Summary": "Cut 3-reach span travel time from seven days to five. (Plotting beyond Lastlight into uncharted space off the 40-system chart is tabletop only.)"
+  },
+  {
+   "Id": "fleet-tactician",
+   "Name": "Fleet Tactician",
+   "Tier": 4,
+   "TabletopOnly": false,
+   "Summary": "Captain's Order lets up to two failed ship-station rolls reroll in the same combat round. (Allied squadron ships are tabletop only.)"
+  },
+  {
+   "Id": "name-on-the-hull",
+   "Name": "Name on the Hull",
+   "Tier": 4,
+   "TabletopOnly": false,
+   "Summary": "Once per 28-day cycle, invoke your ship's name across all forty systems for free berthing and wholesale fuel, or safe passage past a picket."
+  }
+ ],
+ "TabletopNotes": [
+  "Coalition Broker (Tier 3 Talent): Tabletop only. Holding secret competing pacts with suspicion clocks belongs to the GM's table ledger.",
+  "Fleet Voice (Level 13 Milestone) & Fleet Tactician (Tier 4 Talent): Wing coordination and two-station rerolls work in the game; multi-ship player squadrons are tabletop only.",
+  "Veteran's Ledger (Level 15 Milestone): Automatically tracks rival captains and refreshes their port price boards each span; unscripted GM faction clocks are tabletop only.",
+  "Chart the Dark (Tier 4 Talent): Cuts 3-reach travel in the Long from 7 days to 5; expeditions beyond Lastlight off the 40-system map are tabletop only."
+ ]
+}

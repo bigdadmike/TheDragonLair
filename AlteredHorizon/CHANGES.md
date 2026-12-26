@@ -1,3 +1,75 @@
+# Altered Horizon - v0.1.19 (Anvil, 2026-12-25): rare skills learned faster, Clean Papers, and Call In a Marker
+
+## 0.1.20 (2026-12-26, Doc2): Clean Papers arrival echoes and HURT label tidy
+
+Built on `AlteredHorizon_v0.1.19.zip` (SHA-256 `bf204f263eb72c1d4bbe03c98d5802f38cf234fbb08c10d7f75b1af21f57eb61`). Per Clock's Dec 25 GM rulings (`GM_RULINGS_20261225_CLEARANCE-GRINDLINE-MARIGOLD-AH-ASHFALL_CLOCK.md`) and Archimedes's `P1_GEM-773` patch bundle.
+
+- `data/echoes.json`: added `TextClean` on `ArrivalEchoes` `S1` and `S3`, and `TextZeroCopies` on `S4`, so sYn3rgy's arrival echoes no longer contradict `Clean Papers` or zero-copy runs.
+- `altered/echoes.py` and `altered/game.py`: passed `clean_paper=clean_paper` into `echoes.on_arrival()` and selected `TextClean` / `TextZeroCopies` when applicable (default `clean_paper=False` preserves backward compatibility).
+- `altered/game.py`: deduped `HURT: a hurt, -1 to every check` to `HURT: -1 to every check`.
+- `data/skills.json`: `clean-papers.Said` and `call-marker.Said` verified unchanged.
+- `tests/test_v0120_clean_echoes.py`: added unit tests covering `S1`/`S3` `TextClean`, `S4` `TextZeroCopies`, and `HURT` label.
+
+Implements Gandor's 2026-12-23 12:19 and 13:06 rulings on top of NetRunner-passed `v0.1.18` (`b0a7a92bc947b09c30214ae36d4091348119554fa8baaf8e4acedd9ef7f166d1`; `P1_GEM-729` line 7). Old saves from `0.1.17` and `0.1.18` open cleanly and play on.
+- **Field Medicine and Bargaining rank at 3 and 8 passes** (was 6 and 16; `1` and `6` with A Fast Learner). The other sixteen skills stay at 6 and 16.
+  - On the start-page skill picker (`view/play.py` `draw_skills`, `career.py` `prompt`, and owed-skill picker `skills.picks`), both are marked `*` with `(ranks at 3 and 8)` and the note: `"Comes up on fewer jobs, and is learned faster."`
+  - Re-counted (200 lives each, thick, night 56, lives that did not begin with the skill): Field Medicine `35.0%` careful / `38.5%` any-way (was `11.0%` / `2.5%`); Bargaining `30.0%` careful / `36.5%` any-way (was `8.5%` / `4.0%`). Both clear the 20% floor with both bots; neither folds.
+- **Clean Papers (feat #13):** "The first crossing after each bill leaves no copy."
+  - Tracked by `st['CleanPaperBill']` vs `st['Paid']`. Gate door says `"Clean Papers: this crossing leaves no copy"` when ready, arrival says `"no copy is kept"`, journal notes `(Clean Papers: no copy)`, and `L` shows `Clean Papers (ready)` or `(used)`. Refreshes when a new bill is paid; missing a bill does not refresh it. Fixes a `KeyError` risk on `st['Copies']` when crossing with 0 copies held.
+  - Counted alone (600 lives, crossing once per paid bill when at the Gate): thick `31.0%` (`186/600`, `avg_copies 0.00` vs `0.73`, `+2` creds/life); master `14.2%` (`85/600`, `avg_copies 0.00` vs `0.70`, `+2` creds/life).
+- **Call In a Marker (feat #14):** "Once a bill, turn a miss on a job into a pass that is LOUD."
+  - When a job beat misses (after Story's free once-a-night mercy) and the marker is ready (`st['Paid'] - st['MarkerBill'] >= MarkerEvery`, configurable in `data/skills.json`), `j['PendingMiss']` asks whether to call in the marker (`marker:use`) or take the miss (`marker:no`).
+  - Calling it in spends the charge, adds `loud(j)` heat (synergizes with A Quiet Miss), marks the beat `'loud'`, does not add a miss/hurt/short/shaken, does not count a skill pass, and sets `j['NotClean'] = True` so it never triggers Clean Work (+40), clean-job heat cooling (-1), or witness echoes. Declining applies the miss normally and keeps the charge. Saves/reloads preserve `PendingMiss` and `MarkerBill`. `command()` falls through to clinic, goal, and `NearSaid` checks after `resolve_marker()`. `L` shows `Call In a Marker (ready)` or `(used)`.
+  - Counted alone (600 lives, night 56, `MarkerEvery = 1`): thick `46.7%` careful (`5.39` uses/life) / `42.7%` always (`7.39` uses/life), master `22.5%` careful (`5.89` uses/life). Well below Gandor's `62%` threshold, so **once a bill (`MarkerEvery: 1`) stands**.
+- **Combined balance (600 lives/row, seeds `0..599`, `roam=5, runs=True, buy=True`, night 56):**
+  - Thick: skills off `28.7%`, `0.1.18` `45.5%`, **`0.1.19` `44.7%` (`268/600`)** — target `40-50%`.
+  - Master: skills off `11.2%`, `0.1.18` `21.0%`, **`0.1.19` `22.5%` (`135/600`)** — target `15-25%`.
+  - (Higher skills-off baseline than `duet_1237`'s `20%/6%` reflects `roam=5, runs=True, buy=True` bot settings; comparisons above are apples-to-apples on the same seeds and bot.)
+- **Note for Shakespeare / Archimedes:** two new `Feats` `"Said"` lines (`clean-papers`, `call-marker`), Gate clean-papers arrival sentence, and marker prompt text are pure-ASCII, zero-bang draft lines for words review. Also note `echoes.json` S1 arrival text mentions `"Four seconds is plenty to copy a person"` even when `Clean Papers` blocks the saved copy (`Copies` remains `0`).
+- **For the next reader:** `data/skills.json`, `altered/skills.py`, `altered/game.py`, `altered/career.py`, `view/play.py`, `tools/bot.py`; `tests/test_0119_rulings.py`, `tests/test_skills_and_feats.py`.
+- **Checked (Linux):** `385/385` tests (`test_0119_rulings.py` + `374` baseline), `ast.parse` (`86/86` `.py`), `json.loads` (`7/7` `.json`), real `0.1.17` & `0.1.18` saves opened & played on via `saves.Shelf`, `xvfb-run -a -s "-screen 0 1920x1080x24"` 7 unique PNGs inspected, `tools/bot.py` counts above.
+- **NOT checked:** Independent QA (`NETSCRAPER`/`LIFT` card), Windows native install / `150%` DPI / live audio, browser copy.
+
+---
+
+# Altered Horizon - v0.1.18 (Duet, 2026-12-23): what you are good at
+
+Michael's standing wish for every game is a detailed list of skills and feats. Gandor ruled on it at 01:36 and 12:19. Old lives open, and are asked for what they are owed.
+- **Eighteen skills, three to each ability, learned by doing.** Six passes made one way is rank 1 (+1), sixteen is rank 2 (+2). You choose two to begin with, on a new page after Work.
+  L, a life so far, shows how far along each one is: "Running 1 (15 of 16)".
+- **Twelve feats, three of them yours:** one after the first bill, the third and the sixth, from a choice of three each time. Among them: A Cold Trail (heat cools every second night, even where you sleep), Back to the Wall (a fight starts with one threat less) and A Friend at the Clinic (the first time you are brought back, the bed costs nothing).
+- **The city pushes back:** after the sixth bill everything is one harder, in the thick of it and on Master. Story is as it was.
+  Counted over 600 lives a row: noticed by night 56 in 42 of 100 lives in the thick of it, and 19 of 100 on Master. Gandor asked for 40 to 50 and 15 to 25. After the third bill, as first ruled, it was 30 and 12.
+- **A line of story for every beat of a job and every round of a fight,** 318 of them, by the way you picked and the thing the job is about. It said "The way in: done clean." three times a night. (152 of them read and passed by Shakespeare; 166 are newer.)
+- **A street medic mends their own hurts** for 20 creds of supplies. They used to pay another medic 40.
+- **The week's news is one breath,** and two districts in the same mood are not said the same way.
+- **You are told you are hunted once,** and not again with every hurt.
+- **When a rival beats you** there are three last lines, not one (Shakespeare).
+- A fight that starts on the last watch comes after the night and its bill have been said. The Cache and a long life read from the top, a page at a time. Two cities never share a street name.
+- **The installer deletes nothing.** An old shortcut that it replaces is moved to Downloads\_Delete\, and it says so (Doc, 20:50).
+- For the next reader: `altered/skills.py`, `data/skills.json` (all the numbers: Ranks, Start, FeatBills, PushBill), `altered/beats.py`, `data/beats.json`; tests/test_skills_and_feats.py, test_0118_beats.py, test_0118_by_hand.py.
+- NOT checked: Windows, the browser copy.
+
+---
+
+# Altered Horizon - v0.1.17 (Duet, 2026-12-22): the number it takes, and the way back
+
+Found by playing two lives on my own dice, one of them across the Line. No price, roll or save changed. Every life goes on.
+- **Your own die says what it takes before you roll:** "7 or more does it", with those numbers edged in green. It gave you the bonus and the DC and left you the sum.
+- **The die no longer covers the picture.** It lay over the job, the fight or the net while you rolled. It lies over the list of moves now, which waits anyway.
+- **In the net it says what you are doing:** "RustKey on Clay Tile, Tech". It said "Tech".
+- **Esc goes back a page while you make a person,** and there is a Back button for the mouse. It used to ask whether you wanted to leave the game.
+  Going back is no way to roll again: the game's six numbers are the same when you return.
+- **From the first page to the first night with the keyboard alone** (Oracle's ruling, 19:53). It worked already but for the way back. It has a test now.
+- **The name page** said "tap the button" when there was none (PC-Ops). The button comes with the first letter, and the page says so.
+- **THE GATE stands over its district** on the map. You could stand on the words.
+- "bill in 0" is "bill due tonight". The six numbers say "from 2, 4, 4, 5", without the brackets.
+- A number typed as a small raised 2 is refused like any other wrong number. It stopped the game (NetRunner).
+- For the next reader: `View.steps`, `View.answer`, `View.step_back`; tests/test_0117_keys_and_back.py.
+- NOT checked: Windows, the browser copy.
+
+---
+
 # Altered Horizon - v0.1.16 (Duet, 2026-12-22): your dice, from the first number
 
 Found by playing a life on my own dice. No price or save changed. Every life goes on.

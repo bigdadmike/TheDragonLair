@@ -19,7 +19,7 @@
    "employer": "Midtown Mailroom & Logistics",
    "title": "Steady Intern",
    "flavor_line": "Sort forty floors of interoffice envelopes; pay clears every Friday on the dot.",
-   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
+   "effect_line": "Shifts pay $15 more. $100 on your first day.",
    "tier1_shift_pay_delta": 15,
    "signing_cash": 100
   },
@@ -30,7 +30,7 @@
    "employer": "Crosstown Tower Executive Floor",
    "title": "Visible Intern",
    "flavor_line": "Lower pay, sharper lanyards, and three vice presidents who know your coffee order.",
-   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
+   "effect_line": "Shifts pay $10 less. +6 Clout, and +1 on your first interview.",
    "tier1_shift_pay_delta": -10,
    "starting_standing_delta": 6,
    "tier2_interview_bonus": 1
@@ -42,7 +42,7 @@
    "employer": "Northgate Civic Annex",
    "title": "Part-Time Policy Intern",
    "flavor_line": "Quiet desk near the reading room and a supervisor who leaves you time for night class.",
-   "effect_line": "T1 Shifts -$15 and -1h (7h); +5 starting Credentials.",
+   "effect_line": "Shifts are an hour shorter (7 hours) and pay $15 less. +5 Credentials.",
    "tier1_shift_pay_delta": -15,
    "tier1_shift_hours_delta": -1,
    "starting_cred": 5
@@ -54,7 +54,7 @@
    "employer": "Crosstown Transit IT Desk",
    "title": "Ticket-Queue Helpdesk",
    "flavor_line": "Reset fare-gate terminals and badge printers; steady check and zero startup drama.",
-   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
+   "effect_line": "Shifts pay $15 more. $100 on your first day.",
    "tier1_shift_pay_delta": 15,
    "signing_cash": 100
   },
@@ -65,7 +65,7 @@
    "employer": "CloudBox Support Pod",
    "title": "Launch-Team Helpdesk",
    "flavor_line": "Lean starting wage, loud launch war-room, and direct sightlines to lead engineers.",
-   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
+   "effect_line": "Shifts pay $10 less. +6 Clout, and +1 on your first interview.",
    "tier1_shift_pay_delta": -10,
    "starting_standing_delta": 6,
    "tier2_interview_bonus": 1
@@ -77,7 +77,7 @@
    "employer": "Northgate Campus Lab",
    "title": "Night-Shift Helpdesk",
    "flavor_line": "Short seven-hour lab watches with free server access between student printer jams.",
-   "effect_line": "T1 Shifts -$15 and -1h (7h); +5 starting Credentials.",
+   "effect_line": "Shifts are an hour shorter (7 hours) and pay $15 less. +5 Credentials.",
    "tier1_shift_pay_delta": -15,
    "tier1_shift_hours_delta": -1,
    "starting_cred": 5
@@ -89,7 +89,7 @@
    "employer": "Southside Municipal Fleet",
    "title": "Yard Apprentice",
    "flavor_line": "Grease fittings, brake pads, and clean overtime slips straight from the city garage.",
-   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
+   "effect_line": "Shifts pay $15 more. $100 on your first day.",
    "tier1_shift_pay_delta": 15,
    "signing_cash": 100
   },
@@ -100,7 +100,7 @@
    "employer": "Harborline Tower Crew",
    "title": "Commercial Apprentice",
    "flavor_line": "Haul conduit beside the master foremen who hand out the next tier's union cards.",
-   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
+   "effect_line": "Shifts pay $10 less. +6 Clout, and +1 on your first interview.",
    "tier1_shift_pay_delta": -10,
    "starting_standing_delta": 6,
    "tier2_interview_bonus": 1
@@ -112,7 +112,7 @@
    "employer": "Crosstown Union Hall",
    "title": "Classroom-Track Apprentice",
    "flavor_line": "Seven-hour shop floor shifts paired with afternoon blueprint drills at the Hall.",
-   "effect_line": "T1 Shifts -$15 and -1h (7h); +5 starting Credentials.",
+   "effect_line": "Shifts are an hour shorter (7 hours) and pay $15 less. +5 Credentials.",
    "tier1_shift_pay_delta": -15,
    "tier1_shift_hours_delta": -1,
    "starting_cred": 5
@@ -121,10 +121,10 @@
    "id": "jo_hlth_a",
    "path": "healthcare",
    "archetype": "steady",
-   "employer": "MedLoop Urgent Care",
+   "employer": "MediLoop Urgent Care",
    "title": "Full-Shift Orderly",
    "flavor_line": "Busy lobby, clean linoleum, and an extra fifteen bucks a shift plus signing cash.",
-   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
+   "effect_line": "Shifts pay $15 more. $100 on your first day.",
    "tier1_shift_pay_delta": 15,
    "signing_cash": 100
   },
@@ -135,7 +135,7 @@
    "employer": "Harborline General",
    "title": "Triage-Desk Orderly",
    "flavor_line": "Front-desk intake beside senior charge nurses who remember steady hands under pressure.",
-   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
+   "effect_line": "Shifts pay $10 less. +6 Clout, and +1 on your first interview.",
    "tier1_shift_pay_delta": -10,
    "starting_standing_delta": 6,
    "tier2_interview_bonus": 1
@@ -147,7 +147,7 @@
    "employer": "Northgate Teaching Clinic",
    "title": "Study-Track Orderly",
    "flavor_line": "Shorter shifts across the quad from the medical library and five credits on day one.",
-   "effect_line": "T1 Shifts -$15 and -1h (9h); +5 starting Credentials.",
+   "effect_line": "Shifts are an hour shorter (9 hours) and pay $15 less. +5 Credentials.",
    "tier1_shift_pay_delta": -15,
    "tier1_shift_hours_delta": -1,
    "starting_cred": 5
@@ -159,7 +159,7 @@
    "employer": "Crosstown Herald Classifieds",
    "title": "Layout Assistant",
    "flavor_line": "Paste ad blocks and proof obituaries; dull copy, dependable weekly envelope.",
-   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
+   "effect_line": "Shifts pay $15 more. $100 on your first day.",
    "tier1_shift_pay_delta": 15,
    "signing_cash": 100
   },
@@ -170,7 +170,7 @@
    "employer": "Harborline Studio Lot",
    "title": "Production Runner",
    "flavor_line": "Haul cables and cue cards on live sets where every showrunner learns your name.",
-   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
+   "effect_line": "Shifts pay $10 less. +6 Clout, and +1 on your first interview.",
    "tier1_shift_pay_delta": -10,
    "starting_standing_delta": 6,
    "tier2_interview_bonus": 1
@@ -182,7 +182,7 @@
    "employer": "Public Access Channel 9",
    "title": "Evening Booth Tech",
    "flavor_line": "Five-hour studio shifts with free access to the editing bay once the broadcast ends.",
-   "effect_line": "T1 Shifts -$15 and -1h (5h); +5 starting Credentials.",
+   "effect_line": "Shifts are an hour shorter (5 hours) and pay $15 less. +5 Credentials.",
    "tier1_shift_pay_delta": -15,
    "tier1_shift_hours_delta": -1,
    "starting_cred": 5
@@ -194,7 +194,7 @@
    "employer": "Southside Credit Union",
    "title": "Counter Teller",
    "flavor_line": "Count crisp bills behind clean brass bars; honest pay and a hundred-dollar welcome.",
-   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
+   "effect_line": "Shifts pay $15 more. $100 on your first day.",
    "tier1_shift_pay_delta": 15,
    "signing_cash": 100
   },
@@ -205,7 +205,7 @@
    "employer": "CTSE Floor Clearinghouse",
    "title": "Runner & Clerk",
    "flavor_line": "Carry XTWN and CRSC trade slips past senior brokers who promote from the floor.",
-   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
+   "effect_line": "Shifts pay $10 less. +6 Clout, and +1 on your first interview.",
    "tier1_shift_pay_delta": -10,
    "starting_standing_delta": 6,
    "tier2_interview_bonus": 1
@@ -217,7 +217,7 @@
    "employer": "Northgate Tax Clinic",
    "title": "Audit Prep Clerk",
    "flavor_line": "Short seasonal shifts filing neighborhood returns while you study for your license.",
-   "effect_line": "T1 Shifts -$15 and -1h (7h); +5 starting Credentials.",
+   "effect_line": "Shifts are an hour shorter (7 hours) and pay $15 less. +5 Credentials.",
    "tier1_shift_pay_delta": -15,
    "tier1_shift_hours_delta": -1,
    "starting_cred": 5
@@ -229,7 +229,7 @@
    "employer": "QuickCup Midtown Flagship",
    "title": "Opening Barista",
    "flavor_line": "Five-thirty espresso rush, steady tip jar, and a hundred-dollar apron bonus up front.",
-   "effect_line": "T1 Shifts +$15; +$100 signing cash ($450 start).",
+   "effect_line": "Shifts pay $15 more. $100 on your first day.",
    "tier1_shift_pay_delta": 15,
    "signing_cash": 100
   },
@@ -240,7 +240,7 @@
    "employer": "Harborline Grand Lounge",
    "title": "Front-of-House Barista",
    "flavor_line": "Pour cortados for hotel managers and regular food critics who open upstairs doors.",
-   "effect_line": "T1 Shifts -$10; +6 Workplace Standing, +1 T2 Interview.",
+   "effect_line": "Shifts pay $10 less. +6 Clout, and +1 on your first interview.",
    "tier1_shift_pay_delta": -10,
    "starting_standing_delta": 6,
    "tier2_interview_bonus": 1
@@ -252,7 +252,7 @@
    "employer": "Northgate Bookshop Cafe",
    "title": "Quiet-Shift Barista",
    "flavor_line": "Six-hour afternoon pours with a quiet corner stool for textbooks between customers.",
-   "effect_line": "T1 Shifts -$15 and -1h (6h); +5 starting Credentials.",
+   "effect_line": "Shifts are an hour shorter (6 hours) and pay $15 less. +5 Credentials.",
    "tier1_shift_pay_delta": -15,
    "tier1_shift_hours_delta": -1,
    "starting_cred": 5
@@ -264,7 +264,7 @@
    "employer": "Southside Flea & Delivery",
    "title": "Weekend Reseller",
    "flavor_line": "Flip tested lamps and run local parcels; reliable cash flow right out of the gate.",
-   "effect_line": "T1 Shifts +$8; +$100 signing cash ($450 start).",
+   "effect_line": "Shifts pay $8 more. $100 on your first day.",
    "tier1_shift_pay_delta": 8,
    "signing_cash": 100
   },
@@ -275,7 +275,7 @@
    "employer": "Midtown Co-Work Desk",
    "title": "Pitch-Night Hustler",
    "flavor_line": "Thin early margin, loud espresso bar, and six Crosstown angel contacts on your phone.",
-   "effect_line": "T1 Shifts -$5; +6 Workplace Standing, +1 T2 Interview.",
+   "effect_line": "Shifts pay $5 less. +6 Clout, and +1 on your first interview.",
    "tier1_shift_pay_delta": -5,
    "starting_standing_delta": 6,
    "tier2_interview_bonus": 1
@@ -287,7 +287,7 @@
    "employer": "Harborline Small-Biz Incubator",
    "title": "Workshop Hustler",
    "flavor_line": "Three-hour bench days plus free accounting clinics that kick off your credentials.",
-   "effect_line": "T1 Shifts -$8 and -1h (3h); +5 starting Credentials.",
+   "effect_line": "Shifts are an hour shorter (3 hours) and pay $8 less. +5 Credentials.",
    "tier1_shift_pay_delta": -8,
    "tier1_shift_hours_delta": -1,
    "starting_cred": 5
@@ -303,7 +303,7 @@
    "max_pawn_value": 40,
    "bonus_regular_hours_monday": 1,
    "counts_for_idle_pay": false,
-   "effect_line": "+1 Regular Hour every Monday (41h base; no Idle Pay).",
+   "effect_line": "+1 hour every Monday. If you don't use it, nobody pays you for it.",
    "flavor_line": "Brushed steel flask that keeps morning roast hot past the Southside bridge."
   },
   {
@@ -315,7 +315,7 @@
    "max_pawn_value": 40,
    "interview_bonus": 1,
    "starting_standing_delta": 1,
-   "effect_line": "+1 to all Promotion Interviews; +1 starting Standing.",
+   "effect_line": "+1 on every interview, and +1 Clout from the start.",
    "flavor_line": "Clean navy wool from Pawn & Refurb with every brass button still stitched tight."
   },
   {
@@ -327,7 +327,7 @@
    "max_pawn_value": 40,
    "study_tuition_discount_pct": 15,
    "first_weekly_study_cred_bonus": 1,
-   "effect_line": "-15% Study tuition; +1 Cred on your first Study each week.",
+   "effect_line": "Classes cost 15% less. +1 Credentials the first time you study each week.",
    "flavor_line": "Hairline corner crack, fresh battery, and every Northgate syllabus loaded."
   },
   {
@@ -339,7 +339,7 @@
    "max_pawn_value": 40,
    "weekly_upkeep_discount": 15,
    "free_nudge_per_act": 1,
-   "effect_line": "-$15 weekly upkeep; 1 free +/-1 space nudge per Act.",
+   "effect_line": "$15 less to pay every week. Once an act, move one square more or less.",
    "flavor_line": "Scuffed green fare card that beeps clean even when the bus is already rolling."
   },
   {
@@ -351,7 +351,7 @@
    "max_pawn_value": 40,
    "sunday_joy_bonus": 1,
    "block_first_ot_burnout_season": true,
-   "effect_line": "+1 Joy every Sunday Upkeep; blocks 1st Overtime Burnout.",
+   "effect_line": "+1 Joy every Sunday. The first Burnout from overtime doesn't count.",
    "flavor_line": "Turns a packed Crosstown express car into a quiet room with decent music."
   },
   {
@@ -363,7 +363,7 @@
    "max_pawn_value": 40,
    "free_manual_exchange_per_act": 1,
    "ctse_dividend_bonus_pct": 10,
-   "effect_line": "1 free (0h) Exchange visit per Act; +10% CTSE dividends.",
+   "effect_line": "One free trip to the Exchange, where stocks are sold, each act. Your stocks pay you 10% more.",
    "flavor_line": "Narrow ruled notebook tracking XTWN swings and every dividend down to the cent."
   },
   {
@@ -374,7 +374,7 @@
    "starter_gear": true,
    "max_pawn_value": 40,
    "cancel_first_weather_transit_herald_per_act": true,
-   "effect_line": "Cancels 1st negative Weather or Transit Herald each Act.",
+   "effect_line": "The first bad weather or bad train news in each act misses you.",
    "flavor_line": "Sturdy windproof ribs tucked in your bag for Crosstown's surprise downpours."
   },
   {
@@ -386,7 +386,7 @@
    "max_pawn_value": 40,
    "weekly_food_discount": 15,
    "immune_hangry_act1": true,
-   "effect_line": "-$15 weekly food cost ($45); immune to Hangry in Act 1.",
+   "effect_line": "Food costs $15 less every week. You can't get Hangry in Act 1.",
    "flavor_line": "Three stacked steel tins of home-cooked lunch that beat every vending machine."
   }
  ],

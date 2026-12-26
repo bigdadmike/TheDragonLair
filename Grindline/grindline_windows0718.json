@@ -1,0 +1,201 @@
+{
+ "_about": "Words for the 0.7.18 promotion window, the retire window and your people. Shakespeare, 2026-12-22 (GRL_r2-and-0.7.18-windows_words_SHK_v1.json, used as delivered).",
+ "promotion": {
+  "title": "You Got It",
+  "job": "{job}",
+  "how_to_use": "Job name large, then the line below it, then what changed.",
+  "what_changed": "Shifts pay ${new_pay} now. They paid ${old_pay}.",
+  "new_card": "{card} joins your deck.",
+  "button": "Tell Everybody",
+  "skipped_the_line": "You skipped the line to get here. Be nice to the line.",
+  "lines_by_career": {
+   "corporate": {
+    "Analyst": {
+     "tier": 2,
+     "line": "You have your own chair now. It goes up and down. The down part works."
+    },
+    "Lead": {
+     "tier": 3,
+     "line": "Four people look at you when the room goes quiet. You used to look at someone too."
+    },
+    "Manager": {
+     "tier": 4,
+     "line": "Your calendar is full until spring. You didn't put any of it there."
+    },
+    "Sr. Director": {
+     "tier": 5,
+     "line": "The new office has a door. People knock on it, and you say come in, and they do."
+    },
+    "VP": {
+     "tier": 6,
+     "line": "Your name is on the wall by the elevator. Someone has already asked you where the bathroom is."
+    }
+   },
+   "tech": {
+    "Jr. Dev": {
+     "tier": 2,
+     "line": "They gave you the keys to the code. Please don't touch the file called DO NOT TOUCH."
+    },
+    "SysAdmin": {
+     "tier": 3,
+     "line": "Every machine in the building is yours to look after. They all have names. One of them is Kevin."
+    },
+    "Cloud Arch": {
+     "tier": 4,
+     "line": "You draw boxes and lines now, and other people build them. The lines are the hard part."
+    },
+    "Principal": {
+     "tier": 5,
+     "line": "People save their worst problem all week so they can ask you on Friday."
+    },
+    "CTO": {
+     "tier": 6,
+     "line": "You run the whole department. Your mother still calls you when her printer stops."
+    }
+   },
+   "trades": {
+    "Courier": {
+     "tier": 2,
+     "line": "A van, a route and a list. By Thursday you know every dog on Canal Street."
+    },
+    "Electrician": {
+     "tier": 3,
+     "line": "Somebody flips a switch across town and the light comes on. That was you."
+    },
+    "Foreman": {
+     "tier": 4,
+     "line": "You carry the clipboard now. Your knees would like to thank you."
+    },
+    "Master Tech": {
+     "tier": 5,
+     "line": "They call you when the last three people couldn't find it. You find it. It was a loose screw."
+    },
+    "Union Boss": {
+     "tier": 6,
+     "line": "Two thousand people sent you in to talk for them. Wear the good boots."
+    }
+   },
+   "healthcare": {
+    "EMT": {
+     "tier": 2,
+     "line": "The siren is yours. So is the part where you stay calm so that other people can."
+    },
+    "RN": {
+     "tier": 3,
+     "line": "Twelve patients, one pen, and somehow you know all their names by noon."
+    },
+    "Nurse Prac": {
+     "tier": 4,
+     "line": "People tell you what's wrong, and now you're the one who writes down what to do about it."
+    },
+    "Surgeon": {
+     "tier": 5,
+     "line": "Steady hands, a quiet room, and somebody's family in the hall. You go out and tell them it went well."
+    },
+    "Chief Medical": {
+     "tier": 6,
+     "line": "The whole hospital is yours to worry about. You still stop and hold the elevator for the bed."
+    }
+   },
+   "creator": {
+    "Editor": {
+     "tier": 2,
+     "line": "You cut out the boring parts for a living now. Your friends would like you to do dinner next."
+    },
+    "Producer": {
+     "tier": 3,
+     "line": "You make the calls, find the money and buy the sandwiches. Mostly it's the sandwiches."
+    },
+    "Showrunner": {
+     "tier": 4,
+     "line": "It was a thing you said in the shower once. Now sixty people are building it."
+    },
+    "Studio Head": {
+     "tier": 5,
+     "line": "Someone brings you ideas all day. You remember what it cost to walk in with one, so you listen."
+    },
+    "Mogul": {
+     "tier": 6,
+     "line": "There's a building with your name on it. You still read the comments. You should stop."
+    }
+   },
+   "finance": {
+    "Jr. Broker": {
+     "tier": 2,
+     "line": "Your own desk, your own phone and a tie that fits. The phone is ringing."
+    },
+    "Quant": {
+     "tier": 3,
+     "line": "You found a pattern nobody else saw. It's on a napkin. Please don't lose the napkin."
+    },
+    "Fund Mgr": {
+     "tier": 4,
+     "line": "Other people's savings are in your hands now. You sleep a little less, and that's how it should be."
+    },
+    "Partner": {
+     "tier": 5,
+     "line": "Your name goes on the door, fourth from the left. You went back down to look at it twice."
+    },
+    "Market Maker": {
+     "tier": 6,
+     "line": "When you buy, the ticker moves. Mind your elbows."
+    }
+   },
+   "hospitality": {
+    "Line Cook": {
+     "tier": 2,
+     "line": "You're on the line now. It's hot, it's loud, and nobody has ever been this hungry."
+    },
+    "Sous Chef": {
+     "tier": 3,
+     "line": "The chef points, and you already have it in your hand. That's the job."
+    },
+    "Head Chef": {
+     "tier": 4,
+     "line": "It's your kitchen. The first thing you do is fix the shelf everybody hits their head on."
+    },
+    "Restaurateur": {
+     "tier": 5,
+     "line": "Your own place, your own sign and your own leak in the ceiling. Table four loves the soup."
+    },
+    "Hospitality Group": {
+     "tier": 6,
+     "line": "Six kitchens, and one of them still makes your grandmother's rice the way she did."
+    }
+   },
+   "entrepreneur": {
+    "Reseller": {
+     "tier": 2,
+     "line": "You bought a lamp for five and sold it for thirty. Now there are forty lamps in your hall."
+    },
+    "Consultant": {
+     "tier": 3,
+     "line": "People pay you to tell them what they already knew. The trick is telling them kindly."
+    },
+    "Agency": {
+     "tier": 4,
+     "line": "You hired somebody. They have questions. You used to be the one with questions."
+    },
+    "Founder": {
+     "tier": 5,
+     "line": "It has a name, a logo and a couch from the curb. It's yours, and it's real."
+    },
+    "Serial Exit": {
+     "tier": 6,
+     "line": "You built it, sold it and slept for two days. Then you had an idea."
+    }
+   }
+  }
+ },
+ "retire": {
+  "title": "Make Room for a Card",
+  "line": "{new_card} is joining your deck. Pick one to let go.",
+  "button": "Let This One Go",
+  "after": "{old_card} is out. {new_card} is in.",
+  "undo": "Bring It Back"
+ },
+ "your_people": {
+  "big_button": "Keep These Names",
+  "small_button": "Rename"
+ }
+}

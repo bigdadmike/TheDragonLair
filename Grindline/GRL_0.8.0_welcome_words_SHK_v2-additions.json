@@ -1,0 +1,73 @@
+{
+ "_about": "GRINDLINE 0.8.0 (GEM-694 item 5): words for Dexter's nine pages (his 10:35). Adds to GRL_0.8.0_welcome_words_SHK_v1.json; nothing there changes but the order. Shakespeare, 2026-12-22. American spelling.",
+ "order": [
+  "hello and difficulty",
+  "dice",
+  "look and name",
+  "career and first_job",
+  "skills",
+  "feats",
+  "bag",
+  "dream",
+  "ready"
+ ],
+ "work_page": {
+  "jobs": {
+   "a": "That's ${n} above the usual. And $100 on your first day.",
+   "b": "That's ${n} below the usual. But +6 Clout, and +1 on your first interview.",
+   "c": "An hour shorter, and ${n} below the usual. +5 Credentials."
+  },
+  "last": {
+   "healthcare": "Chief Medical Officer",
+   "hospitality": "Group Owner",
+   "entrepreneur": "Serial Founder"
+  }
+ },
+ "bag": {
+  "title": "What's in the Bag?",
+  "sub": "One bag. Two good cards for your deck, and one thing you'd never leave behind.",
+  "cards": "Two cards",
+  "thing": "One thing",
+  "cash_card": "Pays ${now} in Act 1, ${three_quarters} in Act 2 and ${full} from Act 3.",
+  "left": {
+   "2": "Pick two",
+   "1": "Pick one more",
+   "0": "That's both."
+  },
+  "why": "Pick two cards and one thing"
+ },
+ "look_note": "Looks never change the numbers.",
+ "roll_name": "Roll a name",
+ "why_name": "Type a name first",
+ "why_job": "Pick your first job",
+ "why_dream": "Pick one",
+ "family_table": {
+  "story": "The Family Table always plays this way.",
+  "others": "Not at the Family Table."
+ },
+ "next": {
+  "1": "Next: the dice",
+  "2": "Next: who you are",
+  "3": "Next: your work",
+  "4": "Next: your skills",
+  "4_no_skills": "Next: your bag",
+  "5": "Next: pick 2 feats",
+  "6": "Next: your bag",
+  "7": "Next: your dream",
+  "8": "Next: here you are",
+  "9": "Monday Morning"
+ },
+ "ready": {
+  "text": "{name}. {career}. Best skill: {skill}. People say: {feat}, {feat2}. Would like, one day, to {dream}.",
+  "first_job": "First job",
+  "bag": "In the bag",
+  "table": "At the table",
+  "change": "Change",
+  "again": "Start over"
+ },
+ "for_Dexter": [
+  "Page 6's green button says 'Start week 1'. With three pages after it, it should say 'Next: your bag'.",
+  "Two feats are picked and the last page names one. Name both; there is room.",
+  "Pages 5 and 6 say 'Page 5 of 9' where the rest have the row of stops. The stops are better."
+ ]
+}

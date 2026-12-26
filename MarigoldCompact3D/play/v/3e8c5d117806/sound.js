@@ -1,0 +1,9 @@
+// sound.js: the flat game's own effects, beds and tunes. A missing file is a silence, never an error.
+let cx = null, sfx, mus; const buf = new Map(); let bed = null, tune = null, vol = { sfx: 0.7, music: 0.35 };
+export function wake() { if (cx) { if (cx.state === "suspended") cx.resume(); return; } try { cx = new AudioContext(); } catch (e) { return; } sfx = cx.createGain(); mus = cx.createGain(); sfx.connect(cx.destination); mus.connect(cx.destination); level(vol); if (want.bed) loop("bed", want.bed); if (want.tune) loop("tune", want.tune); }
+export function level(v) { vol = { ...vol, ...v }; if (cx) { sfx.gain.value = vol.sfx; mus.gain.value = vol.music; } }
+async function get(n) { if (!buf.has(n)) buf.set(n, fetch("sound/" + n + ".ogg").then((r) => r.ok ? r.arrayBuffer() : Promise.reject()).then((b) => cx.decodeAudioData(b)).catch(() => null)); return buf.get(n); }
+export async function play(n, wait = 0, gain = 1) { if (!cx || !n) return; const b = await get(n); if (!b) return; const s = cx.createBufferSource(), g = cx.createGain(); s.buffer = b; g.gain.value = gain; s.connect(g).connect(sfx); s.start(cx.currentTime + wait); }
+const want = { bed: "", tune: "" }, now = { bed: null, tune: null };
+async function loop(k, n) { want[k] = n; if (!cx) return; const old = now[k]; if (old && old.n === n) return; now[k] = { n }; const b = n ? await get(n) : null; if (want[k] !== n) return; if (old && old.s) { old.g.gain.linearRampToValueAtTime(0, cx.currentTime + 1.2); old.s.stop(cx.currentTime + 1.3); } if (!b) return; const s = cx.createBufferSource(), g = cx.createGain(); s.buffer = b; s.loop = true; g.gain.setValueAtTime(0, cx.currentTime); g.gain.linearRampToValueAtTime(k === "bed" ? 0.5 : 1, cx.currentTime + 2); s.connect(g).connect(k === "bed" ? sfx : mus); s.start(); now[k] = { n, s, g }; }
+export const setBed = (n) => loop("bed", n), setTune = (n) => loop("tune", n);

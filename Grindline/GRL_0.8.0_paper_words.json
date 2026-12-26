@@ -1,0 +1,149 @@
+{
+ "_about": "GRINDLINE 0.8.0 step 2. Shakespeare's words from GRL_0.8.0_paper-and-prices and GRL_after-0.7.18_words, 2026-12-22, put in one file by the builder. The front page's tooltip is the builder's stand-in.",
+ "tooltip": {
+  "one": "The story: {story}. The whole week: {ticker} {change}.",
+  "all": "The story: {story}. The whole week: {up} up, {down} down."
+ },
+ "when_prices_went_the_other_way": {
+  "news_mkt_bull_run": {
+   "headline": "MIDTOWN BULLS PUSH; THE BOARD PUSHES BACK",
+   "dek": "Buyers came in at the opening bell, and it still wasn't enough. The Finance floor orders extra coffee.",
+   "roz": "Everybody bought, and everything slipped. Without them it would have slipped further. Try telling them that."
+  },
+  "news_mkt_flash_boom": {
+   "headline": "RECORD BUYING, ORDINARY WEEK: TRADERS PUZZLED",
+   "dek": "The traders sprinted for Midtown Towers and mostly met each other.",
+   "roz": "Boom week, says the bell. The board hasn't heard."
+  },
+  "news_mkt_exchange_stumble": {
+   "headline": "EXCHANGE FALLS DOWN THE STAIRS, LANDS ON ITS FEET",
+   "dek": "A sharp sell-off met a strong week, and the week won. The analysts say they knew.",
+   "roz": "It was red at breakfast and green by lunch. The Exchange says it's fine. For once it might be."
+  },
+  "news_mkt_crosscoin_mania": {
+   "headline": "CROSSCOIN MANIA MEETS CROSSCOIN",
+   "dek": "Half of Midtown bought twelve shares, and CRSC went down anyway. Nobody can say why. Nobody could say why it went up.",
+   "roz": "CrossCoin had a big morning and a bad day. The napkin has been revised."
+  },
+  "news_mkt_cloudbox_outage": {
+   "headline": "CLOUDBOX GOES DARK; SHARES DON'T NOTICE",
+   "dek": "CLBX had a server hiccup and a good week at the same time, and the Tech desks bill emergency hours.",
+   "roz": "CloudBox was down all morning, except for the price."
+  },
+  "news_mkt_beanco_roast_boom": {
+   "headline": "BEANCO'S 'MONDAY FUEL' SELLS OUT; SHARES STAY SLEEPY",
+   "dek": "The lines wrap the block and the tips climb, but BECO has a slow week all the same.",
+   "roz": "Everybody bought the coffee. Nobody bought the company."
+  },
+  "news_mkt_mediloop_breakthrough": {
+   "headline": "MEDILOOP CLEARS ITS CLINIC TRIAL; THE MARKET ASKS FOR A SECOND OPINION",
+   "dek": "Good results, a slow week for MDLP, and a thank-you bonus at the clinic.",
+   "roz": "MediLoop did everything right, and slipped. It happens to the best of us."
+  },
+  "news_gos_devon_boat_rumor": {
+   "dek": "Devon Cho's loud stock tip can't lift CLBX this week, though it does wonders for Devon."
+  }
+ },
+ "devons_tip": "\"I said it would move. I didn't say which way.\"",
+ "front_page": {
+  "red": [
+   {
+    "headline": "THE BOARD GOES RED, AND STAYS THERE",
+    "dek": "Nearly everything on the Exchange fell this morning. Nobody rang a bell first.",
+    "roz": "It's down. If you don't have to sell this week, don't look at it this week."
+   },
+   {
+    "headline": "EXCHANGE HAS A BAD MONDAY; MONDAY UNAVAILABLE FOR COMMENT",
+    "dek": "Prices fell across the board, and the Midtown elevators were very quiet.",
+    "roz": "Everybody lost some. The ones who say they didn't lost the most."
+   },
+   {
+    "headline": "SELL-OFF CLEARS THE BOARD; LUNCH ORDERS DOWN SHARPLY",
+    "dek": "Almost nothing on the Exchange held this morning. The sandwich cart on Midtown reports its slowest day since the last one.",
+    "roz": "Red all the way down. It has been red before, and you were still here on the Friday."
+   },
+   {
+    "headline": "MIDTOWN LOOKS AT ITS SHOES",
+    "dek": "Prices fell from the bell, and the people who called it yesterday are calling it again today, louder.",
+    "roz": "If somebody tells you they saw it coming, ask them what's coming next. Then watch them think."
+   }
+  ],
+  "boom": [
+   {
+    "headline": "EVERY LIGHT ON THE BOARD IS GREEN",
+    "dek": "Nearly everything on the Exchange went up this morning, including two things nobody could explain.",
+    "roz": "Up is lovely. Up isn't a plan."
+   },
+   {
+    "headline": "BOARD RUNS OUT OF GREEN, BORROWS SOME",
+    "dek": "Nearly every price on the Exchange climbed this morning. Three traders were seen smiling, and one of them meant it.",
+    "roz": "A good week makes everybody clever. Wait for an ordinary one before you believe it."
+   },
+   {
+    "headline": "UP, UP, AND NOBODY ASKING WHY",
+    "dek": "The Exchange had its best morning in months. Midtown Towers ran short of small talk by ten.",
+    "roz": "Enjoy it. Just don't spend it twice."
+   }
+  ],
+  "tooltip": "The whole week: {up} up, {down} down."
+ },
+ "a_kept_promise": {
+  "plain": {
+   "kid": "Robin looked for you, and there you were.",
+   "partner": "Sam had stopped watching the door. Then it was you.",
+   "parent": "Ruth said you didn't have to come. She had already put the kettle on.",
+   "mentor": "Mrs. Okafor looks at her watch, and then at you, and puts the watch away.",
+   "friend": "Marcus had saved you a seat. He didn't say so. The coat was on it."
+  },
+  "_own": "Which of the spoken lines (promise_kept in grindline_voice_hd.json) belong to a promise, by number. A promise that isn't here, or has no number, says the plain line.",
+  "own": {
+   "pr_sam_dinner": [
+    0,
+    1
+   ],
+   "pr_sam_talk": [
+    1
+   ],
+   "pr_kid_recital": [
+    0,
+    1
+   ],
+   "pr_kid_saturday": [
+    1
+   ],
+   "pr_friend_game": [
+    0,
+    1
+   ],
+   "pr_friend_move": [
+    0
+   ],
+   "pr_friend_pitch": [
+    0
+   ],
+   "pr_friend_toast": [
+    0
+   ],
+   "pr_parent_call": [
+    1
+   ],
+   "pr_parent_move": [
+    0
+   ],
+   "pr_parent_recipes": [
+    0,
+    1
+   ],
+   "pr_parent_doctor": [
+    1
+   ],
+   "pr_mentor_report": [
+    0,
+    1
+   ],
+   "pr_mentor_truth": [
+    0
+   ]
+  }
+ }
+}

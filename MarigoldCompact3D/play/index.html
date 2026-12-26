@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><base href="v/3e8c5d117806/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Marigold Compact 3D: A Space Trading Game</title><link rel="icon" href="art/icon.png"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="game">
+  <header id="strip"><b class="logo" title="The Marigold Compact"><img src="art/icon.png" alt=""><span>The Marigold Compact</span></b><nav id="views"></nav><div id="facts"></div><button id="bLedger" title="G">Ledger</button><button id="bMenu" title="Esc">Menu</button></header>
+  <aside id="left" aria-label="Ship and crew"></aside>
+  <main id="stage"><canvas id="gl"></canvas><div id="labels"></div><section id="reader" hidden></section></main>
+  <aside id="right" aria-label="Context"></aside>
+  <section id="log" aria-label="Story log" tabindex="0"><div id="past"></div><div id="now" aria-live="polite"></div><button id="below" type="button" title="Page Down" aria-label="More below (Page Down)" hidden><b>More (Space)</b></button></section>
+  <section id="replies" aria-label="Replies"><div id="tabs" role="tablist"></div><div id="opts"></div></section>
+</div>
+<div id="title" hidden></div>
+<div id="card" hidden></div>
+<div id="film" hidden></div>
+<div id="menu" hidden></div>
+<div id="toast" role="status"></div>
+<div id="boot"><div><h1><img src="art/wordmark.webp" alt="The Marigold Compact. A Space Trading Game"></h1><p id="bootSay">Waking the ship.</p><i><b id="bootBar"></b></i></div></div>
+<script nomodule>document.getElementById("bootSay").innerHTML = "This window is too old to draw the game. Install Microsoft Edge WebView2 Runtime from microsoft.com, then start the game again.";</script>
+<script type="module" src="main.js"></script>
+</body></html>

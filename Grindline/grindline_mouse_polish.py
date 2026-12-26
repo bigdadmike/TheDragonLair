@@ -1,4 +1,4 @@
-"""GRINDLINE Mouse-First UI & Jones Polish Kit (Lift — P1_GEM-128 Step 1).
+"""GRINDLINE Mouse-First UI & Polish Kit (Lift — P1_GEM-128 Step 1).
 
 Drop-in helpers for `grindline3d.py` to remove terminal/CLI hotkey chrome from button faces,
 keep Windows-style keyboard shortcuts silently active under the hood, add hover/disabled
@@ -39,7 +39,7 @@ HIDDEN_SHORTCUTS = (
     ("Enter", "Play selected card"),
     ("Space", "Roll commute / End week / Skip rival replay"),
     ("Esc", "Close active window or cancel selection"),
-    ("Tab", "Open Stat Sheet"),
+    ("Tab", "Open your Stats"),
     ("S", "Open Shop (when available)"),
     ("I", "Open Insurance & Policies"),
     ("R", "Toggle What Rivals Did"),

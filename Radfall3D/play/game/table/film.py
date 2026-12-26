@@ -107,6 +107,17 @@ class Film:
         self.a = window.aspect_ratio
         paper(self.np, -self.a / 2 - .1, .56, self.a + .2, 1.12, (.05, .04, .035, 1), None, shadow=0)
         self.next()
+        # 0.4.9 (P1_GEM-749): render skip cue above stage layer (74) and below curtain (80)
+        cue = 'Press Esc to skip   |   Click or Space: next'
+        cw, ch = measure(cue, .019)
+        cx, cy = self.a / 2 - cw - .052, -.452
+        pill = self.np.attachNewNode('skip_cue')
+        pill.setDepthTest(False)
+        pill.setDepthWrite(False)
+        pill.setBin('fixed', 76)
+        pill.setTwoSided(True)
+        paper(pill, cx, cy, cw + .034, ch + .018, (.08, .07, .06, .88), GOLD, .002, .006, 0)
+        Words(pill, cue, cx + .017, cy - .007, .019, CREAM)
 
     def next(self):
         """The next picture, or False when that was the last."""
@@ -122,15 +133,14 @@ class Film:
         back = Eye(n, pic, -a / 2, .5, a, 1.0)
         back.np.setColorScale(.26, .22, .20, 1)
         t = tex(pic)
-        h = .82
-        w = min(a - .10, h * max(1.0, min(1.75, 1.30 * t.getXSize() / max(1, t.getYSize()))))
+        tw, th = measure(words, .030, min(a - .3, 1.18))
         y = .455
+        h = y - (-.318 + (th - .04) / 2) - .012                  # the picture ends where its words begin: what is drawn at its foot is not under them
+        w = min(a - .10, h * max(.86, min(1.75, 1.12 * t.getXSize() / max(1, t.getYSize()))))
         paper(n, -w / 2 - .016, y + .016, w + .032, h + .032, PAPER, INK, .003, .004, .012)
         eye = Eye(n, pic, -w / 2, y, w, h)
-        tw, th = measure(words, .030, min(a - .3, 1.18))
         paper(n, -tw / 2 - .035, -.318 + (th - .04) / 2, tw + .07, th + .040, (.98, .94, .80, 1), INK, .003, .003, .008)
         Words(n, words, 0, -.334 + (th - .04) / 2, .030, INK, min(a - .3, 1.18), 'c')
-        Words(n, 'Click or Space: go on     Esc: skip', a / 2 - .03, -.462, .0185, (.62, .57, .52, 1), align='r')
         self.now = (n, eye, back, move)
         self.draw()
         return True
@@ -145,6 +155,9 @@ class Film:
         n.setAlphaScale(min(1, self.t / CROSS) if self.i else min(1, self.t / .4))
 
     def update(self, dt):
+        if self.now is None:                                 # no picture of it was found: it is over before it starts (the window stopped on the first frame)
+            self.np.removeNode()
+            return False
         self.t += min(dt, .1)
         if self.t > CROSS and self.old:
             self.old[0].removeNode()

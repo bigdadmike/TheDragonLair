@@ -341,7 +341,8 @@ def board_odds(st, o):
 
 def _odds_on(st, wall, breakers):
     best = max(breakers, key=lambda p: run_mod.match_chance(p, wall))
-    dc = dc_for(run_mod.match_chance(best, wall)) + RUN_DC_MORE + (1 if st['C']['Style'] == 'master' else 0)
+    from . import skills
+    dc = dc_for(run_mod.match_chance(best, wall)) + RUN_DC_MORE + skills.push(st) + (1 if st['C']['Style'] == 'master' else 0)
     return best, dice.odds(_parts(st), dc)
 
 
@@ -359,7 +360,7 @@ def running(st):
 def _parts(st):
     """H1 s4's check on Tech: the game's own parts (trained, line of work, Story, hurts, a beat that went badly)."""
     from . import game
-    p = game.parts(st, 'Tech')
+    p = game.parts(st, 'Tech', 'run program')
     if st.get('Altered'):                                # H2 s1: past the horizon, checks in the Lattice +1
         p.append((1, 'altered'))
     return p
@@ -370,7 +371,8 @@ def dc_for(chance, st=None):
     her Tech, training and line of work now count; Master +1, and +1 for each 3 heat with the power whose system it is."""
     dc = 21 - int(chance) // 5
     if st is not None:
-        dc += RUN_DC_MORE + (1 if st['C']['Style'] == 'master' else 0) + st['Heat'].get((st.get('RunJob') or {}).get('Power'), 0) // 3
+        from . import skills
+        dc += RUN_DC_MORE + skills.push(st) + (1 if st['C']['Style'] == 'master' else 0) + st['Heat'].get((st.get('RunJob') or {}).get('Power'), 0) // 3
     return dc
 
 
@@ -651,7 +653,8 @@ def needs_roll(st, cmd):
     hit = next(((p, n, c) for p, n, c in uses(st) if p['Id'] == pid and n == nid and c is not None), None)
     if not hit:
         return None
-    return {'Who': st['C']['Name'], 'What': 'Tech', 'Parts': _parts(st), 'Dc': dc_for(hit[2], st)}
+    ice = system.node(st['Run']['System'], nid)['Ice']
+    return {'Who': st['C']['Name'], 'What': '%s on %s, Tech' % (hit[0]['Name'], ice['Name']), 'Parts': _parts(st), 'Dc': dc_for(hit[2], st)}
 
 
 BLACK_FROM_TIER = 3          # AH-21 (Gandor AH-20 2): from this tier a run has Black ICE on the way to the objective (his fallback: 4)
@@ -752,13 +755,19 @@ def command(st, cmd):
         st['RunSub'] = ''
         parts = _parts(st)
 
+        up = []
+
         def shown(chance):                              # run.beats: a shown d20 on Tech in place of the percent roll
             dc = dc_for(chance, st)
             r = _roll(st)
             out.extend(dice.check_lines('%s, Tech' % st['C']['Name'], r, parts, dc))
             if st.get('Job'):
                 st['Job']['Shaken'] = False             # GEM-541: "the next beat is at -2" is one roll, here as on the street
-            return dice.passed(r, parts, dc)
+            if dice.passed(r, parts, dc):
+                from . import skills, game
+                game.tell(up, skills.used(st, 'run program'))
+                return True
+            return False
         keep, run_mod.beats = run_mod.beats, shown
         try:
             res = run_mod.run_program(run, bits[2], bits[3])
@@ -782,6 +791,7 @@ def command(st, cmd):
         out.append(res['Text'])
     elif not res['Ok'] and res['Reason'] and res['Reason'] != 'traced':
         out.append('(%s)' % res['Reason'])
+    out += up if what == 'use' and len(bits) == 4 else []
     if run['Status'] != 'active':
         return out + finish(st)
     return out + _hand_on(run) + lines(st)
@@ -812,6 +822,6 @@ def finish(st):
     if s['Status'] == 'traced':
         return ['BLOWN: TRACED. They have a line on where you were sitting. You leave by the back, and what you copied stays behind.']
     if s['Status'] == 'deckfail':
-        return ['BLOWN. %s' % ('FLATLINE. You come round on the floor with the jack still warm.' if s['Flatline'] else
+        return ['BLOWN. %s' % ('FLATLINE. The jack is still warm when somebody finds you.' if s['Flatline'] else
                               'The deck dies in your hands and takes some of you with it.')]
     return ['BLOWN. You pull the jack with nothing to show for the night.']

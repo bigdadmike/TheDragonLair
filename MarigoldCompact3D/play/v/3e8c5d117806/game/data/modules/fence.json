@@ -1,0 +1,44 @@
+{
+ "Id": "fence",
+ "Title": "The Fence",
+ "_about": "Shakespeare, Fun\\Starfall\\scribe\\push-G10-scenes.md (a0b5b842) scene G4; JSON by NetRunner (G10 4). Her ship line is shown at Crooked (-5..-3) only; at Wanted the customs check is +4, not +2, so it is not said.",
+ "Scenes": {
+  "g4": {
+   "Text": [
+    "Every port has a back room. At -3 you are let into this one. The fence sits at a table with a lamp, a ledger with no names in it, and a cup of tea she does not drink. \"You are known here now,\" she says, and does not say it like a compliment. \"Contraband, I pay fifteen over the board. No questions, no receipts. And if you want something off the port's own shelves without the bother of paying for it, I know when the watch changes.\"",
+    {
+     "Text": "{ship}> The log has the law standing at Crooked, Captain. The log has the customs check at plus two in Charter space.",
+     "If": {
+      "law": -5,
+      "lawbelow": -2
+     }
+    }
+   ],
+   "Choices": [
+    {
+     "Text": "Sell her the contraband.",
+     "Goto": "end",
+     "Do": {
+      "fencesell": true
+     }
+    },
+    {
+     "Text": "Ask when the watch changes.",
+     "Goto": "end",
+     "Do": {
+      "watch": true
+     }
+    },
+    {
+     "Text": "Leave.",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "\"The door's always open,\" she says. \"That is the trouble with doors.\""
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

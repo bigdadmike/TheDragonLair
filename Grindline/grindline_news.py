@@ -17,6 +17,8 @@ import os
 import random
 import sys
 
+import grindline_rulings0717 as RL  # 0.7.17 rules fixes; RL.on() is None under older rules
+
 
 def _gp():
     return sys.modules.get("grindline_play")
@@ -39,6 +41,21 @@ def load_herald(here=None):
 
 def _act(week):
     return min(4, 1 + (week - 1) // 6)
+
+
+# What a counter adds on top of cancelling the bad part, as its blunt_or_flip line says. Weekly keys as in eff().
+COUNTER_FLIPS = {
+    "cnt_umbrella": {"news_wx_heat_wave": {"joy": 2}},
+    "cnt_bike_pass": {"news_gos_clock_tower_anniversary": {"hours": 1}},
+    "cnt_index_fund": {"news_mkt_bull_run": {"cash": 90}, "news_mkt_flash_boom": {"cash": 90}, "news_mkt_dividend_day": {"cash": 50}},
+    "cnt_rubber_boots": {"news_wx_civic_snow_day": {"joy": 1}},
+    "cnt_cooling_fan": {"news_wx_heat_wave": {"joy": 1}},
+    "cnt_thermos_flask": {"news_wrk_night_school_grant": {"study_cred": 1}},
+    "cnt_backup_power_bank": {"news_mkt_cloudbox_outage": {"cash": 40}},
+    "cnt_side_gig_rolodex": {"news_wrk_overtime_ban": {"cash": 60}, "news_wrk_startup_grant_week": {"cash": 40}},
+    "cnt_pr_coffee_tab": {"news_gos_sloane_profile": {"clout": 2}, "news_gos_devon_boat_rumor": {"clout": 2}},
+}
+PUNCH_CARD, PUNCH_PCT = "cnt_barnaby_punch_card", 0.15
 
 
 class NewsEngine:
@@ -83,6 +100,13 @@ class NewsEngine:
     def grant_counter(self, player, counter_id):
         if counter_id in self.counters:
             self.owned_counters.setdefault(id(player), set()).add(counter_id)
+
+    def punch_card_on(self, player):
+        """Barnaby's Preferred-Customer Card: 15% off and no bargain fizzle while one of its headlines runs."""
+        if not self.enabled or PUNCH_CARD not in self.player_counters(player):
+            return False
+        ids = set((self.counters.get(PUNCH_CARD) or {}).get("counters_headlines") or [])
+        return any(en["item"].get("id") in ids for en in self.active)
 
     def player_counters(self, player):
         return self.owned_counters.get(id(player), set())
@@ -150,10 +174,21 @@ class NewsEngine:
         if not pool and self.headlines:
             # 0.7.4: seasons longer than the paper (48 weeks, Endless) reshuffle the headlines instead of going silent
             self.used_ids.clear()
-            pool = [h for h in self.headlines if h.get("min_act", 1) <= act and h.get("category") != self.last_category] \
-                or [h for h in self.headlines if h.get("min_act", 1) <= act]
+            if RL.on() is not None:                    # 0.7.17: never one of the last four again
+                self.used_ids |= RL.on().last_headlines(self)
+            pool = [h for h in self.headlines if h["id"] not in self.used_ids and h.get("min_act", 1) <= act and h.get("category") != self.last_category] \
+                or [h for h in self.headlines if h["id"] not in self.used_ids and h.get("min_act", 1) <= act]
+        if _gpm is not None and _gpm.PLAY.get("table") is not None:        # 0.8.1: the paper writes about no rival who isn't playing
+            here = _gpm.PLAY["table"].rivals(["Tanner", "Sloane", "Devon"])
+            gone = [r for r in ("Tanner", "Sloane", "Devon") if r not in here]
+            fine = [h for h in self.headlines if h.get("min_act", 1) <= act and not any(r in json.dumps(h) for r in gone)]
+            late = RL.on().last_headlines(self) if RL.on() is not None else set()
+            pool = [h for h in pool if h in fine] or [h for h in fine if h["id"] not in late] or pool         # late in a long season an old story comes round again
         if not pool:
             return None
+        mk17 = _gpm.R17.get("market") if _gpm is not None and getattr(_gpm, "R17", None) is not None else None
+        if mk17 is not None and mk17.is_boom_week(week):       # 0.7.17, hand play week 22: "Exchange falls down the stairs" on the boom week
+            pool = [h for h in pool if float((h.get("effect") or {}).get("ticker_pct_all") or 0) >= 0] or pool
         weights = [max(1, int(h.get("weight", 2))) for h in pool]
         return self.rng.choices(pool, weights=weights, k=1)[0]
 
@@ -187,6 +222,8 @@ class NewsEngine:
                 if hid and hid in (c.get("counters_headlines") or []) and cid not in item.get("counter_ids", [])
             ]
             countered = next((cid for cid in cands if cid in owned), None)
+            if countered is None and RL.on() is not None and RL.on().headline_blocked(player, hid):
+                countered = "solar_roof"               # 0.7.17: a Solar Roof laughs at the blackout
             blocked_negative = False
 
             def add(key, v):
@@ -247,6 +284,9 @@ class NewsEngine:
                 agg["free_trade"] = 1
             if e.get("deed_income_mult"):
                 agg["deed_income_mult"] = (agg["deed_income_mult"] or 1.0) * float(e["deed_income_mult"])
+            for cid in owned:
+                for k, v in (COUNTER_FLIPS.get(cid, {}).get(hid) or {}).items():
+                    agg[k] += v
             pf = getattr(player, "portfolio", {})
             for tk, n in (e.get("clout_if_holding") or {}).items():
                 alt = {"XTWN": "CTIX", "CTIX": "XTWN", "CRSC": "BYTC", "BYTC": "CRSC"}.get(tk, tk)
@@ -275,19 +315,34 @@ class NewsEngine:
                     for tk in tickers:
                         pct[tk] = pct.get(tk, 0.0) + float(e["ticker_pct_all"])
                 for tk, v in pct.items():
-                    if tk in prices:
+                    _r17 = getattr(_gp(), "R17", None)
+                    if _r17 is not None and _r17.get("market") is not None:
+                        _r17.get("market").news(tk, v, prices, en["item"].get("headline", ""))      # 0.7.17: moves once, then fades
+                    elif tk in prices:
                         base = tickers[tk]["base"]
                         prices[tk] = max(round(base * 0.25), min(round(base * 3.2), round(prices[tk] * (1.0 + float(v)))))
         gp = _gp()
+        _paper80 = getattr(getattr(gp, "R17", None), "get", lambda n: None)("paper") if gp is not None else None
+        if _paper80 is not None and "market" in layers:
+            _paper80.settle(week, fresh, prices)       # 0.8.0: the words follow the prices, once both are in
         for p in players:
             if getattr(p, "burnout_lost", False):
                 continue
             a = self.eff(p, fresh)     # only this week's new paper pays one-time effects; a 2-week story pays once
             if a["joy"]:
+                RL.over(p, joy=int(a["joy"]))
                 p.bonus_joy = max(-10, min(25, p.bonus_joy + int(a["joy"])))
             if a["cash"]:
                 p.cash += a["cash"]
+            _sk80 = getattr(getattr(gp, "R17", None), "get", lambda n: None)("skills") if gp is not None else None
+            if _sk80 is not None and _sk80.of(p) is not None:
+                if a["clout"] < 0 and _sk80.clout_safe(p, a["clout"]):
+                    a = __import__("copy").copy(a)
+                    a["clout"] = 0
+                if fresh and min(int(a.get(k) or 0) for k in ("joy", "cash", "clout", "hours", "shift_pay")) < 0:
+                    _sk80.bad_headline(p)
             if a["clout"]:
+                RL.over(p, clout=int(a["clout"]))
                 p.standing = max(0, min(30, p.standing + int(a["clout"])))
             if a["shred"]:
                 p.shred_clutter(int(a["shred"]))
@@ -361,7 +416,7 @@ class NewsEngine:
                 opts = []
                 for i, c in enumerate(here, 1):
                     eff = c.get("blunt_or_flip", "")
-                    price = c["retail"]
+                    price = c["retail"] if RL.on() is None else RL.on().counter_price(p, c["retail"])
                     cant = p.cash < price
                     opts.append({
                         "key": str(i),
@@ -385,7 +440,7 @@ class NewsEngine:
                 _set_menu({
                     "id": "news_counter_shop",
                     "title": "The Herald's Counter",
-                    "subtitle": f"Counters at {shop_name} shield matching Herald headlines. Cash: ${p.cash:,.0f}",
+                    "subtitle": f"Each of these keeps you safe from certain bad news in the Herald. Cash: ${p.cash:,.0f}",
                     "input_mode": "buttons",
                     "options": opts,
                 })
@@ -394,15 +449,16 @@ class NewsEngine:
                     return
                 if a.isdigit() and 1 <= int(a) <= len(here):
                     c = here[int(a) - 1]
-                    if p.cash < c["retail"]:
+                    price = c["retail"] if RL.on() is None else RL.on().counter_price(p, c["retail"])
+                    if p.cash < price:
                         self.say("   You can't cover that this week.")
                         continue
-                    p.cash -= c["retail"]
+                    p.cash -= price
                     self.grant_counter(p, c["id"])
                     self.log.append((self.week, "bought " + c["id"]))
                     self.say(f"   {c['name']}: yours. {c.get('joke', '')}")
                     if gp and hasattr(gp, "record_event"):
-                        gp.record_event(p, {"type": "buy", "category": "counter", "item_id": c["id"], "item": c["name"], "price": c["retail"], "caption": f"You bought {c['name']} (-${c['retail']:,})."})
+                        gp.record_event(p, {"type": "buy", "category": "counter", "item_id": c["id"], "item": c["name"], "price": price, "caption": f"You bought {c['name']} (-${price:,})."})
                     return
                 self.say(" Type the number of a counter, or press Enter.")
         finally:

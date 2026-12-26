@@ -12,7 +12,7 @@ old one. A finished life leaves the list once a new person steps off the train (
 import json
 import os
 
-from . import VERSION, game, rng, savekit
+from . import VERSION, game, rng, savekit, skills
 from .savekit import SaveRefused  # noqa: F401  (the window asks for it here)
 
 SAID = 40                                                       # the last words kept with a life, as many as the window keeps
@@ -65,6 +65,9 @@ def _build(state):
         order = [k for k in (state.get('Line') or []) if k in away]
         st['Elsewhere'] = {k: away[k] for k in order + [k for k in away if k not in order]}
     st['Own'] = []                                              # GEM-541: no typed die waits between moves
+    said = [str(m) for m in (state.get('Msgs') or [])]
+    if skills.owed(st):                                         # a life from before 0.1.18: two skills to choose, and its feats
+        said.append(skills.data()['Owed'])
     was = rng.state() if rng.started() else None
     rng.init(seed, draws)
     try:                                                        # what the window asks of it on the first frame
@@ -74,7 +77,7 @@ def _build(state):
     finally:
         if was:
             rng.init(was['Seed'], was['Draws'])
-    return st, [str(m) for m in (state.get('Msgs') or [])][-SAID:], (seed, draws)
+    return st, said[-SAID:], (seed, draws)
 
 
 def life_from(state):

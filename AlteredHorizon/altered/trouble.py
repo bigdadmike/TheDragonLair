@@ -39,7 +39,9 @@ WORDS = {
                  'In {district} a stranger bumps you, hard, and you feel your deck get lighter. Then you feel them try for the rest.'],
         'Won': 'The rival goes over a railing and does not come back up the stairs. Tomorrow there will be one less handle on the board, for a while.',
         'Off': 'You leave the rival the street and keep your deck. Some nights that is the whole score.',
-        'Lost': 'The last thing you see is the rival stepping over you. The last thing you hear is your handle, said like a joke.'}}
+        'Lost': ['The last thing you see is the rival stepping over you. The last thing you hear is your handle, said like a joke.',
+                 'The last thing you hear is the rival asking somebody the time.',                    # these two: Shakespeare, 12-23 12:22
+                 "The last thing you see is the rival's hand, straightening your collar."]}}
 
 
 def say(t, key, d=None, pick=0):
@@ -83,7 +85,12 @@ def check(st, d, tier, out):
         return False
     who = r.choice(ks)
     t = {'Kind': who, 'Danger': danger, 'Name': d.get('Name', ''), 'Mood': d.get('Mood', ''), 'Power': d['Power']}
-    t['Open'] = r.randrange(3)                                          # kept: the mat draws who the opener speaks of (Dexter, 0.1.11)
+    t['Open'] = r.randrange(3)
+    heard = st.setdefault('TroubleHeard', {}).setdefault(who, [])       # 0.1.18 (Duet, by hand: the same rival bumped her three times): all three
+    if t['Open'] in heard:                                              # openers of a kind are heard before one comes round again
+        t['Open'] = next((i for i in ((t['Open'] + 1) % 3, (t['Open'] + 2) % 3) if i not in heard), t['Open'])
+    heard[:] = [t['Open']] if len(heard) >= 2 else heard + [t['Open']]
+    # the opener is                                       # kept: the mat draws who the opener speaks of (Dexter, 0.1.11)
     opener = say(t, 'Open', pick=t['Open'])                      # AH-25: Shakespeare's opener, from the trouble's own stream
     n = fight.threat_for(tier)                                   # one man on the mat for each threat, so the words count them the same (Dexter)
     if n != 3 and opener.startswith('Three grown men'):

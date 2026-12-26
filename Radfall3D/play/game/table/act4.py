@@ -90,7 +90,8 @@ class Act4:
         if ident in SHAKES:                                     # a hand given twice: said before, not first on the last page (hand play, 0.4.4)
             had = [n for k, n in SHAKES.items() if k != ident and self.flag('promise-' + k[4:])]
             if had:
-                c['Choices'] = [dict(ch, Tip='You have shaken on it with %s already. Only one of these can happen up there.' % ' and '.join(had), Why='') if ch.get('Do', '').endswith('-yes') else ch for ch in c['Choices']]
+                line = 'You have shaken on it with %s already. Only one of these can happen up there.' % ' and '.join(had)
+                c['Choices'] = [dict(ch, Tip=line, Note=line, Why='') if ch.get('Do', '').endswith('-yes') else ch for ch in c['Choices']]
         if ident == 'fence':
             who = self.fence_foe()
             text, key, talk = M['Fence'][who]
@@ -116,7 +117,7 @@ class Act4:
             c['Text'] = t['Broken' if self.flag(BY_FORCE) else 'Relieved'] + '\n\n' + t['Text']
             ok = {'Roots': shut >= 2 and s['commons'] >= FRIEND and s['root'] >= FRIEND, 'Iron': bool(self.open_seams()) and s['saltpan'] >= FRIEND, 'Chalk': s['clean'] >= FRIEND, 'Cold': True}
             now = {'Roots': '%d shut, the Hollow %+d, the Circle %+d.' % (shut, s['commons'], s['root']), 'Iron': '%d open, the Compact %+d.' % (len(self.open_seams()), s['saltpan']), 'Chalk': 'They are at %+d.' % s['clean'], 'Cold': ''}
-            c['Choices'] = [{'Label': t[k], 'Tip': t['Tip'][k], 'Why': '' if ok[k] else 'It needs: %s Now: %s' % (t['Need'][k], now[k]), 'Do': 'end-' + k.lower()} for k in ('Roots', 'Iron', 'Chalk', 'Cold')]
+            c['Choices'] = [{'Label': t[k], 'Tip': t['Tip'][k], 'Why': '' if ok[k] else 'It needs: %s Now: %s' % (t['Need'][k], now[k]), 'Note': t['Tip'][k], 'Plain': True, 'Do': 'end-' + k.lower()} for k in ('Roots', 'Iron', 'Chalk', 'Cold')]
             c['Choices'].append({'Label': 'Leave the levers alone for now', 'Tip': 'Let it run, and go back down the hill. A Seam to shut, a friend to make: it all still counts, and the console waits.', 'Why': '', 'Do': 'not-tonight'})
 
     def _outcome4(self, ident, o):
@@ -327,7 +328,12 @@ class Act4:
     def _water_lines(self):
         st, e = self.state, M['End4']
         name = lambda k: M['Seams'][k]['Name'][:1].upper() + M['Seams'][k]['Name'][1:]
-        out = ['\n'.join(e['Seam']['shut' if s['Shut'] else 'held' if s['Held'] else 'open'] % name(k) for k, s in self.seams().items())]
+        said = []
+        for k, s in self.seams().items():
+            way = s.get('How', 'shut') if s['Shut'] else 'held' if s['Held'] else 'open'
+            said.append(e['Seam']['too' if way == 'shut' and any(w == 'shut' for w, _ in said) else way] % name(k))
+            said[-1] = (way, said[-1])
+        out = ['\n'.join(t for _, t in said)]
         out.append(e['Capacitor' if self.flag('capacitor') else 'Crater'])
         out += [t for f, t in e['Core'].items() if self.flag(f)]
         t, up, n = e['Tanks'], st.get('TanksUp'), st.get('Tanks', 0)
@@ -374,7 +380,7 @@ class Act4:
         """The same crew in front of the same three levers: every way it can end, without playing the hill again."""
         st = self.state
         b = st.pop('Before')
-        st['Flags'].remove(b['End'])
+        st['Flags'] = [x for x in st['Flags'] if x not in ENDS]
         st['Standing'] = dict(b['Standing'])
         st['Leaf'], st['Back'], st['Mode'] = 0, 'travel', 'travel'
         self._open_card('console')

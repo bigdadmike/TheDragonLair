@@ -1,0 +1,54 @@
+{
+ "_about": "Starfall's dens (Gandor GM-DESIGN s23, 2026-12-02 16:11; NetRunner). Read by the shared den engine (den.py, the same file in Ashfall) through starfall/dens.py. Words are Shakespeare's (scribe\\dens-shark-and-exchange-voices.md c7a02214). Src says who set each number.",
+ "Games": {
+  "dice": {"Name": "dice", "Need": 12, "Tie": 11, "TieNeed": 11, "Pays": 1, "Src": "Gandor s23.2: even money, 11+ with the house's tie rule (house wins 52.5%)"},
+  "wheel": {"Name": "wheel", "Need": 18, "Pays": 5, "Src": "Gandor s23.2: 5 to 1, 18+"}
+ },
+ "Limits": [500, 2000, 5000, null],
+ "_limits": "Gandor s23.1: the house limit by standing with the den: 500, Easy 2,000, Close 5,000, Bound none",
+ "StandingAtNights": [0, 5, 15, 30],
+ "_standing": "NetRunner v0 [CHECK], until s8's people carry a standing: Easy after 5 nights at that den, Close after 15, Bound after 30",
+ "Cheat": {"Dc": 15, "Add": 5, "CaughtBy": 5, "OutDays": 28, "Src": "Gandor s23.3: HARD, +25 points, caught on a miss by 5, out 28 days"},
+ "Shark": {"Max": 25000, "Rate": 10, "Period": 28, "Src": "Gandor s23.4"},
+ "Pawn": {"Pays": 50, "Back": 60, "Days": 28, "Src": "Gandor s23.5"},
+ "Stakes": [100, 500, 2000, 5000],
+ "Dens": {
+  "free": {"Keeper": "Maud Pennal", "Where": "the Free Exchange", "Reports": false,
+           "Hello": "New face. Sit. The house limit for a new face is small, and it grows when I like you. I don't like anybody fast.",
+           "Again": "Back again. The table remembers you, and so do I.",
+           "Win": "Good night for you. Have a drink on the house. Then go home. That's advice, not a rule.",
+           "Loss": "Bad night. They happen. Don't come back tonight. Come back sober.",
+           "Caught": "I saw it. So did my boy on the rail. You'll leave by the back, and you'll leave your stake, and you won't come back for a cycle. That's me being kind."},
+  "lowlane": {"Keeper": "Teg Marrack", "Where": "the lowlane den", "Reports": true,
+              "Hello": "Dice or the wheel. Lowlaners play straight. Our word's good. If you play crooked, nobody hurts you. We just stop knowing your name.",
+              "Again": "Dice or the wheel. Lowlaners play straight. Our word's good. If you play crooked, nobody hurts you. We just stop knowing your name.",
+              "Win": "Luck's a lane. You found one. Don't drive it twice.",
+              "Loss": "Paid in full. That's all anybody asks here.",
+              "Caught": "You've lost your name in the low lanes. No tribute will buy it back."},
+  "haven": {"Keeper": "Dunstan Halse", "Where": "the haven den", "Reports": false,
+            "Hello": "Welcome. The ledger is open. The odds are on the wall. I never hide the odds. I find people lose more when they can see them.",
+            "Again": "Welcome. The ledger is open. The odds are on the wall. I never hide the odds. I find people lose more when they can see them.",
+            "Win": "Entered. Congratulations. Will you be cashing out, or keeping it on the table, where it is so much happier?",
+            "Loss": "Entered. A pity. The ledger will remember the good nights too, if you give it any.",
+            "Caught": "Entered. Under a different column. You are no longer welcome at this table, or any haven table, and the havens talk."}
+ },
+ "Dealer": {
+  "dice": ["Over. The house pays.", "Under. The house thanks you."],
+  "wheel": ["The ball sits in yours, ticks once, and stays.", "The ball rolls past your number and keeps going, the way they do."],
+  "limit": "That's the house limit. It goes up when the house knows you better."
+ },
+ "Selwood": {
+  "Offer": "The Trust lends to ships. I lend to captains. No paper, no brass, no forms. A handshake, and a date, and a sum.",
+  "Took": "A pleasure. I'll see you on day {due}. If I don't, I'll come and see you. I prefer the first way.",
+  "Paid": "On time. That's the whole of it, really. On time.",
+  "Missed": "You missed our date, Captain. These things happen. They mustn't happen twice.",
+  "Goons": "A hull is waiting at the exit point with no transponder and a man on the comms who uses your name very politely. 'Mister Selwood sends his regards.'",
+  "Square": "Square. It's been a pleasure doing business. Come back any time. People usually do.",
+  "Trust": "The Trust and I don't speak. We have a lot in common and we both know it."
+ },
+ "Cotter": {
+  "Redeem": "Your slip, and the price. Here it is, safe and dusted. I dusted it for you.",
+  "Late": "It's on the shelf. Somebody might buy it. You might buy it. I'm not sentimental.",
+  "Shelf": "Everything on that shelf was somebody's last good idea."
+ }
+}

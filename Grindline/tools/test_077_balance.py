@@ -25,15 +25,15 @@ def test_balance_data():
     gp.PLAY.update({"on": False, "auto": True, "me": None, "week_events": {}, "start_bonus": 0})
     g = g76.install(gp, data=data, here=HERE, seed=1, diff="thick", auto=True, say=quiet, ask=quiet)
     pm = data["win_conditions"]["polymath"]
-    assert (pm["min_tracks"], pm["min_tier"], pm["min_bankroll"], pm["joy"]) == (3, 4, 70, 80), pm   # 0.7.12: Clock GEM-207
-    assert data["win_conditions"]["early_retirement"]["min_liquid_after_loft"] == 3000   # 0.7.12: Clock GEM-207
+    assert (pm["min_tracks"], pm["min_tier"], pm["min_bankroll"], pm["joy"]) == (3, 5, 94, 90), pm   # 0.7.15 r4: Clock v2 ruling (was GEM-207 3/4/70/80)
+    assert data["win_conditions"]["early_retirement"]["min_liquid_after_loft"] == 5000   # 0.7.15 r4: Clock v2 ruling (was 3000)
     co = data["win_conditions"]["corner_office"]
-    assert (co["clout"], co["bankroll"], co["min_joy"], co["min_tier"]) == (88, 78, 78, 6), co   # 0.7.12: Clock GEM-207
+    assert (co["clout"], co["bankroll"], co["min_joy"], co["min_tier"]) == (98, 95, 92, 6), co   # 0.7.15 r4: Clock v2 ruling
     assert data["paths"]["entrepreneur"]["shift_pay"] == [68, 110, 160, 220, 290, 365]
     assert data["paths"]["entrepreneur"]["signature_cards"]["2"]["passive_weekly"] == 75
     assert data["paths"]["corporate"]["shift_hours"] == [8] * 6 and data["paths"]["corporate"]["shift_pay"][5] == 850   # 0.7.12: Clock GEM-207
     assert data["paths"]["finance"]["shift_pay"] == keep["paths"]["finance"]["shift_pay"], "Finance is KEEP"
-    assert next(h for h in data["housing"] if h["id"] == "loft")["buyout"] in (10500, 14000)   # 0.7.12: GEM-207 standard 36 is 14000
+    assert next(h for h in data["housing"] if h["id"] == "loft")["buyout"] in (18000, 24000)   # 0.7.15 r4: Clock v2 ruling 18,000 / 24,000
     teardown()
     # legacy rules keep the old numbers
     data2 = gp.load_data()
@@ -51,9 +51,9 @@ def test_balance_data():
 
 def test_modes_property_rules():
     m = {x["id"]: x for x in J("grindline_modes.json")["modes"]}
-    assert (m["standard_36"]["bankdiv"], m["standard_36"]["singularity_nw"], m["standard_36"]["corner_office_max_week"]) == (280, 42000, 34)   # 0.7.12: Clock GEM-207
-    assert (m["extended_48"]["bankdiv"], m["extended_48"]["singularity_nw"], m["extended_48"]["corner_office_max_week"]) == (380, 58000, 45)
-    assert m["endless"]["singularity_nw"] == 42000 and m["endless"]["bankdiv"] == 280
+    assert (m["standard_36"]["bankdiv"], m["standard_36"]["singularity_nw"], m["standard_36"]["corner_office_max_week"]) == (420, 52000, 35)   # 0.7.15 r4: Clock v2 ruling (was GEM-207 280/42000/34)
+    assert (m["extended_48"]["bankdiv"], m["extended_48"]["singularity_nw"], m["extended_48"]["corner_office_max_week"]) == (560, 70000, 47)   # Clock v2 ruling
+    assert m["endless"]["singularity_nw"] == 52000 and m["endless"]["bankdiv"] == 420   # Clock v2 ruling
     assert (m["classic_24"]["bankdiv"], m["classic_24"]["singularity_nw"]) == (130, 19500)
     pj = J("grindline_property.json")
     assert pj["rules"]["sunday_bill"]["upkeep_per_level"] == [4, 10, 18]
@@ -155,16 +155,16 @@ def test_difficulty_promise():
     me = gp.RivalState(data["rivals"][0], data)
     me.human = True
     bot = gp.RivalState(data["rivals"][1], data)
-    assert g.food_delta(me) == 15 and g.food_delta(bot) == 0
-    assert g.shift_bonus(bot, 100) == 8 and g.shift_bonus(me, 100) == 0
-    assert g.interview_bonus(me) == -1
+    assert g.food_delta(me) == 10 and g.food_delta(bot) == 0          # 0.7.15 r4: Clock v2 ruling (was +$15)
+    assert g.shift_bonus(bot, 100) == 4 and g.shift_bonus(me, 100) == 0   # Clock v2: rivals x1.04 on Master (was 1.08)
+    assert g.interview_bonus(me) == 0                                  # Clock v2: Master interview +0 (was -1)
     teardown()
     data, g = fresh(seed=8, diff="story")
     p = gp.RivalState(data["rivals"][0], data)
     p.hand = [{"id": "burnout", "type": "clutter"}] * 6
     assert g.monday_clinic(p, 3) == "sabbatical" and not p.burnout_lost, "Story never ends a season at the Clinic"
     teardown()
-    print("PASS: difficulty promise: Master food +$15, rivals' shifts x1.08, interviews -1; Story Clinic = sabbatical")
+    print("PASS: difficulty promise (Clock v2): Master food +$10, rivals' shifts x1.04, interviews +0; Story Clinic = sabbatical")
 
 
 def test_074b_leftovers():

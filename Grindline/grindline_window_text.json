@@ -76,13 +76,13 @@
     "ev_windfall": {
       "title": "Algorithmic Windfall",
       "caption": "A trading script sneezed, and cash landed in your account.",
-      "effect_line": "Gain $80 x your commute roll.",
-      "button_label": "Pocket It · +$80 x roll"
+      "effect_line": "Roll a d12: every point pays you.",
+      "button_label": "Roll for It"
     },
     "ev_tax": {
       "title": "Tax Refund Day",
       "caption": "For one bright afternoon, the city owes you money.",
-      "effect_line": "+$200 plus +$100 per Legacy point.",
+      "effect_line": "+$200, and +$100 more for every Legacy point you have.",
       "button_label": "Deposit Check · +$200+"
     },
     "ev_gala": {
@@ -100,14 +100,14 @@
     "ev_claims": {
       "title": "Small Claims Court",
       "caption": "Marble floors, long corridors, and a rival across the aisle.",
-      "effect_line": "$350 rival dispute stake.",
-      "button_label": "Face the Bench · $350 stake"
+      "effect_line": "You and the leader each roll a d20 and add a point for every 10 Credentials. Win and they pay you up to $350. Lose and the court bills you next week.",
+      "button_label": "Face the Bench · win up to $350"
     },
     "ev_hr": {
       "title": "Reply-All HR Mediation",
       "caption": "Somebody copied the whole floor. HR brought extra tissues.",
-      "effect_line": "-8 Clout rival hit.",
-      "button_label": "Attend Mediation · -8 Clout"
+      "effect_line": "You and the leader each roll a d20 and add 2 for every job Tier. Win and they lose 8 Clout and take a Burnout card. Lose and nothing happens.",
+      "button_label": "Attend Mediation"
     },
     "ev_mom": {
       "title": "Mom Needs Help Moving",
@@ -141,7 +141,7 @@
       "options": [
         {
           "label": "Take It",
-          "button_label": "Take It · +1 Tier, +6 Clout, -2h/wk"
+          "button_label": "Take it · +1 Tier, +6 Clout, -2 hours a week"
         },
         {
           "label": "Stay",
@@ -151,15 +151,15 @@
     },
     "dl_cosign": {
       "title": "Marcus Needs a Co-Signer",
-      "story": "His startup needs a loan, and the bank wants your name under his.",
+      "story": "His startup needs a loan, and the bank wants your name under his. The loan comes due when Act 3 starts. If the startup fails (1 chance in 3), you pay $1,500. If it does well (1 in 2), he pays you $800.",
       "options": [
         {
           "label": "Sign",
-          "button_label": "Sign · Marcus +3, Act 3 risk"
+          "button_label": "Sign · closer to Marcus (+3), at your own risk"
         },
         {
           "label": "Say no, kindly",
-          "button_label": "Say No · Marcus -1, no debt risk"
+          "button_label": "Say no · Marcus -1, no risk"
         }
       ]
     },
@@ -169,15 +169,15 @@
       "options": [
         {
           "label": "Buy it",
-          "button_label": "Buy Deed · Half price, -4 Joy"
+          "button_label": "Buy the deed · half price, -4 Joy"
         },
         {
           "label": "Lend them the money",
-          "button_label": "Lend Cash · -$800, +6 Joy, +1 Legacy"
+          "button_label": "Lend cash · -$800, +6 Joy, +1 Legacy, paid back in Act 4"
         },
         {
           "label": "Stay out of it",
-          "button_label": "Stay Out · No change"
+          "button_label": "Stay out of it · nothing changes"
         }
       ]
     },
@@ -187,11 +187,11 @@
       "options": [
         {
           "label": "Take the shift",
-          "button_label": "Take Shift · +$340, +1 Burnout"
+          "button_label": "Take the shift · +$340, +1 Burnout, and you break your promise"
         },
         {
           "label": "Go to the recital",
-          "button_label": "Go to Recital · Keep Promise, -2 Clout"
+          "button_label": "Go to the recital · you keep your promise, -2 Clout"
         }
       ]
     },
@@ -201,15 +201,15 @@
       "options": [
         {
           "label": "Move her in with you",
-          "button_label": "Move Her In · -4h/wk (2w), +4 Joy"
+          "button_label": "Move her in · -4 hours a week for 2 weeks, +4 Joy, Ruth +3"
         },
         {
           "label": "Pay for a nurse",
-          "button_label": "Hire Nurse · -$1,200, Mom +1"
+          "button_label": "Hire a nurse · -$1,200, Ruth +1"
         },
         {
           "label": "Your sibling can handle it",
-          "button_label": "Call Sibling · Free, Mom -2"
+          "button_label": "Call your sibling · free, Ruth -2"
         }
       ]
     },
@@ -219,33 +219,33 @@
       "options": [
         {
           "label": "Rank them",
-          "button_label": "Rank Team · +6 Clout, -8 Joy"
+          "button_label": "Rank your team · +6 Clout, -8 Joy"
         },
         {
           "label": "Refuse",
-          "button_label": "Refuse · -6 Clout, -2 Interview"
+          "button_label": "Refuse · -6 Clout, next interview 2 harder, Mrs. Okafor +2"
         },
         {
           "label": "Put yourself on it",
-          "button_label": "Take Package · +$2,400, +4 Joy"
+          "button_label": "Take the payout · you lose this job (-1 Tier, -6 Clout), +$2,400, +4 Joy, Mrs. Okafor +3"
         }
       ]
     },
     "dl_dream_or_rent": {
       "title": "The Dream or the Rent",
-      "story": "Your Ambition savings match this month's rent hike to the dollar.",
+      "story": "The money you saved for your dream is exactly this month's rent increase.",
       "options": [
         {
           "label": "Pay the rent",
-          "button_label": "Pay Rent · -$600, keep home"
+          "button_label": "Pay the rent · -$600, and you keep your home"
         },
         {
           "label": "Move somewhere cheaper",
-          "button_label": "Downgrade Home · -6 Joy, +2h commute"
+          "button_label": "Move somewhere cheaper · a smaller home, -6 Joy, commute takes 2 more hours"
         },
         {
           "label": "Spend it on the dream",
-          "button_label": "Fund Dream · -$600, +$600 debt, +1 Step"
+          "button_label": "Spend it on the dream · -$600, +$600 debt, one step closer"
         }
       ]
     },
@@ -255,11 +255,11 @@
       "options": [
         {
           "label": "Take the credit",
-          "button_label": "Take Credit · +8 Clout, -3 Joy"
+          "button_label": "Take the credit · +8 Clout, -3 Joy. Your coworker will remember."
         },
         {
           "label": "Correct the boss",
-          "button_label": "Credit Coworker · +2 Clout, +4 Joy"
+          "button_label": "Give your coworker the credit · +2 Clout, +4 Joy, +1 Legacy"
         }
       ]
     },
@@ -269,15 +269,15 @@
       "options": [
         {
           "label": "Tell Sam to take it; you'll make it work",
-          "button_label": "Long Distance · Sam +2, -3h/wk"
+          "button_label": "Long distance · Sam +2, -3 hours a week"
         },
         {
           "label": "Ask Sam to stay",
-          "button_label": "Ask to Stay · Sam -1, keep hours"
+          "button_label": "Ask Sam to stay · Sam -1, and you keep your hours"
         },
         {
           "label": "Go with Sam",
-          "button_label": "Go With Sam · +10 Joy, Tier 2 restart"
+          "button_label": "Go with Sam · you lose this job (-1 Tier, -6 Clout), +10 Joy, Sam +3"
         }
       ]
     },
@@ -287,11 +287,11 @@
       "options": [
         {
           "label": "Write a glowing one",
-          "button_label": "Write Glowing · Friend +1, -3 Clout"
+          "button_label": "Write a glowing one · Marcus +1, -3 Clout"
         },
         {
           "label": "Write an honest one",
-          "button_label": "Write Honest · Friend -1, +2 Clout"
+          "button_label": "Write an honest one · Marcus -1, +2 Clout"
         }
       ]
     },
@@ -301,11 +301,11 @@
       "options": [
         {
           "label": "Return it",
-          "button_label": "Return It · +5 Joy, +1 Legacy"
+          "button_label": "Give it back · +5 Joy, +1 Legacy"
         },
         {
           "label": "Keep the cash, mail the license",
-          "button_label": "Keep Cash · +$400, -5 Joy"
+          "button_label": "Keep the cash · +$400, -5 Joy"
         }
       ]
     },
@@ -315,11 +315,11 @@
       "options": [
         {
           "label": "Stay one more year",
-          "button_label": "Stay a Year · +$3,000, lock dream"
+          "button_label": "Stay a year · +$3,000, but no more Dream steps"
         },
         {
           "label": "Walk out and finish the dream",
-          "button_label": "Walk Out · Finish dream, +15 Joy"
+          "button_label": "Walk out · you leave this job (-1 Tier, -6 Clout), +1 Dream step, +15 Joy"
         }
       ]
     }
@@ -335,7 +335,7 @@
     "rent_due_row": "Rent paid: -{rent}",
     "hours_row": "Hours spent: {spent} / {max}h",
     "continue_button": "Start Week {next_week}",
-    "stat_sheet_button": "Stat Sheet",
+    "stat_sheet_button": "My Stats",
     "finish_season_button": "Read Final Herald"
   },
   "help": {
@@ -344,16 +344,16 @@
       {
         "heading": "YOUR WEEK",
         "lines": [
-          "Roll your commute die (or enter your own) and walk the ring.",
+          "Roll your commute die and walk round the board.",
           "Click any card to inspect it, then press Play Card to use it.",
-          "Spend up to 40h free (+8h overtime adds Burnout)."
+          "You have 28 hours a week, and up to 8 of overtime. Overtime adds Burnout."
         ]
       },
       {
         "heading": "HOW TO WIN",
         "lines": [
           "Hit all 4 meters (100), retire early, take the Corner Office,",
-          "earn 3 credentials as a Polymath, or ride a Market Singularity.",
+          "be a Polymath, or get very rich in the boom week.",
           "Keep your Promises: your ending reads your life, not just cash."
         ]
       },
@@ -361,8 +361,8 @@
         "heading": "SHORTCUTS & OPTIONS",
         "lines": [
           "Enter: play selected card or confirm. Space: roll or skip rival.",
-          "Tab: toggle stat sheet. Esc: close panel.",
-          "--no-news: play without the weekly Crosstown Herald."
+          "Tab: your Stats. Esc: close a window.",
+          "F1: Help. K: Market. O: Weekend Projects. F5: save."
         ]
       }
     ],

@@ -5,7 +5,7 @@
   {
    "id": "lot_pine_ridge_lot",
    "text": {
-    "title": "Pine Ridge Corner",
+    "title": "Pine Ridge Lot",
     "sale": "Shaded Northgate lot a short walk from campus. Needs a decent fence and a fair lease.",
     "level_names": [
      "Pine-Needle Lot",
@@ -17,7 +17,7 @@
   {
    "id": "lot_hilltop_parcel",
    "text": {
-    "title": "Elmcrest Terrace",
+    "title": "Hilltop Parcel",
     "sale": "Breezy hilltop parcel above Northgate Clinic. Great light, honest stairs.",
     "level_names": [
      "Grassy Slope Lot",
@@ -29,7 +29,7 @@
   {
    "id": "lot_plaza_gate_lot",
    "text": {
-    "title": "Plaza Gate Row",
+    "title": "Plaza Gate Lot",
     "sale": "Prime Midtown frontage by the transit plaza. Comes with three zoning binders.",
     "level_names": [
      "Fenced Plaza Lot",
@@ -41,7 +41,7 @@
   {
    "id": "lot_tower_shadow_parcel",
    "text": {
-    "title": "Brass Clock Parcel",
+    "title": "Tower Shadow Parcel",
     "sale": "Tucked beside Midtown Towers. Brokers call the shade 'architectural ambiance'.",
     "level_names": [
      "Paved Pocket Lot",
@@ -53,7 +53,7 @@
   {
    "id": "lot_pier_nine_lot",
    "text": {
-    "title": "Pier Nine Slip",
+    "title": "Pier Nine Lot",
     "sale": "Waterfront Harborline parcel with ferry views and a stubborn brass mailbox.",
     "level_names": [
      "Driftwood Lot",
@@ -89,7 +89,7 @@
   {
    "id": "lot_laundry_line_lot",
    "text": {
-    "title": "Laundry Line Yard",
+    "title": "Laundry Line Lot",
     "sale": "Close to Walk-Up Apts and Corner Bodega. Small footprint, big neighborhood heart.",
     "level_names": [
      "Courtyard Lot",
@@ -358,7 +358,7 @@
   "bought_week": "One property deal per week. Come back next Monday.",
   "own_lot": "Welcome back to {lot} ({level}). Tenants wave from the porch.",
   "rent": [
-   "{payer} pauses at {lot} and pays {owner} {rent} in capped rent.",
+   "{payer} pauses at {lot} and pays {owner} {rent} in rent.",
    "Tidy curb, polite bill: {payer} hands {owner} {rent} at {lot}.",
    "{owner} waves from {lot} as {payer} drops {rent} into the rent slot.",
    "Passing through {lot} costs {payer} {rent}, paid straight to {owner}.",

@@ -1,0 +1,110 @@
+{
+ "Id": "orrery",
+ "Title": "The Orrery's Chart",
+ "_about": "act2-the-orrery.md (b32d169c), act II beat 4. Fires at Orrery (S37), day 84+, once the survivor is known. Gandor G8: 31 ships of the line, 206 arrivals counting the boats, the chart 1,200 mk, the date day 300. Doc SF-30.",
+ "Scenes": {
+  "orrery-1": {
+   "Text": [
+    "The Orrery was built to watch the whole sector at once, and once it had a staff of four hundred. Now it has eleven, and a dome the size of a hangar with one working telescope, and a gift shop. The chart they sell is the only accurate one in the Tail: every system, every reach, every lane, updated monthly from the dome. A copy is twelve hundred marks. The woman at the counter is also the astronomer. She has ink on her cuffs and has not slept."
+   ],
+   "Choices": [
+    {
+     "Text": "Buy a copy. (1,200 mk)",
+     "Goto": "orrery-2",
+     "Do": {
+      "mk": -1200,
+      "flag": "orrery-chart"
+     },
+     "If": {
+      "marks": 1200
+     }
+    },
+    {
+     "Text": "\"Why does it change monthly? Stars do not move.\"",
+     "Goto": "orrery-2",
+     "Do": {
+      "say": [
+       "\"Most do not,\" she says."
+      ]
+     }
+    }
+   ]
+  },
+  "orrery-2": {
+   "Text": [
+    "She takes you up into the dome without being asked, the way people do who have been waiting for someone to ask. The one telescope is pointed at the Shoal. She puts up the old plates beside the new: forty years of the same patch of sky, the field of wrecks from the war nobody won. On the old plates it is a cloud of small lights. On every plate after it, there are more. \"It grows,\" she says. \"We stopped printing it on the gift shop chart. People asked.\"",
+    "{ship}> The log has the Shoal at thirty-one ships of the line on the Charter's last chart. The Orrery's count is larger."
+   ],
+   "Choices": [
+    {
+     "Text": "\"How many now?\"",
+     "Goto": "orrery-3",
+     "Do": {
+      "say": [
+       "\"Two hundred and six arrivals, counting the boats. Last month it was two hundred and two.\""
+      ]
+     }
+    },
+    {
+     "Text": "\"Who else knows?\"",
+     "Goto": "orrery-3",
+     "Do": {
+      "say": [
+       "\"Everybody who buys the chart and reads it properly. Which is nobody, until you.\""
+      ]
+     }
+    }
+   ]
+  },
+  "orrery-3": {
+   "Text": [
+    "She has drawn it on a slate in chalk, because the Orrery cannot afford paper for anything it might rub out. One new light a year, at first. Then two. Then one a season. Then one a month. The arrivals are coming closer together, and the gaps are shrinking the way gaps shrink when the end of a long line is coming through a narrow door. She draws the line on to where it meets the bottom of the slate. \"There,\" she says. \"That is when the rest come out. All of them.\"",
+    "{ship}> The log has the date. Day 300, counting from the Captain's first."
+   ],
+   "Choices": [
+    {
+     "Text": "\"What happens then?\"",
+     "Goto": "orrery-4",
+     "Do": {
+      "say": [
+       "\"I am an astronomer,\" she says. \"I can tell you when. Ask somebody with guns what happens.\""
+      ],
+      "flag": "knows-the-date"
+     }
+    },
+    {
+     "Text": "Copy the slate.",
+     "Goto": "orrery-4",
+     "Do": {
+      "flag": [
+       "knows-the-date",
+       "has-the-curve"
+      ]
+     }
+    }
+   ]
+  },
+  "orrery-4": {
+   "Text": [
+    "On the way down she tells you the rest. She sent the curve to the Remnant at Anchorhold two years ago, and they sent back a letter thanking her for her diligence. She sent it to the Trust and they offered to buy the telescope. She has not sent it to anyone since. \"You came in with a lifeboat,\" she says. \"Everybody knows. So you are already in it. I thought somebody in it should have the date.\"",
+    "{ship}> The log has the date, {title}. The log will keep it."
+   ],
+   "Choices": [
+    {
+     "Text": "Thank her.",
+     "Goto": "end"
+    },
+    {
+     "Text": "Offer to carry her curve to someone who will listen.",
+     "Goto": "end",
+     "Do": {
+      "say": [
+       "She gives you a sealed copy: \"To the keeper at Lastlight. He will understand.\""
+      ],
+      "flag": "letter-to-lastlight"
+     }
+    }
+   ]
+  }
+ }
+}

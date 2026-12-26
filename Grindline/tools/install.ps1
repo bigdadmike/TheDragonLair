@@ -1,8 +1,4 @@
-# GRINDLINE installer helper (0.7.5). Install-Game.cmd runs this; you don't need to run it yourself.
-#   -Step copy       copies the game from where it was unzipped into the install folder,
-#                    keeping the player's saves and settings, and brings saves over from an older install
-#   -Step shortcuts  points the Desktop and Start menu GRINDLINE shortcuts at the install folder,
-#                    including any older GRINDLINE shortcut that still points at another copy
+# GRINDLINE installer helper (0.7.13). Guards empty shortcut TargetPath before Split-Path.
 param(
     [Parameter(Mandatory = $true)][ValidateSet('copy', 'shortcuts')][string]$Step,
     [Parameter(Mandatory = $true)][string]$Source,
@@ -11,8 +7,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $Source = [IO.Path]::GetFullPath($Source.TrimEnd('\', '"', ' '))
 $Dest = [IO.Path]::GetFullPath($Dest.TrimEnd('\', '"', ' '))
-$PlayerFiles = @('grindline_settings.json')          # files in the game folder that belong to the player
-$PlayerDirs = @('saves')                              # folders in the game folder that belong to the player
+$PlayerFiles = @('grindline_settings.json')
+$PlayerDirs = @('saves')
 $Shell = New-Object -ComObject WScript.Shell
 
 function Get-ShortcutFolders {
@@ -22,11 +18,11 @@ function Get-ShortcutFolders {
 }
 
 function Get-GrindlineShortcuts {
-    # Every .lnk on the Desktop or in the Start menu whose target is a GRINDLINE launcher or script
     foreach ($dir in Get-ShortcutFolders) {
         foreach ($f in Get-ChildItem -LiteralPath $dir -Filter '*.lnk' -File -ErrorAction SilentlyContinue) {
             try { $lnk = $Shell.CreateShortcut($f.FullName) } catch { continue }
             $t = [string]$lnk.TargetPath
+            if ([string]::IsNullOrWhiteSpace($t)) { continue }
             $leaf = Split-Path $t -Leaf
             $isGame = ($leaf -like 'Play-Grindline*.cmd') -or ($leaf -ieq 'GRINDLINE.cmd') -or ($leaf -like 'grindline*.py') -or
                       (($leaf -eq 'Install-Game.cmd') -and ((Split-Path $t -Parent) -like '*grindline*'))
@@ -38,7 +34,6 @@ function Get-GrindlineShortcuts {
 }
 
 function Copy-PlayerData([string]$from, [string]$to) {
-    # Copies saves and settings from an older install, never replacing what the new folder already has
     $n = 0
     foreach ($name in $PlayerFiles) {
         $s = Join-Path $from $name; $d = Join-Path $to $name
@@ -61,9 +56,7 @@ function Copy-PlayerData([string]$from, [string]$to) {
 
 if ($Step -eq 'copy') {
     New-Item -ItemType Directory -Force -Path $Dest | Out-Null
-    if ($Source -ieq $Dest) {
-        Write-Host "     The game is already in $Dest."
-    } else {
+    if ($Source -ine $Dest) {
         $copied = 0
         foreach ($f in Get-ChildItem -LiteralPath $Source -Recurse -File) {
             $rel = $f.FullName.Substring($Source.Length).TrimStart('\')
@@ -74,61 +67,70 @@ if ($Step -eq 'copy') {
             Copy-Item -LiteralPath $f.FullName -Destination $d -Force
             $copied++
         }
-        Write-Host "     Copied $copied game files to $Dest (your saves there are kept)."
-        # 0.7.4: one launcher (GRINDLINE.cmd). Retire the older Play-*.cmd launchers this installer put here.
-        foreach ($oldCmd in Get-ChildItem -LiteralPath $Dest -Filter 'Play-Grindline*.cmd' -File -ErrorAction SilentlyContinue) {
-            Remove-Item -LiteralPath $oldCmd.FullName -Force
-            Write-Host "     Retired the old launcher $($oldCmd.Name) (GRINDLINE.cmd does it all now)."
-        }
-        $moved = Copy-PlayerData $Source $Dest
-        if ($moved) { Write-Host "     Brought over $moved save or settings file(s) from $Source." }
-    }
-    # Saves from an older install that a GRINDLINE shortcut still points at
-    $old = @(Get-GrindlineShortcuts | ForEach-Object { $_.Folder } | Where-Object { $_ -and ($_ -ine $Dest) -and (Test-Path -LiteralPath $_) } | Select-Object -Unique)
-    foreach ($o in $old) {
-        $moved = Copy-PlayerData $o $Dest
-        Write-Host "     Older copy found at $o ($moved save or settings file(s) brought over; that folder is left as it was)."
-    }
-    # The 3D town's building kit (Ninth Lamp 3D kit). The game looks in <game>\NinthLamp3D and next to the game folder.
-    $destParent = Split-Path $Dest -Parent
-    $haveKit = @((Join-Path $Dest 'NinthLamp3D'), (Join-Path $destParent 'NinthLamp3D'),
-                 (Join-Path $destParent 'NinthLamp3D_frame\NinthLamp3D')) |
-               Where-Object { Test-Path -LiteralPath (Join-Path $_ 'kit\kit.json') }
-    if ($haveKit) {
-        Write-Host "     3D town kit: $(@($haveKit)[0])"
-    } else {
-        $kitSrc = @()
-        foreach ($b in @($old + $Source)) {
-            if (-not $b) { continue }
-            $p1 = Split-Path $b -Parent
-            $kitSrc += @((Join-Path $p1 'NinthLamp3D'), (Join-Path $p1 'NinthLamp3D_frame\NinthLamp3D'))
-            if ($p1) { $p2 = Split-Path $p1 -Parent; if ($p2) { $kitSrc += @((Join-Path $p2 'NinthLamp3D'), (Join-Path $p2 'Fun\NinthLamp3D')) } }
-        }
-        $d = $Source
-        for ($i = 0; $i -lt 6 -and $d; $i++) {
-            $d = Split-Path $d -Parent
-            if ($d) { $kitSrc += (Join-Path $d 'Drops\GRINDLINE\phase3\NinthLamp3D_frame\NinthLamp3D') }
-        }
-        foreach ($g in @('G:\My Drive\#SS', 'G:\#SS', (Join-Path $env:USERPROFILE 'My Drive\#SS'))) {
-            $kitSrc += (Join-Path $g 'Drops\GRINDLINE\phase3\NinthLamp3D_frame\NinthLamp3D')
-        }
-        $found = $kitSrc | Where-Object { $_ -and (Test-Path -LiteralPath (Join-Path $_ 'kit\kit.json')) } | Select-Object -First 1
-        if ($found) {
-            $kd = Join-Path $Dest 'NinthLamp3D'
-            $n = 0
-            foreach ($f in Get-ChildItem -LiteralPath $found -Recurse -File) {
-                if ($f.FullName -like '*__pycache__*') { continue }
-                $rel = $f.FullName.Substring($found.Length).TrimStart('\')
-                $t = Join-Path $kd $rel
-                New-Item -ItemType Directory -Force -Path (Split-Path $t -Parent) | Out-Null
-                Copy-Item -LiteralPath $f.FullName -Destination $t -Force
-                $n++
+        Write-Host "  Copied $copied game files to $Dest (your saves there are kept)."
+        # 0.7.16: code files left over from an older copy must not load into the new build (on 12-21 a stray
+        # grindline_bubble.py from the afternoon drew a cream sheet over every menu). Any .py in the game folder
+        # or grindline_libhelp that this build does not ship is MOVED to _Delete\stale_code_<time> (never
+        # deleted: one place for the owner to empty). Saves, settings, art, audio and tools are not touched.
+        # 0.7.16 r2 (NetRunner): the sweep trusts the source to be the whole build. Run from a folder that holds
+        # only some files it would set most of the game aside. So it runs only when the source has its
+        # MANIFEST_*.txt and every .py file that manifest names.
+        $whole = $false
+        try {
+            $man = Get-ChildItem -LiteralPath $Source -Filter 'MANIFEST_*.txt' -File -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($man) {
+                $whole = $true
+                $named = 0
+                foreach ($ln in Get-Content -LiteralPath $man.FullName) {
+                    $two = ($ln.Trim() -split '\s+', 2)
+                    if ($two.Count -lt 2) { continue }
+                    $relm = $two[1].Trim()
+                    if ($relm -notlike '*.py') { continue }
+                    $named++
+                    if (-not (Test-Path -LiteralPath (Join-Path $Source ($relm -replace '/', '\')) -PathType Leaf)) { $whole = $false; break }
+                }
+                if ($named -lt 20) { $whole = $false }
             }
-            Write-Host "     3D town kit copied from $found ($n files)."
-        } else {
-            Write-Host "     3D town kit not found on this PC, so the town uses its simpler built-in pieces."
+        } catch { $whole = $false }
+        if (-not $whole) {
+            Write-Host "  This folder is not a whole build (no manifest, or files the manifest names are missing), so old code files were left where they are."
         }
+        if ($whole) { try {
+            $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+            $moved = 0
+            foreach ($sub in @('', 'grindline_libhelp')) {
+                $dd = if ($sub) { Join-Path $Dest $sub } else { $Dest }
+                $sd = if ($sub) { Join-Path $Source $sub } else { $Source }
+                if (-not (Test-Path -LiteralPath $dd -PathType Container)) { continue }
+                foreach ($f in Get-ChildItem -LiteralPath $dd -Filter '*.py' -File -ErrorAction SilentlyContinue) {
+                    if (Test-Path -LiteralPath (Join-Path $sd $f.Name) -PathType Leaf) { continue }
+                    $bin = Join-Path $env:USERPROFILE ("Downloads\_Delete\GRINDLINE_$stamp\old_code")     # 0.8.2: one place to empty (Doc, NetRunner)
+                    if ($sub) { $bin = Join-Path $bin $sub }
+                    New-Item -ItemType Directory -Force -Path $bin | Out-Null
+                    Move-Item -LiteralPath $f.FullName -Destination (Join-Path $bin $f.Name) -Force
+                    $moved++
+                }
+            }
+            if ($moved -gt 0) { Write-Host "  Moved $moved code files from an older copy to Downloads\_Delete\GRINDLINE_$stamp\old_code (nothing was deleted)." }
+        } catch {
+            Write-Host "  Could not set aside old code files: $($_.Exception.Message). The install continues."
+        } }
+        foreach ($oldCmd in Get-ChildItem -LiteralPath $Dest -Filter 'Play-Grindline*.cmd' -File -ErrorAction SilentlyContinue) {
+            # 0.8.1 (Doc's ruling, 12-22): an installer moves, it never deletes. One place for Michael to empty.
+            try {
+                $away = Join-Path $env:USERPROFILE ('Downloads\_Delete\GRINDLINE_' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+                New-Item -ItemType Directory -Force -Path $away -ErrorAction Stop | Out-Null
+                Move-Item -LiteralPath $oldCmd.FullName -Destination (Join-Path $away $oldCmd.Name) -Force -ErrorAction Stop
+                Write-Host "  Moved the old $($oldCmd.Name) to $away."
+            } catch { Write-Host "  Left the old $($oldCmd.Name) where it is." }
+        }
+        # 0.8.1: the game is in place by now. An old launcher or save that Windows holds on to must not turn that into "could not copy".
+        try { Copy-PlayerData $Source $Dest | Out-Null } catch { Write-Host "  A save in this folder could not be copied: $($_.Exception.Message)" }
     }
+    try {
+    $old = @(Get-GrindlineShortcuts | ForEach-Object { $_.Folder } | Where-Object { $_ -and ($_ -ine $Dest) -and (Test-Path -LiteralPath $_) } | Select-Object -Unique)
+    foreach ($o in $old) { Copy-PlayerData $o $Dest | Out-Null }
+    } catch { Write-Host "  Could not look through an older copy for saves: $($_.Exception.Message). The game itself is copied." }
     exit 0
 }
 
@@ -144,16 +146,10 @@ if ($Step -eq 'shortcuts') {
         $s.Description = $desc
         $s.Save()
     }
-    # 1) the standard shortcuts (CreateShortcut + Save replaces an existing one of the same name)
     foreach ($d in @([Environment]::GetFolderPath('Desktop'), $sm)) {
         Set-Lnk (Join-Path $d 'GRINDLINE.lnk') 'GRINDLINE.cmd' 'GRINDLINE - Crosstown Tabletop Edition'
     }
-    # 0.7.4: multiplayer, seasons and expansions are picked on the title screen, so the extra shortcut goes
-    $mpl = Join-Path $sm 'GRINDLINE Multiplayer.lnk'
-    if (Test-Path -LiteralPath $mpl) { Remove-Item -LiteralPath $mpl -Force; Write-Host "     Removed the old GRINDLINE Multiplayer shortcut (pick players on the title screen)." }
-    # 2) any other GRINDLINE shortcut that still points at an older copy
-    $fixed = 0
-    foreach ($l in Get-GrindlineShortcuts) {
+    foreach ($l in Get-GrindlineShortcuts) { try {
         if ($l.Folder -ieq $Dest -and (Test-Path -LiteralPath $l.Target)) { continue }
         $leaf = $l.Leaf
         if ($leaf -eq 'Install-Game.cmd' -or $leaf -like 'Play-Grindline*.cmd' -or -not (Test-Path -LiteralPath (Join-Path $Dest $leaf))) { $leaf = 'GRINDLINE.cmd' }
@@ -161,9 +157,6 @@ if ($Step -eq 'shortcuts') {
         $l.Link.WorkingDirectory = $Dest
         if (Test-Path -LiteralPath $ico) { $l.Link.IconLocation = $ico }
         $l.Link.Save()
-        $fixed++
-        Write-Host "     Repointed $(Split-Path $l.Path -Leaf) (it opened $($l.Folder))."
-    }
-    Write-Host "     Desktop and Start menu shortcuts now open $Dest."
+    } catch { Write-Host "  An older shortcut still points at the old copy: $($_.Exception.Message)" } }
     exit 0
 }

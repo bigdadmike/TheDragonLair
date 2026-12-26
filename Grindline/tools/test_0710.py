@@ -14,6 +14,7 @@ import grindline_board as gb           # noqa: E402
 import grindline_travellers as gtv     # noqa: E402
 import grindline_char_creation as gcc  # noqa: E402
 
+gtv.SEASON_HOLIDAY = False              # these checks were written for a season without the Holiday Event (Santa)
 QUIET = lambda *a, **k: None           # noqa: E731
 
 
@@ -47,7 +48,7 @@ def test_data():
     assert len(hl) >= 12 and abs(good - (len(hl) - good)) <= 2, (len(hl), good)
     for t in d["travellers"]:
         assert t.get("art", "").startswith("standee_") and t.get("hello") and t.get("lines"), t["id"]
-    assert {c["id"] for c in d["counters"]} == {"cnt_bike_lock", "cnt_bodyguard", "cnt_accountant"}
+    assert {c["id"] for c in d["counters"]} == {"cnt_bike_lock", "cnt_bodyguard", "cnt_accountant", "cnt_press_pass"}   # 0.7.13: Quill's Press Pass for the Newspaper Boy
     print("PASS: six travellers (Postman, Clown, Tax Collector, Bandit, Ice Cream Man, Newspaper Boy) and a half-good Headline deck")
 
 
@@ -140,7 +141,8 @@ def test_postman_and_clown_live_never_trap():
     me.hand, other.hand = [{"id": "x"}, {"id": "a"}], [{"id": "y"}, {"id": "b"}]
     t.land(me, 0, {}, [me, other])
     # 0.7.11: each seat keeps one card (Enter keeps your first), the rest move one seat left
-    assert me.hand == [{"id": "b"}, {"id": "x"}] or me.pos == 12, ("the Clown always does something", me.hand)
+    ids = [c["id"] for c in me.hand]   # 0.7.13: swapped cards carry a _clown_owner_id tag so they can go home
+    assert ids == ["b", "x"] or me.pos == 12, ("the Clown always does something", me.hand)
     print("PASS: a meeting window answered with Enter or Esc never traps the player")
 
 
@@ -219,7 +221,7 @@ def test_engine_season():
 def test_character_picker():
     w = gcc.CharacterCreationWizard({}, {}, seed=2)
     m = w.build_step_menu(5)
-    assert m["id"] == "cc_step_character" and len(m["options"]) == 5, m["id"]
+    assert m["id"] == "cc_step_character" and len(m["options"]) >= 5, m["id"]      # five always; more when the painted people are installed
     assert all(o.get("standee", "").startswith("standee_") for o in m["options"])
     w.handle_step_answer(5, "3") if hasattr(w, "handle_step_answer") else None
     w.state["character_id"] = m["options"][2]["character_id"]

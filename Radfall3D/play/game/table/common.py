@@ -53,8 +53,15 @@ def cap(s):
     return s[:1].upper() + s[1:]
 
 
+PAYS = (' You would hand over ', ' Nobody gives change: ')         # what engine.hand_over says
+
+
 def opt(ident, label, tip='', why='', pct=None, group=''):
-    return {'id': ident, 'label': label, 'tip': tip, 'why': why, 'pct': pct, 'group': group}
+    o = {'id': ident, 'label': label, 'tip': tip, 'why': why, 'pct': pct, 'group': group}
+    for say in PAYS:                                            # paid in rounds, cells or water: printed on the button, not only under the pointer (hand play, 0.4.7)
+        if say in tip and not why and not str(ident).startswith('buy:'):
+            o['note'] = tip[tip.index(say) + 1:]
+    return o
 
 
 # what plain goods are for: a price alone tells a new player nothing (hand play, 0.4.3)

@@ -1,0 +1,22 @@
+CREDITS AND LICENSES
+GRINDLINE
+
+(c) 2026 Michael Knight / Simulacrum Studios. All rights reserved.
+Free for personal, non-commercial use. The full terms are on the Legal tab of our site:
+https://bigdadmike.github.io/TheDragonLair/
+
+Made with AI tools, directed by a person. Music and sound effects are made by our own programs.
+
+WHAT THE INSTALLER FETCHES
+These are not in this folder. If your PC does not have them, the installer gets them from their makers
+through PyPI, and each one brings its own license text.
+- Ursina: MIT. https://www.ursinaengine.org
+- Panda3D (comes with Ursina): Modified BSD. https://www.panda3d.org
+- Pillow: MIT-CMU. https://python-pillow.org
+The game runs on Python (PSF License), https://www.python.org
+
+FONTS IN THIS FOLDER
+- Nunito, under the SIL Open Font License 1.1. Its text is in fonts/OFL.txt.
+- DejaVu Sans, under its own free license. Its text is in fonts/DejaVu-LICENSE.txt.
+
+Thank you to everyone who makes these and gives them away.

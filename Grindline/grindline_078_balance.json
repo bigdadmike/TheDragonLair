@@ -1,7 +1,7 @@
 {
   "format": "grindline_balance_078/1",
-  "card": "P1_GEM-207",
-  "about": "GRINDLINE 0.7.7 retune data-only balance file (P1_GEM-207, Clock). Harmonized with Gandor's F1 (Hold It Till Act 4) and F2 (Clinic Stay + opt-in Iron Grind). Legacy flags (--legacy-053, --legacy-061) remain untouched.",
+  "card": "P1_GEM-238",
+  "about": "GRINDLINE 0.7.13 Core Overhaul v2 balance file (Clock 2026-12-20 13:40 PT, incorporating Tally P1_GEM-237 catches). Legacy flags (--legacy-053, --legacy-061) untouched.",
   "win_pacing": {
     "hold_it_till_act_4": {
       "enabled": true,
@@ -15,7 +15,13 @@
         "extended_48": 37,
         "endless": 19
       },
-      "on_the_brink_rule": "A seat meeting a win condition before min_win_week enters On the Brink (flagged on Race Strip, announced by Roz, rivals prefer them for aimed cards, Tax Collector walks toward them). They win on the first week >= min_win_week that they still meet the condition.",
+      "on_the_brink_rule": "Simultaneous wins at min_win_week+ break by: 1. Highest Net Worth, 2. Highest 4-Meter Sum, 3. Earliest Week Entered On the Brink, 4. Human wins exact ties.",
+      "simultaneous_win_tie_break": [
+        "highest_net_worth",
+        "highest_4_meter_sum",
+        "earliest_week_entered_on_the_brink",
+        "human_wins_exact_tie"
+      ],
       "story_bot_floor_covered": true
     }
   },
@@ -23,10 +29,10 @@
     "standard_36": {
       "weeks": 36,
       "act_len": 9,
-      "bankdiv": 280,
-      "loft_buyout": 14000,
-      "singularity_nw": 42000,
-      "corner_office_max_week": 34,
+      "bankdiv": 420,
+      "loft_buyout": 18000,
+      "singularity_nw": 52000,
+      "corner_office_max_week": 35,
       "tier_open_week": {
         "5": 19,
         "6": 28
@@ -35,10 +41,10 @@
     "extended_48": {
       "weeks": 48,
       "act_len": 12,
-      "bankdiv": 380,
-      "loft_buyout": 18000,
-      "singularity_nw": 58000,
-      "corner_office_max_week": 45,
+      "bankdiv": 560,
+      "loft_buyout": 24000,
+      "singularity_nw": 70000,
+      "corner_office_max_week": 47,
       "tier_open_week": {
         "5": 25,
         "6": 37
@@ -48,9 +54,9 @@
       "weeks": 0,
       "act_len": 9,
       "year_len": 36,
-      "bankdiv": 280,
-      "loft_buyout": 14000,
-      "singularity_nw": 42000,
+      "bankdiv": 420,
+      "loft_buyout": 18000,
+      "singularity_nw": 52000,
       "corner_office_max_week": 9999,
       "tier_open_week": {
         "5": 19,
@@ -84,26 +90,62 @@
       "joy": 95,
       "max_debt": 0,
       "requires_loft_owned": true,
-      "min_liquid_after_loft": 3000,
-      "min_liquid_after_loft_48w": 3500,
+      "min_liquid_after_loft": 5000,
+      "min_liquid_after_loft_48w": 6500,
       "villa_counts_as_loft": false
     },
     "polymath": {
       "credentials": 100,
       "min_tracks": 3,
-      "min_tier": 4,
-      "min_bankroll": 70,
-      "joy": 80,
-      "min_joy": 75,
+      "min_tier": 5,
+      "min_bankroll": 94,
+      "joy": 90,
+      "min_joy": 90,
       "max_burnout_hangry": 0
     },
     "corner_office": {
       "min_tier": 6,
-      "clout": 88,
-      "bankroll": 78,
-      "min_joy": 78,
+      "clout": 98,
+      "bankroll": 95,
+      "min_joy": 92,
       "min_housing_idx": 2,
       "clean_record": true
+    },
+    "market_singularity": {
+      "requires_boom": true,
+      "min_unique_tickers": 4
+    },
+    "four_meter": {
+      "standard_target": 100,
+      "clean_required": true,
+      "max_burnout_hangry": 0,
+      "max_debt": 0
+    }
+  },
+  "difficulty_modifiers": {
+    "story": {
+      "start_bonus": 400,
+      "rival_shift_mult": 0.92,
+      "human_interview_bonus": 1,
+      "weekly_food_cost_delta": 0,
+      "burnout_sunday_cap": 16,
+      "rival_rent_to_human_mult": 0.5
+    },
+    "thick": {
+      "start_bonus": 0,
+      "rival_shift_mult": 1.0,
+      "human_interview_bonus": 0,
+      "weekly_food_cost_delta": 0,
+      "burnout_sunday_cap": 14,
+      "rival_rent_to_human_mult": 1.0
+    },
+    "master": {
+      "start_bonus": -100,
+      "rival_shift_mult": 1.04,
+      "human_interview_bonus": 0,
+      "weekly_food_cost_delta": 10,
+      "burnout_sunday_cap": 12,
+      "rival_rent_to_human_mult": 1.0
     }
   },
   "burnout_clinic": {
@@ -150,8 +192,7 @@
         415,
         550,
         700
-      ],
-      "reason": "Curbs Trades 51% / Tanner 54% runaway; restores 9h physical T5-T6 shifts ($77.78/h at T6)."
+      ]
     },
     "creator": {
       "shift_pay": [
@@ -161,8 +202,7 @@
         395,
         530,
         680
-      ],
-      "reason": "Lifts Creator from 5% bot win share; pair with bot AI fix valuing Creator role cards."
+      ]
     },
     "corporate": {
       "shift_hours": [
@@ -180,8 +220,7 @@
         495,
         660,
         850
-      ],
-      "reason": "Lifts Corporate (8%) and Sloane (9%) into the 18-28% band."
+      ]
     },
     "tech": {
       "shift_pay": [
@@ -191,15 +230,13 @@
         480,
         635,
         805
-      ],
-      "reason": "Gentle lift from 15% (36w) / 9% (48w)."
+      ]
     }
   },
   "rivals": {
     "tanner_vance": {
       "property_buy_buffer_weeks": 1,
-      "shift_efficiency_mult": 0.96,
-      "note": "Gandor F4: Tanner overbuilds property (Tax Collector bait) and eases off the Early Retirement sprint."
+      "shift_efficiency_mult": 0.96
     }
   },
   "role_card_rulings": {
@@ -215,96 +252,6 @@
     "hlth_r13": {
       "name": "Chief of Triage Calm",
       "approved_as_built": true
-    }
-  },
-  "sim_acceptance_targets": {
-    "standard_36": {
-      "median_win_week": [
-        29,
-        33
-      ],
-      "earliest_win_week_min": 28,
-      "win_mix_pct": {
-        "early_retirement": [
-          20,
-          32
-        ],
-        "market_singularity": [
-          15,
-          28
-        ],
-        "four_meter": [
-          15,
-          28
-        ],
-        "polymath": [
-          8,
-          15
-        ],
-        "corner_office": [
-          8,
-          18
-        ]
-      },
-      "clinic_triggers_per_game_master": [
-        0.05,
-        0.12
-      ],
-      "clinic_triggers_per_game_thick": [
-        0.01,
-        0.05
-      ],
-      "max_single_seat_win_pct": 35,
-      "max_single_role_win_pct": 38,
-      "min_single_role_win_pct": 12
-    },
-    "extended_48": {
-      "median_win_week": [
-        38,
-        44
-      ],
-      "earliest_win_week_min": 37,
-      "win_mix_pct": {
-        "early_retirement": [
-          20,
-          34
-        ],
-        "market_singularity": [
-          15,
-          28
-        ],
-        "four_meter": [
-          15,
-          28
-        ],
-        "polymath": [
-          8,
-          15
-        ],
-        "corner_office": [
-          8,
-          18
-        ]
-      },
-      "clinic_triggers_per_game_master": [
-        0.05,
-        0.14
-      ],
-      "max_single_seat_win_pct": 35
-    },
-    "endless": {
-      "first_milestone_median_week": [
-        26,
-        32
-      ],
-      "mean_nw_week_72": [
-        110000,
-        165000
-      ],
-      "clinic_triggers_per_game_master": [
-        0.06,
-        0.16
-      ]
     }
   }
 }

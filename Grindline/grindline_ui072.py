@@ -493,6 +493,7 @@ def _build_ticker_band():
                          position=(ui_l + 0.068, BAND_Y, -0.015))
     chip_txt = Text("CROSSTOWN", parent=camera.ui, origin=(0, 0), scale=0.58, position=(ui_l + 0.068, BAND_Y, -0.03),
                     color=color.rgb32(*ESP))
+    txt._scrolling_0716 = True            # a moving line: the interface ruler does not measure it against a box
     _STATE["band"] = {"edge": edge, "band": band, "txt": txt, "chip": chip, "chip_shadow": chip_shadow,
                       "chip_txt": chip_txt, "key": None, "plain_len": 0, "week": None,
                       "ref_prices": {}, "last_prices": {}}
@@ -509,15 +510,20 @@ def build_ticker_text(ls, ref_prices):
             ref = float(ref_prices.get(tk, now))
             d = now - ref
             if d > 0.5:
-                dr, dp = f"<gain>+{d:,.0f}<cream>", f"+{d:,.0f}"
+                dr, dp = f"<gain>up ${d:,.0f}<cream>", f"up ${d:,.0f}"
             elif d < -0.5:
-                dr, dp = f"<loss>-{-d:,.0f}<cream>", f"-{-d:,.0f}"
+                dr, dp = f"<loss>down ${-d:,.0f}<cream>", f"down ${-d:,.0f}"
             else:
-                dr, dp = "even", "even"
+                dr, dp = "no change", "no change"
             parts_r.append(f"<gold>{tk}<cream> ${now:,.0f} {dr}")
             parts_p.append(f"{tk} ${now:,.0f} {dp}")
-        seg_r.append("<gold>CTSE<cream>   " + "    ".join(parts_r))
-        seg_p.append("CTSE   " + "    ".join(parts_p))
+        mood = ""
+        try:
+            mood = " (" + _G["gp"].market_mood() + ")"
+        except Exception:
+            mood = ""
+        seg_r.append("<gold>STOCKS<cream>" + mood + "   " + "    ".join(parts_r))
+        seg_p.append("STOCKS" + mood + "   " + "    ".join(parts_p))
     for en in (ls.get("herald_entries") or [])[:2]:
         hl = str(en.get("headline") or "").strip().rstrip("!")
         if hl:
@@ -548,13 +554,32 @@ def _step_ticker_band(dt):
         return
     ls = _G["LATEST_STATE"]
     wk = ls.get("week")
+    # 0.7.16 r2 (Michael: "stock market stuff is not updated"): the band, the Bankroll meter and the standings read a
+    # copy of the prices that was only refreshed when the hand was dealt, so from the Herald to the first card they
+    # showed last week's prices marked "even". The copy now follows the exchange's own table every frame.
+    try:
+        _gp = _G.get("gp")
+        _live = (_gp.PLAY.get("prices") if _gp is not None else None)
+        if _live and dict(_live) != dict(ls.get("prices") or {}):
+            ls["prices"] = dict(_live)
+    except Exception:
+        pass
     prices = dict(ls.get("prices") or {})
     if wk != st["week"]:
         st["ref_prices"] = dict(st["last_prices"] or prices)
         st["week"] = wk
     if prices:
         st["last_prices"] = prices
-    key = (wk, tuple(sorted(prices.items())), tuple(e.get("id") for e in (ls.get("herald_entries") or [])),
+    # r2: the engine keeps last week's close; use it, so "up $20" is always against last week and never against a
+    # copy this band happened to take a moment too late (which printed "even" beside a price that had just moved).
+    try:
+        _prev = _gp.PLAY.get("prices_prev") if _gp is not None else None
+        if _prev:
+            st["ref_prices"] = dict(_prev)
+    except Exception:
+        pass
+    key = (wk, tuple(sorted(prices.items())), tuple(sorted((st["ref_prices"] or {}).items())),
+           tuple(e.get("id") for e in (ls.get("herald_entries") or [])),
            tuple(ls.get("ticker_lines") or []), ls.get("cc_rebate_note"))
     txt = st["txt"]
     if key != st["key"]:
@@ -585,10 +610,17 @@ COLS = (("Seat", -0.455, -0.5), ("Tier", -0.17, 0), ("Bankroll", -0.045, 0), ("C
         ("Cred", 0.20, 0), ("Joy", 0.315, 0), ("Cash", 0.475, 0.5))
 
 
+def destroy_tree(ent):
+    """ursina's destroy() leaves an entity's children in scene.entities, so take the children first."""
+    for ch in list(getattr(ent, "children", None) or []):
+        destroy_tree(ch)
+    destroy(ent)
+
+
 def close_standings():
     root = _STATE.get("standings")
     if root is not None:
-        destroy(root)
+        destroy_tree(root)
     _STATE["standings"] = None
 
 
@@ -637,6 +669,8 @@ def open_standings():
         Text("Standings appear once Week 1 is under way.", parent=root, origin=(0, 0), scale=0.72,
              position=(0, 0.06, -0.02), color=g["MUTED_INK"])
     disp_name = str(ls.get("player_display_name") or "You")
+    if len(disp_name) > 15:
+        disp_name = disp_name.split()[0][:15]      # a long full name ran into Tier and off its Stats button
     row_h = 0.064
     up_tex = g["make_arrow_tex"](True) if "make_arrow_tex" in g else None
     dn_tex = g["make_arrow_tex"](False) if "make_arrow_tex" in g else None
@@ -810,7 +844,11 @@ def open_pack_window(menu, say_lines=None, prompt=""):
     sub = sub.replace("Reveal three, keep one.", f"Reveal {len(opts)}, keep one.")   # 0.7.12: the deck counts its cards now
     g["_add_modal_txt"](sub, 0.0, 0.29, scale=0.68, origin=(0, 0), col=g["INK_DARK"])
     n = max(1, len(opts))
-    cw, chh = 0.215, 0.30
+    # 0.7.16 r2 (Michael: "the text is not a good size"): the pack's cards were 230 px wide in a window with room to
+    # spare; they are a quarter larger when four or fewer are offered, so the card text reads without hovering.
+    cw = min(0.272, (1.22 - 0.03 * (n - 1)) / n)
+    chh = cw / 0.716
+    cy0 = 0.045 if cw > 0.22 else 0.06
     gap = min(0.07, (1.22 - n * cw) / max(1, n - 1)) if n > 1 else 0.0
     tok_map = {}
     for i, o in enumerate(opts):
@@ -821,19 +859,30 @@ def open_pack_window(menu, say_lines=None, prompt=""):
         tex = None
         _full = False
         act = str(card.get("type") or "perk")
-        ch = int(card.get("hours", 0) or 0)
+        ch = int(card.get("hours", card.get("cost_h", 0)) or 0)   # r2 (Dexter): role cards keep their hours in cost_h
+        if not ch:                                   # a role card offered in a pack arrives as name + effect line
+            import re as _re16
+            _m16 = _re16.match(r"\s*(\d+)\s*h\b", str(card.get("text") or ""))
+            if _m16:
+                ch = int(_m16.group(1))
+        if act == "shift" and not ch:                # r2 (hand play): shift cards in a pack said 0h; show this job's hours
+            try:
+                _me16 = g["gp"].PLAY.get("me")
+                ch = int(g["gp"].DECK.shift_hours(card, int(_me16.path["shift_hours"][_me16.tier - 1])))
+            except Exception:
+                pass
         try:
             tex, _full = g["get_or_make_kawaii_card_tex"](card, act=act, ch=ch, eff_str="", rules_txt=card.get("text", ""))
         except Exception:
             tex = None
         b = Button(text="", parent=g["modal_root"], model="quad", texture=tex, color=color.white,
-                   highlight_color=color.rgb32(255, 252, 236), scale=(cw, chh), position=(x, 0.06, -0.01))
+                   highlight_color=color.rgb32(255, 252, 236), scale=(cw, chh), position=(x, cy0, -0.01))
         b.on_click = Func(g["answer_modal"], tok)
 
         def _lift(bb=b, up=True, art=tex, full=_full, cd=card, a=act, h=ch):
             if _gone(bb):                      # GEM-200: the window may have closed under the pointer
                 return
-            bb.y = 0.075 if up else 0.06
+            bb.y = (cy0 + 0.012) if up else cy0
             if full:                           # 0.7.9 (Michael): hover shows the normal card, the art comes back after
                 side = None
                 if up:
@@ -850,14 +899,48 @@ def open_pack_window(menu, say_lines=None, prompt=""):
         if tex is None:
             g["_add_modal_txt"](card.get("name", ""), x, 0.12, scale=0.66, origin=(0, 0), col=g["INK_DARK"], bold=True)
         rar = str(card.get("rarity") or "").title()
-        g["_add_modal_txt"](rar, x, -0.115, scale=0.60, origin=(0, 0), col=g["MUTED_INK"], colorize=False)
-        g["_add_modal_btn"]("Keep", tok, x, -0.175, 0.17, 0.056, primary=(i == 0))
+        _low = cy0 - chh * 0.5
+        # r2 (hand play): a painted card showed only its picture until it was hovered, so three choices stood there
+        # with no word on what they do. Painted cards carry their effect underneath, two lines.
+        _eff16 = str(card.get("text") or o.get("effect") or "").strip() if _full else ""
+        _wr = g.get("wrap_to_width_0716")
+        if _eff16 and callable(_wr):
+            _sc16 = 0.56
+            while len(_wr(g["_no_bang"](_eff16), cw + gap * 0.45, _sc16)) * 0.0235 * _sc16 / 0.56 > 0.080 and _sc16 > 0.44:
+                _sc16 -= 0.02                       # a longer effect gets smaller print, never a cut sentence
+            g["_add_modal_txt"](chr(10).join(_wr(g["_no_bang"](_eff16), cw + gap * 0.45, _sc16)), x, _low - 0.006, scale=_sc16,
+                                origin=(0, 0.5), col=g["INK_DARK"])
+            g["_add_modal_btn"]("Keep", tok, x, _low - 0.112, 0.17, 0.056, primary=(i == 0))
+        else:
+            g["_add_modal_txt"]("" if rar == "Path" else rar, x, _low - 0.026, scale=0.60, origin=(0, 0), col=g["MUTED_INK"], colorize=False)
+            g["_add_modal_btn"]("Keep", tok, x, _low - 0.112, 0.17, 0.056, primary=(i == 0))
         if tok:
             tok_map[tok.lower()] = tok
-    g["_add_modal_txt"]("Hover a card to read it, then press Keep under the one you want.", 0.0, -0.272,
+    g["_add_modal_txt"]("Hover a card to read it, then press Keep under the one you want.", 0.0,
+                        min(-0.272, cy0 - chh * 0.5 - 0.158),
                         scale=0.62, origin=(0, 0), col=g["MUTED_INK"], colorize=False)
     ls["modal_tokens"] = list(tok_map.keys())
     ls["modal_meta"] = {"id": menu.get("id"), "tok_map": tok_map, "enter_val": None, "input_mode": "buttons"}
+    g["modal_root"].enabled = True
+
+
+def open_field_guide(menu):
+    """0.7.15: the whole Field Guide on one page (the generic window shows four lines of any subtitle)."""
+    import textwrap
+    from grindline_welcome072 import FIELD_GUIDE_LINES
+    g = _G
+    g["clear_modal_ui"]()
+    ls = g["LATEST_STATE"]
+    ls["waiting_modal"] = True
+    ls["heart_text_active"] = False
+    g["modal_title"].text = g["modal_body"].text = ""
+    g["_add_modal_box"](1.54, 0.86, 0.0, 0.0, z=0.018, fill=color.white, tex=(g.get("UI_KIT_TEX") or {}).get("panel_large"))
+    g["_add_modal_txt"](menu.get("title") or "Field Guide", -0.60, 0.315, scale=0.80, col=g["INK_DARK"], bold=True, colorize=False)
+    body = "\n\n".join(textwrap.fill(ln, 118) for ln in FIELD_GUIDE_LINES)
+    g["_add_modal_txt"](body, -0.60, 0.265, scale=0.74, origin=(-0.5, 0.5), col=g["INK_DARK"], colorize=False)
+    g["_add_modal_btn"]("Back to the Title Screen", "back", 0.0, -0.325, 0.46, 0.054, primary=True)
+    ls["modal_tokens"] = ["back"]
+    ls["modal_meta"] = {"id": "field_guide", "tok_map": {"back": "back", "": "back"}, "enter_val": "back", "input_mode": "buttons"}
     g["modal_root"].enabled = True
 
 
@@ -869,6 +952,8 @@ def _wrap_structured_menu():
         opts = list((menu or {}).get("options") or [])
         if mid == "deck_pack" and opts and all(o.get("card_id") for o in opts):
             return open_pack_window(menu, say_lines, prompt)
+        if mid == "field_guide" and (menu or {}).get("title") == "Field Guide":
+            return open_field_guide(menu)
         res = orig(menu, say_lines, prompt)
         if mid in ("cc_step_gear", "cc_step_token"):
             _decorate_cc_art(menu)
@@ -888,7 +973,7 @@ def _add_detail_line(menu):
     btns = btns[:len(pick)]
     if not btns:
         return
-    detail = g["_add_modal_txt"]("Hover an option to read it in full.", 0.0, -0.215, scale=0.64, origin=(0, 0),
+    detail = g["_add_modal_txt"]("", 0.0, -0.215, scale=0.64, origin=(0, 0),
                                  col=g["MUTED_INK"], colorize=False)
 
     def _show(o):
@@ -936,9 +1021,10 @@ def _decorate_cc_art(menu):
             continue
         col_i, row_i = idx_o % 2, idx_o // 2
         bx = -0.292 + col_i * 0.584 - 0.555 * 0.5 - 0.004
-        by = 0.095 - row_i * 0.056
+        _pitch = min(0.084, 0.326 / max(1, (min(len(opts), 12) + 1) // 2))   # r2 (Dexter): same rows as the pills
+        by = 0.119 - (_pitch - 0.010) * 0.5 - row_i * _pitch
         e = Entity(parent=g["modal_root"], model="quad", texture=tx, color=color.white,
-                   scale=(0.046, 0.046), position=(bx, by, -0.03))
+                   scale=(0.056, 0.056), position=(bx, by, -0.03))
         g["modal_btns"].append(e)
 
 

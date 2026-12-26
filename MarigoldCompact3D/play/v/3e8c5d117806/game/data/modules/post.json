@@ -1,0 +1,67 @@
+{
+ "Id": "post",
+ "Title": "The Postmaster",
+ "_about": "Shakespeare, push-G10-scenes.md (98e1f526) scene G2; JSON by NetRunner (G10 4). Below LAW +3 it plays the first paragraph and ends with her line; at +3 without a gunner, only 'Not yet.'",
+ "Scenes": {
+  "g2": {
+   "Text": [
+    "The post office is the only building in the port with a flag on it, faded Charter blue. The postmaster is a woman with a stamp in each hand and a bag of mail at her feet that has been waiting for a ship it can trust.",
+    {
+     "Text": "\"Come back when the Charter knows your name. Kindly.\"",
+     "If": {
+      "lawbelow": 3
+     }
+    },
+    {
+     "Text": "\"Charter mail,\" she says. \"One lot of your hold, sealed, every span between post offices. Fifteen hundred a span. You carry a gunner, you keep your word, and nobody opens a sack. Ever.\"",
+     "If": {
+      "law": 3
+     }
+    },
+    {
+     "Text": "{ship}> The log has a gunner aboard. The log has one lot to spare. The log has carried sealed Charter mail before, Captain.",
+     "If": {
+      "law": 3,
+      "gunner": true
+     }
+    }
+   ],
+   "Choices": [
+    {
+     "Text": "Sign the contract.",
+     "Goto": "end",
+     "If": {
+      "law": 3,
+      "gunner": true,
+      "nomail": true
+     },
+     "Do": {
+      "mailsign": true,
+      "say": [
+       "The postmaster stamps the form twice, hard, and smiles for the first time."
+      ]
+     }
+    },
+    {
+     "Text": "\"Not yet.\"",
+     "Goto": "end",
+     "If": {
+      "law": 3
+     },
+     "Do": {
+      "say": [
+       "\"The mail waits,\" she says. \"It is good at waiting.\""
+      ]
+     }
+    },
+    {
+     "Text": "Leave.",
+     "Goto": "end",
+     "If": {
+      "lawbelow": 3
+     }
+    }
+   ]
+  }
+ }
+}
