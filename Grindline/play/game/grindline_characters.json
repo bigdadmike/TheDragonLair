@@ -13,6 +13,27 @@
     {"id": "ch_stripes", "label": "Striped Sweater", "file": "standee_player_5.png", "base_rgb": [210, 120, 130],
      "bio": "Sketchbook in the satchel, notes on everything."}
   ],
+  "painted_note": "Shakespeare, r2: names and a line for the painted ones, by the file name after standee_player_.",
+  "painted": {
+    "business_1": {"label": "Navy Blazer", "bio": "Hair clip, notebook, ten minutes early."},
+    "business_2": {"label": "Good Suit", "bio": "One tie, one briefcase, one very hot coffee."},
+    "business_3": {"label": "Tan Jacket", "bio": "Big glasses, bigger smile, knows the doorman."},
+    "creator_1": {"label": "Purple Beret", "bio": "Camera, sketchpad, and a star for luck."},
+    "creator_2": {"label": "Pink Jacket", "bio": "Holds the microphone, and will hand it to you."},
+    "creator_3": {"label": "Knit Cap", "bio": "Knows four chords and uses all of them."},
+    "healthcare_1": {"label": "Mint Scrubs", "bio": "Clipboard ready. Remembers your name."},
+    "healthcare_2": {"label": "White Coat", "bio": "One hand in the pocket, one hand waving."},
+    "healthcare_3": {"label": "Top Bun", "bio": "First-aid kit, fast shoes, calm voice."},
+    "hospitality_1": {"label": "Baker's Cap", "bio": "One coffee, one croissant. Both are for you."},
+    "hospitality_2": {"label": "Striped Shirt", "bio": "Your order's up, and it's the right one."},
+    "hospitality_3": {"label": "Bow Tie", "bio": "Table for one, two or twelve. No problem."},
+    "repair_1": {"label": "Backwards Cap", "bio": "Two wrenches and a thumbs up."},
+    "repair_2": {"label": "Safety Goggles", "bio": "Red toolbox. Never lends out the good pliers."},
+    "repair_3": {"label": "Yellow Hard Hat", "bio": "The plans are under one arm. Mostly followed."},
+    "tech_1": {"label": "Mint Hoodie", "bio": "Laptop, headphones, and no idea what day it is."},
+    "tech_2": {"label": "Lilac Hoodie", "bio": "Tea first. Then your problem."},
+    "tech_3": {"label": "Sweater Vest", "bio": "One tiny screwdriver. It fixes most things."}
+  },
   "rivals": {
     "Tanner Vance": {"file": "standee_tanner.png", "base_rgb": [232, 140, 90]},
     "Sloane Mercer": {"file": "standee_sloane.png", "base_rgb": [170, 130, 210]},

@@ -17,6 +17,9 @@ Sunday). Nothing here runs when the data file is missing.
 import json
 import os
 
+import grindline_rulings0717 as RL  # 0.7.17 rules fixes; RL.on() is None under older rules
+import grindline_seasons083 as SE
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 FAMILY_ORDER = ("storefront", "green", "roof", "gate")
 
@@ -50,7 +53,7 @@ PLAIN_VISIT = {
     "rooftop_deck": "Sunset on the deck",
     "villa": "Party at the Villa",
     "bnb": "Stay the night",
-    "nice_place": "Neighbourly tea",
+    "nice_place": "Neighborly tea",
 }
 
 
@@ -355,6 +358,11 @@ class Improvements:
         inc = float(base) * float(s.get("income_mult", 1.0))
         inc += sum(float((self.add.get(a) or {}).get("income_add", 0)) for a in self.addons.get(lot["id"], [])) \
             * self.dmul(lot, "district_income_mult")
+        _se = SE.on()
+        if _se is not None:                               # 0.8.3: summer cafes, autumn roofs and murals
+            inc += sum(_se.addon_income(a, (self.add.get(a) or {}).get("income_add", 0)) for a in self.addons.get(lot["id"], []))
+            if self.built.get(lot["id"]) == "bnb":
+                inc += _se.addon_income("bnb", 0)
         # Community Garden aura: every owned lot in the district (anyone's) gets a little more, capped in stacks
         gardens = sum(1 for l in self.p.lots if l.get("district") == lot.get("district") and self.p.owner.get(l["id"])
                       and "community_garden" in self.addons.get(l["id"], []))
@@ -511,7 +519,7 @@ class Improvements:
                              "disabled": bool(why), "disabled_reason": why})
             opts.append({"key": "", "label": "Wave and walk on", "button_label": "Wave and walk on", "disabled": False,
                          "disabled_reason": None, "category": "leave"})
-            rent_note = "" if (own or landed) else " Stopping in means paying the rent."
+            rent_note = "" if (own or landed) else f" Stopping in means paying the rent, {money(self.p.rent_for(lot, seat, players, ctx)[0])}."      # hand play, week 17: it named no sum
             menu = {"id": "property_visit", "title": f"Stop in at {self.p.lot_name(lot)}?", "lot_id": lot["id"],
                     "subtitle": ("Your own place: no rent, half the hours." if own else
                                  f"{self.p._who(self.p.owner.get(lot['id']))}'s place.{rent_note}"),
@@ -537,7 +545,7 @@ class Improvements:
         vb = self.visits.get("bots") or {}
         burn = 0
         try:
-            burn = int(seat.count_burnout_hangry()[0]) if hasattr(seat, "count_burnout_hangry") else 0
+            burn = int(seat.count_burnout_hangry()) if hasattr(seat, "count_burnout_hangry") else 0
         except Exception:
             burn = 0
         prefs = []
@@ -580,6 +588,8 @@ class Improvements:
                 owner.cash += int(e["pay_owner"])
             bits.append(f"paid {money(e['pay_owner'])}")
         if e.get("ends_grudge_with_owner") and owner is not None and not own:
+            if RL.on() is not None and (RL.on().end_grudge(seat, owner) or RL.on().end_grudge(owner, seat)):
+                bits.append("the grudge is over")
             g = getattr(seat, "grudges", None)
             if isinstance(g, dict) and g.pop(getattr(owner, "name", None), None) is not None:
                 bits.append("the grudge is over")
@@ -596,6 +606,8 @@ class Improvements:
         self.p.log.append((self.p.week, line))
         self.p._record(seat, {"type": "property", "kind": "visit", "lot": lot["id"], "event": kind, "hours": -h,
                               "caption": line})
+        if kind == "corner_shop" and RL.on() is not None:
+            RL.on().shop_tickets(seat, lot)               # 0.7.17: the shop sells Weekly Draw tickets
         if self.p._live(seat):
             self.p.say(" " + line)
             sc = self._visit_text(kind, "scene_lines", seat=seat, owner=owner, lot=lot, e=e, h=h)
@@ -699,7 +711,7 @@ class Improvements:
             for a in self.addons.get(l["id"], []):
                 eff = (self.add.get(a) or {}).get("effects") or {}
                 if eff.get("owner_joy_sunday"):
-                    self._joy(seat, int(eff["owner_joy_sunday"]))
+                    self._joy(seat, int(eff["owner_joy_sunday"]) + (SE.on().garden_joy() if a == "community_garden" and SE.on() is not None else 0))
                 if eff.get("owner_clout_every_n_sundays"):
                     mural_owned = True
             if self.built.get(l["id"]) == "bnb":
@@ -747,7 +759,7 @@ class Improvements:
         if not mine or self.addon_week.get(id(seat)) == self.p.week:
             return False
         bots = self.rules.get("bots") or {}
-        prefer = list((bots.get("prefer") or {}).get(self.p._who(seat), []) or []) + list(self.add.keys())
+        prefer = list((bots.get("prefer") or {}).get(getattr(seat, "name", ""), []) or []) + list(self.add.keys())
         for l in sorted(mine, key=lambda x: -float(x.get("price", 0))):
             for aid in prefer:
                 if self.addon_block(seat, l, aid):

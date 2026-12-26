@@ -1,0 +1,273 @@
+{
+ "_about": "v1.1: Gandor's three changes of 08:12 are in, and he has signed the rest. GRINDLINE 'Six O'Clock', the six side stories, v1.0 FINAL. Written by Quill (Gemini) 2026-12-21, finished by Shakespeare 2026-12-22. Same shape as GRL_main-story_SHK_v1.1.json. Words unchanged from v0.2 except the new last_page lines.",
+ "what_changed": [
+  "Short season's key is classic_24, as in grindline_modes.json.",
+  "The Late Clerk came in the same week as main scene 5b, and one week too early for a 36-week player to know that hours are moved. It now comes after Page Nine.",
+  "Pottery Night is in Act 4 at every length: a quiet evening before the end.",
+  "Classic (24 weeks) plays three of the six: The Recipe, Tanner Sits Down, Pottery Night. Act 3 is too full there for more.",
+  "Each choice is remembered in one line on the last page. Show one at most, the latest flag the player has, so the page stays short."
+ ],
+ "rules": [
+  "A story scene keeps its week. A Heart dilemma that lands on the same week moves to the next free week of its act. If its act has none, both may play that week, the dilemma first.",
+  "Endless: as in the main story, once, on the standard_36 weeks."
+ ],
+ "scenes": [
+  {
+   "id": "ss_05_the_recipe",
+   "name": "The Recipe",
+   "act": 1,
+   "weeks": {
+    "classic_24": 5,
+    "standard_36": 7,
+    "extended_48": 10
+   },
+   "text": "Ruth pulls a paprika-stained card from her drawer: braised greens, rice, skillet cornbread. \"Six-fifteen supper,\" she says. \"Takes two whole hours.\"",
+   "options": [
+    {
+     "label": "Cook it together Sunday",
+     "effects": {
+      "closeness": {
+       "parent": 1
+      },
+      "joy": 2,
+      "flag": "ss_ruth_cooked_recipe",
+      "hours_weekly": -2,
+      "weeks": 1
+     },
+     "after": "The whole apartment smells like onion and thyme by five. Ruth sets the skillet down right at six-fifteen without checking the wall clock once.",
+     "button_says": "2 hours this week"
+    },
+    {
+     "label": "Copy the card for later",
+     "effects": {
+      "joy": 1,
+      "flag": "ss_ruth_copied_recipe"
+     },
+     "after": "You tape it inside your cupboard door. Ruth watches you fold the pencil back into your pocket and says, \"Soon, then.\""
+    }
+   ],
+   "last_page": [
+    {
+     "flag": "ss_ruth_cooked_recipe",
+     "text": "The skillet still has a mark where the cornbread stuck. Ruth says that is how you know it was used."
+    },
+    {
+     "flag": "ss_ruth_copied_recipe",
+     "text": "The recipe is still taped inside the cupboard door. It says serves six. You could ask six."
+    }
+   ]
+  },
+  {
+   "id": "ss_03_tanner_sits_down",
+   "name": "Tanner Sits Down",
+   "act": 2,
+   "weeks": {
+    "classic_24": 8,
+    "standard_36": 11,
+    "extended_48": 15
+   },
+   "text": "Tanner is asleep in a QuickCup corner booth with three free Dawnwick pens in his pocket. He found a way to sign up three times. He looks gray.",
+   "options": [
+    {
+     "label": "Let him sleep and leave water",
+     "effects": {
+      "joy": 2,
+      "burnout": -1,
+      "flag": "ss_tanner_rested"
+     },
+     "after": "He wakes ten minutes later, blinks at the glass, and does not make a joke. \"Don't tell Sloane,\" he mutters, and takes a breath."
+    },
+    {
+     "label": "Wake him and ask how it works",
+     "effects": {
+      "clout": 2,
+      "flag": "ss_tanner_loophole"
+     },
+     "after": "He sits up fast and talks for six minutes straight. Half of it is math, half of it is pride, and his hands will not quite stop tapping."
+    }
+   ],
+   "last_page": [
+    {
+     "flag": "ss_tanner_rested",
+     "text": "Tanner tells people he invented the ten-minute nap. You let him have it."
+    },
+    {
+     "flag": "ss_tanner_loophole",
+     "text": "Tanner still has three pens. He gave you one. It works."
+    }
+   ]
+  },
+  {
+   "id": "ss_04_sloanes_good_reasons",
+   "name": "Sloane's Good Reasons",
+   "act": 2,
+   "weeks": {
+    "standard_36": 15,
+    "extended_48": 20
+   },
+   "text": "Sloane catches you outside the clinic with two coffees. \"Dawnwick Hours kept this desk open past five,\" she says. \"My sister didn't lose a shift to come here.\"",
+   "options": [
+    {
+     "label": "Hear her out",
+     "effects": {
+      "joy": 1,
+      "clout": 2,
+      "flag": "ss_heard_sloane"
+     },
+     "after": "She lays out the numbers on the back of a receipt, calm and sure. It is harder to argue with a clinic that stayed open than with a poster."
+    },
+    {
+     "label": "Ask who works the late desk",
+     "effects": {
+      "joy": 3,
+      "flag": "ss_asked_sloane_who"
+     },
+     "after": "She stops for half a second, then looks back through the glass at the nurse behind the counter. \"Fair question,\" she says quietly."
+    }
+   ],
+   "last_page": [
+    {
+     "flag": "ss_heard_sloane",
+     "text": "Sloane sends a card at New Year. It is a very organized card."
+    },
+    {
+     "flag": "ss_asked_sloane_who",
+     "text": "Sloane learned the late nurse's name. It is Pilar. She brings her coffee now."
+    }
+   ]
+  },
+  {
+   "id": "ss_02_the_late_clerk",
+   "name": "The Late Clerk",
+   "act": 3,
+   "weeks": {
+    "standard_36": 20,
+    "extended_48": 27
+   },
+   "text": "Ray behind the QuickCup counter is wiping the same glass twice. His closing break went into the Dawnwick pool. He still remembers your order.",
+   "text_if": [
+    {
+     "flag": "ms_not_yet",
+     "text": "Ray behind the QuickCup counter wears a Dawnwick pin he did not ask for. The shop signed on, so his closing break moved. He still knows your order."
+    }
+   ],
+   "options": [
+    {
+     "label": "Sit while he takes ten",
+     "effects": {
+      "joy": 2,
+      "flag": "ss_ray_took_ten"
+     },
+     "after": "He pulls up a milk crate by the back door and drinks his own coffee hot for once. \"Forgot what six-thirty smelled like,\" he says."
+    },
+    {
+     "label": "Write down his schedule",
+     "effects": {
+      "clout": 2,
+      "flag": "ss_ray_schedule_logged"
+     },
+     "after": "He slides the printed schedule across the counter, folded in quarters. \"Not mad at anyone,\" he says. \"Just want it on paper.\""
+    }
+   ],
+   "last_page": [
+    {
+     "flag": "ss_ray_took_ten",
+     "text": "Ray takes his ten minutes at six-thirty. There is a chair for it now."
+    },
+    {
+     "flag": "ss_ray_schedule_logged",
+     "text": "Ray's schedule is still in your kitchen drawer, folded in quarters. He has a better one."
+    }
+   ]
+  },
+  {
+   "id": "ss_01_initials",
+   "name": "Initials",
+   "act": 3,
+   "weeks": {
+    "standard_36": 23,
+    "extended_48": 31
+   },
+   "text": "The initials you saw in the bell room match the brass tag on 2B. Mr. Petros is on the stoop with a watering can and a folded paper.",
+   "options": [
+    {
+     "label": "Ask him about it",
+     "effects": {
+      "joy": 2,
+      "flag": "ss_petros_bell_story"
+     },
+     "after": "He smiles without looking up. \"I was nineteen. We climbed up for the view and stayed for the bell.\" He hands you a sprig of mint."
+    },
+    {
+     "label": "Tell Marcus",
+     "effects": {
+      "closeness": {
+       "friend": 1
+      },
+      "clout": 2,
+      "flag": "ss_marcus_bell_names"
+     },
+     "after": "Marcus starts a list on a napkin. By Tuesday he has found four more names on your block, and none of them have told their kids."
+    }
+   ],
+   "last_page": [
+    {
+     "flag": "ss_petros_bell_story",
+     "text": "There is mint on your windowsill. It came from 2B, and it is taking over."
+    },
+    {
+     "flag": "ss_marcus_bell_names",
+     "text": "Marcus has thirty-one names on his napkin. He has started a second napkin."
+    }
+   ]
+  },
+  {
+   "id": "ss_06_pottery_night",
+   "name": "Pottery Night",
+   "act": 4,
+   "weeks": {
+    "classic_24": 22,
+    "standard_36": 33,
+    "extended_48": 44
+   },
+   "text": "Sam brings you to the Northgate kiln room on a quiet Thursday. On the rack sit six stoneware mugs with heavy handles. You never knew they went.",
+   "options": [
+    {
+     "label": "Stay and try the wheel",
+     "effects": {
+      "closeness": {
+       "partner": 1
+      },
+      "joy": 3,
+      "flag": "ss_sam_pottery_stayed",
+      "hours_weekly": -2,
+      "weeks": 1
+     },
+     "after": "Your bowl leans slightly left and Sam laughs harder than they have all month. Neither of you looks at a phone for ninety minutes.",
+     "button_says": "2 hours this week"
+    },
+    {
+     "label": "Take a mug and promise next week",
+     "effects": {
+      "closeness": {
+       "partner": 1
+      },
+      "joy": 1,
+      "flag": "ss_sam_pottery_mug"
+     },
+     "after": "The glaze is still warm from the shelf. Sam wraps it in a dish towel and says, \"Thursdays at seven. Door sticks a little.\""
+    }
+   ],
+   "last_page": [
+    {
+     "flag": "ss_sam_pottery_stayed",
+     "text": "Your bowl leans to the left. Everything you put in it leans too. You would not swap it."
+    },
+    {
+     "flag": "ss_sam_pottery_mug",
+     "text": "The heavy mug is yours. On Thursdays at seven, it is the only thing home."
+    }
+   ]
+  }
+ ]
+}

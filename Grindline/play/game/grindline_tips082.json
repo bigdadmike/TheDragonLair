@@ -1,0 +1,1153 @@
+{
+ "about": "0.8.2: what every button says when the pointer rests on it (Michael, 12-22 22:11: a tooltip when you hover any button with description). Looked up in this order: tag, menu (window:key, then window:*), page, call (the function the button runs), label (the words on it).",
+ "tag": {
+  "hud:who": [
+   "Your week",
+   "Which week it is, your job and where you stand. Click for your full stats."
+  ],
+  "hud:cash": [
+   "Cash",
+   "Money you can spend now. Under it: all you own, with stocks, 401k and property. Click to see where your money went this week."
+  ],
+  "hud:clout": [
+   "Clout",
+   "How well known you are. It opens better jobs and is one of the four meters. The flag is where the win needs it. Click for your stats."
+  ],
+  "hud:cred": [
+   "Credentials",
+   "What you have learned. Study cards raise it, and interviews ask for it. The flag is where the win needs it. Click for your stats."
+  ],
+  "hud:joy": [
+   "Joy",
+   "How good life feels. Rest and friends raise it. Burnout and hungry weeks lower it. Click for your stats."
+  ],
+  "hud:hours": [
+   "Hours left",
+   "The hours you can still spend this week. The end of the bar is overtime, which can add a Burnout card. Click for your stats."
+  ],
+  "hud:b:Goals": [
+   "Goals",
+   "The five ways to win, how close you are to each, and how everyone else is doing."
+  ],
+  "hud:b:Stats": [
+   "Stats",
+   "Everything about you: job, money, cards, home and skills. Rivals have a page too."
+  ],
+  "hud:b:Sound": [
+   "Sound",
+   "Turns the music and sounds off or on."
+  ],
+  "hud:b:Menu": [
+   "Menu [Esc]",
+   "Pause, save, help, the card library, game speed and quit."
+  ],
+  "roster": [
+   "{who}",
+   "Their job, their cash and what they did last. Click for the whole page."
+  ],
+  "market_pill": [
+   "Market [K]",
+   "Shops, stocks, your 401k, insurance, property and homes, all in one place."
+  ],
+  "play_art": [
+   "{who}",
+   "The whole card. Use Play Card to play it, or Put Back."
+  ],
+  "card": [
+   "{who}",
+   "{more}"
+  ]
+ },
+ "call": {
+  "request_end_week": [
+   "End Week",
+   "Finish your week. Hours you did not use pay $5 each, then the bills come and your rivals take their turns."
+  ],
+  "cancel_end_week_prompt": [
+   "Go back",
+   "Keep playing this week."
+  ],
+  "open_pile_modal:deck": [
+   "Your deck",
+   "The cards you can still draw. Click to look through them."
+  ],
+  "open_pile_modal:discard": [
+   "Your discard pile",
+   "The cards you have played. They go back into your deck when it runs out. Click to look."
+  ],
+  "open_pile_modal:hand": [
+   "Your hand",
+   "The cards you hold this week."
+  ],
+  "close_pile_modal": [
+   "Close",
+   "Back to the table."
+  ],
+  "dismiss_herald_paper": [
+   "Fold the paper",
+   "Put the Herald away and start your week."
+  ],
+  "cycle_turn_speed": [
+   "Rival speed",
+   "How fast your rivals' turns are shown: normal, double, or straight to the end."
+  ],
+  "skip_rival_replay": [
+   "Skip",
+   "Go past the rivals' turns. They still happen, and your roster shows what they did."
+  ],
+  "open_stat_sheet": [
+   "Stats",
+   "This player's whole page: job, money, cards and home."
+  ],
+  "_toggle_roster": [
+   "Players",
+   "Folds the players' list away, or brings it back."
+  ],
+  "toggle_herald_inspect": [
+   "Look closer",
+   "Shows this news in full."
+  ],
+  "_open_herald_or_note": [
+   "Today's Herald",
+   "This week's newspaper: what changed in Crosstown and for how long."
+  ],
+  "open_desk": [
+   "Open",
+   "Opens this desk window."
+  ],
+  "_do_save": [
+   "Save [F5]",
+   "Saves the season now. The game also saves by itself every Sunday."
+  ],
+  "open_property": [
+   "Your lots",
+   "See the places you own, fix them up, or build on them."
+  ],
+  "open_you": [
+   "Your page",
+   "Your skills, your feats and this week's ability."
+  ],
+  "close_eow_modal": [
+   "Go on",
+   "The week is done. See what the others did and start the next one."
+  ],
+  "answer_cutin": [
+   "Answer",
+   "Your answer to this rival. The text above says what it does."
+  ],
+  "toggle_miniature": [
+   "Whole board",
+   "Step back and see all of Crosstown. Click again to come back to the street."
+  ],
+  "snap_to_active": [
+   "Find me",
+   "Moves the view back to your own piece."
+  ],
+  "on_big_play": [
+   "Play Card",
+   "Plays this card now. Its hours and money are taken, and you get what it says."
+  ],
+  "play_highlighted_card": [
+   "Play Card",
+   "Plays this card now. Its hours and money are taken, and you get what it says."
+  ],
+  "set_highlighted_card": [
+   "Put Back",
+   "Puts the card back in your hand. Nothing is spent."
+  ],
+  "close_market": [
+   "Close",
+   "Back to the table."
+  ],
+  "close_standings": [
+   "Close",
+   "Back to the table."
+  ],
+  "close_stat_sheet": [
+   "Close",
+   "Back to where you were."
+  ],
+  "close_help_modal": [
+   "Close",
+   "Back to where you were."
+  ],
+  "_on_vol_slider_click": [
+   "Volume",
+   "Click or drag to make the sound louder or softer."
+  ],
+  "open_card_library": [
+   "Card Library",
+   "Every card in the game, and which ones you have met."
+  ],
+  "open_help_modal": [
+   "Help [F1]",
+   "How to play, in short pages."
+  ]
+ },
+ "menu": {
+  "title_screen:new": [
+   "Start New Game",
+   "A new season. You make your character first. When it saves, it takes the place of your old season."
+  ],
+  "title_screen:continue": [
+   "Continue",
+   "Pick up your saved season where you left it."
+  ],
+  "title_screen:guide": [
+   "Field Guide",
+   "A short picture tour of the board, the cards and the ways to win."
+  ],
+  "title_screen:library": [
+   "Card Library",
+   "Every card in the game, and which ones you have met."
+  ],
+  "title_screen:help": [
+   "Help",
+   "How to play, in short pages."
+  ],
+  "title_screen:quit": [
+   "Quit to Desktop",
+   "Closes the game. Your saved season stays."
+  ],
+  "title_mode:standard_36": [
+   "36 weeks",
+   "Four acts of nine weeks. You can save and come back any time."
+  ],
+  "title_mode:extended_48": [
+   "48 weeks",
+   "The longest season, with more time for everything."
+  ],
+  "title_mode:endless": [
+   "No last week",
+   "You stop when you like. A win becomes a milestone and the score keeps running."
+  ],
+  "title_mode:classic_24": [
+   "24 weeks",
+   "A shorter season. Good for a first game."
+  ],
+  "title_expansions:go": [
+   "Start the game",
+   "Begins the season with what you ticked."
+  ],
+  "title_expansions:*": [
+   "Tick or untick",
+   "Adds this to your season, or takes it out. You can't change it once the season starts."
+  ],
+  "week_closed:stats": [
+   "My stats",
+   "Your job, money, cards and home, all on one page."
+  ],
+  "week_closed:go": [
+   "Go on",
+   "The week is done. Monday comes next, with new cards and a new paper."
+  ],
+  "market_hub:career": [
+   "Career",
+   "Try for a promotion, work an extra shift, study at night or change careers."
+  ],
+  "market_hub:shop": [
+   "Shop",
+   "Buy items and gear, or move to another home. A shop across town costs an hour."
+  ],
+  "market_hub:stocks": [
+   "Stocks",
+   "Buy and sell shares in 8 companies and 4 funds. Prices move every week."
+  ],
+  "market_hub:k401": [
+   "401k",
+   "Part of every shift's pay goes in, and your boss adds the same. It grows or shrinks with the market."
+  ],
+  "market_hub:insurance": [
+   "Insurance",
+   "Pay a little each week, and it pays you when bad luck costs you money, hours or Joy."
+  ],
+  "market_hub:property": [
+   "Property",
+   "Buy a lot, build on it, and others pay you when they stop there."
+  ],
+  "market_hub:projects": [
+   "Weekend Projects",
+   "Spend spare hours making something. It becomes a card you keep."
+  ],
+  "market_hub:home_life": [
+   "Home Life",
+   "Pets and memberships. Each costs a little and helps every week."
+  ],
+  "market_hub:deeds": [
+   "Deeds",
+   "Own a place on the board, and rivals who land there pay you."
+  ],
+  "market_hub:night": [
+   "Night Market",
+   "Lantern Alley: food, crates, a repair bench and Barnaby's velvet stall."
+  ],
+  "market_hub:lottery": [
+   "Weekly Draw",
+   "Buy a ticket now. The numbers come out on Monday."
+  ],
+  "desk_career:1": [
+   "Apply for Promotion",
+   "Go for the next job. You see your chance first. A miss still makes the next try easier."
+  ],
+  "desk_career:2": [
+   "Extra Shift",
+   "More work for more pay, once a week."
+  ],
+  "desk_career:3": [
+   "Night Study",
+   "Learn after work, once a week. Credentials help you win promotions."
+  ],
+  "desk_career:4": [
+   "Career Pivot",
+   "Start another career, once a season. You begin a little lower and keep part of your Experience."
+  ],
+  "desk_stocks:b*": [
+   "Buy",
+   "Asks how many shares you want. You make money if the price goes up before you sell."
+  ],
+  "desk_stocks:s*": [
+   "Sell",
+   "Asks how many shares to sell at today's price. The money is yours at once."
+  ],
+  "desk_stocks:#stocks": [
+   "Companies",
+   "The 8 companies. One company can jump up or fall hard."
+  ],
+  "desk_stocks:#funds": [
+   "Funds",
+   "The 4 funds. Each is a basket of many companies, so it moves more gently."
+  ],
+  "desk_stocks:*": [
+   "Open",
+   "Opens this part of the market."
+  ],
+  "desk_qty:m": [
+   "All you can",
+   "Uses the most your cash, or your shares, allow."
+  ],
+  "desk_qty:*": [
+   "This many",
+   "Trades this number of shares at today's price."
+  ],
+  "desk_k401:1": [
+   "Careful",
+   "Your 401k goes into calm funds. It grows slowly and falls little."
+  ],
+  "desk_k401:2": [
+   "Balanced",
+   "The middle road: some growth, some falls."
+  ],
+  "desk_k401:3": [
+   "Bold",
+   "Your 401k follows the market closely. It can grow the most and fall the most."
+  ],
+  "desk_k401:t": [
+   "Take it out early",
+   "Gives you the money now, but a fee is taken. It asks again before anything happens."
+  ],
+  "k401_out:y": [
+   "Take the money",
+   "The fee is gone for good, and the rest is cash in your hand."
+  ],
+  "desk_auto:0": [
+   "Turn it off",
+   "Stops the weekly buying. Any money that is waiting comes back to you."
+  ],
+  "desk_auto:*": [
+   "Buy by itself",
+   "This much is put into shares for you every week, so you don't have to remember."
+  ],
+  "desk_shop:h": [
+   "Move House",
+   "Pick another home. A better one costs more rent, and gives Joy and saves hours."
+  ],
+  "desk_shop:g": [
+   "Gear & Big Buys",
+   "Rides, suits and other things that help you every week."
+  ],
+  "desk_shop:*": [
+   "Go to this shop",
+   "Shows what is on its shelves. If you are not standing there, the errand takes an hour."
+  ],
+  "shop_visit:b*": [
+   "Bargain",
+   "Half the price, but 1 in 6 has a flaw."
+  ],
+  "shop_visit:p": [
+   "Pet the cat",
+   "Costs a Rest card, and makes your day."
+  ],
+  "shop_visit:*": [
+   "Buy",
+   "It is yours at once. Items sit in your bag until you use them."
+  ],
+  "news_counter_shop:*": [
+   "Buy",
+   "Gear from the news counter. It guards you against bad headlines."
+  ],
+  "desk_gear:*": [
+   "Buy",
+   "It helps you every week from now on. Only your best ride counts."
+  ],
+  "desk_home:s:*": [
+   "Join",
+   "A monthly membership. You can leave it here too."
+  ],
+  "desk_home:bl": [
+   "Buy the Loft",
+   "One big payment, then no rent ever again. The Early Retirement win needs it."
+  ],
+  "desk_home:*": [
+   "Move here",
+   "Your rent, Joy and spare hours change to what this home gives."
+  ],
+  "desk_home_life:*": [
+   "Home Life",
+   "Adds it to your home. You can end it here later."
+  ],
+  "desk_insurance:c*": [
+   "Cancel this cover",
+   "You stop paying for it, and it no longer pays you."
+  ],
+  "desk_insurance:s*": [
+   "Standard cover",
+   "Costs more each week, and always pays when it should."
+  ],
+  "desk_insurance:r*": [
+   "Cut-rate cover",
+   "Cheaper, but 1 time in 6 it does not pay."
+  ],
+  "property_lot:b": [
+   "Buy this lot",
+   "It is yours. Rivals who land here pay you, and you pay a little upkeep each Sunday."
+  ],
+  "property_lot:u": [
+   "Upgrade",
+   "A bigger building earns more from every visit."
+  ],
+  "property_lot:a": [
+   "Build an add-on",
+   "An extra for this lot, such as a garden or solar panels."
+  ],
+  "property_lot:s": [
+   "Sell to the bank",
+   "You get this money now, and the lot is no longer yours."
+  ],
+  "property_visit:*": [
+   "Do this here",
+   "It uses the time it says, and you get what it says."
+  ],
+  "square_land:o": [
+   "Trade here",
+   "Buy and sell shares without using an hour."
+  ],
+  "square_land:*": [
+   "Do this here",
+   "What this square offers. It uses the money and hours it says."
+  ],
+  "square_bump:b": [
+   "Bump them back",
+   "You share a square, so you may push them back. They may remember it."
+  ],
+  "heart_dilemma:*": [
+   "Choose this",
+   "Your friends remember what you pick."
+  ],
+  "heart_bring_one:*": [
+   "Bring them along",
+   "You grow closer to this person."
+  ],
+  "heart_intake_dream:*": [
+   "Your dream",
+   "Your story this season works toward it. It is one of the ways to win."
+  ],
+  "heart_rename_confirm:y": [
+   "Rename them",
+   "Type your own names for the people in your life."
+  ],
+  "heart_rename_confirm:*": [
+   "Keep the names",
+   "Plays with the names they have."
+  ],
+  "heart_rename_input:*": [
+   "Keep this name",
+   "Leaves the name as it is."
+  ],
+  "career_offer:*": [
+   "Take this offer",
+   "It holds until your next offer."
+  ],
+  "role_draft:s": [
+   "Stay lean",
+   "No new card. A small deck brings your good cards back sooner."
+  ],
+  "role_draft:*": [
+   "Take this card",
+   "It joins your deck for the whole season."
+  ],
+  "role_retire:b": [
+   "Go back",
+   "Choose again."
+  ],
+  "role_retire:*": [
+   "Retire this card",
+   "It leaves your deck for good, to make room."
+  ],
+  "deck_retire:*": [
+   "Retire this card",
+   "It leaves your deck for good. Fewer weak cards means better hands."
+  ],
+  "deck_retire_plain:y": [
+   "Retire it",
+   "It leaves your deck for good."
+  ],
+  "deck_retire_plain:n": [
+   "Keep it",
+   "Your deck stays as it is."
+  ],
+  "deck_pack:*": [
+   "Take this card",
+   "It joins your deck for the whole season."
+  ],
+  "deck_replay:*": [
+   "Copy this card",
+   "You get what that card gives, one more time."
+  ],
+  "deck_target:*": [
+   "Pick them",
+   "The card is played on this player."
+  ],
+  "deck_move:": [
+   "Keep your roll",
+   "Walk the number you rolled."
+  ],
+  "deck_move:*": [
+   "Use this instead",
+   "Changes your move this week."
+  ],
+  "deck_react:": [
+   "Do nothing",
+   "It happens as it says."
+  ],
+  "deck_react:*": [
+   "Play a reaction",
+   "Stops or softens what is about to happen."
+  ],
+  "deck_space:*": [
+   "Go here",
+   "Your piece moves to this square."
+  ],
+  "deck_change_path:*": [
+   "Switch to this career",
+   "You keep your tier and get this career's cards from now on."
+  ],
+  "deck_barnaby:1": [
+   "Genuine Article",
+   "The dear one, but real: see two rare cards and keep one."
+  ],
+  "deck_barnaby:2": [
+   "Too Good to Be True",
+   "Cheap and sealed. It may be a treasure or junk."
+  ],
+  "deck_barnaby:3": [
+   "Trade-In",
+   "Give a card, get a better kind at random."
+  ],
+  "deck_barnaby:4": [
+   "Sell a card",
+   "A card leaves your deck, and Barnaby pays you."
+  ],
+  "deck_barnaby:5": [
+   "Market Tip",
+   "He tells you where one price is going next week."
+  ],
+  "deck_barnaby_card:*": [
+   "This card",
+   "It leaves your deck and goes to Barnaby."
+  ],
+  "deck_barnaby_rare:*": [
+   "Buy this card",
+   "A rare card for your deck."
+  ],
+  "shortcut_choice:y": [
+   "Take the shortcut",
+   "You skip ahead on the road. The square you reach waits until next time."
+  ],
+  "traveller_crowd:1": [
+   "Run over",
+   "It costs a little, and you meet them."
+  ],
+  "traveller_meet:*": [
+   "Say yes",
+   "This traveller does what the button says."
+  ],
+  "shop_warranty:y": [
+   "Add a warranty",
+   "Costs a little more, and it can never turn out broken."
+  ],
+  "shop_warranty:n": [
+   "No warranty",
+   "You pay the normal price and take your chance."
+  ],
+  "commute_roll:*": [
+   "Roll",
+   "Rolls your die for the walk to work. Your piece moves that many squares."
+  ],
+  "favor_offer:y": [
+   "Take the favor",
+   "You do what they ask, and they owe you what it says."
+  ],
+  "favor_offer:n": [
+   "No thanks",
+   "Nothing changes."
+  ],
+  "favor_result:*": [
+   "Good",
+   "Closes this window."
+  ],
+  "project_pick:*": [
+   "Start this project",
+   "It takes a few weekends of spare hours. At the end you get what it says."
+  ],
+  "desk_projects:1": [
+   "Work on it",
+   "Spends these hours and this money for one step."
+  ],
+  "project_done:*": [
+   "Wonderful",
+   "Your finished work is in your hands."
+  ],
+  "keepsake_choice:*": [
+   "Use it this way",
+   "The keepsake does this now."
+  ],
+  "cc_step_path:*": [
+   "This career",
+   "Your job, your shifts and your special cards come from it."
+  ],
+  "cc_step_offer:*": [
+   "This first job",
+   "You start here on Monday."
+  ],
+  "cc_step_rares:*": [
+   "Take this card",
+   "It is in your deck from the first week."
+  ],
+  "cc_step_gear:*": [
+   "Take this",
+   "It works for you all season."
+  ],
+  "cc_step_character:*": [
+   "This is you",
+   "How you look on the board. It changes nothing else."
+  ],
+  "cc_name:*": [
+   "Another name",
+   "Rolls a new Crosstown name for you."
+  ],
+  "cc_receipt:go": [
+   "Clock In",
+   "Starts your first week."
+  ],
+  "cc_receipt:redo": [
+   "Start over",
+   "Goes back to the first step of making your character."
+  ],
+  "table_rivals:*": [
+   "At the table",
+   "Who plays this season."
+  ],
+  "welcome_players:1": [
+   "Just me",
+   "You play against Tanner, Sloane and Devon."
+  ],
+  "welcome_players:*": [
+   "How many of you",
+   "Everyone plays their own week at this computer, then passes the mouse."
+  ],
+  "welcome_difficulty:*": [
+   "How hard",
+   "Sets how kind the city is. The rules stay the same."
+  ],
+  "property_list:*": [
+   "This lot",
+   "Opens its page: what it earns, what it costs and what you can build."
+  ],
+  "city_event:*": [
+   "Go on",
+   "Closes the news and carries on with the week."
+  ],
+  "night_market:*": [
+   "This stall",
+   "Shows what it sells tonight."
+  ],
+  "skill_nudge:": [
+   "Keep the roll",
+   "You walk just what the die says."
+  ],
+  "skill_nudge:*": [
+   "Change the walk",
+   "Commuter knows a way to stop on this square instead."
+  ],
+  "gear_transit_nudge:b": [
+   "One square less",
+   "Your pass lets you hop off early. You can use it once per act."
+  ],
+  "gear_transit_nudge:k": [
+   "Keep the roll",
+   "You walk just what the die says, and keep the pass for later in this act."
+  ],
+  "gear_transit_nudge:f": [
+   "One square more",
+   "Your pass lets you ride one stop further. You can use it once per act."
+  ],
+  "skill_two_outcomes:*": [
+   "Pick this one",
+   "This is what will happen. The other one won't."
+  ],
+  "skill_friendly_face:*": [
+   "Take this",
+   "You get only one of the two. It costs no hours."
+  ],
+  "skill_pull_strings:1": [
+   "Help with an interview",
+   "It waits until your next interview, then adds to your roll."
+  ],
+  "skill_pull_strings:2": [
+   "Guard your Clout",
+   "It waits until you would lose Clout, then stops that one loss."
+  ],
+  "skill_pull_strings:": [
+   "Not now",
+   "You keep your call for later this week."
+  ],
+  "skill_flash_hustle:*": [
+   "Trade this card",
+   "It leaves your hand. You get the money and draw a new card."
+  ],
+  "skill_flash_hustle:": [
+   "Not now",
+   "You keep all your cards, and can still do it later this week."
+  ],
+  "skills_sheet:u": [
+   "Use it now",
+   "It works once a week. It is ready again next Monday."
+  ],
+  "feat_pick:*": [
+   "Take this feat",
+   "It is yours for the rest of the season. You pick one each time you reach a new job tier."
+  ],
+  "feat_pick:": [
+   "Take the feat",
+   "It is yours for the rest of the season."
+  ],
+  "shop_haggle_pick:*": [
+   "Use your deal here",
+   "You won the haggle, so this one costs a quarter less. You still choose whether to buy it."
+  ],
+  "shop_haggle_pick:": [
+   "Never mind",
+   "Nothing gets the lower price."
+  ],
+  "end_year:y": [
+   "End the season now",
+   "The last page prints with what everyone has today."
+  ],
+  "end_year:": [
+   "Go on playing",
+   "Nothing changes. You go back to your week."
+  ],
+  "season_won:f": [
+   "Finish my season",
+   "Somebody has won, but you can play your own story to its last week."
+  ],
+  "season_won:": [
+   "See the last page",
+   "The season ends here, and the paper tells how it came out."
+  ],
+  "family_stop:y": [
+   "Stay a while",
+   "It takes 4 hours and $75, and your Joy goes up."
+  ],
+  "family_stop:n": [
+   "Walk on",
+   "It costs nothing. You keep your time and money."
+  ],
+  "endless_retire:": [
+   "Keep playing",
+   "The town goes on, and so does your score."
+  ],
+  "endless_retire:r": [
+   "Retire",
+   "This run ends here. The top score gets the front page."
+  ],
+  "career_pivot:*": [
+   "Start this career",
+   "You leave your job, start two tiers lower, and keep a part of your Experience."
+  ],
+  "desk_deeds:b*": [
+   "Buy this deed",
+   "It pays you every 4 weeks, and each time a rival stops there. You can buy one a week."
+  ],
+  "desk_deeds:m*": [
+   "Borrow on this deed",
+   "You get cash now. The deed pays you nothing until you pay it back."
+  ],
+  "interview_roll:*": [
+   "Your roll",
+   "Roll your own 20-sided die, then press the number it shows."
+  ],
+  "lottery_tickets:*": [
+   "Buy tickets",
+   "The draw is on Monday. More tickets make a better chance, but most tickets win nothing."
+  ],
+  "desk_nightmarket:*": [
+   "Visit this stall",
+   "It uses the time and money it says, and you get what it says."
+  ],
+  "nm_barnaby:*": [
+   "Buy this",
+   "Barnaby sells it here only, and only once."
+  ],
+  "nm_repair:*": [
+   "Fix this one",
+   "This bargain loses its flaw."
+  ],
+  "nm_swap:*": [
+   "Trade this card away",
+   "It leaves your cards for good, and you get another one for it."
+  ],
+  "pass_mouse:": [
+   "Start my turn",
+   "Press it when the mouse is yours. Your cards show after this."
+  ],
+  "property_addons:*": [
+   "Build this",
+   "It raises the rent and what the lot earns on Sunday. You can build one add-on a week."
+  ],
+  "property_signature:*": [
+   "Make it this",
+   "Your lot becomes this for the rest of the season. Changing it later costs a rebuild."
+  ],
+  "desk_deeds:r*": [
+   "Pay it back",
+   "The deed starts paying you again."
+  ],
+  "festival:*": [
+   "Go to this booth",
+   "It takes the hours and money it says. You can visit one booth at each fair."
+  ],
+  "festival:": [
+   "Back to my week",
+   "You can come back until Sunday."
+  ],
+  "festival_swap:*": [
+   "Trade this card away",
+   "It leaves your cards for good, so better cards come up more often."
+  ],
+  "festival_swap:": [
+   "Never mind",
+   "You keep your cards, and can still pick a booth."
+  ],
+  "market_hub:festival": [
+   "The Fair",
+   "What this season changes, and the fair in its last week."
+  ]
+ },
+ "key": {
+  "": [
+   "Go on",
+   "Closes this window. Nothing is spent."
+  ],
+  "close": [
+   "Close",
+   "Closes this window. Nothing is spent."
+  ],
+  "back": [
+   "Back",
+   "Goes back one step. Nothing is spent."
+  ]
+ },
+ "page": {
+  "": [
+   "Back",
+   "Goes back one page. What you picked is kept."
+  ],
+  "next": [
+   "Next",
+   "Keeps this and goes to the next page."
+  ],
+  "redo": [
+   "Start over",
+   "Clears the choices and begins at your look again."
+  ],
+  "roll": [
+   "Another name",
+   "Rolls a new Crosstown name. You can also type your own."
+  ],
+  "suggest": [
+   "Suggested points",
+   "Fills in the skills that suit this career."
+  ],
+  "clear": [
+   "Clear points",
+   "Takes all your points back, so you can spend them again."
+  ],
+  "skills_switch": [
+   "Skills and feats",
+   "On: you grow skills and pick feats. Off: a simpler game without them."
+  ],
+  "all_skills": [
+   "Show skills",
+   "All 14 skills, or only the ones you have points in."
+  ],
+  "use_ability": [
+   "Use it now",
+   "Your weekly ability. Once a week, and it is ready again on Monday."
+  ],
+  "less": [
+   "Take a point back",
+   "One point less in this skill. You can spend it on another."
+  ],
+  "more": [
+   "Add a point",
+   "One point more in this skill. Each point makes it work better."
+  ],
+  "look": [
+   "This skill",
+   "Shows what each point in it does."
+  ],
+  "tab": [
+   "Another list",
+   "Shows the feats of this kind."
+  ],
+  "feat": [
+   "This feat",
+   "A special thing that is always true for you. Click to take it, click again to put it back."
+  ],
+  "job": [
+   "This first job",
+   "You start here on Monday. Each one has its own bonus."
+  ],
+  "card": [
+   "This card",
+   "It is in your deck from the first week. Click again to put it back."
+  ],
+  "gear": [
+   "This gear",
+   "It works for you all season."
+  ],
+  "page": [
+   "Change",
+   "Goes back to that page. The rest is kept."
+  ],
+  "pick": [
+   "Choose this",
+   "Click to pick it. You can change your mind until you start."
+  ],
+  "tab_of_sheet": [
+   "Another page",
+   "Shows this part of your stats."
+  ]
+ },
+ "label": {
+  "my goals": [
+   "My goals",
+   "The five ways to win and how close you are to each."
+  ],
+  "everyone": [
+   "Everyone",
+   "How every player at the table is doing."
+  ],
+  "resume": [
+   "Resume",
+   "Back to the game."
+  ],
+  "save now": [
+   "Save Now",
+   "Saves this week. The game also saves by itself every Sunday."
+  ],
+  "my stats": [
+   "My Stats",
+   "Your job, money, cards and home, all on one page."
+  ],
+  "today's paper": [
+   "Today's Paper",
+   "Reads this week's Herald again."
+  ],
+  "help": [
+   "Help",
+   "How to play, in short pages."
+  ],
+  "see the whole board": [
+   "See the Whole Board",
+   "Step back and see all of Crosstown."
+  ],
+  "card library": [
+   "Card Library",
+   "Every card in the game, and which ones you have met."
+  ],
+  "quit to desktop": [
+   "Quit to Desktop",
+   "Asks once more, then closes the game. Your last save stays."
+  ],
+  "close": [
+   "Close",
+   "Closes this window."
+  ],
+  "x": [
+   "Close",
+   "Closes this window."
+  ],
+  "back": [
+   "Back",
+   "Goes back one step."
+  ],
+  "sound & music": [
+   "Sound & Music",
+   "How loud the music and the sounds are."
+  ],
+  "holiday event": [
+   "Holiday Event",
+   "Puts the holiday dressing on the town, or takes it off."
+  ],
+  "yes, start my week over": [
+   "Start this week over",
+   "Goes back to Monday of this week."
+  ],
+  "yes, end week": [
+   "End Week",
+   "Finish your week. Hours you did not use pay $5 each, then the bills come."
+  ],
+  "same goals": [
+   "Play again",
+   "A new season with the same character."
+  ],
+  "new game": [
+   "New game",
+   "Back to the start, with a new character."
+  ],
+  "finish my season": [
+   "Finish my season",
+   "Somebody won, but you may play your last weeks."
+  ]
+ },
+ "starts": [
+  [
+   "rivals:",
+   [
+    "Rival speed",
+    "How fast your rivals' turns are shown. Click to change it."
+   ]
+  ],
+  [
+   "speed",
+   [
+    "Rival speed",
+    "How fast your rivals' turns are shown. Click to change it."
+   ]
+  ],
+  [
+   "projects",
+   [
+    "Weekend Projects [O]",
+    "Spend spare hours making something. It becomes a card you keep."
+   ]
+  ],
+  [
+   "end week",
+   [
+    "End Week",
+    "Finish your week. Hours you did not use pay $5 each, then the bills come and your rivals take their turns."
+   ]
+  ],
+  [
+   "deck",
+   [
+    "Your deck",
+    "The cards you can still draw. Click to look through them."
+   ]
+  ],
+  [
+   "disc",
+   [
+    "Your discard pile",
+    "The cards you have played. They go back into your deck when it runs out."
+   ]
+  ],
+  [
+   "save",
+   [
+    "Save [F5]",
+    "Saves the season now. The game also saves by itself every Sunday."
+   ]
+  ],
+  [
+   "play card",
+   [
+    "Play Card",
+    "Plays this card now. Its hours and money are taken, and you get what it says."
+   ]
+  ],
+  [
+   "put back",
+   [
+    "Put Back",
+    "Puts the card back in your hand. Nothing is spent."
+   ]
+  ],
+  [
+   "skip",
+   [
+    "Skip",
+    "Go past this."
+   ]
+  ]
+ ],
+ "words": [
+  [
+   "Burnout",
+   "Burnout: a card that clogs your hand. Rest clears it."
+  ],
+  [
+   "Hangry",
+   "Hangry: a card you get when you skip meals. It lowers Joy."
+  ],
+  [
+   "clutter",
+   "Clutter: cards that do nothing but fill your hand."
+  ],
+  [
+   "Shred",
+   "Shred: a card leaves your deck for good."
+  ],
+  [
+   "Reaction",
+   "Reaction: a card that waits in your hand until something happens."
+  ],
+  [
+   "Standing",
+   "Standing: how much your workplace trusts you. It helps in interviews."
+  ],
+  [
+   "Experience",
+   "Experience: grows with every shift and opens better role cards."
+  ],
+  [
+   "Credentials",
+   "Credentials: what you have learned. Interviews ask for it."
+  ],
+  [
+   "Clout",
+   "Clout: how well known you are."
+  ],
+  [
+   "Joy",
+   "Joy: how good life feels. It is one of the four meters."
+  ],
+  [
+   "Interview",
+   "Interview: the die you roll for a promotion. A plus makes it easier."
+  ]
+ ]
+}

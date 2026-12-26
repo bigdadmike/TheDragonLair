@@ -7,8 +7,10 @@ and data file. start() builds each ticked expansion and returns {id: object}; sa
 from __future__ import annotations
 
 import importlib
+import inspect
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _DOC = None
@@ -28,6 +30,8 @@ def load(here=None):
 def available(here=None):
     out = []
     for e in load(here).get("expansions") or []:
+        if e.get("ready") is False:
+            continue                      # rules not wired into the season yet: don't sell it on the new-game screen
         data = e.get("data")
         if data and not os.path.exists(os.path.join(here or HERE, data)):
             continue                      # its data file is missing from this install: leave it off the list
@@ -63,8 +67,8 @@ def menu(selected, season_label=""):
         kind = "House rule" if e.get("kind") == "house_rule" else f"Expansion {e.get('n', '')}"   # 0.7.6: Family Table
         opts.append({"key": "x:" + e["id"], "label": f"{'[x]' if on else '[ ]'}  {e['label']}",
                      "button_label": f"{'[x]' if on else '[ ]'}  {kind}: {e['label']}",
-                     "cost": "Included: tap to remove" if on else "Not included: tap to add", "effect": e.get("tagline", ""),
-                     "detail": e.get("adds", ""),
+                     "cost": "Included: tap to remove" if on else "Not included: tap to add", "effect": e.get("tagline") or e.get("blurb", ""),
+                     "detail": e.get("adds") or e.get("short", ""),
                      "checked": on, "toggle": True, "disabled": False, "category": "expansion"})
     n = len([e for e in available() if e["id"] in sel and e.get("kind") != "house_rule"])
     fam = any(e["id"] in sel and e.get("kind") == "house_rule" for e in available())
@@ -96,7 +100,21 @@ def choose(ask_menu, selected=None, season_label=""):
             return None
 
 
-def start(ids, here=None, seed=1, desk=None, squares=None, say=print, ask=input, auto=False):
+def week_open(objs, week, players):
+    """Monday hooks of the ticked expansions: the Sleeper Pass clears a Burnout."""
+    rail = (objs or {}).get("rail")
+    if rail is not None:
+        rail.monday_calm_commute(players)
+
+
+def week_close(objs, week, players):
+    """Sunday hooks: Co-Op Shares pay their dividends."""
+    coop = (objs or {}).get("coop")
+    if coop is not None:
+        coop.sunday_dividends(players)
+
+
+def start(ids, here=None, seed=1, desk=None, squares=None, say=print, ask=input, auto=False, season_mode=None):
     out = {}
     for eid in ids or []:
         e = get(eid)
@@ -105,7 +123,15 @@ def start(ids, here=None, seed=1, desk=None, squares=None, say=print, ask=input,
         try:
             mod = importlib.import_module(e["module"])
             cls = getattr(mod, e["class"])
-            out[eid] = cls(here=here, seed=seed, desk=desk, squares=squares, say=say, ask=ask, auto=auto)
+            # the 0.7.13 expansions take base_dir / season_mode / family_table: pass each class only what it accepts
+            gm = sys.modules.get("grindline_modes")
+            mode = season_mode or ((getattr(gm, "ACTIVE", None) or {}).get("mode") or {}).get("id") or "standard_36"
+            kw = dict(here=here, base_dir=here, seed=seed, desk=desk, squares=squares, say=say, ask=ask, auto=auto,
+                      season_mode=mode, family_table="family_table" in ids)
+            sig = inspect.signature(cls.__init__).parameters
+            if not any(v.kind is inspect.Parameter.VAR_KEYWORD for v in sig.values()):
+                kw = {k: v for k, v in kw.items() if k in sig}
+            out[eid] = cls(**kw)
         except Exception as exc:
             print(f"[grindline] expansion {eid} not started: {exc}")
     return out

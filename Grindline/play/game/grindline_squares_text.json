@@ -83,7 +83,7 @@
      "A delivery van parked diagonally like it owns the borough.",
      "Four horns honk in C-minor while nobody moves an inch."
     ],
-    "result": "{joy} Joy, plus the usual toll or lost hours."
+    "result": "{joy} Joy."
    }
   },
   {
@@ -351,7 +351,7 @@
    "text": {
     "title": "FinePrint Mutual",
     "flavor": [
-     "Section 4B is printed in polite grey ink on the back page.",
+     "Section 4B is printed in polite gray ink on the back page.",
      "The lobby fountain hums like a very calm deductible.",
      "A shiny desk calendar reminds you that rain is optional."
     ],
@@ -571,7 +571,7 @@
   {
    "idx": 28,
    "text": {
-    "title": "Pine Ridge Corner",
+    "title": "Pine Ridge Lot",
     "flavor": [
      "Pine needles on the sidewalk and a For Sale stake leaning in the moss.",
      "Quiet Northgate slope where grad students argue over rent splits.",
@@ -623,7 +623,7 @@
   {
    "idx": 30,
    "text": {
-    "title": "Elmcrest Terrace",
+    "title": "Hilltop Parcel",
     "flavor": [
      "A sunny upper-campus lot with a view of the clinic clock.",
      "The broker wrote 'cozy grade' because 'steep hill' scared off buyers.",
@@ -635,7 +635,7 @@
   {
    "idx": 31,
    "text": {
-    "title": "Plaza Gate Row",
+    "title": "Plaza Gate Lot",
     "flavor": [
      "Brushed steel curb, glass reflections, and a velvet rope with no club.",
      "Midtown brokers measure this lot in billable square inches.",
@@ -687,7 +687,7 @@
   {
    "idx": 33,
    "text": {
-    "title": "Brass Clock Parcel",
+    "title": "Tower Shadow Parcel",
     "flavor": [
      "Gets exactly eleven minutes of direct sun at noon, priced as 'dramatic'.",
      "Right beside the Midtown towers where every lunch break costs thirty bucks.",
@@ -699,7 +699,7 @@
   {
    "idx": 34,
    "text": {
-    "title": "Pier Nine Slip",
+    "title": "Pier Nine Lot",
     "flavor": [
      "Salt breeze, painted pilings, and a seagull inspecting the property line.",
      "You can hear the harbor ferry bell from the front curb.",
@@ -711,13 +711,13 @@
   {
    "idx": 35,
    "text": {
-    "title": "Harbor Bridge Plaza",
+    "title": "Bridge Toll Plaza",
     "flavor": [
      "Sea wind whips through the bridge arches while the toll booth hums.",
      "Commuters lean on the rail to watch sailboats cross the bay.",
      "The bridge attendant knows every landlord's business before Monday."
     ],
-    "result": "You rolled {roll} at Harbor Bridge Plaza.",
+    "result": "You rolled {roll} at Bridge Toll Plaza.",
     "roll_results": [
      {
       "on": [
@@ -815,7 +815,7 @@
   {
    "idx": 39,
    "text": {
-    "title": "Laundry Line Yard",
+    "title": "Laundry Line Lot",
     "flavor": [
      "Clean sheets snap overhead like tiny flags welcoming you back to START.",
      "Narrow brick lot with a solid stoop and zero pretension.",

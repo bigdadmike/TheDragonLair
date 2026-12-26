@@ -1,0 +1,109 @@
+{
+ "format": "grindline_0715_projects_favors_text/1",
+ "date": "2026-12-20",
+ "author": "Quill (Gemini - Writer)",
+ "card": "P2_GEM-251",
+ "about": "GRINDLINE 0.7.15 Weekend Projects & Rival Favors player-facing copy (P2_GEM-251, Quill). 1:1 synced to Clock's grindline_projects_favors_0715_CLOCK_v1.json & Gamerz's GRL_0715_weekend-projects-and-rival-favors_GAMERZ_v1.md. Pure ASCII, 0 exclamation marks, own-IP clean.",
+ "projects": {
+  "proj_corner_truck": {
+   "title": "Restore the Corner Van",
+   "home_district": "Southside",
+   "pitch": "Bring an old Southside panel van back to life with fresh plugs, wax, and stubborn optimism.",
+   "step_toasts": {
+    "1": "Cleared ten years of flyers out of the cab and freed the hood latch.",
+    "2": "New spark plugs, clean belts, and a steady hum on Canal Street.",
+    "3": "Fresh coat of cream paint and a clean inspection sticker."
+   },
+   "keepsake": {
+    "id": "ks_tune_up_kit",
+    "name": "Tune-Up Kit",
+    "flavor": "Oiled wrenches and spare fuses in a red tin box that smells faintly of victory."
+   },
+   "roz_ticker": "Roz Tuttle: {player} got the old Southside Corner Van purring again. Even the Bodega cat hopped up to inspect the hood."
+  },
+  "proj_backyard_greenhouse": {
+   "title": "Backyard Greenhouse",
+   "home_district": "Northgate",
+   "pitch": "Build a sunny cedar-and-glass frame behind Northgate for fresh herbs, tomatoes, and quiet mornings.",
+   "step_toasts": {
+    "1": "Measured the cedar posts and hauled clean potting soil up the slope.",
+    "2": "Fitted the recycled glass panes and hung brass hooks for watering cans.",
+    "3": "First basket of warm tomatoes and basil ready to share."
+   },
+   "keepsake": {
+    "id": "ks_fresh_basket",
+    "name": "Fresh Basket",
+    "flavor": "Warm heirloom tomatoes, crisp basil, and zero grocery-store sticker shock."
+   },
+   "roz_ticker": "Roz Tuttle: Fresh herbs are spilling out of {player}'s new Northgate Backyard Greenhouse. Half the block brought salad bowls."
+  },
+  "proj_neighborhood_zine": {
+   "title": "Crosstown Zine Issue 1",
+   "home_district": "Midtown",
+   "pitch": "Print a staple-bound pocket zine packed with Crosstown diner reviews, transit tips, and comics.",
+   "step_toasts": {
+    "1": "Sketched the cover and collected six honest diner reviews after work.",
+    "2": "Borrowed the Midtown copy machine after five and folded eighty crisp pages.",
+    "3": "Dropped fresh stacks at QuickCup and the Bodega."
+   },
+   "keepsake": {
+    "id": "ks_press_clippings",
+    "name": "Press Clippings",
+    "flavor": "A neat folder of your best Crosstown columns that makes every hiring panel lean in."
+   },
+   "roz_ticker": "Roz Tuttle: {player}'s Crosstown Zine Issue 1 sold out at QuickCup before noon. They even drew my microphone nicely."
+  },
+  "proj_harbor_lanterns": {
+   "title": "Harbor Lantern Festival",
+   "home_district": "Harborline",
+   "pitch": "String warm paper lanterns along the Harborline pier for a breezy neighborhood evening.",
+   "step_toasts": {
+    "1": "Cut pastel paper shades and tested the battery strings against bay wind.",
+    "2": "Hung forty glowing lanterns between the pilings while the ferry crew cheered.",
+    "3": "Warm amber light reflects across Crosstown Bay."
+   },
+   "keepsake": {
+    "id": "ks_festival_pass",
+    "name": "Festival Pass",
+    "flavor": "A ribboned pier lanyard that turns even a frosty week back into a handshake."
+   },
+   "roz_ticker": "Roz Tuttle: Harborline is glowing tonight thanks to {player}'s Lantern Festival. Hard to stay grumpy under warm paper lights."
+  }
+ },
+ "rival_favors_ui": {
+  "family_table_note": "Family Table: a friendly favor between neighbors."
+ },
+ "rival_favors": {
+  "favor_tanner_swap": {
+   "rival": "Tanner Vance",
+   "title": "Tanner's Shift Swap",
+   "offer_line": "My kid has a ballgame at four. Cover one hour of my route and we split the bonus.",
+   "accept_line": "You take Tanner's afternoon drop-off without a hitch.",
+   "decline_line": "No sweat. I will trade with the morning crew instead.",
+   "family_table_offer": "Want to split an easy neighborhood run with me? Coffee on the curb after.",
+   "family_table_accept": "An easy afternoon route next to Tanner.",
+   "roz_ticker": "Roz Tuttle: {player} covered a shift swap for Tanner Vance. Even Crosstown's toughest rivals trade a hand now and then."
+  },
+  "favor_sloane_intro": {
+   "rival": "Sloane Mercer",
+   "title": "Sloane's Warm Intro",
+   "offer_line": "I am having coffee with two Midtown directors. Split the bill, sit with us, and I will put in a word for you.",
+   "accept_line": "Good handshakes by the brass elevators. They will remember your name.",
+   "decline_line": "Fair enough. The calendar fills itself either way.",
+   "family_table_offer": "Join me for a friendly Midtown coffee. I will introduce you to the people who do the interviews.",
+   "family_table_accept": "A warm Midtown coffee with Sloane.",
+   "roz_ticker": "Roz Tuttle: Sloane Mercer just introduced {player} to the right people in Midtown. Watch the promotion board."
+  },
+  "favor_devon_tip": {
+   "rival": "Devon Cho",
+   "title": "Devon's Block Tip",
+   "offer_line": "Walk the pier with me. I will tell you what is in next Monday's paper and what the market will do.",
+   "accept_line": "Salt breeze and straight talk with Devon.",
+   "decline_line": "All good. I will save the chart talk for the Boardwalk.",
+   "family_table_offer": "A free walk on the pier. I will tell you what is in next Monday's paper and what the market will do.",
+   "family_table_accept": "A sunny pier walk with Devon.",
+   "roz_ticker": "Roz Tuttle: {player} and Devon Cho traded market notes over a calm pier walk. Burnout down, curiosity up."
+  }
+ },
+ "note_0717": "0.7.17: the numbers were taken out of these lines, because the windows print them from grindline_projects_favors_0715_CLOCK_v1.json; the window labels are in grindline_projects0717.py."
+}

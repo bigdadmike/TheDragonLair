@@ -199,7 +199,7 @@
       "flavor": "Twelve reliable numbers and three cousins who always know a paid gig."
     },
     "cnt_union_card": {
-      "desc": "Herald counter: cancels Layoffs +2 Interview DC, waives the $40 Rent Assessment surcharge, and blocks Reply-All -2 Clout.",
+      "desc": "Herald counter: a Layoffs week no longer makes interviews harder, the $40 Rent Assessment is waived, and Reply-All costs you no Clout.",
       "flavor": "Opens doors at Trades Hall and keeps every five-o'clock bell honest."
     },
     "cnt_pr_coffee_tab": {
@@ -211,15 +211,15 @@
       "flavor": "Signed in fountain pen by Barnaby Quill himself."
     },
     "cnt_bike_lock": {
-      "desc": "Traveller counter: blocks one Bandit ambush automatically so Ricky Slate cannot take your best card or your turn (single use).",
+      "desc": "Traveler counter: blocks one Bandit ambush automatically so Ricky Slate cannot take your best card or your turn (single use).",
       "flavor": "Hardened steel U-lock that turns a street ambush into a polite wave."
     },
     "cnt_bodyguard": {
-      "desc": "Traveller counter: hires Gus for 4 weeks to block every Bandit ambush against you while he is on duty.",
+      "desc": "Traveler counter: hires Gus for 4 weeks to block every Bandit ambush against you while he is on duty.",
       "flavor": "A very large, very polite man named Gus who carries two umbrellas and never blinks."
     },
     "cnt_accountant": {
-      "desc": "Traveller counter: halves every Tax Collector bill whenever Milton Ledger catches up to you on the ring.",
+      "desc": "Traveler counter: halves every Tax Collector bill whenever Milton Ledger catches up to you on the ring.",
       "flavor": "Knows every municipal footnote by heart and keeps a calculator strapped to her wrist."
     }
   }

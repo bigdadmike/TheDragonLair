@@ -1,0 +1,150 @@
+{
+  "format": "grindline_exp_seasons_text/1",
+  "date": "2026-12-20",
+  "author": "Quill (Gemini - Writer)",
+  "card": "P2_GEM-263",
+  "about": "GRINDLINE Expansion 3: Seasons & Festivals player-facing copy (P2_GEM-263, Quill). 1:1 synced to Clock's exp_seasons_CLOCK_v1.json & Gamerz's GRL_expansion-03_seasons-and-festivals_GAMERZ_v1.md, plus ui_chrome_v4 button/crest ceilings. Pure ASCII, 0 exclamation marks, own-IP clean.",
+  "expansion_picker": {
+    "title": "Seasons & Festivals",
+    "tagline": "Four Crosstown seasons, four act-end festivals: every Act shifts the weather, the market rhythm, and the town square.",
+    "adds": "Adds 4 Act-aligned Seasons (looping yearly in Endless), automatic seasonal town scenes, and 4 Act-end Festival [F] booths."
+  },
+  "festival_ui": {
+    "modal_crest_title": "Crosstown Festival",
+    "open_button": "Festival [F]",
+    "visit_booth_button": "Visit Booth",
+    "skip_button": "Skip Festival",
+    "already_visited": "Visited this festival",
+    "regular_hours_only": "Needs {hours}h Regular (no OT)",
+    "family_table_free_note": "Family Table: all festival booth cash fees are $0 and seasonal counterweights are off."
+  },
+  "seasons": {
+    "season_spring": {
+      "title": "Spring",
+      "act": 1,
+      "herald_headline": "SPRING BLOSSOMS OPEN ACROSS CROSSTOWN",
+      "herald_dek": "Fresh park buds, lighter study fees, and cheerful mail routes mark the start of a new Crosstown year.",
+      "roz_ticker": "Roz Tuttle: Spring has landed on the ring. Gardens are blooming, tuition eased a touch, and Arthur Bell is handing out heavier envelopes.",
+      "hud_tooltip": "Spring (Act 1): Community Gardens +1 Sunday Joy, 1st Study card -$10, Postman +$20. Counterweight: +1 mild Weather headline (Umbrella cancels).",
+      "hud_tooltip_family_table": "Spring (Family Table): Community Gardens +1 Sunday Joy, 1st Study card -$10, Postman +$20. Zero extra storm headlines."
+    },
+    "season_summer": {
+      "title": "Summer",
+      "act": 2,
+      "herald_headline": "SUMMER ARRIVES ON HARBORLINE BOARDWALK",
+      "herald_dek": "Sailboats dot Crosstown Bay, sidewalk cafes fill early, and Sal Marino's bell truck drops cone prices.",
+      "roz_ticker": "Roz Tuttle: Summer is here. Ice cream cones are $5 cheaper, cafes and B&Bs are buzzing, and everyone gets one lighter Rest break.",
+      "hud_tooltip": "Summer (Act 2): Ice Cream -$5, Cafes & B&Bs +$5 Sunday footfall, 1 free -1h Rest discount/Act. Counterweight: Hangry costs -1 extra Joy.",
+      "hud_tooltip_family_table": "Summer (Family Table): Ice Cream -$5, Cafes & B&Bs +$5 Sunday footfall, 1 free -1h Rest discount/Act. Zero extra Hangry penalty."
+    },
+    "season_autumn": {
+      "title": "Autumn",
+      "act": 3,
+      "herald_headline": "AUTUMN HIRING & NIGHT SCHOOL ROLL IN",
+      "herald_dek": "Crisp air settles over Northgate Campus as hiring panels open and painted walls catch the low sun.",
+      "roz_ticker": "Roz Tuttle: Sweater weather on the ring. Night Study pays extra Experience, interviews get a +1 lift, and Solar Roofs & Murals shine.",
+      "hud_tooltip": "Autumn (Act 3): Night Study +1 Exp, Promotion Interviews +1, Solar Roofs & Murals +10% income. Counterweight: weekly food +$5.",
+      "hud_tooltip_family_table": "Autumn (Family Table): Night Study +1 Exp, Promotion Interviews +1, Solar Roofs & Murals +10% income. Zero extra food cost."
+    },
+    "season_winter": {
+      "title": "Winter",
+      "act": 4,
+      "herald_headline": "WINTER SNOW & LANTERNS LIGHT THE CLOCK",
+      "herald_dek": "Snowflakes drift over Crosstown's roofs as neighbors gather close, cozy rests run deeper, and Monday's drum grows heavier.",
+      "roz_ticker": "Roz Tuttle: Winter coats out, Crosstown. Heart Promises take 1h less, cozy rests melt extra Burnout, and Monday's Weekly Draw starts +$25 higher.",
+      "hud_tooltip": "Winter (Act 4): Heart Promises -1h (min 1h), Cozy Rest clears +1 extra Burnout, Weekly Draw +$25 base. Counterweight: unmaintained lots +2% repair chance.",
+      "hud_tooltip_family_table": "Winter (Family Table): Heart Promises -1h (min 1h), Cozy Rest clears +1 extra Burnout, Weekly Draw +$25 base. Zero winter repair penalty."
+    }
+  },
+  "festivals": {
+    "fest_spring_blossom": {
+      "title": "Blossom Block Fair",
+      "season": "season_spring",
+      "intro": "String bunting stretches across Canal Street as neighbors haul out swap tables and fresh cider pitchers.",
+      "roz_recap": "Roz Tuttle: The Blossom Block Fair wrapped up with lighter decks, new handshakes, and petals in everybody's hair.",
+      "booths": {
+        "booth_a": {
+          "id": "seed_and_swap",
+          "label": "Seed & Swap Table",
+          "button": "Seed & Swap (2h)",
+          "effect_line": "2h Regular, $0: Shred 1 clutter or starter card from your deck and gain +1 Joy.",
+          "result_line": "You trade away an old habit at the Seed & Swap Table, pick up a fresh sprig of basil, and pocket +1 Joy."
+        },
+        "booth_b": {
+          "id": "career_mixer",
+          "label": "Career Mixer Tent",
+          "button": "Career Mixer (2h)",
+          "effect_line": "2h Regular, $20 ($0 Family Table): Gain +2 Standing, +1 Experience, and +1 on your next Promotion Interview.",
+          "result_line": "Warm handshakes under the striped tent: +2 Standing, +1 Experience, and +1 bonus on your next Promotion Interview."
+        }
+      }
+    },
+    "fest_summer_carnival": {
+      "title": "Harbor Boardwalk Carnival",
+      "season": "season_summer",
+      "intro": "Warm pretzels, brass carousel music, and pastel lights shimmer over the Harborline pier all week long.",
+      "roz_recap": "Roz Tuttle: Harbor Boardwalk Carnival closed out Summer with golden sunsets, busy stalls, and a few buried grudges.",
+      "booths": {
+        "booth_a": {
+          "id": "ferris_wheel_sunset",
+          "label": "Ferris Wheel Sunset",
+          "button": "Ferris Wheel (2h)",
+          "effect_line": "2h Regular, $15 ($0 Family Table): Gain +3 Joy, clear 1 Burnout, and invite a rival to clear 1 Grudge.",
+          "result_line": "Two slow turns above Crosstown Bay as the sky turns gold: +3 Joy, -1 Burnout, and peace restored on the pier."
+        },
+        "booth_b": {
+          "id": "popup_sidewalk_stand",
+          "label": "Pop-Up Sidewalk Stand",
+          "button": "Pop-Up Stand (2h)",
+          "effect_line": "2h Regular, $0: Roll d6 for $40-$120 carnival sales (+$15 extra if you own a storefront add-on).",
+          "result_line": "You roll a {roll} at your Pop-Up Sidewalk Stand and pocket +{cash} cash before the lights dim."
+        }
+      }
+    },
+    "fest_autumn_harvest": {
+      "title": "Crosstown Harvest Market",
+      "season": "season_autumn",
+      "intro": "Spiced cider, craft stalls, and neighbor tool-shares fill Northgate Plaza under crisp amber leaves.",
+      "roz_recap": "Roz Tuttle: Crosstown Harvest Market sent everyone home with sharper skills, tight weatherstripping, and warm cider.",
+      "booths": {
+        "booth_a": {
+          "id": "artisan_guild_showcase",
+          "label": "Artisan Guild Showcase",
+          "button": "Artisan Guild (2h)",
+          "effect_line": "2h Regular, $25 ($0 Family Table): Gain +3 Credentials and +2 Clout.",
+          "result_line": "Hands-on workshops and proud nods across the plaza: +3 Credentials and +2 Clout."
+        },
+        "booth_b": {
+          "id": "winterize_the_block",
+          "label": "Winterize the Block",
+          "button": "Winterize (2h)",
+          "effect_line": "2h Regular, $0: Free Hands-On Maintenance on 1 lot + $35 utility rebate (or +$50 cash if you own no lots).",
+          "result_line": "Fresh caulk and clean gutters on {lot_name}: free lot maintenance locked in plus +$35 municipal utility rebate.",
+          "fallback_result_line": "You pitch in helping neighbors seal their windows for winter and pocket a +$50 community thank-you."
+        }
+      }
+    },
+    "fest_winter_lanterns": {
+      "title": "Clock Tower Lantern Night",
+      "season": "season_winter",
+      "intro": "Paper lanterns glow beside the Clock Tower as Crosstown gathers for one quiet evening before the year turns.",
+      "roz_recap": "Roz Tuttle: Hundreds of paper lanterns drifted past the Clock Tower tonight. Here is to another good year on the ring.",
+      "booths": {
+        "booth_a": {
+          "id": "wish_lantern_launch",
+          "label": "Wish Lantern Launch",
+          "button": "Wish Lantern (1h)",
+          "effect_line": "1h Regular, $10 ($0 Family Table): Gain +2 Joy, +2 Clout, clear 1 Burnout, and receive 1 free Weekly Draw ticket.",
+          "result_line": "Your warm paper lantern rises past the Clock face: +2 Joy, +2 Clout, -1 Burnout, and 1 free Weekly Draw ticket."
+        },
+        "booth_b": {
+          "id": "year_end_toast",
+          "label": "Year-End Toast",
+          "button": "Year-End Toast",
+          "effect_line": "0h, $0: +1 Closeness with your closest Heart person and draw 1 fresh card.",
+          "result_line": "Warm mugs raised under the winter lights with {heart_person}: +1 Closeness and draw 1 fresh card."
+        }
+      }
+    }
+  }
+}

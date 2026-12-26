@@ -149,7 +149,7 @@
   "clutter_plays": "Clutter is no longer dead weight: each clutter card can be PLAYED for a price to shred itself (clutter_play). A bad hand still has a decision in it.",
   "deck_floor": "Retiring can't take the deck below 12 cards.",
   "shop_and_heart": "GRL-05 shop items and GRL-06 Promise cards enter the same deck. Together they are the deck-builder.",
-  "rarity_frame": "common: plain border; uncommon: a silver paperclip; rare: a gold staple; path: the path's colour band.",
+  "rarity_frame": "common: plain border; uncommon: a silver paperclip; rare: a gold staple; path: the path's color band.",
   "interaction": {
    "how": "Rival cards (type 'rival') are aimed at another player and come from the same packs: each Payday Pack slot has a 25% chance to be a rival card of its rarity.",
    "limits": [
@@ -190,7 +190,7 @@
    "type": "shift",
    "rarity": "starter",
    "act": 1,
-   "text": "Eight hours. Pay as your tier."
+   "text": "A normal day at work. Pays your normal shift pay."
   },
   {
    "id": "st_early",
@@ -218,7 +218,7 @@
    "type": "shift",
    "rarity": "starter",
    "act": 1,
-   "text": "Pay as tier. +3 Clout: Dee owes you, and Dee remembers.",
+   "text": "Pays your shift wage. +3 Clout: Dee owes you, and Dee remembers.",
    "clout": 3
   },
   {
@@ -227,7 +227,7 @@
    "type": "shift",
    "rarity": "starter",
    "act": 1,
-   "text": "-2 hours, -10% pay. A long nap in the car between halves.",
+   "text": "-2 hours, -10% pay, +2 Joy. A long nap in the car between halves.",
    "pay_mult": 0.9,
    "hours_delta": -2,
    "joy": 2
@@ -256,7 +256,7 @@
    "type": "shift",
    "rarity": "starter",
    "act": 1,
-   "text": "Eight hours. Pay as tier, +1 Joy.",
+   "text": "A full shift. Pays your shift wage, +1 Joy.",
    "joy": 1,
    "exp_base_v2": true
   },
@@ -266,7 +266,7 @@
    "type": "shift",
    "rarity": "starter",
    "act": 1,
-   "text": "Eight hours. +20% pay, -2 Joy.",
+   "text": "A full shift. +20% pay, -2 Joy.",
    "pay_mult": 1.2,
    "joy": -2,
    "exp_base_v2": true
@@ -277,7 +277,7 @@
    "type": "shift",
    "rarity": "starter",
    "act": 1,
-   "text": "Pay as tier, -1 hour, +2 Clout.",
+   "text": "Pays your shift wage, -1 hour, +2 Clout.",
    "clout": 2,
    "hours_delta": -1,
    "exp_base_v2": true
@@ -288,7 +288,7 @@
    "type": "shift",
    "rarity": "starter",
    "act": 1,
-   "text": "Eight hours. -15% pay, +2 Credentials.",
+   "text": "A full shift. -15% pay, +2 Credentials.",
    "pay_mult": 0.85,
    "cred": 2,
    "exp_base_v2": true
@@ -333,7 +333,7 @@
    "type": "shift",
    "rarity": "common",
    "act": 1,
-   "text": "Pay as tier +$60 if you played a shift earlier this week. You are a machine. Machines rust.",
+   "text": "Pays your shift wage, +$60 if you played a shift earlier this week. 1 Burnout. You are a machine. Machines rust.",
    "cash": 60,
    "if": {
     "played_type_this_week": "shift"
@@ -346,7 +346,7 @@
    "type": "shift",
    "rarity": "common",
    "act": 1,
-   "text": "Pay as tier, +4 Clout, -2 hours of real work.",
+   "text": "Pays your shift wage, +4 Clout, -2 hours of real work.",
    "clout": 4,
    "hours_delta": -2
   },
@@ -378,7 +378,7 @@
    "type": "shift",
    "rarity": "common",
    "act": 1,
-   "text": "Pay as tier, +2 Joy: nobody came in. You reorganized the pens by mood.",
+   "text": "Pays your shift wage, +2 Joy: nobody came in. You reorganized the pens by mood.",
    "joy": 2
   },
   {
@@ -387,7 +387,7 @@
    "type": "shift",
    "rarity": "common",
    "act": 2,
-   "text": "Close tonight, open tomorrow: +50% pay, 1 Burnout. Free if Burnout is 0.",
+   "text": "Close tonight, open tomorrow: +50% pay, 1 Burnout.",
    "pay_mult": 1.5,
    "burnout_cost": 1
   },
@@ -452,7 +452,7 @@
    "type": "hustle",
    "rarity": "common",
    "act": 1,
-   "text": "4 hours. $60 + $40 per Clout tier above 1. People tell you things.",
+   "text": "4 hours. +$140. People tell you things.",
    "hours": 4,
    "cash": 140
   },
@@ -494,7 +494,7 @@
    "type": "network",
    "rarity": "common",
    "act": 1,
-   "text": "1 hour. +3 Clout, +1 Joy. You sign the card 'Best!'",
+   "text": "1 hour. +3 Clout, +1 Joy. You sign the card 'Best.'",
    "hours": 1,
    "clout": 3,
    "joy": 1
@@ -550,7 +550,7 @@
    "type": "rest",
    "rarity": "common",
    "act": 1,
-   "text": "3 hours. +3 Joy. You see a dog you'd die for.",
+   "text": "3 hours. +3 Joy. You see a dog you'd give your lunch to.",
    "hours": 3,
    "joy": 3
   },
@@ -647,7 +647,7 @@
    "type": "reckless",
    "rarity": "common",
    "act": 2,
-   "text": "Draw 2. Next week, +1 Burnout.",
+   "text": "0 hours. Draw 2. 1 Burnout. Yes is a short word.",
    "hours": 0,
    "draw": 2,
    "burnout_cost": 1
@@ -668,7 +668,7 @@
    "type": "perk",
    "rarity": "common",
    "act": 1,
-   "text": "0 hours. Draw 1. If it's a shift, +$30 on it.",
+   "text": "0 hours. Draw 1. You wrote 'make a list' at the top, and crossed it off.",
    "hours": 0,
    "draw": 1
   },
@@ -689,7 +689,7 @@
    "type": "perk",
    "rarity": "common",
    "act": 1,
-   "text": "1 hour. Shred 1 Overdue Bill or 1 Burnout. The little red number goes away.",
+   "text": "1 hour. Shred 1 clutter card. The little red number goes away.",
    "hours": 1,
    "shred": 1
   },
@@ -731,7 +731,7 @@
    "type": "shift",
    "rarity": "common",
    "act": 2,
-   "text": "A second shift at Tier 1 pay, any path. 1 Burnout if you also worked overtime.",
+   "text": "A second shift at Tier 1 pay, any path. 1 Burnout.",
    "tier1_pay": true,
    "burnout_cost": 1
   },
@@ -761,7 +761,7 @@
    "type": "shift",
    "rarity": "common",
    "act": 1,
-   "text": "Eight hours. +35% pay, -3 Joy.",
+   "text": "A full shift. +35% pay, -3 Joy.",
    "pay_mult": 1.35,
    "joy": -3,
    "exp_base_v2": true
@@ -772,7 +772,7 @@
    "type": "shift",
    "rarity": "common",
    "act": 1,
-   "text": "Pay as tier, +2 Credentials, +1 Clout.",
+   "text": "Pays your shift wage, +2 Credentials, +1 Clout.",
    "cred": 2,
    "clout": 1,
    "exp_base_v2": true
@@ -783,7 +783,7 @@
    "type": "shift",
    "rarity": "common",
    "act": 1,
-   "text": "Pay as tier, +$45 opening bonus.",
+   "text": "Pays your shift wage, +$45 opening bonus.",
    "cash": 45,
    "exp_base_v2": true
   },
@@ -804,7 +804,7 @@
    "type": "shift",
    "rarity": "common",
    "act": 1,
-   "text": "Pay as tier, -1 hour, shred 1 clutter.",
+   "text": "Pays your shift wage, -1 hour, shred 1 clutter.",
    "hours_delta": -1,
    "shred": 1,
    "exp_base_v2": true
@@ -826,7 +826,7 @@
    "type": "shift",
    "rarity": "common",
    "act": 2,
-   "text": "Pay as tier, +3 Clout, +1 Joy.",
+   "text": "Pays your shift wage, +3 Clout, +1 Joy.",
    "clout": 3,
    "joy": 1,
    "exp_base_v2": true
@@ -1097,7 +1097,7 @@
    "type": "reckless",
    "rarity": "common",
    "act": 1,
-   "text": "0 hours. +$200 now; an Overdue Bill in 3 weeks (one-time).",
+   "text": "0 hours. +$200 now; an Overdue Bill in 3 weeks (you use it once).",
    "hours": 0,
    "cash": 200,
    "delayed_clutter": "overdue_bill",
@@ -1248,7 +1248,7 @@
    "type": "hustle",
    "rarity": "uncommon",
    "act": 2,
-   "text": "4 hours, -$100. +$60 passive weekly from now on.",
+   "text": "4 hours, -$100. +$60 every week from now on.",
    "hours": 4,
    "cash": -100,
    "passive_weekly": 60
@@ -1259,7 +1259,7 @@
    "type": "rest",
    "rarity": "uncommon",
    "act": 2,
-   "text": "3 hours. Shred all Burnout in hand.",
+   "text": "3 hours. Shred 1 clutter card.",
    "hours": 3,
    "shred": 1
   },
@@ -1314,7 +1314,7 @@
    "type": "perk",
    "rarity": "uncommon",
    "act": 2,
-   "text": "0 hours. +$100 per Tier.",
+   "text": "0 hours. +$300.",
    "hours": 0,
    "cash": 300
   },
@@ -1408,7 +1408,7 @@
    "type": "perk",
    "rarity": "uncommon",
    "act": 2,
-   "text": "0 hours. Replay the top half of any card you played this week.",
+   "text": "0 hours. Replay a card you played this week (shifts pay half).",
    "hours": 0,
    "replay": 1
   },
@@ -1418,7 +1418,7 @@
    "type": "hustle",
    "rarity": "uncommon",
    "act": 2,
-   "text": "4 hours, -$80. +$55 passive weekly (one-time).",
+   "text": "4 hours, -$80. +$55 every week from now on (you use it once).",
    "hours": 4,
    "cash": -80,
    "passive_weekly": 55,
@@ -1468,7 +1468,7 @@
    "type": "perk",
    "rarity": "uncommon",
    "act": 2,
-   "text": "1h. Roll d20 + Clout/10 vs 13: rent -$80/mo (one-time). Fail: -2 Clout.",
+   "text": "1 hour. Roll a d20, add 1 for every 10 Clout. 13 or more: rent -$80 a month. Less: -2 Clout. Plays once.",
    "hours": 1,
    "check": {
     "dc": 13,
@@ -1639,7 +1639,7 @@
    "type": "perk",
    "rarity": "rare",
    "act": 3,
-   "text": "4 hours. +$200 passive weekly. They want quarterly calls.",
+   "text": "4 hours. +$200 every week from now on. They want quarterly calls.",
    "hours": 4,
    "passive_weekly": 200
   },
@@ -1649,7 +1649,7 @@
    "type": "network",
    "rarity": "rare",
    "act": 3,
-   "text": "2 hours. Skip one Tier now if you meet its Clout floor; a rival loses 6 Clout.",
+   "text": "2 hours. Go up one Tier now if you meet its Clout and Credentials and its Act has begun; a rival loses 6 Clout.",
    "hours": 2,
    "tier_jump": 1,
    "rival_clout": -6
@@ -1673,7 +1673,7 @@
    "type": "reckless",
    "rarity": "rare",
    "act": 2,
-   "text": "0 hours, -$5. d20: 20 = +$5,000; 15-19 = +$100; else a funny line.",
+   "text": "0 hours, -$5. d20: 20 = +$5,000; 15-19 = +$100; anything else, nothing.",
    "hours": 0,
    "cash": -5,
    "cash_d20": {
@@ -1708,7 +1708,7 @@
    "type": "network",
    "rarity": "rare",
    "act": 4,
-   "text": "0 hours. Change path, keep your tier. Everyone at the old job acts weird.",
+   "text": "0 hours. Change careers and keep your tier. Everyone at the old job acts weird.",
    "hours": 0,
    "change_path": true
   },
@@ -1730,7 +1730,7 @@
    "type": "perk",
    "rarity": "rare",
    "act": 3,
-   "text": "3 hours. +$160 passive weekly and +4 Credentials (one-time).",
+   "text": "3 hours. +$160 every week from now on and +4 Credentials (you use it once).",
    "hours": 3,
    "passive_weekly": 160,
    "cred": 4,
@@ -1797,7 +1797,7 @@
    "type": "perk",
    "rarity": "rare",
    "act": 3,
-   "text": "0 hours. Standard Shifts pay +$60 all season; +4 Joy (one-time).",
+   "text": "0 hours. Standard Shifts pay +$60 all season; +4 Joy (you use it once).",
    "hours": 0,
    "standard_shift_bonus": 60,
    "joy": 4,
@@ -1823,7 +1823,7 @@
    "type": "perk",
    "rarity": "rare",
    "act": 3,
-   "text": "0 hours. Replay your best card this week and draw 1.",
+   "text": "0 hours. Replay a card played this week and draw 1 (shifts pay half).",
    "hours": 0,
    "replay": 1,
    "draw": 1,
@@ -1861,7 +1861,7 @@
    "type": "perk",
    "rarity": "path",
    "act": 2,
-   "text": "3 hours. +5 Clout; the dinner is free, if you file the form.",
+   "text": "3 hours. +5 Clout, +$40. The dinner is free, if you file the form.",
    "path": "corporate",
    "hours": 3,
    "clout": 5,
@@ -2187,7 +2187,7 @@
    "type": "perk",
    "rarity": "path",
    "act": 2,
-   "text": "4 hours, -$300. +$90 passive weekly.",
+   "text": "4 hours, -$300. +$90 every week from now on.",
    "path": "entrepreneur",
    "hours": 4,
    "cash": -300,
@@ -2351,7 +2351,7 @@
    "aim": "pay",
    "rarity": "common",
    "act": 1,
-   "text": "1 hour. You and a rival each pay $50; you both gain 3 Clout. Very civilised.",
+   "text": "1 hour. You and a rival each pay $50; you both gain 3 Clout. Very civilized.",
    "hours": 1,
    "pay": {
     "both": 50
@@ -2393,7 +2393,7 @@
    "aim": "pay",
    "rarity": "common",
    "act": 2,
-   "text": "1 hour. It's your birthday at work: every rival pays you $30. They sign the card 'Best!'",
+   "text": "1 hour. It's your birthday at work: every rival pays you $30. They sign the card 'Best.'",
    "hours": 1,
    "pay": {
     "from_all": 30
@@ -2406,7 +2406,7 @@
    "aim": "pay",
    "rarity": "uncommon",
    "act": 3,
-   "text": "2 hours. Pay a rival $200; they owe you a favour: the next card they aim at you fizzles.",
+   "text": "2 hours. Pay a rival $200; they owe you a favor: the next card they aim at you fizzles.",
    "hours": 2,
    "pay": {
     "to_target": 200
@@ -2640,7 +2640,7 @@
    "aim": "steal",
    "rarity": "uncommon",
    "act": 2,
-   "text": "2 hours. Aim: d6 1-2 caught (-4 Clout); 3-6 take $160.",
+   "text": "2 hours. Pick a rival, roll a d6. 3 to 6: take $160. 1 or 2: you lose 4 Clout and they gain 4.",
    "hours": 2,
    "steal": {
     "cash": 160
@@ -2987,7 +2987,7 @@
    "type": "move",
    "rarity": "common",
    "act": 2,
-   "text": "Aim: move the Gridlock or the Permit Office trap onto a rival's next space this week. Civic duty.",
+   "text": "Pick a rival: put 1 Chores card in their deck. Civic duty.",
    "aim": "move",
    "move": {
     "plant_trap": true
@@ -3121,7 +3121,7 @@
    "aim": "move",
    "rarity": "common",
    "act": 2,
-   "text": "Aim: drop a Chores/detour snag on a rival's route.",
+   "text": "Pick a rival: put 1 Chores card in their deck.",
    "move": {
     "plant_trap": true
    },
@@ -3176,7 +3176,7 @@
   "why": "He gives money a late-game use, puts a surprise in every week (where is he?), makes movement cards worth taking (to reach him), and the con is the city's joke on you."
  },
  "tuning_v02": {
-  "hand": "Draw 7 each week; play whatever fits in 40 hours (48 with overtime, 1 Burnout per 2 overtime hours). The hours are the limit, not the card count.",
+  "hand": "Draw 7 each week; play whatever fits in the hours you have (28 a week, and up to 8 more with overtime, 1 Burnout per 2 overtime hours). The hours are the limit, not the card count.",
   "starter_gambles": "Double Down and Margin Gamble pay two-thirds of before ($320 and $240).",
   "costs_grow": "Food rises 25% per tier above 1; monthly bills rise $75 per tier above 1 (lifestyle creep: the nicer job comes with nicer obligations).",
   "money_target": "The Bankroll meter counts $130 of net worth per point (was $100): 100 Bankroll = $13,000.",

@@ -153,7 +153,7 @@
     "flavor": [
      "Every lane is the wrong lane."
     ],
-    "result": "{joy} Joy, plus the usual toll or lost hours."
+    "result": "{joy} Joy."
    }
   },
   {
@@ -273,7 +273,7 @@
     "flavor": [
      "A familiar porch light stays on for you."
     ],
-    "result": "+{joy} Joy, plus the family stop."
+    "result": "+{joy} Joy."
    }
   },
   {
@@ -337,7 +337,7 @@
     "flavor": [
      "Now serving ticket B-04. You are holding G-88."
     ],
-    "result": "{hours}h, {joy} Joy, plus the usual queue."
+    "result": "{hours}h and {joy} Joy for taking a ticket."
    }
   },
   {
@@ -828,7 +828,7 @@
     "flavor": [
      "Sea air and a table big enough for everyone."
     ],
-    "result": "+{joy} Joy, plus the family stop."
+    "result": "+{joy} Joy."
    }
   },
   {

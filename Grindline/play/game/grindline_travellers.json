@@ -35,7 +35,7 @@
     "Your mom sent the recipe. With notes in the margin."
    ],
    "ticker": "The Postman is walking his route through {district}.",
-   "desc": "Good news: land on his square for a letter. Draw 2 cards, take a $120 cheque, or read a tip on a rival's plans."
+   "desc": "Good news: land on his square for a letter. Draw 2 cards, take a $120 check, or read a tip on a rival's plans."
   },
   {
    "id": "clown",
@@ -106,7 +106,7 @@
    ],
    "lock_line": "He tugs at your Bike Lock, sighs, and runs off empty-handed. The lock is spent.",
    "guard_line": "Your Bodyguard clears his throat. The Bandit decides to be somewhere else.",
-   "skip_line": "You spend next week filing a police report. Your piece stays put.",
+   "skip_line": "Next week you give your statement at the police station, so you skip the commute die and stay on this square.",
    "ticker": "Lock your bikes: the Bandit was spotted in {district}.",
    "desc": "Takes your best card and you skip next week's move. A Bike Lock or a Bodyguard stops him."
   },
@@ -223,7 +223,7 @@
    "id": "hl_tax_refund",
    "good": true,
    "title": "CITY FINDS BILLING ERROR, MAILS REFUNDS",
-   "text": "A cheque with your name on it, spelled almost right.",
+   "text": "A check with your name on it, spelled almost right.",
    "cash": 120
   },
   {

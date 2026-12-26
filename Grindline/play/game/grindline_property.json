@@ -6,7 +6,7 @@
   "first_lap_rule": "FIXED (Michael, 2026-12-19): no seat may buy a lot until it has passed or landed on START (#0) once after the season begins. Applies to the human, rivals and bots. The road into START (squares 34-39) is still lap 1. Locked lots show 'Opens after your first lap'.",
   "trigger": "property_square",
   "trigger_note": "Each lot lives on its own crossover property square (idx 28, 30, 31, 33, 34, 36, 37, 39). Landing on an unowned square offers Buy (if lap 1 complete and tier/cred gates met); landing on yours offers Upgrade; landing on another seat's charges capped rent.",
-  "deeds_coexistence": "Both stay and stay distinct: existing District Deeds (#0-27) are commercial business-block stakes (bought via Deed cards, flat $25 toll + monthly dividend), while Property Squares (#28-39) are Monopoly-style residential real estate (bought on landing after Lap 1, 2 upgrades, Sunday tenants, upkeep, tax, repairs, and property events).",
+  "deeds_coexistence": "Both stay and stay distinct: existing District Deeds (#0-27) are commercial business-block stakes (bought via Deed cards, flat $25 toll + monthly dividend), while Property Squares (#28-39) are board-game style residential real estate (bought on landing after Lap 1, 2 upgrades, Sunday tenants, upkeep, tax, repairs, and property events).",
   "max_lots_per_seat": 3,
   "max_level": 2,
   "buy_once_per_week": true,

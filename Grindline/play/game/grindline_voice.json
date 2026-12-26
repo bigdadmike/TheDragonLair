@@ -7,7 +7,7 @@
   "sign_on": [
    "Good evening, Crosstown. It's Sunday, so it's me. Let's see what the week did to you.",
    "This is Roz Tuttle on the Ticker. Put the kettle on; the numbers are in.",
-   "Evening, everyone. Another forty hours gone. Here's where they went."
+   "Evening, everyone. Another week of hours gone. Here's where they went."
   ],
   "sign_off": [
    "That's the Ticker. Get some sleep. Monday doesn't care, but I do.",
@@ -100,7 +100,7 @@
    "Off-site retreat this week. Trust falls were mandatory. Trust was optional.",
    "The company went to a lake to talk about synergy. The lake was not consulted."
   ],
-  "Wrong Train!": [
+  "Wrong Train": [
    "Someone got on the wrong train and saw a whole new part of Crosstown. Against their will.",
    "Wrong train. A scenic tour of the outer depots, free of charge, plus a missed shift."
   ]
@@ -199,7 +199,7 @@
   "openings": [
    "Every life in Crosstown is a column of numbers. Yours had some interesting ones.",
    "They say you can't count a life. The Herald has tried anyway.",
-   "A whole season of forty-hour weeks, and one person deciding what they were for.",
+   "A whole season of busy weeks, and one person deciding what they were for.",
    "You arrived with a bag, a badge and a plan. Two of those lasted.",
    "Crosstown didn't notice you at first. Crosstown doesn't notice anyone at first.",
    "This is the story of a season, told mostly through receipts."
@@ -224,7 +224,7 @@
  "welcome": {
   "roz": [
    "This is Roz Tuttle on the Crosstown Ticker, and you've just stepped off the train. Welcome. Hold the rail.",
-   "New in town? Good. Crosstown runs on forty-hour weeks, seven-card hands and three people who want your desk."
+   "New in town? Good. Crosstown runs on short weeks, seven-card hands and three people who want your desk."
   ],
   "path_pitch": {
    "corporate": "Corporate Climber: lanyards, lunches and a ladder with a line on every rung.",
@@ -434,7 +434,7 @@
   "BECO": "BeanCo sells coffee, and coffee always sells.",
   "MDLP": "MediLoop: health care, healthy dividends.",
   "CLBX": "CloudBox: up, down and somewhere in between, all before lunch.",
-  "CRSC": "CrossCoin: nobody knows what it is. Everyone has an opinion."
+  "CRSC": "CrossCoin: nobody's sure what's behind it. Everyone has an opinion about it."
  },
  "housing": {
   "Southside Walk-Up": "Cheap rent, thin walls and a radiator that knocks at three a.m.",
@@ -488,8 +488,8 @@
     "rivals": "THE REST OF THE TABLE"
    },
    "buttons": {
-    "play_again_new_seed": "Play Again (New Seed)",
-    "replay_same_seed": "Replay Same Seed",
+    "play_again_new_seed": "Play a New Season",
+    "replay_same_seed": "Same Season Again",
     "quit": "Close Paper"
    }
   }

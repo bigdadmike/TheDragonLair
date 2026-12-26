@@ -707,7 +707,7 @@
     },
     {
      "id": "pr_parent_move",
-     "name": "Mom Needs Help Moving",
+     "name": "Boxes for Mom",
      "act": 1,
      "hours": 4,
      "due_in": 2,
@@ -870,7 +870,7 @@
    "id": "dl_cosign",
    "name": "Marcus Needs a Co-Signer",
    "act": 2,
-   "text": "His startup needs a loan. The bank needs your name under his.",
+   "text": "His startup needs a loan. The bank needs your name under his. The loan comes due when Act 3 starts. If the startup fails (1 chance in 3), you pay $1,500. If it does well (1 in 2), he pays you $800.",
    "options": [
     {
      "label": "Sign",
@@ -1028,7 +1028,7 @@
    "id": "dl_dream_or_rent",
    "name": "The Dream or the Rent",
    "act": 2,
-   "text": "The money you saved for your Ambition is exactly this month's rent increase.",
+   "text": "The money you saved for your dream is exactly this month's rent increase.",
    "options": [
     {
      "label": "Pay the rent",

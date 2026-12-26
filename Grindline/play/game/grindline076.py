@@ -25,6 +25,8 @@ import random
 import re
 import sys
 
+import grindline_rulings0717 as RL  # 0.7.17 rules fixes; RL.on() is None under older rules
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES_FILE = "grindline_076_rules.json"      # Clock, GEM-185
 TEXT_FILE = "grindline_076_text.json"        # Quill, GEM-186
@@ -122,6 +124,9 @@ def race(p, data, prices, deeds_by_id, week, market_swing=6, rules=None, chase=N
     need_tier = int(pm.get("min_tier", 0) or 0)
     if tracks < need_tracks or bh > int(pm.get("max_burnout_hangry", 0) or 0) or int(getattr(p, "tier", 1)) < need_tier:
         pmp = min(pmp, 99.0)               # 0.7.7 (Tally GEM-188): never 100% while a hard gate is open
+        _rl80 = RL.on()
+        if tracks < need_tracks and _rl80 is not None and _rl80.is_on("polymath_marks"):
+            pmp = min(pmp, float(_rl80.m["polymath_marks"]["at_most"][min(tracks, 3)]))      # 0.8.0 (Gandor): "95%" with no track done was a promise nobody could keep
         badge = (f"TRACKS {tracks}/{need_tracks}" if tracks < need_tracks else
                  ("CLEAR BURNOUT" if bh > int(pm.get("max_burnout_hangry", 0) or 0) else f"TIER {need_tier}"))
     out["polymath"] = {"pct": pmp, "badge": badge, "closed": False}
@@ -132,7 +137,8 @@ def race(p, data, prices, deeds_by_id, week, market_swing=6, rules=None, chase=N
         nw = float(p.net_worth(prices, deeds_by_id))
     except Exception:
         nw = float(m.get("net_worth", 0) or 0)
-    held = sum(1 for q in (getattr(p, "portfolio", {}) or {}).values() if q > 0)
+    _tks = ((data.get("market") or {}).get("tickers") or {})
+    held = sum(1 for t, q in (getattr(p, "portfolio", {}) or {}).items() if q > 0)
     msp = 0.70 * min(100.0, max(0.0, nw) / nw_req * 100) + 0.30 * min(100.0, held / 4.0 * 100)
     boom = market_swing >= 10
     gate = ((rules.get("paths") or {}).get("market_singularity") or {}).get("boom_gate") or {}
@@ -254,7 +260,7 @@ class Grudges:
 
     def allowed_on(self, rival, target):
         tb = self.r.get("targeting_bias") or {}
-        if _human(target) and tb.get("never_target_human_on_story", True) and self.g.diff in ("story", "easy"):
+        if (_human(target) or getattr(target, "person", False)) and tb.get("never_target_human_on_story", True) and self.g.diff in ("story", "easy"):
             return False
         return True
 
@@ -402,8 +408,9 @@ class Roles:
         live = _human(p) and not g.auto
         rt = self.t
         role = getattr(p, "path", {}).get("name", getattr(p, "path_id", "")) if isinstance(getattr(p, "path", None), dict) else getattr(p, "path_id", "")
-        pick = None
-        if live:
+        held = [c for c in p.deck + p.discard + p.hand if c.get("role")]
+        out, pick = None, None
+        while live:                              # 0.7.18 (Dexter): from the retire window you can come back here
             opts = [{"key": str(i), "label": c["name"], "cost": f"{c.get('cost_h', 0)}h",
                      "effect": re.sub(r"^\d+h\.\s*", "", str(c.get("effect_line", ""))), "detail": c.get("flavor", ""),
                      "button_label": f"{c['name']} [{c['band']}] · {c.get('effect_line', '')}",
@@ -415,7 +422,7 @@ class Roles:
             g.say(f" ROLE DRAFT  New {role} cards are open (Experience {self.exp(p)}/100). Keep one, or stay lean.")
             for o in opts:
                 g.say(f"   {o['key']}. {o['button_label']}")
-            a = g.menu({"id": "role_draft", "title": "Role Draft",
+            a = g.menu({"id": "role_draft", "title": "Role Draft" if getattr(_gp(), "R17", None) is None else "A new card for your job",
                         "subtitle": _fmt(rt.get("unlock_toast_multi", "New {role} cards unlocked ({count})."),
                                          role=role, count=len(offer)) + " Keep one, or stay lean for +$40 and +2 Joy.",
                         "input_mode": "buttons", "options": opts}, " Keep which? ")
@@ -425,17 +432,22 @@ class Roles:
                 pick = None
             else:
                 pick = offer[0]
-        else:
+            if pick is None or len(held) < self.max_cards:
+                break
+            out = self._choose_retire(p, held, True, pick)
+            if out is not None:
+                break
+        if not live:
             pick = offer[0]                      # bots take their highest unlocked band
         if pick is None:
             p.cash += 40
+            RL.over(p, joy=2)
             p.bonus_joy = min(25, p.bonus_joy + 2)
             if live:
                 g.say("   You stay lean: +$40, +2 Joy.")
             return
-        held = [c for c in p.deck + p.discard + p.hand if c.get("role")]
         if len(held) >= self.max_cards:
-            out = self._choose_retire(p, held, live)
+            out = out or self._choose_retire(p, held, live, pick)
             for pile in (p.discard, p.deck, p.hand):
                 if out in pile:
                     pile.remove(out)
@@ -454,16 +466,22 @@ class Roles:
             except Exception:
                 pass
 
-    def _choose_retire(self, p, held, live):
+    def _choose_retire(self, p, held, live, new=None):
+        """The card that goes, or None when the player goes back to choose again. new: the card room is made for."""
         held = sorted(held, key=lambda c: (c.get("band", "B1"), c.get("slot", "R01")))
         if not live:
             return held[0]
         opts = [{"key": str(i), "label": c["name"], "cost": c.get("band", ""), "effect": c.get("text", ""),
-                 "button_label": f"Retire {c['name']} [{c.get('band', '')}]", "disabled": False, "disabled_reason": None}
+                 "button_label": f"Retire {c['name']} [{c.get('band', '')}]", "disabled": False, "disabled_reason": None, "card_id": str(c.get("id") or "")}
                 for i, c in enumerate(held, 1)]
-        a = self.g.menu({"id": "role_retire", "title": "Six Role Cards Already",
-                         "subtitle": "A role deck holds six cards. Retire one to make room.", "input_mode": "buttons",
+        if new:
+            opts.append({"key": "b", "label": "Go back", "cost": "", "effect": "", "button_label": "Go back and choose again",
+                         "disabled": False, "disabled_reason": None, "category": "leave"})
+        a = self.g.menu({"id": "role_retire", "new_card": {"id": new["id"], "name": new["name"], "effect": new.get("effect_line", "")} if new else None, "title": "Make Room for a Card",
+                         "subtitle": (f"{new['name']} is joining your deck. Pick one to let go. " if new else "Pick one to let go. ") + "Your deck has no room for one more card from your job.", "input_mode": "buttons",
                          "options": opts}, " Retire which? ")
+        if new and a == "b":
+            return None
         return held[int(a) - 1] if a.isdigit() and 1 <= int(a) <= len(held) else held[0]
 
     # ---- plays
@@ -490,18 +508,26 @@ class Roles:
         if card.get("role_cash_cost") and not card.get("cash"):
             pass
         if isinstance(e.get("roll_d6"), dict):
-            r = rng.randint(1, 6)
+            r = RL.roll(p, rng, 6, card.get("name", "Roll"), "Roll your d6. " + str(card.get("text", "")))
             for band, out in e["roll_d6"].items():
                 lo, _, hi = band.partition("-")
                 if int(lo) <= r <= int(hi or lo):
                     p.cash += int(out.get("cash", 0))
+                    RL.over(p, clout=int(out.get("clout", 0)))
                     p.standing = max(0, min(30, p.standing + int(out.get("clout", 0))))
                     say(f"   d6 = {r}: +${int(out.get('cash', 0))}" + (f", +{out['clout']} Clout" if out.get("clout") else "") + ".")
+                    _g16 = _gp()                  # r2: the roll was only in the console
+                    if _g16 is not None and hasattr(_g16, "tell"):
+                        _g16.tell(p, f"{card.get('name', 'Role card')}: you rolled {r}",
+                                  [f"+${int(out.get('cash', 0))}" + (f" and +{out['clout']} Clout" if out.get("clout") else "") + "."], menu_id="notice_r2")
                     break
         if e.get("roll_d6_cash_mult"):
-            r = rng.randint(1, 6)
+            r = RL.roll(p, rng, 6, card.get("name", "Tips"), f"Roll your d6. Tips are ${int(e['roll_d6_cash_mult'])} for each point.")
             p.cash += r * int(e["roll_d6_cash_mult"])
             say(f"   Tips: d6 = {r}, +${r * int(e['roll_d6_cash_mult'])}.")
+            _g16 = _gp()
+            if _g16 is not None and hasattr(_g16, "tell"):
+                _g16.tell(p, f"{card.get('name', 'Role card')}: you rolled {r}", [f"Tips: +${r * int(e['roll_d6_cash_mult'])}."], menu_id="notice_r2")
         if e.get("ctse_dividend_pct"):
             try:
                 pv = float(p.portfolio_value(ctx.get("prices") or {}))
@@ -522,6 +548,9 @@ class Roles:
                         i += 1
         if e.get("rival_leader_clout"):
             others = [q for q in (self.g.players or []) if q is not p and not getattr(q, "burnout_lost", False)]
+            _gp18 = sys.modules.get("grindline_play")
+            if not _human(p) and hasattr(_gp18, "finishing") and _gp18.finishing():
+                others = [q for q in others if not _human(q)]
             if others:
                 lead = max(others, key=lambda q: q.standing)
                 lead.standing = max(0, lead.standing + int(e["rival_leader_clout"]))
@@ -538,7 +567,8 @@ class Roles:
         if e.get("ctse_buy_discount_pct"):
             prices = ctx.get("prices") or {}
             if prices:
-                tk = min(prices, key=lambda k: prices[k])
+                _tks = ((ctx.get("data") or {}).get("market") or {}).get("tickers") or {}
+                tk = min((k for k in prices if _tks.get(k, {}).get("kind") != "fund"), key=lambda k: prices[k])
                 price = prices[tk] * (1 - float(e["ctse_buy_discount_pct"]) / 100.0)
                 if p.cash >= price:
                     p.cash -= price
@@ -598,6 +628,7 @@ class Game076:
         self.balance = _load(BALANCE_FILE, self.here)
         self.balance078 = _load(BALANCE_078, self.here) or {}
         self.dmod = dict(((self.balance.get("difficulty_modifiers") or {}).get(self.diff)) or {})
+        self.dmod.update((self.balance078.get("difficulty_modifiers") or {}).get(self.diff) or {})   # 0.7.13 Clock
         self.endless = None       # set by install() in Endless mode
 
     # ---- plumbing
@@ -779,20 +810,31 @@ class Game076:
             self.clinic_log.append((week, _short(p), "sabbatical", when))
             self.ticker(f"{_short(p)} took a Mandatory Sabbatical: one quiet week, no fee, and every Burnout card shredded.")
             return "sabbatical"
-        if not self.iron_grind:
+        _fin18 = _human(p) and hasattr(self.gp, "finishing") and self.gp.finishing()      # 0.7.18: Burnout can't end these weeks
+        if not self.iron_grind or _fin18:
             # 0.7.11, Gandor fix 2 (Clock GEM-217 approved): a two-week Clinic Stay instead of losing the seat.
             # Skip two weeks, pay 15% of cash, lose 5 Clout, every Burnout card cleared. The people in your life visit.
             cs = (self.rules.get("clinic_stay") or {}) if isinstance(getattr(self, "rules", None), dict) else {}
             weeks = int(cs.get("weeks", 2))
+            import grindline_skills080 as SK
+            sk = SK.of(p)
+            if sk is not None:
+                weeks = sk.clinic_weeks(p, weeks, self.family)          # Fast Recovery
+            p.clinic_weeks = weeks
             self.clinic_stay[id(p)] = int(week) + weeks - 1
             fee = int(round(max(0.0, float(p.cash)) * float(cs.get("cash_pct", 0.15))))
+            if sk is not None:
+                fee = sk.clinic_bill(p, fee)
             p.cash -= fee
-            p.standing = max(0, int(getattr(p, "standing", 0)) - int(cs.get("clout", 5)))
+            if sk is None or not sk.clout_safe(p, cs.get("clout", 5)):
+                p.standing = max(0, int(getattr(p, "standing", 0)) - int(cs.get("clout", 5)))
             for pile in (p.hand, p.discard, p.deck):
                 pile[:] = [c for c in pile if c.get("id") not in ("burnout", "hangry")]
             p.clinic_fee = fee
             self.clinic_log.append((week, _short(p), "clinic", when))
             self.ticker(self.clinic_caption(p))
+            if _fin18:
+                self.gp.R17.get("finish").worn_out(p)
             return "clinic"
         p.burnout_lost = True
         self.clinic_log.append((week, _short(p), "lost", when))
@@ -802,7 +844,7 @@ class Game076:
         return int(self.clinic_stay.get(id(p), -1)) >= int(week)
 
     def clinic_caption(self, p):
-        return (f"{_short(p)} checked into the Crosstown Clinic for a two-week stay: {int(getattr(p, 'clinic_fee', 0)):,} "
+        return (f"{_short(p)} checked into the Crosstown Clinic for a {'two' if getattr(p, 'clinic_weeks', 2) == 2 else 'one'}-week stay: {int(getattr(p, 'clinic_fee', 0)):,} "
                 f"dollars and 5 Clout, every Burnout card cleared. Family and friends came by with soup.")
 
     # ---- Family Table
@@ -943,6 +985,15 @@ def apply_balance_077(gp, g, data):
                 h["buyout"] = int(loft)
     b8 = getattr(g, "balance078", None) or {}           # 0.7.12: Clock's GEM-207 numbers win over 0.7.7's
     if b8:
+        md = (b8.get("modes") or {}).get(mode_id) or {}     # Clock v2: this file's mode numbers win over grindline_modes.json
+        if md.get("bankdiv"):
+            gp.TUNE["bankdiv"] = md["bankdiv"]
+        if md.get("singularity_nw") and "market_singularity" in wc:
+            wc["market_singularity"]["net_worth"] = md["singularity_nw"]
+        if md.get("corner_office_max_week") and "corner_office" in wc:
+            wc["corner_office"]["max_week"] = md["corner_office_max_week"]
+        g.dmod.update(((b8.get("difficulty_modifiers") or {}).get(g.diff)) or {})
+        wc.setdefault("four_meter", {})
         for wid, vals in (b8.get("win_conditions") or {}).items():
             if wid in wc:
                 v = dict(vals)

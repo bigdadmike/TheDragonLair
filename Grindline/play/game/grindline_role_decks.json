@@ -152,7 +152,7 @@
     "cash": 130,
     "next_shift_h_delta": -1
    },
-   "effect_line": "5h. Gain +$130; your next Shift this week costs -1h.",
+   "effect_line": "5h. +$130, +1 hour this week.",
    "flavor": "Hand the binder to an eager intern and call it a stretch opportunity."
   },
   {
@@ -202,7 +202,7 @@
     "joy": 2,
     "immune_clout_decay_week": true
    },
-   "effect_line": "3h. Gain +5 Clout, +2 Joy; skip No-Network Clout slip this week.",
+   "effect_line": "3h. +5 Clout, +2 Joy. Your Clout does not slip this week.",
    "flavor": "Two QuickCup lattes buy six months of quiet goodwill on the fourteenth floor."
   },
   {
@@ -470,7 +470,7 @@
     "next_study_h_delta": -2,
     "min_h": 1
    },
-   "effect_line": "0h. Your next Study card this week costs -2h (min 1h).",
+   "effect_line": "0h. +2 hours this week.",
    "flavor": "Good notes from last month save half a Tuesday night."
   },
   {
@@ -519,7 +519,7 @@
     "once_per_week": true,
     "add_burnout": 1
    },
-   "effect_line": "1h. Gain +4 Regular Hours this week (once/week) and add 1 Burnout.",
+   "effect_line": "1h. +4 hours this week, 1 Burnout. Once a week.",
    "flavor": "Automated three hours of tedium at the cost of one twitching left eyelid."
   },
   {
@@ -713,7 +713,7 @@
     "cred": 5,
     "next_card_h_delta": -2
    },
-   "effect_line": "6h. Gain +$490, +5 Credentials; your next card costs -2h.",
+   "effect_line": "6h. +$490, +5 Credentials, +2 hours this week.",
    "flavor": "Cut latency in half and bought yourself half a weekday back."
   },
   {
@@ -787,8 +787,8 @@
     "cash": 95,
     "ignore_ot_burnout_h": 1
    },
-   "effect_line": "4h. Gain +$95; ignore 1h of Overtime Burnout this week.",
-   "flavor": "Good posture and sharp blades save your back past hour forty."
+   "effect_line": "4h. +$95. Overtime adds no Burnout this week.",
+   "flavor": "Good posture and sharp blades save your back past quitting time."
   },
   {
    "id": "trd_r03",
@@ -858,7 +858,7 @@
    "effect": {
     "strip_bargain_flaw_or_cash": 90
    },
-   "effect_line": "2h. Strip 1 Bargain flaw OR gain +$90.",
+   "effect_line": "2h. Your bargain gear stops acting up for good. No bargain gear: +$90.",
    "flavor": "Half of Pawn & Refurb's stock only needed a ten-cent washer and patience."
   },
   {
@@ -906,7 +906,7 @@
     "cash": 250,
     "free_ot_burnout_h": 4
    },
-   "effect_line": "6h. Gain +$250; your first 4h of Overtime this week add 0 Burnout.",
+   "effect_line": "6h. +$250. Overtime adds no Burnout this week.",
    "flavor": "When the whole crew moves in step, extra hours feel like regular daylight."
   },
   {
@@ -979,7 +979,7 @@
     "cash": 360,
     "upkeep_discount_week": 40
    },
-   "effect_line": "6h. Gain +$360 and $40 off this week's upkeep and bills.",
+   "effect_line": "6h. +$400.",
    "flavor": "Fix the landlord's radiator on Tuesday and watch the bill shrink on Sunday."
   },
   {
@@ -1604,7 +1604,7 @@
     "cash_per_clout": 2,
     "cash_per_clout_cap": 120
    },
-   "effect_line": "5h. Gain +$190 plus $2 per current Clout (cap +$120).",
+   "effect_line": "5h. +$190, plus $2 for each point of Standing (up to $60).",
    "flavor": "Every regular viewer puts another dollar in the tip jar on launch night."
   },
   {
@@ -1909,7 +1909,7 @@
     "ctse_buy_count": 1,
     "clout": 2
    },
-   "effect_line": "3h. Buy 1 CTSE stock at 10% off this week and gain +2 Clout.",
+   "effect_line": "3h. Buy 1 share of the cheapest company at 10% off. +2 Clout.",
    "flavor": "Set your bid before the opening bell and let impatience pay your spread."
   },
   {
@@ -1933,8 +1933,8 @@
     "cash": 160,
     "zero_debt_interest_week": true
    },
-   "effect_line": "5h. Gain +$160 and pay $0 interest on debt this week.",
-   "flavor": "Move the balance before Friday's cut-off and keep the vig in your pocket."
+   "effect_line": "5h. +$160. If you owe money, up to $100 more.",
+   "flavor": "Move the balance before Friday's cut-off and keep the difference."
   },
   {
    "id": "fin_r07",
@@ -2053,7 +2053,7 @@
     "shield_ctse_drops_week": true,
     "cash": 150
    },
-   "effect_line": "3h. Gain +$150; shield CTSE from bad Herald/Ripple drops this week.",
+   "effect_line": "3h. +$150. If your shares fall this week, you get it back, up to $600.",
    "flavor": "Read the Monday Herald calmly while the rest of the floor scrambles."
   },
   {
@@ -2153,7 +2153,7 @@
     "joy": 3,
     "clear_hangry": 1
    },
-   "effect_line": "4h. Gain +$80, +3 Joy, and clear 1 Hangry.",
+   "effect_line": "4h. Gain +$80 and +3 Joy. If you are Hangry, clear 1.",
    "flavor": "Nobody works a clean dinner service on an empty stomach."
   },
   {
@@ -2275,7 +2275,7 @@
     "clout": 3,
     "next_food_or_shop_discount": 25
    },
-   "effect_line": "5h. Gain +$140, +3 Clout; your next food or shop visit is $25 off.",
+   "effect_line": "5h. +$165, +3 Clout.",
    "flavor": "First crate off the Harborline pier always costs less if you know the driver."
   },
   {
@@ -2760,8 +2760,8 @@
     "joy": 5,
     "next_deed_or_gear_discount": 75
    },
-   "effect_line": "5h. Gain +$280, +5 Joy; your next Deed or Gear purchase is $75 off.",
-   "flavor": "Pay cash at the counter and watch the asking price drop by seventy-five."
+   "effect_line": "5h. +$355, +5 Joy.",
+   "flavor": "Pay cash at the counter and ask, politely, what else they can do."
   },
   {
    "id": "ent_r12",

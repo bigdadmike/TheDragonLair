@@ -1,16 +1,9 @@
-"""GRINDLINE 0.7.11: the Crosstown Weekly Draw (Michael, Dec 20; design v2 Part D; Clock GEM-224 numbers).
-
-Every Monday before the Herald, the Draw Die is rolled (d6). On a 6, or in Fair Week, or when the Herald runs
-"Jackpot Fever", it's a Special Draw that pays double. One ticket is pulled from the drum: every ticket the seats
-bought last week plus the town's tickets. A seat's ticket wins the pot; a town ticket means a stranger won and the
-pot resets. The Herald prints the result under IN BRIEF and Roz reads it.
-
-Tickets: $15 each (Clock), 0 hours, up to 3 a week, bought from the Lottery desk window (w), on landing at the Corner
-Bodega, or at any Corner Shop add-on (its owner gets $2 a ticket). The seat last in net worth gets one free ticket a week.
-"""
+"""GRINDLINE 0.7.13.2: the Crosstown Weekly Draw (Clock P1_GEM-296: 18 town tickets, +$25 rollover on town win)."""
 import json
 import os
 import random
+
+import grindline_rulings0717 as RL  # 0.7.17 rules fixes; RL.on() is None under older rules
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -29,7 +22,6 @@ def load(here=None):
 
 
 def load_text(here=None):
-    """0.7.12: Quill's Weekly Draw words (GEM-225), or {} without the file."""
     try:
         with open(os.path.join(here or HERE, "grindline_visits_lottery_text.json"), encoding="utf-8") as fh:
             return (json.load(fh) or {}).get("lottery") or {}
@@ -43,29 +35,32 @@ class Lottery:
         self.rng = random.Random(int(seed if seed is not None else 1) * 911 + 7)
         self.say, self.ask, self.auto = say, ask, bool(auto)
         self.week = 0
-        self.tickets = {}            # id(seat) -> tickets in the drum for next Monday
-        self.bought_week = {}        # id(seat) -> (week, n) bought this week
+        self.infl = 1.0              # Endless cost inflation, set by monday(); tickets use it unless told otherwise
+        self.tickets = {}
+        self.bought_week = {}
         self.pot = int((self.doc.get("pot") or {}).get("base", 100))
-        self.last = None             # last draw: dict for the Herald / UI
+        self.last = None
         self.history = []
-        self.names = {}              # id(seat) -> name
-        self.free_given = {}         # id(seat) -> week a free ticket was given
+        self.names = {}
+        self.free_given = {}
         self.text = load_text()
 
-    # ------------------------------------------------------------------ tickets
-    def price(self, infl=1.0):
-        return int(round(float(self.doc.get("ticket_price", 15)) * float(infl)))
+    def price(self, infl=None):
+        return int(round(float(self.doc.get("ticket_price", 15)) * float(self.infl if infl is None else infl)))
 
     def max_per_week(self):
         return int(self.doc.get("max_tickets_per_seat_per_week", 3))
+
+    def town_tickets(self):
+        return int(self.doc.get("town_tickets", 18))
 
     def can_buy(self, seat):
         wk, n = self.bought_week.get(id(seat), (None, 0))
         return self.max_per_week() - (n if wk == self.week else 0)
 
-    def buy(self, seat, n=1, infl=1.0, shop_owner=None):
+    def buy(self, seat, n=1, infl=None, shop_owner=None):
         n = max(0, min(int(n), self.can_buy(seat)))
-        cost = self.price(infl) * n
+        cost = self.cost_of(seat, n, infl)
         if n <= 0 or seat.cash < cost:
             return 0
         seat.cash -= cost
@@ -78,41 +73,62 @@ class Lottery:
             shop_owner.cash += int(cut) * n
         return n
 
-    def ticket_menu(self, seat, where="the City Desk", infl=1.0):
+    def cost_of(self, seat, n, infl=None):
+        """0.8.0: Lucky Ticket makes the week's first ticket cheaper."""
+        pr = self.price(infl)
+        try:
+            import grindline_skills080 as SK
+            s = SK.of(seat)
+        except ImportError:
+            s = None
+        wk, had = self.bought_week.get(id(seat), (None, 0))
+        first = s.ticket_price(seat, self, pr, had if wk == self.week else 0) if s is not None else pr
+        return first + pr * (n - 1) if n > 0 else 0
+
+    def ticket_menu(self, seat, where="the City Desk", infl=None):
         left = self.can_buy(seat)
         pr = self.price(infl)
         opts = []
         for k in (1, 2, 3):
-            ok = k <= left and seat.cash >= pr * k
-            why = None if ok else ("Three a week at most" if k > left else "Not enough cash")
-            opts.append({"key": str(k), "label": f"{k} ticket{'s' if k > 1 else ''} ({money(pr * k)})",
-                         "button_label": f"{k} ticket{'s' if k > 1 else ''} · {money(pr * k)}",
+            ck = self.cost_of(seat, k, infl)
+            ok = k <= left and seat.cash >= ck
+            why = None if ok else ("Three a week at most" if k > left else f"Need {money(ck - seat.cash)} more")
+            opts.append({"key": str(k), "label": f"{k} ticket{'s' if k > 1 else ''} ({money(ck)})",
+                         "button_label": f"{k} ticket{'s' if k > 1 else ''} · {money(ck)}",
                          "disabled": not ok, "disabled_reason": why})
         opts.append({"key": "", "label": "Not this week", "button_label": "Not this week", "disabled": False,
                      "disabled_reason": None, "category": "leave"})
         mine = self.tickets.get(id(seat), 0)
+        lucky = f", and your first one {money(self.cost_of(seat, 1, infl))}" if self.cost_of(seat, 1, infl) != pr else ""
+        import grindline_ux0713 as _ux                    # 0.7.17: your chance and the rollover, in plain words
+        town, seat_total = self.town_tickets(), sum(self.tickets.values())
+        for o in opts:                                     # what each choice would do to your chance
+            if o["key"] and not o["disabled"]:
+                k = int(o["key"])
+                o["effect"] = f"Your chance: {_ux.chance_words(mine + k, town + seat_total + k)}"
+                o["button_label"] = f"{o['button_label']} · {o['effect']}"
+        lines = _ux.weekly_draw_lines(mine, seat_total, town, int((self.doc.get("pot") or {}).get("town_win_rollover_add", 25)))
         return {"id": "lottery_tickets", "title": "The Crosstown Weekly Draw",
-                "subtitle": (f"Tickets for Monday's draw at {where}: {money(pr)} each, up to 3 a week. The pot is "
-                             f"{money(self.pot_now())} and grows {money(self._per_ticket())} a ticket. A 6 on the Draw Die "
-                             f"pays double. You hold {mine} ticket{'s' if mine != 1 else ''}."),
+                "subtitle": (f"Tickets for Monday's draw cost {money(pr)} each{lucky}, up to 3 a week. The prize is {money(self.pot_now())} "
+                             f"now and grows {money(self._per_ticket())} with every ticket. A 6 on the Draw Die pays double. "
+                             + " ".join(lines)),
                 "input_mode": "buttons", "options": opts}
 
-    def offer(self, seat, set_menu, where="the City Desk", infl=1.0, shop_owner=None):
-        """Live seat: ask how many tickets. Returns tickets bought."""
+    def offer(self, seat, set_menu, where="the City Desk", infl=None, shop_owner=None):
         menu = self.ticket_menu(seat, where, infl)
         set_menu(menu)
         try:
-            self.say(f" {menu['title']}: {menu['subtitle']}")
+            self.say(f"  {menu['title']}: {menu['subtitle']}")
             for o in menu["options"]:
                 if o["key"]:
-                    self.say(f"   {o['key']}. {o['label']}" + (f"  [{o['disabled_reason']}]" if o["disabled"] else ""))
-            a = str(self.ask(" How many tickets? (1-3, Enter for none) ") or "").strip()
+                    self.say(f"  {o['key']}. {o['label']}" + (f" [{o['disabled_reason']}]" if o["disabled"] else ""))
+            a = str(self.ask("  How many tickets? (1-3, Enter for none) ") or "").strip()
         finally:
             set_menu(None)
         if a in ("1", "2", "3"):
             n = self.buy(seat, int(a), infl, shop_owner)
             if n:
-                self.say(f" {n} ticket{'s' if n > 1 else ''} for Monday's draw. Good luck.")
+                self.say(f"  {n} ticket{'s' if n > 1 else ''} for Monday's draw. Good luck.")
             return n
         return 0
 
@@ -120,10 +136,17 @@ class Lottery:
         return int((self.doc.get("pot") or {}).get("per_seat_ticket", 15))
 
     def pot_now(self):
-        n = sum(self.tickets.values())
-        return self.pot + self._per_ticket() * n
+        return self.pot + self._winter() + self._per_ticket() * sum(self.tickets.values())
 
-    # ------------------------------------------------------------------ bots and the free ticket
+    @staticmethod
+    def _winter():
+        """0.8.3: the drum starts heavier in winter, with Seasons & Festivals ticked."""
+        try:
+            import grindline_seasons083 as SE
+            return SE.on().pot() if SE.on() is not None else 0
+        except ImportError:
+            return 0
+
     def bots_buy(self, players, weekly_bills=150.0, infl=1.0):
         b = self.doc.get("bots") or {}
         for q in players:
@@ -148,21 +171,26 @@ class Lottery:
         self.names[id(last)] = getattr(last, "name", "?")
         return last
 
-    # ------------------------------------------------------------------ Monday
     def monday(self, week, players, forced_special=False, infl=1.0):
-        """Run the draw for this Monday. Returns the result dict (also kept in self.last)."""
         self.week = int(week)
+        self.infl = float(infl)
         pot_cfg = self.doc.get("pot") or {}
-        die = self.rng.randint(1, int(self.doc.get("draw_die", 6)))
+        me = next((q for q in players if getattr(q, "human", False) and self.tickets.get(id(q), 0) > 0), None)
+        n6 = int(self.doc.get("draw_die", 6))
+        if RL.on() is not None and me is not None and n6 == 6:       # 0.7.17: a ticket holder rolls the Draw Die
+            die = RL.roll(me, self.rng, n6, "The Draw Die", "You hold a ticket, so you roll for everyone. A 6 pays double.")
+        else:
+            die = self.rng.randint(1, n6)
         special = die in (self.doc.get("special_on") or [6]) or bool(forced_special)
         drum = []
         by = {id(q): q for q in players}
         for sid, n in self.tickets.items():
             drum += [sid] * int(n)
         seat_tickets = len(drum)
-        town = int(self.doc.get("town_tickets", 10))
+        town = self.town_tickets()
         drum += [None] * town
-        pot = self.pot + self._per_ticket() * seat_tickets
+        pot = self.pot + self._winter() + self._per_ticket() * seat_tickets
+        cap_normal = float(pot_cfg.get("cap_normal", 600)) * float(infl)
         cap = float(pot_cfg.get("cap_special" if special else "cap_normal", 1200 if special else 600)) * float(infl)
         pay = int(round(min(pot * (float(self.doc.get("special_mult", 2)) if special else 1.0), cap)))
         pulled = self.rng.choice(drum) if drum else None
@@ -170,19 +198,22 @@ class Lottery:
         winner = by.get(pulled) if pulled is not None else None
         if winner is not None:
             winner.cash += pay
-            self.pot = int(pot_cfg.get("base", 100))
-        else:
-            # a stranger won: the pot goes and starts again (Clock: town_win_resets_pot)
-            if pot_cfg.get("town_win_resets_pot", True):
+            if pot_cfg.get("seat_win_resets_pot", True):
                 self.pot = int(pot_cfg.get("base", 100))
+        else:
+            if pot_cfg.get("town_win_resets_pot", False):
+                self.pot = int(pot_cfg.get("base", 100))
+            else:
+                roll_add = int(pot_cfg.get("town_win_rollover_add", 25))
+                self.pot = int(round(min(self.pot + roll_add, cap_normal)))
         tw = None
         if winner is None:
             names = [t.get("name") for t in ((self.text.get("herald_box") or {}).get("town_winners") or [])
-                     if t.get("name") and "Okafor" not in t["name"]]     # Mrs. Okafor is also your mentor in the story
+                     if t.get("name") and "Okafor" not in t["name"]]
             tw = self.rng.choice(names) if names else None
         res = {"week": self.week, "die": die, "special": special, "ticket": ticket_no, "pot": pay if winner else
                int(round(min(pot * (2 if special else 1), cap))), "winner": getattr(winner, "name", None),
-               "seat_tickets": seat_tickets, "town_tickets": town, "town_winner": tw}
+               "seat_tickets": seat_tickets, "town_tickets": town, "town_winner": tw, "next_pot": self.pot}
         self.last = res
         self.history.append(res)
         self.tickets = {}
@@ -196,17 +227,14 @@ class Lottery:
         who = r["winner"] or r.get("town_winner") or "someone across town"
         if who == "You":
             who = "you"
-        return (f"Crosstown {kind}: ticket #{r['ticket']} wins {money(r['pot'])} for {who}. "
-                f"Draw Die {r['die']}.")
+        return f"Crosstown {kind}: ticket #{r['ticket']} wins {money(r['pot'])} for {who}. Draw Die {r['die']}."
 
     def roz_line(self, res=None):
-        """Quill's Roz line for Monday's draw, or None without the text file."""
         r = res or self.last
         lines = (self.text.get("roz_monday_lines") or {})
         if not r or not lines:
             return None
-        key = ("special_draw_seat_wins" if r["winner"] else "special_draw_town_wins") if r["special"] else \
-              ("seat_wins" if r["winner"] else "town_wins")
+        key = ("special_draw_seat_wins" if r["winner"] else "special_draw_town_wins") if r["special"] else ("seat_wins" if r["winner"] else "town_wins")
         pool = lines.get(key) or []
         if not pool:
             return None

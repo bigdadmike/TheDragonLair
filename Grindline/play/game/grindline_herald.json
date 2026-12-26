@@ -475,7 +475,7 @@
     },
     "interview_dc_delta": 2
    },
-   "tooltip": "Corporate shifts pay -$50; interview DCs +2.",
+   "tooltip": "Corporate shifts pay -$50; interviews are 2 harder to pass.",
    "counter_ids": [
     "cnt_side_gig_rolodex",
     "cnt_union_card"
@@ -496,7 +496,7 @@
     "max_overtime_hours": 0,
     "joy": 3
    },
-   "tooltip": "No overtime: hours capped at 40; everyone +3 Joy.",
+   "tooltip": "Nobody can work overtime this week. Everyone +3 Joy.",
    "counter_ids": [
     "cnt_side_gig_rolodex",
     "cnt_backup_power_bank"
@@ -1019,7 +1019,7 @@
     "news_mkt_rent_assessment",
     "news_gos_reply_all_saga"
    ],
-   "blunt_or_flip": "Cancels Layoffs Interview DC +2, waives $40 Rent Assessment surcharge, and cancels Reply-All -2 Clout.",
+   "blunt_or_flip": "Cancels the harder interviews in Layoffs, waives $40 Rent Assessment surcharge, and cancels Reply-All -2 Clout.",
    "joke": "Opens doors at Trades Hall and ends 4:59 p.m. meetings in one sentence.",
    "saved_paper_line": "Local {role} cites Trades Hall card, walks out of Reply-All mediation at 5:00 sharp."
   },

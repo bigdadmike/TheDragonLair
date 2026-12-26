@@ -1,0 +1,394 @@
+{
+ "market": {
+  "tide": {
+   "1": -0.14,
+   "2": -0.04,
+   "3": -0.03,
+   "4": 0.004,
+   "5": 0.004,
+   "6": 0.004,
+   "7": 0.004,
+   "8": 0.004,
+   "9": 0.004,
+   "10": 0.04,
+   "11": 0.045,
+   "12": 0.08
+  },
+  "red_week_kept": 0.5,
+  "floor": 0.1,
+  "ceiling": 4.0,
+  "why_red": [
+   "A red week. Everything fell, and nothing you own did anything wrong.",
+   "A red week. It happens about once a season. This was the once."
+  ],
+  "why_boom": [
+   "The boom week. Everything went up at once.",
+   "The boom week. Everybody is a genius until Monday."
+  ],
+  "companies": {
+   "TRAM": {
+    "name": "Crosstown Transit",
+    "base": 90,
+    "beta": 0.6,
+    "own": 0.025,
+    "drift": 0.001,
+    "dividend": 2,
+    "why_up": [
+     "The new tram line opened on time, and people clapped.",
+     "The buses ran early all week. Nobody knew what to do about it.",
+     "Crosstown Transit sold more monthly passes than ever.",
+     "Midtown parking doubled in price. The trams filled up.",
+     "The night tram is running again, with the heat on."
+    ],
+    "why_down": [
+     "Signal trouble at Midtown made everybody late.",
+     "A parade closed the main line for two days.",
+     "The new ticket gates let everybody through for free.",
+     "Gas got cheap, and people drove.",
+     "Track work, again, on the line that just had track work."
+    ],
+    "what": "The trams and the buses. Steady."
+   },
+   "BECO": {
+    "name": "BeanCo Coffee & Retail",
+    "base": 50,
+    "beta": 0.8,
+    "own": 0.04,
+    "drift": 0,
+    "dividend": 1,
+    "why_up": [
+     "BeanCo opened a cafe in Harborline and the line went around the block.",
+     "The maple one is back.",
+     "A cold week. Everybody wanted something hot to hold.",
+     "BeanCo started opening at five. The early shift noticed.",
+     "BeanCo's new lid does not leak. That is the whole story."
+    ],
+    "why_down": [
+     "BeanCo ran out of oat milk for three days.",
+     "The price of beans went up, and so did the sighing.",
+     "BeanCo changed the cups. People had feelings about the cups.",
+     "A warm week, and nobody wanted a hot drink.",
+     "Two cafes on one corner turned out to be one too many."
+    ],
+    "what": "Coffee on every corner. Steady."
+   },
+   "MDLP": {
+    "name": "MediLoop Health",
+    "base": 120,
+    "beta": 0.5,
+    "own": 0.035,
+    "drift": 0,
+    "dividend": 3,
+    "why_up": [
+     "MediLoop's new clinic scanner passed its tests.",
+     "Flu shots went well. So did the stickers.",
+     "MediLoop opened a late desk in Southside.",
+     "The waiting time went down to nine minutes.",
+     "The city renewed MediLoop's contract."
+    ],
+    "why_down": [
+     "MediLoop is waiting on a permit.",
+     "The new scanner beeps, and nobody knows why.",
+     "A healthy week. Good for everyone but MediLoop.",
+     "MediLoop sent everybody the same bill twice.",
+     "A clinic opening moved to next month."
+    ],
+    "what": "Clinics and scanners. People always need them."
+   },
+   "HBWS": {
+    "name": "Harborline Wind & Solar",
+    "base": 60,
+    "beta": 0.7,
+    "own": 0.045,
+    "drift": 0,
+    "dividend": 2,
+    "why_up": [
+     "It was a windy week in Harborline.",
+     "Four blocks of roofs went solar at once.",
+     "A new turbine started up, and the gulls got used to it.",
+     "Clear skies from Monday to Sunday.",
+     "The city signed up for clean streetlights."
+    ],
+    "why_down": [
+     "It was a very still week in Harborline.",
+     "Clouds all week, the thick kind.",
+     "One turbine stopped to be cleaned. Gulls.",
+     "A shipment of panels went to the wrong harbor.",
+     "The new cable is late."
+    ],
+    "what": "Clean power, made on the water. Pays well for its price."
+   },
+   "NBLF": {
+    "name": "Northgate Brick & Loft",
+    "base": 70,
+    "beta": 1.0,
+    "own": 0.05,
+    "drift": 0,
+    "dividend": 1,
+    "why_up": [
+     "Every loft on Northgate Row has sold.",
+     "The city approved the canal houses.",
+     "Brick got cheaper, and the cranes came out.",
+     "Two old warehouses are going to be homes.",
+     "The show apartment had a line outside."
+    ],
+    "why_down": [
+     "The city paused three building permits.",
+     "It rained on wet cement for a week.",
+     "The elevator in the new building only goes up.",
+     "Loans cost more, and buyers are waiting.",
+     "A crane is stuck, and so is the street under it."
+    ],
+    "what": "Builds the homes. Up and down with the city."
+   },
+   "CLBX": {
+    "name": "CloudBox SaaS",
+    "base": 80,
+    "beta": 1.5,
+    "own": 0.06,
+    "drift": 0,
+    "dividend": 0,
+    "why_up": [
+     "CloudBox signed the whole of Midtown.",
+     "CloudBox went a whole month without a hiccup.",
+     "The new version is faster, and nobody had to learn anything.",
+     "The library moved every book it has onto CloudBox.",
+     "CloudBox found your old photos. Everybody's old photos."
+    ],
+    "why_down": [
+     "CloudBox was down for an afternoon, and everyone noticed.",
+     "The new version moved all the buttons.",
+     "A big customer went back to paper.",
+     "CloudBox raised its prices in a very cheerful email.",
+     "Everyone forgot their password in the same week."
+    ],
+    "what": "Everybody's files. Quick to rise and quick to fall."
+   },
+   "SCRN": {
+    "name": "Crosstown Media & Feed",
+    "base": 45,
+    "beta": 1.5,
+    "own": 0.08,
+    "drift": -0.001,
+    "dividend": 0,
+    "why_up": [
+     "A clip of a dog on a tram was watched nine million times.",
+     "The baking show had a tie. Nobody has slept.",
+     "Everyone is doing the elbow dance.",
+     "The storm made everybody stay in and watch things.",
+     "The Feed brought back the old colors."
+    ],
+    "why_down": [
+     "People put their phones down for a weekend.",
+     "The finale was bad. Everyone agreed, which is rare.",
+     "The dog retired.",
+     "The Feed showed everybody the same video for two days.",
+     "A sunny week, and the parks were full."
+    ],
+    "what": "What everyone is watching. It changes its mind a lot."
+   },
+   "CRSC": {
+    "name": "CrossCoin Crypto",
+    "base": 40,
+    "beta": 1.8,
+    "own": 0.1,
+    "drift": -0.003,
+    "dividend": 0,
+    "why_up": [
+     "Somebody famous mentioned CrossCoin.",
+     "It went up because it was going up.",
+     "A man on a stoop explained CrossCoin, and four people bought some.",
+     "A bakery says it will take CrossCoin. One bakery.",
+     "No reason. Everyone is very sure of the reason."
+    ],
+    "why_down": [
+     "Somebody famous stopped mentioning CrossCoin.",
+     "It went down because it had gone up.",
+     "The bakery has stopped taking CrossCoin.",
+     "Somebody lost their password, and it was a big one.",
+     "No reason. Everyone saw it coming, they say."
+    ],
+    "what": "Nobody can say what it is worth. Never put rent money in it."
+   }
+  },
+  "news_fades": 0.6,
+  "news_that_lasts": 0.15,
+  "news_strength": 0.4,
+  "funds": {
+   "CTSB": {
+    "name": "Crosstown Safe Bond",
+    "base": 100,
+    "steady": 0.0035,
+    "mix": {},
+    "bond": 1.0,
+    "dividend": 0,
+    "what": "Goes up a little every week. Never falls."
+   },
+   "BCMX": {
+    "name": "Balanced City Mix",
+    "base": 100,
+    "steady": 0.0035,
+    "bond": 0.5,
+    "mix": {
+     "TRAM": 0.125,
+     "BECO": 0.125,
+     "MDLP": 0.125,
+     "HBWS": 0.125
+    },
+    "dividend": 0,
+    "what": "Half safe, half steady companies."
+   },
+   "XTWN": {
+    "name": "Crosstown Index ETF",
+    "base": 100,
+    "steady": 0,
+    "bond": 0,
+    "mix": {
+     "TRAM": 0.125,
+     "BECO": 0.125,
+     "MDLP": 0.125,
+     "HBWS": 0.125,
+     "NBLF": 0.125,
+     "CLBX": 0.125,
+     "SCRN": 0.125,
+     "CRSC": 0.125
+    },
+    "dividend": 1,
+    "what": "A small piece of all eight companies at once."
+   },
+   "CTGR": {
+    "name": "Growth & Media",
+    "base": 100,
+    "steady": 0,
+    "bond": 0,
+    "mix": {
+     "CLBX": 0.3,
+     "SCRN": 0.25,
+     "CRSC": 0.15,
+     "MDLP": 0.3
+    },
+    "dividend": 0,
+    "what": "The quick ones. Bigger ups, bigger downs."
+   }
+  },
+  "rivals_buy_below": 0.92,
+  "rivals_buy_below_bold": 0.97,
+  "rivals_sell_above": 1.2,
+  "why_quiet": [
+   "A quiet week.",
+   "Nothing much. That is allowed.",
+   "Up a little, down a little, home for supper."
+  ]
+ },
+ "k401": {
+  "you_pct": 3,
+  "boss_pct": 3,
+  "levels": {
+   "careful": {
+    "name": "Careful",
+    "mix": {
+     "CTSB": 1.0
+    },
+    "what": "Up a little every week. It never falls. It never surprises you either."
+   },
+   "balanced": {
+    "name": "Balanced",
+    "mix": {
+     "BCMX": 1.0
+    },
+    "what": "Mostly up, some weeks down. Most people leave it here."
+   },
+   "bold": {
+    "name": "Bold",
+    "mix": {
+     "CTGR": 0.6,
+     "XTWN": 0.4
+    },
+    "what": "Big weeks both ways. Look on Sundays, not on Mondays."
+   }
+  },
+  "start_level": "balanced",
+  "early_fee": 0.1,
+  "early_free": [
+   "clinic",
+   "family_table",
+   "act_4"
+  ],
+  "words": {
+   "first_payday": "Three dollars in every hundred goes into your 401k before you see it. Your boss puts in the same. You can look at it any time. It is yours.",
+   "sunday_up": "You put in ${you}. Your boss added ${boss}. Your 401k is ${value}, up ${move} this week.",
+   "sunday_down": "You put in ${you}. Your boss added ${boss}. Your 401k is ${value}, down ${move} this week. It has time.",
+   "sunday_flat": "You put in ${you}. Your boss added ${boss}. Your 401k is ${value}, the same as last week.",
+   "sunday_no_shift": "No shift, so nothing went in. Your 401k is ${value}.",
+   "cash_out_ask": "Take it all out now? You get ${get}. The fee is ${fee}, and the rest stops growing.",
+   "cash_out_ask_free": "Take it all out? You get all ${get}. There is no fee this time.",
+   "cash_out_done": "${get} in your pocket. Your 401k starts again from nothing on your next shift."
+  }
+ },
+ "auto_invest": {
+  "buys": "XTWN",
+  "weekly_choices": [25, 50, 100, 250, 500, 1000], "idle_cash_over": 5000,
+  "idle_cash_line": "You have ${cash} sitting still. The Exchange can put a little of it to work every week, and you needn't watch.",
+  "weekly_choices_before_0718": [25, 50, 100],
+  "start_choice": 50,
+  "hours": 0,
+  "sells": false,
+  "skips_if_cash_after_bills_under": 0
+ },
+ "win_marks_first_0717": {
+  "_note": "What r2 changed. Only for a season that was saved in the first 0.7.17.",
+  "classic_24": {"market_singularity": {"net_worth": 19500}},
+  "standard_36": {"polymath": {"min_bankroll": 75}},
+  "extended_48": {"polymath": {"min_bankroll": 75}}
+ },
+ "win_marks": {
+  "notice_slack": 3,
+  "classic_24": {
+   "market_singularity": {
+    "net_worth": 26000
+   },
+   "early_retirement": {
+    "bankroll": 95,
+    "joy": 90
+   },
+   "polymath": {
+    "credentials": 95,
+    "min_tracks": 2,
+    "min_bankroll": 85,
+    "joy": 85
+   }
+  },
+  "standard_36": {
+   "standard_target": 97,
+   "market_singularity": {
+    "net_worth": 43000
+   },
+   "early_retirement": {
+    "bankroll": 93,
+    "joy": 88
+   },
+   "corner_office": {
+    "bankroll": 90
+   },
+   "polymath": {
+    "credentials": 97,
+    "min_bankroll": 82,
+    "joy": 80
+   }
+  },
+  "extended_48": {
+   "market_singularity": {
+    "net_worth": 58000
+   },
+   "early_retirement": {
+    "bankroll": 93,
+    "joy": 88
+   },
+   "polymath": {
+    "credentials": 97,
+    "min_bankroll": 80,
+    "joy": 80
+   }
+  }
+ }
+}

@@ -1,0 +1,123 @@
+{
+  "format": "grindline_exp_rail_text/1",
+  "date": "2026-12-20",
+  "author": "Quill (Gemini - Writer)",
+  "card": "P2_GEM-283 + P1_GEM-297 (Locked 1:1 to Clock exp_rail_CLOCK_v1.json)",
+  "status_note": "Locked 1:1 to Clock exp_rail_CLOCK_v1.json (P2_GEM-282), Gamerz GRL_expansion-05_crosstown-express_GAMERZ_v1.md, and P2_GEM-281 Multi-Expansion HUD + 5 cross-expansion synergies. Pure ASCII, 0 exclamation marks, all ui_chrome_v4 ceilings verified, own-IP clean.",
+  "expansion_picker": {
+    "title": "Crosstown Express",
+    "tagline": "Board the Crosstown Express: upgrade your Commuter Pass, take one-stop Suburban Detours, and outsmart the ring.",
+    "adds": "Adds Express [T] at #15 Crosstown Station (0h on Station / 1h remote), 3 non-stacking Rail Passes (0 extra weekly hours), and 4 Suburban Stops."
+  },
+  "depot_ui": {
+    "modal_crest_title": "Crosstown Express Depot",
+    "desk_button": "Express [T]",
+    "folder_tabs": {
+      "tab_passes": "Rail Passes",
+      "tab_suburbs": "Suburb Stops"
+    },
+    "pill_buttons": {
+      "buy_pass": "Buy Pass",
+      "upgrade_pass": "Upgrade Pass",
+      "ride_suburb": "Ride Suburb (2h)",
+      "use_nudge": "Use +1 Nudge"
+    },
+    "subtitle": "Non-stacking Rail Passes (50% trade-in, 0 extra weekly hours) unlock movement precision and 1 Suburban Detour per week.",
+    "station_free_toast": "Stepped right onto #15 Crosstown Station: Express [T] entry is 0h free this week.",
+    "nudge_prompt": "Use your Express Pass weekly +1 movement nudge to step forward 1 square?",
+    "nudge_used_toast": "Express Pass +1 nudge used: you step cleanly onto {square_name}.",
+    "trade_in_confirm": "Trade in your {old_pass} for {credit} (50% credit) toward {new_pass} (net cost {net_cost})?",
+    "disabled_reasons": {
+      "action_used": "1 Express action/wk used",
+      "need_pass": "Buy any Rail Pass first",
+      "already_owned": "Pass already owned",
+      "regular_only": "Needs 2h Regular (no OT)",
+      "short_cash": "Need {need} (have {have})",
+      "nudge_used": "Weekly +1 nudge used"
+    }
+  },
+  "passes": {
+    "pass_local": {
+      "title": "Local Commuter Pass",
+      "desc": "$90 ($68 Family Table): Free $0 Crosstown Station shortcuts and 1 Suburban Detour/wk ($15 ticket; $0 Family Table). Adds 0 weekly hours.",
+      "flavor": "Punched cardboard commuter stub that skips every Station turnstile in Crosstown.",
+      "bought_toast": "Picked up a Local Commuter Pass: free Station shortcuts and Suburban Detours unlocked."
+    },
+    "pass_express": {
+      "title": "Crosstown Express Pass",
+      "desc": "$180 ($135 Family Table): Free Station shortcuts, $0 Suburban tickets, and 1 optional +1 movement nudge/wk. 50% trade-in; adds 0 weekly hours.",
+      "flavor": "Mint-and-brass express badge for commuters who land on the exact block they meant to.",
+      "bought_toast": "Upgraded to Crosstown Express Pass: $0 Suburban tickets and +1 optional weekly move nudge active."
+    },
+    "pass_sleeper": {
+      "title": "Suburban Sleeper Pass",
+      "desc": "$260 ($195 Family Table): All Express perks plus Calm Commute (-1 Burnout Monday if Burnout >= 2) and Bandit/Tax immunity on Station squares.",
+      "flavor": "Velvet window seat, quiet brass rail, and nobody bothering your briefcase at the Station.",
+      "bought_toast": "Upgraded to Suburban Sleeper Pass: Calm Commute and Station ambush immunity active.",
+      "calm_commute_toast": "Calm Commute (Sleeper Pass): quiet morning ride melts -1 Burnout before the Monday bell.",
+      "ambush_blocked_toast": "Your Suburban Sleeper Pass keeps you behind the express platform gate. {traveller} walks right past."
+    }
+  },
+  "suburban_stops": {
+    "sub_maple_creek": {
+      "title": "Maple Creek Green",
+      "desc": "2h Regular ($0): Unwind on the leafy park path for +2 Joy and +1 Heart Closeness with your closest cast member (1/Act cap).",
+      "result_toast": "Quiet benches under the maples at Maple Creek Green: +2 Joy and +1 Closeness with {heart_person}.",
+      "result_toast_cap": "Quiet benches under the maples at Maple Creek Green: +2 Joy (Act closeness bonus already earned).",
+      "roz_ticker": "Roz Tuttle: {player} took the Express out to Maple Creek Green for a breath of fresh air and a warm catch-up."
+    },
+    "sub_cedar_ridge": {
+      "title": "Cedar Ridge Outlet",
+      "desc": "2h Regular + $40: Permanently strip the 1-in-6 Bargain flaw from 1 owned gear item, OR gain +1 Haggle bonus this week.",
+      "result_repair_toast": "Cedar Ridge Outlet bench tuned up your {item_name}: its 1-in-6 Bargain flaw is permanently gone.",
+      "result_haggle_toast": "Picked up sharp wholesale comps at Cedar Ridge Outlet: +1 Haggle bonus all week.",
+      "roz_ticker": "Roz Tuttle: {player} rode out to Cedar Ridge Outlet and came back with gear running like full retail."
+    },
+    "sub_bayview_docks": {
+      "title": "Bayview Boatyard",
+      "desc": "2h Regular ($0): Pitch in on a breezy weekend dock shift for +$55 cash and +1 Standing.",
+      "result_toast": "Salt breeze and honest timber at Bayview Boatyard: +$55 cash and +1 Standing.",
+      "roz_ticker": "Roz Tuttle: {player} picked up a crisp weekend dock shift out at Bayview Boatyard."
+    },
+    "sub_oak_hollow": {
+      "title": "Oak Hollow Study Hall",
+      "desc": "2h Regular ($0): Claim a sunlit wooden desk in the suburban library for +2 Credentials, -1 Burnout, and +1 Experience.",
+      "result_toast": "Quiet reading room at Oak Hollow Study Hall: +2 Credentials, -1 Burnout, and +1 Experience.",
+      "roz_ticker": "Roz Tuttle: {player} escaped Crosstown traffic for a quiet study afternoon at Oak Hollow Study Hall."
+    }
+  },
+  "family_table": {
+    "title": "Scenic Sunday Loop",
+    "discount_note": "Family Table Express: 25% off all Commuter Passes and $0 Suburban tickets.",
+    "excursion_button": "Maple Creek (0h)",
+    "excursion_toast": "Scenic Sunday Loop: {player} invited the whole table to Maple Creek Green (+2 Joy for all 4 seats).",
+    "excursion_roz_ticker": "Roz Tuttle: Scenic Sunday Loop on the Express - {player} treated every seat in Crosstown to +2 Joy at Maple Creek Green."
+  },
+  "multi_expansion_hud_copy": {
+    "drawer_button": "Expansions [V]",
+    "drawer_crest": "Active Expansions",
+    "pulse_pill_max_chars": 34,
+    "pulse_pill_templates": {
+      "season": "{season}",
+      "law": "Law: {short_law}",
+      "coop_pip": "Co-Op {stock}/3",
+      "rail_pass": "Rail: {short_pass}",
+      "holiday": "Holiday Event"
+    },
+    "drawer_status_tags": {
+      "vote_open": "Vote Open",
+      "festival_live": "Festival Live",
+      "coop_near_bonus": "2/3 Stock",
+      "pass_active": "Pass Active",
+      "alley_open": "Alley Open"
+    }
+  },
+  "cross_expansion_synergy_toasts": {
+    "council_plus_coop": "Co-Op Partner Synergy: your Partner standing earns +1 Civic Pull at City Hall (1/Act).",
+    "council_plus_seasons": "Council Chair Synergy: Festival booth cash fee waived ($0; hours unchanged).",
+    "nightmarket_plus_coop": "Harborline Partner Synergy: +$5 neighborhood refund at Lantern Alley (1/wk).",
+    "seasons_plus_rail_summer": "Summer Express Synergy: busy harbor season adds +$10 bonus pay at Bayview Boatyard.",
+    "seasons_plus_rail_winter": "Winter Express Synergy: warm reading lamps clear -1 extra Burnout at Oak Hollow Study Hall.",
+    "living0714_plus_rail": "Year of the Commute Synergy: remote Express [T] entry is 0h free all year."
+  }
+}
