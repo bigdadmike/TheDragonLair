@@ -1,4 +1,5 @@
-"""Click through the real window with random replies for many games. Counts Tk errors. xvfb-run python -m tools.uisoak [games] [clicks]"""
+"""Click through the real window with random replies for many games. Counts Tk errors. xvfb-run python -m tools.uisoak [games] [clicks] [picture.png] [seed]"""
+import os
 import random
 import sys
 import traceback
@@ -10,10 +11,10 @@ errors = []
 root = tk.Tk()
 root.geometry('1280x800')
 root.report_callback_exception = lambda *a: errors.append(''.join(traceback.format_exception(*a)))
-ui.SAVE = '/tmp/sf_uisoak.json'
-ui.PREFS = '/tmp/sf_uisoak_prefs.json'
+ui.SAVE = '/tmp/sf_uisoak_%d.json' % os.getpid()
+ui.PREFS = '/tmp/sf_uisoak_prefs_%d.json' % os.getpid()
 app = ui.App(root)
-R = random.Random(9)
+R = random.Random(int(sys.argv[4]) if len(sys.argv) > 4 else 9)
 clicks = 0
 for g in range(int(sys.argv[1]) if len(sys.argv) > 1 else 6):
     app.new()

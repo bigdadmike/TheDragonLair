@@ -1,0 +1,156 @@
+{
+ "_about": "CLEARANCE Repeatable Job 1 (GEM-603, Quill): Damp Pipe Tally. Pure 0.4.2 JSON shape, Zone Damp DC 12, repeatable between missions.",
+ "Id": "J1",
+ "Type": "repeatable_job",
+ "Repeatable": true,
+ "Title": "Damp Pipe Tally",
+ "Zone": "Damp",
+ "Summary": "Walk the lower conduit corridor on level 37, chalk every weeping joint, and file the tally before shift change.",
+ "Scenes": {
+  "s1": {
+   "Zone": "Damp",
+   "Title": "Conduit Row, Level 37",
+   "Text": [
+    "Overhead pipes drip into three tidy buckets along level 37. Maintenance has left a piece of white chalk and a damp tally board by the lift doors.",
+    "SUNNY: \"A brisk maintenance stroll, helpers. Chalk the drips, count the buckets, and keep your collars dry.\""
+   ],
+   "Choices": [
+    {
+     "Id": "chalk_and_count",
+     "Text": "Inspect every joint carefully and mark the leaking seams in chalk.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Investigation",
+        "Perception"
+       ],
+       "dc": 12
+      },
+      "go": "s2",
+      "flag_pass": "J1-well"
+     },
+     "Pass": "Every weeping joint is chalked and numbered cleanly. When you stand back to look, you notice that the drips keep time.",
+     "Fail": "You miss a slow drip above the fuse box. It does not miss you.",
+     "Again": {
+      "Pass": "You find your own old chalk marks. Every one of them has moved two inches to the left. You chalk the pipe, and this time you chalk the wall behind it as well.",
+      "Fail": "You count eleven drips, and then a twelfth, which stops when you look at it. The board has no box for that, so you leave a gap."
+     }
+    },
+    {
+     "Id": "tighten_valves",
+     "Text": "Haul a wrench up the ladder and cinch the loose collars yourself.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Athletics"
+       ],
+       "dc": 12
+      },
+      "go": "s2",
+      "flag_pass": "J1-well"
+     },
+     "Pass": "Two solid turns stop the dripping at your end. For the first time you can hear the next one along, and the one after it, and that they keep time.",
+     "Fail": "The collar turns the wrong quarter-inch and mists your badge with warm condensation. The tally board has no box for badges.",
+     "Again": {
+      "Pass": "The collar remembers you. It closes at a touch, and somewhere inside the wall something sighs and goes back to sleep.",
+      "Fail": "You cinch the loose collar, and the tight one next to it takes this personally."
+     }
+    }
+   ],
+   "Again": {
+    "Title": "Conduit Row, Level 37, Again",
+    "Text": [
+     "The three buckets have been joined by a fourth, which is full of chalk. Somebody has framed your last tally, and hung it under the drip.",
+     "SUNNY: \"Welcome back, helpers. The pipes have been asking for you by name. I explained that pipes cannot do that, and they have agreed not to.\""
+    ]
+   }
+  },
+  "s2": {
+   "Zone": "Damp",
+   "Title": "The Tally Desk, Level 37",
+   "Text": [
+    "At the far end of the row is the tally desk, and behind it a Technician called Mr Obadiah Crake, who has been counting the same pipes since the morning. The board from this morning says eleven drips. Yours says twelve.",
+    "The shift bell is two minutes off. One board may go up the tube to Maintenance, and it may have one number on it."
+   ],
+   "Choices": [
+    {
+     "Id": "count_together",
+     "Text": "Walk the row once more with Mr Crake, and count out loud together.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Perception",
+        "Investigation"
+       ],
+       "dc": 12
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "You get to twelve on the same breath. Mr Crake looks at the last one for some time. He says that it must be new, and that it is nice to have had company.",
+     "Fail": "You get to nine, and Mr Crake gets to fourteen. You put down eleven and a half, for which nobody can be blamed, and somebody is.",
+     "Again": {
+      "Pass": "You get to twelve together, and stop together, and neither of you says anything about the small wet sound that comes after.",
+      "Fail": "Mr Crake counts. You count. The pipes, to be fair to them, also count."
+     }
+    },
+    {
+     "Id": "two_times",
+     "Text": "Explain that this morning's board was right, this morning.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Persuasion",
+        "Forms"
+       ],
+       "dc": 12
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "Two boards, two times, two true numbers. You date them both, and Mr Crake signs with a flourish he has been saving.",
+     "Fail": "You date the boards the wrong way round. According to Maintenance the pipes are healing, and they would like to know what you did.",
+     "Again": {
+      "Pass": "All three boards are right, you say, each on its day. Mr Crake writes it down as a policy.",
+      "Fail": "You speak up for yesterday's board. It is pointed out to you that yesterday has been withdrawn."
+     }
+    },
+    {
+     "Id": "one_leak",
+     "Text": "Show him that the drips keep time: it is one leak, twelve times over.",
+     "If": "J1-well",
+     "Wait": "Needs a success in the scene before",
+     "Do": {
+      "check": {
+       "skills": [
+        "Arcana",
+        "Investigation"
+       ],
+       "dc": 12
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "Mr Crake puts his ear to the wall. You turn one valve, behind the fuse box, and the whole row goes quiet. He says he has not heard quiet since he got the job, and would you mind leaving the door open.",
+     "Fail": "You turn the one valve. The row goes quiet, and level 36 rings to ask what has become of its soup.",
+     "Again": {
+      "Pass": "You give the valve a quarter turn back, and the row begins to drip again, very softly, in time. Mr Crake breathes out. It had been too quiet, he says. It had been listening.",
+      "Fail": "You turn it back too far. Level 36 rings to say that the soup has found them.",
+      "Text": "Show him how to stop the drips, and how to start them again."
+     }
+    }
+   ],
+   "Again": {
+    "Text": [
+     "Mr Crake is at the tally desk. There are two chairs today. This morning's board says twelve, and so does yesterday's, and Mr Crake says that this is exactly what worries him.",
+     "The shift bell is two minutes off, and the tube to Maintenance is already breathing in."
+    ],
+    "Title": "The Tally Desk, Level 37, Again"
+   }
+  }
+ },
+ "_again": "0.4.11 stand-ins (Duet) for Quill and Shakespeare: the second half of the job, and what the job says the second time."
+}

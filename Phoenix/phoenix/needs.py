@@ -1,4 +1,4 @@
-"""RIFT-15 (NetRunner 12-14): act 1's story in the city engine. The three needs of the Spire: a KEY (Vault 43), a VOICE (the cell
+"""RIFT-15 (NetRunner 12-14): act 1's story in the city engine. The three needs of the Spire: a KEY (Deep 43), a VOICE (the cell
 that ran Riven Sky), a REASON to be let near it (the Riftguard). Each need is two story days: the day it is set up and the day it
 pays; a need's second day may not be its first. They open on day 5, in any order. After the third: the cutscene CS-A1.
 
@@ -15,12 +15,13 @@ State lives in c['needs'] (a dict made by start(c) on first use):
   over    None | 'CS-A1'        the act's end has played
 """
 import json, os
-from . import rules
+from . import grow, nights, paths, rounds, rules, tally
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OPENS = 5                       # R15 s0: the needs open on day 5
 DEADLINE = 16                   # R15 s0: all three by day 16; each day past it before the third: every clock ticks once more
-HOLDER = 'Syndicate'            # who holds the node over Vault 43 after the prelude. NOT RULED in R15: a stand-in (see the card)
+HOLDER = 'Syndicate'            # who holds the node over Deep 43 when no prelude says otherwise. R15 addendum 5, 1 (Gandor 12-14, and again 12-23 10:02): the Syndicate if its
+#                                 clock in the prelude filled, else the Resistance: city.from_prelude writes c['chair']
 NEEDS = ('KEY', 'VOICE', 'REASON')
 
 # R15 s3: KEY-2's six fight rows, measured in rules.Fight (level 6 sheets, crew first). (approach, band) -> ranks
@@ -73,7 +74,7 @@ def W():
 
 def start(c):
     if 'needs' not in c:
-        c['needs'] = {'stage': {k: 0 for k in NEEDS}, 'day': {}, 'flags': [], 'shards': [], 'over': None, 'holder': HOLDER, 'log': []}
+        c['needs'] = {'stage': {k: 0 for k in NEEDS}, 'day': {}, 'flags': [], 'shards': [], 'over': None, 'holder': c.get('chair') or HOLDER, 'log': []}
     return c['needs']
 
 
@@ -110,11 +111,7 @@ def _city():
 def bonuses(c, part, adv_lowest=False):
     """Each hero rolls the best of the part's five skills (one each). adv_lowest: R15 s1 FEWER, the lowest roller at disadvantage."""
     skills = list(W()['Parts'][part]['Check']['Skills'])
-    out = []
-    for h in c['crew']:
-        sk = max(skills, key=lambda s: rules.skill_bonus(h, s))
-        out.append((h['name'], sk, rules.skill_bonus(h, sk)))
-    return out
+    return rounds.picks(c['crew'], skills)
 
 
 def band_of(outcome):
@@ -122,25 +119,35 @@ def band_of(outcome):
 
 
 def odds(c, part, dc):
-    o = rules.round_odds([b for _, _, b in bonuses(c, part)], dc)
-    return {'Full': round(100 * (o['clean'] + o['works'])), 'Half': round(100 * o['cost']), 'Fewer': round(100 * o['turn'])}   # the window's keys
+    paths.ground(c, part == 'KEY-2')
+    o = rounds.odds(rounds.entries(c['crew'], list(W()['Parts'][part]['Check']['Skills'])), dc)   # the window's keys
+    paths.ground(c)
+    return o
 
 
 def _round(c, part, dc, out, dis_lowest=False, way=None):
     """Roll the round, print every die, return (band, Shakespeare's band line, the missed heroes)."""
-    dc = need_dc(c, dc)
-    checks = bonuses(c, part)
+    base, dc = dc, need_dc(c, dc)
+    paths.ground(c, part == 'KEY-2')                                   # 0.10.0
+    es = rounds.entries(c['crew'], list(W()['Parts'][part]['Check']['Skills']))
+    checks = [(e['name'], e['skill'], e['bonus']) for e in es]
     if dis_lowest:                                  # R15 s1 FEWER: the holder's people follow: the lowest roller at disadvantage
         lo = min(range(len(checks)), key=lambda i: checks[i][2])
         checks = [x + ((False,) if i != lo else ()) for i, x in enumerate(checks)]
+        es[lo]['dis'] = True
     res = []
-    c['dice'].round_of(len(checks) + (1 if dis_lowest else 0))
+    C = W()['Parts'][part]['Check']
+    whys = dict(C['Skills'], **(C.get('Why') or {}).get((way or '').rstrip('12'), {}))      # 0.9.4 (by hand): they paid the man in the chair, and Stealth was asked for to get past him unseen
+    c['dice'].round_of(sum(1 + abs(rules.net(0, dis_lowest and len(x) == 3, x[2])) for x in checks))
     for i, x in enumerate(checks):
         dis = dis_lowest and len(x) == 3
-        r = rules.check(c['dice'], x[2], dc, dis=dis, who=x[0], skill=x[1], why=W()['Parts'][part]['Check']['Skills'].get(x[1], ''))
+        rounds.ran(x[2], x[0], out)
+        r = rules.check(c['dice'], x[2], dc, dis=dis, who=x[0], skill=x[1], why=whys.get(x[1], ''))
         res.append(r)
-        out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d. %s%s' % (x[0], x[1], r['d20'], x[2], r['total'], dc, 'SUCCESS' if r['ok'] else 'FAILED',
+        out.append('[ROLL] %s, %s%s: d20 %d %+d = %d vs DC %d%s. %s%s' % (x[0], x[1], rules.for_what(whys.get(x[1])), r['d20'], x[2], r['total'], dc, '' if dis else rules.two(r), 'SUCCESS' if r['ok'] else 'FAILED',
                                                                    ' (disadvantage: the holder\'s people are behind you)' if dis else ''))
+    if rounds.after(c['dice'], es, res, dc, out):                     # 0.10.0
+        return _round(c, part, base, out, dis_lowest, way)
     s = sum(r['successes'] for r in res)
     o = rules.outcome_of(s, len(res))
     band = band_of(o)
@@ -152,9 +159,19 @@ def _round(c, part, dc, out, dis_lowest=False, way=None):
     return band, line, missed
 
 
+# 0.9.1: the plan's own marks ("KEY-1.", "A: ") stood on the player's page. The three things the Spire wants are named instead.
+CALLED = {'KEY': 'the key', 'VOICE': 'the voice', 'REASON': 'the reason'}
+HEAD = {'%s-%d' % (n, i): '%s, %s' % (CALLED[n].upper(), ('', 'FIRST PART', 'LAST PART')[i]) for n in CALLED for i in (1, 2)}
+
+
+def bare(text):
+    """A way without its letter: "A: Take a rubbing." is "Take a rubbing."""
+    return text[3:] if text[:1] in 'ABCD' and text[1:3] == ': ' else text
+
+
 def _scene(c, part, out):
     P = W()['Parts'][part]
-    out.append('%s. %s' % (part, P['Name'].upper()))
+    out.append('%s. %s' % (HEAD[part], P['Name'].upper()))
     out += P['Scene']
     out.append(P['Goal'])
 
@@ -165,17 +182,19 @@ def _hit_die(h, n=1):
 
 def _strain(c, h, n, why, out):
     for x in rules.add_strain(h, c['dice'], n, why=why):
-        out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s%s' % (h['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.', rules.coil_note(x)))
+        out.append(rules.mut_said(h['name'], x))
     _city().sync_things(c)
 
 
 def _fight(c, ranks, name, out):
     diff = _diff(c)
     foes = [rules.foe(r, name, diff) for r in ranks]
-    f = rules.Fight(c['crew'], foes, dice=c['dice'])
+    f = rules.Fight(c['crew'], foes, dice=c['dice'], difficulty=diff, bag=c.setdefault('bag', {}), day=c['day'])
+    nights.tell_all(c, f, name, out)
     r = f.run()
-    out.append('THE FIGHT: %s (rank %s). %s in %d rounds%s.' % (name, ', '.join(str(x) for x in ranks), 'WON' if r['result'] == 'won' else 'LOST',
-                                                              r['rounds'], (', %d of you went down' % r['downs']) if r['downs'] else ', nobody went down'))
+    out.append('THE FIGHT: %s (rank %s). %s in %d rounds%s.' % (nights.against(name, ranks), ', '.join(str(x) for x in ranks), 'WON' if r['result'] == 'won' else 'LOST',
+                                                              r['rounds'], nights.fell(f)))
+    out += nights.deeds(f)
     rules.after_fight(c['crew'])
     return r
 
@@ -199,7 +218,7 @@ def _label(c, part, way, extra=''):
         base_dc = 12
     dc = need_dc(c, base_dc)
     o = odds(c, part, dc)
-    return {'cmd': 'need %s %s' % (part, way), 'label': 'STORY (it takes the day): %s %s %s (check round, DC %d)%s' % (P['Name'] + '.', a['Text'], a['Risk'], dc, extra),
+    return {'cmd': 'need %s %s' % (part, way), 'label': 'STORY, %s (it takes the day): %s %s %s (check round, DC %d)%s' % (CALLED[part.split('-')[0]], P['Name'] + '.', bare(a['Text']), a['Risk'], dc, extra),
             'pct': o['Full'], 'odds': o, 'dc': dc, 'base_dc': base_dc}
 
 
@@ -211,8 +230,9 @@ def options(c):
     n = start(c)
     if n.get('descent'):                                                # RIFT-24: the stair waits for the crew's choice
         F = W()['Parts']['DESCENT']['FewerChoice']
-        return [{'cmd': 'need DESCENT dice', 'label': F.get('dice_button', 'Rest on the stair (two hit dice each)'), 'pct': None},
-                {'cmd': 'need DESCENT strain', 'label': F.get('strain_button', 'Keep going (1 Strain each)'), 'pct': None}]
+        have = lambda k: ', '.join('%s %d' % (h['name'].split()[0], h.get(k, 0)) for h in c['crew'])      # 0.9.6 (by hand): and what each of you has, as on the way under Tharsis
+        return [{'cmd': 'need DESCENT dice', 'label': '%s. You have: %s.' % (F.get('dice_button', 'Rest on the stair (two hit dice each)'), have('hd')), 'pct': None},
+                {'cmd': 'need DESCENT strain', 'label': '%s. Your Strain: %s.' % (F.get('strain_button', 'Keep going (1 Strain each)'), have('strain')), 'pct': None}]
     if n['over'] or c['day'] < OPENS or c.get('job') or c['part'] != 1:
         return []                                                   # a need is a whole day: it starts in the morning
     o = []
@@ -255,8 +275,8 @@ def options(c):
     return o
 
 
-KEY1_A = {'A1': ('A: Pay it in credits.', '%d credits, counted out on the arm of the chair. Nobody owes anybody anything.'),
-          'A2': ('A: Owe him the favour.', 'No money changes hands. They will name it later, and you will not like when.')}
+KEY1_A = {'A1': ('Pay it in credits.', '%d credits, counted out on the arm of the chair. Nobody owes anybody anything.'),
+          'A2': ('Owe him the favour.', 'No money changes hands. They will name it later, and you will not like when.')}
 
 
 def _key1_a(c):
@@ -269,7 +289,7 @@ def _key1_a(c):
         o = _label(c, 'KEY-1', 'A')
         a = next(x for x in W()['Parts']['KEY-1']['Approaches'] if x['Id'] == 'A')
         text, risk = KEY1_A[k]
-        o['label'] = o['label'].replace(a['Text'], text, 1).replace(a['Risk'], risk % p if '%d' in risk else risk, 1)
+        o['label'] = o['label'].replace(bare(a['Text']), text, 1).replace(a['Risk'], risk % p if '%d' in risk else risk, 1)
         o['cmd'] = 'need KEY-1 %s' % k
         out.append(o)
     return out
@@ -312,7 +332,7 @@ def act(c, cmd):
             way = 'A1' if c['credits'] >= _price(c)[0] else 'A2'
             cmd = 'need KEY-1 %s' % way
         a = next(x for x in W()['Parts'][part]['Approaches'] if x['Id'] == way[:1] or x['Id'] == way)
-        out.append('> %s' % (KEY1_A[way][0] if way in KEY1_A else a['Text']))
+        out.append('> %s' % (KEY1_A[way][0] if way in KEY1_A else bare(a['Text'])))
         opt = next(o for o in options(c) if o['cmd'] == cmd)
         base_dc = opt.get('base_dc', opt['dc'])
         globals()['_' + part.replace('-', '_')](c, way, base_dc, out)
@@ -344,16 +364,18 @@ def _KEY_1(c, way, dc, out):
     band, said, missed = _round(c, 'KEY-1', dc, out, way=way)
     if way == 'A1' and band == 'HALF':                # RIFT-26 (Shakespeare 15:18): the pay path's HALF line names no favour
         said = 'The credits change hands, and you go down lighter than you meant to. It will do. It will have to.'
+    if way == 'A2' and band == 'FULL' and len(missed) == 1 and _price(c)[1]:      # 0.10.3 (by hand): one of us "agreed to something", and then he waved it away
+        said = line('KEY-1', 'known_one_missed', missed=missed[0])
     out.append(said)
     if way in ('A1', 'A2'):                           # RIFT-26 (Gandor 12:10): either/or, the player's pick
         p, known = _price(c)
-        if known:
-            out.append(line('KEY-1', 'known_discount'))
         if way == 'A1':
+            if known:
+                out.append(line('KEY-1', 'known_discount'))
             c['credits'] -= p
             out.append('Paid: %d credits.' % p)
         elif known:
-            out.append('He waves the favour away: you are known here.')
+            out.append(line('KEY-1', 'own_side') if _city().band(c['standing'].get(n['holder'], 0)) in ('Trusted', 'Sworn') else line('KEY-1', 'known_favour'))      # 0.10.2: Shakespeare's line for it was never used
         else:
             flag(c, 'FAVOUR-OWED')
             out.append(line('KEY-1', 'favour_owed'))
@@ -362,8 +384,10 @@ def _KEY_1(c, way, dc, out):
             flag(c, 'FAVOUR-OWED')
             for m in missed:
                 flag(c, 'FAVOUR-OWED=%s' % m)
-            for m in missed:
-                out.append(line('KEY-1', 'favour_also', missed=m))          # Shakespeare 19:18: favour_also, one line for each who missed
+            if len(missed) == 1:
+                out.append(line('KEY-1', 'favour_also', missed=missed[0]))  # Shakespeare 19:18
+            else:                                                       # 0.9.6 (by hand): the same two sentences came once for each of them
+                out.append(line('KEY-1', 'favour_all', missed=', '.join(missed[:-1]) + ' and ' + missed[-1]))
     out += descent(c, third=(way == 'B'), dis=(band == 'FEWER'))
 
 
@@ -372,6 +396,7 @@ def descent(c, third=False, dis=False, start_at=0):
     RIFT-24: on a FEWER the crew CHOOSES (Shakespeare's two buttons): the descent stops there and waits (c['needs']['descent'])."""
     out = [] if start_at else ['THE DESCENT.']
     WD = W()['Parts']['DESCENT']
+    paths.ground(c, True)
     for i, (name, skills) in enumerate(DESCENT[:3 if third else 2]):
         if i < start_at:
             continue
@@ -380,22 +405,23 @@ def descent(c, third=False, dis=False, start_at=0):
             out.append(rd['Before'])
         out.append(rd['Look'])
         skills = tuple(rd['Skills'])
-        checks = []
-        for h in c['crew']:
-            sk = max(skills, key=lambda s: rules.skill_bonus(h, s))
-            checks.append((h['name'], sk, rules.skill_bonus(h, sk)))
-        lo = min(range(len(checks)), key=lambda k: checks[k][2]) if (dis and i == 0) else None
-        res = []
         step_dc = need_dc(c, SHAFT_DC if i == 0 else DESCENT_DC)
-        c['dice'].round_of(len(checks) + (lo is not None))
-        for k, x in enumerate(checks):
-            r = rules.check(c['dice'], x[2], step_dc, dis=(k == lo), who=x[0], skill=x[1], why=rd['Skills'].get(x[1], ''))
-            res.append(r)
-        s = sum(r['successes'] for r in res)
-        band = band_of(rules.outcome_of(s, len(res)))
+        while True:                                                    # 0.10.0: more than once only where a Vaultshadow has them all forget it
+            es = rounds.entries(c['crew'], skills)
+            lo = min(range(len(es)), key=lambda k: es[k]['bonus']) if (dis and i == 0) else None
+            if lo is not None:
+                es[lo]['dis'] = True
+            res = []
+            c['dice'].round_of(sum(1 + abs(rules.net(0, e['dis'], e['bonus'])) for e in es))
+            for e in es:
+                rounds.ran(e['bonus'], e['name'], out)
+                r = rules.check(c['dice'], e['bonus'], step_dc, dis=e['dis'], who=e['name'], skill=e['skill'], why=rd['Skills'].get(e['skill'], ''))
+                res.append(r)
+                out.append('[ROLL] %s, %s%s: d20 %d %+d = %d vs DC %d%s. %s' % (r['who'], r['skill'], rules.for_what(rd['Skills'].get(r['skill'])), r['d20'], r['bonus'], r['total'], r['dc'], rules.two(r), 'SUCCESS' if r['ok'] else 'FAILED'))
+            if not rounds.after(c['dice'], es, res, step_dc, out):
+                break
+        band = band_of(rules.outcome_of(sum(r['successes'] for r in res), len(res)))
         missed = [r['who'] for r in res if not r['ok']]
-        for r in res:
-            out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d. %s' % (r['who'], r['skill'], r['d20'], r['bonus'], r['total'], r['dc'], 'SUCCESS' if r['ok'] else 'FAILED'))
         out.append(rd['Bands'][band.lower()].replace('{missed}', missed[0] if missed else 'One of you'))
         if band == 'HALF':
             for h in c['crew']:
@@ -462,14 +488,15 @@ def _KEY_2(c, way, dc, out):
     out.append('THE WARDENS WAKE.')
     out.append(line('KEY-2', 'wake'))
     out.append(line('KEY-2', 'construct_note'))     # Gandor 19:02 (4): no builder's note on screen
-    r = _fight(c, ranks, 'a warden of Vault 43', out)
+    r = _fight(c, ranks, 'a warden of Deep 43', out)
     if r['result'] == 'won':
         out.append(line('KEY-2', 'won'))
     else:                                             # Gandor 19:06 (9): the level is said at waking
         out.append(line('KEY-2', 'lost'))
         out.append(line('KEY-2', 'lost_wake') or '')   # Shakespeare 19:20 (Gandor 9): the waking line, then LEVEL 7 in place of the camp line
-        if level_up(c, 7):
-            out.append('LEVEL 7.')
+        got = level_up(c, 7)
+        if got:
+            out += ['LEVEL 7.'] + got[1:]
     P = W()['Parts']['KEY-2']
     out.append(P['Turn'].split('any band.', 1)[-1].strip())          # the words' note says 'say it plainly'; the line is what follows
     out += _city().shard_found(c, P['Shard'])                            # Gandor 10:45: one list, c['shards'], and the player sees the Set and Title
@@ -477,7 +504,7 @@ def _KEY_2(c, way, dc, out):
         c['day'] += 1
         city = _city()
         for k in c['data']['Clocks']:
-            out += city.clock_move(c, k['Id'], +2, 'the crew lay two days in Vault 43')
+            out += city.clock_move(c, k['Id'], +2, 'the crew lay two days in Deep 43')
     else:
         out += level_up(c, 7)
     c['at'] = 'the-underveil'                         # the shaft's head
@@ -488,8 +515,9 @@ def level_up(c, to):
     if c['level'] >= to:
         return []
     c['level'] = to
-    c['crew'][:] = rules.resheet(c['crew'], to)       # Gandor 19:02 (1): resheet RETURNS the new crew; the city's list is replaced in place
-    return [line('KEY-2', 'level') or 'LEVEL %d.' % to]
+    old = list(c['crew'])
+    c['crew'][:] = rules.resheet(old, to)       # Gandor 19:02 (1): resheet RETURNS the new crew; the city's list is replaced in place
+    return [line('KEY-2', 'level') or 'LEVEL %d.' % to] + [rules.gains(grow.bare(a), grow.bare(b)) for a, b in zip(old, c['crew'])]
 
 
 def _VOICE_1(c, way, dc, out):

@@ -33,7 +33,7 @@ def payment_due(state, falls=None):
     """What the Trust takes at the next due day: the paper's payment, half in the grace, -25% For the story; never more
     than the balance. falls: count as if this many payments had fallen (0 = the first)."""
     ship = state['Ship']
-    pay = int(ship['Payment'])
+    pay = int(ship['Payment']) or int(core.data()['Paper']['Payment'])      # a ship with no payment of her own (paid for, then in arrears): the usual one
     n = int(state.get('PaperFalls', 0)) if falls is None else falls
     if state.get('Difficulty') != 'master' and n < GRACE:
         pay //= 2
@@ -129,7 +129,11 @@ def owed(state):
     paper = core.data()['Paper']
     cycles = 0 if state['Day'] < state['Cycle'] else 1 + (state['Day'] - state['Cycle']) // paper['Every']    # as many as month_end will take
     cycle = sum(cycle_cost(state)) * cycles
-    pay = payment_due(state) if state['Day'] > state['Due'] and state['Ship']['Balance'] > 0 else 0
+    pay = 0                                                       # M-20: every payment that will be taken, not only the first
+    due, falls, left = state['Due'], int(state.get('PaperFalls', 0)), int(state['Ship']['Balance'])
+    while state['Day'] > due and left > 0:
+        p = min(payment_due(state, falls), left)
+        pay, left, falls, due = pay + p, left - p, falls + 1, due + paper['Every']
     return cycle, pay
 
 
@@ -172,6 +176,18 @@ def arrears(state, out=None):
     if out is not None:
         out.append('You are %s short. The Trust puts it on the paper: %s owing now.' % (core.mk(short), core.mk(ship['Balance'])))
     return short
+
+
+def idle_paper(state):
+    """GEM-502: while nothing is owed no payment falls, so the due day moves on by itself. Without this a paid-off ship that
+    took new paper on day 600 was billed for every month since the old paper ended, and could be taken in a day."""
+    ship = state.get('Ship')
+    if not ship or 'Due' not in state or ship.get('Balance', 0) > 0:
+        return
+    every = core.data()['Paper']['Every']
+    state['Due'] = max(int(state['Due']), int(state['Day']) + every)          # NetRunner's rule: new paper always starts a full cycle out
+    if ship.get('Missed'):
+        ship['Missed'] = 0
 
 
 def month_end(state, landing=False, lifting=False):
@@ -301,11 +317,19 @@ def _spec_room(ship):
     return specialty.room_used({'Ship': ship})
 
 
+def cargo_touched(state):
+    """The hold was emptied by force: a courier's sealed cargo is not whole any more (its +15% for "the cargo whole" goes)."""
+    t = state.get('Job')
+    if isinstance(t, dict) and t.get('Kind') == 'courier':
+        t['CargoLost'] = True
+
+
 def towed(state, cap=None):
     """Beaten, not dead: dead in space, towed to a yard and billed (G3 5: five percent of hull price)."""
     ship, out = state['Ship'], state['Out']
     lost = sum(ship['Cargo'].values()) + len(ship.get('Spec', []))     # SF-16: the specialty lots go with the rest
     ship['Cargo'] = {}
+    cargo_touched(state)
     from . import freight
     freight.lose(state)                                                 # G10 3: towed, the freight is gone too
     ship['Spec'] = []
@@ -350,12 +374,22 @@ def recruits(state, system):
     return [r for r in out if r['Name'] not in [c['Name'] for c in state['Ship']['Crew']]]
 
 
+def drive_words(ship):
+    """GEM-501: what a hurt drive means, before it strands her."""
+    from . import systems
+    lvl = systems.level(ship, 'drive')
+    if lvl >= systems.DOWN:
+        return ['  THE DRIVE IS DOWN: she cannot go Long until a yard, a spare part or a tug sees to it.']
+    return []
+
+
 def sheet(state):
     ship = state['Ship']
     w, life, over = cycle_cost(state)
     lines = ['%s, a %s.' % (ship['Name'], ship['Class']),
              '  Hull %d/%d   Shield soaks %d a hit   Fuel for %d of %d spans   A %d-span drive' % (ship['Hp'], ship['MaxHp'], ship['Soak'], ship['Fuel'],
                                                                                       ship['MaxFuel'], ship['Span']),
+             ] + drive_words(ship) + [
              '  Hold %d lots (%d used)   Cabins %d   Ice berths %d   Turrets %d   Fighters %d of %d' % (
                  ship['Holds'], sum(ship['Cargo'].values()) + ship['Sealed'] + _spec_room(ship), ship['Cabins'], ship['Ice'], ship['Turrets'], ship['Fighters'], ship['Bays']),
              '  The paper: %s owing to the Greyline Trust, %s every 28 days. Next due day %d: %s.' % (core.mk(ship['Balance']), core.mk(ship['Payment']), state['Due'],

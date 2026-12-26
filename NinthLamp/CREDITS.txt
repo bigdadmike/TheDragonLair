@@ -1,0 +1,26 @@
+CREDITS AND LICENSES
+The Ninth Lamp
+
+(c) 2026 Michael Knight / Simulacrum Studios. All rights reserved.
+Free for personal, non-commercial use. The full terms are on the Legal tab of our site:
+https://bigdadmike.github.io/TheDragonLair/
+
+Made with AI tools, directed by a person.
+
+Music and sound effects are made by our own programs.
+
+OPEN GAME CONTENT
+This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+This game is unofficial and is not approved or endorsed by Wizards of the Coast.
+
+LETTERS
+Liberation Sans Bold: SIL Open Font License 1.1. (c) 2010 Google Corporation, (c) 2012 Red Hat, Inc.
+The license is in data/fonts/LiberationSans-LICENSE.txt.
+
+WHAT THE INSTALLER FETCHES
+These are not in this folder. If your PC does not have them, the installer gets them from their makers
+through PyPI, and each one brings its own license text.
+- pygame: GNU LGPL. https://www.pygame.org
+The game runs on Python (PSF License), https://www.python.org
+
+Thank you to everyone who makes these and gives them away.

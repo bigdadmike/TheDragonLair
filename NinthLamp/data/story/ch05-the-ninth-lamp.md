@@ -65,6 +65,7 @@ Outside Ferrand's door, the other company is waiting for you.
 (With FLAG company-loyal) Viggo and his three are across the street, watching you, not hiding it. Viggo raises a hand, friendly, and does not cross. Florian is writing.
 (With FLAG company-doubting) Viggo falls into step beside you in the dark. "That chair," he says, very low. "I want to know who sits in it. Bertil can get you into the counting house. Tonight."
 (With FLAG company-split) Florian alone, with his book under his arm. "Viggo took the purse. Mina would not. I do not know what I think. Read this." He gives you a page.
+(With FLAG viggo-thanks) You left a box shut once, at the Fourteenth, because Viggo hoped that you would. People remember an odd thing like that.
 
 Replies:
 

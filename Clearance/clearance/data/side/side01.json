@@ -1,0 +1,187 @@
+{
+ "_about": "CLEARANCE Side Story 1 (GEM-603, Quill): The Wrong Trolley. Start (s1) -> Turn (s2) -> Two Endings (s3_receiving / s3_clerk). Pure 0.4.2 JSON shape, real Smiles/Frowns/Stars/Spares, zero SECRETS-INTERNAL leaks.",
+ "Id": "S1",
+ "Type": "side_story",
+ "Title": "The Wrong Trolley",
+ "Summary": "A soup trolley arrives on the wrong Damp landing with an unnumbered parcel tucked beneath the bowls.",
+ "Scenes": {
+  "s1": {
+   "Zone": "Damp",
+   "Title": "Landing 34 (Start)",
+   "Text": [
+    "A brass-rimmed soup trolley rolls out of Lift 9-East on level 34 with nobody behind the handle. Twelve bowls of lukewarm Grade 6 soup wobble in unison, and a damp paper tag on the rail says RING CANTEEN, URGENT.",
+    "SUNNY: \"Good afternoon, helpers. A trolley has wandered below its grade. Please return it to a sensible floor before Wellness notices a puddle.\""
+   ],
+   "Choices": [
+    {
+     "Id": "steady_trolley",
+     "Text": "Steady the bowls and check the lower shelf before moving it.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Investigation",
+        "Perception"
+       ],
+       "dc": 12
+      },
+      "go": "s2",
+      "flag_pass": "spotted_parcel",
+      "flag_pass2": "S1-more"
+     },
+     "Pass": "You catch the wobbling bowls and spot a brown-paper parcel wedged behind the spare ladles. It has no level number and no department stamp.",
+     "Fail": "You steady the soup, though a ladle clangs against the radiator and brings a curious clerk to the corner. Beneath the bowls sits an unmarked brown-paper parcel."
+    },
+    {
+     "Id": "push_quietly",
+     "Text": "Wheel the trolley straight into the service corridor out of sight.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Stealth",
+        "Athletics",
+        "Acrobatics"
+       ],
+       "dc": 12
+      },
+      "go": "s2",
+      "flag_pass": "quiet_move",
+      "flag_pass2": "S1-more"
+     },
+     "Pass": "The wheels barely squeak. Halfway down the corridor, an unmarked brown-paper parcel slides off the lower shelf and thumps against your boot.",
+     "Fail": "One wheel screeches like a kettle. As you brake, an unmarked brown-paper parcel slides off the lower shelf in plain view."
+    }
+   ]
+  },
+  "s2": {
+   "Zone": "Ring",
+   "Title": "The Unmarked Parcel (Turn)",
+   "Text": [
+    "At the Ring service landing on level 24, two people are waiting for the trolley. To the left stands Ms Doris Finch from Receiving with an empty clipboard and a very tidy pen. To the right, leaning against a pipe, is a quiet Technician named Mr Arthur Plumb who points silently at the unmarked parcel and holds up two fingers.",
+    "Neither of them mentions the soup. The lift chime warns you have thirty seconds before the doors cycle."
+   ],
+   "Choices": [
+    {
+     "Id": "hand_to_receiving",
+     "Text": "Log the trolley and the unmarked parcel formally with Ms Finch at Receiving.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Persuasion",
+        "Insight"
+       ],
+       "dc": 13
+      },
+      "go": "s3_receiving",
+      "flag": "side01_receiving"
+     },
+     "Pass": "Ms Finch initials both copies without asking why the parcel smells of soup. She notes your exemplary initiative.",
+     "Fail": "Ms Finch asks three polite questions about chain of custody before accepting the parcel, costing you five minutes of standing straight."
+    },
+    {
+     "Id": "slip_to_plumb",
+     "Text": "Return the soup to the canteen and slip the unmarked parcel to Mr Plumb.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Sleight of Hand",
+        "Stealth"
+       ],
+       "dc": 13
+      },
+      "go": "s3_clerk",
+      "flag": "side01_plumb"
+     },
+     "Pass": "The parcel disappears inside Mr Plumb's tool bag before Ms Finch looks up from her clipboard.",
+     "Fail": "The twine catches on a soup ladle. Ms Finch sees the handover and makes a small neat mark in her margin."
+    },
+    {
+     "Id": "read_the_tag",
+     "Text": "Read the pencil note tucked under the parcel's string, and ask them both to come closer.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Insight",
+        "Persuasion"
+       ],
+       "dc": 13
+      },
+      "go": "s3_tag",
+      "flag": "side01_tag"
+     },
+     "Pass": "The note says FOR TWO. Ms Finch reads it. Then she reads Mr Plumb, who has gone the colour of the soup.",
+     "Fail": "You read the note aloud, FOR TWO, and it carries. Somebody on the stairs says \"Aw.\" Ms Finch drops her very tidy pen.",
+     "If": "S1-more",
+     "Wait": "Needs a success in the scene before"
+    }
+   ]
+  },
+  "s3_receiving": {
+   "Zone": "Ring",
+   "Title": "Ending A: Signed and Shelved",
+   "Ending": true,
+   "Text": [
+    "Ms Finch stamps your receipt in crisp green ink and wheels the soup trolley into the Ring canteen. Whatever was inside the parcel is now safely filed under MISCELLANEOUS, PENDING.",
+    "SUNNY: \"Tidy work, helpers. One Smile has been entered for returning building property to its proper ledger.\""
+   ],
+   "Reward": {
+    "smile": 1,
+    "flag": "side01_done_receiving"
+   },
+   "Choices": [
+    {
+     "Id": "done",
+     "Text": "Return to the main corridor.",
+     "Do": {
+      "end_side": true
+     }
+    }
+   ]
+  },
+  "s3_clerk": {
+   "Zone": "Ring",
+   "Title": "Ending B: Quietly Delivered",
+   "Ending": true,
+   "Text": [
+    "Mr Plumb taps his badge twice, tucks a spare maintenance pass into your palm, and vanishes through the service door. The canteen gets its lukewarm soup, and nobody asks why the lower shelf looks lighter.",
+    "SUNNY: \"The soup arrived mostly intact, helpers. A modest Smile for promptness, though Receiving did mention a missing wrapper.\""
+   ],
+   "Reward": {
+    "smile": 1,
+    "frown_if_unstealthed": 1,
+    "flag": "side01_done_plumb"
+   },
+   "Choices": [
+    {
+     "Id": "done",
+     "Text": "Return to the main corridor.",
+     "Do": {
+      "end_side": true
+     }
+    }
+   ]
+  },
+  "s3_tag": {
+   "Zone": "Ring",
+   "Title": "Lunch for Two",
+   "Text": [
+    "In the parcel are two cups, one of them chipped, and two spoons. Mr Plumb points at the soup, then at Ms Finch, then at the bench beside the lift. It is the longest speech he has made this year. Ms Finch looks at her clipboard, which is empty, and puts it down. The trolley goes on to the canteen with ten bowls on it.",
+    "SUNNY: \"Two bowls are missing, helpers, and I cannot seem to find them on any form. One Smile. Please do not tell me where they went.\""
+   ],
+   "Ending": true,
+   "Reward": {
+    "smile": 1,
+    "flag": "side01_done_tag"
+   },
+   "Choices": [
+    {
+     "Id": "done",
+     "Text": "Return to the main corridor.",
+     "Do": {
+      "end_side": true
+     }
+    }
+   ]
+  }
+ },
+ "_third": "0.4.11 stand-ins (Duet) for Quill and Shakespeare: the third way out, which a good first check opens. Until now that check changed nothing."
+}

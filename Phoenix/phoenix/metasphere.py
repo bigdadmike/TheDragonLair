@@ -15,7 +15,7 @@ act(dive, cmd) does it and returns the lines. Seeded: the same seed is the same 
 Characters are rules.py's (rules.new_crew()); from_hero() takes game.py's hero dicts.
 """
 import json, os, random
-from . import rules
+from . import blows, flaws, grow, paths, rules
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _WORDS = None
@@ -29,8 +29,11 @@ MASTER_DC = 2           # Gandor 12-22 12:29: on Master the net's own DCs (find,
 CHASE_FAR, CHASE_START = 4, 2          # R2 addendum 6 (Gandor 12-14 16:46): FOUR steps apart you are gone (Chapter 8 said five: 64 % away in 6.0 rolls; four is 69 % in 3.8). A chase starts two apart
 ALARM_TURNS = 4         # spike: after an alarm, the sentries reach your node in four actions
 SENTRY_RANK = {'company': 2, 'power': 3}  # sentries by the site's owner (rules.foe ranks)
+CLUE_FIND = 2                              # a clue where there is no Gate: +2 on the next Find, once (Gandor, a first setting)
+TWO_ROADS_FROM = 6                         # 'two' in a power's net, from this crew level: the sentries on the quiet road are one rank higher (Gandor counted it)
 SENTRY_N = {'company': 2, 'power': 2}     # Gandor 15:02: a company's net is TWO rank 2 sentries; a power's two rank 3
 SENTRY_NAMES = ('the near sentry', 'the far sentry', 'the third sentry', 'the fourth sentry')   # Gandor 15:00: name them (stand-ins)
+SHAPES = ('door', 'watch', 'two', 'rooms')   # 0.9.3 (Duet, by hand: every deep net was the same seven rooms in the same order). Three checks to the file in each
 VOICE_COST = 1                            # Gandor 14:34: listening to the Sleeper's voice costs 1 Strain
 
 
@@ -66,18 +69,34 @@ def _node(r, nid, kind, **kw):
     return n
 
 
-def generate(seed, depth='deep', owner='company', difficulty='thick', sentries=None, voice=False):
+def shape_of(seed):
+    """0.9.3: which of the four shapes the net behind this job has. Its own stream, so nothing else in the site moves."""
+    return random.Random('shape-%s' % seed).choice(SHAPES)
+
+
+def generate(seed, depth='deep', owner='company', difficulty='thick', sentries=None, voice=False, shape='door'):
     """A site by seed. depth 'deep': the Surface, then a company's (or a power's) network: a firewall, a sentry's round,
     an archive with the file. depth 'fractured': the same, and below it the cracked net: a storm or a virus, an echo,
     a mirror, and a Gate. want: 'file' (deep) or 'gate' (fractured). A hidden stream on the Surface goes round the firewall.
     sentries: (rank, how many) in place of the owner's usual. voice: the Sleeper's voice can be heard (a FLAG, off unless asked:
-    Gandor 14:34, not simmed; only ever in the Deep layer of a power's site)."""
+    Gandor 14:34, not simmed; only ever in the Deep layer of a power's site).
+    shape (0.9.3): 'door' is the old one: a firewall, a sentry's round, two rooms of drawers. 'watch': the sentries stand outside and the
+    firewall is behind them. 'two': two roads to the same room, two firewalls on one and two sentries' rounds on the other. 'rooms': three
+    rooms of drawers off the sentry's round, and the public map says which. In each it is three checks from the crowd to the file, and the
+    unlisted stream takes the place of the first obstacle."""
     r = random.Random('metasphere-%s-%s-%s' % (seed, depth, owner))
     nodes, order = {}, []
 
     def add(kind, **kw):
         nid = 'n%d' % (len(nodes) + 1)
         nodes[nid] = _node(r, nid, kind, **kw)
+        used = [n['name'] for k, n in nodes.items() if k != nid]
+        if nodes[nid]['name'] in used:                        # 0.9.3 (by hand): two markets of windows, side by side, and two buttons that said the same
+            for other in words()['Kinds'][kind]['Names']:
+                if other not in used:
+                    look = words().get('NodeLooks', {}).get(other)
+                    nodes[nid]['name'], nodes[nid]['look'] = other, [look] if look else list(words()['Kinds'][kind]['Look'])
+                    break
         order.append(nid)
         return nid
 
@@ -89,17 +108,47 @@ def generate(seed, depth='deep', owner='company', difficulty='thick', sentries=N
     p1 = add('plaza')
     p2 = add('plaza')
     link(p1, p2)
-    fw = add('firewall', dc=net_dc(BREAK_DC[owner], difficulty), locked=True)
-    link(p2, fw)
-    se = add('sentry', rank=rank, foes=many, seen=False)
-    link(fw, se)
-    ar = add('archive', holds='file' if depth == 'deep' else 'intel')
-    link(se, ar)
-    side = add('archive', holds='intel')                      # a side room: intel that helps below
-    link(se, side)
+    wall = lambda: add('firewall', dc=net_dc(BREAK_DC[owner], difficulty), locked=True)      # noqa: E731
+    watch = lambda: add('sentry', rank=rank, foes=many, seen=False)                           # noqa: E731
+    room = lambda holds: add('archive', holds=holds)                                          # noqa: E731
+    prize = 'file' if depth == 'deep' else 'intel'
+    if shape == 'watch':
+        se = watch()
+        link(p2, se)
+        side = room('intel')
+        link(se, side)
+        fw = wall()
+        link(se, fw)
+        ar = room(prize)
+        link(fw, ar)
+        way = fw                                              # the unlisted stream comes out behind the sentries' backs, at the firewall
+    elif shape == 'two':
+        fw, fw2 = wall(), wall()
+        se, se2 = watch(), watch()
+        link(p2, fw)
+        link(p2, se)
+        link(fw, fw2)
+        link(se, se2)
+        ar = room(prize)
+        link(fw2, ar)
+        link(se2, ar)
+        way = fw2 if random.Random('way-%s' % seed).random() < 0.5 else se2       # past the first door, or past the first watch
+    else:
+        fw = wall()
+        link(p2, fw)
+        se = watch()
+        link(fw, se)
+        ar = room(prize)
+        link(se, ar)
+        side = room('intel')                                  # a side room: intel that helps below
+        link(se, side)
+        if shape == 'rooms':
+            link(se, room('intel'))
+            random.Random('rooms-%s' % seed).shuffle(nodes[se]['exits'])          # which of the three is not known by its place in the list
+        way = se                                              # the unlisted stream: Find DC 15 on the first plaza, round the firewall
     co = add('conduit')
     link(ar, co)
-    nodes[p1]['hidden'].append(se)                            # the unlisted stream: Find DC 15 on the first plaza, round the firewall
+    nodes[p1]['hidden'].append(way)
     goal, want = ar, 'file'
     if depth == 'fractured':
         hz = add(r.choice(['storm', 'virus']))
@@ -122,7 +171,37 @@ def generate(seed, depth='deep', owner='company', difficulty='thick', sentries=N
     sn = list(words().get('SentryNames') or [])                            # Shakespeare: sentries have names, no repeats in a site
     tr.shuffle(sn)
     return {'seed': seed, 'depth': depth, 'owner': owner, 'difficulty': difficulty, 'nodes': nodes, 'order': order,
-            'start': p1, 'goal': goal, 'want': want, 'sentry': {'rank': rank, 'n': many, 'names': sn}, 'voice': bool(voice) and owner == 'power'}
+            'shape': shape, 'start': p1, 'goal': goal, 'want': want, 'sentry': {'rank': rank, 'n': many, 'names': sn}, 'voice': bool(voice) and owner == 'power'}
+
+
+def dress(site, ask):
+    """0.9.1: a mission's own net. ask: city.mission_dive's. Its three looks stand on the way in, on the second plaza and where the file is,
+    and its sentries say their own words."""
+    N = site['nodes']
+    way = [site['start'], next(x for x in N[site['start']]['exits'] if N[x]['kind'] == 'plaza'), site['goal']]
+    for nid, name, look in zip(way, ask['names'], ask['looks']):
+        N[nid]['name'], N[nid]['look'] = name, [look]
+    if ask['talk']:
+        for n in N.values():
+            if n['kind'] == 'sentry':
+                n['look'] = [ask['talk']]
+    site['aim'], site['asks'] = ask['aim'], ask['asks']
+    if ask.get('stay'):                                          # 0.9.2: what the mission came for happens down there
+        site['stay'] = ask['stay']
+    return site
+
+
+def errand(site, words_, whose=None):
+    """0.9.3 (by hand): a job off the wall says what it is for down there too. words_: the job's line as the board holds it. It moves no die.
+    We were asked to leave something in a node, and the net said "Find the file" and "You have what you came for"."""
+    if whose:
+        site['whose'] = whose                                          # 0.10.0: whose net it is, over the map
+    e = words().get('Errands', {}).get(words_)
+    if e and isinstance(e, dict):
+        behind = site['want'] == 'gate'
+        site['aim'] = e['Aim'].split('. ')[0].rstrip('.') + '. ' + words()['Lines']['aim_behind_a_gate'] if behind else e['Aim']
+        site['errand'] = {'find': e['Find'], 'done': e['Done']}
+    return site
 
 
 # ---------------------------------------------------------------------------- the divers
@@ -133,9 +212,10 @@ def avatar(ch, firewall=1, whole=False):
     p = rules.prof(ch['level'])
     a = ch['attack']
     imax = rules.integrity_max(ch['hp_max'], p, ch.get('net_native', False))
+    imax += max(0, rules.mod(ch['wis'])) if paths.oracle(ch, 'Riftwalker') else 0        # 0.10.0
     cur = imax if (whole or ch.get('integrity') is None) else max(1, min(imax, int(ch['integrity'])))
     return {'name': ch['name'], 'key': ch.get('key'), 'ch': ch, 'int': im, 'prof': p,
-            'meta': rules.skill_bonus(ch, 'Metasphere'), 'vault': rules.skill_bonus(ch, 'Vaultlore'),
+            'meta': int(rules.skill_bonus(ch, 'Metasphere')), 'vault': int(rules.skill_bonus(ch, 'Vaultlore')),       # 0.9.6: a body's senses stay up here with the body
             'save': im + (p if ch.get('cls') == 'Technomancer' else 0),        # spike: a Technomancer is proficient in INT saves
             'ac': 10 + im + firewall, 'atk': p + im, 'dice': tuple(a['dice']), 'plus': im, 'weapon': a['name'],
             'integrity_max': imax,
@@ -159,10 +239,16 @@ def start(site, crew, seed=None, firewall=1, chair=False, loose_page=False, thim
     if chair:
         for ch in crew:
             ch.pop('integrity', None)
+    if site.get('shape') == 'two' and site['owner'] == 'power' and not site.get('raised') and max([c.get('level', 1) for c in crew] or [1]) >= TWO_ROADS_FROM:
+        site['raised'] = True                                               # 0.9.3 (Gandor): the quiet road was 93 clean in 100 there, and door's 73
+        for n in site['nodes'].values():
+            if n['kind'] == 'sentry':
+                n['rank'] += 1
     d = {'site': site, 'at': site['start'], 'avatars': [avatar(c, firewall, whole=chair) for c in crew], 'dice': rules.Dice(seed),
          'alarm': None, 'chase': None, 'fight': None, 'seen': False, 'found': [], 'intel': 0, 'turns': 0, 'over': None,
          'visited': [site['start']], 'mapped': False, 'log': [], 'journal': [],
-         'chair_used': bool(chair), 'loose_page': bool(loose_page), 'loose_page_used': False, 'thimble': bool(thimble)}
+         'names': next((c['name'] for c in crew if paths.oracle(c, 'Technomancer')), None),      # 0.10.0: what every node is, and not yet where the thing is
+         'clue_used': False, 'chair_used': bool(chair), 'loose_page': bool(loose_page), 'loose_page_used': False, 'thimble': bool(thimble)}
     if chair:
         d['log'].append("Half an hour on Yusra's best chair first: every diver goes under with Integrity whole.")
         _note(d, 'THING q45 chair')
@@ -185,6 +271,20 @@ def here(d):
     return d['site']['nodes'][d['at']]
 
 
+def clue_help(d):
+    """0.9.3 (Gandor, 23:18): a clue in a net with no Gate is worth +2 on the crew's next Find in that dive, once."""
+    gate = any(n['kind'] == 'gate' for n in d['site']['nodes'].values())
+    return CLUE_FIND if d['intel'] > 0 and not gate and not d.get('clue_used') else 0
+
+
+def _find(d, L, dc, out, K):
+    plus = clue_help(d)
+    if plus:
+        d['clue_used'] = True
+        out.append(line('clue_used'))
+    return _check(d, L, 'Metasphere', L['meta'] + plus, dc, out, **K)
+
+
 def _note(d, text):
     d['journal'].append('t%d %s' % (d['turns'], text))
 
@@ -194,6 +294,8 @@ def aim(d):
     W = words()['Lines']
     if d.get('got') and 'aim_got' in W:
         return W['aim_got']
+    if d['site'].get('aim'):                                              # 0.9.1: a mission says it itself
+        return d['site']['aim']
     return W.get('aim_%s' % d['site']['want'], 'You came for: the %s.' % d['site']['want'])
 
 
@@ -218,7 +320,7 @@ def _hurt(d, a, dmg, out):
         rises = rules.add_strain(a['ch'], d['dice'], 1, why='dumped from the dive')
         out.append(line('dumped', who=a['name'], fb=fb))
         for x in rises:
-            out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s%s' % (a['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.', rules.coil_note(x)))
+            out.append(rules.mut_said(a['name'], x))
         _note(d, 'DUMP %s fb%d' % (a['name'].split()[0], fb))
         if not standing(d):
             out.append(line('all_dumped'))
@@ -228,10 +330,19 @@ def _hurt(d, a, dmg, out):
 
 
 def _save(d, a, what, out):
+    sore = bool(flaws.lean(a['ch'], 'net save')[0])                  # 0.10.0
     dc = net_dc(SAVE_DC, d['site']['difficulty'])
-    r = rules.check(d['dice'], a['save'], dc, who=a['name'], skill='Intelligence save')
-    out.append('[ROLL] %s, Intelligence save (%s): d20 %d %+d = %d vs DC %d. %s' % (a['name'], what, r['d20'], a['save'], r['total'], dc, 'SUCCESS' if r['ok'] else 'FAILED'))
-    return r['ok']
+    def go():
+        r = rules.check(d['dice'], a['save'], dc, who=a['name'], skill='Intelligence save', dis=sore)
+        why = ' (disadvantage, %s: %s)' % (flaws.lean(a['ch'], 'net save')[1], ' and '.join(str(x) for x in r['rolls'])) if sore and len(r['rolls']) > 1 else ''
+        out.append('[ROLL] %s, Intelligence save (%s): d20 %d %+d = %d vs DC %d%s. %s' % (a['name'], what, r['d20'], a['save'], r['total'], dc, why, 'SUCCESS' if r['ok'] else 'FAILED'))
+        return r['ok']
+
+    ok = go()
+    if not ok and flaws.left(a['ch']) and rules.chance(a['save'], dc) > 0:      # 0.10.0 (by hand): the second die was not shown, and no Heroic Inspiration helped
+        out.append('  %s takes a breath, and tries it again. (%s)' % (a['name'], flaws.spend(a['ch'])))
+        ok = go()
+    return ok
 
 
 def _storm(d, out):
@@ -256,11 +367,17 @@ def _virus_tick(d, out):
 
 
 # ---------------------------------------------------------------------------- arriving
-def _arrive(d):
+def _arrive(d, came=None):
+    """came: the layer that they come from, along a stream. 0.10.4 (by hand): the place was named twice running, and a third time over the picture."""
     n, out = here(d), d['log']
     L = words()['Layers'][n['layer']]
-    out.append('%s: %s.' % (L['Name'].upper(), n['name']))
-    out.extend(n['look'])
+    if came is None:
+        out.append('%s: %s.' % (L['Name'].upper(), n['name']))
+    elif came != n['layer']:
+        out.append('This is %s.' % L['Name'])
+    # 0.9.1: a checkpoint walked through again is not guarded as if for the first time (by hand: two doormen asked, after they had been beaten)
+    out.extend(['There is nobody on watch here now.'] if n.get('cleared') else ['They are still here, and they have still not seen you.'] if n.get('passed') else
+               [blows.net_back(d)] if came is not None and d['at'] in d['visited'][:-1] and n['kind'] not in ('sentry', 'mirror', 'storm') else n['look'])
     if n['kind'] == 'gate' and d.get('thimble') and not n.get('thimble_said'):
         n['thimble_said'] = True
         out.append("In a pocket, the old man's brass thimble is warm.")
@@ -277,6 +394,8 @@ def _arrive(d):
             a['virus'] = True
             out.append(line('virus_in', who=a['name']))
             _note(d, 'VIRUS %s' % a['name'].split()[0])
+        else:
+            out.append(line('virus_safe', who=a['name']))              # 0.9.3 (by hand): a SUCCESS, and not a word about what had been escaped
     elif n['kind'] == 'echo' and not n['done']:
         n['done'] = True
         if n['sort'] == 'talks':
@@ -303,23 +422,31 @@ def _fight_start(d, foes, out):
     d['fight'] = {'foes': foes, 'round': 0}
     d['chase'] = None
     d['seen'] = True
-    out.append('A fight: %s.' % ', '.join('%s (AC %d, %d)' % (f['n'], f['ac'], f['hp']) for f in foes))
+    out.append('A fight: %s.' % ', '.join('%s (AC %d, Integrity %d)' % (f['n'], f['ac'], f['hp']) for f in foes))
     _note(d, 'FIGHT ' + ','.join('%s:%d' % (f['n'].split()[0], f['hp']) for f in foes))
 
 
-def _sentries(d, n=None):
+def _sentries(d, n=None, rank=None):
     s = d['site']
     many = n or s['sentry']['n']
-    foes = [rules.foe(s['sentry']['rank'], 'Sentry', s['difficulty']) for _ in range(many)]
+    foes = [rules.foe(rank or s['sentry']['rank'], 'Sentry', s['difficulty']) for _ in range(many)]
     for i, f in enumerate(foes):
         names = s['sentry'].get('names') or []
         if names:
-            f['n'] = names[i % len(names)]
+            f['n'] = names[(d.get('beaten', 0) + i) % len(names)]              # 0.9.3: a second watch is not the two you have just taken apart
         elif many > 1:
             f['n'] = SENTRY_NAMES[i % len(SENTRY_NAMES)]
             f['n'] = f['n'][0].upper() + f['n'][1:]
         f['roll'] = (2, 6, f['dmg'] - 7)                                   # Gandor 15:00: 2d6 + 3 reads better than a flat 10 (the same average)
     return foes
+
+
+def _behind(d):
+    """Who is after you: those you broke off from, as you left them, and another for each that had come apart."""
+    hurt, new = (d['chase'] or {}).get('hurt') or [], _sentries(d)
+    names = {f['n'] for f in hurt}
+    fresh = [f for f in new if f['n'] not in names]
+    return hurt + fresh[:max(0, len(new) - len(hurt))]
 
 
 def _chase_start(d, out, steps=CHASE_START):
@@ -347,38 +474,46 @@ def options(d):
     if d['fight']:
         f = min([x for x in d['fight']['foes'] if x['hp'] > 0] or d['fight']['foes'], key=lambda x: x['hp'])   # Doc RIFT-09: the one they will strike, not one already down
         o.append({'cmd': 'fight', 'label': 'Fight: every avatar strikes, %s first (the chance is your best diver\'s to hit)' % f['n'].replace('The ', 'the '), 'pct': pct(max(a['atk'] for a in standing(d)), f['ac'])})
+        t = turner(d)
+        if t:
+            o.append({'cmd': 'turn one', 'label': '%s calls %s by the name it had before, and it is yours (once a day)' % (t['name'], f['n'].replace('The ', 'the ')), 'pct': None})
         if not any(x.get('mirror') for x in d['fight']['foes']):
             o.append({'cmd': 'run', 'label': 'Run: break off, and they follow (a chase)', 'pct': None})
         o.append({'cmd': 'out', 'label': 'Come out: an action; each of them gets a swing first', 'pct': None})
         return o
     if d['chase']:
         sb = 3 + d['site']['sentry']['rank']
-        o.append({'cmd': 'flee', 'label': 'Run: Metasphere against theirs (%d steps between you)' % d['chase']['steps'], 'pct': _contest_pct(L['meta'], sb)})
+        o.append({'cmd': 'flee', 'label': 'Run: Metasphere against theirs (%d step%s between you)' % (d['chase']['steps'], '' if d['chase']['steps'] == 1 else 's'), 'pct': _adv(_contest_pct(L['meta'], sb)) if linked(L) else _contest_pct(L['meta'], sb)})
         o.append({'cmd': 'turn', 'label': 'Turn and fight them', 'pct': None})
         o.append({'cmd': 'out', 'label': 'Come out: an action; each of them gets a swing first', 'pct': None})
-        return _with_bp(d, n, L, o)                                # R2 addendum 6: the chase roll offers a Breach Point too
+        return o if linked(L) else _with_bp(d, n, L, o)            # R2 addendum 6: the chase roll offers a Breach Point too
     if any(a['virus'] for a in standing(d)):
         o.append({'cmd': 'cut', 'label': 'Cut the virus out (Metasphere DC %d)' % at(CUT_DC), 'pct': pct(L['meta'], at(CUT_DC))})
     k = n['kind']
+    clue = ', +%d from your clue' % clue_help(d) if clue_help(d) else ''
     blocked = k == 'sentry' and not n.get('passed') and not n.get('cleared')
     if k == 'plaza':
         if not d['mapped']:
-            o.append({'cmd': 'find', 'label': 'Find what is public here (Metasphere DC %d)' % at(FIND_PUBLIC), 'pct': pct(L['meta'], at(FIND_PUBLIC))})
+            o.append({'cmd': 'find', 'label': 'Find what is public here (Metasphere DC %d%s)' % (at(FIND_PUBLIC), clue), 'pct': pct(L['meta'] + clue_help(d), at(FIND_PUBLIC))})
         if n['hidden'] and not n.get('searched'):
-            o.append({'cmd': 'find deep', 'label': 'Find what is NOT public (Metasphere DC %d)' % at(FIND_HIDDEN), 'pct': pct(L['meta'], at(FIND_HIDDEN))})
+            o.append({'cmd': 'find deep', 'label': 'Find what is NOT public (Metasphere DC %d%s)' % (at(FIND_HIDDEN), clue), 'pct': pct(L['meta'] + clue_help(d), at(FIND_HIDDEN))})
     if k == 'firewall' and n['locked']:
         o.append({'cmd': 'break', 'label': 'Break the firewall (Metasphere DC %d; fail by 5 and an alarm goes)' % n['dc'], 'pct': pct(L['meta'], n['dc'])})
+    if blocked and d['site'].get('asks') and d.get('said') is None:          # 0.9.1: they asked, and may be answered. It moves no die
+        for i, x in enumerate(d['site']['asks']):
+            o.append({'cmd': 'say %d' % i, 'label': 'Say: %s' % x['Text'], 'pct': None})
     if blocked:
+        them = {1: 'the sentry', 2: 'the two sentries', 3: 'the three sentries', 4: 'the four sentries'}.get(n['foes'], 'the sentries')      # 0.9.3 (by hand): it said one, and two turned round
         dc = 10 + 3 + n['rank']                                           # spike: the sentry's passive watch, 10 + its Metasphere (3 + rank)
-        o.append({'cmd': 'hide', 'label': 'Hide: pass the sentry unseen (Metasphere DC %d)' % dc, 'pct': pct(L['meta'], dc)})
-        o.append({'cmd': 'attack', 'label': 'Fight the sentry', 'pct': None})
+        o.append({'cmd': 'hide', 'label': 'Hide: pass %s unseen (Metasphere DC %d)' % (them, dc), 'pct': pct(L['meta'], dc)})
+        o.append({'cmd': 'attack', 'label': 'Fight %s' % them, 'pct': None})
     if k == 'archive' and not n['done']:
-        o.append({'cmd': 'find', 'label': 'Find the file (Metasphere DC %d)' % at(FIND_HIDDEN), 'pct': pct(L['meta'], at(FIND_HIDDEN))})
+        o.append({'cmd': 'find', 'label': '%s (Metasphere DC %%d%%s)' % ('See what is kept here' if d['mapped'] and n['holds'] != 'file' else d['site']['errand']['find'] if d['site'].get('errand') and d['site']['want'] == 'file' else 'Find the file' if not d['site'].get('aim') else 'Find what you came for' if n['holds'] == 'file' else 'See what is kept here') % (at(FIND_HIDDEN), clue), 'pct': pct(L['meta'] + clue_help(d), at(FIND_HIDDEN))})
     if k == 'gate' and not n['open']:
         V = lead(d, 'vault')
-        adv = d['intel'] > 0
+        adv = d['intel'] > 0 or bool(paths.lean(V['ch'], 'Vaultlore')[0])      # 0.10.0
         p = pct(V['vault'], n['dc'])
-        o.append({'cmd': 'open', 'label': 'Open the Gate: the glyph sequence (Vaultlore DC %d%s)' % (n['dc'], ', advantage: you have a clue' if adv else ''),
+        o.append({'cmd': 'open', 'label': 'Open the Gate: the glyph sequence (Vaultlore DC %d%s)' % (n['dc'], ', advantage: %s' % ('you have a clue' if d['intel'] > 0 else 'a Relic Hunter') if adv else ''),
                   'pct': (100 - (100 - p) * (100 - p) // 100) if adv else p})
     if k == 'gate' and n['open']:
         o.append({'cmd': 'through', 'label': 'Go through the Gate (1 Strain each)', 'pct': None})
@@ -387,11 +522,20 @@ def options(d):
         back = e in d['visited']
         if not back and (blocked or (k == 'firewall' and n['locked'])):
             continue                                                       # the way on is shut; the way back is not
-        known = back or d['mapped']
+        known = back or d['mapped'] or d.get('names')
         o.append({'cmd': 'go %s' % e, 'label': 'Follow the stream %s%s' % ('back to ' if back else 'to ', t['name'] if known else None), 'pct': None})
+        if d['mapped'] and not back and e == d['site']['goal'] and d['site']['want'] == 'file':      # 0.9.3: the drawn map has it ringed; the button says so too
+            o[-1]['label'] += ' (the map has it marked: what you came for is there)'
+        elif (d['mapped'] or d.get('names')) and not back and t['kind'] in ('firewall', 'sentry', 'gate') and not (t.get('open') or t['kind'] == 'firewall' and not t['locked']):      # and what is in the way, which the drawing shows only by a sign
+            o[-1]['label'] += {'firewall': '' if 'firewall' in t['name'] else ' (a firewall)', 'sentry': ' (somebody is on watch there)', 'gate': ''}[t['kind']]
         if not known:                                                      # Shakespeare's button form: "Follow {tell}."
             o[-1]['label'] = 'Follow %s. (You have not been there.)' % t.get('tell', 'a stream')
-    o.append({'cmd': 'out', 'label': 'Come out of the dive', 'pct': None})
+    out = 'Come out of the dive'
+    if d.get('got'):
+        out = d['site'].get('stay') or out + ', with what you came for'
+    elif d['site'].get('aim') and (d.get('seen') or d.get('found') or d.get('alarmed') or any(n.get('done') or n.get('open') for n in d['site']['nodes'].values())):
+        out += ' without what you came for'                              # 0.9.2 (by hand): one press on 0, and the oath's dive was over and lost
+    o.append({'cmd': 'out', 'label': out, 'pct': None})
     return _with_voice(d, n, _with_bp(d, n, L, o))
 
 
@@ -415,7 +559,7 @@ def _with_bp(d, n, L, o):
     more = []
     for x in o:
         more.append(x)
-        if x['cmd'] in BP_CHECKS and x['pct'] is not None:
+        if x['cmd'] in BP_CHECKS and x['pct'] is not None and x['pct'] < 100:      # 0.9.2 (by hand): it was sold for a check that could not fail
             more.append({'cmd': x['cmd'] + ' bp', 'label': '  ...with a Breach Point: advantage (%s, %s)' % (L['name'], how), 'pct': _adv(x['pct'])})
     return more
 
@@ -450,9 +594,16 @@ def _check(d, a, skill, bonus, dc, out, adv=False, dis=False, secret=False):
     """secret: the voice's way: two dice are rolled and only the kept one is shown, so nobody can tell advantage from its opposite."""
     if adv and dis:
         adv = dis = False
+    def said(r):                                                       # 0.10.0 (played): the first try of two said nothing of the Breach Point's second die
+        both = (' (%s: %s)' % ('advantage' if adv else 'disadvantage', ' and '.join(str(x) for x in r['rolls']))) if ((adv or dis) and not secret and len(r['rolls']) > 1) else ''
+        out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d%s. %s' % (a['name'], skill, r['d20'], bonus, r['total'], dc, both, 'SUCCESS' if r['ok'] else 'FAILED'))
+
     r = rules.check(d['dice'], bonus, dc, adv=adv, dis=dis, who=a['name'], skill=skill, secret=secret)      # the voice rolls its two where nobody sees
-    both = (' (advantage: %s)' % ' and '.join(str(x) for x in r['rolls'])) if (adv and not secret) else ''
-    out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d%s. %s' % (a['name'], skill, r['d20'], bonus, r['total'], dc, both, 'SUCCESS' if r['ok'] else 'FAILED'))
+    if not r['ok'] and not secret and flaws.left(a['ch']) and rules.chance(bonus, dc) > 0:      # 0.10.0: Heroic Inspiration
+        said(r)
+        out.append('  %s takes a breath, and tries it again. (%s)' % (a['name'], flaws.spend(a['ch'])))
+        r = rules.check(d['dice'], bonus, dc, adv=adv, dis=dis, who=a['name'], skill=skill)
+    said(r)
     return r
 
 
@@ -467,6 +618,8 @@ def act(d, cmd):
     n, L = here(d), lead(d)
     at = lambda base: net_dc(base, d['site']['difficulty'])      # noqa: E731
     d['turns'] += 1
+    for a in d['avatars']:
+        a['ch']['dived'] = True                                      # 0.10.0: and what that does to somebody who wants to go back
     bp = voice = False
     if cmd.endswith(' bp'):
         cmd, bp = cmd[:-3], True
@@ -488,7 +641,7 @@ def act(d, cmd):
         K['adv'] = True
         out.append('%s spends a Breach Point: advantage. (%d left%s)' % (L['name'], L['ch']['bp'], ', OVERDRAWN: 1 Strain' if got['overdrawn'] else ''))
         for x in got['strain']:
-            out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s%s' % (L['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.', rules.coil_note(x)))
+            out.append(rules.mut_said(L['name'], x))
         _note(d, 'BP %s%s' % (cmd, ' overdraw' if got['overdrawn'] else ''))
     if voice:
         c = next(x for x in d['voice'] if x['about'] == cmd and not x['used'])
@@ -509,14 +662,29 @@ def act(d, cmd):
             _note(d, 'OVER out %s' % ('with the ' + d['site']['want'] if d.get('got') else 'empty-handed'))
     elif cmd == 'fight':
         _fight_round(d, out)
+    elif cmd == 'turn one':
+        t, f = turner(d), min([x for x in d['fight']['foes'] if x['hp'] > 0], key=lambda x: x['hp'])
+        paths.spend(t['ch'], 'a sentry')
+        d['fight']['ours'] = dict(f)
+        f['hp'], f['ours'] = 0, True
+        out.append('%s says something too quietly to hear, and %s turns round and stands with you.' % (t['name'], f['n'].replace('The ', 'the ')))
+        _note(d, 'TURNED')
+        if not [x for x in d['fight']['foes'] if x['hp'] > 0]:
+            _won(d, out)
     elif cmd == 'run':
         _foes_strike(d, d['fight']['foes'], out)                           # spike: breaking off gives each a swing (an opportunity attack)
         if not d['over']:
+            down = [f['n'] for f in d['fight']['foes'] if f['hp'] <= 0]    # 0.10.0 (by hand): one had come apart, and two stood there again without a word
+            if down and not any(f.get('mirror') for f in d['fight']['foes']):
+                d['beaten'] = d.get('beaten', 0) + len(down)
+                out.append('  Another light is lit already where %s stood.' % ' and '.join(down))
+            hurt = [f for f in d['fight']['foes'] if f['hp'] > 0 and not f.get('mirror')]
             _chase_start(d, out)
+            d['chase']['hurt'] = hurt                                      # 0.10.3 (by hand): what you had done to them was gone the moment you turned your back
     elif cmd == 'flee':
-        _chase_round(d, out, adv=K['adv'])
+        _chase_round(d, out, adv=K['adv'] or linked(L))
     elif cmd == 'turn':
-        _fight_start(d, _sentries(d), out)
+        _fight_start(d, _behind(d), out)
     elif cmd == 'cut':
         r = _check(d, L, 'Metasphere', L['meta'], at(CUT_DC), out, **K)
         if r['ok']:
@@ -528,7 +696,7 @@ def act(d, cmd):
         else:
             out.append(line('virus_cut_fail'))
     elif cmd == 'find' and n['kind'] == 'plaza':
-        r = _check(d, L, 'Metasphere', L['meta'], at(FIND_PUBLIC), out, **K)
+        r = _find(d, L, at(FIND_PUBLIC), out, K)
         if r['ok']:
             d['mapped'] = True
             out.append(line('find_public'))
@@ -536,7 +704,7 @@ def act(d, cmd):
             out.append(line('find_nothing'))
         _note(d, 'FIND public %s' % ('ok' if r['ok'] else 'no'))
     elif cmd == 'find deep':
-        r = _check(d, L, 'Metasphere', L['meta'], at(FIND_HIDDEN), out, **K)
+        r = _find(d, L, at(FIND_HIDDEN), out, K)
         n['searched'] = True                                                # one try a plaza (spike)
         if r['ok']:
             for h in n['hidden']:
@@ -569,18 +737,22 @@ def act(d, cmd):
         else:
             out.append(line('hide_fail'))
             _note(d, 'HIDE no')
-            _fight_start(d, _sentries(d, n['foes']), out)
+            _fight_start(d, _sentries(d, n['foes'], n['rank']), out)
             d['fight']['node'] = n['id']
+    elif cmd.startswith('say '):
+        d['said'] = int(cmd[4:])
+        out.append(d['site']['asks'][d['said']]['Then'])
+        _note(d, 'SAID %d' % d['said'])
     elif cmd == 'attack':
-        _fight_start(d, _sentries(d, n['foes']), out)
+        _fight_start(d, _sentries(d, n['foes'], n['rank']), out)
         d['fight']['node'] = n['id']
     elif cmd == 'find' and n['kind'] == 'archive':
-        r = _check(d, L, 'Metasphere', L['meta'], at(FIND_HIDDEN), out, **K)
+        r = _find(d, L, at(FIND_HIDDEN), out, K)
         if r['ok']:
             n['done'] = True
             if n['holds'] == 'file':
                 d['got'] = True
-                out.append(line('file'))
+                out.append(d['site']['errand']['done'] if d['site'].get('errand') else 'It is where they said it would be. You have what you came for.' if d['site'].get('aim') else line('file'))      # no drawer in a vault or on a table
                 _note(d, 'GOT file')
             else:
                 d['intel'] += 1
@@ -591,7 +763,7 @@ def act(d, cmd):
             _note(d, 'FIND file no')
     elif cmd == 'open':
         V = lead(d, 'vault')
-        r = _check(d, V, 'Vaultlore', V['vault'], n['dc'], out, adv=(d['intel'] > 0) or K['adv'], dis=K['dis'], secret=K['secret'])
+        r = _check(d, V, 'Vaultlore', V['vault'], n['dc'], out, adv=(d['intel'] > 0) or bool(paths.lean(V['ch'], 'Vaultlore')[0]) or K['adv'], dis=K['dis'], secret=K['secret'])
         if r['ok']:
             n['open'] = True
             out.append(line('gate_open'))
@@ -601,18 +773,21 @@ def act(d, cmd):
             _note(d, 'GATE no')
     elif cmd == 'through':
         out.append(line('gate_through'))                                   # Chapter 8: going through costs everyone who goes 1 Strain
+        if d['site'].get('errand'):
+            out.append(d['site']['errand']['done'])
         for a in standing(d):
             for x in rules.add_strain(a['ch'], d['dice'], 1, why='the Gate'):
-                out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s%s' % (a['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.', rules.coil_note(x)))
+                out.append(rules.mut_said(a['name'], x))
         d['got'] = True
         d['over'] = 'through'
         _note(d, 'OVER through')
     elif cmd.startswith('go '):
+        came = here(d)['layer']
         d['at'] = cmd[3:]
         d['visited'].append(d['at'])
-        out.append(line('run', name=here(d)['name']))
+        out.append(line('run', name=here(d)['name']).replace('stream to', 'stream back to' if d['at'] in d['visited'][:-1] else 'stream to', 1))
         mark = len(d['log'])
-        _arrive(d)
+        _arrive(d, came)
         out += d['log'][mark:]
         del d['log'][mark:]
     if d['alarm'] is not None and not d['over'] and not d['fight'] and not d['chase']:
@@ -650,7 +825,7 @@ def _listen(d, n, L, out):
     for c in d['voice']:
         out.append('  ' + words()['Voice'][c['about']])
     for x in rules.add_strain(L['ch'], d['dice'], VOICE_COST, why='the voice'):
-        out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s%s' % (L['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.', rules.coil_note(x)))
+        out.append(rules.mut_said(L['name'], x))
     _note(d, 'VOICE heard %s,%s' % (a, b))
 
 
@@ -666,6 +841,7 @@ def _alarm(d, out):
 
 
 def _foes_strike(d, foes, out):
+    wide = {}
     for f in foes:
         if f['hp'] <= 0 or not standing(d):
             continue
@@ -678,11 +854,13 @@ def _foes_strike(d, foes, out):
         else:
             dmg = f['dmg'] * (2 if crit else 1)
         if hit:
-            named = f['n'] in (d['site']['sentry'].get('names') or [])
-            out.append('  %s: %d to Integrity%s.' % (line('sentry_hits', name=f['n'], who=t['name']) if named else '%s hits %s' % (f['n'], t['name']), dmg, ' (a natural 20)' if crit else ''))
+            dmg += flaws.has(t['ch'], 'Meta-Virus Susceptibility')             # 0.10.0
+            out.append(blows.net_theirs(d, f, t['name'], dmg, crit, max(0, t['integrity'] - dmg)))
             _hurt(d, t, dmg, out)
         else:
-            out.append('  %s misses %s.' % (f['n'], t['name']))
+            wide.setdefault(t['name'], []).append(f['n'])
+    for who, by in wide.items():
+        out.append('  %s %s %s.' % (blows.joined(by), 'misses' if len(by) == 1 else 'miss', who))
 
 
 def _fight_round(d, out):
@@ -696,31 +874,59 @@ def _fight_round(d, out):
                                                line('sentry_round', n={2: 'Two', 3: 'Three', 4: 'Four'}.get(len(up), str(len(up))), names=who)))
     else:
         out.append('Round %d. %s against you: %s.' % (F['round'], {1: 'One stands', 2: 'Two stand', 3: 'Three stand'}.get(len(up), '%d stand' % len(up)), who))
+    hits, missed = [], []                                                   # 0.10.4 (by hand): told as the city's fights are, and not one number at a time
     for a in standing(d):
         foes = [f for f in F['foes'] if f['hp'] > 0]
         if not foes:
             break
         f = min(foes, key=lambda x: x['hp'])
-        adv = bool(a['ch'].get('attack', {}).get('adv_vs_construct')) and f.get('construct')
+        adv = bool(a['ch'].get('attack', {}).get('adv_vs_construct')) and f.get('construct') or paths.oracle(a['ch'], 'Technomancer', 6) or bool(f.get('mirror')) and (paths.on(a['ch'], 'Mirror Edge', 6) or grow.has(a['ch'], 'Reflected Resilience'))      # 0.10.0
         hit, crit = rules._atk(d['dice'], a['atk'], f['ac'], adv=adv)
         if hit:
             dmg = max(1, rules._dd(d['dice'], a['dice'][0] * (2 if crit else 1), a['dice'][1]) + a['plus'])
             f['hp'] = max(0, f['hp'] - dmg)
-            out.append('  %s, %s as code: %d psychic%s. %s' % (a['name'], a['weapon'], dmg, ' (a natural 20)' if crit else '',
-                                                             ((line('sentry_down', name=f['n']) if f['n'] in (d['site']['sentry'].get('names') or []) else '%s comes apart.' % f['n'])) if f['hp'] == 0 else '%s has %d left.' % (f['n'], f['hp'])))
+            hits.append((a['name'], a['weapon'], dmg, crit, f['n']))
         else:
-            out.append('  %s misses %s.' % (a['name'], f['n']))
+            missed.append((a['name'], f['n']))
     left = [f for f in F['foes'] if f['hp'] > 0]
+    if left and F.get('ours'):                                              # 0.10.0: the one that is yours
+        y, f = F['ours'], min(left, key=lambda x: x['hp'])
+        if rules._atk(d['dice'], y['atk'], f['ac'])[0]:
+            dmg = max(1, rules._dd(d['dice'], *y['roll'][:2]) + y['roll'][2])
+            f['hp'] = max(0, f['hp'] - dmg)
+            hits.append((y['n'], 'ours', dmg, False, f['n']))
+        else:
+            missed.append((y['n'], f['n']))
+        left = [f for f in left if f['hp'] > 0]
+    out.extend(blows.net_yours(d, F['foes'], hits, missed))
     if not left:
-        out.append(line('fight_won'))
-        node = d['site']['nodes'].get(F.get('node') or '')
-        if node:
-            node['cleared'] = True
-        d['fight'] = None
-        d['seen'] = False
-        _note(d, 'WON r%d left %s' % (F['round'], ' '.join('%s%d' % (a['name'][0], a['integrity']) for a in d['avatars'])))
-        return
+        return _won(d, out)
     _foes_strike(d, left, out)
+
+
+def linked(a):
+    """0.10.0: a Meta-Synaptic Link runs with advantage."""
+    return grow.has(a['ch'], 'Meta-Synaptic Link')
+
+
+def turner(d):
+    """0.10.0: whoever can have one of a company's sentries for their own now, or None. Once a day, and never on a power's net."""
+    F = d['fight']
+    if not F or F.get('ours') or d['site']['owner'] != 'company' or not any(f['hp'] > 0 and f.get('roll') for f in F['foes']) or any(f.get('mirror') for f in F['foes']):
+        return None
+    return next((a for a in standing(d) if paths.oracle(a['ch'], 'Technomancer', 10) and paths.ready(a['ch'], 'a sentry')), None)
+
+
+def _won(d, out):
+    F = d['fight']
+    out.append(blows.net_won(d))
+    node = d['site']['nodes'].get(F.get('node') or '')
+    if node:
+        node['cleared'] = True
+    d['beaten'] = d.get('beaten', 0) + sum(1 for f in F['foes'] if not f.get('mirror') and f['n'] != 'Echo')
+    d['fight'] = None
+    d['seen'] = False
+    _note(d, 'WON r%d left %s' % (F['round'], ' '.join('%s%d' % (a['name'][0], a['integrity']) for a in d['avatars'])))
 
 
 def _chase_round(d, out, adv=False):
@@ -741,7 +947,7 @@ def _chase_round(d, out, adv=False):
         if mine + L['meta'] != theirs + sb:
             break
     if 1 in (mine, theirs):
-        out.append(line('chase_hazard'))
+        out.append(line('chase_hazard').replace('A natural 1:', 'A natural 1, and it is theirs:' if mine != 1 else 'A natural 1:'))
         _storm(d, out)
         if d['over']:
             return
@@ -758,7 +964,7 @@ def _chase_round(d, out, adv=False):
         C['steps'] -= 1
         if C['steps'] <= 0:
             out.append(line('chase_caught'))
-            _fight_start(d, _sentries(d), out)
+            _fight_start(d, _behind(d), out)
             return
         out.append(line('chase_close', steps=C['steps']))
     _note(d, 'CHASE %d' % C['steps'])

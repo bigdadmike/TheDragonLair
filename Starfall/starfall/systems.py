@@ -305,13 +305,27 @@ def nearest_yard(state):
     return min(yards, key=lambda s: (sector.distance(state, state['At'], s['Id']), s['Name']))
 
 
+def stranded(state):
+    """GEM-501: at a world with no port, why she cannot leave by herself: 'drive', 'fuel' or ''."""
+    from . import sector
+    here, ship = sector.here(state), state['Ship']
+    if here.get('Pattern'):
+        return ''
+    if drive_down(ship):
+        return 'drive'
+    if ship['Fuel'] < 1 and not here.get('Gas'):
+        return 'fuel'
+    return ''
+
+
 def tow(state):
     """Gandor 15:32: a DOWN drive is G3's tow: a tug takes her to the nearest yard, five days, 5% of the hull's price
     (the Trust pays it onto the paper if you cannot). Her cargo stays aboard: she was not beaten, only broken."""
     from . import ship as shipmod
     ship, out = state['Ship'], state['Out']
     yard = nearest_yard(state)
-    if not drive_down(ship) or yard is None:
+    why = stranded(state)
+    if not (drive_down(ship) or why) or yard is None:
         return
     bill = shipmod.price_used(ship['Hull']) * 5 // 100
     if state['Marks'] < bill:
@@ -323,8 +337,17 @@ def tow(state):
     state['Day'] += 5
     trade.tick(state, 5)
     state['At'] = yard['Id']
+    state['Sub'] = ''
+    state.pop('Wreck', None)
+    if yard['Id'] not in state.get('Seen', []):
+        state.setdefault('Seen', []).append(yard['Id'])
     state['Stats']['Towed'] = state['Stats'].get('Towed', 0) + 1
+    state['LandDay'] = int(state['Day'])
+    if why:
+        out.append('You send the distress call and wait. A tug answers on the third day.')
     out.append('A tug takes %s in tow to %s. Five days, and a bill for %s. %s' % (ship['Name'], yard['Name'], core.mk(bill), how))
+    if why == 'fuel':
+        out.append('Her tanks are still dry. Fuel here before anything else.')
 
 
 def can_make_parts(state):
@@ -358,4 +381,5 @@ def lines(ship):
     """For the sheet: each system that is not OK, and the spares."""
     ensure(ship)
     bad = ['%s %s%s' % (TITLE[n], word(ship, n), ' (mending: OK at the next port)' if mending(ship, n) else '') for n in damaged(ship)]
-    return '  Systems: %s. Spares %d.%s' % ('; '.join(bad) if bad else 'all OK', ship['Spares'], ' A workbench in the hold.' if ship.get('Bench') else '')
+    warn = ' One more hit to the drive and she will not lift.' if level(ship, 'drive') == DAMAGED else ''      # GEM-501
+    return '  Systems: %s. Spares %d.%s%s' % ('; '.join(bad) if bad else 'all OK', ship['Spares'], ' A workbench in the hold.' if ship.get('Bench') else '', warn)

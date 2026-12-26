@@ -98,7 +98,7 @@ class TestGem82MasterFixes(unittest.TestCase):
         needs.start(cm)['day']['KEY'] = 1
         out = []
         needs._KEY_2(cm, 'B', 99, out)   # sentinel 99 -> guaranteed FEWER band
-        fight_lines = [l for l in out if l.startswith('THE FIGHT: a warden of Vault 43')]
+        fight_lines = [l for l in out if l.startswith('THE FIGHT: four wardens of Deep 43')]
         self.assertEqual(len(fight_lines), 1)
         self.assertIn('(rank 6, 4, 4, 4)', fight_lines[0])
 
@@ -143,11 +143,11 @@ class TestGem82MasterFixes(unittest.TestCase):
             # First 4 rolls are KEY-1 B; next 4 are Shaft; next 4 are Flooded; next 4 are Tide line
             self.assertEqual(len(rolls), 16)
             for r_ln in rolls[:4]:
-                self.assertIn(f'vs DC {want_b}.', r_ln)
+                self.assertIn(f'vs DC {want_b}', r_ln)
             for r_ln in rolls[4:8]:
-                self.assertIn(f'vs DC {want_shaft}.', r_ln)
+                self.assertIn(f'vs DC {want_shaft}', r_ln)
             for r_ln in rolls[8:16]:
-                self.assertIn(f'vs DC {want_flood}.', r_ln)
+                self.assertIn(f'vs DC {want_flood}', r_ln)
 
             # Day 6: KEY-2 A and B both have base DC 16 -> capped at DC 17 on master!
             opts2 = {o['cmd']: o for o in city.options(c) if o['cmd'] and o['cmd'].startswith('need KEY-2')}

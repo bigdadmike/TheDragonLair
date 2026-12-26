@@ -1,0 +1,122 @@
+{
+ "_about": "0.4.11 stand-ins (Duet) for Quill and Shakespeare: a new odd job in two halves. Ring DC 13. Same Smile and Frown as Quill's three.",
+ "Id": "J5",
+ "Type": "repeatable_job",
+ "Repeatable": true,
+ "Title": "A Word with Lift 9-West",
+ "Zone": "Ring",
+ "Summary": "Lift 9-West will not go above level 22. It is not broken. Somebody ought to have a word with it.",
+ "Scenes": {
+  "s1": {
+   "Zone": "Ring",
+   "Title": "Lift 9-West, Level 22",
+   "Text": [
+    "The doors of Lift 9-West open, and close, and open again, like somebody about to say something. It has gone up and down the Ring for sixty years, and since this morning it stops at 22. The panel says SORRY in small lights. There are nine people in it, and they have been very good about it.",
+    "SUNNY: \"Lifts have feelings, helpers. I know, because I have asked them not to.\""
+   ],
+   "Choices": [
+    {
+     "Id": "read_the_log",
+     "Text": "Read the lift's log, and see what happened this morning.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Investigation",
+        "Arcana"
+       ],
+       "dc": 13
+      },
+      "go": "s2",
+      "flag_pass": "J5-well"
+     },
+     "Pass": "At fourteen minutes past seven somebody asked the lift for level 21, and then got out again and took the stairs. The lift has written this down eleven times.",
+     "Fail": "The log is sixty years of UP and DOWN. Near the end there is a small UP with a line through it, and after that it only says 22."
+    },
+    {
+     "Id": "talk_of_stairs",
+     "Text": "Chat with the nine passengers, loudly enough for the lift to hear.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Performance",
+        "Insight"
+       ],
+       "dc": 13
+      },
+      "go": "s2",
+      "flag_pass": "J5-well"
+     },
+     "Pass": "You talk about stairs, and how hard they are on the knees. The lights go from SORRY to OH. Somebody, it turns out, took the stairs this morning, and did not say why.",
+     "Fail": "You talk about the weather. None of you is certain what that is. The lift shuts its doors, to think."
+    }
+   ]
+  },
+  "s2": {
+   "Zone": "Ring",
+   "Title": "Between 22 and 21",
+   "Text": [
+    "The lift gives a small jolt and goes up, and gets halfway. That is further than it has been all day. A strip of level 21's carpet shows at the top of the doors.",
+    "The panel says SORRY. Somebody at the back says that it is quite all right, in the voice that means it is not."
+   ],
+   "Choices": [
+    {
+     "Id": "turn_the_wheel",
+     "Text": "Open the panel and turn the wheel by hand, so that the lift only has to come along.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Athletics",
+        "Sleight of Hand"
+       ],
+       "dc": 13
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "You turn, and the lift comes with you, a hand's breadth at a time, humming. By the last turn you are not turning anything.",
+     "Fail": "You turn the wheel the way the arrow points. The arrow was about the screws. All of you visit level 24."
+    },
+    {
+     "Id": "third_verse",
+     "Text": "Get everybody to sing the third verse of the city song, which the lift knows.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Performance",
+        "Persuasion",
+        "Civics"
+       ],
+       "dc": 13
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "Nine strangers, all of you, and a lift. It comes in on the low part. Level 21 goes by, and level 20, and nobody gets out, because it is rude to leave in the middle.",
+     "Fail": "The lift knows what the third verse is for. It goes down one floor, as a correction."
+    },
+    {
+     "Id": "the_one_on_the_stairs",
+     "Text": "Tell it that whoever took the stairs may simply have wanted the exercise.",
+     "If": "J5-well",
+     "Wait": "Needs a success in the scene before",
+     "Do": {
+      "check": {
+       "skills": [
+        "Insight",
+        "Deception"
+       ],
+       "dc": 13
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "The lights go out. Then, in the smallest letters there are: EXERCISE? And then level 21, so smoothly that nobody's tea moves.",
+     "Fail": "The lights say PERHAPS. They say it for twenty minutes."
+    }
+   ]
+  }
+ }
+}

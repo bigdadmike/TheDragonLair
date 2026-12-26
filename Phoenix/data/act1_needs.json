@@ -5,7 +5,7 @@
    "Name": "The Price Of Going Down",
    "Time": "the day it is set up",
    "Scene": [
-    "Vault 43 is where you left it, under its concrete cap. The node above it is not. Somebody holds it now, and has put a chair at the head of the shaft, and a man in the chair.",
+    "Deep 43 is where you left it, under its concrete cap. The node above it is not. Somebody holds it now, and has put a chair at the head of the shaft, and a man in the chair.",
     "\"Nobody is saying you cannot go down,\" he says. \"We are saying what it costs.\"",
     "Zen had the word for it this morning: the Spire answers to a glyph, and the only copy anybody has ever seen is on the convergence engine at the bottom of that shaft."
    ],
@@ -36,7 +36,8 @@
      "Vaultlore": "read which shafts still hold air",
      "Stealth": "get past the chair without the chair knowing",
      "Insight": "learn what the holder is afraid is down there"
-    }
+    },
+    "Why": {"A": {"Investigation": "read what he has written down before you agree to it", "Vaultlore": "know what the shaft is worth, and say so", "Stealth": "go past the chair without leaving him a face to remember"}, "B": {"Persuasion": "get somebody who dug it to say where the other door is", "Insight": "tell which of the old hands is guessing"}, "LOUD": {"Persuasion": "talk one of them into standing aside", "Investigation": "find the hatch while everybody is shouting", "Stealth": "be behind the chair before he looks up", "Insight": "see which of them will run"}}
    },
    "Bands": {
     "all": "You go down on your own terms. The man in the chair wishes you luck and seems to mean it, which is the first thing today that worries you.",
@@ -48,9 +49,12 @@
     "gate_hunted": "The man in the chair has had your description since morning. He does not name a price. He stands up, and so do the people behind him. If you are going down today, it is through them.",
     "favour_owed": "\"A favour, then,\" he says, and writes it down. \"One job, when I ask, before the season turns. You will not like it. That is how you will know it is mine.\"",
     "known_discount": "He knows your faces. \"For you, half,\" he says. \"Do not tell the others. They would want to be you.\"",
+    "known_favour": "He knows your faces, and puts the pen down again. \"Not from you,\" he says. \"Do not tell the others. They would want to be you.\"",
+    "known_one_missed": "You go down. {missed} had begun to agree to something on the way, and was not asked to finish.",
     "own_side": "The man in the chair is one of yours. He gets up and holds the ladder.",
     "loud_start": "He does not reach for anything. He only says a name, quite quietly, and three people come out of the dark round the shaft head who were there the whole time.",
-    "favour_also": "{missed} was slowest out of the chair's light, and the man in it looked at a face long enough to keep it. {missed} owes him the favour too."
+    "favour_also": "{missed} was slowest out of the chair's light, and the man in it looked at a face long enough to keep it. {missed} owes him the favour too.",
+    "favour_all": "{missed} were slowest out of the chair's light, and the man in it looked at each face long enough to keep it. They owe him the favour too."
    },
    "Bands_B": {
     "all": "The maintenance way is long and dry and exactly where Zen said it would be. You come out behind the engine with nobody owing anybody anything.",
@@ -69,7 +73,7 @@
    "Name": "The Stair That Goes Up",
    "Time": "the day it pays",
    "Scene": [
-    "You have been to the bottom of Vault 43 before. You stood in front of the engine and thought it was the bottom.",
+    "You have been to the bottom of Deep 43 before. You stood in front of the engine and thought it was the bottom.",
     "Behind the engine there is a door nobody opened because nobody thought an engine needed a back. Behind the door there is a stair. You have come down four hundred meters to reach it, and it goes up.",
     "Not up to the surface. The gauges are clear about that. Up, to somewhere else, a long way off, in a straight line toward a black needle on the horizon."
    ],
@@ -98,7 +102,7 @@
     }
    },
    "Bands": {
-    "all": "You have the key, whole, and you have climbed far enough to know. Vault 43 is not a vault of things. It is a vault of one thing: this stair. The Iron Spire is the top of it.",
+    "all": "You have the key, whole, and you have climbed far enough to know. Deep 43 is not a vault of things. It is a vault of one thing: this stair. The Iron Spire is the top of it.",
     "all_but_one": "You have the key. {missed} climbed higher than the rest and came back saying the steps are worn in the middle, and that they are worn from above.",
     "half": "You have the key, and the engine knows it. The hum has changed its note. You will hear it in the street tonight.",
     "fewer": "You have the key, and not all of it."
@@ -107,7 +111,7 @@
    "Turn": "The act's turn: say it plainly on any band. The stair goes up, and the Spire is the top of it.",
    "Lines": {
     "wake": "The glyph is yours, and the engine notices. In the walls, things that were part of the walls stand up: wardens, made, not born, with the engine's light in them. They were built to keep the stair. They have decided you are taking it.",
-    "construct_note": "(Constructs: Shock Code has advantage on them.)",
+    "construct_note": "(Built, not born: whatever you have against a construct works on them.)",
     "won": "The last of them sits down against the wall, the way a tired man sits. Its light goes out by stages. The engine goes on humming, but the note has changed: it knows what you have.",
     "lost": "You wake at the head of the shaft in daylight, two days later, with the key in somebody's fist. You do not remember the climb. The city has been busy without you.",
     "key_torn": "One corner of it is spoiled. It will open the Spire's door. It will not open it quietly.",
@@ -208,7 +212,7 @@
    },
    "Shard": "riven-sky-guide",
    "Lines": {
-    "signal_taken": "You do not need the mast's full strength: the grey film from Vault 43 knows the note already. Tasha threads it into the set and it hums along, like a dog that has heard its name.",
+    "signal_taken": "You do not need the mast's full strength: the grey film from Deep 43 knows the note already. Tasha threads it into the set and it hums along, like a dog that has heard its name.",
     "b_listen": "You hold it open. For a long time there is nothing. Then the needle on the horizon blinks: long, short, long, very slowly, the old code, from somebody who learned it as a child. ARE YOU THE ONES WITH THE KEY. Then the window in GridCorp's tower comes on, and you have to go.",
     "roof_minus": "The roof's owners will hear what was sent from their roof, and by whom. That will cost you with them.",
     "b_listen_nokey": "You hold it open. For a long time there is nothing. Then the needle on the horizon blinks: long, short, long, very slowly, the old code, from somebody who learned it as a child. ARE YOU THE ONES. A pause as long as a breath. FIND THE KEY. Then the window in GridCorp's tower comes on, and you have to go."
@@ -408,7 +412,7 @@
   "Lines": [
    "1. Elysium Drift at night. The crew as four small shapes, all looking the same way.",
    "2. Far off, the Iron Spire: a black needle and its one light.",
-   "3. Close on the glyph key from Vault 43, in whoever carries it. It is warm. The hand closes.",
+   "3. Close on the glyph key from Deep 43, in whoever carries it. It is warm. The hand closes.",
    "4. The Spire's light goes out.",
    "5. Hold on black for two full seconds.",
    "6. The light comes back, and blinks: three slow, two fast, the Riftguard's count, the one Brannock taught.",

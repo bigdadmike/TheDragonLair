@@ -24,10 +24,10 @@
  ],
  "Marks": [
   {"N": 1, "Id": "glowing-eyes", "Name": "Glowing eyes", "Rule": "See in the dark; disadvantage on Stealth in darkness.", "Effect": {"darkvision": 60, "disadvantage": ["Stealth:dark"]}, "Art": "mark_{crew}_1_glowing-eyes.png"},
-  {"N": 2, "Id": "disturbing", "Name": "Disturbing", "Rule": "Disadvantage on Persuasion with anyone not Riftborn, Vaultborn or a Child of the Breach.", "Effect": {"disadvantage": ["Persuasion:not-breach-kin"]}, "Art": "mark_{crew}_2_disturbing.png"},
+  {"N": 2, "Id": "disturbing", "Name": "Disturbing", "Rule": "Disadvantage on Persuasion with anyone not Riftborn, Deepborn or a Child of the Breach.", "Effect": {"disadvantage": ["Persuasion:not-breach-kin"]}, "Art": "mark_{crew}_2_disturbing.png"},
   {"N": 3, "Id": "bioluminescence", "Name": "Bioluminescence", "Rule": "Your veins glow when you are hurt or angry; you cannot hide it.", "Effect": {"show_when": ["hurt", "angry"], "no_hide_when": ["hurt", "angry"]}, "Art": "mark_{crew}_3_bioluminescence.png", "ArtNote": "Dexter: show the layer only when hurt (below half hit points) or angry (a fight's first round)."},
   {"N": 4, "Id": "toxic", "Name": "Toxic", "Rule": "Your sweat or breath is poison; you cannot be healed by touch except by a Breach Medic.", "Effect": {"no_touch_heal_except": ["Breach Medic"]}, "Art": "mark_{crew}_4_toxic.png"},
-  {"N": 5, "Id": "the-shift", "Name": "The shift", "Rule": "Once a week, under stress, you change for an hour into something the GM describes; stats stay, gear may not fit.", "Effect": {"weekly_under_stress": "shift-1h"}, "Art": "mark_{crew}_5_the-shift.png"},
+  {"N": 5, "Id": "the-shift", "Name": "The shift", "Rule": "Once a week, under stress, you change for an hour into something else; what you can do stays, and your gear may not fit.", "Effect": {"weekly_under_stress": "shift-1h"}, "Art": "mark_{crew}_5_the-shift.png"},
   {"N": 6, "Id": "the-breach-knows-you", "Name": "The breach knows you", "Rule": "Your affinity rises one step (and your Breach Points with it), wanted or not.", "Effect": {"affinity_step": 1}, "Art": "mark_{crew}_6_the-breach-knows-you.png"}
  ],
  "Lose": "Only by a Breach Medic's Purifier path, a relic, or a vault's sanctum."

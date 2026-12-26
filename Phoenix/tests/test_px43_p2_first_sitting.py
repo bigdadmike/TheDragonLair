@@ -55,8 +55,9 @@ class FirstSitting(unittest.TestCase):
 
     def test_the_intermission_rests_then_one_check_each(self):
         st = start_at('int')
-        self.assertEqual([c for _, c in game.options(st)], ['rest:one', 'rest:all', 'rest:none'])
+        self.assertEqual([c for _, c in game.options(st)], ['rest:none'])        # 0.9.4: nobody is hurt, and nothing else is offered
         st['Crew'][0]['Hp'] = 5
+        self.assertEqual([c for _, c in game.options(st)], ['rest:one', 'rest:all', 'rest:none'])
         game.act(st, 'rest:all')
         self.assertGreater(st['Crew'][0]['Hp'], 5)
         picked = []
@@ -104,7 +105,7 @@ class FirstSitting(unittest.TestCase):
         st = start_at('p5')
         st['Screen'] = 'outcome'
         st['FightNext'] = None
-        self.assertEqual([c for _, c in game.options(st)], ['keys:open', 'keys:leave'])
+        self.assertEqual([c for _, c in game.options(st)], ['keys:open', 'keys:run', 'keys:leave'])        # 0.9.5: Nyx has Lockbreak
         st['Crew'][0]['Hp'] = 4
         game.act(st, 'keys:open')
         self.assertIn('keys-opened', st['Flags'])

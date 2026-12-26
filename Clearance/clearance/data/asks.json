@@ -1,0 +1,385 @@
+{
+ "_about": "0.4.10 (Duet). What your Club asks of you, once a mission, as a card in one scene of it (Gandor 12-23 01:36: yes to asks and being found out as cards; found out costs one Frown and that Club's gift for the next mission, first setting). DC by place: Damp 12, Ring 13, Promenade 14 (his questlines). Done: a Smile (his questlines pay one), and the Club's gift works twice this mission (Duet's proposal). Missed by 5 or more: found out. All words are stand-ins until Quill and Shakespeare have read them.",
+ "Scenes": {
+  "M1": "s2",
+  "M2": "s2",
+  "M3": "s2",
+  "M4": "s2",
+  "M5": "s1",
+  "M6": "s3"
+ },
+ "DC": {
+  "Damp": 12,
+  "Ring": 13,
+  "Promenade": 14,
+  "Sunroof": 15,
+  "Basement": 16
+ },
+ "Done": "Your Club hears of it before you are home. Its gift works twice this mission. Somebody smiles at you, and nobody told them to.",
+ "DoneLow": "Your Club is lying low, and sends no thanks, because there is no Club. But somebody smiles at you, and nobody told them to.",
+ "Smile": "an unscheduled one",
+ "Hush": "Your Club lies low for a while: no gift from it in the next mission.",
+ "Forgot": "Whoever saw it forgets that they did.",
+ "Clubs": {
+  "the Allotment": {
+   "Skills": [
+    "Nature",
+    "Perception",
+    "Sleight of Hand"
+   ],
+   "Fail": "You look, and there is only floor. A seed is a thing that hides for a living.",
+   "Found": "There is soil under your nails, and somebody is looking at your nails. \"Where,\" they ask pleasantly, \"did you find dirt?\"",
+   "M1": {
+    "Text": "Look for a seed in the lift's carpet.",
+    "Pass": "There is a crumb in the carpet that is not a crumb. It has a point at one end and plans at the other. You put it in your cheek, which is where the Allotment keeps things."
+   },
+   "M2": {
+    "Text": "Ask what the toast was made of.",
+    "Pass": "\"Bread,\" they say, and then, after a look up and down the corridor, they shake out a paper bag over your hand. Three grains. Toast, it turns out, has parents.",
+    "Skills": [
+     "Persuasion",
+     "Nature"
+    ]
+   },
+   "M3": {
+    "Text": "Go through the laundry's lint for anything green.",
+    "Pass": "Eleven years of lint, and in the middle of it a burr with hooks, still holding on to a sock. You respect that. You take it with you."
+   },
+   "M4": {
+    "Text": "Look in the pot of a plastic fern on the way up.",
+    "Pass": "The fern is plastic. Under it, somebody once spat out an orange pip. It has been waiting ever since for somebody to look under a plastic fern."
+   },
+   "M5": {
+    "Text": "Look in the waiting room's fruit bowl.",
+    "Pass": "The fruit is wax. One apple is not. It is the size of a walnut and older than the chairs, and when you shake it, it rattles. You do not shake it twice."
+   },
+   "M6": {
+    "Text": "Feel along the seams of the cushions.",
+    "Pass": "They are stuffed with something that crackles. You put two fingers in and come out with a pinch of buckwheat. Wellness has been sitting on a field."
+   },
+   "Fails": [
+    "There was a crack here yesterday. Somebody has filled it, very neatly, with floor.",
+    "You put the seed down and look away for a moment. When you look back it is only a small brown thing, and you are not sure of it."
+   ],
+   "Founds": [
+    "A leaf falls out of your sleeve. It is a very small leaf. Everybody in the room watches it come down.",
+    "\"Is that,\" somebody asks, bending to look at your pocket, \"growing?\""
+   ]
+  },
+  "the Long Game": {
+   "Skills": [
+    "Sleight of Hand",
+    "Stealth",
+    "Investigation"
+   ],
+   "Fail": "The chalk breaks. You have made half a move, which is worse than none, and you rub it out with your sleeve.",
+   "Found": "Your pocket catches on a handle, and eleven small carved people roll across the floor and stop at somebody's shoes. \"Whose are these?\" It is not really a question.",
+   "M1": {
+    "Text": "Chalk a move inside the lift, low down.",
+    "Pass": "Knight to f3, where only somebody who has dropped something will see it. The doors close on it very gently, like a book."
+   },
+   "M2": {
+    "Text": "Chalk a move on the corridor floor, among the crumbs.",
+    "Pass": "Pawn to d4. A man who is eating toast moves his foot to make room for it, looks at it for some time, and says \"hm\"."
+   },
+   "M3": {
+    "Text": "Chalk a move on the underside of an ironing board.",
+    "Pass": "Bishop to c4, upside down. There is one there already, older than you are, and it was waiting for exactly this."
+   },
+   "M4": {
+    "Text": "Chalk a move on a landing, on the riser and not the step.",
+    "Pass": "Rook to e1. Steps are swept. The next member is a person who looks at stairs from below. They nearly all are."
+   },
+   "M5": {
+    "Text": "Chalk a move on the back of the framed list.",
+    "Pass": "Queen to h5. You hang the frame back a little crooked, so that somebody will want to straighten it. It takes four minutes."
+   },
+   "M6": {
+    "Text": "Chalk a move inside an empty file drawer.",
+    "Pass": "King to g1. He has been walking towards that corner for a hundred years. You close the drawer. The label says EMPTY, which is nearly true."
+   },
+   "Fails": [
+    "Somebody has put a cup down on that square. You could move the cup. That would be a move.",
+    "You have the piece in your hand, and you cannot remember whose turn it is. You put it back in your pocket, and it clicks against the others."
+   ],
+   "Founds": [
+    "\"Check,\" you say, out loud, quite clearly, to an empty wall. It is not as empty as you thought.",
+    "Somebody picks a small wooden horse up off the floor, and turns it over, and reads the bottom. It has your bunk number on it."
+   ]
+  },
+  "the Purl Circle": {
+   "Skills": [
+    "Etiquette",
+    "Persuasion",
+    "Insight"
+   ],
+   "Fail": "They look at it, and at you, and at the nearest camera, and say that they are warm enough, thank you. They are blue.",
+   "Found": "The sleeve that you have not finished comes out of the bag with the scarf, needles and all, and goes on coming. Somebody takes hold of the other end.",
+   "M1": {
+    "Text": "Offer a scarf to whoever is coldest in the lift.",
+    "Pass": "They say that they could not possibly. They are wearing it before the next floor. Nobody has ever looked so much like somebody with a neck."
+   },
+   "M2": {
+    "Text": "Give a scarf to a stranger sitting on the floor.",
+    "Pass": "They wrap it round themselves and round the person next to them, whom they had not met. Now they have."
+   },
+   "M3": {
+    "Text": "Put a scarf in with a stranger's clean washing.",
+    "Pass": "It goes in between two grey shirts, folded as if it had always been theirs. They will find it on Thursday. You will not be there, and that is what makes it a present.",
+    "Skills": [
+     "Sleight of Hand",
+     "Stealth",
+     "Etiquette"
+    ]
+   },
+   "M4": {
+    "Text": "Give a scarf to a stranger resting on the stairs.",
+    "Pass": "\"What is it for?\" they ask. You say that it is for the neck. \"No,\" they say, \"I mean, what do I have to do?\" It takes a whole landing to explain that there is no second part."
+   },
+   "M5": {
+    "Text": "Give a scarf to whoever has been waiting longest.",
+    "Pass": "They have been here since before the chairs. They put it on over their number. When it is called nobody can read it, and they do not seem to mind."
+   },
+   "M6": {
+    "Text": "Leave a scarf for whoever plumps the cushions.",
+    "Pass": "You pin a note to it: FOR YOU. Somebody comes here every morning and makes forty cabinets comfortable, and it has crossed nobody's mind to ask who.",
+    "Skills": [
+     "Stealth",
+     "Sleight of Hand",
+     "Etiquette"
+    ]
+   },
+   "Fails": [
+    "\"It is lovely,\" they say, \"what is it for?\" You start to explain warm, and give up.",
+    "You drop a stitch, and then you drop the thing that the stitch was in. By the time you have it all wound up again they have gone."
+   ],
+   "Founds": [
+    "There is wool on your badge. There is wool on your badge, on the camera, on the door handle, and all of it is the same wool.",
+    "Somebody has found the end of it, and is winding it up into a ball, and walking, and the ball is getting bigger, and here they are."
+   ]
+  },
+  "the Kennel": {
+   "Skills": [
+    "Animal Handling",
+    "Stealth",
+    "Sleight of Hand"
+   ],
+   "Fail": "Nothing comes. You stand there for a while, holding out lunch to a wall.",
+   "Found": "\"That,\" says somebody, lifting it off your shoulder between two fingers, \"is a hair.\" They hold it up to the light. \"It has stripes.\"",
+   "M1": {
+    "Text": "Put half a biscuit down by the lift's air vent.",
+    "Pass": "It is gone before the music has finished. Then a nose comes out, considers you, and goes back in. The nose is not on any list."
+   },
+   "M2": {
+    "Text": "Leave your crusts behind the toaster.",
+    "Pass": "Something small comes out, takes the largest one, and cannot get it through the hole. You watch it think. It eats the crust until it fits."
+   },
+   "M3": {
+    "Text": "Fill the saucer behind the last machine.",
+    "Pass": "There is a saucer behind the last machine. There always has been. Today there is sardine in it, and under the machine a sound like a very small, contented engine."
+   },
+   "M4": {
+    "Text": "Share your lunch with the pigeon on the landing.",
+    "Pass": "There are no pigeons in Gladhaven. This one eats half of your sandwich, looks at you with one eye and then with the other, to be sure, and walks on up the stairs as if it had a pass."
+   },
+   "M5": {
+    "Text": "Drop some of the biscuits behind the comfortable chairs.",
+    "Pass": "The skirting board eats four. The clock covers the noise. For the fifth, something comes out that is not a cat, according to the minutes."
+   },
+   "M6": {
+    "Text": "Leave some crumbs in the drawer marked MICE, NONE.",
+    "Pass": "When you look again there are no crumbs, and somebody very small has sat down on the file. You close the drawer, but not all the way."
+   },
+   "Fails": [
+    "There are two small lights under the pipe. They look at the lunch, and at you, and they go out.",
+    "You make the noise that you make. A door closes somewhere. You make it again, for the look of the thing."
+   ],
+   "Founds": [
+    "Your ankle purrs. Everybody looks at your ankle.",
+    "\"I sneeze,\" somebody says, sneezing, \"only for one reason.\" They look at your sleeves. \"And there isn't one of those in Gladhaven.\""
+   ]
+  },
+  "the Lending Shelf": {
+   "Skills": [
+    "Sleight of Hand",
+    "Stealth",
+    "Investigation"
+   ],
+   "Fail": "Somebody comes past, and then comes past again. You put it back in your coat. It is a good book. It can wait.",
+   "Found": "It falls open on the floor. Somebody reads a line of it over your shoulder, and then another, and then remembers themselves. \"This is not a manual.\"",
+   "M1": {
+    "Text": "Hide a book behind the lift's safety notice.",
+    "Pass": "The notice says IN THE EVENT OF A FIRE, READ THIS. Behind it there is now something to read."
+   },
+   "M2": {
+    "Text": "Leave a book in the bread bin.",
+    "Pass": "Nobody from upstairs will look for a book in a bread bin. The next member will look there for bread, and be late for work."
+   },
+   "M3": {
+    "Text": "Put a book in the pocket of a coat that nobody has collected.",
+    "Pass": "It is a long coat and a short book. The ticket on the coat is six years old. Whoever comes for it will be a reader. Nobody else would leave it that long."
+   },
+   "M4": {
+    "Text": "Leave a book on the landing where people stop for breath.",
+    "Pass": "You prop it open at the place where it gets good. It is a cruel thing to do to somebody with nine floors to go."
+   },
+   "M5": {
+    "Text": "Swap one of the waiting room's leaflets for a book.",
+    "Pass": "It still has the leaflet's cover on: SITTING, A GUIDE. Inside there is a shipwreck. A person in the third chair turns a page, sits up, and misses their turn."
+   },
+   "M6": {
+    "Text": "File a book, correctly.",
+    "Pass": "You file it under what it is about, which is a girl and a river. Wellness files people under what is wrong with them. Nobody will ever find it there, except somebody looking for a river."
+   },
+   "Fails": [
+    "There is a leaflet in the gap where you were going to put it. ARE YOU SITTING COMFORTABLY? it says. You keep the book.",
+    "You open it, to be sure that it is the right one, and it is ten minutes later, and there are people."
+   ],
+   "Founds": [
+    "\"What happens at the end?\" somebody asks behind you. You tell them before you have thought.",
+    "The due date is stamped on the back of your hand. It has been there since this morning. Somebody would like to know what is due."
+   ]
+  },
+  "the Night Sky": {
+   "Skills": [
+    "Perception",
+    "Investigation",
+    "Nature"
+   ],
+   "Fail": "It is fogged, or painted, or somebody has hung a notice on it about looking out of windows.",
+   "Found": "The notebook is open in your hand: forty dark pages, with dates. \"What is it a record of?\" they ask. There is no good answer. You say \"Weather\", and that is the worst one.",
+   "M1": {
+    "Text": "Look up through the grille in the lift's roof.",
+    "Pass": "A square of black, a cable, and for one second between two floors something very small and white. You write: 9:14. One. Steady."
+   },
+   "M2": {
+    "Text": "Look out of the window at the end of the corridor.",
+    "Pass": "It gives onto a painted field. The paint has a crack in it, and the crack is darker than paint. You write down the crack, and the date, and which way it leans."
+   },
+   "M3": {
+    "Text": "Wipe the steam off the laundry's window.",
+    "Pass": "The steam comes back. You get four seconds, and you use them. You write: cloud, low, going left. Nobody in the Club has ever seen it go right."
+   },
+   "M4": {
+    "Text": "Look through every window on the way up.",
+    "Pass": "Fourteen landings, fourteen windows, and thirteen of them are painted on. You write half a page about the other one.",
+    "Skills": [
+     "Perception",
+     "Athletics",
+     "Investigation"
+    ]
+   },
+   "M5": {
+    "Text": "Look up through the frosted glass over the clock.",
+    "Pass": "A light goes across it slowly, from one corner to the other, and it is not a lamp. You write down how long it took: eleven minutes. In a waiting room you have the time."
+   },
+   "M6": {
+    "Text": "Look up through the file room's ventilator.",
+    "Pass": "Four slats, and between the second and the third it is night. Every clock in the building says ten in the morning. You write down both."
+   },
+   "Fails": [
+    "There is a gap, and behind the gap there is a pipe, and on the pipe somebody has written NOT HERE EITHER.",
+    "For one moment there is a small light in it. You hold your breath. It is a small red light, and it is looking at you."
+   ],
+   "Founds": [
+    "You were pointing. You were pointing upwards, with your mouth open. It turns out that this is on the list.",
+    "\"What are you looking at?\" they ask, and look up too, and stay like that. Then they remember to be cross."
+   ]
+  },
+  "the Choir Without a Song": {
+   "Skills": [
+    "Performance",
+    "Persuasion",
+    "Etiquette"
+   ],
+   "Fail": "They smile, and hum back the third verse of the city song. It is the only tune they have room for.",
+   "Found": "You are humming. You have been humming for some time. The people near you have stopped to listen, and so has the loudspeaker.",
+   "M1": {
+    "Text": "Hum a line over the lift's music, to whoever is next to you.",
+    "Pass": "By the next floor they have it. They do not know that they have it. They will be doing the washing-up tonight, and there it will be."
+   },
+   "M2": {
+    "Text": "Teach a line to somebody with a mouthful of toast.",
+    "Pass": "They hum it back with crumbs. If anything it is better. The corridor goes quiet in the way that a room goes quiet when everybody is about to join in."
+   },
+   "M3": {
+    "Text": "Teach a line to somebody folding sheets.",
+    "Pass": "It is exactly as long as one fold. They find that out by themselves. By the ninth sheet they have found the harmony."
+   },
+   "M4": {
+    "Text": "Teach a line to whoever is climbing beside you.",
+    "Pass": "One note to a stair. They run out of breath at the high one, and laugh, which is how it was written."
+   },
+   "M5": {
+    "Text": "Teach a line to the person in the next chair.",
+    "Pass": "You do it without moving your lips. So do they. It goes along the row, chair by chair, and comes back to you from the other side with a better ending."
+   },
+   "M6": {
+    "Text": "Tap a line on the pipe, for whoever is behind the wall.",
+    "Pass": "There is a long wait. Then somebody in Wellness, and you will never know who, taps back the next one.",
+    "Skills": [
+     "Performance",
+     "Stealth"
+    ]
+   },
+   "Fails": [
+    "You get as far as breathing in, and a chime sounds, and everybody claps.",
+    "The note is there, and then a lift goes past, and takes it to another floor."
+   ],
+   "Founds": [
+    "The echo comes back a moment late, and it has a second part. That was not you. Everybody has turned round.",
+    "Somebody taps you on the shoulder. \"That's pretty,\" they say. \"What is it?\" It is the worst question there is."
+   ]
+  },
+  "the Tea Ring": {
+   "Skills": [
+    "Etiquette",
+    "Persuasion",
+    "Performance"
+   ],
+   "Fail": "The water is not hot enough. You would rather serve nothing. There are standards.",
+   "Found": "The tin is only a tin, but it smells of leaves, and the smell gets to the end of the room before you do. Somebody follows it back to your bag.",
+   "M1": {
+    "Text": "Pour a cup for the highest star in the lift.",
+    "Pass": "They have drunk what the machine gives them every morning for thirty years. They look into the cup for a while. \"It's hot,\" they say, in the voice of somebody who has been told a secret."
+   },
+   "M2": {
+    "Text": "Pour a cup for whoever runs this corridor.",
+    "Pass": "They say that nobody runs it. They say it holding out a cup, and four people move up to let them sit. You pour."
+   },
+   "M3": {
+    "Text": "Pour a cup for Dorcas Mell.",
+    "Pass": "She turns off the machines to drink it. All of them. It is eleven years since anybody heard this room. She says \"Well\", and does not touch her whistle until she has finished."
+   },
+   "M4": {
+    "Text": "Pour a cup for somebody from the Promenade, on their way down.",
+    "Pass": "They explain that they do not take things from people on the stairs. They explain it for two floors. By then the cup is empty, and they give it back with both hands."
+   },
+   "M5": {
+    "Text": "Pour a cup for whoever comes to call the names.",
+    "Pass": "They have called nine thousand names and never been offered a chair. They drink it standing, with one finger on the list, and then they ask for yours."
+   },
+   "M6": {
+    "Text": "Leave a cup on the desk of whoever signs these files.",
+    "Pass": "When you look back it has been moved to the middle of the blotter, with a form laid over it to keep it warm. The form says: SOURCE OF COMFORT. UNKNOWN. APPROVED.",
+    "Skills": [
+     "Stealth",
+     "Sleight of Hand",
+     "Etiquette"
+    ]
+   },
+   "Fails": [
+    "It boils over, very quietly, onto a form.",
+    "You have the cup, the leaves and the water, and no two of them are in the same room."
+   ],
+   "Founds": [
+    "You blow on it. It is only a small thing, to blow on a cup. Nothing that anybody is issued with here is ever that hot.",
+    "\"Milk?\" you ask, and there is a silence, and you see that you have said it to the wrong person."
+   ]
+  }
+ },
+ "Dones": [
+  "Word gets round, the way it does when nobody has said anything. Your Club's gift works twice this mission, and somebody holds a door for you, and smiles.",
+  "By supper three people have winked at you, one of them with both eyes. Your Club's gift works twice this mission. Somebody smiles at you as if they had been saving it."
+ ]
+}

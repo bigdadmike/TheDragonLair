@@ -1,0 +1,436 @@
+{
+ "_about": "Shakespeare, GEM-715 (RIFT_0.8.2_make-your-own-crew_words_SHK_v1.json): the pages of making your own crew. 'More' is Duet's, for what those pages need besides, and waits for Shakespeare's eye.",
+ "two_doors": {
+  "title": "Who Goes Down?",
+  "ready": {
+   "name": "The four from the Chronicles",
+   "text": "Marcus, Flavia, Jonah and Nyx, at level 3, and ready tonight."
+  },
+  "own": {
+   "name": "Your own",
+   "text": "Six questions each. The answers are the character."
+  },
+  "how_many": {
+   "title": "How many of them are yours?",
+   "text": "Make one, or all four. The Chronicles crew fill the empty chairs.",
+   "buttons": [
+    "One",
+    "Two",
+    "Three",
+    "All four"
+   ],
+   "note": "A suggestion. One player making four people answers 24 questions before the lift doors open. With this, six is enough. If Gandor or Duet would rather not mix, leave the page out and nothing else changes."
+  },
+  "which_chair": "Whose chair do you take?",
+  "replaces_line": "play.py line 429, 'Building your own from the book ... comes in the next build.'"
+ },
+ "on_every_page": {
+  "who": "{k} of {n}",
+  "back": "Back",
+  "suggest": "Suggest for me",
+  "suggest_all": "Suggest the rest",
+  "type_or": "Type it, or pick one",
+  "why_closed": "Pick one to go on"
+ },
+ "scores": {
+  "title": "What are you made of?",
+  "text": "Six scores. Put the best one where your work is.",
+  "roll": {
+   "name": "Roll them",
+   "text": "4d6 for each, and the lowest die goes."
+  },
+  "array": {
+   "name": "Take the array",
+   "text": "15, 14, 13, 12, 10 and 8."
+  },
+  "own_dice": "Roll four dice and type them in. I'll drop the lowest.",
+  "note": "The page goes after the class, so that 'where your work is' means something."
+ },
+ "six": [
+  {
+   "page": 1,
+   "title": "Where were you standing?",
+   "ask": "The Second Rift, two years ago. Where were you standing, and what did you see?",
+   "next": "Next: what it did to you",
+   "origins": {
+    "Human": "You were born. Nobody grew you or built you, and you notice how often people ask.",
+    "Lazarus-born": "You came out of a tank. Somebody had your face before you did, and your hands remember what theirs could do.",
+    "Vaultborn": "The first air you breathed was down there. You always know which way is down.",
+    "Synthetic": "You woke up in a machine, and you have been polite about it ever since.",
+    "Riftborn": "You stood nearer to the light than anybody should. It gave you something, and it did not ask first."
+   },
+   "saw": {
+    "prompt": "What did you see?",
+    "picks": [
+     "A whole street looking up, and nobody making a sound.",
+     "My own shadow, green, on the wrong side of me.",
+     "A bus with its lights on and nobody in it, going up.",
+     "Every screen in the city showing the same door.",
+     "Nothing. I was asleep. I have never told anybody.",
+     "The sea go back, and stay back for a while."
+    ]
+   }
+  },
+  {
+   "page": 2,
+   "title": "What changed in you?",
+   "ask": "When the light came, what changed in you?",
+   "next": "Next: who taught you",
+   "affinity": {
+    "Low": "It barely touched you.",
+    "Moderate": "It knows your name.",
+    "High": "It lives in you."
+   },
+   "feels": {
+    "prompt": "What does it feel like when the breach is near?",
+    "picks": [
+     "Like somebody about to speak.",
+     "Teeth. All of them, a little.",
+     "Warm. That is the worst of it.",
+     "As if I had left a tap on.",
+     "I can hear people thinking of leaving."
+    ]
+   },
+   "shut": "{origin} can't take this one."
+  },
+  {
+   "page": 3,
+   "title": "Who taught you?",
+   "ask": "Who showed you how to survive the last two years, and what did it cost them?",
+   "next": "Next: what you owe",
+   "classes": {
+    "Riftblade": "A blade that burns, and a step that isn't quite yours.",
+    "Vaultbreaker": "Every door has a way in. You are usually it.",
+    "Riftwalker": "People remember that somebody was there. They never remember who.",
+    "Breacher": "You are the door, and also what comes through it.",
+    "Null-Tech": "The breach says yes to everybody. You say no.",
+    "Technowarlock": "Old glyphs, new code, and a price for both.",
+    "Technomancer": "You have the net, and a small loud drone that likes you.",
+    "Breach Medic": "They get up again because you say so."
+   },
+   "teacher": {
+    "prompt": "Your teacher's name",
+    "picks": [
+     "Sister Ondine",
+     "Old Varga",
+     "Teodor Lisk",
+     "Mags from the skyrail",
+     "Dr Amparo Reyes",
+     "They never told me"
+    ],
+    "fate": [
+     "Alive",
+     "Dead",
+     "Missing"
+    ],
+    "fate_after": {
+     "Alive": "Good. They will want to know how it went.",
+     "Dead": "Then somebody ought to do it properly.",
+     "Missing": "Nobody has looked in the right place yet."
+    }
+   }
+  },
+  {
+   "page": 4,
+   "title": "What do you owe?",
+   "ask": "Which power do you owe, and what for?",
+   "next": "Next: your pockets",
+   "powers": {
+    "The Resistance": "They got you out once, and lost somebody doing it.",
+    "The Syndicate": "They paid for something. They have the receipt.",
+    "The Riftguard": "They let you through a line they were meant to hold.",
+    "Sekhet's Guard": "They kept a secret of yours. They are very good at keeping.",
+    "The Vaultbreakers": "They came down for you, when that was not the job."
+   },
+   "owe": {
+    "prompt": "What do you owe them for?",
+    "picks": [
+     "A door left open.",
+     "My brother's name, off a list.",
+     "Three weeks in a bed, and no questions.",
+     "A crate I was meant to deliver.",
+     "They know. I am still waiting to hear."
+    ]
+   },
+   "small": "One job you can't refuse, once."
+  },
+  {
+   "page": 5,
+   "title": "Empty your pockets",
+   "ask": "Empty your pockets on the table. What is the one thing you would go back for?",
+   "next": "Next: the one beside you",
+   "thing": {
+    "prompt": "The one thing",
+    "picks": [
+     "a key to a flat that isn't there",
+     "a photograph, folded so that one face shows",
+     "a watch that runs backwards near a vault",
+     "somebody else's dog tag",
+     "half a train ticket",
+     "a tin whistle",
+     "a button from a good coat"
+    ]
+   },
+   "small": "If it is ever lost, you will get your chance to fetch it.",
+   "note": "Small first letter and no full stop. These go into {pockets} and {strangest} in 'Empty Your Pockets', where the fixer taps the strangest."
+  },
+  {
+   "page": 6,
+   "title": "The one beside you",
+   "ask": "Look at {other}. Say one sentence that ties you to them.",
+   "next": "Next: here you are",
+   "bond": {
+    "prompt": "Your sentence",
+    "picks": [
+     "I owe you my life.",
+     "You were there when my teacher died.",
+     "I do not trust you, and I need you.",
+     "You laugh at the right moments.",
+     "You still have my good knife.",
+     "One of us was lying that night. I never asked which."
+    ],
+    "teacher": {
+     "Dead": "You were there when my teacher died.",
+     "Alive": "My teacher told me to stay near you.",
+     "Missing": "You were there the night my teacher went missing."
+    }
+   },
+   "note": "{other} is the next one in the crew, whoever made them. It was 'the crew member on your left', which is right for a table and wrong for one person at a screen."
+  }
+ ],
+ "here_you_are": {
+  "title": "Here You Are",
+  "text": "{name}. {origin} {class}. {affinity_line} Taught by {teacher}, who is {fate}. Owes {power}. Would go back for {thing}.",
+  "fate_word": {
+   "Alive": "alive",
+   "Dead": "dead",
+   "Missing": "missing"
+  },
+  "teacher_unknown": "Taught by somebody who never gave a name.",
+  "change": "Change",
+  "next_one": "The next one",
+  "name": {
+   "prompt": "What do they call you?",
+   "roll": "Roll a name"
+  }
+ },
+ "names": [
+  "Ansel Brandt",
+  "Ilka Moreau",
+  "Tomas Hale",
+  "Sefa Adair",
+  "Rook Halloway",
+  "Mirela Voss",
+  "Dario Penn",
+  "Samira Holt",
+  "Oona Fell",
+  "Cassian Wray",
+  "Isolde Marsh",
+  "Bettina Crane"
+ ],
+ "last": {
+  "title": "The whole crew",
+  "ask": "One more, for all of you. Why do you go back down?",
+  "prompt": "Why do you go back down?",
+  "picks": [
+   "Somebody left a light on.",
+   "Because it has started to answer.",
+   "For the ones who didn't come up.",
+   "We are owed money.",
+   "Nobody else was asked."
+  ],
+  "button": "Go down"
+ },
+ "clash": "There is a {name} in this crew already. What do your friends call you?",
+ "More": {
+  "skills": {
+   "title": "What are you good at?",
+   "ask": "What did they teach you, and what did you teach yourself?",
+   "next": "Next: your pockets",
+   "text": "{n} from what a {class} learns.",
+   "free": "And one of any kind: {origin}.",
+   "first": "The first one you pick is the one you are best at.",
+   "have": "You have these already",
+   "trait": "And one thing most people are not:",
+   "point": "Point at a skill to read what it is for.",
+   "often": {
+    "often": "Asked for often.",
+    "some": "Asked for now and then.",
+    "seldom": "Seldom asked for."
+   },
+   "what": {
+    "Athletics": [
+     "Climbing, swimming, and holding a door that wants to open.",
+     "often"
+    ],
+    "Acrobatics": [
+     "Ledges, roofs, and landing on your feet when the floor goes.",
+     "some"
+    ],
+    "Sleight of Hand": [
+     "A thing that was in their pocket and is in yours.",
+     "some"
+    ],
+    "Stealth": [
+     "Not being seen, and not being heard leaving.",
+     "often"
+    ],
+    "Breachlore": [
+     "Knowing what the breach is doing, and why.",
+     "some"
+    ],
+    "History": [
+     "What happened here before you, and who says it did not.",
+     "some"
+    ],
+    "Investigation": [
+     "Finding what somebody hid, and seeing what does not add up.",
+     "often"
+    ],
+    "Metasphere": [
+     "Diving the net: every door and every sentry down there asks for it. One of you should have it.",
+     "often"
+    ],
+    "Nature": [
+     "Weather, water, and things that grow where they should not.",
+     "seldom"
+    ],
+    "Religion": [
+     "Old gods, new ones, and what people do for them.",
+     "seldom"
+    ],
+    "Tech": [
+     "Locks, lifts, cameras, and whatever is broken in your hand.",
+     "often"
+    ],
+    "Vaultlore": [
+     "The makers' glyphs, how a vault is built, and a vault's own doors in the net.",
+     "often"
+    ],
+    "Animal Handling": [
+     "Dogs, birds, and what the vaults did to them.",
+     "seldom"
+    ],
+    "Insight": [
+     "Hearing what somebody is not saying.",
+     "often"
+    ],
+    "Medicine": [
+     "Who can be moved, who cannot, and what they have been given.",
+     "some"
+    ],
+    "Perception": [
+     "Seeing it first.",
+     "often"
+    ],
+    "Survival": [
+     "Cold, thirst, and finding the way back up.",
+     "some"
+    ],
+    "Deception": [
+     "A lie that still stands the next morning.",
+     "often"
+    ],
+    "Intimidation": [
+     "Making it easier for them to help you than not to.",
+     "some"
+    ],
+    "Performance": [
+     "Holding a room while the others do something else.",
+     "some"
+    ],
+    "Persuasion": [
+     "Asking so that they want to say yes.",
+     "often"
+    ]
+   },
+   "edge": ", with the amber edge.",
+   "gone": "Nobody here is trained in {skills}, and those are asked for often. You can go back and change that, or go down as you are.",
+   "gone_one": "Nobody here is trained in {skill}, and it is asked for often. You can go back and change that, or go down as you are."
+  },
+  "path": {
+   "title": "Which way did you go?",
+   "ask": "Two people come out of the same teaching, and not the same. Which one are you?",
+   "text": "One of two, and for good. It gives you something now, at level 6 and at level 10.",
+   "before": "Next: your path",
+   "seven": "Whichever it is, at level 7 you will have {name}: {what}"
+  },
+  "flaws": {
+   "title": "What is wrong with you?",
+   "ask": "Everybody down here has something. You may say so, or you may keep it to yourself.",
+   "text": "One, two or none. Each costs you something, and gives a Heroic Inspiration at the start of every Part, and later every morning: a d20 of yours, rolled again. A check round takes one from the four of you.",
+   "none": "Nothing is wrong with me.",
+   "before": "Next: what is wrong with you"
+  },
+  "programs": {
+   "title": "What do you run?",
+   "ask": "Everybody in your trade writes their own. Which three did you write first?",
+   "text": "Three now, one more at level 5, and one more at 7 and at 9. You can run two between two rests.",
+   "before": "Next: your programs",
+   "what": {
+    "Ghost Loop": ["Two minutes of nobody, over and over, on every camera in the place.", "A check past cameras rolls with advantage, for you or for whoever you run it for."],
+    "Lockbreak": ["It asks the lock what it would like to be asked.", "The data keys and the seal of a vault: your check has advantage."],
+    "Firewall": ["You wrote it the week after somebody got in.", "It runs by itself: a shot that just hits you does not. In the net, any blow that just hits."],
+    "Scrambler": ["Everything they see arrives a third of a second late.", "In a fight, in place of your code: somebody's next attack is at disadvantage, unless they save."],
+    "Data Scrape": ["Every machine knows one true thing. It wants to be asked.", "A check on a console or a recording rolls with advantage."],
+    "Patch": ["For whoever has no blood to give them back.", "2d8 and your Intelligence in hit points, for somebody Synthetic."],
+    "Puppet": ["It has a motor in it, so it has a price.", "A check to talk a turret round has advantage. In a fight, make one yours."]
+   }
+  },
+  "traits": {
+   "Annunaki Blood": [
+    "Something old in your line.",
+    "Vaultlore"
+   ],
+   "Breach Affinity": [
+    "It knows you a little better than it should.",
+    "Your affinity is one step higher"
+   ],
+   "Breachfire Conduit": [
+    "It goes through you, and some of it stays.",
+    "One more Breach Point"
+   ]
+  },
+  "origin_gives": {
+   "Human": "One more skill, and one thing most people are not.",
+   "Lazarus-born": "One more skill: your original's.",
+   "Vaultborn": "Metasphere: your voice carries there. Breach surges hurt you half as much.",
+   "Synthetic": "Metasphere: you were there first. You mend yourself a little at every short rest.",
+   "Riftborn": "One more Breach Point."
+  },
+  "affinity_gives": {
+   "Low": "No extra Breach Points",
+   "Moderate": "1 more Breach Point",
+   "High": "2 more Breach Points. And it knows you: when it breaks into a fight, your save is 2 harder"
+  },
+  "power_gives": "They taught you {skill}.",
+  "fight": {
+   "Riftblade": "A Breach Point makes a blow burn: 1d8 more. From level 5, two blows a turn.",
+   "Vaultbreaker": "You find the gap: 2d6 more, once a fight before the city, and once a turn in it. From level 5 the first blow that lands on you in a round does half.",
+   "Riftwalker": "1d6 more when they never saw you come. Ghost Step: once a turn, out of sight or out of reach. From level 5, two blows a turn.",
+   "Breacher": "Three charges a day, and each one catches two of them. From level 5, two shots a turn.",
+   "Null-Tech": "1d6 more against anything built. Twice a day you raise a field: breach surges do half to everybody in it.",
+   "Technowarlock": "A lance of breachfire, and four rites a day. Each rite catches two of them.",
+   "Technomancer": "Shock code, and the drone strikes too. And programs, twice between two rests: loop a camera, open a lock, turn a hit into a miss.",
+   "Breach Medic": "A pistol, and six medkit dice a day. You use them when somebody is badly hurt. Twice a day you can take Strain off somebody."
+  },
+  "facts": "Works by {key}. Hit die d{die}.",
+  "swap": "Press two to change them over.",
+  "shape": "And where you were standing shaped you: 2 more here, and 1 more there.",
+  "someone": "the one beside you",
+  "not_rolled": "Not yet",
+  "doors_ask": "Four go down tonight.",
+  "chair_left": "{n} more",
+  "chair_text": "The others keep theirs.",
+  "aside_one": "{names} stays up top tonight.",
+  "aside": "{names} stay up top tonight.",
+  "one_in_front": "Only {name} stands in front.",
+  "nobody_in_front": [
+   "Nobody in this crew stands in front. Somebody will have to learn.",
+   "The hard fights will be hard. You can go down as you are."
+  ],
+  "colour": "Your colour at the table",
+  "breach_points": "Breach Points are what the breach will lend you. They make some blows burn, and in the net each one buys a second d20. A night's sleep brings them all back.",
+  "see": "Press a face to go back to them."
+ }
+}

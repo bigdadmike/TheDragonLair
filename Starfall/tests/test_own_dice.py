@@ -10,7 +10,7 @@ from starfall import game  # noqa: E402
 
 try:
     import tkinter as tk
-    _root = tk.Tk()
+    _root = getattr(tk, '_default_root', None) or tk.Tk()          # one window for every test file: pictures belong to the first
     _root.withdraw()
 except Exception:                        # no display: the window tests are skipped, the game's are not
     _root = None

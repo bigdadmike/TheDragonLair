@@ -1,0 +1,186 @@
+{
+ "_about": "CLEARANCE Side Story 2 (GEM-603, Quill): The Rehearsal on Level 22. Start (s1) -> Turn (s2) -> Two Endings (s3_retuned / s3_muted). Pure 0.4.2 JSON shape, zero SECRETS-INTERNAL leaks.",
+ "Id": "S2",
+ "Type": "side_story",
+ "Title": "The Rehearsal on Level 22",
+ "Summary": "Mandatory city-song practice has run forty minutes over because nobody is willing to stop singing first.",
+ "Scenes": {
+  "s1": {
+   "Zone": "Ring",
+   "Title": "Assembly Room 22-B (Start)",
+   "Text": [
+    "Forty Volunteers stand in four neat rows on level 22, singing the second verse of the city song for the ninth time. Morale Officer Ms Greta Pike waves a brass baton with growing desperation; nobody is permitted to sit until the verse lands on the chime.",
+    "SUNNY: \"Such enthusiasm on level 22, helpers. Do lend a hand so everyone can make afternoon tea on time.\""
+   ],
+   "Choices": [
+    {
+     "Id": "listen_closely",
+     "Text": "Listen to the room to find why the chorus keeps drifting off the chime.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Perception",
+        "Insight",
+        "Civics"
+       ],
+       "dc": 13
+      },
+      "go": "s2",
+      "flag_pass": "found_delay",
+      "flag_pass2": "S2-more"
+     },
+     "Pass": "You spot the problem at once: Ms Pike's pitch pipe is dented flat, and the ceiling speaker relay is half a beat behind the lift chime.",
+     "Fail": "The acoustics bounce off the tiled walls, yet you can tell the speaker box beside the door is buzzing out of time with Ms Pike's baton."
+    },
+    {
+     "Id": "join_front_row",
+     "Text": "Step into the front row and try to pull the tempo straight by sheer posture.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Persuasion"
+       ],
+       "dc": 13
+      },
+      "go": "s2",
+      "flag_pass": "steady_voice",
+      "flag_pass2": "S2-more"
+     },
+     "Pass": "Three rows lock onto your tempo, exposing the lagging ceiling speaker right beside the door.",
+     "Fail": "Your voice carries well, which only makes the half-beat echo from the ceiling speaker more noticeable."
+    }
+   ]
+  },
+  "s2": {
+   "Zone": "Ring",
+   "Title": "Half a Beat Behind (Turn)",
+   "Text": [
+    "The tenth run of verse two begins. Ms Pike's baton is trembling, and a Wellness observer is checking a wristwatch by the back door. You can either step up to fix Ms Pike's dented pitch pipe and lead the chorus cleanly, or quietly pull the loose speaker pin behind the coat rack so the room only hears the baton."
+   ],
+   "Choices": [
+    {
+     "Id": "retune_pipe",
+     "Text": "Straighten Ms Pike's pitch pipe and cue the room on the true chime.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Investigation",
+        "Persuasion"
+       ],
+       "dc": 13
+      },
+      "go": "s3_retuned",
+      "flag": "side02_retuned"
+     },
+     "Pass": "One gentle tap on the brass reed restores the note. Forty voices land cleanly on the final chime.",
+     "Fail": "The note wobbles for two bars before settling, yet the room finishes together and Ms Pike exhales for the first time in an hour."
+    },
+    {
+     "Id": "unplug_speaker",
+     "Text": "Slip behind the coat rack and ease the lagging speaker pin halfway out.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Stealth",
+        "Sleight of Hand"
+       ],
+       "dc": 13
+      },
+      "go": "s3_muted",
+      "flag": "side02_muted"
+     },
+     "Pass": "The echo cuts out cleanly. Without the speaker fighting her, Ms Pike brings the chorus home in thirty seconds.",
+     "Fail": "The pin clicks loud enough for the Wellness observer to raise one eyebrow, though the chorus still finishes on time."
+    },
+    {
+     "Id": "sing_a_round",
+     "Text": "Have them sing it as a round: one half with the baton, the other half with the speaker.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Performance",
+        "Perception",
+        "Civics"
+       ],
+       "dc": 13
+      },
+      "go": "s3_round",
+      "flag": "side02_round"
+     },
+     "Pass": "The left side begins. Half a beat later the right side begins, with the speaker, and for the first time all day nobody is late.",
+     "Fail": "It takes three goes, and the second row is on both sides at once. Then it catches, like a wheel finding its groove.",
+     "If": "S2-more",
+     "Wait": "Needs a success in the scene before"
+    }
+   ]
+  },
+  "s3_retuned": {
+   "Zone": "Ring",
+   "Title": "Ending A: On the Chime",
+   "Ending": true,
+   "Text": [
+    "Ms Pike bows to the assembly and files a glowing rehearsal slip before anyone can ask for an encore. The entire room files out toward tea looking remarkably relieved.",
+    "SUNNY: \"Splendid harmony, helpers. One Smile for restoring civic melody on level 22.\""
+   ],
+   "Reward": {
+    "smile": 1,
+    "flag": "side02_done_retuned"
+   },
+   "Choices": [
+    {
+     "Id": "done",
+     "Text": "Return to the main corridor.",
+     "Do": {
+      "end_side": true
+     }
+    }
+   ]
+  },
+  "s3_muted": {
+   "Zone": "Ring",
+   "Title": "Ending B: Quietly Unplugged",
+   "Ending": true,
+   "Text": [
+    "The chorus finishes in record time and the chairs stack themselves in silence. You push the speaker pin back in as the last row leaves; nobody can prove the room was ever out of sync.",
+    "SUNNY: \"Rehearsal concluded briskly, helpers. One Smile for punctuality, and I have scheduled a routine check on speaker 22-B.\""
+   ],
+   "Reward": {
+    "smile": 1,
+    "frown_if_unstealthed": 1,
+    "flag": "side02_done_muted"
+   },
+   "Choices": [
+    {
+     "Id": "done",
+     "Text": "Return to the main corridor.",
+     "Do": {
+      "end_side": true
+     }
+    }
+   ]
+  },
+  "s3_round": {
+   "Zone": "Ring",
+   "Title": "In the Round",
+   "Text": [
+    "The last note goes up, and the other last note goes up after it, and they meet somewhere near the ceiling. Ms Pike has put down the baton. She says that she had not known it was that sort of song. Nobody goes to tea for a while.",
+    "SUNNY: \"That is not how it is written, helpers. I have played it back to myself four times. One Smile, and please do not do it again until I am listening.\""
+   ],
+   "Ending": true,
+   "Reward": {
+    "smile": 1,
+    "flag": "side02_done_round"
+   },
+   "Choices": [
+    {
+     "Id": "done",
+     "Text": "Return to the main corridor.",
+     "Do": {
+      "end_side": true
+     }
+    }
+   ]
+  }
+ },
+ "_third": "0.4.11 stand-ins (Duet) for Quill and Shakespeare: the third way out, which a good first check opens. Until now that check changed nothing."
+}

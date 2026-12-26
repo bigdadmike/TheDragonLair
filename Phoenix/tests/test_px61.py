@@ -1,4 +1,4 @@
-"""PX-61 (Gandor desk 12-09): P-3, Vault 43, Parts 10 to 13 (story\\P-3_parts-10-on_table.md; words are stand-ins for PX-62)."""
+"""PX-61 (Gandor desk 12-09): P-3, Deep 43, Parts 10 to 13 (story\\P-3_parts-10-on_table.md; words are stand-ins for PX-62)."""
 import os
 import sys
 import unittest
@@ -16,7 +16,7 @@ class VaultFortyThree(unittest.TestCase):
             self.assertEqual(st['Screen'], 'end', seed)
             self.assertIn('heard-greta', st['Flags'])
             self.assertTrue(all(h['Level'] == 6 for h in st['Crew']))   # PX-71: the game now ends after P-4
-            self.assertIn('Day two. Vault 43. We went down, and we came back up.', st['Journal'])
+            self.assertIn('Day two. Deep 43. We went down, and we came back up.', st['Journal'])
 
     def test_the_card_makes_face_easier(self):
         st = start_at('p10')

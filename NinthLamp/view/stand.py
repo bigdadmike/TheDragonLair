@@ -116,8 +116,8 @@ def of_token(k, t):
 
 
 # 0.18.2 (hand-play): drawn figures of a few squares stood among painted ones on every board. Until somebody nameless has a painting of their own
-# they borrow one: pale for the dead, warm for the living, some of them turned about ("~"). Nobody with a name borrows, and nobody is borrowed from
-# who has one. A file standee_<their name>.png takes its place, as ever.
+# they borrow one: pale for the dead, warm for the living, some of them turned about ("~"). In a fight nobody with a name borrows, and nobody
+# is borrowed from who has one; in the talks one does, Captain Amory (LENT, below). A file standee_<their name>.png takes its place, as ever.
 DEAD, WORN, WARM = (170, 194, 230, 26, 34, 48), (192, 186, 208, 26, 26, 36), (255, 240, 214, 16, 10, 4)
 CROWD = [('the-shepherd', DEAD), ('the-schoolmaster-with-the-slate', DEAD), ('the-woman-in-the-wedding-dress', DEAD), ('a-drowned-sailor', DEAD),
          ('the-schoolmaster-with-the-slate~', WORN), ('the-shepherd~', WORN), ('a-drowned-sailor~', WORN), ('the-woman-in-the-wedding-dress~', WORN)]
@@ -127,7 +127,9 @@ LOANS = [('clerk', [('the-schoolmaster-with-the-slate', WARM), ('the-schoolmaste
          ('^a livery dead|^a door guard', [('a-soldier-of-the-host', (196, 206, 232, 30, 34, 46)), ('a-soldier-of-the-host~', (212, 206, 222, 30, 30, 38))]),
          ("^the king's servant$|^the undercroft guardian$", [('the-door-guardian', (206, 214, 236, 24, 28, 40))]),
          ('bargeman', [('a-drowned-sailor', DEAD)]), ('drover', [('the-shepherd~', DEAD)]), ('old woman with the empty', [('the-woman-in-the-wedding-dress', (120, 124, 150, 20, 22, 30))]),
-         ('^the man in the cellar$', [('the-shepherd', DEAD)])]
+         ('^the man in the cellar$', [('the-shepherd', DEAD)]),
+         ('^a walker with letters$', [('the-schoolmaster-with-the-slate~', DEAD)]), ('^a walker with a bundle$', [('the-woman-in-the-wedding-dress~', WORN)]),      # 0.18.3 (NetRunner): the
+         ('^a walker with a jar$', [('a-drowned-sailor~', DEAD)]), ("^a walker with a child's shoe$", [('the-shepherd', WORN)])]                                        # last three still drawn
 
 
 # and three of the talks: two whom the story calls by what they do, and a soldier of the Host who is one, whatever his rank

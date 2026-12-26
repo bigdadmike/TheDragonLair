@@ -27,7 +27,7 @@ import pygame  # noqa: E402
 import letters  # noqa: E402
 import stand  # noqa: E402      # GEM-721: standees, their bases, the place behind them, a die to look at
 
-from ninthlamp import fight as fight_mod, looks, powers, rng, rules, saves, speech, world  # noqa: E402
+from ninthlamp import carried, fight as fight_mod, looks, powers, rng, rules, saves, speech, world  # noqa: E402
 try:                                                            # ART-09
     from view.light2d import ShadowCache, solid_of, rim, blocked  # noqa: E402
 except ImportError:
@@ -58,13 +58,14 @@ COLS, ROWS = 19, 13
 PANEL = 190
 W, H = COLS * TS, ROWS * TS + PANEL
 SAVE = os.path.join(HERE, '..', 'saves', 'quick.json')
-KEYS_LINE = 'Click or arrows walk   T talk   J journal   L lives   F5 save   F9 load   F11 full screen   Esc quit'   # the PC's key line (NL-44)
-FIGHT_KEYS_LINE = 'Click or arrows move   A attack   C, V, B abilities   Space end turn   Page Up older news   J journal   L lives'
-WEB_KEYS_LINE = 'Click or arrows walk   T talk   J journal   L lives   The game saves itself; Save file keeps a copy'
+KEYS_LINE = 'Click or arrows walk   T talk   J journal   L lives   P pack   F5 save   F9 load   F11 full screen   Esc quit'   # the PC's key line (NL-44)
+FIGHT_KEYS_LINE = 'Click or arrows move   A attack   C, V, B abilities   Space end turn   Page Up older news   J journal   L lives   P pack'
+WEB_KEYS_LINE = 'Click or arrows walk   T talk   J journal   L lives   P pack   The game saves itself; Save file keeps a copy'
 FILE_KEYS = (pygame.K_F5, pygame.K_F9)                           # GEM-521: read before a scene, a talk or a die takes the key
 TURN_ON = (pygame.K_PAGEDOWN, pygame.K_RIGHT, pygame.K_DOWN)        # GEM-523: a long text turns its pages
 TURN_BACK = (pygame.K_PAGEUP, pygame.K_LEFT, pygame.K_UP, pygame.K_BACKSPACE)
-PAGE_KEYS = (pygame.K_j, pygame.K_l)                             # the journal and the lives: in a scene too
+PAGE_KEYS = (pygame.K_j, pygame.K_l, pygame.K_p)                 # the journal, the lives and the pack: in a scene too
+PACK = 'pack'                                                    # 0.18.3: journal_open holds this while what they carry is open
 CARRY_ROWS = 5                                                   # how many companies the first screen shows at once
 
 PAL = {
@@ -720,6 +721,7 @@ def swing_frame(p, a, b, cs, hit):
     return out
 
 
+NUMBERED = re.compile(r'\b[Aa]n? ((?:door guard|livery dead|soldier of the Host) \d+)\b')
 SWUNG = re.compile(r'^\[ROLL\] (.+?), .+? at (.+?): .*\. (HIT|MISS)\.$')
 DARTED = re.compile(r'^\[ROLL\] (.+?), .+?, dart \d at (.+?): .*(not miss)\.$')      # 0.16.0: a dart of Magic Missile
 
@@ -774,6 +776,8 @@ class View(object):
         self.auto_said = ''               # a failed autosave is said once, not at every scene
         self.leaving = False              # the question before the window closes
         self.leave_rects = []             # [(pygame.Rect, True leave | False stay)]
+        self.making = self.made = ''      # 0.18.3: the file of the company being made; and of the one that has just set out
+        self.making_was = None
         self.setup_note = ''              # one line on the first screen: a save that would not open
         self.window = None                # GEM-523: the window our canvas is laid on (view/window.py), set by main(); None in the browser and in tests
         self.scene_at = None              # (what is on screen, page, how many): a scene too long for its box turns its pages
@@ -879,7 +883,7 @@ class View(object):
         if self.shelf is None:
             return
         try:
-            self.kept = self.shelf.companies()
+            self.kept = self.shelf.on_the_shelf()
         except (saves.SaveRefused, OSError):
             self.kept = []
         self.kept_at = 0
@@ -893,7 +897,7 @@ class View(object):
         got = self.__dict__.setdefault('_parties', {})
         if c not in got:
             try:
-                got[c] = self.shelf.carry_on(c)[0].party
+                got[c] = looks.build_party(self.shelf.making(c)) if c.startswith(self.shelf.MAKING) else self.shelf.carry_on(c)[0].party
             except Exception:                                      # it says so when it is opened
                 got[c] = []
         return got[c]
@@ -911,6 +915,7 @@ class View(object):
         flip, pygame.display.flip = pygame.display.flip, lambda: None
         try:
             self.w, self.setup, self.journal_open, self.life_open, self.ask_die, self.typed, self.leaving = nw, None, False, None, None, '', False
+            self.making, self.making_was, self.made = '', None, ''      # a half made company stays in its file
             self.stop_walk()
             self.fx = []                                     # a blow in flight belongs to the fight left behind
             rules.STYLE = nw.style
@@ -932,6 +937,9 @@ class View(object):
     def carry_on(self, i):
         """The first screen: open the i-th company."""
         try:
+            if self.kept[i][0].startswith(self.shelf.MAKING):         # 0.18.3: not a company yet
+                self.setup, self.making, self.making_was, self.setup_note = self.shelf.making(self.kept[i][0]), self.kept[i][0], None, ''
+                return
             nw, dice, info = self.shelf.carry_on(self.kept[i][0])
             self.take(nw, dice, ([info.why] if info.why else []) + ['Carried on. %s.' % saves.name_of(nw)])
         except saves.SaveRefused as no:
@@ -944,7 +952,9 @@ class View(object):
 
     def autosave(self, now=False):
         """Once a frame (main): the game keeps itself whenever a scene opens or is answered, and on the way out (now)."""
-        if self.shelf is None or self.setup or not saves.can_keep(self.w):
+        if self.shelf is not None and self.setup:
+            return self.keep_making()
+        if self.shelf is None or not saves.can_keep(self.w):
             return
         m = self.moment()
         if m == self.auto_seen and not now:
@@ -953,15 +963,39 @@ class View(object):
         try:
             self.shelf.autokeep(self.w)
             self.auto_said = ''
+            if self.made:                                            # they are kept as a company from now on
+                self.shelf.made(self.made)
+                self.made = ''
         except saves.SaveRefused as no:
             if str(no) != self.auto_said:
                 self.auto_said = str(no)
                 self.say([str(no)])
 
+    def keep_making(self):
+        """0.18.3: the pages of making a company keep themselves too, from the first thing that is yours. The four as they came are not worth a file."""
+        st = self.setup
+        if st['Step'] != 'seats':
+            return
+        is_now = repr((st['Seats'], st['Seat'], st['Style'], st['Dice']))
+        if is_now == self.making_was or not (self.making or st['Seats'] != looks.new_setup()['Seats']):
+            return
+        self.making_was = is_now
+        try:
+            self.making = self.shelf.keep_making(st, self.making)
+        except saves.SaveRefused as no:
+            self.setup_note = str(no)
+
+    def new_making(self):
+        """A new company from the first screen, though one is half made: that one keeps its file, and this one starts from the four as they come."""
+        if self.making:
+            self.setup, self.making, self.making_was = looks.new_setup(), '', None
+        self.setup['Step'] = 'style'
+
     def say(self, lines):
         for l in lines:
-            if l and (len(lines) > 1 or not self.msgs or l != self.msgs[-1]):      # 0.17.0: one line, said again at once, is said once
-                self.msgs.append(l)
+            told = NUMBERED.sub(lambda m: m.group(1)[:1].upper() + m.group(1)[1:] if m.group(0)[0] == 'A' or not m.start() else m.group(1), l) if l else l       # 0.18.4: "a door guard 4" is door guard 4
+            if l and (len(lines) > 1 or not self.msgs or told != self.msgs[-1]):      # 0.17.0: one line, said again at once, is said once
+                self.msgs.append(told)
                 m = SWUNG.match(l) or DARTED.match(l)          # a blow is read from its roll line (dice shown)
                 f = getattr(self.w, 'fight', None)
                 if m and f and m.group(1) in f.b.tokens and m.group(2) in f.b.tokens:
@@ -977,6 +1011,28 @@ class View(object):
 
     dice, dice_at, dice_old = (), 0, False                       # the d20s last told, and when
 
+    def who_rolled(self, said, names=()):
+        """0.18.4 (by count): whose die it is. "Galen shoves a door guard 3 back toward the door (Athletics)" is Galen's."""
+        low = said.lower()
+        got = max((n for n in list(names) + [p['Name'] for p in self.w.party] if low == n.lower() or low.startswith(n.lower() + ' ')), key=len, default=None)
+        return said[:len(got)] if got else said
+
+    def short_name(self, name, wide):
+        """A name that has to go in a narrow place: the article goes first, then words from the middle. Its number stays: it is how you tell them apart."""
+        fits = lambda t: self.small.size(t)[0] <= wide
+        name = name[:1].upper() + name[1:]
+        if fits(name):
+            return name
+        w = name.split(' ')
+        if w[0] in ('A', 'An', 'The'):
+            w = [w[1][:1].upper() + w[1][1:]] + w[2:]
+        n = [w.pop()] if w[-1].isdigit() else []
+        while len(w) > 1 and not fits(' '.join(w + n)):
+            w.pop()
+            while len(w) > 1 and w[-1] in ('of', 'the', 'in', 'with', 'who', 'a', 'and'):
+                w.pop()
+        return self.short(' '.join(w + n), wide)
+
     def draw_dice(self, cx, y, size, many=5, words=True):
         """GEM-721: the last d20s told, one under another: they turn a moment, then lie still. A foe's is cold."""
         sides = {k: t['Side'] for k, t in self.w.fight.b.tokens.items()} if self.w.fight else {}
@@ -985,12 +1041,13 @@ class View(object):
             age = self.t - self.dice_at - i * 5
             if age < 0:
                 break
-            foe = lower.get(d['Who'].lower()) == 'foe'
+            who = self.who_rolled(d['Who'], lower)
+            foe = lower.get(who.lower()) == 'foe'
             still = age >= 14
             n = d['N'] if still else 1 + (_seed('die', i, age // 2, self.dice_at) % 20)
             stand.die(self.screen, cx, y + size, size, n, self.big, cold=foe, turn=0 if still else age * 23)
             if words:
-                for j, (l, c) in enumerate(((self.short(d['Who'][:1].upper() + d['Who'][1:], 138), DIM), (d['End'] if still else '', INK if d['End'] == 'initiative' else GOLD if not foe else (170, 190, 220)))):
+                for j, (l, c) in enumerate(((self.short_name(who, 138), DIM), (d['End'] if still else '', INK if d['End'] == 'initiative' else GOLD if not foe else (170, 190, 220)))):
                     if l:
                         img = self.small.render(l, True, c)
                         self.screen.blit(img, (cx - img.get_width() // 2, y + size * 2 + 3 + j * 17))
@@ -1535,7 +1592,14 @@ class View(object):
         me = looks.build_party(st)[st['Seat']]
         st['Row'] = min(st['Row'], len(rows) - 1)
         self.panel(pygame.Rect(24, y - 6, W - 48, H - y - 56))
-        scr.blit(self.font.render('The company: hero %d of 4.   Make them yours, or leave them as they are.' % (st['Seat'] + 1), True, INK), (40, y + 4))
+        btn_img = self.small.render('F4  Take the Four Lamplighters', True, GOLD)       # 0.18.5 (P1_GEM-735): one-click ready-made party front-and-center
+        btn = pygame.Rect(W - btn_img.get_width() - 56, 12, btn_img.get_width() + 32, 32)
+        self.panel(btn, True)
+        scr.blit(btn_img, (btn.x + 16, btn.y + 8))
+        self.setup_rects.append((btn, ('ready', 0)))
+        cue = 'Hero %d of 4. Ready to walk? Take the Four Lamplighters (ready-made) or build your own company (4 heroes). You can rename anyone before you leave.' % (st['Seat'] + 1)
+        for ci, cl in enumerate(self.wrap(cue, self.fine, W - 80)[:2]):
+            scr.blit(self.fine.render(cl, True, INK), (40, y + 1 + 16 * ci))
         for i, s2 in enumerate(st['Seats']):                       # the four seats along the top
             fx = 40 + i * 76
             scr.blit(face(s2, 64), (fx, y + 36))
@@ -1608,7 +1672,8 @@ class View(object):
         r = pygame.Rect(rx - 8, ry + 4, W - rx - 24, H - 74 - ry)
         pygame.draw.rect(scr, (32, 27, 38), r, border_radius=6)
         pygame.draw.rect(scr, (120, 104, 70), r, 1, border_radius=6)
-        scr.blit(self.font.render(head, True, GOLD), (r.x + 12, r.y + 9))
+        f2 = self.font if self.font.size(head)[0] <= r.w - 22 else self.small        # 0.18.4: "four of ten, and two from before" ran out of its box
+        scr.blit(f2.render(head, True, GOLD), (r.x + 12, r.y + 9))
         yy = r.y + 38
         for f2, step in ((self.font, 25), (self.small, 19), (self.fine, 16)):       # the largest type in which it all fits
             lines = sum((self.wrap(t, f2, r.w - 26) for t in said), [])
@@ -1672,7 +1737,7 @@ class View(object):
         w = self.w
         x, y, wd = 150, 200, W - 300
         if self.setup:
-            said = ('Your companies are kept as they are.' if self.kept else 'Nothing is lost: no company has set out yet.') if self.setup['Step'] == 'welcome' else 'The company you are making has not set out, so it is not kept.'
+            said = ('Your companies are kept as they are.' if self.kept else 'Nothing is lost: no company has set out yet.') if self.setup['Step'] == 'welcome' else ('The company you are making is kept as it stands. You find it on the first screen.' if self.making else 'Nothing is lost: you have not changed anybody yet.')
         elif saves.can_keep(w):
             said = 'Your company is kept as it stands. "Carry on" brings you back here.'
         elif w.fight:
@@ -1939,12 +2004,16 @@ class View(object):
             self.grow_open()                                         # 0.18.0: when what the night said has been read
         if w.scene and w.scene.get('Stage') == 'fight' and w.fight:
             self.draw_fight()
+            if self.journal_open:                                    # 0.18.3: the pages open over a fight too
+                self.draw_pack() if self.journal_open == PACK else self.draw_journal()
+            elif self.life_open is not None:
+                self.draw_life()
         elif self.grow:
             self.grow_rects = []
             self.draw_growth(self.grow, pygame.Rect(40, 24, W - 80, ROWS * TS - 48), self.grow.hero, self.grow_rects, 'Later')
             self.screen.blit(self.small.render(GROW_KEYS + 'Esc: later', True, DIM), (276, ROWS * TS - 54))
         elif self.journal_open:                                      # GEM-521: over a scene too, and over the price
-            self.draw_journal()
+            self.draw_pack() if self.journal_open == PACK else self.draw_journal()
         elif self.life_open is not None:
             self.draw_life()
         elif w.scene and w.scene.get('Stage') == 'choose':
@@ -2080,6 +2149,8 @@ class View(object):
             keys = 'You are reading older news.   Page Down, or the wheel, for newer'
         else:
             keys = KEYS_LINE if not fz else FIGHT_KEYS_LINE     # NL-44: the browser copy sets its own (web/main.py)
+            if fz and w.fight and w.fight.can_light():
+                keys = keys.replace('   L lives', '')            # L has a use of its own then, on its button
             if not fz and w.waiting():                          # 0.18.0
                 keys = 'G something to choose   ' + keys.replace('Click or arrows walk', 'Arrows walk')
         scr.blit(self.small.render(keys, True, DIM), (12, top + PANEL - 20))
@@ -2666,6 +2737,15 @@ class View(object):
             ax, ay = ox + a['X'] * cs + cs // 2, oy + a['Y'] * cs - 30 - (self.t // 12) % 3
             pygame.draw.polygon(scr, (20, 16, 12), [(ax - 9, ay - 8), (ax + 9, ay - 8), (ax, ay + 5)])
             pygame.draw.polygon(scr, (232, 96, 74), [(ax - 6, ay - 6), (ax + 6, ay - 6), (ax, ay + 2)])
+        if greenf and not f.over:                                    # 0.18.5 (P1_GEM-735): first fight 1-line dual-win objective banner at top of 7x7 board
+            if not hasattr(self, 'banner_font'):
+                self.banner_font = letters.font(13)
+            banner = "Two ways to win: beat the owed dead, or move one hero beside the dark lamp (L) and Light it (costs 1 chosen memory, clears the Dark's count)."
+            b_img = self.banner_font.render(banner, True, GOLD)
+            br = pygame.Rect(fx0 - 14, fy0 - 24, cs * 7 + 28, 22)
+            pygame.draw.rect(scr, (28, 22, 34), br, border_radius=4)
+            pygame.draw.rect(scr, GOLD, br, 1, border_radius=4)
+            scr.blit(b_img, (br.centerx - b_img.get_width() // 2, br.y + (br.h - b_img.get_height()) // 2))
         self.name_tag(ox, oy, cs)
         for x in getattr(self, 'fx', []):                        # blades, bolts and misses go over every token
             if x['T0'] <= self.t < x['T0'] + SWING and x['Who'] in f.b.tokens and x['At'] in f.b.tokens:
@@ -2929,7 +3009,13 @@ class View(object):
         self.page_at = max(0, min(self.page_n - 1, at + d))
 
     def open_page(self, journal=False, life=None):
-        self.journal_open, self.life_open, self.page_at, self.page_n = journal, life, None, 1
+        self.journal_open, self.life_open, self.page_at, self.page_n = journal, life, 0 if journal == PACK else None, 1     # the journal and the lives open at the newest
+
+    def whose_page(self):
+        """The life that L opens: in a fight, of whoever's turn it is."""
+        f = self.w.fight
+        name = f.current() if f and f.hero_turn() else None
+        return next((i for i, h in enumerate(self.w.party) if h['Name'] == name), 0)
 
     def page_bar(self, x, y, wd, at, words):
         """The foot of a page: earlier, later, close, each a word to click, and the keys."""
@@ -2968,6 +3054,26 @@ class View(object):
             yy += 22
         self.page_bar(x, (y + most if self.page_n > 1 else yy + 34) - 30, wd, at, 'Left and Right turn   J or Esc close' if self.page_n > 1 else 'J or Esc close')
 
+    def draw_pack(self):
+        """0.18.3 (hand-play): what they carry, and what each thing is for. The game said "You have the Scale." once and never again."""
+        x, y, wd = 60, 24, W - 120
+        got, rows = carried.rows(self.w), []
+        for i, (name, what, relic) in enumerate(got):
+            if i and not relic and got[i - 1][2]:
+                rows += [('The story asks you, where one of these can be used.', DIM), (pages.On(''), DIM)]
+            rows += [(name, GOLD)] + [(pages.On('     ' + ll), INK) for ll in self.wrap(what, self.small, wd - 70)]
+        rows = rows or [('Nothing yet but what they stand up in.', DIM)]
+        most = ROWS * TS - 48
+        shown, at = self.paged(rows, (most - 44 - 46) // 22)
+        self.page_rects = []
+        self.box(x, y, wd, most if self.page_n > 1 else min(most, 100 + 22 * len(shown)))
+        self.screen.blit(self.big.render('WHAT YOU CARRY', True, GOLD), (x + 20, y + 12))
+        yy = y + 44
+        for l, col in [r for r in shown if r]:
+            self.screen.blit(self.small.render(l, True, col), (x + 20, yy))
+            yy += 22
+        self.page_bar(x, (y + most if self.page_n > 1 else yy + 34) - 30, wd, at, 'Left and Right turn   P or Esc close' if self.page_n > 1 else 'P or Esc close')
+
     def draw_life(self):
         """One hero's life so far (NL 0.5.0): the face, the sheet in a line, the threads, and what they have done."""
         w = self.w
@@ -2985,7 +3091,7 @@ class View(object):
         scr.blit(face(h, 160), (x + 20, y + 78))
         pygame.draw.rect(scr, GOLD, (x + 20, y + 78, 160, 160), 2)
         ab = h['Abilities']
-        left = ['Level %d %s %s' % (h['Level'], h['Species'], h['Class']), '%d of %d hit points' % (h['Hp'], h['MaxHp']),
+        left = ['Level %d %s %s' % (h['Level'], h['Species'], h['Class']), '%d of %d hit points' % (w.fight.tok(h['Name'])['Hp'] if w.fight and not w.fight.over else h['Hp'], h['MaxHp']),
                 '  '.join('%s %d' % (k, ab[k]) for k in list(ab)[:3]), '  '.join('%s %d' % (k, ab[k]) for k in list(ab)[3:]),
                 'Skilled: ' + ', '.join(h['Skills'])] + ['Feats: ' + ', '.join(looks.growth.feats(h))] * bool(looks.growth.feats(h)) + ['Style: ' + looks.growth.style(h)] * bool(looks.growth.style(h)) + [looks.in_a_fight(h),
                 'Memories kept: %d' % w.journal.memories(h['Name'])]
@@ -3021,7 +3127,7 @@ class View(object):
             for ll in self.wrap(l, self.small, rw):
                 scr.blit(self.small.render(ll, True, INK), (rx, ry))
                 ry += 19
-        if looks.growth.due(h) and not teller(w):
+        if looks.growth.due(h) and not teller(w) and not w.fight:
             img = self.small.render('G  Something to choose', True, GOLD)
             r = pygame.Rect(rx, ry + 3, img.get_width() + 14, 22)
             pygame.draw.rect(scr, GOLD, r, 1, border_radius=6)
@@ -3101,7 +3207,7 @@ class View(object):
                     yy += 24
             self.four_lives(x, wd, max(yy + 16, y + 236), y + ht - 62, own)
         self.chapter_rects, hover, xx = [], self.mouse(), 0
-        words = [('Enter  on to %s %d, %s' % ('interlude' if nid.startswith('in') else 'chapter', int(nid[2:]), w.title_of(nid)), 'next'), ('J  the journal', 'journal'), ('L  the lives', 'lives')]
+        words = [('Enter  on to %s %d, %s' % ('interlude' if nid.startswith('in') else 'chapter', int(nid[2:]), w.title_of(nid)), 'next'), ('J  the journal', 'journal'), ('L  the lives', 'lives'), ('P  the pack', 'pack')]
         xx = x + (wd - sum(self.small.size(t_)[0] + 40 for t_, _ in words) + 16) // 2
         for t_, cmd in words:
             img = self.small.render(t_, True, GOLD)
@@ -3136,7 +3242,7 @@ class View(object):
         self.four_lives(x, wd, max(yy + 24, y + 210), y + ht - 62, w.own_lives(), felled=False)
         yy = y + ht - 46
         self.end_rects, hover = [], self.mouse()
-        words = [('Enter  a new company', 'new'), ('J  the journal', 'journal'), ('L  the lives', 'lives')] + ([] if on_page() else [('Esc  leave', 'leave')])
+        words = [('Enter  a new company', 'new'), ('J  the journal', 'journal'), ('L  the lives', 'lives'), ('P  the pack', 'pack')] + ([] if on_page() else [('Esc  leave', 'leave')])
         xx = x + (wd - sum(self.small.size(t_)[0] + 40 for t_, _ in words) + 16) // 2
         for t_, cmd in words:
             img = self.small.render(t_, True, GOLD)
@@ -3240,13 +3346,15 @@ def handle_setup(v, ev):
             st['Row'] = len(looks.seat_rows(st['Seats'][st['Seat']]))
         else:
             st['Step'] = order[order.index(step) - 1]
+            if st['Step'] == 'welcome' and v.making:                 # it stands on the first screen now
+                v.look_for_saves()
         return True
     if step == 'welcome':
         n = len(v.kept)
         if ev.key in (pygame.K_UP, pygame.K_DOWN) and n:
             v.kept_at = (v.kept_at + (-1 if ev.key == pygame.K_UP else 1)) % (n + 1)
         elif ev.key == pygame.K_n and n:
-            st['Step'] = 'style'
+            v.new_making()
         elif pygame.K_1 <= ev.key <= pygame.K_9 and ev.key - pygame.K_1 < n:
             v.kept_at = ev.key - pygame.K_1
             v.carry_on(v.kept_at)
@@ -3256,7 +3364,7 @@ def handle_setup(v, ev):
             if v.kept_at < n:
                 v.carry_on(v.kept_at)
             else:
-                st['Step'] = 'style'
+                v.new_making()
     elif step in ('style', 'dice'):
         keys = [k for k, _, _ in looks.STYLES] if step == 'style' else [k for k, _ in looks.DICE]
         field = 'Style' if step == 'style' else 'Dice'
@@ -3273,17 +3381,22 @@ def handle_setup(v, ev):
         st['Row'] = min(st['Row'], len(rows) - 1)
         row = rows[st['Row']]
 
+        def set_out():
+            v.w = world.World(seed=new_seed(), heroes=looks.build_party(st), style=st['Style'], own_dice=(st['Dice'] != 'game'), own_fight=(st['Dice'] == 'all'))
+            v.setup, v.made, v.making, v.making_was = None, v.making, '', None
+            v.msgs = []
+            if v.shelf is not None:
+                v.shelf.new_company(v.w)                     # GEM-521: a file of its own, so the company before it stays
+
         def onward():
             if st['Seat'] < 3:
                 st['Seat'] += 1
                 st['Row'] = len(looks.seat_rows(st['Seats'][st['Seat']]))                 # 0.15.8: on "Take ... as they came", so Enter alone sets out
             else:
-                v.w = world.World(seed=new_seed(), heroes=looks.build_party(st), style=st['Style'], own_dice=(st['Dice'] != 'game'), own_fight=(st['Dice'] == 'all'))
-                v.setup = None
-                v.msgs = []
-                if v.shelf is not None:
-                    v.shelf.new_company(v.w)                     # GEM-521: a file of its own, so the company before it stays
-        if ev.key == pygame.K_UP:
+                set_out()
+        if ev.key == pygame.K_F4:                                  # 0.18.5 (P1_GEM-735): one-click / F4 Four Lamplighters ready-made party
+            set_out()
+        elif ev.key == pygame.K_UP:
             st['Row'] = (st['Row'] - 1) % len(rows)
         elif ev.key == pygame.K_DOWN:
             st['Row'] = (st['Row'] + 1) % len(rows)
@@ -3408,6 +3521,8 @@ def click_setup(v, pos):
             key(pygame.K_SPACE)
         elif what == 'grow':
             st['Ask'].note = st['Ask'].press(n)
+        elif what == 'ready':
+            key(pygame.K_F4)
         elif what == 'later':
             key(pygame.K_ESCAPE)
         return
@@ -3514,11 +3629,13 @@ def end_choice(v, what):
     """The last page's four words. A new company starts at the first screen; the one that came home stays in "Carry on"."""
     if what == 'new':
         v.autosave(now=True)
-        v.w, v.setup, v.msgs = world.World(), looks.new_setup(), []
+        v.w, v.setup, v.msgs, v.making, v.making_was = world.World(), looks.new_setup(), [], '', None
         v.open_page()
         v.look_for_saves()
     elif what == 'journal':
         v.open_page(journal=True)
+    elif what == 'pack':
+        v.open_page(journal=PACK)
     elif what == 'lives':
         v.open_page(life=0)
     elif what == 'leave':
@@ -3573,6 +3690,18 @@ def turn_key(v, w, key):
         v.turn_news(1 if key == pygame.K_PAGEUP else -1)
         return True
     return False
+
+
+def page_key(v, key):
+    """J, L and P open their page and close it; from one of them another opens. Space and Enter close whatever is open."""
+    if key == pygame.K_j:
+        v.open_page(journal=v.journal_open is not True)
+    elif key == pygame.K_p:
+        v.open_page(journal=v.journal_open != PACK and PACK)
+    elif key == pygame.K_l:
+        v.open_page(life=None if v.life_open is not None else v.whose_page())
+    elif key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER):
+        v.open_page()
 
 
 def next_chapter(v):
@@ -3637,8 +3766,8 @@ def handle(v, w, ev):
         return handle_grow(v, ev)
     if v.chapter_done() and not v.page_open() and ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
         what = next((c for r, c in v.chapter_rects if r.collidepoint(ev.pos)), None)
-        if what in ('journal', 'lives'):
-            v.open_page(**({'journal': True} if what == 'journal' else {'life': 0}))
+        if what in ('journal', 'lives', 'pack'):
+            v.open_page(**({'journal': True} if what == 'journal' else {'journal': PACK} if what == 'pack' else {'life': 0}))
             return True
     if w.over and not w.talking and not v.page_open() and ((ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1) or (ev.type == pygame.KEYDOWN and ev.key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_KP_ENTER))):
         if next_chapter(v):
@@ -3709,6 +3838,9 @@ def handle(v, w, ev):
     if v.the_end() and not v.page_open() and ev.key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_n):
         return end_choice(v, 'new')
     if w.scene and w.scene['Stage'] == 'fight':
+        if v.page_open() or (ev.key in PAGE_KEYS and not (ev.key == pygame.K_l and w.fight and w.fight.can_light())):
+            page_key(v, ev.key)                                # 0.18.3 (hand-play): the line of keys promised J and L in a fight since 0.15.5, and neither opened
+            return True
         moves = {pygame.K_UP: (0, -1), pygame.K_w: (0, -1), pygame.K_DOWN: (0, 1), pygame.K_s: (0, 1), pygame.K_LEFT: (-1, 0),
                  pygame.K_RIGHT: (1, 0), pygame.K_d: (1, 0), pygame.K_KP8: (0, -1), pygame.K_KP2: (0, 1), pygame.K_KP4: (-1, 0), pygame.K_KP6: (1, 0),
                  pygame.K_KP7: (-1, -1), pygame.K_KP9: (1, -1), pygame.K_KP1: (-1, 1), pygame.K_KP3: (1, 1)}      # 0.15.8: at a slant too
@@ -3727,12 +3859,7 @@ def handle(v, w, ev):
             v.end_turn(by_key=True)
         return True
     if w.scene and (v.page_open() or ev.key in PAGE_KEYS):   # GEM-521: the pages open over a scene; behind one, no reply is picked
-        if ev.key == pygame.K_j:
-            v.open_page(journal=not v.journal_open)
-        elif ev.key == pygame.K_l:
-            v.open_page(life=None if v.life_open is not None else 0)
-        elif ev.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER):
-            v.open_page()
+        page_key(v, ev.key)
         return True
     if w.scene and w.scene['Stage'] == 'choose':
         if pygame.K_1 <= ev.key <= pygame.K_9:
@@ -3751,10 +3878,8 @@ def handle(v, w, ev):
     elif ev.key == pygame.K_t:
         p = w.next_to()
         v.say(w.talk_start(p) if p else ['Nobody is close enough to talk to.'])
-    elif ev.key == pygame.K_l:
-        v.open_page(life=None if v.life_open is not None else 0)
-    elif ev.key == pygame.K_j:
-        v.open_page(journal=not v.journal_open)
+    elif ev.key in PAGE_KEYS:
+        page_key(v, ev.key)
     return True
 
 

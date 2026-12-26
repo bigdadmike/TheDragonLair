@@ -10,7 +10,7 @@ Mission 1 done sets c['missions'][faction] = 1 (R12's cap reads mission 2, which
 The city calls options(c) and act(c, cmd) for 'mission <ID> <WAY>'. State: c['lines'] (factions whose line the crew holds),
 c['missions'], c['mission_flags'], c['mission_wait'] (a lost First Mark may be asked again after two days)."""
 import json, os
-from . import rules, missions2
+from . import nights, rounds, rules, missions2, missions3, tally
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TRUSTED = 4
@@ -82,14 +82,15 @@ def pay(c):
 
 
 def odds(c, skills, dc):
-    o = rules.round_odds([max(rules.skill_bonus(h, s) for s in skills) for h in c['crew']], dc)
-    return {'Full': round(100 * (o['clean'] + o['works'])), 'Half': round(100 * o['cost']), 'Fewer': round(100 * o['turn'])}
+    return rounds.odds(rounds.entries(c['crew'], skills), dc)
 
 
 def options(c):
     _st(c)
     if c.get('job'):
         return []
+    if str(c.get('mission_ask', '')).startswith('GUARD-5') or c['data'].get('Act') == 3:      # 0.9.0: Havnholm's missions
+        return missions3.options(c)
     if c.get('mission_ask') or c.get('delve'):
         return missions2.options(c)
     if c['data'].get('Act') == 2:                                     # 0.8.0: the first missions are the first city's
@@ -125,17 +126,21 @@ def options(c):
                 od = odds(c, SYN_SKILLS[a['Id']], DC['SYN-1'][a['Id']])
                 o.append({'cmd': 'mission SYN-1 %s' % a['Id'], 'label': head + '%s %s (check round, DC %d)' % (a['Text'], a['Risk'], DC['SYN-1'][a['Id']]),
                           'pct': od['Full'], 'odds': od})
-    return o + missions2.options(c)
+    return o + missions2.options(c) + missions3.options(c)
 
 
 def _round(c, skills, dc, bands, out, why=None):
     res = []
-    c['dice'].round_of(len(c['crew']))
-    for h in c['crew']:
-        sk = max(skills, key=lambda s: rules.skill_bonus(h, s))
-        r = rules.check(c['dice'], rules.skill_bonus(h, sk), dc, who=h['name'], skill=sk, why=(why or {}).get(sk, ''))
+    es = rounds.entries(c['crew'], skills)
+    took = [(e['name'], e['skill'], e['bonus']) for e in es]
+    c['dice'].round_of(sum(1 + abs(rules.net(0, 0, b)) for _, _, b in took))
+    for h, (_, sk, b) in zip(c['crew'], took):
+        rounds.ran(b, h['name'], out)
+        r = rules.check(c['dice'], b, dc, who=h['name'], skill=sk, why=(why or {}).get(sk, ''))
         res.append(r)
-        out.append('[ROLL] %s, %s: d20 %d %+d = %d vs DC %d. %s' % (h['name'], sk, r['d20'], r['bonus'], r['total'], dc, 'SUCCESS' if r['ok'] else 'FAILED'))
+        out.append('[ROLL] %s, %s%s: d20 %d %+d = %d vs DC %d%s. %s' % (h['name'], sk, rules.for_what((why or {}).get(sk)), r['d20'], r['bonus'], r['total'], dc, rules.two(r), 'SUCCESS' if r['ok'] else 'FAILED'))
+    if rounds.after(c['dice'], es, res, dc, out):                     # 0.10.0
+        return _round(c, skills, dc, bands, out, why)
     o = rules.outcome_of(sum(r['successes'] for r in res), len(res))
     band = {'clean': 'FULL', 'works': 'FULL', 'cost': 'HALF', 'turn': 'FEWER'}[o]
     missed = [r['who'] for r in res if not r['ok']]
@@ -166,6 +171,8 @@ def _paid(c, mid, out, extra=0, why=''):
 
 def act(c, cmd):
     _st(c)
+    if cmd.split()[1][-1] in '56':
+        return missions3.act(c, cmd)
     if cmd.split()[1][-1] != '1':
         return missions2.act(c, cmd)
     _, mid, way = cmd.split()
@@ -196,30 +203,19 @@ def _RES_1(c, way, out):
 
 def _ZION_1(c, way, out, result=None):
     """A dive (R16 s2). The engine's careful diver runs it unless the window has (result given)."""
-    from . import metasphere
     city = _city()
     P = W()['ZION-1']
-    out.append(P['Lines']['sentries'])
-    out.append(P['Dive']['SentryTalk'])
+    byhand = c.get('window')                                       # 0.9.1: the two on the platform are met in the dive, and may be answered
+    if not byhand:
+        out.append(P['Lines']['sentries'])
+        out.append(P['Dive']['SentryTalk'])
     if result is None:
-        seed = '%s|ZION-1|%d' % (c['seed'], c['day'])
-        use_chair = city.pop_armed_thing(c, 'q45')
-        if not use_chair and city.has_thing(c, 'q45') and any(
-                h.get('integrity') is not None and h['integrity'] < rules.integrity_max(h['hp_max'], rules.prof(h['level']), h.get('net_native', False))
-                for h in c['crew']):
-            use_chair = city.use_thing(c, 'q45')
-        dv = metasphere.bot(metasphere.start(metasphere.generate(seed, 'deep', 'company', difficulty=city.table(c), sentries=ZION_SENTRIES), c['crew'], seed=seed,
-                                             chair=use_chair, loose_page=city.has_thing(c, 'q46'), thimble=city.has_thimble(c)), 'careful')
-        if use_chair:
-            out.append("Half an hour on Yusra's best chair first: every diver goes under with Integrity whole.")
-        if dv.get('loose_page_used'):
-            city.use_thing(c, 'q46')
-            out.append('The runner\'s loose page: a single road, in pencil, "if they are behind you." You start one step further ahead.')
-        city.sync_things(c)
-        result, _ = city.dive_result(dv)
-        for l in P['Dive']['NodeLooks']:
-            out.append(l)
-        out.append('The dive: %s.' % {'Full': 'in and out clean', 'Half': 'done, at a cost', 'Fewer': 'it did not reach the address'}.get(result, result))   # RIFT-26: Shakespeare 12:17 (the careful diver stays in the code)
+        result = city.mission_dive(c, '%s|ZION-1|%d' % (c['seed'], c['day']), 'company', ZION_SENTRIES, out, looks=P['Dive']['NodeLooks'],
+                                   names=('a tram stop', 'a tea room', 'a lending library'), talk=P['Lines']['sentries'] + ' ' + P['Dive']['SentryTalk'],
+                                   aim=P['Goal'], asks=P['Lines']['sentry_answers'], chair=True, got='it did not reach the address', stay='Hand it over.')
+        said = c.pop('dive_said', None)
+        if said is not None:                                       # Shakespeare's note: Aurion's last line has something to point at
+            flag(c, 'zion-1-said-%s' % ('nobody', 'you', 'not-say')[said])
     if result in ('Full', 'Half'):
         out.append(P['Dive']['Deliver'])
         out.append(P['Dive']['Answer'])
@@ -253,7 +249,7 @@ def first_mark(c, out, spend_bp=True):
     P = W()['GUARD-1']
     diff = c.get('difficulty') or c.get('style', 'thick')
     D = c['dice']
-    f = rules.Fight(c['crew'], [rules.foe(r, 'a late thing at the window', diff) for r in MARK_START], dice=D)
+    f = rules.Fight(c['crew'], [rules.foe(r, 'a late thing at the window', diff) for r in MARK_START], dice=D, difficulty=diff)
     out.append(P['FightLines']['start'])
     out.append(P['Lines']['window_opens'])
     need, rnd, back, turned = 6, 0, False, None                      # need: the count's last number (Six)
@@ -357,10 +353,11 @@ def _SYN_1(c, way, out):
         if way == 'HARD':
             out.append(P['Lines']['hard_fewer'])
             f = rules.Fight(c['crew'], [rules.foe(r, 'a stallholder', c.get('difficulty') or c.get('style', 'thick')) for r in STREET], dice=c['dice'])
+            nights.tell_all(c, f, 'a stallholder', out)
             r = f.run()
             rules.after_fight(c['crew'])
             out.append('THE FIGHT: five of the Underveil\'s stallholders. %s in %d rounds%s.' % ('WON' if r['result'] == 'won' else 'LOST', r['rounds'],
-                                                                                            (', %d of you went down' % r['downs']) if r['downs'] else ', nobody went down'))
+                                                                                            nights.fell(f)))
     if way == 'HARD':
         c['after'].setdefault('the-underveil', []).append(P['Lines']['loud_district'])
         out.append(P['Lines']['loud_district'])

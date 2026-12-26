@@ -110,7 +110,7 @@ class SF8FromPlay(unittest.TestCase):
     def test_the_chart_lists_neighbours_by_name(self):
         game, st = self.load()
         st['Sub'] = 'chart'
-        names = [o['Text'][len('Go Long for '):-1] for o in game.view(st)['Options'] if o['Cmd'].startswith('go:')]
+        names = [o['Text'][len('Go Long for '):].split('.')[0] for o in game.view(st)['Options'] if o['Cmd'].startswith('go:')]
         key = [n.lower().replace('the ', '') for n in names]
         self.assertEqual(key, sorted(key))
 

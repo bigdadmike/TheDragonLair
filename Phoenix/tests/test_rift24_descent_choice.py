@@ -9,9 +9,9 @@ from phoenix import city as C, needs as N  # noqa: E402
 
 class DescentChoice(unittest.TestCase):
     def setUp(self):
-        self.c = C.new_city(seed=2)
+        self.c = C.new_city(seed=18)
         self.c['day'] = N.OPENS
-        C.act(self.c, 'need KEY-1 B')          # seed 2: the shaft goes FEWER
+        C.act(self.c, 'need KEY-1 B')          # seed 18: the tide line goes FEWER
 
     def test_the_stair_waits_and_offers_only_the_two(self):
         self.assertTrue(N.start(self.c).get('descent'))
@@ -34,7 +34,7 @@ class DescentChoice(unittest.TestCase):
         self.assertEqual(self.c['day'], N.OPENS + 1)
 
     def test_a_sim_can_keep_the_old_pick(self):
-        c = C.new_city(seed=2)
+        c = C.new_city(seed=18)
         c['day'], c['auto_descent'] = N.OPENS, True
         C.act(c, 'need KEY-1 B')
         self.assertFalse(N.start(c).get('descent'))

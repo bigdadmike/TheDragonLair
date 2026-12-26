@@ -78,6 +78,8 @@ class WhoRolls(unittest.TestCase):
         v = cityview.View(self.scr, c=city.from_plain(json.loads(json.dumps(city.to_plain(c)))))
         r = random.Random(4)
         for _ in range(200):
+            if v.c['over']:                                                   # 0.9.2: this life now ends before the 200th choice
+                break
             v.do(r.choice([o['cmd'] for o in v.options() if o['cmd']]))
             self.assertIsNone(v.roll)
             v.pages = []

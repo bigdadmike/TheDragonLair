@@ -1,0 +1,157 @@
+{
+ "_about": "CLEARANCE Repeatable Job 2 (GEM-603, Quill): Ring Queue Steward. Pure 0.4.2 JSON shape, Zone Ring DC 13, repeatable between missions.",
+ "Id": "J2",
+ "Type": "repeatable_job",
+ "Repeatable": true,
+ "Title": "Ring Queue Steward",
+ "Zone": "Ring",
+ "Summary": "Keep the level 15 STAMPS queue moving cheerfully and make sure nobody sits on the radiator.",
+ "Scenes": {
+  "s1": {
+   "Zone": "Ring",
+   "Title": "STAMPS Queue, Level 15",
+   "Text": [
+    "The level 15 queue has looped around the potted fern twice, and three Volunteers are eyeing the warm radiator by the window.",
+    "SUNNY: \"Queue harmony is everyone's business, helpers. Do keep the line straight and the conversation bright.\""
+   ],
+   "Choices": [
+    {
+     "Id": "guide_queue",
+     "Text": "Greet the line, check forms ahead of the hatch, and keep the spacing tidy.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Persuasion",
+        "Insight"
+       ],
+       "dc": 13
+      },
+      "go": "s2",
+      "flag_pass": "J2-well"
+     },
+     "Pass": "Two dozen Volunteers clear the hatch ahead of schedule, with not a single creased corner. The rest are watching you to see what you will ask for next.",
+     "Fail": "Two halves of the queue merge out of order, and it takes a while to find out who is behind whom.",
+     "Again": {
+      "Pass": "You move the line along so gently that two people are stamped before they have noticed, and go to the back to do it again on purpose.",
+      "Fail": "You ask everybody to take one step forward. Everybody asks which foot. By the time that has been settled, the hatch is shut."
+     }
+    },
+    {
+     "Id": "spot_shortcuts",
+     "Text": "Watch for anyone quietly slipping ahead near the fern.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Perception",
+        "Intimidation"
+       ],
+       "dc": 13
+      },
+      "go": "s2",
+      "flag_pass": "J2-well"
+     },
+     "Pass": "You guide two hurried couriers back to their proper spots without raising your voice. The line sees it done, and stands up straighter.",
+     "Fail": "A courier slips past while you are straightening the velvet rope, drawing a polite tut from the back.",
+     "Again": {
+      "Pass": "Somebody who means well has moved the fern up four places. You carry it back, and it gets a round of applause.",
+      "Fail": "You watch the fern. Everybody else watches you watch the fern, and a courier goes past the lot of you with a cake."
+     }
+    }
+   ],
+   "Again": {
+    "Title": "STAMPS Queue, Level 15, Again",
+    "Text": [
+     "The queue goes round the potted fern three times now, and somebody has given the fern a number. It is a good number. There are people behind it who have thought of offering it a swap.",
+     "SUNNY: \"How nice to see you at the front of something, helpers. Please do not stay there.\""
+    ]
+   }
+  },
+  "s2": {
+   "Zone": "Ring",
+   "Title": "The Radiator, Level 15",
+   "Text": [
+    "The line is as straight as a line gets. That is when Mrs Edda Pym, who is seventy-one and has been standing since breakfast, sits down on the radiator. It is warm, it is forbidden, and there are thirty-one people who would like to see what happens to somebody who does that.",
+    "Behind the hatch, the clerk has taken hold of the shutter handle."
+   ],
+   "Choices": [
+    {
+     "Id": "hold_a_place",
+     "Text": "Ask her to hold a place for whoever is next, which can only be done sitting down.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Persuasion",
+        "Queueing"
+       ],
+       "dc": 13
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "There is no rule against it, because nobody had thought of it. Mrs Pym holds eleven places in an hour, and is thanked for all of them.",
+     "Fail": "Nine people offer to be whoever is next. The shutter comes down on the discussion.",
+     "Again": {
+      "Pass": "She has been holding one since you were last here. It belongs to somebody called Albert. The clerk stamps him in his absence.",
+      "Fail": "Mrs Pym says that she has retired from that. Everybody behind her would now like the job."
+     }
+    },
+    {
+     "Id": "be_a_notice",
+     "Text": "Stand in front of the radiator, and look like a notice.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Deception",
+        "Performance",
+        "Intimidation"
+       ],
+       "dc": 13
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "You fold your hands and look NO SITTING in every direction. Nobody ever looks behind a notice.",
+     "Fail": "You look so much like a notice that somebody pins something to you. The clerk leans out to read it, and sees Mrs Pym.",
+     "Again": {
+      "Pass": "You take up your old position. Somebody has put in a small hook for you to hang from.",
+      "Fail": "There is a real notice there now. It says PLEASE DO NOT IMPERSONATE NOTICES."
+     }
+    },
+    {
+     "Id": "turn_the_line",
+     "Text": "Turn the whole line round, so that the radiator is the front of it.",
+     "If": "J2-well",
+     "Wait": "Needs a success in the scene before",
+     "Do": {
+      "check": {
+       "skills": [
+        "Queueing",
+        "Insight"
+       ],
+       "dc": 13
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "Thirty-one people turn on the spot. Mrs Pym is now first, and it seems she has been for some time. The clerk carries the stamp out to her, because the front is wherever the stamp is.",
+     "Fail": "Everybody turns except the fern. The fern is now last, and there are people here who mind about that fern.",
+     "Again": {
+      "Pass": "They turn before you have finished asking, and the fern turns with them. Somebody has been practising.",
+      "Fail": "Half of them turn. Each half is now quite certain that it is the front."
+     }
+    }
+   ],
+   "Again": {
+    "Text": [
+     "Mrs Pym is back on the radiator. She has brought a cushion, and a card for the wall behind her that says PYM, in case of confusion.",
+     "The clerk is holding the shutter handle with both hands."
+    ],
+    "Title": "The Radiator, Level 15, Again"
+   }
+  }
+ },
+ "_again": "0.4.11 stand-ins (Duet) for Quill and Shakespeare: the second half of the job, and what the job says the second time."
+}

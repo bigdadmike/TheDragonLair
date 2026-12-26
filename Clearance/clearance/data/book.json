@@ -206,7 +206,7 @@
   {
    "N": 4,
    "Name": "Second Opinion",
-   "Rule": "ask the GM one yes-or-no question; the answer is true."
+   "Rule": "ask, before a check, whether it will work; the answer is true."
   },
   {
    "N": 5,

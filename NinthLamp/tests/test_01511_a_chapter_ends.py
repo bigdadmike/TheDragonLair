@@ -66,7 +66,7 @@ class ChapterEnds(unittest.TestCase):
             v = view(w)
             self.assertTrue(v.chapter_done())
             v.draw()
-            self.assertEqual([k for _, k in v.chapter_rects], ['next', 'journal', 'lives'])
+            self.assertEqual([k for _, k in v.chapter_rects], ['next', 'journal', 'lives', 'pack'])
             self.assertTrue(all(r.left > 40 and r.right < play.W - 40 for r, _ in v.chapter_rects))
             play.handle(v, w, pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=v.chapter_rects[1][0].center))
             self.assertTrue(v.journal_open and v.w is w)

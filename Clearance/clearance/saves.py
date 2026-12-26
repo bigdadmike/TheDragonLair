@@ -38,7 +38,9 @@ def place(w):
         return 'the plain envelope'
     if w.screen == 'debrief':
         return 'Mission %d, the debrief' % (w.mi + 1)
-    return 'Mission %d, %s%s' % (w.mi + 1, w.mission['Scenes'][w.scene]['Title'], ' (a fight)' if w.screen == 'fight' else '')
+    if w.aside():
+        return '%s, %s' % ('A side story' if w.aside()['Id'][0] == 'S' else 'An odd job', w.aside()['Title'])
+    return 'Mission %d, %s%s' % (w.mi + 1, w.here()['Title'], ' (a fight)' if w.screen == 'fight' else '')
 
 
 def name_of(w):
@@ -63,7 +65,7 @@ def story(w):
     out = ['MISSION %d: %s' % (w.mi + 1, M['Title'].upper())]
     if w.screen == 'debrief':
         return out + ['THE DEBRIEF (level 38)'] + order + ([team_words()['Debrief']['Ask']] if 'order-said' not in w.flags else [])
-    sc = M['Scenes'][w.scene]
+    sc = w.here()
     out += order + ['', sc['Title'].upper()] + sc['Text']
     if w.fight:
         out.append('A FIGHT, round %d: %s.' % (w.fight['round'], ', '.join(
@@ -86,8 +88,12 @@ def _build(state):
     if w.screen in ('envelope', 'orders', 'scene', 'fight', 'debrief'):
         _need(w.team, 'its team is missing')
     if w.screen in ('scene', 'fight'):
-        _need(w.scene in w.mission['Scenes'], 'its scene is not in this game')
+        _need(w.here(), 'its scene is not in this game')
     _need((w.screen == 'fight') == bool(w.fight), 'its fight is missing')
+    if w.hold:                                                  # 0.4.8: a card that waits for your word on a Smile is a card of this scene
+        cmd, w.hold, hold = w.hold['cmd'], None, w.hold
+        _need(cmd in [c for _, c in w.options()] and isinstance(hold['given'], list) and isinstance(hold['lines'], list), 'the card that waits is not in this scene')
+        w.hold = hold
     # what the window and the rules ask of it on the first frame
     w.options(), w.card_options(), w.plate_key(), name_of(w)
     for v in w.team:

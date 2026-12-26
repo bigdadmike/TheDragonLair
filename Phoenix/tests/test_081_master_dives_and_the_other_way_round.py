@@ -189,6 +189,8 @@ class TheInTheMiddleOfALine(unittest.TestCase):
             r = random.Random(seed)
             c['closed'][c['data']['Districts'][seed % 7]['Id']] = c['day'] + 1
             for _ in range(160):
+                if c['over']:
+                    break
                 o = [x for x in city.options(c)]
                 out = city.act(c, r.choice([x['cmd'] for x in o if x['cmd'] and x['cmd'] != 'act2 leave']))
                 bad |= {m.group(0) for t in [x['label'] for x in o] + out for m in mid.finditer(t)}

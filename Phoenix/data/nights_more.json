@@ -1,0 +1,201 @@
+{
+ "_about": "0.9.6. More of the city's nights, for when one comes again: the first of each kind is always Shakespeare's (act2_words.json, city_*.json), then these in turn. Stand-ins by Duet, for Shakespeare. who: how the button names them. ways: how it went for who did not talk. 0.10.2 (Duet, stand-ins): street_fight and \"breath, ...\": what is said when a fight in the street stops once and asks. 0.10.3: the same for the ice road.",
+ "ways": {
+  "lean": {
+   "Full": [
+    "You do not say anything. You stand, all four of you, where the light is, and let them count. They count twice. Then they remember somewhere that they have to be.",
+    "One of you picks the biggest up by the coat, and puts him down again a little to the left, out of the way. Everybody agrees that he is better there.",
+    "You ask, very quietly, who sent them, and what he will say. They look at each other. It is plain that he would say a great deal."
+   ],
+   "Half": [
+    "Most of them go. One stays, because the others are watching to see whether he will.",
+    "It nearly takes. Then somebody at the back laughs, from nerves, and nobody can go home after that."
+   ],
+   "Fewer": [
+    "'Oh, good,' says the one who has done all the talking, and he sounds as if he means it.",
+    "You lean. It turns out that they have people to lean back with, and that they are on the roof."
+   ]
+  },
+  "slip": {
+   "Full": [
+    "By the time that they have finished the sentence they are saying it to a wall. One of them says it to the end, to be polite.",
+    "There is a yard, and a coal hatch, and a kitchen with somebody asleep in it. Then there is the next street, and it has nobody in it at all.",
+    "You go up. Nobody ever looks up. You listen to them under you, quarrelling about which one of them was watching."
+   ],
+   "Half": [
+    "Three of you are round the corner. The fourth has put a foot in a bucket.",
+    "You are nearly gone when one of you stops to shut the gate, from habit, and it has a bell on it."
+   ],
+   "Fewer": [
+    "The way round is a good one. It is so good that this is where they keep the rest of them.",
+    "You come out at the end of the alley, quite silently, in the middle of their supper."
+   ]
+  }
+ },
+ "a shakedown": [
+  {
+   "before": "A trestle across the lane, and a lamp on it, and two men in the same hat. 'Night tax,' says one. 'It is to pay for the lamp,' says the other.",
+   "who": "the two at the trestle",
+   "Full": "You ask what the lamp runs on. It takes them some time to explain, and they are very interesting about it, and you are on the other side of the trestle by then.",
+   "Half": "One hat lifts the trestle for you. The other hat had already whistled.",
+   "Fewer": "'Then it is night tax and conversation tax,' says the first hat, and the doorways on both sides turn out to have people in them.",
+   "won": "They ask if they might keep the lamp. You let them keep the lamp.",
+   "lost": "You pay the night tax. You pay it for every night this month. The lamp was not even on."
+  },
+  {
+   "before": "A woman is sitting on your step, sharpening something small. 'You are late,' she says. 'I said ten. Your friend said that you would have it.' You have no friend who would say that.",
+   "who": "the woman on the step, a friend of hers",
+   "Full": "It turns out that there is a friend, and that it is somebody else's. She apologizes for the step. She has worn a groove in it.",
+   "Half": "She believes you. The ones she brought with her have come a long way, and had been told that there would be something to do.",
+   "Fewer": "'That is just what your friend said that you would say.' She puts the small thing away, and takes out the large one.",
+   "won": "She wipes her mouth, and laughs, and writes down the right address this time. She is still sitting there when you lock the door.",
+   "lost": "They take what the friend owed. There is a receipt in your pocket when you wake, made out to him."
+  },
+  {
+   "before": "They have a list, a pencil and a cart. They are collecting for the funeral of a man named Osric. They have been collecting for Osric since the spring.",
+   "who": "the two with the cart",
+   "Full": "You say that you knew Osric, and what you owed him, and that he had said to forget it. One of them takes off his cap. You are given a small drink.",
+   "Half": "They cross you off. The third one, who is under the blanket on the cart, being Osric, sits up.",
+   "Fewer": "'Everybody loved Osric,' says the one with the pencil, sadly, and turns over the page, and the back of the cart comes down.",
+   "won": "Osric asks you, from the ground, how much there is in the tin. You count it for him. He seems touched.",
+   "lost": "You have given generously. When you come round there is a flower in your buttonhole, and you have no buttonhole."
+  },
+  {
+   "before": "Somebody is walking behind you in step. You stop, and it stops. Then the one in front of you, whom you had not seen, says, 'Go on. He only wants the boots.'",
+   "who": "the one in front and the one behind",
+   "Full": "You ask what size he takes. There is a silence, and some counting. It is the wrong size. They wish you a good night, both of them, from different directions.",
+   "Half": "The one behind turns out to be reasonable. The one in front turns out to be the one who wanted boots.",
+   "Fewer": "'Not only the boots now,' says the voice in front, and it has got closer, and there is more than one of it.",
+   "won": "He has no boots at all. You see that when he runs. One of you is quiet about it for the rest of the way home.",
+   "lost": "They took the boots. They were right about the boots: they were very good. You walk back on somebody else's newspapers, two days later."
+  },
+  {
+   "before": "The lane has a gate across it, and it had none this morning. A thin man leans on it, reading. 'Password,' he says, and does not look up from the page.",
+   "who": "the man at the gate, the one who opens it",
+   "Full": "You tell him how the book ends. He looks up then, stricken, and lets you by, and you hear him turning the pages very fast.",
+   "Half": "It is the wrong password. It is near enough to be interesting, and the thin man shuts his book on his finger, and calls the others to come and hear it.",
+   "Fewer": "'Nobody has guessed it yet,' he says. 'We only put the gate up to see.' The gate opens from the other side, all at once.",
+   "won": "You take the gate with you, for the look of it, as far as the corner. The password was 'please.' He tells you that himself.",
+   "lost": "You wake beside a gate that belongs to nobody, in a lane that has no need of one. The book is under your head."
+  }
+ ],
+ "a pickpocket": [
+  "Somebody helps you up. You had not fallen. {lost} credits go away down the lane with him, and he waves.",
+  "An old woman asks you to hold her string for a minute. You hold it. At the other end of the string there is nobody, and in your pocket there are {lost} credits fewer.",
+  "Somebody has sewn your pocket back up, very neatly. {lost} credits are no longer in it. It is better sewing than there was before.",
+  "A man tells you to be careful, there are pickpockets about. You put your hand where the money is. So, a moment later, does he. {lost} credits.",
+  "You are asked the time by three people in one street. The third one already knows it, from your watch. You still have the watch. You do not have {lost} credits."
+ ],
+ "a stray Hollowback": [
+  {
+   "before": "All the dogs in the street stop at the same time. Then something on the far pavement goes by, on too many feet, wearing the front of a coat.",
+   "Full": "You breathe when it breathes. It stops at a window and looks in at somebody asleep, for a long while, quite kindly, and goes on.",
+   "Half": "It has gone. The dogs have not started again. You look up, because nobody ever does, and there it is on the wall.",
+   "Fewer": "You step on glass. It turns round, and that takes no time at all, because there is no back to it to turn.",
+   "won": "It comes undone along the seam, and there is a wind out of it, and then a coat. Somebody's ticket is in the pocket, for a tram that ran before the rift.",
+   "lost": "It was not hungry, they tell you afterwards. It put you all in a row, with your hands folded. That was two days ago."
+  },
+  {
+   "before": "The puddles down the middle of the road light up green, one after another, toward you. There is nothing standing in them. There is something standing in what they show.",
+   "Full": "You keep to the dry stones. The last puddle has all of you in it, and one more, and the one more is looking at the stars. Then it is a puddle.",
+   "Half": "You are nearly by when it begins to rain. There are a great many puddles, suddenly.",
+   "Fewer": "Somebody's heel comes down in the wet. Something takes hold of the heel, from underneath, by the hand of it.",
+   "won": "The road dries from the middle outward. In the place where it was there is one boot, standing up, full of clean water.",
+   "lost": "You are found lying face down, all of you, looking into the gutter as if there were something there to read. It takes two days for the green to go out of your eyes."
+  },
+  {
+   "before": "A door bangs, along the street, and then the next door, and then the next. It is trying the handles. It has got the idea of handles, but not of doors.",
+   "Full": "You hold your own door shut with a foot. The handle goes down, and up, and down. 'Nobody in,' says one of you, softly. It goes on to the next one.",
+   "Half": "It goes away. Then it comes back, because the one thing it has understood is that somebody answered.",
+   "Fewer": "It has worked out doors.",
+   "won": "What is left of it is about the size of a doorknob, and warm. You put it in the river. In the morning every door in the street is standing open, and nobody has lost a thing.",
+   "lost": "They found you by the noise of the door, going, and going, and nobody at it. The bread was two days old."
+  }
+ ],
+ "a pressure fight": [
+  {
+   "before": "The coffee is free this morning, says the man behind the counter. He is very sorry about it. He goes into the back, and shuts the door, and you hear him move something against it.",
+   "won": "The man comes out again, after a while, with a broom. The coffee is still free. He would like it to be known that he saw nothing, and that it was very well done.",
+   "lost": "You had the coffee. They let you finish it. It was two days before you wanted another."
+  },
+  {
+   "before": "Every shop that you go into this morning has just closed. By the fourth of them there are people walking on both sides of the street, at your speed, reading newspapers.",
+   "won": "The papers are all over the road, and they are all yesterday's. Behind you, one after another, the shops begin to open.",
+   "lost": "They folded their newspapers first. You remember that. Somebody had done the crossword on yours by the time that you could read again."
+  },
+  {
+   "before": "A man you have never seen puts a hand on your sleeve and says how sorry he was to hear about it. Then he looks at his watch, and says that he is early.",
+   "won": "'I was misinformed,' says the man, holding his nose, and shakes hands with every one of you, and is sorry again.",
+   "lost": "He was not early by much. He sent a card, two days later. It is a good card."
+  }
+ ],
+ "kill squad, won": [
+  "You sit them down against the wall in order of height. One of them asks you for the time, so as to put it in the report, and you give it to him.",
+  "When it is over, one of you picks up their order, and reads it, and folds it, and puts it back in the pocket. It had your names spelled right. It had one more name on it, and nobody says whose."
+ ],
+ "kill squad, lost": [
+  "You are left where you will be found, by somebody who would mind. That is a message as well. It takes you two days to read it.",
+  "There is a doctor, and he has been paid already, and he will not say by whom. He says two days. He says it as if he had been told to."
+ ],
+ "street_fight": {
+  "it_stops": "They step back to look at you, and you have as long as that takes.",
+  "press": {
+   "button": "Press them.",
+   "said": "You do not let them finish looking."
+  },
+  "hold": {
+   "button": "Hold the narrow end.",
+   "said": "You back into the narrow end of the street, where only one of them can come at a time."
+  },
+  "cover": {
+   "button": "Cover {name}.",
+   "said": "You close up in front of {name}."
+  }
+ },
+ "ice_fight": {
+  "it_stops": "They swing the sledges round for another run at you. It takes them as long as it takes.",
+  "press": {
+   "button": "Go for the runners.",
+   "said": "You run at them while they are still turning. Nobody has ever done that to them before."
+  },
+  "hold": {
+   "button": "Get behind a pressure ridge.",
+   "said": "You drop behind a ridge where the ice has buckled. There is one way round it, and it is one sledge wide."
+  },
+  "cover": {
+   "button": "Cover {name}.",
+   "said": "You close up round {name}, backs together, on the white."
+  }
+ },
+ "rivals_fight": {
+  "it_stops": "They draw back as far as the still, and you have as long as that takes.",
+  "press": {
+   "button": "Go over the tables.",
+   "said": "You go straight over the stacked tables at them. It is not the first time that somebody has done that in here."
+  },
+  "hold": {
+   "button": "Get behind Zen's bar.",
+   "said": "You go back behind the bar, where there is one way in and it is as wide as a barrel. Zen moves her cup."
+  },
+  "cover": {
+   "button": "Cover {name}.",
+   "said": "You put {name} in the corner of the back booth, and stand in front of it."
+  }
+ },
+ "breath, ice": [
+  "The sledges go through you and past, and out, and begin to turn. You can hear the ice think about it.",
+  "They have stopped a long way off to put on new harpoons. The wind brings you what they are saying. It is about the price."
+ ],
+ "breath, street": [
+  "This was not the evening they had planned. For a moment nobody is sure whose turn it is.",
+  "One of them is breathing hard. One of them is counting you again."
+ ],
+ "breath, pressure": [
+  "They look at one another. Somebody was told that this would be a conversation.",
+  "They have been paid for two rounds of this, and you can see them working it out."
+ ],
+ "breath, kill": [
+  "Nobody shouts. They change places, without a word, the way people do who have done it before.",
+  "They stop where the light stops, and dress their line. You have that long."
+ ]
+}

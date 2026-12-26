@@ -199,8 +199,10 @@
      "tip": "Nobody can hit {name}, and {name} doesn't strike. A little strength comes back each round.",
      "said": "You close up in front of {name}. There is a wall at your back and somebody to stand for."
     },
-    "cover_done": "{name} is up, and steps back into the line.",
-    "cover_alone": "Cover. WHY NOT: there is nobody left to do it."
+    "cover_done": "{name} steps back into the line.",
+    "cover_alone": "Cover. WHY NOT: there is nobody left to do it.",
+    "cover_whole": "Cover. WHY NOT: nobody is hurt yet.",
+    "hold_one": "Hold. WHY NOT: there is only one of it left, and it reaches one of you as it is."
    },
    "skyrail": {
     "it_stops": "The whistle goes. The three of them look at the train, and then at one another, and you have as long as that takes.",

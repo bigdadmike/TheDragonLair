@@ -103,6 +103,7 @@ At the city's heart is the square where the oldest lamp of all stands, the one e
 (With FLAG ysmay-doubted) "I asked whether he was worth remembering. Nobody answered. I have been answering it myself ever since."
 (With FLAG ysmay-paid) "He paid for it. That was enough, I said. I was so young."
 (With FLAG ysmay-wrote) "I wrote the list down. Do you know, I can still recite it?"
+(With FLAG burned-her-letter) There is still a smell of burned paper on you. She knows what it was. "Thank you," she says. "I have had three hundred years to do that, and I never could."
 
 Replies:
 

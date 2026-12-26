@@ -57,7 +57,8 @@ def entries():
         lines.append('A lot or two a visit at the source; buy and sell it on the exchange.')     # SF-16: traded now
         out[sp['Name']] = ('good', sp['Name'], lines)
     for skill, ab in c.get('Skills', {}).items():
-        out[skill] = ('skill', skill, ['A skill. Rolls with it add your %s (%s) modifier.' % (ABILITIES.get(ab, ab), ab),
+        use = core.skill_use(skill)
+        out[skill] = ('skill', skill, [use[:1].upper() + use[1:] + '.', 'Rolls with it add your %s (%s) modifier.' % (ABILITIES.get(ab, ab), ab),
                                        'Untrained, a check takes -3.'])
     for car in c.get('Careers', []):
         out[car['Name']] = ('career', car['Name'], [car.get('Pitch', ''), 'Skills: ' + ', '.join(car.get('Skills', [])[:6]) + '.'])

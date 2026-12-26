@@ -18,7 +18,13 @@ def digest(lvl):
 
 class Level6(unittest.TestCase):
     def test_the_prelude_is_draw_for_draw_as_shipped(self):
-        for lvl in (3, 4, 5): self.assertEqual(digest(lvl), SHIPPED, lvl)
+        whole = R.Fight._whole
+        try:
+            R.Fight._whole = lambda self, p, dm: False                                     # 0.10.4: but for Gandor's rule of 12-23 12:10, nothing moved
+            for lvl in (3, 4, 5): self.assertEqual(digest(lvl), SHIPPED, lvl)
+        finally:
+            R.Fight._whole = whole
+        self.assertNotEqual(digest(3), SHIPPED)
 
     def test_level_six_is_a_different_fight(self):
         crew = R.new_crew(level=6); f = R.Fight(crew, [R.foe(3, 'Echo') for _ in range(4)], dice=R.Dice(4)); f.round()

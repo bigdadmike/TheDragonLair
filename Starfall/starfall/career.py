@@ -36,8 +36,8 @@ def skills_line(pc):
     return ', '.join('%s %d' % kv for kv in sorted(pc['Skills'].items())) or 'none yet'
 
 
-def _pct(pc, pair):
-    return dice.odds([(core.mod(pc['Abilities'][pair[0]]), pair[0])], pair[1])
+def _pct(pc, pair, state=None):
+    return dice.odds([(core.mod(pc['Abilities'][pair[0]]), pair[0])] + core.style_parts(state), pair[1])
 
 
 STYLES = {   # SF-45 (owner 17:02 "a friendly dialogue at beginning ... story heavy, in the thick of it, a master"); Doc's stand-ins, Gandor rules
@@ -94,7 +94,7 @@ def body(state):
         lines = ['WHAT DID YOU DO WITH YOUR YOUTH?', '', 'A career runs in four-year terms. Each term you learn two things, something happens, and you have to get through it.',
                  'Fail that and you carry a scar, and choose: pay off, or serve on with the odds a little worse. Nobody dies here.', '']
         for k in core.data()['Careers']:
-            lines.append('%s: %s  (you get through a term %d%% of the time)' % (k['Name'], k['Pitch'], _pct(pc, k['Survive'])))
+            lines.append('%s: %s  (you get through a term %d%% of the time)' % (k['Name'], k['Pitch'], _pct(pc, k['Survive'], state)))
         return lines
     if step == 'skill':
         if c.get('Bonus'):                     # the promotion's extra skill, still in the term just served (Doc's hand play:
@@ -149,9 +149,9 @@ def options(state):
     if step == 'home':
         return [(h['Name'], 'home:' + h['Id']) for h in core.data()['Homeworlds']]
     if step == 'career':
-        return [(k['Name'], 'career:' + k['Id']) for k in core.data()['Careers']]
+        return [(k['Name'], 'career:' + k['Id']) for k in core.data()['Careers']] + [('Quick Captain (skip to the will)', 'quick_captain')]
     if step == 'skill':
-        return [(s, 'skill:' + s) for s in core.by_id('Careers', pc['Career'])['Skills']]
+        return [('%s: %s' % (s, core.skill_use(s)), 'skill:' + s) for s in core.by_id('Careers', pc['Career'])['Skills']]
     if step == 'event':
         return [(ch['Text'], 'event:%d' % i) for i, ch in enumerate(events(pc['Career'])[c['Event']]['Choices'])]
     if step == 'after':
@@ -203,6 +203,15 @@ def act(state, cmd):
             pc['Skills'].setdefault(s, 0)
             out.append('  + %s 0 (trained)' % s)
         c['Step'] = 'career'
+    elif step == 'career' and verb == 'quick_captain':
+        r = core.data()['Ready'][0]
+        for s, v in r['Skills'].items():
+            pc['Skills'][s] = max(pc['Skills'].get(s, -1), v)
+        pc.update({'Age': r['Age'], 'Rank': r['Rank'], 'Career': r['Career'],
+                   'Terms': [{'Career': r['Career'], 'Ok': True}] * r['Terms'], 'Contacts': max(pc.get('Contacts', 0), 1)})
+        state['Marks'], state['Shares'] = rules()['ReadyCash'], 1
+        out.append('Quick Captain: %s skips straight to the will with %s and one ship share.' % (pc['Name'], core.mk(rules()['ReadyCash'])))
+        c['Step'] = 'ship'
     elif step == 'career' and verb == 'career' and core.by_id('Careers', arg):
         pc['Career'] = arg
         out.append('You sign the papers.')
@@ -269,6 +278,14 @@ CODE_HINT = {'G-SKILL': '+ %s', 'G-CASH': '+ %s mk', 'G-CONTACT': 'a friend', 'G
              'C-SCAR': 'it will hurt', 'C-ENEMY': 'an enemy', 'C-TERM': 'it ends this career', 'C-TIME': 'four more years', 'C-NOTHING': 'nothing changes'}
 
 
+SECRETS = {   # GEM-505: say what it is she knows (the story scenes do not ask yet)
+    'sorrow-was-a-muster': 'a world was cleared to make room for a fleet',
+    'lastlight-listens-inward': 'the dish at Lastlight listens to the Shoal',
+    'shoal-count-wrong': 'there are more hulls in the Shoal than the chart says',
+    'shoal-cut-twice': 'whoever cut that chart cut the Shoal twice',
+}
+
+
 def _apply(state, codes):
     c, pc, out = state['Create'], state['Pc'], state['Out']
     names = core.data()['GroupNames']
@@ -310,7 +327,7 @@ def _apply(state, codes):
             out.append('  + %s' % arg.replace(' from the gear list', ''))
         elif code == 'G-SECRET':
             state.setdefault('Flags', []).append(arg)
-            out.append('  You know something now.')
+            out.append('  You know something now: %s.' % SECRETS.get(arg, 'what was done, and that it was hidden'))
         elif code == 'C-SCAR':
             a = arg if arg in PHYSICAL else rng.choice(PHYSICAL)
             pc['Abilities'][a] = max(rules()['Floor'], pc['Abilities'][a] - 1)

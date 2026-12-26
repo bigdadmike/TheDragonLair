@@ -19,7 +19,7 @@ def constants():
 
 class KeyLine(unittest.TestCase):
     def test_the_pc_line_stays(self):
-        self.assertEqual(constants()['KEYS_LINE'], 'Click or arrows walk   T talk   J journal   L lives   F5 save   F9 load   F11 full screen   Esc quit')
+        self.assertEqual(constants()['KEYS_LINE'], 'Click or arrows walk   T talk   J journal   L lives   P pack   F5 save   F9 load   F11 full screen   Esc quit')
 
     def test_the_browser_line_names_no_key_it_lacks(self):
         web = constants()['WEB_KEYS_LINE']

@@ -37,7 +37,7 @@ def leave(state, f, how):
                       'At': state.get('At'), 'Day': int(state['Day'])}
     if f.get('Why') in OWNED:
         state['Wreck'].update({'Owner': e.get('Faction'), 'Worth': int(e.get('Prize', 0)) * 100})
-    state['Out'].append('The %s drifts, dark. Whatever was aboard her is still aboard her.' % state['Wreck']['Name'])
+    state['Out'].append(('The %s drift, dark. Whatever was aboard them is still aboard them.' if state['Wreck']['Name'].lower().startswith(('two ', 'three ', 'four ')) else 'The %s drifts, dark. Whatever was aboard her is still aboard her.') % state['Wreck']['Name'])
 
 
 def _cutter(state):
@@ -46,10 +46,7 @@ def _cutter(state):
 
 
 def _parts(state, who, skill):
-    parts = core.skill_parts(who, skill)
-    if state.get('Difficulty') == 'story':
-        parts.append((2, 'story setting'))
-    return parts
+    return core.check_parts(state, skill, who)
 
 
 def options(state):

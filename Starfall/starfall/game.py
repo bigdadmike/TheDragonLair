@@ -117,9 +117,8 @@ def _odds_tag(state, choice):
     if not ck or '%)' in choice.get('Text', ''):
         return ''
     try:
-        who = trade.best(state, ck['Skill']) if state.get('Ship') else state['Pc']
         extra = talents.diplomacy_parts(state) if ck['Skill'] in ('Persuade', 'Leadership') else None
-        return ' (%s %d%%)' % (ck['Skill'], core.odds(who, ck['Skill'], int(ck['Dc']), extra=extra))
+        return ' (%s %d%%)' % (ck['Skill'], core.odds_for(state, ck['Skill'], int(ck['Dc']), extra=extra))      # GEM-505: the captain rolls it, so the captain's odds
     except Exception:
         return ''
 
@@ -308,7 +307,7 @@ def effects(state, do):
         power = 'SA' if ('told-sarai' in f or 'sarai-chain-done' in f) else ('VA' if ('varn-have-the-cruiser' in f or 'chain-varn' in f) else 'CH')
         half = state['Ship']['Balance'] // 2
         state['Ship']['Balance'] -= half
-        out.append('  %s pays %s off your paper as a bounty. %s still owing.' % (core.group(power)['Name'].capitalize(), core.mk(half), core.mk(state['Ship']['Balance'])))
+        out.append('  %s pays %s off your paper as a bounty. %s still owing.' % (commissions.cap(core.group(power)['Name']), core.mk(half), core.mk(state['Ship']['Balance'])))
         for g in ('CH', 'VA', 'HA', 'SA'):
             n = 5 if g == power else -2
             state['Rep'][g] = state['Rep'].get(g, 0) + n
@@ -568,6 +567,8 @@ def _port_body(state):
             lines.append('    %-18s %-10s %s %d   %s a cycle%s' % (r['Name'], r['Role'], r['Skill'], r['Level'], core.mk(r['Pay']), vs))
         if len(ship['Crew']) >= ship['Cabins'] - 1:
             lines.append('Every cabin is taken: hire someone in place of a hand in the same role, or pay someone off first.')
+        elif len(ship['Crew']) >= ship['Cabins'] - 1 - cabins_booked(state):
+            lines.append('WHY NOT: your last free cabin is booked for a passenger to %s. Set them down first, or hire someone in place of a hand in the same role.' % sector.get(state, state.get('BookedFor') or here['Id'])['Name'])
         return lines
     if sub == 'journal':                                  # GB1: the adventure journal (NetRunner)
         return head + [''] + journal.lines(state)
@@ -656,6 +657,8 @@ def _port_body(state):
     if state.get('Job'):
         lines.append('Commission open: %s at %s, due day %d.' % (commissions.KINDS[state['Job']['Kind']].lower(), sector.get(state, state['Job']['Target'])['Name'],
                                                                state['Job']['By']))
+    if state['Stats'].get('Spans', 0) == 0 and not state.get('Job'):
+        lines.append('First run: take a nearby freight job, buy 2 spans of fuel, and open the Chart to plot your span.')
     return lines
 
 
@@ -804,7 +807,7 @@ def _port_options(state):
                     o.append(('Buy %s: choose how many, up to %d. (from %s a lot)' % (g, n, core.mk(trade.buy_price(state, here, g))), 'sub:qty:buy:%s' % g))
             if g not in state['Haggle'] and g not in state['Refused'] and not shocks.shut(here) and (trade.sells(here, g) or (trade.buys(here, g) and ship['Cargo'].get(g))):
                 o.append(('Haggle: %s. (Broker %d%%; a bad miss shuts it 3 days)' % (
-                    g, core.odds(trade.best(state, 'Broker'), 'Broker', trade.haggle_dc(here))), 'haggle:' + g))
+                    g, trade.haggle_odds(state, here)), 'haggle:' + g))
         o.append(('Market analyzer: where you have seen each good paid for.', 'sub:market'))   # SF-53 (owner 19:17)
         if any(n and not trade.can_sell(state, here, g) for g, n in ship['Cargo'].items()):
             o.append(('Open the chart: who buys what you carry.', 'sub:chart'))   # SF-40 (owner 15:46)
@@ -832,7 +835,7 @@ def _port_options(state):
             o.append(('Ask the Trust\'s clerk to advance one span of fuel. (%s, twice the price, added to the paper)' % core.mk(2 * fcost),
                       'advance'))
         if need and here['Gas']:
-            o.append(('Skim the gas giant. (free, Pilot %d%%; a miss costs a day)' % core.odds(trade.best(state, 'Pilot'), 'Pilot', 10), 'skim'))
+            o.append(('Skim the gas giant. (free, Pilot %d%%; a miss costs a day)' % core.odds_for(state, 'Pilot', 10, trade.best(state, 'Pilot')), 'skim'))
         if talents.jury_rig_ready(state):
             o.append(('Jury-Rig: patch 1 hull point or clear a damaged drive, free. (once a span)', 'juryrig'))
         if here['Pattern'] and talents.name_hull_ready(state):
@@ -850,9 +853,9 @@ def _port_options(state):
         if not ship.get('Bench') and trade.free_holds(state) >= 1:
             o.append(('Give a lot of the hold to a workbench. (one lot of hold, for good)', 'bench'))
         if ship.get('Bench') and ship['Cargo'].get('machinery'):
-            o.append(('At the workbench: six spares from a lot of machinery. (Mechanic %d%%, half a day)' % core.odds(trade.best(state, 'Mechanic'), 'Mechanic', systems.EASY), 'spares'))
+            o.append(('At the workbench: six spares from a lot of machinery. (Mechanic %d%%, half a day)' % core.odds_for(state, 'Mechanic', systems.EASY, trade.best(state, 'Mechanic')), 'spares'))
         if systems.can_make_parts(state):
-            o.append(('At the workbench: a lot of ship parts from salvage and machinery. (Mechanic %d%%, a day)' % core.odds(trade.best(state, 'Mechanic'), 'Mechanic', systems.STANDARD), 'parts'))
+            o.append(('At the workbench: a lot of ship parts from salvage and machinery. (Mechanic %d%%, a day)' % core.odds_for(state, 'Mechanic', systems.STANDARD, trade.best(state, 'Mechanic')), 'parts'))
         if here['Pattern']:
             o.append(('Go to the hiring hall: hire, swap or pay off crew.', 'sub:crew'))   # SF-46 (owner 17:44, at the dock)
         if here['Yard']:
@@ -861,12 +864,12 @@ def _port_options(state):
             o.append(('Look at the used hulls on the slip.', 'sub:hulls'))
         return o + back
     if sub == 'hulls':
-        return [('Trade her in for the %s. (%s down)' % (h['Name'], core.mk(_down(state, h['Id'])[0])), 'hull:' + h['Id'])
+        return [('Trade her in for the %s. (%s down%s)' % (h['Name'], core.mk(_down(state, h['Id'])[0]), '; not today: ' + hull_wont_fit(state, h) if hull_wont_fit(state, h) else ''), 'hull:' + h['Id'])
                 for h in shipmod.hulls() if h['Id'] != ship['Hull'] and state['Marks'] >= _down(state, h['Id'])[0]] + [('Back to the yard.', 'sub:yard')]
     if sub == 'crew':
         o = []
         rec = shipmod.recruits(state, here)
-        if len(ship['Crew']) < ship['Cabins'] - 1:
+        if len(ship['Crew']) < ship['Cabins'] - 1 - cabins_booked(state):
             o = [('Hire %s, %s %s %d. (%s a cycle)' % (r['Name'], r['Role'].lower(), r['Skill'], r['Level'], core.mk(r['Pay'])), 'hire:%d' % i)
                  for i, r in enumerate(rec)]
         else:                                             # SF-46 (owner 17:44 "hire and fire crew if I see better crew"): a swap
@@ -899,7 +902,8 @@ def _port_options(state):
                     t.append('pays over the board for your %s' % trade.name(g).lower())   # Shakespeare SF-66 line 5   # Doc 12-08 hand play: a market buys everything, so say who pays better
             if any(w == i for _, _, w, _ in captlog.entries(state)):
                 t.append('in your log')
-            return ('  (%s)' % '; '.join(t)) if t else ''
+            t.insert(0, 'a clean plot %d%%' % travel.plot_odds(state, i)[0])
+            return '  (%s)' % '; '.join(t)
         o = [('Go Long for %s.%s%s' % (sector.get(state, i)['Name'], _land_warn(state, sector.get(state, i)), why(i)), 'go:' + i)
              for i, n in sorted(sector.reach(state, ship['Span']).items(), key=lambda kv: (kv[1], sector.get(state, kv[0])['Name'].lower().replace('the ', '')))]
         if talents.overpressure_ready(state):
@@ -956,8 +960,8 @@ def _port_options(state):
         if law.fence_open(state, here):
             o.append(('Knock at the back room.', 'scene:fence:g4'))         # G10 4 (Shakespeare's G4)
         if law.can_rob(state, here):
-            o.append(('Try the warehouse while the watch changes. (Streetwise %d%%; caught: a fine, seven days, the port shut)' % core.odds(
-                trade.best(state, 'Streetwise'), 'Streetwise', law.rob_dc(here)), 'rob'))
+            o.append(('Try the warehouse while the watch changes. (Streetwise %d%%; caught: a fine, seven days, the port shut)' % core.odds_for(
+                state, 'Streetwise', law.rob_dc(here), trade.best(state, 'Streetwise')), 'rob'))
         if ship.get('Freight') or state.get('MailContract'):
             o.append(('Look over the freight and mail aboard.', 'sub:freight'))
         o.append(('Play Buoys.', 'sub:cards'))                            # SF-28: the card game for the Long (GM-E3)
@@ -968,7 +972,15 @@ def _port_options(state):
         o.append(('Read the papers. (the Tail\'s seven, and the best prices)', 'sub:papers'))     # owner 18:03
         o.append(('Listen to the port talk.', 'sub:news'))
     elif here['Gas'] and ship['Fuel'] < ship['MaxFuel']:
-        o.append(('Skim the gas giant for fuel. (Pilot %d%%; a miss costs a day)' % core.odds(trade.best(state, 'Pilot'), 'Pilot', 10), 'skim'))
+        o.append(('Skim the gas giant for fuel. (Pilot %d%%; a miss costs a day)' % core.odds_for(state, 'Pilot', 10, trade.best(state, 'Pilot')), 'skim'))
+    if not here['Pattern']:                                          # GEM-501: no port, and she cannot leave by herself: a way out
+        why = systems.stranded(state)
+        if why and talents.jury_rig_ready(state) and (ship['Hp'] < ship['MaxHp'] or systems.level(ship, 'drive') > systems.OK):
+            o.append(('Jury-Rig: patch 1 hull point or clear a damaged drive, free. (once a span)', 'juryrig'))
+        yard = systems.nearest_yard(state) if why else None
+        if yard:
+            o.insert(0, ('Send a distress call. (a tug to %s: five days, %s; %s)' % (yard['Name'], core.mk(shipmod.price_used(ship['Hull']) * 5 // 100),
+                          'the drive is down' if why == 'drive' else 'the tanks are dry and there is nothing here to skim'), 'tow'))
     if here['Pattern']:
         o += [(line.replace('{pay}', core.mk(pay)).replace('{shipname}', ship['Name']), 'letter:%d' % i) for i, wid, pay, line in letters(state)]
     if tech.here_ok(state, here):
@@ -1120,7 +1132,7 @@ def _port_act(state, cmd):
     elif verb == 'skim' and here['Gas'] and ship['Fuel'] < ship['MaxFuel']:
         who = trade.best(state, 'Pilot')
         roll = rng.randint(1, 20)
-        prt = core.skill_parts(who, 'Pilot')
+        prt = core.check_parts(state, 'Pilot', who)
         from . import dice
         out += dice.check_lines('%s, skimming the giant' % who['Name'], roll, prt, 10)
         if dice.passed(roll, prt, 10):
@@ -1159,12 +1171,12 @@ def _port_act(state, cmd):
             state['Marks'] -= cost
             out.append('A Wasp: one seat, more engine than sense. She goes into the bay. %d in the wing.' % ship['Fighters'])
     elif verb == 'hull' and here['Yard'] and shipmod.hull(parts[1]):
-        _trade_hull(state, parts[1])
-        tech.refit_hull(state)                                      # SF-36: research goes into the new hull
-        tech.fit(state, here)
+        if _trade_hull(state, parts[1]):                             # GEM-502: a trade the yard refuses changes nothing
+            tech.refit_hull(state)                                  # SF-36: research goes into the new hull
+            tech.fit(state, here)
     elif verb == 'hire':
         rec = shipmod.recruits(state, here)
-        if int(parts[1]) < len(rec) and len(ship['Crew']) < ship['Cabins'] - 1:
+        if int(parts[1]) < len(rec) and len(ship['Crew']) < ship['Cabins'] - 1 - cabins_booked(state):
             ship['Crew'].append(rec[int(parts[1])])
             out.append('%s signs the articles and stows a kitbag. "Where do you want me, Captain?"' % rec[int(parts[1])]['Name'])
     elif verb == 'swap':                                            # SF-46: a better hand in the same berth
@@ -1216,28 +1228,82 @@ def _port_act(state, cmd):
                 break
 
 
+CARRY_OVER = ('Spec', 'Freight', 'Settlers', 'Spares', 'FuelQ', 'Missiles', 'Canisters')      # GEM-502: what is aboard and is yours, not a part of the old hull
+
+
+def cabins_booked(state):
+    """Cabins promised to passengers who are waiting to board here: a new hand cannot have one of those."""
+    return int(state.get('Booked') or 0)
+
+
+def hull_holds(state, h):
+    """The lots a hull will really have for you: hers, less the workbench you carry over, with your research fitted."""
+    done = (state.get('Tech') or {}).get('Done', [])
+    return h['CargoLots'] + (1 if 'racks' in done else 0) + (2 if 'racks2' in done else 0) - (1 if 'drill' in done else 0) \
+        - (1 if state['Ship'].get('Bench') else 0)
+
+
+def hull_wont_fit(state, h):
+    """Why the yard will not make the trade today ('' when it will)."""
+    used, room = trade.used_holds(state), hull_holds(state, h)
+    if used > room:
+        return 'your cargo will not fit in her: %d lots aboard (%s) and she holds %d' % (used, trade.hold_parts(state), max(0, room))
+    crew, berths = len(state['Ship']['Crew']), max(0, h['Cabins'] - 1)
+    if crew > berths:                                               # NetRunner's rule: nobody is left on the dock
+        return 'she has berths for %d crew and you have %d' % (berths, crew)
+    return ''
+
+
 def _trade_hull(state, hid):
+    """Trade her in. True when it was done. Everything aboard comes across, or the yard says what will not fit."""
     ship, out = state['Ship'], state['Out']
     h = shipmod.hull(hid)
     down, balance = _down(state, hid)
-    if h['CargoLots'] < trade.used_holds(state):
-        out.append('Your cargo will not fit in her. Sell some first.')
-        return
+    why = hull_wont_fit(state, h)
+    if why:
+        out.append('The yard master shakes their head: %s. %s' % (why, 'Pay someone off at the hiring hall first.' if 'berths for' in why else 'Sell or deliver some first.'))
+        return False
     if state['Marks'] < down:
         out.append('The yard wants %s down. You have %s.' % (core.mk(down), core.mk(state['Marks'])))
-        return
+        return False
+    shipmod.idle_paper(state)
     state['Marks'] -= down
     selwood.take_stake(state)                                       # 18:00 4: his lien comes off with the old ship
     new = shipmod.new_ship(hid, ship['Name'], balance, balance // core.data()['Paper']['Payments'])
-    new.update({'Cargo': ship['Cargo'], 'Sealed': ship['Sealed'], 'Crew': ship['Crew'][:max(0, h['Cabins'] - 1)], 'Fighters': min(h['Fighters'], ship['Fighters'])})
+    new.update({'Cargo': ship['Cargo'], 'Sealed': ship['Sealed'], 'Crew': ship['Crew'], 'Fighters': min(h['Fighters'], ship['Fighters'])})
+    for k in CARRY_OVER:                                            # GEM-502: specialty lots, freight, settlers, spares, shot: all come across
+        if ship.get(k):
+            new[k] = ship[k]
+    if ship.get('Bench'):
+        new['Bench'] = True
+        new['Holds'] = max(1, new['Holds'] - 1)
+    if ship.get('Loads'):
+        kinds = [x for x in ship['Loads'] if x != 'laser']
+        new['Loads'] = (kinds + [x for x in ship['Loads'] if x == 'laser'])[:new['Turrets']]
+        loads.ensure(new)
+        new['Missiles'] = min(int(new.get('Missiles', 0)), loads.LOAD * loads.count(new, 'missile'))
+        new['Canisters'] = min(int(new.get('Canisters', 0)), loads.CANISTERS * loads.count(new, 'sand'))
     new['Quirks'] = []
     got = quirks.used(new)                                    # SF-18: a used hull has one quirk
     state['Ship'] = new
     state['Traded'] = True
     out.append('You sign where the yard master points. The old ship goes to the breakers; the name plate comes with you.')
+    moved = trade.hold_parts(state)
+    if moved != 'nothing':
+        out.append('The dock crew carry everything across: %s.' % moved)
+    left = []
+    if ship['Fighters'] > new['Fighters']:
+        k = ship['Fighters'] - new['Fighters']
+        left.append('%d Wasp%s: she has no bay for %s' % (k, '' if k == 1 else 's', 'it' if k == 1 else 'them'))
+    lost = sorted(set(x for x in (ship.get('Loads') or []) if x != 'laser' and (ship['Loads'].count(x) > (new.get('Loads') or []).count(x))))
+    if lost:
+        left.append('%s: she has no turret for it' % ' and a '.join(loads.NAME[x] for x in lost))
+    if left:
+        out.append('Left on the dock. %s.' % '. '.join(x[:1].upper() + x[1:] for x in left))
     for q in got:
         out.append('The yard master caps her pen. "One thing about her, before you sign." %s (%s: %s)' % (q['Text'], q['Name'], q['Effect']))   # Shakespeare 12-02
     out.append('%s is now a %s. The paper: %s owing, %s every 28 days.' % (new['Name'], new['Class'], core.mk(new['Balance']), core.mk(new['Payment'])))
+    return True
 
 
 # ---------------------------------------------------------------- the one way in
@@ -1373,6 +1439,7 @@ def command(state, cmd):
     """Everything the player can do comes through here."""
     state['Out'] = []
     cmd = str(cmd)
+    shipmod.idle_paper(state)                      # GEM-502: a paid-off ship's due day keeps up with the calendar
     if state['Screen'] == 'create' and state['Create'].get('Step') == 'welcome' and not cmd.startswith('style:'):
         career.set_style(state, 'thick')               # SF-45: a command from past the welcome takes the rules as written
     if state['Screen'] == 'create' and state['Create'].get('Step') == 'dice' and not cmd.startswith('dice:') and not cmd.startswith('style:'):
@@ -1464,11 +1531,16 @@ def _tut_port(state):
         scene_start(state, target)
 
 
+def story_over(state):
+    """GEM-505: an ending has been reached. The Tail goes on, and the story does not start again: no boat, no patron, no letter."""
+    return 'ending' in state.get('Flags', [])
+
+
 def _lien_fire(state):
     """SF-22, Shakespeare's Act II beat 3 (act2-the-old-lien.md): at a hub (a Trust office) on day 84 or later, once,
     with the Marigold's old lien (quirk q20) or the tutorial's flag; the Charter's counter at Anchorhold after."""
     here, f = sector.here(state), state['Flags']
-    if 'lien' not in modules():
+    if 'lien' not in modules() or story_over(state):
         return None
     if 'lien-seen' not in f and here.get('Pattern') == 'hub' and state['Day'] >= 84 and \
             ('q20' in state['Ship'].get('Quirks', []) or 'old-lien-known' in f):
@@ -1488,6 +1560,8 @@ def _story_port(state):
     """SF-30, Shakespeare's act II beats 1, 4, 5 and 6 (RULINGS-G8): each once, where and when the scribe files say."""
     here, f, day = sector.here(state), state['Flags'], state['Day']
     mods = modules()
+    if story_over(state):
+        return None
 
     def once(mark, target):
         if target.split(':')[0] in mods and mark not in f:
@@ -1549,7 +1623,7 @@ def _patron_opener(state, who):
 
 
 def _patron_port(state):
-    if 'patrons' not in modules():
+    if 'patrons' not in modules() or story_over(state):
         return None
     here, f, day = sector.here(state), state['Flags'], state['Day']
     steps = (                                           # the chains, at their places, in order; each once; one scene a landing
@@ -1582,7 +1656,7 @@ def _patron_port(state):
 def _patron_arrive(state, dest):
     """SF-14: the two chain scenes that play on arrival: Redoubt's yard (V2) and Sorrow (S2, a world with no port)."""
     f = state['Flags']
-    if 'patrons' not in modules():
+    if 'patrons' not in modules() or story_over(state):
         return None
     if dest['Id'] == 'S10' and 'chain-varn' in f and 'pat-v2' not in f:
         f.append('pat-v2')
@@ -1597,7 +1671,7 @@ def _turn_fire(state, dest):
     """SF-30, the midpoint (act2-the-second-arrival.md): in Anchorhold's dock queue, so on ARRIVAL there; day 150+ with
     the book or the date, or from day 200 regardless; once."""
     f, day = state['Flags'], state['Day']
-    if 'turn' in modules() and 'turn-seen' not in f and dest['Name'] == 'Anchorhold' and \
+    if 'turn' in modules() and 'turn-seen' not in f and not story_over(state) and dest['Name'] == 'Anchorhold' and \
             (day >= 200 or (day >= 150 and ('has-the-book' in f or 'knows-the-date' in f))):
         f.append('turn-seen')
         return 'turn:turn-1'
@@ -1620,7 +1694,7 @@ LETTERS = [                                               # (seen flag, where, w
     # SF-21 (Gandor, from the SF-20 soak: 24 campaigns to an ending met no patron): Act II's four patrons find the captain too.
     # Who offers first (RULINGS-SF13) holds: a told patron's letter comes before the others'. Words: Gandor's, Shakespeare to replace.
     ('pat-s1', 'Vellum', lambda st, f: st['Day'] >= 120 and _patron_after_boat(f) and _patron_turn(f, 'pat-s1'),
-     'A card in a good hand, unsigned: two readers at Vellum would like a word with the {shipname}\'s captain. {pay} for her trouble.'),
+     'A card in a good hand, unsigned: two readers at Vellum would like a word with the {shipname}\'s captain. {pay} for the trouble.'),
     ('pat-v1', 'Ironholt', lambda st, f: st['Day'] >= 120 and _patron_after_boat(f) and _patron_turn(f, 'pat-v1'),
      'Varn Compact, a commission on good paper: the captain of the {shipname} to report to Ironholt. {pay} for the passage.'),
     ('pat-t1', 'Anchorhold', lambda st, f: 'secret-out' in f and _patron_turn(f, 'pat-t1'),
@@ -1671,7 +1745,7 @@ def letters(state):
     """The paid letters on offer here: [(index, where id, pay, line)]."""
     f = state['Flags']
     out = []
-    if state.get('Letter') or 'first-payment' not in f:
+    if state.get('Letter') or 'first-payment' not in f or story_over(state):
         return out
     for i, (seen, where, when, line) in enumerate(LETTERS):
         if seen in f or not when(state, f):
@@ -1705,7 +1779,7 @@ def _boat_fire(state, dest):
     """SF-30, the act I hook (act1-the-lifeboat.md): a span arrival, day 60+, after the first payment, where nobody
     holds a port or the Lowlane do (or the Shoal). Logged and left, it waits for the next such arrival."""
     f = state['Flags']
-    if 'boat' not in modules() or 'first-payment' not in f or state['Day'] < 60 or 'boat-found' in f:
+    if 'boat' not in modules() or story_over(state) or 'first-payment' not in f or state['Day'] < 60 or 'boat-found' in f:
         return None
     if dest.get('Pattern') and dest.get('Faction') not in ('LL', '-') and ('boat-seen' in f or rng.randint(1, 6) != 1):
         return None                                       # GM-E6: anywhere, 1 in 6 a span, until she has heard it
@@ -1737,14 +1811,14 @@ def title(state):
     if scr == 'boarding':
         return 'Repel boarders'
     if scr == 'over':
-        return 'Starfall'
+        return 'The Marigold Compact'
     if scr == 'shark':
         return 'The Trust\'s counter'
     if scr == 'portcard':
-        return sector.here(state)['Name'] if state.get('Sector') else 'Starfall'
+        return sector.here(state)['Name'] if state.get('Sector') else 'The Marigold Compact'
     if scr == 'scene':
-        return modules()[state['Scene']['Module']].get('Title', 'Starfall')
-    return sector.here(state)['Name'] if state.get('Sector') else 'Starfall'
+        return modules()[state['Scene']['Module']].get('Title', 'The Marigold Compact')
+    return sector.here(state)['Name'] if state.get('Sector') else 'The Marigold Compact'
 
 
 def ribbon(state):
@@ -1755,7 +1829,7 @@ def ribbon(state):
             ('Soak', str(ship['Soak'])), ('Fuel', '%d/%d' % (ship['Fuel'], ship['MaxFuel'])),
             ('Hold', '%d/%d' % (trade.used_holds(state), ship['Holds'])),
             ('Paper due', ('day %d' % state['Due']) if ship['Balance'] > 0 else 'paid'), ('Rating', commissions.rating(state)), ('Trade', commissions.trade_rating(state)), ('Level', str(state['Pc']['Level']))] + \
-        ([('The date', 'day %d' % THE_DATE)] if 'knows-the-date' in state['Flags'] else [])     # SF-30: the Orrery's curve
+        ([('The date', 'day %d' % THE_DATE)] if 'knows-the-date' in state['Flags'] and not story_over(state) else [])     # SF-30: the Orrery's curve
 
 
 def chart(state):
@@ -1800,6 +1874,13 @@ def save(state, path):
     with open(tmp, 'w', encoding='utf-8') as h:
         json.dump(state, h)
     os.replace(tmp, path)
+
+
+def peek(path):
+    """GEM-505: what is in a save, read and nothing more: load() starts that save's dice, and a list of saves must not
+    touch the dice of the game that is running."""
+    with open(path, encoding='utf-8') as h:
+        return json.load(h)
 
 
 def load(path):

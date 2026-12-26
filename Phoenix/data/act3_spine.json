@@ -1,0 +1,283 @@
+{
+ "_about": "Act 3, the spine (GEM-712, 0.9.0). Words: Shakespeare, RIFT_act-3_spine_words_v1.json, with his mends of 2026-12-22 (RIFT_act-3_words-against-acts-1-and-2_SHK_v2.json) put in. Numbers: Gandor.",
+ "Days": {
+  "A3-1": {
+   "Name": "Night Court",
+   "Day": 1,
+   "Gate": "the Alliance Trusted in Havnholm, or What She Gave Away done, or Draught 1 or less (R13)",
+   "Kind": "no roll; her answer is given whatever the crew says",
+   "Scene": [
+    "The Queen's Hull is a carrier's flight deck under awnings, with braziers, and snow coming in sideways at the edges. The throne is a captain's chair bolted to the plate. It is empty. She holds court standing.",
+    "Cleopatra VII is small, wrapped in a watch-coat like everybody else's, and has eaten what the watch ate. She hears a fishing dispute and a marriage before she hears you. The weather decides the order.",
+    "Under the deck, under the keel, under two hundred meters of black water, something hums. Everybody here stopped hearing it years ago. You have not."
+   ],
+   "HerAnswer": "\"Ramses will have told you a crown, and then a prison. He always does it in that order. I will tell you what my engineers tell me, and they are not paid to flatter. The vaults are a dam. Nobody builds a dam to hold nothing back. And nobody builds one to hold back something they hate. They build it over something they need.\"",
+   "Strand": "Helga Strand, afterwards, by a brazier, plainer: \"A dam has two sides. We have spent three hundred years asking what is behind it. Ask what it is for. Ask who was meant to be standing on the dry side.\"",
+   "Replies": [
+    {
+     "Text": "\"Need for what?\"",
+     "Result": "\"If I knew that,\" says the Queen, \"I would not be holding court on a boat.\""
+    },
+    {
+     "Text": "\"And if it breaks?\"",
+     "Result": "\"Then we find out which side we were on. I have a fleet ready for either.\""
+    }
+   ],
+   "Shard": "serpent-5",
+   "ShardWhere": "sent up from the Founder's Garden before morning, in a flowerpot, by Njal, with no message"
+  },
+  "A3-2": {
+   "Name": "The Steel Arm",
+   "Day": 2,
+   "Gate": "none; with the Resistance line at mission 4 she knows the crew by name",
+   "Kind": "one check round, kind Talk, DC 16: how much she tells, never whether she helps",
+   "Scene": [
+    "The Loft is a hangar where the Alliance's recruits learn to fall off things. Anya Volkov is teaching it personally, with her coat off, and her left arm catches the light the way an arm should not.",
+    "She fought for the Resistance for nine years before she came north. She knew the twelve who went up the north stair. She trained four of them.",
+    "\"You are going up it,\" she says, not asking. \"Everybody who comes here from Elysium Drift is going up it or lying. Sit. Not there, that one is broken. I broke it.\""
+   ],
+   "Goal": "Your goal: learn what Anya Volkov knows about the stair, and why she left.",
+   "SceneAgain": [
+    "The Loft again. The recruits are still falling off things. Anya Volkov has put two chairs out at the far end of the hangar, and so far has broken neither.",
+    "She knew the twelve who went up the north stair. She trained four of them. She has told you why she left. She has not said what they walked into.",
+    "\"That was about the order,\" she says. \"This is about your feet. Sit.\""
+   ],
+   "GoalAgain": "Your goal: learn what Anya Volkov knows about the stair.",
+   "GivesRubbed": "(You carry the north stair's last three turns in your head. Nyx draws them again on the way down, to be sure.)",
+   "Skills": {
+    "Persuasion": "ask her straight, as she would",
+    "Deception": "let her think you know more of Riven Sky than you do",
+    "Insight": "hear what she is not saying about the guide"
+   },
+   "Bands": {
+    "all": "She tells you all of it: the stair's turns, the place where the light fails, the thing the guide did at the last door. \"I did not leave the Resistance. I left the people who sent twelve up a stair with one page of their orders missing.\"",
+    "all_but_one": "She tells you the stair. {missed} asked about the arm, and got a look, and then, unexpectedly, the truth.",
+    "half": "She tells you the stair and nothing else. \"That is what you need. The rest is what I need, and I am keeping it.\"",
+    "fewer": "She draws you the stair on the hangar floor in chalk, in silence, and rubs it out with her boot when you have looked."
+   },
+   "Gives": "Whatever the band: a chalk drawing of the north stair's last three turns. The last fight starts with the crew placed, not surprised."
+  },
+  "A3-3": {
+   "Name": "The Watch Below",
+   "Day": "3 and 4",
+   "Gate": "the Riftguard 0 or better, or the Alliance Trusted",
+   "Kind": "two check rounds, kind Under, DC 16 then 18; no fight: the Gate is not fought",
+   "Scene": [
+    "The Gate Watch keeps three old trawlers moored bow to bow over the deepest water in the city, with wards scraped into the bows and a bell that is rung on the hour.",
+    "Gunnhild has the log. She lets you read tonight's page before the ink is dry, which she is not supposed to do.",
+    "They lower you in a bell of their own: iron, a thick window, a lamp. \"You will not reach it,\" she says. \"Nobody reaches it. You go down until it notices you, and then you come up. The art is in the coming up.\""
+   ],
+   "Round1": {
+    "Skills": {
+     "Vaultlore": "read the stonework as it comes up out of the dark",
+     "Breachlore": "feel the line under the city thicken",
+     "Survival": "keep the bell's air and the crew's nerve"
+    },
+    "Bands": {
+     "all": "Two hundred meters. The seabed is not the seabed. It is a ring of worked stone a mile across, and you are a lamp over the middle of it.",
+     "all_but_one": "You are over the ring. {missed} has stopped looking through the window and is looking at the floor of the bell.",
+     "half": "You are over something. The lamp does not reach its edges.",
+     "fewer": "The bell swings. Something below has started to turn toward the light."
+    }
+   },
+   "Round2": {
+    "Skills": {
+     "Vaultlore": "know the stair when you see it",
+     "Breachlore": "hold still while it looks",
+     "Survival": "give the signal to haul, at the right moment and not before"
+    },
+    "Bands": {
+     "all": "Inside the ring, steps. The same worn steps, going down from the gate and up from the gate at once. It is one stair. Karnak, Deep 43, the Spire, here: you have been walking the same stair since the day you met. You give the signal, and it lets you go.",
+     "all_but_one": "You see the stair, and the signal is given. {missed} saw one thing more, on the steps, and will tell it at camp or not at all.",
+     "half": "You see steps, and then you are being hauled, fast, by people above who did not wait for a signal.",
+     "fewer": "It looked. All of you felt it look. You come up with the lamp out and the bell ringing by itself."
+    }
+   },
+   "After": "Gunnhild writes it in the log as you dictate, and then reads the first hour's page aloud beside it, and does not say what everybody in the cabin can hear: they are the same page.",
+   "Shard": "enoch-watch-now",
+   "AfterBy": {
+    "none": "Gunnhild writes it in the log as you dictate. Then she says the first hour's page beside it, from memory, because the page itself was stolen. She does not say what everybody in the cabin can hear: they are the same page.",
+    "A": "Gunnhild writes it in the log as you dictate, and then reads the first hour's page aloud beside it, and does not say what everybody in the cabin can hear: they are the same page.",
+    "B": "Gunnhild writes it in the log as you dictate. Then she unfolds one of Ragnhild's copies, which she paid for like everybody else, and reads the first hour's page beside it. She does not say what everybody in the cabin can hear: they are the same page."
+   }
+  },
+  "A3-4": {
+   "Name": "The City's Own Turn",
+   "Day": "5 and 6",
+   "Gate": "none",
+   "Kind": "one check round, DC 16, and the choice; whichever clock is fuller",
+   "TreatyWind": {
+    "Scene": [
+     "Zion's envoy has brought the treaty back, with the grain ships already at sea. The Alliance eats or it does not. The price is one clause: Zion's Ley-Guard on the Gate Watch's boats, 'to assist'.",
+     "Cleopatra has read it standing. She has asked for you. \"You have seen what is under my city, and you have seen what is under his. Tell me which of us should be holding the bell.\""
+    ],
+    "Skills": {
+     "Persuasion": "say it so the court can hear it",
+     "Insight": "know what the envoy will do if refused",
+     "History": "remember what the last 'assistance' cost"
+    },
+    "Choices": [
+     {
+      "Id": "A",
+      "Text": "\"Sign it. A fed city can argue later.\"",
+      "Result": "Zion's colours go up beside the Alliance's. The grain comes. On the Gate Watch's bows, somebody in white is reading the wards with great interest.",
+      "Standing": "Zion +2, the Alliance -1",
+      "Moves": {
+       "Zion": 2,
+       "Alliance": -1
+      }
+     },
+     {
+      "Id": "B",
+      "Text": "\"Refuse it. Some bells are not for lending.\"",
+      "Result": "She tears it across herself, which a queen does not do. The city goes on half rations and does not complain, and the envoy leaves on the morning tide without his coat.",
+      "Standing": "the Alliance +2, Zion -1",
+      "Moves": {
+       "Alliance": 2,
+       "Zion": -1
+      }
+     }
+    ],
+    "Name": "Treaty Wind",
+    "IfKeySold": {
+     "Scene": "The grain came, and is being eaten. Now the envoy has brought the rest of the treaty, and there is one clause in it that nobody remembers from before: Zion's Ley-Guard on the Gate Watch's boats, 'to assist'.",
+     "A": "Zion's colours go up beside the Alliance's. The grain goes on coming. On the Gate Watch's bows, somebody in white is reading the wards with great interest.",
+     "B": "She tears it across herself, which a queen does not do. The grain ships turn round in sight of the quays. The city goes on half rations and does not complain, and the envoy leaves on the morning tide without his coat."
+    },
+    "Goal": "Your goal: say who should be holding the bell."
+   },
+   "Boats": {
+    "Scene": [
+     "Eleven boats, low in the water, off the Outer Moorings. People who walked out of Zion and kept going. The accord says they are to be turned.",
+     "Maiken has the loudhailer and has read them the sentence twice. Nobody on the eleven boats has moved. Nobody on the picket has fired. It is the third day."
+    ],
+    "Skills": {
+     "Persuasion": "find words the picket can obey and still sleep",
+     "Medicine": "go aboard and count who will not last a fourth day",
+     "Insight": "know what Cleopatra can afford to have seen"
+    },
+    "Choices": [
+     {
+      "Id": "A",
+      "Text": "Bring them in. All eleven.",
+      "Result": "Eleven boats tied on, with washing strung between them by evening. Zion's envoy leaves night court early. Maiken hangs the loudhailer back on its bracket and stands looking at it.",
+      "Standing": "the Alliance +2, Zion -1",
+      "Moves": {
+       "Alliance": 2,
+       "Zion": -1
+      }
+     },
+     {
+      "Id": "B",
+      "Text": "Send them on, provisioned, with a pilot.",
+      "Result": "Eleven wakes going west by the open-water road, with an Alliance pilot in the lead boat who was not ordered to go. The accord has been kept. Nobody is proud of it.",
+      "Standing": "Zion +1; the Alliance 0",
+      "Moves": {
+       "Zion": 1
+      }
+     }
+    ],
+    "Name": "The Third Day",
+    "Goal": "Your goal: find a way for the eleven boats that the city can look at in the morning."
+   }
+  },
+  "A3-5": {
+   "Name": "The Sea Road Home",
+   "Day": "7 and 8",
+   "Gate": "Draught 4 or more: a Syndicate boat, 200 credits",
+   "Kind": "travel; one hunt on the ice road if any faction is Hostile",
+   "Scene": [
+    "Two days south and west, with the ice road on one side and open water on the other, and nothing to do but mend kit and not talk about it.",
+    "On the second night the needle comes up over the horizon. It is lit. It has been lit, the deckhand says, since the night you went down in the bell."
+   ],
+   "CampLines": [
+    "\"When we open it,\" somebody says, and does not finish.",
+    "Somebody has drawn the stair on the deck in chalk: Deep 43 at the bottom, the Spire at the top, Karnak and the Gate to either side. It is one line. It has always been one line.",
+    "A fourth voice at the fire, for a moment, saying your names in the order she learned them. Then only the hull."
+   ],
+   "SyndicateBoat": "The Alliance will not carry you. A Syndicate lighter will. The master counts your credits twice and says, \"Mrs Duarte's compliments. She says this one is not a loan.\""
+  },
+  "A3-6": {
+   "Name": "The Rivals Collide",
+   "Day": 9,
+   "Gate": "none",
+   "Kind": "a kill squad from the faction whose line the crew closed (R13); a Pressure for a crew sworn to no one; a short rest after",
+   "Scene": [
+    "Elysium Drift has not waited for you. The Melted Circuit has one wall now: the other side's tables are stacked in the yard. There are wards on doors that never had them, and prices chalked up and crossed out twice in a day.",
+    "Zen is in the back booth with her coat on. \"I do not explain jobs,\" she says. \"This is not a job. Somebody finished something while you were away, and somebody else has taken it personally. They are outside.\""
+   ],
+   "Squad": {
+    "Resistance": "A cell, unmasked this time. They want you to see who.",
+    "Zion": "Ley-Guard in travelling grey, with a card, hand-delivered, heavy paper, regretting everything.",
+    "Riftguard": "Wardens. The sergeant does not offer to let you walk first. \"I am obliged to say I am sorry,\" she says. \"I am.\"",
+    "Syndicate": "Three collectors and no bookkeeper. Nobody is keeping a record of this."
+   },
+   "Unsworn": "All four of them have sent somebody, and the four somebodies are arguing in the street about who has the better claim. One of them loses the argument and comes in.",
+   "After": "Zen has not moved. She pushes four cups across the table. \"Drink that,\" she says. \"There are four cots behind the still, and somebody has aired them. I am not saying who. Nobody climbs anything tonight. In the morning you go and do it, and I get my wall back.\"",
+   "Morning": "You wake in Zen's back room to the smell of something burning that is meant to be breakfast. There is a chalk mark on the wall by each cot: how long you slept. She has been counting.",
+   "Valkyries": "There are six of them on the Circuit's roof with their boots over the edge, in Alliance grey. \"We were told to see you to a door,\" says the one with the loudest boots. \"This is a door.\" Most of the people outside look up, and remember something they have to do."
+  },
+  "A3-7": {
+   "Name": "The North Stair",
+   "Day": 10,
+   "Gate": "the key, the voice and the reason of act 1; the means of act 2",
+   "Kind": "the stair's last guard (R13), then Greta; the choice is not rolled",
+   "Scene": [
+    "Ione Brannock walks you across the dead ground herself and stops at the last stone. \"What will you do when it opens?\" It is the third time of asking. She does not wait for the answer. She has it written down.",
+    "The key turns. The voice is known. The seal, which was Karnak's, feels the hands that set it and lets go, with a sound like a breath held for ten years.",
+    "The north stair goes up inside the needle in the dark. Anya's chalk had it right, turn for turn. At the place where the light fails, something is standing that was not on her drawing."
+   ],
+   "Fight": {
+    "start": "The stair's last guard is not Zion's and not the Riftguard's. It is older than the seal. It was here to keep the stair for whoever built it, and it has decided that is not you.",
+    "won": "It kneels. Not to you. To the stair, as a thing does that has been relieved. Then it is only stone on a landing, and the way up is clear.",
+    "lost": "You wake at the stair's foot, in grey grass, with Brannock's coat over you. \"Again,\" she says. \"It is tired too.\""
+   },
+   "Greta": [
+    "The top of the stair is a small round room, and a door, and a woman with her back to you and both hands flat against it.",
+    "She turns. Greta Heller, as she was. \"You took your time. That is not a complaint. I have had a great deal of it.\"",
+    "She is not a prisoner here. She is what the seal is made of. The breach kept her because a door needs somebody holding it, and she was the one standing nearest.",
+    "Behind her, round the edges of the door, there is light: thin, and red, and not from any sun you know."
+   ],
+   "Choice": [
+    {
+     "Id": "OPEN",
+     "Text": "Open the door.",
+     "Shown": "Opening it ends her watch. Whether that frees her or finishes her is not known. She asks you to do it anyway."
+    },
+    {
+     "Id": "NOT-YET",
+     "Text": "\"Not yet. Tell us what you are standing in front of.\"",
+     "Result": "She tells you what she can. It is not much, and all of it is in the shards you carry. Then she says: \"Now you are only making me wait.\""
+    }
+   ],
+   "Shard": "greta-voice-3",
+   "HomeShard": "deep-tap-last",
+   "Then": "The eight readings of the ending (RIFT_endings_eight-readings_v1.md); then the door onto red ground under a small sun.",
+   "Means": {
+    "GIVEN": "The pattern came out of a king's hands, and the seal knows them.",
+    "PAID": "The pattern cost six hundred credits. The seal does not ask.",
+    "OWED": "The pattern is not paid for yet. The seal does not ask. Somebody will.",
+    "STOLEN": "The pattern was stolen. It does not know that. It has never been anywhere before."
+   },
+   "Question": {
+    "it_stops": "It lowers its arms. It is not tired, and it is not finished. It is looking at each of you in turn, as if one of you might be the one it was told to wait for.",
+    "press": {
+     "button": "Press it.",
+     "said": "You are not. You go forward before it can be sure."
+    },
+    "hold": {
+     "button": "Hold the landing.",
+     "said": "You put your backs to the way you came, shoulder to shoulder, and give it nothing to walk through."
+    },
+    "cover": {
+     "button": "Cover {name}.",
+     "said": "You close up in front of {name}, and it stops counting at three."
+    }
+   },
+   "Second": {
+    "scene": "It is where you left it. There is a crack in it now that was not there yesterday, and it stands a little to one side, to keep the weight off.",
+    "third_and_after": "It has begun to look, if a thing like that can, as if it were expecting you."
+   }
+  }
+ }
+}

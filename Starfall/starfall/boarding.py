@@ -20,7 +20,7 @@ No Tk, no file writes, no random: the dice are rng's.
 EVERY NUMBER IS A PLACEHOLDER until Gandor rules it. They are all in RULES, each with a name; data/tuning.json may
 override any of them under the group "Boarding".
 """
-from . import core, dice, freight, rng, talents, trade, tuning
+from . import core, dice, freight, rng, ship as shipmod, talents, trade, tuning
 
 SCREEN = 'boarding'
 KEY = 'Boarding'
@@ -105,7 +105,8 @@ def _gear_defence(pc):
 def _gear_dice(pc, skill):
     from . import gear                                   # SF-20: the captain's own gun or blade sets the damage
     w = gear.weapon(pc, skill)
-    return w['Dice'] if w else None
+    base = rule('MeleeDamage' if skill == 'Melee' else 'GunDamage')
+    return w['Dice'] if w and gear._dice_avg(w['Dice']) >= gear._dice_avg(base) else None      # GEM-505: a knife never hits softer than bare hands
 
 
 def _hand(c):
@@ -223,6 +224,19 @@ def _odds(f, melee=None, cover=None, hatch=False):
     return dice.odds(my_parts(look, mine[0]), theirs[0]['Defence'])
 
 
+def _odds_words(f, melee=None, cover=None, hatch=False):
+    """GEM-505: the chance of everyone on your side, not only the captain's: '35% each' when all are alike, else 'you 35%,
+    Prew 50%, Halloran 50%'."""
+    mine, theirs = standing(f['Side']), standing(f['Party'])
+    if not mine or not theirs:
+        return '0%'
+    look = dict(f, Melee=f['Melee'] if melee is None else melee, Cover=f['Cover'] if cover is None else cover, Hatch=hatch)
+    each = [(p, dice.odds(my_parts(look, p), theirs[0]['Defence'])) for p in mine]
+    if len({o for _, o in each}) == 1:
+        return '%d%%%s' % (each[0][1], '' if len(each) == 1 else ' each')
+    return ', '.join('%s %d%%' % ('you' if p.get('You') else p['Name'].split(' ')[0], o) for p, o in each)
+
+
 def options(state):
     f = fight(state)
     if not f:
@@ -230,15 +244,14 @@ def options(state):
     if not standing(f['Party']) or not standing(f['Side']):
         return [('Stand down.', 'done')]
     n = len(standing(f['Side']))
-    each = '' if n == 1 else ' each'
     o = []
     if f['Melee']:
-        o.append(('Fight on, hand to hand. (%d of you, %d%%%s)' % (n, _odds(f), each), 'close'))
+        o.append(('Fight on, hand to hand. (%d of you: %s)' % (n, _odds_words(f)), 'close'))
     else:
-        o.append(('Fire. (%d of you, %d%%%s)' % (n, _odds(f, hatch=f['Hatch']), each), 'fire'))
-        o.append(('Close to melee. (%d%%%s, harder hits; cover stops counting for both sides)' % (_odds(f, melee=True), each), 'close'))
+        o.append(('Fire. (%d of you: %s)' % (n, _odds_words(f, hatch=f['Hatch'])), 'fire'))
+        o.append(('Close to melee. (%s; harder hits; cover stops counting for both sides)' % _odds_words(f, melee=True), 'close'))
         if not f['Cover']:
-            o.append(('Take cover. (+%d Defence; you fire at %+d, %d%%%s)' % (rule('CoverDefence'), rule('CoverFirePenalty'), _odds(f, cover=True), each), 'cover'))
+            o.append(('Take cover. (+%d Defence; you fire at %+d: %s)' % (rule('CoverDefence'), rule('CoverFirePenalty'), _odds_words(f, cover=True)), 'cover'))
     if f['Room'] < len(ROOMS) - 1:
         o.append(('Fall back to %s. (They must come through the hatch after you.)' % ROOMS[f['Room'] + 1], 'back'))
     doc, who = medic(f), patient(f)
@@ -293,8 +306,6 @@ def _volley(state, f, skip=None):
                 dmg += 2
                 out.append('  First Through the Hatch: +2 damage on your opening strike.')
             _hurt(e, dmg, out, yours=False)
-        elif who.get('You') and not f.get('FirstStrikeDone') and talents.has_talent(state, 'first-through-the-hatch'):
-            f['FirstStrikeDone'] = True
 
 
 def _answer(state, f):
@@ -395,6 +406,7 @@ def _take_cargo(state):
     ship = state['Ship']
     took = sum(ship['Cargo'].values())
     ship['Cargo'] = {}
+    shipmod.cargo_touched(state)
     freight.lose(state)                              # G10 3: freight lost is owed back x2
     return took
 

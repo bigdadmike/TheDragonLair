@@ -178,24 +178,24 @@ class ScreenTests(unittest.TestCase):
     def test_the_orders_and_their_odds(self):
         s = self.s
         self.assertEqual(cmds(s), ['fire', 'close', 'cover', 'back', 'yield'])
-        self.assertEqual(label(s, 'fire'), 'Fire. (3 of you, 60% each)', 'the captain: +1 Gun Combat +1 DEX against Defence 11')
-        self.assertEqual(label(s, 'close'), 'Close to melee. (35% each, harder hits; cover stops counting for both sides)')
-        self.assertEqual(label(s, 'cover'), 'Take cover. (+4 Defence; you fire at -2, 50% each)')
+        self.assertEqual(label(s, 'fire'), 'Fire. (3 of you: you 60%, Bess 70%, Emre 50%)', 'the captain: +1 Gun Combat +1 DEX against Defence 11; each hand by their own')
+        self.assertEqual(label(s, 'close'), 'Close to melee. (you 35%, Bess 70%, Emre 50%; harder hits; cover stops counting for both sides)')
+        self.assertEqual(label(s, 'cover'), 'Take cover. (+4 Defence; you fire at -2: you 50%, Bess 60%, Emre 40%)')
         self.assertEqual(label(s, 'back'), 'Fall back to the corridor. (They must come through the hatch after you.)')
         self.assertEqual(label(s, 'yield'), 'Yield. (They take the cargo and 10% of the strongbox, and go.)')
         f = s['Boarding']
         f['Cover'] = True
         self.assertEqual(cmds(s), ['fire', 'close', 'back', 'yield'], 'already in cover')
-        self.assertEqual(label(s, 'fire'), 'Fire. (3 of you, 50% each)')
+        self.assertEqual(label(s, 'fire'), 'Fire. (3 of you: you 50%, Bess 60%, Emre 40%)')
         f['Hatch'] = True
-        self.assertEqual(label(s, 'fire'), 'Fire. (3 of you, 60% each)', 'they are in the hatch: +2')
+        self.assertEqual(label(s, 'fire'), 'Fire. (3 of you: you 60%, Bess 70%, Emre 50%)', 'they are in the hatch: +2')
         f['Melee'], f['Cover'], f['Hatch'] = True, False, False
         self.assertEqual(cmds(s), ['close', 'back', 'yield'])
-        self.assertEqual(label(s, 'close'), 'Fight on, hand to hand. (3 of you, 35% each)')
+        self.assertEqual(label(s, 'close'), 'Fight on, hand to hand. (3 of you: you 35%, Bess 70%, Emre 50%)')
         f['Room'] = 2
         self.assertEqual(cmds(s), ['close', 'yield'], 'the bridge is the last compartment')
         f['Side'][1]['Down'] = f['Side'][2]['Down'] = True
-        self.assertEqual(label(s, 'close'), 'Fight on, hand to hand. (1 of you, 35%)')
+        self.assertEqual(label(s, 'close'), 'Fight on, hand to hand. (1 of you: 35%)')
 
     def test_the_medic_is_offered_only_when_there_is_someone_to_patch(self):
         s = self.s
@@ -332,7 +332,7 @@ class RoundTests(unittest.TestCase):
         self.assertIn('[ROLL] Lodge, gun at Bess Cole: d20 19 +1 Gun Combat = 20 vs Defence 11. HIT.', out)
         f = s['Boarding']
         self.assertEqual((f['Side'][0]['Hp'], f['Side'][0]['Down'], s['Screen']), (0, True, 'boarding'), 'the fight goes on with the captain down')
-        self.assertEqual(label(s, 'fire'), 'Fire. (1 of you, 70%)')
+        self.assertEqual(label(s, 'fire'), 'Fire. (1 of you: 70%)')
         self.assertTrue(boarding.body(s)[3].endswith('0/7  Defence 11  DOWN'))
 
     def test_the_medic_patches_instead_of_firing(self):

@@ -11,7 +11,7 @@ Replies:
 - "I patch it on the move and keep up."  
   Leads to: The patch holds. The knee, which was cold for an hour, is never quite the same. You can cross a dead dock in your sleep now. Gain: G-SKILL Zero-G. Cost: C-SCAR, DEX.
 - "I go back to the boat, seal it properly, and catch them up."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: It costs you four minutes. The station turns out to have died of a bad air plant and no raiders at all, and the sergeant says four minutes is cheap for a knee. Cost: C-NOTHING.
 
 ### Scene 2: The Prisoner
 
@@ -24,7 +24,7 @@ Replies:
 - "I report the lock, and I stand in the doorway all night."  
   Leads to: He goes to the court. The captain notes a Marine who can be left alone with a door. Gain: G-RANK. Cost: C-STANDING Lowlane Raiders.
 - "I tell him the food is bad, and I sit down with my back against the door."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: The door does not move all night. Toward morning he says you snore. You do not hear how the court found, and you do not ask. Cost: C-NOTHING.
 
 ### Scene 3: The Empty Bunk
 
@@ -33,11 +33,11 @@ Corporal Lindy Okonjo had the bunk under yours for three years. Now it is stripp
 Replies:
 
 - "I keep the pistol. She would have laughed."  
-  Leads to: Gain: G-KIT, a sidearm from the gear list.
+  Leads to: It is lighter than it looks, and it pulls to the left. You learn to allow for that, as she must have. Gain: G-KIT, a sidearm from the gear list.
 - "I ask for leave and carry the letter to Kettle myself."  
   Leads to: Leave at the wrong time costs you the step. Her mother keeps a room for you whenever you are in port. Gain: G-CONTACT Mother Okonjo, at Kettle. Cost: C-RANK.
 - "I carry the bag to the quartermaster. All of it."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: He counts it all out on the counter and signs for each thing. He holds the pistol up, looks at you, and writes down: one keepsake. Cost: C-NOTHING.
 
 ### Scene 4: The Medal
 
@@ -50,7 +50,7 @@ Replies:
 - "No, sir. The citation is correct, and the lieutenant led us well."  
   Leads to: The lieutenant's family has friends, and they hear what you said. Gain: G-RANK.
 - "Nothing to add, sir."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: The major waits a moment longer than he needs to, and closes the book. The medal goes in a drawer. The lieutenant never thanks you. Cost: C-NOTHING.
 
 ### Scene 5: The Riot On Ironholt
 
@@ -63,7 +63,7 @@ Replies:
 - "I ground my weapon, and I say so on the open channel."  
   Leads to: One other trooper grounds with you: Benno Varley, who will sign on with you one day for less than he is worth. Neither of you serves another term. Gain: G-ALLY Benno Varley. Cost: C-TERM.
 - "I keep my shield up and my weapon as it is."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: Nobody fires. At four in the morning it rains, and the street goes home. The old man leaves the pipe leaning on your shield. Cost: C-NOTHING.
 
 ### Scene 6: The Commission Offer
 
@@ -76,4 +76,4 @@ Replies:
 - "I ask what her last sergeant died of."  
   Leads to: She laughs, and tells you the truth, and says the place will be open when you are ready. Gain: G-CONTACT Petra Gault, at Causeway.
 - "I thank her and go in to supper."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: It is stew. Through the window you can see her under the lamp for a while, and then you cannot. Cost: C-NOTHING.

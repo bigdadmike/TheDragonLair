@@ -216,6 +216,15 @@
   "Tech": "INT",
   "Metasphere": "INT",
   "Vaultlore": "INT",
+  "Breachlore": "INT",
+  "History": "INT",
+  "Nature": "INT",
+  "Religion": "INT",
+  "Animal Handling": "WIS",
+  "Medicine": "WIS",
+  "Survival": "WIS",
+  "Intimidation": "CHA",
+  "Performance": "CHA",
   "Thieves' tools": "DEX",
   "Constitution save": "CON"
  }

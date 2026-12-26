@@ -142,14 +142,16 @@
   "hide_fail": "The whole stream turns, all at once, and looks at you.",
   "file": "The drawer hums, and gives. You have what you came for.",
   "intel": "Not what you came for, but worth having: {what}.",
+  "clue_used": "What you found on the way says where to start.",
   "storm_hit": "{who} is caught in it: {dmg} to Integrity, and whatever they were running is gone.",
   "storm_safe": "{who} keeps hold.",
+  "virus_safe": "{who} feels it try the edges, and find nothing to hold on to.",
   "virus_in": "{who} has picked something up. It has started to eat.",
   "virus_tick": "The virus takes {dmg} of {who}'s Integrity.",
   "virus_cut": "{who} cuts it out. It lies on the floor being the wrong colour all by itself.",
   "virus_cut_fail": "It holds on. Not yet.",
   "echo_talks": "It turns, and for a moment it is somebody. \"{clue}\"",
-  "echo_repeats": "It lives the worst minute of its life again, from the beginning. It does not see you.",
+  "echo_repeats": "Whoever it was lives the worst minute of a life again, from the beginning, and does not see you.",
   "echo_fights": "It sees you. What is left of it remembers how to hurt.",
   "mirror": "Your reflection steps out of the pane. It has your face, and it came for the same thing you did.",
   "gate_open": "The glyphs fall into line. The Gate opens onto somewhere that is not here, and was never built by us.",
@@ -169,7 +171,8 @@
   "sentry_round": "{n} sentries stand: {names}.",
   "sentry_round_one": "One sentry stands: {names}.",
   "sentry_down": "{name} comes apart into light.",
-  "sentry_hits": "{name} turns its light on {who}"
+  "sentry_hits": "{name} turns its light on {who}",
+  "aim_behind_a_gate": "This time it is behind a gate, older than the net. Reach it, and open it."
  },
  "Clues": [
   "The door still wants the old order. Left, left, then the bird.",
@@ -241,5 +244,73 @@
   "the pane with your reflection in it": "Your reflection is already here, waiting, with its arms folded. It got here first.",
   "a Multiverse Gate": "Annunaki glyphs drifting in the streams like weed, violet, the only violet here, never touching the human light.",
   "an old door, older than the net": "The net was built round this. You can see where the builders stopped, a careful arm's length away, all the way round."
+ },
+ "Errands": {
+  "_about": "0.9.3, Duet's stand-ins (Shakespeare to pass): what a job in the net is for, by the words on the wall: the line at the side of the screen, the button, and what happens when it works. The plain file keeps the old lines.",
+  "{who} want to know what a sealed node is hiding. Only to know.": {
+   "Aim": "The job: look, and take nothing. What the node is hiding is in an archive, a room of drawers.",
+   "Find": "Look at what it is hiding",
+   "Done": "You look. You know now, and you close the drawer on it just as you found it."
+  },
+  "{who} want something left in a node, where {owner} people will find it and think it was always there.": {
+   "Aim": "The job: leave something behind. It goes in an archive, a room of drawers, where it will look as if it had always been there.",
+   "Find": "Find the drawer it belongs in",
+   "Done": "It goes in between two others, and looks at once as if nobody had ever moved it."
+  },
+  "{who} want a name taken off a list in {owner} network. One name. They will not say whose.": {
+   "Aim": "The job: one name. The list is kept in an archive, a room of drawers. Take the name off it, and leave the rest.",
+   "Find": "Find the list, and the name",
+   "Done": "The lines close up over the gap. The list is one shorter, and does not seem to mind."
+  },
+  "{who} want an hour of what a camera saw, before {owner} people wipe it.": {
+   "Aim": "The job: an hour that a camera saw. It is kept in an archive, a room of drawers, until somebody wipes it.",
+   "Find": "Find the hour",
+   "Done": "The hour is there. It goes on running in your hands, very small."
+  },
+  "{who} want to know who else has been in that node this week. Somebody has.": {
+   "Aim": "The job: find out who has been here this week. An archive keeps its own visitors' book.",
+   "Find": "Read who has been here",
+   "Done": "Somebody was here, and wiped their feet. You have the mark they wiped."
+  },
+  "{who} request a copy of a record that does not exist, from {owner} network, on heavy paper.": {
+   "Aim": "The job: a copy of a record that does not exist. It will be in an archive, where such things are kept.",
+   "Find": "Find the record that does not exist",
+   "Done": "It is filed under what it is not. You make the copy on heavy paper, as asked."
+  },
+  "{who} ask that one name on {owner} list be spelled wrong from now on.": {
+   "Aim": "The job: one name, spelled wrong from now on. The list is in an archive, a room of drawers.",
+   "Find": "Find the name",
+   "Done": "You change one letter. Somewhere, somebody stops being found."
+  },
+  "{who} would be grateful for an hour of what a certain camera did not see.": {
+   "Aim": "The job: an hour that a certain camera did not see. The gap is kept in an archive, like everything else.",
+   "Find": "Find the hour that is missing",
+   "Done": "There is a space in the drawer, an hour wide. You take the space."
+  },
+  "{who} request that a question be left somewhere in {owner} network where it is sure to be asked.": {
+   "Aim": "The job: leave a question where it is sure to be asked. An archive is asked things all day.",
+   "Find": "Find the drawer that is opened most",
+   "Done": "You leave the question on top. The next hand in will have to move it, and so will have to read it."
+  },
+  "{who} want a cargo list out of {owner} network, before the cargo knows it is on one.": {
+   "Aim": "The job: a cargo list, before the cargo knows it is on one. It is kept in an archive, a room of drawers.",
+   "Find": "Find the list",
+   "Done": "The list is damp at the edges, even here. You have it, and the cargo does not know."
+  },
+  "{who} want to know which of {owner} boats has been asking the weather about them.": {
+   "Aim": "The job: find out which boat has been asking the weather about people. The questions are kept in an archive.",
+   "Find": "Read what the weather has been asked",
+   "Done": "One boat, the same four questions, every night for a month. You have its number."
+  },
+  "{who} want a berth moved in {owner} network by one place, and nobody told.": {
+   "Aim": "The job: move one berth by one place, and tell nobody. The moorings are kept in an archive, a room of drawers.",
+   "Find": "Find the berth",
+   "Done": "You move it one place. All along the drawer, everything shuffles up to make room."
+  },
+  "{who} want a letter found that {owner} people say was lost at sea.": {
+   "Aim": "The job: a letter that was said to be lost at sea. If anybody ever read it, an archive has it.",
+   "Find": "Find the letter",
+   "Done": "It is here, and dry, and it was opened a long time ago by somebody careful."
+  }
  }
 }

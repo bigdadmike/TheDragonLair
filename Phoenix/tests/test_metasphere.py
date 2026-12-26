@@ -379,7 +379,7 @@ class ComingOut(unittest.TestCase):
         d = dive(owner='power'); to(d, 'sentry')
         M.act(d, 'attack')
         out = M.act(d, 'out')
-        self.assertEqual(len([l for l in out if any(l.startswith('  ' + n) for n in M.words()['SentryNames'])]), 2)
+        self.assertEqual(len([l for l in out if any(n in l for n in M.words()['SentryNames'])]), 2)        # 0.10.4: told as blows, one line for each of them
         self.assertIn(d['over'], ('out', 'dumped'))
 
 

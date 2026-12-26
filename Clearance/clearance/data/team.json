@@ -3,15 +3,60 @@
   "Teammates": [
     {"Name": "Ida Brisket", "Class": "Hygienist",
      "Issued": "Ida Brisket, Hygienist, who has brought her own mop and would like that noted.",
-     "Bark": "Ida wipes the handle of whatever you just touched."},
+     "Bark": "Ida wipes the handle of whatever you just touched.",
+   "Barks": ["Ida finds a smear that nobody else can see, and wins.", "Ida says it will want doing again on Thursday.", "Ida turns her mop the other way up, which is how you know she is pleased.", "Ida writes the time on her cuff, and under it the word \"done\".", "Ida looks back at it once from the door, the way you would at a made bed."]},
     {"Name": "Fennimore Pell", "Class": "Technician",
      "Issued": "Fennimore Pell, Technician, who shakes your hand and then checks it for loose parts.",
-     "Bark": "Fennimore taps it twice and listens, as if it might answer."},
+     "Bark": "Fennimore taps it twice and listens, as if it might answer.",
+   "Barks": ["Fennimore looks pleased, and then looks round for the part of it that will go wrong.", "Fennimore puts everything back exactly as it was, and then a little straighter.", "Fennimore makes a note of it, in pencil, on the inside of a wrist.", "Fennimore nods at it, the way you nod at somebody who has finally seen reason.", "Fennimore says, very quietly, \"There you are.\""]},
     {"Name": "Clement Dawlish", "Class": "Morale Officer",
      "Issued": "Clement Dawlish, Morale Officer, whose smile arrives a full second before he does.",
-     "Bark": "Clement says \"Well done, team,\" to nobody in particular, just in case."}
+     "Bark": "Clement says \"Well done, team,\" to nobody in particular, just in case.",
+   "Barks": ["Clement awards the moment a seven. Nobody has ever had an eight.", "Clement starts to clap, finds that nobody else has, and finishes with dignity.", "Clement says there is no \"I\" in team, and then counts the letters to be sure.", "Clement smiles at the wall, in case the wall is somebody.", "Clement says \"Well done, team,\" and stops, and looks as if it might be true."]}
   ],
-  "IssuedLead": "Three more Volunteers are issued to your team. They come with forms of their own, already signed.",
+  "_instead": "0.4.15 (by hand; Duet's stand-ins for Shakespeare, names for Paralegal to screen). Who is issued when you have the same class as one of the three: my Technician was sent off with a second Technician.",
+ "Instead": {
+  "Hygienist": {
+   "Name": "Gus Hollowell",
+   "Class": "Safety Steward",
+   "Issued": "Gus Hollowell, Safety Steward, who asks everybody to stand back a little, and then a little more.",
+   "Bark": "Gus puts a small yellow sign next to it, and looks happier.",
+   "Barks": [
+    "Gus asks if anybody was hurt, and writes down \"Nobody\", with real feeling.",
+    "Gus tries the floor with one foot, and allows it.",
+    "Gus counts all of you, twice, and gets the same number, which is the best number.",
+    "Gus says that this is how it goes when people read the sign.",
+    "Gus moves you half a step to the left. A moment later something drips."
+   ]
+  },
+  "Technician": {
+   "Name": "Maudie Larkspur",
+   "Class": "Courier",
+   "Issued": "Maudie Larkspur, Courier, who is already halfway down the corridor, and comes back for the introductions.",
+   "Bark": "Maudie ticks something off, and starts to walk before the tick is dry.",
+   "Barks": [
+    "Maudie says there is a shorter way back, and that it is not on the map, and that this is why it is shorter.",
+    "Maudie knocks twice on it, for luck, the way you do with a door.",
+    "Maudie has the satchel shut again before anybody has seen what went in.",
+    "Maudie looks at the clock, and it looks away first.",
+    "Maudie says \"Signed for,\" though nobody has signed anything."
+   ]
+  },
+  "Morale Officer": {
+   "Name": "Bettina Crumb",
+   "Class": "Caterer",
+   "Issued": "Bettina Crumb, Caterer, who looks you up and down, and gives you a bun.",
+   "Bark": "Bettina finds that this calls for a biscuit, and has one.",
+   "Barks": [
+    "Bettina says it was the porridge that did it. It usually is.",
+    "Bettina tastes the air, and adds a little salt to it.",
+    "Bettina passes a tin round. It is empty when it comes back, and she looks proud of all of you.",
+    "Bettina wipes her hands, although nothing was on them, because that is how you finish a thing.",
+    "Bettina says that nobody ever did that on an empty stomach."
+   ]
+  }
+ },
+ "IssuedLead": "Three more Volunteers are issued to your team. They come with forms of their own, already signed.",
   "Debrief": {
     "Ask": "SUNNY would like to know, for its records and for no other reason, whether you did what your slip asked.",
     "SayDone": [

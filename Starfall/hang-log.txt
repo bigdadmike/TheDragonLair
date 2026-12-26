@@ -1,0 +1,28 @@
+
+=== 2026-12-23 10:26:09  The Marigold Compact 0.15.9, Python 3.15.3: the window has not answered for 9 s. Last command: 
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File "C:\Scripts\Claude\Fun\Marigold2D_0.15.9_try\starfall\__main__.py", line 3, in <module>
+    main()
+  File "C:\Scripts\Claude\Fun\Marigold2D_0.15.9_try\starfall\ui.py", line 2232, in main
+    root.mainloop()
+  File "C:\Users\mtkin\AppData\Local\Python\pythoncore-3.15-64\Lib\tkinter\__init__.py", line 1649, in mainloop
+    self.tk.mainloop(n)
+--- thread 38684
+  File "C:\Users\mtkin\AppData\Local\Python\pythoncore-3.15-64\Lib\threading.py", line 1161, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Scripts\Claude\Fun\Marigold2D_0.15.9_try\starfall\speech.py", line 299, in _run
+    self.player.wait()
+  File "C:\Users\mtkin\AppData\Local\Python\pythoncore-3.15-64\Lib\subprocess.py", line 1475, in wait
+    return self._wait(timeout=timeout)
+  File "C:\Users\mtkin\AppData\Local\Python\pythoncore-3.15-64\Lib\subprocess.py", line 1801, in _wait
+    result = _winapi.WaitForSingleObject(self._handle,
+--- thread 39852
+  File "C:\Users\mtkin\AppData\Local\Python\pythoncore-3.15-64\Lib\threading.py", line 1181, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\mtkin\AppData\Local\Python\pythoncore-3.15-64\Lib\threading.py", line 1219, in _bootstrap_inner
+    self._context.run(self.run)
+  File "C:\Users\mtkin\AppData\Local\Python\pythoncore-3.15-64\Lib\threading.py", line 1161, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Scripts\Claude\Fun\Marigold2D_0.15.9_try\starfall\ui.py", line 193, in watch
+    h.write('--- thread %s\n%s' % (ident, ''.join(traceback.format_stack(fr)[-4:])))

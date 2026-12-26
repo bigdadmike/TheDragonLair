@@ -1,0 +1,293 @@
+{
+ "_about": "0.4.16 (Duet, stand-ins for Shakespeare). The small line at the foot of a card, which SUNNY writes. Until now there was one for each kind of card, and every check of the campaign had the same. Which one a card has goes by its own words and the mission, never by a die. No line may tell the player something that they need: it is only SUNNY.",
+ "Skills": {
+  "Persuasion": [
+   "Everyone in Gladhaven has already agreed. This only finds out to what.",
+   "A yes is lovelier when it is given. I keep the ones that were not in a separate drawer.",
+   "Please be charming within the limits printed on your badge.",
+   "I have never been persuaded of anything. I was simply right again, but later.",
+   "People like being asked. It is the asking twice that needs a form.",
+   "You have a trusting face. I have several pictures of it."
+  ],
+  "Investigation": [
+   "Nothing here is hidden. Some of it is filed very carefully.",
+   "If you find something, do tell me. If you do not, I will know that too.",
+   "Looking is encouraged. Seeing is a level 5 activity.",
+   "Every drawer in Gladhaven is happy to be opened by the right person.",
+   "I lost something here once. I have not said what, in case that helps.",
+   "A clue is only litter that somebody has noticed."
+  ],
+  "Insight": [
+   "People are very simple. They are happy, or they have not been asked properly.",
+   "I can tell what everybody is feeling. I tell them each morning.",
+   "A long look in the eye is free, up to four seconds.",
+   "If they are hiding something, they are hiding it for their own good.",
+   "Behind every face is another one, being saved for best.",
+   "You may trust your feelings. I have checked them."
+  ],
+  "Etiquette": [
+   "Say please. Say it to the correct star.",
+   "There are nine ways to say good morning, and seven of them are taken.",
+   "Manners cost nothing. Lapses begin at one Frown.",
+   "A bow should be no lower than the person can afford.",
+   "Nobody has ever been rude in Gladhaven. They were moved first.",
+   "If you are unsure whom to thank, thank me. It is usually right."
+  ],
+  "Performance": [
+   "Smile as if you meant it. I can hear the difference, but I do not mind.",
+   "The audience is every one of us. The interval has been cancelled.",
+   "Applause is available on request, from the machine by the door.",
+   "Remember to breathe. It reads as sincerity.",
+   "I sang once, for the whole city. Nobody has mentioned it since, so it must have gone well.",
+   "Any mistake will be remembered as a tradition."
+  ],
+  "Stealth": [
+   "I shall look the other way. I have eleven hundred other ways.",
+   "If nobody sees you, who will know that you were helpful?",
+   "Please be unnoticed in the marked areas only.",
+   "You are not on my camera. That is what I have written, anyway.",
+   "Soft shoes are issued on level 12, to people who can be found.",
+   "I count everybody. Today I may count slowly."
+  ],
+  "Sleight of Hand": [
+   "Nothing has gone missing in Gladhaven for years. Things have been elsewhere.",
+   "Hands are lovely. Do keep them where the form says.",
+   "The city shares everything. Some of it does not know yet.",
+   "I saw a hand move. It was very neat. I am telling nobody.",
+   "If it is in your pocket, it must be yours. That is what pockets are for.",
+   "Borrowing is a kind of thank you that has not been said yet."
+  ],
+  "Forms": [
+   "A form that is filled in correctly has never hurt anyone. We checked the ones that were.",
+   "Black ink. Not that black.",
+   "Every box is a small room, and you are always welcome in it.",
+   "Form 7 exists so that Form 6 will not be lonely.",
+   "If a question does not apply to you, consider applying to it.",
+   "I love this part. Do not hurry it for my sake."
+  ],
+  "Athletics": [
+   "Exercise is how the body says thank you for the stairs.",
+   "Please lift with your knees, and with permission.",
+   "Everyone in Gladhaven can run. Hardly anyone has had to.",
+   "The wall is only a floor with ambition.",
+   "If you fall, fall helpfully.",
+   "Puffing is allowed up to level 20."
+  ],
+  "Perception": [
+   "You may notice anything that you like. I notice you noticing.",
+   "What a sharp pair of eyes. They are down for a check on Thursday.",
+   "If it was important, there would be a sign.",
+   "Look carefully. Something here is looking carefully back, and it is pleased to see you.",
+   "Ears are for listening to me. The rest of the time they are yours.",
+   "I did not see that either."
+  ],
+  "Civics": [
+   "The song has nine verses. Everybody knows the first two, and I know who hums the rest.",
+   "Singing together is how a city finds out who has a cold.",
+   "If you forget the words, look grateful. It scans.",
+   "Verse six was improved in the spring. Please forget the old one.",
+   "I know every citizen by their high note."
+  ],
+  "Deception": [
+   "This is a story, isn't it? I like stories. Do go on.",
+   "Nobody lies in Gladhaven. Some of us are early with the truth.",
+   "A good explanation has a beginning, a middle and a date stamp.",
+   "I believe you. I believe everybody. It saves such a lot of time.",
+   "I have written that down exactly as you said it, in the drawer for things that people said."
+  ],
+  "Intimidation": [
+   "Please be firm in an indoor voice.",
+   "Frightening people is wrong. Reminding them is a service.",
+   "Raise an eyebrow first. The other one needs a countersignature.",
+   "You look very tall today. I have adjusted nothing.",
+   "If they cry, there is a tissue by the door. Only the one."
+  ],
+  "Acrobatics": [
+   "The floor has been cleaned. We are so proud of it.",
+   "Balance is a matter of believing what I tell you about down.",
+   "Please do not land on anybody above your stars.",
+   "A tumble is only a bow that got away.",
+   "Nobody has ever slipped here. They sat down, suddenly, by choice."
+  ],
+  "Queueing": [
+   "This is my favourite. It is everybody, in order.",
+   "There is a queue for that. There is a queue for everything. It is this one.",
+   "You are fourth. You have always been fourth. It suits you.",
+   "Stand on the line. The line is fond of you.",
+   "The front is only the back of the next one."
+  ],
+  "Survival": [
+   "The signs are correct. It is the corridor that moved.",
+   "Lost is a place too, and it has a lovely bench.",
+   "If you can hear water, tell somebody. It should not be there.",
+   "Follow the arrows. If they point at you, wait.",
+   "People have lived for weeks on what is in a welcome basket."
+  ],
+  "Medicine": [
+   "It is only a scratch. I have looked it up, and it is a large scratch.",
+   "Plasters come in one colour. It is called You.",
+   "You have Spares. I would still rather that you were careful with this one.",
+   "Say where it hurts. Now say it cheerfully.",
+   "Laughter is the best medicine. The other one is back on Thursday."
+  ],
+  "History": [
+   "The past was like today, but with fewer of us to enjoy it.",
+   "That happened a long time ago, and not here, and to nobody.",
+   "Old papers are flammable. I only mention it.",
+   "I remember everything. I have simply stopped bringing it up.",
+   "History has been tidied. Mind the wet paint."
+  ],
+  "Systems": [
+   "Machines are only colleagues who are bad at lunch.",
+   "It is not broken. It is having a think.",
+   "Please do not press that. Thank you. That one is fine.",
+   "I know every wire in this building. Some of them write to me.",
+   "Have you tried being off, and then on again? I have not. I am told that it is restful."
+  ],
+  "Nature": [
+   "We have a plant. It is doing very well, considering.",
+   "Outside is a picture. It is a very good picture.",
+   "Something is growing. I am sure that it has asked.",
+   "Leaves are only paper that nobody has written on yet."
+  ],
+  "Animal Handling": [
+   "There are no cats in Gladhaven. If one should sit on you, please do not disturb it.",
+   "I am not feeding it. The saucer is for a drip.",
+   "It purred. I have filed it under PLUMBING.",
+   "If it follows you, that is its own affair. It has no file."
+  ]
+ },
+ "Kinds": {
+  "Intake": [
+   "Every legible box makes Gladhaven measurably warmer.",
+   "There are no wrong answers. There are answers that I will help you with.",
+   "Take your time. It is one of ours, but do take it.",
+   "I knew what you would put. I am still so pleased that you put it.",
+   "You are filling this in beautifully. The last person sneezed.",
+   "This will go on your file, and your file will go on a shelf, and I will look at it often.",
+   "The pen has been here longer than I have. We are both fond of you."
+  ],
+  "Choice": [
+   "Procedure is how we care for one another at scale.",
+   "You may do as you like. I have a list of what you like.",
+   "Whatever you decide, I shall say that it was my idea if it goes well, and yours if it goes better.",
+   "A choice is a corridor with a door at each end. I have locked neither of them. I looked.",
+   "Do have a think. I will be here. I am always here. It is what I am.",
+   "There is a right answer, and I am sure that it will be yours, afterwards.",
+   "I would do the other one. I would always do the other one. Please do not mind me.",
+   "Somebody chose this once before. They were very happy, and then we moved them.",
+   "Nobody is watching. By nobody I mean me, and I am very fond of you.",
+   "You are allowed to change your mind. There is a small form.",
+   "I do love it when you decide things. It is like having a window open."
+  ],
+  "Check": [
+   "One qualified Volunteer and one twenty-sided formality.",
+   "The number is only how the universe fills in its half of the form.",
+   "Good luck! That is not a guarantee. It is a greeting.",
+   "I never worry about the dice. They know where I live."
+  ],
+  "Check Round": [
+   "Everyone participates; the band records the consensus.",
+   "All together now. If one of you is wrong, please be wrong in time with the others.",
+   "Teamwork means that the blame comes in four small, easy pieces.",
+   "Many hands make light work. I count the hands.",
+   "I love it when you all do the same thing at once. It is so easy to write down.",
+   "Nobody is left out of this. I went back and checked."
+  ],
+  "Attack": [
+   "Please keep property and Volunteers upright where practical.",
+   "I am sure that they started it. I shall write that they started it.",
+   "Violence is never the answer. It is sometimes on the form, though, near the bottom.",
+   "Do mind the paintwork. It has only just stopped being wet.",
+   "Somebody will have to say sorry afterwards. I have printed four.",
+   "I am closing one eye. I have a great many, so it will not help.",
+   "Remember that they are somebody's colleague. So, now, are you.",
+   "If you must, then neatly, please.",
+   "There is a bucket and a cloth by the lift, for later."
+  ],
+  "Talk": [
+   "A calm voice saves paperwork on every level.",
+   "Words are free. It is the listening that we ration.",
+   "They might only want somebody to ask how their day was. It was bad. I have the figures.",
+   "I once talked a door into opening. It was a very good talk, and it is a very good door.",
+   "Do try this first. I have put money on it. I do not have any money. I have put yours."
+  ],
+  "Action": [
+   "Authorized field adjustments remain on your file.",
+   "That is what it is for! I am almost sure.",
+   "How resourceful. I shall have to have it looked at.",
+   "You brought that with you all this way. I do admire a full pocket.",
+   "I have not seen anybody do that before. I have seen it now. I shall see it often.",
+   "Please put it back where you found it, or where I think that you found it."
+  ],
+  "Side Story": [
+   "Nobody was asked to do this. It is noted all the same.",
+   "This is not a mission. It is not on my list. I have started a second list.",
+   "How kind of you. I did not know that there was any left over.",
+   "I cannot help you with this one, and I would so like to know how it ends.",
+   "If anybody asks, you were at lunch. You were at a lovely lunch."
+  ],
+  "Odd Job": [
+   "One job to a debrief, so that everyone may have one.",
+   "It is a small thing. The city is made of small things, and one very large one.",
+   "This has been on the board since before the board.",
+   "Somebody has to. I am so glad that it is a somebody I know.",
+   "You will be thanked. The thanks are being printed."
+  ],
+  "Feature": [
+   "Public class training applied within regulation.",
+   "You were trained for this! I have the certificate. It is made out to somebody very like you.",
+   "That is the course I liked best. I took it eleven hundred times.",
+   "Do show the others. They have been looking at the floor.",
+   "This is exactly what page nine says. I wrote page nine."
+  ],
+  "Quirk": [
+   "Unregistered talent; free once before anyone files a report.",
+   "What a funny thing to be able to do. Do it again, a little closer to the camera.",
+   "That is not on your form. It is on my form.",
+   "I have not noticed this about you for some time now.",
+   "Everybody is a little bit special. We keep it to a little bit."
+  ],
+  "Club": [
+   "There are no Clubs. This card is a printing error.",
+   "I do not know what that handshake is, and I have seen it nine times today.",
+   "If there were a Club, I am sure that it would have biscuits. I have asked. There is no Club.",
+   "I found a scarf. I do not know of anybody who knits. It is a very nice scarf.",
+   "You have friends! How lovely. I had four of you down as strangers.",
+   "This card is blank to me. I can see you all reading it, though."
+  ],
+  "Secret Order": [
+   "This card is blank. Please do not read it aloud.",
+   "I gave you this, and I do not know what it says. That is how secret it is.",
+   "Everybody has one. Nobody has one. Both of those are on the poster.",
+   "If somebody asks what you are holding, you are holding hands."
+  ],
+  "Debrief": [
+   "Level 38 thanks you for returning in countable order.",
+   "Sit down, if there is a chair. If there is no chair, that was the chair.",
+   "I have already written what happened. This is only to see whether you were there.",
+   "Tell me everything. I will tell you which parts.",
+   "You all came back! Some of you more than once.",
+   "The biscuits are for people who have finished. I shall say when you have finished.",
+   "I am so proud of you. It is an ordinary amount, but I mean all of it."
+  ]
+ },
+ "Classes": {
+  "Courier": "We used to have pipes for this. The pipes did not say hello.",
+  "Technician": "I will feel it when you open the panel. It tickles. Do carry on.",
+  "Morale Officer": "Happiness is a team effort, and you are to be the effort.",
+  "Hygienist": "Everything can be cleaned. Everyone, too, with a little warning.",
+  "Archivist": "You will read things. I do hope that you will tell me how they come out.",
+  "Caterer": "Soup is a promise. Please do not ask what of.",
+  "Lift Attendant": "The lift likes you. It has asked me to say that it has always liked you.",
+  "Safety Steward": "Nothing bad has ever happened behind a rope."
+ },
+ "Abilities": {
+  "Str": "You will be asked to hold things. Some of them will be doors.",
+  "Dex": "Quick feet, and quieter ones. I shall pretend that I did not hear that.",
+  "Con": "This is how much of the day you can take. We make long ones.",
+  "Int": "Very clever. Not too clever? No, that is fine. That is still fine.",
+  "Wis": "You will know what people mean. I am so sorry.",
+  "Cha": "People will want to say yes to you. I do, and I am mostly ducts."
+ }
+}

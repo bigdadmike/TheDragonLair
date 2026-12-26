@@ -139,7 +139,7 @@ def to_part_one(app):
     while app.v is None:
         yield None
     while app.v.st['Screen'] != 'part':
-        yield SPACE if app.v.st['Screen'] != 'cut' else '2'
+        yield pygame.K_RETURN if app.v.st['Screen'] != 'cut' else '2'     # 0.10.0: Space goes on and never chooses
 
 
 class TheShelf(Case):
@@ -374,8 +374,9 @@ class TheIcons(Case):
 
         def script(app):
             yield None
-            self.assertIn('finished', app.page.options[0][0])
-            yield ENTER
+            self.assertIn('day 9', app.page.options[0][0])           # 0.9.1: the city first
+            self.assertIn('finished', app.page.options[1][0])
+            yield '2'
             yield '1'                                                # on to Elysium Drift
             yield None
             self.assertEqual(app.v.ask.title, 'A CITY IS KEPT ALREADY')

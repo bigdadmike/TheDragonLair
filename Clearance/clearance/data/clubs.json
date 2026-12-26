@@ -1,0 +1,70 @@
+{
+ "_about": "0.4.9 (Duet). What your Club does for you, once a mission. The gifts of the Allotment, the Long Game, the Kennel, the Lending Shelf and the Choir are Gandor's own words (CLR_club-questlines_full_GAN_v0.1, 'Club benefit'). The Purl Circle's, the Night Sky's and the Tea Ring's have no number there: these are Duet's proposals and wait for Gandor. Kind: two (two dice, the better one), again (a failed die rolls again), plus (N on the die). Skills: which checks it helps; none means any. All: in a check round it helps everybody, not only you. Scene: it lasts as long as the scene. The words are stand-ins until Shakespeare has read them.",
+ "the Allotment": {
+  "Gives": "once a mission, a small growing thing: two dice on one Etiquette or Persuasion check",
+  "Card": "Bring out something small and green.",
+  "Title": "Something Small and Green",
+  "Do": "You take a jam lid out of your pocket. There is a leaf in it. People lower their voices around a leaf, and nobody has ever told them to.",
+  "Kind": "two", "Skills": ["Etiquette", "Persuasion"]
+ },
+ "the Long Game": {
+  "Gives": "once a mission, you saw it coming: a failed Queueing, Insight, Investigation or Forms check of the team rolls again",
+  "Card": "Think three moves ahead.",
+  "Title": "Three Moves Ahead",
+  "Do": "You look at the room the way you look at a board. You are nearly sure who will move next, and it is not you.",
+  "Used": "You saw this coming, three moves ago. It goes again.",
+  "Kind": "again", "Skills": ["Queueing", "Insight", "Investigation", "Forms"]
+ },
+ "the Purl Circle": {
+  "Gives": "once a mission, a knitted thing for somebody: +2 on Etiquette, Persuasion and Insight for the rest of the scene",
+  "Card": "Give somebody here a knitted thing.",
+  "Title": "A Knitted Thing",
+  "Do": "It is one mitten. They put it on. They say they have been cold since they were eight, and then they look surprised that they said it.",
+  "Kind": "plus", "N": 2, "Skills": ["Etiquette", "Persuasion", "Insight"], "Scene": true, "All": true
+ },
+ "the Kennel": {
+  "Gives": "once a mission, a cat turns up at the right moment: two dice on any one check",
+  "Card": "Leave the door open a cat's width.",
+  "Title": "A Cat's Width",
+  "Do": "A cat comes in, sits down exactly where it is needed, and looks at nobody. SUNNY has no form for a cat, so there is no cat.",
+  "Kind": "two", "Skills": []
+ },
+ "the Lending Shelf": {
+  "Gives": "once a mission, you have read about this: two dice on one check of what you know (History, Investigation, Forms, Systems, Nature, Medicine)",
+  "Card": "Say that you have read about this.",
+  "Title": "You Have Read About This",
+  "Do": "There was a chapter. It was not in a manual. You turn the page in your head, carefully, because it is not your copy.",
+  "Kind": "two", "Skills": ["History", "Investigation", "Forms", "Systems", "Arcana", "Nature", "Medicine", "Religion"]
+ },
+ "the Night Sky": {
+  "Gives": "once a mission, you check the sky and know the hour and which way is up: two dice on one Perception, Stealth, Athletics, Survival or Queueing check",
+  "Card": "Check the sky.",
+  "Title": "Check the Sky",
+  "Do": "You look up through four floors and a ceiling. It is eleven minutes past, it is raining, and the stairs are to your left.",
+  "Kind": "two", "Skills": ["Perception", "Stealth", "Athletics", "Survival", "Queueing"]
+ },
+ "the Choir Without a Song": {
+  "Gives": "once a mission, you hum the tune: +1 for everyone on the next check",
+  "Card": "Hum the tune.",
+  "Title": "Hum the Tune",
+  "Do": "You hum it once, low down, where the speakers do not listen. The others stand a little straighter and do not know why.",
+  "Kind": "plus", "N": 1, "Skills": [], "All": true
+ },
+ "the Tea Ring": {
+  "Gives": "once a mission, you serve tea, and people answer honestly: two dice on one Insight or Investigation check",
+  "Card": "Serve tea.",
+  "Title": "Serve Tea",
+  "Do": "You pour it properly, from a height. Nobody has ever lied over a cup that was poured properly. They wait until it is empty.",
+  "Kind": "two", "Skills": ["Insight", "Investigation"]
+ },
+ "Opinion": {
+  "Card": "Ask for a Second Opinion before you try.",
+  "Title": "A Second Opinion",
+  "Detail": "Your Quirk, free once a mission. Choose a check next, and you are told whether it will work before you do it.",
+  "Do": "You ask the question very quietly, inside your own head, and wait. Somebody in there clears their throat.",
+  "Yes": "\"{what}\", you ask. Will it work? The second opinion is: yes.",
+  "No": "\"{what}\", you ask. Will it work? The second opinion is: no.",
+  "Go": "Do it, then.", "GoTitle": "Do It, Then", "GoYes": "It will work. You have it on good authority.", "GoNo": "It will not work, unless a Smile helps. It may still be worth seeing.",
+  "Stop": "Think of something else.", "StopTitle": "Think of Something Else", "StopDetail": "Nothing is tried and nothing is lost. That card waits until you have done something else here."
+ }
+}

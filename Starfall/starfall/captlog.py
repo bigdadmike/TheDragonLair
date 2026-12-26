@@ -38,6 +38,8 @@ def _name(state, sid):
 def leads(state):
     """The story's threads the captain has been TOLD about, and where they point (only what a scene already said)."""
     f, day, out = state['Flags'], state['Day'], []
+    if 'ending' in f:                                    # GEM-505: the story is told; no more threads to follow
+        return out
     if 'boat-survivor-aboard' in f and 'survivor-known' not in f:
         out.append(('The survivor from the lifeboat', None, 'She sleeps in your berth and nobody knows who she is. A doctor '
                     '(Pale or Kindling) or a seat world might; or give it a month.'))
@@ -65,7 +67,7 @@ def leads(state):
         out.append(('The %s found an old claim on herself that the Trust never wrote down' % state['Ship']['Name'], _by_name(state, 'Anchorhold'),
                     "A Trust office with old books might have it: Anchorhold's counting hall." + why))
     if 'lien-to-charter' in f and 'charter-knows-marigold' not in f:
-        out.append(("The Marigold's old lien", _by_name(state, 'Anchorhold'), "Take the lien papers to the Charter's counter at Anchorhold."))
+        out.append(("The %s's old lien" % state['Ship']['Name'], _by_name(state, 'Anchorhold'), "Take the lien papers to the Charter's counter at Anchorhold."))
     if ('has-the-book' in f or 'knows-the-date' in f) and 'turn-seen' not in f:
         out.append(('The date', _by_name(state, 'Anchorhold'), 'Something is due about day 300. Anchorhold will know more from day 150.'))
     # SF-50 (Gandor desk 12-09; Shakespeare's SF-42 journal 18): the two patron chains that send you somewhere put it in the log,
@@ -77,8 +79,52 @@ def leads(state):
         out.append(('A count at Sorrow', _by_name(state, 'Sorrow'),
                     "The readers under Vellum: Sorrow was emptied forty-one years ago so nobody would count the ships going Long. Its lane has been kept closed since. Go and count what is still there."))
     if 'orrery-seen' in f and 'lastlight-seen' not in f and day >= 84:
-        out.append(('A light at the edge', 'S39', 'They spoke of Lastlight at the Orrery: a keeper, and a long way out.'))
+        from . import game
+        far = '' if game.spans_to(state, 'S39') else ' No lane of one reach goes there: she needs a two-span drive for it.'     # C17
+        out.append(('A light at the edge', 'S39', 'They spoke of Lastlight at the Orrery: a keeper, and a long way out.' + far))
+    out += _patron_steps(state)
     return out
+
+
+def _patron_steps(state):
+    """GEM-505 (review C12): the four patrons' stories went quiet in the log half way through. One lead for every step that
+    is waiting, each only what the last scene said (words: Duet's stand-ins, for Quill and Shakespeare to replace)."""
+    f, day, out = state['Flags'], state['Day'], []
+    ship = state['Ship']['Name']
+    hub = _by_name(state, 'Anchorhold')
+    if 'counted-sorrow' in f and 'pat-s3' not in f:
+        out.append(('The count of Sorrow', _by_name(state, 'Vellum'), 'You have the roll of the fleets that mustered there. The readers under Vellum are waiting for it.'))
+    if 'letters-list' in f and 'letters-first' not in f:
+        out.append(('Forty-one years of mail', _by_name(state, 'Kettle'), 'The families\' list is aboard, and so are the letters. The first address is a house on Kettle, with a grain tower behind it.'))
+    if 'letters-first' in f and 'letters-delivered' not in f:
+        out.append(('The last address on the list', _by_name(state, 'Tidewater'), 'One letter is left. A granddaughter on Tidewater, on the stilts.'))
+    if 'chain-trust' in f and 'pat-t2' not in f:
+        out.append(('A case with the Trust\'s mark on it', _nearest_of(state, ('LL', 'FH')), 'Two old hulls to serve with papers, somewhere the Lowlane or the Free Hands keep a port. They will find you once you are down.'))
+    if 'pat-t2' in f and 'trust-t3-skipped' not in f and 'pat-t3' not in f:
+        out.append(('The second notice', None, 'The next hull is an escort, and she is moving. Fly your own trade; she will be at a berth beside yours within the week or two.'))
+    if ('pat-t3' in f or 'trust-t3-skipped' in f) and 'pat-t4' not in f:
+        out.append(('The clerk behind the brass door', _nearest_hub(state) or hub, 'The Trust will want to hear how the papers were served. Any Trust office, at any hub.'))
+    if 'chain-wake' in f and 'pat-w2' not in f:
+        out.append(('Commander Tresham\'s price', _by_name(state, 'Blacktide'), 'He asked for the mail in the %s\'s forward hold, and he asked you to come and see Blacktide first.' % ship))
+    if 'wake-3' in f and 'pat-w4' not in f:
+        out.append(('The sacks in the forward hold', _by_name(state, 'Blacktide'), 'Tresham will tell you when and where the fleets come out, for the mail. He is at Blacktide, or at Scuttle. Not today: give it a day at least.'))
+    return out
+
+
+def _nearest_of(state, factions):
+    from . import game
+    far = sorted((game.spans_to(state, s['Id']) or 99, s['Name'], s['Id']) for s in state['Sector']['Systems']
+                 if s.get('Pattern') and s['Faction'] in factions and s['Id'] != state['At'])
+    return far[0][2] if far else None
+
+
+def _nearest_hub(state):
+    from . import game
+    here = sector.here(state)
+    if here.get('Pattern') == 'hub':
+        return here['Id']
+    far = sorted((game.spans_to(state, s['Id']) or 99, s['Name'], s['Id']) for s in state['Sector']['Systems'] if s.get('Pattern') == 'hub')
+    return far[0][2] if far else None
 
 
 def _by_name(state, name):
@@ -129,7 +175,7 @@ def entries(state):
         out.append(('YOUR AFFAIRS', 'To fit: %s' % tech.node(nid)['Name'], None, 'Researched; fitted free at the next yard or hub.'))
     op = outposts.mine(state)
     if op:
-        out.append(('YOUR AFFAIRS', 'Your outpost: %s' % op.get('Name', _name(state, op.get('At'))), op.get('At'), 'Look in on it when you are there.'))
+        out.append(('YOUR AFFAIRS', 'Your outpost: %s' % op.get('Rock') or _name(state, op.get('At')), op.get('At'), 'Look in on it when you are there.'))
     for i, wid, pay, line in game.letters(state) if sector.here(state).get('Pattern') else []:
         out.append(('ON OFFER HERE', 'A letter for %s, %s' % (_name(state, wid), core.mk(pay)), wid, 'Take it from the port.'))
     return out

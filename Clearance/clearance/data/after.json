@@ -1,0 +1,78 @@
+{
+ "_about": "0.4.15 (by hand; Duet's stand-ins for Shakespeare). What became of the people you met, read when the file is closed, before the last page with the stars. Each of People has Lines: the first one whose If is all true is read. mN: the flag of mission N. S and J: how a side story or an odd job ended. An empty If is always true, once Met is.",
+ "Title": "THE TUESDAY AFTER",
+ "Four": "AND THE FOUR OF YOU",
+ "People": [
+  {"Who": "Mr Bertram Lowe, level 12", "Met": "m1:delivered", "Lines": [
+   {"If": ["m1:honest"], "Text": "Mr Lowe has framed the corner of the form's old sleeve, where the hatch's ink came off on it. IN TRANSIT, it says, a little crooked. He has finished his letter. He has not crossed any of it out."},
+   {"If": ["m1:stamped"], "Text": "On the second day Mr Lowe noticed that the stamp on his form had been drawn by hand. He looked at it for a long time. Then he drew one like it on his letter, and posted it."},
+   {"If": [], "Text": "Mr Lowe has kept the lid of the pen that he signed the form with. He puts it on, and takes it off. He says that something else may come."}]},
+  {"Who": "The back of the queue, level 15", "Met": "m1:been-s3", "Lines": [
+   {"If": [], "Text": "The child who was learning to read from the queue numbers has got to nine hundred and ninety-nine, and has asked what comes after that. Nobody in the queue had ever wondered. They are all very interested now."}]},
+  {"Who": "Granny Pruitt, level 33", "Met": "m2:been-s3", "Lines": [
+   {"If": ["m2:truth"], "Text": "SUNNY sent Wellness to level 33, gently, to see about the people who were happy and did not want to be counted. Wellness came back with a cosy each. There are three tin whistles now, and none of them has improved."},
+   {"If": ["m2:invented"], "Text": "Level 33 has been given a small silver cup for its nine hundred and six Smiles. They drink tea out of it. Granny Pruitt says that whoever did the counting must have been a lovely person, and not much of a counter."},
+   {"If": ["m2:turned"], "Text": "The camera on level 33 counts two hundred and fourteen Smiles at breakfast, every morning, and never one more. Granny Pruitt faces it for as long as that takes. Then she turns her chair round, and the whistle starts."},
+   {"If": [], "Text": "Granny Pruitt has finished the second cosy, and has begun a third. She will not say what it is for. She has been seen measuring a lift."}]},
+  {"Who": "Dorcas Mell, level 17", "Met": "m3:been-s2", "Lines": [
+   {"If": ["m3:umbrella"], "Text": "There are thirty-nine umbrellas in the cupboard behind the laundry, and a gap. Dorcas Mell dusts round the gap. The fortieth hangs on the back of your door. Some mornings it is wet, and it has not been anywhere."},
+   {"If": ["m3:keep"], "Text": "You still have the key, just for now. Dorcas Mell nods to you on Thursdays, and never says about what. Mr Wicks has made a label for the hook where it would hang, if anybody were to hand it in."},
+   {"If": [], "Text": "Mr Wicks writes every Thursday to say that a small brass key has been handed in. Every Friday Dorcas Mell sends it back. Neither of them has missed a week, and lately the letters have got longer."}]},
+  {"Who": "Usher Nolan, level 8", "Met": "m4:been-s3", "Lines": [
+   {"If": ["m4:went-round"], "Text": "The velvet rope was twelve feet long for a week. It is six feet long again now. Usher Nolan goes round it once a day, when the Promenade is empty, to be sure that it can still be done."},
+   {"If": [], "Text": "In the evening, when the Promenade is empty, Usher Nolan lets the velvet rope down for one minute, and stands beside it. Nothing has come through so far. The rope goes up again, and it is a very good minute."}]},
+  {"Who": "Ms Clemency Rook, level 8", "Met": "m4:rook", "Lines": [
+   {"If": ["m4:asked"], "Text": "Ms Rook has begun to write to the Committee for Committees herself. She sends one question a day. She signs each letter on the first line, which she had not done for fifty years, and the pen has had to be refilled."},
+   {"If": [], "Text": "Ms Rook has put a second chair on the other side of her desk. It is for whoever comes next. She has gone back to her reading, and looks up now, at about four, when there is a step in the corridor."}]},
+  {"Who": "The Committee for Committees", "Met": "m5:been-s2", "Lines": [
+   {"If": ["m5:seconded"], "Text": "The tenth star is on the list for next Tuesday. It has been on the list for several Tuesdays. Somebody seconds it each time, a little sooner than the last, and the chairman has been given a plate of his own, so that he need not reach."},
+   {"If": [], "Text": "The word is \"seconded\". Lady Pennywhistle says it to her mirror every morning before the lifts start, and is getting rather good. The motion falls again on Tuesday. She means to be early."}]},
+  {"Who": "Trainee Wilf and Sergeant Coyle", "Met": "m6:been-s2", "Lines": [
+   {"If": ["m6:note"], "Text": "Each of you has a file note, and somebody from Wellness has to read it to you once a month. It is always Trainee Wilf. He reads it very fast, with his eyes shut, and then he asks how your knees are, and writes the answer down slowly."},
+   {"If": ["m6:held"], "Text": "Sergeant Coyle had the form in her hands for one minute, and gave it back. When she meets one of you in a lift she asks after it, as one asks after somebody's mother. Trainee Wilf has passed his first day. He has been given a cushion."},
+   {"If": [], "Text": "Trainee Wilf has passed his first day. The report says that he shows initiative, so two people have been sent to make sure that he is all right. He made them tea. Sergeant Coyle has plumped his cushion, when she thought that nobody was there."}]},
+  {"Who": "Ms Finch and Mr Plumb, level 24", "Met": "S1", "Lines": [
+   {"If": ["S1:side01_done_tag"], "Text": "At three o'clock, on the bench beside the lift on level 24, there are two people, two cups and a clipboard with nothing on it. Mr Plumb has said something. Ms Finch has not told anybody what."},
+   {"If": ["S1:side01_done_plumb"], "Text": "Mr Plumb still says nothing. But a spare cup has appeared on the shelf in the pipe room, the good one, with your team's number on a bit of tape."},
+   {"If": ["S1:side01_done_receiving"], "Text": "The parcel is filed under MISCELLANEOUS, PENDING. Ms Finch goes down once a week to see that it is still pending. Once she thought that she smelled tea."}]},
+  {"Who": "Ms Greta Pike, level 22", "Met": "S2", "Lines": [
+   {"If": ["S2:side02_done_round"], "Text": "Forty people on level 22 come to practice early now, so as to have time to sing it twice at once. Ms Pike has hung the baton on a nail. It keeps very good time there."},
+   {"If": ["S2:side02_done_retuned"], "Text": "Ms Pike's pitch pipe is straight, and the second verse lands on the chime nine times in ten. The tenth time, somebody on the back row laughs, and she has decided to leave that in."},
+   {"If": ["S2:side02_done_muted"], "Text": "Speaker 22-B has been checked four times, and nothing is wrong with it. Every Wednesday it goes quiet for the length of one verse, and forty people sit down."}]},
+  {"Who": "Mr Simon Reed, level 19", "Met": "S3", "Lines": [
+   {"If": ["S3:side03_done_reused"], "Text": "Two hundred people have been REUSED at Hatch 19-C. They come back to show it to their friends. Nobody has asked for the letter F, and Mr Reed keeps it in a matchbox, in case."},
+   {"If": ["S3:side03_done_carved"], "Text": "The new brass stamp came on Monday. Mr Reed uses it for forms. For people, when they have had a long wait, he unlocks the top drawer, and gets out the boot heel with the cheerful R."},
+   {"If": ["S3:side03_done_recovered"], "Text": "Mr Reed's stamp is on a chain now, and the chain is on Mr Reed. The queue on level 19 is so short that two people have asked whether it is closed."}]},
+  {"Who": "Mr Obadiah Crake, level 37", "Met": "J1", "Job": true, "Lines": [
+   {"If": [], "Text": "Mr Crake's count and the board's have come out the same, once. He had tea, went to bed, and began again in the morning, because of course by then it was a different day."}]},
+  {"Who": "Mrs Edda Pym, level 15", "Met": "J2", "Job": true, "Lines": [
+   {"If": [], "Text": "There is a cushion on the radiator by the stamps queue. It is labelled NOT A SEAT, in a neat official hand, and Mrs Pym is on it."}]},
+  {"Who": "The sixth poster, level 11", "Met": "J3", "Job": true, "Lines": [
+   {"If": [], "Text": "Somebody on level 11 has asked Morale for another print of the one with the umbrella. Morale has written back that there is no such poster. It has enclosed a small tin of paste."}]},
+  {"Who": "Mr Ferrol Duff, level 36", "Met": "J4", "Job": true, "Lines": [
+   {"If": [], "Text": "Mr Duff has cut the word for his soup out of the form, and has it on the wall over the kettle. It is seven letters long. He looks at it before he puts the salt in."}]},
+  {"Who": "Lift 9-West", "Met": "J5", "Job": true, "Lines": [
+   {"If": [], "Text": "Lift 9-West runs to the top of the Ring again. It says SORRY only when it means it. Between 22 and 21 it goes a little slower than it needs to, and hums."}]},
+  {"Who": "Deputy Officer Lionel Frayne, level 9", "Met": "J6", "Job": true, "Lines": [
+   {"If": [], "Text": "The Deputy Officer has opened a second cupboard. There were forty-one people. One of them had to stand, and said afterwards that it was the best place to be."}]}
+ ],
+ "Form": {"Who": "The form", "Text": "It is in its sleeve, on the table in the old laundry, where nobody left it. The first line is signed. The second line is empty. Somebody has propped a small card against it, in SUNNY's handwriting, which is a typeface. \"Next Tuesday,\" it says. \"Or the one after.\""},
+ "Classes": {
+  "Courier": ["{who} goes out every morning with a full satchel, and comes back every evening with a full satchel. Something must be arriving.", "{who} has been asked to take a chair, a cake and a grievance to level 20, and has got all three of them to the right person."],
+  "Technician": ["{who} was sent to mend a hum on level 26, sat with it for an hour, and wrote that it was not broken, only lonely. There is a second hum there now.", "{who} has oiled every hinge in the Damp. Nobody asked. Nobody can be heard arriving any more, and Wellness has called that a lovely surprise, twice."],
+  "Morale Officer": ["{who} has hung up a framed certificate for Getting Through It. There is no name on it. People stop in front of it all the same, one at a time, and stand up straight.", "{who} says \"Well done\" to the lift every morning. The lift has begun to come early."],
+  "Hygienist": ["{who} has done the old laundry from end to end, and will do it again on Thursday. The smell is still there. The two of them have come to an understanding.", "{who} has been given a second mop, in recognition. It stands next to the first one, which has not been told."],
+  "Archivist": ["{who} has opened a new ledger, for things that nobody said. It is filling up nicely.", "{who} has found the file about the form's file. It is one page long, and it says: See file."],
+  "Caterer": ["{who} sends a tin up to the lift hall every Friday. It comes back empty and washed, with a note of thanks in it that is never signed.", "{who} has put something into the Grade 6 soup. There have been no complaints. There has been a short silence, and then the sound of spoons."],
+  "Lift Attendant": ["{who} holds the doors for everybody, up to and including nobody. The doors have got used to it.", "{who} calls out each floor as if it were good news. On level 29 somebody clapped."],
+  "Safety Steward": ["{who} has put a sign beside the wet floor that says WET FLOOR, and another beside the sign, in case somebody falls over it.", "{who} has written to every level to ask what they would do if something happened. Thirty-nine of them answered that nothing does."]
+ },
+ "Tails": {
+  "Retired": "{who} has run out of Spares, and has retired. There is a chair in the lift hall with that name on it. People walk round it, and some of them say good morning.",
+  "Frowns": "There are {frowns} Frowns in the file. It will not shut, and has been given a ribbon.",
+  "Spare": "The Spare has settled in. Once in a while {who} stops on a stair, as if somebody had just gone by.",
+  "Stars": "With {stars} stars you may go and see what they open. So far that is a cupboard, and then a slightly better cupboard.",
+  "Sat": "{sat} people have sat down in front of {who}, and most of them say that they needed it.",
+  "Club": "On Friday there was something small on your pillow, from nobody, because there is no Club."
+ }
+}

@@ -110,6 +110,7 @@ Replies:
 ### Scene 8: An Hour Behind
 
 You come up from under the bridge into the light, and there are four people on the bank waiting for you, in grey sashes like yours. Lamplighters. Their leader is a long, easy man with a scar through one eyebrow, sitting on the parapet as though he has been there all day. "Viggo Ashdown," he says. "We came for that." He nods at the box. "We were an hour behind you. That is the story of my life. Our patron will be very disappointed in me."
+(With FLAG warned-of-company) Four of your sort, the toll-man said, and that they would be back. He did not say that they would be pleasant about it.
 
 Replies:
 

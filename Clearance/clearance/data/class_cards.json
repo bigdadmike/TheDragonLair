@@ -1,0 +1,36 @@
+{
+ "_about": "0.4.12 (Duet). Three promises of the book's first level that no card kept: the Archivist's Precedent, the Safety Steward's Clipboard and the Courier's sealed item. Gandor said make them, once a mission each (12-23 05:26). The settings are Duet's first ones, with their counts. The words are stand-ins until Shakespeare has read them.",
+ "Precedent": {
+  "Card": "Cite a precedent.",
+  "Title": "Cite a Precedent",
+  "Do": "{who} remembers a case. There is always a case. It was settled eleven years ago, by somebody who has since been given a smaller room.",
+  "Detail": "Once a mission. {who} tells you which of the choices here SUNNY has rewarded before, and which it has not. No roll.",
+  "Good": "the last time, SUNNY gave {n}.",
+  "Badly": "the last time it went badly, SUNNY gave {n}.",
+  "Lost": "the last time, nobody got the Smile that they were due.",
+  "LostBadly": "the last time it went badly, nobody got the Smile that they were due.",
+  "Back": "the last time, everybody got their Smile back.",
+  "Print": " Precedent: {what}"
+ },
+ "Clipboard": {
+  "Card": "Ask the clipboard what the most dangerous thing in the room is.",
+  "Title": "Ask the Clipboard",
+  "Do": "{who} looks at the clipboard, then at {foe}, then at the clipboard. \"That,\" says {who}, and puts a small yellow cone in front of it.",
+  "Detail": "Once a mission, and it takes this turn. It will be {foe}. Until the fight is over, whoever attacks {foe} rolls two dice and keeps the better."
+ },
+ "Sealed": {
+  "Card": "Give somebody the sealed item to hold.",
+  "Title": "The Sealed Item",
+  "Do": "{who} gives {whom} a parcel with a red seal. Nobody may lay a hand on whoever is holding it without a signature, in ink, on both copies.",
+  "DoSelf": "{who} holds up a parcel with a red seal. Nobody may lay a hand on whoever is holding it without a signature, in ink, on both copies.",
+  "Detail": "Once a mission, and it takes no turn. It will be {whom}{why}. Until the fight is over, foes who attack {whom} roll two dice and keep the worse.",
+  "Why": ", who has the fewest hit points",
+  "WhyVest": ", since the vest keeps them off everybody else"
+ },
+ "Wet": {
+  "Start": "The floor is wet. Every other round, before they move, one of you may slip (a Dexterity save), and whoever is down is easier to hit.",
+  "Slip": ["{who} slips, and sits down, slowly, with dignity. For this round, foes who attack them roll two dice and keep the better.",
+           "{who} takes two steps on one shoe and none on the other, and is on the floor. For this round, foes who attack them roll two dice and keep the better.",
+           "{who} waves both arms at nobody and sits down in the wet. For this round, foes who attack them roll two dice and keep the better."]
+ }
+}

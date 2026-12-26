@@ -10,7 +10,7 @@ from phoenix import dice, game  # noqa: E402
 
 def crew_game():
     st = game.new_game(7)
-    st['Crew'] = [dict(h) for h in game.data('iconics')['Crew']]
+    st['Crew'] = [game.make_hero(h) for h in game.data('iconics')['Crew']]
     for h in st['Crew']:
         h.setdefault('Strain', 0)
     st['Part'] = 1
@@ -54,6 +54,8 @@ class Mutation(unittest.TestCase):
         with Forced([1, 3, 3]):
             game.strain_rise(st, h, 'test')
         game.goto(st, 'part')
+        self.assertEqual(st['Screen'], 'gift')                          # 0.9.6: which sense, first
+        game.act(st, game.options(st)[0][1])
         self.assertEqual((st['Screen'], st['Cut']['Id'], st['Cut']['Then']), ('cut', 'breach', 'part'))
         self.assertEqual(len(game.cut_frames(st, 'breach')), 2)
         st['Cut']['Frame'] = 1

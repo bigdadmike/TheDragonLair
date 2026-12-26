@@ -1,0 +1,118 @@
+{
+ "_about": "0.4.9 (Duet, stand-ins until Shakespeare has read them). What a blow looks like. {who} strikes or is struck at, {foe} is the other one, {weapon} is what they hold. They come in order, so no fight says one twice before it has said them all.",
+ "Hit": [
+  "{who} brings {weapon} down like a full stop.",
+  "{who} apologises first, which gives nobody any time.",
+  "It is a short, tidy blow, the kind that is taught.",
+  "{who} closes both eyes. It works anyway.",
+  "{Foe} was looking at the other one.",
+  "It lands exactly where the manual says not to lean.",
+  "There is a sound like a drawer being shut on another drawer.",
+  "{who} says \"excuse me\", and means it.",
+  "{Foe} says \"Oh\", in a small voice, and means several things by it.",
+  "{who} had been saving that one.",
+  "{Weapon} says most of what needed to be said.",
+  "It is not elegant, but it is in the right place.",
+  "{who} counts to three, and goes on two.",
+  "Somewhere a chime plays. It is not for this, but it fits."
+ ],
+ "Best": [
+  "Nobody has ever hit anything that well with {weapon}. Somebody ought to write it down. Nobody will.",
+  "It is perfect. {who} looks at {weapon} as if it had spoken.",
+  "The whole corridor hears it, and the corridor approves."
+ ],
+ "Miss": [
+  "{who} hits the wall. The wall has had worse.",
+  "{Foe} moves half a step to one side, for no reason anybody can see.",
+  "{who} swings, and is thanked for the breeze.",
+  "It would have been a very good blow a moment ago.",
+  "{who} remembers, halfway through, that this is assault.",
+  "The blow lands on a sign that says MIND THE SIGN.",
+  "{Weapon} goes one way and {who} goes the other.",
+  "{who} misses, and nods, as if that had been the plan.",
+  "{Foe} does not seem to have noticed. It is a little hurtful.",
+  "{who} stops an inch short. It is hard to hit somebody who is being so reasonable."
+ ],
+ "FoeMiss": [
+  "{who} is somewhere else by then.",
+  "{Foe} gets hold of a sleeve, and the sleeve stays behind.",
+  "{who} ducks. It is mostly luck, and partly a shoelace.",
+  "{Foe} reaches for {who} and gets a teammate's elbow, and says sorry to it.",
+  "{who} holds up a form. It is the wrong form, but it is held up very well.",
+  "{Foe} overreaches, and has to begin again from the beginning.",
+  "{who} steps behind the only plant on the level.",
+  "Nothing happens to {who}, who had been quite sure that something would.",
+  "{who} says \"After you\", and {foe}, without thinking, goes.",
+  "{Foe} stops to read a notice on the wall. It is about this."
+ ],
+ "_moves": "0.4.15 (by hand; stand-ins). My Technician turned a machine off, and nothing was said of it, not then, and not when its turn went by. {foe} is who it is done to. Lost: said when a turn goes by, by what took it.",
+ "Tried": [
+  "{who} finds a small switch at the back, where nobody had thought to look. A light goes out.",
+  "{who} holds the button down, and counts to ten, the way it says on the lid. {Foe} says goodnight.",
+  "{who} pulls something out, looks at it, and puts it back in. {Foe} plays a small tune, slower and slower.",
+  "{who} asks when it was last updated. {Foe} stops, to find out."
+ ],
+ "TriedNot": [
+  "{Foe} asks {who} if they are sure. There is only one button, and it says CANCEL.",
+  "{who} finds the switch. It is for the lights in another room.",
+  "{Foe} goes off, and comes straight on again. It seems to have needed that.",
+  "{who} turns the knob. {Foe} gets a little louder."
+ ],
+ "Doors": [
+  "\"Doors closing,\" says {who}, in the voice, and they do. {Foe} is on the other side, looking through the little window.",
+  "{who} says it so well that {foe} steps back behind the line, and waits for the next one.",
+  "A pair of doors that nobody had noticed slides shut, politely, with {foe} in the middle."
+ ],
+ "DoorsNot": [
+  "\"Doors closing,\" says {who}. {Foe} puts a foot in, as people do.",
+  "{Foe} says \"Room for one more?\", and there is.",
+  "The doors close, think better of it, and open again."
+ ],
+ "HotPlate": [
+  "It was meant for the table.",
+  "\"Mind,\" says {who}. \"It's hot.\" It is.",
+  "It comes round the corner by itself, the way a good plate does.",
+  "There is gravy on it. There is gravy on everybody."
+ ],
+ "PepTalk": [
+  "\"You are doing so well,\" says {who}. \"I have it written down.\"",
+  "It is the one about the small lift that could.",
+  "{who} says three kind things, and two of them are true.",
+  "It ends with a slogan. It is a surprisingly good one."
+ ],
+ "Lost": {
+  "tried": [
+   "{Foe} is still starting up. A small bar goes across it, and stops just before the end.",
+   "{Foe} wants to know what language it should be in.",
+   "{Foe} is on again, nearly, and says that it was not turned off properly last time."
+  ],
+  "doors": [
+   "{Foe} is still between the doors, and has begun to read the notice about standing clear.",
+   "{Foe} waits behind the line for the doors to open.",
+   "{Foe} knocks, from the other side."
+  ],
+  "quirk": [
+   "{Foe} is still working out what just happened, and lets a turn go by.",
+   "{Foe} blinks, and has forgotten what comes next.",
+   "{Foe} stands there for a moment, as if somebody had called from another room."
+  ]
+ },
+ "MopUp": [
+  "{who} does not stop there. The same stroke goes on, and {foe} is at the other end of it.",
+  "\"While I'm here,\" says {who}, and does {foe} too.",
+  "Nobody leaves a corner half done. {who} gets {foe} on the way back.",
+  "The mop was wet already. It would have been a waste."
+ ],
+ "MopUpNot": [
+  "{who} goes straight on to {foe}, and runs out of mop.",
+  "{who} turns for {foe} on the wet part of the floor, and has other things to think about.",
+  "{Foe} has seen how that ended, and has moved."
+ ],
+ "Machine": [
+  "{who} knows the place on {foe} that never gets cleaned, and puts the mop there.",
+  "There is a filter in there that wants changing once a month. {who} changes it.",
+  "{who} does to {foe} the one thing that the leaflet tells you not to do.",
+  "\"When did anybody last look after you?\" says {who}, and finds the answer behind a panel.",
+  "{who} scrubs a small dial from green to red."
+ ]
+}

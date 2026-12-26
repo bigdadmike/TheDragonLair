@@ -1,0 +1,31 @@
+{
+ "_about": "0.10.2. What the crew did that nobody ever mentioned again: a flag was set and nothing read it. Words here are STAND-INS (Duet), for Shakespeare to read. Nothing is rolled.",
+ "At": {
+  "stair": [
+   {"If": "left-the-echo", "Say": "A long way under you, very small, a woman is still saying it. \"North stair. We are on the north stair. It goes up.\" You left her saying it. You find that you have started climbing in time to it."},
+   {"If": "let-it-finish", "Say": "It is very quiet. There was a voice in the Riftnet once that called this stair by its name, for a year, and you stayed with it until it had finished. Nobody is calling now."}
+  ],
+  "ZION-6": [
+   {"If": "zion-1-said-nobody", "Say": "\"I sent you to forty people once,\" it says, \"and they asked you who had won. I said that I would not ask what you told them. They told me. Nobody. I have checked it several times since. I cannot find the mistake.\""},
+   {"If": "zion-1-said-you", "Say": "\"I sent you to forty people once,\" it says, \"and they asked you who had won. I said that I would not ask what you told them. They told me. You said that they had. They have talked about it every afternoon since. It is always the same afternoon, but I am told that it is a better one.\""},
+   {"If": "zion-1-said-not-say", "Say": "\"I sent you to forty people once,\" it says, \"and they asked you who had won. You would not say. I have wondered about that more than I would have about an answer.\""},
+   {"If": "read-the-second-opinion", "Say": "\"You read what they sent back,\" it says. \"I decided at the time not to mind. I have looked again. I still do not.\""},
+   {"If": "carried-it-sealed", "Say": "\"You carried their answer to me shut,\" it says. \"Nobody had asked you to. I have not known what to do with that, so I have kept it.\""}
+  ],
+  "SYN-6": [
+   {"If": "collected-kind", "Say": "There are two cups on the crate, and she has not touched hers. A man in the Underveil sent them, she says, with a kettle. He said to tell you that the stall is open."},
+   {"If": "collected-hard", "Say": "There is a kettle on the crate, holding down the corner of a page. It came with a tea stall. She says that she has forty-one of them now, and not one of her people can make it pour."}
+  ],
+  "GUARD-6": [
+   {"If": "the-first-mark-open", "Say": "Her book is open at an old page. The first count that you ever stood for her, on a stair in the Outer Districts, and the word \"lost\". Beside it, in newer ink: \"came back\"."}
+  ],
+  "hesham": [
+   {"If": "hesham-remembers", "Say": "There is a small brass lock on the drawer behind him now. He moves a little to one side, so that you can see it."}
+  ]
+ },
+ "Instead": {
+  "SYN-2 After": {"If": "no-fortieth-name", "Say": "Isabella reads the thirty-nine lines standing up, and puts one finger on the torn edge. \"Somebody tore it,\" she says. \"They could have copied it. That is a person who has stopped being patient, and patient people are the only ones who can afford this.\" She sits down, which she never does in front of staff. \"I will find out who banks where,\" she says. \"I am very good at that.\""},
+  "SYN-3 Offer": {"If": "no-fortieth-name", "Old": "\"The fortieth name banks here.", "New": "\"It has cost me a week and a frightened man to learn what was on your torn line. It was a number, and the number is a throne's. The fortieth name banks here."},
+  "GUARD-2 Map": {"If": "three-years-of-five", "Old": "five years of thin places", "New": "three years of thin places, with a dark patch where the first two should be"}
+ }
+}

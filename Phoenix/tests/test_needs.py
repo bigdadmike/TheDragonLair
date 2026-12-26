@@ -42,7 +42,7 @@ class Needs(unittest.TestCase):
         for (way, band), ranks in needs.KEY2_FIGHT.items():
             self.assertEqual(len(ranks), {('A', 'FULL'): 2, ('B', 'FEWER'): 4}.get((way, band), 3))
         c = C(); city.act(c, 'need KEY-1 A'); out = city.act(c, 'need KEY-2 B')
-        self.assertTrue(any(l.startswith('THE FIGHT: a warden of Vault 43') for l in out))
+        self.assertTrue(any(l.startswith('THE FIGHT: three wardens of Deep 43') for l in out))
         self.assertIn('SIGNAL-TAKEN', needs.start(c)['flags']); self.assertIn('deep-tap-vault-43', c['shards'])   # Gandor 10:45: one list
         self.assertEqual(c['level'], 7); self.assertTrue(any('The stair goes up, and the Spire is the top of it.' == l for l in out))
 

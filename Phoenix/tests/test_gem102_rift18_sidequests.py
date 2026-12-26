@@ -35,6 +35,11 @@ class FixedDice(rules.Dice):
 
 
 class Gem102Rift18SideQuests(unittest.TestCase):
+    def setUp(self):                                                  # 0.10.0: one use is one use; what a Relic Hunter makes of it is in test_0100_paths
+        from phoenix import paths
+        paths.ON = False
+        self.addCleanup(setattr, paths, 'ON', True)
+
     def test_version_is_073(self):
         self.assertGreaterEqual(tuple(int(n) for n in phoenix.VERSION.split('.')), (0, 7, 3))
 
@@ -60,7 +65,7 @@ class Gem102Rift18SideQuests(unittest.TestCase):
                 self.assertIn(q['Goal'], out_hear)
                 if idx == 1:
                     self.assertTrue(any(' helps ' in ln for ln in out_hear))
-                    self.assertTrue(any('steadies' in ln or 'Two pairs of eyes' in ln for ln in out_hear))
+                    self.assertTrue(any('steadies' in ln or 'is not needed' in ln or 'Two pairs of eyes' in ln for ln in out_hear))
 
                 # Pick the way: 1 Part spent, Result + Shard Text + Giver's Thing printed
                 out_pick = city.act(c, 'quest %s %d' % (q['Id'], idx))

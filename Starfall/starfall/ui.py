@@ -23,8 +23,65 @@ def save_files():
     d = saves_dir()
     if not os.path.isdir(d):
         return []
-    return sorted((os.path.join(d, f) for f in os.listdir(d) if f.endswith('.json') and not f.startswith('settings')),
+    return sorted((os.path.join(d, f) for f in os.listdir(d) if is_save_name(f)),
                   key=os.path.getmtime, reverse=True)
+
+
+def is_save_name(f):
+    """GEM-500 (NetRunner): only the captains' files and the slots are saves; prefs.json and anything else in the folder are not."""
+    return f.endswith('.json') and (f.startswith('slot-') or f == os.path.basename(SAVE) or f in BEFORE)
+
+
+def before_path():
+    return os.path.join(saves_dir(), BEFORE[0])
+
+
+def landing_key(state):
+    """Where and when she last put down: a new one means a landing that has not been saved yet (NetRunner)."""
+    return (state.get('At'), state.get('LandDay'))
+
+
+def should_autosave(state, last_key, cmd):
+    """GEM-500 (review C16; NetRunner's rule): the game saves itself at every landing, once she stands in port with nothing
+    open or is just down. The old rule (after an event or a 'done') still holds as well."""
+    if state is None or state.get('Sub'):
+        return False
+    if state.get('Screen') == 'arrive':
+        return landing_key(state) != last_key
+    if state.get('Screen') != 'port':
+        return False
+    return landing_key(state) != last_key or str(cmd).startswith(('ev:', 'done'))
+
+
+BEFORE = ['captain-before.json', 'captain-before-2.json', 'captain-before-3.json']     # GEM-500: the captains you had before pressing New
+
+
+def _whose(path):
+    """(name, seed) of the captain in a save, or None."""
+    try:
+        d = game.peek(path)
+        return (d.get('Pc') or {}).get('Name'), d.get('Seed')
+    except Exception:
+        return None
+
+
+def keep_the_last_captain():
+    """GEM-500: a new captain's first landing writes over captain.json, so the captain in it is copied aside first (the last
+    three are kept; the Saved captains window lists them). Returns True when one was kept."""
+    import shutil
+    if not os.path.exists(SAVE):
+        return False
+    now = _whose(SAVE)
+    paths = [os.path.join(saves_dir(), n) for n in BEFORE]
+    try:
+        if not (os.path.exists(paths[0]) and _whose(paths[0]) == now):
+            for a, b in ((paths[1], paths[2]), (paths[0], paths[1])):
+                if os.path.exists(a):
+                    os.replace(a, b)
+        shutil.copy2(SAVE, paths[0])
+        return True
+    except OSError:
+        return False
 
 
 def slot_path(n):
@@ -42,6 +99,8 @@ def card_lines(d, path):
     pc, ship = d.get('Pc') or {}, d.get('Ship') or {}
     at = next((s['Name'] for s in (d.get('Sector') or {}).get('Systems', []) if s.get('Id') == d.get('At')), '?')
     kind = 'The captain\'s save (F5, and as you go)' if os.path.basename(path) == os.path.basename(SAVE) else \
+        'The captain before this one (kept when you chose New)' if os.path.basename(path) == BEFORE[0] else \
+        'An earlier captain (kept when you chose New)' if os.path.basename(path) in BEFORE else \
         'Slot %s' % os.path.basename(path)[5:-5] if os.path.basename(path).startswith('slot-') else 'Saved game'
     style = {'story': 'For the story', 'thick': 'In the thick of it', 'master': 'I am a master'}.get(d.get('Difficulty'), '')
     when = datetime.datetime.fromtimestamp(os.path.getmtime(path)).strftime('%d %b, %H:%M') if os.path.exists(path) else 'not on disk'
@@ -72,17 +131,18 @@ class App(object):
             self.prefs[k] = min(LEVELS, key=lambda lv: (abs(lv - v), lv)) if v else (0 if k != 'MusicWas' else 50)
         sound.STYLE = 'chip' if self.prefs.get('Style') == 'chip' else 'soft'
         self._watchdog(root)
-        root.title('Starfall %s' % VERSION)
+        root.title('The Marigold Compact: A Space Trading Game  (%s)' % VERSION)
         try:                                              # SF-14 (owner 12-02 08:35): the falling star, not the batch-file gears
             here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
             self._icon = tk.PhotoImage(file=os.path.join(here, 'data', 'starfall_icon.png'))
             root.iconphoto(True, self._icon)
             if os.name == 'nt':
-                root.iconbitmap(default=os.path.join(here, 'starfall.ico'))
+                root.iconbitmap(default=os.path.join(here, 'marigold-compact.ico'))
         except Exception:
             pass
         root.configure(bg=BG)
-        root.geometry('1280x800')
+        sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
+        root.geometry('%dx%d' % (min(1280, max(900, sw - 40)), min(800, max(600, sh - 80))))
         root.minsize(900, 600)
         try:
             root.state('zoomed')              # Windows: start maximised
@@ -120,13 +180,13 @@ class App(object):
             while True:
                 _t.sleep(2)
                 stalled = _t.time() - self._beat
-                if stalled > 8 and self._beat != logged:
+                if 8 < stalled < 600 and self._beat != logged:          # W-30: longer than that is the lid closed, not a hang
                     logged = self._beat
                     try:
                         import traceback
                         frames = sys._current_frames()
                         with open(os.path.join(core.ROOT, 'hang-log.txt'), 'a', encoding='utf-8') as h:
-                            h.write('\n=== %s  Starfall %s, Python %s: the window has not answered for %d s. Last command: %s\n' % (
+                            h.write('\n=== %s  The Marigold Compact %s, Python %s: the window has not answered for %d s. Last command: %s\n' % (
                                 _t.strftime('%Y-%m-%d %H:%M:%S'), VERSION, sys.version.split()[0], stalled, self._last_cmd))
                             h.write(''.join(traceback.format_stack(frames.get(main))) if main in frames else '(no stack)\n')
                             for ident, fr in frames.items():
@@ -136,12 +196,24 @@ class App(object):
                         pass
         threading.Thread(target=watch, daemon=True).start()
 
+    def _one(self, key, **kw):
+        """GEM-503: one window of each kind; asking for it again closes the older one instead of piling them up."""
+        wins = self.__dict__.setdefault('_wins', {})
+        old = wins.pop(key, None)
+        try:
+            if old is not None and old.winfo_exists():
+                old.destroy()
+        except tk.TclError:
+            pass
+        wins[key] = w = tk.Toplevel(self.root, **kw)
+        return w
+
     # ------------------------------------------------------------ building
     def _build(self):
         r = self.root
         top = tk.Frame(r, bg=PANEL)
         top.pack(fill='x')
-        self.title = tk.Label(top, text='STARFALL', bg=PANEL, fg=GOLD, font=('Consolas', 16, 'bold'), anchor='w', padx=12, pady=6)
+        self.title = tk.Label(top, text='THE MARIGOLD COMPACT', bg=PANEL, fg=GOLD, font=('Consolas', 16, 'bold'), anchor='w', padx=12, pady=6)
         self.title.pack(side='left')
         self.ticker = tk.Label(top, text='', bg=PANEL, fg=GREEN, font=('Consolas', 10), anchor='w', padx=12)   # SF-53 (owner 18:03/19:17): the ticker
         self.ticker.pack(side='left', fill='x', expand=True)
@@ -161,17 +233,17 @@ class App(object):
         self.tray = tk.Canvas(r, bg=BG, height=66, highlightthickness=0)        # the dice tray, above the replies
         self.tray_on = False
         self.entry_row = tk.Frame(r, bg=BG)
-        self.battle = tk.Canvas(r, bg='#05070f', height=230, highlightthickness=1, highlightbackground=PANEL)   # the ship fight, seen
-        self.battle.bind('<Configure>', lambda e: self._redraw_fight())
         self.banner = tk.Canvas(r, bg='#05070f', height=176, highlightthickness=1, highlightbackground=PANEL)   # SF-5: the port, your hold
-        self.banner.bind('<Configure>', lambda e: self._redraw_banner())
+        self.banner.bind('<Configure>', lambda e=None: self._redraw_banner())
         self.road = tk.Canvas(r, bg='#05070f', height=30, highlightthickness=1, highlightbackground=PANEL)     # the road of making a captain, shown (Dexter 12-07)
-        self.road.bind('<Configure>', lambda e: self._draw_road())
+        self.road.bind('<Configure>', lambda e=None: self._draw_road())
         mid = tk.Frame(r, bg=BG)
         mid.pack(fill='both', expand=True, padx=10, pady=6)
         self.mid = mid
+        self.battle = tk.Canvas(mid, bg='#05070f', height=230, highlightthickness=1, highlightbackground=PANEL)   # the ship fight, seen (GEM-503: over the story, or beside it in a short window)
+        self.battle.bind('<Configure>', lambda e=None: self._redraw_fight())
         self.map = tk.Canvas(mid, bg='#070b16', width=500, highlightthickness=1, highlightbackground=PANEL)
-        self.map.bind('<Configure>', lambda e: self.draw_map())
+        self.map.bind('<Configure>', lambda e=None: self.draw_map())
         self.map.bind('<Button-1>', self.open_chart)                    # SF-17: the whole chart
         self.map.configure(cursor='hand2')
         self.map.bind('<Motion>', lambda e: self._chart_hover(self.map, e))
@@ -191,6 +263,7 @@ class App(object):
 
     def _fonts(self):
         n = self.prefs['Size']
+        self._small = False
         self.font = ('Consolas', n)
         self.text.configure(font=self.font)
         self.entry.configure(font=self.font)
@@ -215,12 +288,14 @@ class App(object):
     # ------------------------------------------------------------ showing
     def show(self, view, fresh=False):
         self.view = view
-        if view.get('Cut'):
+        if view.get('Cut') and view['Text']:                 # W-07: a tab or a setting redraws the screen; the scene has played
             self.after_cut = view['Cut']
             self.root.after(50, lambda n=view['Cut']: self.play_cut(n))
+        for key in ('<Right>', '<Left>', '<Tab>'):           # W-18: these turn the tabs only while there are tabs
+            self.root.unbind(key)
         self._card_off(force=True)
         self._opt_labels()
-        self.title.configure(text='STARFALL   %s' % view['Title'])
+        self.title.configure(text='THE MARIGOLD COMPACT   %s' % view['Title'])
         for w in self.ribbon.winfo_children():
             w.destroy()
         if self.prefs['Pictures'] and self.state is not None and self.state.get('Pc', {}).get('Name'):
@@ -236,14 +311,36 @@ class App(object):
             mk = icons.mark(icons.STATUS_FOR.get(name, ''), 2) if self.prefs.get('Pictures', True) else None
             if mk is not None:                                           # SF-17: a mark before each word of the status line
                 tk.Label(self.ribbon, image=mk, bg=BG, bd=0).pack(side='left', padx=(6, 0))
-            tk.Label(self.ribbon, text=name.upper(), bg=BG, fg=DIM, font=('Consolas', 9)).pack(side='left', padx=(3 if mk else 6, 2))
-            tk.Label(self.ribbon, text=value, bg=BG, fg=self._status_colour(name, value), font=('Consolas', 11, 'bold')).pack(side='left', padx=(0, 10))
+            shown, tip = value, ''
+            if name == 'Paper due' and self.state and self.state.get('Ship') and self.state['Ship'].get('Balance', 0) > 0 and value != 'paid':
+                sh = self.state['Ship']
+                shown = '%s due %s' % (core.mk(sh['Payment']), value.replace('day ', 'Day '))
+                tip = 'Paid every 28 days on the %s Trust note' % core.mk(sh['Balance'])
+            l_name = tk.Label(self.ribbon, text=name.upper(), bg=BG, fg=DIM, font=('Consolas', 9))
+            l_name.pack(side='left', padx=(3 if mk else 6, 2))
+            l_val = tk.Label(self.ribbon, text=shown, bg=BG, fg=self._status_colour(name, value), font=('Consolas', 11, 'bold'))
+            l_val.pack(side='left', padx=(0, 10))
+            if tip:
+                for lw in (l_name, l_val):
+                    lw.bind('<Enter>', lambda e, t=tip: self._tip(t), add='+')
+                    lw.bind('<Leave>', lambda e: self._tip(''), add='+')
         t = self.text
         t.configure(state='normal')
         if fresh:
             t.delete('1.0', 'end')
+        elif not view['Text']:
+            pass                                              # GEM-503: nothing new was said, so the story stays as it is
         elif t.index('end-1c') != '1.0':
+            n = int(t.index('end-1c').split('.')[0])          # GEM-504: a long voyage's text is kept to its last 400 lines
+            if n > 600:
+                t.delete('1.0', '%d.0' % (n - 400))
             t.insert('end', '\n' + '-' * 60 + '\n\n', 'dim')
+        small = view.get('Mode') == 'fight' and (self.root.winfo_height() or 900) < 900      # GEM-503: the whole last round on one screen
+        if small != getattr(self, '_small', False):
+            self._small = small
+            n = self.prefs['Size'] - (2 if small else 0)
+            t.configure(font=('Consolas', max(9, n)))
+            t.tag_configure('head', font=('Consolas', max(9, n), 'bold'))
         mark = t.index('end-1c')
         for line in view['Text']:
             at = t.index('end-1c')
@@ -280,7 +377,8 @@ class App(object):
         row0 = 0
         cats = self._opt_cats(opts)                                       # SF-48 (owner 18:00): category tabs, not a wall of buttons
         port_menu = (getattr(self, 'state', None) or {}).get('Screen') == 'port' and not (self.state or {}).get('Sub')
-        if (len(opts) > 12 and len(cats) > 2) or (port_menu and len(opts) > 8 and len(cats) > 1):
+        short_fight = view.get('Mode') == 'fight' and len(opts) > 6 and (self.root.winfo_height() or 900) < 900
+        if (len(opts) > 12 and len(cats) > 2) or (short_fight and len(cats) > 2) or (port_menu and len(opts) > 8 and len(cats) > 1):
             names = [c for c in cats if c != 'Back']
             tab = getattr(self, '_opt_tab', None)
             if tab not in names:
@@ -301,13 +399,15 @@ class App(object):
             self.root.bind('<Right>', lambda e: step(1))           # SF-49: the arrow keys turn the picker
             self.root.bind('<Left>', lambda e: step(-1))
             self.root.bind('<Tab>', lambda e: (step(1), 'break')[1])
-        self._shown_opts = opts
-        cols = 1 if len(opts) <= 10 else (2 if len(opts) <= 16 else (3 if len(opts) <= 24 else 4))   # SF-47: eight goods
+        self._shown_opts, self._opt_boxes = opts, []
+        short = (self.root.winfo_height() or 900) < 900                 # GEM-503: 1280x800 and a laptop: seven or more go in two columns
+        cols = 1 if len(opts) <= (6 if short else 10) else (2 if len(opts) <= 16 else (3 if len(opts) <= 24 else 4))   # SF-47: eight goods
         for i, o in enumerate(opts):
             key = KEYS[i] if i < len(KEYS) else ' '
             box = tk.Frame(self.replies, bg='#33416e')                 # SF-40 (owner 15:49): every choice a boxed button, as in Ashfall
+            self._opt_boxes.append(box)
             b = tk.Button(box, text='%s  %s' % (key.upper(), o['Text']), anchor='w', command=lambda c=o['Cmd']: self.do(c), bg='#18213d', fg=INK,
-                          activebackground='#26335c', activeforeground=GOLD, relief='flat', bd=0, highlightthickness=0, font=self.font if cols < 3 else (self.font[0], max(8, self.font[1] - 2)), padx=12, pady=4 if cols < 3 else 1, takefocus=0, wraplength=1100 // cols,
+                          activebackground='#26335c', activeforeground=GOLD, relief='flat', bd=0, highlightthickness=0, font=self.font if cols < 3 else (self.font[0], max(8, self.font[1] - 2)), padx=12, pady=2 if (self.root.winfo_height() or 900) < 800 else 4 if cols < 3 else 1, takefocus=0, wraplength=max(260, (self.root.winfo_width() or 1280) // cols - 54),
                           justify='left', cursor='hand2')
             b.pack(fill='both', expand=True, padx=1, pady=1)
             b.bind('<Enter>', lambda e, b=b: b.configure(bg='#212c50'), add='+')
@@ -320,7 +420,8 @@ class App(object):
             box.grid(row=row0 + i // cols, column=i % cols, sticky='ew', padx=3, pady=2)
         for c in range(4):
             self.replies.grid_columnconfigure(c, weight=1 if c < cols else 0)
-        if view.get('Map') and not self._tight():
+        self._light(0 if self.state is None or self.state.get('Screen') == 'create' else None)      # 0.15.8 (Oracle 19:53): Enter takes the lit reply
+        if view.get('Map') and not self._tight() and view.get('Mode') not in ('fight', 'boarding'):      # GEM-503: no star chart in a fight
             top = self.prefs.get('ChartTop', True)                         # owner 15:20: the chart across the top, the text framed below
             if not self.map.winfo_ismapped() or getattr(self, '_map_top', None) != top:
                 self.map.pack_forget()
@@ -343,9 +444,36 @@ class App(object):
         self._encounter(view)
         self._pictures(view)
         self._sound(view)
+        self._fit(view)
         self.root.update_idletasks()
-        t.yview(mark)
-        self.read_aloud(view)
+        if view['Text']:
+            t.yview(mark)
+            self.read_aloud(view)
+
+    STORY_LEAST = 150                    # px of story a screen always keeps (GEM-503)
+
+    def _fit(self, view):
+        """GEM-503: the story pane keeps at least a few lines. In a short window the pictures give way first: the chart strip,
+        then the port's picture, then the frame round the person speaking. Each comes back on a screen with room for it."""
+        r = self.root
+        if self.state is None:
+            return
+        try:
+            for w, off in ((self.map, None), (self.banner, None), (self.whobox, 'who_on')):
+                r.update_idletasks()
+                top = getattr(self, '_map_top', True)
+                h = self.text.winfo_height()
+                if h >= self.STORY_LEAST or h <= 1:
+                    return
+                if w is self.map and not top:
+                    continue                                  # the chart is down the side: it takes no height
+                if w.winfo_ismapped():
+                    w.pack_forget()
+                    if off:
+                        setattr(self, off, False)
+            r.update_idletasks()
+        except tk.TclError:
+            pass
 
     TONE = {'good': GREEN, 'warn': GOLD, 'bad': RED, 'plain': DIM}
 
@@ -526,8 +654,17 @@ class App(object):
             self.road.pack_forget()
         pics = self.prefs['Pictures']
         if pics and mode == 'fight' and self.state is not None and self.state.get('Fight'):
-            if not self.battle.winfo_ismapped():
-                self.battle.pack(side='top', fill='x', padx=10, pady=(6, 0), before=self.mid)
+            side = (self.root.winfo_height() or 900) < 900            # GEM-503: beside the story, so the last round's hits can be read
+            if not self.battle.winfo_ismapped() or getattr(self, '_battle_side', None) != side:
+                self.battle.pack_forget()
+                if side:
+                    self.battle.configure(width=max(440, int((self.root.winfo_width() or 1280) * 0.45)), height=230)
+                    self.battle.pack(side='right', fill='y', padx=(8, 0), before=self.text)
+                else:
+                    self.battle.configure(height=230)
+                    self.battle.pack(side='top', fill='x', pady=(0, 6), before=self._sb)
+                self._battle_side = side
+                self.root.update_idletasks()
             self._last_lines = view['Text']
             self._redraw_fight(animate=True)
         else:
@@ -769,10 +906,10 @@ class App(object):
             old.destroy()
         w = tk.Toplevel(self.root)
         self._crew_win = w
-        w.title('Starfall - the crew of the %s' % ship['Name'])
+        w.title('The Marigold Compact - the crew of the %s' % ship['Name'])
         w.configure(bg=GOLD)
         w.transient(self.root)
-        w.geometry('1080x640')
+        w.geometry('1080x%d' % max(560, min(860, w.winfo_screenheight() - 120)))
         w.bind('<Escape>', lambda e: w.destroy())
         box = tk.Frame(w, bg='#070b16', padx=14, pady=10)
         box.pack(padx=2, pady=2, fill='both', expand=True)
@@ -783,9 +920,23 @@ class App(object):
                  font=('Consolas', 12, 'bold')).pack(anchor='w')
         tk.Label(box, text=('At %s: hire, swap or pay off below.' % here['Name']) if at_port else 'Hiring and paying off happen at a port.',
                  bg='#070b16', fg=DIM, font=('Consolas', 9)).pack(anchor='w', pady=(0, 6))
-        grid = tk.Frame(box, bg='#070b16')
-        grid.pack(fill='both', expand=True)
+        tk.Button(box, text='Close', command=w.destroy, bg='#18213d', fg=INK, relief='flat', padx=12).pack(side='bottom', anchor='e', pady=(8, 0))
+        hold = tk.Frame(box, bg='#070b16')                       # GEM-503: a big crew scrolls; Close is always in reach
+        hold.pack(fill='both', expand=True)
+        cv = tk.Canvas(hold, bg='#070b16', highlightthickness=0)
+        bar = tk.Scrollbar(hold, command=cv.yview)
+        bar.pack(side='right', fill='y')
+        cv.pack(side='left', fill='both', expand=True)
+        cv.configure(yscrollcommand=bar.set)
+        grid = tk.Frame(cv, bg='#070b16')
+        inside = cv.create_window((0, 0), window=grid, anchor='nw')
+        cv.bind('<Configure>', lambda e: cv.itemconfigure(inside, width=max(400, cv.winfo_width())))
+        grid.bind('<Configure>', lambda e: cv.configure(scrollregion=(0, 0, grid.winfo_reqwidth(), grid.winfo_reqheight())))
+        w.bind('<MouseWheel>', lambda e: cv.yview_scroll(-1 if e.delta > 0 else 1, 'units'))
+        w.bind('<Button-4>', lambda e: cv.yview_scroll(-1, 'units'))
+        w.bind('<Button-5>', lambda e: cv.yview_scroll(1, 'units'))
         w._imgs = []
+        berths, booked = max(0, ship['Cabins'] - 1), game.cabins_booked(st) if at_port else 0
 
         def act(cmd):
             if st['Screen'] != 'port':
@@ -806,6 +957,7 @@ class App(object):
 
         def card(i, c):
             f = tk.Frame(grid, bg=PANEL, highlightthickness=1, highlightbackground='#33416e', padx=8, pady=6)
+            f.grid_columnconfigure(1, weight=1)
             f.grid(row=i // 2, column=i % 2, sticky='nsew', padx=4, pady=4)
             if c:
                 img = look.form_image(form.stranger(c['Name']), 64) if self.prefs.get('Pictures', True) else None
@@ -830,23 +982,23 @@ class App(object):
                                       command=lambda k=k, j=i: act('swap:%d:%d' % (k, j)), bg='#18213d', fg=INK, relief='flat', padx=8,
                                       anchor='w').grid(row=5 + k, column=0, columnspan=2, sticky='ew', pady=1)
             else:
-                tk.Label(f, text='AVAILABLE', bg=PANEL, fg=GREEN, font=('Consolas', 11, 'bold')).grid(row=0, column=0, sticky='w')
+                tk.Label(f, text='AVAILABLE' if i < berths - booked else 'BOOKED FOR A PASSENGER', bg=PANEL, fg=GREEN, font=('Consolas', 11, 'bold')).grid(row=0, column=0, sticky='w')
                 if not rec:
                     tk.Label(f, text='An empty berth. Hire at a port\'s hiring hall.' if not at_port else 'Nobody here is looking for a berth today.',
                              bg=PANEL, fg=DIM, font=('Consolas', 9)).grid(row=1, column=0, sticky='w')
-                for k, rr in enumerate(rec):
+                elif i > len(ship['Crew']):                       # GEM-503: who is looking for a berth is listed once
+                    tk.Label(f, text='See who is looking for a berth on the first empty card.', bg=PANEL, fg=DIM, font=('Consolas', 9)).grid(row=1, column=0, sticky='w')
+                for k, rr in enumerate(rec if i <= len(ship['Crew']) else []):
                     row = tk.Frame(f, bg=PANEL)
                     row.grid(row=1 + k, column=0, sticky='w', pady=1)
                     tk.Label(row, text='%-16s' % rr['Name'], bg=PANEL, fg=INK, font=('Consolas', 9)).pack(side='left')
                     skill_label(row, '%s %d' % (rr['Skill'], rr['Level']), PANEL).pack(side='left', padx=4)
                     tk.Label(row, text=' %s a cycle ' % core.mk(rr['Pay']), bg=PANEL, fg=DIM, font=('Consolas', 9)).pack(side='left')
-                    tk.Button(row, text='Hire', command=lambda k=k: act('hire:%d' % k), bg='#18213d', fg=INK, relief='flat', padx=8).pack(side='left')
-        berths = max(0, ship['Cabins'] - 1)
+                    tk.Button(row, text='Hire', command=lambda k=k: act('hire:%d' % k), state='normal' if i < berths - booked else 'disabled', bg='#18213d', fg=INK, relief='flat', padx=8).pack(side='left')
         for i in range(berths):
             card(i, ship['Crew'][i] if i < len(ship['Crew']) else None)
         for c in range(2):
             grid.grid_columnconfigure(c, weight=1, uniform='c')
-        tk.Button(box, text='Close', command=w.destroy, bg='#18213d', fg=INK, relief='flat', padx=12).pack(anchor='e', pady=(8, 0))
         return w
 
     CAT_OF = {'buy': 'Buy', 'sell': 'Sell', 'haggle': 'Haggle', 'spec': 'Specialty', 'sbuy': 'Buy', 'ssell': 'Sell',   # SF-54 (owner 19:42): specialty lots beside the bulk goods
@@ -867,6 +1019,9 @@ class App(object):
                 'sub:cards': 'Leisure', 'sub:news': 'Leisure', 'sub:dens': 'Leisure', 'sub:den': 'Leisure', 'den': 'Leisure',
                 'sub:sheet': 'Captain', 'sub:train': 'Captain', 'wait': 'Captain'}
 
+    FIGHT_CAT = {'set:aim': 'Guns', 'set:sand': 'Guns', 'set:power': 'Engineer', 'set:fix': 'Engineer', 'set:sensors': 'Sensors',
+                 'set:tactics': 'Captain', 'set:seat': 'Captain'}
+
     def _port_cat(self, cmd):
         for key in (cmd, ':'.join(cmd.split(':')[:2]), cmd.split(':')[0]):
             if key in self.PORT_CAT:
@@ -878,6 +1033,12 @@ class App(object):
         st = getattr(self, 'state', None) or {}
         port_menu = st.get('Screen') == 'port' and not st.get('Sub')
         cats = {}
+        if st.get('Screen') == 'fight':                              # GEM-503: in a short window the fight's 17 replies go on tabs
+            if (self.root.winfo_height() or 900) >= 900:
+                return {'The move': opts}
+            for o in opts:
+                cats.setdefault(self.FIGHT_CAT.get(':'.join(o['Cmd'].split(':')[:2]), 'The move'), []).append(o)
+            return {k: cats[k] for k in ('The move', 'Guns', 'Engineer', 'Sensors', 'Captain') if k in cats}
         for o in opts:
             c = o['Cmd']
             if c == 'sub:' or o['Text'].startswith('Back'):
@@ -905,8 +1066,8 @@ class App(object):
         if self.state is None or self.state['Screen'] == 'create' or not self.state.get('Ship'):
             return self._note('The manifest opens once you have a ship.')
         from . import trade
-        w = tk.Toplevel(self.root)
-        w.title('Starfall - the manifest')
+        w = self._one('manifest')
+        w.title('The Marigold Compact - the manifest')
         w.configure(bg=GOLD)
         w.transient(self.root)
         w.geometry('860x560')
@@ -945,8 +1106,8 @@ class App(object):
         st = self.state
         head, _ = life.page(st)
         rows = [(int(d), t) for d, t in life._list(st)]
-        w = tk.Toplevel(self.root)
-        w.title('Starfall - a life so far')
+        w = self._one('life_window')
+        w.title('The Marigold Compact - a life so far')
         w.configure(bg=GOLD)
         w.transient(self.root)
         w.geometry('900x640')
@@ -994,8 +1155,8 @@ class App(object):
             return self._note('The log opens once you have a ship.')
         from . import captlog
         st = self.state
-        w = tk.Toplevel(self.root)
-        w.title("Starfall - the captain's log")
+        w = self._one('captains_log')
+        w.title("The Marigold Compact - the captain's log")
         w.configure(bg=GOLD)
         w.transient(self.root)
         w.geometry('900x640')
@@ -1039,8 +1200,8 @@ class App(object):
         from . import boarding, talents
         talents.ensure(self.state)
         pc, ship = self.state['Pc'], self.state['Ship']
-        w = tk.Toplevel(self.root)
-        w.title('Starfall - %s' % pc['Name'])
+        w = self._one('sheet')
+        w.title('The Marigold Compact - %s' % pc['Name'])
         w.configure(bg=GOLD)
         w.transient(self.root)
         box = tk.Frame(w, bg='#070b16', padx=16, pady=12)
@@ -1118,7 +1279,7 @@ class App(object):
 
     # ------------------------------------------------------------ after a fight, a new level (SF-5)
     def _popup(self, title, colour):
-        w = tk.Toplevel(self.root)
+        w = self._one('_popup')
         w.title(title)
         w.configure(bg=colour)
         w.transient(self.root)
@@ -1146,7 +1307,7 @@ class App(object):
         except Exception:
             pass
 
-    def _victory(self, fight, lines):
+    def _victory(self, fight, lines, level=False):
         """VICTORY: the ships you beat, struck through, and what it paid."""
         w, box, close = self._popup('VICTORY', GOLD)
         cv = tk.Canvas(box, bg='#05070f', width=520, height=110, highlightthickness=0)
@@ -1168,6 +1329,8 @@ class App(object):
                          justify='left').pack(anchor='w')
         tk.Button(box, text='Carry on  [Enter]', command=close, bg=PANEL, fg=GOLD, relief='flat', font=('Consolas', 11)).pack(pady=(10, 0))
         self._place(w)
+        if level:                                            # W-20: a win that also gives a level shows both cards
+            w.bind('<Destroy>', lambda e: self.root.after(50, self._levelup) if e.widget is w else None)
 
     def _levelup(self):
         from . import boarding, talents
@@ -1193,8 +1356,11 @@ class App(object):
     def _sound(self, view):
         mode = view.get('Mode', 'title') if self.state is not None else 'title'
         on = self.prefs['Sound']
-        for name in sound.cues(self.screen, mode, view['Text']):
-            sound.effect(SOUNDS, name, on)
+        for i, name in enumerate(sound.cues(self.screen, mode, view['Text'])):
+            if i == 0:
+                sound.effect(SOUNDS, name, on)
+            else:                                             # W-27: Windows plays one at a time, so the second waits for the first
+                self.root.after(420, lambda n=name: sound.effect(SOUNDS, n, on))
         sound.loop(SOUNDS, sound.bed(mode), on, self.prefs['Ambience'] if on else 0, sound.tune(mode), self.prefs['Music'] if on else 0)
         self.screen = mode
 
@@ -1206,7 +1372,7 @@ class App(object):
         return [
             ('GAME', [('New', self.new, 'A new captain.', True), ('Save', self.save, 'Save (F5).', has_pc), ('Load', self.load_window, 'Your saved captains, newest first (F9).', True),
                       ('Save as', self.save_as, 'Save to a slot of its own, to come back to (not for I am a master).', has_pc),
-                      ('Quit', self.quit, 'Close Starfall.', True)]),
+                      ('Quit', self.quit, 'Close the game.', True)]),
             ('SHIP', [('Manifest', self.manifest, 'What is in the hold, in words: how many, what you paid, and who buys it (owner 16:05).', has_pc),
                       ('Crew', self.crew_window, 'Every berth as a card: who holds it, their sheet, and hire, swap or pay off at a port (owner 17:45).', has_pc),
                       ('Ship & crew', self.sheet, 'The ship, her hold and her crew.', has_pc),
@@ -1214,7 +1380,7 @@ class App(object):
             ('CAPTAIN', [('Sheet', self.sheet, 'Your captain, your ship and your crew.', has_pc),
                          ("Captain's log", self.captains_log, 'Everything owed and promised, where each one goes, the leads, and the journal (owner 15:49).', has_pc),
                          ('A life so far', self.life_window, 'What your captain has done, day by day, down one line.', has_pc),
-                         ('Play: %s' % self._style_name(), self.cycle_style, 'How hard the game is: for the story (+2 to checks), in the thick of it, or a master (-2).', has_pc),
+                         ('Play: %s' % self._style_name(), self.cycle_style, 'How hard the game is: for the story (+2 to checks), in the thick of it (as written), or a master (foes a step tougher, no grace from the Trust).', has_pc),
                          ('Dice: %s' % dice_name, self.cycle_dice, 'The colour of your dice (a natural 20 is always gold).', has_pc),
                          ('Roll: %s' % ('my own dice' if (getattr(self, 'state', None) or {}).get('OwnDice') else 'the game rolls'), self.toggle_own_dice,
                           'Roll my own dice: each check of yours waits in the tray until you click the die, or press Space (Esc puts it down).', has_pc),
@@ -1259,9 +1425,9 @@ class App(object):
         plates.pack(fill='x', padx=8, pady=(0, 6))
         for label, cmd, tip, ok in dict(groups)[self.tab]:
             ico = icons.ribbon_icon(label) if self.prefs['Pictures'] else None
-            b = tk.Button(plates, text=label, command=cmd, bg='#1c2440', fg=INK if ok else '#3a4466', activebackground='#2a3458', activeforeground=GOLD,
+            b = tk.Button(plates, text=label, command=cmd, bg='#1c2440', fg=INK if ok else '#7f8bab', activebackground='#2a3458', activeforeground=GOLD,
                           relief='flat', bd=0, highlightthickness=1, highlightbackground='#2a3458', font=('Consolas', 10, 'bold'), padx=10, pady=6,
-                          cursor='hand2' if ok else 'arrow', state='normal' if ok else 'disabled', disabledforeground='#3a4466', takefocus=0,
+                          cursor='hand2' if ok else 'arrow', state='normal' if ok else 'disabled', disabledforeground='#7f8bab', takefocus=0,
                           **({'image': ico, 'compound': 'left'} if ico else {}))
             b.pack(side='left', padx=3, pady=5)
             b.bind('<Enter>', lambda e, t=tip: self._tip(t), add='+')
@@ -1273,8 +1439,11 @@ class App(object):
 
     def _tip(self, text):
         try:
-            self.title.configure(text='STARFALL   ' + text)
-            self.root.after(2500, lambda: self.title.configure(text='STARFALL'))
+            self.title.configure(text='THE MARIGOLD COMPACT   ' + text)
+            if getattr(self, '_tip_job', None):
+                self.root.after_cancel(self._tip_job)
+            back = 'THE MARIGOLD COMPACT   %s' % (getattr(self, 'view', None) or {}).get('Title', '')
+            self._tip_job = self.root.after(2500, lambda: self.title.configure(text=back))      # W-17: the port's name comes back
         except tk.TclError:
             pass
 
@@ -1317,7 +1486,7 @@ class App(object):
             sound.loop(SOUNDS, sound.bed(mode), on, self.prefs['Ambience'] if on else 0, sound.tune(mode), self.prefs['Music'] if on else 0)
 
     def keys_window(self):
-        w = tk.Toplevel(self.root, bg=BG)
+        w = self._one('keys_window', bg=BG)
         w.title('Keys')
         for k, v in (('1-9, 0, a-z', 'Pick a reply'), ('F5', 'Save'), ('F9', 'Load'), ('F11', 'Full screen'), ('Esc', 'Leave full screen'),
                      ('Ctrl + / Ctrl -', 'Bigger / smaller text'), ('Ctrl+M', 'The whole chart'), ('R', 'Reader on/off (where the replies do not use it)')):
@@ -1333,8 +1502,8 @@ class App(object):
             return
         from . import achieve
         rows = achieve.board(self.state)
-        w = tk.Toplevel(self.root, bg=BG)
-        w.title('Starfall - achievements')
+        w = self._one('achievements', bg=BG)
+        w.title('The Marigold Compact - achievements')
         got = sum(1 for r in rows if r[2] is not None)
         tk.Label(w, text='ACHIEVEMENTS  %d of %d' % (got, len(rows)), bg=BG, fg=GOLD, font=('Consolas', 13, 'bold')).pack(anchor='w', padx=14, pady=(10, 4))
         grid = tk.Frame(w, bg=BG)
@@ -1360,7 +1529,7 @@ class App(object):
         self._ach_win = w
 
     def about(self):
-        messagebox.showinfo('About Starfall', 'STARFALL %s\n\nDesign and direction: Michael Knight, Knight Infotech Studios / Simulacrum Studios.\n'
+        messagebox.showinfo('About The Marigold Compact', 'THE MARIGOLD COMPACT %s\nA Space Trading Game\n\nDesign and direction: Michael Knight, Knight Infotech Studios / Simulacrum Studios.\n'
                             'Built by the Knight Shift.' % VERSION)
 
     def toggle_own_dice(self):
@@ -1372,8 +1541,15 @@ class App(object):
         self._note('Roll: %s.' % ('my own dice: click the die when it waits in the tray' if self.state['OwnDice'] else 'the game rolls them'))
 
     # ------------------------------------------------------------ roll my own dice (Ashfall 1.9.25's, ported for Starfall)
+    NO_ROLL = ('bswap:', 'pc:', 'sub:', 'buy:', 'sell:', 'sbuy:', 'ssell:', 'gbuy:', 'gsell:', 'refi', 'tech:', 'set:', 'hire:', 'swap:', 'talent:', 'diff:', 'op:')
+
     def rolls_for_me(self, cmd):
         """A button whose label shows its odds is a roll of yours."""
+        if cmd.startswith(self.NO_ROLL):                          # GEM-503: a percentage on these is not a die in your hand
+            return False
+        if cmd.startswith('go:') and self.state is not None and self.state.get('Ship'):   # the plot is yours only when nobody aboard does it better
+            from . import travel
+            return travel.plot_odds(self.state, cmd[3:])[1]
         label = next((o['Text'] for o in (getattr(self, 'view', None) or {}).get('Options', []) if o['Cmd'] == cmd), '')
         return bool(_ODDS.search(label))
 
@@ -1440,8 +1616,8 @@ class App(object):
         if not self.state or not self.state.get('Ship'):
             return self._note('The journal opens once you have a ship.')
         from . import journal
-        w = tk.Toplevel(self.root)
-        w.title('Starfall - the adventure journal')
+        w = self._one('journal_window')
+        w.title('The Marigold Compact - the adventure journal')
         w.configure(bg=GOLD)
         w.transient(self.root)
         w.geometry('820x600')
@@ -1472,8 +1648,8 @@ class App(object):
         if not self.state or not self.state.get('Sector'):
             return None
         from . import news
-        w = tk.Toplevel(self.root)
-        w.title('Starfall - the papers of the Tail')
+        w = self._one('papers')
+        w.title('The Marigold Compact - the papers of the Tail')
         w.configure(bg=GOLD)
         w.transient(self.root)
         w.geometry('900x620')
@@ -1562,14 +1738,14 @@ class App(object):
         if cw is not None and cw[0].winfo_exists():
             cw[0].lift()
             return
-        w = tk.Toplevel(self.root)
-        w.title('Starfall - the chart of the Tailings')
+        w = self._one('open_chart')
+        w.title('The Marigold Compact - the chart of the Tailings')
         w.configure(bg='#070b16')
         w.geometry('1100x720')
         c = tk.Canvas(w, bg='#070b16', highlightthickness=0)
         c.pack(fill='both', expand=True)
         self._chart_win = (w, c)
-        c.bind('<Configure>', lambda e: self._draw_chart(c, (getattr(self, 'view', None) or {}).get('Map'), big=True))
+        c.bind('<Configure>', lambda e=None: self._draw_chart(c, (getattr(self, 'view', None) or {}).get('Map'), big=True))
         c.bind('<Motion>', lambda e: self._chart_hover(c, e))
         w.bind('<Escape>', lambda e: w.destroy())
 
@@ -1616,12 +1792,12 @@ class App(object):
         return fonts[key].measure(text)
 
     @staticmethod
-    def _label_spot(x, y, tw, th, taken, nodes, w, h):
+    def _label_spot(x, y, tw, th, taken, nodes, w, h, foot=64):
         """Where a name fits: below, above, right, left, then the corners; None when every place is taken."""
         for dx, dy in ((0, 14), (0, -14), (tw / 2 + 11, 0), (-tw / 2 - 11, 0), (tw / 2 + 8, 12), (-tw / 2 - 8, 12), (tw / 2 + 8, -12), (-tw / 2 - 8, -12)):
             cx, cy = x + dx, y + dy
             box = (cx - tw / 2 - 1, cy - th / 2, cx + tw / 2 + 1, cy + th / 2)
-            if box[0] < 2 or box[2] > w - 2 or box[1] < 22 or box[3] > h - 64:
+            if box[0] < 2 or box[2] > w - 2 or box[1] < 22 or box[3] > h - foot:
                 continue
             if any(not (box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3]) for b in taken):
                 continue
@@ -1696,7 +1872,7 @@ class App(object):
                 continue
             bold = s['Here'] or s['Target']
             tw, th = self._measure(s['Name'], fsize, bold) + 4, fsize + 6
-            spot = self._label_spot(x, y, tw, th, taken, nodes, w, h)
+            spot = self._label_spot(x, y, tw, th, taken, nodes, (w - 300) if strip else w, h, 4 if strip else 64)      # W-16: the strip's legend is at its side
             if spot is None:
                 continue
             cx, cy, box = spot
@@ -1773,20 +1949,35 @@ class App(object):
         at_before = self.state.get('At')
         level_before = self.state['Pc'].get('Level', 1)
         self._last_cmd = cmd
-        self.show(game.command(self.state, cmd))
+        view = game.command(self.state, cmd)
+        if cmd.startswith('set:'):
+            self._opt_tab = 'The move'                           # an order is given: back to the move
+        self.show(view)
         if self.prefs['Pictures'] and at_before and self.state.get('At') and self.state.get('At') != at_before:
             self._trip_start(at_before, self.state['At'])
         if self.prefs['Pictures'] and fight_before and not self.state.get('Fight') and self.state.get('LastFight') == 'won':
-            self._victory(fight_before, self.view['Text'])
+            self._victory(fight_before, self.view['Text'], self.state['Pc'].get('Level', 1) > level_before)
         elif self.prefs['Pictures'] and self.state['Pc'].get('Level', 1) > level_before and self.state['Screen'] != 'create':
             self._levelup()
-        if self.state['Screen'] == 'port' and not self.state.get('Sub') and cmd.startswith(('ev:', 'done')):
+        if should_autosave(self.state, getattr(self, '_saved_landing', None), cmd):
+            self._saved_landing = landing_key(self.state)        # GEM-500: once for every landing
             self.save(quiet=True)
 
     def _typed(self):
         name = self.entry.get().strip()
         if name and self.view.get('Input'):
             self.do(self.view['Input'] + name)
+
+    def _light(self, i):
+        """0.15.8 (Oracle, Dec 22: every first screen takes keys): the lit reply, a gold edge. Up and Down move it, Enter takes it.
+        The first one is lit from the title to the end of making a captain; in play nothing is lit until you press Up or Down."""
+        boxes = getattr(self, '_opt_boxes', [])
+        self._lit = None if i is None or not boxes else i % len(boxes)
+        for k, b in enumerate(boxes):
+            try:
+                b.configure(bg=GOLD if k == self._lit else '#33416e')
+            except tk.TclError:
+                pass
 
     def _key(self, event):
         if getattr(self, '_cut', None):                     # a cut scene is playing: a key skips it, and chooses nothing
@@ -1798,6 +1989,12 @@ class App(object):
                 return self.roll_now()
             if event.keysym == 'Escape':
                 return self.roll_cancel()
+        lit = getattr(self, '_lit', None)
+        if event.keysym in ('Up', 'Down'):
+            return self._light((0 if event.keysym == 'Down' else -1) if lit is None else lit + (1 if event.keysym == 'Down' else -1))
+        if event.keysym in ('Return', 'KP_Enter'):
+            shown = getattr(self, '_shown_opts', None) or []
+            return self.do(shown[lit]['Cmd']) if lit is not None and lit < len(shown) else None
         ch = (event.char or '').lower()
         if ch == 'r' and len(self.view['Options']) <= 10 + KEYS.index('r') - 9:
             return self.toggle_reader()
@@ -1813,18 +2010,28 @@ class App(object):
         opts = [('A new captain.', 'menu:new')] + ([('Carry on with the last captain saved.', 'menu:load')] if saved else []) + \
             ([('Choose a saved captain... (%d saves)' % len(saved), 'menu:saves')] if len(saved) > 1 else []) + [('Quit.', 'menu:quit')]
         self.show({'Title': '', 'Ribbon': [], 'Input': None, 'Text': [
-            'S T A R F A L L', '', 'The Charter chartered the frontier a century ago. Now it is pulling back, one garrison at a time.',
+            'THE MARIGOLD COMPACT', 'A Space Trading Game', '', 'The Charter chartered the frontier a century ago. Now it is pulling back, one garrison at a time.',
             'What it leaves behind is the Tailings: forty systems, ten flags, and a great many people who would like to know what you are carrying.', '',
             'You have a ship. The Greyline Trust has the paper. Eight thousand marks fall due every twenty-eight days; the first three are half, the Trust\'s grace for a new captain.', '',
             'Trade. Take commissions. Stay ahead of the Trust. Every roll is shown.'],
             'Options': [{'Key': str(i + 1), 'Text': t, 'Cmd': c} for i, (t, c) in enumerate(opts)]}, fresh=True)
 
     def new(self):
+        name = None
+        if self.state is not None and self.state.get('Screen') not in ('create', 'over'):
+            self.save(quiet=True)                                # GEM-500: the captain you leave is saved, and then kept aside
+            name = (self.state.get('Pc') or {}).get('Name')
+        held = keep_the_last_captain()
+        self._pending_roll, self._saved_landing = None, None     # W-21: no die waits over into another game
         self.state = game.new_game()
         self.show(game.view(self.state), fresh=True)
+        if name and held:
+            self._note('%s is saved. Go back to them from Saved captains (F9): "The captain before this one".' % name)
 
     def save(self, quiet=False):
         if self.state is None or self.state['Screen'] in ('create', 'over'):
+            if not quiet and self.state is not None:
+                self._note('A captain is saved once they have a ship.' if self.state['Screen'] == 'create' else 'This captain\'s log is closed.')
             return
         os.makedirs(os.path.dirname(SAVE), exist_ok=True)
         game.save(self.state, SAVE)
@@ -1834,7 +2041,7 @@ class App(object):
     def save_as(self):
         """A slot of its own: the first free of SLOTS, else the oldest is written over (and it says so)."""
         if self.state is None or self.state['Screen'] in ('create', 'over'):
-            return
+            return self._note('A captain is saved once they have a ship.') if self.state is not None else None
         if one_save_only(self.state):
             return self._note('I am a master: one save, the captain\'s own (F5). No slots.')
         os.makedirs(saves_dir(), exist_ok=True)
@@ -1847,8 +2054,8 @@ class App(object):
         """The saved captains as cards, newest first (Ashfall 1.9.32's shape): face, captain, ship, day, port, money, the
         style, and when. Load, or double-click a card."""
         files = save_files()
-        w = tk.Toplevel(self.root)
-        w.title('Starfall - saved captains')
+        w = self._one('load_window')
+        w.title('The Marigold Compact - saved captains')
         w.configure(bg=GOLD)
         w.transient(self.root)
         w.geometry('820x620')
@@ -1873,7 +2080,7 @@ class App(object):
             self.load(p)
         for p in files:
             try:
-                d = game.load(p)
+                d = game.peek(p)                              # GEM-505: read only; load() would start that save's dice in this game
             except Exception:
                 continue
             if not d.get('Pc') or not d.get('Ship'):
@@ -1912,7 +2119,12 @@ class App(object):
         try:
             self.state = game.load(path)
         except Exception as err:
-            return messagebox.showerror('Starfall', 'That save would not open:\n%s' % err)
+            return messagebox.showerror('The Marigold Compact', 'That save would not open:\n%s' % err)
+        if os.path.basename(path) in BEFORE and os.path.dirname(os.path.abspath(path)) == os.path.abspath(saves_dir()):
+            os.remove(path)                                      # opened, so they are the captain again: the one in captain.json waits in their place
+            keep_the_last_captain()
+            game.save(self.state, SAVE)
+        self._pending_roll, self._saved_landing = None, landing_key(self.state)
         self.state['Out'] = ['(Loaded. Day %d.)' % self.state['Day']]
         self.show(game.view(self.state), fresh=True)
 
@@ -1938,7 +2150,7 @@ class App(object):
             return
         try:
             said = speech.spoken([l for l in view['Text'] if not l.startswith('  ') or dice.is_roll(l)])
-            said += ' ' + speech.spoken_choices([o['Text'] for o in view['Options'][:10]])
+            said += ' ' + speech.spoken_choices([o['Text'] for o in (getattr(self, '_shown_opts', None) or view['Options'])[:10]])      # W-13: the replies the keys really pick
             self.job = speech.speak(said, self.prefs.get('Voice', ''), self.prefs.get('Rate', 0))
         except Exception:
             self.job = None
@@ -1982,7 +2194,51 @@ class App(object):
         self.root.destroy()
 
 
+def crash_note(root=None):
+    """W-28: from the desktop icon a crash was silent. It is written to crash-log.txt beside the game."""
+    import datetime
+    import traceback
+    text = traceback.format_exc()
+    path = os.path.join(core.ROOT, 'crash-log.txt')
+    try:
+        with open(path, 'a', encoding='utf-8') as h:
+            h.write('\n=== %s  The Marigold Compact %s, Python %s\n%s' % (datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'), VERSION, sys.version.split()[0], text))
+    except Exception:
+        pass
+    sys.stderr.write(text)
+    if root is None:                                          # it never opened: say so, or the icon seems to do nothing
+        try:
+            messagebox.showerror('The Marigold Compact', 'The Marigold Compact could not open its window. The reason is written down in crash-log.txt, in the game\'s folder.\n\n%s' % text.strip().split('\n')[-1])
+        except Exception:
+            pass
+
+
+def bring_saves(folder=None, old=None):
+    """0.15.8: the game had another name and another folder. The first time this one starts with no captain of its own, the captains and
+    settings in the old folder beside it (Starfall/saves) are copied over. Copied, never moved, and nothing that is not a save."""
+    folder = folder or saves_dir()
+    old = old or os.path.join(os.path.dirname(core.ROOT), 'Starfall', 'saves')
+    try:
+        if not os.path.isdir(old) or os.path.realpath(old) == os.path.realpath(folder) or (os.path.isdir(folder) and any(is_save_name(f) for f in os.listdir(folder))):
+            return []
+        have = sorted(f for f in os.listdir(old) if is_save_name(f) and os.path.isfile(os.path.join(old, f)))
+        if have:
+            import shutil
+            os.makedirs(folder, exist_ok=True)
+            for f in have + ([os.path.basename(PREFS)] if os.path.isfile(os.path.join(old, os.path.basename(PREFS))) and not os.path.exists(os.path.join(folder, os.path.basename(PREFS))) else []):
+                shutil.copy2(os.path.join(old, f), os.path.join(folder, f))
+        return have
+    except OSError:
+        return []
+
+
 def main():
-    root = tk.Tk()
-    App(root)
+    bring_saves()
+    try:
+        root = tk.Tk()
+        root.report_callback_exception = lambda *a: crash_note(root)
+        App(root)
+    except Exception:
+        crash_note()
+        raise SystemExit(1)
     root.mainloop()

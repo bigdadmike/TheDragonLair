@@ -81,9 +81,9 @@ def step_words(t, term):
 LINES = {   # Shakespeare's negotiation-lines.md part 1: what you say, and the patron's answers (pass, fail, natural 1)
     'pay': ('"More money."', '"Fine," the agent says, and changes the figure.', '"That\'s the figure," the agent says. It stays.',
             '"Now I\'m offended," the agent says, and takes a tenth off.'),
-    'advance': ('"Half up front."', '"Half," the agent agrees. "Don\'t make me regret it."', '"On delivery. Same as everyone."',
+    'advance': ('"Some of it up front."', '"{pct} percent now," the agent agrees. "Don\'t make me regret it."', '"On delivery. Same as everyone."',
                 '"You need money that badly? Then the advance is off, and so is the trust."'),
-    'salvage': ('"We keep what we find."', '"Half of it."', '"Mine. All of it."', '"You\'ll hand over your own spares if you lose any of mine."'),
+    'salvage': ('"We keep what we find."', '"{pct} percent of it. No more."', '"Mine. All of it."', '"You\'ll hand over your own spares if you lose any of mine."'),
     'support': ('"Repairs at your yard, on your account."', '"Our yard, our account. Don\'t wreck her on purpose."', '"You fix your own ship."',
                 '"You fix your own ship. And mind the paint."'),
     'deadline': ('"More days."', '"A quarter again. No more."', '"The date is the date."', '"Now I want it sooner."'),
@@ -151,7 +151,7 @@ def push(state, offers, t, term):
         return
     if dice.passed(roll, parts, d):
         _better(t, term)
-        out.append(ok_line)
+        out.append(ok_line.replace('{pct}', str(t['Advance'] if term == 'advance' else t['Salvage'])))
         return
     out.append(no_line)
     if total <= d - COOL_BY and t['Tries'] > 0:

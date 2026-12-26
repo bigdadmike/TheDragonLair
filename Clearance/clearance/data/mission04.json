@@ -41,7 +41,8 @@
      "Do": {
       "check": {
        "skills": [
-        "Forms"
+        "Forms",
+        "Intimidation"
        ],
        "dc": 13
       }
@@ -68,6 +69,7 @@
     {
      "Id": "go",
      "Text": "Go up to the Promenade.",
+     "Say": "You put the form in its sleeve, and the sleeve in a bag, and the bag inside a coat. It is only a piece of paper. All four of you look at the bag.",
      "Do": {
       "go": "s2"
      }
@@ -94,6 +96,11 @@
     {
      "Id": "thrupp",
      "Text": "Ride with Ms Odile Thrupp again.",
+     "Met": "m1:thrupp",
+     "Else": {
+      "Text": "Ride up as Ms Odile Thrupp's guests.",
+      "Pass": "She is going up to have her parcel weighed. It is ticking. She is starting to mind. She lets you ride as her guests, all the way."
+     },
      "If": "not arrived",
      "Once": true,
      "Do": {
@@ -134,7 +141,7 @@
   },
   "s3": {
    "Zone": "Promenade",
-   "Title": "The Velvet Rope (Promenade, level 8)",
+   "Title": "The Velvet Rope (the Promenade, level 8)",
    "Text": [
     "The Promenade is wide, bright and carpeted, and the air smells of something expensive that you cannot name. At the far end is a door marked COUNTERSIGNING in gold. In front of it, on two brass posts, hangs a thick red velvet rope, and behind the rope stands Usher Perpetua Nolan, who has never let it down in her life. \"This is the Promenade,\" she says. \"You are the Ring. I am sure you understand.\"",
     "Behind her, two clerks from the Countersigning Office, Mr Hobb and Mr Hobb (not related; they resent the question), put down their pens at the same moment."
@@ -166,7 +173,8 @@
       "check": {
        "skills": [
         "Etiquette",
-        "Persuasion"
+        "Persuasion",
+        "Intimidation"
        ],
        "dc": 14
       },
@@ -189,7 +197,7 @@
   },
   "s3f": {
    "Zone": "Promenade",
-   "Title": "The Velvet Rope (Promenade, level 8)",
+   "Title": "The Velvet Rope (the Promenade, level 8)",
    "Text": [
     "Usher Nolan comes round her own rope for the first time in her life. The two Mr Hobbs come with her, one from either side."
    ],
@@ -209,14 +217,27 @@
      }
     ],
     "Hit": "{foe} lands one on {who}. \"That will be going in a report.\" \"In triplicate.\"",
+    "Hits": [
+     "{foe} gets {who} with something brass, and is sorry about the carpet.",
+     "{foe} stamps {who}. It says VISITOR, backwards.",
+     "{foe} asks {who} to wait there, and makes sure of it.",
+     "{foe} shows {who} the way out, with the flat of a ledger.",
+     "{foe} catches {who} with a corner of the guest book. It is a heavy book, and almost empty."
+    ],
     "Down": "{foe} sits down on the carpet, very straight, and says that this is a break.",
+    "Downs": [
+     "{foe} folds up like a good napkin.",
+     "{foe} asks for the form for being knocked down, and lies there waiting for it."
+    ],
     "Talk": {
      "skills": [
       "Persuasion"
      ],
      "dc": 15,
      "Pass": "You hold up the form. Both Mr Hobbs read it at once, from either side, reach the second line together, and go grey together. \"We don't do that one,\" says one. \"Nobody does that one,\" says the other. Usher Nolan lets the rope down for the first time in her life, and looks at it in her hand as if it might bite.",
-     "Fail": "\"Point taken,\" says a Mr Hobb, \"and noted.\""
+     "Fail": "\"Point taken,\" says a Mr Hobb, \"and noted.\"",
+     "PassFew": "You hold up the form. Whoever is still standing reads it as far as the second line, and goes grey. \"We don't do that one.\" \"Nobody does that one,\" says somebody on the carpet. The rope comes down for the first time in its life, very slowly.",
+     "FailFew": "\"Point taken,\" says somebody on the carpet, \"and noted.\""
     },
     "After": "s4"
    }
@@ -237,7 +258,8 @@
       "round": {
        "skills": [
         "Forms",
-        "History"
+        "History",
+        "Civics"
        ],
        "dc": 14
       },
@@ -270,6 +292,7 @@
     {
      "Id": "home",
      "Text": "Thank her, and go home.",
+     "Say": "Ms Rook squares the corners of the form before she gives it back. She has returned to her reading before you reach the door. She is not turning the pages.",
      "Do": {
       "flag": "rook",
       "go": "end"

@@ -21,7 +21,7 @@
   {"Id": "shop",    "Branch": "outpost", "Tier": 2, "Cost": 40000,  "Days": 42, "Name": "Machine shop",       "Does": "at level 3, two lots of ore into one of machinery."},
   {"Id": "halls",   "Branch": "outpost", "Tier": 2, "Cost": 30000,  "Days": 28, "Name": "Settler halls",      "Does": "settler cap x1.5."},
   {"Id": "berth",   "Branch": "outpost", "Tier": 3, "Cost": 70000,  "Days": 56, "Name": "Yard berth",         "Does": "opens outpost level 4: fuel at cost, repairs, a free berth."},
-  {"Id": "dish",    "Branch": "outpost", "Tier": 3, "Cost": 90000,  "Days": 56, "Name": "The listening dish", "Does": "opens outpost level 5; researched only at Orrery."},
+  {"Id": "dish",    "Branch": "outpost", "Tier": 3, "Cost": 90000,  "Days": 56, "Name": "The listening dish", "Does": "opens outpost level 5; researched only at Orrery.", "Later": true},
   {"Id": "network", "Branch": "trade",   "Tier": 1, "Cost": 20000,  "Days": 28, "Name": "Broker's network",   "Does": "the Ledger keeps fresh prices for ports within reach 2 you saw in the last 14 days."},
   {"Id": "futures", "Branch": "trade",   "Tier": 2, "Cost": 45000,  "Days": 42, "Name": "Futures",            "Does": "book a sale at today's price for delivery inside 14 days.", "Later": true},
   {"Id": "second",  "Branch": "trade",   "Tier": 2, "Cost": 60000,  "Days": 56, "Name": "A second outpost",   "Does": "a second claim.", "Later": true},

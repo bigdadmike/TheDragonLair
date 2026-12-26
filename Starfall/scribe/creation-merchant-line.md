@@ -13,7 +13,7 @@ Replies:
 - "I take the split crate to the customs house."  
   Leads to: The Charter thanks you. The Line does not. Gain: G-STANDING Charter Remnant. Cost: C-STANDING Ostrel Lines.
 - "I count forty crates of seed grain and go to supper."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: The count is right. There were forty. The envelope goes back into the coat, and you both know how much was in it. Cost: C-NOTHING.
 
 ### Scene 2: The Strike At Ostrel Hub
 
@@ -26,7 +26,7 @@ Replies:
 - "I put the crate down and stand with them."  
   Leads to: Brigid Stroud makes room for you at the brazier. Your captain makes a note. Gain: G-CONTACT Brigid Stroud, at Ostrel Hub. Cost: C-RANK.
 - "I stay aboard until it is over."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: It takes nine days. The cargo spoils on the sixth. Brigid Stroud nods to you afterwards, though not quite as she used to. Cost: C-NOTHING.
 
 ### Scene 3: The Captain's Widow
 
@@ -39,7 +39,7 @@ Replies:
 - "I offer her what I have saved. It is less."  
   Leads to: She takes it, because it is more than the Line offered. The crew learn how you came by a piece of a ship, and you do not sail with them again. Gain: G-SHARE. Cost: C-TERM.
 - "I drink the tea, say I am sorry, and go."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: She thanks you for coming. At the door she asks you once more what it was worth, and you say you would have to look it up. Cost: C-NOTHING.
 
 ### Scene 4: A Mortgage Signed
 
@@ -52,7 +52,7 @@ Replies:
 - "I ask the clerk to read me the clause about the second name. All of it."  
   Leads to: It takes an hour, and you understand every word by the end. The captain finds another name, and remembers who made him wait. Gain: G-SKILL Admin. Cost: C-RANK.
 - "I say I am not the right name for it."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: The captain says he quite understands. The clerk turns the page back round, slowly, so that you can see the number again as it goes. Cost: C-NOTHING.
 
 ### Scene 5: The Rival's Bribe
 
@@ -65,7 +65,7 @@ Replies:
 - "I tell him a day and a price. Not the right ones."  
   Leads to: The hauler he sells the tip to waits a week at Kettle for a ship that has already been and gone. Her captain learns your name. Gain: G-SKILL Deceive. Cost: C-ENEMY R04.
 - "I finish my drink and thank him for it."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: He folds the money away without any hard feelings. By the end of the week your bosun is wearing a new coat, and nobody asks him about it. Cost: C-NOTHING.
 
 ### Scene 6: Widow's Lane
 
@@ -78,4 +78,4 @@ Replies:
 - "I plot the Lane, and I pay the Wake its tax out of my own pocket."  
   Leads to: The cargo is on time and the Wake's picket notes a captain who pays without arguing. Gain: G-STANDING Red Wake. Cost: C-DEBT 2,000.
 - "I plot the long way round and let the penalty fall."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: Three falls, and a penalty that eats the profit. The captain is up and about by the second. He reads your plot, and pats the table where the crosses are. Cost: C-NOTHING.

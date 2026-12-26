@@ -31,7 +31,7 @@ class StoryPages(unittest.TestCase):
 
     def test_every_picture_the_pages_can_ask_for_is_there(self):
         for look in list(view.STORY_LOOK.values()) + list(view.DESCENT_LOOKS) + [x for x in view.CUT_A1.values() if x]:
-            self.assertTrue(os.path.exists(os.path.join(HERE, 'art', 'look_%s.png' % look)), look)
+            self.assertTrue(view.ending.picture(look), look)
 
     def test_a_need_day_becomes_pages_with_every_line_on_one(self):
         for cmd in [o['cmd'] for o in self.v.options() if o['cmd'] and o['cmd'].startswith('need ')]:

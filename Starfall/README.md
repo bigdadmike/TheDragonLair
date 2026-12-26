@@ -1,4 +1,17 @@
-# Starfall - engine 0.6.5, build SF-10 (Doc, 2026-12-02)
+# The Marigold Compact 0.15.9 (GEM-724, Duet, 2026-12-22)
+A Space Trading Game. Until 0.15.7 it was called Starfall. The folders inside (`starfall/`, `data/`) keep their names so that old captains open.
+
+Play: double-click `Install-Game.cmd` once (it finds a Python 3.10 or later that has a window library, and puts the icon on the Desktop), then the icon.
+Or `Play-The-Marigold-Compact.cmd`, or `python -m starfall`. Tests: `Run-Tests.cmd`, or `python -m unittest discover -s tests`.
+Bots: `python -m tools.soak 30 700`; their logs: `python -m tools.botjournal OUT 1 400`; the window soaked: `xvfb-run python -m tools.uisoak 2 220`;
+the odds on every button against the dice: `python -m tools.oddscheck thick 40`. What changed: CHANGES.md. How a front end talks to the rules: INTERFACE.md.
+If the window ever fails to open, the reason is in crash-log.txt beside the game. A window that stops answering writes hang-log.txt.
+
+**Coming from Starfall 0.15.7:** unzip this over the old folder, or put the new folder beside the old `Starfall` folder, and run `Install-Game.cmd` once. Your captains come along either way, and the old Starfall launcher, icon and shortcuts are moved to `Downloads\_Delete`. Nothing is deleted.
+
+---- the older notes, newest first ----
+
+## Starfall - engine 0.6.5, build SF-10 (Doc, 2026-12-02)
 
 Run: `python -m starfall` (Python 3.10+, Tkinter). Tests: `python -m unittest tests.test_core`.
 Bots: `python -m tools.soak 30 700`; the balance table: `python -m tools.bands 30`; window soak: `xvfb-run python -m tools.uisoak 6 250`.

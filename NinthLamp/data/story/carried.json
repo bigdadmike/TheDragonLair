@@ -1,0 +1,83 @@
+{
+ "_about": "0.18.3: the small things a company can carry, for the page \"What you carry\". STAND-IN words (Duet), for Shakespeare. \"Then\": another line once a chapter is reached or a flag is up; the last that holds is shown. The seven relics are in path.json, in the writer's own words.",
+ "Things": {
+  "hand-lamp": {
+   "Name": "The hand-lamp",
+   "Text": "One of you carries it. The dark steps back from it, and in a fight whoever has it stands in the light."
+  },
+  "lamp-oil": {
+   "Name": "The filling can",
+   "Text": "Good oil, enough for one fight. Poured into the hand-lamp it throws twice its light. The game asks you before a fight."
+  },
+  "dog": {
+   "Name": "The dog",
+   "Text": "A sheepdog that will not leave you. It does not fight.",
+   "Then": [
+    {
+     "Chapter": 3,
+     "Text": "A sheepdog. It stayed at Aldersford when you went on."
+    }
+   ]
+  },
+  "the-reed-slate": {
+   "Name": "The reed slate",
+   "Text": "A schoolchild's slate, out of the reeds. Columns of small marks, and at the top of each the name of a village."
+  },
+  "constance-note": {
+   "Name": "Constance's note",
+   "Text": "A neat schoolroom hand. \"Averin Cross. The court sits after dark.\" And underneath: \"Your tea was getting cold.\""
+  },
+  "grey-cord": {
+   "Name": "The grey cord",
+   "Text": "It comes undone in one pull, and it is strong enough to climb down."
+  },
+  "court-candles": {
+   "Name": "Four court candles",
+   "Text": "A penny each. Nobody at Averin Cross goes to the court without one."
+  },
+  "register-copy": {
+   "Name": "The copy of the register",
+   "Text": "Every pupil that Constance ever taught. Judith Iverson, aged nine: \"a good head for sums, and will not be told.\""
+  },
+  "torn-page": {
+   "Name": "The torn page",
+   "Text": "Out of the court's own book. Leofric, Chandler, holds the Scale under the toll bridge at the Fourteenth lamp.",
+   "Then": [
+    {
+     "Flag": "has-the-scale",
+     "Text": "Out of the court's own book. It told you where the Scale was, and it was right."
+    }
+   ]
+  },
+  "leofric-key": {
+   "Name": "Leofric's key",
+   "Text": "Small, iron, rusted and still whole. It was under the daisies on a grave."
+  },
+  "lamp-house": {
+   "Name": "The lamp house at the Fourteenth",
+   "Text": "The key is yours, and the house: a roof, mostly, and a stove, and a bed for four if you are friendly."
+  },
+  "iverson-receipt": {
+   "Name": "Iverson's receipt",
+   "Text": "A folded page in a brown hand: a receipt for a child named Rosalind Iverson."
+  },
+  "the-receivers-slate": {
+   "Name": "The Receiver's slate",
+   "Text": "Constance counted the Host on it, and stopped at the number where her husband would be."
+  },
+  "ysmays-letter": {
+   "Name": "Ysmay's letter",
+   "Text": "\"It is a good name. I have kept it safe.\" You did not burn it."
+  },
+  "oswins-spare-wick": {
+   "Name": "Oswin's spare wick",
+   "Text": "From under the stone at the lamp house in Wickmere. It has never been lit.",
+   "Then": [
+    {
+     "Chapter": 12,
+     "Text": "\"Keep that,\" he said. \"For the lamp you light at the end. You will know which.\""
+    }
+   ]
+  }
+ }
+}

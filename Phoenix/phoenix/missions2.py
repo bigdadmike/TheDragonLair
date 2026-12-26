@@ -5,12 +5,14 @@ and data/act2_missions34.json. Mission 2 is offered at +5 and sets +6; 3 and 4 a
 act's major-job pay. missions.py calls this. Dives are run by the engine's careful diver, as A Second Opinion's is.
 Not in his papers, so DEFAULTS: a lost fight on a mission costs two days and it may be asked again; a dive that brings nothing back likewise, tomorrow."""
 import json, os
-from . import rules, rounds, nights, act2
+from . import echoes, rules, rounds, nights, act2, roads
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LINE = {'Resistance': 'RES', 'Zion': 'ZION', 'Riftguard': 'GUARD', 'Syndicate': 'SYN'}
 OF = {v: k for k, v in LINE.items()}
 OATH_AT, OATH_SETS, NEED = 5, 6, 6
+PLACES = {'RES-2': ('a stairwell', 'a room of comms sets', 'a landing'), 'GUARD-2': ('a floor of dishes', 'an archive of sound', 'the readings room'),
+          'SYN-2': ('the lobby', "the tellers' hall", 'the vault')}      # 0.9.1: the first words of Shakespeare's three looks, as names on the dive's map
 SENTRIES = (5, 2)                                      # addendum 4 part 5: two of rank 5 for mission 2's dives
 DIVE = 73                                              # percent, 200 dives at level 7: 63 clean, 10 at a cost (Duet, measured)
 PLACE = {'RES-3': 'the-terrace', 'RES-4': act2.KARNAK, 'ZION-3': 'the-old-city-archive', 'ZION-4': 'the-terrace', 'GUARD-3': 'the-dust-gate',
@@ -86,7 +88,7 @@ def _t(*k):
 
 
 def offer(c, mid, P):
-    return _t('GUARD-3 if NJ2 A (the blink is closed)', 'Offer') if mid == 'GUARD-3' and act2.chose(c, 'nj2') == 'A' else P['Offer']
+    return _t('GUARD-3 if NJ2 A (the blink is closed)', 'Offer') if mid == 'GUARD-3' and act2.chose(c, 'nj2') == 'A' else echoes.instead(c, mid + ' Offer', P['Offer'])
 
 
 def scene(c, mid, P):
@@ -136,7 +138,7 @@ def options(c):
             continue
         P, need = W(mid), OATH_AT if n == 2 else NEED
         if c['standing'][f] < need:
-            o.append({'cmd': None, 'label': 'MISSION, %s: %s. It is offered at %+d. You are at %+d.' % (P['Line'], P['Name'], need, c['standing'][f]), 'pct': None})
+            o.append({'cmd': None, 'label': 'MISSION, %s: %s. It is offered at %+d. You are at %+d. %s' % (P['Line'], P['Name'], need, c['standing'][f], roads.way(c, f)), 'pct': None})
             continue
         if c.get('mission_wait', {}).get(mid, 0) > c['day']:
             o.append({'cmd': None, 'label': 'MISSION, %s: %s. Not today.' % (P['Line'], P['Name']), 'pct': None})
@@ -151,13 +153,13 @@ def options(c):
             if not r:
                 o.append({'cmd': 'mission %s %s' % (mid, way), 'pct': None if mid == 'GUARD-4' else DIVE,
                           'label': '%s (%s)' % (text, 'a stair: three check rounds, then a fight' if mid == 'GUARD-4' else 'a dive: a company net, two sentries of rank 5')})
-                if mid == 'GUARD-4':
+                if mid == 'GUARD-4' and act2.stair_help(c, mid):
                     o.append({'cmd': 'mission GUARD-4 %s help' % way, 'label': act2.stair_help(c, mid), 'pct': None})
                 continue
             es, d = _es(c, mid, r[0]), dc(c, mid, r[1])
-            for h in (False, True):
+            p = rounds.pair(es)
+            for h in (False, True) if p else (False,):
                 od = rounds.odds(es, d, h)
-                p = rounds.pair(es)
                 o.append({'cmd': 'mission %s %s%s' % (mid, way, ' help' if h else ''), 'pct': od['Full'], 'odds': od,
                           'label': '  ...with Help: %s backs %s (advantage, check round, DC %d)' % (es[p[0]]['name'], es[p[1]]['name'], d) if h else
                                    '%s (check round, DC %d)' % (text, d)})
@@ -215,7 +217,7 @@ def _done(c, mid, out, why='', shard=True):
     if why == 'put down':
         a = _t('ZION-3 After, if Round 2 was Fewer')
     if a:
-        out.append(a)
+        out.append(echoes.instead(c, mid + ' After', a))         # 0.10.2
     p = pay(c)
     c['credits'] += p
     out += city.move(c, f, 1, mid, board_job=False)
@@ -233,24 +235,14 @@ def _again(c, mid, days, out, line):
     c.setdefault('mission_wait', {})[mid] = c['day'] + days
 
 
-def _dive(c, mid, out):
+def _dive(c, mid, out, stay=''):
     """The careful diver, as in ZION-1. Returns Full, Half or Fewer."""
-    from . import metasphere
-    city = _city()
     D = W(mid)['Dive']
-    out.append(D['SentryTalk'])
-    seed = '%s|%s|%d' % (c['seed'], mid, c['day'])
-    dv = metasphere.bot(metasphere.start(metasphere.generate(seed, 'deep', 'company', difficulty=city.table(c), sentries=SENTRIES), c['crew'], seed=seed,
-                                         loose_page=city.has_thing(c, 'q46'), thimble=city.has_thimble(c)), 'careful')
-    if dv.get('loose_page_used'):
-        city.use_thing(c, 'q46')
-        out.append('The runner\'s loose page: a single road, in pencil, "if they are behind you." You start one step further ahead.')
-    city.sync_things(c)
-    res, _ = city.dive_result(dv)
-    res = res if res in ('Full', 'Half') else 'Fewer'
-    out += D['NodeLooks']
-    out.append('The dive: %s.' % {'Full': 'in and out clean', 'Half': 'done, at a cost', 'Fewer': 'it did not get what it went for'}[res])
-    return res
+    if not c.get('window'):
+        out.append(D['SentryTalk'])
+    return _city().mission_dive(c, '%s|%s|%d' % (c['seed'], mid, c['day']), 'company', SENTRIES, out, looks=D['NodeLooks'], names=PLACES[mid],
+                                talk=D['SentryTalk'].replace(', and lets you by, and watches you all the way to the vault', ''), aim=W(mid)['Goal'], stay=stay,
+                                got='they saw you, and you ran with what you had' if mid == 'GUARD-2' else 'it did not get what it went for')
 
 
 def _beaten(c, mid, out, line):
@@ -263,7 +255,7 @@ def _beaten(c, mid, out, line):
 # ---- mission 2, the oaths
 def _RES_2(c, P, way, help_, out):
     N = P['Numbers']['Round']
-    if _dive(c, 'RES-2', out) == 'Fewer':                          # R14: the echo is lost, and the choice is made blind
+    if _dive(c, 'RES-2', out, stay='Stand still, and listen.') == 'Fewer':                          # R14: the echo is lost, and the choice is made blind
         out.append(P['Talk']['Bands']['fewer'])
     else:
         out.append(P['Dive']['Found'])
@@ -285,14 +277,14 @@ def _ZION_2(c, P, way, help_, out):
 
 
 def _GUARD_2(c, P, way, help_, out):
-    res = _dive(c, 'GUARD-2', out)
+    res = _dive(c, 'GUARD-2', out, stay='Take them, and come out.')
     if res != 'Full':
         out.append(P['Dive'][res].split(' (GridCorp')[0])
     if res == 'Fewer':
         out += _city().move(c, 'GridCorp', -1, 'GUARD-2, seen')
     if res == 'Half':
         flag(c, 'three-years-of-five')
-    out.append(P['Map'])
+    out.append(echoes.instead(c, 'GUARD-2 Map', P['Map']))      # 0.10.2: three years of the five, and five years drew themselves
     _done(c, 'GUARD-2', out)
 
 

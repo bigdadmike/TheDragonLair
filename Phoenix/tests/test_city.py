@@ -202,7 +202,7 @@ class Play(unittest.TestCase):
                 self.assertIn(j['_t'], W['Jobs'][j['kind']])
         j = dict(city.board(c)[0], hit=None)
         for res in ('Full', 'Half', 'Fewer'):
-            self.assertIn(city.settle(c, j, res)[0], W['Ends'][j['kind']][res])
+            self.assertIn(city.settle(c, j, res)[0], [city.job_scene(c, j)[res].replace('{missed}', 'One of you')] if city.job_scene(c, j) else W['Ends'][j['kind']][res])      # 0.9.6: a street job has an end of its own
 
     def test_people_remember(self):
         c = C(); p = D['People'][0]; c['at'] = p['At']; said = D['Lines']['Remember'][p['Id']]
@@ -255,6 +255,7 @@ class Play(unittest.TestCase):
 
     def test_fixer_line_follows_rank(self):
         c = C(); c['at'] = D['Fixer']['At']
+        self.assertIn('A key, a voice, and a reason', city.act(c, 'fixer')[0])      # 0.9.6: the first time, what everybody in there has heard you are after
         self.assertIn(D['Fixer']['Lines'][0], city.act(c, 'fixer')[0])
         c['influence'] = 12
         self.assertEqual(city.rank(c), 3); self.assertIn(D['Fixer']['Lines'][3], city.act(c, 'fixer')[0])

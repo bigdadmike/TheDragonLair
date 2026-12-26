@@ -1,7 +1,8 @@
-# CLEARANCE v0.4.3
+# CLEARANCE v0.4.13
 
-A repair release on 0.4.2 (GEM-688). Double-click `Install-Game.cmd` once for a desktop icon, or `Play-Clearance.cmd` to play.
-Click a card to read it, then PLAY CARD. The game saves itself after every card; Continue is on the first screen. F5 keeps a save of your own, F9 goes back to it, Esc opens a small menu.
+Double-click `Install-Game.cmd` once for a desktop icon, or `Play-Clearance.cmd` to play.
+The title has Continue, New game, Help and Quit. Click a card to read it, then PLAY CARD, or press its number and Enter. Space turns the page of the story. F1 is help, F11 is full screen, + and - change the size of the words, Esc opens a small menu.
+The game saves itself after every card. F5 keeps a save of your own, F9 goes back to it. When you roll your own dice, the game asks for each one, 1 to 20; S lets SUNNY roll it.
 `clearance/saves.py` is what the window and the browser copy can both use to keep a campaign. See `CHANGES.md`.
 
 # CLEARANCE v0.4.2 Complete Build (`P2 GEM-32`)

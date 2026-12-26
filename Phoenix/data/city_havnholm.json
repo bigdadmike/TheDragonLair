@@ -1,0 +1,949 @@
+{
+ "_about": "Havnholm, Act 3 (GEM-712, Rift 0.9.0). Words: Shakespeare, RIFT_havnholm_the-living-city_words_v1.md, RIFT_act-3_side-quests_words_v1.json with his mends of 12-22, and his board lines (batch 4 B). Tables: Gandor, RIFT_new-jerusalem-and-havnholm_tables_v1.md, his ruling on Draught (12-14 14:58) and RIFT_act-3_numbers-and-gaps_GAN_v2.md. The links between the places are Duet's, and so are the lines named in Standing_in, until Shakespeare writes them.",
+ "Standing_in": [
+  "Lines.Remember",
+  "Lines.Jobs.dive",
+  "Lines.EndsSeen",
+  "Lines.EndsLoud",
+  "Lines.FluxLook",
+  "Lines.FluxLookAt",
+  "Lines.HandBack"
+ ],
+ "Id": "havnholm",
+ "Name": "Havnholm",
+ "Start": "the-long-quay",
+ "Act": 3,
+ "Heat": "Draught",
+ "NightFrom": 2,
+ "QuestDC": 16,
+ "Factions": [
+  "Alliance",
+  "Resistance",
+  "Zion",
+  "Riftguard",
+  "Syndicate",
+  "GridCorp"
+ ],
+ "JobsFrom": {
+  "GridCorp": [
+   "Resistance",
+   "Syndicate"
+  ]
+ },
+ "Rivals": {
+  "Resistance": "Zion",
+  "Zion": "Resistance",
+  "Riftguard": "Syndicate",
+  "Syndicate": "Riftguard"
+ },
+ "StandingAfterPrelude": {},
+ "Offices": [],
+ "Clocks": [
+  {
+   "Id": "the-gate-stirs",
+   "Name": "The Gate Stirs",
+   "What": "Enoch's Gate wakes under the city",
+   "Segments": 8,
+   "Home": "the-gate-watch",
+   "Against": null,
+   "Eased": "Riftguard",
+   "Days": 3
+  },
+  {
+   "Id": "the-accord",
+   "Name": "The Accord",
+   "What": "the Alliance's peace with the thrones",
+   "Segments": 6,
+   "Home": "the-queens-hull",
+   "Against": null,
+   "Days": 5
+  },
+  {
+   "Id": "the-sentence",
+   "Name": "The Sentence",
+   "What": "the eleven boats at the Outer Moorings are turned back",
+   "Segments": 4,
+   "Home": "the-outer-moorings",
+   "Against": null,
+   "Days": 2,
+   "Waits": "hv1",
+   "NoFlux": true
+  }
+ ],
+ "Fixer": {
+  "Name": "Aslaug Brannigan",
+  "Called": "Aslaug Brannigan",
+  "About": "Senior harbour pilot. Every hull that joins the city or leaves it goes through her hands, and so does every job. She offers work the way she gives a heading: once, and she expects you to have been listening.",
+  "At": "the-long-quay",
+  "Booth": "The pilot's slate",
+  "Wall": "on the slate",
+  "Fourth": [
+   "turns the slate over, and there is a fourth line on the back of it",
+   "On the back of the slate"
+  ],
+  "Bare": "The slate has been wiped for today.",
+  "Lines": [
+   "You are cargo until I say otherwise. Sit where you are put.",
+   "There is a berth for you on the Long Quay. I did not arrange it. I did not stop it.",
+   "The Queen's secretary and the Loft both asked what you draw. I told them: more than you look.",
+   "This is work for a crew the city trusts. We do not trust you yet. Call it a sounding.",
+   "They moved the Gate Watch bell rope so a short person could reach it. Because of what you did. Do not ask me to explain the north to you.",
+   "She said your name at night court, standing up, in front of the envoys. Then she said, 'Find out what they want.' I would decide what you want before she finds out."
+  ]
+ },
+ "Lines": {
+  "Clocks": {
+   "the-gate-stirs": "The Watch has stopped ringing the hour. It rings by itself now, and it is a little early each time.",
+   "the-accord": "The accord is signed at night court, by candle, with the cameras asked to leave. Cleopatra signs standing. She does not look at what the pen is doing.",
+   "the-sentence": "The eleven boats have gone. An Alliance pilot took them back in the night, slowly, with the lamps lit, and stayed aboard until they were safe alongside in New Jerusalem. He has asked for his discharge."
+  },
+  "Remember": {
+   "ingrid": {
+    "default": "You step over it now without looking. That is when people fall in.",
+    "hv1 Land them": "Eleven more gangways. I have sent for rope.",
+    "hv1 Send them back": "I had the planks out ready. I have put them away again."
+   },
+   "leif-vantongeren": {
+    "default": "You did not touch anything last time. I have told people about it.",
+    "hv4 Dim the stabilizers": "I sleep now. It is very dark, and I sleep.",
+    "hv4 Let the trade run": "The new array is excellent. Do not go to the rail."
+   },
+   "embla": {
+    "default": "Still grounded. I have mended every net on this quay, and some of them were not broken.",
+    "hv1 Land them": "I am flying again. Eleven boats, and they all wave. It is terrible for my concentration.",
+    "hv1 Send them back": "I am flying again. I look at the sea a lot. That is the job, so nobody asks."
+   },
+   "kjell": {
+    "default": "Everything still floats. I have shortened the odds on you, if you were wondering.",
+    "hv3 Return it to the Watch": "I sleep better with that thing out from under my counter. I am poorer. I sleep better.",
+    "hv3 Let the Syndicate auction it": "Six envoys, one book. I got my tenth. I have not spent any of it.",
+    "hv5 any": "I have started keeping my pen in a locked drawer. I would rather not say why."
+   },
+   "warden-gunnhild": {
+    "default": "You have not rung an hour yet. I have not told you yet. That is fair.",
+    "hv3 Return it to the Watch": "You brought the first night home. Sit. I will tell you what it does not say.",
+    "hv3 Let the Syndicate auction it": "I paid for my own page. I would like you to know what it cost.",
+    "hv4 Dim the stabilizers": "The water is dark again. It is still down there. But it has stopped leaning.",
+    "hv5 Find who scraped them, for the Watch": "Fresh cuts on three bows, and two of us on the rope. Nobody is laughing at the wards this week."
+   },
+   "yrsa": {
+    "default": "I walked all of it. There and back. It is four hundred and six steps, if you do not count the gaps.",
+    "hv1 Land them": "There are more of us now. I am showing them the way across. I am very strict about the gaps.",
+    "hv1 Send them back": "One of those boats had a girl on it who could whistle. Do you know where they went?"
+   },
+   "arvid": {
+    "default": "You washed up. She asked who did the big pan. I said: friends.",
+    "hv2 To Zion's envoy": "Good flour, this. Very white. Eat it while it is bread."
+   },
+   "ragnhild-pilar": {
+    "default": "We are still a shipping concern. The door has not changed. You may tell Teodoro that I said so.",
+    "hv5 Take the share": "Your share is in the blue envelope. It is a little heavier this week. Do not thank me.",
+    "hv5 Find who scraped them, for the Watch": "I closed the book out of respect. You will find the bill for the respect enclosed.",
+    "hv3 Let the Syndicate auction it": "Six satisfied customers, and each of them thinks there were five fools in the room."
+   },
+   "njal": {
+    "default": "She is still reading. It is a different book, if that helps.",
+    "hv2 Give it back to her": "The third pot from the stove wants no watering. I have been told so twice.",
+    "hv2 any": "The pot is empty. She has asked me to keep it on the shelf."
+   },
+   "maiken": {
+    "default": "I have not had to say it today. I keep clearing my throat all the same.",
+    "hv1 Land them": "I have hung it on its hook. It is a good hook. I hope it rusts there.",
+    "hv1 Send them back": "I said it once more after they had gone. I thought somebody should hear it."
+   }
+  },
+  "Jobs": {
+   "street": [
+    "A hull has been leaving its mooring at night and coming back before light. Where to?",
+    "Something left a hold that the hold's owner would like back before the hold's owner notices.",
+    "Two boats rafted together have stopped speaking. They share one gangway. Make it work.",
+    "Across the ice road and back, before the light goes. It goes early here.",
+    "A stabilizer at the Works is singing a note it should not know. Make it forget.",
+    "The Gate Watch's old soundings are in somebody's attic. Somebody's attic is on a boat.",
+    "A fisherman came up from the deep water with the glow on his hands. It will not wash off.",
+    "Night court needs a petitioner from the south, with a southern accent and a southern grievance.",
+    "Something came up in the krill nets, alive, and nobody knows what it eats.",
+    "The Watch rings the hour by hand. Tonight's ringer is sick. The rope must not be held wrong."
+   ],
+   "dive": [
+    "{who} want a cargo list out of {owner} network, before the cargo knows it is on one.",
+    "{who} want to know which of {owner} boats has been asking the weather about them.",
+    "{who} want a berth moved in {owner} network by one place, and nobody told.",
+    "{who} want a letter found that {owner} people say was lost at sea."
+   ]
+  },
+  "EndsSeen": {
+   "street": [
+    "Done. Somebody at a rail raised a hand to you as you went by. They will remember which way you were going.",
+    "It worked. On four hundred boats there is always somebody awake, and one of them was."
+   ],
+   "dive": [
+    "You come up with it. A log somewhere has your shape in it now.",
+    "Clean take. Dirty exit: the node watched you go."
+   ]
+  },
+  "EndsLoud": {
+   "street": [
+    "Done, and every hull between here and the ice heard it. A bell is being rung about you.",
+    "It worked the loud way. People have come up on deck in blankets to look at you, and nobody says a word."
+   ],
+   "dive": [
+    "You come up with it and leave the node burning behind you.",
+    "You have it. So does every alarm in that net."
+   ]
+  },
+  "FluxLook": {
+   "loud": "The hulls are all pulling the same way at their moorings, and there is no wind.",
+   "breaking": "The frost on the ropes has grown in rings. People are sleeping in their boots.",
+   "the green tide": "The green tide is in. It comes up between the hulls without a sound, and every gangway has been drawn in from it."
+  },
+  "FluxLookAt": {
+   "the-gate-watch": {
+    "loud": "The water under the Watch is as flat as a plate. Nothing floats across it, and nobody says so.",
+    "breaking": "The bell hums when nobody has touched it. They have wrapped the clapper in wool, and it hums anyway.",
+    "the green tide": "The green tide is in. The three trawlers have been let out on long lines, and the bell goes on being rung from a rowing boat."
+   }
+  },
+  "HandBack": "You hand it back. She takes a cloth to the slate, once, without looking. \"Then somebody else will,\" she says.",
+  "Ends": {
+   "street": {
+    "Full": [
+     "Done, and nobody saw it done.",
+     "In, out, and the city did not look up."
+    ],
+    "Half": [
+     "Done. Somebody saw.",
+     "It worked. A face at a window watched it work."
+    ],
+    "Fewer": [
+     "It went wrong in the usual way: slowly, then all at once. You got out.",
+     "Not done. They know somebody tried."
+    ]
+   },
+   "dive": {
+    "Full": [
+     "You come up with it, and nothing followed you.",
+     "Clean. The node will never know which door."
+    ],
+    "Half": [
+     "You come up with it. Something down there has your scent now.",
+     "You have it. An alarm went as you left, without a sound."
+    ],
+    "Fewer": [
+     "You come up with pieces. Enough to be paid something.",
+     "The node kept it. It kept a little of you too."
+    ]
+   }
+  }
+ },
+ "Districts": [
+  {
+   "Id": "the-queens-hull",
+   "Name": "The Queen's Hull",
+   "Day": "A carrier's flight deck turned into a court: awnings, braziers, envoys in furs, and a throne that is a captain's chair bolted to the plate.",
+   "Night": "She holds night court by lamplight, standing. Petitions are heard in the order the weather allows.",
+   "Links": [
+    "the-long-quay",
+    "the-works"
+   ],
+   "Holder": "Alliance",
+   "Dive": false,
+   "Flux": 3,
+   "Trouble": 0,
+   "Cut": 0,
+   "Market": "none; audiences",
+   "Present": [
+    "Alliance",
+    "Zion",
+    "GridCorp"
+   ]
+  },
+  {
+   "Id": "the-long-quay",
+   "Name": "The Long Quay",
+   "Day": "Forty hulls lashed side by side with a market running across all of them. Fish, wire, wool, stabilizer parts. You step over a gap of black water every thirty paces and stop noticing.",
+   "Night": "Stalls shuttered, gangways drawn in. The gaps are wider at night. That is not true, and everybody steps as if it were.",
+   "Links": [
+    "the-queens-hull",
+    "the-works",
+    "the-loft",
+    "the-below-water",
+    "the-outer-moorings",
+    "the-founders-garden"
+   ],
+   "Holder": "Alliance",
+   "Dive": false,
+   "Flux": 4,
+   "Trouble": 0,
+   "Cut": 0,
+   "Market": "everything, at list price",
+   "Present": [
+    "Alliance",
+    "Resistance",
+    "Zion",
+    "Riftguard",
+    "Syndicate",
+    "GridCorp"
+   ]
+  },
+  {
+   "Id": "the-works",
+   "Name": "The Works",
+   "Day": "Helga Strand's floating laboratories: glass, cable, the white-blue of a line being kept alive instead of drained. Engineers who have not slept and do not mind.",
+   "Night": "The glow under the Works is brighter than the lamps above. Whales come to it. Nobody has ever said why.",
+   "Links": [
+    "the-queens-hull",
+    "the-long-quay",
+    "the-gate-watch"
+   ],
+   "Holder": "Alliance",
+   "Dive": false,
+   "Flux": 5,
+   "Trouble": 0,
+   "Cut": 0,
+   "Market": "breach tech at list",
+   "Present": [
+    "Alliance",
+    "Riftguard"
+   ]
+  },
+  {
+   "Id": "the-loft",
+   "Name": "The Loft",
+   "Day": "Valkyrie hangars cut into an old tanker. Flying harnesses on racks, steam from the heaters, recruits being shouted at by a woman with a steel arm.",
+   "Night": "Patrols go out in threes and come back in threes. On the nights they do not, the Loft's lights stay on until morning.",
+   "Links": [
+    "the-long-quay",
+    "the-outer-moorings"
+   ],
+   "Holder": "Alliance",
+   "Dive": false,
+   "Flux": 3,
+   "Trouble": 0,
+   "Cut": 0,
+   "Market": "none",
+   "Present": [
+    "Alliance",
+    "Resistance"
+   ]
+  },
+  {
+   "Id": "the-below-water",
+   "Name": "Below-Water",
+   "Day": "The decks under the waterline: bars, pawnshops, a betting ring, the Syndicate's one honest-looking office. Warm, loud, and the hull ticks.",
+   "Night": "The same, and when the hull ticks everybody stops talking for exactly as long as it takes to be sure.",
+   "Links": [
+    "the-long-quay"
+   ],
+   "Holder": "Syndicate",
+   "Dive": false,
+   "Flux": 5,
+   "Trouble": 0,
+   "Cut": 0,
+   "Market": "used gear at 25 % under list",
+   "Present": [
+    "Syndicate"
+   ]
+  },
+  {
+   "Id": "the-gate-watch",
+   "Name": "The Gate Watch",
+   "Day": "A ring of old trawlers anchored apart from the rest, directly over Enoch's Gate. The Riftguard's first post. Wards painted on every bow.",
+   "Night": "They ring a bell every hour, by hand, so the city knows somebody is still looking down.",
+   "Links": [
+    "the-works",
+    "the-outer-moorings"
+   ],
+   "Holder": "Riftguard",
+   "Dive": false,
+   "Flux": 8,
+   "Trouble": 0,
+   "Cut": 0,
+   "Market": "none",
+   "Present": [
+    "Riftguard"
+   ],
+   "TideRaises": true
+  },
+  {
+   "Id": "the-founders-garden",
+   "Name": "The Founder's Garden",
+   "Day": "A glasshouse on a barge: lemon trees, a stove, and an old woman in a quilted coat who once had a crown and gave it away.",
+   "Night": "One lamp. She reads. If you knock, she will make you wait while she finishes the page.",
+   "Links": [
+    "the-long-quay"
+   ],
+   "Holder": null,
+   "Dive": false,
+   "Flux": 2,
+   "Trouble": 0,
+   "Cut": 0,
+   "Market": "none",
+   "Present": [],
+   "NoJobs": true
+  },
+  {
+   "Id": "the-outer-moorings",
+   "Name": "The Outer Moorings",
+   "Day": "Where new hulls tie on, and where boats nobody invited wait to learn whether they may.",
+   "Night": "Small lights, rocking. Valkyries overhead. A loudhailer that says the same sentence all night.",
+   "Links": [
+    "the-long-quay",
+    "the-loft",
+    "the-gate-watch"
+   ],
+   "Holder": "Alliance",
+   "Dive": false,
+   "Flux": 4,
+   "Trouble": 0,
+   "Cut": 0,
+   "Market": "food and fuel at 20 % over list",
+   "Present": [
+    "Resistance",
+    "Alliance"
+   ]
+  }
+ ],
+ "People": [
+  {
+   "Id": "ingrid",
+   "Name": "Ingrid",
+   "What": "gangway keeper",
+   "At": "the-long-quay",
+   "First": "Mind the gap. I am not being polite, I am being accurate.",
+   "Remembers": "who she pulled out of the water"
+  },
+  {
+   "Id": "leif-vantongeren",
+   "Name": "Leif Vantongeren",
+   "What": "stabilizer engineer",
+   "At": "the-works",
+   "First": "Do not touch that. Or that. You may touch the kettle.",
+   "Remembers": "who asked what the glow is for"
+  },
+  {
+   "Id": "embla",
+   "Name": "Embla",
+   "What": "Valkyrie recruit",
+   "At": "the-loft",
+   "First": "I am grounded. Do not ask.",
+   "Remembers": "who did not ask, and who asked properly"
+  },
+  {
+   "Id": "kjell",
+   "Name": "Kjell",
+   "What": "bookmaker",
+   "At": "the-below-water",
+   "First": "Everything floats until it does not. I only give the odds.",
+   "Remembers": "every bet the crew placed, and which way"
+  },
+  {
+   "Id": "warden-gunnhild",
+   "Name": "Warden Gunnhild",
+   "What": "eldest of the bell-ringers",
+   "At": "the-gate-watch",
+   "First": "I saw it wake. I will tell you about it when you have rung an hour.",
+   "Remembers": "who rang"
+  },
+  {
+   "Id": "yrsa",
+   "Name": "Yrsa",
+   "What": "age ten, off a boat that is still waiting",
+   "At": "the-outer-moorings",
+   "First": "Is it true you can walk across the whole city?",
+   "Remembers": "who showed her"
+  },
+  {
+   "Id": "arvid",
+   "Name": "Arvid",
+   "What": "cook",
+   "At": "the-queens-hull",
+   "First": "She eats what the watch eats. So does everybody. Sit.",
+   "Remembers": "who washed up"
+  },
+  {
+   "Id": "ragnhild-pilar",
+   "Name": "Ragnhild Pilar",
+   "What": "Syndicate factor",
+   "At": "the-below-water",
+   "First": "We are a shipping concern. Read the door.",
+   "Remembers": "a favour to the credit, like Teodoro in Elysium Drift, and knows him"
+  },
+  {
+   "Id": "njal",
+   "Name": "Njal",
+   "What": "the Founder's gardener and doorkeeper",
+   "At": "the-founders-garden",
+   "First": "She is reading.",
+   "Remembers": "who waited"
+  },
+  {
+   "Id": "maiken",
+   "Name": "Maiken",
+   "What": "loudhailer operator",
+   "At": "the-outer-moorings",
+   "First": "I say the sentence. I do not write the sentence.",
+   "Remembers": "whether the crew made her say it again"
+  }
+ ],
+ "Quests": [
+  {
+   "Id": "hv1",
+   "Number": "HV1",
+   "Title": "Eleven Boats",
+   "Where": "the Outer Moorings",
+   "At": "the-outer-moorings",
+   "Trouble": "Eleven small boats, low in the water, rafted together a cable's length off the Outer Moorings. People who walked out of Zion's Uplink Wards and kept going until the land ran out.",
+   "Choices": [
+    {
+     "Name": "Land them",
+     "Text": "Land them. The Resistance has hulls that will take them.",
+     "Standing": {
+      "Resistance": 2,
+      "Zion": -1
+     },
+     "After": "Eleven boats tied on at the Outer Moorings, with washing strung between them.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "They come in at dusk, towed, in silence. On the quay somebody has put out a brazier and a pot. Nobody ordered that either.",
+     "AfterDay": "Eleven boats tied on at the Outer Moorings, with washing strung between them.",
+     "AfterNight": "Zion's envoy leaves night court early, and does not take his usual chair again.",
+     "Clock": {
+      "the-accord": -1
+     }
+    },
+    {
+     "Name": "Send them back",
+     "Text": "Send them back under escort, as the accord says.",
+     "Standing": {
+      "Zion": 2,
+      "Resistance": -1
+     },
+     "After": "Empty water where they were. A gull on the mooring buoy.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "The escort is gentle and the sea is calm. It does not help. Maiken says the sentence once more, to nobody, and switches the loudhailer off.",
+     "AfterDay": "Empty water where they were. A gull on the mooring buoy.",
+     "AfterNight": "Maiken sits on the picket's foredeck with the loudhailer in her lap.",
+     "Clock": {
+      "the-accord": 1
+     }
+    }
+   ],
+   "Notes": [],
+   "Shard": "accord-people",
+   "ShardId": "accord-people",
+   "Thing": "Her call-sign, which she lends",
+   "Giver": "Embla",
+   "Scene": [
+    "Eleven small boats, low in the water, rafted together a cable's length off the Outer Moorings. People who walked out of Zion's Uplink Wards and kept going until the land ran out.",
+    "Embla flew the picket that found them. She was ordered to turn them with a warning shot. She is grounded now, mending nets on the quay with her flying jacket still on.",
+    "\"There is a sentence we read,\" she says. \"Maiken has read it to them twice. 'No party shall receive the citizens of another.' One of them thanked her for reading it clearly.\""
+   ],
+   "Goal": "Your goal: learn who is on the eleven boats, and what the accord truly binds the Alliance to.",
+   "Skills": [
+    "Persuasion",
+    "Medicine",
+    "History",
+    "Insight",
+    "Survival"
+   ],
+   "SkillWhy": {
+    "Persuasion": "be let aboard the eleven boats",
+    "Medicine": "count who will not last another night on open water",
+    "History": "read the accord's clause, and the one after it",
+    "Insight": "know what Anya Volkov wants done, without her saying",
+    "Survival": "judge how long the boats themselves have"
+   },
+   "Bands": {
+    "all": "You have been aboard all eleven. Two hundred and six people. Forty are children. None of them is linked: they are the ones doors would not open for. And the accord's next clause, which nobody reads aloud, says a party may keep whom it deems to want.",
+    "all_but_one": "You have it. {missed} was given a baby to hold while its mother bailed, and has been quiet since.",
+    "half": "You have the count and not the clause. Zion's envoy knows you have been counting.",
+    "fewer": "The picket keeps you off. You have what you can see through a glass: washing, a cooking fire in a bucket, and somebody waving."
+   },
+   "DC": 15
+  },
+  {
+   "Id": "hv2",
+   "Number": "HV2",
+   "Title": "What She Gave Away",
+   "Where": "the Founder's Garden",
+   "At": "the-founders-garden",
+   "Trouble": "The Founder's Garden is a glasshouse on a barge: lemon trees, a stove, one lamp. Njal the gardener asks you to wait. She is reading.",
+   "Choices": [
+    {
+     "Name": "To the Resistance, to be broken",
+     "Text": "To the Resistance, to be broken.",
+     "Standing": {
+      "Resistance": 2,
+      "Zion": -1
+     },
+     "After": "A dent in an anvil on the Long Quay, with a rope round it.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "A ceremony on the Long Quay: a hammer, a small brass thing on an anvil, and a crowd that cheers a little uncertainly, like people watching a bridge burned behind them.",
+     "AfterDay": "A dent in an anvil on the Long Quay, with a rope round it.",
+     "AfterNight": "The Garden's lamp is out earlier than it used to be.",
+     "Clock": {
+      "the-accord": -1
+     }
+    },
+    {
+     "Name": "To Zion's envoy",
+     "Text": "To Zion's envoy, for a treaty the Alliance badly wants.",
+     "Standing": {
+      "Zion": 2,
+      "Resistance": -1
+     },
+     "After": "Grain on the quays, in Zion's sacks.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "The envoy receives it in both hands. Grain ships are sighted within the week. Everybody eats, and nobody looks at the Garden.",
+     "AfterDay": "Grain on the quays, in Zion's sacks.",
+     "AfterNight": "A Ley-Guard pair on the envoy's gangway, facing the city.",
+     "Clock": {
+      "the-accord": 1
+     }
+    },
+    {
+     "Name": "Give it back to her",
+     "Text": "Give it back to her.",
+     "Standing": {},
+     "After": "",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "She weighs it in her palm, and puts it in a flowerpot, and presses the soil down with her thumb. \"There,\" she says. \"Now only the lemons know.\" She goes back to her page.",
+     "AfterDay": "",
+     "AfterNight": ""
+    }
+   ],
+   "Notes": [],
+   "Shard": "lazarus-christina",
+   "ShardId": "lazarus-christina",
+   "Thing": "A cutting from the Founder's Garden, in a tin mug",
+   "Giver": "Njal",
+   "Scene": [
+    "The Founder's Garden is a glasshouse on a barge: lemon trees, a stove, one lamp. Njal the gardener asks you to wait. She is reading.",
+    "She finishes the page. An old woman in a quilted coat, who had a crown once and handed it to somebody she thought would mind it less. \"You have come about the key,\" she says. \"Everybody does, sooner or later. Sit. Not on the seedlings.\"",
+    "She gave up the crown. She did not give up the one word that makes every hull in Havnholm cast off at once. Zion's envoy knows it exists. So does Anya Volkov's old cell."
+   ],
+   "Goal": "Your goal: learn what the word does, and why she kept it.",
+   "Skills": [
+    "Persuasion",
+    "History",
+    "Insight",
+    "Investigation",
+    "Nature"
+   ],
+   "SkillWhy": {
+    "Persuasion": "get an old woman to say what she has not said in thirty years",
+    "History": "know the night the city last cast off, and what it cost",
+    "Insight": "hear whether she wants to be rid of it",
+    "Investigation": "find who has already offered for it, and how much",
+    "Nature": "be useful with the lemon trees while she decides"
+   },
+   "Bands": {
+    "all": "You have it from her own mouth. The word scatters the city: every hull free, in one breath, in any direction. She kept it because one night it may be the only thing that saves them, and because she has never met a ruler she would trust not to say it for a worse reason.",
+    "all_but_one": "You have it. {missed} watered the wrong tray and was forgiven, which took longer than the rest of the visit.",
+    "half": "You know what it does and not why she kept it. Njal sees you out a little faster than he saw you in.",
+    "fewer": "She goes back to her page. You have waited, and been looked at over spectacles, and that is all you have."
+   }
+  },
+  {
+   "Id": "hv3",
+   "Number": "HV3",
+   "Title": "The First Hour",
+   "Where": "Below-Water",
+   "At": "the-below-water",
+   "Trouble": "Below-Water is what Havnholm calls the holds where things are bought that the quays do not sell. Kjell keeps a pawnshop there, under a hull, with the sea audible through the plate.",
+   "Choices": [
+    {
+     "Name": "Return it to the Watch",
+     "Text": "Return it to the Watch.",
+     "Standing": {
+      "Riftguard": 2,
+      "Syndicate": -1
+     },
+     "After": "The Watch's three boats have fresh paint on their wards.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "Gunnhild takes it in both hands and does not open it at once. At the next bell she reads one page aloud to the whole Watch. Nobody speaks for a long time afterwards.",
+     "AfterDay": "The Watch's three boats have fresh paint on their wards.",
+     "AfterNight": "The hourly bell is rung by two people now, not one."
+    },
+    {
+     "Name": "Let the Syndicate auction it",
+     "Text": "Let the Syndicate auction it.",
+     "Standing": {
+      "Syndicate": 2,
+      "Riftguard": -1
+     },
+     "After": "Envoys on every quay, writing home.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "Six envoys in one room Below-Water, bidding with their eyes. Ragnhild Pilar holds the gavel. It sells to all of them: she had it copied.",
+     "AfterDay": "Envoys on every quay, writing home.",
+     "AfterNight": "By spring every power on Earth will know what the Watch saw. The Watch knows it too, and has doubled its ropes."
+    }
+   ],
+   "Notes": [],
+   "Shard": "enoch-first-hour",
+   "ShardId": "enoch-first-hour",
+   "Thing": "The pawn ticket for the log, with its number struck through",
+   "Giver": "Kjell",
+   "Scene": [
+    "Below-Water is what Havnholm calls the holds where things are bought that the quays do not sell. Kjell keeps a pawnshop there, under a hull, with the sea audible through the plate.",
+    "He has it under the counter and will not put it on the counter. \"The Gate Watch's log. The night it woke. Stolen eleven years ago and pawned to me last week by a man who would not touch it with his bare hands.\"",
+    "Every throne on Earth would pay for it. The Syndicate has already told him so, politely, twice."
+   ],
+   "Goal": "Your goal: learn whether the log is true, and what is in it that is worth so much.",
+   "Skills": [
+    "Investigation",
+    "Vaultlore",
+    "Insight",
+    "Persuasion",
+    "Deception"
+   ],
+   "SkillWhy": {
+    "Investigation": "prove the hand, the paper and the water stains",
+    "Vaultlore": "read the soundings in the margins",
+    "Insight": "know what Kjell is afraid of, which is not the Syndicate",
+    "Persuasion": "be shown one page",
+    "Deception": "bid, as somebody's agent, to see who else is bidding"
+   },
+   "Bands": {
+    "all": "It is true. Every sounding matches the Watch's own. And the thing worth the money is one line: 'Nothing came out. Something looked.' Whoever holds that page can prove the Gate is not empty, or burn the proof.",
+    "all_but_one": "It is true. {missed} read a page further than was offered, and asked for the lamp to be turned up.",
+    "half": "It is the right paper and the right hand. Kjell shut it before you reached the hour that matters.",
+    "fewer": "Kjell puts it away. \"You are not buyers,\" he says. \"I can tell. Buyers do not look sorry.\""
+   }
+  },
+  {
+   "Id": "hv4",
+   "Number": "HV4",
+   "Title": "The Glow",
+   "Where": "the Works",
+   "At": "the-works",
+   "Trouble": "The Works is where Helga Strand's engineers keep the line under the city alive: a barge of stabilizers, humming, with frost on the rails. Leif Vantongeren runs the night shift and has not been sleeping.",
+   "Choices": [
+    {
+     "Name": "Dim the stabilizers",
+     "Text": "Dim the stabilizers, on the Riftguard's advice.",
+     "Standing": {
+      "Riftguard": 2,
+      "Syndicate": -1
+     },
+     "After": "The glow is gone. So are the whales.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "Leif turns the dial himself and watches the water go dark. \"She will ask me why,\" he says. \"I shall have to tell her I was frightened. She will say that is a reading like any other.\"",
+     "AfterDay": "The glow is gone. So are the whales.",
+     "AfterNight": "The line under the city runs thinner than it has in forty years. The hulls ride a little lower."
+    },
+    {
+     "Name": "Let the trade run",
+     "Text": "Let the trade run, with a cut for the Works.",
+     "Standing": {
+      "Syndicate": 2,
+      "Riftguard": -1
+     },
+     "After": "Krill boats at the Works, loading at all hours.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "The Works gets its new array, paid for in krill. Leif signs for it. He does not go to the rail any more.",
+     "AfterDay": "Krill boats at the Works, loading at all hours.",
+     "AfterNight": "The glow can be seen from the Queen's Hull now.",
+     "Clock": {
+      "the-gate-stirs": 1
+     }
+    }
+   ],
+   "Notes": [],
+   "Shard": "deep-tap-strand",
+   "ShardId": "deep-tap-strand",
+   "Thing": "The Works' lower gallery, by the hatch he was not supposed to show anybody",
+   "Giver": "Leif Vantongeren",
+   "Scene": [
+    "The Works is where Helga Strand's engineers keep the line under the city alive: a barge of stabilizers, humming, with frost on the rails. Leif Vantongeren runs the night shift and has not been sleeping.",
+    "He takes you to the rail and points down. The water under the Works is lit, faintly, from below. So are the krill in it, in clouds, like a second sky.",
+    "\"Our stabilizers do not only hold the line,\" he says. \"Something is leaning toward them. As a plant leans to a window. And the Syndicate has found out that glowing krill fetch four times the price.\""
+   ],
+   "Goal": "Your goal: learn what is leaning, and how far it has come.",
+   "Skills": [
+    "Tech",
+    "Breachlore",
+    "Nature",
+    "Investigation",
+    "Persuasion"
+   ],
+   "SkillWhy": {
+    "Tech": "read the stabilizers' logs against the glow",
+    "Breachlore": "feel which way the line is pulling",
+    "Nature": "read the krill, and the whales that have come for them",
+    "Investigation": "follow the catch to whoever is buying",
+    "Persuasion": "get Leif to say what he has not told Strand"
+   },
+   "Bands": {
+    "all": "You have the logs. The glow began the week the new array went in, and it has risen eleven meters since. Nothing is climbing. Something very large, very far down, has turned to face the light.",
+    "all_but_one": "You have it. {missed} leaned too far over the rail and says the glow has a pattern. Rings.",
+    "half": "You know it is rising and not why. The krill buyers have marked your faces.",
+    "fewer": "The night shift closes ranks round its foreman. You have the view from the rail, which is beautiful, and that is the trouble."
+   }
+  },
+  {
+   "Id": "hv5",
+   "Number": "HV5",
+   "Title": "The Long Odds",
+   "Where": "Below-Water",
+   "At": "the-below-water",
+   "Trouble": "The Syndicate runs a book Below-Water on the day Enoch's Gate opens again. It is a joke. It has been a joke for eleven years, and the odds are chalked on a board beside the price of rope.",
+   "Choices": [
+    {
+     "Name": "Find who scraped them, for the Watch",
+     "Text": "Find who scraped them, for the Watch.",
+     "Standing": {
+      "Riftguard": 2,
+      "Syndicate": -1
+     },
+     "After": "Fresh wards on three bows. The odds board has been wiped.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "Gunnhild listens, and has the wards recut by dawn, and doubles the watch. Ragnhild closes the book 'out of respect', and sends you the bill for her lost winter.",
+     "AfterDay": "Fresh wards on three bows. The odds board has been wiped.",
+     "AfterNight": "Two lamps on every Watch boat where there was one."
+    },
+    {
+     "Name": "Take the share, and say nothing",
+     "Text": "Take the share, and say nothing.",
+     "Standing": {
+      "Syndicate": 2,
+      "Riftguard": -1
+     },
+     "After": "The odds shorten every week on the board Below-Water.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "Your share is paid weekly, in clean credits. Each week it is a little larger. You find you look at the board before you look at the weather.",
+     "AfterDay": "The odds shorten every week on the board Below-Water.",
+     "AfterNight": "People have started to read the board like a tide table."
+    }
+   ],
+   "Notes": [],
+   "Shard": "serpent-2",
+   "ShardId": "serpent-2",
+   "Thing": "A betting slip made out to the bearer, on a day nobody else has backed",
+   "Giver": "Ragnhild Pilar",
+   "Scene": [
+    "The Syndicate runs a book Below-Water on the day Enoch's Gate opens again. It is a joke. It has been a joke for eleven years, and the odds are chalked on a board beside the price of rope.",
+    "Ragnhild Pilar, who keeps the book, offers you a share in it over something hot. \"Somebody has bet very heavily on this winter. I do not mind heavy. I mind that I cannot find who.\"",
+    "And on three of the Gate Watch's bows, the wards have been scraped. Not broken. Thinned, with care, by somebody who knew which lines mattered."
+   ],
+   "Goal": "Your goal: find who placed the bet, and who scraped the wards, and whether they are the same.",
+   "Skills": [
+    "Investigation",
+    "Vaultlore",
+    "Insight",
+    "Stealth",
+    "Deception"
+   ],
+   "SkillWhy": {
+    "Investigation": "trace the stake back through three boxes",
+    "Vaultlore": "read what the scraping was meant to let through",
+    "Insight": "tell whether Ragnhild is hiring you or warning you",
+    "Stealth": "watch the Watch's bows for a night",
+    "Deception": "place a small bet of your own, and see who notices"
+   },
+   "Bands": {
+    "all": "They are the same, and it is nobody. The stake came out of the box by itself. Kjell wrote the slip in his own hand and does not remember writing it. The wards were scraped from the water side. Something below has placed a bet, and has started clearing the table.",
+    "all_but_one": "You have it. {missed} watched the bows all night and will only say that the scraping does not happen while you are looking.",
+    "half": "You have the slip and not the hand. Ragnhild has stopped smiling when she asks how it goes.",
+    "fewer": "The book is closed to you. The board is not, and the number on it is smaller than yesterday."
+   }
+  },
+  {
+   "Id": "hv6",
+   "Number": "HV6",
+   "Title": "The Cold Store",
+   "Where": "the Loft",
+   "At": "the-loft",
+   "Trouble": "He came in on a grain lighter with one bag, and went straight to the Loft, and asked the sentry for Anya Volkov by a name she has not used since she came north.",
+   "Choices": [
+    {
+     "Name": "Bring them together, quietly",
+     "Text": "Bring them together, quietly.",
+     "Standing": {
+      "Resistance": 2,
+      "Zion": -1
+     },
+     "After": "Resistance couriers on the Long Quay, openly.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "An hour, in the cold store, with the door shut. When it opens she is paler and he is older, and neither is angry. \"Tell the cells,\" she says, \"that I am still where I said I would be.\"",
+     "AfterDay": "Resistance couriers on the Long Quay, openly.",
+     "AfterNight": "Anya drills her recruits with something like her old temper. They are delighted, and terrified.",
+     "Clock": {
+      "the-accord": -1
+     }
+    },
+    {
+     "Name": "Give the story to Zion's envoy",
+     "Text": "Give the story to Zion's envoy.",
+     "Standing": {
+      "Zion": 2,
+      "Resistance": -1
+     },
+     "After": "Recruits at the Loft who look twice at their commander.",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "A question is asked at night court, in front of the Queen. Anya answers it standing to attention, in four sentences, and is believed. The envoy bows. The harm is done anyway.",
+     "AfterDay": "Recruits at the Loft who look twice at their commander.",
+     "AfterNight": "The Loft's lights stay on until morning.",
+     "Clock": {
+      "the-accord": 1
+     }
+    },
+    {
+     "Name": "Carry his message to her, and stay out of it",
+     "Text": "Carry his message to her, and stay out of it.",
+     "Standing": {},
+     "After": "",
+     "Strain": 0,
+     "Seals": false,
+     "Result": "She reads it standing, with her coat off. Then she folds it very small. \"Tell him tomorrow,\" she says. \"Tell him I need the night.\" You never learn what she answers.",
+     "AfterDay": "",
+     "AfterNight": ""
+    }
+   ],
+   "Notes": [],
+   "Shard": "sky-burning-6",
+   "ShardId": "sky-burning-6",
+   "Thing": "Her old name. He gives it and asks you never to use it",
+   "Giver": "a man off a southern boat",
+   "Scene": [
+    "He came in on a grain lighter with one bag, and went straight to the Loft, and asked the sentry for Anya Volkov by a name she has not used since she came north.",
+    "He fought beside her for the Resistance for nine years. He has a letter. He has, he says, a question, and he will ask it in front of her recruits if that is the only way to have it heard.",
+    "The sentry has put him in the cold store to wait, because nobody could think where else to put him. He is sitting on a crate of rations with his hands on his knees."
+   ],
+   "Goal": "Your goal: learn what he wants of her, and what it would cost her to answer.",
+   "Skills": [
+    "Persuasion",
+    "Insight",
+    "History",
+    "Deception",
+    "Investigation"
+   ],
+   "SkillWhy": {
+    "Persuasion": "get him to show you the letter",
+    "Insight": "tell grief from a grievance",
+    "History": "know why she left the cells, as far as anyone does",
+    "Deception": "find out what Zion's envoy already knows about him",
+    "Investigation": "learn who paid his passage"
+   },
+   "Bands": {
+    "all": "You have the letter. It is from the twelve: written before they went up the north stair, to be sent if they did not come back, and it has taken him a year to carry it this far. It asks her one thing: whether she knew about the second page.",
+    "all_but_one": "You have it. {missed} read the names at the bottom twice, and then a third time, and counted.",
+    "half": "You know he has a letter and not what is in it. Somebody paid his passage who is not his friend.",
+    "fewer": "He will speak only to her. He is very polite about it, and he has not moved from the crate."
+   }
+  }
+ ]
+}

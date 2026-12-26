@@ -43,7 +43,7 @@
   {
    "Id": "project-abyss",
    "Name": "Project Abyss",
-   "What": "GridCorp opens Vault 43",
+   "What": "GridCorp opens Deep 43",
    "Segments": 6,
    "Home": "the-upper-spires",
    "Against": "GridCorp",
@@ -117,7 +117,12 @@
     "{who} want a face found, and no word of who was asking.",
     "{who} want a crate to miss its ship at the Blacklight Yards. Just the one crate.",
     "{who} want somebody followed from the Plaza to wherever they sleep. Not touched. Followed.",
-    "{who} want a stall in the Underveil to be closed tomorrow. How is up to you."
+    "{who} want a stall in the Underveil to be closed tomorrow. How is up to you.",
+    "{who} want one night's quiet on a certain stair in the Outer Districts. They will not say what the noise would be.",
+    "{who} want a clock put right in the Upper Spires. It is not wrong. They want it eleven minutes wrong.",
+    "{who} want a funeral at the edge of the Underveil to have more people at it. Yourselves will do.",
+    "{who} want a vending machine moved from one side of a street to the other. It should be done before anybody has breakfast.",
+    "{who} want a man in the Forgotten Plaza to lose at chess. He has never lost, and it is becoming a difficulty."
    ],
    "dive": [
     "{who} want a file that is not public, out of {owner} network.",
@@ -159,7 +164,7 @@
    }
   },
   "Clocks": {
-   "riftflare-crossroads": "The node under Vault 43 has a new lock on it, and a price list. The Syndicate does not gloat. It invoices.",
+   "riftflare-crossroads": "The node under Deep 43 has a new lock on it, and a price list. The Syndicate does not gloat. It invoices.",
    "the-splinter": "Two Resistance cells drank at opposite walls of the Melted Circuit tonight. Then one of them left, and took half the room with it.",
    "project-abyss": "GridCorp's tower went dark for the first time anyone can remember. Then every light came on at once, and the hum under the city changed key."
   },
@@ -205,8 +210,8 @@
     "You have it. So does every alarm in that net."
    ]
   },
-  "Opening": "ELYSIUM DRIFT, the fourth morning. Three days ago you held a dead woman's channel open in GridCorp's tower, and she spoke. She is in the Iron Spire. There is a way in, by the north stair. Nobody walks into the Spire: it wants a key, a voice, and a reason to be let near it, and this city holds all three. You have two hundred credits, which is not much and will not last, four factions that have heard your names, and a fixer called Zen in the back booth of the Melted Circuit. Start there.",
-  "OpeningCarried": "ELYSIUM DRIFT, the fourth morning. Three days ago you held a dead woman's channel open in GridCorp's tower, and she spoke, and you were the ones holding it: you remember what it cost, and so does your crew. She is in the Iron Spire. There is a way in, by the north stair. Nobody walks into the Spire: it wants a key, a voice, and a reason to be let near it, and this city holds all three. The Syndicate still have a job with your names on it, and they will want it done one of these nights. Four factions know your names already, and some of them know your faces. Zen is in the back booth of the Melted Circuit, and has heard. Start there."
+  "Opening": "ELYSIUM DRIFT, the fourth morning. Yesterday you held a dead woman's channel open in GridCorp's tower, and she spoke. She is in the Iron Spire. There is a way in, by the north stair. Nobody walks into the Spire: it wants a key, a voice, and a reason to be let near it, and this city holds all three. You have two hundred credits, which is not much and will not last, four factions that have heard your names, and a fixer called Zen in the back booth of the Melted Circuit. Start there.",
+  "OpeningCarried": "ELYSIUM DRIFT, the fourth morning. Yesterday you held a dead woman's channel open in GridCorp's tower, and she spoke, and you were the ones holding it: you remember what it cost, and so does your crew. She is in the Iron Spire. There is a way in, by the north stair. Nobody walks into the Spire: it wants a key, a voice, and a reason to be let near it, and this city holds all three. The Syndicate still have a job with your names on it, and they will want it done one of these nights. Four factions know your names already, and some of them know your faces. Zen is in the back booth of the Melted Circuit, and has heard. Start there."
  },
  "Districts": [
   {
@@ -552,6 +557,13 @@
     "Investigation",
     "Vaultlore"
    ],
+   "SkillWhy": {
+    "Tech": "say which of the eleven will still hum on Friday",
+    "Medicine": "count who on the stairs has begun to glow",
+    "Persuasion": "get people to open the door to a question",
+    "Investigation": "find who sold them, and who else he sold them to",
+    "Vaultlore": "tell how high the tide stood on the wall"
+   },
    "Bands": {
     "all": "You know the block better than the people selling it. Whatever you choose, you will choose with your eyes open: the three that work have a month; the rest have days.",
     "all_but_one": "You have most of it. {missed} never got past the second landing, where a woman wanted the gauge on her wall explained, and it could not be.",
@@ -613,6 +625,13 @@
     "Tech",
     "Stealth"
    ],
+   "SkillWhy": {
+    "Investigation": "read the seal, and then the seal under it",
+    "Perception": "see which way the dust has been blowing",
+    "Deception": "be the consignee for a minute",
+    "Tech": "weigh what is in it without lifting the lid",
+    "Stealth": "watch who comes to look at it, and does not"
+   },
    "Bands": {
     "all": "You have the manifest, the watcher and the route. Nobody on this dock will be able to say afterwards where the crate went, including Marisol, who is grateful.",
     "all_but_one": "You have it. {missed} got dust on a sleeve and did not notice until later. It does not brush off. It does not seem to do anything else.",
@@ -674,6 +693,13 @@
     "Investigation",
     "Performance"
    ],
+   "SkillWhy": {
+    "Persuasion": "get the two tables to say the same name at the same time",
+    "Insight": "hear which name they leave out",
+    "History": "know what the last wall of names did to a street",
+    "Investigation": "check the kit list against who came home",
+    "Performance": "read the list out loud, and not hurry"
+   },
    "Bands": {
     "all": "You have the list right, and the reason, and both halves of the cell in one cellar for the first time in a year. They do not shake hands. They stay.",
     "all_but_one": "You have the list. {missed} asked one question too many about the guide, and the cellar went quiet in a way that is itself an answer.",
@@ -746,6 +772,13 @@
     "Persuasion",
     "Tech"
    ],
+   "SkillWhy": {
+    "Vaultlore": "say what an echo is, and what it is standing on",
+    "Insight": "hear that she only ever answers",
+    "Medicine": "see how thin he has got, and since when",
+    "Persuasion": "ask him what she would have said that she does not say",
+    "Tech": "mark how far the edge has come since last night"
+   },
    "Bands": {
     "all": "You have its measure. It was the size of a hand in spring. It is the size of a door now. It is an echo, and it is only an echo, and you are almost sure.",
     "all_but_one": "You have its measure. {missed} stayed a minute too long on the landing and came down very quiet.",
@@ -809,6 +842,13 @@
     "Investigation",
     "Insight"
    ],
+   "SkillWhy": {
+    "Metasphere": "follow his trace down until it turns into a street",
+    "Tech": "keep the chair from dropping him",
+    "Medicine": "keep his heart at the pace of somebody asleep",
+    "Investigation": "find who dared him, and what they told him was down there",
+    "Insight": "tell whether he is lost, or is staying"
+   },
    "Bands": {
     "all": "You have him: a street with a tram stop, a clock at ten past four, and a great many polite people who are all the same person. He is not held. He is being asked questions, and is too well brought up to leave.",
     "all_but_one": "You have him. {missed} went a layer too deep to be sure, and came up knowing what time it is down there.",
@@ -881,6 +921,13 @@
     "Insight",
     "Tech"
    ],
+   "SkillWhy": {
+    "Investigation": "find the page that has been read the most",
+    "Persuasion": "get both walls to say what they would do with it",
+    "Vaultlore": "ride the lines in it with a finger, and see where they went",
+    "Insight": "know which of them has already read it",
+    "Tech": "hear what the bike is running on"
+   },
    "Bands": {
     "all": "You have read the margins, first page and last, and you have found the one person in the room who knew her. The old woman did say. She said it to a child, so nobody wrote it down.",
     "all_but_one": "You have it. {missed} spent the evening with the bike and can tell you only that it is warm, and that it was not ridden here.",

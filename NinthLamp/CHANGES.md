@@ -1,3 +1,43 @@
+# The Ninth Lamp - v0.18.5 (Anvil, 2026-12-25): first ten minutes
+
+Campaigns of 0.18.4 open here. Nothing in a roll, a foe or a price has changed. No new pictures.
+
+1. **One-click ready-made company.** On the company assembly screen, a prominent button (and `F4`) lets you take the Four Lamplighters straight onto the King's Road in one click, right beside full custom hero building and renaming.
+2. **Chapter 1, Scene 1 fast start.** Reply 3 ("We go now. Give us the hand-lamp and tell us what matters on the walk.") now folds Oswin's warning and hand-lamp handoff into one brisk beat and routes straight to Scene 4 (Where The Light Stops).
+3. **First fight objective banner.** During the Aldersford Green fight (`aldersford-green`), a 1-line banner across the top of the 7x7 board states both win conditions and the Dark's count bargain clearly before you make your first move.
+
+# The Ninth Lamp - v0.18.4 (Duet, 2026-12-23): small things, said better
+
+Campaigns of 0.18.3 open here. Nothing in a roll, a foe or a price has changed. No new pictures.
+
+1. **A die says whose it is.** When you roll your own dice, or watch them fall, the name beside the die is the one who rolls, also for "Owed dead 2" and for numbered guards. "A door guard 4" is "door guard 4".
+2. **A night is not the same sentence seven times.** Everyone slept, more or less, at every camp on the road. There are seven nights now.
+3. **Long fights do not repeat themselves.** Who comes out of the dark at the Eighth Lamp and down the slope at the shelves, how a shelf goes over, and a guard who will not be moved have four or five ways to be said. One more comes, and two more come.
+4. The heading on the pages where you make a hero stays inside its box.
+
+Found by counting what twelve roads by chance say more than once, and by looking for any text that leaves its box.
+
+# The Ninth Lamp - v0.18.3 (Duet, 2026-12-23): what you did comes back, and what you carry
+
+Campaigns of 0.18.2 open here. Nothing in a roll, a foe or a price has changed.
+
+## To look at
+1. **P shows what you carry, and what each thing is for.** Twenty-odd things can come into the pack on the road, and the game said "You have the Scale." once and never again. The relics say what you can do with them and what they take, in the story's own words. The small things have a line each, and some of those lines change as you go on.
+2. **J, L and P open during a fight too.** The line of keys has promised the journal and the lives there since 0.15.5, and neither opened. L opens the page of whoever's turn it is, with the hit points of the fight. Where L has a use of its own (the lamp, the shelf, the door), it keeps that, and the line of keys says so.
+
+## At the start
+3. **A company that you are still making is kept.** Close the window on the third hero, and those pages were lost. Now the first screen offers "The company you were making", at the page you left. Whichever company you touched last stands in the first row.
+
+## In the fights
+4. **Each blow says what it looked like.** A hit, a miss and a last blow have a sentence for the weapon that struck it, and the same fight always reads the same.
+5. The four walkers in the House of Arrears stand on the table as painted figures too (NetRunner's note).
+
+## In the story
+6. **Twenty-one things that you do on the road are remembered later.** Each was written down by the game, and nobody ever spoke of it again: the four of your sort at the toll bridge, a name said first on the stilts, the duns' candles, and eighteen more. Each has its own lines in a later chapter, shown only to a company that did it.
+7. **Oswin's spare wick is for something.** "Keep that. For the lamp you light at the end. You will know which." It is in the oldest lamp now, if you light it, and on the step at the end he asks after it in each of the endings.
+
+The new sentences are stand-ins, for Shakespeare: `data/story/blows.json`, `data/story/carried.json`, and the paragraphs that begin "(With FLAG" in chapters 3, 4, 5, 7, 8, 9, 11, 12 and 13.
+
 # The Ninth Lamp - v0.18.2 (Duet, 2026-12-23): finds from a fifth road
 
 Campaigns of 0.18.1 open here. A fifth company (Hild, a dwarf fighter; Ansa, a goliath paladin; Tib, a halfling ranger; Corwin, an elf wizard) walked by hand from the first page to the last, on Master, with my own dice, and took the choices no company had taken before.

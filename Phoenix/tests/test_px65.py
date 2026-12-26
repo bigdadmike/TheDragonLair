@@ -36,7 +36,7 @@ class SkillLines(unittest.TestCase):
             if 2 <= close_face <= 19:
                 st, p, h, sk = one_roll(pid, close_face)
                 self.assertFalse(st['LastRoll']['Ok'])
-                self.assertIn('  ' + p['SkillLines'][sk]['Close'].replace('{name}', h['Name']), st['Out'])
+                self.assertIn('  Close, and not enough. ' + p['SkillLines'][sk]['Close'].replace('{name}', h['Name']), st['Out'])
             far = lr['Dc'] - (lr['Total'] - 20) - 6
             if 2 <= far <= 19:
                 st, p, h, sk = one_roll(pid, far)

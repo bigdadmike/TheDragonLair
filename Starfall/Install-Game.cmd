@@ -4,35 +4,31 @@ rem It installs IN PLACE: the game stays in this folder, and your saves are neve
 rem  1. checks for Python 3.10 or later
 rem  2. installs what this game needs for you only (pip --user), if it is missing
 rem  3. puts a shortcut with the game's icon on your Desktop and in Start > Simulacrum Studios
+rem  4. moves the launcher, icon and shortcuts of its old name to Downloads\_Delete, if they are there. It never deletes anything
 setlocal
 cd /d "%~dp0"
-set "GAME=Starfall"
-set "PLAY=Play-Starfall.cmd"
-set "ICON=starfall.ico"
+set "GAME=The Marigold Compact"
+set "PLAY=Play-The-Marigold-Compact.cmd"
+set "ICON=marigold-compact.ico"
 set "GAME2="
 set "PLAY2="
 set "ICON2="
 set "PKGS="
-set "OLD1="
-set "OLD2="
+set "OLD1=Starfall"
+set "OLDFILES=Play-Starfall.cmd|Play-Starfall-Pygame.cmd|starfall.ico"
 set "HERE=%CD%"
 echo.
 echo   Installing %GAME%
 echo   from %HERE%
 echo.
 if not exist "%PLAY%" goto nofolder
-set "PY="
-where py >nul 2>nul
-if not errorlevel 1 set "PY=py -3"
-if not defined PY (
-  where python >nul 2>nul
-  if not errorlevel 1 set "PY=python"
-)
+call "%~dp0tools\pick-python.cmd"
 if not defined PY goto nopython
-echo   Python found.
+echo   Python found, with the window library the game needs.
 for %%P in (%PKGS%) do call :need %%P
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$w = New-Object -ComObject WScript.Shell; $here = $env:HERE; $desk = [Environment]::GetFolderPath('Desktop'); $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Simulacrum Studios'; New-Item -ItemType Directory -Force $menu | Out-Null; foreach ($p in @(@($env:GAME, $env:PLAY, $env:ICON), @($env:GAME2, $env:PLAY2, $env:ICON2))) { if ($p[0] -and (Test-Path (Join-Path $here $p[1]))) { foreach ($dir in @($desk, $menu)) { $s = $w.CreateShortcut((Join-Path $dir ($p[0] + '.lnk'))); $s.TargetPath = (Join-Path $here $p[1]); $s.WorkingDirectory = $here; if (Test-Path (Join-Path $here $p[2])) { $s.IconLocation = (Join-Path $here $p[2]) + ',0' }; $s.WindowStyle = 7; $s.Description = $p[0] + ' (Simulacrum Studios)'; $s.Save() }; Write-Host ('   Shortcut: ' + $p[0]) } }; foreach ($o in @($env:OLD1, $env:OLD2)) { if ($o) { Remove-Item -LiteralPath (Join-Path $desk $o) -ErrorAction SilentlyContinue } }"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; $w = New-Object -ComObject WScript.Shell; $here = $env:HERE; $desk = [Environment]::GetFolderPath('Desktop'); $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Simulacrum Studios'; New-Item -ItemType Directory -Force $menu | Out-Null; foreach ($p in @(@($env:GAME, $env:PLAY, $env:ICON), @($env:GAME2, $env:PLAY2, $env:ICON2))) { if ($p[0] -and (Test-Path (Join-Path $here $p[1]))) { foreach ($dir in @($desk, $menu)) { $s = $w.CreateShortcut((Join-Path $dir ($p[0] + '.lnk'))); $s.TargetPath = (Join-Path $here $p[1]); $s.WorkingDirectory = $here; if (Test-Path (Join-Path $here $p[2])) { $s.IconLocation = (Join-Path $here $p[2]) + ',0' }; $s.WindowStyle = 7; $s.Description = $p[0] + ' (Simulacrum Studios)'; $s.Save() }; Write-Host ('   Shortcut: ' + $p[0]) } }; exit 0"
 if errorlevel 1 goto noshortcut
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\move-old-name.ps1"
 echo.
 echo   Done. %GAME% is on your Desktop and in Start, under Simulacrum Studios.
 echo   Your saves stay in this folder. To update later: unzip the new version over this folder

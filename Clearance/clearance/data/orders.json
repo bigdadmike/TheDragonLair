@@ -1,0 +1,175 @@
+{
+ "_about": "0.4.7 (Duet, stand-in words until Quill and Shakespeare have read them; numbers wait for Gandor). What can be done about each secret order, by the order's own words in the mission file. Scene: where the card lies. If and Do: as in a mission's Choices, but the Volunteer whose slip it is does it, alone. Have: a flag of the mission that means it is done (with or without a card). Report: the act of the debrief that does it.",
+ "M1": {
+  "Make sure the form is delivered by YOU personally. Nobody else may hold it at the door.": {
+   "Scene": "s5", "Text": "Get to the desk first, with the form in your own two hands.", "Skills": ["Acrobatics", "Etiquette"], "DC": 13,
+   "Pass": "You reach the desk half a step ahead of everybody and hold the form out in front of you, the way people carry a cake. Nobody else touches it. Nobody else had thought of touching it until they saw your elbows.",
+   "Fail": "You and a teammate reach the desk together, each holding one corner. For a moment the form is being delivered by a committee."},
+  "Your Club needs the form's carbon copy. Bring it back.": {
+   "Scene": "s3", "Text": "Slip the carbon out from behind the form while nobody is looking at your hands.", "Skills": ["Sleight of Hand"], "DC": 13, "Frown": "a carbon copy, out of its sleeve",
+   "Pass": "The carbon comes away with a small sigh, like a plaster. It is folded in your sleeve before anyone has blinked. It says everything the form says, only bluer.",
+   "Fail": "The carbon comes half away and stays there, like a tongue. Somebody in the queue says \"ooh\"."},
+  "Report one teammate for a Frown-worthy act, with a witness.": {
+   "Scene": "s3", "Text": "Ask somebody in the queue what they saw one of your teammates do.", "Skills": ["Insight", "Persuasion", "Queueing"], "DC": 13, "Flag": "witness",
+   "Pass": "Number four hundred and six saw one of your team lean on a wall marked PLEASE DO NOT LEAN. They will say so to anybody. They have been hoping for years that somebody would ask.",
+   "Fail": "Everybody saw everything. Nobody will say so until they are told what they saw."},
+  "SUNNY has asked you to make sure the others enjoy themselves. Measure it.": {
+   "Scene": "s2", "Text": "Ask each of the others to rate the lift music out of ten.", "Skills": ["Insight", "Performance"], "DC": 12,
+   "Pass": "Seven, four, and \"is this a test\". You write down eleven and a question mark. It is the most honest number SUNNY will be given all day.",
+   "Fail": "Nobody will give a number. One of them says \"fine\", in a voice that has no number in it."}
+ },
+ "M2": {
+  "Count every Smile personally. Accept no estimates.": {
+   "Scene": "s2", "Text": "Count them all by yourself, out loud.", "Skills": ["Perception", "Insight"], "DC": 12,
+   "Pass": "You count every one of them yourself, with a finger. The last one is your own. You are not sure whether it is allowed, so you write it very small.",
+   "Fail": "You get to nineteen and somebody offers you toast. After the toast you are at nineteen again, or possibly for the first time."},
+  "Your Club wants to know who turned the camera, and why, before SUNNY does.": {
+   "Scene": "s3", "Text": "Ask her about the camera again, quietly, with your back to the speaker.", "Skills": ["Persuasion", "Insight", "Stealth"], "DC": 12,
+   "Pass": "\"Me,\" says Granny Pruitt, just as quietly. \"Breakfast.\" It is the shortest report your Club has ever had, and they will read it twice.",
+   "Fail": "You ask so quietly that she turns the kettle off to hear you, and then she says all of it again, louder, toward the ceiling."},
+  "Bring back one Smile in a jar. (SUNNY has provided the jar.)": {
+   "Scene": "s2", "Text": "Hold the jar under somebody who is laughing, and screw the lid on.", "Skills": ["Sleight of Hand", "Performance"], "DC": 12,
+   "Pass": "The one with the tin whistle laughs into the jar out of politeness, and then because it is funny. You screw down the lid. The jar is empty in every way that can be measured.",
+   "Fail": "They smile until the jar comes out. Then they look at the jar."},
+  "Report anyone who seems happier than their grade.": {
+   "Scene": "s2", "Text": "Write down the happiest person on the corridor.", "Skills": ["Insight", "Forms"], "DC": 12,
+   "Pass": "You write: \"Level 33. One star. Toast.\" It is a true report, and nobody could ever be found by it.",
+   "Fail": "There are thirty of them. You run out of lines, and then out of pencil, and the string is too short to borrow another."}
+ },
+ "M3": {
+  "Return the key to Dorcas Mell. She must accept it. In writing.": {
+   "Scene": "s2", "If": "accepted", "Wait": "She has to take the key first", "Text": "Ask her for a receipt for the key.", "Skills": ["Forms", "Etiquette"], "DC": 13,
+   "Pass": "She signs. She signs the way people do for a parcel they have not ordered, and gives you back the pen before the ink is dry.",
+   "Fail": "She reads the receipt, all of it, and finds a box for a middle name. She has not got one. The receipt cannot go on without it."},
+  "Your Club wants whatever the key opens, before anyone else sees it.": {
+   "Scene": "s4", "Text": "Go in first, and pull the door to behind you.", "Skills": ["Stealth", "Sleight of Hand"], "DC": 13,
+   "Pass": "For the length of one breath you are alone with forty umbrellas. Your Club will ask what an umbrella is for, and you will find that you do not know.",
+   "Fail": "The door will not pull to. There is a foot in it. It is a teammate's foot, and it is only being helpful."},
+  "Find out why the last Dorcas Mell didn't want it back.": {
+   "Have": "note", "Scene": "s2", "Hint": "Something in her desk may say."},
+  "Report anyone who opens anything above their grade.": {
+   "Scene": "s4", "Text": "Write down whose hand was on the door.", "Skills": ["Perception", "Forms"], "DC": 13,
+   "Pass": "It was everybody's. You write \"a draught\", and the date.",
+   "Fail": "You start to write it down, and see that the pencil is in the hand that opened the door."}
+ },
+ "M4": {
+  "Get Ms Rook's signature on anything at all. SUNNY likes to have samples.": {
+   "Have": "asked", "Scene": "s4", "Text": "Ask her to sign for the time she has given you.", "Skills": ["Persuasion", "Forms"], "DC": 14,
+   "Pass": "She signs the corner of your clipboard, very small, with the pen from the silver holder, and blows on it. It is now the best thing about the clipboard.",
+   "Fail": "\"I sign what has been signed,\" says Ms Rook. She looks at your clipboard. It has not been."},
+  "Your Club would like the velvet rope. A short piece will do.": {
+   "Scene": "s3", "Text": "Snip a finger's length off the end of the rope.", "Skills": ["Sleight of Hand"], "DC": 14, "Frown": "cutting a velvet rope, seen",
+   "Pass": "A finger's length of red velvet goes up your sleeve. Usher Nolan looks at the rope, and at you, and at the rope.",
+   "Fail": "The scissors make a small, clear, expensive sound."},
+  "Find out who signed the first line on Day One. Tell nobody but your Club.": {
+   "Scene": "s4", "If": "told", "Wait": "Hear the rule first", "Text": "Ask Ms Rook, when nobody else is listening, whose nine stars they were.", "Skills": ["Insight", "Persuasion", "History"], "DC": 14,
+   "Pass": "She does not say a name. She writes two letters on a slip, lets you read them, and eats the slip. You will tell your Club, and your Club will ask which two letters, and you will find that you would rather not say.",
+   "Fail": "\"Somebody with very good handwriting,\" says Ms Rook, and goes on looking at you until you have stopped wanting to know."},
+  "Make sure a teammate is seen on the Promenade without a reason. Then give them one.": {
+   "Scene": "s3", "Text": "Send a teammate to stand by the potted palm, and count to ten.", "Skills": ["Deception", "Persuasion"], "DC": 14,
+   "Pass": "They stand there for ten whole seconds with nothing to do, and three citizens stop to look. Then you hurry over and say, loudly, \"There you are! The napkins!\" The Promenade breathes out.",
+   "Fail": "They stand there for four seconds and then find a reason by themselves. It is a good one. It is about the palm."}
+ },
+ "M5": {
+  "Second a motion. Any motion. SUNNY would like to see how it is done.": {
+   "Scene": "s2", "Text": "Wait for somebody to move something, and second it.", "Skills": ["Etiquette", "Perception"], "DC": 14,
+   "Pass": "A member moves that the minutes be taken as read. \"Seconded!\" you say, much too loudly. Twelve faces turn. It is carried. You have made a law, or at least a habit.",
+   "Fail": "\"Seconded!\" you say. Nobody has moved anything. The chairman thanks you for your enthusiasm and asks that it be struck out."},
+  "Your Club needs a copy of the Committee's standing orders. They are not lent out.": {
+   "Scene": "s1", "Text": "Copy the standing orders on to your cuff.", "Skills": ["Forms", "Sleight of Hand"], "DC": 14, "Frown": "copying the standing orders, seen",
+   "Pass": "You get all of Order One and most of Order Two on to your left cuff. Order Three is about cuffs.",
+   "Fail": "The chain on the lectern rattles. The usher wakes, and smiles, and comes to read along."},
+  "Make sure the chairman gets a biscuit at the right moment.": {
+   "Scene": "s2", "Text": "Send the biscuits round the horseshoe, and watch the chairman's hand.", "Skills": ["Insight", "Etiquette"], "DC": 14,
+   "Pass": "The plate arrives under his hand just as it comes down. He looks at the biscuit as if somebody had remembered his birthday.",
+   "Fail": "The plate arrives while he is speaking. He looks at it, and at the motion, and at it, and loses his place in both."},
+  "Vote against your team's motion, once, without being seen.": {
+   "Scene": "s2", "If": "seconded", "Wait": "The motion has to be seconded first", "Text": "Practise the vote, with your hand inside your jacket.", "Skills": ["Stealth", "Deception"], "DC": 14, "Frown": "a vote against, seen",
+   "Pass": "Nobody sees it. It goes into the minutes as \"a cough, against\".",
+   "Fail": "\"Did somebody say no?\" asks the chairman, kindly. Everybody looks at everybody. You look at everybody too."}
+ },
+ "M6": {
+  "Let Wellness hold the form for one minute. Watch what they do with it.": {
+   "Have": "held", "Scene": "s2", "Hint": "Sergeant Coyle has asked for it, very politely."},
+  "Your Club needs to know what is in the file. One page will do.": {
+   "Have": "page", "Scene": "s3", "Hint": "The form's file has a drawer of its own."},
+  "Get yourself a file note. A good one. SUNNY likes to know you are trying.": {
+   "Scene": "s3", "Text": "Find the file with your own name on it, and write one good line in it.", "Skills": ["Forms", "Performance"], "DC": 13,
+   "Pass": "Under CONCERNS you write: \"None. Waves at doors.\" In a hundred years it may be the only true thing in the building.",
+   "Fail": "The pen on the string has no ink. It has had no ink since it was put on the string, which was the idea."},
+  "Make sure Trainee Wilf passes his first day.": {
+   "Scene": "s2", "Text": "Tell Trainee Wilf that this is going very well.", "Skills": ["Persuasion", "Insight"], "DC": 12,
+   "Pass": "Trainee Wilf goes pink to the ears and ticks something. Sergeant Coyle looks at the tick, and lets it stand.",
+   "Fail": "\"Thank you,\" says Trainee Wilf, and writes down that you are agitated."}
+ },
+ "Hand": {
+  "_about": "0.4.13 stand-ins (Duet) until Shakespeare has read them. Gandor 12-23 09:22: once a scene you may roll a card that somebody else would have rolled; a Smile if it works.",
+  "Up": "Put your own hand up.",
+  "UpTitle": "I'll Go",
+  "UpBody": "\"I'll go,\" you say, before anybody better can.",
+  "UpDetail": "Once a scene. The next card that somebody else would roll is yours to roll, and the cards show your own chances. If it works, and your chance was no better than even: +1 Smile for you.",
+  "UpDo": ["You put your hand up. The other three look at you with real gratitude.", "\"I'll go,\" you say. Somebody pats you on the back, and steps behind you.", "Your hand is up before you have asked it.", "You step forward. It turns out that the others have stepped back.", "\"Me,\" you say, and then look round to see who said it.", "Everybody looks at the ceiling. When they look down again, it is you.", "You say that it can't be that hard. The others agree with you, warmly, from further away.", "There is a short silence of the kind that has your name on it.", "\"Somebody ought to,\" says somebody. It was you.", "You hand somebody your badge to hold. They hold it very carefully."],
+  "Down": "Take your hand down again.",
+  "DownTitle": "Hand Down",
+  "DownBody": "You were only scratching an ear.",
+  "DownDetail": "Nothing is lost. The best of you rolls, as usual, and you can put your hand up later in this scene.",
+  "DownDo": "You scratch your ear, as if that had been the plan.",
+  "Why": "putting a hand up"
+ },
+ "Smile": {
+  "_about": "0.4.8 stand-ins (Duet) for Quill and Shakespeare. One Smile rolls one d20 again, once a scene (Gandor's core rules, 5).",
+  "Yes": "Spend a Smile, and roll that again.",
+  "YesTitle": "Smile, and Try Again",
+  "YesBody": "You show SUNNY your teeth. SUNNY agrees that the last one cannot have been what you meant.",
+  "No": "Let it stand.",
+  "NoTitle": "Let It Stand",
+  "NoDetail": "The roll stays as it fell. The Smile stays in your file.",
+  "NoBody": "It has happened. It is being written down.",
+  "Spent": "A Smile leaves your file with a small, pleased click. (Smiles left: {n}.)"
+ },
+ "Debrief": {
+  "Lie": "You did not do it, and only you know that. A Smile now; and the next time anybody reports you, for anything, a Frown.",
+  "Done": "It is done, and you may say so. (+1 Smile)",
+  "Modest": "You did it. You may still say that you did not. SUNNY will think about you for some time.",
+  "TheyReport": "{who} puts a hand up. \"I would like to report {me}. For {why}.\"",
+  "Answer": "You may answer in one sentence. Then the others vote.",
+  "Answers": {
+   "deny": {"Text": "\"That was not me. I was behind somebody.\"", "Title": "Deny It", "Skills": ["Deception"]},
+   "explain": {"Text": "\"That is quite correct procedure, and I can explain it.\"", "Title": "Explain It", "Skills": ["Etiquette", "Forms", "Persuasion"]},
+   "told": {"Text": "\"I was told to.\"", "Title": "I Was Told To"},
+   "nothing": {"Text": "Say nothing, and look at the lamp.", "Title": "Say Nothing"}
+  },
+  "Told": "\"I was told to,\" you say. It is a three-star sentence, and you have the stars for it. SUNNY takes the report back and apologises to the paper.",
+  "Agree": "{who} looks at the table and puts a hand up.",
+  "Disagree": "{who} did not see anything, and says so twice.",
+  "Sticks": "The report sticks.",
+  "Tie": "It is a tie, and a tie does not stick. SUNNY thanks everybody for their thoroughness.",
+  "Not": "The report does not stick. SUNNY files it anyway, under WEATHER.",
+  "YouReport": "\"I would like to report {who},\" you say, \"for {why}.\"",
+  "YouKind": "\"I would like to report {who},\" you say, \"for {why}.\" There is a pause. \"That is a good thing,\" says SUNNY slowly. \"You are reporting a good thing.\"",
+  "Mend": "SUNNY takes two Smiles out of your file, and rubs at a Frown until it is mostly gone.",
+  "Silly": ["humming something that was not the city song", "looking at a plant for too long", "knowing the way", "a sigh, on level 30", "walking in step, on purpose"],
+  "Did": {
+   "asked-41": "asking how many levels there are", "thrupp": "being somebody's luggage", "soup": "arriving in soup", "temp-star": "glowing",
+   "string-fixed": "making a string longer", "cosy": "owning a small knitted cat", "camera-found": "looking at a camera first",
+   "coat": "an interest in coats", "umbrella": "carrying an umbrella, indoors, where there is no weather",
+   "went-round": "walking round a rope", "ghost": "reading a line that had been rubbed out", "asked": "asking who can",
+   "doors": "reading old names off a wall", "moved": "using the word 'tenth'", "AG": "reading a file with a cushion on it", "waited": "waiting, politely, in somebody else's file room"
+  },
+  "Bad": {
+   "Hygienist": ["mopping a floor that nobody had asked to have mopped", "calling a corridor \"mostly clean\"", "owning a second mop"],
+   "Technician": ["taking the back off a lift button, to see", "having a screw left over, and saying so", "asking a door how it was feeling"],
+   "Morale Officer": ["smiling before there was anything to smile about", "saying \"well done, team\" to a wall", "humming in a lift that already had music"],
+   "*": ["standing in the way, helpfully", "being early, twice", "knowing the third verse"]
+  },
+  "Good": {
+   "Hygienist": ["wiping a stranger's chair before the stranger sat down", "lending somebody a mop, and not writing it down", "leaving a room cleaner than its form says"],
+   "Technician": ["mending a lamp and telling nobody", "carrying a spare fuse for other people", "listening to a machine until it felt better"],
+   "Morale Officer": ["asking how somebody was, and waiting for the answer", "laughing at a joke that was not very good", "learning a stranger's name, and using it"],
+   "*": ["holding a door for longer than was needed", "giving away a place in a queue", "sharing a biscuit into four, fairly"]
+  },
+  "SpareUsed": "using up a perfectly good Spare",
+  "Leaned": "leaning on a wall marked PLEASE DO NOT LEAN. Number four hundred and six saw it",
+  "QuirkUsed": "being unusually good at something"
+ }
+}

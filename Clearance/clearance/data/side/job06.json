@@ -1,0 +1,120 @@
+{
+ "_about": "0.4.11 stand-ins (Duet) for Quill and Shakespeare: a new odd job in two halves. Promenade DC 14. Same Smile and Frown as Quill's three.",
+ "Id": "J6",
+ "Type": "repeatable_job",
+ "Repeatable": true,
+ "Title": "An Audience for Level 9",
+ "Zone": "Promenade",
+ "Summary": "A ribbon is to be cut on level 9, and nobody has come. Go and be a crowd.",
+ "Scenes": {
+  "s1": {
+   "Zone": "Promenade",
+   "Title": "The Ribbon, Level 9",
+   "Text": [
+    "There is a ribbon, a cushion with gold scissors on it, and forty chairs. Nobody is in them. Deputy Officer Lionel Frayne has eleven pages, and has been standing beside them since lunch. What is behind the ribbon is the cupboard where the ribbon is kept.",
+    "SUNNY: \"Forty seats, helpers, and only a few of you. I have every confidence. Do spread out.\""
+   ],
+   "Choices": [
+    {
+     "Id": "fill_the_seats",
+     "Text": "Sit in one row, and then in another, so that the hall looks fuller than it is.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Stealth",
+        "Performance"
+       ],
+       "dc": 14
+      },
+      "go": "s2",
+      "flag_pass": "J6-well"
+     },
+     "Pass": "You laugh on the left, cough on the right, and hush yourselves from the back. The Deputy Officer looks up from page one, and stands a little straighter.",
+     "Fail": "Two of you arrive in the same chair. It is the only thing so far that anybody could call an event."
+    },
+    {
+     "Id": "if_it_were_shorter",
+     "Text": "Ask what the Deputy Officer would say, if it were shorter.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Insight",
+        "Persuasion"
+       ],
+       "dc": 14
+      },
+      "go": "s2",
+      "flag_pass": "J6-well"
+     },
+     "Pass": "The Deputy Officer looks at the eleven pages, turns to the last, which has a single line on it, and covers it with a thumb. \"It isn't suitable,\" says the Deputy Officer, and does not put it away.",
+     "Fail": "The Deputy Officer says that this is the short one."
+    }
+   ]
+  },
+  "s2": {
+   "Zone": "Promenade",
+   "Title": "Page Nine",
+   "Text": [
+    "The speech has reached page nine. The hall lights are on a timer, and the timer has begun to tick. The Deputy Officer has lost the place, and knows it, and looks up at the crowd, which is you."
+   ],
+   "Choices": [
+    {
+     "Id": "clap_now",
+     "Text": "Begin to clap, as if that had been the end.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Performance",
+        "Deception"
+       ],
+       "dc": 14
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "You clap. The Deputy Officer stops, astonished, and bows, and cuts the ribbon in the middle of a word. It is by some way the best part of the speech.",
+     "Fail": "You clap. The Deputy Officer thanks you warmly, and offers to take it from the top."
+    },
+    {
+     "Id": "find_the_place",
+     "Text": "Find the place, and pass it up without a word.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Etiquette",
+        "Sleight of Hand"
+       ],
+       "dc": 14
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "One finger on the right line, and the page the right way up. The Deputy Officer goes on, as if there had only been a pause to let it sink in, and something does.",
+     "Fail": "You find the place. It is on page two. The Deputy Officer is grateful, and begins there."
+    },
+    {
+     "Id": "the_last_page",
+     "Text": "Ask for the last page.",
+     "If": "J6-well",
+     "Wait": "Needs a success in the scene before",
+     "Do": {
+      "check": {
+       "skills": [
+        "Persuasion",
+        "Insight"
+       ],
+       "dc": 14
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "\"I was told I might open something,\" reads the Deputy Officer, \"and I chose this, because I wanted to see whether anybody would come.\" The ribbon is cut. You are all on your feet, and do not remember getting up.",
+     "Fail": "\"I would rather not,\" says the Deputy Officer, and folds it very small, and reads page ten to the wall. Somebody who minds about such things makes a note of who asked."
+    }
+   ]
+  }
+ }
+}

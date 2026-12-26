@@ -1,0 +1,323 @@
+{
+ "_about": "0.4.11 stand-ins (Duet) for Quill and Shakespeare: what you hear of your own doings, in the bunks, on the night after a mission. One line about the mission just done, and one about a story or a job, each of them once. If: all of these must be true of the team (world.ever).",
+ "Mission": [
+  {
+   "If": [
+    "m1:supplement-read"
+   ],
+   "Text": "Under your pillow there is a new sealed supplement. On the outside it says: PLEASE DO NOT OPEN THIS ONE EITHER."
+  },
+  {
+   "If": [
+    "m1:asked-41"
+   ],
+   "Text": "The floor plan in the lift hall has been painted again overnight. It says that there are forty levels. It says so twice."
+  },
+  {
+   "If": [
+    "m1:thrupp"
+   ],
+   "Text": "Ms Thrupp has sent down a card for her luggage. It says thank you for being so little trouble. The envelope ticks."
+  },
+  {
+   "If": [
+    "m1:soup"
+   ],
+   "Text": "Your boots have been returned to you, washed. Somebody has gone to the trouble of writing down the flavour."
+  },
+  {
+   "If": [
+    "m1:temp-star"
+   ],
+   "Text": "Your temporary star was collected in the night. It has left a pale patch, and people go on being polite to it."
+  },
+  {
+   "If": [
+    "m1:noticed"
+   ],
+   "Text": "There is a new notice on the service stair: IF YOU ARE READING THIS, YOU WERE NOTICED. HAVE A LOVELY DAY."
+  },
+  {
+   "If": [
+    "m1:delivered"
+   ],
+   "Text": "Mr Lowe has written to say how much he enjoyed receiving the form, and that he would rather not do it again."
+  },
+  {
+   "If": [
+    "m2:invented"
+   ],
+   "Text": "Your census has been put up on the wall by the bunks. Under it somebody from level 33 has written, very small: thank you."
+  },
+  {
+   "If": [
+    "m2:truth"
+   ],
+   "Text": "There is a brown paper bag on the end of your bunk. In it are four slices of toast, still warm. Nobody saw who brought it."
+  },
+  {
+   "If": [
+    "m2:turned",
+    "m2:count-0"
+   ],
+   "Text": "The camera on level 33 is working again. SUNNY says that the corridor is very tidy, and that it has not seen anybody in it all night."
+  },
+  {
+   "If": [
+    "m2:turned"
+   ],
+   "Text": "The camera on level 33 is working again. SUNNY says that everybody down there smiles beautifully, and always at the same moment."
+  },
+  {
+   "If": [
+    "m3:umbrella"
+   ],
+   "Text": "You hang the umbrella on the end of your bunk. In the morning it is hanging on the other end."
+  },
+  {
+   "If": [
+    "m3:keep"
+   ],
+   "Text": "Dorcas Mell has sent up your overalls, washed and folded. There is a note in the pocket, in her hand: Did I ask you something?"
+  },
+  {
+   "If": [
+    "m3:returned"
+   ],
+   "Text": "Mr Wicks has found a sock. It is a left one. He would like you to know that he is not discouraged."
+  },
+  {
+   "If": [
+    "m4:went-round"
+   ],
+   "Text": "Usher Nolan has been to the stores. The rope on level 8 is twelve feet long this morning."
+  },
+  {
+   "If": [
+    "m4:rope"
+   ],
+   "Text": "Both Mr Hobbs have asked for a day's leave, separately, in exactly the same words."
+  },
+  {
+   "If": [
+    "m4:looked-at"
+   ],
+   "Text": "Somebody on level 9 has sent down a box of soap. There is no card with it. There is a diagram."
+  },
+  {
+   "If": [
+    "m4:asked"
+   ],
+   "Text": "You hold Ms Rook's note of introduction up to the lamp. You can see that she began it three times."
+  },
+  {
+   "If": [
+    "m4:rook"
+   ],
+   "Text": "Ms Rook has sent down a copy of the rule, in case you would like to have it by you. She has underlined nothing. The paper has been pressed very hard."
+  },
+  {
+   "If": [
+    "m5:doors"
+   ],
+   "Text": "You dream about a door. In the morning it turns out that all of you did, and nobody says so until the soup."
+  },
+  {
+   "If": [
+    "m5:tried-penny",
+    "m5:seconded",
+    "not m5:tried-crane",
+    "not m5:tried-chair"
+   ],
+   "Text": "There is a letter from Lady Pennywhistle. She seconds your breakfast."
+  },
+  {
+   "If": [
+    "m5:fought"
+   ],
+   "Text": "The three stewards have had their sashes cleaned, and have sent you the bill. There is a line on it for dignity."
+  },
+  {
+   "If": [
+    "m5:referred"
+   ],
+   "Text": "A clerk calls to say that your motion was referred again in the night, by nobody, while the room was locked. He thought that you would be pleased."
+  }
+ ],
+ "Between": [
+  {
+   "If": [
+    "J5:the_one_on_the_stairs"
+   ],
+   "Text": "A slip of paper has been pushed out between the doors of Lift 9-West, addressed to whoever takes the stairs. It says I UNDERSTAND."
+  },
+  {
+   "If": [
+    "J5:third_verse"
+   ],
+   "Text": "Nine people you have hardly met nod to you in the lift hall, in time."
+  },
+  {
+   "If": [
+    "J5:turn_the_wheel"
+   ],
+   "Text": "Lift 9-West went up to level 14 by itself in the night, and came back, and has been telling everybody."
+  },
+  {
+   "If": [
+    "J5:missed"
+   ],
+   "Text": "Lift 9-West says SORRY when you walk past. It cannot see you. It says it to be on the safe side."
+  },
+  {
+   "If": [
+    "J4:scrub_the_kettle"
+   ],
+   "Text": "Mr Duff's soup has been graded again. It is now a 5, pending somebody believing it."
+  },
+  {
+   "If": [
+    "J4:season_it"
+   ],
+   "Text": "There is a queue for the soup. There has never been a queue for the soup."
+  },
+  {
+   "If": [
+    "J4:a_true_word"
+   ],
+   "Text": "The word over the soup hatch this week is WARMING. Somebody has underlined it."
+  },
+  {
+   "If": [
+    "J4:missed"
+   ],
+   "Text": "The Damp has views about the soup. They have been forwarded to you."
+  },
+  {
+   "If": [
+    "S3:side03_done_reused"
+   ],
+   "Text": "On level 19 nobody says approved any more. They say reused. They have had a badge made."
+  },
+  {
+   "If": [
+    "S3:side03_done_carved"
+   ],
+   "Text": "Somebody passes you in the lift hall with a stamped form. The R on it is very cheerful. It has already been as far as level 12."
+  },
+  {
+   "If": [
+    "S3:side03_done_recovered"
+   ],
+   "Text": "Your overalls come back from the laundry with APPROVED on the collar. Mr Reed has been practising."
+  },
+  {
+   "If": [
+    "J3:five_for_six"
+   ],
+   "Text": "You unfold the poster under the bunk lamp. The umbrella is not quite at the angle you remember. You fold it up again."
+  },
+  {
+   "If": [
+    "J3:paste_it_up"
+   ],
+   "Text": "People have begun to stop in front of the sixth poster on level 11. They do not say why. One of them had brought a coat."
+  },
+  {
+   "If": [
+    "J3:letter_the_back"
+   ],
+   "Text": "Morale has taken up your lettering. There is a second one on level 9: SMILE, YOU HAVE ARRIVED."
+  },
+  {
+   "If": [
+    "J3:missed"
+   ],
+   "Text": "The inspector's report on the poster round has come down. It is very fair. That is the worst thing about it."
+  },
+  {
+   "If": [
+    "S2:side02_done_round"
+   ],
+   "Text": "You hear the city song in the pipes, and half a beat later you hear it again. SUNNY asks whether anybody is awake. It sounds hopeful."
+  },
+  {
+   "If": [
+    "S2:side02_done_retuned"
+   ],
+   "Text": "Somewhere above the bunks forty voices land on a chime. It is four in the morning. It is perfect."
+  },
+  {
+   "If": [
+    "S2:side02_done_muted"
+   ],
+   "Text": "Speaker 22-B has passed its routine check. The report says that it seemed rested."
+  },
+  {
+   "If": [
+    "J2:hold_a_place"
+   ],
+   "Text": "Mrs Pym is keeping a place for you in the level 15 queue. It is number four hundred and six, and it is warm."
+  },
+  {
+   "If": [
+    "J2:turn_the_line"
+   ],
+   "Text": "The fern on level 15 has been promoted."
+  },
+  {
+   "If": [
+    "J2:be_a_notice"
+   ],
+   "Text": "You have been asked for by name, to be a notice on level 17."
+  },
+  {
+   "If": [
+    "J2:missed"
+   ],
+   "Text": "The hatch on level 15 says BACK IN FIVE MINUTES. It has said so since you left."
+  },
+  {
+   "If": [
+    "S1:side01_done_tag"
+   ],
+   "Text": "There is a card from level 24. It is signed D. Finch, very tidily, and under that somebody has drawn a spoon."
+  },
+  {
+   "If": [
+    "S1:side01_done_plumb"
+   ],
+   "Text": "Mr Plumb's maintenance pass opens a cupboard on level 24. In it are a chair, a lamp, and a very good view of a wall."
+  },
+  {
+   "If": [
+    "S1:side01_done_receiving"
+   ],
+   "Text": "Ms Finch has sent you a receipt for the receipt."
+  },
+  {
+   "If": [
+    "J1:one_leak"
+   ],
+   "Text": "Mr Crake sends word that it is still quiet on level 37, and that he has begun to whistle."
+  },
+  {
+   "If": [
+    "J1:count_together"
+   ],
+   "Text": "Mr Crake has put out a second chair at the tally desk. Nobody has asked him what it is for."
+  },
+  {
+   "If": [
+    "J1:two_times"
+   ],
+   "Text": "Maintenance has begun to put the time on everything. Your bunk is now correct as of ten past six."
+  },
+  {
+   "If": [
+    "J1:missed"
+   ],
+   "Text": "Maintenance has sent back your tally with eleven corrections, and a bucket."
+  }
+ ]
+}

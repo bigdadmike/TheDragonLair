@@ -1,0 +1,457 @@
+{
+ "_about": "0.9.6. What a street job on the board is, once it has begun: where, what each of you does there, and how it ended. In the order of Lines.Jobs.street of each city. Stand-ins by Duet, for Shakespeare. {missed}: the first who missed. Skills: what it says beside the die.",
+ "elysium_drift": [
+  {
+   "Place": "A shoebox tied with cable. The Outer Districts are changing shift, and every street is full of people going the other way. It ticks when you stand still, so you do not stand still.",
+   "Skills": {
+    "Stealth": "carry it through the crowd as if it were lunch",
+    "Investigation": "find the street with no scanner on it",
+    "Persuasion": "tell the gate man what is in the box, and have it be true enough",
+    "Athletics": "take the footbridge at a run when the light goes against you",
+    "Tech": "wrap it, so that the ticking stops at the lid",
+    "Insight": "pick the one guard who does not want to know"
+   },
+   "Full": "It changes hands under a bus shelter with a minute left on the horn. The man who takes it does not count the ticks either. He walks off quickly, and then more quickly.",
+   "Half": "It gets there. {missed} had to put it down once, on a step, and a woman with her shopping looked at the box, and at {missed}, and moved her shopping.",
+   "Fewer": "The horn goes with the box still on your side of the bridge. The ticking stops. Nothing happens at all, and that is worse, and nobody is on the other side to give it to."
+  },
+  {
+   "Place": "The door is at the bottom of eleven steps behind the Forgotten Plaza. Somebody welded it with great care, from this side, and then hung a calendar over it. The calendar is nine years old.",
+   "Skills": {
+    "Stealth": "work with a coat over the light",
+    "Investigation": "read the weld, and where it was done in a hurry",
+    "Persuasion": "keep the woman upstairs talking about her calendar",
+    "Athletics": "put a shoulder to it when the seam goes",
+    "Tech": "cut along the seam and not across it",
+    "Insight": "say aloud that something is standing on the other side, and be believed"
+   },
+   "Full": "The seam goes with a sigh. Behind the door there is a room with a chair in it, facing the door. You leave it open, as you were asked, and take the stairs two at a time, as you were not.",
+   "Half": "It opens. It also rings: {missed} caught the calendar's nail on the way down, and a shutter goes up across the plaza, and stays up.",
+   "Fewer": "Half the seam is cut when something on the other side knocks, once, politely. You put the calendar back. It hangs a little crooked now."
+  },
+  {
+   "Place": "A picture, taken from above, of a man turning his head. Behind him is a wall with half a word on it. That is all they have. That is what you have.",
+   "Skills": {
+    "Stealth": "sit three tables away for an hour and not be anybody",
+    "Investigation": "find the wall that has the other half of the word",
+    "Persuasion": "buy a round, and be told about a cousin",
+    "Athletics": "go up the outside stair to where the picture was taken from",
+    "Tech": "run the ear, not the face: people change their faces",
+    "Insight": "see which of them stops talking when you put the picture down"
+   },
+   "Full": "He mends radios, two streets from the wall. You buy a fuse from him, so as to be somebody who bought a fuse. You write down a number and a street. You do not write down that he was kind about the fuse.",
+   "Half": "You have the street and the number. {missed} asked once too often, and by evening somebody has told him that somebody was asking.",
+   "Fewer": "The wall is there. The word is a brand of soap. The man has been gone since the morning somebody else came round with the same picture."
+  },
+  {
+   "Place": "Blacklight Yards, second tide. Four thousand crates under one roof, and the one you want is on the hook. The ship will not wait for it. That is the whole of the job.",
+   "Skills": {
+    "Stealth": "change two labels with a loader standing in between",
+    "Investigation": "find the crate by what it weighs and not by what it says",
+    "Persuasion": "be the tally clerk's relief, an hour early",
+    "Athletics": "walk the top of the stack while the crane is looking the other way",
+    "Tech": "give the crane a fault that takes forty minutes to find",
+    "Insight": "tell which foreman counts, and which one only signs"
+   },
+   "Full": "The hook comes down with the wrong crate on it, and everybody signs. Yours sits behind the tarpaulins, where it will be found on Thursday by somebody who is very surprised.",
+   "Half": "The ship goes without it. The tally clerk has {missed} in the book, in very small writing: \"tall, or standing on something.\"",
+   "Fewer": "The crane is mended in ten minutes by a woman of sixty with a hairpin. The crate goes aboard. Somebody has drawn a small arrow in chalk on your sleeve."
+  },
+  {
+   "Place": "The Forgotten Plaza at closing. She has a green coat, a loaf under her arm, and no idea. Do not lose her. Do not be somebody she remembers.",
+   "Skills": {
+    "Stealth": "be a different back in the crowd at every corner",
+    "Investigation": "know her second turning before she takes it",
+    "Persuasion": "ask the tram man where the green coat gets off",
+    "Athletics": "go over the roofs where the street bends away from you",
+    "Tech": "borrow a street camera for as long as a yawn",
+    "Insight": "see that she has slowed down, and why"
+   },
+   "Full": "Three flights up, a blue door, a light, and after a while somebody singing badly. You write down the door. You do not write down the singing. It was not asked for.",
+   "Half": "You have the door. On the last stair she stopped, looked straight at where {missed} was not quite standing, and said good night to it.",
+   "Fewer": "She goes into a baker's with one door and does not come out of it. The baker says that he has no other door. He says it twice, and offers you a bun."
+  },
+  {
+   "Place": "A lamp stall under the grates, Underveil, the third from the stair. The man sells wicks and mends shades and has done nothing that you were told about. By tomorrow it is to be shut.",
+   "Skills": {
+    "Stealth": "be gone before he looks up from the lamp",
+    "Investigation": "find whose name is really on the pitch",
+    "Persuasion": "tell him that he would like a week with his sister",
+    "Athletics": "lift the whole awning off its poles before the market wakes",
+    "Tech": "see to it that every lamp on that row stays dark today",
+    "Insight": "find out what he would rather be doing"
+   },
+   "Full": "He shuts it himself. There is a card in the window, nicely lettered: BACK WHEN MY BACK IS. He leaves the wicks for the stall next door. Nobody is hurt, and somebody else gets the pitch.",
+   "Half": "It is shut. The stalls on both sides know who by, and {missed} is charged double for tea, and will be, for ever.",
+   "Fewer": "By noon the whole row has moved its lamps to his side of the stair. It is the brightest stall in the Underveil. They wave."
+  },
+  {
+   "Place": "Fifty-one steps, no lamp, and nine front doors. Somebody has oiled the hinges already. All you have to do is see that nothing happens here until it is light.",
+   "Skills": {
+    "Stealth": "sit on the thirtieth step and be a sack",
+    "Investigation": "find which of the nine doors is not lived behind",
+    "Persuasion": "tell the first ones up that it is the drains tonight",
+    "Athletics": "hold the street door shut, politely, with your back",
+    "Tech": "put the stair to sleep: bells, buzzers and lift",
+    "Insight": "know which footsteps are going home and which are only going up"
+   },
+   "Full": "Nothing happens. At four a door opens on the third floor, and a man looks down at you for some time, and then puts out a saucer of milk. In the morning it is empty. It was not you.",
+   "Half": "Nothing happens, twice. {missed} says that the second nothing went past on the outside of the banister, and nobody wants to talk about it.",
+   "Fewer": "It is quiet until ten past three. Then all nine doors open at once, and in every one of them there is somebody asking you to keep it down."
+  },
+  {
+   "Place": "A bank's clock, on a bank, over a bank. Every train under it leaves when it says. It is tended by a woman called Odile, who has never been a minute late for anything and will be up there at noon.",
+   "Skills": {
+    "Stealth": "be behind the face while it is being admired",
+    "Investigation": "find out who sets their watch by it, and when",
+    "Persuasion": "ask Odile what she has always wanted to be asked",
+    "Athletics": "go up the inside of the tower, against the weights",
+    "Tech": "talk eleven minutes out of it, one at a time",
+    "Insight": "see that she knows, and what she would like for lunch"
+   },
+   "Full": "Eleven minutes. A train goes, and a man in a good coat arrives in time to wave at it. Odile looks at her watch, and at the clock, and winds her watch.",
+   "Half": "It is done. It is also striking, and will not stop striking, and somebody saw {missed} come down the tower with both hands over both ears.",
+   "Fewer": "It puts itself right while you are still on the ladder. It does that, Odile says, from below. She has brought you a sandwich."
+  },
+  {
+   "Place": "Six chairs, one of them taken. The box is plain, and there is nobody's name on it. The one mourner has a hat on their knee, and keeps looking at the door.",
+   "Skills": {
+    "Stealth": "sit at the back, as if you had always been going to",
+    "Investigation": "learn a name to be sorry about before anybody asks",
+    "Persuasion": "say two sentences about somebody you never met",
+    "Athletics": "carry a corner of it, evenly, down forty wet steps",
+    "Tech": "have the organ play the one that it does not know",
+    "Insight": "see what the mourner is waiting for, and it is not you"
+   },
+   "Full": "You fill the chairs. You sing. On the way out the mourner shakes hands along the row, and says that nobody would have been more astonished than the one in the box. Two men across the road, who were counting, go away.",
+   "Half": "It is well attended. {missed} cried, and was asked how they had known each other, and is now, as far as anybody down there is concerned, a cousin.",
+   "Fewer": "The two men come in out of the rain and take the last chairs. They know all the words. When the box is lifted it is very light, and everybody in the room hears it."
+  },
+  {
+   "Place": "It weighs as much as a small car and it hums. On the wall behind it there is a clean patch in the shape of a machine. On the wall across the road there is a clean patch in the shape of a machine.",
+   "Skills": {
+    "Stealth": "move it a yard whenever nobody is looking",
+    "Investigation": "read who has been filling it, and who has been emptying it",
+    "Persuasion": "get the noodle man to want it moved",
+    "Athletics": "move it",
+    "Tech": "keep it lit and humming, so that nobody hears it stop",
+    "Insight": "notice what the street does when it is over there"
+   },
+   "Full": "It is across by five. At half past, a woman comes out in slippers, puts in a coin on the old side of the road, where there is nothing, and gets a can. She does not seem surprised.",
+   "Half": "It is across. It fell the last foot, and {missed} has been paid out forty-one cans of something called Plum, and had to put them somewhere.",
+   "Fewer": "In the middle of the road it stops humming and says, quite loudly, that it is out of change. Every window in the street goes up."
+  },
+  {
+   "Place": "A stone table, a tin cup, and a man in two coats. He plays anybody. There is a line. They come away smiling, and a little lighter, and tell him things while they lose.",
+   "Skills": {
+    "Stealth": "stand where the board can be seen in the window behind him",
+    "Investigation": "write down every game that he has won since Tuesday",
+    "Persuasion": "make him laugh on the eleventh move",
+    "Athletics": "turn the table round without spilling a pawn",
+    "Tech": "have forty old masters in your ear, and choose one",
+    "Insight": "see which piece he would be sorry to lose"
+   },
+   "Full": "He looks at the board for a long time. Then he lays his king down, gently, on its side, and says, 'Oh, thank God,' and puts on a third coat, and goes home.",
+   "Half": "He loses. He asks for another, to be sure, and beats {missed} in nine moves, and learns where all of you slept last night.",
+   "Fewer": "He wins in twenty. He is very nice about it. You find that you have told him who sent you, and what they paid, and that you miss your mother."
+  }
+ ],
+ "new_jerusalem": [
+  {
+   "Place": "A parcel in white paper, on a tray, on a cushion, between two men in gloves. It leaves the Terrace at four. It is expected in the Wards at five. You are to see that it is neither early nor late, but absent.",
+   "Skills": {
+    "Stealth": "be the third pair of gloves for as long as a staircase",
+    "Investigation": "learn which of the four seals nobody checks",
+    "Persuasion": "admire the cushion, at length, in the doorway",
+    "Athletics": "go round by the wall and be at the lower gate first",
+    "Tech": "let the lift stop between two floors, with apologies",
+    "Insight": "see which of the gloves would like to put it down"
+   },
+   "Full": "At five there is a tray, a cushion, and a silence. Both men remember handing it to the other. An inquiry is opened, and will find that inquiries are a wonderful thing.",
+   "Half": "It is mislaid. So is its paper, and {missed} is asked, very courteously, whether that is a ribbon in {missed}'s pocket.",
+   "Fewer": "It arrives at five. It is thanked for. The footman holds the door for you, and has your hat, which you had not taken off in this house."
+  },
+  {
+   "Place": "The door is cedar, twice the height of a person, and is mentioned in two guidebooks. The minute begins when you are on the inside of it.",
+   "Skills": {
+    "Stealth": "be a shadow of something that belongs there",
+    "Investigation": "find the hour when both keys are at prayer",
+    "Persuasion": "ask the doorman for the history of the hinge",
+    "Athletics": "go in by the light above it, which is not in the guidebooks",
+    "Tech": "have the lock remember that it was already open",
+    "Insight": "know when the doorman has said everything he is allowed to"
+   },
+   "Full": "One minute. It is a very good door. On the inside, at the height of a kneeling man, somebody has scratched eleven lines and crossed out ten. You count them, as you were asked to admire, and leave.",
+   "Half": "You have your minute, and {missed} has a minute and a half, and the last half of it with somebody standing politely behind.",
+   "Fewer": "The door is being oiled. It will be oiled all night, by four men, who wish you good evening, one after another, by name."
+  },
+  {
+   "Place": "His lamp is the only one on that floor. He writes small. He has been told by two people this month that he might be happier, and he has thanked them, and stayed.",
+   "Skills": {
+    "Stealth": "leave the letter on his desk while he sharpens a pen",
+    "Investigation": "read what he has been copying, and for whom",
+    "Persuasion": "describe the other office: it has a window",
+    "Athletics": "carry his boxes down before he has quite said yes",
+    "Tech": "have the lift, the lamp and the heating all agree that it is time",
+    "Insight": "see what keeps him there, which is not the work"
+   },
+   "Full": "He takes the plant, the pen and the cushion. At the door he turns his lamp down himself. The new office has a window. It looks at the old one.",
+   "Half": "He goes. He also asks {missed}, mildly, how to spell the name of whoever sent you, and he has already written it down.",
+   "Fewer": "\"I was happy here on Tuesday,\" he says, \"and I should like to see whether it happens again.\" You are shown out by the lamp."
+  },
+  {
+   "Place": "The evening bell. He gives his stick to the porter, who gives him a different stick. Then he goes out by the garden, like a man going nowhere, at a very good speed.",
+   "Skills": {
+    "Stealth": "be the end of every street that he has just left",
+    "Investigation": "learn what the second stick is for",
+    "Persuasion": "ask the porter about sticks",
+    "Athletics": "take the river stairs, which are quicker and wet",
+    "Tech": "listen to which door the gate wrote down",
+    "Insight": "tell when he is lost and when he is only being followed"
+   },
+   "Full": "He goes to a kitchen in the Circuit, puts on an apron, and washes dishes until midnight, very happily. You write down the address. You find that you do not write down the rest.",
+   "Half": "You have the address. As he hung up the apron he said, to nobody, that {missed} might have come in out of the rain.",
+   "Fewer": "He walks four times round the same fountain, sits down, and reads a book until the bell goes again. It is a long book. It is a good likeness of him, too, when you get close. It is a coat on a statue."
+  },
+  {
+   "Place": "The inspector is thorough and has brought sandwiches. The Yards are eleven sheds. What must not be found is in the ninth, and is warm.",
+   "Skills": {
+    "Stealth": "move it from shed nine to shed two while he is in shed five",
+    "Investigation": "give him papers that lead to more papers",
+    "Persuasion": "get him on to the subject of his sandwiches",
+    "Athletics": "shift a wall of drums before the lamp comes round",
+    "Tech": "have every scale in the Yards want calibrating first",
+    "Insight": "know the moment when he begins to wonder"
+   },
+   "Full": "Eleven sheds, eleven hours, eleven signatures. He finds a loose tile, and is so pleased with it that he takes it home.",
+   "Half": "He finds nothing. He writes that he found nothing, and that {missed} was very helpful, and he underlines helpful.",
+   "Fewer": "In the ninth shed he puts his hand flat on the wall, like a doctor. \"It is warm,\" he says. He sits down there to eat, and does not hurry."
+  },
+  {
+   "Place": "The reading room closes its shutters at dusk to rest the books. The one you want has never been lent. The gap where it stands has a card in it which says: THERE IS NO GAP HERE.",
+   "Skills": {
+    "Stealth": "take it down between two of the keeper's breaths",
+    "Investigation": "find it by what stands on both sides and does not mention it",
+    "Persuasion": "ask for the book beside it, warmly, by name",
+    "Athletics": "go up the ladder that is only there for the look of it",
+    "Tech": "let the catalogue go on being sure",
+    "Insight": "tell whether the keeper is asleep or is listening"
+   },
+   "Full": "It is thin, and heavier than that. You do not open it. On the way down the steps it is, very slightly, the one carrying you. It is returned, and nobody signs for it, since it was never lent.",
+   "Half": "You have it. The keeper has turned over the card in the gap. On the back it says: {missed}.",
+   "Fewer": "You bring down the wrong one. It is an excellent book. The right one has been moved a little further along, where you can see it, by somebody who wished you to."
+  },
+  {
+   "Place": "Two hundred places, and two hundred and one chairs. The guest too many is enjoying himself very much. He has been to a great many of these. Nobody has ever invited him.",
+   "Skills": {
+    "Stealth": "take his chair away while he is standing up for the toast",
+    "Investigation": "find which of the cards is in his own handwriting",
+    "Persuasion": "ask him what he really thinks of the soup",
+    "Athletics": "carry him out as if he were the harp",
+    "Tech": "have the doors announce somebody else's carriage",
+    "Insight": "see that it is not the food he comes for"
+   },
+   "Full": "He comes away on your arm, talking. On the steps he thanks you for a lovely evening. By the fish there are two hundred, and a gap in the conversation where he was.",
+   "Half": "He has gone before the fish. So has a spoon, and they find it, with a good deal of tact, on {missed}.",
+   "Fewer": "'One too many?' says the Chamberlain, and counts, and looks at you. He is perfectly right. He had you down as the harp."
+  },
+  {
+   "Place": "Four times the height of a person, in rose granite, and looking out at the desert with an expression of mild welcome. Whoever carved it was very sure which way people would be coming from.",
+   "Skills": {
+    "Stealth": "work while the lamps are at the other end of the Ridge",
+    "Investigation": "find the paper that says which way it was meant to look",
+    "Persuasion": "tell the watchman what an honour it is to be asked",
+    "Athletics": "put your backs to the plinth, and think of something else",
+    "Tech": "ask the ground for a very small, very local, very slow earthquake",
+    "Insight": "notice what it has been looking at"
+   },
+   "Full": "By dawn it is looking at the city. It has the same expression. All that day people cross the street in front of it, a little faster than they need to.",
+   "Half": "It is round. It is not all the way round. It is looking at one particular window, and {missed} has been asked by the owner of the window what was meant.",
+   "Fewer": "It will not turn. When the lamps come back it is looking at you, and nobody has touched the head."
+  },
+  {
+   "Place": "The same bench, two cushions, one flask. They are both retired from work that they do not discuss. They discuss the running. They have not agreed about it since the first day.",
+   "Skills": {
+    "Stealth": "walk between them, at the right moment, with a ladder",
+    "Investigation": "find which of them has something else to be doing on a Friday",
+    "Persuasion": "tell one of them that the other sends apologies",
+    "Athletics": "run a lap of the glass, badly, where only one of them can see",
+    "Tech": "send one tram the long way about",
+    "Insight": "see which of them would forgive it"
+   },
+   "Full": "Each of them sits on a bench for an hour, on the two sides of the Circuit, with a cushion. Each of them goes home worried. The flask is left on the wrong side, and somebody takes it across.",
+   "Half": "They do not meet. They wave, however, across a mile of glass, and then both of them point, together, at {missed}.",
+   "Fewer": "They meet at the tram stop, both an hour early, because each had been told that the other might not come. They would like you to sit down. They have some questions."
+  },
+  {
+   "Place": "It is on a card, typed. 'The wells at the second station have gone sweet.' That is all. It is to be on every tongue under the arch by evening, and to have come from nobody.",
+   "Skills": {
+    "Stealth": "say it to somebody's back, and be gone",
+    "Investigation": "learn who is believed here, and by whom",
+    "Persuasion": "be made to promise not to repeat it",
+    "Athletics": "get to the second station and back, so as to have sand on you",
+    "Tech": "have the arrivals board be the first to deny it",
+    "Insight": "know whose face will carry it best"
+   },
+   "Full": "By dusk you are told it by three different people. One of them has a bottle of the water, and is selling it by the spoon. It is quite sweet.",
+   "Half": "It goes round. It comes back as: 'The wells have gone sweet, and {missed} is somebody's nephew.' Nobody can say where the second half came from.",
+   "Fewer": "Nasrin listens to it with her head on one side. 'That is typed,' she says. By evening everybody at the Gate is telling it to everybody, with your voice, and laughing."
+  },
+  {
+   "Place": "A blue lamp at the end of a street of good houses. The city has it down as a fault. Every evening at six somebody whom the city does not have down at all comes and mends it.",
+   "Skills": {
+    "Stealth": "be in the hedge at six o'clock",
+    "Investigation": "find what the street was called when the lamp was new",
+    "Persuasion": "ask at the end house, and stay for the whole answer",
+    "Athletics": "be on the wall before they are up the ladder",
+    "Tech": "find what the lamp is wired to, because it is not the street",
+    "Insight": "see whether they come for the lamp or for the street"
+   },
+   "Full": "It goes out at six, by itself. Somebody stands under it for a minute, and then folds the ladder. 'Then they are all home,' the somebody says, to no one, and gives you the matches.",
+   "Half": "It is out. It is on the roof across the way, burning very blue, and {missed} is holding the ladder and cannot remember being asked to.",
+   "Fewer": "It goes out, and so does the street, and the next one. When the lights come on again the lamp is lit, and in all the good houses people are standing at the window and counting."
+  }
+ ],
+ "havnholm": [
+  {
+   "Place": "Four in the morning, by the bell. The hull goes out without a lamp, and the water closes behind it like a door. You have a skiff, two oars and something hot in a flask.",
+   "Skills": {
+    "Stealth": "row in her wake, where she cannot hear you",
+    "Investigation": "read the weed on her side: it is not harbour weed",
+    "Persuasion": "get the boatwright to say who paid for quiet rowlocks",
+    "Athletics": "keep up, for three miles, with a hull that has eight oars",
+    "Tech": "follow the ringing in the stabilizer on her keel",
+    "Insight": "know that they have stopped because they want to see who else does"
+   },
+   "Full": "She goes out to the place where the old light was. They let down a line with a lamp on it, and wait, and pull it up. Then they row home. You say where. Nobody asks you what for.",
+   "Half": "You have the place. {missed} knocked an oar on the gunwale once, and somebody out there knocked back.",
+   "Fewer": "The fog comes down between one stroke and the next. When it lifts, you are alongside your own mooring, and the hull is home, with her lamps lit, and somebody is waving."
+  },
+  {
+   "Place": "What left the hold was a net-weight the size of a loaf, with a name on it. It has been gone since Tuesday. The owner is at a christening until the bell, and there will be cake.",
+   "Skills": {
+    "Stealth": "put it back while the hold is full of coats",
+    "Investigation": "find what it was used to hold down",
+    "Persuasion": "tell the man who has it that it was lent",
+    "Athletics": "bring it four boats along, under one arm, in a swell",
+    "Tech": "open a hold that locks from the inside",
+    "Insight": "see who does not take any cake"
+   },
+   "Full": "It goes back on its hook. The owner comes down for a coat, looks at it, and moves it a finger's width to the left. That is the last anybody says of it.",
+   "Half": "It is back before the bell. {missed} is wearing a coat that belongs to somebody else, and has to go to the christening.",
+   "Fewer": "The owner is standing in the hold with two plates. \"One of you may as well have this,\" the owner says, and does not mean the cake."
+  },
+  {
+   "Place": "One gangway, two boats, two brothers. On one side of it there is a line of paint. On the other side there is also a line of paint. They have been stepping over them since October.",
+   "Skills": {
+    "Stealth": "sand off both of the lines before breakfast",
+    "Investigation": "find what was said in October, and by whom",
+    "Persuasion": "have them both agree with you, one at a time, about the other",
+    "Athletics": "hold the gangway in a swell while two grown men think",
+    "Tech": "join the two stoves to one pipe, so that neither is warm alone",
+    "Insight": "hear which of them asks how the other is, by not asking"
+   },
+   "Full": "At noon one of them hands the other a kettle across the gangway. Nobody says anything. By the bell they are shouting at each other about the kettle, and all four hundred boats sleep better.",
+   "Half": "They are speaking. They are speaking about {missed}, mostly, and they agree.",
+   "Fewer": "They agree at last that it is none of your business. They say so together, in one voice, and go in by two doors."
+  },
+  {
+   "Place": "The ice road is eleven miles over and eleven back. The parcel is a jar of something for somebody's chest. The light goes at three. It has started to go.",
+   "Skills": {
+    "Stealth": "pass the thing on the ice that is listening to the ice",
+    "Investigation": "read the poles, and which of them have been moved",
+    "Persuasion": "get the sledge-man to turn round",
+    "Athletics": "run the last two miles",
+    "Tech": "keep the lamp alight, and the runner from freezing on",
+    "Insight": "hear when the dogs know something"
+   },
+   "Full": "You are back with the light still a line in the west. An old hand takes the jar in at a door, and another gives you the last one, empty, and says next week.",
+   "Half": "The jar is there and you are back, by lamp. {missed} has one boot that is a good deal wetter than the other, and does not say when that was.",
+   "Fewer": "At six miles the poles stop, and begin again a little to the left, in a line that nobody planted. You turn round. The jar goes tomorrow, with somebody who was born here."
+  },
+  {
+   "Place": "The stabilizer at the Works is as big as a bed. It should hum one note. It has been singing four, over and over, and the woman on the shift knows the tune, and has gone home.",
+   "Skills": {
+    "Stealth": "get to the core without setting it off on a second verse",
+    "Investigation": "find what else in the Works is humming along",
+    "Persuasion": "ask the woman on the shift where she learned it",
+    "Athletics": "hold the housing down with both arms while it shakes",
+    "Tech": "give it back the one note, and nothing around it",
+    "Insight": "hear that it stops for breath"
+   },
+   "Full": "It sings the four notes once more, quite slowly, like somebody putting on a coat. Then it hums. You are all very careful, the whole way home, about what you whistle.",
+   "Half": "It hums the one note. {missed} does not, and had better not, for a day or so.",
+   "Fewer": "It learns the note that you give it. Now it has five."
+  },
+  {
+   "Place": "The attic is under the wheelhouse of the Second Helga. It is two feet high, full of somebody's grandmother's things, and it goes up and down. The soundings are in a biscuit tin. There are forty biscuit tins.",
+   "Skills": {
+    "Stealth": "go over the bunk of a sleeping man, twice",
+    "Investigation": "tell a tide table from a knitting pattern",
+    "Persuasion": "be shown the grandmother's things, all of them, with tea",
+    "Athletics": "lie on your side in two feet of dark for an hour",
+    "Tech": "get old ink to come up under a lamp",
+    "Insight": "see which tin they look at when you say tins"
+   },
+   "Full": "It is the thirty-first tin. Eighty years of depths, in pencil, every Sunday. On the last page there is one that is less than the one before it, and then no more pages.",
+   "Half": "You have the tin. {missed} has promised to come back on Sunday to be shown the other nine, and will be held to it.",
+   "Fewer": "You bring back a tin of very good biscuits. The Watch say that they are very good. They look at the place where the soundings are not."
+  },
+  {
+   "Place": "He sits with both hands in a bucket, for company more than for use. They are green to the wrist. It does not hurt, he says. It is only that the fish come to look.",
+   "Skills": {
+    "Stealth": "get him home along the hulls with no face at any window",
+    "Investigation": "find how deep the line was when it stopped being a line",
+    "Persuasion": "talk him into telling it from the beginning",
+    "Athletics": "pull up what is still on the other end",
+    "Tech": "draw it off into a cell, a little at a time",
+    "Insight": "tell what he has left out, which is what it said"
+   },
+   "Full": "It goes into a jar, in the end, like wine. His hands are white and cold and his own. He looks at them for some time. Then he asks whether he might keep the jar in the window.",
+   "Half": "It is off his hands. There is some on {missed}'s sleeve. It will wear off, everybody says, and nobody says when.",
+   "Fewer": "It has gone up to the elbow by the bell, and he has stopped minding. He says that it is nice to be able to see to read."
+  },
+  {
+   "Place": "Night court sits on the ferry, because it is nobody's. There are three judges, a brazier, and a clerk who is very short of petitioners. The grievance has to be southern, and it has to last until two.",
+   "Skills": {
+    "Stealth": "slip notes to the witness for the other side, who is also yours",
+    "Investigation": "find a law of theirs that is about sand",
+    "Persuasion": "weep, a little, about a wall",
+    "Athletics": "carry the brazier round so that the right judge is warm",
+    "Tech": "have the bell strike when you need it to",
+    "Insight": "see which judge is awake"
+   },
+   "Full": "You lose, by two to one, with honor, at ten past two. The third judge wants it written down that the sand was very moving. Whatever had to happen elsewhere before two has happened.",
+   "Half": "It lasts. In the cross-examination {missed} is asked the name of the village, and then its neighbour, and then the neighbour's dog.",
+   "Fewer": "You win, in nine minutes. The court is delighted. There is nothing else on the list, and everybody goes home early, past whatever it was."
+  },
+  {
+   "Place": "It is in a bath. It is the length of an arm, and has rather more than two. It has turned down krill, bread, a candle and a very good herring. It looks at each thing first, and is sorry.",
+   "Skills": {
+    "Stealth": "sit by the bath in the dark until it forgets about you",
+    "Investigation": "go through what else was in that net",
+    "Persuasion": "ask the old net-hand what his mother used to put down for them",
+    "Athletics": "hold the bath level in a cross sea",
+    "Tech": "warm the water by one degree, and then one more",
+    "Insight": "tell hungry from homesick"
+   },
+   "Full": "It eats light. You find that out with a lamp, a spoon and a good deal of patience. It has a jar of it now, morning and evening, and has been given a name, which was perhaps a mistake.",
+   "Half": "It eats light. It also ate {missed}'s lamp, and is looking at the other lamps.",
+   "Fewer": "By morning the bath is empty, and the window is open from the outside. On the sill there is a herring, very neatly put back."
+  },
+  {
+   "Place": "The rope is as thick as a wrist, and has a red thread in it at one height and a black thread at another. Hold the red. On no account hold the black. Nobody has ever written down why.",
+   "Skills": {
+    "Stealth": "not let the rope know that the hand is new",
+    "Investigation": "find who was ringing on the night of the black thread",
+    "Persuasion": "keep the relief ringer's wife from coming up to look",
+    "Athletics": "ring it, every hour, for nine hours",
+    "Tech": "free the clapper of ice with one bell to go",
+    "Insight": "hear the bell answer from under the ice, and not answer it"
+   },
+   "Full": "Nine hours, nine bells, and every one of them where it should be. At the last, four hundred stoves are lit, one after another, by people who never once wondered.",
+   "Half": "Nine bells. The sixth was late, by a breath, while {missed} was looking for the red thread. Down on the hulls several people sat up in bed, and could not have told you why.",
+   "Fewer": "At the fourth bell the rope is held an inch too low. Nothing happens. Every dog in the harbor stands up, and faces north, and stays like that until it is light."
+  }
+ ]
+}

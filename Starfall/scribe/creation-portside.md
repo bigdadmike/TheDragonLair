@@ -13,7 +13,7 @@ Replies:
 - "I sell it to her at half and leave on the next hull."  
   Leads to: The Wake gets the crate back within the week, and a description of you with it. Gain: G-CASH 1,000. Cost: C-STANDING Red Wake.
 - "I put it back where it fell."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: It is gone within the hour. Nance Whitlock never mentions it, and gives you a fair price on the next thing you bring her, once. Cost: C-NOTHING.
 
 ### Scene 2: The Repo Crew
 
@@ -26,7 +26,7 @@ Replies:
 - "I do the job. Lock, tug, signature."  
   Leads to: The Trust keeps a short list of people who do the job. Gain: G-STANDING Greyline Trust.
 - "I fetch the shoes."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: They are under the bunk, small and red. He puts them on the child himself. The tug is on time. Cost: C-NOTHING.
 
 ### Scene 3: A Red Wake Offer
 
@@ -39,7 +39,7 @@ Replies:
 - "I tell him I will send word when a Trust hull sails. Theirs, and nobody else's."  
   Leads to: He laughs, and agrees. The Trust loses two repossessed ships in the low lanes and starts asking questions on the dock. Gain: G-STANDING Red Wake. Cost: C-STANDING Greyline Trust.
 - "I finish the drink and leave the purse."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: The purse is still on the table when you look back from the door. So is he. He lifts his glass to you. Cost: C-NOTHING.
 
 ### Scene 4: Under The Gantries
 
@@ -52,7 +52,7 @@ Replies:
 - "I fight it straight."  
   Leads to: You put Brom down in the sixth, and break your right hand doing it. It mends crooked. Gain: G-SKILL Melee. Cost: C-SCAR, DEX.
 - "I throw in the towel and keep my teeth."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: Brom helps you out of the chalk. "Sensible," he says. The small man in the good hat has already gone to talk to somebody else. Cost: C-NOTHING.
 
 ### Scene 5: A Debt Carried
 
@@ -65,7 +65,7 @@ Replies:
 - "I tell her where his hauler is bound."  
   Leads to: She pays a finder's fee, as she always does. He works out who was found. Gain: G-CASH 1,000. Cost: C-ENEMY R07.
 - "I say it is his page, not mine."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: She nods, and turns the book back. "It is," she says. "I only ask." The page is still open when you leave. Cost: C-NOTHING.
 
 ### Scene 6: The Child
 

@@ -23,7 +23,7 @@
      }
     },
     {
-     "Text": "Log it and jump out.",
+     "Text": "Log it and go Long.",
      "Goto": "end",
      "Do": {
       "say": [

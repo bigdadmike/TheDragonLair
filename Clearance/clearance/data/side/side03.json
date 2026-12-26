@@ -1,0 +1,188 @@
+{
+ "_about": "CLEARANCE Side Story 3 (GEM-603, Quill): The Borrowed Stamp. Start (s1) -> Turn (s2) -> Two Endings (s3_recovered / s3_carved). Pure 0.4.2 JSON shape, zero SECRETS-INTERNAL leaks.",
+ "Id": "S3",
+ "Type": "side_story",
+ "Title": "The Borrowed Stamp",
+ "Summary": "A Ring clerk's green APPROVED stamp has been swept into a Hygiene Unit laundry bin headed for the Damp chute.",
+ "Scenes": {
+  "s1": {
+   "Zone": "Ring",
+   "Title": "Hatch 19-C (Start)",
+   "Text": [
+    "Behind Hatch 19-C, junior clerk Mr Simon Reed is staring at a clean square of green ink on his blotter where his APPROVED stamp used to sit. Sixteen Volunteers are already waiting in line with forms that cannot move without it.",
+    "SUNNY: \"A small administrative pause on level 19, helpers. Please locate the missing stamp before the afternoon queue reaches the stairwell.\""
+   ],
+   "Choices": [
+    {
+     "Id": "trace_sweep",
+     "Text": "Check the fresh mop tracks leading away from the counter.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Investigation",
+        "Perception"
+       ],
+       "dc": 13
+      },
+      "go": "s2",
+      "flag_pass": "spotted_bin",
+      "flag_pass2": "S3-more"
+     },
+     "Pass": "Fresh lemon-scented wheel tracks lead straight to the Hygiene Unit linen lift: the afternoon tidy sweep scooped the stamp into Bin 4.",
+     "Fail": "The tracks smear near the lift doors, though a Hygiene Unit cart clatters past with a faint green smudge on its rim."
+    },
+    {
+     "Id": "calm_queue",
+     "Text": "Keep the queue smiling while you ask who last saw the Hygiene Unit cart.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Persuasion",
+        "Insight",
+        "Intimidation"
+       ],
+       "dc": 13
+      },
+      "go": "s2",
+      "flag_pass": "helpful_queue",
+      "flag_pass2": "S3-more"
+     },
+     "Pass": "A patient Volunteer at the front points straight down the corridor: Bin 4 just boarded the service lift for level 35.",
+     "Fail": "The queue mutters politely, yet someone near the back confirms Bin 4 just headed down toward the Damp laundry chute."
+    }
+   ]
+  },
+  "s2": {
+   "Zone": "Damp",
+   "Title": "The Laundry Chute on Level 35 (Turn)",
+   "Text": [
+    "On level 35, Bin 4 sits balanced at the lip of the Damp wash chute, three seconds from tipping its sheets into hot soapy water. Beside the chute sits an unattended repair bench with a spare rubber boot heel and a sharp pocket knife.",
+    "You can dive in to grab the real brass-handled stamp before the latch tips, or let the bin go and carve a tidy temporary APPROVED stamp back at the bench."
+   ],
+   "Choices": [
+    {
+     "Id": "dive_for_stamp",
+     "Text": "Catch the tipping bin and fish the real stamp out before the chute opens.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Athletics",
+        "Sleight of Hand",
+        "Acrobatics"
+       ],
+       "dc": 14
+      },
+      "go": "s3_recovered",
+      "flag": "side03_recovered"
+     },
+     "Pass": "You brace the bin with one knee, catch the brass handle mid-slide, and pull the green stamp free without losing a towel.",
+     "Fail": "You grab the stamp cleanly, though your sleeve catches a splash of soapy water that will take an hour to dry."
+    },
+    {
+     "Id": "carve_substitute",
+     "Text": "Let Bin 4 tip and carve a crisp temporary APPROVED stamp from the rubber heel.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Investigation",
+        "Sleight of Hand"
+       ],
+       "dc": 13
+      },
+      "go": "s3_carved",
+      "flag": "side03_carved"
+     },
+     "Pass": "Lettering reversed cleanly, border straight, ink pad fresh. Even Mr Reed has to hold it to the lamp to tell the difference.",
+     "Fail": "The letter R leans slightly to the left, which Mr Reed notes with quiet concern before stamping the queue anyway."
+    },
+    {
+     "Id": "what_else_is_in_it",
+     "Text": "Hold on to the bin, and see what else the tidy sweep has tidied away.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Investigation",
+        "Perception"
+       ],
+       "dc": 14
+      },
+      "go": "s3_reused",
+      "flag": "side03_reused"
+     },
+     "Pass": "There are two stamps among the sheets. The green one says APPROVED, and you have it. The red one says REFUSED, and you have it as well, and then you have only its lid.",
+     "Fail": "You get an arm round the green stamp. A red one goes past you into the suds, and you have just time to read it: REFUSED.",
+     "If": "S3-more",
+     "Wait": "Needs a success in the scene before"
+    }
+   ]
+  },
+  "s3_recovered": {
+   "Zone": "Ring",
+   "Title": "Ending A: Official Green Ink",
+   "Ending": true,
+   "Text": [
+    "Mr Reed clasps the real stamp to his chest and clears all sixteen Volunteers in seven minutes flat. The queue applauds politely before dispersing.",
+    "SUNNY: \"Prompt recovery, helpers. Two Smiles for keeping level 19 moving in proper green ink.\""
+   ],
+   "Reward": {
+    "smile": 2,
+    "flag": "side03_done_recovered"
+   },
+   "Choices": [
+    {
+     "Id": "done",
+     "Text": "Return to the main corridor.",
+     "Do": {
+      "end_side": true
+     }
+    }
+   ]
+  },
+  "s3_carved": {
+   "Zone": "Ring",
+   "Title": "Ending B: Close Enough for Tuesday",
+   "Ending": true,
+   "Text": [
+    "The queue clears on schedule with sixteen freshly stamped forms and zero complaints. Mr Reed locks your carved heel in his top drawer and promises to requisition a replacement on Monday.",
+    "SUNNY: \"Resourceful work, helpers. One Smile for clearing the queue, though Archiving did ask why the letter R looks so cheerful.\""
+   ],
+   "Reward": {
+    "smile": 1,
+    "frown_if_unstealthed": 1,
+    "flag": "side03_done_carved"
+   },
+   "Choices": [
+    {
+     "Id": "done",
+     "Text": "Return to the main corridor.",
+     "Do": {
+      "end_side": true
+     }
+    }
+   ]
+  },
+  "s3_reused": {
+   "Zone": "Ring",
+   "Title": "A Hot Wash",
+   "Text": [
+    "Mr Reed has his green stamp back. The red one comes up from the laundry an hour later, clean, dry, and short of one letter. It says REUSED. He tries it on a form. Nobody in the queue has ever been reused before, and they seem to like it.",
+    "SUNNY: \"Nobody has been refused on level 19 all afternoon, helpers. I was going to look into that, and then I noticed how nice it was. Two Smiles.\""
+   ],
+   "Ending": true,
+   "Reward": {
+    "smile": 2,
+    "flag": "side03_done_reused"
+   },
+   "Choices": [
+    {
+     "Id": "done",
+     "Text": "Return to the main corridor.",
+     "Do": {
+      "end_side": true
+     }
+    }
+   ]
+  }
+ },
+ "_third": "0.4.11 stand-ins (Duet) for Quill and Shakespeare: the third way out, which a good first check opens. Until now that check changed nothing."
+}

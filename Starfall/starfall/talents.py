@@ -270,7 +270,7 @@ def invoke_name_hull_passage(state, what='the picket'):
     pc = _pc(state)
     pc['NameHullCycle'] = cycle_index(state)
     state.setdefault('Out', []).append('Name on the Hull: "%s, passing through." %s clears the lane without a shot or a toll.' % (
-        state['Ship']['Name'], what.capitalize()))
+        state['Ship']['Name'], what[:1].upper() + what[1:]))
     return True
 
 
@@ -434,10 +434,9 @@ def train_options(state):
                  'ability:' + a) for a in pool]
     if kind == 'skill':
         cap = skill_cap(pc)
-        pool = [s for s in sorted(core.data()['Skills']) if pc['Skills'].get(s, -1) < cap]
-        if not pool:
-            pool = sorted(core.data()['Skills'])
-        return [(s, 'train:' + s) for s in pool] + back
+        all_ = [s for s in sorted(core.data()['Skills']) if s not in core.NO_USE_YET]
+        pool = [s for s in all_ if pc['Skills'].get(s, -1) < cap] or all_
+        return [('%s%s: %s' % (s, (' %d' % pc['Skills'][s]) if s in pc['Skills'] else ' (untrained)', core.skill_use(s)), 'train:' + s) for s in pool] + back
     if kind == 'talent':
         tier = int(pc['TalentPicks'][0])
         avail = available_talents(pc, tier)
@@ -581,7 +580,7 @@ def table_lines(state):
     from . import boarding
     owned_t = set(pc.get('Talents') or ())
     lines = [
-        'LEVELS 1 TO 20, MILESTONES AND TALENTS (as ruled in the Starfall book).',
+        'LEVELS 1 TO 20, MILESTONES AND TALENTS (as the book rules them).',
         'Every level grants +2 Personal HP (+3 if END modifier is +1 or more; Level 1 is 10 + END mod + 2 per career term),',
         '+1 skill rank (cap 6 at Levels 1-10, cap 8 at Levels 11-20), and the Milestone Reward below.',
         'You are Level %d (%d/%d XP to next), Personal HP %d.' % (

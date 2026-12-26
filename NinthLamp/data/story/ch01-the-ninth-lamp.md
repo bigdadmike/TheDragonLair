@@ -18,8 +18,8 @@ Replies:
   Leads to: Scene 2: What The Light Costs.
 - "Tell us everything you know first."  
   Leads to: Scene 2: What The Light Costs.
-- "We go now. Talk while we walk to the edge."  
-  Leads to: Scene 2, then straight to Scene 4. Oswin walks with you as far as the light goes.
+- "We go now. Give us the hand-lamp and tell us what matters on the walk."  
+  Leads to: Oswin walks beside you to the edge of the light and puts the shuttered hand-lamp into your hand. "Speak to a lamp to light it; it takes one small memory you choose. Out there in the dark, something else takes a tenth, and does not ask." Do: GIVE hand-lamp; JOURNAL-LINE "Oswin: the dark takes a tenth, and does not ask." Then Scene 4.
 
 ### Scene 2: What The Light Costs
 

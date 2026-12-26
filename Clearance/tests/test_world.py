@@ -95,6 +95,8 @@ class Plays(unittest.TestCase):
         w.team[0]['smiles'] = 6
         w.goto('end')
         w.act('order done')
+        if w.report:
+            w.act('answer nothing')
         opts = [c for _, c in w.options()]
         self.assertIn('review 5', opts)
         self.assertIn('review 7', opts)
@@ -105,7 +107,7 @@ class Plays(unittest.TestCase):
 
     def test_a_fight_can_cost_a_spare(self):
         used = 0
-        for seed in range(1, 60):
+        for seed in range(1, 120):
             w, out = play(seed, 'master', pick=lambda w, o, r: next((c for _, c in o if c.startswith('fight hit')), r.choice(o)[1]))
             used += sum(5 - v['spares'] for v in w.team)
         self.assertGreater(used, 0)
@@ -144,7 +146,7 @@ class Mission4(unittest.TestCase):                                  # CLR-04 mor
 
     def test_the_vote_can_refer_or_bring_the_stewards(self):
         seen = set()
-        for seed in range(1, 60):
+        for seed in range(1, 120):
             def pick(w, o, r):
                 c = [c for _, c in o]
                 for want in ('next', 'fight hit', 'pick go', 'pick granny', 'pick door', 'pick close', 'pick gentle', 'pick give', 'pick stair', 'pick join', 'pick form', 'pick help', 'pick home', 'pick move', 'pick penny', 'pick crane', 'pick chair', 'pick vote', 'pick spare', 'pick hold', 'pick leg', 'pick read', 'pick leave'):
@@ -161,7 +163,7 @@ class Mission4(unittest.TestCase):                                  # CLR-04 mor
 
     def test_wellness_chase_reaches_the_file_room_or_the_word(self):
         seen = set()
-        for seed in range(1, 60):
+        for seed in range(1, 120):
             def pick(w, o, r):
                 c = [c for _, c in o]
                 for want in ('next', 'fight hit', 'fight talk', 'pick go', 'pick granny', 'pick door', 'pick close', 'pick gentle', 'pick give', 'pick stair', 'pick join', 'pick form', 'pick help', 'pick home', 'pick move', 'pick penny', 'pick crane', 'pick chair', 'pick vote', 'pick spare', 'pick hold', 'pick leg', 'pick read', 'pick leave'):
@@ -173,7 +175,7 @@ class Mission4(unittest.TestCase):                                  # CLR-04 mor
             txt = '\n'.join(out)
             self.assertEqual((w.screen, w.mi), ('over', 5), (seed, out[-6:]))
             seen.add('word' if 'Sergeant Agnes Coyle (rank 3' in txt else 'file')
-            if 'leaving with no file note' in txt:
+            if 'leaving with nothing bad on file' in txt:
                 self.assertNotIn('Wellness catches up', txt.split('MISSION 6')[1].split('SUNNY: "Wellness tells me')[0].replace('Wellness catches up again', '') if 'no further concerns. It will not' not in txt else '')
         self.assertEqual(seen, {'word', 'file'})
 

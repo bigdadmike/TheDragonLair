@@ -64,8 +64,9 @@ NEW IN 0.3.0 (the owner's four):
   seat keeps its ready hero's threads, promise and memory, because chapter 1 is written to them.
 - **How you play:** Story gives your checks and attacks +2. Master gives the owed dead +1 to hit and the dark sends
   more often. [CHECK] Gandor.
-- **Your own dice:** for the story's checks, the game shows the roll it needs and you type your d20 (Enter alone and
-  the game rolls). Fights still roll for you.
+- **Your own dice:** the game rolls, or you roll a real d20 for the story's checks, or for those and for your four in a
+  fight. The game shows what the roll needs and you type or click what your d20 shows (G: the game rolls that one). F3, or a
+  click on the words beside the level, changes it at any time. The game always rolls for the dead, for damage and for initiative.
 CHECKED (Linux): 30 tests; setup played by keys start to finish (rename, Paladin, picture, colours), then chapter 1
 to the end with typed dice; screens looked at. NOT CHECKED: Windows; voices (none on the build machine); a dropped-in
 jpg from an image tool (png tested).
@@ -146,3 +147,7 @@ words track (Shakespeare's bible and Gandor's CANON) stays the source of every w
 - A scene player (Ashfall's scene engine, rebuilt without its Ashfall parts) and the tile map for walking.
 - The first fight on the grid, played by hand and by bots, with the journal costs on screen.
 - The pixel art set: tiles, the four heroes, Oswin, the owed dead, the great lamp.
+
+## Credit
+
+This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.

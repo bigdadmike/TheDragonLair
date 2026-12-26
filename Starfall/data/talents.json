@@ -241,7 +241,7 @@
    "Name": "Jury-Rig",
    "Tier": 1,
    "TabletopOnly": false,
-   "Summary": "Once per span, patch 1 hull point or clear a damaged drive at the service dock without repair fees or spare parts."
+   "Summary": "Once per span, patch 1 hull point or clear a damaged drive, at the service dock or stranded where there is none, without repair fees or spare parts."
   },
   {
    "Id": "clean-manifest",
@@ -290,7 +290,7 @@
    "Name": "Overpressure Drive",
    "Tier": 2,
    "TabletopOnly": false,
-   "Summary": "Once per span cooldown, push a 1-span drive across a 2-reach jump; pass Mechanic DC 14 afterward or take 2 hull damage."
+   "Summary": "Once per span cooldown, push a 1-span drive across a 2-reach span; pass Mechanic DC 14 afterward or take 2 hull damage."
   },
   {
    "Id": "target-the-turret",

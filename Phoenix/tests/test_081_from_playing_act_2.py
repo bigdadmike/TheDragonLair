@@ -32,6 +32,11 @@ def at_the_choice(where, first=0):
 
 
 class TheGreatFight(unittest.TestCase):
+    def setUp(self):                                                  # 0.10.0: what the three answers are worth, without anybody's Path
+        from phoenix import paths
+        paths.ON = False
+        self.addCleanup(setattr, paths, 'ON', True)
+
     def test_two_rounds_are_told_and_then_it_asks_once(self):
         for where in ('karnak', 'skyrail'):
             c, out = at_the_choice(where)
@@ -39,11 +44,13 @@ class TheGreatFight(unittest.TestCase):
             self.assertIn(BY['fight'][where]['it_stops'], out)
             self.assertEqual(c['great']['rnd'], 2)
             self.assertTrue(out[-1].startswith('You: ') and 'Still standing: ' in out[-1])
-            self.assertEqual([x.split()[-1] for x in cmds(c)], ['press', 'hold', 'cover'])
-            day = c['day']
+            alone = sum(1 for f in c['great']['foes'] if f['hp'] > 0) < 2       # 0.9.2: with one of them left there is nothing to hold off
+            self.assertEqual([x.split()[-1] for x in cmds(c)], ['press', 'cover'] if alone else ['press', 'hold', 'cover'])
+            day, way = c['day'], 'cover' if alone else 'hold'
             c = again(c)                                                    # it waits in a save
-            said = city.act(c, 'act2 stand hold')
-            self.assertEqual(said[0], BY['fight'][where]['hold']['said'])
+            who = min(c['crew'], key=lambda h: h['hp'] / float(h['hp_max']))['name']
+            said = city.act(c, 'act2 stand %s' % way)
+            self.assertEqual(said[0], BY['fight'][where][way]['said'].format(name=who))
             self.assertTrue([x for x in said if x.startswith('THE FIGHT: ')])
             self.assertFalse(c.get('great'))
             self.assertEqual(c['act2']['done'], 5 if where == 'karnak' else 6)

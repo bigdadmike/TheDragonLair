@@ -1,0 +1,285 @@
+{
+ "_about": "0.4.16 (Duet, stand-ins for Shakespeare). What your own class sees in a place, one line, when you come into it: eight people walk into the same room, and each of them looks at something else. Only words. Nothing here is a clue that a card needs.",
+ "Scenes": {
+  "1 s1": {
+   "Courier": "You weigh the form in your hand, out of habit. It is one sheet, and it is heavier than one sheet.",
+   "Technician": "There are four pipe ends in the wall where the machines were. Somebody capped them by hand, and signed each cap.",
+   "Morale Officer": "You try the room with a cheerful \"Well!\" It gives you back a quarter of it.",
+   "Hygienist": "The floor drain has been painted over. You have never seen anybody do that who was not in a hurry.",
+   "Archivist": "The table has a drawer. The drawer has a label. The label has been turned to face the wood.",
+   "Caterer": "Under the soap there is an older smell. Somebody once fried onions in here, and was happy.",
+   "Lift Attendant": "You can hear the shaft from here. It is humming in a key that is not in the manual.",
+   "Safety Steward": "Four chairs, one door, and it opens inwards. You move your own chair a little to the left."
+  },
+  "1 s2": {
+   "Courier": "Nineteen floors. You have done more with a parcel in each hand and a queue on one ankle.",
+   "Technician": "The control panel has forty buttons and forty-one screws for them.",
+   "Morale Officer": "Everyone in the lift is looking at the numbers. You could sell a smile here, but you would have to carry it up yourself.",
+   "Hygienist": "The corners are clean. Nobody cleans corners. Somebody here has a great deal of time, or a great deal of worry.",
+   "Archivist": "The inspection card by the door has been signed every month since before the lift was put in.",
+   "Caterer": "Someone has ridden in here with soup. You can tell which soup. You can tell that it was dropped, and how they felt.",
+   "Lift Attendant": "It knows you. It opens its doors half a breath early, which it does for nobody, and you pat the frame.",
+   "Safety Steward": "MAXIMUM EIGHT PERSONS. You count four of you, and then the way it is looking at you, and stand in the middle."
+  },
+  "1 s3": {
+   "Courier": "You know this kind of queue. It is not waiting for anything. It is where people are kept.",
+   "Technician": "The hatch is on a timer. It is a kitchen timer. It has a picture of a hen on it.",
+   "Morale Officer": "Morale is high at the front and high at the back. In the middle there is a stretch of eleven people that you would rather not count.",
+   "Hygienist": "There is a line on the floor where the queue has stood. It will never come out. You have half a mind to leave it, as a monument.",
+   "Archivist": "The numbers go up to four thousand and nine. The roll they are torn from says that it has five hundred.",
+   "Caterer": "They have a rota for the kettle. It is a better rota than the one that you were trained on.",
+   "Lift Attendant": "The people nearest to the lift are the ones who gave up on it. They have put a small shelf across the doors.",
+   "Safety Steward": "There is no rope. All of these people, and no rope. You feel for the end of yours, for comfort."
+  },
+  "1 s4": {
+   "Courier": "The corridor runs straight for sixty paces, and there is nowhere to put a parcel down that they will not have tidied it.",
+   "Technician": "Those are Mark Threes. The brushes come off if you ask the left side nicely.",
+   "Morale Officer": "They hum while they work. It is the happiest that you have seen anybody be about anything all day.",
+   "Hygienist": "You did your training on one of these. It was called Gladys. You hope very much that none of these is Gladys.",
+   "Archivist": "Each has a plate with the date of its last inspection. None of the plates has a date.",
+   "Caterer": "They have lifted a stain that was somebody's lunch. You take that a little personally.",
+   "Lift Attendant": "They came up by the goods lift. It must have hated it.",
+   "Safety Steward": "WET FLOOR, say the signs, all nine of them, in a row. It is the most beautiful thing that you have ever seen."
+  },
+  "1 s5": {
+   "Courier": "He holds out both hands for it. Nobody ever does that. You nearly forget to ask him to sign.",
+   "Technician": "The desk lamp is wired to a switch in some other room. He does not know that he cannot turn it off.",
+   "Morale Officer": "He has a smile for visitors. It is kept very clean, and it is a size too small.",
+   "Hygienist": "There is no dust in here. No dust at all, on any of it, and no cloth.",
+   "Archivist": "The letter that he keeps crossing out begins \"Dear Sir or Madam or\", and there it stops.",
+   "Caterer": "There is one biscuit on the plate, and it is there for show. It has been there for show for some time.",
+   "Lift Attendant": "Six stars, and he takes the stairs. You can tell by the shoes. Somebody has frightened him in a lift.",
+   "Safety Steward": "His window is painted on. He has put a small guard rail in front of it."
+  },
+  "2 s1": {
+   "Courier": "Level 33 is on nobody's round. You have been told to skip it, by four different people, in the same words.",
+   "Technician": "The clipboard has a battery in it. You decide not to mention that to the others until you are in the lift.",
+   "Morale Officer": "\"Count the Smiles.\" You have done this before. The trick is to count the people first, so that you know how sorry to be.",
+   "Hygienist": "Quiet floors are clean floors, or they are the other kind.",
+   "Archivist": "There was a census of level 33 last year. It was returned blank, with a pressed flower in it.",
+   "Caterer": "The canteen has sent nothing up to level 33 since the spring, and nobody there has complained. You find that very hard to believe.",
+   "Lift Attendant": "The lift will not say anything about 33. It only holds the button down a moment longer than it has to.",
+   "Safety Steward": "You ask what the risks are. \"None!\" says SUNNY. You write the word down, and put a line under it."
+  },
+  "2 s2": {
+   "Courier": "There are letters on the doormats here. Real ones, with handwriting, that never came through you.",
+   "Technician": "One camera is dark. The other five have been turned to look at a very nice wall.",
+   "Morale Officer": "Nobody is performing. It takes you a moment to know what is missing, and then it makes your eyes sting.",
+   "Hygienist": "There are crumbs. There are crumbs, on the floor, and nobody is afraid of them.",
+   "Archivist": "Someone has chalked the names of the people who live here on the wall, with a line under each for more.",
+   "Caterer": "That is real butter. You stand very still. You would know it anywhere, and you have never once had it.",
+   "Lift Attendant": "They have propped the lift doors open with a boot. You ought to mind that. It looks as if it is having a rest.",
+   "Safety Steward": "Eleven people are sitting in a fire lane. You open your mouth, and somebody hands you a cushion."
+  },
+  "2 s3": {
+   "Courier": "There is a parcel by the door, wrapped and tied and not addressed. \"It isn't for you, dear,\" says Granny Pruitt. \"Not yet.\"",
+   "Technician": "The kettle runs on a wire that goes into the wall and comes out on another floor. It is beautiful work.",
+   "Morale Officer": "You start on the speech about joining in. She lets you get to the end of it, and then she pats your hand.",
+   "Hygienist": "You could condemn this room in four ways without standing up. You ask whether she would like the high shelf done.",
+   "Archivist": "The plant has a label, in a round hand. It has a date on it, and the date is older than the ration list.",
+   "Caterer": "She puts the milk in first. You say nothing. There is a time and a place, and there is only one Granny Pruitt.",
+   "Lift Attendant": "Her chair is on casters, and there is a ring for a rope on it. She used to work a lift. Neither of you says so.",
+   "Safety Steward": "The kettle is forty centimetres from the wool. You move the wool. She moves it back."
+  },
+  "2 s4": {
+   "Courier": "Soft green, soft shoes, and they have been walking behind you since the corner. You had taken them for the echo.",
+   "Technician": "Each has a small box on the belt with one light on it. The light is the same green as theirs.",
+   "Morale Officer": "They are better at this than you are. They say sorry as if it were your turn next.",
+   "Hygienist": "Their gloves are clean. They were clean before they put them on, and they will be clean after.",
+   "Archivist": "One of them has the form for this filled in already. There is a box for how it went. It says \"Well.\"",
+   "Caterer": "They have brought you a hot drink each, with a lid. You would not serve that to anybody. You know what the lid is for.",
+   "Lift Attendant": "They held the lift for each other. You notice that kind of thing, even now.",
+   "Safety Steward": "They stand one to each side of the door, a good arm's length apart. Somebody trained them properly, and it was not for this."
+  },
+  "3 s1": {
+   "Courier": "Everything that you have ever failed to deliver is in here. You keep your eyes on the floor for a while.",
+   "Technician": "There is a shelf for small screws. Under it there is a shelf for whatever they fell out of.",
+   "Morale Officer": "\"Nobody ever comes,\" says Mr Wicks, beaming. You have the wrong form for that. There is no form for that.",
+   "Hygienist": "Dusty and tidy. It can be done. You have only read about it.",
+   "Archivist": "It is the best filing that you have ever seen. You would like to be left here, one day, on a shelf, with a label.",
+   "Caterer": "There is a whole row of lunch boxes. They have been washed. All of them have been washed, and dried, and closed.",
+   "Lift Attendant": "A brass handle from a Number Nine car, on a hook, by itself. You did not know that there were any left.",
+   "Safety Steward": "The shelves are bolted. The ladders have feet. You breathe out for what may be the first time this week."
+  },
+  "3 s2": {
+   "Courier": "She has a pigeonhole on the wall with your own route number on it. It is full. It is full of thank-you notes.",
+   "Technician": "The fourth machine has a wobble, and she has put a folded sock under one corner of it. It is the right sock.",
+   "Morale Officer": "She is really cheerful. You check it twice, from different sides, and then you simply enjoy it.",
+   "Hygienist": "The whites are white. You ask her what she uses, and she looks at you, and says, \"Patience.\"",
+   "Archivist": "She has a list of what comes back in people's pockets. She reads it to nobody, and she keeps it locked up.",
+   "Caterer": "She has your canteen's tea towels. She has all of them. So that is where they go.",
+   "Lift Attendant": "The laundry has a lift of its own, for sheets. It has never once had to sing.",
+   "Safety Steward": "Four exits, all clear, and each has its own bucket of sand. You could kiss her."
+  },
+  "3 s3": {
+   "Courier": "There is no number on the door. You have carried things to every number that there is, and you have never been asked for this.",
+   "Technician": "It has eleven years of the same sheet on its rollers. It is not guarding the door. It is nearly finished, and you are in the way.",
+   "Morale Officer": "You say good morning to it. It folds the good morning.",
+   "Hygienist": "The sheet is spotless. You feel a deep respect for the press, and you wish that it would let go of your sleeve.",
+   "Archivist": "The work order is still taped to its side. FOLD THIS, it says, and there is no other page.",
+   "Caterer": "It has a rhythm like a kitchen at seven in the morning. Get in on the beat, and nobody loses a finger.",
+   "Lift Attendant": "The corridor is as wide as a shaft, and as long as one. You do not like shafts that lie down.",
+   "Safety Steward": "Nobody ever fitted a guard to it. You were at the meeting where that was going to be discussed."
+  },
+  "3 s4": {
+   "Courier": "All of these were on their way to somebody.",
+   "Technician": "There is no lock on this side. There is no lock on this side, and the light was on before you opened the door.",
+   "Morale Officer": "Nobody is smiling, and nobody has told anybody to stop. You let it go on for as long as it likes.",
+   "Hygienist": "A puddle. It is a small, clean, new one. You take out your cloth, and then you put it away again.",
+   "Archivist": "The rack is numbered from one to forty-one. You count the umbrellas again.",
+   "Caterer": "It smells of nothing on any menu. It smells the way that you feel just before somebody sits down to eat.",
+   "Lift Attendant": "Air is moving in here, upwards, and there is no fan. Somewhere above you there is a lot of up.",
+   "Safety Steward": "You look for the sign that ought to be here. There is a pale square on the wall where it used to hang."
+  },
+  "4 s1": {
+   "Courier": "You brought it back, and it was here. In all your years on the rounds, that has never been the right way about.",
+   "Technician": "You look under the table for the wire. There is a wire. It is not connected to anything. It is there so that somebody would stop looking.",
+   "Morale Officer": "\"So do we all!\" says the card. You turn it over, in case it says who.",
+   "Hygienist": "Somebody has kept the smell up by hand. There is a small dish behind the pipe, and they have been changing it.",
+   "Archivist": "The form has been out of its sleeve, and put back by someone who squares the corners. You square the corners. It was not you.",
+   "Caterer": "There are four biscuits, one each. It is so exactly right that you count the four of you again.",
+   "Lift Attendant": "The hum in the shaft has gone up by a semitone since you were last here. You have gone up by a star. You try not to join the two.",
+   "Safety Steward": "They have put a rope across the corner where you left your chair. It is a good rope. You did not put it there."
+  },
+  "4 s2": {
+   "Courier": "Fourteen floors with a passenger's guest on each arm. You have had worse parcels, and some of those bit.",
+   "Technician": "\"Plus kindness\" is a dial. You have found the dial. It goes to four.",
+   "Morale Officer": "\"Guest\" is a kind word for it. You try it out on the others. It takes three tries to make it sound like a treat.",
+   "Hygienist": "The brass is polished as far up as a tall person can reach. Above that it is a different, sadder brass.",
+   "Archivist": "There is a table of who may ride with whom. It has footnotes, and one of the footnotes has been to level 41.",
+   "Caterer": "The Promenade has its own kitchen. You have smelled it, once, through a grating, and you were off your food for a week.",
+   "Lift Attendant": "It stops at 22 and settles, and gives a very small sigh. \"I know,\" you tell it. \"I know. It isn't you.\"",
+   "Safety Steward": "A guest must be held by the sleeve at all times. You wrote that. You were younger."
+  },
+  "4 s3": {
+   "Courier": "The carpet has a track in it where people have walked up to the rope. There is no track on the other side.",
+   "Technician": "The posts are not fixed down. In all this time, nobody has tried to see if they were.",
+   "Morale Officer": "She has never let it down in her life. You wonder who told her that this was the good part.",
+   "Hygienist": "The velvet is brushed one way only, the way that you do it when you have nobody to talk to.",
+   "Archivist": "There is a book on a stand, for guests. It has one name in it, and that is the name of whoever made the book.",
+   "Caterer": "There is a trolley behind the rope with a silver dome on it. You can tell from here that there is nothing under the dome.",
+   "Lift Attendant": "Behind the gold door there is a car standing idle. You can hear it. It has been told to wait, and it is lonely.",
+   "Safety Steward": "It is the finest rope that you have ever seen. You have to put your hands in your pockets."
+  },
+  "4 s4": {
+   "Courier": "Every pigeonhole holds one sheet. Not one of them has ever been sent.",
+   "Technician": "The clock is stopped. It is a good clock, and there is nothing the matter with it. Somebody stopped it.",
+   "Morale Officer": "You put on your best face, and she looks at it as you would look at a hat. You take it off again.",
+   "Hygienist": "She dusts it herself. You can see the edge of the cloth under the blotter, folded in three.",
+   "Archivist": "You have heard of this room. They tell you about it in the last week of training, late, with the door shut.",
+   "Caterer": "There is a cup by her hand, and it is cold. It has been cold since about page two.",
+   "Lift Attendant": "The panelling is out of an old car, a very old one. She has built her office inside of a lift.",
+   "Safety Steward": "There is nothing here to trip over, nothing to fall off and nothing that is hot. It is the most dangerous room that you have ever been in."
+  },
+  "5 s1": {
+   "Courier": "The last name on the list has a delivery number after it. You have seen that number. It is on a parcel at the back of your depot.",
+   "Technician": "The clock ticks, but the hands are painted. The tick is a separate device, in the skirting.",
+   "Morale Officer": "There is a bowl of sweets for people who are upset. You count how many are gone, and it makes your heart ache.",
+   "Hygienist": "The chairs have been cleaned around the people who were in them.",
+   "Archivist": "\"In fresh ink.\" It is still wet. They wrote your names in when they heard you on the stairs.",
+   "Caterer": "There is water in a jug with a slice of something in it. It is a slice of a picture of a lemon.",
+   "Lift Attendant": "No lift comes to this room. There are the doors for one, very handsome, and behind them there is a cupboard.",
+   "Safety Steward": "The comfortable chairs are too low to get out of quickly. That is not an accident. You know what an accident looks like."
+  },
+  "5 s2": {
+   "Courier": "There are twelve members, and there is one microphone. Whoever has it last has carried the motion.",
+   "Technician": "The gavel has a price tag on it. The whole room is built so that you can hear a biscuit break.",
+   "Morale Officer": "They are bored. You have never been so sure of an audience, nor so afraid of one.",
+   "Hygienist": "There is no gum under the horseshoe. You looked. It is a room where nobody has ever had to wait and see.",
+   "Archivist": "The minutes are kept in a green book, and the clerk writes them before anybody speaks.",
+   "Caterer": "The biscuits are on the chairman's side. That is where the votes are.",
+   "Lift Attendant": "The gallery has its own stair, and the dust on it has one set of footprints, going up.",
+   "Safety Steward": "Twelve tall chairs with narrow feet, on a polished floor. You keep one hand on the back of the nearest."
+  },
+  "5 s3": {
+   "Courier": "They come down the aisle in step. You have been chased by vending machines with more heart, and with less paper.",
+   "Technician": "The sashes are held on with a pin at the hip. Mind the pin.",
+   "Morale Officer": "\"With regret,\" they say, all three together. You wrote that leaflet.",
+   "Hygienist": "They wipe their feet at the edge of the carpet before they take hold of anybody. You cannot really dislike them.",
+   "Archivist": "Rule Nine, they say. You know Rule Nine. It is not Rule Nine that they are doing.",
+   "Caterer": "There is a plate of biscuits between you and them. It will not survive this. You feel for the biscuits.",
+   "Lift Attendant": "They close from three sides, as doors would if there were three.",
+   "Safety Steward": "You know all three of them. You did the ladder course together. \"Sorry,\" says the one in front, and means it."
+  },
+  "5 s4": {
+   "Courier": "Referred. It only means that somebody will be asked to carry it. You begin to have a feeling about who.",
+   "Technician": "The book is heavier at the old end. There is something flat between the last two pages, and it is not paper.",
+   "Morale Officer": "The members look younger, all twelve of them. They have done something. You make a note of what it does to a face.",
+   "Hygienist": "The clerk blots the page and burns the blotter. It is the cleanest thing that you have seen all day.",
+   "Archivist": "You read upside down as well as you read any other way. The last line has a level after it, and it is not one of the forty.",
+   "Caterer": "Someone has finally eaten a biscuit. The whole room heard it, and nobody minded.",
+   "Lift Attendant": "Somewhere above the ceiling something heavy has begun to come down, floor by floor, with great care.",
+   "Safety Steward": "No injuries. You write it down, and look at it. No injuries. You may have it framed."
+  },
+  "6 s1": {
+   "Courier": "\"No appointment needed.\" You have carried their post. Everything that goes to the Vats has an appointment.",
+   "Technician": "The speaker has a new hum under the old one. There are two of them talking, and only one is speaking.",
+   "Morale Officer": "\"Very sorry about last time.\" You have trained people to say that. You trained them never to say what time.",
+   "Hygienist": "The Vats send everything out clean. It is what they send it out as that worries you.",
+   "Archivist": "There is no record of a last time. There is a gap in the shelf, exactly as wide as a last time.",
+   "Caterer": "\"Printed fresh.\" You have never liked that word next to a person.",
+   "Lift Attendant": "The lift is waiting for you with its doors open, and you did not call it. It does not want to go down.",
+   "Safety Steward": "Free, this week only, no appointment. There is not one part of that which would pass an inspection."
+  },
+  "6 s2": {
+   "Courier": "You know every knock on this level. That one has been practised.",
+   "Technician": "The hinges were oiled this morning. You did not oil them.",
+   "Morale Officer": "They have the faces that you were taught to make. You had not seen them from the front before.",
+   "Hygienist": "Grey shoes, and not a mark on them, and they came by the Damp's own stairs. They have been carried.",
+   "Archivist": "The file has your names on the front. It is thick. You have not done enough for a file like that. Not yet.",
+   "Caterer": "One of them breathes in and says, \"Something smells lovely.\" You had been so careful with the lid.",
+   "Lift Attendant": "They came down on foot. They did not want it heard, and the shaft told you all the same.",
+   "Safety Steward": "Four of them, one door. They have left you a way out, and it is much too easy to see."
+  },
+  "6 c1": {
+   "Courier": "You have run up these with a piano stool. Third step from the top, keep to the left.",
+   "Technician": "That pipe is hot, that one is cold, and the one with the ribbon on it is yours, if you need it.",
+   "Morale Officer": "Nobody has ever smiled on these stairs. Your own footsteps sound honest here.",
+   "Hygienist": "You have been asking for somebody to see to this damp since the day that you were issued. Now you are glad.",
+   "Archivist": "The levels are painted on the wall, and under the paint they are painted differently.",
+   "Caterer": "The cooks come this way with the bins. There is a ledge for a tray, and behind the ledge there is room for one.",
+   "Lift Attendant": "The shaft is just behind this wall. It keeps pace with you, all the way up.",
+   "Safety Steward": "Wet, narrow, dark, and no handrail. You have dreamed about these stairs. You wake up shouting."
+  },
+  "6 c2": {
+   "Courier": "You have four uniforms' worth of queues in your legs. Stand like a person who has been here since Tuesday.",
+   "Technician": "The number machine will print anything, if you hold down both of its buttons.",
+   "Morale Officer": "Look bored, and a little hopeful. There is nobody in the Ring who can see you if you look like that.",
+   "Hygienist": "The market leaves peel. They leave it in one pile, for you. There are kind people everywhere.",
+   "Archivist": "There is a queue for the list of queues. You have always wanted to see it.",
+   "Caterer": "Third stall along, there is soup. It is good. It is terrible to have to walk past it.",
+   "Lift Attendant": "Everybody makes way for the lift. Nobody ever looks at who gets out.",
+   "Safety Steward": "It is a crowd, and you have a rope. For one moment you could be the most powerful person on this level."
+  },
+  "6 c3": {
+   "Courier": "There is a cloakroom, and there is a hatch at the back of it. You have delivered hats.",
+   "Technician": "The orchestra is one machine and nine people who move their arms.",
+   "Morale Officer": "The applause has a leader. It is the third seat in the fifth row. Go when that one goes.",
+   "Hygienist": "They have carpeted the aisle against coughs.",
+   "Archivist": "The programme lists a piece that comes after the last one. Nobody has ever stayed to hear it.",
+   "Caterer": "In the interval there are small things on sticks. You could get anybody out of anywhere behind a tray of small things on sticks.",
+   "Lift Attendant": "The curtain runs on a car's old counterweight. You know precisely how fast it comes down.",
+   "Safety Steward": "The exits are lit, the aisles are clear and the rows have numbers. If you have to be chased, let it be here."
+  },
+  "6 s3": {
+   "Courier": "There is one on everybody. You find your own round in here, every day of it, and what the weather was in your face.",
+   "Technician": "No locks. You go over it twice. They have never needed any.",
+   "Morale Officer": "The cushions are your department's. You ordered them. You thought that they were for a school.",
+   "Hygienist": "It has been dusted this morning, drawer by drawer, by somebody who hummed. You could find out who. You would rather not.",
+   "Archivist": "It is all here. It is in order. It is the most terrible thing that you have ever wanted to read.",
+   "Caterer": "There is a tin of toffees on top of the cabinet marked GOODBYE. You put the lid back on.",
+   "Lift Attendant": "There is a drawer for people who were last seen getting into a lift. You do not open it. You know how many there are. You were on that day.",
+   "Safety Steward": "There is an extinguisher by the door, and somebody has hidden it behind a plant. They did not want this put out in time."
+  },
+  "6 s4": {
+   "Courier": "You put the form inside your jacket, on the left. You have never lost one from there.",
+   "Technician": "The lights go up a little. It is so that nobody will trip, and so that everybody will see.",
+   "Morale Officer": "\"We only want to help,\" says Sergeant Coyle, and what is so very hard about it is that you can hear that it is true.",
+   "Hygienist": "They have brought the Damp in on their shoes, all over your floor. You had been almost calm until then.",
+   "Archivist": "The file is under Sergeant Coyle's arm, and there is a page sticking out of it. You could read that from here, if everybody would stand still.",
+   "Caterer": "You have fed two of them. You remember what they had. Neither of them will look at you.",
+   "Lift Attendant": "Behind you, a long way down, something has started up the shaft without being called.",
+   "Safety Steward": "The floor is wet, and there is no sign. There is no sign. Something in you comes quite loose."
+  }
+ }
+}

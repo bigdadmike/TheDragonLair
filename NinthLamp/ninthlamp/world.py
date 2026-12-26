@@ -306,6 +306,9 @@ class World(object):
         self.grow_now = bool(who)
         return ['Something to choose: %s.' % (who[0] if len(who) == 1 else ', '.join(who[:-1]) + ' and ' + who[-1])] if who else []
 
+    NIGHTS = ('Everyone sleeps, more or less.', 'You sleep. Somebody talks in the night, and nobody says who.', 'You sleep in your cloaks, and wake up stiff, and all four of you wake up.', 'You sleep, in turns, and the turns are kept.',
+              'You sleep like people who have walked all day.', 'Nobody dreams anything that they tell the others.', 'You sleep. The lamp is burning when the first of you wakes up.')        # 0.18.4: a night was the same sentence seven times
+
     asks_again = False                                       # the window asks for a human's second try; a bot that only picks replies is not stopped by it
 
     def growth_page(self, name=None):
@@ -2311,7 +2314,7 @@ class World(object):
                 again = [h['Name'] for h in self.party if h.get('Day')]
                 powers.new_day(self.party)                          # 0.16.0: Lay on Hands and Rage are kept by the day
                 awake = self.scene and (self.scene['Id'] == 'ch09:s11' or re.search(r'do not sleep|nobody sleeps much', ' '.join(self.scene_text())))      # 0.17.0: the page had just said that nobody did
-                out.append(('The night goes by, with your boots off.%s' if awake else 'Everyone sleeps, more or less.%s') % (' What %s spent today is back.' % ' and '.join(again) if again else ''))
+                out.append(('The night goes by, with your boots off.%s' if awake else self.NIGHTS[int(self.chapter[2:]) % len(self.NIGHTS) if self.chapter[:2] == 'ch' else 0] + '%s') % (' What %s spent today is back.' % ' and '.join(again) if again else ''))
                 out += self.journal.notice_at_camp()
                 out += self.ask_growth()
             elif name == 'SHORT-REST':                              # 0.18.0 (Gandor 04:40, Coldbrook's mound): half of what is missing

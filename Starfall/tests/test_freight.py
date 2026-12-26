@@ -217,7 +217,7 @@ class TheShipper(unittest.TestCase):
     def test_the_scene_counts_your_hold_and_takes_you_to_the_board(self):
         st = fresh()
         game.command(st, 'scene:shipper:g1')
-        self.assertIn('%s> The log has %d lots of hold free, Captain. The log has the board.' % (st['Ship']['Name'], trade.free_holds(st)), game.body(st))
+        self.assertIn('%s> The log has room in the hold for %d, Captain. The log has the board.' % (st['Ship']['Name'], trade.free_holds(st)), game.body(st))
         game.command(st, 'pick:0')
         self.assertEqual((st['Screen'], st['Sub']), ('port', 'freight'))
         self.assertTrue(any(c.startswith('freight:') for _, c in game.options(st)))

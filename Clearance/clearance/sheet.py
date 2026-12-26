@@ -27,6 +27,19 @@ def best_order(cls):
     return order
 
 
+# 0.4.14 (by hand; Duet's stand-ins): what each class has in its hand. The dice are the baton's and the clipboard's, as they were
+IN_HAND = {'Courier': 'a full satchel', 'Technician': 'a long spanner', 'Morale Officer': 'a framed certificate', 'Hygienist': 'a personal mop',
+           'Archivist': 'a heavy ledger', 'Caterer': 'the good ladle', 'Lift Attendant': 'a brass crank handle', 'Safety Steward': 'a folding wet floor sign'}
+WAS_IN_HAND = ('a regulation baton', 'a heavy clipboard')
+
+
+def in_hand(v):
+    """Somebody from an older save puts the baton down."""
+    if (v.get('weapon') or {}).get('name') in WAS_IN_HAND and v.get('class') in IN_HAND:
+        v['weapon']['name'] = IN_HAND[v['class']]
+    return v
+
+
 def make(name, cls_name, scores=None, skills=None, level=1):
     cls = klass(cls_name)
     if scores is None:
@@ -43,12 +56,17 @@ def make(name, cls_name, scores=None, skills=None, level=1):
         'skills': skills, 'saves': list(cls['Saves']), 'ac': ac, 'hp': hp, 'max_hp': hp,
         'temp_hp': 0, 'feat_used': [], 'free_spare': 0,
         'stars': 1, 'spares': rules.SPARES, 'frowns': 0, 'smiles': 1,
-        'weapon': {'name': 'a regulation baton' if martial else 'a heavy clipboard', 'dmg': [1, 8 if martial else 6]},
+        'weapon': {'name': IN_HAND.get(cls_name, WAS_IN_HAND[not martial]), 'dmg': [1, 8 if martial else 6]},
         'quirk': None, 'club': None, 'quirk_uses': 0, 'down': False, 'dead': False, 'gap': None, 'retired': False,
     }
 
 
-ALIAS = {'Systems': 'Arcana'}
+ALIAS = {'Systems': 'Arcana', 'Civics': 'Religion'}                # what Gladhaven calls them
+
+
+def shown(skill):
+    """A skill by the name Gladhaven has for it."""
+    return next((k for k, s in ALIAS.items() if s == skill), skill)
 
 
 def skill_bonus(v, skill):

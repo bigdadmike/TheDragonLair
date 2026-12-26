@@ -91,7 +91,8 @@ class Power(unittest.TestCase):
         go(st, 'set:power:drive')
         with Dice(5, 5):
             go(st, 'fire')
-        self.assertEqual(st['Fight']['Evade'], 2)
+        self.assertEqual(st['Fight']['EvadeWas'], 2, 'the round it was asked for')
+        self.assertEqual(st['Fight']['Evade'], 0, 'and not the next one')
 
     def test_back_to_the_guns(self):
         st, e = fight()
@@ -243,7 +244,7 @@ class ButtonsTellTheTruth(unittest.TestCase):
     def test_the_captains_move_says_the_numbers(self):
         st, e = fight(gunner=False)
         guns = next(t for t, c in shipfight.station_options(st, e) if c == 'set:seat:guns')
-        self.assertIn('her Gunnery -3, the fire control +1 now', guns)
+        self.assertIn('your Gunnery -3, the fire control +1 now', guns)
         self.assertIn('Defence 12 to 11', guns)
 
     def test_the_orders_say_they_stay(self):

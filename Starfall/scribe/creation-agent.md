@@ -13,7 +13,7 @@ Replies:
 - "I go looking for Greer instead."  
   Leads to: You find her in a locked room two barges over, and get her out. The service notes that you ignored a written instruction. Gain: G-CONTACT Greer, at Saltmere. Cost: C-RANK.
 - "I stay on the ferry to the end of the line."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: The end of the line is a mud flat and a tea stall. You drink the tea. On the tenth day after, somebody else sits in Greer's seat and does not look at you. Cost: C-NOTHING.
 
 ### Scene 2: The Burned Asset
 
@@ -26,7 +26,7 @@ Replies:
 - "I follow my orders and close the door."  
   Leads to: The service is satisfied. Gain: G-RANK.
 - "I give him the purser's name, and nothing else."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: He says it back to you twice, to be sure of it. Two weeks later a card comes from Causeway with nothing written on it, and three sets of fingerprints. Cost: C-NOTHING.
 
 ### Scene 3: The Sarai Archive
 
@@ -37,9 +37,9 @@ Replies:
 - "I open the grey folder."  
   Leads to: Two pages. A fleet's muster list, and an order to clear a world to make room for it. The lamp goes amber while you are reading. Gain: G-SECRET sorrow-was-a-muster. Cost: C-RECORD.
 - "I copy the two files on my list and go."  
-  Leads to: Gain: G-RANK.
+  Leads to: Four minutes. You put the grey folder back exactly as it lay. The service likes an agent who brings home what was asked for. Gain: G-RANK.
 - "I leave everything as it is and walk out on the white lamp."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: The lamp is still white when the street door closes behind you. You were never there, and for once that is true. Cost: C-NOTHING.
 
 ### Scene 4: The Lie That Held
 
@@ -52,7 +52,7 @@ Replies:
 - "I say he is right: I am a cousin by marriage. And I buy the table a bottle I cannot afford."  
   Leads to: The house of Corrigan and Vey likes a cousin who pays. Wace's wine bill follows you home. Gain: G-STANDING Corrigan and Vey. Cost: C-DEBT 2,000.
 - "I laugh, plead a ship to catch, and go."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: You are on the ferry before the cheese. The next morning Wace is found to have left no address, and no wine. Cost: C-NOTHING.
 
 ### Scene 5: The Lie That Did Not
 
@@ -78,4 +78,4 @@ Replies:
 - "I report that he is old and wanders. Then I go back with another bottle."  
   Leads to: Purser Lorne has not had a visitor come twice in years. Your service wonders why your report was so short. Gain: G-CONTACT Purser Lorne, at Anchorhold. Cost: C-RANK.
 - "I report that he talked about pay."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: It is filed under pay. Nobody reads that drawer. Cost: C-NOTHING.

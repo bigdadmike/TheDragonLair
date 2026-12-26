@@ -13,7 +13,7 @@ Replies:
 - "I cut her marker off, bolt mine back on, and wait beside it."  
   Leads to: It is settled with fists in a hab lock, and you win. Her partner is not there that day. He hears about it. Gain: G-SKILL Melee. Cost: C-ENEMY R05.
 - "I file a new claim two rocks over."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: It is a poorer seam and it is all yours. In the spring the two of them blow a seal, and you are the nearest sled with air. Cost: C-NOTHING.
 
 ### Scene 2: The Breach
 
@@ -39,7 +39,7 @@ Replies:
 - "I park my sled across the Combine's lock."  
   Leads to: Eleven other sleds park beside it. The tender goes home full. Gain: G-STANDING Free Hands. Cost: C-STANDING Dolan Ore Combine.
 - "I sit on my ore and wait."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: Eleven days. You live on noodles and other people's opinions. The Combine puts back half of the fifth, and everybody says it was a victory. Cost: C-NOTHING.
 
 ### Scene 4: The Foreman
 
@@ -52,7 +52,7 @@ Replies:
 - "I go and tell the man above what silence is worth."  
   Leads to: He pays. A year later a Combine court reads that tally book aloud, and your name is in the margin. Gain: G-CASH 3,000. Cost: C-RECORD.
 - "I tell him I break plate. I do not read books."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: "No," he says. "I suppose you do." The next month there is a new foreman, who has eight fingers and signs what he is given. Cost: C-NOTHING.
 
 ### Scene 5: The Stone That Sang
 
@@ -63,9 +63,9 @@ Replies:
 - "I take it to Pale and answer the questions."  
   Leads to: They keep the stone. One of them keeps writing to you. Gain: G-CONTACT Doctor Ibbet Sprague, at Pale.
 - "I keep it in my kit, wrapped in a sock."  
-  Leads to: Gain: G-KIT, the singing stone.
+  Leads to: It stays quiet in the sock. Some nights in the Long you take the glove off and hold it, and there is the note again, exactly where you left it. Gain: G-KIT, the singing stone.
 - "I put it back and close the seam."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: You pack the seam yourself and mark it as bad rock. For a week afterwards you catch yourself humming something with only one note in it. Cost: C-NOTHING.
 
 ### Scene 6: The Rescue
 

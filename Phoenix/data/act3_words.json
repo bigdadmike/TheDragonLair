@@ -1,0 +1,560 @@
+{
+ "_about": "Act 3's other words (0.9.0). Shakespeare, 2026-12-22: Finales, Clocks, Page, Title from his RIFT_act-3_words-against-acts-1-and-2_SHK_v2.json; Endings from his act-end cutscenes and eight readings, turned to 'you' where they were shot notes. Stand: Duet's stand-ins, his to replace.",
+ "ClocksFull": {
+  "The Gate Stirs": "The Watch has stopped ringing the hour. It rings by itself now, and it is a little early each time.",
+  "The Accord": "The accord is signed at night court, by candle, with the cameras asked to leave. Cleopatra signs standing. She does not look at what the pen is doing.",
+  "The Sentence": "The eleven boats have gone. An Alliance pilot took them back in the night, slowly, with the lamps lit, and stayed aboard until they were safe alongside in New Jerusalem. He has asked for his discharge."
+ },
+ "Endings": {
+  "RES": {
+   "Name": "The Standard: Told",
+   "Card": "The whole world knows there is a door. The whole world is coming.",
+   "Pictures": [
+    "e1_screens",
+    "e1_fleets"
+   ],
+   "Lines": [
+    [
+     "e1_screens",
+     "Every screen in three cities shows the door at once."
+    ],
+    [
+     "e1_screens",
+     "Tasha, hoarse: \"It is real. It is open. It belongs to nobody.\""
+    ],
+    [
+     "e1_fleets",
+     "Then the thrones' fleets, turning."
+    ]
+   ],
+   "KindLine": "Tasha, hoarse: \"It is real. It is open.\" She looks at you, and stops there."
+  },
+  "ZION": {
+   "Name": "The Standard: Sent",
+   "Card": "You carry a throne's seal through. Something stopped arguing so that you could.",
+   "Pictures": [
+    "e2_terrace"
+   ],
+   "Lines": [
+    [
+     "e2_terrace",
+     "You stand in white on the Terrace. Ramses raises one hand to the crowd."
+    ],
+    [
+     "e2_terrace",
+     "\"Bring me what is on the other side,\" he says, lower, to you. \"Bring it back whole.\""
+    ],
+    [
+     "e2_terrace",
+     "Aurion is silent."
+    ]
+   ],
+   "GivenLine": "\"You know what I asked for,\" he says, lower, to you. \"I have not changed my mind. I notice that I might have.\""
+  },
+  "ZION-B": {
+   "Name": "The Argument Aloud",
+   "Card": "A made mind chose, in public. Its maker is still deciding what that makes you.",
+   "Pictures": [
+    "e6_argument"
+   ],
+   "Lines": [
+    [
+     "e6_argument",
+     "Eleven seconds, on every screen in New Jerusalem: Aurion's voice, level, telling its Pharaoh no."
+    ],
+    [
+     "e6_argument",
+     "Then the Terrace, empty of crowd. Ramses alone at the rail, looking north."
+    ],
+    [
+     "e6_argument",
+     "You go through under no banner he gave you. A white envoy's coat is left folded on the stair."
+    ]
+   ]
+  },
+  "GUARD": {
+   "Name": "The Lock: Shut",
+   "Card": "Sealed behind you, on purpose, by people who counted you through.",
+   "Pictures": [
+    "e3_closing"
+   ],
+   "Lines": [
+    [
+     "e3_closing",
+     "The door, closing, from the far side."
+    ],
+    [
+     "e3_closing",
+     "Through the narrowing gap, Brannock's voice, counting."
+    ],
+    [
+     "e3_closing",
+     "The last number is cut off by the seal."
+    ]
+   ]
+  },
+  "GUARD-B": {
+   "Name": "The Post",
+   "Card": "She came with you. Nobody is watching the door.",
+   "Pictures": [
+    "e7_post"
+   ],
+   "Lines": [
+    [
+     "e7_post",
+     "Brannock's chair at the foot of the Spire, her coat over the back of it, her book open on the seat with the pen still in the fold."
+    ],
+    [
+     "e7_post",
+     "The door, wide, with nobody on it."
+    ],
+    [
+     "e7_post",
+     "Something moves the page."
+    ]
+   ]
+  },
+  "SYN": {
+   "Name": "The Lock: Held",
+   "Card": "A tenth of the only way out is yours. Try not to be sentimental about it.",
+   "Pictures": [
+    "e4_ledger"
+   ],
+   "Lines": [
+    [
+     "e4_ledger",
+     "A ledger page. A tenth of the door, in your names. Isabella's pen."
+    ]
+   ]
+  },
+  "SYN-B": {
+   "Name": "Paid in Full",
+   "Card": "Every bet on the door is void. So is every friend you bought.",
+   "Pictures": [
+    "e8_paid"
+   ],
+   "Lines": [
+    [
+     "e8_paid",
+     "The board Below-Water going blank, line by line. The Underveil's stalls, with their shutters half down."
+    ],
+    [
+     "e8_paid",
+     "Isabella Duarte in an empty clearing house, laughing, properly, with her shoes off."
+    ],
+    [
+     "e8_paid",
+     "You walk to the door owning nothing in it."
+    ]
+   ]
+  },
+  "FOUR": {
+   "Name": "The Four",
+   "Card": "Four packs. Red ground. Nobody knows where you are.",
+   "Pictures": [
+    "e5_four"
+   ],
+   "Lines": [
+    [
+     "e5_four",
+     "No crowd. No flags. Four packs on red ground."
+    ],
+    [
+     "e5_four",
+     "The door behind you, ajar, with nobody on it."
+    ]
+   ],
+   "AfterSeal": "Four packs. Red ground. Behind you, a light that did not follow."
+  }
+ },
+ "Last": [
+  "END OF PART ONE.",
+  "She let go."
+ ],
+ "Page": {
+  "headings": {
+   "left": "WHAT THIS CREW DID",
+   "right": "WHO REMEMBERS",
+   "bottom": "WHAT YOU CARRY THROUGH"
+  },
+  "rule": "Dexter's: five to seven lines, about eleven at most, in the order they were done; the oldest side stories go first when there are too many; the finale and the guard never go. Never 'you did not'. {names} are the four.",
+  "always_first": "{name1}, {name2}, {name3} and {name4} went down one stair and up another.",
+  "the_means": {
+   "GIVEN": "You asked a king for the key to his prison, and he put it in your hands.",
+   "PAID": "You bought what Zion keeps under the Terrace. You have the receipt, in three languages.",
+   "OWED": "You owe Ramses a favour. He has not said what.",
+   "STOLEN": "You took the pattern out from under the Terrace, and Zion's lights went red behind you."
+  },
+  "side_stories": {
+   "q41": {
+    "Seal it": "You closed the wall in the Outer Districts, and it stayed closed.",
+    "Keep it lit": "You left the lights on in the Outer Districts."
+   },
+   "q42": {
+    "Deliver it": "You delivered a quiet crate and did not ask it anything.",
+    "Open it for the Resistance": "You opened a crate that everybody had been careful not to hear."
+   },
+   "q43": {
+    "Paint": "There is a wall of names in the Plaza, in paint, because of you.",
+    "Stone": "There is a wall of names in the Plaza, in stone, because of you."
+   },
+   "q44": {
+    "Close it": "You closed the stair where she answered.",
+    "Let the Syndicate run it": "There is a queue on the stair where she answers.",
+    "Sit with him one evening and tell nobody": "You sat with an old man on a stair one evening. You told nobody. This page will not either."
+   },
+   "q45": {
+    "Pull him out the Resistance way": "You got a young diver out the hard way, by hand. His shoes were still by the door.",
+    "Let Zion's technicians do it": "You let Zion's technicians bring a young diver up. His shoes were still by the door."
+   },
+   "q46": {
+    "To the Riftguard": "The runner's book went to the people who stand at corners.",
+    "To the Syndicate": "The runner's book was sold a page at a time.",
+    "To Leocadia": "A girl who runs messages has the runner's book. She has started a new page."
+   },
+   "nj1": {
+    "Let it be corrected": "You watched a page of history be corrected.",
+    "Carry the original out, to the Resistance": "You carried a page out of the Archive between two sheets of blotting paper.",
+    "Misfile it": "Somewhere in the Old City Archive there is a true page in the wrong drawer."
+   },
+   "nj2": {
+    "Close it, with the Riftguard": "You shut ninety seconds, and Nasrin got her licence.",
+    "Keep it, for the Syndicate": "People at the Dust Gate still set their watches by a thing you left open."
+   },
+   "nj3": {
+    "Help her say it, live, at the final": "Dalia Osei said eleven words into a microphone, and you held the door.",
+    "Help her not say it": "Dalia Osei is Champion Emeritus. She smiled as she was taught."
+   },
+   "nj4": {
+    "The clinic": "Doors open for Yael.",
+    "The gardener's friend": "Doors open for Yael, and for a citizen who isn't there."
+   },
+   "nj5": {
+    "To the Riftguard, sealed and studied": "You gave a machine that asked questions to people who study them.",
+    "To the Syndicate's buyer": "You sold a machine that asked questions to a man who had none.",
+    "Walk it to the Terrace at night, and leave it where Aurion can find it": "You walked a War Scarab across a sleeping city, and introduced it to somebody."
+   },
+   "nj6": {
+    "Find the saboteur, and hand him over": "The diggers got their water back, and one of them paid for it.",
+    "Hide him, and back the stoppage": "Five hundred people put down their tools, and you knew why."
+   },
+   "HV1": {
+    "A": "You brought eleven boats in.",
+    "B": "You sent eleven boats back, gently."
+   },
+   "HV2": {
+    "A": "You had a word broken on an anvil, so that nobody could ever say it.",
+    "B": "You traded an old woman's word for bread. Everybody ate.",
+    "C": "There is something in a flowerpot in Havnholm. Only the lemons know."
+   },
+   "HV3": {
+    "A": "You gave the Watch back its first night.",
+    "B": "Six powers can read what looked up at the Watch. You sold them the page."
+   },
+   "HV4": {
+    "A": "You asked a frightened man to turn a light down, and he did.",
+    "B": "You left the light on, and something is still looking at it."
+   },
+   "HV5": {
+    "A": "You found out who scraped the wards. It was not a who.",
+    "B": "You hold a share in the end of the world, paid weekly."
+   },
+   "HV6": {
+    "A": "You put two old friends in a cold room and shut the door.",
+    "B": "You told a queen's court somebody else's story.",
+    "C": "You carried a letter. You never learned the answer."
+   },
+   "the_third_day": {
+    "treaty A": "Havnholm eats Zion's bread, because you said a fed city can argue later.",
+    "treaty B": "A queen tore up a treaty, because you said some bells are not for lending.",
+    "boats A": "You brought eleven boats in.",
+    "boats B": "Eleven boats went west with a pilot nobody had ordered to go."
+   }
+  },
+  "the_guard": {
+   "first try": "The last guard counted you, and knelt.",
+   "second try": "The last guard put you down once. You came back in the morning.",
+   "third or later": "The last guard put you down {n} times. You kept coming back, and it noticed."
+  },
+  "the_finale": {
+   "Told": "You had the truth read aloud in a field, and people crossed the grass.",
+   "Told, kind": "You let them have the version they could live with. Tasha knows. You know.",
+   "Sent": "You asked something to obey, and it did.",
+   "The Argument Aloud": "You said one word to Aurion, and every screen in New Jerusalem went quiet to hear it answer.",
+   "Shut": "You asked her to hold the door. She got as far as five.",
+   "The Post": "You asked her to come with you, and she did.",
+   "Held": "Your names are in the book, beside a tenth of the door.",
+   "Paid in Full": "You had the book burned. She laughed.",
+   "The Four": "Nobody sent you. You went.",
+   "The Four, after a Fewer in The Seal": "It would not step aside, and it would not hurt you. You walked past it."
+  },
+  "who_remembers": {
+   "rule": "Four at most, the last met first. One line each. Only people this crew really met.",
+   "Zen": "has her wall back, and will not say who aired the cots.",
+   "Tasha": "calls the list again, once a week. More of them stay on.",
+   "Tasha, kind": "has a page in her boot.",
+   "Brannock, Shut": "writes down the time every night. She is still counting.",
+   "Brannock, The Post": "is with you. She keeps looking over her shoulder, and then not.",
+   "Isabella Duarte, Held": "has framed nothing. She checks the entry most evenings.",
+   "Isabella Duarte, Paid in Full": "has taken her shoes off, and is hiring nobody.",
+   "Aurion, Sent": "says it will be fine tomorrow, with light winds.",
+   "Aurion, aloud": "has a question for you. It says it can wait. It says it is learning how.",
+   "Aurion, else": "is keeping something you said.",
+   "Ramses, GIVEN": "looks north in the mornings.",
+   "Ramses, OWED": "has thought of what to ask for. He is in no hurry.",
+   "Ramses, STOLEN": "has had the plain table under the Terrace left exactly as it was.",
+   "Nefertiti": "keeps four places.",
+   "Marcus": "has finished the page he was writing, and started another.",
+   "Cleopatra": "has asked the weather about you, twice.",
+   "Anya Volkov": "has drawn your stair on the hangar floor, and has not rubbed it out.",
+   "Gunnhild": "wrote your names in the log, at the hour you went through.",
+   "Embla, HV1 A": "is flying again.",
+   "Njal": "waters a pot that has nothing in it.",
+   "Leocadia": "tells people she knew you. She charges for it.",
+   "Nasrin": "will not take your money. She takes everybody else's.",
+   "Yael": "walked through a door first, and held it."
+  },
+  "what_you_carry": {
+   "line": "{gift}. {n} pages of the Journal. {scars}. {credits} credits, which are worth nothing here.",
+   "gifts": {
+    "Resistance": "A voice on the Resistance's set",
+    "Zion": "One true fact a day",
+    "Riftguard": "The count, one to six",
+    "Syndicate": "A line of credit",
+    "The Four": "Each other",
+    "SYN-B": "Nothing owed, and nothing owing"
+   },
+   "scars": {
+    "0": "No scars that show",
+    "1": "One scar",
+    "more": "{k} scars"
+   }
+  },
+  "saved_as_a_picture": "Kept in your saves folder. Send it to somebody who was there."
+ },
+ "Title": {
+  "title_page": "ENDINGS SEEN: {n} of 8",
+  "blank": "not yet",
+  "the_thing_in_the_pocket": {
+   "choose": "One of you can put one thing in a pocket. The next crew will not know where it came from.",
+   "somebody_knows_it": "{person} looks at it for a while. \"I knew somebody who had one of those,\" {person} says, and gives it back, and is kinder to you than there is any reason for."
+  },
+  "zen": "Zen looks at four strangers as if she had seen them before. \"I have something you have not tried,\" she says."
+ },
+ "Ice": {
+  "before": "Three sledges, low and fast, out of the white with no lamps lit. They have harpoons, which are for whales, and know it, and have brought them anyway.",
+  "Full": "You are off the road and flat on the ice before they see you, and they go by close enough to hear the runners sing.",
+  "Half": "One sledge turns back. The ice is thin there, and its driver is not paid enough.",
+  "won": "They leave the sledges. Out here, that is surrender: nobody walks home across the ice road who does not have to.",
+  "lost": "You wake on the deck of a Watch boat with a blanket over you and Gunnhild's hand on the tiller. \"We ring for everyone,\" she says. \"Even fools.\"",
+  "Fewer": "The first sledge turns before you have finished lying down. They have hunted things that are better at this than you are."
+ },
+ "Cut": {
+  "CS-A4": {
+   "Title": "THE NORTH STAIR",
+   "Pictures": [
+    "a4_foot",
+    "a4_stair",
+    "a4_land_block9",
+    "a4_land_dustgate",
+    "a4_land_gangway"
+   ],
+   "Shots": [
+    "1. The Iron Spire from its foot. The crew go in.",
+    "2. A stair. It goes up, and it keeps turning.",
+    "3. A landing: a stairwell in Block 9.",
+    "4. A landing: the Dust Gate at dusk.",
+    "5. A landing: a gangway over black water. Nobody remarks on it."
+   ]
+  }
+ },
+ "Stand": {
+  "Door": {
+   "rests": "Any morning that you are ready, there is a boat north. The last act is there, and then at home.",
+   "button": "Go north, to Havnholm. There is a queen there who has heard that you have the means.",
+   "ask_once": {
+    "text": "It is {n} days by sea. What you leave open here stays as it stands, and there is no boat back until the Queen's city has finished with you.",
+    "yes": "Take the boat north",
+    "no": "Not yet"
+   },
+   "leaving": [
+    "The boat that takes you is called the Second Helping, and smells of it. Nobody aboard asks what is in the bag. They stow it a long way from the compass, all the same.",
+    "On the first night the ice begins, in small plates that knock on the hull as if they were asking to come in."
+   ],
+   "first_sight": [
+    "You smell Havnholm before you see it: tar, bread, wet wool. Then the fog lifts a hand's breadth off the water, and under it there are keels. Four hundred of them, side by side.",
+    "A pilot comes out to you in a boat hardly bigger than she is, looks at how low you sit, and throws a line. \"Four,\" she says. \"I was told four. Mind the gap.\""
+   ],
+   "opening": "HAVNHOLM, the first morning, and most of it is dark. You have the means to open the Iron Spire. Nobody has told you yet what is on the other side of it, and there are people here who have been listening to it for years. Be heard by the Queen. Find the woman who knew the twelve who climbed before you. Go down and look at what the Watch looks at. Then go home. There is work on the Long Quay, on a slate, and a pilot called Aslaug Brannigan who wipes it at noon. Every power in the south keeps a boat tied up here, and hires from it, and says that it is only trade."
+  },
+  "Draught": {
+   "up": {
+    "1": "A hand comes down to help you over a gap. It holds on a moment longer than it needs to.",
+    "2": "You are asked for harbour dues at the first hull you cross. And at the second. They write it down very clearly.",
+    "3": "Lines are slow to be thrown today. Nobody is rude. You stand on one side of the water, and they stand on the other, coiling rope.",
+    "4": "There is no berth. There was one this morning. People are sorry about it, and the gangway is already in.",
+    "5": "Aslaug Brannigan is waiting at the end of the quay with her boat, and three days' food in a net. \"In you get,\" she says."
+   },
+   "down": {
+    "4": "The pilot's boat has gone out without you in it.",
+    "3": "Somebody has found you a berth. It is next to the fish. It is a berth.",
+    "2": "A line comes over at the first call, and lands in your hand.",
+    "1": "Nobody has asked you for dues all day.",
+    "0": "You ride high. A child waves at you from a wheelhouse, and is not told to stop."
+   },
+   "pilot": "The pilot rows you to the ice, which takes an hour, and does not speak until the end of it. \"Three days,\" she says. \"Then I come back, and we say good morning. It is a custom. It works.\" She leaves you the food, and a flag to stand beside.",
+   "back": "On the third evening there is a lamp on the water, and under it a very small boat. \"Good morning,\" says Aslaug Brannigan.",
+   "no_berth": "No hull will berth you. You sleep sitting up on the quay in turns, with your feet on somebody's crate. It is a rest, and it is not much of one.",
+   "at_4": "There is one line on the slate for you, and it says where to stand on the ice road.",
+   "aslaug_at_3": "\"They are slow with the lines,\" says Aslaug Brannigan. \"You could be quiet for a while. I say it as a heading.\""
+  },
+  "Clocks": {
+   "the-gate-stirs": {
+    "early": "The Watch's sounder has drawn the same line twice. It has never done that before.",
+    "half": "The hourly bell was answered last night. Everybody has agreed that it was an echo.",
+    "nearly": "There is no fish in the nets under the city. There is no fish anywhere near it.",
+    "back": "The sounder draws a dull line today. Gunnhild has framed it."
+   },
+   "the-accord": {
+    "early": "Zion's envoy has been given a warmer chair.",
+    "half": "There is a draft of a treaty in the galley, under a pan. It has gravy on it, and it has been read.",
+    "nearly": "A white banner has been unpacked on the envoy's boat, to air.",
+    "back": "The Queen has sent back a page of the treaty with one word struck out. It was the word 'grateful'."
+   },
+   "the-sentence": {
+    "early": "The eleven boats have been read the sentence. They thanked her for reading it clearly.",
+    "half": "The eleven boats have run out of lamp oil. You can still see them. People have begun not to look that way.",
+    "nearly": "An Alliance pilot has been told to be ready before light. He has asked for it in writing.",
+    "back": "Nobody reads the sentence today."
+   }
+  },
+  "Late": {
+   "soon": "Day {n} in Havnholm. {left}, every clock in the city moves faster, until you have done what you came for.",
+   "late": "Day {n} in Havnholm. Nobody has asked you to go. Somebody has started saving you a chair. Every clock moves a little further today.",
+   "some_full": "Day {n} in Havnholm. There is a chair with your name chalked on it. What has not happened yet comes a little closer today.",
+   "all_full": "Day {n} in Havnholm. Everything that was going to happen without you has happened."
+  },
+  "A3-1": {
+   "closed": "The Queen hears people the city trusts. She would hear you if the Alliance trusted you (+4; you are at {a:+d}), or if the old woman in the Founder's Garden spoke for you, or if you rode high in the water (Draught 1 or less; you are at {d}).",
+   "done": "Bow, and leave her to the weather."
+  },
+  "A3-3": {
+   "closed": "The Gate Watch lets nobody down whom the Riftguard mistrust. It would take the Riftguard at 0 or better (you are at {r:+d}), or the Alliance at +4 (you are at {a:+d})."
+  },
+  "A3-4": {
+   "Bands": {
+    "treaty": {
+     "all": "You say it so that the back of the court can hear it, and nobody coughs. You know now what each way will cost, and who will pay it.",
+     "all_but_one": "You say it well. {missed} called the envoy by the wrong title, and he was gracious about it, which is a bad sign.",
+     "half": "You say half of it. The envoy finishes your sentence for you, kindly, and it comes out as something else.",
+     "fewer": "The wind takes most of it. Cleopatra waits until you have finished, and asks you again, in fewer words."
+    },
+    "boats": {
+     "all": "You have been aboard. You have been to the picket. You know what each way will cost, and nobody on either side has raised a voice.",
+     "all_but_one": "You have been aboard, and you know what each way will cost. {missed} gave away a coat, and says it was too warm anyway.",
+     "half": "You have the count and not the feeling of it. The picket will do as it is told. It would like very much to be told something else.",
+     "fewer": "Nobody will say anything to you that they would not say through a loudhailer."
+    }
+   }
+  },
+  "Sail": {
+   "button": "Sail for home. Two days, and there is no boat back. What is unfinished in Havnholm stays unfinished.",
+   "boat_note": "The Alliance will not carry you while you sit this low. A Syndicate boat will, for {n} credits.",
+   "ready": "You have done what you came for. The boat goes when you say.",
+   "home": "You come in past the breakwater at dusk. Every window in the Upper Spires is lit, and every one of them is facing north."
+  },
+  "Ice": {
+   "fewer": "The first sledge turns before you have finished lying down. They have hunted things that are better at this than you are.",
+   "slip": "Lie flat on the ice",
+   "at_sea": "That night the floes close in front of the boat. You get down and walk beside her on the ice road, to make her lighter, while the crew break her out."
+  },
+  "Home": {
+   "waits": "The stair is there when you are ready for it. It has waited ten years.",
+   "zen": "Zen looks up, and counts you, and gets to four, and goes back to her glass. \"You are thinner,\" she says. \"Sit. I was not going to call. I was going to wait until you came in by yourselves.\"",
+   "places": {
+    "the-melted-circuit": {
+     "Day": "Burnt circuitry, bad coffee, and one wall. The other side's tables are stacked in the yard, in the rain, with their chairs on top.",
+     "Night": "Burnt circuitry, worse coffee, and everybody who still comes sits where they can see the door."
+    }
+   }
+  },
+  "A3-6": {
+   "offer": "Go to Zen, and say that you are ready for the stair. Somebody will come for you first (a fight). After it: one night's sleep, and then the climb.",
+   "lost": "You are carried in through Zen's back door by people who never say who they are. Whoever sent the others has made the point, and gone home to be sorry about it.",
+   "sent": {
+    "refused": "They are Zion's. The card says how grieved the Throne was to hear who stood beside the Queen when its treaty was torn across.",
+    "Zion": "They are Zion's. The card says that the Throne knows whose work you have been doing, and regrets this in advance.",
+    "Resistance": "You have done the Throne's work for a season. One of them shared a table with you before that, and has been given the place in front.",
+    "Riftguard": "They are the Riftguard's. Whatever the Syndicate opens with your help, these are the people who have to stand in front of it.",
+    "Syndicate": "They are the Syndicate's. Somebody had already paid for what was behind the doors that you helped the Wardens shut."
+   },
+   "signed": "The treaty is signed, and there are people in Zion who did not want it signed. These work for them.",
+   "breath": {
+    "Resistance": "One of them pulls the scarf down to breathe, and then leaves it down. You know the face. It gives you the time that it takes to put it up again.",
+    "Zion": "The Ley-Guard draw back three steps, together, and one of them picks the card up out of the wet and wipes it. You have until it is clean.",
+    "Riftguard": "\"Hold,\" says the sergeant, and they hold. She looks at you, and at them, and at the door behind you. She is giving somebody a chance to be sensible, and it may be herself.",
+    "Syndicate": "The three of them stop to work out what this has cost so far. Nobody is writing it down.",
+    "nobody": "The other three somebodies have come to the window to see how it is going. For a moment everybody out there is arguing again."
+   },
+   "bed": "Sleep."
+  },
+  "Page5": {
+   "Resistance": "You earned an hour with Anya Volkov, and did not lie to her.",
+   "Zion": "You put one question to Helga Strand, and carried the answer back past three people who were told to stop you.",
+   "Riftguard": "You rang a bell by hand for four hours, and something rang back.",
+   "Syndicate": "You bought a whole winter's bets on the end of the world, for somebody who meant to win."
+  },
+  "Bell": {
+   "lights": "Lights below. In a row. You do not know yet what they are. They come up slowly, the way a tide comes in, and then they stop, as if something had put a foot on each.",
+   "again": "The three old trawlers again, moored bow to bow, and the bell that all four of you have rung. Nobody shows you where to stand."
+  },
+  "Guard": {
+   "press": ["You do not stop to see what that did.", "It gives a step. You take the step.", "Again. There is less of it to go through."],
+   "hold": ["The landing is still yours.", "It leans. You lean back."],
+   "cover": ["It counts again, and gets to three again. {name} is behind you, getting their breath.", "You close up. {name} says they are all right, in the voice people use for that."]
+  },
+  "A3-7": {
+   "go": "Walk to the Iron Spire.",
+   "again": "Climb again.",
+   "evening": "It is evening, and there is one more thing to do before you sleep.",
+   "back": "You walk back across the city to the Circuit, and nobody says much.",
+   "hand": "Your hand is on the door. Opening it ends her watch. Whether that frees her or finishes her is not known. She asks you to do it anyway.",
+   "hand_off": "Take your hand away.",
+   "hand_on": "Open the door.",
+   "hand_back": "You take your hand away. She does not say anything. She has had ten years of not saying it."
+  },
+  "Draft": {
+   "all": "All {n} of you got through to her: a Full.",
+   "twice": "{m} of {n} of you got through to her, and a 20 counts for two: a Full.",
+   "climb": "{m} of {n} of you got through to her, and the climb was made: a Full.",
+   "short": "{m} of {n} of you got through to her. A climb that was made would have carried the rest: a Half.",
+   "not": "{m} of {n} of you got through to her, and {climb}.",
+   "made": "the climb was made",
+   "fell": "the climb was not"
+  },
+  "Closed": [
+   "The board Below-Water still says CLOSED. Ragnhild has not rubbed the odds out. She has moved them to a corner of it, small, for herself, and she goes on chalking them up beside the price of rope.",
+   "She pours you something hot. \"Isabella has the book. One bet in it I could not sell her, because I cannot find who placed it. I do not mind heavy. I mind that. There is a share in it for whoever tells me.\""
+  ],
+  "Pocket": {
+   "title": "ONE THING",
+   "nothing": "Nothing. Let them start clean.",
+   "found": "One of you finds something in a coat pocket: {thing}. None of you put it there.",
+   "show": "You have it out on the table without meaning to: {thing}.",
+   "things": {"hv5": "a betting slip, made out to the bearer", "hv3": "a pawn ticket with its number struck through", "hv2": "a cutting of something green, in damp paper", "nj6": "a water token, punched for a measure nobody has drawn", "nj5": "a steel tag, stamped with a seven", "nj3": "a course ribbon from somebody's four hundredth run", "nj2": "a cheap watch, set to the blink of something that is not here", "q46": "a loose page with a single road on it, in pencil", "q44": "a brass thimble, worn through at the tip", "q43": "a list in somebody's hand, with a name on the back of it", "q41": "a coil of copper in a rag, rewound by hand"}
+  },
+  "Foes": [
+   "the stair's last guard",
+   "the lesser one on its left",
+   "the lesser one on its right"
+  ],
+  "SYN-5 lost": "You wake on the ladder, without the ledgers. Ragnhild has put them back behind the counter. \"They were not for sale by then,\" she says. \"Try me again when you can stand.\"",
+  "left_behind": "what came next was in New Jerusalem, and you left it there.",
+  "left_in_the_north": "what came next was in Havnholm, and you left it there.",
+  "left_at_home": "You are one of theirs all the same, and the stair is still yours to climb.",
+  "Over": {
+   "city": "This crew went through the door."
+  },
+  "Pay": "Paid: {n} credits."
+ }
+}

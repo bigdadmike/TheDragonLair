@@ -9,6 +9,7 @@ the full treatment": Ashfall's banners, store and backpack, for Starfall).
   hold(): your cargo lots as a grid of tiles, each good with its own icon (and an empty tile for a free lot), plus
           fuel and hull. Hover a tile for the good's card (glossary).
 paint_rows() is pure (the tests read it); the rest draws on a Tk canvas."""
+import os
 import random
 import zlib
 
@@ -272,29 +273,31 @@ def hold(cv, x, y, ship, on_hover=None, paid=None, state=None):
     """The hold at (x, y), framed (owner 16:05 "not plain enough still, maybe a frame"): the tiles, each with a short
     name under its picture, and beside them THE MANIFEST - what is aboard in words, how many, and what you paid."""
     cells = lots(ship, state)
-    size, gap = 36, 3
+    many = len(cells)                                     # GEM-503: a big ship's hold keeps to the picture's height
+    cols, size, gap, zoom = (4, 36, 3, 3) if many <= 12 else ((6, 24, 2, 2) if many <= 24 else (8, 17, 2, 1 if many > 48 else 2) if many <= 40 else (12, 11, 2, 1))
     full = sum(1 for c in cells if c)
-    rows = (len(cells) + 3) // 4
-    mx = x + 4 * (size + gap) + 10
+    rows = (many + cols - 1) // cols
+    wide = 4 * 39
+    mx = x + wide + 10
     bottom = y + 22 + rows * (size + gap) + 32
-    cv.create_rectangle(x - 6, y - 4, x + 4 * (size + gap) + 176, bottom, outline='#3a4a7a', width=1)
+    cv.create_rectangle(x - 6, y - 4, x + wide + 176, bottom, outline='#3a4a7a', width=1)
     cv.create_text(x, y, anchor='nw', text='HOLD %d/%d' % (full, len(cells)),
                    fill='#f2c14e', font=('Consolas', 9, 'bold'))
     imgs = []
     for i, good in enumerate(cells):
-        cx, cy = x + (i % 4) * (size + gap), y + 18 + (i // 4) * (size + gap)
+        cx, cy = x + (i % cols) * (size + gap), y + 18 + (i // cols) * (size + gap)
         tag = 'lot%d' % i
         cv.create_rectangle(cx, cy, cx + size, cy + size, fill='#131a30', outline='#4a5a8c' if good else '#1d2747', tags=tag)
         if good:
-            im = cargo_icon(good, 3)
+            im = cargo_icon(good, zoom)
             imgs.append(im)
-            cv.create_image(cx + size // 2, cy + size // 2 - 5, image=im, tags=tag)
-            cv.create_text(cx + size // 2, cy + size - 6, text=SHORT.get(good, good[:4].upper()), fill='#d7deee', font=('Consolas', 7, 'bold'), tags=tag)
+            cv.create_image(cx + size // 2, cy + size // 2 - (5 if zoom == 3 else 0), image=im, tags=tag)
+            zoom == 3 and cv.create_text(cx + size // 2, cy + size - 6, text=SHORT.get(good, good[:4].upper()), fill='#d7deee', font=('Consolas', 7, 'bold'), tags=tag)
             if on_hover:
                 cv.tag_bind(tag, '<Enter>', lambda e, g=good: on_hover(good_name(g), e), add='+')
                 cv.tag_bind(tag, '<Leave>', lambda e: on_hover(None, e), add='+')
-        else:
-            cv.create_text(cx + size // 2, cy + size // 2, text='empty', fill='#2c385c', font=('Consolas', 7), tags=tag)
+        elif zoom == 3:
+            cv.create_text(cx + size // 2, cy + size // 2, text='empty', fill='#7f8bab', font=('Consolas', 7), tags=tag)
     cv.create_text(mx, y, anchor='nw', text=ship['Name'].upper()[:20], fill='#f2c14e', font=('Consolas', 9, 'bold'))
     counts = {}
     for c in cells:
@@ -322,7 +325,7 @@ def hold(cv, x, y, ship, on_hover=None, paid=None, state=None):
     cv.create_rectangle(x + 36, yb + 17, x + 36 + int(120 * frac), yb + 26, fill='#8fe08f' if frac > 0.25 else '#ff7a6b', outline='')
     cv.create_text(x + 160, yb + 14, anchor='nw', text='%d/%d' % (ship['Hp'], ship['MaxHp']), fill='#d7deee', font=('Consolas', 8))
     cv._hold_imgs = imgs
-    return 4 * (size + gap) + 176
+    return wide + 176
 
 
 def jump(cv, root, gen_holder, w, h, frames=16):
@@ -354,7 +357,7 @@ def jump(cv, root, gen_holder, w, h, frames=16):
 
 # ---------------------------------------------------------------- the title (SF-7; owner 00:48 "the full treatment":
 # Ashfall's title is animated, so Starfall's is too): three layers of stars drifting at their own speeds, a lane buoy
-# blinking, and now and then a packet crossing with her drive lit; STARFALL over it all.
+# blinking, and now and then a packet crossing with her drive lit; the name over it all.
 def title(cv, root, holder, w, h):
     r = random.Random(11)
     layers = [[(r.uniform(0, w), r.uniform(0, h)) for _ in range(n)] for n in (90, 50, 24)]
@@ -362,6 +365,7 @@ def title(cv, root, holder, w, h):
     holder._title_gen = gen = getattr(holder, '_title_gen', 0) + 1
     ship = ship_photo('#8aa4c0', 3)
     cv._title_ship = ship
+    mark = cv._title_mark = wordmark(w, root)
 
     def frame(k):
         try:
@@ -385,11 +389,22 @@ def title(cv, root, holder, w, h):
             cv.create_image(sx, h * 0.62, image=ship)
             for j in range(6):
                 cv.create_line(sx - 40 - j * 6, h * 0.62 - 3 + (j % 2) * 6, sx - 46 - j * 6, h * 0.62 - 3 + (j % 2) * 6, fill='#ffb040')
-        cv.create_text(w // 2 + 3, h * 0.34 + 3, text='S T A R F A L L', fill='#000000', font=('Consolas', 40, 'bold'))
-        cv.create_text(w // 2, h * 0.34, text='S T A R F A L L', fill='#f2c14e', font=('Consolas', 40, 'bold'))
-        cv.create_text(w // 2, h * 0.34 + 42, text='a trader\'s life at the edge of the Charter', fill='#9aa6c4', font=('Consolas', 12, 'italic'))
+        if mark:                                                  # 0.15.8: Dexter's wordmark (GEM-724); the words alone if it will not load
+            cv.create_image(w // 2, h // 2, image=mark)
+        else:
+            cv.create_text(w // 2, h * 0.34, text='THE MARIGOLD COMPACT', fill='#f2c14e', font=('Consolas', 34, 'bold'))
+            cv.create_text(w // 2, h * 0.34 + 44, text='A Space Trading Game', fill='#f5b233', font=('Consolas', 14, 'bold'))
         root.after(60, lambda: frame(k + 1))
     frame(0)
+
+
+def wordmark(w, root):
+    """The title as a picture, the wide one or the small one, or None."""
+    here = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')
+    try:
+        return tk.PhotoImage(master=root, file=os.path.join(here, 'wordmark-780.png' if w >= 840 else 'wordmark-560.png'))
+    except Exception:
+        return None
 
 
 _SHIPS = {}

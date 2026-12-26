@@ -1,0 +1,161 @@
+{
+ "_about": "CLEARANCE Repeatable Job 3 (GEM-603, Quill): Promenade Poster Round. Pure 0.4.2 JSON shape, Zone Promenade DC 14, repeatable between missions.",
+ "Id": "J3",
+ "Type": "repeatable_job",
+ "Repeatable": true,
+ "Title": "Promenade Poster Round",
+ "Zone": "Promenade",
+ "Summary": "Replace faded morale posters along level 11 with freshly pasted sheets, aligned to the millimetre.",
+ "Scenes": {
+  "s1": {
+   "Zone": "Promenade",
+   "Title": "Gallery Walk, Level 11",
+   "Text": [
+    "Six pastel morale posters along level 11 have begun to curl at the top corner. Morale has issued a fresh roll, a bucket of warm paste, and a brass spirit level.",
+    "SUNNY: \"Straight edges make straight thoughts, helpers. Mind the carpet along the Promenade.\""
+   ],
+   "Choices": [
+    {
+     "Id": "paste_level",
+     "Text": "Measure, paste, and smooth all six sheets with the brass spirit level.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Sleight of Hand",
+        "Investigation"
+       ],
+       "dc": 14
+      },
+      "go": "s2",
+      "flag_pass": "J3-well"
+     },
+     "Pass": "Five sheets sit dead level, with zero bubbles and not a drop of paste on the carpet. That leaves you time to unroll the sixth before anybody is looking.",
+     "Fail": "The fourth sheet slides half an inch while it dries, and SUNNY's painted crest now has an opinion.",
+     "Again": {
+      "Pass": "You paste to the posters, and not to the floor. When you step back, the whole Promenade looks very slightly wrong, and the posters look marvellous.",
+      "Fail": "You trust the spirit level. The spirit level trusted the wall."
+     }
+    },
+    {
+     "Id": "recruit_help",
+     "Text": "Politely invite a passing Promenade clerk to hold the spirit level while you paste.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Persuasion"
+       ],
+       "dc": 14
+      },
+      "go": "s2",
+      "flag_pass": "J3-well"
+     },
+     "Pass": "The clerk beams at being asked, and holds the level steady for five sheets. That leaves you time to unroll the sixth before anybody is looking.",
+     "Fail": "The clerk declines with a chilly smile, and notes that your paste bucket is standing in a walkway.",
+     "Again": {
+      "Pass": "It is the same clerk. This time the clerk has brought a spirit level from home, and a friend to hold the bucket.",
+      "Fail": "It is the same clerk, who remembers you, and has written down why."
+     }
+    }
+   ],
+   "Again": {
+    "Title": "Gallery Walk, Level 11, Again",
+    "Text": [
+     "The six posters are still up, and they are still straight. It is the wall that has begun to lean. Morale has issued the same roll, the same bucket, and a note that says BE GUIDED BY THE POSTERS.",
+     "SUNNY: \"The posters are quite level, helpers. Everything else may be brought into line with them at your convenience.\""
+    ]
+   }
+  },
+  "s2": {
+   "Zone": "Promenade",
+   "Title": "The Sixth Sheet, Level 11",
+   "Text": [
+    "Five sheets are up. The sixth is not one of Morale's. It must have been rolled up inside the others for a very long time. It shows an umbrella, open, very black, and under it in an old typeface the words MIND HOW YOU GO.",
+    "The speaker in the ceiling does not say anything about it. At the far end of the Walk, an inspector from Morale has started to come this way."
+   ],
+   "TextIf": {
+    "umbrella": "The umbrella on the sheet is very like the one under your arm."
+   },
+   "Choices": [
+    {
+     "Id": "paste_it_up",
+     "Text": "Paste it up as straight as the rest, and say nothing.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Sleight of Hand",
+        "Deception"
+       ],
+       "dc": 14
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "It sits dead level. The inspector looks at all six posters, says that the last one is very calming, and cannot think why.",
+     "Fail": "It goes up straight. But the inspector asks what it is for, and all of you answer, and no two of you say the same.",
+     "Again": {
+      "Pass": "It goes over the corner without a wrinkle. You press a little longer than you need to, in case it minds.",
+      "Fail": "It goes over the corner. An hour later, the corner comes through it.",
+      "Text": "Paste the new sheet over it, and smooth it down."
+     }
+    },
+    {
+     "Id": "letter_the_back",
+     "Text": "Hang it back to front, and letter something suitable on the blank side.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Performance",
+        "Forms"
+       ],
+       "dc": 14
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "You letter SMILE, YOU ARE NEARLY THERE, and the inspector initials it. When the lamps are on you can still see the umbrella through the paper, like a thought.",
+     "Fail": "You letter SMILE, YOU ARE NEARLY THEIR. The inspector initials it in red.",
+     "Again": {
+      "Pass": "You fill it in: one corner, black, from above. The inspector reads it twice, files it under DECORATION, and looks up at the ceiling all the way back.",
+      "Fail": "There is no form for it. There is a form to say so, and it is longer.",
+      "Text": "Report it on the proper form: one corner, black, origin unknown."
+     }
+    },
+    {
+     "Id": "five_for_six",
+     "Text": "Keep it, and make five posters fill six places.",
+     "If": "J3-well",
+     "Wait": "Needs a success in the scene before",
+     "Do": {
+      "check": {
+       "skills": [
+        "Stealth",
+        "Investigation"
+       ],
+       "dc": 14
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "You move each sheet along by the width of a thumb, and then there is no sixth place. The umbrella goes home inside your jacket. It is only paper. You find that you are carrying it as though it might get wet.",
+     "Fail": "There are five sheets, six places, and a gap the exact size of a question. The inspector asks it.",
+     "Again": {
+      "Pass": "There is writing on the back, small, in pencil: STILL THERE? You find your own pencil. You write YES.",
+      "Fail": "You peel the corner back. The inspector, who has been standing behind you, coughs.",
+      "Text": "Peel the corner back, only a little, and look."
+     }
+    }
+   ],
+   "Again": {
+    "Text": [
+     "This time all six sheets are Morale's. But somebody has been here before you. In the last place, under the old paste, is the corner of something printed: the edge of an umbrella, very black. The paste on it is fresh.",
+     "The inspector from Morale has already started to come this way."
+    ],
+    "Title": "The Sixth Sheet, Level 11, Again"
+   }
+  }
+ },
+ "_again": "0.4.11 stand-ins (Duet) for Quill and Shakespeare: the second half of the job, and what the job says the second time."
+}

@@ -86,6 +86,8 @@ def buy_price(state, system, gid, nth=0):
     val = int(p * (100 - edge(state, gid, 'buy')) / 100.0 * (100 + shoal_pct(state, system, gid)) / 100.0 * shocks.factor(system, gid))
     if isinstance(state, dict) and state.get('Pc') and talents.has_decree(state, 'merchant-compact'):
         val = max(1, val * 95 // 100)
+    if isinstance(state, dict) and state.get('HaggleWay', {}).get(gid) == 'sell':     # GEM-502: you sold here on a haggle, so a lot costs at least that to take back
+        val = int(val * (100 + state.get('Haggle', {}).get(gid, 0)) / 100.0) + 1
     return val
 
 
@@ -218,16 +220,25 @@ def haggle_dc(system):
     return h['DC_at'].get(system['Pattern'], h['DC_at'].get(system['Name'], h['DC']))
 
 
+def haggle_parts(state, system):
+    """GEM-505: what a haggle adds to its d20, for the roll and the button."""
+    steward = [(rules()['Haggle']['steward_bonus'], 'steward')] if any(c['Role'] == 'Steward' for c in state['Ship']['Crew']) else []
+    papers = [(1, 'papers in order')] if state.get('PapersInOrder') == system['Id'] else []
+    return core.skill_parts(best(state, 'Broker'), 'Broker') + steward + papers + core.style_parts(state)
+
+
+def haggle_odds(state, system):
+    return dice.odds(haggle_parts(state, system), haggle_dc(system))
+
+
 def haggle(state, system, gid):
     """One offer and counter per good per visit (G3 3d)."""
     if gid in state.setdefault('Haggle', {}) or gid in state.setdefault('Refused', {}):
         return
     h = rules()['Haggle']
     who = best(state, 'Broker')
-    steward = [(h['steward_bonus'], 'steward')] if any(c['Role'] == 'Steward' for c in state['Ship']['Crew']) else []
-    parts = core.skill_parts(who, 'Broker') + steward
+    parts = haggle_parts(state, system)
     if state.get('PapersInOrder') == system['Id']:          # Gandor G12 4: a clean spot check here: +1 on the next haggle
-        parts.append((1, 'papers in order'))
         state.pop('PapersInOrder')
     dc = haggle_dc(system)
     roll = rng.randint(1, 20)
@@ -254,7 +265,12 @@ def rumour(state):
     tips = []
     for i in here['Links']:
         s = sector.get(state, i)
+        from . import shocks
+        if shocks.shut(s):                                   # M-23: a true tip never sends her to a port on strike
+            continue
         for gid in GOODS:
+            if shocks.wont_buy(s, gid):
+                continue
             if buys(s, gid) and sells(here, gid) and sell_price({}, s, gid) > buy_price({}, here, gid) * 1.1:
                 tips.append('They are paying %s a lot for %s at %s, and it sells cheap here.' % (core.mk(sell_price({}, s, gid)), name(gid).lower(), s['Name']))
     return rng.choice(tips) if tips else 'Keep your cabins full. Passengers are the margin on a packet.'

@@ -17,6 +17,16 @@ def can_go(state, target_id, overpressure=False):
     return ''
 
 
+def plot_odds(state, sid):
+    """GEM-505: the chance the plot to this system is clean, with the same parts the span rolls. (percent, is it the captain's own roll)"""
+    reaches = max(1, sector.distance(state, state['At'], sid))
+    who = trade.best(state, 'Astrogation')
+    extra = [(2, 'the ship checked it')] if 'plot-checked' in state['Flags'] else []
+    extra += quirks.plot_mod(state, sector.get(state, sid))
+    adv = 1 if reaches >= 2 and talents.has_talent(state, 'deep-range-plot') else 0
+    return core.odds_for(state, 'Astrogation', 10 + 2 * (reaches - 1), who=who, extra=extra, adv=adv), who is state['Pc']
+
+
 def depart(state, target_id, overpressure=False):
     why = can_go(state, target_id, overpressure=overpressure)
     if why:
@@ -254,22 +264,22 @@ def event_options(state):
     ev = state.get('Event')
     pc = state['Pc']
     if ev == 'distress':
-        return [('Match course and help. (Mechanic %d%%)' % core.odds(trade.best(state, 'Mechanic'), 'Mechanic', 12), 'ev:help'),
+        return [('Match course and help. (Mechanic %d%%)' % core.odds_for(state, 'Mechanic', 12, trade.best(state, 'Mechanic')), 'ev:help'),
                 ('Log the position for the port and fly on.', 'ev:pass')]
     if ev == 'derelict':
-        return [('Go aboard in a suit and see what is left. (Zero-G %d%%)' % core.odds(pc, 'Zero-G', 12), 'ev:board'), ('Leave the dead alone.', 'ev:pass')]
+        return [('Go aboard in a suit and see what is left. (Zero-G %d%%)' % core.odds_for(state, 'Zero-G', 12), 'ev:board'), ('Leave the dead alone.', 'ev:pass')]
     if ev == 'customs':
         has_cb = any(l['Id'] == 'contraband' for l in state['Ship'].get('Spec', []))
         dc = (12 if 'flagged' in state['Flags'] else 10) + trade.papers_dc(state, sector.here(state)) - (2 if talents.has_decree(state, 'free-port-charter') else 0)
         adv = talents.customs_adv(state, has_cb)
-        return [('Heave to and show your papers. (Admin %d%%%s)' % (core.odds(pc, 'Admin', dc, adv=adv), ', advantage' if adv > 0 else ''), 'ev:papers')]
+        return [('Heave to and show your papers. (Admin %d%%%s)' % (core.odds_for(state, 'Admin', dc, adv=adv), ', advantage' if adv > 0 else ''), 'ev:papers')]
     if ev == 'picket':
         o = [('Invoke Name on the Hull: demand safe passage. (once a cycle, free)', 'ev:namehull')] if talents.name_hull_ready(state) else []
         if state['Marks'] >= 2000:
             o.append(('Pay the two thousand.', 'ev:toll'))
-        return o + [('Fight the picket.', 'ev:fight'), ('Run the line. (Pilot %d%%)' % core.odds(trade.best(state, 'Pilot'), 'Pilot', 14), 'ev:runline')]
+        return o + [('Fight the picket.', 'ev:fight'), ('Run the line. (Pilot %d%%)' % core.odds_for(state, 'Pilot', 14, trade.best(state, 'Pilot')), 'ev:runline')]
     if ev == 'rival':
-        return [('Answer the hail and swap news.', 'ev:news'), ('Race them in. (Pilot %d%%)' % core.odds(trade.best(state, 'Pilot'), 'Pilot', 13), 'ev:race')]
+        return [('Answer the hail and swap news.', 'ev:news'), ('Race them in. (Pilot %d%%)' % core.odds_for(state, 'Pilot', 13, trade.best(state, 'Pilot')), 'ev:race')]
     return [('Take her in.', 'ev:land')]
 
 

@@ -1,0 +1,121 @@
+{
+ "_about": "0.4.11 stand-ins (Duet) for Quill and Shakespeare: a new odd job in two halves. Damp DC 12. Same Smile and Frown as Quill's three.",
+ "Id": "J4",
+ "Type": "repeatable_job",
+ "Repeatable": true,
+ "Title": "Seven Letters for Soup",
+ "Zone": "Damp",
+ "Summary": "Taste today's Grade 6 soup before the Damp does, and find a word for it that fits the box.",
+ "Scenes": {
+  "s1": {
+   "Zone": "Damp",
+   "Title": "The Kettle Room, Level 36",
+   "Text": [
+    "Grade 6 soup is made in a kettle the size of a wardrobe, by a cook called Mr Ferrol Duff, who has never been told whether it is good. There is a form for that. It has one box, and the box holds seven letters.",
+    "SUNNY: \"Somebody must go first, helpers. Do be honest. Do also be encouraging. I find that there is usually a word which is both.\""
+   ],
+   "Choices": [
+    {
+     "Id": "taste_slowly",
+     "Text": "Taste it slowly, and work out what is in it.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Survival",
+        "Perception",
+        "Medicine"
+       ],
+       "dc": 12
+      },
+      "go": "s2",
+      "flag_pass": "J4-well"
+     },
+     "Pass": "Carrot, barley, a memory of onion, and at the very end something that is not soup at all. It is warm metal. It is the kettle.",
+     "Fail": "It tastes of soup. You taste it again. It tastes of having been tasted."
+    },
+    {
+     "Id": "ask_the_cook",
+     "Text": "Ask Mr Duff what it is meant to taste of.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Insight",
+        "Persuasion"
+       ],
+       "dc": 12
+      },
+      "go": "s2",
+      "flag_pass": "J4-well"
+     },
+     "Pass": "Nobody has asked before. Mr Duff shuts his eyes, and describes a soup so well that two people in the corridor stop walking. Then he tries a spoonful of this one. \"It's the kettle,\" he says.",
+     "Fail": "Mr Duff says that it is meant to taste of Grade 6. You both look at it."
+    }
+   ]
+  },
+  "s2": {
+   "Zone": "Damp",
+   "Title": "Four Minutes to the Trolley",
+   "Text": [
+    "The first trolley leaves in four minutes. The box on the form still has nothing in it, and Mr Duff is looking at your pencil."
+   ],
+   "Choices": [
+    {
+     "Id": "a_true_word",
+     "Text": "Write a word that is true, and kind, and fits.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Etiquette",
+        "Forms"
+       ],
+       "dc": 12
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "You write WARMING. It is seven letters, and it is true, and Mr Duff has to go and see to something in the store cupboard for a minute.",
+     "Fail": "You write EDIBLE, and have a space left over. To be tidy, you fill it with a question mark. The question mark is read out on three levels."
+    },
+    {
+     "Id": "season_it",
+     "Text": "Make it taste of something before the trolley goes.",
+     "Do": {
+      "check": {
+       "skills": [
+        "Survival",
+        "Sleight of Hand"
+       ],
+       "dc": 12
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "The crust of yesterday's bread, the end of a cheese that was being kept for an inspection, and four minutes of stirring. It is still Grade 6. But people come back up the corridor with empty bowls, and just stand there.",
+     "Fail": "You add a pinch of salt, and the lid of the salt. The Damp drinks a great deal of water that afternoon, and wonders about you."
+    },
+    {
+     "Id": "scrub_the_kettle",
+     "Text": "Pour the soup off, and scrub out the kettle while Mr Duff holds the lid.",
+     "If": "J4-well",
+     "Wait": "Needs a success in the scene before",
+     "Do": {
+      "check": {
+       "skills": [
+        "Athletics",
+        "Investigation"
+       ],
+       "dc": 12
+      },
+      "smile_pass": 1,
+      "frown_fail": 1,
+      "end_job": true
+     },
+     "Pass": "Under sixty years of soup there is another kettle, bright as a badge, stamped GRADE 4. The soup was never the trouble. Mr Duff gets down a bowl for you, and one for himself, and sits.",
+     "Fail": "You scrub until the kettle shines. So does the soup. Mr Duff writes SHINING in the box for you, and it fits, and nobody upstairs finds it funny."
+    }
+   ]
+  }
+ }
+}

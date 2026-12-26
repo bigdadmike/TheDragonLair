@@ -55,19 +55,52 @@ def skill_parts(pc, skill, ability=None):
     return parts
 
 
+SKILL_USE = {   # GEM-505: what each skill is for in the game, said where it is picked
+    'Pilot': 'the helm in a fight, races, picket lines, skimming fuel',
+    'Astrogation': 'plotting a span; a miss is days late',
+    'Engineer': 'the drive: repairs in flight, damage control, mining',
+    'Gunnery': 'the ship\'s turrets',
+    'Sensors': 'locking on and jamming in a fight, finding salvage',
+    'Tactics': 'once a fight, a round where the guns fire twice',
+    'Broker': 'haggling on the exchange and over commissions',
+    'Streetwise': 'the docks after dark, fences, card tables',
+    'Admin': 'customs, permits, the Trust\'s forms',
+    'Persuade': 'talking pirates off, terms, and hard moments in the story',
+    'Deceive': 'talking pirates off with a lie, palming the odds',
+    'Leadership': 'crew trouble in port, and your outpost',
+    'Medic': 'waking sleepers, patching people up in a boarding',
+    'Mechanic': 'the hull: repairs, spares, salvage, ships in distress',
+    'Computers': 'faster research',
+    'Gun Combat': 'a gun in your hand when they board you',
+    'Melee': 'a blade or your fists, in boardings and in bars',
+    'Survival': 'part of your story; nothing in the Tail rolls it yet',
+    'Zero-G': 'crossing to a wreck in a suit',
+}
+NO_USE_YET = ('Survival',)          # not offered for training until something rolls it
+
+
+def skill_use(skill):
+    return SKILL_USE.get(skill, 'a skill')
+
+
 def rank(pc, skill):
     """Skill rank alone (a gun or a helm uses rank, not the ability); untrained is -3."""
     lvl = pc.get('Skills', {}).get(skill)
     return lvl if lvl is not None else data()['Creation']['Untrained']
 
 
-def check(state, skill, dc, what='', who=None, extra=None, ability=None, adv=0):
-    """Roll it, show it, and say whether it worked."""
+def style_parts(state):
+    """GEM-505: what the difficulty adds to every check, for the roll and for the odds on the button (one place).
+    SF-45 (owner 17:02): For the story, +2. Gandor 19:00 (4): I am a master is no longer -2 to checks."""
+    d = {'story': 2}.get((state or {}).get('Difficulty'), 0)
+    return [(d, 'story setting' if d > 0 else 'master setting')] if d else []
+
+
+def check_parts(state, skill, who=None, extra=None, ability=None):
+    """GEM-505: everything a check will add to its d20. check() rolls with it and odds_for() shows it, so a button's
+    chance is always the chance that is rolled."""
     pc = who or state['Pc']
-    parts = skill_parts(pc, skill, ability) + list(extra or [])
-    d = {'story': 2}.get(state.get('Difficulty'), 0)     # SF-45 (owner 17:02); Gandor 19:00 (4): I am a master is no longer -2 to checks
-    if d:
-        parts.append((d, 'story setting' if d > 0 else 'master setting'))
+    parts = skill_parts(pc, skill, ability) + list(extra or []) + style_parts(state)
     if skill == 'Sensors' and state.get('Ship'):           # s13 v2: damaged sensors read badly
         from . import systems
         m = systems.sensors_mod(state['Ship'])
@@ -78,6 +111,19 @@ def check(state, skill, dc, what='', who=None, extra=None, ability=None, adv=0):
         m = systems.life_mod(state['Ship'])
         if m:
             parts.append((m, 'stale air'))
+    return parts
+
+
+def odds_for(state, skill, dc, who=None, extra=None, ability=None, adv=0):
+    """The chance check() would have, in percent, with the same parts."""
+    parts = check_parts(state, skill, who, extra, ability)
+    return dice.odds_adv(parts, dc, adv) if adv else dice.odds(parts, dc)
+
+
+def check(state, skill, dc, what='', who=None, extra=None, ability=None, adv=0):
+    """Roll it, show it, and say whether it worked."""
+    pc = who or state['Pc']
+    parts = check_parts(state, skill, who, extra, ability)
     note = ''
     if adv > 0:
         r1, r2 = rng.randint(1, 20), rng.randint(1, 20)
@@ -93,7 +139,7 @@ def check(state, skill, dc, what='', who=None, extra=None, ability=None, adv=0):
 
 def ability_check(state, ability, dc, what='', who=None):
     pc = who or state['Pc']
-    parts = [(mod(pc['Abilities'][ability]), ability)]
+    parts = [(mod(pc['Abilities'][ability]), ability)] + style_parts(state)
     roll = rng.randint(1, 20)
     state['Out'] += dice.check_lines('%s, %s' % (pc['Name'], what or ability), roll, parts, dc)
     return dice.passed(roll, parts, dc)

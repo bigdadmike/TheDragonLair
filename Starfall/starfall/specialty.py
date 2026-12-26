@@ -94,9 +94,16 @@ def tax_pct(system, gid):
     return int(r.get('Tax', 0)) if r else 0
 
 
+def _fever(system, gid):
+    k = (system or {}).get('Shock') or {}
+    return k.get('Kind') == 'plague' and k.get('Good', 'medicine') == gid
+
+
 def sell_pct(system, gid):
     """Percent over Buy this world pays, or None when it does not buy."""
     g = good(gid)
+    if _fever(system, gid) and system.get('Pattern') and not at_source(system, gid) and not never_here(system, gid):
+        return int(g['Elsewhere'])                            # M-11: a fever port buys medicine, whatever it does the rest of the year
     if not system.get('Pattern') or at_source(system, gid) or never_here(system, gid) or secondary(system, gid):
         return None
     if names(system) & set(g.get('Rules', {}).get('Refuse', [])):
@@ -130,9 +137,11 @@ def price_sell(system, lot, state=None):
 
 def _visit(state, system):
     v = state.setdefault('SpecVisit', {})
-    if v.get('At') != system['Id']:
+    call = state.get('CallDay')                               # M-17: a new landing is a new visit, even straight back to the same dock
+    if v.get('At') != system['Id'] or v.get('Call', call) != call:
         v.clear()
         v['At'] = system['Id']
+    v['Call'] = call
     return v
 
 
@@ -146,7 +155,7 @@ SECONDARY_PCT = 5
 
 def secondary(system, gid):
     g = good(gid)
-    if g is None or at_source(system, gid) or never_here(system, gid) or gid not in SECONDARY.get(system.get('Pattern') or '', ()):
+    if g is None or _fever(system, gid) or at_source(system, gid) or never_here(system, gid) or gid not in SECONDARY.get(system.get('Pattern') or '', ()):
         return False
     if any(w['System'] in names(system) for w in g.get('SellWhere', [])) or _sell_by(system, gid):
         return False                                          # a world named as a buyer stays a buyer

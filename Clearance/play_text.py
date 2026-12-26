@@ -9,9 +9,11 @@ from clearance.world import World
 def main():
     seed = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 1
     picks = open(sys.argv[sys.argv.index('--picks') + 1], encoding='utf-8').read().split('\n') if '--picks' in sys.argv else None
+    ask = picks is None                                        # 0.4.8: a list of picks is played as it was written
     show_cards = '--cards' in sys.argv
     w = World(seed)
-    while w.screen != 'over':
+    w.asks_smiles = ask
+    while w.screen != 'over' or w.gone:
         cards = w.card_options()
         playable = [c for c in cards if c['playable']]
         dimmed = [c for c in cards if not c['playable']]
@@ -33,12 +35,16 @@ def main():
             cmd = 'name ' + (p[5:] if p.startswith('name ') else p)
         else:
             cmd = playable[int(p) - 1]['cmd'] if p.isdigit() and 0 < int(p) <= len(playable) else playable[0]['cmd']
-        lab = dict((c['cmd'], c['label']) for c in playable).get(cmd, '')
-        if w.own_dice and picks is None and ('DC ' in lab or '%' in lab):
-            face = input('  Your d20 for this (1-20; Enter lets SUNNY roll): ').strip()
+        given = []
+        while w.own_dice and picks is None and w.wants(cmd, given):
+            face = input('  %s. Your d20 (1-20; S lets SUNNY roll): ' % w.wants(cmd, given)).strip()
             if face.isdigit() and 1 <= int(face) <= 20:
-                w.dice.forced = [int(face)]
-        for line in w.act(cmd):
+                given.append(int(face))
+            elif face.lower() == 's':
+                given.append(None)
+        if w.gone and cmd == 'end':
+            break
+        for line in (w.act_with(cmd, given) if given else w.act(cmd)):
             print(line)
         if picks is not None and not picks:
             break

@@ -38,6 +38,8 @@ def there(seed=1, line=None, diff='thick', credits=700):
     c = past_act_1(seed, line, diff, credits)
     city.act(c, 'act2 door')
     city.act(c, 'act2 leave')
+    while city.changed(c):                                             # 0.10.0: level 8, and what the game would choose
+        city.act(c, cmds(c)[0])
     return c
 
 
@@ -156,6 +158,8 @@ class TheStory(unittest.TestCase):
             city.act(c, 'act2 A2-5 go')
             while c.get('delve'):
                 c = again(c)
+                while city.changed(c):                                # 0.9.6
+                    city.act(c, cmds(c)[0])
                 self.assertTrue(set(cmds(c)) <= {'delve dice', 'delve strain'})
                 hd, st = [h['hd'] for h in c['crew']], [h['strain'] for h in c['crew']]
                 way = 'delve strain' if seed % 2 else cmds(c)[0]
@@ -167,8 +171,10 @@ class TheStory(unittest.TestCase):
                         self.assertTrue(all(h['strain'] in (x + 1, 0) for h, x in zip(c['crew'], st)))           # 0: it turned into a mutation
                     else:
                         self.assertEqual([h['hd'] for h in c['crew']], [x - 2 for x in hd])
+            while city.changed(c):                                    # 0.10.0: the last step of the stair can bring one too
+                city.act(c, cmds(c)[0])
             if c.get('great'):
-                city.act(c, 'act2 stand hold')
+                city.act(c, next(x for x in ('act2 stand hold', 'act2 stand cover', 'act2 stand press') if x in cmds(c)))
             self.assertEqual((c['act2']['done'], c['level']), (5, 9))
         self.assertEqual(seen, {'delve dice', 'delve strain'})
 
@@ -261,6 +267,9 @@ class TheNights(unittest.TestCase):
         self.assertEqual(set(cmds(c)), {'night talk', 'night lean', 'night slip', 'night fight'})
         day = c['day']
         city.act(c, 'night talk')
+        if nights.now(c):                                         # 0.10.2: it went wrong, and the fight stops once
+            self.assertEqual({x.split()[1] for x in cmds(again(c))} - {'press', 'hold', 'cover'}, set())
+            city.act(c, 'night press')
         self.assertFalse(nights.now(c))
         self.assertGreater(c['day'], day)
 
@@ -275,6 +284,8 @@ class TheNights(unittest.TestCase):
         nights.hunt(c, ev, [])
         self.assertEqual(nights.now(c)['kind'], 'kill')
         city.act(c, 'night fight')
+        if nights.now(c):
+            city.act(c, 'night press')
         c['kill_day'] = c['day'] - 1
         nights.hunt(c, ev, [])
         self.assertFalse(nights.now(c))
@@ -493,6 +504,8 @@ class TheCity(unittest.TestCase):
             for _ in range(150):
                 for o in city.options(c):
                     self.assertFalse(re.search(r'\bDC \d', o['label']) or o['pct'] is not None or o.get('odds'), o)
+                if c['over']:                                                 # 0.9.0: a life can come to its ending
+                    break
                 out = city.act(c, r.choice(cmds(c)))
                 self.assertFalse([x for x in out if re.search(r'\bDC \d', x)])
 
@@ -501,6 +514,8 @@ class TheCity(unittest.TestCase):
             c = there(seed, LINES[seed % 4])
             r = random.Random(seed)
             for i in range(160):
+                if c['over']:
+                    break
                 o = cmds(c)
                 self.assertTrue(o)
                 for x in city.options(c):
@@ -526,7 +541,7 @@ class TheWindow(unittest.TestCase):
             looks |= set(x['Pictures'].values()) if isinstance(x, dict) else set()
         for d in city.load(act2.CITY)['Districts']:
             looks |= {'d_%s_%s' % (d['Id'][4:], t) for t in ('day', 'night')}
-        self.assertFalse(sorted(x for x in looks if 'look_%s.png' % x not in art))
+        self.assertFalse(sorted(x for x in looks if not {'look_%s.png' % x, 'look_%s.jpg' % x} & art))
 
     def test_the_act_is_read_and_every_line_of_it_is_on_a_page(self):
         for seed, way in ((1, 'PAID'), (2, 'STOLEN')):
@@ -540,7 +555,10 @@ class TheWindow(unittest.TestCase):
                 cmd = nights.bot_pick(v.c) if nights.now(v.c) else r.choice(story) if story else 'sleep'
                 part = v.story_part(cmd)
                 v.do(cmd)
-                self.assertEqual(bool(part), bool(v.pages), cmd)
+                self.assertEqual(bool(part), bool(v.pages or v.d), cmd)
+                while v.d:                                                                  # 0.9.1: the theft is dived in the window
+                    v.pages, can = [], [x['cmd'] for x in v.options() if x['cmd'] and x['cmd'] != 'out']
+                    v.do('out' if v.d.get('got') or not can else next((x for x in can if x.split()[0] in ('hide', 'fight', 'find', 'break', 'flee')), None) or r.choice(can))
                 read = ' '.join(l for _, ls, _ in v.pages for l, _ in ls)
                 if v.pages:
                     for raw in v.said:

@@ -98,6 +98,8 @@ Replies:
 ### Scene 8: The Magistrate's Room
 
 After the court, the clerk brings you to a small room behind the bench. Judith Iverson has taken off her grey and is only a tired woman in a plain dress. "I will make you an offer," she says to {hero:lighter}, "because I think you are honest, and because I know exactly what you feel tonight. Put out one lamp for us. Only one. And I will have the clerk read your line back to you, and you will understand it, and it will be yours again." She waits.
+(With FLAG watched-iverson) You saw in court where she looks. There is an empty chair in this room too, beside the desk, a small one. She sees you see it.
+(With FLAG spoke-in-court) "You had people lowering their candles tonight," she says. "That is not why I am asking. It is why I am asking politely."
 
 Replies:
 

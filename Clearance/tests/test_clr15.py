@@ -41,7 +41,10 @@ class TestCLR15(unittest.TestCase):
         w.screen = 'debrief'
         w.team[0]['smiles'] = 7
         w.team[1]['smiles'] = 5
+        w.flags.add('order-did')
         out = w.act('order done')
+        if w.report:
+            out += w.act('answer nothing')
         self.assertTrue(any("SUNNY reviews " in l for l in out))
         self.assertEqual(w.team[1]['smiles'], 0)
         opts = dict((cmd, lab) for lab, cmd in w.options())

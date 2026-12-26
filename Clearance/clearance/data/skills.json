@@ -1,0 +1,64 @@
+{
+ "_about": "0.4.7 (Duet, stand-in words for Shakespeare to read). One line on what each ability and skill is for in Gladhaven. Forms, Queueing and Etiquette are after Gandor's book.",
+ "Abilities": {
+  "Str": [
+   "Strength",
+   "Lifting, shoving, stairs, and whatever you hit people with."
+  ],
+  "Dex": [
+   "Dexterity",
+   "Quick hands, soft shoes, wet floors, and not being hit."
+  ],
+  "Con": [
+   "Constitution",
+   "Hit points, and standing in a queue."
+  ],
+  "Int": [
+   "Intelligence",
+   "Paper: finding it, reading it, and knowing what it is not saying."
+  ],
+  "Wis": [
+   "Wisdom",
+   "Noticing. People, mostly, and what they would rather you did not."
+  ],
+  "Cha": [
+   "Charisma",
+   "Talking to stars, talking to machines, and saying it was not you."
+  ]
+ },
+ "Skills": {
+  "Athletics": "Stairs, chutes, and leaving quickly.",
+  "Acrobatics": "Staying upright where the floor has been cleaned.",
+  "Sleight of Hand": "Moving a stamp, a page or a biscuit without a form.",
+  "Stealth": "Not being noticed, which in Gladhaven is a talent.",
+  "Arcana": "Machines: what they want, and where the switch is.",
+  "History": "What happened before the city says that anything did.",
+  "Investigation": "Drawers, dates, and small print.",
+  "Nature": "Plants. There is officially one.",
+  "Religion": "The city song, all nine verses, and who is moved by it.",
+  "Animal Handling": "Cats, which do not exist, and what they like.",
+  "Insight": "Knowing what somebody means while they say something else.",
+  "Medicine": "Plasters, and knowing when to say \"Spare\".",
+  "Perception": "Noticing the camera before it notices you.",
+  "Survival": "Finding the way when the signs are being helpful.",
+  "Deception": "Saying it was not you, in a complete sentence.",
+  "Intimidation": "Asking for the name of somebody's supervisor.",
+  "Performance": "Smiling, singing, and seeming to have a reason.",
+  "Persuasion": "Getting a yes from somebody whose job is no.",
+  "Forms": "Finding, filling, filing and fearing paperwork.",
+  "Queueing": "Standing still, politely, and noticing who is in front of whom.",
+  "Etiquette": "Saying the right thing to the right star."
+ },
+ "File": {
+  "_about": "0.4.9 (Duet, stand-ins for Shakespeare). What a pointed-at file in the team panel says. {n} is the number on the file.",
+  "Stars": "Stars {n} of 9: your clearance. They open lifts, and people's mouths.",
+  "Spares": "Spares {n}: copies of you, kept warm. When you go down, one of them walks out and is you.",
+  "Smiles": "Smiles {n}: two take a Frown away at the debrief, five ask for a Review, and one rolls a failed d20 again.",
+  "Frowns": "Frowns {n} of 10: at five, Wellness visits. At ten, a star is taken away.",
+  "Free": "Free once a mission, and it still is.",
+  "Always": "This one is always on.",
+  "Used": "Used this mission. Using it again may be seen.",
+  "UsedMate": "Used this mission.",
+  "Mate": "One of your teammates. They help by themselves, where they are the best at it."
+ }
+}

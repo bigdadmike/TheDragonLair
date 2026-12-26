@@ -13,7 +13,7 @@ Replies:
 - "I unbolt the buoy's core and keep it."  
   Leads to: It is Charter property, and the stores clerk at Orrery can count. Gain: G-KIT, a sensor piece from the gear list. Cost: C-RECORD.
 - "I log it as a buoy, and we go home."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: The pilot turns the speaker off, and nobody turns it on again. Three tones, a gap, three tones. You still tap it on tables. Cost: C-NOTHING.
 
 ### Scene 2: A Long Fall
 
@@ -26,7 +26,7 @@ Replies:
 - "I keep it, and I work it again myself until I find where the days went."  
   Leads to: A month off the roster. You do not find the days, and you learn everything else there is to find. Gain: G-SKILL Astrogation. Cost: C-RANK.
 - "I file the report and take what comes."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: What comes is a form, and then a second form. Somebody has written on the second one: not the first. It is never explained. Cost: C-NOTHING.
 
 ### Scene 3: The Chart You Kept
 
@@ -39,7 +39,7 @@ Replies:
 - "I make a copy and sell it on Causeway."  
   Leads to: The Free Hands pay well and talk freely. Gain: G-CASH 3,000. Cost: C-RECORD.
 - "I hand in my sheets with the rest."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: The clerk ticks them off without looking. Years later you see your own hand on an Ostrel captain's wall, framed, with his name under it. Cost: C-NOTHING.
 
 ### Scene 4: The Derelict
 
@@ -52,7 +52,7 @@ Replies:
 - "I search her deck by deck."  
   Leads to: You learn a dead ship in the dark. On the fourth deck a hatch that should have been locked open is not. Gain: G-SKILL Zero-G. Cost: C-SCAR, STR.
 - "I back out and log her as occupied."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: You leave a crate of coffee in the lock. The next scout to match with her finds the crate gone, and the lock swept. Cost: C-NOTHING.
 
 ### Scene 5: A Year Alone
 
@@ -61,11 +61,11 @@ A relay beacon, a rock with no name, and a hut the size of a ship's cabin. One k
 Replies:
 
 - "I take every instrument apart and learn how it goes back."  
-  Leads to: Gain: G-SKILL Mechanic.
+  Leads to: By the end of it there are four screws left over, and everything works. You keep the screws. Gain: G-SKILL Mechanic.
 - "When the boat comes, I sign for the long posting."  
   Leads to: Four more years of the kettle. The service remembers who took the rock nobody wanted. Gain: G-STANDING Charter Remnant. Cost: C-TIME.
 - "I keep the log and count the days."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: Three hundred and sixty five lines, all of them nearly the same. The relief keeper reads the first and the last and says, "Good year, then." Cost: C-NOTHING.
 
 ### Scene 6: The Shoal
 
@@ -78,4 +78,4 @@ Replies:
 - "I ask him to log it, and I offer to sign beside him."  
   Leads to: He will not. He does not want you on his bridge after that. Cost: C-RANK.
 - "I watch him wipe the log, and I say nothing."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: He does it carefully, line by line. That night at supper everybody talks a little too loudly about the food. Cost: C-NOTHING.

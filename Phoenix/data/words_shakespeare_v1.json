@@ -65,7 +65,7 @@
    {
     "Id": "c1",
     "Ask": "The Second Rift, two years ago. Where were you standing, and what did you see?",
-    "Note": "Your origin: Human, Lazarus-born, Vaultborn, Synthetic or Riftborn. Say one sentence of what you saw. It will come back.",
+    "Note": "Your origin: Human, Lazarus-born, Deepborn, Synthetic or Riftborn. Say one sentence of what you saw. It will come back.",
     "Prompt": "What did you see?"
    },
    {
@@ -238,7 +238,7 @@
    "Name": "Project Abyss",
    "When": "end of Part 1, when the schematics are read",
    "Skippable": true,
-   "Memory": "Vault 43 trembles. The breach calls.",
+   "Memory": "Deep 43 trembles. The breach calls.",
    "Default": {
     "Frames": [
      {
@@ -256,7 +256,7 @@
       "T": 10,
       "Dur": 5,
       "Shot": "The last line types, deletes, types again.",
-      "Super": "VAULT 43 TREMBLES. THE BREACH CALLS."
+      "Super": "DEEP 43 TREMBLES. THE BREACH CALLS."
      },
      {
       "T": 15,
@@ -373,7 +373,7 @@
      }
     },
     "fewer": {
-     "Text": "Not the way you meant. One job comes your way, the one nobody else wanted, and the Syndicate now knows a crew is asking about Vault 43.",
+     "Text": "Not the way you meant. One job comes your way, the one nobody else wanted, and the Syndicate now knows a crew is asking about Deep 43.",
      "Do": {
       "quest_given": 1,
       "clock": [
@@ -394,7 +394,7 @@
     "p1-resistance": {
      "Name": "Relay nodes",
      "From": "the Resistance cell",
-     "Text": "Burn out the Syndicate relay nodes in the transit tunnels under the industrial perimeter. The cell pays in vault keys: the way past Vault 42's gate seal without a fight.",
+     "Text": "Burn out the Syndicate relay nodes in the transit tunnels under the industrial perimeter. The cell pays in vault keys: the way past Deep 42's gate seal without a fight.",
      "Hook": "Part 7"
     }
    },
@@ -475,7 +475,7 @@
     }
    },
    "Inside": "Sterile cold, hissing vents, black floors, holo-terminals, insignia etched in glass. Some files carry Syndicate seals. Some flash red: Project Abyss. This tower is wired into the vaults.",
-   "Foreshadow": "As the shard comes free: VAULT 43: QUARANTINE ACTIVE. PROJECT ABYSS DETECTED. A low chime. The lights flicker once. Far below, the breach hums.",
+   "Foreshadow": "As the shard comes free: DEEP 43: QUARANTINE ACTIVE. PROJECT ABYSS DETECTED. A low chime. The lights flicker once. Far below, the breach hums.",
    "Loud": {
     "Do": {
      "fight": "p2-corridor",
@@ -551,7 +551,7 @@
     "Intro": "Three shapes peel out of the glass walls: copies of you, a second late, wearing your faces wrong. Riftnet Echoes. Every third round the firewall surges.",
     "Objective": "Pull the data. A character can work the core instead of attacking; the fight ends when the pull is done.",
     "Win": "The echoes come apart into packets. The shard opens.",
-    "After": "Inside the shard: Project Abyss, and a work order with GridCorp's seal and a Syndicate countersign. Somebody is selling Vault 43's coordinates, and both of the people buying are in the Forgotten Plaza at four."
+    "After": "Inside the shard: Project Abyss, and a work order with GridCorp's seal and a Syndicate countersign. Somebody is selling Deep 43's coordinates, and both of the people buying are in the Forgotten Plaza at four."
    },
    "Foreshadow": "As you surface, every reflection in the corridor turns its head to watch you go.",
    "Next": "P4"

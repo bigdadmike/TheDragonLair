@@ -63,6 +63,8 @@ There is a little time. There always is, at the end; it is the one thing he has 
 (With FLAG shadow-taken) {hero:lighter} is standing nearest the cupped place in the floor. Nobody put them there. People have been forgetting to look at {hero:lighter} for a fortnight; it is not such a long step from that to the other thing, and all four of you know it.
 (With FLAG wife-walks) Very far west, at the other end of a thousand miles of dark road, one great lamp is still alight. You can see it from here, through the glass, as a single warm point. Somebody is walking toward it.
 (With FLAG name-bought) The name you bought back is in your mouths too, next to his. Two names. You are careful not to mix them.
+(With FLAG wife-left) There is a little flour on the king's cuff, from the hem of a dust sheet. He sees you see it, and he does not brush it off.
+(With FLAG name-left) There is a name on a shelf a long way under this floor, folded once, where he said that it would be. You catch each other looking down.
 
 Replies:
 
@@ -100,6 +102,7 @@ Replies:
 ### Scene 6: Relight And Seal
 
 You kneel, and say it into the cupped place, and it catches.
+It catches on the wick from under the stone at Wickmere. None of you remembers setting it there. He told you that you would know which lamp.
 It is not a great light. It is the colour of a kitchen window. But it goes out of the oldest lamp along the King's Road faster than a horse, lamp to lamp to lamp, sixteen miles at a stride, west, the Thirty-first, the Twentieth, the Ninth, until the whole thousand miles is one string of small warm points and the square below you is full of people with their hands up against the brightness, laughing.
 (With FLAG king-on-the-glass) He was standing beside you when you knelt. You remember an elbow, a sleeve. The light came up between you.
 When you turn round there is a chair on the top step, and nobody in it. There was somebody. You are almost sure. A clerk, was it. Somebody polite.
@@ -185,6 +188,11 @@ And at the end of it, where the road meets the sea, Wickmere Cross: the Eighth, 
 (With FLAG wife-walks) There are two people on the step. One of them is darning. The other has his spectacles on a string.
 (Without FLAG wife-walks) There is an old man on the step. He gets up when he sees you, slowly, the way he always did.
 (With FLAG name-bought) You say the name you bought back, there on the step, aloud, for the first time since the old capital. He listens to it as if it were news from home, and says it back, twice, to be sure it will stay.
+(With FLAG ending-relit) "You knew which one, then," he says. He is looking over your heads at the Eighth, and the light of it is on his face.
+(With FLAG ending-named) You give him back the wick. It was never lit, and you tell him so. He turns it over in his fingers. "I have trimmed ten thousand of these," he says, "and that is the best use I ever saw one put to." He puts it in his breast pocket.
+(With FLAG ending-crowned) You give him back the wick. It was never lit. He looks from one of you to the next, and counts, and does not ask. He moves along the step all the same, to leave room.
+(With FLAG ending-fourth) He asks after the wick. It was lit, you tell him, and it is burning yet, and you cannot say who by. He nods slowly, as if that were the usual way of it.
+(With FLAG ending-fourth-ysmay) He asks after the wick. It was lit, you tell him, and it is burning yet, and you cannot say who by. He nods slowly, as if that were the usual way of it.
 "You came back," he says. "I told you every night what the weather would do. Did you hear?"
 
 Replies:
@@ -214,6 +222,7 @@ Replies:
 ### Scene 12: The White Light
 
 It catches at once, and it is a great light, white and steady, the only great light the oldest lamp ever gave. It goes west along the road like morning.
+In the middle of it is a plain spare wick, the kind that is sold by the dozen, and it does not get any shorter.
 Three of you are standing in a room of bright glass with a king on the stair, and the three of you are quite sure there were always three. There is a fourth pack by the wall. Nobody can think whose it is.
 
 Replies:

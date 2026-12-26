@@ -1,3 +1,114 @@
+# The Marigold Compact - v0.15.10 Changelog (P1_GEM-735: first ten minutes)
+
+**Date:** 2026-12-25
+**Seat:** Anvil
+**Baseline:** 0.15.9. No rule and no number has changed. Every captain opens.
+
+- **Career creation (`Quick Captain`):** Added `Quick Captain (skip to the will)` right beside the 4-year term career list so players who want to board their ship in one click can jump straight to the will while keeping their chosen name, abilities, and homeworld.
+- **First port dockside cue:** On your first port call before your first span, a 1-line cue points out the opening loop: taking a nearby freight job, buying 2 spans of fuel, and opening the Chart to plot your span.
+- **Top ribbon debt cue:** The `PAPER DUE` ribbon indicator now displays the payment amount alongside the due day (e.g. `8,000 mk due Day 56`) with a hover tip explaining the 28-day cadence on the Greyline Trust note.
+- **Windows launcher fix:** Restored `Play-The-Marigold-Compact.cmd` as a clean UTF-8/CRLF batch launcher (`%PY% -m starfall`) replacing the binary shortcut that had been staged in `0.15.9`.
+
+# The Marigold Compact - v0.15.9 Changelog (the installer moves, the book has the new name)
+
+**Date:** 2026-12-22
+**Seat:** Duet
+**Baseline:** 0.15.8. No rule and no number has changed. Every captain opens.
+
+- **`Install-Game.cmd` deletes nothing (Doc's ruling, 20:50).** The old Starfall launchers, icon and shortcuts are moved to `Downloads\_Delete\The Marigold Compact_<date>`, and one line says what was moved. If a file of that name is there already, the new one gets a number. Saves are not touched. A shortcut named Starfall that does not start our old launcher is left alone. The moving is in `tools/move-old-name.ps1`.
+- **The tabletop book has the new name**, on Shakespeare's list: six places and the file, now `book/The-Marigold-Compact_the-tabletop-book_v0.3.html`. "Act III. Starfall" is the event and stays.
+- **The five stories' page** names the game The Marigold Compact.
+- Captains coming over from the old folder no longer bring its settings over the ones you have set.
+
+# The Marigold Compact - v0.15.8 Changelog (GEM-724: the new name)
+
+**Date:** 2026-12-22
+**Seat:** Duet
+**Baseline:** Starfall 0.15.7 (GEM-373). No rule and no number has changed. Every 0.15.7 captain opens.
+
+## What the player will notice
+- The game is **The Marigold Compact**, with **A Space Trading Game** under it: the window, the title (Dexter's lettering), the opening cut scene, every pop-up, the icon, the shortcut and the launchers.
+- `Install-Game.cmd` puts the new icon on the Desktop and in Start, and takes the old Starfall shortcuts off both. It also clears the three old files, `Play-Starfall.cmd`, `Play-Starfall-Pygame.cmd` and `starfall.ico`, from the game's own folder.
+- If the new folder stands beside the old `Starfall` folder and has no captain yet, your captains and settings are copied over at the first start. The old folder is left as it was.
+- **Keys alone will do.** The lit reply has a gold edge: Up and Down move it, Enter takes it. The first one is lit from the title to the end of making a captain (Oracle's ruling, 19:53). The number keys work as before.
+- "Span" where three lines still said "jump" (Shakespeare).
+- On the title, a star no longer punches a hole in a letter.
+
+## Under it
+- `Run-Tests.cmd` finds its Python the way the game does. It used `py -3`, which on a PC with Python 3.15 finds one with no window library.
+- Looking for a Python can never make Windows download one.
+- A failed shortcut now says so. Before, only the last step was checked.
+- Five window tests failed in `Run-Tests.cmd` on a PC with a screen, in 0.15.7 too: the test files each opened a window of their own. They share one now.
+- `starfall/`, `data/` and the names of the chapters stay. "Starfall" in the story is an event, and it keeps its word.
+- `tests/test_name_0158.py`: seven tests hold the name, the launchers, the keys and the captains coming over.
+
+## Not in this build
+- The opening's words (the Compact, the uncle, Captain Kerr) wait for Michael.
+- The tabletop book and the five stories still carry the old title. They are Shakespeare's and Gandor's (Oracle's where-list).
+
+# Starfall - v0.15.7 Changelog (GEM-373: cards GEM-500 to GEM-505 and the review's quick wins)
+
+**Date:** 2026-12-21
+**Seat:** Duet, as Anvil
+**One 0.15.7:** NetRunner filed a 0.15.7 with GEM-500, 501 and 502 at 16:53 PT today, while this build of all six cards was being finished, and has said this one ships and theirs is material for it. Everything in it is folded in here. Where the two fixes differed, the better rule was kept; NetRunner's are: saves named by a list, the swap when the captain before is opened, one autosave rule that also covers the arrival screen, new paper always a full cycle out, a ship with too few berths refused, and the drive warning on the systems line. All 17 of NetRunner's tests are in the suite and pass (one had its turret loads rewritten as the list the game keeps).
+**Baseline:** Starfall 0.15.6, the repository at 05df9e0.
+**Tests:** 753 pass (717 before, 19 new, 17 of NetRunner's).
+
+## What the player will notice
+
+**Your captain is safe (GEM-500)**
+- "Carry on" opens a captain, never the settings file.
+- "New" keeps the captain you had. The last three are kept, and Saved captains (F9) lists them. Opening the one before swaps the two.
+- The game saves itself at every landing.
+- The browser copy keeps each save's own date, so "Carry on" opens the newest after the page is reloaded.
+
+**You can always get away (GEM-501)**
+- At a world with no port, with the drive down, or with dry tanks and no gas giant, there is "Send a distress call": a tug to the nearest yard, five days, the present tow price. Jury-Rig works there too.
+- A damaged drive says that one more hit will ground her.
+
+**Money that adds up (GEM-502)**
+- Selling on a haggle and buying back makes nothing.
+- A ship trade carries everything aboard, or is refused with the reason and changes nothing.
+- A paid-off ship is not billed for the months she owed nothing. Refinancing one starts its own payment.
+- The workshop on an outpost stops at the depot's limit. A fever port buys medicine. A dock restocks when you land again. A robbed courier no longer earns the bonus for whole cargo.
+
+**The screen (GEM-503)**
+- The story always has room, and a ship fight's last round reads without scrolling at 1280x800, 1366x768 and 1920x1080. In a short window the two ships stand beside the story, and the 17 orders go on tabs: The move, Guns, Engineer, Sensors, Captain.
+- Changing a tab no longer wipes the story, and a cut scene plays once. Cut scenes keep time on a slow computer.
+- Holds of 14 to 60 lots fit in their frame. The crew window scrolls and lists the hands looking for a berth once.
+- One window of each kind, readable greys, clear dice names, your world's name on the small chart.
+
+**The browser copy (GEM-504)**
+- It no longer slows down with every click, and the long story text is trimmed.
+- The canvas has its size before the page first measures it, so it should open full size. This needs one look in a real browser.
+
+**Honest odds, and a story that ends (GEM-505)**
+- The chance on a button is the chance of the roll. `tools/oddscheck.py` holds the d20 at each face in turn and compares: 0 of about 400 replies differ, 14 kinds, all three difficulties.
+- "Go Long" shows the chance of a clean plot, and with your own dice it waits for your die.
+- After an ending no story letter, patron or lifeboat starts the story again.
+- The log always has the patrons' next step. 46 creation answers that had no result now have one (Duet's stand-in words, for Quill and Shakespeare).
+- Every skill says what it is used for.
+
+**Found by hand play today**
+- Hiring a hand into the last cabin threw a booked passenger off without a word and cost the fare. The cabin is now kept, and the hall says why.
+- "Two Wasps goes dark" and "1 lots of hold free" read right.
+
+**Getting it running**
+- `Install-Game.cmd` and the play files share `tools/pick-python.cmd`, which tries each Python for real (3.10 or later, with its window library).
+- If the window cannot open, the reason goes to crash-log.txt and a message says so.
+
+## For Gandor to rule (nothing here was changed by guess, except the first)
+1. "For the story" gives +2 to checks. It now reaches creation, haggles, ship stations, the helm, skimming and palming as the welcome promises; it does not touch attack rolls. Say if it should.
+2. A long-range fight against a lone Wasp ran eleven rounds in hand play: 20% to hit, and the Pilot check to close is 45%. Is that the feel you want on a first commission?
+3. Two identical benefits when paying off give the same bag twice.
+4. Still open from the review: spare equity lost on a trade down, the 400,000 mk patrol reward, commissions with no real due date, the tow price (Clock), eight achievements nobody can earn.
+
+## For Webs
+- `web/pgtk.py` here has the clean-up fix. `web-common/pgtk.py` and SplitHorizon's copy need the same three lines in `Misc.destroy`; `web-common/webfiles.py` needs the file times. Both files are the shared copies.
+- The page template still says 1280 x 720 (`fb_ar`), and the game is 1280 x 800.
+
+---
+
 # Starfall - v0.15.6 (`SF-96` / `SF-00`) Changelog (`P1_GEM-112`)
 
 **Date:** 2026-12-18

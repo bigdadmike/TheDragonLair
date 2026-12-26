@@ -12,7 +12,7 @@
  "Scenes": {
   "s1": {
    "Zone": "Promenade",
-   "Title": "The Waiting Room (Promenade, level 8)",
+   "Title": "The Waiting Room (the Promenade, level 8)",
    "Text": [
     "The waiting room has been decorated for waiting. There are comfortable chairs, a clock that ticks in a soothing way, and a framed list of everyone who is waiting, in order. Your names are at the top, in fresh ink. Below them, in older and older ink, are other names, and the last of them is so faded that it is only a shape. An usher appears and announces that the Committee will see you \"in due course\", and then sits down to wait as well."
    ],
@@ -40,7 +40,8 @@
      "Do": {
       "check": {
        "skills": [
-        "Insight"
+        "Insight",
+        "Civics"
        ],
        "dc": 14
       },
@@ -67,6 +68,7 @@
     {
      "Id": "go",
      "Text": "Go in when you are called.",
+     "Say": "The usher says your names in the order of the list, and then says them again with more feeling. Nobody has ever got up from these chairs before. They make a sound.",
      "Do": {
       "go": "s2"
      }
@@ -96,6 +98,11 @@
      },
      "Pass": "You say it in the correct form. Twelve members write it down, slowly, in twelve different inks.",
      "Fail": "You say \"I think we should\", and a member gently explains that the Committee does not hear what anyone thinks. Try again.",
+     "Fails": [
+      "You say \"I move\", and stop to breathe. Twelve members wait, pens up, to hear where you are moving to. Try again.",
+      "A member rises to ask whether \"a\" tenth star means any tenth star. It takes some time to sit everybody down. Try again.",
+      "It is very nearly right. Twelve pens cross it out, in twelve different inks. Try again."
+     ],
      "SayIf": {
       "orders": "(The standing orders were right: it needs a seconder now.)"
      }
@@ -133,7 +140,7 @@
       "flag": "tried2-penny"
      },
      "Pass": "\"Seconded!\" says Lady Pennywhistle, and then, astonished, \"I said it!\" She will second anything you ever move, for the rest of her life.",
-     "Fail": "She opens her mouth, is afraid she will say it wrong, and shuts it again.",
+     "Fail": "She gets as far as \"Sec\". The whole horseshoe leans forward. \"Second thoughts,\" says Lady Pennywhistle, very quickly, and hides behind the agenda.",
      "Once": true
     },
     {
@@ -156,7 +163,7 @@
     },
     {
      "Id": "crane2",
-     "Text": "Ask Mr Aldous Crane to second it (he checks) again.",
+     "Text": "Ask Mr Aldous Crane again, without the comma.",
      "If": "moved and not seconded and tried-crane",
      "Do": {
       "check": {
@@ -169,7 +176,7 @@
       "flag": "tried2-crane"
      },
      "Pass": "Mr Crane checks the motion against the standing orders, word by word, and finds it correctly moved. \"Seconded,\" he says, as if signing a will.",
-     "Fail": "Mr Crane finds a comma he does not care for.",
+     "Fail": "Mr Crane misses the comma. He says that it was the only thing holding the sentence together.",
      "Once": true
     },
     {
@@ -194,7 +201,7 @@
     },
     {
      "Id": "chair2",
-     "Text": "Ask the chairman himself to second it (it is against the rules) again.",
+     "Text": "Ask the chairman himself again (it is still against the rules).",
      "If": "moved and not seconded and tried-chair",
      "Do": {
       "check": {
@@ -209,7 +216,7 @@
       "flag": "tried2-chair"
      },
      "Pass": "\"Seconded,\" says the chairman, who has never read the rules, and looks very pleased with himself.",
-     "Fail": "The chairman beams at you and says it is a lovely idea, which is not the same thing.",
+     "Fail": "The chairman says that it is an even lovelier idea the second time, and asks whose it was.",
      "Once": true
     },
     {
@@ -239,6 +246,12 @@
      },
      "Full": "Six all. The chair must break the tie. He reaches for a biscuit, and his gavel falls. \"Referred,\" he says, delighted, \"to the Sub-Committee for Further Consideration.\"",
      "Half": "Six all. The chair, reaching for a biscuit, casts his vote by accident: against.",
+     "IfOrder": {
+      "biscuit": {
+       "Full": "Six all. The chair must break the tie. He puts his biscuit down to do it, and it lands on the gavel, and the gavel falls. \"Referred,\" he says, delighted, \"to the Sub-Committee for Further Consideration.\"",
+       "Half": "Six all. The chair has had one biscuit, and it was so good that he reaches for another, and casts his vote by accident: against."
+      }
+     },
      "Fewer": "The motion is ruled out of order, because it was moved on a Tuesday. You may try once more.",
      "Flag": {
       "Full": "referred",
@@ -267,6 +280,12 @@
      },
      "Full": "Six all. The chair must break the tie. He reaches for a biscuit, and his gavel falls. \"Referred,\" he says, delighted, \"to the Sub-Committee for Further Consideration.\"",
      "Half": "Six all. The chair, reaching for a biscuit, casts his vote by accident: against.",
+     "IfOrder": {
+      "biscuit": {
+       "Full": "Six all. The chair must break the tie. He puts his biscuit down to do it, and it lands on the gavel, and the gavel falls. \"Referred,\" he says, delighted, \"to the Sub-Committee for Further Consideration.\"",
+       "Half": "Six all. The chair has had one biscuit, and it was so good that he reaches for another, and casts his vote by accident: against."
+      }
+     },
      "Fewer": "Ruled out of order again, on the same grounds. The chairman is very sorry.",
      "Flag": {
       "Full": "referred",
@@ -303,15 +322,28 @@
      }
     ],
     "Hit": "{foe} catches {who}. \"Point of order!\" \"That was not on the agenda.\"",
+    "Hits": [
+     "{foe} rules {who} out of order, twice.",
+     "{foe} moves to amend {who}. The amendment is carried.",
+     "{foe} strikes {who} from the record.",
+     "{foe} gives {who} the floor.",
+     "{foe} calls {who} to order, with a rolled-up agenda."
+    ],
     "Down": "\"I yield,\" says {foe} from the floor, \"the remainder of my time.\"",
+    "Downs": [
+     "\"No further questions,\" says {foe}, lying down along the aisle.",
+     "{foe} is recorded as absent."
+    ],
     "Talk": {
      "skills": [
       "Persuasion",
-      "Forms"
+      "Forms",
+      "Intimidation"
      ],
      "dc": 15,
      "Pass": "You move that the fight be referred to a sub-committee. It is seconded at once, by all three stewards, who then sit down to wait for the sub-committee to be formed. It never is. The motion is referred too, in the same breath.",
-     "Fail": "\"Out of order,\" says a steward, adjusting his sash."
+     "Fail": "\"Out of order,\" says a steward, adjusting his sash.",
+     "PassFew": "You move that the fight be referred to a sub-committee. It is seconded at once, from the floor as well, and whoever is still standing sits down to wait for the sub-committee to be formed. It never is. The motion is referred too, in the same breath."
     },
     "After": "s4"
    }
@@ -322,10 +354,14 @@
    "Text": [
     "The chairman signs the minute with a pen that has waited a hundred years for this. A clerk enters the motion in a great green book, under REFERRED, on a fresh page, and you see, as he turns it, that the page before is full of other motions, also referred, in older and older ink. The last line on that page, in the old typeface, reads: \"That the Doors be opened.\" The clerk closes the book. \"Next Tuesday,\" says the chairman, happily. \"Or the one after.\""
    ],
+   "TextIf": {
+    "doors": "You have read that line before today. It was on the wall of the waiting room, under all the others."
+   },
    "Choices": [
     {
      "Id": "home",
      "Text": "Go home.",
+     "Say": "The clerk walks out in front of you with the green book shut under one arm, and a finger kept in the page.",
      "Do": {
       "go": "end"
      }

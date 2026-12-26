@@ -1,12 +1,12 @@
 {
- "_about": "Act 3, the questline missions 5 and the four finales. Words: Shakespeare (story/RIFT_act-3_questline-missions-5_words_v1.json, story/RIFT_questline-finales_words_v1.json). Numbers: Gandor, R14 add. 4, in each Numbers block. Built by research/gandor_build_missions_3_to_6.py.",
+ "_about": "Act 3, the questline missions 5 and the four finales. Words: Shakespeare (story/RIFT_act-3_questline-missions-5_words_v1.json, story/RIFT_questline-finales_words_v1.json). Numbers: Gandor, R14 add. 4, in each Numbers block. Built by research/gandor_build_missions_3_to_6.py. With his mends of 2026-12-22, and the finales' offers and days.",
  "Missions": {
   "RES-5": {
-   "Name": "The Steel Arm",
+   "Name": "The First Draft",
    "Line": "The Resistance",
    "Act": 3,
    "Kind": "a test of one hero (the one she picks: best of three, Athletics or Acrobatics, DC 16), then a check round, kind Talk, DC 16; the test decides how she speaks, never whether she gives the order; no fight (R14)",
-   "Offer": "Tasha's last message before the crew goes north: \"Anya Volkov wrote the first draft of Riven Sky, years ago. She walked out the night its purpose was changed. She has the original order. She will not give it to a courier. Earn an hour of her time. Do not lie to her. She will know, and she will be polite about it, and that will be the end of you.\"",
+   "Offer": "Tasha's last message before the crew goes north: \"Anya Volkov wrote the first draft of Riven Sky. She walked out the night its purpose was changed, and was in Havnholm before they climbed. She has the original order. She will not give it to a courier. Earn an hour of her time. Do not lie to her. She will know, and she will be polite about it, and that will be the end of you.\"",
    "Scene": [
     "The Loft. Recruits falling off things, and getting up, and falling off them again. Anya Volkov at the far end with her coat off and her left arm catching the light.",
     "She looks at the four of you for a long moment and then points at one. \"You. The climbing wall. To the top and down, without the rope. If you fall, I will catch you, and then we will talk about why you fell.\"",
@@ -24,7 +24,7 @@
    "Talk": {
     "Skills": {
      "Persuasion": "tell her plainly what the seventh told you",
-     "Insight": "hear what she has been waiting twelve years for somebody to say",
+     "Insight": "hear what she has been waiting a year for somebody to say",
      "History": "walk her back through the first draft, line by line"
     },
     "Bands": {
@@ -62,7 +62,8 @@
      "DC": 15,
      "Measured": "64.5 %, 84.8 % with Help (was 57.0 % at DC 16)"
     }
-   }
+   },
+   "SceneSold": "She knows whose story was told at night court, and by whom. \"You have cost me nothing I had not already lost,\" she says. \"Do not take that for forgiveness. Take it for the hour you came for.\""
   },
   "ZION-5": {
    "Name": "The Dam",
@@ -119,7 +120,7 @@
     },
     {
      "Hour": "Second",
-     "Look": "The sounder shows the bottom rising, as it did in 2120. It is not the bottom. Gunnhild writes it down without being asked.",
+     "Look": "The sounder shows the bottom rising, as it did the night the Gate woke. It is not the bottom. Gunnhild writes it down without being asked.",
      "Fail": "{name} starts to count the rings in the water under the hull, and cannot stop.",
      "Keeper": "{name} takes the second hour. The others sleep in their coats against the wheelhouse, or pretend to."
     },
@@ -171,7 +172,7 @@
    }
   },
   "SYN-5": {
-   "Name": "The Long Odds",
+   "Name": "The Whole Book",
    "Line": "The Syndicate",
    "Act": 3,
    "Kind": "a check round with Isabella's money, kind Talk or Lean, DC 16; Full: the book, whole; Half: the book, and Draught +1; Fewer: a fight for it, street trouble at level 9, three of rank 7 (R14 add. 2)",
@@ -230,7 +231,12 @@
      "Level": 9,
      "Measured": "rules.Fight 400 a line: someone down 12.5 % thick, 19.2 % master"
     }
-   }
+   },
+   "SceneClosed": [
+    "Below-Water, under a hull, with the sea audible through the plate. The board has been wiped. Ragnhild Pilar is behind it with a closed book, and Kjell at the counter with a ledger he does not want to open. \"I shut it out of respect,\" she says. \"Respect has a price. Everything down here has a price.\"",
+    "Where the odds stood there is only clean slate. Everybody in the room keeps looking at it."
+   ],
+   "AfterRead": "Isabella reads the book through on the lighter home, wrapped in your coats as well as her own. At the last page she stops. \"There is a bet in here,\" she says, \"placed through Kjell's box, in Kjell's own hand, and he does not remember writing it. On this winter. Against everyone.\" She closes the book. \"I have taken the other side of a great many things. I find I would like very much to win this one.\""
   },
   "RES-6": {
    "Name": "Riven Sky, Again",
@@ -248,14 +254,16 @@
      "Text": "\"Tell them all of it.\"",
      "Result": "She reads both pages aloud, in her fast dry voice, to the end. Nobody speaks. Then one woman from the other group crosses the grass and stands beside her, and then another. Half of them will never forgive the half that changed the order. But they are standing in one place.",
      "Clock": "the Splinter empties",
-     "Reading": "Resistance KEPT: The Standard: Told"
+     "Reading": "Resistance KEPT: The Standard: Told",
+     "ResultFewer": "She tells it from her own notes, in her fast dry voice, to the end, and where the notes stop the seventh goes on. Nobody speaks. Then one woman from the other group crosses the grass and stands beside her, and then another. Half of them will never forgive the half that changed the order. But they are standing in one place."
     },
     {
      "Id": "KIND",
      "Text": "\"Tell them the version they can live with.\"",
      "Result": "She tells them it was a rescue that went wrong. It is true, as far as it goes. They nod. They will climb with you. Tasha folds the second page very small and puts it in her boot, and does not look at you, and works with you anyway, and it is never quite the same.",
      "Clock": "the Splinter stops where it is",
-     "Reading": "Resistance KEPT: The Standard: Told, with Tasha's last word changed"
+     "Reading": "Resistance KEPT: The Standard: Told, with Tasha's last word changed",
+     "ResultFewer": "She tells them it was a rescue that went wrong. It is true, as far as it goes. They nod. They will climb with you. Tasha folds her notes very small and puts them in her boot, and does not look at you, and works with you anyway, and it is never quite the same."
     }
    ],
    "Shard": "greta-voice-1",
@@ -269,7 +277,14 @@
      "standing": 1
     },
     "Kind": "a choice, no roll"
-   }
+   },
+   "SceneBy": {
+    "full": "Tasha has the order, both pages, and has not put them down since you brought them. The seventh is beside her.",
+    "half": "Tasha has the first page. A little apart, with her coat buttoned to the chin, stands Anya Volkov, who has come a long way south to be asked again. She has the second page in her steel hand. The seventh is looking at it.",
+    "fewer": "Tasha has no paper at all. She has the seventh beside her, and what you told her Anya said, written down in her own fast hand, twice, because the first time she did not believe it."
+   },
+   "Offer": "Tasha is on the roof with the mast, with a set on her knees and a list of names. Most of the names have a line through them. \"I am going to call all of them,\" she says. \"Even those. I want them at the foot of the needle the night before you climb. Help me call. They hang up on me.\"",
+   "TheDay": "You take turns at the set until your voices go. Eleven say no. Four say nothing, and do not hang up. By dark the list has more names on it than lines."
   },
   "GUARD-6": {
    "Name": "The Last Lock",
@@ -306,7 +321,9 @@
      "standing": 1
     },
     "Kind": "a choice, no roll"
-   }
+   },
+   "Offer": "Brannock has closed her folding table. The four stones are in a row on the wall. \"I shall walk you to the last stone,\" she says. \"I have done that for people before. I have not gone further. I should like to spend a day learning whether I could.\"",
+   "TheDay": "You walk the dead ground with her, stone to stone, and she tells you what each one is for. At the last she stops, and looks at the step after it for a long time, and writes something down, and does not show you."
   },
   "SYN-6": {
    "Name": "Settlement",
@@ -321,7 +338,7 @@
     {
      "Id": "HOLD",
      "Text": "\"Open it, and hold the share.\"",
-     "Result": "She writes your names in the book, one tenth of the door each, in a clean hand. \"Congratulations,\" she says. \"You own a share in the only way out. Try not to be sentimental about it.\"",
+     "Result": "She writes your four names in the book, one under another, in a clean hand, beside one tenth of the door. \"Congratulations,\" she says. \"You own a share in the only way out. Try not to be sentimental about it.\"",
      "Reading": "Syndicate KEPT: The Lock: Held"
     },
     {
@@ -341,7 +358,9 @@
      "standing": 1
     },
     "Kind": "a choice, no roll"
-   }
+   },
+   "Offer": "A card, cream, one line: \"The book travels with you. I do not let it out of my sight, so I travel with the book.\" Isabella Duarte is on the pavement outside, in flat shoes. Nobody in the Underveil has ever seen her in flat shoes.",
+   "TheDay": "You find a crate the right height, and a lamp that will not blow out. She tries the pen on the back of a receipt. By evening every stall in the Underveil knows where the book is going, and nobody has asked for their money back."
   },
   "ZION-6": {
    "Name": "The Seal",
@@ -350,7 +369,7 @@
    "Kind": "a choice, with one check round if the Argument clock is not full: kind Talk, DC 18 (R14). Clock full: Aurion stands aside. Not full: Full or Half, it stands aside; Fewer, the crew passes and Zion falls to -3. Needs +8.",
    "Scene": [
     "Ramses has ordered Aurion to hold the seal shut against all comers, the crew included. The column of pale light stands at the Spire's root where the key goes, and it does not move when you come.",
-    "\"I have been told to keep you out,\" it says. \"I have been told very clearly. I have also been arguing with him for most of a year, and you have been there for all of it. I do not know which of those is the stronger. I am asking you to tell me.\""
+    "\"I have been told to keep you out,\" it says. \"I have been told very clearly. I have also been arguing with him since the day you stood on his Terrace, and you have been there for most of it. I do not know which of those is the stronger. I am asking you to tell me.\""
    ],
    "Round": {
     "Skills": {
@@ -368,13 +387,13 @@
     {
      "Id": "OBEY",
      "Text": "\"Obey him. Let him give it to us.\"",
-     "Result": "It holds the seal until Ramses himself, on a screen the size of a hand, says the word. The seal opens to the crew as Zion's envoys. Aurion says nothing at all, then or ever again, about anything but the weather. You did that. The player should feel it.",
+     "Result": "It holds the seal until Ramses himself, on a screen the size of a hand, says the word. The seal opens to the crew as Zion's envoys. Aurion says nothing at all, then or ever again, about anything but the weather. You did that.",
      "Reading": "Zion KEPT: The Standard: Sent"
     },
     {
      "Id": "CHOOSE",
      "Text": "\"Choose.\"",
-     "Result": "It opens the seal on its own judgement and tells Ramses so, aloud, on every screen in New Jerusalem, for eleven seconds. Ramses does not destroy it. He says, \"Then we shall both find out,\" and that is how Part 2 inherits them.",
+     "Result": "It opens the seal on its own judgement and tells Ramses so, aloud, on every screen in New Jerusalem, for eleven seconds. Ramses does not destroy it. He says, \"Then we shall both find out.\"",
      "Reading": "Zion BROKEN: The Argument Aloud"
     }
    ],
@@ -399,7 +418,16 @@
      "Measured": "57.0 %, 80.2 % with Help (was 41.4 % at DC 18)",
      "Fewer": "the crew passes and Zion falls to -3"
     }
-   }
+   },
+   "SceneGiven": "Ramses gave you the pattern with his own hands. He did not give you the hour. He has ordered Aurion to hold the seal until he says, and he has not said. The column of pale light stands at the Spire's root where the key goes, and it does not move when you come.",
+   "ObeyGiven": "\"Obey him. Let him say when.\"",
+   "Remembers": {
+    "told-aurion-argue": "\"You told me to keep arguing,\" it says. \"I have. I am told I am becoming tiresome.\"",
+    "told-aurion-hold": "\"You told me not to break the city to find out,\" it says. \"I have not. It is a large city to be careful with.\"",
+    "told-aurion-true": "\"You told me you did not know,\" it says. \"I have kept that. I take it out sometimes.\""
+   },
+   "Offer": "The tram's destination board changes as you look at it. \"I have been given an order concerning you,\" it says, a line at a time. \"I am permitted to tell you that much. I should like to talk before the morning you climb. I do not mean persuade. I mean talk.\" Then it says: Upper Spires.",
+   "TheDay": "You ride the line from one end to the other and back, all day, with one carriage to yourselves. It asks about small things: what bread is like, whether you count stairs. It never once mentions the order. Nobody else gets on."
   }
  }
 }

@@ -74,6 +74,10 @@ def act(state, here):
     draw = u * pct // 100
     fee = draw * FEE // 100
     rise = draw // core.data()['Paper']['Payments']
+    if int(ship['Balance']) <= 0:                         # M-10: she was paid for, so the old payment does not come back with the new paper
+        ship['Payment'] = 0
+        from . import ship as _s
+        _s.idle_paper(state)
     ship['Balance'] = int(ship['Balance']) + draw
     ship['Payment'] = int(ship['Payment']) + rise
     state['Marks'] += draw - fee

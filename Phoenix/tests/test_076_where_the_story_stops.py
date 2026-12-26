@@ -57,7 +57,10 @@ class WhereItStops(unittest.TestCase):
                     x = nights.now(c)
                     way = r.choice([o['cmd'] for o in city.options(c) if o['cmd']])
                     out += city.act(c, way)
+                    if (nights.now(c) or {}).get('mid'):                  # 0.10.2: it stops once and asks
+                        out += city.act(c, 'night press')
                     ends = {nights.said(x, k) for k in (('won', 'lost', 'Full') if x['kind'] in ('street', 'beast') else ('won', 'lost'))}
+                    ends |= {w for k in nights._MORE.get('ways', {}).values() for w in k['Full']}      # 0.9.6: each way out has its own
                     self.assertTrue(way in ('night pay', 'night run') or ends & set(out), (way, out[-6:]))
                 ev = c['last_event']
                 if ev and ev['kind'] == 'kill squad':
@@ -67,7 +70,7 @@ class WhereItStops(unittest.TestCase):
         self.assertEqual(met, {'a shakedown', 'a pickpocket', 'a stray Hollowback', 'kill squad'})
 
     @unittest.skipIf(pygame is None, 'pygame is not installed')
-    def test_the_top_line_rests_once_a_day_and_covers_nothing(self):
+    def test_the_top_line_never_says_the_story_rests(self):
         pygame.init()
         scr = pygame.display.set_mode((cityview.W, cityview.H))
         v = cityview.View(scr, c=city.new_city(seed=4, credits=400))
@@ -93,13 +96,9 @@ class WhereItStops(unittest.TestCase):
         v.c['act_over'] = True
         self.assertFalse(says())                                              # 0.8.0: it goes on to New Jerusalem
         v.c['act2_over'] = True
-        here = 0
-        for d in v.c['data']['Districts']:                                    # beside every name it has room for
+        for d in v.c['data']['Districts']:
             v.c['at'], v.c['part'] = d['Id'], 1
-            here += says()
-        self.assertGreaterEqual(here, len(v.c['data']['Districts']) - 1)      # one name is too long to share the line
-        v.c['part'] = 2
-        self.assertFalse(says())
+            self.assertFalse(says())                                          # 0.9.0: and north, and home, and up
 
     def test_a_city_saved_past_act_1_opens(self):
         c = city.new_city(seed=5, credits=400)

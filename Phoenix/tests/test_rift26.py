@@ -21,9 +21,9 @@ def labels(c):
 class Key1(unittest.TestCase):
     def test_two_buttons_with_the_words(self):
         L = labels(C(340))
-        self.assertIn('A: Pay it in credits.', L['need KEY-1 A1'])
+        self.assertIn('Pay it in credits.', L['need KEY-1 A1'])
         self.assertIn('300 credits, counted out', L['need KEY-1 A1'])
-        self.assertIn('A: Owe him the favour.', L['need KEY-1 A2'])
+        self.assertIn('Owe him the favour.', L['need KEY-1 A2'])
         self.assertNotIn('need KEY-1 A', L)
 
     def test_no_pay_button_when_you_cannot(self):
@@ -62,7 +62,7 @@ class Mutation(unittest.TestCase):
         x = rules.add_strain(h, rules.Dice(1), 1, why='test')[0]
         self.assertTrue(x['mutated'])
         t = rules.mut_text(x)
-        self.assertIn('The gift: ', t); self.assertIn('The mark: ', t)
+        self.assertIn('The gift, ', t); self.assertIn('The mark, ', t)
         self.assertEqual(h['mutation_list'][0]['Gift'], x['gift'])
         self.assertEqual(h['mutations'], 1)
 

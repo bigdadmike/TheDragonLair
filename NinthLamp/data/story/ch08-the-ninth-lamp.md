@@ -20,6 +20,7 @@ Replies:
 ### Scene 2: The Receiver On The Road
 
 A woman in a grey shawl is coming the other way, alone, walking fast. When she sees your light she stops, and for a moment you think she will run. Then she comes on. It is Constance Fairbairn, the first Receiver, from the river. She is thinner. "You are going to Coldbrook," she says. "So was I. I have been counting it for him. I stopped at the number where my husband would be." She holds out her slate. "I cannot carry it any more."
+(With FLAG named-her-first) "You had my name before I gave it to you," she says. "That night on the stilts. I have thought about it all the way here. I am the one who has other people's names."
 
 Replies:
 
@@ -33,6 +34,7 @@ Replies:
 ### Scene 3: The Rise
 
 On the third night you come over the rise above Coldbrook and see it. The valley is full of the owed dead, drawn up in ranks along both banks of the stream, grey and patient and very still, as if someone had arranged them for a battle three hundred years ago and nobody had ever told them to stand down. There are more of them than there are people in Sevengates. Down by the stream one small fire is burning. Beyond it, on the far side of the valley, stands the great lamp of Coldbrook, dark.
+(With FLAG unwrapped-the-road-lamp) Behind you, very small, there is one light on the King's Road. You lit it. A good many of the ranks have turned their heads to look.
 
 Replies:
 

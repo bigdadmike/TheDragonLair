@@ -7,7 +7,7 @@ ROOT = os.path.dirname(HERE)
 sys.path[:0] = [ROOT, os.path.join(ROOT, 'view')]
 import pygame
 import play
-from clearance import rules, savekit, saves
+from clearance import VERSION, rules, savekit, saves, sheet
 from clearance.world import World
 
 OLD = os.path.join(HERE, 'saves_042')
@@ -200,6 +200,8 @@ class Pick(Case):
 
     def test_the_die_can_be_clicked_and_put_back(self):
         v = self.view(boot(own=True))
+        for x in v.w.team:
+            x['quirk'] = 'Echo'                                    # 0.4.12: whoever has Paper Sight reads the envelope without a roll
         self.click(v, v.play_btn_rect)
         self.assertTrue(v.pending)
         self.click(v, v.die_back_rect)
@@ -207,7 +209,7 @@ class Pick(Case):
         self.click(v, v.play_btn_rect)
         self.click(v, v.die_rects[16][0])
         self.click(v, v.play_btn_rect)
-        self.assertIn('(You roll 17.)', v.said)
+        self.assertTrue(any('d20 17 ' in x for x in v.said))
 
 
 class Read(Case):
@@ -278,12 +280,12 @@ class Keep(Case):
         self.assertTrue(v.cards()[0]['title'].startswith('Continue: Dora Quill'))
         self.key(v, pygame.K_RETURN)
         self.assertEqual((v.w.screen, v.w.scene), ('scene', 's1'))
-        self.assertIn('THE BRIEFING (DAMP, LEVEL 38)', v.said)
+        self.assertIn('THE BRIEFING (THE DAMP, LEVEL 38)', v.said)
 
     def test_go_home_keeps_the_same_debrief(self):
         v = self.view()
         self.start(v)
-        play_to(v.w, lambda w: w.screen == 'debrief' and 'order-said' in w.flags)
+        play_to(v.w, lambda w: w.screen == 'debrief' and 'order-said' in w.flags and 'next' in [c for _, c in w.options()])
         was = same(v.w)
         v.choose('end')
         v.draw()
@@ -327,6 +329,8 @@ class Keep(Case):
 
     def test_esc_puts_a_waiting_die_back_first(self):
         v = self.view(boot(own=True))
+        for x in v.w.team:
+            x['quirk'] = 'Echo'
         self.key(v, pygame.K_RETURN)
         self.key(v, pygame.K_ESCAPE)
         self.assertEqual((v.pending, v.menu), (None, False))
@@ -393,7 +397,7 @@ class Keep(Case):
         def wrap(state):
             text = json.dumps(state, sort_keys=True, ensure_ascii=False)
             return json.dumps(dict(env, state=state, check=savekit._digest(text)))
-        bad = ['', good[:len(good) // 2], '[]', '{}', wrap({}), wrap({'world': {}}), wrap(gone), good.replace('0.4.3', '9.9.9'), '\x00\x01']
+        bad = ['', good[:len(good) // 2], '[]', '{}', wrap({}), wrap({'world': {}}), wrap(gone), good.replace(VERSION, '9.9.9'), '\x00\x01']
         for text in bad:
             with open(path, 'w', encoding='utf-8') as f:
                 f.write(text)
@@ -446,7 +450,7 @@ class Old(Case):
             w, said = saves.world_from(j)
             got = json.loads(same(w))
             for k in j:
-                self.assertEqual(sorted(map(str, got[k])) if k == 'done' else got[k], sorted(map(str, j[k])) if k == 'done' else j[k], (f, k))
+                self.assertEqual(sorted(map(str, got[k])) if k == 'done' else [x for x in got[k] if not x.startswith('been-')] if k == 'flags' else got[k], sorted(map(str, j[k])) if k == 'done' else [sheet.in_hand(v) for v in j[k]] if k == 'team' else j[k], (f, k))      # 0.4.14: each class has something of its own in its hand
             self.assertTrue(said and all(isinstance(x, str) for x in said), f)
 
     def test_the_two_files_become_one_campaign(self):

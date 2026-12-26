@@ -165,7 +165,7 @@ class Gifts(object):
             return self._drain()
         if p['Name'] in ('Giant\'s Blow', 'Second Try'):
             t['Giant' if p['Name'][0] == 'G' else 'Again'] = True      # it is spent when it happens
-            self.log.append('%s puts both feet down: 1d10 more on the next blow that lands.' % k if p['Name'][0] == 'G' else '%s is not going to leave it at one try: the next roll of theirs that fails is thrown again.' % k)
+            self.log.append('%s puts both feet down: 1d10 more on the next blow that lands.' % k if p['Name'][0] == 'G' else ('%s is not going to leave it at one try', '%s has decided that once will not be enough', '%s takes a breath, and means to do it twice if it comes to that', '%s rolls both shoulders')[(self.round + h['Level']) % 4] % k + ': the next roll of theirs that fails is thrown again.')
             return self._drain()
         who = target if target in p['Who'] else self.best_of(p)
         if p['Name'] == 'Breath':

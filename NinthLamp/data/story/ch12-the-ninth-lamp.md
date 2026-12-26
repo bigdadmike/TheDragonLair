@@ -11,6 +11,9 @@ Sets: promise-no-crown, promise-to-his-face, promise-nobody-whole (what chapter 
 
 Brassey puts you ashore under the old capital at slack water and does not tie up. "I count boats," he says. "I will count this one back." The squares are empty now. Everybody who was standing in them has gone home to wait, or gone west with the dead. The oldest lamp stands where it stood, black, and under it the stair, and at the foot of the stair the sixth door. The scratch that said "Not yet" is gone. The stone is as smooth as if nobody had ever written on it.
 (With FLAG key-not-taken) The Toll Key is where you left it, on the step, with a little dust on it. Nobody else wanted it.
+(With FLAG named-aldwin) A broom is leaning on the wall at the top of the stair. The steps have been swept, all the way down, by somebody who has finished.
+(With FLAG knows-not-yet) You knew whose hand that was. You think now that he was not warning you off. He was keeping your place.
+(With FLAG door-guards-stood-down) The door's guards are on the stair still, backs to the wall, where they stood aside for you. They bow their heads as you go by. The last of them has kept your side of the step clear of dust.
 
 Replies:
 
@@ -24,6 +27,7 @@ Replies:
 The grey slope takes your weight. It is like walking on a frozen pond that has decided to trust you. The light is the inside of a pearl, and it comes from nowhere, and the hand-lamp looks small and yellow and honest in it. Shelves begin at once, on both sides, and go down farther than the eye does.
 (With FLAG ysmay-with-us) Ysmay walks a little ahead. With every twenty steps she is a year younger. By the first landing her coat has begun to be too big for her, and she will not look at her hands.
 (With FLAG ysmay-sleeps) The step of the oldest lamp was empty when you passed it. Her coat was folded on it. She has gone down ahead of you.
+(With FLAG looked-through) One of you has seen this before, through a black door on a cold hill: a long grey road, and very far down it somebody sitting under a lamp. It looked farther from there.
 
 Replies:
 
@@ -35,6 +39,8 @@ Replies:
 ### Scene 3: Your Own Shelf
 
 It is not far down. That is the first surprise: you had thought you would have to look for it. It is at the height of your hand, and dusted, and the label says, in the careful hand, "The Lamplighters of Wickmere Cross. In the order received." Everything the lamps took from you since the first night is here, each line folded once, each with the day written on it. There are more than you remember. That is what the lamps are for.
+(With FLAG left-the-shelf) You stood in front of a shelf like it once, in Mother Eluned's house, and kept your hands to yourselves. There was less on it.
+(With FLAG learned-where-it-goes) "It comes here," Mother Eluned told you. "Some of it is yours." She did not say that somebody would have dusted it.
 
 Replies:
 
@@ -100,6 +106,7 @@ Replies:
 ### Scene 7: One Line Each
 
 "And the last thing people ask for," he says, walking you back up to your own shelf, "is themselves. One line each. Not all of it. If I gave everything back the lamps would never have burned and you would never have got here; I have thought about that a great deal. But one. Chosen. Read aloud, here, where it can do no harm, and carried home."
+(With FLAG the-flour-wall) At the far end of the shelf is a row of small names that were never yours to lose. The miller of Aldersford wrote them on a wall once, all in one night, so that there would be somewhere for them to come home to. The king has dusted those as well.
 
 Replies:
 
@@ -139,6 +146,7 @@ When it is quiet again, the dead stand in a line that goes up the slope and out 
 Sitting on the bottom step of a ladder, with her chin on her knees, is a girl of nineteen in a sea-captain's coat much too big for her. It is Ysmay. She has every one of her years back. She looks as if she would give them all for a cup of tea and somebody to be cross with her.
 (With FLAG ysmay-with-us) "Do not say it," she says. "I walked down beside you and watched you not say it the whole way."
 (With FLAG offered-ysmay) "You offered to carry it for me," she says. "Nobody had. I have been sitting here trying to work out what that is worth. More than this." She holds up a young hand and looks at it with dislike.
+(With FLAG ysmay-stood-aside) "I stood aside for you, in the square," she says. "I had not done that for anybody. I thought that I would feel worse about it."
 
 Replies:
 

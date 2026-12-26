@@ -1,6 +1,7 @@
 """GEM-531: every new line can be read and every choice can be seen, in both windows. Walks 60 Preludes and 40 city lives."""
 import os
 import random
+import re
 import sys
 import unittest
 
@@ -109,17 +110,28 @@ class Everything(unittest.TestCase):
                     break
                 if sc == 'cut' and not v.reading:
                     v.do(r.choice(v.options())[1])
+                elif sc == 'crew' and not v.reading:                 # 0.8.2: two doors, on a page of their own (test_082)
+                    v.do('crew:iconic')
                 else:
+                    while v.roll:                                    # 0.8.5: a die of the player's own (test_085 looks at its page)
+                        a = v.roll['ask']
+                        v.do('die:%d' % r.randint(a['N'], a['N'] * a['Sides']))
+                    sc, read = v.st['Screen'], bool(v.reading)
+                    if sc in ('end', 'cut', 'crew', 'own') and not read:
+                        continue
                     opts = v.options()
-                    most = max(most, len(opts))
+                    most = max(most, len(opts)) if sc != 'grow' else most     # 0.10.0: that page has its own keys: Enter, and 1 to 6
                     v.die_t = 9.0
                     same = (sc, read, len(v.log) > 8, tuple(opts))
                     if same not in met:
                         met.add(same)
                         v.draw()
                         rows = [(b, c) for b, c in v.buttons if not c.startswith('log:')]
-                        self.assertEqual([c for _, c in rows], [c for _, c in opts], '%s, seed %d' % (sc, seed))
-                        faces.add((v.layout[0], v.layout[1].get_height()))
+                        if sc == 'roll' and not read:                # 0.8.5: the d20's own twenty numbers
+                            self.assertEqual([c for _, c in rows], ['die:%d' % i for i in range(1, 21)] + ['die:game', 'die:back'])
+                        else:
+                            self.assertEqual([c for _, c in rows], [c for _, c in opts], '%s, seed %d' % (sc, seed))
+                            faces.add((v.layout[0], v.layout[1].get_height()))
                         for i, (b, _) in enumerate(rows):
                             self.assertTrue(self.scr.get_rect().contains(b), (sc, b))
                             self.assertFalse(any(b.colliderect(b2) for b2, _ in rows[i + 1:]))
@@ -128,7 +140,7 @@ class Everything(unittest.TestCase):
                     else:
                         v.do(r.choice(opts)[1])
                 # every line that came of it can be read, on this screen, before anything else is done
-                if v.st['Out'] and not read and tuple(v.st['Out']) not in met:
+                if v.st['Out'] and not v.roll and not read and tuple(v.st['Out']) not in met:
                     met.add(tuple(v.st['Out']))
                     got = self.all_new_lines(v)
                     wd = 0
@@ -206,11 +218,12 @@ class Everything(unittest.TestCase):
                 v.at = None
                 live = [x for x in o if x['cmd'] is not None]
                 v.draw()
-                rows = [(b, c) for b, c in v.buttons if c != 'log:up']
+                rows = [(b, c) for b, c in v.buttons if not c.startswith('log:')]
                 self.assertEqual([c for _, c in rows], [x['cmd'] for x in live])
+                page = any(str(x['cmd']).startswith('gift take') or str(x['cmd']).startswith('gift trait') for x in live)      # 0.10.0: a page of its own, over the whole window
                 for b, _ in rows:
-                    self.assertTrue(self.scr.get_rect().contains(b) and b.y >= 150, (seed, step, b))
-                if step % 9 == 0:                                    # from the keyboard: each choice, whole
+                    self.assertTrue(self.scr.get_rect().contains(b) and (b.y >= 150 or page), (seed, step, b))
+                if step % 9 == 0 and not page:                       # from the keyboard: each choice, whole
                     for x in live:
                         v.key(Key(pygame.K_DOWN))
                         self.assertEqual(o[v.at]['cmd'], x['cmd'])
@@ -229,6 +242,12 @@ class Everything(unittest.TestCase):
                     for raw in v.said if not v.pages else []:
                         if not v.d and raw.startswith(city.district(v.c)['Name'].upper() + ', '):
                             continue                                 # the plate says it
+                        if raw.startswith('You: '):                  # 0.10.3: drawn, with the same numbers, where there is room for the picture
+                            Ink.seen = []
+                            v.draw()
+                            for n in re.findall(r'\d+ of \d+', raw):
+                                self.assertTrue(squash([n]) in squash(Ink.seen), (seed, step, raw, n))
+                            continue
                         self.assertTrue(all(w in text for w in raw.split()), (seed, step, raw))
         self.assertGreater(most, 17)
 

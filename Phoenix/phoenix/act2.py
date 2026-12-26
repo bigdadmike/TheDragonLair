@@ -7,8 +7,9 @@ data/act2_words.json (his missing lines of 12-22). What Gandor's papers left ope
 The city calls: door(c) and options(c) for the buttons, act(c, cmd) for 'act2 ...' and 'delve ...', on_dawn(c, out) every morning in New Jerusalem.
 State: c['act2'] = {'done': how many story days, 'arrived': day, 'flags': [], 'ask': the scene that waits for an answer or None, 'over': None | the way out}
        c['delve'] = {'id', 'i', 'wait'} while the crew is on a stair;  c['notice'], c['notice_day'];  c['been'] = what a city left behind looked like."""
+import copy
 import json, os
-from . import rules, rounds, nights
+from . import echoes, favour, flaws, grow, paths, rules, rounds, nights                      # act3 is asked for where it is needed: it asks for this file
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CITY = 'new_jerusalem'
@@ -34,6 +35,10 @@ PLAIN = {
     'late': 'Day {n} in New Jerusalem. Nobody has asked you to leave. They have asked if you are comfortable. Every clock moves a little further today.',
     'refused': 'The Terrace is closed to you while Notice of you stands at {n}. It is put very kindly.',
     'owed': '(You owe Ramses a favour. He has not said what it is.)',
+    'south': 'Take the skyrail to the Karnak field.',                      # 0.9.1: by hand, on a morning that began at Karnak
+    'papers': "Go back up the line for the court's papers, and come south again with them.",
+    'papers_got': "You ride back up the line for papers that let you near the stair. In the morning you come south again, with everybody else.",
+    'theft': 'Your goal: find the reliquary under the Terrace, and come out with the pattern of the hands that set the seal. Two things walk down there that you cannot beat. You can only get past them.',
     'thief_retry': 'You come up with nothing in your hands. Behind you, politely, every door in the net closes one by one. The reliquary is where it was.',
 }
 _S = {}
@@ -102,28 +107,34 @@ def door(c):
     return [{'cmd': 'act2 door', 'label': 'ACT 2: %s %s' % (D['button_each_morning'], tail), 'pct': None}]
 
 
-def travel(c, out):
+def put_away(c):
+    """What a city is remembered by, as a copy of its own (NetRunner 12-23 10:48: two cities were writing into one dict)."""
+    return copy.deepcopy(dict({'sq_band': {}}, **{k: c[k] for k in BEEN if k in c}))
+
+
+def travel(c, out, to=CITY, act_=2):
     """The crew, what it carries and what is thought of it go on. The city stays behind, as it stood."""
     city = _city()
-    c.setdefault('been', {})[c['data']['Id']] = {k: c[k] for k in BEEN if k in c}
-    c['data'] = D = city.load(CITY)
+    c.setdefault('been', {})[c['data']['Id']] = put_away(c)
+    c['data'] = D = city.load(to)
     day = c['day']
-    c.update({'act': 2, 'at': D['Start'], 'flux': {d['Id']: d['Flux'] for d in D['Districts']}, 'flux_day': {d['Id']: day for d in D['Districts']},
+    c.update({'act': act_, 'at': D['Start'], 'flux': {d['Id']: d['Flux'] for d in D['Districts']}, 'flux_day': {d['Id']: day for d in D['Districts']},
               'closed': {}, 'clocks': {k['Id']: 0 for k in D['Clocks']}, 'clock_day': {k['Id']: day for k in D['Clocks']}, 'clock_back': {}, 'clock_hold': {},
               'filled': [], 'met': [], 'heard': [], 'remembers': {}, 'reminded': [], 'quests': {}, 'after': {}, 'sq_band': {}, 'pressure': [], 'night_at': None,
               'notice': 0, 'notice_day': day, 'job': None})
-    for k in ('letter', 'act2', 'trouble_twice', 'leaving', 'clock_said'):
+    for k in ('letter', 'trouble_twice', 'leaving', 'clock_said', 'stair_held') + (('act2',) if act_ == 2 else ()):
         c.pop(k, None)
-    start(c)
-    city._note(c, 'ACT 2: %s' % D['Id'])
+    if act_ == 2:
+        start(c)
+    city._note(c, 'ACT %d: %s' % (act_, D['Id']))
 
 
 def go_home(c, out):
     """After the theft (Shakespeare; Gandor 12-22 11:35): back in Elysium Drift until Act 3, as the crew left it."""
     city = _city()
-    c['been'][c['data']['Id']] = {k: c[k] for k in BEEN if k in c}
+    c['been'][c['data']['Id']] = put_away(c)
     c['data'] = city.load('elysium_drift')
-    c.update(c['been'].pop(c['data']['Id']))
+    c.update(dict({'sq_band': {}}, **c['been'].pop(c['data']['Id'])))
     day = c['day']
     c.update({'act': 1, 'at': c['data']['Fixer']['At'], 'flux_day': {k: day for k in c['flux']}, 'clock_day': {k: day for k in c['clocks']}, 'closed': {}, 'pressure': [], 'night_at': None,
               'notice': 0, 'job': None})
@@ -136,6 +147,9 @@ def notice(c, n, why, out):
     """The city's heat, 0 to 5. It is not standing: a crew can be trusted and noticed."""
     if not c['data'].get('Heat') or not n:
         return
+    if c['data']['Heat'] == 'Draught':                             # 0.9.0: Havnholm's heat, on the same rules, with its own words
+        from . import act3
+        return act3.draught(c, n, why, out)
     was = c.get('notice', 0)
     now = max(0, min(5, was + n))
     c['notice_day'] = c['day']
@@ -159,7 +173,7 @@ def heat_dc(c, at=None):
 
 def heat_dis(c, at=None):
     """Notice 3 and over: a minder. Stealth is at disadvantage in the public quarters, which is everywhere but the Karnak field."""
-    return ('Stealth',) if c['data'].get('Heat') and c.get('notice', 0) >= 3 and (at or c['at']) != KARNAK else ()
+    return ('Stealth',) if c['data'].get('Heat') == 'Notice' and c.get('notice', 0) >= 3 and (at or c['at']) != KARNAK else ()
 
 
 def dc(c, base, at=None):
@@ -181,7 +195,7 @@ def hesham(c):
     out = ['%s: "%s"' % (f['Called'], f['Lines'][city.rank(c)])]
     if c.get('notice', 0) >= 3:
         out.append(T('Notice', 'hesham_at_4' if c['notice'] >= 4 else 'hesham_at_3'))
-    return out
+    return out + echoes.once(c, 'hesham')                          # 0.10.2
 
 
 def on_the_way(c):
@@ -215,6 +229,9 @@ def quest_scene(c, q):
         return S[:1] + T('AfterAMission', 'nj5 answered')
     if q['Id'] == 'nj6' and 'the-lower-stair' in c['filled']:
         return [T('AfterAMission', 'nj6 stair clear', 'first')] + S[1:]
+    if q['Id'] == 'hv5' and c['missions'].get('Syndicate', 0) >= 5:   # 0.9.2 (by hand): the book was bought whole, and offered again the same afternoon
+        from . import act3
+        return act3.S('Closed') + S[2:]
     return S
 
 
@@ -327,24 +344,29 @@ def _rooms(c, did):
 def stair_help(c, did):
     """The words of the stair's Help button: who backs whom, round by round (Gandor 12-22 13:32: the stair has it like every other check round)."""
     who = []
+    paths.ground(c, True)                                               # 0.10.0 (by hand): it named Bex Harrow, and the walls made it Ivo Penhallow
     for r in _rooms(c, did):
         es = rounds.entries(c['crew'], r['Skills'])
         p = rounds.pair(es)
         t = '%s backs %s' % (es[p[0]]['name'], es[p[1]]['name']) if p else ''
         if t and t not in who:
             who.append(t)
+    paths.ground(c)
+    if not who:
+        return None
     return '  ...with Help in every round: %s (advantage)' % ', then '.join(who)
 
 
 def delve(c, did, out, i=0, help_=False):
-    """Costs as Vault 43's descent (R15): Half, a hit die for each who missed; Fewer, the crew chooses: two hit dice each or 1 Strain each."""
+    """Costs as Deep 43's descent (R15): Half, a hit die for each who missed; Fewer, the crew chooses: two hit dice each or 1 Strain each."""
     R = _rooms(c, did)
     c.pop('delve', None)
+    paths.ground(c, True)                                               # 0.10.0
     while i < len(R):
         r = R[i]
         if r['Look']:
             out.append(r['Look'])
-        es = rounds.entries(c['crew'], r['Skills'])
+        es = rounds.last(rounds.entries(c['crew'], r['Skills'])) if did == 'A2-5' else rounds.entries(c['crew'], r['Skills'])
         band, key, missed, _ = rounds.roll(c['dice'], es, dc(c, r['dc'], KARNAK), out, help_)
         out.append(rounds.said(r['Bands'], key, missed))
         i += 1
@@ -369,7 +391,7 @@ def _bottom(c, did, out):
 
 def _strain(c, h, why, out):
     for x in rules.add_strain(h, c['dice'], 1, why=why):
-        out.append('[ROLL] %s, the mutation die: d20 %d vs Strain %d. %s%s' % (h['name'], x['roll'], x['strain'], rules.mut_text(x) if x['mutated'] else 'Nothing yet.', rules.coil_note(x)))
+        out.append(rules.mut_said(h['name'], x))
     _city().sync_things(c)
 
 
@@ -411,11 +433,11 @@ def options(c):
     if did == 'A2-3':
         return [{'cmd': 'act2 A2-3 go', 'label': head + 'A general is buying bread, badly.', 'pct': None}]
     if did == 'A2-4':
-        return [{'cmd': 'act2 A2-4 go', 'label': head + 'Take the skyrail to the Karnak field.', 'pct': None}]
+        return [{'cmd': 'act2 A2-4 go', 'label': head + PLAIN['papers' if c['at'] == KARNAK else 'south'], 'pct': None}]
     if did == 'A2-5':
         late = 'the-lower-stair' in c['filled']
-        return [{'cmd': 'act2 A2-5 go', 'label': head + 'Go down (two check rounds, DC %d, then a fight%s)' % (dc(c, 15, KARNAK), '; the dig is there before you' if late else ''), 'pct': None},
-                {'cmd': 'act2 A2-5 help', 'label': stair_help(c, 'A2-5'), 'pct': None}]
+        return [{'cmd': 'act2 A2-5 go', 'label': head + 'Go down (two check rounds, DC %d, then a fight%s)' % (dc(c, 15, KARNAK), '; the dig is there before you' if late else ''), 'pct': None}] + ([] if not stair_help(c, 'A2-5') else [
+                {'cmd': 'act2 A2-5 help', 'label': stair_help(c, 'A2-5'), 'pct': None}])
     return [{'cmd': 'act2 A2-6 go', 'label': 'STORY: %s. Hear what it would take. (It costs no time. The choice takes the day.)' % P['Name'], 'pct': None}]
 
 
@@ -423,8 +445,8 @@ def _round_buttons(c, cmd, text, skills, base, at):
     es = rounds.entries(c['crew'], skills, heat_dis(c, at))
     d = dc(c, base, at)
     a, b, p = rounds.odds(es, d), rounds.odds(es, d, True), rounds.pair(es)
-    return [{'cmd': '%s go' % cmd, 'label': '%s (check round, DC %d)' % (text, d), 'pct': a['Full'], 'odds': a},
-            {'cmd': '%s help' % cmd, 'label': '  ...with Help: %s backs %s (advantage, check round, DC %d)' % (es[p[0]]['name'], es[p[1]]['name'], d), 'pct': b['Full'], 'odds': b}]
+    return [{'cmd': '%s go' % cmd, 'label': '%s (check round, DC %d)' % (text, d), 'pct': a['Full'], 'odds': a}] + ([] if not p else [  # 0.10.1 (NetRunner): with three of them on Paranoia there is nobody to back anybody, so no button
+            {'cmd': '%s help' % cmd, 'label': '  ...with Help: %s backs %s (advantage, check round, DC %d)' % (es[p[0]]['name'], es[p[1]]['name'], d), 'pct': b['Full'], 'odds': b}])
 
 
 def _means(c, P, head):
@@ -473,6 +495,7 @@ def act(c, cmd):
         if c['at'] == c['data']['Fixer']['At']:
             out.append(T('Door', 'zen'))
         out += T('Door', 'leaving')
+        favour.leaving(c, out)                                      # 0.10.2
         travel(c, out)
         out += T('Door', 'first_sight')
         out += level_up(c, ARRIVE_LEVEL)
@@ -489,6 +512,16 @@ def act(c, cmd):
     s = start(c)
     if v[1] == 'stand':                                           # the choice in the middle of a great fight
         then, res = nights.stand(c, v[2], out)
+        if res is None:                                           # 0.9.2: the stair's guard still stands, and asks again
+            return out
+        if then == 'A3-7':                                        # 0.9.0: the north stair asks the same question
+            from . import act3
+            act3.fought(c, res, out)
+            return out
+        if then == 'A3-6':                                        # 0.10.4: and so do the rivals
+            from . import act3
+            act3.collided(c, res, out)
+            return out
         if then == 'A2-6':
             _fled(c, res, out)
         else:
@@ -514,6 +547,8 @@ def act(c, cmd):
     did = v[1]
     P = W(did)
     out.append('%s.' % P['Name'].upper())
+    if did == 'A2-4' and c['at'] == KARNAK:
+        out.append(PLAIN['papers_got'])
     if did == 'A2-5' and 'GUARD-4' in c.get('stairs', []):
         out.append(T('Missions', 'the stair twice', 'A2-5 second, before the Scene'))
     for x in P['Scene']:
@@ -538,8 +573,9 @@ def level_up(c, to):
     if c['level'] >= to:
         return []
     c['level'] = to
-    c['crew'][:] = rules.resheet(c['crew'], to)
-    return ['LEVEL %d.' % to]
+    old = list(c['crew'])
+    c['crew'][:] = rules.resheet(old, to)
+    return ['LEVEL %d.' % to] + [rules.gains(grow.bare(a), grow.bare(b)) for a, b in zip(old, c['crew'])]
 
 
 def _A2_1(c, how, out):
@@ -586,9 +622,7 @@ def _A2_4(c, how, out):
     c['dice'].round_of(len(c['crew']))
     for h in c['crew']:
         b = rules.mod(h['con'])
-        r = rules.check(c['dice'], b, FIELD_SAVE, who=h['name'], skill='Constitution save', why='if it fails: 1 Strain, and the mutation die')
-        out.append('[ROLL] %s, Constitution save: d20 %d %+d = %d vs DC %d. %s' % (h['name'], r['d20'], b, r['total'], FIELD_SAVE, 'SUCCESS' if r['ok'] else 'FAILED'))
-        if not r['ok']:
+        if not flaws.asked(c, h, 'Constitution save', b, FIELD_SAVE, 'if it fails: 1 Strain, and the mutation die', out, flaws.lean(h, 'Constitution save')[0], tell=False):      # 0.10.0
             s.append(h)
     if len(s) < len(c['crew']):
         out.append(P['Arrive']['saved'])
@@ -647,16 +681,9 @@ def _take(c, how, out):
     w = next(x for x in P['Ways'] if x['Id'] == way)
     c['at'] = TERRACE
     if way == 'STOLEN':
-        from . import metasphere
-        out += P['DiveLooks']
-        dv = metasphere.bot(metasphere.start(metasphere.generate('%s|A2-6|%d' % (c['seed'], c['day']), 'deep', MEANS_NET[0], difficulty=city.table(c), sentries=MEANS_NET[1]), c['crew'],
-                                             seed='%s|A2-6|%d' % (c['seed'], c['day']), loose_page=city.has_thing(c, 'q46'), thimble=city.has_thimble(c)), 'careful')
-        if dv.get('loose_page_used'):
-            city.use_thing(c, 'q46')
-        city.sync_things(c)
-        res, _ = city.dive_result(dv)
-        out.append('The dive: %s.' % {'Full': 'in and out clean', 'Half': 'done, at a cost'}.get(res, 'it did not reach the reliquary'))
-        if res not in ('Full', 'Half'):
+        res = city.mission_dive(c, '%s|A2-6|%d' % (c['seed'], c['day']), MEANS_NET[0], MEANS_NET[1], out, looks=P['DiveLooks'],
+                                names=('a corridor of doors', 'a room that is the Terrace', 'the reliquary'), aim=PLAIN['theft'], got='it did not reach the reliquary')
+        if res == 'Fewer':
             out.append(PLAIN['thief_retry'])
             notice(c, 5, 'somebody was in the vault under the Terrace', out)
             return _day(c, out)
@@ -676,7 +703,7 @@ def _take(c, how, out):
         c['notice'], c['notice_day'] = 5, c['day']
         c['kill_day'] = c['day']
         c['hunt_quiet'] = max(c['hunt_quiet'], city.HUNT_QUIET)
-        res = nights.great(c, city.kill_squad_ranks(c['level']), FOES['skyrail'], 'the kill squad at the skyrail', 'skyrail', 'A2-6', out)
+        res = nights.great(c, city.CALM.get(min(10, c['level'])) or city.kill_squad_ranks(c['level']), FOES['skyrail'], 'the kill squad at the skyrail', 'skyrail', 'A2-6', out)
         if res:
             _fled(c, res, out)
         return
@@ -699,7 +726,8 @@ def _over(c, way, out):
     out += cut(c, P['CutsceneAfter'], way)
     if way == 'STOLEN':
         go_home(c, out)
-    out += T('Rests', 'after_stolen' if way == 'STOLEN' else 'lines')
+    from . import act3                                             # 0.9.0: the story goes on in the north
+    out += [T('Rests', 'after_stolen' if way == 'STOLEN' else 'lines')[1], act3.S('Door', 'rests')]
     out += city.add_influence(c, 1, 'an act finished')              # R8
     city._note(c, 'ACT 2 OVER: %s' % way)
     _day(c, out)

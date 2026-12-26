@@ -128,7 +128,7 @@ def options(state, here):
     if int(ex['Read']) < int(ex['Next']):
         sk = max(('Broker', 'Admin'), key=lambda s: sum(a for a, _ in core.skill_parts(trade.best(state, s), s)))
         o.append(('Read the floor for next month. (%s %d%%; once a cycle; one time in three it tells you something true)' % (
-            sk, core.odds(trade.best(state, sk), sk, r['ReadDc'])), 'ex:read'))
+            sk, core.odds_for(state, sk, r['ReadDc'], trade.best(state, sk))), 'ex:read'))
     return o + [('Back to the port.', 'sub:')]
 
 

@@ -177,9 +177,7 @@ def _deal(state, system, k):
 
 
 def _odds(state, skill, dc, who=None, extra=(), adv=0):
-    parts = core.skill_parts(who or state['Pc'], skill) + list(extra)
-    if state.get('Difficulty') == 'story':
-        parts.append((2, 'story setting'))
+    parts = core.check_parts(state, skill, who, extra)
     return dice.odds_adv(parts, dc, adv) if adv else dice.odds(parts, dc)
 
 

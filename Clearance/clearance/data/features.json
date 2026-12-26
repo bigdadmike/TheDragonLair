@@ -1,0 +1,59 @@
+{
+  "_about": "0.4.12 (Duet). What each class and each Quirk does in THIS game, word for word true to clearance/world.py. The book (book.json) also speaks to a table with a GM; those parts are not here until the game does them. Names are the book's.",
+  "Classes": {
+    "Courier": {
+      "1": "Signed For: where a form is about, you roll two dice for Etiquette, Athletics and Stealth, and keep the better. And once a mission, in a fight, you give your sealed item to whoever needs it: foes who attack them roll two dice, and keep the worse. It takes no turn.",
+      "2": "Short Cut: once a mission, on a check that everybody rolls for moving or queueing, you take the team through a corridor nobody has numbered. It simply goes well.",
+      "3": "Return to Sender: when an attack misses you, you are already somewhere else: +1 armour class against the next one."
+    },
+    "Technician": {
+      "1": "Have You Tried: in a fight with a machine, once a round, turn it off and on again. It saves with a d20, or loses its next turn. And two dice for Systems in a fight, always.",
+      "2": "Off Switch: once a mission, where a machine can be switched off, you switch it off. No roll.",
+      "3": "Spare Parts: after the first fight of a mission in which somebody was hurt, the one worst off gets back 1d8 + Intelligence hit points."
+    },
+    "Morale Officer": {
+      "1": "Pep Talk: in a fight, whoever has the fewest hit points gets 1d6 + Charisma to stand in front of them, as often a mission as your Charisma bonus, and once at least. Mandatory Fun: two dice for Persuasion, Etiquette and Performance, and you keep the better.",
+      "2": "Team Spirit: once a mission, when a check that everybody rolls goes as badly as it can, everybody rolls again, and the better round counts.",
+      "3": "Smile Quota: once a mission, when somebody else earns a Smile, you earn one as well."
+    },
+    "Hygienist": {
+      "1": "Thorough: +2 damage to every machine you hit.",
+      "2": "Mop Up: when you put a foe down, you go straight on to the next with a second attack.",
+      "3": "Spotless: two dice to stay on your feet on a wet floor, and you keep the better."
+    },
+    "Archivist": {
+      "1": "Cross-Reference: three times a mission, when one of you alone makes a check of Intelligence or Wisdom and misses it by 6 or less, you add 1d6 to it. Precedent: once a mission, you tell the others which of the choices on the table SUNNY has rewarded before.",
+      "2": "Lost in the Files: once a mission, on a check of Forms, Etiquette or History, you have the right form with you. It is one revision out of date, and it is accepted.",
+      "3": "Footnote: each round, the first foe to attack is reminded of a sub-clause, rolls two dice, and keeps the worse."
+    },
+    "Caterer": {
+      "1": "Second Helpings: once a mission, when you come to a new scene and somebody is hurt, everybody who is hurt eats, and gets back their own hit die.",
+      "2": "Hot Plate: once a mission, in a fight, throw something hot: 1d6 + Constitution damage, and it does not miss.",
+      "3": "Comfort Food: once a mission, when a teammate would be led away to the lift, they stay, with 2 hit points and a biscuit."
+    },
+    "Lift Attendant": {
+      "1": "Going Up: wherever there is a lift, a stair or a door, you roll two dice, and keep the better. Mind the Gap: nobody slips on a wet floor while you are there.",
+      "2": "Express: once a mission, a lift takes the team where it should not. No roll. It apologises the whole way.",
+      "3": "Doors Closing: once a mission, in a fight, a door shuts on a foe. It saves with a d20, or loses its next turn."
+    },
+    "Safety Steward": {
+      "1": "Hi-Vis: while you are on your feet, foes who attack anybody else roll two dice, and keep the worse. Clipboard: once a mission, you take a turn to mark the most dangerous foe, and everybody who attacks it rolls two dice, and keeps the better.",
+      "2": "Stand Clear: once a round, when a blow is meant for somebody at half their hit points or less, you step in and take it, as long as you have more than half of your own.",
+      "3": "Incident Report: once a mission, after a fight in which nobody needed a Spare, everybody earns a Smile."
+    }
+  },
+  "Quirks": {
+    "Machine Whisperer": "once a mission, in a fight with a machine, one of them does nothing on its next turn.",
+    "Forgettable Face": "the first Frown of a mission for being seen at something is not given. Nobody remembers that it was you.",
+    "Lucky": "the first check or attack of yours that fails in a mission is rolled again.",
+    "Second Opinion": "once a mission, ask before a check whether it will work. The answer is true.",
+    "Too Calm": "two dice for Etiquette, Queueing and Stealth, and on a wet floor. You look bored doing it.",
+    "Lift Sense": "you always know which way is down: two dice wherever there is a lift, a stair or a chute.",
+    "Quick Hands": "your first Sleight of Hand check of a mission succeeds without a roll.",
+    "Soothing Voice": "once a mission, in a fight, one foe stops for a round to listen.",
+    "Paper Sight": "your first check of Forms, Investigation or History in a mission succeeds without a roll (reading ink on paper, or spotting a label, mark or slip on anything else).",
+    "Small Fire": "once a mission, in a fight, a flame the size of a candle, right beside a foe: 2 damage, though never the last of its hit points, and it loses its next turn.",
+    "Damp Lungs": "you can hold your breath for ten minutes, and the first wet floor of a mission does nothing to you.",
+    "Echo": "you can speak in the voice of anybody you heard today: two dice for Deception, Performance and Persuasion."
+  }
+}

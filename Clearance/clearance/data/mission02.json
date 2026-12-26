@@ -31,6 +31,7 @@
     {
      "Id": "go",
      "Text": "Go down to level 33.",
+     "Say": "The lift counts the floors for you in a cheerful voice. At thirty-two it stops counting, and at thirty-three it opens its doors a little, looks out, and then opens them the rest of the way.",
      "Do": {
       "go": "s2"
      }
@@ -52,14 +53,15 @@
       "round": {
        "skills": [
         "Insight",
-        "Perception"
+        "Perception",
+        "Civics"
        ],
        "dc": 12
       }
      },
      "Full": "The team counts 214 Smiles, and notices that every one of them stops at the clipboard.",
      "Half": "You count 40, and a man asks very politely if you would mind not.",
-     "Fewer": "You count none, because the whole corridor has gone inside.",
+     "Fewer": "You count none, because the whole corridor has gone inside. When you put the clipboard away, it comes out again.",
      "Flag": {
       "Full": "count-214",
       "Half": "count-40",
@@ -92,6 +94,7 @@
     {
      "Id": "granny",
      "Text": "Knock at the open door that smells of toast.",
+     "Say": "The whistle stops. Somebody says \"It's open, love,\" and it always has been.",
      "Do": {
       "go": "s3"
      }
@@ -164,14 +167,27 @@
     ],
     "Hold": true,
     "Hit": "{foe} takes {who} gently by the elbow, apologising.",
+    "Hits": [
+     "{foe} helps {who} to sit down, harder than anybody needs to sit.",
+     "{foe} pats {who} on the back, and goes on patting.",
+     "{foe} asks {who} to breathe out, and then asks again, with both hands.",
+     "{foe} has a leaflet for {who} about this. It is rolled up tight.",
+     "{foe} gives {who} a hug. It is more hug than was needed."
+    ],
     "Down": "{foe} sits down on the floor and says \"thank you so much\".",
+    "Downs": [
+     "{foe} leans on the wall, thanks it, and slides down it.",
+     "{foe} asks for a moment, and takes it lying down."
+    ],
     "Talk": {
      "skills": [
-      "Persuasion"
+      "Persuasion",
+      "Medicine"
      ],
      "dc": 14,
      "Pass": "\"There is no problem here.\" The officers agree that there is no problem here, apologise, and leave.",
-     "Fail": "The officers are very sorry, and would like to help anyway."
+     "Fail": "The officers are very sorry, and would like to help anyway.",
+     "PassFew": "\"There is no problem here.\" The officer who is still standing agrees that there is no problem here, helps the other one up, apologises for both, and they leave."
     },
     "Wool": true,
     "Lost": "Everyone is at the lift. The officers say \"thank you so much\" and press the button.",
@@ -183,13 +199,22 @@
   "turned": [
    "SUNNY: \"Two hundred and fourteen Smiles! I knew it. I knew they were in there.\""
   ],
+  "invented": [
+   "SUNNY: \"Nine hundred and six Smiles! That is several more than there are people on level 33. How generously they must be doing it. Thank you, helpers. I shall not ask how you counted.\""
+  ],
   "else": [
    "SUNNY says nothing for slightly too long, then \"Thank you, helpers. I will look into it myself,\" and the lights on level 38 flicker once."
   ]
  },
  "Debrief": {
   "Say": [
-   "Somewhere on level 33 a kettle that should not exist goes on. Granny Pruitt remembers who was kind to her."
+   {
+    "If": [
+     "not turned"
+    ],
+    "Text": "Somewhere on level 33 a kettle that should not exist goes on. Granny Pruitt remembers who was kind to her.",
+    "Else": "Somewhere on level 33 a kettle that should not exist goes on."
+   }
   ],
   "SmileIf": {
    "turned": 1

@@ -311,7 +311,7 @@
    "Name": "The Lower Stair",
    "Line": "The Riftguard",
    "Act": 2,
-   "Kind": "a delve: three check rounds, kind Under, DC 15, 15, 17, costs as Vault 43's descent; then a defence at the door: street trouble at level 8, three of rank 6 (R14 add. 2)",
+   "Kind": "a delve: three check rounds, kind Under, DC 15, 15, 17, costs as Deep 43's descent; then a defence at the door: street trouble at level 8, three of rank 6 (R14 add. 2)",
    "Offer": "Brannock does not send a message. She is at the Karnak field herself, on the far side of the spoil heaps, in a digger's coat. \"The pattern's oldest point is at the bottom of this. I am going down. I would like you in front of me.\"",
    "Rooms": [
     {
@@ -378,7 +378,7 @@
       15,
       17
      ],
-     "Fewer": "the button as Vault 43's descent: two hit dice each, or 1 Strain each (R15 add. 5 item 4)",
+     "Fewer": "the button as Deep 43's descent: two hit dice each, or 1 Strain each (R15 add. 5 item 4)",
      "Measured": "84.9, 84.9, 73.1 %; at least one FEWER 47.3 %"
     },
     "Fight": {

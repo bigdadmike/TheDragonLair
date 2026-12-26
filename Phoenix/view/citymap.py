@@ -16,13 +16,17 @@ import sys
 
 import pygame
 
+import typeface
+
 BLACK, GLASS = (2, 3, 7), (14, 30, 46)
 CYAN, WHITE, VIOLET, RED, AMBER, DIM, GREEN, COLD = (70, 225, 255), (235, 248, 255), (165, 95, 255), (255, 60, 70), (255, 180, 70), (130, 136, 154), (90, 255, 160), (220, 230, 255)
-HOLDER = {'GridCorp': CYAN, 'Syndicate': AMBER, 'Resistance': COLD, 'Riftguard': VIOLET, 'Zion': (255, 96, 160)}
+HOLDER = {'Alliance': (120, 170, 255), 'GridCorp': CYAN, 'Syndicate': AMBER, 'Resistance': COLD, 'Riftguard': VIOLET, 'Zion': (255, 96, 160)}
 PLACE = {'the-upper-spires': (0.47, 0.06), 'the-forgotten-plaza': (0.54, 0.35), 'the-underveil': (0.47, 0.65), 'the-riftnet': (0.54, 0.94),      # three columns:
          'the-melted-circuit': (0.0, 0.50), 'the-blacklight-shipping-yards': (1.0, 0.20), 'the-outer-districts': (1.0, 0.52),
          'the-obelisk-ridge': (0.5, 0.0), 'the-terrace': (0.5, 0.29), 'the-dust-gate': (0.5, 0.71), 'the-karnak-field': (0.5, 1.0),             # New Jerusalem, 0.8.0
-         'the-old-city-archive': (0.0, 0.63), 'the-uplink-wards': (1.0, 0.36), 'the-circuit': (1.0, 0.65), 'the-scarab-yards': (1.0, 0.94)}                   # plates never meet
+         'the-old-city-archive': (0.0, 0.63), 'the-uplink-wards': (1.0, 0.36), 'the-circuit': (1.0, 0.65), 'the-scarab-yards': (1.0, 0.94),
+         'the-queens-hull': (0.5, 0.0), 'the-long-quay': (0.5, 0.36), 'the-below-water': (0.5, 0.68), 'the-gate-watch': (0.5, 1.0),           # Havnholm, 0.9.0
+         'the-founders-garden': (0.0, 0.20), 'the-works': (0.0, 0.74), 'the-loft': (1.0, 0.30), 'the-outer-moorings': (1.0, 0.76)}                   # plates never meet
 PW, PH = 214, 46                                                     # a district's plate, at full width
 
 
@@ -53,7 +57,7 @@ def layout(city, rect):
 
 def _band(n):
     from phoenix import city as C
-    return C.flux_band(n)
+    return C.flux_band(n), C.flux_word(n)                                # 0.9.0: the band lights the map; the word is the one the city's own lines use
 
 
 MIN_H = 250          # GEM-531: with less than this the plates sit on each other, and with none the window closed with an error
@@ -65,8 +69,8 @@ def draw(surface, rect, c, t=0.0, font=None, small=None):
     rect = pygame.Rect(rect)
     if rect.h < MIN_H or rect.w < MIN_H:
         return []
-    font = font or pygame.font.Font(None, 22)
-    small = small or pygame.font.Font(None, 18)
+    font = font or typeface.font(22)
+    small = small or typeface.font(18)
     night = C.night(c)
     data = c['data']
     inner = (0, 28, rect.w, rect.h - 30)
@@ -104,7 +108,7 @@ def draw(surface, rect, c, t=0.0, font=None, small=None):
         x, y = pos[did]
         r = pygame.Rect(x - PW // 2, y - PH // 2, PW, PH)
         flux = c['flux'].get(did, d.get('Flux', 0))
-        band = _band(flux)
+        band, word = _band(flux)
         closed = did in c.get('closed', {})
         rim = HOLDER.get(d.get('Holder'), DIM)
         pygame.draw.rect(base, k(GLASS, 0.8 if night else 1.15), r)
@@ -125,8 +129,8 @@ def draw(surface, rect, c, t=0.0, font=None, small=None):
             parts = name.split(' ')
             name = ' '.join(parts[:-2] + parts[-1:]) if len(parts) > 2 else parts[0]
         base.blit(font.render(name, True, WHITE if did == c['at'] else k(COLD, .82)), (r.left + 8, r.top + 6))
-        tag = 'CLOSED: the green tide' if closed else band if band != 'calm' else (d.get('Holder') or '')
-        tg = small.render(tag, True, k(GREEN, .9) if (closed or band != 'calm') else k(rim, .9))
+        tag = 'CLOSED: the green tide' if closed else word if word != 'calm' else (d.get('Holder') or '')
+        tg = small.render(tag, True, k(GREEN, .9) if (closed or word != 'calm') else k(rim, .9))
         base.blit(tg, (r.right - tg.get_width() - 8, r.bottom - 16))
         if did == c['at']:                                               # where the crew is
             p = 0.5 + 0.5 * math.sin(t * 4.0)

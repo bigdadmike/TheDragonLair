@@ -58,8 +58,8 @@ def launched_captain(ready_idx=0, seed=17):
 
 class TestGem112Sf00LevelsTalents(unittest.TestCase):
     def test_version_and_book_xp_table(self):
-        self.assertEqual(VERSION, '0.15.6')
-        self.assertEqual(BUILD, 'SF-96')
+        self.assertEqual(VERSION, '0.15.10')
+        self.assertEqual(BUILD, 'GEM-724')
         rows = talents.data()['Levels']
         self.assertEqual([r['Level'] for r in rows], list(range(1, 21)))
         # REV-01 CHANGE 1: next level costs current level * 100; total at L20 is 19,000 XP
@@ -221,7 +221,7 @@ class TestGem112Sf00LevelsTalents(unittest.TestCase):
         st['Fight']['Out'] = 2
         shipfight.act(st, 'close')
         if st['Fight']:
-            self.assertGreaterEqual(st['Fight']['Evade'], 1)  # +2 Quick Burn (or +1 if Signature Edge spent -1)
+            self.assertGreaterEqual(st['Fight']['EvadeWas'], 1)  # +2 Quick Burn (or +1 if Signature Edge spent -1)
         st['Fight'] = None
         st['Screen'] = 'port'
 

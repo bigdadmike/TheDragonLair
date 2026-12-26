@@ -1,0 +1,303 @@
+{
+ "_about": "0.10.3 (Duet, by hand, stand-ins). What a district is like when you come to it again. The first time you read the city file's own line (Shakespeare's), after that the next of these, in order, one a day. city.sight(). \"_thin\": the same for what a thin place looks like: the line of the city file, then these.",
+ "the-upper-spires": {
+  "Day": [
+   "The moving walks are full and silent. Everybody is reading the same page of something, and nobody turns it.",
+   "A window cleaner hangs two hundred floors up with a flask of tea, the only person up here who looks at the view.",
+   "They have changed the scent in the lifts. It is called Morning. A notice asks you to enjoy it."
+  ],
+  "Night": [
+   "Cleaners come up in the goods lifts as the last analysts go down. They do not look at each other. The lifts are timed so that they need not.",
+   "From up here the city is a circuit board with one dead corner. The dead corner is where you live."
+  ]
+ },
+ "the-outer-districts": {
+  "Day": [
+   "Somebody has painted a door on a wall where a door would be useful. By evening there will be a queue at it.",
+   "A shift comes off and a shift goes on, and for ten minutes the street belongs to the people carrying soup.",
+   "Washing on the reactor pipes. It dries in four minutes there, and everybody pretends that this is good for it."
+  ],
+  "Night": [
+   "Blue light under a shutter, and the spit of a torch. Whatever they are mending, they do not want it seen half mended.",
+   "Two dogs and a patrol go past each other, politely, each on its own side of the road."
+  ]
+ },
+ "the-blacklight-shipping-yards": {
+  "Day": [
+   "A crane has a crate in the air and no orders for it. It has been there since six. People walk round the shadow.",
+   "The customs officer is asleep with a pen in one hand, and wakes up exactly long enough to sign.",
+   "Rain on containers. Four thousand drums, and somebody whistling in the gap between two of them."
+  ],
+  "Night": [
+   "A ship comes in without lights, and nine men who were only smoking put their cigarettes out together.",
+   "The gulls are asleep on the crates that are warm. It is the easiest way to tell which."
+  ]
+ },
+ "the-forgotten-plaza": {
+  "Day": [
+   "A Zion envoy is feeding the pigeons. The pigeons go from there to the Alliance bench, and are fed again.",
+   "Somebody has put a flower in the dry fountain. All four sides are waiting to hear who it was.",
+   "Two old people play chess where the statue used to be. They have been listening to treaties for thirty years, and have never repeated one."
+  ],
+  "Night": [
+   "One lamp has gone out. Whoever is standing under it has thought about where to stand.",
+   "The pigeons are gone, and the benches are wet, and somebody has left a glove on each of two of them."
+  ]
+ },
+ "the-underveil": {
+  "Day": [
+   "A woman sells keys by weight. She does not know what they open, and says so, and sells them very well.",
+   "The trains go over, and every stall puts one hand flat on its goods until they have gone, and goes on talking.",
+   "Bao has moved the noodle cart two meters to the left. It is all anybody is speaking about."
+  ],
+  "Night": [
+   "Lamps on strings, and faces lit from underneath. Everybody looks like somebody they used to know.",
+   "The tea is stronger after dark, and so are the stories, and both cost a little more."
+  ]
+ },
+ "the-melted-circuit": {
+  "Day": [
+   "Somebody has won something at the back table and is trying to look as if they had lost it.",
+   "Two people who tried to kill each other on Tuesday are sharing a menu, because there is only one menu.",
+   "The sign outside has lost another letter. Nobody mends it. Everybody who needs to find the place has found it."
+  ],
+  "Night": [
+   "The music is a machine with a bad bearing. People have learned to dance to it.",
+   "It is full, and it is quiet, which happens when everybody in a room is listening to the same table."
+  ]
+ },
+ "the-riftnet": {
+  "Day": [
+   "A staircase of light goes up to a library that was switched off before you were born. The books are still being returned.",
+   "Somebody's birthday message has been going round in here for forty years, and is still looking for them.",
+   "The ruins have moved a little since last time. They always say that they have not."
+  ],
+  "Night": [
+   "It is in a listening mood. Your own footsteps come back to you a little after you have stopped.",
+   "Something very large goes by, two streets of data over, and all the small lights go out until it has."
+  ]
+ },
+ "the-queens-hull": {
+  "Day": [
+   "A fisherman and an ambassador are waiting on the same bench. The fisherman was here first, and will be heard first.",
+   "The awnings crack like sails, because they are sails. Clerks chase paper down the length of the deck.",
+   "The captain's chair is empty. The petitioners bow to it all the same, in case it is listening."
+  ],
+  "Night": [
+   "Braziers, and breath, and a line of people in furs getting shorter by one voice at a time.",
+   "The deck lights are off, so that the watch can see. It is remarkable how much more people say in the dark."
+  ]
+ },
+ "the-long-quay": {
+  "Day": [
+   "A gangway has slipped, and three stalls have gone on trading across the gap by throwing.",
+   "Somebody is paid to shout when the wake of something big is coming. They shout, and four hundred people lift one foot.",
+   "It smells of tar and frying. A crab has got out, and is being bargained for where it stands."
+  ],
+  "Night": [
+   "Ropes talk all along the quay. A lamp goes hull to hull, and somebody counts under their breath.",
+   "Behind the shutters people are eating. You can tell which hull is which by what comes through the boards."
+  ]
+ },
+ "the-works": {
+  "Day": [
+   "Two engineers are arguing in chalk on the deck, and a third is walking round the edge of it so as not to rub anything out.",
+   "Something in the third laboratory has just gone right. You can hear eleven people not shouting about it.",
+   "The cable drums are taller than you are. Somebody has hung a hammock inside one, and is in it."
+  ],
+  "Night": [
+   "A line is being held at its thinnest, by four people and a dial. Nobody looks up when you pass.",
+   "The water beside the hull is white and blue, right down. You could read by it. Somebody is."
+  ]
+ },
+ "the-loft": {
+  "Day": [
+   "A recruit steps off the edge of the hangar, and is gone, and comes back up, laughing in a way that has not decided what it is yet.",
+   "Harness straps are being sewn, by hand, by people who are going to trust them.",
+   "On the wall are names, in paint. A pot of the same paint stands under them, with the lid off."
+  ],
+  "Night": [
+   "Three pairs of boots stand by the hangar door, warm from the heater, for three people who are not back.",
+   "The heaters tick. A card game is going on without anybody caring who wins it. They are all listening to the sky."
+  ]
+ },
+ "the-below-water": {
+  "Day": [
+   "Somebody has drawn a line on the wall at the height of the sea outside. You are standing well under it.",
+   "The betting ring is taking money on whether the pumps will stop before Thursday. The man who mends the pumps has a stake.",
+   "A pawnbroker is polishing a medal, slowly, in case whoever left it walks past."
+  ],
+  "Night": [
+   "A singer, a stove, and a leak that somebody has put a brass bowl under, so that it is in tune.",
+   "The bars are full of people who say that they cannot sleep with a window. There are no windows."
+  ]
+ },
+ "the-gate-watch": {
+  "Day": [
+   "A warden is touching up the ward on the bow with a brush of nine hairs, and holding their breath for each stroke.",
+   "The trawlers lie in a ring, noses in, like cattle round something in the snow.",
+   "Everybody here talks a little more softly than they need to. After an hour so do you."
+  ],
+  "Night": [
+   "The bell. Then the time it takes for somebody to walk back from the bell and sit down.",
+   "No lamps on the inward side. They do not want anything down there to know how many of them there are."
+  ]
+ },
+ "the-founders-garden": {
+  "Day": [
+   "One of the lemons is ready. Three people have come to look at it, and have stayed for tea.",
+   "There is snow on the glass, and under it leaves, and a smell you had forgotten the word for.",
+   "The stove has been let go down a little, for the sake of the ones that like it cold. There is a list."
+  ],
+  "Night": [
+   "The glass has misted over. Somebody has drawn a small boat in it, from the inside.",
+   "The lamp, the page, the kettle. Nothing else on this water is so clearly at home."
+  ]
+ },
+ "the-outer-moorings": {
+  "Day": [
+   "A family is tying a house to the end of the row. It is not a boat, but it floats, and nobody has said no yet.",
+   "Somebody rows from hull to hull with bread, and with news, and charges only for the bread.",
+   "A clerk in a very small boat is asking everybody the same nine questions, and spelling the answers kindly."
+  ],
+  "Night": [
+   "A baby, somewhere, and then a second one, taking it up. The loudhailer stops for a moment, as if to hear.",
+   "Eleven new lights since last time. One of them blinks, and is answered from the shore, and stops."
+  ]
+ },
+ "the-obelisk-ridge": {
+  "Day": [
+   "A guide is explaining what the spires do. The guide has the words by heart, and has never asked.",
+   "The shadow of each spire falls on the foot of the next one. Somebody worked that out, a very long time ago, to the hour.",
+   "A school party is being told not to touch. One small hand is flat on the stone already, and its owner is listening."
+  ],
+  "Night": [
+   "One light is late. Only by a little. You find that you have been holding your breath for it.",
+   "Dew runs up the stone, not down. A gardener with a cloth has stopped trying to dry it."
+  ]
+ },
+ "the-terrace": {
+  "Day": [
+   "The line of petitioners moves forward one place. Everybody in it puts down the same foot.",
+   "A leaf has fallen in the channel. Two people in white are walking beside it, to see that it arrives.",
+   "Somebody in the line is weeping, tidily. A cup of water comes, with a card that knows their name."
+  ],
+  "Night": [
+   "The water has been turned down for the night. You had not known that it could be.",
+   "All the white has gone blue. A guard shifts from one foot to the other, and looks ashamed of it."
+  ]
+ },
+ "the-uplink-wards": {
+  "Day": [
+   "A door opens for you that is not yours. It waits, kindly, and then it understands, and shuts.",
+   "Someone is beating a carpet, in time, and three balconies up somebody else is beating another, in the same time.",
+   "A child asks you your name, and then looks puzzled, because the city usually says it first."
+  ],
+  "Night": [
+   "A single window is lit off the schedule. By the time you have reached the corner it is dark, and somebody is at the door of it, being asked if they are well.",
+   "The gardens water themselves at nine. The paths are empty by then. Nobody ever told anybody why."
+  ]
+ },
+ "the-old-city-archive": {
+  "Day": [
+   "An archivist is wearing gloves to turn a page, and no shoes, so as not to shake the floor.",
+   "A machine offers to read it all for you in an afternoon. Somebody has hung a coat over the machine.",
+   "They have found the end of a letter whose beginning they have had for eighty years. There is cake."
+  ],
+  "Night": [
+   "The shelves tick as the stone cools. An old man says goodnight to them by number.",
+   "Somebody has left a book open for you to find. Nobody at the desk remembers who."
+  ]
+ },
+ "the-scarab-yards": {
+  "Day": [
+   "Sixty Ley-Guard turn left. You hear one boot.",
+   "A Scarab is lying on its back with its plates off, and a very young mechanic is telling it that this will not take long.",
+   "The foundry opens its doors, and the whole yard goes orange, and then remembers that it is morning."
+  ],
+  "Night": [
+   "The furnaces are banked. Rows of helmets hang on rows of pegs, each with a name, each facing the door.",
+   "A sentry is saying something over and over, quietly. It is somebody's telephone number, from before."
+  ]
+ },
+ "the-circuit": {
+  "Day": [
+   "Somebody has fallen on the last corner, in front of nine thousand people, and nine thousand people have groaned as if it had been them.",
+   "They are selling flags for both sides from the same tray. The seller is hoarse from cheering for each.",
+   "A champion is signing arms. Close to, the hands shake."
+  ],
+  "Night": [
+   "Sweepers with wide brooms, and one runner without a rig, going round and round, slowly, for no time at all.",
+   "On the big screen the course turns a corner and waits, the way a dog waits, for somebody to come."
+  ]
+ },
+ "the-dust-gate": {
+  "Day": [
+   "A train is in. For a minute everybody is hugging somebody, and then everybody is arguing about bags.",
+   "A pilgrim is sweeping sand out of the station with a branch. Behind the branch the sand comes back in.",
+   "The coffee seller says that today's is better. It is the same coffee. You are only glad to be asked."
+  ],
+  "Night": [
+   "Sleepers in rows along the wall, each with one hand through the strap of what they own.",
+   "The last train goes out with its lights on and nobody in it. It does that every night. There is a form for it."
+  ]
+ },
+ "the-karnak-field": {
+  "Day": [
+   "The water queue has a second queue inside it, for shade. People change over without a word.",
+   "A basket comes up out of the hole on a rope, and everybody stops, and it is only stones, and they start again.",
+   "The foremen have painted a white line round the staircase. The diggers have moved their tents another ten paces back from it."
+  ],
+  "Night": [
+   "Somebody is singing in one of the tents, very low, to cover the other sound.",
+   "Frost on the awnings, in a desert, in rings. The rings are all round the same place."
+  ]
+ },
+ "_thin": {
+  "The conduits are singing. Everybody is pretending not to hear it.": [
+   "Every lamp in the street leans the same way, a little, like people listening.",
+   "The puddles have a tide. It is a small one. It goes out as you come.",
+   "A radio nobody has plugged in is giving the weather, for a day that has not come yet."
+  ],
+  "Breachlight runs along every wire. People are packing without discussing it.": [
+   "Doors stand open with nobody in them. There is a kettle still boiling, and the light in the steam is green.",
+   "Your shadow is late. Everybody's is. People have stopped looking down."
+  ],
+  "The hulls are all pulling the same way at their moorings, and there is no wind.": [
+   "The fish have come up to the surface, and are lying in rows, alive, all facing the Gate.",
+   "Somebody has thrown a line overboard, to measure. They have run out of line, and are tying on another.",
+   "Ropes that were tied on Tuesday have been untied, and are coiled, very neatly. Nobody did it."
+  ],
+  "The frost on the ropes has grown in rings. People are sleeping in their boots.": [
+   "Children are being taken across to the inner hulls, one at a time, by the hand, and told that it is a game.",
+   "The compasses have all been put in one box, and the box has been put in another box. You can hear it turning."
+  ],
+  "The water under the Watch is as flat as a plate. Nothing floats across it, and nobody says so.": [
+   "The stars are in the water before they are in the sky.",
+   "A warden drops a cork over the side, and watches it, and writes down which way it did not go.",
+   "The gulls go round. They go a long way round. You find that you have been doing it too."
+  ],
+  "The bell hums when nobody has touched it. They have wrapped the clapper in wool, and it hums anyway.": [
+   "The wards on the bows have gone soft at the edges, like wax near a stove. Somebody is going over them again, with both hands.",
+   "They have stopped talking softly. They have stopped talking."
+  ],
+  "The spires are humming. Everybody has agreed to call it the wind.": [
+   "Flags hang straight down. The people under them are holding on to their hats.",
+   "A door opens for nobody, and waits, and says good evening, and shuts.",
+   "The screens show the street as it was a minute ago. You watch yourselves arrive."
+  ],
+  "The water in the channels has begun to run uphill. The wardens are asking people, one at a time, whether they would like to go home.": [
+   "The lights have stopped keeping the schedule. It is the first time that anybody here has looked afraid of a lamp.",
+   "A voice from the wall asks everybody to be calm, by name. It has a great many names to get through, and it is hurrying."
+  ],
+  "The sand is standing up in lines. The diggers step over them without looking down.": [
+   "Every tent rope is humming, each on its own note. The diggers have hung cups on them, to break it up.",
+   "A handful of sand, thrown up, takes its time coming down. They have a game about it. Nobody has won lately.",
+   "The shadows of the spires do not quite reach the spires."
+  ],
+  "The lamps on the stair burn sideways. The night shift has not come out of its tents, and nobody has gone to fetch it.": [
+   "The foremen have stopped writing \"amber\". They have stopped writing.",
+   "All the water in the tank has gone to one side of it, the side nearest the hole."
+  ]
+ }
+}

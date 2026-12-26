@@ -29,13 +29,40 @@ GAP_SAY = {
 }
 
 
+class RollWanted(Exception):
+    """The player rolls their own dice, and this d20 is theirs. what: whose roll it is and what for."""
+    def __init__(self, what):
+        Exception.__init__(self, what)
+        self.what = what
+
+
+class SmileWanted(Exception):
+    """0.4.8 (Gandor's core rules, 5): a d20 has failed, and one Smile rolls it again. lines: the story so far; what: the roll that may go again."""
+    def __init__(self, lines, what):
+        Exception.__init__(self, what)
+        self.lines, self.what = lines, what
+
+
 class Dice(object):
     def __init__(self, seed=None):
         self.r = random.Random(seed)
         self.log = []
         self.forced = []
+        self.asking = False              # own dice: a d20 of the player's is taken from given, or asked for
+        self.mine = False                # the last die was put in by the player
+        self.shared = []                 # two dice for one check, one from the player and one from SUNNY: (as told, whose counted)
+        self.given = []                  # what the player rolled for this card; None is "SUNNY, you roll it"
 
-    def d(self, sides, what=''):
+    def d(self, sides, what='', yours=False):
+        if self.asking and yours and sides == 20:
+            if not self.given:
+                raise RollWanted(what)
+            v = self.given.pop(0)
+            if v is not None:
+                self.log.append((what, sides, v))
+                self.mine = True
+                return v
+        self.mine = False
         v = self.forced.pop(0) if (self.forced and sides == 20) else self.r.randint(1, sides)
         self.log.append((what, sides, v))
         return v
@@ -55,12 +82,21 @@ def prof(level):
     return 2 + (max(1, level) - 1) // 4
 
 
-def check(dice, bonus, dc, adv=0, what=''):
-    a = dice.d(20, what)
+def check(dice, bonus, dc, adv=0, what='', yours=False):
+    a = dice.d(20, what, yours)
+    both, mine = None, dice.mine
     if adv:
-        b = dice.d(20, what + ' (second die)')
+        b = dice.d(20, what + ', second die', yours)
+        both = (a, b)
+        if adv > 0 and mine != dice.mine and a != b:
+            dice.shared.append(('%d (of %d and %d)' % (max(a, b), a, b), 'you' if (a > b) == mine else 'SUNNY'))
         a = max(a, b) if adv > 0 else min(a, b)
-    return {'d20': a, 'total': a + bonus, 'ok': a + bonus >= dc, 'dc': dc, 'bonus': bonus}
+    return {'d20': a, 'total': a + bonus, 'ok': a + bonus >= dc, 'dc': dc, 'bonus': bonus, 'both': both}
+
+
+def said(r):
+    """The die as the story line tells it. With two dice it names both, so nobody wonders where the number came from."""
+    return '%d (of %d and %d)' % ((r['d20'],) + r['both']) if r.get('both') else '%d' % r['d20']
 
 
 def band(n_ok, n):
@@ -107,6 +143,14 @@ def smile(v, n=1, why=''):
     return ['SUNNY smiles at %s (%s). Smiles: %d.' % (v['name'], why or 'well done', v['smiles'])]
 
 
+TUBE = ('A pneumatic tube sighs. {who}, freshly printed, steps out.',
+        'The tube sighs. {who} steps out, still warm, and asks what was missed.',
+        'The tube coughs, and coughs again, and there is {who}, with one corner a little creased.',
+        'The tube does not want to open. {who} knocks from the inside, politely, until it does.',
+        '{who} steps out of the tube, and is asked, kindly, not to look behind.',
+        'There is a long sigh, and {who}. The tube says "Next", from habit.')
+
+
 def spare(v, dice, style='thick', double_gap=False):
     """s4 + CLR-15 #4: Mission 6 Vats promotional Free Spare rolls TWICE on the Gap table!"""
     out = []
@@ -125,8 +169,8 @@ def spare(v, dice, style='thick', double_gap=False):
     v['spares'] -= 1
     v['hp'] = v['max_hp']
     rolls_n = 2 if (double_gap or used_free) else 1
-    out.append('A pneumatic tube sighs. %s, freshly printed, steps out (Spares left: %d)%s.' % (
-        v['name'], v['spares'], ' [Vats Promotional Free Spare: roll Gap twice!]' if rolls_n == 2 else ''))
+    out.append('%s (Spares left: %d.)%s' % (TUBE[(v['spares'] + len(v['name'])) % len(TUBE)].format(who=v['name']), v['spares'],
+                                            ' It is the free one, from the Vats, so the Gap table is rolled twice.' if rolls_n == 2 else ''))      # 0.4.15 (by hand): one line, however many of you came out of it
     gaps = []
     for ri in range(rolls_n):
         g = dice.d(6, 'the Gap table' + (' (Vats bonus roll)' if ri == 1 else ''))
@@ -142,26 +186,34 @@ def spare(v, dice, style='thick', double_gap=False):
     return out
 
 
-def quirk_use(v, dice):
+def quirk_use(v, dice, yours=False):
     v['quirk_uses'] = v.get('quirk_uses', 0) + 1
     if v['quirk_uses'] == 1:
         return False, ['%s uses %s. Nobody seems to notice.' % (v['name'], v.get('quirk') or 'a Quirk')]
-    r = dice.d(20, 'was the Quirk seen')
+    r = dice.d(20, '%s, was the Quirk seen' % v['name'], yours)
     seen = r <= QUIRK_SEEN_ON
     return seen, ['[ROLL] Was it seen? d20 %d (seen on %d or less): %s.' % (r, QUIRK_SEEN_ON, 'SEEN' if seen else 'not seen')]
 
 
-def review(v, dice, smiles=REVIEW_SMILES):
+REVIEW_MOST = 5                                                                # Gandor 12-23 03:08: failed Reviews add up until one is granted, and no higher than this
+
+
+def review(v, dice, smiles=REVIEW_SMILES, yours=False):
     if v.get('smiles', 0) < REVIEW_SMILES or smiles < REVIEW_SMILES:
         return ['%s does not have the Smiles for a Review.' % v['name']]
     spend = min(v['smiles'], smiles)
     v['smiles'] -= spend
-    r = dice.d(20, 'the Review (%s)' % v['name'])
-    tot = r + (spend - REVIEW_SMILES)
+    r = dice.d(20, '%s, the Review' % v['name'], yours)
+    extra = spend - REVIEW_SMILES
+    more = v.get('reviews', 0)                                             # 0.4.10 (Gandor 12-23 01:36): a failed Review counts +1 towards the next
+    tot = r + extra + more
+    was = ' + %d for last time' % more if more == 1 else ' + %d for the last %d times' % (more, more) if more else ''
     if tot >= 10 and v['stars'] < STAR_MAX:
         v['stars'] += 1
-        return ['[ROLL] The Review (%s, %d Smiles): d20 %d + %d = %d. Granted: %s is now %d stars.' % (
-            v['name'], spend, r, spend - REVIEW_SMILES, tot, v['name'], v['stars'])]
-    return ['[ROLL] The Review (%s, %d Smiles): d20 %d + %d = %d. SUNNY will consider %s again another time.' % (
-        v['name'], spend, r, spend - REVIEW_SMILES, tot, v['name'])]
+        v['reviews'] = 0
+        return ['[ROLL] The Review (%s, %d Smiles): d20 %d + %d%s = %d vs 10. Granted: %s is now %d stars.' % (
+            v['name'], spend, r, extra, was, tot, v['name'], v['stars'])]
+    v['reviews'] = min(REVIEW_MOST, more + 1)
+    return ['[ROLL] The Review (%s, %d Smiles): d20 %d + %d%s = %d vs 10. SUNNY will consider %s again another time, and will remember having done so: +%d on the next.' % (
+        v['name'], spend, r, extra, was, tot, v['name'], v['reviews'])]
 

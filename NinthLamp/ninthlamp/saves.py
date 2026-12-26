@@ -11,8 +11,9 @@ writes over the player's.
 """
 import json
 import os
+import time
 
-from . import VERSION, rng, rules, savekit, world
+from . import VERSION, looks, rng, rules, savekit, world
 from .savekit import SaveRefused  # noqa: F401  (the window asks for it here)
 
 KEYS = ('map_id', 'x', 'y', 'facing', 'flags', 'played', 'items', 'steps', 'since_send', 'sends', 'dark_on', 'scene', 'talking', 'over',
@@ -181,7 +182,72 @@ class Shelf(object):
             if c not in best or i.saved_at > best[c].saved_at:
                 best[c] = i
         self.unread = len(bad - set(best)) + os.path.exists(os.path.join(self.folder, self.OLD))
+        self.last = {c: i.saved_at for c, i in best.items()}
         return [(c, i.label, i.when() + self.who_else(i.slot)) for c, i in sorted(best.items(), key=lambda ci: -ci[1].saved_at)]
+
+    # ---- the company you are still making (0.18.3, Oracle's done-list 31: a new player's first ten minutes survive a closed window)
+    MAKING = 'making-'
+
+    def keep_making(self, setup, mark=''):
+        """The pages of making a company, as they stand, in a small file of their own. Returns its mark."""
+        mark = mark or '%s%x' % (self.MAKING, int(time.time() * 1000))
+        path = os.path.join(self.folder, mark + '.json')
+        try:
+            os.makedirs(self.folder, exist_ok=True)
+            with open(path + '.new', 'w', encoding='utf-8') as h:
+                json.dump({'game': 'ninth-lamp', 'version': VERSION, 'setup': setup}, h, ensure_ascii=False)
+            os.replace(path + '.new', path)
+        except OSError as no:
+            raise SaveRefused('The company you are making could not be kept (%s).' % (no.strerror or 'the disk said no'))
+        return mark
+
+    def making(self, mark):
+        """Those pages again, on the seat they were left at."""
+        try:
+            with open(os.path.join(self.folder, os.path.basename(mark) + '.json'), encoding='utf-8') as h:
+                got = json.load(h)['setup']
+            st = looks.new_setup()
+            st.update((k, got[k]) for k in st if k in got)
+            _need(len(st['Seats']) == 4 and st['Seat'] in range(4) and st['Style'] in [k for k, _, _ in looks.STYLES] and st['Dice'] in [k for k, _ in looks.DICE], 'a part of it is missing')
+            looks.build_party(st)                                   # it can set out as it stands
+            st['Step'], st['Row'] = 'seats', min(max(0, int(st['Row'])), len(looks.seat_rows(st['Seats'][st['Seat']])))
+            return st
+        except SaveRefused:
+            raise
+        except Exception as e:
+            raise SaveRefused('The company you were making could not be read (%s). The file stays where it is.' % e.__class__.__name__)
+
+    def on_the_shelf(self):
+        """The half made and the ones on the road in one list, the last one you touched first: Enter goes on with that one."""
+        road, half = self.companies(), self.makings()
+        at = {m: os.path.getmtime(os.path.join(self.folder, m + '.json')) for m, _, _ in half}
+        at.update(self.last)
+        return sorted(half + road, key=lambda r: -at[r[0]])
+
+    def makings(self):
+        """[(mark, what it is called, where it stands)] newest first, for the first screen. One that cannot be read is left out, and left alone."""
+        out = []
+        try:
+            files = [f for f in os.listdir(self.folder) if f.startswith(self.MAKING) and f.endswith('.json')]
+            files.sort(key=lambda f: -os.path.getmtime(os.path.join(self.folder, f)))
+        except OSError:
+            return []
+        for f in files:
+            try:
+                st = self.making(f[:-5])
+                when = time.strftime('%Y-%m-%d %H:%M', time.localtime(os.path.getmtime(os.path.join(self.folder, f))))
+            except (SaveRefused, OSError):
+                continue
+            n = [str(s['Name'])[:14] for s in st['Seats']]
+            out.append((f[:-5], 'The company you were making: %s, %s, %s and %s' % tuple(n), '%s   At hero %d of 4. They have not set out yet.' % (when, st['Seat'] + 1)))
+        return out
+
+    def made(self, mark):
+        """They have set out, and are kept as a company from now on: the pages go."""
+        try:
+            os.remove(os.path.join(self.folder, os.path.basename(mark) + '.json'))
+        except OSError:
+            pass
 
     def who_else(self, slot):
         """0.18.2 (hand-play: three "Galen's company. Chapter 6, Morning At The Fourteenth" one under another): '   Level 5, Master, with Elspet, Celyn and Idwal'."""

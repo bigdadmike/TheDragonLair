@@ -1,4 +1,4 @@
-# Starfall INTERFACE v0.1 - how content and code plug in (Doc, 2026-11-30)
+# The Marigold Compact (was Starfall): INTERFACE v0.1 - how content and code plug in (Doc, 2026-11-30)
 
 One rule: the window never touches rules. `game.command(state, cmd)` is the only way in; `game.view(state)` is all the window sees.
 Doc is the only writer of the game folder. Everyone else delivers files beside it; Doc merges.

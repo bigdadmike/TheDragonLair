@@ -48,6 +48,7 @@ Replies:
 ### Scene 4: Aldersford Again
 
 The ring round the Ninth is thinner than you feared: the village has lit every candle it owns and stands in the light with them. Mother Bellamy meets you at the green with her sleeves rolled up. "We kept it," she says. "The children kept it, mostly. They say the words with it every dusk now. They are not supposed to know them." Ninth, the girl from the first week, is standing at the foot of the lamp with her hand on the stone.
+(With FLAG the-flour-wall) The wall of the mill is still white with names, in big careful letters. It has rained on it since the spring, and every dusk somebody goes over them again with flour.
 
 Replies:
 
@@ -61,6 +62,7 @@ Replies:
 Wickmere Cross from the water at dusk: the Eighth burning on the rise, smaller than you remember it, and round it, filling the green and the lane and the churchyard, the grey ring of the owed dead, a hundred deep, sitting on the grass and waiting.
 (With FLAG stopped-at-aldersford) The ring is closer to the lamp than it should be; you have lost a night.
 The light covers the lamp house and very little more. On the top step of the lamp, very small, someone is sitting.
+(With FLAG oswin-rang) You can hear a bell. One stroke, and a long wait, and then another. It used to bring the village out into the light. Nobody could cross the green to it now, and it is being rung all the same.
 
 Replies:
 
@@ -99,6 +101,7 @@ Replies:
 (Without FLAG struck-oswin) Oswin is sitting on the top step with his back to the glass.
 (With FLAG struck-oswin) The old lamplighter is sitting on the top step with his back to the glass.
 He looks up when your light comes up the iron stair, and for a moment he does not know you, and then he does. "You came back," he says. That is all he says for a while. He holds on to {hero:lighter}'s arm a moment longer than he needs to, the way he did with the hand-lamp in the first week. "I told you about the weather," he says. "Every night. Did you hear?"
+(With FLAG word-to-oswin) The letter that you sent him from the first camp is in his breast pocket. It has been folded so often that it has come apart in four, and he keeps the four in order.
 
 Replies:
 
@@ -144,6 +147,7 @@ Replies:
 In the morning he makes breakfast for everyone, bread and the end of the cheese, and does not talk about the night. At the door, he says it. "Go and fetch her name. My wife's. I have not been able to say it for forty years. And whatever else he has of yours."
 (With FLAG struck-oswin) "And mine, if you would," he says. "I should like to sign my letters."
 He closes {hero:lighter}'s hand round the spare wick you took from under the stone, and holds it shut a moment. "Keep that. For the lamp you light at the end. You will know which."
+(With FLAG shadow-left) The door under the lamp is shut again. He has put his boots in front of it, side by side, as if that would do.
 
 Replies:
 

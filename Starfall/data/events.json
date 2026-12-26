@@ -37,7 +37,7 @@
     },
     {
      "Text": "\"I stay on the ferry to the end of the line.\"",
-     "Result": "",
+     "Result": "The end of the line is a mud flat and a tea stall. You drink the tea. On the tenth day after, somebody else sits in Greer's seat and does not look at you.",
      "Codes": [
       [
        "C-NOTHING",
@@ -79,7 +79,7 @@
     },
     {
      "Text": "\"I give him the purser's name, and nothing else.\"",
-     "Result": "",
+     "Result": "He says it back to you twice, to be sure of it. Two weeks later a card comes from Causeway with nothing written on it, and three sets of fingerprints.",
      "Codes": [
       [
        "C-NOTHING",
@@ -111,7 +111,7 @@
     },
     {
      "Text": "\"I copy the two files on my list and go.\"",
-     "Result": "",
+     "Result": "Four minutes. You put the grey folder back exactly as it lay. The service likes an agent who brings home what was asked for.",
      "Codes": [
       [
        "G-RANK",
@@ -121,7 +121,7 @@
     },
     {
      "Text": "\"I leave everything as it is and walk out on the white lamp.\"",
-     "Result": "",
+     "Result": "The lamp is still white when the street door closes behind you. You were never there, and for once that is true.",
      "Codes": [
       [
        "C-NOTHING",
@@ -163,7 +163,7 @@
     },
     {
      "Text": "\"I laugh, plead a ship to catch, and go.\"",
-     "Result": "",
+     "Result": "You are on the ferry before the cheese. The next morning Wace is found to have left no address, and no wine.",
      "Codes": [
       [
        "C-NOTHING",
@@ -251,7 +251,7 @@
     },
     {
      "Text": "\"I report that he talked about pay.\"",
-     "Result": "",
+     "Result": "It is filed under pay. Nobody reads that drawer.",
      "Codes": [
       [
        "C-NOTHING",
@@ -299,7 +299,7 @@
     },
     {
      "Text": "\"I read him the time of receipt, and I let him decide.\"",
-     "Result": "",
+     "Result": "He looks at the clock for a while. Then he gives the order himself, and does not look at you while he gives it.",
      "Codes": [
       [
        "C-NOTHING",
@@ -345,7 +345,7 @@
     },
     {
      "Text": "\"I ask to be excused as too junior to judge a plot.\"",
-     "Result": "",
+     "Result": "The senior member is glad to excuse you. The lieutenant watches you leave the table, and says nothing at all.",
      "Codes": [
       [
        "C-NOTHING",
@@ -387,7 +387,7 @@
     },
     {
      "Text": "\"I hold where I am and wait for the squad.\"",
-     "Result": "",
+     "Result": "The squad comes in with lamps, and there are eight of them, and he puts the hook down. Nobody is hurt. He looks at you as if you might have come sooner.",
      "Codes": [
       [
        "C-NOTHING",
@@ -433,7 +433,7 @@
     },
     {
      "Text": "\"I was at my station, sir. I saw a passage.\"",
-     "Result": "",
+     "Result": "He looks at you for some time, and writes nothing. The lower deck hears how you answered. So does he, every day until you leave.",
      "Codes": [
       [
        "C-NOTHING",
@@ -479,7 +479,7 @@
     },
     {
      "Text": "\"I go back to my own board.\"",
-     "Result": "",
+     "Result": "She sets a cup down beside you an hour later. Neither of you speaks of it. The dish stays where it is.",
      "Codes": [
       [
        "C-NOTHING",
@@ -555,7 +555,7 @@
     },
     {
      "Text": "\"I go back to the boat, seal it properly, and catch them up.\"",
-     "Result": "",
+     "Result": "It costs you four minutes. The station turns out to have died of a bad air plant and no raiders at all, and the sergeant says four minutes is cheap for a knee.",
      "Codes": [
       [
        "C-NOTHING",
@@ -601,7 +601,7 @@
     },
     {
      "Text": "\"I tell him the food is bad, and I sit down with my back against the door.\"",
-     "Result": "",
+     "Result": "The door does not move all night. Toward morning he says you snore. You do not hear how the court found, and you do not ask.",
      "Codes": [
       [
        "C-NOTHING",
@@ -619,7 +619,7 @@
    "Choices": [
     {
      "Text": "\"I keep the pistol. She would have laughed.\"",
-     "Result": "",
+     "Result": "It is lighter than it looks, and it pulls to the left. You learn to allow for that, as she must have.",
      "Codes": [
       [
        "G-KIT",
@@ -643,7 +643,7 @@
     },
     {
      "Text": "\"I carry the bag to the quartermaster. All of it.\"",
-     "Result": "",
+     "Result": "He counts it all out on the counter and signs for each thing. He holds the pistol up, looks at you, and writes down: one keepsake.",
      "Codes": [
       [
        "C-NOTHING",
@@ -685,7 +685,7 @@
     },
     {
      "Text": "\"Nothing to add, sir.\"",
-     "Result": "",
+     "Result": "The major waits a moment longer than he needs to, and closes the book. The medal goes in a drawer. The lieutenant never thanks you.",
      "Codes": [
       [
        "C-NOTHING",
@@ -731,7 +731,7 @@
     },
     {
      "Text": "\"I keep my shield up and my weapon as it is.\"",
-     "Result": "",
+     "Result": "Nobody fires. At four in the morning it rains, and the street goes home. The old man leaves the pipe leaning on your shield.",
      "Codes": [
       [
        "C-NOTHING",
@@ -773,7 +773,7 @@
     },
     {
      "Text": "\"I thank her and go in to supper.\"",
-     "Result": "",
+     "Result": "It is stew. Through the window you can see her under the lamp for a while, and then you cannot.",
      "Codes": [
       [
        "C-NOTHING",
@@ -821,7 +821,7 @@
     },
     {
      "Text": "\"I count forty crates of seed grain and go to supper.\"",
-     "Result": "",
+     "Result": "The count is right. There were forty. The envelope goes back into the coat, and you both know how much was in it.",
      "Codes": [
       [
        "C-NOTHING",
@@ -867,7 +867,7 @@
     },
     {
      "Text": "\"I stay aboard until it is over.\"",
-     "Result": "",
+     "Result": "It takes nine days. The cargo spoils on the sixth. Brigid Stroud nods to you afterwards, though not quite as she used to.",
      "Codes": [
       [
        "C-NOTHING",
@@ -909,7 +909,7 @@
     },
     {
      "Text": "\"I drink the tea, say I am sorry, and go.\"",
-     "Result": "",
+     "Result": "She thanks you for coming. At the door she asks you once more what it was worth, and you say you would have to look it up.",
      "Codes": [
       [
        "C-NOTHING",
@@ -955,7 +955,7 @@
     },
     {
      "Text": "\"I say I am not the right name for it.\"",
-     "Result": "",
+     "Result": "The captain says he quite understands. The clerk turns the page back round, slowly, so that you can see the number again as it goes.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1001,7 +1001,7 @@
     },
     {
      "Text": "\"I finish my drink and thank him for it.\"",
-     "Result": "",
+     "Result": "He folds the money away without any hard feelings. By the end of the week your bosun is wearing a new coat, and nobody asks him about it.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1047,7 +1047,7 @@
     },
     {
      "Text": "\"I plot the long way round and let the penalty fall.\"",
-     "Result": "",
+     "Result": "Three falls, and a penalty that eats the profit. The captain is up and about by the second. He reads your plot, and pats the table where the crosses are.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1095,7 +1095,7 @@
     },
     {
      "Text": "\"I put it back where it fell.\"",
-     "Result": "",
+     "Result": "It is gone within the hour. Nance Whitlock never mentions it, and gives you a fair price on the next thing you bring her, once.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1137,7 +1137,7 @@
     },
     {
      "Text": "\"I fetch the shoes.\"",
-     "Result": "",
+     "Result": "They are under the bunk, small and red. He puts them on the child himself. The tug is on time.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1183,7 +1183,7 @@
     },
     {
      "Text": "\"I finish the drink and leave the purse.\"",
-     "Result": "",
+     "Result": "The purse is still on the table when you look back from the door. So is he. He lifts his glass to you.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1229,7 +1229,7 @@
     },
     {
      "Text": "\"I throw in the towel and keep my teeth.\"",
-     "Result": "",
+     "Result": "Brom helps you out of the chalk. \"Sensible,\" he says. The small man in the good hat has already gone to talk to somebody else.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1275,7 +1275,7 @@
     },
     {
      "Text": "\"I say it is his page, not mine.\"",
-     "Result": "",
+     "Result": "She nods, and turns the book back. \"It is,\" she says. \"I only ask.\" The page is still open when you leave.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1369,7 +1369,7 @@
     },
     {
      "Text": "\"I file a new claim two rocks over.\"",
-     "Result": "",
+     "Result": "It is a poorer seam and it is all yours. In the spring the two of them blow a seal, and you are the nearest sled with air.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1461,7 +1461,7 @@
     },
     {
      "Text": "\"I sit on my ore and wait.\"",
-     "Result": "",
+     "Result": "Eleven days. You live on noodles and other people's opinions. The Combine puts back half of the fifth, and everybody says it was a victory.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1507,7 +1507,7 @@
     },
     {
      "Text": "\"I tell him I break plate. I do not read books.\"",
-     "Result": "",
+     "Result": "\"No,\" he says. \"I suppose you do.\" The next month there is a new foreman, who has eight fingers and signs what he is given.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1535,7 +1535,7 @@
     },
     {
      "Text": "\"I keep it in my kit, wrapped in a sock.\"",
-     "Result": "",
+     "Result": "It stays quiet in the sock. Some nights in the Long you take the glove off and hold it, and there is the note again, exactly where you left it.",
      "Codes": [
       [
        "G-KIT",
@@ -1545,7 +1545,7 @@
     },
     {
      "Text": "\"I put it back and close the seam.\"",
-     "Result": "",
+     "Result": "You pack the seam yourself and mark it as bad rock. For a week afterwards you catch yourself humming something with only one note in it.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1621,7 +1621,7 @@
     },
     {
      "Text": "\"I put the thesis in a drawer until next year.\"",
-     "Result": "",
+     "Result": "In a year it is still one chapter short, and so are you. The drawer sticks a little when you open it.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1663,7 +1663,7 @@
     },
     {
      "Text": "\"I tell her we did all we could, and I go to bed.\"",
-     "Result": "",
+     "Result": "It is true, and she thanks you for it. You sleep for eleven hours. You have never found out her name.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1709,7 +1709,7 @@
     },
     {
      "Text": "\"I write back, with thanks, and decline.\"",
-     "Result": "",
+     "Result": "A second letter comes, on the same paper, to say how much they admire your independence. Your old room is cold that winter.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1751,7 +1751,7 @@
     },
     {
      "Text": "\"I log it, repack the straw, and send it up.\"",
-     "Result": "",
+     "Result": "Somebody senior signs for it. You look for it in the catalogue the next year, under every heading you can think of.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1835,7 +1835,7 @@
     },
     {
      "Text": "\"I take the book and wish her well.\"",
-     "Result": "",
+     "Result": "It is a year overdue and she has paid the fine. She shakes your hand very correctly. You see her name once more, years on, on the crew list of a hauler.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1879,7 +1879,7 @@
     },
     {
      "Text": "\"I log it as a buoy, and we go home.\"",
-     "Result": "",
+     "Result": "The pilot turns the speaker off, and nobody turns it on again. Three tones, a gap, three tones. You still tap it on tables.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1921,7 +1921,7 @@
     },
     {
      "Text": "\"I file the report and take what comes.\"",
-     "Result": "",
+     "Result": "What comes is a form, and then a second form. Somebody has written on the second one: not the first. It is never explained.",
      "Codes": [
       [
        "C-NOTHING",
@@ -1967,7 +1967,7 @@
     },
     {
      "Text": "\"I hand in my sheets with the rest.\"",
-     "Result": "",
+     "Result": "The clerk ticks them off without looking. Years later you see your own hand on an Ostrel captain's wall, framed, with his name under it.",
      "Codes": [
       [
        "C-NOTHING",
@@ -2009,7 +2009,7 @@
     },
     {
      "Text": "\"I back out and log her as occupied.\"",
-     "Result": "",
+     "Result": "You leave a crate of coffee in the lock. The next scout to match with her finds the crate gone, and the lock swept.",
      "Codes": [
       [
        "C-NOTHING",
@@ -2027,7 +2027,7 @@
    "Choices": [
     {
      "Text": "\"I take every instrument apart and learn how it goes back.\"",
-     "Result": "",
+     "Result": "By the end of it there are four screws left over, and everything works. You keep the screws.",
      "Codes": [
       [
        "G-SKILL",
@@ -2051,7 +2051,7 @@
     },
     {
      "Text": "\"I keep the log and count the days.\"",
-     "Result": "",
+     "Result": "Three hundred and sixty five lines, all of them nearly the same. The relief keeper reads the first and the last and says, \"Good year, then.\"",
      "Codes": [
       [
        "C-NOTHING",
@@ -2093,7 +2093,7 @@
     },
     {
      "Text": "\"I watch him wipe the log, and I say nothing.\"",
-     "Result": "",
+     "Result": "He does it carefully, line by line. That night at supper everybody talks a little too loudly about the food.",
      "Codes": [
       [
        "C-NOTHING",

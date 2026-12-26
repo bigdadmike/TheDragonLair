@@ -21,6 +21,8 @@ def bot(seed, own=False, pick=0, style='thick'):
             game.act(st, 'dice:' + ('own' if own else 'game'))
         elif st['Screen'] == 'roll':
             game.act(st, 'typed:%d' % (11 + seed % 9))
+        elif st['Screen'] in ('own', 'grow'):                                  # 0.8.2: the pages of your own crew: the way on is the first
+            game.act(st, o[0][1])
         else:
             game.act(st, o[min(pick, len(o) - 1)][1])
     return st, seen, n

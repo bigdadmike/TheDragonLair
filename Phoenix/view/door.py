@@ -9,7 +9,14 @@ The rules of saving are in phoenix/saves.py. The browser copy has its own (web/w
 import os
 
 import pygame
+try:
+    import rift_0105_helpers as _R0105
+except Exception:
+    _R0105 = None
 
+
+import letters
+import typeface
 from phoenix import city, game, saves
 
 W, H = 1024, 720
@@ -32,14 +39,24 @@ def wrap(text, font, width):
     return out + ([line] if line else [])
 
 
+CREDIT = ('This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at '
+          'https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, '
+          'available at https://creativecommons.org/licenses/by/4.0/legalcode. This game is unofficial and is not approved or endorsed by '
+          'Wizards of the Coast. See CREDITS.txt.')      # Paralegal's sentence, word for word (GEM-723)
+UNDER = 'Six missions for four helpful people, a kind machine, and a lift that sings.'
+LAST_LINE = 'SUNNY: "Thank you, helper. That was all of it. Your file is closed, and it is a lovely file."'
+GONE_LINE = 'SUNNY closes the file, warmly. Somebody new can always ring the bell on level 39.'
+
+
 class Page(object):
     """Words and choices. options: [(label, answer)]. esc: the answer Esc gives (None: Esc does nothing here)."""
 
     def __init__(self, title, lines, options, esc=None, look=True):
         self.title, self.lines, self.options, self.esc, self.look = title, lines, options, esc, look
         self.at, self.buttons, self.rects, self.moved = 0, [], [], None
-        self.font, self.small, self.huge = pygame.font.Font(None, 26), pygame.font.Font(None, 23), pygame.font.Font(None, 56)
+        self.font, self.small, self.huge = typeface.font(26), typeface.font(23), typeface.font(56)
         self.pic = None
+        self.foot = ''                                               # small words under the box, where there is room for all of them
 
     def handle(self, ev):
         """The answer, or None while there is none."""
@@ -91,6 +108,8 @@ class Page(object):
             s.blit(self.font.render(ln, True, col), (x, y))
             y += 25
         y += 12
+        if self.foot:
+            draw_foot(s, self.foot, 60, box.bottom + 8, H - 8, W - 120)
         self.buttons = []
         mouse = pygame.mouse.get_pos()
         if mouse != self.moved:                                  # the pointer chooses only once it moves
@@ -107,6 +126,18 @@ class Page(object):
             self.rects.append(r)
             self.buttons.append((r, self.options[i][1]))
             y += 16 + 21 * len(lines)
+
+
+def draw_foot(s, words, x, top, bottom, wd):
+    """Small words along the bottom, or none when they do not fit. Returns the room they take."""
+    face = typeface.font(18)
+    rows = wrap(words, face, wd)
+    y = bottom - 15 * len(rows)
+    if y >= top:
+        for ln in rows:
+            s.blit(face.render(ln, True, DIM), (x, y))
+            y += 15
+    return 15 * len(rows)
 
 
 def ask(title, lines, options, esc):
@@ -203,6 +234,9 @@ class Keeper(object):
         elif a == 'again':
             self.fresh = True
             v.really('restart')
+        elif a and a.startswith('pocket:'):                        # 0.9.2: something for the next crew, and then the first screen
+            saves.put_in_pocket(self.shelf.folder, v.pocket_things()[int(a[7:])] if a[7:].isdigit() else None)
+            self.leave = 'front'
         elif a == 'f9':
             self.go_back(v)
         elif a == 'tocity':
@@ -218,6 +252,14 @@ class Keeper(object):
             self.answer(v, 'quit')
 
 
+def left_by_the_last(shelf, c):
+    """0.9.2: a new city's crew find what the last one put in a pocket, once."""
+    thing = saves.pocket(shelf.folder)
+    city.find_in_a_pocket(c, thing, seen=bool(saves.endings(shelf.folder)))
+    if thing:
+        saves.put_in_pocket(shelf.folder, None)
+
+
 def put_away(kind, label):
     return 'There is one kept: %s, %s. A new one takes its place, and its F5 save goes with it. The files are not deleted: they move to saves\\_Delete.' % (
         TITLES[kind], label)
@@ -227,7 +269,7 @@ def toast(s, v, width, y):
     """v.note: (words, when they go). A line in a small box, over everything, for as long as it takes to read."""
     if not v.note or v.t > v.note[1]:
         return
-    font = pygame.font.Font(None, 23)
+    font = typeface.font(23)
     lines = wrap(v.note[0], font, width - 60)
     wd = max(font.size(x)[0] for x in lines) + 28
     box = pygame.Rect((width - wd) // 2, y, wd, 12 + 20 * len(lines))
@@ -244,6 +286,8 @@ def note(v, words):
 def event(v, ev):
     """One event, for a window with a keeper. False when the player leaves."""
     k = v.keep
+    if _R0105 and _R0105.handle_fullscreen_key(ev, pygame):
+        return True
     if ev.type == pygame.QUIT:
         k.closed(v)
     elif v.ask:
@@ -271,37 +315,56 @@ def front(first, shelf, bad=()):
     if not good and not bad:
         return None
     order = [first] + [k for k in saves.KINDS if k != first]
+    over = any(k.kind == 'prelude' and k.label == 'finished' for k in good)
+    if over and any(k.kind == 'city' for k in good):               # 0.9.1 (Dexter): a finished Prelude is no longer what one goes on with
+        order = ['city', 'prelude']
     opts, seen = [], {}
     for kind in order:
         for k in [k for k in good if k.kind == kind]:
-            what = {'prelude': 'the Prelude', 'city': 'Elysium Drift'}[kind]
-            if kind not in seen:
-                opts.append(('Go on with %s: %s. (%s)' % (what, k.label, k.when), 'open:%s' % k.slot))
+            what = {'prelude': 'the Prelude', 'city': 'your crew'}[kind]
+            if kind == 'prelude' and k.label == 'finished' and kind not in seen:
+                opts.append(('Read the last page of the finished Prelude again. (%s)' % k.when if 'city' in seen else 'The Prelude is finished. Go on from its last page to Elysium Drift. (%s)' % k.when, 'open:%s' % k.slot))
+            elif kind not in seen:
+                opts.append(('Read a crew\'s last page again: %s. (%s)' % (k.label.replace('the end, ', '', 1), k.when) if k.label.startswith('the end') else 'Go on with %s: %s. (%s)' % (what, k.label, k.when), 'open:%s' % k.slot))
             elif k.at < seen[kind].at and k.own:                   # the F5 save, when the game has gone on since
                 opts.append(('Go back to your F5 save of %s: %s. (%s)' % (what, k.label, k.when), 'open:%s' % k.slot))
             seen.setdefault(kind, k)
     opts.append(({'prelude': 'Start a new Prelude.', 'city': 'Start a new city.'}[first], 'new:' + first))
     lines = [(b, AMBER) for b in bad] + ([('Your game was kept.', INK)] if good else [])
     lines.append(('It saves itself after every move. F5 keeps a moment of your own, and F9 goes back to it.', DIM))
+    lines += [(t, CYAN) for t in endings_seen(shelf.folder)]
     p = Page('CHILDREN OF THE RIFT', lines, opts + [('Leave.', 'quit')], esc='quit')
     p.kept = dict((k.slot, k) for k in good)
-    p.newest = seen
+    p.newest, p.foot = seen, CREDIT
     return p
+
+
+def endings_seen(folder):
+    """0.9.0: the endings this player has come to, by name; nothing until there is one. It never says that one was lost."""
+    from phoenix import act3
+    got = saves.endings(folder)
+    if not got:
+        return []
+    X = act3.T('Title')
+    return ['%s: %s.%s' % (X['title_page'].format(n=len(got)), ', '.join(act3.T('Endings', e, 'Name') for e in got), '' if len(got) == len(act3.ENDINGS) else ' The others: %s.' % X['blank'])]
 
 
 def welcome_city():
     """A new city asks what the Prelude asks: this page, and then who_rolls()."""
     w = game.data('cutscenes').get('Welcome', {})
-    lines = [(t, INK) for t in (w.get('Text') or [])[:3]] + [(w.get('Difficulty', {}).get('Ask', 'How do you want tonight to feel?'), AMBER)]
+    lines = [('New to Elysium Drift? Play Children of the Rift (the 3-day Prelude) first, or start here on Day 4 with a ready Level 6 crew.', CYAN)] + \
+            [(t, INK) for t in (w.get('Text') or [])[:3]] + [(w.get('Difficulty', {}).get('Ask', 'How do you want tonight to feel?'), AMBER)]
     lines.append(('It saves itself after every move. F5 keeps a moment of your own, and F9 goes back to it.', DIM))
-    return Page('ELYSIUM DRIFT', lines, [('%s. (%s)' % (n, say.strip()), 'style:' + k) for k, n, say in game.styles()], esc='quit')
+    p = Page('ELYSIUM DRIFT', lines, [('%s. (%s)' % (n, say.strip()), 'style:' + k) for k, n, say in game.styles()], esc='quit')
+    p.foot = CREDIT
+    return p
 
 
 def who_rolls():
     """The second question at the city's door (GEM-703). A crew from the Prelude has answered it already."""
     w = game.data('cutscenes').get('Welcome', {}).get('Dice', {})
     return Page('ELYSIUM DRIFT', [(w.get('Ask', 'Who rolls the dice?'), AMBER), (w.get('After', ''), INK),
-                                  ('Your own dice are for what your crew try. Fights and the city roll themselves, in sight.', DIM)],
+                                  ('Your own dice are for what your crew try. Fights in the city, and the city itself, roll in sight.', DIM)],
                 [('%s (%s)' % (x['Text'], x['Say']), 'dice:' + {'mine': 'own'}.get(x['Id'], x['Id'])) for x in w['Choices']], esc='back')
 
 
@@ -309,7 +372,9 @@ def show(screen, page):
     """A page until it is answered."""
     clock = pygame.time.Clock()
     while True:
-        for ev in pygame.event.get():
+        for ev in letters.events():
+            if _R0105 and _R0105.handle_fullscreen_key(ev, pygame):
+                continue
             if ev.type == pygame.QUIT:
                 return 'quit'
             a = page.handle(ev)
@@ -328,9 +393,13 @@ def run(first, seed=None, load=False, folder=None):
     """first: 'prelude' or 'city', by the icon. load: straight to the city that is kept (Play-ElysiumDrift --load)."""
     import city as cityview                                        # view/city.py and view/play.py: each asks for this file too
     import play
+    if _R0105:
+        _R0105.enable_windows_dpi_awareness()
     pygame.init()
     pygame.display.set_caption('Children of the Rift')
-    screen = pygame.display.set_mode((W, H))
+    import winicon                              # view/winicon.py: our icon, not the snake
+    winicon.put_on('elysiumdrift.ico' if first == 'city' else 'rift.ico')
+    screen = _R0105.open_scaled_window(pygame, (W, H), 'Children of the Rift') if _R0105 else pygame.display.set_mode((W, H), pygame.SCALED | pygame.RESIZABLE)
     shelf = saves.Shelf(folder or SAVES)
     bad = shelf.take_in_old()
     go = 'front'
@@ -364,6 +433,8 @@ def run(first, seed=None, load=False, folder=None):
                 continue
             c = city.new_city(seed=seed if seed is not None else new_seed(), credits=city.COLD_CREDITS, difficulty=style.split(':')[1])
             c['own_dice'] = who == 'dice:own'
+            city.ask_all(c)                                        # 0.10.0
+            left_by_the_last(shelf, c)
             go = cityview.loop(screen, cityview.View(screen, c=c), Keeper(shelf, fresh=True))
         elif go.startswith('open:'):
             slot = go[5:]
@@ -379,5 +450,6 @@ def run(first, seed=None, load=False, folder=None):
             go = (cityview if kind == 'city' else play).loop(screen, v, Keeper(shelf))
         elif go == 'carry':                                        # the Prelude is done: the same window opens the city with this crew
             c = city.from_prelude(play.CARRY.pop())
+            left_by_the_last(shelf, c)
             go = cityview.loop(screen, cityview.View(screen, c=c), Keeper(shelf, fresh=True))
     pygame.quit()

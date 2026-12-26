@@ -188,14 +188,19 @@ def options(state):
         node, cost, what = LEVELS[lvl + 1]
         if tech.done(state, node) and state['Marks'] >= cost:
             out.append(('Build level %d, %s. (%s)' % (lvl + 1, what.lower(), core.mk(cost)), 'op:level'))
-    if lvl >= 3 and tech.done(state, 'shop') and o['Good'] == 'ore' and o['Pile'] >= 2:
-        out.append(('Run the machine shop: %d lots of ore into %d of machinery, into the depot.' % (o['Pile'] // 2 * 2, o['Pile'] // 2), 'op:shop'))
+    if lvl >= 3 and tech.done(state, 'shop') and o['Good'] == 'ore' and _shop_lots(o):
+        out.append(('Run the machine shop: %d lots of ore into %d of machinery, into the depot.' % (_shop_lots(o) * 2, _shop_lots(o)), 'op:shop'))
     if lvl >= 4:
         if ship['Fuel'] < ship['MaxFuel']:
             out.append(('Fuel at cost. (%s)' % core.mk(_fuel_cost(state)), 'op:fuel'))
         if ship['Hp'] < ship['MaxHp']:
             out.append(('Repair the hull. (%s)' % core.mk((ship['MaxHp'] - ship['Hp']) * 400), 'op:repair'))
     return out + [('Back to the ship.', 'sub:')]
+
+
+def _shop_lots(o):
+    """Machinery the shop can make now: two of ore each, and no more than the depot has room for (it said 'holds 40' and took any number)."""
+    return max(0, min(o['Pile'] // 2, DEPOT_CAP - sum((o.get('Depot') or {}).values())))
 
 
 def _fuel_cost(state):
@@ -291,7 +296,7 @@ def act(state, parts):
                 out.append('%s is level %d now: %s. %s.' % (rock(state), lvl + 1, what_.lower(), core.mk(cost)))
     elif what == 'shop' and mine(state):
         o = mine(state)
-        k = o['Pile'] // 2
+        k = _shop_lots(o)
         if k:
             o['Pile'] -= 2 * k
             o['Depot']['machinery'] = o['Depot'].get('machinery', 0) + k

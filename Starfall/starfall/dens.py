@@ -123,7 +123,7 @@ def options(state, here):
     sk, who = cheat_skill(state)
     if not cheat:
         o.append(('Palm the odds on the next bet. (%s, %s %d%%: +5 on the die; miss by 5 and you are caught: twice the stake, out 28 days)' % (
-            who['Name'], sk, core.odds(who, sk, r['Cheat']['Dc'])), 'den:palm'))
+            who['Name'], sk, core.odds_for(state, sk, r['Cheat']['Dc'], who)), 'den:palm'))
     else:
         o.append(('Play the next one straight.', 'den:straight'))
     s = den.shark(state)
@@ -169,7 +169,7 @@ def act(state, here, parts):
         edge = 0
         if d.pop('Palm', None):
             sk, who = cheat_skill(state)
-            how, lines = den.cheat(state, r, who['Name'], core.skill_parts(who, sk))
+            how, lines = den.cheat(state, r, who['Name'], core.check_parts(state, sk, who))
             out += lines
             if how == 'caught':
                 state['Marks'] += den.caught(state, r, did, stake, state['Day'])

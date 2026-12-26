@@ -102,7 +102,7 @@
      }
     },
     "fewer": {
-     "Text": "Not the way you meant. One job comes your way, the one nobody else wanted, and the Syndicate now knows a crew is asking about Vault 43.",
+     "Text": "Not the way you meant. One job comes your way, the one nobody else wanted, and the Syndicate now knows a crew is asking about Deep 43.",
      "Do": {
       "flag": [
        "sq-resistance"
@@ -113,9 +113,9 @@
       ]
      },
      "ByApproach": {
-      "quiet": "Not the way you meant. You get one job, the one nobody wanted, and somewhere in the crowd a runner has been reading you as well as you read him. The Syndicate knows a crew is asking about Vault 43.",
-      "face": "Not the way you meant. You get one job, the one nobody wanted. The broker smiled the whole time, and the Syndicate now knows a crew is asking about Vault 43.",
-      "both": "Not the way you meant. The cell and the broker compared notes. You get one job, the one nobody wanted, and the Syndicate now knows a crew is asking about Vault 43."
+      "quiet": "Not the way you meant. You get one job, the one nobody wanted, and somewhere in the crowd a runner has been reading you as well as you read him. The Syndicate knows a crew is asking about Deep 43.",
+      "face": "Not the way you meant. You get one job, the one nobody wanted. The broker smiled the whole time, and the Syndicate now knows a crew is asking about Deep 43.",
+      "both": "Not the way you meant. The cell and the broker compared notes. You get one job, the one nobody wanted, and the Syndicate now knows a crew is asking about Deep 43."
      }
     }
    },
@@ -132,7 +132,7 @@
     "p1-resistance": {
      "Name": "Relay nodes",
      "From": "the Resistance cell",
-     "Text": "Burn out the Syndicate relay nodes in the transit tunnels under the industrial perimeter. The cell pays in vault keys: the way past Vault 42's gate seal without a fight.",
+     "Text": "Burn out the Syndicate relay nodes in the transit tunnels under the industrial perimeter. The cell pays in vault keys: the way past Deep 42's gate seal without a fight.",
      "Hook": "Part 7"
     }
    },
@@ -212,6 +212,7 @@
     "Acrobatics",
     "Deception"
    ],
+   "Programs": {"Tech": "Ghost Loop", "Stealth": "Ghost Loop"},
    "CheckWhat": {
     "Thieves' tools": "the outer locks",
     "Tech": "loop the camera feeds: two minutes of nobody",
@@ -279,7 +280,7 @@
     }
    },
    "Foreshadow": [
-    "As the shard comes free: VAULT 43: QUARANTINE ACTIVE. PROJECT ABYSS DETECTED. A low chime. The lights flicker once. Far below, the breach hums."
+    "As the shard comes free: DEEP 43: QUARANTINE ACTIVE. PROJECT ABYSS DETECTED. A low chime. The lights flicker once. Far below, the breach hums."
    ],
    "After": {
     "flag": [
@@ -405,11 +406,12 @@
     "Intro": "Three shapes peel out of the glass walls: copies of you, a second late, wearing your faces wrong. Riftnet Echoes. Every third round the firewall surges.",
     "Objective": "Pull the data. A character can work the core instead of attacking; the fight ends when the pull is done.",
     "Win": "The echoes come apart into packets. The shard opens.",
-    "After": "Inside the shard: Project Abyss, and a work order with GridCorp's seal and a Syndicate countersign. Somebody is selling Vault 43's coordinates, and both of the people buying are in the Forgotten Plaza at four."
+    "After": "Inside the shard: Project Abyss, and a work order with GridCorp's seal and a Syndicate countersign. Somebody is selling Deep 43's coordinates, and both of the people buying are in the Forgotten Plaza at four."
    },
    "AfterLines": [
     "You come up out of the net all at once, the way you come up out of cold water. The rigs let go. Your bodies are whole: the damage was to Integrity, and it stayed in the net. But your hands do not feel like yours for a minute, nobody talks, and somebody's reflection in the safehouse window is a second late getting up."
    ],
+   "AfterThrown": ["Your bodies are whole: the damage was to Integrity, and it stayed in the net. But your hands", "The damage was to Integrity, and it stayed in the net, all but what threw {names} out. Your hands"],
    "SkillLines": {
     "Tech": {
      "Pass": "{name} finds the seam in the outer layer and opens it like a zip.",
@@ -523,7 +525,7 @@
      }
     }
    },
-   "Foreshadow": "On the way out, a message from nobody on every pad in the crew: VAULT 43: COORDINATES ENCRYPTED. PAYMENT REQUIRED. Someone else is already hunting it.",
+   "Foreshadow": "On the way out, a message from nobody on every pad in the crew: DEEP 43: COORDINATES ENCRYPTED. PAYMENT REQUIRED. Someone else is already hunting it.",
    "CutBefore": "cs5",
    "Always": {
     "flag": [
@@ -566,17 +568,17 @@
    "Look": "circuit",
    "Text": [
     "The Melted Circuit is neutral ground, which means everyone in it is armed and nobody is drinking fast. The air tastes of solder and fried oil. The music is three songs played over each other.",
-    "Behind the bar, Garro Rivet looks up with eyes that focus a fraction late, and sees Marcus, and sighs like a man seeing a bill he forgot.",
+    "Behind the bar, Garro Rivet looks up with eyes that focus a fraction late, and sees {reader}, and sighs like a man seeing a bill he forgot.",
     "\"Sit,\" he says. \"Not there. That table owes me money.\""
    ],
    "Goal": "Rest. And each of you does one thing while you rest.",
-   "Foreshadow": "A datapad on the bar flickers by itself: VAULT 43 HUMS BENEATH THE WIRES. Garro turns it face down without looking at it.",
+   "Foreshadow": "A datapad on the bar flickers by itself: DEEP 43 HUMS BENEATH THE WIRES. Garro turns it face down without looking at it.",
    "Downtime": {
     "Dc": 13,
     "Skills": {
      "Perception": {
       "Do": "Listen to the Syndicate runners two tables over.",
-      "Pass": "A Vault 43 shipment leaves from Blacklight tonight. Pier seven.",
+      "Pass": "A Deep 43 shipment leaves from Blacklight tonight. Pier seven.",
       "Miss": "Garro tells you about the shipment anyway. You owe him a favour now.",
       "DoPass": {
        "flag": "knows-shipment"
@@ -647,6 +649,7 @@
     "Perception",
     "Insight"
    ],
+   "Programs": {"Tech": "Ghost Loop", "Stealth": "Ghost Loop"},
    "CheckWhat": {
     "Stealth": "move through the stacks",
     "Tech": "loop the yard's feeds",
@@ -712,9 +715,9 @@
     "Cutscene": "CS6",
     "Hazard": "Every second round a breach surge runs down the pier: DC 13 Dexterity, 2d6 breach, half on a success.",
     "Win": "What is left of the operative goes still and very quiet, the way a light goes off. On him: encrypted data keys.",
-    "After": "Opened (Tech, DC 15, no hurry): the shipment's next stop is the Vault 42 perimeter. The Syndicate is already setting stabilizers there."
+    "After": "Opened (Tech, DC 15, no hurry): the shipment's next stop is the Deep 42 perimeter. The Syndicate is already setting stabilizers there."
    },
-   "Foreshadow": "On every visor at once: VAULT 43 HUMS LOUDER. THE BREACH IS WAKING. YOU ARE NOT ALONE. And somewhere behind the stacks, a radio says the yard is to be swept.",
+   "Foreshadow": "On every visor at once: DEEP 43 HUMS LOUDER. THE BREACH IS WAKING. YOU ARE NOT ALONE. And somewhere behind the stacks, a radio says the yard is to be swept.",
    "LoudCost": {
     "clock": [
      "Syndicate",
@@ -816,9 +819,9 @@
     "Id": "p6-stalkers",
     "Cutscene": "CS7 if scarred-guard",
     "Intro": "Deep in the tunnels breach energy crawls along the walls. A stabilizer glitches, flaring, and two tears in the air open ahead. Hollowbacks step out, flickering between here and not.",
-    "Objective": "A character next to the glitching stabilizer can steady it (Tech, DC 15): the stalkers lose Phase step for a round.",
+    "Objective": "A character next to the glitching stabilizer can steady it (Tech, DC 15): the Hollowbacks lose Phase step for a round.",
     "Win": "The last Hollowback comes apart into breach static.",
-    "After": "The road to Vault 42 lies beyond the next corridor. Something else is moving in the dark down there, watching. It knows you are coming."
+    "After": "The road to Deep 42 lies beyond the next corridor. Something else is moving in the dark down there, watching. It knows you are coming."
    },
    "EndSitting": {
     "Text": "You reach a safehouse and sleep, properly, for the first time today.",
@@ -866,7 +869,7 @@
    "Time": "10 PM",
    "Look": "vault42",
    "Text": [
-    "Mist lies on the ground at the Vault 42 perimeter like something spilled. Through it, Syndicate soldiers are bolting stabilizers to the rock, and the floodlights throw their shadows up the industrial walls ten times their size.",
+    "Mist lies on the ground at the Deep 42 perimeter like something spilled. Through it, Syndicate soldiers are bolting stabilizers to the rock, and the floodlights throw their shadows up the industrial walls ten times their size.",
     "Two turrets turn at the choke points with a sound like a cat purring in a metal box.",
     "And the gate. The gate is sealed with glyphs that pulse in the dark, slowly, like something asleep and dreaming of you."
    ],
@@ -878,6 +881,7 @@
     "Tech",
     "Acrobatics"
    ],
+   "Programs": {"Tech": "Puppet"},
    "CheckWhat": {
     "Stealth": "close the distance under the floodlights",
     "Thieves' tools": "open a turret's access panel",
@@ -954,7 +958,7 @@
   },
   {
    "Id": "p8",
-   "Title": "Part 8: Descent into Vault 42",
+   "Title": "Part 8: Descent into Deep 42",
    "Time": "midnight",
    "Look": "spiral",
    "Text": [
@@ -1035,10 +1039,10 @@
     "Shard": "Shard of Frozen Light. Cold enough to fog your breath, and the fog does not move.",
     "Prism": "Prism of the Forgotten. It has no colour until you look at it."
    },
-   "Coordinates": "Laid side by side, the data keys, the shard and the Riftnet fragment stop being three things. They are a map. They are the coordinates of Vault 43's main shaft.",
+   "Coordinates": "Laid side by side, the data keys, the shard and the Riftnet fragment stop being three things. They are a map. They are the coordinates of Deep 43's main shaft.",
    "Level": "The crew reaches level 4.",
    "Hook": [
-    "A deep rumble from below. Vault 43 is still down there.",
+    "A deep rumble from below. Deep 43 is still down there.",
     "Rest while you can. Its call is getting louder.",
     "And next time, it answers."
    ],
@@ -1059,7 +1063,7 @@
    "Goal": "reach the shaft head inside GridCorp's quarantine fence.",
    "Text": [
     "Day two comes up grey over the Outer Districts. The coordinates from last night lead to a place everybody in the city has walked past: GridCorp's quarantine fence, three streets of it, chain and razor wire and signs in four languages that all say the same thing.",
-    "Inside the fence there is nothing to see. A pumping station, a car park with no cars, a concrete cap the size of a plaza. Under the cap, if the Prism is right, is the main shaft of Vault 43.",
+    "Inside the fence there is nothing to see. A pumping station, a car park with no cars, a concrete cap the size of a plaza. Under the cap, if the Prism is right, is the main shaft of Deep 43.",
     "The fence hums. So does the ground. They are not humming at the same pitch."
    ],
    "Dc": 15,
@@ -1081,12 +1085,13 @@
      "face"
     ]
    },
+   "Programs": {"Tech": "Ghost Loop", "Stealth": "Ghost Loop"},
    "CheckWhat": {
     "Stealth": "through the maintenance culverts under the fence",
     "Tech": "walk a camera's loop past its own eye",
     "Deception": "a contractor's pass, and a contractor's bored face",
-    "Athletics": "over the wire where the post leans",
-    "Perception": "find the gap the patrols leave"
+    "Athletics": "over the inner fence, where the culvert comes up",
+    "Perception": "find the hatch in the cap"
    },
    "Approaches": [
     {
@@ -1204,10 +1209,10 @@
    ],
    "CheckWhat": {
     "Athletics": "down the ladder where the rungs are missing",
-    "Acrobatics": "along the ramp where it tilts",
-    "Vaultlore": "read which way the glyphs lean",
-    "Perception": "see the cracks before you stand on them",
-    "Constitution save": "keep your feet through the hum"
+    "Acrobatics": "down the cable that runs beside the ladder",
+    "Vaultlore": "read why the rungs are spaced as they are",
+    "Perception": "see the loose rungs before anybody stands on one",
+    "Constitution save": "keep breathing in the breach air"
    },
    "Approaches": [
     {
@@ -1222,7 +1227,7 @@
    ],
    "Results": {
     "all": {
-     "Text": "You reach the gallery first. The Abyss team's cage is still on its way down: you can hear it, far above, complaining.",
+     "Text": "You are going to be first. The Abyss team's cage is still on its way down: you can hear it, far above, complaining.",
      "Do": {
       "flag": [
        "ahead-12"
@@ -1230,7 +1235,7 @@
      }
     },
     "allbutone": {
-     "Text": "You reach the gallery first, {missed} last and bleeding a little. Far above, the cage is coming.",
+     "Text": "You are going to be first, {missed} last and bleeding a little. Far above, the cage is coming.",
      "Do": {
       "flag": [
        "ahead-12"
@@ -1238,10 +1243,10 @@
      }
     },
     "half": {
-     "Text": "You reach the gallery, and the Abyss team is already there, laying out cases on the floor. They look up at the same time you do."
+     "Text": "The gallery is in sight, and the Abyss team is already in it, laying out cases on the floor. Nobody has looked up yet."
     },
     "fewer": {
-     "Text": "By the time you reach the gallery the Abyss team has started. The stabilizer's gauge reads 60, and it is falling.",
+     "Text": "By the time the gallery is in sight the Abyss team has started. The stabilizer's gauge reads 60, and it is falling.",
      "Do": {
       "flag": [
        "integrity-60"
@@ -1260,11 +1265,11 @@
     "Text": "A breach tremor runs up the shaft. Everyone holds on."
    },
    "Alcove": {
-    "Text": "A ledge, a meter wide, just above the gallery. Somebody, a very long time ago, cut a seat into the rock here, facing out over the drop. Below, the gallery lights flicker. You can hear voices: calm ones, professional ones, the voices of people who are paid by the hour.",
+    "Text": "A ledge, a meter wide, just above the gallery. Somebody, a very long time ago, cut a seat into the rock here, facing out over the drop. Below, the gallery lights flicker. You can hear voices, and the rock will not say whether from above or below: calm ones, professional ones, the voices of people who are paid by the hour.",
     "Say": "",
     "Button": "Rest here: a short rest. (The gallery below is the day's hardest room.)",
     "Skip": "Go on without resting. (You go in with what you have.)",
-    "Done": "Five minutes on the old seat. Breath comes back. Hands stop shaking. {lead} counts the voices below: three.",
+    "Done": "Five minutes on the old seat. Breath comes back. Hands stop shaking. {lead} counts the voices: three.",
     "Journal": "We rested on a seat somebody cut into the shaft before there was a city."
    },
    "PrismWords": {
@@ -1279,7 +1284,7 @@
     },
     "Acrobatics": {
      "Pass": "{name} takes the cable, hand over hand, and is at the next ledge before the others have counted the rungs.",
-     "Close": "The cable sways, and {name} sways with it, and lands.",
+     "Close": "The cable sways, and {name} sways with it, and lands a ledge short.",
      "Miss": "The cable is greasier than it looked."
     },
     "Vaultlore": {
@@ -1328,6 +1333,11 @@
     "Id": "p12-abyss",
     "Intro": "Two operatives in matte black and a technician with a tablet, kneeling at the stabilizer's open panel. The technician does not look up. \"Keep them off me,\" she says. \"Four minutes.\"",
     "Win": "The last operative drops his rifle and puts his hands on his head. \"We were told it was a maintenance job,\" he says, and seems to believe it.",
+    "WinBy": "Abyss operative",
+    "WinElse": "On the gallery floor, one of the operatives lets go of his rifle. \"We were told it was a maintenance job,\" he says, and seems to believe it.",
+    "Yields": {
+     "Abyss operative": "goes down on one knee, and has had enough"
+    },
     "Objective": "Next to the stabilizer, hold it: Tech DC 15, +10. ({holder_odds})",
     "IntegrityLines": {
      "70": "The gauge reads 70. The hum is even.",
@@ -1371,7 +1381,7 @@
    },
    "Checks": [
     "Vaultlore",
-    "Arcana",
+    "Breachlore",
     "Investigation",
     "Tech",
     "Stealth"
@@ -1380,7 +1390,7 @@
     "Vaultlore": [
      "seal"
     ],
-    "Arcana": [
+    "Breachlore": [
      "seal"
     ],
     "Investigation": [
@@ -1393,9 +1403,10 @@
      "data"
     ]
    },
+   "Programs": {"Tech": "Data Scrape"},
    "CheckWhat": {
     "Vaultlore": "find the glyph that means sleep",
-    "Arcana": "hold the engine's pattern while it settles",
+    "Breachlore": "hold the engine's pattern while it settles",
     "Investigation": "find where GridCorp cut in",
     "Tech": "pull the protocol off the console",
     "Stealth": "work under the engine's notice"
@@ -1518,7 +1529,7 @@
    "LevelTo": 5,
    "Level": "The crew reaches level 5.",
    "AfterLines": [],
-   "EndJournal": "Day two. Vault 43. We went down, and we came back up.",
+   "EndJournal": "Day two. Deep 43. We went down, and we came back up.",
    "CutAfter": "cs12",
    "SkillLines": {
     "Vaultlore": {
@@ -1526,7 +1537,7 @@
      "Close": "{name} reads most of the marks. The ones that matter, probably.",
      "Miss": "The marks are a language, and it is not one of yours."
     },
-    "Arcana": {
+    "Breachlore": {
      "Pass": "{name} takes hold of one line of light and lays it down, gently, the way it came. The next one follows.",
      "Close": "The line goes down, and tugs once in {name}'s hand, like something on a lead.",
      "Miss": "The line of light will not be held. It burns {name}'s palm and goes on turning."
@@ -1582,6 +1593,7 @@
      "face"
     ]
    },
+   "Programs": {"Tech": "Ghost Loop", "Stealth": "Ghost Loop"},
    "CheckWhat": {
     "Stealth": "back through the culverts",
     "Athletics": "over the inner fence, tired",
@@ -1663,7 +1675,7 @@
    "Id": "p15",
    "Title": "Part 15: What The Hum Said",
    "Time": "Day 3, 9 AM",
-   "Look": "camp",
+   "Look": "safehouse",
    "CutBefore": "cs13",
    "Text": [
     "On the safehouse table: the recording from the engine chamber, forty seconds of hum, and under it a woman's voice saying a tower's name.",
@@ -1702,6 +1714,7 @@
      "ask"
     ]
    },
+   "Programs": {"Tech": "Data Scrape"},
    "CheckWhat": {
     "Tech": "strip the carrier off the recording",
     "Metasphere": "listen the way the Riftnet listens",
@@ -1789,7 +1802,7 @@
    "Id": "p16",
    "Title": "Part 16: The Listening Floor",
    "Time": "Day 3, noon",
-   "Look": "gallery",
+   "Look": "terminal",
    "Text": [
     "The forty-first floor of GridCorp's tower is a server hall nobody visits. Racks in rows. Cold air. A single chair at a single terminal, as if somebody used to sit here and listen.",
     "You plug in, and dive, and the tower's net comes up round you like water: clean, quiet, and full of shapes that were not put there by GridCorp."
@@ -1819,7 +1832,7 @@
    "Id": "p17",
    "Title": "Part 17: Hold The Channel",
    "Time": "Day 3, 2 PM",
-   "Look": "gallery",
+   "Look": "terminal",
    "CutBefore": "cs14",
    "Text": [
     "Boots on the service stair, a lot of them, in a hurry. Project Abyss is coming for the relay.",
@@ -1840,6 +1853,11 @@
     "Id": "p17-channel",
     "Intro": "Project Abyss comes up the service stair in a hurry: a lead in a grey coat, an operative, and a technician who goes straight for the relay and starts unscrewing its panel. The lead looks at the terminal, and at you. \"Whatever she is telling you,\" he says, \"she is not a person any more. Step away.\"",
     "Win": "The lead puts his hands up last, and slowly, as if it costs him. \"You do not know what you are talking to,\" he says. \"Neither do we.\"",
+    "WinBy": "Abyss lead",
+    "WinElse": "The lead has not passed out. He pushes himself up on one elbow, slowly, as if it costs him. \"You do not know what you are talking to,\" he says. \"Neither do we.\"",
+    "Yields": {
+     "Abyss lead": "goes down on one knee, and has had enough"
+    },
     "Objective": "Next to the relay, hold the channel: Tech DC 15, +10. ({holder_odds})",
     "IntegrityLines": {
      "70": "The channel reads 70. Her voice is there, under the hum, steady.",
@@ -1862,7 +1880,7 @@
    "Id": "p18",
    "Title": "Part 18: What She Said",
    "Time": "Day 3, evening",
-   "Look": "camp",
+   "Look": "window",
    "Text": [
     "The relay floor is quiet. The terminal is still on. Whatever was going to be said is being said now, or not at all."
    ],
@@ -1891,8 +1909,8 @@
      "The Resistance holds together, for now, round a table in a basement, arguing about you."
     ],
     "Abyss": [
-     "GridCorp opens Vault 43. The quarantine fence comes down in the night and a lot of very clean trucks go in.",
-     "Project Abyss is a folder on a GridCorp desk, and the desk is waiting. Vault 43 is still shut."
+     "GridCorp opens Deep 43. The quarantine fence comes down in the night and a lot of very clean trucks go in.",
+     "Project Abyss is a folder on a GridCorp desk, and the desk is waiting. Deep 43 is still shut."
     ]
    },
    "Hook": [
@@ -2239,6 +2257,8 @@
     "Foe": {
      "Name": "turret",
      "Rank": 0,
+     "Kind": "construct",
+     "Powered": true,
      "Hp": 5,
      "Ac": 12,
      "Atk": 3,

@@ -83,6 +83,12 @@ def career(seed, pb, aff, style, adventures=10):
 
 class Fights(unittest.TestCase):
     def test_reproduces_iconics_sim(self):
+        whole = R.Fight._whole                                      # 0.10.4: the printed counts are from before Gandor's rule of 12-23 12:10
+        self.addCleanup(setattr, R.Fight, '_whole', whole)
+        R.Fight._whole = lambda self, p, dm: False
+        self._iconics_sim()
+
+    def _iconics_sim(self):
         """research/sim_phx_adventure_iconics.py's first four runs, with the same seed (2125) and one shared RNG:
         every printed line the same, including the third build's 1.48% all four down."""
         out = _read(os.path.join(SIMS, "sim_phx_adventure_iconics_out.txt")).strip().split("\n\n")

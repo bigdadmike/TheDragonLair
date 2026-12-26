@@ -61,6 +61,7 @@
   "At": "the-terrace",
   "Booth": "The petitions desk",
   "Wall": "on file",
+  "Fourth": ["opens the lowest drawer, and lays a fourth petition on the desk without stamping it", "In the lowest drawer"],
   "Bare": "No petitions are open today.",
   "Lines": [
    "Take a number. No, a real number. From the machine.",
@@ -136,7 +137,12 @@
     "{who} ask the court to consider that a clerk might be happier in another office. They suggest that he be told so tonight.",
     "{who} wish to learn where a gentleman goes after the evening bell. They do not wish the gentleman to be troubled with the question.",
     "{who} request that an inspection of the Scarab Yards find nothing. It should take its time about it.",
-    "{who} petition for the return of a book. It was never lent, and it is not in the catalogue."
+    "{who} petition for the return of a book. It was never lent, and it is not in the catalogue.",
+    "{who} regret that a banquet on the Terrace has a guest too many. They ask that the arithmetic be corrected before the fish.",
+    "{who} ask leave to have a statue on the Obelisk Ridge face the other way. Overnight would be convenient.",
+    "{who} would like two old friends at the Circuit not to meet on Friday. They have met on every Friday for thirty years.",
+    "{who} petition for a better class of rumour at the Dust Gate. They enclose one.",
+    "{who} ask that a lamp in the Uplink Wards be allowed to go out. It has been relit every night since the war, and nobody has asked for it."
    ],
    "dive": [
     "{who} request a copy of a record that does not exist, from {owner} network, on heavy paper.",
@@ -534,6 +540,13 @@
     "Deception",
     "Religion"
    ],
+   "SkillWhy": {
+    "History": "remember what 2115 was the year of",
+    "Investigation": "lay one page over the other, against the lamp",
+    "Insight": "see what she did not say, and said twice",
+    "Deception": "ask for the page as if it were already corrected",
+    "Religion": "know the form of words for a thing that must not be named"
+   },
    "Bands": {
     "all": "You have both pages and the order's history. The correction takes out one thing: the door. Everything else is allowed to have been found.",
     "all_but_one": "You have it. {missed} asked the reading-room clerk one question too many, and was offered tea, and a form.",
@@ -596,6 +609,13 @@
     "Persuasion",
     "Investigation"
    ],
+   "SkillWhy": {
+    "Breachlore": "say what makes a camera look at nothing",
+    "Tech": "hold a watch to it, and then a better one",
+    "Perception": "see what else holds still while it does",
+    "Persuasion": "buy coffee, and nineteen years of evenings",
+    "Investigation": "find who is selling the seconds, and how he counts them"
+   },
    "Bands": {
     "all": "You have the footage. For ninety-four seconds the Gate is empty, in daylight, with a tram stop. It is not a fault. It is a memory, and it is not Zion's, and it is getting longer.",
     "all_but_one": "You have it. {missed} stood in the arch through the whole blink and came out asking what time the tram was.",
@@ -658,6 +678,13 @@
     "Insight",
     "Performance"
    ],
+   "SkillWhy": {
+    "Athletics": "run it in the dark, as the stair would be",
+    "Vaultlore": "know a landing at Karnak when you are standing on one",
+    "Investigation": "find the first drawing, and whose hand it is in",
+    "Insight": "tell what the builders were afraid of",
+    "Performance": "walk out to forty thousand seats, and be looked at"
+   },
    "Bands": {
     "all": "You have it turn for turn. The Sprint is the Karnak stair, with the dark taken out. The first drawings are signed by the throne's own office, the year after 2115.",
     "all_but_one": "You have it. {missed} ran the course to be sure and has gone very quiet about the fourth landing.",
@@ -720,6 +747,13 @@
     "Persuasion",
     "Investigation"
    ],
+   "SkillWhy": {
+    "Medicine": "read what the third attempt did, and was not told to anybody",
+    "Tech": "find what the doors are asking for",
+    "Insight": "tell a kind voice from a kind person",
+    "Persuasion": "ask her, and not her mother",
+    "Investigation": "find where the gardener's friend learned it"
+   },
    "Bands": {
     "all": "You have it plainly. Deeper means they stop asking the link to take, and make room for it. She would be well. She would be a little less hard to find, for the rest of her life.",
     "all_but_one": "You have it. {missed} asked Yael what she wanted. She said: a door that is just a door.",
@@ -793,6 +827,13 @@
     "Insight",
     "Investigation"
    ],
+   "SkillWhy": {
+    "Tech": "find the part that is asking, and that nobody fitted",
+    "Breachlore": "know what a machine hears when it stands near a line",
+    "Persuasion": "answer it, honestly, and see",
+    "Insight": "tell a question from a refusal",
+    "Investigation": "find who has been told already about Bay Seven"
+   },
    "Bands": {
     "all": "You have its log. The first 'why' was eleven days ago, at dusk, on patrol at the Dust Gate, in the ninety seconds. It saw another afternoon. It has not been able to stop asking since.",
     "all_but_one": "You have it. {missed} was asked 'Why?' in return, about something personal, and did not have an answer ready.",
@@ -861,6 +902,13 @@
     "Insight",
     "Survival"
    ],
+   "SkillWhy": {
+    "Investigation": "go down the cistern on a rope, and look up",
+    "Medicine": "say what is in the water, and how long it has been there",
+    "Persuasion": "stand in the queue, and be told",
+    "Insight": "see which of them is not thirsty",
+    "Survival": "read the ground round the lid"
+   },
    "Bands": {
     "all": "You have him: a digger, young, who went to the bottom because his lamp rolled, and saw red dust on the last twelve steps, and footprints in it. Going down. None coming up. He fouled the cistern with lamp oil. Nobody was hurt. He made sure.",
     "all_but_one": "You have him. {missed} went down to the lower stair to check his story, and came up agreeing with him.",

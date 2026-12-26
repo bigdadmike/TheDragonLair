@@ -14,7 +14,7 @@ from tools.soak import pick
 
 import random
 
-KEEP = re.compile(r'^(\[ROLL\]|Long Shot lifts|Hired|You hire|.*(?:commission|COMMISSION)|\*\*\*|Sold|Bought|You buy|You sell|COMMISSION|Salvage|You take|.* goes dark|.* strikes her colours|ROUND \d|'
+KEEP = re.compile(r'^(\[ROLL\]|Long Shot lifts|Hired|You hire|.*(?:commission|COMMISSION)|\*\*\*|Sold|Bought|You buy|You sell|COMMISSION|Salvage|You take|.* goes dark|.* go dark|.* strikes her colours|ROUND \d|'
                   r'The paper|PAID|Paid|.*payment|Bay doors|.*boards|You are towed|Towed|LEVEL|.* lifts from|Drive is hot|THE END|.* takes the ship)', re.I)
 
 
@@ -63,7 +63,7 @@ def main():
         for seed in range(1, games + 1):
             state, log = play(seed, turns, bot)
             pc = state['Pc']
-            head = ['STARFALL - the %s bot\'s log, game %d (seed %d)' % (bot, seed, seed),
+            head = ['THE MARIGOLD COMPACT - the %s bot\'s log, game %d (seed %d)' % (bot, seed, seed),
                     'Captain %s, %s, %d terms; the %s.' % (pc['Name'], pc.get('Career', ''), len(pc.get('Terms', [])), state['Ship']['Name'] if state.get('Ship') else '?'),
                     'How the bot plays: %s' % {'trader': 'buys cheap, flies to where it sells, pays the bank, runs from fights.',
                                                'merc': 'takes commissions and fights them; closes to short range and fires.',

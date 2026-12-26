@@ -13,7 +13,7 @@ Replies:
 - "I write the neat chapter."  
   Leads to: Signed off by spring. Gain: G-RANK.
 - "I put the thesis in a drawer until next year."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: In a year it is still one chapter short, and so are you. The drawer sticks a little when you open it. Cost: C-NOTHING.
 
 ### Scene 2: The Patient
 
@@ -26,7 +26,7 @@ Replies:
 - "I go back over the case every night for a month."  
   Leads to: There was no mistake. You find three things you would do faster. Everything else you owe that month is late. Gain: G-SKILL Medic. Cost: C-RANK.
 - "I tell her we did all we could, and I go to bed."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: It is true, and she thanks you for it. You sleep for eleven hours. You have never found out her name. Cost: C-NOTHING.
 
 ### Scene 3: The Grant
 
@@ -39,7 +39,7 @@ Replies:
 - "I take it, and I keep two sets of notes."  
   Leads to: It works for three years. In the fourth, the assistant they gave you finds the second set. Gain: G-SKILL Deceive. Cost: C-STANDING Sarai Directorate.
 - "I write back, with thanks, and decline."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: A second letter comes, on the same paper, to say how much they admire your independence. Your old room is cold that winter. Cost: C-NOTHING.
 
 ### Scene 4: The Relic
 
@@ -52,7 +52,7 @@ Replies:
 - "I spend the week working out how the lines were cut."  
   Leads to: You do not find out. You do find out how to look at a thing for a week. Gain: G-ABILITY INT.
 - "I log it, repack the straw, and send it up."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: Somebody senior signs for it. You look for it in the catalogue the next year, under every heading you can think of. Cost: C-NOTHING.
 
 ### Scene 5: The Fever On Kindling
 
@@ -78,4 +78,4 @@ Replies:
 - "I write to everyone I know who has a berth for a clever hand."  
   Leads to: The Free Hands take her on at Bellwether, and remember who sent her. Gain: G-STANDING Free Hands.
 - "I take the book and wish her well."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: It is a year overdue and she has paid the fine. She shakes your hand very correctly. You see her name once more, years on, on the crew list of a hauler. Cost: C-NOTHING.

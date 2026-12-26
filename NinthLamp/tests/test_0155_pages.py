@@ -123,7 +123,7 @@ class Scenes(unittest.TestCase):
         self.assertTrue(any('READ BACK' in t for t in said))
         self.assertFalse(any('thousand miles' in t for t in said))
         turn(v, pygame.K_PAGEUP)
-        self.assertTrue(any('sea' in t for t in drawn(v)))
+        self.assertTrue(any('sea' in t or 'came back' in t for t in drawn(v)))
         n = 0
         while w.scene:                                            # Space reads to the end, and then goes on
             turn(v, pygame.K_SPACE)

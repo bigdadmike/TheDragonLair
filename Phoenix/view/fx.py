@@ -15,6 +15,8 @@ import random
 
 import pygame
 
+import typeface
+
 INK = (236, 240, 245)
 NEON = (255, 70, 170)
 AMBER = (255, 170, 70)
@@ -83,7 +85,7 @@ class FX(object):
     def snap(st):
         f = st.get('Fight') or {}
         dive, bar = bars(st)                         # PX-93
-        crew = {h['Name']: (bar[h['Name']], h.get('Strain', 0), h.get('BpLeft', 0), h.get('Bp', 0)) for h in st.get('Crew', [])}
+        crew = {h['Name']: (bar[h['Name']], h.get('Strain', 0), h.get('BpLeft', 0), h.get('Bp', 0), h.get('MaxHp')) for h in st.get('Crew', [])}
         foes = {x['Name']: x['Hp'] for x in f.get('Foes', [])} if f else {}
         return crew, foes, dive
 
@@ -96,15 +98,18 @@ class FX(object):
         for name, hp in f1.items():
             if name in f0 and hp < f0[name]:
                 self.pops.append(['-%d' % (f0[name] - hp), NEON, name, 0.0])
+        out = {h['Name'] for h in st.get('Crew', []) if 'Integrity' not in h} if dive1 else ()      # 0.9.5 (by hand): the rigs let go, and everybody was healed for 23
         hurt = False
-        for name, (hp, strain, bpl, bp) in c1.items():
+        for name, (hp, strain, bpl, bp, top) in c1.items():
             if name not in c0:
                 continue
-            hp0, strain0, bpl0, bp0 = c0[name]
+            hp0, strain0, bpl0, bp0, top0 = c0[name]
+            if top != top0:                          # a level, or a choice at one (played: whoever took a Trait was hit for 4)
+                hp0 = hp
             if hp < hp0:
                 self.pops.append(['-%d' % (hp0 - hp), AMBER, name, 0.0])
                 hurt = True
-            elif hp > hp0:
+            elif hp > hp0 and name not in out:
                 self.pops.append(['+%d' % (hp - hp0), CYAN, name, 0.0])
             if strain > strain0 or bp > bp0 or bpl < bpl0:
                 self.glows[name] = 0.0               # the Breach is used or rises, or Strain climbs: green, Gandor's light rule
@@ -134,7 +139,7 @@ class FX(object):
         if not self.on:
             return
         if self.font is None:
-            self.font = pygame.font.Font(None, 34)
+            self.font = typeface.font(34)
         for name, age in self.glows.items():
             r = self.anchors.get(name)
             if r is None:
@@ -148,7 +153,9 @@ class FX(object):
         if node is not None:
             self.halo(s, node, CYAN, 0.5 + 0.5 * math.sin(self.t * 3))
         for text, col, name, age in self.pops:
-            r = self.anchors.get(name) or self.anchors.get('fight') or pygame.Rect(s.get_width() // 2 - 40, 120, 80, 40)
+            r = self.anchors.get(name)
+            if r is None:                                      # 0.9.1: who it was for is not on this screen; it used to float over whatever was
+                continue
             u = age / POP_SECONDS
             img = self.outlined(text, col)
             img.set_alpha(int(255 * (1.0 - u * u)))
@@ -198,7 +205,7 @@ class FX(object):
             pygame.draw.rect(g, col + (int((200 - 45 * i) * a),), g.get_rect().inflate(-i * 3, -i * 3), 3, border_radius=14)
         s.blit(g, (r.x - 12, r.y - 12))
         if self.font is None:
-            self.font = pygame.font.Font(None, 34)
+            self.font = typeface.font(34)
         t = self.font.render('NATURAL 20' if face == 20 else 'NATURAL 1', True, col)
         t.set_alpha(int(255 * (1.0 - u * 0.6)))
         s.blit(t, (r.centerx - t.get_width() // 2, r.y - 30))

@@ -25,10 +25,10 @@ class CityView(unittest.TestCase):
         import city as view
         import pygame as pg
         pg.init(); v = view.View(pg.display.set_mode((view.W, view.H)), 7)
-        v.draw(); self.assertEqual(len(v.buttons), len([o for o in v.options() if o['cmd']]))
+        v.draw(); self.assertEqual(len(v.buttons), len([o for o in v.options() if o['cmd']]) + 1)      # 0.9.6: and the Journal, on the side
         class E: unicode = '1'
         v.key(E()); self.assertIn('Eszter', v.said[0])
-        rect, cmd = v.buttons[-1]; v.draw(); v.click(v.buttons[-1][0].center); self.assertEqual(v.c['day'], 5)     # the last choice: a bed
+        bed = [r for r, cmd in v.buttons if cmd == 'sleep'][0]; v.draw(); v.click(bed.center); self.assertEqual(v.c['day'], 5)     # the last choice: a bed
         pg.quit()
 
 

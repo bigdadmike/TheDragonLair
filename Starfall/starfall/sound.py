@@ -200,7 +200,7 @@ def cues(before, after, lines):
         out += ['laser', 'hit']
     elif re.search(r'turret \d+[^\n]*\bMISS\b', text):
         out += ['laser', 'miss']
-    if re.search(r'goes dark and starts to tumble|strikes her colours and begs', text):
+    if re.search(r'(?:goes dark and starts|go dark and start) to tumble|strikes her colours and begs', text):
         out.insert(0, 'win')
     if re.search(r'\(natural 20\)', text):
         out.insert(0, 'crit')

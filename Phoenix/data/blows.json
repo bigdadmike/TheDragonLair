@@ -1,0 +1,437 @@
+{
+ "_about": "0.10.3 (Duet, stand-ins, for Shakespeare). What a blow looks like in the fights of the three cities, once a round for you and once for them. 'last' is the blow that puts one of them down, 'big' any other good one. {who}: one of the crew. {foe} and {Foe}: one of them, as in 'the first guard'. In turn, never by a die. phoenix/blows.py. 'net' (0.10.4): the same for the fights down in the Riftnet; there {foe} is a sentry's name, or an echo, or your own reflection.",
+ "maul": {
+  "last": [
+   "{who} swings the maul as if there were a wall behind {foe}. There is, a moment later.",
+   "{who} does not hurry. The maul comes down once, and {foe} sits down where they stood.",
+   "{Foe} gets an arm up. It is the wrong thing to get up against a maul.",
+   "{who} lets the weight do it. {Foe} goes over backwards and stays there.",
+   "{who} puts the maul where {foe} was going to be next. {Foe} arrives.",
+   "It is not a good swing. It is a very heavy one. {Foe} is out of it."
+  ],
+  "big": [
+   "The maul takes {foe} in the side, and you all hear it.",
+   "{who} has the length of the thing now, and uses all of it.",
+   "{Foe} steps in under the maul, which is clever, and meets the handle, which is not.",
+   "Something on {foe} that was meant to be hard is not hard any more.",
+   "{who} brings it up from below, and {foe} is on tiptoe for a moment.",
+   "{Foe} catches it on the forearm, and will be thinking about that forearm for a year."
+  ]
+ },
+ "rapier": {
+  "last": [
+   "{Foe} is still turning round when {who} has finished.",
+   "{who} finds the gap under the arm, where the plates do not meet. {Foe} looks down at it, and folds.",
+   "It is a very small wound. {Foe} looks more surprised than hurt, and then sits, and then lies.",
+   "{who} was in front of {foe} a moment ago. {Foe} is quite sure of that, going down.",
+   "{who} says \"sorry\", and seems to mean it. {Foe} goes over sideways.",
+   "One step in, one step out. {Foe} takes the step after that alone, and does not finish it.",
+   "{Foe} makes a grab for the blade, and gets it."
+  ],
+  "big": [
+   "{who} waits for the wrong foot, and it comes.",
+   "The point goes in where the straps are, and out again before {foe} has shouted.",
+   "{Foe} watches the blade. It was the other hand that they ought to have watched.",
+   "{who} is behind {foe}, and nobody saw the part in between.",
+   "{who} goes under the arm and comes up on the far side, and there is red on the point.",
+   "A cut on the wrist, and then, while {foe} looks at the wrist, another one.",
+   "{who} makes it look like a dance step. {Foe} does not enjoy the dance."
+  ]
+ },
+ "blades": {
+  "last": [
+   "One blade high and one low. {Foe} stops the high one.",
+   "{who} goes through where {foe} was standing, and does not look back at it.",
+   "{Foe} counts one blade. There are two.",
+   "It is over between two breaths. {who} takes the second one standing over {foe}.",
+   "{who} crosses them, and uncrosses them. {Foe} is between.",
+   "{Foe} parries very well for about a second."
+  ],
+  "big": [
+   "Both blades go in, one after the other, like somebody knocking.",
+   "{who} turns inside the swing, and leaves two lines across {foe}.",
+   "Sparks, and then something that is not sparks.",
+   "{Foe} gives a yard of ground, and then two more.",
+   "The left one is only there to be looked at. {Foe} looks at it.",
+   "{who} is too close for {foe} to use anything long, and stays there."
+  ]
+ },
+ "breach": {
+  "last": [
+   "The blade is green for as long as it takes. Then {foe} is on the ground, and it is only a blade.",
+   "{who} cuts, and the air closes behind the cut a little late. {Foe} does not get up out of it.",
+   "{Foe} had a good guard up. The blade goes through it as if nobody had told it.",
+   "Green light, on one side of {foe} and then on the other. {Foe} goes down between them.",
+   "{who} lets the blade have its way, once. {Foe} is on the ground before the light has gone.",
+   "The cut is behind {foe} as well as in front. {Foe} turns to look, and does not get round."
+  ],
+  "big": [
+   "The edge leaves a line in the air, and {foe} is standing in it.",
+   "{who} hits, and for a moment every shadow there is points at {foe}.",
+   "It smells of rain and hot wire. {Foe} staggers.",
+   "The breach likes the taste of that. {who} pulls the blade back before it can like it more.",
+   "The air round the blade is cold. {Foe} breathes out white, and then breathes out hard.",
+   "{who} cuts a piece out of the light, and part of {foe} was in it."
+  ]
+ },
+ "shotgun": {
+  "last": [
+   "The shotgun says one word. {Foe} has no answer to it.",
+   "{who} waits until {foe} is close enough to be polite to. Then the noise.",
+   "{Foe} leaves the ground, by a little, and comes back to it differently.",
+   "Both barrels. The echo goes a long way off, and comes back, and {foe} does not get up to hear it.",
+   "{who} works the slide without looking. There is no need for the second one.",
+   "{Foe} was running at {who}. {Foe} stops, and goes the other way, through the air."
+  ],
+  "big": [
+   "The shot takes {foe} in the chest plate, and the plate is not a plate any more.",
+   "Dust comes down from everything that is above you. {Foe} is on one knee.",
+   "{who} fires from the hip, and {foe} goes back three steps without having meant to.",
+   "{Foe} loses a good piece of armor, and never sees where it goes.",
+   "Half of it goes past. The other half does not.",
+   "{who} fires into the ground at {foe}'s feet, and the ground does the rest."
+  ]
+ },
+ "rifle": {
+  "last": [
+   "{who} breathes out. {Foe} drops where they stand.",
+   "One shot. {Foe} had just looked up to see where the last one came from.",
+   "{who} fires through the gap between two of them, and {foe} is the one who falls down.",
+   "The sound comes after. {Foe} is already on the ground when it does.",
+   "{who} follows {foe} from one doorway to the next, and is there first.",
+   "\"Left,\" somebody says. {who} is already looking left. {Foe} falls down on the left."
+  ],
+  "big": [
+   "{who} puts one through the shoulder, and {foe} changes hands.",
+   "The round goes through the cover, and then through some of {foe}.",
+   "{Foe} finds a very good place to stand, and {who} finds it too.",
+   "You see the dust jump off {foe}'s coat before you hear it.",
+   "{Foe}'s weapon jumps out of both hands, with some of the skin.",
+   "{who} fires, and shifts, and fires again from somewhere else. {Foe} answers the first one."
+  ]
+ },
+ "pistol": {
+  "last": [
+   "{who} fires twice, quite calmly, and {foe} sits down, as if tired.",
+   "{who} would sooner have mended this one. {Foe} goes down.",
+   "{Foe} turns to look at who is shooting, and finds out.",
+   "It is a small gun. {who} stands near enough for that not to matter.",
+   "{Foe} says a word that you do not say in front of a medic, and lies down.",
+   "{who} waits for {foe} to breathe in."
+  ],
+  "big": [
+   "{who} puts one where it will hurt and not much worse. {Foe} looks at it, and then at {who}.",
+   "{Foe} takes it in the leg, and has to think about walking now.",
+   "{who} knows where everything is, inside a person. It helps with this too.",
+   "A flat little crack, and {foe} spins half round.",
+   "{who} aims at the good knee, and then there is no good knee.",
+   "The slide locks. {who} has counted, and has the next one in before {foe} has understood what the click meant."
+  ]
+ },
+ "code": {
+  "last": [
+   "{who}'s fingers stop moving. So does {foe}.",
+   "Everything that {foe} carries that has a battery in it goes off at once.",
+   "A blue line walks up {foe}'s arm to the ear. {Foe} lies down, very neatly.",
+   "{who} finds the word that {foe}'s kit was waiting for. It was \"off\".",
+   "{who} finds {foe}'s heartbeat on some monitor or other, and turns the page.",
+   "{Foe}'s own headset tells {foe} to sit down, in a voice that {foe} trusts. {Foe} sits down."
+  ],
+  "big": [
+   "{Foe}'s visor fills with somebody else's weather.",
+   "Blue light jumps from {who}'s hand to {foe}, and does not jump back.",
+   "Something in {foe}'s pocket catches fire, and {foe} finds out which pocket.",
+   "{who} says a number out loud. {Foe}'s gun hand opens by itself.",
+   "Three locks open on {foe}'s armor, and part of it falls off.",
+   "{who} sends {foe} every message that anybody has ever sent. At once."
+  ]
+ },
+ "drone": {
+  "last": [
+   "The drone comes in from behind, low, with its lamp off. {Foe} never looks up.",
+   "Everybody forgets the drone. {Foe} forgets it for good.",
+   "{Foe} aims at {who}. The drone has been waiting for somebody to do that."
+  ],
+  "big": [
+   "The drone stoops on {foe} like something with feathers.",
+   "{Foe} swats at the drone, and misses, and the drone does not.",
+   "A small hard noise, like a dropped tray. The drone goes up again, and {foe} is holding one ear.",
+   "The drone comes back out of the smoke with some of {foe}'s sleeve."
+  ]
+ },
+ "other": {
+  "last": [
+   "{Foe} goes down, and takes the next one's feet along.",
+   "{who} does it, and looks round for the next one before {foe} has finished falling.",
+   "{Foe} sits down, and is out of it."
+  ],
+  "big": [
+   "{who} hits {foe} hard enough for the others to look round.",
+   "{Foe} gives ground, and leaves some blood on it.",
+   "That one, {foe} will feel in the winter."
+  ]
+ },
+ "thrown": {
+  "last": [
+   "Everything goes white, and when it comes back {foe} is not standing in it.",
+   "Smoke, and bits of things coming down. {Foe} is under some of it."
+  ],
+  "big": [
+   "It goes off between them, and for a moment nobody is fighting anybody.",
+   "The bang comes back off every wall there is. {Foe} is shaking their head, to get it out."
+  ]
+ },
+ "stone": {
+  "last": [
+   "{who} finds the place where the crack began. {Foe} comes apart along it, quite quietly.",
+   "{Foe} stops. Nothing falls. It has only stopped, in the middle of a step, and it will not take the other half.",
+   "The light goes out of {foe} from the top down.",
+   "{Foe} goes to its knees, and the floor feels it."
+  ],
+  "big": [
+   "A piece of {foe} the size of a hand goes off into the dark. It looks at where the piece was.",
+   "{who} hits it, and it rings. It did not know that it could.",
+   "Green light runs out along the cracks in {foe}, and most of it runs back.",
+   "{Foe} turns its whole head to look at {who}. It had not thought that {who} mattered."
+  ]
+ },
+ "sledge": {
+  "last": [
+   "One runner goes, and then {foe} is on its side, going round and round on the ice, slower each time.",
+   "{who} has the driver of {foe} before anybody else aboard has let go of the rail.",
+   "{Foe} runs up a ridge that was not there yesterday, and comes down on the wrong side of it, in pieces.",
+   "Somebody on {foe} throws both hands up. {Foe} slides on by itself, a long way, and stops."
+  ],
+  "big": [
+   "{who} runs alongside {foe} for four steps. It is long enough.",
+   "A strut goes on {foe}, and it begins to pull to the left.",
+   "Two of them aboard {foe} are hanging on now, in place of throwing.",
+   "{who} waits until it is nearly there, and then is not in front of {foe} but beside it."
+  ]
+ },
+ "beast": {
+  "last": [
+   "{who} hits it while it is here. {Foe} comes apart into static, and the lamps come back on, one at a time.",
+   "{Foe} tries to be somewhere else, and only half of it gets there.",
+   "There is a hole in the dark where {foe} was. {who} keeps the weapon up until it has closed."
+  ],
+  "big": [
+   "{who} waits for the flicker, and strikes where it is going to be.",
+   "{Foe} is here, and not, and here. {who} was counting.",
+   "It has no face. It turns to {who} all the same.",
+   "Something comes off {foe} that is not blood, and falls upwards."
+  ]
+ },
+ "them, beast": [
+  "{Foe} was across the road. It is not across the road.",
+  "{who} feels the cold first. {Foe} comes after it.",
+  "A lamp goes out, and {who} goes over backwards.",
+  "{Foe} goes through {who}'s guard without troubling to open it."
+ ],
+ "them, sledge": [
+  "The harpoon was made for something larger than {who}. It does not seem to mind.",
+  "{Foe} comes out of the white without a sound, and the end of the rail catches {who} on the way by.",
+  "{who} hears the line before the point. {Foe} is already going away again.",
+  "The ice jumps under {who} as {foe} goes past, and something with a barb goes past with it."
+ ],
+ "them, stone": [
+  "{Foe} does not swing. It walks through where {who} is standing.",
+  "{Foe} puts out one arm, not fast, and {who} is somewhere else on the floor.",
+  "There is no anger in it. {Foe} moves {who} out of the way, and {who} feels ribs go.",
+  "{who} gets a guard up in good time. It is like holding up a hand to a door."
+ ],
+ "them, gun": [
+  "{Foe} fires low, and {who} finds out how low.",
+  "{who} hears the shot after the wall has jumped, and after the arm has gone numb.",
+  "{Foe} has done this before. Two quick ones at {who}, and the second is the one that was meant.",
+  "A round goes through a door that was somebody's, and then through part of {who}.",
+  "{who} was nearly behind something. Nearly is where {foe} was aiming.",
+  "{who} feels it go through the coat, and is glad, and then feels the rest of it.",
+  "{Foe} does not aim at {who}. {Foe} aims at where {who} is about to be. It is good work.",
+  "Brick dust, a hot smell, and {who} is looking at a sleeve that has changed colour.",
+  "\"I am all right,\" says {who}, which is how you all know.",
+  "{Foe} fires through the smoke at the sound of {who}'s boots."
+ ],
+ "them, near": [
+  "{Foe} gets inside {who}'s reach, and makes use of it.",
+  "{Foe} comes in low, and {who} hits the ground hard enough to lose a second or two.",
+  "Something heavy catches {who} across the ribs. Everybody hears the breath go out.",
+  "{who} blocks it. It comes through the block.",
+  "{Foe} has {who} by the coat for a moment, and that is a long time.",
+  "{who} sees it coming all the way, and it comes all the way.",
+  "{Foe} fights like somebody who is paid by the piece. {who} gives ground.",
+  "A head, an elbow, a knee. {who} loses count, and then loses a tooth.",
+  "{Foe} has something short in the other hand. {who} finds that out with the ribs."
+ ],
+ "them, down": [
+  "{who} says something ordinary, and goes down.",
+  "{who} puts a hand out for something to hold. There is nothing there.",
+  "{who} is on the ground, and somebody is shouting the name, and it is one of you.",
+  "{who} folds up slowly, like somebody looking for a dropped coin.",
+  "{who} gets as far as one knee, and that is as far as it goes.",
+  "The next thing that {who} was going to do does not happen."
+ ],
+ "net": {
+  "maul": {
+   "big": [
+    "Down here {who}'s maul is one very heavy word. {foe} hears it.",
+    "{who} swings, and the floor of the net dips toward {foe} as if something had been dropped on it.",
+    "{who} does to {foe} what a maul does to a pane of glass, and all the lights nearby lean away."
+   ],
+   "last": [
+    "{who} brings it down once. {foe} is a shape, and then a lot of small lights that used to agree with each other.",
+    "{foe} holds together for one breath after {who} lets go of the swing. Then it does not.",
+    "{who} puts the maul through {foe} and a good piece of the wall behind it, and neither of them was really there."
+   ]
+  },
+  "rapier": {
+   "big": [
+    "{who} finds the one line in {foe} that was not checked, and leans on it.",
+    "It is a very thin thing that {who} does, and {foe} looks down to see where it went in.",
+    "{who} is early, and {foe} is still saying the number of its post."
+   ],
+   "last": [
+    "{who} takes one stitch out of {foe}, and it was the stitch that held.",
+    "{who} touches {foe} in the middle, quite gently. It comes undone from there."
+   ]
+  },
+  "blades": {
+   "big": [
+    "{who} is in two places, and {foe} turns its light on the wrong one.",
+    "{who} cuts {foe} out of its own patrol, one side and then the other.",
+    "{foe} counts one of {who}. There were two, for as long as it mattered."
+   ],
+   "last": [
+    "{who} goes through {foe} from both ends and meets in the middle.",
+    "{foe} splits down a line that {who} drew a moment ago, and each half goes out by itself."
+   ]
+  },
+  "breach": {
+   "big": [
+    "Violet runs down {who}'s arm, and {foe} forgets what it was made to say.",
+    "{who} opens a small wrong place in the air. {foe} is standing in it.",
+    "The breach does not belong to anybody's net, and {who} has some. {foe} gives a step."
+   ],
+   "last": [
+    "{who} lets the violet have {foe}. There is no light left over.",
+    "{foe} is there on one side of {who}'s hand, and is not there on the other."
+   ]
+  },
+  "shotgun": {
+   "big": [
+    "{who} says forty things at once, and {foe} tries to answer all of them.",
+    "{who}'s shot is a handful of bad numbers. {foe} takes the lot.",
+    "It is not neat, what {who} does down here. {foe} has holes in it that you can see the stream through."
+   ],
+   "last": [
+    "{who} asks {foe} everything at once. It tries, and comes apart trying.",
+    "What {who} throws goes through {foe} in too many places for it to close them all."
+   ]
+  },
+  "rifle": {
+   "big": [
+    "{who} waits for {foe} to blink. Sentries do, once a round, for no time at all. It is enough.",
+    "One line, very straight, from {who} to {foe}, and {foe} on the wrong end of it.",
+    "{who} is a long way back up the stream. {foe} looks for the shot in the wrong direction."
+   ],
+   "last": [
+    "{who} breathes out. A long way down the stream, {foe} goes out like a lamp in somebody else's window.",
+    "One line, one full stop. {who} writes it, and {foe} is the end of the sentence."
+   ]
+  },
+  "pistol": {
+   "big": [
+    "{who} says it short, and says it twice. {foe} loses its place.",
+    "{who} does not raise a voice, down here or anywhere. {foe} loses a piece the size of a door.",
+    "Two small bright holes, close together, where {foe} kept its orders. {who} is already somewhere else."
+   ],
+   "last": [
+    "{who} says one more short thing to {foe}. It was the short thing that did it.",
+    "{foe} takes a step toward {who}, and the step does not arrive.",
+    "{who} does not look to see {foe} go. {who} has already turned to the next thing."
+   ]
+  },
+  "code": {
+   "big": [
+    "{who} asks {foe} a question that it is not allowed to answer, and it stands there not answering.",
+    "{who} is at home down here, and it shows. {foe} is suddenly reading its own instructions backwards.",
+    "{who} types one line. {foe} obeys it before it has understood it.",
+    "{who} hands {foe} a form. It is a very long form. {foe} begins at the top.",
+    "{who} finds the drawer where {foe} keeps its left arm, and shuts it.",
+    "{foe} says \"halt\", and hears itself say it four seconds later. {who} did that, and is not sorry."
+   ],
+   "last": [
+    "{who} finds the word that {foe} was made out of, and takes it back.",
+    "{foe} opens its mouth, and what comes out is {who}'s line. Then nothing is standing there at all.",
+    "{who} tells {foe} that its watch is over. It has waited a very long time to hear that.",
+    "{who} closes {foe} the way you close a book that you did not like.",
+    "One line from {who}, and {foe} is a list of what it was made of. Then the list goes too."
+   ]
+  },
+  "drone": {
+   "big": [
+    "{who}'s machine has no business down here, and has come anyway. {foe} has no rule for it.",
+    "Something small and loud goes round {foe}'s head, and through it. {who} whistles it back."
+   ],
+   "last": [
+    "{who}'s small loud thing goes through {foe} and out, and {foe} goes with it.",
+    "{foe} looks up at {who}'s machine. It is the last thing that it logs."
+   ]
+  },
+  "other": {
+   "big": [
+    "{who} finds the place where {foe} was joined, and works at it.",
+    "{who} makes {foe} look round, and it should not have.",
+    "For a moment {foe} is only the drawing of itself. {who} did that."
+   ],
+   "last": [
+    "{who} puts a hand flat on {foe}, and pushes, and it goes out.",
+    "{foe} says half of its name to {who}. The other half is light."
+   ]
+  },
+  "ours": {
+   "big": [
+    "{who} knows where {foe} will stand, because it was drilled to stand there too."
+   ],
+   "last": [
+    "{who} does it the way it was made to do it, and to the one beside it. {foe} looks surprised, if they can."
+   ]
+  },
+  "them": [
+   "{foe} turns its light on {who}, and for a moment {who} can see every wrong thing they ever wrote down.",
+   "{foe} looks at {who}. It is only looking, and something at the back of {who}'s eyes comes loose.",
+   "{foe} asks {who} for a name. {who} feels the first letter of it go.",
+   "A white line crosses {who} from left to right, as if {foe} were reading. It strikes something out.",
+   "{who} blinks, up in the chair, and does not see the next second. {foe} had it.",
+   "{foe} says \"denied\", very evenly, and {who} feels where it lands.",
+   "{who} is a few steps to the left of where {who} thought. {foe} moved the floor, and the rest of it hurt.",
+   "{foe} closes its light like a hand, with {who} in it.",
+   "There is a taste of coins. {foe} has got through to where {who} is really sitting."
+  ],
+  "them, mirror": [
+   "{foe} does what {who} was about to do, first, and better.",
+   "{foe} has {who}'s own trick for this, and uses it without liking it.",
+   "{who} looks into {foe}'s face at the wrong moment, and sees what it is thinking.",
+   "{foe} hits like somebody who has been wanting to say it for years. {who} knows the voice."
+  ],
+  "them, echo": [
+   "{foe} says the last thing that it ever said, very loud, and {who} is standing where it was said.",
+   "{foe} does not know that it is over. It goes through {who} on its way to somewhere that has burnt down.",
+   "For one breath {who} remembers a thing that happened to {foe}. It is not a good thing to remember."
+  ],
+  "won": [
+   "The last of them comes apart into light, and the light goes out.",
+   "Nothing is standing there now. The stream closes over the place, and runs on.",
+   "It is quiet. A long way up, something that had gone red goes back to blue.",
+   "That was all of them. The net goes on as if nobody had ever been on watch here.",
+   "For a moment you can hear yourselves breathing, up there, in the chairs."
+  ],
+  "back": [
+   "Nothing here has moved.",
+   "It is as you left it.",
+   "Your own footprints are still in the light.",
+   "It is a little quieter than it was.",
+   "Something small has tidied up behind you. That is all."
+  ]
+ }
+}

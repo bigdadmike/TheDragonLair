@@ -76,9 +76,13 @@ def faces(lines, captain=''):
 
 def _short(by):
     """What fits under a die: 'Cass Pellmoor' -> 'Cass', 'two Wasps' -> 'Wasps', 'a lone Wasp' -> 'Wasp'."""
+    if 'fire control' in by:                                  # W-26
+        return 'Guns'
     w = by.split()
     while len(w) > 1 and w[0][:1].islower():
         w = w[1:]
+    if len(w) > 1 and (w[0].endswith("'s") or w[0] in ('Red', 'Black', 'Old', 'Lone', 'Grey', 'White', 'Long')):
+        w = w[-1:]
     s = w[0] if len(w) > 1 and len(' '.join(w)) > 9 else ' '.join(w)
     return s if len(s) <= 9 else s[:8] + '.'
 
@@ -197,11 +201,11 @@ def fight(cv, root, state, last, hp_before):
     """The ship fight as a screen. last: the lines the move printed (who fired, who was hit)."""
     f, ship = state.get('Fight') or {}, state['Ship']
     cv.delete('all')
-    W = max(cv.winfo_width(), 600)
-    H = int(cv['height'])
+    W = max(cv.winfo_width(), 440)
+    H = max(int(cv['height']), cv.winfo_height())             # beside the story it is as tall as the pane
     cv.create_rectangle(0, 0, W, H, fill='#05070f', outline='')
     stars(cv, W, H, seed=zlib.crc32(str(state.get('At')).encode()))
-    gap = {'short': 0.25, 'medium': 0.45, 'long': 0.65}.get(f.get('Band', 'medium'), 0.45)
+    gap = {'close': 0.25, 'short': 0.25, 'medium': 0.45, 'long': 0.65}.get(f.get('Band', 'medium'), 0.45)
     mx, ex = int(W * (0.5 - gap / 2)), int(W * (0.5 + gap / 2))
     cy = H // 2 + 4
     imgs = []
@@ -213,8 +217,9 @@ def fight(cv, root, state, last, hp_before):
     bar(cv, mx - 50, cy + 40, 100, ship['Hp'], ship['MaxHp'], '#8fe08f', '%s  hull %d/%d' % (ship['Name'], ship['Hp'], ship['MaxHp']))
     foes = [e for e in f.get('Foes', []) if not e.get('Gone')]
     at = {'me': (mx, cy)}
+    apart = max(60, min(96, (H - 50) // max(1, len(foes[:3]))))
     for i, e in enumerate(foes[:3]):
-        y = cy + (i - (len(foes[:3]) - 1) / 2.0) * 60
+        y = cy + (i - (len(foes[:3]) - 1) / 2.0) * apart
         from .shipfight import FOES
         kind = 'wasp' if 'wasp' in str(e.get('Kind', '')) else FOES.get(e.get('Kind'), {}).get('Hull', 'raider')
         col = '#c07060' if e['Hull'] > 0 else '#3a3a44'

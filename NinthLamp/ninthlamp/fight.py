@@ -21,11 +21,16 @@ NOT YET: burning a memory to reroll (K5 3), stances (the ready party has theirs,
 """
 import re
 
-from . import board as board_mod, dice, gifts, growth, lamps, powers, rng, rules
+from . import blows, board as board_mod, dice, gifts, growth, lamps, powers, rng, rules
 
 SPEED = 6                                          # 30 feet in 5-foot squares (5.2)
 # 0.16.0 (Gandor 12-23: "the foes' hit points go up, not the abilities down"): every foe has three tenths more than it had, so that a company with its class
 # abilities comes out of each fight as hurt as one without them used to; the Third Gate's and the undercroft's one or two tenths. Counted in all fifteen fights.
+def said(turn, lines, who, n):
+    """0.18.4: one of several ways to say who comes, by the round, so that a fight does not say it five times. Each is a pair: for one, for more."""
+    return lines[turn % len(lines)][n != 1].replace('{who}', who)
+
+
 def full(kind):
     """0.16.1 (Gandor 12-23 02:29): on Story-heavy the foes keep the hit points they had before there were class abilities, so nobody has to learn a key to see the story."""
     return kind.get('Was', kind['Hp']) if rules.STYLE == 'story' else int(round(kind['Hp'] * late(kind)[0]))
@@ -660,6 +665,7 @@ class Fight(powers.Powers, gifts.Gifts):
             n, d, plus = dmg
             crit = kept >= (19 if ours and gifts.has(self.tok(who)['Hero'], 'Improved Critical') else 20)
             rolled = self.weapon_dice(who, n, d, 2 if crit else 1) if ours else sum(rng.randint(1, d) for _ in range(n * (2 if crit else 1)))
+            self.looks_like = (blows.hit(self, who, what, target['Name'], crit) if ours else blows.struck(self, what, target['Name'], crit) if target['Side'] == 'party' else '')      # 0.18.3
             out += self._hurt(target, max(1, rolled + plus), self._more_dice(who, target, crit), twice=crit)
             if foe is not None and target['Side'] == 'party':
                 self.log += out                                      # in the order it happens
@@ -667,11 +673,17 @@ class Fight(powers.Powers, gifts.Gifts):
                 self.burned_back(foe, target)
         elif ours and gifts.has(self.tok(who)['Hero'], 'Potent Cantrip'):
             n, d, plus = dmg
+            self.looks_like = ''
             out += self._hurt(target, max(1, (sum(rng.randint(1, d) for _ in range(n)) + plus) // 2), said=' (half: it missed, and it still burns)')
+        else:                                                      # 0.18.3: a miss is seen too; of theirs only a near one, or the news would be all misses
+            by = target['Ac'] - kept - sum(p[0] for p in parts)
+            line = blows.miss(self, who, what, target['Name'], kept) if ours else blows.near(self, target['Name']) if target['Side'] == 'party' and by <= 2 and kept > 1 else ''
+            out += ['  ' + line] * bool(line)
         return out
 
     def _hurt(self, target, dmg_roll, more=(), twice=False, said=''):
         """Damage lands on target: more is [(points, why)] from a class ability. Returns the lines that say so."""
+        seen, self.looks_like = getattr(self, 'looks_like', ''), ''      # 0.18.3: what this blow looked like, from _swing
         if more:                                                   # 0.16.0
             said = ' (%d, and %s)' % (dmg_roll, ', '.join('%d %s' % m for m in more))
             dmg_roll += sum(n for n, _ in more)
@@ -697,10 +709,10 @@ class Fight(powers.Powers, gifts.Gifts):
                 self.tally.hero_down(lit)
                 out.append('  %d damage%s. %s is DOWN%s.' % (dmg_roll, said, target['Name'], '' if lit else ', in the dark (the dark counts it)'))
             else:
-                out.append('  %d damage%s. %s sinks down and is still.' % (dmg_roll, said, target['Name'][0].upper() + target['Name'][1:]))   # NL-106: capitalize() made it "the host"
+                out.append('  %d damage%s. %s' % (dmg_roll, said, blows.falls(self, target['Name'], self.lit(target['X'], target['Y']))))      # 0.18.3: not all of them sink down
                 self.felled(target)
         else:
-            out.append('  %d damage%s. %s has %d left.' % (dmg_roll, said, target['Name'][0].upper() + target['Name'][1:], target['Hp']))
+            out.append('  %d damage%s. %s%s has %d left.' % (dmg_roll, said, seen + ' ' * bool(seen), target['Name'][0].upper() + target['Name'][1:], target['Hp']))
         if twice:                                                  # 0.15.9: said, where it was only done
             out[-1] = '  The dice count twice.' + out[-1][1:]
         if broke:
@@ -866,8 +878,8 @@ class DefendFight(Fight):
                 self.tok(k)['Left'] = True
             if gone:
                 self.left += len(gone)
-                self.log.append('The lamp is still lit. %d of the owed dead stand in its light a moment, remember something, and leave. '
-                                '(OWED DEAD -%d)' % (len(gone), 100 * len(gone)))
+                self.log.append('The lamp is still lit. %s in its light a moment, remember%s something, and leave%s. '
+                                '(OWED DEAD -%d)' % (('One of the owed dead stands', 's', 's') + (100,) if len(gone) == 1 else ('%d of the owed dead stand' % len(gone), '', '', 100 * len(gone))))
         if self.round >= self.ROUNDS:
             self.over = 'dawn-lit' if self.lamp_lit else 'dawn-out'
 
@@ -1055,7 +1067,11 @@ class EighthFight(DefendFight):
             self.n_dead += 1
             self._arrive('ring dead %d' % self.n_dead, RING_DEAD, 'dead')
         self.log.append(('At dusk the ring stands up: %d of them, at the edge of the light.' % n) if self.round == 1 else
-                        ('%s more of the ring come in from the edges.' % {1: 'One', 2: 'Two', 3: 'Three'}.get(n, str(n))))
+                        said(self.round, (('One more of the ring comes in from the edges.', '{who} more of the ring come in from the edges.'),
+                                          ('One more walks in off the road, and looks for the light.', '{who} more walk in off the road, and look for the light.'),
+                                          ('One more. It comes across the green the way people come home from work.', '{who} more. They come across the green the way people come home from work.'),
+                                          ('One more, from behind the houses.', '{who} more, from behind the houses.')),
+                             {1: 'One', 2: 'Two', 3: 'Three'}.get(n, str(n)), n))
 
     def _remember(self):
         gone = [k for k in self.standing('foe') if self.lit(self.tok(k)['X'], self.tok(k)['Y'])]   # standing in light (Gandor's Eighth, as measured)
@@ -1252,7 +1268,12 @@ class ShelvesFight(DefendFight):
             self.n_dead += 1
             self._arrive('owed dead %d' % self.n_dead, RING_DEAD, 'dead')
         if n:
-            self.log.append('%s of the owed dead come down the slope.' % {2: 'Two', 3: 'Three', 4: 'Four', 6: 'Six'}.get(n, str(n)))
+            self.log.append(said(r - self.hold - 1, (('One of the owed dead comes down the slope.', '{who} of the owed dead come down the slope.'),
+                                                     ('One more comes down between the shelves, looking along the rows.', '{who} more come down between the shelves, looking along the rows.'),
+                                                     ('One more on the slope. It does not hurry.', '{who} more on the slope. Nobody hurries.'),
+                                                     ('One more. It is reading the names as it comes.', '{who} more. One of them is reading the names as it comes.'),
+                                                     ('One more comes down, and stops, and comes on.', '{who} more come down, in step, as if somebody had counted for them.')),
+                                 {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 6: 'Six'}.get(n, str(n)), n))
         elif r <= self.hold:
             self.log.append('The front rank stands where the Seal stopped it. Nothing comes down the slope.')
 
@@ -1323,7 +1344,8 @@ class ShelvesFight(DefendFight):
             else:
                 self.shelves[s] = False
                 self.tipped += 1
-                self.log.append('%s puts both hands to a shelf nobody is standing by, and it goes over. %d of 12 stand.' % (e['Name'].capitalize(), self.shelves_up()))
+                self.log.append(('%s puts both hands to a shelf nobody is standing by, and it goes over.', '%s leans on a shelf that nobody is standing by, until it goes.', '%s pulls at a shelf nobody is standing by, as if for one book. All of it comes.',
+                                 '%s walks into a shelf nobody is standing by, and walks on, and it is down.')[(self.tipped - 1) % 4] % e['Name'].capitalize() + ' %d of 12 stand.' % self.shelves_up())
             return
         up = [p for p, v in self.shelves.items() if v and any((p[0] + dx, p[1] + dy) not in self.lit_tiles and self.walkable(p[0] + dx, p[1] + dy)
                                                              for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy)]
@@ -2072,7 +2094,7 @@ class DoorFight(Fight):
             else:
                 self.log.append('%s has nowhere to go: the stair behind it is full.' % cap)
         else:
-            self.log.append('%s does not move.' % (e['Name'][0].upper() + e['Name'][1:]))
+            self.log.append(('%s does not move.', '%s has stood here longer than you have been alive, and goes on standing.', '%s gives a hand\'s breadth, and takes it back.', '%s leans into it, and stays.')[(self.round - 1) % 4] % (e['Name'][0].upper() + e['Name'][1:]))
         self._check_end()
         if not self.over and not self.hand_done(k):
             self._advance()

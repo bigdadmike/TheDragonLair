@@ -141,7 +141,8 @@ class SmallThings(unittest.TestCase):
 
 class BorrowedPaintings(unittest.TestCase):
     NAMELESS = ['the first dun', 'the second dun', 'clerk 1', 'clerk 2', 'clerk 3', 'owed dead 1', 'owed dead 7', 'ring dead 4', 'a livery dead 2', 'a door guard 3',
-                "the king's servant", 'the undercroft guardian', 'the one out of the dark']
+                "the king's servant", 'the undercroft guardian', 'the one out of the dark',
+                'a walker with a jar', 'a walker with a bundle', 'a walker with letters', "a walker with a child's shoe"]
 
     def test_they_all_have_one_and_the_file_is_there(self):
         for k in self.NAMELESS:

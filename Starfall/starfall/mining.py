@@ -63,10 +63,7 @@ def permitted(state, system):
 
 
 def _parts(state, who, skill):
-    parts = core.skill_parts(who, skill)
-    if state.get('Difficulty') == 'story':
-        parts.append((2, 'story setting'))
-    return parts
+    return core.check_parts(state, skill, who)
 
 
 def options(state, system):

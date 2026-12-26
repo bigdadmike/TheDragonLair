@@ -75,7 +75,7 @@ class TestGEM32SharedCards(unittest.TestCase):
             w.act(cmd)
         w.act('pick read')
         dim_s1 = [c for c in w.card_options() if not c['playable']]
-        self.assertTrue(any('Completed' in c['reason'] for c in dim_s1))
+        self.assertTrue(any('Already done' in c['reason'] for c in dim_s1))
 
         w.act('pick go')
         w.act('pick stair')  # M1 s3 queue/hatch
@@ -103,6 +103,8 @@ class TestGEM32SharedCards(unittest.TestCase):
         wd.goto('end')
         wd.team[0]['smiles'] = 2
         wd.act('order not')
+        if wd.report:
+            wd.act('answer nothing')
         dim_d = [c for c in wd.card_options() if not c['playable']]
         self.assertTrue(any(c['cmd'] == 'review 5' and 'Needs 5 Smiles (you have 2)' in c['reason'] for c in dim_d))
 
@@ -113,7 +115,7 @@ class TestGEM32SharedCards(unittest.TestCase):
         w.mission = load_mission('mission05')
         w.goto('s2')
         w.flags.add('orders')
-        w.dice.forced = [1]
+        w.dice.forced = [1, 1]
         out_fail = '\n'.join(w.act('pick move'))
         self.assertNotIn('needs a seconder now', out_fail)
         w.dice.forced = [20]
@@ -129,7 +131,7 @@ class TestGEM32SharedCards(unittest.TestCase):
         w2.fight['foes'][0]['ac'] = 5
         w2.dice.forced = [19]
         out_down = '\n'.join(w2.act('fight hit 0'))
-        self.assertIn('says the first steward of the Sub-Committee from the floor', out_down)
+        self.assertIn('says the first steward from the floor', out_down)
         self.assertNotIn('says The first steward', out_down)
 
         # 3. Self-targeted Pep Talk & Spare Parts say 'themselves'
@@ -141,7 +143,7 @@ class TestGEM32SharedCards(unittest.TestCase):
 
     def test_play_text_cards_flag_runs_cleanly(self):
         with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False, encoding='utf-8') as tf:
-            tf.write('\n'.join(['1', '2', '2', 'Dora', '4', '7', '1', '1', '1', '1', '1', '1', '4']))
+            tf.write('\n'.join(['1', '2', '2', 'Dora', '4', '1', '1', '1', '1', '1', '1', '1', '4']))
             p_path = tf.name
         try:
             proc = subprocess.run(
@@ -149,7 +151,7 @@ class TestGEM32SharedCards(unittest.TestCase):
                 capture_output=True, text=True, timeout=15, check=True
             )
             self.assertIn('[DIMMED', proc.stdout)
-            self.assertIn('Completed in this scene', proc.stdout)
+            self.assertIn('Already done here', proc.stdout)
         finally:
             if os.path.exists(p_path):
                 os.remove(p_path)
@@ -197,6 +199,9 @@ class TestGEM32PygameView(unittest.TestCase):
         v.draw()
         cards = w.card_options()
         dim_idx = next(i for i, c in enumerate(cards) if not c['playable'])
+        while not any(idx == dim_idx for _, idx in v.mini_rects):    # 0.4.13: one card more in the tray ("I'll Go"), so it may lie on the next page
+            v.tray_page += 1
+            v.draw()
         dim_rect = next(r for r, idx in v.mini_rects if idx == dim_idx)
         v.click(dim_rect.center)
         self.assertEqual(v.sel_idx, dim_idx)

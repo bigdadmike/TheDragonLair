@@ -45,6 +45,7 @@
     {
      "Id": "go",
      "Text": "Take the key to level 17.",
+     "Say": "Mr Wicks walks you to the counter flap and holds it up. \"If she'd like anything else,\" he says, \"I have a great deal else.\"",
      "Do": {
       "go": "s2"
      }
@@ -104,6 +105,7 @@
     {
      "Id": "door",
      "Text": "Find the door with nothing on it.",
+     "Say": "It takes a while, because there is nothing on it. In the end you go along the wall, reading out what each door says, and stop at the one where nobody has anything to say.",
      "Do": {
       "go": "s3"
      }
@@ -134,7 +136,18 @@
     ],
     "BodyStops": true,
     "Hit": "{foe} folds {who}, neatly.",
+    "Hits": [
+     "{foe} finds a crease in {who}, and sees to it.",
+     "{foe} puts {who} with the pillowcases.",
+     "{foe} irons a sleeve of {who} with the arm still in it.",
+     "{foe} takes {who} for a sheet, and then for the other half of the sheet.",
+     "{foe} starches {who}."
+    ],
     "Down": "{foe} stops, mid-fold, and lets go.",
+    "Downs": [
+     "{foe} goes on folding nothing for a moment, and then does not.",
+     "{foe} hangs down, and somebody's sleeve falls out of it."
+    ],
     "Actions": [
      {
       "Text": "switch it off (the switch is labelled ON)",
@@ -143,7 +156,11 @@
       ],
       "dc": 13,
       "Pass": "The press stops. The sheet sighs and lies flat for the first time in eleven years.",
-      "Fail": "You switch it ON. It was already on. It folds faster."
+      "Fail": "You switch it ON. It was already on. It folds faster.",
+      "Fails": [
+       "The switch comes off in your hand. It still says ON. The press takes it from you, and folds it.",
+       "You find a second switch, underneath. It is labelled NO, THE OTHER ONE."
+      ]
      },
      {
       "Text": "give it something else to fold",
@@ -153,7 +170,11 @@
       ],
       "dc": 12,
       "Pass": "The press takes the coat, folds it beautifully, and is never seen to give it back.",
-      "Fail": "The press considers the offer, and folds you instead."
+      "Fail": "The press considers the offer, and folds you instead.",
+      "Fails": [
+       "It folds what you give it, in a moment, beautifully, and hands it back, and looks at you.",
+       "The press would like something with corners. You find that you have corners."
+      ]
      }
     ],
     "After": "s4"
@@ -179,6 +200,7 @@
     {
      "Id": "close",
      "Text": "Close the door.",
+     "Say": "The lock turns twice. Out in the laundry all the machines are at the same point of the same wash. For a little while your sleeves smell of it, whatever it was.",
      "Do": {
       "flag": "returned",
       "go": "end"

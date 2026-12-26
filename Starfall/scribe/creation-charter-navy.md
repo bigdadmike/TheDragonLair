@@ -13,7 +13,7 @@ Replies:
 - "It is clean, sir, and I will say so to anyone who asks."  
   Leads to: The picket leaves on time. Anchorhold notes a rating who can be relied on. Gain: G-RANK. Cost: C-STANDING Halden Free Worlds.
 - "I read him the time of receipt, and I let him decide."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: He looks at the clock for a while. Then he gives the order himself, and does not look at you while he gives it. Cost: C-NOTHING.
 
 ### Scene 2: The Court-Martial
 
@@ -26,7 +26,7 @@ Replies:
 - "Guilty."  
   Leads to: He does not wait for the sentence. He goes that night, and he takes a ship with him. He knows who voted first. Gain: G-RANK. Cost: C-ENEMY R09.
 - "I ask to be excused as too junior to judge a plot."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: The senior member is glad to excuse you. The lieutenant watches you leave the table, and says nothing at all. Cost: C-NOTHING.
 
 ### Scene 3: The Boarding
 
@@ -39,7 +39,7 @@ Replies:
 - "I take the hook away from him. Quickly."  
   Leads to: He is faster than he looks, and the hook goes through your shoulder before you have it. The sergeant writes it up as resistance overcome. Gain: G-RANK. Cost: C-SCAR, STR.
 - "I hold where I am and wait for the squad."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: The squad comes in with lamps, and there are eight of them, and he puts the hook down. Nobody is hurt. He looks at you as if you might have come sooner. Cost: C-NOTHING.
 
 ### Scene 4: The Mutiny You Saw
 
@@ -52,7 +52,7 @@ Replies:
 - "I saw the Chief, sir. He was standing in front of your pistol."  
   Leads to: The sheet goes away blank. The Chief buys you a drink and says nothing. Gain: G-CONTACT Chief Oram, at Anchorhold. Cost: C-RANK.
 - "I was at my station, sir. I saw a passage."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: He looks at you for some time, and writes nothing. The lower deck hears how you answered. So does he, every day until you leave. Cost: C-NOTHING.
 
 ### Scene 5: A Posting At Lastlight
 
@@ -65,7 +65,7 @@ Replies:
 - "I say nothing. When no relief comes, I serve a second posting, and a third."  
   Leads to: The Remnant has few people it can leave at Lastlight, and it knows who they are. Gain: G-STANDING Charter Remnant. Cost: C-TIME.
 - "I go back to my own board."  
-  Leads to: Cost: C-NOTHING.
+  Leads to: She sets a cup down beside you an hour later. Neither of you speaks of it. The dish stays where it is. Cost: C-NOTHING.
 
 ### Scene 6: The Captain Who Taught You
 
