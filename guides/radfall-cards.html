@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RADFALL: the Card Game &mdash; The Player&#39;s Guide | The Dragon Lair</title>
+<meta name="description" content="Complete Player&#39;s Guide for RADFALL: the Card Game: first-game walkthrough, full rules, all eight factions, ten pairs, strategy, story mode, and one-page crib sheet.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Dragon Lair">
+<meta property="og:title" content="RADFALL: the Card Game - The Player&#39;s Guide">
+<meta property="og:description" content="First-game walkthrough, complete rules, all eight factions, ten pairs, wasteland strategy, story mode, and one-page crib sheet.">
+<meta property="og:url" content="https://bigdadmike.github.io/TheDragonLair/guides/radfall-cards.html">
+<meta property="og:image" content="https://bigdadmike.github.io/TheDragonLair/img/welcome/radfall.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../art/storefront/lair_crest.png">
+<link rel="stylesheet" href="../lair-theme.css">
+<link rel="stylesheet" href="../lair-pages.css">
+<style>
+  :root {
+    --g-paper: #f6eedc;
+    --g-paper2: #ebe0c6;
+    --g-ink: #231a11;
+    --g-muted: #584632;
+    --g-brass: #8a6a2f;
+    --g-gold: #e0b15a;
+    --g-gold2: #f6dc9a;
+    --g-wax: #8f1d1d;
+    --g-ember: #b84a27;
+  }
+  html { scroll-behavior: smooth; }
+  body { background-color: #14100d; }
+  .guide-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 14px 14px 48px;
+  }
+  .guide-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .guide-topbar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--g-gold2);
+    background: #231912;
+    border: 1px solid var(--g-brass);
+  }
+  .guide-topbar a:hover, .guide-topbar a:focus-visible {
+    border-color: var(--g-gold2);
+    color: #ffffff;
+  }
+  .guide-topbar a.cta-crib {
+    color: #241406;
+    background: linear-gradient(180deg, var(--g-gold2), var(--g-gold) 65%, #b88735);
+    border-color: #6b4c18;
+  }
+  .guide-topbar a.cta-crib:hover, .guide-topbar a.cta-crib:focus-visible {
+    color: #140a02;
+    filter: brightness(1.05);
+  }
+  .guide-hero {
+    text-align: center;
+    padding: 20px 16px 18px;
+    margin-bottom: 14px;
+    background: linear-gradient(165deg, #281e16, #17110c);
+    border: 2px solid var(--g-brass);
+    border-radius: 10px;
+    color: #f3ead8;
+  }
+  .guide-hero .g-eyebrow {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 11.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--g-gold);
+    margin-bottom: 6px;
+  }
+  .guide-hero h1 {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(23px, 5.5vw, 38px);
+    line-height: 1.15;
+    margin: 0 0 8px;
+    color: var(--g-gold2);
+  }
+  .guide-hero .g-sub {
+    margin: 0 auto 14px;
+    max-width: 620px;
+    font-style: italic;
+    font-size: 17.5px;
+    color: #e6dac2;
+  }
+  .guide-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .guide-hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .guide-hero-actions a.primary {
+    color: #241406;
+    background: linear-gradient(180deg, var(--g-gold2), var(--g-gold) 65%, #b88735);
+    border: 1px solid #6b4c18;
+  }
+  .guide-hero-actions a.secondary {
+    color: var(--g-gold2);
+    background: #231912;
+    border: 1px solid var(--g-brass);
+  }
+  .guide-hero-actions a.secondary:hover, .guide-hero-actions a.secondary:focus-visible {
+    color: #ffffff;
+    border-color: var(--g-gold2);
+  }
+
+  nav.guide-toc {
+    position: sticky;
+    top: 0;
+    z-index: 12;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 9px 8px;
+    margin: 0 0 18px;
+    background: rgba(20, 16, 13, 0.96);
+    border-top: 1px solid rgba(138,106,47,0.4);
+    border-bottom: 2px solid var(--g-brass);
+    border-radius: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--g-brass) transparent;
+  }
+  nav.guide-toc a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--g-gold2);
+    background: #281e15;
+    border: 1px solid var(--g-brass);
+  }
+  nav.guide-toc a:hover, nav.guide-toc a:focus-visible {
+    color: #ffffff;
+    border-color: var(--g-gold2);
+  }
+  nav.guide-toc a.toc-crib {
+    color: #241406;
+    background: linear-gradient(180deg, var(--g-gold2), var(--g-gold));
+    border-color: #6b4c18;
+  }
+  nav.guide-toc a.toc-crib:hover, nav.guide-toc a.toc-crib:focus-visible {
+    color: #140a02;
+    filter: brightness(1.05);
+  }
+  @media (min-width: 860px) {
+    nav.guide-toc { justify-content: center; gap: 5px; padding: 8px 6px; }
+    nav.guide-toc a { padding: 8px 9px; font-size: 11px; letter-spacing: 0.03em; }
+  }
+
+  section.guide-section {
+    background: var(--g-paper);
+    color: var(--g-ink);
+    border: 2px solid var(--g-brass);
+    border-radius: 10px;
+    padding: clamp(18px, 4vw, 30px);
+    margin-bottom: 18px;
+    box-shadow: 0 10px 24px -12px rgba(0,0,0,0.75);
+    scroll-margin-top: 72px;
+  }
+  section.guide-section.guide-crib {
+    border-width: 3px;
+    border-color: var(--g-ember);
+    background: #fbf4e3;
+  }
+  section.guide-section h2 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--g-wax);
+    font-size: clamp(20px, 4.5vw, 25px);
+    margin: 0 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid rgba(138,106,47,0.55);
+  }
+  section.guide-section h3 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--g-ink);
+    font-size: 18px;
+    margin: 22px 0 8px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(138,106,47,0.35);
+  }
+  section.guide-section h3.faction-h {
+    border-bottom: none;
+    border-left: 6px solid var(--fc, var(--g-brass));
+    background: var(--g-paper2);
+    color: var(--g-ink);
+    padding: 8px 12px;
+    border-radius: 6px;
+  }
+  section.guide-section p,
+  section.guide-section li {
+    color: var(--g-ink);
+    font-size: 17.5px;
+    line-height: 1.56;
+    margin: 0 0 10px;
+  }
+  section.guide-section strong { color: #160e07; }
+  section.guide-section code {
+    background: var(--g-paper2);
+    color: #160e07;
+    border: 1px solid rgba(138,106,47,0.4);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .g-steps, .g-list { padding-left: 22px; margin: 0 0 14px; }
+  .g-sublist { padding-left: 20px; margin: 6px 0 6px; }
+  .turn-score {
+    display: inline-block;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 13.5px !important;
+    font-weight: 700;
+    color: #241406 !important;
+    background: var(--g-paper2);
+    border: 1px solid var(--g-brass);
+    border-radius: 999px;
+    padding: 3px 12px;
+    margin: 0 0 10px !important;
+  }
+
+  figure.guide-fig {
+    margin: 14px 0 18px;
+    background: #efe5cf;
+    border: 1.5px solid var(--g-brass);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.55);
+  }
+  figure.guide-fig a.guide-fig-link {
+    display: block;
+    line-height: 0;
+  }
+  figure.guide-fig img.guide-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #17120e;
+  }
+  figure.guide-fig figcaption {
+    padding: 8px 12px 9px;
+    font-size: 14.5px;
+    line-height: 1.42;
+    font-style: italic;
+    color: var(--g-ink);
+    background: var(--g-paper2);
+    border-top: 1px solid rgba(138, 106, 47, 0.45);
+  }
+
+  .tbl-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 10px 0 14px;
+  }
+  table.crib-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffdf7;
+    color: var(--g-ink);
+    border: 1px solid var(--g-brass);
+    font-size: 15.5px;
+  }
+  table.crib-table th {
+    background: #2b2016;
+    color: var(--g-gold2);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 2px solid var(--g-brass);
+  }
+  table.crib-table td {
+    padding: 8px 11px;
+    border-bottom: 1px solid #d9cbb0;
+    color: var(--g-ink);
+    vertical-align: top;
+  }
+  table.crib-table tr:nth-child(even) td {
+    background: #f5ecda;
+  }
+
+  .back-top {
+    margin: 16px 0 0 !important;
+    padding-top: 8px;
+    border-top: 1px solid rgba(138,106,47,0.3);
+    font-size: 14px !important;
+  }
+  .back-top a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 6px;
+    color: var(--g-wax);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  footer.banner-foot {
+    text-align: center;
+    padding: 16px 12px;
+    margin-top: 12px;
+    background: #1b140f;
+    border: 1px solid var(--g-brass);
+    border-radius: 8px;
+    color: #e6dac2;
+    font-size: 14px;
+  }
+  footer.banner-foot .bf-links {
+    margin-bottom: 6px;
+  }
+  footer.banner-foot a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 6px;
+    color: var(--g-gold2);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  footer.banner-foot .bf-copy {
+    color: #c9baa0;
+    font-size: 13px;
+  }
+  @media (max-width: 560px) {
+    .guide-wrap { padding: 10px 10px 36px; }
+    section.guide-section p, section.guide-section li { font-size: 16.5px; }
+    figure.guide-fig figcaption { font-size: 13.5px; }
+  }
+  @media print {
+    nav.guide-toc, .guide-topbar, .guide-hero-actions, .back-top, footer.banner-foot { display: none !important; }
+    html, body { background: #ffffff !important; color: #160e07 !important; }
+    .guide-wrap { max-width: none; padding: 0; }
+    section.guide-section { box-shadow: none; break-inside: avoid-page; margin-bottom: 12pt; }
+  }
+</style>
+</head>
+<body id="top">
+<div class="guide-wrap">
+  <div class="guide-topbar">
+    <a href="../index.html#read">&larr; Back to The Dragon Lair</a>
+    <a class="cta-crib" href="#crib-sheet">One-Page Crib Sheet &darr;</a>
+  </div>
+
+  <header class="guide-hero">
+    <div class="g-eyebrow">Simulacrum Studios &middot; Player&#39;s Guide</div>
+    <h1>RADFALL: the Card Game</h1>
+    <p class="g-sub">Sixty cards, one Citadel, and a wasteland that glows a little more each year.</p>
+    <div class="guide-hero-actions">
+      <a class="primary" href="#sec-first-game">First-Game Walkthrough</a>
+      <a class="secondary" href="#crib-sheet">One-Page Crib Sheet</a>
+      <a class="secondary" href="radfall-cards-teach.html">2-Page Printable Sheet</a>
+    </div>
+  </header>
+
+  <nav class="guide-toc" aria-label="Guide contents">
+    <a href="#sec-welcome">1. Welcome</a>
+    <a href="#sec-first-game">2. First Game</a>
+    <a href="#sec-rules">3. The Rules</a>
+    <a href="#sec-factions">4. 8 Factions</a>
+    <a href="#sec-pairs">5. Ten Pairs</a>
+    <a href="#sec-strategy">6. Strategy</a>
+    <a href="#sec-best-cards">7. Best Cards</a>
+    <a href="#sec-story">8. The Story</a>
+    <a href="#crib-sheet" class="toc-crib">9. Crib Sheet</a>
+  </nav>
+
+  <main>
+<section class="guide-section" id="sec-welcome" aria-labelledby="h-sec-welcome">
+  <h2 id="h-sec-welcome">1. Welcome</h2>
+  <p>The sky changed a hundred years ago. What is left is held by Chiefs, and you are one of them. You sit down with a <strong>Citadel</strong> of ten cards that are always yours, two Sites waiting in your <strong>Ground</strong>, a <strong>Stockpile</strong> of five Old-World relics, and a fifty-card deck behind them. Bring the other Citadel down, or make your own stand.</p>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_firstgame_00_welcome.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_firstgame_00_welcome.jpg" width="1280" height="720" alt="The RADFALL Home screen showing top tabs for Home, Decks, Cards, The story, and The wall, Weirborn selected on the deck shelf, and the three ways to play above the gold Play button."></a><figcaption>The Home screen: pick Weirborn on the shelf, open Change the way you play to choose Story-heavy, and press Play.</figcaption></figure>
+  <p><strong>Never played? Pick Weirborn on the Home screen, open Change the way you play to choose Story-heavy, and press Play.</strong> (If you want Wenna&#39;s scripted first-game tips from the classic welcome screen, open <strong>Play-RadfallCards-Classic</strong> and press <strong>New here? Your first game</strong>.) Leading the <strong>Weirborn</strong> on <strong>Story-heavy</strong> is the quickest way to learn the rhythm of a turn, and the rest of this book will make even more sense after you play one match.</p>
+  <p>Across <strong>Home</strong>, <strong>Decks</strong>, <strong>Cards</strong>, <strong>The story</strong>, and <strong>The wall</strong> along the top bar, you can inspect all eight starter decks, read every card in the collection, or choose from three ways to play:</p>
+  <ul class="g-list">
+    <li><strong>Story-heavy:</strong> You start with 35 Life, one free redraw of your opening hand, and a rival that takes it easy. Best for learning a new faction or enjoying the road.</li>
+    <li><strong>In the thick of it:</strong> You start with 30 Life, and the rival plans its fights, holds a guard at home, and goes after your Chief and your Citadel.</li>
+    <li><strong>Master:</strong> You start with 25 Life, and the rival saves up to cancel your best cards.</li>
+  </ul>
+  <p>Every setting lets you redraw your opening hand up to twice; each redraw that is not free costs one card, put on the bottom of your deck. Every match is saved after every choice, so you can step away and pick right back up whenever you like. If you want to build a custom deck, lead <strong>Two together</strong> pair decks, play two-player hot-seat, or roll your own physical dice at the desk and type what they show, open <strong>Play-RadfallCards-Classic</strong>.</p>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-first-game" aria-labelledby="h-sec-first-game">
+  <h2 id="h-sec-first-game">2. Your First Game, Start to Win</h2>
+  <p>Pick <strong>Weirborn</strong> on <strong>Story-heavy</strong> on the Home screen (or press <strong>New here? Your first game</strong> in <strong>Play-RadfallCards-Classic</strong>, which deals four guided starter matches with Wenna&#39;s tips). Follow along with the starter deal against <strong>Raiders</strong> whose opening hand holds two <strong>Clean Water</strong>, three <strong>Terrace</strong>, a <strong>Rain Barrel</strong>, and a <strong>Spring Planting</strong>.</p>
+  <h3>What You Are Looking At</h3>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_firstgame_02_turn2-table.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_firstgame_02_turn2-table.jpg" width="1280" height="720" alt="Overview of the Arena table showing the rival Chief at top center, your Citadel and Stockpile on the left dock, fanned Sites, survivors facing across the center road, your hand along the bottom, and the gold Fight button on the right."></a><figcaption>The Arena table on turn 2: Chief hubs top and bottom, Citadel and Stockpile on the left dock, Sites and survivors across the road, and the main action button at bottom right.</figcaption></figure>
+  <ol class="g-steps">
+    <li><strong>The rival&#39;s hub:</strong> Top center shows the rival Chief&#39;s portrait, <strong>Life</strong>, <strong>Keys</strong>, <strong>Rads</strong> (out of 10), and <strong>Reckoning</strong> (out of 15, counting how much combat damage a single Chief has dealt), with their fanned hand beside it.</li>
+    <li><strong>Your Citadel and Ground:</strong> The left dock holds ten cards that are always yours, plus two Sites, your <strong>Gate</strong> and your <strong>Well</strong>, waiting as art tiles until you call them. Free Relics carry a <strong>free</strong> tag, and a progress pill below tracks what you still need for <strong>The Citadel Stands</strong>.</li>
+    <li><strong>Your Stockpile:</strong> Below your Citadel sits your stack of five Old-World cards that cost <strong>Keys</strong>. Shut until turn 5, and only open while your Chief is in play; click the stack anytime to inspect all five cards.</li>
+    <li><strong>What the rival is keeping:</strong> The <strong>Rival Citadel / Stock</strong> button at the top left opens the rival&#39;s remaining Citadel cards and all five of their Stockpile cards. Point at any card on the table to open a large reading frame.</li>
+    <li><strong>The road and your Sites:</strong> Your fanned <strong>Sites</strong> stack on the lower left shows how many resources stand ready, while your survivors, attached Gear, Rigs, and Outposts face the rival&#39;s crew across the center road.</li>
+    <li><strong>Your hand:</strong> Fanned along the bottom edge. A bright glowing border marks every card you can pay for right now; click a card or drag it onto the road to play it.</li>
+    <li><strong>Phase bar, tips, and main button:</strong> Bottom right tracks <strong>Start</strong>, <strong>Main</strong>, <strong>Fight</strong>, <strong>Main 2</strong>, and <strong>End</strong> above the gold action button. Warm parchment callouts above the button show Wenna&#39;s tips or live combat math before you commit, while <strong>Log</strong>, <strong>Help</strong>, and <strong>Settings</strong> sit at the top right.</li>
+  </ol>
+  <h3>Six Things to Keep in Mind</h3>
+  <ul class="g-list">
+    <li><strong>Play a Site every turn.</strong> Sites pay for everything else, and you get one a turn from your hand or your Ground.</li>
+    <li><strong>Read the numbers.</strong> A <strong>4/6</strong> survivor strikes for 4 and falls at 6 damage. A cost of <strong>2 + Water</strong> means one Water and two of anything.</li>
+    <li><strong>New arrivals wait.</strong> A survivor who arrived this turn is <strong>Road-weary</strong>. They can block, but they cannot attack until your next turn.</li>
+    <li><strong>Attackers cannot block.</strong> Whoever attacks is <strong>spent</strong> until your next turn begins.</li>
+    <li><strong>Keys do not come back on their own.</strong> You start with 3 plus one roll of a six-sided die, and the Stockpile wants all of them.</li>
+    <li><strong>Your Chief comes back, and Relics do not.</strong> A fallen Chief returns to your Citadel and costs 2 more each time. A lost Relic is gone for good.</li>
+  </ul>
+  <h3>Turn 1: A Site, Then Somebody</h3>
+  <p class="turn-score">You 34, Raiders 30</p>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_firstgame_01_turn1.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_firstgame_01_turn1.jpg" width="1280" height="720" alt="Turn 1 opening hand for Weirborn at 34 Life against Raiders at 30 Life, with glowing playable borders on Terrace and Wenna&#x27;s tip above the gold End turn button."></a><figcaption>Turn 1 (You 34, Raiders 30): Handcart Runner has already struck for 1, glowing borders mark playable Sites, and Wenna offers a short first-turn tip.</figcaption></figure>
+  <p>Raiders won the opening roll, went first, and already hit you for 1 with a <strong>Handcart Runner</strong>. That is fine. Life is there to be used. A bright glowing border marks every card you can play right now.</p>
+  <ol class="g-steps">
+    <li>Keep the opening hand. It holds three Sites, and two to four is right where you want to start.</li>
+    <li>Play <strong>Terrace</strong>.</li>
+    <li>Cast <strong>Lantern Carrier</strong>. It draws a card, then asks you to discard one: let a <strong>Clean Water</strong> go.</li>
+    <li>End the turn.</li>
+  </ol>
+  <h3>Turn 2: Spend Every Site</h3>
+  <p class="turn-score">You 30, Raiders 30</p>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_firstgame_02_turn2-table.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_firstgame_02_turn2-table.jpg" width="1280" height="720" alt="Turn 2 after playing Cinder Hollow Well, Rootfolk Sprout, and Old Billboard, spending both Water Sites while Raiders hold Handcart Runner and Cutter across the road."></a><figcaption>Turn 2 (You 30, Raiders 30): Cinder Hollow Well, Rootfolk Sprout, and Old Billboard are all down, leaving zero unspent Sites.</figcaption></figure>
+  <p>Raiders bring out <strong>Cutter</strong>, who is <strong>Aloft</strong>, so only a <strong>Spotter</strong> or somebody Aloft can block Cutter. Take the hit and build your board.</p>
+  <ol class="g-steps">
+    <li>Play <strong>Cinder Hollow Well</strong> from your Ground. It pays Water and heals you for 1 Life every turn.</li>
+    <li>Cast <strong>Rootfolk Sprout</strong>, which gives you 1 more Life every turn.</li>
+    <li>Cast <strong>Old Billboard</strong> from your Citadel. It draws you a card.</li>
+    <li>End the turn.</li>
+  </ol>
+  <p>Two Sites, two cards that cost 1 each. A Site you leave unspent is wasted when the turn ends.</p>
+  <h3>Turn 3: Block, Then Catch Up</h3>
+  <p class="turn-score">You 26, then 28</p>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_firstgame_03_block.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_firstgame_03_block.jpg" width="1280" height="720" alt="Turn 3 blocking step as Raiders attack with Hitch Rider and Rootfolk Sprout stands ready to block without falling."></a><figcaption>Turn 3 blocking step: Hitch Rider comes across the road while Rootfolk Sprout stands ready to absorb the hit cleanly.</figcaption></figure>
+  <p>Before you confirm a block, the parchment callout above the button tells you plainly how that fight will end.</p>
+  <ol class="g-steps">
+    <li><strong>Hitch Rider</strong> attacks. Block with <strong>Rootfolk Sprout</strong>: nobody falls.</li>
+    <li>Because you went second, this is your one <strong>two-Site turn</strong>. Play <strong>Terrace</strong>, and then play <strong>Terrace</strong> again.</li>
+    <li>Cast <strong>Mags of the Limewash Gate</strong>, your Warden.</li>
+    <li>Cast <strong>Wenna&#39;s Pruning Hook</strong>. It is a Relic, so it is free, and it goes straight onto Mags.</li>
+    <li>Cast <strong>Rain Barrel</strong>, then end the turn.</li>
+  </ol>
+  <p>The two-Site turn is the catch-up gift for going second, and it comes only once. Keep a spare Site in hand for it.</p>
+  <h3>Turn 4: Your Chief Arrives</h3>
+  <p class="turn-score">You 26, Raiders 26</p>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_firstgame_04_attack.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_firstgame_04_attack.jpg" width="1280" height="720" alt="Turn 4 attack selection with Mags of the Limewash Gate at 4/6 carrying Wenna&#x27;s Pruning Hook and Rain Barrel aimed across the road while Wenna and Lantern Carrier hold home."></a><figcaption>Turn 4 (You 26, Raiders 26 after combat): Mags swings alone as a 4/6 while Wenna and Lantern Carrier stay home to guard.</figcaption></figure>
+  <p>Before you send anyone, read the parchment callout above the button: it counts what could get through and what could come back at you next turn.</p>
+  <ol class="g-steps">
+    <li>Play <strong>Terrace</strong>.</li>
+    <li>Cast <strong>Wenna, Keeper of the Terraces</strong>, your Chief. She heals you for 1 Life every turn.</li>
+    <li>Cast <strong>Limewash Bucket</strong>, your other free Relic. It goes onto Wenna.</li>
+    <li>Equip <strong>Rain Barrel</strong> onto Mags. Mags is now 4/6.</li>
+    <li>Fight: send Mags alone. Nobody blocks, and Raiders take 4.</li>
+    <li>End the turn.</li>
+  </ol>
+  <p><strong>Lantern Carrier</strong> could have attacked too, but the warning showed that a single blocker would drop it. It is worth more alive at home.</p>
+  <h3>Turn 5, Theirs: Everybody Comes at Once</h3>
+  <p class="turn-score">You 26, then 17</p>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_firstgame_05_big-attack.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_firstgame_05_big-attack.jpg" width="1280" height="720" alt="Turn 5 Raiders all-out attack with Garrick Salt blocked by Rooted Rootfolk Sprout and Hitch Rider blocked by Wenna."></a><figcaption>Turn 5, Theirs: Rootfolk Sprout steps in front of Garrick Salt while Wenna catches Hitch Rider, cutting twenty-two incoming damage down to nine.</figcaption></figure>
+  <p>Twenty-two damage is coming across the road. With no blocks, that leaves you on 4 Life.</p>
+  <ol class="g-steps">
+    <li>Raiders open <strong>Stun Baton</strong> on Mags. Answer it with <strong>Signal Jammer</strong> from your Stockpile for 1 Key.</li>
+    <li><strong>Garrick Salt</strong>, their Chief, swings for 6. Block him with <strong>Rootfolk Sprout</strong>. It is <strong>Rooted</strong>, so once a game it shrugs off dying.</li>
+    <li>Block <strong>Hitch Rider</strong> with Wenna. Hitch Rider falls.</li>
+    <li>Block <strong>Handcart Runner</strong> with <strong>Lantern Carrier</strong>. Both fall.</li>
+    <li>Let the rest through. You take 9 instead of 22.</li>
+  </ol>
+  <p>Put the survivor who refuses to die in front of the biggest blow, and put your strong defenders where they bring an attacker down.</p>
+  <h3>Turn 5, Yours: Hit Back While They Are Spent</h3>
+  <p class="turn-score">You 20, Raiders 19</p>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_firstgame_06_hit-back.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_firstgame_06_hit-back.jpg" width="1280" height="720" alt="Turn 5 counter-attack with Mags and Wenna swinging across an all-spent Raiders board for 7 unblocked damage, unlocking Wenna&#x27;s 3 Chief combat damage."></a><figcaption>Turn 5, Yours: With every Raider attacker spent, Mags and Wenna strike back unblocked for 7 and complete your Chief-damage requirement.</figcaption></figure>
+  <p>Everybody who just attacked you is spent, so nobody on the other side can block.</p>
+  <ol class="g-steps">
+    <li>Open <strong>Orbital Mirror</strong> for 3 Keys. Raiders spend their last Key on <strong>Signal Jammer</strong> to cancel it.</li>
+    <li>Play <strong>The Ashfield</strong>, your Well. Cast <strong>Doc Sallow</strong>, your Lieutenant, and <strong>Gate Painter</strong>.</li>
+    <li>Fight: send Mags and Wenna. All 7 gets through, and 3 of it comes from your Chief, which unlocks the Chief-damage requirement for your Citadel.</li>
+    <li>In your second Main step, open <strong>Security Turret</strong> for 2 Keys. It is a <strong>Spotter</strong>, so you can finally block Cutter.</li>
+    <li>End the turn.</li>
+  </ol>
+  <p>Opening Orbital Mirror was the one mistake of the match. Raiders still had a Key and a Signal Jammer waiting, and their Stockpile drawer had shown it from turn 1. Always check the rival&#39;s Stockpile before spending 3 Keys.</p>
+  <h3>Turn 6: Line Up the Last Site</h3>
+  <p class="turn-score">You 23, then 25</p>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_firstgame_07_scrounge.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_firstgame_07_scrounge.jpg" width="1280" height="720" alt="Turn 6 Spring Planting Scrounge 4 choice box revealing Terrace ready to take into hand for your eighth Site."></a><figcaption>Turn 6: Spring Planting looks four cards deep and pulls the eighth Site you need for Terrace Titan next turn.</figcaption></figure>
+  <p><strong>Spring Planting</strong> looks at four cards and lets you pull a Site or Gear.</p>
+  <ol class="g-steps">
+    <li>Raiders hold back this turn.</li>
+    <li>Play <strong>Terrace</strong>, your seventh Site.</li>
+    <li>Cast <strong>Spring Planting</strong> and take a <strong>Terrace</strong> for next turn.</li>
+    <li>Cast <strong>Water Cart</strong> and a second <strong>Rootfolk Sprout</strong>. End the turn.</li>
+  </ol>
+  <p>Your Icon costs 8. Seven Sites on the table and one in hand means it arrives on turn 7.</p>
+  <h3>Turn 7: Their Icon Falls, and Yours Arrives</h3>
+  <p class="turn-score">You 33, Raiders 19</p>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_firstgame_08_icon-falls.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_firstgame_08_icon-falls.jpg" width="1280" height="720" alt="Turn 7 blocking prompt after Security Turret deals 2 damage to Sunset Wagon Train, setting up Mags to bring the Raiders Icon down."></a><figcaption>Turn 7: Security Turret puts 2 damage onto Sunset Wagon Train first, letting Mags finish their Icon on the block.</figcaption></figure>
+  <p>Read the combat callout above the button: with 2 damage already on their Icon, blocking with Mags brings it down.</p>
+  <ol class="g-steps">
+    <li><strong>Sunset Wagon Train</strong>, their Icon, attacks alone as a 6/6. Use <strong>Security Turret</strong> on it for 2 damage.</li>
+    <li>Block it with Mags. Mags strikes for 2 more when blocking, bringing their Icon down. An Icon that falls can never be called again.</li>
+    <li>On your turn, play <strong>Terrace</strong> and cast <strong>Terrace Titan</strong>, your Icon. You gain 4 Life.</li>
+  </ol>
+  <p>Your Citadel pieces are now in place, and the Citadel status pill on the left dock tracks everything you must keep intact.</p>
+  <h3>Turn 8: Hold Still</h3>
+  <p class="turn-score">You 37, Raiders 19</p>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_firstgame_09_standing.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_firstgame_09_standing.jpg" width="1280" height="720" alt="Turn 8 complete Weirborn board at 37 Life to Raiders 19, with Wenna, Doc Sallow, Mags, Terrace Titan, both Relics, Gate, and Well all standing at home."></a><figcaption>Turn 8 (You 37, Raiders 19): Every Citadel piece is in play and ready to block for one final round.</figcaption></figure>
+  <p>Your Citadel is <strong>Standing</strong>. Survive one more round and the match is yours.</p>
+  <ol class="g-steps">
+    <li>Play <strong>Terrace</strong>.</li>
+    <li>Move <strong>Rain Barrel</strong> onto <strong>Doc Sallow</strong>, the easiest of your Citadel people to bring down.</li>
+    <li>Cast <strong>Cistern Digger</strong>, and take nothing from its search.</li>
+    <li>Do not attack. End the turn.</li>
+  </ol>
+  <p>Anybody who attacks cannot block. You only need to keep your pieces whole for one round.</p>
+  <h3>Turn 9: The Citadel Stands</h3>
+  <p class="turn-score">You 37, Raiders 19</p>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_firstgame_10_win.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_firstgame_10_win.jpg" width="1280" height="720" alt="Turn 9 victory banner announcing Weirborn wins by The Citadel Stands with 37 Life to Raiders 19."></a><figcaption>Turn 9: Your turn begins with every Citadel requirement still intact, winning the match by The Citadel Stands.</figcaption></figure>
+  <ol class="g-steps">
+    <li>Raiders play more cards and hold back instead of attacking.</li>
+    <li>Your turn begins with every piece still in place, and you win by <strong>The Citadel Stands</strong>.</li>
+  </ol>
+  <p>The Citadel was complete on turn 7. The last two turns were simply holding the wall with everybody at home.</p>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-rules" aria-labelledby="h-sec-rules">
+  <h2 id="h-sec-rules">3. The Rules, Each Said Once</h2>
+  <h3>Setup and Zones</h3>
+  <p>You begin with <strong>30 Life</strong> (35 on Story-heavy, 25 on Master), <strong>0 Rads</strong>, and <strong>3 Keys plus a roll of a six-sided die</strong>. Draw seven cards. Both players roll a twenty-sided die: the higher roll goes first and skips the first draw. Whoever goes second may play <strong>two Sites on their third turn</strong> to catch up.</p>
+  <p>Three zones wait beside the table:</p>
+  <ul class="g-list">
+    <li><strong>Your Citadel:</strong> Ten cards you always have: Chief, Lieutenant, Warden, two Relics, a Chief&#39;s Kit, a Rig, two Banners, and an Icon. You may cast them whenever you could cast a card from your hand, except Relics, which go down in your Main step onto your Chief, Lieutenant, or Warden.</li>
+    <li><strong>Your Ground:</strong> Two Sites, your <strong>Gate</strong> and your <strong>Well</strong>. They wait with your Citadel and always enter play ready, even one whose text says it enters spent.</li>
+    <li><strong>Your Stockpile:</strong> Five Old-World cards: two you chose with your deck and three rolled by the game. They cost Keys. The Stockpile opens on <strong>turn 5</strong>, and only while your Chief is in play. Opening a Stockpile card is not casting it.</li>
+  </ul>
+  <h3>Your Turn in Five Steps</h3>
+  <ol class="g-steps">
+    <li><strong>Ready:</strong> Everything you spent last turn stands up again.</li>
+    <li><strong>Draw:</strong> Draw one card.</li>
+    <li><strong>Main:</strong> Play one Site from your hand or your Ground. Cast survivors, Gear, Rigs, Outposts, Tactics, and Plans, or open Stockpile cards if turn 5 has arrived and your Chief is in play.</li>
+    <li><strong>Fight:</strong> Send any ready survivors at the rival or at their Icon.</li>
+    <li><strong>Main, then End:</strong> Play anything else you held back, then discard down to seven cards (eight while <strong>The Road Sign Shrine</strong> stands).</li>
+  </ol>
+  <h3>Paying for Cards and Answers</h3>
+  <p>Sites pay for everything. A cost such as <strong>2 + Fuel</strong> means one Fuel and two of any resource. Sites that have a useful second ability automatically pay last, after your plain Sites, so you keep their tricks open. Some cards add loose resources ("add two Fuel"); those wait beside your hand, spend first, and fade at the end of the turn.</p>
+  <p>A <strong>Tactic</strong> or <strong>Plan</strong> names its target the moment you play it. Only then may the other side answer with a card that cancels it or imposes a <strong>Toll</strong>. An answer cannot be answered. If a target leaves play before the card resolves, the card does nothing. Clicked the wrong card, or started Fight too soon? You can <strong>take it back</strong> until something has happened.</p>
+  <h3>Fighting</h3>
+  <ul class="g-list">
+    <li><strong>Attacking:</strong> Choose who goes and send them. Survivors that arrived this turn are <strong>Road-weary</strong> and stay home unless they have <strong>Outrider</strong>. Before you send anyone, read the fight summary: it shows what could get through (and warns if the rival can still answer with a card), what could come back at you, and who a single blocker could bring down. If you pressed on with nobody attacking by mistake, you can step back to choosing attackers until you do something else.</li>
+    <li><strong>Blocking:</strong> The defender may put <strong>one ready blocker</strong> in front of each attacker, or crew a <strong>Rig</strong> first (choosing which survivors meet its <strong>Muscle</strong> requirement) and block with the Rig. You can step back one block at a time until something has happened.</li>
+    <li><strong>After Blocks:</strong> Once blocks are set, the table asks whether anyone has something to play before damage. The <strong>attacker speaks first</strong>, then the <strong>defender</strong>, back and forth until both pass. Blocked survivors strike each other; unblocked attackers strike the player.</li>
+    <li><strong>Attacking an Icon:</strong> If the rival has an <strong>Icon</strong> in play, you may send some of your attackers at it. An Icon must fall in that single turn because damage on it clears when the turn ends. It strikes back at one unblocked attacker chosen by its owner. Once an Icon falls, it cannot be called again.</li>
+    <li><strong>Keywords with Numbers:</strong> When a card has two copies of the same numbered keyword (such as two sources of <strong>Irradiate</strong>), only the <strong>bigger number</strong> counts; they do not add together.</li>
+  </ul>
+  <h3>Three Things That Are Different Here</h3>
+  <ul class="g-list">
+    <li><strong>The Chief comes back.</strong> If your Chief dies or is locked away, it returns to your Citadel and costs <strong>2 more</strong> each time you recast it. Nobody else comes back.</li>
+    <li><strong>Relics are free once, and gone for good.</strong> Each of your Chief, Lieutenant, and Warden can take one Relic for free in your Main step. If a Relic ever leaves play, it is gone for the rest of the match. If a free Relic is still waiting in your Citadel, the table reminds you before you attack.</li>
+    <li><strong>Rads build up in you.</strong> Some cards give you Rads, and some strong cards ask you to take them as a price. At <strong>10 Rads</strong>, you lose at once. <strong>Heat is not Rads</strong>: Heat is what The Changed pay with, and it is completely safe to hold. Gear that keeps Rads off reduces each incoming hit of Rads by 1 (and multiple pieces stack), though Rads you choose to pay as a card cost are always paid in full.</li>
+  </ul>
+  <h3>How a Match Ends</h3>
+  <p>You lose in any of four standard ways:</p>
+  <ul class="g-list">
+    <li>Your <strong>Life</strong> reaches <strong>0</strong>.</li>
+    <li>Your <strong>Rads</strong> reach <strong>10</strong>.</li>
+    <li>One enemy Chief deals you <strong>15 damage in fights</strong> (tracked as <strong>the Reckoning</strong>).</li>
+    <li>You must draw from an <strong>empty deck</strong>.</li>
+  </ul>
+  <p>Certain cards can also end a match on their own terms (for example, the Collectors Plan <strong>The Ledger Closes</strong> makes any opponent holding 5 or more Debt lose when it resolves).</p>
+  <p>You can also win the slow, proud way by <strong>The Citadel Stands</strong>. At the start of your turn, you must have all of the following at once:</p>
+  <ul class="g-list">
+    <li>Your <strong>Chief, Lieutenant, and Warden</strong> in play.</li>
+    <li>Your Chief has dealt the other player <strong>at least 3 damage in fights</strong> this match (blocked blows do not count).</li>
+    <li>Your <strong>Icon</strong> and <strong>both Relics</strong> in play (neither Relic Seized nor stolen).</li>
+    <li>Your <strong>Gate</strong> and <strong>Well</strong> played.</li>
+    <li><strong>20 Life or more</strong>, and <strong>fewer than 5 Rads</strong>.</li>
+  </ul>
+  <p>When all of those hold at the start of your turn, your Citadel is <strong>Standing</strong>. The other player gets one turn to knock something down. If everything is still Standing when your next turn starts, you win.</p>
+  <p><strong>The Last Push:</strong> A long match gets louder. From <strong>round 15</strong>, every survivor and Rig strikes for <strong>+1</strong> on its own turn; from <strong>round 17</strong>, <strong>+2</strong>; from <strong>round 19</strong>, <strong>+3</strong>, and so on. Sitting still stops being safe.</p>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-factions" aria-labelledby="h-sec-factions">
+  <h2 id="h-sec-factions">4. The Eight Factions</h2>
+  <p>Each faction pays with its own resource and wins in its own way. Some sides are gentler for your first evenings at the table (<strong>Weirborn</strong>, <strong>Raiders</strong>, <strong>The Lens</strong>); others reward tight sequencing and a sharp eye for the rival&#39;s hand (<strong>Collectors</strong>, <strong>The Changed</strong>, <strong>The Rusted</strong>).</p>
+  <h3 class="faction-h" style="--fc:#3f7a44">Weirborn (Water)</h3>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_firstgame_09_standing.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_firstgame_09_standing.jpg" width="1280" height="720" alt="Weirborn faction board showing Wenna, Mags, Doc Sallow, Terrace Titan, Water Sites, and healing survivors holding a complete Citadel."></a><figcaption>Weirborn (Water): Steady healing, Rooted defenders, and Terrace Titan anchoring The Citadel Stands.</figcaption></figure>
+  <ul class="g-list">
+    <li><strong>How it plays:</strong> Stay alive, heal a little nearly every turn, wash Rads away with <strong>Purge</strong>, and finish your Citadel. <strong>Rooted</strong> survivors cannot be returned to your hand or stolen and shrug off destruction once per game. Weirborn is the easiest side to learn with and a steady home for <strong>The Citadel Stands</strong>.</li>
+    <li><strong>What it wants:</strong> <strong>Rootfolk Sprout</strong> and <strong>Cinder Hollow Well</strong> out early for steady healing, <strong>Mags of the Limewash Gate</strong> on turn 3, <strong>Wenna, Keeper of the Terraces</strong> on turn 4, and <strong>Terrace Titan</strong> once you hit eight Sites.</li>
+    <li><strong>Card to look out for:</strong> <strong>Spring Planting</strong> (scrounges Sites or Gear right on schedule) and <strong>Rain Barrel</strong> (cheap Gear that turns your Warden into a wall).</li>
+    <li><strong>Mistake to avoid:</strong> Attacking when you do not need to. Everybody who attacks cannot block, and Weirborn wins by losing nothing.</li>
+  </ul>
+  <h3 class="faction-h" style="--fc:#b84a27">Raiders (Fuel)</h3>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_side_road.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_side_road.jpg" width="1280" height="720" alt="Raiders faction board led by Garrick Salt, Old Drover with Cutter, Garrick&#x27;s Cask Hook, Dust Biker, and Garrick&#x27;s card open in the right-hand reader."></a><figcaption>Raiders (Fuel): Outrider attackers and Garrick Salt, Old Drover pushing fast damage across the road.</figcaption></figure>
+  <ul class="g-list">
+    <li><strong>How it plays:</strong> Hit early, crew fast <strong>Rigs</strong>, and close the match before slower Citadels get their walls up. <strong>Outrider</strong> lets survivors attack the turn they arrive. Raiders are the best second faction to play because they teach you how to press a fight.</li>
+    <li><strong>What it wants:</strong> <strong>Cutter</strong> on turn 2 with the free <strong>Garrick&#39;s Cask Hook</strong> (Aloft and hitting for 4 right away), hasty bodies like <strong>Hitch Rider</strong> and <strong>Dust Biker</strong>, <strong>Ma Malcolm, Clan Mother</strong> (4 + 1 Fuel) to discount Rig Muscle, and <strong>Garrick Salt, Old Drover</strong> on turn 5 with <strong>Malcolm Clan Banner</strong> to buff the whole line.</li>
+    <li><strong>Card to look out for:</strong> <strong>Floor It</strong> (hold until after blocks to put +2 Strike on an unblocked attacker) and <strong>The Long Haul</strong> (readies everyone for a second Fight step).</li>
+    <li><strong>Mistake to avoid:</strong> Swinging with everybody when it will not end the game. An empty yard hands the rival free Reckoning damage with their Chief.</li>
+  </ul>
+  <h3 class="faction-h" style="--fc:#757065">The Sealed (Seal)</h3>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_side_spire.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_side_spire.jpg" width="1280" height="720" alt="The Sealed faction board with Archivist Idony of the Green Vault, Quartermaster Pell wearing Idony&#x27;s Lead Seal, Spire Signet, and Watch Post."></a><figcaption>The Sealed (Seal): Archivist Idony, Quartermaster Pell, and checkpoint tolls holding the gate.</figcaption></figure>
+  <ul class="g-list">
+    <li><strong>How it plays:</strong> Build a wall, tax every attack, Tactic, and Plan, lock away small threats, and walk the wall forward once the rival stalls. A natural third faction to learn after Raiders.</li>
+    <li><strong>What it wants:</strong> <strong>Quartermaster Pell</strong> on turn 2 with the free <strong>Spire Signet</strong>, <strong>Archivist Idony</strong> on turn 3 or 4 with <strong>Idony&#39;s Lead Seal</strong> (cancels cards when the rival has no Sites left to pay), and <strong>Warden Brigg</strong> to charge 1 for every survivor that attacks you. <strong>The Last Gate-Captain</strong> locks away every opposing survivor with <strong>1 Strike or less</strong> while the Captain stands.</li>
+    <li><strong>Card to look out for:</strong> <strong>Halt</strong> (cheap Tactic-speed Spend on a key attacker or blocker), <strong>Paperwork Delay</strong> (cancels a Tactic or Plan unless the rival pays 2), and <strong>The Green Vault Archive</strong> (4 + 2 Seal; lets you open Stockpile cards even while your Chief is not in play).</li>
+    <li><strong>Mistake to avoid:</strong> Waiting forever behind the wall. A wall does not win on its own; once the rival cannot attack into your tax, start swinging back.</li>
+  </ul>
+  <h3 class="faction-h" style="--fc:#b08938">Collectors (Scrap)</h3>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_side_ring.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_side_ring.jpg" width="1280" height="720" alt="Collectors faction board with Master Hobday, Cooper of the Ring, Ledger Moss carrying Tallow&#x27;s Pry Bar, Brass Knuckles, and Debt counters tracked on the Chief hub."></a><figcaption>Collectors (Scrap): Master Hobday discounting Gear while Ledger Moss and Tallow&#39;s Pry Bar press trades on Debt.</figcaption></figure>
+  <ul class="g-list">
+    <li><strong>How it plays:</strong> Cheat strong cards out early on <strong>Debt</strong>, recycle and steal <strong>Gear</strong>, and turn your Chief into an unstoppable Reckoning threat. <strong>Debt</strong> covers any part of a cost; at the start of your turn you pay what you owe or lose that much Life, and 1 Debt comes off either way. Watch for <strong>The Ledger Closes</strong>: if the rival plays it while you owe 5 or more Debt, you lose.</li>
+    <li><strong>What it wants:</strong> <strong>Ledger Moss</strong> on turn 2 with <strong>Tallow&#39;s Pry Bar</strong> (Moss also trims your Debt), <strong>Master Hobday, Cooper of the Ring</strong> on turn 4 with <strong>Golden Contract</strong> (draws a card a turn and makes your Gear cost 1 less, so <strong>Brass Knuckles</strong> is free), and <strong>Split Stave</strong> to break opposing Relics for good. <strong>The Auctioneer</strong> turns the top cards at the start of your first Main step after you draw, and you may pay for the rival&#39;s card with <strong>any resources</strong>, paying 2 more.</li>
+    <li><strong>Card to look out for:</strong> <strong>Double-Cross</strong> (steals an attacking survivor with 2 Strike or less mid-fight and pulls it out of combat) and <strong>Barrel Smuggler</strong> (cannot be blocked while carrying Gear).</li>
+    <li><strong>Mistake to avoid:</strong> Counting on Hobday alone. A rival will put a small blocker in front of Hobday every turn unless you bring wider pressure alongside them.</li>
+  </ul>
+  <h3 class="faction-h" style="--fc:#4e9a2a">The Changed (Heat)</h3>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_side_glow.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_side_glow.jpg" width="1280" height="720" alt="The Changed faction board with The Bloomvine Mother spawning Irradiate Bloomvine Tendrils alongside Heat Sites and Rad counters."></a><figcaption>The Changed (Heat): The Bloomvine Mother growing Irradiate Tendrils to pressure Life and Rads together.</figcaption></figure>
+  <ul class="g-list">
+    <li><strong>How it plays:</strong> Pressure the rival on two clocks at once: <strong>0 Life</strong> and <strong>10 Rads</strong>. Heat pays your costs safely while <strong>Irradiate</strong> and <strong>Glow</strong> pile Rads onto the other side. One of the strongest sides in skilled hands.</li>
+    <li><strong>What it wants:</strong> <strong>Ash-Eyed Josiah</strong> on turn 2 with <strong>Kel&#39;s Glass Crown</strong> (each unblocked hit adds 2 Rads), <strong>Glassfall Crater</strong> so every Irradiate body hits harder, <strong>Flash of Green</strong> to clear blockers, and <strong>The Bloomvine Mother</strong> growing a fresh <strong>Bloomvine Tendril</strong> every turn.</li>
+    <li><strong>Card to look out for:</strong> <strong>Overload</strong> (scalable X + 2 Heat finisher that hits Life, Rads, and board) and <strong>Signal Jammer</strong> (save it to stop the rival&#39;s <strong>Old-World Medkit</strong> or <strong>Mass Decon</strong>).</li>
+    <li><strong>Mistake to avoid:</strong> Forgetting your own Rad counter. <strong>Glow 1</strong> gives you 1 Rad when the card arrives, and 10 ends your game just as fast as theirs.</li>
+  </ul>
+  <h3 class="faction-h" style="--fc:#2c6e71">The Lens (Glint)</h3>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_side_glass.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_side_glass.jpg" width="1280" height="720" alt="The Lens faction board with Orrin of the Mirror Lock, Vesper carrying Orrin&#x27;s Mirror Key, Sola&#x27;s Burning Lens, and Shards banked for Shardcast."></a><figcaption>The Lens (Glint): Orrin of the Mirror Lock banking Shards to dig ahead and pay for Shardcast answers.</figcaption></figure>
+  <ul class="g-list">
+    <li><strong>How it plays:</strong> Make <strong>Shard</strong> tokens (up to 6 at once), break one at Tactic speed to <strong>Dig 1</strong> for the exact card you need, or break several to <strong>Shardcast</strong> strong Tactics or Plans for nothing. Fast, flexible, and one of the sharpest all-around decks in standard play.</li>
+    <li><strong>What it wants:</strong> <strong>Vesper</strong> on turn 2 with <strong>Orrin&#39;s Mirror Key</strong>, <strong>Orrin of the Mirror Lock</strong> on turn 3 or 4 (arrives with 2 Shards so <strong>Glare Lancer</strong> can drop free the same turn), and <strong>Lens-Warden Sola</strong> to generate a Shard every turn and trim Shardcast costs.</li>
+    <li><strong>Card to look out for:</strong> <strong>Read the Pane</strong> (Shardcast 2: cancels a Tactic or Plan), <strong>Refraction Snare</strong> (answer on the rival&#39;s turn without a single open Site if you hold a Shard), and <strong>Glass Shiv</strong> (strikes first in fights).</li>
+    <li><strong>Mistake to avoid:</strong> Dumping every survivor onto the table at once. If the rival&#39;s Stockpile shows <strong>The Second Sun</strong>, keep one or two bodies in hand so you can rebuild in two turns.</li>
+  </ul>
+  <h3 class="faction-h" style="--fc:#a0522d">The Rusted (Silt)</h3>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_side_rust.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_side_rust.jpg" width="1280" height="720" alt="The Rusted faction board with Bramwel, Red-Ox Foreman, Old Dredger Tam carrying Bramwel&#x27;s Ox-Goad, and Miri&#x27;s Scale Knife piling Rust onto opposing gear."></a><figcaption>The Rusted (Silt): Bramwel, Red-Ox Foreman and Old Dredger Tam jamming rival gear with Rust counters.</figcaption></figure>
+  <ul class="g-list">
+    <li><strong>How it plays:</strong> Use <strong>Jam</strong> to pile <strong>Rust</strong> counters onto the rival&#39;s Gear, Rigs, and Outposts (never Sites), then win with steady numbers. Every Rust adds 1 to Equip, Muscle, and Use costs; at <strong>2 Rust on Gear</strong> or <strong>3 Rust on a Rig or Outpost</strong>, the card is <strong>Seized</strong> and does nothing until scrubbed (1 resource per counter). Relics cannot be destroyed by Rust, though a Seized Relic stops <strong>The Citadel Stands</strong>.</li>
+    <li><strong>What it wants:</strong> <strong>Old Dredger Tam</strong> on turn 2 with <strong>Bramwel&#39;s Ox-Goad</strong> (Tam makes opponents pay 1 more to scrub Rust off, and every attack with the Ox-Goad adds Rust), <strong>Scale-Scraper Miri</strong> on turn 3 or 4 to add Rust and shift counters onto key gear, <strong>Bramwel, Red-Ox Foreman</strong> adding 2 Rust on arrival (enough to Seize an opposing Gear on the spot) and 1 more Rust whenever Bramwel attacks, and <strong>The Red Rot</strong> to add 1 Rust to each opposing Gear, Rig, and Outpost.</li>
+    <li><strong>Card to look out for:</strong> <strong>Grit in the Gears</strong> (spends a survivor and adds 1 Rust) and <strong>Salvage Diver</strong> (keeps your Sites flowing).</li>
+    <li><strong>Mistake to avoid:</strong> Keeping a two-Site opening hand. The Rusted need steady Sites so Bramwel and your mid-game bruisers arrive on time.</li>
+  </ul>
+  <h3 class="faction-h" style="--fc:#c99738">The Choir (Signal)</h3>
+  <figure class="guide-fig"><a class="guide-fig-link" href="radfall-cards/radfallcards_guide_side_choir.jpg" title="Open full-size table picture"><img class="guide-img" loading="lazy" src="radfall-cards/radfallcards_guide_side_choir.jpg" width="1280" height="720" alt="The Choir faction board with Cantor Nell of the Relay, Wire-Harpist Ilse carrying Nell&#x27;s Copper Baton, and Fenn&#x27;s Mast-Hook setting up double Refrains."></a><figcaption>The Choir (Signal): Cantor Nell of the Relay holding two waiting Refrains at once while Signal Sites fuel repeats.</figcaption></figure>
+  <ul class="g-list">
+    <li><strong>How it plays:</strong> Play cards that happen twice. A card with <strong>Refrain</strong> repeats automatically at the start of your next turn with fresh targets. Normally only one Refrain waits at a time, until your Chief doubles that cap. A standout repeat engine, especially on Master.</li>
+    <li><strong>What it wants:</strong> <strong>Wire-Harpist Ilse</strong> on turn 2 with <strong>Nell&#39;s Copper Baton</strong> (lends Refrain to your next card cast from hand, never to a Stockpile opening), <strong>Cantor Nell of the Relay</strong> on turn 4 with <strong>Fenn&#39;s Mast-Hook</strong> (allows two Refrains to wait at once), <strong>Brother Fenn</strong> to draw a card on every repeat, and <strong>The Great Mast</strong> to make each opponent lose 2 Life and heal you for 2 each time a Refrain repeats.</li>
+    <li><strong>Card to look out for:</strong> <strong>Morning Broadcast</strong> and <strong>Feedback</strong> (cheap, reliable Refrain triggers). If your Stockpile rolls <strong>Fuel Cell Stack</strong>, it can pay for <strong>The Great Mast</strong> by itself.</li>
+    <li><strong>Mistake to avoid:</strong> Letting a turn pass with no Refrain waiting. Even a cheap <strong>Morning Broadcast</strong> keeps Fenn and the Mast humming.</li>
+  </ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-pairs" aria-labelledby="h-sec-pairs">
+  <h2 id="h-sec-pairs">5. Two Together: The Ten Pairs</h2>
+  <p>Five factions have worked together before: <strong>Weirborn</strong>, <strong>Raiders</strong>, <strong>The Sealed</strong>, <strong>Collectors</strong>, and <strong>The Changed</strong>. Under <strong>Two together</strong> on the <strong>Play-RadfallCards-Classic</strong> welcome screen (or unlocked along <strong>The story</strong>), you can lead any of ten pair decks, each with its own Pair Chief, a unique pair survivor, and cards from both parent sides. Because a pair pays with <strong>two kinds of Site</strong>, always check your opening hand for both resources before keeping it.</p>
+  <ul class="g-list">
+    <li><strong>Raiders and The Changed:</strong> Fast, steady speed paired with <strong>Irradiate</strong>. Punishes slow starts from both Life and Rad angles at once, making it one of the hardest pair decks to stabilize against.</li>
+    <li><strong>Collectors and The Sealed:</strong> Pairs Debt-driven Gear value with <strong>Warden Brigg</strong> and <strong>The Last Gate-Captain</strong> in the Citadel. Holds the board with tolls while Collectors draw ahead, sitting near the very top of the pair field.</li>
+    <li><strong>Collectors and The Changed:</strong> Blends Debt discounts with Heat and Rad pressure. Big top-end turns when you keep Debt under 5 and time your <strong>Overload</strong> turns cleanly.</li>
+    <li><strong>The Changed and Weirborn:</strong> Led by <strong>Thatch and the Bloom</strong>, buffing Saplings and Tendrils together. Thrives in long, grinding matches where your healing outlasts every trade while Rads mount on the far side.</li>
+    <li><strong>The Sealed and Weirborn:</strong> The classic <strong>The Citadel Stands</strong> deck. Stacks gate taxes, healing, and Purge to lock down the road until every Citadel piece is in place.</li>
+    <li><strong>Collectors and Raiders:</strong> Fast Gear-and-Outrider pressure. <strong>Barrel Smuggler</strong> and <strong>Garrick&#39;s Cask Hook</strong> turn mid-game combats into sudden burst swings.</li>
+    <li><strong>The Changed and The Sealed:</strong> Slow quarantine control paired with a Rad clock. Rewards patient blocking while <strong>Warden Brigg</strong> buys time for <strong>Glow Out</strong>.</li>
+    <li><strong>Raiders and The Sealed:</strong> Fast early pace backed by gate taxes. Once you stick early pressure, tolls keep the rival from racing back, though it now plays as an honest, balanced fight rather than a runaway lock.</li>
+    <li><strong>Collectors and Weirborn:</strong> Gear recycling meets steady healing and Purge. Takes longer to assemble than faster pairs, leaning heavily on your Stockpile to turn the corner.</li>
+    <li><strong>Raiders and Weirborn:</strong> Led by <strong>Wenna and Garrick</strong> as a two-sided Chief. Steady, fair fights; keep an eye on your mix of Sites so neither resource stalls early.</li>
+  </ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-strategy" aria-labelledby="h-sec-strategy">
+  <h2 id="h-sec-strategy">6. Strategy: Winning the Wasteland</h2>
+  <h3>Good for Every Side</h3>
+  <ul class="g-list">
+    <li><strong>Your Warden on turn 2:</strong> Seven of the eight factions have a Warden costing 2 and a free Relic waiting to drop straight onto them (Weirborn&#39;s Mags costs 3, arriving on turn 3). That opening sets your pace in almost every match.</li>
+    <li><strong>Bait Signal Jammer first:</strong> Every starter deck packs <strong>Signal Jammer</strong> in its Stockpile. It cancels a Tactic or Plan, so play a cheaper Tactic or Plan first to draw it out. Remember that Signal Jammer cannot stop a survivor such as <strong>Security Turret</strong>.</li>
+    <li><strong>No Chief, no Stockpile:</strong> The Stockpile only opens while a Chief is in play, and that cuts both ways. When the rival&#39;s Chief is off the board, their Stockpile is shut: that is the turn to land your biggest threats.</li>
+    <li><strong>Read the rival&#39;s Stockpile on turn 1:</strong> Open <strong>Rival Citadel / Stock</strong> at the top left on turn 1; all five of their Old-World cards are visible from the start. If you see <strong>The Second Sun</strong> or <strong>Orbital Mirror</strong>, hold one or two survivors in hand instead of emptying onto the table.</li>
+  </ul>
+  <h3>Sites and Pace</h3>
+  <ul class="g-list">
+    <li><strong>Never miss an early Site.</strong> Play a Site on every single turn you can, from hand or Ground.</li>
+    <li><strong>Maximize the turn 3 double-Site.</strong> If you go second, hold a Site in hand or Ground for turn 3 so you jump two full Sites in a single Main step.</li>
+    <li><strong>Let utility Sites pay last.</strong> Sites with a second ability (such as <strong>The Mirror Lock</strong>, <strong>The Relay Mast</strong>, <strong>Red-Ox Works</strong>, <strong>The Spire Stair</strong>, <strong>The Old Pumping Station</strong>, and <strong>The Cooperage Gate</strong>) pay last automatically, keeping their active powers ready.</li>
+  </ul>
+  <h3>Blocking and the After-Blocks Window</h3>
+  <ul class="g-list">
+    <li><strong>Use Life as a resource.</strong> Taking 2 or 4 early is far better than trading away a healing or card-drawing survivor.</li>
+    <li><strong>Save tricks for After Blocks.</strong> Because priority passes attacker first, then defender, hold <strong>Floor It</strong>, <strong>Glass Shiv</strong>, <strong>Halt</strong>, and <strong>Double-Cross</strong> until blockers are locked in.</li>
+    <li><strong>Target-first priority matters.</strong> You name targets before the rival decides whether to cancel. Never fire a must-resolve Plan into open Sites and a ready Key unless you can live through a cancel.</li>
+    <li><strong>Break Icons in one turn.</strong> Icon damage clears at end of turn, and the Icon hits back at one unblocked attacker. Never chip at an Icon; either bring enough Strike to fell it in one turn or ignore it.</li>
+  </ul>
+  <h3>Keys, the Stockpile, and Your Chief</h3>
+  <ul class="g-list">
+    <li><strong>Protect your Chief&#39;s Reckoning count.</strong> Track both Chiefs&#39; combat damage beside each Chief portrait: 15 ends the match regardless of Life.</li>
+    <li><strong>Guard your Relics.</strong> Never drop a free Relic onto a bearer you expect to sacrifice on the next block. A lost Relic is gone for good, and losing either Relic shuts off <strong>The Citadel Stands</strong> permanently.</li>
+    <li><strong>Spend Keys on the turn that flips the match.</strong> <strong>Old-World Medkit</strong> (1 Key) and <strong>Signal Jammer</strong> (1 Key) are the two backbone picks when building your own deck; save expensive 3- and 4-Key openings until the rival is out of Keys or their Chief is down.</li>
+  </ul>
+  <h3>Rads, Rust, and The Citadel Stands</h3>
+  <ul class="g-list">
+    <li><strong>Stack Rad-shields against The Changed.</strong> <strong>Filter Mask</strong>, <strong>Lead Apron</strong>, <strong>Fused Glass Plate</strong>, and <strong>Rad-Suit</strong> each trim incoming Rads by 1 and stack together. Remember <strong>Purge</strong> can target either player&#39;s Rads, and leftover Purge energy scrubs Rust off your own board.</li>
+    <li><strong>Know when to pivot to The Citadel Stands.</strong> Once your Chief has landed 3 unblocked combat damage, stop swinging with defenders and focus on landing your Icon and holding 20+ Life and under 5 Rads for one clean round.</li>
+    <li><strong>Respect The Last Push.</strong> From round 15 onward, every attacker hits harder every second round. Defensive decks must close the match before the table accelerates past their blockers.</li>
+  </ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-best-cards" aria-labelledby="h-sec-best-cards">
+  <h2 id="h-sec-best-cards">7. Best Cards, and Why</h2>
+  <p>These standouts shape games across starters, pairs, and custom decks.</p>
+  <h3>Cards That Shape Every Table</h3>
+  <ul class="g-list">
+    <li><strong>Signal Jammer (Stockpile, 1 Key):</strong> The most decisive answer in the game. Holding 1 Key from turn 5 onward shuts down game-ending Tactics, Plans, and Stockpile plays.</li>
+    <li><strong>Old-World Medkit (Stockpile, 1 Key):</strong> Gains 5 Life and Purges 3 Rads at Tactic speed, answering both fast Raider pressure and Changed Rad clocks in one card.</li>
+    <li><strong>The Bloomvine Mother (The Changed, Chief):</strong> Generates a free 1/1 <strong>Irradiate 1</strong> Tendril every turn and buffs every Tendril&#39;s Strike, turning long games into an unstoppable Rad swarm.</li>
+    <li><strong>The Long Walk Out (Stockpile, 4 Keys):</strong> Returns every survivor to its owner&#39;s hand and gives you an extra turn. Use it to reset a losing board, add another Site, and rebuild first (never open it while trying to hold <strong>The Citadel Stands</strong>, because it clears your own Citadel people too).</li>
+    <li><strong>Mass Decon and The Second Sun (Stockpile):</strong> The two great reset valves of the wasteland, clearing runaway Rads or crowded boards when a match tilts too far.</li>
+  </ul>
+  <h3>Standout Legends and Faction Engines</h3>
+  <ul class="g-list">
+    <li><strong>Wenna, Keeper of the Terraces (Weirborn, Chief):</strong> <strong>Rooted</strong>, purges 3 Rads on arrival, and heals 1 Life every turn. The rock that <strong>The Citadel Stands</strong> is built on.</li>
+    <li><strong>Cantor Nell of the Relay (The Choir, Chief):</strong> Raises your waiting Refrain cap from one to two and lets you <strong>Dig 1</strong> at the start of every turn to line up your next repeat.</li>
+    <li><strong>Orrin of the Mirror Lock (The Lens, Chief):</strong> Enters with 2 Shards and digs for answers every turn, fueling free Shardcast swings.</li>
+    <li><strong>Bramwel, Red-Ox Foreman (The Rusted, Chief):</strong> Adds 2 Rust on arrival to Seize an opposing Gear immediately, then adds 1 more Rust every time Bramwel attacks.</li>
+    <li><strong>The Last Gate-Captain (The Sealed, Icon):</strong> Locks away every opposing survivor with <strong>1 Strike or less</strong> while the Captain stands, wiping out token swarms and small utility bodies cleanly.</li>
+    <li><strong>The Auctioneer (Collectors, Icon):</strong> Flips the top card of each deck at the start of your first Main step after you draw, and lets you pay for the rival&#39;s card with <strong>any resources</strong>, paying 2 more, turning their own deck into your fuel.</li>
+    <li><strong>Master Hobday, Cooper of the Ring (Collectors, Chief) and Ma Malcolm, Clan Mother (Raiders, Lieutenant, 4 + 1 Fuel):</strong> Core discount engines that turn Gear and Rigs into card advantage and crushing board presence.</li>
+  </ul>
+  <h3>Essential Tactics, Plans, and Gear</h3>
+  <ul class="g-list">
+    <li><strong>Halt (The Sealed):</strong> One-resource Tactic-speed Spend on any survivor; blanks an attacker or opens a lethal lane.</li>
+    <li><strong>Double-Cross (Collectors):</strong> Steals an attacking survivor with 2 Strike or less mid-fight and pulls it out of combat entirely.</li>
+    <li><strong>The Long Haul (Raiders):</strong> Readies your whole crew for a second Fight step before slower sides can recover.</li>
+    <li><strong>Overload (The Changed):</strong> Converts late-game Heat into simultaneous Life, Rad, and board damage.</li>
+    <li><strong>Glass Shiv and Garrick&#39;s Cask Hook:</strong> Standout combat Gear; Glass Shiv strikes first to win lopsided blocks, while Cask Hook brings both <strong>Haul</strong> and <strong>Outrider</strong>.</li>
+    <li><strong>Warden Brigg (The Sealed) and Split Stave (Collectors):</strong> Brigg&#39;s 1-per-attacker tax freezes wide boards, while Split Stave breaks opposing Relics permanently for a single resource.</li>
+  </ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-story" aria-labelledby="h-sec-story">
+  <h2 id="h-sec-story">8. The Story: Seven Chiefs on One Road</h2>
+  <p>Choose <strong>The story</strong> on the top bar of the Home screen. A voice on an old radio is counting days backward from <strong>27</strong>, and seven Chiefs stand between your Citadel and the place the broadcast comes from. You carry your own Citadel all the way down the road.</p>
+  <ul class="g-list">
+    <li><strong>Start by saying who you are:</strong> A short form asks what you did before, what is in your coat, and what you still owe. Roll a six-sided die for each or pick what fits. Your past trade helps on road rolls (hands, people, or wits), your coat item helps once, and what you owe travels with you to the final page. You can tear the form up and start fresh until you sign.</li>
+    <li><strong>Seven chapters, seven Chiefs:</strong> Each chapter is a full match against one Chief. How you walk into their territory can change how either side starts, and the page warns you before cards are dealt. The first two Chiefs go easy on you (except on Master; In the thick of it, that gentleness lasts until turn 10).</li>
+    <li><strong>Win and choose:</strong> Invite the defeated Chief to ride along (every ally adds <strong>+2 Life</strong> in the final match and unlocks two-sided pair decks whenever your two peoples share a pair), or take what they carry. You also draft a new card into your deck and choose one to swap out.</li>
+    <li><strong>Lose without starting over:</strong> You can retry the chapter for <strong>1 day</strong>, or go around for <strong>2 days</strong> without recruiting that Chief. Between chapters, optional side stories and road jobs offer rewards at the cost of days.</li>
+    <li><strong>Five learning trades and your own people&#39;s tricks:</strong> Every Chief you beat teaches you one step along five three-step trades:<ul class="g-sublist"><li><strong>Keeping a gate:</strong> More starting Life and a cheaper Warden.</li><li><strong>Giving orders:</strong> Cheaper Lieutenant, cheaper Chief recasts, and a cheaper first Chief.</li><li><strong>Old-World locks:</strong> Extra Keys and opening your Stockpile a turn earlier on turn 4.</li><li><strong>Reading the road:</strong> Peek at your top two cards before the match, a free opening redraw, and an extra starting card.</li><li><strong>Good company:</strong> Better road rolls, extra days on the 27-day countdown, extra finale Life per ally, and <strong>A name for fairness</strong>, which stands one of your spent survivors back up once a game in your Main step.</li><li><strong>Your own faction&#39;s three abilities:</strong> Learned in order alongside the five trades (the first works automatically; the second and third appear as once-per-game Main-step buttons from round 3 onward, such as Collectors taking an opposing Gear costing 3 or less).</li></ul></li>
+    <li><strong>Who sits beside you:</strong> Before the final match, one recruited Chief takes the chair beside you and gives you one special once-per-game button from round 3 onward. You can also leave the chair to your coat, which does nothing at the table. If you lose and retry, you can invite somebody else to sit beside you.</li>
+    <li><strong>The countdown and the end:</strong> You have <strong>27 days</strong>, and there are <strong>three endings</strong>. Running out of days does not stop your journey; it leads you to a different road.</li>
+    <li><strong>The Wall:</strong> Back on the Home screen, <strong>The wall</strong> keeps chalk marks for every single-player win by faction and difficulty, plus eighteen special challenges to chase (such as winning by round 6 or surviving at 3 Life or less). Hot-seat games do not mark the wall.</li>
+  </ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section guide-crib" id="crib-sheet" aria-labelledby="h-crib-sheet">
+  <h2 id="h-crib-sheet">9. One-Page Crib Sheet</h2>
+  <h3>Turn Order</h3>
+  <ol class="g-steps">
+    <li><strong>Ready</strong> all spent cards.</li>
+    <li><strong>Draw</strong> 1 card (skipped on turn 1 by whoever goes first).</li>
+    <li><strong>Main:</strong> Play 1 Site (2 Sites on turn 3 if you went second). Cast cards, equip free Relics, or open Stockpile cards (turn 5+, Chief in play).</li>
+    <li><strong>Fight:</strong> Choose attackers -&gt; Defender blocks -&gt; <strong>After Blocks</strong> Tactics (attacker first, then defender) -&gt; Damage.</li>
+    <li><strong>Main, then End:</strong> Play remaining cards -&gt; Discard down to 7 (8 with <strong>The Road Sign Shrine</strong>).</li>
+  </ol>
+  <h3>How You Win</h3>
+  <ul class="g-list">
+    <li>Drop the rival to <strong>0 Life</strong>.</li>
+    <li>Push the rival to <strong>10 Rads</strong> (<strong>Glow Out</strong>).</li>
+    <li>Deal <strong>15 combat damage</strong> to the rival with your Chief (<strong>The Reckoning</strong>).</li>
+    <li>Make the rival draw from an <strong>empty deck</strong>.</li>
+    <li><strong>The Citadel Stands:</strong> Start your turn with Chief, Lieutenant, Warden, Icon, both Relics, Gate, Well, 3+ unblocked Chief combat damage dealt, 20+ Life, and under 5 Rads, then keep it all intact until your next turn starts.</li>
+  </ul>
+  <h3>How You Lose</h3>
+  <ul class="g-list">
+    <li><strong>0 Life</strong> (start at 35 Story-heavy / 30 In the thick of it / 25 Master).</li>
+    <li><strong>10 Rads</strong> (Heat is safe; Rads are not).</li>
+    <li><strong>15 combat damage</strong> from one enemy Chief.</li>
+    <li>Drawing from an <strong>empty deck</strong>.</li>
+    <li>The rival plays <strong>The Ledger Closes</strong> while you owe <strong>5 or more Debt</strong>.</li>
+  </ul>
+  <h3>Keyboard Controls</h3>
+  <div class="tbl-scroll"><table class="crib-table"><thead><tr><th>Key</th><th>What It Does</th></tr></thead><tbody>
+<tr><td><strong>Arrows</strong></td><td>Move the selection highlight across the table</td></tr>
+<tr><td><strong>Enter</strong></td><td>Press the highlighted action; never answers a block for you</td></tr>
+<tr><td><strong>Space</strong></td><td>Pick/unpick attackers, take the highlighted choice, or skip to the end of the rival&#39;s turn</td></tr>
+<tr><td><strong>1 - 9</strong></td><td>Choose a numbered option directly in choice prompts or on the classic table</td></tr>
+<tr><td><strong>A</strong></td><td>Select all attackers (press again for none)</td></tr>
+<tr><td><strong>F</strong></td><td>Start the Fight step</td></tr>
+<tr><td><strong>E</strong></td><td>End the turn (or pass / say no)</td></tr>
+<tr><td><strong>Tab</strong></td><td>Cycle through every button on screen</td></tr>
+<tr><td><strong>L</strong></td><td>List everything that happened since your last turn</td></tr>
+<tr><td><strong>P</strong></td><td>Change the rival&#39;s turn pace</td></tr>
+<tr><td><strong>M</strong></td><td>Stop table movement animations</td></tr>
+<tr><td><strong>F1</strong></td><td>Open the short in-game rules</td></tr>
+</tbody></table></div>
+  <h3>Plain-Text Table Commands</h3>
+  <ul class="g-list">
+    <li>Type a <strong>number</strong> to take that line; <strong><code>s</code></strong> at the rival prompt starts <strong>The story</strong>; <strong><code>f</code></strong> starts Fight; <strong><code>a</code></strong> sends everybody; <strong><code>e</code></strong> ends the turn or says no; <strong><code>h</code></strong> reads your hand; <strong><code>c 3</code></strong> reads card 3.</li>
+  </ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+  </main>
+
+  <footer class="banner-foot">
+    <div class="bf-links"><a href="../index.html">The Dragon Lair</a> &middot; <a href="../index.html#read">Read Shelf</a> &middot; <a href="radfall-cards-teach.html">2-Page Printable Sheet</a> &middot; <a href="../index.html#legal">Legal and privacy</a></div>
+    <div class="bf-copy">&copy; 2026 Michael Knight / Simulacrum Studios &middot; Player&#39;s Guide for RADFALL: the Card Game</div>
+  </footer>
+</div>
+<script src="../lair-theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Altered Horizon — Teach a Friend in Five Minutes (Two-Page Sheet)</title>
+<meta name="description" content="Two-page printable desk sheet for teaching Altered Horizon in five minutes: three watches, four doors, d20 checks, three job beats, Heat and clinic restores, Lattice runs, and first-week plan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317181c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23e0b15a'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lair-theme.css">
+<link rel="stylesheet" href="../lair-pages.css">
+<style>
+  :root {
+    --t-paper: #f6eedc;
+    --t-paper2: #ebe0c6;
+    --t-ink: #231a11;
+    --t-muted: #584632;
+    --t-brass: #8a6a2f;
+    --t-gold: #e0b15a;
+    --t-gold2: #f6dc9a;
+    --t-wax: #8f1d1d;
+  }
+  .teach-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 14px 14px 44px;
+  }
+  .teach-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .teach-bar-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .teach-bar a, .teach-bar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--t-gold2);
+    background: #231912;
+    border: 1px solid var(--t-brass);
+  }
+  .teach-bar button.btn-print {
+    color: #241406;
+    background: linear-gradient(180deg, var(--t-gold2), var(--t-gold) 65%, #b88735);
+    border-color: #6b4c18;
+  }
+  .teach-bar a:hover, .teach-bar button:hover,
+  .teach-bar a:focus-visible, .teach-bar button:focus-visible {
+    border-color: var(--t-gold2);
+    filter: brightness(1.06);
+  }
+
+  .sheet {
+    background: var(--t-paper);
+    color: var(--t-ink);
+    border: 2px solid var(--t-brass);
+    border-radius: 10px;
+    padding: clamp(18px, 4vw, 28px);
+    margin-bottom: 20px;
+    box-shadow: 0 10px 24px -12px rgba(0,0,0,0.75);
+  }
+  .sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    border-bottom: 2px solid var(--t-brass);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .sheet-head h1, .sheet-head h2 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--t-wax);
+    margin: 0;
+    line-height: 1.18;
+  }
+  .sheet-head h1 { font-size: clamp(19px, 4.5vw, 24px); }
+  .sheet-head h2 { font-size: clamp(17px, 4vw, 21px); }
+  .sheet-num {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--t-muted);
+  }
+  .sheet-sub {
+    font-style: italic;
+    color: var(--t-muted);
+    font-size: 15.5px;
+    margin: 0 0 12px;
+  }
+  .sheet h3 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--t-ink);
+    font-size: 15.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 14px 0 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(138,106,47,0.4);
+  }
+  .sheet p, .sheet li {
+    color: var(--t-ink);
+    font-size: 15.5px;
+    line-height: 1.46;
+    margin: 0 0 7px;
+  }
+  .sheet ul, .sheet ol {
+    margin: 0 0 10px;
+    padding-left: 20px;
+  }
+  .sheet strong { color: #160e07; }
+  .sheet code {
+    background: var(--t-paper2);
+    color: #160e07;
+    border: 1px solid rgba(138,106,47,0.4);
+    padding: 0 5px;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 680px) {
+    .two-col { grid-template-columns: 1fr 1fr; }
+  }
+  .box {
+    background: #fbf5e6;
+    border: 1px solid rgba(138,106,47,0.55);
+    border-radius: 7px;
+    padding: 10px 12px;
+  }
+  .box h3 { margin-top: 0; }
+
+  .tbl-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 8px 0 10px;
+  }
+  table.ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffdf7;
+    color: var(--t-ink);
+    border: 1px solid var(--t-brass);
+    font-size: 14.5px;
+  }
+  table.ref-table th {
+    background: #2b2016;
+    color: var(--t-gold2);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 7px 9px;
+    border-bottom: 2px solid var(--t-brass);
+  }
+  table.ref-table td {
+    padding: 6px 9px;
+    border-bottom: 1px solid #d9cbb0;
+    color: var(--t-ink);
+    vertical-align: top;
+  }
+  table.ref-table tr:nth-child(even) td {
+    background: #f5ecda;
+  }
+  .keys-strip {
+    background: var(--t-paper2);
+    border: 1px solid var(--t-brass);
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--t-ink);
+  }
+
+  /* Two-sheet US Letter print layout */
+  @page {
+    size: letter portrait;
+    margin: 0.42in;
+  }
+  @media print {
+    html, body {
+      background: #fff !important;
+      color: #160e07 !important;
+      font-size: 10pt;
+      line-height: 1.32;
+    }
+    body:before, #hol-snow, .no-print, .banner-foot {
+      display: none !important;
+    }
+    .teach-wrap {
+      max-width: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sheet {
+      background: #fffdf8 !important;
+      border: 1.5pt solid #8a6a2f;
+      border-radius: 4pt;
+      box-shadow: none;
+      padding: 12pt 14pt;
+      margin: 0;
+      page-break-after: always;
+      break-after: page;
+    }
+    .sheet:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .sheet-head h1 { font-size: 14.5pt; }
+    .sheet-head h2 { font-size: 13pt; }
+    .sheet-sub { font-size: 9.5pt; margin-bottom: 7pt; }
+    .sheet h3 { font-size: 10pt; margin: 8pt 0 4pt; }
+    .sheet p, .sheet li { font-size: 9.1pt; line-height: 1.28; margin-bottom: 4pt; }
+    .two-col { grid-template-columns: 1fr 1fr; gap: 9pt; }
+    .box { padding: 6pt 8pt; }
+    table.ref-table { font-size: 8.6pt; }
+    table.ref-table th { font-size: 8pt; padding: 4pt 6pt; }
+    table.ref-table td { padding: 3.5pt 6pt; }
+    .keys-strip { font-size: 8.6pt; padding: 6pt 8pt; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="teach-wrap">
+  <div class="teach-bar no-print">
+    <div class="teach-bar-links">
+      <a href="altered-horizon.html">&larr; Full Player&#39;s Guide</a>
+      <a href="../index.html#read">The Dragon Lair</a>
+    </div>
+    <button type="button" class="btn-print" onclick="window.print()">Print 2-Page Sheet</button>
+  </div>
+
+  <!-- ==================== SHEET 1 OF 2 ==================== -->
+  <article class="sheet" aria-labelledby="sheet1-title">
+    <div class="sheet-head">
+      <h1 id="sheet1-title">Altered Horizon &mdash; Teach a Friend in Five Minutes</h1>
+      <span class="sheet-num">Page 1 of 2</span>
+    </div>
+    <p class="sheet-sub">Printable two-page desk reference &middot; Simulacrum Studios. Print double-sided on one sheet.</p>
+
+    <div class="box">
+      <h3>What You Are Doing</h3>
+      <p style="margin-bottom:0">You step off the night train with <strong>100 creds</strong> (on all three difficulties) and somebody else&#39;s deck. Pay your <strong>250-cred bill every seventh night</strong>, keep your <strong>Heat</strong> low by moving districts, learn <strong>skills</strong> by doing them, upgrade your <strong>deck</strong>, and reach <strong>5,000 creds</strong> in hand so the city notices your name.</p>
+    </div>
+
+    <div class="two-col" style="margin-top:10px">
+      <div>
+        <h3>Three Watches, Four Doors</h3>
+        <p>Every night has three watches: <strong>Dusk</strong>, <strong>Deep</strong>, and <strong>Grey</strong>.</p>
+        <ol>
+          <li><strong>THE BOARD:</strong> Take a <strong>2-watch job</strong> (or, at Dusk in Danger 2+, a whole-night <strong>Fixer&#39;s Run</strong> for <code>3x</code> pay). In Danger 2+, ask at the <strong>back of the board</strong> to buy deck programs (<code>0</code> watches).</li>
+          <li><strong>THE STREET (<code>1</code> watch):</strong> Listen to street tellers for a <strong>Rumour</strong> (<code>RU</code>) in your Echo Cache.</li>
+          <li><strong>A ROOM:</strong> Sleep or <strong>Lie low</strong> (<code>-2</code> Heat) for <strong>0 creds</strong> in your home capsule (unless 3 bills behind), or <strong>20 creds</strong> away (<code>40 creds</code> if <strong>WATCHED</strong> / <strong>HUNTED</strong>). <strong>Mend</strong> Hurts (<code>40 creds</code>; <code>20</code> for a Street medic) or pay <code>100 creds</code> for a clinic reading.</li>
+          <li><strong>MOVE ON:</strong> Shift to a linked district (<code>1</code> watch; <code>2</code> in <strong>flooded</strong>) to cool Heat, or cross <strong>THE GATE</strong> (<code>150 creds</code>, <code>1</code> night) in the Transit Authority district for a fresh city and zero local Heat.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3>How Every Check Works (<code>d20</code>)</h3>
+        <ul>
+          <li>Roll <code>1d20</code> + Ability modifier + Skill rank (<code>+1</code> / <code>+2</code>) + Edge (<code>+2</code> on your specialty) &minus; <code>1</code> per Hurt vs. <code>DC</code>.</li>
+          <li>Every button shows exact pass odds (<code>5%</code> to <code>95%</code>) before you click. <strong>Nat 20</strong> always passes; <strong>Nat 1</strong> always fails.</li>
+          <li>Playing <strong>My dice, my hand</strong>? Roll real dice at the table and type the face (press <strong>Enter</strong> blank to let the game roll).</li>
+        </ul>
+
+        <h3>Three Beats on Every Job</h3>
+        <ol>
+          <li><strong>Way In:</strong> <code>slip</code> (Reflex), <code>talk</code> (Charm), <code>break</code> (Tech), or <code>force</code> (Grit).</li>
+          <li><strong>The Take:</strong> Your job&#39;s main task (<code>get away</code>, <code>deal</code>, <code>break in</code>, <code>mend</code>, or <code>hold</code>).</li>
+          <li><strong>Way Out:</strong> <code>run</code> (Reflex), <code>bluff</code> (Charm), <code>hold</code> (Grit), or <code>vanish</code> (Wits).</li>
+        </ol>
+        <p>Every button shows its miss price: <strong>LOUD</strong> (Heat), <strong>HURT</strong> (<code>-1</code> to checks), or <strong>SHORT</strong> (half pay). <strong>Two misses blow the job.</strong> Zero misses earn full pay, cool <code>-1</code> Heat, and give a 1-in-3 chance for a <strong>Witness</strong> echo.</p>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:8px">
+      <h3>Heat, Hurts, and Restores</h3>
+      <ul>
+        <li><strong>Heat is per Power (<code>0-10</code>):</strong> <code>0-2</code> <strong>Nobody</strong> &rarr; <code>3-4</code> <strong>NOTICED</strong> (<code>+1</code> DC per <code>3</code> Heat) &rarr; <code>5-7</code> <strong>WATCHED</strong> (<code>2</code> jobs on board, <code>40-cred</code> away rooms) &rarr; <code>8-10</code> <strong>HUNTED</strong> (sweep every watch vs. <code>DC 12 + tier</code>; fail = fight). Heat cools <code>-1</code> every night you sleep <strong>outside</strong> that Power&#39;s districts (<code>-2</code> when lying low).</li>
+        <li style="margin-bottom:0"><strong>Nobody dies:</strong> Taking <strong>3 Hurts</strong>, losing a fight, or flatlining in the Lattice sends you to the clinic (<code>40 creds + 10%</code> of remaining creds, clears Hurts, <code>Restores +1</code>).</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ==================== SHEET 2 OF 2 ==================== -->
+  <article class="sheet" aria-labelledby="sheet2-title">
+    <div class="sheet-head">
+      <h2 id="sheet2-title">Numbers, Programs, Skills, and First-Week Plan</h2>
+      <span class="sheet-num">Page 2 of 2</span>
+    </div>
+
+    <h3>Pay and Bills at a Glance</h3>
+    <div class="tbl-scroll">
+      <table class="ref-table">
+        <thead>
+          <tr><th>District Danger</th><th>Standard Job (<code>2</code> watches)</th><th>Fixer&#39;s Run (<code>all night</code>, Dusk)</th><th>Program Shop Unlocks</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Danger 1</strong></td><td><code>100 creds</code></td><td><em>(None)</em></td><td><em>(No seller)</em></td></tr>
+          <tr><td><strong>Danger 2</strong></td><td><code>150 creds</code></td><td><code>450 creds</code></td><td>Tier 1 (<code>ChainSnapper 200</code>, <code>DockMule 100</code>)</td></tr>
+          <tr><td><strong>Danger 3</strong></td><td><code>250 creds</code></td><td><code>750 creds</code></td><td>Tier 2 (<code>Bollard 600</code>, <code>Theodolite 450</code>)</td></tr>
+          <tr><td><strong>Danger 4</strong></td><td><code>380 creds</code></td><td><code>1,140 creds</code></td><td>Tier 3 illegal (<code>QuietCrowbar 600</code>, <code>Stormwall 1,600</code>)</td></tr>
+          <tr><td><strong>Danger 5</strong></td><td><code>540 creds</code></td><td><code>1,620 creds</code></td><td>Tier 3 illegal</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Weekly Bill (Night 7):</strong> <code>250 creds</code> (<code>+10</code> per Gate copy past <code>2</code>; missed bill rolls over <code>+50</code>; <code>3</code> missed bills running loses your free home capsule until cleared).</li>
+      <li><strong>Scrubbing a Copy:</strong> <code>120 creds</code>, <code>0</code> Heat at the Transit district splice clerk.</li>
+      <li><strong>Seven Shifting Moods (3 change each bill morning):</strong> <code>booming</code> (<code>1.25x</code> pay), <code>starving</code> (<code>0.75x</code> pay), <code>quiet - too quiet</code> (<code>+1</code> tier &amp; <code>2x</code> pay, <code>1</code> job), <code>festive</code> (<code>+2</code> talk/bluff), <code>curfewed</code> (<code>+1</code> DC Way In after Dusk), <code>watched</code> (<code>+1</code> Heat on LOUD), <code>flooded</code> (<code>2</code> watches to move).</li>
+    </ul>
+
+    <div class="two-col">
+      <div class="box">
+        <h3>Lattice Runs (Fixer&#39;s Runs)</h3>
+        <ul>
+          <li><strong>Your Deck:</strong> <code>4</code> Memory, <code>5</code> Integrity, <code>3</code> Body, <code>40</code> Trace ticks.</li>
+          <li><strong>Scan first:</strong> Read ICE before breaking it (with a Scanner, or by hand at <code>4</code> ticks).</li>
+          <li><strong>Only Barriers stop movement.</strong> Watch for <strong>Black ICE</strong> &mdash; it hurts you directly, not your deck.</li>
+          <li><strong>Protocol Triangle (<code>+/-20%</code>):</strong> <strong>Brute &gt; Logic &gt; Phantom &gt; Brute</strong>.</li>
+        </ul>
+
+        <h3>Skills and Feats</h3>
+        <ul>
+          <li><strong>18 Skills:</strong> Start with <code>2</code> at Rank 1 (<code>+1</code>). Earn Rank 1 at <code>6</code> passes and Rank 2 (<code>+2</code>) at <code>16</code> passes (<code>4</code> and <code>14</code> with <em>A Fast Learner</em>). Press <strong>L</strong> to check progress.</li>
+          <li><strong>12 Feats:</strong> Pick <code>1</code> of <code>3</code> after paying Bills <strong>1</strong>, <strong>3</strong>, and <strong>6</strong>. Top picks: <em>Clean Work</em> (<code>+40 creds</code> on clean jobs), <em>A Cold Trail</em> (Heat cools every second night even at home), <em>The Landlord Likes You</em> (<code>-40 creds</code> off weekly bill), <em>Thick Skin</em> (first Hurt has no penalty), <em>Quick Fingers</em> (<code>+1</code> on all run programs).</li>
+          <li style="margin-bottom:0"><strong>Bill 6 Pushback:</strong> After Bill 6, every check is <code>+1</code> DC harder on <em>In the thick of it</em> and <em>Master</em> (none on <em>Story</em>).</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Five-Step First-Week Plan</h3>
+        <ol>
+          <li>Run Danger 1&ndash;2 jobs matching your Edge and starting skills until you have <code>250 creds</code> set aside for Night 7.</li>
+          <li>Spend <code>200&ndash;300 creds</code> at a Danger 2 back-of-the-board seller for <strong>ChainSnapper (<code>200</code>)</strong> + <strong>DockMule (<code>100</code>)</strong>.</li>
+          <li>Sleep in your free home capsule or move out of a Power&#39;s districts before Heat hits <strong>WATCHED (<code>5+</code>)</strong>.</li>
+          <li>Take one <strong>Fixer&#39;s Run</strong> at Dusk each week once you have <code>ChainSnapper</code> or <code>Bollard</code> loaded.</li>
+          <li style="margin-bottom:0">Check <strong>L</strong> for skill milestones and <strong>H</strong> for the last move&#39;s full log.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3>Keyboard Quick Keys</h3>
+    <div class="keys-strip">
+      <code>1&ndash;9</code> pick option &middot;
+      <code>Arrows + Enter</code> navigate &amp; confirm &middot;
+      <code>L</code> your life so far (skills &amp; feats) &middot;
+      <code>H</code> last move&#39;s full log &middot;
+      <code>Esc</code> back / close
+    </div>
+  </article>
+
+  <footer class="banner-foot no-print">
+    <div class="bf-links"><a href="altered-horizon.html">Full Player&#39;s Guide</a> &middot; <a href="../index.html">The Dragon Lair</a> &middot; <a href="../index.html#legal">Legal and privacy</a></div>
+    <div class="bf-copy">&copy; 2026 Michael Knight / Simulacrum Studios &middot; Local preview held for Go</div>
+  </footer>
+</div>
+<script src="../lair-theme.js"></script>
+</body>
+</html>

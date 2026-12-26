@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GRINDLINE — The Player&#39;s Guide</title>
+<meta name="description" content="Complete Player&#39;s Guide for GRINDLINE: first-week walkthrough, hours and Burnout rules, four meters and five win paths, rivals, homes, stock market, strategy, and one-page crib sheet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317181c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23e0b15a'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lair-theme.css">
+<link rel="stylesheet" href="../lair-pages.css">
+<style>
+  :root {
+    --g-paper: #f6eedc;
+    --g-paper2: #ebe0c6;
+    --g-ink: #231a11;
+    --g-muted: #584632;
+    --g-brass: #8a6a2f;
+    --g-gold: #e0b15a;
+    --g-gold2: #f6dc9a;
+    --g-wax: #8f1d1d;
+    --g-ember: #b84a27;
+  }
+  .guide-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 14px 14px 48px;
+  }
+  .guide-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .guide-topbar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--g-gold2);
+    background: #231912;
+    border: 1px solid var(--g-brass);
+  }
+  .guide-topbar a:hover, .guide-topbar a:focus-visible {
+    border-color: var(--g-gold2);
+    color: #fff;
+  }
+  .guide-topbar a.cta-crib {
+    color: #241406;
+    background: linear-gradient(180deg, var(--g-gold2), var(--g-gold) 65%, #b88735);
+    border-color: #6b4c18;
+  }
+  .guide-hero {
+    text-align: center;
+    padding: 20px 16px 18px;
+    margin-bottom: 14px;
+    background: linear-gradient(165deg, #281e16, #17110c);
+    border: 2px solid var(--g-brass);
+    border-radius: 10px;
+    color: #f3ead8;
+  }
+  .guide-hero .g-eyebrow {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 11.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--g-gold);
+    margin-bottom: 6px;
+  }
+  .guide-hero h1 {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(23px, 5.5vw, 38px);
+    line-height: 1.15;
+    margin: 0 0 8px;
+    color: var(--g-gold2);
+  }
+  .guide-hero .g-sub {
+    margin: 0 auto 14px;
+    max-width: 620px;
+    font-style: italic;
+    font-size: 17.5px;
+    color: #e6dac2;
+  }
+  .guide-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .guide-hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .guide-hero-actions a.primary {
+    color: #241406;
+    background: linear-gradient(180deg, var(--g-gold2), var(--g-gold) 65%, #b88735);
+    border: 1px solid #6b4c18;
+  }
+  .guide-hero-actions a.secondary {
+    color: var(--g-gold2);
+    background: #231912;
+    border: 1px solid var(--g-brass);
+  }
+
+  nav.guide-toc {
+    position: sticky;
+    top: 0;
+    z-index: 12;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 9px 8px;
+    margin: 0 0 18px;
+    background: rgba(20, 16, 13, 0.96);
+    border-top: 1px solid rgba(138,106,47,0.4);
+    border-bottom: 2px solid var(--g-brass);
+    border-radius: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--g-brass) transparent;
+  }
+  nav.guide-toc a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--g-gold2);
+    background: #281e15;
+    border: 1px solid var(--g-brass);
+  }
+  nav.guide-toc a:hover, nav.guide-toc a:focus-visible {
+    color: #fff;
+    border-color: var(--g-gold2);
+  }
+  nav.guide-toc a.toc-crib {
+    color: #241406;
+    background: linear-gradient(180deg, var(--g-gold2), var(--g-gold));
+    border-color: #6b4c18;
+  }
+
+  section.guide-section {
+    background: var(--g-paper);
+    color: var(--g-ink);
+    border: 2px solid var(--g-brass);
+    border-radius: 10px;
+    padding: clamp(18px, 4vw, 30px);
+    margin-bottom: 18px;
+    box-shadow: 0 10px 24px -12px rgba(0,0,0,0.75);
+    scroll-margin-top: 72px;
+  }
+  section.guide-section.guide-crib {
+    border-width: 3px;
+    border-color: var(--g-ember);
+    background: #fbf4e3;
+  }
+  section.guide-section h2 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--g-wax);
+    font-size: clamp(20px, 4.5vw, 25px);
+    margin: 0 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid rgba(138,106,47,0.55);
+  }
+  section.guide-section h3 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--g-ink);
+    font-size: 18px;
+    margin: 22px 0 8px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(138,106,47,0.35);
+  }
+  section.guide-section p,
+  section.guide-section li {
+    color: var(--g-ink);
+    font-size: 17.5px;
+    line-height: 1.56;
+    margin: 0 0 10px;
+  }
+  section.guide-section strong { color: #160e07; }
+  section.guide-section code {
+    background: var(--g-paper2);
+    color: #160e07;
+    border: 1px solid rgba(138,106,47,0.4);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .g-steps, .g-list { padding-left: 22px; margin: 0 0 14px; }
+  .g-sublist { padding-left: 20px; margin: 6px 0 6px; }
+
+  figure.pic-slot {
+    margin: 14px 0 16px;
+  }
+  .pic-box {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 360px;
+    border: 2px dashed var(--g-brass);
+    border-radius: 8px;
+    background: repeating-linear-gradient(-45deg, #efe5ce, #efe5ce 10px, #e7d9bc 10px, #e7d9bc 20px);
+    color: var(--g-ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    gap: 6px;
+  }
+  .pic-badge {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--g-wax);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .pic-name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--g-ink);
+    word-break: break-all;
+  }
+  .pic-hint {
+    font-size: 13.5px;
+    color: var(--g-muted);
+  }
+
+  .tbl-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 10px 0 14px;
+  }
+  table.crib-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffdf7;
+    color: var(--g-ink);
+    border: 1px solid var(--g-brass);
+    font-size: 15px;
+  }
+  table.crib-table th {
+    background: #2b2016;
+    color: var(--g-gold2);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 2px solid var(--g-brass);
+  }
+  table.crib-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #d9cbb0;
+    color: var(--g-ink);
+    vertical-align: top;
+  }
+  table.crib-table tr:nth-child(even) td {
+    background: #f5ecda;
+  }
+
+  .back-top {
+    margin: 16px 0 0 !important;
+    padding-top: 8px;
+    border-top: 1px solid rgba(138,106,47,0.3);
+    font-size: 14px !important;
+  }
+  .back-top a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 6px;
+    color: var(--g-wax);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  @media (max-width: 560px) {
+    .guide-wrap { padding: 10px 10px 36px; }
+    section.guide-section p, section.guide-section li { font-size: 16.5px; }
+  }
+</style>
+</head>
+<body id="top">
+<div class="guide-wrap">
+  <div class="guide-topbar">
+    <a href="../index.html#read">&larr; Back to The Dragon Lair</a>
+    <a class="cta-crib" href="#crib-sheet">One-Page Crib Sheet &darr;</a>
+  </div>
+
+  <header class="guide-hero">
+    <div class="g-eyebrow">Simulacrum Studios &middot; Player&#39;s Guide</div>
+    <h1>GRINDLINE</h1>
+    <p class="g-sub">Forty squares, twenty-eight regular hours a week, and a city that never stops asking what your time is worth.</p>
+    <div class="guide-hero-actions">
+      <a class="primary" href="#sec-first-week">First-Week Walkthrough</a>
+      <a class="secondary" href="#crib-sheet">One-Page Crib Sheet</a>
+      <a class="secondary" href="grindline-teach.html">2-Page Printable Sheet</a>
+    </div>
+  </header>
+
+  <nav class="guide-toc" aria-label="Guide contents">
+    <a href="#sec-welcome">1. Welcome</a>
+    <a href="#sec-first-week">2. First Week</a>
+    <a href="#sec-rules">3. The Rules</a>
+    <a href="#sec-meters">4. Meters &amp; Wins</a>
+    <a href="#sec-rivals">5. Rivals &amp; People</a>
+    <a href="#sec-market">6. Homes &amp; Market</a>
+    <a href="#sec-strategy">7. Strategy</a>
+    <a href="#sec-best-cards">8. Best Cards</a>
+    <a href="#crib-sheet" class="toc-crib">9. Crib Sheet</a>
+  </nav>
+
+  <main>
+<section class="guide-section" id="sec-welcome" aria-labelledby="h-sec-welcome">
+  <h2 id="h-sec-welcome">1. Welcome and the Ways to Play</h2>
+  <p>You step off the train at Crosstown Station with one bag, a starter deck of fourteen cards, and a long list of people who want a piece of your week. Ahead of you lies a forty-square figure-eight board across four districts (<strong>Southside</strong>, <strong>Northgate</strong>, <strong>Midtown</strong>, and <strong>Harborline</strong>), six career tiers to climb, a stock exchange that never sleeps, and five real people who still expect to see you on Sunday.</p>
+<figure class="pic-slot" data-pic="grindline_guide_00_title.jpg"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">grindline_guide_00_title.jpg</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/grindline_guide_00_title.jpg</code></span></div></figure>
+<h3>Season Lengths</h3>
+<p>When you start a new game, pick how long your year in Crosstown runs:</p>
+<ul class="g-list">
+<li><strong>Standard Season (36 weeks, default):</strong> Four acts of nine weeks each. The full climb from entry-level work to the top of your field.</li>
+<li><strong>Classic Short Season (24 weeks):</strong> Four acts of six weeks each, built for a faster evening at the table.</li>
+<li><strong>Extended Season (48 weeks):</strong> Four acts of twelve weeks each. More time to build a neighborhood, and more time for Crosstown to throw curveballs at your calendar.</li>
+<li><strong>Endless Crosstown (no final week):</strong> Plays in nine-week acts with no hard stop. Wins become milestones, a running score keeps count, prices creep up each year, and from week 18 onward you are offered the option to retire at the end of any act and print your final edition of <em>The Crosstown Herald</em>.</li>
+</ul>
+<h3>Difficulty Settings and Starting Cash</h3>
+<ul class="g-list">
+<li><strong>Story-Heavy ($750 starting cash, or $900 with Family Table):</strong> A softer landing (+$400 over standard, plus +$150 if Family Table is ticked). You get +1 on promotion interviews, face gentler rivals who cannot win until late in Act 4 (week 32 in a 36-week season, week 41 in 48 weeks, week 23 in 24 weeks), and take a single free quiet week if Burnout ever catches up with you.</li>
+<li><strong>In the Thick of It ($350 starting cash):</strong> The standard Crosstown grind. Fair, busy, and unforgiving of wasted hours.</li>
+<li><strong>Master ($250 starting cash):</strong> Leaner start (-$100), higher weekly food costs (+$10/week), sharper rivals, and tighter Burnout pressure.</li>
+<li><em>First-week extras:</em> Taking a Steady Tier-1 Job Offer adds <strong>+$100</strong> signing cash on Day 1, and Week 1 Crossroads adds a <strong>+$500</strong> cushion unless you choose the Fast Track (+20 Credentials, +$1,500 debt).</li>
+</ul>
+<h3>Who Is at the Table</h3>
+<ul class="g-list">
+<li><strong>Solo (1 player vs. 3 rivals):</strong> Race against <strong>Tanner Vance</strong>, <strong>Sloane Mercer</strong>, and <strong>Devon Cho</strong>. You can let the game roll the dice or choose <strong>I'll roll my own</strong> to roll physical dice at your desk and enter each number.</li>
+<li><strong>Playing Together (2 to 4 people at one computer):</strong> Hot-seat multiplayer. Pick how many humans sit at the table and whether rivals fill the empty chairs. Everyone builds their own character, takes a full week in turn behind a privacy hand-off screen, and settles Sunday together. The board, stock prices, and open lots are shared.</li>
+</ul>
+<h3>Optional Expansions and Table Rules</h3>
+<p>Tick any combination before starting a season (they stay locked once Monday begins):</p>
+<ul class="g-list">
+<li><strong>Night Market:</strong> Opens Lantern Alley after dark behind Pawn &amp; Refurb, adding a fourth City Desk window (<code>L</code>) with dumplings, Benny's Back-Room Crates, a soldering repair bench, a card swap meet, and Barnaby Quill's velvet stall.</li>
+<li><strong>Seasons &amp; Festivals:</strong> Turns each act into a season (Spring, Summer, Autumn, Winter), each with its own helpful rhythm, one seasonal cost, a painted seasonal board, and an end-of-act Fair where every player picks one booth.</li>
+<li><strong>Family Table (House Rule):</strong> Friendly play for all ages. Removes sabotage, player bumps, and grudges, starts you $150 richer on Story pace ($900 total), caps overtime Burnout at 1 card per week, and turns a Burnout Clinic stay into a gentle one-week sabbatical.</li>
+</ul>
+<h3>Making Your Character (Nine Short Pages)</h3>
+<figure class="pic-slot" data-pic="grindline_guide_01_welcome_character.jpg"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">grindline_guide_01_welcome_character.jpg</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/grindline_guide_01_welcome_character.jpg</code></span></div></figure>
+<p>Every new game walks you through nine pages (with <strong>Back</strong> remembering every pick): difficulty, dice, your standee look and name (looks never change the numbers), your career path and first job offer, <strong>6 skill points</strong> across <strong>14 skills</strong> (up to 3 dots in any skill, or click <strong>Suggest for Me</strong>), <strong>2 starting feats</strong> (you pick 1 more feat on each promotion), <strong>What's in the Bag</strong> (2 good cards added to your week-1 deck plus 1 piece of starter gear), your secret <strong>Dream</strong>, and a final summary before Monday Morning.</p>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-first-week" aria-labelledby="h-sec-first-week">
+  <h2 id="h-sec-first-week">2. Your First Week, Turn by Turn</h2>
+  <p>Step through Monday to Sunday of Week 1 to learn the rhythm of Crosstown before the bills start stacking up.</p>
+<h3>What You Are Looking At</h3>
+<figure class="pic-slot" data-pic="grindline_guide_02_board_overview.jpg"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">grindline_guide_02_board_overview.jpg</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/grindline_guide_02_board_overview.jpg</code></span></div></figure>
+<ol class="g-steps">
+<li><strong>Top bar:</strong> Your week, current job, <strong>Cash</strong> (click it to see where every dollar went over the last three weeks), <strong>All You Own</strong> (net worth), your four meters (<strong>Bankroll</strong>, <strong>Clout</strong>, <strong>Credentials</strong>, <strong>Joy</strong>), <strong>Hours left</strong> (regular hours plus the overtime segment at the end), and quick buttons for <strong>Goals</strong>, <strong>Stats</strong>, <strong>Sound</strong>, and <strong>Menu [Esc]</strong>.</li>
+<li><strong>Left roster (<code>R</code> to fold):</strong> Every player at the table, their job, cash, Joy, and what each rival did last week. Click any row for that player's full sheet, or press <strong>Save [F5]</strong> at the top of the column.</li>
+<li><strong>The 40-square board:</strong> Your standee and your rivals' standees moving along the figure-eight loop. Press <code>M</code> or <code>Tab</code> to zoom out to the whole miniature board, or <code>Home</code> to snap back to your piece.</li>
+<li><strong>Your hand at the bottom:</strong> Five cards drawn from your deck. Hover any card to read its full effect and flavor; click it to open the Play window (with the painted art beside it); double-click a card in the rack to play it immediately.</li>
+<li><strong>The City Desk &amp; Market (<code>K</code>):</strong> One unified hub for <strong>Shop</strong>, <strong>Big Buys</strong>, <strong>Insurance</strong>, <strong>Stocks &amp; 401k</strong>, <strong>Property</strong>, <strong>Career Desk (<code>J</code>)</strong>, <strong>Weekly Draw</strong>, and <strong>Projects</strong>. Rest your pointer on any button anywhere in the game for a plain-English note explaining what it does and what it needs.</li>
+</ol>
+<h3>Monday Morning: The Paper and Your Commute</h3>
+<figure class="pic-slot" data-pic="grindline_guide_03_herald_and_commute.jpg"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">grindline_guide_03_herald_and_commute.jpg</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/grindline_guide_03_herald_and_commute.jpg</code></span></div></figure>
+<ol class="g-steps">
+<li><strong>Read The Crosstown Herald:</strong> Every Monday opens with a front-page headline from Roz Tuttle's desk. Headlines change the rules for that week (and occasionally two weeks), boosting or dipping stocks, shifting shift pay, or rolling in bad weather. Fold the paper when you are done.</li>
+<li><strong>Roll your commute die:</strong> Your piece walks forward around the 40-square ring. Where you land opens a square window with a choice, a free shop browse, a hazard, or a neighborhood stop.<ul class="g-sublist"><li>If another player is standing on that square (other than Walk-Up Apts, square 0), you may choose to <strong>bump them back 1d6 squares</strong> (unless playing Family Table). Whoever gets bumped triggers the square they land on.</li></ul></li>
+</ol>
+<h3>Monday to Friday: Spending Your 28 Regular Hours</h3>
+<p>Suppose you started in <strong>Tech &amp; Code</strong> with a study-friendly first job (7-hour shifts) and drew three shifts, one <strong>Night Class</strong>, and one <strong>Sunday Reset</strong>:</p>
+<ol class="g-steps">
+<li><strong>Play two shifts (14 hours):</strong> Cash lands in your account right away. On your first paycheck, <strong>3% goes automatically into your 401k</strong>, and your employer matches that <strong>3%</strong> dollar for dollar.</li>
+<li><strong>Play Night Class (study hours + tuition):</strong> Raises <strong>Credentials</strong> toward your Tier 2 promotion gate (15 Credentials). If you took <strong>Book Smarts</strong> or the <strong>Refurbished Study Tablet</strong>, you pick up bonus Credentials and a tuition discount.</li>
+<li><strong>Check the Career Desk (<code>J</code>) or Market (<code>K</code>):</strong> With hours left over, you can run a 1-hour remote shop errand, open <strong>FinePrint Mutual</strong> (<code>0</code> hours) to set up insurance before curveballs hit, or pick up an <strong>Extra Shift</strong> (4 hours) or <strong>Night Study</strong> (3 hours and $25).</li>
+<li><strong>Watch the Overtime line:</strong> You have <strong>28 regular hours</strong> (expandable up to <strong>35</strong> with Transport gear and the Travel Flask), plus <strong>8 Overtime hours</strong>. Every card that crosses into Overtime adds <strong>1 Burnout card</strong> to your deck (capped at 2 per week, or 1 per week in Family Table). Unused regular hours are never wasted: on Sunday, Crosstown pays <strong>$5 for every regular hour you leave unspent</strong>.</li>
+</ol>
+<h3>Sunday Night: The Herald's Sunday Edition</h3>
+<figure class="pic-slot" data-pic="grindline_guide_04_sunday_page.jpg"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">grindline_guide_04_sunday_page.jpg</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/grindline_guide_04_sunday_page.jpg</code></span></div></figure>
+<p>Press <strong>End Week</strong>. Your rivals take their turns (press <strong>Skip</strong> if you want them resolved immediately), and Sunday closes on the Herald's Sunday Edition:</p>
+<ul class="g-list">
+<li>Rent, weekly food ($60 base), insurance premiums, property upkeep and taxes, and any loan payments settle automatically.</li>
+<li>Your 401k updates with the market, any <strong>Auto-Invest</strong> transfer buys shares of <strong>XTWN</strong>, and the game saves automatically.</li>
+</ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-rules" aria-labelledby="h-sec-rules">
+  <h2 id="h-sec-rules">3. The Rules, Each Said Once</h2>
+  <h3>Hours, Overtime, and Burnout</h3>
+<ul class="g-list">
+<li><strong>Weekly budget:</strong> <strong>28 regular hours</strong> plus up to <strong>8 Overtime hours</strong>.</li>
+<li><strong>Transport gear does not stack:</strong> Only your best ride counts toward regular hours (<strong>E-Scooter</strong> +2h, <strong>Used Hatchback</strong> +4h, <strong>Electric SUV</strong> +6h). Buying a better ride trades in your old one for half its price. The <strong>Insulated Travel Flask</strong> starter gear adds +1h on top (up to 35 regular hours total).</li>
+<li><strong>Overtime Burnout:</strong> Each card that runs into Overtime adds <strong>1 Burnout card</strong> (maximum 2 per week; 1 per week in Family Table). The <strong>Night Owl</strong> skill gives 1, 2, or 3 Burnout-free Overtime hours per week depending on rank.</li>
+<li><strong>Burnout Clinic:</strong> Triggers if you draw <strong>5 or more clutter cards</strong> in your Monday hand (all difficulties), or if you end Sunday with too many untreated Burnout and Hangry cards anywhere in your deck: <strong>16</strong> on Story-Heavy, <strong>14</strong> on In the Thick of It, or <strong>12</strong> on Master.<ul class="g-sublist"><li>On <strong>In the Thick of It</strong> and <strong>Master</strong> (default): a <strong>2-week Clinic Stay</strong> skips 2 weeks, costs <strong>15% of your cash</strong> and <strong>-5 Clout</strong>, and shreds all Burnout and Hangry cards.</li><li>On <strong>Story-Heavy</strong> and <strong>Family Table</strong>: a <strong>1-week Mandatory Sabbatical</strong> skips 1 week for <strong>$0</strong> and <strong>0 Clout lost</strong>, shredding all Burnout cards.</li><li>On <strong>Master with Iron Grind</strong> opted in: Burnout Clinic ends your season immediately.</li></ul></li>
+<li><strong>Unused regular hours:</strong> Pay <strong>$5 each</strong> on Sunday.</li>
+</ul>
+<h3>Your Deck, Packs, and Clutter</h3>
+<ul class="g-list">
+<li><strong>Starting deck:</strong> 14 cards (5 shifts, 2 studies, 2 rest, 1 hustle, 2 network, 2 reckless), plus the 2 cards from your starting bag. You draw <strong>5 cards</strong> each Monday (6 with a <strong>Smart Home Hub</strong>).</li>
+<li><strong>Payday Packs:</strong> Every third week (weeks 3, 6, 9, and so on), reveal 3 cards for the current act and keep 1 (the player in last place keeps 2). Every Payday Pack also adds 1 bill clutter card (Overdue Bill or Chores) and lets you retire your weakest plain shift card (your deck can never drop below <strong>12 cards</strong>).</li>
+<li><strong>Act-End &amp; Promotion Packs:</strong> Finishing Acts 1, 2, and 3 deals a higher-rarity pack (with one guaranteed rare). Every promotion adds your career's <strong>Signature card</strong> (at Tiers 2, 4, and 6) and deals a <strong>Role Deck</strong> pack tailored to your career path as your Tier and Experience climb.</li>
+<li><strong>Clutter is playable:</strong> Burnout, Overdue Bill, and Hangry cards are not dead weight. You can play them for a small hour or cash price to <strong>shred</strong> them permanently from your deck.</li>
+<li><strong>Copied shifts:</strong> Any 0-hour card that copies a shift pays <strong>half the cash</strong> (rounded down) while copying everything else in full.</li>
+<li><strong>Full-meter overflow:</strong> When a meter is already full, extra points from cards or events pay <strong>$10 per point</strong>. Extra points from your own skills, feats, career ability, shops, or board squares do not pay cash.</li>
+</ul>
+<h3>Careers, Promotions, and Pivots (<code>J</code>)</h3>
+<ul class="g-list">
+<li><strong>Eight career paths:</strong> <strong>Corporate Climber</strong>, <strong>Tech &amp; Code</strong>, <strong>Trades &amp; Logistics</strong>, <strong>Healthcare &amp; Wellness</strong>, <strong>Creator &amp; Media</strong>, <strong>Finance &amp; Markets</strong>, <strong>Hospitality &amp; Culinary</strong>, and <strong>Entrepreneur / Hustler</strong>. Each has six tiers, its own passive perk, a once-a-week career ability (<code>U</code>), 3 Signature cards, and 14 Role Deck cards.</li>
+<li><strong>Active promotions:</strong> You do not get promoted by accident. Once you meet the next tier's <strong>Credential floor</strong>, <strong>Clout floor</strong>, and minimum opening week (Tiers 3 and 4 open in Act 2; Tier 5 in Act 3; Tier 6 in Act 4), open the <strong>Career Desk (<code>J</code>)</strong> and spend <strong>4 hours</strong> to <strong>Apply for Promotion</strong>. You see your exact pass odds before rolling.</li>
+<li><strong>Fail-pity:</strong> Missing an interview still grants <strong>+2 Clout</strong> and <strong>+1 permanently</strong> on your next attempt. Keeping every Promise that came due in an act (at least two) grants <strong>+2 on interviews</strong> throughout the next act.</li>
+<li><strong>Tier 3 and Tier 5 offers:</strong> Twice in your climb you choose between <strong>The Fast Track</strong> (+10% pay, +1h shift length, signing bonus) and <strong>The Prestige Track</strong> (-1h shift length, extra Clout and Joy).</li>
+<li><strong>Career Pivot:</strong> Once per season from Act 2 onward, spend <strong>4 hours</strong> at the Career Desk to switch paths. You keep <strong>50% of your Experience</strong>, keep your old Role cards as keepsakes, drop 2 tiers (minimum Tier 1), and begin drafting your new path's Role cards.</li>
+</ul>
+<h3>Skills, Feats, and Your Weekly Ability (<code>U</code>)</h3>
+<ul class="g-list">
+<li><strong>14 Skills (6 starting points, max 3 dots each):</strong> Grouped across <strong>Work</strong>, <strong>Money</strong>, <strong>Streets</strong>, and <strong>Heart</strong> (including <strong>Haggling</strong>, <strong>Small Talk</strong>, <strong>Handy</strong>, <strong>Night Owl</strong>, <strong>Street Smarts</strong>, <strong>Book Smarts</strong>, <strong>Budgeting</strong>, <strong>Market Sense</strong>, and more).</li>
+<li><strong>Feats:</strong> Pick <strong>2 at character creation</strong> and <strong>1 more on every promotion</strong>. Feats give steady edges at the table and open extra story choices during the season's narrative scenes.</li>
+<li><strong>Caps:</strong> Skills and feats can add at most <strong>+1 regular hour</strong> and <strong>$25 in weekly savings</strong> (weekly food never drops below a <strong>$15 floor</strong>).</li>
+</ul>
+<h3>The Board, Weekly Draw, and Saves</h3>
+<ul class="g-list">
+<li><strong>40 squares:</strong> 28 main-ring squares (<code>0-27</code>) across four districts plus <strong>12 crossover squares</strong> (<code>28-39</code>: 8 residential property lots and 4 property-event corners).</li>
+<li><strong>Crosstown Weekly Draw:</strong> Buy <strong>$15 tickets</strong> in the Market Hub or at a Corner Shop. Every Monday, Crosstown draws a winner against 18 town tickets (rolling a 6 on a d6 triggers a Double Special Draw; town wins roll <strong>+$25</strong> into next week's pot).</li>
+<li><strong>Saving (<code>F5</code> or <code>Ctrl+S</code>):</strong> Manual save any time, plus automatic save every Sunday. Press <strong>Continue</strong> on the title screen to resume at the exact window you left.</li>
+</ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-meters" aria-labelledby="h-sec-meters">
+  <h2 id="h-sec-meters">4. The Four Meters and How Each Is Won</h2>
+  <figure class="pic-slot" data-pic="grindline_guide_05_goals_and_meters.jpg"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">grindline_guide_05_goals_and_meters.jpg</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/grindline_guide_05_goals_and_meters.jpg</code></span></div></figure>
+<p>Every player tracks four core meters from <strong>0 to 100</strong>:</p>
+<ol class="g-steps">
+<li><strong>Bankroll:</strong> Your total net worth (cash + stocks + 401k + property value + deeds, minus debt) scaled against the season's full-meter target (<strong>$52,000</strong> in Standard 36 weeks, <strong>$67,000</strong> in Extended 48 weeks, <strong>$23,500</strong> in Classic 24 weeks).</li>
+<li><strong>Clout:</strong> Your reputation around Crosstown. Raised by Network cards, Promotions, Murals, and high-visibility choices; required to clear upper-tier Clout floors (Tier 2: 20, Tier 3: 35, Tier 4: 50, Tier 5: 60, Tier 6: 70).</li>
+<li><strong>Credentials:</strong> What you have learned. Raised by Study cards, Night Study (<code>J</code>), Campus and Trades Hall stops, and four formal Credential tracks (<strong>Trade Workshop</strong>, <strong>Business Seminar</strong>, <strong>Systems Lab</strong>, <strong>Executive Fellowship</strong>). Required for promotion gates (15 / 30 / 50 / 70 / 90).</li>
+<li><strong>Joy:</strong> How good life actually feels, built from six stacked pieces (minus <strong>5</strong> per Burnout or Hangry card): <strong>20 base</strong> + <strong>Housing Joy</strong> (<code>+0</code> Walk-Up, <code>+12</code> Studio, <code>+24</code> Condo, <code>+35</code> Loft) + <strong>Gear Joy</strong> (up to <code>+30</code>) + <strong>Family &amp; Pets Joy</strong> (<code>+10</code> partner, <code>+8</code> per kid, <code>+6</code> per pet) + <strong>Rest Streak</strong> (up to <code>+15</code>, <code>+3</code> per rested week) + <strong>Bonus Joy</strong> from cards, events, shops, and skills (capped at <strong>+25</strong>) + <strong>Legacy Joy</strong>. When Bonus Joy reaches its <strong>+25</strong> cap while total Joy is still under 100, the game tells you <em>"Joy is at your home's limit"</em> - upgrade your home, buy Joy Gear, or build Family and Pets to climb all the way to 100.</li>
+</ol>
+<h3>The Five Ways to Win</h3>
+<div class="tbl-scroll"><table class="crib-table"><thead><tr><th>Win Path</th><th>Standard 36-Week Requirements</th><th>Classic 24w / Extended 48w Differences</th></tr></thead><tbody>
+<tr><td><strong>Four-Meter Finish</strong></td><td>All four meters at <strong>97+</strong> (100 target with 3-point slack in Standard 36w), clean record</td><td>100 across all four meters in 24w and 48w</td></tr>
+<tr><td><strong>Early Retirement</strong></td><td><strong>Bankroll 93+</strong>, <strong>Joy 88+</strong>, <strong>$0 debt</strong>, <strong>Harborline Loft owned</strong> ($18,000 buyout in 36w), and <strong>$1,000+ liquid cash</strong> left over</td><td>24w: Bankroll 95+, Joy 90+, $8,000 Loft buyout; 48w: Bankroll 93+, Joy 88+, $24,000 Loft buyout</td></tr>
+<tr><td><strong>Corner Office</strong></td><td>Reach <strong>Tier 6</strong>, <strong>Clout 100</strong>, <strong>Bankroll 90+</strong>, <strong>Joy 90+</strong>, <strong>Northgate Condo or better</strong>, clean record, before week 35</td><td>24w: Bankroll 95+, before week 23; 48w: Bankroll 95+, before week 47</td></tr>
+<tr><td><strong>The Polymath</strong></td><td><strong>Credentials 97+</strong>, <strong>3 completed Credential tracks</strong>, <strong>Bankroll 82+</strong>, <strong>Joy 80+</strong>, and <strong>0 Burnout or Hangry cards</strong></td><td>24w: Credentials 95+, <strong>2 tracks</strong>, Bankroll 85+, Joy 85+; 48w: Credentials 97+, 3 tracks, Bankroll 80+, Joy 80+</td></tr>
+<tr><td><strong>Market Singularity</strong></td><td>Hold <strong>4+ tickers</strong>, hit <strong>$43,000+ net worth</strong>, during a <strong>Boom week</strong> (guaranteed Boom in week 32 of 36w)</td><td>24w: <strong>$26,000</strong> (Boom week 22); 48w: <strong>$58,000</strong> (Boom week 43)</td></tr>
+</tbody></table></div>
+<h3>On the Brink and Finish My Season</h3>
+<ul class="g-list">
+<li><strong>Act 4 Hold ("On the Brink"):</strong> No win can close the season before Act 4 opens (<strong>week 28</strong> in 36w, <strong>week 37</strong> in 48w, <strong>week 20</strong> in 24w). Meeting a win condition earlier puts you <strong>On the Brink</strong>: hold within 3 points of the target into Act 4 (or through the final Sunday) to claim the crown.</li>
+<li><strong>Tie-breaker:</strong> First player On the Brink &rarr; Highest Net Worth &rarr; Highest Four-Meter Sum &rarr; Human player wins exact ties.</li>
+<li><strong>Finish My Season:</strong> When someone wins before the final week, you do not have to stop. Click <strong>Finish My Season</strong> to play out the remaining weeks with no rival sabotage, no bumps, and no Burnout game-overs. Your Dream, your five people, and the story still play out to the end, and if you meet a win condition before the last Sunday you earn a <strong>You Got There Too</strong> corner on page two of the Herald.</li>
+</ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-rivals" aria-labelledby="h-sec-rivals">
+  <h2 id="h-sec-rivals">5. The Rivals and the People</h2>
+  <h3>Your Three Rivals</h3>
+<figure class="pic-slot" data-pic="grindline_guide_06_rivals_and_roster.jpg"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">grindline_guide_06_rivals_and_roster.jpg</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/grindline_guide_06_rivals_and_roster.jpg</code></span></div></figure>
+<ul class="g-list">
+<li><strong>Tanner Vance (The Grinder - Trades &amp; Logistics):</strong> Steady, relentless, and comfortable with moderate overtime. Buys <strong>BECO</strong> and <strong>XTWN</strong>, loves deeds, prefers <strong>Cafe</strong>, <strong>Corner Shop</strong>, and <strong>Solar Roof</strong> add-ons, and runs a <strong>Balanced</strong> 401k.</li>
+<li><strong>Sloane Mercer (The Shark - Corporate Climber):</strong> Chases Clout, takes the Fast Track early, rarely buys bargain gear, favors <strong>MDLP</strong> and <strong>XTWN</strong>, builds <strong>Murals</strong> and <strong>Rooftop Decks</strong>, and keeps a <strong>Careful</strong> 401k.</li>
+<li><strong>Devon Cho (The Speculator - Finance &amp; Markets):</strong> Loves risky cards, high overtime, and bargain buys. Bets on <strong>CRSC</strong>, <strong>CLBX</strong>, and <strong>XTWN</strong>, builds <strong>Community Gardens</strong> and <strong>Security Gates</strong>, and sets his 401k to <strong>Bold</strong>.</li>
+</ul>
+<p>When a rival aims a sabotage, poach, or detour card at you, a framed cut-in pops up. If you hold a Reaction counter (<strong>Not Today</strong>, <strong>Reply-All Back</strong>, <strong>HR Was CC'd</strong>, or <strong>Out of Office</strong>), slam it right on the modal to block or bounce the card back. Once per act, you can also trade a <strong>Rival Favor</strong> (Tanner's Shift Swap, Sloane's Warm Intro, or Devon's Block Tip) to clear a grudge and gain a mutual edge.</p>
+<h3>Barnaby Quill, the Purveyor, and Roz Tuttle</h3>
+<ul class="g-list">
+<li><strong>Barnaby Quill, the Purveyor:</strong> Crosstown's velvet-voiced traveling dealer starts on <strong>The Boardwalk (<code>#27</code>)</strong> and walks <strong>1d6 squares</strong> forward each week after everyone moves (and also runs a velvet stall if Night Market is ticked). Anyone ending their move on his square or 1 square either side may make one deal with him that week:<ul class="g-sublist"><li><strong>The Genuine Article:</strong> Reveal 2 face-up Rare cards and buy 1 for <strong>$300 x your Act</strong> ($300 in Act 1, $600 in Act 2, $900 in Act 3, $1,200 in Act 4).</li><li><strong>Too Good to Be True:</strong> Pay <strong>$120</strong> for a sealed card and roll a <code>d6</code>: <strong>1-3</strong> is a Knock-Off clutter card (<em>Counterfeit Watch, Loudly Ticking</em> - playable for 1 hour to shred for +$20, or +$40 if a rival on your space takes it off your hands), <strong>4-5</strong> is an Uncommon card, and <strong>6</strong> is a Rare card.</li><li><strong>Trade-In ($0):</strong> Swap any card from your hand for a random Uncommon.</li><li><strong>He Buys:</strong> Sell a card from your hand for <strong>$40 x rarity</strong> ($40 starter/common, $80 uncommon/path, $160 rare) and retire it from your deck.</li><li><strong>A Tip, Free:</strong> Once per game per player, he tells you something genuinely true (where a rival is heading or next week's market).</li></ul></li>
+<li><strong>Roz Tuttle:</strong> Host of <em>The Crosstown Ticker</em> and editor of <em>The Crosstown Herald</em> for twenty-two years from a booth above a Canal Street laundromat. Her Monday front page sets the week's citywide rules, and her Sunday edition sums up where your hours went.</li>
+</ul>
+<h3>The Six Roaming Travelers (Plus Crosstown Santa)</h3>
+<p>From week 2 onward, six travelers walk the 40-square board. Landing on their square opens a street encounter:</p>
+<ol class="g-steps">
+<li><strong>Arthur Bell (The Postman, +4 squares/wk):</strong> Pure good news - draw 2 cards, take a $120 check, or read a tip on a rival's plans.</li>
+<li><strong>Pippo Grin (The Clown, 1d6 either way):</strong> Pure chaos - swap board positions with a rival, or pass every hand one seat to the left.</li>
+<li><strong>Milton Ledger (The Tax Collector, -3 squares/wk):</strong> Collects <strong>10% of your cash</strong> (counting shares) or <strong>$40 per lot</strong>, whichever is higher, capped at <strong>$600</strong>. Insurance or an <strong>Accountant on Retainer</strong> cuts his bill in half.</li>
+<li><strong>Ricky Slate (The Bandit, 2d4 forward):</strong> Steals your best unprotected card and makes you skip next week's commute roll. <strong>Signature, Role, Starter, and Keepsake cards are always safe</strong>, and a <strong>Heavy Bike Lock</strong> (Auto &amp; Tech) or <strong>Bodyguard</strong> (The Boardwalk) stops him cold.</li>
+<li><strong>The Ice Cream Man (+3 squares/wk):</strong> Pay <strong>$15</strong> for <strong>+2 Joy</strong> and <strong>1 Burnout cleared</strong> (anyone within 3 squares can run over for $10 and +1 Joy).</li>
+<li><strong>The Newspaper Boy (+5 squares/wk):</strong> Sells a fresh headline card from his 16-card deck.</li>
+<li><strong>Crosstown Santa (Holiday Event only, Dec 1 - Jan 6 or toggled ON):</strong> Walks 4 squares toward whoever trails in Net Worth and hands out free ribbon-tied Gift cards (Joy, Burnout clear, cash, free Weekly Draw tickets, or card draws).</li>
+</ol>
+<h3>The Five People in Your Life (The Heart) and Your Dream</h3>
+<p>Underneath the race sits <strong>The Heart</strong>: five people with a Closeness track from <strong>-2 to +5</strong> - <strong>Sam</strong> (Partner), <strong>Robin</strong> (Kid), <strong>Marcus</strong> (Best Friend), <strong>Ruth</strong> (Parent), and <strong>Mrs. Okafor</strong> (Mentor). As the season runs, their asks enter your Life Deck as <strong>Promise cards</strong> with a due week. Keeping a Promise costs hours and pays <strong>Joy and Closeness</strong> (never cash); breaking one costs Closeness and leaves a line the city remembers.</p>
+<p>You also carry one secret <strong>Dream</strong> (such as opening a food truck, paying off Mom's house, or buying a lake cabin) with three milestones that compete with your career for hours and money. Along the way, Crosstown's season story unfolds around the silent Clock Tower, Dawnwick Hours' free pens and extra-hours offer, and your neighborhood - and your feats can open extra ways through nine key scenes.</p>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-market" aria-labelledby="h-sec-market">
+  <h2 id="h-sec-market">6. Homes, Deeds, Insurance, and the Market</h2>
+  <figure class="pic-slot" data-pic="grindline_guide_07_market_hub.jpg"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">grindline_guide_07_market_hub.jpg</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/grindline_guide_07_market_hub.jpg</code></span></div></figure>
+<h3>Homes (Where You Live)</h3>
+<div class="tbl-scroll"><table class="crib-table"><thead><tr><th>Home</th><th>District</th><th>Monthly Rent</th><th>Housing Joy</th><th>Base + Bonus Cap (Before Gear/Family)</th><th>Commute Save</th><th>Special</th></tr></thead><tbody>
+<tr><td><strong>Southside Walk-Up</strong></td><td>Southside</td><td>$250</td><td>+0</td><td>45 (60 w/ Rest Streak)</td><td>0h</td><td>Starting home</td></tr>
+<tr><td><strong>Midtown Studio</strong></td><td>Midtown</td><td>$550</td><td>+12</td><td>57 (72 w/ Rest Streak)</td><td>2h</td><td>Solid Act 2 step-up</td></tr>
+<tr><td><strong>Northgate Condo</strong></td><td>Northgate</td><td>$950</td><td>+24</td><td>69 (84 w/ Rest Streak)</td><td>2h</td><td>Shreds 1 clutter each month; meets Corner Office housing gate</td></tr>
+<tr><td><strong>Harborline Loft</strong></td><td>Harborline</td><td>$1,600</td><td>+35</td><td>80 (95 w/ Rest Streak)</td><td>4h</td><td>Buyout ($8,000 in 24w / $18,000 in 36w &amp; Endless / $24,000 in 48w) removes rent and unlocks Early Retirement</td></tr>
+</tbody></table></div>
+<p>You can also adopt up to <strong>2 pets</strong> ($50/month each, +6 Joy, clears 1 clutter per month) and subscribe to <strong>Meal-Kit Box</strong> ($90/wk, blocks Hangry), <strong>Fiber Gig-Net</strong> ($60/mo, +2h/wk from Tier 4), or <strong>Gym &amp; Sauna Pass</strong> ($80/mo, unlocks 4h Burnout shred).</p>
+<h3>Property Lots (<code>#28-39</code>) vs. District Deeds (<code>#0-27</code>)</h3>
+<ul class="g-list">
+<li><strong>Residential Property Lots (8 crossover lots):</strong> Locked until you pass or land on START (<code>#0</code>) once. Each player can hold up to <strong>3 lots</strong> (1 buy or level-up + 1 add-on per week). Upgrade a lot from Empty Lot (Level 0) &rarr; Fixer-Upper (Level 1) &rarr; one of three Level 2 <strong>Signature Builds</strong>: <strong>Nice Place</strong> (balanced, 3 add-on slots), <strong>The Villa</strong> (Northgate/Midtown/Harborline only, max 1 per player, 1.6x income, Clout bonuses, and once-per-act <em>Villa Weekend</em> clearing 2 Burnout and +3 Joy), or <strong>Bed &amp; Breakfast</strong> (earns per-guest income from passing rivals and nearby travelers, plus <em>Stay the Night</em> for visitors).</li>
+<li><strong>Seven Add-Ons (one per family: Storefront, Green, Roof, plus Security Gate):</strong> <strong>Corner Cafe</strong>, <strong>Corner Shop</strong> (sells Weekly Draw tickets), <strong>Community Garden</strong> (+1 Sunday Joy and +$4 district aura), <strong>Neighborhood Mural</strong> (+Clout and +3% district lot value), <strong>Solar Roof</strong> ($0 upkeep, -35% lot upkeep, -40% repair chance), <strong>Rooftop Deck</strong> (+Joy and once-per-act Rooftop Party to clear a grudge), and <strong>Security Gate</strong> (blocks Bandit lodging theft). Pass or land on any improved lot to make 1 <strong>Stop-In Visit</strong> per week.</li>
+<li><strong>Rent &amp; Upkeep:</strong> Visitor rent is capped at <strong>$90</strong> (or 25% of the payer's cash; halved if the payer is in last place). Owning both lots in a district adds a <strong>1.25x rent bonus</strong>. Use <strong>Hands-On Maintenance</strong> (<code>2h</code> in <code>P</code>) on one lot per week to halve upkeep, prevent repairs, and gain +1 Joy.</li>
+<li><strong>District Deeds (12 commercial stakes across <code>#0-27</code>):</strong> Separate from residential lots. Bought via Deed cards (up to 4 held), paying a flat <strong>$25 stop toll</strong> and monthly passive income ($130-$350/mo). Can be mortgaged for 50% of cost and redeemed for 55%.</li>
+</ul>
+<h3>Insurance (FinePrint Mutual - <code>0h</code> in <code>K</code>)</h3>
+<p>All three policies live at one desk in the Market Hub. <strong>Cut-Rate</strong> costs half, but every claim rolls a d6: on a <strong>1</strong>, FinePrint Mutual denies the claim under Section 4B (plus a $35 adjuster fee on property repairs).</p>
+<ul class="g-list">
+<li><strong>Crosstown Care (Health):</strong> Covers illness, flu, dental, and clinic curveballs. <strong>$35/wk Standard</strong> or <strong>$18/wk Cut-Rate</strong>.</li>
+<li><strong>Harborline Shield (Property &amp; Gear):</strong> Covers car, boiler, transit damage, property repairs (75% Standard / 50% Cut-Rate), and bargain gear flaws. <strong>$30/wk Standard</strong> or <strong>$15/wk Cut-Rate</strong>.</li>
+<li><strong>Crosstown Continuity (Income):</strong> Covers audit fees, transit strikes, and sudden hour or income shocks. <strong>$30/wk Standard</strong> or <strong>$15/wk Cut-Rate</strong>.</li>
+</ul>
+<h3>The Stock Exchange (<code>X</code>), 401k, and Auto-Invest</h3>
+<p>Prices move every Monday on a citywide <strong>d12 tide</strong> plus each company's own swing and weekly Herald news. Opening the Exchange costs <strong>1 hour</strong> once per week (<strong>0 hours</strong> on square <code>#16</code>, on the <strong>Finance</strong> path, with a <strong>Dual-Monitor Rig</strong>, or on a Flash Boom week). Manual sales carry a <strong>2% fee ($5 minimum; $0 on Finance)</strong>.</p>
+<div class="tbl-scroll"><table class="crib-table"><thead><tr><th>Ticker</th><th>Company / Fund</th><th>Base Price</th><th>Temper</th><th>Dividend</th></tr></thead><tbody>
+<tr><td><strong>TRAM</strong></td><td>Crosstown Transit</td><td>$90</td><td>Steady</td><td>$2</td></tr>
+<tr><td><strong>BECO</strong></td><td>BeanCo Coffee &amp; Retail</td><td>$50</td><td>Steady</td><td>$1</td></tr>
+<tr><td><strong>MDLP</strong></td><td>MediLoop Health</td><td>$120</td><td>Steady</td><td>$3</td></tr>
+<tr><td><strong>HBWS</strong></td><td>Harborline Wind &amp; Solar</td><td>$60</td><td>Bumpy</td><td>$2</td></tr>
+<tr><td><strong>NBLF</strong></td><td>Northgate Brick &amp; Loft</td><td>$70</td><td>Bumpy</td><td>$1</td></tr>
+<tr><td><strong>CLBX</strong></td><td>CloudBox SaaS</td><td>$80</td><td>Quick</td><td>$0</td></tr>
+<tr><td><strong>SCRN</strong></td><td>Crosstown Media &amp; Feed</td><td>$45</td><td>Wild</td><td>$0</td></tr>
+<tr><td><strong>CRSC</strong></td><td>CrossCoin Crypto</td><td>$40</td><td>Wild</td><td>$0</td></tr>
+<tr><td><strong>CTSB</strong></td><td>Crosstown Safe Bond (Fund)</td><td>$100</td><td>Safe (never falls)</td><td>$0</td></tr>
+<tr><td><strong>BCMX</strong></td><td>Balanced City Mix (Fund)</td><td>$100</td><td>Steady (50% Bond + 4 steady stocks)</td><td>$0</td></tr>
+<tr><td><strong>XTWN</strong></td><td>Crosstown Index ETF (Fund)</td><td>$100</td><td>Bumpy (equal slice of all 8 stocks)</td><td>$1</td></tr>
+<tr><td><strong>CTGR</strong></td><td>Growth &amp; Media (Fund)</td><td>$100</td><td>Quick (CLBX/SCRN/CRSC/MDLP)</td><td>$0</td></tr>
+</tbody></table></div>
+<ul class="g-list">
+<li><strong>Your 401k:</strong> Automatically puts <strong>3% of every shift paycheck</strong> into your retirement account, and your employer adds <strong>3% more</strong>. Pick <strong>Careful</strong> (100% CTSB), <strong>Balanced</strong> (100% BCMX, default), or <strong>Bold</strong> (60% CTGR / 40% XTWN). Cashing out early costs a <strong>10% fee</strong> (waived during Clinic stays, in Family Table, and throughout Act 4).</li>
+<li><strong>Auto-Invest (<code>0h</code>):</strong> Set a weekly automatic buy of <strong>$25, $50, $100, $250, $500, or $1,000</strong> into <strong>XTWN</strong> so idle cash keeps working without spending hours.</li>
+</ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-strategy" aria-labelledby="h-sec-strategy">
+  <h2 id="h-sec-strategy">7. Strategy by the Act (36-Week Standard Season)</h2>
+  <h3>Act 1 (Weeks 1-9): Stabilize Your Hours and Clear Tier 2</h3>
+<ul class="g-list">
+<li><strong>Buy time first.</strong> An <strong>E-Scooter</strong> ($300 retail / $150 bargain) or <strong>Used Hatchback</strong> pays for itself faster than almost any other buy because every extra regular hour lets you play one more shift or study card without touching Overtime.</li>
+<li><strong>Hit 15 Credentials early.</strong> Pass your Tier 2 interview by week 5-7 so every shift card in your deck jumps in pay right away.</li>
+<li><strong>Keep Promises in Act 1.</strong> Keeping every Promise that comes due in an act (at least two) gives you <strong>+2 on all interviews</strong> in Act 2 - huge for clearing Tier 3 and Tier 4 on the first try.</li>
+<li><strong>Turn on Auto-Invest ($25-$50) once rent is comfortable.</strong> Your 401k and modest XTWN buys quietly compound while you focus on your career.</li>
+</ul>
+<h3>Act 2 (Weeks 10-18): Pick Your Lane and Buy Your First Lot</h3>
+<ul class="g-list">
+<li><strong>Commit to a primary win path.</strong> By week 12 you should know whether you are aiming for <strong>Corner Office</strong> (push Tier 3 &rarr; 4 + Clout), <strong>Polymath</strong> (finish Credential tracks early and keep Burnout at 0), <strong>Early Retirement</strong> (save toward the $18,000 Harborline Loft buyout in 36w), <strong>Market Singularity</strong> (build 4+ tickers ahead of week 32 Boom), or <strong>Four-Meter Finish</strong>.</li>
+<li><strong>Buy 1-2 residential lots after Lap 1.</strong> Southside and Northgate lots are affordable, and a <strong>Community Garden</strong> or <strong>Solar Roof</strong> stabilizes Joy and Sunday bills.</li>
+<li><strong>Choose your Tier 3 Offer deliberately.</strong> Take <strong>Fast Track</strong> if you are chasing Bankroll or Early Retirement; take <strong>Prestige Track</strong> if you are chasing Corner Office, Polymath, or a clean Heart run.</li>
+<li><strong>Buy Bandit/Tax protection before your deck gets rich.</strong> A <strong>Heavy Bike Lock</strong> (Auto &amp; Tech) or <strong>Accountant on Retainer</strong> (Pawn &amp; Refurb) saves hundreds of dollars over Acts 2-4.</li>
+</ul>
+<h3>Act 3 (Weeks 19-27): Compound and Protect Against Curveballs</h3>
+<ul class="g-list">
+<li><strong>Upgrade housing to remove the Joy ceiling.</strong> Moving into <strong>Northgate Condo</strong> (+24 Housing Joy) or <strong>Harborline Loft</strong> (+35 Housing Joy) lets you climb cleanly to 100 Joy and shreds clutter every month.</li>
+<li><strong>Carry Standard Insurance once you own lots and good gear.</strong> A single uncovered boiler burst or property repair can knock you off pace for three weeks; <strong>Harborline Shield</strong> pays 75% of repairs with zero denial risk.</li>
+<li><strong>Thin your deck at every Payday Pack.</strong> Always retire your weakest plain shift card when offered so you draw your Tier 4-6 Role cards and Signature cards every single week.</li>
+<li><strong>Build toward On the Brink.</strong> Reaching your target by week 26-27 lets you step into Act 4 (week 28) ready to close.</li>
+</ul>
+<h3>Act 4 (Weeks 28-36): Close Cleanly</h3>
+<ul class="g-list">
+<li><strong>Watch week 32 (Boom week in 36w).</strong> If you hold 4+ tickers and are near $43,000 net worth, week 32 is your clean <strong>Market Singularity</strong> window.</li>
+<li><strong>Cash out your 401k fee-free in Act 4</strong> if you need liquid cash to buy out the <strong>Harborline Loft</strong> ($18,000 in 36w) for <strong>Early Retirement</strong> or clear a final Bankroll threshold.</li>
+<li><strong>Guard your Brink.</strong> Remember the 3-point slack rule, shred any stray Burnout before Sunday, and watch the left roster (<code>R</code>) to see which rival is closest to closing first.</li>
+<li><em>(For <strong>24-week Classic</strong>, compress Acts 1-2: hit Tier 2 by week 4 and pick your win path by week 8; Loft buyout is $8,000. For <strong>48-week Extended</strong> or <strong>Endless</strong>, invest harder in upgraded lots, Solar Roofs, and 401k/XTWN compounding early.)</em></li>
+</ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-best-cards" aria-labelledby="h-sec-best-cards">
+  <h2 id="h-sec-best-cards">8. Best Cards and Why</h2>
+  <h3>Starter Gear (Your Bag)</h3>
+<ul class="g-list">
+<li><strong>Insulated Travel Flask (+1 regular hour every week):</strong> The single most universally strong starter item - stacks with any Transport gear to reach 35 regular hours and pays value in every act.</li>
+<li><strong>Noise-Canceling Earbuds (+1 Joy every Sunday; blocks your first overtime Burnout card):</strong> Quietly saves you a clinic trip and keeps Joy high on tight early schedules.</li>
+<li><strong>Refurbished Study Tablet (-15% tuition; +1 Credential on your first Study each week):</strong> Best-in-slot for <strong>Polymath</strong> or fast Tier 2-4 climbs.</li>
+<li><strong>Pocket Ledger &amp; Pen (1 free Exchange visit per act; +10% dividends):</strong> Strongest pick for <strong>Market Singularity</strong> or non-Finance investors.</li>
+</ul>
+<h3>Shop Items and Big Buys</h3>
+<ul class="g-list">
+<li><strong>Electric SUV ($3,800, retail only):</strong> +6 regular hours, +15 Joy, and full immunity to Transit Strike hour losses. The single strongest late-game engine piece.</li>
+<li><strong>Dual-Monitor Rig ($650 retail / $325 bargain):</strong> 0-hour stock trading, +2 Credentials on every Study card, and +4 Joy. Essential for <strong>Polymath</strong> and active traders.</li>
+<li><strong>Tailored Suit ($500 retail / $250 bargain):</strong> +3 to every Promotion Interview roll, +6 Clout, and +3 Joy. Turns Tier 4-6 interviews from gambles into locks.</li>
+<li><strong>Smart Home Hub ($900 retail / $450 bargain):</strong> Draw <strong>+1 extra card every week</strong> (6-card hand) and +9 Joy. More choices every Monday means fewer dead turns.</li>
+<li><strong>Lucky Interview Socks ($60 retail / $30 bargain, one-shot):</strong> +3 to your next interview for pocket change. Buy these at Pawn &amp; Refurb before any tough promotion roll.</li>
+<li><strong>Spa Day ($220 retail / $110 bargain, 4h, one-shot):</strong> Shreds 2 clutter cards and grants +6 Joy - the cleanest emergency reset in the game.</li>
+</ul>
+<h3>Career Signature &amp; Role Highlights</h3>
+<ul class="g-list">
+<li><strong>Work From Home (Tech Tier 4, 0h):</strong> +4 bonus hours this week and +4 Joy. Pure pace with zero downside.</li>
+<li><strong>Limit Order (Finance Tier 2, 0h) &amp; Equity Vest (Tech Tier 6, 0h):</strong> Free cash with zero hours spent.</li>
+<li><strong>Double Shift (Healthcare Tier 4, 10h):</strong> +$650 with <strong>no overtime Burnout</strong> - huge Bankroll jump without risking the Clinic.</li>
+<li><strong>Clean Handoff Memo (Corporate Role, 4h):</strong> +$90, +4 Clout, and shreds 1 Burnout all in one card.</li>
+<li><strong>Side Hustle / Scale Up (Entrepreneur Tiers 2 &amp; 4):</strong> Builds permanent weekly passive income (up to 3 plays each).</li>
+</ul>
+<h3>Reaction Counters (Keep One in Hand When Leading)</h3>
+<ul class="g-list">
+<li><strong>Not Today</strong> and <strong>Out of Office</strong> shut down rival sabotage before it touches your week; <strong>Reply-All Back</strong> and <strong>HR Was CC'd</strong> turn a rival's attack straight back onto their desk.</li>
+</ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section guide-crib" id="crib-sheet" aria-labelledby="h-crib-sheet">
+  <h2 id="h-crib-sheet">9. One-Page Crib Sheet</h2>
+  <figure class="pic-slot" data-pic="grindline_guide_08_crib_sheet_reference.jpg"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">grindline_guide_08_crib_sheet_reference.jpg</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/grindline_guide_08_crib_sheet_reference.jpg</code></span></div></figure>
+<h3>Week Order &amp; Key Numbers</h3>
+<ol class="g-steps">
+<li><strong>Starting Cash:</strong> <strong>$350</strong> (In the Thick of It) | <strong>$750</strong> (Story-Heavy; <strong>$900</strong> w/ Family Table) | <strong>$250</strong> (Master) + optional +$100 Steady Job Offer and +$500 Week 1 Crossroads cushion.</li>
+<li><strong>Monday:</strong> Weekly Draw ($15 tickets; d6=6 Double Draw) &rarr; <em>The Crosstown Herald</em> &rarr; Commute roll (40 squares; optional 1d6 bump on shared squares except <code>#0</code>) &rarr; Draw 5 cards (6 with Smart Home Hub).</li>
+<li><strong>Monday-Friday:</strong> Spend <strong>28 regular hours</strong> (up to 35h with best ride + Travel Flask) + up to <strong>8 Overtime hours</strong> (+1 Burnout per OT card, max 2/wk; 1/wk Family Table). Unused regular hours pay <strong>$5 each</strong>.</li>
+<li><strong>Sunday:</strong> Payday 401k updates (<strong>3% you + 3% boss</strong>) &rarr; Auto-Invest (<code>XTWN</code>) &rarr; Rent, Food ($60 base; +$10 Master), Insurance, Property upkeep/tax, Loans &rarr; Herald Sunday Edition &rarr; Automatic save.</li>
+<li><strong>Burnout Clinic:</strong> <strong>5+ clutter cards</strong> in Monday hand (all difficulties), OR untreated Burnout/Hangry in whole deck on Sunday at <strong>16</strong> (Story) / <strong>14</strong> (Thick) / <strong>12</strong> (Master). Default: 2 weeks, -15% cash, -5 Clout, clears Burnout/Hangry. Story/Family Table: 1-week free Sabbatical.</li>
+</ol>
+<h3>Promotion Gates (<code>Career Desk [J]</code>, 4h, +2 Clout &amp; +1 Pity on Miss)</h3>
+<div class="tbl-scroll"><table class="crib-table"><thead><tr><th>Tier</th><th>Credentials Floor</th><th>Clout Floor</th><th>Interview DC</th><th>Opens (36w Standard)</th></tr></thead><tbody>
+<tr><td><strong>Tier 2</strong></td><td>15</td><td>20</td><td>12</td><td>Week 1</td></tr>
+<tr><td><strong>Tier 3</strong></td><td>30</td><td>35</td><td>14</td><td>Week 7 (Two Offers)</td></tr>
+<tr><td><strong>Tier 4</strong></td><td>50</td><td>50</td><td>16</td><td>Week 13</td></tr>
+<tr><td><strong>Tier 5</strong></td><td>70</td><td>60</td><td>18</td><td>Week 19 (Two Offers)</td></tr>
+<tr><td><strong>Tier 6</strong></td><td>90</td><td>70</td><td>20</td><td>Week 28</td></tr>
+</tbody></table></div>
+<h3>Win Targets (36-Week Standard Season, Act 4 Opens Week 28)</h3>
+<ul class="g-list">
+<li><strong>Four-Meter Finish:</strong> All 4 meters <strong>97+</strong>, clean record.</li>
+<li><strong>Early Retirement:</strong> Bankroll <strong>93+</strong>, Joy <strong>88+</strong>, $0 debt, <strong>Harborline Loft owned</strong> ($18,000 in 36w; $8,000 in 24w; $24,000 in 48w), $1,000+ cash left.</li>
+<li><strong>Corner Office:</strong> Tier <strong>6</strong>, Clout <strong>100</strong>, Bankroll <strong>90+</strong>, Joy <strong>90+</strong>, Condo+, clean record, before week 35.</li>
+<li><strong>The Polymath:</strong> Credentials <strong>97+</strong>, <strong>3 tracks</strong>, Bankroll <strong>82+</strong>, Joy <strong>80+</strong>, 0 Burnout/Hangry.</li>
+<li><strong>Market Singularity:</strong> <strong>4+ tickers</strong>, <strong>$43,000+</strong> net worth, on a <strong>Boom week</strong> (week 32 in 36w).</li>
+</ul>
+<h3>Key Controls</h3>
+<ul class="g-list">
+<li><strong><code>K</code>:</strong> Market Hub (Shop, Big Buys, Insurance, Stocks/401k, Property, Weekly Draw)</li>
+<li><strong><code>J</code>:</strong> Career Desk (Apply for Promotion, Extra Shift 4h, Night Study 3h/$25, Career Pivot 4h)</li>
+<li><strong><code>P</code>:</strong> Properties (<code>2h</code> Hands-On Maintenance) | <strong><code>U</code>:</strong> Your Skills, Feats &amp; Weekly Ability | <strong><code>L</code>:</strong> Night Market (if enabled)</li>
+<li><strong><code>F1</code> / <code>?</code>:</strong> Searchable In-Game Help | <strong><code>C</code> / <code>F2</code>:</strong> Searchable Card Library</li>
+<li><strong><code>F5</code> / <code>Ctrl+S</code>:</strong> Save | <strong><code>R</code>:</strong> Fold Roster | <strong><code>M</code> / <code>Tab</code>:</strong> Whole Board | <strong><code>Home</code>:</strong> Find Me | <strong><code>Esc</code>:</strong> Menu / Close</li>
+</ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+  </main>
+
+  <footer class="banner-foot">
+    <div class="bf-links"><a href="../index.html">The Dragon Lair</a> &middot; <a href="../index.html#read">Read Shelf</a> &middot; <a href="grindline-teach.html">2-Page Printable Sheet</a> &middot; <a href="../index.html#legal">Legal and privacy</a></div>
+    <div class="bf-copy">&copy; 2026 Michael Knight / Simulacrum Studios &middot; Local preview held for Go</div>
+  </footer>
+</div>
+<script src="../lair-theme.js"></script>
+</body>
+</html>

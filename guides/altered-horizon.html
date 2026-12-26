@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Altered Horizon — The Player&#39;s Guide</title>
+<meta name="description" content="Complete Player&#39;s Guide for Altered Horizon: first-night walkthrough, d20 checks, Heat and Clinic Restores, eight Powers, five Carriers, Lattice Fixer&#39;s Runs, builds, and one-page crib sheet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317181c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23e0b15a'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lair-theme.css">
+<link rel="stylesheet" href="../lair-pages.css">
+<style>
+  :root {
+    --g-paper: #f6eedc;
+    --g-paper2: #ebe0c6;
+    --g-ink: #231a11;
+    --g-muted: #584632;
+    --g-brass: #8a6a2f;
+    --g-gold: #e0b15a;
+    --g-gold2: #f6dc9a;
+    --g-wax: #8f1d1d;
+    --g-ember: #b84a27;
+  }
+  .guide-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 14px 14px 48px;
+  }
+  .guide-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .guide-topbar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--g-gold2);
+    background: #231912;
+    border: 1px solid var(--g-brass);
+  }
+  .guide-topbar a:hover, .guide-topbar a:focus-visible {
+    border-color: var(--g-gold2);
+    color: #fff;
+  }
+  .guide-topbar a.cta-crib {
+    color: #241406;
+    background: linear-gradient(180deg, var(--g-gold2), var(--g-gold) 65%, #b88735);
+    border-color: #6b4c18;
+  }
+  .guide-hero {
+    text-align: center;
+    padding: 20px 16px 18px;
+    margin-bottom: 14px;
+    background: linear-gradient(165deg, #281e16, #17110c);
+    border: 2px solid var(--g-brass);
+    border-radius: 10px;
+    color: #f3ead8;
+  }
+  .guide-hero .g-eyebrow {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 11.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--g-gold);
+    margin-bottom: 6px;
+  }
+  .guide-hero h1 {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(23px, 5.5vw, 38px);
+    line-height: 1.15;
+    margin: 0 0 8px;
+    color: var(--g-gold2);
+  }
+  .guide-hero .g-sub {
+    margin: 0 auto 14px;
+    max-width: 620px;
+    font-style: italic;
+    font-size: 17.5px;
+    color: #e6dac2;
+  }
+  .guide-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .guide-hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .guide-hero-actions a.primary {
+    color: #241406;
+    background: linear-gradient(180deg, var(--g-gold2), var(--g-gold) 65%, #b88735);
+    border: 1px solid #6b4c18;
+  }
+  .guide-hero-actions a.secondary {
+    color: var(--g-gold2);
+    background: #231912;
+    border: 1px solid var(--g-brass);
+  }
+
+  nav.guide-toc {
+    position: sticky;
+    top: 0;
+    z-index: 12;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 9px 8px;
+    margin: 0 0 18px;
+    background: rgba(20, 16, 13, 0.96);
+    border-top: 1px solid rgba(138,106,47,0.4);
+    border-bottom: 2px solid var(--g-brass);
+    border-radius: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--g-brass) transparent;
+  }
+  nav.guide-toc a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--g-gold2);
+    background: #281e15;
+    border: 1px solid var(--g-brass);
+  }
+  nav.guide-toc a:hover, nav.guide-toc a:focus-visible {
+    color: #fff;
+    border-color: var(--g-gold2);
+  }
+  nav.guide-toc a.toc-crib {
+    color: #241406;
+    background: linear-gradient(180deg, var(--g-gold2), var(--g-gold));
+    border-color: #6b4c18;
+  }
+
+  section.guide-section {
+    background: var(--g-paper);
+    color: var(--g-ink);
+    border: 2px solid var(--g-brass);
+    border-radius: 10px;
+    padding: clamp(18px, 4vw, 30px);
+    margin-bottom: 18px;
+    box-shadow: 0 10px 24px -12px rgba(0,0,0,0.75);
+    scroll-margin-top: 72px;
+  }
+  section.guide-section.guide-crib {
+    border-width: 3px;
+    border-color: var(--g-ember);
+    background: #fbf4e3;
+  }
+  section.guide-section h2 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--g-wax);
+    font-size: clamp(20px, 4.5vw, 25px);
+    margin: 0 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid rgba(138,106,47,0.55);
+  }
+  section.guide-section h3 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--g-ink);
+    font-size: 18px;
+    margin: 22px 0 8px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(138,106,47,0.35);
+  }
+  section.guide-section p,
+  section.guide-section li {
+    color: var(--g-ink);
+    font-size: 17.5px;
+    line-height: 1.56;
+    margin: 0 0 10px;
+  }
+  section.guide-section strong { color: #160e07; }
+  section.guide-section code {
+    background: var(--g-paper2);
+    color: #160e07;
+    border: 1px solid rgba(138,106,47,0.4);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  blockquote.g-quote {
+    margin: 10px 0 14px;
+    padding: 10px 14px;
+    background: var(--g-paper2);
+    border-left: 4px solid var(--g-wax);
+    border-radius: 6px;
+    color: var(--g-ink);
+    font-size: 16.5px;
+  }
+  .g-steps, .g-list { padding-left: 22px; margin: 0 0 14px; }
+  .g-sublist { padding-left: 20px; margin: 6px 0 6px; }
+
+  figure.pic-slot {
+    margin: 14px 0 16px;
+  }
+  .pic-box {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 360px;
+    border: 2px dashed var(--g-brass);
+    border-radius: 8px;
+    background: repeating-linear-gradient(-45deg, #efe5ce, #efe5ce 10px, #e7d9bc 10px, #e7d9bc 20px);
+    color: var(--g-ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    gap: 6px;
+  }
+  .pic-badge {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--g-wax);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .pic-name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--g-ink);
+    word-break: break-all;
+  }
+  .pic-hint {
+    font-size: 13.5px;
+    color: var(--g-muted);
+  }
+
+  .tbl-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 10px 0 14px;
+  }
+  table.crib-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffdf7;
+    color: var(--g-ink);
+    border: 1px solid var(--g-brass);
+    font-size: 15px;
+  }
+  table.crib-table th {
+    background: #2b2016;
+    color: var(--g-gold2);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 2px solid var(--g-brass);
+  }
+  table.crib-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #d9cbb0;
+    color: var(--g-ink);
+    vertical-align: top;
+  }
+  table.crib-table tr:nth-child(even) td {
+    background: #f5ecda;
+  }
+
+  .back-top {
+    margin: 16px 0 0 !important;
+    padding-top: 8px;
+    border-top: 1px solid rgba(138,106,47,0.3);
+    font-size: 14px !important;
+  }
+  .back-top a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 6px;
+    color: var(--g-wax);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  @media (max-width: 560px) {
+    .guide-wrap { padding: 10px 10px 36px; }
+    section.guide-section p, section.guide-section li { font-size: 16.5px; }
+  }
+</style>
+</head>
+<body id="top">
+<div class="guide-wrap">
+  <div class="guide-topbar">
+    <a href="../index.html#read">&larr; Back to The Dragon Lair</a>
+    <a class="cta-crib" href="#crib-sheet">One-Page Crib Sheet &darr;</a>
+  </div>
+
+  <header class="guide-hero">
+    <div class="g-eyebrow">Simulacrum Studios &middot; Player&#39;s Guide</div>
+    <h1>Altered Horizon</h1>
+    <p class="g-sub">A runner&#39;s manual for Port Halloran and the cities along the Line.</p>
+    <div class="guide-hero-actions">
+      <a class="primary" href="#sec-first-night">First-Night Walkthrough</a>
+      <a class="secondary" href="#crib-sheet">One-Page Crib Sheet</a>
+      <a class="secondary" href="radfall-cards.html">RADFALL Cards Guide</a>
+    </div>
+  </header>
+
+  <nav class="guide-toc" aria-label="Guide contents">
+    <a href="#sec-welcome">1. Welcome</a>
+    <a href="#sec-first-night">2. First Night</a>
+    <a href="#sec-rules">3. The Rules</a>
+    <a href="#sec-heat-hurts">4. Heat &amp; Hurts</a>
+    <a href="#sec-city-gate">5. City &amp; Gate</a>
+    <a href="#sec-lattice">6. Fixer&#x27;s Runs</a>
+    <a href="#sec-strategy">7. Strategy</a>
+    <a href="#sec-builds">8. Builds &amp; Gear</a>
+    <a href="#crib-sheet" class="toc-crib">9. Crib Sheet</a>
+  </nav>
+
+  <main>
+<section class="guide-section" id="sec-welcome" aria-labelledby="h-sec-welcome">
+  <h2 id="h-sec-welcome">1. Welcome and the Ways to Play</h2>
+  <p>It is raining, and the rain is warm, and every sign on the street is trying to sell you to yourself. Nobody here knows your name yet. That is the last free thing you will get.</p>
+<p>In <strong>Altered Horizon</strong>, you play a street runner working nights across a network of Gate-linked cities. Every choice on screen tells you what it costs, how many watches it takes, and your exact odds on a twenty-sided die (<code>d20</code>) before you commit. The city hides plenty. The screen never will.</p>
+<figure class="pic-slot" data-pic="welcome-and-character-creation"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">welcome-and-character-creation</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/welcome-and-character-creation.jpg</code></span></div></figure>
+<h3>Three Ways the City Treats You</h3>
+<p>You begin with <strong>100 creds</strong> on every difficulty. Before making your runner, choose how hard the city pushes back:</p>
+<div class="tbl-scroll"><table class="crib-table"><thead><tr><th>Setting</th><th>Modifier &amp; Rules</th></tr></thead><tbody>
+<tr><td><strong>Story</strong></td><td>For the tale. Your checks get <code>+2</code>, and when you miss, the city looks the other way once per night. The city does not push back after the sixth bill.</td></tr>
+<tr><td><strong>In the thick of it</strong></td><td>The city as it is. Fair odds, real costs, every roll shown. After the sixth bill is paid, every check becomes <code>+1</code> harder.</td></tr>
+<tr><td><strong>Master</strong></td><td>The city as it thinks it is. Harder foes (<code>+1</code> DC on jobs, fights, and runs), no second chances, one save. After the sixth bill is paid, every check becomes <code>+1</code> harder.</td></tr>
+</tbody></table></div>
+<h3>Who Rolls the Dice</h3>
+<ul class="g-list">
+<li><strong>The game rolls:</strong> Every <code>d20</code> roll is shown transparently with its modifiers and target (<code>DC</code>).</li>
+<li><strong>My dice, my hand:</strong> Roll real physical dice at your table and type the result. This covers your six starting ability numbers (<code>4d6</code>, drop the lowest, six times in order) as well as every <code>d20</code> check. Before you roll a check, the screen tells you the exact face you need (for example, <em>"7 or more does it"</em>). Press <strong>Enter</strong> with nothing typed to let the game roll that one for you.</li>
+</ul>
+<h3>Making Your Runner</h3>
+<p>Character creation walks through six clear choices (press <strong>Esc</strong> or click <strong>Back</strong> at any step without re-rolling your six numbers):</p>
+<ol class="g-steps">
+<li><strong>Handle:</strong> What people call you down here.</li>
+<li><strong>Where You Were Raised (Root):</strong> Shapes your starting abilities (see Section 8).</li>
+<li><strong>Six Abilities:</strong> <code>Grit</code>, <code>Reflex</code>, <code>Wits</code>, <code>Nerve</code>, <code>Charm</code>, and <code>Tech</code> (<code>4d6</code>, drop lowest). Modifier is <code>(score - 10) // 2</code>.</li>
+<li><strong>Line of Work (Edge):</strong> Gives <code>+2</code> to one kind of job take (plus half-price self-mending for a Street medic).</li>
+<li><strong>Two Starting Skills:</strong> Pick two of the game's 18 skills to start at Rank 1 (<code>+1</code>).</li>
+<li><strong>Token &amp; Portrait:</strong> Customize your standee's build, skin, hair, coat, and gear, or load your own portrait image from the game's custom portrait folder.</li>
+</ol>
+<h3>Keyboard Play and Saving</h3>
+<ul class="g-list">
+<li><strong>Keyboard-only play:</strong> Every screen from the opening welcome through jobs, fights, Lattice runs, and city travel can be played with number keys, arrow keys, <strong>Enter</strong>, and <strong>Esc</strong> alone. Press <strong>L</strong> to read your life so far (including skill progress), and <strong>H</strong> to read everything the last move said.</li>
+<li><strong>Automatic saves:</strong> The game saves itself after every move. <strong>Go on</strong> from the title screen brings you right back where you stood. Each new runner gets their own save slot; nothing is ever written over by mistake.</li>
+</ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-first-night" aria-labelledby="h-sec-first-night">
+  <h2 id="h-sec-first-night">2. A First Night, Watch by Watch</h2>
+  <p>You step off the night train into your starting district with <strong>100 creds</strong> and somebody else's deck. Your first job is simple: learn the rhythm of a night before the seventh-night bill comes due.</p>
+<figure class="pic-slot" data-pic="port-halloran-city-map-and-district"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">port-halloran-city-map-and-district</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/port-halloran-city-map-and-district.jpg</code></span></div></figure>
+<h3>Three Watches a Night</h3>
+<p>Every night is divided into three watches: <strong>Dusk</strong>, <strong>Deep</strong>, and <strong>Grey</strong>. Every button on screen tells you how many watches it takes:</p>
+<ul class="g-list">
+<li><strong>A standard job</strong> takes <strong>2 watches</strong> (start at Dusk and you still have Grey watch left; start at Deep and it ends your night).</li>
+<li><strong>A Fixer's Run</strong> (available from Danger 2 districts, once per week) takes <strong>the whole night</strong> and must be started at Dusk.</li>
+<li><strong>Working the Street</strong> for a rumour takes <strong>1 watch</strong>.</li>
+<li><strong>Moving to a linked district</strong> takes <strong>1 watch</strong> (<code>2</code> watches into or out of a <strong>flooded</strong> district).</li>
+<li><strong>Buying programs or changing your deck loadout</strong> at the back of the board takes <strong>no time</strong>.</li>
+</ul>
+<h3>Four Doors in Every District</h3>
+<p>Wherever you stand on the city map, four doors are open:</p>
+<ol class="g-steps">
+<li><strong>THE BOARD:</strong> Browse local jobs (and, in Danger 2+ districts, the weekly Fixer's Run and the back-of-the-board program seller).</li>
+<li><strong>THE STREET:</strong> Spend 1 watch listening to bar talk and street tellers to pick up a rumour for your Echo Cache.</li>
+<li><strong>A ROOM:</strong> Lie low (<code>-2</code> Heat), mend hurts, take a clinic reading, or sleep through the night.</li>
+<li><strong>MOVE ON:</strong> Travel along the transit lines to a linked district (or cross the Gate if you are standing in the Transit Authority's district).</li>
+</ol>
+<h3>Walking Through Your First Job</h3>
+<p>Pick a Danger 1 job from <strong>THE BOARD</strong> at Dusk. Every standard job plays out in <strong>three beats</strong>:</p>
+<ol class="g-steps">
+<li><strong>Beat 1 - The Way In:</strong> Pick how you get inside: <code>slip</code> (<code>Reflex</code>), <code>talk</code> (<code>Charm</code>), <code>break</code> (<code>Tech</code>), or <code>force</code> (<code>Grit</code>).</li>
+<li><strong>Beat 2 - The Take:</strong> Do the actual work the job asked for (<code>get away</code>, <code>deal</code>, <code>break in</code>, <code>mend</code>, or <code>hold</code>).</li>
+<li><strong>Beat 3 - The Way Out:</strong> Pick how you clear the scene: <code>run</code> (<code>Reflex</code>), <code>bluff</code> (<code>Charm</code>), <code>hold</code> (<code>Grit</code>), or <code>vanish</code> (<code>Wits</code>).</li>
+</ol>
+<p>Every beat button shows your exact pass percentage and the exact price of a miss (<code>LOUD</code>, <code>HURT</code>, or <code>SHORT</code>). Finish with zero misses and you earn full pay, cool 1 point of Heat with that Power, and have a 1-in-3 chance to pick up a Witness echo. Finish with one miss and you still complete the job, paying only that beat's price. Miss two beats and the job is <strong>blown</strong> (zero pay).</p>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-rules" aria-labelledby="h-sec-rules">
+  <h2 id="h-sec-rules">3. The Rules, Each Said Once</h2>
+  <h3>Transparent <code>d20</code> Checks</h3>
+<p>Every check rolls <code>1d20</code> plus your ability modifier, skill rank (<code>+1</code> or <code>+2</code>), Edge bonus (<code>+2</code> when it matches the take), Story bonus (<code>+2</code> on Story), and minus <code>1</code> for each Hurt you carry (unless you hold the <strong>Thick Skin</strong> feat). Meet or beat the <code>DC</code> to succeed. A <strong>natural 20</strong> always succeeds; a <strong>natural 1</strong> always fails. Displayed odds always stay between <code>5%</code> and <code>95%</code>.</p>
+<h3>Miss Prices on Jobs</h3>
+<ul class="g-list">
+<li><strong>LOUD:</strong> Raises your Heat with the district's Power (<code>+1</code> extra Heat in a <strong>watched</strong> district).</li>
+<li><strong>HURT:</strong> Gives you 1 Hurt (<code>-1</code> on all checks per Hurt; 3 Hurts sends you to the clinic).</li>
+<li><strong>SHORT:</strong> Cuts the job's pay in half (appears on Beat 2, the Take).</li>
+<li><strong>Two misses</strong> on the same job blows the job. A <strong>clean job</strong> (zero misses) cools your Heat with that Power by 1.</li>
+</ul>
+<h3>What Jobs Pay</h3>
+<p>Base pay scales sharply with district Danger:</p>
+<div class="tbl-scroll"><table class="crib-table"><thead><tr><th>District Danger</th><th>Standard Job Base Pay</th><th>Weekly Fixer's Run Pay (<code>3x</code>)</th></tr></thead><tbody>
+<tr><td><strong>Danger 1</strong></td><td><code>100 creds</code></td><td><em>(Runs begin at Danger 2)</em></td></tr>
+<tr><td><strong>Danger 2</strong></td><td><code>150 creds</code></td><td><code>450 creds</code></td></tr>
+<tr><td><strong>Danger 3</strong></td><td><code>250 creds</code></td><td><code>750 creds</code></td></tr>
+<tr><td><strong>Danger 4</strong></td><td><code>380 creds</code></td><td><code>1,140 creds</code></td></tr>
+<tr><td><strong>Danger 5</strong></td><td><code>540 creds</code></td><td><code>1,620 creds</code></td></tr>
+</tbody></table></div>
+<p>District moods multiply pay up or down (<code>1.25x</code> in <strong>booming</strong>, <code>0.75x</code> in <strong>starving</strong>, and <code>2x</code> at <code>+1</code> tier in <strong>quiet - too quiet</strong>; see Section 5).</p>
+<h3>The Weekly Bill and Your Capsule</h3>
+<p>Every <strong>seventh night</strong>, your bill falls due: <strong>250 creds</strong> (<code>150</code> on the deck's loan plus <code>100</code> for your capsule).</p>
+<ul class="g-list">
+<li><strong>Extra Gate Copies:</strong> Your first <strong>2</strong> Gate copies are free. Each copy held past 2 adds <strong>+10 creds</strong> to every weekly bill.</li>
+<li><strong>Missing a Bill:</strong> If you cannot pay, the unpaid balance rolls over with <strong>+50 creds</strong> added on top. If you miss <strong>3 bills running</strong>, your home capsule is let to someone else until you clear the arrears, forcing you to pay away-room rates everywhere.</li>
+<li><strong>The City Pushes Back:</strong> Once you pay your <strong>sixth bill</strong>, every check in the city becomes <strong>+1 DC harder</strong> on <strong>In the thick of it</strong> and <strong>Master</strong> (Story has no pushback).</li>
+</ul>
+<h3>Eighteen Skills Learned by Doing</h3>
+<p>Every time you pass a check using a specific approach, that approach's skill gains 1 pass:</p>
+<ul class="g-list">
+<li><strong>Rank 1 (<code>+1</code>):</strong> Earned at <strong>6 passes</strong> (your 2 chosen starting skills begin here).</li>
+<li><strong>Rank 2 (<code>+2</code>):</strong> Earned at <strong>16 passes</strong>.</li>
+<li>With the <strong>A Fast Learner</strong> feat, every rank arrives <strong>2 passes sooner</strong> (<code>4</code> and <code>14</code>).</li>
+<li>Open <strong>L</strong> (<em>your life so far</em>) anytime to see exact progress (for example, <em>"Running 1 (15 of 16)"</em>).</li>
+</ul>
+<h3>Twelve Feats</h3>
+<p>When you pay your <strong>1st</strong>, <strong>3rd</strong>, and <strong>6th</strong> weekly bills, the game offers <strong>3 feats</strong> drawn from a pool of 12. You pick <strong>1</strong> each time (3 feats total in a run). See Section 8 for the full list of all 12 feats.</p>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-heat-hurts" aria-labelledby="h-sec-heat-hurts">
+  <h2 id="h-sec-heat-hurts">4. Heat, Hurts, Restores, and How a Life Ends</h2>
+  <figure class="pic-slot" data-pic="street-trouble-and-fight-mat"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">street-trouble-and-fight-mat</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/street-trouble-and-fight-mat.jpg</code></span></div></figure>
+<h3>Heat Is Per Power (<code>0</code> to <code>10</code>)</h3>
+<p>Heat is tracked separately for each local Power in your current city:</p>
+<div class="tbl-scroll"><table class="crib-table"><thead><tr><th>Heat</th><th>Status</th><th>What Changes</th></tr></thead><tbody>
+<tr><td><strong>0-2</strong></td><td><strong>Nobody</strong></td><td>Normal board (<code>3</code> jobs), normal away-room rate (<code>20 creds</code>).</td></tr>
+<tr><td><strong>3-4</strong></td><td><strong>NOTICED</strong></td><td>They have your description on file. Job DCs rise by <code>+1</code> for every <code>3</code> Heat with that Power.</td></tr>
+<tr><td><strong>5-7</strong></td><td><strong>WATCHED</strong></td><td>Their job board shrinks from <code>3</code> jobs to <strong>2 jobs</strong>, and rooms away from home cost <strong>double (<code>40 creds</code>)</strong>.</td></tr>
+<tr><td><strong>8-10</strong></td><td><strong>HUNTED</strong></td><td>They run a <strong>sweep every watch</strong> you spend in their districts (<code>Nerve</code> or <code>Reflex</code> vs. <code>DC 12 + tier</code>). Failing a sweep forces a Fight.</td></tr>
+</tbody></table></div>
+<ul class="g-list">
+<li><strong>Cooling Heat:</strong> Heat drops by <code>-1</code> each night you spend <strong>outside</strong> that Power's districts (or every even night inside them if you hold <strong>A Cold Trail</strong>). Choosing <strong>Lie low</strong> in a room cools <code>-2</code> Heat.</li>
+</ul>
+<h3>Rooms, Mending, and Clinic Readings</h3>
+<ul class="g-list">
+<li><strong>Your home capsule:</strong> <strong>0 creds</strong> (free) for sleeping or lying low, unless you have missed 3 bills running.</li>
+<li><strong>A room away from home (or while your capsule is let):</strong> <strong>20 creds</strong> normally, or <strong>40 creds</strong> in a district where you are <strong>WATCHED</strong> or <strong>HUNTED</strong> (<code>Heat 5+</code>). Applies to both <strong>Lie low</strong> (<code>-2</code> Heat) and <strong>Sleep</strong>.</li>
+<li><strong>Street medic (mend):</strong> <strong>40 creds</strong> (<code>20 creds</code> for a <strong>Street medic</strong> Edge, and halved again with <strong>Your Own Stitches</strong>), <code>1</code> watch, clears all Hurts.</li>
+<li><strong>Clinic reading:</strong> <strong>100 creds</strong>, <code>1</code> watch; checks your continuity file and tells you how many restores remain before your personal horizon.</li>
+</ul>
+<h3>Hurts, Fights, and Street Trouble</h3>
+<ul class="g-list">
+<li><strong>Hurts:</strong> Each Hurt imposes <code>-1</code> on every check (including Lattice runs and fights).</li>
+<li><strong>Street Trouble:</strong> Every watch you spend out in a district (not sleeping the whole night) has a <code>4% x District Danger</code> chance to trigger Street Trouble:<ul class="g-sublist"><li><strong>Danger 1+:</strong> <em>A mugger crew</em> (winning pays <code>20 x Danger</code> creds; no Power Heat).</li><li><strong>Danger 2+:</strong> <em>A corp sweep that is not about you</em> (winning pays no cash, but cools <code>-1</code> Heat with that Power).</li><li><strong>Danger 3+:</strong> <em>A rival runner</em> (winning pays <code>20 x Danger</code> creds; no Power Heat).</li></ul></li>
+<li><strong>How a Fight Works:</strong> A fight has a <strong>Threat</strong> rating (<code>2 + tier // 2</code>, or <code>-1</code> with <strong>Back to the Wall</strong>). Each round, the game deals <strong>3 ways</strong> from 6 (<code>force</code>, <code>shoot or dodge</code>, <code>jam</code>, <code>stare down</code>, <code>out-think</code>, <code>talk down</code>) against <code>DC 10 + tier</code> (<code>+1</code> on Master, <code>+1</code> after Bill 6). A pass reduces Threat by 1; a miss gives you 1 Hurt. At <code>0</code> Threat you win (Power fights add <code>+1</code> Heat). You can <strong>Break off</strong> on any round (<code>run</code> or <code>vanish</code>; escaping a Power fight adds <code>+2</code> Heat).</li>
+</ul>
+<h3>Nobody Dies: Clinic Restores</h3>
+<p>Taking <strong>3 Hurts</strong>, losing a fight, or flatlining to Black ICE in a Lattice run does not end the game. You wake up in a clinic:</p>
+<ul class="g-list">
+<li><strong>Cost:</strong> Loses the rest of the night, <strong>40 creds</strong> plus <strong>a tenth (<code>10%</code>)</strong> of what creds remain (your first restore bed is free with <strong>A Friend at the Clinic</strong>).</li>
+<li><strong>Effect:</strong> Your Hurts are cleared, and your <strong>Restores</strong> count increases by <code>1</code>.</li>
+<li><strong>Long-term price:</strong> Restoring is never free in the long run. Every restore leaves a mark on your record and brings you closer to your personal horizon.</li>
+</ul>
+<h3>How a Life Ends</h3>
+<p>When you reach <strong>5,000 creds</strong> in hand, <strong>THE CITY NOTICED</strong>: your run closes with a bespoke ending page assembled from your nights, jobs kept and blown, echoes held or broadcast, street tellers trusted or burned, and how many times the clinic brought you back.</p>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-city-gate" aria-labelledby="h-sec-city-gate">
+  <h2 id="h-sec-city-gate">5. The City, the Eight Powers, the Five Carriers, and the Gate</h2>
+  <h3>Eight Districts and Seven Shifting Moods</h3>
+<p>Every generated city has <strong>8 linked districts</strong> (such as <em>Neon Harbor</em>, <em>Copper Spire</em>, or <em>Lantern Yards</em>), each held by one of <strong>8 local Powers</strong> with a <strong>Danger rating (<code>1</code> to <code>5</code>)</strong> and a <strong>Mood</strong>.</p>
+<p>On the <strong>morning of every weekly bill</strong>, <strong>3 districts change mood</strong> (every <code>booming</code> and <code>quiet - too quiet</code> district always rotates, plus enough others to reach 3). Check the morning talk on the stairs before picking where to work:</p>
+<div class="tbl-scroll"><table class="crib-table"><thead><tr><th>District Mood</th><th>Exact Effect</th></tr></thead><tbody>
+<tr><td><strong>booming</strong></td><td>Jobs pay <strong>1.25x</strong> (<code>+25%</code>).</td></tr>
+<tr><td><strong>starving</strong></td><td>Jobs pay <strong>0.75x</strong> (<code>-25%</code>).</td></tr>
+<tr><td><strong>quiet - too quiet</strong></td><td>Board drops to <strong>1 hard job</strong> at <strong>+1 tier</strong> (max 5) for <strong>2x pay</strong>.</td></tr>
+<tr><td><strong>festive</strong></td><td>Grants <strong>+2</strong> to <code>talk</code> and <code>bluff</code> checks.</td></tr>
+<tr><td><strong>curfewed</strong></td><td>Adds <strong>+1 DC</strong> to Beat 1 (<code>the way in</code>) after Dusk (<code>Deep</code> or <code>Grey</code> watch).</td></tr>
+<tr><td><strong>watched</strong></td><td>Adds <strong>+1 extra Heat</strong> on every <code>LOUD</code> miss.</td></tr>
+<tr><td><strong>flooded</strong></td><td>Moving into or out of the district costs <strong>2 watches</strong> instead of <code>1</code>.</td></tr>
+</tbody></table></div>
+<h3>The Eight Local Powers &amp; The Five Carriers</h3>
+<p>Every city is divided among eight local Powers: <strong>the Arcology Board</strong>, <strong>the Dock Unions</strong>, <strong>the Lantern Syndicate</strong>, <strong>the Free Clinics</strong>, <strong>the Transit Authority</strong>, <strong>the Night Markets</strong>, <strong>the Old Families</strong>, and <strong>the Open Channel</strong>.</p>
+<p>Behind those local faces sit <strong>The Five Carriers</strong>: <strong>Aurelian</strong>, <strong>Brightwater</strong>, <strong>Halvorsen-Kato</strong>, <strong>Corvid</strong>, and <strong>Tessellate</strong>. Every Carrier backs one or two local Powers in each city (at least one Power has nobody behind it). No screen prints the ownership chart outright; you piece it together through your <strong>Echo Cache</strong>.</p>
+<ul class="g-list">
+<li><strong>Local Heat</strong> stays behind in the city where you earned it.</li>
+<li><strong>Carrier Standing (<code>-5</code> to <code>+5</code>)</strong> follows your file across the Gate from city to city.</li>
+</ul>
+<h3>The Gate and Crossing the Line</h3>
+<p>Every city's <strong>Gate</strong> sits in the <strong>Transit Authority's</strong> district (marked <strong>THE GATE</strong> on the map).</p>
+<ul class="g-list">
+<li><strong>Crossing the Line:</strong> Costs <strong>150 creds</strong> and <strong>1 night</strong>. You step off in a brand-new seeded city where local Heat is zero, districts have fresh names, and a Gate copy is logged on the rail.</li>
+<li><strong>Scrubbing a Copy:</strong> At the Transit district, you can pay a splice clerk <strong>120 creds</strong> (<code>0</code> Heat) to scrub an extra Gate copy off the archive rail, keeping your weekly bill from climbing.</li>
+</ul>
+<h3>The Echo Cache and Street Tellers</h3>
+<figure class="pic-slot" data-pic="echo-cache-and-tellers"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">echo-cache-and-tellers</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/echo-cache-and-tellers.jpg</code></span></div></figure>
+<p>Every secret you hear goes into your <strong>Echo Cache</strong> in one of three grades:</p>
+<ul class="g-list">
+<li><strong>Rumour (<code>RU</code>, grey):</strong> Picked up on <strong>THE STREET</strong> from one of <strong>8 street tellers</strong> (<em>the noodle seller</em>, <em>the delivery kid</em>, <em>the old men at the game board</em>, <em>the clinic orderly</em>, <em>the street preacher</em>, <em>the doorway courier</em>, <em>the busker</em>, <em>the off-duty cop</em>). Roughly 1 in 3 rumours is false.</li>
+<li><strong>Witness (<code>WI</code>):</strong> Earned 1 in 3 times on a clean job (zero misses).</li>
+<li><strong>Record (<code>RE</code>):</strong> Pulled directly from a successful Fixer's Run. Pulling a Record <strong>confirms or breaks</strong> every grey Rumour you hold about that Power (or about the world).</li>
+</ul>
+<p>When a Rumour breaks as false, you lose trust with the street teller who sold it; a burned teller holds back leads on the street. Confirmed echoes can be <strong>kept</strong>, <strong>sold</strong>, <strong>leveraged</strong>, or <strong>aired</strong> on the Open Channel. Stepping off the Gate into a new city also brings a deck ping from <strong>sYn3rgy</strong>.</p>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-lattice" aria-labelledby="h-sec-lattice">
+  <h2 id="h-sec-lattice">6. Fixer's Runs, Programs, and Your Deck</h2>
+  <figure class="pic-slot" data-pic="lattice-fixer-run-and-program-shop"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">lattice-fixer-run-and-program-shop</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/lattice-fixer-run-and-program-shop.jpg</code></span></div></figure>
+<p>Once per week, any district of <strong>Danger 2 or higher</strong> posts a <strong>Fixer's Run</strong> at the bottom of <strong>THE BOARD</strong>. It must be taken at <strong>Dusk</strong>, consumes the whole night, and pays <strong>3x</strong> the tier's base job pay (<code>450</code> to <code>1,620 creds</code>), plus any side data you copy inside.</p>
+<h3>How a Run Plays Out</h3>
+<ul class="g-list">
+<li><strong>Beat 1 (Way In) and Beat 3 (Way Out)</strong> are standard street beats. Warning: a <strong>LOUD</strong> Way In wakes the host before you jack in (<strong>Alarm starts at 3</strong>).</li>
+<li><strong>Beat 2 (The Take)</strong> is a live Lattice dive drawn as you move node to node (<code>Gateway</code>, <code>Junction</code>, <code>DataStore</code>, <code>Security</code>).</li>
+<li><strong>Your Deck:</strong> Starts with <strong>4 Memory</strong>, <strong>5 Integrity</strong>, <strong>3 Body</strong>, and a <strong>40-tick Trace clock</strong>, loaded with <strong>RustKey</strong> (Breaker, <code>2</code> mem) and <strong>TideGauge</strong> (Scanner, <code>1</code> mem).</li>
+<li><strong>Read Before You Break:</strong> You must scan ICE before breaking it (with a Scanner, or by hand at <code>4</code> ticks if you left your Scanner on the shelf).</li>
+<li><strong>Outcomes:</strong> Jack out with the Objective for full pay (<code>PASSED</code>); jack out without the Objective but with copied side data for half pay (<code>SHORT</code>); running out of ticks (<code>TRACED</code>) adds LOUD Heat; losing Deck Integrity (<code>0</code>) gives you 1 Hurt; losing Body to Black ICE (<code>FLATLINE</code>) sends you to the clinic for a Restore.</li>
+</ul>
+<h3>The Five ICE Types &amp; Protocol Triangle</h3>
+<ul class="g-list">
+<li><strong>Barrier</strong> (<em>Clay Tile, Granite Slab, Obsidian Face, Bedrock</em>): Blocks movement until broken. Only Barriers stop you from walking past.</li>
+<li><strong>Sentry</strong> (<em>Oil Lamp, Arc Light, Search Beam, Floodlight</em>): Raises Alarm.</li>
+<li><strong>Attack</strong> (<em>Chisel, Hammer, Sledge, Pile Driver</em>): Hits your Deck Integrity.</li>
+<li><strong>Tracer</strong> (<em>Stopwatch, Metronome, Chronograph, Atomic Clock</em>): Speeds up the Trace clock.</li>
+<li><strong>Black ICE</strong> (<em>Undertow, Riptide, Maelstrom</em>): Hits <strong>you</strong>, not the deck. Can flatline you into a clinic restore.</li>
+</ul>
+<p><strong>Protocol Triangle (<code>+/-20%</code> edge):</strong></p>
+<blockquote class="g-quote"><strong>Brute</strong> beats <strong>Logic</strong> &rarr; <strong>Logic</strong> beats <strong>Phantom</strong> &rarr; <strong>Phantom</strong> beats <strong>Brute</strong></blockquote>
+<h3>The Back of the Board (Program Shop)</h3>
+<p>In any district of <strong>Danger 2+</strong>, ask at <strong>THE BACK OF THE BOARD</strong> to buy programs (takes <strong>no watch</strong>; nothing is sold back). Higher Danger unlocks higher tiers (<strong>Danger 2+:</strong> Tier 1; <strong>Danger 3+:</strong> Tier 2; <strong>Danger 4+:</strong> Tier 3 illegal). Before jacking in, choose which owned programs fit into your deck's <strong>4 Memory</strong>:</p>
+<div class="tbl-scroll"><table class="crib-table"><thead><tr><th>Program</th><th>Category</th><th>Tier</th><th>Strength</th><th>Memory</th><th>Protocol</th><th>Shop Price (<code>creds</code>)</th><th>What It Does</th></tr></thead><tbody>
+<tr><td><strong>RustKey</strong></td><td>Breaker</td><td>1</td><td>3</td><td>2</td><td>brute</td><td>Starter</td><td>Loud, crude starter breaker.</td></tr>
+<tr><td><strong>ChainSnapper</strong></td><td>Breaker</td><td>1</td><td>5</td><td>3</td><td>logic</td><td><code>200</code></td><td>Fast, hard breaker; loud.</td></tr>
+<tr><td><strong>Bollard</strong></td><td>Breaker</td><td>2</td><td>7</td><td>4</td><td>brute</td><td><code>600</code></td><td>Military-grade; fills all 4 memory alone.</td></tr>
+<tr><td><strong>QuietCrowbar</strong></td><td>Breaker</td><td>3</td><td>6</td><td>4</td><td>phantom</td><td><code>600</code></td><td>Illegal whisper-quiet breaker (<code>Noise 1</code>).</td></tr>
+<tr><td><strong>Stormwall</strong></td><td>Breaker</td><td>3</td><td>9</td><td>4</td><td>brute</td><td><code>1,600</code></td><td>Illegal Aurelian surplus; removes walls.</td></tr>
+<tr><td><strong>SiltSlide</strong></td><td>Stealth</td><td>1</td><td>3</td><td>2</td><td>phantom</td><td><code>50</code></td><td>Slips past low Sentries quietly.</td></tr>
+<tr><td><strong>NightRow</strong></td><td>Stealth</td><td>1</td><td>5</td><td>3</td><td>logic</td><td><code>250</code></td><td>Reliable mid-tier Sentry bypass.</td></tr>
+<tr><td><strong>FogBank</strong></td><td>Stealth</td><td>2</td><td>7</td><td>4</td><td>phantom</td><td><code>700</code></td><td>Heavy stealth; zero noise.</td></tr>
+<tr><td><strong>TideGauge</strong></td><td>Scanner</td><td>1</td><td>2</td><td>1</td><td>-</td><td>Starter</td><td>Reads adjacent nodes in 2 ticks.</td></tr>
+<tr><td><strong>LighthouseBeam</strong></td><td>Scanner</td><td>1</td><td>4</td><td>2</td><td>-</td><td><code>150</code></td><td>Reads two links out in 2 ticks.</td></tr>
+<tr><td><strong>Theodolite</strong></td><td>Scanner</td><td>2</td><td>6</td><td>2</td><td>-</td><td><code>450</code></td><td>Reads two links out in 1 tick.</td></tr>
+<tr><td><strong>DummyCrew</strong></td><td>Decoy</td><td>1</td><td>3</td><td>2</td><td>-</td><td><code>150</code></td><td>Redirects next non-Barrier ICE.</td></tr>
+<tr><td><strong>GhostShift</strong></td><td>Decoy</td><td>2</td><td>5</td><td>3</td><td>-</td><td><code>500</code></td><td>Two silent decoys.</td></tr>
+<tr><td><strong>MudDrag</strong></td><td>Masking</td><td>1</td><td>3</td><td>2</td><td>-</td><td><code>150</code></td><td>Pulls the Trace clock back.</td></tr>
+<tr><td><strong>Backwash</strong></td><td>Masking</td><td>2</td><td>5</td><td>3</td><td>-</td><td><code>400</code></td><td>Stronger trace rollback.</td></tr>
+<tr><td><strong>TarWrap</strong></td><td>Shield</td><td>1</td><td>3</td><td>2</td><td>-</td><td><code>150</code></td><td>Soaks deck damage.</td></tr>
+<tr><td><strong>HullPlate</strong></td><td>Shield</td><td>2</td><td>5</td><td>3</td><td>-</td><td><code>400</code></td><td>Heavy deck damage soak.</td></tr>
+<tr><td><strong>DockMule</strong></td><td>Utility</td><td>1</td><td>3</td><td>1</td><td>-</td><td><code>100</code></td><td>Halves copy time while loaded.</td></tr>
+</tbody></table></div>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-strategy" aria-labelledby="h-sec-strategy">
+  <h2 id="h-sec-strategy">7. Strategy by the Week</h2>
+  <figure class="pic-slot" data-pic="skills-feats-and-weekly-bill"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">skills-feats-and-weekly-bill</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/skills-feats-and-weekly-bill.jpg</code></span></div></figure>
+<h3>Weeks 1 to 2: Pay the Bill and Buy Your First Upgrade</h3>
+<ul class="g-list">
+<li><strong>Work your Edge:</strong> Stick to jobs whose Beat 2 matches your <code>+2</code> Edge and your two starting skills. Avoid Danger 3+ until you have upgraded past <code>RustKey</code>.</li>
+<li><strong>Keep Heat moving:</strong> Never let a Power hit <strong>WATCHED</strong> (<code>5+</code> Heat) in a district where you want to work or sleep - its board drops to 2 jobs and away rooms double to <code>40 creds</code>. Sleep in your free home capsule (<code>0 creds</code>) or cross one link over to cool off.</li>
+<li><strong>First purchase (<code>200-300 creds</code>):</strong> Visit a Danger 2 back-of-the-board seller for <strong>ChainSnapper (<code>200</code>)</strong> and <strong>DockMule (<code>100</code>)</strong> (total <code>4</code> memory - or pair ChainSnapper with <code>TideGauge</code> for <code>4</code> memory). That single upgrade turns Tier 2 Fixer's Runs from coin flips into reliable <code>450-cred</code> paydays.</li>
+<li><strong>Bill 1 Feat:</strong> Prioritize economy (<strong>The Landlord Likes You</strong>, <strong>Clean Work</strong>) or survivability (<strong>Thick Skin</strong>, <strong>A Cold Trail</strong>).</li>
+</ul>
+<h3>Weeks 3 to 5: Follow the Moods and Run the Lattice</h3>
+<ul class="g-list">
+<li><strong>Read the morning mood shift:</strong> Every bill morning, 3 districts flip mood. Chase <strong>booming</strong> districts (<code>1.25x</code> pay) and <strong>quiet - too quiet</strong> districts (<code>2x</code> pay at <code>+1</code> tier) when your odds are <code>70%+</code>. Avoid <strong>flooded</strong> districts unless the payout justifies the <code>2-watch</code> transit cost.</li>
+<li><strong>Step up to Danger 3:</strong> Buy <strong>Bollard (<code>600</code>)</strong> (or <strong>QuietCrowbar (<code>600</code>)</strong> at Danger 4 if you want low alarm). Remember that a 4-memory breaker leaves no room for a Scanner, so you will read adjacent ICE by hand (<code>4</code> ticks).</li>
+<li><strong>Use the Echo Cache:</strong> Take a Fixer's Run against a Power whose grey rumours you already hold so one run confirms or breaks the whole stack at once.</li>
+</ul>
+<h3>Week 6 and Beyond: Outrunning the Pushback</h3>
+<ul class="g-list">
+<li><strong>Prepare for Bill 6 (<code>+1</code> DC everywhere):</strong> On <strong>In the thick of it</strong> and <strong>Master</strong>, every check gets 1 point harder once your 6th bill is paid. By Week 6, you want your main job skills at <strong>Rank 2 (<code>+2</code>)</strong> (<code>16</code> passes, or <code>14</code> with <strong>A Fast Learner</strong>).</li>
+<li><strong>Know when to cross the Gate:</strong> If two or three Powers are hunting you (<code>8+</code> Heat), <code>150 creds</code> at the Transit Authority Gate buys a completely clean street slate in a new city (and scrubs local Heat to zero). Pay <code>120 creds</code> to a splice clerk whenever your copies exceed 2 so your weekly bill stays at <code>250 creds</code>.</li>
+<li><strong>Watch the <code>5,000 creds</code> finish line:</strong> Every expensive Tier 3 program (like <strong>Stormwall</strong> at <code>1,600 creds</code>) delays your <code>5,000-cred</code> target by several nights. Buy it only if you plan to farm Danger 4-5 Fixer's Runs (<code>1,140</code>-<code>1,620 creds</code> each).</li>
+</ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section" id="sec-builds" aria-labelledby="h-sec-builds">
+  <h2 id="h-sec-builds">8. Best Roots, Edges, Skills, Feats, and Programs (and Why)</h2>
+  <h3>Roots (Where You Were Raised)</h3>
+<ul class="g-list">
+<li><strong>Raised on the street (<code>+2 Reflex</code>, <code>+1 Nerve</code>):</strong> Best all-rounder for slipping in, running out, and shrugging off sweeps.</li>
+<li><strong>Raised in a tower (<code>+2 Charm</code>, <code>+1 Wits</code>):</strong> Strongest for Fixers who talk in, bluff out, and vanish from trouble.</li>
+<li><strong>Raised in the yards (<code>+2 Grit</code>, <code>+1 Tech</code>):</strong> Built for Enforcers and Splicers who force doors and crack locks.</li>
+<li><strong>Raised in a free clinic (<code>+2 Wits</code>, <code>+1 Nerve</code>):</strong> Top pick for Street medics and quiet operators who vanish cleanly.</li>
+</ul>
+<h3>Lines of Work (Edges)</h3>
+<ul class="g-list">
+<li><strong>Runner (<code>+2</code> get away, Reflex):</strong> Fastest, safest early money; pairs seamlessly with <em>Quiet Feet</em> and <em>Running</em>.</li>
+<li><strong>Splicer (<code>+2</code> break in, Tech):</strong> Highest ceiling in the game, because Tech + Splicer bonus applies directly to <strong>Fixer's Runs</strong> (<code>+2</code> on every program roll).</li>
+<li><strong>Street medic (<code>+2</code> mend, Wits):</strong> Saves steady cash all game because mending your own Hurts costs <strong>20 creds instead of 40</strong> (and <code>10</code> with <em>Your Own Stitches</em>).</li>
+<li><strong>Fixer (<code>+2</code> deals, Charm):</strong> Excels during <strong>festive</strong> moods (<code>+2</code> to talk/bluff) and talks down fights without taking Hurts.</li>
+<li><strong>Enforcer (<code>+2</code> hold, Grit):</strong> Wins Street Trouble fights cleanly for extra <code>20 x Danger</code> bounties.</li>
+</ul>
+<h3>All 18 Skills (Rank 1 at 6 passes / Rank 2 at 16 passes)</h3>
+<ul class="g-list">
+<li><strong>Grit:</strong> <code>Doors</code> (<code>force</code>), <code>Standing Ground</code> (<code>hold</code>), <code>Brawling</code> (<code>fight force</code>).</li>
+<li><strong>Reflex:</strong> <code>Quiet Feet</code> (<code>slip</code>), <code>Running</code> (<code>run</code>, <code>get away</code>), <code>Footwork</code> (<code>fight shoot or dodge</code>).</li>
+<li><strong>Wits:</strong> <code>Field Medicine</code> (<code>mend</code>), <code>Disappearing</code> (<code>vanish</code>), <code>Reading a Fight</code> (<code>fight out-think</code>).</li>
+<li><strong>Nerve:</strong> <code>Steady Hands</code> (<code>steady hands</code> at the take), <code>The Long Look</code> (<code>fight stare down</code>, <code>sweep</code>).</li>
+<li><strong>Charm:</strong> <code>Small Talk</code> (<code>talk</code>), <code>A Straight Face</code> (<code>bluff</code>), <code>Bargaining</code> (<code>deal</code>), <code>Cooling Down</code> (<code>fight talk down</code>).</li>
+<li><strong>Tech:</strong> <code>Locks and Panels</code> (<code>break</code>, <code>break in</code>), <code>Signals</code> (<code>fight jam</code>), <code>The Lattice</code> (<code>run program</code>).</li>
+</ul>
+<h3>All 12 Feats (Top Picks Starred)</h3>
+<ol class="g-steps">
+<li>*<em>Clean Work (</em>Top Pick<em>):</em>* A job with no miss pays <code>+40 creds</code> on top. Pays for itself every two nights.</li>
+<li>*<em>A Cold Trail (</em>Top Pick<em>):</em>* Heat cools every second night even where you sleep. Lets you camp in a booming district.</li>
+<li>*<em>The Landlord Likes You (</em>Top Pick<em>):</em>* Weekly bill drops by <code>40 creds</code> (<code>250</code> &rarr; <code>210 creds</code>).</li>
+<li>*<em>Thick Skin (</em>Top Pick<em>):</em>* Your first Hurt takes nothing off your checks. Huge safety net before Bill 6.</li>
+<li>*<em>Quick Fingers (</em>Top Pick for Splicers<em>):</em>* <code>+1</code> to every program roll on a Fixer's Run.</li>
+<li><strong>A Fast Learner:</strong> Every skill rank arrives 2 passes sooner (<code>4</code> and <code>14</code>).</li>
+<li><strong>Shake It Off:</strong> A bad beat never puts the next beat at <code>-2</code>.</li>
+<li><strong>A Quiet Miss:</strong> A <code>LOUD</code> miss adds 1 less Heat.</li>
+<li><strong>Back to the Wall:</strong> Every fight starts with 1 less Threat.</li>
+<li><strong>Soft Steps:</strong> <code>+3</code> when a sweep comes past.</li>
+<li><strong>Your Own Stitches:</strong> Mending costs half.</li>
+<li><strong>A Friend at the Clinic:</strong> Your first clinic restore bed costs nothing.</li>
+</ol>
+<h3>Best Deck Loadouts (<code>4</code> Memory Cap)</h3>
+<ul class="g-list">
+<li><strong>Starter (<code>3/4</code> mem):</strong> <code>RustKey (2)</code> + <code>TideGauge (1)</code>. Good for Danger 2 runs only.</li>
+<li><strong>Mid-Game Workhorse (<code>4/4</code> mem):</strong> <code>ChainSnapper (3)</code> + <code>TideGauge (1)</code> (safe scanning) or <code>ChainSnapper (3)</code> + <code>DockMule (1)</code> (fast copies, scan by hand).</li>
+<li><strong>Tier 3-4 Heavy Hitter (<code>4/4</code> mem):</strong> <code>Bollard (4)</code> or <code>QuietCrowbar (4)</code> (scan by hand; <code>QuietCrowbar</code> keeps Alarm low).</li>
+<li><strong>End-Game Sledgehammer (<code>4/4</code> mem):</strong> <code>Stormwall (4)</code> (clears Danger 4-5 Barriers; <code>1,600 creds</code>).</li>
+</ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+<section class="guide-section guide-crib" id="crib-sheet" aria-labelledby="h-crib-sheet">
+  <h2 id="h-crib-sheet">9. One-Page Crib Sheet</h2>
+  <figure class="pic-slot" data-pic="crib-sheet-and-controls"><div class="pic-box"><span class="pic-badge">Picture Slot</span><span class="pic-name">crib-sheet-and-controls</span><span class="pic-hint">Screenshot / art drops into <code>img/guides/crib-sheet-and-controls.jpg</code></span></div></figure>
+<div class="tbl-scroll"><table class="crib-table"><thead><tr><th>Rule</th><th>Exact Number</th></tr></thead><tbody>
+<tr><td><strong>Starting Cash</strong></td><td><code>100 creds</code> on all three difficulties (<code>Story</code>, <code>In the thick of it</code>, <code>Master</code>)</td></tr>
+<tr><td><strong>Watches per Night</strong></td><td><code>3</code> (<code>Dusk</code>, <code>Deep</code>, <code>Grey</code>)</td></tr>
+<tr><td><strong>Action Time</strong></td><td>Standard job <code>2</code> watches; Fixer's Run <code>all night</code> (Dusk only); Street rumour <code>1</code> watch; Move <code>1</code> watch (<code>2</code> in <code>flooded</code>); Program shop / deck swap <code>0</code> watches</td></tr>
+<tr><td><strong>Job Beats</strong></td><td><code>3</code> beats (Way In, Take, Way Out); <code>2</code> misses blow the job; <code>0</code> misses cool <code>-1</code> Heat &amp; <code>1/3</code> chance of Witness</td></tr>
+<tr><td><strong>Base Job Pay (Tiers 1-5)</strong></td><td><code>100</code> / <code>150</code> / <code>250</code> / <code>380</code> / <code>540 creds</code> (Fixer's Run = <code>3x</code> from Danger 2+)</td></tr>
+<tr><td><strong>Seven Moods (3 shift / bill)</strong></td><td><code>booming</code> <code>1.25x</code> pay; <code>starving</code> <code>0.75x</code>; <code>quiet - too quiet</code> <code>+1</code> tier &amp; <code>2x</code> pay (<code>1</code> job); <code>festive</code> <code>+2</code> talk/bluff; <code>curfewed</code> <code>+1</code> DC Way In after Dusk; <code>watched</code> <code>+1</code> Heat on LOUD; <code>flooded</code> <code>2</code> watches to move</td></tr>
+<tr><td><strong>Heat Bands (<code>0-10</code>)</strong></td><td><code>0-2</code> Nobody; <code>3-4</code> NOTICED (<code>+1</code> DC / <code>3</code> Heat); <code>5-7</code> WATCHED (<code>2</code> jobs, <code>40-cred</code> away rooms); <code>8-10</code> HUNTED (sweep every watch vs. <code>DC 12 + tier</code>)</td></tr>
+<tr><td><strong>Rooms, Mending &amp; Clinic</strong></td><td>Home capsule <code>0 creds</code> (lost after <code>3</code> missed bills); away room <code>20</code> (<code>40</code> if Heat <code>5+</code>, covers Sleep &amp; Lie low <code>-2</code> Heat); Mend <code>40</code> (<code>20</code> medic, halved w/ <em>Own Stitches</em>); Clinic reading <code>100</code>; Forced clinic <code>40 + 10%</code> remaining</td></tr>
+<tr><td><strong>Weekly Bill (Night 7)</strong></td><td><code>250 creds</code> (<code>+10</code> per copy past <code>2</code>; missed bill rolls over <code>+50 creds</code>)</td></tr>
+<tr><td><strong>Gate Ticket / Copy Scrub</strong></td><td>Cross Line: <code>150 creds</code> + <code>1</code> night (Transit district); Scrub 1 copy: <code>120 creds</code>, <code>0</code> Heat</td></tr>
+<tr><td><strong>Skills &amp; Feats</strong></td><td><code>18</code> skills (start with <code>2</code>; Rank 1 at <code>6</code> passes, Rank 2 at <code>16</code>); <code>12</code> feats (pick 1 of 3 after Bills <code>1</code>, <code>3</code>, <code>6</code>)</td></tr>
+<tr><td><strong>City Pushback</strong></td><td>After Bill <code>6</code>: <code>+1</code> DC on all checks (<code>In the thick of it</code> &amp; <code>Master</code>; none on <code>Story</code>)</td></tr>
+<tr><td><strong>Street Trouble Chance</strong></td><td><code>4% x District Danger</code> per watch out (Muggers D1+, Sweep D2+, Rival D3+; win pays <code>20 x Danger</code> or <code>-1</code> Heat on Sweep)</td></tr>
+<tr><td><strong>Lattice Deck</strong></td><td><code>4</code> Memory, <code>5</code> Integrity, <code>3</code> Body, <code>40</code> Trace ticks; <code>Brute &gt; Logic &gt; Phantom &gt; Brute</code> (<code>+/-20%</code>)</td></tr>
+<tr><td><strong>Finish Line</strong></td><td><code>5,000 creds</code> in hand &rarr; <strong>THE CITY NOTICED</strong></td></tr>
+</tbody></table></div>
+<h3>Keyboard Shortcuts</h3>
+<ul class="g-list">
+<li><strong>1-9:</strong> Pick any door, beat, program, or dialogue option.</li>
+<li><strong>Arrows + Enter:</strong> Navigate districts and menus without a mouse.</li>
+<li><strong>L:</strong> Open <em>Your Life So Far</em> (skills, pass counts, feats, and journal).</li>
+<li><strong>H:</strong> Show everything the last move said.</li>
+<li><strong>Esc:</strong> Go back a page during character creation or leave a sub-menu.</li>
+</ul>
+  <p class="back-top"><a href="#top">Back to top</a> &middot; <a href="#crib-sheet">Jump to Crib Sheet</a></p>
+</section>
+  </main>
+
+  <footer class="banner-foot">
+    <div class="bf-links"><a href="../index.html">The Dragon Lair</a> &middot; <a href="../index.html#read">Read Shelf</a> &middot; <a href="grindline.html">GRINDLINE Guide</a> &middot; <a href="../index.html#legal">Legal and privacy</a></div>
+    <div class="bf-copy">&copy; 2026 Michael Knight / Simulacrum Studios &middot; Local preview held for Go</div>
+  </footer>
+</div>
+<script src="../lair-theme.js"></script>
+</body>
+</html>

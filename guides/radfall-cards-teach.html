@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RADFALL: the Card Game &mdash; Teach a Friend in Five Minutes (Two-Page Sheet)</title>
+<meta name="description" content="Two-page printable desk sheet for teaching RADFALL: the Card Game in five minutes: setup, turn order, fighting, all eight factions, and winning habits.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Dragon Lair">
+<meta property="og:title" content="RADFALL: the Card Game - Teach a Friend in Five Minutes">
+<meta property="og:description" content="Two-page printable US Letter desk sheet for teaching RADFALL: the Card Game in five minutes.">
+<meta property="og:url" content="https://bigdadmike.github.io/TheDragonLair/guides/radfall-cards-teach.html">
+<meta property="og:image" content="https://bigdadmike.github.io/TheDragonLair/img/welcome/radfall.jpg">
+<link rel="icon" type="image/png" href="../art/storefront/lair_crest.png">
+<link rel="stylesheet" href="../lair-theme.css">
+<link rel="stylesheet" href="../lair-pages.css">
+<style>
+  :root {
+    --t-paper: #f6eedc;
+    --t-paper2: #ebe0c6;
+    --t-ink: #231a11;
+    --t-muted: #584632;
+    --t-brass: #8a6a2f;
+    --t-gold: #e0b15a;
+    --t-gold2: #f6dc9a;
+    --t-wax: #8f1d1d;
+  }
+  body { background-color: #14100d; }
+  .teach-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 14px 14px 44px;
+  }
+  .teach-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .teach-bar-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .teach-bar a, .teach-bar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--t-gold2);
+    background: #231912;
+    border: 1px solid var(--t-brass);
+  }
+  .teach-bar button.btn-print {
+    color: #241406;
+    background: linear-gradient(180deg, var(--t-gold2), var(--t-gold) 65%, #b88735);
+    border-color: #6b4c18;
+  }
+  .teach-bar a:hover, .teach-bar button:hover,
+  .teach-bar a:focus-visible, .teach-bar button:focus-visible {
+    border-color: var(--t-gold2);
+    filter: brightness(1.06);
+  }
+
+  .sheet {
+    background: var(--t-paper);
+    color: var(--t-ink);
+    border: 2px solid var(--t-brass);
+    border-radius: 10px;
+    padding: clamp(18px, 4vw, 28px);
+    margin-bottom: 20px;
+    box-shadow: 0 10px 24px -12px rgba(0,0,0,0.75);
+  }
+  .sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    border-bottom: 2px solid var(--t-brass);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .sheet-head h1, .sheet-head h2 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--t-wax);
+    margin: 0;
+    line-height: 1.18;
+  }
+  .sheet-head h1 { font-size: clamp(19px, 4.5vw, 24px); }
+  .sheet-head h2 { font-size: clamp(17px, 4vw, 21px); }
+  .sheet-num {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--t-muted);
+  }
+  .sheet-sub {
+    font-style: italic;
+    color: var(--t-muted);
+    font-size: 15.5px;
+    margin: 0 0 12px;
+  }
+  .sheet h3 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--t-ink);
+    font-size: 15.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 14px 0 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(138,106,47,0.4);
+  }
+  .sheet p, .sheet li {
+    color: var(--t-ink);
+    font-size: 15.5px;
+    line-height: 1.46;
+    margin: 0 0 7px;
+  }
+  .sheet ul, .sheet ol {
+    margin: 0 0 10px;
+    padding-left: 20px;
+  }
+  .sheet strong { color: #160e07; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 680px) {
+    .two-col { grid-template-columns: 1fr 1fr; }
+  }
+  .box {
+    background: #fbf5e6;
+    border: 1px solid rgba(138,106,47,0.55);
+    border-radius: 7px;
+    padding: 10px 12px;
+  }
+  .box h3 { margin-top: 0; }
+
+  .tbl-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 8px 0 8px;
+  }
+  table.fac-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffdf7;
+    color: var(--t-ink);
+    border: 1px solid var(--t-brass);
+    font-size: 14.5px;
+  }
+  table.fac-table th {
+    background: #2b2016;
+    color: var(--t-gold2);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 7px 9px;
+    border-bottom: 2px solid var(--t-brass);
+  }
+  table.fac-table td {
+    padding: 6px 9px;
+    border-bottom: 1px solid #d9cbb0;
+    color: var(--t-ink);
+    vertical-align: top;
+  }
+  table.fac-table tr:nth-child(even) td {
+    background: #f5ecda;
+  }
+  .keys-strip {
+    background: var(--t-paper2);
+    border: 1px solid var(--t-brass);
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--t-ink);
+  }
+  .pairs-note {
+    font-style: italic;
+    font-size: 14px;
+    color: var(--t-muted);
+    margin: 4px 0 10px;
+  }
+  footer.banner-foot {
+    text-align: center;
+    padding: 16px 12px;
+    margin-top: 12px;
+    background: #1b140f;
+    border: 1px solid var(--t-brass);
+    border-radius: 8px;
+    color: #e6dac2;
+    font-size: 14px;
+  }
+  footer.banner-foot .bf-links { margin-bottom: 6px; }
+  footer.banner-foot a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 6px;
+    color: var(--t-gold2);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  footer.banner-foot .bf-copy { color: #c9baa0; font-size: 13px; }
+
+  /* Exact Two-Sheet US Letter Print Layout */
+  @page {
+    size: letter portrait;
+    margin: 0.36in;
+  }
+  @media print {
+    html, body {
+      background: #ffffff !important;
+      color: #160e07 !important;
+      font-size: 9.5pt;
+      line-height: 1.26;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    body::before, body::after, #hol-snow, .no-print, .banner-foot {
+      display: none !important;
+    }
+    .teach-wrap {
+      max-width: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .sheet {
+      background: #fffdf8 !important;
+      border: 1.5pt solid #8a6a2f;
+      border-radius: 4pt;
+      box-shadow: none !important;
+      padding: 10pt 12pt !important;
+      margin: 0 !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      page-break-after: always;
+      break-after: page;
+    }
+    .sheet:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .sheet-head { padding-bottom: 5pt; margin-bottom: 7pt; }
+    .sheet-head h1 { font-size: 13.5pt; }
+    .sheet-head h2 { font-size: 12.5pt; }
+    .sheet-sub { font-size: 8.8pt; margin-bottom: 6pt; }
+    .sheet h3 { font-size: 9.4pt; margin: 6pt 0 3pt; padding-bottom: 2pt; }
+    .sheet p, .sheet li { font-size: 8.7pt; line-height: 1.25; margin-bottom: 3pt; }
+    .sheet ul, .sheet ol { margin-bottom: 5pt; padding-left: 15pt; }
+    .two-col { grid-template-columns: 1fr 1fr; gap: 8pt; }
+    .box { padding: 5.5pt 7.5pt; }
+    .tbl-scroll { margin: 4pt 0 5pt; overflow: visible; }
+    table.fac-table { font-size: 8.3pt; }
+    table.fac-table th { font-size: 7.8pt; padding: 3.5pt 5.5pt; }
+    table.fac-table td { padding: 3pt 5.5pt; }
+    .pairs-note { font-size: 8.3pt; margin: 3pt 0 6pt; }
+    .keys-strip { font-size: 8.3pt; padding: 5pt 7.5pt; line-height: 1.35; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="teach-wrap">
+  <div class="teach-bar no-print">
+    <div class="teach-bar-links">
+      <a href="radfall-cards.html">&larr; Full Player&#39;s Guide</a>
+      <a href="../index.html#read">The Dragon Lair</a>
+    </div>
+    <button type="button" class="btn-print" onclick="window.print()">Print 2-Page Sheet</button>
+  </div>
+
+  <!-- ==================== SHEET 1 OF 2 ==================== -->
+  <article class="sheet" aria-labelledby="sheet1-title">
+    <div class="sheet-head">
+      <h1 id="sheet1-title">RADFALL: the Card Game &mdash; Teach a Friend in Five Minutes</h1>
+      <span class="sheet-num">Page 1 of 2</span>
+    </div>
+    <p class="sheet-sub">A two-page desk sheet for bringing a new player into the wasteland. Print on cream paper, fold once, and hand it across the table.</p>
+
+    <div class="box">
+      <h3>The Pitch (Read Aloud in Twenty Seconds)</h3>
+      <p>The sky changed a hundred years ago. Each of us leads a <strong>Chief</strong> and a <strong>Citadel</strong> of ten cards that are always ours, backed by two <strong>Sites</strong> in our <strong>Ground</strong>, five Old-World cards in our <strong>Stockpile</strong>, and a fifty-card deck. Play one Site a turn to pay for survivors, Gear, Rigs, and Tactics. Bring the other Citadel down, or hold your own Citadel standing for one full round.</p>
+      <p style="margin-bottom:0"><strong>Best first matchup:</strong> Hand your friend <strong>Weirborn</strong> (Water, steady healing, forgiving) on <strong>Story-heavy</strong> on the Home screen and play <strong>Raiders</strong> (Fuel, fast fights), or open <strong>Play-RadfallCards-Classic</strong> and press <strong>New here? Your first game</strong> for Wenna&#39;s guided tips.</p>
+    </div>
+
+    <div class="two-col" style="margin-top:8px">
+      <div>
+        <h3>Starting the Table</h3>
+        <ul>
+          <li><strong>Life:</strong> 30 (<strong>35</strong> on Story-heavy, <strong>25</strong> on Master). <strong>Rads:</strong> 0. <strong>Keys:</strong> 3 plus a six-sided die roll.</li>
+          <li><strong>Opening Hand:</strong> Draw 7 cards (look for 2 to 4 Sites). Every setting lets you redraw up to twice; on Story-heavy your first redraw is free, and each redraw that is not free puts one card on the bottom of your deck.</li>
+          <li><strong>Who Goes First:</strong> Both roll a twenty-sided die. High roll goes first and skips their turn-1 draw. Whoever goes second gets one <strong>two-Site turn on turn 3</strong> to catch up.</li>
+        </ul>
+
+        <h3>Your Three Side Zones</h3>
+        <ol>
+          <li><strong>Your Citadel (10 cards, always yours):</strong> Chief, Lieutenant, Warden, two free Relics, Chief&#39;s Kit, Rig, two Banners, and Icon. Cast them just like cards in hand (Relics drop free onto your Chief, Lieutenant, or Warden in your Main step).</li>
+          <li><strong>Your Ground (2 Sites):</strong> Your <strong>Gate</strong> and your <strong>Well</strong>. Play them as your Site for the turn; they always enter ready.</li>
+          <li><strong>Your Stockpile (5 Old-World cards):</strong> Costs <strong>Keys</strong>, not Sites. Locked until <strong>turn 5</strong>, and only open while your Chief is in play.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3>Your Turn in Five Steps</h3>
+        <ol>
+          <li><strong>Ready:</strong> Stand up every spent Site, survivor, and Rig.</li>
+          <li><strong>Draw:</strong> Draw 1 card.</li>
+          <li><strong>Main:</strong> Play 1 Site (hand or Ground). Cast cards, attach free Relics, or open Stockpile cards (turn 5+, Chief in play).</li>
+          <li><strong>Fight:</strong> Send ready survivors at the rival or at their Icon.</li>
+          <li><strong>Main, then End:</strong> Play anything held back, then discard down to 7 cards.</li>
+        </ol>
+
+        <h3>Fighting in Five Lines</h3>
+        <ul>
+          <li><strong>New arrivals wait:</strong> A survivor who arrived this turn is <strong>Road-weary</strong> (can block, cannot attack unless <strong>Outrider</strong>).</li>
+          <li><strong>Attackers cannot block:</strong> Attacking leaves a survivor <strong>spent</strong> until your next Ready step.</li>
+          <li><strong>One blocker per attacker:</strong> The defender assigns blocks (or crews a <strong>Rig</strong> first), then both sides may play <strong>After Blocks</strong> Tactics (attacker first, then defender) before damage lands.</li>
+          <li><strong>Icons fall in one turn:</strong> Damage on an Icon clears at end of turn, and it strikes back at one unblocked attacker. Once an Icon falls, it never returns.</li>
+          <li><strong>Duplicate numbered keywords:</strong> Two copies of the same numbered keyword (such as <strong>Irradiate</strong>) do not add together; only the bigger number counts.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:6px">
+      <h3>How a Match Ends</h3>
+      <p><strong>You lose</strong> if your <strong>Life hits 0</strong>, your <strong>Rads hit 10</strong>, one enemy Chief deals you <strong>15 combat damage</strong> (<strong>the Reckoning</strong>), you must draw from an <strong>empty deck</strong>, or the rival plays <strong>The Ledger Closes</strong> while you owe <strong>5 or more Debt</strong>.</p>
+      <p><strong>Or win by The Citadel Stands:</strong> Start your turn with your Chief, Lieutenant, Warden, Icon, both Relics (un-Seized), Gate, and Well in play, at least <strong>3 unblocked Chief combat damage</strong> dealt this match, <strong>20+ Life</strong>, and <strong>under 5 Rads</strong>. Hold everything intact until your next turn starts and you win.</p>
+      <p style="margin-bottom:0"><strong>The Last Push:</strong> From round 15 onward, attackers hit for +1 (+2 on round 17, +3 on round 19, and so on) so long matches always finish cleanly.</p>
+    </div>
+  </article>
+
+  <!-- ==================== SHEET 2 OF 2 ==================== -->
+  <article class="sheet" aria-labelledby="sheet2-title">
+    <div class="sheet-head">
+      <h2 id="sheet2-title">The Eight Factions, Three Surprises, and Five Winning Habits</h2>
+      <span class="sheet-num">Page 2 of 2</span>
+    </div>
+
+    <h3>Pick a Side: The Eight Factions in One Line Each</h3>
+    <div class="tbl-scroll">
+      <table class="fac-table">
+        <thead>
+          <tr><th>Faction</th><th>Resource</th><th>One-Line Identity</th><th>Best For</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Weirborn</strong></td><td>Water</td><td>Heal every turn, <strong>Purge</strong> Rads, and win by <strong>The Citadel Stands</strong>.</td><td>First game</td></tr>
+          <tr><td><strong>Raiders</strong></td><td>Fuel</td><td>Fast <strong>Outrider</strong> attacks and crewed <strong>Rigs</strong> that close early.</td><td>Second game</td></tr>
+          <tr><td><strong>The Sealed</strong></td><td>Seal</td><td>Gate taxes, <strong>Halt</strong> tricks, and locks that stall wide boards.</td><td>Third game</td></tr>
+          <tr><td><strong>Collectors</strong></td><td>Scrap</td><td>Pay early with <strong>Debt</strong>, steal <strong>Gear</strong>, and push Chief Reckoning.</td><td>Clever trades</td></tr>
+          <tr><td><strong>The Changed</strong></td><td>Heat</td><td>Push <strong>0 Life</strong> and <strong>10 Rads</strong> at once with <strong>Irradiate</strong> and <strong>Glow</strong>.</td><td>Two-clock pressure</td></tr>
+          <tr><td><strong>The Lens</strong></td><td>Glint</td><td>Build <strong>Shards</strong> to dig for answers or <strong>Shardcast</strong> Tactics or Plans free.</td><td>Fast, flexible play</td></tr>
+          <tr><td><strong>The Rusted</strong></td><td>Silt</td><td>Pile <strong>Rust</strong> to <strong>Seize</strong> enemy Gear, Rigs, Outposts, and Relics.</td><td>Board disruption</td></tr>
+          <tr><td><strong>The Choir</strong></td><td>Signal</td><td><strong>Refrain</strong> cards repeat automatically next turn with fresh targets.</td><td>Repeat engines</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="pairs-note">Want two sides at once? <strong>Two together</strong> (in <strong>Play-RadfallCards-Classic</strong> or unlocked along <strong>The story</strong>) pairs any two of Weirborn, Raiders, The Sealed, Collectors, and The Changed into ten two-sided decks.</p>
+
+    <div class="two-col">
+      <div class="box">
+        <h3>Three Things That Surprise New Players</h3>
+        <ol>
+          <li><strong>Your Chief comes back; Relics do not.</strong> A fallen Chief returns to your Citadel and costs <strong>2 more</strong> next time. A lost Relic is gone for the whole match, so never drop a free Relic on a body you expect to lose in the next block.</li>
+          <li><strong>Heat is not Rads.</strong> Heat is simply The Changed&#39;s resource and never hurts you. <strong>Rads</strong> build up on your Chief; 10 Rads ends the match at once.</li>
+          <li><strong>Keys do not refill on their own.</strong> Every Key you spend is gone. Hold 1 Key from turn 5 onward if you have <strong>Signal Jammer</strong> or <strong>Old-World Medkit</strong> waiting in your Stockpile.</li>
+        </ol>
+      </div>
+
+      <div class="box">
+        <h3>Five Habits That Win First Games</h3>
+        <ol>
+          <li><strong>Play a Site every turn.</strong> Never skip a Site drop, and remember your turn-3 double-Site if you went second.</li>
+          <li><strong>Play your Warden on turn 2 (turn 3 for Weirborn) and drop a free Relic straight on them.</strong> It is the cleanest early edge in the game.</li>
+          <li><strong>Check the rival&#39;s Stockpile on turn 1.</strong> All five cards are visible from the start. Bait their <strong>Signal Jammer</strong> with a smaller Tactic or Plan before spending 3 Keys on a big play.</li>
+          <li><strong>No Chief, no Stockpile.</strong> If you knock the rival&#39;s Chief off the table, their Stockpile locks shut until they recast them.</li>
+          <li><strong>Life is a resource, not a score.</strong> Taking 3 damage early is better than losing a survivor who heals you or draws cards every turn.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3>Quick Table Keys</h3>
+    <div class="keys-strip">
+      <strong>Arrows / Tab</strong> move highlight &middot;
+      <strong>Enter</strong> confirm &middot;
+      <strong>Space</strong> pick attackers or skip rival turn &middot;
+      <strong>A</strong> all attackers &middot;
+      <strong>F</strong> Fight &middot;
+      <strong>E</strong> End turn or pass &middot;
+      <strong>L</strong> turn log &middot;
+      <strong>P</strong> rival pace &middot;
+      <strong>M</strong> stop motion &middot;
+      <strong>F1</strong> short rules.
+    </div>
+  </article>
+
+  <footer class="banner-foot no-print">
+    <div class="bf-links"><a href="radfall-cards.html">Full Player&#39;s Guide</a> &middot; <a href="../index.html">The Dragon Lair</a> &middot; <a href="../index.html#legal">Legal and privacy</a></div>
+    <div class="bf-copy">&copy; 2026 Michael Knight / Simulacrum Studios &middot; Desk Sheet for RADFALL: the Card Game</div>
+  </footer>
+</div>
+<script src="../lair-theme.js"></script>
+</body>
+</html>

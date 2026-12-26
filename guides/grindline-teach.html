@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GRINDLINE — Teach a Friend in Five Minutes (Two-Page Sheet)</title>
+<meta name="description" content="Two-page printable desk sheet for teaching GRINDLINE in five minutes: weekly rhythm, hours and Burnout, five win paths, promotion ladder, homes, insurance, and hotkeys.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317181c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23e0b15a'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lair-theme.css">
+<link rel="stylesheet" href="../lair-pages.css">
+<style>
+  :root {
+    --t-paper: #f6eedc;
+    --t-paper2: #ebe0c6;
+    --t-ink: #231a11;
+    --t-muted: #584632;
+    --t-brass: #8a6a2f;
+    --t-gold: #e0b15a;
+    --t-gold2: #f6dc9a;
+    --t-wax: #8f1d1d;
+  }
+  .teach-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 14px 14px 44px;
+  }
+  .teach-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .teach-bar-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .teach-bar a, .teach-bar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--t-gold2);
+    background: #231912;
+    border: 1px solid var(--t-brass);
+  }
+  .teach-bar button.btn-print {
+    color: #241406;
+    background: linear-gradient(180deg, var(--t-gold2), var(--t-gold) 65%, #b88735);
+    border-color: #6b4c18;
+  }
+  .teach-bar a:hover, .teach-bar button:hover,
+  .teach-bar a:focus-visible, .teach-bar button:focus-visible {
+    border-color: var(--t-gold2);
+    filter: brightness(1.06);
+  }
+
+  .sheet {
+    background: var(--t-paper);
+    color: var(--t-ink);
+    border: 2px solid var(--t-brass);
+    border-radius: 10px;
+    padding: clamp(18px, 4vw, 28px);
+    margin-bottom: 20px;
+    box-shadow: 0 10px 24px -12px rgba(0,0,0,0.75);
+  }
+  .sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    border-bottom: 2px solid var(--t-brass);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .sheet-head h1, .sheet-head h2 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--t-wax);
+    margin: 0;
+    line-height: 1.18;
+  }
+  .sheet-head h1 { font-size: clamp(19px, 4.5vw, 24px); }
+  .sheet-head h2 { font-size: clamp(17px, 4vw, 21px); }
+  .sheet-num {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--t-muted);
+  }
+  .sheet-sub {
+    font-style: italic;
+    color: var(--t-muted);
+    font-size: 15.5px;
+    margin: 0 0 12px;
+  }
+  .sheet h3 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--t-ink);
+    font-size: 15.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 14px 0 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(138,106,47,0.4);
+  }
+  .sheet p, .sheet li {
+    color: var(--t-ink);
+    font-size: 15.5px;
+    line-height: 1.46;
+    margin: 0 0 7px;
+  }
+  .sheet ul, .sheet ol {
+    margin: 0 0 10px;
+    padding-left: 20px;
+  }
+  .sheet ul ul, .sheet ol ul {
+    margin: 4px 0 6px;
+    padding-left: 18px;
+  }
+  .sheet strong { color: #160e07; }
+  .sheet code {
+    background: var(--t-paper2);
+    color: #160e07;
+    border: 1px solid rgba(138,106,47,0.4);
+    padding: 0 5px;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 680px) {
+    .two-col { grid-template-columns: 1fr 1fr; }
+  }
+  .box {
+    background: #fbf5e6;
+    border: 1px solid rgba(138,106,47,0.55);
+    border-radius: 7px;
+    padding: 10px 12px;
+  }
+  .box h3 { margin-top: 0; }
+
+  .tbl-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 8px 0 10px;
+  }
+  table.win-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffdf7;
+    color: var(--t-ink);
+    border: 1px solid var(--t-brass);
+    font-size: 14.5px;
+  }
+  table.win-table th {
+    background: #2b2016;
+    color: var(--t-gold2);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 7px 9px;
+    border-bottom: 2px solid var(--t-brass);
+  }
+  table.win-table td {
+    padding: 6px 9px;
+    border-bottom: 1px solid #d9cbb0;
+    color: var(--t-ink);
+    vertical-align: top;
+  }
+  table.win-table tr:nth-child(even) td {
+    background: #f5ecda;
+  }
+  .keys-strip {
+    background: var(--t-paper2);
+    border: 1px solid var(--t-brass);
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--t-ink);
+  }
+
+  /* Two-sheet US Letter print layout */
+  @page {
+    size: letter portrait;
+    margin: 0.42in;
+  }
+  @media print {
+    html, body {
+      background: #fff !important;
+      color: #160e07 !important;
+      font-size: 10pt;
+      line-height: 1.32;
+    }
+    body:before, #hol-snow, .no-print, .banner-foot {
+      display: none !important;
+    }
+    .teach-wrap {
+      max-width: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sheet {
+      background: #fffdf8 !important;
+      border: 1.5pt solid #8a6a2f;
+      border-radius: 4pt;
+      box-shadow: none;
+      padding: 12pt 14pt;
+      margin: 0;
+      page-break-after: always;
+      break-after: page;
+    }
+    .sheet:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .sheet-head h1 { font-size: 14.5pt; }
+    .sheet-head h2 { font-size: 13pt; }
+    .sheet-sub { font-size: 9.5pt; margin-bottom: 7pt; }
+    .sheet h3 { font-size: 10pt; margin: 8pt 0 4pt; }
+    .sheet p, .sheet li { font-size: 9.1pt; line-height: 1.28; margin-bottom: 4pt; }
+    .two-col { grid-template-columns: 1fr 1fr; gap: 9pt; }
+    .box { padding: 6pt 8pt; }
+    table.win-table { font-size: 8.6pt; }
+    table.win-table th { font-size: 8pt; padding: 4pt 6pt; }
+    table.win-table td { padding: 3.5pt 6pt; }
+    .keys-strip { font-size: 8.6pt; padding: 6pt 8pt; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="teach-wrap">
+  <div class="teach-bar no-print">
+    <div class="teach-bar-links">
+      <a href="grindline.html">&larr; Full Player&#39;s Guide</a>
+      <a href="../index.html#read">The Dragon Lair</a>
+    </div>
+    <button type="button" class="btn-print" onclick="window.print()">Print 2-Page Sheet</button>
+  </div>
+
+  <!-- ==================== SHEET 1 OF 2 ==================== -->
+  <article class="sheet" aria-labelledby="sheet1-title">
+    <div class="sheet-head">
+      <h1 id="sheet1-title">GRINDLINE &mdash; Teach a Friend in Five Minutes</h1>
+      <span class="sheet-num">Page 1 of 2</span>
+    </div>
+    <p class="sheet-sub">A card-driven life-sim board game for 1 to 4 players in Crosstown. Print double-sided on one sheet.</p>
+
+    <div class="box">
+      <h3>The Pitch (Say This First)</h3>
+      <p style="margin-bottom:0">You just stepped off the train in <strong>Crosstown</strong> with one bag, <strong>$350</strong> ($750 Story-Heavy, $900 Story + Family Table, $250 Master), <strong>28 regular hours a week</strong>, and a deck of 14 cards. Walk the 40-square figure-eight board, climb six career tiers, invest in stocks or neighborhood lots, and still find time for your Dream and the five people who expect you on Sunday. A standard season runs <strong>36 weeks</strong> (four acts of nine).</p>
+    </div>
+
+    <div class="two-col" style="margin-top:10px">
+      <div>
+        <h3>Before Monday Starts</h3>
+        <ol>
+          <li>Pick a <strong>Season Length</strong> (<strong>36 weeks</strong> standard, <strong>24</strong> short, <strong>48</strong> long, or <strong>Endless</strong>) and <strong>Difficulty</strong> (<strong>Story-Heavy</strong> for a relaxed first game, <strong>In the Thick of It</strong> standard, or <strong>Master</strong>).</li>
+          <li>Pick <strong>1 player</strong> (vs. 3 rivals: Tanner, Sloane, Devon) or <strong>2&ndash;4 players</strong> hot-seat at one computer.</li>
+          <li>Walk through the nine setup pages: look and name, career path and first job, <strong>6 skill points</strong> (or click <strong>Suggest for Me</strong>), <strong>2 feats</strong>, <strong>2 starter cards + 1 piece of gear</strong>, and your secret <strong>Dream</strong>.</li>
+        </ol>
+
+        <h3>Six Things Every New Player Should Know</h3>
+        <ul>
+          <li><strong>Promotions are active:</strong> Hit the Credential and Clout floors, then press <code>J</code> and spend <strong>4 hours</strong> to interview. Even a miss gives <strong>+2 Clout</strong> and <strong>+1</strong> on your next try.</li>
+          <li><strong>Clutter is playable (watch the Clinic):</strong> Burnout, Hangry, and Overdue Bill cards can be played for a small cost to shred them. Drawing <strong>5+ clutter</strong> on Monday, or ending Sunday with <strong>16 / 14 / 12</strong> Burnout+Hangry in your deck (Story / Thick / Master), triggers the Burnout Clinic (2 weeks, &minus;15% cash, &minus;5 Clout; or a 1-week free Sabbatical on Story/Family Table).</li>
+          <li><strong>Your deck grows every 3 weeks:</strong> Pick 1 card from each <strong>Payday Pack</strong> (last place picks 2) and retire a plain starter shift to keep your deck sharp.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Every Week Has Three Beats</h3>
+        <ol>
+          <li><strong>Monday Morning:</strong> Read <em>The Crosstown Herald</em> (it sets this week&#39;s citywide rule), check the <strong>Weekly Draw</strong>, roll your commute die around the 40-square ring, and resolve the square you land on. If you share a square with another player (except Walk-Up Apts <code>#0</code>), you may bump them back 1d6 squares.</li>
+          <li><strong>Monday to Friday (Your Hand &amp; Hours):</strong> Draw <strong>5 cards</strong> from your deck. Hover any card to read it; click to inspect; double-click to play.
+            <ul>
+              <li>You have <strong>28 regular hours</strong> (up to <strong>35</strong> with a ride + Travel Flask) plus <strong>8 Overtime hours</strong>.</li>
+              <li>Any card that crosses into Overtime adds <strong>1 Burnout card</strong> to your deck (max 2/wk, or 1/wk in Family Table).</li>
+              <li>Unused regular hours pay <strong>$5 each</strong> on Sunday.</li>
+              <li>Open <strong>Market (<code>K</code>)</strong> for Shops, Insurance, Stocks/401k, and Property, or <strong>Career Desk (<code>J</code>)</strong> to apply for a promotion (4h), pick up an Extra Shift (4h), or take Night Study (3h, $25).</li>
+            </ul>
+          </li>
+          <li><strong>Sunday Night:</strong> Press <strong>End Week</strong>. Your <strong>401k</strong> adds 3% of your shift pay plus a 3% employer match, <strong>Auto-Invest</strong> buys <strong>XTWN</strong> if turned on, bills settle (rent, food, insurance, property upkeep), and the Herald prints your Sunday summary. The game saves automatically every Sunday.</li>
+        </ol>
+
+        <ul>
+          <li><strong>Lots open after Lap 1:</strong> Once you pass START (<code>#0</code>), you can buy up to 3 residential lots (<code>#28&ndash;39</code>), build them up to a Nice Place, Villa, or Bed &amp; Breakfast, and add up to 3 neighborhood improvements.</li>
+          <li><strong>Rivals and Travelers:</strong> Six travelers walk the board (Postman = good, Clown = chaos, Tax Collector = 10% cash or $40/lot, Bandit = steals an unprotected card, Ice Cream Man = cheap Joy, Newspaper Boy = extra headline). Signature, Role, Starter, and Keepsake cards are always safe from the Bandit.</li>
+          <li><strong>Rest the pointer on any button:</strong> Every button in GRINDLINE explains itself in plain English when hovered. Press <code>F1</code> for searchable Help or <code>C</code> for the Card Library.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== SHEET 2 OF 2 ==================== -->
+  <article class="sheet" aria-labelledby="sheet2-title">
+    <div class="sheet-head">
+      <h2 id="sheet2-title">How to Win, Key Numbers &amp; Quick Reference</h2>
+      <span class="sheet-num">Page 2 of 2</span>
+    </div>
+
+    <h3>Five Ways to Win (36-Week Standard Season)</h3>
+    <p>No season ends before <strong>Act 4 (week 28)</strong>. Meeting a win earlier puts you <strong>On the Brink</strong> &mdash; hold within 3 points into Act 4 to win. When someone wins early, you can click <strong>Finish My Season</strong> to play out the remaining weeks with no sabotage or Burnout losses.</p>
+
+    <div class="tbl-scroll">
+      <table class="win-table">
+        <thead>
+          <tr><th>Win Path</th><th>What You Need (36-Week Standard)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Four-Meter Finish</strong></td><td>Bankroll, Clout, Credentials, and Joy all at <strong>97+</strong>, clean record</td></tr>
+          <tr><td><strong>Early Retirement</strong></td><td>Bankroll <strong>93+</strong>, Joy <strong>88+</strong>, $0 debt, <strong>Harborline Loft owned</strong> ($18,000 in 36w; $8,000 in 24w), $1,000+ liquid cash</td></tr>
+          <tr><td><strong>Corner Office</strong></td><td><strong>Tier 6</strong>, Clout <strong>100</strong>, Bankroll <strong>90+</strong>, Joy <strong>90+</strong>, Northgate Condo or better, clean record, before week 35</td></tr>
+          <tr><td><strong>The Polymath</strong></td><td>Credentials <strong>97+</strong>, <strong>3 completed Credential tracks</strong>, Bankroll <strong>82+</strong>, Joy <strong>80+</strong>, 0 Burnout/Hangry</td></tr>
+          <tr><td><strong>Market Singularity</strong></td><td>Hold <strong>4+ tickers</strong>, <strong>$43,000+ net worth</strong>, during a <strong>Boom week</strong> (week 32 in 36w)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div class="box">
+        <h3>Promotion Ladder (<code>Career Desk [J]</code>, 4h)</h3>
+        <ul>
+          <li><strong>Tier 2:</strong> 15 Cred, 20 Clout, DC 12 (opens week 1)</li>
+          <li><strong>Tier 3:</strong> 30 Cred, 35 Clout, DC 14 (opens week 7 &mdash; pick Fast Track or Prestige Track)</li>
+          <li><strong>Tier 4:</strong> 50 Cred, 50 Clout, DC 16 (opens week 13)</li>
+          <li><strong>Tier 5:</strong> 70 Cred, 60 Clout, DC 18 (opens week 19 &mdash; pick Fast Track or Prestige Track)</li>
+          <li><strong>Tier 6:</strong> 90 Cred, 70 Clout, DC 20 (opens week 28)</li>
+        </ul>
+
+        <h3>Homes, Joy &amp; Insurance at a Glance</h3>
+        <ul>
+          <li><strong>Homes:</strong> Southside Walk-Up ($250/mo, +0 Joy) &rarr; Midtown Studio ($550/mo, +12 Joy, &minus;2h commute) &rarr; Northgate Condo ($950/mo, +24 Joy, &minus;2h commute, shreds 1 clutter/mo) &rarr; Harborline Loft ($1,600/mo or $18,000 buyout in 36w / $8,000 in 24w / $24,000 in 48w, +35 Joy, &minus;4h commute).</li>
+          <li><strong>Joy Cap:</strong> Bonus Joy from cards/events/shops caps at <strong>+25</strong>. Upgrading your home, buying Joy Gear (+30 cap), or building Family/Pets raises total Joy to <strong>100</strong>.</li>
+          <li><strong>Insurance (<code>0h</code> at FinePrint Mutual):</strong> Care ($35/wk health), Shield ($30/wk property/car/flaws), Continuity ($30/wk income/audits). Cut-Rate is half price with a 1-in-6 claim denial risk.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>First-Game Tips</h3>
+        <ul>
+          <li><strong>Act 1:</strong> Buy an <strong>E-Scooter</strong> or <strong>Used Hatchback</strong> for extra regular hours, pass Tier 2 early, and keep your first Promises (+2 on next act&#39;s interviews).</li>
+          <li><strong>Act 2:</strong> Pick one win path, buy 1&ndash;2 lots after Lap 1, and grab a <strong>Heavy Bike Lock</strong> (Auto &amp; Tech) before the Bandit eyes your best cards.</li>
+          <li><strong>Act 3:</strong> Upgrade your home to lift your Joy ceiling, turn on Standard Insurance, and retire weak starter shifts at every Payday Pack.</li>
+          <li><strong>Act 4:</strong> Cash out your 401k <strong>fee-free</strong> if you need cash for the Loft buyout or final Bankroll push, and watch <strong>week 32</strong> for the Boom.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Hotkeys</h3>
+    <div class="keys-strip">
+      <code>K</code> Market Hub &middot;
+      <code>J</code> Career Desk &middot;
+      <code>P</code> Property &middot;
+      <code>U</code> Your Skills &amp; Ability &middot;
+      <code>L</code> Night Market &middot;
+      <code>F1</code> Help &middot;
+      <code>C</code> Card Library &middot;
+      <code>F5</code> Save &middot;
+      <code>R</code> Fold Roster &middot;
+      <code>M</code> Whole Board &middot;
+      <code>Esc</code> Menu
+    </div>
+  </article>
+
+  <footer class="banner-foot no-print">
+    <div class="bf-links"><a href="grindline.html">Full Player&#39;s Guide</a> &middot; <a href="../index.html">The Dragon Lair</a> &middot; <a href="../index.html#legal">Legal and privacy</a></div>
+    <div class="bf-copy">&copy; 2026 Michael Knight / Simulacrum Studios &middot; Local preview held for Go</div>
+  </footer>
+</div>
+<script src="../lair-theme.js"></script>
+</body>
+</html>
