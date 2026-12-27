@@ -1,5 +1,15 @@
 # RADFALL: the Card Game: changes
 
+## 0.4.42-arena-artwave4 (12-26, Anvil): final 520/520 card art wave (P0_GEM-779)
+
+Built on `v0.4.41-arena-artwave3` (`1Igq_zRzOV9Y1VpcsLrRCVZSWpwcq2btJ`, SHA-256 `668305917df3fa687f5d56c2a062f5cb2a64208108d7c0da4644a7e9dce9bcf7`). All `19/19` `radfall/` engine files stay byte-identical to `0.4.40` and `0.4.41`. No rules, UI, or deck logic changed.
+
+- **Final 19 Spire paintings wired (`520/520 = 100.0%`, `0` stand-ins remaining):** `rf_spire_035`..`042` (Gear: Lead Apron, Warden's Halberd, Seal Stamp, Gate Key Ring, Riot Shield, Idony's Lead Seal, Spire Signet, Decon Spray Rig), `rf_spire_046`..`051` (Tactic: Halt, Quarantine, Paperwork Delay, Lock the Stair, Recall Order, Seal of Refusal), and `rf_spire_052`..`056` (Plan: Census of the Gate, Fortify the Stair, Open the Records, Tithe of Seed, Seed the Green Vault).
+- **Replaced `art/cards/rf_glow_031.jpg` (Hotspot Seer, Survivor):** Swapped Crystal's `16:20 PT` repaint (Drive ID `18EdlCnYr2vm5gum06I8ZxNb9TFskMryl`, hooded seer with green static on her fingertips) over the `0.4.41` moth-lamp image flagged by NetScraper QA.
+- **Wiring & normalization:** Verified and downloaded all `20/20` Crystal `16:09-16:20 PT` files (exact byte sizes and SHA-256 prefixes matching Lift's `CHECK_DRAGONLAIR_8b3b412_AND_RADFALL_520OF520_LIFT.md`, `1gyzmsb3yNAb6YnpwyYtEaT2NFBVnurhq`), wired with `wire_radfall_art.py` r4 (`cd3c0336...`, `520/520 (0 missing)`), and normalized all `20` updated paintings from `1152x864` RGB to `360x270` RGB JPEG Q85 (`optimize=True`, LANCZOS). All `500` untouched card paintings stay byte-identical to `0.4.41`.
+- **Housekeeping:** Bumped `VERSION.txt` to `0.4.42-arena-artwave4`, updated `art/PICTURES.md` (`520 painted, 0 still a stand-in`), updated `tests/test_v0422.py` (painted floor `501 -> 520`, fixed stale `433 of 520` comment, asserted `0` unpainted real cards while preserving `stand_in()` determinism/uniqueness checks), and refreshed `MANIFEST.txt`.
+- **Note carried from 0.4.41 QA:** `12` older carry-over paintings from earlier waves remain `480x360` (`508` are `360x270`); all `520` are valid RGB JPEG with `0` SHA-256 duplicates. One pre-existing untouched `0.4.41` pair (`rf_choir_004.jpg`, `rf_neutral_010.jpg`) has `dHash=5`; all `20` new paintings have `0` pairs `<= 6`.
+
 ## 0.4.41-arena-artwave3 (12-26, Doc2): the Arena table is the table, and 161 more paintings (501/520)
 
 Built on `v0.4.40-table2-artwave2-r2` (SHA-256 `5e9d1607caf864bb60695782c6bdcee8131ab28f0e200f8c4478d9bb588c9ba9`). All `radfall/` files stay byte-identical. Owner request 12-26 10:25 PT.

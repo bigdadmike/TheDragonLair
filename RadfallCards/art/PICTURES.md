@@ -1,8 +1,8 @@
 # The pictures on the cards
 
-A painted picture is `art/cards/<card id>.jpg`, 480 by 360 (4 to 3, the middle is what a small card shows). Put a file there under the card's id and the stand-in is gone: no code changes. Every card without one gets a stand-in the game draws itself.
+A painted picture is `art/cards/<card id>.jpg`, 360 by 270 (12 older carry-overs remain 480 by 360; 4 to 3, the middle is what a small card shows). Put a file there under the card's id and the stand-in is gone: no code changes. Every card without one gets a stand-in the game draws itself.
 
-**501 painted, 19 still a stand-in (0.4.41).** The painted ones are from Drops/Art/RADFALL/cardgame, made smaller. Dexter looked at the nine matched ones on 0.4.22: the six commons belong, and three Legends' paintings moved to cards that fit them (0.4.23): the pale fortress is `rf_site_006` The Limewash Gate, the crane over the market `rf_ring_055` Ring Market Day, and the masked figure with the green lamp `rf_glow_037` Hotspot Lantern.
+**520 painted, 0 still a stand-in (0.4.42).** The painted ones are from Drops/Art/RADFALL/cardgame, made smaller. Dexter looked at the nine matched ones on 0.4.22: the six commons belong, and three Legends' paintings moved to cards that fit them (0.4.23): the pale fortress is `rf_site_006` The Limewash Gate, the crane over the market `rf_ring_055` Ring Market Day, and the masked figure with the green lamp `rf_glow_037` Hotspot Lantern.
 
 **To paint first (Dexter):** `rf_spire_032` The Last Gate-Captain, `rf_ring_032` The Auctioneer, `rf_glow_001` The Bloomvine Mother. The story shows each Chief large, so The Bloomvine Mother is the one a player will miss most. After those: `rf_site_016` Glassfall Crater, which stands on the story's last pages: a bowl of black glass, a small concrete hut with a dish on its roof, and a little brass rain cup.
 
@@ -10,7 +10,9 @@ A stand-in's figure follows its card's name since 0.4.23: a beast, a machine, a 
 
 **A pair's Chief who is two people** (`rf_pair_001` and six more) shows their two paintings side by side while the pair has none of its own. Only Wenna & Garrick has both today. `BOTH` in `view/pictures.py` says who is who; a painting named after the pair takes its place.
 
-**The story's places:** each chapter stands in its Chief's country (`PLACES` in `view/dress.py`), and a game ends in the wi## Painted
+**The story's places:** each chapter stands in its Chief's country (`PLACES` in `view/dress.py`), and a game ends in the winner's country.
+
+## Painted (520 of 520)
 
 | Card id | Card |
 |---|---|
@@ -168,9 +170,28 @@ A stand-in's figure follows its card's name since 0.4.23: a beast, a machine, a 
 | rf_spire_032 | The Last Gate-Captain |
 | rf_spire_033 | Spire Novice |
 | rf_spire_034 | Inventory Keeper |
+| rf_spire_035 | Lead Apron |
+| rf_spire_036 | Warden's Halberd |
+| rf_spire_037 | Seal Stamp |
+| rf_spire_038 | Gate Key Ring |
+| rf_spire_039 | Riot Shield |
+| rf_spire_040 | Idony's Lead Seal |
+| rf_spire_041 | Spire Signet |
+| rf_spire_042 | Decon Spray Rig |
 | rf_spire_043 | Gatehouse Wagon |
 | rf_spire_044 | Armored Seed Hauler |
 | rf_spire_045 | Spire Lift Platform |
+| rf_spire_046 | Halt |
+| rf_spire_047 | Quarantine |
+| rf_spire_048 | Paperwork Delay |
+| rf_spire_049 | Lock the Stair |
+| rf_spire_050 | Recall Order |
+| rf_spire_051 | Seal of Refusal |
+| rf_spire_052 | Census of the Gate |
+| rf_spire_053 | Fortify the Stair |
+| rf_spire_054 | Open the Records |
+| rf_spire_055 | Tithe of Seed |
+| rf_spire_056 | Seed the Green Vault |
 | rf_spire_057 | Watch Post |
 | rf_spire_058 | Toll House |
 | rf_spire_059 | Decon Chamber |
@@ -265,7 +286,7 @@ A stand-in's figure follows its card's name since 0.4.23: a beast, a machine, a 
 | rf_glow_028 | Glowing Colossus |
 | rf_glow_029 | Psion Whisperer |
 | rf_glow_030 | The Hungry Fissure |
-| rf_glow_031 | Hotspot Seer |
+| rf_glow_031 | Hotspot Seer (repainted in 0.4.42) |
 | rf_glow_032 | Glow Leviathan |
 | rf_glow_033 | Thermal Wraith |
 | rf_glow_034 | Glowcap Forager |
@@ -295,106 +316,6 @@ A stand-in's figure follows its card's name since 0.4.23: a beast, a machine, a 
 | rf_glow_058 | Lead Cellar |
 | rf_glow_059 | Psion Circle |
 | rf_glow_060 | The Glow Answers |
-| rf_pair_001 | Wenna & Garrick, Water Run |
-| rf_pair_002 | Cistern Convoy |
-| rf_pair_003 | Water Run |
-| rf_pair_004 | Idony & Mags, Keepers of Seed |
-| rf_pair_005 | Seed-Jar Guardian |
-| rf_pair_006 | Clean Quarantine |
-| rf_pair_007 | Hobday's Honest Barrel |
-| rf_pair_008 | Barter Fair Matron |
-| rf_pair_009 | Fair Trade |
-| rf_pair_010 | Thatch & the Bloom, Grafted |
-| rf_pair_011 | Glow-Grafted Tree |
-| rf_pair_012 | Green Rot |
-| rf_pair_013 | Ma Malcolm & Brigg, Licensed Toll |
-| rf_pair_014 | Licensed Caravan |
-| rf_pair_015 | Clean Manifest |
-| rf_pair_016 | Red Annie & Tallow, Smugglers |
-| rf_pair_017 | False-Bottom Cart |
-| rf_pair_018 | Run the Contraband |
-| rf_pair_019 | Glass-Fever Riders |
-| rf_pair_020 | Glow-Lit Racer |
-| rf_pair_021 | Burn Across |
-| rf_pair_022 | Pell & Marrow, the Accounting |
-| rf_pair_023 | Gatehouse Fence |
-| rf_pair_024 | Audit |
-| rf_pair_025 | The Quarantined Psion |
-| rf_pair_026 | Lead-Sealed Changed |
-| rf_pair_027 | Seal the Hotspot |
-| rf_pair_028 | Kettle & Harrow, Rad Lenders |
-| rf_pair_029 | Hot Goods Hawker |
-| rf_pair_030 | Glow Interest |
-| rf_neutral_001 | Woken Sentry Bot |
-| rf_neutral_002 | Old-World Turret |
-| rf_neutral_003 | Copper Bus Crawler |
-| rf_neutral_004 | Rusted Courier Drone |
-| rf_neutral_005 | Woken Plough Unit |
-| rf_neutral_006 | Hatch Guardian |
-| rf_neutral_007 | Salvaged Rifle |
-| rf_neutral_008 | Scrap Armor |
-| rf_neutral_009 | Canteen |
-| rf_neutral_010 | Rad-Suit |
-| rf_neutral_011 | Geiger Clicker |
-| rf_neutral_012 | Bicycle |
-| rf_neutral_013 | Old-World Runabout |
-| rf_neutral_014 | Signal Fire |
-| rf_neutral_015 | Salvage Yard |
-| rf_neutral_016 | Water Tower |
-| rf_neutral_017 | Wind-Wall |
-| rf_neutral_018 | Old Billboard |
-| rf_neutral_019 | Prewar Vending Machine |
-| rf_neutral_020 | The Road Sign Shrine |
-| rf_site_001 | Terrace |
-| rf_site_002 | Roadhouse |
-| rf_site_003 | Checkpoint |
-| rf_site_004 | Scrapyard |
-| rf_site_005 | Hotspot |
-| rf_site_006 | The Limewash Gate |
-| rf_site_007 | Cinder Hollow Well |
-| rf_site_008 | Wenna's Terraces |
-| rf_site_009 | The Glass Road Waystation |
-| rf_site_010 | The Spire Stair |
-| rf_site_011 | Green Vault Stair |
-| rf_site_012 | Hobday's Yard |
-| rf_site_013 | The Cooperage Gate |
-| rf_site_014 | The Ashfield |
-| rf_site_015 | The Culvert Mouth |
-| rf_site_016 | Glassfall Crater |
-| rf_site_017 | Malcolm Wagon Circle |
-| rf_site_018 | The Old Pumping Station |
-| rf_site_019 | Thermal Updraft Ridge |
-| rf_site_020 | Broken Bridge Crossing |
-| rf_vault_001 | Old-World Medkit |
-| rf_vault_002 | Signal Jammer |
-| rf_vault_003 | Pre-Fall Ration Crate |
-| rf_vault_004 | Stun Baton |
-| rf_vault_005 | Mapping Drone |
-| rf_vault_006 | Emergency Flare |
-| rf_vault_007 | Geiger Scrubber |
-| rf_vault_008 | Spare Battery |
-| rf_vault_009 | Lockpick Set |
-| rf_vault_010 | Old-World Map |
-| rf_vault_011 | Riot Foam |
-| rf_vault_012 | Water Purifier |
-| rf_vault_013 | Combat Exosuit |
-| rf_vault_014 | Security Turret |
-| rf_vault_015 | Seed Bank Core |
-| rf_vault_016 | Sonic Disperser |
-| rf_vault_017 | Fuel Cell Stack |
-| rf_vault_018 | Hazmat Platoon |
-| rf_vault_019 | Satellite Uplink |
-| rf_vault_020 | Orbital Mirror |
-| rf_vault_021 | Cloning Vat |
-| rf_vault_022 | Old-World Steward AI |
-| rf_vault_023 | Reactor Core |
-| rf_vault_024 | Rad Bomb |
-| rf_vault_025 | Mass Decon |
-| rf_vault_026 | Terraformer |
-| rf_vault_027 | The Second Sun |
-| rf_vault_028 | Weather Engine |
-| rf_vault_029 | Doomsday Archive |
-| rf_vault_030 | The Long Walk Out |
 | rf_glass_001 | Orrin of the Mirror Lock |
 | rf_glass_002 | Lens-Warden Sola |
 | rf_glass_003 | Vesper, Caliper-Maker |
@@ -515,30 +436,110 @@ A stand-in's figure follows its card's name since 0.4.23: a beast, a machine, a 
 | rf_choir_038 | Anthem of the Mast |
 | rf_choir_039 | Relay Hut |
 | rf_choir_040 | Bell Tower |
+| rf_neutral_001 | Woken Sentry Bot |
+| rf_neutral_002 | Old-World Turret |
+| rf_neutral_003 | Copper Bus Crawler |
+| rf_neutral_004 | Rusted Courier Drone |
+| rf_neutral_005 | Woken Plough Unit |
+| rf_neutral_006 | Hatch Guardian |
+| rf_neutral_007 | Salvaged Rifle |
+| rf_neutral_008 | Scrap Armor |
+| rf_neutral_009 | Canteen |
+| rf_neutral_010 | Rad-Suit |
+| rf_neutral_011 | Geiger Clicker |
+| rf_neutral_012 | Bicycle |
+| rf_neutral_013 | Old-World Runabout |
+| rf_neutral_014 | Signal Fire |
+| rf_neutral_015 | Salvage Yard |
+| rf_neutral_016 | Water Tower |
+| rf_neutral_017 | Wind-Wall |
+| rf_neutral_018 | Old Billboard |
+| rf_neutral_019 | Prewar Vending Machine |
+| rf_neutral_020 | The Road Sign Shrine |
+| rf_site_001 | Terrace |
+| rf_site_002 | Roadhouse |
+| rf_site_003 | Checkpoint |
+| rf_site_004 | Scrapyard |
+| rf_site_005 | Hotspot |
+| rf_site_006 | The Limewash Gate |
+| rf_site_007 | Cinder Hollow Well |
+| rf_site_008 | Wenna's Terraces |
+| rf_site_009 | The Glass Road Waystation |
+| rf_site_010 | The Spire Stair |
+| rf_site_011 | Green Vault Stair |
+| rf_site_012 | Hobday's Yard |
+| rf_site_013 | The Cooperage Gate |
+| rf_site_014 | The Ashfield |
+| rf_site_015 | The Culvert Mouth |
+| rf_site_016 | Glassfall Crater |
+| rf_site_017 | Malcolm Wagon Circle |
+| rf_site_018 | The Old Pumping Station |
+| rf_site_019 | Thermal Updraft Ridge |
+| rf_site_020 | Broken Bridge Crossing |
+| rf_vault_001 | Old-World Medkit |
+| rf_vault_002 | Signal Jammer |
+| rf_vault_003 | Pre-Fall Ration Crate |
+| rf_vault_004 | Stun Baton |
+| rf_vault_005 | Mapping Drone |
+| rf_vault_006 | Emergency Flare |
+| rf_vault_007 | Geiger Scrubber |
+| rf_vault_008 | Spare Battery |
+| rf_vault_009 | Lockpick Set |
+| rf_vault_010 | Old-World Map |
+| rf_vault_011 | Riot Foam |
+| rf_vault_012 | Water Purifier |
+| rf_vault_013 | Combat Exosuit |
+| rf_vault_014 | Security Turret |
+| rf_vault_015 | Seed Bank Core |
+| rf_vault_016 | Sonic Disperser |
+| rf_vault_017 | Fuel Cell Stack |
+| rf_vault_018 | Hazmat Platoon |
+| rf_vault_019 | Satellite Uplink |
+| rf_vault_020 | Orbital Mirror |
+| rf_vault_021 | Cloning Vat |
+| rf_vault_022 | Old-World Steward AI |
+| rf_vault_023 | Reactor Core |
+| rf_vault_024 | Rad Bomb |
+| rf_vault_025 | Mass Decon |
+| rf_vault_026 | Terraformer |
+| rf_vault_027 | The Second Sun |
+| rf_vault_028 | Weather Engine |
+| rf_vault_029 | Doomsday Archive |
+| rf_vault_030 | The Long Walk Out |
+| rf_pair_001 | Wenna & Garrick, Water Run |
+| rf_pair_002 | Cistern Convoy |
+| rf_pair_003 | Water Run |
+| rf_pair_004 | Idony & Mags, Keepers of Seed |
+| rf_pair_005 | Seed-Jar Guardian |
+| rf_pair_006 | Clean Quarantine |
+| rf_pair_007 | Hobday's Honest Barrel |
+| rf_pair_008 | Barter Fair Matron |
+| rf_pair_009 | Fair Trade |
+| rf_pair_010 | Thatch & the Bloom, Grafted |
+| rf_pair_011 | Glow-Grafted Tree |
+| rf_pair_012 | Green Rot |
+| rf_pair_013 | Ma Malcolm & Brigg, Licensed Toll |
+| rf_pair_014 | Licensed Caravan |
+| rf_pair_015 | Clean Manifest |
+| rf_pair_016 | Red Annie & Tallow, Smugglers |
+| rf_pair_017 | False-Bottom Cart |
+| rf_pair_018 | Run the Contraband |
+| rf_pair_019 | Glass-Fever Riders |
+| rf_pair_020 | Glow-Lit Racer |
+| rf_pair_021 | Burn Across |
+| rf_pair_022 | Pell & Marrow, the Accounting |
+| rf_pair_023 | Gatehouse Fence |
+| rf_pair_024 | Audit |
+| rf_pair_025 | The Quarantined Psion |
+| rf_pair_026 | Lead-Sealed Changed |
+| rf_pair_027 | Seal the Hotspot |
+| rf_pair_028 | Kettle & Harrow, Rad Lenders |
+| rf_pair_029 | Hot Goods Hawker |
+| rf_pair_030 | Glow Interest |
 
 ## Stand-ins, Legends and Icons first
 
-| Card id | Card | Kind | Faction |
-|---|---|---|---|
-| rf_spire_035 | Lead Apron | Gear | The Sealed |
-| rf_spire_036 | Warden's Halberd | Gear | The Sealed |
-| rf_spire_037 | Seal Stamp | Gear | anyone |
-| rf_spire_038 | Gate Key Ring | Gear | The Sealed |
-| rf_spire_039 | Riot Shield | Gear | The Sealed |
-| rf_spire_040 | Idony's Lead Seal | Gear | The Sealed |
-| rf_spire_041 | Spire Signet | Gear | The Sealed |
-| rf_spire_042 | Decon Spray Rig | Gear | The Sealed |
-| rf_spire_046 | Halt | Tactic | The Sealed |
-| rf_spire_047 | Quarantine | Tactic | The Sealed |
-| rf_spire_048 | Paperwork Delay | Tactic | The Sealed |
-| rf_spire_049 | Lock the Stair | Tactic | The Sealed |
-| rf_spire_050 | Recall Order | Tactic | The Sealed |
-| rf_spire_051 | Seal of Refusal | Tactic | The Sealed |
-| rf_spire_052 | Census of the Gate | Plan | The Sealed |
-| rf_spire_053 | Fortify the Stair | Plan | The Sealed |
-| rf_spire_054 | Open the Records | Plan | The Sealed |
-| rf_spire_055 | Tithe of Seed | Plan | The Sealed |
-| rf_spire_056 | Seed the Green Vault | Plan | The Sealed |
+None. All 520 cards have painted artwork as of `0.4.42-arena-artwave4`.
 
 ## The table (0.4.27)
 

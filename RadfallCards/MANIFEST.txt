@@ -1,6 +1,6 @@
-RADFALL: the Card Game 0.4.41-arena-artwave3. Every file in this build, with its size in bytes. MANIFEST.txt itself is not listed.
+RADFALL: the Card Game 0.4.42-arena-artwave4. Every file in this build, with its size in bytes. MANIFEST.txt itself is not listed.
 
-   114226  CHANGES.md
+   116504  CHANGES.md
     12094  HOW-TO-PLAY.md
      4065  Install-Game.cmd
      1953  Play-RadfallCards-Classic.cmd
@@ -9,10 +9,7 @@ RADFALL: the Card Game 0.4.41-arena-artwave3. Every file in this build, with its
      4185  README.md
       507  UNSUPPORTED.md
        22  VERSION.txt
-    20624  play_text.py
-    54539  radfall_cards.ico
-     7270  radfall_cards.png
-    21104  art/PICTURES.md
+    20825  art/PICTURES.md
     26704  art/cards/rf_choir_001.jpg
     26487  art/cards/rf_choir_002.jpg
     26452  art/cards/rf_choir_003.jpg
@@ -123,7 +120,7 @@ RADFALL: the Card Game 0.4.41-arena-artwave3. Every file in this build, with its
     29937  art/cards/rf_glow_028.jpg
     30173  art/cards/rf_glow_029.jpg
     31086  art/cards/rf_glow_030.jpg
-    29060  art/cards/rf_glow_031.jpg
+    25994  art/cards/rf_glow_031.jpg
     26593  art/cards/rf_glow_032.jpg
     26526  art/cards/rf_glow_033.jpg
     46728  art/cards/rf_glow_034.jpg
@@ -477,9 +474,28 @@ RADFALL: the Card Game 0.4.41-arena-artwave3. Every file in this build, with its
     25375  art/cards/rf_spire_032.jpg
     34991  art/cards/rf_spire_033.jpg
     31492  art/cards/rf_spire_034.jpg
+    26291  art/cards/rf_spire_035.jpg
+    28748  art/cards/rf_spire_036.jpg
+    28163  art/cards/rf_spire_037.jpg
+    35744  art/cards/rf_spire_038.jpg
+    33527  art/cards/rf_spire_039.jpg
+    34092  art/cards/rf_spire_040.jpg
+    28726  art/cards/rf_spire_041.jpg
+    29049  art/cards/rf_spire_042.jpg
     26202  art/cards/rf_spire_043.jpg
     25615  art/cards/rf_spire_044.jpg
     26451  art/cards/rf_spire_045.jpg
+    32029  art/cards/rf_spire_046.jpg
+    33618  art/cards/rf_spire_047.jpg
+    32370  art/cards/rf_spire_048.jpg
+    31933  art/cards/rf_spire_049.jpg
+    30732  art/cards/rf_spire_050.jpg
+    29789  art/cards/rf_spire_051.jpg
+    29808  art/cards/rf_spire_052.jpg
+    33539  art/cards/rf_spire_053.jpg
+    30971  art/cards/rf_spire_054.jpg
+    34827  art/cards/rf_spire_055.jpg
+    32158  art/cards/rf_spire_056.jpg
     25847  art/cards/rf_spire_057.jpg
     27024  art/cards/rf_spire_058.jpg
     25485  art/cards/rf_spire_059.jpg
@@ -539,11 +555,20 @@ RADFALL: the Card Game 0.4.41-arena-artwave3. Every file in this build, with its
      5802  art/table/steel.jpg
    118972  art/table/vista_gate.jpg
    115201  art/table/vista_spire.jpg
+    20624  play_text.py
     58433  print/RADFALL_new-cards_print-sheet.html
         0  radfall/__init__.py
     93707  radfall/bots.py
     52692  radfall/cards.py
      8391  radfall/coach.py
+     2274  radfall/data/before/two-icons_v0.4.10.json
+   376355  radfall/data/cards/RADFALL_cards_core_v0.4.11_GAN.json
+    12826  radfall/data/decks/decks_eight_GAN_v1.8.json
+      201  radfall/data/overlays/README.txt
+    19025  radfall/data/pairs/pairs_ten_GAN_v0.4.json
+    77503  radfall/data/story.json
+      609  radfall/data/table.json
+     2943  radfall/data/wall.json
    151315  radfall/engine.py
     40376  radfall/explain.py
     38732  radfall/lines.py
@@ -551,14 +576,8 @@ RADFALL: the Card Game 0.4.41-arena-artwave3. Every file in this build, with its
      7295  radfall/saves.py
     42626  radfall/story.py
      4312  radfall/wall.py
-    77503  radfall/data/story.json
-      609  radfall/data/table.json
-     2943  radfall/data/wall.json
-     2274  radfall/data/before/two-icons_v0.4.10.json
-   376355  radfall/data/cards/RADFALL_cards_core_v0.4.11_GAN.json
-    12826  radfall/data/decks/decks_eight_GAN_v1.8.json
-      201  radfall/data/overlays/README.txt
-    19025  radfall/data/pairs/pairs_ten_GAN_v0.4.json
+    54539  radfall_cards.ico
+     7270  radfall_cards.png
      3139  sound/MANIFEST.json
     18634  sound/bell.ogg
      8770  sound/card.ogg
@@ -575,6 +594,12 @@ RADFALL: the Card Game 0.4.41-arena-artwave3. Every file in this build, with its
      6009  sound/page.ogg
     15531  sound/shot.ogg
     36548  sound/win.ogg
+   368143  tests/fixtures/RADFALL_cards_core_v0.4.0_GAN.json
+     3317  tests/fixtures/collectors_at_one_life_0433.json
+    14240  tests/fixtures/kiln_faction_cards.json
+      501  tests/fixtures/sealed_v_choir_seed12_0424.json
+     3180  tests/fixtures/the_changed_on_master_0430.json
+     3200  tests/fixtures/the_sealed_on_master_0430.json
     74601  tests/test_engine.py
      3462  tests/test_radfall_art_wiring.py
      2782  tests/test_table2.py
@@ -589,7 +614,7 @@ RADFALL: the Card Game 0.4.41-arena-artwave3. Every file in this build, with its
     12945  tests/test_v0419.py
      6368  tests/test_v0420.py
      5561  tests/test_v0421.py
-     6695  tests/test_v0422.py
+     6771  tests/test_v0422.py
     26404  tests/test_v0423.py
     11695  tests/test_v0424.py
     15375  tests/test_v0425.py
@@ -604,12 +629,6 @@ RADFALL: the Card Game 0.4.41-arena-artwave3. Every file in this build, with its
     33436  tests/test_v044_heat_and_defender.py
      3151  tests/test_who_can_block.py
      7687  tests/wire_radfall_art.py
-   368143  tests/fixtures/RADFALL_cards_core_v0.4.0_GAN.json
-     3317  tests/fixtures/collectors_at_one_life_0433.json
-    14240  tests/fixtures/kiln_faction_cards.json
-      501  tests/fixtures/sealed_v_choir_seed12_0424.json
-     3180  tests/fixtures/the_changed_on_master_0430.json
-     3200  tests/fixtures/the_sealed_on_master_0430.json
      7511  tools/any_deck_soak.py
      3931  tools/click_soak.py
      4289  tools/contrast.py

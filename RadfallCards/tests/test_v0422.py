@@ -26,7 +26,7 @@ class Pictures(unittest.TestCase):
 
     def test_every_painted_picture_belongs_to_a_card_and_opens(self):
         names = [f[:-4] for f in os.listdir(P.ART) if f.endswith(".jpg")]
-        self.assertGreaterEqual(len(names), 501)
+        self.assertGreaterEqual(len(names), 520)
         for n in names:
             self.assertIn(n, self.app.cards)
             w, h = V.pygame.image.load(P.painted(self.app.cards[n])).get_size()
@@ -39,13 +39,14 @@ class Pictures(unittest.TestCase):
         self.assertEqual({v["group"] for v in self.app.fac.values()}, {"hollow", "road", "spire", "ring", "glow", "glass", "rust", "choir"})
 
     def test_a_card_with_no_painting_gets_the_same_stand_in_every_time(self):
+        unpainted = [c for c in self.app.cards.values() if not P.painted(c)]
+        self.assertEqual(len(unpainted), 0)
         seen = {}
-        for c in list(self.app.cards.values()):                # 0.4.41: every stand-in, not every 11th card (433 of 520 are painted)
-            if not P.painted(c):
-                a, b = (V.pygame.image.tobytes(P.stand_in(c, *self.ids(c)), "RGB") for _ in range(2))
-                self.assertEqual(a, b)
-                self.assertNotIn(a, seen)
-                seen[a] = c["name"]
+        for c in list(self.app.cards.values())[::11]:          # 0.4.42: all 520 of 520 are painted; keep checking stand_in() determinism
+            a, b = (V.pygame.image.tobytes(P.stand_in(c, *self.ids(c)), "RGB") for _ in range(2))
+            self.assertEqual(a, b)
+            self.assertNotIn(a, seen)
+            seen[a] = c["name"]
         self.assertGreaterEqual(len(seen), 10)
 
     def test_a_broken_picture_file_falls_back(self):
