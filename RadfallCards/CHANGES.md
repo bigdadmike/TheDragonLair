@@ -1,5 +1,11 @@
 # RADFALL: the Card Game: changes
 
+## 0.4.42.2 (12-28): seven pictures painted again, and a credits file
+
+- New pictures for `rf_vault_030` The Long Walk Out, `rf_vault_013` Combat Exosuit, `rf_neutral_006` Hatch Guardian, `rf_spire_001` Archivist Idony, `rf_road_010` Toll Breaker, `rf_road_025` Glass Road Racer and `rf_hollow_013` Well-Rope Twins, each 360 by 270 like the rest. Still 520 of 520.
+- **CREDITS.txt** is new: what is ours, and what the installer fetches from others.
+- No rules, cards or tables changed.
+
 ## 0.4.42.1 (12-28): the old table opens by default
 
 - The shortcut and **Play-RadfallCards.cmd** open the table the game has always had, until the new Arena table is whole (on it, a click on Gear stopped the game and a kept game could not be picked up). The Arena table is one click away: **Play-RadfallCards-Arena.cmd**. Play-RadfallCards-Classic.cmd still works and opens the same table as the shortcut. One line in `view/play.py`, `main()`; no rules, cards or pictures changed.

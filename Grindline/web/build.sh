@@ -34,9 +34,14 @@ cp "$tmp/py/package/README.md" "$out/vendor/pyodide/README-pyodide.md" 2>/dev/nu
 cp "$tmp/th/package/build/three.module.js" "$tmp/th/package/build/three.core.js" "$out/vendor/"
 cp "$tmp/th/package/examples/jsm/controls/OrbitControls.js" "$out/vendor/"
 cp "$tmp/th/package/LICENSE" "$out/vendor/LICENSE-three.txt"
+# the licence texts of Pyodide and of the Python inside it travel with the page
+cp "$here/licences/LICENSE-MPL-2.0.txt" "$here/licences/LICENSE-Python.txt" "$out/vendor/"
 cat > "$out/vendor/NOTICE.txt" <<NOTE
-three.js $THREE (MIT, see LICENSE-three.txt) and Pyodide $PYODIDE (MPL-2.0, https://github.com/pyodide/pyodide),
-copied unchanged from npm by Grindline/web/build.sh.
+Other people's work in this folder, copied unchanged from npm by Grindline/web/build.sh:
+- three.js $THREE: MIT. The text is in LICENSE-three.txt. https://threejs.org
+- Pyodide $PYODIDE: Mozilla Public License 2.0. The text is in LICENSE-MPL-2.0.txt.
+  The source: https://github.com/pyodide/pyodide
+- Python, which Pyodide carries: PSF License. The text is in LICENSE-Python.txt. https://www.python.org
 NOTE
 rm -rf "$tmp"
 v="$(cat "$game/VERSION.txt" | tr -d '[:space:]')-$(date +%s)"

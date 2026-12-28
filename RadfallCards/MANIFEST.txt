@@ -1,6 +1,7 @@
-RADFALL: the Card Game 0.4.42.1. Every file in this build, with its size in bytes. MANIFEST.txt itself is not listed.
+RADFALL: the Card Game 0.4.42.2. Every file in this build, with its size in bytes. MANIFEST.txt itself is not listed.
 
-   116987  CHANGES.md
+   117474  CHANGES.md
+      959  CREDITS.txt
     12094  HOW-TO-PLAY.md
      4065  Install-Game.cmd
      2010  Play-RadfallCards-Arena.cmd
@@ -163,7 +164,7 @@ RADFALL: the Card Game 0.4.42.1. Every file in this build, with its size in byte
     31592  art/cards/rf_hollow_010.jpg
     28605  art/cards/rf_hollow_011.jpg
     32264  art/cards/rf_hollow_012.jpg
-    26702  art/cards/rf_hollow_013.jpg
+    38978  art/cards/rf_hollow_013.jpg
     30653  art/cards/rf_hollow_014.jpg
     23527  art/cards/rf_hollow_015.jpg
     26163  art/cards/rf_hollow_016.jpg
@@ -216,7 +217,7 @@ RADFALL: the Card Game 0.4.42.1. Every file in this build, with its size in byte
     27366  art/cards/rf_neutral_003.jpg
     25689  art/cards/rf_neutral_004.jpg
     25542  art/cards/rf_neutral_005.jpg
-    27194  art/cards/rf_neutral_006.jpg
+    29906  art/cards/rf_neutral_006.jpg
     33103  art/cards/rf_neutral_007.jpg
     36415  art/cards/rf_neutral_008.jpg
     36426  art/cards/rf_neutral_009.jpg
@@ -330,7 +331,7 @@ RADFALL: the Card Game 0.4.42.1. Every file in this build, with its size in byte
     24865  art/cards/rf_road_007.jpg
     26293  art/cards/rf_road_008.jpg
     27445  art/cards/rf_road_009.jpg
-    34485  art/cards/rf_road_010.jpg
+    29650  art/cards/rf_road_010.jpg
     40027  art/cards/rf_road_011.jpg
     27326  art/cards/rf_road_012.jpg
     33640  art/cards/rf_road_013.jpg
@@ -345,7 +346,7 @@ RADFALL: the Card Game 0.4.42.1. Every file in this build, with its size in byte
     28351  art/cards/rf_road_022.jpg
     24330  art/cards/rf_road_023.jpg
     37069  art/cards/rf_road_024.jpg
-    33030  art/cards/rf_road_025.jpg
+    33000  art/cards/rf_road_025.jpg
     34091  art/cards/rf_road_026.jpg
     25556  art/cards/rf_road_027.jpg
     31450  art/cards/rf_road_028.jpg
@@ -441,7 +442,7 @@ RADFALL: the Card Game 0.4.42.1. Every file in this build, with its size in byte
     26723  art/cards/rf_site_018.jpg
     26386  art/cards/rf_site_019.jpg
     25609  art/cards/rf_site_020.jpg
-    27451  art/cards/rf_spire_001.jpg
+    35091  art/cards/rf_spire_001.jpg
     23011  art/cards/rf_spire_002.jpg
     24895  art/cards/rf_spire_003.jpg
     28055  art/cards/rf_spire_004.jpg
@@ -513,7 +514,7 @@ RADFALL: the Card Game 0.4.42.1. Every file in this build, with its size in byte
     32707  art/cards/rf_vault_010.jpg
     37319  art/cards/rf_vault_011.jpg
     34044  art/cards/rf_vault_012.jpg
-    32598  art/cards/rf_vault_013.jpg
+    33120  art/cards/rf_vault_013.jpg
     31735  art/cards/rf_vault_014.jpg
     34043  art/cards/rf_vault_015.jpg
     35407  art/cards/rf_vault_016.jpg
@@ -530,7 +531,7 @@ RADFALL: the Card Game 0.4.42.1. Every file in this build, with its size in byte
     30598  art/cards/rf_vault_027.jpg
     29863  art/cards/rf_vault_028.jpg
     35405  art/cards/rf_vault_029.jpg
-    30161  art/cards/rf_vault_030.jpg
+    35283  art/cards/rf_vault_030.jpg
     23950  art/table/back_main.jpg
     23223  art/table/back_vault.jpg
     44359  art/table/frame_choir.jpg

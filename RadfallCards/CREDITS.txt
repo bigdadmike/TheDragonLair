@@ -1,0 +1,23 @@
+CREDITS AND LICENSES
+RADFALL: the Card Game
+
+(c) 2026 Michael Knight / Simulacrum Studios. All rights reserved.
+Free for personal, non-commercial use. The full terms are on the Legal tab of our site:
+https://bigdadmike.github.io/TheDragonLair/
+
+Made with AI tools, directed by a person. The rules, the cards and the world are our own.
+
+Music and sound effects are made by our own programs. They are the same ones you hear in Radfall 3D.
+
+LETTERS
+The game draws its words with the letters that come with pygame and with the ones already on your PC.
+No font file is in this folder.
+
+WHAT THE INSTALLER FETCHES
+This is not in this folder. If your PC does not have it, the installer gets it from its makers
+through PyPI, and it brings its own license text.
+- pygame: GNU LGPL. https://www.pygame.org
+The game runs on Python (PSF License), https://www.python.org
+The text table needs nothing but Python.
+
+Thank you to everyone who makes these and gives them away.
