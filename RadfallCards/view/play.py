@@ -2991,10 +2991,10 @@ def stopped(app):
 
 
 def main():
-    # 0.4.41: the Arena table (view/table2.py) is the table. The old table opens with --classic
-    # (Play-RadfallCards-Classic.cmd). --shots without --table2 still draws the old table for the tests and tools.
-    classic = "--classic" in sys.argv or (SHOTS is not None and "--table2" not in sys.argv)
-    if not classic:
+    # 0.4.42.1: the old table is the table again until the Arena table (view/table2.py) is whole. The Arena table opens
+    # with --arena (Play-RadfallCards-Arena.cmd); --table2 still means the same. --classic is still taken and changes nothing.
+    arena = ("--arena" in sys.argv or "--table2" in sys.argv) and "--classic" not in sys.argv
+    if arena:
         import table2
         return table2.main()
     app = App()

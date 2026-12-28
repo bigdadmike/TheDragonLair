@@ -1,5 +1,9 @@
 # RADFALL: the Card Game: changes
 
+## 0.4.42.1 (12-28): the old table opens by default
+
+- The shortcut and **Play-RadfallCards.cmd** open the table the game has always had, until the new Arena table is whole (on it, a click on Gear stopped the game and a kept game could not be picked up). The Arena table is one click away: **Play-RadfallCards-Arena.cmd**. Play-RadfallCards-Classic.cmd still works and opens the same table as the shortcut. One line in `view/play.py`, `main()`; no rules, cards or pictures changed.
+
 ## 0.4.42-arena-artwave4 (12-26, Anvil): final 520/520 card art wave (P0_GEM-779)
 
 Built on `v0.4.41-arena-artwave3` (`1Igq_zRzOV9Y1VpcsLrRCVZSWpwcq2btJ`, SHA-256 `668305917df3fa687f5d56c2a062f5cb2a64208108d7c0da4644a7e9dce9bcf7`). All `19/19` `radfall/` engine files stay byte-identical to `0.4.40` and `0.4.41`. No rules, UI, or deck logic changed.

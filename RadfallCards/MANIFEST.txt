@@ -1,14 +1,15 @@
-RADFALL: the Card Game 0.4.42-arena-artwave4. Every file in this build, with its size in bytes. MANIFEST.txt itself is not listed.
+RADFALL: the Card Game 0.4.42.1. Every file in this build, with its size in bytes. MANIFEST.txt itself is not listed.
 
-   116504  CHANGES.md
+   116987  CHANGES.md
     12094  HOW-TO-PLAY.md
      4065  Install-Game.cmd
-     1953  Play-RadfallCards-Classic.cmd
+     2010  Play-RadfallCards-Arena.cmd
+     2011  Play-RadfallCards-Classic.cmd
       538  Play-RadfallCards-Text.cmd
-     1978  Play-RadfallCards.cmd
-     4185  README.md
+     2021  Play-RadfallCards.cmd
+     4138  README.md
       507  UNSUPPORTED.md
-       22  VERSION.txt
+        9  VERSION.txt
     20825  art/PICTURES.md
     26704  art/cards/rf_choir_001.jpg
     26487  art/cards/rf_choir_002.jpg
@@ -641,7 +642,7 @@ RADFALL: the Card Game 0.4.42-arena-artwave4. Every file in this build, with its
      4139  tools/soak.py
     10724  view/dress.py
     22025  view/pictures.py
-   179519  view/play.py
+   179551  view/play.py
     99029  view/table2.py
     26191  view/table2_fx.py
     62485  view/table2_home.py

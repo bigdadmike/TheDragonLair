@@ -1,5 +1,5 @@
 @echo off
-rem RADFALL: the Card Game. Opens the window table (the new Arena table; Play-RadfallCards-Classic.cmd opens the old one) if this PC can draw it, the text table if not.
+rem RADFALL: the Card Game. Opens the window table (the table the game has always had; Play-RadfallCards-Arena.cmd opens the new Arena table, which is not finished) if this PC can draw it, the text table if not.
 rem Install-Game.cmd writes python.pick with the Python it found. Without it, this file looks for one itself.
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
