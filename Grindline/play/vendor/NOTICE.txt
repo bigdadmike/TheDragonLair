@@ -1,2 +1,5 @@
-three.js 0.187.0 (MIT, see LICENSE-three.txt) and Pyodide 314.0.8 (MPL-2.0, https://github.com/pyodide/pyodide),
-copied unchanged from npm by Grindline/web/build.sh.
+Other people's work in this folder, copied unchanged from npm by Grindline/web/build.sh:
+- three.js 0.187.0: MIT. The text is in LICENSE-three.txt. https://threejs.org
+- Pyodide 314.0.8: Mozilla Public License 2.0. The text is in LICENSE-MPL-2.0.txt.
+  The source: https://github.com/pyodide/pyodide
+- Python, which Pyodide carries: PSF License. The text is in LICENSE-Python.txt. https://www.python.org
