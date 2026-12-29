@@ -55,7 +55,7 @@
     cv.setAttribute("aria-hidden", "true");
     b.insertBefore(cv, b.firstChild);
     var c = cv.getContext("2d"), W = 0, H = 0;
-    function size() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+    function size() { W = cv.width = document.documentElement.clientWidth; H = cv.height = document.documentElement.clientHeight; }
     size();
     window.addEventListener("resize", size);
     flakes = [];
